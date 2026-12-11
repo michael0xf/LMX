@@ -1,5 +1,5 @@
 RoundTrip:
-    math\linear\linmath\vec2_const: displacement
+    const: math\linear\linmath\vec2: displacement
     return: float
     run:
         float: distance math\linear\linmath\vec2_len(displacement)

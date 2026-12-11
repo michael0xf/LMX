@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/storage_extra_spiffs.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [fs](../bindings/fs.lm2#L3822).
+Адаптеры: [fs](../bindings/fs.lm2#L3777).
 
 Версия: `0.3.7 README version at pinned snapshot`.
 Записей: **53**; кандидатов вызова: **42**; scalar prototypes: **0**.

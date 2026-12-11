@@ -13,10 +13,10 @@ A container is first split into streams and packets; a decoder then receives com
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
 | h264bsd | [Help](../../docs/core_catalog/bindings/media_h264bsd.help.lm2) · [Example](../../docs/core_catalog/bindings/help/media_h264bsd.md#example) | [Adapters](../../docs/core_catalog/bindings/video.lm2#L8) | Decode H.264 bitstreams and use the scalar code-word utilities in the retained non-NEON profile. |
-| jo_mpeg | [Help](../../docs/core_catalog/bindings/media_jo_mpeg.help.lm2) · [Example](../../docs/core_catalog/bindings/help/media_jo_mpeg.md#example) | [Adapters](../../docs/core_catalog/bindings/video.lm2#L2319) | Writing video frames to an MPEG stream. |
-| minih264 | [Help](../../docs/core_catalog/bindings/media_minih264.help.lm2) · [Example](../../docs/core_catalog/bindings/help/media_minih264.md#example) | [Adapters](../../docs/core_catalog/bindings/video.lm2#L2341) | Encode H.264 with caller-allocated persistent and scratch storage after checking frame-creation parameters. |
-| nestegg | [Help](../../docs/core_catalog/bindings/media_nestegg.help.lm2) · [Example](../../docs/core_catalog/bindings/help/media_nestegg.md#example) | [Adapters](../../docs/core_catalog/bindings/video.lm2#L2471) | Demultiplex WebM/Matroska and inspect container headers without opening a network connection. |
-| pl_mpeg | [Help](../../docs/core_catalog/bindings/media_pl_mpeg.help.lm2) · [Example](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#example) | [Adapters](../../docs/core_catalog/bindings/video.lm2#L3154) | Demultiplex and decode MPEG streams through explicit buffers and callbacks. |
+| jo_mpeg | [Help](../../docs/core_catalog/bindings/media_jo_mpeg.help.lm2) · [Example](../../docs/core_catalog/bindings/help/media_jo_mpeg.md#example) | [Adapters](../../docs/core_catalog/bindings/video.lm2#L2299) | Writing video frames to an MPEG stream. |
+| minih264 | [Help](../../docs/core_catalog/bindings/media_minih264.help.lm2) · [Example](../../docs/core_catalog/bindings/help/media_minih264.md#example) | [Adapters](../../docs/core_catalog/bindings/video.lm2#L2322) | Encode H.264 with caller-allocated persistent and scratch storage after checking frame-creation parameters. |
+| nestegg | [Help](../../docs/core_catalog/bindings/media_nestegg.help.lm2) · [Example](../../docs/core_catalog/bindings/help/media_nestegg.md#example) | [Adapters](../../docs/core_catalog/bindings/video.lm2#L2452) | Demultiplex WebM/Matroska and inspect container headers without opening a network connection. |
+| pl_mpeg | [Help](../../docs/core_catalog/bindings/media_pl_mpeg.help.lm2) · [Example](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#example) | [Adapters](../../docs/core_catalog/bindings/video.lm2#L3135) | Demultiplex and decode MPEG streams through explicit buffers and callbacks. |
 
 ## Contents
 
@@ -43,13 +43,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_decoder.c:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1110)
 
-  Source: [h264bsd_decoder.h:88](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L88)
+  Source: [h264bsd_decoder.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-88) · [LMX description: media_h264bsd.lmx:77](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fmedia_h264bsd.lmx&lang=en#line-77)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_5951aef988d939ad).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdAlloc](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L88)
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_decoder.h:88 (h264bsd: h264bsdAlloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-88) · [LMX description: media_h264bsd.lmx:77](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fmedia_h264bsd.lmx&lang=en#line-77)
 
-- [`video\h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1734)
+- [`video\h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1714)
 
   ------------------------------------------------------------------------------
 
@@ -57,7 +57,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1734):**
+  **Call shape [`h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1714):**
 
   ```lm2
   video\h264bsd\h264bsdAllocateDpbImage(input_dpb)
@@ -77,13 +77,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_dpb.c:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-878)
 
-  Source: [h264bsd_dpb.c:863](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L863) · [h264bsd_dpb.h:120](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L120)
+  Source: [h264bsd_dpb.c:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-863) · [h264bsd_dpb.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-120) · [LMX adapter: video.lm2:1706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1706)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_c493a317820c48d2).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdAllocateDpbImage](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L120)
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_dpb.h:120 (h264bsd: h264bsdAllocateDpbImage)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-120) · [LMX adapter: video.lm2:1706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1706)
 
-- [`video\h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L1232)
+- [`video\h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L1201)
 
   ------------------------------------------------------------------------------
 
@@ -92,7 +92,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L1232):**
+  **Call shape [`h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L1201):**
 
   ```lm2
   video\h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frameNum)
@@ -120,13 +120,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_slice_header.c:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-791)
 
-  Source: [h264bsd_slice_header.c:768](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L768) · [h264bsd_slice_header.h:143](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L143)
+  Source: [h264bsd_slice_header.c:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-768) · [h264bsd_slice_header.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-143) · [LMX adapter: video.lm2:1189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1189)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_81591d8beefe24c3).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L277)
+- [`video\h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L230)
 
   ------------------------------------------------------------------------------
 
@@ -137,7 +137,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L277):**
+  **Call shape [`h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L230):**
 
   ```lm2
   video\h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic input_gapsAllowed)
@@ -169,13 +169,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_dpb.c:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1245)
 
-  Source: [h264bsd_dpb.c:1216](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1216) · [h264bsd_dpb.h:140](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L140)
+  Source: [h264bsd_dpb.c:1216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1216) · [h264bsd_dpb.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-140) · [LMX adapter: video.lm2:215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-215)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_854002bebf34e96e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdCheckGapsInFrameNum](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L140)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_dpb.h:140 (h264bsd: h264bsdCheckGapsInFrameNum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-140) · [LMX adapter: video.lm2:215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-215)
 
-- [`video\h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1797)
+- [`video\h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1777)
 
   ------------------------------------------------------------------------------
 
@@ -184,7 +184,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1797):**
+  **Call shape [`h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1777):**
 
   ```lm2
   video\h264bsd\h264bsdCheckValidParamSets(input_pStorage)
@@ -205,13 +205,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_decoder.c:864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-864)
 
-  Source: [h264bsd_decoder.c:847](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L847) · [h264bsd_decoder.h:82](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L82)
+  Source: [h264bsd_decoder.c:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-847) · [h264bsd_decoder.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-82) · [LMX adapter: video.lm2:1769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1769)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_90e7a9011b0c9f94).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdCheckValidParamSets](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L82)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_decoder.h:82 (h264bsd: h264bsdCheckValidParamSets)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-82) · [LMX adapter: video.lm2:1769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1769)
 
-- [`video\h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L1619)
+- [`video\h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L1589)
 
   ------------------------------------------------------------------------------
 
@@ -219,7 +219,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L1619):**
+  **Call shape [`h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L1589):**
 
   ```lm2
   video\h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOutput)
@@ -250,13 +250,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_decoder.c:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1244)
 
-  Source: [h264bsd_decoder.c:1219](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L1219) · [h264bsd_decoder.h:92](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L92)
+  Source: [h264bsd_decoder.c:1219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1219) · [h264bsd_decoder.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-92) · [LMX adapter: video.lm2:1577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1577)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_98a5337727438e35).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdConvertToBGRA](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L92)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_decoder.h:92 (h264bsd: h264bsdConvertToBGRA)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-92) · [LMX adapter: video.lm2:1577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1577)
 
-- [`video\h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L1629)
+- [`video\h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L1599)
 
   ------------------------------------------------------------------------------
 
@@ -264,7 +264,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L1629):**
+  **Call shape [`h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L1599):**
 
   ```lm2
   video\h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOutput)
@@ -295,13 +295,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_decoder.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1163)
 
-  Source: [h264bsd_decoder.c:1138](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L1138) · [h264bsd_decoder.h:91](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L91)
+  Source: [h264bsd_decoder.c:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1138) · [h264bsd_decoder.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-91) · [LMX adapter: video.lm2:1577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1577)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_264231cb63c00539).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdConvertToRGBA](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L91)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_decoder.h:91 (h264bsd: h264bsdConvertToRGBA)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-91) · [LMX adapter: video.lm2:1577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1577)
 
-- [`video\h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L1639)
+- [`video\h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L1609)
 
   ------------------------------------------------------------------------------
 
@@ -309,7 +309,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L1639):**
+  **Call shape [`h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L1609):**
 
   ```lm2
   video\h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_pOutput)
@@ -339,13 +339,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_decoder.c:1324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1324)
 
-  Source: [h264bsd_decoder.c:1300](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L1300) · [h264bsd_decoder.h:93](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L93)
+  Source: [h264bsd_decoder.c:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1300) · [h264bsd_decoder.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-93) · [LMX adapter: video.lm2:1577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1577)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_29584b41e7b9e2a0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdConvertToYCbCrA](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L93)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_decoder.h:93 (h264bsd: h264bsdConvertToYCbCrA)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-93) · [LMX adapter: video.lm2:1577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1577)
 
-- [`video\h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L759)
+- [`video\h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L721)
 
   ------------------------------------------------------------------------------
 
@@ -353,7 +353,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L759):**
+  **Call shape [`h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L721):**
 
   ```lm2
   video\h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left input_width input_top input_height)
@@ -382,13 +382,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_decoder.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-970)
 
-  Source: [h264bsd_decoder.c:947](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L947) · [h264bsd_decoder.h:78](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L78)
+  Source: [h264bsd_decoder.c:947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-947) · [h264bsd_decoder.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-78) · [LMX adapter: video.lm2:705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-705)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_439d7a02394763d4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdCroppingParams](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L78)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_decoder.h:78 (h264bsd: h264bsdCroppingParams)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-78) · [LMX adapter: video.lm2:705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-705)
 
-- [`video\h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L782)
+- [`video\h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L744)
 
   ------------------------------------------------------------------------------
 
@@ -402,7 +402,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L782):**
+  **Call shape [`h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L744):**
 
   ```lm2
   video\h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId input_readBytes)
@@ -439,13 +439,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_decoder.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-152)
 
-  Source: [h264bsd_decoder.c:115](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L115) · [h264bsd_decoder.h:65](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L65)
+  Source: [h264bsd_decoder.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-115) · [h264bsd_decoder.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-65) · [LMX adapter: video.lm2:726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-726)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_c1b625c2f0adf553).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdDecode](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L65)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_decoder.h:65 (h264bsd: h264bsdDecode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-65) · [LMX adapter: video.lm2:726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-726)
 
-- [`video\h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1157)
+- [`video\h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1125)
 
   ------------------------------------------------------------------------------
 
@@ -454,7 +454,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1157):**
+  **Call shape [`h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1125):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isIntra)
@@ -483,13 +483,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_vlc.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-302)
 
-  Source: [h264bsd_vlc.c:278](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.c#L278) · [h264bsd_vlc.h:57](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.h#L57)
+  Source: [h264bsd_vlc.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-278) · [h264bsd_vlc.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=en#line-57) · [LMX adapter: video.lm2:1113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1113)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_178837f759e78f26).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L853)
+- [`video\h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L816)
 
   ------------------------------------------------------------------------------
 
@@ -498,7 +498,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L853):**
+  **Call shape [`h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L816):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
@@ -532,13 +532,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_vlc.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-232)
 
-  Source: [h264bsd_vlc.c:203](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.c#L203) · [h264bsd_vlc.h:55](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.h#L55)
+  Source: [h264bsd_vlc.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-203) · [h264bsd_vlc.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=en#line-55) · [LMX adapter: video.lm2:806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-806)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_a0d615548b14b32e).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L1141)
+- [`video\h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L1109)
 
   ------------------------------------------------------------------------------
 
@@ -547,7 +547,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L1141):**
+  **Call shape [`h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L1109):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_greaterThanOne)
@@ -584,13 +584,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_vlc.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-365)
 
-  Source: [h264bsd_vlc.c:333](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.c#L333) · [h264bsd_vlc.h:60](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.h#L60)
+  Source: [h264bsd_vlc.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-333) · [h264bsd_vlc.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=en#line-60) · [LMX adapter: video.lm2:1096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1096)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_79617c18407b9545).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L1124)
+- [`video\h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L1091)
 
   ------------------------------------------------------------------------------
 
@@ -600,7 +600,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L1124):**
+  **Call shape [`h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L1091):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
@@ -638,7 +638,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_vlc.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-105)
 
-  Source: [h264bsd_vlc.c:71](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.c#L71) · [h264bsd_vlc.h:53](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.h#L53)
+  Source: [h264bsd_vlc.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-71) · [h264bsd_vlc.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=en#line-53) · [LMX adapter: video.lm2:1081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1081)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_a886825cfffaf152).
 
@@ -681,7 +681,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_golomb.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_golomb.lm3&lang=en&ref=main#line-1)
 
-- [`video\h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L498)
+- [`video\h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L454)
 
   ------------------------------------------------------------------------------
 
@@ -690,7 +690,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L498):**
+  **Call shape [`h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L454):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage input_dpb input_qpY input_mbNum input_constrainedIntraPredFlag input_data)
@@ -722,13 +722,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_macroblock_layer.c:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-965)
 
-  Source: [h264bsd_macroblock_layer.c:938](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L938) · [h264bsd_macroblock_layer.h:200](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L200)
+  Source: [h264bsd_macroblock_layer.c:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-938) · [h264bsd_macroblock_layer.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-200) · [LMX adapter: video.lm2:430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-430)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_f127c7289ff61b3f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L894)
+- [`video\h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L858)
 
   ------------------------------------------------------------------------------
 
@@ -737,7 +737,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L894):**
+  **Call shape [`h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L858):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_pMb input_sliceType input_numRefIdxActive)
@@ -764,13 +764,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_macroblock_layer.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-134)
 
-  Source: [h264bsd_macroblock_layer.c:112](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L112) · [h264bsd_macroblock_layer.h:191](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L191)
+  Source: [h264bsd_macroblock_layer.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-112) · [h264bsd_macroblock_layer.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-191) · [LMX adapter: video.lm2:841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-841)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_1d8d36d391e6dd1d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L909)
+- [`video\h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L873)
 
   ------------------------------------------------------------------------------
 
@@ -779,7 +779,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L909):**
+  **Call shape [`h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L873):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
@@ -803,13 +803,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_nal_unit.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.c&lang=en#line-69)
 
-  Source: [h264bsd_nal_unit.c:50](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_nal_unit.c#L50) · [h264bsd_nal_unit.h:74](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_nal_unit.h#L74)
+  Source: [h264bsd_nal_unit.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.c&lang=en#line-50) · [h264bsd_nal_unit.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.h&lang=en#line-74) · [LMX adapter: video.lm2:863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-863)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_6f60c16618fc31a5).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L619)
+- [`video\h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L581)
 
   ------------------------------------------------------------------------------
 
@@ -817,7 +817,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L619):**
+  **Call shape [`h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L581):**
 
   ```lm2
   video\h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader input_pNalUnit)
@@ -853,13 +853,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_pic_order_cnt.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.c&lang=en#line-80)
 
-  Source: [h264bsd_pic_order_cnt.c:50](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_pic_order_cnt.c#L50) · [h264bsd_pic_order_cnt.h:65](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_pic_order_cnt.h#L65)
+  Source: [h264bsd_pic_order_cnt.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.c&lang=en#line-50) · [h264bsd_pic_order_cnt.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.h&lang=en#line-65) · [LMX adapter: video.lm2:568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-568)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_f39c65f309ebcf44).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L943)
+- [`video\h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L907)
 
   ------------------------------------------------------------------------------
 
@@ -869,7 +869,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L943):**
+  **Call shape [`h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L907):**
 
   ```lm2
   video\h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
@@ -903,13 +903,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_pic_param_set.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.c&lang=en#line-90)
 
-  Source: [h264bsd_pic_param_set.c:59](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_pic_param_set.c#L59) · [h264bsd_pic_param_set.h:74](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_pic_param_set.h#L74)
+  Source: [h264bsd_pic_param_set.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.c&lang=en#line-59) · [h264bsd_pic_param_set.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.h&lang=en#line-74) · [LMX adapter: video.lm2:897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-897)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_be94eaeff1db64dd).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L873)
+- [`video\h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L836)
 
   ------------------------------------------------------------------------------
 
@@ -921,7 +921,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L873):**
+  **Call shape [`h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L836):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel input_nc input_maxNumCoeff)
@@ -948,17 +948,17 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_cavlc.c:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.c&lang=en#line-749)
 
-  Source: [h264bsd_cavlc.c:724](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_cavlc.c#L724) · [h264bsd_cavlc.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_cavlc.h#L52)
+  Source: [h264bsd_cavlc.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.c&lang=en#line-724) · [h264bsd_cavlc.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.h&lang=en#line-52) · [LMX adapter: video.lm2:821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-821)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_020e9d6074e0b5d6).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L1055)
+- [`video\h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L1021)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L1055):**
+  **Call shape [`h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L1021):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_pSeiMessage input_numSliceGroups)
@@ -982,13 +982,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_sei.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.c&lang=en#line-179)
 
-  Source: [h264bsd_sei.c:166](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_sei.c#L166) · [h264bsd_sei.h:246](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_sei.h#L246)
+  Source: [h264bsd_sei.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.c&lang=en#line-166) · [h264bsd_sei.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.h&lang=en#line-246) · [LMX adapter: video.lm2:1008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1008)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_797ef26fa893361f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L958)
+- [`video\h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L922)
 
   ------------------------------------------------------------------------------
 
@@ -998,7 +998,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L958):**
+  **Call shape [`h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L922):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
@@ -1026,13 +1026,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_seq_param_set.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=en#line-84)
 
-  Source: [h264bsd_seq_param_set.c:60](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_seq_param_set.c#L60) · [h264bsd_seq_param_set.h:81](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_seq_param_set.h#L81)
+  Source: [h264bsd_seq_param_set.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=en#line-60) · [h264bsd_seq_param_set.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.h&lang=en#line-81) · [LMX adapter: video.lm2:912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-912)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_e90b532a937a7790).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L1095)
+- [`video\h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L1062)
 
   ------------------------------------------------------------------------------
 
@@ -1041,7 +1041,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L1095):**
+  **Call shape [`h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L1062):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currImage input_pSliceHeader)
@@ -1076,13 +1076,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_slice_data.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=en#line-86)
 
-  Source: [h264bsd_slice_data.c:56](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_data.c#L56) · [h264bsd_slice_data.h:54](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_data.h#L54)
+  Source: [h264bsd_slice_data.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=en#line-56) · [h264bsd_slice_data.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.h&lang=en#line-54) · [LMX adapter: video.lm2:1047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1047)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_9ba2b212d6e708d9).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1270)
+- [`video\h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1240)
 
   ------------------------------------------------------------------------------
 
@@ -1090,7 +1090,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1270):**
+  **Call shape [`h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1240):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupChangeCycle input_picWidth input_picHeight)
@@ -1120,13 +1120,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_slice_group_map.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.c&lang=en#line-504)
 
-  Source: [h264bsd_slice_group_map.c:480](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_group_map.c#L480) · [h264bsd_slice_group_map.h:53](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_group_map.h#L53)
+  Source: [h264bsd_slice_group_map.c:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.c&lang=en#line-480) · [h264bsd_slice_group_map.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.h&lang=en#line-53) · [LMX adapter: video.lm2:1226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1226)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_b543ee9a4291dc61).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L1076)
+- [`video\h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L1042)
 
   ------------------------------------------------------------------------------
 
@@ -1135,7 +1135,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L1076):**
+  **Call shape [`h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L1042):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_pSeqParamSet input_pPicParamSet input_pNalUnit)
@@ -1162,13 +1162,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_slice_header.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-96)
 
-  Source: [h264bsd_slice_header.c:74](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L74) · [h264bsd_slice_header.h:135](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L135)
+  Source: [h264bsd_slice_header.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-74) · [h264bsd_slice_header.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-135) · [LMX adapter: video.lm2:1026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1026)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_c50b0b5fcf92f1b4).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1172)
+- [`video\h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1141)
 
   ------------------------------------------------------------------------------
 
@@ -1177,7 +1177,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1172):**
+  **Call shape [`h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1141):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
@@ -1201,13 +1201,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_vui.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.c&lang=en#line-82)
 
-  Source: [h264bsd_vui.c:63](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vui.c#L63) · [h264bsd_vui.h:127](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vui.h#L127)
+  Source: [h264bsd_vui.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.c&lang=en#line-63) · [h264bsd_vui.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.h&lang=en#line-127) · [LMX adapter: video.lm2:1130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1130)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_1617ef3ec9108f8f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1722)
+- [`video\h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1702)
 
   ------------------------------------------------------------------------------
 
@@ -1216,7 +1216,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1722):**
+  **Call shape [`h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1702):**
 
   ```lm2
   video\h264bsd\h264bsdDpbOutputPicture(input_dpb)
@@ -1234,15 +1234,15 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_dpb.c:1473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1473)
 
-  Source: [h264bsd_dpb.c:1460](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1460) · [h264bsd_dpb.h:143](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L143)
+  Source: [h264bsd_dpb.c:1460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1460) · [h264bsd_dpb.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-143) · [LMX adapter: video.lm2:1694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1694)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_56edf3d82b3b6999).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdDpbOutputPicture](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L143)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_dpb.h:143 (h264bsd: h264bsdDpbOutputPicture)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-143) · [LMX adapter: video.lm2:1694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1694)
 
-- [`video\h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L362)
+- [`video\h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L315)
 
-  **Call shape [`h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L362):**
+  **Call shape [`h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L315):**
 
   ```lm2
   video\h264bsd\h264bsdFilterPicture(input_image input_mb)
@@ -1250,17 +1250,17 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation — source variants:** [h264bsd_deblocking.c:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.c&lang=en#line-575) · [h264bsd_deblocking.c:1775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.c&lang=en#line-1775)
 
-  Source: [h264bsd_deblocking.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_deblocking.h#L52)
+  Source: [h264bsd_deblocking.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.h&lang=en#line-52) · [LMX adapter: video.lm2:309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-309)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_dc57902dcaabb57f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1864)
+- [`video\h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1844)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1864):**
+  **Call shape [`h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1844):**
 
   ```lm2
   video\h264bsd\h264bsdFlushBuffer(input_pStorage)
@@ -1283,13 +1283,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_decoder.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-834)
 
-  Source: [h264bsd_decoder.c:822](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L822) · [h264bsd_decoder.h:84](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L84)
+  Source: [h264bsd_decoder.c:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-822) · [h264bsd_decoder.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-84) · [LMX adapter: video.lm2:1839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_3f1b68bc2b3b62eb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdFlushBuffer](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L84)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_decoder.h:84 (h264bsd: h264bsdFlushBuffer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-84) · [LMX adapter: video.lm2:1839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1839)
 
-- [`video\h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1871)
+- [`video\h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1851)
 
   ------------------------------------------------------------------------------
 
@@ -1297,7 +1297,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1871):**
+  **Call shape [`h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1851):**
 
   ```lm2
   video\h264bsd\h264bsdFree(input_pStorage)
@@ -1321,13 +1321,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_decoder.c:1133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1133)
 
-  Source: [h264bsd_decoder.c:1115](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L1115) · [h264bsd_decoder.h:89](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L89)
+  Source: [h264bsd_decoder.c:1115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1115) · [h264bsd_decoder.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-89) · [LMX adapter: video.lm2:1839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_c7c21b60f0282daa).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdFree](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L89)
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_decoder.h:89 (h264bsd: h264bsdFree)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-89) · [LMX adapter: video.lm2:1839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1839)
 
-- [`video\h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L808)
+- [`video\h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L770)
 
   ------------------------------------------------------------------------------
 
@@ -1335,7 +1335,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L808):**
+  **Call shape [`h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L770):**
 
   ```lm2
   video\h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
@@ -1360,13 +1360,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_decoder.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-90)
 
-  Source: [h264bsd_decoder.c:71](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L71) · [h264bsd_decoder.h:64](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L64)
+  Source: [h264bsd_decoder.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-71) · [h264bsd_decoder.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-64) · [LMX adapter: video.lm2:761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-761)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_e999410b22010c2b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdInit](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L64)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_decoder.h:64 (h264bsd: h264bsdInit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-64) · [LMX adapter: video.lm2:761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-761)
 
-- [`video\h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1805)
+- [`video\h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1785)
 
   ------------------------------------------------------------------------------
 
@@ -1375,7 +1375,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1805):**
+  **Call shape [`h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1785):**
 
   ```lm2
   video\h264bsd\h264bsdIsEndOfPicture(input_pStorage)
@@ -1407,13 +1407,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_storage.c:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-528)
 
-  Source: [h264bsd_storage.c:501](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L501) · [h264bsd_storage.h:161](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L161)
+  Source: [h264bsd_storage.c:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-501) · [h264bsd_storage.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-161) · [LMX adapter: video.lm2:1769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1769)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_244dbf9ddb9f073f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1813)
+- [`video\h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1793)
 
   ------------------------------------------------------------------------------
 
@@ -1422,7 +1422,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1813):**
+  **Call shape [`h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1793):**
 
   ```lm2
   video\h264bsd\h264bsdIsStartOfPicture(input_pStorage)
@@ -1450,17 +1450,17 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_storage.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-486)
 
-  Source: [h264bsd_storage.c:463](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L463) · [h264bsd_storage.h:160](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L160)
+  Source: [h264bsd_storage.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-463) · [h264bsd_storage.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-160) · [LMX adapter: video.lm2:1769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1769)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_4f267c23a1fa8cd7).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1819)
+- [`video\h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1799)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1819):**
+  **Call shape [`h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1799):**
 
   ```lm2
   video\h264bsd\h264bsdMatrixCoefficients(input_pStorage)
@@ -1487,13 +1487,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_decoder.c:928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-928)
 
-  Source: [h264bsd_decoder.c:912](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L912) · [h264bsd_decoder.h:77](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L77)
+  Source: [h264bsd_decoder.c:912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-912) · [h264bsd_decoder.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-77) · [LMX adapter: video.lm2:1769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1769)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_18db15f107ca08ac).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdMatrixCoefficients](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L77)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_decoder.h:77 (h264bsd: h264bsdMatrixCoefficients)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-77) · [LMX adapter: video.lm2:1769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1769)
 
-- [`video\h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L738)
+- [`video\h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L700)
 
   ------------------------------------------------------------------------------
 
@@ -1502,7 +1502,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L738):**
+  **Call shape [`h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L700):**
 
   ```lm2
   video\h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -1529,13 +1529,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_decoder.c:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-599)
 
-  Source: [h264bsd_decoder.c:577](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L577) · [h264bsd_decoder.h:69](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L69)
+  Source: [h264bsd_decoder.c:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-577) · [h264bsd_decoder.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-69) · [LMX adapter: video.lm2:686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-686)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_c063a63c80af8cae).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdNextOutputPicture](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L69)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_decoder.h:69 (h264bsd: h264bsdNextOutputPicture)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-69) · [LMX adapter: video.lm2:686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-686)
 
-- [`video\h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L698)
+- [`video\h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L660)
 
   ------------------------------------------------------------------------------
 
@@ -1544,7 +1544,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L698):**
+  **Call shape [`h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L660):**
 
   ```lm2
   video\h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -1572,13 +1572,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_decoder.c:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-690)
 
-  Source: [h264bsd_decoder.c:668](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L668) · [h264bsd_decoder.h:71](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L71)
+  Source: [h264bsd_decoder.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-668) · [h264bsd_decoder.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-71) · [LMX adapter: video.lm2:646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-646)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_bf0a65bd2bc1c67e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdNextOutputPictureBGRA](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L71)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_decoder.h:71 (h264bsd: h264bsdNextOutputPictureBGRA)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-71) · [LMX adapter: video.lm2:646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-646)
 
-- [`video\h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L709)
+- [`video\h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L671)
 
   ------------------------------------------------------------------------------
 
@@ -1587,7 +1587,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L709):**
+  **Call shape [`h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L671):**
 
   ```lm2
   video\h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -1615,13 +1615,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_decoder.c:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-648)
 
-  Source: [h264bsd_decoder.c:626](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L626) · [h264bsd_decoder.h:70](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L70)
+  Source: [h264bsd_decoder.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-626) · [h264bsd_decoder.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-70) · [LMX adapter: video.lm2:646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-646)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_f7978bacba2f298c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdNextOutputPictureRGBA](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L70)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_decoder.h:70 (h264bsd: h264bsdNextOutputPictureRGBA)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-70) · [LMX adapter: video.lm2:646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-646)
 
-- [`video\h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L720)
+- [`video\h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L682)
 
   ------------------------------------------------------------------------------
 
@@ -1630,7 +1630,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L720):**
+  **Call shape [`h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L682):**
 
   ```lm2
   video\h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -1658,13 +1658,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_decoder.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-732)
 
-  Source: [h264bsd_decoder.c:710](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L710) · [h264bsd_decoder.h:72](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L72)
+  Source: [h264bsd_decoder.c:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-710) · [h264bsd_decoder.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-72) · [LMX adapter: video.lm2:646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-646)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_15de9c4d105ffd52).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdNextOutputPictureYCbCrA](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L72)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_decoder.h:72 (h264bsd: h264bsdNextOutputPictureYCbCrA)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-72) · [LMX adapter: video.lm2:646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-646)
 
-- [`video\h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1827)
+- [`video\h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1807)
 
   ------------------------------------------------------------------------------
 
@@ -1673,7 +1673,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1827):**
+  **Call shape [`h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1807):**
 
   ```lm2
   video\h264bsd\h264bsdPicHeight(input_pStorage)
@@ -1697,13 +1697,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_decoder.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-806)
 
-  Source: [h264bsd_decoder.c:787](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L787) · [h264bsd_decoder.h:75](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L75)
+  Source: [h264bsd_decoder.c:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-787) · [h264bsd_decoder.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-75) · [LMX adapter: video.lm2:1769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1769)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_286216f5492e4d39).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdPicHeight](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L75)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_decoder.h:75 (h264bsd: h264bsdPicHeight)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-75) · [LMX adapter: video.lm2:1769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1769)
 
-- [`video\h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1835)
+- [`video\h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1815)
 
   ------------------------------------------------------------------------------
 
@@ -1712,7 +1712,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1835):**
+  **Call shape [`h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1815):**
 
   ```lm2
   video\h264bsd\h264bsdPicWidth(input_pStorage)
@@ -1751,17 +1751,17 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_decoder.c:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-771)
 
-  Source: [h264bsd_decoder.c:752](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L752) · [h264bsd_decoder.h:74](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L74)
+  Source: [h264bsd_decoder.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-752) · [h264bsd_decoder.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-74) · [LMX adapter: video.lm2:1769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1769)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_6d5be7998ad2af01).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdPicWidth](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L74)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_decoder.h:74 (h264bsd: h264bsdPicWidth)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-74) · [LMX adapter: video.lm2:1769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1769)
 
-- [`video\h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1841)
+- [`video\h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1821)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1841):**
+  **Call shape [`h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1821):**
 
   ```lm2
   video\h264bsd\h264bsdProfile(input_pStorage)
@@ -1787,17 +1787,17 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_decoder.c:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1084)
 
-  Source: [h264bsd_decoder.c:1070](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L1070) · [h264bsd_decoder.h:86](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L86)
+  Source: [h264bsd_decoder.c:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1070) · [h264bsd_decoder.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-86) · [LMX adapter: video.lm2:1769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1769)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_615725e872c3fa2a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdProfile](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L86)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_decoder.h:86 (h264bsd: h264bsdProfile)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-86) · [LMX adapter: video.lm2:1769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1769)
 
-- [`video\h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L679)
+- [`video\h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L641)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L679):**
+  **Call shape [`h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L641):**
 
   ```lm2
   video\h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHeight)
@@ -1824,20 +1824,20 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_decoder.c:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1019)
 
-  Source: [h264bsd_decoder.c:1003](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L1003) · [h264bsd_decoder.h:80](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L80)
+  Source: [h264bsd_decoder.c:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1003) · [h264bsd_decoder.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-80) · [LMX adapter: video.lm2:632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-632)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_183b82f896aae20d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdSampleAspectRatio](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L80)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_decoder.h:80 (h264bsd: h264bsdSampleAspectRatio)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-80) · [LMX adapter: video.lm2:632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-632)
 
-- [`video\h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L404)
+- [`video\h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L357)
 
   ------------------------------------------------------------------------------
 
   **Result:** none
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L404):**
+  **Call shape [`h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L357):**
 
   ```lm2
   video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
@@ -1862,13 +1862,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_util.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-265)
 
-  Source: [h264bsd_util.c:248](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.c#L248) · [h264bsd_util.h:176](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L176)
+  Source: [h264bsd_util.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-248) · [h264bsd_util.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-176) · [LMX adapter: video.lm2:349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-349)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_01bb584f85f220df).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1892)
+- [`video\h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1872)
 
   ------------------------------------------------------------------------------
 
@@ -1876,7 +1876,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1892):**
+  **Call shape [`h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1872):**
 
   ```lm2
   video\h264bsd\h264bsdShutdown(input_pStorage)
@@ -1898,13 +1898,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_decoder.c:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-534)
 
-  Source: [h264bsd_decoder.c:517](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L517) · [h264bsd_decoder.h:67](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L67)
+  Source: [h264bsd_decoder.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-517) · [h264bsd_decoder.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-67) · [LMX adapter: video.lm2:1839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_f9ff8ff378b7025d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdShutdown](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L67)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_decoder.h:67 (h264bsd: h264bsdShutdown)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-67) · [LMX adapter: video.lm2:1839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1839)
 
-- [`video\h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1855)
+- [`video\h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1835)
 
   ------------------------------------------------------------------------------
 
@@ -1913,7 +1913,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1855):**
+  **Call shape [`h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1835):**
 
   ```lm2
   video\h264bsd\h264bsdVideoRange(input_pStorage)
@@ -1934,13 +1934,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_decoder.c:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-893)
 
-  Source: [h264bsd_decoder.c:877](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L877) · [h264bsd_decoder.h:76](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L76)
+  Source: [h264bsd_decoder.c:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-877) · [h264bsd_decoder.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-76) · [LMX adapter: video.lm2:1769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1769)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_2dfffe7cd461e528).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdVideoRange](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L76)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_decoder.h:76 (h264bsd: h264bsdVideoRange)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=en#line-76) · [LMX adapter: video.lm2:1769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1769)
 
-- [`video\h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L375)
+- [`video\h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L328)
 
   ------------------------------------------------------------------------------
 
@@ -1948,7 +1948,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L375):**
+  **Call shape [`h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L328):**
 
   ```lm2
   video\h264bsd\h264bsdWriteMacroblock(input_image input_data)
@@ -1974,13 +1974,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_image.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=en#line-81)
 
-  Source: [h264bsd_image.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_image.c#L61) · [h264bsd_image.h:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_image.h#L61)
+  Source: [h264bsd_image.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=en#line-61) · [h264bsd_image.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.h&lang=en#line-61) · [LMX adapter: video.lm2:320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_d31a2e527fceba26).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L421)
+- [`video\h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L374)
 
   ------------------------------------------------------------------------------
 
@@ -1988,7 +1988,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L421):**
+  **Call shape [`h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L374):**
 
   ```lm2
   video\h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_residual)
@@ -2019,20 +2019,20 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [h264bsd_image.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=en#line-172)
 
-  Source: [h264bsd_image.c:147](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_image.c#L147) · [h264bsd_image.h:64](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_image.h#L64)
+  Source: [h264bsd_image.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=en#line-147) · [h264bsd_image.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.h&lang=en#line-64) · [LMX adapter: video.lm2:362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-362)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_15865c2a605ca3ba).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2780)
+- [`video\nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2761)
 
   Seek to `offset.` Stream will seek directly to offset. Must be used to seek to the start of a cluster; the parser will not be able to understand other offsets.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2780):**
+  **Call shape [`nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2761):**
 
   ```lm2
   video\nestegg\nestegg_offset_seek(input_context input_offset)
@@ -2040,13 +2040,13 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [nestegg.c:2869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2869)
 
-  Source: [nestegg.h:272](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L272) · [nestegg.h:279](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L279)
+  Source: [nestegg.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-272) · [LMX adapter: video.lm2:2751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2751) · [nestegg.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-279) · [LMX adapter: video.lm2:2751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2751)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_b8c46b23489e6e1d).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_offset_seek](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L279)
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:279 (nestegg: nestegg_offset_seek)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-279) · [LMX adapter: video.lm2:2751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2751)
 
-- [`video\nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L3071)
+- [`video\nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L3052)
 
   Query the keyframe status for a given packet.
 
@@ -2055,7 +2055,7 @@ A container is first split into streams and packets; a decoder then receives com
   #NESTEGG_PACKET_HAS_KEYFRAME_UNKNOWN Unknown packet keyframe content.
   -1 Error.
 
-  **Call shape [`nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L3071):**
+  **Call shape [`nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L3052):**
 
   ```lm2
   video\nestegg\nestegg_packet_has_keyframe(input_packet)
@@ -2063,20 +2063,20 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [nestegg.c:3775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3775)
 
-  Source: [nestegg.h:425](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L425) · [nestegg.h:431](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L431)
+  Source: [nestegg.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-425) · [LMX adapter: video.lm2:3033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3033) · [nestegg.h:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-431) · [LMX adapter: video.lm2:3033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3033)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_f1fc0486dabc6791).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_packet_has_keyframe](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L431)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:431 (nestegg: nestegg_packet_has_keyframe)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-431) · [LMX adapter: video.lm2:3033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3033)
 
-- [`video\nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2718)
+- [`video\nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2699)
 
   Read total frame count for a track without affecting current parser state.\ This MUST be called before any call to nestegg_read_packet!
 
   **Result:** 0         Success.
   -1        Error.
 
-  **Call shape [`nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2718):**
+  **Call shape [`nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2699):**
 
   ```lm2
   video\nestegg\nestegg_read_total_frames_count(input_context input_frames_out)
@@ -2084,20 +2084,20 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [nestegg.c:4235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-4235)
 
-  Source: [nestegg.h:413](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L413) · [nestegg.h:419](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L419)
+  Source: [nestegg.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-413) · [LMX adapter: video.lm2:2689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2689) · [nestegg.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-419) · [LMX adapter: video.lm2:2689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2689)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_2aefd2c70e0dc63b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_read_total_frames_count](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L419)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:419 (nestegg: nestegg_read_total_frames_count)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-419) · [LMX adapter: video.lm2:2689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2689)
 
-- [`video\nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2920)
+- [`video\nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2901)
 
   Seek `track` to `tstamp.` Stream seek will terminate at the earliest key point in the stream at or before `tstamp.` Other tracks in the stream will output packets with unspecified but nearby timestamps.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2920):**
+  **Call shape [`nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2901):**
 
   ```lm2
   video\nestegg\nestegg_track_seek(input_context input_track input_tstamp)
@@ -2105,83 +2105,83 @@ A container is first split into streams and packets; a decoder then receives com
 
   **C implementation:** [nestegg.c:2888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2888)
 
-  Source: [nestegg.h:281](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L281) · [nestegg.h:289](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L289)
+  Source: [nestegg.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-281) · [LMX adapter: video.lm2:2889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2889) · [nestegg.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-289) · [LMX adapter: video.lm2:2889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2889)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_3e7869317e00aff3).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_track_seek](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L289)
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:289 (nestegg: nestegg_track_seek)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-289) · [LMX adapter: video.lm2:2889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2889)
 
-- [`video\plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3793)
+- [`video\plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3788)
 
   Decode and return one "frame" of audio and advance the internal time by (PLM_AUDIO_SAMPLES_PER_FRAME/samplerate) seconds. The returned samples_t is valid until the next call of plm_audio_decode() or until the audio decoder is destroyed.
 
-  **Call shape [`plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3793):**
+  **Call shape [`plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3788):**
 
   ```lm2
   video\pl_mpeg\plm_audio_decode(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:3954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3954)
+  **Implementation in header:** [pl_mpeg.h:3954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3954) · [LMX adapter: video.lm2:3780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3780)
 
-  Source: [pl_mpeg.h:803](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L803) · [pl_mpeg.h:808](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L808)
+  Source: [pl_mpeg.h:803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-803) · [LMX adapter: video.lm2:3780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3780) · [pl_mpeg.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-808) · [LMX adapter: video.lm2:3780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3780)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_95a5e52f740a3bf3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_audio_decode](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L808)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:808 (pl_mpeg: plm_audio_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-808) · [LMX adapter: video.lm2:3780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3780)
 
-- [`video\plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3446)
+- [`video\plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3439)
 
   Advance the internal timer by seconds and decode video/audio up to this time. This will call the video_decode_callback and audio_decode_callback any number of times. A frame-skip is not implemented, i.e. everything up to current time will be decoded.
 
-  **Call shape [`plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3446):**
+  **Call shape [`plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3439):**
 
   ```lm2
   video\pl_mpeg\plm_decode(input_self input_seconds)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1132)
+  **Implementation in header:** [pl_mpeg.h:1132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1132) · [LMX adapter: video.lm2:3430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3430)
 
-  Source: [pl_mpeg.h:417](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L417) · [pl_mpeg.h:422](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L422)
+  Source: [pl_mpeg.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-417) · [LMX adapter: video.lm2:3430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3430) · [pl_mpeg.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-422) · [LMX adapter: video.lm2:3430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3430)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_aa7d79717a64849e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_decode](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L422)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:422 (pl_mpeg: plm_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-422) · [LMX adapter: video.lm2:3430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3430)
 
-- [`video\plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L4043)
+- [`video\plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L4045)
 
   Decode and return one audio frame. Returns NULL if no frame could be decoded (either because the source ended or data is corrupt). If you only want to decode audio, you should disable video via plm_set_video_enabled(). The returned plm_samples_t is valid until the next call to plm_decode_audio() or until plm_destroy() is called.
 
-  **Call shape [`plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L4043):**
+  **Call shape [`plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L4045):**
 
   ```lm2
   video\pl_mpeg\plm_decode_audio(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1210)
+  **Implementation in header:** [pl_mpeg.h:1210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1210) · [LMX adapter: video.lm2:4037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4037)
 
-  Source: [pl_mpeg.h:434](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L434) · [pl_mpeg.h:440](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L440)
+  Source: [pl_mpeg.h:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-434) · [LMX adapter: video.lm2:4037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4037) · [pl_mpeg.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-440) · [LMX adapter: video.lm2:4037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4037)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_1c6c3518f9407bc7).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_decode_audio](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L440)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:440 (pl_mpeg: plm_decode_audio)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-440) · [LMX adapter: video.lm2:4037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4037)
 
-- [`video\plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L4031)
+- [`video\plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L4033)
 
   Decode and return one video frame. Returns NULL if no frame could be decoded (either because the source ended or data is corrupt). If you only want to decode video, you should disable audio via plm_set_audio_enabled(). The returned plm_frame_t is valid until the next call to plm_decode_video() or until plm_destroy() is called.
 
-  **Call shape [`plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L4031):**
+  **Call shape [`plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L4033):**
 
   ```lm2
   video\pl_mpeg\plm_decode_video(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1191)
+  **Implementation in header:** [pl_mpeg.h:1191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1191) · [LMX adapter: video.lm2:4025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4025)
 
-  Source: [pl_mpeg.h:425](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L425) · [pl_mpeg.h:431](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L431)
+  Source: [pl_mpeg.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-425) · [LMX adapter: video.lm2:4025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4025) · [pl_mpeg.h:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-431) · [LMX adapter: video.lm2:4025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4025)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_f4c6954f369e424b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_decode_video](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L431)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:431 (pl_mpeg: plm_decode_video)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-431) · [LMX adapter: video.lm2:4025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4025)
 
 - [`video\plm_demux_decode`](../../docs/core_catalog/bindings/video.lm2#L3903)
 
@@ -2193,113 +2193,113 @@ A container is first split into streams and packets; a decoder then receives com
   video\pl_mpeg\plm_demux_decode(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:2175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2175)
+  **Implementation in header:** [pl_mpeg.h:2175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2175) · [LMX adapter: video.lm2:3895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3895)
 
-  Source: [pl_mpeg.h:664](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L664) · [pl_mpeg.h:667](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L667)
+  Source: [pl_mpeg.h:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-664) · [LMX adapter: video.lm2:3895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3895) · [pl_mpeg.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-667) · [LMX adapter: video.lm2:3895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3895)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_220995e7c0276685).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_demux_decode](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L667)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:667 (pl_mpeg: plm_demux_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-667) · [LMX adapter: video.lm2:3895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3895)
 
-- [`video\plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L3335)
+- [`video\plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L3325)
 
   Seek to a packet of the specified type with a PTS just before specified time. If force_intra is TRUE, only packets containing an intra frame will be considered - this only makes sense when the type is PLM_DEMUX_PACKET_VIDEO_1. Note that the specified time is considered 0-based, regardless of the first PTS in the data source.
 
-  **Call shape [`plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L3335):**
+  **Call shape [`plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L3325):**
 
   ```lm2
   video\pl_mpeg\plm_demux_seek(input_self input_time input_type input_force_intra)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:2032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2032)
+  **Implementation in header:** [pl_mpeg.h:2032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2032) · [LMX adapter: video.lm2:3308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3308)
 
-  Source: [pl_mpeg.h:642](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L642) · [pl_mpeg.h:648](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L648)
+  Source: [pl_mpeg.h:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-642) · [LMX adapter: video.lm2:3308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3308) · [pl_mpeg.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-648) · [LMX adapter: video.lm2:3308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3308)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_90e1f437cf511582).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_demux_seek](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L648)
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:648 (pl_mpeg: plm_demux_seek)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-648) · [LMX adapter: video.lm2:3308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3308)
 
-- [`video\plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L3383)
+- [`video\plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L3376)
 
-  **Call shape [`plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L3383):**
+  **Call shape [`plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L3376):**
 
   ```lm2
   video\pl_mpeg\plm_frame_to_abgr(input_frame input_dest input_stride)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:3646 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3646) · [macro body: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613)
+  **Implementation in header:** [pl_mpeg.h:3646 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3646) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368) · [macro body: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368)
 
-  Source: [pl_mpeg.h:752](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L752)
+  Source: [pl_mpeg.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-752) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_b1002f651a6d421f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_frame_to_abgr](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L752)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:752 (pl_mpeg: plm_frame_to_abgr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-752) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368)
 
-- [`video\plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L3390)
+- [`video\plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L3383)
 
-  **Call shape [`plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L3390):**
+  **Call shape [`plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L3383):**
 
   ```lm2
   video\pl_mpeg\plm_frame_to_argb(input_frame input_dest input_stride)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:3645 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3645) · [macro body: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613)
+  **Implementation in header:** [pl_mpeg.h:3645 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3645) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368) · [macro body: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368)
 
-  Source: [pl_mpeg.h:751](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L751)
+  Source: [pl_mpeg.h:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-751) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_2855ef61a6a164ea).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_frame_to_argb](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L751)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:751 (pl_mpeg: plm_frame_to_argb)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-751) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368)
 
-- [`video\plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L3397)
+- [`video\plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L3390)
 
-  **Call shape [`plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L3397):**
+  **Call shape [`plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L3390):**
 
   ```lm2
   video\pl_mpeg\plm_frame_to_bgr(input_frame input_dest input_stride)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:3642 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3642) · [macro body: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613)
+  **Implementation in header:** [pl_mpeg.h:3642 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3642) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368) · [macro body: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368)
 
-  Source: [pl_mpeg.h:748](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L748)
+  Source: [pl_mpeg.h:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-748) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_69a55a427504b5d9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_frame_to_bgr](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L748)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:748 (pl_mpeg: plm_frame_to_bgr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-748) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368)
 
-- [`video\plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L3404)
+- [`video\plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L3397)
 
-  **Call shape [`plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L3404):**
+  **Call shape [`plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L3397):**
 
   ```lm2
   video\pl_mpeg\plm_frame_to_bgra(input_frame input_dest input_stride)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:3644 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3644) · [macro body: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613)
+  **Implementation in header:** [pl_mpeg.h:3644 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3644) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368) · [macro body: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368)
 
-  Source: [pl_mpeg.h:750](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L750)
+  Source: [pl_mpeg.h:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-750) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_5008a17da6722f8b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_frame_to_bgra](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L750)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:750 (pl_mpeg: plm_frame_to_bgra)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-750) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368)
 
-- [`video\plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L3415)
+- [`video\plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L3408)
 
   Convert the YCrCb data of a frame into interleaved R G B data. The stride specifies the width in bytes of the destination buffer. I.e. the number of bytes from one line to the next. The stride must be at least (frame->width * bytes_per_pixel). The buffer pointed to by *dest must have a size of at least (stride * frame->height). Note that the alpha component of the dest buffer is always left untouched.
 
-  **Call shape [`plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L3415):**
+  **Call shape [`plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L3408):**
 
   ```lm2
   video\pl_mpeg\plm_frame_to_rgb(input_frame input_dest input_stride)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:3641 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3641) · [macro body: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613)
+  **Implementation in header:** [pl_mpeg.h:3641 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3641) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368) · [macro body: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368)
 
-  Source: [pl_mpeg.h:740](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L740) · [pl_mpeg.h:747](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L747)
+  Source: [pl_mpeg.h:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-740) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368) · [pl_mpeg.h:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-747) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_28c98a79871b5fe4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_frame_to_rgb](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L747)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:747 (pl_mpeg: plm_frame_to_rgb)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-747) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368)
 
   <a id="scenario-more_systems_plmpeg_yuv_rgb"></a>
   **Convert luma and chroma planes into RGB**
@@ -2349,45 +2349,45 @@ A container is first split into streams and packets; a decoder then receives com
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_plmpeg_yuv_rgb.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_plmpeg_yuv_rgb.lm3&lang=en&ref=main#line-1)
 
-- [`video\plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3422)
+- [`video\plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3415)
 
-  **Call shape [`plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3422):**
+  **Call shape [`plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3415):**
 
   ```lm2
   video\pl_mpeg\plm_frame_to_rgba(input_frame input_dest input_stride)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:3643 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3643) · [macro body: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613)
+  **Implementation in header:** [pl_mpeg.h:3643 (macro)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3643) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368) · [macro body: pl_mpeg.h:3613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368)
 
-  Source: [pl_mpeg.h:749](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L749)
+  Source: [pl_mpeg.h:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-749) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_1da46370362eaf4c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_frame_to_rgba](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L749)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:749 (pl_mpeg: plm_frame_to_rgba)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-749) · [LMX adapter: video.lm2:3368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3368)
 
-- [`video\plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3943)
+- [`video\plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3945)
 
   Get the framerate of the video stream in frames per second.
 
-  **Call shape [`plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3943):**
+  **Call shape [`plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3945):**
 
   ```lm2
   video\pl_mpeg\plm_get_framerate(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1058)
+  **Implementation in header:** [pl_mpeg.h:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1058) · [LMX adapter: video.lm2:3925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3925)
 
-  Source: [pl_mpeg.h:341](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L341) · [pl_mpeg.h:343](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L343)
+  Source: [pl_mpeg.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-341) · [LMX adapter: video.lm2:3925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3925) · [pl_mpeg.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-343) · [LMX adapter: video.lm2:3925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3925)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_e102b3d5fc5245b0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_get_framerate](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L343)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:343 (pl_mpeg: plm_get_framerate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-343) · [LMX adapter: video.lm2:3925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3925)
 
-- [`video\plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3464)
+- [`video\plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3457)
 
   Seek to the specified time, clamped between 0 -- duration. This can only be used when the underlying plm_buffer is seekable, i.e. for files, fixed memory buffers or _for_appending buffers. If seek_exact is TRUE this will seek to the exact time, otherwise it will seek to the last intra frame just before the desired time.
 
-  **Call shape [`plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3464):**
+  **Call shape [`plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3457):**
 
   ```lm2
   video\pl_mpeg\plm_seek(input_self input_time input_seek_exact)
@@ -2404,103 +2404,103 @@ A container is first split into streams and packets; a decoder then receives com
 
   </details>
 
-  **Implementation in header:** [pl_mpeg.h:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1330)
+  **Implementation in header:** [pl_mpeg.h:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1330) · [LMX adapter: video.lm2:3444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3444)
 
-  Source: [pl_mpeg.h:443](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L443) · [pl_mpeg.h:456](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L456)
+  Source: [pl_mpeg.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-443) · [LMX adapter: video.lm2:3444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3444) · [pl_mpeg.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-456) · [LMX adapter: video.lm2:3444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3444)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_f2ba0036b618aae1).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_seek](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L456)
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:456 (pl_mpeg: plm_seek)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-456) · [LMX adapter: video.lm2:3444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3444)
 
-- [`video\plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3479)
+- [`video\plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3472)
 
   Similar to plm_seek(), but will not call the video_decode_callback, audio_decode_callback or make any attempts to sync audio. Returns the found frame or NULL if no frame could be found.
 
-  **Call shape [`plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3479):**
+  **Call shape [`plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3472):**
 
   ```lm2
   video\pl_mpeg\plm_seek_frame(input_self input_time input_seek_exact)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1275)
+  **Implementation in header:** [pl_mpeg.h:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1275) · [LMX adapter: video.lm2:3461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3461)
 
-  Source: [pl_mpeg.h:459](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L459) · [pl_mpeg.h:463](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L463)
+  Source: [pl_mpeg.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-459) · [LMX adapter: video.lm2:3461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3461) · [pl_mpeg.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-463) · [LMX adapter: video.lm2:3461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3461)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_14d9f1531c40c96c).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_seek_frame](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L463)
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:463 (pl_mpeg: plm_seek_frame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-463) · [LMX adapter: video.lm2:3461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3461)
 
-- [`video\plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3532)
+- [`video\plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3525)
 
   Set the callback for decoded audio samples used with plm_decode(). If no callback is set, audio data will be ignored and not be decoded. The *user Parameter will be passed to your callback.
 
-  **Call shape [`plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3532):**
+  **Call shape [`plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3525):**
 
   ```lm2
   video\pl_mpeg\plm_set_audio_decode_callback(input_self input_fp input_user)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1127)
+  **Implementation in header:** [pl_mpeg.h:1127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1127) · [LMX adapter: video.lm2:3515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3515)
 
-  Source: [pl_mpeg.h:410](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L410) · [pl_mpeg.h:414](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L414)
+  Source: [pl_mpeg.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-410) · [LMX adapter: video.lm2:3515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3515) · [pl_mpeg.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-414) · [LMX adapter: video.lm2:3515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_977bdad319c83b6b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_set_audio_decode_callback](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L414)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:414 (pl_mpeg: plm_set_audio_decode_callback)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-414) · [LMX adapter: video.lm2:3515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3515)
 
-- [`video\plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3547)
+- [`video\plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3540)
 
   Set the callback for decoded video frames used with plm_decode(). If no callback is set, video data will be ignored and not be decoded. The *user Parameter will be passed to your callback.
 
-  **Call shape [`plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3547):**
+  **Call shape [`plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3540):**
 
   ```lm2
   video\pl_mpeg\plm_set_video_decode_callback(input_self input_fp input_user)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1122)
+  **Implementation in header:** [pl_mpeg.h:1122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1122) · [LMX adapter: video.lm2:3530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3530)
 
-  Source: [pl_mpeg.h:403](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L403) · [pl_mpeg.h:407](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L407)
+  Source: [pl_mpeg.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-403) · [LMX adapter: video.lm2:3530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3530) · [pl_mpeg.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-407) · [LMX adapter: video.lm2:3530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3530)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_f3f3fd7d4a3f17e4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_set_video_decode_callback](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L407)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:407 (pl_mpeg: plm_set_video_decode_callback)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-407) · [LMX adapter: video.lm2:3530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3530)
 
-- [`video\plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L4118)
+- [`video\plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L4120)
 
   Decode and return one frame of video and advance the internal time by 1/framerate seconds. The returned frame_t is valid until the next call of plm_video_decode() or until the video decoder is destroyed.
 
-  **Call shape [`plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L4118):**
+  **Call shape [`plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L4120):**
 
   ```lm2
   video\pl_mpeg\plm_video_decode(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:2855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2855)
+  **Implementation in header:** [pl_mpeg.h:2855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2855) · [LMX adapter: video.lm2:4113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4113)
 
-  Source: [pl_mpeg.h:733](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L733) · [pl_mpeg.h:737](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L737)
+  Source: [pl_mpeg.h:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-733) · [LMX adapter: video.lm2:4113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4113) · [pl_mpeg.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-737) · [LMX adapter: video.lm2:4113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4113)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_290974573333634c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_video_decode](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L737)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:737 (pl_mpeg: plm_video_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-737) · [LMX adapter: video.lm2:4113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4113)
 
-- [`video\plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L4069)
+- [`video\plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L4071)
 
   Get the framerate in frames per second.
 
-  **Call shape [`plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L4069):**
+  **Call shape [`plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L4071):**
 
   ```lm2
   video\pl_mpeg\plm_video_get_framerate(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:2806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2806)
+  **Implementation in header:** [pl_mpeg.h:2806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2806) · [LMX adapter: video.lm2:4065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4065)
 
-  Source: [pl_mpeg.h:692](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L692) · [pl_mpeg.h:694](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L694)
+  Source: [pl_mpeg.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-692) · [LMX adapter: video.lm2:4065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4065) · [pl_mpeg.h:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-694) · [LMX adapter: video.lm2:4065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4065)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_750e93cb9e6d0a73).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_video_get_framerate](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L694)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:694 (pl_mpeg: plm_video_get_framerate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-694) · [LMX adapter: video.lm2:4065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4065)
 
 <a id="purpose-encoding"></a>
 ## Encoding
@@ -2513,14 +2513,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 | `frame` | Input frame with YUV-plane pointers and row strides. |
 | `coded_data`, `sizeof_coded_data` | Destinations for encoded-data address and byte size. |
 
-- [`video\H264E_encode`](../../docs/core_catalog/bindings/video.lm2#L2427)
+- [`video\H264E_encode`](../../docs/core_catalog/bindings/video.lm2#L2408)
 
   Encode single video frame
 
   **Result:** -zero in case of success
   -error code (H264E_STATUS_*), if fails
 
-  **Call shape [`H264E_encode`](../../docs/core_catalog/bindings/video.lm2#L2427):**
+  **Call shape [`H264E_encode`](../../docs/core_catalog/bindings/video.lm2#L2408):**
 
   ```lm2
   video\minih264\H264E_encode(input_enc input_scratch input_run_param input_frame input_coded_data input_sizeof_coded_data)
@@ -2545,13 +2545,13 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   </details>
 
-  **Implementation in header:** [minih264e.h:11464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11464)
+  **Implementation in header:** [minih264e.h:11464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11464) · [LMX adapter: video.lm2:2391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2391)
 
-  Source: [minih264e.h:282](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L282) · [minih264e.h:291](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L291)
+  Source: [minih264e.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-282) · [LMX adapter: video.lm2:2391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2391) · [minih264e.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-291) · [LMX adapter: video.lm2:2391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2391)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minih264.md#method-capi_dc0749b163baf200).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: minih264: H264E_encode](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L291)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: minih264e.h:291 (minih264: H264E_encode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-291) · [LMX adapter: video.lm2:2391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2391)
 
 <a id="purpose-demux"></a>
 ## Streams and containers
@@ -2565,7 +2565,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 | `fp`, `fh`, `close_when_done`, `destroy_when_done` | Open file/buffer and flags assigning cleanup responsibility to the stream object. |
 | `numBits`, `pStrmData` | H.264 bitstream and number of bits to read/skip. |
 
-- [`video\h264bsdExtractNalUnit`](../../docs/core_catalog/bindings/video.lm2#L1602)
+- [`video\h264bsdExtractNalUnit`](../../docs/core_catalog/bindings/video.lm2#L1572)
 
   ------------------------------------------------------------------------------
 
@@ -2574,7 +2574,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdExtractNalUnit`](../../docs/core_catalog/bindings/video.lm2#L1602):**
+  **Call shape [`h264bsdExtractNalUnit`](../../docs/core_catalog/bindings/video.lm2#L1572):**
 
   ```lm2
   video\h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData input_readBytes)
@@ -2608,13 +2608,13 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [h264bsd_byte_stream.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.c&lang=en#line-81)
 
-  Source: [h264bsd_byte_stream.c:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_byte_stream.c#L52) · [h264bsd_byte_stream.h:51](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_byte_stream.h#L51)
+  Source: [h264bsd_byte_stream.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.c&lang=en#line-52) · [h264bsd_byte_stream.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.h&lang=en#line-51) · [LMX adapter: video.lm2:1558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1558)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_425f413b59555bf9).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L1187)
+- [`video\h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L1156)
 
   ------------------------------------------------------------------------------
 
@@ -2623,7 +2623,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L1187):**
+  **Call shape [`h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L1156):**
 
   ```lm2
   video\h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
@@ -2648,13 +2648,13 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [h264bsd_stream.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-189)
 
-  Source: [h264bsd_stream.c:169](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.c#L169) · [h264bsd_stream.h:63](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.h#L63)
+  Source: [h264bsd_stream.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-169) · [h264bsd_stream.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=en#line-63) · [LMX adapter: video.lm2:1146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1146)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_8868a3288054e45a).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L1196)
+- [`video\h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L1165)
 
   ------------------------------------------------------------------------------
 
@@ -2663,7 +2663,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L1196):**
+  **Call shape [`h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L1165):**
 
   ```lm2
   video\h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
@@ -2688,13 +2688,13 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [h264bsd_stream.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-73)
 
-  Source: [h264bsd_stream.c:53](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.c#L53) · [h264bsd_stream.h:59](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.h#L59)
+  Source: [h264bsd_stream.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-53) · [h264bsd_stream.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=en#line-59) · [LMX adapter: video.lm2:1146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1146)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_d9def4e63af4b46b).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1905)
+- [`video\h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1885)
 
   ------------------------------------------------------------------------------
 
@@ -2703,7 +2703,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1905):**
+  **Call shape [`h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1885):**
 
   ```lm2
   video\h264bsd\h264bsdIsByteAligned(input_arg1)
@@ -2727,17 +2727,17 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [h264bsd_stream.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-230)
 
-  Source: [h264bsd_stream.c:211](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.c#L211) · [h264bsd_stream.h:65](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.h#L65)
+  Source: [h264bsd_stream.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-211) · [h264bsd_stream.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=en#line-65) · [LMX adapter: video.lm2:1877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1877)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_9d64f73680fc2cfa).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1313)
+- [`video\h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1283)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1313):**
+  **Call shape [`h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1283):**
 
   ```lm2
   video\h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA input_yA input_partX input_partY input_partWidth input_partHeight)
@@ -2775,13 +2775,13 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [h264bsd_reconstruct.c:1818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1818)
 
-  Source: [h264bsd_reconstruct.c:1793](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L1793) · [h264bsd_reconstruct.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L52)
+  Source: [h264bsd_reconstruct.c:1793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1793) · [h264bsd_reconstruct.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-52) · [LMX adapter: video.lm2:1262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_e25035e4e205a74f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdPredictSamples](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L52)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_reconstruct.h:52 (h264bsd: h264bsdPredictSamples)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-52) · [LMX adapter: video.lm2:1262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1262)
 
-- [`video\h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1916)
+- [`video\h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1896)
 
   ------------------------------------------------------------------------------
 
@@ -2789,7 +2789,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1916):**
+  **Call shape [`h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1896):**
 
   ```lm2
   video\h264bsd\h264bsdShowBits32(input_pStrmData)
@@ -2817,17 +2817,17 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [h264bsd_stream.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-116)
 
-  Source: [h264bsd_stream.c:94](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.c#L94) · [h264bsd_stream.h:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.h#L61)
+  Source: [h264bsd_stream.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-94) · [h264bsd_stream.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=en#line-61) · [LMX adapter: video.lm2:1889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1889)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_8e743eec98933d86).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2336)
+- [`video\jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2317)
 
   To get a header file for this, either cut and paste the header, or create jo_mpeg.h, #define JO_MPEG_HEADER_FILE_ONLY, and then include jo_mpeg.c from it.
 
-  **Call shape [`jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2336):**
+  **Call shape [`jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2317):**
 
   ```lm2
   video\jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_fps)
@@ -2840,7 +2840,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   </details>
 
-  Source: [jo_mpeg.cpp:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mpeg/jo_mpeg.cpp#L39) · [jo_mpeg.cpp:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mpeg/jo_mpeg.cpp#L44)
+  Source: [jo_mpeg.cpp:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_mpeg%2Fjo_mpeg.cpp&lang=en#line-39) · [jo_mpeg.cpp:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_mpeg%2Fjo_mpeg.cpp&lang=en#line-44)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_jo_mpeg.md#method-capi_4b1df25f0240a045).
 
@@ -2902,11 +2902,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mpeg_gray_clip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mpeg_gray_clip.lm3&lang=en&ref=main#line-1)
 
-- [`video\nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L3080)
+- [`video\nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L3061)
 
   Destroy a nestegg_packet and free associated memory.
 
-  **Call shape [`nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L3080):**
+  **Call shape [`nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L3061):**
 
   ```lm2
   video\nestegg\nestegg_free_packet(input_packet)
@@ -2914,20 +2914,20 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:3761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3761)
 
-  Source: [nestegg.h:421](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L421) · [nestegg.h:423](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L423)
+  Source: [nestegg.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-421) · [LMX adapter: video.lm2:3056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3056) · [nestegg.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-423) · [LMX adapter: video.lm2:3056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3056)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_143237ad0fb250a4).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_free_packet](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L423)
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:423 (nestegg: nestegg_free_packet)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-423) · [LMX adapter: video.lm2:3056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3056)
 
-- [`video\nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2642)
+- [`video\nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2623)
 
   Get a pointer to additional data with identifier `id` of additional packet data. If `id` isn't present in the packet, returns -1.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2642):**
+  **Call shape [`nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2623):**
 
   ```lm2
   video\nestegg\nestegg_packet_additional_data(input_packet input_id input_data input_length)
@@ -2935,20 +2935,20 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:3854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3854)
 
-  Source: [nestegg.h:472](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L472) · [nestegg.h:482](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L482)
+  Source: [nestegg.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-472) · [LMX adapter: video.lm2:2607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2607) · [nestegg.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-482) · [LMX adapter: video.lm2:2607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2607)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_9def6d9d2205e8dc).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_packet_additional_data](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L482)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:482 (nestegg: nestegg_packet_additional_data)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-482) · [LMX adapter: video.lm2:2607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2607)
 
-- [`video\nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2581)
+- [`video\nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2562)
 
   Query the number of data chunks contained in `packet.`
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2581):**
+  **Call shape [`nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2562):**
 
   ```lm2
   video\nestegg\nestegg_packet_count(input_packet input_count)
@@ -2956,20 +2956,20 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:3829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3829)
 
-  Source: [nestegg.h:454](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L454) · [nestegg.h:459](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L459)
+  Source: [nestegg.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-454) · [LMX adapter: video.lm2:2553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2553) · [nestegg.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-459) · [LMX adapter: video.lm2:2553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2553)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_4c74fcf8cb812ce7).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_packet_count](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L459)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:459 (nestegg: nestegg_packet_count)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-459) · [LMX adapter: video.lm2:2553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2553)
 
-- [`video\nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2660)
+- [`video\nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2641)
 
   Get a pointer to chunk number `item` of packet data.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2660):**
+  **Call shape [`nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2641):**
 
   ```lm2
   video\nestegg\nestegg_packet_data(input_packet input_item input_data input_length)
@@ -2977,20 +2977,20 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:3836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3836)
 
-  Source: [nestegg.h:461](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L461) · [nestegg.h:469](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L469)
+  Source: [nestegg.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-461) · [LMX adapter: video.lm2:2627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2627) · [nestegg.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-469) · [LMX adapter: video.lm2:2627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2627)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_737b85f7fb38af76).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_packet_data](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L469)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:469 (nestegg: nestegg_packet_data)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-469) · [LMX adapter: video.lm2:2627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2627)
 
-- [`video\nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2539)
+- [`video\nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2520)
 
   Returns discard_padding for given packet
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2539):**
+  **Call shape [`nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2520):**
 
   ```lm2
   video\nestegg\nestegg_packet_discard_padding(input_packet input_discard_padding)
@@ -2998,20 +2998,20 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:3804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3804)
 
-  Source: [nestegg.h:485](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L485) · [nestegg.h:490](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L490)
+  Source: [nestegg.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-485) · [LMX adapter: video.lm2:2511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2511) · [nestegg.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-490) · [LMX adapter: video.lm2:2511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2511)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_d49d119ea0ff5c8e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_packet_discard_padding](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L490)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:490 (nestegg: nestegg_packet_discard_padding)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-490) · [LMX adapter: video.lm2:2511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2511)
 
-- [`video\nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2608)
+- [`video\nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2589)
 
   Query the duration in nanoseconds of `packet.`
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2608):**
+  **Call shape [`nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2589):**
 
   ```lm2
   video\nestegg\nestegg_packet_duration(input_packet input_duration)
@@ -3019,13 +3019,13 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:3795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3795)
 
-  Source: [nestegg.h:447](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L447) · [nestegg.h:452](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L452)
+  Source: [nestegg.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-447) · [LMX adapter: video.lm2:2580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2580) · [nestegg.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-452) · [LMX adapter: video.lm2:2580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2580)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_78230c810cfe533b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_packet_duration](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L452)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:452 (nestegg: nestegg_packet_duration)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-452) · [LMX adapter: video.lm2:2580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2580)
 
-- [`video\nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L3063)
+- [`video\nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L3044)
 
   Query if a packet is encrypted.
 
@@ -3039,7 +3039,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   encryption and parition information read from packet.
   -1 Error.
 
-  **Call shape [`nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L3063):**
+  **Call shape [`nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L3044):**
 
   ```lm2
   video\nestegg\nestegg_packet_encryption(input_packet)
@@ -3047,20 +3047,20 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:3875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3875)
 
-  Source: [nestegg.h:493](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L493) · [nestegg.h:504](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L504)
+  Source: [nestegg.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-493) · [LMX adapter: video.lm2:3033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3033) · [nestegg.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-504) · [LMX adapter: video.lm2:3033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3033)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_fb7e74564808676f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_packet_encryption](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L504)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:504 (nestegg: nestegg_packet_encryption)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-504) · [LMX adapter: video.lm2:3033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3033)
 
-- [`video\nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2554)
+- [`video\nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2535)
 
   Query the logical stream position after a packet has been fully read. For SimpleBlock packets this is the end of the block; for BlockGroup packets this is the end of the entire group including any BlockDuration, ReferenceBlock, and BlockAdditions elements.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2554):**
+  **Call shape [`nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2535):**
 
   ```lm2
   video\nestegg\nestegg_packet_end_offset(input_packet input_end_offset)
@@ -3068,20 +3068,20 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:3822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3822)
 
-  Source: [nestegg.h:538](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L538) · [nestegg.h:546](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L546)
+  Source: [nestegg.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-538) · [LMX adapter: video.lm2:2524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2524) · [nestegg.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-546) · [LMX adapter: video.lm2:2524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2524)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_2a6d5f4302b3a832).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_packet_end_offset](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L546)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:546 (nestegg: nestegg_packet_end_offset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-546) · [LMX adapter: video.lm2:2524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2524)
 
-- [`video\nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2508)
+- [`video\nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2489)
 
   Query the IV for an encrypted packet. Expects a packet from an encrypted track, and will return error if given a packet that has no signal btye.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2508):**
+  **Call shape [`nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2489):**
 
   ```lm2
   video\nestegg\nestegg_packet_iv(input_packet input_iv input_length)
@@ -3089,20 +3089,20 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:3900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3900)
 
-  Source: [nestegg.h:506](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L506) · [nestegg.h:515](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L515)
+  Source: [nestegg.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-506) · [LMX adapter: video.lm2:2477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2477) · [nestegg.h:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-515) · [LMX adapter: video.lm2:2477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2477)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_c4695af0858ffc8b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_packet_iv](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L515)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:515 (nestegg: nestegg_packet_iv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-515) · [LMX adapter: video.lm2:2477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2477)
 
-- [`video\nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2525)
+- [`video\nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2506)
 
   Query the packet for offsets.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2525):**
+  **Call shape [`nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2506):**
 
   ```lm2
   video\nestegg\nestegg_packet_offsets(input_packet input_partition_offsets input_num_offsets)
@@ -3110,20 +3110,20 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:3924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3924)
 
-  Source: [nestegg.h:518](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L518) · [nestegg.h:526](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L526)
+  Source: [nestegg.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-518) · [LMX adapter: video.lm2:2494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2494) · [nestegg.h:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-526) · [LMX adapter: video.lm2:2494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2494)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_8d69ba33acb9ce16).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_packet_offsets](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L526)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:526 (nestegg: nestegg_packet_offsets)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-526) · [LMX adapter: video.lm2:2494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2494)
 
-- [`video\nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2567)
+- [`video\nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2548)
 
   Returns reference_block given packet
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2567):**
+  **Call shape [`nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2548):**
 
   ```lm2
   video\nestegg\nestegg_packet_reference_block(input_packet input_reference_block)
@@ -3131,20 +3131,20 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:3813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3813)
 
-  Source: [nestegg.h:530](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L530) · [nestegg.h:535](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L535)
+  Source: [nestegg.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-530) · [LMX adapter: video.lm2:2539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2539) · [nestegg.h:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-535) · [LMX adapter: video.lm2:2539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2539)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_423ff4390deb92b0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_packet_reference_block](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L535)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:535 (nestegg: nestegg_packet_reference_block)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-535) · [LMX adapter: video.lm2:2539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2539)
 
-- [`video\nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2594)
+- [`video\nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2575)
 
   Query the track number of `packet.`
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2594):**
+  **Call shape [`nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2575):**
 
   ```lm2
   video\nestegg\nestegg_packet_track(input_packet input_track)
@@ -3152,20 +3152,20 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:3781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3781)
 
-  Source: [nestegg.h:433](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L433) · [nestegg.h:438](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L438)
+  Source: [nestegg.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-433) · [LMX adapter: video.lm2:2566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2566) · [nestegg.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-438) · [LMX adapter: video.lm2:2566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2566)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_e53b4d7e411647eb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_packet_track](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L438)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:438 (nestegg: nestegg_packet_track)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-438) · [LMX adapter: video.lm2:2566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2566)
 
-- [`video\nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2621)
+- [`video\nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2602)
 
   Query the timestamp in nanoseconds of `packet.`
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2621):**
+  **Call shape [`nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2602):**
 
   ```lm2
   video\nestegg\nestegg_packet_tstamp(input_packet input_tstamp)
@@ -3173,20 +3173,20 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:3788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3788)
 
-  Source: [nestegg.h:440](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L440) · [nestegg.h:445](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L445)
+  Source: [nestegg.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-440) · [LMX adapter: video.lm2:2593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2593) · [nestegg.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-445) · [LMX adapter: video.lm2:2593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2593)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_7340c45ae49c9152).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_packet_tstamp](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L445)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:445 (nestegg: nestegg_packet_tstamp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-445) · [LMX adapter: video.lm2:2593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2593)
 
-- [`video\nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2869)
+- [`video\nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2850)
 
   Read the last packet for a track without affecting current parser state.
 
   **Result:** 0       Success.
   -1      Error.
 
-  **Call shape [`nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2869):**
+  **Call shape [`nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2850):**
 
   ```lm2
   video\nestegg\nestegg_read_last_packet(input_context input_track input_packet)
@@ -3194,13 +3194,13 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:3684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3684)
 
-  Source: [nestegg.h:403](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L403) · [nestegg.h:409](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L409)
+  Source: [nestegg.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-403) · [LMX adapter: video.lm2:2839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2839) · [nestegg.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-409) · [LMX adapter: video.lm2:2839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_84009f994768b882).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_read_last_packet](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L409)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:409 (nestegg: nestegg_read_last_packet)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-409) · [LMX adapter: video.lm2:2839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2839)
 
-- [`video\nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2676)
+- [`video\nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2657)
 
   Read a packet of media data. A packet consists of one or more chunks of data associated with a single track. nestegg_read_packet should be called in a loop while the return value is 1 to drive the stream parser forward. @see nestegg_free_packet
 
@@ -3208,7 +3208,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   0 End of stream.
   -1 Error.
 
-  **Call shape [`nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2676):**
+  **Call shape [`nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2657):**
 
   ```lm2
   video\nestegg\nestegg_read_packet(input_context input_packet)
@@ -3216,20 +3216,20 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:3444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3444)
 
-  Source: [nestegg.h:392](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L392) · [nestegg.h:401](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L401)
+  Source: [nestegg.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-392) · [LMX adapter: video.lm2:2646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2646) · [nestegg.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-401) · [LMX adapter: video.lm2:2646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2646)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_18b563ab2e1eae7f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_read_packet](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L401)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:401 (nestegg: nestegg_read_packet)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-401) · [LMX adapter: video.lm2:2646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2646)
 
-- [`video\nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2837)
+- [`video\nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2818)
 
   Query the audio parameters specified by `track.`
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2837):**
+  **Call shape [`nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2818):**
 
   ```lm2
   video\nestegg\nestegg_track_audio_params(input_context input_track input_params)
@@ -3237,20 +3237,20 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:3280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3280)
 
-  Source: [nestegg.h:345](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L345) · [nestegg.h:351](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L351)
+  Source: [nestegg.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-345) · [LMX adapter: video.lm2:2807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2807) · [nestegg.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-351) · [LMX adapter: video.lm2:2807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2807)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_0d9c77ab854a72e4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_track_audio_params](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L351)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:351 (nestegg: nestegg_track_audio_params)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-351) · [LMX adapter: video.lm2:2807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2807)
 
-- [`video\nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2940)
+- [`video\nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2921)
 
   Get a pointer to chunk number `item` of codec initialization data for track.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2940):**
+  **Call shape [`nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2921):**
 
   ```lm2
   video\nestegg\nestegg_track_codec_data(input_context input_track input_item input_data input_length)
@@ -3258,20 +3258,20 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:3065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3065)
 
-  Source: [nestegg.h:323](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L323) · [nestegg.h:333](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L333)
+  Source: [nestegg.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-323) · [LMX adapter: video.lm2:2906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2906) · [nestegg.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-333) · [LMX adapter: video.lm2:2906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2906)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_0026c79e2638eb9e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_track_codec_data](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L333)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:333 (nestegg: nestegg_track_codec_data)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-333) · [LMX adapter: video.lm2:2906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2906)
 
-- [`video\nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2886)
+- [`video\nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2867)
 
   Query the number of codec initialization chunks for `track.` Each chunk of data should be passed to the codec initialization functions in the order returned.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2886):**
+  **Call shape [`nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2867):**
 
   ```lm2
   video\nestegg\nestegg_track_codec_data_count(input_context input_track input_count)
@@ -3279,13 +3279,13 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:3013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3013)
 
-  Source: [nestegg.h:312](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L312) · [nestegg.h:320](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L320)
+  Source: [nestegg.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-312) · [LMX adapter: video.lm2:2855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2855) · [nestegg.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-320) · [LMX adapter: video.lm2:2855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2855)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_671b2b4e6b37e393).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_track_codec_data_count](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L320)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:320 (nestegg: nestegg_track_codec_data_count)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-320) · [LMX adapter: video.lm2:2855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2855)
 
-- [`video\nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2747)
+- [`video\nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2728)
 
   Query the codec ID specified by `track.`
 
@@ -3297,7 +3297,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   #NESTEGG_CODEC_UNKNOWN Track codec is unknown.
   -1 Error.
 
-  **Call shape [`nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2747):**
+  **Call shape [`nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2728):**
 
   ```lm2
   video\nestegg\nestegg_track_codec_id(input_context input_track)
@@ -3305,20 +3305,20 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:2956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2956)
 
-  Source: [nestegg.h:300](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L300) · [nestegg.h:310](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L310)
+  Source: [nestegg.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-300) · [LMX adapter: video.lm2:2717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2717) · [nestegg.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-310) · [LMX adapter: video.lm2:2717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2717)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_78dc994acee1cd41).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_track_codec_id](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L310)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:310 (nestegg: nestegg_track_codec_id)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-310) · [LMX adapter: video.lm2:2717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2717)
 
-- [`video\nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2799)
+- [`video\nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2780)
 
   Query the ContentEncKeyId for `track.` Will return an error if the track in not encrypted, or is not recognized.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2799):**
+  **Call shape [`nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2780):**
 
   ```lm2
   video\nestegg\nestegg_track_content_enc_key_id(input_context input_track input_content_enc_key_id input_content_enc_key_id_length)
@@ -3326,20 +3326,20 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:3347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3347)
 
-  Source: [nestegg.h:363](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L363) · [nestegg.h:372](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L372)
+  Source: [nestegg.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-363) · [LMX adapter: video.lm2:2766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2766) · [nestegg.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-372) · [LMX adapter: video.lm2:2766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2766)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_539a23147bacaa97).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_track_content_enc_key_id](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L372)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:372 (nestegg: nestegg_track_content_enc_key_id)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-372) · [LMX adapter: video.lm2:2766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2766)
 
-- [`video\nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2690)
+- [`video\nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2671)
 
   Query the number of tracks in the media stream.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2690):**
+  **Call shape [`nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2671):**
 
   ```lm2
   video\nestegg\nestegg_track_count(input_context input_tracks)
@@ -3347,20 +3347,20 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:2796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2796)
 
-  Source: [nestegg.h:251](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L251) · [nestegg.h:256](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L256)
+  Source: [nestegg.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-251) · [LMX adapter: video.lm2:2662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2662) · [nestegg.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-256) · [LMX adapter: video.lm2:2662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2662)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_733291c55bf38748).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_track_count](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L256)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:256 (nestegg: nestegg_track_count)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-256) · [LMX adapter: video.lm2:2662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2662)
 
-- [`video\nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2903)
+- [`video\nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2884)
 
   Query the default frame duration for `track.` For a video track, this is typically the inverse of the video frame rate.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2903):**
+  **Call shape [`nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2884):**
 
   ```lm2
   video\nestegg\nestegg_track_default_duration(input_context input_track input_duration)
@@ -3368,13 +3368,13 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:3419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3419)
 
-  Source: [nestegg.h:376](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L376) · [nestegg.h:383](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L383)
+  Source: [nestegg.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-376) · [LMX adapter: video.lm2:2872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2872) · [nestegg.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-383) · [LMX adapter: video.lm2:2872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2872)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_7822adac378c2a23).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_track_default_duration](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L383)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:383 (nestegg: nestegg_track_default_duration)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-383) · [LMX adapter: video.lm2:2872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2872)
 
-- [`video\nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2756)
+- [`video\nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2737)
 
   Query the encoding status for `track.` If a track has multiple encodings the first will be returned.
 
@@ -3382,7 +3382,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   #NESTEGG_ENCODING_ENCRYPTION The track is encrypted and compressed.
   -1 Error.
 
-  **Call shape [`nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2756):**
+  **Call shape [`nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2737):**
 
   ```lm2
   video\nestegg\nestegg_track_encoding(input_context input_track)
@@ -3390,13 +3390,13 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:3317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3317)
 
-  Source: [nestegg.h:354](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L354) · [nestegg.h:361](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L361)
+  Source: [nestegg.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-354) · [LMX adapter: video.lm2:2717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2717) · [nestegg.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-361) · [LMX adapter: video.lm2:2717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2717)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_2841089fd82ca616).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_track_encoding](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L361)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:361 (nestegg: nestegg_track_encoding)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-361) · [LMX adapter: video.lm2:2717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2717)
 
-- [`video\nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2765)
+- [`video\nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2746)
 
   Query the type specified by `track.`
 
@@ -3405,7 +3405,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   #NESTEGG_TRACK_UNKNOWN Track type is unknown.
   -1 Error.
 
-  **Call shape [`nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2765):**
+  **Call shape [`nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2746):**
 
   ```lm2
   video\nestegg\nestegg_track_type(input_context input_track)
@@ -3413,20 +3413,20 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:2934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2934)
 
-  Source: [nestegg.h:291](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L291) · [nestegg.h:298](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L298)
+  Source: [nestegg.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-291) · [LMX adapter: video.lm2:2717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2717) · [nestegg.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-298) · [LMX adapter: video.lm2:2717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2717)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_8c60cd4a03dcbfe9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_track_type](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L298)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:298 (nestegg: nestegg_track_type)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-298) · [LMX adapter: video.lm2:2717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2717)
 
-- [`video\nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2853)
+- [`video\nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2834)
 
   Query the video parameters specified by `track.`
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2853):**
+  **Call shape [`nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2834):**
 
   ```lm2
   video\nestegg\nestegg_track_video_params(input_context input_track input_params)
@@ -3434,17 +3434,17 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   **C implementation:** [nestegg.c:3146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3146)
 
-  Source: [nestegg.h:336](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L336) · [nestegg.h:342](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L342)
+  Source: [nestegg.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-336) · [LMX adapter: video.lm2:2823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2823) · [nestegg.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-342) · [LMX adapter: video.lm2:2823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2823)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_086d87a73a2b1579).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_track_video_params](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L342)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:342 (nestegg: nestegg_track_video_params)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-342) · [LMX adapter: video.lm2:2823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2823)
 
-- [`video\plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3245)
+- [`video\plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3230)
 
   ----------------------------------------------------------------------------- plm_audio public API Decode MPEG-1 Audio Layer II ("mp2") data into raw samples
 
-  **Call shape [`plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3245):**
+  **Call shape [`plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3230):**
 
   ```lm2
   video\pl_mpeg\plm_audio_create_with_buffer(input_buffer input_destroy_when_done)
@@ -3457,857 +3457,857 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   </details>
 
-  **Implementation in header:** [pl_mpeg.h:3893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3893)
+  **Implementation in header:** [pl_mpeg.h:3893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3893) · [LMX adapter: video.lm2:3220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3220)
 
-  Source: [pl_mpeg.h:755](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L755) · [pl_mpeg.h:762](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L762)
+  Source: [pl_mpeg.h:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-755) · [LMX adapter: video.lm2:3220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3220) · [pl_mpeg.h:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-762) · [LMX adapter: video.lm2:3220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3220)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_069b75a031c88c74).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_audio_create_with_buffer](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L762)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:762 (pl_mpeg: plm_audio_create_with_buffer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-762) · [LMX adapter: video.lm2:3220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3220)
 
-- [`video\plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3802)
+- [`video\plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3797)
 
   Destroy an audio decoder and free all data.
 
-  **Call shape [`plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3802):**
+  **Call shape [`plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3797):**
 
   ```lm2
   video\pl_mpeg\plm_audio_destroy(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:3911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3911)
+  **Implementation in header:** [pl_mpeg.h:3911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3911) · [LMX adapter: video.lm2:3792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3792)
 
-  Source: [pl_mpeg.h:765](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L765) · [pl_mpeg.h:767](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L767)
+  Source: [pl_mpeg.h:765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-765) · [LMX adapter: video.lm2:3792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3792) · [pl_mpeg.h:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-767) · [LMX adapter: video.lm2:3792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3792)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_053deaeba3faa106).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_audio_destroy](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L767)
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:767 (pl_mpeg: plm_audio_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-767) · [LMX adapter: video.lm2:3792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3792)
 
-- [`video\plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3769)
+- [`video\plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3764)
 
   Get the samplerate in samples per second.
 
-  **Call shape [`plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3769):**
+  **Call shape [`plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3764):**
 
   ```lm2
   video\pl_mpeg\plm_audio_get_samplerate(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:3927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3927)
+  **Implementation in header:** [pl_mpeg.h:3927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3927) · [LMX adapter: video.lm2:3758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3758)
 
-  Source: [pl_mpeg.h:776](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L776) · [pl_mpeg.h:778](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L778)
+  Source: [pl_mpeg.h:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-776) · [LMX adapter: video.lm2:3758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3758) · [pl_mpeg.h:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-778) · [LMX adapter: video.lm2:3758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3758)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_11ef164780a01045).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_audio_get_samplerate](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L778)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:778 (pl_mpeg: plm_audio_get_samplerate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-778) · [LMX adapter: video.lm2:3758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3758)
 
-- [`video\plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3759)
+- [`video\plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3754)
 
   Get the current internal time in seconds.
 
-  **Call shape [`plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3759):**
+  **Call shape [`plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3754):**
 
   ```lm2
   video\pl_mpeg\plm_audio_get_time(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:3933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3933)
+  **Implementation in header:** [pl_mpeg.h:3933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3933) · [LMX adapter: video.lm2:3748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3748)
 
-  Source: [pl_mpeg.h:781](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L781) · [pl_mpeg.h:783](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L783)
+  Source: [pl_mpeg.h:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-781) · [LMX adapter: video.lm2:3748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3748) · [pl_mpeg.h:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-783) · [LMX adapter: video.lm2:3748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3748)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_cb99f7a37620782f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_audio_get_time](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L783)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:783 (pl_mpeg: plm_audio_get_time)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-783) · [LMX adapter: video.lm2:3748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3748)
 
-- [`video\plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3775)
+- [`video\plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3770)
 
   Get whether the file has ended. This will be cleared on rewind.
 
-  **Call shape [`plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3775):**
+  **Call shape [`plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3770):**
 
   ```lm2
   video\pl_mpeg\plm_audio_has_ended(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:3950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3950)
+  **Implementation in header:** [pl_mpeg.h:3950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3950) · [LMX adapter: video.lm2:3758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3758)
 
-  Source: [pl_mpeg.h:798](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L798) · [pl_mpeg.h:800](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L800)
+  Source: [pl_mpeg.h:798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-798) · [LMX adapter: video.lm2:3758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3758) · [pl_mpeg.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-800) · [LMX adapter: video.lm2:3758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3758)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_a3e0510b7b0e4cde).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_audio_has_ended](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L800)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:800 (pl_mpeg: plm_audio_has_ended)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-800) · [LMX adapter: video.lm2:3758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3758)
 
-- [`video\plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3781)
+- [`video\plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3776)
 
   Get whether a frame header was found and we can accurately report on samplerate.
 
-  **Call shape [`plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3781):**
+  **Call shape [`plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3776):**
 
   ```lm2
   video\pl_mpeg\plm_audio_has_header(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:3918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3918)
+  **Implementation in header:** [pl_mpeg.h:3918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3918) · [LMX adapter: video.lm2:3758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3758)
 
-  Source: [pl_mpeg.h:770](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L770) · [pl_mpeg.h:773](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L773)
+  Source: [pl_mpeg.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-770) · [LMX adapter: video.lm2:3758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3758) · [pl_mpeg.h:773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-773) · [LMX adapter: video.lm2:3758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3758)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_a3277ed03bad6044).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_audio_has_header](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L773)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:773 (pl_mpeg: plm_audio_has_header)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-773) · [LMX adapter: video.lm2:3758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3758)
 
-- [`video\plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3808)
+- [`video\plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3803)
 
   Rewind the internal buffer. See plm_buffer_rewind().
 
-  **Call shape [`plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3808):**
+  **Call shape [`plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3803):**
 
   ```lm2
   video\pl_mpeg\plm_audio_rewind(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:3943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3943)
+  **Implementation in header:** [pl_mpeg.h:3943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3943) · [LMX adapter: video.lm2:3792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3792)
 
-  Source: [pl_mpeg.h:793](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L793) · [pl_mpeg.h:795](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L795)
+  Source: [pl_mpeg.h:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-793) · [LMX adapter: video.lm2:3792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3792) · [pl_mpeg.h:795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-795) · [LMX adapter: video.lm2:3792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3792)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_10533d82417182c9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_audio_rewind](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L795)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:795 (pl_mpeg: plm_audio_rewind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-795) · [LMX adapter: video.lm2:3792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3792)
 
-- [`video\plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L3231)
+- [`video\plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L3215)
 
   Set the current internal time in seconds. This is only useful when you manipulate the underlying video buffer and want to enforce a correct timestamps.
 
-  **Call shape [`plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L3231):**
+  **Call shape [`plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L3215):**
 
   ```lm2
   video\pl_mpeg\plm_audio_set_time(input_self input_time)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:3937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3937)
+  **Implementation in header:** [pl_mpeg.h:3937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3937) · [LMX adapter: video.lm2:3207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3207)
 
-  Source: [pl_mpeg.h:786](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L786) · [pl_mpeg.h:790](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L790)
+  Source: [pl_mpeg.h:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-786) · [LMX adapter: video.lm2:3207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3207) · [pl_mpeg.h:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-790) · [LMX adapter: video.lm2:3207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3207)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_0fa71fd8d5709c4d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_audio_set_time](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L790)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:790 (pl_mpeg: plm_audio_set_time)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-790) · [LMX adapter: video.lm2:3207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3207)
 
-- [`video\plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L4157)
+- [`video\plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L4159)
 
   Create an empty buffer with an initial capacity. The buffer will grow as needed. Decoded data will *not* be discarded. This can be used when loading a file over the network, without needing to throttle the download. It also allows for seeking in the already loaded data.
 
-  **Call shape [`plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L4157):**
+  **Call shape [`plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L4159):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_create_for_appending(input_initial_capacity)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1506)
+  **Implementation in header:** [pl_mpeg.h:1506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1506) · [LMX adapter: video.lm2:4151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4151)
 
-  Source: [pl_mpeg.h:522](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L522) · [pl_mpeg.h:527](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L527)
+  Source: [pl_mpeg.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-522) · [LMX adapter: video.lm2:4151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4151) · [pl_mpeg.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-527) · [LMX adapter: video.lm2:4151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_a447e25b0efec4e4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_buffer_create_for_appending](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L527)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:527 (pl_mpeg: plm_buffer_create_for_appending)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-527) · [LMX adapter: video.lm2:4151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4151)
 
-- [`video\plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L3191)
+- [`video\plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L3175)
 
-  **Call shape [`plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L3191):**
+  **Call shape [`plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L3175):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_create_with_callbacks(input_load_callback input_seek_callback input_tell_callback input_length input_user)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1465)
+  **Implementation in header:** [pl_mpeg.h:1465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1465) · [LMX adapter: video.lm2:3159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3159)
 
-  Source: [pl_mpeg.h:499](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L499)
+  Source: [pl_mpeg.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-499) · [LMX adapter: video.lm2:3159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3159)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_1976bae8d7aa807b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_buffer_create_with_callbacks](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L499)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:499 (pl_mpeg: plm_buffer_create_with_callbacks)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-499) · [LMX adapter: video.lm2:3159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3159)
 
-- [`video\plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L4145)
+- [`video\plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L4147)
 
   Create an empty buffer with an initial capacity. The buffer will grow as needed. Data that has already been read, will be discarded.
 
-  **Call shape [`plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L4145):**
+  **Call shape [`plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L4147):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_create_with_capacity(input_capacity)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1495)
+  **Implementation in header:** [pl_mpeg.h:1495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1495) · [LMX adapter: video.lm2:4140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4140)
 
-  Source: [pl_mpeg.h:516](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L516) · [pl_mpeg.h:519](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L519)
+  Source: [pl_mpeg.h:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-516) · [LMX adapter: video.lm2:4140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4140) · [pl_mpeg.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-519) · [LMX adapter: video.lm2:4140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4140)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_dd657ffc66c42088).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_buffer_create_with_capacity](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L519)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:519 (pl_mpeg: plm_buffer_create_with_capacity)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-519) · [LMX adapter: video.lm2:4140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4140)
 
-- [`video\plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3205)
+- [`video\plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3189)
 
   Create a buffer instance with a file handle. Pass TRUE to close_when_done to let plmpeg call fclose() on the handle when plm_destroy() is called.
 
-  **Call shape [`plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3205):**
+  **Call shape [`plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3189):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_create_with_file(input_fh input_close_when_done)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1446)
+  **Implementation in header:** [pl_mpeg.h:1446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1446) · [LMX adapter: video.lm2:3180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3180)
 
-  Source: [pl_mpeg.h:486](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L486) · [pl_mpeg.h:489](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L489)
+  Source: [pl_mpeg.h:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-486) · [LMX adapter: video.lm2:3180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3180) · [pl_mpeg.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-489) · [LMX adapter: video.lm2:3180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3180)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_b246fecd1b92d4d0).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_buffer_create_with_file](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L489)
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:489 (pl_mpeg: plm_buffer_create_with_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-489) · [LMX adapter: video.lm2:3180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3180)
 
-- [`video\plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3163)
+- [`video\plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3144)
 
   Create a buffer instance with a filename. Returns NULL if the file could not be opened.
 
-  **Call shape [`plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3163):**
+  **Call shape [`plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3144):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_create_with_filename(input_filename)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1438)
+  **Implementation in header:** [pl_mpeg.h:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1438) · [LMX adapter: video.lm2:3138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3138)
 
-  Source: [pl_mpeg.h:480](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L480) · [pl_mpeg.h:483](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L483)
+  Source: [pl_mpeg.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-480) · [LMX adapter: video.lm2:3138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3138) · [pl_mpeg.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-483) · [LMX adapter: video.lm2:3138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3138)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_ad3db3ce5a92323d).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_buffer_create_with_filename](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L483)
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:483 (pl_mpeg: plm_buffer_create_with_filename)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-483) · [LMX adapter: video.lm2:3138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3138)
 
-- [`video\plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3605)
+- [`video\plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3599)
 
   Create a buffer instance with a pointer to memory as source. This assumes the whole file is in memory. The bytes are not copied. Pass 1 to free_when_done to let plmpeg call free() on the pointer when plm_destroy() is called.
 
-  **Call shape [`plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3605):**
+  **Call shape [`plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3599):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_create_with_memory(input_bytes input_length input_free_when_done)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1482)
+  **Implementation in header:** [pl_mpeg.h:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1482) · [LMX adapter: video.lm2:3587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3587)
 
-  Source: [pl_mpeg.h:508](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L508) · [pl_mpeg.h:513](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L513)
+  Source: [pl_mpeg.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-508) · [LMX adapter: video.lm2:3587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3587) · [pl_mpeg.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-513) · [LMX adapter: video.lm2:3587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3587)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_d6c4353762a6f289).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_buffer_create_with_memory](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L513)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:513 (pl_mpeg: plm_buffer_create_with_memory)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-513) · [LMX adapter: video.lm2:3587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3587)
 
-- [`video\plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3845)
+- [`video\plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3840)
 
   Destroy a buffer instance and free all data
 
-  **Call shape [`plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3845):**
+  **Call shape [`plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3840):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_destroy(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1513)
+  **Implementation in header:** [pl_mpeg.h:1513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1513) · [LMX adapter: video.lm2:3835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3835)
 
-  Source: [pl_mpeg.h:530](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L530) · [pl_mpeg.h:532](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L532)
+  Source: [pl_mpeg.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-530) · [LMX adapter: video.lm2:3835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3835) · [pl_mpeg.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-532) · [LMX adapter: video.lm2:3835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3835)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_50787de5dbd19a09).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_buffer_destroy](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L532)
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:532 (pl_mpeg: plm_buffer_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-532) · [LMX adapter: video.lm2:3835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3835)
 
-- [`video\plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3829)
+- [`video\plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3824)
 
   Get the number of remaining (yet unread) bytes in the buffer. This can be useful to throttle writing.
 
-  **Call shape [`plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3829):**
+  **Call shape [`plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3824):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_get_remaining(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1531)
+  **Implementation in header:** [pl_mpeg.h:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1531) · [LMX adapter: video.lm2:3818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3818)
 
-  Source: [pl_mpeg.h:569](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L569) · [pl_mpeg.h:572](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L572)
+  Source: [pl_mpeg.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-569) · [LMX adapter: video.lm2:3818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3818) · [pl_mpeg.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-572) · [LMX adapter: video.lm2:3818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3818)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_c159a44fbad96ea6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_buffer_get_remaining](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L572)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:572 (pl_mpeg: plm_buffer_get_remaining)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-572) · [LMX adapter: video.lm2:3818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3818)
 
-- [`video\plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3836)
+- [`video\plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3831)
 
   Get the total size. For files, this returns the file size. For all other types it returns the number of bytes currently in the buffer.
 
-  **Call shape [`plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3836):**
+  **Call shape [`plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3831):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_get_size(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1525)
+  **Implementation in header:** [pl_mpeg.h:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1525) · [LMX adapter: video.lm2:3818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3818)
 
-  Source: [pl_mpeg.h:563](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L563) · [pl_mpeg.h:566](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L566)
+  Source: [pl_mpeg.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-563) · [LMX adapter: video.lm2:3818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3818) · [pl_mpeg.h:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-566) · [LMX adapter: video.lm2:3818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3818)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_01d9d42dce989a2a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_buffer_get_size](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L566)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:566 (pl_mpeg: plm_buffer_get_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-566) · [LMX adapter: video.lm2:3818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3818)
 
-- [`video\plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3819)
+- [`video\plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3814)
 
   Get whether the read position of the buffer is at the end and no more data is expected.
 
-  **Call shape [`plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3819):**
+  **Call shape [`plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3814):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_has_ended(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1652)
+  **Implementation in header:** [pl_mpeg.h:1652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1652) · [LMX adapter: video.lm2:3808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3808)
 
-  Source: [pl_mpeg.h:575](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L575) · [pl_mpeg.h:578](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L578)
+  Source: [pl_mpeg.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-575) · [LMX adapter: video.lm2:3808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3808) · [pl_mpeg.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-578) · [LMX adapter: video.lm2:3808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3808)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_bdce68cb95f8b864).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_buffer_has_ended](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L578)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:578 (pl_mpeg: plm_buffer_has_ended)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-578) · [LMX adapter: video.lm2:3808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3808)
 
-- [`video\plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3852)
+- [`video\plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3847)
 
   Rewind the buffer back to the beginning. When loading from a file handle, this also seeks to the beginning of the file.
 
-  **Call shape [`plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3852):**
+  **Call shape [`plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3847):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_rewind(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1577)
+  **Implementation in header:** [pl_mpeg.h:1577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1577) · [LMX adapter: video.lm2:3835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3835)
 
-  Source: [pl_mpeg.h:557](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L557) · [pl_mpeg.h:560](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L560)
+  Source: [pl_mpeg.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-557) · [LMX adapter: video.lm2:3835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3835) · [pl_mpeg.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-560) · [LMX adapter: video.lm2:3835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3835)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_7979f7ce9b96548a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_buffer_rewind](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L560)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:560 (pl_mpeg: plm_buffer_rewind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-560) · [LMX adapter: video.lm2:3835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3835)
 
-- [`video\plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L3298)
+- [`video\plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L3286)
 
   Set a callback that is called whenever the buffer needs more data
 
-  **Call shape [`plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L3298):**
+  **Call shape [`plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L3286):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_set_load_callback(input_self input_fp input_user)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1572)
+  **Implementation in header:** [pl_mpeg.h:1572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1572) · [LMX adapter: video.lm2:3277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3277)
 
-  Source: [pl_mpeg.h:552](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L552) · [pl_mpeg.h:554](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L554)
+  Source: [pl_mpeg.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-552) · [LMX adapter: video.lm2:3277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3277) · [pl_mpeg.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-554) · [LMX adapter: video.lm2:3277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3277)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_f09a8dfede7ffa01).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_buffer_set_load_callback](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L554)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:554 (pl_mpeg: plm_buffer_set_load_callback)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-554) · [LMX adapter: video.lm2:3277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3277)
 
-- [`video\plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3860)
+- [`video\plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3855)
 
   Mark the current byte length as the end of this buffer and signal that no more data is expected to be written to it. This function should be called just after the last plm_buffer_write(). For _with_capacity buffers, this is cleared on a plm_buffer_rewind().
 
-  **Call shape [`plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3860):**
+  **Call shape [`plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3855):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_signal_end(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1568)
+  **Implementation in header:** [pl_mpeg.h:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1568) · [LMX adapter: video.lm2:3835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3835)
 
-  Source: [pl_mpeg.h:544](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L544) · [pl_mpeg.h:549](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L549)
+  Source: [pl_mpeg.h:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-544) · [LMX adapter: video.lm2:3835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3835) · [pl_mpeg.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-549) · [LMX adapter: video.lm2:3835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3835)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_2c9400114d09370b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_buffer_signal_end](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L549)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:549 (pl_mpeg: plm_buffer_signal_end)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-549) · [LMX adapter: video.lm2:3835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3835)
 
-- [`video\plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L3315)
+- [`video\plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L3303)
 
   Copy data into the buffer. If the data to be written is larger than the available space, the buffer will realloc() with a larger capacity. Returns the number of bytes written. This will always be the same as the passed in length, except when the buffer was created _with_memory() for which _write() is forbidden.
 
-  **Call shape [`plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L3315):**
+  **Call shape [`plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L3303):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_write(input_self input_bytes input_length)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1535)
+  **Implementation in header:** [pl_mpeg.h:1535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1535) · [LMX adapter: video.lm2:3291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3291)
 
-  Source: [pl_mpeg.h:535](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L535) · [pl_mpeg.h:541](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L541)
+  Source: [pl_mpeg.h:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-535) · [LMX adapter: video.lm2:3291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3291) · [pl_mpeg.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-541) · [LMX adapter: video.lm2:3291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3291)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_a488ad56c0c1531f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_buffer_write](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L541)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:541 (pl_mpeg: plm_buffer_write)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-541) · [LMX adapter: video.lm2:3291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3291)
 
-- [`video\plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3271)
+- [`video\plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3258)
 
   Create a plmpeg instance with a plm_buffer as source. Pass TRUE to destroy_when_done to let plmpeg call plm_buffer_destroy() on the buffer when plm_destroy() is called.
 
-  **Call shape [`plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3271):**
+  **Call shape [`plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3258):**
 
   ```lm2
   video\pl_mpeg\plm_create_with_buffer(input_buffer input_destroy_when_done)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-907)
+  **Implementation in header:** [pl_mpeg.h:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-907) · [LMX adapter: video.lm2:3248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3248)
 
-  Source: [pl_mpeg.h:287](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L287) · [pl_mpeg.h:291](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L291)
+  Source: [pl_mpeg.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-287) · [LMX adapter: video.lm2:3248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3248) · [pl_mpeg.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-291) · [LMX adapter: video.lm2:3248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3248)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_2c17d8d8fba73a68).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_create_with_buffer](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L291)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:291 (pl_mpeg: plm_create_with_buffer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-291) · [LMX adapter: video.lm2:3248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3248)
 
-- [`video\plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3218)
+- [`video\plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3202)
 
   Create a plmpeg instance with a file handle. Pass TRUE to close_when_done to let plmpeg call fclose() on the handle when plm_destroy() is called.
 
-  **Call shape [`plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3218):**
+  **Call shape [`plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3202):**
 
   ```lm2
   video\pl_mpeg\plm_create_with_file(input_fh input_close_when_done)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-895)
+  **Implementation in header:** [pl_mpeg.h:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-895) · [LMX adapter: video.lm2:3193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3193)
 
-  Source: [pl_mpeg.h:271](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L271) · [pl_mpeg.h:274](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L274)
+  Source: [pl_mpeg.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-271) · [LMX adapter: video.lm2:3193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3193) · [pl_mpeg.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-274) · [LMX adapter: video.lm2:3193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3193)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_4040ce82df5de804).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_create_with_file](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L274)
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:274 (pl_mpeg: plm_create_with_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-274) · [LMX adapter: video.lm2:3193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3193)
 
-- [`video\plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3173)
+- [`video\plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3154)
 
   Create a plmpeg instance with a filename. Returns NULL if the file could not be opened.
 
-  **Call shape [`plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3173):**
+  **Call shape [`plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3154):**
 
   ```lm2
   video\pl_mpeg\plm_create_with_filename(input_filename)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-887)
+  **Implementation in header:** [pl_mpeg.h:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-887) · [LMX adapter: video.lm2:3148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3148)
 
-  Source: [pl_mpeg.h:265](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L265) · [pl_mpeg.h:268](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L268)
+  Source: [pl_mpeg.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-265) · [LMX adapter: video.lm2:3148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3148) · [pl_mpeg.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-268) · [LMX adapter: video.lm2:3148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3148)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_182ac8f25fea5e32).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_create_with_filename](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L268)
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:268 (pl_mpeg: plm_create_with_filename)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-268) · [LMX adapter: video.lm2:3148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3148)
 
-- [`video\plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3618)
+- [`video\plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3613)
 
-  **Call shape [`plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3618):**
+  **Call shape [`plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3613):**
 
   ```lm2
   video\pl_mpeg\plm_create_with_memory(input_bytes input_length input_free_when_done)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-902)
+  **Implementation in header:** [pl_mpeg.h:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-902) · [LMX adapter: video.lm2:3603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3603)
 
-  Source: [pl_mpeg.h:284](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L284)
+  Source: [pl_mpeg.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-284) · [LMX adapter: video.lm2:3603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3603)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_f42e08836ef9cf52).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_create_with_memory](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L284)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:284 (pl_mpeg: plm_create_with_memory)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-284) · [LMX adapter: video.lm2:3603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3603)
 
-- [`video\plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L3258)
+- [`video\plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L3244)
 
   Create a demuxer with a plm_buffer as source. This will also attempt to read the pack and system headers from the buffer.
 
-  **Call shape [`plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L3258):**
+  **Call shape [`plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L3244):**
 
   ```lm2
   video\pl_mpeg\plm_demux_create(input_buffer input_destroy_when_done)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1817)
+  **Implementation in header:** [pl_mpeg.h:1817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1817) · [LMX adapter: video.lm2:3234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3234)
 
-  Source: [pl_mpeg.h:597](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L597) · [pl_mpeg.h:600](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L600)
+  Source: [pl_mpeg.h:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-597) · [LMX adapter: video.lm2:3234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3234) · [pl_mpeg.h:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-600) · [LMX adapter: video.lm2:3234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3234)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_f5a8a67966f42592).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_demux_create](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L600)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:600 (pl_mpeg: plm_demux_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-600) · [LMX adapter: video.lm2:3234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3234)
 
-- [`video\plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3912)
+- [`video\plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3913)
 
   Destroy a demuxer and free all data.
 
-  **Call shape [`plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3912):**
+  **Call shape [`plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3913):**
 
   ```lm2
   video\pl_mpeg\plm_demux_destroy(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1832)
+  **Implementation in header:** [pl_mpeg.h:1832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1832) · [LMX adapter: video.lm2:3907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3907)
 
-  Source: [pl_mpeg.h:603](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L603) · [pl_mpeg.h:605](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L605)
+  Source: [pl_mpeg.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-603) · [LMX adapter: video.lm2:3907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3907) · [pl_mpeg.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-605) · [LMX adapter: video.lm2:3907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3907)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_d008ad1c504102dc).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_demux_destroy](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L605)
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:605 (pl_mpeg: plm_demux_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-605) · [LMX adapter: video.lm2:3907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3907)
 
-- [`video\plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3349)
+- [`video\plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3340)
 
   Get the duration for the specified packet type - i.e. the span between the the first PTS and the last PTS in the data source. This only makes sense when the underlying data source is a file or fixed memory.
 
-  **Call shape [`plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3349):**
+  **Call shape [`plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3340):**
 
   ```lm2
   video\pl_mpeg\plm_demux_get_duration(input_self input_type)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1987)
+  **Implementation in header:** [pl_mpeg.h:1987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1987) · [LMX adapter: video.lm2:3330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3330)
 
-  Source: [pl_mpeg.h:657](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L657) · [pl_mpeg.h:661](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L661)
+  Source: [pl_mpeg.h:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-657) · [LMX adapter: video.lm2:3330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3330) · [pl_mpeg.h:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-661) · [LMX adapter: video.lm2:3330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3330)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_31e779aa19ca91b9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_demux_get_duration](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L661)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:661 (pl_mpeg: plm_demux_get_duration)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-661) · [LMX adapter: video.lm2:3330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3330)
 
-- [`video\plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3872)
+- [`video\plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3868)
 
   Returns the number of audio streams found in the system header. This will attempt to read the system header if non is present yet.
 
-  **Call shape [`plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3872):**
+  **Call shape [`plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3868):**
 
   ```lm2
   video\pl_mpeg\plm_demux_get_num_audio_streams(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1938)
+  **Implementation in header:** [pl_mpeg.h:1938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1938) · [LMX adapter: video.lm2:3860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3860)
 
-  Source: [pl_mpeg.h:626](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L626) · [pl_mpeg.h:629](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L629)
+  Source: [pl_mpeg.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-626) · [LMX adapter: video.lm2:3860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3860) · [pl_mpeg.h:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-629) · [LMX adapter: video.lm2:3860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3860)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_7c60ca4ad735e4e9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_demux_get_num_audio_streams](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L629)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:629 (pl_mpeg: plm_demux_get_num_audio_streams)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-629) · [LMX adapter: video.lm2:3860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3860)
 
-- [`video\plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3879)
+- [`video\plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3876)
 
   Returns the number of video streams found in the system header. This will attempt to read the system header if non is present yet.
 
-  **Call shape [`plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3879):**
+  **Call shape [`plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3876):**
 
   ```lm2
   video\pl_mpeg\plm_demux_get_num_video_streams(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1932)
+  **Implementation in header:** [pl_mpeg.h:1932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1932) · [LMX adapter: video.lm2:3860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3860)
 
-  Source: [pl_mpeg.h:620](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L620) · [pl_mpeg.h:623](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L623)
+  Source: [pl_mpeg.h:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-620) · [LMX adapter: video.lm2:3860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3860) · [pl_mpeg.h:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-623) · [LMX adapter: video.lm2:3860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3860)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_1a5a933363b88348).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_demux_get_num_video_streams](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L623)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:623 (pl_mpeg: plm_demux_get_num_video_streams)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-623) · [LMX adapter: video.lm2:3860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3860)
 
-- [`video\plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L3357)
+- [`video\plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L3349)
 
   Get the PTS of the first packet of this type. Returns PLM_PACKET_INVALID_TS if not packet of this packet type can be found.
 
-  **Call shape [`plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L3357):**
+  **Call shape [`plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L3349):**
 
   ```lm2
   video\pl_mpeg\plm_demux_get_start_time(input_self input_type)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1962)
+  **Implementation in header:** [pl_mpeg.h:1962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1962) · [LMX adapter: video.lm2:3330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3330)
 
-  Source: [pl_mpeg.h:651](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L651) · [pl_mpeg.h:654](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L654)
+  Source: [pl_mpeg.h:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-651) · [LMX adapter: video.lm2:3330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3330) · [pl_mpeg.h:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-654) · [LMX adapter: video.lm2:3330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3330)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_0daf4d70df4f7909).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_demux_get_start_time](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L654)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:654 (pl_mpeg: plm_demux_get_start_time)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-654) · [LMX adapter: video.lm2:3330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3330)
 
-- [`video\plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3885)
+- [`video\plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3883)
 
   Get whether the file has ended. This will be cleared on seeking or rewind.
 
-  **Call shape [`plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3885):**
+  **Call shape [`plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3883):**
 
   ```lm2
   video\pl_mpeg\plm_demux_has_ended(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1951)
+  **Implementation in header:** [pl_mpeg.h:1951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1951) · [LMX adapter: video.lm2:3860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3860)
 
-  Source: [pl_mpeg.h:637](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L637) · [pl_mpeg.h:639](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L639)
+  Source: [pl_mpeg.h:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-637) · [LMX adapter: video.lm2:3860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3860) · [pl_mpeg.h:639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-639) · [LMX adapter: video.lm2:3860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3860)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_9c16ce7d8175f533).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_demux_has_ended](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L639)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:639 (pl_mpeg: plm_demux_has_ended)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-639) · [LMX adapter: video.lm2:3860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3860)
 
-- [`video\plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3892)
+- [`video\plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3891)
 
   Returns TRUE/FALSE whether pack and system headers have been found. This will attempt to read the headers if non are present yet.
 
-  **Call shape [`plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3892):**
+  **Call shape [`plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3891):**
 
   ```lm2
   video\pl_mpeg\plm_demux_has_headers(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1839)
+  **Implementation in header:** [pl_mpeg.h:1839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1839) · [LMX adapter: video.lm2:3860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3860)
 
-  Source: [pl_mpeg.h:608](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L608) · [pl_mpeg.h:611](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L611)
+  Source: [pl_mpeg.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-608) · [LMX adapter: video.lm2:3860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3860) · [pl_mpeg.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-611) · [LMX adapter: video.lm2:3860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3860)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_0532dca61ee4c304).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_demux_has_headers](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L611)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:611 (pl_mpeg: plm_demux_has_headers)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-611) · [LMX adapter: video.lm2:3860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3860)
 
-- [`video\plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L3370)
+- [`video\plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L3363)
 
   Probe the file for the actual number of video/audio streams. See plm_probe() for the details.
 
-  **Call shape [`plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L3370):**
+  **Call shape [`plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L3363):**
 
   ```lm2
   video\pl_mpeg\plm_demux_probe(input_self input_probesize)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1899)
+  **Implementation in header:** [pl_mpeg.h:1899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1899) · [LMX adapter: video.lm2:3354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3354)
 
-  Source: [pl_mpeg.h:614](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L614) · [pl_mpeg.h:617](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L617)
+  Source: [pl_mpeg.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-614) · [LMX adapter: video.lm2:3354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3354) · [pl_mpeg.h:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-617) · [LMX adapter: video.lm2:3354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3354)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_967b052762243906).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_demux_probe](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L617)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:617 (pl_mpeg: plm_demux_probe)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-617) · [LMX adapter: video.lm2:3354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3354)
 
-- [`video\plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3918)
+- [`video\plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3920)
 
   Rewind the internal buffer. See plm_buffer_rewind().
 
-  **Call shape [`plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3918):**
+  **Call shape [`plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3920):**
 
   ```lm2
   video\pl_mpeg\plm_demux_rewind(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1944)
+  **Implementation in header:** [pl_mpeg.h:1944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1944) · [LMX adapter: video.lm2:3907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3907)
 
-  Source: [pl_mpeg.h:632](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L632) · [pl_mpeg.h:634](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L634)
+  Source: [pl_mpeg.h:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-632) · [LMX adapter: video.lm2:3907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3907) · [pl_mpeg.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-634) · [LMX adapter: video.lm2:3907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3907)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_0aa69290c982a0b9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_demux_rewind](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L634)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:634 (pl_mpeg: plm_demux_rewind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-634) · [LMX adapter: video.lm2:3907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3907)
 
-- [`video\plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L4052)
+- [`video\plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L4054)
 
   Destroy a plmpeg instance and free all data.
 
-  **Call shape [`plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L4052):**
+  **Call shape [`plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L4054):**
 
   ```lm2
   video\pl_mpeg\plm_destroy(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-954)
+  **Implementation in header:** [pl_mpeg.h:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-954) · [LMX adapter: video.lm2:4049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4049)
 
-  Source: [pl_mpeg.h:294](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L294) · [pl_mpeg.h:296](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L296)
+  Source: [pl_mpeg.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-294) · [LMX adapter: video.lm2:4049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4049) · [pl_mpeg.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-296) · [LMX adapter: video.lm2:4049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4049)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_6922b3d0e9e7665f).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_destroy](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L296)
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:296 (pl_mpeg: plm_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-296) · [LMX adapter: video.lm2:4049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4049)
 
-- [`video\plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3964)
+- [`video\plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3966)
 
   Get or set whether audio decoding is enabled. Default TRUE.
 
-  **Call shape [`plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3964):**
+  **Call shape [`plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3966):**
 
   ```lm2
   video\pl_mpeg\plm_get_audio_enabled(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-966)
+  **Implementation in header:** [pl_mpeg.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-966) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
-  Source: [pl_mpeg.h:346](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L346) · [pl_mpeg.h:348](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L348)
+  Source: [pl_mpeg.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-346) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960) · [pl_mpeg.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-348) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_86e01681d18ff23f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_get_audio_enabled](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L348)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:348 (pl_mpeg: plm_get_audio_enabled)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-348) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
-- [`video\plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3931)
+- [`video\plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3933)
 
   Get or set the audio lead time in seconds - the time in which audio samples are decoded in advance (or behind) the video decode time. Typically this should be set to the duration of the buffer of the audio API that you use for output. E.g. for SDL2: (SDL_AudioSpec.samples / samplerate)
 
-  **Call shape [`plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3931):**
+  **Call shape [`plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3933):**
 
   ```lm2
   video\pl_mpeg\plm_get_audio_lead_time(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1080)
+  **Implementation in header:** [pl_mpeg.h:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1080) · [LMX adapter: video.lm2:3925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3925)
 
-  Source: [pl_mpeg.h:367](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L367) · [pl_mpeg.h:372](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L372)
+  Source: [pl_mpeg.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-367) · [LMX adapter: video.lm2:3925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3925) · [pl_mpeg.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-372) · [LMX adapter: video.lm2:3925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3925)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_d1cacc8d060b0758).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_get_audio_lead_time](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L372)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:372 (pl_mpeg: plm_get_audio_lead_time)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-372) · [LMX adapter: video.lm2:3925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3925)
 
-- [`video\plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3937)
+- [`video\plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3939)
 
   Get the video duration of the underlying source in seconds.
 
-  **Call shape [`plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3937):**
+  **Call shape [`plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3939):**
 
   ```lm2
   video\pl_mpeg\plm_get_duration(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1092)
+  **Implementation in header:** [pl_mpeg.h:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1092) · [LMX adapter: video.lm2:3925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3925)
 
-  Source: [pl_mpeg.h:381](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L381) · [pl_mpeg.h:383](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L383)
+  Source: [pl_mpeg.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-381) · [LMX adapter: video.lm2:3925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3925) · [pl_mpeg.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-383) · [LMX adapter: video.lm2:3925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3925)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_aee552ab05c45083).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_get_duration](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L383)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:383 (pl_mpeg: plm_get_duration)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-383) · [LMX adapter: video.lm2:3925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3925)
 
-- [`video\plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3969)
+- [`video\plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3971)
 
-  **Call shape [`plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3969):**
+  **Call shape [`plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3971):**
 
   ```lm2
   video\pl_mpeg\plm_get_height(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1052)
+  **Implementation in header:** [pl_mpeg.h:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1052) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
-  Source: [pl_mpeg.h:337](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L337)
+  Source: [pl_mpeg.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-337) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_28bb0608cd62b4c5).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_get_height](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L337)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:337 (pl_mpeg: plm_get_height)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-337) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
-- [`video\plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3975)
+- [`video\plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3977)
 
   Get or set looping. Default FALSE.
 
-  **Call shape [`plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3975):**
+  **Call shape [`plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3977):**
 
   ```lm2
   video\pl_mpeg\plm_get_loop(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1110)
+  **Implementation in header:** [pl_mpeg.h:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1110) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
-  Source: [pl_mpeg.h:391](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L391) · [pl_mpeg.h:393](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L393)
+  Source: [pl_mpeg.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-391) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960) · [pl_mpeg.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-393) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_86da7d4d60042602).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_get_loop](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L393)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:393 (pl_mpeg: plm_get_loop)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-393) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
-- [`video\plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3981)
+- [`video\plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3983)
 
   Get the number of audio streams (0--4) reported in the system header.
 
-  **Call shape [`plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3981):**
+  **Call shape [`plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3983):**
 
   ```lm2
   video\pl_mpeg\plm_get_num_audio_streams(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1070)
+  **Implementation in header:** [pl_mpeg.h:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1070) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
-  Source: [pl_mpeg.h:352](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L352) · [pl_mpeg.h:354](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L354)
+  Source: [pl_mpeg.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-352) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960) · [pl_mpeg.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-354) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_860b1a429f673c19).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_get_num_audio_streams](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L354)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:354 (pl_mpeg: plm_get_num_audio_streams)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-354) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
-- [`video\plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3987)
+- [`video\plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3989)
 
   Get the number of video streams (0--1) reported in the system header.
 
-  **Call shape [`plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3987):**
+  **Call shape [`plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3989):**
 
   ```lm2
   video\pl_mpeg\plm_get_num_video_streams(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1042)
+  **Implementation in header:** [pl_mpeg.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1042) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
-  Source: [pl_mpeg.h:329](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L329) · [pl_mpeg.h:331](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L331)
+  Source: [pl_mpeg.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-329) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960) · [pl_mpeg.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-331) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_ffb63fc99d8ef8fa).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_get_num_video_streams](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L331)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:331 (pl_mpeg: plm_get_num_video_streams)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-331) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
-- [`video\plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3948)
+- [`video\plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3950)
 
-  **Call shape [`plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3948):**
+  **Call shape [`plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3950):**
 
   ```lm2
   video\pl_mpeg\plm_get_pixel_aspect_ratio(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1064)
+  **Implementation in header:** [pl_mpeg.h:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1064) · [LMX adapter: video.lm2:3925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3925)
 
-  Source: [pl_mpeg.h:338](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L338)
+  Source: [pl_mpeg.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-338) · [LMX adapter: video.lm2:3925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3925)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_90f78347d7f64958).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_get_pixel_aspect_ratio](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L338)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:338 (pl_mpeg: plm_get_pixel_aspect_ratio)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-338) · [LMX adapter: video.lm2:3925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3925)
 
-- [`video\plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3993)
+- [`video\plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3995)
 
   Get the samplerate of the audio stream in samples per second.
 
-  **Call shape [`plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3993):**
+  **Call shape [`plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3995):**
 
   ```lm2
   video\pl_mpeg\plm_get_samplerate(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1074)
+  **Implementation in header:** [pl_mpeg.h:1074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1074) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
-  Source: [pl_mpeg.h:362](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L362) · [pl_mpeg.h:364](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L364)
+  Source: [pl_mpeg.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-362) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960) · [pl_mpeg.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-364) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_785bb36ad875df54).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_get_samplerate](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L364)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:364 (pl_mpeg: plm_get_samplerate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-364) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
-- [`video\plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3954)
+- [`video\plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3956)
 
   Get the current internal time in seconds.
 
-  **Call shape [`plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3954):**
+  **Call shape [`plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3956):**
 
   ```lm2
   video\pl_mpeg\plm_get_time(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1088)
+  **Implementation in header:** [pl_mpeg.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1088) · [LMX adapter: video.lm2:3925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3925)
 
-  Source: [pl_mpeg.h:376](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L376) · [pl_mpeg.h:378](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L378)
+  Source: [pl_mpeg.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-376) · [LMX adapter: video.lm2:3925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3925) · [pl_mpeg.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-378) · [LMX adapter: video.lm2:3925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3925)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_872744fe18a24380).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_get_time](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L378)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:378 (pl_mpeg: plm_get_time)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-378) · [LMX adapter: video.lm2:3925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3925)
 
-- [`video\plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3999)
+- [`video\plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L4001)
 
   Get or set whether video decoding is enabled. Default TRUE.
 
-  **Call shape [`plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3999):**
+  **Call shape [`plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L4001):**
 
   ```lm2
   video\pl_mpeg\plm_get_video_enabled(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1025)
+  **Implementation in header:** [pl_mpeg.h:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1025) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
-  Source: [pl_mpeg.h:323](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L323) · [pl_mpeg.h:325](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L325)
+  Source: [pl_mpeg.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-323) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960) · [pl_mpeg.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-325) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_f52200e7db50ceb2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_get_video_enabled](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L325)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:325 (pl_mpeg: plm_get_video_enabled)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-325) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
-- [`video\plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L4005)
+- [`video\plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L4007)
 
   Get the display width/height of the video stream.
 
-  **Call shape [`plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L4005):**
+  **Call shape [`plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L4007):**
 
   ```lm2
   video\pl_mpeg\plm_get_width(input_self)
@@ -4325,55 +4325,55 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   The test is false for 15 and true for 16. The measured value remains available.
 
-  **Implementation in header:** [pl_mpeg.h:1046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1046)
+  **Implementation in header:** [pl_mpeg.h:1046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1046) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
-  Source: [pl_mpeg.h:334](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L334) · [pl_mpeg.h:336](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L336)
+  Source: [pl_mpeg.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-334) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960) · [pl_mpeg.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-336) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_8f743c3fad5bb492).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_get_width](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L336)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:336 (pl_mpeg: plm_get_width)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-336) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
-- [`video\plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L4011)
+- [`video\plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L4013)
 
   Get whether the file has ended. If looping is enabled, this will always return FALSE.
 
-  **Call shape [`plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L4011):**
+  **Call shape [`plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L4013):**
 
   ```lm2
   video\pl_mpeg\plm_has_ended(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1118)
+  **Implementation in header:** [pl_mpeg.h:1118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1118) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
-  Source: [pl_mpeg.h:397](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L397) · [pl_mpeg.h:400](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L400)
+  Source: [pl_mpeg.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-397) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960) · [pl_mpeg.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-400) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_e77be6bab6615cb1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_has_ended](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L400)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:400 (pl_mpeg: plm_has_ended)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-400) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
-- [`video\plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L4019)
+- [`video\plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L4021)
 
   Get whether we have headers on all available streams and we can report the number of video/audio streams, video dimensions, framerate and audio samplerate. This returns FALSE if the file is not an MPEG-PS file or - when not using a file as source - when not enough data is available yet.
 
-  **Call shape [`plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L4019):**
+  **Call shape [`plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L4021):**
 
   ```lm2
   video\pl_mpeg\plm_has_headers(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-970)
+  **Implementation in header:** [pl_mpeg.h:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-970) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
-  Source: [pl_mpeg.h:299](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L299) · [pl_mpeg.h:305](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L305)
+  Source: [pl_mpeg.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-299) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960) · [pl_mpeg.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-305) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_c1b3a46a4f36eec3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_has_headers](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L305)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:305 (pl_mpeg: plm_has_headers)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-305) · [LMX adapter: video.lm2:3960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3960)
 
-- [`video\plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3563)
+- [`video\plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3556)
 
   Probe the MPEG-PS data to find the actual number of video and audio streams within the buffer. For certain files (e.g. VideoCD) this can be more accurate than just reading the number of streams from the headers.
 
-  **Call shape [`plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3563):**
+  **Call shape [`plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3556):**
 
   ```lm2
   video\pl_mpeg\plm_probe(input_self input_probesize)
@@ -4390,119 +4390,119 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   </details>
 
-  **Implementation in header:** [pl_mpeg.h:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-989)
+  **Implementation in header:** [pl_mpeg.h:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-989) · [LMX adapter: video.lm2:3545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3545)
 
-  Source: [pl_mpeg.h:308](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L308) · [pl_mpeg.h:320](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L320)
+  Source: [pl_mpeg.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-308) · [LMX adapter: video.lm2:3545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3545) · [pl_mpeg.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-320) · [LMX adapter: video.lm2:3545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3545)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_7bc68a7c90d49306).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_probe](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L320)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:320 (pl_mpeg: plm_probe)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-320) · [LMX adapter: video.lm2:3545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3545)
 
-- [`video\plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L4058)
+- [`video\plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L4060)
 
   Rewind all buffers back to the beginning.
 
-  **Call shape [`plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L4058):**
+  **Call shape [`plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L4060):**
 
   ```lm2
   video\pl_mpeg\plm_rewind(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1096)
+  **Implementation in header:** [pl_mpeg.h:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1096) · [LMX adapter: video.lm2:4049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4049)
 
-  Source: [pl_mpeg.h:386](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L386) · [pl_mpeg.h:388](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L388)
+  Source: [pl_mpeg.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-386) · [LMX adapter: video.lm2:4049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4049) · [pl_mpeg.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-388) · [LMX adapter: video.lm2:4049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4049)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_f1c5281c45eeb337).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_rewind](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L388)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:388 (pl_mpeg: plm_rewind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-388) · [LMX adapter: video.lm2:4049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4049)
 
-- [`video\plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3490)
+- [`video\plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3483)
 
-  **Call shape [`plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3490):**
+  **Call shape [`plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3483):**
 
   ```lm2
   video\pl_mpeg\plm_set_audio_enabled(input_self input_enabled)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1002)
+  **Implementation in header:** [pl_mpeg.h:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1002) · [LMX adapter: video.lm2:3477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3477)
 
-  Source: [pl_mpeg.h:349](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L349)
+  Source: [pl_mpeg.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-349) · [LMX adapter: video.lm2:3477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3477)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_1c202554890cedfe).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_set_audio_enabled](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L349)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:349 (pl_mpeg: plm_set_audio_enabled)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-349) · [LMX adapter: video.lm2:3477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3477)
 
-- [`video\plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3433)
+- [`video\plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3426)
 
-  **Call shape [`plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3433):**
+  **Call shape [`plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3426):**
 
   ```lm2
   video\pl_mpeg\plm_set_audio_lead_time(input_self input_lead_time)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1084)
+  **Implementation in header:** [pl_mpeg.h:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1084) · [LMX adapter: video.lm2:3420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3420)
 
-  Source: [pl_mpeg.h:373](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L373)
+  Source: [pl_mpeg.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-373) · [LMX adapter: video.lm2:3420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3420)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_e2adb93da36f5a9c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_set_audio_lead_time](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L373)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:373 (pl_mpeg: plm_set_audio_lead_time)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-373) · [LMX adapter: video.lm2:3420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3420)
 
-- [`video\plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3517)
+- [`video\plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3510)
 
   Set the desired audio stream (0--3). Default 0.
 
-  **Call shape [`plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3517):**
+  **Call shape [`plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3510):**
 
   ```lm2
   video\pl_mpeg\plm_set_audio_stream(input_self input_stream_index)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1015)
+  **Implementation in header:** [pl_mpeg.h:1015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1015) · [LMX adapter: video.lm2:3503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3503)
 
-  Source: [pl_mpeg.h:357](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L357) · [pl_mpeg.h:359](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L359)
+  Source: [pl_mpeg.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-357) · [LMX adapter: video.lm2:3503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3503) · [pl_mpeg.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-359) · [LMX adapter: video.lm2:3503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3503)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_863a59573d2ce816).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_set_audio_stream](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L359)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:359 (pl_mpeg: plm_set_audio_stream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-359) · [LMX adapter: video.lm2:3503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3503)
 
-- [`video\plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3506)
+- [`video\plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3499)
 
-  **Call shape [`plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3506):**
+  **Call shape [`plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3499):**
 
   ```lm2
   video\pl_mpeg\plm_set_loop(input_self input_loop)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1114)
+  **Implementation in header:** [pl_mpeg.h:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1114) · [LMX adapter: video.lm2:3493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3493)
 
-  Source: [pl_mpeg.h:394](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L394)
+  Source: [pl_mpeg.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-394) · [LMX adapter: video.lm2:3493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3493)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_6244fb58bb4df129).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_set_loop](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L394)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:394 (pl_mpeg: plm_set_loop)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-394) · [LMX adapter: video.lm2:3493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3493)
 
-- [`video\plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3496)
+- [`video\plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3489)
 
-  **Call shape [`plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3496):**
+  **Call shape [`plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3489):**
 
   ```lm2
   video\pl_mpeg\plm_set_video_enabled(input_self input_enabled)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1029)
+  **Implementation in header:** [pl_mpeg.h:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1029) · [LMX adapter: video.lm2:3477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3477)
 
-  Source: [pl_mpeg.h:326](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L326)
+  Source: [pl_mpeg.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-326) · [LMX adapter: video.lm2:3477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3477)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_ae210cf1c115cc84).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_set_video_enabled](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L326)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:326 (pl_mpeg: plm_set_video_enabled)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-326) · [LMX adapter: video.lm2:3477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3477)
 
-- [`video\plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3284)
+- [`video\plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3272)
 
   ----------------------------------------------------------------------------- plm_video public API Decode MPEG1 Video ("mpeg1") data into raw YCrCb frames
 
-  **Call shape [`plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3284):**
+  **Call shape [`plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3272):**
 
   ```lm2
   video\pl_mpeg\plm_video_create_with_buffer(input_buffer input_destroy_when_done)
@@ -4515,189 +4515,189 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   </details>
 
-  **Implementation in header:** [pl_mpeg.h:2779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2779)
+  **Implementation in header:** [pl_mpeg.h:2779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2779) · [LMX adapter: video.lm2:3262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3262)
 
-  Source: [pl_mpeg.h:671](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L671) · [pl_mpeg.h:678](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L678)
+  Source: [pl_mpeg.h:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-671) · [LMX adapter: video.lm2:3262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3262) · [pl_mpeg.h:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-678) · [LMX adapter: video.lm2:3262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_f49d2556caf8a110).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_video_create_with_buffer](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L678)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:678 (pl_mpeg: plm_video_create_with_buffer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-678) · [LMX adapter: video.lm2:3262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3262)
 
-- [`video\plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L4127)
+- [`video\plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L4129)
 
   Destroy a video decoder and free all data.
 
-  **Call shape [`plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L4127):**
+  **Call shape [`plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L4129):**
 
   ```lm2
   video\pl_mpeg\plm_video_destroy(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:2794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2794)
+  **Implementation in header:** [pl_mpeg.h:2794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2794) · [LMX adapter: video.lm2:4124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4124)
 
-  Source: [pl_mpeg.h:681](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L681) · [pl_mpeg.h:683](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L683)
+  Source: [pl_mpeg.h:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-681) · [LMX adapter: video.lm2:4124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4124) · [pl_mpeg.h:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-683) · [LMX adapter: video.lm2:4124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4124)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_82a6cf1cf026f9fe).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_video_destroy](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L683)
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:683 (pl_mpeg: plm_video_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-683) · [LMX adapter: video.lm2:4124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4124)
 
-- [`video\plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L4089)
+- [`video\plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L4091)
 
-  **Call shape [`plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L4089):**
+  **Call shape [`plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L4091):**
 
   ```lm2
   video\pl_mpeg\plm_video_get_height(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:2824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2824)
+  **Implementation in header:** [pl_mpeg.h:2824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2824) · [LMX adapter: video.lm2:4086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4086)
 
-  Source: [pl_mpeg.h:701](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L701)
+  Source: [pl_mpeg.h:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-701) · [LMX adapter: video.lm2:4086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4086)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_5b181c63126b1116).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_video_get_height](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L701)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:701 (pl_mpeg: plm_video_get_height)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-701) · [LMX adapter: video.lm2:4086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4086)
 
-- [`video\plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L4074)
+- [`video\plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L4076)
 
-  **Call shape [`plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L4074):**
+  **Call shape [`plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L4076):**
 
   ```lm2
   video\pl_mpeg\plm_video_get_pixel_aspect_ratio(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:2812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2812)
+  **Implementation in header:** [pl_mpeg.h:2812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2812) · [LMX adapter: video.lm2:4065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4065)
 
-  Source: [pl_mpeg.h:695](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L695)
+  Source: [pl_mpeg.h:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-695) · [LMX adapter: video.lm2:4065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4065)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_11c894d27c3636c3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_video_get_pixel_aspect_ratio](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L695)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:695 (pl_mpeg: plm_video_get_pixel_aspect_ratio)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-695) · [LMX adapter: video.lm2:4065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4065)
 
-- [`video\plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L4080)
+- [`video\plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L4082)
 
   Get the current internal time in seconds.
 
-  **Call shape [`plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L4080):**
+  **Call shape [`plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L4082):**
 
   ```lm2
   video\pl_mpeg\plm_video_get_time(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:2834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2834)
+  **Implementation in header:** [pl_mpeg.h:2834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2834) · [LMX adapter: video.lm2:4065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4065)
 
-  Source: [pl_mpeg.h:711](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L711) · [pl_mpeg.h:713](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L713)
+  Source: [pl_mpeg.h:711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-711) · [LMX adapter: video.lm2:4065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4065) · [pl_mpeg.h:713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-713) · [LMX adapter: video.lm2:4065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4065)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_c368a65c09b02a93).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_video_get_time](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L713)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:713 (pl_mpeg: plm_video_get_time)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-713) · [LMX adapter: video.lm2:4065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4065)
 
-- [`video\plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L4095)
+- [`video\plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L4097)
 
   Get the display width/height.
 
-  **Call shape [`plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L4095):**
+  **Call shape [`plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L4097):**
 
   ```lm2
   video\pl_mpeg\plm_video_get_width(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:2818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2818)
+  **Implementation in header:** [pl_mpeg.h:2818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2818) · [LMX adapter: video.lm2:4086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4086)
 
-  Source: [pl_mpeg.h:698](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L698) · [pl_mpeg.h:700](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L700)
+  Source: [pl_mpeg.h:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-698) · [LMX adapter: video.lm2:4086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4086) · [pl_mpeg.h:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-700) · [LMX adapter: video.lm2:4086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4086)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_5e7281fc5dd157e1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_video_get_width](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L700)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:700 (pl_mpeg: plm_video_get_width)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-700) · [LMX adapter: video.lm2:4086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4086)
 
-- [`video\plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L4101)
+- [`video\plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L4103)
 
   Get whether the file has ended. This will be cleared on rewind.
 
-  **Call shape [`plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L4101):**
+  **Call shape [`plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L4103):**
 
   ```lm2
   video\pl_mpeg\plm_video_has_ended(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:2851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2851)
+  **Implementation in header:** [pl_mpeg.h:2851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2851) · [LMX adapter: video.lm2:4086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4086)
 
-  Source: [pl_mpeg.h:728](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L728) · [pl_mpeg.h:730](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L730)
+  Source: [pl_mpeg.h:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-728) · [LMX adapter: video.lm2:4086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4086) · [pl_mpeg.h:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-730) · [LMX adapter: video.lm2:4086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4086)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_dd869313f41fc605).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_video_has_ended](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L730)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:730 (pl_mpeg: plm_video_has_ended)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-730) · [LMX adapter: video.lm2:4086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4086)
 
-- [`video\plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L4107)
+- [`video\plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L4109)
 
   Get whether a sequence header was found and we can accurately report on dimensions and framerate.
 
-  **Call shape [`plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L4107):**
+  **Call shape [`plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L4109):**
 
   ```lm2
   video\pl_mpeg\plm_video_has_header(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:2921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2921)
+  **Implementation in header:** [pl_mpeg.h:2921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2921) · [LMX adapter: video.lm2:4086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4086)
 
-  Source: [pl_mpeg.h:686](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L686) · [pl_mpeg.h:689](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L689)
+  Source: [pl_mpeg.h:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-686) · [LMX adapter: video.lm2:4086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4086) · [pl_mpeg.h:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-689) · [LMX adapter: video.lm2:4086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4086)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_2ce0c28e8a03479c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_video_has_header](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L689)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:689 (pl_mpeg: plm_video_has_header)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-689) · [LMX adapter: video.lm2:4086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4086)
 
-- [`video\plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L4133)
+- [`video\plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L4135)
 
   Rewind the internal buffer. See plm_buffer_rewind().
 
-  **Call shape [`plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L4133):**
+  **Call shape [`plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L4135):**
 
   ```lm2
   video\pl_mpeg\plm_video_rewind(input_self)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:2843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2843)
+  **Implementation in header:** [pl_mpeg.h:2843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2843) · [LMX adapter: video.lm2:4124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4124)
 
-  Source: [pl_mpeg.h:723](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L723) · [pl_mpeg.h:725](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L725)
+  Source: [pl_mpeg.h:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-723) · [LMX adapter: video.lm2:4124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4124) · [pl_mpeg.h:725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-725) · [LMX adapter: video.lm2:4124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4124)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_42fd88dd5c232240).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_video_rewind](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L725)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:725 (pl_mpeg: plm_video_rewind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-725) · [LMX adapter: video.lm2:4124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-4124)
 
-- [`video\plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3589)
+- [`video\plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3582)
 
   Set "no delay" mode. When enabled, the decoder assumes that the video does *not* contain any B-Frames. This is useful for reducing lag when streaming. The default is FALSE.
 
-  **Call shape [`plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3589):**
+  **Call shape [`plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3582):**
 
   ```lm2
   video\pl_mpeg\plm_video_set_no_delay(input_self input_no_delay)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:2830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2830)
+  **Implementation in header:** [pl_mpeg.h:2830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2830) · [LMX adapter: video.lm2:3574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3574)
 
-  Source: [pl_mpeg.h:704](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L704) · [pl_mpeg.h:708](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L708)
+  Source: [pl_mpeg.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-704) · [LMX adapter: video.lm2:3574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3574) · [pl_mpeg.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-708) · [LMX adapter: video.lm2:3574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3574)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_ef8a04937f5a9069).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_video_set_no_delay](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L708)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:708 (pl_mpeg: plm_video_set_no_delay)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-708) · [LMX adapter: video.lm2:3574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3574)
 
-- [`video\plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3576)
+- [`video\plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3569)
 
   Set the current internal time in seconds. This is only useful when you manipulate the underlying video buffer and want to enforce a correct timestamps.
 
-  **Call shape [`plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3576):**
+  **Call shape [`plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3569):**
 
   ```lm2
   video\pl_mpeg\plm_video_set_time(input_self input_time)
   ```
 
-  **Implementation in header:** [pl_mpeg.h:2838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2838)
+  **Implementation in header:** [pl_mpeg.h:2838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2838) · [LMX adapter: video.lm2:3561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3561)
 
-  Source: [pl_mpeg.h:716](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L716) · [pl_mpeg.h:720](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L720)
+  Source: [pl_mpeg.h:716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-716) · [LMX adapter: video.lm2:3561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3561) · [pl_mpeg.h:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-720) · [LMX adapter: video.lm2:3561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3561)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_564dbdba3f98aa0b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Repository: pl_mpeg: plm_video_set_time](https://github.com/phoboslab/pl_mpeg/blob/c871f2be022ece7ef4f64230b4fb8e1fb9eb6023/pl_mpeg.h#L720)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [C source: pl_mpeg.h:720 (pl_mpeg: plm_video_set_time)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-720) · [LMX adapter: video.lm2:3561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3561)
 
 <a id="example-capi_4b1df25f0240a045"></a>
 ### LMX example · `jo_write_mpeg`
@@ -4707,7 +4707,7 @@ Open a fresh binary output file. For a 16 × 16 black frame supply 1024 zero byt
 ```lm2
 BlackVideoFrame:
     @FILE: file
-    const_uchar_ptr: pixels
+    const: @uchar: pixels
     run:
         int: width 16
         int: height 16
@@ -4752,14 +4752,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
 **Arguments:** `context` — nestegg context: `read_reset` restores the last valid parser state before `read_packet` failed.
 
-- [`video\nestegg_read_reset`](../../docs/core_catalog/bindings/video.lm2#L3038)
+- [`video\nestegg_read_reset`](../../docs/core_catalog/bindings/video.lm2#L3019)
 
   Reset parser state to the last valid state before nestegg_read_packet failed.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_read_reset`](../../docs/core_catalog/bindings/video.lm2#L3038):**
+  **Call shape [`nestegg_read_reset`](../../docs/core_catalog/bindings/video.lm2#L3019):**
 
   ```lm2
   video\nestegg\nestegg_read_reset(input_context)
@@ -4779,11 +4779,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [nestegg.c:3437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3437)
 
-  Source: [nestegg.h:386](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L386) · [nestegg.h:390](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L390)
+  Source: [nestegg.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-386) · [LMX adapter: video.lm2:3005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3005) · [nestegg.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-390) · [LMX adapter: video.lm2:3005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3005)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_e6da36f56a9a2c5a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_read_reset](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L390)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:390 (nestegg: nestegg_read_reset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-390) · [LMX adapter: video.lm2:3005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3005)
 
 <a id="purpose-configuration"></a>
 ## Contexts and options
@@ -4799,32 +4799,32 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 | `context`, `io`, `callback`, `max_offset`, `duration`, `scale` | nestegg container, I/O/log callbacks, byte read limit and destinations for duration/timecode scale in nanoseconds. |
 | `buffer`, `length`, `start_pos`, `end_pos`, `tstamp` | Bytes for container detection and output cue byte positions/timestamp in nanoseconds. |
 
-- [`video\H264E_init`](../../docs/core_catalog/bindings/video.lm2#L2441)
+- [`video\H264E_init`](../../docs/core_catalog/bindings/video.lm2#L2422)
 
   Initialize encoding session
 
   **Result:** -zero in case of success
   -error code (H264E_STATUS_*), if fails
 
-  **Call shape [`H264E_init`](../../docs/core_catalog/bindings/video.lm2#L2441):**
+  **Call shape [`H264E_init`](../../docs/core_catalog/bindings/video.lm2#L2422):**
 
   ```lm2
   video\minih264\H264E_init(input_enc input_param)
   ```
 
-  **Implementation in header:** [minih264e.h:11182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11182)
+  **Implementation in header:** [minih264e.h:11182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11182) · [LMX adapter: video.lm2:2413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2413)
 
-  Source: [minih264e.h:270](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L270) · [minih264e.h:277](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L277)
+  Source: [minih264e.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-270) · [LMX adapter: video.lm2:2413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2413) · [minih264e.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-277) · [LMX adapter: video.lm2:2413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2413)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minih264.md#method-capi_2f2d699135e1cf63).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: minih264: H264E_init](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L277)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: minih264e.h:277 (minih264: H264E_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-277) · [LMX adapter: video.lm2:2413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2413)
 
-- [`video\H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2405)
+- [`video\H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2386)
 
   This is a "hack" function to set internal rate-control state Note that encoder allows application to completely override rate-control, so this function should be used only by lazy coders, who just want to change VBV size, without implementing custom rate-control.
 
-  **Call shape [`H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2405):**
+  **Call shape [`H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2386):**
 
   ```lm2
   video\minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_fullness_bytes)
@@ -4837,15 +4837,15 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   </details>
 
-  **Implementation in header:** [minih264e.h:11708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11708)
+  **Implementation in header:** [minih264e.h:11708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11708) · [LMX adapter: video.lm2:2375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2375)
 
-  Source: [minih264e.h:300](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L300) · [minih264e.h:308](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L308)
+  Source: [minih264e.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-300) · [LMX adapter: video.lm2:2375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2375) · [minih264e.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-308) · [LMX adapter: video.lm2:2375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2375)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minih264.md#method-capi_27a199f78f570bbc).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: minih264: H264E_set_vbv_state](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L308)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: minih264e.h:308 (minih264: H264E_set_vbv_state)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-308) · [LMX adapter: video.lm2:2375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2375)
 
-- [`video\H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2460)
+- [`video\H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2441)
 
   Return persistent and scratch memory requirements for given encoding options.
 
@@ -4866,19 +4866,19 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   error = H264E_init(enc, param);
   }
 
-  **Call shape [`H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2460):**
+  **Call shape [`H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2441):**
 
   ```lm2
   video\minih264\H264E_sizeof(input_param input_sizeof_persist input_sizeof_scratch)
   ```
 
-  **Implementation in header:** [minih264e.h:11678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11678)
+  **Implementation in header:** [minih264e.h:11678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11678) · [LMX adapter: video.lm2:2427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2427)
 
-  Source: [minih264e.h:242](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L242) · [minih264e.h:264](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L264)
+  Source: [minih264e.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-242) · [LMX adapter: video.lm2:2427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2427) · [minih264e.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-264) · [LMX adapter: video.lm2:2427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2427)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minih264.md#method-capi_456860c95259f83f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: minih264: H264E_sizeof](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L264)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: minih264e.h:264 (minih264: H264E_sizeof)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-264) · [LMX adapter: video.lm2:2427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2427)
 
   <a id="scenario-more_systems_h264_key_frame"></a>
   **Encode an H.264 key frame**
@@ -4954,35 +4954,35 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_key_frame.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_h264_key_frame.lm3&lang=en&ref=main#line-1)
 
-- [`video\abs`](../../docs/core_catalog/bindings/video.lm2#L96)
+- [`video\abs`](../../docs/core_catalog/bindings/video.lm2#L56)
 
-  **Call shape [`abs`](../../docs/core_catalog/bindings/video.lm2#L96):**
+  **Call shape [`abs`](../../docs/core_catalog/bindings/video.lm2#L56):**
 
   ```lm2
   video\h264bsd\abs(input_a)
   ```
 
-  Source: [h264bsd_util.h:178](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L178)
+  Source: [h264bsd_util.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-178) · [LMX adapter: video.lm2:51](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-51)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_964cfbb9c1c94a4c).
 
   **Further reading:** [DevDocs: abs (related C operation)](https://devdocs.io/c/numeric/math/abs) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\clip`](../../docs/core_catalog/bindings/video.lm2#L109)
+- [`video\clip`](../../docs/core_catalog/bindings/video.lm2#L69)
 
-  **Call shape [`clip`](../../docs/core_catalog/bindings/video.lm2#L109):**
+  **Call shape [`clip`](../../docs/core_catalog/bindings/video.lm2#L69):**
 
   ```lm2
   video\h264bsd\clip(input_x input_y input_z)
   ```
 
-  Source: [h264bsd_util.h:179](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L179)
+  Source: [h264bsd_util.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-179) · [LMX adapter: video.lm2:60](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-60)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_cd69c1cba3d2e1c3).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L838)
+- [`video\h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L801)
 
   ------------------------------------------------------------------------------
 
@@ -4993,7 +4993,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L838):**
+  **Call shape [`h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L801):**
 
   ```lm2
   video\h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
@@ -5028,13 +5028,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_storage.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-297)
 
-  Source: [h264bsd_storage.c:265](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L265) · [h264bsd_storage.h:164](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L164)
+  Source: [h264bsd_storage.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-265) · [h264bsd_storage.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-164) · [LMX adapter: video.lm2:787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-787)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_30389ad9f77b4304).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L928)
+- [`video\h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L892)
 
   ------------------------------------------------------------------------------
 
@@ -5044,7 +5044,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L928):**
+  **Call shape [`h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L892):**
 
   ```lm2
   video\h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_storage input_accessUnitBoundaryFlag)
@@ -5083,13 +5083,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_storage.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-626)
 
-  Source: [h264bsd_storage.c:591](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L591) · [h264bsd_storage.h:168](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L168)
+  Source: [h264bsd_storage.c:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-591) · [h264bsd_storage.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-168) · [LMX adapter: video.lm2:878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-878)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_579f9a88f15a1e05).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L1017)
+- [`video\h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L982)
 
   ------------------------------------------------------------------------------
 
@@ -5098,7 +5098,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L1017):**
+  **Call shape [`h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L982):**
 
   ```lm2
   video\h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderPresentFlag input_deltaPicOrderCnt)
@@ -5129,13 +5129,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_slice_header.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1158)
 
-  Source: [h264bsd_slice_header.c:1132](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L1132) · [h264bsd_slice_header.h:166](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L166)
+  Source: [h264bsd_slice_header.c:1132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1132) · [h264bsd_slice_header.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-166) · [LMX adapter: video.lm2:965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-965)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_0db8ed298694531d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L977)
+- [`video\h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L941)
 
   ------------------------------------------------------------------------------
 
@@ -5144,7 +5144,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L977):**
+  **Call shape [`h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L941):**
 
   ```lm2
   video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParamSet input_nalUnitType input_deltaPicOrderCntBottom)
@@ -5173,13 +5173,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_slice_header.c:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1051)
 
-  Source: [h264bsd_slice_header.c:1027](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L1027) · [h264bsd_slice_header.h:160](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L160)
+  Source: [h264bsd_slice_header.c:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1027) · [h264bsd_slice_header.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-160) · [LMX adapter: video.lm2:927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-927)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_1174148e5fbc6891).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L1215)
+- [`video\h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L1184)
 
   ------------------------------------------------------------------------------
 
@@ -5188,7 +5188,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L1215):**
+  **Call shape [`h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L1184):**
 
   ```lm2
   video\h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUnitType input_idrPicId)
@@ -5217,13 +5217,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_slice_header.c:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-866)
 
-  Source: [h264bsd_slice_header.c:842](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L842) · [h264bsd_slice_header.h:148](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L148)
+  Source: [h264bsd_slice_header.c:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-842) · [h264bsd_slice_header.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-148) · [LMX adapter: video.lm2:1170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1170)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_6db9ea50442da3cf).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L996)
+- [`video\h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L960)
 
   ------------------------------------------------------------------------------
 
@@ -5232,7 +5232,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L996):**
+  **Call shape [`h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L960):**
 
   ```lm2
   video\h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderCntLsb)
@@ -5261,13 +5261,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_slice_header.c:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-951)
 
-  Source: [h264bsd_slice_header.c:927](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L927) · [h264bsd_slice_header.h:154](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L154)
+  Source: [h264bsd_slice_header.c:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-927) · [h264bsd_slice_header.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-154) · [LMX adapter: video.lm2:946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-946)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_e9dd66b725dd4ab7).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L1110)
+- [`video\h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L1077)
 
   ------------------------------------------------------------------------------
 
@@ -5276,7 +5276,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L1110):**
+  **Call shape [`h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L1077):**
 
   ```lm2
   video\h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
@@ -5303,17 +5303,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_slice_header.c:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-731)
 
-  Source: [h264bsd_slice_header.c:709](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L709) · [h264bsd_slice_header.h:141](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L141)
+  Source: [h264bsd_slice_header.c:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-709) · [h264bsd_slice_header.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-141) · [LMX adapter: video.lm2:1067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1067)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_cf139f0a061b16fd).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1251)
+- [`video\h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1221)
 
   lint -e715 disable lint info nalUnitType not referenced
 
-  **Call shape [`h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1251):**
+  **Call shape [`h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1221):**
 
   ```lm2
   video\h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType)
@@ -5321,13 +5321,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_slice_header.c:1400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1400)
 
-  Source: [h264bsd_slice_header.c:1399](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L1399) · [h264bsd_slice_header.h:180](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L180)
+  Source: [h264bsd_slice_header.c:1399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1399) · [h264bsd_slice_header.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-180) · [LMX adapter: video.lm2:1206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1206)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_fefd7a42662d0e33).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L1038)
+- [`video\h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L1003)
 
   ------------------------------------------------------------------------------
 
@@ -5336,7 +5336,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L1038):**
+  **Call shape [`h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L1003):**
 
   ```lm2
   video\h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType input_redundantPicCnt)
@@ -5366,31 +5366,31 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_slice_header.c:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1262)
 
-  Source: [h264bsd_slice_header.c:1237](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L1237) · [h264bsd_slice_header.h:173](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L173)
+  Source: [h264bsd_slice_header.c:1237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1237) · [h264bsd_slice_header.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=en#line-173) · [LMX adapter: video.lm2:987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-987)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_7b562c93a5e8138e).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L433)
+- [`video\h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L386)
 
-  **Call shape [`h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L433):**
+  **Call shape [`h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L386):**
 
   ```lm2
   video\h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
   ```
 
-  Source: [h264bsd_macroblock_layer.h:208](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L208)
+  Source: [h264bsd_macroblock_layer.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-208) · [LMX adapter: video.lm2:379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-379)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_6088d056e53aaeea).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1784)
+- [`video\h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1764)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1784):**
+  **Call shape [`h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1764):**
 
   ```lm2
   video\h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
@@ -5418,13 +5418,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_seq_param_set.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=en#line-509)
 
-  Source: [h264bsd_seq_param_set.c:492](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_seq_param_set.c#L492) · [h264bsd_seq_param_set.h:84](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_seq_param_set.h#L84)
+  Source: [h264bsd_seq_param_set.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=en#line-492) · [h264bsd_seq_param_set.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.h&lang=en#line-84) · [LMX adapter: video.lm2:1756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1756)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_6bc174804c2ab2a4).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L820)
+- [`video\h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L782)
 
   ------------------------------------------------------------------------------
 
@@ -5432,7 +5432,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L820):**
+  **Call shape [`h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L782):**
 
   ```lm2
   video\h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeCycle)
@@ -5458,13 +5458,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_storage.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-576)
 
-  Source: [h264bsd_storage.c:556](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L556) · [h264bsd_storage.h:165](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L165)
+  Source: [h264bsd_storage.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-556) · [h264bsd_storage.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-165) · [LMX adapter: video.lm2:774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-774)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_c7d4a661db36e98d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L635)
+- [`video\h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L597)
 
   ------------------------------------------------------------------------------
 
@@ -5472,7 +5472,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L635):**
+  **Call shape [`h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L597):**
 
   ```lm2
   video\h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
@@ -5541,13 +5541,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_conceal.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.c&lang=en#line-124)
 
-  Source: [h264bsd_conceal.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_conceal.c#L61) · [h264bsd_conceal.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_conceal.h#L52)
+  Source: [h264bsd_conceal.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.c&lang=en#line-61) · [h264bsd_conceal.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.h&lang=en#line-52) · [LMX adapter: video.lm2:586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-586)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_01075c0dd3ed3069).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L2088)
+- [`video\h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L2068)
 
   ------------------------------------------------------------------------------
 
@@ -5555,7 +5555,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L2088):**
+  **Call shape [`h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L2068):**
 
   ```lm2
   video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
@@ -5581,17 +5581,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_util.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-81)
 
-  Source: [h264bsd_util.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.c#L61) · [h264bsd_util.h:166](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L166)
+  Source: [h264bsd_util.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-61) · [h264bsd_util.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-166) · [LMX adapter: video.lm2:2058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2058)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_d95083c99fbd0633).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1457)
+- [`video\h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1427)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1457):**
+  **Call shape [`h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1427):**
 
   ```lm2
   video\h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_width input_height input_blockWidth input_blockHeight input_fillScanLength)
@@ -5624,17 +5624,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_reconstruct.c:2244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-2244)
 
-  Source: [h264bsd_reconstruct.c:2222](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L2222) · [h264bsd_reconstruct.h:72](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L72)
+  Source: [h264bsd_reconstruct.c:2222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-2222) · [h264bsd_reconstruct.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-72) · [LMX adapter: video.lm2:1406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1406)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_7a04e6c7054e3e58).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdFillBlock](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L72)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_reconstruct.h:72 (h264bsd: h264bsdFillBlock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-72) · [LMX adapter: video.lm2:1406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1406)
 
-- [`video\h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1331)
+- [`video\h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1301)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1331):**
+  **Call shape [`h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1301):**
 
   ```lm2
   video\h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input_right)
@@ -5663,17 +5663,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_reconstruct.c:2192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-2192)
 
-  Source: [h264bsd_reconstruct.c:2174](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L2174) · [h264bsd_reconstruct.h:203](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L203)
+  Source: [h264bsd_reconstruct.c:2174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-2174) · [h264bsd_reconstruct.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-203) · [LMX adapter: video.lm2:1288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1288)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_69a14b56f2011420).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdFillRow7](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L203)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_reconstruct.h:203 (h264bsd: h264bsdFillRow7)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-203) · [LMX adapter: video.lm2:1288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1288)
 
-- [`video\h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1743)
+- [`video\h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1723)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1743):**
+  **Call shape [`h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1723):**
 
   ```lm2
   video\h264bsd\h264bsdFlushDpb(input_dpb)
@@ -5696,17 +5696,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_dpb.c:1501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1501)
 
-  Source: [h264bsd_dpb.c:1489](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1489) · [h264bsd_dpb.h:145](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L145)
+  Source: [h264bsd_dpb.c:1489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1489) · [h264bsd_dpb.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-145) · [LMX adapter: video.lm2:1718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1718)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_acc63da2101fb572).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdFlushDpb](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L145)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_dpb.h:145 (h264bsd: h264bsdFlushDpb)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-145) · [LMX adapter: video.lm2:1718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1718)
 
-- [`video\h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1749)
+- [`video\h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1729)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1749):**
+  **Call shape [`h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1729):**
 
   ```lm2
   video\h264bsd\h264bsdFreeDpb(input_dpb)
@@ -5726,13 +5726,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_dpb.c:1524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1524)
 
-  Source: [h264bsd_dpb.c:1515](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1515) · [h264bsd_dpb.h:147](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L147)
+  Source: [h264bsd_dpb.c:1515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1515) · [h264bsd_dpb.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-147) · [LMX adapter: video.lm2:1718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1718)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_6c972a1f804afe88).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdFreeDpb](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L147)
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_dpb.h:147 (h264bsd: h264bsdFreeDpb)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-147) · [LMX adapter: video.lm2:1718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1718)
 
-- [`video\h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L448)
+- [`video\h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L401)
 
   ------------------------------------------------------------------------------
 
@@ -5741,7 +5741,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L448):**
+  **Call shape [`h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L401):**
 
   ```lm2
   video\h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
@@ -5767,17 +5767,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_neighbour.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-199)
 
-  Source: [h264bsd_neighbour.c:178](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L178) · [h264bsd_neighbour.h:69](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L69)
+  Source: [h264bsd_neighbour.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-178) · [h264bsd_neighbour.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-69) · [LMX adapter: video.lm2:391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-391)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_fdbe85514e459fad).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L391)
+- [`video\h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L344)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L391):**
+  **Call shape [`h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L344):**
 
   ```lm2
   video\h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_mbNum)
@@ -5798,13 +5798,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_intra_prediction.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-545)
 
-  Source: [h264bsd_intra_prediction.c:535](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.c#L535) · [h264bsd_intra_prediction.h:64](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.h#L64)
+  Source: [h264bsd_intra_prediction.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-535) · [h264bsd_intra_prediction.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=en#line-64) · [LMX adapter: video.lm2:333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-333)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_687c36def289e346).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L257)
+- [`video\h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L210)
 
   ------------------------------------------------------------------------------
 
@@ -5813,7 +5813,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L257):**
+  **Call shape [`h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L210):**
 
   ```lm2
   video\h264bsd\h264bsdGetRefPicData(input_dpb input_index)
@@ -5832,13 +5832,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_dpb.c:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-847)
 
-  Source: [h264bsd_dpb.c:833](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L833) · [h264bsd_dpb.h:122](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L122)
+  Source: [h264bsd_dpb.c:833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-833) · [h264bsd_dpb.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-122) · [LMX adapter: video.lm2:200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-200)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_dfcb44ba833de815).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdGetRefPicData](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L122)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_dpb.h:122 (h264bsd: h264bsdGetRefPicData)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-122) · [LMX adapter: video.lm2:200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-200)
 
-- [`video\h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L300)
+- [`video\h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L253)
 
   ------------------------------------------------------------------------------
 
@@ -5847,7 +5847,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L300):**
+  **Call shape [`h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L253):**
 
   ```lm2
   video\h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
@@ -5882,13 +5882,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_dpb.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-981)
 
-  Source: [h264bsd_dpb.c:951](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L951) · [h264bsd_dpb.h:102](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L102)
+  Source: [h264bsd_dpb.c:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-951) · [h264bsd_dpb.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-102) · [LMX adapter: video.lm2:235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-235)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_ad7b814ea506c5d5).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdInitDpb](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L102)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_dpb.h:102 (h264bsd: h264bsdInitDpb)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-102) · [LMX adapter: video.lm2:235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-235)
 
-- [`video\h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L601)
+- [`video\h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L563)
 
   ------------------------------------------------------------------------------
 
@@ -5896,7 +5896,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L601):**
+  **Call shape [`h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L563):**
 
   ```lm2
   video\h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picSizeInMbs)
@@ -5926,13 +5926,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_neighbour.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-128)
 
-  Source: [h264bsd_neighbour.c:104](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L104) · [h264bsd_neighbour.h:66](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L66)
+  Source: [h264bsd_neighbour.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-104) · [h264bsd_neighbour.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-66) · [LMX adapter: video.lm2:553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-553)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_22238c7504f53c6d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1756)
+- [`video\h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1736)
 
   ------------------------------------------------------------------------------
 
@@ -5940,7 +5940,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1756):**
+  **Call shape [`h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1736):**
 
   ```lm2
   video\h264bsd\h264bsdInitRefPicList(input_dpb)
@@ -5967,13 +5967,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_dpb.c:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1105)
 
-  Source: [h264bsd_dpb.c:1084](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1084) · [h264bsd_dpb.h:118](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L118)
+  Source: [h264bsd_dpb.c:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1084) · [h264bsd_dpb.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-118) · [LMX adapter: video.lm2:1718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1718)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_72a3187b4728ae36).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdInitRefPicList](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L118)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_dpb.h:118 (h264bsd: h264bsdInitRefPicList)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-118) · [LMX adapter: video.lm2:1718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1718)
 
-- [`video\h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1878)
+- [`video\h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1858)
 
   ------------------------------------------------------------------------------
 
@@ -5981,7 +5981,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1878):**
+  **Call shape [`h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1858):**
 
   ```lm2
   video\h264bsd\h264bsdInitStorage(input_pStorage)
@@ -6006,13 +6006,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_storage.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-87)
 
-  Source: [h264bsd_storage.c:68](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L68) · [h264bsd_storage.h:158](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L158)
+  Source: [h264bsd_storage.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-68) · [h264bsd_storage.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-158) · [LMX adapter: video.lm2:1839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_43ea02b036cd194e).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L471)
+- [`video\h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L425)
 
   ------------------------------------------------------------------------------
 
@@ -6021,7 +6021,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L471):**
+  **Call shape [`h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L425):**
 
   ```lm2
   video\h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mbNum input_image input_data)
@@ -6054,17 +6054,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation — source variants:** [h264bsd_inter_prediction.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=en#line-198) · [h264bsd_inter_prediction.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=en#line-361)
 
-  Source: [h264bsd_inter_prediction.c:171](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_inter_prediction.c#L171) · [h264bsd_inter_prediction.h:53](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_inter_prediction.h#L53)
+  Source: [h264bsd_inter_prediction.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=en#line-171) · [h264bsd_inter_prediction.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.h&lang=en#line-53) · [LMX adapter: video.lm2:406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-406)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_28e37bd1f0987b97).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1407)
+- [`video\h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1377)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1407):**
+  **Call shape [`h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1377):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_chromaPartWidth input_chromaPartHeight)
@@ -6099,17 +6099,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_reconstruct.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-109)
 
-  Source: [h264bsd_reconstruct.c:86](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L86) · [h264bsd_reconstruct.h:83](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L83)
+  Source: [h264bsd_reconstruct.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-86) · [h264bsd_reconstruct.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-83) · [LMX adapter: video.lm2:1356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1356)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_292820b9aef5ab22).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdInterpolateChromaHor](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L83)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_reconstruct.h:83 (h264bsd: h264bsdInterpolateChromaHor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-83) · [LMX adapter: video.lm2:1356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1356)
 
-- [`video\h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1583)
+- [`video\h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1553)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1583):**
+  **Call shape [`h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1553):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_yFrac input_chromaPartWidth input_chromaPartHeight)
@@ -6132,17 +6132,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_reconstruct.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-301)
 
-  Source: [h264bsd_reconstruct.c:289](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L289) · [h264bsd_reconstruct.h:105](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L105)
+  Source: [h264bsd_reconstruct.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-289) · [h264bsd_reconstruct.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-105) · [LMX adapter: video.lm2:1530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1530)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_8a07b90eb85010f2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdInterpolateChromaHorVer](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L105)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_reconstruct.h:105 (h264bsd: h264bsdInterpolateChromaHorVer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-105) · [LMX adapter: video.lm2:1530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1530)
 
-- [`video\h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1432)
+- [`video\h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1402)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1432):**
+  **Call shape [`h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1402):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_yFrac input_chromaPartWidth input_chromaPartHeight)
@@ -6165,17 +6165,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_reconstruct.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-205)
 
-  Source: [h264bsd_reconstruct.c:193](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L193) · [h264bsd_reconstruct.h:94](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L94)
+  Source: [h264bsd_reconstruct.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-193) · [h264bsd_reconstruct.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-94) · [LMX adapter: video.lm2:1381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1381)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_abc96977cdd27008).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdInterpolateChromaVer](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L94)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_reconstruct.h:94 (h264bsd: h264bsdInterpolateChromaVer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-94) · [LMX adapter: video.lm2:1381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1381)
 
-- [`video\h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1355)
+- [`video\h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1325)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1355):**
+  **Call shape [`h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1325):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
@@ -6198,15 +6198,15 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_reconstruct.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-742)
 
-  Source: [h264bsd_reconstruct.c:730](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L730) · [h264bsd_reconstruct.h:138](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L138)
+  Source: [h264bsd_reconstruct.c:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-730) · [h264bsd_reconstruct.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-138) · [LMX adapter: video.lm2:1306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1306)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_329ffed4f5c73b8b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdInterpolateHorHalf](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L138)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_reconstruct.h:138 (h264bsd: h264bsdInterpolateHorHalf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-138) · [LMX adapter: video.lm2:1306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1306)
 
-- [`video\h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1481)
+- [`video\h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1451)
 
-  **Call shape [`h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1481):**
+  **Call shape [`h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1451):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
@@ -6214,15 +6214,15 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_reconstruct.c:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-865)
 
-  Source: [h264bsd_reconstruct.h:148](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L148)
+  Source: [h264bsd_reconstruct.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-148) · [LMX adapter: video.lm2:1431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1431)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_df782ee064db3416).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdInterpolateHorQuarter](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L148)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_reconstruct.h:148 (h264bsd: h264bsdInterpolateHorQuarter)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-148) · [LMX adapter: video.lm2:1431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1431)
 
-- [`video\h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1518)
+- [`video\h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1488)
 
-  **Call shape [`h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1518):**
+  **Call shape [`h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1488):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horVerOffset)
@@ -6230,17 +6230,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_reconstruct.c:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1003)
 
-  Source: [h264bsd_reconstruct.h:159](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L159)
+  Source: [h264bsd_reconstruct.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-159) · [LMX adapter: video.lm2:1468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1468)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_c8d1cabd6db659b9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdInterpolateHorVerQuarter](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L159)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_reconstruct.h:159 (h264bsd: h264bsdInterpolateHorVerQuarter)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-159) · [LMX adapter: video.lm2:1468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1468)
 
-- [`video\h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1368)
+- [`video\h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1338)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1368):**
+  **Call shape [`h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1338):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
@@ -6263,15 +6263,15 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_reconstruct.c:1209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1209)
 
-  Source: [h264bsd_reconstruct.c:1197](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L1197) · [h264bsd_reconstruct.h:170](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L170)
+  Source: [h264bsd_reconstruct.c:1197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1197) · [h264bsd_reconstruct.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-170) · [LMX adapter: video.lm2:1306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1306)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_20e234fad4438fd9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdInterpolateMidHalf](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L170)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_reconstruct.h:170 (h264bsd: h264bsdInterpolateMidHalf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-170) · [LMX adapter: video.lm2:1306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1306)
 
-- [`video\h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1494)
+- [`video\h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1464)
 
-  **Call shape [`h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1494):**
+  **Call shape [`h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1464):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
@@ -6279,15 +6279,15 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_reconstruct.c:1599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1599)
 
-  Source: [h264bsd_reconstruct.h:191](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L191)
+  Source: [h264bsd_reconstruct.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-191) · [LMX adapter: video.lm2:1431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1431)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_cfa505135aa089d3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdInterpolateMidHorQuarter](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L191)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_reconstruct.h:191 (h264bsd: h264bsdInterpolateMidHorQuarter)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-191) · [LMX adapter: video.lm2:1431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1431)
 
-- [`video\h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1542)
+- [`video\h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1512)
 
-  **Call shape [`h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1542):**
+  **Call shape [`h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1512):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
@@ -6295,17 +6295,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_reconstruct.c:1395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1395)
 
-  Source: [h264bsd_reconstruct.h:180](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L180)
+  Source: [h264bsd_reconstruct.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-180) · [LMX adapter: video.lm2:1492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1492)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_17d2cec8eb918880).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdInterpolateMidVerQuarter](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L180)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_reconstruct.h:180 (h264bsd: h264bsdInterpolateMidVerQuarter)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-180) · [LMX adapter: video.lm2:1492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1492)
 
-- [`video\h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1381)
+- [`video\h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1351)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1381):**
+  **Call shape [`h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1351):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
@@ -6328,15 +6328,15 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_reconstruct.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-490)
 
-  Source: [h264bsd_reconstruct.c:478](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L478) · [h264bsd_reconstruct.h:117](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L117)
+  Source: [h264bsd_reconstruct.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-478) · [h264bsd_reconstruct.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-117) · [LMX adapter: video.lm2:1306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1306)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_b712f13b26b16e2b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdInterpolateVerHalf](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L117)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_reconstruct.h:117 (h264bsd: h264bsdInterpolateVerHalf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-117) · [LMX adapter: video.lm2:1306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1306)
 
-- [`video\h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1555)
+- [`video\h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1525)
 
-  **Call shape [`h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1555):**
+  **Call shape [`h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1525):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
@@ -6344,17 +6344,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_reconstruct.c:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-608)
 
-  Source: [h264bsd_reconstruct.h:127](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L127)
+  Source: [h264bsd_reconstruct.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-127) · [LMX adapter: video.lm2:1492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1492)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_ef7fc9fd00a72f6b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdInterpolateVerQuarter](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L127)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_reconstruct.h:127 (h264bsd: h264bsdInterpolateVerQuarter)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=en#line-127) · [LMX adapter: video.lm2:1492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1492)
 
-- [`video\h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L542)
+- [`video\h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L501)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L542):**
+  **Call shape [`h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L501):**
 
   ```lm2
   video\h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual input_above input_left input_constrainedIntraPred)
@@ -6376,17 +6376,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_intra_prediction.c:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-627)
 
-  Source: [h264bsd_intra_prediction.c:616](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.c#L616) · [h264bsd_intra_prediction.h:58](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.h#L58)
+  Source: [h264bsd_intra_prediction.c:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-616) · [h264bsd_intra_prediction.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=en#line-58) · [LMX adapter: video.lm2:484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-484)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_446275260a8f3a01).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L586)
+- [`video\h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L548)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L586):**
+  **Call shape [`h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L548):**
 
   ```lm2
   video\h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input_above input_left input_constrainedIntraPred)
@@ -6409,17 +6409,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_intra_prediction.c:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-701)
 
-  Source: [h264bsd_intra_prediction.c:689](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.c#L689) · [h264bsd_intra_prediction.h:55](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.h#L55)
+  Source: [h264bsd_intra_prediction.c:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-689) · [h264bsd_intra_prediction.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=en#line-55) · [LMX adapter: video.lm2:530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-530)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_3ba0fd1fdcdb8fbf).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L565)
+- [`video\h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L525)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L565):**
+  **Call shape [`h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L525):**
 
   ```lm2
   video\h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual input_above input_left input_predMode input_constrainedIntraPred)
@@ -6440,13 +6440,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_intra_prediction.c:845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-845)
 
-  Source: [h264bsd_intra_prediction.c:835](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.c#L835) · [h264bsd_intra_prediction.h:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.h#L61)
+  Source: [h264bsd_intra_prediction.c:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-835) · [h264bsd_intra_prediction.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=en#line-61) · [LMX adapter: video.lm2:506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-506)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_4b894d0350c67b9c).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L521)
+- [`video\h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L479)
 
   ------------------------------------------------------------------------------
 
@@ -6455,7 +6455,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L521):**
+  **Call shape [`h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L479):**
 
   ```lm2
   video\h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_mbNum input_constrainedIntraPred input_data)
@@ -6489,13 +6489,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_intra_prediction.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-478)
 
-  Source: [h264bsd_intra_prediction.c:450](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.c#L450) · [h264bsd_intra_prediction.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.h#L52)
+  Source: [h264bsd_intra_prediction.c:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-450) · [h264bsd_intra_prediction.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=en#line-52) · [LMX adapter: video.lm2:459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-459)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_d905bc8433842a0e).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1771)
+- [`video\h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1751)
 
   ------------------------------------------------------------------------------
 
@@ -6504,7 +6504,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1771):**
+  **Call shape [`h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1751):**
 
   ```lm2
   video\h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
@@ -6531,13 +6531,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_neighbour.c:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-370)
 
-  Source: [h264bsd_neighbour.c:348](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L348) · [h264bsd_neighbour.h:71](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L71)
+  Source: [h264bsd_neighbour.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-348) · [h264bsd_neighbour.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-71) · [LMX adapter: video.lm2:1741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1741)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_4ca6aeee957e07bd).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L223)
+- [`video\h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L175)
 
   ------------------------------------------------------------------------------
 
@@ -6546,7 +6546,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L223):**
+  **Call shape [`h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L175):**
 
   ```lm2
   video\h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameNum input_picOrderCnt input_isIdr input_picId input_numErrMbs)
@@ -6584,13 +6584,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_dpb.c:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-629)
 
-  Source: [h264bsd_dpb.c:596](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L596) · [h264bsd_dpb.h:130](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L130)
+  Source: [h264bsd_dpb.c:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-596) · [h264bsd_dpb.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-130) · [LMX adapter: video.lm2:151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_d0a5348bd356ca82).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdMarkDecRefPic](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L130)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_dpb.h:130 (h264bsd: h264bsdMarkDecRefPic)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-130) · [LMX adapter: video.lm2:151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-151)
 
-- [`video\h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L795)
+- [`video\h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L757)
 
   ------------------------------------------------------------------------------
 
@@ -6598,7 +6598,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L795):**
+  **Call shape [`h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L757):**
 
   ```lm2
   video\h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
@@ -6627,17 +6627,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_slice_data.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=en#line-298)
 
-  Source: [h264bsd_slice_data.c:275](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_data.c#L275) · [h264bsd_slice_data.h:57](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_data.h#L57)
+  Source: [h264bsd_slice_data.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=en#line-275) · [h264bsd_slice_data.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.h&lang=en#line-57) · [LMX adapter: video.lm2:749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-749)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_4def623b1bb73491).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L180)
+- [`video\h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L130)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L180):**
+  **Call shape [`h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L130):**
 
   ```lm2
   video\h264bsd\h264bsdMbPartPredMode(input_mbType)
@@ -6657,13 +6657,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_macroblock_layer.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-254)
 
-  Source: [h264bsd_macroblock_layer.c:245](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L245) · [h264bsd_macroblock_layer.h:206](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L206)
+  Source: [h264bsd_macroblock_layer.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-245) · [h264bsd_macroblock_layer.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-206) · [LMX adapter: video.lm2:124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-124)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_a460881b55ccd7a0).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1928)
+- [`video\h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1908)
 
   ------------------------------------------------------------------------------
 
@@ -6672,7 +6672,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1928):**
+  **Call shape [`h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1908):**
 
   ```lm2
   video\h264bsd\h264bsdMoreRbspData(input_strmData)
@@ -6699,13 +6699,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_util.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-172)
 
-  Source: [h264bsd_util.c:150](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.c#L150) · [h264bsd_util.h:172](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L172)
+  Source: [h264bsd_util.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-150) · [h264bsd_util.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-172) · [LMX adapter: video.lm2:1900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1900)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_2e010c3bc7e85ca7).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L2050)
+- [`video\h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L2030)
 
   ------------------------------------------------------------------------------
 
@@ -6713,7 +6713,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L2050):**
+  **Call shape [`h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L2030):**
 
   ```lm2
   video\h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
@@ -6737,13 +6737,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_neighbour.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-242)
 
-  Source: [h264bsd_neighbour.c:224](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L224) · [h264bsd_neighbour.h:73](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L73)
+  Source: [h264bsd_neighbour.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-224) · [h264bsd_neighbour.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-73) · [LMX adapter: video.lm2:2022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2022)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_7077fa7d821a036d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L2058)
+- [`video\h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L2038)
 
   ------------------------------------------------------------------------------
 
@@ -6751,7 +6751,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L2058):**
+  **Call shape [`h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L2038):**
 
   ```lm2
   video\h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
@@ -6775,13 +6775,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_neighbour.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-273)
 
-  Source: [h264bsd_neighbour.c:255](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L255) · [h264bsd_neighbour.h:74](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L74)
+  Source: [h264bsd_neighbour.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-255) · [h264bsd_neighbour.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-74) · [LMX adapter: video.lm2:2022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2022)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_441e5a3b61c0859f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L2066)
+- [`video\h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L2046)
 
   ------------------------------------------------------------------------------
 
@@ -6789,7 +6789,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L2066):**
+  **Call shape [`h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L2046):**
 
   ```lm2
   video\h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
@@ -6813,13 +6813,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_neighbour.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-304)
 
-  Source: [h264bsd_neighbour.c:286](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L286) · [h264bsd_neighbour.h:75](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L75)
+  Source: [h264bsd_neighbour.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-286) · [h264bsd_neighbour.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-75) · [LMX adapter: video.lm2:2022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2022)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_da7708e07403da08).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L2074)
+- [`video\h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L2054)
 
   ------------------------------------------------------------------------------
 
@@ -6827,7 +6827,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L2074):**
+  **Call shape [`h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L2054):**
 
   ```lm2
   video\h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
@@ -6851,13 +6851,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_neighbour.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-335)
 
-  Source: [h264bsd_neighbour.c:317](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L317) · [h264bsd_neighbour.h:76](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L76)
+  Source: [h264bsd_neighbour.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-317) · [h264bsd_neighbour.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=en#line-76) · [LMX adapter: video.lm2:2022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2022)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_7d5e1c50547e4214).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1287)
+- [`video\h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1257)
 
   ------------------------------------------------------------------------------
 
@@ -6867,7 +6867,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1287):**
+  **Call shape [`h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1257):**
 
   ```lm2
   video\h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input_currMbAddr)
@@ -6893,17 +6893,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_util.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-219)
 
-  Source: [h264bsd_util.c:197](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.c#L197) · [h264bsd_util.h:174](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L174)
+  Source: [h264bsd_util.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-197) · [h264bsd_util.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-174) · [LMX adapter: video.lm2:1245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1245)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_5126d8296006af97).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L190)
+- [`video\h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L140)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L190):**
+  **Call shape [`h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L140):**
 
   ```lm2
   video\h264bsd\h264bsdNumMbPart(input_mbType)
@@ -6938,17 +6938,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_macroblock_layer.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-282)
 
-  Source: [h264bsd_macroblock_layer.c:273](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L273) · [h264bsd_macroblock_layer.h:195](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L195)
+  Source: [h264bsd_macroblock_layer.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-273) · [h264bsd_macroblock_layer.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-195) · [LMX adapter: video.lm2:134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-134)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_8c122af9a1d95035).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L2027)
+- [`video\h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L2007)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L2027):**
+  **Call shape [`h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L2007):**
 
   ```lm2
   video\h264bsd\h264bsdNumSubMbPart(input_subMbType)
@@ -6968,17 +6968,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_macroblock_layer.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-318)
 
-  Source: [h264bsd_macroblock_layer.c:309](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L309) · [h264bsd_macroblock_layer.h:196](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L196)
+  Source: [h264bsd_macroblock_layer.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-309) · [h264bsd_macroblock_layer.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-196) · [LMX adapter: video.lm2:2001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2001)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_4d9d9dcc53e87aab).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L196)
+- [`video\h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L146)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L196):**
+  **Call shape [`h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L146):**
 
   ```lm2
   video\h264bsd\h264bsdPredModeIntra16x16(input_mbType)
@@ -6998,13 +6998,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_macroblock_layer.c:919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-919)
 
-  Source: [h264bsd_macroblock_layer.c:910](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L910) · [h264bsd_macroblock_layer.h:204](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L204)
+  Source: [h264bsd_macroblock_layer.c:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-910) · [h264bsd_macroblock_layer.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-204) · [LMX adapter: video.lm2:134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-134)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_dc0ed52d2cdfae7c).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L351)
+- [`video\h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L304)
 
   ------------------------------------------------------------------------------
 
@@ -7013,7 +7013,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L351):**
+  **Call shape [`h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L304):**
 
   ```lm2
   video\h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
@@ -7043,13 +7043,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_transform.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-97)
 
-  Source: [h264bsd_transform.c:73](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_transform.c#L73) · [h264bsd_transform.h:50](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_transform.h#L50)
+  Source: [h264bsd_transform.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-73) · [h264bsd_transform.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=en#line-50) · [LMX adapter: video.lm2:290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-290)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_7601d609de7ec625).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L324)
+- [`video\h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L277)
 
   ------------------------------------------------------------------------------
 
@@ -7057,7 +7057,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L324):**
+  **Call shape [`h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L277):**
 
   ```lm2
   video\h264bsd\h264bsdProcessChromaDc(input_data input_qp)
@@ -7083,13 +7083,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_transform.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-359)
 
-  Source: [h264bsd_transform.c:340](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_transform.c#L340) · [h264bsd_transform.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_transform.h#L52)
+  Source: [h264bsd_transform.c:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-340) · [h264bsd_transform.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=en#line-52) · [LMX adapter: video.lm2:269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-269)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_3d41c472e7d9f2f5).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L332)
+- [`video\h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L285)
 
   ------------------------------------------------------------------------------
 
@@ -7097,7 +7097,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L332):**
+  **Call shape [`h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L285):**
 
   ```lm2
   video\h264bsd\h264bsdProcessLumaDc(input_data input_qp)
@@ -7123,13 +7123,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_transform.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-255)
 
-  Source: [h264bsd_transform.c:236](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_transform.c#L236) · [h264bsd_transform.h:51](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_transform.h#L51)
+  Source: [h264bsd_transform.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-236) · [h264bsd_transform.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=en#line-51) · [LMX adapter: video.lm2:269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-269)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_c41a555846e8967f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1936)
+- [`video\h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1916)
 
   ------------------------------------------------------------------------------
 
@@ -7138,7 +7138,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1936):**
+  **Call shape [`h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1916):**
 
   ```lm2
   video\h264bsd\h264bsdRbspTrailingBits(input_strmData)
@@ -7165,13 +7165,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_util.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-124)
 
-  Source: [h264bsd_util.c:102](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.c#L102) · [h264bsd_util.h:170](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L170)
+  Source: [h264bsd_util.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-102) · [h264bsd_util.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=en#line-170) · [LMX adapter: video.lm2:1900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1900)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_caa7d5da9a81d948).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L242)
+- [`video\h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L195)
 
   ------------------------------------------------------------------------------
 
@@ -7181,7 +7181,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L242):**
+  **Call shape [`h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L195):**
 
   ```lm2
   video\h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum input_numRefIdxActive)
@@ -7211,17 +7211,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_dpb.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-225)
 
-  Source: [h264bsd_dpb.c:199](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L199) · [h264bsd_dpb.h:124](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L124)
+  Source: [h264bsd_dpb.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-199) · [h264bsd_dpb.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-124) · [LMX adapter: video.lm2:180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-180)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_72f3c6d65475bb8e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdReorderRefPicList](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L124)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_dpb.h:124 (h264bsd: h264bsdReorderRefPicList)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-124) · [LMX adapter: video.lm2:180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-180)
 
-- [`video\h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L311)
+- [`video\h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L264)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L311):**
+  **Call shape [`h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L264):**
 
   ```lm2
   video\h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
@@ -7245,13 +7245,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_dpb.c:1061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1061)
 
-  Source: [h264bsd_dpb.c:1048](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1048) · [h264bsd_dpb.h:110](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L110)
+  Source: [h264bsd_dpb.c:1048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1048) · [h264bsd_dpb.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-110) · [LMX adapter: video.lm2:235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-235)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_c1d16e32da79d3d5).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd: h264bsdResetDpb](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L110)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [C source: h264bsd_dpb.h:110 (h264bsd: h264bsdResetDpb)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=en#line-110) · [LMX adapter: video.lm2:235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-235)
 
-- [`video\h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1885)
+- [`video\h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1865)
 
   ------------------------------------------------------------------------------
 
@@ -7259,7 +7259,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1885):**
+  **Call shape [`h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1865):**
 
   ```lm2
   video\h264bsd\h264bsdResetStorage(input_pStorage)
@@ -7284,13 +7284,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_storage.c:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-441)
 
-  Source: [h264bsd_storage.c:421](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L421) · [h264bsd_storage.h:159](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L159)
+  Source: [h264bsd_storage.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-421) · [h264bsd_storage.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-159) · [LMX adapter: video.lm2:1839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_6045a21513f85652).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L650)
+- [`video\h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L612)
 
   ------------------------------------------------------------------------------
 
@@ -7299,7 +7299,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L650):**
+  **Call shape [`h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L612):**
 
   ```lm2
   video\h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
@@ -7326,13 +7326,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_storage.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-210)
 
-  Source: [h264bsd_storage.c:188](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L188) · [h264bsd_storage.h:163](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L163)
+  Source: [h264bsd_storage.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-188) · [h264bsd_storage.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-163) · [LMX adapter: video.lm2:602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-602)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_4c539e78770fd624).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L665)
+- [`video\h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L627)
 
   ------------------------------------------------------------------------------
 
@@ -7341,7 +7341,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L665):**
+  **Call shape [`h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L627):**
 
   ```lm2
   video\h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
@@ -7368,17 +7368,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_storage.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-127)
 
-  Source: [h264bsd_storage.c:104](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L104) · [h264bsd_storage.h:162](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L162)
+  Source: [h264bsd_storage.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-104) · [h264bsd_storage.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-162) · [LMX adapter: video.lm2:617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-617)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_09fdf163378b50fa).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L2017)
+- [`video\h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L1997)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L2017):**
+  **Call shape [`h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L1997):**
 
   ```lm2
   video\h264bsd\h264bsdSubMbPartMode(input_subMbType)
@@ -7398,17 +7398,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_macroblock_layer.c:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-1433)
 
-  Source: [h264bsd_macroblock_layer.c:1424](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L1424) · [h264bsd_macroblock_layer.h:198](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L198)
+  Source: [h264bsd_macroblock_layer.c:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-1424) · [h264bsd_macroblock_layer.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=en#line-198) · [LMX adapter: video.lm2:1991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1991)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_e48290d94100ed56).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1847)
+- [`video\h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1827)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1847):**
+  **Call shape [`h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1827):**
 
   ```lm2
   video\h264bsd\h264bsdValidParamSets(input_pStorage)
@@ -7438,17 +7438,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [h264bsd_storage.c:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-863)
 
-  Source: [h264bsd_storage.c:843](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L843) · [h264bsd_storage.h:174](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L174)
+  Source: [h264bsd_storage.c:843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-843) · [h264bsd_storage.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=en#line-174) · [LMX adapter: video.lm2:1769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-1769)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_88a711d626c8030a).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Video Coding](https://en.wikipedia.org/wiki/Advanced_Video_Coding) · [Repository: h264bsd](https://github.com/oneam/h264bsd)
 
-- [`video\nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L3047)
+- [`video\nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L3028)
 
   Destroy a nestegg context and free associated memory.
 
-  **Call shape [`nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L3047):**
+  **Call shape [`nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L3028):**
 
   ```lm2
   video\nestegg\nestegg_destroy(input_context)
@@ -7456,20 +7456,20 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [nestegg.c:2755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2755)
 
-  Source: [nestegg.h:231](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L231) · [nestegg.h:233](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L233)
+  Source: [nestegg.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-231) · [LMX adapter: video.lm2:3023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3023) · [nestegg.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-233) · [LMX adapter: video.lm2:3023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3023)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_bf627c39be5dfc64).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_destroy](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L233)
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:233 (nestegg: nestegg_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-233) · [LMX adapter: video.lm2:3023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3023)
 
-- [`video\nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2704)
+- [`video\nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2685)
 
   Query the duration of the media stream in nanoseconds.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2704):**
+  **Call shape [`nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2685):**
 
   ```lm2
   video\nestegg\nestegg_duration(input_context input_duration)
@@ -7477,20 +7477,20 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [nestegg.c:2765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2765)
 
-  Source: [nestegg.h:235](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L235) · [nestegg.h:240](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L240)
+  Source: [nestegg.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-235) · [LMX adapter: video.lm2:2676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2676) · [nestegg.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-240) · [LMX adapter: video.lm2:2676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2676)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_bf4e76c6c116bd73).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_duration](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L240)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:240 (nestegg: nestegg_duration)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-240) · [LMX adapter: video.lm2:2676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2676)
 
-- [`video\nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2821)
+- [`video\nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2802)
 
   Query the start and end offset for a particular cluster.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2821):**
+  **Call shape [`nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2802):**
 
   ```lm2
   video\nestegg\nestegg_get_cue_point(input_context input_cluster_num input_max_offset input_start_pos input_end_pos input_tstamp)
@@ -7498,20 +7498,20 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [nestegg.c:2803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2803)
 
-  Source: [nestegg.h:258](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L258) · [nestegg.h:268](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L268)
+  Source: [nestegg.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-258) · [LMX adapter: video.lm2:2785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2785) · [nestegg.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-268) · [LMX adapter: video.lm2:2785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2785)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_9d7e3bfa6b458193).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_get_cue_point](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L268)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:268 (nestegg: nestegg_get_cue_point)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-268) · [LMX adapter: video.lm2:2785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2785)
 
-- [`video\nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L3031)
+- [`video\nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L3012)
 
   Query the presence of cues.
 
   **Result:** 0 The media has no cues.
   1 The media has cues.
 
-  **Call shape [`nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L3031):**
+  **Call shape [`nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L3012):**
 
   ```lm2
   video\nestegg\nestegg_has_cues(input_context)
@@ -7519,20 +7519,20 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [nestegg.c:3953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3953)
 
-  Source: [nestegg.h:548](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L548) · [nestegg.h:552](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L552)
+  Source: [nestegg.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-548) · [LMX adapter: video.lm2:3005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3005) · [nestegg.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-552) · [LMX adapter: video.lm2:3005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3005)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_17acc50677033048).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_has_cues](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L552)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:552 (nestegg: nestegg_has_cues)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-552) · [LMX adapter: video.lm2:3005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3005)
 
-- [`video\nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2959)
+- [`video\nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2940)
 
   Initialize a nestegg context. During initialization the parser will read forward in the stream processing all elements until the first block of media is reached. All track metadata has been processed at this point.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2959):**
+  **Call shape [`nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2940):**
 
   ```lm2
   video\nestegg\nestegg_init(input_context input_io input_callback input_max_offset)
@@ -7540,20 +7540,20 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [nestegg.c:2675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2675)
 
-  Source: [nestegg.h:220](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L220) · [nestegg.h:229](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L229)
+  Source: [nestegg.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-220) · [LMX adapter: video.lm2:2926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2926) · [nestegg.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-229) · [LMX adapter: video.lm2:2926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2926)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_e5ab1d9446f52ebb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_init](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L229)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:229 (nestegg: nestegg_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-229) · [LMX adapter: video.lm2:2926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2926)
 
-- [`video\nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2483)
+- [`video\nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2464)
 
   Try to determine if the buffer looks like the beginning of a Mkv file.
 
   **Result:** 0 The file is not a Mkv file.
   1 The file is a Mkv Mkv.
 
-  **Call shape [`nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2483):**
+  **Call shape [`nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2464):**
 
   ```lm2
   video\nestegg\nestegg_sniff_mkv(input_buffer input_length)
@@ -7561,20 +7561,20 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [nestegg.c:3981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3981)
 
-  Source: [nestegg.h:561](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L561) · [nestegg.h:566](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L566)
+  Source: [nestegg.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-561) · [LMX adapter: video.lm2:2455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2455) · [nestegg.h:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-566) · [LMX adapter: video.lm2:2455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2455)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_66f52b7e9b1664f1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_sniff_mkv](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L566)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:566 (nestegg: nestegg_sniff_mkv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-566) · [LMX adapter: video.lm2:2455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2455)
 
-- [`video\nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2491)
+- [`video\nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2472)
 
   Try to determine if the buffer looks like the beginning of a WebM file.
 
   **Result:** 0 The file is not a WebM file.
   1 The file is a WebM file.
 
-  **Call shape [`nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2491):**
+  **Call shape [`nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2472):**
 
   ```lm2
   video\nestegg\nestegg_sniff_webm(input_buffer input_length)
@@ -7582,11 +7582,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [nestegg.c:3976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-3976)
 
-  Source: [nestegg.h:554](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L554) · [nestegg.h:559](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L559)
+  Source: [nestegg.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-554) · [LMX adapter: video.lm2:2455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2455) · [nestegg.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-559) · [LMX adapter: video.lm2:2455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2455)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_10edd758cdb5fa82).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_sniff_webm](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L559)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:559 (nestegg: nestegg_sniff_webm)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-559) · [LMX adapter: video.lm2:2455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2455)
 
   <a id="scenario-more_systems_webm_signature"></a>
   **Identify WebM from its EBML header**
@@ -7612,14 +7612,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_webm_signature.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_webm_signature.lm3&lang=en&ref=main#line-1)
 
-- [`video\nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2731)
+- [`video\nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2712)
 
   Query the tstamp scale of the media stream in nanoseconds.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2731):**
+  **Call shape [`nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2712):**
 
   ```lm2
   video\nestegg\nestegg_tstamp_scale(input_context input_scale)
@@ -7635,11 +7635,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   **C implementation:** [nestegg.c:2787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2787)
 
-  Source: [nestegg.h:242](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L242) · [nestegg.h:249](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L249)
+  Source: [nestegg.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-242) · [LMX adapter: video.lm2:2703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2703) · [nestegg.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-249) · [LMX adapter: video.lm2:2703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2703)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_e8192bcbe59db5ff).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [Repository: nestegg: nestegg_tstamp_scale](https://github.com/kinetiknz/nestegg/blob/767aab25013acefbdcc6d68a2a7a2c9081303e3f/include/nestegg/nestegg.h#L249)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:249 (nestegg: nestegg_tstamp_scale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-249) · [LMX adapter: video.lm2:2703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2703)
 
 <a id="example-capi_456860c95259f83f"></a>
 ### LMX example · `H264E_sizeof`
@@ -7648,7 +7648,7 @@ Set the H.264 encoder to width 15 and height 16, enable `const_input_flag` and u
 
 ```lm2
 OddFrameWidth:
-    @video\minih264\const_H264E_create_param_t: options
+    const: @video\minih264\H264E_create_param_t: options
     @int: stateSize
     @int: scratchSize
     return: int
@@ -7693,7 +7693,7 @@ Test whether four zero bytes can begin a WebM stream.
 
 ```lm2
 DetectWebm:
-    const_uchar_ptr: header
+    const: @uchar: header
     return: int
     run:
         size_t: length 4

@@ -9,7 +9,7 @@
 
 ```lm2
 CreateSmallGif:
-    const_char_ptr: filename
+    const: @char: filename
     return: image\jo_gif\jo_gif_t
     run:
         short: width 16
@@ -52,13 +52,13 @@ extern void jo_gif_end ( jo_gif_t * gif )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`jo_gif_end`](../image.lm2#L67072):**
+**Форма вызова [`jo_gif_end`](../image.lm2#L66580):**
 
 ```lm2
 image\jo_gif\jo_gif_end(input_gif)
 ```
 
-Источник: [jo_gif.cpp:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L46) · [jo_gif.cpp:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L47)
+Источник: [jo_gif.cpp:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-46) · [jo_gif.cpp:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-47)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходники автора: jo_gif](https://www.jonolick.com/code.html)
 
@@ -83,13 +83,13 @@ extern void jo_gif_frame ( jo_gif_t * gif , unsigned char * rgba , short delayCs
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`jo_gif_frame`](../image.lm2#L67062):**
+**Форма вызова [`jo_gif_frame`](../image.lm2#L66570):**
 
 ```lm2
 image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalette)
 ```
 
-Источник: [jo_gif.cpp:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L40) · [jo_gif.cpp:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L44)
+Источник: [jo_gif.cpp:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-40) · [jo_gif.cpp:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-44)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходники автора: jo_gif](https://www.jonolick.com/code.html)
 
@@ -103,7 +103,7 @@ image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalett
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `filename` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `width` | `short` | Общая для всех кадров анимации ширина в пикселях. † |
 | `height` | `short` | Общая для всех кадров анимации высота в пикселях. † |
 | `repeat` | `short` | Число повторов анимации; ноль запрашивает бесконечное повторение. † |
@@ -117,13 +117,13 @@ extern jo_gif_t jo_gif_start ( const char * filename , short width , short heigh
 
 **Нативный результат:** `jo_gif_t`.
 
-**Форма вызова [`jo_gif_start`](../image.lm2#L67044):**
+**Форма вызова [`jo_gif_start`](../image.lm2#L66551):**
 
 ```lm2
 image\jo_gif\jo_gif_start(input_filename input_width input_height input_repeat input_palSize)
 ```
 
-Источник: [jo_gif.cpp:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L35) · [jo_gif.cpp:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L38)
+Источник: [jo_gif.cpp:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-35) · [jo_gif.cpp:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-38)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходники автора: jo_gif](https://www.jonolick.com/code.html)
 

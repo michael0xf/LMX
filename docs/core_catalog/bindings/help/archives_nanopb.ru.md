@@ -54,7 +54,7 @@ bool pb_close_string_substream ( pb_istream_t * stream , pb_istream_t * substrea
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_close_string_substream`](../document.lm2#L8214):**
+**Форма вызова [`pb_close_string_substream`](../document.lm2#L8441):**
 
 ```lm2
 document\binary\nanopb\pb_close_string_substream(input_stream input_substream)
@@ -62,9 +62,9 @@ document\binary\nanopb\pb_close_string_substream(input_stream input_substream)
 
 **Реализация C:** [pb_decode.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-386)
 
-Источник: [pb_decode.h:210](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L210)
+Источник: [pb_decode.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-210) · [Адаптер LMX: document.lm2:8432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8432)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_close_string_substream](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L210)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:210 (nanopb: pb_close_string_substream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-210) · [Адаптер LMX: document.lm2:8432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8432)
 
 
 <a id="method-capi_eacca447bf380600"></a>
@@ -77,7 +77,7 @@ document\binary\nanopb\pb_close_string_substream(input_stream input_substream)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stream` | `@pb_istream_t` | Входной поток Protobuf: обработчик чтения, его состояние, лимит оставшихся байтов и сведения об ошибке. † |
-| `fields` | `@const_pb_msgdesc_t` | Сгенерированный дескриптор сообщения: номера полей, размещение, типы и обработчики для C-структуры сообщения. † |
+| `fields` | `const: @pb_msgdesc_t` | Сгенерированный дескриптор сообщения: номера полей, размещение, типы и обработчики для C-структуры сообщения. † |
 | `dest_struct` | `@` | C-структура сообщения, заполняемая согласно fields; поля обработчиков должны быть заранее инициализированы. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -88,7 +88,7 @@ bool pb_decode ( pb_istream_t * stream , const pb_msgdesc_t * fields , void * de
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode`](../document.lm2#L7816):**
+**Форма вызова [`pb_decode`](../document.lm2#L7988):**
 
 ```lm2
 document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
@@ -111,9 +111,9 @@ pb_decode(&stream, MyMessage_fields, &msg);
 
 **Реализация C:** [pb_decode.c:1280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1280)
 
-Источник: [pb_decode.h:81](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L81) · [pb_decode.h:97](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L97)
+Источник: [pb_decode.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-81) · [Адаптер LMX: document.lm2:7973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7973) · [pb_decode.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-97) · [Адаптер LMX: document.lm2:7973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7973)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_decode](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L97)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:97 (nanopb: pb_decode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-97) · [Адаптер LMX: document.lm2:7973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7973)
 
 
 <a id="method-capi_d09f8c7bad46bb3c"></a>
@@ -136,7 +136,7 @@ bool pb_decode_bool ( pb_istream_t * stream , bool * dest )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_bool`](../document.lm2#L7872):**
+**Форма вызова [`pb_decode_bool`](../document.lm2#L8051):**
 
 ```lm2
 document\binary\nanopb\pb_decode_bool(input_stream input_dest)
@@ -165,9 +165,9 @@ if: flag
 
 **Реализация C:** [pb_decode.c:1450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1450)
 
-Источник: [pb_decode.c:1448](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.c#L1448) · [pb_decode.h:182](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L182) · [pb_decode.h:183](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L183)
+Источник: [pb_decode.c:1448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1448) · [pb_decode.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-182) · [Адаптер LMX: document.lm2:8042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8042) · [pb_decode.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-183) · [Адаптер LMX: document.lm2:8042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8042)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_decode_bool](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L183)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:183 (nanopb: pb_decode_bool)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-183) · [Адаптер LMX: document.lm2:8042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8042)
 
 
 <a id="method-capi_ec49aebf299e2229"></a>
@@ -190,7 +190,7 @@ bool pb_decode_double_as_float ( pb_istream_t * stream , float * dest )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_double_as_float`](../document.lm2#L7846):**
+**Форма вызова [`pb_decode_double_as_float`](../document.lm2#L8023):**
 
 ```lm2
 document\binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
@@ -198,9 +198,9 @@ document\binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
 
 **Реализация C:** [pb_decode.c:1767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1767)
 
-Источник: [pb_decode.h:204](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L204) · [pb_decode.h:205](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L205)
+Источник: [pb_decode.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-204) · [Адаптер LMX: document.lm2:8014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8014) · [pb_decode.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-205) · [Адаптер LMX: document.lm2:8014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8014)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_decode_double_as_float](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L205)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:205 (nanopb: pb_decode_double_as_float)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-205) · [Адаптер LMX: document.lm2:8014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8014)
 
 
 <a id="method-capi_fa118257211c9d67"></a>
@@ -213,7 +213,7 @@ document\binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stream` | `@pb_istream_t` | Входной поток Protobuf: обработчик чтения, его состояние, лимит оставшихся байтов и сведения об ошибке. † |
-| `fields` | `@const_pb_msgdesc_t` | Сгенерированный дескриптор сообщения: номера полей, размещение, типы и обработчики для C-структуры сообщения. † |
+| `fields` | `const: @pb_msgdesc_t` | Сгенерированный дескриптор сообщения: номера полей, размещение, типы и обработчики для C-структуры сообщения. † |
 | `dest_struct` | `@` | C-структура сообщения, заполняемая согласно fields; поля обработчиков должны быть заранее инициализированы. † |
 | `flags` | `uint` | Флаги PB_DECODE_*, управляющие инициализацией, префиксом длины и завершением сообщения нулевым тегом. † |
 
@@ -225,7 +225,7 @@ bool pb_decode_ex ( pb_istream_t * stream , const pb_msgdesc_t * fields , void *
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_ex`](../document.lm2#L7833):**
+**Форма вызова [`pb_decode_ex`](../document.lm2#L8009):**
 
 ```lm2
 document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
@@ -249,9 +249,9 @@ PB_DECODE_NULLTERMINATED: Остановить чтение, когда тег f
 
 **Реализация C:** [pb_decode.c:1252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1252)
 
-Источник: [pb_decode.h:99](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L99) · [pb_decode.h:125](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L125)
+Источник: [pb_decode.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:7993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7993) · [pb_decode.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-125) · [Адаптер LMX: document.lm2:7993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7993)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_decode_ex](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L125)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:125 (nanopb: pb_decode_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-125) · [Адаптер LMX: document.lm2:7993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7993)
 
 
 <a id="method-capi_442a0972c3731f98"></a>
@@ -274,7 +274,7 @@ bool pb_decode_fixed32 ( pb_istream_t * stream , void * dest )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_fixed32`](../document.lm2#L7792):**
+**Форма вызова [`pb_decode_fixed32`](../document.lm2#L7960):**
 
 ```lm2
 document\binary\nanopb\pb_decode_fixed32(input_stream input_dest)
@@ -282,9 +282,9 @@ document\binary\nanopb\pb_decode_fixed32(input_stream input_dest)
 
 **Реализация C:** [pb_decode.c:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1474)
 
-Источник: [pb_decode.h:193](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L193) · [pb_decode.h:195](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L195)
+Источник: [pb_decode.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-193) · [Адаптер LMX: document.lm2:7951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7951) · [pb_decode.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-195) · [Адаптер LMX: document.lm2:7951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7951)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_decode_fixed32](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L195)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:195 (nanopb: pb_decode_fixed32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-195) · [Адаптер LMX: document.lm2:7951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7951)
 
 
 <a id="method-capi_840a79ecd2f52735"></a>
@@ -307,7 +307,7 @@ bool pb_decode_fixed64 ( pb_istream_t * stream , void * dest )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_fixed64`](../document.lm2#L7799):**
+**Форма вызова [`pb_decode_fixed64`](../document.lm2#L7968):**
 
 ```lm2
 document\binary\nanopb\pb_decode_fixed64(input_stream input_dest)
@@ -315,9 +315,9 @@ document\binary\nanopb\pb_decode_fixed64(input_stream input_dest)
 
 **Реализация C:** [pb_decode.c:1497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1497)
 
-Источник: [pb_decode.h:198](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L198) · [pb_decode.h:200](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L200)
+Источник: [pb_decode.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-198) · [Адаптер LMX: document.lm2:7951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7951) · [pb_decode.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-200) · [Адаптер LMX: document.lm2:7951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7951)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_decode_fixed64](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L200)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:200 (nanopb: pb_decode_fixed64)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-200) · [Адаптер LMX: document.lm2:7951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7951)
 
 
 <a id="method-capi_d9aadb871499d889"></a>
@@ -340,7 +340,7 @@ bool pb_decode_svarint ( pb_istream_t * stream , int64_t * dest )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_svarint`](../document.lm2#L7859):**
+**Форма вызова [`pb_decode_svarint`](../document.lm2#L8037):**
 
 ```lm2
 document\binary\nanopb\pb_decode_svarint(input_stream input_dest)
@@ -348,9 +348,9 @@ document\binary\nanopb\pb_decode_svarint(input_stream input_dest)
 
 **Реализация C:** [pb_decode.c:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1460)
 
-Источник: [pb_decode.h:185](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L185) · [pb_decode.h:188](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L188)
+Источник: [pb_decode.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-185) · [Адаптер LMX: document.lm2:8028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8028) · [pb_decode.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-188) · [Адаптер LMX: document.lm2:8028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8028)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_decode_svarint](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L188)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:188 (nanopb: pb_decode_svarint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-188) · [Адаптер LMX: document.lm2:8028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8028)
 
 
 <a id="method-capi_bc02e1b443fd3ecf"></a>
@@ -375,7 +375,7 @@ bool pb_decode_tag ( pb_istream_t * stream , pb_wire_type_t * wire_type , uint32
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_tag`](../document.lm2#L7920):**
+**Форма вызова [`pb_decode_tag`](../document.lm2#L8101):**
 
 ```lm2
 document\binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag input_eof)
@@ -383,9 +383,9 @@ document\binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag inpu
 
 **Реализация C:** [pb_decode.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-294)
 
-Источник: [pb_decode.h:163](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L163) · [pb_decode.h:165](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L165)
+Источник: [pb_decode.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-163) · [Адаптер LMX: document.lm2:8087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8087) · [pb_decode.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-165) · [Адаптер LMX: document.lm2:8087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8087)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_decode_tag](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L165)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:165 (nanopb: pb_decode_tag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-165) · [Адаптер LMX: document.lm2:8087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8087)
 
 
 <a id="method-capi_d4b0434a59cbbe38"></a>
@@ -408,7 +408,7 @@ bool pb_decode_varint ( pb_istream_t * stream , uint64_t * dest )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_varint`](../document.lm2#L7946):**
+**Форма вызова [`pb_decode_varint`](../document.lm2#L8129):**
 
 ```lm2
 document\binary\nanopb\pb_decode_varint(input_stream input_dest)
@@ -416,9 +416,9 @@ document\binary\nanopb\pb_decode_varint(input_stream input_dest)
 
 **Реализация C:** [pb_decode.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-246)
 
-Источник: [pb_decode.h:170](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L170) · [pb_decode.h:173](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L173)
+Источник: [pb_decode.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-170) · [Адаптер LMX: document.lm2:8120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8120) · [pb_decode.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-173) · [Адаптер LMX: document.lm2:8120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8120)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_decode_varint](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L173)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:173 (nanopb: pb_decode_varint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-173) · [Адаптер LMX: document.lm2:8120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8120)
 
 
 <a id="method-capi_332269acbc6c4581"></a>
@@ -441,7 +441,7 @@ bool pb_decode_varint32 ( pb_istream_t * stream , uint32_t * dest )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_decode_varint32`](../document.lm2#L7933):**
+**Форма вызова [`pb_decode_varint32`](../document.lm2#L8115):**
 
 ```lm2
 document\binary\nanopb\pb_decode_varint32(input_stream input_dest)
@@ -449,9 +449,9 @@ document\binary\nanopb\pb_decode_varint32(input_stream input_dest)
 
 **Реализация C:** [pb_decode.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-240)
 
-Источник: [pb_decode.h:178](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L178) · [pb_decode.h:180](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L180)
+Источник: [pb_decode.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-178) · [Адаптер LMX: document.lm2:8106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8106) · [pb_decode.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-180) · [Адаптер LMX: document.lm2:8106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8106)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_decode_varint32](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L180)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:180 (nanopb: pb_decode_varint32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-180) · [Адаптер LMX: document.lm2:8106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8106)
 
 
 <a id="method-capi_3eab66be499737ff"></a>
@@ -463,7 +463,7 @@ document\binary\nanopb\pb_decode_varint32(input_stream input_dest)
 |---|---|---|
 | `istream` | `@pb_istream_t` | Входной поток при декодировании поля обработчиком; null при кодировании. † |
 | `ostream` | `@pb_ostream_t` | Выходной поток при кодировании поля обработчиком; null при декодировании. † |
-| `field` | `@const_pb_field_t` | Дескриптор текущего поля для поиска и вызова сохранённого обработчика. † |
+| `field` | `const: @pb_field_t` | Дескриптор текущего поля для поиска и вызова сохранённого обработчика. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -473,7 +473,7 @@ extern bool pb_default_field_callback ( pb_istream_t * istream , pb_ostream_t * 
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_default_field_callback`](../document.lm2#L7902):**
+**Форма вызова [`pb_default_field_callback`](../document.lm2#L8082):**
 
 ```lm2
 document\binary\nanopb\pb_default_field_callback(input_istream input_ostream input_field)
@@ -481,7 +481,7 @@ document\binary\nanopb\pb_default_field_callback(input_istream input_ostream inp
 
 **Реализация C:** [pb_common.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-300)
 
-Источник: [pb.h:438](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb.h#L438)
+Источник: [pb.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb.h&lang=ru#line-438) · [Адаптер LMX: document.lm2:8073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8073)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb](https://github.com/nanopb/nanopb)
 
@@ -496,8 +496,8 @@ document\binary\nanopb\pb_default_field_callback(input_istream input_ostream inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stream` | `@pb_ostream_t` | Выходной поток Protobuf: обработчик записи, его состояние, лимит байтов и число записанных байтов. † |
-| `fields` | `@const_pb_msgdesc_t` | Сгенерированный дескриптор сообщения: номера полей, размещение, типы и обработчики для C-структуры сообщения. † |
-| `src_struct` | `const_void_ptr` | Инициализированная C-структура, соответствующая fields; её значения кодируются либо используются для расчёта размера. † |
+| `fields` | `const: @pb_msgdesc_t` | Сгенерированный дескриптор сообщения: номера полей, размещение, типы и обработчики для C-структуры сообщения. † |
+| `src_struct` | `const: @` | Инициализированная C-структура, соответствующая fields; её значения кодируются либо используются для расчёта размера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -507,7 +507,7 @@ bool pb_encode ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const voi
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode`](../document.lm2#L8069):**
+**Форма вызова [`pb_encode`](../document.lm2#L8263):**
 
 ```lm2
 document\binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
@@ -533,9 +533,9 @@ pb_encode(&stream, MyMessage_fields, &msg);
 
 **Реализация C:** [pb_encode.c:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-521)
 
-Источник: [pb_encode.c:517](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.c#L517) · [pb_encode.h:63](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L63) · [pb_encode.h:77](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L77)
+Источник: [pb_encode.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-517) · [pb_encode.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-63) · [Адаптер LMX: document.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8248) · [pb_encode.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-77) · [Адаптер LMX: document.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8248)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_encode](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L77)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:77 (nanopb: pb_encode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-77) · [Адаптер LMX: document.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8248)
 
 
 <a id="method-capi_fd5681b3d8d2645f"></a>
@@ -548,8 +548,8 @@ pb_encode(&stream, MyMessage_fields, &msg);
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stream` | `@pb_ostream_t` | Выходной поток Protobuf: обработчик записи, его состояние, лимит байтов и число записанных байтов. † |
-| `fields` | `@const_pb_msgdesc_t` | Сгенерированный дескриптор сообщения: номера полей, размещение, типы и обработчики для C-структуры сообщения. † |
-| `src_struct` | `const_void_ptr` | Инициализированная C-структура, соответствующая fields; её значения кодируются либо используются для расчёта размера. † |
+| `fields` | `const: @pb_msgdesc_t` | Сгенерированный дескриптор сообщения: номера полей, размещение, типы и обработчики для C-структуры сообщения. † |
+| `src_struct` | `const: @` | Инициализированная C-структура, соответствующая fields; её значения кодируются либо используются для расчёта размера. † |
 | `flags` | `uint` | Флаги PB_ENCODE_* для префикса длины или завершающего нулевого байта. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -560,7 +560,7 @@ bool pb_encode_ex ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const 
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_ex`](../document.lm2#L8096):**
+**Форма вызова [`pb_encode_ex`](../document.lm2#L8296):**
 
 ```lm2
 document\binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct input_flags)
@@ -579,9 +579,9 @@ PB_ENCODE_NULLTERMINATED: . Добавьте к сообщению нулево�
 
 **Реализация C:** [pb_encode.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-545)
 
-Источник: [pb_encode.h:79](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L79) · [pb_encode.h:93](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L93)
+Источник: [pb_encode.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-79) · [Адаптер LMX: document.lm2:8281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8281) · [pb_encode.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-93) · [Адаптер LMX: document.lm2:8281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8281)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_encode_ex](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L93)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:93 (nanopb: pb_encode_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-93) · [Адаптер LMX: document.lm2:8281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8281)
 
 
 <a id="method-capi_21725e27a32d82e2"></a>
@@ -594,7 +594,7 @@ PB_ENCODE_NULLTERMINATED: . Добавьте к сообщению нулево�
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stream` | `@pb_ostream_t` | Выходной поток Protobuf: обработчик записи, его состояние, лимит байтов и число записанных байтов. † |
-| `value` | `const_void_ptr` | Адрес четырёхбайтового C-значения для кодирования как fixed32, sfixed32 или float. † |
+| `value` | `const: @` | Адрес четырёхбайтового C-значения для кодирования как fixed32, sfixed32 или float. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -604,7 +604,7 @@ bool pb_encode_fixed32 ( pb_ostream_t * stream , const void * value )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_fixed32`](../document.lm2#L7959):**
+**Форма вызова [`pb_encode_fixed32`](../document.lm2#L8143):**
 
 ```lm2
 document\binary\nanopb\pb_encode_fixed32(input_stream input_value)
@@ -612,9 +612,9 @@ document\binary\nanopb\pb_encode_fixed32(input_stream input_value)
 
 **Реализация C:** [pb_encode.c:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-646)
 
-Источник: [pb_encode.h:168](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L168) · [pb_encode.h:170](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L170)
+Источник: [pb_encode.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-168) · [Адаптер LMX: document.lm2:8134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8134) · [pb_encode.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-170) · [Адаптер LMX: document.lm2:8134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8134)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_encode_fixed32](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L170)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:170 (nanopb: pb_encode_fixed32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-170) · [Адаптер LMX: document.lm2:8134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8134)
 
 
 <a id="method-capi_88816a066ece8c87"></a>
@@ -627,7 +627,7 @@ document\binary\nanopb\pb_encode_fixed32(input_stream input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stream` | `@pb_ostream_t` | Выходной поток Protobuf: обработчик записи, его состояние, лимит байтов и число записанных байтов. † |
-| `value` | `const_void_ptr` | Адрес восьмибайтового C-значения для кодирования как fixed64, sfixed64 или double. † |
+| `value` | `const: @` | Адрес восьмибайтового C-значения для кодирования как fixed64, sfixed64 или double. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -637,7 +637,7 @@ bool pb_encode_fixed64 ( pb_ostream_t * stream , const void * value )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_fixed64`](../document.lm2#L7966):**
+**Форма вызова [`pb_encode_fixed64`](../document.lm2#L8151):**
 
 ```lm2
 document\binary\nanopb\pb_encode_fixed64(input_stream input_value)
@@ -645,9 +645,9 @@ document\binary\nanopb\pb_encode_fixed64(input_stream input_value)
 
 **Реализация C:** [pb_encode.c:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-663)
 
-Источник: [pb_encode.h:173](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L173) · [pb_encode.h:175](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L175)
+Источник: [pb_encode.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-173) · [Адаптер LMX: document.lm2:8134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8134) · [pb_encode.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-175) · [Адаптер LMX: document.lm2:8134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8134)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_encode_fixed64](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L175)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:175 (nanopb: pb_encode_fixed64)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-175) · [Адаптер LMX: document.lm2:8134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8134)
 
 
 <a id="method-capi_4d8e57d91903814f"></a>
@@ -670,7 +670,7 @@ bool pb_encode_float_as_double ( pb_ostream_t * stream , float value )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_float_as_double`](../document.lm2#L7979):**
+**Форма вызова [`pb_encode_float_as_double`](../document.lm2#L8165):**
 
 ```lm2
 document\binary\nanopb\pb_encode_float_as_double(input_stream input_value)
@@ -678,9 +678,9 @@ document\binary\nanopb\pb_encode_float_as_double(input_stream input_value)
 
 **Реализация C:** [pb_encode.c:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-964)
 
-Источник: [pb_encode.h:179](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L179) · [pb_encode.h:181](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L181)
+Источник: [pb_encode.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-179) · [Адаптер LMX: document.lm2:8156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8156) · [pb_encode.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-181) · [Адаптер LMX: document.lm2:8156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8156)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_encode_float_as_double](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L181)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:181 (nanopb: pb_encode_float_as_double)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-181) · [Адаптер LMX: document.lm2:8156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8156)
 
 
 <a id="method-capi_485f0b4ddeac7324"></a>
@@ -693,7 +693,7 @@ document\binary\nanopb\pb_encode_float_as_double(input_stream input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stream` | `@pb_ostream_t` | Выходной поток Protobuf: обработчик записи, его состояние, лимит байтов и число записанных байтов. † |
-| `buffer` | `@const_pb_byte_t` | Данные строкового или байтового поля, записываемые после длины. † |
+| `buffer` | `const: @pb_byte_t` | Данные строкового или байтового поля, записываемые после длины. † |
 | `size` | `size_t` | Длина данных в байтах; завершающий ноль C-строки не кодируется. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -704,7 +704,7 @@ bool pb_encode_string ( pb_ostream_t * stream , const pb_byte_t * buffer , size_
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_string`](../document.lm2#L8038):**
+**Форма вызова [`pb_encode_string`](../document.lm2#L8228):**
 
 ```lm2
 document\binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
@@ -712,9 +712,9 @@ document\binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
 
 **Реализация C:** [pb_encode.c:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-725)
 
-Источник: [pb_encode.h:165](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L165) · [pb_encode.h:166](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L166)
+Источник: [pb_encode.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-165) · [Адаптер LMX: document.lm2:8217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8217) · [pb_encode.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-166) · [Адаптер LMX: document.lm2:8217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8217)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_encode_string](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L166)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:166 (nanopb: pb_encode_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-166) · [Адаптер LMX: document.lm2:8217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8217)
 
 
 <a id="method-capi_59ee3ef668f7aa1b"></a>
@@ -727,8 +727,8 @@ document\binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stream` | `@pb_ostream_t` | Выходной поток Protobuf: обработчик записи, его состояние, лимит байтов и число записанных байтов. † |
-| `fields` | `@const_pb_msgdesc_t` | Сгенерированный дескриптор сообщения: номера полей, размещение, типы и обработчики для C-структуры сообщения. † |
-| `src_struct` | `const_void_ptr` | Инициализированная C-структура, соответствующая fields; её значения кодируются либо используются для расчёта размера. † |
+| `fields` | `const: @pb_msgdesc_t` | Сгенерированный дескриптор сообщения: номера полей, размещение, типы и обработчики для C-структуры сообщения. † |
+| `src_struct` | `const: @` | Инициализированная C-структура, соответствующая fields; её значения кодируются либо используются для расчёта размера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -738,7 +738,7 @@ bool pb_encode_submessage ( pb_ostream_t * stream , const pb_msgdesc_t * fields 
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_submessage`](../document.lm2#L8079):**
+**Форма вызова [`pb_encode_submessage`](../document.lm2#L8276):**
 
 ```lm2
 document\binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_struct)
@@ -746,9 +746,9 @@ document\binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_
 
 **Реализация C:** [pb_encode.c:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-733)
 
-Источник: [pb_encode.h:184](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L184) · [pb_encode.h:189](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L189)
+Источник: [pb_encode.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-184) · [Адаптер LMX: document.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8248) · [pb_encode.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-189) · [Адаптер LMX: document.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8248)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_encode_submessage](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L189)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:189 (nanopb: pb_encode_submessage)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-189) · [Адаптер LMX: document.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8248)
 
 
 <a id="method-capi_80b46ca6f04d3e98"></a>
@@ -771,7 +771,7 @@ bool pb_encode_svarint ( pb_ostream_t * stream , int64_t value )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_svarint`](../document.lm2#L7992):**
+**Форма вызова [`pb_encode_svarint`](../document.lm2#L8179):**
 
 ```lm2
 document\binary\nanopb\pb_encode_svarint(input_stream input_value)
@@ -779,9 +779,9 @@ document\binary\nanopb\pb_encode_svarint(input_stream input_value)
 
 **Реализация C:** [pb_encode.c:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-634)
 
-Источник: [pb_encode.h:157](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L157) · [pb_encode.h:160](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L160)
+Источник: [pb_encode.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-157) · [Адаптер LMX: document.lm2:8170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8170) · [pb_encode.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-160) · [Адаптер LMX: document.lm2:8170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8170)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_encode_svarint](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L160)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:160 (nanopb: pb_encode_svarint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-160) · [Адаптер LMX: document.lm2:8170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8170)
 
 
 <a id="method-capi_a54e4a7cd9436da1"></a>
@@ -805,7 +805,7 @@ bool pb_encode_tag ( pb_ostream_t * stream , pb_wire_type_t wiretype , uint32_t 
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_tag`](../document.lm2#L8008):**
+**Форма вызова [`pb_encode_tag`](../document.lm2#L8196):**
 
 ```lm2
 document\binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_number)
@@ -813,9 +813,9 @@ document\binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_num
 
 **Реализация C:** [pb_encode.c:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-684)
 
-Источник: [pb_encode.h:145](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L145) · [pb_encode.h:147](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L147)
+Источник: [pb_encode.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-145) · [Адаптер LMX: document.lm2:8184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8184) · [pb_encode.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-147) · [Адаптер LMX: document.lm2:8184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8184)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_encode_tag](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L147)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:147 (nanopb: pb_encode_tag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-147) · [Адаптер LMX: document.lm2:8184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8184)
 
 <a id="scenario-more_data_nanopb_varint"></a>
 **Записать поле Protocol Buffers вручную**
@@ -864,7 +864,7 @@ NanopbVarint:
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stream` | `@pb_ostream_t` | Выходной поток Protobuf: обработчик записи, его состояние, лимит байтов и число записанных байтов. † |
-| `field` | `@const_pb_field_iter_t` | Итератор, текущее поле которого задаёт номер и тип для тега. † |
+| `field` | `const: @pb_field_iter_t` | Итератор, текущее поле которого задаёт номер и тип для тега. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -874,7 +874,7 @@ bool pb_encode_tag_for_field ( pb_ostream_t * stream , const pb_field_iter_t * f
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_tag_for_field`](../document.lm2#L8052):**
+**Форма вызова [`pb_encode_tag_for_field`](../document.lm2#L8243):**
 
 ```lm2
 document\binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
@@ -882,9 +882,9 @@ document\binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
 
 **Реализация C:** [pb_encode.c:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-690)
 
-Источник: [pb_encode.h:141](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L141) · [pb_encode.h:143](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L143)
+Источник: [pb_encode.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-141) · [Адаптер LMX: document.lm2:8233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8233) · [pb_encode.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-143) · [Адаптер LMX: document.lm2:8233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8233)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_encode_tag_for_field](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L143)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:143 (nanopb: pb_encode_tag_for_field)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-143) · [Адаптер LMX: document.lm2:8233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8233)
 
 
 <a id="method-capi_c147d1fb808842eb"></a>
@@ -907,7 +907,7 @@ bool pb_encode_varint ( pb_ostream_t * stream , uint64_t value )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_encode_varint`](../document.lm2#L8109):**
+**Форма вызова [`pb_encode_varint`](../document.lm2#L8310):**
 
 ```lm2
 document\binary\nanopb\pb_encode_varint(input_stream input_value)
@@ -915,9 +915,9 @@ document\binary\nanopb\pb_encode_varint(input_stream input_value)
 
 **Реализация C:** [pb_encode.c:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-616)
 
-Источник: [pb_encode.h:149](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L149) · [pb_encode.h:152](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L152)
+Источник: [pb_encode.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-149) · [Адаптер LMX: document.lm2:8301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8301) · [pb_encode.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-152) · [Адаптер LMX: document.lm2:8301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8301)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_encode_varint](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L152)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:152 (nanopb: pb_encode_varint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-152) · [Адаптер LMX: document.lm2:8301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8301)
 
 
 <a id="method-capi_eb471c4867fb7323"></a>
@@ -930,7 +930,7 @@ document\binary\nanopb\pb_encode_varint(input_stream input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `iter` | `@pb_field_iter_t` | Итератор полей: текущий дескриптор, тег, указатель данных, число элементов и тип поля. † |
-| `desc` | `@const_pb_msgdesc_t` | Сгенерированный дескриптор сообщения, поля которого будут перебираться. † |
+| `desc` | `const: @pb_msgdesc_t` | Сгенерированный дескриптор сообщения, поля которого будут перебираться. † |
 | `message` | `@` | Экземпляр C-сообщения, хранилище полей которого связывается с итератором. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -941,7 +941,7 @@ bool pb_field_iter_begin ( pb_field_iter_t * iter , const pb_msgdesc_t * desc , 
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_field_iter_begin`](../document.lm2#L7740):**
+**Форма вызова [`pb_field_iter_begin`](../document.lm2#L7903):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
@@ -949,9 +949,9 @@ document\binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
 
 **Реализация C:** [pb_common.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-156)
 
-Источник: [pb_common.h:14](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L14) · [pb_common.h:16](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L16)
+Источник: [pb_common.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-14) · [Адаптер LMX: document.lm2:7892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7892) · [pb_common.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-16) · [Адаптер LMX: document.lm2:7892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7892)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_field_iter_begin](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L16)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_common.h:16 (nanopb: pb_field_iter_begin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-16) · [Адаптер LMX: document.lm2:7892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7892)
 
 
 <a id="method-capi_b893e321c12cd883"></a>
@@ -964,8 +964,8 @@ document\binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `iter` | `@pb_field_iter_t` | Итератор полей: текущий дескриптор, тег, указатель данных, число элементов и тип поля. † |
-| `desc` | `@const_pb_msgdesc_t` | Сгенерированный дескриптор сообщения, поля которого будут перебираться. † |
-| `message` | `const_void_ptr` | Экземпляр C-сообщения, хранилище полей которого связывается с итератором. † |
+| `desc` | `const: @pb_msgdesc_t` | Сгенерированный дескриптор сообщения, поля которого будут перебираться. † |
+| `message` | `const: @` | Экземпляр C-сообщения, хранилище полей которого связывается с итератором. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -975,7 +975,7 @@ bool pb_field_iter_begin_const ( pb_field_iter_t * iter , const pb_msgdesc_t * d
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_field_iter_begin_const`](../document.lm2#L7725):**
+**Форма вызова [`pb_field_iter_begin_const`](../document.lm2#L7887):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_message)
@@ -983,9 +983,9 @@ document\binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_mes
 
 **Реализация C:** [pb_common.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-290)
 
-Источник: [pb_common.h:21](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L21) · [pb_common.h:24](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L24)
+Источник: [pb_common.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-21) · [Адаптер LMX: document.lm2:7875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7875) · [pb_common.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-24) · [Адаптер LMX: document.lm2:7875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7875)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_field_iter_begin_const](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L24)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_common.h:24 (nanopb: pb_field_iter_begin_const)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-24) · [Адаптер LMX: document.lm2:7875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7875)
 
 
 <a id="method-capi_578b259e10b59f75"></a>
@@ -1008,7 +1008,7 @@ bool pb_field_iter_begin_extension ( pb_field_iter_t * iter , pb_extension_t * e
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_field_iter_begin_extension`](../document.lm2#L7753):**
+**Форма вызова [`pb_field_iter_begin_extension`](../document.lm2#L7918):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
@@ -1016,9 +1016,9 @@ document\binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
 
 **Реализация C:** [pb_common.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-166)
 
-Источник: [pb_common.h:18](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L18) · [pb_common.h:19](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L19)
+Источник: [pb_common.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-18) · [Адаптер LMX: document.lm2:7908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7908) · [pb_common.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-19) · [Адаптер LMX: document.lm2:7908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7908)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_field_iter_begin_extension](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L19)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_common.h:19 (nanopb: pb_field_iter_begin_extension)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-19) · [Адаптер LMX: document.lm2:7908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7908)
 
 
 <a id="method-capi_3eb6e85baedeaa3d"></a>
@@ -1029,7 +1029,7 @@ document\binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `iter` | `@pb_field_iter_t` | Итератор полей: текущий дескриптор, тег, указатель данных, число элементов и тип поля. † |
-| `extension` | `@const_pb_extension_t` | Запись расширения с дескриптором, данными назначения и связями расширений. † |
+| `extension` | `const: @pb_extension_t` | Запись расширения с дескриптором, данными назначения и связями расширений. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1039,7 +1039,7 @@ bool pb_field_iter_begin_extension_const ( pb_field_iter_t * iter , const pb_ext
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_field_iter_begin_extension_const`](../document.lm2#L7709):**
+**Форма вызова [`pb_field_iter_begin_extension_const`](../document.lm2#L7870):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_extension)
@@ -1047,9 +1047,9 @@ document\binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_exte
 
 **Реализация C:** [pb_common.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-295)
 
-Источник: [pb_common.h:25](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L25)
+Источник: [pb_common.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-25) · [Адаптер LMX: document.lm2:7861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7861)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_field_iter_begin_extension_const](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L25)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_common.h:25 (nanopb: pb_field_iter_begin_extension_const)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-25) · [Адаптер LMX: document.lm2:7861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7861)
 
 
 <a id="method-capi_9b9ee467dc069452"></a>
@@ -1072,7 +1072,7 @@ bool pb_field_iter_find ( pb_field_iter_t * iter , uint32_t tag )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_field_iter_find`](../document.lm2#L7766):**
+**Форма вызова [`pb_field_iter_find`](../document.lm2#L7932):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_find(input_iter input_tag)
@@ -1080,9 +1080,9 @@ document\binary\nanopb\pb_field_iter_find(input_iter input_tag)
 
 **Реализация C:** [pb_common.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-195)
 
-Источник: [pb_common.h:31](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L31) · [pb_common.h:33](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L33)
+Источник: [pb_common.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-31) · [Адаптер LMX: document.lm2:7923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7923) · [pb_common.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-33) · [Адаптер LMX: document.lm2:7923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7923)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_field_iter_find](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L33)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_common.h:33 (nanopb: pb_field_iter_find)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-33) · [Адаптер LMX: document.lm2:7923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7923)
 
 
 <a id="method-capi_0ce51e3e884ffe94"></a>
@@ -1104,7 +1104,7 @@ bool pb_field_iter_find_extension ( pb_field_iter_t * iter )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_field_iter_find_extension`](../document.lm2#L8196):**
+**Форма вызова [`pb_field_iter_find_extension`](../document.lm2#L8420):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_find_extension(input_iter)
@@ -1112,9 +1112,9 @@ document\binary\nanopb\pb_field_iter_find_extension(input_iter)
 
 **Реализация C:** [pb_common.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-246)
 
-Источник: [pb_common.h:35](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L35) · [pb_common.h:37](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L37)
+Источник: [pb_common.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-35) · [Адаптер LMX: document.lm2:8412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8412) · [pb_common.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-37) · [Адаптер LMX: document.lm2:8412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8412)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_field_iter_find_extension](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L37)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_common.h:37 (nanopb: pb_field_iter_find_extension)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-37) · [Адаптер LMX: document.lm2:8412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8412)
 
 
 <a id="method-capi_b1fbdf1349b110c0"></a>
@@ -1136,7 +1136,7 @@ bool pb_field_iter_next ( pb_field_iter_t * iter )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_field_iter_next`](../document.lm2#L8202):**
+**Форма вызова [`pb_field_iter_next`](../document.lm2#L8427):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_next(input_iter)
@@ -1144,9 +1144,9 @@ document\binary\nanopb\pb_field_iter_next(input_iter)
 
 **Реализация C:** [pb_common.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-188)
 
-Источник: [pb_common.h:27](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L27) · [pb_common.h:29](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L29)
+Источник: [pb_common.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-27) · [Адаптер LMX: document.lm2:8412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8412) · [pb_common.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-29) · [Адаптер LMX: document.lm2:8412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8412)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_field_iter_next](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L29)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_common.h:29 (nanopb: pb_field_iter_next)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-29) · [Адаптер LMX: document.lm2:8412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8412)
 
 
 <a id="method-capi_2c2de848b28f8979"></a>
@@ -1159,8 +1159,8 @@ document\binary\nanopb\pb_field_iter_next(input_iter)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `size` | `@size_t` | Принимает длину в байтах, которую даст кодирование указанного сообщения. † |
-| `fields` | `@const_pb_msgdesc_t` | Сгенерированный дескриптор сообщения: номера полей, размещение, типы и обработчики для C-структуры сообщения. † |
-| `src_struct` | `const_void_ptr` | Инициализированная C-структура, соответствующая fields; её значения кодируются либо используются для расчёта размера. † |
+| `fields` | `const: @pb_msgdesc_t` | Сгенерированный дескриптор сообщения: номера полей, размещение, типы и обработчики для C-структуры сообщения. † |
+| `src_struct` | `const: @` | Инициализированная C-структура, соответствующая fields; её значения кодируются либо используются для расчёта размера. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1170,7 +1170,7 @@ bool pb_get_encoded_size ( size_t * size , const pb_msgdesc_t * fields , const v
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_get_encoded_size`](../document.lm2#L8124):**
+**Форма вызова [`pb_get_encoded_size`](../document.lm2#L8327):**
 
 ```lm2
 document\binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_struct)
@@ -1178,9 +1178,9 @@ document\binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_str
 
 **Реализация C:** [pb_encode.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-566)
 
-Источник: [pb_encode.h:99](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L99) · [pb_encode.h:101](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L101)
+Источник: [pb_encode.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:8315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8315) · [pb_encode.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-101) · [Адаптер LMX: document.lm2:8315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8315)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_get_encoded_size](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L101)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:101 (nanopb: pb_get_encoded_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-101) · [Адаптер LMX: document.lm2:8315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8315)
 
 
 <a id="method-capi_749724f6a09cbfc0"></a>
@@ -1192,7 +1192,7 @@ document\binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_str
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@const_pb_byte_t` | Байты закодированного сообщения для входного потока. † |
+| `buf` | `const: @pb_byte_t` | Байты закодированного сообщения для входного потока. † |
 | `msglen` | `size_t` | Фактическая длина закодированного сообщения в байтах, а не вместимость выделенного буфера. † |
 
 **Тип результата LMX:** `pb_istream_t`.
@@ -1203,7 +1203,7 @@ pb_istream_t pb_istream_from_buffer ( const pb_byte_t * buf , size_t msglen )
 
 **Нативный результат:** `pb_istream_t`.
 
-**Форма вызова [`pb_istream_from_buffer`](../document.lm2#L7669):**
+**Форма вызова [`pb_istream_from_buffer`](../document.lm2#L7827):**
 
 ```lm2
 document\binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
@@ -1221,9 +1221,9 @@ msglen должна быть фактической длиной сообщен�
 
 **Реализация C:** [pb_decode.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-143)
 
-Источник: [pb_decode.h:143](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L143) · [pb_decode.h:151](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L151)
+Источник: [pb_decode.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-143) · [Адаптер LMX: document.lm2:7819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7819) · [pb_decode.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-151) · [Адаптер LMX: document.lm2:7819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7819)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_istream_from_buffer](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L151)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:151 (nanopb: pb_istream_from_buffer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-151) · [Адаптер LMX: document.lm2:7819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7819)
 
 
 <a id="method-capi_310818ad93097060"></a>
@@ -1246,7 +1246,7 @@ bool pb_make_string_substream ( pb_istream_t * stream , pb_istream_t * substream
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_make_string_substream`](../document.lm2#L8221):**
+**Форма вызова [`pb_make_string_substream`](../document.lm2#L8449):**
 
 ```lm2
 document\binary\nanopb\pb_make_string_substream(input_stream input_substream)
@@ -1262,9 +1262,9 @@ document\binary\nanopb\pb_make_string_substream(input_stream input_substream)
 
 **Реализация C:** [pb_decode.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-365)
 
-Источник: [pb_decode.c:362](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.c#L362) · [pb_decode.h:208](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L208) · [pb_decode.h:209](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L209)
+Источник: [pb_decode.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-362) · [pb_decode.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-208) · [Адаптер LMX: document.lm2:8432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8432) · [pb_decode.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-209) · [Адаптер LMX: document.lm2:8432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8432)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_make_string_substream](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L209)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:209 (nanopb: pb_make_string_substream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-209) · [Адаптер LMX: document.lm2:8432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8432)
 
 
 <a id="method-capi_8176051447849d37"></a>
@@ -1287,7 +1287,7 @@ pb_ostream_t pb_ostream_from_buffer ( pb_byte_t * buf , size_t bufsize )
 
 **Нативный результат:** `pb_ostream_t`.
 
-**Форма вызова [`pb_ostream_from_buffer`](../document.lm2#L7697):**
+**Форма вызова [`pb_ostream_from_buffer`](../document.lm2#L7856):**
 
 ```lm2
 document\binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
@@ -1303,9 +1303,9 @@ document\binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
 
 **Реализация C:** [pb_encode.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-72)
 
-Источник: [pb_encode.h:107](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L107) · [pb_encode.h:114](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L114)
+Источник: [pb_encode.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-107) · [Адаптер LMX: document.lm2:7847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7847) · [pb_encode.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-114) · [Адаптер LMX: document.lm2:7847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7847)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_ostream_from_buffer](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L114)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:114 (nanopb: pb_ostream_from_buffer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-114) · [Адаптер LMX: document.lm2:7847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7847)
 
 
 <a id="method-capi_82670cb00e26698b"></a>
@@ -1329,7 +1329,7 @@ bool pb_read ( pb_istream_t * stream , pb_byte_t * buf , size_t count )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_read`](../document.lm2#L7888):**
+**Форма вызова [`pb_read`](../document.lm2#L8068):**
 
 ```lm2
 document\binary\nanopb\pb_read(input_stream input_buf input_count)
@@ -1337,9 +1337,9 @@ document\binary\nanopb\pb_read(input_stream input_buf input_count)
 
 **Реализация C:** [pb_decode.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-82)
 
-Источник: [pb_decode.h:153](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L153) · [pb_decode.h:156](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L156)
+Источник: [pb_decode.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-153) · [Адаптер LMX: document.lm2:8056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8056) · [pb_decode.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-156) · [Адаптер LMX: document.lm2:8056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8056)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_read](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L156)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:156 (nanopb: pb_read)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-156) · [Адаптер LMX: document.lm2:8056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8056)
 
 
 <a id="method-capi_e214601120be9049"></a>
@@ -1351,7 +1351,7 @@ document\binary\nanopb\pb_read(input_stream input_buf input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fields` | `@const_pb_msgdesc_t` | Сгенерированный дескриптор сообщения: номера полей, размещение, типы и обработчики для C-структуры сообщения. † |
+| `fields` | `const: @pb_msgdesc_t` | Сгенерированный дескриптор сообщения: номера полей, размещение, типы и обработчики для C-структуры сообщения. † |
 | `dest_struct` | `@` | Декодированная C-структура сообщения, динамически выделенные поля которой освобождаются. † |
 
 ```c
@@ -1360,7 +1360,7 @@ void pb_release ( const pb_msgdesc_t * fields , void * dest_struct )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`pb_release`](../document.lm2#L7683):**
+**Форма вызова [`pb_release`](../document.lm2#L7842):**
 
 ```lm2
 document\binary\nanopb\pb_release(input_fields input_dest_struct)
@@ -1368,9 +1368,9 @@ document\binary\nanopb\pb_release(input_fields input_dest_struct)
 
 **Реализация C — варианты исходников:** [pb_decode.c:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1424) · [pb_decode.c:1440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1440)
 
-Источник: [pb_decode.h:133](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L133) · [pb_decode.h:137](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L137)
+Источник: [pb_decode.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-133) · [Адаптер LMX: document.lm2:7832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7832) · [pb_decode.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-137) · [Адаптер LMX: document.lm2:7832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7832)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_release](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L137)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:137 (nanopb: pb_release)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-137) · [Адаптер LMX: document.lm2:7832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7832)
 
 
 <a id="method-capi_ce05218773a74065"></a>
@@ -1393,7 +1393,7 @@ bool pb_skip_field ( pb_istream_t * stream , pb_wire_type_t wire_type )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_skip_field`](../document.lm2#L7779):**
+**Форма вызова [`pb_skip_field`](../document.lm2#L7946):**
 
 ```lm2
 document\binary\nanopb\pb_skip_field(input_stream input_wire_type)
@@ -1415,9 +1415,9 @@ if: flag
 
 **Реализация C:** [pb_decode.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-311)
 
-Источник: [pb_decode.h:167](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L167) · [pb_decode.h:168](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L168)
+Источник: [pb_decode.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-167) · [Адаптер LMX: document.lm2:7937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7937) · [pb_decode.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-168) · [Адаптер LMX: document.lm2:7937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7937)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_skip_field](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L168)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:168 (nanopb: pb_skip_field)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-168) · [Адаптер LMX: document.lm2:7937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7937)
 
 
 <a id="method-capi_a91b7bd7b30e865e"></a>
@@ -1429,7 +1429,7 @@ if: flag
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | Байтовая строка UTF-8 с завершающим нулём для проверки кодировки. † |
+| `s` | `const: @char` | Байтовая строка UTF-8 с завершающим нулём для проверки кодировки. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1439,7 +1439,7 @@ bool pb_validate_utf8 ( const char * s )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_validate_utf8`](../document.lm2#L7606):**
+**Форма вызова [`pb_validate_utf8`](../document.lm2#L7814):**
 
 ```lm2
 document\binary\nanopb\pb_validate_utf8(input_s)
@@ -1461,9 +1461,9 @@ if: flag
 
 **Реализация C:** [pb_common.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-334)
 
-Источник: [pb_common.h:40](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L40) · [pb_common.h:41](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L41)
+Источник: [pb_common.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-40) · [Адаптер LMX: document.lm2:7808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7808) · [pb_common.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-41) · [Адаптер LMX: document.lm2:7808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7808)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_validate_utf8](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L41)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_common.h:41 (nanopb: pb_validate_utf8)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=ru#line-41) · [Адаптер LMX: document.lm2:7808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7808)
 
 
 <a id="method-capi_7cbc287123f968c0"></a>
@@ -1476,7 +1476,7 @@ function для записи в stream pb_ostream_t. Вы можете испо�
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stream` | `@pb_ostream_t` | Выходной поток Protobuf: обработчик записи, его состояние, лимит байтов и число записанных байтов. † |
-| `buf` | `@const_pb_byte_t` | Исходные байты для добавления в выходной поток. † |
+| `buf` | `const: @pb_byte_t` | Исходные байты для добавления в выходной поток. † |
 | `count` | `size_t` | Число байтов для передачи через поток. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -1487,7 +1487,7 @@ bool pb_write ( pb_ostream_t * stream , const pb_byte_t * buf , size_t count )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`pb_write`](../document.lm2#L8024):**
+**Форма вызова [`pb_write`](../document.lm2#L8213):**
 
 ```lm2
 document\binary\nanopb\pb_write(input_stream input_buf input_count)
@@ -1495,6 +1495,6 @@ document\binary\nanopb\pb_write(input_stream input_buf input_count)
 
 **Реализация C:** [pb_encode.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-93)
 
-Источник: [pb_encode.h:131](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L131) · [pb_encode.h:134](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L134)
+Источник: [pb_encode.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-131) · [Адаптер LMX: document.lm2:8201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8201) · [pb_encode.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-134) · [Адаптер LMX: document.lm2:8201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8201)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_write](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L134)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:134 (nanopb: pb_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-134) · [Адаптер LMX: document.lm2:8201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8201)

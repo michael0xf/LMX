@@ -5868,7 +5868,7 @@
         "contract": {
           "source": "src/regex/text.lmx",
           "declared_inputs": [
-            "[]char: source"
+            "@[]char: source"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -5876,7 +5876,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxUtf8Text:\n    []char: source\n    return: @"
+          "source_declaration": "RxUtf8Text:\n    @[]char: source\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -5912,7 +5912,7 @@
         "contract": {
           "source": "src/regex/text.lmx",
           "declared_inputs": [
-            "[]char: source"
+            "@[]char: source"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
@@ -5920,7 +5920,7 @@
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxByteText:\n    []char: source\n    return: @"
+          "source_declaration": "RxByteText:\n    @[]char: source\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },

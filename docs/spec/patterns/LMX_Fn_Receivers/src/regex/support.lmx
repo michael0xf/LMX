@@ -6,14 +6,14 @@
 TextView:
     @: prepare @RxTextPrepareSource\make
     int: profile 0
-    []char: source ""
+    @[]char: source 0
 
 # Explicit per-operation text index. It is ordinary data, never executable
 # source or a second graph of the program. view is the original public view.
 RxPreparedText:
     @TextView: view 0
     int: profile 0
-    []char: source ""
+    @[]char: source 0
     []int: units []
     []int: byteOffsets []
 

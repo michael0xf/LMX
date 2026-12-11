@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| MPack | [Справка](../../docs/core_catalog/bindings/archives_mpack.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L2566) | Чтение и запись MessagePack, теги и деревья. |
-| Nanopb | [Справка](../../docs/core_catalog/bindings/archives_nanopb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L7597) | Компактный кодер и декодер Protocol Buffers с генерируемыми описаниями сообщений и ограниченными потоками. |
+| MPack | [Справка](../../docs/core_catalog/bindings/archives_mpack.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L2753) | Чтение и запись MessagePack, теги и деревья. |
+| Nanopb | [Справка](../../docs/core_catalog/bindings/archives_nanopb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L7805) | Компактный кодер и декодер Protocol Buffers с генерируемыми описаниями сообщений и ограниченными потоками. |
 
 <a id="purpose-read"></a>
 ## Декодирование и чтение
@@ -26,11 +26,11 @@
 | `max_count`, `count`, `min_count` | Ограничения значения или числа элементов, допустимые численные преобразования и требования к семантическому тегу CBOR. |
 | `substream` | Nanopb получает описание полей и объект назначения; substream ограничивает вложенное поле, wire_type выбирает способ чтения. Callbacks обслуживают поступление байтов и ошибки. |
 
-- [`document\binary\mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6423)
+- [`document\binary\mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6631)
 
   Считывает начало карты, возвращая количество ее элементов.
 
-  **Форма вызова [`mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6423):**
+  **Форма вызова [`mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6631):**
 
   ```lm2
   document\binary\mpack\mpack_expect_map(input_reader)
@@ -53,17 +53,17 @@
 
   **Реализация C:** [mpack-expect.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-369)
 
-  Источник: [mpack-expect.c:367](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L367) · [mpack-expect.h:631](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L631)
+  Источник: [mpack-expect.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-367) · [mpack-expect.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-631) · [Адаптер LMX: document.lm2:6613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6613)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2695176d71d17b37).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_map](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L653)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:653 (mpack: mpack_expect_map)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-653) · [Адаптер LMX: document.lm2:6613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6613)
 
-- [`document\binary\mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4433)
+- [`document\binary\mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4635)
 
   Считывает начало карты точного заданного размера.
 
-  **Форма вызова [`mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4433):**
+  **Форма вызова [`mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4635):**
 
   ```lm2
   document\binary\mpack\mpack_expect_map_match(input_reader input_count)
@@ -82,17 +82,17 @@
 
   **Реализация C:** [mpack-expect.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-377)
 
-  Источник: [mpack-expect.h:695](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L695) · [mpack-expect.h:709](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L709)
+  Источник: [mpack-expect.h:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-695) · [Адаптер LMX: document.lm2:4614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4614) · [mpack-expect.h:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-709) · [Адаптер LMX: document.lm2:4614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4614)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ebcda0a4de06fc59).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_map_match](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L709)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:709 (mpack: mpack_expect_map_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-709) · [Адаптер LMX: document.lm2:4614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4614)
 
-- [`document\binary\mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4460)
+- [`document\binary\mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4662)
 
   Считывает начало карты с количеством элементов не более `max_count`, возвращая количество элементов.
 
-  **Форма вызова [`mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4460):**
+  **Форма вызова [`mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4662):**
 
   ```lm2
   document\binary\mpack\mpack_expect_map_max(input_reader input_max_count)
@@ -111,21 +111,21 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-expect.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-691)
+  **Реализация в заголовке:** [mpack-expect.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-691) · [Адаптер LMX: document.lm2:4647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4647)
 
-  Источник: [mpack-expect.h:674](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L674) · [mpack-expect.h:691](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L691)
+  Источник: [mpack-expect.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-674) · [Адаптер LMX: document.lm2:4647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4647) · [mpack-expect.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-691) · [Адаптер LMX: document.lm2:4647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4647)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a9c8835183203dd0).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_map_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L691)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:691 (mpack: mpack_expect_map_max)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-691) · [Адаптер LMX: document.lm2:4647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4647)
 
-- [`document\binary\mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4519)
+- [`document\binary\mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4725)
 
   Считывает нулевой узел или начало карты с числом элементов не более max_count, возвращая информацию о том, была ли карта прочитана, и подсчитывает количество пар ключ/значение.
 
   **Результат:** `true`, если карта была прочитана успешно; `false`, если было прочитано ноль или произошла ошибка.
 
-  **Форма вызова [`mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4519):**
+  **Форма вызова [`mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4725):**
 
   ```lm2
   document\binary\mpack\mpack_expect_map_max_or_nil(input_reader input_max_count input_count)
@@ -144,19 +144,19 @@
 
   **Реализация C:** [mpack-expect.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-399)
 
-  Источник: [mpack-expect.h:738](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L738) · [mpack-expect.h:756](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L756)
+  Источник: [mpack-expect.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-738) · [Адаптер LMX: document.lm2:4701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4701) · [mpack-expect.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-756) · [Адаптер LMX: document.lm2:4701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4701)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_83f1122d9b0e9f9f).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_map_max_or_nil](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L756)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:756 (mpack: mpack_expect_map_max_or_nil)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-756) · [Адаптер LMX: document.lm2:4701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4701)
 
-- [`document\binary\mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4192)
+- [`document\binary\mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4390)
 
   Считывает нулевой узел или начало карты, возвращая информацию о том, была ли карта прочитана, и подсчитывает количество пар ключ/значение.
 
   **Результат:** `true`, если карта была прочитана успешно; `false`, если было прочитано ноль или произошла ошибка.
 
-  **Форма вызова [`mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4192):**
+  **Форма вызова [`mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4390):**
 
   ```lm2
   document\binary\mpack\mpack_expect_map_or_nil(input_reader input_count)
@@ -191,17 +191,17 @@
 
   **Реализация C:** [mpack-expect.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-382)
 
-  Источник: [mpack-expect.h:711](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L711) · [mpack-expect.h:736](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L736)
+  Источник: [mpack-expect.h:711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-711) · [Адаптер LMX: document.lm2:4369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4369) · [mpack-expect.h:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-736) · [Адаптер LMX: document.lm2:4369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4369)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e6daeed1dae0a129).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_map_or_nil](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L736)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:736 (mpack: mpack_expect_map_or_nil)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-736) · [Адаптер LMX: document.lm2:4369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4369)
 
-- [`document\binary\mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4542)
+- [`document\binary\mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4748)
 
   Считывает начало карты с количеством элементов в заданном диапазоне, возвращая количество элементов.
 
-  **Форма вызова [`mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4542):**
+  **Форма вызова [`mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4748):**
 
   ```lm2
   document\binary\mpack\mpack_expect_map_range(input_reader input_min_count input_max_count)
@@ -222,15 +222,15 @@
 
   **Реализация C:** [mpack-expect.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-303)
 
-  Источник: [mpack-expect.h:655](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L655) · [mpack-expect.h:672](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L672)
+  Источник: [mpack-expect.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-655) · [Адаптер LMX: document.lm2:4730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4730) · [mpack-expect.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-672) · [Адаптер LMX: document.lm2:4730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4730)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fe34f26774ae497e).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_map_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L672)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:672 (mpack: mpack_expect_map_range)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-672) · [Адаптер LMX: document.lm2:4730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4730)
 
-- [`document\binary\pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8214)
+- [`document\binary\pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8441)
 
-  **Форма вызова [`pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8214):**
+  **Форма вызова [`pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8441):**
 
   ```lm2
   document\binary\nanopb\pb_close_string_substream(input_stream input_substream)
@@ -238,11 +238,11 @@
 
   **Реализация C:** [pb_decode.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-386)
 
-  Источник: [pb_decode.h:210](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L210)
+  Источник: [pb_decode.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-210) · [Адаптер LMX: document.lm2:8432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8432)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_1695c2b640333caa).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_close_string_substream](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L210)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:210 (nanopb: pb_close_string_substream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-210) · [Адаптер LMX: document.lm2:8432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8432)
 
 ### Числа и логические значения
 
@@ -253,11 +253,11 @@
 | `max_value`, `min_value`, `count` | Ограничения значения или числа элементов, допустимые численные преобразования и требования к семантическому тегу CBOR. |
 | `dest`, `data`, `buffer`, `size`, `data_size`, `buffer_size` | Место для прочитанных байтов и его ёмкость. Byte/string-операции считают байты; array/map count считает элементы или пары по формату. |
 
-- [`document\binary\mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6262)
+- [`document\binary\mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6470)
 
   Читает подписанный int.
 
-  **Форма вызова [`mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6262):**
+  **Форма вызова [`mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6470):**
 
   ```lm2
   document\binary\mpack\mpack_expect_int(input_reader)
@@ -272,19 +272,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-expect.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-528)
+  **Реализация в заголовке:** [mpack-expect.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-528) · [Адаптер LMX: document.lm2:6464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6464)
 
-  Источник: [mpack-expect.h:520](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L520) · [mpack-expect.h:528](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L528)
+  Источник: [mpack-expect.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-520) · [Адаптер LMX: document.lm2:6464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6464) · [mpack-expect.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-528) · [Адаптер LMX: document.lm2:6464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6464)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f2bf8284f9403728).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_int](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L528)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:528 (mpack: mpack_expect_int)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-528) · [Адаптер LMX: document.lm2:6464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6464)
 
-- [`document\binary\mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3724)
+- [`document\binary\mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3911)
 
   Считывает integer со знаком, гарантируя, что оно точно соответствует заданному значению.
 
-  **Форма вызова [`mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3724):**
+  **Форма вызова [`mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3911):**
 
   ```lm2
   document\binary\mpack\mpack_expect_int_match(input_reader input_value)
@@ -299,17 +299,17 @@
 
   **Реализация C:** [mpack-expect.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-314)
 
-  Источник: [mpack-expect.h:558](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L558) · [mpack-expect.h:564](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L564)
+  Источник: [mpack-expect.h:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-558) · [Адаптер LMX: document.lm2:3904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3904) · [mpack-expect.h:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-564) · [Адаптер LMX: document.lm2:3904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3904)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a081dd9a25a06bbd).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_int_match](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L564)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:564 (mpack: mpack_expect_int_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-564) · [Адаптер LMX: document.lm2:3904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3904)
 
-- [`document\binary\mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L3644)
+- [`document\binary\mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L3831)
 
   Считывает int, гарантируя, что оно равно как минимум нулю и максимум `max_value.`.
 
-  **Форма вызова [`mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L3644):**
+  **Форма вызова [`mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L3831):**
 
   ```lm2
   document\binary\mpack\mpack_expect_int_max(input_reader input_max_value)
@@ -324,19 +324,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-expect.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-456)
+  **Реализация в заголовке:** [mpack-expect.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-456) · [Адаптер LMX: document.lm2:3823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3823)
 
-  Источник: [mpack-expect.h:448](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L448) · [mpack-expect.h:456](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L456)
+  Источник: [mpack-expect.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-448) · [Адаптер LMX: document.lm2:3823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3823) · [mpack-expect.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-456) · [Адаптер LMX: document.lm2:3823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3823)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_25ec711bdab9964b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_int_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L456)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:456 (mpack: mpack_expect_int_max)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-456) · [Адаптер LMX: document.lm2:3823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3823)
 
-- [`document\binary\mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L3782)
+- [`document\binary\mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L3969)
 
   Считывает integer со знаком, гарантируя, что оно попадает в заданный диапазон.
 
-  **Форма вызова [`mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L3782):**
+  **Форма вызова [`mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L3969):**
 
   ```lm2
   document\binary\mpack\mpack_expect_int_range(input_reader input_min_value input_max_value)
@@ -351,19 +351,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-expect.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-388)
+  **Реализация в заголовке:** [mpack-expect.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-388) · [Адаптер LMX: document.lm2:3959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3959)
 
-  Источник: [mpack-expect.h:380](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L380) · [mpack-expect.h:388](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L388)
+  Источник: [mpack-expect.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-380) · [Адаптер LMX: document.lm2:3959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3959) · [mpack-expect.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-388) · [Адаптер LMX: document.lm2:3959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3959)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_00ca852fbe767f76).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_int_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L388)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:388 (mpack: mpack_expect_int_range)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-388) · [Адаптер LMX: document.lm2:3959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3959)
 
-- [`document\binary\mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L3903)
+- [`document\binary\mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L4090)
 
   Ожидает unsigned integer ключ сопоставления между 0 и count-1, помечая его как найденный в заданном array bool и возвращая его.
 
-  **Форма вызова [`mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L3903):**
+  **Форма вызова [`mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L4090):**
 
   ```lm2
   document\binary\mpack\mpack_expect_key_uint(input_reader input_found input_count)
@@ -384,17 +384,17 @@
 
   **Реализация C:** [mpack-expect.c:827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-827)
 
-  Источник: [mpack-expect.h:1418](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1418) · [mpack-expect.h:1443](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1443)
+  Источник: [mpack-expect.h:1418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1418) · [Адаптер LMX: document.lm2:4079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4079) · [mpack-expect.h:1443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1443) · [Адаптер LMX: document.lm2:4079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4079)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ffe428eb0d09b6d3).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_key_uint](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1443)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:1443 (mpack: mpack_expect_key_uint)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1443) · [Адаптер LMX: document.lm2:4079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4079)
 
-- [`document\binary\mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6451)
+- [`document\binary\mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6659)
 
   Считывает double как необработанный uint64_t. Базовое значение должно быть double, а не float или integer.
 
-  **Форма вызова [`mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6451):**
+  **Форма вызова [`mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6659):**
 
   ```lm2
   document\binary\mpack\mpack_expect_raw_double(input_reader)
@@ -409,17 +409,17 @@
 
   **Реализация C:** [mpack-expect.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-250)
 
-  Источник: [mpack-expect.h:206](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L206) · [mpack-expect.h:212](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L212)
+  Источник: [mpack-expect.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-206) · [Адаптер LMX: document.lm2:6653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6653) · [mpack-expect.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-212) · [Адаптер LMX: document.lm2:6653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6653)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2d6645d0c452875a).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_raw_double](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L212)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:212 (mpack: mpack_expect_raw_double)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-212) · [Адаптер LMX: document.lm2:6653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6653)
 
-- [`document\binary\mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6429)
+- [`document\binary\mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6637)
 
   Считывает float как необработанный uint32_t. Базовое значение должно быть float, а не double или integer.
 
-  **Форма вызова [`mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6429):**
+  **Форма вызова [`mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6637):**
 
   ```lm2
   document\binary\mpack\mpack_expect_raw_float(input_reader)
@@ -434,17 +434,17 @@
 
   **Реализация C:** [mpack-expect.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-240)
 
-  Источник: [mpack-expect.h:196](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L196) · [mpack-expect.h:202](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L202)
+  Источник: [mpack-expect.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-196) · [Адаптер LMX: document.lm2:6613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6613) · [mpack-expect.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-202) · [Адаптер LMX: document.lm2:6613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6613)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a4c9af48cacde3dd).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_raw_float](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L202)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:202 (mpack: mpack_expect_raw_float)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-202) · [Адаптер LMX: document.lm2:6613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6613)
 
-- [`document\binary\mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6401)
+- [`document\binary\mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6609)
 
   Считывает 16-битное integer без знака.
 
-  **Форма вызова [`mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6401):**
+  **Форма вызова [`mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6609):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u16(input_reader)
@@ -461,17 +461,17 @@
 
   **Реализация C:** [mpack-expect.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-89)
 
-  Источник: [mpack-expect.h:79](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L79) · [mpack-expect.h:87](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L87)
+  Источник: [mpack-expect.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-79) · [Адаптер LMX: document.lm2:6603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6603) · [mpack-expect.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-87) · [Адаптер LMX: document.lm2:6603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6603)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_09bab1f53ec43ac3).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u16](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L87)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:87 (mpack: mpack_expect_u16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-87) · [Адаптер LMX: document.lm2:6603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6603)
 
-- [`document\binary\mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4392)
+- [`document\binary\mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4594)
 
   Считывает 16-битное unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
-  **Форма вызова [`mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4392):**
+  **Форма вызова [`mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4594):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u16_max(input_reader input_max_value)
@@ -486,19 +486,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-expect.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-300)
+  **Реализация в заголовке:** [mpack-expect.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-300) · [Адаптер LMX: document.lm2:4586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4586)
 
-  Источник: [mpack-expect.h:292](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L292) · [mpack-expect.h:300](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L300)
+  Источник: [mpack-expect.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-292) · [Адаптер LMX: document.lm2:4586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4586) · [mpack-expect.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-300) · [Адаптер LMX: document.lm2:4586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4586)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_47fd46011a639476).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u16_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L300)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:300 (mpack: mpack_expect_u16_max)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-300) · [Адаптер LMX: document.lm2:4586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4586)
 
-- [`document\binary\mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4407)
+- [`document\binary\mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4609)
 
   Считывает 16-битное unsigned integer, гарантируя, что оно попадает в заданный диапазон.
 
-  **Форма вызова [`mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4407):**
+  **Форма вызова [`mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4609):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u16_range(input_reader input_min_value input_max_value)
@@ -515,17 +515,17 @@
 
   **Реализация C:** [mpack-expect.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-287)
 
-  Источник: [mpack-expect.h:234](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L234) · [mpack-expect.h:242](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L242)
+  Источник: [mpack-expect.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-234) · [Адаптер LMX: document.lm2:4599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4599) · [mpack-expect.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-242) · [Адаптер LMX: document.lm2:4599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4599)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4bac13dc6229960b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u16_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L242)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:242 (mpack: mpack_expect_u16_range)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-242) · [Адаптер LMX: document.lm2:4599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4599)
 
-- [`document\binary\mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6441)
+- [`document\binary\mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6649)
 
   Считывает 32-битное integer без знака.
 
-  **Форма вызова [`mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6441):**
+  **Форма вызова [`mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6649):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u32(input_reader)
@@ -542,17 +542,17 @@
 
   **Реализация C:** [mpack-expect.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-102)
 
-  Источник: [mpack-expect.h:89](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L89) · [mpack-expect.h:97](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L97)
+  Источник: [mpack-expect.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-89) · [Адаптер LMX: document.lm2:6613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6613) · [mpack-expect.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-97) · [Адаптер LMX: document.lm2:6613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6613)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_75d3b006576e23e5).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u32](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L97)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:97 (mpack: mpack_expect_u32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-97) · [Адаптер LMX: document.lm2:6613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6613)
 
-- [`document\binary\mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4472)
+- [`document\binary\mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4674)
 
   Считывает 32-битное unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
-  **Форма вызова [`mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4472):**
+  **Форма вызова [`mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4674):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u32_max(input_reader input_max_value)
@@ -567,19 +567,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-expect.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-312)
+  **Реализация в заголовке:** [mpack-expect.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-312) · [Адаптер LMX: document.lm2:4666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4666)
 
-  Источник: [mpack-expect.h:304](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L304) · [mpack-expect.h:312](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L312)
+  Источник: [mpack-expect.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-304) · [Адаптер LMX: document.lm2:4666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4666) · [mpack-expect.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-312) · [Адаптер LMX: document.lm2:4666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4666)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_84737ce81f332b69).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u32_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L312)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:312 (mpack: mpack_expect_u32_max)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-312) · [Адаптер LMX: document.lm2:4666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4666)
 
-- [`document\binary\mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4556)
+- [`document\binary\mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4762)
 
   Считывает 32-битное unsigned integer, гарантируя, что оно попадает в заданный диапазон.
 
-  **Форма вызова [`mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4556):**
+  **Форма вызова [`mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4762):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u32_range(input_reader input_min_value input_max_value)
@@ -596,17 +596,17 @@
 
   **Реализация C:** [mpack-expect.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-288)
 
-  Источник: [mpack-expect.h:244](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L244) · [mpack-expect.h:252](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L252)
+  Источник: [mpack-expect.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-244) · [Адаптер LMX: document.lm2:4752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4752) · [mpack-expect.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-252) · [Адаптер LMX: document.lm2:4752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4752)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f72275830625a29c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u32_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L252)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:252 (mpack: mpack_expect_u32_range)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-252) · [Адаптер LMX: document.lm2:4752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4752)
 
-- [`document\binary\mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6457)
+- [`document\binary\mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6665)
 
   Считывает 64-битное integer без знака.
 
-  **Форма вызова [`mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6457):**
+  **Форма вызова [`mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6665):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u64(input_reader)
@@ -623,17 +623,17 @@
 
   **Реализация C:** [mpack-expect.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-115)
 
-  Источник: [mpack-expect.h:99](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L99) · [mpack-expect.h:107](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L107)
+  Источник: [mpack-expect.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:6653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6653) · [mpack-expect.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-107) · [Адаптер LMX: document.lm2:6653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6653)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a84ea7f7ebec7c62).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u64](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L107)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:107 (mpack: mpack_expect_u64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-107) · [Адаптер LMX: document.lm2:6653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6653)
 
-- [`document\binary\mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4569)
+- [`document\binary\mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4775)
 
   Считывает 64-битное unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
-  **Форма вызова [`mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4569):**
+  **Форма вызова [`mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4775):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u64_max(input_reader input_max_value)
@@ -648,19 +648,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-expect.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-324)
+  **Реализация в заголовке:** [mpack-expect.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-324) · [Адаптер LMX: document.lm2:4767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4767)
 
-  Источник: [mpack-expect.h:316](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L316) · [mpack-expect.h:324](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L324)
+  Источник: [mpack-expect.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-316) · [Адаптер LMX: document.lm2:4767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4767) · [mpack-expect.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-324) · [Адаптер LMX: document.lm2:4767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4767)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b750c55b3350c29e).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u64_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L324)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:324 (mpack: mpack_expect_u64_max)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-324) · [Адаптер LMX: document.lm2:4767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4767)
 
-- [`document\binary\mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4595)
+- [`document\binary\mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4801)
 
   Считывает 64-битное unsigned integer, гарантируя, что оно попадает в заданный диапазон.
 
-  **Форма вызова [`mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4595):**
+  **Форма вызова [`mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4801):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u64_range(input_reader input_min_value input_max_value)
@@ -677,17 +677,17 @@
 
   **Реализация C:** [mpack-expect.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-289)
 
-  Источник: [mpack-expect.h:254](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L254) · [mpack-expect.h:262](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L262)
+  Источник: [mpack-expect.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-254) · [Адаптер LMX: document.lm2:4791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4791) · [mpack-expect.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-262) · [Адаптер LMX: document.lm2:4791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4791)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f7491fc550158fc5).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u64_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L262)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:262 (mpack: mpack_expect_u64_range)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-262) · [Адаптер LMX: document.lm2:4791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4791)
 
-- [`document\binary\mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6467)
+- [`document\binary\mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6675)
 
   Считывает 8-битное unsigned integer.
 
-  **Форма вызова [`mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6467):**
+  **Форма вызова [`mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6675):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u8(input_reader)
@@ -706,17 +706,17 @@
 
   **Реализация C:** [mpack-expect.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-76)
 
-  Источник: [mpack-expect.c:74](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L74) · [mpack-expect.h:69](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L69)
+  Источник: [mpack-expect.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-74) · [mpack-expect.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-69) · [Адаптер LMX: document.lm2:6669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6669)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_d570d5884efe3c5d).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L77)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:77 (mpack: mpack_expect_u8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-77) · [Адаптер LMX: document.lm2:6669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6669)
 
-- [`document\binary\mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4608)
+- [`document\binary\mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4814)
 
   Считывает 8-битное unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
-  **Форма вызова [`mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4608):**
+  **Форма вызова [`mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4814):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u8_max(input_reader input_max_value)
@@ -731,19 +731,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-expect.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-288)
+  **Реализация в заголовке:** [mpack-expect.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-288) · [Адаптер LMX: document.lm2:4806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4806)
 
-  Источник: [mpack-expect.h:280](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L280) · [mpack-expect.h:288](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L288)
+  Источник: [mpack-expect.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-280) · [Адаптер LMX: document.lm2:4806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4806) · [mpack-expect.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-288) · [Адаптер LMX: document.lm2:4806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4806)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_6403a3d0fc9843b4).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u8_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L288)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:288 (mpack: mpack_expect_u8_max)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-288) · [Адаптер LMX: document.lm2:4806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4806)
 
-- [`document\binary\mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4623)
+- [`document\binary\mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4829)
 
   Считывает 8-битное unsigned integer, гарантируя, что оно попадает в заданный диапазон.
 
-  **Форма вызова [`mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4623):**
+  **Форма вызова [`mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4829):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u8_range(input_reader input_min_value input_max_value)
@@ -760,17 +760,17 @@
 
   **Реализация C:** [mpack-expect.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-286)
 
-  Источник: [mpack-expect.h:224](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L224) · [mpack-expect.h:232](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L232)
+  Источник: [mpack-expect.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-224) · [Адаптер LMX: document.lm2:4819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4819) · [mpack-expect.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-232) · [Адаптер LMX: document.lm2:4819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4819)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9054a6c98d5921b6).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_u8_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L232)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:232 (mpack: mpack_expect_u8_range)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-232) · [Адаптер LMX: document.lm2:4819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4819)
 
-- [`document\binary\mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6391)
+- [`document\binary\mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6599)
 
   Считывает unsigned int.
 
-  **Форма вызова [`mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6391):**
+  **Форма вызова [`mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6599):**
 
   ```lm2
   document\binary\mpack\mpack_expect_uint(input_reader)
@@ -785,19 +785,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-expect.h:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-509)
+  **Реализация в заголовке:** [mpack-expect.h:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-509) · [Адаптер LMX: document.lm2:6593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6593)
 
-  Источник: [mpack-expect.h:501](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L501) · [mpack-expect.h:509](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L509)
+  Источник: [mpack-expect.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-501) · [Адаптер LMX: document.lm2:6593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6593) · [mpack-expect.h:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-509) · [Адаптер LMX: document.lm2:6593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6593)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fc299a26c547ba2b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_uint](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L509)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:509 (mpack: mpack_expect_uint)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-509) · [Адаптер LMX: document.lm2:6593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6593)
 
-- [`document\binary\mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4580)
+- [`document\binary\mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4786)
 
   Считывает integer без знака, гарантируя, что оно точно соответствует заданному значению.
 
-  **Форма вызова [`mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4580):**
+  **Форма вызова [`mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4786):**
 
   ```lm2
   document\binary\mpack\mpack_expect_uint_match(input_reader input_value)
@@ -814,17 +814,17 @@
 
   **Реализация C:** [mpack-expect.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-309)
 
-  Источник: [mpack-expect.c:307](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L307) · [mpack-expect.h:550](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L550)
+  Источник: [mpack-expect.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-307) · [mpack-expect.h:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-550) · [Адаптер LMX: document.lm2:4779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4779)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_628b53b4d678f805).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_uint_match](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L556)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:556 (mpack: mpack_expect_uint_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-556) · [Адаптер LMX: document.lm2:4779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4779)
 
-- [`document\binary\mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4379)
+- [`document\binary\mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4581)
 
   Считывает unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
-  **Форма вызова [`mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4379):**
+  **Форма вызова [`mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4581):**
 
   ```lm2
   document\binary\mpack\mpack_expect_uint_max(input_reader input_max_value)
@@ -839,19 +839,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-expect.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-336)
+  **Реализация в заголовке:** [mpack-expect.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-336) · [Адаптер LMX: document.lm2:4573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4573)
 
-  Источник: [mpack-expect.h:328](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L328) · [mpack-expect.h:336](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L336)
+  Источник: [mpack-expect.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-328) · [Адаптер LMX: document.lm2:4573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4573) · [mpack-expect.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-336) · [Адаптер LMX: document.lm2:4573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4573)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_02a4967853584783).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_uint_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L336)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:336 (mpack: mpack_expect_uint_max)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-336) · [Адаптер LMX: document.lm2:4573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4573)
 
-- [`document\binary\mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4638)
+- [`document\binary\mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4844)
 
   Считывает integer без знака, гарантируя, что оно попадает в заданный диапазон.
 
-  **Форма вызова [`mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4638):**
+  **Форма вызова [`mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4844):**
 
   ```lm2
   document\binary\mpack\mpack_expect_uint_range(input_reader input_min_value input_max_value)
@@ -866,99 +866,99 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-expect.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-272)
+  **Реализация в заголовке:** [mpack-expect.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-272) · [Адаптер LMX: document.lm2:4834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4834)
 
-  Источник: [mpack-expect.h:264](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L264) · [mpack-expect.h:272](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L272)
+  Источник: [mpack-expect.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-264) · [Адаптер LMX: document.lm2:4834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4834) · [mpack-expect.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-272) · [Адаптер LMX: document.lm2:4834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4834)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9304db0c9d430523).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_uint_range](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L272)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:272 (mpack: mpack_expect_uint_range)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-272) · [Адаптер LMX: document.lm2:4834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4834)
 
-- [`document\binary\mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2600)
+- [`document\binary\mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2787)
 
-  **Форма вызова [`mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2600):**
+  **Форма вызова [`mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2787):**
 
   ```lm2
   document\binary\mpack\mpack_load_double(input_p)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-961)
+  **Реализация в заголовке:** [mpack-common.h:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-961) · [Адаптер LMX: document.lm2:2782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2782)
 
-  Источник: [mpack-common.h:961](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L961)
+  Источник: [mpack-common.h:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-961) · [Адаптер LMX: document.lm2:2782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2782)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ac084f2e86f8c33d).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_double](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L961)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:961 (mpack: mpack_load_double)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-961) · [Адаптер LMX: document.lm2:2782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2782)
 
-- [`document\binary\mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2609)
+- [`document\binary\mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2796)
 
-  **Форма вызова [`mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2609):**
+  **Форма вызова [`mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2796):**
 
   ```lm2
   document\binary\mpack\mpack_load_float(input_p)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-948)
+  **Реализация в заголовке:** [mpack-common.h:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-948) · [Адаптер LMX: document.lm2:2791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2791)
 
-  Источник: [mpack-common.h:948](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L948)
+  Источник: [mpack-common.h:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-948) · [Адаптер LMX: document.lm2:2791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2791)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_d6ad5b8b18ae7ae7).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_float](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L948)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:948 (mpack: mpack_load_float)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-948) · [Адаптер LMX: document.lm2:2791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2791)
 
-- [`document\binary\mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2654)
+- [`document\binary\mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2841)
 
-  **Форма вызова [`mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2654):**
+  **Форма вызова [`mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2841):**
 
   ```lm2
   document\binary\mpack\mpack_load_u16(input_p)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-851)
+  **Реализация в заголовке:** [mpack-common.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-851) · [Адаптер LMX: document.lm2:2836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2836)
 
-  Источник: [mpack-common.h:851](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L851)
+  Источник: [mpack-common.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-851) · [Адаптер LMX: document.lm2:2836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2836)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ee5b3617036a9f8a).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_u16](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L851)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:851 (mpack: mpack_load_u16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-851) · [Адаптер LMX: document.lm2:2836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2836)
 
-- [`document\binary\mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2663)
+- [`document\binary\mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2850)
 
-  **Форма вызова [`mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2663):**
+  **Форма вызова [`mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2850):**
 
   ```lm2
   document\binary\mpack\mpack_load_u32(input_p)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-862)
+  **Реализация в заголовке:** [mpack-common.h:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-862) · [Адаптер LMX: document.lm2:2845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2845)
 
-  Источник: [mpack-common.h:862](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L862)
+  Источник: [mpack-common.h:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-862) · [Адаптер LMX: document.lm2:2845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2845)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fabc9d138d370636).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_u32](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L862)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:862 (mpack: mpack_load_u32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-862) · [Адаптер LMX: document.lm2:2845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2845)
 
-- [`document\binary\mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2672)
+- [`document\binary\mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2859)
 
-  **Форма вызова [`mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2672):**
+  **Форма вызова [`mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2859):**
 
   ```lm2
   document\binary\mpack\mpack_load_u64(input_p)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-875)
+  **Реализация в заголовке:** [mpack-common.h:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-875) · [Адаптер LMX: document.lm2:2854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2854)
 
-  Источник: [mpack-common.h:875](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L875)
+  Источник: [mpack-common.h:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-875) · [Адаптер LMX: document.lm2:2854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2854)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ea2de03725d4048e).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_u64](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L875)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:875 (mpack: mpack_load_u64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-875) · [Адаптер LMX: document.lm2:2854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2854)
 
-- [`document\binary\mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2683)
+- [`document\binary\mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2870)
 
   Помощники для выполнения невыровненных сетевых загрузок и сохранений по произвольным address. Встроенные функции подкачки byte используются, если они доступны и повышают производительность.
 
-  **Форма вызова [`mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2683):**
+  **Форма вызова [`mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2870):**
 
   ```lm2
   document\binary\mpack\mpack_load_u8(input_p)
@@ -971,19 +971,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-common.h:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-847)
+  **Реализация в заголовке:** [mpack-common.h:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-847) · [Адаптер LMX: document.lm2:2863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2863)
 
-  Источник: [mpack-common.h:838](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L838) · [mpack-common.h:847](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L847)
+  Источник: [mpack-common.h:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-838) · [Адаптер LMX: document.lm2:2863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2863) · [mpack-common.h:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-847) · [Адаптер LMX: document.lm2:2863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2863)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_64e6d84257f9a2fe).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_u8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L847)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:847 (mpack: mpack_load_u8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-847) · [Адаптер LMX: document.lm2:2863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2863)
 
-- [`document\binary\mpack_print`](../../docs/core_catalog/bindings/document.lm2#L2779)
+- [`document\binary\mpack_print`](../../docs/core_catalog/bindings/document.lm2#L2966)
 
   Устарело.
 
-  **Форма вызова [`mpack_print`](../../docs/core_catalog/bindings/document.lm2#L2779):**
+  **Форма вызова [`mpack_print`](../../docs/core_catalog/bindings/document.lm2#L2966):**
 
   ```lm2
   document\binary\mpack\mpack_print(input_data input_len)
@@ -996,19 +996,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-reader.h:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-879)
+  **Реализация в заголовке:** [mpack-reader.h:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-879) · [Адаптер LMX: document.lm2:2959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2959)
 
-  Источник: [mpack-reader.h:874](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L874) · [mpack-reader.h:879](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L879)
+  Источник: [mpack-reader.h:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-874) · [Адаптер LMX: document.lm2:2959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2959) · [mpack-reader.h:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-879) · [Адаптер LMX: document.lm2:2959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2959)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_5adc8578eaba33c6).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L2860)
+- [`document\binary\mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3047)
 
   Преобразует большой двоичный объект MessagePack в string псевдо-JSON для целей отладки, помещая результат в заданный buffer с нулевым завершающим элементом.
 
-  **Форма вызова [`mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L2860):**
+  **Форма вызова [`mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3047):**
 
   ```lm2
   document\binary\mpack\mpack_print_data_to_buffer(input_data input_data_size input_buffer input_buffer_size)
@@ -1025,17 +1025,17 @@
 
   **Реализация C:** [mpack-reader.c:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-1221)
 
-  Источник: [mpack-reader.h:830](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L830) · [mpack-reader.h:840](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L840)
+  Источник: [mpack-reader.h:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-830) · [Адаптер LMX: document.lm2:3035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3035) · [mpack-reader.h:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-840) · [Адаптер LMX: document.lm2:3035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3035)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_0dfc6ec159c6765e).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L2829)
+- [`document\binary\mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3016)
 
   Преобразует узел в псевдо-JSON в целях отладки, вызывая заданный callback столько раз, сколько необходимо для вывода символьных данных.
 
-  **Форма вызова [`mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L2829):**
+  **Форма вызова [`mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3016):**
 
   ```lm2
   document\binary\mpack\mpack_print_data_to_callback(input_data input_size input_callback input_context)
@@ -1052,17 +1052,17 @@
 
   **Реализация C:** [mpack-reader.c:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-1240)
 
-  Источник: [mpack-reader.h:842](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L842) · [mpack-reader.h:851](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L851)
+  Источник: [mpack-reader.h:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-842) · [Адаптер LMX: document.lm2:3004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3004) · [mpack-reader.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-851) · [Адаптер LMX: document.lm2:3004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3004)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e4ff647658d9177c).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L2843)
+- [`document\binary\mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L3030)
 
   Преобразует большой объект MessagePack в псевдо-JSON для целей отладки и аккуратно печатает его в заданный файл.
 
-  **Форма вызова [`mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L2843):**
+  **Форма вызова [`mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L3030):**
 
   ```lm2
   document\binary\mpack\mpack_print_data_to_file(input_data input_len input_file)
@@ -1070,35 +1070,35 @@
 
   **Реализация C:** [mpack-reader.c:1252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-1252)
 
-  Источник: [mpack-reader.h:853](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L853) · [mpack-reader.h:857](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L857)
+  Источник: [mpack-reader.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-853) · [Адаптер LMX: document.lm2:3021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3021) · [mpack-reader.h:857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-857) · [Адаптер LMX: document.lm2:3021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3021)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ec8e994b6b825516).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L2786)
+- [`document\binary\mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L2973)
 
   Преобразует большой объект MessagePack в псевдо-JSON для целей отладки и аккуратно выводит его на стандартный вывод.
 
-  **Форма вызова [`mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L2786):**
+  **Форма вызова [`mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L2973):**
 
   ```lm2
   document\binary\mpack\mpack_print_data_to_stdout(input_data input_len)
   ```
 
-  **Реализация в заголовке:** [mpack-reader.h:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-863)
+  **Реализация в заголовке:** [mpack-reader.h:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-863) · [Адаптер LMX: document.lm2:2959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2959)
 
-  Источник: [mpack-reader.h:859](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L859) · [mpack-reader.h:863](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L863)
+  Источник: [mpack-reader.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-859) · [Адаптер LMX: document.lm2:2959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2959) · [mpack-reader.h:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-863) · [Адаптер LMX: document.lm2:2959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2959)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_1f760cb728faa6ab).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3294)
+- [`document\binary\mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3481)
 
   Преобразует MessagePack, содержащийся в заданном `FILE*`, в псевдо-JSON в целях отладки, вызывая заданный callback столько раз, сколько необходимо для вывода символьных данных.
 
-  **Форма вызова [`mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3294):**
+  **Форма вызова [`mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3481):**
 
   ```lm2
   document\binary\mpack\mpack_print_stdfile_to_callback(input_file input_callback input_context)
@@ -1106,17 +1106,17 @@
 
   **Реализация C:** [mpack-reader.c:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-1269)
 
-  Источник: [mpack-reader.h:867](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L867) · [mpack-reader.h:872](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L872)
+  Источник: [mpack-reader.h:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-867) · [Адаптер LMX: document.lm2:3471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3471) · [mpack-reader.h:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-872) · [Адаптер LMX: document.lm2:3471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3471)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_de464fa28dbcde42).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L7872)
+- [`document\binary\pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L8051)
 
   Декодируйте значение bool в format varint.
 
-  **Форма вызова [`pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L7872):**
+  **Форма вызова [`pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L8051):**
 
   ```lm2
   document\binary\nanopb\pb_decode_bool(input_stream input_dest)
@@ -1145,17 +1145,17 @@
 
   **Реализация C:** [pb_decode.c:1450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1450)
 
-  Источник: [pb_decode.c:1448](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.c#L1448) · [pb_decode.h:182](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L182)
+  Источник: [pb_decode.c:1448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1448) · [pb_decode.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-182) · [Адаптер LMX: document.lm2:8042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8042)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_d09f8c7bad46bb3c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_decode_bool](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L183)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:183 (nanopb: pb_decode_bool)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-183) · [Адаптер LMX: document.lm2:8042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8042)
 
-- [`document\binary\pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L7846)
+- [`document\binary\pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L8023)
 
   Декодируйте значение double в переменную float.
 
-  **Форма вызова [`pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L7846):**
+  **Форма вызова [`pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L8023):**
 
   ```lm2
   document\binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
@@ -1163,17 +1163,17 @@
 
   **Реализация C:** [pb_decode.c:1767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1767)
 
-  Источник: [pb_decode.h:204](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L204) · [pb_decode.h:205](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L205)
+  Источник: [pb_decode.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-204) · [Адаптер LMX: document.lm2:8014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8014) · [pb_decode.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-205) · [Адаптер LMX: document.lm2:8014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8014)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_ec49aebf299e2229).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_decode_double_as_float](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L205)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:205 (nanopb: pb_decode_double_as_float)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-205) · [Адаптер LMX: document.lm2:8014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8014)
 
-- [`document\binary\pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L7859)
+- [`document\binary\pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8037)
 
   Декодируйте integer в format зигзагообразного сваринта. Это работает для sint32 и sint64.
 
-  **Форма вызова [`pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L7859):**
+  **Форма вызова [`pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8037):**
 
   ```lm2
   document\binary\nanopb\pb_decode_svarint(input_stream input_dest)
@@ -1181,17 +1181,17 @@
 
   **Реализация C:** [pb_decode.c:1460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1460)
 
-  Источник: [pb_decode.h:185](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L185) · [pb_decode.h:188](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L188)
+  Источник: [pb_decode.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-185) · [Адаптер LMX: document.lm2:8028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8028) · [pb_decode.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-188) · [Адаптер LMX: document.lm2:8028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8028)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_d9aadb871499d889).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_decode_svarint](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L188)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:188 (nanopb: pb_decode_svarint)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-188) · [Адаптер LMX: document.lm2:8028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8028)
 
-- [`document\binary\pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L7946)
+- [`document\binary\pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L8129)
 
   Декодируйте integer в format varint. Это работает для type field enum, int32, int64, uint32 и uint64.
 
-  **Форма вызова [`pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L7946):**
+  **Форма вызова [`pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L8129):**
 
   ```lm2
   document\binary\nanopb\pb_decode_varint(input_stream input_dest)
@@ -1199,17 +1199,17 @@
 
   **Реализация C:** [pb_decode.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-246)
 
-  Источник: [pb_decode.h:170](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L170) · [pb_decode.h:173](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L173)
+  Источник: [pb_decode.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-170) · [Адаптер LMX: document.lm2:8120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8120) · [pb_decode.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-173) · [Адаптер LMX: document.lm2:8120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8120)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_d4b0434a59cbbe38).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_decode_varint](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L173)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:173 (nanopb: pb_decode_varint)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-173) · [Адаптер LMX: document.lm2:8120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8120)
 
-- [`document\binary\pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L7933)
+- [`document\binary\pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L8115)
 
   Декодируйте integer в format varint. Это работает для type field enum, int32 и uint32.
 
-  **Форма вызова [`pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L7933):**
+  **Форма вызова [`pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L8115):**
 
   ```lm2
   document\binary\nanopb\pb_decode_varint32(input_stream input_dest)
@@ -1217,11 +1217,11 @@
 
   **Реализация C:** [pb_decode.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-240)
 
-  Источник: [pb_decode.h:178](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L178) · [pb_decode.h:180](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L180)
+  Источник: [pb_decode.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-178) · [Адаптер LMX: document.lm2:8106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8106) · [pb_decode.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-180) · [Адаптер LMX: document.lm2:8106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8106)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_332269acbc6c4581).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_decode_varint32](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L180)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:180 (nanopb: pb_decode_varint32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-180) · [Адаптер LMX: document.lm2:8106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8106)
 
 ### Строки, байты и специальные значения
 
@@ -1232,11 +1232,11 @@
 | `buf`, `maxsize`, `byte_count`, `buffer_size`, `size`, `bufsize`, `length` | Место для прочитанных байтов и его ёмкость. Byte/string-операции считают байты; array/map count считает элементы или пары по формату. |
 | `substream`, `wire_type`, `eof` | Nanopb получает описание полей и объект назначения; substream ограничивает вложенное поле, wire_type выбирает способ чтения. Callbacks обслуживают поступление байтов и ошибки. |
 
-- [`document\binary\mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3531)
+- [`document\binary\mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3718)
 
   Ожидает ключ сопоставления string, соответствующий одной из string в заданном списке ключей, помечая его как найденный в заданном array bool и возвращая его index.
 
-  **Форма вызова [`mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3531):**
+  **Форма вызова [`mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3718):**
 
   ```lm2
   document\binary\mpack\mpack_expect_key_cstr(input_reader input_keys input_found input_count)
@@ -1259,17 +1259,17 @@
 
   **Реализация C:** [mpack-expect.c:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-863)
 
-  Источник: [mpack-expect.h:1445](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1445) · [mpack-expect.h:1471](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1471)
+  Источник: [mpack-expect.h:1445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1445) · [Адаптер LMX: document.lm2:3705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3705) · [mpack-expect.h:1471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1471) · [Адаптер LMX: document.lm2:3705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3705)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_728bef234dd6cd2e).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_key_cstr](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1471)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:1471 (mpack: mpack_expect_key_cstr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1471) · [Адаптер LMX: document.lm2:3705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3705)
 
-- [`document\binary\mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6519)
+- [`document\binary\mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6727)
 
   Считывает ноль, повышая `mpack_error_type`, если значение не равно нулю.
 
-  **Форма вызова [`mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6519):**
+  **Форма вызова [`mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6727):**
 
   ```lm2
   document\binary\mpack\mpack_expect_nil(input_reader)
@@ -1284,17 +1284,17 @@
 
   **Реализация C:** [mpack-expect.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-322)
 
-  Источник: [mpack-expect.c:320](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L320) · [mpack-expect.h:575](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L575)
+  Источник: [mpack-expect.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-320) · [mpack-expect.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-575) · [Адаптер LMX: document.lm2:6679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6679)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_8e8b572be8ba15ca).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_nil](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L578)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:578 (mpack: mpack_expect_nil)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-578) · [Адаптер LMX: document.lm2:6679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6679)
 
-- [`document\binary\mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6435)
+- [`document\binary\mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6643)
 
   Считывает начало string, возвращая ее размер в byte.
 
-  **Форма вызова [`mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6435):**
+  **Форма вызова [`mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6643):**
 
   ```lm2
   document\binary\mpack\mpack_expect_str(input_reader)
@@ -1315,17 +1315,17 @@
 
   **Реализация C:** [mpack-expect.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-491)
 
-  Источник: [mpack-expect.c:489](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L489) · [mpack-expect.h:925](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L925)
+  Источник: [mpack-expect.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-489) · [mpack-expect.h:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-925) · [Адаптер LMX: document.lm2:6613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6613)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_53a88264dfa354b5).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_str](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L936)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:936 (mpack: mpack_expect_str)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-936) · [Адаптер LMX: document.lm2:6613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6613)
 
-- [`document\binary\mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L3946)
+- [`document\binary\mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L4133)
 
   Считывает string не более заданного размера, записывает ее в заданный buffer и возвращает ее размер в byte.
 
-  **Форма вызова [`mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L3946):**
+  **Форма вызова [`mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L4133):**
 
   ```lm2
   document\binary\mpack\mpack_expect_str_buf(input_reader input_buf input_bufsize)
@@ -1342,17 +1342,17 @@
 
   **Реализация C:** [mpack-expect.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-522)
 
-  Источник: [mpack-expect.h:938](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L938) · [mpack-expect.h:947](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L947)
+  Источник: [mpack-expect.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-938) · [Адаптер LMX: document.lm2:4123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4123) · [mpack-expect.h:947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-947) · [Адаптер LMX: document.lm2:4123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4123)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_af21388162d283a7).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_str_buf](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L947)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:947 (mpack: mpack_expect_str_buf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-947) · [Адаптер LMX: document.lm2:4123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4123)
 
-- [`document\binary\mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4441)
+- [`document\binary\mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4643)
 
   Считывает начало string, вызывая ошибку, если ее длина не равна точно заданному количеству byte (без учета null terminator-терминатора).
 
-  **Форма вызова [`mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4441):**
+  **Форма вызова [`mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4643):**
 
   ```lm2
   document\binary\mpack\mpack_expect_str_length(input_reader input_count)
@@ -1367,19 +1367,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-expect.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-997)
+  **Реализация в заголовке:** [mpack-expect.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-997) · [Адаптер LMX: document.lm2:4614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4614)
 
-  Источник: [mpack-expect.h:986](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L986) · [mpack-expect.h:997](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L997)
+  Источник: [mpack-expect.h:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-986) · [Адаптер LMX: document.lm2:4614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4614) · [mpack-expect.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-997) · [Адаптер LMX: document.lm2:4614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4614)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b74af754eae42b81).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_str_length](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L997)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:997 (mpack: mpack_expect_str_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-997) · [Адаптер LMX: document.lm2:4614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4614)
 
-- [`document\binary\mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3599)
+- [`document\binary\mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3786)
 
   Считывает string, гарантируя, что она точно соответствует заданной string.
 
-  **Форма вызова [`mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3599):**
+  **Форма вызова [`mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3786):**
 
   ```lm2
   document\binary\mpack\mpack_expect_str_match(input_reader input_str input_length)
@@ -1394,17 +1394,17 @@
 
   **Реализация C:** [mpack-expect.c:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-688)
 
-  Источник: [mpack-expect.h:1002](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1002) · [mpack-expect.h:1008](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1008)
+  Источник: [mpack-expect.h:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1002) · [Адаптер LMX: document.lm2:3777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3777) · [mpack-expect.h:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1008) · [Адаптер LMX: document.lm2:3777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3777)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_bae4a17def543ac5).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_str_match](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1008)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:1008 (mpack: mpack_expect_str_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1008) · [Адаптер LMX: document.lm2:3777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3777)
 
-- [`document\binary\mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4492)
+- [`document\binary\mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4696)
 
   Считывает начало string, вызывая ошибку, если ее длина не превышает заданного количества byte (не включая нуль-терминатор).
 
-  **Форма вызова [`mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4492):**
+  **Форма вызова [`mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4696):**
 
   ```lm2
   document\binary\mpack\mpack_expect_str_max(input_reader input_maxsize)
@@ -1420,19 +1420,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-expect.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-977)
+  **Реализация в заголовке:** [mpack-expect.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-977) · [Адаптер LMX: document.lm2:4678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4678)
 
-  Источник: [mpack-expect.h:966](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L966) · [mpack-expect.h:977](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L977)
+  Источник: [mpack-expect.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-966) · [Адаптер LMX: document.lm2:4678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4678) · [mpack-expect.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-977) · [Адаптер LMX: document.lm2:4678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4678)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_566153917c9bf9ac).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_str_max](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L977)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:977 (mpack: mpack_expect_str_max)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-977) · [Адаптер LMX: document.lm2:4678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4678)
 
-- [`document\binary\mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L3875)
+- [`document\binary\mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L4062)
 
   Считывает заголовок object MessagePack (тег MPack), ожидая, что он точно соответствует данному тегу.
 
-  **Форма вызова [`mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L3875):**
+  **Форма вызова [`mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L4062):**
 
   ```lm2
   document\binary\mpack\mpack_expect_tag(input_reader input_tag)
@@ -1456,17 +1456,17 @@
 
   **Реализация C:** [mpack-expect.c:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-710)
 
-  Источник: [mpack-expect.h:1330](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1330) · [mpack-expect.h:1347](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1347)
+  Источник: [mpack-expect.h:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1330) · [Адаптер LMX: document.lm2:4055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4055) · [mpack-expect.h:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1347) · [Адаптер LMX: document.lm2:4055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4055)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_5fa7a2d8d2b5f434).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_tag](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1347)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:1347 (mpack: mpack_expect_tag)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1347) · [Адаптер LMX: document.lm2:4055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4055)
 
-- [`document\binary\mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L3990)
+- [`document\binary\mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4180)
 
   Считывает string в заданный buffer, проверяет, является ли она допустимой string UTF-8  без символов NUL, и добавляет в конец нулевой знак завершения.
 
-  **Форма вызова [`mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L3990):**
+  **Форма вызова [`mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4180):**
 
   ```lm2
   document\binary\mpack\mpack_expect_utf8_cstr(input_reader input_buf input_size)
@@ -1484,17 +1484,17 @@
 
   **Реализация C:** [mpack-expect.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-626)
 
-  Источник: [mpack-expect.h:1019](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1019) · [mpack-expect.h:1030](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1030)
+  Источник: [mpack-expect.h:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1019) · [Адаптер LMX: document.lm2:4160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4160) · [mpack-expect.h:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1030) · [Адаптер LMX: document.lm2:4160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4160)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fe8a49510e768682).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_utf8_cstr](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1030)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:1030 (mpack: mpack_expect_utf8_cstr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1030) · [Адаптер LMX: document.lm2:4160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4160)
 
-- [`document\binary\mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4305)
+- [`document\binary\mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4505)
 
   Считывает string с заданным общим максимальным размером (включая место для нулевого терминатора), выделяет для нее память, проверяет ее правильность UTF-8  без null terminator и добавляет нулевой терминатор в конец. Вы принимаете на себя владение возвращенным pointer, если чтение прошло успешно.
 
-  **Форма вызова [`mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4305):**
+  **Форма вызова [`mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4505):**
 
   ```lm2
   document\binary\mpack\mpack_expect_utf8_cstr_alloc(input_reader input_maxsize)
@@ -1516,17 +1516,17 @@
 
   **Реализация C:** [mpack-expect.c:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-674)
 
-  Источник: [mpack-expect.h:1047](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1047) · [mpack-expect.h:1069](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1069)
+  Источник: [mpack-expect.h:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1047) · [Адаптер LMX: document.lm2:4484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4484) · [mpack-expect.h:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1069) · [Адаптер LMX: document.lm2:4484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4484)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_56d5a1ef07d611bb).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_utf8_cstr_alloc](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1069)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:1069 (mpack: mpack_expect_utf8_cstr_alloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1069) · [Адаптер LMX: document.lm2:4484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4484)
 
-- [`document\binary\mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6345)
+- [`document\binary\mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6553)
 
   Анализирует следующий заголовок object MessagePack (тег MPack), не перемещая средство чтения.
 
-  **Форма вызова [`mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6345):**
+  **Форма вызова [`mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6553):**
 
   ```lm2
   document\binary\mpack\mpack_peek_tag(input_reader)
@@ -1546,17 +1546,17 @@
 
   **Реализация C:** [mpack-reader.c:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-976)
 
-  Источник: [mpack-reader.h:467](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L467) · [mpack-reader.h:482](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L482)
+  Источник: [mpack-reader.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-467) · [Адаптер LMX: document.lm2:6547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6547) · [mpack-reader.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-482) · [Адаптер LMX: document.lm2:6547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6547)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_863d677abecce32f).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4016)
+- [`document\binary\mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4206)
 
   Считывает byte из string, двоичного object или object расширения, копируя их в заданный buffer.
 
-  **Форма вызова [`mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4016):**
+  **Форма вызова [`mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4206):**
 
   ```lm2
   document\binary\mpack\mpack_read_bytes(input_reader input_p input_count)
@@ -1575,17 +1575,17 @@
 
   **Реализация C:** [mpack-reader.c:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-441)
 
-  Источник: [mpack-reader.h:499](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L499) · [mpack-reader.h:517](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L517)
+  Источник: [mpack-reader.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-499) · [Адаптер LMX: document.lm2:4197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4197) · [mpack-reader.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-517) · [Адаптер LMX: document.lm2:4197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4197)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_675fd5820161b808).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4270)
+- [`document\binary\mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4468)
 
   Считывает byte из string, двоичного object большого двоичного object или object расширения, выделяя для них память и возвращая выделенный pointer.
 
-  **Форма вызова [`mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4270):**
+  **Форма вызова [`mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4468):**
 
   ```lm2
   document\binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
@@ -1612,19 +1612,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-reader.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-621)
+  **Реализация в заголовке:** [mpack-reader.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-621) · [Адаптер LMX: document.lm2:4459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4459)
 
-  Источник: [mpack-reader.h:612](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L612) · [mpack-reader.h:621](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L621)
+  Источник: [mpack-reader.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-612) · [Адаптер LMX: document.lm2:4459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4459) · [mpack-reader.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-621) · [Адаптер LMX: document.lm2:4459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4459)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a1ec6f051041eb91).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4333)
+- [`document\binary\mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4533)
 
   При этом можно дополнительно добавить нулевой терминатор, но при этом не проверяется, содержат ли данные null terminator. Это необходимо сделать отдельно в function чтения cstring (возможно, как часть проверки UTF-8 ).
 
-  **Форма вызова [`mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4333):**
+  **Форма вызова [`mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4533):**
 
   ```lm2
   document\binary\mpack\mpack_read_bytes_alloc_impl(input_reader input_count input_null_terminated)
@@ -1632,17 +1632,17 @@
 
   **Реализация C:** [mpack-reader.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-508)
 
-  Источник: [mpack-reader.h:606](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L606) · [mpack-reader.h:609](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L609)
+  Источник: [mpack-reader.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-606) · [Адаптер LMX: document.lm2:4522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4522) · [mpack-reader.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-609) · [Адаптер LMX: document.lm2:4522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4522)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a4699eac5684a223).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4206)
+- [`document\binary\mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4404)
 
   Считывает byte из string, двоичного object или object расширения прямо в buffer. Это можно использовать, чтобы избежать копирования данных.
 
-  **Форма вызова [`mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4206):**
+  **Форма вызова [`mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4404):**
 
   ```lm2
   document\binary\mpack\mpack_read_bytes_inplace(input_reader input_count)
@@ -1671,17 +1671,17 @@
 
   **Реализация C:** [mpack-reader.c:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-564)
 
-  Источник: [mpack-reader.h:626](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L626) · [mpack-reader.h:656](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L656)
+  Источник: [mpack-reader.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-626) · [Адаптер LMX: document.lm2:4395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4395) · [mpack-reader.h:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-656) · [Адаптер LMX: document.lm2:4395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4395)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b39737ed81988f2d).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4050)
+- [`document\binary\mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4241)
 
   Считывает byte из string, проверяет, что string не содержит byte NUL, копирует byte в заданный buffer и добавляет нулевой терминатор.
 
-  **Форма вызова [`mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4050):**
+  **Форма вызова [`mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4241):**
 
   ```lm2
   document\binary\mpack\mpack_read_cstr(input_reader input_buf input_buffer_size input_byte_count)
@@ -1709,17 +1709,17 @@
 
   **Реализация C:** [mpack-reader.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-476)
 
-  Источник: [mpack-reader.h:544](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L544) · [mpack-reader.h:570](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L570)
+  Источник: [mpack-reader.h:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-544) · [Адаптер LMX: document.lm2:4228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4228) · [mpack-reader.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-570) · [Адаптер LMX: document.lm2:4228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4228)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9615a53f959fe922).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4033)
+- [`document\binary\mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4223)
 
   Считывает счетчик byte в p. Используется, когда в buffer осталось недостаточно byte для чтения.
 
-  **Форма вызова [`mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4033):**
+  **Форма вызова [`mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4223):**
 
   ```lm2
   document\binary\mpack\mpack_read_native_straddle(input_reader input_p input_count)
@@ -1727,17 +1727,17 @@
 
   **Реализация C:** [mpack-reader.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-294)
 
-  Источник: [mpack-reader.c:292](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.c#L292) · [mpack-reader.h:914](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L914)
+  Источник: [mpack-reader.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-292) · [mpack-reader.h:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-914) · [Адаптер LMX: document.lm2:4197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4197)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_41edf4a40ada7cae).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6351)
+- [`document\binary\mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6559)
 
   Считывает заголовок object MessagePack (тег MPack).
 
-  **Форма вызова [`mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6351):**
+  **Форма вызова [`mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6559):**
 
   ```lm2
   document\binary\mpack\mpack_read_tag(input_reader)
@@ -1763,17 +1763,17 @@
 
   **Реализация C:** [mpack-reader.c:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-933)
 
-  Источник: [mpack-reader.h:443](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L443) · [mpack-reader.h:465](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L465)
+  Источник: [mpack-reader.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-443) · [Адаптер LMX: document.lm2:6547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6547) · [mpack-reader.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-465) · [Адаптер LMX: document.lm2:6547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6547)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_927f3a2034dcf784).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4060)
+- [`document\binary\mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4252)
 
   Считывает byte из string, проверяет, что string действительна UTF-8  без byte NUL, копирует byte в заданный buffer и добавляет нулевой терминатор.
 
-  **Форма вызова [`mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4060):**
+  **Форма вызова [`mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4252):**
 
   ```lm2
   document\binary\mpack\mpack_read_utf8_cstr(input_reader input_buf input_buffer_size input_byte_count)
@@ -1802,17 +1802,17 @@
 
   **Реализация C:** [mpack-reader.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-486)
 
-  Источник: [mpack-reader.h:572](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L572) · [mpack-reader.h:602](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L602)
+  Источник: [mpack-reader.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-572) · [Адаптер LMX: document.lm2:4228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4228) · [mpack-reader.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-602) · [Адаптер LMX: document.lm2:4228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4228)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7bb9e3119a3a22ba).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6381)
+- [`document\binary\mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6589)
 
   Возвращает пользовательский context для callback чтения.
 
-  **Форма вызова [`mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6381):**
+  **Форма вызова [`mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6589):**
 
   ```lm2
   document\binary\mpack\mpack_reader_context(input_reader)
@@ -1827,19 +1827,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-reader.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-305)
+  **Реализация в заголовке:** [mpack-reader.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-305) · [Адаптер LMX: document.lm2:6583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6583)
 
-  Источник: [mpack-reader.h:298](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L298) · [mpack-reader.h:305](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L305)
+  Источник: [mpack-reader.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-298) · [Адаптер LMX: document.lm2:6583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6583) · [mpack-reader.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-305) · [Адаптер LMX: document.lm2:6583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6583)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_d54be581eb873cb0).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6319)
+- [`document\binary\mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6527)
 
   Очищает программу чтения MPack, гарантируя, что все составные элементы будут полностью прочитаны. Возвращает окончательное состояние ошибки считывателя.
 
-  **Форма вызова [`mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6319):**
+  **Форма вызова [`mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6527):**
 
   ```lm2
   document\binary\mpack\mpack_reader_destroy(input_reader)
@@ -1858,31 +1858,31 @@
 
   **Реализация C:** [mpack-reader.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-185)
 
-  Источник: [mpack-reader.h:260](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L260) · [mpack-reader.h:274](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L274)
+  Источник: [mpack-reader.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-260) · [Адаптер LMX: document.lm2:6520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6520) · [mpack-reader.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-274) · [Адаптер LMX: document.lm2:6520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6520)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f0a8fe877c8a9bdb).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4250)
+- [`document\binary\mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4448)
 
-  **Форма вызова [`mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4250):**
+  **Форма вызова [`mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4448):**
 
   ```lm2
   document\binary\mpack\mpack_reader_ensure_straddle(input_reader input_count)
   ```
 
-  Источник: [mpack-reader.h:898](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L898)
+  Источник: [mpack-reader.h:898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-898) · [Адаптер LMX: document.lm2:4433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4433)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_455c9ae42eac5e70).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L3915)
+- [`document\binary\mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L4102)
 
   Устанавливает пользовательский pointer для передачи в callback средства чтения, такие как заполнение или удаление.
 
-  **Форма вызова [`mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L3915):**
+  **Форма вызова [`mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L4102):**
 
   ```lm2
   document\binary\mpack\mpack_reader_set_context(input_reader input_context)
@@ -1895,51 +1895,51 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-reader.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-294)
+  **Реализация в заголовке:** [mpack-reader.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-294) · [Адаптер LMX: document.lm2:4095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4095)
 
-  Источник: [mpack-reader.h:285](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L285) · [mpack-reader.h:294](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L294)
+  Источник: [mpack-reader.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-285) · [Адаптер LMX: document.lm2:4095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4095) · [mpack-reader.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-294) · [Адаптер LMX: document.lm2:4095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4095)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_8e4db64feb283ff9).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4225)
+- [`document\binary\mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4423)
 
-  **Форма вызова [`mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4225):**
+  **Форма вызова [`mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4423):**
 
   ```lm2
   document\binary\mpack\mpack_reader_track_bytes(input_reader input_count)
   ```
 
-  **Реализация в заголовке:** [mpack-reader.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-944)
+  **Реализация в заголовке:** [mpack-reader.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-944) · [Адаптер LMX: document.lm2:4416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4416)
 
-  Источник: [mpack-reader.h:944](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L944)
+  Источник: [mpack-reader.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-944) · [Адаптер LMX: document.lm2:4416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4416)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4de283f9ad930ecc).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4231)
+- [`document\binary\mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4429)
 
-  **Форма вызова [`mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4231):**
+  **Форма вызова [`mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4429):**
 
   ```lm2
   document\binary\mpack\mpack_reader_track_str_bytes_all(input_reader input_count)
   ```
 
-  **Реализация в заголовке:** [mpack-reader.h:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-949)
+  **Реализация в заголовке:** [mpack-reader.h:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-949) · [Адаптер LMX: document.lm2:4416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4416)
 
-  Источник: [mpack-reader.h:949](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L949)
+  Источник: [mpack-reader.h:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-949) · [Адаптер LMX: document.lm2:4416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4416)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c31a2eef012734fe).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4257)
+- [`document\binary\mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4455)
 
   Возвращает true, если прочитать заданное количество byte на месте — хорошая идея.
 
-  **Форма вызова [`mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4257):**
+  **Форма вызова [`mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4455):**
 
   ```lm2
   document\binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
@@ -1956,19 +1956,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-reader.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-708)
+  **Реализация в заголовке:** [mpack-reader.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-708) · [Адаптер LMX: document.lm2:4433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4433)
 
-  Источник: [mpack-reader.h:694](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L694) · [mpack-reader.h:708](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L708)
+  Источник: [mpack-reader.h:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-694) · [Адаптер LMX: document.lm2:4433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4433) · [mpack-reader.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-708) · [Адаптер LMX: document.lm2:4433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4433)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c61408ee6c15329f).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4282)
+- [`document\binary\mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4480)
 
   Пропускает byte из базового stream. Используется только для пропуска содержимого string, двоичного object или object расширения.
 
-  **Форма вызова [`mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4282):**
+  **Форма вызова [`mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4480):**
 
   ```lm2
   document\binary\mpack\mpack_skip_bytes(input_reader input_count)
@@ -1976,17 +1976,17 @@
 
   **Реализация C:** [mpack-reader.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-395)
 
-  Источник: [mpack-reader.h:493](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L493) · [mpack-reader.h:497](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L497)
+  Источник: [mpack-reader.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-493) · [Адаптер LMX: document.lm2:4472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4472) · [mpack-reader.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-497) · [Адаптер LMX: document.lm2:4472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4472)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_8a3379c356e9cefb).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L7920)
+- [`document\binary\pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L8101)
 
   Раскодируйте тег для следующего field в stream. Указывает type провода и тег field. В конце сообщения возвращает false и присваивает eof значение true.
 
-  **Форма вызова [`pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L7920):**
+  **Форма вызова [`pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L8101):**
 
   ```lm2
   document\binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag input_eof)
@@ -1994,17 +1994,17 @@
 
   **Реализация C:** [pb_decode.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-294)
 
-  Источник: [pb_decode.h:163](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L163) · [pb_decode.h:165](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L165)
+  Источник: [pb_decode.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-163) · [Адаптер LMX: document.lm2:8087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8087) · [pb_decode.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-165) · [Адаптер LMX: document.lm2:8087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8087)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_bc02e1b443fd3ecf).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_decode_tag](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L165)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:165 (nanopb: pb_decode_tag)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-165) · [Адаптер LMX: document.lm2:8087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8087)
 
-- [`document\binary\pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7669)
+- [`document\binary\pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7827)
 
   Создайте input stream для чтения из buffer memory.
 
-  **Форма вызова [`pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7669):**
+  **Форма вызова [`pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7827):**
 
   ```lm2
   document\binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
@@ -2022,17 +2022,17 @@
 
   **Реализация C:** [pb_decode.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-143)
 
-  Источник: [pb_decode.h:143](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L143) · [pb_decode.h:151](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L151)
+  Источник: [pb_decode.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-143) · [Адаптер LMX: document.lm2:7819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7819) · [pb_decode.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-151) · [Адаптер LMX: document.lm2:7819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7819)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_749724f6a09cbfc0).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_istream_from_buffer](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L151)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:151 (nanopb: pb_istream_from_buffer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-151) · [Адаптер LMX: document.lm2:7819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7819)
 
-- [`document\binary\pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8221)
+- [`document\binary\pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8449)
 
   Создайте подпоток ограниченной длины для чтения field PB_WT_STRING.
 
-  **Форма вызова [`pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8221):**
+  **Форма вызова [`pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8449):**
 
   ```lm2
   document\binary\nanopb\pb_make_string_substream(input_stream input_substream)
@@ -2048,11 +2048,11 @@
 
   **Реализация C:** [pb_decode.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-365)
 
-  Источник: [pb_decode.c:362](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.c#L362) · [pb_decode.h:208](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L208)
+  Источник: [pb_decode.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-362) · [pb_decode.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-208) · [Адаптер LMX: document.lm2:8432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8432)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_310818ad93097060).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_make_string_substream](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L209)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:209 (nanopb: pb_make_string_substream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-209) · [Адаптер LMX: document.lm2:8432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8432)
 
 ### Состояние, буферы и завершение
 
@@ -2063,11 +2063,11 @@
 | `buf`, `dest`, `data`, `size`, `buffer`, `bufsize`, `byte_count` | Место для прочитанных байтов и его ёмкость. Byte/string-операции считают байты; array/map count считает элементы или пары по формату. |
 | `fields`, `dest_struct`, `error`, `wire_type`, `fill`, `skip`, `teardown`, `error_fn` | Nanopb получает описание полей и объект назначения; substream ограничивает вложенное поле, wire_type выбирает способ чтения. Callbacks обслуживают поступление байтов и ошибки. |
 
-- [`document\binary\mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6361)
+- [`document\binary\mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6569)
 
   Считывает метку времени.
 
-  **Форма вызова [`mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6361):**
+  **Форма вызова [`mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6569):**
 
   ```lm2
   document\binary\mpack\mpack_expect_timestamp(input_reader)
@@ -2082,17 +2082,17 @@
 
   **Реализация C:** [mpack-expect.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-345)
 
-  Источник: [mpack-expect.h:607](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L607) · [mpack-expect.h:612](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L612)
+  Источник: [mpack-expect.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-607) · [Адаптер LMX: document.lm2:6563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6563) · [mpack-expect.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-612) · [Адаптер LMX: document.lm2:6563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6563)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e1b2d28b4599b0a6).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_timestamp](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L612)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:612 (mpack: mpack_expect_timestamp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-612) · [Адаптер LMX: document.lm2:6563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6563)
 
-- [`document\binary\mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6298)
+- [`document\binary\mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6506)
 
   Считывает метку времени в секундах, усекая наносекунды (если есть).
 
-  **Форма вызова [`mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6298):**
+  **Форма вызова [`mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6506):**
 
   ```lm2
   document\binary\mpack\mpack_expect_timestamp_truncate(input_reader)
@@ -2107,17 +2107,17 @@
 
   **Реализация C:** [mpack-expect.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-361)
 
-  Источник: [mpack-expect.h:614](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L614) · [mpack-expect.h:619](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L619)
+  Источник: [mpack-expect.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-614) · [Адаптер LMX: document.lm2:6494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6494) · [mpack-expect.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-619) · [Адаптер LMX: document.lm2:6494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6494)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_3fc710510143c7a5).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_timestamp_truncate](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L619)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:619 (mpack: mpack_expect_timestamp_truncate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-619) · [Адаптер LMX: document.lm2:6494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6494)
 
-- [`document\binary\mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6525)
+- [`document\binary\mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6733)
 
   Считывает boolean значение, повышая `mpack_error_type`, если его значение не `true.`.
 
-  **Форма вызова [`mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6525):**
+  **Форма вызова [`mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6733):**
 
   ```lm2
   document\binary\mpack\mpack_expect_true(input_reader)
@@ -2125,17 +2125,17 @@
 
   **Реализация C:** [mpack-expect.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-334)
 
-  Источник: [mpack-expect.h:587](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L587) · [mpack-expect.h:590](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L590)
+  Источник: [mpack-expect.h:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-587) · [Адаптер LMX: document.lm2:6679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6679) · [mpack-expect.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-590) · [Адаптер LMX: document.lm2:6679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6679)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_79f2e7587c7af157).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_true](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L590)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:590 (mpack: mpack_expect_true)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-590) · [Адаптер LMX: document.lm2:6679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6679)
 
-- [`document\binary\mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L3954)
+- [`document\binary\mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L4141)
 
   Считывает string в заданный buffer, проверяя, что она является допустимой string UTF-8 , и возвращает ее размер в byte.
 
-  **Форма вызова [`mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L3954):**
+  **Форма вызова [`mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L4141):**
 
   ```lm2
   document\binary\mpack\mpack_expect_utf8(input_reader input_buf input_bufsize)
@@ -2157,99 +2157,99 @@
 
   **Реализация C:** [mpack-expect.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-542)
 
-  Источник: [mpack-expect.h:949](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L949) · [mpack-expect.h:964](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L964)
+  Источник: [mpack-expect.h:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-949) · [Адаптер LMX: document.lm2:4123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4123) · [mpack-expect.h:964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-964) · [Адаптер LMX: document.lm2:4123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4123)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_d6ca39c32a2b0212).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_expect_utf8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L964)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-expect.h:964 (mpack: mpack_expect_utf8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-964) · [Адаптер LMX: document.lm2:4123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4123)
 
-- [`document\binary\mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2618)
+- [`document\binary\mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2805)
 
-  **Форма вызова [`mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2618):**
+  **Форма вызова [`mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2805):**
 
   ```lm2
   document\binary\mpack\mpack_load_i16(input_p)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-939)
+  **Реализация в заголовке:** [mpack-common.h:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-939) · [Адаптер LMX: document.lm2:2800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2800)
 
-  Источник: [mpack-common.h:939](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L939)
+  Источник: [mpack-common.h:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-939) · [Адаптер LMX: document.lm2:2800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2800)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ea1d35da5185199d).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_i16](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L939)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:939 (mpack: mpack_load_i16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-939) · [Адаптер LMX: document.lm2:2800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2800)
 
-- [`document\binary\mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2627)
+- [`document\binary\mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2814)
 
-  **Форма вызова [`mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2627):**
+  **Форма вызова [`mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2814):**
 
   ```lm2
   document\binary\mpack\mpack_load_i32(input_p)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-940)
+  **Реализация в заголовке:** [mpack-common.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-940) · [Адаптер LMX: document.lm2:2809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2809)
 
-  Источник: [mpack-common.h:940](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L940)
+  Источник: [mpack-common.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-940) · [Адаптер LMX: document.lm2:2809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2809)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_81dc0dbe66d1c079).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_i32](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L940)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:940 (mpack: mpack_load_i32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-940) · [Адаптер LMX: document.lm2:2809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2809)
 
-- [`document\binary\mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2636)
+- [`document\binary\mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2823)
 
-  **Форма вызова [`mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2636):**
+  **Форма вызова [`mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2823):**
 
   ```lm2
   document\binary\mpack\mpack_load_i64(input_p)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-941)
+  **Реализация в заголовке:** [mpack-common.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-941) · [Адаптер LMX: document.lm2:2818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2818)
 
-  Источник: [mpack-common.h:941](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L941)
+  Источник: [mpack-common.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-941) · [Адаптер LMX: document.lm2:2818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2818)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_807438a07dbf2212).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_i64](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L941)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:941 (mpack: mpack_load_i64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-941) · [Адаптер LMX: document.lm2:2818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2818)
 
-- [`document\binary\mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2645)
+- [`document\binary\mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2832)
 
-  **Форма вызова [`mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2645):**
+  **Форма вызова [`mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2832):**
 
   ```lm2
   document\binary\mpack\mpack_load_i8(input_p)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-938)
+  **Реализация в заголовке:** [mpack-common.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-938) · [Адаптер LMX: document.lm2:2827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2827)
 
-  Источник: [mpack-common.h:938](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L938)
+  Источник: [mpack-common.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-938) · [Адаптер LMX: document.lm2:2827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2827)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_596d455ce88dd80c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_load_i8](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L938)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:938 (mpack: mpack_load_i8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-938) · [Адаптер LMX: document.lm2:2827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2827)
 
-- [`document\binary\mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4025)
+- [`document\binary\mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4215)
 
   Считывает счетчик byte в p, откладывая выполнение mpack_read_native_straddle(), если требуется больше byte, чем доступно в buffer.
 
-  **Форма вызова [`mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4025):**
+  **Форма вызова [`mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4215):**
 
   ```lm2
   document\binary\mpack\mpack_read_native(input_reader input_p input_count)
   ```
 
-  **Реализация в заголовке:** [mpack-reader.h:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-918)
+  **Реализация в заголовке:** [mpack-reader.h:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-918) · [Адаптер LMX: document.lm2:4197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4197)
 
-  Источник: [mpack-reader.h:916](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L916) · [mpack-reader.h:918](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L918)
+  Источник: [mpack-reader.h:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-916) · [Адаптер LMX: document.lm2:4197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4197) · [mpack-reader.h:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-918) · [Адаптер LMX: document.lm2:4197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4197)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f6cc7b7f97944949).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4317)
+- [`document\binary\mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4517)
 
   Считывает метку времени, содержащуюся в object ext заданного размера, закрывая type ext.
 
-  **Форма вызова [`mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4317):**
+  **Форма вызова [`mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4517):**
 
   ```lm2
   document\binary\mpack\mpack_read_timestamp(input_reader input_size)
@@ -2270,17 +2270,17 @@
 
   **Реализация C:** [mpack-reader.c:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-1035)
 
-  Источник: [mpack-reader.h:713](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L713) · [mpack-reader.h:729](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L729)
+  Источник: [mpack-reader.h:713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-713) · [Адаптер LMX: document.lm2:4509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4509) · [mpack-reader.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-729) · [Адаптер LMX: document.lm2:4509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4509)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fdf53eb3fd9766f4).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4003)
+- [`document\binary\mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4193)
 
   Считывает byte из string, проверяет правильность string UTF-8,  и копирует byte в заданный buffer.
 
-  **Форма вызова [`mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4003):**
+  **Форма вызова [`mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4193):**
 
   ```lm2
   document\binary\mpack\mpack_read_utf8(input_reader input_p input_byte_count)
@@ -2305,17 +2305,17 @@
 
   **Реализация C:** [mpack-reader.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-447)
 
-  Источник: [mpack-reader.h:519](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L519) · [mpack-reader.h:542](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L542)
+  Источник: [mpack-reader.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-519) · [Адаптер LMX: document.lm2:4184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4184) · [mpack-reader.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-542) · [Адаптер LMX: document.lm2:4184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4184)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_cf8a083eca503f7d).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4214)
+- [`document\binary\mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4412)
 
   Считывает byte из string в buffer и проверяет их корректность. UTF-8. Это можно использовать, чтобы избежать копирования данных.
 
-  **Форма вызова [`mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4214):**
+  **Форма вызова [`mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4412):**
 
   ```lm2
   document\binary\mpack\mpack_read_utf8_inplace(input_reader input_count)
@@ -2347,35 +2347,35 @@
 
   **Реализация C:** [mpack-reader.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-569)
 
-  Источник: [mpack-reader.h:658](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L658) · [mpack-reader.h:692](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L692)
+  Источник: [mpack-reader.h:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-658) · [Адаптер LMX: document.lm2:4395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4395) · [mpack-reader.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-692) · [Адаптер LMX: document.lm2:4395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4395)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ee785aa1eca1d1da).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4244)
+- [`document\binary\mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4442)
 
   Гарантирует, что в данных осталось не менее `count` byte, выдает ошибку и возвращает false, если дополнительные данные не могут быть доступны.
 
-  **Форма вызова [`mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4244):**
+  **Форма вызова [`mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4442):**
 
   ```lm2
   document\binary\mpack\mpack_reader_ensure(input_reader input_count)
   ```
 
-  **Реализация в заголовке:** [mpack-reader.h:905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-905)
+  **Реализация в заголовке:** [mpack-reader.h:905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-905) · [Адаптер LMX: document.lm2:4433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4433)
 
-  Источник: [mpack-reader.h:900](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L900) · [mpack-reader.h:905](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L905)
+  Источник: [mpack-reader.h:900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-900) · [Адаптер LMX: document.lm2:4433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4433) · [mpack-reader.h:905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-905) · [Адаптер LMX: document.lm2:4433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4433)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_02d8d75f5a0de138).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6325)
+- [`document\binary\mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6533)
 
   Запрашивает состояние ошибки устройства чтения MPack.
 
-  **Форма вызова [`mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6325):**
+  **Форма вызова [`mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6533):**
 
   ```lm2
   document\binary\mpack\mpack_reader_error(input_reader)
@@ -2388,19 +2388,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-reader.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-391)
+  **Реализация в заголовке:** [mpack-reader.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-391) · [Адаптер LMX: document.lm2:6520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6520)
 
-  Источник: [mpack-reader.h:385](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L385) · [mpack-reader.h:391](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L391)
+  Источник: [mpack-reader.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-385) · [Адаптер LMX: document.lm2:6520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6520) · [mpack-reader.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-391) · [Адаптер LMX: document.lm2:6520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6520)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f54528396792673e).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3807)
+- [`document\binary\mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3994)
 
   Переводит считыватель в заданное состояние ошибки, вызывая callback ошибки, если он установлен.
 
-  **Форма вызова [`mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3807):**
+  **Форма вызова [`mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3994):**
 
   ```lm2
   document\binary\mpack\mpack_reader_flag_error(input_reader input_error)
@@ -2417,17 +2417,17 @@
 
   **Реализация C:** [mpack-reader.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-213)
 
-  Источник: [mpack-reader.h:395](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L395) · [mpack-reader.h:405](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L405)
+  Источник: [mpack-reader.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-395) · [Адаптер LMX: document.lm2:3987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3987) · [mpack-reader.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-405) · [Адаптер LMX: document.lm2:3987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3987)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a251d440ae43e8b5).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L3796)
+- [`document\binary\mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L3983)
 
   Переводит устройство чтения в заданное состояние ошибки, если данная ошибка не mpack_ok, возвращая результирующее состояние ошибки устройства чтения.
 
-  **Форма вызова [`mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L3796):**
+  **Форма вызова [`mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L3983):**
 
   ```lm2
   document\binary\mpack\mpack_reader_flag_if_error(input_reader input_error)
@@ -2442,19 +2442,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-reader.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-417)
+  **Реализация в заголовке:** [mpack-reader.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-417) · [Адаптер LMX: document.lm2:3974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3974)
 
-  Источник: [mpack-reader.h:407](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L407) · [mpack-reader.h:417](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L417)
+  Источник: [mpack-reader.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-407) · [Адаптер LMX: document.lm2:3974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3974) · [mpack-reader.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-417) · [Адаптер LMX: document.lm2:3974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3974)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c5c353a24a8ce9ee).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4076)
+- [`document\binary\mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4268)
 
   Инициализирует программу чтения MPack с заданным buffer. Считыватель не принимает на себя владение buffer, но buffer должен быть доступен для записи, если для его пополнения будет использоваться function заполнения.
 
-  **Форма вызова [`mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4076):**
+  **Форма вызова [`mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4268):**
 
   ```lm2
   document\binary\mpack\mpack_reader_init(input_reader input_buffer input_size input_count)
@@ -2462,17 +2462,17 @@
 
   **Реализация C:** [mpack-reader.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-32)
 
-  Источник: [mpack-reader.h:176](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L176) · [mpack-reader.h:186](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L186)
+  Источник: [mpack-reader.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-176) · [Адаптер LMX: document.lm2:4256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4256) · [mpack-reader.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-186) · [Адаптер LMX: document.lm2:4256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4256)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2e6b4f7e3f7d3a65).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3586)
+- [`document\binary\mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3773)
 
   Инициализирует средство чтения MPack для анализа предварительно загруженного непрерывного фрагмента данных. Читатель не берет на себя ответственность за данные.
 
-  **Форма вызова [`mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3586):**
+  **Форма вызова [`mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3773):**
 
   ```lm2
   document\binary\mpack\mpack_reader_init_data(input_reader input_data input_count)
@@ -2480,17 +2480,17 @@
 
   **Реализация C:** [mpack-reader.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-57)
 
-  Источник: [mpack-reader.h:194](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L194) · [mpack-reader.h:202](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L202)
+  Источник: [mpack-reader.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-194) · [Адаптер LMX: document.lm2:3763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3763) · [mpack-reader.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-202) · [Адаптер LMX: document.lm2:3763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3763)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e21b7ebab4e06978).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L3815)
+- [`document\binary\mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L4002)
 
   Инициализирует устройство чтения MPack непосредственно в состоянии ошибки. Используйте это, если вы пишете оболочку для mpack_reader_init(), которая может привести к сбою при настройке.
 
-  **Форма вызова [`mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L3815):**
+  **Форма вызова [`mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L4002):**
 
   ```lm2
   document\binary\mpack\mpack_reader_init_error(input_reader input_error)
@@ -2498,17 +2498,17 @@
 
   **Реализация C:** [mpack-reader.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-49)
 
-  Источник: [mpack-reader.h:188](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L188) · [mpack-reader.h:192](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L192)
+  Источник: [mpack-reader.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-188) · [Адаптер LMX: document.lm2:3987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3987) · [mpack-reader.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-192) · [Адаптер LMX: document.lm2:3987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3987)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_1d1b2b0177d3cd17).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3506)
+- [`document\binary\mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3693)
 
   Устарело.
 
-  **Форма вызова [`mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3506):**
+  **Форма вызова [`mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3693):**
 
   ```lm2
   document\binary\mpack\mpack_reader_init_file(input_reader input_filename)
@@ -2521,19 +2521,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-reader.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-217)
+  **Реализация в заголовке:** [mpack-reader.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-217) · [Адаптер LMX: document.lm2:3686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3686)
 
-  Источник: [mpack-reader.h:212](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L212) · [mpack-reader.h:217](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L217)
+  Источник: [mpack-reader.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-212) · [Адаптер LMX: document.lm2:3686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3686) · [mpack-reader.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-217) · [Адаптер LMX: document.lm2:3686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ddea6cdbba07c56b).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3513)
+- [`document\binary\mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3700)
 
   Инициализирует программу чтения MPack, которая читает из файла.
 
-  **Форма вызова [`mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3513):**
+  **Форма вызова [`mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3700):**
 
   ```lm2
   document\binary\mpack\mpack_reader_init_filename(input_reader input_filename)
@@ -2548,17 +2548,17 @@
 
   **Реализация C:** [mpack-reader.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-172)
 
-  Источник: [mpack-reader.h:205](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L205) · [mpack-reader.h:210](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L210)
+  Источник: [mpack-reader.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-205) · [Адаптер LMX: document.lm2:3686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3686) · [mpack-reader.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-210) · [Адаптер LMX: document.lm2:3686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a09420e7a56f0e54).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L3931)
+- [`document\binary\mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4118)
 
   Инициализирует программу чтения MPack, которая читает из библиотеки libc FILE. Это можно использовать для чтения со стандартного ввода или из файла, открытого отдельно.
 
-  **Форма вызова [`mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L3931):**
+  **Форма вызова [`mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4118):**
 
   ```lm2
   document\binary\mpack\mpack_reader_init_stdfile(input_reader input_stdfile input_close_when_done)
@@ -2573,19 +2573,19 @@
 
   **Реализация C:** [mpack-reader.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-150)
 
-  Источник: [mpack-reader.h:221](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L221) · [mpack-reader.h:235](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L235)
+  Источник: [mpack-reader.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-221) · [Адаптер LMX: document.lm2:4107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4107) · [mpack-reader.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-235) · [Адаптер LMX: document.lm2:4107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4107)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_eb42b1da50ca6f79).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3571)
+- [`document\binary\mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3758)
 
   Возвращает byte, оставшиеся в buffer читателя.
 
   **Результат:** Количество byte, оставшихся в buffer.
 
-  **Форма вызова [`mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3571):**
+  **Форма вызова [`mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3758):**
 
   ```lm2
   document\binary\mpack\mpack_reader_remaining(input_reader input_data)
@@ -2604,17 +2604,17 @@
 
   **Реализация C:** [mpack-reader.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-199)
 
-  Источник: [mpack-reader.h:423](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L423) · [mpack-reader.h:441](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L441)
+  Источник: [mpack-reader.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-423) · [Адаптер LMX: document.lm2:3749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3749) · [mpack-reader.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-441) · [Адаптер LMX: document.lm2:3749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3749)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2ecef6c77da38e70).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L3827)
+- [`document\binary\mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L4014)
 
   Устанавливает function ошибки, которая будет вызываться при обнаружении ошибки на считывателе.
 
-  **Форма вызова [`mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L3827):**
+  **Форма вызова [`mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L4014):**
 
   ```lm2
   document\binary\mpack\mpack_reader_set_error_handler(input_reader input_error_fn)
@@ -2631,19 +2631,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-reader.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-359)
+  **Реализация в заголовке:** [mpack-reader.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-359) · [Адаптер LMX: document.lm2:4007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4007)
 
-  Источник: [mpack-reader.h:346](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L346) · [mpack-reader.h:359](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L359)
+  Источник: [mpack-reader.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-346) · [Адаптер LMX: document.lm2:4007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4007) · [mpack-reader.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-359) · [Адаптер LMX: document.lm2:4007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4007)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_87144ef21b8a653b).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L3839)
+- [`document\binary\mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L4026)
 
   Устанавливает function заполнения для пополнения buffer данных, когда в нем заканчиваются данные.
 
-  **Форма вызова [`mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L3839):**
+  **Форма вызова [`mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L4026):**
 
   ```lm2
   document\binary\mpack\mpack_reader_set_fill(input_reader input_fill)
@@ -2662,17 +2662,17 @@
 
   **Реализация C:** [mpack-reader.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-72)
 
-  Источник: [mpack-reader.h:309](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L309) · [mpack-reader.h:326](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L326)
+  Источник: [mpack-reader.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-309) · [Адаптер LMX: document.lm2:4019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4019) · [mpack-reader.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-326) · [Адаптер LMX: document.lm2:4019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4019)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_03394e2272c173ed).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L3851)
+- [`document\binary\mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L4038)
 
   Устанавливает function пропуска для удаления byte из исходного stream.
 
-  **Форма вызова [`mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L3851):**
+  **Форма вызова [`mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L4038):**
 
   ```lm2
   document\binary\mpack\mpack_reader_set_skip(input_reader input_skip)
@@ -2691,17 +2691,17 @@
 
   **Реализация C:** [mpack-reader.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-92)
 
-  Источник: [mpack-reader.h:328](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L328) · [mpack-reader.h:344](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L344)
+  Источник: [mpack-reader.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-328) · [Адаптер LMX: document.lm2:4031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4031) · [mpack-reader.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-344) · [Адаптер LMX: document.lm2:4031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4031)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c2ba0969be333332).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L3863)
+- [`document\binary\mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4050)
 
   Устанавливает function удаления, которая будет вызываться при уничтожении устройства чтения.
 
-  **Форма вызова [`mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L3863):**
+  **Форма вызова [`mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4050):**
 
   ```lm2
   document\binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
@@ -2714,51 +2714,51 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-reader.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-372)
+  **Реализация в заголовке:** [mpack-reader.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-372) · [Адаптер LMX: document.lm2:4043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4043)
 
-  Источник: [mpack-reader.h:363](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L363) · [mpack-reader.h:372](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L372)
+  Источник: [mpack-reader.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-363) · [Адаптер LMX: document.lm2:4043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4043) · [mpack-reader.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-372) · [Адаптер LMX: document.lm2:4043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4043)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4809df38bfd0bd91).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6330)
+- [`document\binary\mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6538)
 
-  **Форма вызова [`mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6330):**
+  **Форма вызова [`mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6538):**
 
   ```lm2
   document\binary\mpack\mpack_reader_track_element(input_reader)
   ```
 
-  **Реализация в заголовке:** [mpack-reader.h:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-936)
+  **Реализация в заголовке:** [mpack-reader.h:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-936) · [Адаптер LMX: document.lm2:6520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6520)
 
-  Источник: [mpack-reader.h:936](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L936)
+  Источник: [mpack-reader.h:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-936) · [Адаптер LMX: document.lm2:6520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6520)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ba9f4684e5afe6a4).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6335)
+- [`document\binary\mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6543)
 
-  **Форма вызова [`mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6335):**
+  **Форма вызова [`mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6543):**
 
   ```lm2
   document\binary\mpack\mpack_reader_track_peek_element(input_reader)
   ```
 
-  **Реализация в заголовке:** [mpack-reader.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-940)
+  **Реализация в заголовке:** [mpack-reader.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-940) · [Адаптер LMX: document.lm2:6520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6520)
 
-  Источник: [mpack-reader.h:940](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L940)
+  Источник: [mpack-reader.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-940) · [Адаптер LMX: document.lm2:6520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6520)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_61a9de2112d48bf1).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7816)
+- [`document\binary\pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7988)
 
   Декодируйте сообщение buffer одного протокола из input stream в structure C. Возвращает true в случае успеха и false в случае неудачи. Фактическая structure, на которую указывает dest, должна соответствовать описанию в field. field callback целевой structure должны быть инициализированы вызывающей стороной. Все остальные field будут инициализированы этой function.
 
-  **Форма вызова [`pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7816):**
+  **Форма вызова [`pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7988):**
 
   ```lm2
   document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
@@ -2781,17 +2781,17 @@
 
   **Реализация C:** [pb_decode.c:1280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1280)
 
-  Источник: [pb_decode.h:81](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L81) · [pb_decode.h:97](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L97)
+  Источник: [pb_decode.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-81) · [Адаптер LMX: document.lm2:7973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7973) · [pb_decode.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-97) · [Адаптер LMX: document.lm2:7973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7973)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_eacca447bf380600).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_decode](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L97)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:97 (nanopb: pb_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-97) · [Адаптер LMX: document.lm2:7973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7973)
 
-- [`document\binary\pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7833)
+- [`document\binary\pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L8009)
 
   Расширенная версия pb_decode, с несколькими опциями управления процессом декодирования:
 
-  **Форма вызова [`pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7833):**
+  **Форма вызова [`pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L8009):**
 
   ```lm2
   document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
@@ -2815,17 +2815,17 @@
 
   **Реализация C:** [pb_decode.c:1252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1252)
 
-  Источник: [pb_decode.h:99](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L99) · [pb_decode.h:125](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L125)
+  Источник: [pb_decode.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:7993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7993) · [pb_decode.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-125) · [Адаптер LMX: document.lm2:7993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7993)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_fa118257211c9d67).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_decode_ex](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L125)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:125 (nanopb: pb_decode_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-125) · [Адаптер LMX: document.lm2:7993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7993)
 
-- [`document\binary\pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7792)
+- [`document\binary\pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7960)
 
   Декодировать значение fixed32, sfixed32 или float. Нужно передать pointer на C variable размером 4 byte.
 
-  **Форма вызова [`pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7792):**
+  **Форма вызова [`pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7960):**
 
   ```lm2
   document\binary\nanopb\pb_decode_fixed32(input_stream input_dest)
@@ -2833,17 +2833,17 @@
 
   **Реализация C:** [pb_decode.c:1474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1474)
 
-  Источник: [pb_decode.h:193](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L193) · [pb_decode.h:195](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L195)
+  Источник: [pb_decode.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-193) · [Адаптер LMX: document.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7951) · [pb_decode.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-195) · [Адаптер LMX: document.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7951)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_442a0972c3731f98).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_decode_fixed32](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L195)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:195 (nanopb: pb_decode_fixed32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-195) · [Адаптер LMX: document.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7951)
 
-- [`document\binary\pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7799)
+- [`document\binary\pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7968)
 
   Декодируйте значение fixed64, sfixed64 или double. Вам нужно передать pointer на переменную C размером 8 bytes.
 
-  **Форма вызова [`pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7799):**
+  **Форма вызова [`pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7968):**
 
   ```lm2
   document\binary\nanopb\pb_decode_fixed64(input_stream input_dest)
@@ -2851,17 +2851,17 @@
 
   **Реализация C:** [pb_decode.c:1497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1497)
 
-  Источник: [pb_decode.h:198](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L198) · [pb_decode.h:200](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L200)
+  Источник: [pb_decode.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-198) · [Адаптер LMX: document.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7951) · [pb_decode.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-200) · [Адаптер LMX: document.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7951)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_840a79ecd2f52735).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_decode_fixed64](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L200)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:200 (nanopb: pb_decode_fixed64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-200) · [Адаптер LMX: document.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7951)
 
-- [`document\binary\pb_read`](../../docs/core_catalog/bindings/document.lm2#L7888)
+- [`document\binary\pb_read`](../../docs/core_catalog/bindings/document.lm2#L8068)
 
   function для чтения из pb_istream_t. Вы можете использовать это, если вам нужно прочитать некоторые данные пользовательского заголовка или прочитать данные в callback field.
 
-  **Форма вызова [`pb_read`](../../docs/core_catalog/bindings/document.lm2#L7888):**
+  **Форма вызова [`pb_read`](../../docs/core_catalog/bindings/document.lm2#L8068):**
 
   ```lm2
   document\binary\nanopb\pb_read(input_stream input_buf input_count)
@@ -2869,17 +2869,17 @@
 
   **Реализация C:** [pb_decode.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-82)
 
-  Источник: [pb_decode.h:153](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L153) · [pb_decode.h:156](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L156)
+  Источник: [pb_decode.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-153) · [Адаптер LMX: document.lm2:8056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8056) · [pb_decode.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-156) · [Адаптер LMX: document.lm2:8056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8056)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_82670cb00e26698b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_read](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L156)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:156 (nanopb: pb_read)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-156) · [Адаптер LMX: document.lm2:8056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8056)
 
-- [`document\binary\pb_release`](../../docs/core_catalog/bindings/document.lm2#L7683)
+- [`document\binary\pb_release`](../../docs/core_catalog/bindings/document.lm2#L7842)
 
   Освободите все выделенные field pointer. Если вы используете динамическое размещение, вам следует вызывать это для любого успешно декодированного сообщения, когда вы закончите с ним. Если pb_decode() возвращает ошибку, сообщение уже выпущено.
 
-  **Форма вызова [`pb_release`](../../docs/core_catalog/bindings/document.lm2#L7683):**
+  **Форма вызова [`pb_release`](../../docs/core_catalog/bindings/document.lm2#L7842):**
 
   ```lm2
   document\binary\nanopb\pb_release(input_fields input_dest_struct)
@@ -2887,17 +2887,17 @@
 
   **Реализация C — варианты исходников:** [pb_decode.c:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1424) · [pb_decode.c:1440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1440)
 
-  Источник: [pb_decode.h:133](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L133) · [pb_decode.h:137](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L137)
+  Источник: [pb_decode.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-133) · [Адаптер LMX: document.lm2:7832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7832) · [pb_decode.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-137) · [Адаптер LMX: document.lm2:7832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7832)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_e214601120be9049).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_release](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L137)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:137 (nanopb: pb_release)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-137) · [Адаптер LMX: document.lm2:7832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7832)
 
-- [`document\binary\pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7779)
+- [`document\binary\pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7946)
 
   Пропустите данные payload field, учитывая type провода.
 
-  **Форма вызова [`pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7779):**
+  **Форма вызова [`pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7946):**
 
   ```lm2
   document\binary\nanopb\pb_skip_field(input_stream input_wire_type)
@@ -2919,10 +2919,10 @@
 
   **Реализация C:** [pb_decode.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-311)
 
-  Источник: [pb_decode.h:167](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L167) · [pb_decode.h:168](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L168)
+  Источник: [pb_decode.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-167) · [Адаптер LMX: document.lm2:7937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7937) · [pb_decode.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-168) · [Адаптер LMX: document.lm2:7937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7937)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_ce05218773a74065).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Репозиторий: nanopb: pb_skip_field](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L168)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_decode.h:168 (nanopb: pb_skip_field)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=ru#line-168) · [Адаптер LMX: document.lm2:7937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7937)
 
 [Все группы операторов](../operators.ru.md) · [Бинарные форматы данных](document-binary.ru.md)

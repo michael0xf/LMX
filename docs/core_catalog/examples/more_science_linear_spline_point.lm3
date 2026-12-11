@@ -10,7 +10,7 @@ LinearSplinePoint:
         Standard\assert(math\spline\ts_bspline_new(2 2 1 TinySplineNative\clampedSpline() @spline 0) = TinySplineNative\success())
         Standard\assert(math\spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative\success())
         Standard\assert(math\spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative\success())
-        const_double_ptr: point math\spline\ts_deboornet_result_ptr(@net)
+        const: @double: point math\spline\ts_deboornet_result_ptr(@net)
         Standard\assert(math\fabs(point[0] - 1) < 1e-12 && math\fabs(point[1] - 2) < 1e-12)
         math\spline\ts_deboornet_free(@net)
         math\spline\ts_bspline_free(@spline)

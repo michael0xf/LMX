@@ -47,8 +47,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `@llhttp__internal_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
-| `p` | `const_char_ptr` | Beginning/current position of the input byte span consumed by the generated HTTP parser. † |
-| `endp` | `const_char_ptr` | One-past-the-end pointer delimiting the available HTTP input span. † |
+| `p` | `const: @char` | Beginning/current position of the input byte span consumed by the generated HTTP parser. † |
+| `endp` | `const: @char` | One-past-the-end pointer delimiting the available HTTP input span. † |
 
 **LMX result type:** `int`.
 
@@ -58,7 +58,7 @@ int llhttp__internal_execute ( llhttp__internal_t * s , const char * p , const c
 
 **Native result:** `int`.
 
-**Call shape [`llhttp__internal_execute`](../net.lm2#L18427):**
+**Call shape [`llhttp__internal_execute`](../net.lm2#L18289):**
 
 ```lm2
 net\http\llhttp\llhttp__internal_execute(input_s input_p input_endp)
@@ -66,9 +66,9 @@ net\http\llhttp\llhttp__internal_execute(input_s input_p input_endp)
 
 **C implementation:** [llhttp.c:10162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fllhttp.c&lang=en#line-10162)
 
-Source: [llhttp.h:43](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L43)
+Source: [llhttp.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-43) · [LMX adapter: net.lm2:18279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18279)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp__internal_execute](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L43)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:43 (llhttp: llhttp__internal_execute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-43) · [LMX adapter: net.lm2:18279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18279)
 
 
 <a id="method-capi_93d29046a33fa353"></a>
@@ -88,7 +88,7 @@ int llhttp__internal_init ( llhttp__internal_t * s )
 
 **Native result:** `int`.
 
-**Call shape [`llhttp__internal_init`](../net.lm2#L18607):**
+**Call shape [`llhttp__internal_init`](../net.lm2#L18495):**
 
 ```lm2
 net\http\llhttp\llhttp__internal_init(input_s)
@@ -96,9 +96,9 @@ net\http\llhttp\llhttp__internal_init(input_s)
 
 **C implementation:** [llhttp.c:1214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fllhttp.c&lang=en#line-1214)
 
-Source: [llhttp.h:42](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L42)
+Source: [llhttp.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-42) · [LMX adapter: net.lm2:18489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18489)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp__internal_init](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L42)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:42 (llhttp: llhttp__internal_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-42) · [LMX adapter: net.lm2:18489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18489)
 
 
 <a id="method-capi_9dd697bdc2b0af17"></a>
@@ -118,7 +118,7 @@ LLHTTP_EXPORT llhttp_t * llhttp_alloc ( llhttp_type_t type )
 
 **Native result:** `llhttp_t *`.
 
-**Call shape [`llhttp_alloc`](../net.lm2#L18413):**
+**Call shape [`llhttp_alloc`](../net.lm2#L18274):**
 
 ```lm2
 net\http\llhttp\llhttp_alloc(input_type)
@@ -126,9 +126,9 @@ net\http\llhttp\llhttp_alloc(input_type)
 
 **C implementation:** [api.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-71)
 
-Source: [llhttp.h:629](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L629)
+Source: [llhttp.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-629) · [LMX adapter: net.lm2:18269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18269)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_alloc](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L629)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:629 (llhttp: llhttp_alloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-629) · [LMX adapter: net.lm2:18269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18269)
 
 
 <a id="method-capi_e06e464571eb92f6"></a>
@@ -142,7 +142,7 @@ Returns textual name of error code
 |---|---|---|
 | `err` | `llhttp_errno_t` | Parser error enumeration whose diagnostic name is requested. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 LLHTTP_EXPORT const char * llhttp_errno_name ( llhttp_errno_t err )
@@ -150,7 +150,7 @@ LLHTTP_EXPORT const char * llhttp_errno_name ( llhttp_errno_t err )
 
 **Native result:** `const char *`.
 
-**Call shape [`llhttp_errno_name`](../net.lm2#L18331):**
+**Call shape [`llhttp_errno_name`](../net.lm2#L18192):**
 
 ```lm2
 net\http\llhttp\llhttp_errno_name(input_err)
@@ -158,9 +158,9 @@ net\http\llhttp\llhttp_errno_name(input_err)
 
 **C implementation:** [api.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-208)
 
-Source: [llhttp.h:757](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L757) · [llhttp.h:759](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L759) · [llhttp.h:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L757)
+Source: [llhttp.h:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-757) · [LMX adapter: net.lm2:18186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18186) · [llhttp.h:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-759) · [LMX adapter: net.lm2:18186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18186) · [llhttp.h:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-757) · [LMX adapter: net.lm2:18186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18186)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_errno_name](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L759)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:759 (llhttp: llhttp_errno_name)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-759) · [LMX adapter: net.lm2:18186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18186)
 
 
 <a id="method-capi_44faeddefb6da093"></a>
@@ -173,7 +173,7 @@ Parse full or partial request/response, invoking user callbacks along the way.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
-| `data` | `const_char_ptr` | Next chunk of raw HTTP message bytes to parse. † |
+| `data` | `const: @char` | Next chunk of raw HTTP message bytes to parse. † |
 | `len` | `size_t` | Length of the supplied HTTP input chunk in bytes. † |
 
 **LMX result type:** `llhttp_errno_t`.
@@ -184,7 +184,7 @@ LLHTTP_EXPORT llhttp_errno_t llhttp_execute ( llhttp_t * parser , const char * d
 
 **Native result:** `llhttp_errno_t`.
 
-**Call shape [`llhttp_execute`](../net.lm2#L18455):**
+**Call shape [`llhttp_execute`](../net.lm2#L18319):**
 
 ```lm2
 net\http\llhttp\llhttp_execute(input_parser input_data input_len)
@@ -210,9 +210,9 @@ is called.
 
 **C implementation:** [api.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-125)
 
-Source: [llhttp.h:662](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L662) · [llhttp.h:679](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L679) · [llhttp.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L662)
+Source: [llhttp.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-662) · [LMX adapter: net.lm2:18308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18308) · [llhttp.h:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-679) · [LMX adapter: net.lm2:18308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18308) · [llhttp.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-662) · [LMX adapter: net.lm2:18308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18308)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_execute](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L679)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:679 (llhttp: llhttp_execute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-679) · [LMX adapter: net.lm2:18308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18308)
 
 <a id="scenario-http-request-in-pieces"></a>
 **Parse an HTTP request split inside a header**
@@ -271,7 +271,7 @@ LLHTTP_EXPORT llhttp_errno_t llhttp_finish ( llhttp_t * parser )
 
 **Native result:** `llhttp_errno_t`.
 
-**Call shape [`llhttp_finish`](../net.lm2#L18638):**
+**Call shape [`llhttp_finish`](../net.lm2#L18529):**
 
 ```lm2
 net\http\llhttp\llhttp_finish(input_parser)
@@ -304,9 +304,9 @@ request was terminated safely. Otherwise a error code would be returned.
 
 **C implementation:** [api.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-135)
 
-Source: [llhttp.h:681](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L681) · [llhttp.h:690](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L690) · [llhttp.h:681](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L681)
+Source: [llhttp.h:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-681) · [LMX adapter: net.lm2:18521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18521) · [llhttp.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-690) · [LMX adapter: net.lm2:18521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18521) · [llhttp.h:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-681) · [LMX adapter: net.lm2:18521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18521)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_finish](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L690)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:690 (llhttp: llhttp_finish)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-690) · [LMX adapter: net.lm2:18521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18521)
 
 
 <a id="method-capi_1a45d9420e948f62"></a>
@@ -324,7 +324,7 @@ LLHTTP_EXPORT void llhttp_free ( llhttp_t * parser )
 
 **Native result:** `void`.
 
-**Call shape [`llhttp_free`](../net.lm2#L18676):**
+**Call shape [`llhttp_free`](../net.lm2#L18573):**
 
 ```lm2
 net\http\llhttp\llhttp_free(input_parser)
@@ -332,9 +332,9 @@ net\http\llhttp\llhttp_free(input_parser)
 
 **C implementation:** [api.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-77)
 
-Source: [llhttp.h:632](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L632)
+Source: [llhttp.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-632) · [LMX adapter: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18568)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_free](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L632)
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:632 (llhttp: llhttp_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-632) · [LMX adapter: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18568)
 
 
 <a id="method-capi_8c3ca10bcbee7957"></a>
@@ -346,7 +346,7 @@ Returns the latest return error
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@const_llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
+| `parser` | `const: @llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
 **LMX result type:** `llhttp_errno_t`.
 
@@ -356,7 +356,7 @@ LLHTTP_EXPORT llhttp_errno_t llhttp_get_errno ( const llhttp_t * parser )
 
 **Native result:** `llhttp_errno_t`.
 
-**Call shape [`llhttp_get_errno`](../net.lm2#L18597):**
+**Call shape [`llhttp_get_errno`](../net.lm2#L18484):**
 
 ```lm2
 net\http\llhttp\llhttp_get_errno(input_parser)
@@ -369,7 +369,7 @@ Collect the inputs of `llhttp_get_errno` in one method description.
 
 ```lm2
 ReadLlhttpGetErrno:
-    @net\http\llhttp\const_llhttp_t: parser
+    const: @net\http\llhttp\llhttp_t: parser
     return: net\http\llhttp\llhttp_errno_t
     run:
         return: net\http\llhttp\llhttp_get_errno(parser)
@@ -379,9 +379,9 @@ Calling `run` yields a `llhttp_errno_t` value that another method of the same in
 
 **C implementation:** [api.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-188)
 
-Source: [llhttp.h:729](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L729) · [llhttp.h:731](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L731) · [llhttp.h:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L729)
+Source: [llhttp.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-729) · [LMX adapter: net.lm2:18477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18477) · [llhttp.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-731) · [LMX adapter: net.lm2:18477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18477) · [llhttp.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-729) · [LMX adapter: net.lm2:18477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18477)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_get_errno](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L731)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:731 (llhttp: llhttp_get_errno)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-731) · [LMX adapter: net.lm2:18477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18477)
 
 <a id="scenario-http-invalid-length"></a>
 **Reject an invalid length and reset the parser**
@@ -431,9 +431,9 @@ Returns the pointer to the last parsed byte before the returned error. The point
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@const_llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
+| `parser` | `const: @llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 LLHTTP_EXPORT const char * llhttp_get_error_pos ( const llhttp_t * parser )
@@ -441,7 +441,7 @@ LLHTTP_EXPORT const char * llhttp_get_error_pos ( const llhttp_t * parser )
 
 **Native result:** `const char *`.
 
-**Call shape [`llhttp_get_error_pos`](../net.lm2#L18564):**
+**Call shape [`llhttp_get_error_pos`](../net.lm2#L18447):**
 
 ```lm2
 net\http\llhttp\llhttp_get_error_pos(input_parser)
@@ -456,9 +456,9 @@ Note: this method might be useful for counting the number of parsed bytes.
 
 **C implementation:** [api.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-203)
 
-Source: [llhttp.h:749](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L749) · [llhttp.h:755](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L755) · [llhttp.h:749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L749)
+Source: [llhttp.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-749) · [LMX adapter: net.lm2:18439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18439) · [llhttp.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-755) · [LMX adapter: net.lm2:18439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18439) · [llhttp.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-749) · [LMX adapter: net.lm2:18439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18439)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_get_error_pos](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L755)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:755 (llhttp: llhttp_get_error_pos)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-755) · [LMX adapter: net.lm2:18439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18439)
 
 
 <a id="method-capi_33af83e51fa6f6e4"></a>
@@ -470,9 +470,9 @@ Returns the verbal explanation of the latest returned error.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@const_llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
+| `parser` | `const: @llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 LLHTTP_EXPORT const char * llhttp_get_error_reason ( const llhttp_t * parser )
@@ -480,7 +480,7 @@ LLHTTP_EXPORT const char * llhttp_get_error_reason ( const llhttp_t * parser )
 
 **Native result:** `const char *`.
 
-**Call shape [`llhttp_get_error_reason`](../net.lm2#L18570):**
+**Call shape [`llhttp_get_error_reason`](../net.lm2#L18454):**
 
 ```lm2
 net\http\llhttp\llhttp_get_error_reason(input_parser)
@@ -496,9 +496,9 @@ Note: User callback should set error reason when returning the error. See
 
 **C implementation:** [api.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-193)
 
-Source: [llhttp.h:733](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L733) · [llhttp.h:739](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L739) · [llhttp.h:733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L733)
+Source: [llhttp.h:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-733) · [LMX adapter: net.lm2:18439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18439) · [llhttp.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-739) · [LMX adapter: net.lm2:18439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18439) · [llhttp.h:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-733) · [LMX adapter: net.lm2:18439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18439)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_get_error_reason](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L739)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:739 (llhttp: llhttp_get_error_reason)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-739) · [LMX adapter: net.lm2:18439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18439)
 
 
 <a id="method-capi_1a66d89f3f5099e5"></a>
@@ -518,7 +518,7 @@ LLHTTP_EXPORT uint8_t llhttp_get_http_major ( llhttp_t * parser )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`llhttp_get_http_major`](../net.lm2#L18647):**
+**Call shape [`llhttp_get_http_major`](../net.lm2#L18539):**
 
 ```lm2
 net\http\llhttp\llhttp_get_http_major(input_parser)
@@ -526,9 +526,9 @@ net\http\llhttp\llhttp_get_http_major(input_parser)
 
 **C implementation:** [api.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-89)
 
-Source: [llhttp.h:638](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L638)
+Source: [llhttp.h:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-638) · [LMX adapter: net.lm2:18533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18533)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_get_http_major](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L638)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:638 (llhttp: llhttp_get_http_major)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-638) · [LMX adapter: net.lm2:18533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18533)
 
 
 <a id="method-capi_661b494a129065eb"></a>
@@ -548,7 +548,7 @@ LLHTTP_EXPORT uint8_t llhttp_get_http_minor ( llhttp_t * parser )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`llhttp_get_http_minor`](../net.lm2#L18652):**
+**Call shape [`llhttp_get_http_minor`](../net.lm2#L18545):**
 
 ```lm2
 net\http\llhttp\llhttp_get_http_minor(input_parser)
@@ -556,9 +556,9 @@ net\http\llhttp\llhttp_get_http_minor(input_parser)
 
 **C implementation:** [api.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-93)
 
-Source: [llhttp.h:641](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L641)
+Source: [llhttp.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-641) · [LMX adapter: net.lm2:18533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18533)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_get_http_minor](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L641)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:641 (llhttp: llhttp_get_http_minor)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-641) · [LMX adapter: net.lm2:18533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18533)
 
 
 <a id="method-capi_1dc35ecb7ae23818"></a>
@@ -578,7 +578,7 @@ LLHTTP_EXPORT uint8_t llhttp_get_method ( llhttp_t * parser )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`llhttp_get_method`](../net.lm2#L18657):**
+**Call shape [`llhttp_get_method`](../net.lm2#L18551):**
 
 ```lm2
 net\http\llhttp\llhttp_get_method(input_parser)
@@ -586,9 +586,9 @@ net\http\llhttp\llhttp_get_method(input_parser)
 
 **C implementation:** [api.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-97)
 
-Source: [llhttp.h:644](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L644)
+Source: [llhttp.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-644) · [LMX adapter: net.lm2:18533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18533)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_get_method](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L644)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:644 (llhttp: llhttp_get_method)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-644) · [LMX adapter: net.lm2:18533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18533)
 
 
 <a id="method-capi_64ca20ce939906db"></a>
@@ -608,7 +608,7 @@ LLHTTP_EXPORT int llhttp_get_status_code ( llhttp_t * parser )
 
 **Native result:** `int`.
 
-**Call shape [`llhttp_get_status_code`](../net.lm2#L18627):**
+**Call shape [`llhttp_get_status_code`](../net.lm2#L18517):**
 
 ```lm2
 net\http\llhttp\llhttp_get_status_code(input_parser)
@@ -616,9 +616,9 @@ net\http\llhttp\llhttp_get_status_code(input_parser)
 
 **C implementation:** [api.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-101)
 
-Source: [llhttp.h:647](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L647)
+Source: [llhttp.h:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-647) · [LMX adapter: net.lm2:18511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18511)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_get_status_code](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L647)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:647 (llhttp: llhttp_get_status_code)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-647) · [LMX adapter: net.lm2:18511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18511)
 
 <a id="scenario-http-chunked-response"></a>
 **Separate HTTP framing from transport chunks**
@@ -681,7 +681,7 @@ LLHTTP_EXPORT uint8_t llhttp_get_type ( llhttp_t * parser )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`llhttp_get_type`](../net.lm2#L18663):**
+**Call shape [`llhttp_get_type`](../net.lm2#L18558):**
 
 ```lm2
 net\http\llhttp\llhttp_get_type(input_parser)
@@ -701,9 +701,9 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [api.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-85)
 
-Source: [api.c:83](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/src/api.c#L83) · [llhttp.h:635](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L635) · [api.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/src/api.c#L83)
+Source: [api.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-83) · [llhttp.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-635) · [LMX adapter: net.lm2:18533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18533) · [api.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-83)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_get_type](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L635)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:635 (llhttp: llhttp_get_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-635) · [LMX adapter: net.lm2:18533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18533)
 
 
 <a id="method-capi_1ba55d8ab6952440"></a>
@@ -723,7 +723,7 @@ LLHTTP_EXPORT uint8_t llhttp_get_upgrade ( llhttp_t * parser )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`llhttp_get_upgrade`](../net.lm2#L18668):**
+**Call shape [`llhttp_get_upgrade`](../net.lm2#L18564):**
 
 ```lm2
 net\http\llhttp\llhttp_get_upgrade(input_parser)
@@ -731,9 +731,9 @@ net\http\llhttp\llhttp_get_upgrade(input_parser)
 
 **C implementation:** [api.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-105)
 
-Source: [llhttp.h:650](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L650)
+Source: [llhttp.h:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-650) · [LMX adapter: net.lm2:18533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18533)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_get_upgrade](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L650)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:650 (llhttp: llhttp_get_upgrade)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-650) · [LMX adapter: net.lm2:18533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18533)
 
 
 <a id="method-capi_81f11b0f8196b67b"></a>
@@ -747,7 +747,7 @@ Initialize the parser with specific type and user settings.
 |---|---|---|
 | `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 | `type` | `llhttp_type_t` | Whether the parser processes HTTP requests, responses, or detects either message kind. † |
-| `settings` | `@const_llhttp_settings_t` | Callback table for HTTP message boundaries, URLs, headers, body chunks and completion. † |
+| `settings` | `const: @llhttp_settings_t` | Callback table for HTTP message boundaries, URLs, headers, body chunks and completion. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_init ( llhttp_t * parser , llhttp_type_t type , const llhttp_settings_t * settings )
@@ -755,7 +755,7 @@ LLHTTP_EXPORT void llhttp_init ( llhttp_t * parser , llhttp_type_t type , const 
 
 **Native result:** `void`.
 
-**Call shape [`llhttp_init`](../net.lm2#L18552):**
+**Call shape [`llhttp_init`](../net.lm2#L18434):**
 
 ```lm2
 net\http\llhttp\llhttp_init(input_parser input_type input_settings)
@@ -772,9 +772,9 @@ variable or be allocated with `malloc`, `new`, etc.
 
 **C implementation:** [api.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-33)
 
-Source: [llhttp.h:618](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L618) · [llhttp.h:625](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L625) · [llhttp.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L618)
+Source: [llhttp.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-618) · [LMX adapter: net.lm2:18423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18423) · [llhttp.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-625) · [LMX adapter: net.lm2:18423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18423) · [llhttp.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-618) · [LMX adapter: net.lm2:18423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18423)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_init](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L625)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:625 (llhttp: llhttp_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-625) · [LMX adapter: net.lm2:18423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18423)
 
 
 <a id="method-capi_f7713a0b53f9415e"></a>
@@ -786,7 +786,7 @@ Returns `1` if the incoming message is parsed until the last byte, and has to be
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@const_llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
+| `parser` | `const: @llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
 **LMX result type:** `int`.
 
@@ -796,7 +796,7 @@ LLHTTP_EXPORT int llhttp_message_needs_eof ( const llhttp_t * parser )
 
 **Native result:** `int`.
 
-**Call shape [`llhttp_message_needs_eof`](../net.lm2#L18581):**
+**Call shape [`llhttp_message_needs_eof`](../net.lm2#L18466):**
 
 ```lm2
 net\http\llhttp\llhttp_message_needs_eof(input_parser)
@@ -804,9 +804,9 @@ net\http\llhttp\llhttp_message_needs_eof(input_parser)
 
 **C implementation:** [http.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fhttp.c&lang=en#line-129)
 
-Source: [llhttp.h:692](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L692) · [llhttp.h:696](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L696) · [llhttp.h:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L692)
+Source: [llhttp.h:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-692) · [LMX adapter: net.lm2:18458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18458) · [llhttp.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-696) · [LMX adapter: net.lm2:18458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18458) · [llhttp.h:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-692) · [LMX adapter: net.lm2:18458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18458)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_message_needs_eof](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L696)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:696 (llhttp: llhttp_message_needs_eof)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-696) · [LMX adapter: net.lm2:18458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18458)
 
 
 <a id="method-capi_ce7f75bb3e5c46ef"></a>
@@ -820,7 +820,7 @@ Returns textual name of HTTP method
 |---|---|---|
 | `method` | `llhttp_method_t` | HTTP method enumeration whose textual name is requested. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 LLHTTP_EXPORT const char * llhttp_method_name ( llhttp_method_t method )
@@ -828,7 +828,7 @@ LLHTTP_EXPORT const char * llhttp_method_name ( llhttp_method_t method )
 
 **Native result:** `const char *`.
 
-**Call shape [`llhttp_method_name`](../net.lm2#L18352):**
+**Call shape [`llhttp_method_name`](../net.lm2#L18213):**
 
 ```lm2
 net\http\llhttp\llhttp_method_name(input_method)
@@ -840,7 +840,7 @@ net\http\llhttp\llhttp_method_name(input_method)
 Save the address returned by `llhttp_method_name` and check it before accessing the data.
 
 ```lm2
-const_char_ptr: address net\http\llhttp\llhttp_method_name(method)
+const: @char: address net\http\llhttp\llhttp_method_name(method)
 int: hasAddress address != 0
 ```
 
@@ -848,9 +848,9 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [api.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-218)
 
-Source: [llhttp.h:761](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L761) · [llhttp.h:763](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L763) · [llhttp.h:761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L761)
+Source: [llhttp.h:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-761) · [LMX adapter: net.lm2:18207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18207) · [llhttp.h:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-763) · [LMX adapter: net.lm2:18207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18207) · [llhttp.h:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-761) · [LMX adapter: net.lm2:18207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18207)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_method_name](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L763)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:763 (llhttp: llhttp_method_name)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-763) · [LMX adapter: net.lm2:18207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18207)
 
 
 <a id="method-capi_9244f9399ac426ee"></a>
@@ -870,7 +870,7 @@ LLHTTP_EXPORT void llhttp_pause ( llhttp_t * parser )
 
 **Native result:** `void`.
 
-**Call shape [`llhttp_pause`](../net.lm2#L18682):**
+**Call shape [`llhttp_pause`](../net.lm2#L18580):**
 
 ```lm2
 net\http\llhttp\llhttp_pause(input_parser)
@@ -886,9 +886,9 @@ Important: do not call this from user callbacks! User callbacks must return
 
 **C implementation:** [api.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-160)
 
-Source: [llhttp.h:704](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L704) · [llhttp.h:711](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L711) · [llhttp.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L704)
+Source: [llhttp.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-704) · [LMX adapter: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18568) · [llhttp.h:711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-711) · [LMX adapter: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18568) · [llhttp.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-704) · [LMX adapter: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18568)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_pause](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L711)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:711 (llhttp: llhttp_pause)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-711) · [LMX adapter: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18568)
 
 
 <a id="method-capi_131c4ec415023bfc"></a>
@@ -908,7 +908,7 @@ LLHTTP_EXPORT void llhttp_reset ( llhttp_t * parser )
 
 **Native result:** `void`.
 
-**Call shape [`llhttp_reset`](../net.lm2#L18689):**
+**Call shape [`llhttp_reset`](../net.lm2#L18588):**
 
 ```lm2
 net\http\llhttp\llhttp_reset(input_parser)
@@ -929,9 +929,9 @@ The next pass skips the call. Set the flag again when the settings change.
 
 **C implementation:** [api.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-110)
 
-Source: [llhttp.h:652](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L652) · [llhttp.h:656](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L656) · [llhttp.h:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L652)
+Source: [llhttp.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-652) · [LMX adapter: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18568) · [llhttp.h:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-656) · [LMX adapter: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18568) · [llhttp.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-652) · [LMX adapter: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18568)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_reset](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L656)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:656 (llhttp: llhttp_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-656) · [LMX adapter: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18568)
 
 
 <a id="method-capi_e73446591ec4684b"></a>
@@ -951,7 +951,7 @@ LLHTTP_EXPORT void llhttp_resume ( llhttp_t * parser )
 
 **Native result:** `void`.
 
-**Call shape [`llhttp_resume`](../net.lm2#L18696):**
+**Call shape [`llhttp_resume`](../net.lm2#L18596):**
 
 ```lm2
 net\http\llhttp\llhttp_resume(input_parser)
@@ -966,9 +966,9 @@ Call this only if `llhttp_execute()` returns `HPE_PAUSED`.
 
 **C implementation:** [api.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-170)
 
-Source: [llhttp.h:713](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L713) · [llhttp.h:719](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L719) · [llhttp.h:713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L713)
+Source: [llhttp.h:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-713) · [LMX adapter: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18568) · [llhttp.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-719) · [LMX adapter: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18568) · [llhttp.h:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-713) · [LMX adapter: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18568)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_resume](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L719)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:719 (llhttp: llhttp_resume)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-719) · [LMX adapter: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18568)
 
 
 <a id="method-capi_da432670d3a41cd0"></a>
@@ -988,7 +988,7 @@ LLHTTP_EXPORT void llhttp_resume_after_upgrade ( llhttp_t * parser )
 
 **Native result:** `void`.
 
-**Call shape [`llhttp_resume_after_upgrade`](../net.lm2#L18703):**
+**Call shape [`llhttp_resume_after_upgrade`](../net.lm2#L18604):**
 
 ```lm2
 net\http\llhttp\llhttp_resume_after_upgrade(input_parser)
@@ -1003,9 +1003,9 @@ Call this only if `llhttp_execute()` returns `HPE_PAUSED_UPGRADE`
 
 **C implementation:** [api.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-179)
 
-Source: [llhttp.h:721](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L721) · [llhttp.h:727](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L727) · [llhttp.h:721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L721)
+Source: [llhttp.h:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-721) · [LMX adapter: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18568) · [llhttp.h:727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-727) · [LMX adapter: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18568) · [llhttp.h:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-721) · [LMX adapter: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18568)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_resume_after_upgrade](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L727)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:727 (llhttp: llhttp_resume_after_upgrade)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-727) · [LMX adapter: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18568)
 
 
 <a id="method-capi_0bae8ba3bb81dc31"></a>
@@ -1018,7 +1018,7 @@ Assign verbal description to the returned error. Must be called in user callback
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `@llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
-| `reason` | `const_char_ptr` | Diagnostic text associated with the parser error or user-requested pause. † |
+| `reason` | `const: @char` | Diagnostic text associated with the parser error or user-requested pause. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_error_reason ( llhttp_t * parser , const char * reason )
@@ -1026,7 +1026,7 @@ LLHTTP_EXPORT void llhttp_set_error_reason ( llhttp_t * parser , const char * re
 
 **Native result:** `void`.
 
-**Call shape [`llhttp_set_error_reason`](../net.lm2#L18440):**
+**Call shape [`llhttp_set_error_reason`](../net.lm2#L18303):**
 
 ```lm2
 net\http\llhttp\llhttp_set_error_reason(input_parser input_reason)
@@ -1041,9 +1041,9 @@ Note: `HPE_USER` error code might be useful in user callbacks.
 
 **C implementation:** [api.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-198)
 
-Source: [llhttp.h:741](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L741) · [llhttp.h:747](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L747) · [llhttp.h:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L741)
+Source: [llhttp.h:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-741) · [LMX adapter: net.lm2:18294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18294) · [llhttp.h:747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-747) · [LMX adapter: net.lm2:18294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18294) · [llhttp.h:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-741) · [LMX adapter: net.lm2:18294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18294)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_error_reason](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L747)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:747 (llhttp: llhttp_set_error_reason)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-747) · [LMX adapter: net.lm2:18294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18294)
 
 
 <a id="method-capi_cc46b76c10d86535"></a>
@@ -1064,7 +1064,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_chunked_length ( llhttp_t * parser , int e
 
 **Native result:** `void`.
 
-**Call shape [`llhttp_set_lenient_chunked_length`](../net.lm2#L18468):**
+**Call shape [`llhttp_set_lenient_chunked_length`](../net.lm2#L18333):**
 
 ```lm2
 net\http\llhttp\llhttp_set_lenient_chunked_length(input_parser input_enabled)
@@ -1085,9 +1085,9 @@ request smuggling attacks. USE WITH CAUTION!**
 
 **C implementation:** [api.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-246)
 
-Source: [llhttp.h:783](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L783) · [llhttp.h:795](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L795) · [llhttp.h:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L783)
+Source: [llhttp.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-783) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324) · [llhttp.h:795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-795) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324) · [llhttp.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-783) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_lenient_chunked_length](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L795)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:795 (llhttp: llhttp_set_lenient_chunked_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-795) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
 
 
 <a id="method-capi_ee52d82ef39b5ba7"></a>
@@ -1108,7 +1108,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_data_after_close ( llhttp_t * parser , int
 
 **Native result:** `void`.
 
-**Call shape [`llhttp_set_lenient_data_after_close`](../net.lm2#L18475):**
+**Call shape [`llhttp_set_lenient_data_after_close`](../net.lm2#L18341):**
 
 ```lm2
 net\http\llhttp\llhttp_set_lenient_data_after_close(input_parser input_enabled)
@@ -1128,9 +1128,9 @@ poisoning attacks. USE WITH CAUTION!**
 
 **C implementation:** [api.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-279)
 
-Source: [llhttp.h:840](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L840) · [llhttp.h:851](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L851) · [llhttp.h:840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L840)
+Source: [llhttp.h:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-840) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324) · [llhttp.h:851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-851) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324) · [llhttp.h:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-840) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_lenient_data_after_close](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L851)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:851 (llhttp: llhttp_set_lenient_data_after_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-851) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
 
 
 <a id="method-capi_2f65aff226b70296"></a>
@@ -1151,7 +1151,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_header_value_relaxed ( llhttp_t * parser ,
 
 **Native result:** `void`.
 
-**Call shape [`llhttp_set_lenient_header_value_relaxed`](../net.lm2#L18482):**
+**Call shape [`llhttp_set_lenient_header_value_relaxed`](../net.lm2#L18350):**
 
 ```lm2
 net\http\llhttp\llhttp_set_lenient_header_value_relaxed(input_parser input_enabled)
@@ -1176,9 +1176,9 @@ or after the start line).
 
 **C implementation:** [api.c:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-319)
 
-Source: [llhttp.h:902](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L902) · [llhttp.h:917](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L917) · [llhttp.h:902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L902)
+Source: [llhttp.h:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-902) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324) · [llhttp.h:917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-917) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324) · [llhttp.h:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-902) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_lenient_header_value_relaxed](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L917)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:917 (llhttp: llhttp_set_lenient_header_value_relaxed)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-917) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
 
 
 <a id="method-capi_a16a82699c0d314d"></a>
@@ -1199,7 +1199,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_headers ( llhttp_t * parser , int enabled 
 
 **Native result:** `void`.
 
-**Call shape [`llhttp_set_lenient_headers`](../net.lm2#L18489):**
+**Call shape [`llhttp_set_lenient_headers`](../net.lm2#L18358):**
 
 ```lm2
 net\http\llhttp\llhttp_set_lenient_headers(input_parser input_enabled)
@@ -1220,9 +1220,9 @@ request smuggling attacks. USE WITH CAUTION!**
 
 **C implementation:** [api.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-237)
 
-Source: [llhttp.h:769](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L769) · [llhttp.h:780](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L780) · [llhttp.h:769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L769)
+Source: [llhttp.h:769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-769) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324) · [llhttp.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-780) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324) · [llhttp.h:769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-769) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_lenient_headers](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L780)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:780 (llhttp: llhttp_set_lenient_headers)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-780) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
 
 
 <a id="method-capi_20ccef48c479b0ae"></a>
@@ -1243,7 +1243,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_keep_alive ( llhttp_t * parser , int enabl
 
 **Native result:** `void`.
 
-**Call shape [`llhttp_set_lenient_keep_alive`](../net.lm2#L18496):**
+**Call shape [`llhttp_set_lenient_keep_alive`](../net.lm2#L18366):**
 
 ```lm2
 net\http\llhttp\llhttp_set_lenient_keep_alive(input_parser input_enabled)
@@ -1265,9 +1265,9 @@ poisoning attacks. USE WITH CAUTION!**
 
 **C implementation:** [api.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-255)
 
-Source: [llhttp.h:798](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L798) · [llhttp.h:811](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L811) · [llhttp.h:798](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L798)
+Source: [llhttp.h:798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-798) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324) · [llhttp.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-811) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324) · [llhttp.h:798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-798) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_lenient_keep_alive](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L811)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:811 (llhttp: llhttp_set_lenient_keep_alive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-811) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
 
 
 <a id="method-capi_e62e46677a3b5632"></a>
@@ -1288,7 +1288,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_optional_cr_before_lf ( llhttp_t * parser 
 
 **Native result:** `void`.
 
-**Call shape [`llhttp_set_lenient_optional_cr_before_lf`](../net.lm2#L18503):**
+**Call shape [`llhttp_set_lenient_optional_cr_before_lf`](../net.lm2#L18375):**
 
 ```lm2
 net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(input_parser input_enabled)
@@ -1308,9 +1308,9 @@ request smuggling attacks. USE WITH CAUTION!**
 
 **C implementation:** [api.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-303)
 
-Source: [llhttp.h:865](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L865) · [llhttp.h:876](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L876) · [llhttp.h:865](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L865)
+Source: [llhttp.h:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-865) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324) · [llhttp.h:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-876) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324) · [llhttp.h:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-865) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_lenient_optional_cr_before_lf](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L876)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:876 (llhttp: llhttp_set_lenient_optional_cr_before_lf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-876) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
 
 
 <a id="method-capi_90ba1eeeada926c5"></a>
@@ -1331,7 +1331,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_optional_crlf_after_chunk ( llhttp_t * par
 
 **Native result:** `void`.
 
-**Call shape [`llhttp_set_lenient_optional_crlf_after_chunk`](../net.lm2#L18510):**
+**Call shape [`llhttp_set_lenient_optional_crlf_after_chunk`](../net.lm2#L18384):**
 
 ```lm2
 net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(input_parser input_enabled)
@@ -1351,9 +1351,9 @@ request smuggling attacks. USE WITH CAUTION!**
 
 **C implementation:** [api.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-295)
 
-Source: [llhttp.h:878](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L878) · [llhttp.h:888](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L888) · [llhttp.h:878](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L878)
+Source: [llhttp.h:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-878) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324) · [llhttp.h:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-888) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324) · [llhttp.h:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-878) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_lenient_optional_crlf_after_chunk](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L888)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:888 (llhttp: llhttp_set_lenient_optional_crlf_after_chunk)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-888) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
 
 
 <a id="method-capi_511bdfd169943041"></a>
@@ -1374,7 +1374,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_optional_lf_after_cr ( llhttp_t * parser ,
 
 **Native result:** `void`.
 
-**Call shape [`llhttp_set_lenient_optional_lf_after_cr`](../net.lm2#L18517):**
+**Call shape [`llhttp_set_lenient_optional_lf_after_cr`](../net.lm2#L18393):**
 
 ```lm2
 net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(input_parser input_enabled)
@@ -1394,9 +1394,9 @@ request smuggling attacks. USE WITH CAUTION!**
 
 **C implementation:** [api.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-287)
 
-Source: [llhttp.h:853](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L853) · [llhttp.h:863](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L863) · [llhttp.h:853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L853)
+Source: [llhttp.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-853) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324) · [llhttp.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-863) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324) · [llhttp.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-853) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_lenient_optional_lf_after_cr](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L863)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:863 (llhttp: llhttp_set_lenient_optional_lf_after_cr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-863) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
 
 
 <a id="method-capi_f59ed200d23fba79"></a>
@@ -1417,7 +1417,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_spaces_after_chunk_size ( llhttp_t * parse
 
 **Native result:** `void`.
 
-**Call shape [`llhttp_set_lenient_spaces_after_chunk_size`](../net.lm2#L18524):**
+**Call shape [`llhttp_set_lenient_spaces_after_chunk_size`](../net.lm2#L18402):**
 
 ```lm2
 net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(input_parser input_enabled)
@@ -1450,9 +1450,9 @@ request smuggling attacks. USE WITH CAUTION!**
 
 **C implementation:** [api.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-311)
 
-Source: [llhttp.h:890](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L890) · [llhttp.h:900](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L900) · [llhttp.h:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L890)
+Source: [llhttp.h:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-890) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324) · [llhttp.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-900) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324) · [llhttp.h:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-890) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_lenient_spaces_after_chunk_size](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L900)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:900 (llhttp: llhttp_set_lenient_spaces_after_chunk_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-900) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
 
 
 <a id="method-capi_fcf723fd88c9d9c8"></a>
@@ -1473,7 +1473,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_transfer_encoding ( llhttp_t * parser , in
 
 **Native result:** `void`.
 
-**Call shape [`llhttp_set_lenient_transfer_encoding`](../net.lm2#L18531):**
+**Call shape [`llhttp_set_lenient_transfer_encoding`](../net.lm2#L18410):**
 
 ```lm2
 net\http\llhttp\llhttp_set_lenient_transfer_encoding(input_parser input_enabled)
@@ -1496,9 +1496,9 @@ request smuggling attacks. USE WITH CAUTION!**
 
 **C implementation:** [api.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-263)
 
-Source: [llhttp.h:813](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L813) · [llhttp.h:826](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L826) · [llhttp.h:813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L813)
+Source: [llhttp.h:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-813) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324) · [llhttp.h:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-826) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324) · [llhttp.h:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-813) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_lenient_transfer_encoding](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L826)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:826 (llhttp: llhttp_set_lenient_transfer_encoding)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-826) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
 
 
 <a id="method-capi_7b71ad9fa2ab275f"></a>
@@ -1519,7 +1519,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_version ( llhttp_t * parser , int enabled 
 
 **Native result:** `void`.
 
-**Call shape [`llhttp_set_lenient_version`](../net.lm2#L18538):**
+**Call shape [`llhttp_set_lenient_version`](../net.lm2#L18418):**
 
 ```lm2
 net\http\llhttp\llhttp_set_lenient_version(input_parser input_enabled)
@@ -1552,9 +1552,9 @@ HTTP versions. USE WITH CAUTION!**
 
 **C implementation:** [api.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-271)
 
-Source: [llhttp.h:828](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L828) · [llhttp.h:838](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L838) · [llhttp.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L828)
+Source: [llhttp.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-828) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324) · [llhttp.h:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-838) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324) · [llhttp.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-828) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_set_lenient_version](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L838)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:838 (llhttp: llhttp_set_lenient_version)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-838) · [LMX adapter: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18324)
 
 
 <a id="method-capi_0d0f1e482e7441f8"></a>
@@ -1574,7 +1574,7 @@ LLHTTP_EXPORT void llhttp_settings_init ( llhttp_settings_t * settings )
 
 **Native result:** `void`.
 
-**Call shape [`llhttp_settings_init`](../net.lm2#L18617):**
+**Call shape [`llhttp_settings_init`](../net.lm2#L18506):**
 
 ```lm2
 net\http\llhttp\llhttp_settings_init(input_settings)
@@ -1582,9 +1582,9 @@ net\http\llhttp\llhttp_settings_init(input_settings)
 
 **C implementation:** [api.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-130)
 
-Source: [llhttp.h:658](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L658) · [llhttp.h:660](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L660) · [llhttp.h:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L658)
+Source: [llhttp.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-658) · [LMX adapter: net.lm2:18500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18500) · [llhttp.h:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-660) · [LMX adapter: net.lm2:18500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18500) · [llhttp.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-658) · [LMX adapter: net.lm2:18500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18500)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_settings_init](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L660)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:660 (llhttp: llhttp_settings_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-660) · [LMX adapter: net.lm2:18500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18500)
 
 
 <a id="method-capi_340745d72b699f0f"></a>
@@ -1596,7 +1596,7 @@ Returns `1` if there might be any other messages following the last that was suc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `@const_llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
+| `parser` | `const: @llhttp_t` | HTTP parser state containing the current message kind, parsing position, status/method fields, error and user callback data. † |
 
 **LMX result type:** `int`.
 
@@ -1606,7 +1606,7 @@ LLHTTP_EXPORT int llhttp_should_keep_alive ( const llhttp_t * parser )
 
 **Native result:** `int`.
 
-**Call shape [`llhttp_should_keep_alive`](../net.lm2#L18587):**
+**Call shape [`llhttp_should_keep_alive`](../net.lm2#L18473):**
 
 ```lm2
 net\http\llhttp\llhttp_should_keep_alive(input_parser)
@@ -1614,9 +1614,9 @@ net\http\llhttp\llhttp_should_keep_alive(input_parser)
 
 **C implementation:** [http.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fhttp.c&lang=en#line-156)
 
-Source: [llhttp.h:698](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L698) · [llhttp.h:702](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L702) · [llhttp.h:698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L698)
+Source: [llhttp.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-698) · [LMX adapter: net.lm2:18458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18458) · [llhttp.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-702) · [LMX adapter: net.lm2:18458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18458) · [llhttp.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-698) · [LMX adapter: net.lm2:18458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18458)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_should_keep_alive](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L702)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:702 (llhttp: llhttp_should_keep_alive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-702) · [LMX adapter: net.lm2:18458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18458)
 
 
 <a id="method-capi_5d02424bac4b456d"></a>
@@ -1630,7 +1630,7 @@ Returns textual name of HTTP status
 |---|---|---|
 | `status` | `llhttp_status_t` | HTTP status-code enumeration whose textual name is requested. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 LLHTTP_EXPORT const char * llhttp_status_name ( llhttp_status_t status )
@@ -1638,7 +1638,7 @@ LLHTTP_EXPORT const char * llhttp_status_name ( llhttp_status_t status )
 
 **Native result:** `const char *`.
 
-**Call shape [`llhttp_status_name`](../net.lm2#L18383):**
+**Call shape [`llhttp_status_name`](../net.lm2#L18244):**
 
 ```lm2
 net\http\llhttp\llhttp_status_name(input_status)
@@ -1646,6 +1646,6 @@ net\http\llhttp\llhttp_status_name(input_status)
 
 **C implementation:** [api.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-227)
 
-Source: [llhttp.h:765](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L765) · [llhttp.h:767](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L767) · [llhttp.h:765](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L765)
+Source: [llhttp.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-765) · [LMX adapter: net.lm2:18238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18238) · [llhttp.h:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-767) · [LMX adapter: net.lm2:18238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18238) · [llhttp.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-765) · [LMX adapter: net.lm2:18238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18238)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Repository: llhttp: llhttp_status_name](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L767)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [C source: llhttp.h:767 (llhttp: llhttp_status_name)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=en#line-767) · [LMX adapter: net.lm2:18238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18238)

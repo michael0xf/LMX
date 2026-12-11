@@ -9,7 +9,7 @@ Create a PDF document 300 points wide and 200 points high. Leave a 20-point marg
 
 ```lm2
 TextWidth:
-    @document\pdf\pdfgen\const_struct_pdf_doc: page
+    const: @document\pdf\pdfgen\struct_pdf_doc: page
     return: float
     run:
         float: width document\pdf\pdfgen\pdf_width(page)
@@ -50,7 +50,7 @@ Add a barcode to the document
 | `y` | `float` | Y offset to put barcode at |
 | `width` | `float` | Width of barcode |
 | `height` | `float` | Height of barcode |
-| `string` | `const_char_ptr` | Barcode contents |
+| `string` | `const: @char` | Barcode contents |
 | `colour` | `uint32_t` | Colour to draw barcode |
 
 **LMX result type:** `int`.
@@ -61,7 +61,7 @@ int pdf_add_barcode ( struct pdf_doc * pdf , struct pdf_object * page , int code
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape [`pdf_add_barcode`](../document.lm2#L99928):**
+**Call shape [`pdf_add_barcode`](../document.lm2#L99898):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_barcode(input_pdf input_page input_code input_x input_y input_width input_height input_string input_colour)
@@ -69,9 +69,9 @@ document\pdf\pdfgen\pdf_add_barcode(input_pdf input_page input_code input_x inpu
 
 **C implementation:** [pdfgen.c:2237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-2237)
 
-Source: [pdfgen.h:507](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L507) · [pdfgen.h:520](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L520)
+Source: [pdfgen.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-507) · [LMX adapter: document.lm2:99875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99875) · [pdfgen.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-520) · [LMX adapter: document.lm2:99875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99875)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_add_barcode](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L520)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:520 (pdfgen: pdf_add_barcode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-520) · [LMX adapter: document.lm2:99875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99875)
 
 
 <a id="method-capi_03b8acb9845478f8"></a>
@@ -86,7 +86,7 @@ Add a bookmark to the document
 | `pdf` | `@struct_pdf_doc` | PDF document to add bookmark to |
 | `page` | `@struct_pdf_object` | Page to jump to for bookmark (or NULL for the most recently added page) |
 | `parent` | `int` | ID of a previously created bookmark that is the parent of this one. -1 if this should be a top-level bookmark. |
-| `name` | `const_char_ptr` | String to associate with the bookmark |
+| `name` | `const: @char` | String to associate with the bookmark |
 
 **LMX result type:** `int`.
 
@@ -96,7 +96,7 @@ int pdf_add_bookmark ( struct pdf_doc * pdf , struct pdf_object * page , int par
 
 **Result:** < 0 on failure, new bookmark id on success
 
-**Call shape [`pdf_add_bookmark`](../document.lm2#L99900):**
+**Call shape [`pdf_add_bookmark`](../document.lm2#L99870):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_bookmark(input_pdf input_page input_parent input_name)
@@ -116,9 +116,9 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [pdfgen.c:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1179)
 
-Source: [pdfgen.h:486](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L486) · [pdfgen.h:496](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L496)
+Source: [pdfgen.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-486) · [LMX adapter: document.lm2:99856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99856) · [pdfgen.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-496) · [LMX adapter: document.lm2:99856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99856)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_add_bookmark](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L496)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:496 (pdfgen: pdf_add_bookmark)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-496) · [LMX adapter: document.lm2:99856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99856)
 
 
 <a id="method-capi_b30090617c8d9753"></a>
@@ -147,7 +147,7 @@ int pdf_add_circle ( struct pdf_doc * pdf , struct pdf_object * page , float x ,
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_circle`](../document.lm2#L99881):**
+**Call shape [`pdf_add_circle`](../document.lm2#L99851):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_circle(input_pdf input_page input_x input_y input_radius input_width input_colour input_fill_colour)
@@ -155,9 +155,9 @@ document\pdf\pdfgen\pdf_add_circle(input_pdf input_page input_x input_y input_ra
 
 **C implementation:** [pdfgen.c:1948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1948)
 
-Source: [pdfgen.h:408](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L408) · [pdfgen.h:420](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L420)
+Source: [pdfgen.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-408) · [LMX adapter: document.lm2:99830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99830) · [pdfgen.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-420) · [LMX adapter: document.lm2:99830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99830)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_add_circle](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L420)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:420 (pdfgen: pdf_add_circle)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-420) · [LMX adapter: document.lm2:99830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99830)
 
 
 <a id="method-capi_1a17667a1f85af20"></a>
@@ -190,7 +190,7 @@ int pdf_add_cubic_bezier ( struct pdf_doc * pdf , struct pdf_object * page , flo
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_cubic_bezier`](../document.lm2#L99654):**
+**Call shape [`pdf_add_cubic_bezier`](../document.lm2#L99624):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_cubic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_xq2 input_yq2 input_width input_colour)
@@ -198,9 +198,9 @@ document\pdf\pdfgen\pdf_add_cubic_bezier(input_pdf input_page input_x1 input_y1 
 
 **C implementation:** [pdfgen.c:1805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1805)
 
-Source: [pdfgen.h:335](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L335) · [pdfgen.h:351](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L351)
+Source: [pdfgen.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-335) · [LMX adapter: document.lm2:99595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99595) · [pdfgen.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-351) · [LMX adapter: document.lm2:99595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99595)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_add_cubic_bezier](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L351)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:351 (pdfgen: pdf_add_cubic_bezier)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-351) · [LMX adapter: document.lm2:99595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99595)
 
 
 <a id="method-capi_ca42ffc3b9d6c9a9"></a>
@@ -228,7 +228,7 @@ int pdf_add_custom_path ( struct pdf_doc * pdf , struct pdf_object * page , stru
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_custom_path`](../document.lm2#L99952):**
+**Call shape [`pdf_add_custom_path`](../document.lm2#L99922):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_custom_path(input_pdf input_page input_operations input_operation_count input_stroke_width input_stroke_colour input_fill_colour)
@@ -236,9 +236,9 @@ document\pdf\pdfgen\pdf_add_custom_path(input_pdf input_page input_operations in
 
 **C implementation:** [pdfgen.c:1840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1840)
 
-Source: [pdfgen.h:375](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L375) · [pdfgen.h:386](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L386)
+Source: [pdfgen.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-375) · [LMX adapter: document.lm2:99903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99903) · [pdfgen.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-386) · [LMX adapter: document.lm2:99903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99903)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_add_custom_path](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L386)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:386 (pdfgen: pdf_add_custom_path)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-386) · [LMX adapter: document.lm2:99903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99903)
 
 
 <a id="method-capi_f413221b3703a0f5"></a>
@@ -268,7 +268,7 @@ int pdf_add_ellipse ( struct pdf_doc * pdf , struct pdf_object * page , float x 
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_ellipse`](../document.lm2#L99708):**
+**Call shape [`pdf_add_ellipse`](../document.lm2#L99678):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_ellipse(input_pdf input_page input_x input_y input_xradius input_yradius input_width input_colour input_fill_colour)
@@ -276,9 +276,9 @@ document\pdf\pdfgen\pdf_add_ellipse(input_pdf input_page input_x input_y input_x
 
 **C implementation:** [pdfgen.c:1899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1899)
 
-Source: [pdfgen.h:391](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L391) · [pdfgen.h:404](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L404)
+Source: [pdfgen.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-391) · [LMX adapter: document.lm2:99655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99655) · [pdfgen.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-404) · [LMX adapter: document.lm2:99655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99655)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_add_ellipse](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L404)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:404 (pdfgen: pdf_add_ellipse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-404) · [LMX adapter: document.lm2:99655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99655)
 
 
 <a id="method-capi_75e90b0934ed70ed"></a>
@@ -292,8 +292,8 @@ Add a filled polygon to the document
 |---|---|---|
 | `pdf` | `@struct_pdf_doc` | PDF document to add to |
 | `page` | `@struct_pdf_object` | Page to add object to (NULL => most recently added page) |
-| `x` | `float_array_parameter` | array of X offsets of points comprising the polygon |
-| `y` | `float_array_parameter` | array of Y offsets of points comprising the polygon |
+| `x` | `@[]float` | array of X offsets of points comprising the polygon |
+| `y` | `@[]float` | array of Y offsets of points comprising the polygon |
 | `count` | `int` | Number of points comprising the polygon |
 | `border_width` | `float` | Width of polygon border |
 | `colour` | `uint32_t` | Colour to draw the polygon |
@@ -306,7 +306,7 @@ int pdf_add_filled_polygon ( struct pdf_doc * pdf , struct pdf_object * page , f
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_filled_polygon`](../document.lm2#L99589):**
+**Call shape [`pdf_add_filled_polygon`](../document.lm2#L99559):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_filled_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
@@ -314,9 +314,9 @@ document\pdf\pdfgen\pdf_add_filled_polygon(input_pdf input_page input_x input_y 
 
 **C implementation:** [pdfgen.c:2013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-2013)
 
-Source: [pdfgen.h:471](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L471) · [pdfgen.h:482](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L482)
+Source: [pdfgen.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-471) · [LMX adapter: document.lm2:99540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99540) · [pdfgen.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-482) · [LMX adapter: document.lm2:99540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99540)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_add_filled_polygon](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L482)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:482 (pdfgen: pdf_add_filled_polygon)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-482) · [LMX adapter: document.lm2:99540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99540)
 
 
 <a id="method-capi_b2271a8e19431571"></a>
@@ -345,7 +345,7 @@ int pdf_add_filled_rectangle ( struct pdf_doc * pdf , struct pdf_object * page ,
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_filled_rectangle`](../document.lm2#L99841):**
+**Call shape [`pdf_add_filled_rectangle`](../document.lm2#L99811):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_filled_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
@@ -353,9 +353,9 @@ document\pdf\pdfgen\pdf_add_filled_rectangle(input_pdf input_page input_x input_
 
 **C implementation:** [pdfgen.c:1974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1974)
 
-Source: [pdfgen.h:440](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L440) · [pdfgen.h:452](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L452)
+Source: [pdfgen.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-440) · [LMX adapter: document.lm2:99790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99790) · [pdfgen.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-452) · [LMX adapter: document.lm2:99790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99790)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_add_filled_rectangle](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L452)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:452 (pdfgen: pdf_add_filled_rectangle)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-452) · [LMX adapter: document.lm2:99790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99790)
 
 
 <a id="method-capi_36152f0243ee3de4"></a>
@@ -373,7 +373,7 @@ Add image data as an image to the document. Image data must be one of: JPEG, PNG
 | `y` | `float` | Y offset to put image at |
 | `display_width` | `float` | Displayed width of image |
 | `display_height` | `float` | Displayed height of image |
-| `data` | `const_uint8_t_ptr` | Image data bytes |
+| `data` | `const: @uint8_t` | Image data bytes |
 | `len` | `size_t` | Length of data |
 
 **LMX result type:** `int`.
@@ -384,7 +384,7 @@ int pdf_add_image_data ( struct pdf_doc * pdf , struct pdf_object * page , float
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape [`pdf_add_image_data`](../document.lm2#L99680):**
+**Call shape [`pdf_add_image_data`](../document.lm2#L99650):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_image_data(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_len)
@@ -392,9 +392,9 @@ document\pdf\pdfgen\pdf_add_image_data(input_pdf input_page input_x input_y inpu
 
 **C implementation:** [pdfgen.c:2803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-2803)
 
-Source: [pdfgen.h:524](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L524) · [pdfgen.h:537](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L537)
+Source: [pdfgen.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-524) · [LMX adapter: document.lm2:99629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99629) · [pdfgen.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-537) · [LMX adapter: document.lm2:99629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99629)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_add_image_data](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L537)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:537 (pdfgen: pdf_add_image_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-537) · [LMX adapter: document.lm2:99629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99629)
 
 
 <a id="method-capi_6f284dd1c94adb4f"></a>
@@ -412,7 +412,7 @@ Add an image file as an image to the document. Support image formats: JPEG, PNG,
 | `y` | `float` | Y offset to put BMP at |
 | `display_width` | `float` | Displayed width of image |
 | `display_height` | `float` | Displayed height of image |
-| `image_filename` | `const_char_ptr` | Filename of image file to display |
+| `image_filename` | `const: @char` | Filename of image file to display |
 
 **LMX result type:** `int`.
 
@@ -422,7 +422,7 @@ int pdf_add_image_file ( struct pdf_doc * pdf , struct pdf_object * page , float
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape [`pdf_add_image_file`](../document.lm2#L99790):**
+**Call shape [`pdf_add_image_file`](../document.lm2#L99760):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_image_file(input_pdf input_page input_x input_y input_display_width input_display_height input_image_filename)
@@ -430,9 +430,9 @@ document\pdf\pdfgen\pdf_add_image_file(input_pdf input_page input_x input_y inpu
 
 **C implementation:** [pdfgen.c:2829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-2829)
 
-Source: [pdfgen.h:558](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L558) · [pdfgen.h:570](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L570)
+Source: [pdfgen.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-558) · [LMX adapter: document.lm2:99741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99741) · [pdfgen.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-570) · [LMX adapter: document.lm2:99741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99741)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_add_image_file](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L570)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:570 (pdfgen: pdf_add_image_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-570) · [LMX adapter: document.lm2:99741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99741)
 
 
 <a id="method-capi_02378b6a48c3d7be"></a>
@@ -461,7 +461,7 @@ int pdf_add_line ( struct pdf_doc * pdf , struct pdf_object * page , float x1 , 
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_line`](../document.lm2#L99816):**
+**Call shape [`pdf_add_line`](../document.lm2#L99786):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_line(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_width input_colour)
@@ -469,9 +469,9 @@ document\pdf\pdfgen\pdf_add_line(input_pdf input_page input_x1 input_y1 input_x2
 
 **C implementation:** [pdfgen.c:1786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1786)
 
-Source: [pdfgen.h:320](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L320) · [pdfgen.h:332](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L332)
+Source: [pdfgen.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-320) · [LMX adapter: document.lm2:99765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99765) · [pdfgen.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-332) · [LMX adapter: document.lm2:99765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99765)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_add_line](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L332)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:332 (pdfgen: pdf_add_line)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-332) · [LMX adapter: document.lm2:99765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99765)
 
 
 <a id="method-capi_989a3135dd634eb5"></a>
@@ -485,8 +485,8 @@ Add an outline polygon to the document
 |---|---|---|
 | `pdf` | `@struct_pdf_doc` | PDF document to add to |
 | `page` | `@struct_pdf_object` | Page to add object to (NULL => most recently added page) |
-| `x` | `float_array_parameter` | array of X offsets for points comprising the polygon |
-| `y` | `float_array_parameter` | array of Y offsets for points comprising the polygon |
+| `x` | `@[]float` | array of X offsets for points comprising the polygon |
+| `y` | `@[]float` | array of Y offsets for points comprising the polygon |
 | `count` | `int` | Number of points comprising the polygon |
 | `border_width` | `float` | Width of polygon border |
 | `colour` | `uint32_t` | Colour to draw the polygon |
@@ -499,7 +499,7 @@ int pdf_add_polygon ( struct pdf_doc * pdf , struct pdf_object * page , float x 
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_polygon`](../document.lm2#L99602):**
+**Call shape [`pdf_add_polygon`](../document.lm2#L99572):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
@@ -507,9 +507,9 @@ document\pdf\pdfgen\pdf_add_polygon(input_pdf input_page input_x input_y input_c
 
 **C implementation:** [pdfgen.c:1992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1992)
 
-Source: [pdfgen.h:456](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L456) · [pdfgen.h:467](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L467)
+Source: [pdfgen.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-456) · [LMX adapter: document.lm2:99540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99540) · [pdfgen.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-467) · [LMX adapter: document.lm2:99540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99540)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_add_polygon](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L467)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:467 (pdfgen: pdf_add_polygon)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-467) · [LMX adapter: document.lm2:99540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99540)
 
 
 <a id="method-capi_7c342e1cfffe64f3"></a>
@@ -540,7 +540,7 @@ int pdf_add_quadratic_bezier ( struct pdf_doc * pdf , struct pdf_object * page ,
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_quadratic_bezier`](../document.lm2#L99738):**
+**Call shape [`pdf_add_quadratic_bezier`](../document.lm2#L99708):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_quadratic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_width input_colour)
@@ -548,9 +548,9 @@ document\pdf\pdfgen\pdf_add_quadratic_bezier(input_pdf input_page input_x1 input
 
 **C implementation:** [pdfgen.c:1827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1827)
 
-Source: [pdfgen.h:356](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L356) · [pdfgen.h:370](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L370)
+Source: [pdfgen.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-356) · [LMX adapter: document.lm2:99683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99683) · [pdfgen.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-370) · [LMX adapter: document.lm2:99683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99683)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_add_quadratic_bezier](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L370)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:370 (pdfgen: pdf_add_quadratic_bezier)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-370) · [LMX adapter: document.lm2:99683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99683)
 
 
 <a id="method-capi_0fc9f8b49fc9e63b"></a>
@@ -579,7 +579,7 @@ int pdf_add_rectangle ( struct pdf_doc * pdf , struct pdf_object * page , float 
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_rectangle`](../document.lm2#L99855):**
+**Call shape [`pdf_add_rectangle`](../document.lm2#L99825):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
@@ -587,9 +587,9 @@ document\pdf\pdfgen\pdf_add_rectangle(input_pdf input_page input_x input_y input
 
 **C implementation:** [pdfgen.c:1956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1956)
 
-Source: [pdfgen.h:424](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L424) · [pdfgen.h:436](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L436)
+Source: [pdfgen.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-424) · [LMX adapter: document.lm2:99790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99790) · [pdfgen.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-436) · [LMX adapter: document.lm2:99790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99790)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_add_rectangle](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L436)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:436 (pdfgen: pdf_add_rectangle)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-436) · [LMX adapter: document.lm2:99790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99790)
 
 
 <a id="method-capi_61b9e555f702f33d"></a>
@@ -607,7 +607,7 @@ Add a raw 24 bit per pixel RGB buffer as an image to the document
 | `y` | `float` | Y offset to put image at |
 | `display_width` | `float` | Displayed width of image |
 | `display_height` | `float` | Displayed height of image |
-| `data` | `const_uint8_t_ptr` | RGB data to add |
+| `data` | `const: @uint8_t` | RGB data to add |
 | `width` | `uint` | width of image in pixels |
 | `height` | `uint` | height of image in pixels |
 
@@ -619,7 +619,7 @@ int pdf_add_rgb24 ( struct pdf_doc * pdf , struct pdf_object * page , float x , 
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape [`pdf_add_rgb24`](../document.lm2#L99766):**
+**Call shape [`pdf_add_rgb24`](../document.lm2#L99736):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_rgb24(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_width input_height)
@@ -627,9 +627,9 @@ document\pdf\pdfgen\pdf_add_rgb24(input_pdf input_page input_x input_y input_dis
 
 **C implementation:** [pdfgen.c:2502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-2502)
 
-Source: [pdfgen.h:541](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L541) · [pdfgen.h:554](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L554)
+Source: [pdfgen.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-541) · [LMX adapter: document.lm2:99713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99713) · [pdfgen.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-554) · [LMX adapter: document.lm2:99713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99713)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_add_rgb24](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L554)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:554 (pdfgen: pdf_add_rgb24)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-554) · [LMX adapter: document.lm2:99713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99713)
 
 
 <a id="method-capi_030ad8ee2780a076"></a>
@@ -643,7 +643,7 @@ Add a text string to the document
 |---|---|---|
 | `pdf` | `@struct_pdf_doc` | PDF document to add to |
 | `page` | `@struct_pdf_object` | Page to add object to (NULL => most recently added page) |
-| `text` | `const_char_ptr` | String to display |
+| `text` | `const: @char` | String to display |
 | `size` | `float` | Point size of the font |
 | `xoff` | `float` | X location to put it in |
 | `yoff` | `float` | Y location to put it in |
@@ -657,7 +657,7 @@ int pdf_add_text ( struct pdf_doc * pdf , struct pdf_object * page , const char 
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape [`pdf_add_text`](../document.lm2#L99565):**
+**Call shape [`pdf_add_text`](../document.lm2#L99535):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_text(input_pdf input_page input_text input_size input_xoff input_yoff input_colour)
@@ -665,9 +665,9 @@ document\pdf\pdfgen\pdf_add_text(input_pdf input_page input_text input_size inpu
 
 **C implementation:** [pdfgen.c:1338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1338)
 
-Source: [pdfgen.h:285](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L285) · [pdfgen.h:296](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L296)
+Source: [pdfgen.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-285) · [LMX adapter: document.lm2:99516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99516) · [pdfgen.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-296) · [LMX adapter: document.lm2:99516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99516)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Typography](https://en.wikipedia.org/wiki/Typography) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_add_text](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L296)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Typography](https://en.wikipedia.org/wiki/Typography) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:296 (pdfgen: pdf_add_text)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-296) · [LMX adapter: document.lm2:99516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99516)
 
 
 <a id="method-capi_8fc3a9675c1fc27c"></a>
@@ -681,7 +681,7 @@ Add a text string to the document, making it wrap if it is too long
 |---|---|---|
 | `pdf` | `@struct_pdf_doc` | PDF document to add to |
 | `page` | `@struct_pdf_object` | Page to add object to (NULL => most recently added page) |
-| `text` | `const_char_ptr` | String to display |
+| `text` | `const: @char` | String to display |
 | `size` | `float` | Point size of the font |
 | `xoff` | `float` | X location to put it in |
 | `yoff` | `float` | Y location to put it in |
@@ -698,7 +698,7 @@ int pdf_add_text_wrap ( struct pdf_doc * pdf , struct pdf_object * page , const 
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape [`pdf_add_text_wrap`](../document.lm2#L99541):**
+**Call shape [`pdf_add_text_wrap`](../document.lm2#L99511):**
 
 ```lm2
 document\pdf\pdfgen\pdf_add_text_wrap(input_pdf input_page input_text input_size input_xoff input_yoff input_colour input_wrap_width input_align input_height)
@@ -706,9 +706,9 @@ document\pdf\pdfgen\pdf_add_text_wrap(input_pdf input_page input_text input_size
 
 **C implementation:** [pdfgen.c:1675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1675)
 
-Source: [pdfgen.h:300](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L300) · [pdfgen.h:315](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L315)
+Source: [pdfgen.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-300) · [LMX adapter: document.lm2:99486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99486) · [pdfgen.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-315) · [LMX adapter: document.lm2:99486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99486)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Typography](https://en.wikipedia.org/wiki/Typography) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_add_text_wrap](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L315)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Typography](https://en.wikipedia.org/wiki/Typography) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:315 (pdfgen: pdf_add_text_wrap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-315) · [LMX adapter: document.lm2:99486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99486)
 
 
 <a id="method-capi_268c763fd31be329"></a>
@@ -730,7 +730,7 @@ struct pdf_object * pdf_append_page ( struct pdf_doc * pdf )
 
 **Result:** new page object
 
-**Call shape [`pdf_append_page`](../document.lm2#L99983):**
+**Call shape [`pdf_append_page`](../document.lm2#L99953):**
 
 ```lm2
 document\pdf\pdfgen\pdf_append_page(input_pdf)
@@ -738,9 +738,9 @@ document\pdf\pdfgen\pdf_append_page(input_pdf)
 
 **C implementation:** [pdfgen.c:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-816)
 
-Source: [pdfgen.h:251](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L251) · [pdfgen.h:256](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L256)
+Source: [pdfgen.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-251) · [LMX adapter: document.lm2:99946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99946) · [pdfgen.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-256) · [LMX adapter: document.lm2:99946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99946)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_append_page](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L256)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:256 (pdfgen: pdf_append_page)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-256) · [LMX adapter: document.lm2:99946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99946)
 
 
 <a id="method-capi_b1892ab295be00ea"></a>
@@ -760,7 +760,7 @@ void pdf_clear_err ( struct pdf_doc * pdf )
 
 **Native result:** `void`.
 
-**Call shape [`pdf_clear_err`](../document.lm2#L99992):**
+**Call shape [`pdf_clear_err`](../document.lm2#L99962):**
 
 ```lm2
 document\pdf\pdfgen\pdf_clear_err(input_pdf)
@@ -768,9 +768,9 @@ document\pdf\pdfgen\pdf_clear_err(input_pdf)
 
 **C implementation:** [pdfgen.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-574)
 
-Source: [pdfgen.h:199](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L199) · [pdfgen.h:203](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L203)
+Source: [pdfgen.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-199) · [LMX adapter: document.lm2:99957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99957) · [pdfgen.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-203) · [LMX adapter: document.lm2:99957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99957)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_clear_err](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L203)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:203 (pdfgen: pdf_clear_err)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-203) · [LMX adapter: document.lm2:99957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99957)
 
 
 <a id="method-capi_500e16312f328667"></a>
@@ -784,7 +784,7 @@ Create a new PDF object, with the given page width/height
 |---|---|---|
 | `width` | `float` | Width of the page |
 | `height` | `float` | Height of the page |
-| `info` | `@const_struct_pdf_info` | Optional information to be put into the PDF header |
+| `info` | `const: @struct_pdf_info` | Optional information to be put into the PDF header |
 
 **LMX result type:** `@struct_pdf_doc`.
 
@@ -794,7 +794,7 @@ struct pdf_doc * pdf_create ( float width , float height , const struct pdf_info
 
 **Result:** PDF document object, or NULL on failure
 
-**Call shape [`pdf_create`](../document.lm2#L99431):**
+**Call shape [`pdf_create`](../document.lm2#L99401):**
 
 ```lm2
 document\pdf\pdfgen\pdf_create(input_width input_height input_info)
@@ -802,9 +802,9 @@ document\pdf\pdfgen\pdf_create(input_width input_height input_info)
 
 **C implementation:** [pdfgen.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-686)
 
-Source: [pdfgen.h:174](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L174) · [pdfgen.h:182](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L182)
+Source: [pdfgen.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-174) · [LMX adapter: document.lm2:99390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99390) · [pdfgen.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-182) · [LMX adapter: document.lm2:99390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99390)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_create](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L182)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:182 (pdfgen: pdf_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-182) · [LMX adapter: document.lm2:99390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99390)
 
 <a id="scenario-more_data_pdfgen_page"></a>
 **Build a PDF page containing text**
@@ -860,7 +860,7 @@ void pdf_destroy ( struct pdf_doc * pdf )
 
 **Native result:** `void`.
 
-**Call shape [`pdf_destroy`](../document.lm2#L99998):**
+**Call shape [`pdf_destroy`](../document.lm2#L99968):**
 
 ```lm2
 document\pdf\pdfgen\pdf_destroy(input_pdf)
@@ -868,9 +868,9 @@ document\pdf\pdfgen\pdf_destroy(input_pdf)
 
 **C implementation:** [pdfgen.c:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-763)
 
-Source: [pdfgen.h:185](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L185) · [pdfgen.h:189](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L189)
+Source: [pdfgen.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-185) · [LMX adapter: document.lm2:99957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99957) · [pdfgen.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-189) · [LMX adapter: document.lm2:99957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99957)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_destroy](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L189)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:189 (pdfgen: pdf_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-189) · [LMX adapter: document.lm2:99957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99957)
 
 
 <a id="method-capi_fd5d2c46593ba029"></a>
@@ -882,10 +882,10 @@ Retrieve the error message if any operation fails
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@const_struct_pdf_doc` | pdf document to retrieve error message from |
+| `pdf` | `const: @struct_pdf_doc` | pdf document to retrieve error message from |
 | `errval` | `@int` | optional pointer to an integer to be set to the error code |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 const char * pdf_get_err ( const struct pdf_doc * pdf , int * errval )
@@ -893,7 +893,7 @@ const char * pdf_get_err ( const struct pdf_doc * pdf , int * errval )
 
 **Result:** NULL if no error message, string description of error otherwise
 
-**Call shape [`pdf_get_err`](../document.lm2#L99445):**
+**Call shape [`pdf_get_err`](../document.lm2#L99415):**
 
 ```lm2
 document\pdf\pdfgen\pdf_get_err(input_pdf input_errval)
@@ -901,9 +901,9 @@ document\pdf\pdfgen\pdf_get_err(input_pdf input_errval)
 
 **C implementation:** [pdfgen.c:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-563)
 
-Source: [pdfgen.h:191](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L191) · [pdfgen.h:197](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L197)
+Source: [pdfgen.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-191) · [LMX adapter: document.lm2:99406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99406) · [pdfgen.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-197) · [LMX adapter: document.lm2:99406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99406)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_get_err](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L197)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:197 (pdfgen: pdf_get_err)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-197) · [LMX adapter: document.lm2:99406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99406)
 
 
 <a id="method-capi_c6041e80ea268b49"></a>
@@ -916,8 +916,8 @@ Calculate the width of a given string in the current font
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pdf` | `@struct_pdf_doc` | PDF document |
-| `font_name` | `const_char_ptr` | Name of the font to get the width of. This must be one of the standard PDF fonts: Courier, Courier-Bold, Courier-BoldOblique, Courier-Oblique, Helvetica, Helvetica-Bold, Helvetica-BoldOblique, Helvetica-Oblique, Times-Roman, Times-Bold, Times-Italic, Times-BoldItalic, Symbol or ZapfDingbats |
-| `text` | `const_char_ptr` | Text to determine width of |
+| `font_name` | `const: @char` | Name of the font to get the width of. This must be one of the standard PDF fonts: Courier, Courier-Bold, Courier-BoldOblique, Courier-Oblique, Helvetica, Helvetica-Bold, Helvetica-BoldOblique, Helvetica-Oblique, Times-Roman, Times-Bold, Times-Italic, Times-BoldItalic, Symbol or ZapfDingbats |
+| `text` | `const: @char` | Text to determine width of |
 | `size` | `float` | Size of the text, in points |
 | `text_width` | `@float` | area to store calculated width in |
 
@@ -929,7 +929,7 @@ int pdf_get_font_text_width ( struct pdf_doc * pdf , const char * font_name , co
 
 **Result:** < 0 on failure, 0 on success
 
-**Call shape [`pdf_get_font_text_width`](../document.lm2#L99497):**
+**Call shape [`pdf_get_font_text_width`](../document.lm2#L99467):**
 
 ```lm2
 document\pdf\pdfgen\pdf_get_font_text_width(input_pdf input_font_name input_text input_size input_text_width)
@@ -937,9 +937,9 @@ document\pdf\pdfgen\pdf_get_font_text_width(input_pdf input_font_name input_text
 
 **C implementation:** [pdfgen.c:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1654)
 
-Source: [pdfgen.h:220](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L220) · [pdfgen.h:234](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L234)
+Source: [pdfgen.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-220) · [LMX adapter: document.lm2:99450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99450) · [pdfgen.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-234) · [LMX adapter: document.lm2:99450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99450)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Typography](https://en.wikipedia.org/wiki/Typography) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_get_font_text_width](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L234)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Typography](https://en.wikipedia.org/wiki/Typography) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:234 (pdfgen: pdf_get_font_text_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-234) · [LMX adapter: document.lm2:99450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99450)
 
 
 <a id="method-capi_0664010e65fe2217"></a>
@@ -951,7 +951,7 @@ Retrieves a PDF document height
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@const_struct_pdf_doc` | PDF document to get height of |
+| `pdf` | `const: @struct_pdf_doc` | PDF document to get height of |
 
 **LMX result type:** `float`.
 
@@ -961,7 +961,7 @@ float pdf_height ( const struct pdf_doc * pdf )
 
 **Result:** height of PDF document (in points)
 
-**Call shape [`pdf_height`](../document.lm2#L99964):**
+**Call shape [`pdf_height`](../document.lm2#L99934):**
 
 ```lm2
 document\pdf\pdfgen\pdf_height(input_pdf)
@@ -981,9 +981,9 @@ The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
 **C implementation:** [pdfgen.c:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-758)
 
-Source: [pdfgen.h:237](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L237) · [pdfgen.h:242](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L242)
+Source: [pdfgen.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-237) · [LMX adapter: document.lm2:99927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99927) · [pdfgen.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-242) · [LMX adapter: document.lm2:99927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99927)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_height](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L242)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:242 (pdfgen: pdf_height)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-242) · [LMX adapter: document.lm2:99927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99927)
 
 
 <a id="method-capi_6c560ee1679af1ca"></a>
@@ -1008,7 +1008,7 @@ int pdf_page_set_size ( struct pdf_doc * pdf , struct pdf_object * page , float 
 
 **Result:** < 0 on failure, 0 on success
 
-**Call shape [`pdf_page_set_size`](../document.lm2#L99620):**
+**Call shape [`pdf_page_set_size`](../document.lm2#L99590):**
 
 ```lm2
 document\pdf\pdfgen\pdf_page_set_size(input_pdf input_page input_width input_height)
@@ -1016,9 +1016,9 @@ document\pdf\pdfgen\pdf_page_set_size(input_pdf input_page input_width input_hei
 
 **C implementation:** [pdfgen.c:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-831)
 
-Source: [pdfgen.h:258](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L258) · [pdfgen.h:266](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L266)
+Source: [pdfgen.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-258) · [LMX adapter: document.lm2:99577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99577) · [pdfgen.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-266) · [LMX adapter: document.lm2:99577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99577)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_page_set_size](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L266)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:266 (pdfgen: pdf_page_set_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-266) · [LMX adapter: document.lm2:99577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99577)
 
 
 <a id="method-capi_eb75225f4319609c"></a>
@@ -1031,7 +1031,7 @@ Save the given pdf document to the supplied filename.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pdf` | `@struct_pdf_doc` | PDF document to save |
-| `filename` | `const_char_ptr` | Name of the file to store the PDF into (NULL for stdout) |
+| `filename` | `const: @char` | Name of the file to store the PDF into (NULL for stdout) |
 
 **LMX result type:** `int`.
 
@@ -1041,7 +1041,7 @@ int pdf_save ( struct pdf_doc * pdf , const char * filename )
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape [`pdf_save`](../document.lm2#L99459):**
+**Call shape [`pdf_save`](../document.lm2#L99429):**
 
 ```lm2
 document\pdf\pdfgen\pdf_save(input_pdf input_filename)
@@ -1049,9 +1049,9 @@ document\pdf\pdfgen\pdf_save(input_pdf input_filename)
 
 **C implementation:** [pdfgen.c:1130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1130)
 
-Source: [pdfgen.h:269](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L269) · [pdfgen.h:275](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L275)
+Source: [pdfgen.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-269) · [LMX adapter: document.lm2:99420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99420) · [pdfgen.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-275) · [LMX adapter: document.lm2:99420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99420)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_save](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L275)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:275 (pdfgen: pdf_save)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-275) · [LMX adapter: document.lm2:99420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99420)
 
 
 <a id="method-capi_0d0fae05dbd2b55f"></a>
@@ -1074,7 +1074,7 @@ int pdf_save_file ( struct pdf_doc * pdf , FILE * fp )
 
 **Result:** < 0 on failure, >= 0 on success
 
-**Call shape [`pdf_save_file`](../document.lm2#L99511):**
+**Call shape [`pdf_save_file`](../document.lm2#L99481):**
 
 ```lm2
 document\pdf\pdfgen\pdf_save_file(input_pdf input_fp)
@@ -1082,9 +1082,9 @@ document\pdf\pdfgen\pdf_save_file(input_pdf input_fp)
 
 **C implementation:** [pdfgen.c:1080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1080)
 
-Source: [pdfgen.h:277](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L277) · [pdfgen.h:283](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L283)
+Source: [pdfgen.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-277) · [LMX adapter: document.lm2:99472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99472) · [pdfgen.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-283) · [LMX adapter: document.lm2:99472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99472)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_save_file](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L283)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:283 (pdfgen: pdf_save_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-283) · [LMX adapter: document.lm2:99472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99472)
 
 
 <a id="method-capi_5281e01e5fb4f699"></a>
@@ -1097,7 +1097,7 @@ Sets the font to use for text objects. Default value is Times-Roman if this func
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pdf` | `@struct_pdf_doc` | PDF document to update font on |
-| `font` | `const_char_ptr` | New font to use. This must be one of the standard PDF fonts: Courier, Courier-Bold, Courier-BoldOblique, Courier-Oblique, Helvetica, Helvetica-Bold, Helvetica-BoldOblique, Helvetica-Oblique, Times-Roman, Times-Bold, Times-Italic, Times-BoldItalic, Symbol or ZapfDingbats |
+| `font` | `const: @char` | New font to use. This must be one of the standard PDF fonts: Courier, Courier-Bold, Courier-BoldOblique, Courier-Oblique, Helvetica, Helvetica-Bold, Helvetica-BoldOblique, Helvetica-Oblique, Times-Roman, Times-Bold, Times-Italic, Times-BoldItalic, Symbol or ZapfDingbats |
 
 **LMX result type:** `int`.
 
@@ -1107,7 +1107,7 @@ int pdf_set_font ( struct pdf_doc * pdf , const char * font )
 
 **Result:** < 0 on failure, 0 on success
 
-**Call shape [`pdf_set_font`](../document.lm2#L99475):**
+**Call shape [`pdf_set_font`](../document.lm2#L99445):**
 
 ```lm2
 document\pdf\pdfgen\pdf_set_font(input_pdf input_font)
@@ -1124,9 +1124,9 @@ Note: The font selection should be done before text is output, and will remain u
 
 **C implementation:** [pdfgen.c:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-789)
 
-Source: [pdfgen.h:205](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L205) · [pdfgen.h:218](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L218)
+Source: [pdfgen.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-205) · [LMX adapter: document.lm2:99433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99433) · [pdfgen.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-218) · [LMX adapter: document.lm2:99433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99433)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Typography](https://en.wikipedia.org/wiki/Typography) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_set_font](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L218)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Typography](https://en.wikipedia.org/wiki/Typography) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:218 (pdfgen: pdf_set_font)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-218) · [LMX adapter: document.lm2:99433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99433)
 
 
 <a id="method-capi_69504dbf1022ce9e"></a>
@@ -1138,7 +1138,7 @@ Retrieves a PDF document width
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@const_struct_pdf_doc` | PDF document to get width of |
+| `pdf` | `const: @struct_pdf_doc` | PDF document to get width of |
 
 **LMX result type:** `float`.
 
@@ -1148,7 +1148,7 @@ float pdf_width ( const struct pdf_doc * pdf )
 
 **Result:** width of PDF document (in points)
 
-**Call shape [`pdf_width`](../document.lm2#L99971):**
+**Call shape [`pdf_width`](../document.lm2#L99941):**
 
 ```lm2
 document\pdf\pdfgen\pdf_width(input_pdf)
@@ -1156,6 +1156,6 @@ document\pdf\pdfgen\pdf_width(input_pdf)
 
 **C implementation:** [pdfgen.c:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-753)
 
-Source: [pdfgen.h:244](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L244) · [pdfgen.h:249](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L249)
+Source: [pdfgen.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-244) · [LMX adapter: document.lm2:99927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99927) · [pdfgen.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-249) · [LMX adapter: document.lm2:99927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99927)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [Repository: pdfgen: pdf_width](https://github.com/AndreRenaud/PDFGen/blob/e75438983ab0fb66f51b2cfb71b78d038b680045/pdfgen.h#L249)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PDF](https://en.wikipedia.org/wiki/PDF) · [C source: pdfgen.h:249 (pdfgen: pdf_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=en#line-249) · [LMX adapter: document.lm2:99927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-99927)

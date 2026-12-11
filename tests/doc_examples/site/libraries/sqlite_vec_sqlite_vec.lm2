@@ -1,7 +1,7 @@
 EnableVectors:
     @db\sql\vector\sqlite_vec\sqlite3: database
     @@char: errorMessage
-    @db\sql\vector\sqlite_vec\const_sqlite3_api_routines: api
+    const: @db\sql\vector\sqlite_vec\sqlite3_api_routines: api
     return: int
     run:
         return: db\sql\vector\sqlite_vec\sqlite3_vec_init(database errorMessage api)

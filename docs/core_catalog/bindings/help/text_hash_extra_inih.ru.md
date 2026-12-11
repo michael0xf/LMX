@@ -9,7 +9,7 @@
 
 ```lm2
 ErrorLine:
-    const_char_ptr: text
+    const: @char: text
     document\config\inih\ini_handler: handler
     @: context
     return: int
@@ -46,7 +46,7 @@ ErrorLine:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `filename` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `handler` | `ini_handler` | Обработчик получения разобранных раздела, имени свойства и значения; ноль сообщает об ошибке обработки. † |
 | `user` | `@` | Контекст приложения, передаваемый обработчику свойств. † |
 
@@ -58,7 +58,7 @@ INI_API int ini_parse ( const char * filename , ini_handler handler , void * use
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ini_parse`](../document.lm2#L22729):**
+**Форма вызова [`ini_parse`](../document.lm2#L22879):**
 
 ```lm2
 document\config\inih\ini_parse(input_filename input_handler input_user)
@@ -77,9 +77,9 @@ document\config\inih\ini_parse(input_filename input_handler input_user)
 
 **Реализация C:** [ini.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-280)
 
-Источник: [ini.c:279](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L279) · [ini.h:69](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L69) · [ini.h:82](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L82)
+Источник: [ini.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-279) · [ini.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=ru#line-69) · [Адаптер LMX: document.lm2:22866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22866) · [ini.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=ru#line-82) · [Адаптер LMX: document.lm2:22866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22866)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: INI](https://ru.wikipedia.org/wiki/INI) · [Репозиторий: inih: ini_parse](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L82)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: INI](https://ru.wikipedia.org/wiki/INI) · [Исходник C: ini.h:82 (inih: ini_parse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=ru#line-82) · [Адаптер LMX: document.lm2:22866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22866)
 
 
 <a id="method-capi_9a260b6f922c351c"></a>
@@ -103,7 +103,7 @@ INI_API int ini_parse_file ( FILE * file , ini_handler handler , void * user )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ini_parse_file`](../document.lm2#L22796):**
+**Форма вызова [`ini_parse_file`](../document.lm2#L22950):**
 
 ```lm2
 document\config\inih\ini_parse_file(input_file input_handler input_user)
@@ -118,9 +118,9 @@ document\config\inih\ini_parse_file(input_file input_handler input_user)
 
 **Реализация C:** [ini.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-273)
 
-Источник: [ini.c:272](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L272) · [ini.h:84](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L84) · [ini.h:86](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L86)
+Источник: [ini.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-272) · [ini.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=ru#line-84) · [Адаптер LMX: document.lm2:22938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22938) · [ini.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=ru#line-86) · [Адаптер LMX: document.lm2:22938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22938)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: INI](https://ru.wikipedia.org/wiki/INI) · [Репозиторий: inih: ini_parse_file](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L86)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: INI](https://ru.wikipedia.org/wiki/INI) · [Исходник C: ini.h:86 (inih: ini_parse_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=ru#line-86) · [Адаптер LMX: document.lm2:22938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22938)
 
 
 <a id="method-capi_40fc52218d9c1768"></a>
@@ -145,7 +145,7 @@ INI_API int ini_parse_stream ( ini_reader reader , void * stream , ini_handler h
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ini_parse_stream`](../document.lm2#L22780):**
+**Форма вызова [`ini_parse_stream`](../document.lm2#L22933):**
 
 ```lm2
 document\config\inih\ini_parse_stream(input_reader input_stream input_handler input_user)
@@ -160,9 +160,9 @@ document\config\inih\ini_parse_stream(input_reader input_stream input_handler in
 
 **Реализация C:** [ini.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-95)
 
-Источник: [ini.c:94](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L94) · [ini.h:88](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L88) · [ini.h:91](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L91)
+Источник: [ini.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-94) · [ini.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=ru#line-88) · [Адаптер LMX: document.lm2:22919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22919) · [ini.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=ru#line-91) · [Адаптер LMX: document.lm2:22919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22919)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: INI](https://ru.wikipedia.org/wiki/INI) · [Репозиторий: inih: ini_parse_stream](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L91)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: INI](https://ru.wikipedia.org/wiki/INI) · [Исходник C: ini.h:91 (inih: ini_parse_stream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=ru#line-91) · [Адаптер LMX: document.lm2:22919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22919)
 
 
 <a id="method-capi_1117ef09b39579e4"></a>
@@ -174,7 +174,7 @@ document\config\inih\ini_parse_stream(input_reader input_stream input_handler in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `string` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `handler` | `ini_handler` | Обработчик получения разобранных раздела, имени свойства и значения; ноль сообщает об ошибке обработки. † |
 | `user` | `@` | Контекст приложения, передаваемый обработчику свойств. † |
 
@@ -186,7 +186,7 @@ INI_API int ini_parse_string ( const char * string , ini_handler handler , void 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ini_parse_string`](../document.lm2#L22744):**
+**Форма вызова [`ini_parse_string`](../document.lm2#L22895):**
 
 ```lm2
 document\config\inih\ini_parse_string(input_string input_handler input_user)
@@ -201,9 +201,9 @@ document\config\inih\ini_parse_string(input_string input_handler input_user)
 
 **Реализация C:** [ini.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-321)
 
-Источник: [ini.c:320](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L320) · [ini.h:94](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L94) · [ini.h:97](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L97)
+Источник: [ini.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-320) · [ini.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=ru#line-94) · [Адаптер LMX: document.lm2:22883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22883) · [ini.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=ru#line-97) · [Адаптер LMX: document.lm2:22883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22883)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: INI](https://ru.wikipedia.org/wiki/INI) · [Репозиторий: inih: ini_parse_string](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L97)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: INI](https://ru.wikipedia.org/wiki/INI) · [Исходник C: ini.h:97 (inih: ini_parse_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=ru#line-97) · [Адаптер LMX: document.lm2:22883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22883)
 
 <a id="scenario-more_data_ini_settings"></a>
 **Прочитать настройки INI и найти ошибочную строку**
@@ -241,7 +241,7 @@ IniSettings:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `string` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `length` | `size_t` | Число доступных входных байтов INI в переданной строке. † |
 | `handler` | `ini_handler` | Обработчик получения разобранных раздела, имени свойства и значения; ноль сообщает об ошибке обработки. † |
 | `user` | `@` | Контекст приложения, передаваемый обработчику свойств. † |
@@ -254,7 +254,7 @@ INI_API int ini_parse_string_length ( const char * string , size_t length , ini_
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ini_parse_string_length`](../document.lm2#L22762):**
+**Форма вызова [`ini_parse_string_length`](../document.lm2#L22914):**
 
 ```lm2
 document\config\inih\ini_parse_string_length(input_string input_length input_handler input_user)
@@ -283,6 +283,6 @@ if: status > 0
 
 **Реализация C:** [ini.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-326)
 
-Источник: [ini.c:325](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L325) · [ini.h:99](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L99) · [ini.h:102](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L102)
+Источник: [ini.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-325) · [ini.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:22900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22900) · [ini.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=ru#line-102) · [Адаптер LMX: document.lm2:22900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22900)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: INI](https://ru.wikipedia.org/wiki/INI) · [Репозиторий: inih: ini_parse_string_length](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L102)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: INI](https://ru.wikipedia.org/wiki/INI) · [Исходник C: ini.h:102 (inih: ini_parse_string_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=ru#line-102) · [Адаптер LMX: document.lm2:22900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22900)

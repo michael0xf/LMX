@@ -15,7 +15,7 @@ MoreSystemsCaresDnsPacket:
         Standard\assert(net\dns\cares\ares_dns_write(query @wire @size) = CaresNative\ARES_SUCCESS() && size > 12)
         Standard\assert(net\dns\cares\ares_dns_parse(wire size 0 @parsed) = CaresNative\ARES_SUCCESS())
         Standard\assert(net\dns\cares\ares_dns_record_get_id(parsed) = 0x1234 && net\dns\cares\ares_dns_record_query_cnt(parsed) = 1)
-        const_char_ptr: name 0
+        @char: name 0
         net\dns\cares\ares_dns_rec_type_t: type
         net\dns\cares\ares_dns_class_t: category
         Standard\assert(net\dns\cares\ares_dns_record_query_get(parsed 0 @name @type @category) = CaresNative\ARES_SUCCESS())

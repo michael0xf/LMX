@@ -12,10 +12,10 @@ A path can be split into a root, directory and name, joined with another part or
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6423) | Memory, strings, containers, files and system services. |
-| whereami | [Help](../../docs/core_catalog/bindings/extras_whereami.help.lm2) · [Example](../../docs/core_catalog/bindings/help/extras_whereami.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6632) | Discover the current executable or module path using the selected host implementation. |
-| tinydir | [Help](../../docs/core_catalog/bindings/systems_tinydir.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_tinydir.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6499) | Directory traversal and file-property queries. |
-| cwalk | [Help](../../docs/core_catalog/bindings/text_paths_cwalk.help.lm2) · [Example](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L5999) | Filesystem-independent path manipulation handles roots, separators and dot segments without opening files. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6387) | Memory, strings, containers, files and system services. |
+| whereami | [Help](../../docs/core_catalog/bindings/extras_whereami.help.lm2) · [Example](../../docs/core_catalog/bindings/help/extras_whereami.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6591) | Discover the current executable or module path using the selected host implementation. |
+| tinydir | [Help](../../docs/core_catalog/bindings/systems_tinydir.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_tinydir.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6463) | Directory traversal and file-property queries. |
+| cwalk | [Help](../../docs/core_catalog/bindings/text_paths_cwalk.help.lm2) · [Example](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#example) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L5973) | Filesystem-independent path manipulation handles roots, separators and dot segments without opening files. |
 
 ## Contents
 
@@ -36,14 +36,14 @@ Parsing extracts the root, directory, name and extension without reading file co
 | `basename`, `extension`, `length` | basename and extension receive a pointer into path; length receives the matched portion's byte length. A cwalk extension starts with the dot; use its outputs only when true is returned. get_dirname and get_root write the length of a leading path portion to length. The extracted portion is not necessarily NUL-terminated at its boundary. |
 | `segment` | The cwalk traversal structure: get_first_segment/get_last_segment fill it from path; get_next_segment/get_previous_segment advance its position. get_segment_type reads the selected segment; change_segment uses its source path and selected portion. |
 
-- [`os\path\cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L6196)
+- [`os\path\cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L6160)
 
   Changes the basename of a file path.
 
   **Result:** Returns the size which the complete new path would have if it was
   not truncated.
 
-  **Call shape [`cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L6196):**
+  **Call shape [`cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L6160):**
 
   ```lm2
   os\path\cwalk\cwk_path_change_basename(input_path input_new_basename input_buffer input_buffer_size)
@@ -63,20 +63,20 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-972)
 
-  Source: [cwalk.h:231](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L231) · [cwalk.h:249](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L249)
+  Source: [cwalk.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-231) · [LMX adapter: os.lm2:6147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6147) · [cwalk.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-249) · [LMX adapter: os.lm2:6147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6147)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_69c121dbf7dbe341).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_change_basename](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L249)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:249 (cwalk: cwk_path_change_basename)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-249) · [LMX adapter: os.lm2:6147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6147)
 
-- [`os\path\cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L6213)
+- [`os\path\cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L6177)
 
   Changes the extension of a file path.
 
   **Result:** Returns the total size which the output would have if it was not
   truncated.
 
-  **Call shape [`cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L6213):**
+  **Call shape [`cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L6177):**
 
   ```lm2
   os\path\cwalk\cwk_path_change_extension(input_path input_new_extension input_buffer input_buffer_size)
@@ -98,11 +98,11 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1075)
 
-  Source: [cwalk.h:294](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L294) · [cwalk.h:315](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L315)
+  Source: [cwalk.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-294) · [LMX adapter: os.lm2:6164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6164) · [cwalk.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-315) · [LMX adapter: os.lm2:6164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6164)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_a8bd7373d7c02b53).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_change_extension](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L315)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:315 (cwalk: cwk_path_change_extension)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-315) · [LMX adapter: os.lm2:6164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6164)
 
   <a id="scenario-data_path_extension"></a>
   **Change an output file extension**
@@ -120,7 +120,7 @@ Parsing extracts the root, directory, name and extension without reading file co
           []char: sourcePath "archive/report.csv\0"
           []char: newExtension ".json\0"
           @char: output Standard\malloc(128)
-          const_char_ptr: extension 0
+          @char: extension 0
           size_t: length 0
           Standard\assert(output != 0)
           os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
@@ -137,13 +137,13 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_extension.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_extension.lm3&lang=en&ref=main#line-1)
 
-- [`os\path\cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L6230)
+- [`os\path\cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L6194)
 
   Changes the root of a path.
 
   **Result:** Returns the total amount of characters of the new path.
 
-  **Call shape [`cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L6230):**
+  **Call shape [`cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L6194):**
 
   ```lm2
   os\path\cwalk\cwk_path_change_root(input_path input_new_root input_buffer input_buffer_size)
@@ -163,20 +163,20 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-895)
 
-  Source: [cwalk.h:171](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L171) · [cwalk.h:188](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L188)
+  Source: [cwalk.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-171) · [LMX adapter: os.lm2:6181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6181) · [cwalk.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-188) · [LMX adapter: os.lm2:6181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6181)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_723ee1a29966d7d8).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_change_root](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L188)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:188 (cwalk: cwk_path_change_root)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-188) · [LMX adapter: os.lm2:6181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6181)
 
-- [`os\path\cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L6321)
+- [`os\path\cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L6285)
 
   Changes the content of a segment.
 
   **Result:** Returns the total size which would have been written if the output
   was not truncated.
 
-  **Call shape [`cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L6321):**
+  **Call shape [`cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L6285):**
 
   ```lm2
   os\path\cwalk\cwk_path_change_segment(input_segment input_value input_buffer input_buffer_size)
@@ -196,17 +196,17 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:1361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1361)
 
-  Source: [cwalk.h:426](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L426) · [cwalk.h:443](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L443)
+  Source: [cwalk.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-426) · [LMX adapter: os.lm2:6272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6272) · [cwalk.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-443) · [LMX adapter: os.lm2:6272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6272)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_8ee943a741172dff).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_change_segment](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L443)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:443 (cwalk: cwk_path_change_segment)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-443) · [LMX adapter: os.lm2:6272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6272)
 
-- [`os\path\cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L6112)
+- [`os\path\cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L6076)
 
   Gets the basename of a file path.
 
-  **Call shape [`cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L6112):**
+  **Call shape [`cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L6076):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_basename(input_path input_basename input_length)
@@ -226,17 +226,17 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-947)
 
-  Source: [cwalk.h:213](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L213) · [cwalk.h:228](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L228)
+  Source: [cwalk.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-213) · [LMX adapter: os.lm2:6067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6067) · [cwalk.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-228) · [LMX adapter: os.lm2:6067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6067)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_f6ccd4486c2de713).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_basename](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L228)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:228 (cwalk: cwk_path_get_basename)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-228) · [LMX adapter: os.lm2:6067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6067)
 
-- [`os\path\cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L6274)
+- [`os\path\cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L6238)
 
   Gets the dirname of a file path.
 
-  **Call shape [`cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L6274):**
+  **Call shape [`cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L6238):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_dirname(input_path input_length)
@@ -254,19 +254,19 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1021)
 
-  Source: [cwalk.h:252](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L252) · [cwalk.h:263](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L263)
+  Source: [cwalk.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-252) · [LMX adapter: os.lm2:6231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6231) · [cwalk.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-263) · [LMX adapter: os.lm2:6231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6231)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_1c7dbb91c503421f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_dirname](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L263)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:263 (cwalk: cwk_path_get_dirname)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-263) · [LMX adapter: os.lm2:6231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6231)
 
-- [`os\path\cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L6127)
+- [`os\path\cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L6091)
 
   Gets the extension of a file path.
 
   **Result:** Returns true if an extension is found or false otherwise.
 
-  **Call shape [`cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L6127):**
+  **Call shape [`cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L6091):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_extension(input_path input_extension input_length)
@@ -286,19 +286,19 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:1038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1038)
 
-  Source: [cwalk.h:265](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L265) · [cwalk.h:280](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L280)
+  Source: [cwalk.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-265) · [LMX adapter: os.lm2:6080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6080) · [cwalk.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-280) · [LMX adapter: os.lm2:6080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_490390dac14bebc0).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_extension](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L280)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:280 (cwalk: cwk_path_get_extension)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-280) · [LMX adapter: os.lm2:6080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6080)
 
-- [`os\path\cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L6295)
+- [`os\path\cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L6259)
 
   Gets the first segment of a path.
 
   **Result:** Returns true if there is a segment or false if there is none.
 
-  **Call shape [`cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L6295):**
+  **Call shape [`cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L6259):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_first_segment(input_path input_segment)
@@ -315,19 +315,19 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:1227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1227)
 
-  Source: [cwalk.h:357](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L357) · [cwalk.h:368](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L368)
+  Source: [cwalk.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-357) · [LMX adapter: os.lm2:6250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6250) · [cwalk.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-368) · [LMX adapter: os.lm2:6250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6250)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_a3ed9c04ac6e8da5).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_first_segment](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L368)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:368 (cwalk: cwk_path_get_first_segment)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-368) · [LMX adapter: os.lm2:6250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6250)
 
-- [`os\path\cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L6303)
+- [`os\path\cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L6267)
 
   Gets the last segment of the path.
 
   **Result:** Returns true if there is a segment or false if there is none.
 
-  **Call shape [`cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L6303):**
+  **Call shape [`cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L6267):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_last_segment(input_path input_segment)
@@ -346,19 +346,19 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:1242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1242)
 
-  Source: [cwalk.h:371](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L371) · [cwalk.h:384](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L384)
+  Source: [cwalk.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-371) · [LMX adapter: os.lm2:6250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6250) · [cwalk.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-384) · [LMX adapter: os.lm2:6250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6250)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_d21933e8977a4e19).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_last_segment](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L384)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:384 (cwalk: cwk_path_get_last_segment)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-384) · [LMX adapter: os.lm2:6250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6250)
 
-- [`os\path\cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L6356)
+- [`os\path\cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L6320)
 
   Advances to the next segment.
 
   **Result:** Returns true if another segment was found or false otherwise.
 
-  **Call shape [`cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L6356):**
+  **Call shape [`cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L6320):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_next_segment(input_segment)
@@ -375,20 +375,20 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1261)
 
-  Source: [cwalk.h:387](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L387) · [cwalk.h:397](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L397)
+  Source: [cwalk.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-387) · [LMX adapter: os.lm2:6313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6313) · [cwalk.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-397) · [LMX adapter: os.lm2:6313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_6cdac48814727d0f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_next_segment](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L397)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:397 (cwalk: cwk_path_get_next_segment)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-397) · [LMX adapter: os.lm2:6313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6313)
 
-- [`os\path\cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L6363)
+- [`os\path\cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L6327)
 
   Moves to the previous segment.
 
   **Result:** Returns true if there is a segment before this one or false
   otherwise.
 
-  **Call shape [`cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L6363):**
+  **Call shape [`cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L6327):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_previous_segment(input_segment)
@@ -405,17 +405,17 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1299)
 
-  Source: [cwalk.h:399](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L399) · [cwalk.h:410](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L410)
+  Source: [cwalk.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-399) · [LMX adapter: os.lm2:6313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6313) · [cwalk.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-410) · [LMX adapter: os.lm2:6313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_a367a53e0140b6f9).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_previous_segment](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L410)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:410 (cwalk: cwk_path_get_previous_segment)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-410) · [LMX adapter: os.lm2:6313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6313)
 
-- [`os\path\cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L6281)
+- [`os\path\cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L6245)
 
   Determines the root of a path.
 
-  **Call shape [`cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L6281):**
+  **Call shape [`cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L6245):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_root(input_path input_length)
@@ -432,19 +432,19 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-884)
 
-  Source: [cwalk.h:159](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L159) · [cwalk.h:169](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L169)
+  Source: [cwalk.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-159) · [LMX adapter: os.lm2:6231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6231) · [cwalk.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-169) · [LMX adapter: os.lm2:6231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6231)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_ca73545fb5618350).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_root](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L169)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:169 (cwalk: cwk_path_get_root)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-169) · [LMX adapter: os.lm2:6231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6231)
 
-- [`os\path\cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L6344)
+- [`os\path\cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L6308)
 
   Gets the type of the submitted path segment.
 
   **Result:** Returns the type of the segment.
 
-  **Call shape [`cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L6344):**
+  **Call shape [`cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L6308):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_segment_type(input_segment)
@@ -462,19 +462,19 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1330)
 
-  Source: [cwalk.h:412](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L412) · [cwalk.h:423](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L423)
+  Source: [cwalk.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-412) · [LMX adapter: os.lm2:6301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6301) · [cwalk.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-423) · [LMX adapter: os.lm2:6301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6301)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_ba6c3f7205f18531).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_segment_type](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L423)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:423 (cwalk: cwk_path_get_segment_type)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-423) · [LMX adapter: os.lm2:6301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6301)
 
-- [`os\path\cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L6033)
+- [`os\path\cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L6007)
 
   Determines whether the file path has an extension.
 
   **Result:** Returns true if the path has an extension or false otherwise.
 
-  **Call shape [`cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L6033):**
+  **Call shape [`cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L6007):**
 
   ```lm2
   os\path\cwalk\cwk_path_has_extension(input_path)
@@ -504,43 +504,43 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **C implementation:** [cwalk.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1066)
 
-  Source: [cwalk.h:283](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L283) · [cwalk.h:292](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L292)
+  Source: [cwalk.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-283) · [LMX adapter: os.lm2:6000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6000) · [cwalk.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-292) · [LMX adapter: os.lm2:6000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6000)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_3b21db6a7aba0a1a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_has_extension](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L292)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:292 (cwalk: cwk_path_has_extension)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-292) · [LMX adapter: os.lm2:6000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6000)
 
-- [`os\path\path_extension`](../../docs/core_catalog/bindings/os.lm2#L6446)
+- [`os\path\path_extension`](../../docs/core_catalog/bindings/os.lm2#L6410)
 
-  **Call shape [`gb_path_extension`](../../docs/core_catalog/bindings/os.lm2#L6446):**
+  **Call shape [`gb_path_extension`](../../docs/core_catalog/bindings/os.lm2#L6410):**
 
   ```lm2
   os\path\gb\path_extension(input_path)
   ```
 
-  **Implementation in header:** [gb.h:8107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8107)
+  **Implementation in header:** [gb.h:8107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8107) · [LMX adapter: os.lm2:6400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6400)
 
-  Source: [gb.h:2076](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2076)
+  Source: [gb.h:2076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2076) · [LMX adapter: os.lm2:6400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6400)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_59646a54d139ce76).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_path_extension](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2076)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2076 (gb: gb_path_extension)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2076) · [LMX adapter: os.lm2:6400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6400)
 
-- [`os\path\path_is_root`](../../docs/core_catalog/bindings/os.lm2#L6465)
+- [`os\path\path_is_root`](../../docs/core_catalog/bindings/os.lm2#L6429)
 
-  **Call shape [`gb_path_is_root`](../../docs/core_catalog/bindings/os.lm2#L6465):**
+  **Call shape [`gb_path_is_root`](../../docs/core_catalog/bindings/os.lm2#L6429):**
 
   ```lm2
   os\path\gb\path_is_root(input_path)
   ```
 
-  **Implementation in header:** [gb.h:8089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8089)
+  **Implementation in header:** [gb.h:8089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8089) · [LMX adapter: os.lm2:6414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6414)
 
-  Source: [gb.h:2074](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2074)
+  Source: [gb.h:2074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2074) · [LMX adapter: os.lm2:6414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6414)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_250eecade7aaaa9f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_path_is_root](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2074)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2074 (gb: gb_path_is_root)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2074) · [LMX adapter: os.lm2:6414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6414)
 
 <a id="purpose-compose"></a>
 ## Joining and normalization
@@ -553,13 +553,13 @@ Joining respects a path root, while normalization simplifies its textual compone
 | `path_a`, `path_b`, `paths` | join combines the two strings path_a and path_b; join_multiple takes a paths array terminated by a NULL pointer. Each path string is NUL-terminated. |
 | `buffer`, `buffer_size` | The output buffer and its byte capacity including room for NUL. The return value is the complete result length excluding NUL; compare it with buffer_size to detect truncation. Storing the complete result requires one byte more than the returned length. |
 
-- [`os\path\cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L6162)
+- [`os\path\cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L6126)
 
   Generates an absolute path based on a base.
 
   **Result:** Returns the total amount of characters of the new absolute path.
 
-  **Call shape [`cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L6162):**
+  **Call shape [`cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L6126):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_absolute(input_base input_path input_buffer input_buffer_size)
@@ -581,19 +581,19 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   **C implementation:** [cwalk.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-681)
 
-  Source: [cwalk.h:74](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L74) · [cwalk.h:93](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L93)
+  Source: [cwalk.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-74) · [LMX adapter: os.lm2:6113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6113) · [cwalk.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-93) · [LMX adapter: os.lm2:6113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6113)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_216201e0298dc98c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_absolute](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L93)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:93 (cwalk: cwk_path_get_absolute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-93) · [LMX adapter: os.lm2:6113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6113)
 
-- [`os\path\cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L6145)
+- [`os\path\cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L6109)
 
   Generates a relative path based on a base.
 
   **Result:** Returns the total amount of characters of the full path.
 
-  **Call shape [`cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L6145):**
+  **Call shape [`cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L6109):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_relative(input_base_directory input_path input_buffer input_buffer_size)
@@ -614,11 +614,11 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   **C implementation:** [cwalk.c:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-753)
 
-  Source: [cwalk.h:96](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L96) · [cwalk.h:114](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L114)
+  Source: [cwalk.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-96) · [LMX adapter: os.lm2:6096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6096) · [cwalk.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-114) · [LMX adapter: os.lm2:6096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6096)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_8bdafbb7f8f05bcb).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_relative](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L114)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:114 (cwalk: cwk_path_get_relative)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-114) · [LMX adapter: os.lm2:6096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6096)
 
   <a id="scenario-data_path_relative"></a>
   **Construct a relative link**
@@ -654,13 +654,13 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_relative.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_relative.lm3&lang=en&ref=main#line-1)
 
-- [`os\path\cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6040)
+- [`os\path\cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6014)
 
   Determine whether the path is absolute or not.
 
   **Result:** Returns true if the path is absolute or false otherwise.
 
-  **Call shape [`cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6040):**
+  **Call shape [`cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6014):**
 
   ```lm2
   os\path\cwalk\cwk_path_is_absolute(input_path)
@@ -690,19 +690,19 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   **C implementation:** [cwalk.c:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-929)
 
-  Source: [cwalk.h:191](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L191) · [cwalk.h:200](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L200)
+  Source: [cwalk.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-191) · [LMX adapter: os.lm2:6000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6000) · [cwalk.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-200) · [LMX adapter: os.lm2:6000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6000)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_57429dc8c975e83d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_is_absolute](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L200)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:200 (cwalk: cwk_path_is_absolute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-200) · [LMX adapter: os.lm2:6000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6000)
 
-- [`os\path\cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6047)
+- [`os\path\cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6021)
 
   Determine whether the path is relative or not.
 
   **Result:** Returns true if the path is relative or false otherwise.
 
-  **Call shape [`cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6047):**
+  **Call shape [`cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6021):**
 
   ```lm2
   os\path\cwalk\cwk_path_is_relative(input_path)
@@ -718,19 +718,19 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   **C implementation:** [cwalk.c:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-941)
 
-  Source: [cwalk.h:202](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L202) · [cwalk.h:211](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L211)
+  Source: [cwalk.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-202) · [LMX adapter: os.lm2:6000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6000) · [cwalk.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-211) · [LMX adapter: os.lm2:6000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6000)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_373e6cb7184a409a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_is_relative](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L211)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:211 (cwalk: cwk_path_is_relative)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-211) · [LMX adapter: os.lm2:6000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6000)
 
-- [`os\path\cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L6179)
+- [`os\path\cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L6143)
 
   Joins two paths together.
 
   **Result:** Returns the total amount of characters of the full, combined path.
 
-  **Call shape [`cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L6179):**
+  **Call shape [`cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L6143):**
 
   ```lm2
   os\path\cwalk\cwk_path_join(input_path_a input_path_b input_buffer input_buffer_size)
@@ -752,19 +752,19 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   **C implementation:** [cwalk.c:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-860)
 
-  Source: [cwalk.h:117](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L117) · [cwalk.h:135](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L135)
+  Source: [cwalk.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-117) · [LMX adapter: os.lm2:6130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6130) · [cwalk.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-135) · [LMX adapter: os.lm2:6130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6130)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_56b69d2109e12f89).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_join](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L135)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:135 (cwalk: cwk_path_join)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-135) · [LMX adapter: os.lm2:6130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6130)
 
-- [`os\path\cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L6246)
+- [`os\path\cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L6210)
 
   Joins multiple paths together.
 
   **Result:** Returns the total amount of characters of the full, combined path.
 
-  **Call shape [`cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L6246):**
+  **Call shape [`cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L6210):**
 
   ```lm2
   os\path\cwalk\cwk_path_join_multiple(input_paths input_buffer input_buffer_size)
@@ -787,20 +787,20 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   **C implementation:** [cwalk.c:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-876)
 
-  Source: [cwalk.h:138](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L138) · [cwalk.h:156](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L156)
+  Source: [cwalk.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-138) · [LMX adapter: os.lm2:6199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6199) · [cwalk.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-156) · [LMX adapter: os.lm2:6199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6199)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_981e5c75a2c15d7d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_join_multiple](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L156)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:156 (cwalk: cwk_path_join_multiple)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-156) · [LMX adapter: os.lm2:6199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6199)
 
-- [`os\path\cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L6262)
+- [`os\path\cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L6226)
 
   Creates a normalized version of the path.
 
   **Result:** The size which the complete normalized path has if it was not
   truncated.
 
-  **Call shape [`cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L6262):**
+  **Call shape [`cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L6226):**
 
   ```lm2
   os\path\cwalk\cwk_path_normalize(input_path input_buffer input_buffer_size)
@@ -826,11 +826,11 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   **C implementation:** [cwalk.c:1146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1146)
 
-  Source: [cwalk.h:318](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L318) · [cwalk.h:340](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L340)
+  Source: [cwalk.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-318) · [LMX adapter: os.lm2:6215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6215) · [cwalk.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-340) · [LMX adapter: os.lm2:6215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6215)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_1470bbef0221734d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_normalize](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L340)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:340 (cwalk: cwk_path_normalize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-340) · [LMX adapter: os.lm2:6215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6215)
 
   <a id="scenario-data_path_normalize"></a>
   **Normalize a path**
@@ -861,37 +861,37 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_normalize.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_normalize.lm3&lang=en&ref=main#line-1)
 
-- [`os\path\path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6455)
+- [`os\path\path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6419)
 
-  **Call shape [`gb_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6455):**
+  **Call shape [`gb_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6419):**
 
   ```lm2
   os\path\gb\path_is_absolute(input_path)
   ```
 
-  **Implementation in header:** [gb.h:8074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8074)
+  **Implementation in header:** [gb.h:8074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8074) · [LMX adapter: os.lm2:6414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6414)
 
-  Source: [gb.h:2072](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2072)
+  Source: [gb.h:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2072) · [LMX adapter: os.lm2:6414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6414)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_c9b0aa026bb86e6c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_path_is_absolute](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2072)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2072 (gb: gb_path_is_absolute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2072) · [LMX adapter: os.lm2:6414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6414)
 
-- [`os\path\path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6460)
+- [`os\path\path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6424)
 
-  **Call shape [`gb_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6460):**
+  **Call shape [`gb_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6424):**
 
   ```lm2
   os\path\gb\path_is_relative(input_path)
   ```
 
-  **Implementation in header:** [gb.h:8087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8087)
+  **Implementation in header:** [gb.h:8087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8087) · [LMX adapter: os.lm2:6414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6414)
 
-  Source: [gb.h:2073](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2073)
+  Source: [gb.h:2073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2073) · [LMX adapter: os.lm2:6414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6414)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a69b55a5b09feb5f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_path_is_relative](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2073)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2073 (gb: gb_path_is_relative)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2073) · [LMX adapter: os.lm2:6414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6414)
 
 <a id="example-capi_1470bbef0221734d"></a>
 ### LMX example · `cwk_path_normalize`
@@ -900,7 +900,7 @@ Use Unix path rules. Provide C string `/a/./b/../c` and a separate eight-byte ou
 
 ```lm2
 SimplifyPath:
-    const_char_ptr: path
+    const: @char: path
     @char: buffer
     return: size_t
     run:
@@ -934,13 +934,13 @@ This group combines path comparison with queries about actual files or directori
 | `out`, `capacity` | The whereami buffer and its byte capacity. First call with out = NULL and capacity = 0 to obtain the path length; allocate length + 1 bytes, call again, and append NUL yourself. whereami does not append NUL. The return value is the length excluding NUL, or -1 on failure. |
 | `dirname_length` | An optional whereami output pointer for the directory portion's length. It is filled only when capacity is sufficient; NULL means the length is not needed. |
 
-- [`os\path\cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L6011)
+- [`os\path\cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L5985)
 
   Finds common portions in two paths.
 
   **Result:** Returns the number of characters which are common in the base path.
 
-  **Call shape [`cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L6011):**
+  **Call shape [`cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L5985):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_intersection(input_path_base input_path_other)
@@ -957,19 +957,19 @@ This group combines path comparison with queries about actual files or directori
 
   **C implementation:** [cwalk.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1158)
 
-  Source: [cwalk.h:343](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L343) · [cwalk.h:354](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L354)
+  Source: [cwalk.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-343) · [LMX adapter: os.lm2:5976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5976) · [cwalk.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-354) · [LMX adapter: os.lm2:5976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5976)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_4a01ef7cfcfaeab9).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_intersection](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L354)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:354 (cwalk: cwk_path_get_intersection)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-354) · [LMX adapter: os.lm2:5976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5976)
 
-- [`os\path\cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L6332)
+- [`os\path\cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L6296)
 
   Gets the path style configuration.
 
   **Result:** Returns the current path style configuration.
 
-  **Call shape [`cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L6332):**
+  **Call shape [`cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L6296):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_style()
@@ -985,19 +985,19 @@ This group combines path comparison with queries about actual files or directori
 
   **C implementation:** [cwalk.c:1475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1475)
 
-  Source: [cwalk.h:484](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L484) · [cwalk.h:492](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L492)
+  Source: [cwalk.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-484) · [LMX adapter: os.lm2:6289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6289) · [cwalk.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-492) · [LMX adapter: os.lm2:6289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6289)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_825eaee5cbc088aa).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_style](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L492)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:492 (cwalk: cwk_path_get_style)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-492) · [LMX adapter: os.lm2:6289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6289)
 
-- [`os\path\cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L6022)
+- [`os\path\cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L5996)
 
   Guesses the path style.
 
   **Result:** Returns the style which is most likely used for the path.
 
-  **Call shape [`cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L6022):**
+  **Call shape [`cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L5996):**
 
   ```lm2
   os\path\cwalk\cwk_path_guess_style(input_path)
@@ -1014,19 +1014,19 @@ This group combines path comparison with queries about actual files or directori
 
   **C implementation:** [cwalk.c:1414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1414)
 
-  Source: [cwalk.h:459](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L459) · [cwalk.h:469](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L469)
+  Source: [cwalk.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-459) · [LMX adapter: os.lm2:5989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5989) · [cwalk.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-469) · [LMX adapter: os.lm2:5989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5989)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_3c35b8300cc05418).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_guess_style](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L469)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:469 (cwalk: cwk_path_guess_style)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-469) · [LMX adapter: os.lm2:5989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5989)
 
-- [`os\path\cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L6058)
+- [`os\path\cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L6032)
 
   Checks whether the submitted pointer points to a separator.
 
   **Result:** Returns true if it is a separator, or false otherwise.
 
-  **Call shape [`cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L6058):**
+  **Call shape [`cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L6032):**
 
   ```lm2
   os\path\cwalk\cwk_path_is_separator(input_str)
@@ -1058,17 +1058,17 @@ This group combines path comparison with queries about actual files or directori
 
   **C implementation:** [cwalk.c:1344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1344)
 
-  Source: [cwalk.h:446](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L446) · [cwalk.h:457](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L457)
+  Source: [cwalk.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-446) · [LMX adapter: os.lm2:6025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6025) · [cwalk.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-457) · [LMX adapter: os.lm2:6025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6025)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_670ea66024d36ce0).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_is_separator](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L457)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:457 (cwalk: cwk_path_is_separator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-457) · [LMX adapter: os.lm2:6025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6025)
 
-- [`os\path\cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L6088)
+- [`os\path\cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L6052)
 
   Configures which path style is used.
 
-  **Call shape [`cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L6088):**
+  **Call shape [`cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L6052):**
 
   ```lm2
   os\path\cwalk\cwk_path_set_style(input_style)
@@ -1087,45 +1087,45 @@ This group combines path comparison with queries about actual files or directori
 
   **C implementation:** [cwalk.c:1467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1467)
 
-  Source: [cwalk.h:471](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L471) · [cwalk.h:482](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L482)
+  Source: [cwalk.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-471) · [LMX adapter: os.lm2:6047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6047) · [cwalk.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-482) · [LMX adapter: os.lm2:6047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6047)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_037b944d5b838ad2).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_set_style](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L482)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:482 (cwalk: cwk_path_set_style)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-482) · [LMX adapter: os.lm2:6047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6047)
 
-- [`os\path\path_base_name`](../../docs/core_catalog/bindings/os.lm2#L6441)
+- [`os\path\path_base_name`](../../docs/core_catalog/bindings/os.lm2#L6405)
 
-  **Call shape [`gb_path_base_name`](../../docs/core_catalog/bindings/os.lm2#L6441):**
+  **Call shape [`gb_path_base_name`](../../docs/core_catalog/bindings/os.lm2#L6405):**
 
   ```lm2
   os\path\gb\path_base_name(input_path)
   ```
 
-  **Implementation in header:** [gb.h:8100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8100)
+  **Implementation in header:** [gb.h:8100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8100) · [LMX adapter: os.lm2:6400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6400)
 
-  Source: [gb.h:2075](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2075)
+  Source: [gb.h:2075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2075) · [LMX adapter: os.lm2:6400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6400)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_cef96ba1ccdeae90).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_path_base_name](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2075)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2075 (gb: gb_path_base_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2075) · [LMX adapter: os.lm2:6400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6400)
 
-- [`os\path\path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L6487)
+- [`os\path\path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L6451)
 
-  **Call shape [`gb_path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L6487):**
+  **Call shape [`gb_path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L6451):**
 
   ```lm2
   os\path\gb\path_get_full_name(input_a input_path)
   ```
 
-  **Implementation in header:** [gb.h:8120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8120)
+  **Implementation in header:** [gb.h:8120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8120) · [LMX adapter: os.lm2:6444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6444)
 
-  Source: [gb.h:2077](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2077)
+  Source: [gb.h:2077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2077) · [LMX adapter: os.lm2:6444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6444)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_cf6a39c5d0630973).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_path_get_full_name](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2077)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2077 (gb: gb_path_get_full_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2077) · [LMX adapter: os.lm2:6444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6444)
 
-- [`os\path\tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L6594)
+- [`os\path\tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L6553)
 
   **Upstream usage excerpt:**
 
@@ -1142,21 +1142,21 @@ This group combines path comparison with queries about actual files or directori
 
   Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
-  **Call shape [`tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L6594):**
+  **Call shape [`tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L6553):**
 
   ```lm2
   os\path\tinydir\tinydir_close(input_dir)
   ```
 
-  **Implementation in header:** [tinydir.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-424)
+  **Implementation in header:** [tinydir.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-424) · [LMX adapter: os.lm2:6549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6549)
 
-  Source: [tinydir.h:242](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L242) · [random_access_sample.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/random_access_sample.c#L32)
+  Source: [tinydir.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-242) · [LMX adapter: os.lm2:6549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6549) · [random_access_sample.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Frandom_access_sample.c&lang=en#line-32)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_2585a83e8ccbd515).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_close](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L242)
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [C source: tinydir.h:242 (tinydir: tinydir_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-242) · [LMX adapter: os.lm2:6549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6549)
 
-- [`os\path\tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L6576)
+- [`os\path\tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L6535)
 
   **Upstream usage excerpt:**
 
@@ -1178,19 +1178,19 @@ This group combines path comparison with queries about actual files or directori
 
   Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
-  **Call shape [`tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L6576):**
+  **Call shape [`tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L6535):**
 
   ```lm2
   os\path\tinydir\tinydir_file_open(input_file input_path)
   ```
 
-  **Implementation in header:** [tinydir.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-640)
+  **Implementation in header:** [tinydir.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-640) · [LMX adapter: os.lm2:6527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6527)
 
-  Source: [tinydir.h:254](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L254) · [file_open_sample.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/file_open_sample.c#L12)
+  Source: [tinydir.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-254) · [LMX adapter: os.lm2:6527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6527) · [file_open_sample.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Ffile_open_sample.c&lang=en#line-12)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_e12a950a0a52ddda).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_file_open](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L254)
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [C source: tinydir.h:254 (tinydir: tinydir_file_open)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-254) · [LMX adapter: os.lm2:6527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6527)
 
   <a id="scenario-more_systems_tinydir_file"></a>
   **Read the name and extension of an existing file**
@@ -1221,7 +1221,7 @@ This group combines path comparison with queries about actual files or directori
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinydir_file.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinydir_file.lm3&lang=en&ref=main#line-1)
 
-- [`os\path\tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L6586)
+- [`os\path\tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L6545)
 
   **Upstream usage excerpt:**
 
@@ -1243,21 +1243,21 @@ This group combines path comparison with queries about actual files or directori
 
   Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
-  **Call shape [`tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L6586):**
+  **Call shape [`tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L6545):**
 
   ```lm2
   os\path\tinydir\tinydir_next(input_dir)
   ```
 
-  **Implementation in header:** [tinydir.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-457)
+  **Implementation in header:** [tinydir.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-457) · [LMX adapter: os.lm2:6540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6540)
 
-  Source: [tinydir.h:245](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L245) · [iterate_sample.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/iterate_sample.c#L29)
+  Source: [tinydir.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-245) · [LMX adapter: os.lm2:6540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6540) · [iterate_sample.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Fiterate_sample.c&lang=en#line-29)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_9bd6fd5a2929cd21).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_next](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L245)
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [C source: tinydir.h:245 (tinydir: tinydir_next)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-245) · [LMX adapter: os.lm2:6540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6540)
 
-- [`os\path\tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L6546)
+- [`os\path\tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L6504)
 
   declarations
 
@@ -1281,21 +1281,21 @@ This group combines path comparison with queries about actual files or directori
 
   Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
-  **Call shape [`tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L6546):**
+  **Call shape [`tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L6504):**
 
   ```lm2
   os\path\tinydir\tinydir_open(input_dir input_path)
   ```
 
-  **Implementation in header:** [tinydir.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-270)
+  **Implementation in header:** [tinydir.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-270) · [LMX adapter: os.lm2:6496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6496)
 
-  Source: [tinydir.h:235](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L235) · [tinydir.h:238](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L238)
+  Source: [tinydir.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-235) · [LMX adapter: os.lm2:6496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6496) · [tinydir.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-238) · [LMX adapter: os.lm2:6496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6496)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_a1cfc64ca51a6dae).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_open](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L238)
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [C source: tinydir.h:238 (tinydir: tinydir_open)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-238) · [LMX adapter: os.lm2:6496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6496)
 
-- [`os\path\tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L6552)
+- [`os\path\tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L6510)
 
   **Upstream usage excerpt:**
 
@@ -1317,37 +1317,37 @@ This group combines path comparison with queries about actual files or directori
 
   Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
-  **Call shape [`tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L6552):**
+  **Call shape [`tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L6510):**
 
   ```lm2
   os\path\tinydir\tinydir_open_sorted(input_dir input_path)
   ```
 
-  **Implementation in header:** [tinydir.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-361)
+  **Implementation in header:** [tinydir.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-361) · [LMX adapter: os.lm2:6496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6496)
 
-  Source: [tinydir.h:240](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L240) · [random_access_sample.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/random_access_sample.c#L8)
+  Source: [tinydir.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-240) · [LMX adapter: os.lm2:6496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6496) · [random_access_sample.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Frandom_access_sample.c&lang=en#line-8)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_01d45144eb37c616).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_open_sorted](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L240)
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [C source: tinydir.h:240 (tinydir: tinydir_open_sorted)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-240) · [LMX adapter: os.lm2:6496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6496)
 
-- [`os\path\tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L6564)
+- [`os\path\tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L6522)
 
-  **Call shape [`tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L6564):**
+  **Call shape [`tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L6522):**
 
   ```lm2
   os\path\tinydir\tinydir_open_subdir_n(input_dir input_i)
   ```
 
-  **Implementation in header:** [tinydir.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-614)
+  **Implementation in header:** [tinydir.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-614) · [LMX adapter: os.lm2:6515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6515)
 
-  Source: [tinydir.h:251](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L251)
+  Source: [tinydir.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-251) · [LMX adapter: os.lm2:6515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_816347a61128c803).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_open_subdir_n](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L251)
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [C source: tinydir.h:251 (tinydir: tinydir_open_subdir_n)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-251) · [LMX adapter: os.lm2:6515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6515)
 
-- [`os\path\tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L6519)
+- [`os\path\tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L6475)
 
   **Upstream usage excerpt:**
 
@@ -1369,21 +1369,21 @@ This group combines path comparison with queries about actual files or directori
 
   Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
-  **Call shape [`tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L6519):**
+  **Call shape [`tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L6475):**
 
   ```lm2
   os\path\tinydir\tinydir_readfile(input_dir input_file)
   ```
 
-  **Implementation in header:** [tinydir.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-504)
+  **Implementation in header:** [tinydir.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-504) · [LMX adapter: os.lm2:6466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6466)
 
-  Source: [tinydir.h:247](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L247) · [iterate_sample.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/iterate_sample.c#L16)
+  Source: [tinydir.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-247) · [LMX adapter: os.lm2:6466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6466) · [iterate_sample.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Fiterate_sample.c&lang=en#line-16)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_9bd92f3e865d3c91).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_readfile](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L247)
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [C source: tinydir.h:247 (tinydir: tinydir_readfile)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-247) · [LMX adapter: os.lm2:6466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6466)
 
-- [`os\path\tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L6533)
+- [`os\path\tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L6491)
 
   **Upstream usage excerpt:**
 
@@ -1405,21 +1405,21 @@ This group combines path comparison with queries about actual files or directori
 
   Supply a readable local directory. The program reads file metadata. Example license — BSD-2-Clause.
 
-  **Call shape [`tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L6533):**
+  **Call shape [`tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L6491):**
 
   ```lm2
   os\path\tinydir\tinydir_readfile_n(input_dir input_file input_i)
   ```
 
-  **Implementation in header:** [tinydir.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-594)
+  **Implementation in header:** [tinydir.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-594) · [LMX adapter: os.lm2:6480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6480)
 
-  Source: [tinydir.h:249](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L249) · [random_access_sample.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/random_access_sample.c#L17)
+  Source: [tinydir.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-249) · [LMX adapter: os.lm2:6480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6480) · [random_access_sample.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Frandom_access_sample.c&lang=en#line-17)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_tinydir.md#method-capi_07a7326bf829b13b).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Repository: tinydir: tinydir_readfile_n](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L249)
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [C source: tinydir.h:249 (tinydir: tinydir_readfile_n)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-249) · [LMX adapter: os.lm2:6480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6480)
 
-- [`os\path\wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L6644)
+- [`os\path\wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L6603)
 
   **Upstream usage excerpt:**
 
@@ -1441,7 +1441,7 @@ This group combines path comparison with queries about actual files or directori
 
   Example license — MIT.
 
-  **Call shape [`wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L6644):**
+  **Call shape [`wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L6603):**
 
   ```lm2
   os\path\whereami\wai_getExecutablePath(input_out input_capacity input_dirname_length)
@@ -1459,11 +1459,11 @@ This group combines path comparison with queries about actual files or directori
 
   </details>
 
-  Source: [whereami.h:41](https://github.com/gpakosz/whereami/blob/dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e/src/whereami.h#L41) · [library.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/whereami/example/library.c#L16)
+  Source: [whereami.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.h&lang=en#line-41) · [LMX adapter: os.lm2:6594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6594) · [library.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fwhereami%2Fexample%2Flibrary.c&lang=en#line-16)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_whereami.md#method-capi_5f8b741ff264264e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Executable](https://en.wikipedia.org/wiki/Executable) · [Repository: whereami: wai_getExecutablePath](https://github.com/gpakosz/whereami/blob/dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e/src/whereami.h#L41)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Executable](https://en.wikipedia.org/wiki/Executable) · [C source: whereami.h:41 (whereami: wai_getExecutablePath)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.h&lang=en#line-41) · [LMX adapter: os.lm2:6594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6594)
 
   <a id="scenario-more_systems_executable_directory"></a>
   **Locate the running program’s directory**
@@ -1498,7 +1498,7 @@ This group combines path comparison with queries about actual files or directori
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_executable_directory.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_executable_directory.lm3&lang=en&ref=main#line-1)
 
-- [`os\path\wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L6651)
+- [`os\path\wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L6610)
 
   **Upstream usage excerpt:**
 
@@ -1520,7 +1520,7 @@ This group combines path comparison with queries about actual files or directori
 
   Example license — MIT.
 
-  **Call shape [`wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L6651):**
+  **Call shape [`wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L6610):**
 
   ```lm2
   os\path\whereami\wai_getModulePath(input_out input_capacity input_dirname_length)
@@ -1537,11 +1537,11 @@ This group combines path comparison with queries about actual files or directori
 
   </details>
 
-  Source: [whereami.h:63](https://github.com/gpakosz/whereami/blob/dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e/src/whereami.h#L63) · [library.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/whereami/example/library.c#L30)
+  Source: [whereami.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.h&lang=en#line-63) · [LMX adapter: os.lm2:6594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6594) · [library.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fwhereami%2Fexample%2Flibrary.c&lang=en#line-30)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_whereami.md#method-capi_41dbd56714810e95).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Executable](https://en.wikipedia.org/wiki/Executable) · [Repository: whereami: wai_getModulePath](https://github.com/gpakosz/whereami/blob/dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e/src/whereami.h#L63)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Executable](https://en.wikipedia.org/wiki/Executable) · [C source: whereami.h:63 (whereami: wai_getModulePath)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.h&lang=en#line-63) · [LMX adapter: os.lm2:6594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6594)
 
 <a id="example-capi_5f8b741ff264264e"></a>
 ### LMX example · `wai_getExecutablePath`
@@ -1577,7 +1577,7 @@ Pass an empty C string as the path to TinyDir and supply storage for a directory
 ```lm2
 EmptyDirectoryName:
     @os\path\tinydir\tinydir_dir: directory
-    const_char_ptr: path
+    const: @char: path
     return: int
     run:
         return: os\path\tinydir\tinydir_open(directory path)

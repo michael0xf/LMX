@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/numeric_extra_pcg_c.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [random](../bindings/random.lm2#L782).
+Адаптеры: [random](../bindings/random.lm2#L764).
 
 Версия: `snapshot 83252d9c23df`.
 Записей: **324**; кандидатов вызова: **251**; scalar prototypes: **0**.

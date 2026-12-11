@@ -1,5 +1,5 @@
 CheckAudioHeader:
-    const_void_ptr: data
+    const: @: data
     @@short: samples
     @int: sampleCount
     @int: rate

@@ -47,8 +47,8 @@ HttpSeries:
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `@llhttp__internal_t` | Состояние разборщика HTTP: вид текущего сообщения, позиция разбора, поля статуса и метода, ошибка и данные пользовательских обработчиков. † |
-| `p` | `const_char_ptr` | Начало или текущая позиция входного диапазона байтов, обрабатываемого сгенерированным анализатором HTTP. † |
-| `endp` | `const_char_ptr` | Указатель сразу после конца доступного входного диапазона HTTP. † |
+| `p` | `const: @char` | Начало или текущая позиция входного диапазона байтов, обрабатываемого сгенерированным анализатором HTTP. † |
+| `endp` | `const: @char` | Указатель сразу после конца доступного входного диапазона HTTP. † |
 
 **Тип результата LMX:** `int`.
 
@@ -58,7 +58,7 @@ int llhttp__internal_execute ( llhttp__internal_t * s , const char * p , const c
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`llhttp__internal_execute`](../net.lm2#L18427):**
+**Форма вызова [`llhttp__internal_execute`](../net.lm2#L18289):**
 
 ```lm2
 net\http\llhttp\llhttp__internal_execute(input_s input_p input_endp)
@@ -66,9 +66,9 @@ net\http\llhttp\llhttp__internal_execute(input_s input_p input_endp)
 
 **Реализация C:** [llhttp.c:10162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fllhttp.c&lang=ru#line-10162)
 
-Источник: [llhttp.h:43](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L43)
+Источник: [llhttp.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-43) · [Адаптер LMX: net.lm2:18279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18279)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp__internal_execute](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L43)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:43 (llhttp: llhttp__internal_execute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-43) · [Адаптер LMX: net.lm2:18279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18279)
 
 
 <a id="method-capi_93d29046a33fa353"></a>
@@ -88,7 +88,7 @@ int llhttp__internal_init ( llhttp__internal_t * s )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`llhttp__internal_init`](../net.lm2#L18607):**
+**Форма вызова [`llhttp__internal_init`](../net.lm2#L18495):**
 
 ```lm2
 net\http\llhttp\llhttp__internal_init(input_s)
@@ -96,9 +96,9 @@ net\http\llhttp\llhttp__internal_init(input_s)
 
 **Реализация C:** [llhttp.c:1214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fllhttp.c&lang=ru#line-1214)
 
-Источник: [llhttp.h:42](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L42)
+Источник: [llhttp.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-42) · [Адаптер LMX: net.lm2:18489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18489)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp__internal_init](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L42)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:42 (llhttp: llhttp__internal_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-42) · [Адаптер LMX: net.lm2:18489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18489)
 
 
 <a id="method-capi_9dd697bdc2b0af17"></a>
@@ -118,7 +118,7 @@ LLHTTP_EXPORT llhttp_t * llhttp_alloc ( llhttp_type_t type )
 
 **Нативный результат:** `llhttp_t *`.
 
-**Форма вызова [`llhttp_alloc`](../net.lm2#L18413):**
+**Форма вызова [`llhttp_alloc`](../net.lm2#L18274):**
 
 ```lm2
 net\http\llhttp\llhttp_alloc(input_type)
@@ -126,9 +126,9 @@ net\http\llhttp\llhttp_alloc(input_type)
 
 **Реализация C:** [api.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-71)
 
-Источник: [llhttp.h:629](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L629)
+Источник: [llhttp.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-629) · [Адаптер LMX: net.lm2:18269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18269)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_alloc](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L629)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:629 (llhttp: llhttp_alloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-629) · [Адаптер LMX: net.lm2:18269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18269)
 
 
 <a id="method-capi_e06e464571eb92f6"></a>
@@ -142,7 +142,7 @@ net\http\llhttp\llhttp_alloc(input_type)
 |---|---|---|
 | `err` | `llhttp_errno_t` | Значение перечисления ошибок разборщика, диагностическое имя которого запрашивается. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 LLHTTP_EXPORT const char * llhttp_errno_name ( llhttp_errno_t err )
@@ -150,7 +150,7 @@ LLHTTP_EXPORT const char * llhttp_errno_name ( llhttp_errno_t err )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`llhttp_errno_name`](../net.lm2#L18331):**
+**Форма вызова [`llhttp_errno_name`](../net.lm2#L18192):**
 
 ```lm2
 net\http\llhttp\llhttp_errno_name(input_err)
@@ -158,9 +158,9 @@ net\http\llhttp\llhttp_errno_name(input_err)
 
 **Реализация C:** [api.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-208)
 
-Источник: [llhttp.h:757](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L757) · [llhttp.h:759](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L759) · [llhttp.h:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L757)
+Источник: [llhttp.h:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-757) · [Адаптер LMX: net.lm2:18186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18186) · [llhttp.h:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-759) · [Адаптер LMX: net.lm2:18186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18186) · [llhttp.h:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-757) · [Адаптер LMX: net.lm2:18186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18186)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_errno_name](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L759)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:759 (llhttp: llhttp_errno_name)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-759) · [Адаптер LMX: net.lm2:18186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18186)
 
 
 <a id="method-capi_44faeddefb6da093"></a>
@@ -173,7 +173,7 @@ net\http\llhttp\llhttp_errno_name(input_err)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `@llhttp_t` | Состояние разборщика HTTP: вид текущего сообщения, позиция разбора, поля статуса и метода, ошибка и данные пользовательских обработчиков. † |
-| `data` | `const_char_ptr` | Очередная часть сырых байтов HTTP-сообщения для разбора. † |
+| `data` | `const: @char` | Очередная часть сырых байтов HTTP-сообщения для разбора. † |
 | `len` | `size_t` | Длина переданной части HTTP-ввода в байтах. † |
 
 **Тип результата LMX:** `llhttp_errno_t`.
@@ -184,7 +184,7 @@ LLHTTP_EXPORT llhttp_errno_t llhttp_execute ( llhttp_t * parser , const char * d
 
 **Нативный результат:** `llhttp_errno_t`.
 
-**Форма вызова [`llhttp_execute`](../net.lm2#L18455):**
+**Форма вызова [`llhttp_execute`](../net.lm2#L18319):**
 
 ```lm2
 net\http\llhttp\llhttp_execute(input_parser input_data input_len)
@@ -204,9 +204,9 @@ net\http\llhttp\llhttp_execute(input_parser input_data input_len)
 
 **Реализация C:** [api.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-125)
 
-Источник: [llhttp.h:662](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L662) · [llhttp.h:679](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L679) · [llhttp.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L662)
+Источник: [llhttp.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-662) · [Адаптер LMX: net.lm2:18308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18308) · [llhttp.h:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-679) · [Адаптер LMX: net.lm2:18308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18308) · [llhttp.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-662) · [Адаптер LMX: net.lm2:18308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18308)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_execute](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L679)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:679 (llhttp: llhttp_execute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-679) · [Адаптер LMX: net.lm2:18308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18308)
 
 <a id="scenario-http-request-in-pieces"></a>
 **Разобрать HTTP-запрос, разрезанный посередине заголовка**
@@ -265,7 +265,7 @@ LLHTTP_EXPORT llhttp_errno_t llhttp_finish ( llhttp_t * parser )
 
 **Нативный результат:** `llhttp_errno_t`.
 
-**Форма вызова [`llhttp_finish`](../net.lm2#L18638):**
+**Форма вызова [`llhttp_finish`](../net.lm2#L18529):**
 
 ```lm2
 net\http\llhttp\llhttp_finish(input_parser)
@@ -295,9 +295,9 @@ ReadLlhttpFinish:
 
 **Реализация C:** [api.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-135)
 
-Источник: [llhttp.h:681](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L681) · [llhttp.h:690](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L690) · [llhttp.h:681](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L681)
+Источник: [llhttp.h:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-681) · [Адаптер LMX: net.lm2:18521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18521) · [llhttp.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-690) · [Адаптер LMX: net.lm2:18521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18521) · [llhttp.h:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-681) · [Адаптер LMX: net.lm2:18521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18521)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_finish](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L690)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:690 (llhttp: llhttp_finish)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-690) · [Адаптер LMX: net.lm2:18521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18521)
 
 
 <a id="method-capi_1a45d9420e948f62"></a>
@@ -315,7 +315,7 @@ LLHTTP_EXPORT void llhttp_free ( llhttp_t * parser )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`llhttp_free`](../net.lm2#L18676):**
+**Форма вызова [`llhttp_free`](../net.lm2#L18573):**
 
 ```lm2
 net\http\llhttp\llhttp_free(input_parser)
@@ -323,9 +323,9 @@ net\http\llhttp\llhttp_free(input_parser)
 
 **Реализация C:** [api.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-77)
 
-Источник: [llhttp.h:632](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L632)
+Источник: [llhttp.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-632) · [Адаптер LMX: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18568)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_free](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L632)
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:632 (llhttp: llhttp_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-632) · [Адаптер LMX: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18568)
 
 
 <a id="method-capi_8c3ca10bcbee7957"></a>
@@ -337,7 +337,7 @@ net\http\llhttp\llhttp_free(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@const_llhttp_t` | Состояние разборщика HTTP: вид текущего сообщения, позиция разбора, поля статуса и метода, ошибка и данные пользовательских обработчиков. † |
+| `parser` | `const: @llhttp_t` | Состояние разборщика HTTP: вид текущего сообщения, позиция разбора, поля статуса и метода, ошибка и данные пользовательских обработчиков. † |
 
 **Тип результата LMX:** `llhttp_errno_t`.
 
@@ -347,7 +347,7 @@ LLHTTP_EXPORT llhttp_errno_t llhttp_get_errno ( const llhttp_t * parser )
 
 **Нативный результат:** `llhttp_errno_t`.
 
-**Форма вызова [`llhttp_get_errno`](../net.lm2#L18597):**
+**Форма вызова [`llhttp_get_errno`](../net.lm2#L18484):**
 
 ```lm2
 net\http\llhttp\llhttp_get_errno(input_parser)
@@ -360,7 +360,7 @@ net\http\llhttp\llhttp_get_errno(input_parser)
 
 ```lm2
 ReadLlhttpGetErrno:
-    @net\http\llhttp\const_llhttp_t: parser
+    const: @net\http\llhttp\llhttp_t: parser
     return: net\http\llhttp\llhttp_errno_t
     run:
         return: net\http\llhttp\llhttp_get_errno(parser)
@@ -370,9 +370,9 @@ ReadLlhttpGetErrno:
 
 **Реализация C:** [api.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-188)
 
-Источник: [llhttp.h:729](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L729) · [llhttp.h:731](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L731) · [llhttp.h:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L729)
+Источник: [llhttp.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-729) · [Адаптер LMX: net.lm2:18477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18477) · [llhttp.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-731) · [Адаптер LMX: net.lm2:18477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18477) · [llhttp.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-729) · [Адаптер LMX: net.lm2:18477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18477)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_get_errno](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L731)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:731 (llhttp: llhttp_get_errno)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-731) · [Адаптер LMX: net.lm2:18477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18477)
 
 <a id="scenario-http-invalid-length"></a>
 **Отвергнуть неверную длину и начать новый разбор**
@@ -422,9 +422,9 @@ HttpInvalidLength:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@const_llhttp_t` | Состояние разборщика HTTP: вид текущего сообщения, позиция разбора, поля статуса и метода, ошибка и данные пользовательских обработчиков. † |
+| `parser` | `const: @llhttp_t` | Состояние разборщика HTTP: вид текущего сообщения, позиция разбора, поля статуса и метода, ошибка и данные пользовательских обработчиков. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 LLHTTP_EXPORT const char * llhttp_get_error_pos ( const llhttp_t * parser )
@@ -432,7 +432,7 @@ LLHTTP_EXPORT const char * llhttp_get_error_pos ( const llhttp_t * parser )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`llhttp_get_error_pos`](../net.lm2#L18564):**
+**Форма вызова [`llhttp_get_error_pos`](../net.lm2#L18447):**
 
 ```lm2
 net\http\llhttp\llhttp_get_error_pos(input_parser)
@@ -447,9 +447,9 @@ net\http\llhttp\llhttp_get_error_pos(input_parser)
 
 **Реализация C:** [api.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-203)
 
-Источник: [llhttp.h:749](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L749) · [llhttp.h:755](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L755) · [llhttp.h:749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L749)
+Источник: [llhttp.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-749) · [Адаптер LMX: net.lm2:18439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18439) · [llhttp.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-755) · [Адаптер LMX: net.lm2:18439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18439) · [llhttp.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-749) · [Адаптер LMX: net.lm2:18439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18439)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_get_error_pos](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L755)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:755 (llhttp: llhttp_get_error_pos)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-755) · [Адаптер LMX: net.lm2:18439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18439)
 
 
 <a id="method-capi_33af83e51fa6f6e4"></a>
@@ -461,9 +461,9 @@ net\http\llhttp\llhttp_get_error_pos(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@const_llhttp_t` | Состояние разборщика HTTP: вид текущего сообщения, позиция разбора, поля статуса и метода, ошибка и данные пользовательских обработчиков. † |
+| `parser` | `const: @llhttp_t` | Состояние разборщика HTTP: вид текущего сообщения, позиция разбора, поля статуса и метода, ошибка и данные пользовательских обработчиков. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 LLHTTP_EXPORT const char * llhttp_get_error_reason ( const llhttp_t * parser )
@@ -471,7 +471,7 @@ LLHTTP_EXPORT const char * llhttp_get_error_reason ( const llhttp_t * parser )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`llhttp_get_error_reason`](../net.lm2#L18570):**
+**Форма вызова [`llhttp_get_error_reason`](../net.lm2#L18454):**
 
 ```lm2
 net\http\llhttp\llhttp_get_error_reason(input_parser)
@@ -486,9 +486,9 @@ net\http\llhttp\llhttp_get_error_reason(input_parser)
 
 **Реализация C:** [api.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-193)
 
-Источник: [llhttp.h:733](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L733) · [llhttp.h:739](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L739) · [llhttp.h:733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L733)
+Источник: [llhttp.h:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-733) · [Адаптер LMX: net.lm2:18439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18439) · [llhttp.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-739) · [Адаптер LMX: net.lm2:18439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18439) · [llhttp.h:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-733) · [Адаптер LMX: net.lm2:18439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18439)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_get_error_reason](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L739)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:739 (llhttp: llhttp_get_error_reason)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-739) · [Адаптер LMX: net.lm2:18439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18439)
 
 
 <a id="method-capi_1a66d89f3f5099e5"></a>
@@ -508,7 +508,7 @@ LLHTTP_EXPORT uint8_t llhttp_get_http_major ( llhttp_t * parser )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`llhttp_get_http_major`](../net.lm2#L18647):**
+**Форма вызова [`llhttp_get_http_major`](../net.lm2#L18539):**
 
 ```lm2
 net\http\llhttp\llhttp_get_http_major(input_parser)
@@ -516,9 +516,9 @@ net\http\llhttp\llhttp_get_http_major(input_parser)
 
 **Реализация C:** [api.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-89)
 
-Источник: [llhttp.h:638](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L638)
+Источник: [llhttp.h:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-638) · [Адаптер LMX: net.lm2:18533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18533)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_get_http_major](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L638)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:638 (llhttp: llhttp_get_http_major)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-638) · [Адаптер LMX: net.lm2:18533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18533)
 
 
 <a id="method-capi_661b494a129065eb"></a>
@@ -538,7 +538,7 @@ LLHTTP_EXPORT uint8_t llhttp_get_http_minor ( llhttp_t * parser )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`llhttp_get_http_minor`](../net.lm2#L18652):**
+**Форма вызова [`llhttp_get_http_minor`](../net.lm2#L18545):**
 
 ```lm2
 net\http\llhttp\llhttp_get_http_minor(input_parser)
@@ -546,9 +546,9 @@ net\http\llhttp\llhttp_get_http_minor(input_parser)
 
 **Реализация C:** [api.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-93)
 
-Источник: [llhttp.h:641](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L641)
+Источник: [llhttp.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-641) · [Адаптер LMX: net.lm2:18533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18533)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_get_http_minor](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L641)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:641 (llhttp: llhttp_get_http_minor)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-641) · [Адаптер LMX: net.lm2:18533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18533)
 
 
 <a id="method-capi_1dc35ecb7ae23818"></a>
@@ -568,7 +568,7 @@ LLHTTP_EXPORT uint8_t llhttp_get_method ( llhttp_t * parser )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`llhttp_get_method`](../net.lm2#L18657):**
+**Форма вызова [`llhttp_get_method`](../net.lm2#L18551):**
 
 ```lm2
 net\http\llhttp\llhttp_get_method(input_parser)
@@ -576,9 +576,9 @@ net\http\llhttp\llhttp_get_method(input_parser)
 
 **Реализация C:** [api.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-97)
 
-Источник: [llhttp.h:644](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L644)
+Источник: [llhttp.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-644) · [Адаптер LMX: net.lm2:18533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18533)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_get_method](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L644)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:644 (llhttp: llhttp_get_method)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-644) · [Адаптер LMX: net.lm2:18533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18533)
 
 
 <a id="method-capi_64ca20ce939906db"></a>
@@ -598,7 +598,7 @@ LLHTTP_EXPORT int llhttp_get_status_code ( llhttp_t * parser )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`llhttp_get_status_code`](../net.lm2#L18627):**
+**Форма вызова [`llhttp_get_status_code`](../net.lm2#L18517):**
 
 ```lm2
 net\http\llhttp\llhttp_get_status_code(input_parser)
@@ -606,9 +606,9 @@ net\http\llhttp\llhttp_get_status_code(input_parser)
 
 **Реализация C:** [api.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-101)
 
-Источник: [llhttp.h:647](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L647)
+Источник: [llhttp.h:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-647) · [Адаптер LMX: net.lm2:18511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18511)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_get_status_code](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L647)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:647 (llhttp: llhttp_get_status_code)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-647) · [Адаптер LMX: net.lm2:18511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18511)
 
 <a id="scenario-http-chunked-response"></a>
 **Отделить HTTP-кадр от порций транспортного потока**
@@ -671,7 +671,7 @@ LLHTTP_EXPORT uint8_t llhttp_get_type ( llhttp_t * parser )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`llhttp_get_type`](../net.lm2#L18663):**
+**Форма вызова [`llhttp_get_type`](../net.lm2#L18558):**
 
 ```lm2
 net\http\llhttp\llhttp_get_type(input_parser)
@@ -691,9 +691,9 @@ int: matches observed = expected
 
 **Реализация C:** [api.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-85)
 
-Источник: [api.c:83](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/src/api.c#L83) · [llhttp.h:635](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L635) · [api.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/src/api.c#L83)
+Источник: [api.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-83) · [llhttp.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-635) · [Адаптер LMX: net.lm2:18533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18533) · [api.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-83)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_get_type](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L635)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:635 (llhttp: llhttp_get_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-635) · [Адаптер LMX: net.lm2:18533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18533)
 
 
 <a id="method-capi_1ba55d8ab6952440"></a>
@@ -713,7 +713,7 @@ LLHTTP_EXPORT uint8_t llhttp_get_upgrade ( llhttp_t * parser )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`llhttp_get_upgrade`](../net.lm2#L18668):**
+**Форма вызова [`llhttp_get_upgrade`](../net.lm2#L18564):**
 
 ```lm2
 net\http\llhttp\llhttp_get_upgrade(input_parser)
@@ -721,9 +721,9 @@ net\http\llhttp\llhttp_get_upgrade(input_parser)
 
 **Реализация C:** [api.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-105)
 
-Источник: [llhttp.h:650](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L650)
+Источник: [llhttp.h:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-650) · [Адаптер LMX: net.lm2:18533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18533)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_get_upgrade](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L650)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:650 (llhttp: llhttp_get_upgrade)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-650) · [Адаптер LMX: net.lm2:18533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18533)
 
 
 <a id="method-capi_81f11b0f8196b67b"></a>
@@ -737,7 +737,7 @@ net\http\llhttp\llhttp_get_upgrade(input_parser)
 |---|---|---|
 | `parser` | `@llhttp_t` | Состояние разборщика HTTP: вид текущего сообщения, позиция разбора, поля статуса и метода, ошибка и данные пользовательских обработчиков. † |
 | `type` | `llhttp_type_t` | Режим разбора HTTP-запросов, ответов или автоматического распознавания обоих видов сообщений. † |
-| `settings` | `@const_llhttp_settings_t` | Таблица обработчиков границ HTTP-сообщения, URL, заголовков, частей тела и завершения. † |
+| `settings` | `const: @llhttp_settings_t` | Таблица обработчиков границ HTTP-сообщения, URL, заголовков, частей тела и завершения. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_init ( llhttp_t * parser , llhttp_type_t type , const llhttp_settings_t * settings )
@@ -745,7 +745,7 @@ LLHTTP_EXPORT void llhttp_init ( llhttp_t * parser , llhttp_type_t type , const 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`llhttp_init`](../net.lm2#L18552):**
+**Форма вызова [`llhttp_init`](../net.lm2#L18434):**
 
 ```lm2
 net\http\llhttp\llhttp_init(input_parser input_type input_settings)
@@ -760,9 +760,9 @@ net\http\llhttp\llhttp_init(input_parser input_type input_settings)
 
 **Реализация C:** [api.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-33)
 
-Источник: [llhttp.h:618](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L618) · [llhttp.h:625](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L625) · [llhttp.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L618)
+Источник: [llhttp.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-618) · [Адаптер LMX: net.lm2:18423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18423) · [llhttp.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-625) · [Адаптер LMX: net.lm2:18423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18423) · [llhttp.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-618) · [Адаптер LMX: net.lm2:18423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18423)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_init](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L625)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:625 (llhttp: llhttp_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-625) · [Адаптер LMX: net.lm2:18423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18423)
 
 
 <a id="method-capi_f7713a0b53f9415e"></a>
@@ -774,7 +774,7 @@ net\http\llhttp\llhttp_init(input_parser input_type input_settings)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@const_llhttp_t` | Состояние разборщика HTTP: вид текущего сообщения, позиция разбора, поля статуса и метода, ошибка и данные пользовательских обработчиков. † |
+| `parser` | `const: @llhttp_t` | Состояние разборщика HTTP: вид текущего сообщения, позиция разбора, поля статуса и метода, ошибка и данные пользовательских обработчиков. † |
 
 **Тип результата LMX:** `int`.
 
@@ -784,7 +784,7 @@ LLHTTP_EXPORT int llhttp_message_needs_eof ( const llhttp_t * parser )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`llhttp_message_needs_eof`](../net.lm2#L18581):**
+**Форма вызова [`llhttp_message_needs_eof`](../net.lm2#L18466):**
 
 ```lm2
 net\http\llhttp\llhttp_message_needs_eof(input_parser)
@@ -792,9 +792,9 @@ net\http\llhttp\llhttp_message_needs_eof(input_parser)
 
 **Реализация C:** [http.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fhttp.c&lang=ru#line-129)
 
-Источник: [llhttp.h:692](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L692) · [llhttp.h:696](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L696) · [llhttp.h:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L692)
+Источник: [llhttp.h:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-692) · [Адаптер LMX: net.lm2:18458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18458) · [llhttp.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-696) · [Адаптер LMX: net.lm2:18458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18458) · [llhttp.h:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-692) · [Адаптер LMX: net.lm2:18458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18458)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_message_needs_eof](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L696)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:696 (llhttp: llhttp_message_needs_eof)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-696) · [Адаптер LMX: net.lm2:18458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18458)
 
 
 <a id="method-capi_ce7f75bb3e5c46ef"></a>
@@ -808,7 +808,7 @@ net\http\llhttp\llhttp_message_needs_eof(input_parser)
 |---|---|---|
 | `method` | `llhttp_method_t` | Значение перечисления HTTP-методов, текстовое имя которого запрашивается. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 LLHTTP_EXPORT const char * llhttp_method_name ( llhttp_method_t method )
@@ -816,7 +816,7 @@ LLHTTP_EXPORT const char * llhttp_method_name ( llhttp_method_t method )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`llhttp_method_name`](../net.lm2#L18352):**
+**Форма вызова [`llhttp_method_name`](../net.lm2#L18213):**
 
 ```lm2
 net\http\llhttp\llhttp_method_name(input_method)
@@ -828,7 +828,7 @@ net\http\llhttp\llhttp_method_name(input_method)
 Сохраним адрес, возвращённый `llhttp_method_name`, и проверим его перед обращением к данным.
 
 ```lm2
-const_char_ptr: address net\http\llhttp\llhttp_method_name(method)
+const: @char: address net\http\llhttp\llhttp_method_name(method)
 int: hasAddress address != 0
 ```
 
@@ -836,9 +836,9 @@ int: hasAddress address != 0
 
 **Реализация C:** [api.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-218)
 
-Источник: [llhttp.h:761](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L761) · [llhttp.h:763](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L763) · [llhttp.h:761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L761)
+Источник: [llhttp.h:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-761) · [Адаптер LMX: net.lm2:18207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18207) · [llhttp.h:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-763) · [Адаптер LMX: net.lm2:18207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18207) · [llhttp.h:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-761) · [Адаптер LMX: net.lm2:18207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18207)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_method_name](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L763)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:763 (llhttp: llhttp_method_name)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-763) · [Адаптер LMX: net.lm2:18207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18207)
 
 
 <a id="method-capi_9244f9399ac426ee"></a>
@@ -858,7 +858,7 @@ LLHTTP_EXPORT void llhttp_pause ( llhttp_t * parser )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`llhttp_pause`](../net.lm2#L18682):**
+**Форма вызова [`llhttp_pause`](../net.lm2#L18580):**
 
 ```lm2
 net\http\llhttp\llhttp_pause(input_parser)
@@ -873,9 +873,9 @@ net\http\llhttp\llhttp_pause(input_parser)
 
 **Реализация C:** [api.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-160)
 
-Источник: [llhttp.h:704](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L704) · [llhttp.h:711](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L711) · [llhttp.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L704)
+Источник: [llhttp.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-704) · [Адаптер LMX: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18568) · [llhttp.h:711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-711) · [Адаптер LMX: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18568) · [llhttp.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-704) · [Адаптер LMX: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18568)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_pause](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L711)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:711 (llhttp: llhttp_pause)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-711) · [Адаптер LMX: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18568)
 
 
 <a id="method-capi_131c4ec415023bfc"></a>
@@ -895,7 +895,7 @@ LLHTTP_EXPORT void llhttp_reset ( llhttp_t * parser )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`llhttp_reset`](../net.lm2#L18689):**
+**Форма вызова [`llhttp_reset`](../net.lm2#L18588):**
 
 ```lm2
 net\http\llhttp\llhttp_reset(input_parser)
@@ -916,9 +916,9 @@ if: settingsChanged
 
 **Реализация C:** [api.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-110)
 
-Источник: [llhttp.h:652](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L652) · [llhttp.h:656](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L656) · [llhttp.h:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L652)
+Источник: [llhttp.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-652) · [Адаптер LMX: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18568) · [llhttp.h:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-656) · [Адаптер LMX: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18568) · [llhttp.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-652) · [Адаптер LMX: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18568)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_reset](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L656)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:656 (llhttp: llhttp_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-656) · [Адаптер LMX: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18568)
 
 
 <a id="method-capi_e73446591ec4684b"></a>
@@ -938,7 +938,7 @@ LLHTTP_EXPORT void llhttp_resume ( llhttp_t * parser )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`llhttp_resume`](../net.lm2#L18696):**
+**Форма вызова [`llhttp_resume`](../net.lm2#L18596):**
 
 ```lm2
 net\http\llhttp\llhttp_resume(input_parser)
@@ -953,9 +953,9 @@ net\http\llhttp\llhttp_resume(input_parser)
 
 **Реализация C:** [api.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-170)
 
-Источник: [llhttp.h:713](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L713) · [llhttp.h:719](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L719) · [llhttp.h:713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L713)
+Источник: [llhttp.h:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-713) · [Адаптер LMX: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18568) · [llhttp.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-719) · [Адаптер LMX: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18568) · [llhttp.h:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-713) · [Адаптер LMX: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18568)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_resume](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L719)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:719 (llhttp: llhttp_resume)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-719) · [Адаптер LMX: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18568)
 
 
 <a id="method-capi_da432670d3a41cd0"></a>
@@ -975,7 +975,7 @@ LLHTTP_EXPORT void llhttp_resume_after_upgrade ( llhttp_t * parser )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`llhttp_resume_after_upgrade`](../net.lm2#L18703):**
+**Форма вызова [`llhttp_resume_after_upgrade`](../net.lm2#L18604):**
 
 ```lm2
 net\http\llhttp\llhttp_resume_after_upgrade(input_parser)
@@ -990,9 +990,9 @@ net\http\llhttp\llhttp_resume_after_upgrade(input_parser)
 
 **Реализация C:** [api.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-179)
 
-Источник: [llhttp.h:721](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L721) · [llhttp.h:727](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L727) · [llhttp.h:721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L721)
+Источник: [llhttp.h:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-721) · [Адаптер LMX: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18568) · [llhttp.h:727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-727) · [Адаптер LMX: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18568) · [llhttp.h:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-721) · [Адаптер LMX: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18568)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_resume_after_upgrade](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L727)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:727 (llhttp: llhttp_resume_after_upgrade)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-727) · [Адаптер LMX: net.lm2:18568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18568)
 
 
 <a id="method-capi_0bae8ba3bb81dc31"></a>
@@ -1005,7 +1005,7 @@ net\http\llhttp\llhttp_resume_after_upgrade(input_parser)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `@llhttp_t` | Состояние разборщика HTTP: вид текущего сообщения, позиция разбора, поля статуса и метода, ошибка и данные пользовательских обработчиков. † |
-| `reason` | `const_char_ptr` | Диагностический текст ошибки разборщика или запрошенной пользователем остановки. † |
+| `reason` | `const: @char` | Диагностический текст ошибки разборщика или запрошенной пользователем остановки. † |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_error_reason ( llhttp_t * parser , const char * reason )
@@ -1013,7 +1013,7 @@ LLHTTP_EXPORT void llhttp_set_error_reason ( llhttp_t * parser , const char * re
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`llhttp_set_error_reason`](../net.lm2#L18440):**
+**Форма вызова [`llhttp_set_error_reason`](../net.lm2#L18303):**
 
 ```lm2
 net\http\llhttp\llhttp_set_error_reason(input_parser input_reason)
@@ -1028,9 +1028,9 @@ net\http\llhttp\llhttp_set_error_reason(input_parser input_reason)
 
 **Реализация C:** [api.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-198)
 
-Источник: [llhttp.h:741](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L741) · [llhttp.h:747](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L747) · [llhttp.h:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L741)
+Источник: [llhttp.h:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-741) · [Адаптер LMX: net.lm2:18294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18294) · [llhttp.h:747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-747) · [Адаптер LMX: net.lm2:18294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18294) · [llhttp.h:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-741) · [Адаптер LMX: net.lm2:18294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18294)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_set_error_reason](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L747)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:747 (llhttp: llhttp_set_error_reason)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-747) · [Адаптер LMX: net.lm2:18294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18294)
 
 
 <a id="method-capi_cc46b76c10d86535"></a>
@@ -1051,7 +1051,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_chunked_length ( llhttp_t * parser , int e
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`llhttp_set_lenient_chunked_length`](../net.lm2#L18468):**
+**Форма вызова [`llhttp_set_lenient_chunked_length`](../net.lm2#L18333):**
 
 ```lm2
 net\http\llhttp\llhttp_set_lenient_chunked_length(input_parser input_enabled)
@@ -1068,9 +1068,9 @@ net\http\llhttp\llhttp_set_lenient_chunked_length(input_parser input_enabled)
 
 **Реализация C:** [api.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-246)
 
-Источник: [llhttp.h:783](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L783) · [llhttp.h:795](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L795) · [llhttp.h:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L783)
+Источник: [llhttp.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-783) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324) · [llhttp.h:795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-795) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324) · [llhttp.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-783) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_set_lenient_chunked_length](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L795)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:795 (llhttp: llhttp_set_lenient_chunked_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-795) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
 
 
 <a id="method-capi_ee52d82ef39b5ba7"></a>
@@ -1091,7 +1091,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_data_after_close ( llhttp_t * parser , int
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`llhttp_set_lenient_data_after_close`](../net.lm2#L18475):**
+**Форма вызова [`llhttp_set_lenient_data_after_close`](../net.lm2#L18341):**
 
 ```lm2
 net\http\llhttp\llhttp_set_lenient_data_after_close(input_parser input_enabled)
@@ -1109,9 +1109,9 @@ net\http\llhttp\llhttp_set_lenient_data_after_close(input_parser input_enabled)
 
 **Реализация C:** [api.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-279)
 
-Источник: [llhttp.h:840](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L840) · [llhttp.h:851](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L851) · [llhttp.h:840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L840)
+Источник: [llhttp.h:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-840) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324) · [llhttp.h:851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-851) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324) · [llhttp.h:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-840) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_set_lenient_data_after_close](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L851)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:851 (llhttp: llhttp_set_lenient_data_after_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-851) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
 
 
 <a id="method-capi_2f65aff226b70296"></a>
@@ -1132,7 +1132,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_header_value_relaxed ( llhttp_t * parser ,
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`llhttp_set_lenient_header_value_relaxed`](../net.lm2#L18482):**
+**Форма вызова [`llhttp_set_lenient_header_value_relaxed`](../net.lm2#L18350):**
 
 ```lm2
 net\http\llhttp\llhttp_set_lenient_header_value_relaxed(input_parser input_enabled)
@@ -1152,9 +1152,9 @@ RFC 9110  описывает NULL, CR  и LF как 'dangerous' и говори�
 
 **Реализация C:** [api.c:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-319)
 
-Источник: [llhttp.h:902](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L902) · [llhttp.h:917](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L917) · [llhttp.h:902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L902)
+Источник: [llhttp.h:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-902) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324) · [llhttp.h:917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-917) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324) · [llhttp.h:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-902) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_set_lenient_header_value_relaxed](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L917)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:917 (llhttp: llhttp_set_lenient_header_value_relaxed)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-917) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
 
 
 <a id="method-capi_a16a82699c0d314d"></a>
@@ -1175,7 +1175,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_headers ( llhttp_t * parser , int enabled 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`llhttp_set_lenient_headers`](../net.lm2#L18489):**
+**Форма вызова [`llhttp_set_lenient_headers`](../net.lm2#L18358):**
 
 ```lm2
 net\http\llhttp\llhttp_set_lenient_headers(input_parser input_enabled)
@@ -1192,9 +1192,9 @@ net\http\llhttp\llhttp_set_lenient_headers(input_parser input_enabled)
 
 **Реализация C:** [api.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-237)
 
-Источник: [llhttp.h:769](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L769) · [llhttp.h:780](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L780) · [llhttp.h:769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L769)
+Источник: [llhttp.h:769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-769) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324) · [llhttp.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-780) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324) · [llhttp.h:769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-769) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_set_lenient_headers](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L780)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:780 (llhttp: llhttp_set_lenient_headers)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-780) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
 
 
 <a id="method-capi_20ccef48c479b0ae"></a>
@@ -1215,7 +1215,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_keep_alive ( llhttp_t * parser , int enabl
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`llhttp_set_lenient_keep_alive`](../net.lm2#L18496):**
+**Форма вызова [`llhttp_set_lenient_keep_alive`](../net.lm2#L18366):**
 
 ```lm2
 net\http\llhttp\llhttp_set_lenient_keep_alive(input_parser input_enabled)
@@ -1232,9 +1232,9 @@ net\http\llhttp\llhttp_set_lenient_keep_alive(input_parser input_enabled)
 
 **Реализация C:** [api.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-255)
 
-Источник: [llhttp.h:798](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L798) · [llhttp.h:811](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L811) · [llhttp.h:798](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L798)
+Источник: [llhttp.h:798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-798) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324) · [llhttp.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-811) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324) · [llhttp.h:798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-798) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_set_lenient_keep_alive](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L811)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:811 (llhttp: llhttp_set_lenient_keep_alive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-811) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
 
 
 <a id="method-capi_e62e46677a3b5632"></a>
@@ -1255,7 +1255,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_optional_cr_before_lf ( llhttp_t * parser 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`llhttp_set_lenient_optional_cr_before_lf`](../net.lm2#L18503):**
+**Форма вызова [`llhttp_set_lenient_optional_cr_before_lf`](../net.lm2#L18375):**
 
 ```lm2
 net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(input_parser input_enabled)
@@ -1273,9 +1273,9 @@ net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(input_parser input_enab
 
 **Реализация C:** [api.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-303)
 
-Источник: [llhttp.h:865](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L865) · [llhttp.h:876](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L876) · [llhttp.h:865](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L865)
+Источник: [llhttp.h:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-865) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324) · [llhttp.h:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-876) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324) · [llhttp.h:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-865) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_set_lenient_optional_cr_before_lf](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L876)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:876 (llhttp: llhttp_set_lenient_optional_cr_before_lf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-876) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
 
 
 <a id="method-capi_90ba1eeeada926c5"></a>
@@ -1296,7 +1296,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_optional_crlf_after_chunk ( llhttp_t * par
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`llhttp_set_lenient_optional_crlf_after_chunk`](../net.lm2#L18510):**
+**Форма вызова [`llhttp_set_lenient_optional_crlf_after_chunk`](../net.lm2#L18384):**
 
 ```lm2
 net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(input_parser input_enabled)
@@ -1314,9 +1314,9 @@ net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(input_parser input_
 
 **Реализация C:** [api.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-295)
 
-Источник: [llhttp.h:878](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L878) · [llhttp.h:888](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L888) · [llhttp.h:878](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L878)
+Источник: [llhttp.h:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-878) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324) · [llhttp.h:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-888) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324) · [llhttp.h:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-878) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_set_lenient_optional_crlf_after_chunk](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L888)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:888 (llhttp: llhttp_set_lenient_optional_crlf_after_chunk)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-888) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
 
 
 <a id="method-capi_511bdfd169943041"></a>
@@ -1337,7 +1337,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_optional_lf_after_cr ( llhttp_t * parser ,
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`llhttp_set_lenient_optional_lf_after_cr`](../net.lm2#L18517):**
+**Форма вызова [`llhttp_set_lenient_optional_lf_after_cr`](../net.lm2#L18393):**
 
 ```lm2
 net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(input_parser input_enabled)
@@ -1355,9 +1355,9 @@ net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(input_parser input_enabl
 
 **Реализация C:** [api.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-287)
 
-Источник: [llhttp.h:853](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L853) · [llhttp.h:863](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L863) · [llhttp.h:853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L853)
+Источник: [llhttp.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-853) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324) · [llhttp.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-863) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324) · [llhttp.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-853) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_set_lenient_optional_lf_after_cr](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L863)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:863 (llhttp: llhttp_set_lenient_optional_lf_after_cr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-863) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
 
 
 <a id="method-capi_f59ed200d23fba79"></a>
@@ -1378,7 +1378,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_spaces_after_chunk_size ( llhttp_t * parse
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`llhttp_set_lenient_spaces_after_chunk_size`](../net.lm2#L18524):**
+**Форма вызова [`llhttp_set_lenient_spaces_after_chunk_size`](../net.lm2#L18402):**
 
 ```lm2
 net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(input_parser input_enabled)
@@ -1409,9 +1409,9 @@ if: settingsChanged
 
 **Реализация C:** [api.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-311)
 
-Источник: [llhttp.h:890](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L890) · [llhttp.h:900](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L900) · [llhttp.h:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L890)
+Источник: [llhttp.h:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-890) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324) · [llhttp.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-900) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324) · [llhttp.h:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-890) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_set_lenient_spaces_after_chunk_size](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L900)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:900 (llhttp: llhttp_set_lenient_spaces_after_chunk_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-900) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
 
 
 <a id="method-capi_fcf723fd88c9d9c8"></a>
@@ -1432,7 +1432,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_transfer_encoding ( llhttp_t * parser , in
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`llhttp_set_lenient_transfer_encoding`](../net.lm2#L18531):**
+**Форма вызова [`llhttp_set_lenient_transfer_encoding`](../net.lm2#L18410):**
 
 ```lm2
 net\http\llhttp\llhttp_set_lenient_transfer_encoding(input_parser input_enabled)
@@ -1451,9 +1451,9 @@ net\http\llhttp\llhttp_set_lenient_transfer_encoding(input_parser input_enabled)
 
 **Реализация C:** [api.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-263)
 
-Источник: [llhttp.h:813](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L813) · [llhttp.h:826](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L826) · [llhttp.h:813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L813)
+Источник: [llhttp.h:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-813) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324) · [llhttp.h:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-826) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324) · [llhttp.h:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-813) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_set_lenient_transfer_encoding](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L826)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:826 (llhttp: llhttp_set_lenient_transfer_encoding)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-826) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
 
 
 <a id="method-capi_7b71ad9fa2ab275f"></a>
@@ -1474,7 +1474,7 @@ LLHTTP_EXPORT void llhttp_set_lenient_version ( llhttp_t * parser , int enabled 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`llhttp_set_lenient_version`](../net.lm2#L18538):**
+**Форма вызова [`llhttp_set_lenient_version`](../net.lm2#L18418):**
 
 ```lm2
 net\http\llhttp\llhttp_set_lenient_version(input_parser input_enabled)
@@ -1505,9 +1505,9 @@ if: settingsChanged
 
 **Реализация C:** [api.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-271)
 
-Источник: [llhttp.h:828](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L828) · [llhttp.h:838](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L838) · [llhttp.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L828)
+Источник: [llhttp.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-828) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324) · [llhttp.h:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-838) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324) · [llhttp.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-828) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_set_lenient_version](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L838)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:838 (llhttp: llhttp_set_lenient_version)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-838) · [Адаптер LMX: net.lm2:18324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
 
 
 <a id="method-capi_0d0f1e482e7441f8"></a>
@@ -1527,7 +1527,7 @@ LLHTTP_EXPORT void llhttp_settings_init ( llhttp_settings_t * settings )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`llhttp_settings_init`](../net.lm2#L18617):**
+**Форма вызова [`llhttp_settings_init`](../net.lm2#L18506):**
 
 ```lm2
 net\http\llhttp\llhttp_settings_init(input_settings)
@@ -1535,9 +1535,9 @@ net\http\llhttp\llhttp_settings_init(input_settings)
 
 **Реализация C:** [api.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-130)
 
-Источник: [llhttp.h:658](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L658) · [llhttp.h:660](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L660) · [llhttp.h:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L658)
+Источник: [llhttp.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-658) · [Адаптер LMX: net.lm2:18500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18500) · [llhttp.h:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-660) · [Адаптер LMX: net.lm2:18500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18500) · [llhttp.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-658) · [Адаптер LMX: net.lm2:18500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18500)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_settings_init](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L660)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:660 (llhttp: llhttp_settings_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-660) · [Адаптер LMX: net.lm2:18500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18500)
 
 
 <a id="method-capi_340745d72b699f0f"></a>
@@ -1549,7 +1549,7 @@ net\http\llhttp\llhttp_settings_init(input_settings)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `@const_llhttp_t` | Состояние разборщика HTTP: вид текущего сообщения, позиция разбора, поля статуса и метода, ошибка и данные пользовательских обработчиков. † |
+| `parser` | `const: @llhttp_t` | Состояние разборщика HTTP: вид текущего сообщения, позиция разбора, поля статуса и метода, ошибка и данные пользовательских обработчиков. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1559,7 +1559,7 @@ LLHTTP_EXPORT int llhttp_should_keep_alive ( const llhttp_t * parser )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`llhttp_should_keep_alive`](../net.lm2#L18587):**
+**Форма вызова [`llhttp_should_keep_alive`](../net.lm2#L18473):**
 
 ```lm2
 net\http\llhttp\llhttp_should_keep_alive(input_parser)
@@ -1567,9 +1567,9 @@ net\http\llhttp\llhttp_should_keep_alive(input_parser)
 
 **Реализация C:** [http.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fhttp.c&lang=ru#line-156)
 
-Источник: [llhttp.h:698](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L698) · [llhttp.h:702](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L702) · [llhttp.h:698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L698)
+Источник: [llhttp.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-698) · [Адаптер LMX: net.lm2:18458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18458) · [llhttp.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-702) · [Адаптер LMX: net.lm2:18458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18458) · [llhttp.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-698) · [Адаптер LMX: net.lm2:18458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18458)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_should_keep_alive](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L702)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:702 (llhttp: llhttp_should_keep_alive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-702) · [Адаптер LMX: net.lm2:18458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18458)
 
 
 <a id="method-capi_5d02424bac4b456d"></a>
@@ -1583,7 +1583,7 @@ net\http\llhttp\llhttp_should_keep_alive(input_parser)
 |---|---|---|
 | `status` | `llhttp_status_t` | Значение кода состояния HTTP, текстовое имя которого запрашивается. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 LLHTTP_EXPORT const char * llhttp_status_name ( llhttp_status_t status )
@@ -1591,7 +1591,7 @@ LLHTTP_EXPORT const char * llhttp_status_name ( llhttp_status_t status )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`llhttp_status_name`](../net.lm2#L18383):**
+**Форма вызова [`llhttp_status_name`](../net.lm2#L18244):**
 
 ```lm2
 net\http\llhttp\llhttp_status_name(input_status)
@@ -1599,6 +1599,6 @@ net\http\llhttp\llhttp_status_name(input_status)
 
 **Реализация C:** [api.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-227)
 
-Источник: [llhttp.h:765](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L765) · [llhttp.h:767](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L767) · [llhttp.h:765](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L765)
+Источник: [llhttp.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-765) · [Адаптер LMX: net.lm2:18238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18238) · [llhttp.h:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-767) · [Адаптер LMX: net.lm2:18238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18238) · [llhttp.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-765) · [Адаптер LMX: net.lm2:18238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18238)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Репозиторий: llhttp: llhttp_status_name](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L767)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:767 (llhttp: llhttp_status_name)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-767) · [Адаптер LMX: net.lm2:18238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18238)

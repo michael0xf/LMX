@@ -4341,6 +4341,10 @@ examples__perl_comparison__P19_comparision.b07	docs/spec/patterns/examples/perl_
 examples__perl_comparison__P19_comparision.b07	docs/spec/patterns/examples/perl_comparison/P19_comparision.md	block	2	75	baseline:e04987ed721614b1	historical_not_active
 examples__perl_comparison__P19_comparision.b07	docs/spec/patterns/examples/perl_comparison/source/lmx/P19.lm3	file	-	1	2026-12-05:171350fd6e1e3a66	historical_not_active
 examples__perl_comparison__P19_comparision.b07	docs/spec/patterns/examples/perl_comparison/source/lmx/P19.lm3	file	-	1	baseline:e04987ed721614b1	historical_not_active
+examples__perl_comparison__P19_comparision.b08	docs/spec/patterns/examples/perl_comparison/P19_comparision.md	block	1	35	2026-12-11-editorial:40ec712eea9fcb90	historical_not_active
+examples__perl_comparison__P19_comparision.b08	docs/spec/patterns/examples/perl_comparison/P19_comparision.md	block	1	35	baseline:143be01e4b100f8c	historical_not_active
+examples__perl_comparison__P19_comparision.b08	docs/spec/patterns/examples/perl_comparison/source/lmx/procedural/P19.lm3	file	-	1	2026-12-11-editorial:40ec712eea9fcb90	historical_not_active
+examples__perl_comparison__P19_comparision.b08	docs/spec/patterns/examples/perl_comparison/source/lmx/procedural/P19.lm3	file	-	1	baseline:143be01e4b100f8c	historical_not_active
 examples__perl_comparison__P20_comparision.b05	docs/spec/patterns/examples/perl_comparison/P20_comparision.md	block	1	48	2026-12-02:e02bc53aa1b66c61	historical_not_active
 examples__perl_comparison__P20_comparision.b05	docs/spec/patterns/examples/perl_comparison/P20_comparision.md	block	1	48	baseline:e02bc53aa1b66c61	historical_not_active
 examples__perl_comparison__P20_comparision.b06	docs/spec/patterns/examples/perl_comparison/P20_comparision.md	block	2	97	2026-12-01:2ee121021f0e6772	historical_not_active
@@ -4555,6 +4559,10 @@ examples__perl_comparison__library_comparisons__PI07_comparision.b09	docs/spec/p
 examples__perl_comparison__library_comparisons__PI07_comparision.b09	docs/spec/patterns/examples/perl_comparison/library_comparisons/PI07_comparision.md	block	1	23	baseline:e04987ed721614b1	historical_not_active
 examples__perl_comparison__library_comparisons__PI07_comparision.b09	docs/spec/patterns/examples/perl_comparison/library_comparisons/source/lmx/PI07.lmx	file	-	1	2026-12-05:171350fd6e1e3a66	historical_not_active
 examples__perl_comparison__library_comparisons__PI07_comparision.b09	docs/spec/patterns/examples/perl_comparison/library_comparisons/source/lmx/PI07.lmx	file	-	1	baseline:e04987ed721614b1	historical_not_active
+examples__perl_comparison__library_comparisons__PI07_comparision.b10	docs/spec/patterns/examples/perl_comparison/library_comparisons/PI07_comparision.md	block	1	23	2026-12-11-editorial:40ec712eea9fcb90	historical_not_active
+examples__perl_comparison__library_comparisons__PI07_comparision.b10	docs/spec/patterns/examples/perl_comparison/library_comparisons/PI07_comparision.md	block	1	23	baseline:143be01e4b100f8c	historical_not_active
+examples__perl_comparison__library_comparisons__PI07_comparision.b10	docs/spec/patterns/examples/perl_comparison/library_comparisons/source/lmx/PI07.lmx	file	-	1	2026-12-11-editorial:40ec712eea9fcb90	historical_not_active
+examples__perl_comparison__library_comparisons__PI07_comparision.b10	docs/spec/patterns/examples/perl_comparison/library_comparisons/source/lmx/PI07.lmx	file	-	1	baseline:143be01e4b100f8c	historical_not_active
 examples__perl_comparison__library_comparisons__shared_dependencies.v03	docs/spec/patterns/examples/perl_comparison/library_comparisons/shared_dependencies.lmx	file	-	1	2026-11-26:9e93eab5a17d09da	historical_not_active
 examples__perl_comparison__library_comparisons__shared_dependencies.v03	docs/spec/patterns/examples/perl_comparison/library_comparisons/shared_dependencies.lmx	file	-	1	baseline:2026-11-24	historical_not_active
 examples__perl_comparison__library_comparisons__shared_dependencies.v04	docs/spec/patterns/examples/perl_comparison/library_comparisons/shared_dependencies.lmx	file	-	1	2026-11-27:95ffe03e58cdb683	historical_not_active
@@ -4569,6 +4577,8 @@ examples__perl_comparison__library_comparisons__shared_dependencies.v10	docs/spe
 examples__perl_comparison__library_comparisons__shared_dependencies.v10	docs/spec/patterns/examples/perl_comparison/library_comparisons/shared_dependencies.lmx	file	-	1	baseline:a1b888ef35a25b38	historical_not_active
 examples__perl_comparison__library_comparisons__shared_dependencies.v11	docs/spec/patterns/examples/perl_comparison/library_comparisons/shared_dependencies.lmx	file	-	1	2026-12-05:171350fd6e1e3a66	historical_not_active
 examples__perl_comparison__library_comparisons__shared_dependencies.v11	docs/spec/patterns/examples/perl_comparison/library_comparisons/shared_dependencies.lmx	file	-	1	baseline:e04987ed721614b1	historical_not_active
+examples__perl_comparison__library_comparisons__shared_dependencies.v12	docs/spec/patterns/examples/perl_comparison/library_comparisons/shared_dependencies.lmx	file	-	1	2026-12-11-editorial:40ec712eea9fcb90	historical_not_active
+examples__perl_comparison__library_comparisons__shared_dependencies.v12	docs/spec/patterns/examples/perl_comparison/library_comparisons/shared_dependencies.lmx	file	-	1	baseline:143be01e4b100f8c	historical_not_active
 examples__perl_comparison__source__lmx__procedural__P15.v02	docs/spec/patterns/examples/perl_comparison/source/lmx/procedural/P15.lm3	file	-	1	2026-12-02:e02bc53aa1b66c61	historical_not_active
 examples__perl_comparison__source__lmx__procedural__P15.v02	docs/spec/patterns/examples/perl_comparison/source/lmx/procedural/P15.lm3	file	-	1	baseline:e02bc53aa1b66c61	historical_not_active
 examples__perl_comparison__source__lmx__procedural__P15.v03	docs/spec/patterns/examples/perl_comparison/source/lmx/procedural/P15.lm3	file	-	1	2026-12-05:171350fd6e1e3a66	historical_not_active

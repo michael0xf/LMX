@@ -1,5 +1,5 @@
 InitialChecksum:
     return: uint16_t
     run:
-        const_uint64_t: signature 0
+        const: uint64_t: signature 0
         return: net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(signature)

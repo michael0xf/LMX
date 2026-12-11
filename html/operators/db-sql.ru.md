@@ -10,9 +10,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SQLite | [Справка](../../docs/core_catalog/bindings/base_sqlite3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L24690) | Встраиваемые SQL-базы, подготовленные запросы, транзакции и расширения. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L21313) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| libpq | [Справка](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L21951) | Подключение к PostgreSQL, выполнение SQL-запросов и чтение результатов. |
+| SQLite | [Справка](../../docs/core_catalog/bindings/base_sqlite3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L24346) | Встраиваемые SQL-базы, подготовленные запросы, транзакции и расширения. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L20985) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| libpq | [Справка](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L21623) | Подключение к PostgreSQL, выполнение SQL-запросов и чтение результатов. |
 
 <a id="adapter-examples"></a>
 ## Примеры адаптеров на LMX
@@ -54,11 +54,11 @@
 | `nargs`, `args`, `nrows`, `res` | Аргументы запроса и места для результата: число изменённых строк, объект результата или плоская таблица SQLite с размерами. |
 | `prepFlags`, `callback`, `errmsg`, `pContext`, `xDestructor`, `label`, `random` | Флаги подготовки, обработчик строк и его состояние; errmsg получает текст ошибки. Label именует подготовленный запрос APR, random выбирает способ доступа к строкам. |
 
-- [`db\sql\PQcancelReset`](../../docs/core_catalog/bindings/db.lm2#L23879)
+- [`db\sql\PQcancelReset`](../../docs/core_catalog/bindings/db.lm2#L23535)
 
   PQcancelReset
 
-  **Форма вызова [`PQcancelReset`](../../docs/core_catalog/bindings/db.lm2#L23879):**
+  **Форма вызова [`PQcancelReset`](../../docs/core_catalog/bindings/db.lm2#L23535):**
 
   ```lm2
   db\sql\postgresql_libpq\PQcancelReset(input_cancelConn)
@@ -73,17 +73,17 @@
 
   **Реализация C:** [fe-cancel.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-337)
 
-  Источник: [fe-cancel.c:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L330) · [libpq-fe.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L382)
+  Источник: [fe-cancel.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-330) · [libpq-fe.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-382) · [Адаптер LMX: db.lm2:23524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23524)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_607ebb38b6676160).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcancelReset](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQclosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22834)
+- [`db\sql\PQclosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22474)
 
   Закрыть подготовленные заявления и порталы
 
-  **Форма вызова [`PQclosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22834):**
+  **Форма вызова [`PQclosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22474):**
 
   ```lm2
   db\sql\postgresql_libpq\PQclosePrepared(input_conn input_stmt)
@@ -101,17 +101,17 @@
 
   **Реализация C:** [fe-exec.c:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2538)
 
-  Источник: [fe-exec.c:2526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2526) · [libpq-fe.h:616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L616)
+  Источник: [fe-exec.c:2526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2526) · [libpq-fe.h:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-616) · [Адаптер LMX: db.lm2:22466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22466)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_7fb238ddd3fa4ec1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQclosePrepared](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQdescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22841)
+- [`db\sql\PQdescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22481)
 
   Описать подготовленные заявления и порталы
 
-  **Форма вызова [`PQdescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22841):**
+  **Форма вызова [`PQdescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22481):**
 
   ```lm2
   db\sql\postgresql_libpq\PQdescribePrepared(input_conn input_stmt)
@@ -130,13 +130,13 @@
 
   **Реализация C:** [fe-exec.c:2472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2472)
 
-  Источник: [fe-exec.c:2458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2458) · [libpq-fe.h:610](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L610)
+  Источник: [fe-exec.c:2458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2458) · [libpq-fe.h:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-610) · [Адаптер LMX: db.lm2:22466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22466)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_3017c31eab3c2758).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQdescribePrepared](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQexec`](../../docs/core_catalog/bindings/db.lm2#L22801)
+- [`db\sql\PQexec`](../../docs/core_catalog/bindings/db.lm2#L22441)
 
   Простой синхронный запрос
 
@@ -160,7 +160,7 @@
 
   Передайте строку подключения к PostgreSQL в аргументах или переменных окружения PG*. По умолчанию выбрана база postgres. Лицензия примера — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-  **Форма вызова [`PQexec`](../../docs/core_catalog/bindings/db.lm2#L22801):**
+  **Форма вызова [`PQexec`](../../docs/core_catalog/bindings/db.lm2#L22441):**
 
   ```lm2
   db\sql\postgresql_libpq\PQexec(input_conn input_query)
@@ -179,17 +179,17 @@
 
   **Реализация C:** [fe-exec.c:2279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2279)
 
-  Источник: [fe-exec.c:2267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2267) · [libpq-fe.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L485)
+  Источник: [fe-exec.c:2267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2267) · [libpq-fe.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-485) · [Адаптер LMX: db.lm2:22433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22433)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_d8646e2ff435cf8c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQexec](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQexecPrepared`](../../docs/core_catalog/bindings/db.lm2#L23019)
+- [`db\sql\PQexecPrepared`](../../docs/core_catalog/bindings/db.lm2#L22665)
 
   PQexecPrepared Как и PQexec, но выполняет заранее подготовленный оператор, используя расширенный протокол запросов, чтобы мы могли передавать parameter.
 
-  **Форма вызова [`PQexecPrepared`](../../docs/core_catalog/bindings/db.lm2#L23019):**
+  **Форма вызова [`PQexecPrepared`](../../docs/core_catalog/bindings/db.lm2#L22665):**
 
   ```lm2
   db\sql\postgresql_libpq\PQexecPrepared(input_conn input_stmtName input_nParams input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -197,17 +197,17 @@
 
   **Реализация C:** [fe-exec.c:2340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2340)
 
-  Источник: [fe-exec.c:2334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2334) · [libpq-fe.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L498)
+  Источник: [fe-exec.c:2334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2334) · [libpq-fe.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-498) · [Адаптер LMX: db.lm2:22644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22644)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_bb1789318fb9f97d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQexecPrepared](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQprepare`](../../docs/core_catalog/bindings/db.lm2#L22949)
+- [`db\sql\PQprepare`](../../docs/core_catalog/bindings/db.lm2#L22591)
 
   PQprepare Создает подготовленный оператор, отправляя сообщение синтаксического анализа.
 
-  **Форма вызова [`PQprepare`](../../docs/core_catalog/bindings/db.lm2#L22949):**
+  **Форма вызова [`PQprepare`](../../docs/core_catalog/bindings/db.lm2#L22591):**
 
   ```lm2
   db\sql\postgresql_libpq\PQprepare(input_conn input_stmtName input_query input_nParams input_paramTypes)
@@ -224,19 +224,19 @@
 
   **Реализация C:** [fe-exec.c:2323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2323)
 
-  Источник: [fe-exec.c:2311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2311) · [libpq-fe.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L495)
+  Источник: [fe-exec.c:2311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2311) · [libpq-fe.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-495) · [Адаптер LMX: db.lm2:22576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22576)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_bc7928d0325a346f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQprepare](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsendClosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22814)
+- [`db\sql\PQsendClosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22454)
 
   PQsendClosePrepared Отправьте команду Close Statement, но не ждите ее завершения.
 
   **Результат:** 1 в случае успешной отправки 0 в случае ошибки (установлен conn->errorMessage)
 
-  **Форма вызова [`PQsendClosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22814):**
+  **Форма вызова [`PQsendClosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22454):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsendClosePrepared(input_conn input_stmt)
@@ -244,19 +244,19 @@
 
   **Реализация C:** [fe-exec.c:2573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2573)
 
-  Источник: [fe-exec.c:2565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2565) · [libpq-fe.h:619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L619)
+  Источник: [fe-exec.c:2565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2565) · [libpq-fe.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-619) · [Адаптер LMX: db.lm2:22445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22445)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_18d98ab5b962c8d6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendClosePrepared](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsendDescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22822)
+- [`db\sql\PQsendDescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22462)
 
   PQsendDescribePrepared Отправьте команду описания оператора, но не ждите ее завершения.
 
   **Результат:** 1 в случае успешной отправки 0 в случае ошибки (установлен conn->errorMessage)
 
-  **Форма вызова [`PQsendDescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22822):**
+  **Форма вызова [`PQsendDescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22462):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsendDescribePrepared(input_conn input_stmt)
@@ -264,19 +264,19 @@
 
   **Реализация C:** [fe-exec.c:2508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2508)
 
-  Источник: [fe-exec.c:2500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2500) · [libpq-fe.h:613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L613)
+  Источник: [fe-exec.c:2500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2500) · [libpq-fe.h:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-613) · [Адаптер LMX: db.lm2:22445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22445)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_45aaef07403f834e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendDescribePrepared](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsendPrepare`](../../docs/core_catalog/bindings/db.lm2#L22931)
+- [`db\sql\PQsendPrepare`](../../docs/core_catalog/bindings/db.lm2#L22572)
 
   PQsendPrepare Отправьте сообщение синтаксического анализа, но не ждите его завершения.
 
   **Результат:** 1 в случае успешной отправки 0 в случае ошибки (установлен conn->errorMessage)
 
-  **Форма вызова [`PQsendPrepare`](../../docs/core_catalog/bindings/db.lm2#L22931):**
+  **Форма вызова [`PQsendPrepare`](../../docs/core_catalog/bindings/db.lm2#L22572):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsendPrepare(input_conn input_stmtName input_query input_nParams input_paramTypes)
@@ -284,13 +284,13 @@
 
   **Реализация C:** [fe-exec.c:1553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1553)
 
-  Источник: [fe-exec.c:1545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L1545) · [libpq-fe.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L518)
+  Источник: [fe-exec.c:1545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1545) · [libpq-fe.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-518) · [Адаптер LMX: db.lm2:22556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22556)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_f7b62e287666405b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendPrepare](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsendQuery`](../../docs/core_catalog/bindings/db.lm2#L22789)
+- [`db\sql\PQsendQuery`](../../docs/core_catalog/bindings/db.lm2#L22429)
 
   Интерфейс для множественных результатов или асинхронных запросов
 
@@ -298,7 +298,7 @@
 
   PQsendQueryContinue — это неэкспортируемая версия, которая ведет себя идентично, за исключением того, что она не сбрасывает conn->errorMessage.
 
-  **Форма вызова [`PQsendQuery`](../../docs/core_catalog/bindings/db.lm2#L22789):**
+  **Форма вызова [`PQsendQuery`](../../docs/core_catalog/bindings/db.lm2#L22429):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsendQuery(input_conn input_query)
@@ -325,17 +325,17 @@
 
   **Реализация C:** [fe-exec.c:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1433)
 
-  Источник: [fe-exec.c:1422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L1422) · [libpq-fe.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L506)
+  Источник: [fe-exec.c:1422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1422) · [libpq-fe.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-506) · [Адаптер LMX: db.lm2:22419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22419)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_21d3c3e6b8fb80da).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendQuery](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsendQueryPrepared`](../../docs/core_catalog/bindings/db.lm2#L22996)
+- [`db\sql\PQsendQueryPrepared`](../../docs/core_catalog/bindings/db.lm2#L22640)
 
   PQsendQueryPrepared Как и PQsendQuery, но выполняет заранее подготовленный оператор, используя расширенный протокол запроса, чтобы мы могли передавать parameter.
 
-  **Форма вызова [`PQsendQueryPrepared`](../../docs/core_catalog/bindings/db.lm2#L22996):**
+  **Форма вызова [`PQsendQueryPrepared`](../../docs/core_catalog/bindings/db.lm2#L22640):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsendQueryPrepared(input_conn input_stmtName input_nParams input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -343,19 +343,19 @@
 
   **Реализация C:** [fe-exec.c:1650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1650)
 
-  Источник: [fe-exec.c:1644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L1644) · [libpq-fe.h:521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L521)
+  Источник: [fe-exec.c:1644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1644) · [libpq-fe.h:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-521) · [Адаптер LMX: db.lm2:22619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22619)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_58f09a7b71f4a2ea).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendQueryPrepared](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\dbd_pquery`](../../docs/core_catalog/bindings/db.lm2#L21741)
+- [`db\sql\dbd_pquery`](../../docs/core_catalog/bindings/db.lm2#L21413)
 
   apr_dbd_pquery: запрос с использованием подготовленного оператора + аргументы
 
   **Результат:** 0 для кода успеха или ошибки.
 
-  **Форма вызова [`apr_dbd_pquery`](../../docs/core_catalog/bindings/db.lm2#L21741):**
+  **Форма вызова [`apr_dbd_pquery`](../../docs/core_catalog/bindings/db.lm2#L21413):**
 
   ```lm2
   db\sql\apr_util\dbd_pquery(input_driver input_pool input_handle input_nrows input_statement input_nargs input_args)
@@ -363,19 +363,19 @@
 
   **Реализация C:** [apr_dbd.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-478)
 
-  Источник: [apr_dbd.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L401) · [apr_dbd.h:412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L412)
+  Источник: [apr_dbd.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-401) · [Адаптер LMX: db.lm2:21394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21394) · [apr_dbd.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-412) · [Адаптер LMX: db.lm2:21394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21394)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_4306b2ba5257e0f7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\dbd_prepare`](../../docs/core_catalog/bindings/db.lm2#L21717)
+- [`db\sql\dbd_prepare`](../../docs/core_catalog/bindings/db.lm2#L21389)
 
   apr_dbd_prepare: подготовить заявление
 
   **Результат:** 0 для кода успеха или ошибки.
 
-  **Форма вызова [`apr_dbd_prepare`](../../docs/core_catalog/bindings/db.lm2#L21717):**
+  **Форма вызова [`apr_dbd_prepare`](../../docs/core_catalog/bindings/db.lm2#L21389):**
 
   ```lm2
   db\sql\apr_util\dbd_prepare(input_driver input_pool input_handle input_query input_label input_statement)
@@ -400,19 +400,19 @@
 
   **Реализация C:** [apr_dbd.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-367)
 
-  Источник: [apr_dbd.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L367) · [apr_dbd.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L395)
+  Источник: [apr_dbd.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-367) · [Адаптер LMX: db.lm2:21371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21371) · [apr_dbd.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-395) · [Адаптер LMX: db.lm2:21371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21371)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_ca87bd9112208903).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\dbd_pselect`](../../docs/core_catalog/bindings/db.lm2#L21854)
+- [`db\sql\dbd_pselect`](../../docs/core_catalog/bindings/db.lm2#L21526)
 
   apr_dbd_pselect: выберите с помощью подготовленного оператора + аргументы
 
   **Результат:** 0 для кода успеха или ошибки.
 
-  **Форма вызова [`apr_dbd_pselect`](../../docs/core_catalog/bindings/db.lm2#L21854):**
+  **Форма вызова [`apr_dbd_pselect`](../../docs/core_catalog/bindings/db.lm2#L21526):**
 
   ```lm2
   db\sql\apr_util\dbd_pselect(input_driver input_pool input_handle input_res input_statement input_random input_nargs input_args)
@@ -420,19 +420,19 @@
 
   **Реализация C:** [apr_dbd.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-487)
 
-  Источник: [apr_dbd.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L417) · [apr_dbd.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L429)
+  Источник: [apr_dbd.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-417) · [Адаптер LMX: db.lm2:21505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21505) · [apr_dbd.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-429) · [Адаптер LMX: db.lm2:21505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21505)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_301b14438ea34b9d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\dbd_query`](../../docs/core_catalog/bindings/db.lm2#L21554)
+- [`db\sql\dbd_query`](../../docs/core_catalog/bindings/db.lm2#L21226)
 
   apr_dbd_query: выполнить запрос SQL, который не возвращает набор результатов.
 
   **Результат:** 0 для кода успеха или ошибки.
 
-  **Форма вызова [`apr_dbd_query`](../../docs/core_catalog/bindings/db.lm2#L21554):**
+  **Форма вызова [`apr_dbd_query`](../../docs/core_catalog/bindings/db.lm2#L21226):**
 
   ```lm2
   db\sql\apr_util\dbd_query(input_driver input_handle input_nrows input_statement)
@@ -440,17 +440,17 @@
 
   **Реализация C:** [apr_dbd.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-307)
 
-  Источник: [apr_dbd.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L263) · [apr_dbd.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L271)
+  Источник: [apr_dbd.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-263) · [Адаптер LMX: db.lm2:21213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21213) · [apr_dbd.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-271) · [Адаптер LMX: db.lm2:21213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21213)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_2dfcaea9b96b059f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\exec`](../../docs/core_catalog/bindings/db.lm2#L26354)
+- [`db\sql\exec`](../../docs/core_catalog/bindings/db.lm2#L26011)
 
   интерфейс одноэтапного выполнения запроса
 
-  **Форма вызова [`sqlite3_exec`](../../docs/core_catalog/bindings/db.lm2#L26354):**
+  **Форма вызова [`sqlite3_exec`](../../docs/core_catalog/bindings/db.lm2#L26011):**
 
   ```lm2
   db\sql\sqlite3\exec(input_arg1 input_sql input_callback input_arg4 input_errmsg)
@@ -484,17 +484,17 @@
 
   **Реализация C:** [sqlite3.c:142838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-142838)
 
-  Источник: [sqlite3.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L366) · [sqlite3.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L430)
+  Источник: [sqlite3.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-366) · [Адаптер LMX: db.lm2:25994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25994) · [sqlite3.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-430) · [Адаптер LMX: db.lm2:25994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25994)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_d4598a6a337d4a98).
 
   **По теме:** [DevDocs: sqlite3_exec](https://devdocs.io/sqlite/c3ref/exec) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_exec](https://www.sqlite.org/c3ref/exec.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\finalize`](../../docs/core_catalog/bindings/db.lm2#L29457)
+- [`db\sql\finalize`](../../docs/core_catalog/bindings/db.lm2#L29195)
 
   Уничтожить object подготовленного оператора
 
-  **Форма вызова [`sqlite3_finalize`](../../docs/core_catalog/bindings/db.lm2#L29457):**
+  **Форма вызова [`sqlite3_finalize`](../../docs/core_catalog/bindings/db.lm2#L29195):**
 
   ```lm2
   db\sql\sqlite3\finalize(input_pStmt)
@@ -525,17 +525,17 @@
 
   **Реализация C:** [sqlite3.c:93349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93349)
 
-  Источник: [sqlite3.c:93340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93340) · [sqlite3.h:5640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5640)
+  Источник: [sqlite3.c:93340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93340) · [sqlite3.h:5640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5640) · [Адаптер LMX: db.lm2:29166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29166)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8067b64f25a36e2b).
 
   **По теме:** [DevDocs: sqlite3_finalize](https://devdocs.io/sqlite/c3ref/finalize) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_finalize](https://www.sqlite.org/c3ref/finalize.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\next_stmt`](../../docs/core_catalog/bindings/db.lm2#L27272)
+- [`db\sql\next_stmt`](../../docs/core_catalog/bindings/db.lm2#L26973)
 
   найти следующий подготовленный оператор
 
-  **Форма вызова [`sqlite3_next_stmt`](../../docs/core_catalog/bindings/db.lm2#L27272):**
+  **Форма вызова [`sqlite3_next_stmt`](../../docs/core_catalog/bindings/db.lm2#L26973):**
 
   ```lm2
   db\sql\sqlite3\next_stmt(input_pDb input_pStmt)
@@ -559,17 +559,17 @@
 
   **Реализация C:** [sqlite3.c:95438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95438)
 
-  Источник: [sqlite3.c:95432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95432) · [sqlite3.h:7148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7148)
+  Источник: [sqlite3.c:95432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95432) · [sqlite3.h:7148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7148) · [Адаптер LMX: db.lm2:26960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26960)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_c7cbab6993113a77).
 
   **По теме:** [DevDocs: sqlite3_next_stmt](https://devdocs.io/sqlite/c3ref/next_stmt) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_next_stmt](https://www.sqlite.org/c3ref/next_stmt.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\prepare`](../../docs/core_catalog/bindings/db.lm2#L26092)
+- [`db\sql\prepare`](../../docs/core_catalog/bindings/db.lm2#L25749)
 
   Компиляция operator SQL
 
-  **Форма вызова [`sqlite3_prepare`](../../docs/core_catalog/bindings/db.lm2#L26092):**
+  **Форма вызова [`sqlite3_prepare`](../../docs/core_catalog/bindings/db.lm2#L25749):**
 
   ```lm2
   db\sql\sqlite3\prepare(input_db input_zSql input_nByte input_ppStmt input_pzTail)
@@ -616,15 +616,15 @@
 
   **Реализация C:** [sqlite3.c:149376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149376)
 
-  Источник: [sqlite3.h:4537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4537) · [sqlite3.h:4644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4644)
+  Источник: [sqlite3.h:4537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4537) · [Адаптер LMX: db.lm2:25732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25732) · [sqlite3.h:4644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4644) · [Адаптер LMX: db.lm2:25732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25732)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_c53574f474aa4a74).
 
   **По теме:** [DevDocs: sqlite3_prepare](https://devdocs.io/sqlite/c3ref/prepare) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_prepare](https://www.sqlite.org/c3ref/prepare.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\prepare16`](../../docs/core_catalog/bindings/db.lm2#L26456)
+- [`db\sql\prepare16`](../../docs/core_catalog/bindings/db.lm2#L26119)
 
-  **Форма вызова [`sqlite3_prepare16`](../../docs/core_catalog/bindings/db.lm2#L26456):**
+  **Форма вызова [`sqlite3_prepare16`](../../docs/core_catalog/bindings/db.lm2#L26119):**
 
   ```lm2
   db\sql\sqlite3\prepare16(input_db input_zSql input_nByte input_ppStmt input_pzTail)
@@ -632,15 +632,15 @@
 
   **Реализация C:** [sqlite3.c:149504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149504)
 
-  Источник: [sqlite3.h:4666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4666) · [sqlite3.c:4988](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4988)
+  Источник: [sqlite3.h:4666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4666) · [Адаптер LMX: db.lm2:26106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26106) · [sqlite3.c:4988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4988)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_82c2148ebd0bdb9f).
 
   **По теме:** [DevDocs: sqlite3_prepare16](https://devdocs.io/sqlite/c3ref/prepare) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_prepare16](https://www.sqlite.org/c3ref/prepare.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\prepare16_v2`](../../docs/core_catalog/bindings/db.lm2#L26465)
+- [`db\sql\prepare16_v2`](../../docs/core_catalog/bindings/db.lm2#L26128)
 
-  **Форма вызова [`sqlite3_prepare16_v2`](../../docs/core_catalog/bindings/db.lm2#L26465):**
+  **Форма вызова [`sqlite3_prepare16_v2`](../../docs/core_catalog/bindings/db.lm2#L26128):**
 
   ```lm2
   db\sql\sqlite3\prepare16_v2(input_db input_zSql input_nByte input_ppStmt input_pzTail)
@@ -648,15 +648,15 @@
 
   **Реализация C:** [sqlite3.c:149516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149516)
 
-  Источник: [sqlite3.h:4673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4673) · [sqlite3.c:4995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4995)
+  Источник: [sqlite3.h:4673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4673) · [Адаптер LMX: db.lm2:26106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26106) · [sqlite3.c:4995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4995)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a0f38d1799dc3709).
 
   **По теме:** [DevDocs: sqlite3_prepare16_v2](https://devdocs.io/sqlite/c3ref/prepare) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_prepare16_v2](https://www.sqlite.org/c3ref/prepare.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\prepare16_v3`](../../docs/core_catalog/bindings/db.lm2#L26485)
+- [`db\sql\prepare16_v3`](../../docs/core_catalog/bindings/db.lm2#L26148)
 
-  **Форма вызова [`sqlite3_prepare16_v3`](../../docs/core_catalog/bindings/db.lm2#L26485):**
+  **Форма вызова [`sqlite3_prepare16_v3`](../../docs/core_catalog/bindings/db.lm2#L26148):**
 
   ```lm2
   db\sql\sqlite3\prepare16_v3(input_db input_zSql input_nByte input_prepFlags input_ppStmt input_pzTail)
@@ -664,15 +664,15 @@
 
   **Реализация C:** [sqlite3.c:149528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149528)
 
-  Источник: [sqlite3.h:4680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4680) · [sqlite3.c:5002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L5002)
+  Источник: [sqlite3.h:4680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4680) · [Адаптер LMX: db.lm2:26133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26133) · [sqlite3.c:5002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-5002)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_504403d036672ca8).
 
   **По теме:** [DevDocs: sqlite3_prepare16_v3](https://devdocs.io/sqlite/c3ref/prepare) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_prepare16_v3](https://www.sqlite.org/c3ref/prepare.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\prepare_v2`](../../docs/core_catalog/bindings/db.lm2#L26101)
+- [`db\sql\prepare_v2`](../../docs/core_catalog/bindings/db.lm2#L25758)
 
-  **Форма вызова [`sqlite3_prepare_v2`](../../docs/core_catalog/bindings/db.lm2#L26101):**
+  **Форма вызова [`sqlite3_prepare_v2`](../../docs/core_catalog/bindings/db.lm2#L25758):**
 
   ```lm2
   db\sql\sqlite3\prepare_v2(input_db input_zSql input_nByte input_ppStmt input_pzTail)
@@ -680,15 +680,15 @@
 
   **Реализация C:** [sqlite3.c:149388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149388)
 
-  Источник: [sqlite3.h:4651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4651) · [sqlite3.c:4973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4973)
+  Источник: [sqlite3.h:4651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4651) · [Адаптер LMX: db.lm2:25732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25732) · [sqlite3.c:4973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4973)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_21c8419b9f214b37).
 
   **По теме:** [DevDocs: sqlite3_prepare_v2](https://devdocs.io/sqlite/c3ref/prepare) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_prepare_v2](https://www.sqlite.org/c3ref/prepare.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\prepare_v3`](../../docs/core_catalog/bindings/db.lm2#L26121)
+- [`db\sql\prepare_v3`](../../docs/core_catalog/bindings/db.lm2#L25778)
 
-  **Форма вызова [`sqlite3_prepare_v3`](../../docs/core_catalog/bindings/db.lm2#L26121):**
+  **Форма вызова [`sqlite3_prepare_v3`](../../docs/core_catalog/bindings/db.lm2#L25778):**
 
   ```lm2
   db\sql\sqlite3\prepare_v3(input_db input_zSql input_nByte input_prepFlags input_ppStmt input_pzTail)
@@ -696,17 +696,17 @@
 
   **Реализация C:** [sqlite3.c:149406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149406)
 
-  Источник: [sqlite3.h:4658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4658) · [sqlite3.c:4980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4980)
+  Источник: [sqlite3.h:4658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4658) · [Адаптер LMX: db.lm2:25763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25763) · [sqlite3.c:4980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4980)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_807b9b2c6ae18481).
 
   **По теме:** [DevDocs: sqlite3_prepare_v3](https://devdocs.io/sqlite/c3ref/prepare) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_prepare_v3](https://www.sqlite.org/c3ref/prepare.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\reset`](../../docs/core_catalog/bindings/db.lm2#L29467)
+- [`db\sql\reset`](../../docs/core_catalog/bindings/db.lm2#L29205)
 
   Сброс object подготовленного оператора
 
-  **Форма вызова [`sqlite3_reset`](../../docs/core_catalog/bindings/db.lm2#L29467):**
+  **Форма вызова [`sqlite3_reset`](../../docs/core_catalog/bindings/db.lm2#L29205):**
 
   ```lm2
   db\sql\sqlite3\reset(input_pStmt)
@@ -740,17 +740,17 @@
 
   **Реализация C:** [sqlite3.c:93378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93378)
 
-  Источник: [sqlite3.c:93370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93370) · [sqlite3.h:5668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5668)
+  Источник: [sqlite3.c:93370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93370) · [sqlite3.h:5668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5668) · [Адаптер LMX: db.lm2:29166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29166)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_6a126a5f3df0195c).
 
   **По теме:** [DevDocs: sqlite3_reset](https://devdocs.io/sqlite/c3ref/reset) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_reset](https://www.sqlite.org/c3ref/reset.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\rtree_query_callback`](../../docs/core_catalog/bindings/db.lm2#L26393)
+- [`db\sql\rtree_query_callback`](../../docs/core_catalog/bindings/db.lm2#L26051)
 
   * Зарегистрируйте callback геометрии 2-го поколения с именем zScore, который можно * использовать как часть запроса геометрии R-Tree следующим образом: * * SELECT ... FROM <rtree> WHERE <rtree col> MATCH $zQueryFunc(... params ...)
 
-  **Форма вызова [`sqlite3_rtree_query_callback`](../../docs/core_catalog/bindings/db.lm2#L26393):**
+  **Форма вызова [`sqlite3_rtree_query_callback`](../../docs/core_catalog/bindings/db.lm2#L26051):**
 
   ```lm2
   db\sql\sqlite3\rtree_query_callback(input_db input_zQueryFunc input_xQueryFunc input_pContext input_xDestructor)
@@ -758,17 +758,17 @@
 
   **Реализация C:** [sqlite3.c:226051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-226051)
 
-  Источник: [sqlite3.h:11529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11529) · [sqlite3.h:11535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11535)
+  Источник: [sqlite3.h:11529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11529) · [Адаптер LMX: db.lm2:26036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26036) · [sqlite3.h:11535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11535) · [Адаптер LMX: db.lm2:26036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26036)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_89cd9c108036fa3e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\step`](../../docs/core_catalog/bindings/db.lm2#L29367)
+- [`db\sql\step`](../../docs/core_catalog/bindings/db.lm2#L29105)
 
   Оценка оператора SQL
 
-  **Форма вызова [`sqlite3_step`](../../docs/core_catalog/bindings/db.lm2#L29367):**
+  **Форма вызова [`sqlite3_step`](../../docs/core_catalog/bindings/db.lm2#L29105):**
 
   ```lm2
   db\sql\sqlite3\step(input_arg1)
@@ -811,17 +811,17 @@
 
   **Реализация C:** [sqlite3.c:94224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94224)
 
-  Источник: [sqlite3.c:94219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94219) · [sqlite3.h:5279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5279)
+  Источник: [sqlite3.c:94219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94219) · [sqlite3.h:5279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5279) · [Адаптер LMX: db.lm2:29066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29066)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a529e58f3c6fcc32).
 
   **По теме:** [DevDocs: sqlite3_step](https://devdocs.io/sqlite/c3ref/step) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_step](https://www.sqlite.org/c3ref/step.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\stmt_busy`](../../docs/core_catalog/bindings/db.lm2#L29377)
+- [`db\sql\stmt_busy`](../../docs/core_catalog/bindings/db.lm2#L29115)
 
   определить, был ли сброшен подготовленный оператор
 
-  **Форма вызова [`sqlite3_stmt_busy`](../../docs/core_catalog/bindings/db.lm2#L29377):**
+  **Форма вызова [`sqlite3_stmt_busy`](../../docs/core_catalog/bindings/db.lm2#L29115):**
 
   ```lm2
   db\sql\sqlite3\stmt_busy(input_arg1)
@@ -842,17 +842,17 @@
 
   **Реализация C:** [sqlite3.c:95427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95427)
 
-  Источник: [sqlite3.c:95424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95424) · [sqlite3.h:4832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4832)
+  Источник: [sqlite3.c:95424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95424) · [sqlite3.h:4832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4832) · [Адаптер LMX: db.lm2:29066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29066)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_5dff6ca0edcdafbe).
 
   **По теме:** [DevDocs: sqlite3_stmt_busy](https://devdocs.io/sqlite/c3ref/stmt_busy) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_stmt_busy](https://www.sqlite.org/c3ref/stmt_busy.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\stmt_explain`](../../docs/core_catalog/bindings/db.lm2#L27990)
+- [`db\sql\stmt_explain`](../../docs/core_catalog/bindings/db.lm2#L27707)
 
   изменение настройки EXPLAIN для подготовленного оператора
 
-  **Форма вызова [`sqlite3_stmt_explain`](../../docs/core_catalog/bindings/db.lm2#L27990):**
+  **Форма вызова [`sqlite3_stmt_explain`](../../docs/core_catalog/bindings/db.lm2#L27707):**
 
   ```lm2
   db\sql\sqlite3\stmt_explain(input_pStmt input_eMode)
@@ -879,17 +879,17 @@
 
   **Реализация C:** [sqlite3.c:95391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95391)
 
-  Источник: [sqlite3.c:95388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95388) · [sqlite3.h:4797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4797)
+  Источник: [sqlite3.c:95388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95388) · [sqlite3.h:4797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4797) · [Адаптер LMX: db.lm2:27695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27695)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_51056f5c6cb36146).
 
   **По теме:** [DevDocs: sqlite3_stmt_explain](https://devdocs.io/sqlite/c3ref/stmt_explain) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_stmt_explain](https://www.sqlite.org/c3ref/stmt_explain.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\stmt_isexplain`](../../docs/core_catalog/bindings/db.lm2#L29477)
+- [`db\sql\stmt_isexplain`](../../docs/core_catalog/bindings/db.lm2#L29215)
 
   Запрос настройки EXPLAIN для подготовленного оператора
 
-  **Форма вызова [`sqlite3_stmt_isexplain`](../../docs/core_catalog/bindings/db.lm2#L29477):**
+  **Форма вызова [`sqlite3_stmt_isexplain`](../../docs/core_catalog/bindings/db.lm2#L29215):**
 
   ```lm2
   db\sql\sqlite3\stmt_isexplain(input_pStmt)
@@ -909,17 +909,17 @@
 
   **Реализация C:** [sqlite3.c:95384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95384)
 
-  Источник: [sqlite3.c:95380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95380) · [sqlite3.h:4785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4785)
+  Источник: [sqlite3.c:95380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95380) · [sqlite3.h:4785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4785) · [Адаптер LMX: db.lm2:29166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29166)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_e478cab2baf1cc8c).
 
   **По теме:** [DevDocs: sqlite3_stmt_isexplain](https://devdocs.io/sqlite/c3ref/stmt_isexplain) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_stmt_isexplain](https://www.sqlite.org/c3ref/stmt_isexplain.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\stmt_readonly`](../../docs/core_catalog/bindings/db.lm2#L29487)
+- [`db\sql\stmt_readonly`](../../docs/core_catalog/bindings/db.lm2#L29225)
 
   Определить, записывает ли оператор SQL базу данных.
 
-  **Форма вызова [`sqlite3_stmt_readonly`](../../docs/core_catalog/bindings/db.lm2#L29487):**
+  **Форма вызова [`sqlite3_stmt_readonly`](../../docs/core_catalog/bindings/db.lm2#L29225):**
 
   ```lm2
   db\sql\sqlite3\stmt_readonly(input_pStmt)
@@ -953,17 +953,17 @@
 
   **Реализация C:** [sqlite3.c:95376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95376)
 
-  Источник: [sqlite3.c:95372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95372) · [sqlite3.h:4736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4736)
+  Источник: [sqlite3.c:95372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95372) · [sqlite3.h:4736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4736) · [Адаптер LMX: db.lm2:29166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29166)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_c1ea8e4fa8c2fa9e).
 
   **По теме:** [DevDocs: sqlite3_stmt_readonly](https://devdocs.io/sqlite/c3ref/stmt_readonly) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_stmt_readonly](https://www.sqlite.org/c3ref/stmt_readonly.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\stmt_scanstatus`](../../docs/core_catalog/bindings/db.lm2#L28190)
+- [`db\sql\stmt_scanstatus`](../../docs/core_catalog/bindings/db.lm2#L27913)
 
   Статус сканирования подготовленных операторов
 
-  **Форма вызова [`sqlite3_stmt_scanstatus`](../../docs/core_catalog/bindings/db.lm2#L28190):**
+  **Форма вызова [`sqlite3_stmt_scanstatus`](../../docs/core_catalog/bindings/db.lm2#L27913):**
 
   ```lm2
   db\sql\sqlite3\stmt_scanstatus(input_pStmt input_idx input_iScanStatusOp input_pOut)
@@ -990,17 +990,17 @@
 
   **Реализация C:** [sqlite3.c:95969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95969)
 
-  Источник: [sqlite3.h:10788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10788) · [sqlite3.h:10826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10826)
+  Источник: [sqlite3.h:10788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10788) · [Адаптер LMX: db.lm2:27898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27898) · [sqlite3.h:10826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10826) · [Адаптер LMX: db.lm2:27898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27898)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_c112a505449d3779).
 
   **По теме:** [DevDocs: sqlite3_stmt_scanstatus](https://devdocs.io/sqlite/c3ref/stmt_scanstatus) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_stmt_scanstatus](https://www.sqlite.org/c3ref/stmt_scanstatus.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\stmt_scanstatus_reset`](../../docs/core_catalog/bindings/db.lm2#L29403)
+- [`db\sql\stmt_scanstatus_reset`](../../docs/core_catalog/bindings/db.lm2#L29141)
 
   нулевые счетчики состояния сканирования.
 
-  **Форма вызова [`sqlite3_stmt_scanstatus_reset`](../../docs/core_catalog/bindings/db.lm2#L29403):**
+  **Форма вызова [`sqlite3_stmt_scanstatus_reset`](../../docs/core_catalog/bindings/db.lm2#L29141):**
 
   ```lm2
   db\sql\sqlite3\stmt_scanstatus_reset(input_arg1)
@@ -1021,15 +1021,15 @@
 
   **Реализация C:** [sqlite3.c:95981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95981)
 
-  Источник: [sqlite3.c:95978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95978) · [sqlite3.h:10846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10846)
+  Источник: [sqlite3.c:95978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95978) · [sqlite3.h:10846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10846) · [Адаптер LMX: db.lm2:29133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29133)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_be9efe1182b5deca).
 
   **По теме:** [DevDocs: sqlite3_stmt_scanstatus_reset](https://devdocs.io/sqlite/c3ref/stmt_scanstatus_reset) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_stmt_scanstatus_reset](https://www.sqlite.org/c3ref/stmt_scanstatus_reset.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\stmt_scanstatus_v2`](../../docs/core_catalog/bindings/db.lm2#L28170)
+- [`db\sql\stmt_scanstatus_v2`](../../docs/core_catalog/bindings/db.lm2#L27893)
 
-  **Форма вызова [`sqlite3_stmt_scanstatus_v2`](../../docs/core_catalog/bindings/db.lm2#L28170):**
+  **Форма вызова [`sqlite3_stmt_scanstatus_v2`](../../docs/core_catalog/bindings/db.lm2#L27893):**
 
   ```lm2
   db\sql\sqlite3\stmt_scanstatus_v2(input_pStmt input_idx input_iScanStatusOp input_flags input_pOut)
@@ -1037,17 +1037,17 @@
 
   **Реализация C:** [sqlite3.c:95815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95815)
 
-  Источник: [sqlite3.h:10832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10832) · [sqlite3.c:11157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11157)
+  Источник: [sqlite3.h:10832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10832) · [Адаптер LMX: db.lm2:27880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27880) · [sqlite3.c:11157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11157)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_13d40be35b8d9e79).
 
   **По теме:** [DevDocs: sqlite3_stmt_scanstatus_v2](https://devdocs.io/sqlite/c3ref/stmt_scanstatus) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_stmt_scanstatus_v2](https://www.sqlite.org/c3ref/stmt_scanstatus.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\stmt_status`](../../docs/core_catalog/bindings/db.lm2#L28152)
+- [`db\sql\stmt_status`](../../docs/core_catalog/bindings/db.lm2#L27875)
 
   Статус подготовленного оператора
 
-  **Форма вызова [`sqlite3_stmt_status`](../../docs/core_catalog/bindings/db.lm2#L28152):**
+  **Форма вызова [`sqlite3_stmt_status`](../../docs/core_catalog/bindings/db.lm2#L27875):**
 
   ```lm2
   db\sql\sqlite3\stmt_status(input_arg1 input_op input_resetFlg)
@@ -1070,15 +1070,15 @@
 
   **Реализация C:** [sqlite3.c:95459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95459)
 
-  Источник: [sqlite3.c:95456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95456) · [sqlite3.h:9300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9300)
+  Источник: [sqlite3.c:95456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95456) · [sqlite3.h:9300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9300) · [Адаптер LMX: db.lm2:27861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27861)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_07fee3bab546c83b).
 
   **По теме:** [DevDocs: sqlite3_stmt_status](https://devdocs.io/sqlite/c3ref/stmt_status) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_stmt_status](https://www.sqlite.org/c3ref/stmt_status.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\str_reset`](../../docs/core_catalog/bindings/db.lm2#L29553)
+- [`db\sql\str_reset`](../../docs/core_catalog/bindings/db.lm2#L29291)
 
-  **Форма вызова [`sqlite3_str_reset`](../../docs/core_catalog/bindings/db.lm2#L29553):**
+  **Форма вызова [`sqlite3_str_reset`](../../docs/core_catalog/bindings/db.lm2#L29291):**
 
   ```lm2
   db\sql\sqlite3\str_reset(input_arg1)
@@ -1086,7 +1086,7 @@
 
   **Реализация C:** [sqlite3.c:34134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34134)
 
-  Источник: [sqlite3.h:8971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8971)
+  Источник: [sqlite3.h:8971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8971) · [Адаптер LMX: db.lm2:29281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29281)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_cde1da168cb4febf).
 
@@ -1106,11 +1106,11 @@
 | `pStmt`, `i`, `aData`, `nData`, `mFlags`, `xDel`, `paramName`, `param_num` | Имя или индекс выбирает привязываемый параметр; aData/nData задают данные и размер, а callback освобождения определяет время жизни переданной памяти. |
 | `from`, `from_length`, `to`, `to_length`, `str`, `len`, `string`, `retbuflen` | Исходная строка и её длина для экранирования, выходной буфер или полученная строка с длиной. Error сообщает ошибку экранирования. |
 
-- [`db\sql\PQconnectStartParams`](../../docs/core_catalog/bindings/db.lm2#L22410)
+- [`db\sql\PQconnectStartParams`](../../docs/core_catalog/bindings/db.lm2#L22047)
 
   PQconnectStartParams
 
-  **Форма вызова [`PQconnectStartParams`](../../docs/core_catalog/bindings/db.lm2#L22410):**
+  **Форма вызова [`PQconnectStartParams`](../../docs/core_catalog/bindings/db.lm2#L22047):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconnectStartParams(input_keywords input_values input_expand_dbname)
@@ -1131,17 +1131,17 @@
 
   **Реализация C:** [fe-connect.c:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-867)
 
-  Источник: [fe-connect.c:847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L847) · [libpq-fe.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L326)
+  Источник: [fe-connect.c:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-847) · [libpq-fe.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-326) · [Адаптер LMX: db.lm2:22037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22037)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_4b1e62b8ab47b6d0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectStartParams](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQconnectdbParams`](../../docs/core_catalog/bindings/db.lm2#L22418)
+- [`db\sql\PQconnectdbParams`](../../docs/core_catalog/bindings/db.lm2#L22055)
 
   PQconnectdbParams
 
-  **Форма вызова [`PQconnectdbParams`](../../docs/core_catalog/bindings/db.lm2#L22418):**
+  **Форма вызова [`PQconnectdbParams`](../../docs/core_catalog/bindings/db.lm2#L22055):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconnectdbParams(input_keywords input_values input_expand_dbname)
@@ -1169,15 +1169,15 @@
 
   **Реализация C:** [fe-connect.c:765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-765)
 
-  Источник: [fe-connect.c:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L742) · [libpq-fe.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L332)
+  Источник: [fe-connect.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-742) · [libpq-fe.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-332) · [Адаптер LMX: db.lm2:22037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22037)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_c898e74dc9435a92).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectdbParams](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L22487)
+- [`db\sql\PQescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L22125)
 
-  **Форма вызова [`PQescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L22487):**
+  **Форма вызова [`PQescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L22125):**
 
   ```lm2
   db\sql\postgresql_libpq\PQescapeBytea(input_from input_from_length input_to_length)
@@ -1185,15 +1185,15 @@
 
   **Реализация C:** [fe-exec.c:4606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4606)
 
-  Источник: [libpq-fe.h:657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L657)
+  Источник: [libpq-fe.h:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-657) · [Адаптер LMX: db.lm2:22116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22116)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_4801a5bb6dee5f76).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQescapeBytea](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQescapeByteaConn`](../../docs/core_catalog/bindings/db.lm2#L23105)
+- [`db\sql\PQescapeByteaConn`](../../docs/core_catalog/bindings/db.lm2#L22757)
 
-  **Форма вызова [`PQescapeByteaConn`](../../docs/core_catalog/bindings/db.lm2#L23105):**
+  **Форма вызова [`PQescapeByteaConn`](../../docs/core_catalog/bindings/db.lm2#L22757):**
 
   ```lm2
   db\sql\postgresql_libpq\PQescapeByteaConn(input_conn input_from input_from_length input_to_length)
@@ -1201,15 +1201,15 @@
 
   **Реализация C:** [fe-exec.c:4590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4590)
 
-  Источник: [libpq-fe.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L649)
+  Источник: [libpq-fe.h:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-649) · [Адаптер LMX: db.lm2:22746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22746)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_2dcf6f0593c42d6d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQescapeByteaConn](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQescapeIdentifier`](../../docs/core_catalog/bindings/db.lm2#L23082)
+- [`db\sql\PQescapeIdentifier`](../../docs/core_catalog/bindings/db.lm2#L22734)
 
-  **Форма вызова [`PQescapeIdentifier`](../../docs/core_catalog/bindings/db.lm2#L23082):**
+  **Форма вызова [`PQescapeIdentifier`](../../docs/core_catalog/bindings/db.lm2#L22734):**
 
   ```lm2
   db\sql\postgresql_libpq\PQescapeIdentifier(input_conn input_str input_len)
@@ -1217,15 +1217,15 @@
 
   **Реализация C:** [fe-exec.c:4419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4419)
 
-  Источник: [libpq-fe.h:648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L648)
+  Источник: [libpq-fe.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-648) · [Адаптер LMX: db.lm2:22725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22725)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_fb072368b8ed0801).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQescapeIdentifier](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQescapeLiteral`](../../docs/core_catalog/bindings/db.lm2#L23089)
+- [`db\sql\PQescapeLiteral`](../../docs/core_catalog/bindings/db.lm2#L22741)
 
-  **Форма вызова [`PQescapeLiteral`](../../docs/core_catalog/bindings/db.lm2#L23089):**
+  **Форма вызова [`PQescapeLiteral`](../../docs/core_catalog/bindings/db.lm2#L22741):**
 
   ```lm2
   db\sql\postgresql_libpq\PQescapeLiteral(input_conn input_str input_len)
@@ -1233,17 +1233,17 @@
 
   **Реализация C:** [fe-exec.c:4413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4413)
 
-  Источник: [libpq-fe.h:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L647)
+  Источник: [libpq-fe.h:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-647) · [Адаптер LMX: db.lm2:22725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22725)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_755f7e79098d9688).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQescapeLiteral](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQescapeString`](../../docs/core_catalog/bindings/db.lm2#L23481)
+- [`db\sql\PQescapeString`](../../docs/core_catalog/bindings/db.lm2#L23135)
 
   Эти формы устарели!
 
-  **Форма вызова [`PQescapeString`](../../docs/core_catalog/bindings/db.lm2#L23481):**
+  **Форма вызова [`PQescapeString`](../../docs/core_catalog/bindings/db.lm2#L23135):**
 
   ```lm2
   db\sql\postgresql_libpq\PQescapeString(input_to input_from input_length)
@@ -1251,17 +1251,17 @@
 
   **Реализация C:** [fe-exec.c:4230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4230)
 
-  Источник: [libpq-fe.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L655) · [libpq-fe.h:656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L656)
+  Источник: [libpq-fe.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-655) · [Адаптер LMX: db.lm2:23125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23125) · [libpq-fe.h:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-656) · [Адаптер LMX: db.lm2:23125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23125)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_cb809d9831100d05).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQescapeString](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQescapeStringConn`](../../docs/core_catalog/bindings/db.lm2#L23350)
+- [`db\sql\PQescapeStringConn`](../../docs/core_catalog/bindings/db.lm2#L23003)
 
   Заключение string в кавычки перед включением в запросы.
 
-  **Форма вызова [`PQescapeStringConn`](../../docs/core_catalog/bindings/db.lm2#L23350):**
+  **Форма вызова [`PQescapeStringConn`](../../docs/core_catalog/bindings/db.lm2#L23003):**
 
   ```lm2
   db\sql\postgresql_libpq\PQescapeStringConn(input_conn input_to input_from input_length input_error)
@@ -1269,13 +1269,13 @@
 
   **Реализация C:** [fe-exec.c:4208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4208)
 
-  Источник: [libpq-fe.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L643) · [libpq-fe.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L644)
+  Источник: [libpq-fe.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-643) · [Адаптер LMX: db.lm2:22989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22989) · [libpq-fe.h:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-644) · [Адаптер LMX: db.lm2:22989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22989)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_7a104d6b4d9c65ba).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQescapeStringConn](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQexecParams`](../../docs/core_catalog/bindings/db.lm2#L23068)
+- [`db\sql\PQexecParams`](../../docs/core_catalog/bindings/db.lm2#L22720)
 
   PQexecParams Как и PQexec, но использует расширенный протокол запросов, чтобы мы могли передавать parameter.
 
@@ -1299,7 +1299,7 @@
 
   Сначала выполните `testlibpq3.sql` в отдельной базе PostgreSQL для примеров. Лицензия примера — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-  **Форма вызова [`PQexecParams`](../../docs/core_catalog/bindings/db.lm2#L23068):**
+  **Форма вызова [`PQexecParams`](../../docs/core_catalog/bindings/db.lm2#L22720):**
 
   ```lm2
   db\sql\postgresql_libpq\PQexecParams(input_conn input_command input_nParams input_paramTypes input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -1307,17 +1307,17 @@
 
   **Реализация C:** [fe-exec.c:2293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2293)
 
-  Источник: [fe-exec.c:2288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2288) · [libpq-fe.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L487)
+  Источник: [fe-exec.c:2288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2288) · [libpq-fe.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-487) · [Адаптер LMX: db.lm2:22697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22697)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_7cca44c86807a073).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQexecParams](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQnparams`](../../docs/core_catalog/bindings/db.lm2#L24330)
+- [`db\sql\PQnparams`](../../docs/core_catalog/bindings/db.lm2#L23986)
 
   PQnparams: возвращает количество входных parameter подготовленного оператора.
 
-  **Форма вызова [`PQnparams`](../../docs/core_catalog/bindings/db.lm2#L24330):**
+  **Форма вызова [`PQnparams`](../../docs/core_catalog/bindings/db.lm2#L23986):**
 
   ```lm2
   db\sql\postgresql_libpq\PQnparams(input_res)
@@ -1325,15 +1325,15 @@
 
   **Реализация C:** [fe-exec.c:3946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3946)
 
-  Источник: [fe-exec.c:3942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3942) · [libpq-fe.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L607)
+  Источник: [fe-exec.c:3942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3942) · [libpq-fe.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-607) · [Адаптер LMX: db.lm2:23970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23970)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_a14ba45879f8d0ca).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQnparams](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQparameterStatus`](../../docs/core_catalog/bindings/db.lm2#L23522)
+- [`db\sql\PQparameterStatus`](../../docs/core_catalog/bindings/db.lm2#L23176)
 
-  **Форма вызова [`PQparameterStatus`](../../docs/core_catalog/bindings/db.lm2#L23522):**
+  **Форма вызова [`PQparameterStatus`](../../docs/core_catalog/bindings/db.lm2#L23176):**
 
   ```lm2
   db\sql\postgresql_libpq\PQparameterStatus(input_conn input_paramName)
@@ -1341,17 +1341,17 @@
 
   **Реализация C:** [fe-connect.c:7599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7599)
 
-  Источник: [libpq-fe.h:409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L409)
+  Источник: [libpq-fe.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-409) · [Адаптер LMX: db.lm2:23169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23169)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_6a20c39eea6ac8ad).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQparameterStatus](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQparamtype`](../../docs/core_catalog/bindings/db.lm2#L23644)
+- [`db\sql\PQparamtype`](../../docs/core_catalog/bindings/db.lm2#L23298)
 
   PQparamtype: возвращает type Oid указанного parameter оператора.
 
-  **Форма вызова [`PQparamtype`](../../docs/core_catalog/bindings/db.lm2#L23644):**
+  **Форма вызова [`PQparamtype`](../../docs/core_catalog/bindings/db.lm2#L23298):**
 
   ```lm2
   db\sql\postgresql_libpq\PQparamtype(input_res input_param_num)
@@ -1359,17 +1359,17 @@
 
   **Реализация C:** [fe-exec.c:3957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3957)
 
-  Источник: [fe-exec.c:3953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3953) · [libpq-fe.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L608)
+  Источник: [fe-exec.c:3953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3953) · [libpq-fe.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-608) · [Адаптер LMX: db.lm2:23290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_8b8b260757aca338).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQparamtype](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQpingParams`](../../docs/core_catalog/bindings/db.lm2#L22396)
+- [`db\sql\PQpingParams`](../../docs/core_catalog/bindings/db.lm2#L22033)
 
   PQpingParams
 
-  **Форма вызова [`PQpingParams`](../../docs/core_catalog/bindings/db.lm2#L22396):**
+  **Форма вызова [`PQpingParams`](../../docs/core_catalog/bindings/db.lm2#L22033):**
 
   ```lm2
   db\sql\postgresql_libpq\PQpingParams(input_keywords input_values input_expand_dbname)
@@ -1384,17 +1384,17 @@
 
   **Реализация C:** [fe-connect.c:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-783)
 
-  Источник: [fe-connect.c:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L777) · [libpq-fe.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L563)
+  Источник: [fe-connect.c:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-777) · [libpq-fe.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-563) · [Адаптер LMX: db.lm2:22023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22023)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_f7efc3a945203fa4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQpingParams](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsendQueryParams`](../../docs/core_catalog/bindings/db.lm2#L23044)
+- [`db\sql\PQsendQueryParams`](../../docs/core_catalog/bindings/db.lm2#L22693)
 
   PQsendQueryParams Как и PQsendQuery, но использует расширенный протокол запросов, чтобы можно было передавать parameter.
 
-  **Форма вызова [`PQsendQueryParams`](../../docs/core_catalog/bindings/db.lm2#L23044):**
+  **Форма вызова [`PQsendQueryParams`](../../docs/core_catalog/bindings/db.lm2#L22693):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsendQueryParams(input_conn input_command input_nParams input_paramTypes input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -1402,17 +1402,17 @@
 
   **Реализация C:** [fe-exec.c:1509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1509)
 
-  Источник: [fe-exec.c:1504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L1504) · [libpq-fe.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L510)
+  Источник: [fe-exec.c:1504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1504) · [libpq-fe.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-510) · [Адаптер LMX: db.lm2:22670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22670)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_f666e02076d960fb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendQueryParams](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQunescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L22473)
+- [`db\sql\PQunescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L22111)
 
   PQunescapeBytea — преобразует строковое представление байта с нулевым завершением, strtext, в двоичное, заполняя buffer. Он возвращает pointer на buffer (или NULL в случае ошибки) и размер buffer в retbuflen. pointer впоследствии может быть использован в качестве argument function PQfreemem.
 
-  **Форма вызова [`PQunescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L22473):**
+  **Форма вызова [`PQunescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L22111):**
 
   ```lm2
   db\sql\postgresql_libpq\PQunescapeBytea(input_strtext input_retbuflen)
@@ -1428,19 +1428,19 @@
 
   **Реализация C:** [fe-exec.c:4631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4631)
 
-  Источник: [fe-exec.c:4618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L4618) · [libpq-fe.h:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L652)
+  Источник: [fe-exec.c:4618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4618) · [libpq-fe.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-652) · [Адаптер LMX: db.lm2:22101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_6336daac7f012c89).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQunescapeBytea](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\dbd_escape`](../../docs/core_catalog/bindings/db.lm2#L21602)
+- [`db\sql\dbd_escape`](../../docs/core_catalog/bindings/db.lm2#L21274)
 
   apr_dbd_escape: экранируйте string, чтобы ее можно было безопасно использовать в запросе/выборе.
 
   **Результат:** сбежавшая, безопасная string
 
-  **Форма вызова [`apr_dbd_escape`](../../docs/core_catalog/bindings/db.lm2#L21602):**
+  **Форма вызова [`apr_dbd_escape`](../../docs/core_catalog/bindings/db.lm2#L21274):**
 
   ```lm2
   db\sql\apr_util\dbd_escape(input_driver input_pool input_string input_handle)
@@ -1448,17 +1448,17 @@
 
   **Реализация C:** [apr_dbd.c:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-360)
 
-  Источник: [apr_dbd.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L355) · [apr_dbd.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L363)
+  Источник: [apr_dbd.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-355) · [Адаптер LMX: db.lm2:21261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21261) · [apr_dbd.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-363) · [Адаптер LMX: db.lm2:21261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21261)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_accc3489094b6d87).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\bind_blob`](../../docs/core_catalog/bindings/db.lm2#L28052)
+- [`db\sql\bind_blob`](../../docs/core_catalog/bindings/db.lm2#L27772)
 
   binding значений к подготовленным операторам
 
-  **Форма вызова [`sqlite3_bind_blob`](../../docs/core_catalog/bindings/db.lm2#L28052):**
+  **Форма вызова [`sqlite3_bind_blob`](../../docs/core_catalog/bindings/db.lm2#L27772):**
 
   ```lm2
   db\sql\sqlite3\bind_blob(input_arg1 input_arg2 input_arg3 input_n input_arg5)
@@ -1521,15 +1521,15 @@
 
   **Реализация C:** [sqlite3.c:95071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95071)
 
-  Источник: [sqlite3.c:95068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95068) · [sqlite3.h:4911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4911)
+  Источник: [sqlite3.c:95068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95068) · [sqlite3.h:4911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4911) · [Адаптер LMX: db.lm2:27754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27754)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_4b88e6185656bda2).
 
   **По теме:** [DevDocs: sqlite3_bind_blob](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_blob](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\bind_blob64`](../../docs/core_catalog/bindings/db.lm2#L28090)
+- [`db\sql\bind_blob64`](../../docs/core_catalog/bindings/db.lm2#L27812)
 
-  **Форма вызова [`sqlite3_bind_blob64`](../../docs/core_catalog/bindings/db.lm2#L28090):**
+  **Форма вызова [`sqlite3_bind_blob64`](../../docs/core_catalog/bindings/db.lm2#L27812):**
 
   ```lm2
   db\sql\sqlite3\bind_blob64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1537,15 +1537,15 @@
 
   **Реализация C:** [sqlite3.c:95083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95083)
 
-  Источник: [sqlite3.h:5059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5059) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+  Источник: [sqlite3.h:5059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5059) · [Адаптер LMX: db.lm2:27797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27797) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27797)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_2a6bd9ac6654fef6).
 
   **По теме:** [DevDocs: sqlite3_bind_blob64](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_blob64](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\bind_double`](../../docs/core_catalog/bindings/db.lm2#L28105)
+- [`db\sql\bind_double`](../../docs/core_catalog/bindings/db.lm2#L27827)
 
-  **Форма вызова [`sqlite3_bind_double`](../../docs/core_catalog/bindings/db.lm2#L28105):**
+  **Форма вызова [`sqlite3_bind_double`](../../docs/core_catalog/bindings/db.lm2#L27827):**
 
   ```lm2
   db\sql\sqlite3\bind_double(input_arg1 input_arg2 input_arg3)
@@ -1553,15 +1553,15 @@
 
   **Реализация C:** [sqlite3.c:95093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95093)
 
-  Источник: [sqlite3.h:5061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5061) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+  Источник: [sqlite3.h:5061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5061) · [Адаптер LMX: db.lm2:27817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27817) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27817)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_5fceffb6a8c90c8d).
 
   **По теме:** [DevDocs: sqlite3_bind_double](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_double](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\bind_int`](../../docs/core_catalog/bindings/db.lm2#L28120)
+- [`db\sql\bind_int`](../../docs/core_catalog/bindings/db.lm2#L27842)
 
-  **Форма вызова [`sqlite3_bind_int`](../../docs/core_catalog/bindings/db.lm2#L28120):**
+  **Форма вызова [`sqlite3_bind_int`](../../docs/core_catalog/bindings/db.lm2#L27842):**
 
   ```lm2
   db\sql\sqlite3\bind_int(input_arg1 input_arg2 input_arg3)
@@ -1569,7 +1569,7 @@
 
   **Реализация C:** [sqlite3.c:95104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95104)
 
-  Источник: [sqlite3.h:5062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5062) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+  Источник: [sqlite3.h:5062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5062) · [Адаптер LMX: db.lm2:27832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27832) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27832)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_de6428445d4f8c48).
 
@@ -1622,9 +1622,9 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_bound_total.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_bound_total.lm3&lang=ru&ref=main#line-1)
 
-- [`db\sql\bind_int64`](../../docs/core_catalog/bindings/db.lm2#L28288)
+- [`db\sql\bind_int64`](../../docs/core_catalog/bindings/db.lm2#L28012)
 
-  **Форма вызова [`sqlite3_bind_int64`](../../docs/core_catalog/bindings/db.lm2#L28288):**
+  **Форма вызова [`sqlite3_bind_int64`](../../docs/core_catalog/bindings/db.lm2#L28012):**
 
   ```lm2
   db\sql\sqlite3\bind_int64(input_arg1 input_arg2 input_arg3)
@@ -1632,15 +1632,15 @@
 
   **Реализация C:** [sqlite3.c:95107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95107)
 
-  Источник: [sqlite3.h:5063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5063) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+  Источник: [sqlite3.h:5063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5063) · [Адаптер LMX: db.lm2:28002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28002) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:28002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28002)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3dd3e1520f137066).
 
   **По теме:** [DevDocs: sqlite3_bind_int64](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_int64](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\bind_null`](../../docs/core_catalog/bindings/db.lm2#L27871)
+- [`db\sql\bind_null`](../../docs/core_catalog/bindings/db.lm2#L27588)
 
-  **Форма вызова [`sqlite3_bind_null`](../../docs/core_catalog/bindings/db.lm2#L27871):**
+  **Форма вызова [`sqlite3_bind_null`](../../docs/core_catalog/bindings/db.lm2#L27588):**
 
   ```lm2
   db\sql\sqlite3\bind_null(input_arg1 input_arg2)
@@ -1648,17 +1648,17 @@
 
   **Реализация C:** [sqlite3.c:95149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95149)
 
-  Источник: [sqlite3.h:5064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5064) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+  Источник: [sqlite3.h:5064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5064) · [Адаптер LMX: db.lm2:27580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27580) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27580)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_fa82b371cd451190).
 
   **По теме:** [DevDocs: sqlite3_bind_null](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_null](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\bind_parameter_count`](../../docs/core_catalog/bindings/db.lm2#L29338)
+- [`db\sql\bind_parameter_count`](../../docs/core_catalog/bindings/db.lm2#L29076)
 
   Количество parameter SQL
 
-  **Форма вызова [`sqlite3_bind_parameter_count`](../../docs/core_catalog/bindings/db.lm2#L29338):**
+  **Форма вызова [`sqlite3_bind_parameter_count`](../../docs/core_catalog/bindings/db.lm2#L29076):**
 
   ```lm2
   db\sql\sqlite3\bind_parameter_count(input_arg1)
@@ -1694,17 +1694,17 @@
 
   **Реализация C:** [sqlite3.c:95284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95284)
 
-  Источник: [sqlite3.c:95280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95280) · [sqlite3.h:5074](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5074)
+  Источник: [sqlite3.c:95280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95280) · [sqlite3.h:5074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5074) · [Адаптер LMX: db.lm2:29066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29066)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_579dfd6c2576c7ba).
 
   **По теме:** [DevDocs: sqlite3_bind_parameter_count](https://devdocs.io/sqlite/c3ref/bind_parameter_count) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_parameter_count](https://www.sqlite.org/c3ref/bind_parameter_count.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\bind_parameter_index`](../../docs/core_catalog/bindings/db.lm2#L27742)
+- [`db\sql\bind_parameter_index`](../../docs/core_catalog/bindings/db.lm2#L27459)
 
   index parameter с заданным именем
 
-  **Форма вызова [`sqlite3_bind_parameter_index`](../../docs/core_catalog/bindings/db.lm2#L27742):**
+  **Форма вызова [`sqlite3_bind_parameter_index`](../../docs/core_catalog/bindings/db.lm2#L27459):**
 
   ```lm2
   db\sql\sqlite3\bind_parameter_index(input_arg1 input_zName)
@@ -1723,17 +1723,17 @@
 
   **Реализация C:** [sqlite3.c:95310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95310)
 
-  Источник: [sqlite3.h:5123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5123) · [sqlite3.h:5139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5139)
+  Источник: [sqlite3.h:5123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5123) · [Адаптер LMX: db.lm2:27447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27447) · [sqlite3.h:5139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5139) · [Адаптер LMX: db.lm2:27447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27447)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_23a68b4083209536).
 
   **По теме:** [DevDocs: sqlite3_bind_parameter_index](https://devdocs.io/sqlite/c3ref/bind_parameter_index) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_parameter_index](https://www.sqlite.org/c3ref/bind_parameter_index.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\bind_parameter_name`](../../docs/core_catalog/bindings/db.lm2#L27786)
+- [`db\sql\bind_parameter_name`](../../docs/core_catalog/bindings/db.lm2#L27503)
 
   Имя parameter хоста
 
-  **Форма вызова [`sqlite3_bind_parameter_name`](../../docs/core_catalog/bindings/db.lm2#L27786):**
+  **Форма вызова [`sqlite3_bind_parameter_name`](../../docs/core_catalog/bindings/db.lm2#L27503):**
 
   ```lm2
   db\sql\sqlite3\bind_parameter_name(input_arg1 input_arg2)
@@ -1761,15 +1761,15 @@
 
   **Реализация C:** [sqlite3.c:95295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95295)
 
-  Источник: [sqlite3.c:95289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95289) · [sqlite3.h:5095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5095)
+  Источник: [sqlite3.c:95289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95289) · [sqlite3.h:5095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5095) · [Адаптер LMX: db.lm2:27492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27492)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ed30168210232fa0).
 
   **По теме:** [DevDocs: sqlite3_bind_parameter_name](https://devdocs.io/sqlite/c3ref/bind_parameter_name) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_parameter_name](https://www.sqlite.org/c3ref/bind_parameter_name.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\bind_pointer`](../../docs/core_catalog/bindings/db.lm2#L28209)
+- [`db\sql\bind_pointer`](../../docs/core_catalog/bindings/db.lm2#L27933)
 
-  **Форма вызова [`sqlite3_bind_pointer`](../../docs/core_catalog/bindings/db.lm2#L28209):**
+  **Форма вызова [`sqlite3_bind_pointer`](../../docs/core_catalog/bindings/db.lm2#L27933):**
 
   ```lm2
   db\sql\sqlite3\bind_pointer(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1777,15 +1777,15 @@
 
   **Реализация C:** [sqlite3.c:95159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95159)
 
-  Источник: [sqlite3.h:5070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5070) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+  Источник: [sqlite3.h:5070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5070) · [Адаптер LMX: db.lm2:27918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27918) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27918)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_5ef09556ab33e07e).
 
   **По теме:** [DevDocs: sqlite3_bind_pointer](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_pointer](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\bind_text`](../../docs/core_catalog/bindings/db.lm2#L28009)
+- [`db\sql\bind_text`](../../docs/core_catalog/bindings/db.lm2#L27727)
 
-  **Форма вызова [`sqlite3_bind_text`](../../docs/core_catalog/bindings/db.lm2#L28009):**
+  **Форма вызова [`sqlite3_bind_text`](../../docs/core_catalog/bindings/db.lm2#L27727):**
 
   ```lm2
   db\sql\sqlite3\bind_text(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1793,15 +1793,15 @@
 
   **Реализация C:** [sqlite3.c:95178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95178)
 
-  Источник: [sqlite3.h:5065](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5065) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+  Источник: [sqlite3.h:5065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5065) · [Адаптер LMX: db.lm2:27712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27712) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27712)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_adf86a231048feef).
 
   **По теме:** [DevDocs: sqlite3_bind_text](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_text](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\bind_text16`](../../docs/core_catalog/bindings/db.lm2#L28071)
+- [`db\sql\bind_text16`](../../docs/core_catalog/bindings/db.lm2#L27792)
 
-  **Форма вызова [`sqlite3_bind_text16`](../../docs/core_catalog/bindings/db.lm2#L28071):**
+  **Форма вызова [`sqlite3_bind_text16`](../../docs/core_catalog/bindings/db.lm2#L27792):**
 
   ```lm2
   db\sql\sqlite3\bind_text16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1809,15 +1809,15 @@
 
   **Реализация C:** [sqlite3.c:95203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95203)
 
-  Источник: [sqlite3.h:5066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5066) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+  Источник: [sqlite3.h:5066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5066) · [Адаптер LMX: db.lm2:27777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27777) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27777)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_269f6b394356755f).
 
   **По теме:** [DevDocs: sqlite3_bind_text16](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_text16](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\bind_text64`](../../docs/core_catalog/bindings/db.lm2#L28030)
+- [`db\sql\bind_text64`](../../docs/core_catalog/bindings/db.lm2#L27749)
 
-  **Форма вызова [`sqlite3_bind_text64`](../../docs/core_catalog/bindings/db.lm2#L28030):**
+  **Форма вызова [`sqlite3_bind_text64`](../../docs/core_catalog/bindings/db.lm2#L27749):**
 
   ```lm2
   db\sql\sqlite3\bind_text64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_encoding)
@@ -1825,15 +1825,15 @@
 
   **Реализация C:** [sqlite3.c:95187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95187)
 
-  Источник: [sqlite3.h:5067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5067) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+  Источник: [sqlite3.h:5067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5067) · [Адаптер LMX: db.lm2:27732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27732) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27732)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_957927c1345f2728).
 
   **По теме:** [DevDocs: sqlite3_bind_text64](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_text64](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\bind_value`](../../docs/core_catalog/bindings/db.lm2#L28273)
+- [`db\sql\bind_value`](../../docs/core_catalog/bindings/db.lm2#L27997)
 
-  **Форма вызова [`sqlite3_bind_value`](../../docs/core_catalog/bindings/db.lm2#L28273):**
+  **Форма вызова [`sqlite3_bind_value`](../../docs/core_catalog/bindings/db.lm2#L27997):**
 
   ```lm2
   db\sql\sqlite3\bind_value(input_arg1 input_arg2 input_arg3)
@@ -1841,15 +1841,15 @@
 
   **Реализация C:** [sqlite3.c:95213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95213)
 
-  Источник: [sqlite3.h:5069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5069) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+  Источник: [sqlite3.h:5069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5069) · [Адаптер LMX: db.lm2:27986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27986) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27986)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_959cec1556151451).
 
   **По теме:** [DevDocs: sqlite3_bind_value](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_value](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\bind_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L28134)
+- [`db\sql\bind_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L27857)
 
-  **Форма вызова [`sqlite3_bind_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L28134):**
+  **Форма вызова [`sqlite3_bind_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L27857):**
 
   ```lm2
   db\sql\sqlite3\bind_zeroblob(input_arg1 input_arg2 input_n)
@@ -1857,15 +1857,15 @@
 
   **Реализация C:** [sqlite3.c:95247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95247)
 
-  Источник: [sqlite3.h:5071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5071) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+  Источник: [sqlite3.h:5071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5071) · [Адаптер LMX: db.lm2:27846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27846) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27846)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_69d4ddcff1e0cbd0).
 
   **По теме:** [DevDocs: sqlite3_bind_zeroblob](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_zeroblob](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\bind_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L28303)
+- [`db\sql\bind_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L28028)
 
-  **Форма вызова [`sqlite3_bind_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L28303):**
+  **Форма вызова [`sqlite3_bind_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L28028):**
 
   ```lm2
   db\sql\sqlite3\bind_zeroblob64(input_arg1 input_arg2 input_arg3)
@@ -1873,17 +1873,17 @@
 
   **Реализация C:** [sqlite3.c:95262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95262)
 
-  Источник: [sqlite3.h:5072](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5072) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+  Источник: [sqlite3.h:5072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5072) · [Адаптер LMX: db.lm2:28017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28017) · [sqlite3.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:28017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28017)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3efae8bf0a97287c).
 
   **По теме:** [DevDocs: sqlite3_bind_zeroblob64](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_zeroblob64](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\carray_bind`](../../docs/core_catalog/bindings/db.lm2#L28257)
+- [`db\sql\carray_bind`](../../docs/core_catalog/bindings/db.lm2#L27981)
 
   * Вызовите этот интерфейс для привязки к версии CARRAY() с одним argument. То же, что sqlite3_carray_bind_v2() с parameter * pDestroy, установленным на NULL.
 
-  **Форма вызова [`sqlite3_carray_bind`](../../docs/core_catalog/bindings/db.lm2#L28257):**
+  **Форма вызова [`sqlite3_carray_bind`](../../docs/core_catalog/bindings/db.lm2#L27981):**
 
   ```lm2
   db\sql\sqlite3\carray_bind(input_pStmt input_i input_aData input_nData input_mFlags input_xDel)
@@ -1891,17 +1891,17 @@
 
   **Реализация C:** [sqlite3.c:235033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-235033)
 
-  Источник: [sqlite3.c:235028](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L235028) · [sqlite3.h:11413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11413)
+  Источник: [sqlite3.c:235028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-235028) · [sqlite3.h:11413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11413) · [Адаптер LMX: db.lm2:27964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27964)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_02e74ddf4bf8b466).
 
   **По теме:** [DevDocs: sqlite3_carray_bind](https://devdocs.io/sqlite/c3ref/carray_bind) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_carray_bind](https://www.sqlite.org/c3ref/carray_bind.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\carray_bind_v2`](../../docs/core_catalog/bindings/db.lm2#L28235)
+- [`db\sql\carray_bind_v2`](../../docs/core_catalog/bindings/db.lm2#L27959)
 
   привязка значений array к табличной function CARRAY
 
-  **Форма вызова [`sqlite3_carray_bind_v2`](../../docs/core_catalog/bindings/db.lm2#L28235):**
+  **Форма вызова [`sqlite3_carray_bind_v2`](../../docs/core_catalog/bindings/db.lm2#L27959):**
 
   ```lm2
   db\sql\sqlite3\carray_bind_v2(input_pStmt input_i input_aData input_nData input_mFlags input_xDel input_pDel)
@@ -1936,17 +1936,17 @@
 
   **Реализация C:** [sqlite3.c:234928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-234928)
 
-  Источник: [sqlite3.c:234913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L234913) · [sqlite3.h:11374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11374)
+  Источник: [sqlite3.c:234913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-234913) · [sqlite3.h:11374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11374) · [Адаптер LMX: db.lm2:27938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27938)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_2e2b77e247af4594).
 
   **По теме:** [DevDocs: sqlite3_carray_bind_v2](https://devdocs.io/sqlite/c3ref/carray_bind) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_carray_bind_v2](https://www.sqlite.org/c3ref/carray_bind.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\clear_bindings`](../../docs/core_catalog/bindings/db.lm2#L29347)
+- [`db\sql\clear_bindings`](../../docs/core_catalog/bindings/db.lm2#L29085)
 
   сброс всех привязок для подготовленного оператора
 
-  **Форма вызова [`sqlite3_clear_bindings`](../../docs/core_catalog/bindings/db.lm2#L29347):**
+  **Форма вызова [`sqlite3_clear_bindings`](../../docs/core_catalog/bindings/db.lm2#L29085):**
 
   ```lm2
   db\sql\sqlite3\clear_bindings(input_arg1)
@@ -1965,17 +1965,17 @@
 
   **Реализация C:** [sqlite3.c:93399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93399)
 
-  Источник: [sqlite3.c:93396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93396) · [sqlite3.h:5141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5141)
+  Источник: [sqlite3.c:93396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93396) · [sqlite3.h:5141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5141) · [Адаптер LMX: db.lm2:29066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29066)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_128f9e8b5fcf0c29).
 
   **По теме:** [DevDocs: sqlite3_clear_bindings](https://devdocs.io/sqlite/c3ref/clear_bindings) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_clear_bindings](https://www.sqlite.org/c3ref/clear_bindings.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\transfer_bindings`](../../docs/core_catalog/bindings/db.lm2#L29324)
+- [`db\sql\transfer_bindings`](../../docs/core_catalog/bindings/db.lm2#L29062)
 
   * Устаревший внешний интерфейс. Внутренний/основной код SQLite * должен вызывать sqlite3TransferBindings. * * Неправильно вызывать эту подпрограмму с операторами из * разных подключений к базе данных. Но поскольку это устаревший интерфейс, мы * не будем проверять это условие. * * Если два оператора содержат разное количество привязок, * возвращается SQLITE_ERROR. Ничто другое не может пойти не так, иначе возвращается * SQLITE_OK.
 
-  **Форма вызова [`sqlite3_transfer_bindings`](../../docs/core_catalog/bindings/db.lm2#L29324):**
+  **Форма вызова [`sqlite3_transfer_bindings`](../../docs/core_catalog/bindings/db.lm2#L29062):**
 
   ```lm2
   db\sql\sqlite3\transfer_bindings(input_arg1 input_arg2)
@@ -1983,17 +1983,17 @@
 
   **Реализация C:** [sqlite3.c:95344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95344)
 
-  Источник: [sqlite3.c:95332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95332) · [sqlite3.h:6054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6054)
+  Источник: [sqlite3.c:95332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95332) · [sqlite3.h:6054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6054) · [Адаптер LMX: db.lm2:29049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29049)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_424b9c201b1e612b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\uri_parameter`](../../docs/core_catalog/bindings/db.lm2#L28459)
+- [`db\sql\uri_parameter`](../../docs/core_catalog/bindings/db.lm2#L28185)
 
   Получение значений для parameter URI
 
-  **Форма вызова [`sqlite3_uri_parameter`](../../docs/core_catalog/bindings/db.lm2#L28459):**
+  **Форма вызова [`sqlite3_uri_parameter`](../../docs/core_catalog/bindings/db.lm2#L28185):**
 
   ```lm2
   db\sql\sqlite3\uri_parameter(input_z input_zParam)
@@ -2032,17 +2032,17 @@
 
   **Реализация C:** [sqlite3.c:193297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193297)
 
-  Источник: [sqlite3.h:4043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4043) · [sqlite3.h:4108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4108)
+  Источник: [sqlite3.h:4043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4043) · [Адаптер LMX: db.lm2:28173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28173) · [sqlite3.h:4108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4108) · [Адаптер LMX: db.lm2:28173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_e821ff11397cf67c).
 
   **По теме:** [DevDocs: sqlite3_uri_parameter](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_uri_parameter](https://www.sqlite.org/c3ref/uri_boolean.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\value_frombind`](../../docs/core_catalog/bindings/db.lm2#L29639)
+- [`db\sql\value_frombind`](../../docs/core_catalog/bindings/db.lm2#L29377)
 
   Возвращайте true, если значение parameter получено из sqlite3_bind().
 
-  **Форма вызова [`sqlite3_value_frombind`](../../docs/core_catalog/bindings/db.lm2#L29639):**
+  **Форма вызова [`sqlite3_value_frombind`](../../docs/core_catalog/bindings/db.lm2#L29377):**
 
   ```lm2
   db\sql\sqlite3\value_frombind(input_arg1)
@@ -2050,7 +2050,7 @@
 
   **Реализация C:** [sqlite3.c:93589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93589)
 
-  Источник: [sqlite3.c:93588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93588) · [sqlite3.h:6199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6199)
+  Источник: [sqlite3.c:93588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93588) · [sqlite3.h:6199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6199) · [Адаптер LMX: db.lm2:29348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29348)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_88f79c8c3ec89077).
 
@@ -2067,11 +2067,11 @@
 | `fd`, `lobjId`, `filename`, `mode` | Идентификатор большого объекта PostgreSQL и дескриптор после lo_open; mode задаёт доступ, filename — файл импорта или экспорта. |
 | `len`, `buf`, `offset`, `whence`, `buffer`, `nbytes`, `errormsg` | Данные и размер порции для lo/COPY; offset и whence задают перемещение. При завершении COPY errormsg передаёт серверу причину прекращения передачи. |
 
-- [`db\sql\PQputCopyData`](../../docs/core_catalog/bindings/db.lm2#L22964)
+- [`db\sql\PQputCopyData`](../../docs/core_catalog/bindings/db.lm2#L22606)
 
   Подпрограммы для копирования/вывода
 
-  **Форма вызова [`PQputCopyData`](../../docs/core_catalog/bindings/db.lm2#L22964):**
+  **Форма вызова [`PQputCopyData`](../../docs/core_catalog/bindings/db.lm2#L22606):**
 
   ```lm2
   db\sql\postgresql_libpq\PQputCopyData(input_conn input_buffer input_nbytes)
@@ -2088,17 +2088,17 @@
 
   **Реализация C:** [fe-exec.c:2712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2712)
 
-  Источник: [fe-exec.c:2705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2705) · [libpq-fe.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L546)
+  Источник: [fe-exec.c:2705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2705) · [libpq-fe.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-546) · [Адаптер LMX: db.lm2:22596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22596)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_dc07b41fde6a582f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQputCopyData](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-SEND) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQputCopyEnd`](../../docs/core_catalog/bindings/db.lm2#L22723)
+- [`db\sql\PQputCopyEnd`](../../docs/core_catalog/bindings/db.lm2#L22363)
 
   PQputCopyEnd — отправить индикацию EOF на серверную часть во время COPY IN.
 
-  **Форма вызова [`PQputCopyEnd`](../../docs/core_catalog/bindings/db.lm2#L22723):**
+  **Форма вызова [`PQputCopyEnd`](../../docs/core_catalog/bindings/db.lm2#L22363):**
 
   ```lm2
   db\sql\postgresql_libpq\PQputCopyEnd(input_conn input_errormsg)
@@ -2115,17 +2115,17 @@
 
   **Реализация C:** [fe-exec.c:2766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2766)
 
-  Источник: [fe-exec.c:2758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2758) · [libpq-fe.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L548)
+  Источник: [fe-exec.c:2758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2758) · [libpq-fe.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-548) · [Адаптер LMX: db.lm2:22355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22355)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_d8bd8e97a94ab97e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQputCopyEnd](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-SEND) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQputline`](../../docs/core_catalog/bindings/db.lm2#L22853)
+- [`db\sql\PQputline`](../../docs/core_catalog/bindings/db.lm2#L22493)
 
   PQputline — отправляет string на сервер во время COPY IN. . Возвращает 0, если OK, EOF , если нет.
 
-  **Форма вызова [`PQputline`](../../docs/core_catalog/bindings/db.lm2#L22853):**
+  **Форма вызова [`PQputline`](../../docs/core_catalog/bindings/db.lm2#L22493):**
 
   ```lm2
   db\sql\postgresql_libpq\PQputline(input_conn input_string)
@@ -2140,17 +2140,17 @@
 
   **Реализация C:** [fe-exec.c:2935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2935)
 
-  Источник: [fe-exec.c:2926](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2926) · [libpq-fe.h:553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L553)
+  Источник: [fe-exec.c:2926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2926) · [libpq-fe.h:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-553) · [Адаптер LMX: db.lm2:22485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22485)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_8c4e46202d2e9589).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQputline](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\lo_close`](../../docs/core_catalog/bindings/db.lm2#L23142)
+- [`db\sql\lo_close`](../../docs/core_catalog/bindings/db.lm2#L22794)
 
   lo_close закрывает существующий большой object.
 
-  **Форма вызова [`lo_close`](../../docs/core_catalog/bindings/db.lm2#L23142):**
+  **Форма вызова [`lo_close`](../../docs/core_catalog/bindings/db.lm2#L22794):**
 
   ```lm2
   db\sql\postgresql_libpq\lo_close(input_conn input_fd)
@@ -2165,17 +2165,17 @@
 
   **Реализация C:** [fe-lobj.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-96)
 
-  Источник: [fe-lobj.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L88) · [libpq-fe.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L690)
+  Источник: [fe-lobj.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-88) · [libpq-fe.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-690) · [Адаптер LMX: db.lm2:22786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22786)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_b73d4797df732f6b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\lo_creat`](../../docs/core_catalog/bindings/db.lm2#L23184)
+- [`db\sql\lo_creat`](../../docs/core_catalog/bindings/db.lm2#L22837)
 
   lo_creat создать новый большой object, режим игнорируется (когда-то он использовался)
 
-  **Форма вызова [`lo_creat`](../../docs/core_catalog/bindings/db.lm2#L23184):**
+  **Форма вызова [`lo_creat`](../../docs/core_catalog/bindings/db.lm2#L22837):**
 
   ```lm2
   db\sql\postgresql_libpq\lo_creat(input_conn input_mode)
@@ -2190,17 +2190,17 @@
 
   **Реализация C:** [fe-lobj.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-438)
 
-  Источник: [fe-lobj.c:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L429) · [libpq-fe.h:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L695)
+  Источник: [fe-lobj.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-429) · [libpq-fe.h:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-695) · [Адаптер LMX: db.lm2:22829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22829)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_5d119dfa6bd9dafe).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\lo_create`](../../docs/core_catalog/bindings/db.lm2#L22559)
+- [`db\sql\lo_create`](../../docs/core_catalog/bindings/db.lm2#L22199)
 
   lo_create создает новый большой object, если lobjId не InvalidOid, он указывает OID для (попытки) создания
 
-  **Форма вызова [`lo_create`](../../docs/core_catalog/bindings/db.lm2#L22559):**
+  **Форма вызова [`lo_create`](../../docs/core_catalog/bindings/db.lm2#L22199):**
 
   ```lm2
   db\sql\postgresql_libpq\lo_create(input_conn input_lobjId)
@@ -2215,17 +2215,17 @@
 
   **Реализация C:** [fe-lobj.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-474)
 
-  Источник: [fe-lobj.c:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L465) · [libpq-fe.h:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L696)
+  Источник: [fe-lobj.c:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-465) · [libpq-fe.h:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-696) · [Адаптер LMX: db.lm2:22191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_be672b335b628e40).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\lo_export`](../../docs/core_catalog/bindings/db.lm2#L22586)
+- [`db\sql\lo_export`](../../docs/core_catalog/bindings/db.lm2#L22226)
 
   lo_export — экспортирует (инверсию) большой object. возвращает -1 в случае сбоя, 1, если OK
 
-  **Форма вызова [`lo_export`](../../docs/core_catalog/bindings/db.lm2#L22586):**
+  **Форма вызова [`lo_export`](../../docs/core_catalog/bindings/db.lm2#L22226):**
 
   ```lm2
   db\sql\postgresql_libpq\lo_export(input_conn input_lobjId input_filename)
@@ -2233,17 +2233,17 @@
 
   **Реализация C:** [fe-lobj.c:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-748)
 
-  Источник: [fe-lobj.c:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L742) · [libpq-fe.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L704)
+  Источник: [fe-lobj.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-742) · [libpq-fe.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-704) · [Адаптер LMX: db.lm2:22216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22216)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_f215e8ad605065c6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\lo_import`](../../docs/core_catalog/bindings/db.lm2#L22735)
+- [`db\sql\lo_import`](../../docs/core_catalog/bindings/db.lm2#L22375)
 
   lo_import — импортирует файл как (инверсный) большой object.
 
-  **Форма вызова [`lo_import`](../../docs/core_catalog/bindings/db.lm2#L22735):**
+  **Форма вызова [`lo_import`](../../docs/core_catalog/bindings/db.lm2#L22375):**
 
   ```lm2
   db\sql\postgresql_libpq\lo_import(input_conn input_filename)
@@ -2258,17 +2258,17 @@
 
   **Реализация C:** [fe-lobj.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-626)
 
-  Источник: [fe-lobj.c:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L617) · [libpq-fe.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L702)
+  Источник: [fe-lobj.c:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-617) · [libpq-fe.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-702) · [Адаптер LMX: db.lm2:22367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22367)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_1caf7baff5337260).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\lo_import_with_oid`](../../docs/core_catalog/bindings/db.lm2#L22879)
+- [`db\sql\lo_import_with_oid`](../../docs/core_catalog/bindings/db.lm2#L22519)
 
   lo_import_with_oid — импортирует файл как (инверсный) большой object. можно указать большой идентификатор object.
 
-  **Форма вызова [`lo_import_with_oid`](../../docs/core_catalog/bindings/db.lm2#L22879):**
+  **Форма вызова [`lo_import_with_oid`](../../docs/core_catalog/bindings/db.lm2#L22519):**
 
   ```lm2
   db\sql\postgresql_libpq\lo_import_with_oid(input_conn input_filename input_lobjId)
@@ -2283,17 +2283,17 @@
 
   **Реализация C:** [fe-lobj.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-641)
 
-  Источник: [fe-lobj.c:631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L631) · [libpq-fe.h:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L703)
+  Источник: [fe-lobj.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-631) · [libpq-fe.h:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-703) · [Адаптер LMX: db.lm2:22509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22509)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_6890e9f26bc40f9e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\lo_lseek`](../../docs/core_catalog/bindings/db.lm2#L23250)
+- [`db\sql\lo_lseek`](../../docs/core_catalog/bindings/db.lm2#L22903)
 
   lo_lseek изменить текущее местоположение чтения или записи на большом object
 
-  **Форма вызова [`lo_lseek`](../../docs/core_catalog/bindings/db.lm2#L23250):**
+  **Форма вызова [`lo_lseek`](../../docs/core_catalog/bindings/db.lm2#L22903):**
 
   ```lm2
   db\sql\postgresql_libpq\lo_lseek(input_conn input_fd input_offset input_whence)
@@ -2301,17 +2301,17 @@
 
   **Реализация C:** [fe-lobj.c:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-344)
 
-  Источник: [fe-lobj.c:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L339) · [libpq-fe.h:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L693)
+  Источник: [fe-lobj.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-339) · [libpq-fe.h:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-693) · [Адаптер LMX: db.lm2:22891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22891)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_be303b7b603bdd67).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\lo_lseek64`](../../docs/core_catalog/bindings/db.lm2#L23233)
+- [`db\sql\lo_lseek64`](../../docs/core_catalog/bindings/db.lm2#L22886)
 
   lo_lseek64 изменить текущее местоположение чтения или записи на большом object
 
-  **Форма вызова [`lo_lseek64`](../../docs/core_catalog/bindings/db.lm2#L23233):**
+  **Форма вызова [`lo_lseek64`](../../docs/core_catalog/bindings/db.lm2#L22886):**
 
   ```lm2
   db\sql\postgresql_libpq\lo_lseek64(input_conn input_fd input_offset input_whence)
@@ -2319,17 +2319,17 @@
 
   **Реализация C:** [fe-lobj.c:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-385)
 
-  Источник: [fe-lobj.c:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L380) · [libpq-fe.h:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L694)
+  Источник: [fe-lobj.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-380) · [libpq-fe.h:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-694) · [Адаптер LMX: db.lm2:22874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22874)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_cf15bec7a2e71bb0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\lo_open`](../../docs/core_catalog/bindings/db.lm2#L22601)
+- [`db\sql\lo_open`](../../docs/core_catalog/bindings/db.lm2#L22241)
 
   Процедуры доступа к большим object
 
-  **Форма вызова [`lo_open`](../../docs/core_catalog/bindings/db.lm2#L22601):**
+  **Форма вызова [`lo_open`](../../docs/core_catalog/bindings/db.lm2#L22241):**
 
   ```lm2
   db\sql\postgresql_libpq\lo_open(input_conn input_lobjId input_mode)
@@ -2346,17 +2346,17 @@
 
   **Реализация C:** [fe-lobj.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-57)
 
-  Источник: [fe-lobj.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L49) · [libpq-fe.h:688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L688)
+  Источник: [fe-lobj.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-49) · [libpq-fe.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-688) · [Адаптер LMX: db.lm2:22231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22231)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_e564f94d327dea04).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\lo_read`](../../docs/core_catalog/bindings/db.lm2#L23267)
+- [`db\sql\lo_read`](../../docs/core_catalog/bindings/db.lm2#L22920)
 
   lo_read читает len byte большого object в buf
 
-  **Форма вызова [`lo_read`](../../docs/core_catalog/bindings/db.lm2#L23267):**
+  **Форма вызова [`lo_read`](../../docs/core_catalog/bindings/db.lm2#L22920):**
 
   ```lm2
   db\sql\postgresql_libpq\lo_read(input_conn input_fd input_buf input_len)
@@ -2372,17 +2372,17 @@
 
   **Реализация C:** [fe-lobj.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-245)
 
-  Источник: [fe-lobj.c:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L236) · [libpq-fe.h:691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L691)
+  Источник: [fe-lobj.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-236) · [libpq-fe.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-691) · [Адаптер LMX: db.lm2:22908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22908)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_20788dcc76eaf198).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\lo_tell`](../../docs/core_catalog/bindings/db.lm2#L23149)
+- [`db\sql\lo_tell`](../../docs/core_catalog/bindings/db.lm2#L22801)
 
   lo_tell возвращает текущее местоположение поиска большого object.
 
-  **Форма вызова [`lo_tell`](../../docs/core_catalog/bindings/db.lm2#L23149):**
+  **Форма вызова [`lo_tell`](../../docs/core_catalog/bindings/db.lm2#L22801):**
 
   ```lm2
   db\sql\postgresql_libpq\lo_tell(input_conn input_fd)
@@ -2402,17 +2402,17 @@
 
   **Реализация C:** [fe-lobj.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-515)
 
-  Источник: [fe-lobj.c:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L510) · [libpq-fe.h:697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L697)
+  Источник: [fe-lobj.c:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-510) · [libpq-fe.h:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-697) · [Адаптер LMX: db.lm2:22786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22786)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_41757a893ccf2860).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\lo_tell64`](../../docs/core_catalog/bindings/db.lm2#L23161)
+- [`db\sql\lo_tell64`](../../docs/core_catalog/bindings/db.lm2#L22813)
 
   lo_tell64 возвращает текущее местоположение поиска большого object.
 
-  **Форма вызова [`lo_tell64`](../../docs/core_catalog/bindings/db.lm2#L23161):**
+  **Форма вызова [`lo_tell64`](../../docs/core_catalog/bindings/db.lm2#L22813):**
 
   ```lm2
   db\sql\postgresql_libpq\lo_tell64(input_conn input_fd)
@@ -2420,17 +2420,17 @@
 
   **Реализация C:** [fe-lobj.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-548)
 
-  Источник: [fe-lobj.c:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L543) · [libpq-fe.h:698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L698)
+  Источник: [fe-lobj.c:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-543) · [libpq-fe.h:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-698) · [Адаптер LMX: db.lm2:22805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22805)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_94e9269a9d49e41e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\lo_truncate`](../../docs/core_catalog/bindings/db.lm2#L23306)
+- [`db\sql\lo_truncate`](../../docs/core_catalog/bindings/db.lm2#L22959)
 
   lo_truncate усекает существующий большой object до заданного размера.
 
-  **Форма вызова [`lo_truncate`](../../docs/core_catalog/bindings/db.lm2#L23306):**
+  **Форма вызова [`lo_truncate`](../../docs/core_catalog/bindings/db.lm2#L22959):**
 
   ```lm2
   db\sql\postgresql_libpq\lo_truncate(input_conn input_fd input_len)
@@ -2445,17 +2445,17 @@
 
   **Реализация C:** [fe-lobj.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-131)
 
-  Источник: [fe-lobj.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L123) · [libpq-fe.h:699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L699)
+  Источник: [fe-lobj.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-123) · [libpq-fe.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-699) · [Адаптер LMX: db.lm2:22949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22949)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_b63d35d389fbf0a3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\lo_truncate64`](../../docs/core_catalog/bindings/db.lm2#L23216)
+- [`db\sql\lo_truncate64`](../../docs/core_catalog/bindings/db.lm2#L22869)
 
   lo_truncate64 усекает существующий большой object до заданного размера.
 
-  **Форма вызова [`lo_truncate64`](../../docs/core_catalog/bindings/db.lm2#L23216):**
+  **Форма вызова [`lo_truncate64`](../../docs/core_catalog/bindings/db.lm2#L22869):**
 
   ```lm2
   db\sql\postgresql_libpq\lo_truncate64(input_conn input_fd input_len)
@@ -2470,17 +2470,17 @@
 
   **Реализация C:** [fe-lobj.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-195)
 
-  Источник: [fe-lobj.c:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L187) · [libpq-fe.h:700](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L700)
+  Источник: [fe-lobj.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-187) · [libpq-fe.h:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-700) · [Адаптер LMX: db.lm2:22859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22859)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_4e08eab15b69b572).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\lo_unlink`](../../docs/core_catalog/bindings/db.lm2#L22571)
+- [`db\sql\lo_unlink`](../../docs/core_catalog/bindings/db.lm2#L22211)
 
   lo_unlink удалить файл
 
-  **Форма вызова [`lo_unlink`](../../docs/core_catalog/bindings/db.lm2#L22571):**
+  **Форма вызова [`lo_unlink`](../../docs/core_catalog/bindings/db.lm2#L22211):**
 
   ```lm2
   db\sql\postgresql_libpq\lo_unlink(input_conn input_lobjId)
@@ -2488,17 +2488,17 @@
 
   **Реализация C:** [fe-lobj.c:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-589)
 
-  Источник: [fe-lobj.c:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L583) · [libpq-fe.h:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L701)
+  Источник: [fe-lobj.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-583) · [libpq-fe.h:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-701) · [Адаптер LMX: db.lm2:22203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22203)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_a2ba3fefd354c8f1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\lo_write`](../../docs/core_catalog/bindings/db.lm2#L23201)
+- [`db\sql\lo_write`](../../docs/core_catalog/bindings/db.lm2#L22854)
 
   lo_write записать len byte buf в большой object fd
 
-  **Форма вызова [`lo_write`](../../docs/core_catalog/bindings/db.lm2#L23201):**
+  **Форма вызова [`lo_write`](../../docs/core_catalog/bindings/db.lm2#L22854):**
 
   ```lm2
   db\sql\postgresql_libpq\lo_write(input_conn input_fd input_buf input_len)
@@ -2513,7 +2513,7 @@
 
   **Реализация C:** [fe-lobj.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-295)
 
-  Источник: [fe-lobj.c:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-lobj.c#L288) · [libpq-fe.h:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L692)
+  Источник: [fe-lobj.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-288) · [libpq-fe.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-692) · [Адаптер LMX: db.lm2:22842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22842)
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_5ee0d41b18ff9158).
 
@@ -2531,11 +2531,11 @@
 | `xStep`, `xFinal`, `xDestroy`, `xFunc`, `xCompare`, `xEntryPoint`, `xValue`, `xInverse` | Обработчики scalar/aggregate/window-функции, сравнения и освобождения состояния; xEntryPoint задаёт точку входа расширения. |
 | `zFile`, `zProc`, `pzErrMsg`, `zVfsName`, `makeDflt`, `onoff` | Имя библиотеки/точки входа и место для текста ошибки, либо имя VFS и признак выбора его по умолчанию. onoff включает соответствующую возможность. |
 
-- [`db\sql\aggregate_context`](../../docs/core_catalog/bindings/db.lm2#L26694)
+- [`db\sql\aggregate_context`](../../docs/core_catalog/bindings/db.lm2#L26375)
 
   Получение context агрегатной function
 
-  **Форма вызова [`sqlite3_aggregate_context`](../../docs/core_catalog/bindings/db.lm2#L26694):**
+  **Форма вызова [`sqlite3_aggregate_context`](../../docs/core_catalog/bindings/db.lm2#L26375):**
 
   ```lm2
   db\sql\sqlite3\aggregate_context(input_arg1 input_nBytes)
@@ -2570,17 +2570,17 @@
 
   **Реализация C:** [sqlite3.c:94459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94459)
 
-  Источник: [sqlite3.c:94454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94454) · [sqlite3.h:6260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6260)
+  Источник: [sqlite3.c:94454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94454) · [sqlite3.h:6260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6260) · [Адаптер LMX: db.lm2:26363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26363)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_e1cc24bef5c63f33).
 
   **По теме:** [DevDocs: sqlite3_aggregate_context](https://devdocs.io/sqlite/c3ref/aggregate_context) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_aggregate_context](https://www.sqlite.org/c3ref/aggregate_context.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\aggregate_count`](../../docs/core_catalog/bindings/db.lm2#L29101)
+- [`db\sql\aggregate_count`](../../docs/core_catalog/bindings/db.lm2#L28837)
 
   Устаревшие function устарели
 
-  **Форма вызова [`sqlite3_aggregate_count`](../../docs/core_catalog/bindings/db.lm2#L29101):**
+  **Форма вызова [`sqlite3_aggregate_count`](../../docs/core_catalog/bindings/db.lm2#L28837):**
 
   ```lm2
   db\sql\sqlite3\aggregate_count(input_arg1)
@@ -2605,17 +2605,17 @@
 
   **Реализация C:** [sqlite3.c:94568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94568)
 
-  Источник: [sqlite3.c:94559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94559) · [sqlite3.h:6041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6041)
+  Источник: [sqlite3.c:94559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94559) · [sqlite3.h:6041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6041) · [Адаптер LMX: db.lm2:28827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28827)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_56b29468625ce303).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29748)
+- [`db\sql\auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29487)
 
   автоматическая загрузка статически связанных расширений
 
-  **Форма вызова [`sqlite3_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29748):**
+  **Форма вызова [`sqlite3_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29487):**
 
   ```lm2
   db\sql\sqlite3\auto_extension(input_xEntryPoint)
@@ -2645,17 +2645,17 @@
 
   **Реализация C:** [sqlite3.c:144512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144512)
 
-  Источник: [sqlite3.c:144508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L144508) · [sqlite3.h:7657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7657)
+  Источник: [sqlite3.c:144508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144508) · [sqlite3.h:7657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7657) · [Адаптер LMX: db.lm2:29477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29477)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_c30f9febd05f0729).
 
   **По теме:** [DevDocs: sqlite3_auto_extension](https://devdocs.io/sqlite/c3ref/auto_extension) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_auto_extension](https://www.sqlite.org/c3ref/auto_extension.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\cancel_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29882)
+- [`db\sql\cancel_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29622)
 
   Отмена автоматической загрузки расширений
 
-  **Форма вызова [`sqlite3_cancel_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29882):**
+  **Форма вызова [`sqlite3_cancel_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29622):**
 
   ```lm2
   db\sql\sqlite3\cancel_auto_extension(input_xEntryPoint)
@@ -2680,17 +2680,17 @@
 
   **Реализация C:** [sqlite3.c:144562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144562)
 
-  Источник: [sqlite3.c:144553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L144553) · [sqlite3.h:7695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7695)
+  Источник: [sqlite3.c:144553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144553) · [sqlite3.h:7695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7695) · [Адаптер LMX: db.lm2:29612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29612)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_7fdfdaa979aac69c).
 
   **По теме:** [DevDocs: sqlite3_cancel_auto_extension](https://devdocs.io/sqlite/c3ref/cancel_auto_extension) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_cancel_auto_extension](https://www.sqlite.org/c3ref/cancel_auto_extension.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\collation_needed`](../../docs/core_catalog/bindings/db.lm2#L27254)
+- [`db\sql\collation_needed`](../../docs/core_catalog/bindings/db.lm2#L26955)
 
   callback, необходимые для сопоставления
 
-  **Форма вызова [`sqlite3_collation_needed`](../../docs/core_catalog/bindings/db.lm2#L27254):**
+  **Форма вызова [`sqlite3_collation_needed`](../../docs/core_catalog/bindings/db.lm2#L26955):**
 
   ```lm2
   db\sql\sqlite3\collation_needed(input_arg1 input_arg2 input_arg3)
@@ -2716,17 +2716,17 @@
 
   **Реализация C:** [sqlite3.c:192231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192231)
 
-  Источник: [sqlite3.c:192227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192227) · [sqlite3.h:6792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6792)
+  Источник: [sqlite3.c:192227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192227) · [sqlite3.h:6792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6792) · [Адаптер LMX: db.lm2:26940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26940)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_9424d673e14467f2).
 
   **По теме:** [DevDocs: sqlite3_collation_needed](https://devdocs.io/sqlite/c3ref/collation_needed) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_collation_needed](https://www.sqlite.org/c3ref/collation_needed.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\collation_needed16`](../../docs/core_catalog/bindings/db.lm2#L27235)
+- [`db\sql\collation_needed16`](../../docs/core_catalog/bindings/db.lm2#L26935)
 
   * Зарегистрируйте callback фабрики последовательности сопоставления с handle базы данных * db. Замените любую ранее установленную фабрику последовательности сортировки.
 
-  **Форма вызова [`sqlite3_collation_needed16`](../../docs/core_catalog/bindings/db.lm2#L27235):**
+  **Форма вызова [`sqlite3_collation_needed16`](../../docs/core_catalog/bindings/db.lm2#L26935):**
 
   ```lm2
   db\sql\sqlite3\collation_needed16(input_arg1 input_arg2 input_arg3)
@@ -2734,17 +2734,17 @@
 
   **Реализация C:** [sqlite3.c:192252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192252)
 
-  Источник: [sqlite3.c:192248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192248) · [sqlite3.h:6824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6824)
+  Источник: [sqlite3.c:192248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192248) · [sqlite3.h:6824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6824) · [Адаптер LMX: db.lm2:26922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26922)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_d044925e89887ca6).
 
   **По теме:** [DevDocs: sqlite3_collation_needed16](https://devdocs.io/sqlite/c3ref/collation_needed) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_collation_needed16](https://www.sqlite.org/c3ref/collation_needed.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\create_collation`](../../docs/core_catalog/bindings/db.lm2#L26048)
+- [`db\sql\create_collation`](../../docs/core_catalog/bindings/db.lm2#L25705)
 
   определение новых последовательностей сортировки
 
-  **Форма вызова [`sqlite3_create_collation`](../../docs/core_catalog/bindings/db.lm2#L26048):**
+  **Форма вызова [`sqlite3_create_collation`](../../docs/core_catalog/bindings/db.lm2#L25705):**
 
   ```lm2
   db\sql\sqlite3\create_collation(input_arg1 input_zName input_eTextRep input_pArg input_xCompare)
@@ -2796,17 +2796,17 @@
 
   **Реализация C:** [sqlite3.c:192163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192163)
 
-  Источник: [sqlite3.c:192160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192160) · [sqlite3.h:6688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6688)
+  Источник: [sqlite3.c:192160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192160) · [sqlite3.h:6688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6688) · [Адаптер LMX: db.lm2:25686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_f6c428424784cdee).
 
   **По теме:** [DevDocs: sqlite3_create_collation](https://devdocs.io/sqlite/c3ref/create_collation) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_create_collation](https://www.sqlite.org/c3ref/create_collation.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\create_collation16`](../../docs/core_catalog/bindings/db.lm2#L26438)
+- [`db\sql\create_collation16`](../../docs/core_catalog/bindings/db.lm2#L26101)
 
   * Зарегистрируйте новую последовательность сопоставления с handle базы данных db.
 
-  **Форма вызова [`sqlite3_create_collation16`](../../docs/core_catalog/bindings/db.lm2#L26438):**
+  **Форма вызова [`sqlite3_create_collation16`](../../docs/core_catalog/bindings/db.lm2#L26101):**
 
   ```lm2
   db\sql\sqlite3\create_collation16(input_arg1 input_zName input_eTextRep input_pArg input_xCompare)
@@ -2814,17 +2814,17 @@
 
   **Реализация C:** [sqlite3.c:192201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192201)
 
-  Источник: [sqlite3.c:192198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192198) · [sqlite3.h:6784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6784)
+  Источник: [sqlite3.c:192198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192198) · [sqlite3.h:6784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6784) · [Адаптер LMX: db.lm2:26085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26085)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3a8d729435fd0530).
 
   **По теме:** [DevDocs: sqlite3_create_collation16](https://devdocs.io/sqlite/c3ref/create_collation) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_create_collation16](https://www.sqlite.org/c3ref/create_collation.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\create_collation_v2`](../../docs/core_catalog/bindings/db.lm2#L26025)
+- [`db\sql\create_collation_v2`](../../docs/core_catalog/bindings/db.lm2#L25681)
 
   * Зарегистрируйте новую последовательность сопоставления с handle базы данных db.
 
-  **Форма вызова [`sqlite3_create_collation_v2`](../../docs/core_catalog/bindings/db.lm2#L26025):**
+  **Форма вызова [`sqlite3_create_collation_v2`](../../docs/core_catalog/bindings/db.lm2#L25681):**
 
   ```lm2
   db\sql\sqlite3\create_collation_v2(input_arg1 input_zName input_eTextRep input_pArg input_xCompare input_xDestroy)
@@ -2832,17 +2832,17 @@
 
   **Реализация C:** [sqlite3.c:192176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192176)
 
-  Источник: [sqlite3.c:192173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192173) · [sqlite3.h:6776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6776)
+  Источник: [sqlite3.c:192173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192173) · [sqlite3.h:6776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6776) · [Адаптер LMX: db.lm2:25663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25663)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_5682692c21a93532).
 
   **По теме:** [DevDocs: sqlite3_create_collation_v2](https://devdocs.io/sqlite/c3ref/create_collation) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_create_collation_v2](https://www.sqlite.org/c3ref/create_collation.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\create_function`](../../docs/core_catalog/bindings/db.lm2#L25953)
+- [`db\sql\create_function`](../../docs/core_catalog/bindings/db.lm2#L25603)
 
   Создать или переопределить function SQL
 
-  **Форма вызова [`sqlite3_create_function`](../../docs/core_catalog/bindings/db.lm2#L25953):**
+  **Форма вызова [`sqlite3_create_function`](../../docs/core_catalog/bindings/db.lm2#L25603):**
 
   ```lm2
   db\sql\sqlite3\create_function(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xFunc input_xStep input_xFinal)
@@ -2893,15 +2893,15 @@
 
   **Реализация C:** [sqlite3.c:190503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190503)
 
-  Источник: [sqlite3.c:190500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190500) · [sqlite3.h:5708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5708)
+  Источник: [sqlite3.c:190500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190500) · [sqlite3.h:5708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5708) · [Адаптер LMX: db.lm2:25575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25575)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_d132d1088f54f0e9).
 
   **По теме:** [DevDocs: sqlite3_create_function](https://devdocs.io/sqlite/c3ref/create_function) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_create_function](https://www.sqlite.org/c3ref/create_function.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\create_function16`](../../docs/core_catalog/bindings/db.lm2#L26418)
+- [`db\sql\create_function16`](../../docs/core_catalog/bindings/db.lm2#L26080)
 
-  **Форма вызова [`sqlite3_create_function16`](../../docs/core_catalog/bindings/db.lm2#L26418):**
+  **Форма вызова [`sqlite3_create_function16`](../../docs/core_catalog/bindings/db.lm2#L26080):**
 
   ```lm2
   db\sql\sqlite3\create_function16(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xFunc input_xStep input_xFinal)
@@ -2909,15 +2909,15 @@
 
   **Реализация C:** [sqlite3.c:190547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190547)
 
-  Источник: [sqlite3.h:5841](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5841) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+  Источник: [sqlite3.h:5841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5841) · [Адаптер LMX: db.lm2:26056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26056) · [sqlite3.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:26056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26056)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_cb1c3cb3c8181415).
 
   **По теме:** [DevDocs: sqlite3_create_function16](https://devdocs.io/sqlite/c3ref/create_function) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_create_function16](https://www.sqlite.org/c3ref/create_function.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\create_function_v2`](../../docs/core_catalog/bindings/db.lm2#L25924)
+- [`db\sql\create_function_v2`](../../docs/core_catalog/bindings/db.lm2#L25570)
 
-  **Форма вызова [`sqlite3_create_function_v2`](../../docs/core_catalog/bindings/db.lm2#L25924):**
+  **Форма вызова [`sqlite3_create_function_v2`](../../docs/core_catalog/bindings/db.lm2#L25570):**
 
   ```lm2
   db\sql\sqlite3\create_function_v2(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xFunc input_xStep input_xFinal input_xDestroy)
@@ -2925,17 +2925,17 @@
 
   **Реализация C:** [sqlite3.c:190516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190516)
 
-  Источник: [sqlite3.h:5851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5851) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+  Источник: [sqlite3.h:5851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5851) · [Адаптер LMX: db.lm2:25544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25544) · [sqlite3.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:25544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25544)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a454d992d93140a2).
 
   **По теме:** [DevDocs: sqlite3_create_function_v2](https://devdocs.io/sqlite/c3ref/create_function) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_create_function_v2](https://www.sqlite.org/c3ref/create_function.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\create_module`](../../docs/core_catalog/bindings/db.lm2#L26172)
+- [`db\sql\create_module`](../../docs/core_catalog/bindings/db.lm2#L25829)
 
   Регистрация реализации виртуальной таблицы
 
-  **Форма вызова [`sqlite3_create_module`](../../docs/core_catalog/bindings/db.lm2#L26172):**
+  **Форма вызова [`sqlite3_create_module`](../../docs/core_catalog/bindings/db.lm2#L25829):**
 
   ```lm2
   db\sql\sqlite3\create_module(input_db input_zName input_p input_pClientData)
@@ -2960,15 +2960,15 @@
 
   **Реализация C:** [sqlite3.c:162712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-162712)
 
-  Источник: [sqlite3.h:7984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7984) · [sqlite3.h:8016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8016)
+  Источник: [sqlite3.h:7984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7984) · [Адаптер LMX: db.lm2:25815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25815) · [sqlite3.h:8016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8016) · [Адаптер LMX: db.lm2:25815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25815)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_33f58545b6168db9).
 
   **По теме:** [DevDocs: sqlite3_create_module](https://devdocs.io/sqlite/c3ref/create_module) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_create_module](https://www.sqlite.org/c3ref/create_module.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\create_module_v2`](../../docs/core_catalog/bindings/db.lm2#L26190)
+- [`db\sql\create_module_v2`](../../docs/core_catalog/bindings/db.lm2#L25847)
 
-  **Форма вызова [`sqlite3_create_module_v2`](../../docs/core_catalog/bindings/db.lm2#L26190):**
+  **Форма вызова [`sqlite3_create_module_v2`](../../docs/core_catalog/bindings/db.lm2#L25847):**
 
   ```lm2
   db\sql\sqlite3\create_module_v2(input_db input_zName input_p input_pClientData input_xDestroy)
@@ -2976,15 +2976,15 @@
 
   **Реализация C:** [sqlite3.c:162727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-162727)
 
-  Источник: [sqlite3.h:8022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8022) · [sqlite3.c:8344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8344)
+  Источник: [sqlite3.h:8022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8022) · [Адаптер LMX: db.lm2:25834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25834) · [sqlite3.c:8344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-8344)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_9eb114e65b7ef038).
 
   **По теме:** [DevDocs: sqlite3_create_module_v2](https://devdocs.io/sqlite/c3ref/create_module) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_create_module_v2](https://www.sqlite.org/c3ref/create_module.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\create_window_function`](../../docs/core_catalog/bindings/db.lm2#L25982)
+- [`db\sql\create_window_function`](../../docs/core_catalog/bindings/db.lm2#L25637)
 
-  **Форма вызова [`sqlite3_create_window_function`](../../docs/core_catalog/bindings/db.lm2#L25982):**
+  **Форма вызова [`sqlite3_create_window_function`](../../docs/core_catalog/bindings/db.lm2#L25637):**
 
   ```lm2
   db\sql\sqlite3\create_window_function(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xStep input_xFinal input_xValue input_xInverse input_xDestroy)
@@ -2992,17 +2992,17 @@
 
   **Реализация C:** [sqlite3.c:190530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190530)
 
-  Источник: [sqlite3.h:5862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5862) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+  Источник: [sqlite3.h:5862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5862) · [Адаптер LMX: db.lm2:25608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25608) · [sqlite3.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:25608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25608)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_4b7674e6e82f4ae7).
 
   **По теме:** [DevDocs: sqlite3_create_window_function](https://devdocs.io/sqlite/c3ref/create_function) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_create_window_function](https://www.sqlite.org/c3ref/create_function.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\declare_vtab`](../../docs/core_catalog/bindings/db.lm2#L25727)
+- [`db\sql\declare_vtab`](../../docs/core_catalog/bindings/db.lm2#L25369)
 
   Объявление схемы виртуальной таблицы
 
-  **Форма вызова [`sqlite3_declare_vtab`](../../docs/core_catalog/bindings/db.lm2#L25727):**
+  **Форма вызова [`sqlite3_declare_vtab`](../../docs/core_catalog/bindings/db.lm2#L25369):**
 
   ```lm2
   db\sql\sqlite3\declare_vtab(input_arg1 input_zSQL)
@@ -3023,17 +3023,17 @@
 
   **Реализация C:** [sqlite3.c:163419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-163419)
 
-  Источник: [sqlite3.c:163414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L163414) · [sqlite3.h:8094](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8094)
+  Источник: [sqlite3.c:163414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-163414) · [sqlite3.h:8094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8094) · [Адаптер LMX: db.lm2:25358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25358)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_9bec26b758685e98).
 
   **По теме:** [DevDocs: sqlite3_declare_vtab](https://devdocs.io/sqlite/c3ref/declare_vtab) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_declare_vtab](https://www.sqlite.org/c3ref/declare_vtab.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\drop_modules`](../../docs/core_catalog/bindings/db.lm2#L26137)
+- [`db\sql\drop_modules`](../../docs/core_catalog/bindings/db.lm2#L25794)
 
   удаление ненужных реализаций виртуальных таблиц
 
-  **Форма вызова [`sqlite3_drop_modules`](../../docs/core_catalog/bindings/db.lm2#L26137):**
+  **Форма вызова [`sqlite3_drop_modules`](../../docs/core_catalog/bindings/db.lm2#L25794):**
 
   ```lm2
   db\sql\sqlite3\drop_modules(input_db input_azKeep)
@@ -3055,17 +3055,17 @@
 
   **Реализация C:** [sqlite3.c:162744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-162744)
 
-  Источник: [sqlite3.c:162740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L162740) · [sqlite3.h:8030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8030)
+  Источник: [sqlite3.c:162740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-162740) · [sqlite3.h:8030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8030) · [Адаптер LMX: db.lm2:25783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25783)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_72642a09848bf6db).
 
   **По теме:** [DevDocs: sqlite3_drop_modules](https://devdocs.io/sqlite/c3ref/drop_modules) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_drop_modules](https://www.sqlite.org/c3ref/drop_modules.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\enable_load_extension`](../../docs/core_catalog/bindings/db.lm2#L26941)
+- [`db\sql\enable_load_extension`](../../docs/core_catalog/bindings/db.lm2#L26629)
 
   включить или отключить загрузку расширений
 
-  **Форма вызова [`sqlite3_enable_load_extension`](../../docs/core_catalog/bindings/db.lm2#L26941):**
+  **Форма вызова [`sqlite3_enable_load_extension`](../../docs/core_catalog/bindings/db.lm2#L26629):**
 
   ```lm2
   db\sql\sqlite3\enable_load_extension(input_db input_onoff)
@@ -3091,17 +3091,17 @@
 
   **Реализация C:** [sqlite3.c:144463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144463)
 
-  Источник: [sqlite3.c:144459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L144459) · [sqlite3.h:7630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7630)
+  Источник: [sqlite3.c:144459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144459) · [sqlite3.h:7630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7630) · [Адаптер LMX: db.lm2:26617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_765210a3574f3ad4).
 
   **По теме:** [DevDocs: sqlite3_enable_load_extension](https://devdocs.io/sqlite/c3ref/enable_load_extension) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_enable_load_extension](https://www.sqlite.org/c3ref/enable_load_extension.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\load_extension`](../../docs/core_catalog/bindings/db.lm2#L25878)
+- [`db\sql\load_extension`](../../docs/core_catalog/bindings/db.lm2#L25520)
 
   загрузить расширение
 
-  **Форма вызова [`sqlite3_load_extension`](../../docs/core_catalog/bindings/db.lm2#L25878):**
+  **Форма вызова [`sqlite3_load_extension`](../../docs/core_catalog/bindings/db.lm2#L25520):**
 
   ```lm2
   db\sql\sqlite3\load_extension(input_db input_zFile input_zProc input_pzErrMsg)
@@ -3130,17 +3130,17 @@
 
   **Реализация C:** [sqlite3.c:144432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144432)
 
-  Источник: [sqlite3.h:7579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7579) · [sqlite3.h:7623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7623)
+  Источник: [sqlite3.h:7579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7579) · [Адаптер LMX: db.lm2:25505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25505) · [sqlite3.h:7623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7623) · [Адаптер LMX: db.lm2:25505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25505)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_1b542938561bb8be).
 
   **По теме:** [DevDocs: sqlite3_load_extension](https://devdocs.io/sqlite/c3ref/load_extension) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_load_extension](https://www.sqlite.org/c3ref/load_extension.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\overload_function`](../../docs/core_catalog/bindings/db.lm2#L25897)
+- [`db\sql\overload_function`](../../docs/core_catalog/bindings/db.lm2#L25539)
 
   перегрузка function для виртуальной таблицы
 
-  **Форма вызова [`sqlite3_overload_function`](../../docs/core_catalog/bindings/db.lm2#L25897):**
+  **Форма вызова [`sqlite3_overload_function`](../../docs/core_catalog/bindings/db.lm2#L25539):**
 
   ```lm2
   db\sql\sqlite3\overload_function(input_arg1 input_zFuncName input_nArg)
@@ -3170,17 +3170,17 @@
 
   **Реализация C:** [sqlite3.c:190609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190609)
 
-  Источник: [sqlite3.c:190597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190597) · [sqlite3.h:8104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8104)
+  Источник: [sqlite3.c:190597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190597) · [sqlite3.h:8104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8104) · [Адаптер LMX: db.lm2:25525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25525)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_cc94764d6cfe1520).
 
   **По теме:** [DevDocs: sqlite3_overload_function](https://devdocs.io/sqlite/c3ref/overload_function) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_overload_function](https://www.sqlite.org/c3ref/overload_function.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\reset_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L28693)
+- [`db\sql\reset_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L28429)
 
   Сброс автоматической загрузки расширений
 
-  **Форма вызова [`sqlite3_reset_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L28693):**
+  **Форма вызова [`sqlite3_reset_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L28429):**
 
   ```lm2
   db\sql\sqlite3\reset_auto_extension()
@@ -3199,17 +3199,17 @@
 
   **Реализация C:** [sqlite3.c:144590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144590)
 
-  Источник: [sqlite3.c:144587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L144587) · [sqlite3.h:7707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7707)
+  Источник: [sqlite3.c:144587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144587) · [sqlite3.h:7707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7707) · [Адаптер LMX: db.lm2:28423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28423)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ecd28999897e73ab).
 
   **По теме:** [DevDocs: sqlite3_reset_auto_extension](https://devdocs.io/sqlite/c3ref/reset_auto_extension) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_reset_auto_extension](https://www.sqlite.org/c3ref/reset_auto_extension.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\vfs_find`](../../docs/core_catalog/bindings/db.lm2#L24789)
+- [`db\sql\vfs_find`](../../docs/core_catalog/bindings/db.lm2#L24446)
 
   object виртуальной файловой системы
 
-  **Форма вызова [`sqlite3_vfs_find`](../../docs/core_catalog/bindings/db.lm2#L24789):**
+  **Форма вызова [`sqlite3_vfs_find`](../../docs/core_catalog/bindings/db.lm2#L24446):**
 
   ```lm2
   db\sql\sqlite3\vfs_find(input_zVfsName)
@@ -3235,17 +3235,17 @@
 
   **Реализация C:** [sqlite3.c:28027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28027)
 
-  Источник: [sqlite3.c:28023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L28023) · [sqlite3.h:8365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8365)
+  Источник: [sqlite3.c:28023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28023) · [sqlite3.h:8365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8365) · [Адаптер LMX: db.lm2:24437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24437)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_c39c0f5f2346922f).
 
   **По теме:** [DevDocs: sqlite3_vfs_find](https://devdocs.io/sqlite/c3ref/vfs_find) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vfs_find](https://www.sqlite.org/c3ref/vfs_find.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\vfs_register`](../../docs/core_catalog/bindings/db.lm2#L28443)
+- [`db\sql\vfs_register`](../../docs/core_catalog/bindings/db.lm2#L28168)
 
   * Зарегистрируйте VFS в системе. Регистрация одного и того же *VFS несколько раз безвредна. Новый VFS становится значением по умолчанию, если makeDflt имеет значение * true.
 
-  **Форма вызова [`sqlite3_vfs_register`](../../docs/core_catalog/bindings/db.lm2#L28443):**
+  **Форма вызова [`sqlite3_vfs_register`](../../docs/core_catalog/bindings/db.lm2#L28168):**
 
   ```lm2
   db\sql\sqlite3\vfs_register(input_arg1 input_makeDflt)
@@ -3253,17 +3253,17 @@
 
   **Реализация C:** [sqlite3.c:28073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28073)
 
-  Источник: [sqlite3.c:28068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L28068) · [sqlite3.h:8395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8395)
+  Источник: [sqlite3.c:28068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28068) · [sqlite3.h:8395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8395) · [Адаптер LMX: db.lm2:28159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28159)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_cac70e656999c107).
 
   **По теме:** [DevDocs: sqlite3_vfs_register](https://devdocs.io/sqlite/c3ref/vfs_find) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vfs_register](https://www.sqlite.org/c3ref/vfs_find.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\vfs_unregister`](../../docs/core_catalog/bindings/db.lm2#L29714)
+- [`db\sql\vfs_unregister`](../../docs/core_catalog/bindings/db.lm2#L29452)
 
   * Отмените регистрацию VFS, чтобы он больше не был доступен.
 
-  **Форма вызова [`sqlite3_vfs_unregister`](../../docs/core_catalog/bindings/db.lm2#L29714):**
+  **Форма вызова [`sqlite3_vfs_unregister`](../../docs/core_catalog/bindings/db.lm2#L29452):**
 
   ```lm2
   db\sql\sqlite3\vfs_unregister(input_arg1)
@@ -3283,17 +3283,17 @@
 
   **Реализация C:** [sqlite3.c:28101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28101)
 
-  Источник: [sqlite3.c:28098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L28098) · [sqlite3.h:8396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8396)
+  Источник: [sqlite3.c:28098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28098) · [sqlite3.h:8396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8396) · [Адаптер LMX: db.lm2:29446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29446)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8d4407d8b68419b8).
 
   **По теме:** [DevDocs: sqlite3_vfs_unregister](https://devdocs.io/sqlite/c3ref/vfs_find) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vfs_unregister](https://www.sqlite.org/c3ref/vfs_find.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\vtab_collation`](../../docs/core_catalog/bindings/db.lm2#L26827)
+- [`db\sql\vtab_collation`](../../docs/core_catalog/bindings/db.lm2#L26512)
 
   определение parameter сортировки для ограничения виртуальной таблицы
 
-  **Форма вызова [`sqlite3_vtab_collation`](../../docs/core_catalog/bindings/db.lm2#L26827):**
+  **Форма вызова [`sqlite3_vtab_collation`](../../docs/core_catalog/bindings/db.lm2#L26512):**
 
   ```lm2
   db\sql\sqlite3\vtab_collation(input_arg1 input_arg2)
@@ -3334,7 +3334,7 @@
 
   **Реализация C:** [sqlite3.c:174263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174263)
 
-  Источник: [sqlite3.c:174248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174248) · [sqlite3.h:10405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10405)
+  Источник: [sqlite3.c:174248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174248) · [sqlite3.h:10405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10405) · [Адаптер LMX: db.lm2:26500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26500)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_435f75d82979ea37).
 
@@ -3361,17 +3361,17 @@
 
   **Реализация C:** [sqlite3.c:163954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-163954)
 
-  Источник: [sqlite3.h:10271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10271) · [sqlite3.h:10289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10289)
+  Источник: [sqlite3.h:10271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10271) · [Описание LMX: base_sqlite3.lmx:372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=ru#line-372) · [sqlite3.h:10289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10289) · [Описание LMX: base_sqlite3.lmx:372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=ru#line-372)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8004521cee66e694).
 
   **По теме:** [DevDocs: sqlite3_vtab_config](https://devdocs.io/sqlite/c3ref/vtab_config) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vtab_config](https://www.sqlite.org/c3ref/vtab_config.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\vtab_distinct`](../../docs/core_catalog/bindings/db.lm2#L29174)
+- [`db\sql\vtab_distinct`](../../docs/core_catalog/bindings/db.lm2#L28911)
 
   Определите, является ли запрос к виртуальной таблице DISTINCT
 
-  **Форма вызова [`sqlite3_vtab_distinct`](../../docs/core_catalog/bindings/db.lm2#L29174):**
+  **Форма вызова [`sqlite3_vtab_distinct`](../../docs/core_catalog/bindings/db.lm2#L28911):**
 
   ```lm2
   db\sql\sqlite3\vtab_distinct(input_arg1)
@@ -3409,17 +3409,17 @@
 
   **Реализация C:** [sqlite3.c:174338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174338)
 
-  Источник: [sqlite3.c:174335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174335) · [sqlite3.h:10440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10440)
+  Источник: [sqlite3.c:174335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174335) · [sqlite3.h:10440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10440) · [Адаптер LMX: db.lm2:28902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28902)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_71b5daf6e387da22).
 
   **По теме:** [DevDocs: sqlite3_vtab_distinct](https://devdocs.io/sqlite/c3ref/vtab_distinct) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vtab_distinct](https://www.sqlite.org/c3ref/vtab_distinct.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\vtab_in`](../../docs/core_catalog/bindings/db.lm2#L26845)
+- [`db\sql\vtab_in`](../../docs/core_catalog/bindings/db.lm2#L26531)
 
   Идентификация и обработка ограничений IN в xBestIndex
 
-  **Форма вызова [`sqlite3_vtab_in`](../../docs/core_catalog/bindings/db.lm2#L26845):**
+  **Форма вызова [`sqlite3_vtab_in`](../../docs/core_catalog/bindings/db.lm2#L26531):**
 
   ```lm2
   db\sql\sqlite3\vtab_in(input_arg1 input_iCons input_bHandle)
@@ -3458,17 +3458,17 @@
 
   **Реализация C:** [sqlite3.c:174283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174283)
 
-  Источник: [sqlite3.c:174278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174278) · [sqlite3.h:10535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10535)
+  Источник: [sqlite3.c:174278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174278) · [sqlite3.h:10535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10535) · [Адаптер LMX: db.lm2:26517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26517)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_f398c596bc8a5f45).
 
   **По теме:** [DevDocs: sqlite3_vtab_in](https://devdocs.io/sqlite/c3ref/vtab_in) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vtab_in](https://www.sqlite.org/c3ref/vtab_in.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\vtab_in_first`](../../docs/core_catalog/bindings/db.lm2#L28419)
+- [`db\sql\vtab_in_first`](../../docs/core_catalog/bindings/db.lm2#L28144)
 
   Найдите все элементы в правой части ограничения IN.
 
-  **Форма вызова [`sqlite3_vtab_in_first`](../../docs/core_catalog/bindings/db.lm2#L28419):**
+  **Форма вызова [`sqlite3_vtab_in_first`](../../docs/core_catalog/bindings/db.lm2#L28144):**
 
   ```lm2
   db\sql\sqlite3\vtab_in_first(input_pVal input_ppOut)
@@ -3498,17 +3498,17 @@
 
   **Реализация C:** [sqlite3.c:94398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94398)
 
-  Источник: [sqlite3.c:94394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94394) · [sqlite3.h:10608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10608)
+  Источник: [sqlite3.c:94394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94394) · [sqlite3.h:10608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10608) · [Адаптер LMX: db.lm2:28132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28132)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_2bf073cd39c96c05).
 
   **По теме:** [DevDocs: sqlite3_vtab_in_first](https://devdocs.io/sqlite/c3ref/vtab_in_first) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vtab_in_first](https://www.sqlite.org/c3ref/vtab_in_first.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\vtab_in_next`](../../docs/core_catalog/bindings/db.lm2#L28429)
+- [`db\sql\vtab_in_next`](../../docs/core_catalog/bindings/db.lm2#L28154)
 
   * Установите значение iterator pVal, чтобы оно указывало на следующее значение в наборе. * Установите (*ppOut), чтобы указать на это значение перед возвратом.
 
-  **Форма вызова [`sqlite3_vtab_in_next`](../../docs/core_catalog/bindings/db.lm2#L28429):**
+  **Форма вызова [`sqlite3_vtab_in_next`](../../docs/core_catalog/bindings/db.lm2#L28154):**
 
   ```lm2
   db\sql\sqlite3\vtab_in_next(input_pVal input_ppOut)
@@ -3516,17 +3516,17 @@
 
   **Реализация C:** [sqlite3.c:94406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94406)
 
-  Источник: [sqlite3.c:94402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94402) · [sqlite3.h:10654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10654)
+  Источник: [sqlite3.c:94402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94402) · [sqlite3.h:10654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10654) · [Адаптер LMX: db.lm2:28132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28132)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3246dd7ed98745e9).
 
   **По теме:** [DevDocs: sqlite3_vtab_in_next](https://devdocs.io/sqlite/c3ref/vtab_in_first) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vtab_in_next](https://www.sqlite.org/c3ref/vtab_in_first.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\vtab_nochange`](../../docs/core_catalog/bindings/db.lm2#L29110)
+- [`db\sql\vtab_nochange`](../../docs/core_catalog/bindings/db.lm2#L28846)
 
   определить, предназначен ли доступ к столбцу виртуальной таблицы для UPDATE
 
-  **Форма вызова [`sqlite3_vtab_nochange`](../../docs/core_catalog/bindings/db.lm2#L29110):**
+  **Форма вызова [`sqlite3_vtab_nochange`](../../docs/core_catalog/bindings/db.lm2#L28846):**
 
   ```lm2
   db\sql\sqlite3\vtab_nochange(input_arg1)
@@ -3560,17 +3560,17 @@
 
   **Реализация C:** [sqlite3.c:94319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94319)
 
-  Источник: [sqlite3.c:94305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94305) · [sqlite3.h:10379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10379)
+  Источник: [sqlite3.c:94305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94305) · [sqlite3.h:10379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10379) · [Адаптер LMX: db.lm2:28827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28827)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_90b5ffe7716920f9).
 
   **По теме:** [DevDocs: sqlite3_vtab_nochange](https://devdocs.io/sqlite/c3ref/vtab_nochange) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vtab_nochange](https://www.sqlite.org/c3ref/vtab_nochange.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\vtab_on_conflict`](../../docs/core_catalog/bindings/db.lm2#L28914)
+- [`db\sql\vtab_on_conflict`](../../docs/core_catalog/bindings/db.lm2#L28650)
 
   определение политики конфликта виртуальных таблиц
 
-  **Форма вызова [`sqlite3_vtab_on_conflict`](../../docs/core_catalog/bindings/db.lm2#L28914):**
+  **Форма вызова [`sqlite3_vtab_on_conflict`](../../docs/core_catalog/bindings/db.lm2#L28650):**
 
   ```lm2
   db\sql\sqlite3\vtab_on_conflict(input_arg1)
@@ -3593,7 +3593,7 @@
 
   **Реализация C:** [sqlite3.c:163936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-163936)
 
-  Источник: [sqlite3.c:163929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L163929) · [sqlite3.h:10367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10367)
+  Источник: [sqlite3.c:163929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-163929) · [sqlite3.h:10367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10367) · [Адаптер LMX: db.lm2:28534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_dcd37d9098dd0fa7).
 

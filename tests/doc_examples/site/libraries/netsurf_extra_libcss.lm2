@@ -1,5 +1,5 @@
 FixedCssValue:
     return: document\css\libcss\css_fixed
     run:
-        const_int: whole 2
+        const: int: whole 2
         return: document\css\libcss\css_int_to_fixed(whole)

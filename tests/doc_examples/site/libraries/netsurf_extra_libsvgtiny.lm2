@@ -1,7 +1,7 @@
 ReadRectangle:
     @image\svg\libsvgtiny\struct_svgtiny_diagram: diagram
-    const_char_ptr: svg
-    const_char_ptr: url
+    const: @char: svg
+    const: @char: url
     return: image\svg\libsvgtiny\svgtiny_code
     run:
         size_t: length 108

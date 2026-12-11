@@ -12,10 +12,10 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L6423) | Память, строки, контейнеры, файлы и системные службы. |
-| whereami | [Справка](../../docs/core_catalog/bindings/extras_whereami.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/extras_whereami.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L6632) | Определение пути текущего исполняемого файла или модуля средствами выбранной платформы. |
-| tinydir | [Справка](../../docs/core_catalog/bindings/systems_tinydir.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L6499) | Перечисление файлов и каталогов и чтение их свойств. |
-| cwalk | [Справка](../../docs/core_catalog/bindings/text_paths_cwalk.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L5999) | Обработка корней, разделителей и сегментов . и .. независимо от файловой системы и без открытия файлов. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L6387) | Память, строки, контейнеры, файлы и системные службы. |
+| whereami | [Справка](../../docs/core_catalog/bindings/extras_whereami.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/extras_whereami.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L6591) | Определение пути текущего исполняемого файла или модуля средствами выбранной платформы. |
+| tinydir | [Справка](../../docs/core_catalog/bindings/systems_tinydir.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L6463) | Перечисление файлов и каталогов и чтение их свойств. |
+| cwalk | [Справка](../../docs/core_catalog/bindings/text_paths_cwalk.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L5973) | Обработка корней, разделителей и сегментов . и .. независимо от файловой системы и без открытия файлов. |
 
 ## Содержание
 
@@ -36,13 +36,13 @@
 | `basename`, `extension`, `length` | basename и extension получают указатель внутрь path, length — длину найденной части в байтах. Расширение cwalk начинается с точки; используйте его выходы только при true. get_dirname и get_root возвращают через length длину начальной части пути. Найденная часть не обязательно заканчивается NUL на своей границе. |
 | `segment` | Структура обхода cwalk: get_first_segment/get_last_segment заполняют её по path, get_next_segment/get_previous_segment изменяют текущую позицию. get_segment_type читает выбранный сегмент; change_segment берёт из него исходный путь и заменяемую часть. |
 
-- [`os\path\cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L6196)
+- [`os\path\cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L6160)
 
   Изменяет базовое имя пути к файлу.
 
   **Результат:** Возвращает размер, который имел бы полный новый путь, если бы он не был усечен.
 
-  **Форма вызова [`cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L6196):**
+  **Форма вызова [`cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L6160):**
 
   ```lm2
   os\path\cwalk\cwk_path_change_basename(input_path input_new_basename input_buffer input_buffer_size)
@@ -57,19 +57,19 @@
 
   **Реализация C:** [cwalk.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-972)
 
-  Источник: [cwalk.h:231](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L231) · [cwalk.h:249](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L249)
+  Источник: [cwalk.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-231) · [Адаптер LMX: os.lm2:6147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6147) · [cwalk.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-249) · [Адаптер LMX: os.lm2:6147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6147)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_69c121dbf7dbe341).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_change_basename](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L249)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:249 (cwalk: cwk_path_change_basename)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-249) · [Адаптер LMX: os.lm2:6147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6147)
 
-- [`os\path\cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L6213)
+- [`os\path\cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L6177)
 
   Изменяет расширение пути к файлу.
 
   **Результат:** Возвращает общий размер вывода, если бы он не был усечен.
 
-  **Форма вызова [`cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L6213):**
+  **Форма вызова [`cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L6177):**
 
   ```lm2
   os\path\cwalk\cwk_path_change_extension(input_path input_new_extension input_buffer input_buffer_size)
@@ -84,11 +84,11 @@
 
   **Реализация C:** [cwalk.c:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1075)
 
-  Источник: [cwalk.h:294](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L294) · [cwalk.h:315](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L315)
+  Источник: [cwalk.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-294) · [Адаптер LMX: os.lm2:6164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6164) · [cwalk.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-315) · [Адаптер LMX: os.lm2:6164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6164)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_a8bd7373d7c02b53).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_change_extension](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L315)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:315 (cwalk: cwk_path_change_extension)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-315) · [Адаптер LMX: os.lm2:6164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6164)
 
   <a id="scenario-data_path_extension"></a>
   **Сменить расширение выходного файла**
@@ -106,7 +106,7 @@
           []char: sourcePath "archive/report.csv\0"
           []char: newExtension ".json\0"
           @char: output Standard\malloc(128)
-          const_char_ptr: extension 0
+          @char: extension 0
           size_t: length 0
           Standard\assert(output != 0)
           os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
@@ -123,13 +123,13 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_extension.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_extension.lm3&lang=ru&ref=main#line-1)
 
-- [`os\path\cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L6230)
+- [`os\path\cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L6194)
 
   Изменяет корень пути.
 
   **Результат:** Возвращает общее количество символов нового пути.
 
-  **Форма вызова [`cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L6230):**
+  **Форма вызова [`cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L6194):**
 
   ```lm2
   os\path\cwalk\cwk_path_change_root(input_path input_new_root input_buffer input_buffer_size)
@@ -145,19 +145,19 @@
 
   **Реализация C:** [cwalk.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-895)
 
-  Источник: [cwalk.h:171](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L171) · [cwalk.h:188](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L188)
+  Источник: [cwalk.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-171) · [Адаптер LMX: os.lm2:6181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6181) · [cwalk.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-188) · [Адаптер LMX: os.lm2:6181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6181)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_723ee1a29966d7d8).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_change_root](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L188)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:188 (cwalk: cwk_path_change_root)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-188) · [Адаптер LMX: os.lm2:6181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6181)
 
-- [`os\path\cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L6321)
+- [`os\path\cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L6285)
 
   Изменяет содержимое сегмента.
 
   **Результат:** Возвращает общий размер, который был бы записан, если бы выходные данные не были усечены.
 
-  **Форма вызова [`cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L6321):**
+  **Форма вызова [`cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L6285):**
 
   ```lm2
   os\path\cwalk\cwk_path_change_segment(input_segment input_value input_buffer input_buffer_size)
@@ -172,17 +172,17 @@
 
   **Реализация C:** [cwalk.c:1361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1361)
 
-  Источник: [cwalk.h:426](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L426) · [cwalk.h:443](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L443)
+  Источник: [cwalk.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-426) · [Адаптер LMX: os.lm2:6272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6272) · [cwalk.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-443) · [Адаптер LMX: os.lm2:6272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6272)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_8ee943a741172dff).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_change_segment](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L443)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:443 (cwalk: cwk_path_change_segment)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-443) · [Адаптер LMX: os.lm2:6272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6272)
 
-- [`os\path\cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L6112)
+- [`os\path\cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L6076)
 
   Получает базовое имя пути к файлу.
 
-  **Форма вызова [`cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L6112):**
+  **Форма вызова [`cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L6076):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_basename(input_path input_basename input_length)
@@ -197,17 +197,17 @@
 
   **Реализация C:** [cwalk.c:947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-947)
 
-  Источник: [cwalk.h:213](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L213) · [cwalk.h:228](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L228)
+  Источник: [cwalk.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-213) · [Адаптер LMX: os.lm2:6067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6067) · [cwalk.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-228) · [Адаптер LMX: os.lm2:6067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6067)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_f6ccd4486c2de713).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_get_basename](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L228)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:228 (cwalk: cwk_path_get_basename)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-228) · [Адаптер LMX: os.lm2:6067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6067)
 
-- [`os\path\cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L6274)
+- [`os\path\cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L6238)
 
   Получает имя пути к файлу.
 
-  **Форма вызова [`cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L6274):**
+  **Форма вызова [`cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L6238):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_dirname(input_path input_length)
@@ -222,19 +222,19 @@
 
   **Реализация C:** [cwalk.c:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1021)
 
-  Источник: [cwalk.h:252](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L252) · [cwalk.h:263](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L263)
+  Источник: [cwalk.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-252) · [Адаптер LMX: os.lm2:6231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6231) · [cwalk.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-263) · [Адаптер LMX: os.lm2:6231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6231)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_1c7dbb91c503421f).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_get_dirname](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L263)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:263 (cwalk: cwk_path_get_dirname)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-263) · [Адаптер LMX: os.lm2:6231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6231)
 
-- [`os\path\cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L6127)
+- [`os\path\cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L6091)
 
   Получает расширение пути к файлу.
 
   **Результат:** Возвращает true, если расширение найдено, или false в противном случае.
 
-  **Форма вызова [`cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L6127):**
+  **Форма вызова [`cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L6091):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_extension(input_path input_extension input_length)
@@ -249,19 +249,19 @@
 
   **Реализация C:** [cwalk.c:1038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1038)
 
-  Источник: [cwalk.h:265](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L265) · [cwalk.h:280](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L280)
+  Источник: [cwalk.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-265) · [Адаптер LMX: os.lm2:6080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6080) · [cwalk.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-280) · [Адаптер LMX: os.lm2:6080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6080)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_490390dac14bebc0).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_get_extension](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L280)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:280 (cwalk: cwk_path_get_extension)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-280) · [Адаптер LMX: os.lm2:6080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6080)
 
-- [`os\path\cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L6295)
+- [`os\path\cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L6259)
 
   Получает первый сегмент пути.
 
   **Результат:** Возвращает true, если сегмент есть, или false, если его нет.
 
-  **Форма вызова [`cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L6295):**
+  **Форма вызова [`cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L6259):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_first_segment(input_path input_segment)
@@ -276,19 +276,19 @@
 
   **Реализация C:** [cwalk.c:1227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1227)
 
-  Источник: [cwalk.h:357](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L357) · [cwalk.h:368](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L368)
+  Источник: [cwalk.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-357) · [Адаптер LMX: os.lm2:6250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6250) · [cwalk.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-368) · [Адаптер LMX: os.lm2:6250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6250)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_a3ed9c04ac6e8da5).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_get_first_segment](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L368)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:368 (cwalk: cwk_path_get_first_segment)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-368) · [Адаптер LMX: os.lm2:6250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6250)
 
-- [`os\path\cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L6303)
+- [`os\path\cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L6267)
 
   Получает последний сегмент пути.
 
   **Результат:** Возвращает true, если сегмент есть, или false, если его нет.
 
-  **Форма вызова [`cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L6303):**
+  **Форма вызова [`cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L6267):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_last_segment(input_path input_segment)
@@ -303,19 +303,19 @@
 
   **Реализация C:** [cwalk.c:1242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1242)
 
-  Источник: [cwalk.h:371](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L371) · [cwalk.h:384](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L384)
+  Источник: [cwalk.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-371) · [Адаптер LMX: os.lm2:6250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6250) · [cwalk.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-384) · [Адаптер LMX: os.lm2:6250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6250)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_d21933e8977a4e19).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_get_last_segment](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L384)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:384 (cwalk: cwk_path_get_last_segment)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-384) · [Адаптер LMX: os.lm2:6250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6250)
 
-- [`os\path\cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L6356)
+- [`os\path\cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L6320)
 
   Переход к следующему сегменту.
 
   **Результат:** Возвращает true, если был найден другой сегмент, или false в противном случае.
 
-  **Форма вызова [`cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L6356):**
+  **Форма вызова [`cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L6320):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_next_segment(input_segment)
@@ -330,19 +330,19 @@
 
   **Реализация C:** [cwalk.c:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1261)
 
-  Источник: [cwalk.h:387](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L387) · [cwalk.h:397](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L397)
+  Источник: [cwalk.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-387) · [Адаптер LMX: os.lm2:6313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6313) · [cwalk.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-397) · [Адаптер LMX: os.lm2:6313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6313)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_6cdac48814727d0f).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_get_next_segment](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L397)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:397 (cwalk: cwk_path_get_next_segment)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-397) · [Адаптер LMX: os.lm2:6313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6313)
 
-- [`os\path\cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L6363)
+- [`os\path\cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L6327)
 
   Переход к предыдущему сегменту.
 
   **Результат:** Возвращает true, если перед этим сегментом есть сегмент, или false в противном случае.
 
-  **Форма вызова [`cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L6363):**
+  **Форма вызова [`cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L6327):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_previous_segment(input_segment)
@@ -357,17 +357,17 @@
 
   **Реализация C:** [cwalk.c:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1299)
 
-  Источник: [cwalk.h:399](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L399) · [cwalk.h:410](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L410)
+  Источник: [cwalk.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-399) · [Адаптер LMX: os.lm2:6313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6313) · [cwalk.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-410) · [Адаптер LMX: os.lm2:6313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6313)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_a367a53e0140b6f9).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_get_previous_segment](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L410)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:410 (cwalk: cwk_path_get_previous_segment)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-410) · [Адаптер LMX: os.lm2:6313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6313)
 
-- [`os\path\cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L6281)
+- [`os\path\cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L6245)
 
   Определяет корень пути.
 
-  **Форма вызова [`cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L6281):**
+  **Форма вызова [`cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L6245):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_root(input_path input_length)
@@ -382,19 +382,19 @@
 
   **Реализация C:** [cwalk.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-884)
 
-  Источник: [cwalk.h:159](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L159) · [cwalk.h:169](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L169)
+  Источник: [cwalk.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-159) · [Адаптер LMX: os.lm2:6231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6231) · [cwalk.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-169) · [Адаптер LMX: os.lm2:6231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6231)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_ca73545fb5618350).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_get_root](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L169)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:169 (cwalk: cwk_path_get_root)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-169) · [Адаптер LMX: os.lm2:6231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6231)
 
-- [`os\path\cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L6344)
+- [`os\path\cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L6308)
 
   Получает type отправленного сегмента пути.
 
   **Результат:** Возвращает type сегмента.
 
-  **Форма вызова [`cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L6344):**
+  **Форма вызова [`cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L6308):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_segment_type(input_segment)
@@ -409,19 +409,19 @@
 
   **Реализация C:** [cwalk.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1330)
 
-  Источник: [cwalk.h:412](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L412) · [cwalk.h:423](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L423)
+  Источник: [cwalk.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-412) · [Адаптер LMX: os.lm2:6301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6301) · [cwalk.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-423) · [Адаптер LMX: os.lm2:6301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6301)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_ba6c3f7205f18531).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_get_segment_type](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L423)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:423 (cwalk: cwk_path_get_segment_type)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-423) · [Адаптер LMX: os.lm2:6301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6301)
 
-- [`os\path\cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L6033)
+- [`os\path\cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L6007)
 
   Определяет, имеет ли путь к файлу расширение.
 
   **Результат:** Возвращает true, если путь имеет расширение, или false в противном случае.
 
-  **Форма вызова [`cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L6033):**
+  **Форма вызова [`cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L6007):**
 
   ```lm2
   os\path\cwalk\cwk_path_has_extension(input_path)
@@ -451,43 +451,43 @@
 
   **Реализация C:** [cwalk.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1066)
 
-  Источник: [cwalk.h:283](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L283) · [cwalk.h:292](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L292)
+  Источник: [cwalk.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-283) · [Адаптер LMX: os.lm2:6000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6000) · [cwalk.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-292) · [Адаптер LMX: os.lm2:6000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6000)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_3b21db6a7aba0a1a).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_has_extension](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L292)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:292 (cwalk: cwk_path_has_extension)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-292) · [Адаптер LMX: os.lm2:6000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6000)
 
-- [`os\path\path_extension`](../../docs/core_catalog/bindings/os.lm2#L6446)
+- [`os\path\path_extension`](../../docs/core_catalog/bindings/os.lm2#L6410)
 
-  **Форма вызова [`gb_path_extension`](../../docs/core_catalog/bindings/os.lm2#L6446):**
+  **Форма вызова [`gb_path_extension`](../../docs/core_catalog/bindings/os.lm2#L6410):**
 
   ```lm2
   os\path\gb\path_extension(input_path)
   ```
 
-  **Реализация в заголовке:** [gb.h:8107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8107)
+  **Реализация в заголовке:** [gb.h:8107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8107) · [Адаптер LMX: os.lm2:6400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6400)
 
-  Источник: [gb.h:2076](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2076)
+  Источник: [gb.h:2076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2076) · [Адаптер LMX: os.lm2:6400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6400)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_59646a54d139ce76).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_path_extension](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2076)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2076 (gb: gb_path_extension)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2076) · [Адаптер LMX: os.lm2:6400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6400)
 
-- [`os\path\path_is_root`](../../docs/core_catalog/bindings/os.lm2#L6465)
+- [`os\path\path_is_root`](../../docs/core_catalog/bindings/os.lm2#L6429)
 
-  **Форма вызова [`gb_path_is_root`](../../docs/core_catalog/bindings/os.lm2#L6465):**
+  **Форма вызова [`gb_path_is_root`](../../docs/core_catalog/bindings/os.lm2#L6429):**
 
   ```lm2
   os\path\gb\path_is_root(input_path)
   ```
 
-  **Реализация в заголовке:** [gb.h:8089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8089)
+  **Реализация в заголовке:** [gb.h:8089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8089) · [Адаптер LMX: os.lm2:6414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6414)
 
-  Источник: [gb.h:2074](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2074)
+  Источник: [gb.h:2074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2074) · [Адаптер LMX: os.lm2:6414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6414)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_250eecade7aaaa9f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_path_is_root](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2074)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2074 (gb: gb_path_is_root)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2074) · [Адаптер LMX: os.lm2:6414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6414)
 
 <a id="purpose-compose"></a>
 ## Соединение и нормализация
@@ -500,13 +500,13 @@
 | `path_a`, `path_b`, `paths` | join соединяет две строки path_a и path_b; join_multiple получает массив строк paths, заканчивающийся указателем NULL. Все строки путей имеют завершающий NUL. |
 | `buffer`, `buffer_size` | Выходной буфер и его ёмкость в байтах с местом для NUL. Возвращаемое значение — длина полного результата без NUL; сравнивайте её с buffer_size, чтобы обнаружить усечение. Для размещения всего результата нужно на один байт больше возвращённой длины. |
 
-- [`os\path\cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L6162)
+- [`os\path\cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L6126)
 
   Генерирует абсолютный путь на основе базы.
 
   **Результат:** Возвращает общее количество символов нового абсолютного пути.
 
-  **Форма вызова [`cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L6162):**
+  **Форма вызова [`cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L6126):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_absolute(input_base input_path input_buffer input_buffer_size)
@@ -521,19 +521,19 @@
 
   **Реализация C:** [cwalk.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-681)
 
-  Источник: [cwalk.h:74](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L74) · [cwalk.h:93](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L93)
+  Источник: [cwalk.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-74) · [Адаптер LMX: os.lm2:6113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6113) · [cwalk.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-93) · [Адаптер LMX: os.lm2:6113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6113)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_216201e0298dc98c).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_get_absolute](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L93)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:93 (cwalk: cwk_path_get_absolute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-93) · [Адаптер LMX: os.lm2:6113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6113)
 
-- [`os\path\cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L6145)
+- [`os\path\cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L6109)
 
   Генерирует относительный путь на основе базы.
 
   **Результат:** Возвращает общее количество символов полного пути.
 
-  **Форма вызова [`cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L6145):**
+  **Форма вызова [`cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L6109):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_relative(input_base_directory input_path input_buffer input_buffer_size)
@@ -548,11 +548,11 @@
 
   **Реализация C:** [cwalk.c:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-753)
 
-  Источник: [cwalk.h:96](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L96) · [cwalk.h:114](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L114)
+  Источник: [cwalk.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-96) · [Адаптер LMX: os.lm2:6096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6096) · [cwalk.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-114) · [Адаптер LMX: os.lm2:6096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6096)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_8bdafbb7f8f05bcb).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_get_relative](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L114)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:114 (cwalk: cwk_path_get_relative)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-114) · [Адаптер LMX: os.lm2:6096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6096)
 
   <a id="scenario-data_path_relative"></a>
   **Построить относительную ссылку**
@@ -588,13 +588,13 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_relative.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_relative.lm3&lang=ru&ref=main#line-1)
 
-- [`os\path\cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6040)
+- [`os\path\cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6014)
 
   Определите, является ли путь абсолютным или нет.
 
   **Результат:** Возвращает true, если путь абсолютный, или false в противном случае.
 
-  **Форма вызова [`cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6040):**
+  **Форма вызова [`cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6014):**
 
   ```lm2
   os\path\cwalk\cwk_path_is_absolute(input_path)
@@ -623,19 +623,19 @@
 
   **Реализация C:** [cwalk.c:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-929)
 
-  Источник: [cwalk.h:191](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L191) · [cwalk.h:200](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L200)
+  Источник: [cwalk.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-191) · [Адаптер LMX: os.lm2:6000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6000) · [cwalk.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-200) · [Адаптер LMX: os.lm2:6000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6000)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_57429dc8c975e83d).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_is_absolute](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L200)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:200 (cwalk: cwk_path_is_absolute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-200) · [Адаптер LMX: os.lm2:6000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6000)
 
-- [`os\path\cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6047)
+- [`os\path\cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6021)
 
   Определите, является ли путь относительным или нет.
 
   **Результат:** Возвращает true, если путь относительный, или false в противном случае.
 
-  **Форма вызова [`cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6047):**
+  **Форма вызова [`cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6021):**
 
   ```lm2
   os\path\cwalk\cwk_path_is_relative(input_path)
@@ -650,19 +650,19 @@
 
   **Реализация C:** [cwalk.c:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-941)
 
-  Источник: [cwalk.h:202](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L202) · [cwalk.h:211](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L211)
+  Источник: [cwalk.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-202) · [Адаптер LMX: os.lm2:6000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6000) · [cwalk.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-211) · [Адаптер LMX: os.lm2:6000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6000)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_373e6cb7184a409a).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_is_relative](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L211)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:211 (cwalk: cwk_path_is_relative)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-211) · [Адаптер LMX: os.lm2:6000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6000)
 
-- [`os\path\cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L6179)
+- [`os\path\cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L6143)
 
   Соединяет два пути вместе.
 
   **Результат:** Возвращает общее количество символов полного объединенного пути.
 
-  **Форма вызова [`cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L6179):**
+  **Форма вызова [`cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L6143):**
 
   ```lm2
   os\path\cwalk\cwk_path_join(input_path_a input_path_b input_buffer input_buffer_size)
@@ -677,19 +677,19 @@
 
   **Реализация C:** [cwalk.c:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-860)
 
-  Источник: [cwalk.h:117](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L117) · [cwalk.h:135](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L135)
+  Источник: [cwalk.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-117) · [Адаптер LMX: os.lm2:6130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6130) · [cwalk.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-135) · [Адаптер LMX: os.lm2:6130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6130)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_56b69d2109e12f89).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_join](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L135)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:135 (cwalk: cwk_path_join)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-135) · [Адаптер LMX: os.lm2:6130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6130)
 
-- [`os\path\cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L6246)
+- [`os\path\cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L6210)
 
   Объединяет несколько путей вместе.
 
   **Результат:** Возвращает общее количество символов полного объединенного пути.
 
-  **Форма вызова [`cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L6246):**
+  **Форма вызова [`cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L6210):**
 
   ```lm2
   os\path\cwalk\cwk_path_join_multiple(input_paths input_buffer input_buffer_size)
@@ -704,19 +704,19 @@
 
   **Реализация C:** [cwalk.c:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-876)
 
-  Источник: [cwalk.h:138](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L138) · [cwalk.h:156](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L156)
+  Источник: [cwalk.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-138) · [Адаптер LMX: os.lm2:6199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6199) · [cwalk.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-156) · [Адаптер LMX: os.lm2:6199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6199)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_981e5c75a2c15d7d).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_join_multiple](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L156)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:156 (cwalk: cwk_path_join_multiple)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-156) · [Адаптер LMX: os.lm2:6199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6199)
 
-- [`os\path\cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L6262)
+- [`os\path\cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L6226)
 
   Создает нормализованную версию пути.
 
   **Результат:** Размер полного нормализованного пути, если он не был усечен.
 
-  **Форма вызова [`cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L6262):**
+  **Форма вызова [`cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L6226):**
 
   ```lm2
   os\path\cwalk\cwk_path_normalize(input_path input_buffer input_buffer_size)
@@ -737,11 +737,11 @@
 
   **Реализация C:** [cwalk.c:1146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1146)
 
-  Источник: [cwalk.h:318](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L318) · [cwalk.h:340](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L340)
+  Источник: [cwalk.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-318) · [Адаптер LMX: os.lm2:6215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6215) · [cwalk.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-340) · [Адаптер LMX: os.lm2:6215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6215)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_1470bbef0221734d).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_normalize](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L340)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:340 (cwalk: cwk_path_normalize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-340) · [Адаптер LMX: os.lm2:6215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6215)
 
   <a id="scenario-data_path_normalize"></a>
   **Убрать лишние переходы в пути**
@@ -772,37 +772,37 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_normalize.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_normalize.lm3&lang=ru&ref=main#line-1)
 
-- [`os\path\path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6455)
+- [`os\path\path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6419)
 
-  **Форма вызова [`gb_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6455):**
+  **Форма вызова [`gb_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6419):**
 
   ```lm2
   os\path\gb\path_is_absolute(input_path)
   ```
 
-  **Реализация в заголовке:** [gb.h:8074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8074)
+  **Реализация в заголовке:** [gb.h:8074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8074) · [Адаптер LMX: os.lm2:6414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6414)
 
-  Источник: [gb.h:2072](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2072)
+  Источник: [gb.h:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2072) · [Адаптер LMX: os.lm2:6414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6414)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_c9b0aa026bb86e6c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_path_is_absolute](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2072)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2072 (gb: gb_path_is_absolute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2072) · [Адаптер LMX: os.lm2:6414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6414)
 
-- [`os\path\path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6460)
+- [`os\path\path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6424)
 
-  **Форма вызова [`gb_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6460):**
+  **Форма вызова [`gb_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L6424):**
 
   ```lm2
   os\path\gb\path_is_relative(input_path)
   ```
 
-  **Реализация в заголовке:** [gb.h:8087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8087)
+  **Реализация в заголовке:** [gb.h:8087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8087) · [Адаптер LMX: os.lm2:6414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6414)
 
-  Источник: [gb.h:2073](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2073)
+  Источник: [gb.h:2073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2073) · [Адаптер LMX: os.lm2:6414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6414)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_a69b55a5b09feb5f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_path_is_relative](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2073)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2073 (gb: gb_path_is_relative)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2073) · [Адаптер LMX: os.lm2:6414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6414)
 
 <a id="example-capi_1470bbef0221734d"></a>
 ### Пример на LMX · `cwk_path_normalize`
@@ -811,7 +811,7 @@
 
 ```lm2
 SimplifyPath:
-    const_char_ptr: path
+    const: @char: path
     @char: buffer
     return: size_t
     run:
@@ -845,13 +845,13 @@ SimplifyPath:
 | `out`, `capacity` | Буфер whereami и его ёмкость в байтах. Первый вызов с out = NULL и capacity = 0 получает длину пути; выделите длина + 1 байт, повторите вызов и самостоятельно запишите NUL после пути. whereami не добавляет NUL. Возвращается длина без NUL либо -1 при ошибке. |
 | `dirname_length` | Необязательный выходной указатель whereami для длины каталога в полученном пути. Заполняется только при достаточной capacity; NULL означает, что эта длина не нужна. |
 
-- [`os\path\cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L6011)
+- [`os\path\cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L5985)
 
   Находит общие части в двух путях.
 
   **Результат:** Возвращает количество символов, которые являются общими в базовом пути.
 
-  **Форма вызова [`cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L6011):**
+  **Форма вызова [`cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L5985):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_intersection(input_path_base input_path_other)
@@ -866,19 +866,19 @@ SimplifyPath:
 
   **Реализация C:** [cwalk.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1158)
 
-  Источник: [cwalk.h:343](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L343) · [cwalk.h:354](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L354)
+  Источник: [cwalk.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-343) · [Адаптер LMX: os.lm2:5976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5976) · [cwalk.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-354) · [Адаптер LMX: os.lm2:5976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5976)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_4a01ef7cfcfaeab9).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_get_intersection](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L354)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:354 (cwalk: cwk_path_get_intersection)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-354) · [Адаптер LMX: os.lm2:5976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5976)
 
-- [`os\path\cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L6332)
+- [`os\path\cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L6296)
 
   Получает конфигурацию стиля пути.
 
   **Результат:** Возвращает текущую конфигурацию стиля пути.
 
-  **Форма вызова [`cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L6332):**
+  **Форма вызова [`cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L6296):**
 
   ```lm2
   os\path\cwalk\cwk_path_get_style()
@@ -893,19 +893,19 @@ SimplifyPath:
 
   **Реализация C:** [cwalk.c:1475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1475)
 
-  Источник: [cwalk.h:484](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L484) · [cwalk.h:492](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L492)
+  Источник: [cwalk.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-484) · [Адаптер LMX: os.lm2:6289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6289) · [cwalk.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-492) · [Адаптер LMX: os.lm2:6289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6289)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_825eaee5cbc088aa).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_get_style](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L492)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:492 (cwalk: cwk_path_get_style)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-492) · [Адаптер LMX: os.lm2:6289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6289)
 
-- [`os\path\cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L6022)
+- [`os\path\cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L5996)
 
   Угадывает стиль пути.
 
   **Результат:** Возвращает стиль, который, скорее всего, используется для пути.
 
-  **Форма вызова [`cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L6022):**
+  **Форма вызова [`cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L5996):**
 
   ```lm2
   os\path\cwalk\cwk_path_guess_style(input_path)
@@ -920,19 +920,19 @@ SimplifyPath:
 
   **Реализация C:** [cwalk.c:1414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1414)
 
-  Источник: [cwalk.h:459](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L459) · [cwalk.h:469](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L469)
+  Источник: [cwalk.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-459) · [Адаптер LMX: os.lm2:5989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5989) · [cwalk.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-469) · [Адаптер LMX: os.lm2:5989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5989)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_3c35b8300cc05418).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_guess_style](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L469)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:469 (cwalk: cwk_path_guess_style)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-469) · [Адаптер LMX: os.lm2:5989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5989)
 
-- [`os\path\cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L6058)
+- [`os\path\cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L6032)
 
   Проверяет, указывает ли отправленный pointer на разделитель.
 
   **Результат:** Возвращает true, если это разделитель, или false в противном случае.
 
-  **Форма вызова [`cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L6058):**
+  **Форма вызова [`cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L6032):**
 
   ```lm2
   os\path\cwalk\cwk_path_is_separator(input_str)
@@ -961,17 +961,17 @@ SimplifyPath:
 
   **Реализация C:** [cwalk.c:1344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1344)
 
-  Источник: [cwalk.h:446](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L446) · [cwalk.h:457](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L457)
+  Источник: [cwalk.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-446) · [Адаптер LMX: os.lm2:6025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6025) · [cwalk.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-457) · [Адаптер LMX: os.lm2:6025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6025)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_670ea66024d36ce0).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_is_separator](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L457)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:457 (cwalk: cwk_path_is_separator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-457) · [Адаптер LMX: os.lm2:6025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6025)
 
-- [`os\path\cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L6088)
+- [`os\path\cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L6052)
 
   Настраивает, какой стиль пути используется.
 
-  **Форма вызова [`cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L6088):**
+  **Форма вызова [`cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L6052):**
 
   ```lm2
   os\path\cwalk\cwk_path_set_style(input_style)
@@ -989,45 +989,45 @@ SimplifyPath:
 
   **Реализация C:** [cwalk.c:1467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1467)
 
-  Источник: [cwalk.h:471](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L471) · [cwalk.h:482](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L482)
+  Источник: [cwalk.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-471) · [Адаптер LMX: os.lm2:6047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6047) · [cwalk.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-482) · [Адаптер LMX: os.lm2:6047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6047)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_paths_cwalk.ru.md#method-capi_037b944d5b838ad2).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Репозиторий: cwalk: cwk_path_set_style](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L482)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Исходник C: cwalk.h:482 (cwalk: cwk_path_set_style)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru#line-482) · [Адаптер LMX: os.lm2:6047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6047)
 
-- [`os\path\path_base_name`](../../docs/core_catalog/bindings/os.lm2#L6441)
+- [`os\path\path_base_name`](../../docs/core_catalog/bindings/os.lm2#L6405)
 
-  **Форма вызова [`gb_path_base_name`](../../docs/core_catalog/bindings/os.lm2#L6441):**
+  **Форма вызова [`gb_path_base_name`](../../docs/core_catalog/bindings/os.lm2#L6405):**
 
   ```lm2
   os\path\gb\path_base_name(input_path)
   ```
 
-  **Реализация в заголовке:** [gb.h:8100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8100)
+  **Реализация в заголовке:** [gb.h:8100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8100) · [Адаптер LMX: os.lm2:6400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6400)
 
-  Источник: [gb.h:2075](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2075)
+  Источник: [gb.h:2075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2075) · [Адаптер LMX: os.lm2:6400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6400)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_cef96ba1ccdeae90).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_path_base_name](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2075)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2075 (gb: gb_path_base_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2075) · [Адаптер LMX: os.lm2:6400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6400)
 
-- [`os\path\path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L6487)
+- [`os\path\path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L6451)
 
-  **Форма вызова [`gb_path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L6487):**
+  **Форма вызова [`gb_path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L6451):**
 
   ```lm2
   os\path\gb\path_get_full_name(input_a input_path)
   ```
 
-  **Реализация в заголовке:** [gb.h:8120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8120)
+  **Реализация в заголовке:** [gb.h:8120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8120) · [Адаптер LMX: os.lm2:6444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6444)
 
-  Источник: [gb.h:2077](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2077)
+  Источник: [gb.h:2077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2077) · [Адаптер LMX: os.lm2:6444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6444)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_cf6a39c5d0630973).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_path_get_full_name](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2077)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2077 (gb: gb_path_get_full_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2077) · [Адаптер LMX: os.lm2:6444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6444)
 
-- [`os\path\tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L6594)
+- [`os\path\tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L6553)
 
   **Фрагмент исходного примера:**
 
@@ -1044,21 +1044,21 @@ SimplifyPath:
 
   Укажите доступный локальный каталог. Программа читает сведения о файлах. Лицензия примера — BSD-2-Clause.
 
-  **Форма вызова [`tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L6594):**
+  **Форма вызова [`tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L6553):**
 
   ```lm2
   os\path\tinydir\tinydir_close(input_dir)
   ```
 
-  **Реализация в заголовке:** [tinydir.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-424)
+  **Реализация в заголовке:** [tinydir.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-424) · [Адаптер LMX: os.lm2:6549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6549)
 
-  Источник: [tinydir.h:242](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L242) · [random_access_sample.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/random_access_sample.c#L32)
+  Источник: [tinydir.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-242) · [Адаптер LMX: os.lm2:6549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6549) · [random_access_sample.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Frandom_access_sample.c&lang=ru#line-32)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_2585a83e8ccbd515).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Репозиторий: tinydir: tinydir_close](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L242)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Исходник C: tinydir.h:242 (tinydir: tinydir_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-242) · [Адаптер LMX: os.lm2:6549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6549)
 
-- [`os\path\tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L6576)
+- [`os\path\tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L6535)
 
   **Фрагмент исходного примера:**
 
@@ -1080,19 +1080,19 @@ SimplifyPath:
 
   Укажите доступный локальный каталог. Программа читает сведения о файлах. Лицензия примера — BSD-2-Clause.
 
-  **Форма вызова [`tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L6576):**
+  **Форма вызова [`tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L6535):**
 
   ```lm2
   os\path\tinydir\tinydir_file_open(input_file input_path)
   ```
 
-  **Реализация в заголовке:** [tinydir.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-640)
+  **Реализация в заголовке:** [tinydir.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-640) · [Адаптер LMX: os.lm2:6527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6527)
 
-  Источник: [tinydir.h:254](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L254) · [file_open_sample.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/file_open_sample.c#L12)
+  Источник: [tinydir.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-254) · [Адаптер LMX: os.lm2:6527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6527) · [file_open_sample.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Ffile_open_sample.c&lang=ru#line-12)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_e12a950a0a52ddda).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Репозиторий: tinydir: tinydir_file_open](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L254)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Исходник C: tinydir.h:254 (tinydir: tinydir_file_open)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-254) · [Адаптер LMX: os.lm2:6527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6527)
 
   <a id="scenario-more_systems_tinydir_file"></a>
   **Выделить имя и расширение существующего файла**
@@ -1123,7 +1123,7 @@ SimplifyPath:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinydir_file.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinydir_file.lm3&lang=ru&ref=main#line-1)
 
-- [`os\path\tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L6586)
+- [`os\path\tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L6545)
 
   **Фрагмент исходного примера:**
 
@@ -1145,21 +1145,21 @@ SimplifyPath:
 
   Укажите доступный локальный каталог. Программа читает сведения о файлах. Лицензия примера — BSD-2-Clause.
 
-  **Форма вызова [`tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L6586):**
+  **Форма вызова [`tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L6545):**
 
   ```lm2
   os\path\tinydir\tinydir_next(input_dir)
   ```
 
-  **Реализация в заголовке:** [tinydir.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-457)
+  **Реализация в заголовке:** [tinydir.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-457) · [Адаптер LMX: os.lm2:6540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6540)
 
-  Источник: [tinydir.h:245](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L245) · [iterate_sample.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/iterate_sample.c#L29)
+  Источник: [tinydir.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-245) · [Адаптер LMX: os.lm2:6540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6540) · [iterate_sample.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Fiterate_sample.c&lang=ru#line-29)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_9bd6fd5a2929cd21).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Репозиторий: tinydir: tinydir_next](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L245)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Исходник C: tinydir.h:245 (tinydir: tinydir_next)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-245) · [Адаптер LMX: os.lm2:6540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6540)
 
-- [`os\path\tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L6546)
+- [`os\path\tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L6504)
 
   декларации
 
@@ -1183,21 +1183,21 @@ SimplifyPath:
 
   Укажите доступный локальный каталог. Программа читает сведения о файлах. Лицензия примера — BSD-2-Clause.
 
-  **Форма вызова [`tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L6546):**
+  **Форма вызова [`tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L6504):**
 
   ```lm2
   os\path\tinydir\tinydir_open(input_dir input_path)
   ```
 
-  **Реализация в заголовке:** [tinydir.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-270)
+  **Реализация в заголовке:** [tinydir.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-270) · [Адаптер LMX: os.lm2:6496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6496)
 
-  Источник: [tinydir.h:235](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L235) · [tinydir.h:238](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L238)
+  Источник: [tinydir.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-235) · [Адаптер LMX: os.lm2:6496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6496) · [tinydir.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-238) · [Адаптер LMX: os.lm2:6496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6496)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_a1cfc64ca51a6dae).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Репозиторий: tinydir: tinydir_open](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L238)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Исходник C: tinydir.h:238 (tinydir: tinydir_open)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-238) · [Адаптер LMX: os.lm2:6496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6496)
 
-- [`os\path\tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L6552)
+- [`os\path\tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L6510)
 
   **Фрагмент исходного примера:**
 
@@ -1219,37 +1219,37 @@ SimplifyPath:
 
   Укажите доступный локальный каталог. Программа читает сведения о файлах. Лицензия примера — BSD-2-Clause.
 
-  **Форма вызова [`tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L6552):**
+  **Форма вызова [`tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L6510):**
 
   ```lm2
   os\path\tinydir\tinydir_open_sorted(input_dir input_path)
   ```
 
-  **Реализация в заголовке:** [tinydir.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-361)
+  **Реализация в заголовке:** [tinydir.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-361) · [Адаптер LMX: os.lm2:6496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6496)
 
-  Источник: [tinydir.h:240](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L240) · [random_access_sample.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/random_access_sample.c#L8)
+  Источник: [tinydir.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-240) · [Адаптер LMX: os.lm2:6496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6496) · [random_access_sample.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Frandom_access_sample.c&lang=ru#line-8)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_01d45144eb37c616).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Репозиторий: tinydir: tinydir_open_sorted](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L240)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Исходник C: tinydir.h:240 (tinydir: tinydir_open_sorted)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-240) · [Адаптер LMX: os.lm2:6496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6496)
 
-- [`os\path\tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L6564)
+- [`os\path\tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L6522)
 
-  **Форма вызова [`tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L6564):**
+  **Форма вызова [`tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L6522):**
 
   ```lm2
   os\path\tinydir\tinydir_open_subdir_n(input_dir input_i)
   ```
 
-  **Реализация в заголовке:** [tinydir.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-614)
+  **Реализация в заголовке:** [tinydir.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-614) · [Адаптер LMX: os.lm2:6515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6515)
 
-  Источник: [tinydir.h:251](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L251)
+  Источник: [tinydir.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-251) · [Адаптер LMX: os.lm2:6515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6515)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_816347a61128c803).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Репозиторий: tinydir: tinydir_open_subdir_n](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L251)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Исходник C: tinydir.h:251 (tinydir: tinydir_open_subdir_n)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-251) · [Адаптер LMX: os.lm2:6515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6515)
 
-- [`os\path\tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L6519)
+- [`os\path\tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L6475)
 
   **Фрагмент исходного примера:**
 
@@ -1271,21 +1271,21 @@ SimplifyPath:
 
   Укажите доступный локальный каталог. Программа читает сведения о файлах. Лицензия примера — BSD-2-Clause.
 
-  **Форма вызова [`tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L6519):**
+  **Форма вызова [`tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L6475):**
 
   ```lm2
   os\path\tinydir\tinydir_readfile(input_dir input_file)
   ```
 
-  **Реализация в заголовке:** [tinydir.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-504)
+  **Реализация в заголовке:** [tinydir.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-504) · [Адаптер LMX: os.lm2:6466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6466)
 
-  Источник: [tinydir.h:247](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L247) · [iterate_sample.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/iterate_sample.c#L16)
+  Источник: [tinydir.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-247) · [Адаптер LMX: os.lm2:6466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6466) · [iterate_sample.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Fiterate_sample.c&lang=ru#line-16)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_9bd92f3e865d3c91).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Репозиторий: tinydir: tinydir_readfile](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L247)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Исходник C: tinydir.h:247 (tinydir: tinydir_readfile)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-247) · [Адаптер LMX: os.lm2:6466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6466)
 
-- [`os\path\tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L6533)
+- [`os\path\tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L6491)
 
   **Фрагмент исходного примера:**
 
@@ -1307,21 +1307,21 @@ SimplifyPath:
 
   Укажите доступный локальный каталог. Программа читает сведения о файлах. Лицензия примера — BSD-2-Clause.
 
-  **Форма вызова [`tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L6533):**
+  **Форма вызова [`tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L6491):**
 
   ```lm2
   os\path\tinydir\tinydir_readfile_n(input_dir input_file input_i)
   ```
 
-  **Реализация в заголовке:** [tinydir.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-594)
+  **Реализация в заголовке:** [tinydir.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-594) · [Адаптер LMX: os.lm2:6480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6480)
 
-  Источник: [tinydir.h:249](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L249) · [random_access_sample.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinydir/samples/random_access_sample.c#L17)
+  Источник: [tinydir.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-249) · [Адаптер LMX: os.lm2:6480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6480) · [random_access_sample.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Frandom_access_sample.c&lang=ru#line-17)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinydir.ru.md#method-capi_07a7326bf829b13b).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Репозиторий: tinydir: tinydir_readfile_n](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea015343e20453b4f4595c644515/tinydir.h#L249)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Исходник C: tinydir.h:249 (tinydir: tinydir_readfile_n)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-249) · [Адаптер LMX: os.lm2:6480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6480)
 
-- [`os\path\wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L6644)
+- [`os\path\wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L6603)
 
   **Фрагмент исходного примера:**
 
@@ -1343,7 +1343,7 @@ SimplifyPath:
 
   Лицензия примера — MIT.
 
-  **Форма вызова [`wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L6644):**
+  **Форма вызова [`wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L6603):**
 
   ```lm2
   os\path\whereami\wai_getExecutablePath(input_out input_capacity input_dirname_length)
@@ -1361,11 +1361,11 @@ SimplifyPath:
 
   </details>
 
-  Источник: [whereami.h:41](https://github.com/gpakosz/whereami/blob/dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e/src/whereami.h#L41) · [library.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/whereami/example/library.c#L16)
+  Источник: [whereami.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.h&lang=ru#line-41) · [Адаптер LMX: os.lm2:6594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6594) · [library.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fwhereami%2Fexample%2Flibrary.c&lang=ru#line-16)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_whereami.ru.md#method-capi_5f8b741ff264264e).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Исполняемый файл](https://ru.wikipedia.org/wiki/%D0%98%D1%81%D0%BF%D0%BE%D0%BB%D0%BD%D1%8F%D0%B5%D0%BC%D1%8B%D0%B9_%D1%84%D0%B0%D0%B9%D0%BB) · [Репозиторий: whereami: wai_getExecutablePath](https://github.com/gpakosz/whereami/blob/dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e/src/whereami.h#L41)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Исполняемый файл](https://ru.wikipedia.org/wiki/%D0%98%D1%81%D0%BF%D0%BE%D0%BB%D0%BD%D1%8F%D0%B5%D0%BC%D1%8B%D0%B9_%D1%84%D0%B0%D0%B9%D0%BB) · [Исходник C: whereami.h:41 (whereami: wai_getExecutablePath)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.h&lang=ru#line-41) · [Адаптер LMX: os.lm2:6594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6594)
 
   <a id="scenario-more_systems_executable_directory"></a>
   **Получить каталог выполняемой программы**
@@ -1400,7 +1400,7 @@ SimplifyPath:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_executable_directory.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_executable_directory.lm3&lang=ru&ref=main#line-1)
 
-- [`os\path\wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L6651)
+- [`os\path\wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L6610)
 
   **Фрагмент исходного примера:**
 
@@ -1422,7 +1422,7 @@ SimplifyPath:
 
   Лицензия примера — MIT.
 
-  **Форма вызова [`wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L6651):**
+  **Форма вызова [`wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L6610):**
 
   ```lm2
   os\path\whereami\wai_getModulePath(input_out input_capacity input_dirname_length)
@@ -1439,11 +1439,11 @@ SimplifyPath:
 
   </details>
 
-  Источник: [whereami.h:63](https://github.com/gpakosz/whereami/blob/dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e/src/whereami.h#L63) · [library.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/whereami/example/library.c#L30)
+  Источник: [whereami.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.h&lang=ru#line-63) · [Адаптер LMX: os.lm2:6594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6594) · [library.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fwhereami%2Fexample%2Flibrary.c&lang=ru#line-30)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_whereami.ru.md#method-capi_41dbd56714810e95).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Исполняемый файл](https://ru.wikipedia.org/wiki/%D0%98%D1%81%D0%BF%D0%BE%D0%BB%D0%BD%D1%8F%D0%B5%D0%BC%D1%8B%D0%B9_%D1%84%D0%B0%D0%B9%D0%BB) · [Репозиторий: whereami: wai_getModulePath](https://github.com/gpakosz/whereami/blob/dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e/src/whereami.h#L63)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Исполняемый файл](https://ru.wikipedia.org/wiki/%D0%98%D1%81%D0%BF%D0%BE%D0%BB%D0%BD%D1%8F%D0%B5%D0%BC%D1%8B%D0%B9_%D1%84%D0%B0%D0%B9%D0%BB) · [Исходник C: whereami.h:63 (whereami: wai_getModulePath)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.h&lang=ru#line-63) · [Адаптер LMX: os.lm2:6594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6594)
 
 <a id="example-capi_5f8b741ff264264e"></a>
 ### Пример на LMX · `wai_getExecutablePath`
@@ -1479,7 +1479,7 @@ PathBufferSize:
 ```lm2
 EmptyDirectoryName:
     @os\path\tinydir\tinydir_dir: directory
-    const_char_ptr: path
+    const: @char: path
     return: int
     run:
         return: os\path\tinydir\tinydir_open(directory path)

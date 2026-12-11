@@ -52,7 +52,7 @@ C99Help_storage_extra_littlefs:
     Examples:
         usage:
             uint32_t: crc
-            const_void_ptr: buffer
+            const: @: buffer
             size_t: size
             return: uint32_t
             run:
@@ -67,12 +67,12 @@ C99Help_storage_extra_littlefs:
         []char: oracle "Update a CRC initialized to 0xffffffff with ASCII 123456789; retain the uncomplemented accumulator."
         behavior:
             uint32_t: crc
-            const_void_ptr: buffer
+            const: @: buffer
             size_t: size
             return: int
             check:
                 uint32_t: input00_00 crc
-                const_void_ptr: input00_01 buffer
+                const: @: input00_01 buffer
                 size_t: input00_02 size
                 uint32_t: actual00 C99Help_storage_extra_littlefs\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (873187033)

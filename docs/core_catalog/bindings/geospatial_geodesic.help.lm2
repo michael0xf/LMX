@@ -79,11 +79,11 @@ C99Help_geospatial_geodesic:
             []char: meaning "Admitted null double pointer; area is not requested."
     ---
     Contracts:
-        ObserveDistanceMeters :: (@geo\geodesic\const_struct_geod_geodesic: input0; double: input1; double: input2; double: input3; double: input4; @double: input5; @double: input6; @double: input7; @double: input8; @double: input9; @double: input10; @double: input11; geo\geodesic\double_GEOD_DLL: nativeResult; return: double)
+        ObserveDistanceMeters :: (const: @geo\geodesic\struct_geod_geodesic: input0; double: input1; double: input2; double: input3; double: input4; @double: input5; @double: input6; @double: input7; @double: input8; @double: input9; @double: input10; @double: input11; geo\geodesic\double_GEOD_DLL: nativeResult; return: double)
     ---
     Examples:
         usage:
-            @geo\geodesic\const_struct_geod_geodesic: g
+            const: @geo\geodesic\struct_geod_geodesic: g
             double: lat1
             double: lon1
             double: lat2
@@ -112,7 +112,7 @@ C99Help_geospatial_geodesic:
             []char: resultType "double"
             []char: expected "0.0"
         behavior:
-            @geo\geodesic\const_struct_geod_geodesic: g
+            const: @geo\geodesic\struct_geod_geodesic: g
             double: lat1
             double: lon1
             double: lat2
@@ -129,7 +129,7 @@ C99Help_geospatial_geodesic:
             check:
                 throws: copy(@observeDistanceMeters\throws)
                 @C99Help_geospatial_geodesic\Contracts\ObserveDistanceMeters: savedDistanceMeters observeDistanceMeters
-                @geo\geodesic\const_struct_geod_geodesic: input00_00 g
+                const: @geo\geodesic\struct_geod_geodesic: input00_00 g
                 double: input00_01 lat1
                 double: input00_02 lon1
                 double: input00_03 lat2

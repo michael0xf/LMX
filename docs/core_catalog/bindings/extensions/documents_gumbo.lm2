@@ -13,7 +13,7 @@ GumboNative:
         []char: source "third_party/lmx_c99_compact/vendor/gumbo/src/gumbo.h"
         []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
     DefaultOptionsCall:
-        return: @document\markup\gumbo\const_GumboOptions
+        return: const: @document\markup\gumbo\GumboOptions
         run:
             return: @c.kGumboDefaultOptions
     ---

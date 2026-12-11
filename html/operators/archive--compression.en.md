@@ -10,12 +10,12 @@ Group: `archive`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) · [Example](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L3208) | LZMA/LZMA2 coding, archive primitives and checksums. |
-| Zstandard | [Help](../../docs/core_catalog/bindings/archives_zstd.help.lm2) · [Example](../../docs/core_catalog/bindings/help/archives_zstd.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L13589) | Fast lossless compression with one-shot and streaming contexts. |
-| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_zlib.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L12007) | DEFLATE/zlib compression with checksums and streaming state. |
+| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) · [Example](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L3175) | LZMA/LZMA2 coding, archive primitives and checksums. |
+| Zstandard | [Help](../../docs/core_catalog/bindings/archives_zstd.help.lm2) · [Example](../../docs/core_catalog/bindings/help/archives_zstd.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L13612) | Fast lossless compression with one-shot and streaming contexts. |
+| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_zlib.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L12020) | DEFLATE/zlib compression with checksums and streaming state. |
 | heatshrink | [Help](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2) · [Example](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L12) | Streaming compression for constrained systems uses sink, poll and finish states rather than assuming one input call produces all output. |
-| LZ4 | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_lz4.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L958) | Fast lossless block compression. |
-| miniz | [Help](../../docs/core_catalog/bindings/systems_miniz.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_miniz.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L8372) | Deflate, zlib-compatible compression and ZIP support include standalone checksums. |
+| LZ4 | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_lz4.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L968) | Fast lossless block compression. |
+| miniz | [Help](../../docs/core_catalog/bindings/systems_miniz.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_miniz.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L8312) | Deflate, zlib-compatible compression and ZIP support include standalone checksums. |
 
 <a id="purpose-compression"></a>
 ## Compression
@@ -32,67 +32,67 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 | `data`, `numBlocks`, `state`, `delta`, `size` | AES transforms `data` in place; `numBlocks` counts 16-byte blocks. Delta also transforms `data` in place: `size` is the byte count, `delta` is the backward distance and `state` retains history between chunks. |
 | `p` | BCJ2 state holds its input and output stream positions. `Init` prepares the state; `Encode` or `Decode` processes available data. |
 
-- [`archive\AesCbc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L6358)
+- [`archive\AesCbc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L6270)
 
-  **Call shape [`AesCbc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L6358):**
+  **Call shape [`AesCbc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L6270):**
 
   ```lm2
   archive\lzma_sdk\AesCbc_Encode(input_ivAes input_data input_numBlocks)
   ```
 
-  Source: [Aes.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L47)
+  Source: [Aes.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-47) · [LMX adapter: archive.lm2:6236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6236)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_6c112a4d19b29c3e).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\AesCbc_Encode_HW`](../../docs/core_catalog/bindings/archive.lm2#L6365)
+- [`archive\AesCbc_Encode_HW`](../../docs/core_catalog/bindings/archive.lm2#L6278)
 
-  **Call shape [`AesCbc_Encode_HW`](../../docs/core_catalog/bindings/archive.lm2#L6365):**
+  **Call shape [`AesCbc_Encode_HW`](../../docs/core_catalog/bindings/archive.lm2#L6278):**
 
   ```lm2
   archive\lzma_sdk\AesCbc_Encode_HW(input_ivAes input_data input_numBlocks)
   ```
 
-  Source: [Aes.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L51)
+  Source: [Aes.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-51) · [LMX adapter: archive.lm2:6236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6236)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_27a1ccc3c5d43a84).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\Aes_SetKey_Enc`](../../docs/core_catalog/bindings/archive.lm2#L6419)
+- [`archive\Aes_SetKey_Enc`](../../docs/core_catalog/bindings/archive.lm2#L6335)
 
-  **Call shape [`Aes_SetKey_Enc`](../../docs/core_catalog/bindings/archive.lm2#L6419):**
+  **Call shape [`Aes_SetKey_Enc`](../../docs/core_catalog/bindings/archive.lm2#L6335):**
 
   ```lm2
   archive\lzma_sdk\Aes_SetKey_Enc(input_aes input_key input_keySize)
   ```
 
-  Source: [Aes.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L24)
+  Source: [Aes.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-24) · [LMX adapter: archive.lm2:6319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6319)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d846925604349a1c).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\Bcj2Enc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L6901)
+- [`archive\Bcj2Enc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L6825)
 
   at exit: p->State < BCJ2_NUM_STREAMS : we need more buffer space for output stream (bufs[p->State] == lims[p->State]) p->State == BCJ2_ENC_STATE_ORIG : we need more data in input src stream (src == srcLim) p->State == BCJ2_ENC_STATE_FINISHED : after fully encoded stream
 
-  **Call shape [`Bcj2Enc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L6901):**
+  **Call shape [`Bcj2Enc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L6825):**
 
   ```lm2
   archive\lzma_sdk\Bcj2Enc_Encode(input_p)
   ```
 
-  Source: [Bcj2.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L294) · [Bcj2.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L302)
+  Source: [Bcj2.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-294) · [LMX adapter: archive.lm2:6817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6817) · [Bcj2.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-302) · [LMX adapter: archive.lm2:6817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6817)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_8059e7128a56d11b).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\Bcj2Enc_Init`](../../docs/core_catalog/bindings/archive.lm2#L6906)
+- [`archive\Bcj2Enc_Init`](../../docs/core_catalog/bindings/archive.lm2#L6831)
 
-  **Call shape [`Bcj2Enc_Init`](../../docs/core_catalog/bindings/archive.lm2#L6906):**
+  **Call shape [`Bcj2Enc_Init`](../../docs/core_catalog/bindings/archive.lm2#L6831):**
 
   ```lm2
   archive\lzma_sdk\Bcj2Enc_Init(input_p)
@@ -111,15 +111,15 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   The next pass skips the call. Set the flag again when the settings change.
 
-  Source: [Bcj2.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L291) · [Bcj2.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L289)
+  Source: [Bcj2.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-291) · [LMX adapter: archive.lm2:6817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6817) · [Bcj2.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-289) · [LMX adapter: archive.lm2:6817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6817)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_df1b693f0808e2ca).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\Delta_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5278)
+- [`archive\Delta_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5160)
 
-  **Call shape [`Delta_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5278):**
+  **Call shape [`Delta_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5160):**
 
   ```lm2
   archive\lzma_sdk\Delta_Encode(input_state input_delta input_data input_size)
@@ -127,7 +127,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [Delta.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.c&lang=en#line-16)
 
-  Source: [Delta.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Delta.h#L14)
+  Source: [Delta.h:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.h&lang=en#line-14) · [LMX adapter: archive.lm2:5140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5140)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bc446e375607c66a).
 
@@ -176,7 +176,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 | `properties`, `size` | `LzmaEnc_WriteProperties` writes format properties to `properties`; `size` supplies capacity and then receives the written size. |
 | `good_length`, `max_lazy`, `nice_length`, `max_chain` | `deflateTune` match-length and search limits. `max_chain` limits the number of chain entries examined. |
 
-- [`archive\LZ4F_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L2680)
+- [`archive\LZ4F_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L2637)
 
   Provides minimum dstCapacity required to guarantee success of LZ4F_compressUpdate(), given a srcSize and preferences, for a worst case scenario. Smaller capacities are allowed, but then the operation may fail. When srcSize==0, LZ4F_compressBound() provides a dstCapacity for LZ4F_flush() and LZ4F_compressEnd() instead : in single-threaded mode, their output remains strictly below it, so that a single invocation completes them ; with nbWorkers >= 1, each invocation emits at least one job, see LZ4F_preferences_t.nbWorkers.
 
@@ -195,7 +195,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   LZ4F_preferences_t structure is optional : if NULL, preferences will be set to cover worst case scenario.
   This function cannot fail.
 
-  **Call shape [`LZ4F_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L2680):**
+  **Call shape [`LZ4F_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L2637):**
 
   ```lm2
   archive\lz4\LZ4F_compressBound(input_srcSize input_prefsPtr)
@@ -214,17 +214,17 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4frame.c:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-1128)
 
-  Source: [lz4frame.c:1123](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L1123) · [lz4frame.h:390](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L390)
+  Source: [lz4frame.c:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-1123) · [lz4frame.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-390) · [LMX adapter: archive.lm2:2616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2616)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_6d7e0d1c4c02c5e9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_compressBound](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L412)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:412 (lz4: LZ4F_compressBound)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-412) · [LMX adapter: archive.lm2:2616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2616)
 
-- [`archive\LZ4F_compressFrameBound`](../../docs/core_catalog/bindings/archive.lm2#L2656)
+- [`archive\LZ4F_compressFrameBound`](../../docs/core_catalog/bindings/archive.lm2#L2612)
 
   Returns the maximum possible compressed size with LZ4F_compressFrame() given srcSize and preferences. `preferencesPtr` is optional. It can be replaced by NULL, in which case, the function will assume default preferences. Note : this result is only usable with LZ4F_compressFrame(). It may also be relevant to LZ4F_compressUpdate() _only if_ no flush() operation is ever performed.
 
-  **Call shape [`LZ4F_compressFrameBound`](../../docs/core_catalog/bindings/archive.lm2#L2656):**
+  **Call shape [`LZ4F_compressFrameBound`](../../docs/core_catalog/bindings/archive.lm2#L2612):**
 
   ```lm2
   archive\lz4\LZ4F_compressFrameBound(input_srcSize input_preferencesPtr)
@@ -232,13 +232,13 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4frame.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-470)
 
-  Source: [lz4frame.h:288](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L288) · [lz4frame.h:294](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L294)
+  Source: [lz4frame.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-288) · [LMX adapter: archive.lm2:2600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2600) · [lz4frame.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-294) · [LMX adapter: archive.lm2:2600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2600)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_edec6f0d099544d1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_compressFrameBound](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L294)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:294 (lz4: LZ4F_compressFrameBound)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-294) · [LMX adapter: archive.lm2:2600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2600)
 
-- [`archive\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L1344)
+- [`archive\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L1244)
 
   Provides the maximum size that LZ4 compression may output in a "worst case" scenario (input data not compressible) This function is primarily useful for memory allocation purposes (destination buffer size). Macro LZ4_COMPRESSBOUND() is also provided for compilation-time evaluation (stack memory allocation for example). Note that LZ4_compress_default() compresses faster when dstCapacity is >= LZ4_compressBound(srcSize)
 
@@ -253,7 +253,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Expected result — `16`.
 
-  **Call shape [`LZ4_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L1344):**
+  **Call shape [`LZ4_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L1244):**
 
   ```lm2
   archive\lz4\compressBound(input_inputSize)
@@ -261,13 +261,13 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-779)
 
-  Source: [lz4.h:224](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L224) · [lz4.h:233](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L233)
+  Source: [lz4.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-224) · [LMX adapter: archive.lm2:1234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1234) · [lz4.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-233) · [LMX adapter: archive.lm2:1234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1234)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_0ee85d15bc2c0093).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_compressBound](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L233)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:233 (lz4: LZ4_compressBound)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-233) · [LMX adapter: archive.lm2:1234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1234)
 
-- [`archive\compress_HC_continue_destSize`](../../docs/core_catalog/bindings/archive.lm2#L2096)
+- [`archive\compress_HC_continue_destSize`](../../docs/core_catalog/bindings/archive.lm2#L2030)
 
   v1.9.0+ Similar to LZ4_compress_HC_continue(), but will read as much data as possible from `src` to fit into `targetDstSize` budget. Result is provided into 2 parts :
 
@@ -276,7 +276,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   `srcSizePtr` : on success, *srcSizePtr will be updated to indicate how much bytes were read from `src`.
   Note that this function may not consume the entire input.
 
-  **Call shape [`LZ4_compress_HC_continue_destSize`](../../docs/core_catalog/bindings/archive.lm2#L2096):**
+  **Call shape [`LZ4_compress_HC_continue_destSize`](../../docs/core_catalog/bindings/archive.lm2#L2030):**
 
   ```lm2
   archive\lz4\compress_HC_continue_destSize(input_LZ4_streamHCPtr input_src input_dst input_srcSizePtr input_targetDstSize)
@@ -284,13 +284,13 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4hc.c:1845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1845)
 
-  Source: [lz4hc.h:167](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L167) · [lz4hc.h:177](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L177)
+  Source: [lz4hc.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-167) · [LMX adapter: archive.lm2:2010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2010) · [lz4hc.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-177) · [LMX adapter: archive.lm2:2010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2010)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_2ecfc1ead01a8e0b).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
-- [`archive\compress_HC_destSize`](../../docs/core_catalog/bindings/archive.lm2#L2470)
+- [`archive\compress_HC_destSize`](../../docs/core_catalog/bindings/archive.lm2#L2418)
 
   v1.9.0+ Will compress as much data as possible from `src` to fit into `targetDstSize` budget. Result is provided in 2 parts :
 
@@ -298,7 +298,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   or 0 if compression fails.
   `srcSizePtr` : on success, *srcSizePtr is updated to indicate how much bytes were read from `src`
 
-  **Call shape [`LZ4_compress_HC_destSize`](../../docs/core_catalog/bindings/archive.lm2#L2470):**
+  **Call shape [`LZ4_compress_HC_destSize`](../../docs/core_catalog/bindings/archive.lm2#L2418):**
 
   ```lm2
   archive\lz4\compress_HC_destSize(input_stateHC input_src input_dst input_srcSizePtr input_targetDstSize input_compressionLevel)
@@ -313,13 +313,13 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4hc.c:1639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1639)
 
-  Source: [lz4hc.c:1638](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1638) · [lz4hc.h:86](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L86)
+  Source: [lz4hc.c:1638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1638) · [lz4hc.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-86) · [LMX adapter: archive.lm2:2397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2397)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_1da1619925921289).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
-- [`archive\compress_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1599)
+- [`archive\compress_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1503)
 
   Reverse the logic : compresses as much data as possible from 'src' buffer into already allocated buffer 'dst', of size >= 'dstCapacity'. This function either compresses the entire 'src' content into 'dst' if it's large enough, or fill 'dst' buffer completely with as much data as possible from 'src'. note: acceleration parameter is fixed to "default".
 
@@ -339,7 +339,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   a dstCapacity which is > decompressedSize, by at least 1 byte.
   See https://github.com/lz4/lz4/issues/859 for details
 
-  **Call shape [`LZ4_compress_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1599):**
+  **Call shape [`LZ4_compress_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1503):**
 
   ```lm2
   archive\lz4\compress_destSize(input_src input_dst input_srcSizePtr input_targetDstSize)
@@ -356,17 +356,17 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4.c:1636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1636)
 
-  Source: [lz4.h:255](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L255) · [lz4.h:281](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L281)
+  Source: [lz4.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-255) · [LMX adapter: archive.lm2:1480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1480) · [lz4.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-281) · [LMX adapter: archive.lm2:1480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1480)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_d81facf8a6b1433c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_compress_destSize](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L281)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:281 (lz4: LZ4_compress_destSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-281) · [LMX adapter: archive.lm2:1480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1480)
 
-- [`archive\compress_destSize_extState`](../../docs/core_catalog/bindings/archive.lm2#L2491)
+- [`archive\compress_destSize_extState`](../../docs/core_catalog/bindings/archive.lm2#L2441)
 
   introduced in v1.10.0 Same as LZ4_compress_destSize(), but using an externally allocated state. Also: exposes @acceleration
 
-  **Call shape [`LZ4_compress_destSize_extState`](../../docs/core_catalog/bindings/archive.lm2#L2491):**
+  **Call shape [`LZ4_compress_destSize_extState`](../../docs/core_catalog/bindings/archive.lm2#L2441):**
 
   ```lm2
   archive\lz4\compress_destSize_extState(input_state input_src input_dst input_srcSizePtr input_targetDstSize input_acceleration)
@@ -374,255 +374,255 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [lz4.c:1627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1627)
 
-  Source: [lz4.h:630](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L630) · [lz4.h:634](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L634)
+  Source: [lz4.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-630) · [LMX adapter: archive.lm2:2422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2422) · [lz4.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-634) · [LMX adapter: archive.lm2:2422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2422)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_8515a2519fe9eb72).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_compress_destSize_extState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L634)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:634 (lz4: LZ4_compress_destSize_extState)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-634) · [LMX adapter: archive.lm2:2422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2422)
 
-- [`archive\Lzma2EncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7039)
+- [`archive\Lzma2EncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L6969)
 
-  **Call shape [`Lzma2EncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7039):**
+  **Call shape [`Lzma2EncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L6969):**
 
   ```lm2
   archive\lzma_sdk\Lzma2EncProps_Init(input_p)
   ```
 
-  Source: [Lzma2Enc.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L24) · [Lzma2Enc.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L22)
+  Source: [Lzma2Enc.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-24) · [LMX adapter: archive.lm2:6964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6964) · [Lzma2Enc.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-22) · [LMX adapter: archive.lm2:6964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6964)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e2b0589698563d9d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\Lzma2EncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L7044)
+- [`archive\Lzma2EncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L6975)
 
-  **Call shape [`Lzma2EncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L7044):**
+  **Call shape [`Lzma2EncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L6975):**
 
   ```lm2
   archive\lzma_sdk\Lzma2EncProps_Normalize(input_p)
   ```
 
-  Source: [Lzma2Enc.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L25) · [Lzma2Enc.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L22)
+  Source: [Lzma2Enc.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-25) · [LMX adapter: archive.lm2:6964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6964) · [Lzma2Enc.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-22) · [LMX adapter: archive.lm2:6964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6964)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_51f8e6813c822bd5).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\Lzma2Enc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4528)
+- [`archive\Lzma2Enc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4382)
 
-  **Call shape [`Lzma2Enc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4528):**
+  **Call shape [`Lzma2Enc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4382):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Enc_SetDataSize(input_p input_expectedDataSiize)
   ```
 
-  Source: [Lzma2Enc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L47)
+  Source: [Lzma2Enc.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-47) · [LMX adapter: archive.lm2:4376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4376)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_151d319bdff3ecf1).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\Lzma2Enc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4540)
+- [`archive\Lzma2Enc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4395)
 
-  **Call shape [`Lzma2Enc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4540):**
+  **Call shape [`Lzma2Enc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4395):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Enc_SetProps(input_p input_props)
   ```
 
-  Source: [Lzma2Enc.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L46) · [Lzma2Enc.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L22)
+  Source: [Lzma2Enc.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-46) · [LMX adapter: archive.lm2:4387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4387) · [Lzma2Enc.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-22) · [LMX adapter: archive.lm2:4387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4387)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ca29934f029a232d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\Lzma2Enc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L3425)
+- [`archive\Lzma2Enc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L3403)
 
-  **Call shape [`Lzma2Enc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L3425):**
+  **Call shape [`Lzma2Enc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L3403):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Enc_WriteProperties(input_p)
   ```
 
-  Source: [Lzma2Enc.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L48)
+  Source: [Lzma2Enc.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-48) · [LMX adapter: archive.lm2:3398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-3398)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ebd4f68894271d78).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\LzmaEncProps_GetDictSize`](../../docs/core_catalog/bindings/archive.lm2#L7534)
+- [`archive\LzmaEncProps_GetDictSize`](../../docs/core_catalog/bindings/archive.lm2#L7479)
 
-  **Call shape [`LzmaEncProps_GetDictSize`](../../docs/core_catalog/bindings/archive.lm2#L7534):**
+  **Call shape [`LzmaEncProps_GetDictSize`](../../docs/core_catalog/bindings/archive.lm2#L7479):**
 
   ```lm2
   archive\lzma_sdk\LzmaEncProps_GetDictSize(input_props2)
   ```
 
-  Source: [LzmaEnc.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L43) · [LzmaEnc.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L39)
+  Source: [LzmaEnc.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-43) · [LMX adapter: archive.lm2:7473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7473) · [LzmaEnc.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:7473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7473)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_aa6ea01878db3f15).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\LzmaEncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7062)
+- [`archive\LzmaEncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L6994)
 
-  **Call shape [`LzmaEncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7062):**
+  **Call shape [`LzmaEncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L6994):**
 
   ```lm2
   archive\lzma_sdk\LzmaEncProps_Init(input_p)
   ```
 
-  Source: [LzmaEnc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L41) · [LzmaEnc.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L39)
+  Source: [LzmaEnc.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:6989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6989) · [LzmaEnc.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:6989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6989)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_34172ad2da898484).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\LzmaEncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L7067)
+- [`archive\LzmaEncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L7000)
 
-  **Call shape [`LzmaEncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L7067):**
+  **Call shape [`LzmaEncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L7000):**
 
   ```lm2
   archive\lzma_sdk\LzmaEncProps_Normalize(input_p)
   ```
 
-  Source: [LzmaEnc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L42) · [LzmaEnc.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L39)
+  Source: [LzmaEnc.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-42) · [LMX adapter: archive.lm2:6989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6989) · [LzmaEnc.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:6989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6989)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d33cd1e66e3ff8dd).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\LzmaEnc_IsWriteEndMark`](../../docs/core_catalog/bindings/archive.lm2#L3473)
+- [`archive\LzmaEnc_IsWriteEndMark`](../../docs/core_catalog/bindings/archive.lm2#L3451)
 
-  **Call shape [`LzmaEnc_IsWriteEndMark`](../../docs/core_catalog/bindings/archive.lm2#L3473):**
+  **Call shape [`LzmaEnc_IsWriteEndMark`](../../docs/core_catalog/bindings/archive.lm2#L3451):**
 
   ```lm2
   archive\lzma_sdk\LzmaEnc_IsWriteEndMark(input_p)
   ```
 
-  Source: [LzmaEnc.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L69)
+  Source: [LzmaEnc.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-69) · [LMX adapter: archive.lm2:3446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-3446)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b51c9756c01df2e8).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\LzmaEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4584)
+- [`archive\LzmaEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4439)
 
-  **Call shape [`LzmaEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4584):**
+  **Call shape [`LzmaEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4439):**
 
   ```lm2
   archive\lzma_sdk\LzmaEnc_SetDataSize(input_p input_expectedDataSiize)
   ```
 
-  Source: [LzmaEnc.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L67)
+  Source: [LzmaEnc.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-67) · [LMX adapter: archive.lm2:4433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4433)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_00806b834bf773df).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\LzmaEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4636)
+- [`archive\LzmaEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4492)
 
-  **Call shape [`LzmaEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4636):**
+  **Call shape [`LzmaEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4492):**
 
   ```lm2
   archive\lzma_sdk\LzmaEnc_SetProps(input_p input_props)
   ```
 
-  Source: [LzmaEnc.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L66) · [LzmaEnc.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L39)
+  Source: [LzmaEnc.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-66) · [LMX adapter: archive.lm2:4484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4484) · [LzmaEnc.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:4484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4484)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_edbef6ce52337374).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\LzmaEnc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L4598)
+- [`archive\LzmaEnc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L4453)
 
-  **Call shape [`LzmaEnc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L4598):**
+  **Call shape [`LzmaEnc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L4453):**
 
   ```lm2
   archive\lzma_sdk\LzmaEnc_WriteProperties(input_p input_properties input_size)
   ```
 
-  Source: [LzmaEnc.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L68)
+  Source: [LzmaEnc.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-68) · [LMX adapter: archive.lm2:4444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4444)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e44bc8909a8ba438).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\XzEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4691)
+- [`archive\XzEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4548)
 
-  **Call shape [`XzEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4691):**
+  **Call shape [`XzEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4548):**
 
   ```lm2
   archive\lzma_sdk\XzEnc_SetDataSize(input_p input_expectedDataSiize)
   ```
 
-  Source: [XzEnc.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L52)
+  Source: [XzEnc.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-52) · [LMX adapter: archive.lm2:4542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4542)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5eae06bea828ca52).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\XzEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4703)
+- [`archive\XzEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4561)
 
-  **Call shape [`XzEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4703):**
+  **Call shape [`XzEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4561):**
 
   ```lm2
   archive\lzma_sdk\XzEnc_SetProps(input_p input_props)
   ```
 
-  Source: [XzEnc.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L51) · [XzEnc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L41)
+  Source: [XzEnc.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-51) · [LMX adapter: archive.lm2:4553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4553) · [XzEnc.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:4553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4553)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d0a72de0f62d9f8f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\XzFilterProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7441)
+- [`archive\XzFilterProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7382)
 
-  **Call shape [`XzFilterProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7441):**
+  **Call shape [`XzFilterProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7382):**
 
   ```lm2
   archive\lzma_sdk\XzFilterProps_Init(input_p)
   ```
 
-  Source: [XzEnc.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L26) · [XzEnc.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L24)
+  Source: [XzEnc.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-26) · [LMX adapter: archive.lm2:7377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7377) · [XzEnc.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-24) · [LMX adapter: archive.lm2:7377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7377)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_96735bd0cda0115f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\XzProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7450)
+- [`archive\XzProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7392)
 
-  **Call shape [`XzProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7450):**
+  **Call shape [`XzProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7392):**
 
   ```lm2
   archive\lzma_sdk\XzProps_Init(input_p)
   ```
 
-  Source: [XzEnc.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L43) · [XzEnc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L41)
+  Source: [XzEnc.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-43) · [LMX adapter: archive.lm2:7387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7387) · [XzEnc.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:7387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7387)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a35956fddf606937).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\Xz_GetPackSize`](../../docs/core_catalog/bindings/archive.lm2#L7544)
+- [`archive\Xz_GetPackSize`](../../docs/core_catalog/bindings/archive.lm2#L7490)
 
-  **Call shape [`Xz_GetPackSize`](../../docs/core_catalog/bindings/archive.lm2#L7544):**
+  **Call shape [`Xz_GetPackSize`](../../docs/core_catalog/bindings/archive.lm2#L7490):**
 
   ```lm2
   archive\lzma_sdk\Xz_GetPackSize(input_p)
   ```
 
-  Source: [Xz.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L131) · [Xz.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L122)
+  Source: [Xz.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-131) · [LMX adapter: archive.lm2:7484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7484) · [Xz.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-122) · [LMX adapter: archive.lm2:7484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7484)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b39f2d9f97fe21f0).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\CCtxParams_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14708)
+- [`archive\CCtxParams_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14635)
 
   Same as ZSTD_registerSequenceProducer(), but operates on ZSTD_CCtx_params. This is used for accurate size estimation with ZSTD_estimateCCtxSize_usingCCtxParams(), which is needed when creating a ZSTD_CCtx with ZSTD_initStaticCCtx().
 
-  **Call shape [`ZSTD_CCtxParams_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14708):**
+  **Call shape [`ZSTD_CCtxParams_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14635):**
 
   ```lm2
   archive\zstd\CCtxParams_registerSequenceProducer(input_params input_sequenceProducerState input_sequenceProducer)
@@ -640,13 +640,13 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [zstd.c:32088](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-32088)
 
-  Source: [zstd.h:3038](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3038) · [zstd.h:3048](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3048)
+  Source: [zstd.h:3038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3038) · [LMX adapter: archive.lm2:14623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14623) · [zstd.h:3048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3048) · [LMX adapter: archive.lm2:14623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14623)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_ec358fa1f7ee7801).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_CCtxParams_registerSequenceProducer](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3048)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3048 (zstd: ZSTD_CCtxParams_registerSequenceProducer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3048) · [LMX adapter: archive.lm2:14623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14623)
 
-- [`archive\zstd\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L16300)
+- [`archive\zstd\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L16257)
 
   < maximum compressed size in worst case single-pass scenario
 
@@ -670,7 +670,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-  **Call shape [`ZSTD_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L16300):**
+  **Call shape [`ZSTD_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L16257):**
 
   ```lm2
   archive\zstd\compressBound(input_srcSize)
@@ -678,13 +678,13 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [zstd.c:23641](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23641)
 
-  Source: [zstd.h:272](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L272) · [simple_compression.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/simple_compression.c#L21)
+  Source: [zstd.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-272) · [LMX adapter: archive.lm2:16251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16251) · [simple_compression.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_compression.c&lang=en#line-21)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c8501e55fe98b393).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_compressBound](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L272)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:272 (zstd: ZSTD_compressBound)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-272) · [LMX adapter: archive.lm2:16251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16251)
 
-- [`archive\findFrameCompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14273)
+- [`archive\findFrameCompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14187)
 
   Requires v1.4.0+ `src` should point to the start of a ZSTD frame or skippable frame. `srcSize` must be >= first frame size
 
@@ -697,7 +697,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   it returns the size of the complete skippable frame,
   which is always equal to its content size + 8 bytes for headers.
 
-  **Call shape [`ZSTD_findFrameCompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14273):**
+  **Call shape [`ZSTD_findFrameCompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14187):**
 
   ```lm2
   archive\zstd\findFrameCompressedSize(input_src input_srcSize)
@@ -717,13 +717,13 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [zstd.c:43946](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43946)
 
-  Source: [zstd.h:216](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L216) · [zstd.h:227](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L227)
+  Source: [zstd.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-216) · [LMX adapter: archive.lm2:14157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14157) · [zstd.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-227) · [LMX adapter: archive.lm2:14157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14157)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_aa79a7c76921c349).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_findFrameCompressedSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L227)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:227 (zstd: ZSTD_findFrameCompressedSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-227) · [LMX adapter: archive.lm2:14157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14157)
 
-- [`archive\sequenceBound`](../../docs/core_catalog/bindings/archive.lm2#L16308)
+- [`archive\sequenceBound`](../../docs/core_catalog/bindings/archive.lm2#L16265)
 
   `srcSize` : size of the input buffer
 
@@ -732,7 +732,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   note : returns number of sequences - to get bytes, multiply by sizeof(ZSTD_Sequence).
 
-  **Call shape [`ZSTD_sequenceBound`](../../docs/core_catalog/bindings/archive.lm2#L16308):**
+  **Call shape [`ZSTD_sequenceBound`](../../docs/core_catalog/bindings/archive.lm2#L16265):**
 
   ```lm2
   archive\zstd\sequenceBound(input_srcSize)
@@ -740,17 +740,17 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [zstd.c:27044](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-27044)
 
-  Source: [zstd.h:1656](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1656) · [zstd.h:1663](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1663)
+  Source: [zstd.h:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1656) · [LMX adapter: archive.lm2:16251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16251) · [zstd.h:1663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1663) · [LMX adapter: archive.lm2:16251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16251)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_7dbefc9b47df67de).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_sequenceBound](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1663)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1663 (zstd: ZSTD_sequenceBound)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1663) · [LMX adapter: archive.lm2:16251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16251)
 
-- [`archive\compressBound_z`](../../docs/core_catalog/bindings/archive.lm2#L13295)
+- [`archive\compressBound_z`](../../docs/core_catalog/bindings/archive.lm2#L13318)
 
   =========================================================================== If the default memLevel or windowBits for deflateInit() is changed, then this function needs to be updated.
 
-  **Call shape [`compressBound_z`](../../docs/core_catalog/bindings/archive.lm2#L13295):**
+  **Call shape [`compressBound_z`](../../docs/core_catalog/bindings/archive.lm2#L13318):**
 
   ```lm2
   archive\zlib\compressBound_z(input_sourceLen)
@@ -758,17 +758,17 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [compress.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-91)
 
-  Source: [compress.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/compress.c#L87) · [zlib.h:1312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1312)
+  Source: [compress.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-87) · [zlib.h:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1312) · [LMX adapter: archive.lm2:13311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13311)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_c30b04673b66d467).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
-- [`archive\deflateBound_z`](../../docs/core_catalog/bindings/archive.lm2#L13096)
+- [`archive\deflateBound_z`](../../docs/core_catalog/bindings/archive.lm2#L13119)
 
   ========================================================================= For the default windowBits of 15 and memLevel of 8, this function returns a close to exact, as well as small, upper bound on the compressed size. This is an expansion of ~0.03%, plus a small constant.
 
-  **Call shape [`deflateBound_z`](../../docs/core_catalog/bindings/archive.lm2#L13096):**
+  **Call shape [`deflateBound_z`](../../docs/core_catalog/bindings/archive.lm2#L13119):**
 
   ```lm2
   archive\zlib\deflateBound_z(input_strm input_sourceLen)
@@ -800,17 +800,17 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [deflate.c:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-875)
 
-  Source: [deflate.c:851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/deflate.c#L851) · [zlib.h:771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L771)
+  Source: [deflate.c:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-851) · [zlib.h:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-771) · [LMX adapter: archive.lm2:13109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13109)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_e2879a1aa3425556).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
-- [`archive\deflateParams`](../../docs/core_catalog/bindings/archive.lm2#L12914)
+- [`archive\deflateParams`](../../docs/core_catalog/bindings/archive.lm2#L12932)
 
   This function is equivalent to deflateEnd followed by deflateInit, but does not free and reallocate the internal compression state. The stream will leave the compression level and any other attributes that may have been set unchanged. total_in, total_out, adler, and msg are initialized.
 
-  **Call shape [`deflateParams`](../../docs/core_catalog/bindings/archive.lm2#L12914):**
+  **Call shape [`deflateParams`](../../docs/core_catalog/bindings/archive.lm2#L12932):**
 
   ```lm2
   archive\zlib\deflateParams(input_strm input_level input_strategy)
@@ -826,17 +826,17 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [deflate.c:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-793)
 
-  Source: [zlib.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L705) · [zlib.h:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L715)
+  Source: [zlib.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-705) · [LMX adapter: archive.lm2:12919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12919) · [zlib.h:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-715) · [LMX adapter: archive.lm2:12919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12919)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_dac5e153fedd9bb1).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
-- [`archive\deflateTune`](../../docs/core_catalog/bindings/archive.lm2#L12936)
+- [`archive\deflateTune`](../../docs/core_catalog/bindings/archive.lm2#L12954)
 
   Dynamically update the compression level and compression strategy. The interpretation of level and strategy is as in deflateInit2(). This can be used to switch between compression and straight copy of the input data, or to switch to a different kind of input data requiring a different strategy.
 
-  **Call shape [`deflateTune`](../../docs/core_catalog/bindings/archive.lm2#L12936):**
+  **Call shape [`deflateTune`](../../docs/core_catalog/bindings/archive.lm2#L12954):**
 
   ```lm2
   archive\zlib\deflateTune(input_strm input_good_length input_max_lazy input_nice_length input_max_chain)
@@ -874,49 +874,49 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [deflate.c:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-838)
 
-  Source: [zlib.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L718) · [zlib.h:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L753)
+  Source: [zlib.h:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-718) · [LMX adapter: archive.lm2:12937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12937) · [zlib.h:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-753) · [LMX adapter: archive.lm2:12937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12937)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_6a181ca348b0264d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
-- [`archive\miniz\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L10094)
+- [`archive\miniz\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L10090)
 
-  **Call shape [`compressBound`](../../docs/core_catalog/bindings/archive.lm2#L10094):**
+  **Call shape [`compressBound`](../../docs/core_catalog/bindings/archive.lm2#L10090):**
 
   ```lm2
   archive\miniz\compressBound(input_source_len)
   ```
 
-  **Implementation in header:** [miniz.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-534)
+  **Implementation in header:** [miniz.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-534) · [LMX adapter: archive.lm2:10085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10085)
 
-  Source: [miniz.h:534](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L534)
+  Source: [miniz.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-534) · [LMX adapter: archive.lm2:10085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10085)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_176c324ae8a006ed).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: compressBound](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L534)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:534 (miniz: compressBound)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-534) · [LMX adapter: archive.lm2:10085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10085)
 
-- [`archive\deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8811)
+- [`archive\deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8745)
 
-  **Call shape [`deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8811):**
+  **Call shape [`deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8745):**
 
   ```lm2
   archive\miniz\deflateBound(input_pStream input_source_len)
   ```
 
-  **Implementation in header:** [miniz.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-522)
+  **Implementation in header:** [miniz.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-522) · [LMX adapter: archive.lm2:8738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8738)
 
-  Source: [miniz.h:522](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L522)
+  Source: [miniz.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-522) · [LMX adapter: archive.lm2:8738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8738)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d3d8d8ba3bad46b9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: deflateBound](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L522)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:522 (miniz: deflateBound)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-522) · [LMX adapter: archive.lm2:8738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8738)
 
-- [`archive\mz_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L10101)
+- [`archive\mz_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L10097)
 
   mz_compressBound() returns a (very) conservative upper bound on the amount of data that could be generated by calling mz_compress().
 
-  **Call shape [`mz_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L10101):**
+  **Call shape [`mz_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L10097):**
 
   ```lm2
   archive\miniz\mz_compressBound(input_source_len)
@@ -924,17 +924,17 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [miniz.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-353)
 
-  Source: [miniz.h:405](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L405) · [miniz.h:406](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L406)
+  Source: [miniz.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-405) · [LMX adapter: archive.lm2:10085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10085) · [miniz.h:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-406) · [LMX adapter: archive.lm2:10085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10085)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f3b4f0cf04ba26ce).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_compressBound](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L406)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:406 (miniz: mz_compressBound)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-406) · [LMX adapter: archive.lm2:10085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10085)
 
-- [`archive\mz_deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8819)
+- [`archive\mz_deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8753)
 
   mz_deflateBound() returns a (very) conservative upper bound on the amount of data that could be generated by deflate(), assuming flush is set to only MZ_NO_FLUSH or MZ_FINISH.
 
-  **Call shape [`mz_deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8819):**
+  **Call shape [`mz_deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8753):**
 
   ```lm2
   archive\miniz\mz_deflateBound(input_pStream input_source_len)
@@ -942,17 +942,17 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [miniz.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-311)
 
-  Source: [miniz.h:397](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L397) · [miniz.h:398](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L398)
+  Source: [miniz.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-397) · [LMX adapter: archive.lm2:8738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8738) · [miniz.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-398) · [LMX adapter: archive.lm2:8738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8738)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_05b18431bedbddd3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_deflateBound](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L398)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:398 (miniz: mz_deflateBound)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-398) · [LMX adapter: archive.lm2:8738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8738)
 
-- [`archive\zlib\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L13183)
+- [`archive\zlib\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L13206)
 
   Compresses the source buffer into the destination buffer. The level parameter has the same meaning as in deflateInit. sourceLen is the byte length of the source buffer. Upon entry, destLen is the total size of the destination buffer, which must be at least the value returned by compressBound(sourceLen). Upon exit, destLen is the actual size of the compressed data.
 
-  **Call shape [`compressBound`](../../docs/core_catalog/bindings/archive.lm2#L13183):**
+  **Call shape [`compressBound`](../../docs/core_catalog/bindings/archive.lm2#L13206):**
 
   ```lm2
   archive\zlib\compressBound(input_sourceLen)
@@ -969,17 +969,17 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [compress.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-96)
 
-  Source: [zlib.h:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1298) · [zlib.h:1311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1311)
+  Source: [zlib.h:1298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1298) · [LMX adapter: archive.lm2:13197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13197) · [zlib.h:1311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1311) · [LMX adapter: archive.lm2:13197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13197)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_c96172ff21b7735e).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
-- [`archive\zlib\deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L13081)
+- [`archive\zlib\deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L13104)
 
   Fine tune deflate's internal compression parameters. This should only be used by someone who understands the algorithm used by zlib's deflate for searching for the best matching string, and even then only by the most fanatic optimizer trying to squeeze out the last compressed bit for their specific input data. Read the deflate.c source code for the meaning of the max_lazy, good_length, nice_length, and max_chain parameters.
 
-  **Call shape [`deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L13081):**
+  **Call shape [`deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L13104):**
 
   ```lm2
   archive\zlib\deflateBound(input_strm input_sourceLen)
@@ -995,7 +995,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   **C implementation:** [deflate.c:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-948)
 
-  Source: [zlib.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L758) · [zlib.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L770)
+  Source: [zlib.h:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-758) · [LMX adapter: archive.lm2:13093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13093) · [zlib.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-770) · [LMX adapter: archive.lm2:13093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13093)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_2f397ebbe75c4840).
 
@@ -1063,11 +1063,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 | `cctxPtr`, `version`, `stream_size` | `cctxPtr` receives a new LZ4F context; `version` supplies `LZ4F_VERSION`. For zlib, `version` is the `ZLIB_VERSION` string and `stream_size` is the size of `z_stream`. |
 | `d`, `pComp`, `flags` | `d`/`pComp` is miniz tdefl state; `flags` configures encoding in `tdefl_init`. |
 
-- [`archive\LZ4F_createCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2556)
+- [`archive\LZ4F_createCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2507)
 
   The first thing to do is to create a compressionContext object, which will keep track of operation state during streaming compression. This is achieved using LZ4F_createCompressionContext(), which takes as argument a version, and a pointer to LZ4F_cctx*, to write the resulting pointer into. provided MUST be LZ4F_VERSION. It is intended to track potential version mismatch, notably when using DLL.
 
-  **Call shape [`LZ4F_createCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2556):**
+  **Call shape [`LZ4F_createCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2507):**
 
   ```lm2
   archive\lz4\LZ4F_createCompressionContext(input_cctxPtr input_version)
@@ -1096,17 +1096,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-785)
 
-  Source: [lz4frame.c:776](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L776) · [lz4frame.h:339](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L339)
+  Source: [lz4frame.c:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-776) · [lz4frame.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-339) · [LMX adapter: archive.lm2:2496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2496)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_5f4bfc960aab214d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_createCompressionContext](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L354)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:354 (lz4: LZ4F_createCompressionContext)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-354) · [LMX adapter: archive.lm2:2496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2496)
 
-- [`archive\LZ4F_createCompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1387)
+- [`archive\LZ4F_createCompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1289)
 
   -********************************* Advanced compression functions *********************************
 
-  **Call shape [`LZ4F_createCompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1387):**
+  **Call shape [`LZ4F_createCompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1289):**
 
   ```lm2
   archive\lz4\LZ4F_createCompressionContext_advanced(input_customMem input_version)
@@ -1114,15 +1114,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-763)
 
-  Source: [lz4frame.c:758](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L758) · [lz4frame.h:898](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L898)
+  Source: [lz4frame.c:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-758) · [lz4frame.h:898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-898) · [LMX adapter: archive.lm2:1280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1280)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_cc52dedfe58be919).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_createCompressionContext_advanced](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L898)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:898 (lz4: LZ4F_createCompressionContext_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-898) · [LMX adapter: archive.lm2:1280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1280)
 
-- [`archive\LZ4F_freeCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2810)
+- [`archive\LZ4F_freeCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2768)
 
-  **Call shape [`LZ4F_freeCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2810):**
+  **Call shape [`LZ4F_freeCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2768):**
 
   ```lm2
   archive\lz4\LZ4F_freeCompressionContext(input_cctx)
@@ -1130,17 +1130,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-796)
 
-  Source: [lz4frame.h:355](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L355)
+  Source: [lz4frame.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-355) · [LMX adapter: archive.lm2:2762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2762)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_f5c52f591f5cb304).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_freeCompressionContext](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L355)
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:355 (lz4: LZ4F_freeCompressionContext)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-355) · [LMX adapter: archive.lm2:2762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2762)
 
-- [`archive\compress_HC_extStateHC_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L2446)
+- [`archive\compress_HC_extStateHC_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L2392)
 
   A variant of LZ4_compress_HC_extStateHC().
 
-  **Call shape [`LZ4_compress_HC_extStateHC_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L2446):**
+  **Call shape [`LZ4_compress_HC_extStateHC_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L2392):**
 
   ```lm2
   archive\lz4\compress_HC_extStateHC_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
@@ -1164,17 +1164,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4hc.c:1600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1600)
 
-  Source: [lz4hc.c:1598](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1598) · [lz4hc.h:380](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L380)
+  Source: [lz4hc.c:1598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1598) · [lz4hc.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-380) · [LMX adapter: archive.lm2:2375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2375)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_45470915828328f6).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
-- [`archive\compress_fast_extState_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L2426)
+- [`archive\compress_fast_extState_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L2371)
 
   A variant of LZ4_compress_fast_extState().
 
-  **Call shape [`LZ4_compress_fast_extState_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L2426):**
+  **Call shape [`LZ4_compress_fast_extState_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L2371):**
 
   ```lm2
   archive\lz4\compress_fast_extState_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -1202,139 +1202,139 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4.c:1569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1569)
 
-  Source: [lz4.c:1560](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1560) · [lz4.h:618](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L618)
+  Source: [lz4.c:1560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1560) · [lz4.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-618) · [LMX adapter: archive.lm2:2343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2343)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_96bf5921acdc9697).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_compress_fast_extState_fastReset](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L628)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:628 (lz4: LZ4_compress_fast_extState_fastReset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-628) · [LMX adapter: archive.lm2:2343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2343)
 
-- [`archive\Lzma2Enc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4064)
+- [`archive\Lzma2Enc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4052)
 
   Z7_DECLARE_HANDLE(CLzma2EncHandle)
 
-  **Call shape [`Lzma2Enc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4064):**
+  **Call shape [`Lzma2Enc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4052):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Enc_Create(input_alloc input_allocBig)
   ```
 
-  Source: [Lzma2Enc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L42) · [Lzma2Enc.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L44)
+  Source: [Lzma2Enc.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-42) · [LMX adapter: archive.lm2:4044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4044) · [Lzma2Enc.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-44) · [LMX adapter: archive.lm2:4044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4044)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_756b24afadc650b9).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\Lzma2Enc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3433)
+- [`archive\Lzma2Enc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3411)
 
-  **Call shape [`Lzma2Enc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3433):**
+  **Call shape [`Lzma2Enc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3411):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Enc_Destroy(input_p)
   ```
 
-  Source: [Lzma2Enc.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L45)
+  Source: [Lzma2Enc.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-45) · [LMX adapter: archive.lm2:3407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-3407)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c0d11dec3f9aa958).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\LzmaEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4109)
+- [`archive\LzmaEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4097)
 
   Z7_DECLARE_HANDLE(CLzmaEncHandle)
 
-  **Call shape [`LzmaEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4109):**
+  **Call shape [`LzmaEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4097):**
 
   ```lm2
   archive\lzma_sdk\LzmaEnc_Create(input_alloc)
   ```
 
-  Source: [LzmaEnc.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L61) · [LzmaEnc.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L63)
+  Source: [LzmaEnc.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-61) · [LMX adapter: archive.lm2:4091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4091) · [LzmaEnc.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-63) · [LMX adapter: archive.lm2:4091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4091)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_94339ddec32d49c6).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\LzmaEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4573)
+- [`archive\LzmaEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4428)
 
-  **Call shape [`LzmaEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4573):**
+  **Call shape [`LzmaEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4428):**
 
   ```lm2
   archive\lzma_sdk\LzmaEnc_Destroy(input_p input_alloc input_allocBig)
   ```
 
-  Source: [LzmaEnc.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L64)
+  Source: [LzmaEnc.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-64) · [LMX adapter: archive.lm2:4420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4420)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_932e9d642a4e8b86).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\XzEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4076)
+- [`archive\XzEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4064)
 
   Z7_DECLARE_HANDLE(CXzEncHandle)
 
-  **Call shape [`XzEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4076):**
+  **Call shape [`XzEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4064):**
 
   ```lm2
   archive\lzma_sdk\XzEnc_Create(input_alloc input_allocBig)
   ```
 
-  Source: [XzEnc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L47) · [XzEnc.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L49)
+  Source: [XzEnc.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-47) · [LMX adapter: archive.lm2:4056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4056) · [XzEnc.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-49) · [LMX adapter: archive.lm2:4056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4056)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e4e67b2a14f85836).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\XzEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3771)
+- [`archive\XzEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3759)
 
-  **Call shape [`XzEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3771):**
+  **Call shape [`XzEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3759):**
 
   ```lm2
   archive\lzma_sdk\XzEnc_Destroy(input_p)
   ```
 
-  Source: [XzEnc.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L50)
+  Source: [XzEnc.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-50) · [LMX adapter: archive.lm2:3755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-3755)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_838816b18ad119c8).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8740)
+- [`archive\deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8668)
 
   Compatiblity with zlib API. See called functions for documentation
 
-  **Call shape [`deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8740):**
+  **Call shape [`deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8668):**
 
   ```lm2
   archive\miniz\deflateInit(input_pStream input_level)
   ```
 
-  **Implementation in header:** [miniz.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-502)
+  **Implementation in header:** [miniz.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-502) · [LMX adapter: archive.lm2:8658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8658)
 
-  Source: [miniz.h:501](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L501) · [miniz.h:502](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L502)
+  Source: [miniz.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-501) · [LMX adapter: archive.lm2:8658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8658) · [miniz.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-502) · [LMX adapter: archive.lm2:8658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8658)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_3ee4f2b0d810cc13).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: deflateInit](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L502)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:502 (miniz: deflateInit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-502) · [LMX adapter: archive.lm2:8658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8658)
 
-- [`archive\deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8788)
+- [`archive\deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8719)
 
-  **Call shape [`deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8788):**
+  **Call shape [`deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8719):**
 
   ```lm2
   archive\miniz\deflateInit2(input_pStream input_level input_method input_window_bits input_mem_level input_strategy)
   ```
 
-  **Implementation in header:** [miniz.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-506)
+  **Implementation in header:** [miniz.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-506) · [LMX adapter: archive.lm2:8701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8701)
 
-  Source: [miniz.h:506](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L506)
+  Source: [miniz.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-506) · [LMX adapter: archive.lm2:8701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8701)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_4e91f329c21442f9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: deflateInit2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L506)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:506 (miniz: deflateInit2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-506) · [LMX adapter: archive.lm2:8701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8701)
 
-- [`archive\deflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12960)
+- [`archive\deflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12979)
 
-  **Call shape [`deflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12960):**
+  **Call shape [`deflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12979):**
 
   ```lm2
   archive\zlib\deflateInit2_(input_strm input_level input_method input_windowBits input_memLevel input_strategy input_version input_stream_size)
@@ -1342,17 +1342,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-387)
 
-  Source: [zlib.h:1917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1917)
+  Source: [zlib.h:1917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1917) · [LMX adapter: archive.lm2:12959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12959)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_c302209dfbb81ea5).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
-- [`archive\deflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12856)
+- [`archive\deflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12872)
 
   deflateInit and inflateInit are macros to allow checking the zlib version and the compiler's view of z_stream:
 
-  **Call shape [`deflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12856):**
+  **Call shape [`deflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12872):**
 
   ```lm2
   archive\zlib\deflateInit_(input_strm input_level input_version input_stream_size)
@@ -1360,15 +1360,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-379)
 
-  Source: [zlib.h:1910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1910) · [zlib.h:1913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1913)
+  Source: [zlib.h:1910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1910) · [LMX adapter: archive.lm2:12859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12859) · [zlib.h:1913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1913) · [LMX adapter: archive.lm2:12859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12859)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_db085480176c5ee7).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
-- [`archive\deflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L13315)
+- [`archive\deflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L13338)
 
-  **Call shape [`deflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L13315):**
+  **Call shape [`deflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L13338):**
 
   ```lm2
   archive\zlib\deflateResetKeep(input_arg1)
@@ -1376,17 +1376,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-644)
 
-  Source: [zlib.h:2051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2051) · [deflate.c:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/deflate.c#L644)
+  Source: [zlib.h:2051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2051) · [LMX adapter: archive.lm2:13333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13333) · [deflate.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-644)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_d4317138babdac47).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
-- [`archive\heatshrink_encoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L244)
+- [`archive\heatshrink_encoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L254)
 
   Allocate a new encoder struct and its buffers. Returns NULL on error.
 
-  **Call shape [`heatshrink_encoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L244):**
+  **Call shape [`heatshrink_encoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L254):**
 
   ```lm2
   archive\heatshrink\heatshrink_encoder_alloc(input_window_sz2 input_lookahead_sz2)
@@ -1394,17 +1394,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [heatshrink_encoder.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.c&lang=en#line-70)
 
-  Source: [heatshrink_encoder.h:81](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L81) · [heatshrink_encoder.h:83](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L83)
+  Source: [heatshrink_encoder.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-81) · [LMX adapter: archive.lm2:246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-246) · [heatshrink_encoder.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-83) · [LMX adapter: archive.lm2:246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-246)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_fd628a7f774b29bc).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Lempel–Ziv–Storer–Szymanski](https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Storer%E2%80%93Szymanski) · [Repository: heatshrink: heatshrink_encoder_alloc](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L83)
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Lempel–Ziv–Storer–Szymanski](https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Storer%E2%80%93Szymanski) · [C source: heatshrink_encoder.h:83 (heatshrink: heatshrink_encoder_alloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-83) · [LMX adapter: archive.lm2:246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-246)
 
-- [`archive\heatshrink_encoder_free`](../../docs/core_catalog/bindings/archive.lm2#L225)
+- [`archive\heatshrink_encoder_free`](../../docs/core_catalog/bindings/archive.lm2#L234)
 
   Free an encoder.
 
-  **Call shape [`heatshrink_encoder_free`](../../docs/core_catalog/bindings/archive.lm2#L225):**
+  **Call shape [`heatshrink_encoder_free`](../../docs/core_catalog/bindings/archive.lm2#L234):**
 
   ```lm2
   archive\heatshrink\heatshrink_encoder_free(input_hse)
@@ -1412,17 +1412,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [heatshrink_encoder.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.c&lang=en#line-106)
 
-  Source: [heatshrink_encoder.h:86](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L86) · [heatshrink_encoder.h:87](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L87)
+  Source: [heatshrink_encoder.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-86) · [LMX adapter: archive.lm2:228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-228) · [heatshrink_encoder.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-87) · [LMX adapter: archive.lm2:228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-228)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_8d6e64b00066c6c1).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Lempel–Ziv–Storer–Szymanski](https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Storer%E2%80%93Szymanski) · [Repository: heatshrink: heatshrink_encoder_free](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L87)
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Lempel–Ziv–Storer–Szymanski](https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Storer%E2%80%93Szymanski) · [C source: heatshrink_encoder.h:87 (heatshrink: heatshrink_encoder_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-87) · [LMX adapter: archive.lm2:228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-228)
 
-- [`archive\heatshrink_encoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L231)
+- [`archive\heatshrink_encoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L241)
 
   Reset an encoder.
 
-  **Call shape [`heatshrink_encoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L231):**
+  **Call shape [`heatshrink_encoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L241):**
 
   ```lm2
   archive\heatshrink\heatshrink_encoder_reset(input_hse)
@@ -1430,33 +1430,33 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [heatshrink_encoder.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.c&lang=en#line-118)
 
-  Source: [heatshrink_encoder.h:90](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L90) · [heatshrink_encoder.h:91](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L91)
+  Source: [heatshrink_encoder.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-90) · [LMX adapter: archive.lm2:228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-228) · [heatshrink_encoder.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-91) · [LMX adapter: archive.lm2:228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-228)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_4f059dbaf5fcefb3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Lempel–Ziv–Storer–Szymanski](https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Storer%E2%80%93Szymanski) · [Repository: heatshrink: heatshrink_encoder_reset](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L91)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Lempel–Ziv–Storer–Szymanski](https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Storer%E2%80%93Szymanski) · [C source: heatshrink_encoder.h:91 (heatshrink: heatshrink_encoder_reset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-91) · [LMX adapter: archive.lm2:228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-228)
 
-- [`archive\deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9976)
+- [`archive\deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9972)
 
-  **Call shape [`deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9976):**
+  **Call shape [`deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9972):**
 
   ```lm2
   archive\miniz\deflateReset(input_pStream)
   ```
 
-  **Implementation in header:** [miniz.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-510)
+  **Implementation in header:** [miniz.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-510) · [LMX adapter: archive.lm2:9962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
-  Source: [miniz.h:510](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L510)
+  Source: [miniz.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-510) · [LMX adapter: archive.lm2:9962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_9d26dff42507450a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: deflateReset](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L510)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:510 (miniz: deflateReset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-510) · [LMX adapter: archive.lm2:9962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
-- [`archive\mz_deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8749)
+- [`archive\mz_deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8677)
 
   MZ_MEM_ERROR on out of memory.
 
-  **Call shape [`mz_deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8749):**
+  **Call shape [`mz_deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8677):**
 
   ```lm2
   archive\miniz\mz_deflateInit(input_pStream input_level)
@@ -1464,17 +1464,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-191)
 
-  Source: [miniz.h:366](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L366) · [miniz.h:367](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L367)
+  Source: [miniz.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-366) · [LMX adapter: archive.lm2:8658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8658) · [miniz.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-367) · [LMX adapter: archive.lm2:8658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8658)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_8b160baf0bceddbb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_deflateInit](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L367)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:367 (miniz: mz_deflateInit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-367) · [LMX adapter: archive.lm2:8658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8658)
 
-- [`archive\mz_deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8799)
+- [`archive\mz_deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8733)
 
   mem_level must be between [1, 9] (it's checked but ignored by miniz.c)
 
-  **Call shape [`mz_deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8799):**
+  **Call shape [`mz_deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8733):**
 
   ```lm2
   archive\miniz\mz_deflateInit2(input_pStream input_level input_method input_window_bits input_mem_level input_strategy)
@@ -1482,17 +1482,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-196)
 
-  Source: [miniz.h:373](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L373) · [miniz.h:374](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L374)
+  Source: [miniz.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-373) · [LMX adapter: archive.lm2:8701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8701) · [miniz.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-374) · [LMX adapter: archive.lm2:8701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8701)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_09a1b5e3c4e812f4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_deflateInit2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L374)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:374 (miniz: mz_deflateInit2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-374) · [LMX adapter: archive.lm2:8701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8701)
 
-- [`archive\mz_deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L10005)
+- [`archive\mz_deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L10001)
 
   Quickly resets a compressor without having to reallocate anything. Same as calling mz_deflateEnd() followed by mz_deflateInit()/mz_deflateInit2().
 
-  **Call shape [`mz_deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L10005):**
+  **Call shape [`mz_deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L10001):**
 
   ```lm2
   archive\miniz\mz_deflateReset(input_pStream)
@@ -1500,17 +1500,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-232)
 
-  Source: [miniz.h:376](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L376) · [miniz.h:377](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L377)
+  Source: [miniz.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-376) · [LMX adapter: archive.lm2:9962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962) · [miniz.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-377) · [LMX adapter: archive.lm2:9962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_98558f4f5728cb97).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_deflateReset](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L377)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:377 (miniz: mz_deflateReset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-377) · [LMX adapter: archive.lm2:9962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
-- [`archive\tdefl_compressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L10190)
+- [`archive\tdefl_compressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L10186)
 
   structure size and allocation mechanism.
 
-  **Call shape [`tdefl_compressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L10190):**
+  **Call shape [`tdefl_compressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L10186):**
 
   ```lm2
   archive\miniz\tdefl_compressor_alloc()
@@ -1518,15 +1518,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz_tdef.c:1583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1583)
 
-  Source: [miniz_tdef.h:190](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L190) · [miniz_tdef.h:191](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L191)
+  Source: [miniz_tdef.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-190) · [LMX adapter: archive.lm2:10180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10180) · [miniz_tdef.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-191) · [LMX adapter: archive.lm2:10180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10180)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_3322e95e25579dd6).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compressor_alloc](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L191)
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_tdef.h:191 (miniz: tdefl_compressor_alloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-191) · [LMX adapter: archive.lm2:10180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10180)
 
-- [`archive\tdefl_compressor_free`](../../docs/core_catalog/bindings/archive.lm2#L10385)
+- [`archive\tdefl_compressor_free`](../../docs/core_catalog/bindings/archive.lm2#L10386)
 
-  **Call shape [`tdefl_compressor_free`](../../docs/core_catalog/bindings/archive.lm2#L10385):**
+  **Call shape [`tdefl_compressor_free`](../../docs/core_catalog/bindings/archive.lm2#L10386):**
 
   ```lm2
   archive\miniz\tdefl_compressor_free(input_pComp)
@@ -1534,15 +1534,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz_tdef.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1588)
 
-  Source: [miniz_tdef.h:192](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L192)
+  Source: [miniz_tdef.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-192) · [LMX adapter: archive.lm2:10381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10381)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ee4ddda6c61f487b).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compressor_free](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L192)
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_tdef.h:192 (miniz: tdefl_compressor_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-192) · [LMX adapter: archive.lm2:10381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10381)
 
-- [`archive\tdefl_init`](../../docs/core_catalog/bindings/archive.lm2#L9804)
+- [`archive\tdefl_init`](../../docs/core_catalog/bindings/archive.lm2#L9795)
 
-  **Call shape [`tdefl_init`](../../docs/core_catalog/bindings/archive.lm2#L9804):**
+  **Call shape [`tdefl_init`](../../docs/core_catalog/bindings/archive.lm2#L9795):**
 
   ```lm2
   archive\miniz\tdefl_init(input_d input_pPut_buf_func input_pPut_buf_user input_flags)
@@ -1550,17 +1550,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz_tdef.c:1340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1340)
 
-  Source: [miniz_tdef.h:168](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L168) · [miniz_tdef.h:169](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L169)
+  Source: [miniz_tdef.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-168) · [LMX adapter: archive.lm2:9782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9782) · [miniz_tdef.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-169) · [LMX adapter: archive.lm2:9782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9782)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_50d50212ecf3a801).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_init](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L169)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_tdef.h:169 (miniz: tdefl_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-169) · [LMX adapter: archive.lm2:9782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9782)
 
-- [`archive\zlib\deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L13379)
+- [`archive\zlib\deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L13402)
 
   Sets the destination stream as a complete copy of the source stream.
 
-  **Call shape [`deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L13379):**
+  **Call shape [`deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L13402):**
 
   ```lm2
   archive\zlib\deflateReset(input_strm)
@@ -1599,7 +1599,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-718)
 
-  Source: [zlib.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L686) · [zlib.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L704)
+  Source: [zlib.h:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-686) · [LMX adapter: archive.lm2:13388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13388) · [zlib.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-704) · [LMX adapter: archive.lm2:13388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13388)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_0199d8daa46d846b).
 
@@ -1617,14 +1617,14 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 | `sequenceProducer`, `sequenceProducerState` | The Zstandard callback produces literal/match sequences; the accompanying parameter supplies its user state. |
 | `cdict`, `fParams`, `pledgedSrcSize` | `cdict` is a prepared compression dictionary. `fParams` configures the Zstandard frame; `pledgedSrcSize` supplies the pledged total input byte count. |
 
-- [`archive\LZ4F_compressBegin_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1777)
+- [`archive\LZ4F_compressBegin_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1691)
 
   stable since v1.10 Inits streaming dictionary compression, and writes the frame header into dstBuffer. Success is guaranteed when @dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes (see LZ4F_compressBegin()). is optional : one may provide NULL as argument, note however that it's the only way to insert a @dictID in the frame header. must outlive the compression session.
 
   **Result:** : number of bytes written into dstBuffer for the header,
   or an error code, which can be tested using LZ4F_isError().
 
-  **Call shape [`LZ4F_compressBegin_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1777):**
+  **Call shape [`LZ4F_compressBegin_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1691):**
 
   ```lm2
   archive\lz4\LZ4F_compressBegin_usingCDict(input_cctx input_dstBuffer input_dstCapacity input_cdict input_prefsPtr)
@@ -1632,13 +1632,13 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:1112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-1112)
 
-  Source: [lz4frame.h:731](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L731) · [lz4frame.h:740](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L740)
+  Source: [lz4frame.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-731) · [LMX adapter: archive.lm2:1670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1670) · [lz4frame.h:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-740) · [LMX adapter: archive.lm2:1670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1670)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_6e734cddaa8451e5).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_compressBegin_usingCDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L740)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:740 (lz4: LZ4F_compressBegin_usingCDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-740) · [LMX adapter: archive.lm2:1670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1670)
 
-- [`archive\LZ4F_compressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1754)
+- [`archive\LZ4F_compressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1665)
 
   stable since v1.10 Inits dictionary compression streaming, and writes the frame header into dstBuffer. Success is guaranteed when @dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes (see LZ4F_compressBegin()). is optional : one may provide NULL as argument, however, it's the only way to provide dictID in the frame header. must outlive the compression session.
 
@@ -1651,7 +1651,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
   but less thoroughly at fast levels (frames can be slightly larger than with a CDict, or smaller at level 2).
   To compress multiple frames, prefer a CDict.
 
-  **Call shape [`LZ4F_compressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1754):**
+  **Call shape [`LZ4F_compressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1665):**
 
   ```lm2
   archive\lz4\LZ4F_compressBegin_usingDict(input_cctx input_dstBuffer input_dstCapacity input_dictBuffer input_dictSize input_prefsPtr)
@@ -1659,13 +1659,13 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:1102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-1102)
 
-  Source: [lz4frame.h:656](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L656) · [lz4frame.h:672](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L672)
+  Source: [lz4frame.h:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-656) · [LMX adapter: archive.lm2:1638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1638) · [lz4frame.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-672) · [LMX adapter: archive.lm2:1638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1638)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_bf973f07b73f3eb5).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_compressBegin_usingDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L672)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:672 (lz4: LZ4F_compressBegin_usingDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-672) · [LMX adapter: archive.lm2:1638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1638)
 
-- [`archive\LZ4F_compressFrame_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1696)
+- [`archive\LZ4F_compressFrame_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1603)
 
   stable since v1.10 Compress an entire srcBuffer into a valid LZ4 frame using a digested Dictionary. must point to a context created by LZ4F_createCompressionContext().
 
@@ -1678,7 +1678,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
   : number of bytes written into dstBuffer,
   or an error code if it fails (can be tested using LZ4F_isError())
 
-  **Call shape [`LZ4F_compressFrame_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1696):**
+  **Call shape [`LZ4F_compressFrame_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1603):**
 
   ```lm2
   archive\lz4\LZ4F_compressFrame_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict input_preferencesPtr)
@@ -1701,11 +1701,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-580)
 
-  Source: [lz4frame.c:570](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L570) · [lz4frame.h:711](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L711)
+  Source: [lz4frame.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-570) · [lz4frame.h:711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-711) · [LMX adapter: archive.lm2:1575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1575)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_315fd6294166b280).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_compressFrame_usingCDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L725)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:725 (lz4: LZ4F_compressFrame_usingCDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-725) · [LMX adapter: archive.lm2:1575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1575)
 
 - [`archive\compressBegin_usingCDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bbbbd21d58448763)
 
@@ -1715,11 +1715,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:29471](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29471)
 
-  Source: [zstd.h:3104](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3104)
+  Source: [zstd.h:3104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3104) · [LMX description: archives_zstd.lmx:120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-120)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bbbbd21d58448763).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_compressBegin_usingCDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3104)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3104 (zstd: ZSTD_compressBegin_usingCDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3104) · [LMX description: archives_zstd.lmx:120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-120)
 
 - [`archive\compressBegin_usingCDict_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c233b9717fb39d2c)
 
@@ -1729,11 +1729,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:29456](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29456)
 
-  Source: [zstd.h:3117](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3117)
+  Source: [zstd.h:3117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3117) · [LMX description: archives_zstd.lmx:121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-121)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c233b9717fb39d2c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_compressBegin_usingCDict_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3117)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3117 (zstd: ZSTD_compressBegin_usingCDict_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3117) · [LMX description: archives_zstd.lmx:121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-121)
 
 - [`archive\compressBegin_usingDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_0186d65c5b0142f6)
 
@@ -1741,13 +1741,13 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:28882](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-28882)
 
-  Source: [zstd.h:3102](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3102)
+  Source: [zstd.h:3102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3102) · [LMX description: archives_zstd.lmx:122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-122)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_0186d65c5b0142f6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_compressBegin_usingDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3102)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3102 (zstd: ZSTD_compressBegin_usingDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3102) · [LMX description: archives_zstd.lmx:122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-122)
 
-- [`archive\compress_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L14851)
+- [`archive\compress_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L14779)
 
   Compression using a digested Dictionary. Recommended when same dictionary is used multiple times. Note : compression level is _decided at dictionary creation time_, and frame parameters are hardcoded (dictID=yes, contentSize=yes, checksum=no)
 
@@ -1771,7 +1771,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-  **Call shape [`ZSTD_compress_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L14851):**
+  **Call shape [`ZSTD_compress_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L14779):**
 
   ```lm2
   archive\zstd\compress_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict)
@@ -1779,11 +1779,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:29504](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29504)
 
-  Source: [zstd.h:1042](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1042) · [zstd.h:1047](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1047)
+  Source: [zstd.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1042) · [LMX adapter: archive.lm2:14761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14761) · [zstd.h:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1047) · [LMX adapter: archive.lm2:14761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14761)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6769cf30a5489526).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_compress_usingCDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1047)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1047 (zstd: ZSTD_compress_usingCDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1047) · [LMX adapter: archive.lm2:14761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14761)
 
 - [`archive\compress_usingCDict_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_21ea11cd55880e80)
 
@@ -1791,17 +1791,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:29491](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29491)
 
-  Source: [zstd.h:2079](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2079)
+  Source: [zstd.h:2079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2079) · [LMX description: archives_zstd.lmx:135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-135)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_21ea11cd55880e80).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_compress_usingCDict_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2079)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2079 (zstd: ZSTD_compress_usingCDict_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2079) · [LMX description: archives_zstd.lmx:135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-135)
 
-- [`archive\compress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14805)
+- [`archive\compress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14733)
 
   Compression at an explicit compression level using a Dictionary. A dictionary can be any arbitrary data segment (also called a prefix), or a buffer with specified information (see zdict.h). Note : This function loads the dictionary, resulting in significant startup delay. It's intended for a dictionary used only once. Note 2 : When `dict == NULL || dictSize < 8` no dictionary is used.
 
-  **Call shape [`ZSTD_compress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14805):**
+  **Call shape [`ZSTD_compress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14733):**
 
   ```lm2
   archive\zstd\compress_usingDict(input_ctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize input_compressionLevel)
@@ -1809,17 +1809,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:29024](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29024)
 
-  Source: [zstd.h:990](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L990) · [zstd.h:997](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L997)
+  Source: [zstd.h:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-990) · [LMX adapter: archive.lm2:14710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14710) · [zstd.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-997) · [LMX adapter: archive.lm2:14710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14710)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_7a8d2bfc173590cd).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_compress_usingDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L997)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:997 (zstd: ZSTD_compress_usingDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-997) · [LMX adapter: archive.lm2:14710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14710)
 
-- [`archive\registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14754)
+- [`archive\registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14682)
 
   Instruct zstd to use a block-level external sequence producer function.
 
-  **Call shape [`ZSTD_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14754):**
+  **Call shape [`ZSTD_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14682):**
 
   ```lm2
   archive\zstd\registerSequenceProducer(input_cctx input_sequenceProducerState input_sequenceProducer)
@@ -1849,17 +1849,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:32077](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-32077)
 
-  Source: [zstd.h:3012](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3012) · [zstd.h:3032](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3032)
+  Source: [zstd.h:3012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3012) · [LMX adapter: archive.lm2:14672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14672) · [zstd.h:3032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3032) · [LMX adapter: archive.lm2:14672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14672)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_0204a01127fc15e3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_registerSequenceProducer](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3032)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3032 (zstd: ZSTD_registerSequenceProducer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3032) · [LMX adapter: archive.lm2:14672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14672)
 
-- [`archive\deflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12998)
+- [`archive\deflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L13018)
 
   Initializes the compression dictionary from the given byte sequence without producing any compressed output.
 
-  **Call shape [`deflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12998):**
+  **Call shape [`deflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L13018):**
 
   ```lm2
   archive\zlib\deflateGetDictionary(input_strm input_dictionary input_dictLength)
@@ -1902,17 +1902,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-625)
 
-  Source: [zlib.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L621) · [zlib.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L662)
+  Source: [zlib.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-621) · [LMX adapter: archive.lm2:13005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13005) · [zlib.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-662) · [LMX adapter: archive.lm2:13005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13005)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_d8ae9843d9ba0e0a).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
-- [`archive\deflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L13024)
+- [`archive\deflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L13045)
 
   ZEXTERN int ZEXPORT deflateInit2(z_streamp strm, int level, int method, int windowBits, int memLevel, int strategy);
 
-  **Call shape [`deflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L13024):**
+  **Call shape [`deflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L13045):**
 
   ```lm2
   archive\zlib\deflateSetDictionary(input_strm input_dictionary input_dictLength)
@@ -2007,7 +2007,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-558)
 
-  Source: [zlib.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L542) · [zlib.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L618)
+  Source: [zlib.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-542) · [LMX adapter: archive.lm2:13033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13033) · [zlib.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-618) · [LMX adapter: archive.lm2:13033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13033)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_0c48af9d462f9377).
 
@@ -2028,14 +2028,14 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 | `pending`, `head` | `deflatePending` writes pending bytes to `pending` and remaining bits to `bits`. `deflateUsed` writes the number of used bits in the last byte. `head` supplies the gzip header to write. |
 | `cOptPtr`, `pledgedSrcSize` | `cOptPtr` configures the LZ4F chunk; `pledgedSrcSize` is the pledged total Zstandard stream size in bytes. |
 
-- [`archive\LZ4F_compressBegin`](../../docs/core_catalog/bindings/archive.lm2#L1837)
+- [`archive\LZ4F_compressBegin`](../../docs/core_catalog/bindings/archive.lm2#L1757)
 
   will write the frame header into dstBuffer. Success is guaranteed when dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes. Actual header size is between LZ4F_HEADER_SIZE_MIN and LZ4F_HEADER_SIZE_MAX, depending on preferences, and only this size is required. Arguments are validated first : rejecting them (ex: dstCapacity too small) doesn't modify `cctx`, so that a frame in progress continues. Other failures (ex: allocation) invalidate it (see LZ4F_compressUpdate()). `prefsPtr` is optional : NULL can be provided to set all preferences to default.
 
   **Result:** : number of bytes written into dstBuffer for the header
   or an error code (which can be tested using LZ4F_isError())
 
-  **Call shape [`LZ4F_compressBegin`](../../docs/core_catalog/bindings/archive.lm2#L1837):**
+  **Call shape [`LZ4F_compressBegin`](../../docs/core_catalog/bindings/archive.lm2#L1757):**
 
   ```lm2
   archive\lz4\LZ4F_compressBegin(input_cctx input_dstBuffer input_dstCapacity input_prefsPtr)
@@ -2043,13 +2043,13 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:1093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-1093)
 
-  Source: [lz4frame.h:375](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L375) · [lz4frame.h:386](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L386)
+  Source: [lz4frame.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-375) · [LMX adapter: archive.lm2:1738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1738) · [lz4frame.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-386) · [LMX adapter: archive.lm2:1738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1738)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_2e464b35b2defd0e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_compressBegin](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L386)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:386 (lz4: LZ4F_compressBegin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-386) · [LMX adapter: archive.lm2:1738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1738)
 
-- [`archive\LZ4F_compressEnd`](../../docs/core_catalog/bindings/archive.lm2#L1799)
+- [`archive\LZ4F_compressEnd`](../../docs/core_catalog/bindings/archive.lm2#L1715)
 
   To properly finish an LZ4 frame, invoke LZ4F_compressEnd().
 
@@ -2058,7 +2058,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
   dstCapacity == 0 is rejected (LZ4F_ERROR_dstCapacity_tooSmall), without modifying the frame.
   Once completed, or after an error, `cctx` is available again for another compression task.
 
-  **Call shape [`LZ4F_compressEnd`](../../docs/core_catalog/bindings/archive.lm2#L1799):**
+  **Call shape [`LZ4F_compressEnd`](../../docs/core_catalog/bindings/archive.lm2#L1715):**
 
   ```lm2
   archive\lz4\LZ4F_compressEnd(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
@@ -2081,13 +2081,13 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:2656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2656)
 
-  Source: [lz4frame.c:2645](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2645) · [lz4frame.h:452](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L452)
+  Source: [lz4frame.c:2645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2645) · [lz4frame.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-452) · [LMX adapter: archive.lm2:1696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1696)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_956619cc8a84e6e8).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_compressEnd](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L466)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:466 (lz4: LZ4F_compressEnd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-466) · [LMX adapter: archive.lm2:1696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1696)
 
-- [`archive\LZ4F_compressUpdate`](../../docs/core_catalog/bindings/archive.lm2#L1724)
+- [`archive\LZ4F_compressUpdate`](../../docs/core_catalog/bindings/archive.lm2#L1633)
 
   LZ4F_compressUpdate() can be called repetitively to compress as much data as necessary. Success is guaranteed when dstCapacity >= LZ4F_compressBound(srcSize, prefsPtr). A smaller dstCapacity is allowed : compression is attempted, and fails with LZ4F_ERROR_dstCapacity_tooSmall if the output doesn't fit.
 
@@ -2098,7 +2098,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
   or an error code if it fails (which can be tested using LZ4F_isError())
   After an error, the frame is invalidated, and must be restarted with LZ4F_compressBegin().
 
-  **Call shape [`LZ4F_compressUpdate`](../../docs/core_catalog/bindings/archive.lm2#L1724):**
+  **Call shape [`LZ4F_compressUpdate`](../../docs/core_catalog/bindings/archive.lm2#L1633):**
 
   ```lm2
   archive\lz4\LZ4F_compressUpdate(input_cctx input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_cOptPtr)
@@ -2127,11 +2127,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2538)
 
-  Source: [lz4frame.c:2523](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2523) · [lz4frame.h:414](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L414)
+  Source: [lz4frame.c:2523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2523) · [lz4frame.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-414) · [LMX adapter: archive.lm2:1608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1608)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_5b4eef8c2c74fc46).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_compressUpdate](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L429)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:429 (lz4: LZ4F_compressUpdate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-429) · [LMX adapter: archive.lm2:1608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1608)
 
 - [`archive\LZ4F_uncompressedUpdate`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_cdd2c47964ea3cd7)
 
@@ -2141,15 +2141,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:2554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2554)
 
-  Source: [lz4frame.c:2551](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2551) · [lz4frame.h:841](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L841)
+  Source: [lz4frame.c:2551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2551) · [lz4frame.h:841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-841) · [LMX description: systems_lz4.lmx:105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_lz4.lmx&lang=en#line-105)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_cdd2c47964ea3cd7).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_uncompressedUpdate](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L841)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:841 (lz4: LZ4F_uncompressedUpdate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-841) · [LMX description: systems_lz4.lmx:105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_lz4.lmx&lang=en#line-105)
 
-- [`archive\compress_HC_continue`](../../docs/core_catalog/bindings/archive.lm2#L2073)
+- [`archive\compress_HC_continue`](../../docs/core_catalog/bindings/archive.lm2#L2005)
 
-  **Call shape [`LZ4_compress_HC_continue`](../../docs/core_catalog/bindings/archive.lm2#L2073):**
+  **Call shape [`LZ4_compress_HC_continue`](../../docs/core_catalog/bindings/archive.lm2#L2005):**
 
   ```lm2
   archive\lz4\compress_HC_continue(input_streamHCPtr input_src input_dst input_srcSize input_maxDstSize)
@@ -2157,13 +2157,13 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4hc.c:1836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1836)
 
-  Source: [lz4hc.h:163](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L163)
+  Source: [lz4hc.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-163) · [LMX adapter: archive.lm2:1991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1991)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_a4504e2aa87b25fe).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
-- [`archive\compress_fast_continue`](../../docs/core_catalog/bindings/archive.lm2#L2228)
+- [`archive\compress_fast_continue`](../../docs/core_catalog/bindings/archive.lm2#L2169)
 
   Compress 'src' content using data from previously compressed blocks, for better compression ratio. 'dst' buffer must be already allocated. If dstCapacity >= LZ4_compressBound(srcSize), compression is guaranteed to succeed, and runs faster.
 
@@ -2185,7 +2185,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   Note 5 : After an error, the stream status is undefined (invalid), it can only be reset or freed.
 
-  **Call shape [`LZ4_compress_fast_continue`](../../docs/core_catalog/bindings/archive.lm2#L2228):**
+  **Call shape [`LZ4_compress_fast_continue`](../../docs/core_catalog/bindings/archive.lm2#L2169):**
 
   ```lm2
   archive\lz4\compress_fast_continue(input_streamPtr input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -2202,11 +2202,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4.c:1854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1854)
 
-  Source: [lz4.c:1848](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1848) · [lz4.h:427](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L427)
+  Source: [lz4.c:1848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1848) · [lz4.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-427) · [LMX adapter: archive.lm2:2142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2142)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_cc10d850e9ac99a4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_compress_fast_continue](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L450)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:450 (lz4: LZ4_compress_fast_continue)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-450) · [LMX adapter: archive.lm2:2142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2142)
 
 - [`archive\compressBegin`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e7c80db3af5ed6a9)
 
@@ -2214,11 +2214,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:28887](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-28887)
 
-  Source: [zstd.h:3100](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3100)
+  Source: [zstd.h:3100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3100) · [LMX description: archives_zstd.lmx:118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-118)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e7c80db3af5ed6a9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_compressBegin](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3100)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3100 (zstd: ZSTD_compressBegin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3100) · [LMX description: archives_zstd.lmx:118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-118)
 
 - [`archive\compressBegin_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_ed54e9830079d9da)
 
@@ -2228,11 +2228,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:28857](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-28857)
 
-  Source: [zstd.h:3114](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3114)
+  Source: [zstd.h:3114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3114) · [LMX description: archives_zstd.lmx:119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-119)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_ed54e9830079d9da).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_compressBegin_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3114)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3114 (zstd: ZSTD_compressBegin_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3114) · [LMX description: archives_zstd.lmx:119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-119)
 
 - [`archive\compressContinue`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_5ce93dc50fcf0be6)
 
@@ -2240,11 +2240,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:28395](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-28395)
 
-  Source: [zstd.h:3107](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3107)
+  Source: [zstd.h:3107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3107) · [LMX description: archives_zstd.lmx:126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-126)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_5ce93dc50fcf0be6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_compressContinue](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3107)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3107 (zstd: ZSTD_compressContinue)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3107) · [LMX description: archives_zstd.lmx:126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-126)
 
 - [`archive\compressEnd`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_f1da51615ff14a8d)
 
@@ -2252,17 +2252,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:28986](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-28986)
 
-  Source: [zstd.h:3109](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3109)
+  Source: [zstd.h:3109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3109) · [LMX description: archives_zstd.lmx:127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-127)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_f1da51615ff14a8d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_compressEnd](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3109)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3109 (zstd: ZSTD_compressEnd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3109) · [LMX description: archives_zstd.lmx:127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-127)
 
-- [`archive\compressStream`](../../docs/core_catalog/bindings/archive.lm2#L15041)
+- [`archive\compressStream`](../../docs/core_catalog/bindings/archive.lm2#L14972)
 
   Alternative for ZSTD_compressStream2(zcs, output, input, ZSTD_e_continue). NOTE: The return value is different. ZSTD_compressStream() returns a hint for the next read size (if non-zero and not an error). ZSTD_compressStream2() returns the minimum nb of bytes left to flush (if non-zero and not an error).
 
-  **Call shape [`ZSTD_compressStream`](../../docs/core_catalog/bindings/archive.lm2#L15041):**
+  **Call shape [`ZSTD_compressStream`](../../docs/core_catalog/bindings/archive.lm2#L14972):**
 
   ```lm2
   archive\zstd\compressStream(input_zcs input_output input_input)
@@ -2270,13 +2270,13 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:29893](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29893)
 
-  Source: [zstd.h:893](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L893) · [zstd.h:899](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L899)
+  Source: [zstd.h:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-893) · [LMX adapter: archive.lm2:14960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14960) · [zstd.h:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-899) · [LMX adapter: archive.lm2:14960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14960)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_3f70e5f5fba5fa85).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_compressStream](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L899)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:899 (zstd: ZSTD_compressStream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-899) · [LMX adapter: archive.lm2:14960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14960)
 
-- [`archive\compressStream2`](../../docs/core_catalog/bindings/archive.lm2#L14728)
+- [`archive\compressStream2`](../../docs/core_catalog/bindings/archive.lm2#L14655)
 
   Requires v1.4.0+ Behaves about the same as ZSTD_compressStream, with additional control on end directive. - Compression parameters are pushed into CCtx before starting compression, using ZSTD_CCtx_set*() - Compression parameters cannot be changed once compression is started (save a list of exceptions in multi-threading mode) - output->pos must be <= dstCapacity, input->pos must be <= srcSize - output->pos and input->pos will be updated.
 
@@ -2300,7 +2300,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-  **Call shape [`ZSTD_compressStream2`](../../docs/core_catalog/bindings/archive.lm2#L14728):**
+  **Call shape [`ZSTD_compressStream2`](../../docs/core_catalog/bindings/archive.lm2#L14655):**
 
   ```lm2
   archive\zstd\compressStream2(input_cctx input_output input_input input_endOp)
@@ -2323,17 +2323,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:30039](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-30039)
 
-  Source: [zstd.h:826](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L826) · [zstd.h:853](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L853)
+  Source: [zstd.h:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-826) · [LMX adapter: archive.lm2:14640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14640) · [zstd.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-853) · [LMX adapter: archive.lm2:14640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14640)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9f378ce5eb81d8eb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_compressStream2](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L853)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:853 (zstd: ZSTD_compressStream2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-853) · [LMX adapter: archive.lm2:14640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14640)
 
-- [`archive\compressStream2_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L14935)
+- [`archive\compressStream2_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L14865)
 
   Same as ZSTD_compressStream2(), but using only integral types as arguments. This variant might be helpful for binders from dynamic languages which have troubles handling structures containing memory pointers.
 
-  **Call shape [`ZSTD_compressStream2_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L14935):**
+  **Call shape [`ZSTD_compressStream2_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L14865):**
 
   ```lm2
   archive\zstd\compressStream2_simpleArgs(input_cctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos input_endOp)
@@ -2341,17 +2341,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:30157](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-30157)
 
-  Source: [zstd.h:2501](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2501) · [zstd.h:2507](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2507)
+  Source: [zstd.h:2501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2501) · [LMX adapter: archive.lm2:14844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14844) · [zstd.h:2507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2507) · [LMX adapter: archive.lm2:14844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14844)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_1324394bcea9a01a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_compressStream2_simpleArgs](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2507)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2507 (zstd: ZSTD_compressStream2_simpleArgs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2507) · [LMX adapter: archive.lm2:14844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14844)
 
-- [`archive\deflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L13353)
+- [`archive\deflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L13376)
 
   Returns the sliding dictionary being maintained by deflate. dictLength is set to the number of bytes in the dictionary, and that many bytes are copied to dictionary. dictionary must have enough space, where 32768 bytes is always enough. If deflateGetDictionary() is called with dictionary equal to Z_NULL, then only the dictionary length is returned, and nothing is copied. Similarly, if dictLength is Z_NULL, then it is not set.
 
-  **Call shape [`deflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L13353):**
+  **Call shape [`deflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L13376):**
 
   ```lm2
   archive\zlib\deflateCopy(input_dest input_source)
@@ -2379,17 +2379,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:1336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-1336)
 
-  Source: [deflate.c:1331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/deflate.c#L1331) · [zlib.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L665)
+  Source: [deflate.c:1331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-1331) · [zlib.h:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-665) · [LMX adapter: archive.lm2:13365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13365)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_e82eb228d2f5d3e6).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
-- [`archive\deflatePending`](../../docs/core_catalog/bindings/archive.lm2#L13065)
+- [`archive\deflatePending`](../../docs/core_catalog/bindings/archive.lm2#L13088)
 
   deflateBound() returns an upper bound on the compressed size after deflation of sourceLen bytes. It must be called after deflateInit() or deflateInit2(), and after deflateSetHeader() or deflateSetDictionary(), if used. This would be used to allocate an output buffer for deflation in a single pass, and so would be called before deflate().
 
-  **Call shape [`deflatePending`](../../docs/core_catalog/bindings/archive.lm2#L13065):**
+  **Call shape [`deflatePending`](../../docs/core_catalog/bindings/archive.lm2#L13088):**
 
   ```lm2
   archive\zlib\deflatePending(input_strm input_pending input_bits)
@@ -2409,17 +2409,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-736)
 
-  Source: [zlib.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L772) · [zlib.h:788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L788)
+  Source: [zlib.h:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-772) · [LMX adapter: archive.lm2:13076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13076) · [zlib.h:788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-788) · [LMX adapter: archive.lm2:13076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13076)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_c9b9bfdb872fe6a4).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
-- [`archive\deflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12888)
+- [`archive\deflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12904)
 
   deflateUsed() returns in *bits the most recent number of deflate bits used in the last byte when flushing to a byte boundary. The result is in 1..8, or 0 if there has not yet been a flush. This helps determine the location of the last bit of a deflate stream.
 
-  **Call shape [`deflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12888):**
+  **Call shape [`deflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12904):**
 
   ```lm2
   archive\zlib\deflatePrime(input_strm input_bits input_value)
@@ -2435,17 +2435,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-759)
 
-  Source: [zlib.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L808) · [zlib.h:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L818)
+  Source: [zlib.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-808) · [LMX adapter: archive.lm2:12892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12892) · [zlib.h:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-818) · [LMX adapter: archive.lm2:12892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12892)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_5b4cc48e2fc4e58c).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
-- [`archive\deflateSetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12743)
+- [`archive\deflateSetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12754)
 
   deflatePrime() inserts bits in the deflate output stream. The intent is that this function is used to start off the deflate output with the bits leftover from a previous deflate stream when appending to it. As such, this function can only be used for raw deflate, and must be used before the first deflate() call after a deflateInit2() or deflateReset(). bits must be less than or equal to 16, and that many of the least significant bits of value will be inserted in the output.
 
-  **Call shape [`deflateSetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12743):**
+  **Call shape [`deflateSetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12754):**
 
   ```lm2
   archive\zlib\deflateSetHeader(input_strm input_head)
@@ -2462,17 +2462,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-728)
 
-  Source: [zlib.h:821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L821) · [zlib.h:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L835)
+  Source: [zlib.h:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-821) · [LMX adapter: archive.lm2:12743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12743) · [zlib.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-835) · [LMX adapter: archive.lm2:12743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12743)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_b5680217daa75adf).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
-- [`archive\deflateUsed`](../../docs/core_catalog/bindings/archive.lm2#L13048)
+- [`archive\deflateUsed`](../../docs/core_catalog/bindings/archive.lm2#L13071)
 
   deflatePending() returns the number of bytes and bits of output that have been generated, but not yet provided in the available output. The bytes not provided would be due to the available output space having been consumed. The number of bits of output not provided are between 0 and 7, where they await more bits to join them in order to fill out a full byte. If pending or bits are Z_NULL, then those values are not set.
 
-  **Call shape [`deflateUsed`](../../docs/core_catalog/bindings/archive.lm2#L13048):**
+  **Call shape [`deflateUsed`](../../docs/core_catalog/bindings/archive.lm2#L13071):**
 
   ```lm2
   archive\zlib\deflateUsed(input_strm input_bits)
@@ -2491,17 +2491,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-751)
 
-  Source: [zlib.h:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L791) · [zlib.h:806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L806)
+  Source: [zlib.h:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-791) · [LMX adapter: archive.lm2:13059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13059) · [zlib.h:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-806) · [LMX adapter: archive.lm2:13059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13059)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_892497a51e2ef979).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
-- [`archive\heatshrink_encoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L216)
+- [`archive\heatshrink_encoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L224)
 
   Notify the encoder that the input stream is finished. If the return value is HSER_FINISH_MORE, there is still more output, so call heatshrink_encoder_poll and repeat.
 
-  **Call shape [`heatshrink_encoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L216):**
+  **Call shape [`heatshrink_encoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L224):**
 
   ```lm2
   archive\heatshrink\heatshrink_encoder_finish(input_hse)
@@ -2509,17 +2509,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [heatshrink_encoder.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.c&lang=en#line-252)
 
-  Source: [heatshrink_encoder.h:104](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L104) · [heatshrink_encoder.h:107](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L107)
+  Source: [heatshrink_encoder.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-104) · [LMX adapter: archive.lm2:216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-216) · [heatshrink_encoder.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-107) · [LMX adapter: archive.lm2:216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-216)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_b8588be1a24e967b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Lempel–Ziv–Storer–Szymanski](https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Storer%E2%80%93Szymanski) · [Repository: heatshrink: heatshrink_encoder_finish](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L107)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Lempel–Ziv–Storer–Szymanski](https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Storer%E2%80%93Szymanski) · [C source: heatshrink_encoder.h:107 (heatshrink: heatshrink_encoder_finish)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-107) · [LMX adapter: archive.lm2:216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-216)
 
-- [`archive\heatshrink_encoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L160)
+- [`archive\heatshrink_encoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L164)
 
   Poll for output from the encoder, copying at most OUT_BUF_SIZE bytes into OUT_BUF (setting *OUTPUT_SIZE to the actual amount copied).
 
-  **Call shape [`heatshrink_encoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L160):**
+  **Call shape [`heatshrink_encoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L164):**
 
   ```lm2
   archive\heatshrink\heatshrink_encoder_poll(input_hse input_out_buf input_out_buf_size input_output_size)
@@ -2527,17 +2527,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [heatshrink_encoder.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.c&lang=en#line-190)
 
-  Source: [heatshrink_encoder.h:99](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L99) · [heatshrink_encoder.h:101](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L101)
+  Source: [heatshrink_encoder.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-99) · [LMX adapter: archive.lm2:150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-150) · [heatshrink_encoder.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-101) · [LMX adapter: archive.lm2:150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-150)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_856c4373ec4ffde1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Lempel–Ziv–Storer–Szymanski](https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Storer%E2%80%93Szymanski) · [Repository: heatshrink: heatshrink_encoder_poll](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L101)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Lempel–Ziv–Storer–Szymanski](https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Storer%E2%80%93Szymanski) · [C source: heatshrink_encoder.h:101 (heatshrink: heatshrink_encoder_poll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-101) · [LMX adapter: archive.lm2:150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-150)
 
-- [`archive\heatshrink_encoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L143)
+- [`archive\heatshrink_encoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L146)
 
   Sink up to SIZE bytes from IN_BUF into the encoder. INPUT_SIZE is set to the number of bytes actually sunk (in case a buffer was filled.).
 
-  **Call shape [`heatshrink_encoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L143):**
+  **Call shape [`heatshrink_encoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L146):**
 
   ```lm2
   archive\heatshrink\heatshrink_encoder_sink(input_hse input_in_buf input_size input_input_size)
@@ -2545,11 +2545,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [heatshrink_encoder.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.c&lang=en#line-137)
 
-  Source: [heatshrink_encoder.h:93](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L93) · [heatshrink_encoder.h:96](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L96)
+  Source: [heatshrink_encoder.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-93) · [LMX adapter: archive.lm2:132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-132) · [heatshrink_encoder.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-96) · [LMX adapter: archive.lm2:132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-132)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_658a875594e807c2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Lempel–Ziv–Storer–Szymanski](https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Storer%E2%80%93Szymanski) · [Repository: heatshrink: heatshrink_encoder_sink](https://github.com/atomicobject/heatshrink/blob/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280/heatshrink_encoder.h#L96)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Lempel–Ziv–Storer–Szymanski](https://en.wikipedia.org/wiki/Lempel%E2%80%93Ziv%E2%80%93Storer%E2%80%93Szymanski) · [C source: heatshrink_encoder.h:96 (heatshrink: heatshrink_encoder_sink)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=en#line-96) · [LMX adapter: archive.lm2:132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-132)
 
   <a id="scenario-more_data_heatshrink_roundtrip"></a>
   **Compress repeated data with heatshrink streams**
@@ -2606,27 +2606,27 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_heatshrink_roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_heatshrink_roundtrip.lm3&lang=en&ref=main#line-1)
 
-- [`archive\deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9971)
+- [`archive\deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9967)
 
-  **Call shape [`deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9971):**
+  **Call shape [`deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9967):**
 
   ```lm2
   archive\miniz\deflateEnd(input_pStream)
   ```
 
-  **Implementation in header:** [miniz.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-518)
+  **Implementation in header:** [miniz.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-518) · [LMX adapter: archive.lm2:9962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
-  Source: [miniz.h:518](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L518)
+  Source: [miniz.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-518) · [LMX adapter: archive.lm2:9962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_39dd0fd99208c9a9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: deflateEnd](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L518)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:518 (miniz: deflateEnd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-518) · [LMX adapter: archive.lm2:9962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
-- [`archive\mz_deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9998)
+- [`archive\mz_deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9994)
 
   MZ_STREAM_ERROR if the stream is bogus.
 
-  **Call shape [`mz_deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9998):**
+  **Call shape [`mz_deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9994):**
 
   ```lm2
   archive\miniz\mz_deflateEnd(input_pStream)
@@ -2646,17 +2646,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-299)
 
-  Source: [miniz.h:394](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L394) · [miniz.h:395](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L395)
+  Source: [miniz.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-394) · [LMX adapter: archive.lm2:9962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962) · [miniz.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-395) · [LMX adapter: archive.lm2:9962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_fd55cfad963f3f8e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_deflateEnd](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L395)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:395 (miniz: mz_deflateEnd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-395) · [LMX adapter: archive.lm2:9962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
-- [`archive\zlib\deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L13373)
+- [`archive\zlib\deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L13396)
 
   deflate compresses as much data as possible, and stops when the input buffer becomes empty or the output buffer becomes full. It may introduce some output latency (reading input without producing any output) except when forced to flush.
 
-  **Call shape [`deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L13373):**
+  **Call shape [`deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L13396):**
 
   ```lm2
   archive\zlib\deflateEnd(input_strm)
@@ -2773,7 +2773,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-1312)
 
-  Source: [zlib.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L255) · [zlib.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L367)
+  Source: [zlib.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-255) · [LMX adapter: archive.lm2:13388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13388) · [zlib.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-367) · [LMX adapter: archive.lm2:13388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13388)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_1ffcad38347ab4e5).
 
@@ -2796,14 +2796,14 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 | `data`, `size`, `pc`, `state` | `z7_BranchConv*` filters transform instructions in `data` in place: `size` is bytes and `pc` the starting address. The X86 variant carries state between chunks in `state`. |
 | `writeEndMark`, `filterMode`, `lc`, `lp`, `pb`, `fb`, `numThreads` | LZMA settings: end marker, x86 filter, literal/position context bits, fast-match search length and thread count. |
 
-- [`archive\LZ4F_compressFrame`](../../docs/core_catalog/bindings/archive.lm2#L2540)
+- [`archive\LZ4F_compressFrame`](../../docs/core_catalog/bindings/archive.lm2#L2491)
 
   Compress srcBuffer content into an LZ4-compressed frame. It's a one shot operation, all input content is consumed, and all output is generated.
 
   **Result:** : number of bytes written into dstBuffer.
   or an error code if it fails (can be tested using LZ4F_isError())
 
-  **Call shape [`LZ4F_compressFrame`](../../docs/core_catalog/bindings/archive.lm2#L2540):**
+  **Call shape [`LZ4F_compressFrame`](../../docs/core_catalog/bindings/archive.lm2#L2491):**
 
   ```lm2
   archive\lz4\LZ4F_compressFrame(input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_preferencesPtr)
@@ -2836,17 +2836,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-649)
 
-  Source: [lz4frame.c:641](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L641) · [lz4frame.h:264](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L264)
+  Source: [lz4frame.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-641) · [lz4frame.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-264) · [LMX adapter: archive.lm2:2473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2473)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_4c9e983d4377eba2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_compressFrame](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L284)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:284 (lz4: LZ4F_compressFrame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-284) · [LMX adapter: archive.lm2:2473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2473)
 
-- [`archive\LZ4F_compressionLevel_max`](../../docs/core_catalog/bindings/archive.lm2#L2699)
+- [`archive\LZ4F_compressionLevel_max`](../../docs/core_catalog/bindings/archive.lm2#L2656)
 
   **Result:** maximum allowed compression level (currently: 12)
 
-  **Call shape [`LZ4F_compressionLevel_max`](../../docs/core_catalog/bindings/archive.lm2#L2699):**
+  **Call shape [`LZ4F_compressionLevel_max`](../../docs/core_catalog/bindings/archive.lm2#L2656):**
 
   ```lm2
   archive\lz4\LZ4F_compressionLevel_max()
@@ -2866,20 +2866,20 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4frame.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-409)
 
-  Source: [lz4frame.h:297](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L297) · [lz4frame.h:300](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L300)
+  Source: [lz4frame.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-297) · [LMX adapter: archive.lm2:2650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2650) · [lz4frame.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-300) · [LMX adapter: archive.lm2:2650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2650)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_519ff7bfd8138dc3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_compressionLevel_max](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L300)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:300 (lz4: LZ4F_compressionLevel_max)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-300) · [LMX adapter: archive.lm2:2650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2650)
 
-- [`archive\compress_HC`](../../docs/core_catalog/bindings/archive.lm2#L1516)
+- [`archive\compress_HC`](../../docs/core_catalog/bindings/archive.lm2#L1419)
 
   Compress data from `src` into `dst`, using the powerful but slower "HC" algorithm. `dst` must be already allocated.
 
   **Result:** : the number of bytes written into 'dst'
   or 0 if compression fails.
 
-  **Call shape [`LZ4_compress_HC`](../../docs/core_catalog/bindings/archive.lm2#L1516):**
+  **Call shape [`LZ4_compress_HC`](../../docs/core_catalog/bindings/archive.lm2#L1419):**
 
   ```lm2
   archive\lz4\compress_HC(input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
@@ -2894,7 +2894,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4hc.c:1619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1619)
 
-  Source: [lz4hc.h:55](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L55) · [lz4hc.h:69](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L69)
+  Source: [lz4hc.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-55) · [LMX adapter: archive.lm2:1402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1402) · [lz4hc.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-69) · [LMX adapter: archive.lm2:1402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1402)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_5cf766a8517df0ea).
 
@@ -2940,9 +2940,9 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-high-compression.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-high-compression.lm3&lang=en&ref=main#line-1)
 
-- [`archive\compress_HC_extStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2396)
+- [`archive\compress_HC_extStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2339)
 
-  **Call shape [`LZ4_compress_HC_extStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2396):**
+  **Call shape [`LZ4_compress_HC_extStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2339):**
 
   ```lm2
   archive\lz4\compress_HC_extStateHC(input_stateHC input_src input_dst input_srcSize input_maxDstSize input_compressionLevel)
@@ -2950,13 +2950,13 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4hc.c:1612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1612)
 
-  Source: [lz4hc.h:83](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L83)
+  Source: [lz4hc.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-83) · [LMX adapter: archive.lm2:2323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2323)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_c15dbbceb7724a9e).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
-- [`archive\compress_default`](../../docs/core_catalog/bindings/archive.lm2#L1449)
+- [`archive\compress_default`](../../docs/core_catalog/bindings/archive.lm2#L1352)
 
   Compresses 'srcSize' bytes from buffer 'src' into already allocated 'dst' buffer of size 'dstCapacity'. Compression is guaranteed to succeed if 'dstCapacity' >= LZ4_compressBound(srcSize). It also runs faster, so it's a recommended setting. If the function cannot compress 'src' into a more limited 'dst' budget, compression stops *immediately*, and the function result is zero. In which case, 'dst' content is undefined (invalid).
 
@@ -2964,7 +2964,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
   or 0 if compression fails
   Note : This function is protected against buffer overflow scenarios (never writes outside 'dst' buffer, nor read outside 'source' buffer).
 
-  **Call shape [`LZ4_compress_default`](../../docs/core_catalog/bindings/archive.lm2#L1449):**
+  **Call shape [`LZ4_compress_default`](../../docs/core_catalog/bindings/archive.lm2#L1352):**
 
   ```lm2
   archive\lz4\compress_default(input_src input_dst input_srcSize input_dstCapacity)
@@ -2972,11 +2972,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4.c:1602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1602)
 
-  Source: [lz4.h:181](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L181) · [lz4.h:195](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L195)
+  Source: [lz4.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-181) · [LMX adapter: archive.lm2:1334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1334) · [lz4.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-195) · [LMX adapter: archive.lm2:1334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1334)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_0ca034a42c30754a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_compress_default](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L195)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:195 (lz4: LZ4_compress_default)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-195) · [LMX adapter: archive.lm2:1334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1334)
 
   <a id="scenario-lz4-block-roundtrip"></a>
   **Transfer an LZ4 block with its length**
@@ -3012,11 +3012,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-block-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-block-roundtrip.lm3&lang=en&ref=main#line-1)
 
-- [`archive\compress_fast`](../../docs/core_catalog/bindings/archive.lm2#L1495)
+- [`archive\compress_fast`](../../docs/core_catalog/bindings/archive.lm2#L1398)
 
   Same as LZ4_compress_default(), but allows selection of "acceleration" factor. The larger the acceleration value, the faster the algorithm, but also the lesser the compression. It's a trade-off. It can be fine tuned, with each successive value providing roughly +~3% to speed. An acceleration value of "1" is the same as regular LZ4_compress_default() Values <= 0 will be replaced by LZ4_ACCELERATION_DEFAULT (currently == 1, see LZ4_STATIC_LINKING_ONLY section). Values > LZ4_ACCELERATION_MAX will be replaced by LZ4_ACCELERATION_MAX (currently == 65537, see LZ4_STATIC_LINKING_ONLY section).
 
-  **Call shape [`LZ4_compress_fast`](../../docs/core_catalog/bindings/archive.lm2#L1495):**
+  **Call shape [`LZ4_compress_fast`](../../docs/core_catalog/bindings/archive.lm2#L1398):**
 
   ```lm2
   archive\lz4\compress_fast(input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -3024,15 +3024,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4.c:1583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1583)
 
-  Source: [lz4.h:235](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L235) · [lz4.h:243](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L243)
+  Source: [lz4.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-235) · [LMX adapter: archive.lm2:1381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1381) · [lz4.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-243) · [LMX adapter: archive.lm2:1381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1381)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_b1e0a8d65957c079).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_compress_fast](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L243)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:243 (lz4: LZ4_compress_fast)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-243) · [LMX adapter: archive.lm2:1381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1381)
 
-- [`archive\compress_fast_extState`](../../docs/core_catalog/bindings/archive.lm2#L2415)
+- [`archive\compress_fast_extState`](../../docs/core_catalog/bindings/archive.lm2#L2359)
 
-  **Call shape [`LZ4_compress_fast_extState`](../../docs/core_catalog/bindings/archive.lm2#L2415):**
+  **Call shape [`LZ4_compress_fast_extState`](../../docs/core_catalog/bindings/archive.lm2#L2359):**
 
   ```lm2
   archive\lz4\compress_fast_extState(input_state input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -3040,17 +3040,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4.c:1552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1552)
 
-  Source: [lz4.h:253](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L253)
+  Source: [lz4.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-253) · [LMX adapter: archive.lm2:2343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2343)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_88d9eb840c3b84e6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_compress_fast_extState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L253)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:253 (lz4: LZ4_compress_fast_extState)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-253) · [LMX adapter: archive.lm2:2343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2343)
 
-- [`archive\setCompressionLevel`](../../docs/core_catalog/bindings/archive.lm2#L2109)
+- [`archive\setCompressionLevel`](../../docs/core_catalog/bindings/archive.lm2#L2044)
 
   v1.8.0+ (experimental) It's possible to change compression level between successive invocations of LZ4_compress_HC_continue*() for dynamic adaptation.
 
-  **Call shape [`LZ4_setCompressionLevel`](../../docs/core_catalog/bindings/archive.lm2#L2109):**
+  **Call shape [`LZ4_setCompressionLevel`](../../docs/core_catalog/bindings/archive.lm2#L2044):**
 
   ```lm2
   archive\lz4\setCompressionLevel(input_LZ4_streamHCPtr input_compressionLevel)
@@ -3058,41 +3058,41 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [lz4hc.c:1717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1717)
 
-  Source: [lz4hc.h:333](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L333) · [lz4hc.h:338](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L338)
+  Source: [lz4hc.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-333) · [LMX adapter: archive.lm2:2035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2035) · [lz4hc.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-338) · [LMX adapter: archive.lm2:2035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2035)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_b22312df03c82294).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
-- [`archive\Lzma2Enc_Encode2`](../../docs/core_catalog/bindings/archive.lm2#L4517)
+- [`archive\Lzma2Enc_Encode2`](../../docs/core_catalog/bindings/archive.lm2#L4371)
 
-  **Call shape [`Lzma2Enc_Encode2`](../../docs/core_catalog/bindings/archive.lm2#L4517):**
+  **Call shape [`Lzma2Enc_Encode2`](../../docs/core_catalog/bindings/archive.lm2#L4371):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Enc_Encode2(input_p input_outStream input_outBuf input_outBufSize input_inStream input_inData input_inDataSize input_progress)
   ```
 
-  Source: [Lzma2Enc.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L49)
+  Source: [Lzma2Enc.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-49) · [LMX adapter: archive.lm2:4352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4352)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bbff482c048867b0).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\Lzma86_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5255)
+- [`archive\Lzma86_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5135)
 
-  **Call shape [`Lzma86_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5255):**
+  **Call shape [`Lzma86_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5135):**
 
   ```lm2
   archive\lzma_sdk\Lzma86_Encode(input_dest input_destLen input_src input_srcLen input_level input_dictSize input_filterMode)
   ```
 
-  Source: [Lzma86.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L71)
+  Source: [Lzma86.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-71) · [LMX adapter: archive.lm2:5118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5118)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_85de16af4b40dca2).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\LzmaCompress`](../../docs/core_catalog/bindings/archive.lm2#L6637)
+- [`archive\LzmaCompress`](../../docs/core_catalog/bindings/archive.lm2#L6556)
 
   LzmaCompress ------------
 
@@ -3102,7 +3102,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
   SZ_ERROR_OUTPUT_EOF - output buffer overflow
   SZ_ERROR_THREAD     - errors in multithreading functions (only for Mt version)
 
-  **Call shape [`LzmaCompress`](../../docs/core_catalog/bindings/archive.lm2#L6637):**
+  **Call shape [`LzmaCompress`](../../docs/core_catalog/bindings/archive.lm2#L6556):**
 
   ```lm2
   archive\lzma_sdk\LzmaCompress(input_dest input_destLen input_src input_srcLen input_outProps input_outPropsSize input_level input_dictSize input_lc input_lp input_pb input_fb input_numThreads)
@@ -3177,97 +3177,97 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   </details>
 
-  Source: [LzmaLib.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L28) · [LzmaLib.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L103)
+  Source: [LzmaLib.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-28) · [LMX adapter: archive.lm2:6513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6513) · [LzmaLib.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-103) · [LMX adapter: archive.lm2:6513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6513)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_dbb5fe3d0f1a2708).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\LzmaEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4560)
+- [`archive\LzmaEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4415)
 
-  **Call shape [`LzmaEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4560):**
+  **Call shape [`LzmaEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4415):**
 
   ```lm2
   archive\lzma_sdk\LzmaEnc_Encode(input_p input_outStream input_inStream input_progress input_alloc input_allocBig)
   ```
 
-  Source: [LzmaEnc.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L71)
+  Source: [LzmaEnc.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-71) · [LMX adapter: archive.lm2:4400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4400)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_3c868520d8d317e5).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\LzmaEnc_MemEncode`](../../docs/core_catalog/bindings/archive.lm2#L4624)
+- [`archive\LzmaEnc_MemEncode`](../../docs/core_catalog/bindings/archive.lm2#L4479)
 
-  **Call shape [`LzmaEnc_MemEncode`](../../docs/core_catalog/bindings/archive.lm2#L4624):**
+  **Call shape [`LzmaEnc_MemEncode`](../../docs/core_catalog/bindings/archive.lm2#L4479):**
 
   ```lm2
   archive\lzma_sdk\LzmaEnc_MemEncode(input_p input_dest input_destLen input_src input_srcLen input_writeEndMark input_progress input_alloc input_allocBig)
   ```
 
-  Source: [LzmaEnc.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L73)
+  Source: [LzmaEnc.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-73) · [LMX adapter: archive.lm2:4458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4458)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_20ac83f2ab6dd867).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\LzmaEncode`](../../docs/core_catalog/bindings/archive.lm2#L5151)
+- [`archive\LzmaEncode`](../../docs/core_catalog/bindings/archive.lm2#L5031)
 
-  **Call shape [`LzmaEncode`](../../docs/core_catalog/bindings/archive.lm2#L5151):**
+  **Call shape [`LzmaEncode`](../../docs/core_catalog/bindings/archive.lm2#L5031):**
 
   ```lm2
   archive\lzma_sdk\LzmaEncode(input_dest input_destLen input_src input_srcLen input_props input_propsEncoded input_propsSize input_writeEndMark input_progress input_alloc input_allocBig)
   ```
 
-  Source: [LzmaEnc.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L79) · [LzmaEnc.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L39)
+  Source: [LzmaEnc.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-79) · [LMX adapter: archive.lm2:5005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5005) · [LzmaEnc.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:5005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5005)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_93b2bea978caf310).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\XzEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4680)
+- [`archive\XzEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4537)
 
-  **Call shape [`XzEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4680):**
+  **Call shape [`XzEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4537):**
 
   ```lm2
   archive\lzma_sdk\XzEnc_Encode(input_p input_outStream input_inStream input_progress)
   ```
 
-  Source: [XzEnc.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L53)
+  Source: [XzEnc.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-53) · [LMX adapter: archive.lm2:4526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4526)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_180a177dbb38e2f1).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\Xz_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4805)
+- [`archive\Xz_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4666)
 
-  **Call shape [`Xz_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4805):**
+  **Call shape [`Xz_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4666):**
 
   ```lm2
   archive\lzma_sdk\Xz_Encode(input_outStream input_inStream input_props input_progress)
   ```
 
-  Source: [XzEnc.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L55) · [XzEnc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L41)
+  Source: [XzEnc.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-55) · [LMX adapter: archive.lm2:4654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4654) · [XzEnc.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:4654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4654)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_31b9667a45821fde).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\Xz_EncodeEmpty`](../../docs/core_catalog/bindings/archive.lm2#L4031)
+- [`archive\Xz_EncodeEmpty`](../../docs/core_catalog/bindings/archive.lm2#L4019)
 
-  **Call shape [`Xz_EncodeEmpty`](../../docs/core_catalog/bindings/archive.lm2#L4031):**
+  **Call shape [`Xz_EncodeEmpty`](../../docs/core_catalog/bindings/archive.lm2#L4019):**
 
   ```lm2
   archive\lzma_sdk\Xz_EncodeEmpty(input_outStream)
   ```
 
-  Source: [XzEnc.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L58)
+  Source: [XzEnc.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-58) · [LMX adapter: archive.lm2:4014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4014)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c69014159b831da0).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\zstd\compress`](../../docs/core_catalog/bindings/archive.lm2#L15729)
+- [`archive\zstd\compress`](../../docs/core_catalog/bindings/archive.lm2#L15684)
 
   Compresses `src` content as a single zstd compressed frame into already allocated `dst`. NOTE: Providing `dstCapacity >= ZSTD_compressBound(srcSize)` guarantees that zstd will have enough space to successfully compress the data.
 
@@ -3294,7 +3294,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-  **Call shape [`ZSTD_compress`](../../docs/core_catalog/bindings/archive.lm2#L15729):**
+  **Call shape [`ZSTD_compress`](../../docs/core_catalog/bindings/archive.lm2#L15684):**
 
   ```lm2
   archive\zstd\compress(input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
@@ -3302,20 +3302,20 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:29049](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29049)
 
-  Source: [zstd.h:154](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L154) · [zstd.h:160](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L160)
+  Source: [zstd.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-154) · [LMX adapter: archive.lm2:15666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15666) · [zstd.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-160) · [LMX adapter: archive.lm2:15666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15666)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_401975d9a2ff1e21).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_compress](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L160)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:160 (zstd: ZSTD_compress)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-160) · [LMX adapter: archive.lm2:15666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15666)
 
-- [`archive\zstd\compress2`](../../docs/core_catalog/bindings/archive.lm2#L14777)
+- [`archive\zstd\compress2`](../../docs/core_catalog/bindings/archive.lm2#L14705)
 
   Behave the same as ZSTD_compressCCtx(), but compression parameters are set using the advanced API. (note that this entry point doesn't even expose a compression level parameter).
 
   **Result:** : compressed size written into `dst` (<= `dstCapacity),
   or an error code if it fails (which can be tested using ZSTD_isError()).
 
-  **Call shape [`ZSTD_compress2`](../../docs/core_catalog/bindings/archive.lm2#L14777):**
+  **Call shape [`ZSTD_compress2`](../../docs/core_catalog/bindings/archive.lm2#L14705):**
 
   ```lm2
   archive\zstd\compress2(input_cctx input_dst input_dstCapacity input_src input_srcSize)
@@ -3330,11 +3330,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:30179](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-30179)
 
-  Source: [zstd.h:637](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L637) · [zstd.h:649](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L649)
+  Source: [zstd.h:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-637) · [LMX adapter: archive.lm2:14687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14687) · [zstd.h:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-649) · [LMX adapter: archive.lm2:14687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14687)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_3168cdfe9fad46f0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_compress2](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L649)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:649 (zstd: ZSTD_compress2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-649) · [LMX adapter: archive.lm2:14687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14687)
 
 - [`archive\compressBlock`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_fa9b04f6f2324929)
 
@@ -3342,17 +3342,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:28426](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-28426)
 
-  Source: [zstd.h:3285](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3285)
+  Source: [zstd.h:3285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3285) · [LMX description: archives_zstd.lmx:123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-123)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_fa9b04f6f2324929).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_compressBlock](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3285)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3285 (zstd: ZSTD_compressBlock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3285) · [LMX description: archives_zstd.lmx:123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-123)
 
-- [`archive\compressCCtx`](../../docs/core_catalog/bindings/archive.lm2#L14828)
+- [`archive\compressCCtx`](../../docs/core_catalog/bindings/archive.lm2#L14756)
 
   Same as ZSTD_compress(), using an explicit ZSTD_CCtx. Important : in order to mirror `ZSTD_compress()` behavior, this function compresses at the requested compression level, __ignoring any other advanced parameter__ . If any advanced parameter was set using the advanced API, they will all be reset. Only @compressionLevel remains.
 
-  **Call shape [`ZSTD_compressCCtx`](../../docs/core_catalog/bindings/archive.lm2#L14828):**
+  **Call shape [`ZSTD_compressCCtx`](../../docs/core_catalog/bindings/archive.lm2#L14756):**
 
   ```lm2
   archive\zstd\compressCCtx(input_cctx input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
@@ -3360,11 +3360,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:29039](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29039)
 
-  Source: [zstd.h:306](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L306) · [zstd.h:314](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L314)
+  Source: [zstd.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-306) · [LMX adapter: archive.lm2:14738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14738) · [zstd.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-314) · [LMX adapter: archive.lm2:14738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14738)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4d2b4f8b1c29abc9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_compressCCtx](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L314)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:314 (zstd: ZSTD_compressCCtx)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-314) · [LMX adapter: archive.lm2:14738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14738)
 
   <a id="scenario-zstd-reuse-context"></a>
   **Reuse one context for different messages**
@@ -3388,7 +3388,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
           int: failed 0
           int: i 0
           while: i < 2
-              const_char_ptr: message @first[0]
+              @char: message @first[0]
               size_t: messageSize length(first)
               if: i = 1
                   message := @second[0]
@@ -3415,13 +3415,13 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.lm3&lang=en&ref=main#line-1)
 
-- [`archive\compressSequences`](../../docs/core_catalog/bindings/archive.lm2#L14909)
+- [`archive\compressSequences`](../../docs/core_catalog/bindings/archive.lm2#L14839)
 
   Compress an array of ZSTD_Sequence, associated with @src buffer, into dst. contains the entire input (not just the literals). If @srcSize > sum(sequence.length), the remaining bytes are considered all literals If a dictionary is included, then the cctx should reference the dict (see: ZSTD_CCtx_refCDict(), ZSTD_CCtx_loadDictionary(), etc.). The entire source is compressed into a single frame.
 
   **Result:** : final compressed size, or a ZSTD error code.
 
-  **Call shape [`ZSTD_compressSequences`](../../docs/core_catalog/bindings/archive.lm2#L14909):**
+  **Call shape [`ZSTD_compressSequences`](../../docs/core_catalog/bindings/archive.lm2#L14839):**
 
   ```lm2
   archive\zstd\compressSequences(input_cctx input_dst input_dstCapacity input_inSeqs input_inSeqsSize input_src input_srcSize)
@@ -3464,19 +3464,19 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:30679](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-30679)
 
-  Source: [zstd.h:1712](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1712) · [zstd.h:1749](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1749)
+  Source: [zstd.h:1712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1712) · [LMX adapter: archive.lm2:14816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14816) · [zstd.h:1749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1749) · [LMX adapter: archive.lm2:14816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14816)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6f432648a70fbf44).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_compressSequences](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1749)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1749 (zstd: ZSTD_compressSequences)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1749) · [LMX adapter: archive.lm2:14816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14816)
 
-- [`archive\compressSequencesAndLiterals`](../../docs/core_catalog/bindings/archive.lm2#L14882)
+- [`archive\compressSequencesAndLiterals`](../../docs/core_catalog/bindings/archive.lm2#L14811)
 
   This is a variant of ZSTD_compressSequences() which, instead of receiving (src,srcSize) as input parameter, receives (literals,litSize), aka all the literals, already extracted and laid out into a single continuous buffer. This can be useful if the process generating the sequences also happens to generate the buffer of literals, thus skipping an extraction + caching stage.
 
   **Result:** : final compressed size, or a ZSTD error code.
 
-  **Call shape [`ZSTD_compressSequencesAndLiterals`](../../docs/core_catalog/bindings/archive.lm2#L14882):**
+  **Call shape [`ZSTD_compressSequencesAndLiterals`](../../docs/core_catalog/bindings/archive.lm2#L14811):**
 
   ```lm2
   archive\zstd\compressSequencesAndLiterals(input_cctx input_dst input_dstCapacity input_inSeqs input_nbSequences input_literals input_litSize input_litBufCapacity input_decompressedSize)
@@ -3495,11 +3495,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:31706](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-31706)
 
-  Source: [zstd.h:1755](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1755) · [zstd.h:1776](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1776)
+  Source: [zstd.h:1755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1755) · [LMX adapter: archive.lm2:14784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14784) · [zstd.h:1776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1776) · [LMX adapter: archive.lm2:14784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14784)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_35a5ef2b5d261329).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_compressSequencesAndLiterals](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1776)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1776 (zstd: ZSTD_compressSequencesAndLiterals)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1776) · [LMX adapter: archive.lm2:14784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14784)
 
 - [`archive\compress_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c95e85baefd4e85b)
 
@@ -3507,11 +3507,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:28993](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-28993)
 
-  Source: [zstd.h:2067](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2067)
+  Source: [zstd.h:2067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2067) · [LMX description: archives_zstd.lmx:133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-133)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c95e85baefd4e85b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_compress_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2067)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2067 (zstd: ZSTD_compress_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2067) · [LMX description: archives_zstd.lmx:133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-133)
 
 - [`archive\generateSequences`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_90803b6c8419d2ee)
 
@@ -3519,17 +3519,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [zstd.c:27050](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-27050)
 
-  Source: [zstd.h:1695](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1695) · [zstd.c:6089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L6089)
+  Source: [zstd.h:1695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1695) · [LMX description: archives_zstd.lmx:196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-196) · [zstd.c:6089](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-6089)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_90803b6c8419d2ee).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_generateSequences](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1695)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1695 (zstd: ZSTD_generateSequences)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1695) · [LMX description: archives_zstd.lmx:196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-196)
 
-- [`archive\compress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12570)
+- [`archive\compress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12577)
 
   =========================================================================== Compresses the source buffer into the destination buffer. The level parameter has the same meaning as in deflateInit. sourceLen is the byte length of the source buffer. Upon entry, destLen is the total size of the destination buffer, which must be at least 0.1% larger than sourceLen plus 12 bytes. Upon exit, destLen is the actual size of the compressed buffer.
 
-  **Call shape [`compress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12570):**
+  **Call shape [`compress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12577):**
 
   ```lm2
   archive\zlib\compress2_z(input_dest input_destLen input_source input_sourceLen input_level)
@@ -3548,15 +3548,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [compress.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-24)
 
-  Source: [compress.c:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/compress.c#L11) · [zlib.h:1295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1295)
+  Source: [compress.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-11) · [zlib.h:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1295) · [LMX adapter: archive.lm2:12560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12560)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_8efb72d423249d2d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
-- [`archive\compress_z`](../../docs/core_catalog/bindings/archive.lm2#L12541)
+- [`archive\compress_z`](../../docs/core_catalog/bindings/archive.lm2#L12547)
 
-  **Call shape [`compress_z`](../../docs/core_catalog/bindings/archive.lm2#L12541):**
+  **Call shape [`compress_z`](../../docs/core_catalog/bindings/archive.lm2#L12547):**
 
   ```lm2
   archive\zlib\compress_z(input_dest input_destLen input_source input_sourceLen)
@@ -3564,97 +3564,97 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [compress.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-77)
 
-  Source: [zlib.h:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1277)
+  Source: [zlib.h:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1277) · [LMX adapter: archive.lm2:12536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_a9a44b5bf4e2afda).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
-- [`archive\compress`](../../docs/core_catalog/bindings/archive.lm2#L9844)
+- [`archive\compress`](../../docs/core_catalog/bindings/archive.lm2#L9838)
 
-  **Call shape [`compress`](../../docs/core_catalog/bindings/archive.lm2#L9844):**
+  **Call shape [`compress`](../../docs/core_catalog/bindings/archive.lm2#L9838):**
 
   ```lm2
   archive\miniz\compress(input_pDest input_pDest_len input_pSource input_source_len)
   ```
 
-  **Implementation in header:** [miniz.h:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-526)
+  **Implementation in header:** [miniz.h:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-526) · [LMX adapter: archive.lm2:9827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827)
 
-  Source: [miniz.h:526](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L526)
+  Source: [miniz.h:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-526) · [LMX adapter: archive.lm2:9827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_bc952607fe3b0677).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: compress](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L526)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:526 (miniz: compress)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-526) · [LMX adapter: archive.lm2:9827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827)
 
-- [`archive\compress2`](../../docs/core_catalog/bindings/archive.lm2#L9888)
+- [`archive\compress2`](../../docs/core_catalog/bindings/archive.lm2#L9883)
 
-  **Call shape [`compress2`](../../docs/core_catalog/bindings/archive.lm2#L9888):**
+  **Call shape [`compress2`](../../docs/core_catalog/bindings/archive.lm2#L9883):**
 
   ```lm2
   archive\miniz\compress2(input_pDest input_pDest_len input_pSource input_source_len input_level)
   ```
 
-  **Implementation in header:** [miniz.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-530)
+  **Implementation in header:** [miniz.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-530) · [LMX adapter: archive.lm2:9869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9869)
 
-  Source: [miniz.h:530](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L530)
+  Source: [miniz.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-530) · [LMX adapter: archive.lm2:9869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9869)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_a4ba37a309eadc2d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: compress2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L530)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:530 (miniz: compress2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-530) · [LMX adapter: archive.lm2:9869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9869)
 
-- [`archive\deflate`](../../docs/core_catalog/bindings/archive.lm2#L8692)
+- [`archive\deflate`](../../docs/core_catalog/bindings/archive.lm2#L8618)
 
-  **Call shape [`deflate`](../../docs/core_catalog/bindings/archive.lm2#L8692):**
+  **Call shape [`deflate`](../../docs/core_catalog/bindings/archive.lm2#L8618):**
 
   ```lm2
   archive\miniz\deflate(input_pStream input_flush)
   ```
 
-  **Implementation in header:** [miniz.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-514)
+  **Implementation in header:** [miniz.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-514) · [LMX adapter: archive.lm2:8609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609)
 
-  Source: [miniz.h:514](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L514) · [miniz.h:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L514)
+  Source: [miniz.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-514) · [LMX adapter: archive.lm2:8609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609) · [miniz.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-514) · [LMX adapter: archive.lm2:8609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_c49669106104b040).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: deflate](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L514)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:514 (miniz: deflate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-514) · [LMX adapter: archive.lm2:8609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609)
 
-- [`archive\uncompress`](../../docs/core_catalog/bindings/archive.lm2#L9870)
+- [`archive\uncompress`](../../docs/core_catalog/bindings/archive.lm2#L9864)
 
-  **Call shape [`uncompress`](../../docs/core_catalog/bindings/archive.lm2#L9870):**
+  **Call shape [`uncompress`](../../docs/core_catalog/bindings/archive.lm2#L9864):**
 
   ```lm2
   archive\miniz\uncompress(input_pDest input_pDest_len input_pSource input_source_len)
   ```
 
-  **Implementation in header:** [miniz.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-567)
+  **Implementation in header:** [miniz.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-567) · [LMX adapter: archive.lm2:9827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827)
 
-  Source: [miniz.h:567](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L567)
+  Source: [miniz.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-567) · [LMX adapter: archive.lm2:9827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_604230d50754f693).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: uncompress](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L567)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:567 (miniz: uncompress)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-567) · [LMX adapter: archive.lm2:9827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827)
 
-- [`archive\uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9921)
+- [`archive\uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9917)
 
-  **Call shape [`uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9921):**
+  **Call shape [`uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9917):**
 
   ```lm2
   archive\miniz\uncompress2(input_pDest input_pDest_len input_pSource input_pSource_len)
   ```
 
-  **Implementation in header:** [miniz.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-572)
+  **Implementation in header:** [miniz.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-572) · [LMX adapter: archive.lm2:9898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9898)
 
-  Source: [miniz.h:572](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L572)
+  Source: [miniz.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-572) · [LMX adapter: archive.lm2:9898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_33dafdf976016d37).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: uncompress2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L572)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:572 (miniz: uncompress2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-572) · [LMX adapter: archive.lm2:9898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9898)
 
-- [`archive\mz_compress`](../../docs/core_catalog/bindings/archive.lm2#L9853)
+- [`archive\mz_compress`](../../docs/core_catalog/bindings/archive.lm2#L9847)
 
   Returns MZ_OK on success, or one of the error codes from mz_deflate() on failure.
 
-  **Call shape [`mz_compress`](../../docs/core_catalog/bindings/archive.lm2#L9853):**
+  **Call shape [`mz_compress`](../../docs/core_catalog/bindings/archive.lm2#L9847):**
 
   ```lm2
   archive\miniz\mz_compress(input_pDest input_pDest_len input_pSource input_source_len)
@@ -3662,15 +3662,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-348)
 
-  Source: [miniz.h:401](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L401) · [miniz.h:402](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L402)
+  Source: [miniz.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-401) · [LMX adapter: archive.lm2:9827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827) · [miniz.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-402) · [LMX adapter: archive.lm2:9827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_72023918e9f80a10).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_compress](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L402)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:402 (miniz: mz_compress)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-402) · [LMX adapter: archive.lm2:9827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827)
 
-- [`archive\mz_compress2`](../../docs/core_catalog/bindings/archive.lm2#L9897)
+- [`archive\mz_compress2`](../../docs/core_catalog/bindings/archive.lm2#L9893)
 
-  **Call shape [`mz_compress2`](../../docs/core_catalog/bindings/archive.lm2#L9897):**
+  **Call shape [`mz_compress2`](../../docs/core_catalog/bindings/archive.lm2#L9893):**
 
   ```lm2
   archive\miniz\mz_compress2(input_pDest input_pDest_len input_pSource input_source_len input_level)
@@ -3678,17 +3678,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-318)
 
-  Source: [miniz.h:403](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L403)
+  Source: [miniz.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-403) · [LMX adapter: archive.lm2:9869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9869)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_555c2ee30d704c4f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_compress2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L403)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:403 (miniz: mz_compress2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-403) · [LMX adapter: archive.lm2:9869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9869)
 
-- [`archive\mz_deflate`](../../docs/core_catalog/bindings/archive.lm2#L8713)
+- [`archive\mz_deflate`](../../docs/core_catalog/bindings/archive.lm2#L8640)
 
   MZ_BUF_ERROR if no forward progress is possible because the input and/or output buffers are empty. (Fill up the input buffer or free up some output space and try again.)
 
-  **Call shape [`mz_deflate`](../../docs/core_catalog/bindings/archive.lm2#L8713):**
+  **Call shape [`mz_deflate`](../../docs/core_catalog/bindings/archive.lm2#L8640):**
 
   ```lm2
   archive\miniz\mz_deflate(input_pStream input_flush)
@@ -3696,17 +3696,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-241)
 
-  Source: [miniz.h:388](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L388) · [miniz.h:389](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L389)
+  Source: [miniz.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-388) · [LMX adapter: archive.lm2:8609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609) · [miniz.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-389) · [LMX adapter: archive.lm2:8609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_40d79121165e2875).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_deflate](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L389)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:389 (miniz: mz_deflate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-389) · [LMX adapter: archive.lm2:8609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609)
 
-- [`archive\mz_uncompress`](../../docs/core_catalog/bindings/archive.lm2#L9862)
+- [`archive\mz_uncompress`](../../docs/core_catalog/bindings/archive.lm2#L9856)
 
   Returns MZ_OK on success, or one of the error codes from mz_inflate() on failure.
 
-  **Call shape [`mz_uncompress`](../../docs/core_catalog/bindings/archive.lm2#L9862):**
+  **Call shape [`mz_uncompress`](../../docs/core_catalog/bindings/archive.lm2#L9856):**
 
   ```lm2
   archive\miniz\mz_uncompress(input_pDest input_pDest_len input_pSource input_source_len)
@@ -3714,15 +3714,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-592)
 
-  Source: [miniz.h:442](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L442) · [miniz.h:443](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L443)
+  Source: [miniz.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-442) · [LMX adapter: archive.lm2:9827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827) · [miniz.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-443) · [LMX adapter: archive.lm2:9827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_a6632eacde0ce3b4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_uncompress](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L443)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:443 (miniz: mz_uncompress)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-443) · [LMX adapter: archive.lm2:9827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827)
 
-- [`archive\mz_uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9913)
+- [`archive\mz_uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9909)
 
-  **Call shape [`mz_uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9913):**
+  **Call shape [`mz_uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9909):**
 
   ```lm2
   archive\miniz\mz_uncompress2(input_pDest input_pDest_len input_pSource input_pSource_len)
@@ -3730,17 +3730,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz.c:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-561)
 
-  Source: [miniz.h:444](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L444)
+  Source: [miniz.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-444) · [LMX adapter: archive.lm2:9898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_7b92bb30ed781088).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_uncompress2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L444)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:444 (miniz: mz_uncompress2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-444) · [LMX adapter: archive.lm2:9898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9898)
 
-- [`archive\tdefl_compress`](../../docs/core_catalog/bindings/archive.lm2#L9771)
+- [`archive\tdefl_compress`](../../docs/core_catalog/bindings/archive.lm2#L9758)
 
   Compresses a block of data, consuming as much of the specified input buffer as possible, and writing as much compressed data to the specified output buffer as possible.
 
-  **Call shape [`tdefl_compress`](../../docs/core_catalog/bindings/archive.lm2#L9771):**
+  **Call shape [`tdefl_compress`](../../docs/core_catalog/bindings/archive.lm2#L9758):**
 
   ```lm2
   archive\miniz\tdefl_compress(input_d input_pIn_buf input_pIn_buf_size input_pOut_buf input_pOut_buf_size input_flush)
@@ -3748,17 +3748,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz_tdef.c:1266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1266)
 
-  Source: [miniz_tdef.h:171](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L171) · [miniz_tdef.h:172](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L172)
+  Source: [miniz_tdef.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-171) · [LMX adapter: archive.lm2:9739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9739) · [miniz_tdef.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-172) · [LMX adapter: archive.lm2:9739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9739)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_0b5571d1266fa001).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compress](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L172)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_tdef.h:172 (miniz: tdefl_compress)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-172) · [LMX adapter: archive.lm2:9739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9739)
 
-- [`archive\tdefl_compress_buffer`](../../docs/core_catalog/bindings/archive.lm2#L9788)
+- [`archive\tdefl_compress_buffer`](../../docs/core_catalog/bindings/archive.lm2#L9777)
 
   tdefl_compress_buffer() always consumes the entire input buffer.
 
-  **Call shape [`tdefl_compress_buffer`](../../docs/core_catalog/bindings/archive.lm2#L9788):**
+  **Call shape [`tdefl_compress_buffer`](../../docs/core_catalog/bindings/archive.lm2#L9777):**
 
   ```lm2
   archive\miniz\tdefl_compress_buffer(input_d input_pIn_buf input_in_buf_size input_flush)
@@ -3766,17 +3766,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz_tdef.c:1334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1334)
 
-  Source: [miniz_tdef.h:175](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L175) · [miniz_tdef.h:176](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L176)
+  Source: [miniz_tdef.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-175) · [LMX adapter: archive.lm2:9763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9763) · [miniz_tdef.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-176) · [LMX adapter: archive.lm2:9763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9763)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_d0fc3ca227724ffa).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compress_buffer](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L176)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_tdef.h:176 (miniz: tdefl_compress_buffer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-176) · [LMX adapter: archive.lm2:9763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9763)
 
-- [`archive\tdefl_compress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8647)
+- [`archive\tdefl_compress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8570)
 
   The caller must free() the returned block when it's no longer needed.
 
-  **Call shape [`tdefl_compress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8647):**
+  **Call shape [`tdefl_compress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8570):**
 
   ```lm2
   archive\miniz\tdefl_compress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
@@ -3784,11 +3784,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz_tdef.c:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1433)
 
-  Source: [miniz_tdef.h:55](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L55) · [miniz_tdef.h:56](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L56)
+  Source: [miniz_tdef.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-55) · [LMX adapter: archive.lm2:8555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8555) · [miniz_tdef.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-56) · [LMX adapter: archive.lm2:8555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8555)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_62a1477e58e0e8d6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compress_mem_to_heap](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L56)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_tdef.h:56 (miniz: tdefl_compress_mem_to_heap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-56) · [LMX adapter: archive.lm2:8555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8555)
 
   <a id="scenario-miniz-raw-deflate"></a>
   **Compress a raw DEFLATE stream**
@@ -3826,11 +3826,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-raw-deflate.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-raw-deflate.lm3&lang=en&ref=main#line-1)
 
-- [`archive\tdefl_compress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8897)
+- [`archive\tdefl_compress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8836)
 
   Returns 0 on failure.
 
-  **Call shape [`tdefl_compress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8897):**
+  **Call shape [`tdefl_compress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8836):**
 
   ```lm2
   archive\miniz\tdefl_compress_mem_to_mem(input_pOut_buf input_out_buf_len input_pSrc_buf input_src_buf_len input_flags)
@@ -3838,17 +3838,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz_tdef.c:1448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1448)
 
-  Source: [miniz_tdef.h:59](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L59) · [miniz_tdef.h:60](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L60)
+  Source: [miniz_tdef.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-59) · [LMX adapter: archive.lm2:8821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8821) · [miniz_tdef.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-60) · [LMX adapter: archive.lm2:8821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8821)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_ac070b74ea31a6c0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compress_mem_to_mem](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L60)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_tdef.h:60 (miniz: tdefl_compress_mem_to_mem)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-60) · [LMX adapter: archive.lm2:8821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8821)
 
-- [`archive\tdefl_compress_mem_to_output`](../../docs/core_catalog/bindings/archive.lm2#L8678)
+- [`archive\tdefl_compress_mem_to_output`](../../docs/core_catalog/bindings/archive.lm2#L8604)
 
   tdefl_compress_mem_to_output() compresses a block to an output stream. The above helpers use this function internally.
 
-  **Call shape [`tdefl_compress_mem_to_output`](../../docs/core_catalog/bindings/archive.lm2#L8678):**
+  **Call shape [`tdefl_compress_mem_to_output`](../../docs/core_catalog/bindings/archive.lm2#L8604):**
 
   ```lm2
   archive\miniz\tdefl_compress_mem_to_output(input_pBuf input_buf_len input_pPut_buf_func input_pPut_buf_user input_flags)
@@ -3856,11 +3856,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz_tdef.c:1386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1386)
 
-  Source: [miniz_tdef.h:78](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L78) · [miniz_tdef.h:79](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L79)
+  Source: [miniz_tdef.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-78) · [LMX adapter: archive.lm2:8587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8587) · [miniz_tdef.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-79) · [LMX adapter: archive.lm2:8587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8587)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_f3be2dd189ecc18e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compress_mem_to_output](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L79)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_tdef.h:79 (miniz: tdefl_compress_mem_to_output)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-79) · [LMX adapter: archive.lm2:8587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8587)
 
 - [`archive\tdefl_get_prev_return_status`](../../docs/core_catalog/bindings/archive.lm2#L10377)
 
@@ -3872,17 +3872,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [miniz_tdef.c:1376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1376)
 
-  Source: [miniz_tdef.h:178](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L178)
+  Source: [miniz_tdef.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-178) · [LMX adapter: archive.lm2:10371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10371)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_cb94c40d311a2973).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_get_prev_return_status](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L178)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_tdef.h:178 (miniz: tdefl_get_prev_return_status)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-178) · [LMX adapter: archive.lm2:10371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10371)
 
-- [`archive\uncompress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12525)
+- [`archive\uncompress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12531)
 
   =========================================================================== Decompresses the source buffer into the destination buffer. *sourceLen is the byte length of the source buffer.
 
-  **Call shape [`uncompress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12525):**
+  **Call shape [`uncompress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12531):**
 
   ```lm2
   archive\zlib\uncompress2_z(input_dest input_destLen input_source input_sourceLen)
@@ -3904,15 +3904,15 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [uncompr.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-29)
 
-  Source: [uncompr.c:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/uncompr.c#L11) · [zlib.h:1341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1341)
+  Source: [uncompr.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-11) · [zlib.h:1341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1341) · [LMX adapter: archive.lm2:12516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12516)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_20877c6265cc66a2).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
-- [`archive\uncompress_z`](../../docs/core_catalog/bindings/archive.lm2#L12549)
+- [`archive\uncompress_z`](../../docs/core_catalog/bindings/archive.lm2#L12555)
 
-  **Call shape [`uncompress_z`](../../docs/core_catalog/bindings/archive.lm2#L12549):**
+  **Call shape [`uncompress_z`](../../docs/core_catalog/bindings/archive.lm2#L12555):**
 
   ```lm2
   archive\zlib\uncompress_z(input_dest input_destLen input_source input_sourceLen)
@@ -3920,129 +3920,129 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [uncompr.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-92)
 
-  Source: [zlib.h:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1321)
+  Source: [zlib.h:1321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1321) · [LMX adapter: archive.lm2:12536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_dbaa616433522d1d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
-- [`archive\z7_BranchConvSt_X86_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5109)
+- [`archive\z7_BranchConvSt_X86_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4988)
 
-  **Call shape [`z7_BranchConvSt_X86_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5109):**
+  **Call shape [`z7_BranchConvSt_X86_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4988):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConvSt_X86_Enc(input_data input_size input_pc input_state)
   ```
 
-  Source: [Bra.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L28)
+  Source: [Bra.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-28) · [LMX adapter: archive.lm2:4967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4967)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b3f194cd65c394fe).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\z7_BranchConv_ARM64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5001)
+- [`archive\z7_BranchConv_ARM64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4866)
 
-  **Call shape [`z7_BranchConv_ARM64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5001):**
+  **Call shape [`z7_BranchConv_ARM64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4866):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_ARM64_Enc(input_data input_size input_pc)
   ```
 
-  Source: [Bra.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L34)
+  Source: [Bra.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-34) · [LMX adapter: archive.lm2:4848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4848)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a2cf273a70493174).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\z7_BranchConv_ARMT_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5015)
+- [`archive\z7_BranchConv_ARMT_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4882)
 
-  **Call shape [`z7_BranchConv_ARMT_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5015):**
+  **Call shape [`z7_BranchConv_ARMT_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4882):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_ARMT_Enc(input_data input_size input_pc)
   ```
 
-  Source: [Bra.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L36)
+  Source: [Bra.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-36) · [LMX adapter: archive.lm2:4848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4848)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_1e5db40db9c4326a).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\z7_BranchConv_ARM_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5029)
+- [`archive\z7_BranchConv_ARM_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4898)
 
-  **Call shape [`z7_BranchConv_ARM_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5029):**
+  **Call shape [`z7_BranchConv_ARM_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4898):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_ARM_Enc(input_data input_size input_pc)
   ```
 
-  Source: [Bra.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L35)
+  Source: [Bra.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-35) · [LMX adapter: archive.lm2:4848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4848)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_6af1ada2d827e494).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\z7_BranchConv_IA64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5043)
+- [`archive\z7_BranchConv_IA64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4914)
 
-  **Call shape [`z7_BranchConv_IA64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5043):**
+  **Call shape [`z7_BranchConv_IA64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4914):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_IA64_Enc(input_data input_size input_pc)
   ```
 
-  Source: [Bra.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L39)
+  Source: [Bra.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-39) · [LMX adapter: archive.lm2:4848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4848)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c5f45196498a6485).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\z7_BranchConv_PPC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5057)
+- [`archive\z7_BranchConv_PPC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4930)
 
-  **Call shape [`z7_BranchConv_PPC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5057):**
+  **Call shape [`z7_BranchConv_PPC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4930):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_PPC_Enc(input_data input_size input_pc)
   ```
 
-  Source: [Bra.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L37)
+  Source: [Bra.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-37) · [LMX adapter: archive.lm2:4848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4848)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_28c433a141d7c620).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\z7_BranchConv_RISCV_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5071)
+- [`archive\z7_BranchConv_RISCV_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4946)
 
-  **Call shape [`z7_BranchConv_RISCV_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5071):**
+  **Call shape [`z7_BranchConv_RISCV_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4946):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_RISCV_Enc(input_data input_size input_pc)
   ```
 
-  Source: [Bra.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L40)
+  Source: [Bra.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-40) · [LMX adapter: archive.lm2:4848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4848)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_10658db91cc58661).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\z7_BranchConv_SPARC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5085)
+- [`archive\z7_BranchConv_SPARC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4962)
 
-  **Call shape [`z7_BranchConv_SPARC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5085):**
+  **Call shape [`z7_BranchConv_SPARC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4962):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_SPARC_Enc(input_data input_size input_pc)
   ```
 
-  Source: [Bra.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L38)
+  Source: [Bra.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-38) · [LMX adapter: archive.lm2:4848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4848)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_eaa9173fe6d60cde).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
-- [`archive\zlib\compress`](../../docs/core_catalog/bindings/archive.lm2#L12473)
+- [`archive\zlib\compress`](../../docs/core_catalog/bindings/archive.lm2#L12478)
 
   The following utility functions are implemented on top of the basic stream-oriented functions. To simplify the interface, some default options are assumed (compression level and memory usage, standard memory allocation functions). The source code of these utility functions can be modified if you need special options. The _z versions of the functions use the size_t type for lengths. Note that a long is 32 bits on Windows.
 
-  **Call shape [`compress`](../../docs/core_catalog/bindings/archive.lm2#L12473):**
+  **Call shape [`compress`](../../docs/core_catalog/bindings/archive.lm2#L12478):**
 
   ```lm2
   archive\zlib\compress(input_dest input_destLen input_source input_sourceLen)
@@ -4050,17 +4050,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [compress.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-82)
 
-  Source: [zlib.h:1266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1266) · [zlib.h:1275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1275)
+  Source: [zlib.h:1266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1266) · [LMX adapter: archive.lm2:12463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12463) · [zlib.h:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1275) · [LMX adapter: archive.lm2:12463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12463)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_f8a226c7916c7675).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
-- [`archive\zlib\compress2`](../../docs/core_catalog/bindings/archive.lm2#L12505)
+- [`archive\zlib\compress2`](../../docs/core_catalog/bindings/archive.lm2#L12511)
 
   Compresses the source buffer into the destination buffer. sourceLen is the byte length of the source buffer. Upon entry, destLen is the total size of the destination buffer, which must be at least the value returned by compressBound(sourceLen). Upon exit, destLen is the actual size of the compressed data. compress() is equivalent to compress2() with a level parameter of Z_DEFAULT_COMPRESSION.
 
-  **Call shape [`compress2`](../../docs/core_catalog/bindings/archive.lm2#L12505):**
+  **Call shape [`compress2`](../../docs/core_catalog/bindings/archive.lm2#L12511):**
 
   ```lm2
   archive\zlib\compress2(input_dest input_destLen input_source input_sourceLen input_level)
@@ -4077,7 +4077,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [compress.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-67)
 
-  Source: [zlib.h:1279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1279) · [zlib.h:1292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1292)
+  Source: [zlib.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1279) · [LMX adapter: archive.lm2:12493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12493) · [zlib.h:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1292) · [LMX adapter: archive.lm2:12493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12493)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_0732eecb50673d02).
 
@@ -4122,11 +4122,11 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-message-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-message-roundtrip.lm3&lang=en&ref=main#line-1)
 
-- [`archive\zlib\deflate`](../../docs/core_catalog/bindings/archive.lm2#L12803)
+- [`archive\zlib\deflate`](../../docs/core_catalog/bindings/archive.lm2#L12817)
 
   ZEXTERN int ZEXPORT deflateInit(z_streamp strm, int level);
 
-  **Call shape [`deflate`](../../docs/core_catalog/bindings/archive.lm2#L12803):**
+  **Call shape [`deflate`](../../docs/core_catalog/bindings/archive.lm2#L12817):**
 
   ```lm2
   archive\zlib\deflate(input_strm input_flush)
@@ -4157,17 +4157,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [deflate.c:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-1000)
 
-  Source: [zlib.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L231) · [zlib.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L254)
+  Source: [zlib.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-231) · [LMX adapter: archive.lm2:12808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12808) · [zlib.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-254) · [LMX adapter: archive.lm2:12808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12808)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_7ab0247d4e073e7f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
-- [`archive\zlib\uncompress`](../../docs/core_catalog/bindings/archive.lm2#L12483)
+- [`archive\zlib\uncompress`](../../docs/core_catalog/bindings/archive.lm2#L12488)
 
   compressBound() returns an upper bound on the compressed size after compress() or compress2() on sourceLen bytes. It would be used before a compress() or compress2() call to allocate the destination buffer.
 
-  **Call shape [`uncompress`](../../docs/core_catalog/bindings/archive.lm2#L12483):**
+  **Call shape [`uncompress`](../../docs/core_catalog/bindings/archive.lm2#L12488):**
 
   ```lm2
   archive\zlib\uncompress(input_dest input_destLen input_source input_sourceLen)
@@ -4175,17 +4175,17 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [uncompr.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-97)
 
-  Source: [zlib.h:1313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1313) · [zlib.h:1319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1319)
+  Source: [zlib.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1313) · [LMX adapter: archive.lm2:12463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12463) · [zlib.h:1319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1319) · [LMX adapter: archive.lm2:12463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12463)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_1b2367fd3fbb099e).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
-- [`archive\zlib\uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L12453)
+- [`archive\zlib\uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L12458)
 
   Decompresses the source buffer into the destination buffer. sourceLen is the byte length of the source buffer. On entry, *destLen is the total size of the destination buffer, which must be large enough to hold the entire uncompressed data. (The size of the uncompressed data must have been saved previously by the compressor and transmitted to the decompressor by some mechanism outside the scope of this compression library.) On exit, *destLen is the actual size of the uncompressed data.
 
-  **Call shape [`uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L12453):**
+  **Call shape [`uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L12458):**
 
   ```lm2
   archive\zlib\uncompress2(input_dest input_destLen input_source input_sourceLen)
@@ -4204,7 +4204,7 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
   **C implementation:** [uncompr.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-83)
 
-  Source: [zlib.h:1323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1323) · [zlib.h:1339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1339)
+  Source: [zlib.h:1323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1323) · [LMX adapter: archive.lm2:12444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12444) · [zlib.h:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1339) · [LMX adapter: archive.lm2:12444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12444)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_fd975ff62d3200b7).
 

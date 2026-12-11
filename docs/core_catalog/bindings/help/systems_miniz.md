@@ -9,7 +9,7 @@ Compute CRC-32 before archiving the nine ASCII bytes `123456789`. Start a new se
 
 ```lm2
 ZipChecksum:
-    const_uchar_ptr: bytes
+    const: @uchar: bytes
     return: archive\miniz\mz_ulong
     run:
         archive\miniz\mz_ulong: initial 0
@@ -46,7 +46,7 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 | Name | LMX type | Meaning |
 |---|---|---|
 | `adler` | `mz_ulong` | Previous Adler-32 checksum to extend with the supplied bytes. † |
-| `ptr` | `const_uchar_ptr` | Input bytes incorporated into the checksum; NULL requests the initial checksum value. † |
+| `ptr` | `const: @uchar` | Input bytes incorporated into the checksum; NULL requests the initial checksum value. † |
 | `buf_len` | `size_t` | Number of input bytes incorporated into the checksum. † |
 
 **LMX result type:** `mz_ulong`.
@@ -57,17 +57,17 @@ static mz_ulong adler32 ( mz_ulong adler , const unsigned char * ptr , size_t bu
 
 **Native result:** `mz_ulong`.
 
-**Call shape [`adler32`](../archive.lm2#L8833):**
+**Call shape [`adler32`](../archive.lm2#L8768):**
 
 ```lm2
 archive\miniz\adler32(input_adler input_ptr input_buf_len)
 ```
 
-**Implementation in header:** [miniz.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-583)
+**Implementation in header:** [miniz.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-583) · [LMX adapter: archive.lm2:8758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8758)
 
-Source: [miniz.h:583](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L583)
+Source: [miniz.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-583) · [LMX adapter: archive.lm2:8758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8758)
 
-**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: adler32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L583)
+**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:583 (miniz: adler32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-583) · [LMX adapter: archive.lm2:8758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8758)
 
 
 <a id="method-capi_bc952607fe3b0677"></a>
@@ -79,7 +79,7 @@ Source: [miniz.h:583](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 |---|---|---|
 | `pDest` | `@uchar` | Destination storage for the operation result. † |
 | `pDest_len` | `@mz_ulong` | Length or extent of the data referenced by `pDest`. † |
-| `pSource` | `const_uchar_ptr` | Source data used by the operation. † |
+| `pSource` | `const: @uchar` | Source data used by the operation. † |
 | `source_len` | `mz_ulong` | Uncompressed input size in bytes, used for compression or its output-size bound. † |
 
 **LMX result type:** `int`.
@@ -90,17 +90,17 @@ static int compress ( unsigned char * pDest , mz_ulong * pDest_len , const unsig
 
 **Native result:** `int`.
 
-**Call shape [`compress`](../archive.lm2#L9844):**
+**Call shape [`compress`](../archive.lm2#L9838):**
 
 ```lm2
 archive\miniz\compress(input_pDest input_pDest_len input_pSource input_source_len)
 ```
 
-**Implementation in header:** [miniz.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-526)
+**Implementation in header:** [miniz.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-526) · [LMX adapter: archive.lm2:9827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827)
 
-Source: [miniz.h:526](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L526)
+Source: [miniz.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-526) · [LMX adapter: archive.lm2:9827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: compress](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L526)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:526 (miniz: compress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-526) · [LMX adapter: archive.lm2:9827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827)
 
 
 <a id="method-capi_a4ba37a309eadc2d"></a>
@@ -112,7 +112,7 @@ Source: [miniz.h:526](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 |---|---|---|
 | `pDest` | `@uchar` | Destination storage for the operation result. † |
 | `pDest_len` | `@mz_ulong` | Length or extent of the data referenced by `pDest`. † |
-| `pSource` | `const_uchar_ptr` | Source data used by the operation. † |
+| `pSource` | `const: @uchar` | Source data used by the operation. † |
 | `source_len` | `mz_ulong` | Uncompressed input size in bytes, used for compression or its output-size bound. † |
 | `level` | `int` | Compression-effort level: zero stores data, higher levels search more thoroughly, and the default selects level 6. † |
 
@@ -124,17 +124,17 @@ static int compress2 ( unsigned char * pDest , mz_ulong * pDest_len , const unsi
 
 **Native result:** `int`.
 
-**Call shape [`compress2`](../archive.lm2#L9888):**
+**Call shape [`compress2`](../archive.lm2#L9883):**
 
 ```lm2
 archive\miniz\compress2(input_pDest input_pDest_len input_pSource input_source_len input_level)
 ```
 
-**Implementation in header:** [miniz.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-530)
+**Implementation in header:** [miniz.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-530) · [LMX adapter: archive.lm2:9869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9869)
 
-Source: [miniz.h:530](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L530)
+Source: [miniz.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-530) · [LMX adapter: archive.lm2:9869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9869)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: compress2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L530)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:530 (miniz: compress2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-530) · [LMX adapter: archive.lm2:9869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9869)
 
 
 <a id="method-capi_176c324ae8a006ed"></a>
@@ -154,17 +154,17 @@ static mz_ulong compressBound ( mz_ulong source_len )
 
 **Native result:** `mz_ulong`.
 
-**Call shape [`compressBound`](../archive.lm2#L10094):**
+**Call shape [`compressBound`](../archive.lm2#L10090):**
 
 ```lm2
 archive\miniz\compressBound(input_source_len)
 ```
 
-**Implementation in header:** [miniz.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-534)
+**Implementation in header:** [miniz.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-534) · [LMX adapter: archive.lm2:10085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10085)
 
-Source: [miniz.h:534](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L534)
+Source: [miniz.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-534) · [LMX adapter: archive.lm2:10085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10085)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: compressBound](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L534)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:534 (miniz: compressBound)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-534) · [LMX adapter: archive.lm2:10085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10085)
 
 
 <a id="method-capi_d0506acf5bd86049"></a>
@@ -175,7 +175,7 @@ Source: [miniz.h:534](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 | Name | LMX type | Meaning |
 |---|---|---|
 | `crc` | `mz_ulong` | Previous CRC-32 checksum to extend with the supplied bytes. † |
-| `ptr` | `const_uchar_ptr` | Input bytes incorporated into the checksum; NULL requests the initial checksum value. † |
+| `ptr` | `const: @uchar` | Input bytes incorporated into the checksum; NULL requests the initial checksum value. † |
 | `buf_len` | `size_t` | Number of input bytes incorporated into the checksum. † |
 
 **LMX result type:** `mz_ulong`.
@@ -186,17 +186,17 @@ static mz_ulong crc32 ( mz_ulong crc , const unsigned char * ptr , size_t buf_le
 
 **Native result:** `mz_ulong`.
 
-**Call shape [`crc32`](../archive.lm2#L8854):**
+**Call shape [`crc32`](../archive.lm2#L8791):**
 
 ```lm2
 archive\miniz\crc32(input_crc input_ptr input_buf_len)
 ```
 
-**Implementation in header:** [miniz.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-578)
+**Implementation in header:** [miniz.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-578) · [LMX adapter: archive.lm2:8781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8781)
 
-Source: [miniz.h:578](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L578)
+Source: [miniz.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-578) · [LMX adapter: archive.lm2:8781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8781)
 
-**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: crc32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L578)
+**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:578 (miniz: crc32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-578) · [LMX adapter: archive.lm2:8781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8781)
 
 
 <a id="method-capi_c49669106104b040"></a>
@@ -217,17 +217,17 @@ static int deflate ( mz_streamp pStream , int flush )
 
 **Native result:** `int`.
 
-**Call shape [`deflate`](../archive.lm2#L8692):**
+**Call shape [`deflate`](../archive.lm2#L8618):**
 
 ```lm2
 archive\miniz\deflate(input_pStream input_flush)
 ```
 
-**Implementation in header:** [miniz.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-514)
+**Implementation in header:** [miniz.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-514) · [LMX adapter: archive.lm2:8609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609)
 
-Source: [miniz.h:514](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L514) · [miniz.h:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L514) · [miniz.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L381)
+Source: [miniz.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-514) · [LMX adapter: archive.lm2:8609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609) · [miniz.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-514) · [LMX adapter: archive.lm2:8609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609) · [miniz.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-381) · [LMX adapter: archive.lm2:8609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: deflate](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L514)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:514 (miniz: deflate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-514) · [LMX adapter: archive.lm2:8609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609)
 
 
 <a id="method-capi_d3d8d8ba3bad46b9"></a>
@@ -248,17 +248,17 @@ static mz_ulong deflateBound ( mz_streamp pStream , mz_ulong source_len )
 
 **Native result:** `mz_ulong`.
 
-**Call shape [`deflateBound`](../archive.lm2#L8811):**
+**Call shape [`deflateBound`](../archive.lm2#L8745):**
 
 ```lm2
 archive\miniz\deflateBound(input_pStream input_source_len)
 ```
 
-**Implementation in header:** [miniz.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-522)
+**Implementation in header:** [miniz.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-522) · [LMX adapter: archive.lm2:8738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8738)
 
-Source: [miniz.h:522](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L522)
+Source: [miniz.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-522) · [LMX adapter: archive.lm2:8738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8738)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: deflateBound](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L522)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:522 (miniz: deflateBound)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-522) · [LMX adapter: archive.lm2:8738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8738)
 
 
 <a id="method-capi_39dd0fd99208c9a9"></a>
@@ -278,17 +278,17 @@ static int deflateEnd ( mz_streamp pStream )
 
 **Native result:** `int`.
 
-**Call shape [`deflateEnd`](../archive.lm2#L9971):**
+**Call shape [`deflateEnd`](../archive.lm2#L9967):**
 
 ```lm2
 archive\miniz\deflateEnd(input_pStream)
 ```
 
-**Implementation in header:** [miniz.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-518)
+**Implementation in header:** [miniz.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-518) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
-Source: [miniz.h:518](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L518)
+Source: [miniz.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-518) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: deflateEnd](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L518)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:518 (miniz: deflateEnd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-518) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
 
 <a id="method-capi_3ee4f2b0d810cc13"></a>
@@ -311,17 +311,17 @@ static int deflateInit ( mz_streamp pStream , int level )
 
 **Native result:** `int`.
 
-**Call shape [`deflateInit`](../archive.lm2#L8740):**
+**Call shape [`deflateInit`](../archive.lm2#L8668):**
 
 ```lm2
 archive\miniz\deflateInit(input_pStream input_level)
 ```
 
-**Implementation in header:** [miniz.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-502)
+**Implementation in header:** [miniz.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-502) · [LMX adapter: archive.lm2:8658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8658)
 
-Source: [miniz.h:501](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L501) · [miniz.h:502](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L502) · [miniz.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L502) · [miniz.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L359)
+Source: [miniz.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-501) · [LMX adapter: archive.lm2:8658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8658) · [miniz.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-502) · [LMX adapter: archive.lm2:8658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8658) · [miniz.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-502) · [LMX adapter: archive.lm2:8658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8658) · [miniz.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-359) · [LMX adapter: archive.lm2:8658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8658)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: deflateInit](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L502)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:502 (miniz: deflateInit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-502) · [LMX adapter: archive.lm2:8658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8658)
 
 
 <a id="method-capi_4e91f329c21442f9"></a>
@@ -346,17 +346,17 @@ static int deflateInit2 ( mz_streamp pStream , int level , int method , int wind
 
 **Native result:** `int`.
 
-**Call shape [`deflateInit2`](../archive.lm2#L8788):**
+**Call shape [`deflateInit2`](../archive.lm2#L8719):**
 
 ```lm2
 archive\miniz\deflateInit2(input_pStream input_level input_method input_window_bits input_mem_level input_strategy)
 ```
 
-**Implementation in header:** [miniz.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-506)
+**Implementation in header:** [miniz.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-506) · [LMX adapter: archive.lm2:8701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8701)
 
-Source: [miniz.h:506](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L506)
+Source: [miniz.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-506) · [LMX adapter: archive.lm2:8701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8701)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: deflateInit2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L506)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:506 (miniz: deflateInit2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-506) · [LMX adapter: archive.lm2:8701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8701)
 
 
 <a id="method-capi_9d26dff42507450a"></a>
@@ -376,17 +376,17 @@ static int deflateReset ( mz_streamp pStream )
 
 **Native result:** `int`.
 
-**Call shape [`deflateReset`](../archive.lm2#L9976):**
+**Call shape [`deflateReset`](../archive.lm2#L9972):**
 
 ```lm2
 archive\miniz\deflateReset(input_pStream)
 ```
 
-**Implementation in header:** [miniz.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-510)
+**Implementation in header:** [miniz.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-510) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
-Source: [miniz.h:510](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L510)
+Source: [miniz.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-510) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: deflateReset](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L510)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:510 (miniz: deflateReset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-510) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
 
 <a id="method-capi_cd94906b923cea9d"></a>
@@ -407,17 +407,17 @@ static int inflate ( mz_streamp pStream , int flush )
 
 **Native result:** `int`.
 
-**Call shape [`inflate`](../archive.lm2#L8703):**
+**Call shape [`inflate`](../archive.lm2#L8630):**
 
 ```lm2
 archive\miniz\inflate(input_pStream input_flush)
 ```
 
-**Implementation in header:** [miniz.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-557)
+**Implementation in header:** [miniz.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-557) · [LMX adapter: archive.lm2:8609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609)
 
-Source: [miniz.h:557](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L557) · [miniz.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L557) · [miniz.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L424)
+Source: [miniz.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-557) · [LMX adapter: archive.lm2:8609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609) · [miniz.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-557) · [LMX adapter: archive.lm2:8609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609) · [miniz.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-424) · [LMX adapter: archive.lm2:8609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: inflate](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L557)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:557 (miniz: inflate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-557) · [LMX adapter: archive.lm2:8609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609)
 
 
 <a id="method-capi_623881289b95a8ec"></a>
@@ -437,17 +437,17 @@ static int inflateEnd ( mz_streamp pStream )
 
 **Native result:** `int`.
 
-**Call shape [`inflateEnd`](../archive.lm2#L9981):**
+**Call shape [`inflateEnd`](../archive.lm2#L9977):**
 
 ```lm2
 archive\miniz\inflateEnd(input_pStream)
 ```
 
-**Implementation in header:** [miniz.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-562)
+**Implementation in header:** [miniz.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-562) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
-Source: [miniz.h:562](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L562)
+Source: [miniz.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-562) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: inflateEnd](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L562)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:562 (miniz: inflateEnd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-562) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
 
 <a id="method-capi_3cf9c1a34b51209b"></a>
@@ -469,17 +469,17 @@ static int inflateInit ( mz_streamp pStream )
 
 **Native result:** `int`.
 
-**Call shape [`inflateInit`](../archive.lm2#L9987):**
+**Call shape [`inflateInit`](../archive.lm2#L9983):**
 
 ```lm2
 archive\miniz\inflateInit(input_pStream)
 ```
 
-**Implementation in header:** [miniz.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-542)
+**Implementation in header:** [miniz.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-542) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
-Source: [miniz.h:541](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L541) · [miniz.h:542](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L542)
+Source: [miniz.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-541) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962) · [miniz.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-542) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: inflateInit](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L542)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:542 (miniz: inflateInit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-542) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
 
 <a id="method-capi_5b4ec32cbf080efb"></a>
@@ -500,17 +500,17 @@ static int inflateInit2 ( mz_streamp pStream , int window_bits )
 
 **Native result:** `int`.
 
-**Call shape [`inflateInit2`](../archive.lm2#L8760):**
+**Call shape [`inflateInit2`](../archive.lm2#L8688):**
 
 ```lm2
 archive\miniz\inflateInit2(input_pStream input_window_bits)
 ```
 
-**Implementation in header:** [miniz.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-547)
+**Implementation in header:** [miniz.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-547) · [LMX adapter: archive.lm2:8681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8681)
 
-Source: [miniz.h:547](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L547)
+Source: [miniz.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-547) · [LMX adapter: archive.lm2:8681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8681)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: inflateInit2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L547)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:547 (miniz: inflateInit2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-547) · [LMX adapter: archive.lm2:8681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8681)
 
 
 <a id="method-capi_c59fc88027dc901d"></a>
@@ -530,17 +530,17 @@ static int inflateReset ( mz_streamp pStream )
 
 **Native result:** `int`.
 
-**Call shape [`inflateReset`](../archive.lm2#L9992):**
+**Call shape [`inflateReset`](../archive.lm2#L9988):**
 
 ```lm2
 archive\miniz\inflateReset(input_pStream)
 ```
 
-**Implementation in header:** [miniz.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-552)
+**Implementation in header:** [miniz.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-552) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
-Source: [miniz.h:552](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L552)
+Source: [miniz.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-552) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: inflateReset](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L552)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:552 (miniz: inflateReset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-552) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
 
 <a id="method-capi_7687a9cdfa1ee41d"></a>
@@ -562,7 +562,7 @@ extern MINIZ_EXPORT void * miniz_def_alloc_func ( void * opaque , size_t items ,
 
 **Native result:** `void *`.
 
-**Call shape [`miniz_def_alloc_func`](../archive.lm2#L8921):**
+**Call shape [`miniz_def_alloc_func`](../archive.lm2#L8861):**
 
 ```lm2
 archive\miniz\miniz_def_alloc_func(input_opaque input_items input_size)
@@ -570,7 +570,7 @@ archive\miniz\miniz_def_alloc_func(input_opaque input_items input_size)
 
 **C implementation:** [miniz.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-166)
 
-Source: [miniz_common.h:80](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_common.h#L80) · [miniz.c:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.c#L166)
+Source: [miniz_common.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_common.h&lang=en#line-80) · [LMX adapter: archive.lm2:8852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8852) · [miniz.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-166)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz](https://github.com/richgel999/miniz)
 
@@ -591,7 +591,7 @@ extern MINIZ_EXPORT void miniz_def_free_func ( void * opaque , void * address )
 
 **Native result:** `void`.
 
-**Call shape [`miniz_def_free_func`](../archive.lm2#L10210):**
+**Call shape [`miniz_def_free_func`](../archive.lm2#L10206):**
 
 ```lm2
 archive\miniz\miniz_def_free_func(input_opaque input_address)
@@ -599,7 +599,7 @@ archive\miniz\miniz_def_free_func(input_opaque input_address)
 
 **C implementation:** [miniz.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-171)
 
-Source: [miniz_common.h:81](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_common.h#L81) · [miniz.c:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.c#L166)
+Source: [miniz_common.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_common.h&lang=en#line-81) · [LMX adapter: archive.lm2:10200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10200) · [miniz.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-166)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz](https://github.com/richgel999/miniz)
 
@@ -624,7 +624,7 @@ extern MINIZ_EXPORT void * miniz_def_realloc_func ( void * opaque , void * addre
 
 **Native result:** `void *`.
 
-**Call shape [`miniz_def_realloc_func`](../archive.lm2#L8878):**
+**Call shape [`miniz_def_realloc_func`](../archive.lm2#L8816):**
 
 ```lm2
 archive\miniz\miniz_def_realloc_func(input_opaque input_address input_items input_size)
@@ -632,7 +632,7 @@ archive\miniz\miniz_def_realloc_func(input_opaque input_address input_items inpu
 
 **C implementation:** [miniz.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-176)
 
-Source: [miniz_common.h:82](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_common.h#L82) · [miniz.c:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.c#L166)
+Source: [miniz_common.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_common.h&lang=en#line-82) · [LMX adapter: archive.lm2:8805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8805) · [miniz.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-166)
 
 **Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz](https://github.com/richgel999/miniz)
 
@@ -647,7 +647,7 @@ mz_adler32() returns the initial adler-32 value to use when called with ptr==NUL
 | Name | LMX type | Meaning |
 |---|---|---|
 | `adler` | `mz_ulong` | Previous Adler-32 checksum to extend with the supplied bytes. † |
-| `ptr` | `const_uchar_ptr` | Input bytes incorporated into the checksum; NULL requests the initial checksum value. † |
+| `ptr` | `const: @uchar` | Input bytes incorporated into the checksum; NULL requests the initial checksum value. † |
 | `buf_len` | `size_t` | Number of input bytes incorporated into the checksum. † |
 
 **LMX result type:** `mz_ulong`.
@@ -658,7 +658,7 @@ MINIZ_EXPORT mz_ulong mz_adler32 ( mz_ulong adler , const unsigned char * ptr , 
 
 **Native result:** `mz_ulong`.
 
-**Call shape [`mz_adler32`](../archive.lm2#L8841):**
+**Call shape [`mz_adler32`](../archive.lm2#L8777):**
 
 ```lm2
 archive\miniz\mz_adler32(input_adler input_ptr input_buf_len)
@@ -673,9 +673,9 @@ archive\miniz\mz_adler32(input_adler input_ptr input_buf_len)
 
 **C implementation:** [miniz.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-40)
 
-Source: [miniz.c:38](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.c#L38) · [miniz.h:249](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L249) · [miniz.h:250](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L250)
+Source: [miniz.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-38) · [miniz.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-249) · [LMX adapter: archive.lm2:8758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8758) · [miniz.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-250) · [LMX adapter: archive.lm2:8758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8758)
 
-**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_adler32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L250)
+**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:250 (miniz: mz_adler32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-250) · [LMX adapter: archive.lm2:8758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8758)
 
 
 <a id="method-capi_72023918e9f80a10"></a>
@@ -689,7 +689,7 @@ Returns MZ_OK on success, or one of the error codes from mz_deflate() on failure
 |---|---|---|
 | `pDest` | `@uchar` | Destination storage for the operation result. † |
 | `pDest_len` | `@mz_ulong` | Length or extent of the data referenced by `pDest`. † |
-| `pSource` | `const_uchar_ptr` | Source data used by the operation. † |
+| `pSource` | `const: @uchar` | Source data used by the operation. † |
 | `source_len` | `mz_ulong` | Uncompressed input size in bytes, used for compression or its output-size bound. † |
 
 **LMX result type:** `int`.
@@ -700,7 +700,7 @@ MINIZ_EXPORT int mz_compress ( unsigned char * pDest , mz_ulong * pDest_len , co
 
 **Native result:** `int`.
 
-**Call shape [`mz_compress`](../archive.lm2#L9853):**
+**Call shape [`mz_compress`](../archive.lm2#L9847):**
 
 ```lm2
 archive\miniz\mz_compress(input_pDest input_pDest_len input_pSource input_source_len)
@@ -708,9 +708,9 @@ archive\miniz\mz_compress(input_pDest input_pDest_len input_pSource input_source
 
 **C implementation:** [miniz.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-348)
 
-Source: [miniz.h:401](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L401) · [miniz.h:402](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L402)
+Source: [miniz.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-401) · [LMX adapter: archive.lm2:9827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827) · [miniz.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-402) · [LMX adapter: archive.lm2:9827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_compress](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L402)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:402 (miniz: mz_compress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-402) · [LMX adapter: archive.lm2:9827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827)
 
 
 <a id="method-capi_555c2ee30d704c4f"></a>
@@ -722,7 +722,7 @@ Source: [miniz.h:401](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 |---|---|---|
 | `pDest` | `@uchar` | Destination storage for the operation result. † |
 | `pDest_len` | `@mz_ulong` | Length or extent of the data referenced by `pDest`. † |
-| `pSource` | `const_uchar_ptr` | Source data used by the operation. † |
+| `pSource` | `const: @uchar` | Source data used by the operation. † |
 | `source_len` | `mz_ulong` | Uncompressed input size in bytes, used for compression or its output-size bound. † |
 | `level` | `int` | Compression-effort level: zero stores data, higher levels search more thoroughly, and the default selects level 6. † |
 
@@ -734,7 +734,7 @@ MINIZ_EXPORT int mz_compress2 ( unsigned char * pDest , mz_ulong * pDest_len , c
 
 **Native result:** `int`.
 
-**Call shape [`mz_compress2`](../archive.lm2#L9897):**
+**Call shape [`mz_compress2`](../archive.lm2#L9893):**
 
 ```lm2
 archive\miniz\mz_compress2(input_pDest input_pDest_len input_pSource input_source_len input_level)
@@ -742,9 +742,9 @@ archive\miniz\mz_compress2(input_pDest input_pDest_len input_pSource input_sourc
 
 **C implementation:** [miniz.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-318)
 
-Source: [miniz.h:403](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L403)
+Source: [miniz.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-403) · [LMX adapter: archive.lm2:9869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9869)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_compress2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L403)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:403 (miniz: mz_compress2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-403) · [LMX adapter: archive.lm2:9869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9869)
 
 
 <a id="method-capi_f3b4f0cf04ba26ce"></a>
@@ -766,7 +766,7 @@ MINIZ_EXPORT mz_ulong mz_compressBound ( mz_ulong source_len )
 
 **Native result:** `mz_ulong`.
 
-**Call shape [`mz_compressBound`](../archive.lm2#L10101):**
+**Call shape [`mz_compressBound`](../archive.lm2#L10097):**
 
 ```lm2
 archive\miniz\mz_compressBound(input_source_len)
@@ -774,9 +774,9 @@ archive\miniz\mz_compressBound(input_source_len)
 
 **C implementation:** [miniz.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-353)
 
-Source: [miniz.h:405](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L405) · [miniz.h:406](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L406)
+Source: [miniz.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-405) · [LMX adapter: archive.lm2:10085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10085) · [miniz.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-406) · [LMX adapter: archive.lm2:10085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10085)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_compressBound](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L406)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:406 (miniz: mz_compressBound)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-406) · [LMX adapter: archive.lm2:10085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10085)
 
 
 <a id="method-capi_21c948acc80dbbdd"></a>
@@ -789,7 +789,7 @@ mz_crc32() returns the initial CRC-32 value to use when called with ptr==NULL.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `crc` | `mz_ulong` | Previous CRC-32 checksum to extend with the supplied bytes. † |
-| `ptr` | `const_uchar_ptr` | Input bytes incorporated into the checksum; NULL requests the initial checksum value. † |
+| `ptr` | `const: @uchar` | Input bytes incorporated into the checksum; NULL requests the initial checksum value. † |
 | `buf_len` | `size_t` | Number of input bytes incorporated into the checksum. † |
 
 **LMX result type:** `mz_ulong`.
@@ -800,7 +800,7 @@ MINIZ_EXPORT mz_ulong mz_crc32 ( mz_ulong crc , const unsigned char * ptr , size
 
 **Native result:** `mz_ulong`.
 
-**Call shape [`mz_crc32`](../archive.lm2#L8862):**
+**Call shape [`mz_crc32`](../archive.lm2#L8800):**
 
 ```lm2
 archive\miniz\mz_crc32(input_crc input_ptr input_buf_len)
@@ -808,9 +808,9 @@ archive\miniz\mz_crc32(input_crc input_ptr input_buf_len)
 
 **C implementation — source variants:** [miniz.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-70) · [miniz.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-95)
 
-Source: [miniz.h:253](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L253) · [miniz.h:254](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L254)
+Source: [miniz.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-253) · [LMX adapter: archive.lm2:8781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8781) · [miniz.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-254) · [LMX adapter: archive.lm2:8781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8781)
 
-**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_crc32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L254)
+**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:254 (miniz: mz_crc32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-254) · [LMX adapter: archive.lm2:8781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8781)
 
 
 <a id="method-capi_40d79121165e2875"></a>
@@ -833,7 +833,7 @@ MINIZ_EXPORT int mz_deflate ( mz_streamp pStream , int flush )
 
 **Native result:** `int`.
 
-**Call shape [`mz_deflate`](../archive.lm2#L8713):**
+**Call shape [`mz_deflate`](../archive.lm2#L8640):**
 
 ```lm2
 archive\miniz\mz_deflate(input_pStream input_flush)
@@ -841,9 +841,9 @@ archive\miniz\mz_deflate(input_pStream input_flush)
 
 **C implementation:** [miniz.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-241)
 
-Source: [miniz.h:388](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L388) · [miniz.h:389](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L389) · [miniz.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L381)
+Source: [miniz.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-388) · [LMX adapter: archive.lm2:8609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609) · [miniz.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-389) · [LMX adapter: archive.lm2:8609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609) · [miniz.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-381) · [LMX adapter: archive.lm2:8609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_deflate](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L389)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:389 (miniz: mz_deflate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-389) · [LMX adapter: archive.lm2:8609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609)
 
 
 <a id="method-capi_05b18431bedbddd3"></a>
@@ -866,7 +866,7 @@ MINIZ_EXPORT mz_ulong mz_deflateBound ( mz_streamp pStream , mz_ulong source_len
 
 **Native result:** `mz_ulong`.
 
-**Call shape [`mz_deflateBound`](../archive.lm2#L8819):**
+**Call shape [`mz_deflateBound`](../archive.lm2#L8753):**
 
 ```lm2
 archive\miniz\mz_deflateBound(input_pStream input_source_len)
@@ -874,9 +874,9 @@ archive\miniz\mz_deflateBound(input_pStream input_source_len)
 
 **C implementation:** [miniz.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-311)
 
-Source: [miniz.h:397](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L397) · [miniz.h:398](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L398)
+Source: [miniz.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-397) · [LMX adapter: archive.lm2:8738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8738) · [miniz.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-398) · [LMX adapter: archive.lm2:8738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8738)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_deflateBound](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L398)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:398 (miniz: mz_deflateBound)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-398) · [LMX adapter: archive.lm2:8738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8738)
 
 
 <a id="method-capi_fd55cfad963f3f8e"></a>
@@ -898,7 +898,7 @@ MINIZ_EXPORT int mz_deflateEnd ( mz_streamp pStream )
 
 **Native result:** `int`.
 
-**Call shape [`mz_deflateEnd`](../archive.lm2#L9998):**
+**Call shape [`mz_deflateEnd`](../archive.lm2#L9994):**
 
 ```lm2
 archive\miniz\mz_deflateEnd(input_pStream)
@@ -918,9 +918,9 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [miniz.c:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-299)
 
-Source: [miniz.h:394](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L394) · [miniz.h:395](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L395)
+Source: [miniz.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-394) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962) · [miniz.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-395) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_deflateEnd](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L395)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:395 (miniz: mz_deflateEnd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-395) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
 
 <a id="method-capi_8b160baf0bceddbb"></a>
@@ -943,7 +943,7 @@ MINIZ_EXPORT int mz_deflateInit ( mz_streamp pStream , int level )
 
 **Native result:** `int`.
 
-**Call shape [`mz_deflateInit`](../archive.lm2#L8749):**
+**Call shape [`mz_deflateInit`](../archive.lm2#L8677):**
 
 ```lm2
 archive\miniz\mz_deflateInit(input_pStream input_level)
@@ -951,9 +951,9 @@ archive\miniz\mz_deflateInit(input_pStream input_level)
 
 **C implementation:** [miniz.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-191)
 
-Source: [miniz.h:366](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L366) · [miniz.h:367](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L367) · [miniz.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L359)
+Source: [miniz.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-366) · [LMX adapter: archive.lm2:8658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8658) · [miniz.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-367) · [LMX adapter: archive.lm2:8658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8658) · [miniz.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-359) · [LMX adapter: archive.lm2:8658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8658)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_deflateInit](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L367)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:367 (miniz: mz_deflateInit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-367) · [LMX adapter: archive.lm2:8658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8658)
 
 
 <a id="method-capi_09a1b5e3c4e812f4"></a>
@@ -980,7 +980,7 @@ MINIZ_EXPORT int mz_deflateInit2 ( mz_streamp pStream , int level , int method ,
 
 **Native result:** `int`.
 
-**Call shape [`mz_deflateInit2`](../archive.lm2#L8799):**
+**Call shape [`mz_deflateInit2`](../archive.lm2#L8733):**
 
 ```lm2
 archive\miniz\mz_deflateInit2(input_pStream input_level input_method input_window_bits input_mem_level input_strategy)
@@ -988,9 +988,9 @@ archive\miniz\mz_deflateInit2(input_pStream input_level input_method input_windo
 
 **C implementation:** [miniz.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-196)
 
-Source: [miniz.h:373](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L373) · [miniz.h:374](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L374)
+Source: [miniz.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-373) · [LMX adapter: archive.lm2:8701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8701) · [miniz.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-374) · [LMX adapter: archive.lm2:8701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8701)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_deflateInit2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L374)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:374 (miniz: mz_deflateInit2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-374) · [LMX adapter: archive.lm2:8701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8701)
 
 
 <a id="method-capi_98558f4f5728cb97"></a>
@@ -1012,7 +1012,7 @@ MINIZ_EXPORT int mz_deflateReset ( mz_streamp pStream )
 
 **Native result:** `int`.
 
-**Call shape [`mz_deflateReset`](../archive.lm2#L10005):**
+**Call shape [`mz_deflateReset`](../archive.lm2#L10001):**
 
 ```lm2
 archive\miniz\mz_deflateReset(input_pStream)
@@ -1020,9 +1020,9 @@ archive\miniz\mz_deflateReset(input_pStream)
 
 **C implementation:** [miniz.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-232)
 
-Source: [miniz.h:376](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L376) · [miniz.h:377](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L377)
+Source: [miniz.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-376) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962) · [miniz.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-377) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_deflateReset](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L377)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:377 (miniz: mz_deflateReset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-377) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
 
 <a id="method-capi_4b26e7e3cf4f523a"></a>
@@ -1036,7 +1036,7 @@ Returns a string description of the specified error code, or NULL if the error c
 |---|---|---|
 | `err` | `int` | Miniz/zlib-style status code to translate into an error string. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 MINIZ_EXPORT const char * mz_error ( int err )
@@ -1044,7 +1044,7 @@ MINIZ_EXPORT const char * mz_error ( int err )
 
 **Native result:** `const char *`.
 
-**Call shape [`mz_error`](../archive.lm2#L8431):**
+**Call shape [`mz_error`](../archive.lm2#L8341):**
 
 ```lm2
 archive\miniz\mz_error(input_err)
@@ -1052,9 +1052,9 @@ archive\miniz\mz_error(input_err)
 
 **C implementation:** [miniz.c:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-599)
 
-Source: [miniz.h:447](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L447) · [miniz.h:448](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L448)
+Source: [miniz.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-447) · [LMX adapter: archive.lm2:8335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8335) · [miniz.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-448) · [LMX adapter: archive.lm2:8335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8335)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_error](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L448)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:448 (miniz: mz_error)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-448) · [LMX adapter: archive.lm2:8335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8335)
 
 
 <a id="method-capi_0ec4fb639fcb5067"></a>
@@ -1074,7 +1074,7 @@ MINIZ_EXPORT void mz_free ( void * p )
 
 **Native result:** `void`.
 
-**Call shape [`mz_free`](../archive.lm2#L10220):**
+**Call shape [`mz_free`](../archive.lm2#L10217):**
 
 ```lm2
 archive\miniz\mz_free(input_p)
@@ -1082,9 +1082,9 @@ archive\miniz\mz_free(input_p)
 
 **C implementation:** [miniz.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-161)
 
-Source: [miniz.h:245](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L245) · [miniz.h:246](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L246)
+Source: [miniz.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-245) · [LMX adapter: archive.lm2:10210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10210) · [miniz.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-246) · [LMX adapter: archive.lm2:10210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10210)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_free](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L246)
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:246 (miniz: mz_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-246) · [LMX adapter: archive.lm2:10210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10210)
 
 
 <a id="method-capi_0a7f37cc739377f8"></a>
@@ -1107,7 +1107,7 @@ MINIZ_EXPORT int mz_inflate ( mz_streamp pStream , int flush )
 
 **Native result:** `int`.
 
-**Call shape [`mz_inflate`](../archive.lm2#L8726):**
+**Call shape [`mz_inflate`](../archive.lm2#L8654):**
 
 ```lm2
 archive\miniz\mz_inflate(input_pStream input_flush)
@@ -1115,9 +1115,9 @@ archive\miniz\mz_inflate(input_pStream input_flush)
 
 **C implementation:** [miniz.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-438)
 
-Source: [miniz.h:435](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L435) · [miniz.h:436](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L436) · [miniz.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L424)
+Source: [miniz.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-435) · [LMX adapter: archive.lm2:8609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609) · [miniz.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-436) · [LMX adapter: archive.lm2:8609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609) · [miniz.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-424) · [LMX adapter: archive.lm2:8609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_inflate](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L436)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:436 (miniz: mz_inflate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-436) · [LMX adapter: archive.lm2:8609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8609)
 
 
 <a id="method-capi_9709811cc931661c"></a>
@@ -1139,7 +1139,7 @@ MINIZ_EXPORT int mz_inflateEnd ( mz_streamp pStream )
 
 **Native result:** `int`.
 
-**Call shape [`mz_inflateEnd`](../archive.lm2#L10011):**
+**Call shape [`mz_inflateEnd`](../archive.lm2#L10007):**
 
 ```lm2
 archive\miniz\mz_inflateEnd(input_pStream)
@@ -1159,9 +1159,9 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [miniz.c:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-550)
 
-Source: [miniz.h:438](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L438) · [miniz.h:439](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L439)
+Source: [miniz.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-438) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962) · [miniz.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-439) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_inflateEnd](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L439)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:439 (miniz: mz_inflateEnd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-439) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
 
 <a id="method-capi_213613305d65ad73"></a>
@@ -1183,7 +1183,7 @@ MINIZ_EXPORT int mz_inflateInit ( mz_streamp pStream )
 
 **Native result:** `int`.
 
-**Call shape [`mz_inflateInit`](../archive.lm2#L10017):**
+**Call shape [`mz_inflateInit`](../archive.lm2#L10013):**
 
 ```lm2
 archive\miniz\mz_inflateInit(input_pStream)
@@ -1191,9 +1191,9 @@ archive\miniz\mz_inflateInit(input_pStream)
 
 **C implementation:** [miniz.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-407)
 
-Source: [miniz.h:412](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L412) · [miniz.h:413](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L413)
+Source: [miniz.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-412) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962) · [miniz.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-413) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_inflateInit](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L413)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:413 (miniz: mz_inflateInit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-413) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
 
 <a id="method-capi_fbbab96256893106"></a>
@@ -1216,7 +1216,7 @@ MINIZ_EXPORT int mz_inflateInit2 ( mz_streamp pStream , int window_bits )
 
 **Native result:** `int`.
 
-**Call shape [`mz_inflateInit2`](../archive.lm2#L8768):**
+**Call shape [`mz_inflateInit2`](../archive.lm2#L8696):**
 
 ```lm2
 archive\miniz\mz_inflateInit2(input_pStream input_window_bits)
@@ -1224,9 +1224,9 @@ archive\miniz\mz_inflateInit2(input_pStream input_window_bits)
 
 **C implementation:** [miniz.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-371)
 
-Source: [miniz.h:416](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L416) · [miniz.h:417](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L417)
+Source: [miniz.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-416) · [LMX adapter: archive.lm2:8681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8681) · [miniz.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-417) · [LMX adapter: archive.lm2:8681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8681)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_inflateInit2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L417)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:417 (miniz: mz_inflateInit2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-417) · [LMX adapter: archive.lm2:8681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8681)
 
 
 <a id="method-capi_6fd6c34ea861706f"></a>
@@ -1248,7 +1248,7 @@ MINIZ_EXPORT int mz_inflateReset ( mz_streamp pStream )
 
 **Native result:** `int`.
 
-**Call shape [`mz_inflateReset`](../archive.lm2#L10024):**
+**Call shape [`mz_inflateReset`](../archive.lm2#L10020):**
 
 ```lm2
 archive\miniz\mz_inflateReset(input_pStream)
@@ -1256,9 +1256,9 @@ archive\miniz\mz_inflateReset(input_pStream)
 
 **C implementation:** [miniz.c:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-412)
 
-Source: [miniz.h:419](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L419) · [miniz.h:420](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L420)
+Source: [miniz.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-419) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962) · [miniz.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-420) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_inflateReset](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L420)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:420 (miniz: mz_inflateReset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-420) · [LMX adapter: archive.lm2:9962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9962)
 
 
 <a id="method-capi_a6632eacde0ce3b4"></a>
@@ -1272,7 +1272,7 @@ Returns MZ_OK on success, or one of the error codes from mz_inflate() on failure
 |---|---|---|
 | `pDest` | `@uchar` | Destination storage for the operation result. † |
 | `pDest_len` | `@mz_ulong` | Length or extent of the data referenced by `pDest`. † |
-| `pSource` | `const_uchar_ptr` | Source data used by the operation. † |
+| `pSource` | `const: @uchar` | Source data used by the operation. † |
 | `source_len` | `mz_ulong` | Compressed source size in bytes. † |
 
 **LMX result type:** `int`.
@@ -1283,7 +1283,7 @@ MINIZ_EXPORT int mz_uncompress ( unsigned char * pDest , mz_ulong * pDest_len , 
 
 **Native result:** `int`.
 
-**Call shape [`mz_uncompress`](../archive.lm2#L9862):**
+**Call shape [`mz_uncompress`](../archive.lm2#L9856):**
 
 ```lm2
 archive\miniz\mz_uncompress(input_pDest input_pDest_len input_pSource input_source_len)
@@ -1291,9 +1291,9 @@ archive\miniz\mz_uncompress(input_pDest input_pDest_len input_pSource input_sour
 
 **C implementation:** [miniz.c:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-592)
 
-Source: [miniz.h:442](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L442) · [miniz.h:443](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L443)
+Source: [miniz.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-442) · [LMX adapter: archive.lm2:9827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827) · [miniz.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-443) · [LMX adapter: archive.lm2:9827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_uncompress](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L443)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:443 (miniz: mz_uncompress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-443) · [LMX adapter: archive.lm2:9827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827)
 
 
 <a id="method-capi_7b92bb30ed781088"></a>
@@ -1305,7 +1305,7 @@ Source: [miniz.h:442](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 |---|---|---|
 | `pDest` | `@uchar` | Destination storage for the operation result. † |
 | `pDest_len` | `@mz_ulong` | Length or extent of the data referenced by `pDest`. † |
-| `pSource` | `const_uchar_ptr` | Source data used by the operation. † |
+| `pSource` | `const: @uchar` | Source data used by the operation. † |
 | `pSource_len` | `@mz_ulong` | Length or extent of the data referenced by `pSource`. † |
 
 **LMX result type:** `int`.
@@ -1316,7 +1316,7 @@ MINIZ_EXPORT int mz_uncompress2 ( unsigned char * pDest , mz_ulong * pDest_len ,
 
 **Native result:** `int`.
 
-**Call shape [`mz_uncompress2`](../archive.lm2#L9913):**
+**Call shape [`mz_uncompress2`](../archive.lm2#L9909):**
 
 ```lm2
 archive\miniz\mz_uncompress2(input_pDest input_pDest_len input_pSource input_pSource_len)
@@ -1324,9 +1324,9 @@ archive\miniz\mz_uncompress2(input_pDest input_pDest_len input_pSource input_pSo
 
 **C implementation:** [miniz.c:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-561)
 
-Source: [miniz.h:444](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L444)
+Source: [miniz.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-444) · [LMX adapter: archive.lm2:9898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9898)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_uncompress2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L444)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:444 (miniz: mz_uncompress2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-444) · [LMX adapter: archive.lm2:9898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9898)
 
 
 <a id="method-capi_52afddc21123888e"></a>
@@ -1338,7 +1338,7 @@ Returns the version string of miniz.c.
 
 No arguments.
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 MINIZ_EXPORT const char * mz_version ( void )
@@ -1346,7 +1346,7 @@ MINIZ_EXPORT const char * mz_version ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`mz_version`](../archive.lm2#L10181):**
+**Call shape [`mz_version`](../archive.lm2#L10177):**
 
 ```lm2
 archive\miniz\mz_version()
@@ -1354,9 +1354,9 @@ archive\miniz\mz_version()
 
 **C implementation:** [miniz.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-182)
 
-Source: [miniz.h:351](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L351) · [miniz.h:352](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L352)
+Source: [miniz.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-351) · [LMX adapter: archive.lm2:10171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10171) · [miniz.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-352) · [LMX adapter: archive.lm2:10171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10171)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_version](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L352)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:352 (miniz: mz_version)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-352) · [LMX adapter: archive.lm2:10171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10171)
 
 
 <a id="method-capi_a41c31a5fb0745bc"></a>
@@ -1368,11 +1368,11 @@ TODO: Perhaps add an option to leave the existing central dir in place in case t
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip_filename` | `const_char_ptr` | Filesystem path of the ZIP archive opened by the helper. † |
-| `pArchive_name` | `const_char_ptr` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
-| `pBuf` | `const_void_ptr` | Input member bytes; already compressed only when MZ_ZIP_FLAG_COMPRESSED_DATA is selected. † |
+| `pZip_filename` | `const: @char` | Filesystem path of the ZIP archive opened by the helper. † |
+| `pArchive_name` | `const: @char` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
+| `pBuf` | `const: @` | Input member bytes; already compressed only when MZ_ZIP_FLAG_COMPRESSED_DATA is selected. † |
 | `buf_size` | `size_t` | Number of bytes supplied in the input member buffer. † |
-| `pComment` | `const_void_ptr` | Comment bytes stored for the new archive member. † |
+| `pComment` | `const: @` | Comment bytes stored for the new archive member. † |
 | `comment_size` | `mz_uint16` | Length in bytes of the member comment. † |
 | `level_and_flags` | `mz_uint` | compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION. |
 
@@ -1384,7 +1384,7 @@ MINIZ_EXPORT mz_bool mz_zip_add_mem_to_archive_file_in_place ( const char * pZip
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_add_mem_to_archive_file_in_place`](../archive.lm2#L8495):**
+**Call shape [`mz_zip_add_mem_to_archive_file_in_place`](../archive.lm2#L8410):**
 
 ```lm2
 archive\miniz\mz_zip_add_mem_to_archive_file_in_place(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags)
@@ -1392,9 +1392,9 @@ archive\miniz\mz_zip_add_mem_to_archive_file_in_place(input_pZip_filename input_
 
 **C implementation:** [miniz_zip.c:4525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4525)
 
-Source: [miniz_zip.h:436](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L436) · [miniz_zip.h:437](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L437) · [miniz_zip.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h#L435)
+Source: [miniz_zip.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-436) · [LMX adapter: archive.lm2:8389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8389) · [miniz_zip.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-437) · [LMX adapter: archive.lm2:8389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8389) · [miniz_zip.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-435) · [LMX adapter: archive.lm2:8389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8389)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_add_mem_to_archive_file_in_place](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L437)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:437 (miniz: mz_zip_add_mem_to_archive_file_in_place)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-437) · [LMX adapter: archive.lm2:8389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8389)
 
 
 <a id="method-capi_aa4632b7dca09c00"></a>
@@ -1404,11 +1404,11 @@ Source: [miniz_zip.h:436](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip_filename` | `const_char_ptr` | Filesystem path of the ZIP archive opened by the helper. † |
-| `pArchive_name` | `const_char_ptr` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
-| `pBuf` | `const_void_ptr` | Input member bytes; already compressed only when MZ_ZIP_FLAG_COMPRESSED_DATA is selected. † |
+| `pZip_filename` | `const: @char` | Filesystem path of the ZIP archive opened by the helper. † |
+| `pArchive_name` | `const: @char` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
+| `pBuf` | `const: @` | Input member bytes; already compressed only when MZ_ZIP_FLAG_COMPRESSED_DATA is selected. † |
 | `buf_size` | `size_t` | Number of bytes supplied in the input member buffer. † |
-| `pComment` | `const_void_ptr` | Comment bytes stored for the new archive member. † |
+| `pComment` | `const: @` | Comment bytes stored for the new archive member. † |
 | `comment_size` | `mz_uint16` | Length in bytes of the member comment. † |
 | `level_and_flags` | `mz_uint` | Compression level combined with mz_zip_flags, including optional already-compressed input and filename/header choices. † |
 | `pErr` | `@mz_zip_error` | Optional output receiving the ZIP error code from the operation. † |
@@ -1421,7 +1421,7 @@ MINIZ_EXPORT mz_bool mz_zip_add_mem_to_archive_file_in_place_v2 ( const char * p
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_add_mem_to_archive_file_in_place_v2`](../archive.lm2#L8519):**
+**Call shape [`mz_zip_add_mem_to_archive_file_in_place_v2`](../archive.lm2#L8436):**
 
 ```lm2
 archive\miniz\mz_zip_add_mem_to_archive_file_in_place_v2(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_pErr)
@@ -1429,9 +1429,9 @@ archive\miniz\mz_zip_add_mem_to_archive_file_in_place_v2(input_pZip_filename inp
 
 **C implementation:** [miniz_zip.c:4530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4530)
 
-Source: [miniz_zip.h:438](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L438)
+Source: [miniz_zip.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-438) · [LMX adapter: archive.lm2:8415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8415)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_add_mem_to_archive_file_in_place_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L438)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:438 (miniz: mz_zip_add_mem_to_archive_file_in_place_v2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-438) · [LMX adapter: archive.lm2:8415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8415)
 
 
 <a id="method-capi_099c57af46554ca3"></a>
@@ -1451,7 +1451,7 @@ MINIZ_EXPORT mz_zip_error mz_zip_clear_last_error ( mz_zip_archive * pZip )
 
 **Native result:** `mz_zip_error`.
 
-**Call shape [`mz_zip_clear_last_error`](../archive.lm2#L10291):**
+**Call shape [`mz_zip_clear_last_error`](../archive.lm2#L10288):**
 
 ```lm2
 archive\miniz\mz_zip_clear_last_error(input_pZip)
@@ -1459,9 +1459,9 @@ archive\miniz\mz_zip_clear_last_error(input_pZip)
 
 **C implementation:** [miniz_zip.c:4704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4704)
 
-Source: [miniz_zip.h:258](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L258)
+Source: [miniz_zip.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-258) · [LMX adapter: archive.lm2:10283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10283)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_clear_last_error](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L258)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:258 (miniz: mz_zip_clear_last_error)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-258) · [LMX adapter: archive.lm2:10283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10283)
 
 
 <a id="method-capi_21edc3a5dfdb25e9"></a>
@@ -1483,7 +1483,7 @@ MINIZ_EXPORT mz_bool mz_zip_end ( mz_zip_archive * pZip )
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_end`](../archive.lm2#L10231):**
+**Call shape [`mz_zip_end`](../archive.lm2#L10228):**
 
 ```lm2
 archive\miniz\mz_zip_end(input_pZip)
@@ -1491,9 +1491,9 @@ archive\miniz\mz_zip_end(input_pZip)
 
 **C implementation:** [miniz_zip.c:4876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4876)
 
-Source: [miniz_zip.h:352](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L352) · [miniz_zip.h:353](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L353)
+Source: [miniz_zip.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-352) · [LMX adapter: archive.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10222) · [miniz_zip.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-353) · [LMX adapter: archive.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10222)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_end](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L353)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:353 (miniz: mz_zip_end)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-353) · [LMX adapter: archive.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10222)
 
 
 <a id="method-capi_606d07360d716d0f"></a>
@@ -1505,8 +1505,8 @@ Returns NULL on failure.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip_filename` | `const_char_ptr` | Filesystem path of the ZIP archive opened by the helper. † |
-| `pArchive_name` | `const_char_ptr` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
+| `pZip_filename` | `const: @char` | Filesystem path of the ZIP archive opened by the helper. † |
+| `pArchive_name` | `const: @char` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
 | `pSize` | `@size_t` | Receives the byte length of the returned extracted data. † |
 | `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
 
@@ -1518,7 +1518,7 @@ MINIZ_EXPORT void * mz_zip_extract_archive_file_to_heap ( const char * pZip_file
 
 **Native result:** `void *`.
 
-**Call shape [`mz_zip_extract_archive_file_to_heap`](../archive.lm2#L8536):**
+**Call shape [`mz_zip_extract_archive_file_to_heap`](../archive.lm2#L8455):**
 
 ```lm2
 archive\miniz\mz_zip_extract_archive_file_to_heap(input_pZip_filename input_pArchive_name input_pSize input_flags)
@@ -1526,9 +1526,9 @@ archive\miniz\mz_zip_extract_archive_file_to_heap(input_pZip_filename input_pArc
 
 **C implementation:** [miniz_zip.c:4662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4662)
 
-Source: [miniz_zip.h:443](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L443) · [miniz_zip.h:444](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L444)
+Source: [miniz_zip.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-443) · [LMX adapter: archive.lm2:8441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8441) · [miniz_zip.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-444) · [LMX adapter: archive.lm2:8441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8441)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_extract_archive_file_to_heap](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L444)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:444 (miniz: mz_zip_extract_archive_file_to_heap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-444) · [LMX adapter: archive.lm2:8441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8441)
 
 
 <a id="method-capi_8e41cdb6c3e1f423"></a>
@@ -1538,9 +1538,9 @@ Source: [miniz_zip.h:443](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pZip_filename` | `const_char_ptr` | Filesystem path of the ZIP archive opened by the helper. † |
-| `pArchive_name` | `const_char_ptr` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
-| `pComment` | `const_char_ptr` | Optional exact member comment used as an additional lookup condition. † |
+| `pZip_filename` | `const: @char` | Filesystem path of the ZIP archive opened by the helper. † |
+| `pArchive_name` | `const: @char` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
+| `pComment` | `const: @char` | Optional exact member comment used as an additional lookup condition. † |
 | `pSize` | `@size_t` | Receives the byte length of the returned extracted data. † |
 | `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
 | `pErr` | `@mz_zip_error` | Optional output receiving the ZIP error code from the operation. † |
@@ -1553,7 +1553,7 @@ MINIZ_EXPORT void * mz_zip_extract_archive_file_to_heap_v2 ( const char * pZip_f
 
 **Native result:** `void *`.
 
-**Call shape [`mz_zip_extract_archive_file_to_heap_v2`](../archive.lm2#L8470):**
+**Call shape [`mz_zip_extract_archive_file_to_heap_v2`](../archive.lm2#L8384):**
 
 ```lm2
 archive\miniz\mz_zip_extract_archive_file_to_heap_v2(input_pZip_filename input_pArchive_name input_pComment input_pSize input_flags input_pErr)
@@ -1561,9 +1561,9 @@ archive\miniz\mz_zip_extract_archive_file_to_heap_v2(input_pZip_filename input_p
 
 **C implementation:** [miniz_zip.c:4623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4623)
 
-Source: [miniz_zip.h:445](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L445)
+Source: [miniz_zip.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-445) · [LMX adapter: archive.lm2:8367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8367)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_extract_archive_file_to_heap_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L445)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:445 (miniz: mz_zip_extract_archive_file_to_heap_v2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-445) · [LMX adapter: archive.lm2:8367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8367)
 
 
 <a id="method-capi_ac5ab639c45b18fd"></a>
@@ -1583,7 +1583,7 @@ MINIZ_EXPORT mz_uint64 mz_zip_get_archive_file_start_offset ( mz_zip_archive * p
 
 **Native result:** `mz_uint64`.
 
-**Call shape [`mz_zip_get_archive_file_start_offset`](../archive.lm2#L10277):**
+**Call shape [`mz_zip_get_archive_file_start_offset`](../archive.lm2#L10274):**
 
 ```lm2
 archive\miniz\mz_zip_get_archive_file_start_offset(input_pZip)
@@ -1591,9 +1591,9 @@ archive\miniz\mz_zip_get_archive_file_start_offset(input_pZip)
 
 **C implementation:** [miniz_zip.c:4828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4828)
 
-Source: [miniz_zip.h:248](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L248)
+Source: [miniz_zip.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-248) · [LMX adapter: archive.lm2:10269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10269)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_archive_file_start_offset](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L248)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:248 (miniz: mz_zip_get_archive_file_start_offset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-248) · [LMX adapter: archive.lm2:10269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10269)
 
 
 <a id="method-capi_f720f9c2ca0bc019"></a>
@@ -1613,7 +1613,7 @@ MINIZ_EXPORT mz_uint64 mz_zip_get_archive_size ( mz_zip_archive * pZip )
 
 **Native result:** `mz_uint64`.
 
-**Call shape [`mz_zip_get_archive_size`](../archive.lm2#L10282):**
+**Call shape [`mz_zip_get_archive_size`](../archive.lm2#L10279):**
 
 ```lm2
 archive\miniz\mz_zip_get_archive_size(input_pZip)
@@ -1621,9 +1621,9 @@ archive\miniz\mz_zip_get_archive_size(input_pZip)
 
 **C implementation:** [miniz_zip.c:4821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4821)
 
-Source: [miniz_zip.h:247](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L247)
+Source: [miniz_zip.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-247) · [LMX adapter: archive.lm2:10269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10269)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_archive_size](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L247)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:247 (miniz: mz_zip_get_archive_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-247) · [LMX adapter: archive.lm2:10269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10269)
 
 
 <a id="method-capi_677316e56f9910b4"></a>
@@ -1645,7 +1645,7 @@ MINIZ_EXPORT size_t mz_zip_get_central_dir_size ( mz_zip_archive * pZip )
 
 **Native result:** `size_t`.
 
-**Call shape [`mz_zip_get_central_dir_size`](../archive.lm2#L10339):**
+**Call shape [`mz_zip_get_central_dir_size`](../archive.lm2#L10336):**
 
 ```lm2
 archive\miniz\mz_zip_get_central_dir_size(input_pZip)
@@ -1665,9 +1665,9 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [miniz_zip.c:4808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4808)
 
-Source: [miniz_zip.h:289](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L289) · [miniz_zip.h:290](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L290)
+Source: [miniz_zip.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-289) · [LMX adapter: archive.lm2:10330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10330) · [miniz_zip.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-290) · [LMX adapter: archive.lm2:10330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10330)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_central_dir_size](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L290)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:290 (miniz: mz_zip_get_central_dir_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-290) · [LMX adapter: archive.lm2:10330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10330)
 
 
 <a id="method-capi_3df01b7b32766438"></a>
@@ -1687,7 +1687,7 @@ MINIZ_EXPORT MZ_FILE * mz_zip_get_cfile ( mz_zip_archive * pZip )
 
 **Native result:** `MZ_FILE *`.
 
-**Call shape [`mz_zip_get_cfile`](../archive.lm2#L10329):**
+**Call shape [`mz_zip_get_cfile`](../archive.lm2#L10326):**
 
 ```lm2
 archive\miniz\mz_zip_get_cfile(input_pZip)
@@ -1695,9 +1695,9 @@ archive\miniz\mz_zip_get_cfile(input_pZip)
 
 **C implementation:** [miniz_zip.c:4835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4835)
 
-Source: [miniz_zip.h:249](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L249)
+Source: [miniz_zip.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-249) · [LMX adapter: archive.lm2:10321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10321)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_cfile](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L249)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:249 (miniz: mz_zip_get_cfile)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-249) · [LMX adapter: archive.lm2:10321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10321)
 
 
 <a id="method-capi_6df54e900dd639c6"></a>
@@ -1709,7 +1709,7 @@ Source: [miniz_zip.h:249](https://github.com/richgel999/miniz/blob/77d0dce862773
 |---|---|---|
 | `mz_err` | `mz_zip_error` | ZIP archive error enumeration to describe as text. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 MINIZ_EXPORT const char * mz_zip_get_error_string ( mz_zip_error mz_err )
@@ -1717,7 +1717,7 @@ MINIZ_EXPORT const char * mz_zip_get_error_string ( mz_zip_error mz_err )
 
 **Native result:** `const char *`.
 
-**Call shape [`mz_zip_get_error_string`](../archive.lm2#L10141):**
+**Call shape [`mz_zip_get_error_string`](../archive.lm2#L10137):**
 
 ```lm2
 archive\miniz\mz_zip_get_error_string(input_mz_err)
@@ -1725,9 +1725,9 @@ archive\miniz\mz_zip_get_error_string(input_mz_err)
 
 **C implementation:** [miniz_zip.c:4722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4722)
 
-Source: [miniz_zip.h:260](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L260)
+Source: [miniz_zip.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-260) · [LMX adapter: archive.lm2:10132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10132)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_error_string](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L260)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:260 (miniz: mz_zip_get_error_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-260) · [LMX adapter: archive.lm2:10132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10132)
 
 
 <a id="method-capi_ea8d3f33599b4797"></a>
@@ -1747,7 +1747,7 @@ MINIZ_EXPORT mz_zip_error mz_zip_get_last_error ( mz_zip_archive * pZip )
 
 **Native result:** `mz_zip_error`.
 
-**Call shape [`mz_zip_get_last_error`](../archive.lm2#L10296):**
+**Call shape [`mz_zip_get_last_error`](../archive.lm2#L10293):**
 
 ```lm2
 archive\miniz\mz_zip_get_last_error(input_pZip)
@@ -1755,9 +1755,9 @@ archive\miniz\mz_zip_get_last_error(input_pZip)
 
 **C implementation:** [miniz_zip.c:4709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4709)
 
-Source: [miniz_zip.h:259](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L259)
+Source: [miniz_zip.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-259) · [LMX adapter: archive.lm2:10283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10283)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_last_error](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L259)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:259 (miniz: mz_zip_get_last_error)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-259) · [LMX adapter: archive.lm2:10283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10283)
 
 
 <a id="method-capi_c95dbd979ed5591f"></a>
@@ -1779,7 +1779,7 @@ MINIZ_EXPORT mz_zip_mode mz_zip_get_mode ( mz_zip_archive * pZip )
 
 **Native result:** `mz_zip_mode`.
 
-**Call shape [`mz_zip_get_mode`](../archive.lm2#L10311):**
+**Call shape [`mz_zip_get_mode`](../archive.lm2#L10308):**
 
 ```lm2
 archive\miniz\mz_zip_get_mode(input_pZip)
@@ -1787,9 +1787,9 @@ archive\miniz\mz_zip_get_mode(input_pZip)
 
 **C implementation:** [miniz_zip.c:4673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4673)
 
-Source: [miniz_zip.c:4671](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.c#L4671) · [miniz_zip.h:241](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L241)
+Source: [miniz_zip.c:4671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4671) · [miniz_zip.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-241) · [LMX adapter: archive.lm2:10302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10302)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_mode](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L241)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:241 (miniz: mz_zip_get_mode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-241) · [LMX adapter: archive.lm2:10302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10302)
 
 
 <a id="method-capi_6d359dfce558031b"></a>
@@ -1809,7 +1809,7 @@ MINIZ_EXPORT mz_zip_type mz_zip_get_type ( mz_zip_archive * pZip )
 
 **Native result:** `mz_zip_type`.
 
-**Call shape [`mz_zip_get_type`](../archive.lm2#L10320):**
+**Call shape [`mz_zip_get_type`](../archive.lm2#L10317):**
 
 ```lm2
 archive\miniz\mz_zip_get_type(input_pZip)
@@ -1817,9 +1817,9 @@ archive\miniz\mz_zip_get_type(input_pZip)
 
 **C implementation:** [miniz_zip.c:4678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4678)
 
-Source: [miniz_zip.h:242](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L242)
+Source: [miniz_zip.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-242) · [LMX adapter: archive.lm2:10312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10312)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_get_type](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L242)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:242 (miniz: mz_zip_get_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-242) · [LMX adapter: archive.lm2:10312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10312)
 
 
 <a id="method-capi_fc118c6b35ce121c"></a>
@@ -1841,7 +1841,7 @@ MINIZ_EXPORT mz_bool mz_zip_is_zip64 ( mz_zip_archive * pZip )
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_is_zip64`](../archive.lm2#L10238):**
+**Call shape [`mz_zip_is_zip64`](../archive.lm2#L10235):**
 
 ```lm2
 archive\miniz\mz_zip_is_zip64(input_pZip)
@@ -1856,9 +1856,9 @@ Note: Just because the archive is not zip64 doesn't necessarily mean it doesn't 
 
 **C implementation:** [miniz_zip.c:4800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4800)
 
-Source: [miniz_zip.c:4799](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.c#L4799) · [miniz_zip.h:285](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L285) · [miniz_zip.h:286](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L286)
+Source: [miniz_zip.c:4799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4799) · [miniz_zip.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-285) · [LMX adapter: archive.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10222) · [miniz_zip.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-286) · [LMX adapter: archive.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10222)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_is_zip64](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L286)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:286 (miniz: mz_zip_is_zip64)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-286) · [LMX adapter: archive.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10222)
 
 
 <a id="method-capi_e9df8140cd0e9383"></a>
@@ -1878,7 +1878,7 @@ MINIZ_EXPORT mz_zip_error mz_zip_peek_last_error ( mz_zip_archive * pZip )
 
 **Native result:** `mz_zip_error`.
 
-**Call shape [`mz_zip_peek_last_error`](../archive.lm2#L10301):**
+**Call shape [`mz_zip_peek_last_error`](../archive.lm2#L10298):**
 
 ```lm2
 archive\miniz\mz_zip_peek_last_error(input_pZip)
@@ -1886,9 +1886,9 @@ archive\miniz\mz_zip_peek_last_error(input_pZip)
 
 **C implementation:** [miniz_zip.c:4696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4696)
 
-Source: [miniz_zip.h:257](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L257)
+Source: [miniz_zip.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-257) · [LMX adapter: archive.lm2:10283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10283)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_peek_last_error](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L257)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:257 (miniz: mz_zip_peek_last_error)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-257) · [LMX adapter: archive.lm2:10283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10283)
 
 
 <a id="method-capi_cfe6ba38ba6a2fd1"></a>
@@ -1913,7 +1913,7 @@ MINIZ_EXPORT size_t mz_zip_read_archive_data ( mz_zip_archive * pZip , mz_uint64
 
 **Native result:** `size_t`.
 
-**Call shape [`mz_zip_read_archive_data`](../archive.lm2#L9454):**
+**Call shape [`mz_zip_read_archive_data`](../archive.lm2#L9425):**
 
 ```lm2
 archive\miniz\mz_zip_read_archive_data(input_pZip input_file_ofs input_pBuf input_n)
@@ -1921,9 +1921,9 @@ archive\miniz\mz_zip_read_archive_data(input_pZip input_file_ofs input_pBuf inpu
 
 **C implementation:** [miniz_zip.c:4842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4842)
 
-Source: [miniz_zip.h:251](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L251) · [miniz_zip.h:252](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L252)
+Source: [miniz_zip.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-251) · [LMX adapter: archive.lm2:9413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9413) · [miniz_zip.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-252) · [LMX adapter: archive.lm2:9413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9413)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_read_archive_data](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L252)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:252 (miniz: mz_zip_read_archive_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-252) · [LMX adapter: archive.lm2:9413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9413)
 
 
 <a id="method-capi_df964912ef8e0cf4"></a>
@@ -1945,7 +1945,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_end ( mz_zip_archive * pZip )
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_end`](../archive.lm2#L10245):**
+**Call shape [`mz_zip_reader_end`](../archive.lm2#L10242):**
 
 ```lm2
 archive\miniz\mz_zip_reader_end(input_pZip)
@@ -1953,9 +1953,9 @@ archive\miniz\mz_zip_reader_end(input_pZip)
 
 **C implementation:** [miniz_zip.c:1012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1012)
 
-Source: [miniz_zip.h:232](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L232) · [miniz_zip.h:233](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L233)
+Source: [miniz_zip.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-232) · [LMX adapter: archive.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10222) · [miniz_zip.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-233) · [LMX adapter: archive.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10222)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_end](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L233)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:233 (miniz: mz_zip_reader_end)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-233) · [LMX adapter: archive.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10222)
 
 
 <a id="method-capi_0a7e6b12cbd734fc"></a>
@@ -1966,7 +1966,7 @@ Source: [miniz_zip.h:232](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pFilename` | `const_char_ptr` | Name of the member selected within the ZIP archive. † |
+| `pFilename` | `const: @char` | Name of the member selected within the ZIP archive. † |
 | `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
 
 **LMX result type:** `@mz_zip_reader_extract_iter_state`.
@@ -1977,7 +1977,7 @@ MINIZ_EXPORT mz_zip_reader_extract_iter_state * mz_zip_reader_extract_file_iter_
 
 **Native result:** `mz_zip_reader_extract_iter_state *`.
 
-**Call shape [`mz_zip_reader_extract_file_iter_new`](../archive.lm2#L9171):**
+**Call shape [`mz_zip_reader_extract_file_iter_new`](../archive.lm2#L9129):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_file_iter_new(input_pZip input_pFilename input_flags)
@@ -1985,9 +1985,9 @@ archive\miniz\mz_zip_reader_extract_file_iter_new(input_pZip input_pFilename inp
 
 **C implementation:** [miniz_zip.c:2099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2099)
 
-Source: [miniz_zip.h:313](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L313)
+Source: [miniz_zip.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-313) · [LMX adapter: archive.lm2:9119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9119)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_file_iter_new](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L313)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:313 (miniz: mz_zip_reader_extract_file_iter_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-313) · [LMX adapter: archive.lm2:9119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9119)
 
 
 <a id="method-capi_3c403419bfe8ba2d"></a>
@@ -1998,7 +1998,7 @@ Source: [miniz_zip.h:313](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pFilename` | `const_char_ptr` | Name of the member selected within the ZIP archive. † |
+| `pFilename` | `const: @char` | Name of the member selected within the ZIP archive. † |
 | `pCallback` | `mz_file_write_func` | Sink callback receiving extracted chunks with their output offset and byte count. † |
 | `pOpaque` | `@` | Caller context passed unchanged to the extraction sink callback. † |
 | `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
@@ -2011,7 +2011,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_callback ( mz_zip_archive * p
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_extract_file_to_callback`](../archive.lm2#L9144):**
+**Call shape [`mz_zip_reader_extract_file_to_callback`](../archive.lm2#L9101):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_file_to_callback(input_pZip input_pFilename input_pCallback input_pOpaque input_flags)
@@ -2019,9 +2019,9 @@ archive\miniz\mz_zip_reader_extract_file_to_callback(input_pZip input_pFilename 
 
 **C implementation:** [miniz_zip.c:1962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1962)
 
-Source: [miniz_zip.h:309](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L309)
+Source: [miniz_zip.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-309) · [LMX adapter: archive.lm2:9086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9086)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_file_to_callback](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L309)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:309 (miniz: mz_zip_reader_extract_file_to_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-309) · [LMX adapter: archive.lm2:9086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9086)
 
 
 <a id="method-capi_274a0399d14e2618"></a>
@@ -2032,7 +2032,7 @@ Source: [miniz_zip.h:309](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pArchive_filename` | `const_char_ptr` | Name of the member to extract from the ZIP directory. † |
+| `pArchive_filename` | `const: @char` | Name of the member to extract from the ZIP directory. † |
 | `pFile` | `@MZ_FILE` | Already open C FILE stream receiving extracted member bytes. † |
 | `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
 
@@ -2044,7 +2044,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_cfile ( mz_zip_archive * pZip
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_extract_file_to_cfile`](../archive.lm2#L9251):**
+**Call shape [`mz_zip_reader_extract_file_to_cfile`](../archive.lm2#L9212):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_file_to_cfile(input_pZip input_pArchive_filename input_pFile input_flags)
@@ -2052,9 +2052,9 @@ archive\miniz\mz_zip_reader_extract_file_to_cfile(input_pZip input_pArchive_file
 
 **C implementation:** [miniz_zip.c:2333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2333)
 
-Source: [miniz_zip.h:325](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L325)
+Source: [miniz_zip.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-325) · [LMX adapter: archive.lm2:9200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9200)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_file_to_cfile](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L325)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:325 (miniz: mz_zip_reader_extract_file_to_cfile)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-325) · [LMX adapter: archive.lm2:9200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9200)
 
 
 <a id="method-capi_d0ba2680377fa30b"></a>
@@ -2065,8 +2065,8 @@ Source: [miniz_zip.h:325](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pArchive_filename` | `const_char_ptr` | Name of the member to extract from the ZIP directory. † |
-| `pDst_filename` | `const_char_ptr` | Filesystem destination path for the extracted member. † |
+| `pArchive_filename` | `const: @char` | Name of the member to extract from the ZIP directory. † |
+| `pDst_filename` | `const: @char` | Filesystem destination path for the extracted member. † |
 | `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
 
 **LMX result type:** `mz_bool`.
@@ -2077,7 +2077,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_file ( mz_zip_archive * pZip 
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_extract_file_to_file`](../archive.lm2#L8973):**
+**Call shape [`mz_zip_reader_extract_file_to_file`](../archive.lm2#L8916):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_file_to_file(input_pZip input_pArchive_filename input_pDst_filename input_flags)
@@ -2085,9 +2085,9 @@ archive\miniz\mz_zip_reader_extract_file_to_file(input_pZip input_pArchive_filen
 
 **C implementation:** [miniz_zip.c:2311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2311)
 
-Source: [miniz_zip.h:321](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L321)
+Source: [miniz_zip.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-321) · [LMX adapter: archive.lm2:8904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8904)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_file_to_file](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L321)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:321 (miniz: mz_zip_reader_extract_file_to_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-321) · [LMX adapter: archive.lm2:8904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8904)
 
 
 <a id="method-capi_256f055ca4bbe4ac"></a>
@@ -2098,7 +2098,7 @@ Source: [miniz_zip.h:321](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pFilename` | `const_char_ptr` | Name of the member selected within the ZIP archive. † |
+| `pFilename` | `const: @char` | Name of the member selected within the ZIP archive. † |
 | `pSize` | `@size_t` | Receives the byte length of the returned extracted data. † |
 | `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
 
@@ -2110,7 +2110,7 @@ MINIZ_EXPORT void * mz_zip_reader_extract_file_to_heap ( mz_zip_archive * pZip ,
 
 **Native result:** `void *`.
 
-**Call shape [`mz_zip_reader_extract_file_to_heap`](../archive.lm2#L9340):**
+**Call shape [`mz_zip_reader_extract_file_to_heap`](../archive.lm2#L9308):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_file_to_heap(input_pZip input_pFilename input_pSize input_flags)
@@ -2118,9 +2118,9 @@ archive\miniz\mz_zip_reader_extract_file_to_heap(input_pZip input_pFilename inpu
 
 **C implementation:** [miniz_zip.c:1750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1750)
 
-Source: [miniz_zip.h:305](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L305)
+Source: [miniz_zip.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-305) · [LMX adapter: archive.lm2:9296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9296)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_file_to_heap](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L305)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:305 (miniz: mz_zip_reader_extract_file_to_heap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-305) · [LMX adapter: archive.lm2:9296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9296)
 
 
 <a id="method-capi_d66a0a92147ec435"></a>
@@ -2131,7 +2131,7 @@ Source: [miniz_zip.h:305](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pFilename` | `const_char_ptr` | Name of the member selected within the ZIP archive. † |
+| `pFilename` | `const: @char` | Name of the member selected within the ZIP archive. † |
 | `pBuf` | `@` | Destination memory receiving the extracted member bytes. † |
 | `buf_size` | `size_t` | Capacity in bytes of the member extraction destination. † |
 | `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
@@ -2144,7 +2144,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_mem ( mz_zip_archive * pZip ,
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_extract_file_to_mem`](../archive.lm2#L9302):**
+**Call shape [`mz_zip_reader_extract_file_to_mem`](../archive.lm2#L9267):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_file_to_mem(input_pZip input_pFilename input_pBuf input_buf_size input_flags)
@@ -2152,9 +2152,9 @@ archive\miniz\mz_zip_reader_extract_file_to_mem(input_pZip input_pFilename input
 
 **C implementation:** [miniz_zip.c:1709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1709)
 
-Source: [miniz_zip.h:299](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L299)
+Source: [miniz_zip.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-299) · [LMX adapter: archive.lm2:9253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9253)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_file_to_mem](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L299)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:299 (miniz: mz_zip_reader_extract_file_to_mem)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-299) · [LMX adapter: archive.lm2:9253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9253)
 
 
 <a id="method-capi_8bfd2ca7927e2929"></a>
@@ -2165,7 +2165,7 @@ Source: [miniz_zip.h:299](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pFilename` | `const_char_ptr` | Name of the member selected within the ZIP archive. † |
+| `pFilename` | `const: @char` | Name of the member selected within the ZIP archive. † |
 | `pBuf` | `@` | Destination memory receiving the extracted member bytes. † |
 | `buf_size` | `size_t` | Capacity in bytes of the member extraction destination. † |
 | `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
@@ -2180,7 +2180,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_mem_no_alloc ( mz_zip_archive
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_extract_file_to_mem_no_alloc`](../archive.lm2#L9324):**
+**Call shape [`mz_zip_reader_extract_file_to_mem_no_alloc`](../archive.lm2#L9291):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_file_to_mem_no_alloc(input_pZip input_pFilename input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
@@ -2188,9 +2188,9 @@ archive\miniz\mz_zip_reader_extract_file_to_mem_no_alloc(input_pZip input_pFilen
 
 **C implementation:** [miniz_zip.c:1696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1696)
 
-Source: [miniz_zip.h:295](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L295)
+Source: [miniz_zip.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-295) · [LMX adapter: archive.lm2:9272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9272)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_file_to_mem_no_alloc](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L295)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:295 (miniz: mz_zip_reader_extract_file_to_mem_no_alloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-295) · [LMX adapter: archive.lm2:9272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9272)
 
 
 <a id="method-capi_1e1886203588749f"></a>
@@ -2210,7 +2210,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_iter_free ( mz_zip_reader_extract_ite
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_extract_iter_free`](../archive.lm2#L10358):**
+**Call shape [`mz_zip_reader_extract_iter_free`](../archive.lm2#L10356):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_iter_free(input_pState)
@@ -2218,9 +2218,9 @@ archive\miniz\mz_zip_reader_extract_iter_free(input_pState)
 
 **C implementation:** [miniz_zip.c:2228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2228)
 
-Source: [miniz_zip.h:315](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L315)
+Source: [miniz_zip.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-315) · [LMX adapter: archive.lm2:10350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10350)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_iter_free](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L315)
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:315 (miniz: mz_zip_reader_extract_iter_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-315) · [LMX adapter: archive.lm2:10350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10350)
 
 
 <a id="method-capi_787cc5e02ce1c355"></a>
@@ -2244,7 +2244,7 @@ MINIZ_EXPORT mz_zip_reader_extract_iter_state * mz_zip_reader_extract_iter_new (
 
 **Native result:** `mz_zip_reader_extract_iter_state *`.
 
-**Call shape [`mz_zip_reader_extract_iter_new`](../archive.lm2#L9520):**
+**Call shape [`mz_zip_reader_extract_iter_new`](../archive.lm2#L9496):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_iter_new(input_pZip input_file_index input_flags)
@@ -2252,9 +2252,9 @@ archive\miniz\mz_zip_reader_extract_iter_new(input_pZip input_file_index input_f
 
 **C implementation:** [miniz_zip.c:1971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1971)
 
-Source: [miniz_zip.h:311](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L311) · [miniz_zip.h:312](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L312)
+Source: [miniz_zip.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-311) · [LMX adapter: archive.lm2:9485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9485) · [miniz_zip.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-312) · [LMX adapter: archive.lm2:9485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9485)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_iter_new](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L312)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:312 (miniz: mz_zip_reader_extract_iter_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-312) · [LMX adapter: archive.lm2:9485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9485)
 
 
 <a id="method-capi_0ea483ef97211220"></a>
@@ -2276,7 +2276,7 @@ MINIZ_EXPORT size_t mz_zip_reader_extract_iter_read ( mz_zip_reader_extract_iter
 
 **Native result:** `size_t`.
 
-**Call shape [`mz_zip_reader_extract_iter_read`](../archive.lm2#L9749):**
+**Call shape [`mz_zip_reader_extract_iter_read`](../archive.lm2#L9734):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_iter_read(input_pState input_pvBuf input_buf_size)
@@ -2284,9 +2284,9 @@ archive\miniz\mz_zip_reader_extract_iter_read(input_pState input_pvBuf input_buf
 
 **C implementation:** [miniz_zip.c:2111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2111)
 
-Source: [miniz_zip.h:314](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L314)
+Source: [miniz_zip.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-314) · [LMX adapter: archive.lm2:9724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9724)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_iter_read](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L314)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:314 (miniz: mz_zip_reader_extract_iter_read)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-314) · [LMX adapter: archive.lm2:9724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9724)
 
 
 <a id="method-capi_a70757ed9760c2f4"></a>
@@ -2312,7 +2312,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_callback ( mz_zip_archive * pZip ,
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_extract_to_callback`](../archive.lm2#L9490):**
+**Call shape [`mz_zip_reader_extract_to_callback`](../archive.lm2#L9464):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_to_callback(input_pZip input_file_index input_pCallback input_pOpaque input_flags)
@@ -2320,9 +2320,9 @@ archive\miniz\mz_zip_reader_extract_to_callback(input_pZip input_file_index inpu
 
 **C implementation:** [miniz_zip.c:1762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1762)
 
-Source: [miniz_zip.h:307](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L307) · [miniz_zip.h:308](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L308)
+Source: [miniz_zip.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-307) · [LMX adapter: archive.lm2:9448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9448) · [miniz_zip.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-308) · [LMX adapter: archive.lm2:9448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9448)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_to_callback](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L308)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:308 (miniz: mz_zip_reader_extract_to_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-308) · [LMX adapter: archive.lm2:9448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9448)
 
 
 <a id="method-capi_c50dc4a3c9cd1dc9"></a>
@@ -2347,7 +2347,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_cfile ( mz_zip_archive * pZip , mz
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_extract_to_cfile`](../archive.lm2#L9537):**
+**Call shape [`mz_zip_reader_extract_to_cfile`](../archive.lm2#L9514):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_to_cfile(input_pZip input_file_index input_File input_flags)
@@ -2355,9 +2355,9 @@ archive\miniz\mz_zip_reader_extract_to_cfile(input_pZip input_file_index input_F
 
 **C implementation:** [miniz_zip.c:2320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2320)
 
-Source: [miniz_zip.h:323](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L323) · [miniz_zip.h:324](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L324)
+Source: [miniz_zip.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-323) · [LMX adapter: archive.lm2:9501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9501) · [miniz_zip.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-324) · [LMX adapter: archive.lm2:9501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9501)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_to_cfile](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L324)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:324 (miniz: mz_zip_reader_extract_to_cfile)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-324) · [LMX adapter: archive.lm2:9501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9501)
 
 
 <a id="method-capi_1ef9142980cb1ef6"></a>
@@ -2371,7 +2371,7 @@ This function only extracts files, not archive directory records.
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
 | `file_index` | `mz_uint` | Zero-based member index in the ZIP central directory. † |
-| `pDst_filename` | `const_char_ptr` | Filesystem destination path for the extracted member. † |
+| `pDst_filename` | `const: @char` | Filesystem destination path for the extracted member. † |
 | `flags` | `mz_uint` | Extraction flags, including returning compressed data instead of inflating and name-lookup options where applicable. † |
 
 **LMX result type:** `mz_bool`.
@@ -2382,7 +2382,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_file ( mz_zip_archive * pZip , mz_
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_extract_to_file`](../archive.lm2#L9471):**
+**Call shape [`mz_zip_reader_extract_to_file`](../archive.lm2#L9443):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_to_file(input_pZip input_file_index input_pDst_filename input_flags)
@@ -2390,9 +2390,9 @@ archive\miniz\mz_zip_reader_extract_to_file(input_pZip input_file_index input_pD
 
 **C implementation:** [miniz_zip.c:2277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2277)
 
-Source: [miniz_zip.h:319](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L319) · [miniz_zip.h:320](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L320)
+Source: [miniz_zip.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-319) · [LMX adapter: archive.lm2:9430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9430) · [miniz_zip.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-320) · [LMX adapter: archive.lm2:9430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9430)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_to_file](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L320)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:320 (miniz: mz_zip_reader_extract_to_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-320) · [LMX adapter: archive.lm2:9430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9430)
 
 
 <a id="method-capi_b6d82fc62d83f0ad"></a>
@@ -2417,7 +2417,7 @@ MINIZ_EXPORT void * mz_zip_reader_extract_to_heap ( mz_zip_archive * pZip , mz_u
 
 **Native result:** `void *`.
 
-**Call shape [`mz_zip_reader_extract_to_heap`](../archive.lm2#L9629):**
+**Call shape [`mz_zip_reader_extract_to_heap`](../archive.lm2#L9611):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_to_heap(input_pZip input_file_index input_pSize input_flags)
@@ -2425,9 +2425,9 @@ archive\miniz\mz_zip_reader_extract_to_heap(input_pZip input_file_index input_pS
 
 **C implementation:** [miniz_zip.c:1714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1714)
 
-Source: [miniz_zip.h:303](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L303) · [miniz_zip.h:304](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L304)
+Source: [miniz_zip.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-303) · [LMX adapter: archive.lm2:9598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9598) · [miniz_zip.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-304) · [LMX adapter: archive.lm2:9598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9598)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_to_heap](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L304)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:304 (miniz: mz_zip_reader_extract_to_heap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-304) · [LMX adapter: archive.lm2:9598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9598)
 
 
 <a id="method-capi_5f7cff571d993140"></a>
@@ -2453,7 +2453,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_mem ( mz_zip_archive * pZip , mz_u
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_extract_to_mem`](../archive.lm2#L9556):**
+**Call shape [`mz_zip_reader_extract_to_mem`](../archive.lm2#L9534):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_to_mem(input_pZip input_file_index input_pBuf input_buf_size input_flags)
@@ -2461,9 +2461,9 @@ archive\miniz\mz_zip_reader_extract_to_mem(input_pZip input_file_index input_pBu
 
 **C implementation:** [miniz_zip.c:1704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1704)
 
-Source: [miniz_zip.h:297](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L297) · [miniz_zip.h:298](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L298)
+Source: [miniz_zip.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-297) · [LMX adapter: archive.lm2:9519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9519) · [miniz_zip.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-298) · [LMX adapter: archive.lm2:9519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9519)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_to_mem](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L298)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:298 (miniz: mz_zip_reader_extract_to_mem)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-298) · [LMX adapter: archive.lm2:9519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9519)
 
 
 <a id="method-capi_4557f8f117573eef"></a>
@@ -2491,7 +2491,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_mem_no_alloc ( mz_zip_archive * pZ
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_extract_to_mem_no_alloc`](../archive.lm2#L9579):**
+**Call shape [`mz_zip_reader_extract_to_mem_no_alloc`](../archive.lm2#L9559):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_to_mem_no_alloc(input_pZip input_file_index input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
@@ -2499,9 +2499,9 @@ archive\miniz\mz_zip_reader_extract_to_mem_no_alloc(input_pZip input_file_index 
 
 **C implementation:** [miniz_zip.c:1691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1691)
 
-Source: [miniz_zip.h:293](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L293) · [miniz_zip.h:294](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L294)
+Source: [miniz_zip.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-293) · [LMX adapter: archive.lm2:9539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9539) · [miniz_zip.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-294) · [LMX adapter: archive.lm2:9539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9539)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_extract_to_mem_no_alloc](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L294)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:294 (miniz: mz_zip_reader_extract_to_mem_no_alloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-294) · [LMX adapter: archive.lm2:9539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9539)
 
 
 <a id="method-capi_4eb6730c2964e017"></a>
@@ -2525,7 +2525,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_file_stat ( mz_zip_archive * pZip , mz_uint f
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_file_stat`](../archive.lm2#L9612):**
+**Call shape [`mz_zip_reader_file_stat`](../archive.lm2#L9593):**
 
 ```lm2
 archive\miniz\mz_zip_reader_file_stat(input_pZip input_file_index input_pStat)
@@ -2533,9 +2533,9 @@ archive\miniz\mz_zip_reader_file_stat(input_pZip input_file_index input_pStat)
 
 **C implementation:** [miniz_zip.c:4871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4871)
 
-Source: [miniz_zip.h:281](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L281) · [miniz_zip.h:282](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L282)
+Source: [miniz_zip.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-281) · [LMX adapter: archive.lm2:9582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9582) · [miniz_zip.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-282) · [LMX adapter: archive.lm2:9582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9582)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_file_stat](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L282)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:282 (miniz: mz_zip_reader_file_stat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-282) · [LMX adapter: archive.lm2:9582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9582)
 
 
 <a id="method-capi_50d8d4d64180a519"></a>
@@ -2560,7 +2560,7 @@ MINIZ_EXPORT mz_uint mz_zip_reader_get_filename ( mz_zip_archive * pZip , mz_uin
 
 **Native result:** `mz_uint`.
 
-**Call shape [`mz_zip_reader_get_filename`](../archive.lm2#L9597):**
+**Call shape [`mz_zip_reader_get_filename`](../archive.lm2#L9577):**
 
 ```lm2
 archive\miniz\mz_zip_reader_get_filename(input_pZip input_file_index input_pFilename input_filename_buf_size)
@@ -2568,9 +2568,9 @@ archive\miniz\mz_zip_reader_get_filename(input_pZip input_file_index input_pFile
 
 **C implementation:** [miniz_zip.c:4850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4850)
 
-Source: [miniz_zip.h:272](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L272) · [miniz_zip.h:273](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L273)
+Source: [miniz_zip.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-272) · [LMX adapter: archive.lm2:9564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9564) · [miniz_zip.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-273) · [LMX adapter: archive.lm2:9564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9564)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_get_filename](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L273)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:273 (miniz: mz_zip_reader_get_filename)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-273) · [LMX adapter: archive.lm2:9564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9564)
 
 
 <a id="method-capi_e7b8bf4625e1259b"></a>
@@ -2592,7 +2592,7 @@ MINIZ_EXPORT mz_uint mz_zip_reader_get_num_files ( mz_zip_archive * pZip )
 
 **Native result:** `mz_uint`.
 
-**Call shape [`mz_zip_reader_get_num_files`](../archive.lm2#L10268):**
+**Call shape [`mz_zip_reader_get_num_files`](../archive.lm2#L10265):**
 
 ```lm2
 archive\miniz\mz_zip_reader_get_num_files(input_pZip)
@@ -2600,9 +2600,9 @@ archive\miniz\mz_zip_reader_get_num_files(input_pZip)
 
 **C implementation:** [miniz_zip.c:4816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4816)
 
-Source: [miniz_zip.h:244](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L244) · [miniz_zip.h:245](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L245)
+Source: [miniz_zip.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-244) · [LMX adapter: archive.lm2:10259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10259) · [miniz_zip.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-245) · [LMX adapter: archive.lm2:10259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10259)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_get_num_files](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L245)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:245 (miniz: mz_zip_reader_get_num_files)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-245) · [LMX adapter: archive.lm2:10259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10259)
 
 
 <a id="method-capi_e4c7bf92a2047e04"></a>
@@ -2626,7 +2626,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_init ( mz_zip_archive * pZip , mz_uint64 size
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_init`](../archive.lm2#L9437):**
+**Call shape [`mz_zip_reader_init`](../archive.lm2#L9408):**
 
 ```lm2
 archive\miniz\mz_zip_reader_init(input_pZip input_size input_flags)
@@ -2634,9 +2634,9 @@ archive\miniz\mz_zip_reader_init(input_pZip input_size input_flags)
 
 **C implementation:** [miniz_zip.c:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1016)
 
-Source: [miniz_zip.h:214](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L214) · [miniz_zip.h:215](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L215)
+Source: [miniz_zip.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-214) · [LMX adapter: archive.lm2:9397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9397) · [miniz_zip.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-215) · [LMX adapter: archive.lm2:9397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9397)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_init](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L215)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:215 (miniz: mz_zip_reader_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-215) · [LMX adapter: archive.lm2:9397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9397)
 
 
 <a id="method-capi_7636df47a151009c"></a>
@@ -2661,7 +2661,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_init_cfile ( mz_zip_archive * pZip , MZ_FILE 
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_init_cfile`](../archive.lm2#L9673):**
+**Call shape [`mz_zip_reader_init_cfile`](../archive.lm2#L9657):**
 
 ```lm2
 archive\miniz\mz_zip_reader_init_cfile(input_pZip input_pFile input_archive_size input_flags)
@@ -2669,9 +2669,9 @@ archive\miniz\mz_zip_reader_init_cfile(input_pZip input_pFile input_archive_size
 
 **C implementation:** [miniz_zip.c:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1151)
 
-Source: [miniz_zip.h:228](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L228) · [miniz_zip.h:229](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L229)
+Source: [miniz_zip.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-228) · [LMX adapter: archive.lm2:9643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9643) · [miniz_zip.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-229) · [LMX adapter: archive.lm2:9643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9643)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_init_cfile](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L229)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:229 (miniz: mz_zip_reader_init_cfile)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-229) · [LMX adapter: archive.lm2:9643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9643)
 
 
 <a id="method-capi_3d02419a21deb369"></a>
@@ -2684,7 +2684,7 @@ actual_archive_size is the true total size of the archive, which may be smaller 
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pFilename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `pFilename` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 | `flags` | `mz_uint32` | Reader initialization options, such as leaving the central directory unsorted and allowing simultaneous writes. † |
 
 **LMX result type:** `mz_bool`.
@@ -2695,7 +2695,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_init_file ( mz_zip_archive * pZip , const cha
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_init_file`](../archive.lm2#L9187):**
+**Call shape [`mz_zip_reader_init_file`](../archive.lm2#L9146):**
 
 ```lm2
 archive\miniz\mz_zip_reader_init_file(input_pZip input_pFilename input_flags)
@@ -2703,9 +2703,9 @@ archive\miniz\mz_zip_reader_init_file(input_pZip input_pFilename input_flags)
 
 **C implementation:** [miniz_zip.c:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1092)
 
-Source: [miniz_zip.h:222](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L222) · [miniz_zip.h:223](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L223)
+Source: [miniz_zip.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-222) · [LMX adapter: archive.lm2:9134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9134) · [miniz_zip.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-223) · [LMX adapter: archive.lm2:9134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9134)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_init_file](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L223)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:223 (miniz: mz_zip_reader_init_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-223) · [LMX adapter: archive.lm2:9134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9134)
 
 
 <a id="method-capi_0fa82d35d7c05e01"></a>
@@ -2716,7 +2716,7 @@ Source: [miniz_zip.h:222](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pFilename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `pFilename` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 | `flags` | `mz_uint` | Reader initialization options, such as leaving the central directory unsorted and allowing simultaneous writes. † |
 | `file_start_ofs` | `mz_uint64` | Byte offset in the file at which the ZIP archive begins. † |
 | `archive_size` | `mz_uint64` | Archive extent in bytes; zero selects the available file extent. † |
@@ -2729,7 +2729,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_init_file_v2 ( mz_zip_archive * pZip , const 
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_init_file_v2`](../archive.lm2#L9235):**
+**Call shape [`mz_zip_reader_init_file_v2`](../archive.lm2#L9195):**
 
 ```lm2
 archive\miniz\mz_zip_reader_init_file_v2(input_pZip input_pFilename input_flags input_file_start_ofs input_archive_size)
@@ -2737,9 +2737,9 @@ archive\miniz\mz_zip_reader_init_file_v2(input_pZip input_pFilename input_flags 
 
 **C implementation:** [miniz_zip.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1097)
 
-Source: [miniz_zip.h:224](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L224)
+Source: [miniz_zip.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-224) · [LMX adapter: archive.lm2:9181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9181)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_init_file_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L224)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:224 (miniz: mz_zip_reader_init_file_v2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-224) · [LMX adapter: archive.lm2:9181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9181)
 
 
 <a id="method-capi_292fc6aa020da570"></a>
@@ -2750,7 +2750,7 @@ Source: [miniz_zip.h:224](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pMem` | `const_void_ptr` | Input memory containing the complete ZIP archive. † |
+| `pMem` | `const: @` | Input memory containing the complete ZIP archive. † |
 | `size` | `size_t` | Total size in bytes of the ZIP archive being read or validated. † |
 | `flags` | `mz_uint` | Reader initialization options, such as leaving the central directory unsorted and allowing simultaneous writes. † |
 
@@ -2762,7 +2762,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_init_mem ( mz_zip_archive * pZip , const void
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_init_mem`](../archive.lm2#L9356):**
+**Call shape [`mz_zip_reader_init_mem`](../archive.lm2#L9325):**
 
 ```lm2
 archive\miniz\mz_zip_reader_init_mem(input_pZip input_pMem input_size input_flags)
@@ -2770,9 +2770,9 @@ archive\miniz\mz_zip_reader_init_mem(input_pZip input_pMem input_size input_flag
 
 **C implementation:** [miniz_zip.c:1044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1044)
 
-Source: [miniz_zip.h:217](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L217)
+Source: [miniz_zip.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-217) · [LMX adapter: archive.lm2:9313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9313)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_init_mem](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L217)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:217 (miniz: mz_zip_reader_init_mem)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-217) · [LMX adapter: archive.lm2:9313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9313)
 
 
 <a id="method-capi_32cb31bb1efc3d54"></a>
@@ -2795,7 +2795,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_is_file_a_directory ( mz_zip_archive * pZip ,
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_is_file_a_directory`](../archive.lm2#L9369):**
+**Call shape [`mz_zip_reader_is_file_a_directory`](../archive.lm2#L9338):**
 
 ```lm2
 archive\miniz\mz_zip_reader_is_file_a_directory(input_pZip input_file_index)
@@ -2803,9 +2803,9 @@ archive\miniz\mz_zip_reader_is_file_a_directory(input_pZip input_file_index)
 
 **C implementation:** [miniz_zip.c:1250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1250)
 
-Source: [miniz_zip.h:262](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L262) · [miniz_zip.h:263](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L263)
+Source: [miniz_zip.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-262) · [LMX adapter: archive.lm2:9330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9330) · [miniz_zip.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-263) · [LMX adapter: archive.lm2:9330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9330)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_is_file_a_directory](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L263)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:263 (miniz: mz_zip_reader_is_file_a_directory)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-263) · [LMX adapter: archive.lm2:9330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9330)
 
 
 <a id="method-capi_68da552852528ac2"></a>
@@ -2828,7 +2828,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_is_file_encrypted ( mz_zip_archive * pZip , m
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_is_file_encrypted`](../archive.lm2#L9376):**
+**Call shape [`mz_zip_reader_is_file_encrypted`](../archive.lm2#L9345):**
 
 ```lm2
 archive\miniz\mz_zip_reader_is_file_encrypted(input_pZip input_file_index)
@@ -2836,9 +2836,9 @@ archive\miniz\mz_zip_reader_is_file_encrypted(input_pZip input_file_index)
 
 **C implementation:** [miniz_zip.c:1200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1200)
 
-Source: [miniz_zip.h:265](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L265) · [miniz_zip.h:266](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L266)
+Source: [miniz_zip.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-265) · [LMX adapter: archive.lm2:9330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9330) · [miniz_zip.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-266) · [LMX adapter: archive.lm2:9330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9330)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_is_file_encrypted](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L266)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:266 (miniz: mz_zip_reader_is_file_encrypted)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-266) · [LMX adapter: archive.lm2:9330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9330)
 
 
 <a id="method-capi_cb8be476965a67ec"></a>
@@ -2861,7 +2861,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_is_file_supported ( mz_zip_archive * pZip , m
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_is_file_supported`](../archive.lm2#L9384):**
+**Call shape [`mz_zip_reader_is_file_supported`](../archive.lm2#L9353):**
 
 ```lm2
 archive\miniz\mz_zip_reader_is_file_supported(input_pZip input_file_index)
@@ -2869,9 +2869,9 @@ archive\miniz\mz_zip_reader_is_file_supported(input_pZip input_file_index)
 
 **C implementation:** [miniz_zip.c:1214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1214)
 
-Source: [miniz_zip.h:268](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L268) · [miniz_zip.h:269](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L269)
+Source: [miniz_zip.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-268) · [LMX adapter: archive.lm2:9330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9330) · [miniz_zip.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-269) · [LMX adapter: archive.lm2:9330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9330)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_is_file_supported](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L269)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:269 (miniz: mz_zip_reader_is_file_supported)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-269) · [LMX adapter: archive.lm2:9330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9330)
 
 
 <a id="method-capi_84c7483c28731ef1"></a>
@@ -2884,8 +2884,8 @@ Returns -1 if the file cannot be found.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pName` | `const_char_ptr` | Archive member name searched in the central directory. † |
-| `pComment` | `const_char_ptr` | Optional exact member comment used as an additional lookup condition. † |
+| `pName` | `const: @char` | Archive member name searched in the central directory. † |
+| `pComment` | `const: @char` | Optional exact member comment used as an additional lookup condition. † |
 | `flags` | `mz_uint` | Lookup flags selecting case-sensitive comparison and whether to ignore path components. † |
 
 **LMX result type:** `int`.
@@ -2896,7 +2896,7 @@ MINIZ_EXPORT int mz_zip_reader_locate_file ( mz_zip_archive * pZip , const char 
 
 **Native result:** `int`.
 
-**Call shape [`mz_zip_reader_locate_file`](../archive.lm2#L8989):**
+**Call shape [`mz_zip_reader_locate_file`](../archive.lm2#L8932):**
 
 ```lm2
 archive\miniz\mz_zip_reader_locate_file(input_pZip input_pName input_pComment input_flags)
@@ -2904,9 +2904,9 @@ archive\miniz\mz_zip_reader_locate_file(input_pZip input_pName input_pComment in
 
 **C implementation:** [miniz_zip.c:1470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1470)
 
-Source: [miniz_zip.h:277](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L277) · [miniz_zip.h:278](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L278)
+Source: [miniz_zip.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-277) · [LMX adapter: archive.lm2:8920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8920) · [miniz_zip.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-278) · [LMX adapter: archive.lm2:8920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8920)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_locate_file](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L278)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:278 (miniz: mz_zip_reader_locate_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-278) · [LMX adapter: archive.lm2:8920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8920)
 
 
 <a id="method-capi_f4f78a04726e62a3"></a>
@@ -2917,8 +2917,8 @@ Source: [miniz_zip.h:277](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pName` | `const_char_ptr` | Archive member name searched in the central directory. † |
-| `pComment` | `const_char_ptr` | Optional exact member comment used as an additional lookup condition. † |
+| `pName` | `const: @char` | Archive member name searched in the central directory. † |
+| `pComment` | `const: @char` | Optional exact member comment used as an additional lookup condition. † |
 | `flags` | `mz_uint` | Lookup flags selecting case-sensitive comparison and whether to ignore path components. † |
 | `file_index` | `@mz_uint32` | Receives the central-directory index of the matching archive member. † |
 
@@ -2930,7 +2930,7 @@ MINIZ_EXPORT mz_bool mz_zip_reader_locate_file_v2 ( mz_zip_archive * pZip , cons
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_reader_locate_file_v2`](../archive.lm2#L9007):**
+**Call shape [`mz_zip_reader_locate_file_v2`](../archive.lm2#L8950):**
 
 ```lm2
 archive\miniz\mz_zip_reader_locate_file_v2(input_pZip input_pName input_pComment input_flags input_file_index)
@@ -2938,9 +2938,9 @@ archive\miniz\mz_zip_reader_locate_file_v2(input_pZip input_pName input_pComment
 
 **C implementation:** [miniz_zip.c:1479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1479)
 
-Source: [miniz_zip.h:279](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L279)
+Source: [miniz_zip.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-279) · [LMX adapter: archive.lm2:8937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8937)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_reader_locate_file_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L279)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:279 (miniz: mz_zip_reader_locate_file_v2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-279) · [LMX adapter: archive.lm2:8937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8937)
 
 
 <a id="method-capi_77f6932b6bb735b5"></a>
@@ -2963,7 +2963,7 @@ MINIZ_EXPORT mz_zip_error mz_zip_set_last_error ( mz_zip_archive * pZip , mz_zip
 
 **Native result:** `mz_zip_error`.
 
-**Call shape [`mz_zip_set_last_error`](../archive.lm2#L9642):**
+**Call shape [`mz_zip_set_last_error`](../archive.lm2#L9624):**
 
 ```lm2
 archive\miniz\mz_zip_set_last_error(input_pZip input_err_num)
@@ -2971,9 +2971,9 @@ archive\miniz\mz_zip_set_last_error(input_pZip input_err_num)
 
 **C implementation:** [miniz_zip.c:4683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4683)
 
-Source: [miniz_zip.h:255](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L255) · [miniz_zip.h:256](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L256)
+Source: [miniz_zip.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-255) · [LMX adapter: archive.lm2:9616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9616) · [miniz_zip.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-256) · [LMX adapter: archive.lm2:9616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9616)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_set_last_error](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L256)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:256 (miniz: mz_zip_set_last_error)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-256) · [LMX adapter: archive.lm2:9616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9616)
 
 
 <a id="method-capi_f8fbc6c1d3c1e544"></a>
@@ -2996,7 +2996,7 @@ MINIZ_EXPORT mz_bool mz_zip_validate_archive ( mz_zip_archive * pZip , mz_uint f
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_validate_archive`](../archive.lm2#L9396):**
+**Call shape [`mz_zip_validate_archive`](../archive.lm2#L9366):**
 
 ```lm2
 archive\miniz\mz_zip_validate_archive(input_pZip input_flags)
@@ -3004,9 +3004,9 @@ archive\miniz\mz_zip_validate_archive(input_pZip input_flags)
 
 **C implementation:** [miniz_zip.c:2566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2566)
 
-Source: [miniz_zip.h:343](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L343) · [miniz_zip.h:344](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L344)
+Source: [miniz_zip.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-343) · [LMX adapter: archive.lm2:9357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9357) · [miniz_zip.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-344) · [LMX adapter: archive.lm2:9357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9357)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_validate_archive](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L344)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:344 (miniz: mz_zip_validate_archive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-344) · [LMX adapter: archive.lm2:9357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9357)
 
 
 <a id="method-capi_40fd7c8600304036"></a>
@@ -3030,7 +3030,7 @@ MINIZ_EXPORT mz_bool mz_zip_validate_file ( mz_zip_archive * pZip , mz_uint file
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_validate_file`](../archive.lm2#L9506):**
+**Call shape [`mz_zip_validate_file`](../archive.lm2#L9481):**
 
 ```lm2
 archive\miniz\mz_zip_validate_file(input_pZip input_file_index input_flags)
@@ -3038,9 +3038,9 @@ archive\miniz\mz_zip_validate_file(input_pZip input_file_index input_flags)
 
 **C implementation:** [miniz_zip.c:2351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2351)
 
-Source: [miniz_zip.h:340](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L340) · [miniz_zip.h:341](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L341)
+Source: [miniz_zip.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-340) · [LMX adapter: archive.lm2:9469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9469) · [miniz_zip.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-341) · [LMX adapter: archive.lm2:9469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9469)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_validate_file](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L341)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:341 (miniz: mz_zip_validate_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-341) · [LMX adapter: archive.lm2:9469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9469)
 
 
 <a id="method-capi_2b04a0b726419578"></a>
@@ -3050,7 +3050,7 @@ Source: [miniz_zip.h:340](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pFilename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `pFilename` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 | `flags` | `mz_uint` | Validation options, including header-only checking and optional member-lookup consistency checks. † |
 | `pErr` | `@mz_zip_error` | Optional output receiving the ZIP error code from the operation. † |
 
@@ -3062,7 +3062,7 @@ MINIZ_EXPORT mz_bool mz_zip_validate_file_archive ( const char * pFilename , mz_
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_validate_file_archive`](../archive.lm2#L8550):**
+**Call shape [`mz_zip_validate_file_archive`](../archive.lm2#L8470):**
 
 ```lm2
 archive\miniz\mz_zip_validate_file_archive(input_pFilename input_flags input_pErr)
@@ -3070,9 +3070,9 @@ archive\miniz\mz_zip_validate_file_archive(input_pFilename input_flags input_pEr
 
 **C implementation:** [miniz_zip.c:2658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2658)
 
-Source: [miniz_zip.h:349](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L349)
+Source: [miniz_zip.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-349) · [LMX adapter: archive.lm2:8460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8460)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_validate_file_archive](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L349)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:349 (miniz: mz_zip_validate_file_archive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-349) · [LMX adapter: archive.lm2:8460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8460)
 
 
 <a id="method-capi_6149d9992cf253b7"></a>
@@ -3084,7 +3084,7 @@ Misc utils/helpers, valid for ZIP reading or writing
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMem` | `const_void_ptr` | Input memory containing the complete ZIP archive. † |
+| `pMem` | `const: @` | Input memory containing the complete ZIP archive. † |
 | `size` | `size_t` | Total size in bytes of the ZIP archive being read or validated. † |
 | `flags` | `mz_uint` | Validation options, including header-only checking and optional member-lookup consistency checks. † |
 | `pErr` | `@mz_zip_error` | Optional output receiving the ZIP error code from the operation. † |
@@ -3097,7 +3097,7 @@ MINIZ_EXPORT mz_bool mz_zip_validate_mem_archive ( const void * pMem , size_t si
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_validate_mem_archive`](../archive.lm2#L8627):**
+**Call shape [`mz_zip_validate_mem_archive`](../archive.lm2#L8550):**
 
 ```lm2
 archive\miniz\mz_zip_validate_mem_archive(input_pMem input_size input_flags input_pErr)
@@ -3105,9 +3105,9 @@ archive\miniz\mz_zip_validate_mem_archive(input_pMem input_size input_flags inpu
 
 **C implementation:** [miniz_zip.c:2616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2616)
 
-Source: [miniz_zip.h:346](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L346) · [miniz_zip.h:347](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L347)
+Source: [miniz_zip.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-346) · [LMX adapter: archive.lm2:8537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8537) · [miniz_zip.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-347) · [LMX adapter: archive.lm2:8537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8537)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_validate_mem_archive](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L347)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:347 (miniz: mz_zip_validate_mem_archive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-347) · [LMX adapter: archive.lm2:8537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8537)
 
 
 <a id="method-capi_4b395dcb01a81447"></a>
@@ -3120,16 +3120,16 @@ Like mz_zip_writer_add_file(), except the file data is read from the specified F
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pArchive_name` | `const_char_ptr` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
+| `pArchive_name` | `const: @char` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
 | `pSrc_file` | `@MZ_FILE` | Open C FILE stream supplying the member input bytes from its current position. † |
 | `max_size` | `mz_uint64` | Upper bound in bytes on member data read from the source. † |
-| `pFile_time` | `@const_MZ_TIME_T` | Optional modification time recorded for the new member. † |
-| `pComment` | `const_void_ptr` | Comment bytes stored for the new archive member. † |
+| `pFile_time` | `const: @MZ_TIME_T` | Optional modification time recorded for the new member. † |
+| `pComment` | `const: @` | Comment bytes stored for the new archive member. † |
 | `comment_size` | `mz_uint16` | Length in bytes of the member comment. † |
 | `level_and_flags` | `mz_uint` | Compression level combined with mz_zip_flags, including optional already-compressed input and filename/header choices. † |
-| `user_extra_data_local` | `const_char_ptr` | Caller extra-field bytes inserted in the local member header. † |
+| `user_extra_data_local` | `const: @char` | Caller extra-field bytes inserted in the local member header. † |
 | `user_extra_data_local_len` | `mz_uint` | Length or extent of the data referenced by `user_extra_data_local`. † |
-| `user_extra_data_central` | `const_char_ptr` | Caller extra-field bytes inserted in the central-directory member header. † |
+| `user_extra_data_central` | `const: @char` | Caller extra-field bytes inserted in the central-directory member header. † |
 | `user_extra_data_central_len` | `mz_uint` | Length or extent of the data referenced by `user_extra_data_central`. † |
 
 **LMX result type:** `mz_bool`.
@@ -3140,7 +3140,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_add_cfile ( mz_zip_archive * pZip , const cha
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_add_cfile`](../archive.lm2#L9284):**
+**Call shape [`mz_zip_writer_add_cfile`](../archive.lm2#L9248):**
 
 ```lm2
 archive\miniz\mz_zip_writer_add_cfile(input_pZip input_pArchive_name input_pSrc_file input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
@@ -3148,9 +3148,9 @@ archive\miniz\mz_zip_writer_add_cfile(input_pZip input_pArchive_name input_pSrc_
 
 **C implementation:** [miniz_zip.c:3925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-3925)
 
-Source: [miniz_zip.h:408](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L408) · [miniz_zip.h:409](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L409)
+Source: [miniz_zip.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-408) · [LMX adapter: archive.lm2:9217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9217) · [miniz_zip.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-409) · [LMX adapter: archive.lm2:9217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9217)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_cfile](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L409)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:409 (miniz: mz_zip_writer_add_cfile)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-409) · [LMX adapter: archive.lm2:9217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9217)
 
 
 <a id="method-capi_9c7988bc4af24edd"></a>
@@ -3163,9 +3163,9 @@ level_and_flags - compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSIO
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pArchive_name` | `const_char_ptr` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
-| `pSrc_filename` | `const_char_ptr` | Filesystem path of the source file whose contents are added as an archive member. † |
-| `pComment` | `const_void_ptr` | Comment bytes stored for the new archive member. † |
+| `pArchive_name` | `const: @char` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
+| `pSrc_filename` | `const: @char` | Filesystem path of the source file whose contents are added as an archive member. † |
+| `pComment` | `const: @` | Comment bytes stored for the new archive member. † |
 | `comment_size` | `mz_uint16` | Length in bytes of the member comment. † |
 | `level_and_flags` | `mz_uint` | compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION. |
 
@@ -3177,7 +3177,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_add_file ( mz_zip_archive * pZip , const char
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_add_file`](../archive.lm2#L8957):**
+**Call shape [`mz_zip_writer_add_file`](../archive.lm2#L8899):**
 
 ```lm2
 archive\miniz\mz_zip_writer_add_file(input_pZip input_pArchive_name input_pSrc_filename input_pComment input_comment_size input_level_and_flags)
@@ -3185,9 +3185,9 @@ archive\miniz\mz_zip_writer_add_file(input_pZip input_pArchive_name input_pSrc_f
 
 **C implementation:** [miniz_zip.c:3932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-3932)
 
-Source: [miniz_zip.h:405](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L405) · [miniz_zip.h:406](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L406) · [miniz_zip.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h#L405)
+Source: [miniz_zip.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-405) · [LMX adapter: archive.lm2:8879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8879) · [miniz_zip.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-406) · [LMX adapter: archive.lm2:8879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8879) · [miniz_zip.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-405) · [LMX adapter: archive.lm2:8879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8879)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_file](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L406)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:406 (miniz: mz_zip_writer_add_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-406) · [LMX adapter: archive.lm2:8879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8879)
 
 
 <a id="method-capi_f8f87816cfd0bfa6"></a>
@@ -3211,7 +3211,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_add_from_zip_reader ( mz_zip_archive * pZip ,
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_add_from_zip_reader`](../archive.lm2#L9690):**
+**Call shape [`mz_zip_writer_add_from_zip_reader`](../archive.lm2#L9674):**
 
 ```lm2
 archive\miniz\mz_zip_writer_add_from_zip_reader(input_pZip input_pSource_zip input_src_file_index)
@@ -3226,9 +3226,9 @@ TODO: This func is now pretty freakin complex due to zip64, split it up?
 
 **C implementation:** [miniz_zip.c:4044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4044)
 
-Source: [miniz_zip.c:4043](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.c#L4043) · [miniz_zip.h:415](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L415) · [miniz_zip.h:416](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L416)
+Source: [miniz_zip.c:4043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4043) · [miniz_zip.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-415) · [LMX adapter: archive.lm2:9662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9662) · [miniz_zip.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-416) · [LMX adapter: archive.lm2:9662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9662)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_from_zip_reader](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L416)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:416 (miniz: mz_zip_writer_add_from_zip_reader)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-416) · [LMX adapter: archive.lm2:9662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9662)
 
 
 <a id="method-capi_ad54bcfb5a8e1925"></a>
@@ -3241,8 +3241,8 @@ level_and_flags - compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSIO
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pArchive_name` | `const_char_ptr` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
-| `pBuf` | `const_void_ptr` | Input member bytes; already compressed only when MZ_ZIP_FLAG_COMPRESSED_DATA is selected. † |
+| `pArchive_name` | `const: @char` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
+| `pBuf` | `const: @` | Input member bytes; already compressed only when MZ_ZIP_FLAG_COMPRESSED_DATA is selected. † |
 | `buf_size` | `size_t` | Number of bytes supplied in the input member buffer. † |
 | `level_and_flags` | `mz_uint` | compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION. |
 
@@ -3254,7 +3254,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_add_mem ( mz_zip_archive * pZip , const char 
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_add_mem`](../archive.lm2#L9091):**
+**Call shape [`mz_zip_writer_add_mem`](../archive.lm2#L9042):**
 
 ```lm2
 archive\miniz\mz_zip_writer_add_mem(input_pZip input_pArchive_name input_pBuf input_buf_size input_level_and_flags)
@@ -3269,9 +3269,9 @@ TODO: pArchive_name is a terrible name here!
 
 **C implementation:** [miniz_zip.c:3081](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-3081)
 
-Source: [miniz_zip.c:3080](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.c#L3080) · [miniz_zip.h:385](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L385) · [miniz_zip.h:386](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L386) · [miniz_zip.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h#L385)
+Source: [miniz_zip.c:3080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-3080) · [miniz_zip.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-385) · [LMX adapter: archive.lm2:9025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9025) · [miniz_zip.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-386) · [LMX adapter: archive.lm2:9025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9025) · [miniz_zip.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-385) · [LMX adapter: archive.lm2:9025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9025)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_mem](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L386)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:386 (miniz: mz_zip_writer_add_mem)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-386) · [LMX adapter: archive.lm2:9025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9025)
 
 <a id="scenario-miniz-memory-zip"></a>
 **Write and read a named ZIP entry in memory**
@@ -3338,10 +3338,10 @@ uncomp_size/uncomp_crc32 are only used if the MZ_ZIP_FLAG_COMPRESSED_DATA flag i
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pArchive_name` | `const_char_ptr` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
-| `pBuf` | `const_void_ptr` | Input member bytes; already compressed only when MZ_ZIP_FLAG_COMPRESSED_DATA is selected. † |
+| `pArchive_name` | `const: @char` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
+| `pBuf` | `const: @` | Input member bytes; already compressed only when MZ_ZIP_FLAG_COMPRESSED_DATA is selected. † |
 | `buf_size` | `size_t` | Number of bytes supplied in the input member buffer. † |
-| `pComment` | `const_void_ptr` | Comment bytes stored for the new archive member. † |
+| `pComment` | `const: @` | Comment bytes stored for the new archive member. † |
 | `comment_size` | `mz_uint16` | Length in bytes of the member comment. † |
 | `level_and_flags` | `mz_uint` | Compression level combined with mz_zip_flags, including optional already-compressed input and filename/header choices. † |
 | `uncomp_size` | `mz_uint64` | Original uncompressed byte length, used when the input is marked as already compressed. † |
@@ -3355,7 +3355,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_add_mem_ex ( mz_zip_archive * pZip , const ch
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_add_mem_ex`](../archive.lm2#L9034):**
+**Call shape [`mz_zip_writer_add_mem_ex`](../archive.lm2#L8980):**
 
 ```lm2
 archive\miniz\mz_zip_writer_add_mem_ex(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32)
@@ -3363,9 +3363,9 @@ archive\miniz\mz_zip_writer_add_mem_ex(input_pZip input_pArchive_name input_pBuf
 
 **C implementation:** [miniz_zip.c:3260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-3260)
 
-Source: [miniz_zip.h:389](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L389) · [miniz_zip.h:390](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L390)
+Source: [miniz_zip.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-389) · [LMX adapter: archive.lm2:8955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8955) · [miniz_zip.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-390) · [LMX adapter: archive.lm2:8955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8955)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_mem_ex](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L390)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:390 (miniz: mz_zip_writer_add_mem_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-390) · [LMX adapter: archive.lm2:8955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8955)
 
 
 <a id="method-capi_c56c3269c554a3e3"></a>
@@ -3376,18 +3376,18 @@ Source: [miniz_zip.h:389](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pArchive_name` | `const_char_ptr` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
-| `pBuf` | `const_void_ptr` | Input member bytes; already compressed only when MZ_ZIP_FLAG_COMPRESSED_DATA is selected. † |
+| `pArchive_name` | `const: @char` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
+| `pBuf` | `const: @` | Input member bytes; already compressed only when MZ_ZIP_FLAG_COMPRESSED_DATA is selected. † |
 | `buf_size` | `size_t` | Number of bytes supplied in the input member buffer. † |
-| `pComment` | `const_void_ptr` | Comment bytes stored for the new archive member. † |
+| `pComment` | `const: @` | Comment bytes stored for the new archive member. † |
 | `comment_size` | `mz_uint16` | Length in bytes of the member comment. † |
 | `level_and_flags` | `mz_uint` | Compression level combined with mz_zip_flags, including optional already-compressed input and filename/header choices. † |
 | `uncomp_size` | `mz_uint64` | Original uncompressed byte length, used when the input is marked as already compressed. † |
 | `uncomp_crc32` | `mz_uint32` | CRC-32 of the original uncompressed bytes, used for already-compressed input. † |
 | `last_modified` | `@MZ_TIME_T` | Optional modification time for the memory-backed member. † |
-| `user_extra_data_local` | `const_char_ptr` | Caller extra-field bytes inserted in the local member header. † |
+| `user_extra_data_local` | `const: @char` | Caller extra-field bytes inserted in the local member header. † |
 | `user_extra_data_local_len` | `mz_uint` | Length or extent of the data referenced by `user_extra_data_local`. † |
-| `user_extra_data_central` | `const_char_ptr` | Caller extra-field bytes inserted in the central-directory member header. † |
+| `user_extra_data_central` | `const: @char` | Caller extra-field bytes inserted in the central-directory member header. † |
 | `user_extra_data_central_len` | `mz_uint` | Length or extent of the data referenced by `user_extra_data_central`. † |
 
 **LMX result type:** `mz_bool`.
@@ -3398,7 +3398,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_add_mem_ex_v2 ( mz_zip_archive * pZip , const
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_add_mem_ex_v2`](../archive.lm2#L9070):**
+**Call shape [`mz_zip_writer_add_mem_ex_v2`](../archive.lm2#L9020):**
 
 ```lm2
 archive\miniz\mz_zip_writer_add_mem_ex_v2(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32 input_last_modified input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
@@ -3406,9 +3406,9 @@ archive\miniz\mz_zip_writer_add_mem_ex_v2(input_pZip input_pArchive_name input_p
 
 **C implementation:** [miniz_zip.c:3266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-3266)
 
-Source: [miniz_zip.h:393](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L393)
+Source: [miniz_zip.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-393) · [LMX adapter: archive.lm2:8985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8985)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_mem_ex_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L393)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:393 (miniz: mz_zip_writer_add_mem_ex_v2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-393) · [LMX adapter: archive.lm2:8985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8985)
 
 
 <a id="method-capi_dc9aa06dd54011f6"></a>
@@ -3421,17 +3421,17 @@ File data is supplied via a read callback function. User mz_zip_writer_add_(c)fi
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pArchive_name` | `const_char_ptr` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
+| `pArchive_name` | `const: @char` | Name of the member inside the ZIP archive, distinct from the source or destination filesystem path. † |
 | `read_callback` | `mz_file_read_func` | Source callback that reads member bytes at a requested byte offset into the supplied buffer. † |
 | `callback_opaque` | `@` | Caller context forwarded to the member read callback. † |
 | `max_size` | `mz_uint64` | Upper bound in bytes on member data read from the source. † |
-| `pFile_time` | `@const_MZ_TIME_T` | Optional modification time recorded for the new member. † |
-| `pComment` | `const_void_ptr` | Comment bytes stored for the new archive member. † |
+| `pFile_time` | `const: @MZ_TIME_T` | Optional modification time recorded for the new member. † |
+| `pComment` | `const: @` | Comment bytes stored for the new archive member. † |
 | `comment_size` | `mz_uint16` | Length in bytes of the member comment. † |
 | `level_and_flags` | `mz_uint` | Compression level combined with mz_zip_flags, including optional already-compressed input and filename/header choices. † |
-| `user_extra_data_local` | `const_char_ptr` | Caller extra-field bytes inserted in the local member header. † |
+| `user_extra_data_local` | `const: @char` | Caller extra-field bytes inserted in the local member header. † |
 | `user_extra_data_local_len` | `mz_uint` | Length or extent of the data referenced by `user_extra_data_local`. † |
-| `user_extra_data_central` | `const_char_ptr` | Caller extra-field bytes inserted in the central-directory member header. † |
+| `user_extra_data_central` | `const: @char` | Caller extra-field bytes inserted in the central-directory member header. † |
 | `user_extra_data_central_len` | `mz_uint` | Length or extent of the data referenced by `user_extra_data_central`. † |
 
 **LMX result type:** `mz_bool`.
@@ -3442,7 +3442,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_add_read_buf_callback ( mz_zip_archive * pZip
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_add_read_buf_callback`](../archive.lm2#L9126):**
+**Call shape [`mz_zip_writer_add_read_buf_callback`](../archive.lm2#L9081):**
 
 ```lm2
 archive\miniz\mz_zip_writer_add_read_buf_callback(input_pZip input_pArchive_name input_read_callback input_callback_opaque input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
@@ -3450,9 +3450,9 @@ archive\miniz\mz_zip_writer_add_read_buf_callback(input_pZip input_pArchive_name
 
 **C implementation:** [miniz_zip.c:3552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-3552)
 
-Source: [miniz_zip.h:398](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L398) · [miniz_zip.h:399](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L399)
+Source: [miniz_zip.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-398) · [LMX adapter: archive.lm2:9047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9047) · [miniz_zip.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-399) · [LMX adapter: archive.lm2:9047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9047)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_read_buf_callback](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L399)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:399 (miniz: mz_zip_writer_add_read_buf_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-399) · [LMX adapter: archive.lm2:9047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9047)
 
 
 <a id="method-capi_20b479f72a9b9e72"></a>
@@ -3474,7 +3474,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_end ( mz_zip_archive * pZip )
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_end`](../archive.lm2#L10252):**
+**Call shape [`mz_zip_writer_end`](../archive.lm2#L10249):**
 
 ```lm2
 archive\miniz\mz_zip_writer_end(input_pZip)
@@ -3482,9 +3482,9 @@ archive\miniz\mz_zip_writer_end(input_pZip)
 
 **C implementation:** [miniz_zip.c:4519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4519)
 
-Source: [miniz_zip.h:428](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L428) · [miniz_zip.h:429](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L429)
+Source: [miniz_zip.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-428) · [LMX adapter: archive.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10222) · [miniz_zip.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-429) · [LMX adapter: archive.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10222)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_end](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L429)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:429 (miniz: mz_zip_writer_end)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-429) · [LMX adapter: archive.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10222)
 
 
 <a id="method-capi_70e24b1555acbb44"></a>
@@ -3506,7 +3506,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_finalize_archive ( mz_zip_archive * pZip )
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_finalize_archive`](../archive.lm2#L10258):**
+**Call shape [`mz_zip_writer_finalize_archive`](../archive.lm2#L10255):**
 
 ```lm2
 archive\miniz\mz_zip_writer_finalize_archive(input_pZip)
@@ -3514,9 +3514,9 @@ archive\miniz\mz_zip_writer_finalize_archive(input_pZip)
 
 **C implementation:** [miniz_zip.c:4406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4406)
 
-Source: [miniz_zip.h:420](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L420) · [miniz_zip.h:421](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L421)
+Source: [miniz_zip.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-420) · [LMX adapter: archive.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10222) · [miniz_zip.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-421) · [LMX adapter: archive.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10222)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_finalize_archive](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L421)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:421 (miniz: mz_zip_writer_finalize_archive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-421) · [LMX adapter: archive.lm2:10222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10222)
 
 
 <a id="method-capi_9aa063607a9573ca"></a>
@@ -3540,7 +3540,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_finalize_heap_archive ( mz_zip_archive * pZip
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_finalize_heap_archive`](../archive.lm2#L9705):**
+**Call shape [`mz_zip_writer_finalize_heap_archive`](../archive.lm2#L9689):**
 
 ```lm2
 archive\miniz\mz_zip_writer_finalize_heap_archive(input_pZip input_ppBuf input_pSize)
@@ -3548,9 +3548,9 @@ archive\miniz\mz_zip_writer_finalize_heap_archive(input_pZip input_ppBuf input_p
 
 **C implementation:** [miniz_zip.c:4494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4494)
 
-Source: [miniz_zip.h:424](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L424) · [miniz_zip.h:425](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L425)
+Source: [miniz_zip.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-424) · [LMX adapter: archive.lm2:9679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9679) · [miniz_zip.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-425) · [LMX adapter: archive.lm2:9679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9679)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_finalize_heap_archive](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L425)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:425 (miniz: mz_zip_writer_finalize_heap_archive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-425) · [LMX adapter: archive.lm2:9679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9679)
 
 
 <a id="method-capi_5d3c30f1d34ec896"></a>
@@ -3573,7 +3573,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init ( mz_zip_archive * pZip , mz_uint64 exis
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_init`](../archive.lm2#L9409):**
+**Call shape [`mz_zip_writer_init`](../archive.lm2#L9379):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init(input_pZip input_existing_size)
@@ -3581,9 +3581,9 @@ archive\miniz\mz_zip_writer_init(input_pZip input_existing_size)
 
 **C implementation:** [miniz_zip.c:2859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2859)
 
-Source: [miniz_zip.h:361](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L361) · [miniz_zip.h:362](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L362)
+Source: [miniz_zip.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-361) · [LMX adapter: archive.lm2:9371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9371) · [miniz_zip.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-362) · [LMX adapter: archive.lm2:9371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9371)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L362)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:362 (miniz: mz_zip_writer_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-362) · [LMX adapter: archive.lm2:9371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9371)
 
 
 <a id="method-capi_d3f3879afaa98d9e"></a>
@@ -3605,7 +3605,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_cfile ( mz_zip_archive * pZip , MZ_FILE 
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_init_cfile`](../archive.lm2#L9656):**
+**Call shape [`mz_zip_writer_init_cfile`](../archive.lm2#L9638):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_cfile(input_pZip input_pFile input_flags)
@@ -3613,9 +3613,9 @@ archive\miniz\mz_zip_writer_init_cfile(input_pZip input_pFile input_flags)
 
 **C implementation:** [miniz_zip.c:2966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2966)
 
-Source: [miniz_zip.h:371](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L371)
+Source: [miniz_zip.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-371) · [LMX adapter: archive.lm2:9629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9629)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_cfile](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L371)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:371 (miniz: mz_zip_writer_init_cfile)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-371) · [LMX adapter: archive.lm2:9629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9629)
 
 
 <a id="method-capi_67c431d4531c4df0"></a>
@@ -3626,7 +3626,7 @@ Source: [miniz_zip.h:371](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pFilename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `pFilename` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 | `size_to_reserve_at_beginning` | `mz_uint64` | Number of leading bytes reserved before ZIP member records. † |
 
 **LMX result type:** `mz_bool`.
@@ -3637,7 +3637,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_file ( mz_zip_archive * pZip , const cha
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_init_file`](../archive.lm2#L9201):**
+**Call shape [`mz_zip_writer_init_file`](../archive.lm2#L9160):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_file(input_pZip input_pFilename input_size_to_reserve_at_beginning)
@@ -3645,9 +3645,9 @@ archive\miniz\mz_zip_writer_init_file(input_pZip input_pFilename input_size_to_r
 
 **C implementation:** [miniz_zip.c:2914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2914)
 
-Source: [miniz_zip.h:369](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L369)
+Source: [miniz_zip.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-369) · [LMX adapter: archive.lm2:9151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9151)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_file](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L369)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:369 (miniz: mz_zip_writer_init_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-369) · [LMX adapter: archive.lm2:9151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9151)
 
 
 <a id="method-capi_99d878f08204a54f"></a>
@@ -3658,7 +3658,7 @@ Source: [miniz_zip.h:369](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pFilename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `pFilename` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 | `size_to_reserve_at_beginning` | `mz_uint64` | Number of leading bytes reserved before ZIP member records. † |
 | `flags` | `mz_uint` | Writer initialization options, including forcing ZIP64 and permitting reads of the output. † |
 
@@ -3670,7 +3670,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_file_v2 ( mz_zip_archive * pZip , const 
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_init_file_v2`](../archive.lm2#L9217):**
+**Call shape [`mz_zip_writer_init_file_v2`](../archive.lm2#L9176):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_file_v2(input_pZip input_pFilename input_size_to_reserve_at_beginning input_flags)
@@ -3678,9 +3678,9 @@ archive\miniz\mz_zip_writer_init_file_v2(input_pZip input_pFilename input_size_t
 
 **C implementation:** [miniz_zip.c:2919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2919)
 
-Source: [miniz_zip.h:370](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L370)
+Source: [miniz_zip.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-370) · [LMX adapter: archive.lm2:9165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9165)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_file_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L370)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:370 (miniz: mz_zip_writer_init_file_v2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-370) · [LMX adapter: archive.lm2:9165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9165)
 
 
 <a id="method-capi_d5809562365996a8"></a>
@@ -3693,7 +3693,7 @@ the archive is finalized the file's central directory will be hosed.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pFilename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `pFilename` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `mz_bool`.
 
@@ -3703,7 +3703,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_from_reader ( mz_zip_archive * pZip , co
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_init_from_reader`](../archive.lm2#L8934):**
+**Call shape [`mz_zip_writer_init_from_reader`](../archive.lm2#L8874):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_from_reader(input_pZip input_pFilename)
@@ -3711,9 +3711,9 @@ archive\miniz\mz_zip_writer_init_from_reader(input_pZip input_pFilename)
 
 **C implementation:** [miniz_zip.c:3075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-3075)
 
-Source: [miniz_zip.h:379](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L379) · [miniz_zip.h:380](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L380)
+Source: [miniz_zip.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-379) · [LMX adapter: archive.lm2:8866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8866) · [miniz_zip.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-380) · [LMX adapter: archive.lm2:8866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8866)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_from_reader](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L380)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:380 (miniz: mz_zip_writer_init_from_reader)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-380) · [LMX adapter: archive.lm2:8866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8866)
 
 
 <a id="method-capi_f3820213b9243617"></a>
@@ -3724,7 +3724,7 @@ Source: [miniz_zip.h:379](https://github.com/richgel999/miniz/blob/77d0dce862773
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pZip` | `@mz_zip_archive` | ZIP archive object and its reader or writer state. † |
-| `pFilename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `pFilename` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 | `flags` | `mz_uint` | Writer initialization options, including forcing ZIP64 and permitting reads of the output. † |
 
 **LMX result type:** `mz_bool`.
@@ -3735,7 +3735,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_from_reader_v2 ( mz_zip_archive * pZip ,
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_init_from_reader_v2`](../archive.lm2#L9158):**
+**Call shape [`mz_zip_writer_init_from_reader_v2`](../archive.lm2#L9115):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_from_reader_v2(input_pZip input_pFilename input_flags)
@@ -3743,9 +3743,9 @@ archive\miniz\mz_zip_writer_init_from_reader_v2(input_pZip input_pFilename input
 
 **C implementation:** [miniz_zip.c:2987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2987)
 
-Source: [miniz_zip.h:381](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L381)
+Source: [miniz_zip.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-381) · [LMX adapter: archive.lm2:9106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9106)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_from_reader_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L381)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:381 (miniz: mz_zip_writer_init_from_reader_v2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-381) · [LMX adapter: archive.lm2:9106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9106)
 
 
 <a id="method-capi_ea7a21b05a1a8db5"></a>
@@ -3767,7 +3767,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_heap ( mz_zip_archive * pZip , size_t si
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_init_heap`](../archive.lm2#L9719):**
+**Call shape [`mz_zip_writer_init_heap`](../archive.lm2#L9703):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_heap(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size)
@@ -3775,9 +3775,9 @@ archive\miniz\mz_zip_writer_init_heap(input_pZip input_size_to_reserve_at_beginn
 
 **C implementation:** [miniz_zip.c:2892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2892)
 
-Source: [miniz_zip.h:365](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L365)
+Source: [miniz_zip.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-365) · [LMX adapter: archive.lm2:9694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9694)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_heap](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L365)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:365 (miniz: mz_zip_writer_init_heap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-365) · [LMX adapter: archive.lm2:9694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9694)
 
 
 <a id="method-capi_d44c78959e5cd605"></a>
@@ -3800,7 +3800,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_heap_v2 ( mz_zip_archive * pZip , size_t
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_init_heap_v2`](../archive.lm2#L9735):**
+**Call shape [`mz_zip_writer_init_heap_v2`](../archive.lm2#L9719):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_heap_v2(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size input_flags)
@@ -3808,9 +3808,9 @@ archive\miniz\mz_zip_writer_init_heap_v2(input_pZip input_size_to_reserve_at_beg
 
 **C implementation:** [miniz_zip.c:2864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2864)
 
-Source: [miniz_zip.h:366](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L366)
+Source: [miniz_zip.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-366) · [LMX adapter: archive.lm2:9708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9708)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_heap_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L366)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:366 (miniz: mz_zip_writer_init_heap_v2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-366) · [LMX adapter: archive.lm2:9708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9708)
 
 
 <a id="method-capi_db91236935cc660b"></a>
@@ -3832,7 +3832,7 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_v2 ( mz_zip_archive * pZip , mz_uint64 e
 
 **Native result:** `mz_bool`.
 
-**Call shape [`mz_zip_writer_init_v2`](../archive.lm2#L9423):**
+**Call shape [`mz_zip_writer_init_v2`](../archive.lm2#L9393):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_v2(input_pZip input_existing_size input_flags)
@@ -3840,9 +3840,9 @@ archive\miniz\mz_zip_writer_init_v2(input_pZip input_existing_size input_flags)
 
 **C implementation:** [miniz_zip.c:2810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2810)
 
-Source: [miniz_zip.h:363](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L363)
+Source: [miniz_zip.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-363) · [LMX adapter: archive.lm2:9384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9384)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_init_v2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L363)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:363 (miniz: mz_zip_writer_init_v2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-363) · [LMX adapter: archive.lm2:9384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9384)
 
 
 <a id="method-capi_0719b95f14a76238"></a>
@@ -3862,7 +3862,7 @@ MINIZ_EXPORT void mz_zip_zero_struct ( mz_zip_archive * pZip )
 
 **Native result:** `void`.
 
-**Call shape [`mz_zip_zero_struct`](../archive.lm2#L10348):**
+**Call shape [`mz_zip_zero_struct`](../archive.lm2#L10345):**
 
 ```lm2
 archive\miniz\mz_zip_zero_struct(input_pZip)
@@ -3870,9 +3870,9 @@ archive\miniz\mz_zip_zero_struct(input_pZip)
 
 **C implementation:** [miniz_zip.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-959)
 
-Source: [miniz_zip.h:238](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L238) · [miniz_zip.h:239](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L239)
+Source: [miniz_zip.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-238) · [LMX adapter: archive.lm2:10340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10340) · [miniz_zip.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-239) · [LMX adapter: archive.lm2:10340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10340)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_zero_struct](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L239)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_zip.h:239 (miniz: mz_zip_zero_struct)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.h&lang=en#line-239) · [LMX adapter: archive.lm2:10340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10340)
 
 
 <a id="method-capi_0b5571d1266fa001"></a>
@@ -3885,7 +3885,7 @@ Compresses a block of data, consuming as much of the specified input buffer as p
 | Name | LMX type | Meaning |
 |---|---|---|
 | `d` | `@tdefl_compressor` | DEFLATE compressor state containing its LZ history, hash chains, Huffman tables, bit accumulator and output callback. † |
-| `pIn_buf` | `const_void_ptr` | Uncompressed input bytes consumed by the DEFLATE compressor. † |
+| `pIn_buf` | `const: @` | Uncompressed input bytes consumed by the DEFLATE compressor. † |
 | `pIn_buf_size` | `@size_t` | Length or extent of the data referenced by `pIn_buf`. † |
 | `pOut_buf` | `@` | Destination buffer for compressed bytes when callback output is not configured. † |
 | `pOut_buf_size` | `@size_t` | Length or extent of the data referenced by `pOut_buf`. † |
@@ -3899,7 +3899,7 @@ MINIZ_EXPORT tdefl_status tdefl_compress ( tdefl_compressor * d , const void * p
 
 **Native result:** `tdefl_status`.
 
-**Call shape [`tdefl_compress`](../archive.lm2#L9771):**
+**Call shape [`tdefl_compress`](../archive.lm2#L9758):**
 
 ```lm2
 archive\miniz\tdefl_compress(input_d input_pIn_buf input_pIn_buf_size input_pOut_buf input_pOut_buf_size input_flush)
@@ -3907,9 +3907,9 @@ archive\miniz\tdefl_compress(input_d input_pIn_buf input_pIn_buf_size input_pOut
 
 **C implementation:** [miniz_tdef.c:1266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1266)
 
-Source: [miniz_tdef.h:171](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L171) · [miniz_tdef.h:172](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L172)
+Source: [miniz_tdef.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-171) · [LMX adapter: archive.lm2:9739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9739) · [miniz_tdef.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-172) · [LMX adapter: archive.lm2:9739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9739)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compress](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L172)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_tdef.h:172 (miniz: tdefl_compress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-172) · [LMX adapter: archive.lm2:9739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9739)
 
 
 <a id="method-capi_d0fc3ca227724ffa"></a>
@@ -3922,7 +3922,7 @@ tdefl_compress_buffer() always consumes the entire input buffer.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `d` | `@tdefl_compressor` | DEFLATE compressor state containing its LZ history, hash chains, Huffman tables, bit accumulator and output callback. † |
-| `pIn_buf` | `const_void_ptr` | Uncompressed input bytes consumed by the DEFLATE compressor. † |
+| `pIn_buf` | `const: @` | Uncompressed input bytes consumed by the DEFLATE compressor. † |
 | `in_buf_size` | `size_t` | Number of uncompressed input bytes, all consumed by this callback-output helper. † |
 | `flush` | `tdefl_flush` | TDEFL mode selecting continued input, synchronization, history reset or stream completion. † |
 
@@ -3934,7 +3934,7 @@ MINIZ_EXPORT tdefl_status tdefl_compress_buffer ( tdefl_compressor * d , const v
 
 **Native result:** `tdefl_status`.
 
-**Call shape [`tdefl_compress_buffer`](../archive.lm2#L9788):**
+**Call shape [`tdefl_compress_buffer`](../archive.lm2#L9777):**
 
 ```lm2
 archive\miniz\tdefl_compress_buffer(input_d input_pIn_buf input_in_buf_size input_flush)
@@ -3942,9 +3942,9 @@ archive\miniz\tdefl_compress_buffer(input_d input_pIn_buf input_in_buf_size inpu
 
 **C implementation:** [miniz_tdef.c:1334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1334)
 
-Source: [miniz_tdef.h:175](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L175) · [miniz_tdef.h:176](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L176)
+Source: [miniz_tdef.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-175) · [LMX adapter: archive.lm2:9763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9763) · [miniz_tdef.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-176) · [LMX adapter: archive.lm2:9763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9763)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compress_buffer](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L176)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_tdef.h:176 (miniz: tdefl_compress_buffer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-176) · [LMX adapter: archive.lm2:9763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9763)
 
 
 <a id="method-capi_62a1477e58e0e8d6"></a>
@@ -3956,7 +3956,7 @@ The caller must free() the returned block when it's no longer needed.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSrc_buf` | `const_void_ptr` | Pointer and size of source block to compress. (argument 1 of the source group `pSrc_buf, src_buf_len`). |
+| `pSrc_buf` | `const: @` | Pointer and size of source block to compress. (argument 1 of the source group `pSrc_buf, src_buf_len`). |
 | `src_buf_len` | `size_t` | Pointer and size of source block to compress. (argument 2 of the source group `pSrc_buf, src_buf_len`). |
 | `pOut_len` | `@size_t` | Receives the size in bytes of the allocated compressed output. † |
 | `flags` | `int` | The max match finder probes (default is 128) logically OR'd against the above flags. Higher probes are slower but improve compression. |
@@ -3969,7 +3969,7 @@ MINIZ_EXPORT void * tdefl_compress_mem_to_heap ( const void * pSrc_buf , size_t 
 
 **Native result:** `void *`.
 
-**Call shape [`tdefl_compress_mem_to_heap`](../archive.lm2#L8647):**
+**Call shape [`tdefl_compress_mem_to_heap`](../archive.lm2#L8570):**
 
 ```lm2
 archive\miniz\tdefl_compress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
@@ -3977,9 +3977,9 @@ archive\miniz\tdefl_compress_mem_to_heap(input_pSrc_buf input_src_buf_len input_
 
 **C implementation:** [miniz_tdef.c:1433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1433)
 
-Source: [miniz_tdef.h:55](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L55) · [miniz_tdef.h:56](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L56) · [miniz_tdef.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.h#L51) · [miniz_tdef.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.h#L50)
+Source: [miniz_tdef.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-55) · [LMX adapter: archive.lm2:8555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8555) · [miniz_tdef.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-56) · [LMX adapter: archive.lm2:8555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8555) · [miniz_tdef.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-51) · [LMX adapter: archive.lm2:8555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8555) · [miniz_tdef.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-50) · [LMX adapter: archive.lm2:8555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8555)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compress_mem_to_heap](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L56)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_tdef.h:56 (miniz: tdefl_compress_mem_to_heap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-56) · [LMX adapter: archive.lm2:8555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8555)
 
 <a id="scenario-miniz-raw-deflate"></a>
 **Compress a raw DEFLATE stream**
@@ -4029,7 +4029,7 @@ Returns 0 on failure.
 |---|---|---|
 | `pOut_buf` | `@` | Destination buffer receiving the compressed DEFLATE or zlib stream. † |
 | `out_buf_len` | `size_t` | Capacity in bytes of the compressed-output destination. † |
-| `pSrc_buf` | `const_void_ptr` | Uncompressed source bytes to encode. † |
+| `pSrc_buf` | `const: @` | Uncompressed source bytes to encode. † |
 | `src_buf_len` | `size_t` | Number of uncompressed source bytes. † |
 | `flags` | `int` | TDEFL options combining dictionary-search effort with zlib framing, checksum and parsing/Huffman choices. † |
 
@@ -4041,7 +4041,7 @@ MINIZ_EXPORT size_t tdefl_compress_mem_to_mem ( void * pOut_buf , size_t out_buf
 
 **Native result:** `size_t`.
 
-**Call shape [`tdefl_compress_mem_to_mem`](../archive.lm2#L8897):**
+**Call shape [`tdefl_compress_mem_to_mem`](../archive.lm2#L8836):**
 
 ```lm2
 archive\miniz\tdefl_compress_mem_to_mem(input_pOut_buf input_out_buf_len input_pSrc_buf input_src_buf_len input_flags)
@@ -4049,9 +4049,9 @@ archive\miniz\tdefl_compress_mem_to_mem(input_pOut_buf input_out_buf_len input_p
 
 **C implementation:** [miniz_tdef.c:1448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1448)
 
-Source: [miniz_tdef.h:59](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L59) · [miniz_tdef.h:60](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L60)
+Source: [miniz_tdef.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-59) · [LMX adapter: archive.lm2:8821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8821) · [miniz_tdef.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-60) · [LMX adapter: archive.lm2:8821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8821)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compress_mem_to_mem](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L60)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_tdef.h:60 (miniz: tdefl_compress_mem_to_mem)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-60) · [LMX adapter: archive.lm2:8821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8821)
 
 
 <a id="method-capi_f3be2dd189ecc18e"></a>
@@ -4063,7 +4063,7 @@ tdefl_compress_mem_to_output() compresses a block to an output stream. The above
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pBuf` | `const_void_ptr` | Uncompressed source bytes to encode. † |
+| `pBuf` | `const: @` | Uncompressed source bytes to encode. † |
 | `buf_len` | `size_t` | Number of uncompressed source bytes. † |
 | `pPut_buf_func` | `tdefl_put_buf_func_ptr` | Sink callback receiving compressed chunks and returning whether the bytes were accepted. † |
 | `pPut_buf_user` | `@` | Caller context forwarded unchanged to the compressed-output callback. † |
@@ -4077,7 +4077,7 @@ MINIZ_EXPORT mz_bool tdefl_compress_mem_to_output ( const void * pBuf , size_t b
 
 **Native result:** `mz_bool`.
 
-**Call shape [`tdefl_compress_mem_to_output`](../archive.lm2#L8678):**
+**Call shape [`tdefl_compress_mem_to_output`](../archive.lm2#L8604):**
 
 ```lm2
 archive\miniz\tdefl_compress_mem_to_output(input_pBuf input_buf_len input_pPut_buf_func input_pPut_buf_user input_flags)
@@ -4085,9 +4085,9 @@ archive\miniz\tdefl_compress_mem_to_output(input_pBuf input_buf_len input_pPut_b
 
 **C implementation:** [miniz_tdef.c:1386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1386)
 
-Source: [miniz_tdef.h:78](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L78) · [miniz_tdef.h:79](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L79)
+Source: [miniz_tdef.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-78) · [LMX adapter: archive.lm2:8587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8587) · [miniz_tdef.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-79) · [LMX adapter: archive.lm2:8587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8587)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compress_mem_to_output](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L79)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_tdef.h:79 (miniz: tdefl_compress_mem_to_output)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-79) · [LMX adapter: archive.lm2:8587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8587)
 
 
 <a id="method-capi_3322e95e25579dd6"></a>
@@ -4107,7 +4107,7 @@ MINIZ_EXPORT tdefl_compressor * tdefl_compressor_alloc ( void )
 
 **Native result:** `tdefl_compressor *`.
 
-**Call shape [`tdefl_compressor_alloc`](../archive.lm2#L10190):**
+**Call shape [`tdefl_compressor_alloc`](../archive.lm2#L10186):**
 
 ```lm2
 archive\miniz\tdefl_compressor_alloc()
@@ -4115,9 +4115,9 @@ archive\miniz\tdefl_compressor_alloc()
 
 **C implementation:** [miniz_tdef.c:1583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1583)
 
-Source: [miniz_tdef.h:190](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L190) · [miniz_tdef.h:191](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L191)
+Source: [miniz_tdef.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-190) · [LMX adapter: archive.lm2:10180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10180) · [miniz_tdef.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-191) · [LMX adapter: archive.lm2:10180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10180)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compressor_alloc](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L191)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_tdef.h:191 (miniz: tdefl_compressor_alloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-191) · [LMX adapter: archive.lm2:10180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10180)
 
 
 <a id="method-capi_ee4ddda6c61f487b"></a>
@@ -4135,7 +4135,7 @@ MINIZ_EXPORT void tdefl_compressor_free ( tdefl_compressor * pComp )
 
 **Native result:** `void`.
 
-**Call shape [`tdefl_compressor_free`](../archive.lm2#L10385):**
+**Call shape [`tdefl_compressor_free`](../archive.lm2#L10386):**
 
 ```lm2
 archive\miniz\tdefl_compressor_free(input_pComp)
@@ -4143,9 +4143,9 @@ archive\miniz\tdefl_compressor_free(input_pComp)
 
 **C implementation:** [miniz_tdef.c:1588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1588)
 
-Source: [miniz_tdef.h:192](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L192)
+Source: [miniz_tdef.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-192) · [LMX adapter: archive.lm2:10381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10381)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compressor_free](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L192)
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_tdef.h:192 (miniz: tdefl_compressor_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-192) · [LMX adapter: archive.lm2:10381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10381)
 
 
 <a id="method-capi_fe101b284fd175d5"></a>
@@ -4169,7 +4169,7 @@ MINIZ_EXPORT mz_uint tdefl_create_comp_flags_from_zip_params ( int level , int w
 
 **Native result:** `mz_uint`.
 
-**Call shape [`tdefl_create_comp_flags_from_zip_params`](../archive.lm2#L8450):**
+**Call shape [`tdefl_create_comp_flags_from_zip_params`](../archive.lm2#L8362):**
 
 ```lm2
 archive\miniz\tdefl_create_comp_flags_from_zip_params(input_level input_window_bits input_strategy)
@@ -4184,9 +4184,9 @@ level may actually range from [0,10] (10 is a "hidden" max level, where we want 
 
 **C implementation:** [miniz_tdef.c:1462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1462)
 
-Source: [miniz_tdef.c:1461](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.c#L1461) · [miniz_tdef.h:184](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L184) · [miniz_tdef.h:185](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L185)
+Source: [miniz_tdef.c:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1461) · [miniz_tdef.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-184) · [LMX adapter: archive.lm2:8350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8350) · [miniz_tdef.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-185) · [LMX adapter: archive.lm2:8350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8350)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_create_comp_flags_from_zip_params](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L185)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_tdef.h:185 (miniz: tdefl_create_comp_flags_from_zip_params)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-185) · [LMX adapter: archive.lm2:8350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8350)
 
 
 <a id="method-capi_f35053ed03415d0f"></a>
@@ -4206,7 +4206,7 @@ MINIZ_EXPORT mz_uint32 tdefl_get_adler32 ( tdefl_compressor * d )
 
 **Native result:** `mz_uint32`.
 
-**Call shape [`tdefl_get_adler32`](../archive.lm2#L10368):**
+**Call shape [`tdefl_get_adler32`](../archive.lm2#L10367):**
 
 ```lm2
 archive\miniz\tdefl_get_adler32(input_d)
@@ -4229,9 +4229,9 @@ Calling `run` yields a `mz_uint32` value that another method of the same input t
 
 **C implementation:** [miniz_tdef.c:1381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1381)
 
-Source: [miniz_tdef.h:179](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L179)
+Source: [miniz_tdef.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-179) · [LMX adapter: archive.lm2:10361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10361)
 
-**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_get_adler32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L179)
+**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_tdef.h:179 (miniz: tdefl_get_adler32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-179) · [LMX adapter: archive.lm2:10361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10361)
 
 
 <a id="method-capi_cb94c40d311a2973"></a>
@@ -4259,9 +4259,9 @@ archive\miniz\tdefl_get_prev_return_status(input_d)
 
 **C implementation:** [miniz_tdef.c:1376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1376)
 
-Source: [miniz_tdef.h:178](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L178)
+Source: [miniz_tdef.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-178) · [LMX adapter: archive.lm2:10371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10371)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_get_prev_return_status](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L178)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_tdef.h:178 (miniz: tdefl_get_prev_return_status)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-178) · [LMX adapter: archive.lm2:10371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10371)
 
 
 <a id="method-capi_50d50212ecf3a801"></a>
@@ -4284,7 +4284,7 @@ MINIZ_EXPORT tdefl_status tdefl_init ( tdefl_compressor * d , tdefl_put_buf_func
 
 **Native result:** `tdefl_status`.
 
-**Call shape [`tdefl_init`](../archive.lm2#L9804):**
+**Call shape [`tdefl_init`](../archive.lm2#L9795):**
 
 ```lm2
 archive\miniz\tdefl_init(input_d input_pPut_buf_func input_pPut_buf_user input_flags)
@@ -4292,9 +4292,9 @@ archive\miniz\tdefl_init(input_d input_pPut_buf_func input_pPut_buf_user input_f
 
 **C implementation:** [miniz_tdef.c:1340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1340)
 
-Source: [miniz_tdef.h:168](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L168) · [miniz_tdef.h:169](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L169)
+Source: [miniz_tdef.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-168) · [LMX adapter: archive.lm2:9782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9782) · [miniz_tdef.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-169) · [LMX adapter: archive.lm2:9782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9782)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_init](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L169)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_tdef.h:169 (miniz: tdefl_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-169) · [LMX adapter: archive.lm2:9782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9782)
 
 
 <a id="method-capi_8874763e3c9bfeae"></a>
@@ -4304,7 +4304,7 @@ Source: [miniz_tdef.h:168](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pImage` | `const_void_ptr` | Input pixels as tightly packed 8-bit channels, with w × num_chans bytes per row. † |
+| `pImage` | `const: @` | Input pixels as tightly packed 8-bit channels, with w × num_chans bytes per row. † |
 | `w` | `int` | Image width in pixels. † |
 | `h` | `int` | Image height in pixels. † |
 | `num_chans` | `int` | Channels per pixel: 1 grayscale, 2 grayscale plus alpha, 3 RGB or 4 RGBA. † |
@@ -4318,7 +4318,7 @@ MINIZ_EXPORT void * tdefl_write_image_to_png_file_in_memory ( const void * pImag
 
 **Native result:** `void *`.
 
-**Call shape [`tdefl_write_image_to_png_file_in_memory`](../archive.lm2#L8568):**
+**Call shape [`tdefl_write_image_to_png_file_in_memory`](../archive.lm2#L8488):**
 
 ```lm2
 archive\miniz\tdefl_write_image_to_png_file_in_memory(input_pImage input_w input_h input_num_chans input_pLen_out)
@@ -4326,9 +4326,9 @@ archive\miniz\tdefl_write_image_to_png_file_in_memory(input_pImage input_w input
 
 **C implementation:** [miniz_tdef.c:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1573)
 
-Source: [miniz_tdef.h:73](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L73)
+Source: [miniz_tdef.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-73) · [LMX adapter: archive.lm2:8475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8475)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_write_image_to_png_file_in_memory](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L73)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_tdef.h:73 (miniz: tdefl_write_image_to_png_file_in_memory)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-73) · [LMX adapter: archive.lm2:8475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8475)
 
 
 <a id="method-capi_cb266e447308f882"></a>
@@ -4340,7 +4340,7 @@ The caller must mz_free() the returned heap block (which will typically be large
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pImage` | `const_void_ptr` | Input pixels as tightly packed 8-bit channels, with w × num_chans bytes per row. † |
+| `pImage` | `const: @` | Input pixels as tightly packed 8-bit channels, with w × num_chans bytes per row. † |
 | `w` | `int` | Image width in pixels. † |
 | `h` | `int` | Image height in pixels. † |
 | `num_chans` | `int` | Channels per pixel: 1 grayscale, 2 grayscale plus alpha, 3 RGB or 4 RGBA. † |
@@ -4356,7 +4356,7 @@ MINIZ_EXPORT void * tdefl_write_image_to_png_file_in_memory_ex ( const void * pI
 
 **Native result:** `void *`.
 
-**Call shape [`tdefl_write_image_to_png_file_in_memory_ex`](../archive.lm2#L8592):**
+**Call shape [`tdefl_write_image_to_png_file_in_memory_ex`](../archive.lm2#L8512):**
 
 ```lm2
 archive\miniz\tdefl_write_image_to_png_file_in_memory_ex(input_pImage input_w input_h input_num_chans input_pLen_out input_level input_flip)
@@ -4373,9 +4373,9 @@ This is actually a modification of Alex's original code so PNG files generated b
 
 **C implementation:** [miniz_tdef.c:1490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1490)
 
-Source: [miniz_tdef.c:1487](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.c#L1487) · [miniz_tdef.h:71](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L71) · [miniz_tdef.h:72](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L72)
+Source: [miniz_tdef.c:1487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1487) · [miniz_tdef.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-71) · [LMX adapter: archive.lm2:8493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8493) · [miniz_tdef.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-72) · [LMX adapter: archive.lm2:8493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8493)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_write_image_to_png_file_in_memory_ex](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L72)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz_tdef.h:72 (miniz: tdefl_write_image_to_png_file_in_memory_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=en#line-72) · [LMX adapter: archive.lm2:8493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8493)
 
 
 <a id="method-capi_226335b40e2a1184"></a>
@@ -4388,12 +4388,12 @@ This is a universal API, i.e. it can be used as a building block to build any de
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `@tinfl_decompressor` | Inflater state with bit-buffer position, Huffman decoding tables, dictionary-distance state and checksum. † |
-| `pIn_buf_next` | `@const_mz_uint8` | Next compressed input bytes of the DEFLATE or zlib stream. † |
+| `pIn_buf_next` | `const: @mz_uint8` | Next compressed input bytes of the DEFLATE or zlib stream. † |
 | `pIn_buf_size` | `@size_t` | Available input byte count on entry; receives the number of bytes consumed. † |
 | `pOut_buf_start` | `@mz_uint8` | Start of the output/dictionary storage used to resolve backward DEFLATE references. † |
 | `pOut_buf_next` | `@mz_uint8` | Next output position within the output/dictionary buffer. † |
 | `pOut_buf_size` | `@size_t` | Writable output byte count on entry; receives the number of bytes produced. † |
-| `decomp_flags` | `const_mz_uint32` | TINFL options controlling zlib framing, whether more input follows, output-buffer wrapping and Adler-32 computation. † |
+| `decomp_flags` | `const: mz_uint32` | TINFL options controlling zlib framing, whether more input follows, output-buffer wrapping and Adler-32 computation. † |
 
 **LMX result type:** `tinfl_status`.
 
@@ -4403,7 +4403,7 @@ MINIZ_EXPORT tinfl_status tinfl_decompress ( tinfl_decompressor * r , const mz_u
 
 **Native result:** `tinfl_status`.
 
-**Call shape [`tinfl_decompress`](../archive.lm2#L9828):**
+**Call shape [`tinfl_decompress`](../archive.lm2#L9822):**
 
 ```lm2
 archive\miniz\tinfl_decompress(input_r input_pIn_buf_next input_pIn_buf_size input_pOut_buf_start input_pOut_buf_next input_pOut_buf_size input_decomp_flags)
@@ -4411,7 +4411,7 @@ archive\miniz\tinfl_decompress(input_r input_pIn_buf_next input_pIn_buf_size inp
 
 **C implementation:** [miniz_tinfl.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=en#line-187)
 
-Source: [miniz_tinfl.h:103](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L103) · [miniz_tinfl.h:104](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L104)
+Source: [miniz_tinfl.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-103) · [LMX adapter: archive.lm2:9800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9800) · [miniz_tinfl.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-104) · [LMX adapter: archive.lm2:9800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9800)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz](https://github.com/richgel999/miniz)
 
@@ -4423,7 +4423,7 @@ Source: [miniz_tinfl.h:103](https://github.com/richgel999/miniz/blob/77d0dce8627
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pIn_buf` | `const_void_ptr` | Next compressed input bytes of the DEFLATE or zlib stream. † |
+| `pIn_buf` | `const: @` | Next compressed input bytes of the DEFLATE or zlib stream. † |
 | `pIn_buf_size` | `@size_t` | Length or extent of the data referenced by `pIn_buf`. † |
 | `pPut_buf_func` | `tinfl_put_buf_func_ptr` | Sink callback receiving decompressed chunks from the internal output buffer. † |
 | `pPut_buf_user` | `@` | Caller context passed unchanged to the decompressed-output callback. † |
@@ -4437,7 +4437,7 @@ MINIZ_EXPORT int tinfl_decompress_mem_to_callback ( const void * pIn_buf , size_
 
 **Native result:** `int`.
 
-**Call shape [`tinfl_decompress_mem_to_callback`](../archive.lm2#L8610):**
+**Call shape [`tinfl_decompress_mem_to_callback`](../archive.lm2#L8532):**
 
 ```lm2
 archive\miniz\tinfl_decompress_mem_to_callback(input_pIn_buf input_pIn_buf_size input_pPut_buf_func input_pPut_buf_user input_flags)
@@ -4445,7 +4445,7 @@ archive\miniz\tinfl_decompress_mem_to_callback(input_pIn_buf input_pIn_buf_size 
 
 **C implementation:** [miniz_tinfl.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=en#line-729)
 
-Source: [miniz_tinfl.h:42](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L42)
+Source: [miniz_tinfl.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-42) · [LMX adapter: archive.lm2:8517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8517)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz](https://github.com/richgel999/miniz)
 
@@ -4459,7 +4459,7 @@ The caller must call mz_free() on the returned block when it's no longer needed.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSrc_buf` | `const_void_ptr` | Pointer and size of the Deflate or zlib source data to decompress. (argument 1 of the source group `pSrc_buf, src_buf_len`). |
+| `pSrc_buf` | `const: @` | Pointer and size of the Deflate or zlib source data to decompress. (argument 1 of the source group `pSrc_buf, src_buf_len`). |
 | `src_buf_len` | `size_t` | Pointer and size of the Deflate or zlib source data to decompress. (argument 2 of the source group `pSrc_buf, src_buf_len`). |
 | `pOut_len` | `@size_t` | Receives the decompressed output length in bytes. † |
 | `flags` | `int` | TINFL options controlling zlib framing, whether more input follows, output-buffer wrapping and Adler-32 computation. † |
@@ -4472,7 +4472,7 @@ MINIZ_EXPORT void * tinfl_decompress_mem_to_heap ( const void * pSrc_buf , size_
 
 **Native result:** `void *`.
 
-**Call shape [`tinfl_decompress_mem_to_heap`](../archive.lm2#L8658):**
+**Call shape [`tinfl_decompress_mem_to_heap`](../archive.lm2#L8582):**
 
 ```lm2
 archive\miniz\tinfl_decompress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
@@ -4487,7 +4487,7 @@ Higher level helper functions.
 
 **C implementation:** [miniz_tinfl.c:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=en#line-682)
 
-Source: [miniz_tinfl.c:681](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.c#L681) · [miniz_tinfl.h:31](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L31) · [miniz_tinfl.h:32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L32) · [miniz_tinfl.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz_tinfl.h#L27)
+Source: [miniz_tinfl.c:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=en#line-681) · [miniz_tinfl.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-31) · [LMX adapter: archive.lm2:8555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8555) · [miniz_tinfl.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-32) · [LMX adapter: archive.lm2:8555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8555) · [miniz_tinfl.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-27) · [LMX adapter: archive.lm2:8555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8555)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz](https://github.com/richgel999/miniz)
 
@@ -4503,7 +4503,7 @@ Returns TINFL_DECOMPRESS_MEM_TO_MEM_FAILED on failure, or the number of bytes wr
 |---|---|---|
 | `pOut_buf` | `@` | Destination buffer for decompressed bytes. † |
 | `out_buf_len` | `size_t` | Capacity in bytes of the decompressed-output buffer. † |
-| `pSrc_buf` | `const_void_ptr` | Input bytes containing the compressed DEFLATE or zlib stream. † |
+| `pSrc_buf` | `const: @` | Input bytes containing the compressed DEFLATE or zlib stream. † |
 | `src_buf_len` | `size_t` | Size in bytes of the compressed input. † |
 | `flags` | `int` | TINFL options controlling zlib framing, whether more input follows, output-buffer wrapping and Adler-32 computation. † |
 
@@ -4515,7 +4515,7 @@ MINIZ_EXPORT size_t tinfl_decompress_mem_to_mem ( void * pOut_buf , size_t out_b
 
 **Native result:** `size_t`.
 
-**Call shape [`tinfl_decompress_mem_to_mem`](../archive.lm2#L8907):**
+**Call shape [`tinfl_decompress_mem_to_mem`](../archive.lm2#L8847):**
 
 ```lm2
 archive\miniz\tinfl_decompress_mem_to_mem(input_pOut_buf input_out_buf_len input_pSrc_buf input_src_buf_len input_flags)
@@ -4523,7 +4523,7 @@ archive\miniz\tinfl_decompress_mem_to_mem(input_pOut_buf input_out_buf_len input
 
 **C implementation:** [miniz_tinfl.c:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=en#line-720)
 
-Source: [miniz_tinfl.h:35](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L35) · [miniz_tinfl.h:37](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L37)
+Source: [miniz_tinfl.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-35) · [LMX adapter: archive.lm2:8821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8821) · [miniz_tinfl.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-37) · [LMX adapter: archive.lm2:8821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8821)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz](https://github.com/richgel999/miniz)
 
@@ -4545,7 +4545,7 @@ MINIZ_EXPORT tinfl_decompressor * tinfl_decompressor_alloc ( void )
 
 **Native result:** `tinfl_decompressor *`.
 
-**Call shape [`tinfl_decompressor_alloc`](../archive.lm2#L10199):**
+**Call shape [`tinfl_decompressor_alloc`](../archive.lm2#L10195):**
 
 ```lm2
 archive\miniz\tinfl_decompressor_alloc()
@@ -4553,7 +4553,7 @@ archive\miniz\tinfl_decompressor_alloc()
 
 **C implementation:** [miniz_tinfl.c:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=en#line-760)
 
-Source: [miniz_tinfl.h:50](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L50) · [miniz_tinfl.h:51](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L51)
+Source: [miniz_tinfl.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-50) · [LMX adapter: archive.lm2:10189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10189) · [miniz_tinfl.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-51) · [LMX adapter: archive.lm2:10189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10189)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz](https://github.com/richgel999/miniz)
 
@@ -4573,7 +4573,7 @@ MINIZ_EXPORT void tinfl_decompressor_free ( tinfl_decompressor * pDecomp )
 
 **Native result:** `void`.
 
-**Call shape [`tinfl_decompressor_free`](../archive.lm2#L10394):**
+**Call shape [`tinfl_decompressor_free`](../archive.lm2#L10396):**
 
 ```lm2
 archive\miniz\tinfl_decompressor_free(input_pDecomp)
@@ -4581,7 +4581,7 @@ archive\miniz\tinfl_decompressor_free(input_pDecomp)
 
 **C implementation:** [miniz_tinfl.c:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=en#line-768)
 
-Source: [miniz_tinfl.h:52](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L52)
+Source: [miniz_tinfl.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=en#line-52) · [LMX adapter: archive.lm2:10391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10391)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz](https://github.com/richgel999/miniz)
 
@@ -4595,7 +4595,7 @@ Source: [miniz_tinfl.h:52](https://github.com/richgel999/miniz/blob/77d0dce86277
 |---|---|---|
 | `pDest` | `@uchar` | Destination storage for the operation result. † |
 | `pDest_len` | `@mz_ulong` | Length or extent of the data referenced by `pDest`. † |
-| `pSource` | `const_uchar_ptr` | Source data used by the operation. † |
+| `pSource` | `const: @uchar` | Source data used by the operation. † |
 | `source_len` | `mz_ulong` | Compressed source size in bytes. † |
 
 **LMX result type:** `int`.
@@ -4606,17 +4606,17 @@ static int uncompress ( unsigned char * pDest , mz_ulong * pDest_len , const uns
 
 **Native result:** `int`.
 
-**Call shape [`uncompress`](../archive.lm2#L9870):**
+**Call shape [`uncompress`](../archive.lm2#L9864):**
 
 ```lm2
 archive\miniz\uncompress(input_pDest input_pDest_len input_pSource input_source_len)
 ```
 
-**Implementation in header:** [miniz.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-567)
+**Implementation in header:** [miniz.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-567) · [LMX adapter: archive.lm2:9827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827)
 
-Source: [miniz.h:567](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L567)
+Source: [miniz.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-567) · [LMX adapter: archive.lm2:9827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: uncompress](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L567)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:567 (miniz: uncompress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-567) · [LMX adapter: archive.lm2:9827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9827)
 
 
 <a id="method-capi_33dafdf976016d37"></a>
@@ -4628,7 +4628,7 @@ Source: [miniz.h:567](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 |---|---|---|
 | `pDest` | `@uchar` | Destination storage for the operation result. † |
 | `pDest_len` | `@mz_ulong` | Length or extent of the data referenced by `pDest`. † |
-| `pSource` | `const_uchar_ptr` | Source data used by the operation. † |
+| `pSource` | `const: @uchar` | Source data used by the operation. † |
 | `pSource_len` | `@mz_ulong` | Length or extent of the data referenced by `pSource`. † |
 
 **LMX result type:** `int`.
@@ -4639,17 +4639,17 @@ static int uncompress2 ( unsigned char * pDest , mz_ulong * pDest_len , const un
 
 **Native result:** `int`.
 
-**Call shape [`uncompress2`](../archive.lm2#L9921):**
+**Call shape [`uncompress2`](../archive.lm2#L9917):**
 
 ```lm2
 archive\miniz\uncompress2(input_pDest input_pDest_len input_pSource input_pSource_len)
 ```
 
-**Implementation in header:** [miniz.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-572)
+**Implementation in header:** [miniz.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-572) · [LMX adapter: archive.lm2:9898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9898)
 
-Source: [miniz.h:572](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L572)
+Source: [miniz.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-572) · [LMX adapter: archive.lm2:9898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9898)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: uncompress2](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L572)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:572 (miniz: uncompress2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-572) · [LMX adapter: archive.lm2:9898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9898)
 
 
 <a id="method-capi_60cab15d4f2f811e"></a>
@@ -4661,7 +4661,7 @@ Source: [miniz.h:572](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 |---|---|---|
 | `err` | `int` | Miniz/zlib-style status code to translate into an error string. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 static const char * zError ( int err )
@@ -4669,14 +4669,14 @@ static const char * zError ( int err )
 
 **Native result:** `const char *`.
 
-**Call shape [`zError`](../archive.lm2#L8436):**
+**Call shape [`zError`](../archive.lm2#L8346):**
 
 ```lm2
 archive\miniz\zError(input_err)
 ```
 
-**Implementation in header:** [miniz.h:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-591)
+**Implementation in header:** [miniz.h:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-591) · [LMX adapter: archive.lm2:8335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8335)
 
-Source: [miniz.h:591](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L591)
+Source: [miniz.h:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-591) · [LMX adapter: archive.lm2:8335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8335)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: zError](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L591)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:591 (miniz: zError)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-591) · [LMX adapter: archive.lm2:8335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8335)

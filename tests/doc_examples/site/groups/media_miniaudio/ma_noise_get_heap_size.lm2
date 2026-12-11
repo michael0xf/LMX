@@ -1,5 +1,5 @@
 WhiteNoise:
-    @audio\miniaudio\const_ma_noise_config: white
+    const: @audio\miniaudio\ma_noise_config: white
     return: int
     run:
         size_t: bytes 0

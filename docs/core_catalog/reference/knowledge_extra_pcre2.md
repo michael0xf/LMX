@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/knowledge_extra_pcre2.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [text\regex](../bindings/text.lm2#L4060).
+Адаптеры: [text\regex](../bindings/text.lm2#L4015).
 
 Версия: `10.49`.
 Записей: **255**; кандидатов вызова: **241**; scalar prototypes: **0**.

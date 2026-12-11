@@ -1,0 +1,16 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/geo.lm2"
+  include: "../bindings/math.lm2"
+
+  GpsPosition:
+      return: int
+      run:
+          const: @char: sentence "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A"
+          geo\minmea\struct_minmea_sentence_rmc: fix
+          Standard\assert(geo\minmea_check(sentence 1))
+          Standard\assert(geo\minmea_parse_rmc(@fix sentence) && fix\valid)
+          Standard\assert(math\fabs(geo\minmea_tocoord(@fix\latitude) - 48.1173) < 1e-5)
+          Standard\assert(math\fabs(geo\minmea_tocoord(@fix\longitude) - 11.5166666667) < 1e-5)
+          Standard\assert(fix\time\hours = 12 && fix\time\minutes = 35 && fix\time\seconds = 19)
+          Standard\puts("GPS = 48.117300, 11.516667; time = 12:35:19")
+          return: 0

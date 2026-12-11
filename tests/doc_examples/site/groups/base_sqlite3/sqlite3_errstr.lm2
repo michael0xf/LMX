@@ -1,2 +1,2 @@
-const_char_ptr: address db\sql\sqlite3\errstr(inputInt1)
+const: @char: address db\sql\sqlite3\errstr(inputInt1)
 int: hasAddress address != 0

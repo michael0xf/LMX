@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/micro_mlp_tinn.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [ml](../bindings/ml.lm2#L7679).
+Адаптеры: [ml](../bindings/ml.lm2#L7680).
 
 Версия: `pinned snapshot 2020-11-27`.
 Записей: **7**; кандидатов вызова: **7**; scalar prototypes: **0**.

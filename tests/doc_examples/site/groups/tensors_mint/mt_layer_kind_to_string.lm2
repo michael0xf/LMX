@@ -1,2 +1,2 @@
-const_char_ptr: address tensor\mint\mt_layer_kind_to_string(kind)
+const: @char: address tensor\mint\mt_layer_kind_to_string(kind)
 int: hasAddress address != 0

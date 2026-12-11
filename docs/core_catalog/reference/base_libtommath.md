@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/base_libtommath.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [number\bigint](../bindings/number.lm2#L1647).
+Адаптеры: [number\bigint](../bindings/number.lm2#L1776).
 
 Версия: `1.3.0`.
 Записей: **197**; кандидатов вызова: **166**; scalar prototypes: **1**.

@@ -60,7 +60,7 @@ nnom_layer_t * Activation ( nnom_activation_t * act )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Activation`](../ml.lm2#L6754):**
+**Call shape [`Activation`](../ml.lm2#L6749):**
 
 ```lm2
 ml\nnom\Activation(input_act)
@@ -68,9 +68,9 @@ ml\nnom\Activation(input_act)
 
 **C implementation:** [nnom_activation.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-30)
 
-Source: [nnom_layers.h:90](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L90) · [nnom_activation.h:73](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L73)
+Source: [nnom_layers.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-90) · [LMX adapter: ml.lm2:6742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6742) · [nnom_activation.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-73) · [LMX adapter: ml.lm2:6742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6742)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: Activation](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L73)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_activation.h:73 (nnom: Activation)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-73) · [LMX adapter: ml.lm2:6742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6742)
 
 
 <a id="method-capi_bd3ce125abd069a8"></a>
@@ -90,7 +90,7 @@ nnom_layer_t * Add ( int16_t oshift )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Add`](../ml.lm2#L4308):**
+**Call shape [`Add`](../ml.lm2#L4056):**
 
 ```lm2
 ml\nnom\Add(input_oshift)
@@ -98,7 +98,7 @@ ml\nnom\Add(input_oshift)
 
 **C implementation:** [nnom_matrix.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=en#line-54)
 
-Source: [nnom_matrix.h:55](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L55)
+Source: [nnom_matrix.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=en#line-55) · [LMX adapter: ml.lm2:4051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4051)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -122,7 +122,7 @@ nnom_layer_t * AdvReLU ( float alpha , float max , float threshold )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`AdvReLU`](../ml.lm2#L4267):**
+**Call shape [`AdvReLU`](../ml.lm2#L4015):**
 
 ```lm2
 ml\nnom\AdvReLU(input_alpha input_max input_threshold)
@@ -130,9 +130,9 @@ ml\nnom\AdvReLU(input_alpha input_max input_threshold)
 
 **C implementation:** [nnom_activation.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-87)
 
-Source: [nnom_activation.h:76](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L76)
+Source: [nnom_activation.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-76) · [LMX adapter: ml.lm2:4006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4006)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: AdvReLU](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L76)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: nnom_activation.h:76 (nnom: AdvReLU)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-76) · [LMX adapter: ml.lm2:4006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4006)
 
 
 <a id="method-capi_f4a4d356e5c989d2"></a>
@@ -154,7 +154,7 @@ nnom_layer_t * AvgPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t 
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`AvgPool`](../ml.lm2#L4502):**
+**Call shape [`AvgPool`](../ml.lm2#L4250):**
 
 ```lm2
 ml\nnom\AvgPool(input_k input_s input_pad_type)
@@ -162,7 +162,7 @@ ml\nnom\AvgPool(input_k input_s input_pad_type)
 
 **C implementation:** [nnom_avgpool.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_avgpool.c&lang=en#line-52)
 
-Source: [nnom_avgpool.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L40)
+Source: [nnom_avgpool.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_avgpool.h&lang=en#line-40) · [LMX adapter: ml.lm2:4241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4241)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -182,7 +182,7 @@ nnom_layer_t * BaseLayer ( void )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`BaseLayer`](../ml.lm2#L6427):**
+**Call shape [`BaseLayer`](../ml.lm2#L6406):**
 
 ```lm2
 ml\nnom\BaseLayer()
@@ -190,7 +190,7 @@ ml\nnom\BaseLayer()
 
 **C implementation:** [nnom_baselayer.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=en#line-32)
 
-Source: [nnom_baselayer.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_baselayer.h#L37)
+Source: [nnom_baselayer.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_baselayer.h&lang=en#line-37) · [LMX adapter: ml.lm2:6401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6401)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -214,7 +214,7 @@ nnom_layer_t * Concat ( int8_t axis )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Concat`](../ml.lm2#L4368):**
+**Call shape [`Concat`](../ml.lm2#L4116):**
 
 ```lm2
 ml\nnom\Concat(input_axis)
@@ -234,7 +234,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [nnom_concat.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_concat.c&lang=en#line-32)
 
-Source: [nnom_concat.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_concat.c#L30) · [nnom_concat.h:48](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_concat.h#L48)
+Source: [nnom_concat.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_concat.c&lang=en#line-30) · [nnom_concat.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=en#line-48) · [LMX adapter: ml.lm2:4110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4110)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -253,8 +253,8 @@ Source: [nnom_concat.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `s` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
 | `d` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
 | `pad_type` | `nnom_padding_t` | Padding policy such as SAME or VALID for spatial output dimensions. † |
-| `w` | `@const_nnom_weight_t` | Quantized weight descriptor containing the weight-data pointer and scaling shift. † |
-| `b` | `@const_nnom_bias_t` | Quantized bias descriptor containing the bias-data pointer and scaling shift. † |
+| `w` | `const: @nnom_weight_t` | Quantized weight descriptor containing the weight-data pointer and scaling shift. † |
+| `b` | `const: @nnom_bias_t` | Quantized bias descriptor containing the bias-data pointer and scaling shift. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -264,7 +264,7 @@ nnom_layer_t * Conv2D ( uint32_t filters , nnom_3d_shape_t k , nnom_3d_shape_t s
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Conv2D`](../ml.lm2#L6148):**
+**Call shape [`Conv2D`](../ml.lm2#L5927):**
 
 ```lm2
 ml\nnom\Conv2D(input_filters input_k input_s input_d input_pad_type input_w input_b)
@@ -281,7 +281,7 @@ shape of kernal, shape of strides, weight struct, bias struct
 
 **C implementation:** [nnom_conv2d.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=en#line-108)
 
-Source: [nnom_conv2d.c:105](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_conv2d.c#L105) · [nnom_layers.h:105](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L105) · [nnom_conv2d.h:76](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L76)
+Source: [nnom_conv2d.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=en#line-105) · [nnom_layers.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-105) · [LMX adapter: ml.lm2:5909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5909) · [nnom_conv2d.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=en#line-76) · [LMX adapter: ml.lm2:5909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5909)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -300,8 +300,8 @@ deconv2d
 | `s` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
 | `d` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
 | `pad_type` | `nnom_padding_t` | Padding policy such as SAME or VALID for spatial output dimensions. † |
-| `w` | `@const_nnom_weight_t` | Quantized weight descriptor containing the weight-data pointer and scaling shift. † |
-| `b` | `@const_nnom_bias_t` | Quantized bias descriptor containing the bias-data pointer and scaling shift. † |
+| `w` | `const: @nnom_weight_t` | Quantized weight descriptor containing the weight-data pointer and scaling shift. † |
+| `b` | `const: @nnom_bias_t` | Quantized bias descriptor containing the bias-data pointer and scaling shift. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -311,7 +311,7 @@ nnom_layer_t * Conv2DTrans ( uint32_t filters , nnom_3d_shape_t k , nnom_3d_shap
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Conv2DTrans`](../ml.lm2#L6160):**
+**Call shape [`Conv2DTrans`](../ml.lm2#L5939):**
 
 ```lm2
 ml\nnom\Conv2DTrans(input_filters input_k input_s input_d input_pad_type input_w input_b)
@@ -319,7 +319,7 @@ ml\nnom\Conv2DTrans(input_filters input_k input_s input_d input_pad_type input_w
 
 **C implementation:** [nnom_conv2d_trans.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=en#line-36)
 
-Source: [nnom_layers.h:110](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L110) · [nnom_conv2d_trans.h:45](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d_trans.h#L45)
+Source: [nnom_layers.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-110) · [LMX adapter: ml.lm2:5909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5909) · [nnom_conv2d_trans.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=en#line-45) · [LMX adapter: ml.lm2:5909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5909)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -343,7 +343,7 @@ nnom_layer_t * Cropping ( nnom_border_t pad )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Cropping`](../ml.lm2#L6283):**
+**Call shape [`Cropping`](../ml.lm2#L6072):**
 
 ```lm2
 ml\nnom\Cropping(input_pad)
@@ -351,7 +351,7 @@ ml\nnom\Cropping(input_pad)
 
 **C implementation:** [nnom_cropping.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_cropping.c&lang=en#line-31)
 
-Source: [nnom_cropping.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_cropping.c#L30) · [nnom_cropping.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_cropping.h#L42)
+Source: [nnom_cropping.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_cropping.c&lang=en#line-30) · [nnom_cropping.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=en#line-42) · [LMX adapter: ml.lm2:6066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6066)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -370,8 +370,8 @@ depthwise_convolution
 | `s` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
 | `d` | `nnom_3d_shape_t` | Three-dimensional tensor shape. † |
 | `pad_type` | `nnom_padding_t` | Padding policy such as SAME or VALID for spatial output dimensions. † |
-| `w` | `@const_nnom_weight_t` | Quantized weight descriptor containing the weight-data pointer and scaling shift. † |
-| `b` | `@const_nnom_bias_t` | Quantized bias descriptor containing the bias-data pointer and scaling shift. † |
+| `w` | `const: @nnom_weight_t` | Quantized weight descriptor containing the weight-data pointer and scaling shift. † |
+| `b` | `const: @nnom_bias_t` | Quantized bias descriptor containing the bias-data pointer and scaling shift. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -381,7 +381,7 @@ nnom_layer_t * DW_Conv2D ( uint32_t multiplier , nnom_3d_shape_t k , nnom_3d_sha
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`DW_Conv2D`](../ml.lm2#L6182):**
+**Call shape [`DW_Conv2D`](../ml.lm2#L5961):**
 
 ```lm2
 ml\nnom\DW_Conv2D(input_multiplier input_k input_s input_d input_pad_type input_w input_b)
@@ -389,7 +389,7 @@ ml\nnom\DW_Conv2D(input_multiplier input_k input_s input_d input_pad_type input_
 
 **C implementation:** [nnom_dw_conv2d.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dw_conv2d.c&lang=en#line-40)
 
-Source: [nnom_layers.h:114](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L114) · [nnom_dw_conv2d.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dw_conv2d.h#L37)
+Source: [nnom_layers.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-114) · [LMX adapter: ml.lm2:5943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5943) · [nnom_dw_conv2d.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=en#line-37) · [LMX adapter: ml.lm2:5943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5943)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -404,8 +404,8 @@ fully connected, dense
 | Name | LMX type | Meaning |
 |---|---|---|
 | `output_unit` | `size_t` | Number of output units of the fully connected layer. † |
-| `w` | `@const_nnom_weight_t` | Quantized weight descriptor containing the weight-data pointer and scaling shift. † |
-| `b` | `@const_nnom_bias_t` | Quantized bias descriptor containing the bias-data pointer and scaling shift. † |
+| `w` | `const: @nnom_weight_t` | Quantized weight descriptor containing the weight-data pointer and scaling shift. † |
+| `b` | `const: @nnom_bias_t` | Quantized bias descriptor containing the bias-data pointer and scaling shift. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -415,7 +415,7 @@ nnom_layer_t * Dense ( size_t output_unit , const nnom_weight_t * w , const nnom
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Dense`](../ml.lm2#L6112):**
+**Call shape [`Dense`](../ml.lm2#L5891):**
 
 ```lm2
 ml\nnom\Dense(input_output_unit input_w input_b)
@@ -423,7 +423,7 @@ ml\nnom\Dense(input_output_unit input_w input_b)
 
 **C implementation:** [nnom_dense.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dense.c&lang=en#line-72)
 
-Source: [nnom_layers.h:118](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L118) · [nnom_dense.h:57](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dense.h#L57)
+Source: [nnom_layers.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-118) · [LMX adapter: ml.lm2:5881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5881) · [nnom_dense.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=en#line-57) · [LMX adapter: ml.lm2:5881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5881)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -443,7 +443,7 @@ nnom_layer_t * Flatten ( void )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Flatten`](../ml.lm2#L6432):**
+**Call shape [`Flatten`](../ml.lm2#L6411):**
 
 ```lm2
 ml\nnom\Flatten()
@@ -451,7 +451,7 @@ ml\nnom\Flatten()
 
 **C implementation:** [nnom_flatten.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_flatten.c&lang=en#line-30)
 
-Source: [nnom_flatten.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_flatten.h#L40)
+Source: [nnom_flatten.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=en#line-40) · [LMX adapter: ml.lm2:6401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6401)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -471,7 +471,7 @@ nnom_layer_t * GlobalAvgPool ( void )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`GlobalAvgPool`](../ml.lm2#L6437):**
+**Call shape [`GlobalAvgPool`](../ml.lm2#L6416):**
 
 ```lm2
 ml\nnom\GlobalAvgPool()
@@ -479,7 +479,7 @@ ml\nnom\GlobalAvgPool()
 
 **C implementation:** [nnom_global_pool.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=en#line-72)
 
-Source: [nnom_global_pool.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_global_pool.h#L46)
+Source: [nnom_global_pool.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=en#line-46) · [LMX adapter: ml.lm2:6401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6401)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -499,7 +499,7 @@ nnom_layer_t * GlobalMaxPool ( void )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`GlobalMaxPool`](../ml.lm2#L6442):**
+**Call shape [`GlobalMaxPool`](../ml.lm2#L6421):**
 
 ```lm2
 ml\nnom\GlobalMaxPool()
@@ -507,7 +507,7 @@ ml\nnom\GlobalMaxPool()
 
 **C implementation:** [nnom_global_pool.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=en#line-56)
 
-Source: [nnom_global_pool.h:45](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_global_pool.h#L45)
+Source: [nnom_global_pool.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=en#line-45) · [LMX adapter: ml.lm2:6401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6401)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -527,7 +527,7 @@ nnom_layer_t * GlobalSumPool ( void )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`GlobalSumPool`](../ml.lm2#L6447):**
+**Call shape [`GlobalSumPool`](../ml.lm2#L6426):**
 
 ```lm2
 ml\nnom\GlobalSumPool()
@@ -535,7 +535,7 @@ ml\nnom\GlobalSumPool()
 
 **C implementation:** [nnom_global_pool.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=en#line-89)
 
-Source: [nnom_global_pool.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_global_pool.h#L47)
+Source: [nnom_global_pool.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=en#line-47) · [LMX adapter: ml.lm2:6401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6401)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -560,7 +560,7 @@ nnom_layer_t * Input ( nnom_3d_shape_t input_shape , void * p_buf )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Input`](../ml.lm2#L4530):**
+**Call shape [`Input`](../ml.lm2#L4278):**
 
 ```lm2
 ml\nnom\Input(input_input_shape input_p_buf)
@@ -575,7 +575,7 @@ input/output
 
 **C implementation:** [nnom_input.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_input.c&lang=en#line-73)
 
-Source: [nnom_layers.h:70](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L70) · [nnom_input.h:50](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_input.h#L50)
+Source: [nnom_layers.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-70) · [LMX adapter: ml.lm2:4270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4270) · [nnom_input.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=en#line-50) · [LMX adapter: ml.lm2:4270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4270)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -602,7 +602,7 @@ nnom_layer_t * Lambda ( nnom_status_t ( * run ) ( nnom_layer_t * ) , nnom_status
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Lambda`](../ml.lm2#L4386):**
+**Call shape [`Lambda`](../ml.lm2#L4134):**
 
 ```lm2
 ml\nnom\Lambda(input_run input_build input_free input_parameters)
@@ -617,7 +617,7 @@ TODO: extended to multiple IO layer
 
 **C implementation:** [nnom_lambda.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lambda.c&lang=en#line-35)
 
-Source: [nnom_lambda.c:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_lambda.c#L34) · [nnom_layers.h:122](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L122) · [nnom_layers.h:123](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L123) · [nnom_layers.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_layers.h#L124) · [nnom_layers.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_layers.h#L125) · [nnom_layers.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_layers.h#L123)
+Source: [nnom_lambda.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lambda.c&lang=en#line-34) · [nnom_layers.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-122) · [LMX adapter: ml.lm2:4121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4121) · [nnom_layers.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-123) · [LMX adapter: ml.lm2:4121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4121) · [nnom_layers.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-124) · [LMX adapter: ml.lm2:4121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4121) · [nnom_layers.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-125) · [LMX adapter: ml.lm2:4121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4121) · [nnom_layers.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-123) · [LMX adapter: ml.lm2:4121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4121)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -639,7 +639,7 @@ nnom_layer_t * LeakyReLU ( float alpha )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`LeakyReLU`](../ml.lm2#L4285):**
+**Call shape [`LeakyReLU`](../ml.lm2#L4033):**
 
 ```lm2
 ml\nnom\LeakyReLU(input_alpha)
@@ -647,9 +647,9 @@ ml\nnom\LeakyReLU(input_alpha)
 
 **C implementation:** [nnom_activation.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-76)
 
-Source: [nnom_activation.h:75](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L75)
+Source: [nnom_activation.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-75) · [LMX adapter: ml.lm2:4028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4028)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: LeakyReLU](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L75)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: nnom_activation.h:75 (nnom: LeakyReLU)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-75) · [LMX adapter: ml.lm2:4028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4028)
 
 
 <a id="method-capi_e883d751f3e36176"></a>
@@ -673,7 +673,7 @@ nnom_layer_t * MaxPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t 
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`MaxPool`](../ml.lm2#L4510):**
+**Call shape [`MaxPool`](../ml.lm2#L4258):**
 
 ```lm2
 ml\nnom\MaxPool(input_k input_s input_pad_type)
@@ -681,7 +681,7 @@ ml\nnom\MaxPool(input_k input_s input_pad_type)
 
 **C implementation:** [nnom_maxpool.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_maxpool.c&lang=en#line-50)
 
-Source: [nnom_layers.h:77](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L77) · [nnom_maxpool.h:57](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_maxpool.h#L57)
+Source: [nnom_layers.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-77) · [LMX adapter: ml.lm2:4241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4241) · [nnom_maxpool.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=en#line-57) · [LMX adapter: ml.lm2:4241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4241)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -703,7 +703,7 @@ nnom_layer_t * Mult ( int16_t oshift )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Mult`](../ml.lm2#L4313):**
+**Call shape [`Mult`](../ml.lm2#L4061):**
 
 ```lm2
 ml\nnom\Mult(input_oshift)
@@ -711,7 +711,7 @@ ml\nnom\Mult(input_oshift)
 
 **C implementation:** [nnom_matrix.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=en#line-78)
 
-Source: [nnom_matrix.h:57](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L57)
+Source: [nnom_matrix.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=en#line-57) · [LMX adapter: ml.lm2:4051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4051)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -734,7 +734,7 @@ nnom_layer_t * Output ( nnom_3d_shape_t output_shape , void * p_buf )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Output`](../ml.lm2#L4541):**
+**Call shape [`Output`](../ml.lm2#L4289):**
 
 ```lm2
 ml\nnom\Output(input_output_shape input_p_buf)
@@ -742,7 +742,7 @@ ml\nnom\Output(input_output_shape input_p_buf)
 
 **C implementation:** [nnom_output.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_output.c&lang=en#line-37)
 
-Source: [nnom_output.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L37)
+Source: [nnom_output.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_output.h&lang=en#line-37) · [LMX adapter: ml.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4282)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -762,7 +762,7 @@ nnom_layer_t * ReLU ( void )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`ReLU`](../ml.lm2#L6452):**
+**Call shape [`ReLU`](../ml.lm2#L6431):**
 
 ```lm2
 ml\nnom\ReLU()
@@ -770,9 +770,9 @@ ml\nnom\ReLU()
 
 **C implementation:** [nnom_activation.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-65)
 
-Source: [nnom_activation.h:74](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L74)
+Source: [nnom_activation.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-74) · [LMX adapter: ml.lm2:6401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6401)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: ReLU](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L74)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: nnom_activation.h:74 (nnom: ReLU)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-74) · [LMX adapter: ml.lm2:6401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6401)
 
 
 <a id="method-capi_631bb4434c300d55"></a>
@@ -792,7 +792,7 @@ nnom_layer_t * Sigmoid ( int32_t dec_bit )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Sigmoid`](../ml.lm2#L4352):**
+**Call shape [`Sigmoid`](../ml.lm2#L4100):**
 
 ```lm2
 ml\nnom\Sigmoid(input_dec_bit)
@@ -800,9 +800,9 @@ ml\nnom\Sigmoid(input_dec_bit)
 
 **C implementation:** [nnom_activation.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-98)
 
-Source: [nnom_activation.h:77](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L77)
+Source: [nnom_activation.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-77) · [LMX adapter: ml.lm2:4095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4095)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: Sigmoid](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L77)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_activation.h:77 (nnom: Sigmoid)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-77) · [LMX adapter: ml.lm2:4095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4095)
 
 
 <a id="method-capi_46c5bc5403c19c25"></a>
@@ -820,7 +820,7 @@ nnom_layer_t * Softmax ( void )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Softmax`](../ml.lm2#L6457):**
+**Call shape [`Softmax`](../ml.lm2#L6436):**
 
 ```lm2
 ml\nnom\Softmax()
@@ -828,7 +828,7 @@ ml\nnom\Softmax()
 
 **C implementation:** [nnom_softmax.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_softmax.c&lang=en#line-35)
 
-Source: [nnom_softmax.h:41](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_softmax.h#L41)
+Source: [nnom_softmax.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=en#line-41) · [LMX adapter: ml.lm2:6401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6401)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -850,7 +850,7 @@ nnom_layer_t * Sub ( int16_t oshift )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Sub`](../ml.lm2#L4318):**
+**Call shape [`Sub`](../ml.lm2#L4066):**
 
 ```lm2
 ml\nnom\Sub(input_oshift)
@@ -858,7 +858,7 @@ ml\nnom\Sub(input_oshift)
 
 **C implementation:** [nnom_matrix.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=en#line-66)
 
-Source: [nnom_matrix.h:56](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L56)
+Source: [nnom_matrix.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=en#line-56) · [LMX adapter: ml.lm2:4051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4051)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -882,7 +882,7 @@ nnom_layer_t * SumPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t 
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`SumPool`](../ml.lm2#L4517):**
+**Call shape [`SumPool`](../ml.lm2#L4265):**
 
 ```lm2
 ml\nnom\SumPool(input_k input_s input_pad_type)
@@ -890,7 +890,7 @@ ml\nnom\SumPool(input_k input_s input_pad_type)
 
 **C implementation:** [nnom_sumpool.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_sumpool.c&lang=en#line-46)
 
-Source: [nnom_sumpool.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_sumpool.h#L40)
+Source: [nnom_sumpool.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=en#line-40) · [LMX adapter: ml.lm2:4241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4241)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -912,7 +912,7 @@ nnom_layer_t * TanH ( int32_t dec_bit )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`TanH`](../ml.lm2#L4357):**
+**Call shape [`TanH`](../ml.lm2#L4105):**
 
 ```lm2
 ml\nnom\TanH(input_dec_bit)
@@ -920,9 +920,9 @@ ml\nnom\TanH(input_dec_bit)
 
 **C implementation:** [nnom_activation.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-109)
 
-Source: [nnom_activation.h:78](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L78)
+Source: [nnom_activation.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-78) · [LMX adapter: ml.lm2:4095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4095)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: TanH](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L78)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_activation.h:78 (nnom: TanH)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-78) · [LMX adapter: ml.lm2:4095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4095)
 
 
 <a id="method-capi_26eaaf041b5be505"></a>
@@ -944,7 +944,7 @@ nnom_layer_t * UpSample ( nnom_3d_shape_t kernel )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`UpSample`](../ml.lm2#L6242):**
+**Call shape [`UpSample`](../ml.lm2#L6021):**
 
 ```lm2
 ml\nnom\UpSample(input_kernel)
@@ -959,7 +959,7 @@ up sampling layer
 
 **C implementation:** [nnom_upsample.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=en#line-31)
 
-Source: [nnom_upsample.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_upsample.c#L30) · [nnom_layers.h:85](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L85) · [nnom_upsample.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_upsample.h#L44)
+Source: [nnom_upsample.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=en#line-30) · [nnom_layers.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-85) · [LMX adapter: ml.lm2:6015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6015) · [nnom_upsample.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_upsample.h&lang=en#line-44) · [LMX adapter: ml.lm2:6015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6015)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -983,7 +983,7 @@ nnom_layer_t * ZeroPadding ( nnom_border_t pad )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`ZeroPadding`](../ml.lm2#L6289):**
+**Call shape [`ZeroPadding`](../ml.lm2#L6078):**
 
 ```lm2
 ml\nnom\ZeroPadding(input_pad)
@@ -991,7 +991,7 @@ ml\nnom\ZeroPadding(input_pad)
 
 **C implementation:** [nnom_zero_padding.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_zero_padding.c&lang=en#line-31)
 
-Source: [nnom_zero_padding.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_zero_padding.c#L30) · [nnom_zero_padding.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_zero_padding.h#L44)
+Source: [nnom_zero_padding.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_zero_padding.c&lang=en#line-30) · [nnom_zero_padding.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=en#line-44) · [LMX adapter: ml.lm2:6066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6066)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -1015,7 +1015,7 @@ nnom_activation_t * act_adv_relu ( float negative_slope , float max , float thre
 
 **Native result:** `nnom_activation_t *`.
 
-**Call shape [`act_adv_relu`](../ml.lm2#L4298):**
+**Call shape [`act_adv_relu`](../ml.lm2#L4046):**
 
 ```lm2
 ml\nnom\act_adv_relu(input_negative_slope input_max input_threshold)
@@ -1023,9 +1023,9 @@ ml\nnom\act_adv_relu(input_negative_slope input_max input_threshold)
 
 **C implementation:** [nnom_activation.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-301)
 
-Source: [nnom_activation.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L83)
+Source: [nnom_activation.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-83) · [LMX adapter: ml.lm2:4037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4037)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: act_adv_relu](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L83)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: nnom_activation.h:83 (nnom: act_adv_relu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-83) · [LMX adapter: ml.lm2:4037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4037)
 
 
 <a id="method-capi_3df1ce437298ca0d"></a>
@@ -1045,7 +1045,7 @@ void act_delete ( nnom_activation_t * act )
 
 **Native result:** `void`.
 
-**Call shape [`act_delete`](../ml.lm2#L6763):**
+**Call shape [`act_delete`](../ml.lm2#L6759):**
 
 ```lm2
 ml\nnom\act_delete(input_act)
@@ -1053,9 +1053,9 @@ ml\nnom\act_delete(input_act)
 
 **C implementation:** [nnom_activation.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-119)
 
-Source: [nnom_activation.h:65](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L65) · [nnom_activation.h:66](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L66)
+Source: [nnom_activation.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-65) · [LMX adapter: ml.lm2:6753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6753) · [nnom_activation.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-66) · [LMX adapter: ml.lm2:6753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6753)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: act_delete](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L66)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_activation.h:66 (nnom: act_delete)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-66) · [LMX adapter: ml.lm2:6753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6753)
 
 
 <a id="method-capi_3a6ee1d1e020d8f3"></a>
@@ -1078,7 +1078,7 @@ int32_t act_get_dec_bit ( nnom_activation_type_t type , int32_t dec_bit )
 
 **Native result:** `int32_t`.
 
-**Call shape [`act_get_dec_bit`](../ml.lm2#L4576):**
+**Call shape [`act_get_dec_bit`](../ml.lm2#L4324):**
 
 ```lm2
 ml\nnom\act_get_dec_bit(input_type input_dec_bit)
@@ -1105,9 +1105,9 @@ return the decimal bit if the activation will change the q format of the layer.
 
 **C implementation:** [nnom_activation.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-364)
 
-Source: [nnom_activation.c:363](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_activation.c#L363) · [nnom_activation.h:89](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L89) · [nnom_activation.h:90](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L90)
+Source: [nnom_activation.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-363) · [nnom_activation.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-89) · [LMX adapter: ml.lm2:4316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4316) · [nnom_activation.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-90) · [LMX adapter: ml.lm2:4316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4316)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: act_get_dec_bit](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L90)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_activation.h:90 (nnom: act_get_dec_bit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-90) · [LMX adapter: ml.lm2:4316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4316)
 
 
 <a id="method-capi_5779c65283fd1d8d"></a>
@@ -1127,7 +1127,7 @@ nnom_activation_t * act_hard_sigmoid ( int32_t dec_bit )
 
 **Native result:** `nnom_activation_t *`.
 
-**Call shape [`act_hard_sigmoid`](../ml.lm2#L4328):**
+**Call shape [`act_hard_sigmoid`](../ml.lm2#L4076):**
 
 ```lm2
 ml\nnom\act_hard_sigmoid(input_dec_bit)
@@ -1135,9 +1135,9 @@ ml\nnom\act_hard_sigmoid(input_dec_bit)
 
 **C implementation:** [nnom_activation.c:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-351)
 
-Source: [nnom_activation.h:87](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L87)
+Source: [nnom_activation.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-87) · [LMX adapter: ml.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4071)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: act_hard_sigmoid](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L87)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_activation.h:87 (nnom: act_hard_sigmoid)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-87) · [LMX adapter: ml.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4071)
 
 
 <a id="method-capi_e78f1ca0ec9f4899"></a>
@@ -1157,7 +1157,7 @@ nnom_activation_t * act_hard_tanh ( int32_t dec_bit )
 
 **Native result:** `nnom_activation_t *`.
 
-**Call shape [`act_hard_tanh`](../ml.lm2#L4333):**
+**Call shape [`act_hard_tanh`](../ml.lm2#L4081):**
 
 ```lm2
 ml\nnom\act_hard_tanh(input_dec_bit)
@@ -1165,9 +1165,9 @@ ml\nnom\act_hard_tanh(input_dec_bit)
 
 **C implementation:** [nnom_activation.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-339)
 
-Source: [nnom_activation.h:86](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L86)
+Source: [nnom_activation.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-86) · [LMX adapter: ml.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4071)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: act_hard_tanh](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L86)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_activation.h:86 (nnom: act_hard_tanh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-86) · [LMX adapter: ml.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4071)
 
 
 <a id="method-capi_070df2774fa92636"></a>
@@ -1187,7 +1187,7 @@ nnom_activation_t * act_leaky_relu ( float alpha )
 
 **Native result:** `nnom_activation_t *`.
 
-**Call shape [`act_leaky_relu`](../ml.lm2#L4276):**
+**Call shape [`act_leaky_relu`](../ml.lm2#L4024):**
 
 ```lm2
 ml\nnom\act_leaky_relu(input_alpha)
@@ -1195,9 +1195,9 @@ ml\nnom\act_leaky_relu(input_alpha)
 
 **C implementation:** [nnom_activation.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-289)
 
-Source: [nnom_activation.h:82](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L82)
+Source: [nnom_activation.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-82) · [LMX adapter: ml.lm2:4019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4019)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: act_leaky_relu](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L82)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: nnom_activation.h:82 (nnom: act_leaky_relu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-82) · [LMX adapter: ml.lm2:4019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4019)
 
 
 <a id="method-capi_50ec4b260ac8d5fc"></a>
@@ -1217,7 +1217,7 @@ nnom_activation_t * act_relu ( void )
 
 **Native result:** `nnom_activation_t *`.
 
-**Call shape [`act_relu`](../ml.lm2#L6419):**
+**Call shape [`act_relu`](../ml.lm2#L6398):**
 
 ```lm2
 ml\nnom\act_relu()
@@ -1225,9 +1225,9 @@ ml\nnom\act_relu()
 
 **C implementation:** [nnom_activation.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-278)
 
-Source: [nnom_layers.h:180](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L180) · [nnom_activation.h:81](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L81)
+Source: [nnom_layers.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-180) · [LMX adapter: ml.lm2:6392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6392) · [nnom_activation.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-81) · [LMX adapter: ml.lm2:6392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6392)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: act_relu](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L81)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: nnom_activation.h:81 (nnom: act_relu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-81) · [LMX adapter: ml.lm2:6392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6392)
 
 
 <a id="method-capi_a2a55bc5bae98281"></a>
@@ -1247,7 +1247,7 @@ nnom_activation_t * act_sigmoid ( int32_t dec_bit )
 
 **Native result:** `nnom_activation_t *`.
 
-**Call shape [`act_sigmoid`](../ml.lm2#L4338):**
+**Call shape [`act_sigmoid`](../ml.lm2#L4086):**
 
 ```lm2
 ml\nnom\act_sigmoid(input_dec_bit)
@@ -1255,9 +1255,9 @@ ml\nnom\act_sigmoid(input_dec_bit)
 
 **C implementation:** [nnom_activation.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-327)
 
-Source: [nnom_activation.h:85](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L85)
+Source: [nnom_activation.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-85) · [LMX adapter: ml.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4071)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: act_sigmoid](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L85)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_activation.h:85 (nnom: act_sigmoid)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-85) · [LMX adapter: ml.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4071)
 
 
 <a id="method-capi_43e77e2491ef2a2c"></a>
@@ -1277,7 +1277,7 @@ nnom_activation_t * act_tanh ( int32_t dec_bit )
 
 **Native result:** `nnom_activation_t *`.
 
-**Call shape [`act_tanh`](../ml.lm2#L4343):**
+**Call shape [`act_tanh`](../ml.lm2#L4091):**
 
 ```lm2
 ml\nnom\act_tanh(input_dec_bit)
@@ -1285,9 +1285,9 @@ ml\nnom\act_tanh(input_dec_bit)
 
 **C implementation:** [nnom_activation.c:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-315)
 
-Source: [nnom_activation.h:84](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L84)
+Source: [nnom_activation.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-84) · [LMX adapter: ml.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4071)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: act_tanh](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L84)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_activation.h:84 (nnom: act_tanh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-84) · [LMX adapter: ml.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4071)
 
 
 <a id="method-capi_13f3e328c1d7bf1b"></a>
@@ -1310,7 +1310,7 @@ nnom_status_t act_tensor_run ( nnom_activation_t * act , nnom_tensor_t * tensor 
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`act_tensor_run`](../ml.lm2#L5625):**
+**Call shape [`act_tensor_run`](../ml.lm2#L5395):**
 
 ```lm2
 ml\nnom\act_tensor_run(input_act input_tensor)
@@ -1325,9 +1325,9 @@ a direct api to run activate a tensor
 
 **C implementation:** [nnom_activation.c:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-383)
 
-Source: [nnom_activation.c:382](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_activation.c#L382) · [nnom_activation.h:68](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L68) · [nnom_activation.h:69](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L69)
+Source: [nnom_activation.c:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-382) · [nnom_activation.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-68) · [LMX adapter: ml.lm2:5386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5386) · [nnom_activation.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-69) · [LMX adapter: ml.lm2:5386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5386)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: act_tensor_run](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L69)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_activation.h:69 (nnom: act_tensor_run)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-69) · [LMX adapter: ml.lm2:5386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5386)
 
 
 <a id="method-capi_b56458dbcd3aa42c"></a>
@@ -1349,7 +1349,7 @@ nnom_status_t activation_free ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`activation_free`](../ml.lm2#L6808):**
+**Call shape [`activation_free`](../ml.lm2#L6804):**
 
 ```lm2
 ml\nnom\activation_free(input_layer)
@@ -1369,9 +1369,9 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 **C implementation:** [nnom_activation.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-125)
 
-Source: [nnom_activation.c:123](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_activation.c#L123) · [nnom_activation.h:63](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L63)
+Source: [nnom_activation.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-123) · [nnom_activation.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-63) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: activation_free](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L63)
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_activation.h:63 (nnom: activation_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-63) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 
 <a id="method-capi_914f42324f2871c1"></a>
@@ -1393,7 +1393,7 @@ nnom_status_t activation_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`activation_run`](../ml.lm2#L6814):**
+**Call shape [`activation_run`](../ml.lm2#L6810):**
 
 ```lm2
 ml\nnom\activation_run(input_layer)
@@ -1401,9 +1401,9 @@ ml\nnom\activation_run(input_layer)
 
 **C implementation:** [nnom_activation.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-132)
 
-Source: [nnom_activation.h:61](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L61) · [nnom_activation.h:62](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L62)
+Source: [nnom_activation.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-61) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797) · [nnom_activation.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-62) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: activation_run](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L62)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_activation.h:62 (nnom: activation_run)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=en#line-62) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 
 <a id="method-capi_cd9e5d4fa18598d3"></a>
@@ -1423,7 +1423,7 @@ nnom_status_t add_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`add_run`](../ml.lm2#L6819):**
+**Call shape [`add_run`](../ml.lm2#L6815):**
 
 ```lm2
 ml\nnom\add_run(input_layer)
@@ -1431,7 +1431,7 @@ ml\nnom\add_run(input_layer)
 
 **C implementation:** [nnom_matrix.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=en#line-145)
 
-Source: [nnom_matrix.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L47)
+Source: [nnom_matrix.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=en#line-47) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -1445,7 +1445,7 @@ API
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_matrix_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_matrix_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -1455,7 +1455,7 @@ nnom_layer_t * add_s ( const nnom_matrix_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`add_s`](../ml.lm2#L6644):**
+**Call shape [`add_s`](../ml.lm2#L6633):**
 
 ```lm2
 ml\nnom\add_s(input_config)
@@ -1475,7 +1475,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [nnom_matrix.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=en#line-30)
 
-Source: [nnom_matrix.h:51](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L51) · [nnom_matrix.h:52](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L52)
+Source: [nnom_matrix.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=en#line-51) · [LMX adapter: ml.lm2:6627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6627) · [nnom_matrix.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=en#line-52) · [LMX adapter: ml.lm2:6627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6627)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -1497,7 +1497,7 @@ nnom_status_t avgpool_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`avgpool_build`](../ml.lm2#L6824):**
+**Call shape [`avgpool_build`](../ml.lm2#L6820):**
 
 ```lm2
 ml\nnom\avgpool_build(input_layer)
@@ -1505,7 +1505,7 @@ ml\nnom\avgpool_build(input_layer)
 
 **C implementation:** [nnom_avgpool.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_avgpool.c&lang=en#line-65)
 
-Source: [nnom_layers.h:143](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L143)
+Source: [nnom_layers.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-143) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -1527,7 +1527,7 @@ nnom_status_t avgpool_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`avgpool_run`](../ml.lm2#L6829):**
+**Call shape [`avgpool_run`](../ml.lm2#L6825):**
 
 ```lm2
 ml\nnom\avgpool_run(input_layer)
@@ -1535,7 +1535,7 @@ ml\nnom\avgpool_run(input_layer)
 
 **C implementation:** [nnom_avgpool.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_avgpool.c&lang=en#line-82)
 
-Source: [nnom_avgpool.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L36)
+Source: [nnom_avgpool.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_avgpool.h&lang=en#line-36) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -1549,7 +1549,7 @@ API
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_pool_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_pool_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -1559,7 +1559,7 @@ nnom_layer_t * avgpool_s ( const nnom_pool_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`avgpool_s`](../ml.lm2#L6665):**
+**Call shape [`avgpool_s`](../ml.lm2#L6654):**
 
 ```lm2
 ml\nnom\avgpool_s(input_config)
@@ -1567,7 +1567,7 @@ ml\nnom\avgpool_s(input_config)
 
 **C implementation:** [nnom_avgpool.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_avgpool.c&lang=en#line-27)
 
-Source: [nnom_avgpool.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L38) · [nnom_avgpool.h:39](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L39)
+Source: [nnom_avgpool.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_avgpool.h&lang=en#line-38) · [LMX adapter: ml.lm2:6648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6648) · [nnom_avgpool.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_avgpool.h&lang=en#line-39) · [LMX adapter: ml.lm2:6648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6648)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -1593,7 +1593,7 @@ nnom_status_t avgpooling_build ( nnom_layer_t * layer )
 
 **Call form `avgpooling_build`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
-Source: [nnom_avgpool.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L34) · [nnom_avgpool.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L35)
+Source: [nnom_avgpool.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_avgpool.h&lang=en#line-34) · [LMX description: nnom_nnom.lmx:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnnom_nnom.lmx&lang=en#line-118) · [nnom_avgpool.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_avgpool.h&lang=en#line-35) · [LMX description: nnom_nnom.lmx:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnnom_nnom.lmx&lang=en#line-118)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -1607,7 +1607,7 @@ API
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_layer_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_layer_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -1617,7 +1617,7 @@ nnom_layer_t * baselayer_s ( const nnom_layer_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`baselayer_s`](../ml.lm2#L6622):**
+**Call shape [`baselayer_s`](../ml.lm2#L6610):**
 
 ```lm2
 ml\nnom\baselayer_s(input_config)
@@ -1632,7 +1632,7 @@ this layer copys the input to the output
 
 **C implementation:** [nnom_baselayer.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=en#line-24)
 
-Source: [nnom_baselayer.c:22](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_baselayer.c#L22) · [nnom_baselayer.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_baselayer.h#L35) · [nnom_baselayer.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_baselayer.h#L36)
+Source: [nnom_baselayer.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=en#line-22) · [nnom_baselayer.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_baselayer.h&lang=en#line-35) · [LMX adapter: ml.lm2:6604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6604) · [nnom_baselayer.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_baselayer.h&lang=en#line-36) · [LMX adapter: ml.lm2:6604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6604)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -1657,7 +1657,7 @@ nnom_border_t border ( size_t top , size_t bottom , size_t left , size_t right )
 
 **Native result:** `nnom_border_t`.
 
-**Call shape [`border`](../ml.lm2#L7314):**
+**Call shape [`border`](../ml.lm2#L7315):**
 
 ```lm2
 ml\nnom\border(input_top input_bottom input_left input_right)
@@ -1665,7 +1665,7 @@ ml\nnom\border(input_top input_bottom input_left input_right)
 
 **C implementation:** [nnom_layers.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=en#line-49)
 
-Source: [nnom_layers.h:32](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L32)
+Source: [nnom_layers.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-32) · [LMX adapter: ml.lm2:7304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7304)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -1689,7 +1689,7 @@ nnom_status_t check_model_version ( unsigned long model_version )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`check_model_version`](../ml.lm2#L7325):**
+**Call shape [`check_model_version`](../ml.lm2#L7326):**
 
 ```lm2
 ml\nnom\check_model_version(input_model_version)
@@ -1709,9 +1709,9 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 **C implementation:** [nnom.c:1091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-1091)
 
-Source: [nnom.h:401](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L401) · [nnom.h:402](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L402)
+Source: [nnom.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-401) · [LMX adapter: ml.lm2:7320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7320) · [nnom.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-402) · [LMX adapter: ml.lm2:7320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7320)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: check_model_version](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L402)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom.h:402 (nnom: check_model_version)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-402) · [LMX adapter: ml.lm2:7320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7320)
 
 
 <a id="method-capi_53abb74e81bf1a55"></a>
@@ -1733,7 +1733,7 @@ void chw2hwc_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
 
 **Native result:** `void`.
 
-**Call shape [`chw2hwc_q7`](../ml.lm2#L4555):**
+**Call shape [`chw2hwc_q7`](../ml.lm2#L4303):**
 
 ```lm2
 ml\nnom\chw2hwc_q7(input_shape input_p_in input_p_out)
@@ -1741,7 +1741,7 @@ ml\nnom\chw2hwc_q7(input_shape input_p_in input_p_out)
 
 **C implementation:** [nnom_tensor.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-228)
 
-Source: [nnom_tensor.c:225](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L225) · [nnom_tensor.h:48](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L48)
+Source: [nnom_tensor.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-225) · [nnom_tensor.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=en#line-48) · [LMX adapter: ml.lm2:4294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4294)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -1765,7 +1765,7 @@ nnom_status_t concat_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`concat_build`](../ml.lm2#L6835):**
+**Call shape [`concat_build`](../ml.lm2#L6831):**
 
 ```lm2
 ml\nnom\concat_build(input_layer)
@@ -1773,7 +1773,7 @@ ml\nnom\concat_build(input_layer)
 
 **C implementation:** [nnom_concat.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_concat.c&lang=en#line-66)
 
-Source: [nnom_concat.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_concat.h#L42) · [nnom_concat.h:43](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_concat.h#L43)
+Source: [nnom_concat.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=en#line-42) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797) · [nnom_concat.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=en#line-43) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -1795,7 +1795,7 @@ nnom_status_t concat_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`concat_run`](../ml.lm2#L6840):**
+**Call shape [`concat_run`](../ml.lm2#L6836):**
 
 ```lm2
 ml\nnom\concat_run(input_layer)
@@ -1803,7 +1803,7 @@ ml\nnom\concat_run(input_layer)
 
 **C implementation:** [nnom_concat.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_concat.c&lang=en#line-149)
 
-Source: [nnom_concat.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_concat.h#L44)
+Source: [nnom_concat.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=en#line-44) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -1817,7 +1817,7 @@ API
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_concat_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_concat_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -1827,7 +1827,7 @@ nnom_layer_t * concat_s ( const nnom_concat_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`concat_s`](../ml.lm2#L6506):**
+**Call shape [`concat_s`](../ml.lm2#L6485):**
 
 ```lm2
 ml\nnom\concat_s(input_config)
@@ -1835,7 +1835,7 @@ ml\nnom\concat_s(input_config)
 
 **C implementation:** [nnom_concat.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_concat.c&lang=en#line-22)
 
-Source: [nnom_concat.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_concat.h#L46) · [nnom_concat.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_concat.h#L47)
+Source: [nnom_concat.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=en#line-46) · [LMX adapter: ml.lm2:6479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6479) · [nnom_concat.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=en#line-47) · [LMX adapter: ml.lm2:6479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6479)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -1857,7 +1857,7 @@ nnom_status_t conv2d_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`conv2d_build`](../ml.lm2#L6845):**
+**Call shape [`conv2d_build`](../ml.lm2#L6841):**
 
 ```lm2
 ml\nnom\conv2d_build(input_layer)
@@ -1865,7 +1865,7 @@ ml\nnom\conv2d_build(input_layer)
 
 **C implementation:** [nnom_conv2d.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=en#line-196)
 
-Source: [nnom_conv2d.h:68](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L68)
+Source: [nnom_conv2d.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=en#line-68) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -1887,7 +1887,7 @@ nnom_status_t conv2d_free ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`conv2d_free`](../ml.lm2#L6850):**
+**Call shape [`conv2d_free`](../ml.lm2#L6846):**
 
 ```lm2
 ml\nnom\conv2d_free(input_layer)
@@ -1907,7 +1907,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 **C implementation:** [nnom_conv2d.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=en#line-237)
 
-Source: [nnom_conv2d.h:69](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L69)
+Source: [nnom_conv2d.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=en#line-69) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -1931,7 +1931,7 @@ nnom_status_t conv2d_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`conv2d_run`](../ml.lm2#L6856):**
+**Call shape [`conv2d_run`](../ml.lm2#L6852):**
 
 ```lm2
 ml\nnom\conv2d_run(input_layer)
@@ -1939,7 +1939,7 @@ ml\nnom\conv2d_run(input_layer)
 
 **C implementation:** [nnom_conv2d.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=en#line-250)
 
-Source: [nnom_conv2d.h:66](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L66) · [nnom_conv2d.h:67](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L67)
+Source: [nnom_conv2d.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=en#line-66) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797) · [nnom_conv2d.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=en#line-67) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -1953,7 +1953,7 @@ API
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_conv2d_config_t` | Convolution configuration containing quantization kind, weight/bias tensors, shifts, channels, kernel, stride, padding, and dilation. † |
+| `config` | `const: @nnom_conv2d_config_t` | Convolution configuration containing quantization kind, weight/bias tensors, shifts, channels, kernel, stride, padding, and dilation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -1963,7 +1963,7 @@ nnom_layer_t * conv2d_s ( const nnom_conv2d_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`conv2d_s`](../ml.lm2#L6517):**
+**Call shape [`conv2d_s`](../ml.lm2#L6497):**
 
 ```lm2
 ml\nnom\conv2d_s(input_config)
@@ -1990,7 +1990,7 @@ a machine friendly api, with suffix _s for structured configuration.
 
 **C implementation:** [nnom_conv2d.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=en#line-29)
 
-Source: [nnom_conv2d.c:28](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_conv2d.c#L28) · [nnom_conv2d.h:74](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L74) · [nnom_conv2d.h:75](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L75)
+Source: [nnom_conv2d.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=en#line-28) · [nnom_conv2d.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=en#line-74) · [LMX adapter: ml.lm2:6490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6490) · [nnom_conv2d.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=en#line-75) · [LMX adapter: ml.lm2:6490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6490)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2012,7 +2012,7 @@ nnom_status_t conv2d_trans_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`conv2d_trans_build`](../ml.lm2#L6861):**
+**Call shape [`conv2d_trans_build`](../ml.lm2#L6857):**
 
 ```lm2
 ml\nnom\conv2d_trans_build(input_layer)
@@ -2020,7 +2020,7 @@ ml\nnom\conv2d_trans_build(input_layer)
 
 **C implementation:** [nnom_conv2d_trans.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=en#line-60)
 
-Source: [nnom_conv2d_trans.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d_trans.h#L38)
+Source: [nnom_conv2d_trans.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=en#line-38) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2044,7 +2044,7 @@ nnom_status_t conv2d_trans_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`conv2d_trans_run`](../ml.lm2#L6867):**
+**Call shape [`conv2d_trans_run`](../ml.lm2#L6863):**
 
 ```lm2
 ml\nnom\conv2d_trans_run(input_layer)
@@ -2052,7 +2052,7 @@ ml\nnom\conv2d_trans_run(input_layer)
 
 **C implementation:** [nnom_conv2d_trans.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=en#line-108)
 
-Source: [nnom_conv2d_trans.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d_trans.h#L36) · [nnom_conv2d_trans.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d_trans.h#L37)
+Source: [nnom_conv2d_trans.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=en#line-36) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797) · [nnom_conv2d_trans.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=en#line-37) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2066,7 +2066,7 @@ API
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_conv2d_config_t` | Convolution configuration containing quantization kind, weight/bias tensors, shifts, channels, kernel, stride, padding, and dilation. † |
+| `config` | `const: @nnom_conv2d_config_t` | Convolution configuration containing quantization kind, weight/bias tensors, shifts, channels, kernel, stride, padding, and dilation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -2076,7 +2076,7 @@ nnom_layer_t * conv2d_trans_s ( const nnom_conv2d_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`conv2d_trans_s`](../ml.lm2#L6523):**
+**Call shape [`conv2d_trans_s`](../ml.lm2#L6504):**
 
 ```lm2
 ml\nnom\conv2d_trans_s(input_config)
@@ -2084,7 +2084,7 @@ ml\nnom\conv2d_trans_s(input_config)
 
 **C implementation:** [nnom_conv2d_trans.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=en#line-23)
 
-Source: [nnom_conv2d_trans.h:43](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d_trans.h#L43) · [nnom_conv2d_trans.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d_trans.h#L44)
+Source: [nnom_conv2d_trans.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=en#line-43) · [LMX adapter: ml.lm2:6490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6490) · [nnom_conv2d_trans.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=en#line-44) · [LMX adapter: ml.lm2:6490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6490)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2112,7 +2112,7 @@ uint32_t conv_output_length ( uint32_t input_length , uint32_t filter_size , nno
 
 **Native result:** `uint32_t`.
 
-**Call shape [`conv_output_length`](../ml.lm2#L6201):**
+**Call shape [`conv_output_length`](../ml.lm2#L5980):**
 
 ```lm2
 ml\nnom\conv_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
@@ -2140,7 +2140,7 @@ source: https://github.com/keras-team/keras/blob/7a39b6c62d43c25472b2c2476bd2a89
 
 **C implementation:** [nnom_conv2d.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=en#line-183)
 
-Source: [nnom_conv2d.c:181](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_conv2d.c#L181) · [nnom_conv2d.h:71](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L71) · [nnom_conv2d.h:72](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L72)
+Source: [nnom_conv2d.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=en#line-181) · [nnom_conv2d.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=en#line-71) · [LMX adapter: ml.lm2:5966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5966) · [nnom_conv2d.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=en#line-72) · [LMX adapter: ml.lm2:5966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5966)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2168,7 +2168,7 @@ uint32_t conv_trans_output_length ( uint32_t input_length , uint32_t filter_size
 
 **Native result:** `uint32_t`.
 
-**Call shape [`conv_trans_output_length`](../ml.lm2#L6211):**
+**Call shape [`conv_trans_output_length`](../ml.lm2#L5990):**
 
 ```lm2
 ml\nnom\conv_trans_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
@@ -2185,7 +2185,7 @@ https://github.com/tensorflow/tensorflow/blob/2b96f3662bd776e277f86997659e61046b
 
 **C implementation:** [nnom_conv2d_trans.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=en#line-52)
 
-Source: [nnom_conv2d_trans.c:49](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_conv2d_trans.c#L49) · [nnom_conv2d_trans.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d_trans.h#L40) · [nnom_conv2d_trans.h:41](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d_trans.h#L41)
+Source: [nnom_conv2d_trans.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=en#line-49) · [nnom_conv2d_trans.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=en#line-40) · [LMX adapter: ml.lm2:5966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5966) · [nnom_conv2d_trans.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=en#line-41) · [LMX adapter: ml.lm2:5966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5966)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2209,7 +2209,7 @@ nnom_status_t cropping_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`cropping_build`](../ml.lm2#L6873):**
+**Call shape [`cropping_build`](../ml.lm2#L6869):**
 
 ```lm2
 ml\nnom\cropping_build(input_layer)
@@ -2217,7 +2217,7 @@ ml\nnom\cropping_build(input_layer)
 
 **C implementation:** [nnom_cropping.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_cropping.c&lang=en#line-45)
 
-Source: [nnom_cropping.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_cropping.h#L36) · [nnom_cropping.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_cropping.h#L37)
+Source: [nnom_cropping.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=en#line-36) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797) · [nnom_cropping.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=en#line-37) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2239,7 +2239,7 @@ nnom_status_t cropping_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`cropping_run`](../ml.lm2#L6878):**
+**Call shape [`cropping_run`](../ml.lm2#L6874):**
 
 ```lm2
 ml\nnom\cropping_run(input_layer)
@@ -2247,7 +2247,7 @@ ml\nnom\cropping_run(input_layer)
 
 **C implementation:** [nnom_cropping.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_cropping.c&lang=en#line-69)
 
-Source: [nnom_cropping.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_cropping.h#L38)
+Source: [nnom_cropping.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=en#line-38) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2261,7 +2261,7 @@ API
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_cropping_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_cropping_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -2271,7 +2271,7 @@ nnom_layer_t * cropping_s ( const nnom_cropping_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`cropping_s`](../ml.lm2#L6540):**
+**Call shape [`cropping_s`](../ml.lm2#L6523):**
 
 ```lm2
 ml\nnom\cropping_s(input_config)
@@ -2279,7 +2279,7 @@ ml\nnom\cropping_s(input_config)
 
 **C implementation:** [nnom_cropping.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_cropping.c&lang=en#line-22)
 
-Source: [nnom_cropping.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_cropping.h#L40) · [nnom_cropping.h:41](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_cropping.h#L41)
+Source: [nnom_cropping.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=en#line-40) · [LMX adapter: ml.lm2:6516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6516) · [nnom_cropping.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=en#line-41) · [LMX adapter: ml.lm2:6516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6516)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2303,7 +2303,7 @@ nnom_status_t default_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`default_build`](../ml.lm2#L6884):**
+**Call shape [`default_build`](../ml.lm2#L6880):**
 
 ```lm2
 ml\nnom\default_build(input_layer)
@@ -2320,7 +2320,7 @@ this cannot be used as first layer, of course...
 
 **C implementation:** [nnom_baselayer.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=en#line-64)
 
-Source: [nnom_baselayer.c:61](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_baselayer.c#L61) · [nnom_baselayer.h:31](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_baselayer.h#L31) · [nnom_baselayer.h:32](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_baselayer.h#L32)
+Source: [nnom_baselayer.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=en#line-61) · [nnom_baselayer.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_baselayer.h&lang=en#line-31) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797) · [nnom_baselayer.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_baselayer.h&lang=en#line-32) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2344,7 +2344,7 @@ nnom_status_t default_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`default_run`](../ml.lm2#L6890):**
+**Call shape [`default_run`](../ml.lm2#L6886):**
 
 ```lm2
 ml\nnom\default_run(input_layer)
@@ -2352,7 +2352,7 @@ ml\nnom\default_run(input_layer)
 
 **C implementation:** [nnom_baselayer.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=en#line-83)
 
-Source: [nnom_baselayer.c:82](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_baselayer.c#L82) · [nnom_baselayer.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_baselayer.h#L33)
+Source: [nnom_baselayer.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=en#line-82) · [nnom_baselayer.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_baselayer.h&lang=en#line-33) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2372,7 +2372,7 @@ void delete_tensor ( nnom_tensor_t * t )
 
 **Native result:** `void`.
 
-**Call shape [`delete_tensor`](../ml.lm2#L7246):**
+**Call shape [`delete_tensor`](../ml.lm2#L7247):**
 
 ```lm2
 ml\nnom\delete_tensor(input_t)
@@ -2380,7 +2380,7 @@ ml\nnom\delete_tensor(input_t)
 
 **C implementation:** [nnom_tensor.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-85)
 
-Source: [nnom_tensor.h:24](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L24)
+Source: [nnom_tensor.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=en#line-24) · [LMX adapter: ml.lm2:7243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7243)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2402,7 +2402,7 @@ nnom_status_t dense_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`dense_build`](../ml.lm2#L6895):**
+**Call shape [`dense_build`](../ml.lm2#L6891):**
 
 ```lm2
 ml\nnom\dense_build(input_layer)
@@ -2410,7 +2410,7 @@ ml\nnom\dense_build(input_layer)
 
 **C implementation:** [nnom_dense.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dense.c&lang=en#line-138)
 
-Source: [nnom_dense.h:52](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dense.h#L52)
+Source: [nnom_dense.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=en#line-52) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2434,7 +2434,7 @@ nnom_status_t dense_free ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`dense_free`](../ml.lm2#L6901):**
+**Call shape [`dense_free`](../ml.lm2#L6897):**
 
 ```lm2
 ml\nnom\dense_free(input_layer)
@@ -2454,7 +2454,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 **C implementation:** [nnom_dense.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dense.c&lang=en#line-177)
 
-Source: [nnom_dense.h:50](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dense.h#L50) · [nnom_dense.h:51](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dense.h#L51)
+Source: [nnom_dense.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=en#line-50) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797) · [nnom_dense.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=en#line-51) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2476,7 +2476,7 @@ nnom_status_t dense_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`dense_run`](../ml.lm2#L6906):**
+**Call shape [`dense_run`](../ml.lm2#L6902):**
 
 ```lm2
 ml\nnom\dense_run(input_layer)
@@ -2484,7 +2484,7 @@ ml\nnom\dense_run(input_layer)
 
 **C implementation:** [nnom_dense.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dense.c&lang=en#line-190)
 
-Source: [nnom_dense.h:53](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dense.h#L53)
+Source: [nnom_dense.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=en#line-53) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2498,7 +2498,7 @@ API
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_dense_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_dense_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -2508,7 +2508,7 @@ nnom_layer_t * dense_s ( const nnom_dense_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`dense_s`](../ml.lm2#L6551):**
+**Call shape [`dense_s`](../ml.lm2#L6534):**
 
 ```lm2
 ml\nnom\dense_s(input_config)
@@ -2516,7 +2516,7 @@ ml\nnom\dense_s(input_config)
 
 **C implementation:** [nnom_dense.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dense.c&lang=en#line-27)
 
-Source: [nnom_dense.h:55](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dense.h#L55) · [nnom_dense.h:56](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dense.h#L56)
+Source: [nnom_dense.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=en#line-55) · [LMX adapter: ml.lm2:6528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6528) · [nnom_dense.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=en#line-56) · [LMX adapter: ml.lm2:6528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6528)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2539,7 +2539,7 @@ nnom_3d_shape_t dilation ( size_t h , size_t w )
 
 **Native result:** `nnom_3d_shape_t`.
 
-**Call shape [`dilation`](../ml.lm2#L7258):**
+**Call shape [`dilation`](../ml.lm2#L7259):**
 
 ```lm2
 ml\nnom\dilation(input_h input_w)
@@ -2547,7 +2547,7 @@ ml\nnom\dilation(input_h input_w)
 
 **C implementation:** [nnom_layers.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=en#line-44)
 
-Source: [nnom_layers.h:31](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L31)
+Source: [nnom_layers.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-31) · [LMX adapter: ml.lm2:7252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7252)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2571,7 +2571,7 @@ nnom_status_t dw_conv2d_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`dw_conv2d_build`](../ml.lm2#L6912):**
+**Call shape [`dw_conv2d_build`](../ml.lm2#L6908):**
 
 ```lm2
 ml\nnom\dw_conv2d_build(input_layer)
@@ -2579,7 +2579,7 @@ ml\nnom\dw_conv2d_build(input_layer)
 
 **C implementation:** [nnom_dw_conv2d.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dw_conv2d.c&lang=en#line-53)
 
-Source: [nnom_dw_conv2d.h:31](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dw_conv2d.h#L31) · [nnom_dw_conv2d.h:32](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dw_conv2d.h#L32)
+Source: [nnom_dw_conv2d.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=en#line-31) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797) · [nnom_dw_conv2d.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=en#line-32) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2601,7 +2601,7 @@ nnom_status_t dw_conv2d_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`dw_conv2d_run`](../ml.lm2#L6917):**
+**Call shape [`dw_conv2d_run`](../ml.lm2#L6913):**
 
 ```lm2
 ml\nnom\dw_conv2d_run(input_layer)
@@ -2609,7 +2609,7 @@ ml\nnom\dw_conv2d_run(input_layer)
 
 **C implementation:** [nnom_dw_conv2d.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dw_conv2d.c&lang=en#line-95)
 
-Source: [nnom_dw_conv2d.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dw_conv2d.h#L33)
+Source: [nnom_dw_conv2d.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=en#line-33) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2623,7 +2623,7 @@ API
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_conv2d_config_t` | Convolution configuration containing quantization kind, weight/bias tensors, shifts, channels, kernel, stride, padding, and dilation. † |
+| `config` | `const: @nnom_conv2d_config_t` | Convolution configuration containing quantization kind, weight/bias tensors, shifts, channels, kernel, stride, padding, and dilation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -2633,7 +2633,7 @@ nnom_layer_t * dw_conv2d_s ( const nnom_conv2d_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`dw_conv2d_s`](../ml.lm2#L6529):**
+**Call shape [`dw_conv2d_s`](../ml.lm2#L6511):**
 
 ```lm2
 ml\nnom\dw_conv2d_s(input_config)
@@ -2641,7 +2641,7 @@ ml\nnom\dw_conv2d_s(input_config)
 
 **C implementation:** [nnom_dw_conv2d.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dw_conv2d.c&lang=en#line-27)
 
-Source: [nnom_dw_conv2d.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dw_conv2d.h#L35) · [nnom_dw_conv2d.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_dw_conv2d.h#L36)
+Source: [nnom_dw_conv2d.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=en#line-35) · [LMX adapter: ml.lm2:6490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6490) · [nnom_dw_conv2d.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=en#line-36) · [LMX adapter: ml.lm2:6490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6490)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2665,7 +2665,7 @@ nnom_status_t flatten_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`flatten_build`](../ml.lm2#L6923):**
+**Call shape [`flatten_build`](../ml.lm2#L6919):**
 
 ```lm2
 ml\nnom\flatten_build(input_layer)
@@ -2673,7 +2673,7 @@ ml\nnom\flatten_build(input_layer)
 
 **C implementation:** [nnom_flatten.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_flatten.c&lang=en#line-63)
 
-Source: [nnom_flatten.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_flatten.h#L34) · [nnom_flatten.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_flatten.h#L35)
+Source: [nnom_flatten.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=en#line-34) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797) · [nnom_flatten.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=en#line-35) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2695,7 +2695,7 @@ nnom_status_t flatten_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`flatten_run`](../ml.lm2#L6928):**
+**Call shape [`flatten_run`](../ml.lm2#L6924):**
 
 ```lm2
 ml\nnom\flatten_run(input_layer)
@@ -2703,7 +2703,7 @@ ml\nnom\flatten_run(input_layer)
 
 **C implementation:** [nnom_flatten.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_flatten.c&lang=en#line-77)
 
-Source: [nnom_flatten.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_flatten.h#L36)
+Source: [nnom_flatten.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=en#line-36) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2717,7 +2717,7 @@ API
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_flatten_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_flatten_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -2727,7 +2727,7 @@ nnom_layer_t * flatten_s ( const nnom_flatten_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`flatten_s`](../ml.lm2#L6562):**
+**Call shape [`flatten_s`](../ml.lm2#L6546):**
 
 ```lm2
 ml\nnom\flatten_s(input_config)
@@ -2735,7 +2735,7 @@ ml\nnom\flatten_s(input_config)
 
 **C implementation:** [nnom_flatten.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_flatten.c&lang=en#line-22)
 
-Source: [nnom_flatten.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_flatten.h#L38) · [nnom_flatten.h:39](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_flatten.h#L39)
+Source: [nnom_flatten.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=en#line-38) · [LMX adapter: ml.lm2:6539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6539) · [nnom_flatten.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=en#line-39) · [LMX adapter: ml.lm2:6539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6539)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2747,7 +2747,7 @@ Source: [nnom_flatten.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_global_pool_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_global_pool_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -2757,7 +2757,7 @@ nnom_layer_t * global_avgpool_s ( const nnom_global_pool_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`global_avgpool_s`](../ml.lm2#L6572):**
+**Call shape [`global_avgpool_s`](../ml.lm2#L6557):**
 
 ```lm2
 ml\nnom\global_avgpool_s(input_config)
@@ -2765,7 +2765,7 @@ ml\nnom\global_avgpool_s(input_config)
 
 **C implementation:** [nnom_global_pool.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=en#line-33)
 
-Source: [nnom_global_pool.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_global_pool.h#L42)
+Source: [nnom_global_pool.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=en#line-42) · [LMX adapter: ml.lm2:6551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6551)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2779,7 +2779,7 @@ API
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_global_pool_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_global_pool_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -2789,7 +2789,7 @@ nnom_layer_t * global_maxpool_s ( const nnom_global_pool_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`global_maxpool_s`](../ml.lm2#L6578):**
+**Call shape [`global_maxpool_s`](../ml.lm2#L6564):**
 
 ```lm2
 ml\nnom\global_maxpool_s(input_config)
@@ -2797,7 +2797,7 @@ ml\nnom\global_maxpool_s(input_config)
 
 **C implementation:** [nnom_global_pool.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=en#line-23)
 
-Source: [nnom_global_pool.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_global_pool.h#L40) · [nnom_global_pool.h:41](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_global_pool.h#L41)
+Source: [nnom_global_pool.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=en#line-40) · [LMX adapter: ml.lm2:6551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6551) · [nnom_global_pool.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=en#line-41) · [LMX adapter: ml.lm2:6551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6551)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2821,7 +2821,7 @@ nnom_status_t global_pool_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`global_pool_build`](../ml.lm2#L6934):**
+**Call shape [`global_pool_build`](../ml.lm2#L6930):**
 
 ```lm2
 ml\nnom\global_pool_build(input_layer)
@@ -2829,7 +2829,7 @@ ml\nnom\global_pool_build(input_layer)
 
 **C implementation:** [nnom_global_pool.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=en#line-106)
 
-Source: [nnom_global_pool.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_global_pool.h#L37) · [nnom_global_pool.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_global_pool.h#L38)
+Source: [nnom_global_pool.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=en#line-37) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797) · [nnom_global_pool.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=en#line-38) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2841,7 +2841,7 @@ Source: [nnom_global_pool.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_global_pool_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_global_pool_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -2851,7 +2851,7 @@ nnom_layer_t * global_sumpool_s ( const nnom_global_pool_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`global_sumpool_s`](../ml.lm2#L6583):**
+**Call shape [`global_sumpool_s`](../ml.lm2#L6570):**
 
 ```lm2
 ml\nnom\global_sumpool_s(input_config)
@@ -2859,7 +2859,7 @@ ml\nnom\global_sumpool_s(input_config)
 
 **C implementation:** [nnom_global_pool.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=en#line-44)
 
-Source: [nnom_global_pool.h:43](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_global_pool.h#L43)
+Source: [nnom_global_pool.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=en#line-43) · [LMX adapter: ml.lm2:6551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6551)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2883,7 +2883,7 @@ nnom_status_t gru_cell_build ( nnom_rnn_cell_t * cell )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`gru_cell_build`](../ml.lm2#L7141):**
+**Call shape [`gru_cell_build`](../ml.lm2#L7142):**
 
 ```lm2
 ml\nnom\gru_cell_build(input_cell)
@@ -2891,7 +2891,7 @@ ml\nnom\gru_cell_build(input_cell)
 
 **C implementation:** [nnom_gru_cell.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_gru_cell.c&lang=en#line-59)
 
-Source: [nnom_gru_cell.c:58](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_gru_cell.c#L58) · [nnom_gru_cell.h:53](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_gru_cell.h#L53)
+Source: [nnom_gru_cell.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_gru_cell.c&lang=en#line-58) · [nnom_gru_cell.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_gru_cell.h&lang=en#line-53) · [LMX adapter: ml.lm2:7136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7136)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2913,7 +2913,7 @@ nnom_status_t gru_cell_free ( nnom_rnn_cell_t * cell )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`gru_cell_free`](../ml.lm2#L7146):**
+**Call shape [`gru_cell_free`](../ml.lm2#L7147):**
 
 ```lm2
 ml\nnom\gru_cell_free(input_cell)
@@ -2921,7 +2921,7 @@ ml\nnom\gru_cell_free(input_cell)
 
 **C implementation:** [nnom_gru_cell.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_gru_cell.c&lang=en#line-53)
 
-Source: [nnom_gru_cell.h:52](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_gru_cell.h#L52)
+Source: [nnom_gru_cell.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_gru_cell.h&lang=en#line-52) · [LMX adapter: ml.lm2:7136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7136)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2943,7 +2943,7 @@ nnom_status_t gru_cell_run ( nnom_rnn_cell_t * cell )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`gru_cell_run`](../ml.lm2#L7151):**
+**Call shape [`gru_cell_run`](../ml.lm2#L7152):**
 
 ```lm2
 ml\nnom\gru_cell_run(input_cell)
@@ -2951,7 +2951,7 @@ ml\nnom\gru_cell_run(input_cell)
 
 **C implementation — source variants:** [nnom_gru_cell.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_gru_cell.c&lang=en#line-119) · [nnom_gru_cell.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_gru_cell.c&lang=en#line-231)
 
-Source: [nnom_gru_cell.h:54](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_gru_cell.h#L54)
+Source: [nnom_gru_cell.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_gru_cell.h&lang=en#line-54) · [LMX adapter: ml.lm2:7136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7136)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -2965,7 +2965,7 @@ gru
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_gru_cell_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_gru_cell_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_rnn_cell_t`.
 
@@ -2975,7 +2975,7 @@ nnom_rnn_cell_t * gru_cell_s ( const nnom_gru_cell_config_t * config )
 
 **Native result:** `nnom_rnn_cell_t *`.
 
-**Call shape [`gru_cell_s`](../ml.lm2#L6594):**
+**Call shape [`gru_cell_s`](../ml.lm2#L6582):**
 
 ```lm2
 ml\nnom\gru_cell_s(input_config)
@@ -2995,7 +2995,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [nnom_gru_cell.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_gru_cell.c&lang=en#line-27)
 
-Source: [nnom_gru_cell.h:49](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_gru_cell.h#L49) · [nnom_gru_cell.h:50](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_gru_cell.h#L50)
+Source: [nnom_gru_cell.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_gru_cell.h&lang=en#line-49) · [LMX adapter: ml.lm2:6575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6575) · [nnom_gru_cell.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_gru_cell.h&lang=en#line-50) · [LMX adapter: ml.lm2:6575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6575)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -3019,7 +3019,7 @@ void hwc2chw_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
 
 **Native result:** `void`.
 
-**Call shape [`hwc2chw_q7`](../ml.lm2#L4563):**
+**Call shape [`hwc2chw_q7`](../ml.lm2#L4311):**
 
 ```lm2
 ml\nnom\hwc2chw_q7(input_shape input_p_in input_p_out)
@@ -3036,7 +3036,7 @@ the shape of the data, input data, output data
 
 **C implementation:** [nnom_tensor.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-210)
 
-Source: [nnom_tensor.c:207](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L207) · [nnom_tensor.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L46) · [nnom_tensor.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L47)
+Source: [nnom_tensor.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-207) · [nnom_tensor.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=en#line-46) · [LMX adapter: ml.lm2:4294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4294) · [nnom_tensor.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=en#line-47) · [LMX adapter: ml.lm2:4294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4294)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -3060,7 +3060,7 @@ nnom_status_t input_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`input_build`](../ml.lm2#L6940):**
+**Call shape [`input_build`](../ml.lm2#L6936):**
 
 ```lm2
 ml\nnom\input_build(input_layer)
@@ -3068,7 +3068,7 @@ ml\nnom\input_build(input_layer)
 
 **C implementation:** [nnom_input.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_input.c&lang=en#line-111)
 
-Source: [nnom_input.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_input.h#L44) · [nnom_input.h:45](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_input.h#L45)
+Source: [nnom_input.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=en#line-44) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797) · [nnom_input.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=en#line-45) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -3092,7 +3092,7 @@ nnom_status_t input_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`input_run`](../ml.lm2#L6946):**
+**Call shape [`input_run`](../ml.lm2#L6942):**
 
 ```lm2
 ml\nnom\input_run(input_layer)
@@ -3100,7 +3100,7 @@ ml\nnom\input_run(input_layer)
 
 **C implementation:** [nnom_input.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_input.c&lang=en#line-126)
 
-Source: [nnom_layers.h:151](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L151) · [nnom_input.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_input.h#L46)
+Source: [nnom_layers.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-151) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797) · [nnom_input.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=en#line-46) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -3114,7 +3114,7 @@ API
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_io_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_io_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -3124,7 +3124,7 @@ nnom_layer_t * input_s ( const nnom_io_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`input_s`](../ml.lm2#L6605):**
+**Call shape [`input_s`](../ml.lm2#L6593):**
 
 ```lm2
 ml\nnom\input_s(input_config)
@@ -3132,7 +3132,7 @@ ml\nnom\input_s(input_config)
 
 **C implementation:** [nnom_input.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_input.c&lang=en#line-22)
 
-Source: [nnom_input.h:48](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_input.h#L48) · [nnom_input.h:49](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_input.h#L49)
+Source: [nnom_input.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=en#line-48) · [LMX adapter: ml.lm2:6587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6587) · [nnom_input.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=en#line-49) · [LMX adapter: ml.lm2:6587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6587)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -3156,7 +3156,7 @@ nnom_layer_io_t * io_add_aux ( nnom_layer_io_t * targeted_io )
 
 **Native result:** `nnom_layer_io_t *`.
 
-**Call shape [`io_add_aux`](../ml.lm2#L6796):**
+**Call shape [`io_add_aux`](../ml.lm2#L6792):**
 
 ```lm2
 ml\nnom\io_add_aux(input_targeted_io)
@@ -3164,7 +3164,7 @@ ml\nnom\io_add_aux(input_targeted_io)
 
 **C implementation:** [nnom_layers.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=en#line-70)
 
-Source: [nnom_layers.c:67](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_layers.c#L67) · [nnom_layers.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L36) · [nnom_layers.h:39](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L39)
+Source: [nnom_layers.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=en#line-67) · [nnom_layers.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-36) · [LMX adapter: ml.lm2:6785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6785) · [nnom_layers.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-39) · [LMX adapter: ml.lm2:6785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6785)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -3189,7 +3189,7 @@ nnom_layer_io_t * io_init ( void * owner_layer , nnom_layer_io_t * io )
 
 **Native result:** `nnom_layer_io_t *`.
 
-**Call shape [`io_init`](../ml.lm2#L4604):**
+**Call shape [`io_init`](../ml.lm2#L4353):**
 
 ```lm2
 ml\nnom\io_init(input_owner_layer input_io)
@@ -3197,7 +3197,7 @@ ml\nnom\io_init(input_owner_layer input_io)
 
 **C implementation:** [nnom_layers.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=en#line-61)
 
-Source: [nnom_layers.c:59](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_layers.c#L59) · [nnom_layers.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L40)
+Source: [nnom_layers.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=en#line-59) · [nnom_layers.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-40) · [LMX adapter: ml.lm2:4344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4344)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -3220,7 +3220,7 @@ nnom_3d_shape_t kernel ( size_t h , size_t w )
 
 **Native result:** `nnom_3d_shape_t`.
 
-**Call shape [`kernel`](../ml.lm2#L7264):**
+**Call shape [`kernel`](../ml.lm2#L7265):**
 
 ```lm2
 ml\nnom\kernel(input_h input_w)
@@ -3228,7 +3228,7 @@ ml\nnom\kernel(input_h input_w)
 
 **C implementation:** [nnom_layers.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=en#line-36)
 
-Source: [nnom_layers.h:29](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L29)
+Source: [nnom_layers.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-29) · [LMX adapter: ml.lm2:7252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7252)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -3253,7 +3253,7 @@ void local_1_minor_z_q15 ( q15_t * src , q15_t * des , uint16_t dec_bit , uint32
 
 **Native result:** `void`.
 
-**Call shape [`local_1_minor_z_q15`](../ml.lm2#L5883):**
+**Call shape [`local_1_minor_z_q15`](../ml.lm2#L5659):**
 
 ```lm2
 ml\nnom\local_1_minor_z_q15(input_src input_des input_dec_bit input_size)
@@ -3261,9 +3261,9 @@ ml\nnom\local_1_minor_z_q15(input_src input_des input_dec_bit input_size)
 
 **C implementation:** [nnom_local_q15.c:1582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1582)
 
-Source: [nnom_local_q15.c:1581](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local_q15.c#L1581) · [nnom_local.h:886](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L886) · [nnom_local.h:887](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L887)
+Source: [nnom_local_q15.c:1581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1581) · [nnom_local.h:886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-886) · [LMX adapter: ml.lm2:5648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5648) · [nnom_local.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-887) · [LMX adapter: ml.lm2:5648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5648)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_1_minor_z_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L887)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:887 (nnom: local_1_minor_z_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-887) · [LMX adapter: ml.lm2:5648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5648)
 
 
 <a id="method-capi_35ce1457cd6db1f8"></a>
@@ -3278,7 +3278,7 @@ add
 | `pSrcA` | `@q15_t` | First fixed-point input vector; subtraction computes pSrcA minus pSrcB. † |
 | `pSrcB` | `@q15_t` | Second fixed-point input vector, used element by element with pSrcA. † |
 | `pDst` | `@q15_t` | Destination for the shifted and saturated elementwise arithmetic result. † |
-| `out_shift` | `const_uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `out_shift` | `const: uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
 | `blockSize` | `uint32_t` | Number of fixed-point elements to process. † |
 
 ```c
@@ -3287,7 +3287,7 @@ void local_add_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16
 
 **Native result:** `void`.
 
-**Call shape [`local_add_q15`](../ml.lm2#L5847):**
+**Call shape [`local_add_q15`](../ml.lm2#L5623):**
 
 ```lm2
 ml\nnom\local_add_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -3295,9 +3295,9 @@ ml\nnom\local_add_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_b
 
 **C implementation:** [nnom_local_q15.c:1496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1496)
 
-Source: [nnom_local.h:873](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L873) · [nnom_local.h:874](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L874)
+Source: [nnom_local.h:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-873) · [LMX adapter: ml.lm2:5610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5610) · [nnom_local.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-874) · [LMX adapter: ml.lm2:5610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5610)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_add_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L874)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:874 (nnom: local_add_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-874) · [LMX adapter: ml.lm2:5610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5610)
 
 
 <a id="method-capi_25f0f68781d0f970"></a>
@@ -3312,7 +3312,7 @@ add
 | `pSrcA` | `@q7_t` | First fixed-point input vector; subtraction computes pSrcA minus pSrcB. † |
 | `pSrcB` | `@q7_t` | Second fixed-point input vector, used element by element with pSrcA. † |
 | `pDst` | `@q7_t` | Destination for the shifted and saturated elementwise arithmetic result. † |
-| `out_shift` | `const_uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `out_shift` | `const: uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
 | `blockSize` | `uint32_t` | Number of fixed-point elements to process. † |
 
 ```c
@@ -3321,7 +3321,7 @@ void local_add_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t o
 
 **Native result:** `void`.
 
-**Call shape [`local_add_q7`](../ml.lm2#L6022):**
+**Call shape [`local_add_q7`](../ml.lm2#L5801):**
 
 ```lm2
 ml\nnom\local_add_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -3329,9 +3329,9 @@ ml\nnom\local_add_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_bl
 
 **C implementation:** [nnom_local.c:1552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1552)
 
-Source: [nnom_local.h:424](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L424) · [nnom_local.h:425](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L425)
+Source: [nnom_local.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-424) · [LMX adapter: ml.lm2:5788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5788) · [nnom_local.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-425) · [LMX adapter: ml.lm2:5788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5788)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_add_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L425)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:425 (nnom: local_add_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-425) · [LMX adapter: ml.lm2:5788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5788)
 
 
 <a id="method-capi_5662552879bc013e"></a>
@@ -3355,7 +3355,7 @@ void local_adv_relu_q15 ( q15_t * data , q7_t negative_slope , q15_t max , q15_t
 
 **Native result:** `void`.
 
-**Call shape [`local_adv_relu_q15`](../ml.lm2#L5815):**
+**Call shape [`local_adv_relu_q15`](../ml.lm2#L5591):**
 
 ```lm2
 ml\nnom\local_adv_relu_q15(input_data input_negative_slope input_max input_threshold input_size)
@@ -3363,9 +3363,9 @@ ml\nnom\local_adv_relu_q15(input_data input_negative_slope input_max input_thres
 
 **C implementation:** [nnom_local_q15.c:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1424)
 
-Source: [nnom_local_q15.c:1422](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local_q15.c#L1422) · [nnom_local.h:894](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L894)
+Source: [nnom_local_q15.c:1422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1422) · [nnom_local.h:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-894) · [LMX adapter: ml.lm2:5578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5578)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: local_adv_relu_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L894)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: nnom_local.h:894 (nnom: local_adv_relu_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-894) · [LMX adapter: ml.lm2:5578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5578)
 
 
 <a id="method-capi_d6b156f6fa4bf2d5"></a>
@@ -3389,7 +3389,7 @@ void local_adv_relu_q7 ( q7_t * data , q7_t alpha , q7_t max , q7_t threshold , 
 
 **Native result:** `void`.
 
-**Call shape [`local_adv_relu_q7`](../ml.lm2#L5990):**
+**Call shape [`local_adv_relu_q7`](../ml.lm2#L5769):**
 
 ```lm2
 ml\nnom\local_adv_relu_q7(input_data input_alpha input_max input_threshold input_size)
@@ -3397,9 +3397,9 @@ ml\nnom\local_adv_relu_q7(input_data input_alpha input_max input_threshold input
 
 **C implementation:** [nnom_local.c:1520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1520)
 
-Source: [nnom_local.c:1518](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local.c#L1518) · [nnom_local.h:405](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L405) · [nnom_local.h:407](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L407)
+Source: [nnom_local.c:1518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1518) · [nnom_local.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-405) · [LMX adapter: ml.lm2:5756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5756) · [nnom_local.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-407) · [LMX adapter: ml.lm2:5756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5756)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: local_adv_relu_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L407)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: nnom_local.h:407 (nnom: local_adv_relu_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-407) · [LMX adapter: ml.lm2:5756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5756)
 
 
 <a id="method-capi_1bed58d69db1baf4"></a>
@@ -3409,19 +3409,19 @@ Source: [nnom_local.c:1518](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q15_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
-| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `dim_kernel_x` | `const_uint16_t` | window kernel size |
-| `dim_kernel_y` | `const_uint16_t` | window kernel size |
-| `padding_x` | `const_uint16_t` | padding sizes |
-| `padding_y` | `const_uint16_t` | padding sizes |
-| `stride_x` | `const_uint16_t` | stride |
-| `stride_y` | `const_uint16_t` | stride |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
-| `output_shift` | `const_uint16_t` | output right shift |
+| `Im_in` | `const: @q15_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const: uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const: uint16_t` | window kernel size |
+| `dim_kernel_y` | `const: uint16_t` | window kernel size |
+| `padding_x` | `const: uint16_t` | padding sizes |
+| `padding_y` | `const: uint16_t` | padding sizes |
+| `stride_x` | `const: uint16_t` | stride |
+| `stride_y` | `const: uint16_t` | stride |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y or H |
+| `output_shift` | `const: uint16_t` | output right shift |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
 | `Im_out` | `@q15_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
@@ -3431,7 +3431,7 @@ void local_avepool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Call shape [`local_avepool_q15_CHW`](../ml.lm2#L4653):**
+**Call shape [`local_avepool_q15_CHW`](../ml.lm2#L4403):**
 
 ```lm2
 ml\nnom\local_avepool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -3439,9 +3439,9 @@ ml\nnom\local_avepool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 **C implementation:** [nnom_local_q15.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-65)
 
-Source: [nnom_local.h:543](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L543) · [nnom_local.h:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L543) · [nnom_local.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L556) · [nnom_local.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L546) · [nnom_local.h:544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L544) · [nnom_local.h:545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L545) · [nnom_local.h:553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L553) · [nnom_local.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L554) · [nnom_local.h:547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L547) · [nnom_local.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L548) · [nnom_local.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L555) · [nnom_local.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L549) · [nnom_local.h:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L550) · [nnom_local.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L551) · [nnom_local.h:552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L552)
+Source: [nnom_local.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-543) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-543) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-556) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-546) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-544) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-545) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-553) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-554) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-547) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-548) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-555) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-549) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-550) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-551) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-552) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_avepool_q15_CHW](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L543)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:543 (nnom: local_avepool_q15_CHW)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-543) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370)
 
 
 <a id="method-capi_5752fc759755568a"></a>
@@ -3451,19 +3451,19 @@ Source: [nnom_local.h:543](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q15_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
-| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `dim_kernel_x` | `const_uint16_t` | window kernel size |
-| `dim_kernel_y` | `const_uint16_t` | window kernel size |
-| `padding_x` | `const_uint16_t` | padding sizes |
-| `padding_y` | `const_uint16_t` | padding sizes |
-| `stride_x` | `const_uint16_t` | stride |
-| `stride_y` | `const_uint16_t` | stride |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
-| `output_shift` | `const_uint16_t` | output right shift |
+| `Im_in` | `const: @q15_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const: uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const: uint16_t` | window kernel size |
+| `dim_kernel_y` | `const: uint16_t` | window kernel size |
+| `padding_x` | `const: uint16_t` | padding sizes |
+| `padding_y` | `const: uint16_t` | padding sizes |
+| `stride_x` | `const: uint16_t` | stride |
+| `stride_y` | `const: uint16_t` | stride |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y or H |
+| `output_shift` | `const: uint16_t` | output right shift |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
 | `Im_out` | `@q15_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
@@ -3473,7 +3473,7 @@ void local_avepool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Call shape [`local_avepool_q15_HWC`](../ml.lm2#L4672):**
+**Call shape [`local_avepool_q15_HWC`](../ml.lm2#L4423):**
 
 ```lm2
 ml\nnom\local_avepool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -3481,9 +3481,9 @@ ml\nnom\local_avepool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 **C implementation:** [nnom_local_q15.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-21)
 
-Source: [nnom_local.h:527](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L527) · [nnom_local.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L527) · [nnom_local.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L540) · [nnom_local.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L530) · [nnom_local.h:528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L528) · [nnom_local.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L529) · [nnom_local.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L537) · [nnom_local.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L538) · [nnom_local.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L531) · [nnom_local.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L532) · [nnom_local.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L539) · [nnom_local.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L533) · [nnom_local.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L534) · [nnom_local.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L535) · [nnom_local.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L536)
+Source: [nnom_local.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-527) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-527) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-540) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-530) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-528) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-529) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-537) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-538) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-531) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-532) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-539) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-533) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-534) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-535) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-536) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_avepool_q15_HWC](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L527)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:527 (nnom: local_avepool_q15_HWC)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-527) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370)
 
 
 <a id="method-capi_f1fee081f3f8de6d"></a>
@@ -3493,19 +3493,19 @@ Source: [nnom_local.h:527](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q7_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
-| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `dim_kernel_x` | `const_uint16_t` | window kernel size |
-| `dim_kernel_y` | `const_uint16_t` | window kernel size |
-| `padding_x` | `const_uint16_t` | padding sizes |
-| `padding_y` | `const_uint16_t` | padding sizes |
-| `stride_x` | `const_uint16_t` | stride |
-| `stride_y` | `const_uint16_t` | stride |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
-| `output_shift` | `const_uint16_t` | output right shift |
+| `Im_in` | `const: @q7_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const: uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const: uint16_t` | window kernel size |
+| `dim_kernel_y` | `const: uint16_t` | window kernel size |
+| `padding_x` | `const: uint16_t` | padding sizes |
+| `padding_y` | `const: uint16_t` | padding sizes |
+| `stride_x` | `const: uint16_t` | stride |
+| `stride_y` | `const: uint16_t` | stride |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y or H |
+| `output_shift` | `const: uint16_t` | output right shift |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
 | `Im_out` | `@q7_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
@@ -3515,7 +3515,7 @@ void local_avepool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 
 **Native result:** `void`.
 
-**Call shape [`local_avepool_q7_CHW`](../ml.lm2#L5149):**
+**Call shape [`local_avepool_q7_CHW`](../ml.lm2#L4909):**
 
 ```lm2
 ml\nnom\local_avepool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -3523,9 +3523,9 @@ ml\nnom\local_avepool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 
 **C implementation:** [nnom_local.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-67)
 
-Source: [nnom_local.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L83) · [nnom_local.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L83) · [nnom_local.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L96) · [nnom_local.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L86) · [nnom_local.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L84) · [nnom_local.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L85) · [nnom_local.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L93) · [nnom_local.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L94) · [nnom_local.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L87) · [nnom_local.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L88) · [nnom_local.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L95) · [nnom_local.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L89) · [nnom_local.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L90) · [nnom_local.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L91) · [nnom_local.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L92)
+Source: [nnom_local.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-83) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-83) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-96) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-86) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-84) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-85) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-93) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-94) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-87) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-88) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-95) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-89) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-90) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-91) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-92) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_avepool_q7_CHW](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L83)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:83 (nnom: local_avepool_q7_CHW)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-83) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876)
 
 
 <a id="method-capi_fa7b98d5cce8863b"></a>
@@ -3537,19 +3537,19 @@ Those functions/tables below are partially modifed from CMSIS-NN lib https://git
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q7_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
-| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `dim_kernel_x` | `const_uint16_t` | window kernel size |
-| `dim_kernel_y` | `const_uint16_t` | window kernel size |
-| `padding_x` | `const_uint16_t` | padding sizes |
-| `padding_y` | `const_uint16_t` | padding sizes |
-| `stride_x` | `const_uint16_t` | stride |
-| `stride_y` | `const_uint16_t` | stride |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
-| `output_shift` | `const_uint16_t` | output right shift |
+| `Im_in` | `const: @q7_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const: uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const: uint16_t` | window kernel size |
+| `dim_kernel_y` | `const: uint16_t` | window kernel size |
+| `padding_x` | `const: uint16_t` | padding sizes |
+| `padding_y` | `const: uint16_t` | padding sizes |
+| `stride_x` | `const: uint16_t` | stride |
+| `stride_y` | `const: uint16_t` | stride |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y or H |
+| `output_shift` | `const: uint16_t` | output right shift |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
 | `Im_out` | `@q7_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
@@ -3559,7 +3559,7 @@ void local_avepool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 
 **Native result:** `void`.
 
-**Call shape [`local_avepool_q7_HWC`](../ml.lm2#L5169):**
+**Call shape [`local_avepool_q7_HWC`](../ml.lm2#L4930):**
 
 ```lm2
 ml\nnom\local_avepool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -3567,9 +3567,9 @@ ml\nnom\local_avepool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 
 **C implementation:** [nnom_local.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-23)
 
-Source: [nnom_local.h:64](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L64) · [nnom_local.h:67](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L67) · [nnom_local.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L67) · [nnom_local.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L80) · [nnom_local.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L70) · [nnom_local.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L68) · [nnom_local.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L69) · [nnom_local.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L77) · [nnom_local.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L78) · [nnom_local.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L71) · [nnom_local.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L72) · [nnom_local.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L79) · [nnom_local.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L73) · [nnom_local.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L74) · [nnom_local.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L75) · [nnom_local.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L76)
+Source: [nnom_local.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-64) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-67) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-67) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-80) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-70) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-68) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-69) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-77) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-78) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-71) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-72) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-79) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-73) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-74) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-75) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876) · [nnom_local.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-76) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_avepool_q7_HWC](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L67)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:67 (nnom: local_avepool_q7_HWC)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-67) · [LMX adapter: ml.lm2:4876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4876)
 
 
 <a id="method-capi_d856c336749a3fe6"></a>
@@ -3579,26 +3579,26 @@ Source: [nnom_local.h:64](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const_int8_t_ptr` | Quantized input feature-map data for the transposed convolution. † |
-| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
-| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `wt` | `@const_q7_t` | kernel weights |
-| `ch_im_out` | `const_uint16_t` | number of filters, i.e., output image channels |
-| `dim_kernel_x` | `const_uint16_t` | filter kernel size x |
-| `dim_kernel_y` | `const_uint16_t` | filter kernel size y |
-| `padding_x` | `const_uint16_t` | padding sizes x |
-| `padding_y` | `const_uint16_t` | padding sizes y |
-| `stride_x` | `const_uint16_t` | stride x |
-| `stride_y` | `const_uint16_t` | stride y |
-| `dilation_x` | `const_uint16_t` | dilation x |
-| `dilation_y` | `const_uint16_t` | dilation y |
-| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
-| `bias_shift` | `const_uint16_t` | Left-shift bit count applied to bias before accumulation. † |
-| `out_shift` | `const_uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `Im_in` | `const: @int8_t` | Quantized input feature-map data for the transposed convolution. † |
+| `dim_im_in_x` | `const: uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const: uint16_t` | input image dimention y |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `wt` | `const: @q7_t` | kernel weights |
+| `ch_im_out` | `const: uint16_t` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `const: uint16_t` | filter kernel size x |
+| `dim_kernel_y` | `const: uint16_t` | filter kernel size y |
+| `padding_x` | `const: uint16_t` | padding sizes x |
+| `padding_y` | `const: uint16_t` | padding sizes y |
+| `stride_x` | `const: uint16_t` | stride x |
+| `stride_y` | `const: uint16_t` | stride y |
+| `dilation_x` | `const: uint16_t` | dilation x |
+| `dilation_y` | `const: uint16_t` | dilation y |
+| `bias` | `const: @q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
+| `bias_shift` | `const: uint16_t` | Left-shift bit count applied to bias before accumulation. † |
+| `out_shift` | `const: uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
 | `Im_out` | `@q15_t` | output image |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y |
 | `bufferA` | `@q15_t` | buffer space for input |
 | `bufferB` | `@q7_t` | buffer space for output |
 
@@ -3608,7 +3608,7 @@ void local_conv_trans_HWC_q15_nonsquare ( const int8_t * Im_in , const uint16_t 
 
 **Native result:** `void`.
 
-**Call shape [`local_conv_trans_HWC_q15_nonsquare`](../ml.lm2#L4488):**
+**Call shape [`local_conv_trans_HWC_q15_nonsquare`](../ml.lm2#L4236):**
 
 ```lm2
 ml\nnom\local_conv_trans_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3616,9 +3616,9 @@ ml\nnom\local_conv_trans_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_d
 
 **C implementation:** [nnom_local_q15.c:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-604)
 
-Source: [nnom_local.h:692](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L692) · [nnom_local.h:707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L707) · [nnom_local.h:710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L710) · [nnom_local.h:711](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L711) · [nnom_local.h:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L695) · [nnom_local.h:697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L697) · [nnom_local.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L704) · [nnom_local.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L705) · [nnom_local.h:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L693) · [nnom_local.h:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L694) · [nnom_local.h:708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L708) · [nnom_local.h:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L709) · [nnom_local.h:698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L698) · [nnom_local.h:699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L699) · [nnom_local.h:700](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L700) · [nnom_local.h:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L701) · [nnom_local.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L702) · [nnom_local.h:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L703) · [nnom_local.h:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L696)
+Source: [nnom_local.h:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-692) · [LMX adapter: ml.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4190) · [nnom_local.h:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-707) · [LMX adapter: ml.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4190) · [nnom_local.h:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-710) · [LMX adapter: ml.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4190) · [nnom_local.h:711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-711) · [LMX adapter: ml.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4190) · [nnom_local.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-695) · [LMX adapter: ml.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4190) · [nnom_local.h:697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-697) · [LMX adapter: ml.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4190) · [nnom_local.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-704) · [LMX adapter: ml.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4190) · [nnom_local.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-705) · [LMX adapter: ml.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4190) · [nnom_local.h:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-693) · [LMX adapter: ml.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4190) · [nnom_local.h:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-694) · [LMX adapter: ml.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4190) · [nnom_local.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-708) · [LMX adapter: ml.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4190) · [nnom_local.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-709) · [LMX adapter: ml.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4190) · [nnom_local.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-698) · [LMX adapter: ml.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4190) · [nnom_local.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-699) · [LMX adapter: ml.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4190) · [nnom_local.h:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-700) · [LMX adapter: ml.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4190) · [nnom_local.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-701) · [LMX adapter: ml.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4190) · [nnom_local.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-702) · [LMX adapter: ml.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4190) · [nnom_local.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-703) · [LMX adapter: ml.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4190) · [nnom_local.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-696) · [LMX adapter: ml.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4190)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_conv_trans_HWC_q15_nonsquare](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L692)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:692 (nnom: local_conv_trans_HWC_q15_nonsquare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-692) · [LMX adapter: ml.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4190)
 
 
 <a id="method-capi_a270b6ea6a5b79aa"></a>
@@ -3628,26 +3628,26 @@ Source: [nnom_local.h:692](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `const_int8_t_ptr` | Quantized input feature-map data for the transposed convolution. † |
-| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
-| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `wt` | `@const_q7_t` | kernel weights |
-| `ch_im_out` | `const_uint16_t` | number of filters, i.e., output image channels |
-| `dim_kernel_x` | `const_uint16_t` | filter kernel size x |
-| `dim_kernel_y` | `const_uint16_t` | filter kernel size y |
-| `padding_x` | `const_uint16_t` | padding sizes x |
-| `padding_y` | `const_uint16_t` | padding sizes y |
-| `stride_x` | `const_uint16_t` | stride x |
-| `stride_y` | `const_uint16_t` | stride y |
-| `dilation_x` | `const_uint16_t` | dilation x |
-| `dilation_y` | `const_uint16_t` | dilation y |
-| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
-| `bias_shift` | `const_uint16_t` | Left-shift bit count applied to bias before accumulation. † |
-| `out_shift` | `const_uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `Im_in` | `const: @int8_t` | Quantized input feature-map data for the transposed convolution. † |
+| `dim_im_in_x` | `const: uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const: uint16_t` | input image dimention y |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `wt` | `const: @q7_t` | kernel weights |
+| `ch_im_out` | `const: uint16_t` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `const: uint16_t` | filter kernel size x |
+| `dim_kernel_y` | `const: uint16_t` | filter kernel size y |
+| `padding_x` | `const: uint16_t` | padding sizes x |
+| `padding_y` | `const: uint16_t` | padding sizes y |
+| `stride_x` | `const: uint16_t` | stride x |
+| `stride_y` | `const: uint16_t` | stride y |
+| `dilation_x` | `const: uint16_t` | dilation x |
+| `dilation_y` | `const: uint16_t` | dilation y |
+| `bias` | `const: @q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
+| `bias_shift` | `const: uint16_t` | Left-shift bit count applied to bias before accumulation. † |
+| `out_shift` | `const: uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
 | `Im_out` | `@q7_t` | output image |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y |
 | `bufferA` | `@q15_t` | buffer space for input |
 | `bufferB` | `@q7_t` | buffer space for output |
 
@@ -3657,7 +3657,7 @@ void local_conv_trans_HWC_q7_nonsquare ( const int8_t * Im_in , const uint16_t d
 
 **Native result:** `void`.
 
-**Call shape [`local_conv_trans_HWC_q7_nonsquare`](../ml.lm2#L4437):**
+**Call shape [`local_conv_trans_HWC_q7_nonsquare`](../ml.lm2#L4185):**
 
 ```lm2
 ml\nnom\local_conv_trans_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3665,9 +3665,9 @@ ml\nnom\local_conv_trans_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_di
 
 **C implementation:** [nnom_local.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-605)
 
-Source: [nnom_local.h:233](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L233) · [nnom_local.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L248) · [nnom_local.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L251) · [nnom_local.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L252) · [nnom_local.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L236) · [nnom_local.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L238) · [nnom_local.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L245) · [nnom_local.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L246) · [nnom_local.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L234) · [nnom_local.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L235) · [nnom_local.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L249) · [nnom_local.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L250) · [nnom_local.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L239) · [nnom_local.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L240) · [nnom_local.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L241) · [nnom_local.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L242) · [nnom_local.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L243) · [nnom_local.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L244) · [nnom_local.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L237)
+Source: [nnom_local.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-233) · [LMX adapter: ml.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4139) · [nnom_local.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-248) · [LMX adapter: ml.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4139) · [nnom_local.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-251) · [LMX adapter: ml.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4139) · [nnom_local.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-252) · [LMX adapter: ml.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4139) · [nnom_local.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-236) · [LMX adapter: ml.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4139) · [nnom_local.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-238) · [LMX adapter: ml.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4139) · [nnom_local.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-245) · [LMX adapter: ml.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4139) · [nnom_local.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-246) · [LMX adapter: ml.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4139) · [nnom_local.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-234) · [LMX adapter: ml.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4139) · [nnom_local.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-235) · [LMX adapter: ml.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4139) · [nnom_local.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-249) · [LMX adapter: ml.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4139) · [nnom_local.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-250) · [LMX adapter: ml.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4139) · [nnom_local.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-239) · [LMX adapter: ml.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4139) · [nnom_local.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-240) · [LMX adapter: ml.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4139) · [nnom_local.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-241) · [LMX adapter: ml.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4139) · [nnom_local.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-242) · [LMX adapter: ml.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4139) · [nnom_local.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-243) · [LMX adapter: ml.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4139) · [nnom_local.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-244) · [LMX adapter: ml.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4139) · [nnom_local.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-237) · [LMX adapter: ml.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4139)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_conv_trans_HWC_q7_nonsquare](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L233)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:233 (nnom: local_conv_trans_HWC_q7_nonsquare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-233) · [LMX adapter: ml.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4139)
 
 
 <a id="method-capi_cfda8a7e6afdaeb4"></a>
@@ -3677,27 +3677,27 @@ Source: [nnom_local.h:233](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q15_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
-| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `wt` | `@const_q7_t` | kernel weights |
-| `ch_im_out` | `const_uint16_t` | number of filters, i.e., output image channels |
-| `dim_kernel_x` | `const_uint16_t` | filter kernel size x |
-| `dim_kernel_y` | `const_uint16_t` | filter kernel size y |
-| `padding_x` | `const_uint16_t` | padding sizes x |
-| `padding_y` | `const_uint16_t` | padding sizes y |
-| `stride_x` | `const_uint16_t` | stride x |
-| `stride_y` | `const_uint16_t` | stride y |
-| `dilation_x` | `const_uint16_t` | dilation x |
-| `dilation_y` | `const_uint16_t` | dilation y |
-| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
-| `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
-| `out_shift` | `@const_nnom_qformat_param_t` | output shift |
-| `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
+| `Im_in` | `const: @q15_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const: uint16_t` | input image dimention y |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `wt` | `const: @q7_t` | kernel weights |
+| `ch_im_out` | `const: uint16_t` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `const: uint16_t` | filter kernel size x |
+| `dim_kernel_y` | `const: uint16_t` | filter kernel size y |
+| `padding_x` | `const: uint16_t` | padding sizes x |
+| `padding_y` | `const: uint16_t` | padding sizes y |
+| `stride_x` | `const: uint16_t` | stride x |
+| `stride_y` | `const: uint16_t` | stride y |
+| `dilation_x` | `const: uint16_t` | dilation x |
+| `dilation_y` | `const: uint16_t` | dilation y |
+| `bias` | `const: @q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
+| `bias_shift` | `const: @nnom_qformat_param_t` | bias shifts |
+| `out_shift` | `const: @nnom_qformat_param_t` | output shift |
+| `q_type` | `const: nnom_qtype_t` | per channel or per tensor |
 | `Im_out` | `@q15_t` | output image |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y |
 | `bufferA` | `@q15_t` | buffer space for input |
 | `bufferB` | `@q7_t` | buffer space for output |
 
@@ -3707,7 +3707,7 @@ void local_convolve_CHW_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim
 
 **Native result:** `void`.
 
-**Call shape [`local_convolve_CHW_q15_nonsquare`](../ml.lm2#L4931):**
+**Call shape [`local_convolve_CHW_q15_nonsquare`](../ml.lm2#L4688):**
 
 ```lm2
 ml\nnom\local_convolve_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3715,9 +3715,9 @@ ml\nnom\local_convolve_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim
 
 **C implementation:** [nnom_local_q15.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-497)
 
-Source: [nnom_local.h:667](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L667) · [nnom_local.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L667) · [nnom_local.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L685) · [nnom_local.h:682](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L682) · [nnom_local.h:688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L688) · [nnom_local.h:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L689) · [nnom_local.h:670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L670) · [nnom_local.h:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L672) · [nnom_local.h:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L679) · [nnom_local.h:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L680) · [nnom_local.h:668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L668) · [nnom_local.h:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L669) · [nnom_local.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L686) · [nnom_local.h:687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L687) · [nnom_local.h:673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L673) · [nnom_local.h:674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L674) · [nnom_local.h:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L683) · [nnom_local.h:675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L675) · [nnom_local.h:676](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L676) · [nnom_local.h:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L684) · [nnom_local.h:677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L677) · [nnom_local.h:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L678) · [nnom_local.h:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L671)
+Source: [nnom_local.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-667) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-667) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-685) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-682) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-688) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-689) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-670) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-672) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-679) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-680) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-668) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-669) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-686) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-687) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-673) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-674) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-683) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-675) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-676) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-684) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-677) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-678) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-671) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_convolve_CHW_q15_nonsquare](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L667)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:667 (nnom: local_convolve_CHW_q15_nonsquare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-667) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640)
 
 
 <a id="method-capi_efe2b540a0a51020"></a>
@@ -3727,27 +3727,27 @@ Source: [nnom_local.h:667](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q7_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
-| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `wt` | `@const_q7_t` | kernel weights |
-| `ch_im_out` | `const_uint16_t` | number of filters, i.e., output image channels |
-| `dim_kernel_x` | `const_uint16_t` | filter kernel size x |
-| `dim_kernel_y` | `const_uint16_t` | filter kernel size y |
-| `padding_x` | `const_uint16_t` | padding sizes x |
-| `padding_y` | `const_uint16_t` | padding sizes y |
-| `stride_x` | `const_uint16_t` | stride x |
-| `stride_y` | `const_uint16_t` | stride y |
-| `dilation_x` | `const_uint16_t` | dilation x |
-| `dilation_y` | `const_uint16_t` | dilation y |
-| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
-| `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
-| `out_shift` | `@const_nnom_qformat_param_t` | output shift |
-| `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
+| `Im_in` | `const: @q7_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const: uint16_t` | input image dimention y |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `wt` | `const: @q7_t` | kernel weights |
+| `ch_im_out` | `const: uint16_t` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `const: uint16_t` | filter kernel size x |
+| `dim_kernel_y` | `const: uint16_t` | filter kernel size y |
+| `padding_x` | `const: uint16_t` | padding sizes x |
+| `padding_y` | `const: uint16_t` | padding sizes y |
+| `stride_x` | `const: uint16_t` | stride x |
+| `stride_y` | `const: uint16_t` | stride y |
+| `dilation_x` | `const: uint16_t` | dilation x |
+| `dilation_y` | `const: uint16_t` | dilation y |
+| `bias` | `const: @q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
+| `bias_shift` | `const: @nnom_qformat_param_t` | bias shifts |
+| `out_shift` | `const: @nnom_qformat_param_t` | output shift |
+| `q_type` | `const: nnom_qtype_t` | per channel or per tensor |
 | `Im_out` | `@q7_t` | output image |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y |
 | `bufferA` | `@q15_t` | buffer space for input |
 | `bufferB` | `@q7_t` | buffer space for output |
 
@@ -3757,7 +3757,7 @@ void local_convolve_CHW_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_i
 
 **Native result:** `void`.
 
-**Call shape [`local_convolve_CHW_q7_nonsquare`](../ml.lm2#L5428):**
+**Call shape [`local_convolve_CHW_q7_nonsquare`](../ml.lm2#L5195):**
 
 ```lm2
 ml\nnom\local_convolve_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3765,9 +3765,9 @@ ml\nnom\local_convolve_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_
 
 **C implementation:** [nnom_local.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-497)
 
-Source: [nnom_local.h:208](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L208) · [nnom_local.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L208) · [nnom_local.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L226) · [nnom_local.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L223) · [nnom_local.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L229) · [nnom_local.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L230) · [nnom_local.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L211) · [nnom_local.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L213) · [nnom_local.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L220) · [nnom_local.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L221) · [nnom_local.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L209) · [nnom_local.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L210) · [nnom_local.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L227) · [nnom_local.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L228) · [nnom_local.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L214) · [nnom_local.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L215) · [nnom_local.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L224) · [nnom_local.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L216) · [nnom_local.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L217) · [nnom_local.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L225) · [nnom_local.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L218) · [nnom_local.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L219) · [nnom_local.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L212)
+Source: [nnom_local.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-208) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-208) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-226) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-223) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-229) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-230) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-211) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-213) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-220) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-221) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-209) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-210) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-227) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-228) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-214) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-215) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-224) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-216) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-217) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-225) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-218) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-219) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-212) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_convolve_CHW_q7_nonsquare](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L208)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:208 (nnom: local_convolve_CHW_q7_nonsquare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-208) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147)
 
 
 <a id="method-capi_aae3cce675cf2043"></a>
@@ -3777,27 +3777,27 @@ Source: [nnom_local.h:208](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q15_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
-| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `wt` | `@const_q7_t` | kernel weights |
-| `ch_im_out` | `const_uint16_t` | number of filters, i.e., output image channels |
-| `dim_kernel_x` | `const_uint16_t` | filter kernel size x |
-| `dim_kernel_y` | `const_uint16_t` | filter kernel size y |
-| `padding_x` | `const_uint16_t` | padding sizes x |
-| `padding_y` | `const_uint16_t` | padding sizes y |
-| `stride_x` | `const_uint16_t` | stride x |
-| `stride_y` | `const_uint16_t` | stride y |
-| `dilation_x` | `const_uint16_t` | dilation x |
-| `dilation_y` | `const_uint16_t` | dilation y |
-| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
-| `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
-| `out_shift` | `@const_nnom_qformat_param_t` | output shift |
-| `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
+| `Im_in` | `const: @q15_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const: uint16_t` | input image dimention y |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `wt` | `const: @q7_t` | kernel weights |
+| `ch_im_out` | `const: uint16_t` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `const: uint16_t` | filter kernel size x |
+| `dim_kernel_y` | `const: uint16_t` | filter kernel size y |
+| `padding_x` | `const: uint16_t` | padding sizes x |
+| `padding_y` | `const: uint16_t` | padding sizes y |
+| `stride_x` | `const: uint16_t` | stride x |
+| `stride_y` | `const: uint16_t` | stride y |
+| `dilation_x` | `const: uint16_t` | dilation x |
+| `dilation_y` | `const: uint16_t` | dilation y |
+| `bias` | `const: @q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
+| `bias_shift` | `const: @nnom_qformat_param_t` | bias shifts |
+| `out_shift` | `const: @nnom_qformat_param_t` | output shift |
+| `q_type` | `const: nnom_qtype_t` | per channel or per tensor |
 | `Im_out` | `@q15_t` | output image |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y |
 | `bufferA` | `@q15_t` | buffer space for input |
 | `bufferB` | `@q7_t` | buffer space for output |
 
@@ -3807,7 +3807,7 @@ void local_convolve_HWC_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim
 
 **Native result:** `void`.
 
-**Call shape [`local_convolve_HWC_q15_nonsquare`](../ml.lm2#L4958):**
+**Call shape [`local_convolve_HWC_q15_nonsquare`](../ml.lm2#L4715):**
 
 ```lm2
 ml\nnom\local_convolve_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3815,9 +3815,9 @@ ml\nnom\local_convolve_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim
 
 **C implementation:** [nnom_local_q15.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-420)
 
-Source: [nnom_local.h:643](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L643) · [nnom_local.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L643) · [nnom_local.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L661) · [nnom_local.h:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L658) · [nnom_local.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L664) · [nnom_local.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L665) · [nnom_local.h:646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L646) · [nnom_local.h:648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L648) · [nnom_local.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L655) · [nnom_local.h:656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L656) · [nnom_local.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L644) · [nnom_local.h:645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L645) · [nnom_local.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L662) · [nnom_local.h:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L663) · [nnom_local.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L649) · [nnom_local.h:650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L650) · [nnom_local.h:659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L659) · [nnom_local.h:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L651) · [nnom_local.h:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L652) · [nnom_local.h:660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L660) · [nnom_local.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L653) · [nnom_local.h:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L654) · [nnom_local.h:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L647)
+Source: [nnom_local.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-643) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-643) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-661) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-658) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-664) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-665) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-646) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-648) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-655) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-656) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-644) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-645) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-662) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-663) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-649) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-650) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-659) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-651) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-652) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-660) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-653) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-654) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-647) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_convolve_HWC_q15_nonsquare](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L643)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:643 (nnom: local_convolve_HWC_q15_nonsquare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-643) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640)
 
 
 <a id="method-capi_7a70ab1e9c57dd75"></a>
@@ -3827,27 +3827,27 @@ Source: [nnom_local.h:643](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q7_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
-| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `wt` | `@const_q7_t` | kernel weights |
-| `ch_im_out` | `const_uint16_t` | number of filters, i.e., output image channels |
-| `dim_kernel_x` | `const_uint16_t` | filter kernel size x |
-| `dim_kernel_y` | `const_uint16_t` | filter kernel size y |
-| `padding_x` | `const_uint16_t` | padding sizes x |
-| `padding_y` | `const_uint16_t` | padding sizes y |
-| `stride_x` | `const_uint16_t` | stride x |
-| `stride_y` | `const_uint16_t` | stride y |
-| `dilation_x` | `const_uint16_t` | dilation x |
-| `dilation_y` | `const_uint16_t` | dilation y |
-| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
-| `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
-| `out_shift` | `@const_nnom_qformat_param_t` | output shift |
-| `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
+| `Im_in` | `const: @q7_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const: uint16_t` | input image dimention y |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `wt` | `const: @q7_t` | kernel weights |
+| `ch_im_out` | `const: uint16_t` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `const: uint16_t` | filter kernel size x |
+| `dim_kernel_y` | `const: uint16_t` | filter kernel size y |
+| `padding_x` | `const: uint16_t` | padding sizes x |
+| `padding_y` | `const: uint16_t` | padding sizes y |
+| `stride_x` | `const: uint16_t` | stride x |
+| `stride_y` | `const: uint16_t` | stride y |
+| `dilation_x` | `const: uint16_t` | dilation x |
+| `dilation_y` | `const: uint16_t` | dilation y |
+| `bias` | `const: @q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
+| `bias_shift` | `const: @nnom_qformat_param_t` | bias shifts |
+| `out_shift` | `const: @nnom_qformat_param_t` | output shift |
+| `q_type` | `const: nnom_qtype_t` | per channel or per tensor |
 | `Im_out` | `@q7_t` | output image |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y |
 | `bufferA` | `@q15_t` | buffer space for input |
 | `bufferB` | `@q7_t` | buffer space for output |
 
@@ -3857,7 +3857,7 @@ void local_convolve_HWC_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_i
 
 **Native result:** `void`.
 
-**Call shape [`local_convolve_HWC_q7_nonsquare`](../ml.lm2#L5455):**
+**Call shape [`local_convolve_HWC_q7_nonsquare`](../ml.lm2#L5222):**
 
 ```lm2
 ml\nnom\local_convolve_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3865,9 +3865,9 @@ ml\nnom\local_convolve_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_
 
 **C implementation:** [nnom_local.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-421)
 
-Source: [nnom_local.h:183](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L183) · [nnom_local.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L183) · [nnom_local.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L201) · [nnom_local.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L198) · [nnom_local.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L204) · [nnom_local.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L205) · [nnom_local.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L186) · [nnom_local.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L188) · [nnom_local.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L195) · [nnom_local.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L196) · [nnom_local.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L184) · [nnom_local.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L185) · [nnom_local.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L202) · [nnom_local.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L203) · [nnom_local.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L189) · [nnom_local.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L190) · [nnom_local.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L199) · [nnom_local.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L191) · [nnom_local.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L192) · [nnom_local.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L200) · [nnom_local.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L193) · [nnom_local.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L194) · [nnom_local.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L187)
+Source: [nnom_local.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-183) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-183) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-201) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-198) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-204) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-205) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-186) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-188) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-195) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-196) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-184) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-185) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-202) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-203) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-189) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-190) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-199) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-191) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-192) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-200) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-193) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-194) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-187) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_convolve_HWC_q7_nonsquare](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L183)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:183 (nnom: local_convolve_HWC_q7_nonsquare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-183) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147)
 
 
 <a id="method-capi_5567691e640b7c7b"></a>
@@ -3877,17 +3877,17 @@ Source: [nnom_local.h:183](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q15_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
-| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `padding_top` | `const_uint16_t` | padding sizes y |
-| `padding_bottom` | `const_uint16_t` | padding sizes y |
-| `padding_left` | `const_uint16_t` | padding sizes x |
-| `padding_right` | `const_uint16_t` | padding sizes x |
+| `Im_in` | `const: @q15_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const: uint16_t` | input image dimention y |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `padding_top` | `const: uint16_t` | padding sizes y |
+| `padding_bottom` | `const: uint16_t` | padding sizes y |
+| `padding_left` | `const: uint16_t` | padding sizes x |
+| `padding_right` | `const: uint16_t` | padding sizes x |
 | `Im_out` | `@q15_t` | output image |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | Height of the output feature map after cropping or zero padding. † |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const: uint16_t` | Height of the output feature map after cropping or zero padding. † |
 
 ```c
 void local_cropping_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3895,7 +3895,7 @@ void local_cropping_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x ,
 
 **Native result:** `void`.
 
-**Call shape [`local_cropping_CHW_q15`](../ml.lm2#L4833):**
+**Call shape [`local_cropping_CHW_q15`](../ml.lm2#L4590):**
 
 ```lm2
 ml\nnom\local_cropping_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -3903,9 +3903,9 @@ ml\nnom\local_cropping_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y i
 
 **C implementation:** [nnom_local_q15.c:985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-985)
 
-Source: [nnom_local.h:800](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L800) · [nnom_local.h:800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L800) · [nnom_local.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L808) · [nnom_local.h:803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L803) · [nnom_local.h:801](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L801) · [nnom_local.h:802](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L802) · [nnom_local.h:809](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L809) · [nnom_local.h:805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L805) · [nnom_local.h:806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L806) · [nnom_local.h:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L807) · [nnom_local.h:804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L804)
+Source: [nnom_local.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-800) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-800) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-808) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-803) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-801) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-802) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-809) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-805) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-806) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-807) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-804) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_cropping_CHW_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L800)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:800 (nnom: local_cropping_CHW_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-800) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566)
 
 
 <a id="method-capi_662a5b23e56c19ef"></a>
@@ -3915,17 +3915,17 @@ Source: [nnom_local.h:800](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q7_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
-| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `padding_top` | `const_uint16_t` | padding sizes y |
-| `padding_bottom` | `const_uint16_t` | padding sizes y |
-| `padding_left` | `const_uint16_t` | padding sizes x |
-| `padding_right` | `const_uint16_t` | padding sizes x |
+| `Im_in` | `const: @q7_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const: uint16_t` | input image dimention y |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `padding_top` | `const: uint16_t` | padding sizes y |
+| `padding_bottom` | `const: uint16_t` | padding sizes y |
+| `padding_left` | `const: uint16_t` | padding sizes x |
+| `padding_right` | `const: uint16_t` | padding sizes x |
 | `Im_out` | `@q7_t` | output image |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | Height of the output feature map after cropping or zero padding. † |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const: uint16_t` | Height of the output feature map after cropping or zero padding. † |
 
 ```c
 void local_cropping_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3933,7 +3933,7 @@ void local_cropping_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , c
 
 **Native result:** `void`.
 
-**Call shape [`local_cropping_CHW_q7`](../ml.lm2#L5330):**
+**Call shape [`local_cropping_CHW_q7`](../ml.lm2#L5097):**
 
 ```lm2
 ml\nnom\local_cropping_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -3941,9 +3941,9 @@ ml\nnom\local_cropping_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 **C implementation:** [nnom_local.c:985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-985)
 
-Source: [nnom_local.h:341](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L341) · [nnom_local.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L341) · [nnom_local.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L349) · [nnom_local.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L344) · [nnom_local.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L342) · [nnom_local.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L343) · [nnom_local.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L350) · [nnom_local.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L346) · [nnom_local.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L347) · [nnom_local.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L348) · [nnom_local.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L345)
+Source: [nnom_local.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-341) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-341) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-349) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-344) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-342) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-343) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-350) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-346) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-347) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-348) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-345) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_cropping_CHW_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L341)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:341 (nnom: local_cropping_CHW_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-341) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073)
 
 
 <a id="method-capi_766c3d1b6c398061"></a>
@@ -3953,17 +3953,17 @@ Source: [nnom_local.h:341](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q15_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
-| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `padding_top` | `const_uint16_t` | padding sizes y |
-| `padding_bottom` | `const_uint16_t` | padding sizes y |
-| `padding_left` | `const_uint16_t` | padding sizes x |
-| `padding_right` | `const_uint16_t` | padding sizes x |
+| `Im_in` | `const: @q15_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const: uint16_t` | input image dimention y |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `padding_top` | `const: uint16_t` | padding sizes y |
+| `padding_bottom` | `const: uint16_t` | padding sizes y |
+| `padding_left` | `const: uint16_t` | padding sizes x |
+| `padding_right` | `const: uint16_t` | padding sizes x |
 | `Im_out` | `@q15_t` | output image |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | Height of the output feature map after cropping or zero padding. † |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const: uint16_t` | Height of the output feature map after cropping or zero padding. † |
 
 ```c
 void local_cropping_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3971,7 +3971,7 @@ void local_cropping_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x ,
 
 **Native result:** `void`.
 
-**Call shape [`local_cropping_HWC_q15`](../ml.lm2#L4848):**
+**Call shape [`local_cropping_HWC_q15`](../ml.lm2#L4605):**
 
 ```lm2
 ml\nnom\local_cropping_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -3979,9 +3979,9 @@ ml\nnom\local_cropping_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y i
 
 **C implementation:** [nnom_local_q15.c:952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-952)
 
-Source: [nnom_local.h:788](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L788) · [nnom_local.h:788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L788) · [nnom_local.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L796) · [nnom_local.h:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L791) · [nnom_local.h:789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L789) · [nnom_local.h:790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L790) · [nnom_local.h:797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L797) · [nnom_local.h:793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L793) · [nnom_local.h:794](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L794) · [nnom_local.h:795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L795) · [nnom_local.h:792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L792)
+Source: [nnom_local.h:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-788) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-788) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-796) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-791) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-789) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-790) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-797) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-793) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-794) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-795) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-792) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_cropping_HWC_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L788)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:788 (nnom: local_cropping_HWC_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-788) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566)
 
 
 <a id="method-capi_a69114c43f0fb0a3"></a>
@@ -3991,17 +3991,17 @@ Source: [nnom_local.h:788](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q7_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
-| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `padding_top` | `const_uint16_t` | padding sizes y |
-| `padding_bottom` | `const_uint16_t` | padding sizes y |
-| `padding_left` | `const_uint16_t` | padding sizes x |
-| `padding_right` | `const_uint16_t` | padding sizes x |
+| `Im_in` | `const: @q7_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const: uint16_t` | input image dimention y |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `padding_top` | `const: uint16_t` | padding sizes y |
+| `padding_bottom` | `const: uint16_t` | padding sizes y |
+| `padding_left` | `const: uint16_t` | padding sizes x |
+| `padding_right` | `const: uint16_t` | padding sizes x |
 | `Im_out` | `@q7_t` | output image |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | Height of the output feature map after cropping or zero padding. † |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const: uint16_t` | Height of the output feature map after cropping or zero padding. † |
 
 ```c
 void local_cropping_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -4009,7 +4009,7 @@ void local_cropping_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , c
 
 **Native result:** `void`.
 
-**Call shape [`local_cropping_HWC_q7`](../ml.lm2#L5345):**
+**Call shape [`local_cropping_HWC_q7`](../ml.lm2#L5112):**
 
 ```lm2
 ml\nnom\local_cropping_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -4017,9 +4017,9 @@ ml\nnom\local_cropping_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 **C implementation:** [nnom_local.c:952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-952)
 
-Source: [nnom_local.h:329](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L329) · [nnom_local.h:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L329) · [nnom_local.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L337) · [nnom_local.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L332) · [nnom_local.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L330) · [nnom_local.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L331) · [nnom_local.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L338) · [nnom_local.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L334) · [nnom_local.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L335) · [nnom_local.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L336) · [nnom_local.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L333)
+Source: [nnom_local.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-329) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-329) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-337) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-332) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-330) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-331) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-338) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-334) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-335) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-336) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-333) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_cropping_HWC_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L329)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:329 (nnom: local_cropping_HWC_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-329) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073)
 
 
 <a id="method-capi_d2897f108f255f7e"></a>
@@ -4029,27 +4029,27 @@ Source: [nnom_local.h:329](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q15_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
-| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `wt` | `@const_q7_t` | kernel weights |
-| `ch_im_out` | `const_uint16_t` | number of filters, i.e., output image channels |
-| `dim_kernel_x` | `const_uint16_t` | filter kernel size x |
-| `dim_kernel_y` | `const_uint16_t` | filter kernel size y |
-| `padding_x` | `const_uint16_t` | padding sizes x |
-| `padding_y` | `const_uint16_t` | padding sizes y |
-| `stride_x` | `const_uint16_t` | stride x |
-| `stride_y` | `const_uint16_t` | stride y |
-| `dilation_x` | `const_uint16_t` | dilation x |
-| `dilation_y` | `const_uint16_t` | dilation y |
-| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
-| `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
-| `out_shift` | `@const_nnom_qformat_param_t` | output shift |
-| `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
+| `Im_in` | `const: @q15_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const: uint16_t` | input image dimention y |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `wt` | `const: @q7_t` | kernel weights |
+| `ch_im_out` | `const: uint16_t` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `const: uint16_t` | filter kernel size x |
+| `dim_kernel_y` | `const: uint16_t` | filter kernel size y |
+| `padding_x` | `const: uint16_t` | padding sizes x |
+| `padding_y` | `const: uint16_t` | padding sizes y |
+| `stride_x` | `const: uint16_t` | stride x |
+| `stride_y` | `const: uint16_t` | stride y |
+| `dilation_x` | `const: uint16_t` | dilation x |
+| `dilation_y` | `const: uint16_t` | dilation y |
+| `bias` | `const: @q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
+| `bias_shift` | `const: @nnom_qformat_param_t` | bias shifts |
+| `out_shift` | `const: @nnom_qformat_param_t` | output shift |
+| `q_type` | `const: nnom_qtype_t` | per channel or per tensor |
 | `Im_out` | `@q15_t` | output image |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y |
 | `bufferA` | `@q15_t` | buffer space for input |
 | `bufferB` | `@q7_t` | buffer space for output |
 
@@ -4059,7 +4059,7 @@ void local_depthwise_separable_conv_CHW_q15_nonsquare ( const q15_t * Im_in , co
 
 **Native result:** `void`.
 
-**Call shape [`local_depthwise_separable_conv_CHW_q15_nonsquare`](../ml.lm2#L4985):**
+**Call shape [`local_depthwise_separable_conv_CHW_q15_nonsquare`](../ml.lm2#L4742):**
 
 ```lm2
 ml\nnom\local_depthwise_separable_conv_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -4067,9 +4067,9 @@ ml\nnom\local_depthwise_separable_conv_CHW_q15_nonsquare(input_Im_in input_dim_i
 
 **C implementation:** [nnom_local_q15.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-796)
 
-Source: [nnom_local.h:739](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L739) · [nnom_local.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L739) · [nnom_local.h:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L757) · [nnom_local.h:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L754) · [nnom_local.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L760) · [nnom_local.h:761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L761) · [nnom_local.h:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L742) · [nnom_local.h:744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L744) · [nnom_local.h:751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L751) · [nnom_local.h:752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L752) · [nnom_local.h:740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L740) · [nnom_local.h:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L741) · [nnom_local.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L758) · [nnom_local.h:759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L759) · [nnom_local.h:745](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L745) · [nnom_local.h:746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L746) · [nnom_local.h:755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L755) · [nnom_local.h:747](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L747) · [nnom_local.h:748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L748) · [nnom_local.h:756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L756) · [nnom_local.h:749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L749) · [nnom_local.h:750](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L750) · [nnom_local.h:743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L743)
+Source: [nnom_local.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-739) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-739) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-757) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-754) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-760) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-761) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-742) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-744) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-751) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-752) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-740) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-741) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-758) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-759) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-745) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-746) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-755) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-747) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-748) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-756) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-749) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-750) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-743) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_depthwise_separable_conv_CHW_q15_nonsquare](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L739)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:739 (nnom: local_depthwise_separable_conv_CHW_q15_nonsquare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-739) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640)
 
 
 <a id="method-capi_7fc4c3d2e3704bf6"></a>
@@ -4079,27 +4079,27 @@ Source: [nnom_local.h:739](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q7_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
-| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `wt` | `@const_q7_t` | kernel weights |
-| `ch_im_out` | `const_uint16_t` | number of filters, i.e., output image channels |
-| `dim_kernel_x` | `const_uint16_t` | filter kernel size x |
-| `dim_kernel_y` | `const_uint16_t` | filter kernel size y |
-| `padding_x` | `const_uint16_t` | padding sizes x |
-| `padding_y` | `const_uint16_t` | padding sizes y |
-| `stride_x` | `const_uint16_t` | stride x |
-| `stride_y` | `const_uint16_t` | stride y |
-| `dilation_x` | `const_uint16_t` | dilation x |
-| `dilation_y` | `const_uint16_t` | dilation y |
-| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
-| `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
-| `out_shift` | `@const_nnom_qformat_param_t` | output shift |
-| `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
+| `Im_in` | `const: @q7_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const: uint16_t` | input image dimention y |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `wt` | `const: @q7_t` | kernel weights |
+| `ch_im_out` | `const: uint16_t` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `const: uint16_t` | filter kernel size x |
+| `dim_kernel_y` | `const: uint16_t` | filter kernel size y |
+| `padding_x` | `const: uint16_t` | padding sizes x |
+| `padding_y` | `const: uint16_t` | padding sizes y |
+| `stride_x` | `const: uint16_t` | stride x |
+| `stride_y` | `const: uint16_t` | stride y |
+| `dilation_x` | `const: uint16_t` | dilation x |
+| `dilation_y` | `const: uint16_t` | dilation y |
+| `bias` | `const: @q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
+| `bias_shift` | `const: @nnom_qformat_param_t` | bias shifts |
+| `out_shift` | `const: @nnom_qformat_param_t` | output shift |
+| `q_type` | `const: nnom_qtype_t` | per channel or per tensor |
 | `Im_out` | `@q7_t` | output image |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y |
 | `bufferA` | `@q15_t` | buffer space for input |
 | `bufferB` | `@q7_t` | buffer space for output |
 
@@ -4109,7 +4109,7 @@ void local_depthwise_separable_conv_CHW_q7_nonsquare ( const q7_t * Im_in , cons
 
 **Native result:** `void`.
 
-**Call shape [`local_depthwise_separable_conv_CHW_q7_nonsquare`](../ml.lm2#L5482):**
+**Call shape [`local_depthwise_separable_conv_CHW_q7_nonsquare`](../ml.lm2#L5249):**
 
 ```lm2
 ml\nnom\local_depthwise_separable_conv_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -4117,9 +4117,9 @@ ml\nnom\local_depthwise_separable_conv_CHW_q7_nonsquare(input_Im_in input_dim_im
 
 **C implementation:** [nnom_local.c:794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-794)
 
-Source: [nnom_local.h:280](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L280) · [nnom_local.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L280) · [nnom_local.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L298) · [nnom_local.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L295) · [nnom_local.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L301) · [nnom_local.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L302) · [nnom_local.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L283) · [nnom_local.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L285) · [nnom_local.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L292) · [nnom_local.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L293) · [nnom_local.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L281) · [nnom_local.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L282) · [nnom_local.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L299) · [nnom_local.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L300) · [nnom_local.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L286) · [nnom_local.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L287) · [nnom_local.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L296) · [nnom_local.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L288) · [nnom_local.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L289) · [nnom_local.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L297) · [nnom_local.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L290) · [nnom_local.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L291) · [nnom_local.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L284)
+Source: [nnom_local.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-280) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-280) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-298) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-295) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-301) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-302) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-283) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-285) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-292) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-293) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-281) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-282) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-299) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-300) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-286) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-287) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-296) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-288) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-289) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-297) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-290) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-291) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-284) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_depthwise_separable_conv_CHW_q7_nonsquare](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L280)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:280 (nnom: local_depthwise_separable_conv_CHW_q7_nonsquare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-280) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147)
 
 
 <a id="method-capi_21748bc3c4387762"></a>
@@ -4129,27 +4129,27 @@ Source: [nnom_local.h:280](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q15_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
-| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `wt` | `@const_q7_t` | kernel weights |
-| `ch_im_out` | `const_uint16_t` | number of filters, i.e., output image channels |
-| `dim_kernel_x` | `const_uint16_t` | filter kernel size x |
-| `dim_kernel_y` | `const_uint16_t` | filter kernel size y |
-| `padding_x` | `const_uint16_t` | padding sizes x |
-| `padding_y` | `const_uint16_t` | padding sizes y |
-| `stride_x` | `const_uint16_t` | stride x |
-| `stride_y` | `const_uint16_t` | stride y |
-| `dilation_x` | `const_uint16_t` | dilation x |
-| `dilation_y` | `const_uint16_t` | dilation y |
-| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
-| `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
-| `out_shift` | `@const_nnom_qformat_param_t` | output shift |
-| `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
+| `Im_in` | `const: @q15_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const: uint16_t` | input image dimention y |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `wt` | `const: @q7_t` | kernel weights |
+| `ch_im_out` | `const: uint16_t` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `const: uint16_t` | filter kernel size x |
+| `dim_kernel_y` | `const: uint16_t` | filter kernel size y |
+| `padding_x` | `const: uint16_t` | padding sizes x |
+| `padding_y` | `const: uint16_t` | padding sizes y |
+| `stride_x` | `const: uint16_t` | stride x |
+| `stride_y` | `const: uint16_t` | stride y |
+| `dilation_x` | `const: uint16_t` | dilation x |
+| `dilation_y` | `const: uint16_t` | dilation y |
+| `bias` | `const: @q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
+| `bias_shift` | `const: @nnom_qformat_param_t` | bias shifts |
+| `out_shift` | `const: @nnom_qformat_param_t` | output shift |
+| `q_type` | `const: nnom_qtype_t` | per channel or per tensor |
 | `Im_out` | `@q15_t` | output image |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y |
 | `bufferA` | `@q15_t` | buffer space for input |
 | `bufferB` | `@q7_t` | buffer space for output |
 
@@ -4159,7 +4159,7 @@ void local_depthwise_separable_conv_HWC_q15_nonsquare ( const q15_t * Im_in , co
 
 **Native result:** `void`.
 
-**Call shape [`local_depthwise_separable_conv_HWC_q15_nonsquare`](../ml.lm2#L5012):**
+**Call shape [`local_depthwise_separable_conv_HWC_q15_nonsquare`](../ml.lm2#L4769):**
 
 ```lm2
 ml\nnom\local_depthwise_separable_conv_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -4167,9 +4167,9 @@ ml\nnom\local_depthwise_separable_conv_HWC_q15_nonsquare(input_Im_in input_dim_i
 
 **C implementation:** [nnom_local_q15.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-724)
 
-Source: [nnom_local.h:714](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L714) · [nnom_local.h:714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L714) · [nnom_local.h:732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L732) · [nnom_local.h:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L729) · [nnom_local.h:735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L735) · [nnom_local.h:736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L736) · [nnom_local.h:717](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L717) · [nnom_local.h:719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L719) · [nnom_local.h:726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L726) · [nnom_local.h:727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L727) · [nnom_local.h:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L715) · [nnom_local.h:716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L716) · [nnom_local.h:733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L733) · [nnom_local.h:734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L734) · [nnom_local.h:720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L720) · [nnom_local.h:721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L721) · [nnom_local.h:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L730) · [nnom_local.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L722) · [nnom_local.h:723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L723) · [nnom_local.h:731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L731) · [nnom_local.h:724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L724) · [nnom_local.h:725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L725) · [nnom_local.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L718)
+Source: [nnom_local.h:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-714) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-714) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-732) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-729) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-735) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-736) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-717) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-719) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-726) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-727) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-715) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-716) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-733) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-734) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-720) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-721) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-730) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-722) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-723) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-731) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-724) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-725) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640) · [nnom_local.h:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-718) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_depthwise_separable_conv_HWC_q15_nonsquare](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L714)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:714 (nnom: local_depthwise_separable_conv_HWC_q15_nonsquare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-714) · [LMX adapter: ml.lm2:4640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4640)
 
 
 <a id="method-capi_f7c0467fd2f7dc53"></a>
@@ -4179,27 +4179,27 @@ Source: [nnom_local.h:714](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q7_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
-| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `wt` | `@const_q7_t` | kernel weights |
-| `ch_im_out` | `const_uint16_t` | number of filters, i.e., output image channels |
-| `dim_kernel_x` | `const_uint16_t` | filter kernel size x |
-| `dim_kernel_y` | `const_uint16_t` | filter kernel size y |
-| `padding_x` | `const_uint16_t` | padding sizes x |
-| `padding_y` | `const_uint16_t` | padding sizes y |
-| `stride_x` | `const_uint16_t` | stride x |
-| `stride_y` | `const_uint16_t` | stride y |
-| `dilation_x` | `const_uint16_t` | dilation x |
-| `dilation_y` | `const_uint16_t` | dilation y |
-| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
-| `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
-| `out_shift` | `@const_nnom_qformat_param_t` | output shift |
-| `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
+| `Im_in` | `const: @q7_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const: uint16_t` | input image dimention y |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `wt` | `const: @q7_t` | kernel weights |
+| `ch_im_out` | `const: uint16_t` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `const: uint16_t` | filter kernel size x |
+| `dim_kernel_y` | `const: uint16_t` | filter kernel size y |
+| `padding_x` | `const: uint16_t` | padding sizes x |
+| `padding_y` | `const: uint16_t` | padding sizes y |
+| `stride_x` | `const: uint16_t` | stride x |
+| `stride_y` | `const: uint16_t` | stride y |
+| `dilation_x` | `const: uint16_t` | dilation x |
+| `dilation_y` | `const: uint16_t` | dilation y |
+| `bias` | `const: @q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
+| `bias_shift` | `const: @nnom_qformat_param_t` | bias shifts |
+| `out_shift` | `const: @nnom_qformat_param_t` | output shift |
+| `q_type` | `const: nnom_qtype_t` | per channel or per tensor |
 | `Im_out` | `@q7_t` | output image |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y |
 | `bufferA` | `@q15_t` | buffer space for input |
 | `bufferB` | `@q7_t` | buffer space for output |
 
@@ -4209,7 +4209,7 @@ void local_depthwise_separable_conv_HWC_q7_nonsquare ( const q7_t * Im_in , cons
 
 **Native result:** `void`.
 
-**Call shape [`local_depthwise_separable_conv_HWC_q7_nonsquare`](../ml.lm2#L5509):**
+**Call shape [`local_depthwise_separable_conv_HWC_q7_nonsquare`](../ml.lm2#L5276):**
 
 ```lm2
 ml\nnom\local_depthwise_separable_conv_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -4217,9 +4217,9 @@ ml\nnom\local_depthwise_separable_conv_HWC_q7_nonsquare(input_Im_in input_dim_im
 
 **C implementation:** [nnom_local.c:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-722)
 
-Source: [nnom_local.h:255](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L255) · [nnom_local.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L255) · [nnom_local.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L273) · [nnom_local.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L270) · [nnom_local.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L276) · [nnom_local.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L277) · [nnom_local.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L258) · [nnom_local.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L260) · [nnom_local.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L267) · [nnom_local.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L268) · [nnom_local.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L256) · [nnom_local.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L257) · [nnom_local.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L274) · [nnom_local.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L275) · [nnom_local.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L261) · [nnom_local.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L262) · [nnom_local.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L271) · [nnom_local.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L263) · [nnom_local.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L264) · [nnom_local.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L272) · [nnom_local.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L265) · [nnom_local.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L266) · [nnom_local.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L259)
+Source: [nnom_local.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-255) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-255) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-273) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-270) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-276) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-277) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-258) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-260) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-267) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-268) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-256) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-257) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-274) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-275) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-261) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-262) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-271) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-263) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-264) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-272) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-265) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-266) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147) · [nnom_local.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-259) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_depthwise_separable_conv_HWC_q7_nonsquare](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L255)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:255 (nnom: local_depthwise_separable_conv_HWC_q7_nonsquare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-255) · [LMX adapter: ml.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5147)
 
 
 <a id="method-capi_133c764da66c1ea2"></a>
@@ -4229,11 +4229,11 @@ Source: [nnom_local.h:255](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `@const_q15_t` | pointer to vector |
-| `pM` | `@const_q15_t` | pointer to matrix |
-| `dim_vec` | `const_uint16_t` | length of the vector |
-| `num_of_rows` | `const_uint16_t` | numCol of A |
-| `out_shift` | `const_uint16_t` | amount of right-shift for output |
+| `pV` | `const: @q15_t` | pointer to vector |
+| `pM` | `const: @q15_t` | pointer to matrix |
+| `dim_vec` | `const: uint16_t` | length of the vector |
+| `num_of_rows` | `const: uint16_t` | numCol of A |
+| `out_shift` | `const: uint16_t` | amount of right-shift for output |
 | `pOut` | `@q15_t` | Output vector receiving quantized matrix-vector products. † |
 
 ```c
@@ -4242,7 +4242,7 @@ void local_dot_q15 ( const q15_t * pV , const q15_t * pM , const uint16_t dim_ve
 
 **Native result:** `void`.
 
-**Call shape [`local_dot_q15`](../ml.lm2#L5047):**
+**Call shape [`local_dot_q15`](../ml.lm2#L4804):**
 
 ```lm2
 ml\nnom\local_dot_q15(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
@@ -4250,9 +4250,9 @@ ml\nnom\local_dot_q15(input_pV input_pM input_dim_vec input_num_of_rows input_ou
 
 **C implementation:** [nnom_local_q15.c:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1016)
 
-Source: [nnom_local.h:813](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L813) · [nnom_local.h:815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L815) · [nnom_local.h:816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L816) · [nnom_local.h:817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L817) · [nnom_local.h:814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L814) · [nnom_local.h:813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L813)
+Source: [nnom_local.h:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-813) · [LMX adapter: ml.lm2:4790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4790) · [nnom_local.h:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-815) · [LMX adapter: ml.lm2:4790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4790) · [nnom_local.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-816) · [LMX adapter: ml.lm2:4790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4790) · [nnom_local.h:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-817) · [LMX adapter: ml.lm2:4790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4790) · [nnom_local.h:814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-814) · [LMX adapter: ml.lm2:4790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4790) · [nnom_local.h:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-813) · [LMX adapter: ml.lm2:4790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4790)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_dot_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L813)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:813 (nnom: local_dot_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-813) · [LMX adapter: ml.lm2:4790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4790)
 
 
 <a id="method-capi_d189fe571d39b18f"></a>
@@ -4262,11 +4262,11 @@ Source: [nnom_local.h:813](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `@const_q15_t` | Input feature vector multiplied by the weight matrix. † |
-| `pM` | `@const_q15_t` | Weight-matrix coefficients producing one result per output row. † |
-| `dim_vec` | `const_uint16_t` | Length of the input vector and each matrix row. † |
-| `num_of_rows` | `const_uint16_t` | Number of weight-matrix rows and output vector elements. † |
-| `out_shift` | `const_uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `pV` | `const: @q15_t` | Input feature vector multiplied by the weight matrix. † |
+| `pM` | `const: @q15_t` | Weight-matrix coefficients producing one result per output row. † |
+| `dim_vec` | `const: uint16_t` | Length of the input vector and each matrix row. † |
+| `num_of_rows` | `const: uint16_t` | Number of weight-matrix rows and output vector elements. † |
+| `out_shift` | `const: uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
 | `pOut` | `@q15_t` | Output vector receiving quantized matrix-vector products. † |
 
 ```c
@@ -4275,7 +4275,7 @@ void local_dot_q15_opt ( const q15_t * pV , const q15_t * pM , const uint16_t di
 
 **Native result:** `void`.
 
-**Call shape [`local_dot_q15_opt`](../ml.lm2#L5057):**
+**Call shape [`local_dot_q15_opt`](../ml.lm2#L4814):**
 
 ```lm2
 ml\nnom\local_dot_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
@@ -4283,9 +4283,9 @@ ml\nnom\local_dot_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows inpu
 
 **C implementation:** [nnom_local_q15.c:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1034)
 
-Source: [nnom_local.h:820](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L820)
+Source: [nnom_local.h:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-820) · [LMX adapter: ml.lm2:4790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4790)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_dot_q15_opt](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L820)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:820 (nnom: local_dot_q15_opt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-820) · [LMX adapter: ml.lm2:4790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4790)
 
 
 <a id="method-capi_e465bd1f2dd310f1"></a>
@@ -4295,11 +4295,11 @@ Source: [nnom_local.h:820](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `@const_q7_t` | pointer to vector |
-| `pM` | `@const_q7_t` | pointer to matrix |
-| `dim_vec` | `const_uint16_t` | length of the vector |
-| `num_of_rows` | `const_uint16_t` | numCol of A |
-| `out_shift` | `const_uint16_t` | amount of right-shift for output |
+| `pV` | `const: @q7_t` | pointer to vector |
+| `pM` | `const: @q7_t` | pointer to matrix |
+| `dim_vec` | `const: uint16_t` | length of the vector |
+| `num_of_rows` | `const: uint16_t` | numCol of A |
+| `out_shift` | `const: uint16_t` | amount of right-shift for output |
 | `pOut` | `@q7_t` | Output vector receiving quantized matrix-vector products. † |
 
 ```c
@@ -4308,7 +4308,7 @@ void local_dot_q7 ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec ,
 
 **Native result:** `void`.
 
-**Call shape [`local_dot_q7`](../ml.lm2#L5541):**
+**Call shape [`local_dot_q7`](../ml.lm2#L5308):**
 
 ```lm2
 ml\nnom\local_dot_q7(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
@@ -4316,9 +4316,9 @@ ml\nnom\local_dot_q7(input_pV input_pM input_dim_vec input_num_of_rows input_out
 
 **C implementation:** [nnom_local.c:1120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1120)
 
-Source: [nnom_local.h:381](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L381) · [nnom_local.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L383) · [nnom_local.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L384) · [nnom_local.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L385) · [nnom_local.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L382) · [nnom_local.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L381)
+Source: [nnom_local.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-381) · [LMX adapter: ml.lm2:5294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5294) · [nnom_local.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-383) · [LMX adapter: ml.lm2:5294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5294) · [nnom_local.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-384) · [LMX adapter: ml.lm2:5294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5294) · [nnom_local.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-385) · [LMX adapter: ml.lm2:5294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5294) · [nnom_local.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-382) · [LMX adapter: ml.lm2:5294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5294) · [nnom_local.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-381) · [LMX adapter: ml.lm2:5294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5294)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_dot_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L381)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:381 (nnom: local_dot_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-381) · [LMX adapter: ml.lm2:5294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5294)
 
 
 <a id="method-capi_0066e4d819140266"></a>
@@ -4330,11 +4330,11 @@ matrix dot, it takes reorderd weight as input, (see dense layer for detail. this
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `@const_q7_t` | pointer to vector |
-| `pM` | `@const_q7_t` | pointer to matrix |
-| `dim_vec` | `const_uint16_t` | length of the vector |
-| `num_of_rows` | `const_uint16_t` | numCol of A |
-| `out_shift` | `const_uint16_t` | amount of right-shift for output |
+| `pV` | `const: @q7_t` | pointer to vector |
+| `pM` | `const: @q7_t` | pointer to matrix |
+| `dim_vec` | `const: uint16_t` | length of the vector |
+| `num_of_rows` | `const: uint16_t` | numCol of A |
+| `out_shift` | `const: uint16_t` | amount of right-shift for output |
 | `pOut` | `@q7_t` | Output vector receiving quantized matrix-vector products. † |
 
 ```c
@@ -4343,7 +4343,7 @@ void local_dot_q7_opt ( const q7_t * pV , const q7_t * pM , const uint16_t dim_v
 
 **Native result:** `void`.
 
-**Call shape [`local_dot_q7_opt`](../ml.lm2#L5553):**
+**Call shape [`local_dot_q7_opt`](../ml.lm2#L5320):**
 
 ```lm2
 ml\nnom\local_dot_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
@@ -4351,9 +4351,9 @@ ml\nnom\local_dot_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input
 
 **C implementation:** [nnom_local.c:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1016)
 
-Source: [nnom_local.h:372](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L372) · [nnom_local.h:374](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L374) · [nnom_local.h:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L376) · [nnom_local.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L377) · [nnom_local.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L378) · [nnom_local.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L375) · [nnom_local.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L374)
+Source: [nnom_local.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-372) · [LMX adapter: ml.lm2:5294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5294) · [nnom_local.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-374) · [LMX adapter: ml.lm2:5294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5294) · [nnom_local.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-376) · [LMX adapter: ml.lm2:5294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5294) · [nnom_local.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-377) · [LMX adapter: ml.lm2:5294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5294) · [nnom_local.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-378) · [LMX adapter: ml.lm2:5294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5294) · [nnom_local.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-375) · [LMX adapter: ml.lm2:5294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5294) · [nnom_local.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-374) · [LMX adapter: ml.lm2:5294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5294)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_dot_q7_opt](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L374)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:374 (nnom: local_dot_q7_opt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-374) · [LMX adapter: ml.lm2:5294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5294)
 
 
 <a id="method-capi_8afbdfa0d3fbb5bd"></a>
@@ -4365,13 +4365,13 @@ original implementation this support none bias, the it will perform like a dot. 
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `@const_q15_t` | pointer to vector |
-| `pM` | `@const_q7_t` | pointer to matrix |
-| `dim_vec` | `const_uint16_t` | length of the vector |
-| `num_of_rows` | `const_uint16_t` | numCol of A |
-| `bias_shift` | `const_uint16_t` | amount of left-shift for bias |
-| `out_shift` | `const_uint16_t` | amount of right-shift for output |
-| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
+| `pV` | `const: @q15_t` | pointer to vector |
+| `pM` | `const: @q7_t` | pointer to matrix |
+| `dim_vec` | `const: uint16_t` | length of the vector |
+| `num_of_rows` | `const: uint16_t` | numCol of A |
+| `bias_shift` | `const: uint16_t` | amount of left-shift for bias |
+| `out_shift` | `const: uint16_t` | amount of right-shift for output |
+| `bias` | `const: @q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
 | `pOut` | `@q15_t` | output |
 | `vec_buffer` | `@q15_t` | Compatibility workspace parameter; the retained local C implementations do not use this buffer. † |
 
@@ -4381,7 +4381,7 @@ void local_fully_connected_mat_q7_vec_q15 ( const q15_t * pV , const q7_t * pM ,
 
 **Native result:** `void`.
 
-**Call shape [`local_fully_connected_mat_q7_vec_q15`](../ml.lm2#L5083):**
+**Call shape [`local_fully_connected_mat_q7_vec_q15`](../ml.lm2#L4841):**
 
 ```lm2
 ml\nnom\local_fully_connected_mat_q7_vec_q15(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
@@ -4389,9 +4389,9 @@ ml\nnom\local_fully_connected_mat_q7_vec_q15(input_pV input_pM input_dim_vec inp
 
 **C implementation:** [nnom_local_q15.c:1236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1236)
 
-Source: [nnom_local.h:827](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L827) · [nnom_local.h:830](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L830) · [nnom_local.h:834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L834) · [nnom_local.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L832) · [nnom_local.h:833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L833) · [nnom_local.h:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L835) · [nnom_local.h:831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L831) · [nnom_local.h:837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L837) · [nnom_local.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L830) · [nnom_local.c:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1264) · [nnom_local.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1138) · [nnom_local_q15.c:1236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1236) · [nnom_local_q15.c:1118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1118)
+Source: [nnom_local.h:827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-827) · [LMX adapter: ml.lm2:4819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4819) · [nnom_local.h:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-830) · [LMX adapter: ml.lm2:4819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4819) · [nnom_local.h:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-834) · [LMX adapter: ml.lm2:4819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4819) · [nnom_local.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-832) · [LMX adapter: ml.lm2:4819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4819) · [nnom_local.h:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-833) · [LMX adapter: ml.lm2:4819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4819) · [nnom_local.h:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-835) · [LMX adapter: ml.lm2:4819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4819) · [nnom_local.h:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-831) · [LMX adapter: ml.lm2:4819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4819) · [nnom_local.h:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-837) · [LMX adapter: ml.lm2:4819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4819) · [nnom_local.h:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-830) · [LMX adapter: ml.lm2:4819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4819) · [nnom_local.c:1264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1264) · [nnom_local.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1138) · [nnom_local_q15.c:1236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1236) · [nnom_local_q15.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1118)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_fully_connected_mat_q7_vec_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L830)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:830 (nnom: local_fully_connected_mat_q7_vec_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-830) · [LMX adapter: ml.lm2:4819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4819)
 
 
 <a id="method-capi_68d40c0480e847a0"></a>
@@ -4401,13 +4401,13 @@ Source: [nnom_local.h:827](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `@const_q15_t` | Input feature vector multiplied by the weight matrix. † |
-| `pM` | `@const_q7_t` | Weight-matrix coefficients producing one result per output row. † |
-| `dim_vec` | `const_uint16_t` | Length of the input vector and each matrix row. † |
-| `num_of_rows` | `const_uint16_t` | Number of weight-matrix rows and output vector elements. † |
-| `bias_shift` | `const_uint16_t` | Left-shift bit count applied to bias before accumulation. † |
-| `out_shift` | `const_uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
-| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
+| `pV` | `const: @q15_t` | Input feature vector multiplied by the weight matrix. † |
+| `pM` | `const: @q7_t` | Weight-matrix coefficients producing one result per output row. † |
+| `dim_vec` | `const: uint16_t` | Length of the input vector and each matrix row. † |
+| `num_of_rows` | `const: uint16_t` | Number of weight-matrix rows and output vector elements. † |
+| `bias_shift` | `const: uint16_t` | Left-shift bit count applied to bias before accumulation. † |
+| `out_shift` | `const: uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `bias` | `const: @q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
 | `pOut` | `@q15_t` | Output vector receiving quantized matrix-vector products. † |
 | `vec_buffer` | `@q15_t` | Compatibility workspace parameter; the retained local C implementations do not use this buffer. † |
 
@@ -4417,7 +4417,7 @@ void local_fully_connected_mat_q7_vec_q15_opt ( const q15_t * pV , const q7_t * 
 
 **Native result:** `void`.
 
-**Call shape [`local_fully_connected_mat_q7_vec_q15_opt`](../ml.lm2#L5096):**
+**Call shape [`local_fully_connected_mat_q7_vec_q15_opt`](../ml.lm2#L4855):**
 
 ```lm2
 ml\nnom\local_fully_connected_mat_q7_vec_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
@@ -4425,9 +4425,9 @@ ml\nnom\local_fully_connected_mat_q7_vec_q15_opt(input_pV input_pM input_dim_vec
 
 **C implementation:** [nnom_local_q15.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1118)
 
-Source: [nnom_local.h:842](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L842) · [nnom_local.c:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1264) · [nnom_local.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1138) · [nnom_local_q15.c:1236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1236) · [nnom_local_q15.c:1118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1118)
+Source: [nnom_local.h:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-842) · [LMX adapter: ml.lm2:4819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4819) · [nnom_local.c:1264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1264) · [nnom_local.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1138) · [nnom_local_q15.c:1236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1236) · [nnom_local_q15.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1118)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_fully_connected_mat_q7_vec_q15_opt](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L842)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:842 (nnom: local_fully_connected_mat_q7_vec_q15_opt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-842) · [LMX adapter: ml.lm2:4819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4819)
 
 
 <a id="method-capi_2a6f974d7f1c7032"></a>
@@ -4437,13 +4437,13 @@ Source: [nnom_local.h:842](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `@const_q7_t` | pointer to vector |
-| `pM` | `@const_q7_t` | pointer to matrix |
-| `dim_vec` | `const_uint16_t` | length of the vector |
-| `num_of_rows` | `const_uint16_t` | numCol of A |
-| `bias_shift` | `const_uint16_t` | amount of left-shift for bias |
-| `out_shift` | `const_uint16_t` | amount of right-shift for output |
-| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
+| `pV` | `const: @q7_t` | pointer to vector |
+| `pM` | `const: @q7_t` | pointer to matrix |
+| `dim_vec` | `const: uint16_t` | length of the vector |
+| `num_of_rows` | `const: uint16_t` | numCol of A |
+| `bias_shift` | `const: uint16_t` | amount of left-shift for bias |
+| `out_shift` | `const: uint16_t` | amount of right-shift for output |
+| `bias` | `const: @q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
 | `pOut` | `@q7_t` | output operand |
 | `vec_buffer` | `@q15_t` | Compatibility workspace parameter; the retained local C implementations do not use this buffer. † |
 
@@ -4453,7 +4453,7 @@ void local_fully_connected_q7 ( const q7_t * pV , const q7_t * pM , const uint16
 
 **Native result:** `void`.
 
-**Call shape [`local_fully_connected_q7`](../ml.lm2#L5578):**
+**Call shape [`local_fully_connected_q7`](../ml.lm2#L5346):**
 
 ```lm2
 ml\nnom\local_fully_connected_q7(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
@@ -4461,9 +4461,9 @@ ml\nnom\local_fully_connected_q7(input_pV input_pM input_dim_vec input_num_of_ro
 
 **C implementation:** [nnom_local.c:1264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1264)
 
-Source: [nnom_local.h:363](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363) · [nnom_local.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L367) · [nnom_local.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L365) · [nnom_local.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L366) · [nnom_local.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L368) · [nnom_local.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L364) · [nnom_local.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L369) · [nnom_local.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L363) · [nnom_local.c:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1264) · [nnom_local.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1138) · [nnom_local_q15.c:1236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1236) · [nnom_local_q15.c:1118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1118)
+Source: [nnom_local.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-363) · [LMX adapter: ml.lm2:5325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5325) · [nnom_local.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-367) · [LMX adapter: ml.lm2:5325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5325) · [nnom_local.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-365) · [LMX adapter: ml.lm2:5325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5325) · [nnom_local.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-366) · [LMX adapter: ml.lm2:5325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5325) · [nnom_local.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-368) · [LMX adapter: ml.lm2:5325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5325) · [nnom_local.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-364) · [LMX adapter: ml.lm2:5325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5325) · [nnom_local.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-369) · [LMX adapter: ml.lm2:5325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5325) · [nnom_local.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-363) · [LMX adapter: ml.lm2:5325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5325) · [nnom_local.c:1264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1264) · [nnom_local.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1138) · [nnom_local_q15.c:1236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1236) · [nnom_local_q15.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1118)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_fully_connected_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:363 (nnom: local_fully_connected_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-363) · [LMX adapter: ml.lm2:5325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5325)
 
 <a id="scenario-more_science_quantized_dense_relu"></a>
 **A quantized dense layer and ReLU**
@@ -4501,13 +4501,13 @@ The dense layer returns [5,−5], and ReLU leaves [5,0]. This example operates o
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `@const_q7_t` | pointer to vector |
-| `pM` | `@const_q7_t` | pointer to matrix |
-| `dim_vec` | `const_uint16_t` | length of the vector |
-| `num_of_rows` | `const_uint16_t` | numCol of A |
-| `bias_shift` | `const_uint16_t` | amount of left-shift for bias |
-| `out_shift` | `const_uint16_t` | amount of right-shift for output |
-| `bias` | `@const_q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
+| `pV` | `const: @q7_t` | pointer to vector |
+| `pM` | `const: @q7_t` | pointer to matrix |
+| `dim_vec` | `const: uint16_t` | length of the vector |
+| `num_of_rows` | `const: uint16_t` | numCol of A |
+| `bias_shift` | `const: uint16_t` | amount of left-shift for bias |
+| `out_shift` | `const: uint16_t` | amount of right-shift for output |
+| `bias` | `const: @q7_t` | Bias value for each output channel or row, aligned to the accumulator with bias_shift. † |
 | `pOut` | `@q7_t` | output operand |
 | `vec_buffer` | `@q15_t` | Compatibility workspace parameter; the retained local C implementations do not use this buffer. † |
 
@@ -4517,7 +4517,7 @@ void local_fully_connected_q7_opt ( const q7_t * pV , const q7_t * pM , const ui
 
 **Native result:** `void`.
 
-**Call shape [`local_fully_connected_q7_opt`](../ml.lm2#L5591):**
+**Call shape [`local_fully_connected_q7_opt`](../ml.lm2#L5360):**
 
 ```lm2
 ml\nnom\local_fully_connected_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
@@ -4525,9 +4525,9 @@ ml\nnom\local_fully_connected_q7_opt(input_pV input_pM input_dim_vec input_num_o
 
 **C implementation:** [nnom_local.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1138)
 
-Source: [nnom_local.h:353](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L353) · [nnom_local.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L357) · [nnom_local.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L355) · [nnom_local.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L356) · [nnom_local.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L358) · [nnom_local.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L354) · [nnom_local.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L359) · [nnom_local.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L353) · [nnom_local.c:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1264) · [nnom_local.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L1138) · [nnom_local_q15.c:1236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1236) · [nnom_local_q15.c:1118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local_q15.c#L1118)
+Source: [nnom_local.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-353) · [LMX adapter: ml.lm2:5325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5325) · [nnom_local.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-357) · [LMX adapter: ml.lm2:5325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5325) · [nnom_local.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-355) · [LMX adapter: ml.lm2:5325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5325) · [nnom_local.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-356) · [LMX adapter: ml.lm2:5325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5325) · [nnom_local.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-358) · [LMX adapter: ml.lm2:5325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5325) · [nnom_local.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-354) · [LMX adapter: ml.lm2:5325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5325) · [nnom_local.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-359) · [LMX adapter: ml.lm2:5325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5325) · [nnom_local.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-353) · [LMX adapter: ml.lm2:5325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5325) · [nnom_local.c:1264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1264) · [nnom_local.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1138) · [nnom_local_q15.c:1236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1236) · [nnom_local_q15.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1118)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_fully_connected_q7_opt](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L353)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:353 (nnom: local_fully_connected_q7_opt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-353) · [LMX adapter: ml.lm2:5325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5325)
 
 
 <a id="method-capi_f4e2f9cb4d15b702"></a>
@@ -4549,7 +4549,7 @@ void local_hard_sigmoid_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
 
 **Native result:** `void`.
 
-**Call shape [`local_hard_sigmoid_q15`](../ml.lm2#L5908):**
+**Call shape [`local_hard_sigmoid_q15`](../ml.lm2#L5684):**
 
 ```lm2
 ml\nnom\local_hard_sigmoid_q15(input_data input_size input_dec_bit)
@@ -4557,9 +4557,9 @@ ml\nnom\local_hard_sigmoid_q15(input_data input_size input_dec_bit)
 
 **C implementation:** [nnom_local_q15.c:1337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1337)
 
-Source: [nnom_local_q15.c:1333](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local_q15.c#L1333) · [nnom_local.h:890](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L890)
+Source: [nnom_local_q15.c:1333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1333) · [nnom_local.h:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-890) · [LMX adapter: ml.lm2:5675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5675)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_hard_sigmoid_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L890)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:890 (nnom: local_hard_sigmoid_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-890) · [LMX adapter: ml.lm2:5675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5675)
 
 
 <a id="method-capi_dcf8fd45aefc8217"></a>
@@ -4581,7 +4581,7 @@ void local_hard_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
 
 **Native result:** `void`.
 
-**Call shape [`local_hard_sigmoid_q7`](../ml.lm2#L6068):**
+**Call shape [`local_hard_sigmoid_q7`](../ml.lm2#L5847):**
 
 ```lm2
 ml\nnom\local_hard_sigmoid_q7(input_data input_size input_dec_bit)
@@ -4589,9 +4589,9 @@ ml\nnom\local_hard_sigmoid_q7(input_data input_size input_dec_bit)
 
 **C implementation:** [nnom_local.c:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1363)
 
-Source: [nnom_local.c:1359](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local.c#L1359) · [nnom_local.h:409](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L409) · [nnom_local.h:413](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L413)
+Source: [nnom_local.c:1359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1359) · [nnom_local.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-409) · [LMX adapter: ml.lm2:5838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5838) · [nnom_local.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-413) · [LMX adapter: ml.lm2:5838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5838)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_hard_sigmoid_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L413)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:413 (nnom: local_hard_sigmoid_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-413) · [LMX adapter: ml.lm2:5838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5838)
 
 
 <a id="method-capi_78619ad717deac22"></a>
@@ -4613,7 +4613,7 @@ void local_hard_tanh_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
 
 **Native result:** `void`.
 
-**Call shape [`local_hard_tanh_q15`](../ml.lm2#L5916):**
+**Call shape [`local_hard_tanh_q15`](../ml.lm2#L5692):**
 
 ```lm2
 ml\nnom\local_hard_tanh_q15(input_data input_size input_dec_bit)
@@ -4621,9 +4621,9 @@ ml\nnom\local_hard_tanh_q15(input_data input_size input_dec_bit)
 
 **C implementation:** [nnom_local_q15.c:1361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1361)
 
-Source: [nnom_local_q15.c:1357](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local_q15.c#L1357) · [nnom_local.h:891](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L891)
+Source: [nnom_local_q15.c:1357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1357) · [nnom_local.h:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-891) · [LMX adapter: ml.lm2:5675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5675)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_hard_tanh_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L891)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:891 (nnom: local_hard_tanh_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-891) · [LMX adapter: ml.lm2:5675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5675)
 
 
 <a id="method-capi_cfb7cef443388be2"></a>
@@ -4645,7 +4645,7 @@ void local_hard_tanh_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
 
 **Native result:** `void`.
 
-**Call shape [`local_hard_tanh_q7`](../ml.lm2#L6076):**
+**Call shape [`local_hard_tanh_q7`](../ml.lm2#L5855):**
 
 ```lm2
 ml\nnom\local_hard_tanh_q7(input_data input_size input_dec_bit)
@@ -4653,9 +4653,9 @@ ml\nnom\local_hard_tanh_q7(input_data input_size input_dec_bit)
 
 **C implementation:** [nnom_local.c:1387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1387)
 
-Source: [nnom_local.c:1383](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local.c#L1383) · [nnom_local.h:415](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L415) · [nnom_local.h:419](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L419)
+Source: [nnom_local.c:1383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1383) · [nnom_local.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-415) · [LMX adapter: ml.lm2:5838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5838) · [nnom_local.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-419) · [LMX adapter: ml.lm2:5838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5838)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_hard_tanh_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L419)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:419 (nnom: local_hard_tanh_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-419) · [LMX adapter: ml.lm2:5838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5838)
 
 
 <a id="method-capi_b2ed661f65366bdc"></a>
@@ -4677,7 +4677,7 @@ void local_leaky_relu_q15 ( q15_t * data , q7_t alpha , uint32_t size )
 
 **Native result:** `void`.
 
-**Call shape [`local_leaky_relu_q15`](../ml.lm2#L5829):**
+**Call shape [`local_leaky_relu_q15`](../ml.lm2#L5605):**
 
 ```lm2
 ml\nnom\local_leaky_relu_q15(input_data input_alpha input_size)
@@ -4685,9 +4685,9 @@ ml\nnom\local_leaky_relu_q15(input_data input_alpha input_size)
 
 **C implementation:** [nnom_local_q15.c:1409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1409)
 
-Source: [nnom_local_q15.c:1408](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local_q15.c#L1408) · [nnom_local.h:893](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L893)
+Source: [nnom_local_q15.c:1408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1408) · [nnom_local.h:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-893) · [LMX adapter: ml.lm2:5596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5596)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: local_leaky_relu_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L893)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: nnom_local.h:893 (nnom: local_leaky_relu_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-893) · [LMX adapter: ml.lm2:5596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5596)
 
 
 <a id="method-capi_dc063375ee6308c8"></a>
@@ -4709,7 +4709,7 @@ void local_leaky_relu_q7 ( q7_t * data , q7_t alpha , uint32_t size )
 
 **Native result:** `void`.
 
-**Call shape [`local_leaky_relu_q7`](../ml.lm2#L6004):**
+**Call shape [`local_leaky_relu_q7`](../ml.lm2#L5783):**
 
 ```lm2
 ml\nnom\local_leaky_relu_q7(input_data input_alpha input_size)
@@ -4724,9 +4724,9 @@ alpha in q7 format with dec_bit=7
 
 **C implementation:** [nnom_local.c:1505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1505)
 
-Source: [nnom_local.c:1504](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local.c#L1504) · [nnom_local.h:402](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L402) · [nnom_local.h:403](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L403)
+Source: [nnom_local.c:1504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1504) · [nnom_local.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-402) · [LMX adapter: ml.lm2:5774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5774) · [nnom_local.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-403) · [LMX adapter: ml.lm2:5774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5774)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: local_leaky_relu_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L403)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: nnom_local.h:403 (nnom: local_leaky_relu_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-403) · [LMX adapter: ml.lm2:5774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5774)
 
 
 <a id="method-capi_408d82f162886641"></a>
@@ -4736,18 +4736,18 @@ Source: [nnom_local.c:1504](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q15_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
-| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `dim_kernel_x` | `const_uint16_t` | window kernel size |
-| `dim_kernel_y` | `const_uint16_t` | window kernel size |
-| `padding_x` | `const_uint16_t` | padding sizes |
-| `padding_y` | `const_uint16_t` | padding sizes |
-| `stride_x` | `const_uint16_t` | stride |
-| `stride_y` | `const_uint16_t` | stride |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `Im_in` | `const: @q15_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const: uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const: uint16_t` | window kernel size |
+| `dim_kernel_y` | `const: uint16_t` | window kernel size |
+| `padding_x` | `const: uint16_t` | padding sizes |
+| `padding_y` | `const: uint16_t` | padding sizes |
+| `stride_x` | `const: uint16_t` | stride |
+| `stride_y` | `const: uint16_t` | stride |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y or H |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
 | `Im_out` | `@q15_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
@@ -4757,7 +4757,7 @@ void local_maxpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Call shape [`local_maxpool_q15_CHW`](../ml.lm2#L4786):**
+**Call shape [`local_maxpool_q15_CHW`](../ml.lm2#L4542):**
 
 ```lm2
 ml\nnom\local_maxpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -4765,9 +4765,9 @@ ml\nnom\local_maxpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 **C implementation:** [nnom_local_q15.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-156)
 
-Source: [nnom_local.h:574](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L574) · [nnom_local.h:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L574) · [nnom_local.h:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L586) · [nnom_local.h:577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L577) · [nnom_local.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L575) · [nnom_local.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L576) · [nnom_local.h:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L584) · [nnom_local.h:585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L585) · [nnom_local.h:578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L578) · [nnom_local.h:579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L579) · [nnom_local.h:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L580) · [nnom_local.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L581) · [nnom_local.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L582) · [nnom_local.h:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L583)
+Source: [nnom_local.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-574) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-574) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-586) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-577) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-575) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-576) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-584) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-585) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-578) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-579) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-580) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-581) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-582) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-583) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom: local_maxpool_q15_CHW](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L574)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [C source: nnom_local.h:574 (nnom: local_maxpool_q15_CHW)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-574) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511)
 
 
 <a id="method-capi_f443cabe83bb9114"></a>
@@ -4777,18 +4777,18 @@ Source: [nnom_local.h:574](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q15_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
-| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `dim_kernel_x` | `const_uint16_t` | window kernel size |
-| `dim_kernel_y` | `const_uint16_t` | window kernel size |
-| `padding_x` | `const_uint16_t` | padding sizes |
-| `padding_y` | `const_uint16_t` | padding sizes |
-| `stride_x` | `const_uint16_t` | stride |
-| `stride_y` | `const_uint16_t` | stride |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `Im_in` | `const: @q15_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const: uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const: uint16_t` | window kernel size |
+| `dim_kernel_y` | `const: uint16_t` | window kernel size |
+| `padding_x` | `const: uint16_t` | padding sizes |
+| `padding_y` | `const: uint16_t` | padding sizes |
+| `stride_x` | `const: uint16_t` | stride |
+| `stride_y` | `const: uint16_t` | stride |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y or H |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
 | `Im_out` | `@q15_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
@@ -4798,7 +4798,7 @@ void local_maxpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Call shape [`local_maxpool_q15_HWC`](../ml.lm2#L4804):**
+**Call shape [`local_maxpool_q15_HWC`](../ml.lm2#L4561):**
 
 ```lm2
 ml\nnom\local_maxpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -4806,9 +4806,9 @@ ml\nnom\local_maxpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 **C implementation:** [nnom_local_q15.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-112)
 
-Source: [nnom_local.h:559](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L559) · [nnom_local.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L559) · [nnom_local.h:571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L571) · [nnom_local.h:562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L562) · [nnom_local.h:560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L560) · [nnom_local.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L561) · [nnom_local.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L569) · [nnom_local.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L570) · [nnom_local.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L563) · [nnom_local.h:564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L564) · [nnom_local.h:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L565) · [nnom_local.h:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L566) · [nnom_local.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L567) · [nnom_local.h:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L568)
+Source: [nnom_local.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-559) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-559) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-571) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-562) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-560) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-561) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-569) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-570) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-563) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-564) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-565) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-566) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-567) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511) · [nnom_local.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-568) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom: local_maxpool_q15_HWC](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L559)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [C source: nnom_local.h:559 (nnom: local_maxpool_q15_HWC)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-559) · [LMX adapter: ml.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4511)
 
 
 <a id="method-capi_4ffc1ce146e3a577"></a>
@@ -4818,18 +4818,18 @@ Source: [nnom_local.h:559](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q7_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
-| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `dim_kernel_x` | `const_uint16_t` | window kernel size |
-| `dim_kernel_y` | `const_uint16_t` | window kernel size |
-| `padding_x` | `const_uint16_t` | padding sizes |
-| `padding_y` | `const_uint16_t` | padding sizes |
-| `stride_x` | `const_uint16_t` | stride |
-| `stride_y` | `const_uint16_t` | stride |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `Im_in` | `const: @q7_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const: uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const: uint16_t` | window kernel size |
+| `dim_kernel_y` | `const: uint16_t` | window kernel size |
+| `padding_x` | `const: uint16_t` | padding sizes |
+| `padding_y` | `const: uint16_t` | padding sizes |
+| `stride_x` | `const: uint16_t` | stride |
+| `stride_y` | `const: uint16_t` | stride |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y or H |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
 | `Im_out` | `@q7_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
@@ -4839,7 +4839,7 @@ void local_maxpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 
 **Native result:** `void`.
 
-**Call shape [`local_maxpool_q7_CHW`](../ml.lm2#L5204):**
+**Call shape [`local_maxpool_q7_CHW`](../ml.lm2#L4966):**
 
 ```lm2
 ml\nnom\local_maxpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -4847,9 +4847,9 @@ ml\nnom\local_maxpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 
 **C implementation:** [nnom_local.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-158)
 
-Source: [nnom_local.h:115](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L115) · [nnom_local.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L115) · [nnom_local.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L127) · [nnom_local.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L118) · [nnom_local.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L116) · [nnom_local.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L117) · [nnom_local.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L125) · [nnom_local.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L126) · [nnom_local.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L119) · [nnom_local.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L120) · [nnom_local.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L121) · [nnom_local.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L122) · [nnom_local.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L123) · [nnom_local.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L124)
+Source: [nnom_local.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-115) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-115) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-127) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-118) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-116) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-117) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-125) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-126) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-119) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-120) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-121) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-122) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-123) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-124) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom: local_maxpool_q7_CHW](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L115)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [C source: nnom_local.h:115 (nnom: local_maxpool_q7_CHW)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-115) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935)
 
 
 <a id="method-capi_4adb7d56989960f2"></a>
@@ -4861,18 +4861,18 @@ modified from CMSIS-NN test_ref
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q7_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
-| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `dim_kernel_x` | `const_uint16_t` | window kernel size |
-| `dim_kernel_y` | `const_uint16_t` | window kernel size |
-| `padding_x` | `const_uint16_t` | padding sizes |
-| `padding_y` | `const_uint16_t` | padding sizes |
-| `stride_x` | `const_uint16_t` | stride |
-| `stride_y` | `const_uint16_t` | stride |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `Im_in` | `const: @q7_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const: uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const: uint16_t` | window kernel size |
+| `dim_kernel_y` | `const: uint16_t` | window kernel size |
+| `padding_x` | `const: uint16_t` | padding sizes |
+| `padding_y` | `const: uint16_t` | padding sizes |
+| `stride_x` | `const: uint16_t` | stride |
+| `stride_y` | `const: uint16_t` | stride |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y or H |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
 | `Im_out` | `@q7_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
@@ -4882,7 +4882,7 @@ void local_maxpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 
 **Native result:** `void`.
 
-**Call shape [`local_maxpool_q7_HWC`](../ml.lm2#L5223):**
+**Call shape [`local_maxpool_q7_HWC`](../ml.lm2#L4986):**
 
 ```lm2
 ml\nnom\local_maxpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -4890,9 +4890,9 @@ ml\nnom\local_maxpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 
 **C implementation:** [nnom_local.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-114)
 
-Source: [nnom_local.h:99](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L99) · [nnom_local.h:100](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L100) · [nnom_local.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L100) · [nnom_local.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L112) · [nnom_local.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L103) · [nnom_local.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L101) · [nnom_local.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L102) · [nnom_local.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L110) · [nnom_local.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L111) · [nnom_local.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L104) · [nnom_local.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L105) · [nnom_local.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L106) · [nnom_local.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L107) · [nnom_local.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L108) · [nnom_local.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L109)
+Source: [nnom_local.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-99) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-100) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-100) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-112) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-103) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-101) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-102) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-110) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-111) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-104) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-105) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-106) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-107) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-108) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-109) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom: local_maxpool_q7_HWC](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L100)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [C source: nnom_local.h:100 (nnom: local_maxpool_q7_HWC)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-100) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935)
 
 
 <a id="method-capi_ab994b9a68ea22f5"></a>
@@ -4907,7 +4907,7 @@ matrix ops q15
 | `pSrcA` | `@q15_t` | First fixed-point input vector; subtraction computes pSrcA minus pSrcB. † |
 | `pSrcB` | `@q15_t` | Second fixed-point input vector, used element by element with pSrcA. † |
 | `pDst` | `@q15_t` | Destination for the shifted and saturated elementwise arithmetic result. † |
-| `out_shift` | `const_uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `out_shift` | `const: uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
 | `blockSize` | `uint32_t` | Number of fixed-point elements to process. † |
 
 ```c
@@ -4916,7 +4916,7 @@ void local_mult_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint1
 
 **Native result:** `void`.
 
-**Call shape [`local_mult_q15`](../ml.lm2#L5857):**
+**Call shape [`local_mult_q15`](../ml.lm2#L5633):**
 
 ```lm2
 ml\nnom\local_mult_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -4924,9 +4924,9 @@ ml\nnom\local_mult_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_
 
 **C implementation:** [nnom_local_q15.c:1481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1481)
 
-Source: [nnom_local_q15.c:1480](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local_q15.c#L1480) · [nnom_local.h:871](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L871)
+Source: [nnom_local_q15.c:1480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1480) · [nnom_local.h:871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-871) · [LMX adapter: ml.lm2:5610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5610)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_mult_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L871)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:871 (nnom: local_mult_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-871) · [LMX adapter: ml.lm2:5610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5610)
 
 
 <a id="method-capi_12671a65615b7f43"></a>
@@ -4941,7 +4941,7 @@ matrix ops
 | `pSrcA` | `@q7_t` | First fixed-point input vector; subtraction computes pSrcA minus pSrcB. † |
 | `pSrcB` | `@q7_t` | Second fixed-point input vector, used element by element with pSrcA. † |
 | `pDst` | `@q7_t` | Destination for the shifted and saturated elementwise arithmetic result. † |
-| `out_shift` | `const_uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `out_shift` | `const: uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
 | `blockSize` | `uint32_t` | Number of fixed-point elements to process. † |
 
 ```c
@@ -4950,7 +4950,7 @@ void local_mult_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t 
 
 **Native result:** `void`.
 
-**Call shape [`local_mult_q7`](../ml.lm2#L6032):**
+**Call shape [`local_mult_q7`](../ml.lm2#L5811):**
 
 ```lm2
 ml\nnom\local_mult_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -4958,9 +4958,9 @@ ml\nnom\local_mult_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_b
 
 **C implementation:** [nnom_local.c:1537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1537)
 
-Source: [nnom_local.c:1536](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local.c#L1536) · [nnom_local.h:421](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L421) · [nnom_local.h:422](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L422)
+Source: [nnom_local.c:1536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1536) · [nnom_local.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-421) · [LMX adapter: ml.lm2:5788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5788) · [nnom_local.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-422) · [LMX adapter: ml.lm2:5788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5788)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_mult_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L422)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:422 (nnom: local_mult_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-422) · [LMX adapter: ml.lm2:5788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5788)
 
 
 <a id="method-capi_c3de18ac2dffebc1"></a>
@@ -4973,7 +4973,7 @@ matrix operation Q15
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p_dst` | `@q15_t` | Destination vector for the elementwise combination of all input blocks. † |
-| `out_shift` | `const_int16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `out_shift` | `const: int16_t` | Right-shift bit count used to requantize the accumulated output. † |
 | `block_size` | `uint32_t` | Number of fixed-point elements in each input/output block. † |
 | `num_block` | `uint32_t` | Number of input blocks combined elementwise. † |
 | `p_src` | `@@q15_t` | Array of input-block pointers; subtraction starts from the first block and subtracts subsequent blocks. † |
@@ -4984,7 +4984,7 @@ void local_multiple_add_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t
 
 **Native result:** `void`.
 
-**Call shape [`local_multiple_add_q15`](../ml.lm2#L5779):**
+**Call shape [`local_multiple_add_q15`](../ml.lm2#L5553):**
 
 ```lm2
 ml\nnom\local_multiple_add_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -4992,9 +4992,9 @@ ml\nnom\local_multiple_add_q15(input_p_dst input_out_shift input_block_size inpu
 
 **C implementation:** [nnom_local_q15.c:1527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1527)
 
-Source: [nnom_local.h:852](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L852) · [nnom_local.h:853](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L853)
+Source: [nnom_local.h:852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-852) · [LMX adapter: ml.lm2:5539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5539) · [nnom_local.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-853) · [LMX adapter: ml.lm2:5539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5539)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_multiple_add_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L853)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:853 (nnom: local_multiple_add_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-853) · [LMX adapter: ml.lm2:5539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5539)
 
 
 <a id="method-capi_e400495a2f4b932d"></a>
@@ -5007,7 +5007,7 @@ take multiple blocks (>2) as input
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p_dst` | `@q7_t` | Destination vector for the elementwise combination of all input blocks. † |
-| `out_shift` | `const_int16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `out_shift` | `const: int16_t` | Right-shift bit count used to requantize the accumulated output. † |
 | `block_size` | `uint32_t` | Number of fixed-point elements in each input/output block. † |
 | `num_block` | `uint32_t` | Number of input blocks combined elementwise. † |
 | `p_src` | `@@q7_t` | Array of input-block pointers; subtraction starts from the first block and subtracts subsequent blocks. † |
@@ -5018,7 +5018,7 @@ void local_multiple_add_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t b
 
 **Native result:** `void`.
 
-**Call shape [`local_multiple_add_q7`](../ml.lm2#L5954):**
+**Call shape [`local_multiple_add_q7`](../ml.lm2#L5731):**
 
 ```lm2
 ml\nnom\local_multiple_add_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -5026,9 +5026,9 @@ ml\nnom\local_multiple_add_q7(input_p_dst input_out_shift input_block_size input
 
 **C implementation:** [nnom_local.c:1584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1584)
 
-Source: [nnom_local.h:430](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L430) · [nnom_local.h:431](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L431)
+Source: [nnom_local.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-430) · [LMX adapter: ml.lm2:5717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5717) · [nnom_local.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-431) · [LMX adapter: ml.lm2:5717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5717)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_multiple_add_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L431)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:431 (nnom: local_multiple_add_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-431) · [LMX adapter: ml.lm2:5717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5717)
 
 
 <a id="method-capi_7b41d6f7cb8a8d1a"></a>
@@ -5039,7 +5039,7 @@ Source: [nnom_local.h:430](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p_dst` | `@q15_t` | Destination vector for the elementwise combination of all input blocks. † |
-| `out_shift` | `const_int16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `out_shift` | `const: int16_t` | Right-shift bit count used to requantize the accumulated output. † |
 | `block_size` | `uint32_t` | Number of fixed-point elements in each input/output block. † |
 | `num_block` | `uint32_t` | Number of input blocks combined elementwise. † |
 | `p_src` | `@@q15_t` | Array of input-block pointers; subtraction starts from the first block and subtracts subsequent blocks. † |
@@ -5050,7 +5050,7 @@ void local_multiple_mult_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_
 
 **Native result:** `void`.
 
-**Call shape [`local_multiple_mult_q15`](../ml.lm2#L5788):**
+**Call shape [`local_multiple_mult_q15`](../ml.lm2#L5563):**
 
 ```lm2
 ml\nnom\local_multiple_mult_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -5058,9 +5058,9 @@ ml\nnom\local_multiple_mult_q15(input_p_dst input_out_shift input_block_size inp
 
 **C implementation:** [nnom_local_q15.c:1545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1545)
 
-Source: [nnom_local.h:859](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L859)
+Source: [nnom_local.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-859) · [LMX adapter: ml.lm2:5539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5539)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_multiple_mult_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L859)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:859 (nnom: local_multiple_mult_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-859) · [LMX adapter: ml.lm2:5539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5539)
 
 
 <a id="method-capi_26ca8bca21f5b1b0"></a>
@@ -5071,7 +5071,7 @@ Source: [nnom_local.h:859](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p_dst` | `@q7_t` | Destination vector for the elementwise combination of all input blocks. † |
-| `out_shift` | `const_int16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `out_shift` | `const: int16_t` | Right-shift bit count used to requantize the accumulated output. † |
 | `block_size` | `uint32_t` | Number of fixed-point elements in each input/output block. † |
 | `num_block` | `uint32_t` | Number of input blocks combined elementwise. † |
 | `p_src` | `@@q7_t` | Array of input-block pointers; subtraction starts from the first block and subtracts subsequent blocks. † |
@@ -5082,7 +5082,7 @@ void local_multiple_mult_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t 
 
 **Native result:** `void`.
 
-**Call shape [`local_multiple_mult_q7`](../ml.lm2#L5963):**
+**Call shape [`local_multiple_mult_q7`](../ml.lm2#L5741):**
 
 ```lm2
 ml\nnom\local_multiple_mult_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -5090,9 +5090,9 @@ ml\nnom\local_multiple_mult_q7(input_p_dst input_out_shift input_block_size inpu
 
 **C implementation:** [nnom_local.c:1602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1602)
 
-Source: [nnom_local.h:437](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L437)
+Source: [nnom_local.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-437) · [LMX adapter: ml.lm2:5717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5717)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_multiple_mult_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L437)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:437 (nnom: local_multiple_mult_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-437) · [LMX adapter: ml.lm2:5717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5717)
 
 
 <a id="method-capi_a95edd4ff8d33653"></a>
@@ -5103,7 +5103,7 @@ Source: [nnom_local.h:437](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p_dst` | `@q15_t` | Destination vector for the elementwise combination of all input blocks. † |
-| `out_shift` | `const_int16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `out_shift` | `const: int16_t` | Right-shift bit count used to requantize the accumulated output. † |
 | `block_size` | `uint32_t` | Number of fixed-point elements in each input/output block. † |
 | `num_block` | `uint32_t` | Number of input blocks combined elementwise. † |
 | `p_src` | `@@q15_t` | Array of input-block pointers; subtraction starts from the first block and subtracts subsequent blocks. † |
@@ -5114,7 +5114,7 @@ void local_multiple_sub_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t
 
 **Native result:** `void`.
 
-**Call shape [`local_multiple_sub_q15`](../ml.lm2#L5797):**
+**Call shape [`local_multiple_sub_q15`](../ml.lm2#L5573):**
 
 ```lm2
 ml\nnom\local_multiple_sub_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -5122,9 +5122,9 @@ ml\nnom\local_multiple_sub_q15(input_p_dst input_out_shift input_block_size inpu
 
 **C implementation:** [nnom_local_q15.c:1563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1563)
 
-Source: [nnom_local.h:865](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L865)
+Source: [nnom_local.h:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-865) · [LMX adapter: ml.lm2:5539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5539)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_multiple_sub_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L865)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:865 (nnom: local_multiple_sub_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-865) · [LMX adapter: ml.lm2:5539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5539)
 
 
 <a id="method-capi_5a6a737658dea3b3"></a>
@@ -5135,7 +5135,7 @@ Source: [nnom_local.h:865](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p_dst` | `@q7_t` | Destination vector for the elementwise combination of all input blocks. † |
-| `out_shift` | `const_int16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `out_shift` | `const: int16_t` | Right-shift bit count used to requantize the accumulated output. † |
 | `block_size` | `uint32_t` | Number of fixed-point elements in each input/output block. † |
 | `num_block` | `uint32_t` | Number of input blocks combined elementwise. † |
 | `p_src` | `@@q7_t` | Array of input-block pointers; subtraction starts from the first block and subtracts subsequent blocks. † |
@@ -5146,7 +5146,7 @@ void local_multiple_sub_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t b
 
 **Native result:** `void`.
 
-**Call shape [`local_multiple_sub_q7`](../ml.lm2#L5972):**
+**Call shape [`local_multiple_sub_q7`](../ml.lm2#L5751):**
 
 ```lm2
 ml\nnom\local_multiple_sub_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -5154,9 +5154,9 @@ ml\nnom\local_multiple_sub_q7(input_p_dst input_out_shift input_block_size input
 
 **C implementation:** [nnom_local.c:1620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1620)
 
-Source: [nnom_local.h:443](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L443)
+Source: [nnom_local.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-443) · [LMX adapter: ml.lm2:5717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5717)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_multiple_sub_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L443)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:443 (nnom: local_multiple_sub_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-443) · [LMX adapter: ml.lm2:5717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5717)
 
 
 <a id="method-capi_af565c87001dd118"></a>
@@ -5168,7 +5168,7 @@ q15 shift to q7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@const_q15_t` | Source fixed-point vector to convert to the other storage width. † |
+| `src` | `const: @q15_t` | Source fixed-point vector to convert to the other storage width. † |
 | `des` | `@q7_t` | Destination vector for the converted fixed-point values. † |
 | `shift` | `uint32_t` | Right-shift bit count before narrowing each value to q7. † |
 | `size` | `uint32_t` | Number of fixed-point elements to process. † |
@@ -5179,7 +5179,7 @@ void local_q15_to_q7 ( const q15_t * src , q7_t * des , uint32_t shift , uint32_
 
 **Native result:** `void`.
 
-**Call shape [`local_q15_to_q7`](../ml.lm2#L5112):**
+**Call shape [`local_q15_to_q7`](../ml.lm2#L4871):**
 
 ```lm2
 ml\nnom\local_q15_to_q7(input_src input_des input_shift input_size)
@@ -5194,9 +5194,9 @@ right shift q15 to q7
 
 **C implementation:** [nnom_local.c:1680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1680)
 
-Source: [nnom_local.c:1679](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local.c#L1679) · [nnom_local.h:883](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L883) · [nnom_local.h:884](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L884)
+Source: [nnom_local.c:1679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1679) · [nnom_local.h:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-883) · [LMX adapter: ml.lm2:4860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4860) · [nnom_local.h:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-884) · [LMX adapter: ml.lm2:4860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4860)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_q15_to_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L884)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:884 (nnom: local_q15_to_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-884) · [LMX adapter: ml.lm2:4860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4860)
 
 
 <a id="method-capi_909686fa87dd70c8"></a>
@@ -5206,7 +5206,7 @@ Source: [nnom_local.c:1679](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@const_q7_t` | Source fixed-point vector to convert to the other storage width. † |
+| `src` | `const: @q7_t` | Source fixed-point vector to convert to the other storage width. † |
 | `des` | `@q15_t` | Destination vector for the converted fixed-point values. † |
 | `size` | `uint32_t` | Number of fixed-point elements to process. † |
 
@@ -5216,7 +5216,7 @@ void local_q7_to_q15 ( const q7_t * src , q15_t * des , uint32_t size )
 
 **Native result:** `void`.
 
-**Call shape [`local_q7_to_q15`](../ml.lm2#L5604):**
+**Call shape [`local_q7_to_q15`](../ml.lm2#L5373):**
 
 ```lm2
 ml\nnom\local_q7_to_q15(input_src input_des input_size)
@@ -5224,9 +5224,9 @@ ml\nnom\local_q7_to_q15(input_src input_des input_size)
 
 **C implementation:** [nnom_local.c:1659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1659)
 
-Source: [nnom_local.h:881](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L881)
+Source: [nnom_local.h:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-881) · [LMX adapter: ml.lm2:5365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5365)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_q7_to_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L881)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:881 (nnom: local_q7_to_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-881) · [LMX adapter: ml.lm2:5365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5365)
 
 
 <a id="method-capi_6a90022faed36907"></a>
@@ -5238,7 +5238,7 @@ Convert Q7 to Q15
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@const_q7_t` | Source fixed-point vector to convert to the other storage width. † |
+| `src` | `const: @q7_t` | Source fixed-point vector to convert to the other storage width. † |
 | `des` | `@q15_t` | Destination vector for the converted fixed-point values. † |
 | `size` | `uint32_t` | Number of fixed-point elements to process. † |
 
@@ -5248,7 +5248,7 @@ void local_q7_to_q15_no_shift ( const q7_t * src , q15_t * des , uint32_t size )
 
 **Native result:** `void`.
 
-**Call shape [`local_q7_to_q15_no_shift`](../ml.lm2#L5612):**
+**Call shape [`local_q7_to_q15_no_shift`](../ml.lm2#L5381):**
 
 ```lm2
 ml\nnom\local_q7_to_q15_no_shift(input_src input_des input_size)
@@ -5256,9 +5256,9 @@ ml\nnom\local_q7_to_q15_no_shift(input_src input_des input_size)
 
 **C implementation:** [nnom_local.c:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1639)
 
-Source: [nnom_local.h:879](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L879) · [nnom_local.h:880](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L880)
+Source: [nnom_local.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-879) · [LMX adapter: ml.lm2:5365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5365) · [nnom_local.h:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-880) · [LMX adapter: ml.lm2:5365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5365)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_q7_to_q15_no_shift](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L880)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:880 (nnom: local_q7_to_q15_no_shift)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-880) · [LMX adapter: ml.lm2:5365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5365)
 
 
 <a id="method-capi_4ead1e2c9459960c"></a>
@@ -5277,7 +5277,7 @@ void local_relu_q15 ( q15_t * data , uint32_t size )
 
 **Native result:** `void`.
 
-**Call shape [`local_relu_q15`](../ml.lm2#L5894):**
+**Call shape [`local_relu_q15`](../ml.lm2#L5670):**
 
 ```lm2
 ml\nnom\local_relu_q15(input_data input_size)
@@ -5285,9 +5285,9 @@ ml\nnom\local_relu_q15(input_data input_size)
 
 **C implementation:** [nnom_local_q15.c:1397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1397)
 
-Source: [nnom_local.h:892](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L892)
+Source: [nnom_local.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-892) · [LMX adapter: ml.lm2:5664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5664)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: local_relu_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L892)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: nnom_local.h:892 (nnom: local_relu_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-892) · [LMX adapter: ml.lm2:5664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5664)
 
 
 <a id="method-capi_b200530f3662577b"></a>
@@ -5308,7 +5308,7 @@ void local_relu_q7 ( q7_t * data , uint32_t size )
 
 **Native result:** `void`.
 
-**Call shape [`local_relu_q7`](../ml.lm2#L6054):**
+**Call shape [`local_relu_q7`](../ml.lm2#L5833):**
 
 ```lm2
 ml\nnom\local_relu_q7(input_data input_size)
@@ -5316,9 +5316,9 @@ ml\nnom\local_relu_q7(input_data input_size)
 
 **C implementation:** [nnom_local.c:1493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1493)
 
-Source: [nnom_local.h:399](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L399) · [nnom_local.h:400](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L400)
+Source: [nnom_local.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-399) · [LMX adapter: ml.lm2:5826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5826) · [nnom_local.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-400) · [LMX adapter: ml.lm2:5826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5826)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: nnom: local_relu_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L400)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: nnom_local.h:400 (nnom: local_relu_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-400) · [LMX adapter: ml.lm2:5826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5826)
 
 
 <a id="method-capi_65b0a0ed56fddd45"></a>
@@ -5338,7 +5338,7 @@ void local_sigmoid_q15 ( q15_t * data , uint32_t size , uint16_t int_width )
 
 **Native result:** `void`.
 
-**Call shape [`local_sigmoid_q15`](../ml.lm2#L5929):**
+**Call shape [`local_sigmoid_q15`](../ml.lm2#L5705):**
 
 ```lm2
 ml\nnom\local_sigmoid_q15(input_data input_size input_int_width)
@@ -5346,9 +5346,9 @@ ml\nnom\local_sigmoid_q15(input_data input_size input_int_width)
 
 **C implementation:** [nnom_local_q15.c:1470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1470)
 
-Source: [nnom_local.h:895](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L895)
+Source: [nnom_local.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-895) · [LMX adapter: ml.lm2:5697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5697)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_sigmoid_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L895)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:895 (nnom: local_sigmoid_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-895) · [LMX adapter: ml.lm2:5697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5697)
 
 
 <a id="method-capi_adc607277fd0289a"></a>
@@ -5370,7 +5370,7 @@ void local_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t int_width )
 
 **Native result:** `void`.
 
-**Call shape [`local_sigmoid_q7`](../ml.lm2#L6089):**
+**Call shape [`local_sigmoid_q7`](../ml.lm2#L5868):**
 
 ```lm2
 ml\nnom\local_sigmoid_q7(input_data input_size input_int_width)
@@ -5378,9 +5378,9 @@ ml\nnom\local_sigmoid_q7(input_data input_size input_int_width)
 
 **C implementation:** [nnom_local.c:1423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1423)
 
-Source: [nnom_local.h:393](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L393) · [nnom_local.h:394](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L394)
+Source: [nnom_local.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-393) · [LMX adapter: ml.lm2:5859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5859) · [nnom_local.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-394) · [LMX adapter: ml.lm2:5859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5859)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_sigmoid_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L394)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:394 (nnom: local_sigmoid_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-394) · [LMX adapter: ml.lm2:5859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5859)
 
 
 <a id="method-capi_542cee777b1c4e32"></a>
@@ -5392,8 +5392,8 @@ This softmax is a copy from ARM CMSIS implimentation as it was efficient and wri
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vec_in` | `@const_q15_t` | Input score vector for fixed-point softmax. † |
-| `dim_vec` | `const_uint16_t` | Number of scores and output classes in the vector. † |
+| `vec_in` | `const: @q15_t` | Input score vector for fixed-point softmax. † |
+| `dim_vec` | `const: uint16_t` | Number of scores and output classes in the vector. † |
 | `p_out` | `@q15_t` | Destination for quantized softmax output values. † |
 
 ```c
@@ -5402,7 +5402,7 @@ void local_softmax_q15 ( const q15_t * vec_in , const uint16_t dim_vec , q15_t *
 
 **Native result:** `void`.
 
-**Call shape [`local_softmax_q15`](../ml.lm2#L5028):**
+**Call shape [`local_softmax_q15`](../ml.lm2#L4785):**
 
 ```lm2
 ml\nnom\local_softmax_q15(input_vec_in input_dim_vec input_p_out)
@@ -5410,9 +5410,9 @@ ml\nnom\local_softmax_q15(input_vec_in input_dim_vec input_p_out)
 
 **C implementation:** [nnom_local_q15.c:1277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1277)
 
-Source: [nnom_local_q15.c:1275](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/backends/nnom_local_q15.c#L1275) · [nnom_local.h:889](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L889)
+Source: [nnom_local_q15.c:1275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1275) · [nnom_local.h:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-889) · [LMX adapter: ml.lm2:4774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4774)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_softmax_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L889)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:889 (nnom: local_softmax_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-889) · [LMX adapter: ml.lm2:4774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4774)
 
 
 <a id="method-capi_c02dcdd3d953a14c"></a>
@@ -5422,8 +5422,8 @@ Source: [nnom_local_q15.c:1275](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vec_in` | `@const_q7_t` | Input score vector for fixed-point softmax. † |
-| `dim_vec` | `const_uint32_t` | Number of scores and output classes in the vector. † |
+| `vec_in` | `const: @q7_t` | Input score vector for fixed-point softmax. † |
+| `dim_vec` | `const: uint32_t` | Number of scores and output classes in the vector. † |
 | `p_out` | `@q7_t` | Destination for quantized softmax output values. † |
 
 ```c
@@ -5432,7 +5432,7 @@ void local_softmax_q7 ( const q7_t * vec_in , const uint32_t dim_vec , q7_t * p_
 
 **Native result:** `void`.
 
-**Call shape [`local_softmax_q7`](../ml.lm2#L5522):**
+**Call shape [`local_softmax_q7`](../ml.lm2#L5289):**
 
 ```lm2
 ml\nnom\local_softmax_q7(input_vec_in input_dim_vec input_p_out)
@@ -5440,9 +5440,9 @@ ml\nnom\local_softmax_q7(input_vec_in input_dim_vec input_p_out)
 
 **C implementation:** [nnom_local.c:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1300)
 
-Source: [nnom_local.h:391](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L391)
+Source: [nnom_local.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-391) · [LMX adapter: ml.lm2:5281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5281)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_softmax_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L391)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:391 (nnom: local_softmax_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-391) · [LMX adapter: ml.lm2:5281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5281)
 
 
 <a id="method-capi_194e08b040fb2252"></a>
@@ -5457,7 +5457,7 @@ sub
 | `pSrcA` | `@q15_t` | First fixed-point input vector; subtraction computes pSrcA minus pSrcB. † |
 | `pSrcB` | `@q15_t` | Second fixed-point input vector, used element by element with pSrcA. † |
 | `pDst` | `@q15_t` | Destination for the shifted and saturated elementwise arithmetic result. † |
-| `out_shift` | `const_uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `out_shift` | `const: uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
 | `blockSize` | `uint32_t` | Number of fixed-point elements to process. † |
 
 ```c
@@ -5466,7 +5466,7 @@ void local_sub_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16
 
 **Native result:** `void`.
 
-**Call shape [`local_sub_q15`](../ml.lm2#L5867):**
+**Call shape [`local_sub_q15`](../ml.lm2#L5643):**
 
 ```lm2
 ml\nnom\local_sub_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -5474,9 +5474,9 @@ ml\nnom\local_sub_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_b
 
 **C implementation:** [nnom_local_q15.c:1511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1511)
 
-Source: [nnom_local.h:876](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L876) · [nnom_local.h:877](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L877)
+Source: [nnom_local.h:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-876) · [LMX adapter: ml.lm2:5610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5610) · [nnom_local.h:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-877) · [LMX adapter: ml.lm2:5610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5610)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_sub_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L877)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:877 (nnom: local_sub_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-877) · [LMX adapter: ml.lm2:5610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5610)
 
 
 <a id="method-capi_8674fc489d694411"></a>
@@ -5491,7 +5491,7 @@ sub
 | `pSrcA` | `@q7_t` | First fixed-point input vector; subtraction computes pSrcA minus pSrcB. † |
 | `pSrcB` | `@q7_t` | Second fixed-point input vector, used element by element with pSrcA. † |
 | `pDst` | `@q7_t` | Destination for the shifted and saturated elementwise arithmetic result. † |
-| `out_shift` | `const_uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
+| `out_shift` | `const: uint16_t` | Right-shift bit count used to requantize the accumulated output. † |
 | `blockSize` | `uint32_t` | Number of fixed-point elements to process. † |
 
 ```c
@@ -5500,7 +5500,7 @@ void local_sub_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t o
 
 **Native result:** `void`.
 
-**Call shape [`local_sub_q7`](../ml.lm2#L6042):**
+**Call shape [`local_sub_q7`](../ml.lm2#L5821):**
 
 ```lm2
 ml\nnom\local_sub_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -5508,9 +5508,9 @@ ml\nnom\local_sub_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_bl
 
 **C implementation:** [nnom_local.c:1567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1567)
 
-Source: [nnom_local.h:427](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L427) · [nnom_local.h:428](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L428)
+Source: [nnom_local.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-427) · [LMX adapter: ml.lm2:5788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5788) · [nnom_local.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-428) · [LMX adapter: ml.lm2:5788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5788)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_sub_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L428)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:428 (nnom: local_sub_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-428) · [LMX adapter: ml.lm2:5788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5788)
 
 
 <a id="method-capi_40b437190c6ce622"></a>
@@ -5520,19 +5520,19 @@ Source: [nnom_local.h:427](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q15_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
-| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `dim_kernel_x` | `const_uint16_t` | window kernel size |
-| `dim_kernel_y` | `const_uint16_t` | window kernel size |
-| `padding_x` | `const_uint16_t` | padding sizes |
-| `padding_y` | `const_uint16_t` | padding sizes |
-| `stride_x` | `const_uint16_t` | stride |
-| `stride_y` | `const_uint16_t` | stride |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
-| `output_shift` | `const_uint16_t` | output right shift |
+| `Im_in` | `const: @q15_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const: uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const: uint16_t` | window kernel size |
+| `dim_kernel_y` | `const: uint16_t` | window kernel size |
+| `padding_x` | `const: uint16_t` | padding sizes |
+| `padding_y` | `const: uint16_t` | padding sizes |
+| `stride_x` | `const: uint16_t` | stride |
+| `stride_y` | `const: uint16_t` | stride |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y or H |
+| `output_shift` | `const: uint16_t` | output right shift |
 | `bufferA` | `@q7_t` | a buffer for local storage, size = 4*output_size |
 | `Im_out` | `@q15_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
@@ -5542,7 +5542,7 @@ void local_sumpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Call shape [`local_sumpool_q15_CHW`](../ml.lm2#L4691):**
+**Call shape [`local_sumpool_q15_CHW`](../ml.lm2#L4443):**
 
 ```lm2
 ml\nnom\local_sumpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -5550,9 +5550,9 @@ ml\nnom\local_sumpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 **C implementation:** [nnom_local_q15.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-277)
 
-Source: [nnom_local.h:605](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L605) · [nnom_local.h:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L605) · [nnom_local.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L618) · [nnom_local.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L608) · [nnom_local.h:606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L606) · [nnom_local.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L607) · [nnom_local.h:615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L615) · [nnom_local.h:616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L616) · [nnom_local.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L609) · [nnom_local.h:610](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L610) · [nnom_local.h:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L617) · [nnom_local.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L611) · [nnom_local.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L612) · [nnom_local.h:613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L613) · [nnom_local.h:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L614)
+Source: [nnom_local.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-605) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-605) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-618) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-608) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-606) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-607) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-615) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-616) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-609) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-610) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-617) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-611) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-612) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-613) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-614) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_sumpool_q15_CHW](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L605)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:605 (nnom: local_sumpool_q15_CHW)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-605) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370)
 
 
 <a id="method-capi_7a90846fde5fd2d4"></a>
@@ -5562,19 +5562,19 @@ Source: [nnom_local.h:605](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q15_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
-| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `dim_kernel_x` | `const_uint16_t` | window kernel size |
-| `dim_kernel_y` | `const_uint16_t` | window kernel size |
-| `padding_x` | `const_uint16_t` | padding sizes |
-| `padding_y` | `const_uint16_t` | padding sizes |
-| `stride_x` | `const_uint16_t` | stride |
-| `stride_y` | `const_uint16_t` | stride |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
-| `output_shift` | `const_uint16_t` | output right shift |
+| `Im_in` | `const: @q15_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const: uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const: uint16_t` | window kernel size |
+| `dim_kernel_y` | `const: uint16_t` | window kernel size |
+| `padding_x` | `const: uint16_t` | padding sizes |
+| `padding_y` | `const: uint16_t` | padding sizes |
+| `stride_x` | `const: uint16_t` | stride |
+| `stride_y` | `const: uint16_t` | stride |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y or H |
+| `output_shift` | `const: uint16_t` | output right shift |
 | `bufferA` | `@q7_t` | a buffer for local storage, size = 4*output_size |
 | `Im_out` | `@q15_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
@@ -5584,7 +5584,7 @@ void local_sumpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Call shape [`local_sumpool_q15_HWC`](../ml.lm2#L4710):**
+**Call shape [`local_sumpool_q15_HWC`](../ml.lm2#L4463):**
 
 ```lm2
 ml\nnom\local_sumpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -5592,9 +5592,9 @@ ml\nnom\local_sumpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 **C implementation:** [nnom_local_q15.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-203)
 
-Source: [nnom_local.h:589](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L589) · [nnom_local.h:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L589) · [nnom_local.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L602) · [nnom_local.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L592) · [nnom_local.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L590) · [nnom_local.h:591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L591) · [nnom_local.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L599) · [nnom_local.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L600) · [nnom_local.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L593) · [nnom_local.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L594) · [nnom_local.h:601](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L601) · [nnom_local.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L595) · [nnom_local.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L596) · [nnom_local.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L597) · [nnom_local.h:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L598)
+Source: [nnom_local.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-589) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-589) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-602) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-592) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-590) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-591) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-599) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-600) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-593) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-594) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-601) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-595) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-596) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-597) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370) · [nnom_local.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-598) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_sumpool_q15_HWC](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L589)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:589 (nnom: local_sumpool_q15_HWC)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-589) · [LMX adapter: ml.lm2:4370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4370)
 
 
 <a id="method-capi_fc4cd25a95722229"></a>
@@ -5604,18 +5604,18 @@ Source: [nnom_local.h:589](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q7_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
-| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `dim_kernel_x` | `const_uint16_t` | window kernel size |
-| `dim_kernel_y` | `const_uint16_t` | window kernel size |
-| `padding_x` | `const_uint16_t` | padding sizes |
-| `padding_y` | `const_uint16_t` | padding sizes |
-| `stride_x` | `const_uint16_t` | stride |
-| `stride_y` | `const_uint16_t` | stride |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `Im_in` | `const: @q7_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const: uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const: uint16_t` | window kernel size |
+| `dim_kernel_y` | `const: uint16_t` | window kernel size |
+| `padding_x` | `const: uint16_t` | padding sizes |
+| `padding_y` | `const: uint16_t` | padding sizes |
+| `stride_x` | `const: uint16_t` | stride |
+| `stride_y` | `const: uint16_t` | stride |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y or H |
 | `bufferA` | `@q7_t` | a buffer for local storage, size = 4*output_size |
 | `Im_out` | `@q7_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
@@ -5625,7 +5625,7 @@ void local_sumpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 
 **Native result:** `void`.
 
-**Call shape [`local_sumpool_q7_CHW`](../ml.lm2#L5241):**
+**Call shape [`local_sumpool_q7_CHW`](../ml.lm2#L5005):**
 
 ```lm2
 ml\nnom\local_sumpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -5633,9 +5633,9 @@ ml\nnom\local_sumpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 
 **C implementation:** [nnom_local.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-279)
 
-Source: [nnom_local.h:145](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L145) · [nnom_local.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L145) · [nnom_local.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L157) · [nnom_local.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L148) · [nnom_local.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L146) · [nnom_local.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L147) · [nnom_local.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L155) · [nnom_local.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L156) · [nnom_local.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L149) · [nnom_local.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L150) · [nnom_local.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L151) · [nnom_local.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L152) · [nnom_local.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L153) · [nnom_local.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L154)
+Source: [nnom_local.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-145) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-145) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-157) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-148) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-146) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-147) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-155) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-156) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-149) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-150) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-151) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-152) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-153) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-154) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_sumpool_q7_CHW](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L145)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:145 (nnom: local_sumpool_q7_CHW)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-145) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935)
 
 
 <a id="method-capi_b060a1ac8c5c4e8b"></a>
@@ -5645,18 +5645,18 @@ Source: [nnom_local.h:145](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q7_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
-| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `dim_kernel_x` | `const_uint16_t` | window kernel size |
-| `dim_kernel_y` | `const_uint16_t` | window kernel size |
-| `padding_x` | `const_uint16_t` | padding sizes |
-| `padding_y` | `const_uint16_t` | padding sizes |
-| `stride_x` | `const_uint16_t` | stride |
-| `stride_y` | `const_uint16_t` | stride |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `Im_in` | `const: @q7_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const: uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const: uint16_t` | window kernel size |
+| `dim_kernel_y` | `const: uint16_t` | window kernel size |
+| `padding_x` | `const: uint16_t` | padding sizes |
+| `padding_y` | `const: uint16_t` | padding sizes |
+| `stride_x` | `const: uint16_t` | stride |
+| `stride_y` | `const: uint16_t` | stride |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y or H |
 | `bufferA` | `@q7_t` | a buffer for local storage, size = 4*output_size |
 | `Im_out` | `@q7_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
@@ -5666,7 +5666,7 @@ void local_sumpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 
 **Native result:** `void`.
 
-**Call shape [`local_sumpool_q7_HWC`](../ml.lm2#L5259):**
+**Call shape [`local_sumpool_q7_HWC`](../ml.lm2#L5024):**
 
 ```lm2
 ml\nnom\local_sumpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -5674,9 +5674,9 @@ ml\nnom\local_sumpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 
 **C implementation:** [nnom_local.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-206)
 
-Source: [nnom_local.h:130](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L130) · [nnom_local.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L130) · [nnom_local.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L142) · [nnom_local.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L133) · [nnom_local.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L131) · [nnom_local.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L132) · [nnom_local.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L140) · [nnom_local.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L141) · [nnom_local.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L134) · [nnom_local.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L135) · [nnom_local.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L136) · [nnom_local.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L137) · [nnom_local.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L138) · [nnom_local.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L139)
+Source: [nnom_local.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-130) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-130) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-142) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-133) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-131) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-132) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-140) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-141) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-134) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-135) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-136) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-137) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-138) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935) · [nnom_local.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-139) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_sumpool_q7_HWC](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L130)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:130 (nnom: local_sumpool_q7_HWC)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-130) · [LMX adapter: ml.lm2:4935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4935)
 
 
 <a id="method-capi_847018e101398e20"></a>
@@ -5696,7 +5696,7 @@ void local_tanh_q15 ( q15_t * data , uint32_t size , uint16_t int_width )
 
 **Native result:** `void`.
 
-**Call shape [`local_tanh_q15`](../ml.lm2#L5936):**
+**Call shape [`local_tanh_q15`](../ml.lm2#L5712):**
 
 ```lm2
 ml\nnom\local_tanh_q15(input_data input_size input_int_width)
@@ -5704,9 +5704,9 @@ ml\nnom\local_tanh_q15(input_data input_size input_int_width)
 
 **C implementation:** [nnom_local_q15.c:1475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1475)
 
-Source: [nnom_local.h:896](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L896)
+Source: [nnom_local.h:896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-896) · [LMX adapter: ml.lm2:5697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5697)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_tanh_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L896)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:896 (nnom: local_tanh_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-896) · [LMX adapter: ml.lm2:5697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5697)
 
 
 <a id="method-capi_06fc2f1eed57e910"></a>
@@ -5728,7 +5728,7 @@ void local_tanh_q7 ( q7_t * data , uint32_t size , int16_t int_width )
 
 **Native result:** `void`.
 
-**Call shape [`local_tanh_q7`](../ml.lm2#L6097):**
+**Call shape [`local_tanh_q7`](../ml.lm2#L5876):**
 
 ```lm2
 ml\nnom\local_tanh_q7(input_data input_size input_int_width)
@@ -5736,9 +5736,9 @@ ml\nnom\local_tanh_q7(input_data input_size input_int_width)
 
 **C implementation:** [nnom_local.c:1456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1456)
 
-Source: [nnom_local.h:396](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L396) · [nnom_local.h:397](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L397)
+Source: [nnom_local.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-396) · [LMX adapter: ml.lm2:5859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5859) · [nnom_local.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-397) · [LMX adapter: ml.lm2:5859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5859)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_tanh_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L397)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:397 (nnom: local_tanh_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-397) · [LMX adapter: ml.lm2:5859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5859)
 
 
 <a id="method-capi_5175b80c9264e0ba"></a>
@@ -5748,14 +5748,14 @@ Source: [nnom_local.h:396](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q15_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
-| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `dim_kernel_x` | `const_uint16_t` | window kernel size |
-| `dim_kernel_y` | `const_uint16_t` | window kernel size |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `Im_in` | `const: @q15_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const: uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const: uint16_t` | window kernel size |
+| `dim_kernel_y` | `const: uint16_t` | window kernel size |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y or H |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
 | `Im_out` | `@q15_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
@@ -5765,7 +5765,7 @@ void local_up_sampling_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_
 
 **Native result:** `void`.
 
-**Call shape [`local_up_sampling_q15_CHW`](../ml.lm2#L4737):**
+**Call shape [`local_up_sampling_q15_CHW`](../ml.lm2#L4491):**
 
 ```lm2
 ml\nnom\local_up_sampling_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -5773,9 +5773,9 @@ ml\nnom\local_up_sampling_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_
 
 **C implementation:** [nnom_local_q15.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-386)
 
-Source: [nnom_local.h:632](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L632) · [nnom_local.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L632) · [nnom_local.h:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L640) · [nnom_local.h:635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L635) · [nnom_local.h:633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L633) · [nnom_local.h:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L634) · [nnom_local.h:638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L638) · [nnom_local.h:639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L639) · [nnom_local.h:636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L636) · [nnom_local.h:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L637)
+Source: [nnom_local.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-632) · [LMX adapter: ml.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4468) · [nnom_local.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-632) · [LMX adapter: ml.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4468) · [nnom_local.h:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-640) · [LMX adapter: ml.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4468) · [nnom_local.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-635) · [LMX adapter: ml.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4468) · [nnom_local.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-633) · [LMX adapter: ml.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4468) · [nnom_local.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-634) · [LMX adapter: ml.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4468) · [nnom_local.h:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-638) · [LMX adapter: ml.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4468) · [nnom_local.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-639) · [LMX adapter: ml.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4468) · [nnom_local.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-636) · [LMX adapter: ml.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4468) · [nnom_local.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-637) · [LMX adapter: ml.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4468)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_up_sampling_q15_CHW](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L632)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:632 (nnom: local_up_sampling_q15_CHW)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-632) · [LMX adapter: ml.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4468)
 
 
 <a id="method-capi_cf06dbd33f931166"></a>
@@ -5785,14 +5785,14 @@ Source: [nnom_local.h:632](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q15_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
-| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `dim_kernel_x` | `const_uint16_t` | window kernel size |
-| `dim_kernel_y` | `const_uint16_t` | window kernel size |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `Im_in` | `const: @q15_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const: uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const: uint16_t` | window kernel size |
+| `dim_kernel_y` | `const: uint16_t` | window kernel size |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y or H |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
 | `Im_out` | `@q15_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
@@ -5802,7 +5802,7 @@ void local_up_sampling_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_
 
 **Native result:** `void`.
 
-**Call shape [`local_up_sampling_q15_HWC`](../ml.lm2#L4751):**
+**Call shape [`local_up_sampling_q15_HWC`](../ml.lm2#L4506):**
 
 ```lm2
 ml\nnom\local_up_sampling_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -5810,9 +5810,9 @@ ml\nnom\local_up_sampling_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_
 
 **C implementation:** [nnom_local_q15.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-354)
 
-Source: [nnom_local.h:621](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L621) · [nnom_local.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L621) · [nnom_local.h:629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L629) · [nnom_local.h:624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L624) · [nnom_local.h:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L622) · [nnom_local.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L623) · [nnom_local.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L627) · [nnom_local.h:628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L628) · [nnom_local.h:625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L625) · [nnom_local.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L626)
+Source: [nnom_local.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-621) · [LMX adapter: ml.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4468) · [nnom_local.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-621) · [LMX adapter: ml.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4468) · [nnom_local.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-629) · [LMX adapter: ml.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4468) · [nnom_local.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-624) · [LMX adapter: ml.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4468) · [nnom_local.h:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-622) · [LMX adapter: ml.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4468) · [nnom_local.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-623) · [LMX adapter: ml.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4468) · [nnom_local.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-627) · [LMX adapter: ml.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4468) · [nnom_local.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-628) · [LMX adapter: ml.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4468) · [nnom_local.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-625) · [LMX adapter: ml.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4468) · [nnom_local.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-626) · [LMX adapter: ml.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4468)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_up_sampling_q15_HWC](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L621)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:621 (nnom: local_up_sampling_q15_HWC)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-621) · [LMX adapter: ml.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4468)
 
 
 <a id="method-capi_b8aac59256ded00d"></a>
@@ -5822,14 +5822,14 @@ Source: [nnom_local.h:621](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q7_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
-| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `dim_kernel_x` | `const_uint16_t` | window kernel size |
-| `dim_kernel_y` | `const_uint16_t` | window kernel size |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `Im_in` | `const: @q7_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const: uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const: uint16_t` | window kernel size |
+| `dim_kernel_y` | `const: uint16_t` | window kernel size |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y or H |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
 | `Im_out` | `@q7_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
@@ -5839,7 +5839,7 @@ void local_up_sampling_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x 
 
 **Native result:** `void`.
 
-**Call shape [`local_up_sampling_q7_CHW`](../ml.lm2#L5286):**
+**Call shape [`local_up_sampling_q7_CHW`](../ml.lm2#L5052):**
 
 ```lm2
 ml\nnom\local_up_sampling_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -5847,9 +5847,9 @@ ml\nnom\local_up_sampling_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y
 
 **C implementation:** [nnom_local.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-387)
 
-Source: [nnom_local.h:172](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L172) · [nnom_local.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L172) · [nnom_local.c:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L395) · [nnom_local.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L175) · [nnom_local.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L173) · [nnom_local.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L174) · [nnom_local.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L178) · [nnom_local.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L179) · [nnom_local.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L176) · [nnom_local.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L177)
+Source: [nnom_local.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-172) · [LMX adapter: ml.lm2:5029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5029) · [nnom_local.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-172) · [LMX adapter: ml.lm2:5029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5029) · [nnom_local.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-395) · [nnom_local.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-175) · [LMX adapter: ml.lm2:5029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5029) · [nnom_local.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-173) · [LMX adapter: ml.lm2:5029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5029) · [nnom_local.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-174) · [LMX adapter: ml.lm2:5029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5029) · [nnom_local.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-178) · [LMX adapter: ml.lm2:5029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5029) · [nnom_local.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-179) · [LMX adapter: ml.lm2:5029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5029) · [nnom_local.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-176) · [LMX adapter: ml.lm2:5029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5029) · [nnom_local.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-177) · [LMX adapter: ml.lm2:5029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5029)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_up_sampling_q7_CHW](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L172)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:172 (nnom: local_up_sampling_q7_CHW)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-172) · [LMX adapter: ml.lm2:5029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5029)
 
 
 <a id="method-capi_681bd15372495969"></a>
@@ -5861,14 +5861,14 @@ customised up sample pooling
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q7_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
-| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `dim_kernel_x` | `const_uint16_t` | window kernel size |
-| `dim_kernel_y` | `const_uint16_t` | window kernel size |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
-| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `Im_in` | `const: @q7_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const: uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const: uint16_t` | window kernel size |
+| `dim_kernel_y` | `const: uint16_t` | window kernel size |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const: uint16_t` | output image dimension y or H |
 | `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
 | `Im_out` | `@q7_t` | Destination for the pooled or upsampled quantized feature map in the function's CHW/HWC layout. † |
 
@@ -5878,7 +5878,7 @@ void local_up_sampling_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x 
 
 **Native result:** `void`.
 
-**Call shape [`local_up_sampling_q7_HWC`](../ml.lm2#L5301):**
+**Call shape [`local_up_sampling_q7_HWC`](../ml.lm2#L5068):**
 
 ```lm2
 ml\nnom\local_up_sampling_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -5899,9 +5899,9 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 **C implementation:** [nnom_local.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-355)
 
-Source: [nnom_local.h:160](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L160) · [nnom_local.h:161](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L161) · [nnom_local.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L161) · [nnom_local.c:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/src/backends/nnom_local.c#L363) · [nnom_local.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L164) · [nnom_local.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L162) · [nnom_local.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L163) · [nnom_local.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L167) · [nnom_local.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L168) · [nnom_local.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L165) · [nnom_local.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L166)
+Source: [nnom_local.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-160) · [LMX adapter: ml.lm2:5029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5029) · [nnom_local.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-161) · [LMX adapter: ml.lm2:5029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5029) · [nnom_local.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-161) · [LMX adapter: ml.lm2:5029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5029) · [nnom_local.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-363) · [nnom_local.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-164) · [LMX adapter: ml.lm2:5029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5029) · [nnom_local.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-162) · [LMX adapter: ml.lm2:5029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5029) · [nnom_local.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-163) · [LMX adapter: ml.lm2:5029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5029) · [nnom_local.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-167) · [LMX adapter: ml.lm2:5029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5029) · [nnom_local.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-168) · [LMX adapter: ml.lm2:5029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5029) · [nnom_local.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-165) · [LMX adapter: ml.lm2:5029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5029) · [nnom_local.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-166) · [LMX adapter: ml.lm2:5029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5029)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_up_sampling_q7_HWC](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L161)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:161 (nnom: local_up_sampling_q7_HWC)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-161) · [LMX adapter: ml.lm2:5029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5029)
 
 
 <a id="method-capi_e5f9854b4ca84c6a"></a>
@@ -5911,17 +5911,17 @@ Source: [nnom_local.h:160](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q15_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
-| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `padding_top` | `const_uint16_t` | padding sizes y |
-| `padding_bottom` | `const_uint16_t` | padding sizes y |
-| `padding_left` | `const_uint16_t` | padding sizes x |
-| `padding_right` | `const_uint16_t` | padding sizes x |
+| `Im_in` | `const: @q15_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const: uint16_t` | input image dimention y |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `padding_top` | `const: uint16_t` | padding sizes y |
+| `padding_bottom` | `const: uint16_t` | padding sizes y |
+| `padding_left` | `const: uint16_t` | padding sizes x |
+| `padding_right` | `const: uint16_t` | padding sizes x |
 | `Im_out` | `@q15_t` | output image |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | Height of the output feature map after cropping or zero padding. † |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const: uint16_t` | Height of the output feature map after cropping or zero padding. † |
 
 ```c
 void local_zero_padding_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -5929,7 +5929,7 @@ void local_zero_padding_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in
 
 **Native result:** `void`.
 
-**Call shape [`local_zero_padding_CHW_q15`](../ml.lm2#L4863):**
+**Call shape [`local_zero_padding_CHW_q15`](../ml.lm2#L4620):**
 
 ```lm2
 ml\nnom\local_zero_padding_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -5937,9 +5937,9 @@ ml\nnom\local_zero_padding_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in
 
 **C implementation:** [nnom_local_q15.c:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-909)
 
-Source: [nnom_local.h:776](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L776) · [nnom_local.h:776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L776) · [nnom_local.h:784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L784) · [nnom_local.h:779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L779) · [nnom_local.h:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L777) · [nnom_local.h:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L778) · [nnom_local.h:785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L785) · [nnom_local.h:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L781) · [nnom_local.h:782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L782) · [nnom_local.h:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L783) · [nnom_local.h:780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L780)
+Source: [nnom_local.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-776) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-776) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-784) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-779) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-777) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-778) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-785) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-781) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-782) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-783) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-780) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_zero_padding_CHW_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L776)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:776 (nnom: local_zero_padding_CHW_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-776) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566)
 
 
 <a id="method-capi_4c50973bce36f336"></a>
@@ -5949,17 +5949,17 @@ Source: [nnom_local.h:776](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q7_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
-| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `padding_top` | `const_uint16_t` | padding sizes y |
-| `padding_bottom` | `const_uint16_t` | padding sizes y |
-| `padding_left` | `const_uint16_t` | padding sizes x |
-| `padding_right` | `const_uint16_t` | padding sizes x |
+| `Im_in` | `const: @q7_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const: uint16_t` | input image dimention y |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `padding_top` | `const: uint16_t` | padding sizes y |
+| `padding_bottom` | `const: uint16_t` | padding sizes y |
+| `padding_left` | `const: uint16_t` | padding sizes x |
+| `padding_right` | `const: uint16_t` | padding sizes x |
 | `Im_out` | `@q7_t` | output image |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | Height of the output feature map after cropping or zero padding. † |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const: uint16_t` | Height of the output feature map after cropping or zero padding. † |
 
 ```c
 void local_zero_padding_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -5967,7 +5967,7 @@ void local_zero_padding_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x
 
 **Native result:** `void`.
 
-**Call shape [`local_zero_padding_CHW_q7`](../ml.lm2#L5360):**
+**Call shape [`local_zero_padding_CHW_q7`](../ml.lm2#L5127):**
 
 ```lm2
 ml\nnom\local_zero_padding_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -5975,9 +5975,9 @@ ml\nnom\local_zero_padding_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_
 
 **C implementation:** [nnom_local.c:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-908)
 
-Source: [nnom_local.h:317](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L317) · [nnom_local.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L317) · [nnom_local.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L325) · [nnom_local.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L320) · [nnom_local.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L318) · [nnom_local.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L319) · [nnom_local.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L326) · [nnom_local.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L322) · [nnom_local.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L323) · [nnom_local.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L324) · [nnom_local.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L321)
+Source: [nnom_local.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-317) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-317) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-325) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-320) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-318) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-319) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-326) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-322) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-323) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-324) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-321) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_zero_padding_CHW_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L317)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:317 (nnom: local_zero_padding_CHW_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-317) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073)
 
 
 <a id="method-capi_443afb356b10bdfc"></a>
@@ -5987,17 +5987,17 @@ Source: [nnom_local.h:317](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q15_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
-| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `padding_top` | `const_uint16_t` | padding sizes y |
-| `padding_bottom` | `const_uint16_t` | padding sizes y |
-| `padding_left` | `const_uint16_t` | padding sizes x |
-| `padding_right` | `const_uint16_t` | padding sizes x |
+| `Im_in` | `const: @q15_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const: uint16_t` | input image dimention y |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `padding_top` | `const: uint16_t` | padding sizes y |
+| `padding_bottom` | `const: uint16_t` | padding sizes y |
+| `padding_left` | `const: uint16_t` | padding sizes x |
+| `padding_right` | `const: uint16_t` | padding sizes x |
 | `Im_out` | `@q15_t` | output image |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | Height of the output feature map after cropping or zero padding. † |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const: uint16_t` | Height of the output feature map after cropping or zero padding. † |
 
 ```c
 void local_zero_padding_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -6005,7 +6005,7 @@ void local_zero_padding_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in
 
 **Native result:** `void`.
 
-**Call shape [`local_zero_padding_HWC_q15`](../ml.lm2#L4878):**
+**Call shape [`local_zero_padding_HWC_q15`](../ml.lm2#L4635):**
 
 ```lm2
 ml\nnom\local_zero_padding_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -6013,9 +6013,9 @@ ml\nnom\local_zero_padding_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in
 
 **C implementation:** [nnom_local_q15.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-869)
 
-Source: [nnom_local.h:764](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L764) · [nnom_local.h:764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L764) · [nnom_local.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L772) · [nnom_local.h:767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L767) · [nnom_local.h:765](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L765) · [nnom_local.h:766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L766) · [nnom_local.h:773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L773) · [nnom_local.h:769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L769) · [nnom_local.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L770) · [nnom_local.h:771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L771) · [nnom_local.h:768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L768)
+Source: [nnom_local.h:764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-764) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-764) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-772) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-767) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-765) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-766) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-773) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-769) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-770) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-771) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566) · [nnom_local.h:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-768) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_zero_padding_HWC_q15](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L764)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:764 (nnom: local_zero_padding_HWC_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-764) · [LMX adapter: ml.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4566)
 
 
 <a id="method-capi_630f6b16dab37e85"></a>
@@ -6025,17 +6025,17 @@ Source: [nnom_local.h:764](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `@const_q7_t` | input image |
-| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
-| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
-| `ch_im_in` | `const_uint16_t` | number of input image channels |
-| `padding_top` | `const_uint16_t` | padding sizes y |
-| `padding_bottom` | `const_uint16_t` | padding sizes y |
-| `padding_left` | `const_uint16_t` | padding sizes x |
-| `padding_right` | `const_uint16_t` | padding sizes x |
+| `Im_in` | `const: @q7_t` | input image |
+| `dim_im_in_x` | `const: uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const: uint16_t` | input image dimention y |
+| `ch_im_in` | `const: uint16_t` | number of input image channels |
+| `padding_top` | `const: uint16_t` | padding sizes y |
+| `padding_bottom` | `const: uint16_t` | padding sizes y |
+| `padding_left` | `const: uint16_t` | padding sizes x |
+| `padding_right` | `const: uint16_t` | padding sizes x |
 | `Im_out` | `@q7_t` | output image |
-| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
-| `dim_im_out_y` | `const_uint16_t` | Height of the output feature map after cropping or zero padding. † |
+| `dim_im_out_x` | `const: uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const: uint16_t` | Height of the output feature map after cropping or zero padding. † |
 
 ```c
 void local_zero_padding_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -6043,7 +6043,7 @@ void local_zero_padding_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x
 
 **Native result:** `void`.
 
-**Call shape [`local_zero_padding_HWC_q7`](../ml.lm2#L5375):**
+**Call shape [`local_zero_padding_HWC_q7`](../ml.lm2#L5142):**
 
 ```lm2
 ml\nnom\local_zero_padding_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -6051,9 +6051,9 @@ ml\nnom\local_zero_padding_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_
 
 **C implementation:** [nnom_local.c:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-868)
 
-Source: [nnom_local.h:305](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L305) · [nnom_local.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L305) · [nnom_local.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L313) · [nnom_local.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L308) · [nnom_local.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L306) · [nnom_local.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L307) · [nnom_local.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L314) · [nnom_local.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L310) · [nnom_local.h:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L311) · [nnom_local.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L312) · [nnom_local.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L309)
+Source: [nnom_local.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-305) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-305) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-313) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-308) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-306) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-307) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-314) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-310) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-311) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-312) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073) · [nnom_local.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-309) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: local_zero_padding_HWC_q7](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L305)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom_local.h:305 (nnom: local_zero_padding_HWC_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=en#line-305) · [LMX adapter: ml.lm2:5073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5073)
 
 
 <a id="method-capi_f44b3b92028ee8aa"></a>
@@ -6073,7 +6073,7 @@ nnom_status_t lstm_cell_free ( nnom_rnn_cell_t * cell )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`lstm_cell_free`](../ml.lm2#L7156):**
+**Call shape [`lstm_cell_free`](../ml.lm2#L7157):**
 
 ```lm2
 ml\nnom\lstm_cell_free(input_cell)
@@ -6081,7 +6081,7 @@ ml\nnom\lstm_cell_free(input_cell)
 
 **C implementation:** [nnom_lstm_cell.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=en#line-57)
 
-Source: [nnom_lstm_cell.h:56](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_lstm_cell.h#L56)
+Source: [nnom_lstm_cell.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_lstm_cell.h&lang=en#line-56) · [LMX adapter: ml.lm2:7136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7136)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -6105,7 +6105,7 @@ nnom_status_t lstm_cell_q7_q15_build ( nnom_rnn_cell_t * cell )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`lstm_cell_q7_q15_build`](../ml.lm2#L7162):**
+**Call shape [`lstm_cell_q7_q15_build`](../ml.lm2#L7163):**
 
 ```lm2
 ml\nnom\lstm_cell_q7_q15_build(input_cell)
@@ -6113,7 +6113,7 @@ ml\nnom\lstm_cell_q7_q15_build(input_cell)
 
 **C implementation:** [nnom_lstm_cell.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=en#line-87)
 
-Source: [nnom_lstm_cell.c:86](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_lstm_cell.c#L86) · [nnom_lstm_cell.h:57](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_lstm_cell.h#L57)
+Source: [nnom_lstm_cell.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=en#line-86) · [nnom_lstm_cell.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_lstm_cell.h&lang=en#line-57) · [LMX adapter: ml.lm2:7136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7136)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -6137,7 +6137,7 @@ nnom_status_t lstm_cell_q7_q15_run ( nnom_rnn_cell_t * cell )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`lstm_cell_q7_q15_run`](../ml.lm2#L7168):**
+**Call shape [`lstm_cell_q7_q15_run`](../ml.lm2#L7169):**
 
 ```lm2
 ml\nnom\lstm_cell_q7_q15_run(input_cell)
@@ -6145,7 +6145,7 @@ ml\nnom\lstm_cell_q7_q15_run(input_cell)
 
 **C implementation — source variants:** [nnom_lstm_cell.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=en#line-121) · [nnom_lstm_cell.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=en#line-230)
 
-Source: [nnom_lstm_cell.c:118](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_lstm_cell.c#L118) · [nnom_lstm_cell.h:58](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_lstm_cell.h#L58)
+Source: [nnom_lstm_cell.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=en#line-118) · [nnom_lstm_cell.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_lstm_cell.h&lang=en#line-58) · [LMX adapter: ml.lm2:7136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7136)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -6159,7 +6159,7 @@ LSTM
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_lstm_cell_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_lstm_cell_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_rnn_cell_t`.
 
@@ -6169,7 +6169,7 @@ nnom_rnn_cell_t * lstm_cell_s ( const nnom_lstm_cell_config_t * config )
 
 **Native result:** `nnom_rnn_cell_t *`.
 
-**Call shape [`lstm_cell_s`](../ml.lm2#L6633):**
+**Call shape [`lstm_cell_s`](../ml.lm2#L6622):**
 
 ```lm2
 ml\nnom\lstm_cell_s(input_config)
@@ -6186,7 +6186,7 @@ type of activation
 
 **C implementation:** [nnom_lstm_cell.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=en#line-30)
 
-Source: [nnom_lstm_cell.c:27](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_lstm_cell.c#L27) · [nnom_lstm_cell.h:53](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_lstm_cell.h#L53) · [nnom_lstm_cell.h:54](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_lstm_cell.h#L54)
+Source: [nnom_lstm_cell.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=en#line-27) · [nnom_lstm_cell.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_lstm_cell.h&lang=en#line-53) · [LMX adapter: ml.lm2:6615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6615) · [nnom_lstm_cell.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_lstm_cell.h&lang=en#line-54) · [LMX adapter: ml.lm2:6615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6615)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -6210,7 +6210,7 @@ nnom_status_t maxpool_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`maxpool_build`](../ml.lm2#L6952):**
+**Call shape [`maxpool_build`](../ml.lm2#L6948):**
 
 ```lm2
 ml\nnom\maxpool_build(input_layer)
@@ -6218,7 +6218,7 @@ ml\nnom\maxpool_build(input_layer)
 
 **C implementation:** [nnom_maxpool.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_maxpool.c&lang=en#line-101)
 
-Source: [nnom_maxpool.h:51](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_maxpool.h#L51) · [nnom_maxpool.h:52](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_maxpool.h#L52)
+Source: [nnom_maxpool.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=en#line-51) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797) · [nnom_maxpool.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=en#line-52) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -6240,7 +6240,7 @@ nnom_status_t maxpool_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`maxpool_run`](../ml.lm2#L6957):**
+**Call shape [`maxpool_run`](../ml.lm2#L6953):**
 
 ```lm2
 ml\nnom\maxpool_run(input_layer)
@@ -6248,7 +6248,7 @@ ml\nnom\maxpool_run(input_layer)
 
 **C implementation:** [nnom_maxpool.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_maxpool.c&lang=en#line-134)
 
-Source: [nnom_maxpool.h:53](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_maxpool.h#L53)
+Source: [nnom_maxpool.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=en#line-53) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -6262,7 +6262,7 @@ API
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_pool_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_pool_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -6272,7 +6272,7 @@ nnom_layer_t * maxpool_s ( const nnom_pool_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`maxpool_s`](../ml.lm2#L6671):**
+**Call shape [`maxpool_s`](../ml.lm2#L6660):**
 
 ```lm2
 ml\nnom\maxpool_s(input_config)
@@ -6280,7 +6280,7 @@ ml\nnom\maxpool_s(input_config)
 
 **C implementation:** [nnom_maxpool.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_maxpool.c&lang=en#line-27)
 
-Source: [nnom_maxpool.h:55](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_maxpool.h#L55) · [nnom_maxpool.h:56](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_maxpool.h#L56)
+Source: [nnom_maxpool.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=en#line-55) · [LMX adapter: ml.lm2:6648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6648) · [nnom_maxpool.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=en#line-56) · [LMX adapter: ml.lm2:6648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6648)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -6306,7 +6306,7 @@ nnom_status_t model_compile ( nnom_model_t * m , nnom_layer_t * input , nnom_lay
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`model_compile`](../ml.lm2#L5673):**
+**Call shape [`model_compile`](../ml.lm2#L5445):**
 
 ```lm2
 ml\nnom\model_compile(input_m input_input input_output)
@@ -6323,9 +6323,9 @@ in this case, if output = NULL, the compile can find it by its own.
 
 **C implementation:** [nnom.c:923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-923)
 
-Source: [nnom.c:920](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L920) · [nnom.h:395](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L395) · [nnom.h:396](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L396)
+Source: [nnom.c:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-920) · [nnom.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-395) · [LMX adapter: ml.lm2:5435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5435) · [nnom.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-396) · [LMX adapter: ml.lm2:5435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5435)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: model_compile](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L396)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom.h:396 (nnom: model_compile)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-396) · [LMX adapter: ml.lm2:5435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5435)
 
 
 <a id="method-capi_4189e7286b35f95d"></a>
@@ -6345,7 +6345,7 @@ void model_delete ( nnom_model_t * m )
 
 **Native result:** `void`.
 
-**Call shape [`model_delete`](../ml.lm2#L7080):**
+**Call shape [`model_delete`](../ml.lm2#L7076):**
 
 ```lm2
 ml\nnom\model_delete(input_m)
@@ -6353,9 +6353,9 @@ ml\nnom\model_delete(input_m)
 
 **C implementation:** [nnom.c:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-374)
 
-Source: [nnom.h:399](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L399) · [nnom.h:400](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L400)
+Source: [nnom.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-399) · [LMX adapter: ml.lm2:7071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7071) · [nnom.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-400) · [LMX adapter: ml.lm2:7071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7071)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: model_delete](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L400)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom.h:400 (nnom: model_delete)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-400) · [LMX adapter: ml.lm2:7071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7071)
 
 
 <a id="method-capi_1c37a8f442aa98db"></a>
@@ -6375,7 +6375,7 @@ void model_delete_callback ( nnom_model_t * m )
 
 **Native result:** `void`.
 
-**Call shape [`model_delete_callback`](../ml.lm2#L7086):**
+**Call shape [`model_delete_callback`](../ml.lm2#L7082):**
 
 ```lm2
 ml\nnom\model_delete_callback(input_m)
@@ -6383,9 +6383,9 @@ ml\nnom\model_delete_callback(input_m)
 
 **C implementation:** [nnom.c:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-1086)
 
-Source: [nnom.c:1085](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L1085) · [nnom.h:408](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L408) · [nnom.h:409](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L409)
+Source: [nnom.c:1085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-1085) · [nnom.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-408) · [LMX adapter: ml.lm2:7071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7071) · [nnom.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-409) · [LMX adapter: ml.lm2:7071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7071)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: model_delete_callback](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L409)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom.h:409 (nnom: model_delete_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-409) · [LMX adapter: ml.lm2:7071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7071)
 
 
 <a id="method-capi_4af639a35d49546d"></a>
@@ -6403,7 +6403,7 @@ void model_io_format ( nnom_model_t * m )
 
 **Native result:** `void`.
 
-**Call shape [`model_io_format`](../ml.lm2#L7091):**
+**Call shape [`model_io_format`](../ml.lm2#L7087):**
 
 ```lm2
 ml\nnom\model_io_format(input_m)
@@ -6411,7 +6411,7 @@ ml\nnom\model_io_format(input_m)
 
 **C implementation:** [nnom_utils.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-376)
 
-Source: [nnom_utils.h:85](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L85)
+Source: [nnom_utils.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=en#line-85) · [LMX adapter: ml.lm2:7071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7071)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -6435,7 +6435,7 @@ nnom_status_t model_run ( nnom_model_t * m )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`model_run`](../ml.lm2#L7065):**
+**Call shape [`model_run`](../ml.lm2#L7061):**
 
 ```lm2
 ml\nnom\model_run(input_m)
@@ -6450,9 +6450,9 @@ run all layers.
 
 **C implementation:** [nnom.c:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-1070)
 
-Source: [nnom.c:1069](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L1069) · [nnom.h:397](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L397) · [nnom.h:398](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L398)
+Source: [nnom.c:1069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-1069) · [nnom.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-397) · [LMX adapter: ml.lm2:7055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7055) · [nnom.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-398) · [LMX adapter: ml.lm2:7055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7055)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: model_run](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L398)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom.h:398 (nnom: model_run)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-398) · [LMX adapter: ml.lm2:7055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7055)
 
 
 <a id="method-capi_cfe9fa3a0141f2d4"></a>
@@ -6475,7 +6475,7 @@ nnom_status_t model_set_callback ( nnom_model_t * m , nnom_status_t ( * layer_ca
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`model_set_callback`](../ml.lm2#L5640):**
+**Call shape [`model_set_callback`](../ml.lm2#L5411):**
 
 ```lm2
 ml\nnom\model_set_callback(input_m input_layer_callback)
@@ -6490,9 +6490,9 @@ callback, called after each layer has finished the calculation.
 
 **C implementation:** [nnom.c:1076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-1076)
 
-Source: [nnom.c:1075](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L1075) · [nnom.h:404](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L404) · [nnom.h:407](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L407)
+Source: [nnom.c:1075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-1075) · [nnom.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-404) · [LMX adapter: ml.lm2:5400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5400) · [nnom.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-407) · [LMX adapter: ml.lm2:5400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5400)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: model_set_callback](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L407)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom.h:407 (nnom: model_set_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-407) · [LMX adapter: ml.lm2:5400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5400)
 
 
 <a id="method-capi_32bbf2f276fc0b62"></a>
@@ -6510,7 +6510,7 @@ void model_stat ( nnom_model_t * m )
 
 **Native result:** `void`.
 
-**Call shape [`model_stat`](../ml.lm2#L7096):**
+**Call shape [`model_stat`](../ml.lm2#L7092):**
 
 ```lm2
 ml\nnom\model_stat(input_m)
@@ -6518,7 +6518,7 @@ ml\nnom\model_stat(input_m)
 
 **C implementation:** [nnom_utils.c:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-338)
 
-Source: [nnom_utils.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L83)
+Source: [nnom_utils.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=en#line-83) · [LMX adapter: ml.lm2:7071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7071)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -6540,7 +6540,7 @@ nnom_status_t mult_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`mult_run`](../ml.lm2#L6962):**
+**Call shape [`mult_run`](../ml.lm2#L6958):**
 
 ```lm2
 ml\nnom\mult_run(input_layer)
@@ -6548,7 +6548,7 @@ ml\nnom\mult_run(input_layer)
 
 **C implementation:** [nnom_matrix.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=en#line-209)
 
-Source: [nnom_matrix.h:49](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L49)
+Source: [nnom_matrix.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=en#line-49) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -6560,7 +6560,7 @@ Source: [nnom_matrix.h:49](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_matrix_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_matrix_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -6570,7 +6570,7 @@ nnom_layer_t * mult_s ( const nnom_matrix_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`mult_s`](../ml.lm2#L6649):**
+**Call shape [`mult_s`](../ml.lm2#L6638):**
 
 ```lm2
 ml\nnom\mult_s(input_config)
@@ -6578,7 +6578,7 @@ ml\nnom\mult_s(input_config)
 
 **C implementation:** [nnom_matrix.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=en#line-46)
 
-Source: [nnom_matrix.h:54](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L54)
+Source: [nnom_matrix.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=en#line-54) · [LMX adapter: ml.lm2:6627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6627)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -6602,7 +6602,7 @@ nnom_model_t * new_model ( nnom_model_t * m )
 
 **Native result:** `nnom_model_t *`.
 
-**Call shape [`new_model`](../ml.lm2#L7055):**
+**Call shape [`new_model`](../ml.lm2#L7051):**
 
 ```lm2
 ml\nnom\new_model(input_m)
@@ -6617,9 +6617,9 @@ when model=NULL, it create a new sequential model
 
 **C implementation:** [nnom.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-271)
 
-Source: [nnom.c:270](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L270) · [nnom.h:390](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L390) · [nnom.h:392](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L392)
+Source: [nnom.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-270) · [nnom.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-390) · [LMX adapter: ml.lm2:7045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7045) · [nnom.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-392) · [LMX adapter: ml.lm2:7045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7045)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: new_model](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L392)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom.h:392 (nnom: new_model)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-392) · [LMX adapter: ml.lm2:7045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7045)
 
 
 <a id="method-capi_a64702b7b31e4b9e"></a>
@@ -6643,7 +6643,7 @@ nnom_tensor_t * new_tensor ( nnom_qtype_t type , uint32_t num_dim , uint32_t num
 
 **Native result:** `nnom_tensor_t *`.
 
-**Call shape [`new_tensor`](../ml.lm2#L4591):**
+**Call shape [`new_tensor`](../ml.lm2#L4339):**
 
 ```lm2
 ml\nnom\new_tensor(input_type input_num_dim input_num_channel)
@@ -6651,7 +6651,7 @@ ml\nnom\new_tensor(input_type input_num_dim input_num_channel)
 
 **C implementation:** [nnom_tensor.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-53)
 
-Source: [nnom_tensor.c:52](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L52) · [nnom_tensor.h:25](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L25)
+Source: [nnom_tensor.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-52) · [nnom_tensor.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=en#line-25) · [LMX adapter: ml.lm2:4329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4329)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -6676,7 +6676,7 @@ size_t nnom_alignto ( size_t value , uint32_t alignment )
 
 **Native result:** `size_t`.
 
-**Call shape [`nnom_alignto`](../ml.lm2#L6125):**
+**Call shape [`nnom_alignto`](../ml.lm2#L5904):**
 
 ```lm2
 ml\nnom\nnom_alignto(input_value input_alignment)
@@ -6684,9 +6684,9 @@ ml\nnom\nnom_alignto(input_value input_alignment)
 
 **C implementation:** [nnom.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-90)
 
-Source: [nnom.h:379](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L379) · [nnom.h:380](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L380)
+Source: [nnom.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-379) · [LMX adapter: ml.lm2:5896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5896) · [nnom.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-380) · [LMX adapter: ml.lm2:5896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5896)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: nnom_alignto](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L380)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom.h:380 (nnom: nnom_alignto)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-380) · [LMX adapter: ml.lm2:5896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5896)
 
 
 <a id="method-capi_0f1704c0b0e1a48c"></a>
@@ -6704,7 +6704,7 @@ void nnom_free ( void * p )
 
 **Native result:** `void`.
 
-**Call shape [`nnom_free`](../ml.lm2#L6495):**
+**Call shape [`nnom_free`](../ml.lm2#L6474):**
 
 ```lm2
 ml\nnom\nnom_free(input_p)
@@ -6712,9 +6712,9 @@ ml\nnom\nnom_free(input_p)
 
 **C implementation:** [nnom.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-55)
 
-Source: [nnom.h:337](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L337)
+Source: [nnom.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-337) · [LMX adapter: ml.lm2:6470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6470)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: nnom_free](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L337)
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom.h:337 (nnom: nnom_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-337) · [LMX adapter: ml.lm2:6470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6470)
 
 
 <a id="method-capi_eccb218bda9e84a6"></a>
@@ -6736,7 +6736,7 @@ size_t nnom_hook_length ( nnom_layer_hook_t * hook )
 
 **Native result:** `size_t`.
 
-**Call shape [`nnom_hook_length`](../ml.lm2#L6774):**
+**Call shape [`nnom_hook_length`](../ml.lm2#L6770):**
 
 ```lm2
 ml\nnom\nnom_hook_length(input_hook)
@@ -6744,9 +6744,9 @@ ml\nnom\nnom_hook_length(input_hook)
 
 **C implementation:** [nnom.c:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-471)
 
-Source: [nnom.c:470](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L470) · [nnom.h:382](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L382)
+Source: [nnom.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-470) · [nnom.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-382) · [LMX adapter: ml.lm2:6764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6764)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: nnom_hook_length](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L382)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom.h:382 (nnom: nnom_hook_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-382) · [LMX adapter: ml.lm2:6764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6764)
 
 
 <a id="method-capi_7a49946b58b65c95"></a>
@@ -6768,7 +6768,7 @@ size_t nnom_io_length ( nnom_layer_io_t * io )
 
 **Native result:** `size_t`.
 
-**Call shape [`nnom_io_length`](../ml.lm2#L6785):**
+**Call shape [`nnom_io_length`](../ml.lm2#L6781):**
 
 ```lm2
 ml\nnom\nnom_io_length(input_io)
@@ -6788,9 +6788,9 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [nnom.c:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-457)
 
-Source: [nnom.c:456](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L456) · [nnom.h:381](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L381)
+Source: [nnom.c:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-456) · [nnom.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-381) · [LMX adapter: ml.lm2:6775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6775)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: nnom_io_length](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L381)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom.h:381 (nnom: nnom_io_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-381) · [LMX adapter: ml.lm2:6775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6775)
 
 
 <a id="method-capi_cf61a397c316f11c"></a>
@@ -6810,7 +6810,7 @@ void * nnom_malloc ( size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`nnom_malloc`](../ml.lm2#L7293):**
+**Call shape [`nnom_malloc`](../ml.lm2#L7294):**
 
 ```lm2
 ml\nnom\nnom_malloc(input_size)
@@ -6818,9 +6818,9 @@ ml\nnom\nnom_malloc(input_size)
 
 **C implementation:** [nnom.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-36)
 
-Source: [nnom.h:336](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L336)
+Source: [nnom.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-336) · [LMX adapter: ml.lm2:7289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7289)
 
-**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: nnom_malloc](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L336)
+**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom.h:336 (nnom: nnom_malloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-336) · [LMX adapter: ml.lm2:7289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7289)
 
 
 <a id="method-capi_3074294852097c20"></a>
@@ -6842,7 +6842,7 @@ void * nnom_mem ( size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`nnom_mem`](../ml.lm2#L7299):**
+**Call shape [`nnom_mem`](../ml.lm2#L7300):**
 
 ```lm2
 ml\nnom\nnom_mem(input_size)
@@ -6850,9 +6850,9 @@ ml\nnom\nnom_mem(input_size)
 
 **C implementation:** [nnom.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-58)
 
-Source: [nnom.h:384](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L384) · [nnom.h:385](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L385)
+Source: [nnom.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-384) · [LMX adapter: ml.lm2:7289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7289) · [nnom.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-385) · [LMX adapter: ml.lm2:7289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7289)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: nnom_mem](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L385)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom.h:385 (nnom: nnom_mem)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-385) · [LMX adapter: ml.lm2:7289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7289)
 
 
 <a id="method-capi_efba9a4bb5a511cf"></a>
@@ -6872,7 +6872,7 @@ size_t nnom_mem_stat ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`nnom_mem_stat`](../ml.lm2#L6466):**
+**Call shape [`nnom_mem_stat`](../ml.lm2#L6445):**
 
 ```lm2
 ml\nnom\nnom_mem_stat()
@@ -6880,9 +6880,9 @@ ml\nnom\nnom_mem_stat()
 
 **C implementation:** [nnom.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-70)
 
-Source: [nnom.h:387](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L387) · [nnom.h:388](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L388)
+Source: [nnom.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-387) · [LMX adapter: ml.lm2:6439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6439) · [nnom.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-388) · [LMX adapter: ml.lm2:6439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6439)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: nnom_mem_stat](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L388)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom.h:388 (nnom: nnom_mem_stat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-388) · [LMX adapter: ml.lm2:6439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6439)
 
 
 <a id="method-capi_9bb8b97fe73956c4"></a>
@@ -6906,7 +6906,7 @@ nnom_status_t nnom_predict ( nnom_model_t * m , uint32_t * label , float * prob 
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`nnom_predict`](../ml.lm2#L5688):**
+**Call shape [`nnom_predict`](../ml.lm2#L5460):**
 
 ```lm2
 ml\nnom\nnom_predict(input_m input_label input_prob)
@@ -6927,7 +6927,7 @@ this api test one set of data, return the prediction
 
 **C implementation:** [nnom_utils.c:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-258)
 
-Source: [nnom_utils.c:256](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_utils.c#L256) · [nnom_utils.h:75](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L75) · [nnom_utils.h:81](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L81)
+Source: [nnom_utils.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-256) · [nnom_utils.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=en#line-75) · [LMX adapter: ml.lm2:5450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5450) · [nnom_utils.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=en#line-81) · [LMX adapter: ml.lm2:5450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5450)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -6950,7 +6950,7 @@ void nnom_set_static_buf ( void * buf , size_t size )
 
 **Native result:** `void`.
 
-**Call shape [`nnom_set_static_buf`](../ml.lm2#L4616):**
+**Call shape [`nnom_set_static_buf`](../ml.lm2#L4365):**
 
 ```lm2
 ml\nnom\nnom_set_static_buf(input_buf input_size)
@@ -6958,9 +6958,9 @@ ml\nnom\nnom_set_static_buf(input_buf input_size)
 
 **C implementation:** [nnom.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-30)
 
-Source: [nnom.h:333](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L333) · [nnom.h:335](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L335)
+Source: [nnom.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-333) · [LMX adapter: ml.lm2:4358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4358) · [nnom.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-335) · [LMX adapter: ml.lm2:4358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4358)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: nnom_set_static_buf](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L335)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom.h:335 (nnom: nnom_set_static_buf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-335) · [LMX adapter: ml.lm2:4358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-4358)
 
 
 <a id="method-capi_f75e4129521a3dce"></a>
@@ -6984,7 +6984,7 @@ nnom_status_t output_build ( nnom_layer_t * layer )
 
 **Call form `output_build`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
-Source: [nnom_output.h:31](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L31) · [nnom_output.h:32](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L32)
+Source: [nnom_output.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_output.h&lang=en#line-31) · [LMX description: nnom_nnom.lmx:278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnnom_nnom.lmx&lang=en#line-278) · [nnom_output.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_output.h&lang=en#line-32) · [LMX description: nnom_nnom.lmx:278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnnom_nnom.lmx&lang=en#line-278)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7006,7 +7006,7 @@ nnom_status_t output_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`output_run`](../ml.lm2#L6967):**
+**Call shape [`output_run`](../ml.lm2#L6963):**
 
 ```lm2
 ml\nnom\output_run(input_layer)
@@ -7014,7 +7014,7 @@ ml\nnom\output_run(input_layer)
 
 **C implementation:** [nnom_output.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_output.c&lang=en#line-51)
 
-Source: [nnom_output.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L33)
+Source: [nnom_output.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_output.h&lang=en#line-33) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7028,7 +7028,7 @@ API
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_io_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_io_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -7038,7 +7038,7 @@ nnom_layer_t * output_s ( const nnom_io_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`output_s`](../ml.lm2#L6611):**
+**Call shape [`output_s`](../ml.lm2#L6599):**
 
 ```lm2
 ml\nnom\output_s(input_config)
@@ -7046,7 +7046,7 @@ ml\nnom\output_s(input_config)
 
 **C implementation:** [nnom_output.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_output.c&lang=en#line-23)
 
-Source: [nnom_output.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L35) · [nnom_output.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L36)
+Source: [nnom_output.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_output.h&lang=en#line-35) · [LMX adapter: ml.lm2:6587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6587) · [nnom_output.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_output.h&lang=en#line-36) · [LMX adapter: ml.lm2:6587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6587)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7073,7 +7073,7 @@ nnom_predict_t * prediction_create ( nnom_model_t * m , int8_t * buf_prediction 
 
 **Native result:** `nnom_predict_t *`.
 
-**Call shape [`prediction_create`](../ml.lm2#L5658):**
+**Call shape [`prediction_create`](../ml.lm2#L5430):**
 
 ```lm2
 ml\nnom\prediction_create(input_m input_buf_prediction input_label_num input_top_k_size)
@@ -7081,7 +7081,7 @@ ml\nnom\prediction_create(input_m input_buf_prediction input_label_num input_top
 
 **C implementation:** [nnom_utils.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-64)
 
-Source: [nnom_utils.c:60](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_utils.c#L60) · [nnom_utils.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L47) · [nnom_utils.h:51](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L51)
+Source: [nnom_utils.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-60) · [nnom_utils.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=en#line-47) · [LMX adapter: ml.lm2:5416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5416) · [nnom_utils.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=en#line-51) · [LMX adapter: ml.lm2:5416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5416)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7103,7 +7103,7 @@ void prediction_delete ( nnom_predict_t * pre )
 
 **Native result:** `void`.
 
-**Call shape [`prediction_delete`](../ml.lm2#L7106):**
+**Call shape [`prediction_delete`](../ml.lm2#L7103):**
 
 ```lm2
 ml\nnom\prediction_delete(input_pre)
@@ -7111,7 +7111,7 @@ ml\nnom\prediction_delete(input_pre)
 
 **C implementation:** [nnom_utils.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-173)
 
-Source: [nnom_utils.h:63](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L63) · [nnom_utils.h:64](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L64)
+Source: [nnom_utils.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=en#line-63) · [LMX adapter: ml.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7097) · [nnom_utils.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=en#line-64) · [LMX adapter: ml.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7097)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7133,7 +7133,7 @@ void prediction_end ( nnom_predict_t * pre )
 
 **Native result:** `void`.
 
-**Call shape [`prediction_end`](../ml.lm2#L7112):**
+**Call shape [`prediction_end`](../ml.lm2#L7110):**
 
 ```lm2
 ml\nnom\prediction_end(input_pre)
@@ -7141,7 +7141,7 @@ ml\nnom\prediction_end(input_pre)
 
 **C implementation:** [nnom_utils.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-166)
 
-Source: [nnom_utils.h:60](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L60) · [nnom_utils.h:61](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L61)
+Source: [nnom_utils.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=en#line-60) · [LMX adapter: ml.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7097) · [nnom_utils.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=en#line-61) · [LMX adapter: ml.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7097)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7163,7 +7163,7 @@ void prediction_matrix ( nnom_predict_t * pre )
 
 **Native result:** `void`.
 
-**Call shape [`prediction_matrix`](../ml.lm2#L7118):**
+**Call shape [`prediction_matrix`](../ml.lm2#L7117):**
 
 ```lm2
 ml\nnom\prediction_matrix(input_pre)
@@ -7171,7 +7171,7 @@ ml\nnom\prediction_matrix(input_pre)
 
 **C implementation:** [nnom_utils.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-178)
 
-Source: [nnom_utils.h:66](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L66) · [nnom_utils.h:67](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L67)
+Source: [nnom_utils.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=en#line-66) · [LMX adapter: ml.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7097) · [nnom_utils.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=en#line-67) · [LMX adapter: ml.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7097)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7198,7 +7198,7 @@ nnom_status_t prediction_run ( nnom_predict_t * pre , uint32_t true_label , uint
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`prediction_run`](../ml.lm2#L5706):**
+**Call shape [`prediction_run`](../ml.lm2#L5479):**
 
 ```lm2
 ml\nnom\prediction_run(input_pre input_true_label input_predict_label input_prob)
@@ -7206,7 +7206,7 @@ ml\nnom\prediction_run(input_pre input_true_label input_predict_label input_prob
 
 **C implementation:** [nnom_utils.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-88)
 
-Source: [nnom_utils.c:84](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_utils.c#L84) · [nnom_utils.h:58](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L58)
+Source: [nnom_utils.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-84) · [nnom_utils.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=en#line-58) · [LMX adapter: ml.lm2:5465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5465)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7236,7 +7236,7 @@ ml\nnom\prediction_summary(input_pre)
 
 **C implementation:** [nnom_utils.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-227)
 
-Source: [nnom_utils.c:226](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_utils.c#L226) · [nnom_utils.h:72](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L72) · [nnom_utils.h:73](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L73)
+Source: [nnom_utils.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-226) · [nnom_utils.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=en#line-72) · [LMX adapter: ml.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7097) · [nnom_utils.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=en#line-73) · [LMX adapter: ml.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7097)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7258,7 +7258,7 @@ void prediction_top_k ( nnom_predict_t * pre )
 
 **Native result:** `void`.
 
-**Call shape [`prediction_top_k`](../ml.lm2#L7130):**
+**Call shape [`prediction_top_k`](../ml.lm2#L7131):**
 
 ```lm2
 ml\nnom\prediction_top_k(input_pre)
@@ -7273,7 +7273,7 @@ top-k
 
 **C implementation:** [nnom_utils.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-209)
 
-Source: [nnom_utils.c:208](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_utils.c#L208) · [nnom_utils.h:69](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L69) · [nnom_utils.h:70](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L70)
+Source: [nnom_utils.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-208) · [nnom_utils.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=en#line-69) · [LMX adapter: ml.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7097) · [nnom_utils.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=en#line-70) · [LMX adapter: ml.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7097)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7295,7 +7295,7 @@ nnom_status_t reshape_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`reshape_build`](../ml.lm2#L6972):**
+**Call shape [`reshape_build`](../ml.lm2#L6968):**
 
 ```lm2
 ml\nnom\reshape_build(input_layer)
@@ -7303,7 +7303,7 @@ ml\nnom\reshape_build(input_layer)
 
 **C implementation:** [nnom_reshape.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_reshape.c&lang=en#line-59)
 
-Source: [nnom_reshape.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_reshape.h#L46)
+Source: [nnom_reshape.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_reshape.h&lang=en#line-46) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7327,7 +7327,7 @@ nnom_status_t reshape_free ( nnom_layer_t * layer )
 
 **Call form `reshape_free`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
-Source: [nnom_reshape.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_reshape.h#L47)
+Source: [nnom_reshape.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_reshape.h&lang=en#line-47) · [LMX description: nnom_nnom.lmx:289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnnom_nnom.lmx&lang=en#line-289)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7351,7 +7351,7 @@ nnom_status_t reshape_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`reshape_run`](../ml.lm2#L6978):**
+**Call shape [`reshape_run`](../ml.lm2#L6974):**
 
 ```lm2
 ml\nnom\reshape_run(input_layer)
@@ -7359,7 +7359,7 @@ ml\nnom\reshape_run(input_layer)
 
 **C implementation:** [nnom_reshape.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_reshape.c&lang=en#line-73)
 
-Source: [nnom_reshape.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_reshape.h#L44) · [nnom_reshape.h:45](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_reshape.h#L45)
+Source: [nnom_reshape.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_reshape.h&lang=en#line-44) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797) · [nnom_reshape.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_reshape.h&lang=en#line-45) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7373,7 +7373,7 @@ API
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_reshape_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_reshape_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -7383,7 +7383,7 @@ nnom_layer_t * reshape_s ( const nnom_reshape_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`reshape_s`](../ml.lm2#L6688):**
+**Call shape [`reshape_s`](../ml.lm2#L6678):**
 
 ```lm2
 ml\nnom\reshape_s(input_config)
@@ -7391,7 +7391,7 @@ ml\nnom\reshape_s(input_config)
 
 **C implementation:** [nnom_reshape.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_reshape.c&lang=en#line-23)
 
-Source: [nnom_reshape.h:49](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_reshape.h#L49) · [nnom_reshape.h:50](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_reshape.h#L50)
+Source: [nnom_reshape.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_reshape.h&lang=en#line-49) · [LMX adapter: ml.lm2:6671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6671) · [nnom_reshape.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_reshape.h&lang=en#line-50) · [LMX adapter: ml.lm2:6671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6671)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7413,7 +7413,7 @@ nnom_status_t rnn_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`rnn_build`](../ml.lm2#L6983):**
+**Call shape [`rnn_build`](../ml.lm2#L6979):**
 
 ```lm2
 ml\nnom\rnn_build(input_layer)
@@ -7421,7 +7421,7 @@ ml\nnom\rnn_build(input_layer)
 
 **C implementation:** [nnom_rnn.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_rnn.c&lang=en#line-85)
 
-Source: [nnom_rnn.h:78](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_rnn.h#L78)
+Source: [nnom_rnn.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_rnn.h&lang=en#line-78) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7443,7 +7443,7 @@ nnom_status_t rnn_free ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`rnn_free`](../ml.lm2#L6988):**
+**Call shape [`rnn_free`](../ml.lm2#L6984):**
 
 ```lm2
 ml\nnom\rnn_free(input_layer)
@@ -7451,7 +7451,7 @@ ml\nnom\rnn_free(input_layer)
 
 **C implementation:** [nnom_rnn.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_rnn.c&lang=en#line-72)
 
-Source: [nnom_rnn.h:79](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_rnn.h#L79)
+Source: [nnom_rnn.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_rnn.h&lang=en#line-79) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7473,7 +7473,7 @@ nnom_status_t rnn_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`rnn_run`](../ml.lm2#L6993):**
+**Call shape [`rnn_run`](../ml.lm2#L6989):**
 
 ```lm2
 ml\nnom\rnn_run(input_layer)
@@ -7481,7 +7481,7 @@ ml\nnom\rnn_run(input_layer)
 
 **C implementation:** [nnom_rnn.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_rnn.c&lang=en#line-135)
 
-Source: [nnom_rnn.h:77](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_rnn.h#L77)
+Source: [nnom_rnn.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_rnn.h&lang=en#line-77) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7496,7 +7496,7 @@ rnn layer
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cell` | `@nnom_rnn_cell_t` | Recurrent neural-network cell and its recurrent state. † |
-| `config` | `@const_nnom_rnn_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_rnn_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -7506,7 +7506,7 @@ nnom_layer_t * rnn_s ( nnom_rnn_cell_t * cell , const nnom_rnn_config_t * config
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`rnn_s`](../ml.lm2#L5719):**
+**Call shape [`rnn_s`](../ml.lm2#L5492):**
 
 ```lm2
 ml\nnom\rnn_s(input_cell input_config)
@@ -7521,7 +7521,7 @@ RNN
 
 **C implementation:** [nnom_rnn.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_rnn.c&lang=en#line-27)
 
-Source: [nnom_rnn.c:26](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_rnn.c#L26) · [nnom_rnn.h:74](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_rnn.h#L74) · [nnom_rnn.h:75](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_rnn.h#L75)
+Source: [nnom_rnn.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_rnn.c&lang=en#line-26) · [nnom_rnn.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_rnn.h&lang=en#line-74) · [LMX adapter: ml.lm2:5484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5484) · [nnom_rnn.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_rnn.h&lang=en#line-75) · [LMX adapter: ml.lm2:5484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5484)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7545,7 +7545,7 @@ nnom_status_t sequencial_compile ( nnom_model_t * m )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`sequencial_compile`](../ml.lm2#L7071):**
+**Call shape [`sequencial_compile`](../ml.lm2#L7067):**
 
 ```lm2
 ml\nnom\sequencial_compile(input_m)
@@ -7561,9 +7561,9 @@ this does not require specified Input / Output layers
 
 **C implementation:** [nnom.c:999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-999)
 
-Source: [nnom.c:997](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L997) · [nnom.h:393](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L393) · [nnom.h:394](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L394)
+Source: [nnom.c:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-997) · [nnom.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-393) · [LMX adapter: ml.lm2:7055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7055) · [nnom.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-394) · [LMX adapter: ml.lm2:7055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7055)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom: sequencial_compile](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L394)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: nnom.h:394 (nnom: sequencial_compile)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=en#line-394) · [LMX adapter: ml.lm2:7055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7055)
 
 
 <a id="method-capi_273b1942fcbf1f15"></a>
@@ -7587,7 +7587,7 @@ nnom_3d_shape_t shape ( size_t h , size_t w , size_t c )
 
 **Native result:** `nnom_3d_shape_t`.
 
-**Call shape [`shape`](../ml.lm2#L7284):**
+**Call shape [`shape`](../ml.lm2#L7285):**
 
 ```lm2
 ml\nnom\shape(input_h input_w input_c)
@@ -7612,7 +7612,7 @@ Calling `run` yields a `nnom_3d_shape_t` value that another method of the same i
 
 **C implementation:** [nnom_layers.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=en#line-28)
 
-Source: [nnom_layers.h:27](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L27) · [nnom_layers.h:28](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L28)
+Source: [nnom_layers.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-27) · [LMX adapter: ml.lm2:7275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7275) · [nnom_layers.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-28) · [LMX adapter: ml.lm2:7275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7275)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7636,7 +7636,7 @@ size_t shape_size ( nnom_3d_shape_t * s )
 
 **Native result:** `size_t`.
 
-**Call shape [`shape_size`](../ml.lm2#L6743):**
+**Call shape [`shape_size`](../ml.lm2#L6737):**
 
 ```lm2
 ml\nnom\shape_size(input_s)
@@ -7644,7 +7644,7 @@ ml\nnom\shape_size(input_s)
 
 **C implementation:** [nnom_layers.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=en#line-21)
 
-Source: [nnom_layers.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L33) · [nnom_layers.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L34)
+Source: [nnom_layers.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-33) · [LMX adapter: ml.lm2:6731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6731) · [nnom_layers.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-34) · [LMX adapter: ml.lm2:6731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6731)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7668,7 +7668,7 @@ nnom_status_t simple_cell_build ( nnom_rnn_cell_t * cell )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`simple_cell_build`](../ml.lm2#L7174):**
+**Call shape [`simple_cell_build`](../ml.lm2#L7175):**
 
 ```lm2
 ml\nnom\simple_cell_build(input_cell)
@@ -7676,7 +7676,7 @@ ml\nnom\simple_cell_build(input_cell)
 
 **C implementation:** [nnom_simple_cell.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=en#line-63)
 
-Source: [nnom_simple_cell.c:62](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_simple_cell.c#L62) · [nnom_simple_cell.h:78](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_simple_cell.h#L78)
+Source: [nnom_simple_cell.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=en#line-62) · [nnom_simple_cell.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_simple_cell.h&lang=en#line-78) · [LMX adapter: ml.lm2:7136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7136)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7698,7 +7698,7 @@ nnom_status_t simple_cell_free ( nnom_rnn_cell_t * cell )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`simple_cell_free`](../ml.lm2#L7179):**
+**Call shape [`simple_cell_free`](../ml.lm2#L7180):**
 
 ```lm2
 ml\nnom\simple_cell_free(input_cell)
@@ -7706,7 +7706,7 @@ ml\nnom\simple_cell_free(input_cell)
 
 **C implementation:** [nnom_simple_cell.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=en#line-57)
 
-Source: [nnom_simple_cell.h:77](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_simple_cell.h#L77)
+Source: [nnom_simple_cell.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_simple_cell.h&lang=en#line-77) · [LMX adapter: ml.lm2:7136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7136)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7730,7 +7730,7 @@ nnom_status_t simple_cell_run ( nnom_rnn_cell_t * cell )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`simple_cell_run`](../ml.lm2#L7185):**
+**Call shape [`simple_cell_run`](../ml.lm2#L7186):**
 
 ```lm2
 ml\nnom\simple_cell_run(input_cell)
@@ -7753,7 +7753,7 @@ return output, new_state
 
 **C implementation:** [nnom_simple_cell.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=en#line-115)
 
-Source: [nnom_simple_cell.c:100](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_simple_cell.c#L100) · [nnom_simple_cell.h:79](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_simple_cell.h#L79)
+Source: [nnom_simple_cell.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=en#line-100) · [nnom_simple_cell.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_simple_cell.h&lang=en#line-79) · [LMX adapter: ml.lm2:7136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7136)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7767,7 +7767,7 @@ RNN cells The shape for RNN input is (batch, timestamp, feature), where batch is
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_simple_cell_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_simple_cell_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_rnn_cell_t`.
 
@@ -7777,7 +7777,7 @@ nnom_rnn_cell_t * simple_cell_s ( const nnom_simple_cell_config_t * config )
 
 **Native result:** `nnom_rnn_cell_t *`.
 
-**Call shape [`simple_cell_s`](../ml.lm2#L6699):**
+**Call shape [`simple_cell_s`](../ml.lm2#L6690):**
 
 ```lm2
 ml\nnom\simple_cell_s(input_config)
@@ -7796,7 +7796,7 @@ type of activation
 
 **C implementation:** [nnom_simple_cell.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=en#line-30)
 
-Source: [nnom_simple_cell.c:27](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_simple_cell.c#L27) · [nnom_simple_cell.h:71](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_simple_cell.h#L71) · [nnom_simple_cell.h:75](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_simple_cell.h#L75)
+Source: [nnom_simple_cell.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=en#line-27) · [nnom_simple_cell.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_simple_cell.h&lang=en#line-71) · [LMX adapter: ml.lm2:6683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6683) · [nnom_simple_cell.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_simple_cell.h&lang=en#line-75) · [LMX adapter: ml.lm2:6683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6683)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7818,7 +7818,7 @@ nnom_status_t softmax_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`softmax_build`](../ml.lm2#L6998):**
+**Call shape [`softmax_build`](../ml.lm2#L6994):**
 
 ```lm2
 ml\nnom\softmax_build(input_layer)
@@ -7826,7 +7826,7 @@ ml\nnom\softmax_build(input_layer)
 
 **C implementation:** [nnom_softmax.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_softmax.c&lang=en#line-64)
 
-Source: [nnom_softmax.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_softmax.h#L37)
+Source: [nnom_softmax.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=en#line-37) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7850,7 +7850,7 @@ nnom_status_t softmax_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`softmax_run`](../ml.lm2#L7004):**
+**Call shape [`softmax_run`](../ml.lm2#L7000):**
 
 ```lm2
 ml\nnom\softmax_run(input_layer)
@@ -7858,7 +7858,7 @@ ml\nnom\softmax_run(input_layer)
 
 **C implementation:** [nnom_softmax.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_softmax.c&lang=en#line-76)
 
-Source: [nnom_softmax.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_softmax.h#L35) · [nnom_softmax.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_softmax.h#L36)
+Source: [nnom_softmax.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=en#line-35) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797) · [nnom_softmax.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=en#line-36) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7872,7 +7872,7 @@ API
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_softmax_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_softmax_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -7882,7 +7882,7 @@ nnom_layer_t * softmax_s ( const nnom_softmax_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`softmax_s`](../ml.lm2#L6710):**
+**Call shape [`softmax_s`](../ml.lm2#L6702):**
 
 ```lm2
 ml\nnom\softmax_s(input_config)
@@ -7902,7 +7902,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [nnom_softmax.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_softmax.c&lang=en#line-27)
 
-Source: [nnom_softmax.h:39](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_softmax.h#L39) · [nnom_softmax.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_softmax.h#L40)
+Source: [nnom_softmax.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=en#line-39) · [LMX adapter: ml.lm2:6695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6695) · [nnom_softmax.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=en#line-40) · [LMX adapter: ml.lm2:6695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6695)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7925,7 +7925,7 @@ nnom_3d_shape_t stride ( size_t h , size_t w )
 
 **Native result:** `nnom_3d_shape_t`.
 
-**Call shape [`stride`](../ml.lm2#L7270):**
+**Call shape [`stride`](../ml.lm2#L7271):**
 
 ```lm2
 ml\nnom\stride(input_h input_w)
@@ -7949,7 +7949,7 @@ Calling `run` yields a `nnom_3d_shape_t` value that another method of the same i
 
 **C implementation:** [nnom_layers.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=en#line-40)
 
-Source: [nnom_layers.h:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L30)
+Source: [nnom_layers.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=en#line-30) · [LMX adapter: ml.lm2:7252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7252)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7971,7 +7971,7 @@ nnom_status_t sub_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`sub_run`](../ml.lm2#L7009):**
+**Call shape [`sub_run`](../ml.lm2#L7005):**
 
 ```lm2
 ml\nnom\sub_run(input_layer)
@@ -7979,7 +7979,7 @@ ml\nnom\sub_run(input_layer)
 
 **C implementation:** [nnom_matrix.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=en#line-177)
 
-Source: [nnom_matrix.h:48](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L48)
+Source: [nnom_matrix.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=en#line-48) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -7991,7 +7991,7 @@ Source: [nnom_matrix.h:48](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_matrix_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_matrix_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -8001,7 +8001,7 @@ nnom_layer_t * sub_s ( const nnom_matrix_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`sub_s`](../ml.lm2#L6654):**
+**Call shape [`sub_s`](../ml.lm2#L6643):**
 
 ```lm2
 ml\nnom\sub_s(input_config)
@@ -8009,7 +8009,7 @@ ml\nnom\sub_s(input_config)
 
 **C implementation:** [nnom_matrix.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=en#line-38)
 
-Source: [nnom_matrix.h:53](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_matrix.h#L53)
+Source: [nnom_matrix.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=en#line-53) · [LMX adapter: ml.lm2:6627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6627)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -8033,7 +8033,7 @@ nnom_status_t sumpool_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`sumpool_build`](../ml.lm2#L7015):**
+**Call shape [`sumpool_build`](../ml.lm2#L7011):**
 
 ```lm2
 ml\nnom\sumpool_build(input_layer)
@@ -8041,7 +8041,7 @@ ml\nnom\sumpool_build(input_layer)
 
 **C implementation:** [nnom_sumpool.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_sumpool.c&lang=en#line-60)
 
-Source: [nnom_sumpool.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_sumpool.h#L34) · [nnom_sumpool.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_sumpool.h#L35)
+Source: [nnom_sumpool.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=en#line-34) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797) · [nnom_sumpool.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=en#line-35) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -8065,7 +8065,7 @@ nnom_status_t sumpool_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`sumpool_run`](../ml.lm2#L7021):**
+**Call shape [`sumpool_run`](../ml.lm2#L7017):**
 
 ```lm2
 ml\nnom\sumpool_run(input_layer)
@@ -8073,7 +8073,7 @@ ml\nnom\sumpool_run(input_layer)
 
 **C implementation:** [nnom_sumpool.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_sumpool.c&lang=en#line-73)
 
-Source: [nnom_sumpool.c:72](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_sumpool.c#L72) · [nnom_sumpool.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_sumpool.h#L36)
+Source: [nnom_sumpool.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_sumpool.c&lang=en#line-72) · [nnom_sumpool.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=en#line-36) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -8087,7 +8087,7 @@ API
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_pool_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_pool_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -8097,7 +8097,7 @@ nnom_layer_t * sumpool_s ( const nnom_pool_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`sumpool_s`](../ml.lm2#L6677):**
+**Call shape [`sumpool_s`](../ml.lm2#L6666):**
 
 ```lm2
 ml\nnom\sumpool_s(input_config)
@@ -8105,7 +8105,7 @@ ml\nnom\sumpool_s(input_config)
 
 **C implementation:** [nnom_sumpool.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_sumpool.c&lang=en#line-22)
 
-Source: [nnom_sumpool.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_sumpool.h#L38) · [nnom_sumpool.h:39](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_sumpool.h#L39)
+Source: [nnom_sumpool.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=en#line-38) · [LMX adapter: ml.lm2:6648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6648) · [nnom_sumpool.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=en#line-39) · [LMX adapter: ml.lm2:6648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6648)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -8128,7 +8128,7 @@ void tensor_chw2hwc_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )
 
 **Native result:** `void`.
 
-**Call shape [`tensor_chw2hwc_q7`](../ml.lm2#L7211):**
+**Call shape [`tensor_chw2hwc_q7`](../ml.lm2#L7212):**
 
 ```lm2
 ml\nnom\tensor_chw2hwc_q7(input_des input_src)
@@ -8144,7 +8144,7 @@ change format from CHW to HWC
 
 **C implementation:** [nnom_tensor.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-183)
 
-Source: [nnom_tensor.c:181](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L181) · [nnom_tensor.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L42) · [nnom_tensor.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L44)
+Source: [nnom_tensor.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-181) · [nnom_tensor.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=en#line-42) · [LMX adapter: ml.lm2:7205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7205) · [nnom_tensor.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=en#line-44) · [LMX adapter: ml.lm2:7205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7205)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -8169,7 +8169,7 @@ nnom_tensor_t * tensor_cpy_attr ( nnom_tensor_t * des , nnom_tensor_t * src )
 
 **Native result:** `nnom_tensor_t *`.
 
-**Call shape [`tensor_cpy_attr`](../ml.lm2#L7200):**
+**Call shape [`tensor_cpy_attr`](../ml.lm2#L7201):**
 
 ```lm2
 ml\nnom\tensor_cpy_attr(input_des input_src)
@@ -8177,7 +8177,7 @@ ml\nnom\tensor_cpy_attr(input_des input_src)
 
 **C implementation:** [nnom_tensor.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-137)
 
-Source: [nnom_tensor.c:134](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L134) · [nnom_tensor.h:32](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L32)
+Source: [nnom_tensor.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-134) · [nnom_tensor.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=en#line-32) · [LMX adapter: ml.lm2:7191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7191)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -8199,7 +8199,7 @@ size_t tensor_get_num_channel ( nnom_tensor_t * t )
 
 **Native result:** `size_t`.
 
-**Call shape [`tensor_get_num_channel`](../ml.lm2#L7227):**
+**Call shape [`tensor_get_num_channel`](../ml.lm2#L7228):**
 
 ```lm2
 ml\nnom\tensor_get_num_channel(input_t)
@@ -8207,7 +8207,7 @@ ml\nnom\tensor_get_num_channel(input_t)
 
 **C implementation:** [nnom_tensor.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-39)
 
-Source: [nnom_tensor.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L33)
+Source: [nnom_tensor.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=en#line-33) · [LMX adapter: ml.lm2:7223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7223)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -8230,7 +8230,7 @@ void tensor_hwc2chw_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )
 
 **Native result:** `void`.
 
-**Call shape [`tensor_hwc2chw_q7`](../ml.lm2#L7218):**
+**Call shape [`tensor_hwc2chw_q7`](../ml.lm2#L7219):**
 
 ```lm2
 ml\nnom\tensor_hwc2chw_q7(input_des input_src)
@@ -8246,7 +8246,7 @@ the shape of the data, input data, output data
 
 **C implementation:** [nnom_tensor.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-162)
 
-Source: [nnom_tensor.c:160](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L160) · [nnom_tensor.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L37) · [nnom_tensor.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L40)
+Source: [nnom_tensor.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-160) · [nnom_tensor.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=en#line-37) · [LMX adapter: ml.lm2:7205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7205) · [nnom_tensor.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=en#line-40) · [LMX adapter: ml.lm2:7205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7205)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -8275,7 +8275,7 @@ nnom_tensor_t * tensor_set_attr ( nnom_tensor_t * t , nnom_qformat_param_t * dec
 
 **Native result:** `nnom_tensor_t *`.
 
-**Call shape [`tensor_set_attr`](../ml.lm2#L5761):**
+**Call shape [`tensor_set_attr`](../ml.lm2#L5534):**
 
 ```lm2
 ml\nnom\tensor_set_attr(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
@@ -8283,7 +8283,7 @@ ml\nnom\tensor_set_attr(input_t input_dec_bit input_offset input_dim input_num_d
 
 **C implementation:** [nnom_tensor.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-111)
 
-Source: [nnom_tensor.c:109](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L109) · [nnom_tensor.h:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L30)
+Source: [nnom_tensor.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-109) · [nnom_tensor.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=en#line-30) · [LMX adapter: ml.lm2:5518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5518)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -8312,7 +8312,7 @@ nnom_tensor_t * tensor_set_attr_v ( nnom_tensor_t * t , nnom_qformat_param_t dec
 
 **Native result:** `nnom_tensor_t *`.
 
-**Call shape [`tensor_set_attr_v`](../ml.lm2#L5740):**
+**Call shape [`tensor_set_attr_v`](../ml.lm2#L5513):**
 
 ```lm2
 ml\nnom\tensor_set_attr_v(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
@@ -8320,7 +8320,7 @@ ml\nnom\tensor_set_attr_v(input_t input_dec_bit input_offset input_dim input_num
 
 **C implementation:** [nnom_tensor.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-93)
 
-Source: [nnom_tensor.c:91](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L91) · [nnom_tensor.h:26](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L26) · [nnom_tensor.h:28](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L28)
+Source: [nnom_tensor.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-91) · [nnom_tensor.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=en#line-26) · [LMX adapter: ml.lm2:5497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5497) · [nnom_tensor.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=en#line-28) · [LMX adapter: ml.lm2:5497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-5497)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -8344,7 +8344,7 @@ size_t tensor_size ( nnom_tensor_t * t )
 
 **Native result:** `size_t`.
 
-**Call shape [`tensor_size`](../ml.lm2#L7233):**
+**Call shape [`tensor_size`](../ml.lm2#L7234):**
 
 ```lm2
 ml\nnom\tensor_size(input_t)
@@ -8364,7 +8364,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [nnom_tensor.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-22)
 
-Source: [nnom_tensor.c:21](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L21) · [nnom_tensor.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L34)
+Source: [nnom_tensor.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-21) · [nnom_tensor.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=en#line-34) · [LMX adapter: ml.lm2:7223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7223)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -8386,7 +8386,7 @@ size_t tensor_size_byte ( nnom_tensor_t * t )
 
 **Native result:** `size_t`.
 
-**Call shape [`tensor_size_byte`](../ml.lm2#L7238):**
+**Call shape [`tensor_size_byte`](../ml.lm2#L7239):**
 
 ```lm2
 ml\nnom\tensor_size_byte(input_t)
@@ -8394,7 +8394,7 @@ ml\nnom\tensor_size_byte(input_t)
 
 **C implementation:** [nnom_tensor.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-33)
 
-Source: [nnom_tensor.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L35)
+Source: [nnom_tensor.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=en#line-35) · [LMX adapter: ml.lm2:7223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7223)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -8418,7 +8418,7 @@ nnom_status_t upsample_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`upsample_build`](../ml.lm2#L7027):**
+**Call shape [`upsample_build`](../ml.lm2#L7023):**
 
 ```lm2
 ml\nnom\upsample_build(input_layer)
@@ -8426,7 +8426,7 @@ ml\nnom\upsample_build(input_layer)
 
 **C implementation:** [nnom_upsample.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=en#line-64)
 
-Source: [nnom_upsample.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_upsample.h#L46) · [nnom_upsample.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_upsample.h#L47)
+Source: [nnom_upsample.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_upsample.h&lang=en#line-46) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797) · [nnom_upsample.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_upsample.h&lang=en#line-47) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -8450,7 +8450,7 @@ nnom_status_t upsample_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`upsample_run`](../ml.lm2#L7033):**
+**Call shape [`upsample_run`](../ml.lm2#L7029):**
 
 ```lm2
 ml\nnom\upsample_run(input_layer)
@@ -8458,7 +8458,7 @@ ml\nnom\upsample_run(input_layer)
 
 **C implementation:** [nnom_upsample.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=en#line-88)
 
-Source: [nnom_upsample.c:87](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_upsample.c#L87) · [nnom_upsample.h:48](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_upsample.h#L48)
+Source: [nnom_upsample.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=en#line-87) · [nnom_upsample.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_upsample.h&lang=en#line-48) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -8472,7 +8472,7 @@ API
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_upsample_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_upsample_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -8482,7 +8482,7 @@ nnom_layer_t * upsample_s ( const nnom_upsample_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`upsample_s`](../ml.lm2#L6721):**
+**Call shape [`upsample_s`](../ml.lm2#L6714):**
 
 ```lm2
 ml\nnom\upsample_s(input_config)
@@ -8490,7 +8490,7 @@ ml\nnom\upsample_s(input_config)
 
 **C implementation:** [nnom_upsample.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=en#line-22)
 
-Source: [nnom_upsample.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_upsample.h#L42) · [nnom_upsample.h:43](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_upsample.h#L43)
+Source: [nnom_upsample.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_upsample.h&lang=en#line-42) · [LMX adapter: ml.lm2:6707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6707) · [nnom_upsample.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_upsample.h&lang=en#line-43) · [LMX adapter: ml.lm2:6707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6707)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -8514,7 +8514,7 @@ nnom_status_t zero_padding_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`zero_padding_build`](../ml.lm2#L7039):**
+**Call shape [`zero_padding_build`](../ml.lm2#L7035):**
 
 ```lm2
 ml\nnom\zero_padding_build(input_layer)
@@ -8522,7 +8522,7 @@ ml\nnom\zero_padding_build(input_layer)
 
 **C implementation:** [nnom_zero_padding.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_zero_padding.c&lang=en#line-64)
 
-Source: [nnom_zero_padding.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_zero_padding.h#L46) · [nnom_zero_padding.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_zero_padding.h#L47)
+Source: [nnom_zero_padding.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=en#line-46) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797) · [nnom_zero_padding.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=en#line-47) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -8544,7 +8544,7 @@ nnom_status_t zero_padding_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`zero_padding_run`](../ml.lm2#L7044):**
+**Call shape [`zero_padding_run`](../ml.lm2#L7040):**
 
 ```lm2
 ml\nnom\zero_padding_run(input_layer)
@@ -8552,7 +8552,7 @@ ml\nnom\zero_padding_run(input_layer)
 
 **C implementation:** [nnom_zero_padding.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_zero_padding.c&lang=en#line-87)
 
-Source: [nnom_zero_padding.h:48](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_zero_padding.h#L48)
+Source: [nnom_zero_padding.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=en#line-48) · [LMX adapter: ml.lm2:6797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6797)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)
 
@@ -8566,7 +8566,7 @@ API
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `@const_nnom_zero_padding_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
+| `config` | `const: @nnom_zero_padding_config_t` | Prepared neural-network layer configuration supplied to this operation. † |
 
 **LMX result type:** `@nnom_layer_t`.
 
@@ -8576,7 +8576,7 @@ nnom_layer_t * zeropadding_s ( const nnom_zero_padding_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`zeropadding_s`](../ml.lm2#L6732):**
+**Call shape [`zeropadding_s`](../ml.lm2#L6726):**
 
 ```lm2
 ml\nnom\zeropadding_s(input_config)
@@ -8584,6 +8584,6 @@ ml\nnom\zeropadding_s(input_config)
 
 **C implementation:** [nnom_zero_padding.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_zero_padding.c&lang=en#line-22)
 
-Source: [nnom_zero_padding.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_zero_padding.h#L42) · [nnom_zero_padding.h:43](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_zero_padding.h#L43)
+Source: [nnom_zero_padding.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=en#line-42) · [LMX adapter: ml.lm2:6719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6719) · [nnom_zero_padding.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=en#line-43) · [LMX adapter: ml.lm2:6719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-6719)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnom](https://github.com/majianjia/nnom)

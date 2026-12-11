@@ -3,7 +3,7 @@
 Размерность и ограничения осей массива принадлежат общему описанию типа.
 Адаптер может читать их через [порт доступа](ports.lmx) и
 [методы LMX](receivers.lmx), не сохраняя вторую копию в каждом объекте.
-[Алгоритм C99](reference.c), его [интерфейс](reference.h) и
+[Алгоритм C99](reference.c), его [интерфейс](../../../../html/read.html?doc=docs%2Fcore_catalog%2Ftypes%2Farray_descriptors%2Freference.h&lang=ru&ref=main#line-41) (ресивер LMX [ArrayActualType](../../../../html/read.html?doc=docs%2Fcore_catalog%2Ftypes%2Farray_descriptors%2Freceivers.lmx&lang=ru&ref=main#line-4)) и
 [проверки](probe.c) показывают вычисление размеров и шагов по этим данным.
 
 <a id="что-уже-есть-и-что-дублировалось"></a>

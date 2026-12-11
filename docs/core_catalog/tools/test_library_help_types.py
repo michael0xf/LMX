@@ -11,7 +11,7 @@ from native_type_table import FORMAT, TypeTableError
 def binding():
     return {"library_path": "api\\demo",
             "data": [{"type": "@Thing", "name": "resource"},
-                     {"type": "const_char_ptr", "name": "text"}],
+                     {"type": "const: @char", "name": "text"}],
             "return": "@Thing",
             "native_types": {"format": FORMAT,
                              "declarations": [{"name": "Thing", "cType": "Thing", "cRole": "any"},
@@ -42,7 +42,12 @@ class LibraryHelpTypeTests(unittest.TestCase):
         self.assertEqual(companion_type(row, "@@Thing"), "@@api\\demo\\Thing")
         self.assertEqual(companion_type(row, "@"), "@")
         self.assertEqual(companion_type(row, "[]lmx"), "[]lmx")
-        self.assertEqual(companion_type(row, "const_char_ptr"), "const_char_ptr")
+        self.assertEqual(companion_type(row, "const: @char"), "const: @char")
+        self.assertEqual(companion_type(row, "const: @"), "const: @")
+        self.assertEqual(companion_type(row, "const: @@Thing"), "const: @@api\\demo\\Thing")
+        self.assertEqual(companion_type(row, "const: @(3)Thing"), "const: @(3)api\\demo\\Thing")
+        self.assertEqual(companion_type(row, "@[]Thing"), "@[]api\\demo\\Thing")
+        self.assertEqual(companion_type(row, "const: @[][3]@Thing"), "const: @[][3]@api\\demo\\Thing")
         self.assertEqual(companion_header(row)["return_type"], "@api\\demo\\Thing")
         self.assertEqual(row, before)
 
@@ -71,8 +76,8 @@ class LibraryHelpTypeTests(unittest.TestCase):
         before = deepcopy(value)
         text = help_source(value, binding=row)["fixture_demo.help.lm2"]
         self.assertEqual(data_lines(text, "C99Help_fixture_demo\\Examples\\usage"),
-                         ["@api\\demo\\Thing: resource", "const_char_ptr: text", "return: @api\\demo\\Thing"])
-        self.assertIn("ObserveValue :: (@api\\demo\\Thing: input0; const_char_ptr: input1; "
+                         ["@api\\demo\\Thing: resource", "const: @char: text", "return: @api\\demo\\Thing"])
+        self.assertIn("ObserveValue :: (@api\\demo\\Thing: input0; const: @char: input1; "
                       "@api\\demo\\Thing: nativeResult; return: uint32_t)", text)
         self.assertIn("@api\\demo\\Thing: input00_00 resource", text)
         self.assertIn("@api\\demo\\Thing: actual00 C99Help_fixture_demo\\Examples\\usage\\run(input00_00 input00_01)", text)

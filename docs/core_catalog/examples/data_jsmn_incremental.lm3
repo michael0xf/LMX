@@ -6,7 +6,7 @@ JsmnIncremental:
     return: int
     run:
         []char: inputBytes "{\"ok\":true,\"n\":7}\0"
-        const_char_ptr: input @inputBytes[0]
+        const: @char: input @inputBytes[0]
         document\json\jsmn\jsmn_parser: parser
         @document\json\jsmn\jsmntok_t: tokens Standard\malloc(8 * sizeof(document\json\jsmn\jsmntok_t))
         Standard\assert(tokens != 0)

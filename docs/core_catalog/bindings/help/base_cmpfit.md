@@ -64,7 +64,7 @@ extern int mpfit ( mp_func funct , int m , int npar , double * xall , mp_par * p
 
 **Native result:** `int`.
 
-**Call shape [`mpfit`](../math.lm2#L2902):**
+**Call shape [`mpfit`](../math.lm2#L2910):**
 
 ```lm2
 math\fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
@@ -285,7 +285,7 @@ burton s. garbow, kenneth e. hillstrom, jorge j. more
 
 **C implementation:** [mpfit.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=en#line-272)
 
-Source: [mpfit.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cmpfit/mpfit.c#L62) · [mpfit.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cmpfit/mpfit.h#L171) · [mpfit.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cmpfit/mpfit.h#L172)
+Source: [mpfit.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=en#line-62) · [mpfit.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.h&lang=en#line-171) · [LMX adapter: math.lm2:2886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2886) · [mpfit.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.h&lang=en#line-172) · [LMX adapter: math.lm2:2886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2886)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Author's source: cmpfit](https://pages.physics.wisc.edu/~craigm/idl/cmpfit.html)
 

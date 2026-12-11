@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/knowledge_extra_libxls.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\sheet](../bindings/document.lm2#L105108).
+Адаптеры: [document\sheet](../bindings/document.lm2#L105073).
 
 Версия: `1.6.4`.
 Записей: **34**; кандидатов вызова: **32**; scalar prototypes: **1**.

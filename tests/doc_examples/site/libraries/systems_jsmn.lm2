@@ -1,9 +1,9 @@
 ReadJsonObject:
     @document\json\jsmn\jsmn_parser: parser
-    const_char_ptr: json
+    const: @char: json
     @document\json\jsmn\jsmntok_t: tokens
     return: int
     run:
-        const_size_t: length 7
-        const_uint: capacity 3
+        const: size_t: length 7
+        const: uint: capacity 3
         return: document\json\jsmn\jsmn_parse(parser json length tokens capacity)

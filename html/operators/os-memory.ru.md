@@ -12,12 +12,12 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L4568) | Строки, память и переносимые операции стандартной библиотеки. |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L4681) | Память, строки, контейнеры, файлы и системные службы. |
-| TLSF | [Справка](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L5576) | Быстрое выделение и освобождение памяти в заранее заданных пулах. |
-| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L3186) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L4348) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L5369) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L4542) | Строки, память и переносимые операции стандартной библиотеки. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L4655) | Память, строки, контейнеры, файлы и системные службы. |
+| TLSF | [Справка](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L5550) | Быстрое выделение и освобождение памяти в заранее заданных пулах. |
+| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L3170) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L4322) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L5343) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Содержание
 
@@ -42,13 +42,13 @@
 
 SDL_GetNumAllocations вызывается без аргументов и возвращает число ещё не освобождённых выделений SDL.
 
-- [`os\memory\GetNumAllocations`](../../docs/core_catalog/bindings/os.lm2#L5514)
+- [`os\memory\GetNumAllocations`](../../docs/core_catalog/bindings/os.lm2#L5488)
 
   Получите количество невыполненных (неосвобожденных) выделений.
 
   **Результат:** количество выделений или -1, если подсчет выделений отключен.
 
-  **Форма вызова [`SDL_GetNumAllocations`](../../docs/core_catalog/bindings/os.lm2#L5514):**
+  **Форма вызова [`SDL_GetNumAllocations`](../../docs/core_catalog/bindings/os.lm2#L5488):**
 
   ```lm2
   os\memory\sdl\GetNumAllocations()
@@ -77,17 +77,17 @@ SDL_GetNumAllocations вызывается без аргументов и воз
 
   **Реализация C:** [SDL_malloc.c:6442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=ru#line-6442)
 
-  Источник: [SDL_stdinc.h:1625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1625) · [SDL_stdinc.h:1635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1635)
+  Источник: [SDL_stdinc.h:1625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1625) · [Адаптер LMX: os.lm2:5481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5481) · [SDL_stdinc.h:1635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1635) · [Адаптер LMX: os.lm2:5481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5481)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_900cb5182f3b5292).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetNumAllocations](https://wiki.libsdl.org/SDL3/SDL_GetNumAllocations) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\memory\mmap_delete`](../../docs/core_catalog/bindings/os.lm2#L4076)
+- [`os\memory\mmap_delete`](../../docs/core_catalog/bindings/os.lm2#L4050)
 
   Удалить mmap'ed.
 
-  **Форма вызова [`apr_mmap_delete`](../../docs/core_catalog/bindings/os.lm2#L4076):**
+  **Форма вызова [`apr_mmap_delete`](../../docs/core_catalog/bindings/os.lm2#L4050):**
 
   ```lm2
   os\memory\apr\mmap_delete(input_mm)
@@ -95,17 +95,17 @@ SDL_GetNumAllocations вызывается без аргументов и воз
 
   **Реализация C — варианты исходников:** [unix/mmap.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmmap%2Funix%2Fmmap.c&lang=ru#line-167) · [win32/mmap.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmmap%2Fwin32%2Fmmap.c&lang=ru#line-156)
 
-  Источник: [apr_mmap.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_mmap.h#L148) · [apr_mmap.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_mmap.h#L152)
+  Источник: [apr_mmap.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_mmap.h&lang=ru#line-148) · [Адаптер LMX: os.lm2:4044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4044) · [apr_mmap.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_mmap.h&lang=ru#line-152) · [Адаптер LMX: os.lm2:4044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4044)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e551359168b3cee5).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\shm_delete`](../../docs/core_catalog/bindings/os.lm2#L4166)
+- [`os\memory\shm_delete`](../../docs/core_catalog/bindings/os.lm2#L4140)
 
   Удалить именованный ресурс, связанный с сегментом общей memory, предотвращая присоединения к ресурсу.
 
-  **Форма вызова [`apr_shm_delete`](../../docs/core_catalog/bindings/os.lm2#L4166):**
+  **Форма вызова [`apr_shm_delete`](../../docs/core_catalog/bindings/os.lm2#L4140):**
 
   ```lm2
   os\memory\apr\shm_delete(input_m)
@@ -120,7 +120,7 @@ SDL_GetNumAllocations вызывается без аргументов и воз
 
   **Реализация C — варианты исходников:** [beos/shm.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-103) · [os2/shm.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-80) · [unix/shm.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-492) · [win32/shm.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-264)
 
-  Источник: [apr_shm.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L139) · [apr_shm.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L152)
+  Источник: [apr_shm.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=ru#line-139) · [Адаптер LMX: os.lm2:4131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4131) · [apr_shm.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=ru#line-152) · [Адаптер LMX: os.lm2:4131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4131)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_435f3c6374cb57ba).
 
@@ -140,13 +140,13 @@ SDL_GetNumAllocations вызывается без аргументов и воз
 
 Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвращают служебные расходы в байтах на блок и на пул соответственно.
 
-- [`os\memory\aligned_alloc`](../../docs/core_catalog/bindings/os.lm2#L5544)
+- [`os\memory\aligned_alloc`](../../docs/core_catalog/bindings/os.lm2#L5518)
 
   Выделение memory в соответствии с определенным alignment.
 
   **Результат:** pointer на выровненную memory или NULL, если выделение не удалось.
 
-  **Форма вызова [`SDL_aligned_alloc`](../../docs/core_catalog/bindings/os.lm2#L5544):**
+  **Форма вызова [`SDL_aligned_alloc`](../../docs/core_catalog/bindings/os.lm2#L5518):**
 
   ```lm2
   os\memory\sdl\aligned_alloc(input_alignment input_size)
@@ -184,17 +184,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [SDL_stdlib.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-526)
 
-  Источник: [SDL_stdinc.h:1583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1583) · [SDL_stdinc.h:1605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1605)
+  Источник: [SDL_stdinc.h:1583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1583) · [Адаптер LMX: os.lm2:5509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5509) · [SDL_stdinc.h:1605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1605) · [Адаптер LMX: os.lm2:5509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5509)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e7412534ed4ce2e3).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_aligned_alloc](https://wiki.libsdl.org/SDL3/SDL_aligned_alloc) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\memory\aligned_free`](../../docs/core_catalog/bindings/os.lm2#L5524)
+- [`os\memory\aligned_free`](../../docs/core_catalog/bindings/os.lm2#L5498)
 
   Свободная memory, выделенная SDL_aligned_alloc().
 
-  **Форма вызова [`SDL_aligned_free`](../../docs/core_catalog/bindings/os.lm2#L5524):**
+  **Форма вызова [`SDL_aligned_free`](../../docs/core_catalog/bindings/os.lm2#L5498):**
 
   ```lm2
   os\memory\sdl\aligned_free(input_mem)
@@ -217,19 +217,19 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [SDL_stdlib.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-560)
 
-  Источник: [SDL_stdinc.h:1607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1607) · [SDL_stdinc.h:1623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1623)
+  Источник: [SDL_stdinc.h:1607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1607) · [Адаптер LMX: os.lm2:5493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5493) · [SDL_stdinc.h:1623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1623) · [Адаптер LMX: os.lm2:5493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5493)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f1fa6e8c39feaf99).
 
   **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_aligned_free](https://wiki.libsdl.org/SDL3/SDL_aligned_free) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\memory\allocator_align`](../../docs/core_catalog/bindings/os.lm2#L3494)
+- [`os\memory\allocator_align`](../../docs/core_catalog/bindings/os.lm2#L3468)
 
   Получите истинный размер, который будет выделен для данного размера (включая заголовок и alignment).
 
   **Результат:** Выровненный размер (или ноль при переполнении apr_size_t)
 
-  **Форма вызова [`apr_allocator_align`](../../docs/core_catalog/bindings/os.lm2#L3494):**
+  **Форма вызова [`apr_allocator_align`](../../docs/core_catalog/bindings/os.lm2#L3468):**
 
   ```lm2
   os\memory\apr\allocator_align(input_allocator input_size)
@@ -237,65 +237,65 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-281)
 
-  Источник: [apr_allocator.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L107) · [apr_allocator.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L114)
+  Источник: [apr_allocator.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=ru#line-107) · [Адаптер LMX: os.lm2:3459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3459) · [apr_allocator.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=ru#line-114) · [Адаптер LMX: os.lm2:3459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3459)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_82781adb4160f8d7).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\alloc_align`](../../docs/core_catalog/bindings/os.lm2#L4897)
+- [`os\memory\alloc_align`](../../docs/core_catalog/bindings/os.lm2#L4871)
 
   Это достойное alignment по умолчанию?
 
-  **Форма вызова [`gb_alloc_align`](../../docs/core_catalog/bindings/os.lm2#L4897):**
+  **Форма вызова [`gb_alloc_align`](../../docs/core_catalog/bindings/os.lm2#L4871):**
 
   ```lm2
   os\memory\gb\alloc_align(input_a input_size input_alignment)
   ```
 
-  **Реализация в заголовке:** [gb.h:4031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4031)
+  **Реализация в заголовке:** [gb.h:4031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4031) · [Адаптер LMX: os.lm2:4861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4861)
 
-  Источник: [gb.h:1108](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1108) · [gb.h:1117](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1117)
+  Источник: [gb.h:1108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1108) · [Адаптер LMX: os.lm2:4861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4861) · [gb.h:1117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1117) · [Адаптер LMX: os.lm2:4861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4861)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_84885a0d3159e4fc).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_alloc_align](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1117)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1117 (gb: gb_alloc_align)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1117) · [Адаптер LMX: os.lm2:4861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4861)
 
-- [`os\memory\alloc_copy_align`](../../docs/core_catalog/bindings/os.lm2#L4870)
+- [`os\memory\alloc_copy_align`](../../docs/core_catalog/bindings/os.lm2#L4844)
 
-  **Форма вызова [`gb_alloc_copy_align`](../../docs/core_catalog/bindings/os.lm2#L4870):**
+  **Форма вызова [`gb_alloc_copy_align`](../../docs/core_catalog/bindings/os.lm2#L4844):**
 
   ```lm2
   os\memory\gb\alloc_copy_align(input_a input_src input_size input_alignment)
   ```
 
-  **Реализация в заголовке:** [gb.h:4041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4041)
+  **Реализация в заголовке:** [gb.h:4041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4041) · [Адаптер LMX: os.lm2:4833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4833)
 
-  Источник: [gb.h:1126](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1126)
+  Источник: [gb.h:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1126) · [Адаптер LMX: os.lm2:4833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4833)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8f86347cb8ce3ca7).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_alloc_copy_align](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1126)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1126 (gb: gb_alloc_copy_align)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1126) · [Адаптер LMX: os.lm2:4833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4833)
 
-- [`os\memory\pool_init_align`](../../docs/core_catalog/bindings/os.lm2#L5186)
+- [`os\memory\pool_init_align`](../../docs/core_catalog/bindings/os.lm2#L5160)
 
-  **Форма вызова [`gb_pool_init_align`](../../docs/core_catalog/bindings/os.lm2#L5186):**
+  **Форма вызова [`gb_pool_init_align`](../../docs/core_catalog/bindings/os.lm2#L5160):**
 
   ```lm2
   os\memory\gb\pool_init_align(input_pool input_backing input_num_blocks input_block_size input_block_align)
   ```
 
-  **Реализация в заголовке:** [gb.h:5438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5438)
+  **Реализация в заголовке:** [gb.h:5438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5438) · [Адаптер LMX: os.lm2:5148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5148)
 
-  Источник: [gb.h:1211](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1211)
+  Источник: [gb.h:1211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1211) · [Адаптер LMX: os.lm2:5148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5148)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_1a07ee3ae2b9eafa).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_pool_init_align](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1211)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1211 (gb: gb_pool_init_align)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1211) · [Адаптер LMX: os.lm2:5148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5148)
 
-- [`os\memory\tlsf_alloc_overhead`](../../docs/core_catalog/bindings/os.lm2#L5694)
+- [`os\memory\tlsf_alloc_overhead`](../../docs/core_catalog/bindings/os.lm2#L5668)
 
-  **Форма вызова [`tlsf_alloc_overhead`](../../docs/core_catalog/bindings/os.lm2#L5694):**
+  **Форма вызова [`tlsf_alloc_overhead`](../../docs/core_catalog/bindings/os.lm2#L5668):**
 
   ```lm2
   os\memory\tlsf\tlsf_alloc_overhead()
@@ -303,17 +303,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [tlsf.c:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-975)
 
-  Источник: [tlsf.h:77](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L77)
+  Источник: [tlsf.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-77) · [Адаптер LMX: os.lm2:5658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5658)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_77116bb8edac684c).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
-- [`os\memory\tlsf_pool_overhead`](../../docs/core_catalog/bindings/os.lm2#L5711)
+- [`os\memory\tlsf_pool_overhead`](../../docs/core_catalog/bindings/os.lm2#L5685)
 
   * Накладные расходы structure TLSF в данном блоке memory, передаваемые на * tlsf_add_pool, равные накладным расходам свободного блока и * дозорного блока.
 
-  **Форма вызова [`tlsf_pool_overhead`](../../docs/core_catalog/bindings/os.lm2#L5711):**
+  **Форма вызова [`tlsf_pool_overhead`](../../docs/core_catalog/bindings/os.lm2#L5685):**
 
   ```lm2
   os\memory\tlsf\tlsf_pool_overhead()
@@ -321,7 +321,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [tlsf.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-970)
 
-  Источник: [tlsf.c:965](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.c#L965) · [tlsf.h:76](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L76)
+  Источник: [tlsf.c:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-965) · [tlsf.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-76) · [Адаптер LMX: os.lm2:5658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5658)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_2bbccca5cf0ba6e6).
 
@@ -370,19 +370,19 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [SDL_malloc.c:6469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=ru#line-6469)
 
-  Источник: [SDL_stdinc.h:1344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1344) · [SDL_stdinc.h:1367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1367)
+  Источник: [SDL_stdinc.h:1344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1344) · [Описание LMX: platform_extra_sdl3.lmx:6209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-6209) · [SDL_stdinc.h:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1367) · [Описание LMX: platform_extra_sdl3.lmx:6209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-6209)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c0457dbc035b5e93).
 
   **По теме:** [DevDocs: calloc (связанная операция C)](https://devdocs.io/c/memory/calloc) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_calloc](https://wiki.libsdl.org/SDL3/SDL_calloc) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\memory\malloc`](../../docs/core_catalog/bindings/os.lm2#L5555)
+- [`os\memory\malloc`](../../docs/core_catalog/bindings/os.lm2#L5529)
 
   Выделить неинициализированную memory.
 
   **Результат:** pointer на выделенную memory или NULL, если выделить memory не удалось.
 
-  **Форма вызова [`SDL_malloc`](../../docs/core_catalog/bindings/os.lm2#L5555):**
+  **Форма вызова [`SDL_malloc`](../../docs/core_catalog/bindings/os.lm2#L5529):**
 
   ```lm2
   os\memory\sdl\malloc(input_size)
@@ -422,7 +422,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [SDL_malloc.c:6451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=ru#line-6451)
 
-  Источник: [SDL_stdinc.h:1316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1316) · [SDL_stdinc.h:1342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1342)
+  Источник: [SDL_stdinc.h:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1316) · [Адаптер LMX: os.lm2:5522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5522) · [SDL_stdinc.h:1342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1342) · [Адаптер LMX: os.lm2:5522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5522)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6b7924152eee87ab).
 
@@ -464,19 +464,19 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [SDL_malloc.c:6488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=ru#line-6488)
 
-  Источник: [SDL_stdinc.h:1369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1369) · [SDL_stdinc.h:1407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1407)
+  Источник: [SDL_stdinc.h:1369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1369) · [Описание LMX: platform_extra_sdl3.lmx:6321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-6321) · [SDL_stdinc.h:1407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1407) · [Описание LMX: platform_extra_sdl3.lmx:6321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-6321)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_08b6082efee87b15).
 
   **По теме:** [DevDocs: realloc (связанная операция C)](https://devdocs.io/c/memory/realloc) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_realloc](https://wiki.libsdl.org/SDL3/SDL_realloc) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\memory\palloc`](../../docs/core_catalog/bindings/os.lm2#L3569)
+- [`os\memory\palloc`](../../docs/core_catalog/bindings/os.lm2#L3543)
 
   Выделить блок memory из пула
 
   **Результат:** Выделенная memory
 
-  **Форма вызова [`apr_palloc`](../../docs/core_catalog/bindings/os.lm2#L3569):**
+  **Форма вызова [`apr_palloc`](../../docs/core_catalog/bindings/os.lm2#L3543):**
 
   ```lm2
   os\memory\apr\palloc(input_p input_size)
@@ -484,19 +484,19 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C — варианты исходников:** [apr_pools.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-810) · [apr_pools.c:2898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2898)
 
-  Источник: [apr_pools.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L424) · [apr_pools.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L430)
+  Источник: [apr_pools.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-424) · [Адаптер LMX: os.lm2:3534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3534) · [apr_pools.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-430) · [Адаптер LMX: os.lm2:3534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3534)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4da0de8c89ad291c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\palloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3593)
+- [`os\memory\palloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3567)
 
   Отладочная версия apr_palloc
 
   **Результат:** См.: apr_palloc.
 
-  **Форма вызова [`apr_palloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3593):**
+  **Форма вызова [`apr_palloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3567):**
 
   ```lm2
   os\memory\apr\palloc_debug(input_p input_size input_file_line)
@@ -504,19 +504,19 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C — варианты исходников:** [apr_pools.c:1793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-1793) · [apr_pools.c:2844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2844)
 
-  Источник: [apr_pools.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L436) · [apr_pools.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L444)
+  Источник: [apr_pools.h:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-436) · [Адаптер LMX: os.lm2:3556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3556) · [apr_pools.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-444) · [Адаптер LMX: os.lm2:3556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3556)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e919df55963b99fa).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pcalloc`](../../docs/core_catalog/bindings/os.lm2#L3577)
+- [`os\memory\pcalloc`](../../docs/core_catalog/bindings/os.lm2#L3551)
 
   Выделите блок memory из пула и установите для всей memory значение 0.
 
   **Результат:** Выделенная memory
 
-  **Форма вызова [`apr_pcalloc`](../../docs/core_catalog/bindings/os.lm2#L3577):**
+  **Форма вызова [`apr_pcalloc`](../../docs/core_catalog/bindings/os.lm2#L3551):**
 
   ```lm2
   os\memory\apr\pcalloc(input_p input_size)
@@ -524,19 +524,19 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C — варианты исходников:** [apr_pools.c:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-904) · [apr_pools.c:2906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2906)
 
-  Источник: [apr_pools.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L456) · [apr_pools.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L463)
+  Источник: [apr_pools.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-456) · [Адаптер LMX: os.lm2:3534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3534) · [apr_pools.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-463) · [Адаптер LMX: os.lm2:3534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3534)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ef2fd7c12939a8ae).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pcalloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3602)
+- [`os\memory\pcalloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3576)
 
   Отладочная версия apr_pcalloc
 
   **Результат:** См.: apr_pcalloc.
 
-  **Форма вызова [`apr_pcalloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3602):**
+  **Форма вызова [`apr_pcalloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3576):**
 
   ```lm2
   os\memory\apr\pcalloc_debug(input_p input_size input_file_line)
@@ -544,17 +544,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C — варианты исходников:** [apr_pools.c:1809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-1809) · [apr_pools.c:2850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2850)
 
-  Источник: [apr_pools.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L468) · [apr_pools.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L476)
+  Источник: [apr_pools.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-468) · [Адаптер LMX: os.lm2:3556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3556) · [apr_pools.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-476) · [Адаптер LMX: os.lm2:3556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3556)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_721b6d3df265bbf9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\rmm_calloc`](../../docs/core_catalog/bindings/os.lm2#L4456)
+- [`os\memory\rmm_calloc`](../../docs/core_catalog/bindings/os.lm2#L4430)
 
   Выделите memory из блока перемещаемой memory и инициализируйте ее нулем.
 
-  **Форма вызова [`apr_rmm_calloc`](../../docs/core_catalog/bindings/os.lm2#L4456):**
+  **Форма вызова [`apr_rmm_calloc`](../../docs/core_catalog/bindings/os.lm2#L4430):**
 
   ```lm2
   os\memory\apr_util\rmm_calloc(input_rmm input_reqsize)
@@ -562,17 +562,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_rmm.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-330)
 
-  Источник: [apr_rmm.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L97) · [apr_rmm.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L102)
+  Источник: [apr_rmm.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-97) · [Адаптер LMX: os.lm2:4422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4422) · [apr_rmm.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-102) · [Адаптер LMX: os.lm2:4422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4422)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_550e422b805d0719).
 
   **По теме:** [DevDocs: calloc (связанная операция C)](https://devdocs.io/c/memory/calloc) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\memory\rmm_malloc`](../../docs/core_catalog/bindings/os.lm2#L4463)
+- [`os\memory\rmm_malloc`](../../docs/core_catalog/bindings/os.lm2#L4437)
 
   Выделить memory из блока перемещаемой memory.
 
-  **Форма вызова [`apr_rmm_malloc`](../../docs/core_catalog/bindings/os.lm2#L4463):**
+  **Форма вызова [`apr_rmm_malloc`](../../docs/core_catalog/bindings/os.lm2#L4437):**
 
   ```lm2
   os\memory\apr_util\rmm_malloc(input_rmm input_reqsize)
@@ -580,17 +580,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_rmm.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-307)
 
-  Источник: [apr_rmm.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L82) · [apr_rmm.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L87)
+  Источник: [apr_rmm.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-82) · [Адаптер LMX: os.lm2:4422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4422) · [apr_rmm.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-87) · [Адаптер LMX: os.lm2:4422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4422)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_79be1dcd7b38e37c).
 
   **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\memory\rmm_realloc`](../../docs/core_catalog/bindings/os.lm2#L4491)
+- [`os\memory\rmm_realloc`](../../docs/core_catalog/bindings/os.lm2#L4465)
 
   Перераспределить memory из блока перемещаемой memory.
 
-  **Форма вызова [`apr_rmm_realloc`](../../docs/core_catalog/bindings/os.lm2#L4491):**
+  **Форма вызова [`apr_rmm_realloc`](../../docs/core_catalog/bindings/os.lm2#L4465):**
 
   ```lm2
   os\memory\apr_util\rmm_realloc(input_rmm input_entity input_reqsize)
@@ -598,113 +598,113 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_rmm.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-354)
 
-  Источник: [apr_rmm.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L89) · [apr_rmm.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L95)
+  Источник: [apr_rmm.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-89) · [Адаптер LMX: os.lm2:4455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4455) · [apr_rmm.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-95) · [Адаптер LMX: os.lm2:4455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4455)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_d0a88c3024ebeec0).
 
   **По теме:** [DevDocs: realloc (связанная операция C)](https://devdocs.io/c/memory/realloc) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\memory\alloc`](../../docs/core_catalog/bindings/os.lm2#L4882)
+- [`os\memory\alloc`](../../docs/core_catalog/bindings/os.lm2#L4856)
 
-  **Форма вызова [`gb_alloc`](../../docs/core_catalog/bindings/os.lm2#L4882):**
+  **Форма вызова [`gb_alloc`](../../docs/core_catalog/bindings/os.lm2#L4856):**
 
   ```lm2
   os\memory\gb\alloc(input_a input_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:4032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4032)
+  **Реализация в заголовке:** [gb.h:4032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4032) · [Адаптер LMX: os.lm2:4849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4849)
 
-  Источник: [gb.h:1118](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1118)
+  Источник: [gb.h:1118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1118) · [Адаптер LMX: os.lm2:4849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4849)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_640823b8a8b3840e).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_alloc](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1118)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1118 (gb: gb_alloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1118) · [Адаптер LMX: os.lm2:4849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4849)
 
-- [`os\memory\alloc_copy`](../../docs/core_catalog/bindings/os.lm2#L4854)
+- [`os\memory\alloc_copy`](../../docs/core_catalog/bindings/os.lm2#L4828)
 
   Для gb_resize необходимо ли использовать old_size или только new_size?
 
-  **Форма вызова [`gb_alloc_copy`](../../docs/core_catalog/bindings/os.lm2#L4854):**
+  **Форма вызова [`gb_alloc_copy`](../../docs/core_catalog/bindings/os.lm2#L4828):**
 
   ```lm2
   os\memory\gb\alloc_copy(input_a input_src input_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:4038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4038)
+  **Реализация в заголовке:** [gb.h:4038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4038) · [Адаптер LMX: os.lm2:4818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4818)
 
-  Источник: [gb.h:1123](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1123) · [gb.h:1125](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1125)
+  Источник: [gb.h:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1123) · [Адаптер LMX: os.lm2:4818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4818) · [gb.h:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1125) · [Адаптер LMX: os.lm2:4818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4818)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e7517c7da0606cd9).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_alloc_copy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1125)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1125 (gb: gb_alloc_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1125) · [Адаптер LMX: os.lm2:4818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4818)
 
-- [`os\memory\alloc_str`](../../docs/core_catalog/bindings/os.lm2#L4825)
+- [`os\memory\alloc_str`](../../docs/core_catalog/bindings/os.lm2#L4799)
 
-  **Форма вызова [`gb_alloc_str`](../../docs/core_catalog/bindings/os.lm2#L4825):**
+  **Форма вызова [`gb_alloc_str`](../../docs/core_catalog/bindings/os.lm2#L4799):**
 
   ```lm2
   os\memory\gb\alloc_str(input_a input_str)
   ```
 
-  **Реализация в заголовке:** [gb.h:4045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4045)
+  **Реализация в заголовке:** [gb.h:4045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4045) · [Адаптер LMX: os.lm2:4792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4792)
 
-  Источник: [gb.h:1127](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1127)
+  Источник: [gb.h:1127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1127) · [Адаптер LMX: os.lm2:4792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4792)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9d4908fbcd11540b).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_alloc_str](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1127)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1127 (gb: gb_alloc_str)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1127) · [Адаптер LMX: os.lm2:4792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4792)
 
-- [`os\memory\alloc_str_len`](../../docs/core_catalog/bindings/os.lm2#L4839)
+- [`os\memory\alloc_str_len`](../../docs/core_catalog/bindings/os.lm2#L4813)
 
-  **Форма вызова [`gb_alloc_str_len`](../../docs/core_catalog/bindings/os.lm2#L4839):**
+  **Форма вызова [`gb_alloc_str_len`](../../docs/core_catalog/bindings/os.lm2#L4813):**
 
   ```lm2
   os\memory\gb\alloc_str_len(input_a input_str input_len)
   ```
 
-  **Реализация в заголовке:** [gb.h:4049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4049)
+  **Реализация в заголовке:** [gb.h:4049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4049) · [Адаптер LMX: os.lm2:4804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4804)
 
-  Источник: [gb.h:1128](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1128)
+  Источник: [gb.h:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1128) · [Адаптер LMX: os.lm2:4804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4804)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_7b1f3afbd10e3cd9).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_alloc_str_len](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1128)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1128 (gb: gb_alloc_str_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1128) · [Адаптер LMX: os.lm2:4804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4804)
 
-- [`os\memory\allocation_header`](../../docs/core_catalog/bindings/os.lm2#L5207)
+- [`os\memory\allocation_header`](../../docs/core_catalog/bindings/os.lm2#L5181)
 
-  **Форма вызова [`gb_allocation_header`](../../docs/core_catalog/bindings/os.lm2#L5207):**
+  **Форма вызова [`gb_allocation_header`](../../docs/core_catalog/bindings/os.lm2#L5181):**
 
   ```lm2
   os\memory\gb\allocation_header(input_data)
   ```
 
-  **Реализация в заголовке:** [gb.h:5530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5530)
+  **Реализация в заголовке:** [gb.h:5530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5530) · [Адаптер LMX: os.lm2:5176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5176)
 
-  Источник: [gb.h:1225](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1225)
+  Источник: [gb.h:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1225) · [Адаптер LMX: os.lm2:5176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5176)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_547bf89fb8748a84).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_allocation_header](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1225)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1225 (gb: gb_allocation_header)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1225) · [Адаптер LMX: os.lm2:5176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5176)
 
-- [`os\memory\allocation_header_fill`](../../docs/core_catalog/bindings/os.lm2#L5071)
+- [`os\memory\allocation_header_fill`](../../docs/core_catalog/bindings/os.lm2#L5045)
 
-  **Форма вызова [`gb_allocation_header_fill`](../../docs/core_catalog/bindings/os.lm2#L5071):**
+  **Форма вызова [`gb_allocation_header_fill`](../../docs/core_catalog/bindings/os.lm2#L5045):**
 
   ```lm2
   os\memory\gb\allocation_header_fill(input_header input_data input_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:5538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5538)
+  **Реализация в заголовке:** [gb.h:5538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5538) · [Адаптер LMX: os.lm2:5037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5037)
 
-  Источник: [gb.h:1226](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1226)
+  Источник: [gb.h:1226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1226) · [Адаптер LMX: os.lm2:5037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5037)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_3cf8fa56d67fb8fe).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_allocation_header_fill](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1226)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1226 (gb: gb_allocation_header_fill)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1226) · [Адаптер LMX: os.lm2:5037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5037)
 
-- [`os\memory\lmx_ea_calloc`](../../docs/core_catalog/bindings/os.lm2#L4664)
+- [`os\memory\lmx_ea_calloc`](../../docs/core_catalog/bindings/os.lm2#L4638)
 
-  **Форма вызова [`lmx_ea_calloc`](../../docs/core_catalog/bindings/os.lm2#L4664):**
+  **Форма вызова [`lmx_ea_calloc`](../../docs/core_catalog/bindings/os.lm2#L4638):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_calloc(input_count input_size)
@@ -712,7 +712,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [calloc.c:11 (calloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fcalloc.c&lang=ru#line-11)
 
-  Источник: [lmx_ea_libc.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L58)
+  Источник: [lmx_ea_libc.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-58) · [Адаптер LMX: os.lm2:4631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4631)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_1d19b0ee2943cd26).
 
@@ -730,11 +730,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 | `arena` | Gb_arena_free освобождает память арены через сохранённое backing-средство, если оно задано; внешняя память арены не получает такого владельца автоматически. |
 | `fl`, `start`, `size` | Gb_free_list_init инициализирует свободный список fl на внешней памяти start длиной size байтов. |
 
-- [`os\memory\sdl\free`](../../docs/core_catalog/bindings/os.lm2#L5530)
+- [`os\memory\sdl\free`](../../docs/core_catalog/bindings/os.lm2#L5504)
 
   Освободить выделенную memory.
 
-  **Форма вызова [`SDL_free`](../../docs/core_catalog/bindings/os.lm2#L5530):**
+  **Форма вызова [`SDL_free`](../../docs/core_catalog/bindings/os.lm2#L5504):**
 
   ```lm2
   os\memory\sdl\free(input_mem)
@@ -772,17 +772,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [SDL_malloc.c:6506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=ru#line-6506)
 
-  Источник: [SDL_stdinc.h:1409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1409) · [SDL_stdinc.h:1427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1427)
+  Источник: [SDL_stdinc.h:1409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1409) · [Адаптер LMX: os.lm2:5493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5493) · [SDL_stdinc.h:1427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1427) · [Адаптер LMX: os.lm2:5493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5493)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_55a93018638c32ca).
 
   **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_free](https://wiki.libsdl.org/SDL3/SDL_free) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\memory\rmm_free`](../../docs/core_catalog/bindings/os.lm2#L4430)
+- [`os\memory\rmm_free`](../../docs/core_catalog/bindings/os.lm2#L4404)
 
   Бесплатное распределение возвращается apr_rmm_malloc или apr_rmm_calloc.
 
-  **Форма вызова [`apr_rmm_free`](../../docs/core_catalog/bindings/os.lm2#L4430):**
+  **Форма вызова [`apr_rmm_free`](../../docs/core_catalog/bindings/os.lm2#L4404):**
 
   ```lm2
   os\memory\apr_util\rmm_free(input_rmm input_entity)
@@ -790,75 +790,75 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_rmm.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-386)
 
-  Источник: [apr_rmm.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L104) · [apr_rmm.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L109)
+  Источник: [apr_rmm.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-104) · [Адаптер LMX: os.lm2:4396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4396) · [apr_rmm.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-109) · [Адаптер LMX: os.lm2:4396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4396)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_36ebf50e001f6120).
 
   **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\memory\arena_free`](../../docs/core_catalog/bindings/os.lm2#L5231)
+- [`os\memory\arena_free`](../../docs/core_catalog/bindings/os.lm2#L5205)
 
-  **Форма вызова [`gb_arena_free`](../../docs/core_catalog/bindings/os.lm2#L5231):**
+  **Форма вызова [`gb_arena_free`](../../docs/core_catalog/bindings/os.lm2#L5205):**
 
   ```lm2
   os\memory\gb\arena_free(input_arena)
   ```
 
-  **Реализация в заголовке:** [gb.h:5328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5328)
+  **Реализация в заголовке:** [gb.h:5328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5328) · [Адаптер LMX: os.lm2:5196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5196)
 
-  Источник: [gb.h:1169](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1169)
+  Источник: [gb.h:1169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1169) · [Адаптер LMX: os.lm2:5196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5196)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_47c0340f15a3bed5).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_arena_free](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1169)
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1169 (gb: gb_arena_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1169) · [Адаптер LMX: os.lm2:5196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5196)
 
-- [`os\memory\free`](../../docs/core_catalog/bindings/os.lm2#L4908)
+- [`os\memory\free`](../../docs/core_catalog/bindings/os.lm2#L4882)
 
-  **Форма вызова [`gb_free`](../../docs/core_catalog/bindings/os.lm2#L4908):**
+  **Форма вызова [`gb_free`](../../docs/core_catalog/bindings/os.lm2#L4882):**
 
   ```lm2
   os\memory\gb\free(input_a input_ptr)
   ```
 
-  **Реализация в заголовке:** [gb.h:4033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4033)
+  **Реализация в заголовке:** [gb.h:4033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4033) · [Адаптер LMX: os.lm2:4876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4876)
 
-  Источник: [gb.h:1119](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1119)
+  Источник: [gb.h:1119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1119) · [Адаптер LMX: os.lm2:4876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4876)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_964286874dec6ba1).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_free](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1119)
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1119 (gb: gb_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1119) · [Адаптер LMX: os.lm2:4876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4876)
 
-- [`os\memory\free_all`](../../docs/core_catalog/bindings/os.lm2#L4718)
+- [`os\memory\free_all`](../../docs/core_catalog/bindings/os.lm2#L4692)
 
-  **Форма вызова [`gb_free_all`](../../docs/core_catalog/bindings/os.lm2#L4718):**
+  **Форма вызова [`gb_free_all`](../../docs/core_catalog/bindings/os.lm2#L4692):**
 
   ```lm2
   os\memory\gb\free_all(input_a)
   ```
 
-  **Реализация в заголовке:** [gb.h:4034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4034)
+  **Реализация в заголовке:** [gb.h:4034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4034) · [Адаптер LMX: os.lm2:4688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4688)
 
-  Источник: [gb.h:1120](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1120)
+  Источник: [gb.h:1120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1120) · [Адаптер LMX: os.lm2:4688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4688)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_47cf9a5382d7c9db).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_free_all](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1120)
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1120 (gb: gb_free_all)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1120) · [Адаптер LMX: os.lm2:4688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4688)
 
-- [`os\memory\free_list_init`](../../docs/core_catalog/bindings/os.lm2#L5154)
+- [`os\memory\free_list_init`](../../docs/core_catalog/bindings/os.lm2#L5128)
 
-  **Форма вызова [`gb_free_list_init`](../../docs/core_catalog/bindings/os.lm2#L5154):**
+  **Форма вызова [`gb_free_list_init`](../../docs/core_catalog/bindings/os.lm2#L5128):**
 
   ```lm2
   os\memory\gb\free_list_init(input_fl input_start input_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:5553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5553)
+  **Реализация в заголовке:** [gb.h:5553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5553) · [Адаптер LMX: os.lm2:5120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5120)
 
-  Источник: [gb.h:1263](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1263)
+  Источник: [gb.h:1263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1263) · [Адаптер LMX: os.lm2:5120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5120)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_ba7cb8f4fdd48743).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_free_list_init](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1263)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1263 (gb: gb_free_list_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1263) · [Адаптер LMX: os.lm2:5120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5120)
 
 ### Пулы и распределение блоков
 
@@ -883,11 +883,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 Методы initialize/terminate/cleanup_for_exec APR и gb_heap_allocator вызываются без аргументов. Очистка пула может вызывать зарегистрированные обработчики.
 
-- [`os\memory\allocator_alloc`](../../docs/core_catalog/bindings/os.lm2#L3506)
+- [`os\memory\allocator_alloc`](../../docs/core_catalog/bindings/os.lm2#L3480)
 
   Выделить блок памяти из allocator
 
-  **Форма вызова [`apr_allocator_alloc`](../../docs/core_catalog/bindings/os.lm2#L3506):**
+  **Форма вызова [`apr_allocator_alloc`](../../docs/core_catalog/bindings/os.lm2#L3480):**
 
   ```lm2
   os\memory\apr\allocator_alloc(input_allocator input_size)
@@ -895,17 +895,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-497)
 
-  Источник: [apr_allocator.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L86) · [apr_allocator.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L92)
+  Источник: [apr_allocator.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=ru#line-86) · [Адаптер LMX: os.lm2:3472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3472) · [apr_allocator.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=ru#line-92) · [Адаптер LMX: os.lm2:3472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3472)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_318d11e9d0f69b86).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\allocator_create`](../../docs/core_catalog/bindings/os.lm2#L4213)
+- [`os\memory\allocator_create`](../../docs/core_catalog/bindings/os.lm2#L4187)
 
   Создать новый allocator
 
-  **Форма вызова [`apr_allocator_create`](../../docs/core_catalog/bindings/os.lm2#L4213):**
+  **Форма вызова [`apr_allocator_create`](../../docs/core_catalog/bindings/os.lm2#L4187):**
 
   ```lm2
   os\memory\apr\allocator_create(input_allocator)
@@ -913,17 +913,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-181)
 
-  Источник: [apr_allocator.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L69) · [apr_allocator.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L74)
+  Источник: [apr_allocator.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=ru#line-69) · [Адаптер LMX: os.lm2:4181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4181) · [apr_allocator.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=ru#line-74) · [Адаптер LMX: os.lm2:4181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4181)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_875643dd310abb71).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\allocator_destroy`](../../docs/core_catalog/bindings/os.lm2#L4065)
+- [`os\memory\allocator_destroy`](../../docs/core_catalog/bindings/os.lm2#L4039)
 
   Уничтожение allocator. Любые мемноды, не возвращенные allocator до уничтожения, будут _not_ как free()d.
 
-  **Форма вызова [`apr_allocator_destroy`](../../docs/core_catalog/bindings/os.lm2#L4065):**
+  **Форма вызова [`apr_allocator_destroy`](../../docs/core_catalog/bindings/os.lm2#L4039):**
 
   ```lm2
   os\memory\apr\allocator_destroy(input_allocator)
@@ -931,17 +931,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-198)
 
-  Источник: [apr_allocator.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L77) · [apr_allocator.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L83)
+  Источник: [apr_allocator.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=ru#line-77) · [Адаптер LMX: os.lm2:4034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4034) · [apr_allocator.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=ru#line-83) · [Адаптер LMX: os.lm2:4034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4034)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f3aaa74a489016b3).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\allocator_free`](../../docs/core_catalog/bindings/os.lm2#L3530)
+- [`os\memory\allocator_free`](../../docs/core_catalog/bindings/os.lm2#L3504)
 
   Освободите список блоков памяти, вернув их allocator. Список обычно завершается мемнодом со следующим field, установленным в NULL.
 
-  **Форма вызова [`apr_allocator_free`](../../docs/core_catalog/bindings/os.lm2#L3530):**
+  **Форма вызова [`apr_allocator_free`](../../docs/core_catalog/bindings/os.lm2#L3504):**
 
   ```lm2
   os\memory\apr\allocator_free(input_allocator input_memnode)
@@ -949,17 +949,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-503)
 
-  Источник: [apr_allocator.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L96) · [apr_allocator.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L103)
+  Источник: [apr_allocator.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=ru#line-96) · [Адаптер LMX: os.lm2:3496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3496) · [apr_allocator.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=ru#line-103) · [Адаптер LMX: os.lm2:3496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3496)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_270d86c1591665e0).
 
   **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\allocator_max_free_set`](../../docs/core_catalog/bindings/os.lm2#L3517)
+- [`os\memory\allocator_max_free_set`](../../docs/core_catalog/bindings/os.lm2#L3491)
 
   Установите текущий порог, при котором allocator должен начать возвращать блоки в систему.
 
-  **Форма вызова [`apr_allocator_max_free_set`](../../docs/core_catalog/bindings/os.lm2#L3517):**
+  **Форма вызова [`apr_allocator_max_free_set`](../../docs/core_catalog/bindings/os.lm2#L3491):**
 
   ```lm2
   os\memory\apr\allocator_max_free_set(input_allocator input_size)
@@ -967,17 +967,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-244)
 
-  Источник: [apr_allocator.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L141) · [apr_allocator.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L147)
+  Источник: [apr_allocator.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=ru#line-141) · [Адаптер LMX: os.lm2:3484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3484) · [apr_allocator.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=ru#line-147) · [Адаптер LMX: os.lm2:3484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3484)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_833d8e9dc148ec00).
 
   **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\allocator_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L4056)
+- [`os\memory\allocator_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L4030)
 
   Получить mutex, установленный в данный момент для allocator.
 
-  **Форма вызова [`apr_allocator_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L4056):**
+  **Форма вызова [`apr_allocator_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L4030):**
 
   ```lm2
   os\memory\apr\allocator_mutex_get(input_allocator)
@@ -985,17 +985,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-226)
 
-  Источник: [apr_allocator.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L163) · [apr_allocator.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L167)
+  Источник: [apr_allocator.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=ru#line-163) · [Адаптер LMX: os.lm2:4024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4024) · [apr_allocator.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=ru#line-167) · [Адаптер LMX: os.lm2:4024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4024)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e44fc3456354c4f3).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\allocator_mutex_set`](../../docs/core_catalog/bindings/os.lm2#L3555)
+- [`os\memory\allocator_mutex_set`](../../docs/core_catalog/bindings/os.lm2#L3529)
 
   Установите mutex для использования allocator
 
-  **Форма вызова [`apr_allocator_mutex_set`](../../docs/core_catalog/bindings/os.lm2#L3555):**
+  **Форма вызова [`apr_allocator_mutex_set`](../../docs/core_catalog/bindings/os.lm2#L3529):**
 
   ```lm2
   os\memory\apr\allocator_mutex_set(input_allocator input_mutex)
@@ -1003,17 +1003,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-220)
 
-  Источник: [apr_allocator.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L154) · [apr_allocator.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L159)
+  Источник: [apr_allocator.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=ru#line-154) · [Адаптер LMX: os.lm2:3522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3522) · [apr_allocator.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=ru#line-159) · [Адаптер LMX: os.lm2:3522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3522)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0b8c6b15c455b603).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\allocator_owner_get`](../../docs/core_catalog/bindings/os.lm2#L4046)
+- [`os\memory\allocator_owner_get`](../../docs/core_catalog/bindings/os.lm2#L4020)
 
   Получить текущего владельца allocator
 
-  **Форма вызова [`apr_allocator_owner_get`](../../docs/core_catalog/bindings/os.lm2#L4046):**
+  **Форма вызова [`apr_allocator_owner_get`](../../docs/core_catalog/bindings/os.lm2#L4020):**
 
   ```lm2
   os\memory\apr\allocator_owner_get(input_allocator)
@@ -1021,17 +1021,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-239)
 
-  Источник: [apr_allocator.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L134) · [apr_allocator.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L138)
+  Источник: [apr_allocator.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=ru#line-134) · [Адаптер LMX: os.lm2:4014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4014) · [apr_allocator.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=ru#line-138) · [Адаптер LMX: os.lm2:4014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4014)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_8a0710ee47396f9b).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\allocator_owner_set`](../../docs/core_catalog/bindings/os.lm2#L3543)
+- [`os\memory\allocator_owner_set`](../../docs/core_catalog/bindings/os.lm2#L3517)
 
   XXX: посмотрим, сможем ли мы придумать что-нибудь получше. В настоящее время вы можете сделать пул владельцем, но если пул не использует allocator, он никогда не будет уничтожен.
 
-  **Форма вызова [`apr_allocator_owner_set`](../../docs/core_catalog/bindings/os.lm2#L3543):**
+  **Форма вызова [`apr_allocator_owner_set`](../../docs/core_catalog/bindings/os.lm2#L3517):**
 
   ```lm2
   os\memory\apr\allocator_owner_set(input_allocator input_pool)
@@ -1039,19 +1039,19 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-233)
 
-  Источник: [apr_allocator.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L125) · [apr_allocator.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_allocator.h#L130)
+  Источник: [apr_allocator.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=ru#line-125) · [Адаптер LMX: os.lm2:3509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3509) · [apr_allocator.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=ru#line-130) · [Адаптер LMX: os.lm2:3509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3509)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_74411d37e3b45a0f).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_abort_get`](../../docs/core_catalog/bindings/os.lm2#L4142)
+- [`os\memory\pool_abort_get`](../../docs/core_catalog/bindings/os.lm2#L4116)
 
   Получите function прерывания, связанную с указанным пулом.
 
   **Результат:** function прерывания для данного пула.
 
-  **Форма вызова [`apr_pool_abort_get`](../../docs/core_catalog/bindings/os.lm2#L4142):**
+  **Форма вызова [`apr_pool_abort_get`](../../docs/core_catalog/bindings/os.lm2#L4116):**
 
   ```lm2
   os\memory\apr\pool_abort_get(input_pool)
@@ -1059,17 +1059,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:2372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2372)
 
-  Источник: [apr_pools.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L502) · [apr_pools.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L507)
+  Источник: [apr_pools.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-502) · [Адаптер LMX: os.lm2:4109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4109) · [apr_pools.h:507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-507) · [Адаптер LMX: os.lm2:4109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b070189d90fa1695).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_abort_set`](../../docs/core_catalog/bindings/os.lm2#L3431)
+- [`os\memory\pool_abort_set`](../../docs/core_catalog/bindings/os.lm2#L3405)
 
   Установите function, которая будет вызываться при возникновении ошибки выделения. Если программа хочет, чтобы APR завершил работу при ошибке memory allocation, то можно вызвать эту function, чтобы установить используемый callback (для выполнения очистки и последующего выхода). Если эта function не вызывается, то APR вернет ошибку и ожидает, что вызывающая программа обработает ее соответствующим образом.
 
-  **Форма вызова [`apr_pool_abort_set`](../../docs/core_catalog/bindings/os.lm2#L3431):**
+  **Форма вызова [`apr_pool_abort_set`](../../docs/core_catalog/bindings/os.lm2#L3405):**
 
   ```lm2
   os\memory\apr\pool_abort_set(input_abortfunc input_pool)
@@ -1077,17 +1077,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:2366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2366)
 
-  Источник: [apr_pools.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L490) · [apr_pools.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L498)
+  Источник: [apr_pools.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-490) · [Адаптер LMX: os.lm2:3395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3395) · [apr_pools.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-498) · [Адаптер LMX: os.lm2:3395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3395)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_db2ca0eee6fd6981).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_allocator_get`](../../docs/core_catalog/bindings/os.lm2#L4152)
+- [`os\memory\pool_allocator_get`](../../docs/core_catalog/bindings/os.lm2#L4126)
 
   Найдите allocator пула
 
-  **Форма вызова [`apr_pool_allocator_get`](../../docs/core_catalog/bindings/os.lm2#L4152):**
+  **Форма вызова [`apr_pool_allocator_get`](../../docs/core_catalog/bindings/os.lm2#L4126):**
 
   ```lm2
   os\memory\apr\pool_allocator_get(input_pool)
@@ -1095,17 +1095,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:2389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2389)
 
-  Источник: [apr_pools.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L350) · [apr_pools.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L354)
+  Источник: [apr_pools.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-350) · [Адаптер LMX: os.lm2:4120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4120) · [apr_pools.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-354) · [Адаптер LMX: os.lm2:4120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4120)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_639abca20c8ad815).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_child_cleanup_set`](../../docs/core_catalog/bindings/os.lm2#L3654)
+- [`os\memory\pool_child_cleanup_set`](../../docs/core_catalog/bindings/os.lm2#L3628)
 
   Замените дочернюю function очистки ранее зарегистрированной очистки.
 
-  **Форма вызова [`apr_pool_child_cleanup_set`](../../docs/core_catalog/bindings/os.lm2#L3654):**
+  **Форма вызова [`apr_pool_child_cleanup_set`](../../docs/core_catalog/bindings/os.lm2#L3628):**
 
   ```lm2
   os\memory\apr\pool_child_cleanup_set(input_p input_data input_plain_cleanup input_child_cleanup)
@@ -1120,17 +1120,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:2629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2629)
 
-  Источник: [apr_pools.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L667) · [apr_pools.h:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L679)
+  Источник: [apr_pools.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-667) · [Адаптер LMX: os.lm2:3617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3617) · [apr_pools.h:679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-679) · [Адаптер LMX: os.lm2:3617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_580a134934c66df9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_cleanup_for_exec`](../../docs/core_catalog/bindings/os.lm2#L4017)
+- [`os\memory\pool_cleanup_for_exec`](../../docs/core_catalog/bindings/os.lm2#L3991)
 
   Запустите все зарегистрированные дочерние процессы очистки для подготовки к вызову exec() в разветвленном дочернем элементе - закройте файлы и т. д., но *не* очищайте buffer ввода-вывода, *не* ждите подпроцессов и *не* освобождайте memory.
 
-  **Форма вызова [`apr_pool_cleanup_for_exec`](../../docs/core_catalog/bindings/os.lm2#L4017):**
+  **Форма вызова [`apr_pool_cleanup_for_exec`](../../docs/core_catalog/bindings/os.lm2#L3991):**
 
   ```lm2
   os\memory\apr\pool_cleanup_for_exec()
@@ -1138,17 +1138,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C — варианты исходников:** [apr_pools.c:2692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2692) · [apr_pools.c:2699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2699)
 
-  Источник: [apr_pools.h:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L709) · [apr_pools.h:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L715)
+  Источник: [apr_pools.h:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-709) · [Адаптер LMX: os.lm2:3985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3985) · [apr_pools.h:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-715) · [Адаптер LMX: os.lm2:3985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3985)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c24379bca1948eb0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_cleanup_kill`](../../docs/core_catalog/bindings/os.lm2#L3668)
+- [`os\memory\pool_cleanup_kill`](../../docs/core_catalog/bindings/os.lm2#L3642)
 
   Удалите ранее зарегистрированную function очистки.
 
-  **Форма вызова [`apr_pool_cleanup_kill`](../../docs/core_catalog/bindings/os.lm2#L3668):**
+  **Форма вызова [`apr_pool_cleanup_kill`](../../docs/core_catalog/bindings/os.lm2#L3642):**
 
   ```lm2
   os\memory\apr\pool_cleanup_kill(input_p input_data input_cleanup)
@@ -1165,17 +1165,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:2566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2566)
 
-  Источник: [apr_pools.h:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L651) · [apr_pools.h:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L663)
+  Источник: [apr_pools.h:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-651) · [Адаптер LMX: os.lm2:3633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3633) · [apr_pools.h:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-663) · [Адаптер LMX: os.lm2:3633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3633)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4116059f17dec9ea).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_cleanup_null`](../../docs/core_catalog/bindings/os.lm2#L4035)
+- [`os\memory\pool_cleanup_null`](../../docs/core_catalog/bindings/os.lm2#L4009)
 
   Пустая function очистки.
 
-  **Форма вызова [`apr_pool_cleanup_null`](../../docs/core_catalog/bindings/os.lm2#L4035):**
+  **Форма вызова [`apr_pool_cleanup_null`](../../docs/core_catalog/bindings/os.lm2#L4009):**
 
   ```lm2
   os\memory\apr\pool_cleanup_null(input_data)
@@ -1190,17 +1190,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:2716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2716)
 
-  Источник: [apr_pools.h:700](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L700) · [apr_pools.h:707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L707)
+  Источник: [apr_pools.h:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-700) · [Адаптер LMX: os.lm2:4003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4003) · [apr_pools.h:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-707) · [Адаптер LMX: os.lm2:4003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4003)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_386e1f35338c8740).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3685)
+- [`os\memory\pool_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3659)
 
   Зарегистрируйте function, которая будет вызываться при очистке или уничтожении пула.
 
-  **Форма вызова [`apr_pool_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3685):**
+  **Форма вызова [`apr_pool_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3659):**
 
   ```lm2
   os\memory\apr\pool_cleanup_register(input_p input_data input_plain_cleanup input_child_cleanup)
@@ -1208,17 +1208,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:2504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2504)
 
-  Источник: [apr_pools.h:619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L619) · [apr_pools.h:628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L628)
+  Источник: [apr_pools.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-619) · [Адаптер LMX: os.lm2:3647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3647) · [apr_pools.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-628) · [Адаптер LMX: os.lm2:3647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3647)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2f79ced5aab73f05).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_cleanup_run`](../../docs/core_catalog/bindings/os.lm2#L3739)
+- [`os\memory\pool_cleanup_run`](../../docs/core_catalog/bindings/os.lm2#L3713)
 
   Немедленно запустите указанную function очистки и отмените ее регистрацию.
 
-  **Форма вызова [`apr_pool_cleanup_run`](../../docs/core_catalog/bindings/os.lm2#L3739):**
+  **Форма вызова [`apr_pool_cleanup_run`](../../docs/core_catalog/bindings/os.lm2#L3713):**
 
   ```lm2
   os\memory\apr\pool_cleanup_run(input_p input_data input_cleanup)
@@ -1233,17 +1233,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:2653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2653)
 
-  Источник: [apr_pools.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L685) · [apr_pools.h:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L696)
+  Источник: [apr_pools.h:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-685) · [Адаптер LMX: os.lm2:3703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3703) · [apr_pools.h:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-696) · [Адаптер LMX: os.lm2:3703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3703)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0a859421a8778e76).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_clear`](../../docs/core_catalog/bindings/os.lm2#L4113)
+- [`os\memory\pool_clear`](../../docs/core_catalog/bindings/os.lm2#L4087)
 
   Очистите всю memory в пуле и запустите все очистки. Это также уничтожает все подпулы. На самом деле это не освобождает memory, а просто позволяет пулу повторно использовать эту memory для следующего выделения.
 
-  **Форма вызова [`apr_pool_clear`](../../docs/core_catalog/bindings/os.lm2#L4113):**
+  **Форма вызова [`apr_pool_clear`](../../docs/core_catalog/bindings/os.lm2#L4087):**
 
   ```lm2
   os\memory\apr\pool_clear(input_p)
@@ -1258,17 +1258,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C — варианты исходников:** [apr_pools.c:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-920) · [apr_pools.c:2914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2914)
 
-  Источник: [apr_pools.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L357) · [apr_pools.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L365)
+  Источник: [apr_pools.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-357) · [Адаптер LMX: os.lm2:4081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4081) · [apr_pools.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-365) · [Адаптер LMX: os.lm2:4081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4081)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_145dfedb678bf212).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_clear_debug`](../../docs/core_catalog/bindings/os.lm2#L3617)
+- [`os\memory\pool_clear_debug`](../../docs/core_catalog/bindings/os.lm2#L3591)
 
   Отладочная версия apr_pool_clear. Доступно только в том случае, если определен APR_POOL_DEBUG. Вызовите это напрямую, если у вас есть вызовы apr_pool_clear в function-оболочке и вы хотите переопределить argument file_line, чтобы отразить вызывающую сторону вашей function-оболочки. Если у вас нет apr_pool_clear в оболочке, доверьтесь макросу и не вызывайте apr_pool_destroy_clear напрямую.
 
-  **Форма вызова [`apr_pool_clear_debug`](../../docs/core_catalog/bindings/os.lm2#L3617):**
+  **Форма вызова [`apr_pool_clear_debug`](../../docs/core_catalog/bindings/os.lm2#L3591):**
 
   ```lm2
   os\memory\apr\pool_clear_debug(input_p input_file_line)
@@ -1276,49 +1276,49 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C — варианты исходников:** [apr_pools.c:1893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-1893) · [apr_pools.c:2856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2856)
 
-  Источник: [apr_pools.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L367) · [apr_pools.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L380)
+  Источник: [apr_pools.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-367) · [Адаптер LMX: os.lm2:3581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3581) · [apr_pools.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-380) · [Адаптер LMX: os.lm2:3581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3581)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e3dd53daabcb4e6d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_create`](../../docs/core_catalog/bindings/os.lm2#L3878)
+- [`os\memory\pool_create`](../../docs/core_catalog/bindings/os.lm2#L3852)
 
   Создайте новый пул. Эта function является thread-safe в том смысле, что несколько thread могут безопасно создавать подпулы одного и того же родительского пула одновременно. Аналогично, подпул может быть создан одним thread в то время, когда другой thread обращается к родительскому пулу.
 
-  **Форма вызова [`apr_pool_create`](../../docs/core_catalog/bindings/os.lm2#L3878):**
+  **Форма вызова [`apr_pool_create`](../../docs/core_catalog/bindings/os.lm2#L3852):**
 
   ```lm2
   os\memory\apr\pool_create(input_newpool input_parent)
   ```
 
-  Источник: [apr_pools.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L301) · [apr_pools.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L314)
+  Источник: [apr_pools.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-301) · [Адаптер LMX: os.lm2:3841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3841) · [apr_pools.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-314) · [Адаптер LMX: os.lm2:3841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4e896e8777faf2b5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_create_core`](../../docs/core_catalog/bindings/os.lm2#L4224)
+- [`os\memory\pool_create_core`](../../docs/core_catalog/bindings/os.lm2#L4198)
 
   Создайте новый неуправляемый пул.
 
-  **Форма вызова [`apr_pool_create_core`](../../docs/core_catalog/bindings/os.lm2#L4224):**
+  **Форма вызова [`apr_pool_create_core`](../../docs/core_catalog/bindings/os.lm2#L4198):**
 
   ```lm2
   os\memory\apr\pool_create_core(input_newpool)
   ```
 
-  Источник: [apr_pools.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L327) · [apr_pools.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L332)
+  Источник: [apr_pools.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-327) · [Адаптер LMX: os.lm2:4192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4192) · [apr_pools.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-332) · [Адаптер LMX: os.lm2:4192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4192)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_033469b03fb18737).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_create_core_ex`](../../docs/core_catalog/bindings/os.lm2#L3822)
+- [`os\memory\pool_create_core_ex`](../../docs/core_catalog/bindings/os.lm2#L3796)
 
   Создайте новый пул.
 
-  **Форма вызова [`apr_pool_create_core_ex`](../../docs/core_catalog/bindings/os.lm2#L3822):**
+  **Форма вызова [`apr_pool_create_core_ex`](../../docs/core_catalog/bindings/os.lm2#L3796):**
 
   ```lm2
   os\memory\apr\pool_create_core_ex(input_newpool input_abort_fn input_allocator)
@@ -1333,17 +1333,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C — варианты исходников:** [apr_pools.c:1131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-1131) · [apr_pools.c:2948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2948)
 
-  Источник: [apr_pools.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L202) · [apr_pools.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L206)
+  Источник: [apr_pools.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-202) · [Адаптер LMX: os.lm2:3785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3785) · [apr_pools.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-206) · [Адаптер LMX: os.lm2:3785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3785)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fd68067c798b54f6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_create_core_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3850)
+- [`os\memory\pool_create_core_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3824)
 
   Отладочная версия apr_pool_create_core_ex.
 
-  **Форма вызова [`apr_pool_create_core_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3850):**
+  **Форма вызова [`apr_pool_create_core_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3824):**
 
   ```lm2
   os\memory\apr\pool_create_core_ex_debug(input_newpool input_abort_fn input_allocator input_file_line)
@@ -1358,17 +1358,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C — варианты исходников:** [apr_pools.c:2086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2086) · [apr_pools.c:2877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2877)
 
-  Источник: [apr_pools.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L260) · [apr_pools.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L264)
+  Источник: [apr_pools.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-260) · [Адаптер LMX: os.lm2:3812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3812) · [apr_pools.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-264) · [Адаптер LMX: os.lm2:3812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3812)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d9fcf5692234bffe).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3921)
+- [`os\memory\pool_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3895)
 
   Создайте новый пул. Эта function является thread-safe в том смысле, что несколько thread могут безопасно создавать подпулы одного и того же родительского пула одновременно. Аналогично, подпул может быть создан одним thread в то время, когда другой thread обращается к родительскому пулу.
 
-  **Форма вызова [`apr_pool_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3921):**
+  **Форма вызова [`apr_pool_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3895):**
 
   ```lm2
   os\memory\apr\pool_create_ex(input_newpool input_parent input_abort_fn input_allocator)
@@ -1376,17 +1376,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C — варианты исходников:** [apr_pools.c:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-1039) · [apr_pools.c:2933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2933)
 
-  Источник: [apr_pools.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L181) · [apr_pools.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L196)
+  Источник: [apr_pools.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-181) · [Адаптер LMX: os.lm2:3879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3879) · [apr_pools.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-196) · [Адаптер LMX: os.lm2:3879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3879)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4c29962c25cfc890).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_create_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3900)
+- [`os\memory\pool_create_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3874)
 
   Отладочная версия apr_pool_create_ex. Доступно только в том случае, если определен APR_POOL_DEBUG. Вызовите это напрямую, если у вас есть вызовы apr_pool_create_ex в function-оболочке и вы хотите переопределить argument file_line, чтобы отразить вызывающую сторону вашей function-оболочки. Если у вас нет apr_pool_create_ex в оболочке, доверьтесь макросу и не вызывайте apr_pool_create_ex_debug напрямую.
 
-  **Форма вызова [`apr_pool_create_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3900):**
+  **Форма вызова [`apr_pool_create_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3874):**
 
   ```lm2
   os\memory\apr\pool_create_ex_debug(input_newpool input_parent input_abort_fn input_allocator input_file_line)
@@ -1394,31 +1394,31 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C — варианты исходников:** [apr_pools.c:1994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-1994) · [apr_pools.c:2868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2868)
 
-  Источник: [apr_pools.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L231) · [apr_pools.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L247)
+  Источник: [apr_pools.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-231) · [Адаптер LMX: os.lm2:3857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3857) · [apr_pools.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-247) · [Адаптер LMX: os.lm2:3857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3857)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f4c521c3410a9d05).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_create_unmanaged`](../../docs/core_catalog/bindings/os.lm2#L4229)
+- [`os\memory\pool_create_unmanaged`](../../docs/core_catalog/bindings/os.lm2#L4203)
 
-  **Форма вызова [`apr_pool_create_unmanaged`](../../docs/core_catalog/bindings/os.lm2#L4229):**
+  **Форма вызова [`apr_pool_create_unmanaged`](../../docs/core_catalog/bindings/os.lm2#L4203):**
 
   ```lm2
   os\memory\apr\pool_create_unmanaged(input_newpool)
   ```
 
-  Источник: [apr_pools.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L333)
+  Источник: [apr_pools.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-333) · [Адаптер LMX: os.lm2:4192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4192)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a2345c5ec91a6c1f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_create_unmanaged_ex`](../../docs/core_catalog/bindings/os.lm2#L3833)
+- [`os\memory\pool_create_unmanaged_ex`](../../docs/core_catalog/bindings/os.lm2#L3807)
 
   Создайте новый неуправляемый пул. Неуправляемый пул — это специальный пул без родительского элемента; он не будет уничтожен при apr_terminate. Его необходимо явно уничтожить, вызвав apr_pool_destroy, чтобы предотвратить утечку memory. Использование этой function не рекомендуется, подумайте дважды, действительно ли она вам нужна.
 
-  **Форма вызова [`apr_pool_create_unmanaged_ex`](../../docs/core_catalog/bindings/os.lm2#L3833):**
+  **Форма вызова [`apr_pool_create_unmanaged_ex`](../../docs/core_catalog/bindings/os.lm2#L3807):**
 
   ```lm2
   os\memory\apr\pool_create_unmanaged_ex(input_newpool input_abort_fn input_allocator)
@@ -1433,17 +1433,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C — варианты исходников:** [apr_pools.c:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-1138) · [apr_pools.c:2961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2961)
 
-  Источник: [apr_pools.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L210) · [apr_pools.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L226)
+  Источник: [apr_pools.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-210) · [Адаптер LMX: os.lm2:3785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3785) · [apr_pools.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-226) · [Адаптер LMX: os.lm2:3785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3785)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_6b48a0a89d83f65c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_create_unmanaged_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3862)
+- [`os\memory\pool_create_unmanaged_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3836)
 
   Отладочная версия apr_pool_create_unmanaged_ex. Доступно только в том случае, если определен APR_POOL_DEBUG. Вызовите это напрямую, если у вас есть вызовы apr_pool_create_unmanaged_ex в function-оболочке и вы хотите переопределить argument file_line, чтобы отразить вызывающую сторону вашей function-оболочки. Если у вас нет apr_pool_create_core_ex в оболочке, доверьтесь макросу и не вызывайте apr_pool_create_core_ex_debug напрямую.
 
-  **Форма вызова [`apr_pool_create_unmanaged_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3862):**
+  **Форма вызова [`apr_pool_create_unmanaged_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3836):**
 
   ```lm2
   os\memory\apr\pool_create_unmanaged_ex_debug(input_newpool input_abort_fn input_allocator input_file_line)
@@ -1451,17 +1451,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C — варианты исходников:** [apr_pools.c:2095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2095) · [apr_pools.c:2885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2885)
 
-  Источник: [apr_pools.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L269) · [apr_pools.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L284)
+  Источник: [apr_pools.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-269) · [Адаптер LMX: os.lm2:3812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3812) · [apr_pools.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-284) · [Адаптер LMX: os.lm2:3812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3812)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ef36af741f11d7eb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L4120)
+- [`os\memory\pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L4094)
 
   Уничтожьте бассейн. Это действие аналогично apr_pool_clear(), а затем освобождает всю memory. Это действительно освободит memory
 
-  **Форма вызова [`apr_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L4120):**
+  **Форма вызова [`apr_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L4094):**
 
   ```lm2
   os\memory\apr\pool_destroy(input_p)
@@ -1469,17 +1469,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C — варианты исходников:** [apr_pools.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-972) · [apr_pools.c:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2922)
 
-  Источник: [apr_pools.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L389) · [apr_pools.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L395)
+  Источник: [apr_pools.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-389) · [Адаптер LMX: os.lm2:4081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4081) · [apr_pools.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-395) · [Адаптер LMX: os.lm2:4081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4081)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_228191a45a91b2fd).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_destroy_debug`](../../docs/core_catalog/bindings/os.lm2#L3627)
+- [`os\memory\pool_destroy_debug`](../../docs/core_catalog/bindings/os.lm2#L3601)
 
   Отладочная версия apr_pool_destroy. Доступно только в том случае, если определен APR_POOL_DEBUG. Вызовите это напрямую, если у вас есть вызовы apr_pool_destroy в function-оболочке и вы хотите переопределить argument file_line, чтобы отразить вызывающую сторону вашей function-оболочки. Если у вас нет apr_pool_destroy в оболочке, доверьтесь макросу и не вызывайте apr_pool_destroy_debug напрямую.
 
-  **Форма вызова [`apr_pool_destroy_debug`](../../docs/core_catalog/bindings/os.lm2#L3627):**
+  **Форма вызова [`apr_pool_destroy_debug`](../../docs/core_catalog/bindings/os.lm2#L3601):**
 
   ```lm2
   os\memory\apr\pool_destroy_debug(input_p input_file_line)
@@ -1487,19 +1487,19 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C — варианты исходников:** [apr_pools.c:1955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-1955) · [apr_pools.c:2862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2862)
 
-  Источник: [apr_pools.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L397) · [apr_pools.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L410)
+  Источник: [apr_pools.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-397) · [Адаптер LMX: os.lm2:3581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3581) · [apr_pools.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-410) · [Адаптер LMX: os.lm2:3581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3581)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_bcd8bf9a73c6c582).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_find`](../../docs/core_catalog/bindings/os.lm2#L3416)
+- [`os\memory\pool_find`](../../docs/core_catalog/bindings/os.lm2#L3390)
 
   Найдите пул из чего-то выделенного в нем.
 
   **Результат:** Пул, в котором он размещен
 
-  **Форма вызова [`apr_pool_find`](../../docs/core_catalog/bindings/os.lm2#L3416):**
+  **Форма вызова [`apr_pool_find`](../../docs/core_catalog/bindings/os.lm2#L3390):**
 
   ```lm2
   os\memory\apr\pool_find(input_mem)
@@ -1507,17 +1507,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:2277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2277)
 
-  Источник: [apr_pools.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L770) · [apr_pools.h:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L775)
+  Источник: [apr_pools.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-770) · [Адаптер LMX: os.lm2:3383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3383) · [apr_pools.h:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-775) · [Адаптер LMX: os.lm2:3383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3383)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_66fe0561c79c44b1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_initialize`](../../docs/core_catalog/bindings/os.lm2#L4008)
+- [`os\memory\pool_initialize`](../../docs/core_catalog/bindings/os.lm2#L3982)
 
   Настройте все внутренние structure, необходимые для использования пулов. Программам не нужно вызывать это напрямую. APR автоматически вызовет это из apr_initialize.
 
-  **Форма вызова [`apr_pool_initialize`](../../docs/core_catalog/bindings/os.lm2#L4008):**
+  **Форма вызова [`apr_pool_initialize`](../../docs/core_catalog/bindings/os.lm2#L3982):**
 
   ```lm2
   os\memory\apr\pool_initialize()
@@ -1525,19 +1525,19 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C — варианты исходников:** [apr_pools.c:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-648) · [apr_pools.c:1652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-1652)
 
-  Источник: [apr_pools.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L158) · [apr_pools.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L164)
+  Источник: [apr_pools.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-158) · [Адаптер LMX: os.lm2:3975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3975) · [apr_pools.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-164) · [Адаптер LMX: os.lm2:3975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3975)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c90d9119c769e4a8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_is_ancestor`](../../docs/core_catalog/bindings/os.lm2#L4092)
+- [`os\memory\pool_is_ancestor`](../../docs/core_catalog/bindings/os.lm2#L4066)
 
   Определите, является ли пул a предком пула b. при компиляции с APR_POOL_DEBUG эта function также вернет true, если A является пулом, для которого вызывающая сторона (с использованием apr_pool_join) гарантировала, что lifetime будет не меньше, чем у некоторого предка пула B.
 
   **Результат:** Истинно, если a является предком b, NULL считается предком всех пулов.
 
-  **Форма вызова [`apr_pool_is_ancestor`](../../docs/core_catalog/bindings/os.lm2#L4092):**
+  **Форма вызова [`apr_pool_is_ancestor`](../../docs/core_catalog/bindings/os.lm2#L4066):**
 
   ```lm2
   os\memory\apr\pool_is_ancestor(input_a input_b)
@@ -1545,17 +1545,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:2397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2397)
 
-  Источник: [apr_pools.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L518) · [apr_pools.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L529)
+  Источник: [apr_pools.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-518) · [Адаптер LMX: os.lm2:4055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4055) · [apr_pools.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-529) · [Адаптер LMX: os.lm2:4055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4055)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3dff6f432232e09d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_join`](../../docs/core_catalog/bindings/os.lm2#L4103)
+- [`os\memory\pool_join`](../../docs/core_catalog/bindings/os.lm2#L4077)
 
   Гарантируйте, что подпул имеет то же lifetime, что и родительский.
 
-  **Форма вызова [`apr_pool_join`](../../docs/core_catalog/bindings/os.lm2#L4103):**
+  **Форма вызова [`apr_pool_join`](../../docs/core_catalog/bindings/os.lm2#L4077):**
 
   ```lm2
   os\memory\apr\pool_join(input_p input_sub)
@@ -1563,17 +1563,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:2244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2244)
 
-  Источник: [apr_pools.h:762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L762) · [apr_pools.h:767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L767)
+  Источник: [apr_pools.h:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-762) · [Адаптер LMX: os.lm2:4070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4070) · [apr_pools.h:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-767) · [Адаптер LMX: os.lm2:4070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4070)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a48199a06c350de9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_lock`](../../docs/core_catalog/bindings/os.lm2#L3724)
+- [`os\memory\pool_lock`](../../docs/core_catalog/bindings/os.lm2#L3698)
 
   Заблокировать пул
 
-  **Форма вызова [`apr_pool_lock`](../../docs/core_catalog/bindings/os.lm2#L3724):**
+  **Форма вызова [`apr_pool_lock`](../../docs/core_catalog/bindings/os.lm2#L3698):**
 
   ```lm2
   os\memory\apr\pool_lock(input_pool input_flag)
@@ -1581,19 +1581,19 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:2321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2321)
 
-  Источник: [apr_pools.h:786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L786) · [apr_pools.h:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L791)
+  Источник: [apr_pools.h:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-786) · [Адаптер LMX: os.lm2:3691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3691) · [apr_pools.h:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-791) · [Адаптер LMX: os.lm2:3691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3691)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_cd866911a67e0599).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_num_bytes`](../../docs/core_catalog/bindings/os.lm2#L3713)
+- [`os\memory\pool_num_bytes`](../../docs/core_catalog/bindings/os.lm2#L3687)
 
   Сообщить о количестве byte, находящихся в настоящее время в пуле
 
   **Результат:** Количество byte
 
-  **Форма вызова [`apr_pool_num_bytes`](../../docs/core_catalog/bindings/os.lm2#L3713):**
+  **Форма вызова [`apr_pool_num_bytes`](../../docs/core_catalog/bindings/os.lm2#L3687):**
 
   ```lm2
   os\memory\apr\pool_num_bytes(input_p input_recurse)
@@ -1617,19 +1617,19 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:2306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2306)
 
-  Источник: [apr_pools.h:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L777) · [apr_pools.h:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L783)
+  Источник: [apr_pools.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-777) · [Адаптер LMX: os.lm2:3678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3678) · [apr_pools.h:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-783) · [Адаптер LMX: os.lm2:3678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3678)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_75531af439b99605).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_parent_get`](../../docs/core_catalog/bindings/os.lm2#L4131)
+- [`os\memory\pool_parent_get`](../../docs/core_catalog/bindings/os.lm2#L4105)
 
   Получить родительский пул указанного пула.
 
   **Результат:** Родитель данного пула.
 
-  **Форма вызова [`apr_pool_parent_get`](../../docs/core_catalog/bindings/os.lm2#L4131):**
+  **Форма вызова [`apr_pool_parent_get`](../../docs/core_catalog/bindings/os.lm2#L4105):**
 
   ```lm2
   os\memory\apr\pool_parent_get(input_pool)
@@ -1637,17 +1637,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:2377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2377)
 
-  Источник: [apr_pools.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L510) · [apr_pools.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L515)
+  Источник: [apr_pools.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-510) · [Адаптер LMX: os.lm2:4098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4098) · [apr_pools.h:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-515) · [Адаптер LMX: os.lm2:4098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4098)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3ef48c53a5b202c0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_pre_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3699)
+- [`os\memory\pool_pre_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3673)
 
   Зарегистрируйте function, которая будет вызываться при очистке или уничтожении пула.
 
-  **Форма вызова [`apr_pool_pre_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3699):**
+  **Форма вызова [`apr_pool_pre_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3673):**
 
   ```lm2
   os\memory\apr\pool_pre_cleanup_register(input_p input_data input_plain_cleanup)
@@ -1662,17 +1662,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:2536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2536)
 
-  Источник: [apr_pools.h:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L634) · [apr_pools.h:646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L646)
+  Источник: [apr_pools.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-634) · [Адаптер LMX: os.lm2:3664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3664) · [apr_pools.h:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-646) · [Адаптер LMX: os.lm2:3664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3664)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d982e928f1b828e1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_tag`](../../docs/core_catalog/bindings/os.lm2#L3638)
+- [`os\memory\pool_tag`](../../docs/core_catalog/bindings/os.lm2#L3612)
 
   Пометить пул (дать ему имя)
 
-  **Форма вызова [`apr_pool_tag`](../../docs/core_catalog/bindings/os.lm2#L3638):**
+  **Форма вызова [`apr_pool_tag`](../../docs/core_catalog/bindings/os.lm2#L3612):**
 
   ```lm2
   os\memory\apr\pool_tag(input_pool input_tag)
@@ -1680,17 +1680,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:2420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2420)
 
-  Источник: [apr_pools.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L531) · [apr_pools.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L536)
+  Источник: [apr_pools.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-531) · [Адаптер LMX: os.lm2:3605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3605) · [apr_pools.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-536) · [Адаптер LMX: os.lm2:3605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3605)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9696868f98f7de64).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_terminate`](../../docs/core_catalog/bindings/os.lm2#L4024)
+- [`os\memory\pool_terminate`](../../docs/core_catalog/bindings/os.lm2#L3998)
 
   Уничтожьте все внутренние structure, необходимые для использования пулов. Программам не нужно вызывать это напрямую. APR автоматически вызовет это из apr_terminate.
 
-  **Форма вызова [`apr_pool_terminate`](../../docs/core_catalog/bindings/os.lm2#L4024):**
+  **Форма вызова [`apr_pool_terminate`](../../docs/core_catalog/bindings/os.lm2#L3998):**
 
   ```lm2
   os\memory\apr\pool_terminate()
@@ -1698,17 +1698,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C — варианты исходников:** [apr_pools.c:711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-711) · [apr_pools.c:1733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-1733)
 
-  Источник: [apr_pools.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L166) · [apr_pools.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L172)
+  Источник: [apr_pools.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-166) · [Адаптер LMX: os.lm2:3985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3985) · [apr_pools.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-172) · [Адаптер LMX: os.lm2:3985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3985)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b8b357993637937f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_userdata_get`](../../docs/core_catalog/bindings/os.lm2#L3754)
+- [`os\memory\pool_userdata_get`](../../docs/core_catalog/bindings/os.lm2#L3728)
 
   Верните данные, связанные с текущим пулом.
 
-  **Форма вызова [`apr_pool_userdata_get`](../../docs/core_catalog/bindings/os.lm2#L3754):**
+  **Форма вызова [`apr_pool_userdata_get`](../../docs/core_catalog/bindings/os.lm2#L3728):**
 
   ```lm2
   os\memory\apr\pool_userdata_get(input_data input_key input_pool)
@@ -1716,17 +1716,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:2475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2475)
 
-  Источник: [apr_pools.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L594) · [apr_pools.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L600)
+  Источник: [apr_pools.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-594) · [Адаптер LMX: os.lm2:3718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3718) · [apr_pools.h:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-600) · [Адаптер LMX: os.lm2:3718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3718)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d94cf1f5aa14f77b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_userdata_set`](../../docs/core_catalog/bindings/os.lm2#L3463)
+- [`os\memory\pool_userdata_set`](../../docs/core_catalog/bindings/os.lm2#L3437)
 
   Установите данные, связанные с текущим пулом
 
-  **Форма вызова [`apr_pool_userdata_set`](../../docs/core_catalog/bindings/os.lm2#L3463):**
+  **Форма вызова [`apr_pool_userdata_set`](../../docs/core_catalog/bindings/os.lm2#L3437):**
 
   ```lm2
   os\memory\apr\pool_userdata_set(input_data input_key input_cleanup input_pool)
@@ -1744,17 +1744,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:2430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2430)
 
-  Источник: [apr_pools.h:544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L544) · [apr_pools.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L563)
+  Источник: [apr_pools.h:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-544) · [Адаптер LMX: os.lm2:3425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3425) · [apr_pools.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-563) · [Адаптер LMX: os.lm2:3425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3425)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_37424d303ceb7aa2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\pool_userdata_setn`](../../docs/core_catalog/bindings/os.lm2#L3480)
+- [`os\memory\pool_userdata_setn`](../../docs/core_catalog/bindings/os.lm2#L3454)
 
   Установите данные, связанные с текущим пулом
 
-  **Форма вызова [`apr_pool_userdata_setn`](../../docs/core_catalog/bindings/os.lm2#L3480):**
+  **Форма вызова [`apr_pool_userdata_setn`](../../docs/core_catalog/bindings/os.lm2#L3454):**
 
   ```lm2
   os\memory\apr\pool_userdata_setn(input_data input_key input_cleanup input_pool)
@@ -1774,209 +1774,209 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [apr_pools.c:2455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2455)
 
-  Источник: [apr_pools.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L569) · [apr_pools.h:588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L588)
+  Источник: [apr_pools.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-569) · [Адаптер LMX: os.lm2:3442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3442) · [apr_pools.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-588) · [Адаптер LMX: os.lm2:3442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3442)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e2d1f7c8137ac563).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\arena_allocator`](../../docs/core_catalog/bindings/os.lm2#L5218)
+- [`os\memory\arena_allocator`](../../docs/core_catalog/bindings/os.lm2#L5192)
 
   type распределения: alloc, free_all, изменение размера.
 
-  **Форма вызова [`gb_arena_allocator`](../../docs/core_catalog/bindings/os.lm2#L5218):**
+  **Форма вызова [`gb_arena_allocator`](../../docs/core_catalog/bindings/os.lm2#L5192):**
 
   ```lm2
   os\memory\gb\arena_allocator(input_arena)
   ```
 
-  **Реализация в заголовке:** [gb.h:5361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5361)
+  **Реализация в заголовке:** [gb.h:5361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5361) · [Адаптер LMX: os.lm2:5186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5186)
 
-  Источник: [gb.h:1176](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1176) · [gb.h:1177](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1177)
+  Источник: [gb.h:1176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1176) · [Адаптер LMX: os.lm2:5186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5186) · [gb.h:1177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1177) · [Адаптер LMX: os.lm2:5186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5186)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9cdd0166cb081bb6).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_arena_allocator](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1177)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1177 (gb: gb_arena_allocator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1177) · [Адаптер LMX: os.lm2:5186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5186)
 
-- [`os\memory\arena_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4985)
+- [`os\memory\arena_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4959)
 
-  **Форма вызова [`gb_arena_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4985):**
+  **Форма вызова [`gb_arena_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4959):**
 
   ```lm2
   os\memory\gb\arena_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
   ```
 
-  Источник: [gb.h:1178](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1178)
+  Источник: [gb.h:1178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1178) · [Адаптер LMX: os.lm2:4942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4942)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_75d91ff128c093e5).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_arena_allocator_proc](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1178)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1178 (gb: gb_arena_allocator_proc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1178) · [Адаптер LMX: os.lm2:4942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4942)
 
-- [`os\memory\arena_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L5084)
+- [`os\memory\arena_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L5058)
 
-  **Форма вызова [`gb_arena_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L5084):**
+  **Форма вызова [`gb_arena_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L5058):**
 
   ```lm2
   os\memory\gb\arena_init_from_allocator(input_arena input_backing input_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:5317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5317)
+  **Реализация в заголовке:** [gb.h:5317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5317) · [Адаптер LMX: os.lm2:5050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5050)
 
-  Источник: [gb.h:1167](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1167)
+  Источник: [gb.h:1167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1167) · [Адаптер LMX: os.lm2:5050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5050)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_61a4f0cf7bb3aeeb).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_arena_init_from_allocator](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1167)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1167 (gb: gb_arena_init_from_allocator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1167) · [Адаптер LMX: os.lm2:5050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5050)
 
-- [`os\memory\free_list_allocator`](../../docs/core_catalog/bindings/os.lm2#L5242)
+- [`os\memory\free_list_allocator`](../../docs/core_catalog/bindings/os.lm2#L5216)
 
   type распределения: выделить, бесплатно, free_all, изменить размер.
 
-  **Форма вызова [`gb_free_list_allocator`](../../docs/core_catalog/bindings/os.lm2#L5242):**
+  **Форма вызова [`gb_free_list_allocator`](../../docs/core_catalog/bindings/os.lm2#L5216):**
 
   ```lm2
   os\memory\gb\free_list_allocator(input_fl)
   ```
 
-  **Реализация в заголовке:** [gb.h:5571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5571)
+  **Реализация в заголовке:** [gb.h:5571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5571) · [Адаптер LMX: os.lm2:5210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5210)
 
-  Источник: [gb.h:1266](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1266) · [gb.h:1267](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1267)
+  Источник: [gb.h:1266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1266) · [Адаптер LMX: os.lm2:5210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5210) · [gb.h:1267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1267) · [Адаптер LMX: os.lm2:5210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5210)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_aef628cdfdcea739).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_free_list_allocator](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1267)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1267 (gb: gb_free_list_allocator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1267) · [Адаптер LMX: os.lm2:5210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5210)
 
-- [`os\memory\free_list_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4996)
+- [`os\memory\free_list_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4970)
 
-  **Форма вызова [`gb_free_list_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4996):**
+  **Форма вызова [`gb_free_list_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4970):**
 
   ```lm2
   os\memory\gb\free_list_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
   ```
 
-  Источник: [gb.h:1268](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1268)
+  Источник: [gb.h:1268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1268) · [Адаптер LMX: os.lm2:4942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4942)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_ec3ad3398e47f62e).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_free_list_allocator_proc](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1268)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1268 (gb: gb_free_list_allocator_proc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1268) · [Адаптер LMX: os.lm2:4942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4942)
 
-- [`os\memory\free_list_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L5141)
+- [`os\memory\free_list_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L5115)
 
-  **Форма вызова [`gb_free_list_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L5141):**
+  **Форма вызова [`gb_free_list_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L5115):**
 
   ```lm2
   os\memory\gb\free_list_init_from_allocator(input_fl input_backing input_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:5564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5564)
+  **Реализация в заголовке:** [gb.h:5564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5564) · [Адаптер LMX: os.lm2:5107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5107)
 
-  Источник: [gb.h:1264](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1264)
+  Источник: [gb.h:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1264) · [Адаптер LMX: os.lm2:5107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5107)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_31e1d7e0b369b0af).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_free_list_init_from_allocator](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1264)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1264 (gb: gb_free_list_init_from_allocator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1264) · [Адаптер LMX: os.lm2:5107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5107)
 
-- [`os\memory\heap_allocator`](../../docs/core_catalog/bindings/os.lm2#L5197)
+- [`os\memory\heap_allocator`](../../docs/core_catalog/bindings/os.lm2#L5171)
 
   Возможно, вы используете специальную систему распределения heap, которая не зависит от malloc/free. Базируйте ее на TCMalloc или чем-то еще? Или что-то совершенно индивидуальное?
 
-  **Форма вызова [`gb_heap_allocator`](../../docs/core_catalog/bindings/os.lm2#L5197):**
+  **Форма вызова [`gb_heap_allocator`](../../docs/core_catalog/bindings/os.lm2#L5171):**
 
   ```lm2
   os\memory\gb\heap_allocator()
   ```
 
-  **Реализация в заголовке:** [gb.h:4878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4878)
+  **Реализация в заголовке:** [gb.h:4878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4878) · [Адаптер LMX: os.lm2:5164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5164)
 
-  Источник: [gb.h:1142](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1142) · [gb.h:1144](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1144)
+  Источник: [gb.h:1142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1142) · [Адаптер LMX: os.lm2:5164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5164) · [gb.h:1144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1144) · [Адаптер LMX: os.lm2:5164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5164)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_37586b9166e0c1d4).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_heap_allocator](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1144)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1144 (gb: gb_heap_allocator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1144) · [Адаптер LMX: os.lm2:5164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5164)
 
-- [`os\memory\heap_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L5007)
+- [`os\memory\heap_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4981)
 
-  **Форма вызова [`gb_heap_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L5007):**
+  **Форма вызова [`gb_heap_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4981):**
 
   ```lm2
   os\memory\gb\heap_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
   ```
 
-  Источник: [gb.h:1145](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1145)
+  Источник: [gb.h:1145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1145) · [Адаптер LMX: os.lm2:4942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4942)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_a0db980c7b2d80e6).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_heap_allocator_proc](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1145)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1145 (gb: gb_heap_allocator_proc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1145) · [Адаптер LMX: os.lm2:4942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4942)
 
-- [`os\memory\pool_allocator`](../../docs/core_catalog/bindings/os.lm2#L5253)
+- [`os\memory\pool_allocator`](../../docs/core_catalog/bindings/os.lm2#L5227)
 
   type распределения: распределять, бесплатно
 
-  **Форма вызова [`gb_pool_allocator`](../../docs/core_catalog/bindings/os.lm2#L5253):**
+  **Форма вызова [`gb_pool_allocator`](../../docs/core_catalog/bindings/os.lm2#L5227):**
 
   ```lm2
   os\memory\gb\pool_allocator(input_pool)
   ```
 
-  **Реализация в заголовке:** [gb.h:5476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5476)
+  **Реализация в заголовке:** [gb.h:5476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5476) · [Адаптер LMX: os.lm2:5221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5221)
 
-  Источник: [gb.h:1214](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1214) · [gb.h:1215](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1215)
+  Источник: [gb.h:1214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1214) · [Адаптер LMX: os.lm2:5221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5221) · [gb.h:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1215) · [Адаптер LMX: os.lm2:5221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5221)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_2e7399b32ed5df54).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_pool_allocator](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1215)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1215 (gb: gb_pool_allocator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1215) · [Адаптер LMX: os.lm2:5221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5221)
 
-- [`os\memory\pool_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L5018)
+- [`os\memory\pool_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4992)
 
-  **Форма вызова [`gb_pool_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L5018):**
+  **Форма вызова [`gb_pool_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4992):**
 
   ```lm2
   os\memory\gb\pool_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
   ```
 
-  Источник: [gb.h:1216](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1216)
+  Источник: [gb.h:1216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1216) · [Адаптер LMX: os.lm2:4942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4942)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d4c14a922abdba5b).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_pool_allocator_proc](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1216)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1216 (gb: gb_pool_allocator_proc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1216) · [Адаптер LMX: os.lm2:4942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4942)
 
-- [`os\memory\pool_free`](../../docs/core_catalog/bindings/os.lm2#L5261)
+- [`os\memory\pool_free`](../../docs/core_catalog/bindings/os.lm2#L5235)
 
-  **Форма вызова [`gb_pool_free`](../../docs/core_catalog/bindings/os.lm2#L5261):**
+  **Форма вызова [`gb_pool_free`](../../docs/core_catalog/bindings/os.lm2#L5235):**
 
   ```lm2
   os\memory\gb\pool_free(input_pool)
   ```
 
-  **Реализация в заголовке:** [gb.h:5469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5469)
+  **Реализация в заголовке:** [gb.h:5469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5469) · [Адаптер LMX: os.lm2:5231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5231)
 
-  Источник: [gb.h:1212](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1212)
+  Источник: [gb.h:1212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1212) · [Адаптер LMX: os.lm2:5231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5231)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_f411834760b53829).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_pool_free](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1212)
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1212 (gb: gb_pool_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1212) · [Адаптер LMX: os.lm2:5231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5231)
 
-- [`os\memory\pool_init`](../../docs/core_catalog/bindings/os.lm2#L5169)
+- [`os\memory\pool_init`](../../docs/core_catalog/bindings/os.lm2#L5143)
 
-  **Форма вызова [`gb_pool_init`](../../docs/core_catalog/bindings/os.lm2#L5169):**
+  **Форма вызова [`gb_pool_init`](../../docs/core_catalog/bindings/os.lm2#L5143):**
 
   ```lm2
   os\memory\gb\pool_init(input_pool input_backing input_num_blocks input_block_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:5434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5434)
+  **Реализация в заголовке:** [gb.h:5434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5434) · [Адаптер LMX: os.lm2:5133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5133)
 
-  Источник: [gb.h:1210](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1210)
+  Источник: [gb.h:1210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1210) · [Адаптер LMX: os.lm2:5133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5133)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_34a2f3cb2f451f2c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_pool_init](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1210)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1210 (gb: gb_pool_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1210) · [Адаптер LMX: os.lm2:5133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5133)
 
-- [`os\memory\tlsf_add_pool`](../../docs/core_catalog/bindings/os.lm2#L5636)
+- [`os\memory\tlsf_add_pool`](../../docs/core_catalog/bindings/os.lm2#L5610)
 
   Добавить/удалить пулы memory.
 
-  **Форма вызова [`tlsf_add_pool`](../../docs/core_catalog/bindings/os.lm2#L5636):**
+  **Форма вызова [`tlsf_add_pool`](../../docs/core_catalog/bindings/os.lm2#L5610):**
 
   ```lm2
   os\memory\tlsf\tlsf_add_pool(input_tlsf input_mem input_bytes)
@@ -1984,15 +1984,15 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [tlsf.c:980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-980)
 
-  Источник: [tlsf.h:58](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L58) · [tlsf.h:59](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L59)
+  Источник: [tlsf.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-58) · [Адаптер LMX: os.lm2:5600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5600) · [tlsf.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-59) · [Адаптер LMX: os.lm2:5600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5600)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_a4a44249e1e80267).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
-- [`os\memory\tlsf_check_pool`](../../docs/core_catalog/bindings/os.lm2#L5737)
+- [`os\memory\tlsf_check_pool`](../../docs/core_catalog/bindings/os.lm2#L5711)
 
-  **Форма вызова [`tlsf_check_pool`](../../docs/core_catalog/bindings/os.lm2#L5737):**
+  **Форма вызова [`tlsf_check_pool`](../../docs/core_catalog/bindings/os.lm2#L5711):**
 
   ```lm2
   os\memory\tlsf\tlsf_check_pool(input_pool)
@@ -2000,15 +2000,15 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [tlsf.c:932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-932)
 
-  Источник: [tlsf.h:84](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L84)
+  Источник: [tlsf.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-84) · [Адаптер LMX: os.lm2:5706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5706)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_dbe1c9de6b052ea6).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
-- [`os\memory\tlsf_create_with_pool`](../../docs/core_catalog/bindings/os.lm2#L5599)
+- [`os\memory\tlsf_create_with_pool`](../../docs/core_catalog/bindings/os.lm2#L5573)
 
-  **Форма вызова [`tlsf_create_with_pool`](../../docs/core_catalog/bindings/os.lm2#L5599):**
+  **Форма вызова [`tlsf_create_with_pool`](../../docs/core_catalog/bindings/os.lm2#L5573):**
 
   ```lm2
   os\memory\tlsf\tlsf_create_with_pool(input_mem input_bytes)
@@ -2016,7 +2016,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [tlsf.c:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1097)
 
-  Источник: [tlsf.h:54](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L54)
+  Источник: [tlsf.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-54) · [Адаптер LMX: os.lm2:5566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5566)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_2240c27fdeb3c84b).
 
@@ -2056,9 +2056,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tlsf_resize.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tlsf_resize.lm3&lang=ru&ref=main#line-1)
 
-- [`os\memory\tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L5621)
+- [`os\memory\tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L5595)
 
-  **Форма вызова [`tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L5621):**
+  **Форма вызова [`tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L5595):**
 
   ```lm2
   os\memory\tlsf\tlsf_free(input_tlsf input_ptr)
@@ -2066,15 +2066,15 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [tlsf.c:1180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1180)
 
-  Источник: [tlsf.h:66](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L66)
+  Источник: [tlsf.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-66) · [Адаптер LMX: os.lm2:5589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5589)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_31a02f439095fba3).
 
   **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
-- [`os\memory\tlsf_get_pool`](../../docs/core_catalog/bindings/os.lm2#L5788)
+- [`os\memory\tlsf_get_pool`](../../docs/core_catalog/bindings/os.lm2#L5762)
 
-  **Форма вызова [`tlsf_get_pool`](../../docs/core_catalog/bindings/os.lm2#L5788):**
+  **Форма вызова [`tlsf_get_pool`](../../docs/core_catalog/bindings/os.lm2#L5762):**
 
   ```lm2
   os\memory\tlsf\tlsf_get_pool(input_tlsf)
@@ -2082,17 +2082,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [tlsf.c:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1110)
 
-  Источник: [tlsf.h:56](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L56)
+  Источник: [tlsf.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-56) · [Адаптер LMX: os.lm2:5757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5757)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_1444dfad5bbe19a9).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
-- [`os\memory\tlsf_malloc`](../../docs/core_catalog/bindings/os.lm2#L5666)
+- [`os\memory\tlsf_malloc`](../../docs/core_catalog/bindings/os.lm2#L5640)
 
   malloc/memalign/realloc/free замены.
 
-  **Форма вызова [`tlsf_malloc`](../../docs/core_catalog/bindings/os.lm2#L5666):**
+  **Форма вызова [`tlsf_malloc`](../../docs/core_catalog/bindings/os.lm2#L5640):**
 
   ```lm2
   os\memory\tlsf\tlsf_malloc(input_tlsf input_bytes)
@@ -2100,17 +2100,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [tlsf.c:1115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1115)
 
-  Источник: [tlsf.h:62](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L62) · [tlsf.h:63](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L63)
+  Источник: [tlsf.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-62) · [Адаптер LMX: os.lm2:5632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5632) · [tlsf.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-63) · [Адаптер LMX: os.lm2:5632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5632)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_461df9bc6b916efa).
 
   **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
-- [`os\memory\tlsf_realloc`](../../docs/core_catalog/bindings/os.lm2#L5653)
+- [`os\memory\tlsf_realloc`](../../docs/core_catalog/bindings/os.lm2#L5627)
 
   Сведения о блоке TLSF позволяют реализовать realloc с увеличением или уменьшением уже выделенного блока по мере необходимости.
 
-  **Форма вызова [`tlsf_realloc`](../../docs/core_catalog/bindings/os.lm2#L5653):**
+  **Форма вызова [`tlsf_realloc`](../../docs/core_catalog/bindings/os.lm2#L5627):**
 
   ```lm2
   os\memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
@@ -2131,15 +2131,15 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [tlsf.c:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1208)
 
-  Источник: [tlsf.c:1195](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.c#L1195) · [tlsf.h:65](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L65)
+  Источник: [tlsf.c:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1195) · [tlsf.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-65) · [Адаптер LMX: os.lm2:5614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5614)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_c81c88dc3c771f71).
 
   **По теме:** [DevDocs: realloc (связанная операция C)](https://devdocs.io/c/memory/realloc) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
-- [`os\memory\tlsf_remove_pool`](../../docs/core_catalog/bindings/os.lm2#L5610)
+- [`os\memory\tlsf_remove_pool`](../../docs/core_catalog/bindings/os.lm2#L5584)
 
-  **Форма вызова [`tlsf_remove_pool`](../../docs/core_catalog/bindings/os.lm2#L5610):**
+  **Форма вызова [`tlsf_remove_pool`](../../docs/core_catalog/bindings/os.lm2#L5584):**
 
   ```lm2
   os\memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
@@ -2147,15 +2147,15 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [tlsf.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1029)
 
-  Источник: [tlsf.h:60](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L60)
+  Источник: [tlsf.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-60) · [Адаптер LMX: os.lm2:5578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5578)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_d7ec2c6ba1a89a6f).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
-- [`os\memory\tlsf_walk_pool`](../../docs/core_catalog/bindings/os.lm2#L5587)
+- [`os\memory\tlsf_walk_pool`](../../docs/core_catalog/bindings/os.lm2#L5561)
 
-  **Форма вызова [`tlsf_walk_pool`](../../docs/core_catalog/bindings/os.lm2#L5587):**
+  **Форма вызова [`tlsf_walk_pool`](../../docs/core_catalog/bindings/os.lm2#L5561):**
 
   ```lm2
   os\memory\tlsf\tlsf_walk_pool(input_pool input_walker input_user)
@@ -2163,7 +2163,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Реализация C:** [tlsf.c:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-904)
 
-  Источник: [tlsf.h:81](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L81)
+  Источник: [tlsf.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-81) · [Адаптер LMX: os.lm2:5553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5553)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_d07765b0f992f17d).
 
@@ -2182,11 +2182,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 Tlsf_block_size_min/max без аргументов возвращают пределы размера внутренних блоков.
 
-- [`os\memory\mmap_create`](../../docs/core_catalog/bindings/os.lm2#L3791)
+- [`os\memory\mmap_create`](../../docs/core_catalog/bindings/os.lm2#L3765)
 
   Создайте новый файл mmap из существующего файла APR.
 
-  **Форма вызова [`apr_mmap_create`](../../docs/core_catalog/bindings/os.lm2#L3791):**
+  **Форма вызова [`apr_mmap_create`](../../docs/core_catalog/bindings/os.lm2#L3765):**
 
   ```lm2
   os\memory\apr\mmap_create(input_newmmap input_file input_offset input_size input_flag input_cntxt)
@@ -2194,17 +2194,17 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C — варианты исходников:** [unix/mmap.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmmap%2Funix%2Fmmap.c&lang=ru#line-74) · [win32/mmap.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmmap%2Fwin32%2Fmmap.c&lang=ru#line-68)
 
-  Источник: [apr_mmap.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_mmap.h#L120) · [apr_mmap.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_mmap.h#L133)
+  Источник: [apr_mmap.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_mmap.h&lang=ru#line-120) · [Адаптер LMX: os.lm2:3748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3748) · [apr_mmap.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_mmap.h&lang=ru#line-133) · [Адаптер LMX: os.lm2:3748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3748)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_bcbf43e70d2837b3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\mmap_dup`](../../docs/core_catalog/bindings/os.lm2#L3806)
+- [`os\memory\mmap_dup`](../../docs/core_catalog/bindings/os.lm2#L3780)
 
   Дублируйте указанный MMAP.
 
-  **Форма вызова [`apr_mmap_dup`](../../docs/core_catalog/bindings/os.lm2#L3806):**
+  **Форма вызова [`apr_mmap_dup`](../../docs/core_catalog/bindings/os.lm2#L3780):**
 
   ```lm2
   os\memory\apr\mmap_dup(input_new_mmap input_old_mmap input_p)
@@ -2212,17 +2212,17 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C — варианты исходников:** [unix/mmap.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmmap%2Funix%2Fmmap.c&lang=ru#line-153) · [win32/mmap.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmmap%2Fwin32%2Fmmap.c&lang=ru#line-142)
 
-  Источник: [apr_mmap.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_mmap.h#L138) · [apr_mmap.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_mmap.h#L144)
+  Источник: [apr_mmap.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_mmap.h&lang=ru#line-138) · [Адаптер LMX: os.lm2:3770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3770) · [apr_mmap.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_mmap.h&lang=ru#line-144) · [Адаптер LMX: os.lm2:3770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3770)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c72ae732ffed8e59).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\mmap_offset`](../../docs/core_catalog/bindings/os.lm2#L3769)
+- [`os\memory\mmap_offset`](../../docs/core_catalog/bindings/os.lm2#L3743)
 
   Переместите pointer в файл, обработанный mmap, на указанное offset.
 
-  **Форма вызова [`apr_mmap_offset`](../../docs/core_catalog/bindings/os.lm2#L3769):**
+  **Форма вызова [`apr_mmap_offset`](../../docs/core_catalog/bindings/os.lm2#L3743):**
 
   ```lm2
   os\memory\apr\mmap_offset(input_addr input_mm input_offset)
@@ -2230,17 +2230,17 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [common.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmmap%2Funix%2Fcommon.c&lang=ru#line-33)
 
-  Источник: [apr_mmap.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_mmap.h#L154) · [apr_mmap.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_mmap.h#L160)
+  Источник: [apr_mmap.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_mmap.h&lang=ru#line-154) · [Адаптер LMX: os.lm2:3733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3733) · [apr_mmap.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_mmap.h&lang=ru#line-160) · [Адаптер LMX: os.lm2:3733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3733)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_62eede0a35b0dac0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\shm_attach`](../../docs/core_catalog/bindings/os.lm2#L3979)
+- [`os\memory\shm_attach`](../../docs/core_catalog/bindings/os.lm2#L3953)
 
   Присоединитесь к сегменту общей memory, созданному другим процессом.
 
-  **Форма вызова [`apr_shm_attach`](../../docs/core_catalog/bindings/os.lm2#L3979):**
+  **Форма вызова [`apr_shm_attach`](../../docs/core_catalog/bindings/os.lm2#L3953):**
 
   ```lm2
   os\memory\apr\shm_attach(input_m input_filename input_pool)
@@ -2248,17 +2248,17 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C — варианты исходников:** [beos/shm.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-113) · [os2/shm.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-85) · [unix/shm.c:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-532) · [win32/shm.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-393)
 
-  Источник: [apr_shm.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L160) · [apr_shm.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L169)
+  Источник: [apr_shm.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=ru#line-160) · [Адаптер LMX: os.lm2:3942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3942) · [apr_shm.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=ru#line-169) · [Адаптер LMX: os.lm2:3942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3942)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_748a7819af53c4c0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\shm_attach_ex`](../../docs/core_catalog/bindings/os.lm2#L3997)
+- [`os\memory\shm_attach_ex`](../../docs/core_catalog/bindings/os.lm2#L3971)
 
   Присоединитесь к сегменту общей memory, созданному другим процессом, с обработкой, зависящей от платформы.
 
-  **Форма вызова [`apr_shm_attach_ex`](../../docs/core_catalog/bindings/os.lm2#L3997):**
+  **Форма вызова [`apr_shm_attach_ex`](../../docs/core_catalog/bindings/os.lm2#L3971):**
 
   ```lm2
   os\memory\apr\shm_attach_ex(input_m input_filename input_pool input_flags)
@@ -2266,19 +2266,19 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C — варианты исходников:** [beos/shm.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-155) · [os2/shm.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-107) · [unix/shm.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-666) · [win32/shm.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-351)
 
-  Источник: [apr_shm.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L173) · [apr_shm.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L183)
+  Источник: [apr_shm.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=ru#line-173) · [Адаптер LMX: os.lm2:3958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3958) · [apr_shm.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=ru#line-183) · [Адаптер LMX: os.lm2:3958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3958)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_08dba13bfc0dc8c0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\shm_baseaddr_get`](../../docs/core_catalog/bindings/os.lm2#L4202)
+- [`os\memory\shm_baseaddr_get`](../../docs/core_catalog/bindings/os.lm2#L4176)
 
   Получите базовый адрес сегмента общей memory. Примечание. Этот адрес можно использовать только в address space вызывающего абонента, поскольку этот API не гарантирует, что другие процессы подключения будут поддерживать такое же сопоставление адресов.
 
   **Результат:** адрес, выровненный по APR_ALIGN_DEFAULT.
 
-  **Форма вызова [`apr_shm_baseaddr_get`](../../docs/core_catalog/bindings/os.lm2#L4202):**
+  **Форма вызова [`apr_shm_baseaddr_get`](../../docs/core_catalog/bindings/os.lm2#L4176):**
 
   ```lm2
   os\memory\apr\shm_baseaddr_get(input_m)
@@ -2286,17 +2286,17 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C — варианты исходников:** [beos/shm.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-169) · [os2/shm.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-126) · [unix/shm.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-681) · [win32/shm.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-407)
 
-  Источник: [apr_shm.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L195) · [apr_shm.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L204)
+  Источник: [apr_shm.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=ru#line-195) · [Адаптер LMX: os.lm2:4167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4167) · [apr_shm.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=ru#line-204) · [Адаптер LMX: os.lm2:4167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4167)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_10a659799c0540d3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\shm_create`](../../docs/core_catalog/bindings/os.lm2#L3941)
+- [`os\memory\shm_create`](../../docs/core_catalog/bindings/os.lm2#L3915)
 
   Создайте и сделайте доступным сегмент общей memory со свойствами по умолчанию. Примечание об анонимных и именованных сегментах общей memory: не все платформы поддерживают анонимные сегменты общей memory, но в некоторых случаях они предпочтительнее других type реализаций общей memory. Передача parameter NULL 'file'  в эту function приведет к тому, что подсистема будет использовать анонимные сегменты общей memory.
 
-  **Форма вызова [`apr_shm_create`](../../docs/core_catalog/bindings/os.lm2#L3941):**
+  **Форма вызова [`apr_shm_create`](../../docs/core_catalog/bindings/os.lm2#L3915):**
 
   ```lm2
   os\memory\apr\shm_create(input_m input_reqsize input_filename input_pool)
@@ -2315,17 +2315,17 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C — варианты исходников:** [beos/shm.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-36) · [os2/shm.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-29) · [unix/shm.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-144) · [win32/shm.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-243)
 
-  Источник: [apr_shm.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L46) · [apr_shm.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L70)
+  Источник: [apr_shm.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=ru#line-46) · [Адаптер LMX: os.lm2:3900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3900) · [apr_shm.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=ru#line-70) · [Адаптер LMX: os.lm2:3900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3900)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b0448267e7a093da).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3963)
+- [`os\memory\shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3937)
 
   Создайте и сделайте доступным сегмент общей memory с обработкой, зависящей от платформы. Примечание об анонимных и именованных сегментах общей memory: не все платформы поддерживают анонимные сегменты общей memory, но в некоторых случаях они предпочтительнее других type реализаций общей memory. Передача parameter NULL 'file'  в эту function приведет к тому, что подсистема будет использовать анонимные сегменты общей memory.
 
-  **Форма вызова [`apr_shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3963):**
+  **Форма вызова [`apr_shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3937):**
 
   ```lm2
   os\memory\apr\shm_create_ex(input_m input_reqsize input_filename input_pool input_flags)
@@ -2344,17 +2344,17 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C — варианты исходников:** [beos/shm.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-74) · [os2/shm.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-59) · [unix/shm.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-424) · [win32/shm.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-117)
 
-  Источник: [apr_shm.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L90) · [apr_shm.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L115)
+  Источник: [apr_shm.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=ru#line-90) · [Адаптер LMX: os.lm2:3920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3920) · [apr_shm.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=ru#line-115) · [Адаптер LMX: os.lm2:3920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3920)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0d92c691e5e3bb4d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\shm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4172)
+- [`os\memory\shm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4146)
 
   Уничтожить сегмент общей memory и связанную с ним memory.
 
-  **Форма вызова [`apr_shm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4172):**
+  **Форма вызова [`apr_shm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4146):**
 
   ```lm2
   os\memory\apr\shm_destroy(input_m)
@@ -2362,17 +2362,17 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C — варианты исходников:** [beos/shm.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-83) · [os2/shm.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-68) · [unix/shm.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-502) · [win32/shm.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-251)
 
-  Источник: [apr_shm.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L154) · [apr_shm.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L158)
+  Источник: [apr_shm.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=ru#line-154) · [Адаптер LMX: os.lm2:4131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4131) · [apr_shm.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=ru#line-158) · [Адаптер LMX: os.lm2:4131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4131)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_57d7292358fa4c0a).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\shm_detach`](../../docs/core_catalog/bindings/os.lm2#L4178)
+- [`os\memory\shm_detach`](../../docs/core_catalog/bindings/os.lm2#L4152)
 
   Отсоединиться от сегмента общей memory, не уничтожая его.
 
-  **Форма вызова [`apr_shm_detach`](../../docs/core_catalog/bindings/os.lm2#L4178):**
+  **Форма вызова [`apr_shm_detach`](../../docs/core_catalog/bindings/os.lm2#L4152):**
 
   ```lm2
   os\memory\apr\shm_detach(input_m)
@@ -2380,17 +2380,17 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C — варианты исходников:** [beos/shm.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-163) · [os2/shm.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-115) · [unix/shm.c:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-674) · [win32/shm.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-400)
 
-  Источник: [apr_shm.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L188) · [apr_shm.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L193)
+  Источник: [apr_shm.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=ru#line-188) · [Адаптер LMX: os.lm2:4131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4131) · [apr_shm.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=ru#line-193) · [Адаптер LMX: os.lm2:4131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4131)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b0ef60bbcc4775e6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\shm_remove`](../../docs/core_catalog/bindings/os.lm2#L3446)
+- [`os\memory\shm_remove`](../../docs/core_catalog/bindings/os.lm2#L3420)
 
   Удалить именованный ресурс, связанный с сегментом общей memory, предотвращая присоединения к ресурсу, но не уничтожая его.
 
-  **Форма вызова [`apr_shm_remove`](../../docs/core_catalog/bindings/os.lm2#L3446):**
+  **Форма вызова [`apr_shm_remove`](../../docs/core_catalog/bindings/os.lm2#L3420):**
 
   ```lm2
   os\memory\apr\shm_remove(input_filename input_pool)
@@ -2405,17 +2405,17 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C — варианты исходников:** [beos/shm.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-91) · [os2/shm.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-74) · [unix/shm.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-433) · [win32/shm.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-258)
 
-  Источник: [apr_shm.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L121) · [apr_shm.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L136)
+  Источник: [apr_shm.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=ru#line-121) · [Адаптер LMX: os.lm2:3410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3410) · [apr_shm.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=ru#line-136) · [Адаптер LMX: os.lm2:3410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3410)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_336c214381fd8f9c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\shm_size_get`](../../docs/core_catalog/bindings/os.lm2#L4189)
+- [`os\memory\shm_size_get`](../../docs/core_catalog/bindings/os.lm2#L4163)
 
   Получить длину сегмента общей memory в byte.
 
-  **Форма вызова [`apr_shm_size_get`](../../docs/core_catalog/bindings/os.lm2#L4189):**
+  **Форма вызова [`apr_shm_size_get`](../../docs/core_catalog/bindings/os.lm2#L4163):**
 
   ```lm2
   os\memory\apr\shm_size_get(input_m)
@@ -2428,7 +2428,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   ```lm2
   ReadShmSizeGet:
-      @os\memory\apr\const_apr_shm_t: m
+      const: @os\memory\apr\apr_shm_t: m
       return: os\memory\apr\apr_size_t
       run:
           return: os\memory\apr\shm_size_get(m)
@@ -2438,17 +2438,17 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C — варианты исходников:** [beos/shm.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-174) · [os2/shm.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-131) · [unix/shm.c:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-686) · [win32/shm.c:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-412)
 
-  Источник: [apr_shm.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L206) · [apr_shm.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_shm.h#L211)
+  Источник: [apr_shm.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=ru#line-206) · [Адаптер LMX: os.lm2:4157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4157) · [apr_shm.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=ru#line-211) · [Адаптер LMX: os.lm2:4157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4157)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_09b93b9ae4b68927).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\memory\tlsf_block_size`](../../docs/core_catalog/bindings/os.lm2#L5758)
+- [`os\memory\tlsf_block_size`](../../docs/core_catalog/bindings/os.lm2#L5732)
 
   Возвращает внутренний размер блока, а не исходный размер запроса
 
-  **Форма вызова [`tlsf_block_size`](../../docs/core_catalog/bindings/os.lm2#L5758):**
+  **Форма вызова [`tlsf_block_size`](../../docs/core_catalog/bindings/os.lm2#L5732):**
 
   ```lm2
   os\memory\tlsf\tlsf_block_size(input_ptr)
@@ -2456,15 +2456,15 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [tlsf.c:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-921)
 
-  Источник: [tlsf.h:68](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L68) · [tlsf.h:69](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L69)
+  Источник: [tlsf.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-68) · [Адаптер LMX: os.lm2:5726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5726) · [tlsf.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-69) · [Адаптер LMX: os.lm2:5726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5726)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_f0d9f2e58c0cf353).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
-- [`os\memory\tlsf_block_size_max`](../../docs/core_catalog/bindings/os.lm2#L5699)
+- [`os\memory\tlsf_block_size_max`](../../docs/core_catalog/bindings/os.lm2#L5673)
 
-  **Форма вызова [`tlsf_block_size_max`](../../docs/core_catalog/bindings/os.lm2#L5699):**
+  **Форма вызова [`tlsf_block_size_max`](../../docs/core_catalog/bindings/os.lm2#L5673):**
 
   ```lm2
   os\memory\tlsf\tlsf_block_size_max()
@@ -2472,15 +2472,15 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [tlsf.c:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-960)
 
-  Источник: [tlsf.h:75](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L75)
+  Источник: [tlsf.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-75) · [Адаптер LMX: os.lm2:5658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5658)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_f0d9dcc7295e2083).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
-- [`os\memory\tlsf_block_size_min`](../../docs/core_catalog/bindings/os.lm2#L5704)
+- [`os\memory\tlsf_block_size_min`](../../docs/core_catalog/bindings/os.lm2#L5678)
 
-  **Форма вызова [`tlsf_block_size_min`](../../docs/core_catalog/bindings/os.lm2#L5704):**
+  **Форма вызова [`tlsf_block_size_min`](../../docs/core_catalog/bindings/os.lm2#L5678):**
 
   ```lm2
   os\memory\tlsf\tlsf_block_size_min()
@@ -2488,7 +2488,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [tlsf.c:955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-955)
 
-  Источник: [tlsf.h:74](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L74)
+  Источник: [tlsf.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-74) · [Адаптер LMX: os.lm2:5658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5658)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_7cae2946c705ca8a).
 
@@ -2508,13 +2508,13 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 | `i`, `j`, `size` | Два изменяемых участка размером size байтов, содержимое которых gb_memswap меняет местами. |
 | `rmm`, `entity` | Менеджер RMM и адрес выделенного им блока entity; offset_get переводит адрес в смещение apr_rmm_off_t. |
 
-- [`os\memory\SetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5445)
+- [`os\memory\SetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5419)
 
   Замените function распределения memory SDL на собственный набор.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5445):**
+  **Форма вызова [`SDL_SetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5419):**
 
   ```lm2
   os\memory\sdl\SetMemoryFunctions(input_malloc_func input_calloc_func input_realloc_func input_free_func)
@@ -2552,19 +2552,19 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [SDL_malloc.c:6417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=ru#line-6417)
 
-  Источник: [SDL_stdinc.h:1552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1552) · [SDL_stdinc.h:1578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1578)
+  Источник: [SDL_stdinc.h:1552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1552) · [Адаптер LMX: os.lm2:5406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5406) · [SDL_stdinc.h:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1578) · [Адаптер LMX: os.lm2:5406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5406)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d641caaf7fb113a8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetMemoryFunctions](https://wiki.libsdl.org/SDL3/SDL_SetMemoryFunctions) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\memory\memcmp`](../../docs/core_catalog/bindings/os.lm2#L5462)
+- [`os\memory\memcmp`](../../docs/core_catalog/bindings/os.lm2#L5436)
 
   Сравните два buffer memory.
 
   **Результат:** меньше нуля, если s1 равно "less than" s2, больше нуля, если s1 равно "greater than" s2, и ноль, если buffer совпадают точно для byte `len`.
 
-  **Форма вызова [`SDL_memcmp`](../../docs/core_catalog/bindings/os.lm2#L5462):**
+  **Форма вызова [`SDL_memcmp`](../../docs/core_catalog/bindings/os.lm2#L5436):**
 
   ```lm2
   os\memory\sdl\memcmp(input_s1 input_s2 input_len)
@@ -2581,7 +2581,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [SDL_string.c:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-695)
 
-  Источник: [SDL_stdinc.h:2677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2677) · [SDL_stdinc.h:2691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2691)
+  Источник: [SDL_stdinc.h:2677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2677) · [Адаптер LMX: os.lm2:5424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5424) · [SDL_stdinc.h:2691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2691) · [Адаптер LMX: os.lm2:5424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5424)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ed7d854fd97afc58).
 
@@ -2610,7 +2610,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [SDL_memcpy.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_memcpy.c&lang=ru#line-30)
 
-  Источник: [SDL_stdinc.h:2487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2487) · [SDL_stdinc.h:2505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2505)
+  Источник: [SDL_stdinc.h:2487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2487) · [Описание LMX: platform_extra_sdl3.lmx:6303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-6303) · [SDL_stdinc.h:2505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2505) · [Описание LMX: platform_extra_sdl3.lmx:6303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-6303)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_284709e45d20b3d9).
 
@@ -2639,7 +2639,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [SDL_memmove.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_memmove.c&lang=ru#line-30)
 
-  Источник: [SDL_stdinc.h:2544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2544) · [SDL_stdinc.h:2561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2561)
+  Источник: [SDL_stdinc.h:2544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2544) · [Описание LMX: platform_extra_sdl3.lmx:6304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-6304) · [SDL_stdinc.h:2561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2561) · [Описание LMX: platform_extra_sdl3.lmx:6304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-6304)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1babe0bd421fc5cb).
 
@@ -2668,19 +2668,19 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [SDL_memset.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_memset.c&lang=ru#line-30)
 
-  Источник: [SDL_stdinc.h:2571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2571) · [SDL_stdinc.h:2589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2589)
+  Источник: [SDL_stdinc.h:2571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2571) · [Описание LMX: platform_extra_sdl3.lmx:6305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-6305) · [SDL_stdinc.h:2589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2589) · [Описание LMX: platform_extra_sdl3.lmx:6305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-6305)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b0c24590daabf4da).
 
   **По теме:** [DevDocs: memset (связанная операция C)](https://devdocs.io/c/string/byte/memset) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_memset](https://wiki.libsdl.org/SDL3/SDL_memset) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\memory\memset4`](../../docs/core_catalog/bindings/os.lm2#L5503)
+- [`os\memory\memset4`](../../docs/core_catalog/bindings/os.lm2#L5477)
 
   Инициализируйте все битовые слова 32 buffer memory определенным значением.
 
   **Результат:** `dst`.
 
-  **Форма вызова [`SDL_memset4`](../../docs/core_catalog/bindings/os.lm2#L5503):**
+  **Форма вызова [`SDL_memset4`](../../docs/core_catalog/bindings/os.lm2#L5477):**
 
   ```lm2
   os\memory\sdl\memset4(input_dst input_val input_dwords)
@@ -2703,17 +2703,17 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [SDL_memset.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_memset.c&lang=ru#line-83)
 
-  Источник: [SDL_memset.c:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/stdlib/SDL_memset.c#L82) · [SDL_stdinc.h:2591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2591)
+  Источник: [SDL_memset.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_memset.c&lang=ru#line-82) · [SDL_stdinc.h:2591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-2591) · [Адаптер LMX: os.lm2:5466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5466)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_12d4447e44a29330).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_memset4](https://wiki.libsdl.org/SDL3/SDL_memset4) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\memory\rmm_offset_get`](../../docs/core_catalog/bindings/os.lm2#L4476)
+- [`os\memory\rmm_offset_get`](../../docs/core_catalog/bindings/os.lm2#L4450)
 
   Вычислить offset перемещаемого выделения memory
 
-  **Форма вызова [`apr_rmm_offset_get`](../../docs/core_catalog/bindings/os.lm2#L4476):**
+  **Форма вызова [`apr_rmm_offset_get`](../../docs/core_catalog/bindings/os.lm2#L4450):**
 
   ```lm2
   os\memory\apr_util\rmm_offset_get(input_rmm input_entity)
@@ -2721,95 +2721,95 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [apr_rmm.c:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-441)
 
-  Источник: [apr_rmm.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L119) · [apr_rmm.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L124)
+  Источник: [apr_rmm.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-119) · [Адаптер LMX: os.lm2:4442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4442) · [apr_rmm.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-124) · [Адаптер LMX: os.lm2:4442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4442)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_c25aa7678e28dd85).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\memory\memcompare`](../../docs/core_catalog/bindings/os.lm2#L4792)
+- [`os\memory\memcompare`](../../docs/core_catalog/bindings/os.lm2#L4766)
 
-  **Форма вызова [`gb_memcompare`](../../docs/core_catalog/bindings/os.lm2#L4792):**
+  **Форма вызова [`gb_memcompare`](../../docs/core_catalog/bindings/os.lm2#L4766):**
 
   ```lm2
   os\memory\gb\memcompare(input_s1 input_s2 input_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:3938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3938)
+  **Реализация в заголовке:** [gb.h:3938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3938) · [Адаптер LMX: os.lm2:4757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4757)
 
-  Источник: [gb.h:819](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L819)
+  Источник: [gb.h:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-819) · [Адаптер LMX: os.lm2:4757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4757)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_513c04371e168498).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_memcompare](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L819)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:819 (gb: gb_memcompare)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-819) · [Адаптер LMX: os.lm2:4757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4757)
 
-- [`os\memory\memcopy`](../../docs/core_catalog/bindings/os.lm2#L4956)
+- [`os\memory\memcopy`](../../docs/core_catalog/bindings/os.lm2#L4930)
 
-  **Форма вызова [`gb_memcopy`](../../docs/core_catalog/bindings/os.lm2#L4956):**
+  **Форма вызова [`gb_memcopy`](../../docs/core_catalog/bindings/os.lm2#L4930):**
 
   ```lm2
   os\memory\gb\memcopy(input_dest input_source input_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:3662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3662)
+  **Реализация в заголовке:** [gb.h:3662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3662) · [Адаптер LMX: os.lm2:4921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4921)
 
-  Источник: [gb.h:816](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L816)
+  Источник: [gb.h:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-816) · [Адаптер LMX: os.lm2:4921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4921)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_7b4269e649637d2f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_memcopy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L816)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:816 (gb: gb_memcopy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-816) · [Адаптер LMX: os.lm2:4921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4921)
 
-- [`os\memory\memmove`](../../docs/core_catalog/bindings/os.lm2#L4963)
+- [`os\memory\memmove`](../../docs/core_catalog/bindings/os.lm2#L4937)
 
-  **Форма вызова [`gb_memmove`](../../docs/core_catalog/bindings/os.lm2#L4963):**
+  **Форма вызова [`gb_memmove`](../../docs/core_catalog/bindings/os.lm2#L4937):**
 
   ```lm2
   os\memory\gb\memmove(input_dest input_source input_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:3822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3822)
+  **Реализация в заголовке:** [gb.h:3822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3822) · [Адаптер LMX: os.lm2:4921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4921)
 
-  Источник: [gb.h:817](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L817)
+  Источник: [gb.h:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-817) · [Адаптер LMX: os.lm2:4921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4921)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_0be80850377bfa5d).
 
-  **По теме:** [DevDocs: memmove (связанная операция C)](https://devdocs.io/c/string/byte/memmove) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_memmove](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L817)
+  **По теме:** [DevDocs: memmove (связанная операция C)](https://devdocs.io/c/string/byte/memmove) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:817 (gb: gb_memmove)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-817) · [Адаптер LMX: os.lm2:4921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4921)
 
-- [`os\memory\memset`](../../docs/core_catalog/bindings/os.lm2#L5058)
+- [`os\memory\memset`](../../docs/core_catalog/bindings/os.lm2#L5032)
 
-  **Форма вызова [`gb_memset`](../../docs/core_catalog/bindings/os.lm2#L5058):**
+  **Форма вызова [`gb_memset`](../../docs/core_catalog/bindings/os.lm2#L5032):**
 
   ```lm2
   os\memory\gb\memset(input_data input_byte_value input_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:3869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3869)
+  **Реализация в заголовке:** [gb.h:3869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3869) · [Адаптер LMX: os.lm2:5023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5023)
 
-  Источник: [gb.h:818](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L818)
+  Источник: [gb.h:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-818) · [Адаптер LMX: os.lm2:5023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5023)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e2f57d4c3a035723).
 
-  **По теме:** [DevDocs: memset (связанная операция C)](https://devdocs.io/c/string/byte/memset) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_memset](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L818)
+  **По теме:** [DevDocs: memset (связанная операция C)](https://devdocs.io/c/string/byte/memset) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:818 (gb: gb_memset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-818) · [Адаптер LMX: os.lm2:5023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5023)
 
-- [`os\memory\memswap`](../../docs/core_catalog/bindings/os.lm2#L5044)
+- [`os\memory\memswap`](../../docs/core_catalog/bindings/os.lm2#L5018)
 
-  **Форма вызова [`gb_memswap`](../../docs/core_catalog/bindings/os.lm2#L5044):**
+  **Форма вызова [`gb_memswap`](../../docs/core_catalog/bindings/os.lm2#L5018):**
 
   ```lm2
   os\memory\gb\memswap(input_i input_j input_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:3956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3956)
+  **Реализация в заголовке:** [gb.h:3956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3956) · [Адаптер LMX: os.lm2:5010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5010)
 
-  Источник: [gb.h:820](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L820)
+  Источник: [gb.h:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-820) · [Адаптер LMX: os.lm2:5010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5010)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e7b5a79f907259b0).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_memswap](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L820)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:820 (gb: gb_memswap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-820) · [Адаптер LMX: os.lm2:5010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5010)
 
-- [`os\memory\lmx_ea_memcmp`](../../docs/core_catalog/bindings/os.lm2#L4580)
+- [`os\memory\lmx_ea_memcmp`](../../docs/core_catalog/bindings/os.lm2#L4554)
 
-  **Форма вызова [`lmx_ea_memcmp`](../../docs/core_catalog/bindings/os.lm2#L4580):**
+  **Форма вызова [`lmx_ea_memcmp`](../../docs/core_catalog/bindings/os.lm2#L4554):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_memcmp(input_a input_b input_n)
@@ -2817,15 +2817,15 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [memcmp.c:3 (memcmp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemcmp.c&lang=ru#line-3)
 
-  Источник: [lmx_ea_libc.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L37)
+  Источник: [lmx_ea_libc.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-37) · [Адаптер LMX: os.lm2:4545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4545)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_e3d3c92578b9a147).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`os\memory\lmx_ea_memcpy`](../../docs/core_catalog/bindings/os.lm2#L4631)
+- [`os\memory\lmx_ea_memcpy`](../../docs/core_catalog/bindings/os.lm2#L4605)
 
-  **Форма вызова [`lmx_ea_memcpy`](../../docs/core_catalog/bindings/os.lm2#L4631):**
+  **Форма вызова [`lmx_ea_memcpy`](../../docs/core_catalog/bindings/os.lm2#L4605):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_memcpy(input_dst input_src input_n)
@@ -2833,15 +2833,15 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [memcpy.c:49 (memcpy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemcpy.c&lang=ru#line-49)
 
-  Источник: [lmx_ea_libc.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L34)
+  Источник: [lmx_ea_libc.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-34) · [Адаптер LMX: os.lm2:4596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4596)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_195a6386dbe920a8).
 
   **По теме:** [DevDocs: memcpy (связанная операция C)](https://devdocs.io/c/string/byte/memcpy) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`os\memory\lmx_ea_memmove`](../../docs/core_catalog/bindings/os.lm2#L4638)
+- [`os\memory\lmx_ea_memmove`](../../docs/core_catalog/bindings/os.lm2#L4612)
 
-  **Форма вызова [`lmx_ea_memmove`](../../docs/core_catalog/bindings/os.lm2#L4638):**
+  **Форма вызова [`lmx_ea_memmove`](../../docs/core_catalog/bindings/os.lm2#L4612):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_memmove(input_dst input_src input_n)
@@ -2849,15 +2849,15 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [memmove.c:3 (memmove)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemmove.c&lang=ru#line-3)
 
-  Источник: [lmx_ea_libc.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L35)
+  Источник: [lmx_ea_libc.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-35) · [Адаптер LMX: os.lm2:4596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4596)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_a801a34c83a6bb99).
 
   **По теме:** [DevDocs: memmove (связанная операция C)](https://devdocs.io/c/string/byte/memmove) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`os\memory\lmx_ea_memset`](../../docs/core_catalog/bindings/os.lm2#L4652)
+- [`os\memory\lmx_ea_memset`](../../docs/core_catalog/bindings/os.lm2#L4626)
 
-  **Форма вызова [`lmx_ea_memset`](../../docs/core_catalog/bindings/os.lm2#L4652):**
+  **Форма вызова [`lmx_ea_memset`](../../docs/core_catalog/bindings/os.lm2#L4626):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_memset(input_dst input_value input_n)
@@ -2865,7 +2865,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [memset.c:7 (memset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemset.c&lang=ru#line-7)
 
-  Источник: [lmx_ea_libc.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L36)
+  Источник: [lmx_ea_libc.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-36) · [Адаптер LMX: os.lm2:4617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_186cf5fad08173b8).
 
@@ -2890,11 +2890,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 | `hay`, `hay_n`, `needle`, `needle_n` | Поиск needle_n байтов образца needle внутри hay длиной hay_n байтов; диапазоны могут содержать NUL. |
 | `data`, `size` | Gb_virtual_memory создаёт описание уже существующего диапазона data/size. Сам вызов не выделяет и не отображает память. |
 
-- [`os\memory\GetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5478)
+- [`os\memory\GetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5452)
 
   Получите текущий набор function memory SDL.
 
-  **Форма вызова [`SDL_GetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5478):**
+  **Форма вызова [`SDL_GetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5452):**
 
   ```lm2
   os\memory\sdl\GetMemoryFunctions(input_malloc_func input_calloc_func input_realloc_func input_free_func)
@@ -2914,17 +2914,17 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [SDL_malloc.c:6398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=ru#line-6398)
 
-  Источник: [SDL_stdinc.h:1530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1530) · [SDL_stdinc.h:1547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1547)
+  Источник: [SDL_stdinc.h:1530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1530) · [Адаптер LMX: os.lm2:5441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5441) · [SDL_stdinc.h:1547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1547) · [Адаптер LMX: os.lm2:5441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5441)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_26abf8a240362665).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetMemoryFunctions](https://wiki.libsdl.org/SDL3/SDL_GetMemoryFunctions) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\memory\GetOriginalMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5487)
+- [`os\memory\GetOriginalMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5461)
 
   Получите оригинальный набор function memory SDL.
 
-  **Форма вызова [`SDL_GetOriginalMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5487):**
+  **Форма вызова [`SDL_GetOriginalMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5461):**
 
   ```lm2
   os\memory\sdl\GetOriginalMemoryFunctions(input_malloc_func input_calloc_func input_realloc_func input_free_func)
@@ -2946,19 +2946,19 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [SDL_malloc.c:6379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=ru#line-6379)
 
-  Источник: [SDL_malloc.c:6368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/stdlib/SDL_malloc.c#L6368) · [SDL_stdinc.h:1508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1508)
+  Источник: [SDL_malloc.c:6368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=ru#line-6368) · [SDL_stdinc.h:1508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1508) · [Адаптер LMX: os.lm2:5441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5441)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ea6512ccfcdfcb2e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetOriginalMemoryFunctions](https://wiki.libsdl.org/SDL3/SDL_GetOriginalMemoryFunctions) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\memory\rmm_addr_get`](../../docs/core_catalog/bindings/os.lm2#L4443)
+- [`os\memory\rmm_addr_get`](../../docs/core_catalog/bindings/os.lm2#L4417)
 
   Получить физический адрес перемещаемого выделения memory.
 
   **Результат:** адрес Адрес, выровненный по APR_ALIGN_DEFAULT.
 
-  **Форма вызова [`apr_rmm_addr_get`](../../docs/core_catalog/bindings/os.lm2#L4443):**
+  **Форма вызова [`apr_rmm_addr_get`](../../docs/core_catalog/bindings/os.lm2#L4417):**
 
   ```lm2
   os\memory\apr_util\rmm_addr_get(input_rmm input_entity)
@@ -2978,17 +2978,17 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [apr_rmm.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-434)
 
-  Источник: [apr_rmm.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L111) · [apr_rmm.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L117)
+  Источник: [apr_rmm.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-111) · [Адаптер LMX: os.lm2:4408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4408) · [apr_rmm.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-117) · [Адаптер LMX: os.lm2:4408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4408)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_1c80865e12352976).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\memory\rmm_attach`](../../docs/core_catalog/bindings/os.lm2#L4528)
+- [`os\memory\rmm_attach`](../../docs/core_catalog/bindings/os.lm2#L4502)
 
   Подключитесь к перемещаемому блоку memory, уже управляемому apr_rmm API..
 
-  **Форма вызова [`apr_rmm_attach`](../../docs/core_catalog/bindings/os.lm2#L4528):**
+  **Форма вызова [`apr_rmm_attach`](../../docs/core_catalog/bindings/os.lm2#L4502):**
 
   ```lm2
   os\memory\apr_util\rmm_attach(input_rmm input_lock input_membuf input_cont)
@@ -2996,17 +2996,17 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [apr_rmm.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-281)
 
-  Источник: [apr_rmm.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L66) · [apr_rmm.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L73)
+  Источник: [apr_rmm.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-66) · [Адаптер LMX: os.lm2:4490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4490) · [apr_rmm.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-73) · [Адаптер LMX: os.lm2:4490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4490)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_e3e9a267d77b5f92).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\memory\rmm_detach`](../../docs/core_catalog/bindings/os.lm2#L4545)
+- [`os\memory\rmm_detach`](../../docs/core_catalog/bindings/os.lm2#L4519)
 
   Отсоединиться от управляемого блока memory.
 
-  **Форма вызова [`apr_rmm_detach`](../../docs/core_catalog/bindings/os.lm2#L4545):**
+  **Форма вызова [`apr_rmm_detach`](../../docs/core_catalog/bindings/os.lm2#L4519):**
 
   ```lm2
   os\memory\apr_util\rmm_detach(input_rmm)
@@ -3014,17 +3014,17 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [apr_rmm.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-301)
 
-  Источник: [apr_rmm.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L76) · [apr_rmm.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L80)
+  Источник: [apr_rmm.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-76) · [Адаптер LMX: os.lm2:4507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4507) · [apr_rmm.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-80) · [Адаптер LMX: os.lm2:4507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4507)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_648e56c36331dad3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\memory\rmm_init`](../../docs/core_catalog/bindings/os.lm2#L4511)
+- [`os\memory\rmm_init`](../../docs/core_catalog/bindings/os.lm2#L4485)
 
   Инициализируйте перемещаемый блок memory, который будет управляться apr_rmm API. . Оба @param membuf и @param memsize должны быть выровнены (например, с помощью APR_ALIGN_DEFAULT).
 
-  **Форма вызова [`apr_rmm_init`](../../docs/core_catalog/bindings/os.lm2#L4511):**
+  **Форма вызова [`apr_rmm_init`](../../docs/core_catalog/bindings/os.lm2#L4485):**
 
   ```lm2
   os\memory\apr_util\rmm_init(input_rmm input_lock input_membuf input_memsize input_cont)
@@ -3032,97 +3032,97 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [apr_rmm.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-213)
 
-  Источник: [apr_rmm.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L45) · [apr_rmm.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L56)
+  Источник: [apr_rmm.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-45) · [Адаптер LMX: os.lm2:4470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4470) · [apr_rmm.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-56) · [Адаптер LMX: os.lm2:4470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4470)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_b15de209146a276e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\memory\arena_check`](../../docs/core_catalog/bindings/os.lm2#L5226)
+- [`os\memory\arena_check`](../../docs/core_catalog/bindings/os.lm2#L5200)
 
-  **Форма вызова [`gb_arena_check`](../../docs/core_catalog/bindings/os.lm2#L5226):**
+  **Форма вызова [`gb_arena_check`](../../docs/core_catalog/bindings/os.lm2#L5200):**
 
   ```lm2
   os\memory\gb\arena_check(input_arena)
   ```
 
-  **Реализация в заголовке:** [gb.h:5354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5354)
+  **Реализация в заголовке:** [gb.h:5354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5354) · [Адаптер LMX: os.lm2:5196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5196)
 
-  Источник: [gb.h:1173](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1173)
+  Источник: [gb.h:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1173) · [Адаптер LMX: os.lm2:5196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5196)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e3651ac62f58b712).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_arena_check](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1173)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1173 (gb: gb_arena_check)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1173) · [Адаптер LMX: os.lm2:5196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5196)
 
-- [`os\memory\arena_init_from_memory`](../../docs/core_catalog/bindings/os.lm2#L5115)
+- [`os\memory\arena_init_from_memory`](../../docs/core_catalog/bindings/os.lm2#L5089)
 
-  **Форма вызова [`gb_arena_init_from_memory`](../../docs/core_catalog/bindings/os.lm2#L5115):**
+  **Форма вызова [`gb_arena_init_from_memory`](../../docs/core_catalog/bindings/os.lm2#L5089):**
 
   ```lm2
   os\memory\gb\arena_init_from_memory(input_arena input_start input_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:5308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5308)
+  **Реализация в заголовке:** [gb.h:5308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5308) · [Адаптер LMX: os.lm2:5081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5081)
 
-  Источник: [gb.h:1166](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1166)
+  Источник: [gb.h:1166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1166) · [Адаптер LMX: os.lm2:5081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5081)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b72b7620e31681e0).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_arena_init_from_memory](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1166)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1166 (gb: gb_arena_init_from_memory)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1166) · [Адаптер LMX: os.lm2:5081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5081)
 
-- [`os\memory\arena_init_sub`](../../docs/core_catalog/bindings/os.lm2#L5128)
+- [`os\memory\arena_init_sub`](../../docs/core_catalog/bindings/os.lm2#L5102)
 
-  **Форма вызова [`gb_arena_init_sub`](../../docs/core_catalog/bindings/os.lm2#L5128):**
+  **Форма вызова [`gb_arena_init_sub`](../../docs/core_catalog/bindings/os.lm2#L5102):**
 
   ```lm2
   os\memory\gb\arena_init_sub(input_arena input_parent_arena input_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:5325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5325)
+  **Реализация в заголовке:** [gb.h:5325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5325) · [Адаптер LMX: os.lm2:5094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5094)
 
-  Источник: [gb.h:1168](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1168)
+  Источник: [gb.h:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1168) · [Адаптер LMX: os.lm2:5094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5094)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e0f877d3ef0b5d67).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_arena_init_sub](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1168)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1168 (gb: gb_arena_init_sub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1168) · [Адаптер LMX: os.lm2:5094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5094)
 
-- [`os\memory\memchr`](../../docs/core_catalog/bindings/os.lm2#L4806)
+- [`os\memory\memchr`](../../docs/core_catalog/bindings/os.lm2#L4780)
 
-  **Форма вызова [`gb_memchr`](../../docs/core_catalog/bindings/os.lm2#L4806):**
+  **Форма вызова [`gb_memchr`](../../docs/core_catalog/bindings/os.lm2#L4780):**
 
   ```lm2
   os\memory\gb\memchr(input_data input_byte_value input_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:3994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3994)
+  **Реализация в заголовке:** [gb.h:3994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3994) · [Адаптер LMX: os.lm2:4771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4771)
 
-  Источник: [gb.h:821](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L821)
+  Источник: [gb.h:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-821) · [Адаптер LMX: os.lm2:4771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4771)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_4a1aef0335fe53ea).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_memchr](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L821)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:821 (gb: gb_memchr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-821) · [Адаптер LMX: os.lm2:4771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4771)
 
-- [`os\memory\memrchr`](../../docs/core_catalog/bindings/os.lm2#L4813)
+- [`os\memory\memrchr`](../../docs/core_catalog/bindings/os.lm2#L4787)
 
-  **Форма вызова [`gb_memrchr`](../../docs/core_catalog/bindings/os.lm2#L4813):**
+  **Форма вызова [`gb_memrchr`](../../docs/core_catalog/bindings/os.lm2#L4787):**
 
   ```lm2
   os\memory\gb\memrchr(input_data input_byte_value input_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:4020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4020)
+  **Реализация в заголовке:** [gb.h:4020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4020) · [Адаптер LMX: os.lm2:4771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4771)
 
-  Источник: [gb.h:822](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L822)
+  Источник: [gb.h:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-822) · [Адаптер LMX: os.lm2:4771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4771)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_420b6e009dcbd52d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_memrchr](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L822)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:822 (gb: gb_memrchr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-822) · [Адаптер LMX: os.lm2:4771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4771)
 
-- [`os\memory\virtual_memory`](../../docs/core_catalog/bindings/os.lm2#L5031)
+- [`os\memory\virtual_memory`](../../docs/core_catalog/bindings/os.lm2#L5005)
 
   /////////////////////////////////////////////////////////////
 
-  **Форма вызова [`gb_virtual_memory`](../../docs/core_catalog/bindings/os.lm2#L5031):**
+  **Форма вызова [`gb_virtual_memory`](../../docs/core_catalog/bindings/os.lm2#L5005):**
 
   ```lm2
   os\memory\gb\virtual_memory(input_data input_size)
@@ -3135,17 +3135,17 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   </details>
 
-  **Реализация в заголовке:** [gb.h:5181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5181)
+  **Реализация в заголовке:** [gb.h:5181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5181) · [Адаптер LMX: os.lm2:4997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4997)
 
-  Источник: [gb.h:5175](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L5175) · [gb.h:1068](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1068)
+  Источник: [gb.h:5175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5175) · [Адаптер LMX: os.lm2:4997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4997) · [gb.h:1068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1068) · [Адаптер LMX: os.lm2:4997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4997)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_513f092ec8b81038).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_virtual_memory](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1068)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1068 (gb: gb_virtual_memory)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1068) · [Адаптер LMX: os.lm2:4997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4997)
 
-- [`os\memory\lmx_ea_memchr`](../../docs/core_catalog/bindings/os.lm2#L4594)
+- [`os\memory\lmx_ea_memchr`](../../docs/core_catalog/bindings/os.lm2#L4568)
 
-  **Форма вызова [`lmx_ea_memchr`](../../docs/core_catalog/bindings/os.lm2#L4594):**
+  **Форма вызова [`lmx_ea_memchr`](../../docs/core_catalog/bindings/os.lm2#L4568):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_memchr(input_src input_value input_n)
@@ -3153,15 +3153,15 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [memchr.c:13 (memchr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemchr.c&lang=ru#line-13)
 
-  Источник: [lmx_ea_libc.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L38)
+  Источник: [lmx_ea_libc.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-38) · [Адаптер LMX: os.lm2:4559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4559)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_3b3ba37911e6f72b).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`os\memory\lmx_ea_memmem`](../../docs/core_catalog/bindings/os.lm2#L4617)
+- [`os\memory\lmx_ea_memmem`](../../docs/core_catalog/bindings/os.lm2#L4591)
 
-  **Форма вызова [`lmx_ea_memmem`](../../docs/core_catalog/bindings/os.lm2#L4617):**
+  **Форма вызова [`lmx_ea_memmem`](../../docs/core_catalog/bindings/os.lm2#L4591):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_memmem(input_hay input_hay_n input_needle input_needle_n)
@@ -3169,15 +3169,15 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [memmem.c:34 (memmem)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemmem.c&lang=ru#line-34)
 
-  Источник: [lmx_ea_libc.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L40)
+  Источник: [lmx_ea_libc.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-40) · [Адаптер LMX: os.lm2:4580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4580)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_7d3aad6999a6938d).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`os\memory\lmx_ea_memrchr`](../../docs/core_catalog/bindings/os.lm2#L4601)
+- [`os\memory\lmx_ea_memrchr`](../../docs/core_catalog/bindings/os.lm2#L4575)
 
-  **Форма вызова [`lmx_ea_memrchr`](../../docs/core_catalog/bindings/os.lm2#L4601):**
+  **Форма вызова [`lmx_ea_memrchr`](../../docs/core_catalog/bindings/os.lm2#L4575):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_memrchr(input_src input_value input_n)
@@ -3185,7 +3185,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [memrchr.c:7 (__memrchr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemrchr.c&lang=ru#line-7)
 
-  Источник: [lmx_ea_libc.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L39)
+  Источник: [lmx_ea_libc.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-39) · [Адаптер LMX: os.lm2:4559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4559)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_9aec3123261ce331).
 
@@ -3199,11 +3199,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 | --- | --- |
 | `rmm` | Менеджер APR RMM, который уничтожается вместе со служебной структурой управления перемещаемой областью; внешний буфер остаётся ответственностью его владельца. |
 
-- [`os\memory\rmm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4539)
+- [`os\memory\rmm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4513)
 
   Уничтожить управляемый блок memory.
 
-  **Форма вызова [`apr_rmm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4539):**
+  **Форма вызова [`apr_rmm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4513):**
 
   ```lm2
   os\memory\apr_util\rmm_destroy(input_rmm)
@@ -3223,7 +3223,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Реализация C:** [apr_rmm.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-248)
 
-  Источник: [apr_rmm.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L60) · [apr_rmm.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L64)
+  Источник: [apr_rmm.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-60) · [Адаптер LMX: os.lm2:4507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4507) · [apr_rmm.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-64) · [Адаптер LMX: os.lm2:4507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4507)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_4eee75ff7cdc2c0b).
 
@@ -3243,11 +3243,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 Tlsf_align_size и tlsf_size без аргументов возвращают базовое выравнивание и размер управляющей структуры TLSF в байтах.
 
-- [`os\memory\rmm_overhead_get`](../../docs/core_catalog/bindings/os.lm2#L4417)
+- [`os\memory\rmm_overhead_get`](../../docs/core_catalog/bindings/os.lm2#L4391)
 
   Вычислите необходимое перераспределение memory, необходимое для размещения n выделенных мест.
 
-  **Форма вызова [`apr_rmm_overhead_get`](../../docs/core_catalog/bindings/os.lm2#L4417):**
+  **Форма вызова [`apr_rmm_overhead_get`](../../docs/core_catalog/bindings/os.lm2#L4391):**
 
   ```lm2
   os\memory\apr_util\rmm_overhead_get(input_n)
@@ -3255,93 +3255,93 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   **Реализация C:** [apr_rmm.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-451)
 
-  Источник: [apr_rmm.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L126) · [apr_rmm.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_rmm.h#L130)
+  Источник: [apr_rmm.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-126) · [Адаптер LMX: os.lm2:4385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4385) · [apr_rmm.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-130) · [Адаптер LMX: os.lm2:4385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4385)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_eba4e2407d9643f6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\memory\arena_alignment_of`](../../docs/core_catalog/bindings/os.lm2#L5096)
+- [`os\memory\arena_alignment_of`](../../docs/core_catalog/bindings/os.lm2#L5070)
 
-  **Форма вызова [`gb_arena_alignment_of`](../../docs/core_catalog/bindings/os.lm2#L5096):**
+  **Форма вызова [`gb_arena_alignment_of`](../../docs/core_catalog/bindings/os.lm2#L5070):**
 
   ```lm2
   os\memory\gb\arena_alignment_of(input_arena input_alignment)
   ```
 
-  **Реализация в заголовке:** [gb.h:5336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5336)
+  **Реализация в заголовке:** [gb.h:5336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5336) · [Адаптер LMX: os.lm2:5063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5063)
 
-  Источник: [gb.h:1171](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1171)
+  Источник: [gb.h:1171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1171) · [Адаптер LMX: os.lm2:5063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5063)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_7a5618cf5c23ab0d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_arena_alignment_of](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1171)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1171 (gb: gb_arena_alignment_of)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1171) · [Адаптер LMX: os.lm2:5063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5063)
 
-- [`os\memory\arena_size_remaining`](../../docs/core_catalog/bindings/os.lm2#L5102)
+- [`os\memory\arena_size_remaining`](../../docs/core_catalog/bindings/os.lm2#L5076)
 
-  **Форма вызова [`gb_arena_size_remaining`](../../docs/core_catalog/bindings/os.lm2#L5102):**
+  **Форма вызова [`gb_arena_size_remaining`](../../docs/core_catalog/bindings/os.lm2#L5076):**
 
   ```lm2
   os\memory\gb\arena_size_remaining(input_arena input_alignment)
   ```
 
-  **Реализация в заголовке:** [gb.h:5349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5349)
+  **Реализация в заголовке:** [gb.h:5349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5349) · [Адаптер LMX: os.lm2:5063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5063)
 
-  Источник: [gb.h:1172](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1172)
+  Источник: [gb.h:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1172) · [Адаптер LMX: os.lm2:5063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5063)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_7c620084fbf34473).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_arena_size_remaining](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1172)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1172 (gb: gb_arena_size_remaining)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1172) · [Адаптер LMX: os.lm2:5063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5063)
 
-- [`os\memory\resize`](../../docs/core_catalog/bindings/os.lm2#L4924)
+- [`os\memory\resize`](../../docs/core_catalog/bindings/os.lm2#L4898)
 
-  **Форма вызова [`gb_resize`](../../docs/core_catalog/bindings/os.lm2#L4924):**
+  **Форма вызова [`gb_resize`](../../docs/core_catalog/bindings/os.lm2#L4898):**
 
   ```lm2
   os\memory\gb\resize(input_a input_ptr input_old_size input_new_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:4035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4035)
+  **Реализация в заголовке:** [gb.h:4035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4035) · [Адаптер LMX: os.lm2:4887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4887)
 
-  Источник: [gb.h:1121](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1121)
+  Источник: [gb.h:1121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1121) · [Адаптер LMX: os.lm2:4887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4887)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_3883ebcaccc40bf7).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_resize](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1121)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1121 (gb: gb_resize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1121) · [Адаптер LMX: os.lm2:4887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4887)
 
-- [`os\memory\resize_align`](../../docs/core_catalog/bindings/os.lm2#L4942)
+- [`os\memory\resize_align`](../../docs/core_catalog/bindings/os.lm2#L4916)
 
-  **Форма вызова [`gb_resize_align`](../../docs/core_catalog/bindings/os.lm2#L4942):**
+  **Форма вызова [`gb_resize_align`](../../docs/core_catalog/bindings/os.lm2#L4916):**
 
   ```lm2
   os\memory\gb\resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
   ```
 
-  **Реализация в заголовке:** [gb.h:4036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4036)
+  **Реализация в заголовке:** [gb.h:4036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4036) · [Адаптер LMX: os.lm2:4903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4903)
 
-  Источник: [gb.h:1122](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1122)
+  Источник: [gb.h:1122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1122) · [Адаптер LMX: os.lm2:4903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4903)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_388e80a633a374b2).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_resize_align](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1122)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1122 (gb: gb_resize_align)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1122) · [Адаптер LMX: os.lm2:4903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4903)
 
-- [`os\memory\virtual_memory_page_size`](../../docs/core_catalog/bindings/os.lm2#L5271)
+- [`os\memory\virtual_memory_page_size`](../../docs/core_catalog/bindings/os.lm2#L5245)
 
-  **Форма вызова [`gb_virtual_memory_page_size`](../../docs/core_catalog/bindings/os.lm2#L5271):**
+  **Форма вызова [`gb_virtual_memory_page_size`](../../docs/core_catalog/bindings/os.lm2#L5245):**
 
   ```lm2
   os\memory\gb\virtual_memory_page_size(input_alignment_out)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:5238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5238) · [gb.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5285)
+  **Реализация в заголовке — варианты исходников:** [gb.h:5238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5238) · [Адаптер LMX: os.lm2:5240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5240) · [gb.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5285) · [Адаптер LMX: os.lm2:5240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5240)
 
-  Источник: [gb.h:1073](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1073)
+  Источник: [gb.h:1073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1073) · [Адаптер LMX: os.lm2:5240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5240)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_61547321e61465d4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_virtual_memory_page_size](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1073)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1073 (gb: gb_virtual_memory_page_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1073) · [Адаптер LMX: os.lm2:5240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5240)
 
-- [`os\memory\tlsf_align_size`](../../docs/core_catalog/bindings/os.lm2#L5689)
+- [`os\memory\tlsf_align_size`](../../docs/core_catalog/bindings/os.lm2#L5663)
 
   **Пример LMX:**
 
@@ -3351,7 +3351,7 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   Ожидаемый результат — `8`.
 
-  **Форма вызова [`tlsf_align_size`](../../docs/core_catalog/bindings/os.lm2#L5689):**
+  **Форма вызова [`tlsf_align_size`](../../docs/core_catalog/bindings/os.lm2#L5663):**
 
   ```lm2
   os\memory\tlsf\tlsf_align_size()
@@ -3359,15 +3359,15 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   **Реализация C:** [tlsf.c:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-950)
 
-  Источник: [tlsf.h:73](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L73)
+  Источник: [tlsf.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-73) · [Адаптер LMX: os.lm2:5658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5658)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_3fc7eeb5bb58776d).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
-- [`os\memory\tlsf_memalign`](../../docs/core_catalog/bindings/os.lm2#L5680)
+- [`os\memory\tlsf_memalign`](../../docs/core_catalog/bindings/os.lm2#L5654)
 
-  **Форма вызова [`tlsf_memalign`](../../docs/core_catalog/bindings/os.lm2#L5680):**
+  **Форма вызова [`tlsf_memalign`](../../docs/core_catalog/bindings/os.lm2#L5654):**
 
   ```lm2
   os\memory\tlsf\tlsf_memalign(input_tlsf input_align input_bytes)
@@ -3375,17 +3375,17 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   **Реализация C:** [tlsf.c:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1123)
 
-  Источник: [tlsf.h:64](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L64)
+  Источник: [tlsf.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-64) · [Адаптер LMX: os.lm2:5645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5645)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_95e289a10228409f).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
-- [`os\memory\tlsf_size`](../../docs/core_catalog/bindings/os.lm2#L5717)
+- [`os\memory\tlsf_size`](../../docs/core_catalog/bindings/os.lm2#L5691)
 
   Накладные расходы/ограничения внутренних structure.
 
-  **Форма вызова [`tlsf_size`](../../docs/core_catalog/bindings/os.lm2#L5717):**
+  **Форма вызова [`tlsf_size`](../../docs/core_catalog/bindings/os.lm2#L5691):**
 
   ```lm2
   os\memory\tlsf\tlsf_size()
@@ -3413,7 +3413,7 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   **Реализация C:** [tlsf.c:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-945)
 
-  Источник: [tlsf.c:941](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.c#L941) · [tlsf.h:71](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L71)
+  Источник: [tlsf.c:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-941) · [tlsf.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-71) · [Адаптер LMX: os.lm2:5658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5658)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_3d226a183b34852d).
 
@@ -3448,11 +3448,11 @@ PoolAlignment:
 | `mem` | Внешняя память для управляющей структуры TLSF: не менее tlsf_size() байтов с выравниванием tlsf_align_size(). Tlsf_create инициализирует структуру на месте; рабочие пулы добавляют отдельно. |
 | `tlsf` | Созданный менеджер TLSF. Check возвращает 0 при целостном состоянии. Destroy в поставляемой реализации не освобождает внешнюю память; её владелец завершает использование пулов и освобождает их сам. |
 
-- [`os\memory\tlsf_check`](../../docs/core_catalog/bindings/os.lm2#L5779)
+- [`os\memory\tlsf_check`](../../docs/core_catalog/bindings/os.lm2#L5753)
 
   Возвращает ненулевое значение, если какая-либо проверка внутренней согласованности не удалась.
 
-  **Форма вызова [`tlsf_check`](../../docs/core_catalog/bindings/os.lm2#L5779):**
+  **Форма вызова [`tlsf_check`](../../docs/core_catalog/bindings/os.lm2#L5753):**
 
   ```lm2
   os\memory\tlsf\tlsf_check(input_tlsf)
@@ -3472,17 +3472,17 @@ PoolAlignment:
 
   **Реализация C:** [tlsf.c:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-844)
 
-  Источник: [tlsf.h:82](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L82) · [tlsf.h:83](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L83)
+  Источник: [tlsf.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-82) · [Адаптер LMX: os.lm2:5747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5747) · [tlsf.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-83) · [Адаптер LMX: os.lm2:5747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5747)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_6cd6e0531a558856).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
-- [`os\memory\tlsf_create`](../../docs/core_catalog/bindings/os.lm2#L5748)
+- [`os\memory\tlsf_create`](../../docs/core_catalog/bindings/os.lm2#L5722)
 
   Создать/уничтожить пул memory.
 
-  **Форма вызова [`tlsf_create`](../../docs/core_catalog/bindings/os.lm2#L5748):**
+  **Форма вызова [`tlsf_create`](../../docs/core_catalog/bindings/os.lm2#L5722):**
 
   ```lm2
   os\memory\tlsf\tlsf_create(input_mem)
@@ -3490,15 +3490,15 @@ PoolAlignment:
 
   **Реализация C:** [tlsf.c:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1076)
 
-  Источник: [tlsf.h:52](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L52) · [tlsf.h:53](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L53)
+  Источник: [tlsf.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-52) · [Адаптер LMX: os.lm2:5716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5716) · [tlsf.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-53) · [Адаптер LMX: os.lm2:5716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5716)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_1ee0a5cb384c014b).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
-- [`os\memory\tlsf_destroy`](../../docs/core_catalog/bindings/os.lm2#L5796)
+- [`os\memory\tlsf_destroy`](../../docs/core_catalog/bindings/os.lm2#L5770)
 
-  **Форма вызова [`tlsf_destroy`](../../docs/core_catalog/bindings/os.lm2#L5796):**
+  **Форма вызова [`tlsf_destroy`](../../docs/core_catalog/bindings/os.lm2#L5770):**
 
   ```lm2
   os\memory\tlsf\tlsf_destroy(input_tlsf)
@@ -3506,7 +3506,7 @@ PoolAlignment:
 
   **Реализация C:** [tlsf.c:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1104)
 
-  Источник: [tlsf.h:55](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L55)
+  Источник: [tlsf.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-55) · [Адаптер LMX: os.lm2:5766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5766)
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_7f5bb61fc008155c).
 

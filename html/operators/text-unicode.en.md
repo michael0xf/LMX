@@ -10,12 +10,12 @@ Group: `text\unicode`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9778) | Strings, memory and portable standard-library operations. |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9930) | Memory, strings, containers, files and system services. |
-| LibParserUtils | [Help](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2) · [Example](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L10079) | Encodings, streaming conversions and buffers for text processing. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9624) | Additional APR services: encoding, containers, XML and data access. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L11298) | UTF-8 traversal, encoding conversion and wide-string operations. |
-| libunibreak | [Help](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2) · [Example](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L10989) | Unicode line, word and grapheme breaking helpers expose break classes rather than inserting bytes into text. |
+| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9704) | Strings, memory and portable standard-library operations. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9861) | Memory, strings, containers, files and system services. |
+| LibParserUtils | [Help](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2) · [Example](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L10000) | Encodings, streaming conversions and buffers for text processing. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L9550) | Additional APR services: encoding, containers, XML and data access. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L11200) | UTF-8 traversal, encoding conversion and wide-string operations. |
+| libunibreak | [Help](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2) · [Example](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#example) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L10901) | Unicode line, word and grapheme breaking helpers expose break classes rather than inserting bytes into text. |
 
 ## Contents
 
@@ -34,43 +34,43 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 | `str`, `s`, `source`, `dest`, `codec`, `ucs4`, `codepoint` | Text, a code point or a codec context. Encoding/decoding converts between code points and bytes in the selected encoding. |
 | `sourcelen`, `destlen` | Input/output ranges and remaining byte counts. Iconv advances pointers and updates remaining lengths as it converts; cd retains state between chunks. |
 
-- [`text\unicode\utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L10000)
+- [`text\unicode\utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L9931)
 
-  **Call shape [`gb_utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L10000):**
+  **Call shape [`gb_utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L9931):**
 
   ```lm2
   text\unicode\gb\utf8_decode(input_str input_str_len input_codepoint)
   ```
 
-  **Implementation in header:** [gb.h:6894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6894)
+  **Implementation in header:** [gb.h:6894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6894) · [LMX adapter: text.lm2:9922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9922)
 
-  Source: [gb.h:1413](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1413)
+  Source: [gb.h:1413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1413) · [LMX adapter: text.lm2:9922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9922)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9b8bf49592e22b60).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_utf8_decode](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1413)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1413 (gb: gb_utf8_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1413) · [LMX adapter: text.lm2:9922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9922)
 
-- [`text\unicode\utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L10012)
+- [`text\unicode\utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L9943)
 
-  **Call shape [`gb_utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L10012):**
+  **Call shape [`gb_utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L9943):**
 
   ```lm2
   text\unicode\gb\utf8_encode_rune(input_buf input_r)
   ```
 
-  **Implementation in header:** [gb.h:6967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6967)
+  **Implementation in header:** [gb.h:6967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6967) · [LMX adapter: text.lm2:9936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9936)
 
-  Source: [gb.h:1415](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1415)
+  Source: [gb.h:1415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1415) · [LMX adapter: text.lm2:9936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9936)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8527b4eb59ec7881).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_utf8_encode_rune](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1415)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1415 (gb: gb_utf8_encode_rune)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1415) · [LMX adapter: text.lm2:9936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9936)
 
-- [`text\unicode\utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L9963)
+- [`text\unicode\utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L9894)
 
   /////////////////////////////////////////////////////////////
 
-  **Call shape [`gb_utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L9963):**
+  **Call shape [`gb_utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L9894):**
 
   ```lm2
   text\unicode\gb\utf8_to_ucs2(input_buffer input_len input_str)
@@ -83,31 +83,31 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   </details>
 
-  **Implementation in header:** [gb.h:6746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6746)
+  **Implementation in header:** [gb.h:6746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6746) · [LMX adapter: text.lm2:9884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9884)
 
-  Source: [gb.h:6739](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L6739) · [gb.h:1407](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1407)
+  Source: [gb.h:6739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6739) · [LMX adapter: text.lm2:9884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9884) · [gb.h:1407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1407) · [LMX adapter: text.lm2:9884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9884)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_06ef0a0dbb1f479c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_utf8_to_ucs2](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1407)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1407 (gb: gb_utf8_to_ucs2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1407) · [LMX adapter: text.lm2:9884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9884)
 
-- [`text\unicode\utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L10032)
+- [`text\unicode\utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L9963)
 
-  **Call shape [`gb_utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L10032):**
+  **Call shape [`gb_utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L9963):**
 
   ```lm2
   text\unicode\gb\utf8_to_ucs2_buf(input_str)
   ```
 
-  **Implementation in header:** [gb.h:6849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6849)
+  **Implementation in header:** [gb.h:6849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6849) · [LMX adapter: text.lm2:9958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9958)
 
-  Source: [gb.h:1409](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1409)
+  Source: [gb.h:1409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1409) · [LMX adapter: text.lm2:9958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9958)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e69b748cc1d51c04).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_utf8_to_ucs2_buf](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1409)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1409 (gb: gb_utf8_to_ucs2_buf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1409) · [LMX adapter: text.lm2:9958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9958)
 
-- [`text\unicode\parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L10397)
+- [`text\unicode\parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L10308)
 
   Decode a chunk of data in a codec's charset into UCS-4
 
@@ -117,7 +117,7 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   Call this with a source length of 0 to flush any buffers.
 
-  **Call shape [`parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L10397):**
+  **Call shape [`parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L10308):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_codec_decode(input_codec input_source input_sourcelen input_dest input_destlen)
@@ -125,13 +125,13 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   **C implementation:** [codec.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-163)
 
-  Source: [codec.c:149](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L149) · [codec.h:110](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L110)
+  Source: [codec.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-149) · [codec.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-110) · [LMX adapter: text.lm2:10292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10292)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_c049d180df59dd7c).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L10409)
+- [`text\unicode\parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L10320)
 
   Encode a chunk of UCS-4 data into a codec's charset
 
@@ -139,7 +139,7 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   source, sourcelen, dest and destlen will be updated appropriately on exit
 
-  **Call shape [`parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L10409):**
+  **Call shape [`parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L10320):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_codec_encode(input_codec input_source input_sourcelen input_dest input_destlen)
@@ -147,19 +147,19 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   **C implementation:** [codec.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-136)
 
-  Source: [codec.c:124](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L124) · [codec.h:104](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L104)
+  Source: [codec.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-124) · [codec.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-104) · [LMX adapter: text.lm2:10292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10292)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_7bd8f79ee87a27f5).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10215)
+- [`text\unicode\parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10126)
 
   Convert a UTF-16 sequence into a single UCS-4 character
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10215):**
+  **Call shape [`parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10126):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len input_ucs4 input_clen)
@@ -167,19 +167,19 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   **C implementation:** [utf16.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-27)
 
-  Source: [utf16.c:18](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L18) · [utf16.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L24)
+  Source: [utf16.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-18) · [utf16.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=en#line-24) · [LMX adapter: text.lm2:10113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10113)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_f463b7e3aae915c8).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-16](https://en.wikipedia.org/wiki/UTF-16) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10225)
+- [`text\unicode\parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10136)
 
   Convert a UTF-8 multibyte sequence into a single UCS-4 character
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10225):**
+  **Call shape [`parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10136):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len input_ucs4 input_clen)
@@ -195,7 +195,7 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   **C implementation:** [utf8.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-51)
 
-  Source: [utf8.c:39](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L39) · [utf8.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L24)
+  Source: [utf8.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-39) · [utf8.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=en#line-24) · [LMX adapter: text.lm2:10113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10113)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_cd9cb5717e85bcd9).
 
@@ -234,13 +234,13 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_parserutils_utf8.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_parserutils_utf8.lm3&lang=en&ref=main#line-1)
 
-- [`text\unicode\parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L10326)
+- [`text\unicode\parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L10237)
 
   Iterate over a vector
 
   **Result:** Pointer to current item, or NULL if no more
 
-  **Call shape [`parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L10326):**
+  **Call shape [`parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L10237):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_iterate(input_vector input_ctx)
@@ -252,7 +252,7 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
   Save the address returned by `parserutils_vector_iterate` and check it before accessing the data.
 
   ```lm2
-  const_void_ptr: address text\unicode\libparserutils\parserutils_vector_iterate(vector ctx)
+  const: @: address text\unicode\libparserutils\parserutils_vector_iterate(vector ctx)
   int: hasAddress address != 0
   ```
 
@@ -267,11 +267,11 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   **C implementation:** [vector.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-198)
 
-  Source: [vector.c:189](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L189) · [vector.h:34](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L34)
+  Source: [vector.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-189) · [vector.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-34) · [LMX adapter: text.lm2:10228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10228)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_0682add936719ca5).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_vector_iterate](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L34)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: vector.h:34 (libparserutils: parserutils_vector_iterate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-34) · [LMX adapter: text.lm2:10228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10228)
 
 <a id="purpose-normalization"></a>
 ## Case and comparison
@@ -283,7 +283,7 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 | `codepoint` | Text, a code point or a codec context. Encoding/decoding converts between code points and bytes in the selected encoding. |
 | `codepoint`, `str1`, `str2`, `maxlen` | Two wide strings with a comparison bound, or one wide character for case testing/conversion. |
 
-- [`text\unicode\wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L11381)
+- [`text\unicode\wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L11283)
 
   Compare two null-terminated wide strings, case-insensitively.
 
@@ -291,7 +291,7 @@ Case-insensitive comparison and case conversion operate on wide characters and s
   str1 is "greater than" str2, and zero if the strings match
   exactly.
 
-  **Call shape [`SDL_wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L11381):**
+  **Call shape [`SDL_wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L11283):**
 
   ```lm2
   text\unicode\sdl\wcscasecmp(input_str1 input_str2)
@@ -335,13 +335,13 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 
   **C implementation:** [SDL_string.c:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-877)
 
-  Source: [SDL_stdinc.h:2920](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2920) · [SDL_stdinc.h:2948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2948)
+  Source: [SDL_stdinc.h:2920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2920) · [LMX adapter: text.lm2:11273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11273) · [SDL_stdinc.h:2948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2948) · [LMX adapter: text.lm2:11273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11273)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_616a127f38ad2fd3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_wcscasecmp](https://wiki.libsdl.org/SDL3/SDL_wcscasecmp) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`text\unicode\wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11538)
+- [`text\unicode\wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11440)
 
   Compare two wide strings, case-insensitively, up to a number of wchar_t.
 
@@ -349,7 +349,7 @@ Case-insensitive comparison and case conversion operate on wide characters and s
   str1 is "greater than" str2, and zero if the strings match
   exactly.
 
-  **Call shape [`SDL_wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11538):**
+  **Call shape [`SDL_wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11440):**
 
   ```lm2
   text\unicode\sdl\wcsncasecmp(input_str1 input_str2 input_maxlen)
@@ -392,15 +392,15 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 
   **C implementation:** [SDL_string.c:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-893)
 
-  Source: [SDL_stdinc.h:2950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2950) · [SDL_stdinc.h:2990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2990)
+  Source: [SDL_stdinc.h:2950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2950) · [LMX adapter: text.lm2:11428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11428) · [SDL_stdinc.h:2990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2990) · [LMX adapter: text.lm2:11428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11428)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a7acf6bc2849aae).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_wcsncasecmp](https://wiki.libsdl.org/SDL3/SDL_wcsncasecmp) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`text\unicode\lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L9870)
+- [`text\unicode\lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L9796)
 
-  **Call shape [`lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L9870):**
+  **Call shape [`lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L9796):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
@@ -408,15 +408,15 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 
   **C implementation:** [iswlower.c:3 (iswlower)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswlower.c&lang=en#line-3)
 
-  Source: [lmx_ea_libc.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L88)
+  Source: [lmx_ea_libc.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-88) · [LMX adapter: text.lm2:9754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_6d928da308b2070e).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`text\unicode\lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L9890)
+- [`text\unicode\lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L9820)
 
-  **Call shape [`lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L9890):**
+  **Call shape [`lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L9820):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
@@ -424,15 +424,15 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 
   **C implementation:** [iswupper.c:3 (iswupper)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswupper.c&lang=en#line-3)
 
-  Source: [lmx_ea_libc.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L92)
+  Source: [lmx_ea_libc.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-92) · [LMX adapter: text.lm2:9754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_882686ad9b257eb6).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`text\unicode\lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L9826)
+- [`text\unicode\lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L9744)
 
-  **Call shape [`lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L9826):**
+  **Call shape [`lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L9744):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_towlower(input_codepoint)
@@ -440,15 +440,15 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 
   **C implementation:** [towlower.c:4 (towlower)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Ftowlower.c&lang=en#line-4)
 
-  Source: [lmx_ea_libc.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L94)
+  Source: [lmx_ea_libc.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-94) · [LMX adapter: text.lm2:9738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9738)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_6802a02e168f542e).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`text\unicode\lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L9831)
+- [`text\unicode\lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L9750)
 
-  **Call shape [`lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L9831):**
+  **Call shape [`lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L9750):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_towupper(input_codepoint)
@@ -456,7 +456,7 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 
   **C implementation:** [towupper.c:4 (towupper)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Ftowupper.c&lang=en#line-4)
 
-  Source: [lmx_ea_libc.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L95)
+  Source: [lmx_ea_libc.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-95) · [LMX adapter: text.lm2:9738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9738)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_4f3011b6e5f53d8c).
 
@@ -472,27 +472,27 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 | `s`, `codepoint`, `codec`, `source`, `ucs4`, `inchar`, `outchar` | Text, a code point or a codec context. Encoding/decoding converts between code points and bytes in the selected encoding. |
 | `len`, `off`, `codepoint`, `nextoff`, `lang`, `brks`, `prevoff`, `max` | Text length/language for boundary detection; brks receives break classes. Off/nextoff/prevoff supplies UTF-8 traversal positions; codepoint is one character. |
 
-- [`text\unicode\xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L9688)
+- [`text\unicode\xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L9614)
 
   The purpose of apr_xlate_conv_char is to translate one character at a time. This needs to be written carefully so that it works with double-byte character sets.
 
-  **Call shape [`apr_xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L9688):**
+  **Call shape [`apr_xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L9614):**
 
   ```lm2
   text\unicode\apr_util\xlate_conv_char(input_convset input_inchar input_outchar)
   ```
 
-  Source: [apr_xlate.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L125) · [apr_xlate.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L134)
+  Source: [apr_xlate.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-125) · [LMX adapter: text.lm2:9603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9603) · [apr_xlate.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-134) · [LMX adapter: text.lm2:9603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9603)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_9932eefd88a9c5ec).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`text\unicode\init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L11245)
+- [`text\unicode\init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L11127)
 
   Initializes the wordbreak internals. It currently does nothing, but it may in the future.
 
-  **Call shape [`init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L11245):**
+  **Call shape [`init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L11127):**
 
   ```lm2
   text\unicode\libunibreak\init_graphemebreak()
@@ -500,15 +500,15 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [graphemebreak.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-77)
 
-  Source: [graphemebreak.c:73](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.c#L73) · [graphemebreak.h:61](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.h#L61)
+  Source: [graphemebreak.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-73) · [graphemebreak.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.h&lang=en#line-61) · [LMX adapter: text.lm2:11122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11122)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_b48deb2d01ed6ab5).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Grapheme](https://en.wikipedia.org/wiki/Grapheme) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libunibreak](https://github.com/adah1972/libunibreak)
 
-- [`text\unicode\lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L9845)
+- [`text\unicode\lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L9766)
 
-  **Call shape [`lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L9845):**
+  **Call shape [`lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L9766):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
@@ -516,15 +516,15 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [iswalpha.c:7 (iswalpha)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswalpha.c&lang=en#line-7)
 
-  Source: [lmx_ea_libc.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L83)
+  Source: [lmx_ea_libc.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-83) · [LMX adapter: text.lm2:9754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_948646d5de508299).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`text\unicode\lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L9860)
+- [`text\unicode\lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L9784)
 
-  **Call shape [`lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L9860):**
+  **Call shape [`lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L9784):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
@@ -532,15 +532,15 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [iswdigit.c:3 (iswdigit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswdigit.c&lang=en#line-3)
 
-  Source: [lmx_ea_libc.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L86)
+  Source: [lmx_ea_libc.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-86) · [LMX adapter: text.lm2:9754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_925fe7e90e803d0c).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`text\unicode\lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L9885)
+- [`text\unicode\lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L9814)
 
-  **Call shape [`lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L9885):**
+  **Call shape [`lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L9814):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
@@ -548,15 +548,15 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [iswspace.c:8 (iswspace)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswspace.c&lang=en#line-8)
 
-  Source: [lmx_ea_libc.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L91)
+  Source: [lmx_ea_libc.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-91) · [LMX adapter: text.lm2:9754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_c343c25b57e928b5).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`text\unicode\lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L9895)
+- [`text\unicode\lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L9826)
 
-  **Call shape [`lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L9895):**
+  **Call shape [`lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L9826):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
@@ -564,15 +564,15 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [iswxdigit.c:3 (iswxdigit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswxdigit.c&lang=en#line-3)
 
-  Source: [lmx_ea_libc.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L93)
+  Source: [lmx_ea_libc.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-93) · [LMX adapter: text.lm2:9754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_ba7b1015a91ce359).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`text\unicode\lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L9907)
+- [`text\unicode\lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L9838)
 
-  **Call shape [`lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L9907):**
+  **Call shape [`lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L9838):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
@@ -580,15 +580,15 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [wcswidth.c:3 (wcswidth)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fwcswidth.c&lang=en#line-3)
 
-  Source: [lmx_ea_libc.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L97)
+  Source: [lmx_ea_libc.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-97) · [LMX adapter: text.lm2:9831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9831)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_6afd8f3ab868a826).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`text\unicode\lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L9806)
+- [`text\unicode\lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L9723)
 
-  **Call shape [`lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L9806):**
+  **Call shape [`lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L9723):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)
@@ -596,13 +596,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [wcwidth.c:14 (wcwidth)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fwcwidth.c&lang=en#line-14)
 
-  Source: [lmx_ea_libc.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L96)
+  Source: [lmx_ea_libc.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-96) · [LMX adapter: text.lm2:9717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9717)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_b60b4a06924be000).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`text\unicode\parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L10102)
+- [`text\unicode\parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L10013)
 
   Create a charset codec
 
@@ -611,7 +611,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   PARSERUTILS_NOMEM on memory exhaustion,
   PARSERUTILS_BADENCODING on unsupported charset
 
-  **Call shape [`parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L10102):**
+  **Call shape [`parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L10013):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_codec_create(input_charset input_codec)
@@ -619,19 +619,19 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [codec.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-38)
 
-  Source: [codec.c:28](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L28) · [codec.h:91](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L91)
+  Source: [codec.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-28) · [codec.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-91) · [LMX adapter: text.lm2:10003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10003)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_04c781057d8334f5).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L10790)
+- [`text\unicode\parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L10702)
 
   Destroy a charset codec
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L10790):**
+  **Call shape [`parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L10702):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
@@ -639,19 +639,19 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [codec.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-86)
 
-  Source: [codec.c:80](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L80) · [codec.h:94](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L94)
+  Source: [codec.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-80) · [codec.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-94) · [LMX adapter: text.lm2:10695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10695)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_debcb3d5f7419d5a).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L10797)
+- [`text\unicode\parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L10709)
 
   Reset a charset codec
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L10797):**
+  **Call shape [`parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L10709):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
@@ -666,19 +666,19 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [codec.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-182)
 
-  Source: [codec.c:176](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L176) · [codec.h:116](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L116)
+  Source: [codec.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-176) · [codec.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-116) · [LMX adapter: text.lm2:10695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10695)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_4ddda6200d64308c).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L10425)
+- [`text\unicode\parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L10336)
 
   Configure a charset codec
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L10425):**
+  **Call shape [`parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L10336):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_type input_params)
@@ -686,19 +686,19 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [codec.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-107)
 
-  Source: [codec.c:99](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L99) · [codec.h:98](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L98)
+  Source: [codec.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-99) · [codec.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=en#line-98) · [LMX adapter: text.lm2:10325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10325)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_ef302159dd710cef).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L10116)
+- [`text\unicode\parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L10027)
 
   Convert an encoding alias to a MIB enum value
 
   **Result:** The MIB enum value, or 0 if not found
 
-  **Call shape [`parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L10116):**
+  **Call shape [`parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L10027):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias input_len)
@@ -713,19 +713,19 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [aliases.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=en#line-107)
 
-  Source: [aliases.c:100](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/aliases.c#L100) · [mibenum.h:22](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L22)
+  Source: [aliases.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=en#line-100) · [mibenum.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=en#line-22) · [LMX adapter: text.lm2:10018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10018)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_3cad491b1a01facf).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L10893)
+- [`text\unicode\parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L10805)
 
   Determine if a MIB enum value represents a Unicode variant
 
   **Result:** true if a Unicode variant, false otherwise
 
-  **Call shape [`parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L10893):**
+  **Call shape [`parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L10805):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum)
@@ -740,19 +740,19 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [aliases.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=en#line-147)
 
-  Source: [aliases.c:141](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/aliases.c#L141) · [mibenum.h:26](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L26)
+  Source: [aliases.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=en#line-141) · [mibenum.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=en#line-26) · [LMX adapter: text.lm2:10798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10798)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_cdf1f7738e4412c0).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L10882)
+- [`text\unicode\parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L10794)
 
   Convert a MIB enum value into an encoding alias
 
   **Result:** Pointer to canonical name, or NULL if not found
 
-  **Call shape [`parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L10882):**
+  **Call shape [`parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L10794):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_mibenum_to_name(input_mibenum)
@@ -764,7 +764,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   Save the address returned by `parserutils_charset_mibenum_to_name` and check it before accessing the data.
 
   ```lm2
-  const_char_ptr: address text\unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum)
+  const: @char: address text\unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum)
   int: hasAddress address != 0
   ```
 
@@ -779,19 +779,19 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [aliases.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=en#line-127)
 
-  Source: [aliases.c:121](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/aliases.c#L121) · [mibenum.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L24)
+  Source: [aliases.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=en#line-121) · [mibenum.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=en#line-24) · [LMX adapter: text.lm2:10787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10787)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_6840abf2d887854c).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L10164)
+- [`text\unicode\parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L10075)
 
   Calculate the length (in bytes) of a UTF-16 character
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L10164):**
+  **Call shape [`parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L10075):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf16_char_byte_length(input_s input_len)
@@ -799,19 +799,19 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [utf16.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-133)
 
-  Source: [utf16.c:126](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L126) · [utf16.h:31](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L31)
+  Source: [utf16.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-126) · [utf16.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=en#line-31) · [LMX adapter: text.lm2:10066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10066)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_93f153b163b8b053).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-16](https://en.wikipedia.org/wiki/UTF-16) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10652)
+- [`text\unicode\parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10563)
 
   Convert a single UCS-4 character into a UTF-16 sequence
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10652):**
+  **Call shape [`parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10563):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input_s input_len)
@@ -819,19 +819,19 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [utf16.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-70)
 
-  Source: [utf16.c:62](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L62) · [utf16.h:26](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L26)
+  Source: [utf16.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-62) · [utf16.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=en#line-26) · [LMX adapter: text.lm2:10552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10552)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_26c262fad9d07c2d).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-16](https://en.wikipedia.org/wiki/UTF-16) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L10188)
+- [`text\unicode\parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L10099)
 
   Calculate the length (in characters) of a bounded UTF-16 string
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L10188):**
+  **Call shape [`parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L10099):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max input_len)
@@ -839,19 +839,19 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [utf16.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-102)
 
-  Source: [utf16.c:94](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L94) · [utf16.h:29](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L29)
+  Source: [utf16.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-94) · [utf16.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=en#line-29) · [LMX adapter: text.lm2:10088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10088)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_4dea5386af0e80ae).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-16](https://en.wikipedia.org/wiki/UTF-16) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L10268)
+- [`text\unicode\parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L10179)
 
   Find next legal UTF-16 char in string
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L10268):**
+  **Call shape [`parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L10179):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len input_off input_nextoff)
@@ -859,19 +859,19 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [utf16.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-186)
 
-  Source: [utf16.c:176](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L176) · [utf16.h:36](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L36)
+  Source: [utf16.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-176) · [utf16.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=en#line-36) · [LMX adapter: text.lm2:10166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10166)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_160b021ed14ce03c).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-16](https://en.wikipedia.org/wiki/UTF-16) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10278)
+- [`text\unicode\parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10189)
 
   Find next legal UTF-16 char in string
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10278):**
+  **Call shape [`parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10189):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s input_len input_off input_nextoff)
@@ -879,19 +879,19 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [utf16.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-214)
 
-  Source: [utf16.c:204](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L204) · [utf16.h:39](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L39)
+  Source: [utf16.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-204) · [utf16.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=en#line-39) · [LMX adapter: text.lm2:10166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10166)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_0452c044155478b6).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-16](https://en.wikipedia.org/wiki/UTF-16) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L10241)
+- [`text\unicode\parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L10152)
 
   Find previous legal UTF-16 char in string
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L10241):**
+  **Call shape [`parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L10152):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off input_prevoff)
@@ -899,19 +899,19 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [utf16.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-158)
 
-  Source: [utf16.c:149](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L149) · [utf16.h:34](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L34)
+  Source: [utf16.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-149) · [utf16.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=en#line-34) · [LMX adapter: text.lm2:10141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10141)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_d47d8579e47d8dd3).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-16](https://en.wikipedia.org/wiki/UTF-16) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L10172)
+- [`text\unicode\parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L10083)
 
   Calculate the length (in bytes) of a UTF-8 character
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L10172):**
+  **Call shape [`parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L10083):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf8_char_byte_length(input_s input_len)
@@ -919,19 +919,19 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [utf8.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-107)
 
-  Source: [utf8.c:100](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L100) · [utf8.h:31](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L31)
+  Source: [utf8.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-100) · [utf8.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=en#line-31) · [LMX adapter: text.lm2:10066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10066)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_1463e704c4b4154e).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10636)
+- [`text\unicode\parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10547)
 
   Convert a single UCS-4 character into a UTF-8 multibyte sequence
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10636):**
+  **Call shape [`parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10547):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_s input_len)
@@ -947,19 +947,19 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [utf8.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-72)
 
-  Source: [utf8.c:61](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L61) · [utf8.h:26](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L26)
+  Source: [utf8.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-61) · [utf8.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=en#line-26) · [LMX adapter: text.lm2:10536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_adc30cec288227d4).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L10197)
+- [`text\unicode\parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L10108)
 
   Calculate the length (in characters) of a bounded UTF-8 string
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L10197):**
+  **Call shape [`parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L10108):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max input_len)
@@ -967,19 +967,19 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [utf8.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-90)
 
-  Source: [utf8.c:82](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L82) · [utf8.h:29](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L29)
+  Source: [utf8.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-82) · [utf8.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=en#line-29) · [LMX adapter: text.lm2:10088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10088)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_2dff577fc7fcdab5).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L10288)
+- [`text\unicode\parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L10199)
 
   Find next legal UTF-8 char in string
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L10288):**
+  **Call shape [`parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L10199):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len input_off input_nextoff)
@@ -987,19 +987,19 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [utf8.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-146)
 
-  Source: [utf8.c:136](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L136) · [utf8.h:36](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L36)
+  Source: [utf8.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-136) · [utf8.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=en#line-36) · [LMX adapter: text.lm2:10166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10166)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_2ae203aaf4047d5e).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10298)
+- [`text\unicode\parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10209)
 
   Find next legal UTF-8 char in string
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10298):**
+  **Call shape [`parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10209):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input_len input_off input_nextoff)
@@ -1007,19 +1007,19 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [utf8.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-166)
 
-  Source: [utf8.c:156](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L156) · [utf8.h:39](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L39)
+  Source: [utf8.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-156) · [utf8.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=en#line-39) · [LMX adapter: text.lm2:10166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10166)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_8dd06372deeb00e9).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L10250)
+- [`text\unicode\parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L10161)
 
   Find previous legal UTF-8 char in string
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L10250):**
+  **Call shape [`parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L10161):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off input_prevoff)
@@ -1027,13 +1027,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [utf8.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-126)
 
-  Source: [utf8.c:117](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L117) · [utf8.h:34](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L34)
+  Source: [utf8.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-117) · [utf8.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=en#line-34) · [LMX adapter: text.lm2:10141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10141)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_a13930b2a05273c6).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L10443)
+- [`text\unicode\parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L10354)
 
   Change the document charset
 
@@ -1043,7 +1043,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   PARSERUTILS_BADENCODING if the encoding is unsupported,
   PARSERUTILS_NOMEM on memory exhaustion.
 
-  **Call shape [`parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L10443):**
+  **Call shape [`parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L10354):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_change_charset(input_stream input_enc input_source)
@@ -1058,19 +1058,19 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [inputstream.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-321)
 
-  Source: [inputstream.c:309](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L309) · [inputstream.h:174](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L174)
+  Source: [inputstream.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-309) · [inputstream.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-174) · [LMX adapter: text.lm2:10341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10341)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_b0ea4f7728cf491e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_inputstream_change_charset](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L175)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: inputstream.h:175 (libparserutils: parserutils_inputstream_change_charset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-175) · [LMX adapter: text.lm2:10341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10341)
 
-- [`text\unicode\parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L10482)
+- [`text\unicode\parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L10393)
 
   Read the document charset
 
   **Result:** Pointer to charset name (constant; do not free)
 
-  **Call shape [`parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L10482):**
+  **Call shape [`parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L10393):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_read_charset(input_stream input_source)
@@ -1085,17 +1085,17 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [inputstream.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-292)
 
-  Source: [inputstream.c:285](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L285) · [inputstream.h:171](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L171)
+  Source: [inputstream.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-285) · [inputstream.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-171) · [LMX adapter: text.lm2:10384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10384)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_b4999d551a756095).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_inputstream_read_charset](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L172)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: inputstream.h:172 (libparserutils: parserutils_inputstream_read_charset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-172) · [LMX adapter: text.lm2:10384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10384)
 
-- [`text\unicode\set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11088)
+- [`text\unicode\set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10970)
 
   Sets the grapheme breaking information for a UTF-16 input string.
 
-  **Call shape [`set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11088):**
+  **Call shape [`set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10970):**
 
   ```lm2
   text\unicode\libunibreak\set_graphemebreaks_utf16(input_s input_len input_lang input_brks)
@@ -1103,17 +1103,17 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [graphemebreak.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-348)
 
-  Source: [graphemebreak.c:335](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.c#L335) · [graphemebreak.h:64](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.h#L64)
+  Source: [graphemebreak.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-335) · [graphemebreak.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.h&lang=en#line-64) · [LMX adapter: text.lm2:10957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10957)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_bb669dd7d9c42054).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Grapheme](https://en.wikipedia.org/wiki/Grapheme) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libunibreak](https://github.com/adah1972/libunibreak)
 
-- [`text\unicode\set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11126)
+- [`text\unicode\set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11008)
 
   Sets the grapheme breaking information for a UTF-32 input string.
 
-  **Call shape [`set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11126):**
+  **Call shape [`set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11008):**
 
   ```lm2
   text\unicode\libunibreak\set_graphemebreaks_utf32(input_s input_len input_lang input_brks)
@@ -1121,17 +1121,17 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [graphemebreak.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-369)
 
-  Source: [graphemebreak.c:356](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.c#L356) · [graphemebreak.h:66](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.h#L66)
+  Source: [graphemebreak.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-356) · [graphemebreak.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.h&lang=en#line-66) · [LMX adapter: text.lm2:10995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_984d1a666f433106).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Grapheme](https://en.wikipedia.org/wiki/Grapheme) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libunibreak](https://github.com/adah1972/libunibreak)
 
-- [`text\unicode\set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11182)
+- [`text\unicode\set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11064)
 
   Sets the grapheme breaking information for a UTF-8 input string.
 
-  **Call shape [`set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11182):**
+  **Call shape [`set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11064):**
 
   ```lm2
   text\unicode\libunibreak\set_graphemebreaks_utf8(input_s input_len input_lang input_brks)
@@ -1139,7 +1139,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [graphemebreak.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-327)
 
-  Source: [graphemebreak.c:314](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.c#L314) · [graphemebreak.h:62](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/graphemebreak.h#L62)
+  Source: [graphemebreak.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-314) · [graphemebreak.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.h&lang=en#line-62) · [LMX adapter: text.lm2:11051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11051)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_b891eef88b9d3255).
 
@@ -1172,14 +1172,14 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_unibreak_graphemes.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_unibreak_graphemes.lm3&lang=en&ref=main#line-1)
 
-- [`text\unicode\ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L11034)
+- [`text\unicode\ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L10916)
 
   Gets the next Unicode character in a UTF-16 sequence. The index will be advanced to the next complete character, unless the end of string is reached in the middle of a UTF-16 surrogate pair.
 
   **Result:** the Unicode character beginning at the index; or
   #EOS if end of input is encountered
 
-  **Call shape [`ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L11034):**
+  **Call shape [`ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L10916):**
 
   ```lm2
   text\unicode\libunibreak\ub_get_next_char_utf16(input_sv input_len input_ip)
@@ -1187,20 +1187,20 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [unibreakdef.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=en#line-119)
 
-  Source: [unibreakdef.c:108](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.c#L108) · [unibreakdef.h:62](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L62)
+  Source: [unibreakdef.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=en#line-108) · [unibreakdef.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-62) · [LMX adapter: text.lm2:10904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10904)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_2853df539df9a409).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-16](https://en.wikipedia.org/wiki/UTF-16) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libunibreak: ub_get_next_char_utf16](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L62)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-16](https://en.wikipedia.org/wiki/UTF-16) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: unibreakdef.h:62 (libunibreak: ub_get_next_char_utf16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-62) · [LMX adapter: text.lm2:10904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10904)
 
-- [`text\unicode\ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L11043)
+- [`text\unicode\ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L10925)
 
   Gets the next Unicode character in a UTF-32 sequence. The index will be advanced to the next character.
 
   **Result:** the Unicode character beginning at the index; or
   #EOS if end of input is encountered
 
-  **Call shape [`ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L11043):**
+  **Call shape [`ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L10925):**
 
   ```lm2
   text\unicode\libunibreak\ub_get_next_char_utf32(input_sv input_len input_ip)
@@ -1208,20 +1208,20 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [unibreakdef.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=en#line-161)
 
-  Source: [unibreakdef.c:151](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.c#L151) · [unibreakdef.h:63](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L63)
+  Source: [unibreakdef.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=en#line-151) · [unibreakdef.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-63) · [LMX adapter: text.lm2:10904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10904)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_72611734c5fad56d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libunibreak: ub_get_next_char_utf32](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L63)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: unibreakdef.h:63 (libunibreak: ub_get_next_char_utf32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-63) · [LMX adapter: text.lm2:10904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10904)
 
-- [`text\unicode\ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L11052)
+- [`text\unicode\ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L10934)
 
   Function Prototype
 
   **Result:** the Unicode character beginning at the index; or
   #EOS if end of input is encountered
 
-  **Call shape [`ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L11052):**
+  **Call shape [`ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L10934):**
 
   ```lm2
   text\unicode\libunibreak\ub_get_next_char_utf8(input_sv input_len input_ip)
@@ -1238,11 +1238,11 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   **C implementation:** [unibreakdef.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=en#line-50)
 
-  Source: [unibreakdef.c:39](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.c#L39) · [unibreakdef.h:60](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L60)
+  Source: [unibreakdef.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=en#line-39) · [unibreakdef.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-60) · [LMX adapter: text.lm2:10904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10904)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_32e149b3ccd1c48f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libunibreak: ub_get_next_char_utf8](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L61)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: unibreakdef.h:61 (libunibreak: ub_get_next_char_utf8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-61) · [LMX adapter: text.lm2:10904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10904)
 
 <a id="example-capi_3cad491b1a01facf"></a>
 ### LMX example · `parserutils_charset_mibenum_from_name`
@@ -1251,7 +1251,7 @@ Resolve the name `UTF-8` to a numeric character set identifier. Pass the five by
 
 ```lm2
 CharsetNumber:
-    const_char_ptr: alias
+    const: @char: alias
     return: uint16_t
     run:
         size_t: length 5
@@ -1279,13 +1279,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 | `inbuf`, `outbuf`, `inbytesleft`, `cd`, `tocode`, `fromcode`, `outbytesleft`, `inbytes_left` | Input/output ranges and remaining byte counts. Iconv advances pointers and updates remaining lengths as it converts; cd retains state between chunks. |
 | `tocode`, `fromcode`, `convset`, `dst`, `codepoint` | Target/source encoding names or a converter set; dst receives an encoded code point in the corresponding helpers. |
 
-- [`text\unicode\UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L11446)
+- [`text\unicode\UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L11348)
 
   Convert a single Unicode codepoint to UTF-8.
 
   **Result:** the first byte past the newly-written UTF-8 sequence.
 
-  **Call shape [`SDL_UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L11446):**
+  **Call shape [`SDL_UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L11348):**
 
   ```lm2
   text\unicode\sdl\UCS4ToUTF8(input_codepoint input_dst)
@@ -1317,19 +1317,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [SDL_string.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-47)
 
-  Source: [SDL_stdinc.h:4063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4063) · [SDL_stdinc.h:4090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4090)
+  Source: [SDL_stdinc.h:4063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-4063) · [LMX adapter: text.lm2:11339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11339) · [SDL_stdinc.h:4090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-4090) · [LMX adapter: text.lm2:11339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11339)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_172dc0a169832184).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_UCS4ToUTF8](https://wiki.libsdl.org/SDL3/SDL_UCS4ToUTF8) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`text\unicode\iconv`](../../docs/core_catalog/bindings/text.lm2#L11432)
+- [`text\unicode\iconv`](../../docs/core_catalog/bindings/text.lm2#L11334)
 
   This function converts text between encodings, reading from and writing to a buffer.
 
   **Result:** the number of conversions on success, or a negative error code.
 
-  **Call shape [`SDL_iconv`](../../docs/core_catalog/bindings/text.lm2#L11432):**
+  **Call shape [`SDL_iconv`](../../docs/core_catalog/bindings/text.lm2#L11334):**
 
   ```lm2
   text\unicode\sdl\iconv(input_cd input_inbuf input_inbytesleft input_outbuf input_outbytesleft)
@@ -1367,19 +1367,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation — source variants:** [SDL_iconv.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_iconv.c&lang=en#line-48) · [SDL_iconv.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_iconv.c&lang=en#line-234)
 
-  Source: [SDL_stdinc.h:5853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5853) · [SDL_stdinc.h:5891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5891)
+  Source: [SDL_stdinc.h:5853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-5853) · [LMX adapter: text.lm2:11319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11319) · [SDL_stdinc.h:5891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-5891) · [LMX adapter: text.lm2:11319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11319)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9511f82395c650da).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_iconv](https://wiki.libsdl.org/SDL3/SDL_iconv) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`text\unicode\iconv_close`](../../docs/core_catalog/bindings/text.lm2#L11318)
+- [`text\unicode\iconv_close`](../../docs/core_catalog/bindings/text.lm2#L11220)
 
   This function frees a context used for character set conversion.
 
   **Result:** 0 on success, or -1 on failure.
 
-  **Call shape [`SDL_iconv_close`](../../docs/core_catalog/bindings/text.lm2#L11318):**
+  **Call shape [`SDL_iconv_close`](../../docs/core_catalog/bindings/text.lm2#L11220):**
 
   ```lm2
   text\unicode\sdl\iconv_close(input_cd)
@@ -1412,20 +1412,20 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation — source variants:** [SDL_iconv.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_iconv.c&lang=en#line-40) · [SDL_iconv.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_iconv.c&lang=en#line-779)
 
-  Source: [SDL_stdinc.h:5837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5837) · [SDL_stdinc.h:5851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5851)
+  Source: [SDL_stdinc.h:5837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-5837) · [LMX adapter: text.lm2:11213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11213) · [SDL_stdinc.h:5851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-5851) · [LMX adapter: text.lm2:11213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11213)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_994f5ea02e503ed1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_iconv_close](https://wiki.libsdl.org/SDL3/SDL_iconv_close) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`text\unicode\iconv_open`](../../docs/core_catalog/bindings/text.lm2#L11353)
+- [`text\unicode\iconv_open`](../../docs/core_catalog/bindings/text.lm2#L11255)
 
   This function allocates a context for the specified character set conversion.
 
   **Result:** a handle that must be freed with SDL_iconv_close, or
   SDL_ICONV_ERROR on failure.
 
-  **Call shape [`SDL_iconv_open`](../../docs/core_catalog/bindings/text.lm2#L11353):**
+  **Call shape [`SDL_iconv_open`](../../docs/core_catalog/bindings/text.lm2#L11255):**
 
   ```lm2
   text\unicode\sdl\iconv_open(input_tocode input_fromcode)
@@ -1446,19 +1446,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation — source variants:** [SDL_iconv.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_iconv.c&lang=en#line-35) · [SDL_iconv.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_iconv.c&lang=en#line-195)
 
-  Source: [SDL_stdinc.h:5817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5817) · [SDL_stdinc.h:5834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5834)
+  Source: [SDL_stdinc.h:5817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-5817) · [LMX adapter: text.lm2:11246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11246) · [SDL_stdinc.h:5834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-5834) · [LMX adapter: text.lm2:11246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11246)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_af0ca4df868b57ca).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_iconv_open](https://wiki.libsdl.org/SDL3/SDL_iconv_open) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`text\unicode\iconv_string`](../../docs/core_catalog/bindings/text.lm2#L11464)
+- [`text\unicode\iconv_string`](../../docs/core_catalog/bindings/text.lm2#L11366)
 
   Helper function to convert a string's encoding in one call.
 
   **Result:** a new string, converted to the new encoding, or NULL on error.
 
-  **Call shape [`SDL_iconv_string`](../../docs/core_catalog/bindings/text.lm2#L11464):**
+  **Call shape [`SDL_iconv_string`](../../docs/core_catalog/bindings/text.lm2#L11366):**
 
   ```lm2
   text\unicode\sdl\iconv_string(input_tocode input_fromcode input_inbuf input_inbytesleft)
@@ -1488,17 +1488,17 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [SDL_iconv.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_iconv.c&lang=en#line-790)
 
-  Source: [SDL_stdinc.h:5901](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5901) · [SDL_stdinc.h:5928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5928)
+  Source: [SDL_stdinc.h:5901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-5901) · [LMX adapter: text.lm2:11353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11353) · [SDL_stdinc.h:5928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-5928) · [LMX adapter: text.lm2:11353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11353)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c30d16424e8c326c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_iconv_string](https://wiki.libsdl.org/SDL3/SDL_iconv_string) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`text\unicode\xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L9709)
+- [`text\unicode\xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L9635)
 
   Convert a buffer of text from one codepage to another.
 
-  **Call shape [`apr_xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L9709):**
+  **Call shape [`apr_xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L9635):**
 
   ```lm2
   text\unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_left input_outbuf input_outbytes_left)
@@ -1522,17 +1522,17 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation — source variants:** [xlate.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-283) · [xlate.c:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-446)
 
-  Source: [apr_xlate.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L95) · [apr_xlate.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L117)
+  Source: [apr_xlate.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-95) · [LMX adapter: text.lm2:9619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9619) · [apr_xlate.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-117) · [LMX adapter: text.lm2:9619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9619)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_da7b3914d672e787).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`text\unicode\xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L9735)
+- [`text\unicode\xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L9661)
 
   Convert a single-byte character from one charset to another.
 
-  **Call shape [`apr_xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L9735):**
+  **Call shape [`apr_xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L9661):**
 
   ```lm2
   text\unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
@@ -1548,7 +1548,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation — source variants:** [xlate.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-409) · [xlate.c:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-440)
 
-  Source: [apr_xlate.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L138) · [apr_xlate.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L146)
+  Source: [apr_xlate.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-138) · [LMX adapter: text.lm2:9653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9653) · [apr_xlate.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-146) · [LMX adapter: text.lm2:9653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9653)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6b72ba506e5089df).
 
@@ -1562,13 +1562,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 | `len`, `lang`, `brks`, `maxlen` | Text length/language for boundary detection; brks receives break classes. Off/nextoff/prevoff supplies UTF-8 traversal positions; codepoint is one character. |
 | `pstr`, `wstr`, `pslen`, `start`, `dst_bytes`, `bytes`, `str_len`, `max_len` | Current string pointer/remainder, starting position or destination capacity. Names containing bytes explicitly count bytes; wstr supplies a wide string. |
 
-- [`text\unicode\StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L11478)
+- [`text\unicode\StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L11380)
 
   Decode a UTF-8 string in reverse, one Unicode codepoint at a time.
 
   **Result:** the previous Unicode codepoint in the string.
 
-  **Call shape [`SDL_StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L11478):**
+  **Call shape [`SDL_StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L11380):**
 
   ```lm2
   text\unicode\sdl\StepBackUTF8(input_start input_pstr)
@@ -1603,19 +1603,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [SDL_string.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-270)
 
-  Source: [SDL_stdinc.h:4032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4032) · [SDL_stdinc.h:4061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4061)
+  Source: [SDL_stdinc.h:4032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-4032) · [LMX adapter: text.lm2:11371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11371) · [SDL_stdinc.h:4061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-4061) · [LMX adapter: text.lm2:11371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11371)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8dce1d7a320a0bbf).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_StepBackUTF8](https://wiki.libsdl.org/SDL3/SDL_StepBackUTF8) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`text\unicode\StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L11492)
+- [`text\unicode\StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L11394)
 
   Decode a UTF-8 string, one Unicode codepoint at a time.
 
   **Result:** the first Unicode codepoint in the string.
 
-  **Call shape [`SDL_StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L11492):**
+  **Call shape [`SDL_StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L11394):**
 
   ```lm2
   text\unicode\sdl\StepUTF8(input_pstr input_pslen)
@@ -1663,7 +1663,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [SDL_string.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-259)
 
-  Source: [SDL_stdinc.h:3987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3987) · [SDL_stdinc.h:4030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4030)
+  Source: [SDL_stdinc.h:3987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-3987) · [LMX adapter: text.lm2:11385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11385) · [SDL_stdinc.h:4030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-4030) · [LMX adapter: text.lm2:11385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11385)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a6c7268f3de5929d).
 
@@ -1699,20 +1699,20 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [SDL_string.c:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-941)
 
-  Source: [SDL_stdinc.h:3092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3092) · [SDL_stdinc.h:3118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3118)
+  Source: [SDL_stdinc.h:3092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-3092) · [LMX description: platform_extra_sdl3.lmx:6388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=en#line-6388) · [SDL_stdinc.h:3118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-3118) · [LMX description: platform_extra_sdl3.lmx:6388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=en#line-6388)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f71fbcd8b02164bf).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_utf8strlcpy](https://wiki.libsdl.org/SDL3/SDL_utf8strlcpy) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`text\unicode\utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L11340)
+- [`text\unicode\utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L11242)
 
   Count the number of codepoints in a UTF-8 string.
 
   **Result:** The length (in codepoints, excluding the null terminator) of
   `src`.
 
-  **Call shape [`SDL_utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L11340):**
+  **Call shape [`SDL_utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L11242):**
 
   ```lm2
   text\unicode\sdl\utf8strlen(input_str)
@@ -1744,20 +1744,20 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [SDL_string.c:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-976)
 
-  Source: [SDL_stdinc.h:3393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3393) · [SDL_stdinc.h:3419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3419)
+  Source: [SDL_stdinc.h:3393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-3393) · [LMX adapter: text.lm2:11235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11235) · [SDL_stdinc.h:3419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-3419) · [LMX adapter: text.lm2:11235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11235)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f6833a187aa35088).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_utf8strlen](https://wiki.libsdl.org/SDL3/SDL_utf8strlen) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`text\unicode\utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L11506)
+- [`text\unicode\utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L11408)
 
   Count the number of codepoints in a UTF-8 string, up to n bytes.
 
   **Result:** The length (in codepoints, excluding the null terminator) of `src`
   but never more than `maxlen`.
 
-  **Call shape [`SDL_utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L11506):**
+  **Call shape [`SDL_utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L11408):**
 
   ```lm2
   text\unicode\sdl\utf8strnlen(input_str input_bytes)
@@ -1793,20 +1793,20 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [SDL_string.c:985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-985)
 
-  Source: [SDL_stdinc.h:3421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3421) · [SDL_stdinc.h:3452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3452)
+  Source: [SDL_stdinc.h:3421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-3421) · [LMX adapter: text.lm2:11399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11399) · [SDL_stdinc.h:3452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-3452) · [LMX adapter: text.lm2:11399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11399)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_04c99759c8a1ec7c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_utf8strnlen](https://wiki.libsdl.org/SDL3/SDL_utf8strnlen) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`text\unicode\wcslen`](../../docs/core_catalog/bindings/text.lm2#L11412)
+- [`text\unicode\wcslen`](../../docs/core_catalog/bindings/text.lm2#L11314)
 
   This works exactly like wcslen() but doesn't require access to a C runtime.
 
   **Result:** the length (in wchar_t values, excluding the null terminator) of
   `wstr`.
 
-  **Call shape [`SDL_wcslen`](../../docs/core_catalog/bindings/text.lm2#L11412):**
+  **Call shape [`SDL_wcslen`](../../docs/core_catalog/bindings/text.lm2#L11314):**
 
   ```lm2
   text\unicode\sdl\wcslen(input_wstr)
@@ -1849,20 +1849,20 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [SDL_string.c:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-750)
 
-  Source: [SDL_stdinc.h:2693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2693) · [SDL_stdinc.h:2718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2718)
+  Source: [SDL_stdinc.h:2693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2693) · [LMX adapter: text.lm2:11307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11307) · [SDL_stdinc.h:2718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2718) · [LMX adapter: text.lm2:11307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11307)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f96eeef53aa2484b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_wcslen](https://wiki.libsdl.org/SDL3/SDL_wcslen) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`text\unicode\wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L11580)
+- [`text\unicode\wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L11482)
 
   This works exactly like wcsnlen() but doesn't require access to a C runtime.
 
   **Result:** the length (in wide characters, excluding the null terminator) of
   `wstr` but never more than `maxlen`.
 
-  **Call shape [`SDL_wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L11580):**
+  **Call shape [`SDL_wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L11482):**
 
   ```lm2
   text\unicode\sdl\wcsnlen(input_wstr input_maxlen)
@@ -1895,33 +1895,33 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [SDL_string.c:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-763)
 
-  Source: [SDL_stdinc.h:2720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2720) · [SDL_stdinc.h:2749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2749)
+  Source: [SDL_stdinc.h:2720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2720) · [LMX adapter: text.lm2:11473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11473) · [SDL_stdinc.h:2749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2749) · [LMX adapter: text.lm2:11473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11473)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_91eb041f35d1f136).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_wcsnlen](https://wiki.libsdl.org/SDL3/SDL_wcsnlen) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`text\unicode\utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L9986)
+- [`text\unicode\utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L9917)
 
-  **Call shape [`gb_utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L9986):**
+  **Call shape [`gb_utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L9917):**
 
   ```lm2
   text\unicode\gb\utf8_codepoint_size(input_str input_str_len)
   ```
 
-  **Implementation in header:** [gb.h:6958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6958)
+  **Implementation in header:** [gb.h:6958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6958) · [LMX adapter: text.lm2:9910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9910)
 
-  Source: [gb.h:1414](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1414)
+  Source: [gb.h:1414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1414) · [LMX adapter: text.lm2:9910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9910)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b6b84074b4d9a383).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_utf8_codepoint_size](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1414)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1414 (gb: gb_utf8_codepoint_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1414) · [LMX adapter: text.lm2:9910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9910)
 
-- [`text\unicode\utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L10023)
+- [`text\unicode\utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L9954)
 
   /////////////////////////////////////////////////////////////
 
-  **Call shape [`gb_utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L10023):**
+  **Call shape [`gb_utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L9954):**
 
   ```lm2
   text\unicode\gb\utf8_strlen(input_str)
@@ -1936,35 +1936,35 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   </details>
 
-  **Implementation in header:** [gb.h:6115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6115)
+  **Implementation in header:** [gb.h:6115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6115) · [LMX adapter: text.lm2:9948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9948)
 
-  Source: [gb.h:1396](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1396) · [gb.h:1403](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1403)
+  Source: [gb.h:1396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1396) · [LMX adapter: text.lm2:9948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9948) · [gb.h:1403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1403) · [LMX adapter: text.lm2:9948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9948)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_842915c2c0b900ee).
 
-  **Further reading:** [DevDocs: strlen (related C operation)](https://devdocs.io/c/string/byte/strlen) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_utf8_strlen](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1403)
+  **Further reading:** [DevDocs: strlen (related C operation)](https://devdocs.io/c/string/byte/strlen) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1403 (gb: gb_utf8_strlen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1403) · [LMX adapter: text.lm2:9948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9948)
 
-- [`text\unicode\utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L9975)
+- [`text\unicode\utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L9906)
 
-  **Call shape [`gb_utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L9975):**
+  **Call shape [`gb_utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L9906):**
 
   ```lm2
   text\unicode\gb\utf8_strnlen(input_str input_max_len)
   ```
 
-  **Implementation in header:** [gb.h:6131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6131)
+  **Implementation in header:** [gb.h:6131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6131) · [LMX adapter: text.lm2:9899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9899)
 
-  Source: [gb.h:1404](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1404)
+  Source: [gb.h:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1404) · [LMX adapter: text.lm2:9899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9899)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9ca4fb80693dddb9).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: gb: gb_utf8_strnlen](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1404)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1404 (gb: gb_utf8_strnlen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1404) · [LMX adapter: text.lm2:9899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9899)
 
-- [`text\unicode\set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11192)
+- [`text\unicode\set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11074)
 
   Sets the line breaking information for a UTF-8 input string.
 
-  **Call shape [`set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11192):**
+  **Call shape [`set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11074):**
 
   ```lm2
   text\unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_brks)
@@ -1979,20 +1979,20 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [linebreak.c:1545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1545)
 
-  Source: [linebreak.c:1534](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1534) · [linebreak.h:66](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L66)
+  Source: [linebreak.c:1534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1534) · [linebreak.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-66) · [LMX adapter: text.lm2:11051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11051)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_ca52386c878ed1f0).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libunibreak: set_linebreaks_utf8](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L66)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: linebreak.h:66 (libunibreak: set_linebreaks_utf8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-66) · [LMX adapter: text.lm2:11051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11051)
 
-- [`text\unicode\set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L11165)
+- [`text\unicode\set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L11047)
 
   Sets the line breaking information for a UTF-8 input string.
 
   **Result:** The number of entries in brks filled. This is equal to
   the number of code-points in the source string.
 
-  **Call shape [`set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L11165):**
+  **Call shape [`set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L11047):**
 
   ```lm2
   text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len input_lang input_brks)
@@ -2007,17 +2007,17 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [linebreak.c:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1568)
 
-  Source: [linebreak.c:1555](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1555) · [linebreak.h:72](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L72)
+  Source: [linebreak.c:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1555) · [linebreak.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-72) · [LMX adapter: text.lm2:11033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11033)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_db82fc500e67e2c2).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libunibreak: set_linebreaks_utf8_per_code_point](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L72)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: linebreak.h:72 (libunibreak: set_linebreaks_utf8_per_code_point)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-72) · [LMX adapter: text.lm2:11033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11033)
 
-- [`text\unicode\set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11202)
+- [`text\unicode\set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11084)
 
   Sets the word breaking information for a UTF-8 input string.
 
-  **Call shape [`set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11202):**
+  **Call shape [`set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11084):**
 
   ```lm2
   text\unicode\libunibreak\set_wordbreaks_utf8(input_s input_len input_lang input_brks)
@@ -2025,11 +2025,11 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [wordbreak.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-477)
 
-  Source: [wordbreak.c:467](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.c#L467) · [wordbreak.h:65](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.h#L65)
+  Source: [wordbreak.c:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-467) · [wordbreak.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=en#line-65) · [LMX adapter: text.lm2:11051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11051)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_970608ec0995ecb6).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libunibreak: set_wordbreaks_utf8](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.h#L65)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: wordbreak.h:65 (libunibreak: set_wordbreaks_utf8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=en#line-65) · [LMX adapter: text.lm2:11051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11051)
 
 ### Stream buffers and vectors
 
@@ -2037,13 +2037,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 | --- | --- |
 | `buffer`, `stream`, `vector`, `len`, `data`, `offset`, `length`, `ptr` | A stream buffer/vector and appended data/length. Item_size sets element size and chunk_size allocation growth; enc/csdetect controls encoding detection. |
 
-- [`text\unicode\parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L10342)
+- [`text\unicode\parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L10253)
 
   Append data to a memory buffer
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-  **Call shape [`parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L10342):**
+  **Call shape [`parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L10253):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_buffer_append(input_buffer input_data input_len)
@@ -2051,11 +2051,11 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [buffer.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-120)
 
-  Source: [buffer.c:112](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L112) · [buffer.h:31](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L31)
+  Source: [buffer.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-112) · [buffer.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-31) · [LMX adapter: text.lm2:10242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10242)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_d21de8e81c08d6f6).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_buffer_append](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L31)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: buffer.h:31 (libparserutils: parserutils_buffer_append)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-31) · [LMX adapter: text.lm2:10242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10242)
 
 - [`text\unicode\parserutils_buffer_appendv`](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_1e156a884096905a)
 
@@ -2063,13 +2063,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [buffer.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-144)
 
-  Source: [buffer.h:33](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L33) · [buffer.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libparserutils/src/utils/buffer.c#L139)
+  Source: [buffer.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-33) · [LMX description: netsurf_extra_libparserutils.lmx:46](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetsurf_extra_libparserutils.lmx&lang=en#line-46) · [buffer.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-139)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_1e156a884096905a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_buffer_appendv](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L33)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: buffer.h:33 (libparserutils: parserutils_buffer_appendv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-33) · [LMX description: netsurf_extra_libparserutils.lmx:46](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetsurf_extra_libparserutils.lmx&lang=en#line-46)
 
-- [`text\unicode\parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L10870)
+- [`text\unicode\parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L10782)
 
   Create a memory buffer
 
@@ -2077,7 +2077,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   PARSERUTILS_BADPARM on bad parameters,
   PARSERUTILS_NOMEM on memory exhausion
 
-  **Call shape [`parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L10870):**
+  **Call shape [`parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L10782):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_buffer_create(input_buffer)
@@ -2085,19 +2085,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [buffer.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-23)
 
-  Source: [buffer.c:15](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L15) · [buffer.h:28](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L28)
+  Source: [buffer.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-15) · [buffer.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-28) · [LMX adapter: text.lm2:10775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10775)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_a69a57eb940bae13).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_buffer_create](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L28)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: buffer.h:28 (libparserutils: parserutils_buffer_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-28) · [LMX adapter: text.lm2:10775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10775)
 
-- [`text\unicode\parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L10766)
+- [`text\unicode\parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L10677)
 
   Destroy a memory buffer
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L10766):**
+  **Call shape [`parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L10677):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_buffer_destroy(input_buffer)
@@ -2105,19 +2105,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [buffer.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-55)
 
-  Source: [buffer.c:49](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L49) · [buffer.h:29](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L29)
+  Source: [buffer.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-49) · [buffer.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-29) · [LMX adapter: text.lm2:10670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10670)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_b619cbe29f2671f5).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_buffer_destroy](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L29)
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: buffer.h:29 (libparserutils: parserutils_buffer_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-29) · [LMX adapter: text.lm2:10670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10670)
 
-- [`text\unicode\parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L10376)
+- [`text\unicode\parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L10287)
 
   Discard a section of a memory buffer
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-  **Call shape [`parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L10376):**
+  **Call shape [`parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L10287):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_buffer_discard(input_buffer input_offset input_len)
@@ -2125,19 +2125,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [buffer.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-208)
 
-  Source: [buffer.c:200](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L200) · [buffer.h:37](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L37)
+  Source: [buffer.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-200) · [buffer.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-37) · [LMX adapter: text.lm2:10276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10276)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_10d0a5d1797e2861).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_buffer_discard](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L37)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: buffer.h:37 (libparserutils: parserutils_buffer_discard)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-37) · [LMX adapter: text.lm2:10276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10276)
 
-- [`text\unicode\parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L10773)
+- [`text\unicode\parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L10684)
 
   Extend the amount of space allocated for a memory buffer
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-  **Call shape [`parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L10773):**
+  **Call shape [`parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L10684):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_buffer_grow(input_buffer)
@@ -2145,19 +2145,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [buffer.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-235)
 
-  Source: [buffer.c:229](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L229) · [buffer.h:40](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L40)
+  Source: [buffer.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-229) · [buffer.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-40) · [LMX adapter: text.lm2:10670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10670)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_cb8a4a9f70641602).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_buffer_grow](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L40)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: buffer.h:40 (libparserutils: parserutils_buffer_grow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-40) · [LMX adapter: text.lm2:10670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10670)
 
-- [`text\unicode\parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L10360)
+- [`text\unicode\parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L10271)
 
   Insert data into a memory buffer
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L10360):**
+  **Call shape [`parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L10271):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_buffer_insert(input_buffer input_offset input_data input_len)
@@ -2165,15 +2165,15 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [buffer.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-175)
 
-  Source: [buffer.c:166](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L166) · [buffer.h:35](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L35)
+  Source: [buffer.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-166) · [buffer.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-35) · [LMX adapter: text.lm2:10258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10258)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_acf24a41f17c67d9).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_buffer_insert](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L35)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: buffer.h:35 (libparserutils: parserutils_buffer_insert)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-35) · [LMX adapter: text.lm2:10258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10258)
 
-- [`text\unicode\parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L10778)
+- [`text\unicode\parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L10690)
 
-  **Call shape [`parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L10778):**
+  **Call shape [`parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L10690):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
@@ -2181,37 +2181,37 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [buffer.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-249)
 
-  Source: [buffer.h:42](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L42)
+  Source: [buffer.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-42) · [LMX adapter: text.lm2:10670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10670)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_93d408d1105e17fa).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_buffer_randomise](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L42)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: buffer.h:42 (libparserutils: parserutils_buffer_randomise)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=en#line-42) · [LMX adapter: text.lm2:10670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10670)
 
-- [`text\unicode\parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L10494)
+- [`text\unicode\parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L10405)
 
   Advance the stream's current position
 
-  **Call shape [`parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L10494):**
+  **Call shape [`parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L10405):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_advance(input_stream input_bytes)
   ```
 
-  **Implementation in header:** [inputstream.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-151)
+  **Implementation in header:** [inputstream.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-151) · [LMX adapter: text.lm2:10398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10398)
 
-  Source: [inputstream.h:145](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L145) · [inputstream.h:151](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L151)
+  Source: [inputstream.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-145) · [LMX adapter: text.lm2:10398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10398) · [inputstream.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-151) · [LMX adapter: text.lm2:10398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10398)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_2c34957c0bb6eecd).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_inputstream_advance](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L151)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: inputstream.h:151 (libparserutils: parserutils_inputstream_advance)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-151) · [LMX adapter: text.lm2:10398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10398)
 
-- [`text\unicode\parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L10459)
+- [`text\unicode\parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L10370)
 
   Append data to an input stream
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L10459):**
+  **Call shape [`parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L10370):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_append(input_stream input_data input_len)
@@ -2219,13 +2219,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [inputstream.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-169)
 
-  Source: [inputstream.c:161](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L161) · [inputstream.h:56](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L56)
+  Source: [inputstream.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-161) · [inputstream.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-56) · [LMX adapter: text.lm2:10359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10359)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_7942889af8a252d3).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_inputstream_append](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L57)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: inputstream.h:57 (libparserutils: parserutils_inputstream_append)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-57) · [LMX adapter: text.lm2:10359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10359)
 
-- [`text\unicode\parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L10150)
+- [`text\unicode\parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L10061)
 
   Create an input stream
 
@@ -2238,7 +2238,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   (i.e. the default fallback encoding). Beyond this, no further
   interpretation is made upon the encoding source.
 
-  **Call shape [`parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L10150):**
+  **Call shape [`parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L10061):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_create(input_enc input_encsrc input_csdetect input_stream)
@@ -2246,19 +2246,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [inputstream.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-59)
 
-  Source: [inputstream.c:43](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L43) · [inputstream.h:48](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L48)
+  Source: [inputstream.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-43) · [inputstream.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-48) · [LMX adapter: text.lm2:10045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10045)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_4df13508fa7c1813).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_inputstream_create](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L49)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: inputstream.h:49 (libparserutils: parserutils_inputstream_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-49) · [LMX adapter: text.lm2:10045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10045)
 
-- [`text\unicode\parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L10809)
+- [`text\unicode\parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L10721)
 
   Destroy an input stream
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L10809):**
+  **Call shape [`parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L10721):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
@@ -2266,19 +2266,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [inputstream.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-144)
 
-  Source: [inputstream.c:138](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L138) · [inputstream.h:52](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L52)
+  Source: [inputstream.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-138) · [inputstream.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-52) · [LMX adapter: text.lm2:10714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10714)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_9cf443765e870cef).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_inputstream_destroy](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L53)
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: inputstream.h:53 (libparserutils: parserutils_inputstream_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-53) · [LMX adapter: text.lm2:10714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10714)
 
-- [`text\unicode\parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L10468)
+- [`text\unicode\parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L10379)
 
   Insert data into stream at current location
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L10468):**
+  **Call shape [`parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L10379):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_insert(input_stream input_data input_len)
@@ -2286,13 +2286,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [inputstream.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-195)
 
-  Source: [inputstream.c:187](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L187) · [inputstream.h:60](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L60)
+  Source: [inputstream.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-187) · [inputstream.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-60) · [LMX adapter: text.lm2:10359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10359)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_935aadb691a208c5).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_inputstream_insert](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L61)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: inputstream.h:61 (libparserutils: parserutils_inputstream_insert)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-61) · [LMX adapter: text.lm2:10359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10359)
 
-- [`text\unicode\parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L10517)
+- [`text\unicode\parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L10428)
 
   Look at the character in the stream that starts at offset bytes from the cursor
 
@@ -2309,21 +2309,21 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   the data pointed to. Thus, any attempt to dereference the pointer after
   advancing past the data it points to is a bug.
 
-  **Call shape [`parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L10517):**
+  **Call shape [`parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L10428):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_peek(input_stream input_offset input_ptr input_length)
   ```
 
-  **Implementation in header:** [inputstream.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-91)
+  **Implementation in header:** [inputstream.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-91) · [LMX adapter: text.lm2:10410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10410)
 
-  Source: [inputstream.h:70](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L70) · [inputstream.h:91](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L91)
+  Source: [inputstream.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-70) · [LMX adapter: text.lm2:10410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10410) · [inputstream.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-91) · [LMX adapter: text.lm2:10410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10410)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_4a25dca357aa3913).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_inputstream_peek](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L91)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: inputstream.h:91 (libparserutils: parserutils_inputstream_peek)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-91) · [LMX adapter: text.lm2:10410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10410)
 
-- [`text\unicode\parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L10532)
+- [`text\unicode\parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L10443)
 
   Slow form of css_inputstream_peek.
 
@@ -2340,7 +2340,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   the data pointed to. Thus, any attempt to dereference the pointer after
   advancing past the data it points to is a bug.
 
-  **Call shape [`parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L10532):**
+  **Call shape [`parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L10443):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input_offset input_ptr input_length)
@@ -2356,19 +2356,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [inputstream.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-232)
 
-  Source: [inputstream.c:211](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L211) · [inputstream.h:65](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L65)
+  Source: [inputstream.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-211) · [inputstream.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-65) · [LMX adapter: text.lm2:10410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10410)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_b79a2aa160f8aa4c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_inputstream_peek_slow](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L66)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: inputstream.h:66 (libparserutils: parserutils_inputstream_peek_slow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-66) · [LMX adapter: text.lm2:10410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10410)
 
-- [`text\unicode\parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L10574)
+- [`text\unicode\parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L10485)
 
   Append an item to the vector
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L10574):**
+  **Call shape [`parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L10485):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_append(input_vector input_item)
@@ -2376,19 +2376,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [vector.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-87)
 
-  Source: [vector.c:80](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L80) · [vector.h:28](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L28)
+  Source: [vector.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-80) · [vector.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-28) · [LMX adapter: text.lm2:10476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10476)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_711ead8bf76592cd).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_vector_append](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L28)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: vector.h:28 (libparserutils: parserutils_vector_append)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-28) · [LMX adapter: text.lm2:10476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10476)
 
-- [`text\unicode\parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L10844)
+- [`text\unicode\parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L10756)
 
   Clear a vector
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-  **Call shape [`parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L10844):**
+  **Call shape [`parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L10756):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_clear(input_vector)
@@ -2396,13 +2396,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [vector.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-136)
 
-  Source: [vector.c:130](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L130) · [vector.h:30](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L30)
+  Source: [vector.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-130) · [vector.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-30) · [LMX adapter: text.lm2:10749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10749)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_184c390952db5836).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_vector_clear](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L30)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: vector.h:30 (libparserutils: parserutils_vector_clear)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-30) · [LMX adapter: text.lm2:10749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10749)
 
-- [`text\unicode\parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L10620)
+- [`text\unicode\parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L10531)
 
   Create a vector
 
@@ -2410,7 +2410,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   PARSERUTILS_BADPARM on bad parameters,
   PARSERUTILS_NOMEM on memory exhaustion
 
-  **Call shape [`parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L10620):**
+  **Call shape [`parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L10531):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_create(input_item_size input_chunk_size input_vector)
@@ -2418,19 +2418,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [vector.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-35)
 
-  Source: [vector.c:25](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L25) · [vector.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L24)
+  Source: [vector.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-25) · [vector.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-24) · [LMX adapter: text.lm2:10520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10520)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_08a182e582fef122).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_vector_create](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L24)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: vector.h:24 (libparserutils: parserutils_vector_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-24) · [LMX adapter: text.lm2:10520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10520)
 
-- [`text\unicode\parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L10851)
+- [`text\unicode\parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L10763)
 
   Destroy a vector instance
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-  **Call shape [`parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L10851):**
+  **Call shape [`parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L10763):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_destroy(input_vector)
@@ -2438,19 +2438,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [vector.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-69)
 
-  Source: [vector.c:63](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L63) · [vector.h:26](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L26)
+  Source: [vector.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-63) · [vector.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-26) · [LMX adapter: text.lm2:10749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10749)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_74e0c63baae83f74).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_vector_destroy](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L26)
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: vector.h:26 (libparserutils: parserutils_vector_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-26) · [LMX adapter: text.lm2:10749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10749)
 
-- [`text\unicode\parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L10588)
+- [`text\unicode\parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L10499)
 
   Acquire the length (in items) of the vector.
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L10588):**
+  **Call shape [`parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L10499):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_get_length(input_vector input_length)
@@ -2474,19 +2474,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [vector.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-175)
 
-  Source: [vector.c:168](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L168) · [vector.h:32](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L32)
+  Source: [vector.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-168) · [vector.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-32) · [LMX adapter: text.lm2:10490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10490)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_8c0aae38811a975b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_vector_get_length](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L32)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: vector.h:32 (libparserutils: parserutils_vector_get_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-32) · [LMX adapter: text.lm2:10490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10490)
 
-- [`text\unicode\parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L10312)
+- [`text\unicode\parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L10223)
 
   Peek at an item in a vector
 
   **Result:** Pointer to item, or NULL if no more
 
-  **Call shape [`parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L10312):**
+  **Call shape [`parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L10223):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_peek(input_vector input_ctx)
@@ -2494,19 +2494,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [vector.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-223)
 
-  Source: [vector.c:216](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L216) · [vector.h:36](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L36)
+  Source: [vector.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-216) · [vector.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-36) · [LMX adapter: text.lm2:10214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10214)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_ab370ec5422c0da5).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_vector_peek](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L36)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: vector.h:36 (libparserutils: parserutils_vector_peek)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-36) · [LMX adapter: text.lm2:10214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10214)
 
-- [`text\unicode\parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L10858)
+- [`text\unicode\parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L10770)
 
   Remove the last item from a vector
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L10858):**
+  **Call shape [`parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L10770):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_remove_last(input_vector)
@@ -2514,11 +2514,11 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [vector.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-155)
 
-  Source: [vector.c:149](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L149) · [vector.h:31](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L31)
+  Source: [vector.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-149) · [vector.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-31) · [LMX adapter: text.lm2:10749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10749)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_185e653fa767d1be).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils: parserutils_vector_remove_last](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L31)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: vector.h:31 (libparserutils: parserutils_vector_remove_last)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=en#line-31) · [LMX adapter: text.lm2:10749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10749)
 
 ### Wide strings and supporting operations
 
@@ -2528,7 +2528,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 | `len`, `lang`, `codepoint`, `brks`, `maxlen`, `count` | Text length/language for boundary detection; brks receives break classes. Off/nextoff/prevoff supplies UTF-8 traversal positions; codepoint is one character. |
 | `stack`, `maxlen`, `item`, `str1`, `str2`, `haystack`, `needle`, `wstr` | An element stack, wide strings for comparison/search or numeric parsing settings. Endp receives the number’s end; topage/frompage selects code pages. |
 
-- [`text\unicode\wcscmp`](../../docs/core_catalog/bindings/text.lm2#L11390)
+- [`text\unicode\wcscmp`](../../docs/core_catalog/bindings/text.lm2#L11292)
 
   Compare two null-terminated wide strings.
 
@@ -2536,7 +2536,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   str1 is "greater than" str2, and zero if the strings match
   exactly.
 
-  **Call shape [`SDL_wcscmp`](../../docs/core_catalog/bindings/text.lm2#L11390):**
+  **Call shape [`SDL_wcscmp`](../../docs/core_catalog/bindings/text.lm2#L11292):**
 
   ```lm2
   text\unicode\sdl\wcscmp(input_str1 input_str2)
@@ -2557,19 +2557,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [SDL_string.c:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-840)
 
-  Source: [SDL_stdinc.h:2870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2870) · [SDL_stdinc.h:2887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2887)
+  Source: [SDL_stdinc.h:2870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2870) · [LMX adapter: text.lm2:11273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11273) · [SDL_stdinc.h:2887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2887) · [LMX adapter: text.lm2:11273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11273)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f4a78867c528b5a7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_wcscmp](https://wiki.libsdl.org/SDL3/SDL_wcscmp) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`text\unicode\wcsdup`](../../docs/core_catalog/bindings/text.lm2#L11401)
+- [`text\unicode\wcsdup`](../../docs/core_catalog/bindings/text.lm2#L11303)
 
   Allocate a copy of a wide string.
 
   **Result:** a pointer to the newly-allocated wide string.
 
-  **Call shape [`SDL_wcsdup`](../../docs/core_catalog/bindings/text.lm2#L11401):**
+  **Call shape [`SDL_wcsdup`](../../docs/core_catalog/bindings/text.lm2#L11303):**
 
   ```lm2
   text\unicode\sdl\wcsdup(input_wstr)
@@ -2592,7 +2592,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [SDL_string.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-805)
 
-  Source: [SDL_stdinc.h:2807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2807) · [SDL_stdinc.h:2823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2823)
+  Source: [SDL_stdinc.h:2807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2807) · [LMX adapter: text.lm2:11296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11296) · [SDL_stdinc.h:2823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2823) · [LMX adapter: text.lm2:11296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11296)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_00adf299d92645d6).
 
@@ -2629,7 +2629,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [SDL_string.c:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-791)
 
-  Source: [SDL_stdinc.h:2778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2778) · [SDL_stdinc.h:2805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2805)
+  Source: [SDL_stdinc.h:2778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2778) · [LMX description: platform_extra_sdl3.lmx:6399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=en#line-6399) · [SDL_stdinc.h:2805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2805) · [LMX description: platform_extra_sdl3.lmx:6399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=en#line-6399)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b6bdd411022220bd).
 
@@ -2665,13 +2665,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [SDL_string.c:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-776)
 
-  Source: [SDL_stdinc.h:2751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2751) · [SDL_stdinc.h:2776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2776)
+  Source: [SDL_stdinc.h:2751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2751) · [LMX description: platform_extra_sdl3.lmx:6401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=en#line-6401) · [SDL_stdinc.h:2776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2776) · [LMX description: platform_extra_sdl3.lmx:6401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=en#line-6401)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5a93a0f7c9fda842).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_wcslcpy](https://wiki.libsdl.org/SDL3/SDL_wcslcpy) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`text\unicode\wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L11548)
+- [`text\unicode\wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L11450)
 
   Compare two wide strings up to a number of wchar_t values.
 
@@ -2679,7 +2679,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   str1 is "greater than" str2, and zero if the strings match
   exactly.
 
-  **Call shape [`SDL_wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L11548):**
+  **Call shape [`SDL_wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L11450):**
 
   ```lm2
   text\unicode\sdl\wcsncmp(input_str1 input_str2 input_maxlen)
@@ -2711,20 +2711,20 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [SDL_string.c:856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-856)
 
-  Source: [SDL_stdinc.h:2889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2889) · [SDL_stdinc.h:2918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2918)
+  Source: [SDL_stdinc.h:2889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2889) · [LMX adapter: text.lm2:11428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11428) · [SDL_stdinc.h:2918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2918) · [LMX adapter: text.lm2:11428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11428)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_147056fcd3402bff).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_wcsncmp](https://wiki.libsdl.org/SDL3/SDL_wcsncmp) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`text\unicode\wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L11522)
+- [`text\unicode\wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L11424)
 
   Search a wide string, up to n wide chars, for the first instance of a specific substring.
 
   **Result:** a pointer to the first instance of `needle` in the string, or NULL
   if not found.
 
-  **Call shape [`SDL_wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L11522):**
+  **Call shape [`SDL_wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L11424):**
 
   ```lm2
   text\unicode\sdl\wcsnstr(input_haystack input_needle input_maxlen)
@@ -2749,20 +2749,20 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [SDL_string.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-815)
 
-  Source: [SDL_stdinc.h:2845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2845) · [SDL_stdinc.h:2868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2868)
+  Source: [SDL_stdinc.h:2845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2845) · [LMX adapter: text.lm2:11413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11413) · [SDL_stdinc.h:2868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2868) · [LMX adapter: text.lm2:11413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11413)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_97897331e4104cd3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_wcsnstr](https://wiki.libsdl.org/SDL3/SDL_wcsnstr) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`text\unicode\wcsstr`](../../docs/core_catalog/bindings/text.lm2#L11367)
+- [`text\unicode\wcsstr`](../../docs/core_catalog/bindings/text.lm2#L11269)
 
   Search a wide string for the first instance of a specific substring.
 
   **Result:** a pointer to the first instance of `needle` in the string, or NULL
   if not found.
 
-  **Call shape [`SDL_wcsstr`](../../docs/core_catalog/bindings/text.lm2#L11367):**
+  **Call shape [`SDL_wcsstr`](../../docs/core_catalog/bindings/text.lm2#L11269):**
 
   ```lm2
   text\unicode\sdl\wcsstr(input_haystack input_needle)
@@ -2785,19 +2785,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [SDL_string.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-831)
 
-  Source: [SDL_stdinc.h:2825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2825) · [SDL_stdinc.h:2843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2843)
+  Source: [SDL_stdinc.h:2825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2825) · [LMX adapter: text.lm2:11260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11260) · [SDL_stdinc.h:2843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2843) · [LMX adapter: text.lm2:11260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11260)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ef21f7e5b5e7854a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_wcsstr](https://wiki.libsdl.org/SDL3/SDL_wcsstr) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`text\unicode\wcstol`](../../docs/core_catalog/bindings/text.lm2#L11566)
+- [`text\unicode\wcstol`](../../docs/core_catalog/bindings/text.lm2#L11468)
 
   Parse a `long` from a wide string.
 
   **Result:** the parsed `long`, or 0 if no number could be parsed.
 
-  **Call shape [`SDL_wcstol`](../../docs/core_catalog/bindings/text.lm2#L11566):**
+  **Call shape [`SDL_wcstol`](../../docs/core_catalog/bindings/text.lm2#L11468):**
 
   ```lm2
   text\unicode\sdl\wcstol(input_str input_endp input_base)
@@ -2822,17 +2822,17 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [SDL_string.c:912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-912)
 
-  Source: [SDL_stdinc.h:2992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2992) · [SDL_stdinc.h:3017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3017)
+  Source: [SDL_stdinc.h:2992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-2992) · [LMX adapter: text.lm2:11455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11455) · [SDL_stdinc.h:3017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-3017) · [LMX adapter: text.lm2:11455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11455)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dbfe64c20694616d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_wcstol](https://wiki.libsdl.org/SDL3/SDL_wcstol) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`text\unicode\xlate_close`](../../docs/core_catalog/bindings/text.lm2#L9763)
+- [`text\unicode\xlate_close`](../../docs/core_catalog/bindings/text.lm2#L9689)
 
   Close a codepage translation handle.
 
-  **Call shape [`apr_xlate_close`](../../docs/core_catalog/bindings/text.lm2#L9763):**
+  **Call shape [`apr_xlate_close`](../../docs/core_catalog/bindings/text.lm2#L9689):**
 
   ```lm2
   text\unicode\apr_util\xlate_close(input_convset)
@@ -2848,17 +2848,17 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation — source variants:** [xlate.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-420) · [xlate.c:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-455)
 
-  Source: [apr_xlate.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L149) · [apr_xlate.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L156)
+  Source: [apr_xlate.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-149) · [LMX adapter: text.lm2:9683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9683) · [apr_xlate.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-156) · [LMX adapter: text.lm2:9683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9683)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_9754210f03d3130e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`text\unicode\xlate_open`](../../docs/core_catalog/bindings/text.lm2#L9752)
+- [`text\unicode\xlate_open`](../../docs/core_catalog/bindings/text.lm2#L9678)
 
   Set up for converting text from one charset to another.
 
-  **Call shape [`apr_xlate_open`](../../docs/core_catalog/bindings/text.lm2#L9752):**
+  **Call shape [`apr_xlate_open`](../../docs/core_catalog/bindings/text.lm2#L9678):**
 
   ```lm2
   text\unicode\apr_util\xlate_open(input_convset input_topage input_frompage input_pool)
@@ -2887,17 +2887,17 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation — source variants:** [xlate.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-198) · [xlate.c:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-427)
 
-  Source: [apr_xlate.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L41) · [apr_xlate.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L66)
+  Source: [apr_xlate.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-41) · [LMX adapter: text.lm2:9666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9666) · [apr_xlate.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-66) · [LMX adapter: text.lm2:9666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9666)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3adafe90012d66e6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`text\unicode\xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L9722)
+- [`text\unicode\xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L9648)
 
   Find out whether or not the specified conversion is single-byte-only.
 
-  **Call shape [`apr_xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L9722):**
+  **Call shape [`apr_xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L9648):**
 
   ```lm2
   text\unicode\apr_util\xlate_sb_get(input_convset input_onoff)
@@ -2913,17 +2913,17 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation — source variants:** [xlate.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-277) · [xlate.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-435)
 
-  Source: [apr_xlate.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L84) · [apr_xlate.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L93)
+  Source: [apr_xlate.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-84) · [LMX adapter: text.lm2:9640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9640) · [apr_xlate.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-93) · [LMX adapter: text.lm2:9640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9640)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_26558b64b2b7c8b6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`text\unicode\init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L11251)
+- [`text\unicode\init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L11133)
 
   Does nothing. This is kept for binary compatibility.
 
-  **Call shape [`init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L11251):**
+  **Call shape [`init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L11133):**
 
   ```lm2
   text\unicode\libunibreak\init_linebreak()
@@ -2931,17 +2931,17 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [linebreak.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-548)
 
-  Source: [linebreak.c:545](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L545) · [linebreak.h:65](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L65)
+  Source: [linebreak.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-545) · [linebreak.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-65) · [LMX adapter: text.lm2:11122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11122)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_d24606064a58768e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libunibreak: init_linebreak](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L65)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: linebreak.h:65 (libunibreak: init_linebreak)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-65) · [LMX adapter: text.lm2:11122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11122)
 
-- [`text\unicode\init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L11257)
+- [`text\unicode\init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L11139)
 
   Initializes the wordbreak internals. It currently does nothing, but it may in the future.
 
-  **Call shape [`init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L11257):**
+  **Call shape [`init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L11139):**
 
   ```lm2
   text\unicode\libunibreak\init_wordbreak()
@@ -2949,20 +2949,20 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [wordbreak.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-63)
 
-  Source: [wordbreak.c:59](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.c#L59) · [wordbreak.h:64](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.h#L64)
+  Source: [wordbreak.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-59) · [wordbreak.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=en#line-64) · [LMX adapter: text.lm2:11122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11122)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_4de5968266451706).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libunibreak: init_wordbreak](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.h#L64)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: wordbreak.h:64 (libunibreak: init_wordbreak)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=en#line-64) · [LMX adapter: text.lm2:11122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11122)
 
-- [`text\unicode\is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L11236)
+- [`text\unicode\is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L11118)
 
   Tells whether a line break can occur between two Unicode characters. This is a wrapper function to expose a simple interface. Generally speaking, it is better to use #set_linebreaks_utf32 instead, since complicated cases involving combining marks, spaces, etc. cannot be correctly processed.
 
   **Result:** one of #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK,
   #LINEBREAK_NOBREAK, or #LINEBREAK_INSIDEACHAR
 
-  **Call shape [`is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L11236):**
+  **Call shape [`is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L11118):**
 
   ```lm2
   text\unicode\libunibreak\is_line_breakable(input_char1 input_char2 input_lang)
@@ -2970,15 +2970,15 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [linebreak.c:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1656)
 
-  Source: [linebreak.c:1643](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1643) · [linebreak.h:76](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L76)
+  Source: [linebreak.c:1643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1643) · [linebreak.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-76) · [LMX adapter: text.lm2:11105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11105)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_2478e5bc67112c89).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libunibreak: is_line_breakable](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L76)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: linebreak.h:76 (libunibreak: is_line_breakable)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-76) · [LMX adapter: text.lm2:11105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11105)
 
-- [`text\unicode\lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L9840)
+- [`text\unicode\lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L9760)
 
-  **Call shape [`lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L9840):**
+  **Call shape [`lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L9760):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswalnum(input_codepoint)
@@ -2999,15 +2999,15 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [iswalnum.c:3 (iswalnum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswalnum.c&lang=en#line-3)
 
-  Source: [lmx_ea_libc.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L82)
+  Source: [lmx_ea_libc.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-82) · [LMX adapter: text.lm2:9754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_6eeefe0602ba068d).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`text\unicode\lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L9850)
+- [`text\unicode\lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L9772)
 
-  **Call shape [`lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L9850):**
+  **Call shape [`lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L9772):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
@@ -3015,15 +3015,15 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [iswblank.c:4 (iswblank)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswblank.c&lang=en#line-4)
 
-  Source: [lmx_ea_libc.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L84)
+  Source: [lmx_ea_libc.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-84) · [LMX adapter: text.lm2:9754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_6962c9adda983a8a).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`text\unicode\lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L9855)
+- [`text\unicode\lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L9778)
 
-  **Call shape [`lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L9855):**
+  **Call shape [`lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L9778):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
@@ -3031,15 +3031,15 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [iswcntrl.c:3 (iswcntrl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswcntrl.c&lang=en#line-3)
 
-  Source: [lmx_ea_libc.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L85)
+  Source: [lmx_ea_libc.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-85) · [LMX adapter: text.lm2:9754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_4c4d278fdc6084fe).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`text\unicode\lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L9865)
+- [`text\unicode\lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L9790)
 
-  **Call shape [`lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L9865):**
+  **Call shape [`lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L9790):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
@@ -3047,15 +3047,15 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [iswgraph.c:3 (iswgraph)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswgraph.c&lang=en#line-3)
 
-  Source: [lmx_ea_libc.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L87)
+  Source: [lmx_ea_libc.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-87) · [LMX adapter: text.lm2:9754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_2807173db2507c60).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`text\unicode\lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L9875)
+- [`text\unicode\lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L9802)
 
-  **Call shape [`lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L9875):**
+  **Call shape [`lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L9802):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
@@ -3063,15 +3063,15 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [iswprint.c:10 (iswprint)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswprint.c&lang=en#line-10)
 
-  Source: [lmx_ea_libc.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L89)
+  Source: [lmx_ea_libc.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-89) · [LMX adapter: text.lm2:9754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_1829053fbb0edc07).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`text\unicode\lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L9880)
+- [`text\unicode\lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L9808)
 
-  **Call shape [`lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L9880):**
+  **Call shape [`lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L9808):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
@@ -3079,19 +3079,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [iswpunct.c:7 (iswpunct)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswpunct.c&lang=en#line-7)
 
-  Source: [lmx_ea_libc.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L90)
+  Source: [lmx_ea_libc.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-90) · [LMX adapter: text.lm2:9754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_324696f2076e537b).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
-- [`text\unicode\parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L10129)
+- [`text\unicode\parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L10040)
 
   Convert a string to a parserutils error value
 
   **Result:** Error code, or PARSERUTILS_OK if unknown
 
-  **Call shape [`parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L10129):**
+  **Call shape [`parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L10040):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_error_from_string(input_str input_len)
@@ -3106,19 +3106,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [errors.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=en#line-59)
 
-  Source: [errors.c:52](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/errors.c#L52) · [errors.h:32](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/errors.h#L32)
+  Source: [errors.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=en#line-52) · [errors.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Ferrors.h&lang=en#line-32) · [LMX adapter: text.lm2:10031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10031)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_99e3cf4a3252993f).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L10724)
+- [`text\unicode\parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L10635)
 
   Convert a parserutils error value to a string
 
   **Result:** Pointer to string representation of error, or NULL if unknown.
 
-  **Call shape [`parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L10724):**
+  **Call shape [`parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L10635):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_error_to_string(input_error)
@@ -3133,13 +3133,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [errors.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=en#line-18)
 
-  Source: [errors.c:12](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/errors.c#L12) · [errors.h:30](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/errors.h#L30)
+  Source: [errors.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=en#line-12) · [errors.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Ferrors.h&lang=en#line-30) · [LMX adapter: text.lm2:10628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10628)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_63e55d793af8587b).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L10604)
+- [`text\unicode\parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L10515)
 
   Create a stack
 
@@ -3147,7 +3147,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   PARSERUTILS_BADPARM on bad parameters
   PARSERUTILS_NOMEM on memory exhaustion
 
-  **Call shape [`parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L10604):**
+  **Call shape [`parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L10515):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_stack_create(input_item_size input_chunk_size input_stack)
@@ -3155,19 +3155,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [stack.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-35)
 
-  Source: [stack.c:25](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/stack.c#L25) · [stack.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/stack.h#L24)
+  Source: [stack.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-25) · [stack.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=en#line-24) · [LMX adapter: text.lm2:10504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10504)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_9ff3080f9aa1aa5d).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L10821)
+- [`text\unicode\parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L10733)
 
   Destroy a stack instance
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-  **Call shape [`parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L10821):**
+  **Call shape [`parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L10733):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_stack_destroy(input_stack)
@@ -3175,19 +3175,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [stack.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-69)
 
-  Source: [stack.c:63](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/stack.c#L63) · [stack.h:26](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/stack.h#L26)
+  Source: [stack.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-63) · [stack.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=en#line-26) · [LMX adapter: text.lm2:10726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10726)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_ef8677069caf987b).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L10832)
+- [`text\unicode\parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L10744)
 
   Retrieve a pointer to the current item on the stack
 
   **Result:** Pointer to item on stack, or NULL if none
 
-  **Call shape [`parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L10832):**
+  **Call shape [`parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L10744):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_stack_get_current(input_stack)
@@ -3195,19 +3195,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [stack.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-151)
 
-  Source: [stack.c:145](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/stack.c#L145) · [stack.h:32](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/stack.h#L32)
+  Source: [stack.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-145) · [stack.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=en#line-32) · [LMX adapter: text.lm2:10737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10737)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_911edf4d67cb15ec).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L10560)
+- [`text\unicode\parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L10471)
 
   Pop an item off a stack
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
-  **Call shape [`parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L10560):**
+  **Call shape [`parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L10471):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
@@ -3215,19 +3215,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [stack.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-126)
 
-  Source: [stack.c:119](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/stack.c#L119) · [stack.h:30](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/stack.h#L30)
+  Source: [stack.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-119) · [stack.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=en#line-30) · [LMX adapter: text.lm2:10462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10462)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_62acb99751c38669).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L10546)
+- [`text\unicode\parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L10457)
 
   Push an item onto the stack
 
   **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
-  **Call shape [`parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L10546):**
+  **Call shape [`parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L10457):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_stack_push(input_stack input_item)
@@ -3235,17 +3235,17 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [stack.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-87)
 
-  Source: [stack.c:80](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/stack.c#L80) · [stack.h:28](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/stack.h#L28)
+  Source: [stack.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-80) · [stack.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=en#line-28) · [LMX adapter: text.lm2:10448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10448)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_8ab6e302a470f631).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
-- [`text\unicode\set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11098)
+- [`text\unicode\set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10980)
 
   Sets the line breaking information for a UTF-16 input string.
 
-  **Call shape [`set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11098):**
+  **Call shape [`set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10980):**
 
   ```lm2
   text\unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input_brks)
@@ -3260,20 +3260,20 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [linebreak.c:1589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1589)
 
-  Source: [linebreak.c:1578](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1578) · [linebreak.h:68](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L68)
+  Source: [linebreak.c:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1578) · [linebreak.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-68) · [LMX adapter: text.lm2:10957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10957)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_f06785d5966c5853).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-16](https://en.wikipedia.org/wiki/UTF-16) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libunibreak: set_linebreaks_utf16](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L68)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-16](https://en.wikipedia.org/wiki/UTF-16) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: linebreak.h:68 (libunibreak: set_linebreaks_utf16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-68) · [LMX adapter: text.lm2:10957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10957)
 
-- [`text\unicode\set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L11071)
+- [`text\unicode\set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L10953)
 
   Sets the line breaking information for a UTF-16 input string.
 
   **Result:** The number of entries in brks filled. This is equal to
   the number of code-points in the source string.
 
-  **Call shape [`set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L11071):**
+  **Call shape [`set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L10953):**
 
   ```lm2
   text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len input_lang input_brks)
@@ -3288,17 +3288,17 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [linebreak.c:1612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1612)
 
-  Source: [linebreak.c:1599](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1599) · [linebreak.h:74](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L74)
+  Source: [linebreak.c:1599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1599) · [linebreak.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-74) · [LMX adapter: text.lm2:10939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10939)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_f8eac6bcfe9283d7).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-16](https://en.wikipedia.org/wiki/UTF-16) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libunibreak: set_linebreaks_utf16_per_code_point](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L74)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-16](https://en.wikipedia.org/wiki/UTF-16) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: linebreak.h:74 (libunibreak: set_linebreaks_utf16_per_code_point)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-74) · [LMX adapter: text.lm2:10939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10939)
 
-- [`text\unicode\set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11136)
+- [`text\unicode\set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11018)
 
   Sets the line breaking information for a UTF-32 input string.
 
-  **Call shape [`set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11136):**
+  **Call shape [`set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11018):**
 
   ```lm2
   text\unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input_brks)
@@ -3313,17 +3313,17 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [linebreak.c:1633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1633)
 
-  Source: [linebreak.c:1622](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1622) · [linebreak.h:70](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L70)
+  Source: [linebreak.c:1622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1622) · [linebreak.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-70) · [LMX adapter: text.lm2:10995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_064a12979df5095d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libunibreak: set_linebreaks_utf32](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L70)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: linebreak.h:70 (libunibreak: set_linebreaks_utf32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=en#line-70) · [LMX adapter: text.lm2:10995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10995)
 
-- [`text\unicode\set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11108)
+- [`text\unicode\set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10990)
 
   Sets the word breaking information for a UTF-16 input string.
 
-  **Call shape [`set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11108):**
+  **Call shape [`set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10990):**
 
   ```lm2
   text\unicode\libunibreak\set_wordbreaks_utf16(input_s input_len input_lang input_brks)
@@ -3331,17 +3331,17 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [wordbreak.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-497)
 
-  Source: [wordbreak.c:487](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.c#L487) · [wordbreak.h:67](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.h#L67)
+  Source: [wordbreak.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-487) · [wordbreak.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=en#line-67) · [LMX adapter: text.lm2:10957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10957)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_cb2d23e092c29375).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-16](https://en.wikipedia.org/wiki/UTF-16) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libunibreak: set_wordbreaks_utf16](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.h#L67)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-16](https://en.wikipedia.org/wiki/UTF-16) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: wordbreak.h:67 (libunibreak: set_wordbreaks_utf16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=en#line-67) · [LMX adapter: text.lm2:10957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10957)
 
-- [`text\unicode\set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11146)
+- [`text\unicode\set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11028)
 
   Sets the word breaking information for a UTF-32 input string.
 
-  **Call shape [`set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11146):**
+  **Call shape [`set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11028):**
 
   ```lm2
   text\unicode\libunibreak\set_wordbreaks_utf32(input_s input_len input_lang input_brks)
@@ -3349,27 +3349,27 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **C implementation:** [wordbreak.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-517)
 
-  Source: [wordbreak.c:507](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.c#L507) · [wordbreak.h:69](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.h#L69)
+  Source: [wordbreak.c:507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-507) · [wordbreak.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=en#line-69) · [LMX adapter: text.lm2:10995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_7f28fbd1caf64b93).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libunibreak: set_wordbreaks_utf32](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/wordbreak.h#L69)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: wordbreak.h:69 (libunibreak: set_wordbreaks_utf32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=en#line-69) · [LMX adapter: text.lm2:10995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10995)
 
-- [`text\unicode\ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L11218)
+- [`text\unicode\ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L11100)
 
-  **Call shape [`ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L11218):**
+  **Call shape [`ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L11100):**
 
   ```lm2
   text\unicode\libunibreak\ub_bsearch(input_ch input_ptr input_count input_size)
   ```
 
-  **Implementation in header:** [unibreakdef.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-65)
+  **Implementation in header:** [unibreakdef.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-65) · [LMX adapter: text.lm2:11089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11089)
 
-  Source: [unibreakdef.h:65](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L65)
+  Source: [unibreakdef.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-65) · [LMX adapter: text.lm2:11089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11089)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.md#method-capi_1e391efbb488d9ac).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Repository: libunibreak: ub_bsearch](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L65)
+  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Wrapping (text)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [C source: unibreakdef.h:65 (libunibreak: ub_bsearch)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-65) · [LMX adapter: text.lm2:11089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11089)
 
 <a id="example-capi_2478e5bc67112c89"></a>
 #### LMX example · `is_line_breakable`
@@ -3378,7 +3378,7 @@ May a line break occur between a and b? Pass Unicode values 97 and 98 with a nul
 
 ```lm2
 BetweenLetters:
-    const_char_ptr: language
+    const: @char: language
     return: int
     run:
         text\unicode\libunibreak\utf32_t: left 97

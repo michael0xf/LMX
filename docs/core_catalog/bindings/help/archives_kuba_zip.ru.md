@@ -71,7 +71,7 @@ for (i = file_start; i < argc; i++) {
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_close`](../archive.lm2#L830):**
+**Форма вызова [`zip_close`](../archive.lm2#L840):**
 
 ```lm2
 archive\kuba_zip\zip_close(input_zip)
@@ -79,9 +79,9 @@ archive\kuba_zip\zip_close(input_zip)
 
 **Реализация C:** [zip.c:1685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1685)
 
-Источник: [zip.h:211](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L211) · [zip.h:216](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L216) · [zipcli.c:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/kuba_zip/cmd/zipcli.c#L118)
+Источник: [zip.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-211) · [Адаптер LMX: archive.lm2:835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-835) · [zip.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-216) · [Адаптер LMX: archive.lm2:835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-835) · [zipcli.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=ru#line-118)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_close](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L216)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:216 (kuba_zip: zip_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-216) · [Адаптер LMX: archive.lm2:835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-835)
 
 
 <a id="method-capi_cd79a07b71af3108"></a>
@@ -93,8 +93,8 @@ archive\kuba_zip\zip_close(input_zip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zipname` | `const_char_ptr` | zip-архивный файл. |
-| `filenames` | `const_char_ptr_array_parameter` | входные файлы. |
+| `zipname` | `const: @char` | zip-архивный файл. |
+| `filenames` | `const: @[]@char` | входные файлы. |
 | `len` | `size_t` | : количество входных файлов. |
 
 **Тип результата LMX:** `int`.
@@ -105,7 +105,7 @@ extern ZIP_EXPORT int zip_create ( const char * zipname , const char * filenames
 
 **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_create`](../archive.lm2#L295):**
+**Форма вызова [`zip_create`](../archive.lm2#L305):**
 
 ```lm2
 archive\kuba_zip\zip_create(input_zipname input_filenames input_len)
@@ -113,9 +113,9 @@ archive\kuba_zip\zip_create(input_zipname input_filenames input_len)
 
 **Реализация C:** [zip.c:3333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3333)
 
-Источник: [zip.h:690](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L690) · [zip.h:699](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L699)
+Источник: [zip.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-690) · [Адаптер LMX: archive.lm2:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-294) · [zip.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-699) · [Адаптер LMX: archive.lm2:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-294)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_create](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L699)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:699 (kuba_zip: zip_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-699) · [Адаптер LMX: archive.lm2:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-294)
 
 
 <a id="method-capi_51d14c89a1023d41"></a>
@@ -135,7 +135,7 @@ extern ZIP_EXPORT void zip_cstream_close ( struct zip_t * zip )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`zip_cstream_close`](../archive.lm2#L836):**
+**Форма вызова [`zip_cstream_close`](../archive.lm2#L846):**
 
 ```lm2
 archive\kuba_zip\zip_cstream_close(input_zip)
@@ -143,9 +143,9 @@ archive\kuba_zip\zip_cstream_close(input_zip)
 
 **Реализация C:** [zip.c:3327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3327)
 
-Источник: [zip.h:680](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L680) · [zip.h:686](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L686)
+Источник: [zip.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-680) · [Адаптер LMX: archive.lm2:835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-835) · [zip.h:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-686) · [Адаптер LMX: archive.lm2:835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-835)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_cstream_close](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L686)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:686 (kuba_zip: zip_cstream_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-686) · [Адаптер LMX: archive.lm2:835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-835)
 
 
 <a id="method-capi_605708a1f79615e9"></a>
@@ -169,7 +169,7 @@ extern ZIP_EXPORT struct zip_t * zip_cstream_open ( FILE * stream , int level , 
 
 **Результат:** обработчик zip-архива или NULL при ошибке
 
-**Форма вызова [`zip_cstream_open`](../archive.lm2#L490):**
+**Форма вызова [`zip_cstream_open`](../archive.lm2#L500):**
 
 ```lm2
 archive\kuba_zip\zip_cstream_open(input_stream input_level input_mode)
@@ -177,9 +177,9 @@ archive\kuba_zip\zip_cstream_open(input_stream input_level input_mode)
 
 **Реализация C:** [zip.c:3232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3232)
 
-Источник: [zip.h:645](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L645) · [zip.h:659](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L659)
+Источник: [zip.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-645) · [Адаптер LMX: archive.lm2:486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-486) · [zip.h:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-659) · [Адаптер LMX: archive.lm2:486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-486)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_cstream_open](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L659)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:659 (kuba_zip: zip_cstream_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-659) · [Адаптер LMX: archive.lm2:486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-486)
 
 
 <a id="method-capi_e02077be556131c7"></a>
@@ -204,7 +204,7 @@ extern ZIP_EXPORT struct zip_t * zip_cstream_openwitherror ( FILE * stream , int
 
 **Результат:** обработчик zip-архива или NULL при ошибке
 
-**Форма вызова [`zip_cstream_openwitherror`](../archive.lm2#L510):**
+**Форма вызова [`zip_cstream_openwitherror`](../archive.lm2#L520):**
 
 ```lm2
 archive\kuba_zip\zip_cstream_openwitherror(input_stream input_level input_mode input_errnum)
@@ -212,9 +212,9 @@ archive\kuba_zip\zip_cstream_openwitherror(input_stream input_level input_mode i
 
 **Реализация C:** [zip.c:3237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3237)
 
-Источник: [zip.h:662](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L662) · [zip.h:678](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L678)
+Источник: [zip.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-662) · [Адаптер LMX: archive.lm2:505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-505) · [zip.h:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-678) · [Адаптер LMX: archive.lm2:505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-505)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_cstream_openwitherror](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L678)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:678 (kuba_zip: zip_cstream_openwitherror)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-678) · [Адаптер LMX: archive.lm2:505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-505)
 
 
 <a id="method-capi_58c22a1bf46c20dd"></a>
@@ -227,7 +227,7 @@ archive\kuba_zip\zip_cstream_openwitherror(input_stream input_level input_mode i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `zip` | `@struct_zip_t` | обработчик zip-архива. |
-| `entries` | `char_ptr_const_array_parameter` | array записей zip-архива, которые необходимо удалить. |
+| `entries` | `const: @[]@char` | array записей zip-архива, которые необходимо удалить. |
 | `len` | `size_t` | количество записей, подлежащих удалению. |
 
 **Тип результата LMX:** `native_ssize_t`.
@@ -238,7 +238,7 @@ extern ZIP_EXPORT ssize_t zip_entries_delete ( struct zip_t * zip , char * const
 
 **Результат:** количество удаленных записей или отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_entries_delete`](../archive.lm2#L526):**
+**Форма вызова [`zip_entries_delete`](../archive.lm2#L536):**
 
 ```lm2
 archive\kuba_zip\zip_entries_delete(input_zip input_entries input_len)
@@ -252,7 +252,7 @@ archive\kuba_zip\zip_entries_delete(input_zip input_entries input_len)
 ```lm2
 ReadZipEntriesDelete:
     @archive\kuba_zip\struct_zip_t: zip
-    char_ptr_const_array_parameter: entries
+    const: @[]@char: entries
     size_t: len
     return: native_ssize_t
     run:
@@ -263,9 +263,9 @@ ReadZipEntriesDelete:
 
 **Реализация C:** [zip.c:2958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2958)
 
-Источник: [zip.h:518](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L518) · [zip.h:526](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L526)
+Источник: [zip.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-518) · [Адаптер LMX: archive.lm2:525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-525) · [zip.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-526) · [Адаптер LMX: archive.lm2:525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-525)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entries_delete](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L526)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:526 (kuba_zip: zip_entries_delete)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-526) · [Адаптер LMX: archive.lm2:525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-525)
 
 
 <a id="method-capi_7310ee83d2f9a8a6"></a>
@@ -278,7 +278,7 @@ ReadZipEntriesDelete:
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `zip` | `@struct_zip_t` | обработчик zip-архива. |
-| `entries` | `size_t_array_parameter` | array index записей zip-архива, которые необходимо удалить. |
+| `entries` | `@[]size_t` | array index записей zip-архива, которые необходимо удалить. |
 | `len` | `size_t` | количество записей, подлежащих удалению. |
 
 **Тип результата LMX:** `native_ssize_t`.
@@ -289,7 +289,7 @@ extern ZIP_EXPORT ssize_t zip_entries_deletebyindex ( struct zip_t * zip , size_
 
 **Результат:** количество удаленных записей или отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_entries_deletebyindex`](../archive.lm2#L672):**
+**Форма вызова [`zip_entries_deletebyindex`](../archive.lm2#L682):**
 
 ```lm2
 archive\kuba_zip\zip_entries_deletebyindex(input_zip input_entries input_len)
@@ -297,9 +297,9 @@ archive\kuba_zip\zip_entries_deletebyindex(input_zip input_entries input_len)
 
 **Реализация C:** [zip.c:2996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2996)
 
-Источник: [zip.h:529](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L529) · [zip.h:537](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L537)
+Источник: [zip.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-529) · [Адаптер LMX: archive.lm2:671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-671) · [zip.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-537) · [Адаптер LMX: archive.lm2:671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-671)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entries_deletebyindex](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L537)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:537 (kuba_zip: zip_entries_deletebyindex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-537) · [Адаптер LMX: archive.lm2:671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-671)
 
 
 <a id="method-capi_cafd60720e1ee524"></a>
@@ -341,7 +341,7 @@ static int list_archive(struct zip_t *zip, char *const *entries, int nentries) {
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entries_total`](../archive.lm2#L763):**
+**Форма вызова [`zip_entries_total`](../archive.lm2#L773):**
 
 ```lm2
 archive\kuba_zip\zip_entries_total(input_zip)
@@ -349,9 +349,9 @@ archive\kuba_zip\zip_entries_total(input_zip)
 
 **Реализация C:** [zip.c:2947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2947)
 
-Источник: [zip.h:505](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L505) · [zip.h:514](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L514) · [unzipcli.c:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/kuba_zip/cmd/unzipcli.c#L127)
+Источник: [zip.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-505) · [Адаптер LMX: archive.lm2:766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-766) · [zip.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-514) · [Адаптер LMX: archive.lm2:766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-766) · [unzipcli.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-127)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entries_total](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L514)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:514 (kuba_zip: zip_entries_total)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-514) · [Адаптер LMX: archive.lm2:766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-766)
 
 
 <a id="method-capi_a9d9a36d16d6e7df"></a>
@@ -393,7 +393,7 @@ extern ZIP_EXPORT int zip_entry_close ( struct zip_t * zip )
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entry_close`](../archive.lm2#L731):**
+**Форма вызова [`zip_entry_close`](../archive.lm2#L741):**
 
 ```lm2
 archive\kuba_zip\zip_entry_close(input_zip)
@@ -413,9 +413,9 @@ int: succeeded status = 0
 
 **Реализация C:** [zip.c:2098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2098)
 
-Источник: [zip.h:280](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L280) · [zip.h:287](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L287) · [zipcli.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/kuba_zip/cmd/zipcli.c#L123)
+Источник: [zip.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-280) · [Адаптер LMX: archive.lm2:734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-734) · [zip.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-287) · [Адаптер LMX: archive.lm2:734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-734) · [zipcli.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=ru#line-123)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_close](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L287)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:287 (kuba_zip: zip_entry_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-287) · [Адаптер LMX: archive.lm2:734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-734)
 
 
 <a id="method-capi_00c60ebb8e58b467"></a>
@@ -457,7 +457,7 @@ printf(" %11s", sbuf);
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entry_comp_size`](../archive.lm2#L792):**
+**Форма вызова [`zip_entry_comp_size`](../archive.lm2#L802):**
 
 ```lm2
 archive\kuba_zip\zip_entry_comp_size(input_zip)
@@ -477,9 +477,9 @@ int: atLeast16 measured >= 16
 
 **Реализация C:** [zip.c:2389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2389)
 
-Источник: [zip.h:353](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L353) · [zip.h:360](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L360) · [unzipcli.c:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/kuba_zip/cmd/unzipcli.c#L148)
+Источник: [zip.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-353) · [Адаптер LMX: archive.lm2:795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-795) · [zip.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-360) · [Адаптер LMX: archive.lm2:795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-795) · [unzipcli.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-148)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_comp_size](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L360)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:360 (kuba_zip: zip_entry_comp_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-360) · [Адаптер LMX: archive.lm2:795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-795)
 
 
 <a id="method-capi_f38e3feb24123668"></a>
@@ -521,7 +521,7 @@ printf(" %08x", crc);
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entry_crc32`](../archive.lm2#L781):**
+**Форма вызова [`zip_entry_crc32`](../archive.lm2#L791):**
 
 ```lm2
 archive\kuba_zip\zip_entry_crc32(input_zip)
@@ -529,9 +529,9 @@ archive\kuba_zip\zip_entry_crc32(input_zip)
 
 **Реализация C:** [zip.c:2393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2393)
 
-Источник: [zip.h:362](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L362) · [zip.h:369](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L369) · [unzipcli.c:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/kuba_zip/cmd/unzipcli.c#L149)
+Источник: [zip.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-362) · [Адаптер LMX: archive.lm2:784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-784) · [zip.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-369) · [Адаптер LMX: archive.lm2:784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-784) · [unzipcli.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-149)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Циклический избыточный код](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D0%BA%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%B7%D0%B1%D1%8B%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%B4) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_crc32](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L369)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Циклический избыточный код](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D0%BA%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%B7%D0%B1%D1%8B%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%B4) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:369 (kuba_zip: zip_entry_crc32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-369) · [Адаптер LMX: archive.lm2:784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-784)
 
 
 <a id="method-capi_2beb7545f08ce267"></a>
@@ -553,7 +553,7 @@ extern ZIP_EXPORT unsigned long long zip_entry_dir_offset ( struct zip_t * zip )
 
 **Результат:** offset в byte.
 
-**Форма вызова [`zip_entry_dir_offset`](../archive.lm2#L799):**
+**Форма вызова [`zip_entry_dir_offset`](../archive.lm2#L809):**
 
 ```lm2
 archive\kuba_zip\zip_entry_dir_offset(input_zip)
@@ -561,9 +561,9 @@ archive\kuba_zip\zip_entry_dir_offset(input_zip)
 
 **Реализация C:** [zip.c:2397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2397)
 
-Источник: [zip.h:371](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L371) · [zip.h:379](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L379)
+Источник: [zip.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-371) · [Адаптер LMX: archive.lm2:795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-795) · [zip.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-379) · [Адаптер LMX: archive.lm2:795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-795)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_dir_offset](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L379)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:379 (kuba_zip: zip_entry_dir_offset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-379) · [Адаптер LMX: archive.lm2:795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-795)
 
 
 <a id="method-capi_2c6db1713f7cb10c"></a>
@@ -587,7 +587,7 @@ extern ZIP_EXPORT int zip_entry_extract ( struct zip_t * zip , size_t ( * on_ext
 
 **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_entry_extract`](../archive.lm2#L708):**
+**Форма вызова [`zip_entry_extract`](../archive.lm2#L718):**
 
 ```lm2
 archive\kuba_zip\zip_entry_extract(input_zip input_on_extract input_arg)
@@ -595,9 +595,9 @@ archive\kuba_zip\zip_entry_extract(input_zip input_on_extract input_arg)
 
 **Реализация C:** [zip.c:2906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2906)
 
-Источник: [zip.h:487](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L487) · [zip.h:498](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L498)
+Источник: [zip.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-487) · [Адаптер LMX: archive.lm2:706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-706) · [zip.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-498) · [Адаптер LMX: archive.lm2:706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-706)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_extract](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L498)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:498 (kuba_zip: zip_entry_extract)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-498) · [Адаптер LMX: archive.lm2:706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-706)
 
 
 <a id="method-capi_a5c7a6280c53f37b"></a>
@@ -610,7 +610,7 @@ archive\kuba_zip\zip_entry_extract(input_zip input_on_extract input_arg)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `zip` | `@struct_zip_t` | обработчик zip-архива. |
-| `filename` | `const_char_ptr` | выходной файл. |
+| `filename` | `const: @char` | выходной файл. |
 
 **Тип результата LMX:** `int`.
 
@@ -640,7 +640,7 @@ unsigned long long sz = zip_entry_size(zip);
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entry_fread`](../archive.lm2#L561):**
+**Форма вызова [`zip_entry_fread`](../archive.lm2#L571):**
 
 ```lm2
 archive\kuba_zip\zip_entry_fread(input_zip input_filename)
@@ -648,9 +648,9 @@ archive\kuba_zip\zip_entry_fread(input_zip input_filename)
 
 **Реализация C:** [zip.c:2837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2837)
 
-Источник: [zip.h:477](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L477) · [zip.h:485](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L485) · [unzipcli.c:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/kuba_zip/cmd/unzipcli.c#L252)
+Источник: [zip.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-477) · [Адаптер LMX: archive.lm2:562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-562) · [zip.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-485) · [Адаптер LMX: archive.lm2:562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-562) · [unzipcli.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-252)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_fread](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L485)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:485 (kuba_zip: zip_entry_fread)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-485) · [Адаптер LMX: archive.lm2:562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-562)
 
 
 <a id="method-capi_53802a76bc6d0a84"></a>
@@ -663,7 +663,7 @@ archive\kuba_zip\zip_entry_fread(input_zip input_filename)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `zip` | `@struct_zip_t` | обработчик zip-архива. |
-| `filename` | `const_char_ptr` | входной файл. |
+| `filename` | `const: @char` | входной файл. |
 
 **Тип результата LMX:** `int`.
 
@@ -693,7 +693,7 @@ zip_entry_close(zip);
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entry_fwrite`](../archive.lm2#L569):**
+**Форма вызова [`zip_entry_fwrite`](../archive.lm2#L579):**
 
 ```lm2
 archive\kuba_zip\zip_entry_fwrite(input_zip input_filename)
@@ -701,9 +701,9 @@ archive\kuba_zip\zip_entry_fwrite(input_zip input_filename)
 
 **Реализация C:** [zip.c:2461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2461)
 
-Источник: [zip.h:404](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L404) · [zip.h:412](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L412) · [zipcli.c:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/kuba_zip/cmd/zipcli.c#L121)
+Источник: [zip.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-404) · [Адаптер LMX: archive.lm2:562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-562) · [zip.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-412) · [Адаптер LMX: archive.lm2:562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-562) · [zipcli.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=ru#line-121)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_fwrite](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L412)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:412 (kuba_zip: zip_entry_fwrite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-412) · [Адаптер LMX: archive.lm2:562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-562)
 
 
 <a id="method-capi_2e8ec1f70a1f0c9b"></a>
@@ -725,7 +725,7 @@ extern ZIP_EXPORT unsigned long long zip_entry_header_offset ( struct zip_t * zi
 
 **Результат:** offset локального файла заголовка записи в byte.
 
-**Форма вызова [`zip_entry_header_offset`](../archive.lm2#L806):**
+**Форма вызова [`zip_entry_header_offset`](../archive.lm2#L816):**
 
 ```lm2
 archive\kuba_zip\zip_entry_header_offset(input_zip)
@@ -733,9 +733,9 @@ archive\kuba_zip\zip_entry_header_offset(input_zip)
 
 **Реализация C:** [zip.c:2401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2401)
 
-Источник: [zip.h:381](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L381) · [zip.h:388](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L388)
+Источник: [zip.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-381) · [Адаптер LMX: archive.lm2:795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-795) · [zip.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-388) · [Адаптер LMX: archive.lm2:795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-795)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_header_offset](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L388)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:388 (kuba_zip: zip_entry_header_offset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-388) · [Адаптер LMX: archive.lm2:795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-795)
 
 
 <a id="method-capi_a6c3caf17c7afbd3"></a>
@@ -757,7 +757,7 @@ extern ZIP_EXPORT ssize_t zip_entry_index ( struct zip_t * zip )
 
 **Результат:** index успеха, отрицательное число (< 0) — ошибка.
 
-**Форма вызова [`zip_entry_index`](../archive.lm2#L770):**
+**Форма вызова [`zip_entry_index`](../archive.lm2#L780):**
 
 ```lm2
 archive\kuba_zip\zip_entry_index(input_zip)
@@ -765,9 +765,9 @@ archive\kuba_zip\zip_entry_index(input_zip)
 
 **Реализация C:** [zip.c:2334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2334)
 
-Источник: [zip.h:305](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L305) · [zip.h:312](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L312)
+Источник: [zip.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-305) · [Адаптер LMX: archive.lm2:766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-766) · [zip.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-312) · [Адаптер LMX: archive.lm2:766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-766)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_index](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L312)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:312 (kuba_zip: zip_entry_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-312) · [Адаптер LMX: archive.lm2:766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-766)
 
 
 <a id="method-capi_912de4f45cdab70e"></a>
@@ -809,7 +809,7 @@ printf("  %s%s\n", name, isdir ? "/" : "");
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entry_isdir`](../archive.lm2#L738):**
+**Форма вызова [`zip_entry_isdir`](../archive.lm2#L748):**
 
 ```lm2
 archive\kuba_zip\zip_entry_isdir(input_zip)
@@ -817,9 +817,9 @@ archive\kuba_zip\zip_entry_isdir(input_zip)
 
 **Реализация C:** [zip.c:2343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2343)
 
-Источник: [zip.h:314](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L314) · [zip.h:322](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L322) · [unzipcli.c:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/kuba_zip/cmd/unzipcli.c#L150)
+Источник: [zip.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-314) · [Адаптер LMX: archive.lm2:734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-734) · [zip.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-322) · [Адаптер LMX: archive.lm2:734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-734) · [unzipcli.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-150)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_isdir](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L322)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:322 (kuba_zip: zip_entry_isdir)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-322) · [Адаптер LMX: archive.lm2:734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-734)
 
 
 <a id="method-capi_24fc15f4a09683db"></a>
@@ -841,7 +841,7 @@ extern ZIP_EXPORT int zip_entry_issymlink ( struct zip_t * zip )
 
 **Результат:** код возврата - 1 (истина), 0 (ложь), отрицательное число (< 0) при ошибке.
 
-**Форма вызова [`zip_entry_issymlink`](../archive.lm2#L745):**
+**Форма вызова [`zip_entry_issymlink`](../archive.lm2#L755):**
 
 ```lm2
 archive\kuba_zip\zip_entry_issymlink(input_zip)
@@ -849,9 +849,9 @@ archive\kuba_zip\zip_entry_issymlink(input_zip)
 
 **Реализация C:** [zip.c:2366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2366)
 
-Источник: [zip.h:324](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L324) · [zip.h:332](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L332)
+Источник: [zip.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-324) · [Адаптер LMX: archive.lm2:734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-734) · [zip.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-332) · [Адаптер LMX: archive.lm2:734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-734)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_issymlink](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L332)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:332 (kuba_zip: zip_entry_issymlink)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-332) · [Адаптер LMX: archive.lm2:734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-734)
 
 
 <a id="method-capi_3b5826a9745bb4f1"></a>
@@ -865,7 +865,7 @@ archive\kuba_zip\zip_entry_issymlink(input_zip)
 |---|---|---|
 | `zip` | `@struct_zip_t` | : обработчик zip-архива. |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 extern ZIP_EXPORT const char * zip_entry_name ( struct zip_t * zip )
@@ -893,7 +893,7 @@ for (i = 0; i < total; i++) {
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entry_name`](../archive.lm2#L720):**
+**Форма вызова [`zip_entry_name`](../archive.lm2#L730):**
 
 ```lm2
 archive\kuba_zip\zip_entry_name(input_zip)
@@ -910,9 +910,9 @@ archive\kuba_zip\zip_entry_name(input_zip)
 
 **Реализация C:** [zip.c:2326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2326)
 
-Источник: [zip.h:289](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L289) · [zip.h:303](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L303) · [unzipcli.c:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/kuba_zip/cmd/unzipcli.c#L141)
+Источник: [zip.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-289) · [Адаптер LMX: archive.lm2:723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-723) · [zip.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-303) · [Адаптер LMX: archive.lm2:723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-723) · [unzipcli.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-141)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_name](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L303)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:303 (kuba_zip: zip_entry_name)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-303) · [Адаптер LMX: archive.lm2:723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-723)
 
 
 <a id="method-capi_2f6646e260c16e97"></a>
@@ -937,7 +937,7 @@ extern ZIP_EXPORT ssize_t zip_entry_noallocread ( struct zip_t * zip , void * bu
 **Результат:** код возврата — количество byte, фактически прочитанных в случае успеха.
 В противном случае отрицательное число (< 0) в случае ошибки (например, размер буфера недостаточно велик).
 
-**Форма вызова [`zip_entry_noallocread`](../archive.lm2#L602):**
+**Форма вызова [`zip_entry_noallocread`](../archive.lm2#L612):**
 
 ```lm2
 archive\kuba_zip\zip_entry_noallocread(input_zip input_buf input_bufsize)
@@ -954,9 +954,9 @@ function zip_entry_size (возвращает несжатый размер те
 
 **Реализация C:** [zip.c:2713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2713)
 
-Источник: [zip.h:436](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L436) · [zip.h:453](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L453)
+Источник: [zip.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-436) · [Адаптер LMX: archive.lm2:600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-600) · [zip.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-453) · [Адаптер LMX: archive.lm2:600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-600)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_noallocread](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L453)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:453 (kuba_zip: zip_entry_noallocread)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-453) · [Адаптер LMX: archive.lm2:600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-600)
 
 
 <a id="method-capi_365c13157eb57695"></a>
@@ -982,7 +982,7 @@ extern ZIP_EXPORT ssize_t zip_entry_noallocreadwithoffset ( struct zip_t * zip ,
 **Результат:** код возврата — количество byte, фактически прочитанных в случае успеха.
 В противном случае отрицательное число (< 0) в случае ошибки (например, offset слишком велико).
 
-**Форма вызова [`zip_entry_noallocreadwithoffset`](../archive.lm2#L691):**
+**Форма вызова [`zip_entry_noallocreadwithoffset`](../archive.lm2#L701):**
 
 ```lm2
 archive\kuba_zip\zip_entry_noallocreadwithoffset(input_zip input_offset input_size input_buf)
@@ -998,9 +998,9 @@ archive\kuba_zip\zip_entry_noallocreadwithoffset(input_zip input_offset input_si
 
 **Реализация C:** [zip.c:2758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2758)
 
-Источник: [zip.h:456](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L456) · [zip.h:472](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L472)
+Источник: [zip.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-456) · [Адаптер LMX: archive.lm2:687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-687) · [zip.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-472) · [Адаптер LMX: archive.lm2:687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-687)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_noallocreadwithoffset](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L472)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:472 (kuba_zip: zip_entry_noallocreadwithoffset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-472) · [Адаптер LMX: archive.lm2:687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-687)
 
 
 <a id="method-capi_6b944e7fb95e80e3"></a>
@@ -1013,7 +1013,7 @@ archive\kuba_zip\zip_entry_noallocreadwithoffset(input_zip input_offset input_si
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `zip` | `@struct_zip_t` | обработчик zip-архива. |
-| `entryname` | `const_char_ptr` | имя записи в локальном словаре. |
+| `entryname` | `const: @char` | имя записи в локальном словаре. |
 
 **Тип результата LMX:** `int`.
 
@@ -1043,7 +1043,7 @@ for (i = file_start; i < argc; i++) {
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entry_open`](../archive.lm2#L540):**
+**Форма вызова [`zip_entry_open`](../archive.lm2#L550):**
 
 ```lm2
 archive\kuba_zip\zip_entry_open(input_zip input_entryname)
@@ -1058,9 +1058,9 @@ archive\kuba_zip\zip_entry_open(input_zip input_entryname)
 
 **Реализация C:** [zip.c:2011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2011)
 
-Источник: [zip.h:238](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L238) · [zip.h:250](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L250) · [zipcli.c:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/kuba_zip/cmd/zipcli.c#L116)
+Источник: [zip.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-238) · [Адаптер LMX: archive.lm2:541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-541) · [zip.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-250) · [Адаптер LMX: archive.lm2:541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-541) · [zipcli.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=ru#line-116)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_open](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L250)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:250 (kuba_zip: zip_entry_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-250) · [Адаптер LMX: archive.lm2:541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-541)
 
 
 <a id="method-capi_2395e31527190e2f"></a>
@@ -1103,7 +1103,7 @@ for (i = 0; i < total; i++) {
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entry_openbyindex`](../archive.lm2#L656):**
+**Форма вызова [`zip_entry_openbyindex`](../archive.lm2#L666):**
 
 ```lm2
 archive\kuba_zip\zip_entry_openbyindex(input_zip input_index)
@@ -1118,9 +1118,9 @@ archive\kuba_zip\zip_entry_openbyindex(input_zip input_index)
 
 **Реализация C:** [zip.c:2019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2019)
 
-Источник: [zip.h:267](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L267) · [zip.h:278](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L278) · [unzipcli.c:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/kuba_zip/cmd/unzipcli.c#L138)
+Источник: [zip.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-267) · [Адаптер LMX: archive.lm2:657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-657) · [zip.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-278) · [Адаптер LMX: archive.lm2:657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-657) · [unzipcli.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-138)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_openbyindex](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L278)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:278 (kuba_zip: zip_entry_openbyindex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-278) · [Адаптер LMX: archive.lm2:657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-657)
 
 
 <a id="method-capi_b9101252565df1f9"></a>
@@ -1133,7 +1133,7 @@ archive\kuba_zip\zip_entry_openbyindex(input_zip input_index)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `zip` | `@struct_zip_t` | обработчик zip-архива. |
-| `entryname` | `const_char_ptr` | имя записи в локальном словаре (с учетом регистра). |
+| `entryname` | `const: @char` | имя записи в локальном словаре (с учетом регистра). |
 
 **Тип результата LMX:** `int`.
 
@@ -1143,7 +1143,7 @@ extern ZIP_EXPORT int zip_entry_opencasesensitive ( struct zip_t * zip , const c
 
 **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_entry_opencasesensitive`](../archive.lm2#L548):**
+**Форма вызова [`zip_entry_opencasesensitive`](../archive.lm2#L558):**
 
 ```lm2
 archive\kuba_zip\zip_entry_opencasesensitive(input_zip input_entryname)
@@ -1158,9 +1158,9 @@ archive\kuba_zip\zip_entry_opencasesensitive(input_zip input_entryname)
 
 **Реализация C:** [zip.c:2015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2015)
 
-Источник: [zip.h:252](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L252) · [zip.h:264](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L264)
+Источник: [zip.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-252) · [Адаптер LMX: archive.lm2:541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-541) · [zip.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-264) · [Адаптер LMX: archive.lm2:541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-541)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_opencasesensitive](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L264)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:264 (kuba_zip: zip_entry_opencasesensitive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-264) · [Адаптер LMX: archive.lm2:541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-541)
 
 
 <a id="method-capi_4f17861b68c605b4"></a>
@@ -1205,7 +1205,7 @@ if (password) {
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entry_read`](../archive.lm2#L619):**
+**Форма вызова [`zip_entry_read`](../archive.lm2#L629):**
 
 ```lm2
 archive\kuba_zip\zip_entry_read(input_zip input_buf input_bufsize)
@@ -1223,9 +1223,9 @@ function выделяет достаточно memory для output buffer.
 
 **Реализация C:** [zip.c:2679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2679)
 
-Источник: [zip.h:418](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L418) · [zip.h:433](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L433) · [unzipcli.c:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/kuba_zip/cmd/unzipcli.c#L235)
+Источник: [zip.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-418) · [Адаптер LMX: archive.lm2:617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-617) · [zip.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-433) · [Адаптер LMX: archive.lm2:617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-617) · [unzipcli.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-235)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_read](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L433)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:433 (kuba_zip: zip_entry_read)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-433) · [Адаптер LMX: archive.lm2:617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-617)
 
 
 <a id="method-capi_f65ca532064869ff"></a>
@@ -1267,7 +1267,7 @@ size_human(comp, sbuf, sizeof(sbuf));
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_entry_size`](../archive.lm2#L814):**
+**Форма вызова [`zip_entry_size`](../archive.lm2#L824):**
 
 ```lm2
 archive\kuba_zip\zip_entry_size(input_zip)
@@ -1275,9 +1275,9 @@ archive\kuba_zip\zip_entry_size(input_zip)
 
 **Реализация C:** [zip.c:2381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2381)
 
-Источник: [zip.h:334](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L334) · [zip.h:342](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L342) · [unzipcli.c:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/kuba_zip/cmd/unzipcli.c#L147)
+Источник: [zip.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-334) · [Адаптер LMX: archive.lm2:795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-795) · [zip.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-342) · [Адаптер LMX: archive.lm2:795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-795) · [unzipcli.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-147)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_size](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L342)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:342 (kuba_zip: zip_entry_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-342) · [Адаптер LMX: archive.lm2:795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-795)
 
 
 <a id="method-capi_229c88073ab9303c"></a>
@@ -1299,7 +1299,7 @@ extern ZIP_EXPORT unsigned long long zip_entry_uncomp_size ( struct zip_t * zip 
 
 **Результат:** несжатый размер в byte.
 
-**Форма вызова [`zip_entry_uncomp_size`](../archive.lm2#L821):**
+**Форма вызова [`zip_entry_uncomp_size`](../archive.lm2#L831):**
 
 ```lm2
 archive\kuba_zip\zip_entry_uncomp_size(input_zip)
@@ -1307,9 +1307,9 @@ archive\kuba_zip\zip_entry_uncomp_size(input_zip)
 
 **Реализация C:** [zip.c:2385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2385)
 
-Источник: [zip.h:344](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L344) · [zip.h:351](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L351)
+Источник: [zip.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-344) · [Адаптер LMX: archive.lm2:795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-795) · [zip.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-351) · [Адаптер LMX: archive.lm2:795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-795)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_uncomp_size](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L351)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:351 (kuba_zip: zip_entry_uncomp_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-351) · [Адаптер LMX: archive.lm2:795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-795)
 
 
 <a id="method-capi_7a31ad0555924465"></a>
@@ -1322,7 +1322,7 @@ archive\kuba_zip\zip_entry_uncomp_size(input_zip)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `zip` | `@struct_zip_t` | обработчик zip-архива. |
-| `buf` | `const_void_ptr` | input buffer. |
+| `buf` | `const: @` | input buffer. |
 | `bufsize` | `size_t` | размер input buffer (в byte). |
 
 **Тип результата LMX:** `int`.
@@ -1333,7 +1333,7 @@ extern ZIP_EXPORT int zip_entry_write ( struct zip_t * zip , const void * buf , 
 
 **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_entry_write`](../archive.lm2#L585):**
+**Форма вызова [`zip_entry_write`](../archive.lm2#L595):**
 
 ```lm2
 archive\kuba_zip\zip_entry_write(input_zip input_buf input_bufsize)
@@ -1341,9 +1341,9 @@ archive\kuba_zip\zip_entry_write(input_zip input_buf input_bufsize)
 
 **Реализация C:** [zip.c:2407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2407)
 
-Источник: [zip.h:392](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L392) · [zip.h:401](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L401)
+Источник: [zip.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-392) · [Адаптер LMX: archive.lm2:584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-584) · [zip.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-401) · [Адаптер LMX: archive.lm2:584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-584)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_entry_write](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L401)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:401 (kuba_zip: zip_entry_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-401) · [Адаптер LMX: archive.lm2:584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-584)
 
 <a id="scenario-more_data_kuba_zip_entry"></a>
 **Сохранить именованный файл в ZIP**
@@ -1390,8 +1390,8 @@ KubaZipEntry:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zipname` | `const_char_ptr` | zip-архивный файл. |
-| `dir` | `const_char_ptr` | выходной каталог. |
+| `zipname` | `const: @char` | zip-архивный файл. |
+| `dir` | `const: @char` | выходной каталог. |
 | `on_extract_entry` | `zip_extract_on_extract_entry_callback` | при callback извлечения. |
 | `arg` | `@` | непрозрачный pointer. |
 
@@ -1403,7 +1403,7 @@ extern ZIP_EXPORT int zip_extract ( const char * zipname , const char * dir , in
 
 **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_extract`](../archive.lm2#L313):**
+**Форма вызова [`zip_extract`](../archive.lm2#L323):**
 
 ```lm2
 archive\kuba_zip\zip_extract(input_zipname input_dir input_on_extract_entry input_arg)
@@ -1419,9 +1419,9 @@ archive\kuba_zip\zip_extract(input_zipname input_dir input_on_extract_entry inpu
 
 **Реализация C:** [zip.c:3382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3382)
 
-Источник: [zip.h:706](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L706) · [zip.h:722](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L722)
+Источник: [zip.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-706) · [Адаптер LMX: archive.lm2:310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-310) · [zip.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-722) · [Адаптер LMX: archive.lm2:310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-310)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_extract](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L722)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:722 (kuba_zip: zip_extract)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-722) · [Адаптер LMX: archive.lm2:310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-310)
 
 
 <a id="method-capi_530dcb56943e3feb"></a>
@@ -1443,7 +1443,7 @@ extern ZIP_EXPORT int zip_is64 ( struct zip_t * zip )
 
 **Результат:** код возврата - 1 (истина), 0 (ложь), отрицательное число (< 0) при ошибке.
 
-**Форма вызова [`zip_is64`](../archive.lm2#L752):**
+**Форма вызова [`zip_is64`](../archive.lm2#L762):**
 
 ```lm2
 archive\kuba_zip\zip_is64(input_zip)
@@ -1451,9 +1451,9 @@ archive\kuba_zip\zip_is64(input_zip)
 
 **Реализация C:** [zip.c:1708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1708)
 
-Источник: [zip.h:218](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L218) · [zip.h:226](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L226)
+Источник: [zip.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-218) · [Адаптер LMX: archive.lm2:734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-734) · [zip.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-226) · [Адаптер LMX: archive.lm2:734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-734)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_is64](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L226)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:226 (kuba_zip: zip_is64)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-226) · [Адаптер LMX: archive.lm2:734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-734)
 
 
 <a id="method-capi_9d75fc1847b88a41"></a>
@@ -1476,7 +1476,7 @@ extern ZIP_EXPORT int zip_offset ( struct zip_t * zip , uint64_t * offset )
 
 **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_offset`](../archive.lm2#L642):**
+**Форма вызова [`zip_offset`](../archive.lm2#L652):**
 
 ```lm2
 archive\kuba_zip\zip_offset(input_zip input_offset)
@@ -1484,9 +1484,9 @@ archive\kuba_zip\zip_offset(input_zip input_offset)
 
 **Реализация C:** [zip.c:1717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1717)
 
-Источник: [zip.h:228](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L228) · [zip.h:236](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L236)
+Источник: [zip.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-228) · [Адаптер LMX: archive.lm2:643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-643) · [zip.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-236) · [Адаптер LMX: archive.lm2:643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-643)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_offset](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L236)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:236 (kuba_zip: zip_offset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-236) · [Адаптер LMX: archive.lm2:643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-643)
 
 
 <a id="method-capi_04eb4cc70b84b6f0"></a>
@@ -1498,7 +1498,7 @@ archive\kuba_zip\zip_offset(input_zip input_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zipname` | `const_char_ptr` | имя файла zip-архива. |
+| `zipname` | `const: @char` | имя файла zip-архива. |
 | `level` | `int` | уровень сжатия (0-9  — стандартные уровни в стиле zlib). |
 | `mode` | `char` | режим доступа к файлам. - 'r': открывает файл для чтения/извлечения (файл должен существовать). - 'w': создает пустой файл для записи. - 'a': добавляется к существующему архиву. |
 
@@ -1530,7 +1530,7 @@ printf("Archive:  %s\n", archive);
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_open`](../archive.lm2#L330):**
+**Форма вызова [`zip_open`](../archive.lm2#L340):**
 
 ```lm2
 archive\kuba_zip\zip_open(input_zipname input_level input_mode)
@@ -1538,9 +1538,9 @@ archive\kuba_zip\zip_open(input_zipname input_level input_mode)
 
 **Реализация C:** [zip.c:1482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1482)
 
-Источник: [zip.h:147](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L147) · [zip.h:159](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L159) · [unzipcli.c:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/kuba_zip/cmd/unzipcli.c#L336)
+Источник: [zip.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-147) · [Адаптер LMX: archive.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-328) · [zip.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-159) · [Адаптер LMX: archive.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-328) · [unzipcli.c:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-336)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_open](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L159)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:159 (kuba_zip: zip_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-159) · [Адаптер LMX: archive.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-328)
 
 
 <a id="method-capi_91cecfc8b91873e3"></a>
@@ -1552,10 +1552,10 @@ archive\kuba_zip\zip_open(input_zipname input_level input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zipname` | `const_char_ptr` | имя файла zip-архива. |
+| `zipname` | `const: @char` | имя файла zip-архива. |
 | `level` | `int` | уровень сжатия (0-9  — стандартные уровни в стиле zlib). |
 | `mode` | `char` | режим доступа к файлам ('r', 'w', 'a'). |
-| `password` | `const_char_ptr` | пароль для шифрования (запись) или дешифрования (чтение). Передайте NULL, чтобы не использовать шифрование. |
+| `password` | `const: @char` | пароль для шифрования (запись) или дешифрования (чтение). Передайте NULL, чтобы не использовать шифрование. |
 
 **Тип результата LMX:** `@struct_zip_t`.
 
@@ -1585,7 +1585,7 @@ if (!zip) {
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_open_with_password`](../archive.lm2#L349):**
+**Форма вызова [`zip_open_with_password`](../archive.lm2#L359):**
 
 ```lm2
 archive\kuba_zip\zip_open_with_password(input_zipname input_level input_mode input_password)
@@ -1593,9 +1593,9 @@ archive\kuba_zip\zip_open_with_password(input_zipname input_level input_mode inp
 
 **Реализация C:** [zip.c:1587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1587)
 
-Источник: [zip.h:179](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L179) · [zip.h:191](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L191) · [unzipcli.c:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/kuba_zip/cmd/unzipcli.c#L334)
+Источник: [zip.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-179) · [Адаптер LMX: archive.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-345) · [zip.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-191) · [Адаптер LMX: archive.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-345) · [unzipcli.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=ru#line-334)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_open_with_password](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L191)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:191 (kuba_zip: zip_open_with_password)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-191) · [Адаптер LMX: archive.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-345)
 
 
 <a id="method-capi_4c9bd5bcf68436db"></a>
@@ -1607,10 +1607,10 @@ archive\kuba_zip\zip_open_with_password(input_zipname input_level input_mode inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zipname` | `const_char_ptr` | имя файла zip-архива. |
+| `zipname` | `const: @char` | имя файла zip-архива. |
 | `level` | `int` | уровень сжатия (0-9  — стандартные уровни в стиле zlib). |
 | `mode` | `char` | режим доступа к файлам ('r', 'w', 'a'). |
-| `password` | `const_char_ptr` | пароль для шифрования (запись) или дешифрования (чтение). Передайте NULL, чтобы не использовать шифрование. |
+| `password` | `const: @char` | пароль для шифрования (запись) или дешифрования (чтение). Передайте NULL, чтобы не использовать шифрование. |
 | `errnum` | `@int` | 0 в случае успеха, отрицательное число (< 0) в случае ошибки. |
 
 **Тип результата LMX:** `@struct_zip_t`.
@@ -1641,7 +1641,7 @@ if (!zip) {
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_open_with_password_and_error`](../archive.lm2#L370):**
+**Форма вызова [`zip_open_with_password_and_error`](../archive.lm2#L380):**
 
 ```lm2
 archive\kuba_zip\zip_open_with_password_and_error(input_zipname input_level input_mode input_password input_errnum)
@@ -1649,9 +1649,9 @@ archive\kuba_zip\zip_open_with_password_and_error(input_zipname input_level inpu
 
 **Реализация C:** [zip.c:1594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1594)
 
-Источник: [zip.h:195](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L195) · [zip.h:208](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L208) · [zipcli.c:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/kuba_zip/cmd/zipcli.c#L102)
+Источник: [zip.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-195) · [Адаптер LMX: archive.lm2:364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-364) · [zip.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-208) · [Адаптер LMX: archive.lm2:364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-364) · [zipcli.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=ru#line-102)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_open_with_password_and_error](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L208)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:208 (kuba_zip: zip_open_with_password_and_error)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-208) · [Адаптер LMX: archive.lm2:364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-364)
 
 
 <a id="method-capi_91d8527519970d95"></a>
@@ -1663,7 +1663,7 @@ archive\kuba_zip\zip_open_with_password_and_error(input_zipname input_level inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zipname` | `const_char_ptr` | имя файла zip-архива. |
+| `zipname` | `const: @char` | имя файла zip-архива. |
 | `level` | `int` | уровень сжатия (0-9  — стандартные уровни в стиле zlib). |
 | `mode` | `char` | режим доступа к файлам. - 'r': открывает файл для чтения/извлечения (файл должен существовать). - 'w': создает пустой файл для записи. - 'a': добавляется к существующему архиву. |
 | `errnum` | `@int` | 0 в случае успеха, отрицательное число (< 0) в случае ошибки. |
@@ -1696,7 +1696,7 @@ if (!zip) {
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_openwitherror`](../archive.lm2#L389):**
+**Форма вызова [`zip_openwitherror`](../archive.lm2#L399):**
 
 ```lm2
 archive\kuba_zip\zip_openwitherror(input_zipname input_level input_mode input_errnum)
@@ -1704,9 +1704,9 @@ archive\kuba_zip\zip_openwitherror(input_zipname input_level input_mode input_er
 
 **Реализация C:** [zip.c:1487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1487)
 
-Источник: [zip.h:162](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L162) · [zip.h:177](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L177) · [zipcli.c:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/kuba_zip/cmd/zipcli.c#L105)
+Источник: [zip.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-162) · [Адаптер LMX: archive.lm2:385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-385) · [zip.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-177) · [Адаптер LMX: archive.lm2:385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-385) · [zipcli.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=ru#line-105)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_openwitherror](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L177)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:177 (kuba_zip: zip_openwitherror)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-177) · [Адаптер LMX: archive.lm2:385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-385)
 
 
 <a id="method-capi_852d4628b1e51572"></a>
@@ -1726,7 +1726,7 @@ extern ZIP_EXPORT void zip_stream_close ( struct zip_t * zip )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`zip_stream_close`](../archive.lm2#L842):**
+**Форма вызова [`zip_stream_close`](../archive.lm2#L852):**
 
 ```lm2
 archive\kuba_zip\zip_stream_close(input_zip)
@@ -1734,9 +1734,9 @@ archive\kuba_zip\zip_stream_close(input_zip)
 
 **Реализация C:** [zip.c:3207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3207)
 
-Источник: [zip.h:636](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L636) · [zip.h:643](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L643)
+Источник: [zip.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-636) · [Адаптер LMX: archive.lm2:835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-835) · [zip.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-643) · [Адаптер LMX: archive.lm2:835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-835)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_stream_close](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L643)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:643 (kuba_zip: zip_stream_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-643) · [Адаптер LMX: archive.lm2:835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-835)
 
 
 <a id="method-capi_3e8e7542a5e49038"></a>
@@ -1760,7 +1760,7 @@ extern ZIP_EXPORT ssize_t zip_stream_copy ( struct zip_t * zip , void * * buf , 
 
 **Результат:** размер копии
 
-**Форма вызова [`zip_stream_copy`](../archive.lm2#L628):**
+**Форма вызова [`zip_stream_copy`](../archive.lm2#L638):**
 
 ```lm2
 archive\kuba_zip\zip_stream_copy(input_zip input_buf input_bufsize)
@@ -1768,9 +1768,9 @@ archive\kuba_zip\zip_stream_copy(input_zip input_buf input_bufsize)
 
 **Реализация C:** [zip.c:3176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3176)
 
-Источник: [zip.h:624](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L624) · [zip.h:633](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L633)
+Источник: [zip.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-624) · [Адаптер LMX: archive.lm2:617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-617) · [zip.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-633) · [Адаптер LMX: archive.lm2:617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-617)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_stream_copy](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L633)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:633 (kuba_zip: zip_stream_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-633) · [Адаптер LMX: archive.lm2:617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-617)
 
 
 <a id="method-capi_4fa962875eff8aa2"></a>
@@ -1782,9 +1782,9 @@ archive\kuba_zip\zip_stream_copy(input_zip input_buf input_bufsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `const_char_ptr` | stream zip-архива. |
+| `stream` | `const: @char` | stream zip-архива. |
 | `size` | `size_t` | размер stream. |
-| `dir` | `const_char_ptr` | выходной каталог. |
+| `dir` | `const: @char` | выходной каталог. |
 | `on_extract` | `zip_stream_extract_on_extract_callback` | при callback извлечения. |
 | `arg` | `@` | непрозрачный pointer. |
 
@@ -1796,7 +1796,7 @@ extern ZIP_EXPORT int zip_stream_extract ( const char * stream , size_t size , c
 
 **Результат:** код возврата — 0 в случае успеха, отрицательное число (< 0) в случае ошибки.
 
-**Форма вызова [`zip_stream_extract`](../archive.lm2#L409):**
+**Форма вызова [`zip_stream_extract`](../archive.lm2#L419):**
 
 ```lm2
 archive\kuba_zip\zip_stream_extract(input_stream input_size input_dir input_on_extract input_arg)
@@ -1812,9 +1812,9 @@ archive\kuba_zip\zip_stream_extract(input_stream input_size input_dir input_on_e
 
 **Реализация C:** [zip.c:3039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3039)
 
-Источник: [zip.h:545](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L545) · [zip.h:563](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L563)
+Источник: [zip.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-545) · [Адаптер LMX: archive.lm2:404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-404) · [zip.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-563) · [Адаптер LMX: archive.lm2:404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-404)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_stream_extract](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L563)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:563 (kuba_zip: zip_stream_extract)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-563) · [Адаптер LMX: archive.lm2:404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-404)
 
 
 <a id="method-capi_6cf5f7a2e65c7a2d"></a>
@@ -1826,7 +1826,7 @@ archive\kuba_zip\zip_stream_extract(input_stream input_size input_dir input_on_e
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `const_char_ptr` | stream zip-архива. |
+| `stream` | `const: @char` | stream zip-архива. |
 | `size` | `size_t` | размер stream. |
 | `level` | `int` | уровень сжатия (0-9  — стандартные уровни в стиле zlib). |
 | `mode` | `char` | режим доступа к файлам. - 'r': открывает файл для чтения/извлечения (файл должен существовать). - 'w': создает пустой файл для записи. - 'd': удаляет записи из существующего архива. Вызывающая сторона сохраняет право собственности на buffer stream. Используйте zip_stream_copy() для получения измененного архива. |
@@ -1839,7 +1839,7 @@ extern ZIP_EXPORT struct zip_t * zip_stream_open ( const char * stream , size_t 
 
 **Результат:** обработчик zip-архива или NULL при ошибке
 
-**Форма вызова [`zip_stream_open`](../archive.lm2#L429):**
+**Форма вызова [`zip_stream_open`](../archive.lm2#L439):**
 
 ```lm2
 archive\kuba_zip\zip_stream_open(input_stream input_size input_level input_mode)
@@ -1847,9 +1847,9 @@ archive\kuba_zip\zip_stream_open(input_stream input_size input_level input_mode)
 
 **Реализация C:** [zip.c:3059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3059)
 
-Источник: [zip.h:569](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L569) · [zip.h:584](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L584)
+Источник: [zip.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-569) · [Адаптер LMX: archive.lm2:424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-424) · [zip.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-584) · [Адаптер LMX: archive.lm2:424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-424)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_stream_open](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L584)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:584 (kuba_zip: zip_stream_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-584) · [Адаптер LMX: archive.lm2:424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-424)
 
 
 <a id="method-capi_f55c5dab39ed07d4"></a>
@@ -1861,11 +1861,11 @@ archive\kuba_zip\zip_stream_open(input_stream input_size input_level input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `const_char_ptr` | stream zip-архива. |
+| `stream` | `const: @char` | stream zip-архива. |
 | `size` | `size_t` | размер stream. |
 | `level` | `int` | уровень сжатия (0-9  — стандартные уровни в стиле zlib). |
 | `mode` | `char` | режим доступа к файлам ('r', 'w', 'd'). |
-| `password` | `const_char_ptr` | пароль для шифрования/дешифрования. Передайте NULL, если нет. |
+| `password` | `const: @char` | пароль для шифрования/дешифрования. Передайте NULL, если нет. |
 
 **Тип результата LMX:** `@struct_zip_t`.
 
@@ -1875,7 +1875,7 @@ extern ZIP_EXPORT struct zip_t * zip_stream_open_with_password ( const char * st
 
 **Результат:** обработчик zip-архива или NULL при ошибке
 
-**Форма вызова [`zip_stream_open_with_password`](../archive.lm2#L449):**
+**Форма вызова [`zip_stream_open_with_password`](../archive.lm2#L459):**
 
 ```lm2
 archive\kuba_zip\zip_stream_open_with_password(input_stream input_size input_level input_mode input_password)
@@ -1883,9 +1883,9 @@ archive\kuba_zip\zip_stream_open_with_password(input_stream input_size input_lev
 
 **Реализация C:** [zip.c:3065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3065)
 
-Источник: [zip.h:587](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L587) · [zip.h:599](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L599)
+Источник: [zip.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-587) · [Адаптер LMX: archive.lm2:444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-444) · [zip.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-599) · [Адаптер LMX: archive.lm2:444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-444)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_stream_open_with_password](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L599)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:599 (kuba_zip: zip_stream_open_with_password)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-599) · [Адаптер LMX: archive.lm2:444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-444)
 
 
 <a id="method-capi_954666ac4401e4b1"></a>
@@ -1897,7 +1897,7 @@ archive\kuba_zip\zip_stream_open_with_password(input_stream input_size input_lev
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `const_char_ptr` | stream zip-архива. |
+| `stream` | `const: @char` | stream zip-архива. |
 | `size` | `size_t` | размер stream.* |
 | `level` | `int` | уровень сжатия (0-9  — стандартные уровни в стиле zlib). |
 | `mode` | `char` | режим доступа к файлам. - 'r': открывает файл для чтения/извлечения (файл должен существовать). - 'w': создает пустой файл для записи. - 'd': удаляет записи из существующего архива. Вызывающая сторона сохраняет право собственности на buffer stream. Используйте zip_stream_copy() для получения измененного архива. |
@@ -1911,7 +1911,7 @@ extern ZIP_EXPORT struct zip_t * zip_stream_openwitherror ( const char * stream 
 
 **Результат:** обработчик zip-архива или NULL при ошибке
 
-**Форма вызова [`zip_stream_openwitherror`](../archive.lm2#L471):**
+**Форма вызова [`zip_stream_openwitherror`](../archive.lm2#L481):**
 
 ```lm2
 archive\kuba_zip\zip_stream_openwitherror(input_stream input_size input_level input_mode input_errnum)
@@ -1919,9 +1919,9 @@ archive\kuba_zip\zip_stream_openwitherror(input_stream input_size input_level in
 
 **Реализация C:** [zip.c:3077](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3077)
 
-Источник: [zip.h:602](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L602) · [zip.h:619](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L619)
+Источник: [zip.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-602) · [Адаптер LMX: archive.lm2:464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-464) · [zip.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-619) · [Адаптер LMX: archive.lm2:464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-464)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_stream_openwitherror](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L619)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:619 (kuba_zip: zip_stream_openwitherror)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-619) · [Адаптер LMX: archive.lm2:464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-464)
 
 
 <a id="method-capi_28d1d364fc475166"></a>
@@ -1935,7 +1935,7 @@ archive\kuba_zip\zip_stream_openwitherror(input_stream input_size input_level in
 |---|---|---|
 | `errnum` | `int` | номер ошибки |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 extern ZIP_EXPORT const char * zip_strerror ( int errnum )
@@ -1963,7 +1963,7 @@ for (i = file_start; i < argc; i++) {
 
 Имена файлов, архив и режим работы задаются в аргументах команды. Лицензия примера — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Форма вызова [`zip_strerror`](../archive.lm2#L279):**
+**Форма вызова [`zip_strerror`](../archive.lm2#L289):**
 
 ```lm2
 archive\kuba_zip\zip_strerror(input_errnum)
@@ -1971,6 +1971,6 @@ archive\kuba_zip\zip_strerror(input_errnum)
 
 **Реализация C:** [zip.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-355)
 
-Источник: [zip.h:131](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L131) · [zip.h:137](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L137) · [zipcli.c:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/kuba_zip/cmd/zipcli.c#L109)
+Источник: [zip.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-131) · [Адаптер LMX: archive.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-282) · [zip.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-137) · [Адаптер LMX: archive.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-282) · [zipcli.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=ru#line-109)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: kuba_zip: zip_strerror](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L137)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Исходник C: zip.h:137 (kuba_zip: zip_strerror)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=ru#line-137) · [Адаптер LMX: archive.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-282)

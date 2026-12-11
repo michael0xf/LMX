@@ -9,8 +9,8 @@
 
 ```lm2
 ReadHeading:
-    @document\markup\md4c\const_MD_CHAR: markdown
-    @document\markup\md4c\const_MD_PARSER: parser
+    const: @document\markup\md4c\MD_CHAR: markdown
+    const: @document\markup\md4c\MD_PARSER: parser
     @: events
     return: int
     run:
@@ -43,7 +43,7 @@ ReadHeading:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@const_MD_CHAR` | Исходный текст Markdown для преобразования в HTML. † |
+| `input` | `const: @MD_CHAR` | Исходный текст Markdown для преобразования в HTML. † |
 | `input_size` | `MD_SIZE` | Длина или размер данных, на которые ссылается `input`. † |
 | `process_output` | `md_html_process_output_callback` | Обработчик получения каждого созданного текстового фрагмента HTML. † |
 | `userdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
@@ -78,7 +78,7 @@ if(ret != 0) {
 
 Текст Markdown поступает из указанного файла или со стандартного ввода. Лицензия примера — MIT.
 
-**Форма вызова [`md_html`](../document.lm2#L68719):**
+**Форма вызова [`md_html`](../document.lm2#L68766):**
 
 ```lm2
 document\markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
@@ -102,9 +102,9 @@ callback process_output() вызывается с фрагментами выв�
 
 **Реализация C:** [md4c-html.c:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.c&lang=ru#line-618)
 
-Источник: [md4c-html.h:43](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L43) · [md4c-html.h:59](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L59) · [md2html.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/md4c/md2html/md2html.c#L178)
+Источник: [md4c-html.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=ru#line-43) · [Адаптер LMX: document.lm2:68749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68749) · [md4c-html.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=ru#line-59) · [Адаптер LMX: document.lm2:68749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68749) · [md2html.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fmd4c%2Fmd2html%2Fmd2html.c&lang=ru#line-178)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Markdown](https://ru.wikipedia.org/wiki/Markdown) · [Репозиторий: md4c: md_html](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L59)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Markdown](https://ru.wikipedia.org/wiki/Markdown) · [Исходник C: md4c-html.h:59 (md4c: md_html)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=ru#line-59) · [Адаптер LMX: document.lm2:68749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68749)
 
 <a id="scenario-more_data_md4c_html"></a>
 **Преобразовать Markdown в HTML**
@@ -142,9 +142,9 @@ Md4CHtml:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `@const_MD_CHAR` | Исходный текст Markdown для разбора в события блоков и фрагментов. † |
+| `text` | `const: @MD_CHAR` | Исходный текст Markdown для разбора в события блоков и фрагментов. † |
 | `size` | `MD_SIZE` | Число исходных кодовых единиц, переданных разборщику Markdown. † |
-| `parser` | `@const_MD_PARSER` | Настройки разборщика с флагами диалекта и обработчиками блоков, фрагментов, текста и диагностики. † |
+| `parser` | `const: @MD_PARSER` | Настройки разборщика с флагами диалекта и обработчиками блоков, фрагментов, текста и диагностики. † |
 | `userdata` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `int`.
@@ -155,7 +155,7 @@ int md_parse ( const MD_CHAR * text , MD_SIZE size , const MD_PARSER * parser , 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`md_parse`](../document.lm2#L68738):**
+**Форма вызова [`md_parse`](../document.lm2#L68786):**
 
 ```lm2
 document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)
@@ -174,6 +174,6 @@ document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)
 
 **Реализация C:** [md4c.c:7339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.c&lang=ru#line-7339)
 
-Источник: [md4c.c:7334](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c.c#L7334) · [md4c.h:479](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c.h#L479) · [md4c.h:488](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c.h#L488)
+Источник: [md4c.c:7334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.c&lang=ru#line-7334) · [md4c.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=ru#line-479) · [Адаптер LMX: document.lm2:68771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68771) · [md4c.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=ru#line-488) · [Адаптер LMX: document.lm2:68771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68771)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Markdown](https://ru.wikipedia.org/wiki/Markdown) · [Репозиторий: md4c: md_parse](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c.h#L488)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Markdown](https://ru.wikipedia.org/wiki/Markdown) · [Исходник C: md4c.h:488 (md4c: md_parse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=ru#line-488) · [Адаптер LMX: document.lm2:68771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68771)

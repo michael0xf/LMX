@@ -56,11 +56,11 @@ C99Help_text_paths_cwalk:
             []char: valueNotation "8"
     ---
     Contracts:
-        ObserveBuffer :: (const_char_ptr: input0; @char: input1; size_t: input2; size_t: nativeResult; return: []uint8_t)
+        ObserveBuffer :: (const: @char: input0; @char: input1; size_t: input2; size_t: nativeResult; return: []uint8_t)
     ---
     Examples:
         usage:
-            const_char_ptr: path
+            const: @char: path
             @char: buffer
             size_t: buffer_size
             return: size_t
@@ -80,7 +80,7 @@ C99Help_text_paths_cwalk:
             []char: resultType "[]uint8_t"
             []char: expected "[47, 97, 47, 99, 0]"
         behavior:
-            const_char_ptr: path
+            const: @char: path
             @char: buffer
             size_t: buffer_size
             @C99Help_text_paths_cwalk\Contracts\ObserveBuffer: observeBuffer
@@ -88,7 +88,7 @@ C99Help_text_paths_cwalk:
             check:
                 throws: copy(@observeBuffer\throws)
                 @C99Help_text_paths_cwalk\Contracts\ObserveBuffer: savedBuffer observeBuffer
-                const_char_ptr: input00_00 path
+                const: @char: input00_00 path
                 @char: input00_01 buffer
                 size_t: input00_02 buffer_size
                 size_t: actual00 C99Help_text_paths_cwalk\Examples\usage\run(input00_00 input00_01 input00_02)
@@ -145,7 +145,7 @@ C99Help_text_paths_cwalk:
             int: line 1
             []char: role "Source of this example and its expected behavior; not the LMX test entry."
             []char: note "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
-            []char: sha256 "66ff7e992e51d56fe69c30af36541dfc5d021fcfdf95a25465c59ea84528bfb6"
+            []char: sha256 "fa7a32ece48b06e7d67931572cb30c3dfcf3e4da20f064fa19d0eace3287eba7"
         upstream000:
             []char: url "https://likle.github.io/cwalk/reference/cwk_path_normalize.html"
             []char: review "Primary upstream page read during this help review; the retained pinned source remains authoritative."

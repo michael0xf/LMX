@@ -10,12 +10,12 @@ Initialize the parser with `jsmn_init`. The object `{"a":1}` occupies seven byte
 ```lm2
 ReadJsonObject:
     @document\json\jsmn\jsmn_parser: parser
-    const_char_ptr: json
+    const: @char: json
     @document\json\jsmn\jsmntok_t: tokens
     return: int
     run:
-        const_size_t: length 7
-        const_uint: capacity 3
+        const: size_t: length 7
+        const: uint: capacity 3
         return: document\json\jsmn\jsmn_parse(parser json length tokens capacity)
 ```
 
@@ -52,17 +52,17 @@ JSMN_API void jsmn_init ( jsmn_parser * parser )
 
 **Native result:** `void`.
 
-**Call shape [`jsmn_init`](../document.lm2#L66013):**
+**Call shape [`jsmn_init`](../document.lm2#L66065):**
 
 ```lm2
 document\json\jsmn\jsmn_init(input_parser)
 ```
 
-**Implementation in header:** [jsmn.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-456)
+**Implementation in header:** [jsmn.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-456) · [LMX adapter: document.lm2:66060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66060)
 
-Source: [jsmn.h:89](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L89) · [jsmn.h:92](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L92)
+Source: [jsmn.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-89) · [LMX adapter: document.lm2:66060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66060) · [jsmn.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-92) · [LMX adapter: document.lm2:66060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66060)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jsmn: jsmn_init](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L92)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [C source: jsmn.h:92 (jsmn: jsmn_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-92) · [LMX adapter: document.lm2:66060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66060)
 
 
 <a id="method-capi_b68087f984a35ebb"></a>
@@ -75,10 +75,10 @@ Run JSON parser. It parses a JSON data string into and array of tokens, each des
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parser` | `@jsmn_parser` | Incremental JSON tokenizer state. † |
-| `js` | `const_char_ptr` | JSON source bytes whose token boundaries are extracted. † |
-| `len` | `const_size_t` | Number of accessible bytes in the JSON source. † |
+| `js` | `const: @char` | JSON source bytes whose token boundaries are extracted. † |
+| `len` | `const: size_t` | Number of accessible bytes in the JSON source. † |
 | `tokens` | `@jsmntok_t` | JSON token describing a value and its position in the input text. † |
-| `num_tokens` | `const_uint` | Number of entries in `tokens`. † |
+| `num_tokens` | `const: uint` | Number of entries in `tokens`. † |
 
 **LMX result type:** `int`.
 
@@ -88,17 +88,17 @@ JSMN_API int jsmn_parse ( jsmn_parser * parser , const char * js , const size_t 
 
 **Native result:** `int`.
 
-**Call shape [`jsmn_parse`](../document.lm2#L66003):**
+**Call shape [`jsmn_parse`](../document.lm2#L66055):**
 
 ```lm2
 document\json\jsmn\jsmn_parse(input_parser input_js input_len input_tokens input_num_tokens)
 ```
 
-**Implementation in header:** [jsmn.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-265)
+**Implementation in header:** [jsmn.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-265) · [LMX adapter: document.lm2:66041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66041)
 
-Source: [jsmn.h:94](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L94) · [jsmn.h:99](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L99)
+Source: [jsmn.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-94) · [LMX adapter: document.lm2:66041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66041) · [jsmn.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-99) · [LMX adapter: document.lm2:66041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66041)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Parsing](https://en.wikipedia.org/wiki/Parsing) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jsmn: jsmn_parse](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L99)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Parsing](https://en.wikipedia.org/wiki/Parsing) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [C source: jsmn.h:99 (jsmn: jsmn_parse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-99) · [LMX adapter: document.lm2:66041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66041)
 
 <a id="scenario-data_jsmn_incremental"></a>
 **Continue parsing an incomplete JSON document**
@@ -114,7 +114,7 @@ JsmnIncremental:
     return: int
     run:
         []char: inputBytes "{\"ok\":true,\"n\":7}\0"
-        const_char_ptr: input @inputBytes[0]
+        const: @char: input @inputBytes[0]
         document\json\jsmn\jsmn_parser: parser
         @document\json\jsmn\jsmntok_t: tokens Standard\malloc(8 * sizeof(document\json\jsmn\jsmntok_t))
         Standard\assert(tokens != 0)

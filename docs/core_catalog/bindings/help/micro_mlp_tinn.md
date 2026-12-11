@@ -10,8 +10,8 @@ Use a Tinn network with one input, one hidden neuron and one output. Set weights
 ```lm2
 FixedPrediction:
     ml\tinn\Tinn: network
-    const_float_ptr: inputValues
-    const_float_ptr: target
+    const: @float: inputValues
+    const: @float: target
     return: float
     run:
         float: rate 0.0
@@ -53,7 +53,7 @@ Tinn xtbuild ( int nips , int nhid , int nops )
 
 **Native result:** `Tinn`.
 
-**Call shape [`xtbuild`](../ml.lm2#L7720):**
+**Call shape [`xtbuild`](../ml.lm2#L7721):**
 
 ```lm2
 ml\tinn\xtbuild(input_nips input_nhid input_nops)
@@ -61,9 +61,9 @@ ml\tinn\xtbuild(input_nips input_nhid input_nops)
 
 **C implementation:** [Tinn.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-112)
 
-Source: [Tinn.h:32](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L32)
+Source: [Tinn.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-32) · [LMX adapter: ml.lm2:7712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7712)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: tinn: xtbuild](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L32)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: Tinn.h:32 (tinn: xtbuild)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-32) · [LMX adapter: ml.lm2:7712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7712)
 
 
 <a id="method-capi_d55539903135f7aa"></a>
@@ -81,7 +81,7 @@ void xtfree ( Tinn )
 
 **Native result:** `void`.
 
-**Call shape [`xtfree`](../ml.lm2#L7696):**
+**Call shape [`xtfree`](../ml.lm2#L7697):**
 
 ```lm2
 ml\tinn\xtfree(input_arg1)
@@ -89,9 +89,9 @@ ml\tinn\xtfree(input_arg1)
 
 **C implementation:** [Tinn.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-161)
 
-Source: [Tinn.h:38](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L38)
+Source: [Tinn.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-38) · [LMX adapter: ml.lm2:7693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7693)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: tinn: xtfree](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L38)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: Tinn.h:38 (tinn: xtfree)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-38) · [LMX adapter: ml.lm2:7693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7693)
 
 
 <a id="method-capi_eca9a9b4dece9642"></a>
@@ -101,7 +101,7 @@ Source: [Tinn.h:38](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `path` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `Tinn`.
 
@@ -111,7 +111,7 @@ Tinn xtload ( const char * path )
 
 **Native result:** `Tinn`.
 
-**Call shape [`xtload`](../ml.lm2#L7706):**
+**Call shape [`xtload`](../ml.lm2#L7707):**
 
 ```lm2
 ml\tinn\xtload(input_path)
@@ -119,9 +119,9 @@ ml\tinn\xtload(input_path)
 
 **C implementation:** [Tinn.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-143)
 
-Source: [Tinn.h:36](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L36)
+Source: [Tinn.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-36) · [LMX adapter: ml.lm2:7702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7702)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: tinn: xtload](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L36)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: Tinn.h:36 (tinn: xtload)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-36) · [LMX adapter: ml.lm2:7702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7702)
 
 
 <a id="method-capi_443aee4db27f1894"></a>
@@ -132,7 +132,7 @@ Source: [Tinn.h:36](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `Tinn` | Tinn network value containing weight/bias arrays, hidden/output buffers, and layer sizes. † |
-| `in` | `const_float_ptr` | Input feature array for one sample. † |
+| `in` | `const: @float` | Input feature array for one sample. † |
 
 **LMX result type:** `@float`.
 
@@ -142,7 +142,7 @@ float * xtpredict ( Tinn , const float * in )
 
 **Native result:** `float *`.
 
-**Call shape [`xtpredict`](../ml.lm2#L7743):**
+**Call shape [`xtpredict`](../ml.lm2#L7744):**
 
 ```lm2
 ml\tinn\xtpredict(input_arg1 input_in)
@@ -150,9 +150,9 @@ ml\tinn\xtpredict(input_arg1 input_in)
 
 **C implementation:** [Tinn.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-97)
 
-Source: [Tinn.h:28](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L28)
+Source: [Tinn.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-28) · [LMX adapter: ml.lm2:7737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7737)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: tinn: xtpredict](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L28)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: Tinn.h:28 (tinn: xtpredict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-28) · [LMX adapter: ml.lm2:7737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7737)
 
 <a id="scenario-more_science_two_stage_sigmoid"></a>
 **Two successive sigmoid neurons**
@@ -174,7 +174,7 @@ TwoStageSigmoid:
         net\b[0] := 0
         net\b[1] := -1
         [1]float: input [2]
-        const_float_ptr: out ml\xtpredict(net @input[0])
+        const: @float: out ml\xtpredict(net @input[0])
         double: hidden 1 / (1 + math\exp(-1.0))
         double: expected 1 / (1 + math\exp(-(2 * hidden - 1)))
         Standard\assert(math\fabs(net\h[0] - hidden) < 1e-6)
@@ -198,8 +198,8 @@ Prints an array of floats. Useful for printing predictions.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `const_float_ptr` | Float array whose entries are printed. † |
-| `size` | `const_int` | Number of float entries to print. † |
+| `arr` | `const: @float` | Float array whose entries are printed. † |
+| `size` | `const: int` | Number of float entries to print. † |
 
 ```c
 void xtprint ( const float * arr , const int size )
@@ -207,7 +207,7 @@ void xtprint ( const float * arr , const int size )
 
 **Native result:** `void`.
 
-**Call shape [`xtprint`](../ml.lm2#L7771):**
+**Call shape [`xtprint`](../ml.lm2#L7772):**
 
 ```lm2
 ml\tinn\xtprint(input_arr input_size)
@@ -215,9 +215,9 @@ ml\tinn\xtprint(input_arr input_size)
 
 **C implementation:** [Tinn.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-170)
 
-Source: [Tinn.c:169](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.c#L169) · [Tinn.h:40](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L40)
+Source: [Tinn.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-169) · [Tinn.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-40) · [LMX adapter: ml.lm2:7765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7765)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: tinn: xtprint](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L40)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: Tinn.h:40 (tinn: xtprint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-40) · [LMX adapter: ml.lm2:7765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7765)
 
 
 <a id="method-capi_9fbc28e9544b86e3"></a>
@@ -228,7 +228,7 @@ Source: [Tinn.c:169](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008c
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `Tinn` | Tinn network value containing weight/bias arrays, hidden/output buffers, and layer sizes. † |
-| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `path` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 
 ```c
 void xtsave ( Tinn , const char * path )
@@ -236,7 +236,7 @@ void xtsave ( Tinn , const char * path )
 
 **Native result:** `void`.
 
-**Call shape [`xtsave`](../ml.lm2#L7731):**
+**Call shape [`xtsave`](../ml.lm2#L7732):**
 
 ```lm2
 ml\tinn\xtsave(input_arg1 input_path)
@@ -244,9 +244,9 @@ ml\tinn\xtsave(input_arg1 input_path)
 
 **C implementation:** [Tinn.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-131)
 
-Source: [Tinn.h:34](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L34)
+Source: [Tinn.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-34) · [LMX adapter: ml.lm2:7726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7726)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: tinn: xtsave](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L34)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: Tinn.h:34 (tinn: xtsave)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-34) · [LMX adapter: ml.lm2:7726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7726)
 
 
 <a id="method-capi_4fb2d4d5251fa733"></a>
@@ -257,8 +257,8 @@ Source: [Tinn.h:34](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `Tinn` | Tinn network value containing weight/bias arrays, hidden/output buffers, and layer sizes. † |
-| `in` | `const_float_ptr` | Input feature array for one sample. † |
-| `tg` | `const_float_ptr` | Target output array used to compute training error. † |
+| `in` | `const: @float` | Input feature array for one sample. † |
+| `tg` | `const: @float` | Target output array used to compute training error. † |
 | `rate` | `float` | Learning rate scaling the training weight update. † |
 
 **LMX result type:** `float`.
@@ -269,7 +269,7 @@ float xttrain ( Tinn , const float * in , const float * tg , float rate )
 
 **Native result:** `float`.
 
-**Call shape [`xttrain`](../ml.lm2#L7759):**
+**Call shape [`xttrain`](../ml.lm2#L7760):**
 
 ```lm2
 ml\tinn\xttrain(input_arg1 input_in input_tg input_rate)
@@ -277,6 +277,6 @@ ml\tinn\xttrain(input_arg1 input_in input_tg input_rate)
 
 **C implementation:** [Tinn.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-104)
 
-Source: [Tinn.h:30](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L30)
+Source: [Tinn.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-30) · [LMX adapter: ml.lm2:7749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7749)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: tinn: xttrain](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L30)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: Tinn.h:30 (tinn: xttrain)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-30) · [LMX adapter: ml.lm2:7749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7749)

@@ -9,7 +9,7 @@
 
 ```lm2
 FoundQr:
-    @image\code\quirc\const_struct_quirc: decoder
+    const: @image\code\quirc\struct_quirc: decoder
     return: int
     run:
         int: count image\code\quirc\quirc_count(decoder)
@@ -57,7 +57,7 @@ uint8_t * quirc_begin ( struct quirc * q , int * w , int * h )
 
 **Нативный результат:** `uint8_t *`.
 
-**Форма вызова [`quirc_begin`](../image.lm2#L2183):**
+**Форма вызова [`quirc_begin`](../image.lm2#L2128):**
 
 ```lm2
 image\code\quirc\quirc_begin(input_q input_w input_h)
@@ -72,9 +72,9 @@ image\code\quirc\quirc_begin(input_q input_w input_h)
 
 **Реализация C:** [identify.c:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=ru#line-1090)
 
-Источник: [quirc.h:47](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L47) · [quirc.h:56](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L56) · [quirc.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h#L56)
+Источник: [quirc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-47) · [Адаптер LMX: image.lm2:2116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2116) · [quirc.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-56) · [Адаптер LMX: image.lm2:2116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2116) · [quirc.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-56) · [Адаптер LMX: image.lm2:2116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2116)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_begin](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L56)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: quirc.h:56 (quirc: quirc_begin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-56) · [Адаптер LMX: image.lm2:2116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2116)
 
 
 <a id="method-capi_ec93b02db9ed6c17"></a>
@@ -86,7 +86,7 @@ image\code\quirc\quirc_begin(input_q input_w input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@const_struct_quirc` | Распознаватель QR-кодов, содержащий изображение и состояние обнаруженных кодов. † |
+| `q` | `const: @struct_quirc` | Распознаватель QR-кодов, содержащий изображение и состояние обнаруженных кодов. † |
 
 **Тип результата LMX:** `int`.
 
@@ -96,7 +96,7 @@ int quirc_count ( const struct quirc * q )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`quirc_count`](../image.lm2#L2234):**
+**Форма вызова [`quirc_count`](../image.lm2#L2179):**
 
 ```lm2
 image\code\quirc\quirc_count(input_q)
@@ -104,9 +104,9 @@ image\code\quirc\quirc_count(input_q)
 
 **Реализация C:** [quirc.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-143)
 
-Источник: [quirc.h:158](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L158) · [quirc.h:161](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L161) · [quirc.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h#L161)
+Источник: [quirc.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-158) · [Адаптер LMX: image.lm2:2173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2173) · [quirc.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-161) · [Адаптер LMX: image.lm2:2173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2173) · [quirc.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-161) · [Адаптер LMX: image.lm2:2173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2173)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_count](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L161)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: quirc.h:161 (quirc: quirc_count)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-161) · [Адаптер LMX: image.lm2:2173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2173)
 
 
 <a id="method-capi_e61edb7fe7deb593"></a>
@@ -118,7 +118,7 @@ image\code\quirc\quirc_count(input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `@const_struct_quirc_code` | Сетка обнаруженного QR-кода для декодирования. † |
+| `code` | `const: @struct_quirc_code` | Сетка обнаруженного QR-кода для декодирования. † |
 | `data` | `@struct_quirc_data` | Структура результата для декодированных данных QR-кода и метаданных символа. † |
 
 **Тип результата LMX:** `quirc_decode_error_t`.
@@ -129,7 +129,7 @@ quirc_decode_error_t quirc_decode ( const struct quirc_code * code , struct quir
 
 **Нативный результат:** `quirc_decode_error_t`.
 
-**Форма вызова [`quirc_decode`](../image.lm2#L2137):**
+**Форма вызова [`quirc_decode`](../image.lm2#L2082):**
 
 ```lm2
 image\code\quirc\quirc_decode(input_code input_data)
@@ -137,9 +137,9 @@ image\code\quirc\quirc_decode(input_code input_data)
 
 **Реализация C:** [decode.c:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fdecode.c&lang=ru#line-883)
 
-Источник: [quirc.h:167](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L167) · [quirc.h:168](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L168) · [quirc.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h#L168)
+Источник: [quirc.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-167) · [Адаптер LMX: image.lm2:2074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2074) · [quirc.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-168) · [Адаптер LMX: image.lm2:2074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2074) · [quirc.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-168) · [Адаптер LMX: image.lm2:2074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2074)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_decode](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L168)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: quirc.h:168 (quirc: quirc_decode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-168) · [Адаптер LMX: image.lm2:2074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2074)
 
 
 <a id="method-capi_4138438764bdc40f"></a>
@@ -159,7 +159,7 @@ void quirc_destroy ( struct quirc * q )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`quirc_destroy`](../image.lm2#L2244):**
+**Форма вызова [`quirc_destroy`](../image.lm2#L2189):**
 
 ```lm2
 image\code\quirc\quirc_destroy(input_q)
@@ -167,9 +167,9 @@ image\code\quirc\quirc_destroy(input_q)
 
 **Реализация C:** [quirc.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-37)
 
-Источник: [quirc.h:36](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L36) · [quirc.h:37](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L37) · [quirc.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h#L37)
+Источник: [quirc.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-36) · [Адаптер LMX: image.lm2:2184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2184) · [quirc.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-37) · [Адаптер LMX: image.lm2:2184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2184) · [quirc.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-37) · [Адаптер LMX: image.lm2:2184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2184)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_destroy](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L37)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: quirc.h:37 (quirc: quirc_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-37) · [Адаптер LMX: image.lm2:2184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2184)
 
 
 <a id="method-capi_8de134e55c0f39b8"></a>
@@ -187,7 +187,7 @@ void quirc_end ( struct quirc * q )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`quirc_end`](../image.lm2#L2249):**
+**Форма вызова [`quirc_end`](../image.lm2#L2194):**
 
 ```lm2
 image\code\quirc\quirc_end(input_q)
@@ -195,9 +195,9 @@ image\code\quirc\quirc_end(input_q)
 
 **Реализация C:** [identify.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=ru#line-1104)
 
-Источник: [quirc.h:57](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L57) · [quirc.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h#L57)
+Источник: [quirc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-57) · [Адаптер LMX: image.lm2:2184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2184) · [quirc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-57) · [Адаптер LMX: image.lm2:2184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2184)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_end](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L57)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: quirc.h:57 (quirc: quirc_end)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-57) · [Адаптер LMX: image.lm2:2184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2184)
 
 
 <a id="method-capi_924cbcce0b44151b"></a>
@@ -209,7 +209,7 @@ image\code\quirc\quirc_end(input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@const_struct_quirc` | Распознаватель QR-кодов, содержащий изображение и состояние обнаруженных кодов. † |
+| `q` | `const: @struct_quirc` | Распознаватель QR-кодов, содержащий изображение и состояние обнаруженных кодов. † |
 | `index` | `int` | Индекс обнаруженного QR-кода, который требуется извлечь. † |
 | `code` | `@struct_quirc_code` | Структура результата для сетки обнаруженного QR-кода и координат его углов. † |
 
@@ -219,7 +219,7 @@ void quirc_extract ( const struct quirc * q , int index , struct quirc_code * co
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`quirc_extract`](../image.lm2#L2151):**
+**Форма вызова [`quirc_extract`](../image.lm2#L2096):**
 
 ```lm2
 image\code\quirc\quirc_extract(input_q input_index input_code)
@@ -227,9 +227,9 @@ image\code\quirc\quirc_extract(input_q input_index input_code)
 
 **Реализация C:** [identify.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=ru#line-1118)
 
-Источник: [quirc.h:163](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L163) · [quirc.h:164](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L164) · [quirc.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h#L164)
+Источник: [quirc.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-163) · [Адаптер LMX: image.lm2:2087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2087) · [quirc.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-164) · [Адаптер LMX: image.lm2:2087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2087) · [quirc.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-164) · [Адаптер LMX: image.lm2:2087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2087)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_extract](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L164)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: quirc.h:164 (quirc: quirc_extract)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-164) · [Адаптер LMX: image.lm2:2087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2087)
 
 
 <a id="method-capi_8965102ceee75c04"></a>
@@ -249,7 +249,7 @@ void quirc_flip ( struct quirc_code * code )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`quirc_flip`](../image.lm2#L2259):**
+**Форма вызова [`quirc_flip`](../image.lm2#L2204):**
 
 ```lm2
 image\code\quirc\quirc_flip(input_code)
@@ -257,9 +257,9 @@ image\code\quirc\quirc_flip(input_code)
 
 **Реализация C:** [decode.c:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fdecode.c&lang=ru#line-935)
 
-Источник: [quirc.h:171](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L171) · [quirc.h:172](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L172) · [quirc.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h#L172)
+Источник: [quirc.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-171) · [Адаптер LMX: image.lm2:2199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2199) · [quirc.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-172) · [Адаптер LMX: image.lm2:2199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2199) · [quirc.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-172) · [Адаптер LMX: image.lm2:2199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2199)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_flip](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L172)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: quirc.h:172 (quirc: quirc_flip)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-172) · [Адаптер LMX: image.lm2:2199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2199)
 
 
 <a id="method-capi_10f25b8a0ab13248"></a>
@@ -279,7 +279,7 @@ struct quirc * quirc_new ( void )
 
 **Нативный результат:** `struct quirc *`.
 
-**Форма вызова [`quirc_new`](../image.lm2#L2202):**
+**Форма вызова [`quirc_new`](../image.lm2#L2147):**
 
 ```lm2
 image\code\quirc\quirc_new()
@@ -287,9 +287,9 @@ image\code\quirc\quirc_new()
 
 **Реализация C:** [quirc.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-26)
 
-Источник: [quirc.h:31](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L31) · [quirc.h:34](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L34)
+Источник: [quirc.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-31) · [Адаптер LMX: image.lm2:2141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2141) · [quirc.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-34) · [Адаптер LMX: image.lm2:2141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2141)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_new](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L34)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: quirc.h:34 (quirc: quirc_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-34) · [Адаптер LMX: image.lm2:2141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2141)
 
 <a id="scenario-more_systems_quirc_read_code"></a>
 **Прочитать QR-код из изображения в памяти**
@@ -370,7 +370,7 @@ int quirc_resize ( struct quirc * q , int w , int h )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`quirc_resize`](../image.lm2#L2166):**
+**Форма вызова [`quirc_resize`](../image.lm2#L2111):**
 
 ```lm2
 image\code\quirc\quirc_resize(input_q input_w input_h)
@@ -385,9 +385,9 @@ image\code\quirc\quirc_resize(input_q input_w input_h)
 
 **Реализация C:** [quirc.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-48)
 
-Источник: [quirc.h:39](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L39) · [quirc.h:45](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L45) · [quirc.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h#L45)
+Источник: [quirc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-39) · [Адаптер LMX: image.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2101) · [quirc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-45) · [Адаптер LMX: image.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2101) · [quirc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-45) · [Адаптер LMX: image.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2101)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_resize](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L45)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: quirc.h:45 (quirc: quirc_resize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-45) · [Адаптер LMX: image.lm2:2101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2101)
 
 
 <a id="method-capi_b0acb2607813b0a1"></a>
@@ -401,7 +401,7 @@ image\code\quirc\quirc_resize(input_q input_w input_h)
 |---|---|---|
 | `err` | `quirc_decode_error_t` | Код ошибки декодирования QR-кода, для которого нужно описание. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 const char * quirc_strerror ( quirc_decode_error_t err )
@@ -409,7 +409,7 @@ const char * quirc_strerror ( quirc_decode_error_t err )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`quirc_strerror`](../image.lm2#L2223):**
+**Форма вызова [`quirc_strerror`](../image.lm2#L2168):**
 
 ```lm2
 image\code\quirc\quirc_strerror(input_err)
@@ -417,9 +417,9 @@ image\code\quirc\quirc_strerror(input_err)
 
 **Реализация C:** [quirc.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-159)
 
-Источник: [quirc.h:77](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L77) · [quirc.h:78](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L78) · [quirc.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h#L78)
+Источник: [quirc.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-77) · [Адаптер LMX: image.lm2:2162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2162) · [quirc.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-78) · [Адаптер LMX: image.lm2:2162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2162) · [quirc.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-78) · [Адаптер LMX: image.lm2:2162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2162)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_strerror](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L78)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: quirc.h:78 (quirc: quirc_strerror)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-78) · [Адаптер LMX: image.lm2:2162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2162)
 
 
 <a id="method-capi_8f7438bdf0f21bf5"></a>
@@ -431,7 +431,7 @@ image\code\quirc\quirc_strerror(input_err)
 
 Без аргументов.
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 const char * quirc_version ( void )
@@ -439,7 +439,7 @@ const char * quirc_version ( void )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`quirc_version`](../image.lm2#L2193):**
+**Форма вызова [`quirc_version`](../image.lm2#L2138):**
 
 ```lm2
 image\code\quirc\quirc_version()
@@ -451,7 +451,7 @@ image\code\quirc\quirc_version()
 Сохраним адрес, возвращённый `quirc_version`, и проверим его перед обращением к данным.
 
 ```lm2
-const_char_ptr: address image\code\quirc\quirc_version()
+const: @char: address image\code\quirc\quirc_version()
 int: hasAddress address != 0
 ```
 
@@ -459,6 +459,6 @@ int: hasAddress address != 0
 
 **Реализация C:** [quirc.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-21)
 
-Источник: [quirc.h:28](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L28) · [quirc.h:29](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L29)
+Источник: [quirc.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-28) · [Адаптер LMX: image.lm2:2132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2132) · [quirc.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-29) · [Адаптер LMX: image.lm2:2132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2132)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: quirc: quirc_version](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L29)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: quirc.h:29 (quirc: quirc_version)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-29) · [Адаптер LMX: image.lm2:2132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2132)

@@ -758,7 +758,30 @@ def binding_routes(entries, unavailable):
     return dict(sorted(routes.items())), dict(sorted(owners.items()))
 
 
-def native_grouped_route(entry, placement, native):
+def native_data_contract(record):
+    """Identify DATA by its registered native requirements, not public names."""
+    aliases = {row["name"]: row for row in record.get("native_aliases", record.get("aliases", ()))}
+
+    def requirement(typ, parameter_name=None):
+        physical = native_bindings.backend_requirement(record, typ, parameter_name=parameter_name)
+        base = (physical or "").lstrip("@")
+        alias = aliases.get(base[2:]) if base.startswith("c.") else None
+        return (physical, native_bindings.type_table.normalize(alias["source"]) if alias else "",
+                alias["role"] if alias else "")
+
+    return (tuple((field["name"], requirement(field["type"], field["name"])) for field in record["data"]),
+            requirement(record.get("return")))
+
+
+def native_grouped_route(entry, placement, native, retained=None):
+    library = placement["package"] + "\\" + library_name(entry["component"])
+    operation = operation_name(entry)
+    contract = native_data_contract(native)
+    if retained and native_data_contract(retained) == contract:
+        body_path = retained.get("body_path", "")
+        if (body_path.startswith(library + "\\") and body_path.endswith("\\" + operation)
+                and body_path.rsplit("\\", 1)[0] == retained.get("data_path")):
+            return body_path
     fields = [(p["type"], p["name"]) for p in native["data"]]
     types = [typ for typ, _ in fields]
     category = word(types[0]) if types and len(set(types)) == 1 else "mixed_" + "_".join(map(word, types)) if types else "none"
@@ -772,9 +795,13 @@ def native_grouped_route(entry, placement, native):
     group = "".join(names) if names and all(len(name) == 1 for name in names) else "_".join(names) or "empty"
     if not types or native["return"] != types[0]:
         group += "_to_" + word(native["return"] or "void")
-    library = placement["package"] + "\\" + library_name(entry["component"])
+    # A new group may use the same standard LMX TYPE as a different C
+    # qualifier/array/callback contract. The native key prevents their DATA
+    # registrations from being merged; existing retained routes stay stable.
+    native_key = hashlib.sha256(json.dumps(contract, separators=(",", ":")).encode()).hexdigest()[:12]
+    group += "_native_" + native_key
     data = library + "\\" + short_group(category) + "\\" + short_group(group)
-    return data + "\\" + operation_name(entry)
+    return data + "\\" + operation
 
 
 def grouped_sources(root, components, plans_by_component, project=None):
@@ -803,11 +830,11 @@ def grouped_sources(root, components, plans_by_component, project=None):
                 continue
             entry, placement = component.decode_entry(plan["id"], component.entries[plan["id"]])
             native = native_bindings.describe(entry, plan)
-            native_path = None if native["requirements"] else native_grouped_route(entry, placement, native)
+            previous_row = previous_entries.get(plan["id"], {})
+            native_path = None if native["requirements"] else native_grouped_route(entry, placement, native, previous_row)
             package, library = placement["package"], library_name(component.cid)
             library_path = package + "\\" + library
             method = operation_name(entry)
-            previous_row = previous_entries.get(plan["id"], {})
             old = adapter_route(entry)
             old_grouped = grouped_route(entry, placement, plan)
             previous_paths = sorted({p for p in (
@@ -861,7 +888,7 @@ def grouped_sources(root, components, plans_by_component, project=None):
             body_path = native_path
             data_path, method = body_path.rsplit("\\", 1)
             fields = [(f["type"], f["name"]) for f in native["data"]]
-            shape = (tuple(fields), native["return"])
+            shape = (tuple(fields), native["return"], native_data_contract(native))
             if data_path in shapes and shapes[data_path] != shape:
                 raise ValueError("Different native DATA collide: " + data_path)
             shapes[data_path] = shape
@@ -869,10 +896,13 @@ def grouped_sources(root, components, plans_by_component, project=None):
             body = at(body_path)
             if body["code"] is not None:
                 raise ValueError("Native methods collide: " + body_path)
-            body["code"] = [("return: " if native["return"] else "") + native["native_gate"] + "(" + " ".join(name for _, name in fields) + ")"]
+            body["code"] = [native_bindings.native_call_text(native)]
             tail = data_path[len(library_path) + 1:]
             signature_name = short_group(("SDL" if library == "sdl" else library) + "_" + tail.replace("\\", "_"))
             signature_path = library_path + "\\" + signature_name
+            if (body_path == previous_row.get("body_path") and
+                    previous_row.get("signature_path", "").rsplit("\\", 1)[0] == library_path):
+                signature_path = previous_row["signature_path"]
             alias_path = library_path + "\\" + method
             if method in aliases[library_path]:
                 raise ValueError("Library aliases collide: " + alias_path)

@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/code.lm2#L2635) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/code.lm2#L2684) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Содержание
 
@@ -37,7 +37,7 @@
 
   **Реализация C:** [SDL_test_assert.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_assert.c&lang=ru#line-57)
 
-  Источник: [SDL_test_assert.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L51) · [SDL_test_assert.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L57)
+  Источник: [SDL_test_assert.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_assert.h&lang=ru#line-51) · [Описание LMX: platform_extra_sdl3.lmx:4534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-4534) · [SDL_test_assert.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_assert.h&lang=ru#line-57) · [Описание LMX: platform_extra_sdl3.lmx:4534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-4534)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d8a163052d2ec9dc).
 
@@ -53,7 +53,7 @@
 
   **Реализация C:** [SDL_test_assert.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_assert.c&lang=ru#line-75)
 
-  Источник: [SDL_test_assert.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L59) · [SDL_test_assert.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L67)
+  Источник: [SDL_test_assert.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_assert.h&lang=ru#line-59) · [Описание LMX: platform_extra_sdl3.lmx:4535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-4535) · [SDL_test_assert.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_assert.h&lang=ru#line-67) · [Описание LMX: platform_extra_sdl3.lmx:4535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-4535)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8d3c360ed11dedcd).
 
@@ -67,19 +67,19 @@
 
   **Реализация C:** [SDL_test_assert.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_assert.c&lang=ru#line-101)
 
-  Источник: [SDL_test_assert.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L69) · [SDL_test_assert.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L74)
+  Источник: [SDL_test_assert.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_assert.h&lang=ru#line-69) · [Описание LMX: platform_extra_sdl3.lmx:4536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-4536) · [SDL_test_assert.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_assert.h&lang=ru#line-74) · [Описание LMX: platform_extra_sdl3.lmx:4536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-4536)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_878c41950e712463).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_AssertSummaryToTestResult`](../../docs/core_catalog/bindings/code.lm2#L3535)
+- [`code\test\SDLTest_AssertSummaryToTestResult`](../../docs/core_catalog/bindings/code.lm2#L3574)
 
   Преобразовать текущие сводные результаты проверок в результат теста.
 
   **Результат:** TEST_RESULT_PASSED, TEST_RESULT_FAILED или TEST_RESULT_NO_ASSERT.
 
-  **Форма вызова [`SDLTest_AssertSummaryToTestResult`](../../docs/core_catalog/bindings/code.lm2#L3535):**
+  **Форма вызова [`SDLTest_AssertSummaryToTestResult`](../../docs/core_catalog/bindings/code.lm2#L3574):**
 
   ```lm2
   code\test\sdl\SDLTest_AssertSummaryToTestResult()
@@ -106,17 +106,17 @@
 
   **Реализация C:** [SDL_test_assert.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_assert.c&lang=ru#line-144)
 
-  Источник: [SDL_test_assert.c:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_assert.c#L141) · [SDL_test_assert.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L86)
+  Источник: [SDL_test_assert.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_assert.c&lang=ru#line-141) · [SDL_test_assert.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_assert.h&lang=ru#line-86) · [Адаптер LMX: code.lm2:3567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3567)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_032d2e792e125afa).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_LogAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3573)
+- [`code\test\SDLTest_LogAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3612)
 
   Сводка журналов всех утверждений (всего, успешно, неудачно) с момента последнего сброса как INFO или ERROR.
 
-  **Форма вызова [`SDLTest_LogAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3573):**
+  **Форма вызова [`SDLTest_LogAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3612):**
 
   ```lm2
   code\test\sdl\SDLTest_LogAssertSummary()
@@ -131,17 +131,17 @@
 
   **Реализация C:** [SDL_test_assert.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_assert.c&lang=ru#line-130)
 
-  Источник: [SDL_test_assert.c:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_assert.c#L126) · [SDL_test_assert.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L81)
+  Источник: [SDL_test_assert.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_assert.c&lang=ru#line-126) · [SDL_test_assert.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_assert.h&lang=ru#line-81) · [Адаптер LMX: code.lm2:3595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3595)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5fd6a6eee46c1162).
 
   **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_ResetAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3585)
+- [`code\test\SDLTest_ResetAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3624)
 
   Сбрасывает счетчики сводки утверждений в ноль.
 
-  **Форма вызова [`SDLTest_ResetAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3585):**
+  **Форма вызова [`SDLTest_ResetAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3624):**
 
   ```lm2
   code\test\sdl\SDLTest_ResetAssertSummary()
@@ -149,7 +149,7 @@
 
   **Реализация C:** [SDL_test_assert.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_assert.c&lang=ru#line-120)
 
-  Источник: [SDL_test_assert.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L76) · [SDL_test_assert.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L79)
+  Источник: [SDL_test_assert.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_assert.h&lang=ru#line-76) · [Адаптер LMX: code.lm2:3595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3595) · [SDL_test_assert.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_assert.h&lang=ru#line-79) · [Адаптер LMX: code.lm2:3595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3595)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_231e6af9d127d00e).
 
@@ -171,11 +171,11 @@ Runner связывает подготовку, отдельные провер�
 | `c`, `s`, `text`, `len` | Символ или текст для вывода; `len` ограничивает число читаемых байт. |
 | `fmt`, `varargs` | Строка формата и подставляемые значения. |
 
-- [`code\test\SDLTest_CleanupTextDrawing`](../../docs/core_catalog/bindings/code.lm2#L3561)
+- [`code\test\SDLTest_CleanupTextDrawing`](../../docs/core_catalog/bindings/code.lm2#L3600)
 
   Очистка texture, используемых function рисования шрифтов.
 
-  **Форма вызова [`SDLTest_CleanupTextDrawing`](../../docs/core_catalog/bindings/code.lm2#L3561):**
+  **Форма вызова [`SDLTest_CleanupTextDrawing`](../../docs/core_catalog/bindings/code.lm2#L3600):**
 
   ```lm2
   code\test\sdl\SDLTest_CleanupTextDrawing()
@@ -183,17 +183,17 @@ Runner связывает подготовку, отдельные провер�
 
   **Реализация C:** [SDL_test_font.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=ru#line-157)
 
-  Источник: [SDL_test_font.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L158) · [SDL_test_font.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L161)
+  Источник: [SDL_test_font.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_font.h&lang=ru#line-158) · [Адаптер LMX: code.lm2:3595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3595) · [SDL_test_font.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_font.h&lang=ru#line-161) · [Адаптер LMX: code.lm2:3595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3595)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b2e7cf43a401cc8f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_CommonDrawWindowInfo`](../../docs/core_catalog/bindings/code.lm2#L3357)
+- [`code\test\SDLTest_CommonDrawWindowInfo`](../../docs/core_catalog/bindings/code.lm2#L3396)
 
   Отрисовывает различную информацию об окне (положение, размер и т. д.) в средство визуализации.
 
-  **Форма вызова [`SDLTest_CommonDrawWindowInfo`](../../docs/core_catalog/bindings/code.lm2#L3357):**
+  **Форма вызова [`SDLTest_CommonDrawWindowInfo`](../../docs/core_catalog/bindings/code.lm2#L3396):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonDrawWindowInfo(input_renderer input_window input_usedHeight)
@@ -201,19 +201,19 @@ Runner связывает подготовку, отдельные провер�
 
   **Реализация C:** [SDL_test_common.c:2792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=ru#line-2792)
 
-  Источник: [SDL_test_common.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L277) · [SDL_test_common.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L285)
+  Источник: [SDL_test_common.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_common.h&lang=ru#line-277) · [Адаптер LMX: code.lm2:3387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3387) · [SDL_test_common.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_common.h&lang=ru#line-285) · [Адаптер LMX: code.lm2:3387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3387)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dff39573fe2b6e2e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_DrawCharacter`](../../docs/core_catalog/bindings/code.lm2#L3325)
+- [`code\test\SDLTest_DrawCharacter`](../../docs/core_catalog/bindings/code.lm2#L3364)
 
   Нарисуйте string текущим установленным шрифтом.
 
   **Результат:** true в случае успеха, false в случае неудачи.
 
-  **Форма вызова [`SDLTest_DrawCharacter`](../../docs/core_catalog/bindings/code.lm2#L3325):**
+  **Форма вызова [`SDLTest_DrawCharacter`](../../docs/core_catalog/bindings/code.lm2#L3364):**
 
   ```lm2
   code\test\sdl\SDLTest_DrawCharacter(input_renderer input_x input_y input_c)
@@ -221,19 +221,19 @@ Runner связывает подготовку, отдельные провер�
 
   **Реализация C:** [SDL_test_font.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=ru#line-27)
 
-  Источник: [SDL_test_font.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L47) · [SDL_test_font.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L57)
+  Источник: [SDL_test_font.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_font.h&lang=ru#line-47) · [Адаптер LMX: code.lm2:3351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3351) · [SDL_test_font.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_font.h&lang=ru#line-57) · [Адаптер LMX: code.lm2:3351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3351)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_55df08411ca6dffc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_DrawString`](../../docs/core_catalog/bindings/code.lm2#L3343)
+- [`code\test\SDLTest_DrawString`](../../docs/core_catalog/bindings/code.lm2#L3382)
 
   Нарисуйте string UTF-8  с использованием текущего установленного шрифта.
 
   **Результат:** true в случае успеха, false в случае неудачи.
 
-  **Форма вызова [`SDLTest_DrawString`](../../docs/core_catalog/bindings/code.lm2#L3343):**
+  **Форма вызова [`SDLTest_DrawString`](../../docs/core_catalog/bindings/code.lm2#L3382):**
 
   ```lm2
   code\test\sdl\SDLTest_DrawString(input_renderer input_x input_y input_s)
@@ -262,7 +262,7 @@ Runner связывает подготовку, отдельные провер�
 
   **Реализация C:** [SDL_test_font.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=ru#line-35)
 
-  Источник: [SDL_test_font.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L59) · [SDL_test_font.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L71)
+  Источник: [SDL_test_font.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_font.h&lang=ru#line-59) · [Адаптер LMX: code.lm2:3369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3369) · [SDL_test_font.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_font.h&lang=ru#line-71) · [Адаптер LMX: code.lm2:3369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3369)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_052cd529e09f7567).
 
@@ -287,17 +287,17 @@ Runner связывает подготовку, отдельные провер�
 
   **Реализация C:** [SDL_test_font.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=ru#line-74)
 
-  Источник: [SDL_test_font.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L110) · [SDL_test_font.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L123)
+  Источник: [SDL_test_font.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_font.h&lang=ru#line-110) · [Описание LMX: platform_extra_sdl3.lmx:4607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-4607) · [SDL_test_font.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_font.h&lang=ru#line-123) · [Описание LMX: platform_extra_sdl3.lmx:4607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-4607)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_534eff25bb3d12b2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_TextWindowAddTextWithLength`](../../docs/core_catalog/bindings/code.lm2#L3295)
+- [`code\test\SDLTest_TextWindowAddTextWithLength`](../../docs/core_catalog/bindings/code.lm2#L3334)
 
   Добавить текст в окно вывода многострочного текста
 
-  **Форма вызова [`SDLTest_TextWindowAddTextWithLength`](../../docs/core_catalog/bindings/code.lm2#L3295):**
+  **Форма вызова [`SDLTest_TextWindowAddTextWithLength`](../../docs/core_catalog/bindings/code.lm2#L3334):**
 
   ```lm2
   code\test\sdl\SDLTest_TextWindowAddTextWithLength(input_textwin input_text input_len)
@@ -314,17 +314,17 @@ Runner связывает подготовку, отдельные провер�
 
   **Реализация C:** [SDL_test_font.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=ru#line-86)
 
-  Источник: [SDL_test_font.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L125) · [SDL_test_font.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L138)
+  Источник: [SDL_test_font.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_font.h&lang=ru#line-125) · [Адаптер LMX: code.lm2:3325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3325) · [SDL_test_font.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_font.h&lang=ru#line-138) · [Адаптер LMX: code.lm2:3325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3325)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_27141d3aae5d8b44).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_TextWindowClear`](../../docs/core_catalog/bindings/code.lm2#L3688)
+- [`code\test\SDLTest_TextWindowClear`](../../docs/core_catalog/bindings/code.lm2#L3727)
 
   Очистить текст в окне вывода многострочного текста
 
-  **Форма вызова [`SDLTest_TextWindowClear`](../../docs/core_catalog/bindings/code.lm2#L3688):**
+  **Форма вызова [`SDLTest_TextWindowClear`](../../docs/core_catalog/bindings/code.lm2#L3727):**
 
   ```lm2
   code\test\sdl\SDLTest_TextWindowClear(input_textwin)
@@ -339,19 +339,19 @@ Runner связывает подготовку, отдельные провер�
 
   **Реализация C:** [SDL_test_font.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=ru#line-135)
 
-  Источник: [SDL_test_font.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L140) · [SDL_test_font.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L147)
+  Источник: [SDL_test_font.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_font.h&lang=ru#line-140) · [Адаптер LMX: code.lm2:3722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3722) · [SDL_test_font.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_font.h&lang=ru#line-147) · [Адаптер LMX: code.lm2:3722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3722)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5714a2aea1dc11d9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_TextWindowCreate`](../../docs/core_catalog/bindings/code.lm2#L2926)
+- [`code\test\SDLTest_TextWindowCreate`](../../docs/core_catalog/bindings/code.lm2#L2965)
 
   Создать окно вывода многострочного текста
 
   **Результат:** новое окно или NULL в случае сбоя.
 
-  **Форма вызова [`SDLTest_TextWindowCreate`](../../docs/core_catalog/bindings/code.lm2#L2926):**
+  **Форма вызова [`SDLTest_TextWindowCreate`](../../docs/core_catalog/bindings/code.lm2#L2965):**
 
   ```lm2
   code\test\sdl\SDLTest_TextWindowCreate(input_x input_y input_w input_h)
@@ -366,17 +366,17 @@ Runner связывает подготовку, отдельные провер�
 
   **Реализация C:** [SDL_test_font.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=ru#line-40)
 
-  Источник: [SDL_test_font.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L84) · [SDL_test_font.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L96)
+  Источник: [SDL_test_font.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_font.h&lang=ru#line-84) · [Адаптер LMX: code.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2952) · [SDL_test_font.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_font.h&lang=ru#line-96) · [Адаптер LMX: code.lm2:2952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2952)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8e3e961b3cd4aa7d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_TextWindowDestroy`](../../docs/core_catalog/bindings/code.lm2#L3694)
+- [`code\test\SDLTest_TextWindowDestroy`](../../docs/core_catalog/bindings/code.lm2#L3733)
 
   Освободите память, связанную с окном вывода многострочного текста.
 
-  **Форма вызова [`SDLTest_TextWindowDestroy`](../../docs/core_catalog/bindings/code.lm2#L3694):**
+  **Форма вызова [`SDLTest_TextWindowDestroy`](../../docs/core_catalog/bindings/code.lm2#L3733):**
 
   ```lm2
   code\test\sdl\SDLTest_TextWindowDestroy(input_textwin)
@@ -391,17 +391,17 @@ Runner связывает подготовку, отдельные провер�
 
   **Реализация C:** [SDL_test_font.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=ru#line-148)
 
-  Источник: [SDL_test_font.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L149) · [SDL_test_font.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L156)
+  Источник: [SDL_test_font.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_font.h&lang=ru#line-149) · [Адаптер LMX: code.lm2:3722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3722) · [SDL_test_font.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_font.h&lang=ru#line-156) · [Адаптер LMX: code.lm2:3722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3722)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8ad38e5d8dd34961).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_TextWindowDisplay`](../../docs/core_catalog/bindings/code.lm2#L3307)
+- [`code\test\SDLTest_TextWindowDisplay`](../../docs/core_catalog/bindings/code.lm2#L3346)
 
   Отображение окна вывода многострочного текста
 
-  **Форма вызова [`SDLTest_TextWindowDisplay`](../../docs/core_catalog/bindings/code.lm2#L3307):**
+  **Форма вызова [`SDLTest_TextWindowDisplay`](../../docs/core_catalog/bindings/code.lm2#L3346):**
 
   ```lm2
   code\test\sdl\SDLTest_TextWindowDisplay(input_textwin input_renderer)
@@ -418,7 +418,7 @@ Runner связывает подготовку, отдельные провер�
 
   **Реализация C:** [SDL_test_font.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=ru#line-62)
 
-  Источник: [SDL_test_font.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L98) · [SDL_test_font.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L108)
+  Источник: [SDL_test_font.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_font.h&lang=ru#line-98) · [Адаптер LMX: code.lm2:3339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3339) · [SDL_test_font.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_font.h&lang=ru#line-108) · [Адаптер LMX: code.lm2:3339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3339)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e1bc7e26e18f91b3).
 
@@ -437,13 +437,13 @@ Runner задаёт начало, выполнение и завершение �
 | `crcContext`, `mdContext`, `inBuf`, `inLen`, `crc32` | Состояние `crc32` или MD5, очередная порция из `inLen` байт и выход `crc32`. `Md5Final` записывает итог в поле digest контекста. |
 | `fmt`, `varargs`, `priority`, `prefix`, `buffer`, `size`, `length` | Формат и значения для журнала, важность сообщения, префикс и исходный буфер. `LogEscapedString` читает `size` байт; `GenerateRunSeed` получает требуемую длину `length`. |
 
-- [`code\test\SDLTest_CommonArg`](../../docs/core_catalog/bindings/code.lm2#L3172)
+- [`code\test\SDLTest_CommonArg`](../../docs/core_catalog/bindings/code.lm2#L3211)
 
   Обработайте один общий argument.
 
   **Результат:** количество обработанных argument (например, 1 для --fullscreen, 2 для --video [videodriver] или -1 в случае ошибки.
 
-  **Форма вызова [`SDLTest_CommonArg`](../../docs/core_catalog/bindings/code.lm2#L3172):**
+  **Форма вызова [`SDLTest_CommonArg`](../../docs/core_catalog/bindings/code.lm2#L3211):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonArg(input_state input_index)
@@ -451,19 +451,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_common.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=ru#line-784)
 
-  Источник: [SDL_test_common.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L195) · [SDL_test_common.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L203)
+  Источник: [SDL_test_common.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_common.h&lang=ru#line-195) · [Адаптер LMX: code.lm2:3202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3202) · [SDL_test_common.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_common.h&lang=ru#line-203) · [Адаптер LMX: code.lm2:3202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3202)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0eb5d86c8958a162).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_CommonCreateState`](../../docs/core_catalog/bindings/code.lm2#L3414)
+- [`code\test\SDLTest_CommonCreateState`](../../docs/core_catalog/bindings/code.lm2#L3453)
 
   Анализ parameter командной строки и создание общего состояния.
 
   **Результат:** недавно выделенный object общего состояния.
 
-  **Форма вызова [`SDLTest_CommonCreateState`](../../docs/core_catalog/bindings/code.lm2#L3414):**
+  **Форма вызова [`SDLTest_CommonCreateState`](../../docs/core_catalog/bindings/code.lm2#L3453):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonCreateState(input_argv input_flags)
@@ -471,19 +471,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_common.c:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=ru#line-701)
 
-  Источник: [SDL_test_common.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L176) · [SDL_test_common.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L184)
+  Источник: [SDL_test_common.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_common.h&lang=ru#line-176) · [Адаптер LMX: code.lm2:3444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3444) · [SDL_test_common.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_common.h&lang=ru#line-184) · [Адаптер LMX: code.lm2:3444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3444)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6a2388622c76a21d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_CommonDefaultArgs`](../../docs/core_catalog/bindings/code.lm2#L3188)
+- [`code\test\SDLTest_CommonDefaultArgs`](../../docs/core_catalog/bindings/code.lm2#L3227)
 
   Простая обработка argument, когда тестовому приложению не нужны специальные argument.
 
   **Результат:** false, если приложение должно закрыться, в противном случае — true.
 
-  **Форма вызова [`SDLTest_CommonDefaultArgs`](../../docs/core_catalog/bindings/code.lm2#L3188):**
+  **Форма вызова [`SDLTest_CommonDefaultArgs`](../../docs/core_catalog/bindings/code.lm2#L3227):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonDefaultArgs(input_state input_argc input_argv)
@@ -491,17 +491,17 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_common.c:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=ru#line-826)
 
-  Источник: [SDL_test_common.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L229) · [SDL_test_common.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L238)
+  Источник: [SDL_test_common.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_common.h&lang=ru#line-229) · [Адаптер LMX: code.lm2:3216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3216) · [SDL_test_common.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_common.h&lang=ru#line-238) · [Адаптер LMX: code.lm2:3216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3216)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4d7806a67602cdc3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_CommonDestroyState`](../../docs/core_catalog/bindings/code.lm2#L3612)
+- [`code\test\SDLTest_CommonDestroyState`](../../docs/core_catalog/bindings/code.lm2#L3651)
 
   Освободите общий object состояния.
 
-  **Форма вызова [`SDLTest_CommonDestroyState`](../../docs/core_catalog/bindings/code.lm2#L3612):**
+  **Форма вызова [`SDLTest_CommonDestroyState`](../../docs/core_catalog/bindings/code.lm2#L3651):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonDestroyState(input_state)
@@ -516,17 +516,17 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_common.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=ru#line-779)
 
-  Источник: [SDL_test_common.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L186) · [SDL_test_common.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L193)
+  Источник: [SDL_test_common.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_common.h&lang=ru#line-186) · [Адаптер LMX: code.lm2:3646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3646) · [SDL_test_common.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_common.h&lang=ru#line-193) · [Адаптер LMX: code.lm2:3646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3646)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2eb3a577b3c01e02).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_CommonEvent`](../../docs/core_catalog/bindings/code.lm2#L3202)
+- [`code\test\SDLTest_CommonEvent`](../../docs/core_catalog/bindings/code.lm2#L3241)
 
   Общий event handler для тестовых окон, если вы используете стандартный SDL_main.
 
-  **Форма вызова [`SDLTest_CommonEvent`](../../docs/core_catalog/bindings/code.lm2#L3202):**
+  **Форма вызова [`SDLTest_CommonEvent`](../../docs/core_catalog/bindings/code.lm2#L3241):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonEvent(input_state input_event input_done)
@@ -534,19 +534,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_common.c:2749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=ru#line-2749)
 
-  Источник: [SDL_test_common.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L249) · [SDL_test_common.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L256)
+  Источник: [SDL_test_common.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_common.h&lang=ru#line-249) · [Адаптер LMX: code.lm2:3232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3232) · [SDL_test_common.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_common.h&lang=ru#line-256) · [Адаптер LMX: code.lm2:3232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3232)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d9efc560d4197637).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_CommonEventMainCallbacks`](../../docs/core_catalog/bindings/code.lm2#L3216)
+- [`code\test\SDLTest_CommonEventMainCallbacks`](../../docs/core_catalog/bindings/code.lm2#L3255)
 
   Общий event handler для тестовых окон, если вы используете SDL_AppEvent.
 
   **Результат:** Значение, подходящее для возврата из SDL_AppEvent().
 
-  **Форма вызова [`SDLTest_CommonEventMainCallbacks`](../../docs/core_catalog/bindings/code.lm2#L3216):**
+  **Форма вызова [`SDLTest_CommonEventMainCallbacks`](../../docs/core_catalog/bindings/code.lm2#L3255):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonEventMainCallbacks(input_state input_event)
@@ -561,19 +561,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_common.c:2284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=ru#line-2284)
 
-  Источник: [SDL_test_common.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L258) · [SDL_test_common.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L267)
+  Источник: [SDL_test_common.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_common.h&lang=ru#line-258) · [Адаптер LMX: code.lm2:3246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3246) · [SDL_test_common.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_common.h&lang=ru#line-267) · [Адаптер LMX: code.lm2:3246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3246)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4aacf60c815bd8c6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_CommonInit`](../../docs/core_catalog/bindings/code.lm2#L3603)
+- [`code\test\SDLTest_CommonInit`](../../docs/core_catalog/bindings/code.lm2#L3642)
 
   Открыть тестовое окно.
 
   **Результат:** true, если инициализация прошла успешно, в противном случае — false
 
-  **Форма вызова [`SDLTest_CommonInit`](../../docs/core_catalog/bindings/code.lm2#L3603):**
+  **Форма вызова [`SDLTest_CommonInit`](../../docs/core_catalog/bindings/code.lm2#L3642):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonInit(input_state)
@@ -581,17 +581,17 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_common.c:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=ru#line-1224)
 
-  Источник: [SDL_test_common.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L220) · [SDL_test_common.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L227)
+  Источник: [SDL_test_common.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_common.h&lang=ru#line-220) · [Адаптер LMX: code.lm2:3635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3635) · [SDL_test_common.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_common.h&lang=ru#line-227) · [Адаптер LMX: code.lm2:3635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3635)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dc8631eacfd90776).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_CommonLogUsage`](../../docs/core_catalog/bindings/code.lm2#L3158)
+- [`code\test\SDLTest_CommonLogUsage`](../../docs/core_catalog/bindings/code.lm2#L3197)
 
   Регистрирует информацию об использовании командной строки.
 
-  **Форма вызова [`SDLTest_CommonLogUsage`](../../docs/core_catalog/bindings/code.lm2#L3158):**
+  **Форма вызова [`SDLTest_CommonLogUsage`](../../docs/core_catalog/bindings/code.lm2#L3197):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonLogUsage(input_state input_argv0 input_options)
@@ -607,17 +607,17 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_common.c:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=ru#line-801)
 
-  Источник: [SDL_test_common.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L206) · [SDL_test_common.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L218)
+  Источник: [SDL_test_common.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_common.h&lang=ru#line-206) · [Адаптер LMX: code.lm2:3187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3187) · [SDL_test_common.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_common.h&lang=ru#line-218) · [Адаптер LMX: code.lm2:3187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3187)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d44d51384f1df75d).
 
   **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_CommonQuit`](../../docs/core_catalog/bindings/code.lm2#L3618)
+- [`code\test\SDLTest_CommonQuit`](../../docs/core_catalog/bindings/code.lm2#L3657)
 
   Закройте тестовое окно.
 
-  **Форма вызова [`SDLTest_CommonQuit`](../../docs/core_catalog/bindings/code.lm2#L3618):**
+  **Форма вызова [`SDLTest_CommonQuit`](../../docs/core_catalog/bindings/code.lm2#L3657):**
 
   ```lm2
   code\test\sdl\SDLTest_CommonQuit(input_state)
@@ -625,19 +625,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_common.c:2756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=ru#line-2756)
 
-  Источник: [SDL_test_common.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L269) · [SDL_test_common.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L275)
+  Источник: [SDL_test_common.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_common.h&lang=ru#line-269) · [Адаптер LMX: code.lm2:3646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3646) · [SDL_test_common.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_common.h&lang=ru#line-275) · [Адаптер LMX: code.lm2:3646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3646)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1bf716d27bc91e1e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_CompareMemory`](../../docs/core_catalog/bindings/code.lm2#L3128)
+- [`code\test\SDLTest_CompareMemory`](../../docs/core_catalog/bindings/code.lm2#L3167)
 
   Сравнивает блоки memory 2 на равенство.
 
   **Результат:** 0, если левый и правый блоки memory равны, ненулевой, если они не равны.
 
-  **Форма вызова [`SDLTest_CompareMemory`](../../docs/core_catalog/bindings/code.lm2#L3128):**
+  **Форма вызова [`SDLTest_CompareMemory`](../../docs/core_catalog/bindings/code.lm2#L3167):**
 
   ```lm2
   code\test\sdl\SDLTest_CompareMemory(input_actual input_size_actual input_reference input_size_reference)
@@ -652,19 +652,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_compare.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_compare.c&lang=ru#line-250)
 
-  Источник: [SDL_test_compare.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_compare.h#L57) · [SDL_test_compare.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_compare.h#L69)
+  Источник: [SDL_test_compare.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_compare.h&lang=ru#line-57) · [Адаптер LMX: code.lm2:3154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3154) · [SDL_test_compare.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_compare.h&lang=ru#line-69) · [Адаптер LMX: code.lm2:3154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3154)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9df95b6f10054b30).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_CompareSurfaces`](../../docs/core_catalog/bindings/code.lm2#L3375)
+- [`code\test\SDLTest_CompareSurfaces`](../../docs/core_catalog/bindings/code.lm2#L3414)
 
   Сравнивает поверхность и данные эталонного изображения на предмет равенства.
 
   **Результат:** 0, если сравнение удалось, >0 (=количество пикселей, для которых сравнение не удалось), если сравнение не удалось, -1, если какая-либо из поверхностей была NULL, -2 , если размеры поверхностей различаются.
 
-  **Форма вызова [`SDLTest_CompareSurfaces`](../../docs/core_catalog/bindings/code.lm2#L3375):**
+  **Форма вызова [`SDLTest_CompareSurfaces`](../../docs/core_catalog/bindings/code.lm2#L3414):**
 
   ```lm2
   code\test\sdl\SDLTest_CompareSurfaces(input_surface input_referenceSurface input_allowable_error)
@@ -679,15 +679,15 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_compare.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_compare.c&lang=ru#line-37)
 
-  Источник: [SDL_test_compare.c:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_compare.c#L36) · [SDL_test_compare.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_compare.h#L45)
+  Источник: [SDL_test_compare.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_compare.c&lang=ru#line-36) · [SDL_test_compare.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_compare.h&lang=ru#line-45) · [Адаптер LMX: code.lm2:3401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3401)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_29618459b4e77723).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L3384)
+- [`code\test\SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L3423)
 
-  **Форма вызова [`SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L3384):**
+  **Форма вызова [`SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L3423):**
 
   ```lm2
   code\test\sdl\SDLTest_CompareSurfacesIgnoreTransparentPixels(input_surface input_referenceSurface input_allowable_error)
@@ -695,19 +695,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_compare.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_compare.c&lang=ru#line-142)
 
-  Источник: [SDL_test_compare.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_compare.h#L55) · [SDL_test_compare.c:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_compare.c#L199)
+  Источник: [SDL_test_compare.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_compare.h&lang=ru#line-55) · [Адаптер LMX: code.lm2:3401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3401) · [SDL_test_compare.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_compare.c&lang=ru#line-199)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5334caecdb104eb2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_Crc32Calc`](../../docs/core_catalog/bindings/code.lm2#L3256)
+- [`code\test\SDLTest_Crc32Calc`](../../docs/core_catalog/bindings/code.lm2#L3295)
 
   вычислить crc32 из блока данных
 
   **Результат:** true в случае успеха или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDLTest_Crc32Calc`](../../docs/core_catalog/bindings/code.lm2#L3256):**
+  **Форма вызова [`SDLTest_Crc32Calc`](../../docs/core_catalog/bindings/code.lm2#L3295):**
 
   ```lm2
   code\test\sdl\SDLTest_Crc32Calc(input_crcContext input_inBuf input_inLen input_crc32)
@@ -722,17 +722,17 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_crc32.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_crc32.c&lang=ru#line-68)
 
-  Источник: [SDL_test_crc32.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_crc32.c#L67) · [SDL_test_crc32.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_crc32.h#L84)
+  Источник: [SDL_test_crc32.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_crc32.c&lang=ru#line-67) · [SDL_test_crc32.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_crc32.h&lang=ru#line-84) · [Адаптер LMX: code.lm2:3282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3282)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f67edca75a42f74a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_Crc32CalcBuffer`](../../docs/core_catalog/bindings/code.lm2#L3265)
+- [`code\test\SDLTest_Crc32CalcBuffer`](../../docs/core_catalog/bindings/code.lm2#L3304)
 
   Включить блок memory в crc
 
-  **Форма вызова [`SDLTest_Crc32CalcBuffer`](../../docs/core_catalog/bindings/code.lm2#L3265):**
+  **Форма вызова [`SDLTest_Crc32CalcBuffer`](../../docs/core_catalog/bindings/code.lm2#L3304):**
 
   ```lm2
   code\test\sdl\SDLTest_Crc32CalcBuffer(input_crcContext input_inBuf input_inLen input_crc32)
@@ -740,17 +740,17 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_crc32.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_crc32.c&lang=ru#line-123)
 
-  Источник: [SDL_test_crc32.c:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_crc32.c#L121) · [SDL_test_crc32.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_crc32.h#L101)
+  Источник: [SDL_test_crc32.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_crc32.c&lang=ru#line-121) · [SDL_test_crc32.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_crc32.h&lang=ru#line-101) · [Адаптер LMX: code.lm2:3282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3282)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dba0018fdad40a93).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_Crc32CalcEnd`](../../docs/core_catalog/bindings/code.lm2#L3230)
+- [`code\test\SDLTest_Crc32CalcEnd`](../../docs/core_catalog/bindings/code.lm2#L3269)
 
   Завершить расчет CRC
 
-  **Форма вызова [`SDLTest_Crc32CalcEnd`](../../docs/core_catalog/bindings/code.lm2#L3230):**
+  **Форма вызова [`SDLTest_Crc32CalcEnd`](../../docs/core_catalog/bindings/code.lm2#L3269):**
 
   ```lm2
   code\test\sdl\SDLTest_Crc32CalcEnd(input_crcContext input_crc32)
@@ -758,17 +758,17 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_crc32.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_crc32.c&lang=ru#line-105)
 
-  Источник: [SDL_test_crc32.c:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_crc32.c#L103) · [SDL_test_crc32.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_crc32.h#L100)
+  Источник: [SDL_test_crc32.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_crc32.c&lang=ru#line-103) · [SDL_test_crc32.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_crc32.h&lang=ru#line-100) · [Адаптер LMX: code.lm2:3260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3260)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f5bede672c19dfef).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_Crc32CalcStart`](../../docs/core_catalog/bindings/code.lm2#L3238)
+- [`code\test\SDLTest_Crc32CalcStart`](../../docs/core_catalog/bindings/code.lm2#L3277)
 
   Та же процедура, разбитая на три этапа
 
-  **Форма вызова [`SDLTest_Crc32CalcStart`](../../docs/core_catalog/bindings/code.lm2#L3238):**
+  **Форма вызова [`SDLTest_Crc32CalcStart`](../../docs/core_catalog/bindings/code.lm2#L3277):**
 
   ```lm2
   code\test\sdl\SDLTest_Crc32CalcStart(input_crcContext input_crc32)
@@ -783,19 +783,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_crc32.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_crc32.c&lang=ru#line-87)
 
-  Источник: [SDL_test_crc32.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_crc32.c#L85) · [SDL_test_crc32.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_crc32.h#L98)
+  Источник: [SDL_test_crc32.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_crc32.c&lang=ru#line-85) · [SDL_test_crc32.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_crc32.h&lang=ru#line-98) · [Адаптер LMX: code.lm2:3260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3260)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6ad3821105a8651e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_Crc32Done`](../../docs/core_catalog/bindings/code.lm2#L3630)
+- [`code\test\SDLTest_Crc32Done`](../../docs/core_catalog/bindings/code.lm2#L3669)
 
   очистить context CRC
 
   **Результат:** true в случае успеха или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDLTest_Crc32Done`](../../docs/core_catalog/bindings/code.lm2#L3630):**
+  **Форма вызова [`SDLTest_Crc32Done`](../../docs/core_catalog/bindings/code.lm2#L3669):**
 
   ```lm2
   code\test\sdl\SDLTest_Crc32Done(input_crcContext)
@@ -817,19 +817,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_crc32.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_crc32.c&lang=ru#line-153)
 
-  Источник: [SDL_test_crc32.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_crc32.h#L103) · [SDL_test_crc32.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_crc32.h#L113)
+  Источник: [SDL_test_crc32.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_crc32.h&lang=ru#line-103) · [Адаптер LMX: code.lm2:3662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3662) · [SDL_test_crc32.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_crc32.h&lang=ru#line-113) · [Адаптер LMX: code.lm2:3662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3662)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b7e4be03eb413e17).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_Crc32Init`](../../docs/core_catalog/bindings/code.lm2#L3637)
+- [`code\test\SDLTest_Crc32Init`](../../docs/core_catalog/bindings/code.lm2#L3676)
 
   Инициализируйте context CRC.
 
   **Результат:** true в случае успеха или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDLTest_Crc32Init`](../../docs/core_catalog/bindings/code.lm2#L3637):**
+  **Форма вызова [`SDLTest_Crc32Init`](../../docs/core_catalog/bindings/code.lm2#L3676):**
 
   ```lm2
   code\test\sdl\SDLTest_Crc32Init(input_crcContext)
@@ -847,19 +847,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_crc32.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_crc32.c&lang=ru#line-30)
 
-  Источник: [SDL_test_crc32.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_crc32.c#L22) · [SDL_test_crc32.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_crc32.h#L71)
+  Источник: [SDL_test_crc32.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_crc32.c&lang=ru#line-22) · [SDL_test_crc32.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_crc32.h&lang=ru#line-71) · [Адаптер LMX: code.lm2:3662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3662)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_94bbf4b3f87526f3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_CreateTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3143)
+- [`code\test\SDLTest_CreateTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3182)
 
   Создайте новый исполнитель набора тестов, который будет выполнять заданные наборы тестов. Он зарегистрирует argument интерфейса жгута в общем состоянии SDL.
 
   **Результат:** результат тестового запуска: 0, если все тесты пройдены, 1, если какие-либо тесты не пройдены.
 
-  **Форма вызова [`SDLTest_CreateTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3143):**
+  **Форма вызова [`SDLTest_CreateTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3182):**
 
   ```lm2
   code\test\sdl\SDLTest_CreateTestSuiteRunner(input_state input_testSuites)
@@ -867,17 +867,17 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_harness.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_harness.c&lang=ru#line-821)
 
-  Источник: [SDL_test_harness.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_harness.h#L117) · [SDL_test_harness.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_harness.h#L126)
+  Источник: [SDL_test_harness.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_harness.h&lang=ru#line-117) · [Адаптер LMX: code.lm2:3172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3172) · [SDL_test_harness.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_harness.h&lang=ru#line-126) · [Адаптер LMX: code.lm2:3172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3172)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_78dc7a18ef3c421a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_DestroyTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3678)
+- [`code\test\SDLTest_DestroyTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3717)
 
   Уничтожьте средство запуска набора тестов. Он отменит регистрацию argument командной строки в общем состоянии SDL.
 
-  **Форма вызова [`SDLTest_DestroyTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3678):**
+  **Форма вызова [`SDLTest_DestroyTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3717):**
 
   ```lm2
   code\test\sdl\SDLTest_DestroyTestSuiteRunner(input_runner)
@@ -885,13 +885,13 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_harness.c:856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_harness.c&lang=ru#line-856)
 
-  Источник: [SDL_test_harness.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_harness.h#L128) · [SDL_test_harness.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_harness.h#L134)
+  Источник: [SDL_test_harness.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_harness.h&lang=ru#line-128) · [Адаптер LMX: code.lm2:3712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3712) · [SDL_test_harness.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_harness.h&lang=ru#line-134) · [Адаптер LMX: code.lm2:3712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3712)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_87eaf041a0d1cdba).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_ExecuteTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3669)
+- [`code\test\SDLTest_ExecuteTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3708)
 
   Выполните набор тестов, используя настроенное начальное число запуска, ключ выполнения, фильтр и т. д.
 
@@ -899,7 +899,7 @@ Runner задаёт начало, выполнение и завершение �
 
   Результат тестового запуска; 0, если все тесты пройдены, 1, если какие-либо тесты не пройдены.
 
-  **Форма вызова [`SDLTest_ExecuteTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3669):**
+  **Форма вызова [`SDLTest_ExecuteTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3708):**
 
   ```lm2
   code\test\sdl\SDLTest_ExecuteTestSuiteRunner(input_runner)
@@ -916,19 +916,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_harness.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_harness.c&lang=ru#line-357)
 
-  Источник: [SDL_test_harness.c:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_harness.c#L347) · [SDL_test_harness.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_harness.h#L136)
+  Источник: [SDL_test_harness.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_harness.c&lang=ru#line-347) · [SDL_test_harness.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_harness.h&lang=ru#line-136) · [Адаптер LMX: code.lm2:3700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3700)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_235cfe5d075ccde0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_GenerateRunSeed`](../../docs/core_catalog/bindings/code.lm2#L3400)
+- [`code\test\SDLTest_GenerateRunSeed`](../../docs/core_catalog/bindings/code.lm2#L3439)
 
   Генерирует исходную string случайного запуска для жгута. Сгенерированное начальное число будет содержать буквенно-цифровые символы (0-9A-Z).
 
   **Результат:** Исходная string с нулевым завершением, равная входному buffer в случае успеха, NULL в случае неудачи.
 
-  **Форма вызова [`SDLTest_GenerateRunSeed`](../../docs/core_catalog/bindings/code.lm2#L3400):**
+  **Форма вызова [`SDLTest_GenerateRunSeed`](../../docs/core_catalog/bindings/code.lm2#L3439):**
 
   ```lm2
   code\test\sdl\SDLTest_GenerateRunSeed(input_buffer input_length)
@@ -936,7 +936,7 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_harness.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_harness.c&lang=ru#line-68)
 
-  Источник: [SDL_test_harness.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_harness.h#L101) · [SDL_test_harness.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_harness.h#L110)
+  Источник: [SDL_test_harness.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_harness.h&lang=ru#line-101) · [Адаптер LMX: code.lm2:3428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3428) · [SDL_test_harness.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_harness.h&lang=ru#line-110) · [Адаптер LMX: code.lm2:3428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3428)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1d531324085bc83c).
 
@@ -950,17 +950,17 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_log.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_log.c&lang=ru#line-109)
 
-  Источник: [SDL_test_log.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h#L53) · [SDL_test_log.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h#L58)
+  Источник: [SDL_test_log.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_log.h&lang=ru#line-53) · [Описание LMX: platform_extra_sdl3.lmx:4567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-4567) · [SDL_test_log.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_log.h&lang=ru#line-58) · [Описание LMX: platform_extra_sdl3.lmx:4567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-4567)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_87075ec1a955b8e4).
 
   **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_LogAllocations`](../../docs/core_catalog/bindings/code.lm2#L3567)
+- [`code\test\SDLTest_LogAllocations`](../../docs/core_catalog/bindings/code.lm2#L3606)
 
   Распечатайте журнал всех невыполненных ассигнований
 
-  **Форма вызова [`SDLTest_LogAllocations`](../../docs/core_catalog/bindings/code.lm2#L3567):**
+  **Форма вызова [`SDLTest_LogAllocations`](../../docs/core_catalog/bindings/code.lm2#L3606):**
 
   ```lm2
   code\test\sdl\SDLTest_LogAllocations()
@@ -975,7 +975,7 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_memory.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_memory.c&lang=ru#line-359)
 
-  Источник: [SDL_test_memory.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_memory.h#L53) · [SDL_test_memory.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_memory.h#L58)
+  Источник: [SDL_test_memory.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_memory.h&lang=ru#line-53) · [Адаптер LMX: code.lm2:3595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3595) · [SDL_test_memory.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_memory.h&lang=ru#line-58) · [Адаптер LMX: code.lm2:3595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3595)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c2db9bcc188efc32).
 
@@ -989,17 +989,17 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_log.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_log.c&lang=ru#line-121)
 
-  Источник: [SDL_test_log.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h#L70) · [SDL_test_log.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h#L75)
+  Источник: [SDL_test_log.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_log.h&lang=ru#line-70) · [Описание LMX: platform_extra_sdl3.lmx:4570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-4570) · [SDL_test_log.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_log.h&lang=ru#line-75) · [Описание LMX: platform_extra_sdl3.lmx:4570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-4570)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3b0fb5171c651842).
 
   **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_LogEscapedString`](../../docs/core_catalog/bindings/code.lm2#L3110)
+- [`code\test\SDLTest_LogEscapedString`](../../docs/core_catalog/bindings/code.lm2#L3149)
 
   Печатает заданный префикс и buffer. Непечатаемые символы в необработанных данных заменяются печатными альтернативами.
 
-  **Форма вызова [`SDLTest_LogEscapedString`](../../docs/core_catalog/bindings/code.lm2#L3110):**
+  **Форма вызова [`SDLTest_LogEscapedString`](../../docs/core_catalog/bindings/code.lm2#L3149):**
 
   ```lm2
   code\test\sdl\SDLTest_LogEscapedString(input_prefix input_buffer input_size)
@@ -1007,7 +1007,7 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_log.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_log.c&lang=ru#line-139)
 
-  Источник: [SDL_test_log.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h#L60) · [SDL_test_log.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h#L68)
+  Источник: [SDL_test_log.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_log.h&lang=ru#line-60) · [Адаптер LMX: code.lm2:3139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3139) · [SDL_test_log.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_log.h&lang=ru#line-68) · [Адаптер LMX: code.lm2:3139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3139)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_972012bd5d51e978).
 
@@ -1021,17 +1021,17 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_log.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_log.c&lang=ru#line-97)
 
-  Источник: [SDL_test_log.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h#L45) · [SDL_test_log.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h#L51)
+  Источник: [SDL_test_log.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_log.h&lang=ru#line-45) · [Описание LMX: platform_extra_sdl3.lmx:4572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-4572) · [SDL_test_log.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_log.h&lang=ru#line-51) · [Описание LMX: platform_extra_sdl3.lmx:4572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_sdl3.lmx&lang=ru#line-4572)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0125dc42f7663f47).
 
   **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_Md5Final`](../../docs/core_catalog/bindings/code.lm2#L3649)
+- [`code\test\SDLTest_Md5Final`](../../docs/core_catalog/bindings/code.lm2#L3688)
 
   полное вычисление дайджеста
 
-  **Форма вызова [`SDLTest_Md5Final`](../../docs/core_catalog/bindings/code.lm2#L3649):**
+  **Форма вызова [`SDLTest_Md5Final`](../../docs/core_catalog/bindings/code.lm2#L3688):**
 
   ```lm2
   code\test\sdl\SDLTest_Md5Final(input_mdContext)
@@ -1046,17 +1046,17 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_md5.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_md5.c&lang=ru#line-186)
 
-  Источник: [SDL_test_md5.c:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_md5.c#L181) · [SDL_test_md5.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_md5.h#L105)
+  Источник: [SDL_test_md5.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_md5.c&lang=ru#line-181) · [SDL_test_md5.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_md5.h&lang=ru#line-105) · [Адаптер LMX: code.lm2:3681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3681)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bd210fd4eb079d50).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_Md5Init`](../../docs/core_catalog/bindings/code.lm2#L3656)
+- [`code\test\SDLTest_Md5Init`](../../docs/core_catalog/bindings/code.lm2#L3695)
 
   инициализировать context
 
-  **Форма вызова [`SDLTest_Md5Init`](../../docs/core_catalog/bindings/code.lm2#L3656):**
+  **Форма вызова [`SDLTest_Md5Init`](../../docs/core_catalog/bindings/code.lm2#L3695):**
 
   ```lm2
   code\test\sdl\SDLTest_Md5Init(input_mdContext)
@@ -1071,17 +1071,17 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_md5.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_md5.c&lang=ru#line-111)
 
-  Источник: [SDL_test_md5.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_md5.c#L106) · [SDL_test_md5.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_md5.h#L80)
+  Источник: [SDL_test_md5.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_md5.c&lang=ru#line-106) · [SDL_test_md5.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_md5.h&lang=ru#line-80) · [Адаптер LMX: code.lm2:3681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3681)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b7a46637a19e82b9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_Md5Update`](../../docs/core_catalog/bindings/code.lm2#L3281)
+- [`code\test\SDLTest_Md5Update`](../../docs/core_catalog/bindings/code.lm2#L3320)
 
   обновить дайджест из данных переменной длины
 
-  **Форма вызова [`SDLTest_Md5Update`](../../docs/core_catalog/bindings/code.lm2#L3281):**
+  **Форма вызова [`SDLTest_Md5Update`](../../docs/core_catalog/bindings/code.lm2#L3320):**
 
   ```lm2
   code\test\sdl\SDLTest_Md5Update(input_mdContext input_inBuf input_inLen)
@@ -1097,17 +1097,17 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_md5.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_md5.c&lang=ru#line-134)
 
-  Источник: [SDL_test_md5.c:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_md5.c#L128) · [SDL_test_md5.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_md5.h#L91)
+  Источник: [SDL_test_md5.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_md5.c&lang=ru#line-128) · [SDL_test_md5.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_md5.h&lang=ru#line-91) · [Адаптер LMX: code.lm2:3309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3309)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4414471d7655621c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_PrintEvent`](../../docs/core_catalog/bindings/code.lm2#L3704)
+- [`code\test\SDLTest_PrintEvent`](../../docs/core_catalog/bindings/code.lm2#L3743)
 
   Распечатайте подробную информацию о событии.
 
-  **Форма вызова [`SDLTest_PrintEvent`](../../docs/core_catalog/bindings/code.lm2#L3704):**
+  **Форма вызова [`SDLTest_PrintEvent`](../../docs/core_catalog/bindings/code.lm2#L3743):**
 
   ```lm2
   code\test\sdl\SDLTest_PrintEvent(input_event)
@@ -1122,17 +1122,17 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_common.c:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=ru#line-1656)
 
-  Источник: [SDL_test_common.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L240) · [SDL_test_common.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L247)
+  Источник: [SDL_test_common.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_common.h&lang=ru#line-240) · [Адаптер LMX: code.lm2:3738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3738) · [SDL_test_common.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_common.h&lang=ru#line-247) · [Адаптер LMX: code.lm2:3738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3738)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7410e463c123a179).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandFillAllocations`](../../docs/core_catalog/bindings/code.lm2#L3579)
+- [`code\test\SDLTest_RandFillAllocations`](../../docs/core_catalog/bindings/code.lm2#L3618)
 
   Заполните распределения случайными данными
 
-  **Форма вызова [`SDLTest_RandFillAllocations`](../../docs/core_catalog/bindings/code.lm2#L3579):**
+  **Форма вызова [`SDLTest_RandFillAllocations`](../../docs/core_catalog/bindings/code.lm2#L3618):**
 
   ```lm2
   code\test\sdl\SDLTest_RandFillAllocations()
@@ -1147,17 +1147,17 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_memory.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_memory.c&lang=ru#line-352)
 
-  Источник: [SDL_test_memory.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_memory.h#L46) · [SDL_test_memory.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_memory.h#L51)
+  Источник: [SDL_test_memory.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_memory.h&lang=ru#line-46) · [Адаптер LMX: code.lm2:3595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3595) · [SDL_test_memory.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_memory.h&lang=ru#line-51) · [Адаптер LMX: code.lm2:3595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3595)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ce71b6d798558c19).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_TrackAllocations`](../../docs/core_catalog/bindings/code.lm2#L3591)
+- [`code\test\SDLTest_TrackAllocations`](../../docs/core_catalog/bindings/code.lm2#L3630)
 
   Начните отслеживать распределение memory SDL
 
-  **Форма вызова [`SDLTest_TrackAllocations`](../../docs/core_catalog/bindings/code.lm2#L3591):**
+  **Форма вызова [`SDLTest_TrackAllocations`](../../docs/core_catalog/bindings/code.lm2#L3630):**
 
   ```lm2
   code\test\sdl\SDLTest_TrackAllocations()
@@ -1172,7 +1172,7 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_memory.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_memory.c&lang=ru#line-289)
 
-  Источник: [SDL_test_memory.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_memory.h#L39) · [SDL_test_memory.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_memory.h#L44)
+  Источник: [SDL_test_memory.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_memory.h&lang=ru#line-39) · [Адаптер LMX: code.lm2:3595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3595) · [SDL_test_memory.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_memory.h&lang=ru#line-44) · [Адаптер LMX: code.lm2:3595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3595)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a37389a2b736f927).
 
@@ -1188,11 +1188,11 @@ Runner задаёт начало, выполнение и завершение �
 | `size`, `maxLength` | Точная или предельная длина создаваемой ASCII-строки. |
 | `min`, `max`, `boundary1`, `boundary2`, `validDomain` | Границы числового диапазона. `validDomain` выбирает граничные значения внутри интервала либо рядом с ним снаружи. |
 
-- [`code\test\SDLTest_FuzzerInit`](../../docs/core_catalog/bindings/code.lm2#L2888)
+- [`code\test\SDLTest_FuzzerInit`](../../docs/core_catalog/bindings/code.lm2#L2937)
 
   Инициализирует фаззер для теста
 
-  **Форма вызова [`SDLTest_FuzzerInit`](../../docs/core_catalog/bindings/code.lm2#L2888):**
+  **Форма вызова [`SDLTest_FuzzerInit`](../../docs/core_catalog/bindings/code.lm2#L2937):**
 
   ```lm2
   code\test\sdl\SDLTest_FuzzerInit(input_execKey)
@@ -1207,19 +1207,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-46)
 
-  Источник: [SDL_test_fuzzer.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_fuzzer.c#L42) · [SDL_test_fuzzer.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L54)
+  Источник: [SDL_test_fuzzer.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-42) · [SDL_test_fuzzer.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-54) · [Адаптер LMX: code.lm2:2932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7eb5d3177373864c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_GetFuzzerInvocationCount`](../../docs/core_catalog/bindings/code.lm2#L3542)
+- [`code\test\SDLTest_GetFuzzerInvocationCount`](../../docs/core_catalog/bindings/code.lm2#L3581)
 
   Получите количество вызовов фаззера с момента последнего ...FuzzerInit.
 
   **Результат:** количество вызовов.
 
-  **Форма вызова [`SDLTest_GetFuzzerInvocationCount`](../../docs/core_catalog/bindings/code.lm2#L3542):**
+  **Форма вызова [`SDLTest_GetFuzzerInvocationCount`](../../docs/core_catalog/bindings/code.lm2#L3581):**
 
   ```lm2
   code\test\sdl\SDLTest_GetFuzzerInvocationCount()
@@ -1227,19 +1227,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-52)
 
-  Источник: [SDL_test_fuzzer.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L358) · [SDL_test_fuzzer.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L363)
+  Источник: [SDL_test_fuzzer.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-358) · [Адаптер LMX: code.lm2:3567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3567) · [SDL_test_fuzzer.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-363) · [Адаптер LMX: code.lm2:3567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3567)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_19643ae878f58e1d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomAsciiString`](../../docs/core_catalog/bindings/code.lm2#L3553)
+- [`code\test\SDLTest_RandomAsciiString`](../../docs/core_catalog/bindings/code.lm2#L3592)
 
   Генерирует случайную string с нулевым завершением. Минимальная длина string — символ 1, максимальная длина string — символы 255, и она может содержать символы ASCII от 32 до 126.
 
   **Результат:** вновь выделенная случайная string; или NULL, если длина недопустима или string невозможно выделить.
 
-  **Форма вызова [`SDLTest_RandomAsciiString`](../../docs/core_catalog/bindings/code.lm2#L3553):**
+  **Форма вызова [`SDLTest_RandomAsciiString`](../../docs/core_catalog/bindings/code.lm2#L3592):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomAsciiString()
@@ -1254,19 +1254,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-449)
 
-  Источник: [SDL_test_fuzzer.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L321) · [SDL_test_fuzzer.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L330)
+  Источник: [SDL_test_fuzzer.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-321) · [Адаптер LMX: code.lm2:3584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3584) · [SDL_test_fuzzer.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-330) · [Адаптер LMX: code.lm2:3584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3584)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b7d2a7726f9edcfb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomAsciiStringOfSize`](../../docs/core_catalog/bindings/code.lm2#L2951)
+- [`code\test\SDLTest_RandomAsciiStringOfSize`](../../docs/core_catalog/bindings/code.lm2#L2990)
 
   Генерирует случайную string с нулевым завершением. Длина string определяется parameter size. string может содержать символы ASCII от 32 до 126.
 
   **Результат:** вновь выделенная случайная string; или NULL, если размер недействителен или string невозможно выделить.
 
-  **Форма вызова [`SDLTest_RandomAsciiStringOfSize`](../../docs/core_catalog/bindings/code.lm2#L2951):**
+  **Форма вызова [`SDLTest_RandomAsciiStringOfSize`](../../docs/core_catalog/bindings/code.lm2#L2990):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomAsciiStringOfSize(input_size)
@@ -1293,19 +1293,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-470)
 
-  Источник: [SDL_test_fuzzer.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L345) · [SDL_test_fuzzer.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L356)
+  Источник: [SDL_test_fuzzer.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-345) · [Адаптер LMX: code.lm2:2982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2982) · [SDL_test_fuzzer.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-356) · [Адаптер LMX: code.lm2:2982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2982)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_95221ea3ce7337ef).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomAsciiStringWithMaximumLength`](../../docs/core_catalog/bindings/code.lm2#L2939)
+- [`code\test\SDLTest_RandomAsciiStringWithMaximumLength`](../../docs/core_catalog/bindings/code.lm2#L2978)
 
   Генерирует случайную string с нулевым завершением. Максимальная длина string определяется parameter maxLength. string может содержать символы ASCII от 32 до 126.
 
   **Результат:** вновь выделенная случайная string; или NULL, если maxLength недействителен или string невозможно выделить.
 
-  **Форма вызова [`SDLTest_RandomAsciiStringWithMaximumLength`](../../docs/core_catalog/bindings/code.lm2#L2939):**
+  **Форма вызова [`SDLTest_RandomAsciiStringWithMaximumLength`](../../docs/core_catalog/bindings/code.lm2#L2978):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomAsciiStringWithMaximumLength(input_maxLength)
@@ -1320,17 +1320,17 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-454)
 
-  Источник: [SDL_test_fuzzer.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L332) · [SDL_test_fuzzer.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L343)
+  Источник: [SDL_test_fuzzer.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-332) · [Адаптер LMX: code.lm2:2970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2970) · [SDL_test_fuzzer.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-343) · [Адаптер LMX: code.lm2:2970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2970)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7c24a04c3f96b517).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomDouble`](../../docs/core_catalog/bindings/code.lm2#L3504)
+- [`code\test\SDLTest_RandomDouble`](../../docs/core_catalog/bindings/code.lm2#L3543)
 
   **Результат:** случайный double.
 
-  **Форма вызова [`SDLTest_RandomDouble`](../../docs/core_catalog/bindings/code.lm2#L3504):**
+  **Форма вызова [`SDLTest_RandomDouble`](../../docs/core_catalog/bindings/code.lm2#L3543):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomDouble()
@@ -1338,17 +1338,17 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-434)
 
-  Источник: [SDL_test_fuzzer.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L134) · [SDL_test_fuzzer.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L138)
+  Источник: [SDL_test_fuzzer.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-134) · [Адаптер LMX: code.lm2:3537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3537) · [SDL_test_fuzzer.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-138) · [Адаптер LMX: code.lm2:3537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3537)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d58ec776a8b0d227).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomFloat`](../../docs/core_catalog/bindings/code.lm2#L3519)
+- [`code\test\SDLTest_RandomFloat`](../../docs/core_catalog/bindings/code.lm2#L3558)
 
   **Результат:** случайный float.
 
-  **Форма вызова [`SDLTest_RandomFloat`](../../docs/core_catalog/bindings/code.lm2#L3519):**
+  **Форма вызова [`SDLTest_RandomFloat`](../../docs/core_catalog/bindings/code.lm2#L3558):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomFloat()
@@ -1356,19 +1356,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-414)
 
-  Источник: [SDL_test_fuzzer.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L128) · [SDL_test_fuzzer.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L132)
+  Источник: [SDL_test_fuzzer.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-128) · [Адаптер LMX: code.lm2:3552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3552) · [SDL_test_fuzzer.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-132) · [Адаптер LMX: code.lm2:3552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3552)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5ccc9bdd03e0af11).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomIntegerInRange`](../../docs/core_catalog/bindings/code.lm2#L2828)
+- [`code\test\SDLTest_RandomIntegerInRange`](../../docs/core_catalog/bindings/code.lm2#L2877)
 
   Возвращает integer в диапазоне [мин, максимум] (включительно). Минимальные и максимальные значения могут быть отрицательными. Если Max меньше min, значения меняются местами. Минимальное и максимальное значения — одно и то же, это значение будет возвращено.
 
   **Результат:** сгенерированное случайное integer в диапазоне
 
-  **Форма вызова [`SDLTest_RandomIntegerInRange`](../../docs/core_catalog/bindings/code.lm2#L2828):**
+  **Форма вызова [`SDLTest_RandomIntegerInRange`](../../docs/core_catalog/bindings/code.lm2#L2877):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomIntegerInRange(input_min input_max)
@@ -1376,19 +1376,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-131)
 
-  Источник: [SDL_test_fuzzer.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L308) · [SDL_test_fuzzer.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L319)
+  Источник: [SDL_test_fuzzer.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-308) · [Адаптер LMX: code.lm2:2867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2867) · [SDL_test_fuzzer.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-319) · [Адаптер LMX: code.lm2:2867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2867)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e01639aad3e018a8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomSint16`](../../docs/core_catalog/bindings/code.lm2#L3425)
+- [`code\test\SDLTest_RandomSint16`](../../docs/core_catalog/bindings/code.lm2#L3464)
 
   Возвращает случайный Sint16
 
   **Результат:** сгенерированное integer со знаком
 
-  **Форма вызова [`SDLTest_RandomSint16`](../../docs/core_catalog/bindings/code.lm2#L3425):**
+  **Форма вызова [`SDLTest_RandomSint16`](../../docs/core_catalog/bindings/code.lm2#L3464):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint16()
@@ -1396,19 +1396,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-78)
 
-  Источник: [SDL_test_fuzzer.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L83) · [SDL_test_fuzzer.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L88)
+  Источник: [SDL_test_fuzzer.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-83) · [Адаптер LMX: code.lm2:3457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3457) · [SDL_test_fuzzer.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-88) · [Адаптер LMX: code.lm2:3457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_991ede5a172d6200).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomSint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2969)
+- [`code\test\SDLTest_RandomSint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3008)
 
   Возвращает случайное граничное значение для Sint16 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
   **Результат:** случайное граничное значение для данного диапазона и домена или SINT16_MIN с набором ошибок
 
-  **Форма вызова [`SDLTest_RandomSint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2969):**
+  **Форма вызова [`SDLTest_RandomSint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3008):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint16BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1424,19 +1424,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-374)
 
-  Источник: [SDL_test_fuzzer.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L245) · [SDL_test_fuzzer.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L264)
+  Источник: [SDL_test_fuzzer.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-245) · [Адаптер LMX: code.lm2:2995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2995) · [SDL_test_fuzzer.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-264) · [Адаптер LMX: code.lm2:2995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2995)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c3f94c7abdc0e565).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomSint32`](../../docs/core_catalog/bindings/code.lm2#L3435)
+- [`code\test\SDLTest_RandomSint32`](../../docs/core_catalog/bindings/code.lm2#L3474)
 
   Возвращает случайное integer
 
   **Результат:** сгенерированное integer
 
-  **Форма вызова [`SDLTest_RandomSint32`](../../docs/core_catalog/bindings/code.lm2#L3435):**
+  **Форма вызова [`SDLTest_RandomSint32`](../../docs/core_catalog/bindings/code.lm2#L3474):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint32()
@@ -1444,19 +1444,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-92)
 
-  Источник: [SDL_test_fuzzer.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L90) · [SDL_test_fuzzer.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L95)
+  Источник: [SDL_test_fuzzer.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-90) · [Адаптер LMX: code.lm2:3467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3467) · [SDL_test_fuzzer.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-95) · [Адаптер LMX: code.lm2:3467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3467)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_82260a6eff307f9b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomSint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2987)
+- [`code\test\SDLTest_RandomSint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3026)
 
   Возвращает случайное граничное значение для Sint32 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
   **Результат:** случайное граничное значение для данного диапазона и домена или SINT32_MIN с набором ошибок
 
-  **Форма вызова [`SDLTest_RandomSint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2987):**
+  **Форма вызова [`SDLTest_RandomSint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3026):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint32BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1472,19 +1472,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-384)
 
-  Источник: [SDL_test_fuzzer.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L266) · [SDL_test_fuzzer.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L285)
+  Источник: [SDL_test_fuzzer.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-266) · [Адаптер LMX: code.lm2:3013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3013) · [SDL_test_fuzzer.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-285) · [Адаптер LMX: code.lm2:3013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3013)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_22c6750471a01a2a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomSint64`](../../docs/core_catalog/bindings/code.lm2#L3445)
+- [`code\test\SDLTest_RandomSint64`](../../docs/core_catalog/bindings/code.lm2#L3484)
 
   Возвращает случайный Sint64.
 
   **Результат:** сгенерированное integer со знаком
 
-  **Форма вызова [`SDLTest_RandomSint64`](../../docs/core_catalog/bindings/code.lm2#L3445):**
+  **Форма вызова [`SDLTest_RandomSint64`](../../docs/core_catalog/bindings/code.lm2#L3484):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint64()
@@ -1492,19 +1492,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-115)
 
-  Источник: [SDL_test_fuzzer.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L111) · [SDL_test_fuzzer.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L116)
+  Источник: [SDL_test_fuzzer.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-111) · [Адаптер LMX: code.lm2:3477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3477) · [SDL_test_fuzzer.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-116) · [Адаптер LMX: code.lm2:3477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3477)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_03b36cf3170d0916).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomSint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3005)
+- [`code\test\SDLTest_RandomSint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3044)
 
   Возвращает случайное граничное значение для Sint64 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
   **Результат:** случайное граничное значение для данного диапазона и домена или SINT64_MIN с набором ошибок
 
-  **Форма вызова [`SDLTest_RandomSint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3005):**
+  **Форма вызова [`SDLTest_RandomSint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3044):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint64BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1520,19 +1520,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-399)
 
-  Источник: [SDL_test_fuzzer.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L287) · [SDL_test_fuzzer.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L306)
+  Источник: [SDL_test_fuzzer.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-287) · [Адаптер LMX: code.lm2:3031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3031) · [SDL_test_fuzzer.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-306) · [Адаптер LMX: code.lm2:3031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3031)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7b63dffe26f94270).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomSint8`](../../docs/core_catalog/bindings/code.lm2#L3455)
+- [`code\test\SDLTest_RandomSint8`](../../docs/core_catalog/bindings/code.lm2#L3494)
 
   Возвращает случайный Sint8
 
   **Результат:** сгенерированное integer со знаком
 
-  **Форма вызова [`SDLTest_RandomSint8`](../../docs/core_catalog/bindings/code.lm2#L3455):**
+  **Форма вызова [`SDLTest_RandomSint8`](../../docs/core_catalog/bindings/code.lm2#L3494):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint8()
@@ -1540,19 +1540,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-64)
 
-  Источник: [SDL_test_fuzzer.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L69) · [SDL_test_fuzzer.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L74)
+  Источник: [SDL_test_fuzzer.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-69) · [Адаптер LMX: code.lm2:3487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3487) · [SDL_test_fuzzer.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-74) · [Адаптер LMX: code.lm2:3487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3487)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2c10a893abba7a8b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomSint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3023)
+- [`code\test\SDLTest_RandomSint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3062)
 
   Возвращает случайное граничное значение для Sint8 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
   **Результат:** случайное граничное значение для данного диапазона и домена или SINT8_MIN с набором ошибок
 
-  **Форма вызова [`SDLTest_RandomSint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3023):**
+  **Форма вызова [`SDLTest_RandomSint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3062):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint8BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1568,19 +1568,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-364)
 
-  Источник: [SDL_test_fuzzer.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L224) · [SDL_test_fuzzer.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L243)
+  Источник: [SDL_test_fuzzer.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-224) · [Адаптер LMX: code.lm2:3049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3049) · [SDL_test_fuzzer.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-243) · [Адаптер LMX: code.lm2:3049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3049)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff07f46909ec47c8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomUint16`](../../docs/core_catalog/bindings/code.lm2#L3465)
+- [`code\test\SDLTest_RandomUint16`](../../docs/core_catalog/bindings/code.lm2#L3504)
 
   Возвращает случайный Uint16
 
   **Результат:** сгенерированное integer
 
-  **Форма вызова [`SDLTest_RandomUint16`](../../docs/core_catalog/bindings/code.lm2#L3465):**
+  **Форма вызова [`SDLTest_RandomUint16`](../../docs/core_catalog/bindings/code.lm2#L3504):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint16()
@@ -1588,19 +1588,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-71)
 
-  Источник: [SDL_test_fuzzer.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L76) · [SDL_test_fuzzer.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L81)
+  Источник: [SDL_test_fuzzer.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-76) · [Адаптер LMX: code.lm2:3497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3497) · [SDL_test_fuzzer.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-81) · [Адаптер LMX: code.lm2:3497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3497)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_af4c621b2151c65b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomUint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3041)
+- [`code\test\SDLTest_RandomUint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3080)
 
   Возвращает случайное граничное значение для Uint16 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
   **Результат:** случайное граничное значение для данного диапазона и домена или 0 с набором ошибок
 
-  **Форма вызова [`SDLTest_RandomUint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3041):**
+  **Форма вызова [`SDLTest_RandomUint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3080):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint16BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1616,19 +1616,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-247)
 
-  Источник: [SDL_test_fuzzer.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L161) · [SDL_test_fuzzer.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L180)
+  Источник: [SDL_test_fuzzer.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-161) · [Адаптер LMX: code.lm2:3067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3067) · [SDL_test_fuzzer.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-180) · [Адаптер LMX: code.lm2:3067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3067)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b10f5e269c7614f9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomUint32`](../../docs/core_catalog/bindings/code.lm2#L3475)
+- [`code\test\SDLTest_RandomUint32`](../../docs/core_catalog/bindings/code.lm2#L3514)
 
   Возвращает случайное положительное integer
 
   **Результат:** сгенерированное integer
 
-  **Форма вызова [`SDLTest_RandomUint32`](../../docs/core_catalog/bindings/code.lm2#L3475):**
+  **Форма вызова [`SDLTest_RandomUint32`](../../docs/core_catalog/bindings/code.lm2#L3514):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint32()
@@ -1636,19 +1636,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-85)
 
-  Источник: [SDL_test_fuzzer.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L97) · [SDL_test_fuzzer.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L102)
+  Источник: [SDL_test_fuzzer.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-97) · [Адаптер LMX: code.lm2:3507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3507) · [SDL_test_fuzzer.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-102) · [Адаптер LMX: code.lm2:3507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3507)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_86b08295347e6758).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomUint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3059)
+- [`code\test\SDLTest_RandomUint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3098)
 
   Возвращает случайное граничное значение для Uint32 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
   **Результат:** случайное граничное значение для данного диапазона и домена или 0 с набором ошибок
 
-  **Форма вызова [`SDLTest_RandomUint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3059):**
+  **Форма вызова [`SDLTest_RandomUint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3098):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint32BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1664,19 +1664,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-256)
 
-  Источник: [SDL_test_fuzzer.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L182) · [SDL_test_fuzzer.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L201)
+  Источник: [SDL_test_fuzzer.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-182) · [Адаптер LMX: code.lm2:3085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3085) · [SDL_test_fuzzer.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-201) · [Адаптер LMX: code.lm2:3085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3085)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f55a76a879b4d4f4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomUint64`](../../docs/core_catalog/bindings/code.lm2#L3485)
+- [`code\test\SDLTest_RandomUint64`](../../docs/core_catalog/bindings/code.lm2#L3524)
 
   Возвращает случайный Uint64.
 
   **Результат:** сгенерированное integer
 
-  **Форма вызова [`SDLTest_RandomUint64`](../../docs/core_catalog/bindings/code.lm2#L3485):**
+  **Форма вызова [`SDLTest_RandomUint64`](../../docs/core_catalog/bindings/code.lm2#L3524):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint64()
@@ -1684,19 +1684,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-99)
 
-  Источник: [SDL_test_fuzzer.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L104) · [SDL_test_fuzzer.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L109)
+  Источник: [SDL_test_fuzzer.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-104) · [Адаптер LMX: code.lm2:3517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3517) · [SDL_test_fuzzer.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-109) · [Адаптер LMX: code.lm2:3517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3517)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1521680e07816c9d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomUint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3077)
+- [`code\test\SDLTest_RandomUint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3116)
 
   Возвращает случайное граничное значение для Uint64 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
   **Результат:** случайное граничное значение для данного диапазона и домена или 0 с набором ошибок
 
-  **Форма вызова [`SDLTest_RandomUint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3077):**
+  **Форма вызова [`SDLTest_RandomUint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3116):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint64BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1712,19 +1712,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-269)
 
-  Источник: [SDL_test_fuzzer.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L203) · [SDL_test_fuzzer.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L222)
+  Источник: [SDL_test_fuzzer.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-203) · [Адаптер LMX: code.lm2:3103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3103) · [SDL_test_fuzzer.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-222) · [Адаптер LMX: code.lm2:3103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3103)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f00ff95009c82561).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomUint8`](../../docs/core_catalog/bindings/code.lm2#L3495)
+- [`code\test\SDLTest_RandomUint8`](../../docs/core_catalog/bindings/code.lm2#L3534)
 
   Возвращает случайный Uint8
 
   **Результат:** сгенерированное integer
 
-  **Форма вызова [`SDLTest_RandomUint8`](../../docs/core_catalog/bindings/code.lm2#L3495):**
+  **Форма вызова [`SDLTest_RandomUint8`](../../docs/core_catalog/bindings/code.lm2#L3534):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint8()
@@ -1732,19 +1732,19 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-57)
 
-  Источник: [SDL_test_fuzzer.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L62) · [SDL_test_fuzzer.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L67)
+  Источник: [SDL_test_fuzzer.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-62) · [Адаптер LMX: code.lm2:3527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3527) · [SDL_test_fuzzer.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-67) · [Адаптер LMX: code.lm2:3527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_23a1e0bdd04f3111).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomUint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3095)
+- [`code\test\SDLTest_RandomUint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3134)
 
   Возвращает случайное граничное значение для Uint8 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
   **Результат:** случайное граничное значение для данного диапазона и домена или 0 с набором ошибок
 
-  **Форма вызова [`SDLTest_RandomUint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3095):**
+  **Форма вызова [`SDLTest_RandomUint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3134):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint8BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
@@ -1760,17 +1760,17 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-238)
 
-  Источник: [SDL_test_fuzzer.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L140) · [SDL_test_fuzzer.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L159)
+  Источник: [SDL_test_fuzzer.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-140) · [Адаптер LMX: code.lm2:3121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3121) · [SDL_test_fuzzer.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-159) · [Адаптер LMX: code.lm2:3121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3121)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_24ddb31b7e992bc5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomUnitDouble`](../../docs/core_catalog/bindings/code.lm2#L3510)
+- [`code\test\SDLTest_RandomUnitDouble`](../../docs/core_catalog/bindings/code.lm2#L3549)
 
   **Результат:** случайный double в диапазоне [0.0 - 1.0]
 
-  **Форма вызова [`SDLTest_RandomUnitDouble`](../../docs/core_catalog/bindings/code.lm2#L3510):**
+  **Форма вызова [`SDLTest_RandomUnitDouble`](../../docs/core_catalog/bindings/code.lm2#L3549):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUnitDouble()
@@ -1778,17 +1778,17 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-429)
 
-  Источник: [SDL_test_fuzzer.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L123) · [SDL_test_fuzzer.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L126)
+  Источник: [SDL_test_fuzzer.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-123) · [Адаптер LMX: code.lm2:3537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3537) · [SDL_test_fuzzer.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-126) · [Адаптер LMX: code.lm2:3537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3537)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_34208470aff74081).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`code\test\SDLTest_RandomUnitFloat`](../../docs/core_catalog/bindings/code.lm2#L3525)
+- [`code\test\SDLTest_RandomUnitFloat`](../../docs/core_catalog/bindings/code.lm2#L3564)
 
   **Результат:** случайный float в диапазоне [0.0 - 1.0]
 
-  **Форма вызова [`SDLTest_RandomUnitFloat`](../../docs/core_catalog/bindings/code.lm2#L3525):**
+  **Форма вызова [`SDLTest_RandomUnitFloat`](../../docs/core_catalog/bindings/code.lm2#L3564):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUnitFloat()
@@ -1796,7 +1796,7 @@ Runner задаёт начало, выполнение и завершение �
 
   **Реализация C:** [SDL_test_fuzzer.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-409)
 
-  Источник: [SDL_test_fuzzer.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L118) · [SDL_test_fuzzer.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L121)
+  Источник: [SDL_test_fuzzer.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-118) · [Адаптер LMX: code.lm2:3552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3552) · [SDL_test_fuzzer.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_test_fuzzer.h&lang=ru#line-121) · [Адаптер LMX: code.lm2:3552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-3552)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cddbab3691860360).
 

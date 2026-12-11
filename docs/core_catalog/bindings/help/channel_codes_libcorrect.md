@@ -57,7 +57,7 @@ int chainback_viterbi27 ( void * vit , unsigned char * decoded , unsigned int n_
 
 **Native result:** `int`.
 
-**Call shape [`chainback_viterbi27`](../code.lm2#L214):**
+**Call shape [`chainback_viterbi27`](../code.lm2#L223):**
 
 ```lm2
 code\channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -65,9 +65,9 @@ code\channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_deco
 
 **C implementation:** [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179)
 
-Source: [fec_shim.h:43](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L43) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
+Source: [fec_shim.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-43) · [LMX adapter: code.lm2:211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-211) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: chainback_viterbi27](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L43)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:43 (libcorrect: chainback_viterbi27)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-43) · [LMX adapter: code.lm2:211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-211)
 
 
 <a id="method-capi_56e18e9879de279c"></a>
@@ -90,7 +90,7 @@ int chainback_viterbi29 ( void * vit , unsigned char * decoded , unsigned int n_
 
 **Native result:** `int`.
 
-**Call shape [`chainback_viterbi29`](../code.lm2#L222):**
+**Call shape [`chainback_viterbi29`](../code.lm2#L232):**
 
 ```lm2
 code\channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -98,9 +98,9 @@ code\channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_deco
 
 **C implementation:** [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203)
 
-Source: [fec_shim.h:49](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L49) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
+Source: [fec_shim.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-49) · [LMX adapter: code.lm2:211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-211) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: chainback_viterbi29](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L49)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:49 (libcorrect: chainback_viterbi29)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-49) · [LMX adapter: code.lm2:211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-211)
 
 
 <a id="method-capi_973feced513ef94f"></a>
@@ -123,7 +123,7 @@ int chainback_viterbi39 ( void * vit , unsigned char * decoded , unsigned int n_
 
 **Native result:** `int`.
 
-**Call shape [`chainback_viterbi39`](../code.lm2#L230):**
+**Call shape [`chainback_viterbi39`](../code.lm2#L241):**
 
 ```lm2
 code\channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -131,9 +131,9 @@ code\channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_deco
 
 **C implementation:** [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227)
 
-Source: [fec_shim.h:55](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L55) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
+Source: [fec_shim.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-55) · [LMX adapter: code.lm2:211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-211) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: chainback_viterbi39](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L55)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:55 (libcorrect: chainback_viterbi39)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-55) · [LMX adapter: code.lm2:211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-211)
 
 
 <a id="method-capi_33f36c148b5822b4"></a>
@@ -156,7 +156,7 @@ int chainback_viterbi615 ( void * vit , unsigned char * decoded , unsigned int n
 
 **Native result:** `int`.
 
-**Call shape [`chainback_viterbi615`](../code.lm2#L238):**
+**Call shape [`chainback_viterbi615`](../code.lm2#L250):**
 
 ```lm2
 code\channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -164,9 +164,9 @@ code\channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_dec
 
 **C implementation:** [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
 
-Source: [fec_shim.h:61](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L61) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
+Source: [fec_shim.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-61) · [LMX adapter: code.lm2:211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-211) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: chainback_viterbi615](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L61)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:61 (libcorrect: chainback_viterbi615)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-61) · [LMX adapter: code.lm2:211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-211)
 
 
 <a id="method-capi_474805c5f9d651f6"></a>
@@ -180,7 +180,7 @@ correct_convolutional_create allocates and initializes an encoder/decoder for a 
 |---|---|---|
 | `inv_rate` | `size_t` | Number of encoded output bits per input bit; code rate is its reciprocal. † |
 | `order` | `size_t` | Convolutional-code constraint length, determining the encoder memory and trellis size. † |
-| `poly` | `@const_correct_convolutional_polynomial_t` | One generator polynomial per encoded bit emitted for each input bit. † |
+| `poly` | `const: @correct_convolutional_polynomial_t` | One generator polynomial per encoded bit emitted for each input bit. † |
 
 **LMX result type:** `@correct_convolutional`.
 
@@ -190,7 +190,7 @@ correct_convolutional * correct_convolutional_create ( size_t inv_rate , size_t 
 
 **Native result:** `correct_convolutional *`.
 
-**Call shape [`correct_convolutional_create`](../code.lm2#L446):**
+**Call shape [`correct_convolutional_create`](../code.lm2#L476):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
@@ -205,9 +205,9 @@ If this call is successful, it returns a non-NULL pointer.
 
 **C implementation:** [convolutional.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fconvolutional.c&lang=en#line-34)
 
-Source: [correct.h:36](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L36) · [correct.h:44](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L44)
+Source: [correct.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-36) · [LMX adapter: code.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-463) · [correct.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-44) · [LMX adapter: code.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-463)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: correct_convolutional_create](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L44)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct.h:44 (libcorrect: correct_convolutional_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-44) · [LMX adapter: code.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-463)
 
 
 <a id="method-capi_993620d9b9309b06"></a>
@@ -220,7 +220,7 @@ correct_convolutional_decode uses the given conv instance to decode a block enco
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conv` | `@correct_convolutional` | Convolutional-code instance containing rate/order, generator polynomials, and encoder/Viterbi decoding state. † |
-| `encoded` | `const_uint8_t_ptr` | Packed encoded bits to decode through the Viterbi trellis. † |
+| `encoded` | `const: @uint8_t` | Packed encoded bits to decode through the Viterbi trellis. † |
 | `num_encoded_bits` | `size_t` | Number of encoded bits, a multiple of the code's inverse rate; soft input stores one reliability byte per bit. † |
 | `msg` | `@uint8_t` | Destination for the recovered message bytes. † |
 
@@ -232,7 +232,7 @@ ssize_t correct_convolutional_decode ( correct_convolutional * conv , const uint
 
 **Native result:** `ssize_t`.
 
-**Call shape [`correct_convolutional_decode`](../code.lm2#L258):**
+**Call shape [`correct_convolutional_decode`](../code.lm2#L272):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -263,9 +263,9 @@ hard decoder
 
 **C implementation:** [decode.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=en#line-294)
 
-Source: [decode.c:292](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/convolutional/decode.c#L292) · [correct.h:76](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L76) · [correct.h:99](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L99)
+Source: [decode.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=en#line-292) · [correct.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-76) · [LMX adapter: code.lm2:255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-255) · [correct.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-99) · [LMX adapter: code.lm2:255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-255)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: correct_convolutional_decode](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L99)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct.h:99 (libcorrect: correct_convolutional_decode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-99) · [LMX adapter: code.lm2:255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-255)
 
 
 <a id="method-capi_0798ab870cb95668"></a>
@@ -278,7 +278,7 @@ correct_convolutional_decode_soft uses the given conv instance to decode a block
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conv` | `@correct_convolutional` | Convolutional-code instance containing rate/order, generator polynomials, and encoder/Viterbi decoding state. † |
-| `encoded` | `@const_correct_convolutional_soft_t` | Soft-decision values: zero represents bit 0, 255 represents bit 1, and 128 an erased/uncertain bit. † |
+| `encoded` | `const: @correct_convolutional_soft_t` | Soft-decision values: zero represents bit 0, 255 represents bit 1, and 128 an erased/uncertain bit. † |
 | `num_encoded_bits` | `size_t` | Number of encoded bits, a multiple of the code's inverse rate; soft input stores one reliability byte per bit. † |
 | `msg` | `@uint8_t` | Destination for the recovered message bytes. † |
 
@@ -290,7 +290,7 @@ ssize_t correct_convolutional_decode_soft ( correct_convolutional * conv , const
 
 **Native result:** `ssize_t`.
 
-**Call shape [`correct_convolutional_decode_soft`](../code.lm2#L295):**
+**Call shape [`correct_convolutional_decode_soft`](../code.lm2#L313):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -318,9 +318,9 @@ it fails, it returns -1.
 
 **C implementation:** [decode.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=en#line-309)
 
-Source: [correct.h:102](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L102) · [correct.h:123](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L123)
+Source: [correct.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-102) · [LMX adapter: code.lm2:296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-296) · [correct.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-123) · [LMX adapter: code.lm2:296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-296)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: correct_convolutional_decode_soft](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L123)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct.h:123 (libcorrect: correct_convolutional_decode_soft)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-123) · [LMX adapter: code.lm2:296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-296)
 
 
 <a id="method-capi_b1249244e2976ccc"></a>
@@ -340,7 +340,7 @@ void correct_convolutional_destroy ( correct_convolutional * conv )
 
 **Native result:** `void`.
 
-**Call shape [`correct_convolutional_destroy`](../code.lm2#L522):**
+**Call shape [`correct_convolutional_destroy`](../code.lm2#L555):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_destroy(input_conv)
@@ -348,9 +348,9 @@ code\channel\libcorrect\correct_convolutional_destroy(input_conv)
 
 **C implementation:** [convolutional.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fconvolutional.c&lang=en#line-56)
 
-Source: [correct.h:47](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L47) · [correct.h:51](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L51)
+Source: [correct.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-47) · [LMX adapter: code.lm2:548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-548) · [correct.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-51) · [LMX adapter: code.lm2:548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-548)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: correct_convolutional_destroy](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L51)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct.h:51 (libcorrect: correct_convolutional_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-51) · [LMX adapter: code.lm2:548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-548)
 
 
 <a id="method-capi_128e6e0a854da17b"></a>
@@ -363,7 +363,7 @@ correct_convolutional_encode uses the given conv instance to encode a block of d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conv` | `@correct_convolutional` | Convolutional-code instance containing rate/order, generator polynomials, and encoder/Viterbi decoding state. † |
-| `msg` | `const_uint8_t_ptr` | Uncoded message bytes to protect with the convolutional code. † |
+| `msg` | `const: @uint8_t` | Uncoded message bytes to protect with the convolutional code. † |
 | `msg_len` | `size_t` | Length or extent of the data referenced by `msg`. † |
 | `encoded` | `@uint8_t` | Destination for packed encoded bits, including code-termination output. † |
 
@@ -375,7 +375,7 @@ size_t correct_convolutional_encode ( correct_convolutional * conv , const uint8
 
 **Native result:** `size_t`.
 
-**Call shape [`correct_convolutional_encode`](../code.lm2#L276):**
+**Call shape [`correct_convolutional_encode`](../code.lm2#L291):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
@@ -398,9 +398,9 @@ assume that encoded length is long enough?
 
 **C implementation:** [encode.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=en#line-14)
 
-Source: [encode.c:9](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/convolutional/encode.c#L9) · [correct.h:62](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L62) · [correct.h:73](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L73)
+Source: [encode.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=en#line-9) · [correct.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-62) · [LMX adapter: code.lm2:276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-276) · [correct.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-73) · [LMX adapter: code.lm2:276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-276)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: correct_convolutional_encode](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L73)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct.h:73 (libcorrect: correct_convolutional_encode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-73) · [LMX adapter: code.lm2:276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-276)
 
 
 <a id="method-capi_7417b0b7eb49a01f"></a>
@@ -423,7 +423,7 @@ size_t correct_convolutional_encode_len ( correct_convolutional * conv , size_t 
 
 **Native result:** `size_t`.
 
-**Call shape [`correct_convolutional_encode_len`](../code.lm2#L310):**
+**Call shape [`correct_convolutional_encode_len`](../code.lm2#L329):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_len)
@@ -443,9 +443,9 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [encode.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=en#line-3)
 
-Source: [correct.h:53](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L53) · [correct.h:60](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L60)
+Source: [correct.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-53) · [LMX adapter: code.lm2:318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-318) · [correct.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-60) · [LMX adapter: code.lm2:318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-318)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: correct_convolutional_encode_len](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L60)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct.h:60 (libcorrect: correct_convolutional_encode_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-60) · [LMX adapter: code.lm2:318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-318)
 
 
 <a id="method-capi_3679d2f31b1c9741"></a>
@@ -459,7 +459,7 @@ SSE versions of libcorrect's convolutional encoder/decoder. These instances shou
 |---|---|---|
 | `rate` | `size_t` | Number of encoded output bits per input bit; code rate is its reciprocal. † |
 | `order` | `size_t` | Convolutional-code constraint length, determining the encoder memory and trellis size. † |
-| `poly` | `@const_correct_convolutional_polynomial_t` | One generator polynomial per encoded bit emitted for each input bit. † |
+| `poly` | `const: @correct_convolutional_polynomial_t` | One generator polynomial per encoded bit emitted for each input bit. † |
 
 **LMX result type:** `@correct_convolutional_sse`.
 
@@ -469,15 +469,15 @@ correct_convolutional_sse * correct_convolutional_sse_create ( size_t rate , siz
 
 **Native result:** `correct_convolutional_sse *`.
 
-**Call shape [`correct_convolutional_sse_create`](../code.lm2#L461):**
+**Call shape [`correct_convolutional_sse_create`](../code.lm2#L492):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_sse_create(input_rate input_order input_poly)
 ```
 
-Source: [correct-sse.h:8](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L8) · [correct-sse.h:13](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L13)
+Source: [correct-sse.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-8) · [LMX adapter: code.lm2:480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-480) · [correct-sse.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-13) · [LMX adapter: code.lm2:480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-480)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: correct_convolutional_sse_create](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L13)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct-sse.h:13 (libcorrect: correct_convolutional_sse_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-13) · [LMX adapter: code.lm2:480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-480)
 
 
 <a id="method-capi_62ba1c366a2693ac"></a>
@@ -488,7 +488,7 @@ Source: [correct-sse.h:8](https://github.com/quiet/libcorrect/blob/ee82e6673a806
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conv` | `@correct_convolutional_sse` | Convolutional-code instance containing rate/order, generator polynomials, and encoder/Viterbi decoding state. † |
-| `encoded` | `const_uint8_t_ptr` | Packed encoded bits to decode through the Viterbi trellis. † |
+| `encoded` | `const: @uint8_t` | Packed encoded bits to decode through the Viterbi trellis. † |
 | `num_encoded_bits` | `size_t` | Number of encoded bits, a multiple of the code's inverse rate; soft input stores one reliability byte per bit. † |
 | `msg` | `@uint8_t` | Destination for the recovered message bytes. † |
 
@@ -500,15 +500,15 @@ ssize_t correct_convolutional_sse_decode ( correct_convolutional_sse * conv , co
 
 **Native result:** `ssize_t`.
 
-**Call shape [`correct_convolutional_sse_decode`](../code.lm2#L326):**
+**Call shape [`correct_convolutional_sse_decode`](../code.lm2#L347):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_sse_decode(input_conv input_encoded input_num_encoded_bits input_msg)
 ```
 
-Source: [correct-sse.h:23](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L23)
+Source: [correct-sse.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-23) · [LMX adapter: code.lm2:334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-334)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: correct_convolutional_sse_decode](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L23)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct-sse.h:23 (libcorrect: correct_convolutional_sse_decode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-23) · [LMX adapter: code.lm2:334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-334)
 
 
 <a id="method-capi_6c101c1e93ca8fc8"></a>
@@ -519,7 +519,7 @@ Source: [correct-sse.h:23](https://github.com/quiet/libcorrect/blob/ee82e6673a80
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conv` | `@correct_convolutional_sse` | Convolutional-code instance containing rate/order, generator polynomials, and encoder/Viterbi decoding state. † |
-| `encoded` | `@const_correct_convolutional_soft_t` | Soft-decision values: zero represents bit 0, 255 represents bit 1, and 128 an erased/uncertain bit. † |
+| `encoded` | `const: @correct_convolutional_soft_t` | Soft-decision values: zero represents bit 0, 255 represents bit 1, and 128 an erased/uncertain bit. † |
 | `num_encoded_bits` | `size_t` | Number of encoded bits, a multiple of the code's inverse rate; soft input stores one reliability byte per bit. † |
 | `msg` | `@uint8_t` | Destination for the recovered message bytes. † |
 
@@ -531,15 +531,15 @@ ssize_t correct_convolutional_sse_decode_soft ( correct_convolutional_sse * conv
 
 **Native result:** `ssize_t`.
 
-**Call shape [`correct_convolutional_sse_decode_soft`](../code.lm2#L357):**
+**Call shape [`correct_convolutional_sse_decode_soft`](../code.lm2#L382):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_sse_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
 ```
 
-Source: [correct-sse.h:26](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L26)
+Source: [correct-sse.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-26) · [LMX adapter: code.lm2:368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-368)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: correct_convolutional_sse_decode_soft](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L26)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct-sse.h:26 (libcorrect: correct_convolutional_sse_decode_soft)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-26) · [LMX adapter: code.lm2:368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-368)
 
 
 <a id="method-capi_055b0252dade3088"></a>
@@ -557,15 +557,15 @@ void correct_convolutional_sse_destroy ( correct_convolutional_sse * conv )
 
 **Native result:** `void`.
 
-**Call shape [`correct_convolutional_sse_destroy`](../code.lm2#L531):**
+**Call shape [`correct_convolutional_sse_destroy`](../code.lm2#L565):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_sse_destroy(input_conv)
 ```
 
-Source: [correct-sse.h:16](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L16)
+Source: [correct-sse.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-16) · [LMX adapter: code.lm2:560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-560)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: correct_convolutional_sse_destroy](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L16)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct-sse.h:16 (libcorrect: correct_convolutional_sse_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-16) · [LMX adapter: code.lm2:560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-560)
 
 
 <a id="method-capi_dac08bc78825b8dd"></a>
@@ -576,7 +576,7 @@ Source: [correct-sse.h:16](https://github.com/quiet/libcorrect/blob/ee82e6673a80
 | Name | LMX type | Meaning |
 |---|---|---|
 | `conv` | `@correct_convolutional_sse` | Convolutional-code instance containing rate/order, generator polynomials, and encoder/Viterbi decoding state. † |
-| `msg` | `const_uint8_t_ptr` | Uncoded message bytes to protect with the convolutional code. † |
+| `msg` | `const: @uint8_t` | Uncoded message bytes to protect with the convolutional code. † |
 | `msg_len` | `size_t` | Length or extent of the data referenced by `msg`. † |
 | `encoded` | `@uint8_t` | Destination for packed encoded bits, including code-termination output. † |
 
@@ -588,15 +588,15 @@ size_t correct_convolutional_sse_encode ( correct_convolutional_sse * conv , con
 
 **Native result:** `size_t`.
 
-**Call shape [`correct_convolutional_sse_encode`](../code.lm2#L341):**
+**Call shape [`correct_convolutional_sse_encode`](../code.lm2#L363):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_sse_encode(input_conv input_msg input_msg_len input_encoded)
 ```
 
-Source: [correct-sse.h:20](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L20)
+Source: [correct-sse.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-20) · [LMX adapter: code.lm2:351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-351)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: correct_convolutional_sse_encode](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L20)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct-sse.h:20 (libcorrect: correct_convolutional_sse_encode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-20) · [LMX adapter: code.lm2:351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-351)
 
 
 <a id="method-capi_35a518dcb32ca340"></a>
@@ -617,15 +617,15 @@ size_t correct_convolutional_sse_encode_len ( correct_convolutional_sse * conv ,
 
 **Native result:** `size_t`.
 
-**Call shape [`correct_convolutional_sse_encode_len`](../code.lm2#L369):**
+**Call shape [`correct_convolutional_sse_encode_len`](../code.lm2#L395):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_msg_len)
 ```
 
-Source: [correct-sse.h:18](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L18)
+Source: [correct-sse.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-18) · [LMX adapter: code.lm2:387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-387)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: correct_convolutional_sse_encode_len](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct-sse.h#L18)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct-sse.h:18 (libcorrect: correct_convolutional_sse_encode_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-18) · [LMX adapter: code.lm2:387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-387)
 
 
 <a id="method-capi_97379cf98839f8c8"></a>
@@ -650,7 +650,7 @@ correct_reed_solomon * correct_reed_solomon_create ( uint16_t primitive_polynomi
 
 **Native result:** `correct_reed_solomon *`.
 
-**Call shape [`correct_reed_solomon_create`](../code.lm2#L479):**
+**Call shape [`correct_reed_solomon_create`](../code.lm2#L510):**
 
 ```lm2
 code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
@@ -674,9 +674,9 @@ values produce valid codes.
 
 **C implementation:** [reed-solomon.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Freed-solomon.c&lang=en#line-14)
 
-Source: [correct.h:183](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L183) · [correct.h:198](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L198)
+Source: [correct.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-183) · [LMX adapter: code.lm2:497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-497) · [correct.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-198) · [LMX adapter: code.lm2:497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-497)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: correct_reed_solomon_create](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L198)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct.h:198 (libcorrect: correct_reed_solomon_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-198) · [LMX adapter: code.lm2:497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-497)
 
 <a id="scenario-more_systems_reed_solomon_repair"></a>
 **Repair a message with two corrupted bytes**
@@ -725,7 +725,7 @@ correct_reed_solomon_decode uses the rs instance to decode a payload from a bloc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rs` | `@correct_reed_solomon` | Reed–Solomon code instance containing finite-field tables, generator roots, and parity/correction state. † |
-| `encoded` | `const_uint8_t_ptr` | Received codeword containing payload and parity bytes, possibly with errors. † |
+| `encoded` | `const: @uint8_t` | Received codeword containing payload and parity bytes, possibly with errors. † |
 | `encoded_length` | `size_t` | Length or extent of the data referenced by `encoded`. † |
 | `msg` | `@uint8_t` | Destination for the corrected payload bytes. † |
 
@@ -737,7 +737,7 @@ ssize_t correct_reed_solomon_decode ( correct_reed_solomon * rs , const uint8_t 
 
 **Native result:** `ssize_t`.
 
-**Call shape [`correct_reed_solomon_decode`](../code.lm2#L411):**
+**Call shape [`correct_reed_solomon_decode`](../code.lm2#L439):**
 
 ```lm2
 code\channel\libcorrect\correct_reed_solomon_decode(input_rs input_encoded input_encoded_length input_msg)
@@ -751,7 +751,7 @@ Collect the inputs of `correct_reed_solomon_decode` in one method description.
 ```lm2
 ReadCorrectReedSolomonDecode:
     @code\channel\libcorrect\correct_reed_solomon: rs
-    const_uint8_t_ptr: encoded
+    const: @uint8_t: encoded
     size_t: encoded_length
     @uint8_t: msg
     return: native_ssize_t
@@ -779,9 +779,9 @@ if it has decoded or -1 if it has encountered an error.
 
 **C implementation:** [decode.c:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fdecode.c&lang=en#line-299)
 
-Source: [correct.h:220](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L220) · [correct.h:235](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L235)
+Source: [correct.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-220) · [LMX adapter: code.lm2:425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-425) · [correct.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-235) · [LMX adapter: code.lm2:425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-425)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: correct_reed_solomon_decode](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L235)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct.h:235 (libcorrect: correct_reed_solomon_decode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-235) · [LMX adapter: code.lm2:425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-425)
 
 
 <a id="method-capi_4e1e5b57421ba93e"></a>
@@ -794,9 +794,9 @@ correct_reed_solomon_decode_with_erasures uses the rs instance to decode a paylo
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rs` | `@correct_reed_solomon` | Reed–Solomon code instance containing finite-field tables, generator roots, and parity/correction state. † |
-| `encoded` | `const_uint8_t_ptr` | Received codeword containing payload and parity bytes, possibly with errors. † |
+| `encoded` | `const: @uint8_t` | Received codeword containing payload and parity bytes, possibly with errors. † |
 | `encoded_length` | `size_t` | Length or extent of the data referenced by `encoded`. † |
-| `erasure_locations` | `const_uint8_t_ptr` | Known erased symbol positions within the supplied encoded block. † |
+| `erasure_locations` | `const: @uint8_t` | Known erased symbol positions within the supplied encoded block. † |
 | `erasure_length` | `size_t` | Number of known erased symbol positions. † |
 | `msg` | `@uint8_t` | Destination for the corrected payload bytes. † |
 
@@ -808,7 +808,7 @@ ssize_t correct_reed_solomon_decode_with_erasures ( correct_reed_solomon * rs , 
 
 **Native result:** `ssize_t`.
 
-**Call shape [`correct_reed_solomon_decode_with_erasures`](../code.lm2#L393):**
+**Call shape [`correct_reed_solomon_decode_with_erasures`](../code.lm2#L420):**
 
 ```lm2
 code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
@@ -840,9 +840,9 @@ if it has decoded or -1 if it has encountered an error.
 
 **C implementation:** [decode.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fdecode.c&lang=en#line-381)
 
-Source: [correct.h:238](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L238) · [correct.h:265](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L265)
+Source: [correct.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-238) · [LMX adapter: code.lm2:400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-400) · [correct.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-265) · [LMX adapter: code.lm2:400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-400)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: correct_reed_solomon_decode_with_erasures](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L265)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct.h:265 (libcorrect: correct_reed_solomon_decode_with_erasures)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-265) · [LMX adapter: code.lm2:400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-400)
 
 
 <a id="method-capi_b72530ca8e8be5f3"></a>
@@ -862,7 +862,7 @@ void correct_reed_solomon_destroy ( correct_reed_solomon * rs )
 
 **Native result:** `void`.
 
-**Call shape [`correct_reed_solomon_destroy`](../code.lm2#L542):**
+**Call shape [`correct_reed_solomon_destroy`](../code.lm2#L577):**
 
 ```lm2
 code\channel\libcorrect\correct_reed_solomon_destroy(input_rs)
@@ -883,9 +883,9 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 **C implementation:** [reed-solomon.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Freed-solomon.c&lang=en#line-37)
 
-Source: [correct.h:270](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L270) · [correct.h:274](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L274)
+Source: [correct.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-270) · [LMX adapter: code.lm2:570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-570) · [correct.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-274) · [LMX adapter: code.lm2:570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-570)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: correct_reed_solomon_destroy](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L274)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct.h:274 (libcorrect: correct_reed_solomon_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-274) · [LMX adapter: code.lm2:570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-570)
 
 
 <a id="method-capi_320400d09ffa620f"></a>
@@ -898,7 +898,7 @@ correct_reed_solomon_encode uses the rs instance to encode parity information on
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rs` | `@correct_reed_solomon` | Reed–Solomon code instance containing finite-field tables, generator roots, and parity/correction state. † |
-| `msg` | `const_uint8_t_ptr` | Payload message bytes to which Reed–Solomon parity is added. † |
+| `msg` | `const: @uint8_t` | Payload message bytes to which Reed–Solomon parity is added. † |
 | `msg_length` | `size_t` | Length or extent of the data referenced by `msg`. † |
 | `encoded` | `@uint8_t` | Destination for payload bytes followed by Reed–Solomon parity. † |
 
@@ -910,7 +910,7 @@ ssize_t correct_reed_solomon_encode ( correct_reed_solomon * rs , const uint8_t 
 
 **Native result:** `ssize_t`.
 
-**Call shape [`correct_reed_solomon_encode`](../code.lm2#L429):**
+**Call shape [`correct_reed_solomon_encode`](../code.lm2#L458):**
 
 ```lm2
 code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
@@ -931,9 +931,9 @@ This function returns the number of bytes written to encoded.
 
 **C implementation:** [encode.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fencode.c&lang=en#line-3)
 
-Source: [correct.h:203](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L203) · [correct.h:217](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L217)
+Source: [correct.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-203) · [LMX adapter: code.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-443) · [correct.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-217) · [LMX adapter: code.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-443)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: correct_reed_solomon_encode](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L217)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct.h:217 (libcorrect: correct_reed_solomon_encode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-217) · [LMX adapter: code.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-443)
 
 
 <a id="method-capi_054767d4a3f7c150"></a>
@@ -982,9 +982,9 @@ Rate 1/2, k = 7
 
 **C implementation:** [fec_shim.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-162)
 
-Source: [fec_shim.c:161](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/fec_shim.c#L161) · [fec_shim.h:39](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L39) · [fec_shim.h:40](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L40)
+Source: [fec_shim.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-161) · [fec_shim.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-39) · [LMX adapter: code.lm2:60](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-60) · [fec_shim.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-40) · [LMX adapter: code.lm2:60](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-60)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: create_viterbi27](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L40)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:40 (libcorrect: create_viterbi27)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-40) · [LMX adapter: code.lm2:60](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-60)
 
 
 <a id="method-capi_5c6d0b1cc6364c3d"></a>
@@ -1014,9 +1014,9 @@ code\channel\libcorrect\create_viterbi29(input_num_decoded_bits)
 
 **C implementation:** [fec_shim.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-186)
 
-Source: [fec_shim.c:185](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/fec_shim.c#L185) · [fec_shim.h:46](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L46)
+Source: [fec_shim.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-185) · [fec_shim.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-46) · [LMX adapter: code.lm2:60](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-60)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: create_viterbi29](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L46)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:46 (libcorrect: create_viterbi29)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-46) · [LMX adapter: code.lm2:60](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-60)
 
 
 <a id="method-capi_90329349fc535a03"></a>
@@ -1046,9 +1046,9 @@ code\channel\libcorrect\create_viterbi39(input_num_decoded_bits)
 
 **C implementation:** [fec_shim.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-210)
 
-Source: [fec_shim.c:209](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/fec_shim.c#L209) · [fec_shim.h:52](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L52)
+Source: [fec_shim.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-209) · [fec_shim.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-52) · [LMX adapter: code.lm2:60](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-60)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: create_viterbi39](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L52)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:52 (libcorrect: create_viterbi39)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-52) · [LMX adapter: code.lm2:60](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-60)
 
 
 <a id="method-capi_5919f728de22d7df"></a>
@@ -1078,9 +1078,9 @@ code\channel\libcorrect\create_viterbi615(input_num_decoded_bits)
 
 **C implementation:** [fec_shim.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-234)
 
-Source: [fec_shim.c:233](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/fec_shim.c#L233) · [fec_shim.h:58](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L58)
+Source: [fec_shim.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-233) · [fec_shim.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-58) · [LMX adapter: code.lm2:60](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-60)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: create_viterbi615](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L58)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:58 (libcorrect: create_viterbi615)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-58) · [LMX adapter: code.lm2:60](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-60)
 
 
 <a id="method-capi_5ca74bd1b5fba838"></a>
@@ -1101,7 +1101,7 @@ void decode_rs_char ( void * rs , unsigned char * block , int * erasure_location
 
 **Native result:** `void`.
 
-**Call shape [`decode_rs_char`](../code.lm2#L198):**
+**Call shape [`decode_rs_char`](../code.lm2#L206):**
 
 ```lm2
 code\channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locations input_num_erasures)
@@ -1109,9 +1109,9 @@ code\channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locati
 
 **C implementation:** [fec_shim.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-51)
 
-Source: [fec_shim.h:13](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L13)
+Source: [fec_shim.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-13) · [LMX adapter: code.lm2:193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-193)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: decode_rs_char](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L13)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:13 (libcorrect: decode_rs_char)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-13) · [LMX adapter: code.lm2:193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-193)
 
 
 <a id="method-capi_6f40a0da46ff3025"></a>
@@ -1129,7 +1129,7 @@ void delete_viterbi27 ( void * vit )
 
 **Native result:** `void`.
 
-**Call shape [`delete_viterbi27`](../code.lm2#L496):**
+**Call shape [`delete_viterbi27`](../code.lm2#L528):**
 
 ```lm2
 code\channel\libcorrect\delete_viterbi27(input_vit)
@@ -1150,9 +1150,9 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 **C implementation:** [fec_shim.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-166)
 
-Source: [fec_shim.h:44](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L44)
+Source: [fec_shim.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-44) · [LMX adapter: code.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-524)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: delete_viterbi27](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L44)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:44 (libcorrect: delete_viterbi27)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-44) · [LMX adapter: code.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-524)
 
 
 <a id="method-capi_f0bd3dfb5c9cf168"></a>
@@ -1170,7 +1170,7 @@ void delete_viterbi29 ( void * vit )
 
 **Native result:** `void`.
 
-**Call shape [`delete_viterbi29`](../code.lm2#L501):**
+**Call shape [`delete_viterbi29`](../code.lm2#L533):**
 
 ```lm2
 code\channel\libcorrect\delete_viterbi29(input_vit)
@@ -1178,9 +1178,9 @@ code\channel\libcorrect\delete_viterbi29(input_vit)
 
 **C implementation:** [fec_shim.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-190)
 
-Source: [fec_shim.h:50](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L50)
+Source: [fec_shim.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-50) · [LMX adapter: code.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-524)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: delete_viterbi29](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L50)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:50 (libcorrect: delete_viterbi29)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-50) · [LMX adapter: code.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-524)
 
 
 <a id="method-capi_ed6311cb1c6231d6"></a>
@@ -1198,7 +1198,7 @@ void delete_viterbi39 ( void * vit )
 
 **Native result:** `void`.
 
-**Call shape [`delete_viterbi39`](../code.lm2#L506):**
+**Call shape [`delete_viterbi39`](../code.lm2#L538):**
 
 ```lm2
 code\channel\libcorrect\delete_viterbi39(input_vit)
@@ -1206,9 +1206,9 @@ code\channel\libcorrect\delete_viterbi39(input_vit)
 
 **C implementation:** [fec_shim.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-214)
 
-Source: [fec_shim.h:56](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L56)
+Source: [fec_shim.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-56) · [LMX adapter: code.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-524)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: delete_viterbi39](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L56)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:56 (libcorrect: delete_viterbi39)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-56) · [LMX adapter: code.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-524)
 
 
 <a id="method-capi_825b0d1b5f0746b8"></a>
@@ -1226,7 +1226,7 @@ void delete_viterbi615 ( void * vit )
 
 **Native result:** `void`.
 
-**Call shape [`delete_viterbi615`](../code.lm2#L511):**
+**Call shape [`delete_viterbi615`](../code.lm2#L543):**
 
 ```lm2
 code\channel\libcorrect\delete_viterbi615(input_vit)
@@ -1234,9 +1234,9 @@ code\channel\libcorrect\delete_viterbi615(input_vit)
 
 **C implementation:** [fec_shim.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-238)
 
-Source: [fec_shim.h:62](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L62)
+Source: [fec_shim.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-62) · [LMX adapter: code.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-524)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: delete_viterbi615](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L62)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:62 (libcorrect: delete_viterbi615)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-62) · [LMX adapter: code.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-524)
 
 
 <a id="method-capi_8dc624226f7b146c"></a>
@@ -1247,7 +1247,7 @@ Source: [fec_shim.h:62](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rs` | `@` | Compatibility wrapper containing the Reed–Solomon instance, shortened block sizes, padding, and work buffers. † |
-| `msg` | `const_uchar_ptr` | Payload message bytes to which Reed–Solomon parity is added. † |
+| `msg` | `const: @uchar` | Payload message bytes to which Reed–Solomon parity is added. † |
 | `parity` | `@uchar` | Destination for the generated parity symbols only. † |
 
 ```c
@@ -1256,7 +1256,7 @@ void encode_rs_char ( void * rs , const unsigned char * msg , unsigned char * pa
 
 **Native result:** `void`.
 
-**Call shape [`encode_rs_char`](../code.lm2#L118):**
+**Call shape [`encode_rs_char`](../code.lm2#L119):**
 
 ```lm2
 code\channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
@@ -1264,9 +1264,9 @@ code\channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
 
 **C implementation:** [fec_shim.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-45)
 
-Source: [fec_shim.h:12](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L12)
+Source: [fec_shim.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-12) · [LMX adapter: code.lm2:110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-110)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: encode_rs_char](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L12)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:12 (libcorrect: encode_rs_char)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-12) · [LMX adapter: code.lm2:110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-110)
 
 
 <a id="method-capi_79473fa948ada8b0"></a>
@@ -1284,7 +1284,7 @@ void free_rs_char ( void * rs )
 
 **Native result:** `void`.
 
-**Call shape [`free_rs_char`](../code.lm2#L488):**
+**Call shape [`free_rs_char`](../code.lm2#L520):**
 
 ```lm2
 code\channel\libcorrect\free_rs_char(input_rs)
@@ -1292,9 +1292,9 @@ code\channel\libcorrect\free_rs_char(input_rs)
 
 **C implementation:** [fec_shim.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-37)
 
-Source: [fec_shim.h:11](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L11)
+Source: [fec_shim.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-11) · [LMX adapter: code.lm2:515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-515)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: free_rs_char](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L11)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:11 (libcorrect: free_rs_char)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-11) · [LMX adapter: code.lm2:515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-515)
 
 
 <a id="method-capi_2368c531b6f44f28"></a>
@@ -1329,9 +1329,9 @@ code\channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomia
 
 **C implementation:** [fec_shim.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-16)
 
-Source: [fec_shim.h:8](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L8) · [fec_shim.h:9](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L9)
+Source: [fec_shim.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-8) · [LMX adapter: code.lm2:89](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-89) · [fec_shim.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-9) · [LMX adapter: code.lm2:89](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-89)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: init_rs_char](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L9)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:9 (libcorrect: init_rs_char)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-9) · [LMX adapter: code.lm2:89](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-89)
 
 
 <a id="method-capi_e62b8c064b548fa2"></a>
@@ -1352,7 +1352,7 @@ int init_viterbi27 ( void * vit , int _mystery )
 
 **Native result:** `int`.
 
-**Call shape [`init_viterbi27`](../code.lm2#L130):**
+**Call shape [`init_viterbi27`](../code.lm2#L131):**
 
 ```lm2
 code\channel\libcorrect\init_viterbi27(input_vit input__mystery)
@@ -1360,9 +1360,9 @@ code\channel\libcorrect\init_viterbi27(input_vit input__mystery)
 
 **C implementation:** [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168)
 
-Source: [fec_shim.h:41](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L41) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
+Source: [fec_shim.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-41) · [LMX adapter: code.lm2:124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-124) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: init_viterbi27](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L41)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:41 (libcorrect: init_viterbi27)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-41) · [LMX adapter: code.lm2:124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-124)
 
 
 <a id="method-capi_0923d6291774812a"></a>
@@ -1383,7 +1383,7 @@ int init_viterbi29 ( void * vit , int _mystery )
 
 **Native result:** `int`.
 
-**Call shape [`init_viterbi29`](../code.lm2#L136):**
+**Call shape [`init_viterbi29`](../code.lm2#L137):**
 
 ```lm2
 code\channel\libcorrect\init_viterbi29(input_vit input__mystery)
@@ -1391,9 +1391,9 @@ code\channel\libcorrect\init_viterbi29(input_vit input__mystery)
 
 **C implementation:** [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192)
 
-Source: [fec_shim.h:47](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L47) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
+Source: [fec_shim.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-47) · [LMX adapter: code.lm2:124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-124) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: init_viterbi29](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L47)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:47 (libcorrect: init_viterbi29)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-47) · [LMX adapter: code.lm2:124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-124)
 
 
 <a id="method-capi_8b8212a2a0056eef"></a>
@@ -1414,7 +1414,7 @@ int init_viterbi39 ( void * vit , int _mystery )
 
 **Native result:** `int`.
 
-**Call shape [`init_viterbi39`](../code.lm2#L142):**
+**Call shape [`init_viterbi39`](../code.lm2#L143):**
 
 ```lm2
 code\channel\libcorrect\init_viterbi39(input_vit input__mystery)
@@ -1422,9 +1422,9 @@ code\channel\libcorrect\init_viterbi39(input_vit input__mystery)
 
 **C implementation:** [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216)
 
-Source: [fec_shim.h:53](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L53) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
+Source: [fec_shim.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-53) · [LMX adapter: code.lm2:124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-124) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: init_viterbi39](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L53)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:53 (libcorrect: init_viterbi39)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-53) · [LMX adapter: code.lm2:124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-124)
 
 
 <a id="method-capi_2ea9799492b5ed67"></a>
@@ -1445,7 +1445,7 @@ int init_viterbi615 ( void * vit , int _mystery )
 
 **Native result:** `int`.
 
-**Call shape [`init_viterbi615`](../code.lm2#L148):**
+**Call shape [`init_viterbi615`](../code.lm2#L149):**
 
 ```lm2
 code\channel\libcorrect\init_viterbi615(input_vit input__mystery)
@@ -1453,9 +1453,9 @@ code\channel\libcorrect\init_viterbi615(input_vit input__mystery)
 
 **C implementation:** [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240)
 
-Source: [fec_shim.h:59](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L59) · [fec_shim.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L168) · [fec_shim.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L192) · [fec_shim.c:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L216) · [fec_shim.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L240) · [fec_shim.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L179) · [fec_shim.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L203) · [fec_shim.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L227) · [fec_shim.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcorrect/src/fec_shim.c#L251)
+Source: [fec_shim.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-59) · [LMX adapter: code.lm2:124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-124) · [fec_shim.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-168) · [fec_shim.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-192) · [fec_shim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-216) · [fec_shim.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-240) · [fec_shim.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-179) · [fec_shim.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-203) · [fec_shim.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-227) · [fec_shim.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-251)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: init_viterbi615](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L59)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:59 (libcorrect: init_viterbi615)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-59) · [LMX adapter: code.lm2:124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-124)
 
 
 <a id="method-capi_3a3fdd65c233230c"></a>
@@ -1485,17 +1485,17 @@ code\channel\libcorrect\parity(7)
 
 Expected result — `1`.
 
-**Call shape [`parity`](../code.lm2#L553):**
+**Call shape [`parity`](../code.lm2#L588):**
 
 ```lm2
 code\channel\libcorrect\parity(input_x)
 ```
 
-**Implementation in header:** [fec_shim.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-65)
+**Implementation in header:** [fec_shim.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-65) · [LMX adapter: code.lm2:582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-582)
 
-Source: [fec_shim.h:64](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L64) · [fec_shim.h:65](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L65)
+Source: [fec_shim.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-64) · [LMX adapter: code.lm2:582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-582) · [fec_shim.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-65) · [LMX adapter: code.lm2:582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-582)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: parity](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L65)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:65 (libcorrect: parity)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-65) · [LMX adapter: code.lm2:582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-582)
 
 
 <a id="method-capi_06465746ed8393b4"></a>
@@ -1517,7 +1517,7 @@ int update_viterbi27_blk ( void * vit , unsigned char * encoded_soft , int n_enc
 
 **Native result:** `int`.
 
-**Call shape [`update_viterbi27_blk`](../code.lm2#L162):**
+**Call shape [`update_viterbi27_blk`](../code.lm2#L164):**
 
 ```lm2
 code\channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -1525,9 +1525,9 @@ code\channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_
 
 **C implementation:** [fec_shim.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-173)
 
-Source: [fec_shim.h:42](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L42)
+Source: [fec_shim.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-42) · [LMX adapter: code.lm2:154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-154)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: update_viterbi27_blk](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L42)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:42 (libcorrect: update_viterbi27_blk)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-42) · [LMX adapter: code.lm2:154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-154)
 
 
 <a id="method-capi_08298eab287c426a"></a>
@@ -1549,7 +1549,7 @@ int update_viterbi29_blk ( void * vit , unsigned char * encoded_soft , int n_enc
 
 **Native result:** `int`.
 
-**Call shape [`update_viterbi29_blk`](../code.lm2#L169):**
+**Call shape [`update_viterbi29_blk`](../code.lm2#L172):**
 
 ```lm2
 code\channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -1557,9 +1557,9 @@ code\channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_
 
 **C implementation:** [fec_shim.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-197)
 
-Source: [fec_shim.h:48](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L48)
+Source: [fec_shim.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-48) · [LMX adapter: code.lm2:154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-154)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: update_viterbi29_blk](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L48)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:48 (libcorrect: update_viterbi29_blk)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-48) · [LMX adapter: code.lm2:154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-154)
 
 
 <a id="method-capi_bfc2c1072983a795"></a>
@@ -1581,7 +1581,7 @@ int update_viterbi39_blk ( void * vit , unsigned char * encoded_soft , int n_enc
 
 **Native result:** `int`.
 
-**Call shape [`update_viterbi39_blk`](../code.lm2#L176):**
+**Call shape [`update_viterbi39_blk`](../code.lm2#L180):**
 
 ```lm2
 code\channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -1589,9 +1589,9 @@ code\channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_
 
 **C implementation:** [fec_shim.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-221)
 
-Source: [fec_shim.h:54](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L54)
+Source: [fec_shim.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-54) · [LMX adapter: code.lm2:154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-154)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: update_viterbi39_blk](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L54)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:54 (libcorrect: update_viterbi39_blk)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-54) · [LMX adapter: code.lm2:154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-154)
 
 
 <a id="method-capi_6fa3f67d6947da85"></a>
@@ -1613,7 +1613,7 @@ int update_viterbi615_blk ( void * vit , unsigned char * encoded_soft , int n_en
 
 **Native result:** `int`.
 
-**Call shape [`update_viterbi615_blk`](../code.lm2#L183):**
+**Call shape [`update_viterbi615_blk`](../code.lm2#L188):**
 
 ```lm2
 code\channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -1621,6 +1621,6 @@ code\channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input
 
 **C implementation:** [fec_shim.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-245)
 
-Source: [fec_shim.h:60](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L60)
+Source: [fec_shim.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-60) · [LMX adapter: code.lm2:154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-154)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [Repository: libcorrect: update_viterbi615_blk](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L60)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:60 (libcorrect: update_viterbi615_blk)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-60) · [LMX adapter: code.lm2:154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-154)

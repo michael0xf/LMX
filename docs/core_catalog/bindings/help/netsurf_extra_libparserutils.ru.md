@@ -9,7 +9,7 @@
 
 ```lm2
 CharsetNumber:
-    const_char_ptr: alias
+    const: @char: alias
     return: uint16_t
     run:
         size_t: length 5
@@ -46,7 +46,7 @@ CharsetNumber:
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `buffer` | `@parserutils_buffer` | buffer, к которому нужно добавить |
-| `data` | `const_uint8_t_ptr` | Данные для добавления |
+| `data` | `const: @uint8_t` | Данные для добавления |
 | `len` | `size_t` | Длина добавляемых данных в byte. |
 
 **Тип результата LMX:** `parserutils_error`.
@@ -57,7 +57,7 @@ parserutils_error parserutils_buffer_append ( parserutils_buffer * buffer , cons
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_buffer_append`](../text.lm2#L10342):**
+**Форма вызова [`parserutils_buffer_append`](../text.lm2#L10253):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_buffer_append(input_buffer input_data input_len)
@@ -65,9 +65,9 @@ text\unicode\libparserutils\parserutils_buffer_append(input_buffer input_data in
 
 **Реализация C:** [buffer.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-120)
 
-Источник: [buffer.c:112](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L112) · [buffer.h:31](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L31)
+Источник: [buffer.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-112) · [buffer.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-31) · [Адаптер LMX: text.lm2:10242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10242)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_buffer_append](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L31)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: buffer.h:31 (libparserutils: parserutils_buffer_append)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-31) · [Адаптер LMX: text.lm2:10242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10242)
 
 
 <a id="method-capi_1e156a884096905a"></a>
@@ -95,9 +95,9 @@ parserutils_error parserutils_buffer_appendv ( parserutils_buffer * buffer , siz
 
 **Реализация C:** [buffer.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-144)
 
-Источник: [buffer.h:33](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L33) · [buffer.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libparserutils/src/utils/buffer.c#L139) · [buffer.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libparserutils/src/utils/buffer.c#L140)
+Источник: [buffer.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-33) · [Описание LMX: netsurf_extra_libparserutils.lmx:46](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetsurf_extra_libparserutils.lmx&lang=ru#line-46) · [buffer.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-139) · [buffer.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-140)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_buffer_appendv](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L33)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: buffer.h:33 (libparserutils: parserutils_buffer_appendv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-33) · [Описание LMX: netsurf_extra_libparserutils.lmx:46](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetsurf_extra_libparserutils.lmx&lang=ru#line-46)
 
 
 <a id="method-capi_a69a57eb940bae13"></a>
@@ -119,7 +119,7 @@ parserutils_error parserutils_buffer_create ( parserutils_buffer * * buffer )
 
 **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неправильных parameter, PARSERUTILS_NOMEM при нехватке memory.
 
-**Форма вызова [`parserutils_buffer_create`](../text.lm2#L10870):**
+**Форма вызова [`parserutils_buffer_create`](../text.lm2#L10782):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_buffer_create(input_buffer)
@@ -127,9 +127,9 @@ text\unicode\libparserutils\parserutils_buffer_create(input_buffer)
 
 **Реализация C:** [buffer.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-23)
 
-Источник: [buffer.c:15](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L15) · [buffer.h:28](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L28)
+Источник: [buffer.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-15) · [buffer.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-28) · [Адаптер LMX: text.lm2:10775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10775)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_buffer_create](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L28)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: buffer.h:28 (libparserutils: parserutils_buffer_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-28) · [Адаптер LMX: text.lm2:10775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10775)
 
 
 <a id="method-capi_b619cbe29f2671f5"></a>
@@ -151,7 +151,7 @@ parserutils_error parserutils_buffer_destroy ( parserutils_buffer * buffer )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_buffer_destroy`](../text.lm2#L10766):**
+**Форма вызова [`parserutils_buffer_destroy`](../text.lm2#L10677):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_buffer_destroy(input_buffer)
@@ -159,9 +159,9 @@ text\unicode\libparserutils\parserutils_buffer_destroy(input_buffer)
 
 **Реализация C:** [buffer.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-55)
 
-Источник: [buffer.c:49](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L49) · [buffer.h:29](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L29)
+Источник: [buffer.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-49) · [buffer.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-29) · [Адаптер LMX: text.lm2:10670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10670)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_buffer_destroy](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L29)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: buffer.h:29 (libparserutils: parserutils_buffer_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-29) · [Адаптер LMX: text.lm2:10670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10670)
 
 
 <a id="method-capi_10d0a5d1797e2861"></a>
@@ -185,7 +185,7 @@ parserutils_error parserutils_buffer_discard ( parserutils_buffer * buffer , siz
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_buffer_discard`](../text.lm2#L10376):**
+**Форма вызова [`parserutils_buffer_discard`](../text.lm2#L10287):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_buffer_discard(input_buffer input_offset input_len)
@@ -193,9 +193,9 @@ text\unicode\libparserutils\parserutils_buffer_discard(input_buffer input_offset
 
 **Реализация C:** [buffer.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-208)
 
-Источник: [buffer.c:200](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L200) · [buffer.h:37](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L37)
+Источник: [buffer.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-200) · [buffer.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-37) · [Адаптер LMX: text.lm2:10276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10276)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_buffer_discard](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L37)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: buffer.h:37 (libparserutils: parserutils_buffer_discard)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-37) · [Адаптер LMX: text.lm2:10276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10276)
 
 
 <a id="method-capi_cb8a4a9f70641602"></a>
@@ -217,7 +217,7 @@ parserutils_error parserutils_buffer_grow ( parserutils_buffer * buffer )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_buffer_grow`](../text.lm2#L10773):**
+**Форма вызова [`parserutils_buffer_grow`](../text.lm2#L10684):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_buffer_grow(input_buffer)
@@ -225,9 +225,9 @@ text\unicode\libparserutils\parserutils_buffer_grow(input_buffer)
 
 **Реализация C:** [buffer.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-235)
 
-Источник: [buffer.c:229](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L229) · [buffer.h:40](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L40)
+Источник: [buffer.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-229) · [buffer.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-40) · [Адаптер LMX: text.lm2:10670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10670)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_buffer_grow](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L40)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: buffer.h:40 (libparserutils: parserutils_buffer_grow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-40) · [Адаптер LMX: text.lm2:10670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10670)
 
 
 <a id="method-capi_acf24a41f17c67d9"></a>
@@ -241,7 +241,7 @@ text\unicode\libparserutils\parserutils_buffer_grow(input_buffer)
 |---|---|---|
 | `buffer` | `@parserutils_buffer` | buffer для вставки |
 | `offset` | `size_t` | offset в buffer для вставки. |
-| `data` | `const_uint8_t_ptr` | Данные для вставки |
+| `data` | `const: @uint8_t` | Данные для вставки |
 | `len` | `size_t` | Длина в byte данных для вставки. |
 
 **Тип результата LMX:** `parserutils_error`.
@@ -252,7 +252,7 @@ parserutils_error parserutils_buffer_insert ( parserutils_buffer * buffer , size
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_buffer_insert`](../text.lm2#L10360):**
+**Форма вызова [`parserutils_buffer_insert`](../text.lm2#L10271):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_buffer_insert(input_buffer input_offset input_data input_len)
@@ -260,9 +260,9 @@ text\unicode\libparserutils\parserutils_buffer_insert(input_buffer input_offset 
 
 **Реализация C:** [buffer.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-175)
 
-Источник: [buffer.c:166](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/buffer.c#L166) · [buffer.h:35](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L35)
+Источник: [buffer.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-166) · [buffer.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-35) · [Адаптер LMX: text.lm2:10258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10258)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_buffer_insert](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L35)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: buffer.h:35 (libparserutils: parserutils_buffer_insert)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-35) · [Адаптер LMX: text.lm2:10258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10258)
 
 
 <a id="method-capi_93d408d1105e17fa"></a>
@@ -282,7 +282,7 @@ parserutils_error parserutils_buffer_randomise ( parserutils_buffer * buffer )
 
 **Нативный результат:** `parserutils_error`.
 
-**Форма вызова [`parserutils_buffer_randomise`](../text.lm2#L10778):**
+**Форма вызова [`parserutils_buffer_randomise`](../text.lm2#L10690):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
@@ -290,9 +290,9 @@ text\unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
 
 **Реализация C:** [buffer.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=ru#line-249)
 
-Источник: [buffer.h:42](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L42)
+Источник: [buffer.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-42) · [Адаптер LMX: text.lm2:10670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10670)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_buffer_randomise](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L42)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: buffer.h:42 (libparserutils: parserutils_buffer_randomise)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fbuffer.h&lang=ru#line-42) · [Адаптер LMX: text.lm2:10670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10670)
 
 
 <a id="method-capi_04c781057d8334f5"></a>
@@ -304,7 +304,7 @@ text\unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `charset` | `const_char_ptr` | Целевая кодировка |
+| `charset` | `const: @char` | Целевая кодировка |
 | `codec` | `@@parserutils_charset_codec` | pointer на место для получения instance кодека |
 
 **Тип результата LMX:** `parserutils_error`.
@@ -315,7 +315,7 @@ parserutils_error parserutils_charset_codec_create ( const char * charset , pars
 
 **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неверных parameter, PARSERUTILS_NOMEM при нехватке memory, PARSERUTILS_BADENCODING при неподдерживаемой кодировке
 
-**Форма вызова [`parserutils_charset_codec_create`](../text.lm2#L10102):**
+**Форма вызова [`parserutils_charset_codec_create`](../text.lm2#L10013):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_codec_create(input_charset input_codec)
@@ -323,7 +323,7 @@ text\unicode\libparserutils\parserutils_charset_codec_create(input_charset input
 
 **Реализация C:** [codec.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-38)
 
-Источник: [codec.c:28](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L28) · [codec.h:91](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L91) · [codec.h:92](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L92)
+Источник: [codec.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-28) · [codec.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-91) · [Адаптер LMX: text.lm2:10003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10003) · [codec.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-92) · [Адаптер LMX: text.lm2:10003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10003)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -338,7 +338,7 @@ text\unicode\libparserutils\parserutils_charset_codec_create(input_charset input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `codec` | `@parserutils_charset_codec` | Кодек, который нужно использовать |
-| `source` | `const_uint8_t_ptr_ptr` | pointer на pointer на исходные данные |
+| `source` | `const: @@uint8_t` | pointer на pointer на исходные данные |
 | `sourcelen` | `@size_t` | pointer на длину (в byte) исходных данных |
 | `dest` | `@@uint8_t` | pointer на pointer на output buffer |
 | `destlen` | `@size_t` | pointer на длину (в byte) output buffer |
@@ -355,7 +355,7 @@ source, sourcelen, dest и destlen будут соответствующим о�
 
 Вызовите это с исходной длиной 0, чтобы очистить все buffer.
 
-**Форма вызова [`parserutils_charset_codec_decode`](../text.lm2#L10397):**
+**Форма вызова [`parserutils_charset_codec_decode`](../text.lm2#L10308):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_codec_decode(input_codec input_source input_sourcelen input_dest input_destlen)
@@ -363,7 +363,7 @@ text\unicode\libparserutils\parserutils_charset_codec_decode(input_codec input_s
 
 **Реализация C:** [codec.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-163)
 
-Источник: [codec.c:149](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L149) · [codec.h:110](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L110) · [codec.h:111](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L111)
+Источник: [codec.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-149) · [codec.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-110) · [Адаптер LMX: text.lm2:10292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10292) · [codec.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-111) · [Адаптер LMX: text.lm2:10292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10292)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -387,7 +387,7 @@ parserutils_error parserutils_charset_codec_destroy ( parserutils_charset_codec 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_codec_destroy`](../text.lm2#L10790):**
+**Форма вызова [`parserutils_charset_codec_destroy`](../text.lm2#L10702):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
@@ -395,7 +395,7 @@ text\unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
 
 **Реализация C:** [codec.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-86)
 
-Источник: [codec.c:80](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L80) · [codec.h:94](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L94) · [codec.h:95](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L95)
+Источник: [codec.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-80) · [codec.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-94) · [Адаптер LMX: text.lm2:10695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10695) · [codec.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-95) · [Адаптер LMX: text.lm2:10695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10695)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -410,7 +410,7 @@ text\unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `codec` | `@parserutils_charset_codec` | Кодек, который нужно использовать |
-| `source` | `const_uint8_t_ptr_ptr` | pointer на pointer на исходные данные |
+| `source` | `const: @@uint8_t` | pointer на pointer на исходные данные |
 | `sourcelen` | `@size_t` | pointer на длину (в byte) исходных данных |
 | `dest` | `@@uint8_t` | pointer на pointer на output buffer |
 | `destlen` | `@size_t` | pointer на длину (в byte) output buffer |
@@ -425,7 +425,7 @@ parserutils_error parserutils_charset_codec_encode ( parserutils_charset_codec *
 
 source, sourcelen, dest и destlen будут соответствующим образом обновлены при выходе
 
-**Форма вызова [`parserutils_charset_codec_encode`](../text.lm2#L10409):**
+**Форма вызова [`parserutils_charset_codec_encode`](../text.lm2#L10320):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_codec_encode(input_codec input_source input_sourcelen input_dest input_destlen)
@@ -433,7 +433,7 @@ text\unicode\libparserutils\parserutils_charset_codec_encode(input_codec input_s
 
 **Реализация C:** [codec.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-136)
 
-Источник: [codec.c:124](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L124) · [codec.h:104](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L104) · [codec.h:105](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L105)
+Источник: [codec.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-124) · [codec.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-104) · [Адаптер LMX: text.lm2:10292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10292) · [codec.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-105) · [Адаптер LMX: text.lm2:10292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10292)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -457,7 +457,7 @@ parserutils_error parserutils_charset_codec_reset ( parserutils_charset_codec * 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_codec_reset`](../text.lm2#L10797):**
+**Форма вызова [`parserutils_charset_codec_reset`](../text.lm2#L10709):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
@@ -472,7 +472,7 @@ text\unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
 
 **Реализация C:** [codec.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-182)
 
-Источник: [codec.c:176](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L176) · [codec.h:116](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L116) · [codec.h:117](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L117)
+Источник: [codec.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-176) · [codec.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-116) · [Адаптер LMX: text.lm2:10695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10695) · [codec.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-117) · [Адаптер LMX: text.lm2:10695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10695)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -498,7 +498,7 @@ parserutils_error parserutils_charset_codec_setopt ( parserutils_charset_codec *
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_codec_setopt`](../text.lm2#L10425):**
+**Форма вызова [`parserutils_charset_codec_setopt`](../text.lm2#L10336):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_type input_params)
@@ -506,7 +506,7 @@ text\unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_t
 
 **Реализация C:** [codec.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-107)
 
-Источник: [codec.c:99](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L99) · [codec.h:98](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L98) · [codec.h:99](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L99)
+Источник: [codec.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-99) · [codec.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-98) · [Адаптер LMX: text.lm2:10325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10325) · [codec.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fcodec.h&lang=ru#line-99) · [Адаптер LMX: text.lm2:10325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10325)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -520,7 +520,7 @@ text\unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_t
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alias` | `const_char_ptr` | Псевдоним для поиска |
+| `alias` | `const: @char` | Псевдоним для поиска |
 | `len` | `size_t` | Длина string псевдонима |
 
 **Тип результата LMX:** `uint16_t`.
@@ -531,7 +531,7 @@ uint16_t parserutils_charset_mibenum_from_name ( const char * alias , size_t len
 
 **Результат:** Значение перечисления MIB или 0, если не найдено.
 
-**Форма вызова [`parserutils_charset_mibenum_from_name`](../text.lm2#L10116):**
+**Форма вызова [`parserutils_charset_mibenum_from_name`](../text.lm2#L10027):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias input_len)
@@ -546,7 +546,7 @@ text\unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias in
 
 **Реализация C:** [aliases.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=ru#line-107)
 
-Источник: [aliases.c:100](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/aliases.c#L100) · [mibenum.h:22](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L22) · [mibenum.h:23](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L23)
+Источник: [aliases.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=ru#line-100) · [mibenum.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=ru#line-22) · [Адаптер LMX: text.lm2:10018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10018) · [mibenum.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=ru#line-23) · [Адаптер LMX: text.lm2:10018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10018)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -570,7 +570,7 @@ bool parserutils_charset_mibenum_is_unicode ( uint16_t mibenum )
 
 **Результат:** true, если вариант Unicode, и false в противном случае
 
-**Форма вызова [`parserutils_charset_mibenum_is_unicode`](../text.lm2#L10893):**
+**Форма вызова [`parserutils_charset_mibenum_is_unicode`](../text.lm2#L10805):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum)
@@ -585,7 +585,7 @@ text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum
 
 **Реализация C:** [aliases.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=ru#line-147)
 
-Источник: [aliases.c:141](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/aliases.c#L141) · [mibenum.h:26](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L26) · [mibenum.h:27](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L27)
+Источник: [aliases.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=ru#line-141) · [mibenum.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=ru#line-26) · [Адаптер LMX: text.lm2:10798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10798) · [mibenum.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=ru#line-27) · [Адаптер LMX: text.lm2:10798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10798)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -601,7 +601,7 @@ text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum
 |---|---|---|
 | `mibenum` | `uint16_t` | Значение перечисления MIB |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 const char * parserutils_charset_mibenum_to_name ( uint16_t mibenum )
@@ -609,7 +609,7 @@ const char * parserutils_charset_mibenum_to_name ( uint16_t mibenum )
 
 **Результат:** pointer на каноническое имя или NULL, если не найден.
 
-**Форма вызова [`parserutils_charset_mibenum_to_name`](../text.lm2#L10882):**
+**Форма вызова [`parserutils_charset_mibenum_to_name`](../text.lm2#L10794):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_mibenum_to_name(input_mibenum)
@@ -621,7 +621,7 @@ text\unicode\libparserutils\parserutils_charset_mibenum_to_name(input_mibenum)
 Сохраним адрес, возвращённый `parserutils_charset_mibenum_to_name`, и проверим его перед обращением к данным.
 
 ```lm2
-const_char_ptr: address text\unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum)
+const: @char: address text\unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum)
 int: hasAddress address != 0
 ```
 
@@ -636,7 +636,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [aliases.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=ru#line-127)
 
-Источник: [aliases.c:121](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/aliases.c#L121) · [mibenum.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L24) · [mibenum.h:25](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L25)
+Источник: [aliases.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=ru#line-121) · [mibenum.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=ru#line-24) · [Адаптер LMX: text.lm2:10787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10787) · [mibenum.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Fmibenum.h&lang=ru#line-25) · [Адаптер LMX: text.lm2:10787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10787)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -650,7 +650,7 @@ int: hasAddress address != 0
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_uint8_t_ptr` | pointer на начало символа |
+| `s` | `const: @uint8_t` | pointer на начало символа |
 | `len` | `@size_t` | pointer на местоположение для получения длины |
 
 **Тип результата LMX:** `parserutils_error`.
@@ -661,7 +661,7 @@ parserutils_error parserutils_charset_utf16_char_byte_length ( const uint8_t * s
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf16_char_byte_length`](../text.lm2#L10164):**
+**Форма вызова [`parserutils_charset_utf16_char_byte_length`](../text.lm2#L10075):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf16_char_byte_length(input_s input_len)
@@ -669,7 +669,7 @@ text\unicode\libparserutils\parserutils_charset_utf16_char_byte_length(input_s i
 
 **Реализация C:** [utf16.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-133)
 
-Источник: [utf16.c:126](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L126) · [utf16.h:31](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L31)
+Источник: [utf16.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-126) · [utf16.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=ru#line-31) · [Адаптер LMX: text.lm2:10066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10066)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-16](https://ru.wikipedia.org/wiki/UTF-16) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -695,7 +695,7 @@ parserutils_error parserutils_charset_utf16_from_ucs4 ( uint32_t ucs4 , uint8_t 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf16_from_ucs4`](../text.lm2#L10652):**
+**Форма вызова [`parserutils_charset_utf16_from_ucs4`](../text.lm2#L10563):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input_s input_len)
@@ -703,7 +703,7 @@ text\unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input
 
 **Реализация C:** [utf16.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-70)
 
-Источник: [utf16.c:62](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L62) · [utf16.h:26](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L26)
+Источник: [utf16.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-62) · [utf16.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=ru#line-26) · [Адаптер LMX: text.lm2:10552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10552)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-16](https://ru.wikipedia.org/wiki/UTF-16) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -717,7 +717,7 @@ text\unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_uint8_t_ptr` | string |
+| `s` | `const: @uint8_t` | string |
 | `max` | `size_t` | Максимальная длина |
 | `len` | `@size_t` | pointer на местоположение для получения длины string |
 
@@ -729,7 +729,7 @@ parserutils_error parserutils_charset_utf16_length ( const uint8_t * s , size_t 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf16_length`](../text.lm2#L10188):**
+**Форма вызова [`parserutils_charset_utf16_length`](../text.lm2#L10099):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max input_len)
@@ -737,7 +737,7 @@ text\unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max i
 
 **Реализация C:** [utf16.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-102)
 
-Источник: [utf16.c:94](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L94) · [utf16.h:29](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L29)
+Источник: [utf16.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-94) · [utf16.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=ru#line-29) · [Адаптер LMX: text.lm2:10088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10088)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-16](https://ru.wikipedia.org/wiki/UTF-16) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -751,7 +751,7 @@ text\unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_uint8_t_ptr` | string (предполагается допустимой) |
+| `s` | `const: @uint8_t` | string (предполагается допустимой) |
 | `len` | `uint32_t` | Максимальное offset в string |
 | `off` | `uint32_t` | offset в string, с которой она начинается |
 | `nextoff` | `@uint32_t` | pointer на место для получения offset первого byte следующего допустимого символа |
@@ -764,7 +764,7 @@ parserutils_error parserutils_charset_utf16_next ( const uint8_t * s , uint32_t 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf16_next`](../text.lm2#L10268):**
+**Форма вызова [`parserutils_charset_utf16_next`](../text.lm2#L10179):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len input_off input_nextoff)
@@ -772,7 +772,7 @@ text\unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len inp
 
 **Реализация C:** [utf16.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-186)
 
-Источник: [utf16.c:176](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L176) · [utf16.h:36](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L36)
+Источник: [utf16.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-176) · [utf16.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=ru#line-36) · [Адаптер LMX: text.lm2:10166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10166)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-16](https://ru.wikipedia.org/wiki/UTF-16) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -786,7 +786,7 @@ text\unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_uint8_t_ptr` | string (предположительно имеет сомнительную достоверность) |
+| `s` | `const: @uint8_t` | string (предположительно имеет сомнительную достоверность) |
 | `len` | `uint32_t` | Максимальное offset в string |
 | `off` | `uint32_t` | offset в string, с которой она начинается |
 | `nextoff` | `@uint32_t` | pointer на место для получения offset первого byte следующего допустимого символа |
@@ -799,7 +799,7 @@ parserutils_error parserutils_charset_utf16_next_paranoid ( const uint8_t * s , 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf16_next_paranoid`](../text.lm2#L10278):**
+**Форма вызова [`parserutils_charset_utf16_next_paranoid`](../text.lm2#L10189):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s input_len input_off input_nextoff)
@@ -807,7 +807,7 @@ text\unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s inpu
 
 **Реализация C:** [utf16.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-214)
 
-Источник: [utf16.c:204](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L204) · [utf16.h:39](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L39)
+Источник: [utf16.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-204) · [utf16.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=ru#line-39) · [Адаптер LMX: text.lm2:10166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10166)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-16](https://ru.wikipedia.org/wiki/UTF-16) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -821,7 +821,7 @@ text\unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_uint8_t_ptr` | string |
+| `s` | `const: @uint8_t` | string |
 | `off` | `uint32_t` | offset в string, с которой она начинается |
 | `prevoff` | `@uint32_t` | pointer на место для получения offset первого byte предыдущего допустимого символа. |
 
@@ -833,7 +833,7 @@ parserutils_error parserutils_charset_utf16_prev ( const uint8_t * s , uint32_t 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf16_prev`](../text.lm2#L10241):**
+**Форма вызова [`parserutils_charset_utf16_prev`](../text.lm2#L10152):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off input_prevoff)
@@ -841,7 +841,7 @@ text\unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off inp
 
 **Реализация C:** [utf16.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-158)
 
-Источник: [utf16.c:149](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L149) · [utf16.h:34](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L34)
+Источник: [utf16.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-149) · [utf16.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=ru#line-34) · [Адаптер LMX: text.lm2:10141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10141)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-16](https://ru.wikipedia.org/wiki/UTF-16) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -855,7 +855,7 @@ text\unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_uint8_t_ptr` | Последовательность обработки |
+| `s` | `const: @uint8_t` | Последовательность обработки |
 | `len` | `size_t` | Длина последовательности в byte |
 | `ucs4` | `@uint32_t` | pointer на местоположение для получения символа UCS-4  (порядок байтов хоста) |
 | `clen` | `@size_t` | pointer на место для получения байтовой длины последовательности UTF-16 |
@@ -868,7 +868,7 @@ parserutils_error parserutils_charset_utf16_to_ucs4 ( const uint8_t * s , size_t
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf16_to_ucs4`](../text.lm2#L10215):**
+**Форма вызова [`parserutils_charset_utf16_to_ucs4`](../text.lm2#L10126):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len input_ucs4 input_clen)
@@ -876,7 +876,7 @@ text\unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len 
 
 **Реализация C:** [utf16.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-27)
 
-Источник: [utf16.c:18](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf16.c#L18) · [utf16.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf16.h#L24)
+Источник: [utf16.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=ru#line-18) · [utf16.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf16.h&lang=ru#line-24) · [Адаптер LMX: text.lm2:10113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10113)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-16](https://ru.wikipedia.org/wiki/UTF-16) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -890,7 +890,7 @@ text\unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_uint8_t_ptr` | pointer на начало символа |
+| `s` | `const: @uint8_t` | pointer на начало символа |
 | `len` | `@size_t` | pointer на местоположение для получения длины |
 
 **Тип результата LMX:** `parserutils_error`.
@@ -901,7 +901,7 @@ parserutils_error parserutils_charset_utf8_char_byte_length ( const uint8_t * s 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf8_char_byte_length`](../text.lm2#L10172):**
+**Форма вызова [`parserutils_charset_utf8_char_byte_length`](../text.lm2#L10083):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf8_char_byte_length(input_s input_len)
@@ -909,7 +909,7 @@ text\unicode\libparserutils\parserutils_charset_utf8_char_byte_length(input_s in
 
 **Реализация C:** [utf8.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-107)
 
-Источник: [utf8.c:100](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L100) · [utf8.h:31](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L31)
+Источник: [utf8.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-100) · [utf8.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=ru#line-31) · [Адаптер LMX: text.lm2:10066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10066)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -935,7 +935,7 @@ parserutils_error parserutils_charset_utf8_from_ucs4 ( uint32_t ucs4 , uint8_t *
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf8_from_ucs4`](../text.lm2#L10636):**
+**Форма вызова [`parserutils_charset_utf8_from_ucs4`](../text.lm2#L10547):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_s input_len)
@@ -950,7 +950,7 @@ text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_
 
 **Реализация C:** [utf8.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-72)
 
-Источник: [utf8.c:61](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L61) · [utf8.h:26](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L26)
+Источник: [utf8.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-61) · [utf8.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=ru#line-26) · [Адаптер LMX: text.lm2:10536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10536)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -964,7 +964,7 @@ text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_uint8_t_ptr` | string |
+| `s` | `const: @uint8_t` | string |
 | `max` | `size_t` | Максимальная длина |
 | `len` | `@size_t` | pointer на местоположение для получения длины string |
 
@@ -976,7 +976,7 @@ parserutils_error parserutils_charset_utf8_length ( const uint8_t * s , size_t m
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf8_length`](../text.lm2#L10197):**
+**Форма вызова [`parserutils_charset_utf8_length`](../text.lm2#L10108):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max input_len)
@@ -984,7 +984,7 @@ text\unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max in
 
 **Реализация C:** [utf8.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-90)
 
-Источник: [utf8.c:82](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L82) · [utf8.h:29](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L29)
+Источник: [utf8.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-82) · [utf8.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=ru#line-29) · [Адаптер LMX: text.lm2:10088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10088)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -998,7 +998,7 @@ text\unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_uint8_t_ptr` | string (предполагается допустимой) |
+| `s` | `const: @uint8_t` | string (предполагается допустимой) |
 | `len` | `uint32_t` | Максимальное offset в string |
 | `off` | `uint32_t` | offset в string, с которой она начинается |
 | `nextoff` | `@uint32_t` | pointer на место для получения offset первого byte следующего допустимого символа |
@@ -1011,7 +1011,7 @@ parserutils_error parserutils_charset_utf8_next ( const uint8_t * s , uint32_t l
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf8_next`](../text.lm2#L10288):**
+**Форма вызова [`parserutils_charset_utf8_next`](../text.lm2#L10199):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len input_off input_nextoff)
@@ -1019,7 +1019,7 @@ text\unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len inpu
 
 **Реализация C:** [utf8.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-146)
 
-Источник: [utf8.c:136](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L136) · [utf8.h:36](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L36)
+Источник: [utf8.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-136) · [utf8.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=ru#line-36) · [Адаптер LMX: text.lm2:10166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10166)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -1033,7 +1033,7 @@ text\unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_uint8_t_ptr` | string (предположительно имеет сомнительную достоверность) |
+| `s` | `const: @uint8_t` | string (предположительно имеет сомнительную достоверность) |
 | `len` | `uint32_t` | Максимальное offset в string |
 | `off` | `uint32_t` | offset в string, с которой она начинается |
 | `nextoff` | `@uint32_t` | pointer на место для получения offset первого byte следующего допустимого символа |
@@ -1046,7 +1046,7 @@ parserutils_error parserutils_charset_utf8_next_paranoid ( const uint8_t * s , u
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf8_next_paranoid`](../text.lm2#L10298):**
+**Форма вызова [`parserutils_charset_utf8_next_paranoid`](../text.lm2#L10209):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input_len input_off input_nextoff)
@@ -1054,7 +1054,7 @@ text\unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input
 
 **Реализация C:** [utf8.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-166)
 
-Источник: [utf8.c:156](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L156) · [utf8.h:39](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L39)
+Источник: [utf8.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-156) · [utf8.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=ru#line-39) · [Адаптер LMX: text.lm2:10166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10166)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -1068,7 +1068,7 @@ text\unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_uint8_t_ptr` | string |
+| `s` | `const: @uint8_t` | string |
 | `off` | `uint32_t` | offset в string, с которой она начинается |
 | `prevoff` | `@uint32_t` | pointer на место для получения offset первого byte предыдущего допустимого символа. |
 
@@ -1080,7 +1080,7 @@ parserutils_error parserutils_charset_utf8_prev ( const uint8_t * s , uint32_t o
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf8_prev`](../text.lm2#L10250):**
+**Форма вызова [`parserutils_charset_utf8_prev`](../text.lm2#L10161):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off input_prevoff)
@@ -1088,7 +1088,7 @@ text\unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off inpu
 
 **Реализация C:** [utf8.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-126)
 
-Источник: [utf8.c:117](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L117) · [utf8.h:34](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L34)
+Источник: [utf8.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-117) · [utf8.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=ru#line-34) · [Адаптер LMX: text.lm2:10141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10141)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -1102,7 +1102,7 @@ text\unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_uint8_t_ptr` | Последовательность обработки |
+| `s` | `const: @uint8_t` | Последовательность обработки |
 | `len` | `size_t` | Длина последовательности |
 | `ucs4` | `@uint32_t` | pointer на местоположение для получения символа UCS-4  (порядок байтов хоста) |
 | `clen` | `@size_t` | pointer на место для получения байтовой длины последовательности UTF-8 |
@@ -1115,7 +1115,7 @@ parserutils_error parserutils_charset_utf8_to_ucs4 ( const uint8_t * s , size_t 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_charset_utf8_to_ucs4`](../text.lm2#L10225):**
+**Форма вызова [`parserutils_charset_utf8_to_ucs4`](../text.lm2#L10136):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len input_ucs4 input_clen)
@@ -1130,7 +1130,7 @@ text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len i
 
 **Реализация C:** [utf8.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-51)
 
-Источник: [utf8.c:39](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L39) · [utf8.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L24)
+Источник: [utf8.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-39) · [utf8.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Fcharset%2Futf8.h&lang=ru#line-24) · [Адаптер LMX: text.lm2:10113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10113)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -1177,7 +1177,7 @@ ParserutilsUtf8:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const_char_ptr` | string, содержащая имя ошибки |
+| `str` | `const: @char` | string, содержащая имя ошибки |
 | `len` | `size_t` | Длина string (byte) |
 
 **Тип результата LMX:** `parserutils_error`.
@@ -1188,7 +1188,7 @@ parserutils_error parserutils_error_from_string ( const char * str , size_t len 
 
 **Результат:** error code или PARSERUTILS_OK, если неизвестен.
 
-**Форма вызова [`parserutils_error_from_string`](../text.lm2#L10129):**
+**Форма вызова [`parserutils_error_from_string`](../text.lm2#L10040):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_error_from_string(input_str input_len)
@@ -1203,7 +1203,7 @@ text\unicode\libparserutils\parserutils_error_from_string(input_str input_len)
 
 **Реализация C:** [errors.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-59)
 
-Источник: [errors.c:52](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/errors.c#L52) · [errors.h:32](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/errors.h#L32) · [errors.h:33](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/errors.h#L33)
+Источник: [errors.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-52) · [errors.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Ferrors.h&lang=ru#line-32) · [Адаптер LMX: text.lm2:10031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10031) · [errors.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Ferrors.h&lang=ru#line-33) · [Адаптер LMX: text.lm2:10031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10031)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -1219,7 +1219,7 @@ text\unicode\libparserutils\parserutils_error_from_string(input_str input_len)
 |---|---|---|
 | `error` | `parserutils_error` | error code для преобразования |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 const char * parserutils_error_to_string ( parserutils_error error )
@@ -1227,7 +1227,7 @@ const char * parserutils_error_to_string ( parserutils_error error )
 
 **Результат:** pointer на строковое представление ошибки или NULL, если неизвестно.
 
-**Форма вызова [`parserutils_error_to_string`](../text.lm2#L10724):**
+**Форма вызова [`parserutils_error_to_string`](../text.lm2#L10635):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_error_to_string(input_error)
@@ -1242,7 +1242,7 @@ text\unicode\libparserutils\parserutils_error_to_string(input_error)
 
 **Реализация C:** [errors.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-18)
 
-Источник: [errors.c:12](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/errors.c#L12) · [errors.h:30](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/errors.h#L30) · [errors.h:31](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/errors.h#L31)
+Источник: [errors.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-12) · [errors.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Ferrors.h&lang=ru#line-30) · [Адаптер LMX: text.lm2:10628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10628) · [errors.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Ferrors.h&lang=ru#line-31) · [Адаптер LMX: text.lm2:10628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10628)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -1265,17 +1265,17 @@ static inline void parserutils_inputstream_advance ( parserutils_inputstream * s
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`parserutils_inputstream_advance`](../text.lm2#L10494):**
+**Форма вызова [`parserutils_inputstream_advance`](../text.lm2#L10405):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_inputstream_advance(input_stream input_bytes)
 ```
 
-**Реализация в заголовке:** [inputstream.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-151)
+**Реализация в заголовке:** [inputstream.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-151) · [Адаптер LMX: text.lm2:10398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10398)
 
-Источник: [inputstream.h:145](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L145) · [inputstream.h:151](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L151)
+Источник: [inputstream.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-145) · [Адаптер LMX: text.lm2:10398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10398) · [inputstream.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-151) · [Адаптер LMX: text.lm2:10398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10398)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_inputstream_advance](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L151)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: inputstream.h:151 (libparserutils: parserutils_inputstream_advance)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-151) · [Адаптер LMX: text.lm2:10398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10398)
 
 
 <a id="method-capi_7942889af8a252d3"></a>
@@ -1288,7 +1288,7 @@ text\unicode\libparserutils\parserutils_inputstream_advance(input_stream input_b
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stream` | `@parserutils_inputstream` | input stream для добавления данных |
-| `data` | `const_uint8_t_ptr` | Данные для добавления (в кодировке документа) или NULL для flag EOF. |
+| `data` | `const: @uint8_t` | Данные для добавления (в кодировке документа) или NULL для flag EOF. |
 | `len` | `size_t` | Длина данных в byte |
 
 **Тип результата LMX:** `parserutils_error`.
@@ -1299,7 +1299,7 @@ parserutils_error parserutils_inputstream_append ( parserutils_inputstream * str
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_inputstream_append`](../text.lm2#L10459):**
+**Форма вызова [`parserutils_inputstream_append`](../text.lm2#L10370):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_inputstream_append(input_stream input_data input_len)
@@ -1307,9 +1307,9 @@ text\unicode\libparserutils\parserutils_inputstream_append(input_stream input_da
 
 **Реализация C:** [inputstream.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-169)
 
-Источник: [inputstream.c:161](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L161) · [inputstream.h:56](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L56) · [inputstream.h:57](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L57)
+Источник: [inputstream.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-161) · [inputstream.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-56) · [Адаптер LMX: text.lm2:10359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10359) · [inputstream.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-57) · [Адаптер LMX: text.lm2:10359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10359)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_inputstream_append](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L57)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: inputstream.h:57 (libparserutils: parserutils_inputstream_append)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-57) · [Адаптер LMX: text.lm2:10359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10359)
 
 
 <a id="method-capi_b0ea4f7728cf491e"></a>
@@ -1322,7 +1322,7 @@ text\unicode\libparserutils\parserutils_inputstream_append(input_stream input_da
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stream` | `@parserutils_inputstream` | input stream для изменения |
-| `enc` | `const_char_ptr` | Имя кодировки |
+| `enc` | `const: @char` | Имя кодировки |
 | `source` | `uint32_t` | Идентификатор источника кодировки |
 
 **Тип результата LMX:** `parserutils_error`.
@@ -1333,7 +1333,7 @@ parserutils_error parserutils_inputstream_change_charset ( parserutils_inputstre
 
 **Результат:** PARSERUTILS_OK в случае успеха, PARSERUTILS_BADPARM в случае неверных parameter, PARSERUTILS_INVALID, если вызывается после чтения данных из stream, PARSERUTILS_BADENCODING, если кодировка не поддерживается, PARSERUTILS_NOMEM в случае исчерпания memory.
 
-**Форма вызова [`parserutils_inputstream_change_charset`](../text.lm2#L10443):**
+**Форма вызова [`parserutils_inputstream_change_charset`](../text.lm2#L10354):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_inputstream_change_charset(input_stream input_enc input_source)
@@ -1348,9 +1348,9 @@ text\unicode\libparserutils\parserutils_inputstream_change_charset(input_stream 
 
 **Реализация C:** [inputstream.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-321)
 
-Источник: [inputstream.c:309](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L309) · [inputstream.h:174](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L174) · [inputstream.h:175](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L175)
+Источник: [inputstream.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-309) · [inputstream.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-174) · [Адаптер LMX: text.lm2:10341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10341) · [inputstream.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-175) · [Адаптер LMX: text.lm2:10341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10341)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_inputstream_change_charset](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L175)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: inputstream.h:175 (libparserutils: parserutils_inputstream_change_charset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-175) · [Адаптер LMX: text.lm2:10341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10341)
 
 
 <a id="method-capi_4df13508fa7c1813"></a>
@@ -1362,7 +1362,7 @@ text\unicode\libparserutils\parserutils_inputstream_change_charset(input_stream 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `const_char_ptr` | Кодировка документа или NULL для автоматического определения |
+| `enc` | `const: @char` | Кодировка документа или NULL для автоматического определения |
 | `encsrc` | `uint32_t` | Значение источника кодирования, если указано, или 0. |
 | `csdetect` | `parserutils_charset_detect_func` | function определения кодировки или NULL |
 | `stream` | `@@parserutils_inputstream` | pointer на место для получения instance stream |
@@ -1377,7 +1377,7 @@ parserutils_error parserutils_inputstream_create ( const char * enc , uint32_t e
 
 Значение 0 определяется как источник кодирования с самым низким приоритетом (т. е. резервная кодировка по умолчанию). Помимо этого, никакая дальнейшая интерпретация источника кодирования не производится.
 
-**Форма вызова [`parserutils_inputstream_create`](../text.lm2#L10150):**
+**Форма вызова [`parserutils_inputstream_create`](../text.lm2#L10061):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_inputstream_create(input_enc input_encsrc input_csdetect input_stream)
@@ -1385,9 +1385,9 @@ text\unicode\libparserutils\parserutils_inputstream_create(input_enc input_encsr
 
 **Реализация C:** [inputstream.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-59)
 
-Источник: [inputstream.c:43](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L43) · [inputstream.h:48](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L48) · [inputstream.h:49](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L49)
+Источник: [inputstream.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-43) · [inputstream.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-48) · [Адаптер LMX: text.lm2:10045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10045) · [inputstream.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-49) · [Адаптер LMX: text.lm2:10045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10045)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_inputstream_create](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L49)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: inputstream.h:49 (libparserutils: parserutils_inputstream_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-49) · [Адаптер LMX: text.lm2:10045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10045)
 
 
 <a id="method-capi_9cf443765e870cef"></a>
@@ -1409,7 +1409,7 @@ parserutils_error parserutils_inputstream_destroy ( parserutils_inputstream * st
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_inputstream_destroy`](../text.lm2#L10809):**
+**Форма вызова [`parserutils_inputstream_destroy`](../text.lm2#L10721):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
@@ -1417,9 +1417,9 @@ text\unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
 
 **Реализация C:** [inputstream.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-144)
 
-Источник: [inputstream.c:138](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L138) · [inputstream.h:52](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L52) · [inputstream.h:53](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L53)
+Источник: [inputstream.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-138) · [inputstream.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-52) · [Адаптер LMX: text.lm2:10714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10714) · [inputstream.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-53) · [Адаптер LMX: text.lm2:10714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10714)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_inputstream_destroy](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L53)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: inputstream.h:53 (libparserutils: parserutils_inputstream_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-53) · [Адаптер LMX: text.lm2:10714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10714)
 
 
 <a id="method-capi_935aadb691a208c5"></a>
@@ -1432,7 +1432,7 @@ text\unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stream` | `@parserutils_inputstream` | input stream для вставки в |
-| `data` | `const_uint8_t_ptr` | Данные для вставки (UTF-8 encoded) |
+| `data` | `const: @uint8_t` | Данные для вставки (UTF-8 encoded) |
 | `len` | `size_t` | Длина данных в byte |
 
 **Тип результата LMX:** `parserutils_error`.
@@ -1443,7 +1443,7 @@ parserutils_error parserutils_inputstream_insert ( parserutils_inputstream * str
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_inputstream_insert`](../text.lm2#L10468):**
+**Форма вызова [`parserutils_inputstream_insert`](../text.lm2#L10379):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_inputstream_insert(input_stream input_data input_len)
@@ -1451,9 +1451,9 @@ text\unicode\libparserutils\parserutils_inputstream_insert(input_stream input_da
 
 **Реализация C:** [inputstream.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-195)
 
-Источник: [inputstream.c:187](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L187) · [inputstream.h:60](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L60) · [inputstream.h:61](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L61)
+Источник: [inputstream.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-187) · [inputstream.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-60) · [Адаптер LMX: text.lm2:10359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10359) · [inputstream.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-61) · [Адаптер LMX: text.lm2:10359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10359)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_inputstream_insert](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L61)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: inputstream.h:61 (libparserutils: parserutils_inputstream_insert)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-61) · [Адаптер LMX: text.lm2:10359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10359)
 
 
 <a id="method-capi_4a25dca357aa3913"></a>
@@ -1467,7 +1467,7 @@ text\unicode\libparserutils\parserutils_inputstream_insert(input_stream input_da
 |---|---|---|
 | `stream` | `@parserutils_inputstream` | Стрим для просмотра |
 | `offset` | `size_t` | Байтовое offset начала символа |
-| `ptr` | `const_uint8_t_ptr_ptr` | pointer на местоположение для получения pointer на символьные данные |
+| `ptr` | `const: @@uint8_t` | pointer на местоположение для получения pointer на символьные данные |
 | `length` | `@size_t` | pointer на место для получения длины символа (в byte) |
 
 **Тип результата LMX:** `parserutils_error`.
@@ -1485,17 +1485,17 @@ _BADPARM — при неверных parameter.
 
 После того как курсор stream пройдёт символ, на который указывает результат этого вызова (то есть parserutils_inputstream_advance передвинет курсор за этот символ), действительность данных по возвращённому pointer больше не гарантируется. Поэтому разыменовывать pointer после того, как курсор прошёл соответствующие данные, — ошибка.
 
-**Форма вызова [`parserutils_inputstream_peek`](../text.lm2#L10517):**
+**Форма вызова [`parserutils_inputstream_peek`](../text.lm2#L10428):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_inputstream_peek(input_stream input_offset input_ptr input_length)
 ```
 
-**Реализация в заголовке:** [inputstream.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-91)
+**Реализация в заголовке:** [inputstream.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-91) · [Адаптер LMX: text.lm2:10410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10410)
 
-Источник: [inputstream.h:70](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L70) · [inputstream.h:91](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L91)
+Источник: [inputstream.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-70) · [Адаптер LMX: text.lm2:10410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10410) · [inputstream.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-91) · [Адаптер LMX: text.lm2:10410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10410)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_inputstream_peek](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L91)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: inputstream.h:91 (libparserutils: parserutils_inputstream_peek)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-91) · [Адаптер LMX: text.lm2:10410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10410)
 
 
 <a id="method-capi_b79a2aa160f8aa4c"></a>
@@ -1509,7 +1509,7 @@ text\unicode\libparserutils\parserutils_inputstream_peek(input_stream input_offs
 |---|---|---|
 | `stream` | `@parserutils_inputstream` | Стрим для просмотра |
 | `offset` | `size_t` | Байтовое offset начала символа |
-| `ptr` | `const_uint8_t_ptr_ptr` | pointer на местоположение для получения pointer на символьные данные |
+| `ptr` | `const: @@uint8_t` | pointer на местоположение для получения pointer на символьные данные |
 | `length` | `@size_t` | pointer на место для получения длины символа (в byte) |
 
 **Тип результата LMX:** `parserutils_error`.
@@ -1527,7 +1527,7 @@ _BADPARM — при неверных parameter.
 
 После того как курсор stream пройдёт символ, на который указывает результат этого вызова (то есть parserutils_inputstream_advance передвинет курсор за этот символ), действительность данных по возвращённому pointer больше не гарантируется. Поэтому разыменовывать pointer после того, как курсор прошёл соответствующие данные, — ошибка.
 
-**Форма вызова [`parserutils_inputstream_peek_slow`](../text.lm2#L10532):**
+**Форма вызова [`parserutils_inputstream_peek_slow`](../text.lm2#L10443):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input_offset input_ptr input_length)
@@ -1542,9 +1542,9 @@ text\unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input
 
 **Реализация C:** [inputstream.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-232)
 
-Источник: [inputstream.c:211](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L211) · [inputstream.h:65](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L65) · [inputstream.h:66](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L66)
+Источник: [inputstream.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-211) · [inputstream.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-65) · [Адаптер LMX: text.lm2:10410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10410) · [inputstream.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-66) · [Адаптер LMX: text.lm2:10410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10410)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_inputstream_peek_slow](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L66)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: inputstream.h:66 (libparserutils: parserutils_inputstream_peek_slow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-66) · [Адаптер LMX: text.lm2:10410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10410)
 
 
 <a id="method-capi_b4999d551a756095"></a>
@@ -1559,7 +1559,7 @@ text\unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input
 | `stream` | `@parserutils_inputstream` | input stream для запроса |
 | `source` | `@uint32_t` | pointer на местоположение для получения идентификатора источника кодировки |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 const char * parserutils_inputstream_read_charset ( parserutils_inputstream * stream , uint32_t * source )
@@ -1567,7 +1567,7 @@ const char * parserutils_inputstream_read_charset ( parserutils_inputstream * st
 
 **Результат:** pointer на имя кодировки (постоянный; не освобождать)
 
-**Форма вызова [`parserutils_inputstream_read_charset`](../text.lm2#L10482):**
+**Форма вызова [`parserutils_inputstream_read_charset`](../text.lm2#L10393):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_inputstream_read_charset(input_stream input_source)
@@ -1582,9 +1582,9 @@ text\unicode\libparserutils\parserutils_inputstream_read_charset(input_stream in
 
 **Реализация C:** [inputstream.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-292)
 
-Источник: [inputstream.c:285](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L285) · [inputstream.h:171](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L171) · [inputstream.h:172](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L172)
+Источник: [inputstream.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-285) · [inputstream.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-171) · [Адаптер LMX: text.lm2:10384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10384) · [inputstream.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-172) · [Адаптер LMX: text.lm2:10384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10384)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_inputstream_read_charset](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L172)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: inputstream.h:172 (libparserutils: parserutils_inputstream_read_charset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=ru#line-172) · [Адаптер LMX: text.lm2:10384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10384)
 
 
 <a id="method-capi_9ff3080f9aa1aa5d"></a>
@@ -1608,7 +1608,7 @@ parserutils_error parserutils_stack_create ( size_t item_size , size_t chunk_siz
 
 **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неправильных parameter PARSERUTILS_NOMEM при нехватке memory
 
-**Форма вызова [`parserutils_stack_create`](../text.lm2#L10604):**
+**Форма вызова [`parserutils_stack_create`](../text.lm2#L10515):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_stack_create(input_item_size input_chunk_size input_stack)
@@ -1616,7 +1616,7 @@ text\unicode\libparserutils\parserutils_stack_create(input_item_size input_chunk
 
 **Реализация C:** [stack.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-35)
 
-Источник: [stack.c:25](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/stack.c#L25) · [stack.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/stack.h#L24)
+Источник: [stack.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-25) · [stack.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=ru#line-24) · [Адаптер LMX: text.lm2:10504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10504)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -1640,7 +1640,7 @@ parserutils_error parserutils_stack_destroy ( parserutils_stack * stack )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_stack_destroy`](../text.lm2#L10821):**
+**Форма вызова [`parserutils_stack_destroy`](../text.lm2#L10733):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_stack_destroy(input_stack)
@@ -1648,7 +1648,7 @@ text\unicode\libparserutils\parserutils_stack_destroy(input_stack)
 
 **Реализация C:** [stack.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-69)
 
-Источник: [stack.c:63](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/stack.c#L63) · [stack.h:26](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/stack.h#L26)
+Источник: [stack.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-63) · [stack.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=ru#line-26) · [Адаптер LMX: text.lm2:10726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10726)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -1672,7 +1672,7 @@ void * parserutils_stack_get_current ( parserutils_stack * stack )
 
 **Результат:** pointer на элемент в stack или NULL, если его нет.
 
-**Форма вызова [`parserutils_stack_get_current`](../text.lm2#L10832):**
+**Форма вызова [`parserutils_stack_get_current`](../text.lm2#L10744):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_stack_get_current(input_stack)
@@ -1680,7 +1680,7 @@ text\unicode\libparserutils\parserutils_stack_get_current(input_stack)
 
 **Реализация C:** [stack.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-151)
 
-Источник: [stack.c:145](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/stack.c#L145) · [stack.h:32](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/stack.h#L32)
+Источник: [stack.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-145) · [stack.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=ru#line-32) · [Адаптер LMX: text.lm2:10737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10737)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -1705,7 +1705,7 @@ parserutils_error parserutils_stack_pop ( parserutils_stack * stack , void * ite
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_stack_pop`](../text.lm2#L10560):**
+**Форма вызова [`parserutils_stack_pop`](../text.lm2#L10471):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
@@ -1713,7 +1713,7 @@ text\unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
 
 **Реализация C:** [stack.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-126)
 
-Источник: [stack.c:119](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/stack.c#L119) · [stack.h:30](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/stack.h#L30)
+Источник: [stack.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-119) · [stack.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=ru#line-30) · [Адаптер LMX: text.lm2:10462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10462)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -1728,7 +1728,7 @@ text\unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stack` | `@parserutils_stack` | stack, в который нужно вставить |
-| `item` | `const_void_ptr` | Элемент, который нужно нажать |
+| `item` | `const: @` | Элемент, который нужно нажать |
 
 **Тип результата LMX:** `parserutils_error`.
 
@@ -1738,7 +1738,7 @@ parserutils_error parserutils_stack_push ( parserutils_stack * stack , const voi
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_stack_push`](../text.lm2#L10546):**
+**Форма вызова [`parserutils_stack_push`](../text.lm2#L10457):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_stack_push(input_stack input_item)
@@ -1746,7 +1746,7 @@ text\unicode\libparserutils\parserutils_stack_push(input_stack input_item)
 
 **Реализация C:** [stack.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-87)
 
-Источник: [stack.c:80](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/stack.c#L80) · [stack.h:28](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/stack.h#L28)
+Источник: [stack.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=ru#line-80) · [stack.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fstack.h&lang=ru#line-28) · [Адаптер LMX: text.lm2:10448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10448)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils](https://github.com/netsurf-browser/libparserutils)
 
@@ -1771,7 +1771,7 @@ parserutils_error parserutils_vector_append ( parserutils_vector * vector , void
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_vector_append`](../text.lm2#L10574):**
+**Форма вызова [`parserutils_vector_append`](../text.lm2#L10485):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_vector_append(input_vector input_item)
@@ -1779,9 +1779,9 @@ text\unicode\libparserutils\parserutils_vector_append(input_vector input_item)
 
 **Реализация C:** [vector.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-87)
 
-Источник: [vector.c:80](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L80) · [vector.h:28](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L28)
+Источник: [vector.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-80) · [vector.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-28) · [Адаптер LMX: text.lm2:10476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10476)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_vector_append](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L28)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: vector.h:28 (libparserutils: parserutils_vector_append)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-28) · [Адаптер LMX: text.lm2:10476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10476)
 
 
 <a id="method-capi_184c390952db5836"></a>
@@ -1803,7 +1803,7 @@ parserutils_error parserutils_vector_clear ( parserutils_vector * vector )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_vector_clear`](../text.lm2#L10844):**
+**Форма вызова [`parserutils_vector_clear`](../text.lm2#L10756):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_vector_clear(input_vector)
@@ -1811,9 +1811,9 @@ text\unicode\libparserutils\parserutils_vector_clear(input_vector)
 
 **Реализация C:** [vector.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-136)
 
-Источник: [vector.c:130](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L130) · [vector.h:30](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L30)
+Источник: [vector.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-130) · [vector.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-30) · [Адаптер LMX: text.lm2:10749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10749)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_vector_clear](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L30)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: vector.h:30 (libparserutils: parserutils_vector_clear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-30) · [Адаптер LMX: text.lm2:10749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10749)
 
 
 <a id="method-capi_08a182e582fef122"></a>
@@ -1837,7 +1837,7 @@ parserutils_error parserutils_vector_create ( size_t item_size , size_t chunk_si
 
 **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неверных parameter, PARSERUTILS_NOMEM при нехватке memory
 
-**Форма вызова [`parserutils_vector_create`](../text.lm2#L10620):**
+**Форма вызова [`parserutils_vector_create`](../text.lm2#L10531):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_vector_create(input_item_size input_chunk_size input_vector)
@@ -1845,9 +1845,9 @@ text\unicode\libparserutils\parserutils_vector_create(input_item_size input_chun
 
 **Реализация C:** [vector.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-35)
 
-Источник: [vector.c:25](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L25) · [vector.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L24)
+Источник: [vector.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-25) · [vector.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-24) · [Адаптер LMX: text.lm2:10520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10520)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_vector_create](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L24)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: vector.h:24 (libparserutils: parserutils_vector_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-24) · [Адаптер LMX: text.lm2:10520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10520)
 
 
 <a id="method-capi_74e0c63baae83f74"></a>
@@ -1869,7 +1869,7 @@ parserutils_error parserutils_vector_destroy ( parserutils_vector * vector )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_vector_destroy`](../text.lm2#L10851):**
+**Форма вызова [`parserutils_vector_destroy`](../text.lm2#L10763):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_vector_destroy(input_vector)
@@ -1877,9 +1877,9 @@ text\unicode\libparserutils\parserutils_vector_destroy(input_vector)
 
 **Реализация C:** [vector.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-69)
 
-Источник: [vector.c:63](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L63) · [vector.h:26](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L26)
+Источник: [vector.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-63) · [vector.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-26) · [Адаптер LMX: text.lm2:10749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10749)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_vector_destroy](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L26)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: vector.h:26 (libparserutils: parserutils_vector_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-26) · [Адаптер LMX: text.lm2:10749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10749)
 
 
 <a id="method-capi_8c0aae38811a975b"></a>
@@ -1902,7 +1902,7 @@ parserutils_error parserutils_vector_get_length ( parserutils_vector * vector , 
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_vector_get_length`](../text.lm2#L10588):**
+**Форма вызова [`parserutils_vector_get_length`](../text.lm2#L10499):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_vector_get_length(input_vector input_length)
@@ -1926,9 +1926,9 @@ ReadParserutilsVectorGetLength:
 
 **Реализация C:** [vector.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-175)
 
-Источник: [vector.c:168](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L168) · [vector.h:32](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L32)
+Источник: [vector.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-168) · [vector.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-32) · [Адаптер LMX: text.lm2:10490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10490)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_vector_get_length](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L32)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: vector.h:32 (libparserutils: parserutils_vector_get_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-32) · [Адаптер LMX: text.lm2:10490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10490)
 
 
 <a id="method-capi_0682add936719ca5"></a>
@@ -1940,10 +1940,10 @@ ReadParserutilsVectorGetLength:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vector` | `@const_parserutils_vector` | Вектор для перебора |
+| `vector` | `const: @parserutils_vector` | Вектор для перебора |
 | `ctx` | `@int32_t` | pointer на integer, которое iterator будет использовать в качестве context. |
 
-**Тип результата LMX:** `const_void_ptr`.
+**Тип результата LMX:** `const: @`.
 
 ```c
 const void * parserutils_vector_iterate ( const parserutils_vector * vector , int32_t * ctx )
@@ -1951,7 +1951,7 @@ const void * parserutils_vector_iterate ( const parserutils_vector * vector , in
 
 **Результат:** pointer на текущий элемент или NULL, если его больше нет.
 
-**Форма вызова [`parserutils_vector_iterate`](../text.lm2#L10326):**
+**Форма вызова [`parserutils_vector_iterate`](../text.lm2#L10237):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_vector_iterate(input_vector input_ctx)
@@ -1963,7 +1963,7 @@ text\unicode\libparserutils\parserutils_vector_iterate(input_vector input_ctx)
 Сохраним адрес, возвращённый `parserutils_vector_iterate`, и проверим его перед обращением к данным.
 
 ```lm2
-const_void_ptr: address text\unicode\libparserutils\parserutils_vector_iterate(vector ctx)
+const: @: address text\unicode\libparserutils\parserutils_vector_iterate(vector ctx)
 int: hasAddress address != 0
 ```
 
@@ -1978,9 +1978,9 @@ int: hasAddress address != 0
 
 **Реализация C:** [vector.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-198)
 
-Источник: [vector.c:189](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L189) · [vector.h:34](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L34)
+Источник: [vector.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-189) · [vector.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-34) · [Адаптер LMX: text.lm2:10228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10228)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_vector_iterate](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L34)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: vector.h:34 (libparserutils: parserutils_vector_iterate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-34) · [Адаптер LMX: text.lm2:10228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10228)
 
 
 <a id="method-capi_ab370ec5422c0da5"></a>
@@ -1992,10 +1992,10 @@ int: hasAddress address != 0
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vector` | `@const_parserutils_vector` | Вектор для перебора |
+| `vector` | `const: @parserutils_vector` | Вектор для перебора |
 | `ctx` | `int32_t` | integer, которое iterator будет использовать в качестве context. |
 
-**Тип результата LMX:** `const_void_ptr`.
+**Тип результата LMX:** `const: @`.
 
 ```c
 const void * parserutils_vector_peek ( const parserutils_vector * vector , int32_t ctx )
@@ -2003,7 +2003,7 @@ const void * parserutils_vector_peek ( const parserutils_vector * vector , int32
 
 **Результат:** pointer на элемент или NULL, если его больше нет.
 
-**Форма вызова [`parserutils_vector_peek`](../text.lm2#L10312):**
+**Форма вызова [`parserutils_vector_peek`](../text.lm2#L10223):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_vector_peek(input_vector input_ctx)
@@ -2011,9 +2011,9 @@ text\unicode\libparserutils\parserutils_vector_peek(input_vector input_ctx)
 
 **Реализация C:** [vector.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-223)
 
-Источник: [vector.c:216](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L216) · [vector.h:36](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L36)
+Источник: [vector.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-216) · [vector.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-36) · [Адаптер LMX: text.lm2:10214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10214)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_vector_peek](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L36)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: vector.h:36 (libparserutils: parserutils_vector_peek)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-36) · [Адаптер LMX: text.lm2:10214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10214)
 
 
 <a id="method-capi_185e653fa767d1be"></a>
@@ -2035,7 +2035,7 @@ parserutils_error parserutils_vector_remove_last ( parserutils_vector * vector )
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`parserutils_vector_remove_last`](../text.lm2#L10858):**
+**Форма вызова [`parserutils_vector_remove_last`](../text.lm2#L10770):**
 
 ```lm2
 text\unicode\libparserutils\parserutils_vector_remove_last(input_vector)
@@ -2043,6 +2043,6 @@ text\unicode\libparserutils\parserutils_vector_remove_last(input_vector)
 
 **Реализация C:** [vector.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-155)
 
-Источник: [vector.c:149](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L149) · [vector.h:31](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L31)
+Источник: [vector.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-149) · [vector.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-31) · [Адаптер LMX: text.lm2:10749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10749)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libparserutils: parserutils_vector_remove_last](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L31)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: vector.h:31 (libparserutils: parserutils_vector_remove_last)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Futils%2Fvector.h&lang=ru#line-31) · [Адаптер LMX: text.lm2:10749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10749)

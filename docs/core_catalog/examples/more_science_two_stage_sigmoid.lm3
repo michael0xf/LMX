@@ -12,7 +12,7 @@ TwoStageSigmoid:
         net\b[0] := 0
         net\b[1] := -1
         [1]float: input [2]
-        const_float_ptr: out ml\xtpredict(net @input[0])
+        const: @float: out ml\xtpredict(net @input[0])
         double: hidden 1 / (1 + math\exp(-1.0))
         double: expected 1 / (1 + math\exp(-(2 * hidden - 1)))
         Standard\assert(math\fabs(net\h[0] - hidden) < 1e-6)

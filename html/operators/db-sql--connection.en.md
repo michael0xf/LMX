@@ -10,9 +10,9 @@ Group: `db\sql`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SQLite | [Help](../../docs/core_catalog/bindings/base_sqlite3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_sqlite3.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L24690) | Embedded SQL databases, statements, transactions and extension APIs. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L21313) | Additional APR services: encoding, containers, XML and data access. |
-| libpq | [Help](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2) · [Example](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L21951) | PostgreSQL connections, SQL queries and result access. |
+| SQLite | [Help](../../docs/core_catalog/bindings/base_sqlite3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_sqlite3.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L24346) | Embedded SQL databases, statements, transactions and extension APIs. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L20985) | Additional APR services: encoding, containers, XML and data access. |
+| libpq | [Help](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2) · [Example](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L21623) | PostgreSQL connections, SQL queries and result access. |
 
 <a id="purpose-connection"></a>
 ## Connections and options
@@ -28,11 +28,11 @@ Open a connection with database options, then configure encoding, limits and cal
 | `filename`, `ppDb`, `conninfo`, `params`, `flags`, `zVfs` | A SQLite path or libpq/APR connection settings. flags and zVfs select SQLite open mode/VFS; ppDb receives the connection. |
 | `arg1` | For sqlite3_close, arg1 is the connection; sqlite3_busy_timeout takes the connection and milliseconds (arg1, ms). For db_config, arg1 is the connection and op determines the following arguments. |
 
-- [`db\sql\PQclosePortal`](../../docs/core_catalog/bindings/db.lm2#L22768)
+- [`db\sql\PQclosePortal`](../../docs/core_catalog/bindings/db.lm2#L22408)
 
   PQclosePortal Close a previously created portal
 
-  **Call shape [`PQclosePortal`](../../docs/core_catalog/bindings/db.lm2#L22768):**
+  **Call shape [`PQclosePortal`](../../docs/core_catalog/bindings/db.lm2#L22408):**
 
   ```lm2
   db\sql\postgresql_libpq\PQclosePortal(input_conn input_portal)
@@ -49,17 +49,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-exec.c:2556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2556)
 
-  Source: [fe-exec.c:2547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2547) · [libpq-fe.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L618)
+  Source: [fe-exec.c:2547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2547) · [libpq-fe.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-618) · [LMX adapter: db.lm2:22400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22400)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a0999f2735e6cf5f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQclosePortal](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQconnectPoll`](../../docs/core_catalog/bindings/db.lm2#L23890)
+- [`db\sql\PQconnectPoll`](../../docs/core_catalog/bindings/db.lm2#L23546)
 
   ---------------- PQconnectPoll
 
-  **Call shape [`PQconnectPoll`](../../docs/core_catalog/bindings/db.lm2#L23890):**
+  **Call shape [`PQconnectPoll`](../../docs/core_catalog/bindings/db.lm2#L23546):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconnectPoll(input_conn)
@@ -96,17 +96,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:2908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-2908)
 
-  Source: [fe-connect.c:2880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L2880) · [libpq-fe.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L328)
+  Source: [fe-connect.c:2880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-2880) · [libpq-fe.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-328) · [LMX adapter: db.lm2:23540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23540)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_40aedac9b316bbf2).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconnectPoll](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQconnectStart`](../../docs/core_catalog/bindings/db.lm2#L22278)
+- [`db\sql\PQconnectStart`](../../docs/core_catalog/bindings/db.lm2#L21914)
 
   Asynchronous (non-blocking)
 
-  **Call shape [`PQconnectStart`](../../docs/core_catalog/bindings/db.lm2#L22278):**
+  **Call shape [`PQconnectStart`](../../docs/core_catalog/bindings/db.lm2#L21914):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconnectStart(input_conninfo)
@@ -137,13 +137,13 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-948)
 
-  Source: [fe-connect.c:928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L928) · [libpq-fe.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L324)
+  Source: [fe-connect.c:928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-928) · [libpq-fe.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-324) · [LMX adapter: db.lm2:21907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21907)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_eef84ccdc21c5c80).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconnectStart](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQconnectdb`](../../docs/core_catalog/bindings/db.lm2#L22284)
+- [`db\sql\PQconnectdb`](../../docs/core_catalog/bindings/db.lm2#L21921)
 
   Synchronous (blocking)
 
@@ -167,7 +167,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   Supply PostgreSQL connection settings through arguments or PG* environment variables. The default database is postgres. Example license — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-  **Call shape [`PQconnectdb`](../../docs/core_catalog/bindings/db.lm2#L22284):**
+  **Call shape [`PQconnectdb`](../../docs/core_catalog/bindings/db.lm2#L21921):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconnectdb(input_conninfo)
@@ -202,15 +202,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-820)
 
-  Source: [fe-connect.c:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L796) · [libpq-fe.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L330)
+  Source: [fe-connect.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-796) · [libpq-fe.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-330) · [LMX adapter: db.lm2:21907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21907)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_2ddfc3605fd1818d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconnectdb](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQconnectionNeedsPassword`](../../docs/core_catalog/bindings/db.lm2#L24199)
+- [`db\sql\PQconnectionNeedsPassword`](../../docs/core_catalog/bindings/db.lm2#L23855)
 
-  **Call shape [`PQconnectionNeedsPassword`](../../docs/core_catalog/bindings/db.lm2#L24199):**
+  **Call shape [`PQconnectionNeedsPassword`](../../docs/core_catalog/bindings/db.lm2#L23855):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconnectionNeedsPassword(input_conn)
@@ -218,15 +218,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:7697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7697)
 
-  Source: [libpq-fe.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L418)
+  Source: [libpq-fe.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-418) · [LMX adapter: db.lm2:23840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_c3a619e8250a7eeb).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconnectionNeedsPassword](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQconnectionUsedGSSAPI`](../../docs/core_catalog/bindings/db.lm2#L24204)
+- [`db\sql\PQconnectionUsedGSSAPI`](../../docs/core_catalog/bindings/db.lm2#L23860)
 
-  **Call shape [`PQconnectionUsedGSSAPI`](../../docs/core_catalog/bindings/db.lm2#L24204):**
+  **Call shape [`PQconnectionUsedGSSAPI`](../../docs/core_catalog/bindings/db.lm2#L23860):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconnectionUsedGSSAPI(input_conn)
@@ -234,15 +234,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:7723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7723)
 
-  Source: [libpq-fe.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L420)
+  Source: [libpq-fe.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-420) · [LMX adapter: db.lm2:23840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_3567d8859dfc4107).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconnectionUsedGSSAPI](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQconnectionUsedPassword`](../../docs/core_catalog/bindings/db.lm2#L24209)
+- [`db\sql\PQconnectionUsedPassword`](../../docs/core_catalog/bindings/db.lm2#L23865)
 
-  **Call shape [`PQconnectionUsedPassword`](../../docs/core_catalog/bindings/db.lm2#L24209):**
+  **Call shape [`PQconnectionUsedPassword`](../../docs/core_catalog/bindings/db.lm2#L23865):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconnectionUsedPassword(input_conn)
@@ -250,17 +250,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:7712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7712)
 
-  Source: [libpq-fe.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L419)
+  Source: [libpq-fe.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-419) · [LMX adapter: db.lm2:23840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fd90d2e5a36024f0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconnectionUsedPassword](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQdefaultSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L23497)
+- [`db\sql\PQdefaultSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L23151)
 
   This is the default handler to return a client cert password from conn->sslpassword. Apps may install it explicitly if they want to prevent openssl from ever prompting on stdin.
 
-  **Call shape [`PQdefaultSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L23497):**
+  **Call shape [`PQdefaultSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L23151):**
 
   ```lm2
   db\sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(input_buf input_size input_conn)
@@ -268,13 +268,13 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation — source variants:** [fe-secure-openssl.c:1936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=en#line-1936) · [fe-secure.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-497)
 
-  Source: [fe-secure-openssl.c:1930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-secure-openssl.c#L1930) · [libpq-fe.h:831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L831)
+  Source: [fe-secure-openssl.c:1930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=en#line-1930) · [libpq-fe.h:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-831) · [LMX adapter: db.lm2:23140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23140)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1848d80ca12651af).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQfinish`](../../docs/core_catalog/bindings/db.lm2#L24073)
+- [`db\sql\PQfinish`](../../docs/core_catalog/bindings/db.lm2#L23729)
 
   close the current connection and free the PGconn data structure
 
@@ -298,7 +298,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   Supply PostgreSQL connection settings through arguments or PG* environment variables. The default database is postgres. Example license — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-  **Call shape [`PQfinish`](../../docs/core_catalog/bindings/db.lm2#L24073):**
+  **Call shape [`PQfinish`](../../docs/core_catalog/bindings/db.lm2#L23729):**
 
   ```lm2
   db\sql\postgresql_libpq\PQfinish(input_conn)
@@ -314,17 +314,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:5307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-5307)
 
-  Source: [fe-connect.c:5302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L5302) · [libpq-fe.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L342)
+  Source: [fe-connect.c:5302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-5302) · [libpq-fe.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-342) · [LMX adapter: db.lm2:23724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23724)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_135fd64ce24116bc).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQfinish](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQinitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L22349)
+- [`db\sql\PQinitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L21986)
 
   More detailed way to tell libpq whether it needs to initialize OpenSSL
 
-  **Call shape [`PQinitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L22349):**
+  **Call shape [`PQinitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L21986):**
 
   ```lm2
   db\sql\postgresql_libpq\PQinitOpenSSL(input_do_ssl input_do_crypto)
@@ -342,17 +342,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-secure.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-129)
 
-  Source: [fe-secure.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-secure.c#L122) · [libpq-fe.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L437)
+  Source: [fe-secure.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-122) · [libpq-fe.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-437) · [LMX adapter: db.lm2:21979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21979)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9a93daf5c6108986).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQinitOpenSSL](https://www.postgresql.org/docs/18/libpq-ssl.html#LIBPQ-SSL-INITIALIZE) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQreset`](../../docs/core_catalog/bindings/db.lm2#L24079)
+- [`db\sql\PQreset`](../../docs/core_catalog/bindings/db.lm2#L23735)
 
   Synchronous (blocking)
 
-  **Call shape [`PQreset`](../../docs/core_catalog/bindings/db.lm2#L24079):**
+  **Call shape [`PQreset`](../../docs/core_catalog/bindings/db.lm2#L23735):**
 
   ```lm2
   db\sql\postgresql_libpq\PQreset(input_conn)
@@ -368,17 +368,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:5321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-5321)
 
-  Source: [fe-connect.c:5316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L5316) · [libpq-fe.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L365)
+  Source: [fe-connect.c:5316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-5316) · [libpq-fe.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-365) · [LMX adapter: db.lm2:23724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23724)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_2a5e68a16c1c201c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQreset](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQresetPoll`](../../docs/core_catalog/bindings/db.lm2#L23896)
+- [`db\sql\PQresetPoll`](../../docs/core_catalog/bindings/db.lm2#L23552)
 
   PQresetPoll: resets the connection to the backend closes the existing connection and makes a new one
 
-  **Call shape [`PQresetPoll`](../../docs/core_catalog/bindings/db.lm2#L23896):**
+  **Call shape [`PQresetPoll`](../../docs/core_catalog/bindings/db.lm2#L23552):**
 
   ```lm2
   db\sql\postgresql_libpq\PQresetPoll(input_conn)
@@ -386,17 +386,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:5373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-5373)
 
-  Source: [fe-connect.c:5367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L5367) · [libpq-fe.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L363)
+  Source: [fe-connect.c:5367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-5367) · [libpq-fe.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-363) · [LMX adapter: db.lm2:23540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23540)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_c1e3bbf5e177a551).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQresetPoll](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQresetStart`](../../docs/core_catalog/bindings/db.lm2#L23971)
+- [`db\sql\PQresetStart`](../../docs/core_catalog/bindings/db.lm2#L23627)
 
   Asynchronous (non-blocking)
 
-  **Call shape [`PQresetStart`](../../docs/core_catalog/bindings/db.lm2#L23971):**
+  **Call shape [`PQresetStart`](../../docs/core_catalog/bindings/db.lm2#L23627):**
 
   ```lm2
   db\sql\postgresql_libpq\PQresetStart(input_conn)
@@ -414,20 +414,20 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:5354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-5354)
 
-  Source: [fe-connect.c:5347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L5347) · [libpq-fe.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L361)
+  Source: [fe-connect.c:5347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-5347) · [libpq-fe.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-361) · [LMX adapter: db.lm2:23565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23565)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fb6b9afa7f627f9e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQresetStart](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsendClosePortal`](../../docs/core_catalog/bindings/db.lm2#L22748)
+- [`db\sql\PQsendClosePortal`](../../docs/core_catalog/bindings/db.lm2#L22388)
 
   PQsendClosePortal Submit a Close Portal command, but don't wait for it to finish
 
   **Result:** 1 if successfully submitted
   0 if error (conn->errorMessage is set)
 
-  **Call shape [`PQsendClosePortal`](../../docs/core_catalog/bindings/db.lm2#L22748):**
+  **Call shape [`PQsendClosePortal`](../../docs/core_catalog/bindings/db.lm2#L22388):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsendClosePortal(input_conn input_portal)
@@ -447,15 +447,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-exec.c:2586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2586)
 
-  Source: [fe-exec.c:2578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2578) · [libpq-fe.h:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L620)
+  Source: [fe-exec.c:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2578) · [libpq-fe.h:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-620) · [LMX adapter: db.lm2:22379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22379)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1574e6bb85dda079).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendClosePortal](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L22187)
+- [`db\sql\PQsetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L21881)
 
-  **Call shape [`PQsetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L22187):**
+  **Call shape [`PQsetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L21881):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(input_hook)
@@ -463,19 +463,19 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation — source variants:** [fe-secure-openssl.c:1960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=en#line-1960) · [fe-secure.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-491)
 
-  Source: [libpq-fe.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L830)
+  Source: [libpq-fe.h:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-830) · [LMX adapter: db.lm2:21876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21876)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_841abab3e29dbefb).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetSSLKeyPassHook_OpenSSL](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\dbd_close`](../../docs/core_catalog/bindings/db.lm2#L21506)
+- [`db\sql\dbd_close`](../../docs/core_catalog/bindings/db.lm2#L21178)
 
   apr_dbd_close: close a connection to a backend
 
   **Result:** APR_SUCCESS for success or error status
 
-  **Call shape [`apr_dbd_close`](../../docs/core_catalog/bindings/db.lm2#L21506):**
+  **Call shape [`apr_dbd_close`](../../docs/core_catalog/bindings/db.lm2#L21178):**
 
   ```lm2
   db\sql\apr_util\dbd_close(input_driver input_handle)
@@ -483,20 +483,20 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [apr_dbd.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-276)
 
-  Source: [apr_dbd.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L159) · [apr_dbd.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L165)
+  Source: [apr_dbd.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-159) · [LMX adapter: db.lm2:21169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21169) · [apr_dbd.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-165) · [LMX adapter: db.lm2:21169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21169)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_a0419a6ef21d4ade).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\dbd_open`](../../docs/core_catalog/bindings/db.lm2#L21640)
+- [`db\sql\dbd_open`](../../docs/core_catalog/bindings/db.lm2#L21312)
 
   apr_dbd_open: open a connection to a backend
 
   **Result:** APR_SUCCESS for success
   APR_EGENERAL if driver exists but connection failed
 
-  **Call shape [`apr_dbd_open`](../../docs/core_catalog/bindings/db.lm2#L21640):**
+  **Call shape [`apr_dbd_open`](../../docs/core_catalog/bindings/db.lm2#L21312):**
 
   ```lm2
   db\sql\apr_util\dbd_open(input_driver input_pool input_params input_handle)
@@ -511,20 +511,20 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [apr_dbd.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-235)
 
-  Source: [apr_dbd.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L145) · [apr_dbd.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L155)
+  Source: [apr_dbd.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-145) · [LMX adapter: db.lm2:21299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21299) · [apr_dbd.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-155) · [LMX adapter: db.lm2:21299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21299)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_1dc9920e6c348060).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\dbd_open_ex`](../../docs/core_catalog/bindings/db.lm2#L21622)
+- [`db\sql\dbd_open_ex`](../../docs/core_catalog/bindings/db.lm2#L21294)
 
   apr_dbd_open_ex: open a connection to a backend
 
   **Result:** APR_SUCCESS for success
   APR_EGENERAL if driver exists but connection failed
 
-  **Call shape [`apr_dbd_open_ex`](../../docs/core_catalog/bindings/db.lm2#L21622):**
+  **Call shape [`apr_dbd_open_ex`](../../docs/core_catalog/bindings/db.lm2#L21294):**
 
   ```lm2
   db\sql\apr_util\dbd_open_ex(input_driver input_pool input_params input_handle input_error)
@@ -561,17 +561,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [apr_dbd.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-213)
 
-  Source: [apr_dbd.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L108) · [apr_dbd.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L140)
+  Source: [apr_dbd.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-108) · [LMX adapter: db.lm2:21279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21279) · [apr_dbd.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-140) · [LMX adapter: db.lm2:21279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21279)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_75d9368837832de1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\close`](../../docs/core_catalog/bindings/db.lm2#L28818)
+- [`db\sql\close`](../../docs/core_catalog/bindings/db.lm2#L28554)
 
   Closing A Database Connection
 
-  **Call shape [`sqlite3_close`](../../docs/core_catalog/bindings/db.lm2#L28818):**
+  **Call shape [`sqlite3_close`](../../docs/core_catalog/bindings/db.lm2#L28554):**
 
   ```lm2
   db\sql\sqlite3\close(input_arg1)
@@ -606,15 +606,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:189735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189735)
 
-  Source: [sqlite3.c:189726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189726) · [sqlite3.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L318)
+  Source: [sqlite3.c:189726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189726) · [sqlite3.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-318) · [LMX adapter: db.lm2:28534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28534)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cb59b44b1ad13b08).
 
   **Further reading:** [DevDocs: sqlite3_close](https://devdocs.io/sqlite/c3ref/close) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_close](https://www.sqlite.org/c3ref/close.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\close_v2`](../../docs/core_catalog/bindings/db.lm2#L28824)
+- [`db\sql\close_v2`](../../docs/core_catalog/bindings/db.lm2#L28560)
 
-  **Call shape [`sqlite3_close_v2`](../../docs/core_catalog/bindings/db.lm2#L28824):**
+  **Call shape [`sqlite3_close_v2`](../../docs/core_catalog/bindings/db.lm2#L28560):**
 
   ```lm2
   db\sql\sqlite3\close_v2(input_arg1)
@@ -622,17 +622,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:189736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189736)
 
-  Source: [sqlite3.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L357) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+  Source: [sqlite3.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-357) · [LMX adapter: db.lm2:28534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28534) · [sqlite3.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-262) · [LMX adapter: db.lm2:28534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28534)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f934fefe31fd494d).
 
   **Further reading:** [DevDocs: sqlite3_close_v2](https://devdocs.io/sqlite/c3ref/close) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_close_v2](https://www.sqlite.org/c3ref/close.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\open`](../../docs/core_catalog/bindings/db.lm2#L25002)
+- [`db\sql\open`](../../docs/core_catalog/bindings/db.lm2#L24639)
 
   Opening A New Database Connection
 
-  **Call shape [`sqlite3_open`](../../docs/core_catalog/bindings/db.lm2#L25002):**
+  **Call shape [`sqlite3_open`](../../docs/core_catalog/bindings/db.lm2#L24639):**
 
   ```lm2
   db\sql\sqlite3\open(input_filename input_ppDb)
@@ -755,17 +755,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:192104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192104)
 
-  Source: [sqlite3.c:192101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192101) · [sqlite3.h:3750](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3750)
+  Source: [sqlite3.c:192101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192101) · [sqlite3.h:3750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3750) · [LMX adapter: db.lm2:24627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24627)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b1344ff538ee4437).
 
   **Further reading:** [DevDocs: sqlite3_open](https://devdocs.io/sqlite/c3ref/open) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_open](https://www.sqlite.org/c3ref/open.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\open16`](../../docs/core_catalog/bindings/db.lm2#L25044)
+- [`db\sql\open16`](../../docs/core_catalog/bindings/db.lm2#L24681)
 
   * Open a new database handle.
 
-  **Call shape [`sqlite3_open16`](../../docs/core_catalog/bindings/db.lm2#L25044):**
+  **Call shape [`sqlite3_open16`](../../docs/core_catalog/bindings/db.lm2#L24681):**
 
   ```lm2
   db\sql\sqlite3\open16(input_filename input_ppDb)
@@ -773,15 +773,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:192124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192124)
 
-  Source: [sqlite3.c:192121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192121) · [sqlite3.h:4032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4032)
+  Source: [sqlite3.c:192121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192121) · [sqlite3.h:4032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4032) · [LMX adapter: db.lm2:24673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24673)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f3f4e2577c4c258b).
 
   **Further reading:** [DevDocs: sqlite3_open16](https://devdocs.io/sqlite/c3ref/open) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_open16](https://www.sqlite.org/c3ref/open.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\open_v2`](../../docs/core_catalog/bindings/db.lm2#L25018)
+- [`db\sql\open_v2`](../../docs/core_catalog/bindings/db.lm2#L24655)
 
-  **Call shape [`sqlite3_open_v2`](../../docs/core_catalog/bindings/db.lm2#L25018):**
+  **Call shape [`sqlite3_open_v2`](../../docs/core_catalog/bindings/db.lm2#L24655):**
 
   ```lm2
   db\sql\sqlite3\open_v2(input_filename input_ppDb input_flags input_zVfs)
@@ -789,7 +789,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:192111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192111)
 
-  Source: [sqlite3.h:4036](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4036) · [sqlite3.c:4358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4358)
+  Source: [sqlite3.h:4036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4036) · [LMX adapter: db.lm2:24644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24644) · [sqlite3.c:4358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-4358)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_bfa0ea99e1c243fe).
 
@@ -804,9 +804,9 @@ Open a connection with database options, then configure encoding, limits and cal
 | `ms`, `varargs`, `encoding`, `op`, `N` | A timeout, encoding, option code or a particular database/file. For socket waiting, forRead/forWrite selects events and end_time sets the deadline. |
 | `arg1`, `arg2`, `arg3` | For sqlite3_close, arg1 is the connection; sqlite3_busy_timeout takes the connection and milliseconds (arg1, ms). For db_config, arg1 is the connection and op determines the following arguments. |
 
-- [`db\sql\PQclientEncoding`](../../docs/core_catalog/bindings/db.lm2#L24194)
+- [`db\sql\PQclientEncoding`](../../docs/core_catalog/bindings/db.lm2#L23850)
 
-  **Call shape [`PQclientEncoding`](../../docs/core_catalog/bindings/db.lm2#L24194):**
+  **Call shape [`PQclientEncoding`](../../docs/core_catalog/bindings/db.lm2#L23850):**
 
   ```lm2
   db\sql\postgresql_libpq\PQclientEncoding(input_conn)
@@ -814,17 +814,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:7734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7734)
 
-  Source: [libpq-fe.h:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L421)
+  Source: [libpq-fe.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-421) · [LMX adapter: db.lm2:23840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_8dde6bdd53981b7c).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQclientEncoding](https://www.postgresql.org/docs/18/libpq-control.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQconninfo`](../../docs/core_catalog/bindings/db.lm2#L24064)
+- [`db\sql\PQconninfo`](../../docs/core_catalog/bindings/db.lm2#L23720)
 
   return the connection options used by a live connection
 
-  **Call shape [`PQconninfo`](../../docs/core_catalog/bindings/db.lm2#L24064):**
+  **Call shape [`PQconninfo`](../../docs/core_catalog/bindings/db.lm2#L23720):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconninfo(input_conn)
@@ -839,17 +839,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:7421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7421)
 
-  Source: [fe-connect.c:7417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L7417) · [libpq-fe.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L351)
+  Source: [fe-connect.c:7417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7417) · [libpq-fe.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-351) · [LMX adapter: db.lm2:23714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23714)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6cf3398d17f83664).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconninfo](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQconninfoFree`](../../docs/core_catalog/bindings/db.lm2#L24121)
+- [`db\sql\PQconninfoFree`](../../docs/core_catalog/bindings/db.lm2#L23777)
 
   free the data structure returned by PQconndefaults() or PQconninfoParse()
 
-  **Call shape [`PQconninfoFree`](../../docs/core_catalog/bindings/db.lm2#L24121):**
+  **Call shape [`PQconninfoFree`](../../docs/core_catalog/bindings/db.lm2#L23777):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconninfoFree(input_connOptions)
@@ -857,17 +857,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:7465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7465)
 
-  Source: [libpq-fe.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L354) · [libpq-fe.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L355)
+  Source: [libpq-fe.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-354) · [LMX adapter: db.lm2:23772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23772) · [libpq-fe.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-355) · [LMX adapter: db.lm2:23772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23772)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_52121c86e83cf04b).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconninfoFree](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQconninfoParse`](../../docs/core_catalog/bindings/db.lm2#L22458)
+- [`db\sql\PQconninfoParse`](../../docs/core_catalog/bindings/db.lm2#L22096)
 
   parse connection options in same way as PQconnectdb
 
-  **Call shape [`PQconninfoParse`](../../docs/core_catalog/bindings/db.lm2#L22458):**
+  **Call shape [`PQconninfoParse`](../../docs/core_catalog/bindings/db.lm2#L22096):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconninfoParse(input_conninfo input_errmsg)
@@ -894,7 +894,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:6181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-6181)
 
-  Source: [fe-connect.c:6165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L6165) · [libpq-fe.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L348)
+  Source: [fe-connect.c:6165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-6165) · [libpq-fe.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-348) · [LMX adapter: db.lm2:22087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22087)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_40dd27759e00f603).
 
@@ -938,11 +938,11 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_libpq_conninfo.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_libpq_conninfo.lm3&lang=en&ref=main#line-1)
 
-- [`db\sql\PQisBusy`](../../docs/core_catalog/bindings/db.lm2#L23953)
+- [`db\sql\PQisBusy`](../../docs/core_catalog/bindings/db.lm2#L23609)
 
   Routines for managing an asynchronous query
 
-  **Call shape [`PQisBusy`](../../docs/core_catalog/bindings/db.lm2#L23953):**
+  **Call shape [`PQisBusy`](../../docs/core_catalog/bindings/db.lm2#L23609):**
 
   ```lm2
   db\sql\postgresql_libpq\PQisBusy(input_conn)
@@ -958,15 +958,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-exec.c:2048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2048)
 
-  Source: [fe-exec.c:2042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2042) · [libpq-fe.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L532)
+  Source: [fe-exec.c:2042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2042) · [libpq-fe.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-532) · [LMX adapter: db.lm2:23565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23565)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_eb9f0e6c4b851751).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQisBusy](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQoptions`](../../docs/core_catalog/bindings/db.lm2#L24268)
+- [`db\sql\PQoptions`](../../docs/core_catalog/bindings/db.lm2#L23924)
 
-  **Call shape [`PQoptions`](../../docs/core_catalog/bindings/db.lm2#L24268):**
+  **Call shape [`PQoptions`](../../docs/core_catalog/bindings/db.lm2#L23924):**
 
   ```lm2
   db\sql\postgresql_libpq\PQoptions(input_conn)
@@ -974,15 +974,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:7573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7573)
 
-  Source: [libpq-fe.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L406)
+  Source: [libpq-fe.h:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-406) · [LMX adapter: db.lm2:23898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_659cd3481e2a06ac).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQoptions](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsetClientEncoding`](../../docs/core_catalog/bindings/db.lm2#L22711)
+- [`db\sql\PQsetClientEncoding`](../../docs/core_catalog/bindings/db.lm2#L22351)
 
-  **Call shape [`PQsetClientEncoding`](../../docs/core_catalog/bindings/db.lm2#L22711):**
+  **Call shape [`PQsetClientEncoding`](../../docs/core_catalog/bindings/db.lm2#L22351):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsetClientEncoding(input_conn input_encoding)
@@ -990,15 +990,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:7742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7742)
 
-  Source: [libpq-fe.h:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L422)
+  Source: [libpq-fe.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-422) · [LMX adapter: db.lm2:22344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22344)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_c0ec5f7560a1f09c).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetClientEncoding](https://www.postgresql.org/docs/18/libpq-control.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsslAttribute`](../../docs/core_catalog/bindings/db.lm2#L22700)
+- [`db\sql\PQsslAttribute`](../../docs/core_catalog/bindings/db.lm2#L22340)
 
-  **Call shape [`PQsslAttribute`](../../docs/core_catalog/bindings/db.lm2#L22700):**
+  **Call shape [`PQsslAttribute`](../../docs/core_catalog/bindings/db.lm2#L22340):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsslAttribute(input_conn input_attribute_name)
@@ -1006,15 +1006,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation — source variants:** [fe-secure-openssl.c:1703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=en#line-1703) · [fe-secure.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-464)
 
-  Source: [libpq-fe.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L427)
+  Source: [libpq-fe.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-427) · [LMX adapter: db.lm2:22333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22333)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_e13bce1f165db1d9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsslAttribute](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsslAttributeNames`](../../docs/core_catalog/bindings/db.lm2#L23905)
+- [`db\sql\PQsslAttributeNames`](../../docs/core_catalog/bindings/db.lm2#L23561)
 
-  **Call shape [`PQsslAttributeNames`](../../docs/core_catalog/bindings/db.lm2#L23905):**
+  **Call shape [`PQsslAttributeNames`](../../docs/core_catalog/bindings/db.lm2#L23561):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsslAttributeNames(input_conn)
@@ -1022,17 +1022,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation — source variants:** [fe-secure-openssl.c:1676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=en#line-1676) · [fe-secure.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-470)
 
-  Source: [libpq-fe.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L428)
+  Source: [libpq-fe.h:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-428) · [LMX adapter: db.lm2:23556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23556)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_168a90da81afb603).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsslAttributeNames](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsslInUse`](../../docs/core_catalog/bindings/db.lm2#L23996)
+- [`db\sql\PQsslInUse`](../../docs/core_catalog/bindings/db.lm2#L23652)
 
   SSL information functions
 
-  **Call shape [`PQsslInUse`](../../docs/core_catalog/bindings/db.lm2#L23996):**
+  **Call shape [`PQsslInUse`](../../docs/core_catalog/bindings/db.lm2#L23652):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsslInUse(input_conn)
@@ -1040,15 +1040,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-secure.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-103)
 
-  Source: [libpq-fe.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L424) · [libpq-fe.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L425)
+  Source: [libpq-fe.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-424) · [LMX adapter: db.lm2:23565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23565) · [libpq-fe.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-425) · [LMX adapter: db.lm2:23565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23565)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6437f8275ec19391).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsslInUse](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsslStruct`](../../docs/core_catalog/bindings/db.lm2#L22864)
+- [`db\sql\PQsslStruct`](../../docs/core_catalog/bindings/db.lm2#L22504)
 
-  **Call shape [`PQsslStruct`](../../docs/core_catalog/bindings/db.lm2#L22864):**
+  **Call shape [`PQsslStruct`](../../docs/core_catalog/bindings/db.lm2#L22504):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsslStruct(input_conn input_struct_name)
@@ -1056,17 +1056,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation — source variants:** [fe-secure-openssl.c:1666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=en#line-1666) · [fe-secure.c:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-458)
 
-  Source: [libpq-fe.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L426)
+  Source: [libpq-fe.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-426) · [LMX adapter: db.lm2:22497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22497)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_ebbc602c948bdeef).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsslStruct](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\busy_handler`](../../docs/core_catalog/bindings/db.lm2#L27475)
+- [`db\sql\busy_handler`](../../docs/core_catalog/bindings/db.lm2#L27181)
 
   Register A Callback To Handle SQLITE_BUSY Errors
 
-  **Call shape [`sqlite3_busy_handler`](../../docs/core_catalog/bindings/db.lm2#L27475):**
+  **Call shape [`sqlite3_busy_handler`](../../docs/core_catalog/bindings/db.lm2#L27181):**
 
   ```lm2
   db\sql\sqlite3\busy_handler(input_arg1 input_arg2 input_arg3)
@@ -1102,17 +1102,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:190170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190170)
 
-  Source: [sqlite3.c:190166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190166) · [sqlite3.h:3009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3009)
+  Source: [sqlite3.c:190166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190166) · [sqlite3.h:3009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3009) · [LMX adapter: db.lm2:27168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27168)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fe74d2bb7cd96f4d).
 
   **Further reading:** [DevDocs: sqlite3_busy_handler](https://devdocs.io/sqlite/c3ref/busy_handler) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_busy_handler](https://www.sqlite.org/c3ref/busy_handler.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\busy_timeout`](../../docs/core_catalog/bindings/db.lm2#L26879)
+- [`db\sql\busy_timeout`](../../docs/core_catalog/bindings/db.lm2#L26565)
 
   Set A Busy Timeout
 
-  **Call shape [`sqlite3_busy_timeout`](../../docs/core_catalog/bindings/db.lm2#L26879):**
+  **Call shape [`sqlite3_busy_timeout`](../../docs/core_catalog/bindings/db.lm2#L26565):**
 
   ```lm2
   db\sql\sqlite3\busy_timeout(input_arg1 input_ms)
@@ -1138,17 +1138,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:190227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190227)
 
-  Source: [sqlite3.c:190223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190223) · [sqlite3.h:3070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3070)
+  Source: [sqlite3.c:190223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190223) · [sqlite3.h:3070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3070) · [LMX adapter: db.lm2:26553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26553)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_38df05db6916d7dd).
 
   **Further reading:** [DevDocs: sqlite3_busy_timeout](https://devdocs.io/sqlite/c3ref/busy_timeout) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_busy_timeout](https://www.sqlite.org/c3ref/busy_timeout.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\compileoption_get`](../../docs/core_catalog/bindings/db.lm2#L24832)
+- [`db\sql\compileoption_get`](../../docs/core_catalog/bindings/db.lm2#L24469)
 
   * Return the N-th compile-time option string. If N is out of range, * return a NULL pointer.
 
-  **Call shape [`sqlite3_compileoption_get`](../../docs/core_catalog/bindings/db.lm2#L24832):**
+  **Call shape [`sqlite3_compileoption_get`](../../docs/core_catalog/bindings/db.lm2#L24469):**
 
   ```lm2
   db\sql\sqlite3\compileoption_get(input_N)
@@ -1160,7 +1160,7 @@ Open a connection with database options, then configure encoding, limits and cal
   Save the address returned by `compileoption_get` and check it before accessing the data.
 
   ```lm2
-  const_char_ptr: address db\sql\sqlite3\compileoption_get(N)
+  const: @char: address db\sql\sqlite3\compileoption_get(N)
   int: hasAddress address != 0
   ```
 
@@ -1168,17 +1168,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:193615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193615)
 
-  Source: [sqlite3.c:193611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193611) · [sqlite3.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L217)
+  Source: [sqlite3.c:193611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193611) · [sqlite3.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-217) · [LMX adapter: db.lm2:24463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24463)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5ef40bfcfae99a6b).
 
   **Further reading:** [DevDocs: sqlite3_compileoption_get](https://devdocs.io/sqlite/c3ref/compileoption_get) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_compileoption_get](https://www.sqlite.org/c3ref/compileoption_get.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\compileoption_used`](../../docs/core_catalog/bindings/db.lm2#L24767)
+- [`db\sql\compileoption_used`](../../docs/core_catalog/bindings/db.lm2#L24424)
 
   Run-Time Library Compilation Options Diagnostics
 
-  **Call shape [`sqlite3_compileoption_used`](../../docs/core_catalog/bindings/db.lm2#L24767):**
+  **Call shape [`sqlite3_compileoption_used`](../../docs/core_catalog/bindings/db.lm2#L24424):**
 
   ```lm2
   db\sql\sqlite3\compileoption_used(input_zOptName)
@@ -1207,7 +1207,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:193582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193582)
 
-  Source: [sqlite3.c:193575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193575) · [sqlite3.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L193)
+  Source: [sqlite3.c:193575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193575) · [sqlite3.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-193) · [LMX adapter: db.lm2:24415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24415)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_741f8af29f4db37b).
 
@@ -1238,7 +1238,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:188794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188794)
 
-  Source: [sqlite3.h:1694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1694) · [sqlite3.h:1729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1729)
+  Source: [sqlite3.h:1694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-1694) · [LMX description: base_sqlite3.lmx:147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=en#line-147) · [sqlite3.h:1729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-1729) · [LMX description: base_sqlite3.lmx:147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=en#line-147)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ef68998fd2592423).
 
@@ -1265,17 +1265,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:189318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189318)
 
-  Source: [sqlite3.h:1731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1731) · [sqlite3.h:1748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1748)
+  Source: [sqlite3.h:1731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-1731) · [LMX description: base_sqlite3.lmx:162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=en#line-162) · [sqlite3.h:1748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-1748) · [LMX description: base_sqlite3.lmx:162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=en#line-162)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_807cf0845ec7fe13).
 
   **Further reading:** [DevDocs: sqlite3_db_config](https://devdocs.io/sqlite/c3ref/db_config) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_config](https://www.sqlite.org/c3ref/db_config.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\setlk_timeout`](../../docs/core_catalog/bindings/db.lm2#L26996)
+- [`db\sql\setlk_timeout`](../../docs/core_catalog/bindings/db.lm2#L26684)
 
   Set the Setlk Timeout
 
-  **Call shape [`sqlite3_setlk_timeout`](../../docs/core_catalog/bindings/db.lm2#L26996):**
+  **Call shape [`sqlite3_setlk_timeout`](../../docs/core_catalog/bindings/db.lm2#L26684):**
 
   ```lm2
   db\sql\sqlite3\setlk_timeout(input_arg1 input_ms input_flags)
@@ -1300,7 +1300,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:190249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190249)
 
-  Source: [sqlite3.c:190246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190246) · [sqlite3.h:3093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3093)
+  Source: [sqlite3.c:190246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190246) · [sqlite3.h:3093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3093) · [LMX adapter: db.lm2:26670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26670)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e62820e6929cc853).
 
@@ -1316,11 +1316,11 @@ Open a connection with database options, then configure encoding, limits and cal
 | `N`, `zDbName`, `op`, `zDatabase`, `zJournal`, `zWal`, `sock`, `forRead` | A timeout, encoding, option code or a particular database/file. For socket waiting, forRead/forWrite selects events and end_time sets the deadline. |
 | `arg1`, `arg2`, `arg3`, `arg4`, `arg5` | For sqlite3_close, arg1 is the connection; sqlite3_busy_timeout takes the connection and milliseconds (arg1, ms). For db_config, arg1 is the connection and op determines the following arguments. |
 
-- [`db\sql\PQconndefaults`](../../docs/core_catalog/bindings/db.lm2#L23787)
+- [`db\sql\PQconndefaults`](../../docs/core_catalog/bindings/db.lm2#L23442)
 
   get info about connection options known to PQconnectdb
 
-  **Call shape [`PQconndefaults`](../../docs/core_catalog/bindings/db.lm2#L23787):**
+  **Call shape [`PQconndefaults`](../../docs/core_catalog/bindings/db.lm2#L23442):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconndefaults()
@@ -1348,17 +1348,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:2193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-2193)
 
-  Source: [fe-connect.c:2176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L2176) · [libpq-fe.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L345)
+  Source: [fe-connect.c:2176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-2176) · [libpq-fe.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-345) · [LMX adapter: db.lm2:23436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23436)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9a1e18835fd02f0a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconndefaults](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQdb`](../../docs/core_catalog/bindings/db.lm2#L24248)
+- [`db\sql\PQdb`](../../docs/core_catalog/bindings/db.lm2#L23904)
 
   Accessor functions for PGconn objects
 
-  **Call shape [`PQdb`](../../docs/core_catalog/bindings/db.lm2#L24248):**
+  **Call shape [`PQdb`](../../docs/core_catalog/bindings/db.lm2#L23904):**
 
   ```lm2
   db\sql\postgresql_libpq\PQdb(input_conn)
@@ -1373,17 +1373,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:7478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7478)
 
-  Source: [fe-connect.c:7476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L7476) · [libpq-fe.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L398)
+  Source: [fe-connect.c:7476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7476) · [libpq-fe.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-398) · [LMX adapter: db.lm2:23898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_800110ccae66107f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQdb](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQgssEncInUse`](../../docs/core_catalog/bindings/db.lm2#L23947)
+- [`db\sql\PQgssEncInUse`](../../docs/core_catalog/bindings/db.lm2#L23603)
 
   Return true if GSSAPI encryption is in use
 
-  **Call shape [`PQgssEncInUse`](../../docs/core_catalog/bindings/db.lm2#L23947):**
+  **Call shape [`PQgssEncInUse`](../../docs/core_catalog/bindings/db.lm2#L23603):**
 
   ```lm2
   db\sql\postgresql_libpq\PQgssEncInUse(input_conn)
@@ -1398,15 +1398,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation — source variants:** [fe-secure-gssapi.c:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-gssapi.c&lang=en#line-778) · [fe-secure.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-513)
 
-  Source: [fe-secure-gssapi.c:774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-secure-gssapi.c#L774) · [libpq-fe.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L440)
+  Source: [fe-secure-gssapi.c:774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-gssapi.c&lang=en#line-774) · [libpq-fe.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-440) · [LMX adapter: db.lm2:23565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23565)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_22504fbe18361486).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQhost`](../../docs/core_catalog/bindings/db.lm2#L24258)
+- [`db\sql\PQhost`](../../docs/core_catalog/bindings/db.lm2#L23914)
 
-  **Call shape [`PQhost`](../../docs/core_catalog/bindings/db.lm2#L24258):**
+  **Call shape [`PQhost`](../../docs/core_catalog/bindings/db.lm2#L23914):**
 
   ```lm2
   db\sql\postgresql_libpq\PQhost(input_conn)
@@ -1414,15 +1414,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:7511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7511)
 
-  Source: [libpq-fe.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L402)
+  Source: [libpq-fe.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-402) · [LMX adapter: db.lm2:23898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fa1a70c2384010a5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQhost](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQhostaddr`](../../docs/core_catalog/bindings/db.lm2#L24263)
+- [`db\sql\PQhostaddr`](../../docs/core_catalog/bindings/db.lm2#L23919)
 
-  **Call shape [`PQhostaddr`](../../docs/core_catalog/bindings/db.lm2#L24263):**
+  **Call shape [`PQhostaddr`](../../docs/core_catalog/bindings/db.lm2#L23919):**
 
   ```lm2
   db\sql\postgresql_libpq\PQhostaddr(input_conn)
@@ -1430,15 +1430,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:7534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7534)
 
-  Source: [libpq-fe.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L403)
+  Source: [libpq-fe.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-403) · [LMX adapter: db.lm2:23898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_f345c1bfb592b769).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQhostaddr](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQpass`](../../docs/core_catalog/bindings/db.lm2#L24273)
+- [`db\sql\PQpass`](../../docs/core_catalog/bindings/db.lm2#L23929)
 
-  **Call shape [`PQpass`](../../docs/core_catalog/bindings/db.lm2#L24273):**
+  **Call shape [`PQpass`](../../docs/core_catalog/bindings/db.lm2#L23929):**
 
   ```lm2
   db\sql\postgresql_libpq\PQpass(input_conn)
@@ -1446,17 +1446,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:7494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7494)
 
-  Source: [libpq-fe.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L401)
+  Source: [libpq-fe.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-401) · [LMX adapter: db.lm2:23898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fe7ea39cdccb8474).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQpass](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQping`](../../docs/core_catalog/bindings/db.lm2#L22268)
+- [`db\sql\PQping`](../../docs/core_catalog/bindings/db.lm2#L21903)
 
   PQping
 
-  **Call shape [`PQping`](../../docs/core_catalog/bindings/db.lm2#L22268):**
+  **Call shape [`PQping`](../../docs/core_catalog/bindings/db.lm2#L21903):**
 
   ```lm2
   db\sql\postgresql_libpq\PQping(input_conninfo)
@@ -1471,15 +1471,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-836)
 
-  Source: [fe-connect.c:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L830) · [libpq-fe.h:562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L562)
+  Source: [fe-connect.c:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-830) · [libpq-fe.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-562) · [LMX adapter: db.lm2:21896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21896)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6e2d3baf67cf8618).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQping](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQport`](../../docs/core_catalog/bindings/db.lm2#L24278)
+- [`db\sql\PQport`](../../docs/core_catalog/bindings/db.lm2#L23934)
 
-  **Call shape [`PQport`](../../docs/core_catalog/bindings/db.lm2#L24278):**
+  **Call shape [`PQport`](../../docs/core_catalog/bindings/db.lm2#L23934):**
 
   ```lm2
   db\sql\postgresql_libpq\PQport(input_conn)
@@ -1487,15 +1487,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:7547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7547)
 
-  Source: [libpq-fe.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L404)
+  Source: [libpq-fe.h:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-404) · [LMX adapter: db.lm2:23898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_608f8b8d54740278).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQport](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQprotocolVersion`](../../docs/core_catalog/bindings/db.lm2#L24225)
+- [`db\sql\PQprotocolVersion`](../../docs/core_catalog/bindings/db.lm2#L23881)
 
-  **Call shape [`PQprotocolVersion`](../../docs/core_catalog/bindings/db.lm2#L24225):**
+  **Call shape [`PQprotocolVersion`](../../docs/core_catalog/bindings/db.lm2#L23881):**
 
   ```lm2
   db\sql\postgresql_libpq\PQprotocolVersion(input_conn)
@@ -1503,15 +1503,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:7614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7614)
 
-  Source: [libpq-fe.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L411)
+  Source: [libpq-fe.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-411) · [LMX adapter: db.lm2:23840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1536917162c64970).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQprotocolVersion](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQserverVersion`](../../docs/core_catalog/bindings/db.lm2#L24230)
+- [`db\sql\PQserverVersion`](../../docs/core_catalog/bindings/db.lm2#L23886)
 
-  **Call shape [`PQserverVersion`](../../docs/core_catalog/bindings/db.lm2#L24230):**
+  **Call shape [`PQserverVersion`](../../docs/core_catalog/bindings/db.lm2#L23886):**
 
   ```lm2
   db\sql\postgresql_libpq\PQserverVersion(input_conn)
@@ -1519,17 +1519,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:7634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7634)
 
-  Source: [libpq-fe.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L413)
+  Source: [libpq-fe.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-413) · [LMX adapter: db.lm2:23840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_49d20a699dab8821).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQserverVersion](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsetdbLogin`](../../docs/core_catalog/bindings/db.lm2#L22328)
+- [`db\sql\PQsetdbLogin`](../../docs/core_catalog/bindings/db.lm2#L21965)
 
   ---------------- PQsetdbLogin
 
-  **Call shape [`PQsetdbLogin`](../../docs/core_catalog/bindings/db.lm2#L22328):**
+  **Call shape [`PQsetdbLogin`](../../docs/core_catalog/bindings/db.lm2#L21965):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsetdbLogin(input_pghost input_pgport input_pgoptions input_pgtty input_dbName input_login input_pwd)
@@ -1551,13 +1551,13 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:2231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-2231)
 
-  Source: [fe-connect.c:2218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L2218) · [libpq-fe.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L334)
+  Source: [fe-connect.c:2218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-2218) · [libpq-fe.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-334) · [LMX adapter: db.lm2:21947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21947)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_07cb86e3c1e643f5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetdbLogin](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsocket`](../../docs/core_catalog/bindings/db.lm2#L24238)
+- [`db\sql\PQsocket`](../../docs/core_catalog/bindings/db.lm2#L23894)
 
   In Windows, socket values are unsigned, and an invalid socket value (INVALID_SOCKET) is ~0, which equals -1 in comparisons (with no compiler warning). Ideally we would return an unsigned value for PQsocket() on Windows, but that would cause the function's return value to differ from Unix, so we just return -1 for invalid sockets. http://msdn.microsoft.com/en-us/library/windows/desktop/cc507522%28v=vs.85%29.aspx http://stackoverflow.com/questions/10817252/why-is-invalid-socket-defined-as-0-in-winsock2-h-c
 
@@ -1581,7 +1581,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   Send four `NOTIFY TBL2` commands from another PostgreSQL client. The accompanying SQL file shows a rule-based variant. Example license — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-  **Call shape [`PQsocket`](../../docs/core_catalog/bindings/db.lm2#L24238):**
+  **Call shape [`PQsocket`](../../docs/core_catalog/bindings/db.lm2#L23894):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsocket(input_conn)
@@ -1589,17 +1589,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:7670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7670)
 
-  Source: [fe-connect.c:7660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L7660) · [libpq-fe.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L415)
+  Source: [fe-connect.c:7660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7660) · [libpq-fe.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-415) · [LMX adapter: db.lm2:23840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23840)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_0973d5d1bdfcd4a4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsocket](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsocketPoll`](../../docs/core_catalog/bindings/db.lm2#L22504)
+- [`db\sql\PQsocketPoll`](../../docs/core_catalog/bindings/db.lm2#L22143)
 
   Poll a socket for reading and/or writing with an optional timeout
 
-  **Call shape [`PQsocketPoll`](../../docs/core_catalog/bindings/db.lm2#L22504):**
+  **Call shape [`PQsocketPoll`](../../docs/core_catalog/bindings/db.lm2#L22143):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsocketPoll(input_sock input_forRead input_forWrite input_end_time)
@@ -1622,13 +1622,13 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-misc.c:1285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=en#line-1285)
 
-  Source: [fe-misc.c:1273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-misc.c#L1273) · [libpq-fe.h:711](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L711)
+  Source: [fe-misc.c:1273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=en#line-1273) · [libpq-fe.h:711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-711) · [LMX adapter: db.lm2:22130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22130)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7c0046fbe1bb1c37).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsocketPoll](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQstatus`](../../docs/core_catalog/bindings/db.lm2#L24162)
+- [`db\sql\PQstatus`](../../docs/core_catalog/bindings/db.lm2#L23818)
 
   **Upstream usage excerpt:**
 
@@ -1650,7 +1650,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   Supply PostgreSQL connection settings through arguments or PG* environment variables. The default database is postgres. Example license — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-  **Call shape [`PQstatus`](../../docs/core_catalog/bindings/db.lm2#L24162):**
+  **Call shape [`PQstatus`](../../docs/core_catalog/bindings/db.lm2#L23818):**
 
   ```lm2
   db\sql\postgresql_libpq\PQstatus(input_conn)
@@ -1658,17 +1658,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:7581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7581)
 
-  Source: [libpq-fe.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L407) · [testlibpq.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/postgresql/src/test/examples/testlibpq.c#L44)
+  Source: [libpq-fe.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-407) · [LMX adapter: db.lm2:23813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23813) · [testlibpq.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=en#line-44)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9b2050117e282cc1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQstatus](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQtty`](../../docs/core_catalog/bindings/db.lm2#L24284)
+- [`db\sql\PQtty`](../../docs/core_catalog/bindings/db.lm2#L23940)
 
   No longer does anything, but the function remains for API backwards compatibility.
 
-  **Call shape [`PQtty`](../../docs/core_catalog/bindings/db.lm2#L24284):**
+  **Call shape [`PQtty`](../../docs/core_catalog/bindings/db.lm2#L23940):**
 
   ```lm2
   db\sql\postgresql_libpq\PQtty(input_conn)
@@ -1676,15 +1676,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:7565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7565)
 
-  Source: [fe-connect.c:7560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L7560) · [libpq-fe.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L405)
+  Source: [fe-connect.c:7560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7560) · [libpq-fe.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-405) · [LMX adapter: db.lm2:23898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_accd3a7c7c3ee010).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQtty](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQuser`](../../docs/core_catalog/bindings/db.lm2#L24289)
+- [`db\sql\PQuser`](../../docs/core_catalog/bindings/db.lm2#L23945)
 
-  **Call shape [`PQuser`](../../docs/core_catalog/bindings/db.lm2#L24289):**
+  **Call shape [`PQuser`](../../docs/core_catalog/bindings/db.lm2#L23945):**
 
   ```lm2
   db\sql\postgresql_libpq\PQuser(input_conn)
@@ -1692,19 +1692,19 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [fe-connect.c:7486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7486)
 
-  Source: [libpq-fe.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L400)
+  Source: [libpq-fe.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-400) · [LMX adapter: db.lm2:23898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_d1d4ae74e15e059b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQuser](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\dbd_check_conn`](../../docs/core_catalog/bindings/db.lm2#L21676)
+- [`db\sql\dbd_check_conn`](../../docs/core_catalog/bindings/db.lm2#L21348)
 
   check_conn: check status of a database connection
 
   **Result:** APR_SUCCESS or error
 
-  **Call shape [`apr_dbd_check_conn`](../../docs/core_catalog/bindings/db.lm2#L21676):**
+  **Call shape [`apr_dbd_check_conn`](../../docs/core_catalog/bindings/db.lm2#L21348):**
 
   ```lm2
   db\sql\apr_util\dbd_check_conn(input_driver input_pool input_handle)
@@ -1712,19 +1712,19 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [apr_dbd.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-293)
 
-  Source: [apr_dbd.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L186) · [apr_dbd.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L193)
+  Source: [apr_dbd.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-186) · [LMX adapter: db.lm2:21337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21337) · [apr_dbd.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-193) · [LMX adapter: db.lm2:21337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21337)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ec09b7891bd18b77).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\dbd_set_dbname`](../../docs/core_catalog/bindings/db.lm2#L21694)
+- [`db\sql\dbd_set_dbname`](../../docs/core_catalog/bindings/db.lm2#L21366)
 
   apr_dbd_set_dbname: select database name. May be a no-op if not supported.
 
   **Result:** 0 for success or error code
 
-  **Call shape [`apr_dbd_set_dbname`](../../docs/core_catalog/bindings/db.lm2#L21694):**
+  **Call shape [`apr_dbd_set_dbname`](../../docs/core_catalog/bindings/db.lm2#L21366):**
 
   ```lm2
   db\sql\apr_util\dbd_set_dbname(input_driver input_pool input_handle input_name)
@@ -1732,17 +1732,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [apr_dbd.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-300)
 
-  Source: [apr_dbd.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L196) · [apr_dbd.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L204)
+  Source: [apr_dbd.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-196) · [LMX adapter: db.lm2:21353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21353) · [apr_dbd.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-204) · [LMX adapter: db.lm2:21353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21353)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_614a4ae39d730047).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\context_db_handle`](../../docs/core_catalog/bindings/db.lm2#L29138)
+- [`db\sql\context_db_handle`](../../docs/core_catalog/bindings/db.lm2#L28874)
 
   Database Connection For Functions
 
-  **Call shape [`sqlite3_context_db_handle`](../../docs/core_catalog/bindings/db.lm2#L29138):**
+  **Call shape [`sqlite3_context_db_handle`](../../docs/core_catalog/bindings/db.lm2#L28874):**
 
   ```lm2
   db\sql\sqlite3\context_db_handle(input_arg1)
@@ -1768,17 +1768,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:94296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94296)
 
-  Source: [sqlite3.c:94286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94286) · [sqlite3.h:6320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6320)
+  Source: [sqlite3.c:94286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94286) · [sqlite3.h:6320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6320) · [LMX adapter: db.lm2:28864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28864)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4e030dfc1904c4ae).
 
   **Further reading:** [DevDocs: sqlite3_context_db_handle](https://devdocs.io/sqlite/c3ref/context_db_handle) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_context_db_handle](https://www.sqlite.org/c3ref/context_db_handle.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\create_filename`](../../docs/core_catalog/bindings/db.lm2#L24944)
+- [`db\sql\create_filename`](../../docs/core_catalog/bindings/db.lm2#L24581)
 
   Create and Destroy VFS Filenames
 
-  **Call shape [`sqlite3_create_filename`](../../docs/core_catalog/bindings/db.lm2#L24944):**
+  **Call shape [`sqlite3_create_filename`](../../docs/core_catalog/bindings/db.lm2#L24581):**
 
   ```lm2
   db\sql\sqlite3\create_filename(input_zDatabase input_zJournal input_zWal input_nParam input_azParam)
@@ -1821,17 +1821,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:193243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193243)
 
-  Source: [sqlite3.c:193234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193234) · [sqlite3.h:4163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4163)
+  Source: [sqlite3.c:193234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193234) · [sqlite3.h:4163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4163) · [LMX adapter: db.lm2:24564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24564)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b0e2c4b8eee4cad2).
 
   **Further reading:** [DevDocs: sqlite3_create_filename](https://devdocs.io/sqlite/c3ref/create_filename) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_create_filename](https://www.sqlite.org/c3ref/create_filename.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\db_cacheflush`](../../docs/core_catalog/bindings/db.lm2#L28834)
+- [`db\sql\db_cacheflush`](../../docs/core_catalog/bindings/db.lm2#L28570)
 
   Flush caches to disk mid-transaction
 
-  **Call shape [`sqlite3_db_cacheflush`](../../docs/core_catalog/bindings/db.lm2#L28834):**
+  **Call shape [`sqlite3_db_cacheflush`](../../docs/core_catalog/bindings/db.lm2#L28570):**
 
   ```lm2
   db\sql\sqlite3\db_cacheflush(input_arg1)
@@ -1859,17 +1859,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:189289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189289)
 
-  Source: [sqlite3.c:189285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189285) · [sqlite3.h:10857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10857)
+  Source: [sqlite3.c:189285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189285) · [sqlite3.h:10857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10857) · [LMX adapter: db.lm2:28534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28534)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ff01cf500b14c235).
 
   **Further reading:** [DevDocs: sqlite3_db_cacheflush](https://devdocs.io/sqlite/c3ref/db_cacheflush) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_cacheflush](https://www.sqlite.org/c3ref/db_cacheflush.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\db_filename`](../../docs/core_catalog/bindings/db.lm2#L25774)
+- [`db\sql\db_filename`](../../docs/core_catalog/bindings/db.lm2#L25416)
 
   Return The Filename For A Database Connection
 
-  **Call shape [`sqlite3_db_filename`](../../docs/core_catalog/bindings/db.lm2#L25774):**
+  **Call shape [`sqlite3_db_filename`](../../docs/core_catalog/bindings/db.lm2#L25416):**
 
   ```lm2
   db\sql\sqlite3\db_filename(input_db input_zDbName)
@@ -1902,17 +1902,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:193409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193409)
 
-  Source: [sqlite3.c:193405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193405) · [sqlite3.h:7055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7055)
+  Source: [sqlite3.c:193405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193405) · [sqlite3.h:7055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7055) · [LMX adapter: db.lm2:25404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25404)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8fbf4fc0ef0a09ef).
 
   **Further reading:** [DevDocs: sqlite3_db_filename](https://devdocs.io/sqlite/c3ref/db_filename) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_filename](https://www.sqlite.org/c3ref/db_filename.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\db_handle`](../../docs/core_catalog/bindings/db.lm2#L29391)
+- [`db\sql\db_handle`](../../docs/core_catalog/bindings/db.lm2#L29129)
 
   Find The Database Handle Of A Prepared Statement
 
-  **Call shape [`sqlite3_db_handle`](../../docs/core_catalog/bindings/db.lm2#L29391):**
+  **Call shape [`sqlite3_db_handle`](../../docs/core_catalog/bindings/db.lm2#L29129):**
 
   ```lm2
   db\sql\sqlite3\db_handle(input_arg1)
@@ -1934,17 +1934,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:95368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95368)
 
-  Source: [sqlite3.c:95362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95362) · [sqlite3.h:7020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7020)
+  Source: [sqlite3.c:95362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95362) · [sqlite3.h:7020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7020) · [LMX adapter: db.lm2:29119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29119)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ee27609a8233fe47).
 
   **Further reading:** [DevDocs: sqlite3_db_handle](https://devdocs.io/sqlite/c3ref/db_handle) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_handle](https://www.sqlite.org/c3ref/db_handle.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\db_mutex`](../../docs/core_catalog/bindings/db.lm2#L28927)
+- [`db\sql\db_mutex`](../../docs/core_catalog/bindings/db.lm2#L28663)
 
   Retrieve the mutex for a database connection
 
-  **Call shape [`sqlite3_db_mutex`](../../docs/core_catalog/bindings/db.lm2#L28927):**
+  **Call shape [`sqlite3_db_mutex`](../../docs/core_catalog/bindings/db.lm2#L28663):**
 
   ```lm2
   db\sql\sqlite3\db_mutex(input_arg1)
@@ -1963,17 +1963,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:189251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189251)
 
-  Source: [sqlite3.c:189248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189248) · [sqlite3.h:8656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8656)
+  Source: [sqlite3.c:189248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189248) · [sqlite3.h:8656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8656) · [LMX adapter: db.lm2:28654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28654)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8467ada5f9df7b03).
 
   **Further reading:** [DevDocs: sqlite3_db_mutex](https://devdocs.io/sqlite/c3ref/db_mutex) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_mutex](https://www.sqlite.org/c3ref/db_mutex.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\db_name`](../../docs/core_catalog/bindings/db.lm2#L26910)
+- [`db\sql\db_name`](../../docs/core_catalog/bindings/db.lm2#L26597)
 
   Return The Schema Name For A Database Connection
 
-  **Call shape [`sqlite3_db_name`](../../docs/core_catalog/bindings/db.lm2#L26910):**
+  **Call shape [`sqlite3_db_name`](../../docs/core_catalog/bindings/db.lm2#L26597):**
 
   ```lm2
   db\sql\sqlite3\db_name(input_db input_N)
@@ -1995,17 +1995,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:193389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193389)
 
-  Source: [sqlite3.c:193385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193385) · [sqlite3.h:7033](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7033)
+  Source: [sqlite3.c:193385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193385) · [sqlite3.h:7033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7033) · [LMX adapter: db.lm2:26585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26585)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_053651a828523ed2).
 
   **Further reading:** [DevDocs: sqlite3_db_name](https://devdocs.io/sqlite/c3ref/db_name) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_name](https://www.sqlite.org/c3ref/db_name.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\db_readonly`](../../docs/core_catalog/bindings/db.lm2#L25758)
+- [`db\sql\db_readonly`](../../docs/core_catalog/bindings/db.lm2#L25400)
 
   Determine if a database is read-only
 
-  **Call shape [`sqlite3_db_readonly`](../../docs/core_catalog/bindings/db.lm2#L25758):**
+  **Call shape [`sqlite3_db_readonly`](../../docs/core_catalog/bindings/db.lm2#L25400):**
 
   ```lm2
   db\sql\sqlite3\db_readonly(input_db input_zDbName)
@@ -2025,17 +2025,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:193425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193425)
 
-  Source: [sqlite3.c:193421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193421) · [sqlite3.h:7087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7087)
+  Source: [sqlite3.c:193421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193421) · [sqlite3.h:7087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7087) · [LMX adapter: db.lm2:25389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25389)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cd46868aab6f2840).
 
   **Further reading:** [DevDocs: sqlite3_db_readonly](https://devdocs.io/sqlite/c3ref/db_readonly) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_readonly](https://www.sqlite.org/c3ref/db_readonly.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\db_release_memory`](../../docs/core_catalog/bindings/db.lm2#L28844)
+- [`db\sql\db_release_memory`](../../docs/core_catalog/bindings/db.lm2#L28580)
 
   Free Memory Used By A Database Connection
 
-  **Call shape [`sqlite3_db_release_memory`](../../docs/core_catalog/bindings/db.lm2#L28844):**
+  **Call shape [`sqlite3_db_release_memory`](../../docs/core_catalog/bindings/db.lm2#L28580):**
 
   ```lm2
   db\sql\sqlite3\db_release_memory(input_arg1)
@@ -2057,17 +2057,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:189265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189265)
 
-  Source: [sqlite3.c:189261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189261) · [sqlite3.h:7405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7405)
+  Source: [sqlite3.c:189261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189261) · [sqlite3.h:7405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7405) · [LMX adapter: db.lm2:28534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28534)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b467eea7e8963018).
 
   **Further reading:** [DevDocs: sqlite3_db_release_memory](https://devdocs.io/sqlite/c3ref/db_release_memory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_release_memory](https://www.sqlite.org/c3ref/db_release_memory.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\db_status`](../../docs/core_catalog/bindings/db.lm2#L27093)
+- [`db\sql\db_status`](../../docs/core_catalog/bindings/db.lm2#L26787)
 
   Database Connection Status
 
-  **Call shape [`sqlite3_db_status`](../../docs/core_catalog/bindings/db.lm2#L27093):**
+  **Call shape [`sqlite3_db_status`](../../docs/core_catalog/bindings/db.lm2#L26787):**
 
   ```lm2
   db\sql\sqlite3\db_status(input_arg1 input_op input_pCur input_pHiwtr input_resetFlg)
@@ -2092,15 +2092,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:25734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-25734)
 
-  Source: [sqlite3.h:9120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9120) · [sqlite3.h:9151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9151)
+  Source: [sqlite3.h:9120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9120) · [LMX adapter: db.lm2:26771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26771) · [sqlite3.h:9151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9151) · [LMX adapter: db.lm2:26771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26771)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3a057499e65c4bea).
 
   **Further reading:** [DevDocs: sqlite3_db_status](https://devdocs.io/sqlite/c3ref/db_status) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_status](https://www.sqlite.org/c3ref/db_status.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\db_status64`](../../docs/core_catalog/bindings/db.lm2#L27140)
+- [`db\sql\db_status64`](../../docs/core_catalog/bindings/db.lm2#L26834)
 
-  **Call shape [`sqlite3_db_status64`](../../docs/core_catalog/bindings/db.lm2#L27140):**
+  **Call shape [`sqlite3_db_status64`](../../docs/core_catalog/bindings/db.lm2#L26834):**
 
   ```lm2
   db\sql\sqlite3\db_status64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -2108,17 +2108,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:25511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-25511)
 
-  Source: [sqlite3.h:9152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9152) · [sqlite3.c:25512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25512)
+  Source: [sqlite3.h:9152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9152) · [LMX adapter: db.lm2:26821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26821) · [sqlite3.c:25512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-25512)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0c0ccfdab8d73ac1).
 
   **Further reading:** [DevDocs: sqlite3_db_status64](https://devdocs.io/sqlite/c3ref/db_status) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_status64](https://www.sqlite.org/c3ref/db_status.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\enable_shared_cache`](../../docs/core_catalog/bindings/db.lm2#L24856)
+- [`db\sql\enable_shared_cache`](../../docs/core_catalog/bindings/db.lm2#L24493)
 
   Enable Or Disable Shared Pager Cache
 
-  **Call shape [`sqlite3_enable_shared_cache`](../../docs/core_catalog/bindings/db.lm2#L24856):**
+  **Call shape [`sqlite3_enable_shared_cache`](../../docs/core_catalog/bindings/db.lm2#L24493):**
 
   ```lm2
   db\sql\sqlite3\enable_shared_cache(input_arg1)
@@ -2157,17 +2157,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:72826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-72826)
 
-  Source: [sqlite3.c:72819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L72819) · [sqlite3.h:7343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7343)
+  Source: [sqlite3.c:72819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-72819) · [sqlite3.h:7343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7343) · [LMX adapter: db.lm2:24484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24484)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a5f8e0423f9f73ca).
 
   **Further reading:** [DevDocs: sqlite3_enable_shared_cache](https://devdocs.io/sqlite/c3ref/enable_shared_cache) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_enable_shared_cache](https://www.sqlite.org/c3ref/enable_shared_cache.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\filename_database`](../../docs/core_catalog/bindings/db.lm2#L30205)
+- [`db\sql\filename_database`](../../docs/core_catalog/bindings/db.lm2#L29946)
 
   Translate filenames
 
-  **Call shape [`sqlite3_filename_database`](../../docs/core_catalog/bindings/db.lm2#L30205):**
+  **Call shape [`sqlite3_filename_database`](../../docs/core_catalog/bindings/db.lm2#L29946):**
 
   ```lm2
   db\sql\sqlite3\filename_database(input_arg1)
@@ -2192,15 +2192,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:193352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193352)
 
-  Source: [sqlite3.h:4113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4113) · [sqlite3.h:4140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4140)
+  Source: [sqlite3.h:4113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4113) · [LMX adapter: db.lm2:29937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29937) · [sqlite3.h:4140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4140) · [LMX adapter: db.lm2:29937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29937)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3105247726da05c6).
 
   **Further reading:** [DevDocs: sqlite3_filename_database](https://devdocs.io/sqlite/c3ref/filename_database) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_filename_database](https://www.sqlite.org/c3ref/filename_database.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\filename_journal`](../../docs/core_catalog/bindings/db.lm2#L30210)
+- [`db\sql\filename_journal`](../../docs/core_catalog/bindings/db.lm2#L29952)
 
-  **Call shape [`sqlite3_filename_journal`](../../docs/core_catalog/bindings/db.lm2#L30210):**
+  **Call shape [`sqlite3_filename_journal`](../../docs/core_catalog/bindings/db.lm2#L29952):**
 
   ```lm2
   db\sql\sqlite3\filename_journal(input_arg1)
@@ -2208,15 +2208,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:193356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193356)
 
-  Source: [sqlite3.h:4141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4141)
+  Source: [sqlite3.h:4141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4141) · [LMX adapter: db.lm2:29937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29937)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7a44ff40296cf362).
 
   **Further reading:** [DevDocs: sqlite3_filename_journal](https://devdocs.io/sqlite/c3ref/filename_database) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_filename_journal](https://www.sqlite.org/c3ref/filename_database.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\filename_wal`](../../docs/core_catalog/bindings/db.lm2#L30215)
+- [`db\sql\filename_wal`](../../docs/core_catalog/bindings/db.lm2#L29958)
 
-  **Call shape [`sqlite3_filename_wal`](../../docs/core_catalog/bindings/db.lm2#L30215):**
+  **Call shape [`sqlite3_filename_wal`](../../docs/core_catalog/bindings/db.lm2#L29958):**
 
   ```lm2
   db\sql\sqlite3\filename_wal(input_arg1)
@@ -2228,7 +2228,7 @@ Open a connection with database options, then configure encoding, limits and cal
   Save the address returned by `filename_wal` and check it before accessing the data.
 
   ```lm2
-  const_char_ptr: address db\sql\sqlite3\filename_wal(inputSqlite3Filename1)
+  const: @char: address db\sql\sqlite3\filename_wal(inputSqlite3Filename1)
   int: hasAddress address != 0
   ```
 
@@ -2236,15 +2236,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:193366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193366)
 
-  Source: [sqlite3.h:4142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4142)
+  Source: [sqlite3.h:4142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4142) · [LMX adapter: db.lm2:29937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29937)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_81d7b9ac367ec0c9).
 
   **Further reading:** [DevDocs: sqlite3_filename_wal](https://devdocs.io/sqlite/c3ref/filename_database) · [Wikipedia: Write-ahead logging](https://en.wikipedia.org/wiki/Write-ahead_logging) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_filename_wal](https://www.sqlite.org/c3ref/filename_database.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\free_filename`](../../docs/core_catalog/bindings/db.lm2#L30223)
+- [`db\sql\free_filename`](../../docs/core_catalog/bindings/db.lm2#L29967)
 
-  **Call shape [`sqlite3_free_filename`](../../docs/core_catalog/bindings/db.lm2#L30223):**
+  **Call shape [`sqlite3_free_filename`](../../docs/core_catalog/bindings/db.lm2#L29967):**
 
   ```lm2
   db\sql\sqlite3\free_filename(input_arg1)
@@ -2252,17 +2252,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:193279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193279)
 
-  Source: [sqlite3.h:4215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4215)
+  Source: [sqlite3.h:4215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4215) · [LMX adapter: db.lm2:29962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29962)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1ec15449ce437cb1).
 
   **Further reading:** [DevDocs: sqlite3_free_filename](https://devdocs.io/sqlite/c3ref/create_filename) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_free_filename](https://www.sqlite.org/c3ref/create_filename.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\hard_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L30257)
+- [`db\sql\hard_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L30001)
 
   * Set the hard heap-size limit for the library. An argument of zero * disables the hard heap limit. A negative argument is a no-op used * to obtain the return value without affecting the hard heap limit. * * The return value is the value of the hard heap limit just prior to * calling this interface. * * Setting the hard heap limit will also activate the soft heap limit * and constrain the soft heap limit to be no more than the hard heap * limit.
 
-  **Call shape [`sqlite3_hard_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L30257):**
+  **Call shape [`sqlite3_hard_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L30001):**
 
   ```lm2
   db\sql\sqlite3\hard_heap_limit64(input_N)
@@ -2270,17 +2270,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:31963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-31963)
 
-  Source: [sqlite3.c:31951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L31951) · [sqlite3.h:7484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7484)
+  Source: [sqlite3.c:31951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-31951) · [sqlite3.h:7484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7484) · [LMX adapter: db.lm2:29992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29992)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_96addae727b9c47b).
 
   **Further reading:** [DevDocs: sqlite3_hard_heap_limit64](https://devdocs.io/sqlite/c3ref/hard_heap_limit64) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_hard_heap_limit64](https://www.sqlite.org/c3ref/hard_heap_limit64.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\limit`](../../docs/core_catalog/bindings/db.lm2#L26978)
+- [`db\sql\limit`](../../docs/core_catalog/bindings/db.lm2#L26666)
 
   Run-time Limits
 
-  **Call shape [`sqlite3_limit`](../../docs/core_catalog/bindings/db.lm2#L26978):**
+  **Call shape [`sqlite3_limit`](../../docs/core_catalog/bindings/db.lm2#L26666):**
 
   ```lm2
   db\sql\sqlite3\limit(input_arg1 input_id input_newVal)
@@ -2316,17 +2316,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:191407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191407)
 
-  Source: [sqlite3.c:191397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L191397) · [sqlite3.h:4342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4342)
+  Source: [sqlite3.c:191397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191397) · [sqlite3.h:4342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4342) · [LMX adapter: db.lm2:26653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26653)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_55cb1f20c8f9f1e2).
 
   **Further reading:** [DevDocs: sqlite3_limit](https://devdocs.io/sqlite/c3ref/limit) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_limit](https://www.sqlite.org/c3ref/limit.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\soft_heap_limit`](../../docs/core_catalog/bindings/db.lm2#L24843)
+- [`db\sql\soft_heap_limit`](../../docs/core_catalog/bindings/db.lm2#L24480)
 
   Deprecated Soft Heap Limit Interface DEPRECATED
 
-  **Call shape [`sqlite3_soft_heap_limit`](../../docs/core_catalog/bindings/db.lm2#L24843):**
+  **Call shape [`sqlite3_soft_heap_limit`](../../docs/core_catalog/bindings/db.lm2#L24480):**
 
   ```lm2
   db\sql\sqlite3\soft_heap_limit(input_N)
@@ -2343,17 +2343,17 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:31946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-31946)
 
-  Source: [sqlite3.h:7486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7486) · [sqlite3.h:7495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7495)
+  Source: [sqlite3.h:7486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7486) · [LMX adapter: db.lm2:24473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24473) · [sqlite3.h:7495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7495) · [LMX adapter: db.lm2:24473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24473)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_51f30e3e2f6cc9a5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\soft_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L30266)
+- [`db\sql\soft_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L30010)
 
   Impose A Limit On Heap Size
 
-  **Call shape [`sqlite3_soft_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L30266):**
+  **Call shape [`sqlite3_soft_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L30010):**
 
   ```lm2
   db\sql\sqlite3\soft_heap_limit64(input_N)
@@ -2401,15 +2401,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:31921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-31921)
 
-  Source: [sqlite3.c:31910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L31910) · [sqlite3.h:7419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7419)
+  Source: [sqlite3.c:31910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-31910) · [sqlite3.h:7419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7419) · [LMX adapter: db.lm2:29992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29992)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f5f0c1e1305103c7).
 
   **Further reading:** [DevDocs: sqlite3_soft_heap_limit64](https://devdocs.io/sqlite/c3ref/hard_heap_limit64) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_soft_heap_limit64](https://www.sqlite.org/c3ref/hard_heap_limit64.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\uri_boolean`](../../docs/core_catalog/bindings/db.lm2#L28473)
+- [`db\sql\uri_boolean`](../../docs/core_catalog/bindings/db.lm2#L28200)
 
-  **Call shape [`sqlite3_uri_boolean`](../../docs/core_catalog/bindings/db.lm2#L28473):**
+  **Call shape [`sqlite3_uri_boolean`](../../docs/core_catalog/bindings/db.lm2#L28200):**
 
   ```lm2
   db\sql\sqlite3\uri_boolean(input_z input_zParam input_bDefault)
@@ -2417,15 +2417,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:193320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193320)
 
-  Source: [sqlite3.h:4109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4109)
+  Source: [sqlite3.h:4109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4109) · [LMX adapter: db.lm2:28190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5900abc2d7735c9b).
 
   **Further reading:** [DevDocs: sqlite3_uri_boolean](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_uri_boolean](https://www.sqlite.org/c3ref/uri_boolean.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\uri_int64`](../../docs/core_catalog/bindings/db.lm2#L28487)
+- [`db\sql\uri_int64`](../../docs/core_catalog/bindings/db.lm2#L28216)
 
-  **Call shape [`sqlite3_uri_int64`](../../docs/core_catalog/bindings/db.lm2#L28487):**
+  **Call shape [`sqlite3_uri_int64`](../../docs/core_catalog/bindings/db.lm2#L28216):**
 
   ```lm2
   db\sql\sqlite3\uri_int64(input_arg1 input_arg2 input_arg3)
@@ -2433,15 +2433,15 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:193329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193329)
 
-  Source: [sqlite3.h:4110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4110)
+  Source: [sqlite3.h:4110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4110) · [LMX adapter: db.lm2:28205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28205)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fb2baf64b4c94840).
 
   **Further reading:** [DevDocs: sqlite3_uri_int64](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_uri_int64](https://www.sqlite.org/c3ref/uri_boolean.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\uri_key`](../../docs/core_catalog/bindings/db.lm2#L28499)
+- [`db\sql\uri_key`](../../docs/core_catalog/bindings/db.lm2#L28229)
 
-  **Call shape [`sqlite3_uri_key`](../../docs/core_catalog/bindings/db.lm2#L28499):**
+  **Call shape [`sqlite3_uri_key`](../../docs/core_catalog/bindings/db.lm2#L28229):**
 
   ```lm2
   db\sql\sqlite3\uri_key(input_z input_N)
@@ -2449,7 +2449,7 @@ Open a connection with database options, then configure encoding, limits and cal
 
   **C implementation:** [sqlite3.c:193306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193306)
 
-  Source: [sqlite3.h:4111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4111)
+  Source: [sqlite3.h:4111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4111) · [LMX adapter: db.lm2:28221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28221)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f8e6219babec8ef6).
 

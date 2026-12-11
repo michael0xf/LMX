@@ -1,6 +1,6 @@
 FirstTag:
     @document\binary\qcbor\QCBORDecodeContext: context
-    @document\binary\qcbor\const_QCBORItem: item
+    const: @document\binary\qcbor\QCBORItem: item
     return: uint64_t
     run:
         uint32_t: index 0

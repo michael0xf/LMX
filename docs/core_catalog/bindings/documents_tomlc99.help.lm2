@@ -42,7 +42,7 @@ C99Help_documents_tomlc99:
     ---
     Examples:
         usage:
-            @document\config\tomlc99\const_toml_array_t: arr
+            const: @document\config\tomlc99\toml_array_t: arr
             return: int
             run:
                 return: document\config\toml_array_nelem(arr)
@@ -55,10 +55,10 @@ C99Help_documents_tomlc99:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Count the three elements in values = [1, 2, 3]."
         behavior:
-            @document\config\tomlc99\const_toml_array_t: arr
+            const: @document\config\tomlc99\toml_array_t: arr
             return: int
             check:
-                @document\config\tomlc99\const_toml_array_t: input00_00 arr
+                const: @document\config\tomlc99\toml_array_t: input00_00 arr
                 int: actual00 C99Help_documents_tomlc99\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0

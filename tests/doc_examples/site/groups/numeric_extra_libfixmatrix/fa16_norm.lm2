@@ -1,5 +1,5 @@
 ReadFa16Norm:
-    @math\linear\libfixmatrix\const_fix16_t: a
+    const: @math\linear\libfixmatrix\fix16_t: a
     uint_fast8_t: a_stride
     uint_fast8_t: n
     return: math\linear\libfixmatrix\fix16_t

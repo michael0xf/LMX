@@ -1,5 +1,5 @@
 VoiceSlots:
-    @audio\miniaudio\const_ma_slot_allocator_config: slots
+    const: @audio\miniaudio\ma_slot_allocator_config: slots
     return: int
     run:
         size_t: bytes 0

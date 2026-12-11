@@ -1,2 +1,2 @@
-const_char_ptr: address image\tiff\libtiff\TIFFGetVersion()
+const: @char: address image\tiff\libtiff\TIFFGetVersion()
 int: hasAddress address != 0

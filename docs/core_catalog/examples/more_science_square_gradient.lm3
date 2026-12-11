@@ -13,7 +13,7 @@ SquareGradient:
         int: count
         @@ml\kann\kad_node_t: graph ml\kad_compile_array(@count 1 @roots[0])
         Standard\assert(graph != 0)
-        const_float_ptr: value ml\kad_eval_at(count graph count - 1)
+        const: @float: value ml\kad_eval_at(count graph count - 1)
         Standard\assert(value[0] = 9)
         ml\kad_grad(count graph count - 1)
         Standard\assert(x\g[0] = 6)

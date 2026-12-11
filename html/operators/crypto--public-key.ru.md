@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2204) | Аутентифицированное шифрование, хеширование и защищённая память. |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L10863) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2136) | Аутентифицированное шифрование, хеширование и защищённая память. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L9986) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
 
 <a id="purpose-public-key"></a>
 ## Асимметричное шифрование и ключи
@@ -30,9 +30,9 @@
 
 Буферы key/nonce/`mac` имеют размеры своего семейства. Низкоуровневая padded-форма box/open использует нулевой префикс по ZEROBYTES/BOXZEROBYTES; easy и detached получают сообщение без этого префикса.
 
-- [`crypto\crypto_box`](../../docs/core_catalog/bindings/crypto.lm2#L4866)
+- [`crypto\crypto_box`](../../docs/core_catalog/bindings/crypto.lm2#L4441)
 
-  **Форма вызова [`crypto_box`](../../docs/core_catalog/bindings/crypto.lm2#L4866):**
+  **Форма вызова [`crypto_box`](../../docs/core_catalog/bindings/crypto.lm2#L4441):**
 
   ```lm2
   crypto\libsodium\crypto_box(input_c input_m input_mlen input_n input_pk input_sk)
@@ -40,15 +40,15 @@
 
   **Реализация C:** [crypto_box.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-101)
 
-  Источник: [crypto_box.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L151) · [crypto_box.c:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box.c#L101)
+  Источник: [crypto_box.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-151) · [Адаптер LMX: crypto.lm2:4423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4423) · [crypto_box.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f7ea63dae2d65a18).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4988)
+- [`crypto\crypto_box_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4563)
 
-  **Форма вызова [`crypto_box_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4988):**
+  **Форма вызова [`crypto_box_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4563):**
 
   ```lm2
   crypto\libsodium\crypto_box_afternm(input_c input_m input_mlen input_n input_k)
@@ -56,15 +56,15 @@
 
   **Реализация C:** [crypto_box.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-85)
 
-  Источник: [crypto_box.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L163) · [crypto_box.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box.c#L85)
+  Источник: [crypto_box.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-163) · [Адаптер LMX: crypto.lm2:4548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4548) · [crypto_box.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-85)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_25341e770e5b0e77).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L4381)
+- [`crypto\crypto_box_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L3955)
 
-  **Форма вызова [`crypto_box_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L4381):**
+  **Форма вызова [`crypto_box_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L3955):**
 
   ```lm2
   crypto\libsodium\crypto_box_beforenm(input_k input_pk input_sk)
@@ -72,17 +72,17 @@
 
   **Реализация C:** [crypto_box.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-78)
 
-  Источник: [crypto_box.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L95) · [crypto_box.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box.c#L78)
+  Источник: [crypto_box.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-95) · [Адаптер LMX: crypto.lm2:3943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3943) · [crypto_box.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-78)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_cdf9fa6e3640be40).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7343)
+- [`crypto\crypto_box_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6972)
 
   -- Интерфейс предварительных вычислений --
 
-  **Форма вызова [`crypto_box_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7343):**
+  **Форма вызова [`crypto_box_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6972):**
 
   ```lm2
   crypto\libsodium\crypto_box_beforenmbytes()
@@ -90,15 +90,15 @@
 
   **Реализация C:** [crypto_box.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-23)
 
-  Источник: [crypto_box.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L88) · [crypto_box.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L92)
+  Источник: [crypto_box.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-88) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754) · [crypto_box.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-92) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_96a8fd1c9797f2dc).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7348)
+- [`crypto\crypto_box_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6977)
 
-  **Форма вызова [`crypto_box_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7348):**
+  **Форма вызова [`crypto_box_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6977):**
 
   ```lm2
   crypto\libsodium\crypto_box_boxzerobytes()
@@ -106,15 +106,15 @@
 
   **Реализация C:** [crypto_box.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-41)
 
-  Источник: [crypto_box.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L148)
+  Источник: [crypto_box.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-148) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_90a67baf49fb8edb).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5464)
+- [`crypto\crypto_box_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5040)
 
-  **Форма вызова [`crypto_box_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5464):**
+  **Форма вызова [`crypto_box_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5040):**
 
   ```lm2
   crypto\libsodium\crypto_box_detached(input_c input_mac input_m input_mlen input_n input_pk input_sk)
@@ -122,15 +122,15 @@
 
   **Реализация C:** [crypto_box_easy.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-21)
 
-  Источник: [crypto_box.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L73) · [crypto_box_easy.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box_easy.c#L21)
+  Источник: [crypto_box.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-73) · [Адаптер LMX: crypto.lm2:5005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5005) · [crypto_box_easy.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-21)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_84443439cbccdad9).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5525)
+- [`crypto\crypto_box_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5101)
 
-  **Форма вызова [`crypto_box_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5525):**
+  **Форма вызова [`crypto_box_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5101):**
 
   ```lm2
   crypto\libsodium\crypto_box_detached_afternm(input_c input_mac input_m input_mlen input_n input_k)
@@ -138,15 +138,15 @@
 
   **Реализация C:** [crypto_box_easy.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-13)
 
-  Источник: [crypto_box.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L111) · [crypto_box_easy.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box_easy.c#L13)
+  Источник: [crypto_box.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-111) · [Адаптер LMX: crypto.lm2:5071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5071) · [crypto_box_easy.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ef569d53e6e290da).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4905)
+- [`crypto\crypto_box_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4480)
 
-  **Форма вызова [`crypto_box_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4905):**
+  **Форма вызова [`crypto_box_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4480):**
 
   ```lm2
   crypto\libsodium\crypto_box_easy(input_c input_m input_mlen input_n input_pk input_sk)
@@ -154,15 +154,15 @@
 
   **Реализация C:** [crypto_box_easy.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-52)
 
-  Источник: [crypto_box.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L61) · [crypto_box_easy.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box_easy.c#L52)
+  Источник: [crypto_box.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-61) · [Адаптер LMX: crypto.lm2:4423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4423) · [crypto_box_easy.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-52)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_61dfce327634c93c).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5021)
+- [`crypto\crypto_box_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4596)
 
-  **Форма вызова [`crypto_box_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5021):**
+  **Форма вызова [`crypto_box_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4596):**
 
   ```lm2
   crypto\libsodium\crypto_box_easy_afternm(input_c input_m input_mlen input_n input_k)
@@ -170,15 +170,15 @@
 
   **Реализация C:** [crypto_box_easy.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-40)
 
-  Источник: [crypto_box.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L100) · [crypto_box_easy.c:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box_easy.c#L40)
+  Источник: [crypto_box.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-100) · [Адаптер LMX: crypto.lm2:4548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4548) · [crypto_box_easy.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-40)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_fb36dd3c87632f7d).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8995)
+- [`crypto\crypto_box_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8624)
 
-  **Форма вызова [`crypto_box_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8995):**
+  **Форма вызова [`crypto_box_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8624):**
 
   ```lm2
   crypto\libsodium\crypto_box_keypair(input_pk input_sk)
@@ -186,15 +186,15 @@
 
   **Реализация C:** [crypto_box.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-72)
 
-  Источник: [crypto_box.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L57) · [crypto_box.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box.c#L72)
+  Источник: [crypto_box.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:8599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8599) · [crypto_box.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-72)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8880c0e4885b1f72).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7439)
+- [`crypto\crypto_box_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7068)
 
-  **Форма вызова [`crypto_box_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7439):**
+  **Форма вызова [`crypto_box_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7068):**
 
   ```lm2
   crypto\libsodium\crypto_box_macbytes()
@@ -202,15 +202,15 @@
 
   **Реализация C:** [crypto_box.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-47)
 
-  Источник: [crypto_box.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L41)
+  Источник: [crypto_box.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5677616029ea101c).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7444)
+- [`crypto\crypto_box_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7073)
 
-  **Форма вызова [`crypto_box_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7444):**
+  **Форма вызова [`crypto_box_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7073):**
 
   ```lm2
   crypto\libsodium\crypto_box_messagebytes_max()
@@ -218,15 +218,15 @@
 
   **Реализация C:** [crypto_box.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-53)
 
-  Источник: [crypto_box.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L45)
+  Источник: [crypto_box.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-45) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_040b59364b040e34).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7449)
+- [`crypto\crypto_box_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7078)
 
-  **Форма вызова [`crypto_box_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7449):**
+  **Форма вызова [`crypto_box_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7078):**
 
   ```lm2
   crypto\libsodium\crypto_box_noncebytes()
@@ -234,15 +234,15 @@
 
   **Реализация C:** [crypto_box.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-29)
 
-  Источник: [crypto_box.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L37)
+  Источник: [crypto_box.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-37) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_680d0db8ab601f4e).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_open`](../../docs/core_catalog/bindings/crypto.lm2#L4955)
+- [`crypto\crypto_box_open`](../../docs/core_catalog/bindings/crypto.lm2#L4530)
 
-  **Форма вызова [`crypto_box_open`](../../docs/core_catalog/bindings/crypto.lm2#L4955):**
+  **Форма вызова [`crypto_box_open`](../../docs/core_catalog/bindings/crypto.lm2#L4530):**
 
   ```lm2
   crypto\libsodium\crypto_box_open(input_m input_c input_clen input_n input_pk input_sk)
@@ -250,15 +250,15 @@
 
   **Реализация C:** [crypto_box.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-109)
 
-  Источник: [crypto_box.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L157) · [crypto_box.c:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box.c#L109)
+  Источник: [crypto_box.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-157) · [Адаптер LMX: crypto.lm2:4484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4484) · [crypto_box.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ede653abf675cd3e).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_open_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5192)
+- [`crypto\crypto_box_open_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4767)
 
-  **Форма вызова [`crypto_box_open_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5192):**
+  **Форма вызова [`crypto_box_open_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4767):**
 
   ```lm2
   crypto\libsodium\crypto_box_open_afternm(input_m input_c input_clen input_n input_k)
@@ -266,15 +266,15 @@
 
   **Реализация C:** [crypto_box.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-93)
 
-  Источник: [crypto_box.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L168) · [crypto_box.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box.c#L93)
+  Источник: [crypto_box.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-168) · [Адаптер LMX: crypto.lm2:4728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4728) · [crypto_box.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-93)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e599498ea4abe2aa).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4688)
+- [`crypto\crypto_box_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4263)
 
-  **Форма вызова [`crypto_box_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4688):**
+  **Форма вызова [`crypto_box_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4263):**
 
   ```lm2
   crypto\libsodium\crypto_box_open_detached(input_m input_c input_mac input_clen input_n input_pk input_sk)
@@ -282,15 +282,15 @@
 
   **Реализация C:** [crypto_box_easy.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-74)
 
-  Источник: [crypto_box.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L80) · [crypto_box_easy.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box_easy.c#L74)
+  Источник: [crypto_box.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-80) · [Адаптер LMX: crypto.lm2:4229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4229) · [crypto_box_easy.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-74)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_23c0782bfa09636a).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_open_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4625)
+- [`crypto\crypto_box_open_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4200)
 
-  **Форма вызова [`crypto_box_open_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4625):**
+  **Форма вызова [`crypto_box_open_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4200):**
 
   ```lm2
   crypto\libsodium\crypto_box_open_detached_afternm(input_m input_c input_mac input_clen input_n input_k)
@@ -298,15 +298,15 @@
 
   **Реализация C:** [crypto_box_easy.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-64)
 
-  Источник: [crypto_box.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L117) · [crypto_box_easy.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box_easy.c#L64)
+  Источник: [crypto_box.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-117) · [Адаптер LMX: crypto.lm2:4171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4171) · [crypto_box_easy.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-64)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d89f88b5f169fb6a).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4968)
+- [`crypto\crypto_box_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4543)
 
-  **Форма вызова [`crypto_box_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4968):**
+  **Форма вызова [`crypto_box_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4543):**
 
   ```lm2
   crypto\libsodium\crypto_box_open_easy(input_m input_c input_clen input_n input_pk input_sk)
@@ -314,15 +314,15 @@
 
   **Реализация C:** [crypto_box_easy.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-105)
 
-  Источник: [crypto_box.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L67) · [crypto_box_easy.c:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box_easy.c#L105)
+  Источник: [crypto_box.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-67) · [Адаптер LMX: crypto.lm2:4484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4484) · [crypto_box_easy.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-105)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_1a2749c1c87cd27d).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_open_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5203)
+- [`crypto\crypto_box_open_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4778)
 
-  **Форма вызова [`crypto_box_open_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5203):**
+  **Форма вызова [`crypto_box_open_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4778):**
 
   ```lm2
   crypto\libsodium\crypto_box_open_easy_afternm(input_m input_c input_clen input_n input_k)
@@ -330,15 +330,15 @@
 
   **Реализация C:** [crypto_box_easy.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-92)
 
-  Источник: [crypto_box.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L105) · [crypto_box_easy.c:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box_easy.c#L92)
+  Источник: [crypto_box.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-105) · [Адаптер LMX: crypto.lm2:4728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4728) · [crypto_box_easy.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-92)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e72706bb6d951477).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7004)
+- [`crypto\crypto_box_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6633)
 
-  **Форма вызова [`crypto_box_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7004):**
+  **Форма вызова [`crypto_box_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6633):**
 
   ```lm2
   crypto\libsodium\crypto_box_primitive()
@@ -346,15 +346,15 @@
 
   **Реализация C:** [crypto_box.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-59)
 
-  Источник: [crypto_box.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L49)
+  Источник: [crypto_box.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-49) · [Адаптер LMX: crypto.lm2:6623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6623)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_63329f1af3265a81).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7454)
+- [`crypto\crypto_box_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7083)
 
-  **Форма вызова [`crypto_box_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7454):**
+  **Форма вызова [`crypto_box_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7083):**
 
   ```lm2
   crypto\libsodium\crypto_box_publickeybytes()
@@ -362,15 +362,15 @@
 
   **Реализация C:** [crypto_box.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-11)
 
-  Источник: [crypto_box.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L29)
+  Источник: [crypto_box.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_96d992bdc4473110).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_seal`](../../docs/core_catalog/bindings/crypto.lm2#L4754)
+- [`crypto\crypto_box_seal`](../../docs/core_catalog/bindings/crypto.lm2#L4329)
 
-  **Форма вызова [`crypto_box_seal`](../../docs/core_catalog/bindings/crypto.lm2#L4754):**
+  **Форма вызова [`crypto_box_seal`](../../docs/core_catalog/bindings/crypto.lm2#L4329):**
 
   ```lm2
   crypto\libsodium\crypto_box_seal(input_c input_m input_mlen input_pk)
@@ -378,15 +378,15 @@
 
   **Реализация C:** [crypto_box_seal.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_seal.c&lang=ru#line-25)
 
-  Источник: [crypto_box.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L130)
+  Источник: [crypto_box.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-130) · [Адаптер LMX: crypto.lm2:4310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4310)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_4f90dc5fe63b38a0).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_seal_open`](../../docs/core_catalog/bindings/crypto.lm2#L5273)
+- [`crypto\crypto_box_seal_open`](../../docs/core_catalog/bindings/crypto.lm2#L4848)
 
-  **Форма вызова [`crypto_box_seal_open`](../../docs/core_catalog/bindings/crypto.lm2#L5273):**
+  **Форма вызова [`crypto_box_seal_open`](../../docs/core_catalog/bindings/crypto.lm2#L4848):**
 
   ```lm2
   crypto\libsodium\crypto_box_seal_open(input_m input_c input_clen input_pk input_sk)
@@ -394,17 +394,17 @@
 
   **Реализация C:** [crypto_box_seal.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_seal.c&lang=ru#line-49)
 
-  Источник: [crypto_box.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L135)
+  Источник: [crypto_box.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-135) · [Адаптер LMX: crypto.lm2:4826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4826)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e770a2403075e51c).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_sealbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7460)
+- [`crypto\crypto_box_sealbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7089)
 
   -- Эфемерный интерфейс SK --
 
-  **Форма вызова [`crypto_box_sealbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7460):**
+  **Форма вызова [`crypto_box_sealbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7089):**
 
   ```lm2
   crypto\libsodium\crypto_box_sealbytes()
@@ -424,15 +424,15 @@
 
   **Реализация C:** [crypto_box_seal.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_seal.c&lang=ru#line-67)
 
-  Источник: [crypto_box.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L123) · [crypto_box.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L127)
+  Источник: [crypto_box.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-123) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754) · [crypto_box.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-127) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_39d9f51ab3f8ce99).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7465)
+- [`crypto\crypto_box_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7094)
 
-  **Форма вызова [`crypto_box_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7465):**
+  **Форма вызова [`crypto_box_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7094):**
 
   ```lm2
   crypto\libsodium\crypto_box_secretkeybytes()
@@ -440,15 +440,15 @@
 
   **Реализация C:** [crypto_box.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-17)
 
-  Источник: [crypto_box.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L33)
+  Источник: [crypto_box.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d73c82280fd71d0d).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5403)
+- [`crypto\crypto_box_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4979)
 
-  **Форма вызова [`crypto_box_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5403):**
+  **Форма вызова [`crypto_box_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4979):**
 
   ```lm2
   crypto\libsodium\crypto_box_seed_keypair(input_pk input_sk input_seed)
@@ -456,15 +456,15 @@
 
   **Реализация C:** [crypto_box.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-65)
 
-  Источник: [crypto_box.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L52) · [crypto_box.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_box/crypto_box.c#L65)
+  Источник: [crypto_box.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:4947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4947) · [crypto_box.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-65)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d9e73ef4971ef6e6).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7470)
+- [`crypto\crypto_box_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7099)
 
-  **Форма вызова [`crypto_box_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7470):**
+  **Форма вызова [`crypto_box_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7099):**
 
   ```lm2
   crypto\libsodium\crypto_box_seedbytes()
@@ -472,17 +472,17 @@
 
   **Реализация C:** [crypto_box.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-5)
 
-  Источник: [crypto_box.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L25)
+  Источник: [crypto_box.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_604567f425eeb66d).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_box_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7476)
+- [`crypto\crypto_box_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7105)
 
   -- Интерфейс совместимости с NaCl ; Требует заполнения -
 
-  **Форма вызова [`crypto_box_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7476):**
+  **Форма вызова [`crypto_box_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7105):**
 
   ```lm2
   crypto\libsodium\crypto_box_zerobytes()
@@ -490,7 +490,7 @@
 
   **Реализация C:** [crypto_box.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-35)
 
-  Источник: [crypto_box.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L140) · [crypto_box.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_box.h#L144)
+  Источник: [crypto_box.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-140) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754) · [crypto_box.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-144) · [Адаптер LMX: crypto.lm2:6754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6754)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_91a7712d6e64cd44).
 
@@ -510,14 +510,14 @@
 | `p`, `end`, `start`, `items`, `pkcs7`, `buflen` | ASN.1-разбор продвигает `*p` к `end`; запись открытого ключа идёт назад от `*p` до границы `start`. `items` получает диагностические поля ключа. `pkcs7` — объект SignedData, `buflen` — длина его DER-входа. |
 | `input_length`, `output_size`, `output_length`, `salt`, `salt_length` | PSA получает вход длиной `input_length`, выход ёмкостью `output_size` и записывает размер в `output_length`, всё в байтах. Для RSA-OAEP `salt` — необязательная метка длиной `salt_length`; PKCS#1 v1.5 её не использует. |
 
-- [`crypto\mbedtls_pk_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L15239)
+- [`crypto\mbedtls_pk_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L13965)
 
   Сообщите, может ли context выполнять операцию, заданную type
 
   **Результат:** 1, если context может выполнять операции с данным type.
   0, если context не может выполнять операции с данным type. Это всегда относится к context, который был инициализирован, но не настроен, или был очищен с помощью mbedtls_pk_free().
 
-  **Форма вызова [`mbedtls_pk_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L15239):**
+  **Форма вызова [`mbedtls_pk_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L13965):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_can_do(input_ctx input_type)
@@ -532,20 +532,20 @@
 
   **Реализация C:** [pk.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-252)
 
-  Источник: [pk.c:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L249) · [pk.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L447)
+  Источник: [pk.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-249) · [pk.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-447) · [Адаптер LMX: crypto.lm2:13954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13954)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2b95ea5e89daa5c9).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_can_do_ext`](../../docs/core_catalog/bindings/crypto.lm2#L15260)
+- [`crypto\mbedtls_pk_can_do_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13986)
 
   Сообщите, может ли context выполнить операцию, заданную алгоритмом PSA.
 
   **Результат:** 1, если context может выполнять операции с данным type.
   0, если context не может выполнять операции с данным type, для неразрешенных алгоритмов и flag использования или для context, который был инициализирован, но не настроен или был очищен с помощью mbedtls_pk_free().
 
-  **Форма вызова [`mbedtls_pk_can_do_ext`](../../docs/core_catalog/bindings/crypto.lm2#L15260):**
+  **Форма вызова [`mbedtls_pk_can_do_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13986):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_can_do_ext(input_ctx input_alg input_usage)
@@ -562,13 +562,13 @@
 
   **Реализация C:** [pk.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-268)
 
-  Источник: [pk.c:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L265) · [pk.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L462)
+  Источник: [pk.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-265) · [pk.h:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-462) · [Адаптер LMX: crypto.lm2:13970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13970)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d49b80fdecf3b50f).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_check_pair`](../../docs/core_catalog/bindings/crypto.lm2#L15307)
+- [`crypto\mbedtls_pk_check_pair`](../../docs/core_catalog/bindings/crypto.lm2#L14033)
 
   Проверьте, совпадает ли пара открытого и закрытого ключей.
 
@@ -577,7 +577,7 @@
   #MBEDTLS_ERR_PK_BAD_INPUT_DATA, если context недействителен.
   Другое ненулевое значение, если ключи не совпадают.
 
-  **Форма вызова [`mbedtls_pk_check_pair`](../../docs/core_catalog/bindings/crypto.lm2#L15307):**
+  **Форма вызова [`mbedtls_pk_check_pair`](../../docs/core_catalog/bindings/crypto.lm2#L14033):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_check_pair(input_pub input_prv input_f_rng input_p_rng)
@@ -585,20 +585,20 @@
 
   **Реализация C:** [pk.c:1513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1513)
 
-  Источник: [pk.h:985](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L985) · [pk.h:999](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L999)
+  Источник: [pk.h:985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-985) · [Адаптер LMX: crypto.lm2:14018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14018) · [pk.h:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-999) · [Адаптер LMX: crypto.lm2:14018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14018)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8107234d0d1b37ec).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_copy_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L13912)
+- [`crypto\mbedtls_pk_copy_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L12637)
 
   Создайте context PK, начиная с ключа, хранящегося в PSA. Этот ключ: - должен быть экспортируемым и - должен быть key pair RSA или EC или public key (FFDH не поддерживается в PK).
 
   **Результат:** 0 об успехе.
   #MBEDTLS_ERR_PK_BAD_INPUT_DATA в случае, если предоставленные входные parameter неверны.
 
-  **Форма вызова [`mbedtls_pk_copy_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L13912):**
+  **Форма вызова [`mbedtls_pk_copy_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L12637):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_copy_from_psa(input_key_id input_pk)
@@ -623,20 +623,20 @@
 
   **Реализация C:** [pk.c:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1076)
 
-  Источник: [pk.h:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L654) · [pk.h:688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L688)
+  Источник: [pk.h:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-654) · [Адаптер LMX: crypto.lm2:12627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12627) · [pk.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-688) · [Адаптер LMX: crypto.lm2:12627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12627)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_93031c841a29fd03).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_copy_public_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L13920)
+- [`crypto\mbedtls_pk_copy_public_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L12645)
 
   Создайте context PK для public key ключа PSA.
 
   **Результат:** 0 об успехе.
   MBEDTLS_ERR_PK_BAD_INPUT_DATA в случае, если предоставленные входные parameter неверны.
 
-  **Форма вызова [`mbedtls_pk_copy_public_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L13920):**
+  **Форма вызова [`mbedtls_pk_copy_public_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L12645):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_copy_public_from_psa(input_key_id input_pk)
@@ -661,19 +661,19 @@
 
   **Реализация C:** [pk.c:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1082)
 
-  Источник: [pk.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L690) · [pk.h:721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L721)
+  Источник: [pk.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-690) · [Адаптер LMX: crypto.lm2:12627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12627) · [pk.h:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-721) · [Адаптер LMX: crypto.lm2:12627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12627)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7d04346454d8f90b).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_debug`](../../docs/core_catalog/bindings/crypto.lm2#L15343)
+- [`crypto\mbedtls_pk_debug`](../../docs/core_catalog/bindings/crypto.lm2#L14069)
 
   Экспорт отладочной информации
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_PK_BAD_INPUT_DATA
 
-  **Форма вызова [`mbedtls_pk_debug`](../../docs/core_catalog/bindings/crypto.lm2#L15343):**
+  **Форма вызова [`mbedtls_pk_debug`](../../docs/core_catalog/bindings/crypto.lm2#L14069):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_debug(input_ctx input_items)
@@ -681,19 +681,19 @@
 
   **Реализация C:** [pk.c:1564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1564)
 
-  Источник: [pk.h:1004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1004) · [pk.h:1012](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1012)
+  Источник: [pk.h:1004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1004) · [Адаптер LMX: crypto.lm2:14060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14060) · [pk.h:1012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1012) · [Адаптер LMX: crypto.lm2:14060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14060)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ec512e73bd701ac8).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L20032)
+- [`crypto\mbedtls_pk_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L18758)
 
   Расшифруйте сообщение (включая заполнение, если необходимо).
 
   **Результат:** 0 в случае успеха или конкретный error code.
 
-  **Форма вызова [`mbedtls_pk_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L20032):**
+  **Форма вызова [`mbedtls_pk_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L18758):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_decrypt(input_ctx input_input input_ilen input_output input_olen input_osize input_f_rng input_p_rng)
@@ -710,19 +710,19 @@
 
   **Реализация C:** [pk.c:1473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1473)
 
-  Источник: [pk.h:930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L930) · [pk.h:954](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L954)
+  Источник: [pk.h:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-930) · [Адаптер LMX: crypto.lm2:18737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18737) · [pk.h:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-954) · [Адаптер LMX: crypto.lm2:18737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18737)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9d8ffe3657dabed3).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_ec`](../../docs/core_catalog/bindings/crypto.lm2#L11175)
+- [`crypto\mbedtls_pk_ec`](../../docs/core_catalog/bindings/crypto.lm2#L10079)
 
   Быстрый доступ к context EC внутри context PK.
 
   **Результат:** Внутренний context EC, содержащийся в context PK или NULL.
 
-  **Форма вызова [`mbedtls_pk_ec`](../../docs/core_catalog/bindings/crypto.lm2#L11175):**
+  **Форма вызова [`mbedtls_pk_ec`](../../docs/core_catalog/bindings/crypto.lm2#L10079):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_ec(input_pk)
@@ -738,21 +738,21 @@
 
   </details>
 
-  **Реализация в заголовке:** [pk.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1067)
+  **Реализация в заголовке:** [pk.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1067) · [Адаптер LMX: crypto.lm2:10071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10071)
 
-  Источник: [pk.h:1056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1056) · [pk.h:1067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1067)
+  Источник: [pk.h:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1056) · [Адаптер LMX: crypto.lm2:10071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10071) · [pk.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1067) · [Адаптер LMX: crypto.lm2:10071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10071)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d08ecb10caa4cdd2).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L20046)
+- [`crypto\mbedtls_pk_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L18772)
 
   Зашифровать сообщение (включая заполнение, если необходимо).
 
   **Результат:** 0 в случае успеха или конкретный error code.
 
-  **Форма вызова [`mbedtls_pk_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L20046):**
+  **Форма вызова [`mbedtls_pk_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L18772):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_encrypt(input_ctx input_input input_ilen input_output input_olen input_osize input_f_rng input_p_rng)
@@ -769,17 +769,17 @@
 
   **Реализация C:** [pk.c:1493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1493)
 
-  Источник: [pk.h:959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L959) · [pk.h:980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L980)
+  Источник: [pk.h:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-959) · [Адаптер LMX: crypto.lm2:18737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18737) · [pk.h:980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-980) · [Адаптер LMX: crypto.lm2:18737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18737)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2d9cf6c8f299b4cf).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_free`](../../docs/core_catalog/bindings/crypto.lm2#L25035)
+- [`crypto\mbedtls_pk_free`](../../docs/core_catalog/bindings/crypto.lm2#L23803)
 
   Освободите компоненты #mbedtls_pk_context.
 
-  **Форма вызова [`mbedtls_pk_free`](../../docs/core_catalog/bindings/crypto.lm2#L25035):**
+  **Форма вызова [`mbedtls_pk_free`](../../docs/core_catalog/bindings/crypto.lm2#L23803):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_free(input_ctx)
@@ -796,19 +796,19 @@
 
   **Реализация C:** [pk.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-84)
 
-  Источник: [pk.c:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L81) · [pk.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L315)
+  Источник: [pk.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-81) · [pk.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-315) · [Адаптер LMX: crypto.lm2:23797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23797)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a5ab55270d7d5500).
 
   **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L24143)
+- [`crypto\mbedtls_pk_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L22909)
 
   Получить размер в bit базового ключа
 
   **Результат:** Размер ключа в bit или 0 в случае ошибки.
 
-  **Форма вызова [`mbedtls_pk_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L24143):**
+  **Форма вызова [`mbedtls_pk_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L22909):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_get_bitlen(input_ctx)
@@ -823,19 +823,19 @@
 
   **Реализация C:** [pk.c:1550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1550)
 
-  Источник: [pk.c:1547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L1547) · [pk.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L426)
+  Источник: [pk.c:1547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1547) · [pk.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-426) · [Адаптер LMX: crypto.lm2:22902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22902)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f35c66358fa8b2fe).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L24150)
+- [`crypto\mbedtls_pk_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L22916)
 
   Получить длину в byte базового ключа
 
   **Результат:** Длина ключа в byte или 0 в случае ошибки.
 
-  **Форма вызова [`mbedtls_pk_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L24150):**
+  **Форма вызова [`mbedtls_pk_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L22916):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_get_len(input_ctx)
@@ -853,21 +853,21 @@
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-  **Реализация в заголовке:** [pk.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-442)
+  **Реализация в заголовке:** [pk.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-442) · [Адаптер LMX: crypto.lm2:22902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22902)
 
-  Источник: [pk.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L435) · [pk.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L442)
+  Источник: [pk.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-435) · [Адаптер LMX: crypto.lm2:22902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22902) · [pk.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-442) · [Адаптер LMX: crypto.lm2:22902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22902)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0c98c202987af0aa).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L24121)
+- [`crypto\mbedtls_pk_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L22887)
 
   Доступ к имени type
 
   **Результат:** Введите имя в случае успеха или "invalid PK".
 
-  **Форма вызова [`mbedtls_pk_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L24121):**
+  **Форма вызова [`mbedtls_pk_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L22887):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_get_name(input_ctx)
@@ -882,20 +882,20 @@
 
   **Реализация C:** [pk.c:1581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1581)
 
-  Источник: [pk.c:1578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L1578) · [pk.h:1014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1014)
+  Источник: [pk.c:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1578) · [pk.h:1014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1014) · [Адаптер LMX: crypto.lm2:22880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22880)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_31bfe5f6d6318b19).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_get_psa_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L15287)
+- [`crypto\mbedtls_pk_get_psa_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L14013)
 
   Определите допустимые атрибуты PSA, которые можно использовать для импорта ключа в PSA.
 
   **Результат:** 0 об успехе.
   #MBEDTLS_ERR_PK_TYPE_MISMATCH, если `pk` не содержит ключ type, указанного в `attributes.`. Другой error code при других сбоях.
 
-  **Форма вызова [`mbedtls_pk_get_psa_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L15287):**
+  **Форма вызова [`mbedtls_pk_get_psa_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L14013):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_get_psa_attributes(input_pk input_usage input_attributes)
@@ -955,20 +955,20 @@
 
   **Реализация C:** [pk.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-425)
 
-  Источник: [pk.h:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L494) · [pk.h:603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L603)
+  Источник: [pk.h:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-494) · [Адаптер LMX: crypto.lm2:13991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13991) · [pk.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-603) · [Адаптер LMX: crypto.lm2:13991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13991)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a50e63960ac5933d).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L24132)
+- [`crypto\mbedtls_pk_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L22898)
 
   Получить type ключа
 
   **Результат:** Напечатайте об успехе.
   #MBEDTLS_PK_NONE для context, который не настроен.
 
-  **Форма вызова [`mbedtls_pk_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L24132):**
+  **Форма вызова [`mbedtls_pk_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L22898):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_get_type(input_ctx)
@@ -983,20 +983,20 @@
 
   **Реализация C:** [pk.c:1593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1593)
 
-  Источник: [pk.c:1590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L1590) · [pk.h:1023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1023)
+  Источник: [pk.c:1590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1590) · [pk.h:1023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1023) · [Адаптер LMX: crypto.lm2:22891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22891)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6fa96dfead3d1562).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_import_into_psa`](../../docs/core_catalog/bindings/crypto.lm2#L15329)
+- [`crypto\mbedtls_pk_import_into_psa`](../../docs/core_catalog/bindings/crypto.lm2#L14055)
 
   Импортируйте ключ в хранилище ключей PSA.
 
   **Результат:** 0 об успехе.
   #MBEDTLS_ERR_PK_TYPE_MISMATCH, если `pk` не содержит ключ type, указанного в `attributes.`. Другой error code при других сбоях.
 
-  **Форма вызова [`mbedtls_pk_import_into_psa`](../../docs/core_catalog/bindings/crypto.lm2#L15329):**
+  **Форма вызова [`mbedtls_pk_import_into_psa`](../../docs/core_catalog/bindings/crypto.lm2#L14055):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_import_into_psa(input_pk input_attributes input_key_id)
@@ -1024,19 +1024,19 @@
 
   **Реализация C:** [pk.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-895)
 
-  Источник: [pk.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L607) · [pk.h:650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L650)
+  Источник: [pk.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-607) · [Адаптер LMX: crypto.lm2:14038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14038) · [pk.h:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-650) · [Адаптер LMX: crypto.lm2:14038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14038)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_da3f0c10419d964a).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L12448)
+- [`crypto\mbedtls_pk_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L11133)
 
   Возвращаемая информация, связанная с данным type PK.
 
   **Результат:** Информация PK, связанная с type, или NULL, если она не найдена.
 
-  **Форма вызова [`mbedtls_pk_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L12448):**
+  **Форма вызова [`mbedtls_pk_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L11133):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_info_from_type(input_pk_type)
@@ -1051,17 +1051,17 @@
 
   **Реализация C:** [pk.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-135)
 
-  Источник: [pk.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L132) · [pk.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L298)
+  Источник: [pk.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-132) · [pk.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-298) · [Адаптер LMX: crypto.lm2:11126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11126)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_bf6c4de3bd09274a).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_init`](../../docs/core_catalog/bindings/crypto.lm2#L25041)
+- [`crypto\mbedtls_pk_init`](../../docs/core_catalog/bindings/crypto.lm2#L23809)
 
   Инициализируйте #mbedtls_pk_context (как NONE).
 
-  **Форма вызова [`mbedtls_pk_init`](../../docs/core_catalog/bindings/crypto.lm2#L25041):**
+  **Форма вызова [`mbedtls_pk_init`](../../docs/core_catalog/bindings/crypto.lm2#L23809):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_init(input_ctx)
@@ -1076,19 +1076,19 @@
 
   **Реализация C:** [pk.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-66)
 
-  Источник: [pk.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L63) · [pk.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L307)
+  Источник: [pk.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-63) · [pk.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-307) · [Адаптер LMX: crypto.lm2:23797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23797)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8546f429adf56f98).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_parse_key`](../../docs/core_catalog/bindings/crypto.lm2#L20006)
+- [`crypto\mbedtls_pk_parse_key`](../../docs/core_catalog/bindings/crypto.lm2#L18732)
 
   Разобрать private key в format PEM или DER.
 
   **Результат:** 0 в случае успеха или конкретный error code PK или PEM.
 
-  **Форма вызова [`mbedtls_pk_parse_key`](../../docs/core_catalog/bindings/crypto.lm2#L20006):**
+  **Форма вызова [`mbedtls_pk_parse_key`](../../docs/core_catalog/bindings/crypto.lm2#L18732):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_parse_key(input_ctx input_key input_keylen input_pwd input_pwdlen input_f_rng input_p_rng)
@@ -1107,19 +1107,19 @@
 
   **Реализация C:** [pkparse.c:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkparse.c&lang=ru#line-973)
 
-  Источник: [pk.h:1082](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1082) · [pk.h:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1116)
+  Источник: [pk.h:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1082) · [Адаптер LMX: crypto.lm2:18709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18709) · [pk.h:1116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1116) · [Адаптер LMX: crypto.lm2:18709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18709)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7a609588ee961337).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_parse_keyfile`](../../docs/core_catalog/bindings/crypto.lm2#L19944)
+- [`crypto\mbedtls_pk_parse_keyfile`](../../docs/core_catalog/bindings/crypto.lm2#L18670)
 
   Загрузить и проанализировать private key
 
   **Результат:** 0 в случае успеха или конкретный error code PK или PEM.
 
-  **Форма вызова [`mbedtls_pk_parse_keyfile`](../../docs/core_catalog/bindings/crypto.lm2#L19944):**
+  **Форма вызова [`mbedtls_pk_parse_keyfile`](../../docs/core_catalog/bindings/crypto.lm2#L18670):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_parse_keyfile(input_ctx input_path input_password input_f_rng input_p_rng)
@@ -1138,19 +1138,19 @@
 
   **Реализация C:** [pkparse.c:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkparse.c&lang=ru#line-1347)
 
-  Источник: [pk.h:1155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1155) · [pk.h:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1181)
+  Источник: [pk.h:1155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1155) · [Адаптер LMX: crypto.lm2:18653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18653) · [pk.h:1181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1181) · [Адаптер LMX: crypto.lm2:18653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18653)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_254dfd4c6ae848c3).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_parse_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L19978)
+- [`crypto\mbedtls_pk_parse_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L18704)
 
   Разобрать public key в format PEM или DER.
 
   **Результат:** 0 в случае успеха или конкретный error code PK или PEM.
 
-  **Форма вызова [`mbedtls_pk_parse_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L19978):**
+  **Форма вызова [`mbedtls_pk_parse_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L18704):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_parse_public_key(input_ctx input_key input_keylen)
@@ -1173,19 +1173,19 @@
 
   **Реализация C:** [pkparse.c:1180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkparse.c&lang=ru#line-1180)
 
-  Источник: [pkparse.c:1177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pkparse.c#L1177) · [pk.h:1122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1122)
+  Источник: [pkparse.c:1177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkparse.c&lang=ru#line-1177) · [pk.h:1122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1122) · [Адаптер LMX: crypto.lm2:18691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18691)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a641d8fd4ac8cb84).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_parse_public_keyfile`](../../docs/core_catalog/bindings/crypto.lm2#L19922)
+- [`crypto\mbedtls_pk_parse_public_keyfile`](../../docs/core_catalog/bindings/crypto.lm2#L18648)
 
   Загрузить и проанализировать public key
 
   **Результат:** 0 в случае успеха или конкретный error code PK или PEM.
 
-  **Форма вызова [`mbedtls_pk_parse_public_keyfile`](../../docs/core_catalog/bindings/crypto.lm2#L19922):**
+  **Форма вызова [`mbedtls_pk_parse_public_keyfile`](../../docs/core_catalog/bindings/crypto.lm2#L18648):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_parse_public_keyfile(input_ctx input_path)
@@ -1202,19 +1202,19 @@
 
   **Реализация C:** [pkparse.c:1374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkparse.c&lang=ru#line-1374)
 
-  Источник: [pk.h:1186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1186) · [pk.h:1202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1202)
+  Источник: [pk.h:1186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1186) · [Адаптер LMX: crypto.lm2:18639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18639) · [pk.h:1202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1202) · [Адаптер LMX: crypto.lm2:18639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18639)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_32125b301ff6ecb8).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_parse_subpubkey`](../../docs/core_catalog/bindings/crypto.lm2#L22812)
+- [`crypto\mbedtls_pk_parse_subpubkey`](../../docs/core_catalog/bindings/crypto.lm2#L21538)
 
   Разбор structure SubjectPublicKeyInfo DER
 
   **Результат:** 0 в случае успеха или конкретный error code PK.
 
-  **Форма вызова [`mbedtls_pk_parse_subpubkey`](../../docs/core_catalog/bindings/crypto.lm2#L22812):**
+  **Форма вызова [`mbedtls_pk_parse_subpubkey`](../../docs/core_catalog/bindings/crypto.lm2#L21538):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_parse_subpubkey(input_p input_end input_pk)
@@ -1231,17 +1231,17 @@
 
   **Реализация C:** [pkparse.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkparse.c&lang=ru#line-517)
 
-  Источник: [pkparse.c:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pkparse.c#L512) · [pk.h:1270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1270)
+  Источник: [pkparse.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkparse.c&lang=ru#line-512) · [pk.h:1270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1270) · [Адаптер LMX: crypto.lm2:21527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_308de695d08b630d).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L25052)
+- [`crypto\mbedtls_pk_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L23820)
 
   Освободите компоненты context перезапуска.
 
-  **Форма вызова [`mbedtls_pk_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L25052):**
+  **Форма вызова [`mbedtls_pk_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L23820):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_restart_free(input_ctx)
@@ -1249,17 +1249,17 @@
 
   **Реализация C:** [pk.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-118)
 
-  Источник: [pk.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L337) · [pk.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L343)
+  Источник: [pk.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-337) · [Адаптер LMX: crypto.lm2:23814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23814) · [pk.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-343) · [Адаптер LMX: crypto.lm2:23814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23814)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_25cdef416491fad8).
 
   **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L25058)
+- [`crypto\mbedtls_pk_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L23826)
 
   Инициализировать context перезапуска
 
-  **Форма вызова [`mbedtls_pk_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L25058):**
+  **Форма вызова [`mbedtls_pk_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L23826):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_restart_init(input_ctx)
@@ -1267,19 +1267,19 @@
 
   **Реализация C:** [pk.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-109)
 
-  Источник: [pk.h:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L329) · [pk.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L335)
+  Источник: [pk.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-329) · [Адаптер LMX: crypto.lm2:23814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23814) · [pk.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-335) · [Адаптер LMX: crypto.lm2:23814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23814)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c58c82c36ba84d1c).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_setup`](../../docs/core_catalog/bindings/crypto.lm2#L20194)
+- [`crypto\mbedtls_pk_setup`](../../docs/core_catalog/bindings/crypto.lm2#L18920)
 
   Инициализируйте context PK с предоставленной информацией и выделяйте подконтекст PK для конкретного type.
 
   **Результат:** 0 в случае успеха, MBEDTLS_ERR_PK_BAD_INPUT_DATA в случае неверного ввода, MBEDTLS_ERR_PK_ALLOC_FAILED в случае неудачного выделения.
 
-  **Форма вызова [`mbedtls_pk_setup`](../../docs/core_catalog/bindings/crypto.lm2#L20194):**
+  **Форма вызова [`mbedtls_pk_setup`](../../docs/core_catalog/bindings/crypto.lm2#L18920):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_setup(input_ctx input_info)
@@ -1298,13 +1298,13 @@
 
   **Реализация C:** [pk.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-161)
 
-  Источник: [pk.c:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L158) · [pk.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L346)
+  Источник: [pk.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-158) · [pk.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-346) · [Адаптер LMX: crypto.lm2:18910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18910)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9d64be4ff96709c0).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_setup_opaque`](../../docs/core_catalog/bindings/crypto.lm2#L19960)
+- [`crypto\mbedtls_pk_setup_opaque`](../../docs/core_catalog/bindings/crypto.lm2#L18686)
 
   Инициализируйте context PK, чтобы обернуть ключ PSA.
 
@@ -1313,7 +1313,7 @@
   #MBEDTLS_ERR_PK_FEATURE_UNAVAILABLE, если ключ не является key pair ECC или RSA.
   #MBEDTLS_ERR_PK_ALLOC_FAILED при ошибке выделения.
 
-  **Форма вызова [`mbedtls_pk_setup_opaque`](../../docs/core_catalog/bindings/crypto.lm2#L19960):**
+  **Форма вызова [`mbedtls_pk_setup_opaque`](../../docs/core_catalog/bindings/crypto.lm2#L18686):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_setup_opaque(input_ctx input_key)
@@ -1344,20 +1344,20 @@
 
   **Реализация C:** [pk.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-181)
 
-  Источник: [pk.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L178) · [pk.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L364)
+  Источник: [pk.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-178) · [pk.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-364) · [Адаптер LMX: crypto.lm2:18675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18675)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_32b3db19a789645c).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20096)
+- [`crypto\mbedtls_pk_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18822)
 
   Проверьте подпись (включая дополнение, если необходимо).
 
   **Результат:** 0 в случае успеха (подпись действительна),
   #MBEDTLS_ERR_PK_SIG_LEN_MISMATCH, если в `sig` есть действительная подпись, но ее длина меньше `sig_len`, или указан конкретный error code.
 
-  **Форма вызова [`mbedtls_pk_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20096):**
+  **Форма вызова [`mbedtls_pk_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18822):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_verify(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len)
@@ -1378,13 +1378,13 @@
 
   **Реализация C:** [pk.c:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1187)
 
-  Источник: [pk.c:1184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L1184) · [pk.h:724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L724)
+  Источник: [pk.c:1184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1184) · [pk.h:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-724) · [Адаптер LMX: crypto.lm2:18802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18802)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8d6a590d7bdebf3f).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_verify_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13359)
+- [`crypto\mbedtls_pk_verify_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12084)
 
   Проверьте подпись с опциями. (Включает проверку заполнения в зависимости от type.)
 
@@ -1392,7 +1392,7 @@
   #MBEDTLS_ERR_PK_TYPE_MISMATCH, если context PK нельзя использовать для этого type подписей,
   #MBEDTLS_ERR_PK_SIG_LEN_MISMATCH, если в `sig` есть действительная подпись, но ее длина меньше `sig_len`, или указан конкретный error code.
 
-  **Форма вызова [`mbedtls_pk_verify_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13359):**
+  **Форма вызова [`mbedtls_pk_verify_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12084):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_verify_ext(input_type input_options input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len)
@@ -1414,20 +1414,20 @@
 
   **Реализация C:** [pk.c:1198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1198)
 
-  Источник: [pk.c:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L1195) · [pk.h:784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L784)
+  Источник: [pk.c:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1195) · [pk.h:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-784) · [Адаптер LMX: crypto.lm2:12061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12061)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_68472de8d1629442).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L20071)
+- [`crypto\mbedtls_pk_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L18797)
 
   Перезапускаемая версия `mbedtls_pk_verify`()
 
   **Результат:** См. `mbedtls_pk_verify`() или
   #MBEDTLS_ERR_ECP_IN_PROGRESS, если достигнуто максимальное количество операций: см. `mbedtls_ecp_set_max_ops`().
 
-  **Форма вызова [`mbedtls_pk_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L20071):**
+  **Форма вызова [`mbedtls_pk_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L18797):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_verify_restartable(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len input_rs_ctx)
@@ -1446,19 +1446,19 @@
 
   **Реализация C:** [pk.c:1137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1137)
 
-  Источник: [pk.c:1134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L1134) · [pk.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L758)
+  Источник: [pk.c:1134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1134) · [pk.h:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-758) · [Адаптер LMX: crypto.lm2:18777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18777)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_baf4c1f361578b5c).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_write_key_der`](../../docs/core_catalog/bindings/crypto.lm2#L15360)
+- [`crypto\mbedtls_pk_write_key_der`](../../docs/core_catalog/bindings/crypto.lm2#L14086)
 
   Запишите private key в structure PKCS#1 или SEC1 DER .
 
   **Результат:** длина записываемых данных в случае успеха или конкретный error code
 
-  **Форма вызова [`mbedtls_pk_write_key_der`](../../docs/core_catalog/bindings/crypto.lm2#L15360):**
+  **Форма вызова [`mbedtls_pk_write_key_der`](../../docs/core_catalog/bindings/crypto.lm2#L14086):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_write_key_der(input_ctx input_buf input_size)
@@ -1475,19 +1475,19 @@
 
   **Реализация C:** [pkwrite.c:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkwrite.c&lang=ru#line-514)
 
-  Источник: [pk.h:1207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1207) · [pk.h:1220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1220)
+  Источник: [pk.h:1207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1207) · [Адаптер LMX: crypto.lm2:14074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14074) · [pk.h:1220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1220) · [Адаптер LMX: crypto.lm2:14074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14074)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9aea9817f8491cf2).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_write_key_pem`](../../docs/core_catalog/bindings/crypto.lm2#L15369)
+- [`crypto\mbedtls_pk_write_key_pem`](../../docs/core_catalog/bindings/crypto.lm2#L14095)
 
   Запишите private key в string PKCS#1 или SEC1 PEM .
 
   **Результат:** 0 в случае успеха или конкретный error code.
 
-  **Форма вызова [`mbedtls_pk_write_key_pem`](../../docs/core_catalog/bindings/crypto.lm2#L15369):**
+  **Форма вызова [`mbedtls_pk_write_key_pem`](../../docs/core_catalog/bindings/crypto.lm2#L14095):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_write_key_pem(input_ctx input_buf input_size)
@@ -1495,19 +1495,19 @@
 
   **Реализация C:** [pkwrite.c:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkwrite.c&lang=ru#line-581)
 
-  Источник: [pk.h:1250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1250) · [pk.h:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1260)
+  Источник: [pk.h:1250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1250) · [Адаптер LMX: crypto.lm2:14074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14074) · [pk.h:1260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1260) · [Адаптер LMX: crypto.lm2:14074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14074)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7ffb36a8de4eba15).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_write_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L22955)
+- [`crypto\mbedtls_pk_write_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L21681)
 
   Запишите данные subjectPublicKey в ASN.1 .
 
   **Результат:** написанная длина или отрицательный error code
 
-  **Форма вызова [`mbedtls_pk_write_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L22955):**
+  **Форма вызова [`mbedtls_pk_write_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L21681):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_write_pubkey(input_p input_start input_key)
@@ -1527,19 +1527,19 @@
 
   **Реализация C:** [pkwrite.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkwrite.c&lang=ru#line-421)
 
-  Источник: [pkwrite.c:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pkwrite.c#L418) · [pk.h:1285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1285)
+  Источник: [pkwrite.c:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkwrite.c&lang=ru#line-418) · [pk.h:1285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1285) · [Адаптер LMX: crypto.lm2:21670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21670)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_525201d459a7171a).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_write_pubkey_der`](../../docs/core_catalog/bindings/crypto.lm2#L15379)
+- [`crypto\mbedtls_pk_write_pubkey_der`](../../docs/core_catalog/bindings/crypto.lm2#L14105)
 
   Запишите public key в structure SubjectPublicKeyInfo DER.
 
   **Результат:** длина записываемых данных в случае успеха или конкретный error code
 
-  **Форма вызова [`mbedtls_pk_write_pubkey_der`](../../docs/core_catalog/bindings/crypto.lm2#L15379):**
+  **Форма вызова [`mbedtls_pk_write_pubkey_der`](../../docs/core_catalog/bindings/crypto.lm2#L14105):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_write_pubkey_der(input_ctx input_buf input_size)
@@ -1556,19 +1556,19 @@
 
   **Реализация C:** [pkwrite.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkwrite.c&lang=ru#line-447)
 
-  Источник: [pk.h:1222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1222) · [pk.h:1235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1235)
+  Источник: [pk.h:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1222) · [Адаптер LMX: crypto.lm2:14074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14074) · [pk.h:1235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1235) · [Адаптер LMX: crypto.lm2:14074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14074)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9579e4bee48d51ff).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_write_pubkey_pem`](../../docs/core_catalog/bindings/crypto.lm2#L15388)
+- [`crypto\mbedtls_pk_write_pubkey_pem`](../../docs/core_catalog/bindings/crypto.lm2#L14114)
 
   Запишите public key в string PEM.
 
   **Результат:** 0 в случае успеха или конкретный error code.
 
-  **Форма вызова [`mbedtls_pk_write_pubkey_pem`](../../docs/core_catalog/bindings/crypto.lm2#L15388):**
+  **Форма вызова [`mbedtls_pk_write_pubkey_pem`](../../docs/core_catalog/bindings/crypto.lm2#L14114):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_write_pubkey_pem(input_ctx input_buf input_size)
@@ -1576,17 +1576,17 @@
 
   **Реализация C:** [pkwrite.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkwrite.c&lang=ru#line-554)
 
-  Источник: [pk.h:1238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1238) · [pk.h:1248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1248)
+  Источник: [pk.h:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1238) · [Адаптер LMX: crypto.lm2:14074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14074) · [pk.h:1248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1248) · [Адаптер LMX: crypto.lm2:14074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14074)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e6a89cc11152952a).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pkcs7_free`](../../docs/core_catalog/bindings/crypto.lm2#L25069)
+- [`crypto\mbedtls_pkcs7_free`](../../docs/core_catalog/bindings/crypto.lm2#L23837)
 
   Освободите все данные PKCS #7 и обнулите memory. Сам `pkcs7` не освобождается. Это должен сделать вызывающий абонент.
 
-  **Форма вызова [`mbedtls_pkcs7_free`](../../docs/core_catalog/bindings/crypto.lm2#L25069):**
+  **Форма вызова [`mbedtls_pkcs7_free`](../../docs/core_catalog/bindings/crypto.lm2#L23837):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pkcs7_free(input_pkcs7)
@@ -1601,17 +1601,17 @@
 
   **Реализация C:** [pkcs7.c:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs7.c&lang=ru#line-761)
 
-  Источник: [pkcs7.c:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pkcs7.c#L758) · [pkcs7.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs7.h#L240)
+  Источник: [pkcs7.c:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs7.c&lang=ru#line-758) · [pkcs7.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs7.h&lang=ru#line-240) · [Адаптер LMX: crypto.lm2:23831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23831)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9489ce524b072228).
 
   **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pkcs7_init`](../../docs/core_catalog/bindings/crypto.lm2#L25075)
+- [`crypto\mbedtls_pkcs7_init`](../../docs/core_catalog/bindings/crypto.lm2#L23843)
 
   Инициализируйте structure mbedtls_pkcs7.
 
-  **Форма вызова [`mbedtls_pkcs7_init`](../../docs/core_catalog/bindings/crypto.lm2#L25075):**
+  **Форма вызова [`mbedtls_pkcs7_init`](../../docs/core_catalog/bindings/crypto.lm2#L23843):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pkcs7_init(input_pkcs7)
@@ -1626,20 +1626,20 @@
 
   **Реализация C:** [pkcs7.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs7.c&lang=ru#line-35)
 
-  Источник: [pkcs7.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pkcs7.c#L32) · [pkcs7.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs7.h#L150)
+  Источник: [pkcs7.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs7.c&lang=ru#line-32) · [pkcs7.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs7.h&lang=ru#line-150) · [Адаптер LMX: crypto.lm2:23831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23831)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7748819bca37d704).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pkcs7_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L20211)
+- [`crypto\mbedtls_pkcs7_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L18937)
 
   Разберите отдельную подпись DER в формате PKCS #7.
 
   **Результат:** `mbedtls_pkcs7_type` или `buf`, в случае успеха.
   При ошибке возвращает отрицательный код.
 
-  **Форма вызова [`mbedtls_pkcs7_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L20211):**
+  **Форма вызова [`mbedtls_pkcs7_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L18937):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pkcs7_parse_der(input_pkcs7 input_buf input_buflen)
@@ -1657,13 +1657,13 @@
 
   **Реализация C:** [pkcs7.c:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs7.c&lang=ru#line-553)
 
-  Источник: [pkcs7.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs7.h#L157) · [pkcs7.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs7.h#L173)
+  Источник: [pkcs7.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs7.h&lang=ru#line-157) · [Адаптер LMX: crypto.lm2:18925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18925) · [pkcs7.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs7.h&lang=ru#line-173) · [Адаптер LMX: crypto.lm2:18925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18925)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8bec2419e34e334b).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_asymmetric_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13500)
+- [`crypto\psa_asymmetric_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L12225)
 
   Расшифруйте короткое сообщение с помощью private key.
 
@@ -1685,7 +1685,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Наличие этого кода при ошибке инициализации зависит от реализации.
 
-  **Форма вызова [`psa_asymmetric_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13500):**
+  **Форма вызова [`psa_asymmetric_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L12225):**
 
   ```lm2
   crypto\mbedtls\psa_asymmetric_decrypt(input_key input_alg input_input input_input_length input_salt input_salt_length input_output input_output_size input_output_length)
@@ -1702,13 +1702,13 @@
 
   **Реализация C:** [psa_crypto.c:3515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3515)
 
-  Источник: [crypto.h:3136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3136) · [crypto.h:3197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3197)
+  Источник: [crypto.h:3136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3136) · [Адаптер LMX: crypto.lm2:12190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12190) · [crypto.h:3197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3197) · [Адаптер LMX: crypto.lm2:12190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12190)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3af4f8f0e3a217f1).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_asymmetric_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13527)
+- [`crypto\psa_asymmetric_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L12252)
 
   Зашифруйте короткое сообщение public key.
 
@@ -1729,7 +1729,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Наличие этого кода при ошибке инициализации зависит от реализации.
 
-  **Форма вызова [`psa_asymmetric_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13527):**
+  **Форма вызова [`psa_asymmetric_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L12252):**
 
   ```lm2
   crypto\mbedtls\psa_asymmetric_encrypt(input_key input_alg input_input input_input_length input_salt input_salt_length input_output input_output_size input_output_length)
@@ -1737,7 +1737,7 @@
 
   **Реализация C:** [psa_crypto.c:3456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3456)
 
-  Источник: [crypto.h:3075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3075) · [crypto.h:3126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3126)
+  Источник: [crypto.h:3075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3075) · [Адаптер LMX: crypto.lm2:12190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12190) · [crypto.h:3126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3126) · [Адаптер LMX: crypto.lm2:12190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12190)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_22aaa933232a0d8c).
 
@@ -1758,13 +1758,13 @@
 | `N_len`, `P_len`, `Q_len`, `D_len`, `E_len`, `ilen`, `md_alg`, `pk` | `N_len`…`E_len` — длины входных компонентов при raw-import или ёмкости выходов при raw-export. `ilen` — длина шифруемого сообщения в байтах; `md_alg` выбирает алгоритм проверяемого хеша. `pk` — общий контейнер ключа, из которого получают контекст RSA. |
 | `verbose` | Ненулевое значение включает вывод результатов самопроверки. |
 
-- [`crypto\mbedtls_pk_rsa`](../../docs/core_catalog/bindings/crypto.lm2#L11186)
+- [`crypto\mbedtls_pk_rsa`](../../docs/core_catalog/bindings/crypto.lm2#L10091)
 
   Быстрый доступ к context RSA внутри context PK.
 
   **Результат:** Внутренний context RSA, содержащийся в context PK или NULL.
 
-  **Форма вызова [`mbedtls_pk_rsa`](../../docs/core_catalog/bindings/crypto.lm2#L11186):**
+  **Форма вызова [`mbedtls_pk_rsa`](../../docs/core_catalog/bindings/crypto.lm2#L10091):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_rsa(input_pk)
@@ -1779,21 +1779,21 @@
 
   </details>
 
-  **Реализация в заголовке:** [pk.h:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1044)
+  **Реализация в заголовке:** [pk.h:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1044) · [Адаптер LMX: crypto.lm2:10083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10083)
 
-  Источник: [pk.h:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1034) · [pk.h:1044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1044)
+  Источник: [pk.h:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1034) · [Адаптер LMX: crypto.lm2:10083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10083) · [pk.h:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1044) · [Адаптер LMX: crypto.lm2:10083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10083)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_29f715854c3614be).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_pk_setup_rsa_alt`](../../docs/core_catalog/bindings/crypto.lm2#L20179)
+- [`crypto\mbedtls_pk_setup_rsa_alt`](../../docs/core_catalog/bindings/crypto.lm2#L18905)
 
   Инициализируйте альтернативный context RSA.
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_PK_BAD_INPUT_DATA, если context еще не был инициализирован как RSA_ALT.
 
-  **Форма вызова [`mbedtls_pk_setup_rsa_alt`](../../docs/core_catalog/bindings/crypto.lm2#L20179):**
+  **Форма вызова [`mbedtls_pk_setup_rsa_alt`](../../docs/core_catalog/bindings/crypto.lm2#L18905):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pk_setup_rsa_alt(input_ctx input_key input_decrypt_func input_sign_func input_key_len_func)
@@ -1808,20 +1808,20 @@
 
   **Реализация C:** [pk.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-220)
 
-  Источник: [pk.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L405) · [pk.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L420)
+  Источник: [pk.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-405) · [Адаптер LMX: crypto.lm2:18890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18890) · [pk.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-420) · [Адаптер LMX: crypto.lm2:18890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-18890)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_16f01f0b9033ed11).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_check_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L24162)
+- [`crypto\mbedtls_rsa_check_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L22928)
 
   Эта function проверяет, содержит ли context private key RSA, и выполняет базовые проверки согласованности.
 
   **Результат:** `0` об успехе.
   error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_rsa_check_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L24162):**
+  **Форма вызова [`mbedtls_rsa_check_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L22928):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_check_privkey(input_ctx)
@@ -1844,20 +1844,20 @@
 
   **Реализация C:** [rsa.c:1180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1180)
 
-  Источник: [rsa.c:1177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L1177) · [rsa.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L488)
+  Источник: [rsa.c:1177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1177) · [rsa.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-488) · [Адаптер LMX: crypto.lm2:22921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22921)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8a45d9135d59c5d1).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_check_pub_priv`](../../docs/core_catalog/bindings/crypto.lm2#L24214)
+- [`crypto\mbedtls_rsa_check_pub_priv`](../../docs/core_catalog/bindings/crypto.lm2#L22980)
 
   Эта function проверяет пару открытых и частных ключей RSA.
 
   **Результат:** `0` об успехе.
   error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_rsa_check_pub_priv`](../../docs/core_catalog/bindings/crypto.lm2#L24214):**
+  **Форма вызова [`mbedtls_rsa_check_pub_priv`](../../docs/core_catalog/bindings/crypto.lm2#L22980):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_check_pub_priv(input_pub input_prv)
@@ -1874,20 +1874,20 @@
 
   **Реализация C:** [rsa.c:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1205)
 
-  Источник: [rsa.c:1202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L1202) · [rsa.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L526)
+  Источник: [rsa.c:1202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1202) · [rsa.h:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-526) · [Адаптер LMX: crypto.lm2:22971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22971)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_90c8e067237fabc1).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_check_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L24169)
+- [`crypto\mbedtls_rsa_check_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L22935)
 
   Эта function проверяет, содержит ли context хотя бы public key RSA.
 
   **Результат:** `0` об успехе.
   error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_rsa_check_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L24169):**
+  **Форма вызова [`mbedtls_rsa_check_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L22935):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_check_pubkey(input_ctx)
@@ -1904,20 +1904,20 @@
 
   **Реализация C:** [rsa.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1158)
 
-  Источник: [rsa.c:1155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L1155) · [rsa.h:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L472)
+  Источник: [rsa.c:1155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1155) · [rsa.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-472) · [Адаптер LMX: crypto.lm2:22921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22921)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ae5dfbf4c871e606).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_complete`](../../docs/core_catalog/bindings/crypto.lm2#L25162)
+- [`crypto\mbedtls_rsa_complete`](../../docs/core_catalog/bindings/crypto.lm2#L23931)
 
   Эта function дополняет context RSA из набора импортированных основных parameter.
 
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_RSA_BAD_INPUT_DATA, если попытка деривации не удалась.
 
-  **Форма вызова [`mbedtls_rsa_complete`](../../docs/core_catalog/bindings/crypto.lm2#L25162):**
+  **Форма вызова [`mbedtls_rsa_complete`](../../docs/core_catalog/bindings/crypto.lm2#L23931):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_complete(input_ctx)
@@ -1943,20 +1943,20 @@
 
   **Реализация C:** [rsa.c:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-723)
 
-  Источник: [rsa.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L275) · [rsa.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L307)
+  Источник: [rsa.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-275) · [Адаптер LMX: crypto.lm2:23924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23924) · [rsa.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-307) · [Адаптер LMX: crypto.lm2:23924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23924)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_93e7a084d69c1bd9).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_copy`](../../docs/core_catalog/bindings/crypto.lm2#L20565)
+- [`crypto\mbedtls_rsa_copy`](../../docs/core_catalog/bindings/crypto.lm2#L19291)
 
   Эта function копирует компоненты context RSA.
 
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED при ошибке memory allocation.
 
-  **Форма вызова [`mbedtls_rsa_copy`](../../docs/core_catalog/bindings/crypto.lm2#L20565):**
+  **Форма вызова [`mbedtls_rsa_copy`](../../docs/core_catalog/bindings/crypto.lm2#L19291):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_copy(input_dst input_src)
@@ -1971,13 +1971,13 @@
 
   **Реализация C:** [rsa.c:2828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2828)
 
-  Источник: [rsa.c:2825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L2825) · [rsa.h:1134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L1134)
+  Источник: [rsa.c:2825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2825) · [rsa.h:1134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-1134) · [Адаптер LMX: crypto.lm2:19282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19282)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0e9a421b92d72e9c).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_export`](../../docs/core_catalog/bindings/crypto.lm2#L15415)
+- [`crypto\mbedtls_rsa_export`](../../docs/core_catalog/bindings/crypto.lm2#L14141)
 
   Эта function экспортирует основные parameter ключа RSA.
 
@@ -1985,7 +1985,7 @@
   #MBEDTLS_ERR_PLATFORM_FEATURE_UNSUPPORTED, если экспорт запрошенных parameter невозможен из-за отсутствия функциональности или политик безопасности.
   Ненулевой код возврата в случае любого другого сбоя.
 
-  **Форма вызова [`mbedtls_rsa_export`](../../docs/core_catalog/bindings/crypto.lm2#L15415):**
+  **Форма вызова [`mbedtls_rsa_export`](../../docs/core_catalog/bindings/crypto.lm2#L14141):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_export(input_ctx input_N input_P input_Q input_D input_E)
@@ -2008,20 +2008,20 @@
 
   **Реализация C:** [rsa.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-873)
 
-  Источник: [rsa.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L309) · [rsa.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L349)
+  Источник: [rsa.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-309) · [Адаптер LMX: crypto.lm2:14119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14119) · [rsa.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-349) · [Адаптер LMX: crypto.lm2:14119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14119)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5dac373e97dafe62).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_export_crt`](../../docs/core_catalog/bindings/crypto.lm2#L15433)
+- [`crypto\mbedtls_rsa_export_crt`](../../docs/core_catalog/bindings/crypto.lm2#L14159)
 
   Эта function экспортирует parameter CRT частного ключа RSA.
 
   **Результат:** `0` об успехе.
   Ненулевой error code при сбое.
 
-  **Форма вызова [`mbedtls_rsa_export_crt`](../../docs/core_catalog/bindings/crypto.lm2#L15433):**
+  **Форма вызова [`mbedtls_rsa_export_crt`](../../docs/core_catalog/bindings/crypto.lm2#L14159):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_export_crt(input_ctx input_DP input_DQ input_QP)
@@ -2038,13 +2038,13 @@
 
   **Реализация C:** [rsa.c:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-916)
 
-  Источник: [rsa.c:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L910) · [rsa.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L407)
+  Источник: [rsa.c:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-910) · [rsa.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-407) · [Адаптер LMX: crypto.lm2:14146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14146)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_19a011ef9d36d7fb).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_export_raw`](../../docs/core_catalog/bindings/crypto.lm2#L15470)
+- [`crypto\mbedtls_rsa_export_raw`](../../docs/core_catalog/bindings/crypto.lm2#L14196)
 
   Эта function экспортирует основные parameter ключа RSA в необработанный двоичный format с прямым порядком байтов.
 
@@ -2052,7 +2052,7 @@
   #MBEDTLS_ERR_PLATFORM_FEATURE_UNSUPPORTED, если экспорт запрошенных parameter невозможен из-за отсутствия функциональности или политик безопасности.
   Ненулевой код возврата в случае любого другого сбоя.
 
-  **Форма вызова [`mbedtls_rsa_export_raw`](../../docs/core_catalog/bindings/crypto.lm2#L15470):**
+  **Форма вызова [`mbedtls_rsa_export_raw`](../../docs/core_catalog/bindings/crypto.lm2#L14196):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_export_raw(input_ctx input_N input_N_len input_P input_P_len input_Q input_Q_len input_D input_D_len input_E input_E_len)
@@ -2076,17 +2076,17 @@
 
   **Реализация C:** [rsa.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-821)
 
-  Источник: [rsa.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L353) · [rsa.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L400)
+  Источник: [rsa.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-353) · [Адаптер LMX: crypto.lm2:14164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14164) · [rsa.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-400) · [Адаптер LMX: crypto.lm2:14164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14164)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e61ac86364298276).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_free`](../../docs/core_catalog/bindings/crypto.lm2#L25172)
+- [`crypto\mbedtls_rsa_free`](../../docs/core_catalog/bindings/crypto.lm2#L23941)
 
   Эта function освобождает компоненты ключа RSA.
 
-  **Форма вызова [`mbedtls_rsa_free`](../../docs/core_catalog/bindings/crypto.lm2#L25172):**
+  **Форма вызова [`mbedtls_rsa_free`](../../docs/core_catalog/bindings/crypto.lm2#L23941):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_free(input_ctx)
@@ -2101,20 +2101,20 @@
 
   **Реализация C:** [rsa.c:2868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2868)
 
-  Источник: [rsa.c:2865](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L2865) · [rsa.h:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L1145)
+  Источник: [rsa.c:2865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2865) · [rsa.h:1145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-1145) · [Адаптер LMX: crypto.lm2:23935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23935)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_784ab9f539691812).
 
   **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_gen_key`](../../docs/core_catalog/bindings/crypto.lm2#L20854)
+- [`crypto\mbedtls_rsa_gen_key`](../../docs/core_catalog/bindings/crypto.lm2#L19580)
 
   Эта function генерирует пару ключей RSA.
 
   **Результат:** `0` об успехе.
   error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_rsa_gen_key`](../../docs/core_catalog/bindings/crypto.lm2#L20854):**
+  **Форма вызова [`mbedtls_rsa_gen_key`](../../docs/core_catalog/bindings/crypto.lm2#L19580):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_gen_key(input_ctx input_f_rng input_p_rng input_nbits input_exponent)
@@ -2129,19 +2129,19 @@
 
   **Реализация C:** [rsa.c:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1045)
 
-  Источник: [rsa.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L449) · [rsa.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L467)
+  Источник: [rsa.h:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-449) · [Адаптер LMX: crypto.lm2:19564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19564) · [rsa.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-467) · [Адаптер LMX: crypto.lm2:19564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19564)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_11ee47934a25a9cb).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L24194)
+- [`crypto\mbedtls_rsa_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L22960)
 
   Эта function извлекает длину модуля RSA в bit.
 
   **Результат:** Длина модуля RSA в bit.
 
-  **Форма вызова [`mbedtls_rsa_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L24194):**
+  **Форма вызова [`mbedtls_rsa_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L22960):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_get_bitlen(input_ctx)
@@ -2156,19 +2156,19 @@
 
   **Реализация C:** [rsa.c:1024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1024)
 
-  Источник: [rsa.c:1021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L1021) · [rsa.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L429)
+  Источник: [rsa.c:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1021) · [rsa.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-429) · [Адаптер LMX: crypto.lm2:22953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22953)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_521f27be886869e8).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L24201)
+- [`crypto\mbedtls_rsa_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L22967)
 
   Эта function получает длину модуля RSA в byte.
 
   **Результат:** Длина модуля RSA в byte.
 
-  **Форма вызова [`mbedtls_rsa_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L24201):**
+  **Форма вызова [`mbedtls_rsa_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L22967):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_get_len(input_ctx)
@@ -2195,19 +2195,19 @@
 
   **Реализация C:** [rsa.c:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1032)
 
-  Источник: [rsa.c:1029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L1029) · [rsa.h:439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L439)
+  Источник: [rsa.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1029) · [rsa.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-439) · [Адаптер LMX: crypto.lm2:22953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22953)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9276a00f80261aff).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L24176)
+- [`crypto\mbedtls_rsa_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L22942)
 
   Эта function получает хеш-идентификатор type mbedtls_md_type_t.
 
   **Результат:** Хэш-идентификатор type mbedtls_md_type_t.
 
-  **Форма вызова [`mbedtls_rsa_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L24176):**
+  **Форма вызова [`mbedtls_rsa_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L22942):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_get_md_alg(input_ctx)
@@ -2222,19 +2222,19 @@
 
   **Реализация C:** [rsa.c:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1016)
 
-  Источник: [rsa.c:1013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L1013) · [rsa.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L189)
+  Источник: [rsa.c:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1013) · [rsa.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-189) · [Адаптер LMX: crypto.lm2:22921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22921)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c2705d6164da1f43).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_get_padding_mode`](../../docs/core_catalog/bindings/crypto.lm2#L24183)
+- [`crypto\mbedtls_rsa_get_padding_mode`](../../docs/core_catalog/bindings/crypto.lm2#L22949)
 
   Эта function извлекает режим заполнения инициализированного context RSA.
 
   **Результат:** RSA режим заполнения.
 
-  **Форма вызова [`mbedtls_rsa_get_padding_mode`](../../docs/core_catalog/bindings/crypto.lm2#L24183):**
+  **Форма вызова [`mbedtls_rsa_get_padding_mode`](../../docs/core_catalog/bindings/crypto.lm2#L22949):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_get_padding_mode(input_ctx)
@@ -2249,20 +2249,20 @@
 
   **Реализация C:** [rsa.c:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1008)
 
-  Источник: [rsa.c:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L1005) · [rsa.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L178)
+  Источник: [rsa.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1005) · [rsa.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-178) · [Адаптер LMX: crypto.lm2:22921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22921)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_356b179b2b52438d).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_import`](../../docs/core_catalog/bindings/crypto.lm2#L20551)
+- [`crypto\mbedtls_rsa_import`](../../docs/core_catalog/bindings/crypto.lm2#L19277)
 
   Эта function импортирует набор основных parameter в context RSA.
 
   **Результат:** `0` об успехе.
   Ненулевой error code при сбое.
 
-  **Форма вызова [`mbedtls_rsa_import`](../../docs/core_catalog/bindings/crypto.lm2#L20551):**
+  **Форма вызова [`mbedtls_rsa_import`](../../docs/core_catalog/bindings/crypto.lm2#L19277):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_import(input_ctx input_N input_P input_Q input_D input_E)
@@ -2283,20 +2283,20 @@
 
   **Реализация C:** [rsa.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-573)
 
-  Источник: [rsa.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L200) · [rsa.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L229)
+  Источник: [rsa.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-200) · [Адаптер LMX: crypto.lm2:19260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19260) · [rsa.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-229) · [Адаптер LMX: crypto.lm2:19260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19260)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_81502c84ee19c76a).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_import_raw`](../../docs/core_catalog/bindings/crypto.lm2#L20426)
+- [`crypto\mbedtls_rsa_import_raw`](../../docs/core_catalog/bindings/crypto.lm2#L19152)
 
   Эта function импортирует основные parameter RSA в необработанном двоичном format с прямым порядком байтов в context RSA.
 
   **Результат:** `0` об успехе.
   Ненулевой error code при сбое.
 
-  **Форма вызова [`mbedtls_rsa_import_raw`](../../docs/core_catalog/bindings/crypto.lm2#L20426):**
+  **Форма вызова [`mbedtls_rsa_import_raw`](../../docs/core_catalog/bindings/crypto.lm2#L19152):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_import_raw(input_ctx input_N input_N_len input_P input_P_len input_Q input_Q_len input_D input_D_len input_E input_E_len)
@@ -2317,17 +2317,17 @@
 
   **Реализация C:** [rsa.c:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-595)
 
-  Источник: [rsa.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L234) · [rsa.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L268)
+  Источник: [rsa.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-234) · [Адаптер LMX: crypto.lm2:19125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19125) · [rsa.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-268) · [Адаптер LMX: crypto.lm2:19125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19125)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2af0ca13be10bd65).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_init`](../../docs/core_catalog/bindings/crypto.lm2#L25178)
+- [`crypto\mbedtls_rsa_init`](../../docs/core_catalog/bindings/crypto.lm2#L23947)
 
   Эта function инициализирует context RSA.
 
-  **Форма вызова [`mbedtls_rsa_init`](../../docs/core_catalog/bindings/crypto.lm2#L25178):**
+  **Форма вызова [`mbedtls_rsa_init`](../../docs/core_catalog/bindings/crypto.lm2#L23947):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_init(input_ctx)
@@ -2345,20 +2345,20 @@
 
   **Реализация C:** [rsa.c:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-954)
 
-  Источник: [rsa.c:951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L951) · [rsa.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L129)
+  Источник: [rsa.c:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-951) · [rsa.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-129) · [Адаптер LMX: crypto.lm2:23935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-23935)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_dfb6897d3b607f5e).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_pkcs1_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L20778)
+- [`crypto\mbedtls_rsa_pkcs1_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L19504)
 
   Эта function выполняет операцию RSA, а затем удаляет заполнение сообщения.
 
   **Результат:** `0` об успехе.
   error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_rsa_pkcs1_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L20778):**
+  **Форма вызова [`mbedtls_rsa_pkcs1_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L19504):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_pkcs1_decrypt(input_ctx input_f_rng input_p_rng input_olen input_input input_output input_output_max_len)
@@ -2380,20 +2380,20 @@
 
   **Реализация C:** [rsa.c:2139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2139)
 
-  Источник: [rsa.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L690) · [rsa.h:727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L727)
+  Источник: [rsa.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-690) · [Адаптер LMX: crypto.lm2:19482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19482) · [rsa.h:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-727) · [Адаптер LMX: crypto.lm2:19482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19482)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6e1d7cac41c49078).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_pkcs1_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L20818)
+- [`crypto\mbedtls_rsa_pkcs1_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L19544)
 
   Эта function добавляет заполнение сообщения, а затем выполняет операцию RSA.
 
   **Результат:** `0` об успехе.
   error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_rsa_pkcs1_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L20818):**
+  **Форма вызова [`mbedtls_rsa_pkcs1_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L19544):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_pkcs1_encrypt(input_ctx input_f_rng input_p_rng input_ilen input_input input_output)
@@ -2410,20 +2410,20 @@
 
   **Реализация C:** [rsa.c:1942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1942)
 
-  Источник: [rsa.h:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L598) · [rsa.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L621)
+  Источник: [rsa.h:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-598) · [Адаптер LMX: crypto.lm2:19525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19525) · [rsa.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-621) · [Адаптер LMX: crypto.lm2:19525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19525)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c1df8b61094a6245).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_pkcs1_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20499)
+- [`crypto\mbedtls_rsa_pkcs1_verify`](../../docs/core_catalog/bindings/crypto.lm2#L19225)
 
   Эта function выполняет общедоступную операцию RSA и проверяет дайджест сообщения.
 
   **Результат:** `0`, если операция проверки прошла успешно.
   error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_rsa_pkcs1_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20499):**
+  **Форма вызова [`mbedtls_rsa_pkcs1_verify`](../../docs/core_catalog/bindings/crypto.lm2#L19225):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_pkcs1_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
@@ -2444,20 +2444,20 @@
 
   **Реализация C:** [rsa.c:2797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2797)
 
-  Источник: [rsa.c:2794](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L2794) · [rsa.h:1000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L1000)
+  Источник: [rsa.c:2794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2794) · [rsa.h:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-1000) · [Адаптер LMX: crypto.lm2:19206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19206)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8729aba5ad91c020).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_private`](../../docs/core_catalog/bindings/crypto.lm2#L20648)
+- [`crypto\mbedtls_rsa_private`](../../docs/core_catalog/bindings/crypto.lm2#L19374)
 
   Эта function выполняет операцию с private key RSA.
 
   **Результат:** `0` об успехе.
   error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_rsa_private`](../../docs/core_catalog/bindings/crypto.lm2#L20648):**
+  **Форма вызова [`mbedtls_rsa_private`](../../docs/core_catalog/bindings/crypto.lm2#L19374):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_private(input_ctx input_f_rng input_p_rng input_input input_output)
@@ -2477,20 +2477,20 @@
 
   **Реализация C:** [rsa.c:1476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1476)
 
-  Источник: [rsa.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L563) · [rsa.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L592)
+  Источник: [rsa.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-563) · [Адаптер LMX: crypto.lm2:19357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19357) · [rsa.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-592) · [Адаптер LMX: crypto.lm2:19357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19357)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e7eedb46d7479bd1).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_public`](../../docs/core_catalog/bindings/crypto.lm2#L20394)
+- [`crypto\mbedtls_rsa_public`](../../docs/core_catalog/bindings/crypto.lm2#L19120)
 
   Эта function выполняет операцию с public key RSA.
 
   **Результат:** `0` об успехе.
   error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_rsa_public`](../../docs/core_catalog/bindings/crypto.lm2#L20394):**
+  **Форма вызова [`mbedtls_rsa_public`](../../docs/core_catalog/bindings/crypto.lm2#L19120):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_public(input_ctx input_input input_output)
@@ -2509,20 +2509,20 @@
 
   **Реализация C:** [rsa.c:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1224)
 
-  Источник: [rsa.c:1221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L1221) · [rsa.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L540)
+  Источник: [rsa.c:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1221) · [rsa.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-540) · [Адаптер LMX: crypto.lm2:19107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19107)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_65cd701baf36af32).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_rsaes_oaep_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L20596)
+- [`crypto\mbedtls_rsa_rsaes_oaep_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L19322)
 
   Эта function выполняет операцию дешифрования PKCS#1 v2.1 OAEP  (RSAES-OAEP-DECRYPT).
 
   **Результат:** `0` об успехе.
   error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_rsa_rsaes_oaep_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L20596):**
+  **Форма вызова [`mbedtls_rsa_rsaes_oaep_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L19322):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_rsaes_oaep_decrypt(input_ctx input_f_rng input_p_rng input_label input_label_len input_olen input_input input_output input_output_max_len)
@@ -2540,20 +2540,20 @@
 
   **Реализация C:** [rsa.c:1971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1971)
 
-  Источник: [rsa.h:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L781) · [rsa.h:814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L814)
+  Источник: [rsa.h:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-781) · [Адаптер LMX: crypto.lm2:19296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19296) · [rsa.h:814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-814) · [Адаптер LMX: crypto.lm2:19296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19296)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8b930219bb984af6).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_rsaes_oaep_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L20626)
+- [`crypto\mbedtls_rsa_rsaes_oaep_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L19352)
 
   Эта function выполняет операцию шифрования PKCS#1 v2.1 OAEP  (RSAES-OAEP-ENCRYPT).
 
   **Результат:** `0` об успехе.
   error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_rsa_rsaes_oaep_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L20626):**
+  **Форма вызова [`mbedtls_rsa_rsaes_oaep_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L19352):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_rsaes_oaep_encrypt(input_ctx input_f_rng input_p_rng input_label input_label_len input_ilen input_input input_output)
@@ -2568,20 +2568,20 @@
 
   **Реализация C:** [rsa.c:1816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1816)
 
-  Источник: [rsa.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L655) · [rsa.h:682](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L682)
+  Источник: [rsa.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-655) · [Адаптер LMX: crypto.lm2:19327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19327) · [rsa.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-682) · [Адаптер LMX: crypto.lm2:19327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19327)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_51bc6bb25b0785c3).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_rsaes_pkcs1_v15_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L20794)
+- [`crypto\mbedtls_rsa_rsaes_pkcs1_v15_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L19520)
 
   Эта function выполняет операцию расшифровки PKCS#1 v1.5 (RSAES-PKCS1-v1_5-DECRYPT).
 
   **Результат:** `0` об успехе.
   error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_rsa_rsaes_pkcs1_v15_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L20794):**
+  **Форма вызова [`mbedtls_rsa_rsaes_pkcs1_v15_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L19520):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_rsaes_pkcs1_v15_decrypt(input_ctx input_f_rng input_p_rng input_olen input_input input_output input_output_max_len)
@@ -2601,20 +2601,20 @@
 
   **Реализация C:** [rsa.c:2098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2098)
 
-  Источник: [rsa.h:735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L735) · [rsa.h:773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L773)
+  Источник: [rsa.h:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-735) · [Адаптер LMX: crypto.lm2:19482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19482) · [rsa.h:773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-773) · [Адаптер LMX: crypto.lm2:19482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19482)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_dc88657cbdc693e1).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_rsaes_pkcs1_v15_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L20833)
+- [`crypto\mbedtls_rsa_rsaes_pkcs1_v15_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L19559)
 
   Эта function выполняет операцию шифрования PKCS#1 v1.5 (RSAES-PKCS1-v1_5-ENCRYPT).
 
   **Результат:** `0` об успехе.
   error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_rsa_rsaes_pkcs1_v15_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L20833):**
+  **Форма вызова [`mbedtls_rsa_rsaes_pkcs1_v15_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L19559):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_rsaes_pkcs1_v15_encrypt(input_ctx input_f_rng input_p_rng input_ilen input_input input_output)
@@ -2622,20 +2622,20 @@
 
   **Реализация C:** [rsa.c:1888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1888)
 
-  Источник: [rsa.h:628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L628) · [rsa.h:648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L648)
+  Источник: [rsa.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-628) · [Адаптер LMX: crypto.lm2:19525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19525) · [rsa.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-648) · [Адаптер LMX: crypto.lm2:19525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19525)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1631a6a5daef5f35).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_rsassa_pkcs1_v15_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20514)
+- [`crypto\mbedtls_rsa_rsassa_pkcs1_v15_verify`](../../docs/core_catalog/bindings/crypto.lm2#L19240)
 
   Эта function выполняет операцию проверки PKCS#1 v1.5 (RSASSA-PKCS1-v1_5-VERIFY).
 
   **Результат:** `0`, если операция проверки прошла успешно.
   error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_rsa_rsassa_pkcs1_v15_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20514):**
+  **Форма вызова [`mbedtls_rsa_rsassa_pkcs1_v15_verify`](../../docs/core_catalog/bindings/crypto.lm2#L19240):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_rsassa_pkcs1_v15_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
@@ -2650,20 +2650,20 @@
 
   **Реализация C:** [rsa.c:2730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2730)
 
-  Источник: [rsa.c:2727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L2727) · [rsa.h:1032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L1032)
+  Источник: [rsa.c:2727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2727) · [rsa.h:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-1032) · [Адаптер LMX: crypto.lm2:19206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19206)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c1bd5c95ff7248e6).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_rsassa_pss_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20529)
+- [`crypto\mbedtls_rsa_rsassa_pss_verify`](../../docs/core_catalog/bindings/crypto.lm2#L19255)
 
   Эта function выполняет операцию проверки PKCS#1 v2.1 PSS  (RSASSA-PSS-VERIFY).
 
   **Результат:** `0`, если операция проверки прошла успешно.
   error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_rsa_rsassa_pss_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20529):**
+  **Форма вызова [`mbedtls_rsa_rsassa_pss_verify`](../../docs/core_catalog/bindings/crypto.lm2#L19255):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_rsassa_pss_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
@@ -2680,20 +2680,20 @@
 
   **Реализация C:** [rsa.c:2702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2702)
 
-  Источник: [rsa.c:2699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L2699) · [rsa.h:1057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L1057)
+  Источник: [rsa.c:2699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2699) · [rsa.h:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-1057) · [Адаптер LMX: crypto.lm2:19206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19206)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6e26e409df2eafab).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_rsassa_pss_verify_ext`](../../docs/core_catalog/bindings/crypto.lm2#L20475)
+- [`crypto\mbedtls_rsa_rsassa_pss_verify_ext`](../../docs/core_catalog/bindings/crypto.lm2#L19201)
 
   Эта function выполняет операцию проверки PKCS#1 v2.1 PSS  (RSASSA-PSS-VERIFY).
 
   **Результат:** `0`, если операция проверки прошла успешно.
   error code `MBEDTLS_ERR_RSA_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_rsa_rsassa_pss_verify_ext`](../../docs/core_catalog/bindings/crypto.lm2#L20475):**
+  **Форма вызова [`mbedtls_rsa_rsassa_pss_verify_ext`](../../docs/core_catalog/bindings/crypto.lm2#L19201):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_rsassa_pss_verify_ext(input_ctx input_md_alg input_hashlen input_hash input_mgf1_hash_id input_expected_salt_len input_sig)
@@ -2712,20 +2712,20 @@
 
   **Реализация C:** [rsa.c:2585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2585)
 
-  Источник: [rsa.c:2582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L2582) · [rsa.h:1092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L1092)
+  Источник: [rsa.c:2582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2582) · [rsa.h:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-1092) · [Адаптер LMX: crypto.lm2:19175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19175)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d9a47b2ac7bc6a9d).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11646)
+- [`crypto\mbedtls_rsa_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10291)
 
   Процедура проверки RSA.
 
   **Результат:** `0` об успехе.
   `1` при сбое.
 
-  **Форма вызова [`mbedtls_rsa_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11646):**
+  **Форма вызова [`mbedtls_rsa_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10291):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_self_test(input_verbose)
@@ -2740,20 +2740,20 @@
 
   **Реализация C:** [rsa.c:2972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2972)
 
-  Источник: [rsa.c:2969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L2969) · [rsa.h:1156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L1156)
+  Источник: [rsa.c:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2969) · [rsa.h:1156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-1156) · [Адаптер LMX: crypto.lm2:10144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10144)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_aaf2e9530e115465).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: RSA](https://ru.wikipedia.org/wiki/RSA) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_rsa_set_padding`](../../docs/core_catalog/bindings/crypto.lm2#L20444)
+- [`crypto\mbedtls_rsa_set_padding`](../../docs/core_catalog/bindings/crypto.lm2#L19170)
 
   Эта function устанавливает заполнение для уже инициализированного context RSA.
 
   **Результат:** `0` об успехе.
   Ошибка #MBEDTLS_ERR_RSA_INVALID_PADDING:
 
-  **Форма вызова [`mbedtls_rsa_set_padding`](../../docs/core_catalog/bindings/crypto.lm2#L20444):**
+  **Форма вызова [`mbedtls_rsa_set_padding`](../../docs/core_catalog/bindings/crypto.lm2#L19170):**
 
   ```lm2
   crypto\mbedtls\mbedtls_rsa_set_padding(input_ctx input_padding input_hash_id)
@@ -2782,7 +2782,7 @@
 
   **Реализация C:** [rsa.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-972)
 
-  Источник: [rsa.c:969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L969) · [rsa.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L141)
+  Источник: [rsa.c:969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-969) · [rsa.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Frsa.h&lang=ru#line-141) · [Адаптер LMX: crypto.lm2:19157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19157)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e03ff27511647862).
 

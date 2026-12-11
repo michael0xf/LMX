@@ -6,7 +6,7 @@ RegexExtractPrice:
     run:
         []char: pricePattern "[0-9]+\\.[0-9][0-9]\0"
         []char: inputBytes "price: 12.50 EUR\0"
-        const_char_ptr: input @inputBytes[0]
+        const: @char: input @inputBytes[0]
         int: length 0
         int: offset text\re_match(@pricePattern[0], input, @length)
         Standard\assert(offset = 7 && length = 5)

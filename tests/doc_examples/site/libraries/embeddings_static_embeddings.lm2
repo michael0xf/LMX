@@ -1,6 +1,6 @@
 MeanVector:
-    @ml\embedding\static_embeddings\const_lmx_embedding_table: table
-    const_uint32_t_ptr: ids
+    const: @ml\embedding\static_embeddings\lmx_embedding_table: table
+    const: @uint32_t: ids
     @float: output
     return: ml\embedding\static_embeddings\lmx_embedding_status
     run:

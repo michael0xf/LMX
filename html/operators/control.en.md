@@ -24,9 +24,9 @@ A PID controller retains state between measurements. Set its gains, sample perio
 | `pid` | PID state. Before updating, set `Kp`, `Ki`, `Kd`, sample period `T` in seconds and output/integrator limits. |
 | `setpoint`, `measurement` | Target and measured values; error is `setpoint − measurement`, and the result is the new control output. |
 
-- [`control\PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L35)
+- [`control\PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L37)
 
-  **Call shape [`PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L35):**
+  **Call shape [`PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L37):**
 
   ```lm2
   control\pid\PIDController_Init(input_pid)
@@ -47,15 +47,15 @@ A PID controller retains state between measurements. Set its gains, sample perio
 
   **C implementation:** [PID.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=en#line-3)
 
-  Source: [PID.h:36](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L36)
+  Source: [PID.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-36) · [LMX adapter: control.lm2:32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-32)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_pid.md#method-capi_3b81ddd5a532c191).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: PID controller](https://en.wikipedia.org/wiki/PID_controller) · [Repository: pid: PIDController_Init](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L36)
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: PID controller](https://en.wikipedia.org/wiki/PID_controller) · [C source: PID.h:36 (pid: PIDController_Init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-36) · [LMX adapter: control.lm2:32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-32)
 
-- [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L26)
+- [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L27)
 
-  **Call shape [`PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L26):**
+  **Call shape [`PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L27):**
 
   ```lm2
   control\pid\PIDController_Update(input_pid input_setpoint input_measurement)
@@ -63,11 +63,11 @@ A PID controller retains state between measurements. Set its gains, sample perio
 
   **C implementation:** [PID.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=en#line-16)
 
-  Source: [PID.h:37](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L37)
+  Source: [PID.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-37) · [LMX adapter: control.lm2:17](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-17)
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_pid.md#method-capi_939f3e869425716a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: PID controller](https://en.wikipedia.org/wiki/PID_controller) · [Repository: pid: PIDController_Update](https://github.com/pms67/PID/blob/b871f94ebbeba8879304af916bfd63b07630f270/PID.h#L37)
+  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: PID controller](https://en.wikipedia.org/wiki/PID_controller) · [C source: PID.h:37 (pid: PIDController_Update)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-37) · [LMX adapter: control.lm2:17](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-17)
 
   <a id="scenario-more_science_bounded_heater_control"></a>
   **A bounded heater control signal**

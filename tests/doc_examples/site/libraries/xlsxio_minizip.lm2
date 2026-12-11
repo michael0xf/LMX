@@ -1,6 +1,6 @@
 SameEntryName:
-    const_char_ptr: first
-    const_char_ptr: second
+    const: @char: first
+    const: @char: second
     return: int
     run:
         int: mode 2

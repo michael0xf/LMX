@@ -55,7 +55,7 @@ pool_t tlsf_add_pool ( tlsf_t tlsf , void * mem , size_t bytes )
 
 **Нативный результат:** `pool_t`.
 
-**Форма вызова [`tlsf_add_pool`](../os.lm2#L5636):**
+**Форма вызова [`tlsf_add_pool`](../os.lm2#L5610):**
 
 ```lm2
 os\memory\tlsf\tlsf_add_pool(input_tlsf input_mem input_bytes)
@@ -63,7 +63,7 @@ os\memory\tlsf\tlsf_add_pool(input_tlsf input_mem input_bytes)
 
 **Реализация C:** [tlsf.c:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-980)
 
-Источник: [tlsf.h:58](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L58) · [tlsf.h:59](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L59)
+Источник: [tlsf.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-58) · [Адаптер LMX: os.lm2:5600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5600) · [tlsf.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-59) · [Адаптер LMX: os.lm2:5600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5600)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
@@ -91,7 +91,7 @@ os\memory\tlsf\tlsf_align_size()
 
 Ожидаемый результат — `8`.
 
-**Форма вызова [`tlsf_align_size`](../os.lm2#L5689):**
+**Форма вызова [`tlsf_align_size`](../os.lm2#L5663):**
 
 ```lm2
 os\memory\tlsf\tlsf_align_size()
@@ -99,7 +99,7 @@ os\memory\tlsf\tlsf_align_size()
 
 **Реализация C:** [tlsf.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-950)
 
-Источник: [tlsf.h:73](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L73)
+Источник: [tlsf.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-73) · [Адаптер LMX: os.lm2:5658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5658)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
@@ -119,7 +119,7 @@ size_t tlsf_alloc_overhead ( void )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`tlsf_alloc_overhead`](../os.lm2#L5694):**
+**Форма вызова [`tlsf_alloc_overhead`](../os.lm2#L5668):**
 
 ```lm2
 os\memory\tlsf\tlsf_alloc_overhead()
@@ -127,7 +127,7 @@ os\memory\tlsf\tlsf_alloc_overhead()
 
 **Реализация C:** [tlsf.c:975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-975)
 
-Источник: [tlsf.h:77](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L77)
+Источник: [tlsf.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-77) · [Адаптер LMX: os.lm2:5658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5658)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
@@ -151,7 +151,7 @@ size_t tlsf_block_size ( void * ptr )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`tlsf_block_size`](../os.lm2#L5758):**
+**Форма вызова [`tlsf_block_size`](../os.lm2#L5732):**
 
 ```lm2
 os\memory\tlsf\tlsf_block_size(input_ptr)
@@ -159,7 +159,7 @@ os\memory\tlsf\tlsf_block_size(input_ptr)
 
 **Реализация C:** [tlsf.c:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-921)
 
-Источник: [tlsf.h:68](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L68) · [tlsf.h:69](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L69)
+Источник: [tlsf.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-68) · [Адаптер LMX: os.lm2:5726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5726) · [tlsf.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-69) · [Адаптер LMX: os.lm2:5726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5726)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
@@ -179,7 +179,7 @@ size_t tlsf_block_size_max ( void )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`tlsf_block_size_max`](../os.lm2#L5699):**
+**Форма вызова [`tlsf_block_size_max`](../os.lm2#L5673):**
 
 ```lm2
 os\memory\tlsf\tlsf_block_size_max()
@@ -187,7 +187,7 @@ os\memory\tlsf\tlsf_block_size_max()
 
 **Реализация C:** [tlsf.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-960)
 
-Источник: [tlsf.h:75](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L75)
+Источник: [tlsf.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-75) · [Адаптер LMX: os.lm2:5658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5658)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
@@ -207,7 +207,7 @@ size_t tlsf_block_size_min ( void )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`tlsf_block_size_min`](../os.lm2#L5704):**
+**Форма вызова [`tlsf_block_size_min`](../os.lm2#L5678):**
 
 ```lm2
 os\memory\tlsf\tlsf_block_size_min()
@@ -215,7 +215,7 @@ os\memory\tlsf\tlsf_block_size_min()
 
 **Реализация C:** [tlsf.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-955)
 
-Источник: [tlsf.h:74](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L74)
+Источник: [tlsf.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-74) · [Адаптер LMX: os.lm2:5658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5658)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
@@ -239,7 +239,7 @@ int tlsf_check ( tlsf_t tlsf )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`tlsf_check`](../os.lm2#L5779):**
+**Форма вызова [`tlsf_check`](../os.lm2#L5753):**
 
 ```lm2
 os\memory\tlsf\tlsf_check(input_tlsf)
@@ -259,7 +259,7 @@ int: matches observed = expected
 
 **Реализация C:** [tlsf.c:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-844)
 
-Источник: [tlsf.h:82](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L82) · [tlsf.h:83](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L83)
+Источник: [tlsf.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-82) · [Адаптер LMX: os.lm2:5747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5747) · [tlsf.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-83) · [Адаптер LMX: os.lm2:5747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5747)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
@@ -281,7 +281,7 @@ int tlsf_check_pool ( pool_t pool )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`tlsf_check_pool`](../os.lm2#L5737):**
+**Форма вызова [`tlsf_check_pool`](../os.lm2#L5711):**
 
 ```lm2
 os\memory\tlsf\tlsf_check_pool(input_pool)
@@ -289,7 +289,7 @@ os\memory\tlsf\tlsf_check_pool(input_pool)
 
 **Реализация C:** [tlsf.c:932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-932)
 
-Источник: [tlsf.h:84](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L84)
+Источник: [tlsf.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-84) · [Адаптер LMX: os.lm2:5706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5706)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
@@ -313,7 +313,7 @@ tlsf_t tlsf_create ( void * mem )
 
 **Нативный результат:** `tlsf_t`.
 
-**Форма вызова [`tlsf_create`](../os.lm2#L5748):**
+**Форма вызова [`tlsf_create`](../os.lm2#L5722):**
 
 ```lm2
 os\memory\tlsf\tlsf_create(input_mem)
@@ -321,7 +321,7 @@ os\memory\tlsf\tlsf_create(input_mem)
 
 **Реализация C:** [tlsf.c:1076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1076)
 
-Источник: [tlsf.h:52](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L52) · [tlsf.h:53](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L53)
+Источник: [tlsf.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-52) · [Адаптер LMX: os.lm2:5716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5716) · [tlsf.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-53) · [Адаптер LMX: os.lm2:5716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5716)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
@@ -344,7 +344,7 @@ tlsf_t tlsf_create_with_pool ( void * mem , size_t bytes )
 
 **Нативный результат:** `tlsf_t`.
 
-**Форма вызова [`tlsf_create_with_pool`](../os.lm2#L5599):**
+**Форма вызова [`tlsf_create_with_pool`](../os.lm2#L5573):**
 
 ```lm2
 os\memory\tlsf\tlsf_create_with_pool(input_mem input_bytes)
@@ -352,7 +352,7 @@ os\memory\tlsf\tlsf_create_with_pool(input_mem input_bytes)
 
 **Реализация C:** [tlsf.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1097)
 
-Источник: [tlsf.h:54](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L54)
+Источник: [tlsf.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-54) · [Адаптер LMX: os.lm2:5566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5566)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
@@ -406,7 +406,7 @@ void tlsf_destroy ( tlsf_t tlsf )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`tlsf_destroy`](../os.lm2#L5796):**
+**Форма вызова [`tlsf_destroy`](../os.lm2#L5770):**
 
 ```lm2
 os\memory\tlsf\tlsf_destroy(input_tlsf)
@@ -414,7 +414,7 @@ os\memory\tlsf\tlsf_destroy(input_tlsf)
 
 **Реализация C:** [tlsf.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1104)
 
-Источник: [tlsf.h:55](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L55)
+Источник: [tlsf.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-55) · [Адаптер LMX: os.lm2:5766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5766)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
@@ -435,7 +435,7 @@ void tlsf_free ( tlsf_t tlsf , void * ptr )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`tlsf_free`](../os.lm2#L5621):**
+**Форма вызова [`tlsf_free`](../os.lm2#L5595):**
 
 ```lm2
 os\memory\tlsf\tlsf_free(input_tlsf input_ptr)
@@ -443,7 +443,7 @@ os\memory\tlsf\tlsf_free(input_tlsf input_ptr)
 
 **Реализация C:** [tlsf.c:1180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1180)
 
-Источник: [tlsf.h:66](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L66)
+Источник: [tlsf.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-66) · [Адаптер LMX: os.lm2:5589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5589)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
@@ -465,7 +465,7 @@ pool_t tlsf_get_pool ( tlsf_t tlsf )
 
 **Нативный результат:** `pool_t`.
 
-**Форма вызова [`tlsf_get_pool`](../os.lm2#L5788):**
+**Форма вызова [`tlsf_get_pool`](../os.lm2#L5762):**
 
 ```lm2
 os\memory\tlsf\tlsf_get_pool(input_tlsf)
@@ -473,7 +473,7 @@ os\memory\tlsf\tlsf_get_pool(input_tlsf)
 
 **Реализация C:** [tlsf.c:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1110)
 
-Источник: [tlsf.h:56](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L56)
+Источник: [tlsf.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-56) · [Адаптер LMX: os.lm2:5757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5757)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
@@ -498,7 +498,7 @@ void * tlsf_malloc ( tlsf_t tlsf , size_t bytes )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`tlsf_malloc`](../os.lm2#L5666):**
+**Форма вызова [`tlsf_malloc`](../os.lm2#L5640):**
 
 ```lm2
 os\memory\tlsf\tlsf_malloc(input_tlsf input_bytes)
@@ -506,7 +506,7 @@ os\memory\tlsf\tlsf_malloc(input_tlsf input_bytes)
 
 **Реализация C:** [tlsf.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1115)
 
-Источник: [tlsf.h:62](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L62) · [tlsf.h:63](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L63)
+Источник: [tlsf.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-62) · [Адаптер LMX: os.lm2:5632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5632) · [tlsf.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-63) · [Адаптер LMX: os.lm2:5632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5632)
 
 **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
@@ -530,7 +530,7 @@ void * tlsf_memalign ( tlsf_t tlsf , size_t align , size_t bytes )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`tlsf_memalign`](../os.lm2#L5680):**
+**Форма вызова [`tlsf_memalign`](../os.lm2#L5654):**
 
 ```lm2
 os\memory\tlsf\tlsf_memalign(input_tlsf input_align input_bytes)
@@ -538,7 +538,7 @@ os\memory\tlsf\tlsf_memalign(input_tlsf input_align input_bytes)
 
 **Реализация C:** [tlsf.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1123)
 
-Источник: [tlsf.h:64](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L64)
+Источник: [tlsf.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-64) · [Адаптер LMX: os.lm2:5645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5645)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
@@ -560,7 +560,7 @@ size_t tlsf_pool_overhead ( void )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`tlsf_pool_overhead`](../os.lm2#L5711):**
+**Форма вызова [`tlsf_pool_overhead`](../os.lm2#L5685):**
 
 ```lm2
 os\memory\tlsf\tlsf_pool_overhead()
@@ -568,7 +568,7 @@ os\memory\tlsf\tlsf_pool_overhead()
 
 **Реализация C:** [tlsf.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-970)
 
-Источник: [tlsf.c:965](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.c#L965) · [tlsf.h:76](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L76)
+Источник: [tlsf.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-965) · [tlsf.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-76) · [Адаптер LMX: os.lm2:5658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5658)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
@@ -594,7 +594,7 @@ void * tlsf_realloc ( tlsf_t tlsf , void * ptr , size_t size )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`tlsf_realloc`](../os.lm2#L5653):**
+**Форма вызова [`tlsf_realloc`](../os.lm2#L5627):**
 
 ```lm2
 os\memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
@@ -615,7 +615,7 @@ os\memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
 
 **Реализация C:** [tlsf.c:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1208)
 
-Источник: [tlsf.c:1195](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.c#L1195) · [tlsf.h:65](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L65)
+Источник: [tlsf.c:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1195) · [tlsf.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-65) · [Адаптер LMX: os.lm2:5614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5614)
 
 **По теме:** [DevDocs: realloc (связанная операция C)](https://devdocs.io/c/memory/realloc) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
@@ -636,7 +636,7 @@ void tlsf_remove_pool ( tlsf_t tlsf , pool_t pool )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`tlsf_remove_pool`](../os.lm2#L5610):**
+**Форма вызова [`tlsf_remove_pool`](../os.lm2#L5584):**
 
 ```lm2
 os\memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
@@ -644,7 +644,7 @@ os\memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
 
 **Реализация C:** [tlsf.c:1029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1029)
 
-Источник: [tlsf.h:60](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L60)
+Источник: [tlsf.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-60) · [Адаптер LMX: os.lm2:5578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5578)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
@@ -666,7 +666,7 @@ size_t tlsf_size ( void )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`tlsf_size`](../os.lm2#L5717):**
+**Форма вызова [`tlsf_size`](../os.lm2#L5691):**
 
 ```lm2
 os\memory\tlsf\tlsf_size()
@@ -694,7 +694,7 @@ int: atLeast16 measured >= 16
 
 **Реализация C:** [tlsf.c:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-945)
 
-Источник: [tlsf.c:941](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.c#L941) · [tlsf.h:71](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L71) · [tlsf.h:72](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L72)
+Источник: [tlsf.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-941) · [tlsf.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-71) · [Адаптер LMX: os.lm2:5658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5658) · [tlsf.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-72) · [Адаптер LMX: os.lm2:5658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5658)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)
 
@@ -716,7 +716,7 @@ void tlsf_walk_pool ( pool_t pool , tlsf_walker walker , void * user )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`tlsf_walk_pool`](../os.lm2#L5587):**
+**Форма вызова [`tlsf_walk_pool`](../os.lm2#L5561):**
 
 ```lm2
 os\memory\tlsf\tlsf_walk_pool(input_pool input_walker input_user)
@@ -724,6 +724,6 @@ os\memory\tlsf\tlsf_walk_pool(input_pool input_walker input_user)
 
 **Реализация C:** [tlsf.c:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-904)
 
-Источник: [tlsf.h:81](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L81)
+Источник: [tlsf.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=ru#line-81) · [Адаптер LMX: os.lm2:5553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5553)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Репозиторий: tlsf](https://github.com/mattconte/tlsf)

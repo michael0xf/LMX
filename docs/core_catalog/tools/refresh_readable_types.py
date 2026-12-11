@@ -75,12 +75,15 @@ def render_retained(projection, helps, choices, priorities):
 
     entries, unavailable = projection["entries"], projection["unavailable"]
     for row in entries.values():
-        body_path = adapters.native_grouped_route(
-            {"component": row["component"], "name": row["symbol"]}, {"package": row["package"]}, row)
-        data_path, operation = body_path.rsplit("\\", 1)
+        # Standard LMX forms are not an ABI key: distinct C contracts may now
+        # have the same public spelling. Keep the retained DATA/body identity.
+        body_path, data_path = row["body_path"], row["data_path"]
+        body_parent, operation = body_path.rsplit("\\", 1)
         library_path = row["library_path"]
+        if body_parent != data_path or not data_path.startswith(library_path + "\\"):
+            raise ValueError("Retained DATA/body route differs: " + row["id"])
         fields = [(field["type"], field["name"]) for field in row["data"]]
-        shape = (tuple(fields), row["return"])
+        shape = (tuple(fields), row["return"], adapters.native_data_contract(row))
         if shapes.setdefault(data_path, shape) != shape:
             raise ValueError("Readable DATA groups collide: " + data_path)
         at(data_path)["data"] = [typ + ": " + name for typ, name in fields]
@@ -89,13 +92,11 @@ def render_retained(projection, helps, choices, priorities):
         body = at(body_path)
         if body["code"] is not None:
             raise ValueError("Readable method paths collide: " + body_path)
-        body["code"] = [("return: " if row["return"] else "") + row["native_gate"] + "(" +
-                        " ".join(name for _, name in fields) + ")"]
+        body["code"] = [native.native_call_text(row)]
         body["before"] = method_help.source_comment_lines(helps[row["id"]])
-        tail = data_path[len(library_path) + 1:]
-        signature_name = adapters.short_group(("SDL" if row["library"] == "sdl" else row["library"]) +
-                                               "_" + tail.replace("\\", "_"))
-        signature_path = library_path + "\\" + signature_name
+        signature_path = row["signature_path"]
+        if signature_path.rsplit("\\", 1)[0] != library_path:
+            raise ValueError("Retained signature leaves its library: " + row["id"])
         if signatures[library_path].setdefault(signature_path, data_path) != data_path:
             raise ValueError("Readable signature paths collide: " + signature_path)
         alias_path = library_path + "\\" + operation
@@ -192,8 +193,7 @@ def prepare(root):
             start = locations.get(row["data_path"], 0)
             if not start or [line.strip() for line in lines[start:start + len(expected_data)]] != expected_data:
                 raise ValueError("Native DATA differs from its retained fields: " + row["id"])
-            expected = ("return: " if row["return"] else "") + row["native_gate"] + "(" + \
-                       " ".join(field["name"] for field in row["data"]) + ")"
+            expected = native.native_call_text(row)
             if lines[row["body_line"]].strip() != expected:
                 raise ValueError("Native method is not its retained forwarding call: " + row["id"])
     projection = deepcopy(original)
@@ -218,7 +218,8 @@ def prepare(root):
         if original["generated_files"].get(name) != native_files[name]:
             raise ValueError("Native facts differ from their retained hash: " + name)
     registry = {"format": "lmx.readable-type-registry.v1", "path": TABLE,
-                "sha256": digest(inputs[TABLE]), "rows": len(table.by_name),
+                "sha256": digest(inputs[TABLE]), "rows": len(table.rows),
+                "public_forms": len(table.by_name),
                 "local_declarations": sum(map(len, definitions.values())),
                 "native_contracts_sha256": digest(packed(after_contracts))}
     projection["type_registry"] = registry

@@ -47,7 +47,7 @@ C99Help_text_hash_extra_isocline:
     ---
     Examples:
         usage:
-            const_char_ptr: s
+            const: @char: s
             long: len
             return: native_bool
             run:
@@ -61,11 +61,11 @@ C99Help_text_hash_extra_isocline:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Classify the one-byte character 7 as an ASCII digit."
         behavior:
-            const_char_ptr: s
+            const: @char: s
             long: len
             return: int
             check:
-                const_char_ptr: input00_00 s
+                const: @char: input00_00 s
                 long: input00_01 len
                 native_bool: actual00 C99Help_text_hash_extra_isocline\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)

@@ -6,7 +6,7 @@ MpackBinary:
     return: int
     run:
         []char: payloadBytes "A\0B!\0"
-        const_char_ptr: payload @payloadBytes[0]
+        const: @char: payload @payloadBytes[0]
         document\binary\mpack\mpack_writer_t: writer
         document\binary\mpack\mpack_tree_t: tree
         @char: data 0

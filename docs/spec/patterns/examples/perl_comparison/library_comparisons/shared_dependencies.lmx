@@ -1323,7 +1323,7 @@ RxNormalize:
         return: RxLiteral\literal(value := value)
 
 RxOctet:
-    []char: source
+    @[]char: source
     int: index
     return: int
     read:
@@ -1386,7 +1386,7 @@ RxPreparedSource:
 RxPreparedText:
     @TextView: view 0
     int: profile 0
-    []char: source ""
+    @[]char: source 0
     []int: units []
     []int: byteOffsets []
 
@@ -1632,7 +1632,7 @@ RxSpanMake:
         return: out
 
 RxTextBuild:
-    []char: source
+    @[]char: source
     int: profile
     return: @
     make:
@@ -1699,9 +1699,8 @@ RxTextBuild:
         offsets[used] := byteAt
         sys\resize(units used)
         sys\resize(offsets, used + 1)
-        @: out (@TextView: view 0; int: profile 0; []char: source ""; []int: units []; []int: byteOffsets [])
+        @: out (@TextView: view 0; int: profile 0; @[]char: source 0; []int: units []; []int: byteOffsets [])
         out\profile := profile
-        sys\resize(out\source, length(source))
         out\source := source
         sys\resize(out\units, length(units))
         out\units := units

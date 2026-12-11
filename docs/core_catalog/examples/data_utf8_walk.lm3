@@ -5,7 +5,7 @@ Utf8Walk:
     return: int
     run:
         []char: cursorBytes "AΩ🙂\0"
-        @text\utf8\const_utf8_int8_t: cursor @cursorBytes[0]
+        @text\utf8\utf8_int8_t: cursor @cursorBytes[0]
         text\utf8\utf8_int32_t: codepoint 0
         Standard\assert(text\utf8valid(cursor) = 0)
         cursor := text\utf8codepoint(cursor, @codepoint)

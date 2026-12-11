@@ -1,2 +1,2 @@
-@text\search\apr_util\const_apr_strmatch_pattern: address text\search\apr_util\strmatch_precompile(p s case_sensitive)
+const: @text\search\apr_util\apr_strmatch_pattern: address text\search\apr_util\strmatch_precompile(p s case_sensitive)
 int: hasAddress address != 0

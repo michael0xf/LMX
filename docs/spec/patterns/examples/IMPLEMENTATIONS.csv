@@ -9,7 +9,7 @@ perl,PI03,Стабильная сортировка и unique,1603,Perl,1174,89,
 perl,PI04,Группировка с произвольным ключом,742,Perl,568,42,26,implementation_only
 perl,PI05,Композиция записей и копирование data-графа,70,Perl,1002,6,44,implementation_only
 perl,PI06,Полный синхронный bracket,401,Perl,454,18,23,implementation_only
-perl,PI07,Построение шаблонов и операции над regex-движком,8517,Perl,3999,371,168,implementation_only
+perl,PI07,Построение шаблонов и операции над regex-движком,8482,Perl,3999,370,168,implementation_only
 sbcl,SI01,"Обходы, фильтрация и свёртка",2413,Common Lisp (SBCL),1503,122,47,implementation_only
 sbcl,SI02,"Короткие предикаты, первый индекс и запись значения",1406,Common Lisp (SBCL),674,82,24,implementation_only
 sbcl,SI03,Устойчивая сортировка и первые уникальные элементы,1603,Common Lisp (SBCL),1218,89,43,implementation_only

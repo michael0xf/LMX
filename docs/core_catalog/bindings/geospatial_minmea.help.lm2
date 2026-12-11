@@ -41,7 +41,7 @@ C99Help_geospatial_minmea:
     ---
     Examples:
         usage:
-            @geo\minmea\const_struct_minmea_float: f
+            const: @geo\minmea\struct_minmea_float: f
             return: float
             run:
                 return: geo\minmea_tofloat(f)
@@ -54,10 +54,10 @@ C99Help_geospatial_minmea:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Convert value 25 with scale 10 to 2.5."
         behavior:
-            @geo\minmea\const_struct_minmea_float: f
+            const: @geo\minmea\struct_minmea_float: f
             return: int
             check:
-                @geo\minmea\const_struct_minmea_float: input00_00 f
+                const: @geo\minmea\struct_minmea_float: input00_00 f
                 float: actual00 C99Help_geospatial_minmea\Examples\usage\run(input00_00)
                 if: actual00 != (2.5)
                     return: 0

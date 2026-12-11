@@ -9,7 +9,7 @@ Use `evbuffer_add` to append `abc` to an empty Libevent buffer. Measure the queu
 
 ```lm2
 BytesQueued:
-    @net\event\libevent\const_struct_evbuffer: queue
+    const: @net\event\libevent\struct_evbuffer: queue
     return: size_t
     run:
         return: net\event\libevent\evbuffer_get_length(queue)
@@ -67,7 +67,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_add_to_rate_limit_group ( struct buffereven
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_add_to_rate_limit_group`](../net.lm2#L12066):**
+**Call shape [`bufferevent_add_to_rate_limit_group`](../net.lm2#L11891):**
 
 ```lm2
 net\event\libevent\bufferevent_add_to_rate_limit_group(input_bev input_g)
@@ -86,7 +86,7 @@ Return 0 on success and -1 on failure.
 
 **C implementation:** [bufferevent_ratelim.c:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-735)
 
-Source: [bufferevent.h:869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L869) · [bufferevent.h:880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L880)
+Source: [bufferevent.h:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-869) · [LMX adapter: net.lm2:11881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11881) · [bufferevent.h:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-880) · [LMX adapter: net.lm2:11881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11881)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -111,7 +111,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_base_set ( struct event_base * base , struc
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`bufferevent_base_set`](../net.lm2#L13814):**
+**Call shape [`bufferevent_base_set`](../net.lm2#L13643):**
 
 ```lm2
 net\event\libevent\bufferevent_base_set(input_base input_bufev)
@@ -130,7 +130,7 @@ see: bufferevent_new()
 
 **C implementation:** [bufferevent_sock.c:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-678)
 
-Source: [bufferevent_sock.c:676](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_sock.c#L676) · [bufferevent.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L256) · [bufferevent.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L268)
+Source: [bufferevent_sock.c:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-676) · [bufferevent.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-256) · [LMX adapter: net.lm2:13634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13634) · [bufferevent.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-268) · [LMX adapter: net.lm2:13634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13634)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -154,7 +154,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_decref ( struct bufferevent * bufev )
 
 **Result:** 1 if the bufferevent was freed, otherwise 0 (still referenced)
 
-**Call shape [`bufferevent_decref`](../net.lm2#L15769):**
+**Call shape [`bufferevent_decref`](../net.lm2#L15622):**
 
 ```lm2
 net\event\libevent\bufferevent_decref(input_bufev)
@@ -171,7 +171,7 @@ with a bufferevent if the reference count hits 0.
 
 **C implementation:** [bufferevent.c:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-799)
 
-Source: [bufferevent.h:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L580) · [bufferevent.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L592)
+Source: [bufferevent.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-580) · [LMX adapter: net.lm2:15615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15615) · [bufferevent.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-592) · [LMX adapter: net.lm2:15615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15615)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -194,7 +194,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_decrement_read_limit ( struct bufferevent *
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_decrement_read_limit`](../net.lm2#L11867):**
+**Call shape [`bufferevent_decrement_read_limit`](../net.lm2#L11685):**
 
 ```lm2
 net\event\libevent\bufferevent_decrement_read_limit(input_bev input_decr)
@@ -202,7 +202,7 @@ net\event\libevent\bufferevent_decrement_read_limit(input_bev input_decr)
 
 **C implementation:** [bufferevent_ratelim.c:969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-969)
 
-Source: [bufferevent.h:957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L957) · [bufferevent.h:972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L972)
+Source: [bufferevent.h:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-957) · [LMX adapter: net.lm2:11678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11678) · [bufferevent.h:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-972) · [LMX adapter: net.lm2:11678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11678)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -225,7 +225,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_decrement_write_limit ( struct bufferevent 
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_decrement_write_limit`](../net.lm2#L11873):**
+**Call shape [`bufferevent_decrement_write_limit`](../net.lm2#L11691):**
 
 ```lm2
 net\event\libevent\bufferevent_decrement_write_limit(input_bev input_decr)
@@ -233,7 +233,7 @@ net\event\libevent\bufferevent_decrement_write_limit(input_bev input_decr)
 
 **C implementation:** [bufferevent_ratelim.c:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-996)
 
-Source: [bufferevent.h:974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L974)
+Source: [bufferevent.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-974) · [LMX adapter: net.lm2:11678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11678)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -258,7 +258,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_disable ( struct bufferevent * bufev , shor
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`bufferevent_disable`](../net.lm2#L12138):**
+**Call shape [`bufferevent_disable`](../net.lm2#L11964):**
 
 ```lm2
 net\event\libevent\bufferevent_disable(input_bufev input_event)
@@ -273,7 +273,7 @@ see: bufferevent_enable()
 
 **C implementation:** [bufferevent.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-573)
 
-Source: [bufferevent.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L465) · [bufferevent.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L474)
+Source: [bufferevent.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-465) · [LMX adapter: net.lm2:11955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11955) · [bufferevent.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-474) · [LMX adapter: net.lm2:11955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11955)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -298,7 +298,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_enable ( struct bufferevent * bufev , short
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`bufferevent_enable`](../net.lm2#L12146):**
+**Call shape [`bufferevent_enable`](../net.lm2#L11972):**
 
 ```lm2
 net\event\libevent\bufferevent_enable(input_bufev input_event)
@@ -313,7 +313,7 @@ see: bufferevent_disable()
 
 **C implementation:** [bufferevent.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-482)
 
-Source: [bufferevent.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L454) · [bufferevent.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L463)
+Source: [bufferevent.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-454) · [LMX adapter: net.lm2:11955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11955) · [bufferevent.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-463) · [LMX adapter: net.lm2:11955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11955)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -342,7 +342,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_filter_new ( struct buffer
 
 **Native result:** `struct bufferevent *`.
 
-**Call shape [`bufferevent_filter_new`](../net.lm2#L11839):**
+**Call shape [`bufferevent_filter_new`](../net.lm2#L11657):**
 
 ```lm2
 net\event\libevent\bufferevent_filter_new(input_underlying input_input_filter input_output_filter input_options input_free_context input_ctx)
@@ -350,7 +350,7 @@ net\event\libevent\bufferevent_filter_new(input_underlying input_input_filter in
 
 **C implementation:** [bufferevent_filter.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_filter.c&lang=en#line-170)
 
-Source: [bufferevent.h:707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L707) · [bufferevent.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L722)
+Source: [bufferevent.h:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-707) · [LMX adapter: net.lm2:11640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11640) · [bufferevent.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-722) · [LMX adapter: net.lm2:11640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11640)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -376,7 +376,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_flush ( struct bufferevent * bufev , short 
 
 **Result:** -1 on failure, 0 if no data was produces, 1 if data was produced
 
-**Call shape [`bufferevent_flush`](../net.lm2#L12162):**
+**Call shape [`bufferevent_flush`](../net.lm2#L11988):**
 
 ```lm2
 net\event\libevent\bufferevent_flush(input_bufev input_iotype input_mode)
@@ -384,7 +384,7 @@ net\event\libevent\bufferevent_flush(input_bufev input_iotype input_mode)
 
 **C implementation:** [bufferevent.c:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-667)
 
-Source: [bufferevent.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L609) · [bufferevent.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L618)
+Source: [bufferevent.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-609) · [LMX adapter: net.lm2:11977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11977) · [bufferevent.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-618) · [LMX adapter: net.lm2:11977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11977)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -406,7 +406,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_free ( struct bufferevent * bufev )
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_free`](../net.lm2#L15817):**
+**Call shape [`bufferevent_free`](../net.lm2#L15670):**
 
 ```lm2
 net\event\libevent\bufferevent_free(input_bufev)
@@ -422,7 +422,7 @@ flushed before the bufferevent is freed.
 
 **C implementation:** [bufferevent.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-806)
 
-Source: [bufferevent.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L296) · [bufferevent.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L305)
+Source: [bufferevent.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-296) · [LMX adapter: net.lm2:15665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15665) · [bufferevent.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-305) · [LMX adapter: net.lm2:15665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15665)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -446,7 +446,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * bufferevent_get_base ( struct buffereve
 
 **Native result:** `struct event_base *`.
 
-**Call shape [`bufferevent_get_base`](../net.lm2#L15726):**
+**Call shape [`bufferevent_get_base`](../net.lm2#L15579):**
 
 ```lm2
 net\event\libevent\bufferevent_get_base(input_bev)
@@ -454,7 +454,7 @@ net\event\libevent\bufferevent_get_base(input_bev)
 
 **C implementation:** [bufferevent.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-436)
 
-Source: [bufferevent.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L270) · [bufferevent.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L274)
+Source: [bufferevent.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-270) · [LMX adapter: net.lm2:15573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15573) · [bufferevent.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-274) · [LMX adapter: net.lm2:15573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15573)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -478,7 +478,7 @@ EVENT2_EXPORT_SYMBOL short bufferevent_get_enabled ( struct bufferevent * bufev 
 
 **Result:** A combination of EV_READ | EV_WRITE
 
-**Call shape [`bufferevent_get_enabled`](../net.lm2#L15808):**
+**Call shape [`bufferevent_get_enabled`](../net.lm2#L15661):**
 
 ```lm2
 net\event\libevent\bufferevent_get_enabled(input_bufev)
@@ -486,7 +486,7 @@ net\event\libevent\bufferevent_get_enabled(input_bufev)
 
 **C implementation:** [bufferevent.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-919)
 
-Source: [bufferevent.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L476) · [bufferevent.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L483)
+Source: [bufferevent.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-476) · [LMX adapter: net.lm2:15654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15654) · [bufferevent.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-483) · [LMX adapter: net.lm2:15654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15654)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -510,7 +510,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * bufferevent_get_input ( struct buffereven
 
 **Result:** the evbuffer object for the input buffer
 
-**Call shape [`bufferevent_get_input`](../net.lm2#L15780):**
+**Call shape [`bufferevent_get_input`](../net.lm2#L15633):**
 
 ```lm2
 net\event\libevent\bufferevent_get_input(input_bufev)
@@ -537,7 +537,7 @@ The user MUST NOT set the callback on this buffer.
 
 **C implementation:** [bufferevent.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-424)
 
-Source: [bufferevent.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L427) · [bufferevent.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L437)
+Source: [bufferevent.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-427) · [LMX adapter: net.lm2:15626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15626) · [bufferevent.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-437) · [LMX adapter: net.lm2:15626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15626)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -561,7 +561,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_single_read ( struct buffere
 
 **Native result:** `ev_ssize_t`.
 
-**Call shape [`bufferevent_get_max_single_read`](../net.lm2#L15657):**
+**Call shape [`bufferevent_get_max_single_read`](../net.lm2#L15510):**
 
 ```lm2
 net\event\libevent\bufferevent_get_max_single_read(input_bev)
@@ -569,7 +569,7 @@ net\event\libevent\bufferevent_get_max_single_read(input_bev)
 
 **C implementation:** [bufferevent_ratelim.c:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-883)
 
-Source: [bufferevent.h:907](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L907) · [bufferevent.h:909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L909)
+Source: [bufferevent.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-907) · [LMX adapter: net.lm2:15504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15504) · [bufferevent.h:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-909) · [LMX adapter: net.lm2:15504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15504)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -593,7 +593,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_single_write ( struct buffer
 
 **Native result:** `ev_ssize_t`.
 
-**Call shape [`bufferevent_get_max_single_write`](../net.lm2#L15663):**
+**Call shape [`bufferevent_get_max_single_write`](../net.lm2#L15516):**
 
 ```lm2
 net\event\libevent\bufferevent_get_max_single_write(input_bev)
@@ -601,7 +601,7 @@ net\event\libevent\bufferevent_get_max_single_write(input_bev)
 
 **C implementation:** [bufferevent_ratelim.c:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-894)
 
-Source: [bufferevent.h:911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L911) · [bufferevent.h:913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L913)
+Source: [bufferevent.h:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-911) · [LMX adapter: net.lm2:15504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15504) · [bufferevent.h:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-913) · [LMX adapter: net.lm2:15504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15504)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -623,7 +623,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_to_read ( struct bufferevent
 
 **Native result:** `ev_ssize_t`.
 
-**Call shape [`bufferevent_get_max_to_read`](../net.lm2#L15668):**
+**Call shape [`bufferevent_get_max_to_read`](../net.lm2#L15521):**
 
 ```lm2
 net\event\libevent\bufferevent_get_max_to_read(input_bev)
@@ -631,7 +631,7 @@ net\event\libevent\bufferevent_get_max_to_read(input_bev)
 
 **C implementation:** [bufferevent_ratelim.c:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-905)
 
-Source: [bufferevent.h:933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L933)
+Source: [bufferevent.h:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-933) · [LMX adapter: net.lm2:15504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15504)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -653,7 +653,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_to_write ( struct buffereven
 
 **Native result:** `ev_ssize_t`.
 
-**Call shape [`bufferevent_get_max_to_write`](../net.lm2#L15673):**
+**Call shape [`bufferevent_get_max_to_write`](../net.lm2#L15526):**
 
 ```lm2
 net\event\libevent\bufferevent_get_max_to_write(input_bev)
@@ -661,7 +661,7 @@ net\event\libevent\bufferevent_get_max_to_write(input_bev)
 
 **C implementation:** [bufferevent_ratelim.c:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-915)
 
-Source: [bufferevent.h:935](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L935)
+Source: [bufferevent.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-935) · [LMX adapter: net.lm2:15504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15504)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -685,13 +685,13 @@ EVENT2_EXPORT_SYMBOL unsigned long bufferevent_get_openssl_error ( struct buffer
 
 **Native result:** `unsigned long`.
 
-**Call shape [`bufferevent_get_openssl_error`](../net.lm2#L15736):**
+**Call shape [`bufferevent_get_openssl_error`](../net.lm2#L15589):**
 
 ```lm2
 net\event\libevent\bufferevent_get_openssl_error(input_bev)
 ```
 
-Source: [bufferevent_ssl.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_ssl.h#L124) · [bufferevent_ssl.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_ssl.h#L126)
+Source: [bufferevent_ssl.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-124) · [LMX adapter: net.lm2:15583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15583) · [bufferevent_ssl.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-126) · [LMX adapter: net.lm2:15583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15583)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -715,7 +715,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * bufferevent_get_output ( struct buffereve
 
 **Result:** the evbuffer object for the output buffer
 
-**Call shape [`bufferevent_get_output`](../net.lm2#L15787):**
+**Call shape [`bufferevent_get_output`](../net.lm2#L15640):**
 
 ```lm2
 net\event\libevent\bufferevent_get_output(input_bufev)
@@ -733,7 +733,7 @@ triggered if the output buffer was manipulated.
 
 **C implementation:** [bufferevent.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-430)
 
-Source: [bufferevent.h:439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L439) · [bufferevent.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L452)
+Source: [bufferevent.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-439) · [LMX adapter: net.lm2:15626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15626) · [bufferevent.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-452) · [LMX adapter: net.lm2:15626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15626)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -747,7 +747,7 @@ Return the priority of a bufferevent.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bufev` | `@const_struct_bufferevent` | Buffered I/O connection with read/write buffers and callbacks. † |
+| `bufev` | `const: @struct_bufferevent` | Buffered I/O connection with read/write buffers and callbacks. † |
 
 **LMX result type:** `int`.
 
@@ -757,7 +757,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_get_priority ( const struct bufferevent * b
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_get_priority`](../net.lm2#L15378):**
+**Call shape [`bufferevent_get_priority`](../net.lm2#L15227):**
 
 ```lm2
 net\event\libevent\bufferevent_get_priority(input_bufev)
@@ -772,7 +772,7 @@ Only supported for socket bufferevents
 
 **C implementation:** [bufferevent.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-442)
 
-Source: [bufferevent.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L288) · [bufferevent.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L294)
+Source: [bufferevent.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-288) · [LMX adapter: net.lm2:15221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15221) · [bufferevent.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-294) · [LMX adapter: net.lm2:15221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15221)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -796,7 +796,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_read_limit ( struct bufferevent 
 
 **Native result:** `ev_ssize_t`.
 
-**Call shape [`bufferevent_get_read_limit`](../net.lm2#L15680):**
+**Call shape [`bufferevent_get_read_limit`](../net.lm2#L15533):**
 
 ```lm2
 net\event\libevent\bufferevent_get_read_limit(input_bev)
@@ -819,7 +819,7 @@ Calling `run` yields a `ev_ssize_t` value that another method of the same input 
 
 **C implementation:** [bufferevent_ratelim.c:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-819)
 
-Source: [bufferevent_ratelim.c:816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L816) · [bufferevent.h:915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L915) · [bufferevent.h:927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L927)
+Source: [bufferevent_ratelim.c:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-816) · [bufferevent.h:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-915) · [LMX adapter: net.lm2:15504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15504) · [bufferevent.h:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-927) · [LMX adapter: net.lm2:15504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15504)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -831,9 +831,9 @@ Source: [bufferevent_ratelim.c:816](https://github.com/michael0xf/LMX/blob/43981
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bev` | `@const_struct_bufferevent` | Buffered I/O connection with read/write buffers and callbacks. † |
+| `bev` | `const: @struct_bufferevent` | Buffered I/O connection with read/write buffers and callbacks. † |
 
-**LMX result type:** `@const_struct_ev_token_bucket_cfg`.
+**LMX result type:** `const: @struct_ev_token_bucket_cfg`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const struct ev_token_bucket_cfg * bufferevent_get_token_bucket_cfg ( const struct bufferevent * bev )
@@ -841,7 +841,7 @@ EVENT2_EXPORT_SYMBOL const struct ev_token_bucket_cfg * bufferevent_get_token_bu
 
 **Native result:** `const struct ev_token_bucket_cfg *`.
 
-**Call shape [`bufferevent_get_token_bucket_cfg`](../net.lm2#L15368):**
+**Call shape [`bufferevent_get_token_bucket_cfg`](../net.lm2#L15217):**
 
 ```lm2
 net\event\libevent\bufferevent_get_token_bucket_cfg(input_bev)
@@ -849,7 +849,7 @@ net\event\libevent\bufferevent_get_token_bucket_cfg(input_bev)
 
 **C implementation:** [bufferevent_ratelim.c:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-925)
 
-Source: [bufferevent.h:938](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L938)
+Source: [bufferevent.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-938) · [LMX adapter: net.lm2:15212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15212)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -873,7 +873,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_get_underlying ( struct bu
 
 **Native result:** `struct bufferevent *`.
 
-**Call shape [`bufferevent_get_underlying`](../net.lm2#L15747):**
+**Call shape [`bufferevent_get_underlying`](../net.lm2#L15600):**
 
 ```lm2
 net\event\libevent\bufferevent_get_underlying(input_bufev)
@@ -881,7 +881,7 @@ net\event\libevent\bufferevent_get_underlying(input_bufev)
 
 **C implementation:** [bufferevent.c:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-929)
 
-Source: [bufferevent.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L365) · [bufferevent.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L370)
+Source: [bufferevent.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-365) · [LMX adapter: net.lm2:15593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15593) · [bufferevent.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-370) · [LMX adapter: net.lm2:15593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15593)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -905,7 +905,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_write_limit ( struct bufferevent
 
 **Native result:** `ev_ssize_t`.
 
-**Call shape [`bufferevent_get_write_limit`](../net.lm2#L15687):**
+**Call shape [`bufferevent_get_write_limit`](../net.lm2#L15540):**
 
 ```lm2
 net\event\libevent\bufferevent_get_write_limit(input_bev)
@@ -913,7 +913,7 @@ net\event\libevent\bufferevent_get_write_limit(input_bev)
 
 **C implementation:** [bufferevent_ratelim.c:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-838)
 
-Source: [bufferevent_ratelim.c:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L835) · [bufferevent.h:929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L929)
+Source: [bufferevent_ratelim.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-835) · [bufferevent.h:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-929) · [LMX adapter: net.lm2:15504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15504)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -939,7 +939,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_getcb ( struct bufferevent * bufev , buffe
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_getcb`](../net.lm2#L12021):**
+**Call shape [`bufferevent_getcb`](../net.lm2#L11845):**
 
 ```lm2
 net\event\libevent\bufferevent_getcb(input_bufev input_readcb_ptr input_writecb_ptr input_eventcb_ptr input_cbarg_ptr)
@@ -954,7 +954,7 @@ see: buffervent_setcb()
 
 **C implementation:** [bufferevent.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-404)
 
-Source: [bufferevent.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L327) · [bufferevent.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L342)
+Source: [bufferevent.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-327) · [LMX adapter: net.lm2:11828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11828) · [bufferevent.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-342) · [LMX adapter: net.lm2:11828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11828)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -978,7 +978,7 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t bufferevent_getfd ( struct bufferevent * bu
 
 **Native result:** `evutil_socket_t`.
 
-**Call shape [`bufferevent_getfd`](../net.lm2#L15758):**
+**Call shape [`bufferevent_getfd`](../net.lm2#L15611):**
 
 ```lm2
 net\event\libevent\bufferevent_getfd(input_bufev)
@@ -986,7 +986,7 @@ net\event\libevent\bufferevent_getfd(input_bufev)
 
 **C implementation:** [bufferevent.c:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-880)
 
-Source: [bufferevent.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L358) · [bufferevent.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L363)
+Source: [bufferevent.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-358) · [LMX adapter: net.lm2:15604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15604) · [bufferevent.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-363) · [LMX adapter: net.lm2:15604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15604)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1013,7 +1013,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_getwatermark ( struct bufferevent * bufev ,
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_getwatermark`](../net.lm2#L12207):**
+**Call shape [`bufferevent_getwatermark`](../net.lm2#L12033):**
 
 ```lm2
 net\event\libevent\bufferevent_getwatermark(input_bufev input_events input_lowmark input_highmark)
@@ -1021,7 +1021,7 @@ net\event\libevent\bufferevent_getwatermark(input_bufev input_events input_lowma
 
 **C implementation:** [bufferevent.c:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-641)
 
-Source: [bufferevent.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L540) · [bufferevent.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L551)
+Source: [bufferevent.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-540) · [LMX adapter: net.lm2:12020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12020) · [bufferevent.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-551) · [LMX adapter: net.lm2:12020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12020)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1043,7 +1043,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_incref ( struct bufferevent * bufev )
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_incref`](../net.lm2#L15824):**
+**Call shape [`bufferevent_incref`](../net.lm2#L15677):**
 
 ```lm2
 net\event\libevent\bufferevent_incref(input_bufev)
@@ -1051,7 +1051,7 @@ net\event\libevent\bufferevent_incref(input_bufev)
 
 **C implementation:** [bufferevent.c:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-815)
 
-Source: [bufferevent.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L569) · [bufferevent.h:578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L578)
+Source: [bufferevent.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-569) · [LMX adapter: net.lm2:15665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15665) · [bufferevent.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-578) · [LMX adapter: net.lm2:15665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15665)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1073,7 +1073,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_lock ( struct bufferevent * bufev )
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_lock`](../net.lm2#L15830):**
+**Call shape [`bufferevent_lock`](../net.lm2#L15683):**
 
 ```lm2
 net\event\libevent\bufferevent_lock(input_bufev)
@@ -1089,7 +1089,7 @@ either bufferevent_incref_and_lock_(), or BEV_LOCK.
 
 **C implementation:** [bufferevent.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-1027)
 
-Source: [bufferevent.c:1024](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent.c#L1024) · [bufferevent.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L554) · [bufferevent.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L559)
+Source: [bufferevent.c:1024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-1024) · [bufferevent.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-554) · [LMX adapter: net.lm2:15665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15665) · [bufferevent.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-559) · [LMX adapter: net.lm2:15665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15665)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1118,7 +1118,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_new ( evutil_socket_t fd ,
 **Result:** a pointer to a newly allocated bufferevent struct, or NULL if an
 error occurred
 
-**Call shape [`bufferevent_new`](../net.lm2#L11425):**
+**Call shape [`bufferevent_new`](../net.lm2#L11243):**
 
 ```lm2
 net\event\libevent\bufferevent_new(input_fd input_readcb input_writecb input_errorcb input_cbarg)
@@ -1157,7 +1157,7 @@ see: bufferevent_base_set(), bufferevent_free()
 
 **C implementation:** [bufferevent_sock.c:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-559)
 
-Source: [bufferevent_compat.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_compat.h#L36) · [bufferevent_compat.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_compat.h#L78)
+Source: [bufferevent_compat.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=en#line-36) · [LMX adapter: net.lm2:11226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11226) · [bufferevent_compat.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=en#line-78) · [LMX adapter: net.lm2:11226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11226)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1185,13 +1185,13 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_openssl_filter_new ( struc
 
 **Result:** A new bufferevent on success, or NULL on failure
 
-**Call shape [`bufferevent_openssl_filter_new`](../net.lm2#L13835):**
+**Call shape [`bufferevent_openssl_filter_new`](../net.lm2#L13664):**
 
 ```lm2
 net\event\libevent\bufferevent_openssl_filter_new(input_base input_underlying input_ssl input_state input_options)
 ```
 
-Source: [bufferevent_ssl.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_ssl.h#L56) · [bufferevent_ssl.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_ssl.h#L69)
+Source: [bufferevent_ssl.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-56) · [LMX adapter: net.lm2:13648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13648) · [bufferevent_ssl.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-69) · [LMX adapter: net.lm2:13648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13648)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1215,7 +1215,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_openssl_get_allow_dirty_shutdown ( struct b
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_openssl_get_allow_dirty_shutdown`](../net.lm2#L15697):**
+**Call shape [`bufferevent_openssl_get_allow_dirty_shutdown`](../net.lm2#L15550):**
 
 ```lm2
 net\event\libevent\bufferevent_openssl_get_allow_dirty_shutdown(input_bev)
@@ -1239,7 +1239,7 @@ not to use SSL 2.)
 
 </details>
 
-Source: [bufferevent_ssl.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_ssl.h#L93) · [bufferevent_ssl.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_ssl.h#L110)
+Source: [bufferevent_ssl.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-93) · [LMX adapter: net.lm2:15544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15544) · [bufferevent_ssl.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-110) · [LMX adapter: net.lm2:15544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15544)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1263,13 +1263,13 @@ EVENT2_EXPORT_SYMBOL struct ssl_st * bufferevent_openssl_get_ssl ( struct buffer
 
 **Native result:** `struct ssl_st *`.
 
-**Call shape [`bufferevent_openssl_get_ssl`](../net.lm2#L15797):**
+**Call shape [`bufferevent_openssl_get_ssl`](../net.lm2#L15650):**
 
 ```lm2
 net\event\libevent\bufferevent_openssl_get_ssl(input_bufev)
 ```
 
-Source: [bufferevent_ssl.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_ssl.h#L115) · [bufferevent_ssl.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_ssl.h#L118)
+Source: [bufferevent_ssl.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-115) · [LMX adapter: net.lm2:15644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15644) · [bufferevent_ssl.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-118) · [LMX adapter: net.lm2:15644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15644)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1290,13 +1290,13 @@ EVENT2_EXPORT_SYMBOL void bufferevent_openssl_set_allow_dirty_shutdown ( struct 
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_openssl_set_allow_dirty_shutdown`](../net.lm2#L11897):**
+**Call shape [`bufferevent_openssl_set_allow_dirty_shutdown`](../net.lm2#L11715):**
 
 ```lm2
 net\event\libevent\bufferevent_openssl_set_allow_dirty_shutdown(input_bev input_allow_dirty_shutdown)
 ```
 
-Source: [bufferevent_ssl.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_ssl.h#L112)
+Source: [bufferevent_ssl.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-112) · [LMX adapter: net.lm2:11709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11709)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1324,13 +1324,13 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_openssl_socket_new ( struc
 
 **Result:** A new bufferevent on success, or NULL on failure.
 
-**Call shape [`bufferevent_openssl_socket_new`](../net.lm2#L13625):**
+**Call shape [`bufferevent_openssl_socket_new`](../net.lm2#L13453):**
 
 ```lm2
 net\event\libevent\bufferevent_openssl_socket_new(input_base input_fd input_ssl input_state input_options)
 ```
 
-Source: [bufferevent_ssl.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_ssl.h#L75) · [bufferevent_ssl.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_ssl.h#L87)
+Source: [bufferevent_ssl.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-75) · [LMX adapter: net.lm2:13438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13438) · [bufferevent_ssl.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-87) · [LMX adapter: net.lm2:13438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13438)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1354,7 +1354,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_pair_get_partner ( struct 
 
 **Native result:** `struct bufferevent *`.
 
-**Call shape [`bufferevent_pair_get_partner`](../net.lm2#L15647):**
+**Call shape [`bufferevent_pair_get_partner`](../net.lm2#L15500):**
 
 ```lm2
 net\event\libevent\bufferevent_pair_get_partner(input_bev)
@@ -1362,7 +1362,7 @@ net\event\libevent\bufferevent_pair_get_partner(input_bev)
 
 **C implementation:** [bufferevent_pair.c:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_pair.c&lang=en#line-340)
 
-Source: [bufferevent.h:744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L744) · [bufferevent.h:749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L749)
+Source: [bufferevent.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-744) · [LMX adapter: net.lm2:15493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15493) · [bufferevent.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-749) · [LMX adapter: net.lm2:15493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15493)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1378,7 +1378,7 @@ Allocate a pair of linked bufferevents. The bufferevents behave as would two buf
 |---|---|---|
 | `base` | `@struct_event_base` | The event base to associate with the socketpair. |
 | `options` | `int` | A set of options for this bufferevent |
-| `pair` | `struct_bufferevent_ptr_array_2` | A pointer to an array to hold the two new bufferevent objects. |
+| `pair` | `@[]@struct_bufferevent` | A pointer to an array to hold the two new bufferevent objects. |
 
 **LMX result type:** `int`.
 
@@ -1388,7 +1388,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_pair_new ( struct event_base * base , int o
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`bufferevent_pair_new`](../net.lm2#L13744):**
+**Call shape [`bufferevent_pair_new`](../net.lm2#L13572):**
 
 ```lm2
 net\event\libevent\bufferevent_pair_new(input_base input_options input_pair)
@@ -1396,7 +1396,7 @@ net\event\libevent\bufferevent_pair_new(input_base input_options input_pair)
 
 **C implementation:** [bufferevent_pair.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_pair.c&lang=en#line-115)
 
-Source: [bufferevent.h:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L730) · [bufferevent.h:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L741)
+Source: [bufferevent.h:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-730) · [LMX adapter: net.lm2:13560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13560) · [bufferevent.h:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-741) · [LMX adapter: net.lm2:13560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13560)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1421,7 +1421,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_priority_set ( struct bufferevent * bufev ,
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`bufferevent_priority_set`](../net.lm2#L11910):**
+**Call shape [`bufferevent_priority_set`](../net.lm2#L11728):**
 
 ```lm2
 net\event\libevent\bufferevent_priority_set(input_bufev input_pri)
@@ -1438,7 +1438,7 @@ XXXX Should non-socket bufferevents support this?
 
 **C implementation:** [bufferevent_sock.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-654)
 
-Source: [bufferevent_sock.c:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_sock.c#L652) · [bufferevent.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L276) · [bufferevent.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L286)
+Source: [bufferevent_sock.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-652) · [bufferevent.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-276) · [LMX adapter: net.lm2:11719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11719) · [bufferevent.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-286) · [LMX adapter: net.lm2:11719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11719)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1461,7 +1461,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_decrement_read ( struct bu
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_rate_limit_group_decrement_read`](../net.lm2#L11936):**
+**Call shape [`bufferevent_rate_limit_group_decrement_read`](../net.lm2#L11755):**
 
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_decrement_read(input_arg1 input_arg2)
@@ -1469,7 +1469,7 @@ net\event\libevent\bufferevent_rate_limit_group_decrement_read(input_arg1 input_
 
 **C implementation:** [bufferevent_ratelim.c:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1025)
 
-Source: [bufferevent.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L977) · [bufferevent.h:991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L991) · [bufferevent_ratelim.c:1025](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L1025)
+Source: [bufferevent.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-977) · [LMX adapter: net.lm2:11747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11747) · [bufferevent.h:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-991) · [LMX adapter: net.lm2:11747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11747) · [bufferevent_ratelim.c:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1025)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1492,7 +1492,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_decrement_write ( struct b
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_rate_limit_group_decrement_write`](../net.lm2#L11942):**
+**Call shape [`bufferevent_rate_limit_group_decrement_write`](../net.lm2#L11762):**
 
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_decrement_write(input_arg1 input_arg2)
@@ -1500,7 +1500,7 @@ net\event\libevent\bufferevent_rate_limit_group_decrement_write(input_arg1 input
 
 **C implementation:** [bufferevent_ratelim.c:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1045)
 
-Source: [bufferevent.h:994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L994) · [bufferevent_ratelim.c:1045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L1045)
+Source: [bufferevent.h:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-994) · [LMX adapter: net.lm2:11747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11747) · [bufferevent_ratelim.c:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1045)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1522,7 +1522,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_free ( struct bufferevent
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_rate_limit_group_free`](../net.lm2#L15864):**
+**Call shape [`bufferevent_rate_limit_group_free`](../net.lm2#L15720):**
 
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_free(input_arg1)
@@ -1530,7 +1530,7 @@ net\event\libevent\bufferevent_rate_limit_group_free(input_arg1)
 
 **C implementation:** [bufferevent_ratelim.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-724)
 
-Source: [bufferevent.h:862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L862) · [bufferevent.h:867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L867) · [bufferevent_ratelim.c:724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L724)
+Source: [bufferevent.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-862) · [LMX adapter: net.lm2:15714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15714) · [bufferevent.h:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-867) · [LMX adapter: net.lm2:15714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15714) · [bufferevent_ratelim.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-724)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1554,7 +1554,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_rate_limit_group_get_read_limit ( st
 
 **Native result:** `ev_ssize_t`.
 
-**Call shape [`bufferevent_rate_limit_group_get_read_limit`](../net.lm2#L15848):**
+**Call shape [`bufferevent_rate_limit_group_get_read_limit`](../net.lm2#L15702):**
 
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_get_read_limit(input_arg1)
@@ -1562,7 +1562,7 @@ net\event\libevent\bufferevent_rate_limit_group_get_read_limit(input_arg1)
 
 **C implementation:** [bufferevent_ratelim.c:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-945)
 
-Source: [bufferevent_ratelim.c:942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L942) · [bufferevent.h:940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L940) · [bufferevent.h:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L950) · [bufferevent_ratelim.c:945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L945)
+Source: [bufferevent_ratelim.c:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-942) · [bufferevent.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-940) · [LMX adapter: net.lm2:15694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15694) · [bufferevent.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-950) · [LMX adapter: net.lm2:15694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15694) · [bufferevent_ratelim.c:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-945)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1586,7 +1586,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_get_totals ( struct buffe
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_rate_limit_group_get_totals`](../net.lm2#L11969):**
+**Call shape [`bufferevent_rate_limit_group_get_totals`](../net.lm2#L11792):**
 
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_get_totals(input_grp input_total_read_out input_total_written_out)
@@ -1603,7 +1603,7 @@ total number of bytes ever written on grp.
 
 **C implementation:** [bufferevent_ratelim.c:1065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1065)
 
-Source: [bufferevent.h:999](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L999) · [bufferevent.h:1006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L1006)
+Source: [bufferevent.h:999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-999) · [LMX adapter: net.lm2:11782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11782) · [bufferevent.h:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-1006) · [LMX adapter: net.lm2:11782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11782)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1627,7 +1627,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_rate_limit_group_get_write_limit ( s
 
 **Native result:** `ev_ssize_t`.
 
-**Call shape [`bufferevent_rate_limit_group_get_write_limit`](../net.lm2#L15855):**
+**Call shape [`bufferevent_rate_limit_group_get_write_limit`](../net.lm2#L15710):**
 
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_get_write_limit(input_arg1)
@@ -1635,7 +1635,7 @@ net\event\libevent\bufferevent_rate_limit_group_get_write_limit(input_arg1)
 
 **C implementation:** [bufferevent_ratelim.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-958)
 
-Source: [bufferevent_ratelim.c:955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L955) · [bufferevent.h:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L953) · [bufferevent_ratelim.c:958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L958)
+Source: [bufferevent_ratelim.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-955) · [bufferevent.h:953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-953) · [LMX adapter: net.lm2:15694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15694) · [bufferevent_ratelim.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-958)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1650,7 +1650,7 @@ Create a new rate-limit group for bufferevents. A rate-limit group constrains th
 | Name | LMX type | Meaning |
 |---|---|---|
 | `base` | `@struct_event_base` | An event_base to run any necessary timeouts for the group. Note that all bufferevents in the group do not necessarily need to share this event_base. |
-| `cfg` | `@const_struct_ev_token_bucket_cfg` | The rate-limit for this group.  Note that all rate-limits hare are currently best-effort: future versions of Libevent may implement them more tightly.  Note also that only some bufferevent types currently respect rate-limiting. They are: socket-based bufferevents (normal and IOCP-based), and SSL-based bufferevents. |
+| `cfg` | `const: @struct_ev_token_bucket_cfg` | The rate-limit for this group.  Note that all rate-limits hare are currently best-effort: future versions of Libevent may implement them more tightly.  Note also that only some bufferevent types currently respect rate-limiting. They are: socket-based bufferevents (normal and IOCP-based), and SSL-based bufferevents. |
 
 **LMX result type:** `@struct_bufferevent_rate_limit_group`.
 
@@ -1660,7 +1660,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent_rate_limit_group * bufferevent_rate_limi
 
 **Native result:** `struct bufferevent_rate_limit_group *`.
 
-**Call shape [`bufferevent_rate_limit_group_new`](../net.lm2#L13774):**
+**Call shape [`bufferevent_rate_limit_group_new`](../net.lm2#L13602):**
 
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_new(input_base input_cfg)
@@ -1668,7 +1668,7 @@ net\event\libevent\bufferevent_rate_limit_group_new(input_base input_cfg)
 
 **C implementation:** [bufferevent_ratelim.c:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-638)
 
-Source: [bufferevent.h:811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L811) · [bufferevent.h:829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L829)
+Source: [bufferevent.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-811) · [LMX adapter: net.lm2:13589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13589) · [bufferevent.h:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-829) · [LMX adapter: net.lm2:13589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13589)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1690,7 +1690,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_reset_totals ( struct buf
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_rate_limit_group_reset_totals`](../net.lm2#L15873):**
+**Call shape [`bufferevent_rate_limit_group_reset_totals`](../net.lm2#L15730):**
 
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_reset_totals(input_grp)
@@ -1706,7 +1706,7 @@ bufferevent_rate_limit_group_reset_totals().
 
 **C implementation:** [bufferevent_ratelim.c:1076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1076)
 
-Source: [bufferevent.h:1010](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L1010) · [bufferevent.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L1017)
+Source: [bufferevent.h:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-1010) · [LMX adapter: net.lm2:15724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15724) · [bufferevent.h:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-1017) · [LMX adapter: net.lm2:15724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15724)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1721,7 +1721,7 @@ Change the rate-limiting settings for a given rate-limiting group.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@struct_bufferevent_rate_limit_group` | Shared bandwidth group tracking read/write token budgets and totals across its buffered connections. † |
-| `arg2` | `@const_struct_ev_token_bucket_cfg` | Token-bucket configuration with read/write rates, burst limits and replenishment interval. † |
+| `arg2` | `const: @struct_ev_token_bucket_cfg` | Token-bucket configuration with read/write rates, burst limits and replenishment interval. † |
 
 **LMX result type:** `int`.
 
@@ -1731,7 +1731,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_set_cfg ( struct buffereve
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_rate_limit_group_set_cfg`](../net.lm2#L11955):**
+**Call shape [`bufferevent_rate_limit_group_set_cfg`](../net.lm2#L11777):**
 
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_set_cfg(input_arg1 input_arg2)
@@ -1746,7 +1746,7 @@ Return 0 on success, -1 on failure.
 
 **C implementation:** [bufferevent_ratelim.c:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-672)
 
-Source: [bufferevent.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L832) · [bufferevent.h:838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L838) · [bufferevent_ratelim.c:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L672)
+Source: [bufferevent.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-832) · [LMX adapter: net.lm2:11767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11767) · [bufferevent.h:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-838) · [LMX adapter: net.lm2:11767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11767) · [bufferevent_ratelim.c:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-672)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1771,7 +1771,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_set_min_share ( struct buf
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_rate_limit_group_set_min_share`](../net.lm2#L11983):**
+**Call shape [`bufferevent_rate_limit_group_set_min_share`](../net.lm2#L11807):**
 
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_set_min_share(input_arg1 input_arg2)
@@ -1796,7 +1796,7 @@ Returns 0 on success, -1 on failure.
 
 **C implementation:** [bufferevent_ratelim.c:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-703)
 
-Source: [bufferevent.h:842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L842) · [bufferevent.h:859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L859) · [bufferevent_ratelim.c:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_ratelim.c#L703)
+Source: [bufferevent.h:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-842) · [LMX adapter: net.lm2:11797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11797) · [bufferevent.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-859) · [LMX adapter: net.lm2:11797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11797) · [bufferevent_ratelim.c:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-703)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1822,7 +1822,7 @@ EVENT2_EXPORT_SYMBOL size_t bufferevent_read ( struct bufferevent * bufev , void
 
 **Result:** the amount of data read, in bytes.
 
-**Call shape [`bufferevent_read`](../net.lm2#L11999):**
+**Call shape [`bufferevent_read`](../net.lm2#L11823):**
 
 ```lm2
 net\event\libevent\bufferevent_read(input_bufev input_data input_size)
@@ -1837,7 +1837,7 @@ The bufferevent_read() function is used to read data from the input buffer.
 
 **C implementation:** [bufferevent.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-470)
 
-Source: [bufferevent.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L403) · [bufferevent.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L414)
+Source: [bufferevent.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-403) · [LMX adapter: net.lm2:11812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11812) · [bufferevent.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-414) · [LMX adapter: net.lm2:11812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11812)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1862,7 +1862,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_read_buffer ( struct bufferevent * bufev , 
 
 **Result:** 0 if successful, or -1 if an error occurred.
 
-**Call shape [`bufferevent_read_buffer`](../net.lm2#L12094):**
+**Call shape [`bufferevent_read_buffer`](../net.lm2#L11920):**
 
 ```lm2
 net\event\libevent\bufferevent_read_buffer(input_bufev input_buf)
@@ -1870,7 +1870,7 @@ net\event\libevent\bufferevent_read_buffer(input_bufev input_buf)
 
 **C implementation:** [bufferevent.c:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-476)
 
-Source: [bufferevent.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L416) · [bufferevent.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L425)
+Source: [bufferevent.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-416) · [LMX adapter: net.lm2:11911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11911) · [bufferevent.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-425) · [LMX adapter: net.lm2:11911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11911)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1894,7 +1894,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_remove_from_rate_limit_group ( struct buffe
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_remove_from_rate_limit_group`](../net.lm2#L15703):**
+**Call shape [`bufferevent_remove_from_rate_limit_group`](../net.lm2#L15556):**
 
 ```lm2
 net\event\libevent\bufferevent_remove_from_rate_limit_group(input_bev)
@@ -1902,7 +1902,7 @@ net\event\libevent\bufferevent_remove_from_rate_limit_group(input_bev)
 
 **C implementation:** [bufferevent_ratelim.c:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-781)
 
-Source: [bufferevent.h:883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L883) · [bufferevent.h:885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L885)
+Source: [bufferevent.h:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-883) · [LMX adapter: net.lm2:15544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15544) · [bufferevent.h:885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-885) · [LMX adapter: net.lm2:15544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15544)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1927,7 +1927,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_set_max_single_read ( struct bufferevent * 
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_set_max_single_read`](../net.lm2#L12236):**
+**Call shape [`bufferevent_set_max_single_read`](../net.lm2#L12062):**
 
 ```lm2
 net\event\libevent\bufferevent_set_max_single_read(input_bev input_size)
@@ -1944,7 +1944,7 @@ Return 0 on success and -1 on failure.
 
 **C implementation:** [bufferevent_ratelim.c:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-855)
 
-Source: [bufferevent.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L887) · [bufferevent.h:895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L895)
+Source: [bufferevent.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-887) · [LMX adapter: net.lm2:12054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12054) · [bufferevent.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-895) · [LMX adapter: net.lm2:12054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12054)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -1969,7 +1969,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_set_max_single_write ( struct bufferevent *
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_set_max_single_write`](../net.lm2#L12243):**
+**Call shape [`bufferevent_set_max_single_write`](../net.lm2#L12069):**
 
 ```lm2
 net\event\libevent\bufferevent_set_max_single_write(input_bev input_size)
@@ -1986,7 +1986,7 @@ Return 0 on success and -1 on failure.
 
 **C implementation:** [bufferevent_ratelim.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-869)
 
-Source: [bufferevent.h:897](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L897) · [bufferevent.h:905](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L905)
+Source: [bufferevent.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-897) · [LMX adapter: net.lm2:12054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12054) · [bufferevent.h:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-905) · [LMX adapter: net.lm2:12054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12054)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2011,7 +2011,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_set_rate_limit ( struct bufferevent * bev ,
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_set_rate_limit`](../net.lm2#L12080):**
+**Call shape [`bufferevent_set_rate_limit`](../net.lm2#L11906):**
 
 ```lm2
 net\event\libevent\bufferevent_set_rate_limit(input_bev input_cfg)
@@ -2030,7 +2030,7 @@ Return 0 on success, -1 on failure.
 
 **C implementation:** [bufferevent_ratelim.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-560)
 
-Source: [bufferevent.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L796) · [bufferevent.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L808)
+Source: [bufferevent.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-796) · [LMX adapter: net.lm2:11896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11896) · [bufferevent.h:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-808) · [LMX adapter: net.lm2:11896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11896)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2045,8 +2045,8 @@ Set the read and write timeout for a bufferevent.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bufev` | `@struct_bufferevent` | the bufferevent to be modified |
-| `timeout_read` | `@const_struct_timeval` | the read timeout, or NULL |
-| `timeout_write` | `@const_struct_timeval` | the write timeout, or NULL |
+| `timeout_read` | `const: @struct_timeval` | the read timeout, or NULL |
+| `timeout_write` | `const: @struct_timeval` | the write timeout, or NULL |
 
 **LMX result type:** `int`.
 
@@ -2056,7 +2056,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_set_timeouts ( struct bufferevent * bufev ,
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_set_timeouts`](../net.lm2#L12052):**
+**Call shape [`bufferevent_set_timeouts`](../net.lm2#L11876):**
 
 ```lm2
 net\event\libevent\bufferevent_set_timeouts(input_bufev input_timeout_read input_timeout_write)
@@ -2088,7 +2088,7 @@ BEV_EVENT_TIMEOUT|BEV_EVENT_WRITING.
 
 **C implementation:** [bufferevent.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-506)
 
-Source: [bufferevent.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L485) · [bufferevent.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L512)
+Source: [bufferevent.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-485) · [LMX adapter: net.lm2:11866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11866) · [bufferevent.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-512) · [LMX adapter: net.lm2:11866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11866)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2114,7 +2114,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_setcb ( struct bufferevent * bufev , buffe
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_setcb`](../net.lm2#L11817):**
+**Call shape [`bufferevent_setcb`](../net.lm2#L11635):**
 
 ```lm2
 net\event\libevent\bufferevent_setcb(input_bufev input_readcb input_writecb input_eventcb input_cbarg)
@@ -2129,7 +2129,7 @@ see: bufferevent_new()
 
 **C implementation:** [bufferevent.c:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-389)
 
-Source: [bufferevent.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L308) · [bufferevent.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L323)
+Source: [bufferevent.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-308) · [LMX adapter: net.lm2:11620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11620) · [bufferevent.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-323) · [LMX adapter: net.lm2:11620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11620)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2154,7 +2154,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_setfd ( struct bufferevent * bufev , evutil
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_setfd`](../net.lm2#L11886):**
+**Call shape [`bufferevent_setfd`](../net.lm2#L11704):**
 
 ```lm2
 net\event\libevent\bufferevent_setfd(input_bufev input_fd)
@@ -2162,7 +2162,7 @@ net\event\libevent\bufferevent_setfd(input_bufev input_fd)
 
 **C implementation:** [bufferevent.c:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-865)
 
-Source: [bufferevent.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L348) · [bufferevent.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L356)
+Source: [bufferevent.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-348) · [LMX adapter: net.lm2:11696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11696) · [bufferevent.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-356) · [LMX adapter: net.lm2:11696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11696)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2186,7 +2186,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_settimeout ( struct bufferevent * bufev , 
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_settimeout`](../net.lm2#L11924):**
+**Call shape [`bufferevent_settimeout`](../net.lm2#L11742):**
 
 ```lm2
 net\event\libevent\bufferevent_settimeout(input_bufev input_timeout_read input_timeout_write)
@@ -2201,7 +2201,7 @@ Obsolete; use bufferevent_set_timeouts
 
 **C implementation:** [bufferevent.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-533)
 
-Source: [bufferevent.c:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent.c#L531) · [bufferevent_compat.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_compat.h#L82) · [bufferevent_compat.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_compat.h#L90)
+Source: [bufferevent.c:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-531) · [bufferevent_compat.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=en#line-82) · [LMX adapter: net.lm2:11733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11733) · [bufferevent_compat.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_compat.h&lang=en#line-90) · [LMX adapter: net.lm2:11733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11733)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2226,7 +2226,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_setwatermark ( struct bufferevent * bufev 
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_setwatermark`](../net.lm2#L12223):**
+**Call shape [`bufferevent_setwatermark`](../net.lm2#L12049):**
 
 ```lm2
 net\event\libevent\bufferevent_setwatermark(input_bufev input_events input_lowmark input_highmark)
@@ -2253,7 +2253,7 @@ Sets the water marks
 
 **C implementation:** [bufferevent.c:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-594)
 
-Source: [bufferevent.c:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent.c#L589) · [bufferevent.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L515) · [bufferevent.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L537)
+Source: [bufferevent.c:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-589) · [bufferevent.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-515) · [LMX adapter: net.lm2:12038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12038) · [bufferevent.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-537) · [LMX adapter: net.lm2:12038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12038)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2268,7 +2268,7 @@ Launch a connect() attempt with a socket-based bufferevent.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@struct_bufferevent` | Buffered I/O connection with read/write buffers and callbacks. † |
-| `arg2` | `@const_struct_sockaddr` | Remote socket address for the buffered connection. † |
+| `arg2` | `const: @struct_sockaddr` | Remote socket address for the buffered connection. † |
 | `arg3` | `int` | Size of the supplied socket-address structure in bytes. † |
 
 **LMX result type:** `int`.
@@ -2279,7 +2279,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_socket_connect ( struct bufferevent * , con
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`bufferevent_socket_connect`](../net.lm2#L12037):**
+**Call shape [`bufferevent_socket_connect`](../net.lm2#L11861):**
 
 ```lm2
 net\event\libevent\bufferevent_socket_connect(input_arg1 input_arg2 input_arg3)
@@ -2302,7 +2302,7 @@ yielded when it is done connecting.
 
 **C implementation:** [bufferevent_sock.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-384)
 
-Source: [bufferevent.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L192) · [bufferevent.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L212) · [bufferevent_sock.c:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_sock.c#L384)
+Source: [bufferevent.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-192) · [LMX adapter: net.lm2:11850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11850) · [bufferevent.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-212) · [LMX adapter: net.lm2:11850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11850) · [bufferevent_sock.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-384)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2319,7 +2319,7 @@ Resolve the hostname 'hostname' and connect to it as with bufferevent_socket_con
 | `arg1` | `@struct_bufferevent` | Buffered I/O connection with read/write buffers and callbacks. † |
 | `arg2` | `@struct_evdns_base` | Asynchronous DNS resolver context. † |
 | `arg3` | `int` | Address family requested for hostname resolution. † |
-| `arg4` | `const_char_ptr` | Host name or network address of the peer. † |
+| `arg4` | `const: @char` | Host name or network address of the peer. † |
 | `arg5` | `int` | Network port number for the endpoint. † |
 
 **LMX result type:** `int`.
@@ -2341,7 +2341,7 @@ Performance note: If you do not provide an evdns_base, this function
 may block while it waits for a DNS response.	 This is probably not
 what you want.
 
-**Call shape [`bufferevent_socket_connect_hostname`](../net.lm2#L12124):**
+**Call shape [`bufferevent_socket_connect_hostname`](../net.lm2#L11950):**
 
 ```lm2
 net\event\libevent\bufferevent_socket_connect_hostname(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -2349,7 +2349,7 @@ net\event\libevent\bufferevent_socket_connect_hostname(input_arg1 input_arg2 inp
 
 **C implementation:** [bufferevent_sock.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-501)
 
-Source: [bufferevent.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L215) · [bufferevent.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L242) · [bufferevent_sock.c:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_sock.c#L501)
+Source: [bufferevent.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-215) · [LMX adapter: net.lm2:11933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11933) · [bufferevent.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-242) · [LMX adapter: net.lm2:11933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11933) · [bufferevent_sock.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-501)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2373,7 +2373,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_socket_get_dns_error ( struct bufferevent *
 
 **Result:** DNS error code.
 
-**Call shape [`bufferevent_socket_get_dns_error`](../net.lm2#L15710):**
+**Call shape [`bufferevent_socket_get_dns_error`](../net.lm2#L15563):**
 
 ```lm2
 net\event\libevent\bufferevent_socket_get_dns_error(input_bev)
@@ -2388,7 +2388,7 @@ see: evutil_gai_strerror()
 
 **C implementation:** [bufferevent_sock.c:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-535)
 
-Source: [bufferevent.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L245) · [bufferevent.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L254)
+Source: [bufferevent.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-245) · [LMX adapter: net.lm2:15544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15544) · [bufferevent.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-254) · [LMX adapter: net.lm2:15544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15544)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2415,7 +2415,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_socket_new ( struct event_
 **Result:** a pointer to a newly allocated bufferevent struct, or NULL if an
 error occurred
 
-**Call shape [`bufferevent_socket_new`](../net.lm2#L13585):**
+**Call shape [`bufferevent_socket_new`](../net.lm2#L13413):**
 
 ```lm2
 net\event\libevent\bufferevent_socket_new(input_base input_fd input_options)
@@ -2430,7 +2430,7 @@ see: bufferevent_free()
 
 **C implementation:** [bufferevent_sock.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-348)
 
-Source: [bufferevent.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L176) · [bufferevent.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L190)
+Source: [bufferevent.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-176) · [LMX adapter: net.lm2:13400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13400) · [bufferevent.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-190) · [LMX adapter: net.lm2:13400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13400)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2454,13 +2454,13 @@ EVENT2_EXPORT_SYMBOL int bufferevent_ssl_renegotiate ( struct bufferevent * bev 
 
 **Native result:** `int`.
 
-**Call shape [`bufferevent_ssl_renegotiate`](../net.lm2#L15716):**
+**Call shape [`bufferevent_ssl_renegotiate`](../net.lm2#L15569):**
 
 ```lm2
 net\event\libevent\bufferevent_ssl_renegotiate(input_bev)
 ```
 
-Source: [bufferevent_ssl.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_ssl.h#L120) · [bufferevent_ssl.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_ssl.h#L122)
+Source: [bufferevent_ssl.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-120) · [LMX adapter: net.lm2:15544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15544) · [bufferevent_ssl.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=en#line-122) · [LMX adapter: net.lm2:15544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15544)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2484,7 +2484,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_trigger ( struct bufferevent * bufev , sho
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_trigger`](../net.lm2#L12176):**
+**Call shape [`bufferevent_trigger`](../net.lm2#L12002):**
 
 ```lm2
 net\event\libevent\bufferevent_trigger(input_bufev input_iotype input_options)
@@ -2501,7 +2501,7 @@ the callbacks are deferred.
 
 **C implementation:** [bufferevent.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-277)
 
-Source: [bufferevent.h:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L637) · [bufferevent.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L649)
+Source: [bufferevent.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-637) · [LMX adapter: net.lm2:11993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11993) · [bufferevent.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-649) · [LMX adapter: net.lm2:11993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11993)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2525,7 +2525,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_trigger_event ( struct bufferevent * bufev
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_trigger_event`](../net.lm2#L12189):**
+**Call shape [`bufferevent_trigger_event`](../net.lm2#L12015):**
 
 ```lm2
 net\event\libevent\bufferevent_trigger_event(input_bufev input_what input_options)
@@ -2540,7 +2540,7 @@ If the options contain BEV_OPT_DEFER_CALLBACKS, the callbacks are deferred.
 
 **C implementation:** [bufferevent.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-301)
 
-Source: [bufferevent.h:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L652) · [bufferevent.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L662)
+Source: [bufferevent.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-652) · [LMX adapter: net.lm2:12006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12006) · [bufferevent.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-662) · [LMX adapter: net.lm2:12006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12006)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2562,7 +2562,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_unlock ( struct bufferevent * bufev )
 
 **Native result:** `void`.
 
-**Call shape [`bufferevent_unlock`](../net.lm2#L15836):**
+**Call shape [`bufferevent_unlock`](../net.lm2#L15689):**
 
 ```lm2
 net\event\libevent\bufferevent_unlock(input_bufev)
@@ -2570,7 +2570,7 @@ net\event\libevent\bufferevent_unlock(input_bufev)
 
 **C implementation:** [bufferevent.c:1033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-1033)
 
-Source: [bufferevent.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L561) · [bufferevent.h:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L566)
+Source: [bufferevent.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-561) · [LMX adapter: net.lm2:15665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15665) · [bufferevent.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-566) · [LMX adapter: net.lm2:15665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15665)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2585,7 +2585,7 @@ Write data to a bufferevent buffer.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `bufev` | `@struct_bufferevent` | the bufferevent to be written to |
-| `data` | `const_void_ptr` | a pointer to the data to be written |
+| `data` | `const: @` | a pointer to the data to be written |
 | `size` | `size_t` | the length of the data, in bytes |
 
 **LMX result type:** `int`.
@@ -2596,7 +2596,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_write ( struct bufferevent * bufev , const 
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`bufferevent_write`](../net.lm2#L11855):**
+**Call shape [`bufferevent_write`](../net.lm2#L11673):**
 
 ```lm2
 net\event\libevent\bufferevent_write(input_bufev input_data input_size)
@@ -2615,7 +2615,7 @@ see: bufferevent_write_buffer()
 
 **C implementation:** [bufferevent.c:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-452)
 
-Source: [bufferevent.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L372) · [bufferevent.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L386)
+Source: [bufferevent.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-372) · [LMX adapter: net.lm2:11662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11662) · [bufferevent.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-386) · [LMX adapter: net.lm2:11662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11662)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2640,7 +2640,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_write_buffer ( struct bufferevent * bufev ,
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`bufferevent_write_buffer`](../net.lm2#L12102):**
+**Call shape [`bufferevent_write_buffer`](../net.lm2#L11928):**
 
 ```lm2
 net\event\libevent\bufferevent_write_buffer(input_bufev input_buf)
@@ -2655,7 +2655,7 @@ see: bufferevent_write()
 
 **C implementation:** [bufferevent.c:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-461)
 
-Source: [bufferevent.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L390) · [bufferevent.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L400)
+Source: [bufferevent.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-390) · [LMX adapter: net.lm2:11911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11911) · [bufferevent.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-400) · [LMX adapter: net.lm2:11911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11911)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2677,7 +2677,7 @@ EVENT2_EXPORT_SYMBOL void ev_token_bucket_cfg_free ( struct ev_token_bucket_cfg 
 
 **Native result:** `void`.
 
-**Call shape [`ev_token_bucket_cfg_free`](../net.lm2#L15883):**
+**Call shape [`ev_token_bucket_cfg_free`](../net.lm2#L15741):**
 
 ```lm2
 net\event\libevent\ev_token_bucket_cfg_free(input_cfg)
@@ -2693,7 +2693,7 @@ until no bufferevent is using it.
 
 **C implementation:** [bufferevent_ratelim.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-176)
 
-Source: [bufferevent.h:788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L788) · [bufferevent.h:794](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L794)
+Source: [bufferevent.h:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-788) · [LMX adapter: net.lm2:15735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15735) · [bufferevent.h:794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-794) · [LMX adapter: net.lm2:15735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15735)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2711,7 +2711,7 @@ Initialize and return a new object to configure the rate-limiting behavior of bu
 | `read_burst` | `size_t` | The maximum number of bytes to read in any single tick. |
 | `write_rate` | `size_t` | The maximum number of bytes to write per tick on average. |
 | `write_burst` | `size_t` | The maximum number of bytes to write in any single tick. |
-| `tick_len` | `@const_struct_timeval` | The length of a single tick.	 Defaults to one second. Any fractions of a millisecond are ignored.  Note that all rate-limits hare are currently best-effort: future versions of Libevent may implement them more tightly. |
+| `tick_len` | `const: @struct_timeval` | The length of a single tick.	 Defaults to one second. Any fractions of a millisecond are ignored.  Note that all rate-limits hare are currently best-effort: future versions of Libevent may implement them more tightly. |
 
 **LMX result type:** `@struct_ev_token_bucket_cfg`.
 
@@ -2721,7 +2721,7 @@ EVENT2_EXPORT_SYMBOL struct ev_token_bucket_cfg * ev_token_bucket_cfg_new ( size
 
 **Native result:** `struct ev_token_bucket_cfg *`.
 
-**Call shape [`ev_token_bucket_cfg_new`](../net.lm2#L15081):**
+**Call shape [`ev_token_bucket_cfg_new`](../net.lm2#L14930):**
 
 ```lm2
 net\event\libevent\ev_token_bucket_cfg_new(input_read_rate input_read_burst input_write_rate input_write_burst input_tick_len)
@@ -2729,7 +2729,7 @@ net\event\libevent\ev_token_bucket_cfg_new(input_read_rate input_read_burst inpu
 
 **C implementation:** [bufferevent_ratelim.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-143)
 
-Source: [bufferevent.h:766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L766) · [bufferevent.h:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L783)
+Source: [bufferevent.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-766) · [LMX adapter: net.lm2:14914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14914) · [bufferevent.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent.h&lang=en#line-783) · [LMX adapter: net.lm2:14914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14914)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2744,7 +2744,7 @@ Append data to the end of an evbuffer.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buf` | `@struct_evbuffer` | the evbuffer to be appended to |
-| `data` | `const_void_ptr` | pointer to the beginning of the data buffer |
+| `data` | `const: @` | pointer to the beginning of the data buffer |
 | `datlen` | `size_t` | the number of bytes to be copied from the data buffer |
 
 **LMX result type:** `int`.
@@ -2755,7 +2755,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add ( struct evbuffer * buf , const void * dat
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evbuffer_add`](../net.lm2#L12333):**
+**Call shape [`evbuffer_add`](../net.lm2#L12159):**
 
 ```lm2
 net\event\libevent\evbuffer_add(input_buf input_data input_datlen)
@@ -2770,7 +2770,7 @@ Adds data to an event buffer
 
 **C implementation:** [buffer.c:1735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1735)
 
-Source: [buffer.c:1732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/buffer.c#L1732) · [buffer.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L327) · [buffer.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L336)
+Source: [buffer.c:1732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1732) · [buffer.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-327) · [LMX adapter: net.lm2:12148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12148) · [buffer.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-336) · [LMX adapter: net.lm2:12148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12148)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2795,7 +2795,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_buffer ( struct evbuffer * outbuf , struct
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evbuffer_add_buffer`](../net.lm2#L15951):**
+**Call shape [`evbuffer_add_buffer`](../net.lm2#L15809):**
 
 ```lm2
 net\event\libevent\evbuffer_add_buffer(input_outbuf input_inbuf)
@@ -2813,7 +2813,7 @@ see: evbuffer_remove_buffer()
 
 **C implementation:** [buffer.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-966)
 
-Source: [buffer.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L441) · [buffer.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L454)
+Source: [buffer.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-441) · [LMX adapter: net.lm2:15800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15800) · [buffer.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-454) · [LMX adapter: net.lm2:15800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15800)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2838,7 +2838,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_buffer_reference ( struct evbuffer * outbu
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evbuffer_add_buffer_reference`](../net.lm2#L15959):**
+**Call shape [`evbuffer_add_buffer_reference`](../net.lm2#L15817):**
 
 ```lm2
 net\event\libevent\evbuffer_add_buffer_reference(input_outbuf input_inbuf)
@@ -2857,7 +2857,7 @@ to other buffers.
 
 **C implementation:** [buffer.c:1012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1012)
 
-Source: [buffer.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L456) · [buffer.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L470)
+Source: [buffer.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-456) · [LMX adapter: net.lm2:15800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15800) · [buffer.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-470) · [LMX adapter: net.lm2:15800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15800)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2883,7 +2883,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_cb_entry * evbuffer_add_cb ( struct evbuffe
 
 **Result:** a handle to the callback on success, or NULL on failure.
 
-**Call shape [`evbuffer_add_cb`](../net.lm2#L12660):**
+**Call shape [`evbuffer_add_cb`](../net.lm2#L12486):**
 
 ```lm2
 net\event\libevent\evbuffer_add_cb(input_buffer input_cb input_cbarg)
@@ -2899,7 +2899,7 @@ callback, call evbuffer_remove_cb or evbuffer_remove_cb_entry.
 
 **C implementation:** [buffer.c:3339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3339)
 
-Source: [buffer.h:895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L895) · [buffer.h:907](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L907)
+Source: [buffer.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-895) · [LMX adapter: net.lm2:12474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12474) · [buffer.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-907) · [LMX adapter: net.lm2:12474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12474)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2926,7 +2926,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_file ( struct evbuffer * outbuf , int fd ,
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evbuffer_add_file`](../net.lm2#L12780):**
+**Call shape [`evbuffer_add_file`](../net.lm2#L12607):**
 
 ```lm2
 net\event\libevent\evbuffer_add_file(input_outbuf input_fd input_offset input_length)
@@ -2952,7 +2952,7 @@ For more fine-grained control, use evbuffer_add_file_segment.
 
 **C implementation:** [buffer.c:3301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3301)
 
-Source: [buffer.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L502) · [buffer.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L527)
+Source: [buffer.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-502) · [LMX adapter: net.lm2:12593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12593) · [buffer.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-527) · [LMX adapter: net.lm2:12593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12593)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -2979,7 +2979,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_file_segment ( struct evbuffer * buf , str
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evbuffer_add_file_segment`](../net.lm2#L12969):**
+**Call shape [`evbuffer_add_file_segment`](../net.lm2#L12796):**
 
 ```lm2
 net\event\libevent\evbuffer_add_file_segment(input_buf input_seg input_offset input_length)
@@ -3005,7 +3005,7 @@ evbuffer_add_file_segment and specify an offset of 20 and a length of
 
 **C implementation:** [buffer.c:3199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3199)
 
-Source: [buffer.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L623) · [buffer.h:646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L646)
+Source: [buffer.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-623) · [LMX adapter: net.lm2:12783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12783) · [buffer.h:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-646) · [LMX adapter: net.lm2:12783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12783)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3031,7 +3031,7 @@ EVENT2_EXPORT_SYMBOL size_t evbuffer_add_iovec ( struct evbuffer * buffer , stru
 
 **Result:** the number of bytes successfully written to the output buffer.
 
-**Call shape [`evbuffer_add_iovec`](../net.lm2#L13000):**
+**Call shape [`evbuffer_add_iovec`](../net.lm2#L12827):**
 
 ```lm2
 net\event\libevent\evbuffer_add_iovec(input_buffer input_vec input_n_vec)
@@ -3049,7 +3049,7 @@ performance.
 
 **C implementation:** [buffer.c:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-635)
 
-Source: [buffer.h:1057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L1057) · [buffer.h:1071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L1071)
+Source: [buffer.h:1057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1057) · [LMX adapter: net.lm2:12816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12816) · [buffer.h:1071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1071) · [LMX adapter: net.lm2:12816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12816)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3064,7 +3064,7 @@ Append a formatted string to the end of an evbuffer.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buf` | `@struct_evbuffer` | the evbuffer that will be appended to |
-| `fmt` | `const_char_ptr` | a format string |
+| `fmt` | `const: @char` | a format string |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -3092,7 +3092,7 @@ see: evutil_printf(), evbuffer_add_vprintf()
 
 **C implementation:** [buffer.c:2913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2913)
 
-Source: [buffer.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L649) · [buffer.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L662)
+Source: [buffer.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-649) · [LMX description: network_extra_libevent.lmx:212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_libevent.lmx&lang=en#line-212) · [buffer.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-662) · [LMX description: network_extra_libevent.lmx:212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_libevent.lmx&lang=en#line-212)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3107,7 +3107,7 @@ Reference memory into an evbuffer without copying.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `outbuf` | `@struct_evbuffer` | the output buffer |
-| `data` | `const_void_ptr` | the memory to reference |
+| `data` | `const: @` | the memory to reference |
 | `datlen` | `size_t` | how memory to reference |
 | `cleanupfn` | `evbuffer_ref_cleanup_cb` | callback to be invoked when the memory is no longer referenced by this evbuffer. |
 | `cleanupfn_arg` | `@` | optional argument to the cleanup callback |
@@ -3120,7 +3120,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_reference ( struct evbuffer * outbuf , con
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evbuffer_add_reference`](../net.lm2#L12369):**
+**Call shape [`evbuffer_add_reference`](../net.lm2#L12195):**
 
 ```lm2
 net\event\libevent\evbuffer_add_reference(input_outbuf input_data input_datlen input_cleanupfn input_cleanupfn_arg)
@@ -3137,7 +3137,7 @@ actually incurring the overhead of a copy.
 
 **C implementation:** [buffer.c:2926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2926)
 
-Source: [buffer.h:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L482) · [buffer.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L498)
+Source: [buffer.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-482) · [LMX adapter: net.lm2:12179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12179) · [buffer.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-498) · [LMX adapter: net.lm2:12179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12179)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3152,7 +3152,7 @@ Append a va_list formatted string to the end of an evbuffer.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buf` | `@struct_evbuffer` | the evbuffer that will be appended to |
-| `fmt` | `const_char_ptr` | a format string |
+| `fmt` | `const: @char` | a format string |
 | `ap` | `va_list` | a varargs va_list argument array that will be passed to vprintf(3) |
 
 **LMX result type:** `int`.
@@ -3163,7 +3163,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_vprintf ( struct evbuffer * buf , const ch
 
 **Result:** The number of bytes added if successful, or -1 if an error occurred.
 
-**Call shape [`evbuffer_add_vprintf`](../net.lm2#L12301):**
+**Call shape [`evbuffer_add_vprintf`](../net.lm2#L12127):**
 
 ```lm2
 net\event\libevent\evbuffer_add_vprintf(input_buf input_fmt input_ap)
@@ -3171,7 +3171,7 @@ net\event\libevent\evbuffer_add_vprintf(input_buf input_fmt input_ap)
 
 **C implementation:** [buffer.c:2849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2849)
 
-Source: [buffer.h:668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L668) · [buffer.h:677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L677)
+Source: [buffer.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-668) · [LMX adapter: net.lm2:12116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12116) · [buffer.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-677) · [LMX adapter: net.lm2:12116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12116)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3197,7 +3197,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_cb_clear_flags ( struct evbuffer * buffer , st
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evbuffer_cb_clear_flags`](../net.lm2#L12942):**
+**Call shape [`evbuffer_cb_clear_flags`](../net.lm2#L12769):**
 
 ```lm2
 net\event\libevent\evbuffer_cb_clear_flags(input_buffer input_cb input_flags)
@@ -3205,7 +3205,7 @@ net\event\libevent\evbuffer_cb_clear_flags(input_buffer input_cb input_flags)
 
 **C implementation:** [buffer.c:3394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3394)
 
-Source: [buffer.h:948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L948) · [buffer.h:956](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L956)
+Source: [buffer.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-948) · [LMX adapter: net.lm2:12758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12758) · [buffer.h:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-956) · [LMX adapter: net.lm2:12758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12758)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3231,7 +3231,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_cb_set_flags ( struct evbuffer * buffer , stru
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evbuffer_cb_set_flags`](../net.lm2#L12951):**
+**Call shape [`evbuffer_cb_set_flags`](../net.lm2#L12778):**
 
 ```lm2
 net\event\libevent\evbuffer_cb_set_flags(input_buffer input_cb input_flags)
@@ -3239,7 +3239,7 @@ net\event\libevent\evbuffer_cb_set_flags(input_buffer input_cb input_flags)
 
 **C implementation:** [buffer.c:3382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3382)
 
-Source: [buffer.h:937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L937) · [buffer.h:945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L945)
+Source: [buffer.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-937) · [LMX adapter: net.lm2:12758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12758) · [buffer.h:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-945) · [LMX adapter: net.lm2:12758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12758)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3264,7 +3264,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_clear_flags ( struct evbuffer * buf , ev_uint6
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evbuffer_clear_flags`](../net.lm2#L12610):**
+**Call shape [`evbuffer_clear_flags`](../net.lm2#L12436):**
 
 ```lm2
 net\event\libevent\evbuffer_clear_flags(input_buf input_flags)
@@ -3272,7 +3272,7 @@ net\event\libevent\evbuffer_clear_flags(input_buf input_flags)
 
 **C implementation:** [buffer.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-387)
 
-Source: [buffer.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L217) · [buffer.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L225)
+Source: [buffer.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-217) · [LMX adapter: net.lm2:12427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12427) · [buffer.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-225) · [LMX adapter: net.lm2:12427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12427)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3298,7 +3298,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_commit_space ( struct evbuffer * buf , struct 
 
 **Result:** 0 on success, -1 on error
 
-**Call shape [`evbuffer_commit_space`](../net.lm2#L12985):**
+**Call shape [`evbuffer_commit_space`](../net.lm2#L12812):**
 
 ```lm2
 net\event\libevent\evbuffer_commit_space(input_buf input_vec input_n_vecs)
@@ -3325,7 +3325,7 @@ see: evbuffer_reserve_space()
 
 **C implementation:** [buffer.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-724)
 
-Source: [buffer.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L302) · [buffer.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L324)
+Source: [buffer.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-302) · [LMX adapter: net.lm2:12801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12801) · [buffer.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-324) · [LMX adapter: net.lm2:12801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12801)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3351,7 +3351,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t evbuffer_copyout ( struct evbuffer * buf , void 
 
 **Result:** the number of bytes read, or -1 if we can't drain the buffer.
 
-**Call shape [`evbuffer_copyout`](../net.lm2#L12825):**
+**Call shape [`evbuffer_copyout`](../net.lm2#L12652):**
 
 ```lm2
 net\event\libevent\evbuffer_copyout(input_buf input_data_out input_datlen)
@@ -3367,7 +3367,7 @@ only extract as many bytes as were available.
 
 **C implementation:** [buffer.c:1189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1189)
 
-Source: [buffer.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L353) · [buffer.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L365)
+Source: [buffer.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-353) · [LMX adapter: net.lm2:12641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12641) · [buffer.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-365) · [LMX adapter: net.lm2:12641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12641)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3382,7 +3382,7 @@ Read data from the middle of an evbuffer, and leave the buffer unchanged.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buf` | `@struct_evbuffer` | the evbuffer to be read from |
-| `pos` | `@const_struct_evbuffer_ptr` | the position to start reading from |
+| `pos` | `const: @struct_evbuffer_ptr` | the position to start reading from |
 | `data_out` | `@` | the destination buffer to store the result |
 | `datlen` | `size_t` | the maximum size of the destination buffer |
 
@@ -3394,7 +3394,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t evbuffer_copyout_from ( struct evbuffer * buf , 
 
 **Result:** the number of bytes read, or -1 if we can't drain the buffer.
 
-**Call shape [`evbuffer_copyout_from`](../net.lm2#L12843):**
+**Call shape [`evbuffer_copyout_from`](../net.lm2#L12670):**
 
 ```lm2
 net\event\libevent\evbuffer_copyout_from(input_buf input_pos input_data_out input_datlen)
@@ -3410,7 +3410,7 @@ only extract as many bytes as were available.
 
 **C implementation:** [buffer.c:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1195)
 
-Source: [buffer.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L367) · [buffer.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L380)
+Source: [buffer.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-367) · [LMX adapter: net.lm2:12657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12657) · [buffer.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-380) · [LMX adapter: net.lm2:12657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12657)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3435,7 +3435,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_defer_callbacks ( struct evbuffer * buffer , s
 
 **Native result:** `int`.
 
-**Call shape [`evbuffer_defer_callbacks`](../net.lm2#L13068):**
+**Call shape [`evbuffer_defer_callbacks`](../net.lm2#L12895):**
 
 ```lm2
 net\event\libevent\evbuffer_defer_callbacks(input_buffer input_base)
@@ -3451,7 +3451,7 @@ of execution.
 
 **C implementation:** [buffer.c:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-411)
 
-Source: [buffer.h:1047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L1047) · [buffer.h:1055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L1055)
+Source: [buffer.h:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1047) · [LMX adapter: net.lm2:12886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12886) · [buffer.h:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1055) · [LMX adapter: net.lm2:12886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12886)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3476,7 +3476,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_drain ( struct evbuffer * buf , size_t len )
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evbuffer_drain`](../net.lm2#L13095):**
+**Call shape [`evbuffer_drain`](../net.lm2#L12922):**
 
 ```lm2
 net\event\libevent\evbuffer_drain(input_buf input_len)
@@ -3484,7 +3484,7 @@ net\event\libevent\evbuffer_drain(input_buf input_len)
 
 **C implementation:** [buffer.c:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1106)
 
-Source: [buffer.h:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L684) · [buffer.h:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L692)
+Source: [buffer.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-684) · [LMX adapter: net.lm2:12913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12913) · [buffer.h:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-692) · [LMX adapter: net.lm2:12913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12913)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3509,7 +3509,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_enable_locking ( struct evbuffer * buf , void 
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evbuffer_enable_locking`](../net.lm2#L12794):**
+**Call shape [`evbuffer_enable_locking`](../net.lm2#L12621):**
 
 ```lm2
 net\event\libevent\evbuffer_enable_locking(input_buf input_lock)
@@ -3526,7 +3526,7 @@ accordingly!
 
 **C implementation:** [buffer.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-424)
 
-Source: [buffer.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L161) · [buffer.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L174)
+Source: [buffer.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-161) · [LMX adapter: net.lm2:12612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12612) · [buffer.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-174) · [LMX adapter: net.lm2:12612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12612)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3551,7 +3551,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_expand ( struct evbuffer * buf , size_t datlen
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evbuffer_expand`](../net.lm2#L13082):**
+**Call shape [`evbuffer_expand`](../net.lm2#L12909):**
 
 ```lm2
 net\event\libevent\evbuffer_expand(input_buf input_datlen)
@@ -3567,7 +3567,7 @@ appending datlen additional bytes will not require any new allocations.
 
 **C implementation:** [buffer.c:2166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2166)
 
-Source: [buffer.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L251) · [buffer.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L262)
+Source: [buffer.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-251) · [LMX adapter: net.lm2:12900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12900) · [buffer.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-262) · [LMX adapter: net.lm2:12900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12900)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3591,7 +3591,7 @@ EVENT2_EXPORT_SYMBOL void evbuffer_file_segment_add_cleanup_cb ( struct evbuffer
 
 **Native result:** `void`.
 
-**Call shape [`evbuffer_file_segment_add_cleanup_cb`](../net.lm2#L12738):**
+**Call shape [`evbuffer_file_segment_add_cleanup_cb`](../net.lm2#L12565):**
 
 ```lm2
 net\event\libevent\evbuffer_file_segment_add_cleanup_cb(input_seg input_cb input_arg)
@@ -3607,7 +3607,7 @@ evbuffer_file_segment exist.
 
 **C implementation:** [buffer.c:3151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3151)
 
-Source: [buffer.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L612) · [buffer.h:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L620)
+Source: [buffer.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-612) · [LMX adapter: net.lm2:12555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12555) · [buffer.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-620) · [LMX adapter: net.lm2:12555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12555)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3629,7 +3629,7 @@ EVENT2_EXPORT_SYMBOL void evbuffer_file_segment_free ( struct evbuffer_file_segm
 
 **Native result:** `void`.
 
-**Call shape [`evbuffer_file_segment_free`](../net.lm2#L15969):**
+**Call shape [`evbuffer_file_segment_free`](../net.lm2#L15828):**
 
 ```lm2
 net\event\libevent\evbuffer_file_segment_free(input_seg)
@@ -3646,7 +3646,7 @@ until no more references to it exist.
 
 **C implementation:** [buffer.c:3160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3160)
 
-Source: [buffer.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L602) · [buffer.h:610](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L610)
+Source: [buffer.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-602) · [LMX adapter: net.lm2:15822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15822) · [buffer.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-610) · [LMX adapter: net.lm2:15822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15822)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3673,7 +3673,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_file_segment * evbuffer_file_segment_new ( 
 
 **Result:** a new evbuffer_file_segment, or NULL on failure.
 
-**Call shape [`evbuffer_file_segment_new`](../net.lm2#L11543):**
+**Call shape [`evbuffer_file_segment_new`](../net.lm2#L11361):**
 
 ```lm2
 net\event\libevent\evbuffer_file_segment_new(input_fd input_offset input_length input_flags)
@@ -3700,7 +3700,7 @@ case evbuffer_remove() or evbuffer_pullup() are being used.
 
 **C implementation:** [buffer.c:2969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2969)
 
-Source: [buffer.c:2965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/buffer.c#L2965) · [buffer.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L576) · [buffer.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L599)
+Source: [buffer.c:2965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2965) · [buffer.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-576) · [LMX adapter: net.lm2:11347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11347) · [buffer.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-599) · [LMX adapter: net.lm2:11347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11347)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3715,7 +3715,7 @@ Find a string within an evbuffer.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buffer` | `@struct_evbuffer` | the evbuffer to be searched |
-| `what` | `const_uchar_ptr` | the string to be searched for |
+| `what` | `const: @uchar` | the string to be searched for |
 | `len` | `size_t` | the length of the search string |
 
 **LMX result type:** `@uchar`.
@@ -3726,7 +3726,7 @@ EVENT2_EXPORT_SYMBOL unsigned char * evbuffer_find ( struct evbuffer * buffer , 
 
 **Result:** a pointer to the beginning of the search string, or NULL if the search failed.
 
-**Call shape [`evbuffer_find`](../net.lm2#L12317):**
+**Call shape [`evbuffer_find`](../net.lm2#L12143):**
 
 ```lm2
 net\event\libevent\evbuffer_find(input_buffer input_what input_len)
@@ -3734,7 +3734,7 @@ net\event\libevent\evbuffer_find(input_buffer input_what input_len)
 
 **C implementation:** [buffer.c:2583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2583)
 
-Source: [buffer_compat.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer_compat.h#L99) · [buffer_compat.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer_compat.h#L108)
+Source: [buffer_compat.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-99) · [LMX adapter: net.lm2:12132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12132) · [buffer_compat.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-108) · [LMX adapter: net.lm2:12132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12132)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3756,7 +3756,7 @@ EVENT2_EXPORT_SYMBOL void evbuffer_free ( struct evbuffer * buf )
 
 **Native result:** `void`.
 
-**Call shape [`evbuffer_free`](../net.lm2#L15893):**
+**Call shape [`evbuffer_free`](../net.lm2#L15751):**
 
 ```lm2
 net\event\libevent\evbuffer_free(input_buf)
@@ -3764,7 +3764,7 @@ net\event\libevent\evbuffer_free(input_buf)
 
 **C implementation:** [buffer.c:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-588)
 
-Source: [buffer.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L153) · [buffer.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L159)
+Source: [buffer.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-153) · [LMX adapter: net.lm2:15746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15746) · [buffer.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-159) · [LMX adapter: net.lm2:15746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15746)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3789,7 +3789,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_freeze ( struct evbuffer * buf , int at_front 
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evbuffer_freeze`](../net.lm2#L12753):**
+**Call shape [`evbuffer_freeze`](../net.lm2#L12580):**
 
 ```lm2
 net\event\libevent\evbuffer_freeze(input_buf input_at_front)
@@ -3807,7 +3807,7 @@ that append data from the buffer will fail until it is unfrozen.
 
 **C implementation:** [buffer.c:3406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3406)
 
-Source: [buffer.h:1019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L1019) · [buffer.h:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L1034)
+Source: [buffer.h:1019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1019) · [LMX adapter: net.lm2:12570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12570) · [buffer.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1034) · [LMX adapter: net.lm2:12570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12570)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3821,7 +3821,7 @@ Returns the number of contiguous available bytes in the first buffer chain.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@const_struct_evbuffer` | pointer to the evbuffer |
+| `buf` | `const: @struct_evbuffer` | pointer to the evbuffer |
 
 **LMX result type:** `size_t`.
 
@@ -3832,7 +3832,7 @@ EVENT2_EXPORT_SYMBOL size_t evbuffer_get_contiguous_space ( const struct evbuffe
 **Result:** 0 if no data is available, otherwise the number of available bytes
 in the first buffer chain.
 
-**Call shape [`evbuffer_get_contiguous_space`](../net.lm2#L15390):**
+**Call shape [`evbuffer_get_contiguous_space`](../net.lm2#L15239):**
 
 ```lm2
 net\event\libevent\evbuffer_get_contiguous_space(input_buf)
@@ -3862,7 +3862,7 @@ avoided.
 
 **C implementation:** [buffer.c:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-621)
 
-Source: [buffer.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L236) · [buffer.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L249)
+Source: [buffer.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-236) · [LMX adapter: net.lm2:15232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15232) · [buffer.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-249) · [LMX adapter: net.lm2:15232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15232)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3876,7 +3876,7 @@ Returns the total number of bytes stored in the evbuffer
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@const_struct_evbuffer` | pointer to the evbuffer |
+| `buf` | `const: @struct_evbuffer` | pointer to the evbuffer |
 
 **LMX result type:** `size_t`.
 
@@ -3886,7 +3886,7 @@ EVENT2_EXPORT_SYMBOL size_t evbuffer_get_length ( const struct evbuffer * buf )
 
 **Result:** the number of bytes stored in the evbuffer
 
-**Call shape [`evbuffer_get_length`](../net.lm2#L15397):**
+**Call shape [`evbuffer_get_length`](../net.lm2#L15246):**
 
 ```lm2
 net\event\libevent\evbuffer_get_length(input_buf)
@@ -3894,7 +3894,7 @@ net\event\libevent\evbuffer_get_length(input_buf)
 
 **C implementation:** [buffer.c:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-607)
 
-Source: [buffer.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L227) · [buffer.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L234)
+Source: [buffer.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-227) · [LMX adapter: net.lm2:15232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15232) · [buffer.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-234) · [LMX adapter: net.lm2:15232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15232)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3916,7 +3916,7 @@ EVENT2_EXPORT_SYMBOL void evbuffer_lock ( struct evbuffer * buf )
 
 **Native result:** `void`.
 
-**Call shape [`evbuffer_lock`](../net.lm2#L15899):**
+**Call shape [`evbuffer_lock`](../net.lm2#L15757):**
 
 ```lm2
 net\event\libevent\evbuffer_lock(input_buf)
@@ -3924,7 +3924,7 @@ net\event\libevent\evbuffer_lock(input_buf)
 
 **C implementation:** [buffer.c:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-595)
 
-Source: [buffer.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L176) · [buffer.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L181)
+Source: [buffer.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-176) · [LMX adapter: net.lm2:15746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15746) · [buffer.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-181) · [LMX adapter: net.lm2:15746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15746)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -3947,7 +3947,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * evbuffer_new ( void )
 **Result:** a pointer to a newly allocated evbuffer struct, or NULL if an error
 occurred
 
-**Call shape [`evbuffer_new`](../net.lm2#L15229):**
+**Call shape [`evbuffer_new`](../net.lm2#L15078):**
 
 ```lm2
 net\event\libevent\evbuffer_new()
@@ -3955,7 +3955,7 @@ net\event\libevent\evbuffer_new()
 
 **C implementation:** [buffer.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-362)
 
-Source: [buffer.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L145) · [buffer.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L152)
+Source: [buffer.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-145) · [LMX adapter: net.lm2:15071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15071) · [buffer.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-152) · [LMX adapter: net.lm2:15071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15071)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4021,7 +4021,7 @@ if we didn't need all the evbuffer_iovecs we were given, or more
 than n_vec if we would need more to return all the data that was
 requested.
 
-**Call shape [`evbuffer_peek`](../net.lm2#L12429):**
+**Call shape [`evbuffer_peek`](../net.lm2#L12255):**
 
 ```lm2
 net\event\libevent\evbuffer_peek(input_buffer input_len input_start_at input_vec_out input_n_vec)
@@ -4042,7 +4042,7 @@ the buffer does not have as much data as you asked to see).
 
 **C implementation:** [buffer.c:2790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2790)
 
-Source: [buffer.h:825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L825) · [buffer.h:854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L854)
+Source: [buffer.h:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-825) · [LMX adapter: net.lm2:12235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12235) · [buffer.h:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-854) · [LMX adapter: net.lm2:12235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12235)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4057,7 +4057,7 @@ Prepends data to the beginning of the evbuffer
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buf` | `@struct_evbuffer` | the evbuffer to which to prepend data |
-| `data` | `const_void_ptr` | a pointer to the memory to prepend |
+| `data` | `const: @` | a pointer to the memory to prepend |
 | `size` | `size_t` | the number of bytes to prepend |
 
 **LMX result type:** `int`.
@@ -4068,7 +4068,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_prepend ( struct evbuffer * buf , const void *
 
 **Result:** 0 if successful, or -1 otherwise
 
-**Call shape [`evbuffer_prepend`](../net.lm2#L12348):**
+**Call shape [`evbuffer_prepend`](../net.lm2#L12174):**
 
 ```lm2
 net\event\libevent\evbuffer_prepend(input_buf input_data input_size)
@@ -4076,7 +4076,7 @@ net\event\libevent\evbuffer_prepend(input_buf input_data input_size)
 
 **C implementation:** [buffer.c:1832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1832)
 
-Source: [buffer.h:996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L996) · [buffer.h:1006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L1006)
+Source: [buffer.h:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-996) · [LMX adapter: net.lm2:12163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12163) · [buffer.h:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1006) · [LMX adapter: net.lm2:12163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12163)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4101,7 +4101,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_prepend_buffer ( struct evbuffer * dst , struc
 
 **Result:** 0 if successful, or -1 otherwise
 
-**Call shape [`evbuffer_prepend_buffer`](../net.lm2#L15929):**
+**Call shape [`evbuffer_prepend_buffer`](../net.lm2#L15787):**
 
 ```lm2
 net\event\libevent\evbuffer_prepend_buffer(input_dst input_src)
@@ -4109,7 +4109,7 @@ net\event\libevent\evbuffer_prepend_buffer(input_dst input_src)
 
 **C implementation:** [buffer.c:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1060)
 
-Source: [buffer.h:1008](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L1008) · [buffer.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L1017)
+Source: [buffer.h:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1008) · [LMX adapter: net.lm2:15778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15778) · [buffer.h:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1017) · [LMX adapter: net.lm2:15778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15778)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4136,7 +4136,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_ptr_set ( struct evbuffer * buffer , struct ev
 
 **Result:** 0 on success or -1 otherwise
 
-**Call shape [`evbuffer_ptr_set`](../net.lm2#L13037):**
+**Call shape [`evbuffer_ptr_set`](../net.lm2#L12864):**
 
 ```lm2
 net\event\libevent\evbuffer_ptr_set(input_buffer input_ptr input_position input_how)
@@ -4161,7 +4161,7 @@ a position immediately after the end of the buffer.
 
 **C implementation:** [buffer.c:2628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2628)
 
-Source: [buffer.h:780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L780) · [buffer.h:803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L803)
+Source: [buffer.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-780) · [LMX adapter: net.lm2:12851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12851) · [buffer.h:803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-803) · [LMX adapter: net.lm2:12851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12851)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4187,7 +4187,7 @@ EVENT2_EXPORT_SYMBOL unsigned char * evbuffer_pullup ( struct evbuffer * buf , e
 **Result:** a pointer to the contiguous memory array, or NULL if param size
 requested more data than is present in the buffer.
 
-**Call shape [`evbuffer_pullup`](../net.lm2#L12384):**
+**Call shape [`evbuffer_pullup`](../net.lm2#L12210):**
 
 ```lm2
 net\event\libevent\evbuffer_pullup(input_buf input_size)
@@ -4195,7 +4195,7 @@ net\event\libevent\evbuffer_pullup(input_buf input_size)
 
 **C implementation:** [buffer.c:1355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1355)
 
-Source: [buffer.h:983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L983) · [buffer.h:994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L994)
+Source: [buffer.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-983) · [LMX adapter: net.lm2:12200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12200) · [buffer.h:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-994) · [LMX adapter: net.lm2:12200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12200)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4221,7 +4221,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_read ( struct evbuffer * buffer , evutil_socke
 
 **Result:** the number of bytes read, or -1 if an error occurred
 
-**Call shape [`evbuffer_read`](../net.lm2#L12724):**
+**Call shape [`evbuffer_read`](../net.lm2#L12550):**
 
 ```lm2
 net\event\libevent\evbuffer_read(input_buffer input_fd input_howmuch)
@@ -4239,7 +4239,7 @@ see: evbuffer_write()
 
 **C implementation:** [buffer.c:2289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2289)
 
-Source: [buffer.c:2286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/buffer.c#L2286) · [buffer.h:724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L724) · [buffer.h:735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L735)
+Source: [buffer.c:2286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2286) · [buffer.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-724) · [LMX adapter: net.lm2:12538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12538) · [buffer.h:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-735) · [LMX adapter: net.lm2:12538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12538)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4263,7 +4263,7 @@ EVENT2_EXPORT_SYMBOL char * evbuffer_readline ( struct evbuffer * buffer )
 
 **Result:** pointer to a single line, or NULL if an error occurred
 
-**Call shape [`evbuffer_readline`](../net.lm2#L15916):**
+**Call shape [`evbuffer_readline`](../net.lm2#L15774):**
 
 ```lm2
 net\event\libevent\evbuffer_readline(input_buffer)
@@ -4283,7 +4283,7 @@ evbuffer_readln().
 
 **C implementation:** [buffer.c:1473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1473)
 
-Source: [buffer.c:1468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/buffer.c#L1468) · [buffer_compat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer_compat.h#L39) · [buffer_compat.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer_compat.h#L51)
+Source: [buffer.c:1468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1468) · [buffer_compat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-39) · [LMX adapter: net.lm2:15767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15767) · [buffer_compat.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-51) · [LMX adapter: net.lm2:15767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15767)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4309,7 +4309,7 @@ EVENT2_EXPORT_SYMBOL char * evbuffer_readln ( struct evbuffer * buffer , size_t 
 
 **Result:** pointer to a single line, or NULL if an error occurred
 
-**Call shape [`evbuffer_readln`](../net.lm2#L12912):**
+**Call shape [`evbuffer_readln`](../net.lm2#L12739):**
 
 ```lm2
 net\event\libevent\evbuffer_readln(input_buffer input_n_read_out input_eol_style)
@@ -4326,7 +4326,7 @@ free the returned value.  The EOL is not included in the returned string.
 
 **C implementation:** [buffer.c:1692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1692)
 
-Source: [buffer.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L423) · [buffer.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L438)
+Source: [buffer.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-423) · [LMX adapter: net.lm2:12727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12727) · [buffer.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-438) · [LMX adapter: net.lm2:12727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12727)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4352,7 +4352,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_remove ( struct evbuffer * buf , void * data ,
 
 **Result:** the number of bytes read, or -1 if we can't drain the buffer.
 
-**Call shape [`evbuffer_remove`](../net.lm2#L12810):**
+**Call shape [`evbuffer_remove`](../net.lm2#L12637):**
 
 ```lm2
 net\event\libevent\evbuffer_remove(input_buf input_data input_datlen)
@@ -4370,7 +4370,7 @@ Reads data from an event buffer and drains the bytes read
 
 **C implementation:** [buffer.c:1175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1175)
 
-Source: [buffer.c:1173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/buffer.c#L1173) · [buffer.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L339) · [buffer.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L351)
+Source: [buffer.c:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1173) · [buffer.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-339) · [LMX adapter: net.lm2:12626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12626) · [buffer.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-351) · [LMX adapter: net.lm2:12626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12626)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4396,7 +4396,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_remove_buffer ( struct evbuffer * src , struct
 
 **Result:** the number of bytes read
 
-**Call shape [`evbuffer_remove_buffer`](../net.lm2#L13054):**
+**Call shape [`evbuffer_remove_buffer`](../net.lm2#L12881):**
 
 ```lm2
 net\event\libevent\evbuffer_remove_buffer(input_src input_dst input_datlen)
@@ -4414,7 +4414,7 @@ XXXX should return ev_ssize_t
 
 **C implementation:** [buffer.c:1265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1265)
 
-Source: [buffer.c:1263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/buffer.c#L1263) · [buffer.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L382) · [buffer.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L396)
+Source: [buffer.c:1263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1263) · [buffer.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-382) · [LMX adapter: net.lm2:12869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12869) · [buffer.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-396) · [LMX adapter: net.lm2:12869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12869)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4441,7 +4441,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_remove_cb ( struct evbuffer * buffer , evbuffe
 **Result:** 0 if a callback was removed, or -1 if no matching callback was
 found.
 
-**Call shape [`evbuffer_remove_cb`](../net.lm2#L12644):**
+**Call shape [`evbuffer_remove_cb`](../net.lm2#L12470):**
 
 ```lm2
 net\event\libevent\evbuffer_remove_cb(input_buffer input_cb input_cbarg)
@@ -4449,7 +4449,7 @@ net\event\libevent\evbuffer_remove_cb(input_buffer input_cb input_cbarg)
 
 **C implementation:** [buffer.c:3365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3365)
 
-Source: [buffer.h:921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L921) · [buffer.h:928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L928)
+Source: [buffer.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-921) · [LMX adapter: net.lm2:12459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12459) · [buffer.h:928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-928) · [LMX adapter: net.lm2:12459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12459)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4475,7 +4475,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_remove_cb_entry ( struct evbuffer * buffer , s
 **Result:** 0 if a callback was removed, or -1 if no matching callback was
 found.
 
-**Call shape [`evbuffer_remove_cb_entry`](../net.lm2#L12926):**
+**Call shape [`evbuffer_remove_cb_entry`](../net.lm2#L12753):**
 
 ```lm2
 net\event\libevent\evbuffer_remove_cb_entry(input_buffer input_ent)
@@ -4490,7 +4490,7 @@ Calling this function invalidates the handle.
 
 **C implementation:** [buffer.c:3354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3354)
 
-Source: [buffer.h:909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L909) · [buffer.h:918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L918)
+Source: [buffer.h:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-909) · [LMX adapter: net.lm2:12744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12744) · [buffer.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-918) · [LMX adapter: net.lm2:12744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12744)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4517,7 +4517,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_reserve_space ( struct evbuffer * buf , ev_ssi
 
 **Result:** the number of provided extents, or -1 on error.
 
-**Call shape [`evbuffer_reserve_space`](../net.lm2#L12404):**
+**Call shape [`evbuffer_reserve_space`](../net.lm2#L12230):**
 
 ```lm2
 net\event\libevent\evbuffer_reserve_space(input_buf input_size input_vec input_n_vec)
@@ -4551,7 +4551,7 @@ see: evbuffer_commit_space()
 
 **C implementation:** [buffer.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-671)
 
-Source: [buffer.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L264) · [buffer.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L299)
+Source: [buffer.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-264) · [LMX adapter: net.lm2:12215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12215) · [buffer.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-299) · [LMX adapter: net.lm2:12215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12215)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4566,9 +4566,9 @@ Search for a string within an evbuffer.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buffer` | `@struct_evbuffer` | the evbuffer to be searched |
-| `what` | `const_char_ptr` | the string to be searched for |
+| `what` | `const: @char` | the string to be searched for |
 | `len` | `size_t` | the length of the search string |
-| `start` | `@const_struct_evbuffer_ptr` | NULL or a pointer to a valid struct evbuffer_ptr. |
+| `start` | `const: @struct_evbuffer_ptr` | NULL or a pointer to a valid struct evbuffer_ptr. |
 
 **LMX result type:** `struct_evbuffer_ptr`.
 
@@ -4580,7 +4580,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search ( struct evbuffer * buf
 first occurrence of the string in the buffer after 'start'.  The 'pos'
 field of the result is -1 if the string was not found.
 
-**Call shape [`evbuffer_search`](../net.lm2#L12285):**
+**Call shape [`evbuffer_search`](../net.lm2#L12111):**
 
 ```lm2
 net\event\libevent\evbuffer_search(input_buffer input_what input_len input_start)
@@ -4588,7 +4588,7 @@ net\event\libevent\evbuffer_search(input_buffer input_what input_len input_start
 
 **C implementation:** [buffer.c:2720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2720)
 
-Source: [buffer.h:737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L737) · [buffer.h:749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L749)
+Source: [buffer.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-737) · [LMX adapter: net.lm2:12097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12097) · [buffer.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-749) · [LMX adapter: net.lm2:12097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12097)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4617,7 +4617,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search_eol ( struct evbuffer *
 first occurrence EOL in the buffer after 'start'.  The 'pos'
 field of the result is -1 if the string was not found.
 
-**Call shape [`evbuffer_search_eol`](../net.lm2#L13019):**
+**Call shape [`evbuffer_search_eol`](../net.lm2#L12846):**
 
 ```lm2
 net\event\libevent\evbuffer_search_eol(input_buffer input_start input_eol_len_out input_eol_style)
@@ -4625,7 +4625,7 @@ net\event\libevent\evbuffer_search_eol(input_buffer input_start input_eol_len_ou
 
 **C implementation:** [buffer.c:1602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1602)
 
-Source: [buffer.h:806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L806) · [buffer.h:821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L821)
+Source: [buffer.h:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-806) · [LMX adapter: net.lm2:12832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12832) · [buffer.h:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-821) · [LMX adapter: net.lm2:12832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12832)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4640,10 +4640,10 @@ Search for a string within part of an evbuffer.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buffer` | `@struct_evbuffer` | the evbuffer to be searched |
-| `what` | `const_char_ptr` | the string to be searched for |
+| `what` | `const: @char` | the string to be searched for |
 | `len` | `size_t` | the length of the search string |
-| `start` | `@const_struct_evbuffer_ptr` | NULL or a pointer to a valid struct evbuffer_ptr that indicates where we should start searching. |
-| `end` | `@const_struct_evbuffer_ptr` | NULL or a pointer to a valid struct evbuffer_ptr that indicates where we should stop searching. |
+| `start` | `const: @struct_evbuffer_ptr` | NULL or a pointer to a valid struct evbuffer_ptr that indicates where we should start searching. |
+| `end` | `const: @struct_evbuffer_ptr` | NULL or a pointer to a valid struct evbuffer_ptr that indicates where we should stop searching. |
 
 **LMX result type:** `struct_evbuffer_ptr`.
 
@@ -4655,7 +4655,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search_range ( struct evbuffer
 first occurrence of the string in the buffer after 'start'.  The 'pos'
 field of the result is -1 if the string was not found.
 
-**Call shape [`evbuffer_search_range`](../net.lm2#L12266):**
+**Call shape [`evbuffer_search_range`](../net.lm2#L12092):**
 
 ```lm2
 net\event\libevent\evbuffer_search_range(input_buffer input_what input_len input_start input_end)
@@ -4663,7 +4663,7 @@ net\event\libevent\evbuffer_search_range(input_buffer input_what input_len input
 
 **C implementation:** [buffer.c:2726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2726)
 
-Source: [buffer.h:751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L751) · [buffer.h:766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L766)
+Source: [buffer.h:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-751) · [LMX adapter: net.lm2:12074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12074) · [buffer.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-766) · [LMX adapter: net.lm2:12074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12074)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4688,7 +4688,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_set_flags ( struct evbuffer * buf , ev_uint64_
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evbuffer_set_flags`](../net.lm2#L12618):**
+**Call shape [`evbuffer_set_flags`](../net.lm2#L12444):**
 
 ```lm2
 net\event\libevent\evbuffer_set_flags(input_buf input_flags)
@@ -4696,7 +4696,7 @@ net\event\libevent\evbuffer_set_flags(input_buf input_flags)
 
 **C implementation:** [buffer.c:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-378)
 
-Source: [buffer.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L208) · [buffer.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L216)
+Source: [buffer.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-208) · [LMX adapter: net.lm2:12427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12427) · [buffer.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-216) · [LMX adapter: net.lm2:12427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12427)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4722,7 +4722,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_setcb ( struct evbuffer * buffer , evbuffer_cb
 
 **Result:** 0 if successful, or -1 on error
 
-**Call shape [`evbuffer_setcb`](../net.lm2#L12677):**
+**Call shape [`evbuffer_setcb`](../net.lm2#L12503):**
 
 ```lm2
 net\event\libevent\evbuffer_setcb(input_buffer input_cb input_cbarg)
@@ -4745,7 +4745,7 @@ interfering with callbacks set by others.
 
 **C implementation:** [buffer.c:3317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3317)
 
-Source: [buffer_compat.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer_compat.h#L75) · [buffer_compat.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer_compat.h#L96)
+Source: [buffer_compat.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-75) · [LMX adapter: net.lm2:12491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12491) · [buffer_compat.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer_compat.h&lang=en#line-96) · [LMX adapter: net.lm2:12491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12491)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4770,7 +4770,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_unfreeze ( struct evbuffer * buf , int at_fron
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evbuffer_unfreeze`](../net.lm2#L12761):**
+**Call shape [`evbuffer_unfreeze`](../net.lm2#L12588):**
 
 ```lm2
 net\event\libevent\evbuffer_unfreeze(input_buf input_at_front)
@@ -4778,7 +4778,7 @@ net\event\libevent\evbuffer_unfreeze(input_buf input_at_front)
 
 **C implementation:** [buffer.c:3418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3418)
 
-Source: [buffer.h:1035](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L1035) · [buffer.h:1044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L1044)
+Source: [buffer.h:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1035) · [LMX adapter: net.lm2:12570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12570) · [buffer.h:1044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-1044) · [LMX adapter: net.lm2:12570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12570)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4800,7 +4800,7 @@ EVENT2_EXPORT_SYMBOL void evbuffer_unlock ( struct evbuffer * buf )
 
 **Native result:** `void`.
 
-**Call shape [`evbuffer_unlock`](../net.lm2#L15905):**
+**Call shape [`evbuffer_unlock`](../net.lm2#L15763):**
 
 ```lm2
 net\event\libevent\evbuffer_unlock(input_buf)
@@ -4808,7 +4808,7 @@ net\event\libevent\evbuffer_unlock(input_buf)
 
 **C implementation:** [buffer.c:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-601)
 
-Source: [buffer.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L183) · [buffer.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L188)
+Source: [buffer.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-183) · [LMX adapter: net.lm2:15746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15746) · [buffer.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-188) · [LMX adapter: net.lm2:15746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15746)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4833,7 +4833,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_write ( struct evbuffer * buffer , evutil_sock
 
 **Result:** the number of bytes written, or -1 if an error occurred
 
-**Call shape [`evbuffer_write`](../net.lm2#L12691):**
+**Call shape [`evbuffer_write`](../net.lm2#L12517):**
 
 ```lm2
 net\event\libevent\evbuffer_write(input_buffer input_fd)
@@ -4850,7 +4850,7 @@ see: evbuffer_read()
 
 **C implementation:** [buffer.c:2577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2577)
 
-Source: [buffer.h:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L695) · [buffer.h:706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L706)
+Source: [buffer.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-695) · [LMX adapter: net.lm2:12508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12508) · [buffer.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-706) · [LMX adapter: net.lm2:12508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12508)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4876,7 +4876,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_write_atmost ( struct evbuffer * buffer , evut
 
 **Result:** the number of bytes written, or -1 if an error occurred
 
-**Call shape [`evbuffer_write_atmost`](../net.lm2#L12707):**
+**Call shape [`evbuffer_write_atmost`](../net.lm2#L12533):**
 
 ```lm2
 net\event\libevent\evbuffer_write_atmost(input_buffer input_fd input_howmuch)
@@ -4893,7 +4893,7 @@ see: evbuffer_read()
 
 **C implementation:** [buffer.c:2529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2529)
 
-Source: [buffer.h:708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L708) · [buffer.h:721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L721)
+Source: [buffer.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-708) · [LMX adapter: net.lm2:12522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12522) · [buffer.h:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbuffer.h&lang=en#line-721) · [LMX adapter: net.lm2:12522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12522)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4917,7 +4917,7 @@ EVENT2_EXPORT_SYMBOL int evconnlistener_disable ( struct evconnlistener * lev )
 
 **Native result:** `int`.
 
-**Call shape [`evconnlistener_disable`](../net.lm2#L15990):**
+**Call shape [`evconnlistener_disable`](../net.lm2#L15849):**
 
 ```lm2
 net\event\libevent\evconnlistener_disable(input_lev)
@@ -4925,7 +4925,7 @@ net\event\libevent\evconnlistener_disable(input_lev)
 
 **C implementation:** [listener.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-307)
 
-Source: [listener.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/listener.h#L163) · [listener.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/listener.h#L167)
+Source: [listener.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-163) · [LMX adapter: net.lm2:15843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15843) · [listener.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-167) · [LMX adapter: net.lm2:15843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15843)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4949,7 +4949,7 @@ EVENT2_EXPORT_SYMBOL int evconnlistener_enable ( struct evconnlistener * lev )
 
 **Native result:** `int`.
 
-**Call shape [`evconnlistener_enable`](../net.lm2#L15996):**
+**Call shape [`evconnlistener_enable`](../net.lm2#L15855):**
 
 ```lm2
 net\event\libevent\evconnlistener_enable(input_lev)
@@ -4969,7 +4969,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [listener.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-293)
 
-Source: [listener.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/listener.h#L158) · [listener.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/listener.h#L162)
+Source: [listener.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-158) · [LMX adapter: net.lm2:15843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15843) · [listener.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-162) · [LMX adapter: net.lm2:15843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15843)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -4991,7 +4991,7 @@ EVENT2_EXPORT_SYMBOL void evconnlistener_free ( struct evconnlistener * lev )
 
 **Native result:** `void`.
 
-**Call shape [`evconnlistener_free`](../net.lm2#L16015):**
+**Call shape [`evconnlistener_free`](../net.lm2#L15874):**
 
 ```lm2
 net\event\libevent\evconnlistener_free(input_lev)
@@ -4999,7 +4999,7 @@ net\event\libevent\evconnlistener_free(input_lev)
 
 **C implementation:** [listener.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-270)
 
-Source: [listener.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/listener.h#L153) · [listener.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/listener.h#L157)
+Source: [listener.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-153) · [LMX adapter: net.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15869) · [listener.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-157) · [LMX adapter: net.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15869)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5023,7 +5023,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * evconnlistener_get_base ( struct evconn
 
 **Native result:** `struct event_base *`.
 
-**Call shape [`evconnlistener_get_base`](../net.lm2#L16006):**
+**Call shape [`evconnlistener_get_base`](../net.lm2#L15865):**
 
 ```lm2
 net\event\libevent\evconnlistener_get_base(input_lev)
@@ -5031,7 +5031,7 @@ net\event\libevent\evconnlistener_get_base(input_lev)
 
 **C implementation:** [listener.c:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-352)
 
-Source: [listener.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/listener.h#L169) · [listener.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/listener.h#L171)
+Source: [listener.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-169) · [LMX adapter: net.lm2:15859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15859) · [listener.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-171) · [LMX adapter: net.lm2:15859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15859)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5055,7 +5055,7 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t evconnlistener_get_fd ( struct evconnlisten
 
 **Native result:** `evutil_socket_t`.
 
-**Call shape [`evconnlistener_get_fd`](../net.lm2#L15980):**
+**Call shape [`evconnlistener_get_fd`](../net.lm2#L15839):**
 
 ```lm2
 net\event\libevent\evconnlistener_get_fd(input_lev)
@@ -5063,7 +5063,7 @@ net\event\libevent\evconnlistener_get_fd(input_lev)
 
 **C implementation:** [listener.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-334)
 
-Source: [listener.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/listener.h#L173) · [listener.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/listener.h#L175)
+Source: [listener.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-173) · [LMX adapter: net.lm2:15833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15833) · [listener.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-175) · [LMX adapter: net.lm2:15833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15833)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5092,7 +5092,7 @@ EVENT2_EXPORT_SYMBOL struct evconnlistener * evconnlistener_new ( struct event_b
 
 **Native result:** `struct evconnlistener *`.
 
-**Call shape [`evconnlistener_new`](../net.lm2#L13525):**
+**Call shape [`evconnlistener_new`](../net.lm2#L13353):**
 
 ```lm2
 net\event\libevent\evconnlistener_new(input_base input_cb input_ptr input_flags input_backlog input_fd)
@@ -5112,7 +5112,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [listener.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-157)
 
-Source: [listener.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/listener.h#L113) · [listener.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/listener.h#L131)
+Source: [listener.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-113) · [LMX adapter: net.lm2:13334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13334) · [listener.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-131) · [LMX adapter: net.lm2:13334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13334)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5131,7 +5131,7 @@ Allocate a new evconnlistener object to listen for incoming TCP connections on a
 | `ptr` | `@` | A user-supplied pointer to give to the callback. |
 | `flags` | `uint` | Any number of LEV_OPT_* flags |
 | `backlog` | `int` | Passed to the listen() call to determine the length of the acceptable connection backlog.  Set to -1 for a reasonable default. |
-| `sa` | `@const_struct_sockaddr` | Local socket address on which incoming connections are accepted. † |
+| `sa` | `const: @struct_sockaddr` | Local socket address on which incoming connections are accepted. † |
 | `socklen` | `int` | The length of the address. |
 
 **LMX result type:** `@struct_evconnlistener`.
@@ -5142,7 +5142,7 @@ EVENT2_EXPORT_SYMBOL struct evconnlistener * evconnlistener_new_bind ( struct ev
 
 **Native result:** `struct evconnlistener *`.
 
-**Call shape [`evconnlistener_new_bind`](../net.lm2#L13550):**
+**Call shape [`evconnlistener_new_bind`](../net.lm2#L13378):**
 
 ```lm2
 net\event\libevent\evconnlistener_new_bind(input_base input_cb input_ptr input_flags input_backlog input_sa input_socklen)
@@ -5150,7 +5150,7 @@ net\event\libevent\evconnlistener_new_bind(input_base input_cb input_ptr input_f
 
 **C implementation:** [listener.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-211)
 
-Source: [listener.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/listener.h#L134) · [listener.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/listener.h#L150)
+Source: [listener.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-134) · [LMX adapter: net.lm2:13358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13358) · [listener.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-150) · [LMX adapter: net.lm2:13358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13358)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5174,7 +5174,7 @@ EVENT2_EXPORT_SYMBOL void evconnlistener_set_cb ( struct evconnlistener * lev , 
 
 **Native result:** `void`.
 
-**Call shape [`evconnlistener_set_cb`](../net.lm2#L13109):**
+**Call shape [`evconnlistener_set_cb`](../net.lm2#L12936):**
 
 ```lm2
 net\event\libevent\evconnlistener_set_cb(input_lev input_cb input_arg)
@@ -5182,7 +5182,7 @@ net\event\libevent\evconnlistener_set_cb(input_lev input_cb input_arg)
 
 **C implementation:** [listener.c:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-370)
 
-Source: [listener.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/listener.h#L177) · [listener.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/listener.h#L180)
+Source: [listener.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-177) · [LMX adapter: net.lm2:12927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12927) · [listener.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-180) · [LMX adapter: net.lm2:12927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12927)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5205,7 +5205,7 @@ EVENT2_EXPORT_SYMBOL void evconnlistener_set_error_cb ( struct evconnlistener * 
 
 **Native result:** `void`.
 
-**Call shape [`evconnlistener_set_error_cb`](../net.lm2#L13121):**
+**Call shape [`evconnlistener_set_error_cb`](../net.lm2#L12948):**
 
 ```lm2
 net\event\libevent\evconnlistener_set_error_cb(input_lev input_errorcb)
@@ -5213,7 +5213,7 @@ net\event\libevent\evconnlistener_set_error_cb(input_lev input_errorcb)
 
 **C implementation:** [listener.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=en#line-385)
 
-Source: [listener.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/listener.h#L183) · [listener.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/listener.h#L185)
+Source: [listener.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-183) · [LMX adapter: net.lm2:12941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12941) · [listener.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Flistener.h&lang=en#line-185) · [LMX adapter: net.lm2:12941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12941)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5240,7 +5240,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_server_port * evdns_add_server_port ( evutil_s
 
 **Native result:** `struct evdns_server_port *`.
 
-**Call shape [`evdns_add_server_port`](../net.lm2#L11442):**
+**Call shape [`evdns_add_server_port`](../net.lm2#L11260):**
 
 ```lm2
 net\event\libevent\evdns_add_server_port(input_socket input_flags input_callback input_user_data)
@@ -5257,7 +5257,7 @@ function is evdns_add_server_port_with_base().
 
 **C implementation:** [evdns.c:1757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1757)
 
-Source: [dns_compat.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L335) · [dns_compat.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L345)
+Source: [dns_compat.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-335) · [LMX adapter: net.lm2:11248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11248) · [dns_compat.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-345) · [LMX adapter: net.lm2:11248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11248)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5286,7 +5286,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_server_port * evdns_add_server_port_with_base 
 **Result:** an evdns_server_port structure for this server port or NULL if
 an error occurred.
 
-**Call shape [`evdns_add_server_port_with_base`](../net.lm2#L13605):**
+**Call shape [`evdns_add_server_port_with_base`](../net.lm2#L13433):**
 
 ```lm2
 net\event\libevent\evdns_add_server_port_with_base(input_base input_socket input_flags input_callback input_user_data)
@@ -5301,7 +5301,7 @@ exported function
 
 **C implementation:** [evdns.c:1726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1726)
 
-Source: [evdns.c:1724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1724) · [dns.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L643) · [dns.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L655)
+Source: [evdns.c:1724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1724) · [dns.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-643) · [LMX adapter: net.lm2:13418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13418) · [dns.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-655) · [LMX adapter: net.lm2:13418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13418)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5323,7 +5323,7 @@ EVENT2_EXPORT_SYMBOL void evdns_base_clear_host_addresses ( struct evdns_base * 
 
 **Native result:** `void`.
 
-**Call shape [`evdns_base_clear_host_addresses`](../net.lm2#L16062):**
+**Call shape [`evdns_base_clear_host_addresses`](../net.lm2#L15921):**
 
 ```lm2
 net\event\libevent\evdns_base_clear_host_addresses(input_base)
@@ -5331,7 +5331,7 @@ net\event\libevent\evdns_base_clear_host_addresses(input_base)
 
 **C implementation:** [evdns.c:4173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4173)
 
-Source: [dns.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L276) · [dns.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L283)
+Source: [dns.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-276) · [LMX adapter: net.lm2:15915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15915) · [dns.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-283) · [LMX adapter: net.lm2:15915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15915)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5355,7 +5355,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_clear_nameservers_and_suspend ( struct evdns
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_base_clear_nameservers_and_suspend`](../net.lm2#L16038):**
+**Call shape [`evdns_base_clear_nameservers_and_suspend`](../net.lm2#L15897):**
 
 ```lm2
 net\event\libevent\evdns_base_clear_nameservers_and_suspend(input_base)
@@ -5374,7 +5374,7 @@ see: evdns_base_resume()
 
 **C implementation:** [evdns.c:2416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2416)
 
-Source: [evdns.c:2414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2414) · [dns.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L325) · [dns.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L335)
+Source: [evdns.c:2414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2414) · [dns.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-325) · [LMX adapter: net.lm2:15890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15890) · [dns.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-335) · [LMX adapter: net.lm2:15890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15890)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5398,7 +5398,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_config_windows_nameservers ( struct evdns_ba
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_base_config_windows_nameservers`](../net.lm2#L16027):**
+**Call shape [`evdns_base_config_windows_nameservers`](../net.lm2#L15886):**
 
 ```lm2
 net\event\libevent\evdns_base_config_windows_nameservers(input_arg1)
@@ -5417,7 +5417,7 @@ see: evdns_resolv_conf_parse()
 
 **C implementation:** [evdns.c:3928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3928)
 
-Source: [dns.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L515) · [dns.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L526) · [evdns.c:3928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L3928)
+Source: [dns.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-515) · [LMX adapter: net.lm2:15879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15879) · [dns.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-526) · [LMX adapter: net.lm2:15879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15879) · [evdns.c:3928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3928)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5441,7 +5441,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_count_nameservers ( struct evdns_base * base
 
 **Result:** the number of configured nameservers
 
-**Call shape [`evdns_base_count_nameservers`](../net.lm2#L16045):**
+**Call shape [`evdns_base_count_nameservers`](../net.lm2#L15904):**
 
 ```lm2
 net\event\libevent\evdns_base_count_nameservers(input_base)
@@ -5475,7 +5475,7 @@ see: evdns_base_nameserver_add()
 
 **C implementation:** [evdns.c:2390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2390)
 
-Source: [evdns.c:2388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2388) · [dns.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L310) · [dns.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L323)
+Source: [evdns.c:2388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2388) · [dns.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-310) · [LMX adapter: net.lm2:15890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15890) · [dns.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-323) · [LMX adapter: net.lm2:15890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15890)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5498,7 +5498,7 @@ EVENT2_EXPORT_SYMBOL void evdns_base_free ( struct evdns_base * base , int fail_
 
 **Native result:** `void`.
 
-**Call shape [`evdns_base_free`](../net.lm2#L13251):**
+**Call shape [`evdns_base_free`](../net.lm2#L13079):**
 
 ```lm2
 net\event\libevent\evdns_base_free(input_base input_fail_requests)
@@ -5517,7 +5517,7 @@ see: evdns_base_new()
 
 **C implementation:** [evdns.c:4166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4166)
 
-Source: [dns.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L261) · [dns.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L274)
+Source: [dns.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-261) · [LMX adapter: net.lm2:13071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13071) · [dns.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-274) · [LMX adapter: net.lm2:13071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13071)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5546,7 +5546,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_get_nameserver_addr ( struct evdns_base * ba
 -1 if idx is greater than the number of configured nameservers, or a
 value greater than 'len' if len was not high enough.
 
-**Call shape [`evdns_base_get_nameserver_addr`](../net.lm2#L13287):**
+**Call shape [`evdns_base_get_nameserver_addr`](../net.lm2#L13115):**
 
 ```lm2
 net\event\libevent\evdns_base_get_nameserver_addr(input_base input_idx input_sa input_len)
@@ -5554,7 +5554,7 @@ net\event\libevent\evdns_base_get_nameserver_addr(input_base input_idx input_sa 
 
 **C implementation:** [evdns.c:2691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2691)
 
-Source: [dns.h:731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L731) · [dns.h:744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L744)
+Source: [dns.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-731) · [LMX adapter: net.lm2:13101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13101) · [dns.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-744) · [LMX adapter: net.lm2:13101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13101)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5569,7 +5569,7 @@ Load an /etc/hosts-style file from 'hosts_fname' into 'base'.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `base` | `@struct_evdns_base` | Asynchronous DNS resolver context. † |
-| `hosts_fname` | `const_char_ptr` | Local hosts-file path whose name/address mappings are loaded. † |
+| `hosts_fname` | `const: @char` | Local hosts-file path whose name/address mappings are loaded. † |
 
 **LMX result type:** `int`.
 
@@ -5579,7 +5579,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_load_hosts ( struct evdns_base * base , cons
 
 **Native result:** `int`.
 
-**Call shape [`evdns_base_load_hosts`](../net.lm2#L13145):**
+**Call shape [`evdns_base_load_hosts`](../net.lm2#L12972):**
 
 ```lm2
 net\event\libevent\evdns_base_load_hosts(input_base input_hosts_fname)
@@ -5602,7 +5602,7 @@ Return 0 on success, negative on failure.
 
 **C implementation:** [evdns.c:4289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4289)
 
-Source: [dns.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L498) · [dns.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L512)
+Source: [dns.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-498) · [LMX adapter: net.lm2:12964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12964) · [dns.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-512) · [LMX adapter: net.lm2:12964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12964)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5627,7 +5627,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_add ( struct evdns_base * base , 
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_base_nameserver_add`](../net.lm2#L13370):**
+**Call shape [`evdns_base_nameserver_add`](../net.lm2#L13198):**
 
 ```lm2
 net\event\libevent\evdns_base_nameserver_add(input_base input_address)
@@ -5647,7 +5647,7 @@ see: evdns_base_nameserver_ip_add()
 
 **C implementation:** [evdns.c:2605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2605)
 
-Source: [evdns.c:2603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2603) · [dns.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L295) · [dns.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L307)
+Source: [evdns.c:2603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2603) · [dns.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-295) · [LMX adapter: net.lm2:13189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13189) · [dns.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-307) · [LMX adapter: net.lm2:13189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13189)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5662,7 +5662,7 @@ Add a nameserver by string address.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `base` | `@struct_evdns_base` | the evdns_base to which to apply this operation |
-| `ip_as_string` | `const_char_ptr` | DNS nameserver IP address, optionally with an explicit port, in textual form. † |
+| `ip_as_string` | `const: @char` | DNS nameserver IP address, optionally with an explicit port, in textual form. † |
 
 **LMX result type:** `int`.
 
@@ -5672,7 +5672,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_ip_add ( struct evdns_base * base
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_base_nameserver_ip_add`](../net.lm2#L13158):**
+**Call shape [`evdns_base_nameserver_ip_add`](../net.lm2#L12985):**
 
 ```lm2
 net\event\libevent\evdns_base_nameserver_ip_add(input_base input_ip_as_string)
@@ -5699,7 +5699,7 @@ see: evdns_base_nameserver_add()
 
 **C implementation:** [evdns.c:2650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2650)
 
-Source: [evdns.c:2648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2648) · [dns.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L351) · [dns.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L369)
+Source: [evdns.c:2648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2648) · [dns.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-351) · [LMX adapter: net.lm2:12976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12976) · [dns.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-369) · [LMX adapter: net.lm2:12976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12976)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5714,7 +5714,7 @@ Add a nameserver by sockaddr.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `base` | `@struct_evdns_base` | Asynchronous DNS resolver context. † |
-| `sa` | `@const_struct_sockaddr` | DNS nameserver socket address to add to the resolver. † |
+| `sa` | `const: @struct_sockaddr` | DNS nameserver socket address to add to the resolver. † |
 | `len` | `ev_socklen_t` | Size of the nameserver socket-address structure in bytes. † |
 | `flags` | `uint` | DNS server/record setup flags defined for this particular libevent DNS operation. † |
 
@@ -5726,7 +5726,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_sockaddr_add ( struct evdns_base 
 
 **Native result:** `int`.
 
-**Call shape [`evdns_base_nameserver_sockaddr_add`](../net.lm2#L13344):**
+**Call shape [`evdns_base_nameserver_sockaddr_add`](../net.lm2#L13172):**
 
 ```lm2
 net\event\libevent\evdns_base_nameserver_sockaddr_add(input_base input_sa input_len input_flags)
@@ -5734,7 +5734,7 @@ net\event\libevent\evdns_base_nameserver_sockaddr_add(input_base input_sa input_
 
 **C implementation:** [evdns.c:2679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2679)
 
-Source: [dns.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L372) · [dns.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L377)
+Source: [dns.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-372) · [LMX adapter: net.lm2:13160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13160) · [dns.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-377) · [LMX adapter: net.lm2:13160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13160)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5759,7 +5759,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_base * evdns_base_new ( struct event_base * ev
 
 **Result:** evdns_base object if successful, or NULL if an error occurred.
 
-**Call shape [`evdns_base_new`](../net.lm2#L13727):**
+**Call shape [`evdns_base_new`](../net.lm2#L13555):**
 
 ```lm2
 net\event\libevent\evdns_base_new(input_event_base input_initialize_nameservers)
@@ -5778,7 +5778,7 @@ see: evdns_base_free()
 
 **C implementation:** [evdns.c:3966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3966)
 
-Source: [dns.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L244) · [dns.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L258)
+Source: [dns.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-244) · [LMX adapter: net.lm2:13546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13546) · [dns.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-258) · [LMX adapter: net.lm2:13546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13546)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5794,7 +5794,7 @@ Parse a resolv.conf file.
 |---|---|---|
 | `base` | `@struct_evdns_base` | the evdns_base to which to apply this operation |
 | `flags` | `int` | any of DNS_OPTION_NAMESERVERS\|DNS_OPTION_SEARCH\|DNS_OPTION_MISC\| DNS_OPTION_HOSTSFILE\|DNS_OPTIONS_ALL\|DNS_OPTION_NAMESERVERS_NO_DEFAULT |
-| `filename` | `const_char_ptr_const` | the path to the resolv.conf file |
+| `filename` | `const: @char` | the path to the resolv.conf file |
 
 **LMX result type:** `int`.
 
@@ -5805,7 +5805,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_resolv_conf_parse ( struct evdns_base * base
 **Result:** 0 if successful, or various positive error codes if an error
 occurred (see above)
 
-**Call shape [`evdns_base_resolv_conf_parse`](../net.lm2#L13268):**
+**Call shape [`evdns_base_resolv_conf_parse`](../net.lm2#L13096):**
 
 ```lm2
 net\event\libevent\evdns_base_resolv_conf_parse(input_base input_flags input_filename)
@@ -5833,7 +5833,7 @@ see: resolv.conf(3), evdns_config_windows_nameservers()
 
 **C implementation:** [evdns.c:3632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3632)
 
-Source: [evdns.c:3630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L3630) · [dns.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L473) · [dns.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L496)
+Source: [evdns.c:3630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3630) · [dns.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-473) · [LMX adapter: net.lm2:13084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13084) · [dns.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-496) · [LMX adapter: net.lm2:13084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13084)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5848,7 +5848,7 @@ Lookup an A record for a given name.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `base` | `@struct_evdns_base` | the evdns_base to which to apply this operation |
-| `name` | `const_char_ptr` | a DNS hostname |
+| `name` | `const: @char` | a DNS hostname |
 | `flags` | `int` | either 0, or DNS_QUERY_NO_SEARCH to disable searching for this query. |
 | `callback` | `evdns_callback_type` | a callback function to invoke when the request is completed |
 | `ptr` | `@` | an argument to pass to the callback function |
@@ -5861,7 +5861,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_ipv4 ( struct evd
 
 **Result:** an evdns_request object if successful, or NULL if an error occurred.
 
-**Call shape [`evdns_base_resolve_ipv4`](../net.lm2#L13215):**
+**Call shape [`evdns_base_resolve_ipv4`](../net.lm2#L13043):**
 
 ```lm2
 net\event\libevent\evdns_base_resolve_ipv4(input_base input_name input_flags input_callback input_ptr)
@@ -5878,7 +5878,7 @@ see: evdns_resolve_ipv6(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6()
 
 **C implementation:** [evdns.c:2918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2918)
 
-Source: [evdns.c:2916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2916) · [dns.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L382) · [dns.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L394)
+Source: [evdns.c:2916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2916) · [dns.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-382) · [LMX adapter: net.lm2:13028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13028) · [dns.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-394) · [LMX adapter: net.lm2:13028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13028)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5893,7 +5893,7 @@ Lookup an AAAA record for a given name.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `base` | `@struct_evdns_base` | the evdns_base to which to apply this operation |
-| `name` | `const_char_ptr` | a DNS hostname |
+| `name` | `const: @char` | a DNS hostname |
 | `flags` | `int` | either 0, or DNS_QUERY_NO_SEARCH to disable searching for this query. |
 | `callback` | `evdns_callback_type` | a callback function to invoke when the request is completed |
 | `ptr` | `@` | an argument to pass to the callback function |
@@ -5906,7 +5906,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_ipv6 ( struct evd
 
 **Result:** an evdns_request object if successful, or NULL if an error occurred.
 
-**Call shape [`evdns_base_resolve_ipv6`](../net.lm2#L13226):**
+**Call shape [`evdns_base_resolve_ipv6`](../net.lm2#L13054):**
 
 ```lm2
 net\event\libevent\evdns_base_resolve_ipv6(input_base input_name input_flags input_callback input_ptr)
@@ -5923,7 +5923,7 @@ see: evdns_resolve_ipv4(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6()
 
 **C implementation:** [evdns.c:2955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2955)
 
-Source: [evdns.c:2953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2953) · [dns.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L396) · [dns.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L408)
+Source: [evdns.c:2953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2953) · [dns.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-396) · [LMX adapter: net.lm2:13028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13028) · [dns.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-408) · [LMX adapter: net.lm2:13028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13028)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5938,7 +5938,7 @@ Lookup a PTR record for a given IP address.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `base` | `@struct_evdns_base` | the evdns_base to which to apply this operation |
-| `in` | `@const_struct_in_addr` | an IPv4 address |
+| `in` | `const: @struct_in_addr` | an IPv4 address |
 | `flags` | `int` | either 0, or DNS_QUERY_NO_SEARCH to disable searching for this query. |
 | `callback` | `evdns_callback_type` | a callback function to invoke when the request is completed |
 | `ptr` | `@` | an argument to pass to the callback function |
@@ -5951,7 +5951,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_reverse ( struct 
 
 **Result:** an evdns_request object if successful, or NULL if an error occurred.
 
-**Call shape [`evdns_base_resolve_reverse`](../net.lm2#L13327):**
+**Call shape [`evdns_base_resolve_reverse`](../net.lm2#L13155):**
 
 ```lm2
 net\event\libevent\evdns_base_resolve_reverse(input_base input_in input_flags input_callback input_ptr)
@@ -5966,7 +5966,7 @@ see: evdns_resolve_reverse_ipv6(), evdns_cancel_request()
 
 **C implementation:** [evdns.c:2990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2990)
 
-Source: [dns.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L413) · [dns.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L425)
+Source: [dns.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-413) · [LMX adapter: net.lm2:13140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13140) · [dns.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-425) · [LMX adapter: net.lm2:13140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13140)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -5981,7 +5981,7 @@ Lookup a PTR record for a given IPv6 address.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `base` | `@struct_evdns_base` | the evdns_base to which to apply this operation |
-| `in` | `@const_struct_in6_addr` | an IPv6 address |
+| `in` | `const: @struct_in6_addr` | an IPv6 address |
 | `flags` | `int` | either 0, or DNS_QUERY_NO_SEARCH to disable searching for this query. |
 | `callback` | `evdns_callback_type` | a callback function to invoke when the request is completed |
 | `ptr` | `@` | an argument to pass to the callback function |
@@ -5994,7 +5994,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_reverse_ipv6 ( st
 
 **Result:** an evdns_request object if successful, or NULL if an error occurred.
 
-**Call shape [`evdns_base_resolve_reverse_ipv6`](../net.lm2#L13307):**
+**Call shape [`evdns_base_resolve_reverse_ipv6`](../net.lm2#L13135):**
 
 ```lm2
 net\event\libevent\evdns_base_resolve_reverse_ipv6(input_base input_in input_flags input_callback input_ptr)
@@ -6009,7 +6009,7 @@ see: evdns_resolve_reverse_ipv6(), evdns_cancel_request()
 
 **C implementation:** [evdns.c:3024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3024)
 
-Source: [dns.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L428) · [dns.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L440)
+Source: [dns.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-428) · [LMX adapter: net.lm2:13120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13120) · [dns.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-440) · [LMX adapter: net.lm2:13120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13120)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6033,7 +6033,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_resume ( struct evdns_base * base )
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_base_resume`](../net.lm2#L16052):**
+**Call shape [`evdns_base_resume`](../net.lm2#L15911):**
 
 ```lm2
 net\event\libevent\evdns_base_resume(input_base)
@@ -6053,7 +6053,7 @@ see: evdns_base_clear_nameservers_and_suspend()
 
 **C implementation:** [evdns.c:2489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2489)
 
-Source: [evdns.c:2487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2487) · [dns.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L338) · [dns.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L349)
+Source: [evdns.c:2487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2487) · [dns.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-338) · [LMX adapter: net.lm2:15890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15890) · [dns.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-349) · [LMX adapter: net.lm2:15890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15890)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6068,7 +6068,7 @@ Add a domain to the list of search domains
 | Name | LMX type | Meaning |
 |---|---|---|
 | `base` | `@struct_evdns_base` | Asynchronous DNS resolver context. † |
-| `domain` | `const_char_ptr` | the domain to be added to the search list |
+| `domain` | `const: @char` | the domain to be added to the search list |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_base_search_add ( struct evdns_base * base , const char * domain )
@@ -6076,7 +6076,7 @@ EVENT2_EXPORT_SYMBOL void evdns_base_search_add ( struct evdns_base * base , con
 
 **Native result:** `void`.
 
-**Call shape [`evdns_base_search_add`](../net.lm2#L13133):**
+**Call shape [`evdns_base_search_add`](../net.lm2#L12960):**
 
 ```lm2
 net\event\libevent\evdns_base_search_add(input_base input_domain)
@@ -6091,7 +6091,7 @@ exported function
 
 **C implementation:** [evdns.c:3175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3175)
 
-Source: [evdns.c:3173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L3173) · [dns.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L538) · [dns.h:544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L544)
+Source: [evdns.c:3173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3173) · [dns.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-538) · [LMX adapter: net.lm2:12953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12953) · [dns.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-544) · [LMX adapter: net.lm2:12953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12953)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6113,7 +6113,7 @@ EVENT2_EXPORT_SYMBOL void evdns_base_search_clear ( struct evdns_base * base )
 
 **Native result:** `void`.
 
-**Call shape [`evdns_base_search_clear`](../net.lm2#L16068):**
+**Call shape [`evdns_base_search_clear`](../net.lm2#L15927):**
 
 ```lm2
 net\event\libevent\evdns_base_search_clear(input_base)
@@ -6128,7 +6128,7 @@ exported function
 
 **C implementation:** [evdns.c:3123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3123)
 
-Source: [evdns.c:3121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L3121) · [dns.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L531) · [dns.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L535)
+Source: [evdns.c:3121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3121) · [dns.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-531) · [LMX adapter: net.lm2:15915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15915) · [dns.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-535) · [LMX adapter: net.lm2:15915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15915)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6143,7 +6143,7 @@ Set the 'ndots' parameter for searches.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `base` | `@struct_evdns_base` | Asynchronous DNS resolver context. † |
-| `ndots` | `const_int` | the new ndots parameter |
+| `ndots` | `const: int` | the new ndots parameter |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_base_search_ndots_set ( struct evdns_base * base , const int ndots )
@@ -6151,7 +6151,7 @@ EVENT2_EXPORT_SYMBOL void evdns_base_search_ndots_set ( struct evdns_base * base
 
 **Native result:** `void`.
 
-**Call shape [`evdns_base_search_ndots_set`](../net.lm2#L13238):**
+**Call shape [`evdns_base_search_ndots_set`](../net.lm2#L13066):**
 
 ```lm2
 net\event\libevent\evdns_base_search_ndots_set(input_base input_ndots)
@@ -6169,7 +6169,7 @@ exported function
 
 **C implementation:** [evdns.c:3187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3187)
 
-Source: [evdns.c:3185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L3185) · [dns.h:547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L547) · [dns.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L556)
+Source: [evdns.c:3185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3185) · [dns.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-547) · [LMX adapter: net.lm2:13059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13059) · [dns.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-556) · [LMX adapter: net.lm2:13059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13059)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6184,8 +6184,8 @@ Set the value of a configuration option.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `base` | `@struct_evdns_base` | the evdns_base to which to apply this operation |
-| `option` | `const_char_ptr` | the name of the configuration option to be modified |
-| `val` | `const_char_ptr` | the value to be set |
+| `option` | `const: @char` | the name of the configuration option to be modified |
+| `val` | `const: @char` | the value to be set |
 
 **LMX result type:** `int`.
 
@@ -6195,7 +6195,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_set_option ( struct evdns_base * base , cons
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_base_set_option`](../net.lm2#L13174):**
+**Call shape [`evdns_base_set_option`](../net.lm2#L13001):**
 
 ```lm2
 net\event\libevent\evdns_base_set_option(input_base input_option input_val)
@@ -6219,7 +6219,7 @@ exported function
 
 **C implementation:** [evdns.c:3461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3461)
 
-Source: [evdns.c:3459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L3459) · [dns.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L452) · [dns.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L470)
+Source: [evdns.c:3459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3459) · [dns.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-452) · [LMX adapter: net.lm2:12990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12990) · [dns.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-470) · [LMX adapter: net.lm2:12990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12990)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6242,7 +6242,7 @@ EVENT2_EXPORT_SYMBOL void evdns_cancel_request ( struct evdns_base * base , stru
 
 **Native result:** `void`.
 
-**Call shape [`evdns_cancel_request`](../net.lm2#L13356):**
+**Call shape [`evdns_cancel_request`](../net.lm2#L13184):**
 
 ```lm2
 net\event\libevent\evdns_cancel_request(input_base input_req)
@@ -6259,7 +6259,7 @@ see: evdns_base_resolve_ipv4(), evdns_base_resolve_ipv6, evdns_base_resolve_reve
 
 **C implementation:** [evdns.c:2882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2882)
 
-Source: [evdns.c:2880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2880) · [dns.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L442) · [dns.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L450)
+Source: [evdns.c:2880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2880) · [dns.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-442) · [LMX adapter: net.lm2:13177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13177) · [dns.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-450) · [LMX adapter: net.lm2:13177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13177)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6281,7 +6281,7 @@ EVENT2_EXPORT_SYMBOL int evdns_clear_nameservers_and_suspend ( void )
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_clear_nameservers_and_suspend`](../net.lm2#L15155):**
+**Call shape [`evdns_clear_nameservers_and_suspend`](../net.lm2#L15004):**
 
 ```lm2
 net\event\libevent\evdns_clear_nameservers_and_suspend()
@@ -6302,7 +6302,7 @@ see: evdns_resume()
 
 **C implementation:** [evdns.c:2481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2481)
 
-Source: [dns_compat.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L137) · [dns_compat.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L150)
+Source: [dns_compat.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-137) · [LMX adapter: net.lm2:14991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14991) · [dns_compat.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-150) · [LMX adapter: net.lm2:14991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14991)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6324,7 +6324,7 @@ EVENT2_EXPORT_SYMBOL void evdns_close_server_port ( struct evdns_server_port * p
 
 **Native result:** `void`.
 
-**Call shape [`evdns_close_server_port`](../net.lm2#L16089):**
+**Call shape [`evdns_close_server_port`](../net.lm2#L15948):**
 
 ```lm2
 net\event\libevent\evdns_close_server_port(input_port)
@@ -6339,7 +6339,7 @@ exported function
 
 **C implementation:** [evdns.c:1764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1764)
 
-Source: [evdns.c:1762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1762) · [dns.h:656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L656) · [dns.h:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L658)
+Source: [evdns.c:1762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1762) · [dns.h:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-656) · [LMX adapter: net.lm2:15943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15943) · [dns.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-658) · [LMX adapter: net.lm2:15943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15943)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6359,7 +6359,7 @@ EVENT2_EXPORT_SYMBOL int evdns_config_windows_nameservers ( void )
 
 **Native result:** `int`.
 
-**Call shape [`evdns_config_windows_nameservers`](../net.lm2#L15160):**
+**Call shape [`evdns_config_windows_nameservers`](../net.lm2#L15009):**
 
 ```lm2
 net\event\libevent\evdns_config_windows_nameservers()
@@ -6367,7 +6367,7 @@ net\event\libevent\evdns_config_windows_nameservers()
 
 **C implementation:** [evdns.c:3954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3954)
 
-Source: [dns_compat.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L350)
+Source: [dns_compat.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-350) · [LMX adapter: net.lm2:14991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14991)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6389,7 +6389,7 @@ EVENT2_EXPORT_SYMBOL int evdns_count_nameservers ( void )
 
 **Result:** the number of configured nameservers
 
-**Call shape [`evdns_count_nameservers`](../net.lm2#L15167):**
+**Call shape [`evdns_count_nameservers`](../net.lm2#L15016):**
 
 ```lm2
 net\event\libevent\evdns_count_nameservers()
@@ -6413,7 +6413,7 @@ see: evdns_nameserver_add()
 
 **C implementation:** [evdns.c:2409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2409)
 
-Source: [dns_compat.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L119) · [dns_compat.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L135)
+Source: [dns_compat.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-119) · [LMX adapter: net.lm2:14991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14991) · [dns_compat.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-135) · [LMX adapter: net.lm2:14991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14991)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6429,7 +6429,7 @@ Convert a DNS error code to a string.
 |---|---|---|
 | `err` | `int` | the DNS error code |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evdns_err_to_string ( int err )
@@ -6437,7 +6437,7 @@ EVENT2_EXPORT_SYMBOL const char * evdns_err_to_string ( int err )
 
 **Result:** a string containing an explanation of the error code
 
-**Call shape [`evdns_err_to_string`](../net.lm2#L11131):**
+**Call shape [`evdns_err_to_string`](../net.lm2#L10947):**
 
 ```lm2
 net\event\libevent\evdns_err_to_string(input_err)
@@ -6445,7 +6445,7 @@ net\event\libevent\evdns_err_to_string(input_err)
 
 **C implementation:** [evdns.c:4067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4067)
 
-Source: [dns.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L285) · [dns.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L292)
+Source: [dns.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-285) · [LMX adapter: net.lm2:10940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10940) · [dns.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-292) · [LMX adapter: net.lm2:10940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10940)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6467,7 +6467,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_base * evdns_get_global_base ( void )
 
 **Native result:** `struct evdns_base *`.
 
-**Call shape [`evdns_get_global_base`](../net.lm2#L15238):**
+**Call shape [`evdns_get_global_base`](../net.lm2#L15087):**
 
 ```lm2
 net\event\libevent\evdns_get_global_base()
@@ -6483,7 +6483,7 @@ evdns_base is error-prone.
 
 **C implementation:** [evdns.c:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-383)
 
-Source: [dns_compat.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L74) · [dns_compat.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L82)
+Source: [dns_compat.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-74) · [LMX adapter: net.lm2:15081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15081) · [dns_compat.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-82) · [LMX adapter: net.lm2:15081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15081)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6498,9 +6498,9 @@ Make a non-blocking getaddrinfo request using the dns_base in 'dns_base'.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dns_base` | `@struct_evdns_base` | Asynchronous DNS resolver context. † |
-| `nodename` | `const_char_ptr` | Host name or numeric host address to resolve. † |
-| `servname` | `const_char_ptr` | Service name or numeric port text to resolve for the requested host. † |
-| `hints_in` | `@const_struct_evutil_addrinfo` | Address-resolution constraints: address family, socket type, protocol and resolution flags. † |
+| `nodename` | `const: @char` | Host name or numeric host address to resolve. † |
+| `servname` | `const: @char` | Service name or numeric port text to resolve for the requested host. † |
+| `hints_in` | `const: @struct_evutil_addrinfo` | Address-resolution constraints: address family, socket type, protocol and resolution flags. † |
 | `cb` | `evdns_getaddrinfo_cb` | Callback receiving the completed asynchronous address-resolution result. † |
 | `arg` | `@` | Application context passed to the address-resolution callback. † |
 
@@ -6512,7 +6512,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_getaddrinfo_request * evdns_getaddrinfo ( stru
 
 **Native result:** `struct evdns_getaddrinfo_request *`.
 
-**Call shape [`evdns_getaddrinfo`](../net.lm2#L13195):**
+**Call shape [`evdns_getaddrinfo`](../net.lm2#L13023):**
 
 ```lm2
 net\event\libevent\evdns_getaddrinfo(input_dns_base input_nodename input_servname input_hints_in input_cb input_arg)
@@ -6540,7 +6540,7 @@ Limitations:
 
 **C implementation:** [evdns.c:4704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4704)
 
-Source: [dns.h:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L701) · [dns.h:719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L719)
+Source: [dns.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-701) · [LMX adapter: net.lm2:13006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13006) · [dns.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-719) · [LMX adapter: net.lm2:13006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13006)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6562,7 +6562,7 @@ EVENT2_EXPORT_SYMBOL void evdns_getaddrinfo_cancel ( struct evdns_getaddrinfo_re
 
 **Native result:** `void`.
 
-**Call shape [`evdns_getaddrinfo_cancel`](../net.lm2#L16079):**
+**Call shape [`evdns_getaddrinfo_cancel`](../net.lm2#L15938):**
 
 ```lm2
 net\event\libevent\evdns_getaddrinfo_cancel(input_req)
@@ -6583,7 +6583,7 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 **C implementation:** [evdns.c:4836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4836)
 
-Source: [dns.h:725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L725) · [dns.h:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L729)
+Source: [dns.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-725) · [LMX adapter: net.lm2:15932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15932) · [dns.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-729) · [LMX adapter: net.lm2:15932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15932)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6605,7 +6605,7 @@ EVENT2_EXPORT_SYMBOL int evdns_init ( void )
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_init`](../net.lm2#L15174):**
+**Call shape [`evdns_init`](../net.lm2#L15023):**
 
 ```lm2
 net\event\libevent\evdns_init()
@@ -6630,7 +6630,7 @@ see: evdns_shutdown()
 
 **C implementation:** [evdns.c:4055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4055)
 
-Source: [dns_compat.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L54) · [dns_compat.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L71)
+Source: [dns_compat.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-54) · [LMX adapter: net.lm2:14991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14991) · [dns_compat.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-71) · [LMX adapter: net.lm2:14991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14991)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6654,7 +6654,7 @@ EVENT2_EXPORT_SYMBOL int evdns_nameserver_add ( unsigned long int address )
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_nameserver_add`](../net.lm2#L16972):**
+**Call shape [`evdns_nameserver_add`](../net.lm2#L16853):**
 
 ```lm2
 net\event\libevent\evdns_nameserver_add(input_address)
@@ -6676,7 +6676,7 @@ see: evdns_nameserver_ip_add()
 
 **C implementation:** [evdns.c:2620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2620)
 
-Source: [dns_compat.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L102) · [dns_compat.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L117)
+Source: [dns_compat.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-102) · [LMX adapter: net.lm2:16846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16846) · [dns_compat.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-117) · [LMX adapter: net.lm2:16846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16846)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6690,7 +6690,7 @@ Add a nameserver.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip_as_string` | `const_char_ptr` | DNS nameserver IP address, optionally with an explicit port, in textual form. † |
+| `ip_as_string` | `const: @char` | DNS nameserver IP address, optionally with an explicit port, in textual form. † |
 
 **LMX result type:** `int`.
 
@@ -6700,7 +6700,7 @@ EVENT2_EXPORT_SYMBOL int evdns_nameserver_ip_add ( const char * ip_as_string )
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_nameserver_ip_add`](../net.lm2#L10012):**
+**Call shape [`evdns_nameserver_ip_add`](../net.lm2#L10018):**
 
 ```lm2
 net\event\libevent\evdns_nameserver_ip_add(input_ip_as_string)
@@ -6722,7 +6722,7 @@ see: evdns_nameserver_add()
 
 **C implementation:** [evdns.c:2672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2672)
 
-Source: [dns_compat.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L168) · [dns_compat.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L182)
+Source: [dns_compat.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-168) · [LMX adapter: net.lm2:10011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10011) · [dns_compat.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-182) · [LMX adapter: net.lm2:10011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10011)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6737,7 +6737,7 @@ Parse a resolv.conf file.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `flags` | `int` | any of DNS_OPTION_NAMESERVERS\|DNS_OPTION_SEARCH\|DNS_OPTION_MISC\| DNS_OPTIONS_ALL |
-| `filename` | `const_char_ptr_const` | the path to the resolv.conf file |
+| `filename` | `const: @char` | the path to the resolv.conf file |
 
 **LMX result type:** `int`.
 
@@ -6748,7 +6748,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolv_conf_parse ( int flags , const char * cons
 **Result:** 0 if successful, or various positive error codes if an error
 occurred (see above)
 
-**Call shape [`evdns_resolv_conf_parse`](../net.lm2#L11475):**
+**Call shape [`evdns_resolv_conf_parse`](../net.lm2#L11293):**
 
 ```lm2
 net\event\libevent\evdns_resolv_conf_parse(input_flags input_filename)
@@ -6778,7 +6778,7 @@ see: resolv.conf(3), evdns_config_windows_nameservers()
 
 **C implementation:** [evdns.c:3728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3728)
 
-Source: [dns_compat.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L270) · [dns_compat.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L296)
+Source: [dns_compat.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-270) · [LMX adapter: net.lm2:11284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11284) · [dns_compat.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-296) · [LMX adapter: net.lm2:11284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11284)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6792,7 +6792,7 @@ Lookup an A record for a given name.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | a DNS hostname |
+| `name` | `const: @char` | a DNS hostname |
 | `flags` | `int` | either 0, or DNS_QUERY_NO_SEARCH to disable searching for this query. |
 | `callback` | `evdns_callback_type` | a callback function to invoke when the request is completed |
 | `ptr` | `@` | an argument to pass to the callback function |
@@ -6805,7 +6805,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_ipv4 ( const char * name , int flags , ev
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_resolve_ipv4`](../net.lm2#L11267):**
+**Call shape [`evdns_resolve_ipv4`](../net.lm2#L11085):**
 
 ```lm2
 net\event\libevent\evdns_resolve_ipv4(input_name input_flags input_callback input_ptr)
@@ -6824,7 +6824,7 @@ see: evdns_resolve_ipv6(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6()
 
 **C implementation:** [evdns.c:2945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2945)
 
-Source: [dns_compat.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L184) · [dns_compat.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L199)
+Source: [dns_compat.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-184) · [LMX adapter: net.lm2:11072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11072) · [dns_compat.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-199) · [LMX adapter: net.lm2:11072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11072)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6838,7 +6838,7 @@ Lookup an AAAA record for a given name.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | a DNS hostname |
+| `name` | `const: @char` | a DNS hostname |
 | `flags` | `int` | either 0, or DNS_QUERY_NO_SEARCH to disable searching for this query. |
 | `callback` | `evdns_callback_type` | a callback function to invoke when the request is completed |
 | `ptr` | `@` | an argument to pass to the callback function |
@@ -6851,7 +6851,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_ipv6 ( const char * name , int flags , ev
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_resolve_ipv6`](../net.lm2#L11277):**
+**Call shape [`evdns_resolve_ipv6`](../net.lm2#L11095):**
 
 ```lm2
 net\event\libevent\evdns_resolve_ipv6(input_name input_flags input_callback input_ptr)
@@ -6866,7 +6866,7 @@ see: evdns_resolve_ipv4(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6()
 
 **C implementation:** [evdns.c:2983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2983)
 
-Source: [dns_compat.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L201) · [dns_compat.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L212)
+Source: [dns_compat.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-201) · [LMX adapter: net.lm2:11072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11072) · [dns_compat.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-212) · [LMX adapter: net.lm2:11072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11072)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6880,7 +6880,7 @@ Lookup a PTR record for a given IP address.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@const_struct_in_addr` | an IPv4 address |
+| `in` | `const: @struct_in_addr` | an IPv4 address |
 | `flags` | `int` | either 0, or DNS_QUERY_NO_SEARCH to disable searching for this query. |
 | `callback` | `evdns_callback_type` | a callback function to invoke when the request is completed |
 | `ptr` | `@` | an argument to pass to the callback function |
@@ -6893,7 +6893,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_reverse ( const struct in_addr * in , int
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_resolve_reverse`](../net.lm2#L11780):**
+**Call shape [`evdns_resolve_reverse`](../net.lm2#L11598):**
 
 ```lm2
 net\event\libevent\evdns_resolve_reverse(input_in input_flags input_callback input_ptr)
@@ -6912,7 +6912,7 @@ see: evdns_resolve_reverse_ipv6()
 
 **C implementation:** [evdns.c:3018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3018)
 
-Source: [dns_compat.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L217) · [dns_compat.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L232)
+Source: [dns_compat.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-217) · [LMX adapter: net.lm2:11585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11585) · [dns_compat.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-232) · [LMX adapter: net.lm2:11585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11585)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6926,7 +6926,7 @@ Lookup a PTR record for a given IPv6 address.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@const_struct_in6_addr` | an IPv6 address |
+| `in` | `const: @struct_in6_addr` | an IPv6 address |
 | `flags` | `int` | either 0, or DNS_QUERY_NO_SEARCH to disable searching for this query. |
 | `callback` | `evdns_callback_type` | a callback function to invoke when the request is completed |
 | `ptr` | `@` | an argument to pass to the callback function |
@@ -6939,7 +6939,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_reverse_ipv6 ( const struct in6_addr * in
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_resolve_reverse_ipv6`](../net.lm2#L11762):**
+**Call shape [`evdns_resolve_reverse_ipv6`](../net.lm2#L11580):**
 
 ```lm2
 net\event\libevent\evdns_resolve_reverse_ipv6(input_in input_flags input_callback input_ptr)
@@ -6958,7 +6958,7 @@ see: evdns_resolve_reverse_ipv6()
 
 **C implementation:** [evdns.c:3058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3058)
 
-Source: [dns_compat.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L234) · [dns_compat.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L249)
+Source: [dns_compat.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-234) · [LMX adapter: net.lm2:11567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11567) · [dns_compat.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-249) · [LMX adapter: net.lm2:11567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11567)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -6980,7 +6980,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resume ( void )
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_resume`](../net.lm2#L15181):**
+**Call shape [`evdns_resume`](../net.lm2#L15030):**
 
 ```lm2
 net\event\libevent\evdns_resume()
@@ -7002,7 +7002,7 @@ see: evdns_clear_nameservers_and_suspend()
 
 **C implementation:** [evdns.c:2499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2499)
 
-Source: [dns_compat.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L152) · [dns_compat.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L166)
+Source: [dns_compat.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-152) · [LMX adapter: net.lm2:14991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14991) · [dns_compat.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-166) · [LMX adapter: net.lm2:14991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14991)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7016,7 +7016,7 @@ Add a domain to the list of search domains
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `domain` | `const_char_ptr` | the domain to be added to the search list |
+| `domain` | `const: @char` | the domain to be added to the search list |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_search_add ( const char * domain )
@@ -7024,7 +7024,7 @@ EVENT2_EXPORT_SYMBOL void evdns_search_add ( const char * domain )
 
 **Native result:** `void`.
 
-**Call shape [`evdns_search_add`](../net.lm2#L9990):**
+**Call shape [`evdns_search_add`](../net.lm2#L9996):**
 
 ```lm2
 net\event\libevent\evdns_search_add(input_domain)
@@ -7041,7 +7041,7 @@ function is evdns_base_search_add().
 
 **C implementation:** [evdns.c:3181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3181)
 
-Source: [dns_compat.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L308) · [dns_compat.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L318)
+Source: [dns_compat.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-308) · [LMX adapter: net.lm2:9991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9991) · [dns_compat.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-318) · [LMX adapter: net.lm2:9991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9991)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7061,7 +7061,7 @@ EVENT2_EXPORT_SYMBOL void evdns_search_clear ( void )
 
 **Native result:** `void`.
 
-**Call shape [`evdns_search_clear`](../net.lm2#L15309):**
+**Call shape [`evdns_search_clear`](../net.lm2#L15158):**
 
 ```lm2
 net\event\libevent\evdns_search_clear()
@@ -7078,7 +7078,7 @@ function is evdns_base_search_clear().
 
 **C implementation:** [evdns.c:3131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3131)
 
-Source: [dns_compat.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L298) · [dns_compat.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L306)
+Source: [dns_compat.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-298) · [LMX adapter: net.lm2:15145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15145) · [dns_compat.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-306) · [LMX adapter: net.lm2:15145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15145)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7092,7 +7092,7 @@ Set the 'ndots' parameter for searches.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ndots` | `const_int` | the new ndots parameter |
+| `ndots` | `const: int` | the new ndots parameter |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_search_ndots_set ( const int ndots )
@@ -7100,7 +7100,7 @@ EVENT2_EXPORT_SYMBOL void evdns_search_ndots_set ( const int ndots )
 
 **Native result:** `void`.
 
-**Call shape [`evdns_search_ndots_set`](../net.lm2#L10071):**
+**Call shape [`evdns_search_ndots_set`](../net.lm2#L10077):**
 
 ```lm2
 net\event\libevent\evdns_search_ndots_set(input_ndots)
@@ -7120,7 +7120,7 @@ function is evdns_base_search_ndots_set().
 
 **C implementation:** [evdns.c:3195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3195)
 
-Source: [dns_compat.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L320) · [dns_compat.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L333)
+Source: [dns_compat.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-320) · [LMX adapter: net.lm2:10072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10072) · [dns_compat.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-333) · [LMX adapter: net.lm2:10072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10072)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7135,9 +7135,9 @@ exported function
 | Name | LMX type | Meaning |
 |---|---|---|
 | `req` | `@struct_evdns_server_request` | Incoming DNS query handled by the DNS server callback. † |
-| `name` | `const_char_ptr` | DNS owner name of the reply record. † |
+| `name` | `const: @char` | DNS owner name of the reply record. † |
 | `n` | `int` | Number of IP addresses included in the DNS reply. † |
-| `addrs` | `const_void_ptr` | Array of binary IPv4/IPv6 addresses returned in the DNS answer. † |
+| `addrs` | `const: @` | Array of binary IPv4/IPv6 addresses returned in the DNS answer. † |
 | `ttl` | `int` | Time to live in seconds attached to the DNS reply record. † |
 
 **LMX result type:** `int`.
@@ -7148,7 +7148,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_a_reply ( struct evdns_server_
 
 **Native result:** `int`.
 
-**Call shape [`evdns_server_request_add_a_reply`](../net.lm2#L13406):**
+**Call shape [`evdns_server_request_add_a_reply`](../net.lm2#L13234):**
 
 ```lm2
 net\event\libevent\evdns_server_request_add_a_reply(input_req input_name input_n input_addrs input_ttl)
@@ -7156,7 +7156,7 @@ net\event\libevent\evdns_server_request_add_a_reply(input_req input_name input_n
 
 **C implementation:** [evdns.c:1851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1851)
 
-Source: [evdns.c:1849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1849) · [dns.h:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L671)
+Source: [evdns.c:1849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1849) · [dns.h:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-671) · [LMX adapter: net.lm2:13220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13220)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7171,9 +7171,9 @@ exported function
 | Name | LMX type | Meaning |
 |---|---|---|
 | `req` | `@struct_evdns_server_request` | Incoming DNS query handled by the DNS server callback. † |
-| `name` | `const_char_ptr` | DNS owner name of the reply record. † |
+| `name` | `const: @char` | DNS owner name of the reply record. † |
 | `n` | `int` | Number of IP addresses included in the DNS reply. † |
-| `addrs` | `const_void_ptr` | Array of binary IPv4/IPv6 addresses returned in the DNS answer. † |
+| `addrs` | `const: @` | Array of binary IPv4/IPv6 addresses returned in the DNS answer. † |
 | `ttl` | `int` | Time to live in seconds attached to the DNS reply record. † |
 
 **LMX result type:** `int`.
@@ -7184,7 +7184,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_aaaa_reply ( struct evdns_serv
 
 **Native result:** `int`.
 
-**Call shape [`evdns_server_request_add_aaaa_reply`](../net.lm2#L13416):**
+**Call shape [`evdns_server_request_add_aaaa_reply`](../net.lm2#L13244):**
 
 ```lm2
 net\event\libevent\evdns_server_request_add_aaaa_reply(input_req input_name input_n input_addrs input_ttl)
@@ -7192,7 +7192,7 @@ net\event\libevent\evdns_server_request_add_aaaa_reply(input_req input_name inpu
 
 **C implementation:** [evdns.c:1860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1860)
 
-Source: [evdns.c:1858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1858) · [dns.h:673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L673)
+Source: [evdns.c:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1858) · [dns.h:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-673) · [LMX adapter: net.lm2:13220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13220)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7207,8 +7207,8 @@ exported function
 | Name | LMX type | Meaning |
 |---|---|---|
 | `req` | `@struct_evdns_server_request` | Incoming DNS query handled by the DNS server callback. † |
-| `name` | `const_char_ptr` | DNS owner name of the reply record. † |
-| `cname` | `const_char_ptr` | Canonical DNS name used as the CNAME record target. † |
+| `name` | `const: @char` | DNS owner name of the reply record. † |
+| `cname` | `const: @char` | Canonical DNS name used as the CNAME record target. † |
 | `ttl` | `int` | Time to live in seconds attached to the DNS reply record. † |
 
 **LMX result type:** `int`.
@@ -7219,7 +7219,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_cname_reply ( struct evdns_ser
 
 **Native result:** `int`.
 
-**Call shape [`evdns_server_request_add_cname_reply`](../net.lm2#L13387):**
+**Call shape [`evdns_server_request_add_cname_reply`](../net.lm2#L13215):**
 
 ```lm2
 net\event\libevent\evdns_server_request_add_cname_reply(input_req input_name input_cname input_ttl)
@@ -7227,7 +7227,7 @@ net\event\libevent\evdns_server_request_add_cname_reply(input_req input_name inp
 
 **C implementation:** [evdns.c:1893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1893)
 
-Source: [evdns.c:1891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1891) · [dns.h:677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L677)
+Source: [evdns.c:1891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1891) · [dns.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-677) · [LMX adapter: net.lm2:13203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13203)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7243,8 +7243,8 @@ exported function
 |---|---|---|
 | `req` | `@struct_evdns_server_request` | Incoming DNS query handled by the DNS server callback. † |
 | `in` | `@struct_in_addr` | IPv4 address for which the reverse PTR answer is constructed. † |
-| `inaddr_name` | `const_char_ptr` | Reverse-DNS name supplied for the PTR answer. † |
-| `hostname` | `const_char_ptr` | Host name or network address of the peer. † |
+| `inaddr_name` | `const: @char` | Reverse-DNS name supplied for the PTR answer. † |
+| `hostname` | `const: @char` | Host name or network address of the peer. † |
 | `ttl` | `int` | Time to live in seconds attached to the DNS reply record. † |
 
 **LMX result type:** `int`.
@@ -7255,7 +7255,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_ptr_reply ( struct evdns_serve
 
 **Native result:** `int`.
 
-**Call shape [`evdns_server_request_add_ptr_reply`](../net.lm2#L13486):**
+**Call shape [`evdns_server_request_add_ptr_reply`](../net.lm2#L13314):**
 
 ```lm2
 net\event\libevent\evdns_server_request_add_ptr_reply(input_req input_in input_inaddr_name input_hostname input_ttl)
@@ -7263,7 +7263,7 @@ net\event\libevent\evdns_server_request_add_ptr_reply(input_req input_in input_i
 
 **C implementation:** [evdns.c:1869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1869)
 
-Source: [evdns.c:1867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1867) · [dns.h:675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L675)
+Source: [evdns.c:1867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1867) · [dns.h:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-675) · [LMX adapter: net.lm2:13300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13300)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7279,13 +7279,13 @@ Functions to add an answer to an in-progress DNS reply.
 |---|---|---|
 | `req` | `@struct_evdns_server_request` | Incoming DNS query handled by the DNS server callback. † |
 | `section` | `int` | DNS reply section into which the record is inserted. † |
-| `name` | `const_char_ptr` | DNS owner name of the reply record. † |
+| `name` | `const: @char` | DNS owner name of the reply record. † |
 | `type` | `int` | DNS resource-record type of the inserted answer. † |
 | `dns_class` | `int` | DNS class of the inserted answer. † |
 | `ttl` | `int` | Time to live in seconds attached to the DNS reply record. † |
 | `datalen` | `int` | Length or extent of the data referenced by `data`. † |
 | `is_name` | `int` | Whether the record payload should be encoded as a DNS name. † |
-| `data` | `const_char_ptr` | Type-specific DNS record payload to include in the answer. † |
+| `data` | `const: @char` | Type-specific DNS record payload to include in the answer. † |
 
 **LMX result type:** `int`.
 
@@ -7295,7 +7295,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_reply ( struct evdns_server_re
 
 **Native result:** `int`.
 
-**Call shape [`evdns_server_request_add_reply`](../net.lm2#L13467):**
+**Call shape [`evdns_server_request_add_reply`](../net.lm2#L13295):**
 
 ```lm2
 net\event\libevent\evdns_server_request_add_reply(input_req input_section input_name input_type input_dns_class input_ttl input_datalen input_is_name input_data)
@@ -7310,7 +7310,7 @@ exported function
 
 **C implementation:** [evdns.c:1778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1778)
 
-Source: [evdns.c:1776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1776) · [dns.h:666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L666) · [dns.h:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L669)
+Source: [evdns.c:1776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1776) · [dns.h:666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-666) · [LMX adapter: net.lm2:13273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13273) · [dns.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-669) · [LMX adapter: net.lm2:13273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13273)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7334,7 +7334,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_drop ( struct evdns_server_request
 
 **Native result:** `int`.
 
-**Call shape [`evdns_server_request_drop`](../net.lm2#L16100):**
+**Call shape [`evdns_server_request_drop`](../net.lm2#L15959):**
 
 ```lm2
 net\event\libevent\evdns_server_request_drop(input_req)
@@ -7361,7 +7361,7 @@ exported function
 
 **C implementation:** [evdns.c:2156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2156)
 
-Source: [evdns.c:2154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2154) · [dns.h:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L684) · [dns.h:688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L688)
+Source: [evdns.c:2154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2154) · [dns.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-684) · [LMX adapter: net.lm2:15953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15953) · [dns.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-688) · [LMX adapter: net.lm2:15953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15953)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7387,7 +7387,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_get_requesting_addr ( struct evdns
 
 **Native result:** `int`.
 
-**Call shape [`evdns_server_request_get_requesting_addr`](../net.lm2#L13501):**
+**Call shape [`evdns_server_request_get_requesting_addr`](../net.lm2#L13329):**
 
 ```lm2
 net\event\libevent\evdns_server_request_get_requesting_addr(input_req input_sa input_addr_len)
@@ -7402,7 +7402,7 @@ exported function
 
 **C implementation:** [evdns.c:2165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2165)
 
-Source: [evdns.c:2163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2163) · [dns.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L690) · [dns.h:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L694)
+Source: [evdns.c:2163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2163) · [dns.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-690) · [LMX adapter: net.lm2:13319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13319) · [dns.h:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-694) · [LMX adapter: net.lm2:13319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13319)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7427,7 +7427,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_respond ( struct evdns_server_requ
 
 **Native result:** `int`.
 
-**Call shape [`evdns_server_request_respond`](../net.lm2#L13429):**
+**Call shape [`evdns_server_request_respond`](../net.lm2#L13257):**
 
 ```lm2
 net\event\libevent\evdns_server_request_respond(input_req input_err)
@@ -7442,7 +7442,7 @@ exported function
 
 **C implementation:** [evdns.c:2008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2008)
 
-Source: [evdns.c:2006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2006) · [dns.h:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L679) · [dns.h:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L683)
+Source: [evdns.c:2006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2006) · [dns.h:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-679) · [LMX adapter: net.lm2:13249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13249) · [dns.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-683) · [LMX adapter: net.lm2:13249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13249)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7465,7 +7465,7 @@ EVENT2_EXPORT_SYMBOL void evdns_server_request_set_flags ( struct evdns_server_r
 
 **Native result:** `void`.
 
-**Call shape [`evdns_server_request_set_flags`](../net.lm2#L13440):**
+**Call shape [`evdns_server_request_set_flags`](../net.lm2#L13268):**
 
 ```lm2
 net\event\libevent\evdns_server_request_set_flags(input_req input_flags)
@@ -7480,7 +7480,7 @@ exported function
 
 **C implementation:** [evdns.c:1902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1902)
 
-Source: [evdns.c:1900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1900) · [dns.h:660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L660) · [dns.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L664)
+Source: [evdns.c:1900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1900) · [dns.h:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-660) · [LMX adapter: net.lm2:13261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13261) · [dns.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-664) · [LMX adapter: net.lm2:13261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13261)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7502,7 +7502,7 @@ EVENT2_EXPORT_SYMBOL void evdns_set_log_fn ( evdns_debug_log_fn_type fn )
 
 **Native result:** `void`.
 
-**Call shape [`evdns_set_log_fn`](../net.lm2#L10504):**
+**Call shape [`evdns_set_log_fn`](../net.lm2#L10330):**
 
 ```lm2
 net\event\libevent\evdns_set_log_fn(input_fn)
@@ -7510,7 +7510,7 @@ net\event\libevent\evdns_set_log_fn(input_fn)
 
 **C implementation:** [evdns.c:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-439)
 
-Source: [dns.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L567) · [dns.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L575)
+Source: [dns.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-567) · [LMX adapter: net.lm2:10324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10324) · [dns.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-575) · [LMX adapter: net.lm2:10324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10324)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7524,8 +7524,8 @@ Set the value of a configuration option.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `option` | `const_char_ptr` | the name of the configuration option to be modified |
-| `val` | `const_char_ptr` | the value to be set |
+| `option` | `const: @char` | the name of the configuration option to be modified |
+| `val` | `const: @char` | the value to be set |
 | `flags` | `int` | Ignored. |
 
 **LMX result type:** `int`.
@@ -7536,7 +7536,7 @@ EVENT2_EXPORT_SYMBOL int evdns_set_option ( const char * option , const char * v
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`evdns_set_option`](../net.lm2#L11172):**
+**Call shape [`evdns_set_option`](../net.lm2#L10988):**
 
 ```lm2
 net\event\libevent\evdns_set_option(input_option input_val input_flags)
@@ -7557,7 +7557,7 @@ function is evdns_base_set_option().
 
 **C implementation:** [evdns.c:3576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3576)
 
-Source: [dns_compat.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L251) · [dns_compat.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L268)
+Source: [dns_compat.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-251) · [LMX adapter: net.lm2:10977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10977) · [dns_compat.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-268) · [LMX adapter: net.lm2:10977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10977)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7579,7 +7579,7 @@ EVENT2_EXPORT_SYMBOL void evdns_set_random_bytes_fn ( void ( * fn ) ( char * , s
 
 **Native result:** `void`.
 
-**Call shape [`evdns_set_random_bytes_fn`](../net.lm2#L10546):**
+**Call shape [`evdns_set_random_bytes_fn`](../net.lm2#L10372):**
 
 ```lm2
 net\event\libevent\evdns_set_random_bytes_fn(input_fn)
@@ -7595,7 +7595,7 @@ since Libevent now provides its own secure RNG.
 
 **C implementation:** [evdns.c:1327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1327)
 
-Source: [dns.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L590) · [dns.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L600)
+Source: [dns.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-590) · [LMX adapter: net.lm2:10365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10365) · [dns.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-600) · [LMX adapter: net.lm2:10365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10365)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7617,7 +7617,7 @@ EVENT2_EXPORT_SYMBOL void evdns_set_transaction_id_fn ( ev_uint16_t ( * fn ) ( v
 
 **Native result:** `void`.
 
-**Call shape [`evdns_set_transaction_id_fn`](../net.lm2#L10568):**
+**Call shape [`evdns_set_transaction_id_fn`](../net.lm2#L10394):**
 
 ```lm2
 net\event\libevent\evdns_set_transaction_id_fn(input_fn)
@@ -7625,7 +7625,7 @@ net\event\libevent\evdns_set_transaction_id_fn(input_fn)
 
 **C implementation:** [evdns.c:1322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1322)
 
-Source: [dns.h:577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L577) · [dns.h:588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L588)
+Source: [dns.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-577) · [LMX adapter: net.lm2:10387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10387) · [dns.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns.h&lang=en#line-588) · [LMX adapter: net.lm2:10387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10387)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7647,7 +7647,7 @@ EVENT2_EXPORT_SYMBOL void evdns_shutdown ( int fail_requests )
 
 **Native result:** `void`.
 
-**Call shape [`evdns_shutdown`](../net.lm2#L11156):**
+**Call shape [`evdns_shutdown`](../net.lm2#L10972):**
 
 ```lm2
 net\event\libevent\evdns_shutdown(input_fail_requests)
@@ -7670,7 +7670,7 @@ see: evdns_init()
 
 **C implementation:** [evdns.c:4185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4185)
 
-Source: [dns_compat.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L84) · [dns_compat.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L100)
+Source: [dns_compat.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-84) · [LMX adapter: net.lm2:10966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10966) · [dns_compat.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fdns_compat.h&lang=en#line-100) · [LMX adapter: net.lm2:10966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10966)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7694,7 +7694,7 @@ EVENT2_EXPORT_SYMBOL void event_active ( struct event * ev , int res , short nca
 
 **Native result:** `void`.
 
-**Call shape [`event_active`](../net.lm2#L14076):**
+**Call shape [`event_active`](../net.lm2#L13906):**
 
 ```lm2
 net\event\libevent\active(input_ev input_res input_ncalls)
@@ -7714,7 +7714,7 @@ event_base_loop() from another thread.
 
 **C implementation:** [event.c:2915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2915)
 
-Source: [event.h:1276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1276) · [event.h:1291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1291)
+Source: [event.h:1276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1276) · [LMX adapter: net.lm2:13897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13897) · [event.h:1291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1291) · [LMX adapter: net.lm2:13897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13897)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7729,7 +7729,7 @@ Add an event to the set of pending events.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ev` | `@struct_event` | an event struct initialized via event_assign() or event_new() |
-| `timeout` | `@const_struct_timeval` | the maximum amount of time to wait for the event, or NULL to wait forever |
+| `timeout` | `const: @struct_timeval` | the maximum amount of time to wait for the event, or NULL to wait forever |
 
 **LMX result type:** `int`.
 
@@ -7739,7 +7739,7 @@ EVENT2_EXPORT_SYMBOL int event_add ( struct event * ev , const struct timeval * 
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`event_add`](../net.lm2#L14090):**
+**Call shape [`event_add`](../net.lm2#L13920):**
 
 ```lm2
 net\event\libevent\add(input_ev input_timeout)
@@ -7766,7 +7766,7 @@ see: event_del(), event_assign(), event_new()
 
 **C implementation:** [event.c:2498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2498)
 
-Source: [event.h:1211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1211) · [event.h:1233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1233)
+Source: [event.h:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1211) · [LMX adapter: net.lm2:13911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13911) · [event.h:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1233) · [LMX adapter: net.lm2:13911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13911)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7795,7 +7795,7 @@ EVENT2_EXPORT_SYMBOL int event_assign ( struct event * , struct event_base * , e
 
 **Result:** 0 if success, or -1 on invalid arguments.
 
-**Call shape [`event_assign`](../net.lm2#L14112):**
+**Call shape [`event_assign`](../net.lm2#L13942):**
 
 ```lm2
 net\event\libevent\assign(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -7834,7 +7834,7 @@ event_get_struct_event_size()
 
 **C implementation:** [event.c:2127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2127)
 
-Source: [event.h:1093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1093) · [event.h:1132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1132)
+Source: [event.h:1093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1093) · [LMX adapter: net.lm2:13925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13925) · [event.h:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1132) · [LMX adapter: net.lm2:13925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13925)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7858,7 +7858,7 @@ EVENT2_EXPORT_SYMBOL void event_base_active_by_fd ( struct event_base * base , e
 
 **Native result:** `void`.
 
-**Call shape [`event_base_active_by_fd`](../net.lm2#L13639):**
+**Call shape [`event_base_active_by_fd`](../net.lm2#L13467):**
 
 ```lm2
 net\event\libevent\base_active_by_fd(input_base input_fd input_events)
@@ -7874,7 +7874,7 @@ added will not become active.
 
 **C implementation:** [event.c:3840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3840)
 
-Source: [event.h:1562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1562) · [event.h:1573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1573)
+Source: [event.h:1562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1562) · [LMX adapter: net.lm2:13458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13458) · [event.h:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1573) · [LMX adapter: net.lm2:13458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13458)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7897,7 +7897,7 @@ EVENT2_EXPORT_SYMBOL void event_base_active_by_signal ( struct event_base * base
 
 **Native result:** `void`.
 
-**Call shape [`event_base_active_by_signal`](../net.lm2#L13714):**
+**Call shape [`event_base_active_by_signal`](../net.lm2#L13542):**
 
 ```lm2
 net\event\libevent\base_active_by_signal(input_base input_sig)
@@ -7926,7 +7926,7 @@ added will not become active.
 
 **C implementation:** [event.c:3876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3876)
 
-Source: [event.h:1575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1575) · [event.h:1585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1585)
+Source: [event.h:1575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1575) · [LMX adapter: net.lm2:13535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13535) · [event.h:1585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1585) · [LMX adapter: net.lm2:13535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13535)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7951,7 +7951,7 @@ EVENT2_EXPORT_SYMBOL int event_base_dispatch ( struct event_base * )
 **Result:** 0 if successful, -1 if an error occurred, or 1 if we exited because
 no events were pending or active.
 
-**Call shape [`event_base_dispatch`](../net.lm2#L16165):**
+**Call shape [`event_base_dispatch`](../net.lm2#L16024):**
 
 ```lm2
 net\event\libevent\base_dispatch(input_arg1)
@@ -7970,7 +7970,7 @@ see: event_base_loop()
 
 **C implementation:** [event.c:1829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1829)
 
-Source: [event.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L359) · [event.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L373) · [event.c:1829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1829)
+Source: [event.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-359) · [LMX adapter: net.lm2:16017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16017) · [event.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-373) · [LMX adapter: net.lm2:16017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16017) · [event.c:1829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1829)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -7993,7 +7993,7 @@ EVENT2_EXPORT_SYMBOL void event_base_dump_events ( struct event_base * , FILE * 
 
 **Native result:** `void`.
 
-**Call shape [`event_base_dump_events`](../net.lm2#L13756):**
+**Call shape [`event_base_dump_events`](../net.lm2#L13584):**
 
 ```lm2
 net\event\libevent\base_dump_events(input_arg1 input_arg2)
@@ -8009,7 +8009,7 @@ between libevent versions.
 
 **C implementation:** [event.c:3828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3828)
 
-Source: [event.h:1548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1548) · [event.h:1559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1559) · [event.c:3828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L3828)
+Source: [event.h:1548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1548) · [LMX adapter: net.lm2:13577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13577) · [event.h:1559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1559) · [LMX adapter: net.lm2:13577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13577) · [event.c:3828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3828)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -8036,7 +8036,7 @@ EVENT2_EXPORT_SYMBOL int event_base_foreach_event ( struct event_base * base , e
 **Result:** 0 if we iterated over every event, or the value returned by the
 callback function if the loop exited early.
 
-**Call shape [`event_base_foreach_event`](../net.lm2#L13567):**
+**Call shape [`event_base_foreach_event`](../net.lm2#L13395):**
 
 ```lm2
 net\event\libevent\base_foreach_event(input_base input_fn input_arg)
@@ -8064,7 +8064,7 @@ integer to stop iterating.
 
 **C implementation:** [event.c:3813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3813)
 
-Source: [event.h:1592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1592) · [event.h:1618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1618)
+Source: [event.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1592) · [LMX adapter: net.lm2:13383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13383) · [event.h:1618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1618) · [LMX adapter: net.lm2:13383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13383)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -8086,7 +8086,7 @@ EVENT2_EXPORT_SYMBOL void event_base_free ( struct event_base * )
 
 **Native result:** `void`.
 
-**Call shape [`event_base_free`](../net.lm2#L16202):**
+**Call shape [`event_base_free`](../net.lm2#L16061):**
 
 ```lm2
 net\event\libevent\base_free(input_arg1)
@@ -8105,7 +8105,7 @@ them.
 
 **C implementation:** [event.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-955)
 
-Source: [event.h:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L680) · [event.h:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L692) · [event.c:955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L955)
+Source: [event.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-680) · [LMX adapter: net.lm2:16056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16056) · [event.h:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-692) · [LMX adapter: net.lm2:16056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16056) · [event.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-955)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -8127,7 +8127,7 @@ EVENT2_EXPORT_SYMBOL void event_base_free_nofinalize ( struct event_base * )
 
 **Native result:** `void`.
 
-**Call shape [`event_base_free_nofinalize`](../net.lm2#L16208):**
+**Call shape [`event_base_free_nofinalize`](../net.lm2#L16067):**
 
 ```lm2
 net\event\libevent\base_free_nofinalize(input_arg1)
@@ -8135,7 +8135,7 @@ net\event\libevent\base_free_nofinalize(input_arg1)
 
 **C implementation:** [event.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-949)
 
-Source: [event.h:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L694) · [event.h:698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L698) · [event.c:949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L949)
+Source: [event.h:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-694) · [LMX adapter: net.lm2:16056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16056) · [event.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-698) · [LMX adapter: net.lm2:16056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16056) · [event.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-949)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -8149,7 +8149,7 @@ Return a bitmask of the features implemented by an event base. This will be a bi
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `base` | `@const_struct_event_base` | Event-loop instance managing registered events. † |
+| `base` | `const: @struct_event_base` | Event-loop instance managing registered events. † |
 
 **LMX result type:** `int`.
 
@@ -8159,7 +8159,7 @@ EVENT2_EXPORT_SYMBOL int event_base_get_features ( const struct event_base * bas
 
 **Native result:** `int`.
 
-**Call shape [`event_base_get_features`](../net.lm2#L15488):**
+**Call shape [`event_base_get_features`](../net.lm2#L15337):**
 
 ```lm2
 net\event\libevent\base_get_features(input_base)
@@ -8174,7 +8174,7 @@ see: event_method_feature
 
 **C implementation:** [event.c:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-564)
 
-Source: [event.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L576) · [event.h:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L584)
+Source: [event.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-576) · [LMX adapter: net.lm2:15330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15330) · [event.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-584) · [LMX adapter: net.lm2:15330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15330)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -8200,7 +8200,7 @@ EVENT2_EXPORT_SYMBOL int event_base_get_max_events ( struct event_base * , unsig
 
 **Result:** the number of events specified in the flags
 
-**Call shape [`event_base_get_max_events`](../net.lm2#L13949):**
+**Call shape [`event_base_get_max_events`](../net.lm2#L13778):**
 
 ```lm2
 net\event\libevent\base_get_max_events(input_arg1 input_arg2 input_arg3)
@@ -8208,7 +8208,7 @@ net\event\libevent\base_get_max_events(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [event.c:1315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1315)
 
-Source: [event.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L443) · [event.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L454) · [event.c:1315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1315)
+Source: [event.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-443) · [LMX adapter: net.lm2:13767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13767) · [event.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-454) · [LMX adapter: net.lm2:13767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13767) · [event.c:1315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1315)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -8222,9 +8222,9 @@ Get the kernel event notification mechanism used by Libevent.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_struct_event_base` | Event-loop instance managing registered events. † |
+| `arg1` | `const: @struct_event_base` | Event-loop instance managing registered events. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * event_base_get_method ( const struct event_base * )
@@ -8232,7 +8232,7 @@ EVENT2_EXPORT_SYMBOL const char * event_base_get_method ( const struct event_bas
 
 **Result:** a string identifying the kernel event mechanism (kqueue, epoll, etc.)
 
-**Call shape [`event_base_get_method`](../net.lm2#L15477):**
+**Call shape [`event_base_get_method`](../net.lm2#L15326):**
 
 ```lm2
 net\event\libevent\base_get_method(input_arg1)
@@ -8240,7 +8240,7 @@ net\event\libevent\base_get_method(input_arg1)
 
 **C implementation:** [event.c:1835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1835)
 
-Source: [event.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L375) · [event.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L382) · [event.c:1835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1835)
+Source: [event.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-375) · [LMX adapter: net.lm2:15319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15319) · [event.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-382) · [LMX adapter: net.lm2:15319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15319) · [event.c:1835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1835)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -8264,7 +8264,7 @@ EVENT2_EXPORT_SYMBOL int event_base_get_npriorities ( struct event_base * eb )
 
 **Result:** Number of different event priorities
 
-**Call shape [`event_base_get_npriorities`](../net.lm2#L16277):**
+**Call shape [`event_base_get_npriorities`](../net.lm2#L16136):**
 
 ```lm2
 net\event\libevent\base_get_npriorities(input_eb)
@@ -8279,7 +8279,7 @@ see: event_base_priority_init()
 
 **C implementation:** [event.c:1280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1280)
 
-Source: [event.h:1471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1471) · [event.h:1479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1479)
+Source: [event.h:1471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1471) · [LMX adapter: net.lm2:16129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16129) · [event.h:1479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1479) · [LMX adapter: net.lm2:16129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16129)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -8304,7 +8304,7 @@ EVENT2_EXPORT_SYMBOL int event_base_get_num_events ( struct event_base * , unsig
 
 **Result:** the number of events specified in the flags
 
-**Call shape [`event_base_get_num_events`](../net.lm2#L13933):**
+**Call shape [`event_base_get_num_events`](../net.lm2#L13762):**
 
 ```lm2
 net\event\libevent\base_get_num_events(input_arg1 input_arg2)
@@ -8339,7 +8339,7 @@ the future.
 
 **C implementation:** [event.c:1294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1294)
 
-Source: [event.h:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L422) · [event.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L441) · [event.c:1294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1294)
+Source: [event.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-422) · [LMX adapter: net.lm2:13753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13753) · [event.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-441) · [LMX adapter: net.lm2:13753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13753) · [event.c:1294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1294)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -8363,7 +8363,7 @@ EVENT2_EXPORT_SYMBOL struct event * event_base_get_running_event ( struct event_
 
 **Native result:** `struct event *`.
 
-**Call shape [`event_base_get_running_event`](../net.lm2#L16243):**
+**Call shape [`event_base_get_running_event`](../net.lm2#L16102):**
 
 ```lm2
 net\event\libevent\base_get_running_event(input_base)
@@ -8379,7 +8379,7 @@ callback function for an event.
 
 **C implementation:** [event.c:2208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2208)
 
-Source: [event.h:1309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1309) · [event.h:1316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1316)
+Source: [event.h:1309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1309) · [LMX adapter: net.lm2:16096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16096) · [event.h:1316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1316) · [LMX adapter: net.lm2:16096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16096)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -8404,7 +8404,7 @@ EVENT2_EXPORT_SYMBOL int event_base_gettimeofday_cached ( struct event_base * ba
 
 **Native result:** `int`.
 
-**Call shape [`event_base_gettimeofday_cached`](../net.lm2#L13919):**
+**Call shape [`event_base_gettimeofday_cached`](../net.lm2#L13748):**
 
 ```lm2
 net\event\libevent\base_gettimeofday_cached(input_base input_tv)
@@ -8423,7 +8423,7 @@ Returns 0 on success, negative on failure.
 
 **C implementation:** [event.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-438)
 
-Source: [event.h:1621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1621) · [event.h:1633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1633)
+Source: [event.h:1621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1621) · [LMX adapter: net.lm2:13739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13739) · [event.h:1633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1633) · [LMX adapter: net.lm2:13739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13739)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -8448,7 +8448,7 @@ EVENT2_EXPORT_SYMBOL int event_base_got_break ( struct event_base * )
 **Result:** true if event_base_loopbreak() was called on this event base,
 or 0 otherwise
 
-**Call shape [`event_base_got_break`](../net.lm2#L16172):**
+**Call shape [`event_base_got_break`](../net.lm2#L16031):**
 
 ```lm2
 net\event\libevent\base_got_break(input_arg1)
@@ -8467,7 +8467,7 @@ see: event_base_got_exit()
 
 **C implementation:** [event.c:1909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1909)
 
-Source: [event.h:897](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L897) · [event.h:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L910) · [event.c:1909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1909)
+Source: [event.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-897) · [LMX adapter: net.lm2:16017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16017) · [event.h:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-910) · [LMX adapter: net.lm2:16017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16017) · [event.c:1909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1909)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -8492,7 +8492,7 @@ EVENT2_EXPORT_SYMBOL int event_base_got_exit ( struct event_base * )
 **Result:** true if event_base_loopexit() was called on this event base,
 or 0 otherwise
 
-**Call shape [`event_base_got_exit`](../net.lm2#L16179):**
+**Call shape [`event_base_got_exit`](../net.lm2#L16038):**
 
 ```lm2
 net\event\libevent\base_got_exit(input_arg1)
@@ -8511,7 +8511,7 @@ see: event_base_got_break()
 
 **C implementation:** [event.c:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1919)
 
-Source: [event.h:882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L882) · [event.h:895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L895) · [event.c:1919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1919)
+Source: [event.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-882) · [LMX adapter: net.lm2:16017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16017) · [event.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-895) · [LMX adapter: net.lm2:16017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16017) · [event.c:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1919)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -8526,9 +8526,9 @@ Prepare an event_base to use a large number of timeouts with the same duration.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `base` | `@struct_event_base` | Event-loop instance managing registered events. † |
-| `duration` | `@const_struct_timeval` | Timeout interval to share efficiently among many events. † |
+| `duration` | `const: @struct_timeval` | Timeout interval to share efficiently among many events. † |
 
-**LMX result type:** `@const_struct_timeval`.
+**LMX result type:** `const: @struct_timeval`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const struct timeval * event_base_init_common_timeout ( struct event_base * base , const struct timeval * duration )
@@ -8536,7 +8536,7 @@ EVENT2_EXPORT_SYMBOL const struct timeval * event_base_init_common_timeout ( str
 
 **Native result:** `const struct timeval *`.
 
-**Call shape [`event_base_init_common_timeout`](../net.lm2#L13800):**
+**Call shape [`event_base_init_common_timeout`](../net.lm2#L13629):**
 
 ```lm2
 net\event\libevent\base_init_common_timeout(input_base input_duration)
@@ -8564,7 +8564,7 @@ or tens of thousands of events with the same timeout.)
 
 **C implementation:** [event.c:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1501)
 
-Source: [event.h:1492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1492) · [event.h:1512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1512)
+Source: [event.h:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1492) · [LMX adapter: net.lm2:13621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13621) · [event.h:1512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1512) · [LMX adapter: net.lm2:13621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13621)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -8590,7 +8590,7 @@ EVENT2_EXPORT_SYMBOL int event_base_loop ( struct event_base * , int )
 **Result:** 0 if successful, -1 if an error occurred, or 1 if we exited because
 no events were pending or active.
 
-**Call shape [`event_base_loop`](../net.lm2#L13695):**
+**Call shape [`event_base_loop`](../net.lm2#L13523):**
 
 ```lm2
 net\event\libevent\base_loop(input_arg1 input_arg2)
@@ -8613,7 +8613,7 @@ EVLOOP_NONBLOCK
 
 **C implementation:** [event.c:1937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1937)
 
-Source: [event.h:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L807) · [event.h:826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L826) · [event.c:1937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1937)
+Source: [event.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-807) · [LMX adapter: net.lm2:13514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13514) · [event.h:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-826) · [LMX adapter: net.lm2:13514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13514) · [event.c:1937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1937)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -8637,7 +8637,7 @@ EVENT2_EXPORT_SYMBOL int event_base_loopbreak ( struct event_base * )
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`event_base_loopbreak`](../net.lm2#L16186):**
+**Call shape [`event_base_loopbreak`](../net.lm2#L16045):**
 
 ```lm2
 net\event\libevent\base_loopbreak(input_arg1)
@@ -8658,7 +8658,7 @@ see: event_base_loopexit()
 
 **C implementation:** [event.c:1871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1871)
 
-Source: [event.h:846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L846) · [event.h:860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L860) · [event.c:1871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1871)
+Source: [event.h:846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-846) · [LMX adapter: net.lm2:16017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16017) · [event.h:860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-860) · [LMX adapter: net.lm2:16017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16017) · [event.c:1871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1871)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -8682,7 +8682,7 @@ EVENT2_EXPORT_SYMBOL int event_base_loopcontinue ( struct event_base * )
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`event_base_loopcontinue`](../net.lm2#L16193):**
+**Call shape [`event_base_loopcontinue`](../net.lm2#L16052):**
 
 ```lm2
 net\event\libevent\base_loopcontinue(input_arg1)
@@ -8707,7 +8707,7 @@ see: event_base_loopbreak()
 
 **C implementation:** [event.c:1890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1890)
 
-Source: [event.h:862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L862) · [event.h:880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L880) · [event.c:1890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1890)
+Source: [event.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-862) · [LMX adapter: net.lm2:16017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16017) · [event.h:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-880) · [LMX adapter: net.lm2:16017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16017) · [event.c:1890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1890)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -8722,7 +8722,7 @@ Exit the event loop after the specified time
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@struct_event_base` | Event-loop instance managing registered events. † |
-| `arg2` | `@const_struct_timeval` | Delay after which the event loop should exit; a missing interval requests exit after the current callbacks. † |
+| `arg2` | `const: @struct_timeval` | Delay after which the event loop should exit; a missing interval requests exit after the current callbacks. † |
 
 **LMX result type:** `int`.
 
@@ -8732,7 +8732,7 @@ EVENT2_EXPORT_SYMBOL int event_base_loopexit ( struct event_base * , const struc
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`event_base_loopexit`](../net.lm2#L13788):**
+**Call shape [`event_base_loopexit`](../net.lm2#L13617):**
 
 ```lm2
 net\event\libevent\base_loopexit(input_arg1 input_arg2)
@@ -8753,7 +8753,7 @@ see: event_base_loopbreak()
 
 **C implementation:** [event.c:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1858)
 
-Source: [event.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L828) · [event.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L844) · [event.c:1858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1858)
+Source: [event.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-828) · [LMX adapter: net.lm2:13607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13607) · [event.h:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-844) · [LMX adapter: net.lm2:13607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13607) · [event.c:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1858)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -8775,7 +8775,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_base_new ( void )
 
 **Result:** a new event_base on success, or NULL on failure.
 
-**Call shape [`event_base_new`](../net.lm2#L15248):**
+**Call shape [`event_base_new`](../net.lm2#L15097):**
 
 ```lm2
 net\event\libevent\base_new()
@@ -8790,7 +8790,7 @@ see: event_base_free(), event_base_new_with_config()
 
 **C implementation:** [event.c:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-520)
 
-Source: [event.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L336) · [event.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L344)
+Source: [event.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-336) · [LMX adapter: net.lm2:15090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15090) · [event.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-344) · [LMX adapter: net.lm2:15090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15090)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -8804,7 +8804,7 @@ Initialize the event API.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_struct_event_config` | Event-loop configuration selecting backend features, dispatch limits and loop behaviour. † |
+| `arg1` | `const: @struct_event_config` | Event-loop configuration selecting backend features, dispatch limits and loop behaviour. † |
 
 **LMX result type:** `@struct_event_base`.
 
@@ -8815,7 +8815,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_base_new_with_config ( const stru
 **Result:** an initialized event_base that can be used to registering events,
 or NULL if no event base can be created with the requested event_config.
 
-**Call shape [`event_base_new_with_config`](../net.lm2#L15501):**
+**Call shape [`event_base_new_with_config`](../net.lm2#L15351):**
 
 ```lm2
 net\event\libevent\base_new_with_config(input_arg1)
@@ -8834,7 +8834,7 @@ see: event_base_new(), event_base_free(), event_init(), event_assign()
 
 **C implementation:** [event.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-605)
 
-Source: [event.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L665) · [event.h:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L678) · [event.c:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L605)
+Source: [event.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-665) · [LMX adapter: net.lm2:15342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15342) · [event.h:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-678) · [LMX adapter: net.lm2:15342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15342) · [event.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-605)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -8853,7 +8853,7 @@ Schedule a one-time event
 | `arg3` | `short` | Event mask selecting read, write, signal, persistence and other registration flags. † |
 | `arg4` | `event_callback_fn` | Callback invoked when this event becomes active. † |
 | `arg5` | `@` | Application context passed to the event callback. † |
-| `arg6` | `@const_struct_timeval` | Timeout interval after which the one-shot event is activated. † |
+| `arg6` | `const: @struct_timeval` | Timeout interval after which the one-shot event is activated. † |
 
 **LMX result type:** `int`.
 
@@ -8863,7 +8863,7 @@ EVENT2_EXPORT_SYMBOL int event_base_once ( struct event_base * , evutil_socket_t
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`event_base_once`](../net.lm2#L13661):**
+**Call shape [`event_base_once`](../net.lm2#L13489):**
 
 ```lm2
 net\event\libevent\base_once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -8886,7 +8886,7 @@ case--you'll need to free that on your own if you want it to go away.
 
 **C implementation:** [event.c:2065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2065)
 
-Source: [event.h:1184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1184) · [event.h:1209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1209)
+Source: [event.h:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1184) · [LMX adapter: net.lm2:13472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13472) · [event.h:1209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1209) · [LMX adapter: net.lm2:13472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13472)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -8911,7 +8911,7 @@ EVENT2_EXPORT_SYMBOL int event_base_priority_init ( struct event_base * , int )
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`event_base_priority_init`](../net.lm2#L13703):**
+**Call shape [`event_base_priority_init`](../net.lm2#L13531):**
 
 ```lm2
 net\event\libevent\base_priority_init(input_arg1 input_arg2)
@@ -8945,7 +8945,7 @@ see: event_priority_set()
 
 **C implementation:** [event.c:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1240)
 
-Source: [event.h:1441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1441) · [event.h:1469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1469) · [event.c:1240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1240)
+Source: [event.h:1441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1441) · [LMX adapter: net.lm2:13514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13514) · [event.h:1469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1469) · [LMX adapter: net.lm2:13514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13514) · [event.c:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1240)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -8970,7 +8970,7 @@ EVENT2_EXPORT_SYMBOL int event_base_set ( struct event_base * , struct event * )
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`event_base_set`](../net.lm2#L13893):**
+**Call shape [`event_base_set`](../net.lm2#L13722):**
 
 ```lm2
 net\event\libevent\base_set(input_arg1 input_arg2)
@@ -8985,7 +8985,7 @@ The event to be associated must not be currently active or pending.
 
 **C implementation:** [event.c:2178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2178)
 
-Source: [event.h:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L777) · [event.h:787](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L787) · [event.c:2178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2178)
+Source: [event.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-777) · [LMX adapter: net.lm2:13713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13713) · [event.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-787) · [LMX adapter: net.lm2:13713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13713) · [event.c:2178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2178)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9009,7 +9009,7 @@ EVENT2_EXPORT_SYMBOL int event_base_update_cache_time ( struct event_base * base
 
 **Result:** 0 on success, -1 on failure
 
-**Call shape [`event_base_update_cache_time`](../net.lm2#L16219):**
+**Call shape [`event_base_update_cache_time`](../net.lm2#L16078):**
 
 ```lm2
 net\event\libevent\base_update_cache_time(input_base)
@@ -9030,7 +9030,7 @@ EVENT_BASE_FLAG_NO_CACHE_TIME.
 
 **C implementation:** [event.c:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-475)
 
-Source: [event.h:1636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1636) · [event.h:1649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1649)
+Source: [event.h:1636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1636) · [LMX adapter: net.lm2:16071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16071) · [event.h:1649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1649) · [LMX adapter: net.lm2:16071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16071)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9045,7 +9045,7 @@ Enters an event method that should be avoided into the configuration.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cfg` | `@struct_event_config` | the event configuration object |
-| `method` | `const_char_ptr` | the name of the event method to avoid |
+| `method` | `const: @char` | the name of the event method to avoid |
 
 **LMX result type:** `int`.
 
@@ -9055,7 +9055,7 @@ EVENT2_EXPORT_SYMBOL int event_config_avoid_method ( struct event_config * cfg ,
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`event_config_avoid_method`](../net.lm2#L13963):**
+**Call shape [`event_config_avoid_method`](../net.lm2#L13792):**
 
 ```lm2
 net\event\libevent\config_avoid_method(input_cfg input_method)
@@ -9073,7 +9073,7 @@ accommodate incompatible file descriptor types.
 
 **C implementation:** [event.c:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1181)
 
-Source: [event.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L477) · [event.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L490)
+Source: [event.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-477) · [LMX adapter: net.lm2:13783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13783) · [event.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-490) · [LMX adapter: net.lm2:13783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13783)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9095,7 +9095,7 @@ EVENT2_EXPORT_SYMBOL void event_config_free ( struct event_config * cfg )
 
 **Native result:** `void`.
 
-**Call shape [`event_config_free`](../net.lm2#L16287):**
+**Call shape [`event_config_free`](../net.lm2#L16146):**
 
 ```lm2
 net\event\libevent\config_free(input_cfg)
@@ -9103,7 +9103,7 @@ net\event\libevent\config_free(input_cfg)
 
 **C implementation:** [event.c:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1160)
 
-Source: [event.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L469) · [event.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L475)
+Source: [event.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-469) · [LMX adapter: net.lm2:16141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16141) · [event.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-475) · [LMX adapter: net.lm2:16141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16141)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9126,7 +9126,7 @@ EVENT2_EXPORT_SYMBOL struct event_config * event_config_new ( void )
 **Result:** an event_config object that can be used to store configuration, or
 NULL if an error is encountered.
 
-**Call shape [`event_config_new`](../net.lm2#L15264):**
+**Call shape [`event_config_new`](../net.lm2#L15113):**
 
 ```lm2
 net\event\libevent\config_new()
@@ -9144,7 +9144,7 @@ see: event_base_new_with_config(), event_config_free(), event_config
 
 **C implementation:** [event.c:1136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1136)
 
-Source: [event.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L456) · [event.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L467)
+Source: [event.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-456) · [LMX adapter: net.lm2:15106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15106) · [event.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-467) · [LMX adapter: net.lm2:15106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15106)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9169,7 +9169,7 @@ EVENT2_EXPORT_SYMBOL int event_config_require_features ( struct event_config * c
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`event_config_require_features`](../net.lm2#L13992):**
+**Call shape [`event_config_require_features`](../net.lm2#L13821):**
 
 ```lm2
 net\event\libevent\config_require_features(input_cfg input_feature)
@@ -9196,7 +9196,7 @@ see: event_method_feature, event_base_new_with_config()
 
 **C implementation:** [event.c:1198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1198)
 
-Source: [event.h:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L586) · [event.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L609)
+Source: [event.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-586) · [LMX adapter: net.lm2:13811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13811) · [event.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-609) · [LMX adapter: net.lm2:13811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13811)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9221,7 +9221,7 @@ EVENT2_EXPORT_SYMBOL int event_config_set_flag ( struct event_config * cfg , int
 
 **Native result:** `int`.
 
-**Call shape [`event_config_set_flag`](../net.lm2#L14005):**
+**Call shape [`event_config_set_flag`](../net.lm2#L13835):**
 
 ```lm2
 net\event\libevent\config_set_flag(input_cfg input_flag)
@@ -9236,7 +9236,7 @@ see: event_base_config_flags, event_base_new_with_config()
 
 **C implementation:** [event.c:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1172)
 
-Source: [event.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L611) · [event.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L618)
+Source: [event.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-611) · [LMX adapter: net.lm2:13825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13825) · [event.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-618) · [LMX adapter: net.lm2:13825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13825)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9251,7 +9251,7 @@ Record an interval and/or a number of callbacks after which the event base shoul
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cfg` | `@struct_event_config` | The event_base configuration object. |
-| `max_interval` | `@const_struct_timeval` | An interval after which Libevent should stop running callbacks and check for more events, or NULL if there should be no such interval. |
+| `max_interval` | `const: @struct_timeval` | An interval after which Libevent should stop running callbacks and check for more events, or NULL if there should be no such interval. |
 | `max_callbacks` | `int` | A number of callbacks after which Libevent should stop running callbacks and check for more events, or -1 if there should be no such limit. |
 | `min_priority` | `int` | A priority below which max_interval and max_callbacks should not be enforced.  If this is set to 0, they are enforced for events of every priority; if it's set to 1, they're enforced for events of priority 1 and above, and so on. |
 
@@ -9263,7 +9263,7 @@ EVENT2_EXPORT_SYMBOL int event_config_set_max_dispatch_interval ( struct event_c
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`event_config_set_max_dispatch_interval`](../net.lm2#L14030):**
+**Call shape [`event_config_set_max_dispatch_interval`](../net.lm2#L13860):**
 
 ```lm2
 net\event\libevent\config_set_max_dispatch_interval(input_cfg input_max_interval input_max_callbacks input_min_priority)
@@ -9281,7 +9281,7 @@ the throughput.  Use it with caution!
 
 **C implementation:** [event.c:1217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1217)
 
-Source: [event.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L632) · [event.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L661)
+Source: [event.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-632) · [LMX adapter: net.lm2:13840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13840) · [event.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-661) · [LMX adapter: net.lm2:13840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13840)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9306,7 +9306,7 @@ EVENT2_EXPORT_SYMBOL int event_config_set_num_cpus_hint ( struct event_config * 
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`event_config_set_num_cpus_hint`](../net.lm2#L13978):**
+**Call shape [`event_config_set_num_cpus_hint`](../net.lm2#L13807):**
 
 ```lm2
 net\event\libevent\config_set_num_cpus_hint(input_cfg input_cpus)
@@ -9314,7 +9314,7 @@ net\event\libevent\config_set_num_cpus_hint(input_cfg input_cpus)
 
 **C implementation:** [event.c:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1208)
 
-Source: [event.h:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L620) · [event.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L630)
+Source: [event.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-620) · [LMX adapter: net.lm2:13797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13797) · [event.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-630) · [LMX adapter: net.lm2:13797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13797)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9336,7 +9336,7 @@ EVENT2_EXPORT_SYMBOL void event_debug_unassign ( struct event * )
 
 **Native result:** `void`.
 
-**Call shape [`event_debug_unassign`](../net.lm2#L16122):**
+**Call shape [`event_debug_unassign`](../net.lm2#L15981):**
 
 ```lm2
 net\event\libevent\debug_unassign(input_arg1)
@@ -9353,7 +9353,7 @@ see: event_enable_debug_mode()
 
 **C implementation:** [event.c:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2251)
 
-Source: [event.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L324) · [event.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L334) · [event.c:2251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2251)
+Source: [event.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-324) · [LMX adapter: net.lm2:15975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15975) · [event.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-334) · [LMX adapter: net.lm2:15975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15975) · [event.c:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2251)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9377,7 +9377,7 @@ EVENT2_EXPORT_SYMBOL int event_del ( struct event * )
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`event_del`](../net.lm2#L16112):**
+**Call shape [`event_del`](../net.lm2#L15971):**
 
 ```lm2
 net\event\libevent\del(input_arg1)
@@ -9396,7 +9396,7 @@ see: event_add()
 
 **C implementation:** [event.c:2801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2801)
 
-Source: [event.h:1247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1247) · [event.h:1259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1259) · [event.c:2801](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2801)
+Source: [event.h:1247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1247) · [LMX adapter: net.lm2:15964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15964) · [event.h:1259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1259) · [LMX adapter: net.lm2:15964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15964) · [event.c:2801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2801)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9420,7 +9420,7 @@ EVENT2_EXPORT_SYMBOL int event_del_block ( struct event * ev )
 
 **Native result:** `int`.
 
-**Call shape [`event_del_block`](../net.lm2#L16139):**
+**Call shape [`event_del_block`](../net.lm2#L15998):**
 
 ```lm2
 net\event\libevent\del_block(input_ev)
@@ -9428,7 +9428,7 @@ net\event\libevent\del_block(input_ev)
 
 **C implementation:** [event.c:2807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2807)
 
-Source: [event.h:1268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1268) · [event.h:1274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1274)
+Source: [event.h:1268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1268) · [LMX adapter: net.lm2:15991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15991) · [event.h:1274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1274) · [LMX adapter: net.lm2:15991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15991)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9452,7 +9452,7 @@ EVENT2_EXPORT_SYMBOL int event_del_noblock ( struct event * ev )
 
 **Native result:** `int`.
 
-**Call shape [`event_del_noblock`](../net.lm2#L16146):**
+**Call shape [`event_del_noblock`](../net.lm2#L16005):**
 
 ```lm2
 net\event\libevent\del_noblock(input_ev)
@@ -9460,7 +9460,7 @@ net\event\libevent\del_noblock(input_ev)
 
 **C implementation:** [event.c:2813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2813)
 
-Source: [event.h:1261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1261) · [event.h:1267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1267)
+Source: [event.h:1261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1261) · [LMX adapter: net.lm2:15991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15991) · [event.h:1267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1267) · [LMX adapter: net.lm2:15991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15991)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9482,7 +9482,7 @@ EVENT2_EXPORT_SYMBOL int event_dispatch ( void )
 
 **Native result:** `int`.
 
-**Call shape [`event_dispatch`](../net.lm2#L15148):**
+**Call shape [`event_dispatch`](../net.lm2#L14997):**
 
 ```lm2
 net\event\libevent\dispatch()
@@ -9505,7 +9505,7 @@ see: event_base_dispatch(), event_init()
 
 **C implementation:** [event.c:1823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1823)
 
-Source: [event.c:1818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1818) · [event_compat.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L77) · [event_compat.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L89)
+Source: [event.c:1818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1818) · [event_compat.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-77) · [LMX adapter: net.lm2:14991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14991) · [event_compat.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-89) · [LMX adapter: net.lm2:14991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14991)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9527,7 +9527,7 @@ EVENT2_EXPORT_SYMBOL void event_enable_debug_logging ( ev_uint32_t which )
 
 **Native result:** `void`.
 
-**Call shape [`event_enable_debug_logging`](../net.lm2#L10393):**
+**Call shape [`event_enable_debug_logging`](../net.lm2#L10219):**
 
 ```lm2
 net\event\libevent\enable_debug_logging(input_which)
@@ -9546,7 +9546,7 @@ Debug logs are verbose.
 
 **C implementation:** [log.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flog.c&lang=en#line-76)
 
-Source: [event.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L760) · [event.h:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L775)
+Source: [event.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-760) · [LMX adapter: net.lm2:10212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10212) · [event.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-775) · [LMX adapter: net.lm2:10212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10212)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9566,7 +9566,7 @@ EVENT2_EXPORT_SYMBOL void event_enable_debug_mode ( void )
 
 **Native result:** `void`.
 
-**Call shape [`event_enable_debug_mode`](../net.lm2#L15303):**
+**Call shape [`event_enable_debug_mode`](../net.lm2#L15152):**
 
 ```lm2
 net\event\libevent\enable_debug_mode()
@@ -9592,7 +9592,7 @@ see: event_debug_unassign()
 
 **C implementation:** [event.c:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-570)
 
-Source: [event.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L301) · [event.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L322)
+Source: [event.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-301) · [LMX adapter: net.lm2:15145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15145) · [event.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-322) · [LMX adapter: net.lm2:15145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15145)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9616,7 +9616,7 @@ EVENT2_EXPORT_SYMBOL int event_finalize ( unsigned , struct event * , event_fina
 
 **Native result:** `int`.
 
-**Call shape [`event_finalize`](../net.lm2#L15095):**
+**Call shape [`event_finalize`](../net.lm2#L14944):**
 
 ```lm2
 net\event\libevent\finalize(input_arg1 input_arg2 input_arg3)
@@ -9624,7 +9624,7 @@ net\event\libevent\finalize(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [event.c:2291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2291)
 
-Source: [event.h:1179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1179) · [event.c:2291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2291)
+Source: [event.h:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1179) · [LMX adapter: net.lm2:14935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14935) · [event.c:2291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2291)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9646,7 +9646,7 @@ EVENT2_EXPORT_SYMBOL void event_free ( struct event * )
 
 **Native result:** `void`.
 
-**Call shape [`event_free`](../net.lm2#L16128):**
+**Call shape [`event_free`](../net.lm2#L15987):**
 
 ```lm2
 net\event\libevent\free(input_arg1)
@@ -9662,7 +9662,7 @@ and non-active first.
 
 **C implementation:** [event.c:2237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2237)
 
-Source: [event.h:1134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1134) · [event.h:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1141) · [event.c:2237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2237)
+Source: [event.h:1134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1134) · [LMX adapter: net.lm2:15975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15975) · [event.h:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1141) · [LMX adapter: net.lm2:15975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15975) · [event.c:2237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2237)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9686,7 +9686,7 @@ EVENT2_EXPORT_SYMBOL int event_free_finalize ( unsigned , struct event * , event
 
 **Native result:** `int`.
 
-**Call shape [`event_free_finalize`](../net.lm2#L15102):**
+**Call shape [`event_free_finalize`](../net.lm2#L14951):**
 
 ```lm2
 net\event\libevent\free_finalize(input_arg1 input_arg2 input_arg3)
@@ -9694,7 +9694,7 @@ net\event\libevent\free_finalize(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [event.c:2297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2297)
 
-Source: [event.h:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1181) · [event.c:2297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2297)
+Source: [event.h:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1181) · [LMX adapter: net.lm2:14935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14935) · [event.c:2297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2297)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9708,7 +9708,7 @@ Extract _all_ of arguments given to construct a given event. The event_base is c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `event` | `@const_struct_event` | Registered event containing its trigger and callback state. † |
+| `event` | `const: @struct_event` | Registered event containing its trigger and callback state. † |
 | `base_out` | `@@struct_event_base` | Event-loop instance managing registered events. † |
 | `fd_out` | `@evutil_socket_t` | Receives the socket/signal descriptor assigned to the event. † |
 | `events_out` | `@short` | Receives the event registration flags. † |
@@ -9721,7 +9721,7 @@ EVENT2_EXPORT_SYMBOL void event_get_assignment ( const struct event * event , st
 
 **Native result:** `void`.
 
-**Call shape [`event_get_assignment`](../net.lm2#L11712):**
+**Call shape [`event_get_assignment`](../net.lm2#L11530):**
 
 ```lm2
 net\event\libevent\get_assignment(input_event input_base_out input_fd_out input_events_out input_callback_out input_arg_out)
@@ -9736,7 +9736,7 @@ If any of the "_out" arguments is NULL, it will be ignored.
 
 **C implementation:** [event.c:2433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2433)
 
-Source: [event.h:1379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1379) · [event.h:1387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1387)
+Source: [event.h:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1379) · [LMX adapter: net.lm2:11514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11514) · [event.h:1387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1387) · [LMX adapter: net.lm2:11514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11514)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9750,7 +9750,7 @@ Get the event_base associated with an event.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ev` | `@const_struct_event` | Registered event containing its trigger and callback state. † |
+| `ev` | `const: @struct_event` | Registered event containing its trigger and callback state. † |
 
 **LMX result type:** `@struct_event_base`.
 
@@ -9760,7 +9760,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_get_base ( const struct event * e
 
 **Native result:** `struct event_base *`.
 
-**Call shape [`event_get_base`](../net.lm2#L15455):**
+**Call shape [`event_get_base`](../net.lm2#L15304):**
 
 ```lm2
 net\event\libevent\get_base(input_ev)
@@ -9768,7 +9768,7 @@ net\event\libevent\get_base(input_ev)
 
 **C implementation:** [event.c:2463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2463)
 
-Source: [event.h:1348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1348) · [event.h:1352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1352)
+Source: [event.h:1348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1348) · [LMX adapter: net.lm2:15298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15298) · [event.h:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1352) · [LMX adapter: net.lm2:15298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15298)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9782,7 +9782,7 @@ Return the callback assigned to an event.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ev` | `@const_struct_event` | Registered event containing its trigger and callback state. † |
+| `ev` | `const: @struct_event` | Registered event containing its trigger and callback state. † |
 
 **LMX result type:** `event_callback_fn`.
 
@@ -9792,7 +9792,7 @@ EVENT2_EXPORT_SYMBOL event_callback_fn event_get_callback ( const struct event *
 
 **Native result:** `event_callback_fn`.
 
-**Call shape [`event_get_callback`](../net.lm2#L15408):**
+**Call shape [`event_get_callback`](../net.lm2#L15257):**
 
 ```lm2
 net\event\libevent\get_callback(input_ev)
@@ -9800,7 +9800,7 @@ net\event\libevent\get_callback(input_ev)
 
 **C implementation:** [event.c:2477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2477)
 
-Source: [event.h:1360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1360) · [event.h:1364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1364)
+Source: [event.h:1360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1360) · [LMX adapter: net.lm2:15251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15251) · [event.h:1364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1364) · [LMX adapter: net.lm2:15251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15251)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9814,7 +9814,7 @@ Return the callback argument assigned to an event.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ev` | `@const_struct_event` | Registered event containing its trigger and callback state. † |
+| `ev` | `const: @struct_event` | Registered event containing its trigger and callback state. † |
 
 **LMX result type:** `@`.
 
@@ -9824,7 +9824,7 @@ EVENT2_EXPORT_SYMBOL void * event_get_callback_arg ( const struct event * ev )
 
 **Native result:** `void *`.
 
-**Call shape [`event_get_callback_arg`](../net.lm2#L15445):**
+**Call shape [`event_get_callback_arg`](../net.lm2#L15294):**
 
 ```lm2
 net\event\libevent\get_callback_arg(input_ev)
@@ -9832,7 +9832,7 @@ net\event\libevent\get_callback_arg(input_ev)
 
 **C implementation:** [event.c:2484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2484)
 
-Source: [event.h:1366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1366) · [event.h:1370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1370)
+Source: [event.h:1366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1366) · [LMX adapter: net.lm2:15288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15288) · [event.h:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1370) · [LMX adapter: net.lm2:15288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15288)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9846,7 +9846,7 @@ Return the events (EV_READ, EV_WRITE, etc) assigned to an event.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ev` | `@const_struct_event` | Registered event containing its trigger and callback state. † |
+| `ev` | `const: @struct_event` | Registered event containing its trigger and callback state. † |
 
 **LMX result type:** `short`.
 
@@ -9856,7 +9856,7 @@ EVENT2_EXPORT_SYMBOL short event_get_events ( const struct event * ev )
 
 **Native result:** `short`.
 
-**Call shape [`event_get_events`](../net.lm2#L15465):**
+**Call shape [`event_get_events`](../net.lm2#L15314):**
 
 ```lm2
 net\event\libevent\get_events(input_ev)
@@ -9864,7 +9864,7 @@ net\event\libevent\get_events(input_ev)
 
 **C implementation:** [event.c:2470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2470)
 
-Source: [event.h:1354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1354) · [event.h:1358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1358)
+Source: [event.h:1354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1354) · [LMX adapter: net.lm2:15308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15308) · [event.h:1358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1358) · [LMX adapter: net.lm2:15308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15308)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9878,7 +9878,7 @@ Get the socket or signal assigned to an event, or -1 if the event has no socket.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ev` | `@const_struct_event` | Registered event containing its trigger and callback state. † |
+| `ev` | `const: @struct_event` | Registered event containing its trigger and callback state. † |
 
 **LMX result type:** `evutil_socket_t`.
 
@@ -9888,7 +9888,7 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t event_get_fd ( const struct event * ev )
 
 **Native result:** `evutil_socket_t`.
 
-**Call shape [`event_get_fd`](../net.lm2#L15418):**
+**Call shape [`event_get_fd`](../net.lm2#L15267):**
 
 ```lm2
 net\event\libevent\get_fd(input_ev)
@@ -9896,7 +9896,7 @@ net\event\libevent\get_fd(input_ev)
 
 **C implementation:** [event.c:2456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2456)
 
-Source: [event.h:1341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1341) · [event.h:1346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1346)
+Source: [event.h:1341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1341) · [LMX adapter: net.lm2:15261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15261) · [event.h:1346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1346) · [LMX adapter: net.lm2:15261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15261)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9910,7 +9910,7 @@ Get the kernel event notification mechanism used by Libevent.
 
 No arguments.
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * event_get_method ( void )
@@ -9918,7 +9918,7 @@ EVENT2_EXPORT_SYMBOL const char * event_get_method ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`event_get_method`](../net.lm2#L15112):**
+**Call shape [`event_get_method`](../net.lm2#L14961):**
 
 ```lm2
 net\event\libevent\get_method()
@@ -9940,7 +9940,7 @@ see: event_base_get_method()
 
 **C implementation:** [event.c:3487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3487)
 
-Source: [event.c:3481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L3481) · [event_compat.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L151) · [event_compat.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L161)
+Source: [event.c:3481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3481) · [event_compat.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-151) · [LMX adapter: net.lm2:14955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14955) · [event_compat.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-161) · [LMX adapter: net.lm2:14955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14955)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -9954,7 +9954,7 @@ Return the priority of an event.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ev` | `@const_struct_event` | Registered event containing its trigger and callback state. † |
+| `ev` | `const: @struct_event` | Registered event containing its trigger and callback state. † |
 
 **LMX result type:** `int`.
 
@@ -9964,7 +9964,7 @@ EVENT2_EXPORT_SYMBOL int event_get_priority ( const struct event * ev )
 
 **Native result:** `int`.
 
-**Call shape [`event_get_priority`](../net.lm2#L15428):**
+**Call shape [`event_get_priority`](../net.lm2#L15277):**
 
 ```lm2
 net\event\libevent\get_priority(input_ev)
@@ -9979,7 +9979,7 @@ see: event_priority_init(), event_get_priority()
 
 **C implementation:** [event.c:2491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2491)
 
-Source: [event.h:1372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1372) · [event.h:1377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1377)
+Source: [event.h:1372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1372) · [LMX adapter: net.lm2:15271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15271) · [event.h:1377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1377) · [LMX adapter: net.lm2:15271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15271)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10001,7 +10001,7 @@ EVENT2_EXPORT_SYMBOL size_t event_get_struct_event_size ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`event_get_struct_event_size`](../net.lm2#L15293):**
+**Call shape [`event_get_struct_event_size`](../net.lm2#L15142):**
 
 ```lm2
 net\event\libevent\get_struct_event_size()
@@ -10023,7 +10023,7 @@ versions of Libevent.
 
 **C implementation:** [event.c:2450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2450)
 
-Source: [event.h:1391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1391) · [event.h:1405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1405)
+Source: [event.h:1391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1391) · [LMX adapter: net.lm2:15136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15136) · [event.h:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1405) · [LMX adapter: net.lm2:15136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15136)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10037,7 +10037,7 @@ Gets all event notification mechanisms supported by Libevent.
 
 No arguments.
 
-**LMX result type:** `const_char_ptr_ptr`.
+**LMX result type:** `const: @@char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * * event_get_supported_methods ( void )
@@ -10047,7 +10047,7 @@ EVENT2_EXPORT_SYMBOL const char * * event_get_supported_methods ( void )
 The end of the array is indicated by a NULL pointer.  If an
 error is encountered NULL is returned.
 
-**Call shape [`event_get_supported_methods`](../net.lm2#L15130):**
+**Call shape [`event_get_supported_methods`](../net.lm2#L14979):**
 
 ```lm2
 net\event\libevent\get_supported_methods()
@@ -10065,7 +10065,7 @@ your OS to see whether it has the required resources.
 
 **C implementation:** [event.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1104)
 
-Source: [event.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L384) · [event.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L397)
+Source: [event.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-384) · [LMX adapter: net.lm2:14971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14971) · [event.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-397) · [LMX adapter: net.lm2:14971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14971)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10079,7 +10079,7 @@ Get the Libevent version.
 
 No arguments.
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * event_get_version ( void )
@@ -10087,7 +10087,7 @@ EVENT2_EXPORT_SYMBOL const char * event_get_version ( void )
 
 **Result:** a string containing the version number of Libevent
 
-**Call shape [`event_get_version`](../net.lm2#L15119):**
+**Call shape [`event_get_version`](../net.lm2#L14968):**
 
 ```lm2
 net\event\libevent\get_version()
@@ -10099,7 +10099,7 @@ net\event\libevent\get_version()
 Save the address returned by `get_version` and check it before accessing the data.
 
 ```lm2
-const_char_ptr: address net\event\libevent\get_version()
+const: @char: address net\event\libevent\get_version()
 int: hasAddress address != 0
 ```
 
@@ -10118,7 +10118,7 @@ Functions for debugging
 
 **C implementation:** [event.c:3470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3470)
 
-Source: [event.c:3467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L3467) · [event.h:1407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1407) · [event.h:1417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1417)
+Source: [event.c:3467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3467) · [event.h:1407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1407) · [LMX adapter: net.lm2:14955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14955) · [event.h:1417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1417) · [LMX adapter: net.lm2:14955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14955)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10140,7 +10140,7 @@ EVENT2_EXPORT_SYMBOL ev_uint32_t event_get_version_number ( void )
 
 **Native result:** `ev_uint32_t`.
 
-**Call shape [`event_get_version_number`](../net.lm2#L15139):**
+**Call shape [`event_get_version_number`](../net.lm2#L14988):**
 
 ```lm2
 net\event\libevent\get_version_number()
@@ -10161,7 +10161,7 @@ the version number.  The low-order byte is unused.  For example, version
 
 **C implementation:** [event.c:3476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3476)
 
-Source: [event.h:1419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1419) · [event.h:1431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1431)
+Source: [event.h:1419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1419) · [LMX adapter: net.lm2:14982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14982) · [event.h:1431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1431) · [LMX adapter: net.lm2:14982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14982)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10186,7 +10186,7 @@ EVENT2_EXPORT_SYMBOL int event_gettime_monotonic ( struct event_base * base , st
 
 **Native result:** `int`.
 
-**Call shape [`event_gettime_monotonic`](../net.lm2#L13906):**
+**Call shape [`event_gettime_monotonic`](../net.lm2#L13735):**
 
 ```lm2
 net\event\libevent\gettime_monotonic(input_base input_tp)
@@ -10201,7 +10201,7 @@ Get the monotonic time for this event_base' timer
 
 **C implementation:** [event.c:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1090)
 
-Source: [event.c:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1088) · [event.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L399) · [event.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L403)
+Source: [event.c:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1088) · [event.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-399) · [LMX adapter: net.lm2:13727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13727) · [event.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-403) · [LMX adapter: net.lm2:13727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13727)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10223,7 +10223,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_init ( void )
 
 **Native result:** `struct event_base *`.
 
-**Call shape [`event_init`](../net.lm2#L15254):**
+**Call shape [`event_init`](../net.lm2#L15103):**
 
 ```lm2
 net\event\libevent\init()
@@ -10246,7 +10246,7 @@ see: event_base_set(), event_base_new()
 
 **C implementation:** [event.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-505)
 
-Source: [event_compat.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L61) · [event_compat.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L75)
+Source: [event_compat.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-61) · [LMX adapter: net.lm2:15090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15090) · [event_compat.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-75) · [LMX adapter: net.lm2:15090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15090)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10260,7 +10260,7 @@ Test if an event structure might be initialized.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ev` | `@const_struct_event` | an event structure to be tested |
+| `ev` | `const: @struct_event` | an event structure to be tested |
 
 **LMX result type:** `int`.
 
@@ -10271,7 +10271,7 @@ EVENT2_EXPORT_SYMBOL int event_initialized ( const struct event * ev )
 **Result:** 1 if the structure might be initialized, or 0 if it has not been
 initialized
 
-**Call shape [`event_initialized`](../net.lm2#L15435):**
+**Call shape [`event_initialized`](../net.lm2#L15284):**
 
 ```lm2
 net\event\libevent\initialized(input_ev)
@@ -10292,7 +10292,7 @@ initialized event from zero.
 
 **C implementation:** [event.c:2424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2424)
 
-Source: [event.h:1318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1318) · [event.h:1334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1334)
+Source: [event.h:1318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1318) · [LMX adapter: net.lm2:15271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15271) · [event.h:1334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1334) · [LMX adapter: net.lm2:15271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15271)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10316,7 +10316,7 @@ EVENT2_EXPORT_SYMBOL int event_loop ( int )
 
 **Native result:** `int`.
 
-**Call shape [`event_loop`](../net.lm2#L11114):**
+**Call shape [`event_loop`](../net.lm2#L10930):**
 
 ```lm2
 net\event\libevent\loop(input_arg1)
@@ -10339,7 +10339,7 @@ see: event_base_loop(), event_init()
 
 **C implementation:** [event.c:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1931)
 
-Source: [event.c:1928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1928) · [event_compat.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L91) · [event_compat.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L103) · [event.c:1931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1931)
+Source: [event.c:1928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1928) · [event_compat.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-91) · [LMX adapter: net.lm2:10924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10924) · [event_compat.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-103) · [LMX adapter: net.lm2:10924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10924) · [event.c:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1931)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10361,7 +10361,7 @@ EVENT2_EXPORT_SYMBOL int event_loopbreak ( void )
 
 **Native result:** `int`.
 
-**Call shape [`event_loopbreak`](../net.lm2#L15209):**
+**Call shape [`event_loopbreak`](../net.lm2#L15058):**
 
 ```lm2
 net\event\libevent\loopbreak()
@@ -10383,7 +10383,7 @@ see: event_base_loopbreak(), event_init()
 
 **C implementation:** [event.c:1865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1865)
 
-Source: [event_compat.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L122) · [event_compat.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L135)
+Source: [event_compat.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-122) · [LMX adapter: net.lm2:14991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14991) · [event_compat.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-135) · [LMX adapter: net.lm2:14991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14991)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10397,7 +10397,7 @@ Exit the event loop after the specified time.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_struct_timeval` | Delay after which the event loop should exit; a missing interval requests exit after the current callbacks. † |
+| `arg1` | `const: @struct_timeval` | Delay after which the event loop should exit; a missing interval requests exit after the current callbacks. † |
 
 **LMX result type:** `int`.
 
@@ -10407,7 +10407,7 @@ EVENT2_EXPORT_SYMBOL int event_loopexit ( const struct timeval * )
 
 **Native result:** `int`.
 
-**Call shape [`event_loopexit`](../net.lm2#L15635):**
+**Call shape [`event_loopexit`](../net.lm2#L15488):**
 
 ```lm2
 net\event\libevent\loopexit(input_arg1)
@@ -10429,7 +10429,7 @@ see: event_init, event_base_loopexit()
 
 **C implementation:** [event.c:1851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1851)
 
-Source: [event_compat.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L106) · [event_compat.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L119) · [event.c:1851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1851)
+Source: [event_compat.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-106) · [LMX adapter: net.lm2:15481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15481) · [event_compat.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-119) · [LMX adapter: net.lm2:15481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15481) · [event.c:1851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1851)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10458,7 +10458,7 @@ EVENT2_EXPORT_SYMBOL struct event * event_new ( struct event_base * , evutil_soc
 **Result:** a newly allocated struct event that must later be freed with
 event_free() or NULL if an error occurred.
 
-**Call shape [`event_new`](../net.lm2#L13681):**
+**Call shape [`event_new`](../net.lm2#L13509):**
 
 ```lm2
 net\event\libevent\new(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -10507,7 +10507,7 @@ see: event_free(), event_add(), event_del(), event_assign()
 
 **C implementation:** [event.c:2222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2222)
 
-Source: [event.h:1041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1041) · [event.h:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1090)
+Source: [event.h:1041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1041) · [LMX adapter: net.lm2:13494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13494) · [event.h:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1090) · [LMX adapter: net.lm2:13494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13494)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10525,7 +10525,7 @@ Schedule a one-time event to occur.
 | `arg2` | `short` | Read/write/signal/persistence event flags to register. † |
 | `arg3` | `event_once_arg3_callback` | Callback invoked when the registered event is active. † |
 | `arg4` | `@` | Application context passed to the registered event callback. † |
-| `arg5` | `@const_struct_timeval` | Timeout interval for the one-shot event. † |
+| `arg5` | `const: @struct_timeval` | Timeout interval for the one-shot event. † |
 
 **LMX result type:** `int`.
 
@@ -10535,7 +10535,7 @@ EVENT2_EXPORT_SYMBOL int event_once ( evutil_socket_t , short , void ( * ) ( evu
 
 **Native result:** `int`.
 
-**Call shape [`event_once`](../net.lm2#L11461):**
+**Call shape [`event_once`](../net.lm2#L11279):**
 
 ```lm2
 net\event\libevent\once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -10556,7 +10556,7 @@ see: event_base_once()
 
 **C implementation:** [event.c:2056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2056)
 
-Source: [event.c:2054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2054) · [event_compat.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L137) · [event_compat.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L147) · [event.c:2056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2056)
+Source: [event.c:2054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2054) · [event_compat.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-137) · [LMX adapter: net.lm2:11265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11265) · [event_compat.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-147) · [LMX adapter: net.lm2:11265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11265) · [event.c:2056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2056)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10570,7 +10570,7 @@ Checks if a specific event is pending or scheduled.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ev` | `@const_struct_event` | an event struct previously passed to event_add() |
+| `ev` | `const: @struct_event` | an event struct previously passed to event_add() |
 | `events` | `short` | the requested event type; any of EV_TIMEOUT\|EV_READ\| EV_WRITE\|EV_SIGNAL |
 | `tv` | `@struct_timeval` | if this field is not NULL, and the event has a timeout, this field is set to hold the time at which the timeout will expire. |
 
@@ -10583,7 +10583,7 @@ EVENT2_EXPORT_SYMBOL int event_pending ( const struct event * ev , short events 
 **Result:** true if the event is pending on any of the events in 'what', (that
 is to say, it has been added), or 0 if the event is not added.
 
-**Call shape [`event_pending`](../net.lm2#L11730):**
+**Call shape [`event_pending`](../net.lm2#L11548):**
 
 ```lm2
 net\event\libevent\pending(input_ev input_events input_tv)
@@ -10591,7 +10591,7 @@ net\event\libevent\pending(input_ev input_events input_tv)
 
 **C implementation:** [event.c:2389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2389)
 
-Source: [event.h:1293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1293) · [event.h:1307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1307)
+Source: [event.h:1293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1293) · [LMX adapter: net.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11535) · [event.h:1307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1307) · [LMX adapter: net.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11535)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10615,7 +10615,7 @@ EVENT2_EXPORT_SYMBOL int event_priority_init ( int )
 
 **Native result:** `int`.
 
-**Call shape [`event_priority_init`](../net.lm2#L11120):**
+**Call shape [`event_priority_init`](../net.lm2#L10936):**
 
 ```lm2
 net\event\libevent\priority_init(input_arg1)
@@ -10634,7 +10634,7 @@ see: event_base_priority_init()
 
 **C implementation:** [event.c:1234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1234)
 
-Source: [event_compat.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L164) · [event_compat.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L174) · [event.c:1234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1234)
+Source: [event_compat.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-164) · [LMX adapter: net.lm2:10924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10924) · [event_compat.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-174) · [LMX adapter: net.lm2:10924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10924) · [event.c:1234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1234)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10659,7 +10659,7 @@ EVENT2_EXPORT_SYMBOL int event_priority_set ( struct event * , int )
 
 **Result:** 0 if successful, or -1 if an error occurred
 
-**Call shape [`event_priority_set`](../net.lm2#L14062):**
+**Call shape [`event_priority_set`](../net.lm2#L13892):**
 
 ```lm2
 net\event\libevent\priority_set(input_arg1 input_arg2)
@@ -10677,7 +10677,7 @@ see: event_priority_init(), event_get_priority()
 
 **C implementation:** [event.c:2370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2370)
 
-Source: [event.c:2364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2364) · [event.h:1481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1481) · [event.h:1490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1490) · [event.c:2370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2370)
+Source: [event.c:2364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2364) · [event.h:1481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1481) · [LMX adapter: net.lm2:13883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13883) · [event.h:1490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1490) · [LMX adapter: net.lm2:13883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13883) · [event.c:2370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2370)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10701,7 +10701,7 @@ EVENT2_EXPORT_SYMBOL int event_reinit ( struct event_base * base )
 
 **Result:** 0 if successful, or -1 if some events could not be re-added.
 
-**Call shape [`event_reinit`](../net.lm2#L16233):**
+**Call shape [`event_reinit`](../net.lm2#L16092):**
 
 ```lm2
 net\event\libevent\reinit(input_base)
@@ -10721,7 +10721,7 @@ see: event_base_new()
 
 **C implementation:** [event.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-981)
 
-Source: [event.c:979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L979) · [event.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L346) · [event.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L357)
+Source: [event.c:979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-979) · [event.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-346) · [LMX adapter: net.lm2:16071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16071) · [event.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-357) · [LMX adapter: net.lm2:16071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16071)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10745,7 +10745,7 @@ EVENT2_EXPORT_SYMBOL int event_remove_timer ( struct event * ev )
 
 **Result:** 0 on success, or -1 if an error occurred.
 
-**Call shape [`event_remove_timer`](../net.lm2#L16153):**
+**Call shape [`event_remove_timer`](../net.lm2#L16012):**
 
 ```lm2
 net\event\libevent\remove_timer(input_ev)
@@ -10773,7 +10773,7 @@ leaves the event otherwise pending.
 
 **C implementation:** [event.c:2588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2588)
 
-Source: [event.h:1235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1235) · [event.h:1245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1245)
+Source: [event.h:1235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1235) · [LMX adapter: net.lm2:15991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15991) · [event.h:1245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1245) · [LMX adapter: net.lm2:15991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15991)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10796,7 +10796,7 @@ EVENT2_EXPORT_SYMBOL void * event_self_cbarg ( void )
 **Result:** a value to be passed as the callback argument to event_new() or
 event_assign().
 
-**Call shape [`event_self_cbarg`](../net.lm2#L15219):**
+**Call shape [`event_self_cbarg`](../net.lm2#L15068):**
 
 ```lm2
 net\event\libevent\self_cbarg()
@@ -10825,7 +10825,7 @@ see: event_new(), event_assign()
 
 **C implementation:** [event.c:2202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2202)
 
-Source: [event.h:1016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1016) · [event.h:1039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1039)
+Source: [event.h:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1016) · [LMX adapter: net.lm2:15061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15061) · [event.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1039) · [LMX adapter: net.lm2:15061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15061)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10851,7 +10851,7 @@ EVENT2_EXPORT_SYMBOL void event_set ( struct event * , evutil_socket_t , short ,
 
 **Native result:** `void`.
 
-**Call shape [`event_set`](../net.lm2#L14048):**
+**Call shape [`event_set`](../net.lm2#L13878):**
 
 ```lm2
 net\event\libevent\set(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -10868,7 +10868,7 @@ Use event_assign() or event_new() instead.
 
 **C implementation:** [event.c:2193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2193)
 
-Source: [event_compat.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L176) · [event_compat.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L184) · [event.c:2193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2193)
+Source: [event_compat.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-176) · [LMX adapter: net.lm2:13865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13865) · [event_compat.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent_compat.h&lang=en#line-184) · [LMX adapter: net.lm2:13865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13865) · [event.c:2193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2193)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10890,7 +10890,7 @@ EVENT2_EXPORT_SYMBOL void event_set_fatal_callback ( event_fatal_cb cb )
 
 **Native result:** `void`.
 
-**Call shape [`event_set_fatal_callback`](../net.lm2#L10608):**
+**Call shape [`event_set_fatal_callback`](../net.lm2#L10434):**
 
 ```lm2
 net\event\libevent\set_fatal_callback(input_cb)
@@ -10912,7 +10912,7 @@ this function; look at the last log message to see why Libevent has died.
 
 **C implementation:** [log.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flog.c&lang=en#line-84)
 
-Source: [event.h:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L742) · [event.h:755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L755)
+Source: [event.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-742) · [LMX adapter: net.lm2:10429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10429) · [event.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-755) · [LMX adapter: net.lm2:10429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10429)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10934,7 +10934,7 @@ EVENT2_EXPORT_SYMBOL void event_set_log_callback ( event_log_cb cb )
 
 **Native result:** `void`.
 
-**Call shape [`event_set_log_callback`](../net.lm2#L10640):**
+**Call shape [`event_set_log_callback`](../net.lm2#L10466):**
 
 ```lm2
 net\event\libevent\set_log_callback(input_cb)
@@ -10942,7 +10942,7 @@ net\event\libevent\set_log_callback(input_cb)
 
 **C implementation:** [log.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flog.c&lang=en#line-213)
 
-Source: [event.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L722) · [event.h:733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L733)
+Source: [event.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-722) · [LMX adapter: net.lm2:10459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10459) · [event.h:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-733) · [LMX adapter: net.lm2:10459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10459)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -10966,7 +10966,7 @@ EVENT2_EXPORT_SYMBOL void event_set_mem_functions ( void * ( * malloc_fn ) ( siz
 
 **Native result:** `void`.
 
-**Call shape [`event_set_mem_functions`](../net.lm2#L11389):**
+**Call shape [`event_set_mem_functions`](../net.lm2#L11207):**
 
 ```lm2
 net\event\libevent\set_mem_functions(input_malloc_fn input_realloc_fn input_free_fn)
@@ -10994,7 +10994,7 @@ then later free it using your provided free_fn.
 
 **C implementation:** [event.c:3585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3585)
 
-Source: [event.h:1516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1516) · [event.h:1539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1539)
+Source: [event.h:1516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1516) · [LMX adapter: net.lm2:11198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11198) · [event.h:1539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1539) · [LMX adapter: net.lm2:11198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11198)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11019,7 +11019,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_accept_socket ( struct evhttp * http , evutil_so
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evhttp_accept_socket`](../net.lm2#L14473):**
+**Call shape [`evhttp_accept_socket`](../net.lm2#L14305):**
 
 ```lm2
 net\event\libevent\evhttp_accept_socket(input_http input_fd)
@@ -11042,7 +11042,7 @@ see: evhttp_bind_socket()
 
 **C implementation:** [http.c:3750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3750)
 
-Source: [http.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L117) · [http.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L134)
+Source: [http.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-117) · [LMX adapter: net.lm2:14296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14296) · [http.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-134) · [LMX adapter: net.lm2:14296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14296)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11067,7 +11067,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_accept_socket_with_hand
 
 **Result:** Handle for the socket on success, NULL on failure.
 
-**Call shape [`evhttp_accept_socket_with_handle`](../net.lm2#L14486):**
+**Call shape [`evhttp_accept_socket_with_handle`](../net.lm2#L14318):**
 
 ```lm2
 net\event\libevent\evhttp_accept_socket_with_handle(input_http input_fd)
@@ -11084,7 +11084,7 @@ see: evhttp_accept_socket(), evhttp_del_accept_socket()
 
 **C implementation:** [http.c:3771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3771)
 
-Source: [http.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L136) · [http.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L147)
+Source: [http.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-136) · [LMX adapter: net.lm2:14309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14309) · [http.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-147) · [LMX adapter: net.lm2:14309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14309)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11099,8 +11099,8 @@ Adds a header to a list of existing headers.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `headers` | `@struct_evkeyvalq` | the evkeyvalq object to which to add a header |
-| `key` | `const_char_ptr` | the name of the header |
-| `value` | `const_char_ptr` | the value belonging to the header |
+| `key` | `const: @char` | the name of the header |
+| `value` | `const: @char` | the value belonging to the header |
 
 **LMX result type:** `int`.
 
@@ -11110,7 +11110,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_add_header ( struct evkeyvalq * headers , const 
 
 **Result:** 0 on success, -1  otherwise.
 
-**Call shape [`evhttp_add_header`](../net.lm2#L14841):**
+**Call shape [`evhttp_add_header`](../net.lm2#L14673):**
 
 ```lm2
 net\event\libevent\evhttp_add_header(input_headers input_key input_value)
@@ -11125,7 +11125,7 @@ see: evhttp_find_header(), evhttp_clear_headers()
 
 **C implementation:** [http.c:2002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2002)
 
-Source: [http.h:877](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L877) · [http.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L887)
+Source: [http.h:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-877) · [LMX adapter: net.lm2:14662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14662) · [http.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-887) · [LMX adapter: net.lm2:14662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14662)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11140,7 +11140,7 @@ Add a server alias to an http object. The http object can be a virtual host or t
 | Name | LMX type | Meaning |
 |---|---|---|
 | `http` | `@struct_evhttp` | the evhttp object |
-| `alias` | `const_char_ptr` | the alias to add |
+| `alias` | `const: @char` | the alias to add |
 
 **LMX result type:** `int`.
 
@@ -11150,7 +11150,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_add_server_alias ( struct evhttp * http , const 
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_add_server_alias`](../net.lm2#L14309):**
+**Call shape [`evhttp_add_server_alias`](../net.lm2#L14141):**
 
 ```lm2
 net\event\libevent\evhttp_add_server_alias(input_http input_alias)
@@ -11165,7 +11165,7 @@ see: evhttp_add_remove_alias()
 
 **C implementation:** [http.c:3972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3972)
 
-Source: [http.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L338) · [http.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L347)
+Source: [http.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-338) · [LMX adapter: net.lm2:14133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14133) · [http.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-347) · [LMX adapter: net.lm2:14133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14133)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11180,7 +11180,7 @@ Adds a virtual host to the http server.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `http` | `@struct_evhttp` | the evhttp object to which to add a virtual host |
-| `pattern` | `const_char_ptr` | the glob pattern against which the hostname is matched. The match is case insensitive and follows otherwise regular shell matching. |
+| `pattern` | `const: @char` | the glob pattern against which the hostname is matched. The match is case insensitive and follows otherwise regular shell matching. |
 | `vhost` | `@struct_evhttp` | the virtual host to add the regular http server. |
 
 **LMX result type:** `int`.
@@ -11191,7 +11191,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_add_virtual_host ( struct evhttp * http , const 
 
 **Result:** 0 on success, -1 on failure
 
-**Call shape [`evhttp_add_virtual_host`](../net.lm2#L14395):**
+**Call shape [`evhttp_add_virtual_host`](../net.lm2#L14227):**
 
 ```lm2
 net\event\libevent\evhttp_add_virtual_host(input_http input_pattern input_vhost)
@@ -11217,7 +11217,7 @@ see: evhttp_remove_virtual_host()
 
 **C implementation:** [http.c:3940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3940)
 
-Source: [http.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L301) · [http.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L324)
+Source: [http.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-301) · [LMX adapter: net.lm2:14215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14215) · [http.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-324) · [LMX adapter: net.lm2:14215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14215)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11242,7 +11242,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_bind_listener ( struct 
 
 **Native result:** `struct evhttp_bound_socket *`.
 
-**Call shape [`evhttp_bind_listener`](../net.lm2#L14552):**
+**Call shape [`evhttp_bind_listener`](../net.lm2#L14384):**
 
 ```lm2
 net\event\libevent\evhttp_bind_listener(input_http input_listener)
@@ -11250,7 +11250,7 @@ net\event\libevent\evhttp_bind_listener(input_http input_listener)
 
 **C implementation:** [http.c:3794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3794)
 
-Source: [http.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L149) · [http.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L155)
+Source: [http.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-149) · [LMX adapter: net.lm2:14375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14375) · [http.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-155) · [LMX adapter: net.lm2:14375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14375)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11265,7 +11265,7 @@ Binds an HTTP server on the specified address and port.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `http` | `@struct_evhttp` | a pointer to an evhttp object |
-| `address` | `const_char_ptr` | a string containing the IP address to listen(2) on |
+| `address` | `const: @char` | a string containing the IP address to listen(2) on |
 | `port` | `ev_uint16_t` | the port number to listen on |
 
 **LMX result type:** `int`.
@@ -11276,7 +11276,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_bind_socket ( struct evhttp * http , const char 
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evhttp_bind_socket`](../net.lm2#L14344):**
+**Call shape [`evhttp_bind_socket`](../net.lm2#L14176):**
 
 ```lm2
 net\event\libevent\evhttp_bind_socket(input_http input_address input_port)
@@ -11294,7 +11294,7 @@ see: evhttp_accept_socket()
 
 **C implementation:** [http.c:3711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3711)
 
-Source: [http.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L88) · [http.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L101)
+Source: [http.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-88) · [LMX adapter: net.lm2:14165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14165) · [http.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-101) · [LMX adapter: net.lm2:14165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14165)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11309,7 +11309,7 @@ Like evhttp_bind_socket(), but returns a handle for referencing the socket.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `http` | `@struct_evhttp` | a pointer to an evhttp object |
-| `address` | `const_char_ptr` | a string containing the IP address to listen(2) on |
+| `address` | `const: @char` | a string containing the IP address to listen(2) on |
 | `port` | `ev_uint16_t` | the port number to listen on |
 
 **LMX result type:** `@struct_evhttp_bound_socket`.
@@ -11320,7 +11320,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_bind_socket_with_handle
 
 **Result:** Handle for the socket on success, NULL on failure.
 
-**Call shape [`evhttp_bind_socket_with_handle`](../net.lm2#L14359):**
+**Call shape [`evhttp_bind_socket_with_handle`](../net.lm2#L14191):**
 
 ```lm2
 net\event\libevent\evhttp_bind_socket_with_handle(input_http input_address input_port)
@@ -11337,7 +11337,7 @@ see: evhttp_bind_socket(), evhttp_del_accept_socket()
 
 **C implementation:** [http.c:3721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3721)
 
-Source: [http.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L103) · [http.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L115)
+Source: [http.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-103) · [LMX adapter: net.lm2:14180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14180) · [http.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-115) · [LMX adapter: net.lm2:14180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14180)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11361,7 +11361,7 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t evhttp_bound_socket_get_fd ( struct evhttp_
 
 **Result:** the file descriptor used by the bound socket
 
-**Call shape [`evhttp_bound_socket_get_fd`](../net.lm2#L16333):**
+**Call shape [`evhttp_bound_socket_get_fd`](../net.lm2#L16192):**
 
 ```lm2
 net\event\libevent\evhttp_bound_socket_get_fd(input_bound_socket)
@@ -11376,7 +11376,7 @@ see: evhttp_bind_socket_with_handle(), evhttp_accept_socket_with_handle()
 
 **C implementation:** [http.c:3810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3810)
 
-Source: [http.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L197) · [http.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L205)
+Source: [http.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-197) · [LMX adapter: net.lm2:16185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16185) · [http.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-205) · [LMX adapter: net.lm2:16185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16185)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11400,7 +11400,7 @@ EVENT2_EXPORT_SYMBOL struct evconnlistener * evhttp_bound_socket_get_listener ( 
 
 **Native result:** `struct evconnlistener *`.
 
-**Call shape [`evhttp_bound_socket_get_listener`](../net.lm2#L16343):**
+**Call shape [`evhttp_bound_socket_get_listener`](../net.lm2#L16202):**
 
 ```lm2
 net\event\libevent\evhttp_bound_socket_get_listener(input_bound)
@@ -11408,7 +11408,7 @@ net\event\libevent\evhttp_bound_socket_get_listener(input_bound)
 
 **C implementation:** [http.c:3816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3816)
 
-Source: [http.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L157) · [http.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L161)
+Source: [http.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-157) · [LMX adapter: net.lm2:16196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16196) · [http.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-161) · [LMX adapter: net.lm2:16196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16196)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11430,7 +11430,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_cancel_request ( struct evhttp_request * req )
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_cancel_request`](../net.lm2#L16475):**
+**Call shape [`evhttp_cancel_request`](../net.lm2#L16334):**
 
 ```lm2
 net\event\libevent\evhttp_cancel_request(input_req)
@@ -11451,7 +11451,7 @@ may be canceled reentrantly from its chunked callback.
 
 **C implementation:** [http.c:2870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2870)
 
-Source: [http.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L796) · [http.h:810](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L810)
+Source: [http.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-796) · [LMX adapter: net.lm2:16329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16329) · [http.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-810) · [LMX adapter: net.lm2:16329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16329)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11473,7 +11473,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_clear_headers ( struct evkeyvalq * headers )
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_clear_headers`](../net.lm2#L16513):**
+**Call shape [`evhttp_clear_headers`](../net.lm2#L16372):**
 
 ```lm2
 net\event\libevent\evhttp_clear_headers(input_headers)
@@ -11481,7 +11481,7 @@ net\event\libevent\evhttp_clear_headers(input_headers)
 
 **C implementation:** [http.c:1947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1947)
 
-Source: [http.h:889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L889) · [http.h:895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L895)
+Source: [http.h:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-889) · [LMX adapter: net.lm2:16367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16367) · [http.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-895) · [LMX adapter: net.lm2:16367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16367)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11498,7 +11498,7 @@ Create and return a connection object that can be used to for making HTTP reques
 | `base` | `@struct_event_base` | the event_base to use for handling the connection |
 | `dnsbase` | `@struct_evdns_base` | the dns_base to use for resolving host names; if not specified host name resolution will block. |
 | `bev` | `@struct_bufferevent` | a bufferevent to use for connecting to the server; if NULL, a socket-based bufferevent will be created.  This buffrevent will be freed when the connection closes.  It must have no fd set on it. |
-| `address` | `const_char_ptr` | the address to which to connect |
+| `address` | `const: @char` | the address to which to connect |
 | `port` | `ev_uint16_t` | the port to connect to |
 
 **LMX result type:** `@struct_evhttp_connection`.
@@ -11510,7 +11510,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_base_buffereve
 **Result:** an evhttp_connection object that can be used for making requests or
 NULL on error
 
-**Call shape [`evhttp_connection_base_bufferevent_new`](../net.lm2#L13879):**
+**Call shape [`evhttp_connection_base_bufferevent_new`](../net.lm2#L13708):**
 
 ```lm2
 net\event\libevent\evhttp_connection_base_bufferevent_new(input_base input_dnsbase input_bev input_address input_port)
@@ -11518,7 +11518,7 @@ net\event\libevent\evhttp_connection_base_bufferevent_new(input_base input_dnsba
 
 **C implementation:** [http.c:2545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2545)
 
-Source: [http.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L507) · [http.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L524)
+Source: [http.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-507) · [LMX adapter: net.lm2:13689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13689) · [http.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-524) · [LMX adapter: net.lm2:13689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13689)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11534,7 +11534,7 @@ Create and return a connection object that can be used to for making HTTP reques
 |---|---|---|
 | `base` | `@struct_event_base` | the event_base to use for handling the connection |
 | `dnsbase` | `@struct_evdns_base` | the dns_base to use for resolving host names; if not specified host name resolution will block. |
-| `address` | `const_char_ptr` | the address to which to connect |
+| `address` | `const: @char` | the address to which to connect |
 | `port` | `ev_uint16_t` | the port to connect to |
 
 **LMX result type:** `@struct_evhttp_connection`.
@@ -11546,7 +11546,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_base_new ( str
 **Result:** an evhttp_connection object that can be used for making requests or
 NULL on error
 
-**Call shape [`evhttp_connection_base_new`](../net.lm2#L13855):**
+**Call shape [`evhttp_connection_base_new`](../net.lm2#L13684):**
 
 ```lm2
 net\event\libevent\evhttp_connection_base_new(input_base input_dnsbase input_address input_port)
@@ -11554,7 +11554,7 @@ net\event\libevent\evhttp_connection_base_new(input_base input_dnsbase input_add
 
 **C implementation:** [http.c:2621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2621)
 
-Source: [http.h:631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L631) · [http.h:645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L645)
+Source: [http.h:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-631) · [LMX adapter: net.lm2:13669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13669) · [http.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-645) · [LMX adapter: net.lm2:13669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13669)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11576,7 +11576,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_free ( struct evhttp_connection * ev
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_free`](../net.lm2#L16385):**
+**Call shape [`evhttp_connection_free`](../net.lm2#L16244):**
 
 ```lm2
 net\event\libevent\evhttp_connection_free(input_evcon)
@@ -11591,7 +11591,7 @@ Clean up a connection object
 
 **C implementation:** [http.c:1230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1230)
 
-Source: [http.c:1225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L1225) · [http.h:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L712) · [http.h:714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L714)
+Source: [http.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1225) · [http.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-712) · [LMX adapter: net.lm2:16239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16239) · [http.h:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-714) · [LMX adapter: net.lm2:16239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16239)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11613,7 +11613,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_free_on_completion ( struct evhttp_c
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_free_on_completion`](../net.lm2#L16391):**
+**Call shape [`evhttp_connection_free_on_completion`](../net.lm2#L16250):**
 
 ```lm2
 net\event\libevent\evhttp_connection_free_on_completion(input_evcon)
@@ -11629,7 +11629,7 @@ the last request has completed or failed.
 
 **C implementation:** [http.c:1288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1288)
 
-Source: [http.h:716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L716) · [http.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L722)
+Source: [http.h:716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-716) · [LMX adapter: net.lm2:16239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16239) · [http.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-722) · [LMX adapter: net.lm2:16239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16239)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11645,7 +11645,7 @@ Get the remote address associated with this connection. extracted from getpeerna
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP connection managed by libevent. † |
 
-**LMX result type:** `@const_struct_sockaddr`.
+**LMX result type:** `const: @struct_sockaddr`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const struct sockaddr * evhttp_connection_get_addr ( struct evhttp_connection * evcon )
@@ -11655,7 +11655,7 @@ EVENT2_EXPORT_SYMBOL const struct sockaddr * evhttp_connection_get_addr ( struct
 or connection is not connected,
 otherwise it return pointer to struct sockaddr_storage
 
-**Call shape [`evhttp_connection_get_addr`](../net.lm2#L16356):**
+**Call shape [`evhttp_connection_get_addr`](../net.lm2#L16215):**
 
 ```lm2
 net\event\libevent\evhttp_connection_get_addr(input_evcon)
@@ -11663,7 +11663,7 @@ net\event\libevent\evhttp_connection_get_addr(input_evcon)
 
 **C implementation:** [http.c:2724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2724)
 
-Source: [http.h:768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L768) · [http.h:776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L776)
+Source: [http.h:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-768) · [LMX adapter: net.lm2:16207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16207) · [http.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-776) · [LMX adapter: net.lm2:16207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16207)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11687,7 +11687,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * evhttp_connection_get_base ( struct evh
 
 **Native result:** `struct event_base *`.
 
-**Call shape [`evhttp_connection_get_base`](../net.lm2#L16401):**
+**Call shape [`evhttp_connection_get_base`](../net.lm2#L16260):**
 
 ```lm2
 net\event\libevent\evhttp_connection_get_base(input_req)
@@ -11695,7 +11695,7 @@ net\event\libevent\evhttp_connection_get_base(input_req)
 
 **C implementation:** [http.c:4247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4247)
 
-Source: [http.h:698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L698) · [http.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L702)
+Source: [http.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-698) · [LMX adapter: net.lm2:16254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16254) · [http.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-702) · [LMX adapter: net.lm2:16254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16254)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11719,7 +11719,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * evhttp_connection_get_bufferevent ( st
 
 **Native result:** `struct bufferevent *`.
 
-**Call shape [`evhttp_connection_get_bufferevent`](../net.lm2#L16366):**
+**Call shape [`evhttp_connection_get_bufferevent`](../net.lm2#L16225):**
 
 ```lm2
 net\event\libevent\evhttp_connection_get_bufferevent(input_evcon)
@@ -11727,7 +11727,7 @@ net\event\libevent\evhttp_connection_get_bufferevent(input_evcon)
 
 **C implementation:** [http.c:2609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2609)
 
-Source: [http.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L527) · [http.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L531)
+Source: [http.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-527) · [LMX adapter: net.lm2:16219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16219) · [http.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-531) · [LMX adapter: net.lm2:16219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16219)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11751,7 +11751,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_get_peer ( struct evhttp_connection 
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_get_peer`](../net.lm2#L14253):**
+**Call shape [`evhttp_connection_get_peer`](../net.lm2#L14085):**
 
 ```lm2
 net\event\libevent\evhttp_connection_get_peer(input_evcon input_address input_port)
@@ -11759,7 +11759,7 @@ net\event\libevent\evhttp_connection_get_peer(input_evcon input_address input_po
 
 **C implementation:** [http.c:2716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2716)
 
-Source: [http.h:763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L763) · [http.h:765](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L765)
+Source: [http.h:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-763) · [LMX adapter: net.lm2:14076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14076) · [http.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-765) · [LMX adapter: net.lm2:14076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14076)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11783,7 +11783,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_connection_get_server ( struct evhtt
 
 **Native result:** `struct evhttp *`.
 
-**Call shape [`evhttp_connection_get_server`](../net.lm2#L16376):**
+**Call shape [`evhttp_connection_get_server`](../net.lm2#L16235):**
 
 ```lm2
 net\event\libevent\evhttp_connection_get_server(input_evcon)
@@ -11791,7 +11791,7 @@ net\event\libevent\evhttp_connection_get_server(input_evcon)
 
 **C implementation:** [http.c:2615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2615)
 
-Source: [http.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L533) · [http.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L537)
+Source: [http.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-533) · [LMX adapter: net.lm2:16229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16229) · [http.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-537) · [LMX adapter: net.lm2:16229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16229)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11805,7 +11805,7 @@ A connection object that can be used to for making HTTP requests. The connection
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `address` | `const_char_ptr` | Remote host/address for the HTTP connection. † |
+| `address` | `const: @char` | Remote host/address for the HTTP connection. † |
 | `port` | `ev_uint16_t` | Network port number for the endpoint. † |
 
 **LMX result type:** `@struct_evhttp_connection`.
@@ -11816,7 +11816,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_new ( const ch
 
 **Native result:** `struct evhttp_connection *`.
 
-**Call shape [`evhttp_connection_new`](../net.lm2#L11249):**
+**Call shape [`evhttp_connection_new`](../net.lm2#L11067):**
 
 ```lm2
 net\event\libevent\evhttp_connection_new(input_address input_port)
@@ -11839,7 +11839,7 @@ deprecated: It does not allow an event base to be specified
 
 **C implementation:** [http.c:2539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2539)
 
-Source: [http.c:2528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L2528) · [http_compat.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http_compat.h#L65) · [http_compat.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http_compat.h#L73)
+Source: [http.c:2528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2528) · [http_compat.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=en#line-65) · [LMX adapter: net.lm2:11058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11058) · [http_compat.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=en#line-73) · [LMX adapter: net.lm2:11058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11058)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11862,7 +11862,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_base ( struct evhttp_connection 
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_set_base`](../net.lm2#L14266):**
+**Call shape [`evhttp_connection_set_base`](../net.lm2#L14098):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_base(input_evcon input_base)
@@ -11877,7 +11877,7 @@ deprecated: XXXX Why?
 
 **C implementation:** [http.c:2650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2650)
 
-Source: [http_compat.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http_compat.h#L76) · [http_compat.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http_compat.h#L83)
+Source: [http_compat.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=en#line-76) · [LMX adapter: net.lm2:14090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14090) · [http_compat.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=en#line-83) · [LMX adapter: net.lm2:14090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14090)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11901,7 +11901,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_closecb ( struct evhttp_connecti
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_set_closecb`](../net.lm2#L14171):**
+**Call shape [`evhttp_connection_set_closecb`](../net.lm2#L14001):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_closecb(input_evcon input_arg2 input_arg3)
@@ -11909,7 +11909,7 @@ net\event\libevent\evhttp_connection_set_closecb(input_evcon input_arg2 input_ar
 
 **C implementation:** [http.c:2708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2708)
 
-Source: [http.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L758) · [http.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L760) · [http.c:2708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L2708)
+Source: [http.h:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-758) · [LMX adapter: net.lm2:13992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13992) · [http.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-760) · [LMX adapter: net.lm2:13992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13992) · [http.c:2708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2708)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11932,7 +11932,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_family ( struct evhttp_connectio
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_set_family`](../net.lm2#L14183):**
+**Call shape [`evhttp_connection_set_family`](../net.lm2#L14013):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_family(input_evcon input_family)
@@ -11940,7 +11940,7 @@ net\event\libevent\evhttp_connection_set_family(input_evcon input_family)
 
 **C implementation:** [http.c:2627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2627)
 
-Source: [http.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L649) · [http.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L653)
+Source: [http.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-649) · [LMX adapter: net.lm2:14006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14006) · [http.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-653) · [LMX adapter: net.lm2:14006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14006)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11966,7 +11966,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_connection_set_flags ( struct evhttp_connection 
 **Result:** 0 on success, otherwise non zero (for example if flag doesn't
 supported).
 
-**Call shape [`evhttp_connection_set_flags`](../net.lm2#L14196):**
+**Call shape [`evhttp_connection_set_flags`](../net.lm2#L14026):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_flags(input_evcon input_flags)
@@ -11981,7 +11981,7 @@ see: EVHTTP_CON_*
 
 **C implementation:** [http.c:2633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2633)
 
-Source: [http.h:666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L666) · [http.h:674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L674)
+Source: [http.h:666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-666) · [LMX adapter: net.lm2:14017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14017) · [http.h:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-674) · [LMX adapter: net.lm2:14017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14017)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -11996,7 +11996,7 @@ Sets the delay before retrying requests on this connection. This is only used if
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP connection managed by libevent. † |
-| `tv` | `@const_struct_timeval` | Timeval interval for the connection timeout or initial retry delay selected by this operation. † |
+| `tv` | `const: @struct_timeval` | Timeval interval for the connection timeout or initial retry delay selected by this operation. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_initial_retry_tv ( struct evhttp_connection * evcon , const struct timeval * tv )
@@ -12004,7 +12004,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_initial_retry_tv ( struct evhttp
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_set_initial_retry_tv`](../net.lm2#L14232):**
+**Call shape [`evhttp_connection_set_initial_retry_tv`](../net.lm2#L14063):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_initial_retry_tv(input_evcon input_tv)
@@ -12012,7 +12012,7 @@ net\event\libevent\evhttp_connection_set_initial_retry_tv(input_evcon input_tv)
 
 **C implementation:** [http.c:2689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2689)
 
-Source: [http.h:745](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L745) · [http.h:750](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L750)
+Source: [http.h:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-745) · [LMX adapter: net.lm2:14053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14053) · [http.h:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-750) · [LMX adapter: net.lm2:14053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14053)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12027,7 +12027,7 @@ sets the ip address from which http connections are made
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP connection managed by libevent. † |
-| `address` | `const_char_ptr` | Local source address used when opening the HTTP connection. † |
+| `address` | `const: @char` | Local source address used when opening the HTTP connection. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_local_address ( struct evhttp_connection * evcon , const char * address )
@@ -12035,7 +12035,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_local_address ( struct evhttp_co
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_set_local_address`](../net.lm2#L14124):**
+**Call shape [`evhttp_connection_set_local_address`](../net.lm2#L13954):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_local_address(input_evcon input_address)
@@ -12043,7 +12043,7 @@ net\event\libevent\evhttp_connection_set_local_address(input_evcon input_address
 
 **C implementation:** [http.c:1293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1293)
 
-Source: [http.h:724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L724) · [http.h:726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L726)
+Source: [http.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-724) · [LMX adapter: net.lm2:13947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13947) · [http.h:726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-726) · [LMX adapter: net.lm2:13947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13947)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12066,7 +12066,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_local_port ( struct evhttp_conne
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_set_local_port`](../net.lm2#L14157):**
+**Call shape [`evhttp_connection_set_local_port`](../net.lm2#L13987):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_local_port(input_evcon input_port)
@@ -12074,7 +12074,7 @@ net\event\libevent\evhttp_connection_set_local_port(input_evcon input_port)
 
 **C implementation:** [http.c:1304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1304)
 
-Source: [http.h:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L729) · [http.h:731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L731)
+Source: [http.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-729) · [LMX adapter: net.lm2:13980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13980) · [http.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-731) · [LMX adapter: net.lm2:13980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13980)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12095,7 +12095,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_max_body_size ( struct evhttp_co
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_set_max_body_size`](../net.lm2#L14135):**
+**Call shape [`evhttp_connection_set_max_body_size`](../net.lm2#L13965):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_max_body_size(input_evcon input_new_max_body_size)
@@ -12103,7 +12103,7 @@ net\event\libevent\evhttp_connection_set_max_body_size(input_evcon input_new_max
 
 **C implementation:** [http.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-652)
 
-Source: [http.h:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L709)
+Source: [http.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-709) · [LMX adapter: net.lm2:13959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13959)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12124,7 +12124,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_max_headers_size ( struct evhttp
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_set_max_headers_size`](../net.lm2#L14145):**
+**Call shape [`evhttp_connection_set_max_headers_size`](../net.lm2#L13975):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_max_headers_size(input_evcon input_new_max_headers_size)
@@ -12132,7 +12132,7 @@ net\event\libevent\evhttp_connection_set_max_headers_size(input_evcon input_new_
 
 **C implementation:** [http.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-643)
 
-Source: [http.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L705)
+Source: [http.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-705) · [LMX adapter: net.lm2:13969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-13969)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12155,7 +12155,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_retries ( struct evhttp_connecti
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_set_retries`](../net.lm2#L14207):**
+**Call shape [`evhttp_connection_set_retries`](../net.lm2#L14037):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_retries(input_evcon input_retry_max)
@@ -12163,7 +12163,7 @@ net\event\libevent\evhttp_connection_set_retries(input_evcon input_retry_max)
 
 **C implementation:** [http.c:2701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2701)
 
-Source: [http.h:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L753) · [http.h:755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L755)
+Source: [http.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-753) · [LMX adapter: net.lm2:14030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14030) · [http.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-755) · [LMX adapter: net.lm2:14030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14030)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12186,7 +12186,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_timeout ( struct evhttp_connecti
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_set_timeout`](../net.lm2#L14218):**
+**Call shape [`evhttp_connection_set_timeout`](../net.lm2#L14048):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_timeout(input_evcon input_timeout_in_secs)
@@ -12194,7 +12194,7 @@ net\event\libevent\evhttp_connection_set_timeout(input_evcon input_timeout_in_se
 
 **C implementation:** [http.c:2660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2660)
 
-Source: [http.h:734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L734) · [http.h:736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L736)
+Source: [http.h:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-734) · [LMX adapter: net.lm2:14041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14041) · [http.h:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-736) · [LMX adapter: net.lm2:14041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14041)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12209,7 +12209,7 @@ Sets the timeout for events related to this connection. Takes a struct timeval.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `evcon` | `@struct_evhttp_connection` | HTTP connection managed by libevent. † |
-| `tv` | `@const_struct_timeval` | Timeval interval for the connection timeout or initial retry delay selected by this operation. † |
+| `tv` | `const: @struct_timeval` | Timeval interval for the connection timeout or initial retry delay selected by this operation. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_timeout_tv ( struct evhttp_connection * evcon , const struct timeval * tv )
@@ -12217,7 +12217,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_timeout_tv ( struct evhttp_conne
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_connection_set_timeout_tv`](../net.lm2#L14239):**
+**Call shape [`evhttp_connection_set_timeout_tv`](../net.lm2#L14071):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_timeout_tv(input_evcon input_tv)
@@ -12225,7 +12225,7 @@ net\event\libevent\evhttp_connection_set_timeout_tv(input_evcon input_tv)
 
 **C implementation:** [http.c:2674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2674)
 
-Source: [http.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L739) · [http.h:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L742)
+Source: [http.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-739) · [LMX adapter: net.lm2:14053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14053) · [http.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-742) · [LMX adapter: net.lm2:14053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14053)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12239,7 +12239,7 @@ Helper function to sort of decode a URI-encoded string. Unlike evhttp_uridecode,
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `uri` | `const_char_ptr` | an encoded URI |
+| `uri` | `const: @char` | an encoded URI |
 
 **LMX result type:** `@char`.
 
@@ -12249,7 +12249,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_decode_uri ( const char * uri )
 
 **Result:** a newly allocated unencoded URI or NULL on failure
 
-**Call shape [`evhttp_decode_uri`](../net.lm2#L10061):**
+**Call shape [`evhttp_decode_uri`](../net.lm2#L10067):**
 
 ```lm2
 net\event\libevent\evhttp_decode_uri(input_uri)
@@ -12269,7 +12269,7 @@ evhttp_uridecode instead.
 
 **C implementation:** [http.c:3371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3371)
 
-Source: [http.c:3369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L3369) · [http.h:931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L931) · [http.h:946](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L946)
+Source: [http.c:3369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3369) · [http.h:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-931) · [LMX adapter: net.lm2:10058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10058) · [http.h:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-946) · [LMX adapter: net.lm2:10058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10058)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12292,7 +12292,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_del_accept_socket ( struct evhttp * http , stru
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_del_accept_socket`](../net.lm2#L14564):**
+**Call shape [`evhttp_del_accept_socket`](../net.lm2#L14396):**
 
 ```lm2
 net\event\libevent\evhttp_del_accept_socket(input_http input_bound_socket)
@@ -12317,7 +12317,7 @@ see: evhttp_bind_socket_with_handle(), evhttp_accept_socket_with_handle()
 
 **C implementation:** [http.c:3822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3822)
 
-Source: [http.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L177) · [http.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L195)
+Source: [http.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-177) · [LMX adapter: net.lm2:14389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14389) · [http.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-195) · [LMX adapter: net.lm2:14389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14389)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12332,7 +12332,7 @@ Removes the callback for a specified URI
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@struct_evhttp` | HTTP server instance managed by libevent. † |
-| `arg2` | `const_char_ptr` | URI or URL identifying the resource used by the operation. † |
+| `arg2` | `const: @char` | URI or URL identifying the resource used by the operation. † |
 
 **LMX result type:** `int`.
 
@@ -12342,7 +12342,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_del_cb ( struct evhttp * , const char * )
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_del_cb`](../net.lm2#L14297):**
+**Call shape [`evhttp_del_cb`](../net.lm2#L14129):**
 
 ```lm2
 net\event\libevent\evhttp_del_cb(input_arg1 input_arg2)
@@ -12350,7 +12350,7 @@ net\event\libevent\evhttp_del_cb(input_arg1 input_arg2)
 
 **C implementation:** [http.c:4106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4106)
 
-Source: [http.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L264) · [http.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L266) · [http.c:4106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4106)
+Source: [http.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-264) · [LMX adapter: net.lm2:14121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14121) · [http.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-266) · [LMX adapter: net.lm2:14121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14121) · [http.c:4106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4106)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12364,7 +12364,7 @@ Helper function to encode a string for inclusion in a URI. All characters are re
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | an unencoded string |
+| `str` | `const: @char` | an unencoded string |
 
 **LMX result type:** `@char`.
 
@@ -12374,7 +12374,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_encode_uri ( const char * str )
 
 **Result:** a newly allocated URI-encoded string or NULL on failure
 
-**Call shape [`evhttp_encode_uri`](../net.lm2#L10048):**
+**Call shape [`evhttp_encode_uri`](../net.lm2#L10054):**
 
 ```lm2
 net\event\libevent\evhttp_encode_uri(input_str)
@@ -12389,7 +12389,7 @@ The returned string must be freed by the caller.
 
 **C implementation:** [http.c:3326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3326)
 
-Source: [http.h:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L900) · [http.h:912](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L912)
+Source: [http.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-900) · [LMX adapter: net.lm2:10045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10045) · [http.h:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-912) · [LMX adapter: net.lm2:10045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10045)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12403,10 +12403,10 @@ Finds the value belonging to a header.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `headers` | `@const_struct_evkeyvalq` | the evkeyvalq object in which to find the header |
-| `key` | `const_char_ptr` | the name of the header to find |
+| `headers` | `const: @struct_evkeyvalq` | the evkeyvalq object in which to find the header |
+| `key` | `const: @char` | the name of the header to find |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_find_header ( const struct evkeyvalq * headers , const char * key )
@@ -12415,7 +12415,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_find_header ( const struct evkeyvalq * 
 **Result:** a pointer to the value for the header or NULL if the header
 could not be found.
 
-**Call shape [`evhttp_find_header`](../net.lm2#L11744):**
+**Call shape [`evhttp_find_header`](../net.lm2#L11562):**
 
 ```lm2
 net\event\libevent\evhttp_find_header(input_headers input_key)
@@ -12430,7 +12430,7 @@ see: evhttp_add_header(), evhttp_remove_header()
 
 **C implementation:** [http.c:1908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1908)
 
-Source: [http.h:853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L853) · [http.h:863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L863)
+Source: [http.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-853) · [LMX adapter: net.lm2:11553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11553) · [http.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-863) · [LMX adapter: net.lm2:11553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11553)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12454,7 +12454,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_foreach_bound_socket ( struct evhttp * http , e
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_foreach_bound_socket`](../net.lm2#L14538):**
+**Call shape [`evhttp_foreach_bound_socket`](../net.lm2#L14370):**
 
 ```lm2
 net\event\libevent\evhttp_foreach_bound_socket(input_http input_function input_argument)
@@ -12462,7 +12462,7 @@ net\event\libevent\evhttp_foreach_bound_socket(input_http input_function input_a
 
 **C implementation:** [http.c:3760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3760)
 
-Source: [http.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L164) · [http.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L175)
+Source: [http.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-164) · [LMX adapter: net.lm2:14360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14360) · [http.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-175) · [LMX adapter: net.lm2:14360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14360)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12484,7 +12484,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_free ( struct evhttp * http )
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_free`](../net.lm2#L16297):**
+**Call shape [`evhttp_free`](../net.lm2#L16156):**
 
 ```lm2
 net\event\libevent\evhttp_free(input_http)
@@ -12501,7 +12501,7 @@ see: evhttp_start()
 
 **C implementation:** [http.c:3893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3893)
 
-Source: [http.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L207) · [http.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L216)
+Source: [http.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-207) · [LMX adapter: net.lm2:16151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16151) · [http.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-216) · [LMX adapter: net.lm2:16151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16151)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12515,7 +12515,7 @@ Escape HTML character entities in a string.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `html` | `const_char_ptr` | an unescaped HTML string |
+| `html` | `const: @char` | an unescaped HTML string |
 
 **LMX result type:** `@char`.
 
@@ -12525,7 +12525,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_htmlescape ( const char * html )
 
 **Result:** an escaped HTML string or NULL on error
 
-**Call shape [`evhttp_htmlescape`](../net.lm2#L10001):**
+**Call shape [`evhttp_htmlescape`](../net.lm2#L10007):**
 
 ```lm2
 net\event\libevent\evhttp_htmlescape(input_html)
@@ -12548,7 +12548,7 @@ The returned string needs to be freed by the caller.
 
 **C implementation:** [http.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-270)
 
-Source: [http.c:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L262) · [http.h:1009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1009) · [http.h:1021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1021)
+Source: [http.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-262) · [http.h:1009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1009) · [LMX adapter: net.lm2:10000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10000) · [http.h:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1021) · [LMX adapter: net.lm2:10000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10000)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12565,7 +12565,7 @@ Make an HTTP request over the specified connection.
 | `evcon` | `@struct_evhttp_connection` | the evhttp_connection object over which to send the request |
 | `req` | `@struct_evhttp_request` | the previously created and configured request object |
 | `type` | `enum_evhttp_cmd_type` | the request type EVHTTP_REQ_GET, EVHTTP_REQ_POST, etc. |
-| `uri` | `const_char_ptr` | the URI associated with the request |
+| `uri` | `const: @char` | the URI associated with the request |
 
 **LMX result type:** `int`.
 
@@ -12575,7 +12575,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_make_request ( struct evhttp_connection * evcon 
 
 **Result:** 0 on success, -1 on failure
 
-**Call shape [`evhttp_make_request`](../net.lm2#L14284):**
+**Call shape [`evhttp_make_request`](../net.lm2#L14116):**
 
 ```lm2
 net\event\libevent\evhttp_make_request(input_evcon input_req input_type input_uri)
@@ -12597,7 +12597,7 @@ see: evhttp_cancel_request()
 
 **C implementation:** [http.c:2814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2814)
 
-Source: [http.c:2807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L2807) · [http.h:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L778) · [http.h:792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L792)
+Source: [http.c:2807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2807) · [http.h:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-778) · [LMX adapter: net.lm2:14103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14103) · [http.h:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-792) · [LMX adapter: net.lm2:14103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14103)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12622,7 +12622,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_new ( struct event_base * base )
 **Result:** a pointer to a newly initialized evhttp server structure or NULL
 on error
 
-**Call shape [`evhttp_new`](../net.lm2#L16254):**
+**Call shape [`evhttp_new`](../net.lm2#L16113):**
 
 ```lm2
 net\event\libevent\evhttp_new(input_base)
@@ -12637,7 +12637,7 @@ see: evhttp_free()
 
 **C implementation:** [http.c:3860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3860)
 
-Source: [http.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L77) · [http.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L86)
+Source: [http.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-77) · [LMX adapter: net.lm2:16106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16106) · [http.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-86) · [LMX adapter: net.lm2:16106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16106)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12651,7 +12651,7 @@ Helper function to parse out arguments in a query.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `uri` | `const_char_ptr` | the request URI |
+| `uri` | `const: @char` | the request URI |
 | `headers` | `@struct_evkeyvalq` | the head of the evkeyval queue |
 
 **LMX result type:** `int`.
@@ -12662,7 +12662,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_parse_query ( const char * uri , struct evkeyval
 
 **Result:** 0 on success, -1 on failure
 
-**Call shape [`evhttp_parse_query`](../net.lm2#L11322):**
+**Call shape [`evhttp_parse_query`](../net.lm2#L11140):**
 
 ```lm2
 net\event\libevent\evhttp_parse_query(input_uri input_headers)
@@ -12687,7 +12687,7 @@ evhttp_uri_parse and evhttp_parse_query_str instead.
 
 **C implementation:** [http.c:3486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3486)
 
-Source: [http.h:967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L967) · [http.h:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L987)
+Source: [http.h:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-967) · [LMX adapter: net.lm2:11131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11131) · [http.h:987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-987) · [LMX adapter: net.lm2:11131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11131)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12701,7 +12701,7 @@ Helper function to parse out arguments from the query portion of an HTTP URI.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `uri` | `const_char_ptr` | URI or URL identifying the resource used by the operation. † |
+| `uri` | `const: @char` | URI or URL identifying the resource used by the operation. † |
 | `headers` | `@struct_evkeyvalq` | the head of the evkeyval queue |
 
 **LMX result type:** `int`.
@@ -12712,7 +12712,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_parse_query_str ( const char * uri , struct evke
 
 **Result:** 0 on success, -1 on failure
 
-**Call shape [`evhttp_parse_query_str`](../net.lm2#L11330):**
+**Call shape [`evhttp_parse_query_str`](../net.lm2#L11148):**
 
 ```lm2
 net\event\libevent\evhttp_parse_query_str(input_uri input_headers)
@@ -12734,7 +12734,7 @@ The second entry is: key="s", value="some thing"
 
 **C implementation:** [http.c:3491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3491)
 
-Source: [http.h:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L989) · [http.h:1007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1007)
+Source: [http.h:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-989) · [LMX adapter: net.lm2:11131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11131) · [http.h:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1007) · [LMX adapter: net.lm2:11131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11131)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12749,7 +12749,7 @@ Removes a header from a list of existing headers.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `headers` | `@struct_evkeyvalq` | the evkeyvalq object from which to remove a header |
-| `key` | `const_char_ptr` | the name of the header to remove |
+| `key` | `const: @char` | the name of the header to remove |
 
 **LMX result type:** `int`.
 
@@ -12759,7 +12759,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_remove_header ( struct evkeyvalq * headers , con
 
 **Result:** 0 if the header was removed, -1  otherwise.
 
-**Call shape [`evhttp_remove_header`](../net.lm2#L14825):**
+**Call shape [`evhttp_remove_header`](../net.lm2#L14657):**
 
 ```lm2
 net\event\libevent\evhttp_remove_header(input_headers input_key)
@@ -12777,7 +12777,7 @@ see: evhttp_find_header(), evhttp_add_header()
 
 **C implementation:** [http.c:1967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1967)
 
-Source: [http.c:1961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L1961) · [http.h:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L866) · [http.h:875](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L875)
+Source: [http.c:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1961) · [http.h:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-866) · [LMX adapter: net.lm2:14648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14648) · [http.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-875) · [LMX adapter: net.lm2:14648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14648)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12792,7 +12792,7 @@ Remove a server alias from an http object.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `http` | `@struct_evhttp` | the evhttp object |
-| `alias` | `const_char_ptr` | the alias to remove |
+| `alias` | `const: @char` | the alias to remove |
 
 **LMX result type:** `int`.
 
@@ -12802,7 +12802,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_remove_server_alias ( struct evhttp * http , con
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_remove_server_alias`](../net.lm2#L14316):**
+**Call shape [`evhttp_remove_server_alias`](../net.lm2#L14148):**
 
 ```lm2
 net\event\libevent\evhttp_remove_server_alias(input_http input_alias)
@@ -12817,7 +12817,7 @@ see: evhttp_add_server_alias()
 
 **C implementation:** [http.c:3992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3992)
 
-Source: [http.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L349) · [http.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L357)
+Source: [http.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-349) · [LMX adapter: net.lm2:14133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14133) · [http.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-357) · [LMX adapter: net.lm2:14133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14133)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12842,7 +12842,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_remove_virtual_host ( struct evhttp * http , str
 
 **Result:** 0 on success, -1 on failure
 
-**Call shape [`evhttp_remove_virtual_host`](../net.lm2#L16310):**
+**Call shape [`evhttp_remove_virtual_host`](../net.lm2#L16169):**
 
 ```lm2
 net\event\libevent\evhttp_remove_virtual_host(input_http input_vhost)
@@ -12857,7 +12857,7 @@ see: evhttp_add_virtual_host()
 
 **C implementation:** [http.c:3958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3958)
 
-Source: [http.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L327) · [http.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L336)
+Source: [http.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-327) · [LMX adapter: net.lm2:16160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16160) · [http.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-336) · [LMX adapter: net.lm2:16160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16160)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12879,7 +12879,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_free ( struct evhttp_request * req )
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_request_free`](../net.lm2#L16481):**
+**Call shape [`evhttp_request_free`](../net.lm2#L16340):**
 
 ```lm2
 net\event\libevent\evhttp_request_free(input_req)
@@ -12887,7 +12887,7 @@ net\event\libevent\evhttp_request_free(input_req)
 
 **C implementation:** [http.c:4195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4195)
 
-Source: [http.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L627) · [http.h:629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L629)
+Source: [http.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-627) · [LMX adapter: net.lm2:16329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16329) · [http.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-629) · [LMX adapter: net.lm2:16329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16329)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12901,7 +12901,7 @@ Returns the request command
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `req` | `@const_struct_evhttp_request` | HTTP request or response exchange handled by libevent. † |
+| `req` | `const: @struct_evhttp_request` | HTTP request or response exchange handled by libevent. † |
 
 **LMX result type:** `enum_evhttp_cmd_type`.
 
@@ -12911,7 +12911,7 @@ EVENT2_EXPORT_SYMBOL enum evhttp_cmd_type evhttp_request_get_command ( const str
 
 **Native result:** `enum evhttp_cmd_type`.
 
-**Call shape [`evhttp_request_get_command`](../net.lm2#L15527):**
+**Call shape [`evhttp_request_get_command`](../net.lm2#L15377):**
 
 ```lm2
 net\event\libevent\evhttp_request_get_command(input_req)
@@ -12919,7 +12919,7 @@ net\event\libevent\evhttp_request_get_command(input_req)
 
 **C implementation:** [http.c:4339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4339)
 
-Source: [http.h:823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L823) · [http.h:825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L825)
+Source: [http.h:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-823) · [LMX adapter: net.lm2:15371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15371) · [http.h:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-825) · [LMX adapter: net.lm2:15371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15371)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12943,7 +12943,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_request_get_connection ( 
 
 **Native result:** `struct evhttp_connection *`.
 
-**Call shape [`evhttp_request_get_connection`](../net.lm2#L16450):**
+**Call shape [`evhttp_request_get_connection`](../net.lm2#L16309):**
 
 ```lm2
 net\event\libevent\evhttp_request_get_connection(input_req)
@@ -12959,7 +12959,7 @@ evhttp_send_reply_end().
 
 **C implementation:** [http.c:4241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4241)
 
-Source: [http.h:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L689) · [http.h:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L696)
+Source: [http.h:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-689) · [LMX adapter: net.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16303) · [http.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-696) · [LMX adapter: net.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16303)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -12973,9 +12973,9 @@ Returns the request URI (parsed)
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `req` | `@const_struct_evhttp_request` | HTTP request or response exchange handled by libevent. † |
+| `req` | `const: @struct_evhttp_request` | HTTP request or response exchange handled by libevent. † |
 
-**LMX result type:** `@const_struct_evhttp_uri`.
+**LMX result type:** `const: @struct_evhttp_uri`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const struct evhttp_uri * evhttp_request_get_evhttp_uri ( const struct evhttp_request * req )
@@ -12983,7 +12983,7 @@ EVENT2_EXPORT_SYMBOL const struct evhttp_uri * evhttp_request_get_evhttp_uri ( c
 
 **Native result:** `const struct evhttp_uri *`.
 
-**Call shape [`evhttp_request_get_evhttp_uri`](../net.lm2#L15546):**
+**Call shape [`evhttp_request_get_evhttp_uri`](../net.lm2#L15396):**
 
 ```lm2
 net\event\libevent\evhttp_request_get_evhttp_uri(input_req)
@@ -12991,7 +12991,7 @@ net\event\libevent\evhttp_request_get_evhttp_uri(input_req)
 
 **C implementation:** [http.c:4293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4293)
 
-Source: [http.h:820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L820) · [http.h:822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L822)
+Source: [http.h:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-820) · [LMX adapter: net.lm2:15390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15390) · [http.h:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-822) · [LMX adapter: net.lm2:15390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13007,7 +13007,7 @@ Returns the host associated with the request. If a client sends an absolute URI,
 |---|---|---|
 | `req` | `@struct_evhttp_request` | HTTP request or response exchange handled by libevent. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_host ( struct evhttp_request * req )
@@ -13015,7 +13015,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_host ( struct evhttp_reques
 
 **Native result:** `const char *`.
 
-**Call shape [`evhttp_request_get_host`](../net.lm2#L16414):**
+**Call shape [`evhttp_request_get_host`](../net.lm2#L16273):**
 
 ```lm2
 net\event\libevent\evhttp_request_get_host(input_req)
@@ -13023,7 +13023,7 @@ net\event\libevent\evhttp_request_get_host(input_req)
 
 **C implementation:** [http.c:4301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4301)
 
-Source: [http.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L844) · [http.h:849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L849)
+Source: [http.h:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-844) · [LMX adapter: net.lm2:16265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16265) · [http.h:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-849) · [LMX adapter: net.lm2:16265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16265)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13047,7 +13047,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * evhttp_request_get_input_buffer ( struct 
 
 **Native result:** `struct evbuffer *`.
 
-**Call shape [`evhttp_request_get_input_buffer`](../net.lm2#L16434):**
+**Call shape [`evhttp_request_get_input_buffer`](../net.lm2#L16293):**
 
 ```lm2
 net\event\libevent\evhttp_request_get_input_buffer(input_req)
@@ -13055,7 +13055,7 @@ net\event\libevent\evhttp_request_get_input_buffer(input_req)
 
 **C implementation:** [http.c:4368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4368)
 
-Source: [http.c:4367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4367) · [http.h:838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L838) · [http.h:840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L840)
+Source: [http.c:4367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4367) · [http.h:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-838) · [LMX adapter: net.lm2:16287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16287) · [http.h:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-840) · [LMX adapter: net.lm2:16287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16287)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13079,7 +13079,7 @@ EVENT2_EXPORT_SYMBOL struct evkeyvalq * evhttp_request_get_input_headers ( struc
 
 **Native result:** `struct evkeyvalq *`.
 
-**Call shape [`evhttp_request_get_input_headers`](../net.lm2#L16460):**
+**Call shape [`evhttp_request_get_input_headers`](../net.lm2#L16319):**
 
 ```lm2
 net\event\libevent\evhttp_request_get_input_headers(input_req)
@@ -13087,7 +13087,7 @@ net\event\libevent\evhttp_request_get_input_headers(input_req)
 
 **C implementation:** [http.c:4356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4356)
 
-Source: [http.c:4355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4355) · [http.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L832) · [http.h:834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L834)
+Source: [http.c:4355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4355) · [http.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-832) · [LMX adapter: net.lm2:16313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16313) · [http.h:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-834) · [LMX adapter: net.lm2:16313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16313)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13111,7 +13111,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * evhttp_request_get_output_buffer ( struct
 
 **Native result:** `struct evbuffer *`.
 
-**Call shape [`evhttp_request_get_output_buffer`](../net.lm2#L16440):**
+**Call shape [`evhttp_request_get_output_buffer`](../net.lm2#L16299):**
 
 ```lm2
 net\event\libevent\evhttp_request_get_output_buffer(input_req)
@@ -13119,7 +13119,7 @@ net\event\libevent\evhttp_request_get_output_buffer(input_req)
 
 **C implementation:** [http.c:4374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4374)
 
-Source: [http.c:4373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4373) · [http.h:841](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L841) · [http.h:843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L843)
+Source: [http.c:4373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4373) · [http.h:841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-841) · [LMX adapter: net.lm2:16287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16287) · [http.h:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-843) · [LMX adapter: net.lm2:16287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16287)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13143,7 +13143,7 @@ EVENT2_EXPORT_SYMBOL struct evkeyvalq * evhttp_request_get_output_headers ( stru
 
 **Native result:** `struct evkeyvalq *`.
 
-**Call shape [`evhttp_request_get_output_headers`](../net.lm2#L16466):**
+**Call shape [`evhttp_request_get_output_headers`](../net.lm2#L16325):**
 
 ```lm2
 net\event\libevent\evhttp_request_get_output_headers(input_req)
@@ -13151,7 +13151,7 @@ net\event\libevent\evhttp_request_get_output_headers(input_req)
 
 **C implementation:** [http.c:4362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4362)
 
-Source: [http.c:4361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4361) · [http.h:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L835) · [http.h:837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L837)
+Source: [http.c:4361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4361) · [http.h:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-835) · [LMX adapter: net.lm2:16313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16313) · [http.h:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-837) · [LMX adapter: net.lm2:16313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16313)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13163,7 +13163,7 @@ Source: [http.c:4361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `req` | `@const_struct_evhttp_request` | HTTP request or response exchange handled by libevent. † |
+| `req` | `const: @struct_evhttp_request` | HTTP request or response exchange handled by libevent. † |
 
 **LMX result type:** `int`.
 
@@ -13173,7 +13173,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_request_get_response_code ( const struct evhttp_
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_request_get_response_code`](../net.lm2#L15536):**
+**Call shape [`evhttp_request_get_response_code`](../net.lm2#L15386):**
 
 ```lm2
 net\event\libevent\evhttp_request_get_response_code(input_req)
@@ -13181,7 +13181,7 @@ net\event\libevent\evhttp_request_get_response_code(input_req)
 
 **C implementation:** [http.c:4344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4344)
 
-Source: [http.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L828)
+Source: [http.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-828) · [LMX adapter: net.lm2:15381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15381)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13193,9 +13193,9 @@ Source: [http.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `req` | `@const_struct_evhttp_request` | HTTP request or response exchange handled by libevent. † |
+| `req` | `const: @struct_evhttp_request` | HTTP request or response exchange handled by libevent. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_response_code_line ( const struct evhttp_request * req )
@@ -13203,7 +13203,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_response_code_line ( const 
 
 **Native result:** `const char *`.
 
-**Call shape [`evhttp_request_get_response_code_line`](../net.lm2#L15511):**
+**Call shape [`evhttp_request_get_response_code_line`](../net.lm2#L15361):**
 
 ```lm2
 net\event\libevent\evhttp_request_get_response_code_line(input_req)
@@ -13211,7 +13211,7 @@ net\event\libevent\evhttp_request_get_response_code_line(input_req)
 
 **C implementation:** [http.c:4350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4350)
 
-Source: [http.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L830)
+Source: [http.h:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-830) · [LMX adapter: net.lm2:15356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15356)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13225,9 +13225,9 @@ Returns the request URI
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `req` | `@const_struct_evhttp_request` | HTTP request or response exchange handled by libevent. † |
+| `req` | `const: @struct_evhttp_request` | HTTP request or response exchange handled by libevent. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_uri ( const struct evhttp_request * req )
@@ -13235,7 +13235,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_uri ( const struct evhttp_r
 
 **Native result:** `const char *`.
 
-**Call shape [`evhttp_request_get_uri`](../net.lm2#L15517):**
+**Call shape [`evhttp_request_get_uri`](../net.lm2#L15367):**
 
 ```lm2
 net\event\libevent\evhttp_request_get_uri(input_req)
@@ -13250,7 +13250,7 @@ Allows for inspection of the request URI
 
 **C implementation:** [http.c:4286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4286)
 
-Source: [http.c:4281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4281) · [http.h:817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L817) · [http.h:819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L819)
+Source: [http.c:4281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4281) · [http.h:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-817) · [LMX adapter: net.lm2:15356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15356) · [http.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-819) · [LMX adapter: net.lm2:15356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15356)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13274,7 +13274,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_request_is_owned ( struct evhttp_request * req )
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_request_is_owned`](../net.lm2#L16424):**
+**Call shape [`evhttp_request_is_owned`](../net.lm2#L16283):**
 
 ```lm2
 net\event\libevent\evhttp_request_is_owned(input_req)
@@ -13296,7 +13296,7 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [http.c:4235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4235)
 
-Source: [http.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L685) · [http.h:687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L687)
+Source: [http.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-685) · [LMX adapter: net.lm2:16277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16277) · [http.h:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-687) · [LMX adapter: net.lm2:16277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16277)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13321,7 +13321,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_request * evhttp_request_new ( void ( * cb ) 
 
 **Native result:** `struct evhttp_request *`.
 
-**Call shape [`evhttp_request_new`](../net.lm2#L11403):**
+**Call shape [`evhttp_request_new`](../net.lm2#L11221):**
 
 ```lm2
 net\event\libevent\evhttp_request_new(input_cb input_arg)
@@ -13336,7 +13336,7 @@ Request related functions
 
 **C implementation:** [http.c:4145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4145)
 
-Source: [http.c:4140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4140) · [http.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L539) · [http.h:545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L545)
+Source: [http.c:4140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4140) · [http.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-539) · [LMX adapter: net.lm2:11212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11212) · [http.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-545) · [LMX adapter: net.lm2:11212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11212)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13358,7 +13358,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_own ( struct evhttp_request * req )
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_request_own`](../net.lm2#L16487):**
+**Call shape [`evhttp_request_own`](../net.lm2#L16346):**
 
 ```lm2
 net\event\libevent\evhttp_request_own(input_req)
@@ -13374,7 +13374,7 @@ evhttp_request_free() is explicitly called by the user.
 
 **C implementation:** [http.c:4229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4229)
 
-Source: [http.h:677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L677) · [http.h:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L683)
+Source: [http.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-677) · [LMX adapter: net.lm2:16329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16329) · [http.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-683) · [LMX adapter: net.lm2:16329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16329)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13397,7 +13397,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_set_chunked_cb ( struct evhttp_request 
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_request_set_chunked_cb`](../net.lm2#L14578):**
+**Call shape [`evhttp_request_set_chunked_cb`](../net.lm2#L14410):**
 
 ```lm2
 net\event\libevent\evhttp_request_set_chunked_cb(input_arg1 input_cb)
@@ -13405,7 +13405,7 @@ net\event\libevent\evhttp_request_set_chunked_cb(input_arg1 input_cb)
 
 **C implementation:** [http.c:4253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4253)
 
-Source: [http.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L548) · [http.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L556) · [http.c:4253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4253)
+Source: [http.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-548) · [LMX adapter: net.lm2:14401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14401) · [http.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-556) · [LMX adapter: net.lm2:14401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14401) · [http.c:4253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4253)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13428,7 +13428,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_set_error_cb ( struct evhttp_request * 
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_request_set_error_cb`](../net.lm2#L14590):**
+**Call shape [`evhttp_request_set_error_cb`](../net.lm2#L14422):**
 
 ```lm2
 net\event\libevent\evhttp_request_set_error_cb(input_arg1 input_arg2)
@@ -13446,7 +13446,7 @@ error callback is called before the regular callback.
 
 **C implementation:** [http.c:4267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4267)
 
-Source: [http.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L600) · [http.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L608) · [http.c:4267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4267)
+Source: [http.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-600) · [LMX adapter: net.lm2:14415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14415) · [http.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-608) · [LMX adapter: net.lm2:14415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14415) · [http.c:4267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4267)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13469,7 +13469,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_set_header_cb ( struct evhttp_request *
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_request_set_header_cb`](../net.lm2#L14603):**
+**Call shape [`evhttp_request_set_header_cb`](../net.lm2#L14435):**
 
 ```lm2
 net\event\libevent\evhttp_request_set_header_cb(input_arg1 input_cb)
@@ -13477,7 +13477,7 @@ net\event\libevent\evhttp_request_set_header_cb(input_arg1 input_cb)
 
 **C implementation:** [http.c:4260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4260)
 
-Source: [http.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L559) · [http.h:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L566) · [http.c:4260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4260)
+Source: [http.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-559) · [LMX adapter: net.lm2:14427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14427) · [http.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-566) · [LMX adapter: net.lm2:14427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14427) · [http.c:4260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4260)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13501,7 +13501,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_set_on_complete_cb ( struct evhttp_requ
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_request_set_on_complete_cb`](../net.lm2#L14618):**
+**Call shape [`evhttp_request_set_on_complete_cb`](../net.lm2#L14450):**
 
 ```lm2
 net\event\libevent\evhttp_request_set_on_complete_cb(input_req input_cb input_cb_arg)
@@ -13519,7 +13519,7 @@ request (ex: timing metrics).
 
 **C implementation:** [http.c:4274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4274)
 
-Source: [http.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L611) · [http.h:624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L624)
+Source: [http.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-611) · [LMX adapter: net.lm2:14440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14440) · [http.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-624) · [LMX adapter: net.lm2:14440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14440)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13535,7 +13535,7 @@ Send an HTML error message to the client.
 |---|---|---|
 | `req` | `@struct_evhttp_request` | a request object |
 | `error` | `int` | the HTTP error code |
-| `reason` | `const_char_ptr` | a brief explanation of the error.  If this is NULL, we'll just use the standard meaning of the error code. |
+| `reason` | `const: @char` | a brief explanation of the error.  If this is NULL, we'll just use the standard meaning of the error code. |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_send_error ( struct evhttp_request * req , int error , const char * reason )
@@ -13543,7 +13543,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_error ( struct evhttp_request * req , int 
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_send_error`](../net.lm2#L14646):**
+**Call shape [`evhttp_send_error`](../net.lm2#L14478):**
 
 ```lm2
 net\event\libevent\evhttp_send_error(input_req input_error input_reason)
@@ -13558,7 +13558,7 @@ Returns an error page.
 
 **C implementation:** [http.c:2967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2967)
 
-Source: [http.c:2962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L2962) · [http.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L392) · [http.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L401)
+Source: [http.c:2962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2962) · [http.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-392) · [LMX adapter: net.lm2:14468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14468) · [http.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-401) · [LMX adapter: net.lm2:14468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14468)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13574,7 +13574,7 @@ Send an HTML reply to the client.
 |---|---|---|
 | `req` | `@struct_evhttp_request` | a request object |
 | `code` | `int` | the HTTP response code to send |
-| `reason` | `const_char_ptr` | a brief message to send with the response code |
+| `reason` | `const: @char` | a brief message to send with the response code |
 | `databuf` | `@struct_evbuffer` | the body of the response |
 
 ```c
@@ -13583,7 +13583,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply ( struct evhttp_request * req , int 
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_send_reply`](../net.lm2#L14662):**
+**Call shape [`evhttp_send_reply`](../net.lm2#L14494):**
 
 ```lm2
 net\event\libevent\evhttp_send_reply(input_req input_code input_reason input_databuf)
@@ -13601,7 +13601,7 @@ necessary.
 
 **C implementation:** [http.c:3024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3024)
 
-Source: [http.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L404) · [http.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L418)
+Source: [http.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-404) · [LMX adapter: net.lm2:14483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14483) · [http.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-418) · [LMX adapter: net.lm2:14483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14483)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13624,7 +13624,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_chunk ( struct evhttp_request * req 
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_send_reply_chunk`](../net.lm2#L14674):**
+**Call shape [`evhttp_send_reply_chunk`](../net.lm2#L14506):**
 
 ```lm2
 net\event\libevent\evhttp_send_reply_chunk(input_req input_databuf)
@@ -13642,7 +13642,7 @@ if necessary.
 
 **C implementation:** [http.c:3087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3087)
 
-Source: [http.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L441) · [http.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L453)
+Source: [http.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-441) · [LMX adapter: net.lm2:14499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14499) · [http.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-453) · [LMX adapter: net.lm2:14499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14499)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13667,7 +13667,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_chunk_with_cb ( struct evhttp_reques
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_send_reply_chunk_with_cb`](../net.lm2#L14690):**
+**Call shape [`evhttp_send_reply_chunk_with_cb`](../net.lm2#L14522):**
 
 ```lm2
 net\event\libevent\evhttp_send_reply_chunk_with_cb(input_arg1 input_arg2 input_cb input_arg)
@@ -13685,7 +13685,7 @@ if necessary.
 
 **C implementation:** [http.c:3060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3060)
 
-Source: [http.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L456) · [http.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L470) · [http.c:3060](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L3060)
+Source: [http.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-456) · [LMX adapter: net.lm2:14511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14511) · [http.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-470) · [LMX adapter: net.lm2:14511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14511) · [http.c:3060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3060)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13707,7 +13707,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_end ( struct evhttp_request * req )
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_send_reply_end`](../net.lm2#L16493):**
+**Call shape [`evhttp_send_reply_end`](../net.lm2#L16352):**
 
 ```lm2
 net\event\libevent\evhttp_send_reply_end(input_req)
@@ -13715,7 +13715,7 @@ net\event\libevent\evhttp_send_reply_end(input_req)
 
 **C implementation:** [http.c:3092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3092)
 
-Source: [http.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L473) · [http.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L479)
+Source: [http.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-473) · [LMX adapter: net.lm2:16329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16329) · [http.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-479) · [LMX adapter: net.lm2:16329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16329)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13731,7 +13731,7 @@ Initiate a reply that uses Transfer-Encoding chunked.
 |---|---|---|
 | `req` | `@struct_evhttp_request` | a request object |
 | `code` | `int` | the HTTP response code to send |
-| `reason` | `const_char_ptr` | a brief message to send with the response code |
+| `reason` | `const: @char` | a brief message to send with the response code |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_send_reply_start ( struct evhttp_request * req , int code , const char * reason )
@@ -13739,7 +13739,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_start ( struct evhttp_request * req 
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_send_reply_start`](../net.lm2#L14632):**
+**Call shape [`evhttp_send_reply_start`](../net.lm2#L14464):**
 
 ```lm2
 net\event\libevent\evhttp_send_reply_start(input_req input_code input_reason)
@@ -13759,7 +13759,7 @@ and complete the reply by calling evhttp_send_reply_end().
 
 **C implementation:** [http.c:3033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3033)
 
-Source: [http.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L423) · [http.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L438)
+Source: [http.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-423) · [LMX adapter: net.lm2:14455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14455) · [http.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-438) · [LMX adapter: net.lm2:14455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14455)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13782,7 +13782,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_allowed_methods ( struct evhttp * http , ev
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_set_allowed_methods`](../net.lm2#L14430):**
+**Call shape [`evhttp_set_allowed_methods`](../net.lm2#L14262):**
 
 ```lm2
 net\event\libevent\evhttp_set_allowed_methods(input_http input_methods)
@@ -13799,7 +13799,7 @@ By default this includes the following methods: GET, POST, HEAD, PUT, DELETE
 
 **C implementation:** [http.c:4070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4070)
 
-Source: [http.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L237) · [http.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L249)
+Source: [http.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-237) · [LMX adapter: net.lm2:14255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14255) · [http.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-249) · [LMX adapter: net.lm2:14255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14255)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13823,7 +13823,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_bevcb ( struct evhttp * http , struct buffe
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_set_bevcb`](../net.lm2#L14445):**
+**Call shape [`evhttp_set_bevcb`](../net.lm2#L14277):**
 
 ```lm2
 net\event\libevent\evhttp_set_bevcb(input_http input_cb input_arg)
@@ -13842,7 +13842,7 @@ New bufferevents must be allocated with no fd set on them.
 
 **C implementation:** [http.c:4133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4133)
 
-Source: [http.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L283) · [http.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L298)
+Source: [http.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-283) · [LMX adapter: net.lm2:14267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14267) · [http.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-298) · [LMX adapter: net.lm2:14267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14267)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13857,7 +13857,7 @@ Set a callback for a specified URI
 | Name | LMX type | Meaning |
 |---|---|---|
 | `http` | `@struct_evhttp` | the http sever on which to set the callback |
-| `path` | `const_char_ptr` | the path for which to invoke the callback |
+| `path` | `const: @char` | the path for which to invoke the callback |
 | `cb` | `evhttp_set_cb_cb_callback` | the callback function that gets invoked on requesting path |
 | `cb_arg` | `@` | an additional context argument for the callback |
 
@@ -13869,7 +13869,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_set_cb ( struct evhttp * http , const char * pat
 
 **Result:** 0 on success, -1 if the callback existed already, -2 on failure
 
-**Call shape [`evhttp_set_cb`](../net.lm2#L14378):**
+**Call shape [`evhttp_set_cb`](../net.lm2#L14210):**
 
 ```lm2
 net\event\libevent\evhttp_set_cb(input_http input_path input_cb input_cb_arg)
@@ -13877,7 +13877,7 @@ net\event\libevent\evhttp_set_cb(input_http input_path input_cb input_cb_arg)
 
 **C implementation:** [http.c:4076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4076)
 
-Source: [http.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L251) · [http.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L261)
+Source: [http.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-251) · [LMX adapter: net.lm2:14196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14196) · [http.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-261) · [LMX adapter: net.lm2:14196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14196)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13892,7 +13892,7 @@ Set the value to use for the Content-Type header when none was provided. If the 
 | Name | LMX type | Meaning |
 |---|---|---|
 | `http` | `@struct_evhttp` | the http server on which to set the default content type |
-| `content_type` | `const_char_ptr` | the value for the Content-Type header |
+| `content_type` | `const: @char` | the value for the Content-Type header |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_default_content_type ( struct evhttp * http , const char * content_type )
@@ -13900,7 +13900,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_default_content_type ( struct evhttp * http
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_set_default_content_type`](../net.lm2#L14328):**
+**Call shape [`evhttp_set_default_content_type`](../net.lm2#L14160):**
 
 ```lm2
 net\event\libevent\evhttp_set_default_content_type(input_http input_content_type)
@@ -13908,7 +13908,7 @@ net\event\libevent\evhttp_set_default_content_type(input_http input_content_type
 
 **C implementation:** [http.c:4064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4064)
 
-Source: [http.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L225) · [http.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L234)
+Source: [http.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-225) · [LMX adapter: net.lm2:14152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14152) · [http.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-234) · [LMX adapter: net.lm2:14152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14152)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13934,7 +13934,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_set_flags ( struct evhttp * http , int flags )
 **Result:** 0 on success, otherwise non zero (for example if flag doesn't
 supported).
 
-**Call shape [`evhttp_set_flags`](../net.lm2#L14500):**
+**Call shape [`evhttp_set_flags`](../net.lm2#L14332):**
 
 ```lm2
 net\event\libevent\evhttp_set_flags(input_http input_flags)
@@ -13949,7 +13949,7 @@ see: EVHTTP_SERVER_*
 
 **C implementation:** [http.c:4031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4031)
 
-Source: [http.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L380) · [http.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L388)
+Source: [http.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-380) · [LMX adapter: net.lm2:14323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14323) · [http.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-388) · [LMX adapter: net.lm2:14323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14323)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -13973,7 +13973,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_gencb ( struct evhttp * http , void ( * cb 
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_set_gencb`](../net.lm2#L14459):**
+**Call shape [`evhttp_set_gencb`](../net.lm2#L14291):**
 
 ```lm2
 net\event\libevent\evhttp_set_gencb(input_http input_cb input_arg)
@@ -13990,7 +13990,7 @@ specifically configured with evhttp_set_cb().
 
 **C implementation:** [http.c:4125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4125)
 
-Source: [http.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L268) · [http.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L280)
+Source: [http.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-268) · [LMX adapter: net.lm2:14282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14282) · [http.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-280) · [LMX adapter: net.lm2:14282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14282)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14013,7 +14013,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_max_body_size ( struct evhttp * http , ev_s
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_set_max_body_size`](../net.lm2#L14407):**
+**Call shape [`evhttp_set_max_body_size`](../net.lm2#L14239):**
 
 ```lm2
 net\event\libevent\evhttp_set_max_body_size(input_http input_max_body_size)
@@ -14034,7 +14034,7 @@ The next pass skips the call. Set the flag again when the settings change.
 
 **C implementation:** [http.c:4055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4055)
 
-Source: [http.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L221) · [http.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L223)
+Source: [http.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-221) · [LMX adapter: net.lm2:14232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14232) · [http.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-223) · [LMX adapter: net.lm2:14232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14232)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14057,7 +14057,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_max_headers_size ( struct evhttp * http , e
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_set_max_headers_size`](../net.lm2#L14418):**
+**Call shape [`evhttp_set_max_headers_size`](../net.lm2#L14250):**
 
 ```lm2
 net\event\libevent\evhttp_set_max_headers_size(input_http input_max_headers_size)
@@ -14078,7 +14078,7 @@ The next pass skips the call. Set the flag again when the settings change.
 
 **C implementation:** [http.c:4046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4046)
 
-Source: [http.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L218) · [http.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L220)
+Source: [http.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-218) · [LMX adapter: net.lm2:14243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14243) · [http.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-220) · [LMX adapter: net.lm2:14243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14243)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14101,7 +14101,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_timeout ( struct evhttp * http , int timeou
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_set_timeout`](../net.lm2#L14511):**
+**Call shape [`evhttp_set_timeout`](../net.lm2#L14343):**
 
 ```lm2
 net\event\libevent\evhttp_set_timeout(input_http input_timeout_in_secs)
@@ -14109,7 +14109,7 @@ net\event\libevent\evhttp_set_timeout(input_http input_timeout_in_secs)
 
 **C implementation:** [http.c:4009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4009)
 
-Source: [http.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L359) · [http.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L366)
+Source: [http.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-359) · [LMX adapter: net.lm2:14336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14336) · [http.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-366) · [LMX adapter: net.lm2:14336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14336)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14124,7 +14124,7 @@ Set the timeout for an HTTP request.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `http` | `@struct_evhttp` | an evhttp object |
-| `tv` | `@const_struct_timeval` | the timeout, or NULL |
+| `tv` | `const: @struct_timeval` | the timeout, or NULL |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_timeout_tv ( struct evhttp * http , const struct timeval * tv )
@@ -14132,7 +14132,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_timeout_tv ( struct evhttp * http , const s
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_set_timeout_tv`](../net.lm2#L14523):**
+**Call shape [`evhttp_set_timeout_tv`](../net.lm2#L14355):**
 
 ```lm2
 net\event\libevent\evhttp_set_timeout_tv(input_http input_tv)
@@ -14140,7 +14140,7 @@ net\event\libevent\evhttp_set_timeout_tv(input_http input_tv)
 
 **C implementation:** [http.c:4022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4022)
 
-Source: [http.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L368) · [http.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L375)
+Source: [http.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-368) · [LMX adapter: net.lm2:14348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14348) · [http.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-375) · [LMX adapter: net.lm2:14348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14348)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14154,7 +14154,7 @@ Start an HTTP server on the specified address and port
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `address` | `const_char_ptr` | the address to which the HTTP server should be bound |
+| `address` | `const: @char` | the address to which the HTTP server should be bound |
 | `port` | `ev_uint16_t` | the port number on which the HTTP server should listen |
 
 **LMX result type:** `@struct_evhttp`.
@@ -14166,7 +14166,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_start ( const char * address , ev_ui
 **Result:** a pointer to a newly initialized evhttp server structure
 or NULL on error
 
-**Call shape [`evhttp_start`](../net.lm2#L11236):**
+**Call shape [`evhttp_start`](../net.lm2#L11054):**
 
 ```lm2
 net\event\libevent\evhttp_start(input_address input_port)
@@ -14183,7 +14183,7 @@ deprecated: It does not allow an event base to be specified
 
 **C implementation:** [http.c:3877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3877)
 
-Source: [http.c:3872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L3872) · [http_compat.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http_compat.h#L52) · [http_compat.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http_compat.h#L63)
+Source: [http.c:3872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3872) · [http_compat.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=en#line-52) · [LMX adapter: net.lm2:11045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11045) · [http_compat.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp_compat.h&lang=en#line-63) · [LMX adapter: net.lm2:11045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11045)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14205,7 +14205,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_uri_free ( struct evhttp_uri * uri )
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_uri_free`](../net.lm2#L16503):**
+**Call shape [`evhttp_uri_free`](../net.lm2#L16362):**
 
 ```lm2
 net\event\libevent\evhttp_uri_free(input_uri)
@@ -14220,7 +14220,7 @@ see: evhttp_uri_parse()
 
 **C implementation:** [http.c:5093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5093)
 
-Source: [http.h:1162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1162) · [http.h:1170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1170)
+Source: [http.h:1162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1162) · [LMX adapter: net.lm2:16357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16357) · [http.h:1170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1170) · [LMX adapter: net.lm2:16357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16357)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14234,9 +14234,9 @@ Return the fragment part of an evhttp_uri (excluding the leading "#"), or NULL i
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `uri` | `@const_struct_evhttp_uri` | Parsed URI with its component fields. † |
+| `uri` | `const: @struct_evhttp_uri` | Parsed URI with its component fields. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_fragment ( const struct evhttp_uri * uri )
@@ -14244,7 +14244,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_fragment ( const struct evhttp_
 
 **Native result:** `const char *`.
 
-**Call shape [`evhttp_uri_get_fragment`](../net.lm2#L15557):**
+**Call shape [`evhttp_uri_get_fragment`](../net.lm2#L15407):**
 
 ```lm2
 net\event\libevent\evhttp_uri_get_fragment(input_uri)
@@ -14252,7 +14252,7 @@ net\event\libevent\evhttp_uri_get_fragment(input_uri)
 
 **C implementation:** [http.c:5206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5206)
 
-Source: [http.h:1070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1070) · [http.h:1073](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1073)
+Source: [http.h:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1070) · [LMX adapter: net.lm2:15401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15401) · [http.h:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1073) · [LMX adapter: net.lm2:15401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15401)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14266,9 +14266,9 @@ Return the host part of an evhttp_uri, or NULL if it has no host set. The host m
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `uri` | `@const_struct_evhttp_uri` | Parsed URI with its component fields. † |
+| `uri` | `const: @struct_evhttp_uri` | Parsed URI with its component fields. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_host ( const struct evhttp_uri * uri )
@@ -14276,7 +14276,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_host ( const struct evhttp_uri 
 
 **Native result:** `const char *`.
 
-**Call shape [`evhttp_uri_get_host`](../net.lm2#L15565):**
+**Call shape [`evhttp_uri_get_host`](../net.lm2#L15415):**
 
 ```lm2
 net\event\libevent\evhttp_uri_get_host(input_uri)
@@ -14295,7 +14295,7 @@ has a host of "".
 
 **C implementation:** [http.c:5186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5186)
 
-Source: [http.h:1046](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1046) · [http.h:1059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1059)
+Source: [http.h:1046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1046) · [LMX adapter: net.lm2:15401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15401) · [http.h:1059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1059) · [LMX adapter: net.lm2:15401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15401)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14309,9 +14309,9 @@ Return the path part of an evhttp_uri, or NULL if it has no path set
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `uri` | `@const_struct_evhttp_uri` | Parsed URI with its component fields. † |
+| `uri` | `const: @struct_evhttp_uri` | Parsed URI with its component fields. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_path ( const struct evhttp_uri * uri )
@@ -14319,7 +14319,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_path ( const struct evhttp_uri 
 
 **Native result:** `const char *`.
 
-**Call shape [`evhttp_uri_get_path`](../net.lm2#L15571):**
+**Call shape [`evhttp_uri_get_path`](../net.lm2#L15421):**
 
 ```lm2
 net\event\libevent\evhttp_uri_get_path(input_uri)
@@ -14327,7 +14327,7 @@ net\event\libevent\evhttp_uri_get_path(input_uri)
 
 **C implementation:** [http.c:5196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5196)
 
-Source: [http.h:1063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1063) · [http.h:1065](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1065)
+Source: [http.h:1063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1063) · [LMX adapter: net.lm2:15401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15401) · [http.h:1065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1065) · [LMX adapter: net.lm2:15401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15401)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14341,7 +14341,7 @@ Return the port part of an evhttp_uri, or -1 if there is no port set.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `uri` | `@const_struct_evhttp_uri` | Parsed URI with its component fields. † |
+| `uri` | `const: @struct_evhttp_uri` | Parsed URI with its component fields. † |
 
 **LMX result type:** `int`.
 
@@ -14351,7 +14351,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_get_port ( const struct evhttp_uri * uri )
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_uri_get_port`](../net.lm2#L15600):**
+**Call shape [`evhttp_uri_get_port`](../net.lm2#L15450):**
 
 ```lm2
 net\event\libevent\evhttp_uri_get_port(input_uri)
@@ -14359,7 +14359,7 @@ net\event\libevent\evhttp_uri_get_port(input_uri)
 
 **C implementation:** [http.c:5191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5191)
 
-Source: [http.h:1060](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1060) · [http.h:1062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1062)
+Source: [http.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1060) · [LMX adapter: net.lm2:15444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15444) · [http.h:1062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1062) · [LMX adapter: net.lm2:15444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15444)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14373,9 +14373,9 @@ Return the query part of an evhttp_uri (excluding the leading "?"), or NULL if i
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `uri` | `@const_struct_evhttp_uri` | Parsed URI with its component fields. † |
+| `uri` | `const: @struct_evhttp_uri` | Parsed URI with its component fields. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_query ( const struct evhttp_uri * uri )
@@ -14383,7 +14383,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_query ( const struct evhttp_uri
 
 **Native result:** `const char *`.
 
-**Call shape [`evhttp_uri_get_query`](../net.lm2#L15577):**
+**Call shape [`evhttp_uri_get_query`](../net.lm2#L15427):**
 
 ```lm2
 net\event\libevent\evhttp_uri_get_query(input_uri)
@@ -14391,7 +14391,7 @@ net\event\libevent\evhttp_uri_get_query(input_uri)
 
 **C implementation:** [http.c:5201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5201)
 
-Source: [http.h:1066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1066) · [http.h:1069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1069)
+Source: [http.h:1066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1066) · [LMX adapter: net.lm2:15401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15401) · [http.h:1069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1069) · [LMX adapter: net.lm2:15401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15401)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14405,9 +14405,9 @@ Return the scheme of an evhttp_uri, or NULL if there is no scheme has been set a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `uri` | `@const_struct_evhttp_uri` | Parsed URI with its component fields. † |
+| `uri` | `const: @struct_evhttp_uri` | Parsed URI with its component fields. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_scheme ( const struct evhttp_uri * uri )
@@ -14415,7 +14415,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_scheme ( const struct evhttp_ur
 
 **Native result:** `const char *`.
 
-**Call shape [`evhttp_uri_get_scheme`](../net.lm2#L15584):**
+**Call shape [`evhttp_uri_get_scheme`](../net.lm2#L15434):**
 
 ```lm2
 net\event\libevent\evhttp_uri_get_scheme(input_uri)
@@ -14423,7 +14423,7 @@ net\event\libevent\evhttp_uri_get_scheme(input_uri)
 
 **C implementation:** [http.c:5176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5176)
 
-Source: [http.h:1036](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1036) · [http.h:1039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1039)
+Source: [http.h:1036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1036) · [LMX adapter: net.lm2:15401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15401) · [http.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1039) · [LMX adapter: net.lm2:15401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15401)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14437,9 +14437,9 @@ Return the userinfo part of an evhttp_uri, or NULL if it has no userinfo set.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `uri` | `@const_struct_evhttp_uri` | Parsed URI with its component fields. † |
+| `uri` | `const: @struct_evhttp_uri` | Parsed URI with its component fields. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_userinfo ( const struct evhttp_uri * uri )
@@ -14447,7 +14447,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_userinfo ( const struct evhttp_
 
 **Native result:** `const char *`.
 
-**Call shape [`evhttp_uri_get_userinfo`](../net.lm2#L15590):**
+**Call shape [`evhttp_uri_get_userinfo`](../net.lm2#L15440):**
 
 ```lm2
 net\event\libevent\evhttp_uri_get_userinfo(input_uri)
@@ -14455,7 +14455,7 @@ net\event\libevent\evhttp_uri_get_userinfo(input_uri)
 
 **C implementation:** [http.c:5181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5181)
 
-Source: [http.h:1040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1040) · [http.h:1045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1045)
+Source: [http.h:1040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1040) · [LMX adapter: net.lm2:15401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15401) · [http.h:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1045) · [LMX adapter: net.lm2:15401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15401)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14481,7 +14481,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_uri_join ( struct evhttp_uri * uri , char * b
 
 **Result:** an joined uri as string or NULL on error
 
-**Call shape [`evhttp_uri_join`](../net.lm2#L14799):**
+**Call shape [`evhttp_uri_join`](../net.lm2#L14631):**
 
 ```lm2
 net\event\libevent\evhttp_uri_join(input_uri input_buf input_limit)
@@ -14500,7 +14500,7 @@ see: evhttp_uri_parse()
 
 **C implementation:** [http.c:5112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5112)
 
-Source: [http.h:1172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1172) · [http.h:1186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1186)
+Source: [http.h:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1172) · [LMX adapter: net.lm2:14620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14620) · [http.h:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1186) · [LMX adapter: net.lm2:14620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14620)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14522,7 +14522,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_uri * evhttp_uri_new ( void )
 
 **Native result:** `struct evhttp_uri *`.
 
-**Call shape [`evhttp_uri_new`](../net.lm2#L15273):**
+**Call shape [`evhttp_uri_new`](../net.lm2#L15122):**
 
 ```lm2
 net\event\libevent\evhttp_uri_new()
@@ -14530,7 +14530,7 @@ net\event\libevent\evhttp_uri_new()
 
 **C implementation:** [http.c:4656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4656)
 
-Source: [http.h:1023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1023) · [http.h:1027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1027)
+Source: [http.h:1023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1023) · [LMX adapter: net.lm2:15116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15116) · [http.h:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1027) · [LMX adapter: net.lm2:15116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15116)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14544,7 +14544,7 @@ Alias for evhttp_uri_parse_with_flags(source_uri, 0)
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `source_uri` | `const_char_ptr` | URI text to parse into components. † |
+| `source_uri` | `const: @char` | URI text to parse into components. † |
 
 **LMX result type:** `@struct_evhttp_uri`.
 
@@ -14554,7 +14554,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_uri * evhttp_uri_parse ( const char * source_
 
 **Native result:** `struct evhttp_uri *`.
 
-**Call shape [`evhttp_uri_parse`](../net.lm2#L10022):**
+**Call shape [`evhttp_uri_parse`](../net.lm2#L10028):**
 
 ```lm2
 net\event\libevent\evhttp_uri_parse(input_source_uri)
@@ -14562,7 +14562,7 @@ net\event\libevent\evhttp_uri_parse(input_source_uri)
 
 **C implementation:** [http.c:4929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4929)
 
-Source: [http.h:1158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1158) · [http.h:1160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1160)
+Source: [http.h:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1158) · [LMX adapter: net.lm2:10022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10022) · [http.h:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1160) · [LMX adapter: net.lm2:10022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10022)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14576,7 +14576,7 @@ Helper function to parse a URI-Reference as specified by RFC3986.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `source_uri` | `const_char_ptr` | the request URI |
+| `source_uri` | `const: @char` | the request URI |
 | `flags` | `uint` | Zero or more EVHTTP_URI_* flags to affect the behavior of the parser. |
 
 **LMX result type:** `@struct_evhttp_uri`.
@@ -14587,7 +14587,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_uri * evhttp_uri_parse_with_flags ( const cha
 
 **Result:** uri container to hold parsed data, or NULL if there is error
 
-**Call shape [`evhttp_uri_parse_with_flags`](../net.lm2#L11375):**
+**Call shape [`evhttp_uri_parse_with_flags`](../net.lm2#L11193):**
 
 ```lm2
 net\event\libevent\evhttp_uri_parse_with_flags(input_source_uri input_flags)
@@ -14627,7 +14627,7 @@ see: evhttp_uri_free()
 
 **C implementation:** [http.c:4935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4935)
 
-Source: [http.h:1106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1106) · [http.h:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1141)
+Source: [http.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1106) · [LMX adapter: net.lm2:11184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11184) · [http.h:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1141) · [LMX adapter: net.lm2:11184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11184)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14650,7 +14650,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_uri_set_flags ( struct evhttp_uri * uri , unsig
 
 **Native result:** `void`.
 
-**Call shape [`evhttp_uri_set_flags`](../net.lm2#L14811):**
+**Call shape [`evhttp_uri_set_flags`](../net.lm2#L14643):**
 
 ```lm2
 net\event\libevent\evhttp_uri_set_flags(input_uri input_flags)
@@ -14658,7 +14658,7 @@ net\event\libevent\evhttp_uri_set_flags(input_uri input_flags)
 
 **C implementation:** [http.c:4665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4665)
 
-Source: [http.h:1029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1029) · [http.h:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1034)
+Source: [http.h:1029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1029) · [LMX adapter: net.lm2:14636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14636) · [http.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1034) · [LMX adapter: net.lm2:14636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14636)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14673,7 +14673,7 @@ Set the fragment of an evhttp_uri, or clear the fragment if fragment==NULL. The 
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@struct_evhttp_uri` | Parsed URI with its component fields. † |
-| `fragment` | `const_char_ptr` | Fragment component to store in the URI. † |
+| `fragment` | `const: @char` | Fragment component to store in the URI. † |
 
 **LMX result type:** `int`.
 
@@ -14683,7 +14683,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_fragment ( struct evhttp_uri * uri , con
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_uri_set_fragment`](../net.lm2#L14704):**
+**Call shape [`evhttp_uri_set_fragment`](../net.lm2#L14536):**
 
 ```lm2
 net\event\libevent\evhttp_uri_set_fragment(input_uri input_fragment)
@@ -14691,7 +14691,7 @@ net\event\libevent\evhttp_uri_set_fragment(input_uri input_fragment)
 
 **C implementation:** [http.c:5286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5286)
 
-Source: [http.h:1100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1100) · [http.h:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1104)
+Source: [http.h:1100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1100) · [LMX adapter: net.lm2:14527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14527) · [http.h:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1104) · [LMX adapter: net.lm2:14527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14527)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14706,7 +14706,7 @@ Set the host of an evhttp_uri, or clear the host if host==NULL. Returns 0 on suc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@struct_evhttp_uri` | Parsed URI with its component fields. † |
-| `host` | `const_char_ptr` | Host name or network address of the peer. † |
+| `host` | `const: @char` | Host name or network address of the peer. † |
 
 **LMX result type:** `int`.
 
@@ -14716,7 +14716,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_host ( struct evhttp_uri * uri , const c
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_uri_set_host`](../net.lm2#L14717):**
+**Call shape [`evhttp_uri_set_host`](../net.lm2#L14549):**
 
 ```lm2
 net\event\libevent\evhttp_uri_set_host(input_uri input_host)
@@ -14724,7 +14724,7 @@ net\event\libevent\evhttp_uri_set_host(input_uri input_host)
 
 **C implementation:** [http.c:5242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5242)
 
-Source: [http.h:1083](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1083) · [http.h:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1086)
+Source: [http.h:1083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1083) · [LMX adapter: net.lm2:14540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14540) · [http.h:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1086) · [LMX adapter: net.lm2:14540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14540)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14739,7 +14739,7 @@ Set the path of an evhttp_uri, or clear the path if path==NULL. Returns 0 on suc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@struct_evhttp_uri` | Parsed URI with its component fields. † |
-| `path` | `const_char_ptr` | Path component of the HTTP URI. † |
+| `path` | `const: @char` | Path component of the HTTP URI. † |
 
 **LMX result type:** `int`.
 
@@ -14749,7 +14749,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_path ( struct evhttp_uri * uri , const c
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_uri_set_path`](../net.lm2#L14730):**
+**Call shape [`evhttp_uri_set_path`](../net.lm2#L14562):**
 
 ```lm2
 net\event\libevent\evhttp_uri_set_path(input_uri input_path)
@@ -14757,7 +14757,7 @@ net\event\libevent\evhttp_uri_set_path(input_uri input_path)
 
 **C implementation:** [http.c:5269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5269)
 
-Source: [http.h:1091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1091) · [http.h:1094](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1094)
+Source: [http.h:1091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1091) · [LMX adapter: net.lm2:14553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14553) · [http.h:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1094) · [LMX adapter: net.lm2:14553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14553)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14782,7 +14782,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_port ( struct evhttp_uri * uri , int por
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_uri_set_port`](../net.lm2#L14783):**
+**Call shape [`evhttp_uri_set_port`](../net.lm2#L14615):**
 
 ```lm2
 net\event\libevent\evhttp_uri_set_port(input_uri input_port)
@@ -14790,7 +14790,7 @@ net\event\libevent\evhttp_uri_set_port(input_uri input_port)
 
 **C implementation:** [http.c:5258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5258)
 
-Source: [http.h:1087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1087) · [http.h:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1090)
+Source: [http.h:1087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1087) · [LMX adapter: net.lm2:14606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14606) · [http.h:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1090) · [LMX adapter: net.lm2:14606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14606)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14805,7 +14805,7 @@ Set the query of an evhttp_uri, or clear the query if query==NULL. The query sho
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@struct_evhttp_uri` | Parsed URI with its component fields. † |
-| `query` | `const_char_ptr` | Query component to store in the URI, without the separating question mark. † |
+| `query` | `const: @char` | Query component to store in the URI, without the separating question mark. † |
 
 **LMX result type:** `int`.
 
@@ -14815,7 +14815,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_query ( struct evhttp_uri * uri , const 
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_uri_set_query`](../net.lm2#L14743):**
+**Call shape [`evhttp_uri_set_query`](../net.lm2#L14575):**
 
 ```lm2
 net\event\libevent\evhttp_uri_set_query(input_uri input_query)
@@ -14823,7 +14823,7 @@ net\event\libevent\evhttp_uri_set_query(input_uri input_query)
 
 **C implementation:** [http.c:5278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5278)
 
-Source: [http.h:1095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1095) · [http.h:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1099)
+Source: [http.h:1095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1095) · [LMX adapter: net.lm2:14566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14566) · [http.h:1099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1099) · [LMX adapter: net.lm2:14566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14566)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14838,7 +14838,7 @@ Set the scheme of an evhttp_uri, or clear the scheme if scheme==NULL. Returns 0 
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@struct_evhttp_uri` | Parsed URI with its component fields. † |
-| `scheme` | `const_char_ptr` | URI scheme name, such as http or https. † |
+| `scheme` | `const: @char` | URI scheme name, such as http or https. † |
 
 **LMX result type:** `int`.
 
@@ -14848,7 +14848,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_scheme ( struct evhttp_uri * uri , const
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_uri_set_scheme`](../net.lm2#L14756):**
+**Call shape [`evhttp_uri_set_scheme`](../net.lm2#L14588):**
 
 ```lm2
 net\event\libevent\evhttp_uri_set_scheme(input_uri input_scheme)
@@ -14856,7 +14856,7 @@ net\event\libevent\evhttp_uri_set_scheme(input_uri input_scheme)
 
 **C implementation:** [http.c:5225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5225)
 
-Source: [http.h:1075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1075) · [http.h:1078](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1078)
+Source: [http.h:1075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1075) · [LMX adapter: net.lm2:14579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14579) · [http.h:1078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1078) · [LMX adapter: net.lm2:14579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14579)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14871,7 +14871,7 @@ Set the userinfo of an evhttp_uri, or clear the userinfo if userinfo==NULL. Retu
 | Name | LMX type | Meaning |
 |---|---|---|
 | `uri` | `@struct_evhttp_uri` | Parsed URI with its component fields. † |
-| `userinfo` | `const_char_ptr` | User-information component of the URI authority. † |
+| `userinfo` | `const: @char` | User-information component of the URI authority. † |
 
 **LMX result type:** `int`.
 
@@ -14881,7 +14881,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_userinfo ( struct evhttp_uri * uri , con
 
 **Native result:** `int`.
 
-**Call shape [`evhttp_uri_set_userinfo`](../net.lm2#L14769):**
+**Call shape [`evhttp_uri_set_userinfo`](../net.lm2#L14601):**
 
 ```lm2
 net\event\libevent\evhttp_uri_set_userinfo(input_uri input_userinfo)
@@ -14889,7 +14889,7 @@ net\event\libevent\evhttp_uri_set_userinfo(input_uri input_userinfo)
 
 **C implementation:** [http.c:5234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5234)
 
-Source: [http.h:1079](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1079) · [http.h:1082](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1082)
+Source: [http.h:1079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1079) · [LMX adapter: net.lm2:14592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14592) · [http.h:1082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-1082) · [LMX adapter: net.lm2:14592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14592)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14903,7 +14903,7 @@ Helper function to decode a URI-escaped string or HTTP parameter.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `uri` | `const_char_ptr` | a URI-encode encoded URI |
+| `uri` | `const: @char` | a URI-encode encoded URI |
 | `decode_plus` | `int` | determines whether we convert '+' to space. |
 | `size_out` | `@size_t` | if size_out is not NULL, *size_out is set to the size of the returned string |
 
@@ -14915,7 +14915,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_uridecode ( const char * uri , int decode_plu
 
 **Result:** a newly allocated unencoded URI or NULL on failure
 
-**Call shape [`evhttp_uridecode`](../net.lm2#L11293):**
+**Call shape [`evhttp_uridecode`](../net.lm2#L11111):**
 
 ```lm2
 net\event\libevent\evhttp_uridecode(input_uri input_decode_plus input_size_out)
@@ -14934,7 +14934,7 @@ The returned string must be freed by the caller.
 
 **C implementation:** [http.c:3388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3388)
 
-Source: [http.h:948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L948) · [http.h:964](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L964)
+Source: [http.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-948) · [LMX adapter: net.lm2:11100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11100) · [http.h:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-964) · [LMX adapter: net.lm2:11100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11100)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -14948,7 +14948,7 @@ As evhttp_encode_uri, but if 'size' is nonnegative, treat the string as being 's
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | an unencoded string |
+| `str` | `const: @char` | an unencoded string |
 | `size` | `ev_ssize_t` | the length of the string to encode, or -1 if the string is NUL-terminated |
 | `space_to_plus` | `int` | if true, space characters in 'str' are encoded as +, not %20. |
 
@@ -14960,7 +14960,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_uriencode ( const char * str , ev_ssize_t siz
 
 **Result:** a newly allocate URI-encoded string, or NULL on failure.
 
-**Call shape [`evhttp_uriencode`](../net.lm2#L11222):**
+**Call shape [`evhttp_uriencode`](../net.lm2#L11040):**
 
 ```lm2
 net\event\libevent\evhttp_uriencode(input_str input_size input_space_to_plus)
@@ -14978,7 +14978,7 @@ The returned string must be freed by the caller.
 
 **C implementation:** [http.c:3276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3276)
 
-Source: [http.c:3271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L3271) · [http.h:914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L914) · [http.h:929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L929)
+Source: [http.c:3271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3271) · [http.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-914) · [LMX adapter: net.lm2:11028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11028) · [http.h:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fhttp.h&lang=en#line-929) · [LMX adapter: net.lm2:11028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11028)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15005,7 +15005,7 @@ EVENT2_EXPORT_SYMBOL void * evrpc_add_hook ( void * vbase , enum EVRPC_HOOK_TYPE
 
 **Result:** a handle to the hook so it can be removed later
 
-**Call shape [`evrpc_add_hook`](../net.lm2#L11613):**
+**Call shape [`evrpc_add_hook`](../net.lm2#L11431):**
 
 ```lm2
 net\event\libevent\evrpc_add_hook(input_vbase input_hook_type input_cb input_cb_arg)
@@ -15027,7 +15027,7 @@ see: evrpc_remove_hook()
 
 **C implementation:** [evrpc.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-120)
 
-Source: [rpc.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L496) · [rpc.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L513)
+Source: [rpc.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-496) · [LMX adapter: net.lm2:11417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11417) · [rpc.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-513) · [LMX adapter: net.lm2:11417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11417)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15049,7 +15049,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_free ( struct evrpc_base * base )
 
 **Native result:** `void`.
 
-**Call shape [`evrpc_free`](../net.lm2#L16523):**
+**Call shape [`evrpc_free`](../net.lm2#L16382):**
 
 ```lm2
 net\event\libevent\evrpc_free(input_base)
@@ -15079,7 +15079,7 @@ see: evrpc_init
 
 **C implementation:** [evrpc.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-93)
 
-Source: [rpc.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L303) · [rpc.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L312)
+Source: [rpc.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-303) · [LMX adapter: net.lm2:16377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16377) · [rpc.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-312) · [LMX adapter: net.lm2:16377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16377)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15101,7 +15101,7 @@ EVENT2_EXPORT_SYMBOL void * evrpc_get_reply ( struct evrpc_req_generic * req )
 
 **Native result:** `void *`.
 
-**Call shape [`evrpc_get_reply`](../net.lm2#L16543):**
+**Call shape [`evrpc_get_reply`](../net.lm2#L16402):**
 
 ```lm2
 net\event\libevent\evrpc_get_reply(input_req)
@@ -15109,7 +15109,7 @@ net\event\libevent\evrpc_get_reply(input_req)
 
 **C implementation:** [evrpc.c:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-468)
 
-Source: [rpc.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L273)
+Source: [rpc.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-273) · [LMX adapter: net.lm2:16397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16397)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15133,7 +15133,7 @@ EVENT2_EXPORT_SYMBOL void * evrpc_get_request ( struct evrpc_req_generic * req )
 
 **Native result:** `void *`.
 
-**Call shape [`evrpc_get_request`](../net.lm2#L16549):**
+**Call shape [`evrpc_get_request`](../net.lm2#L16408):**
 
 ```lm2
 net\event\libevent\evrpc_get_request(input_req)
@@ -15141,7 +15141,7 @@ net\event\libevent\evrpc_get_request(input_req)
 
 **C implementation:** [evrpc.c:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-462)
 
-Source: [rpc.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L269) · [rpc.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L271)
+Source: [rpc.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-269) · [LMX adapter: net.lm2:16397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16397) · [rpc.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-271) · [LMX adapter: net.lm2:16397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16397)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15156,8 +15156,8 @@ adds meta data to request
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@` | the context provided to the hook call |
-| `key` | `const_char_ptr` | a NUL-terminated c-string |
-| `data` | `const_void_ptr` | the data to be associated with the key |
+| `key` | `const: @char` | a NUL-terminated c-string |
+| `data` | `const: @` | the data to be associated with the key |
 | `data_size` | `size_t` | the size of the data |
 
 ```c
@@ -15166,7 +15166,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_hook_add_meta ( void * ctx , const char * key , 
 
 **Native result:** `void`.
 
-**Call shape [`evrpc_hook_add_meta`](../net.lm2#L11576):**
+**Call shape [`evrpc_hook_add_meta`](../net.lm2#L11394):**
 
 ```lm2
 net\event\libevent\evrpc_hook_add_meta(input_ctx input_key input_data input_data_size)
@@ -15185,7 +15185,7 @@ Adds meta data
 
 **C implementation:** [evrpc.c:1029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1029)
 
-Source: [evrpc.c:1027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evrpc.c#L1027) · [rpc.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L539) · [rpc.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L551)
+Source: [evrpc.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1027) · [rpc.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-539) · [LMX adapter: net.lm2:11383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11383) · [rpc.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-551) · [LMX adapter: net.lm2:11383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11383)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15200,7 +15200,7 @@ retrieves meta data previously associated
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@` | the context provided to the hook call |
-| `key` | `const_char_ptr` | a NUL-terminated c-string |
+| `key` | `const: @char` | a NUL-terminated c-string |
 | `data` | `@@` | pointer to a data pointer that will contain the retrieved data |
 | `data_size` | `@size_t` | pointer to the size of the data |
 
@@ -15212,7 +15212,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_hook_find_meta ( void * ctx , const char * key , 
 
 **Result:** 0 on success or -1 on failure
 
-**Call shape [`evrpc_hook_find_meta`](../net.lm2#L11594):**
+**Call shape [`evrpc_hook_find_meta`](../net.lm2#L11412):**
 
 ```lm2
 net\event\libevent\evrpc_hook_find_meta(input_ctx input_key input_data input_data_size)
@@ -15228,7 +15228,7 @@ request by a previous hook.
 
 **C implementation:** [evrpc.c:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1052)
 
-Source: [rpc.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L554) · [rpc.h:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L565)
+Source: [rpc.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-554) · [LMX adapter: net.lm2:11399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11399) · [rpc.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-565) · [LMX adapter: net.lm2:11399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11399)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15253,7 +15253,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evrpc_hook_get_connection ( void
 **Result:** a pointer to the evhttp_connection object or NULL if an error
 occurred
 
-**Call shape [`evrpc_hook_get_connection`](../net.lm2#L15347):**
+**Call shape [`evrpc_hook_get_connection`](../net.lm2#L15196):**
 
 ```lm2
 net\event\libevent\evrpc_hook_get_connection(input_ctx)
@@ -15273,7 +15273,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [evrpc.c:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1072)
 
-Source: [rpc.h:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L568) · [rpc.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L576)
+Source: [rpc.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-568) · [LMX adapter: net.lm2:15189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15189) · [rpc.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-576) · [LMX adapter: net.lm2:15189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15189)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15297,7 +15297,7 @@ EVENT2_EXPORT_SYMBOL struct evrpc_base * evrpc_init ( struct evhttp * server )
 
 **Result:** a newly allocated evrpc_base struct or NULL if an error occurred
 
-**Call shape [`evrpc_init`](../net.lm2#L16321):**
+**Call shape [`evrpc_init`](../net.lm2#L16180):**
 
 ```lm2
 net\event\libevent\evrpc_init(input_server)
@@ -15324,7 +15324,7 @@ see: evrpc_free()
 
 **C implementation:** [evrpc.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-72)
 
-Source: [rpc.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L294) · [rpc.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L301)
+Source: [rpc.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-294) · [LMX adapter: net.lm2:16173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16173) · [rpc.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-301) · [LMX adapter: net.lm2:16173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16173)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15348,7 +15348,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_make_request ( struct evrpc_request_wrapper * ctx
 
 **Result:** 0 on success, -1 otherwise.
 
-**Call shape [`evrpc_make_request`](../net.lm2#L16570):**
+**Call shape [`evrpc_make_request`](../net.lm2#L16429):**
 
 ```lm2
 net\event\libevent\evrpc_make_request(input_ctx)
@@ -15379,7 +15379,7 @@ see: EVRPC_MAKE_REQUEST(), EVRPC_MAKE_CTX()
 
 **C implementation:** [evrpc.c:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-800)
 
-Source: [rpc.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L390) · [rpc.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L402)
+Source: [rpc.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-390) · [LMX adapter: net.lm2:16422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16422) · [rpc.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-402) · [LMX adapter: net.lm2:16422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16422)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15396,7 +15396,7 @@ use EVRPC_GENERATE instead
 | `pool` | `@struct_evrpc_pool` | RPC client connection pool used to schedule and dispatch outgoing requests. † |
 | `request` | `@` | Application request-message object to serialize for the RPC call. † |
 | `reply` | `@` | Application reply-message object filled by the RPC response decoder. † |
-| `rpcname` | `const_char_ptr` | RPC method name used for dispatch or registration. † |
+| `rpcname` | `const: @char` | RPC method name used for dispatch or registration. † |
 | `req_marshal` | `evrpc_make_request_ctx_req_marshal_callback` | Callback serializing the request object into the event buffer. † |
 | `rpl_clear` | `evrpc_make_request_ctx_rpl_clear_callback` | Callback resetting the reply object before or after decoding. † |
 | `rpl_unmarshal` | `evrpc_make_request_ctx_rpl_unmarshal_callback` | Callback decoding response bytes into the application reply object. † |
@@ -15411,7 +15411,7 @@ EVENT2_EXPORT_SYMBOL struct evrpc_request_wrapper * evrpc_make_request_ctx ( str
 
 **Native result:** `struct evrpc_request_wrapper *`.
 
-**Call shape [`evrpc_make_request_ctx`](../net.lm2#L14949):**
+**Call shape [`evrpc_make_request_ctx`](../net.lm2#L14790):**
 
 ```lm2
 net\event\libevent\evrpc_make_request_ctx(input_pool input_request input_reply input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal input_cb input_cbarg)
@@ -15419,7 +15419,7 @@ net\event\libevent\evrpc_make_request_ctx(input_pool input_request input_reply i
 
 **C implementation:** [evrpc.c:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-823)
 
-Source: [rpc.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L194) · [rpc.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L196)
+Source: [rpc.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-194) · [LMX adapter: net.lm2:14765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14765) · [rpc.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-196) · [LMX adapter: net.lm2:14765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14765)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15442,7 +15442,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_pool_add_connection ( struct evrpc_pool * pool ,
 
 **Native result:** `void`.
 
-**Call shape [`evrpc_pool_add_connection`](../net.lm2#L14988):**
+**Call shape [`evrpc_pool_add_connection`](../net.lm2#L14832):**
 
 ```lm2
 net\event\libevent\evrpc_pool_add_connection(input_pool input_evcon)
@@ -15460,7 +15460,7 @@ may use any available connection.
 
 **C implementation:** [evrpc.c:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-580)
 
-Source: [evrpc.c:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evrpc.c#L574) · [rpc.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L425) · [rpc.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L434)
+Source: [evrpc.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-574) · [rpc.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-425) · [LMX adapter: net.lm2:14825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14825) · [rpc.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-434) · [LMX adapter: net.lm2:14825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14825)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15482,7 +15482,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_pool_free ( struct evrpc_pool * pool )
 
 **Native result:** `void`.
 
-**Call shape [`evrpc_pool_free`](../net.lm2#L16533):**
+**Call shape [`evrpc_pool_free`](../net.lm2#L16392):**
 
 ```lm2
 net\event\libevent\evrpc_pool_free(input_pool)
@@ -15497,7 +15497,7 @@ see: evrpc_pool_new()
 
 **C implementation:** [evrpc.c:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-538)
 
-Source: [rpc.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L417) · [rpc.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L423)
+Source: [rpc.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-417) · [LMX adapter: net.lm2:16387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16387) · [rpc.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-423) · [LMX adapter: net.lm2:16387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16387)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15522,7 +15522,7 @@ EVENT2_EXPORT_SYMBOL struct evrpc_pool * evrpc_pool_new ( struct event_base * ba
 **Result:** a newly allocated struct evrpc_pool object or NULL if an error
 occurred
 
-**Call shape [`evrpc_pool_new`](../net.lm2#L16266):**
+**Call shape [`evrpc_pool_new`](../net.lm2#L16125):**
 
 ```lm2
 net\event\libevent\evrpc_pool_new(input_base)
@@ -15540,7 +15540,7 @@ see: evrpc_pool_free()
 
 **C implementation:** [evrpc.c:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-508)
 
-Source: [rpc.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L404) · [rpc.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L416)
+Source: [rpc.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-404) · [LMX adapter: net.lm2:16117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16117) · [rpc.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-416) · [LMX adapter: net.lm2:16117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16117)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15563,7 +15563,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_pool_remove_connection ( struct evrpc_pool * poo
 
 **Native result:** `void`.
 
-**Call shape [`evrpc_pool_remove_connection`](../net.lm2#L14995):**
+**Call shape [`evrpc_pool_remove_connection`](../net.lm2#L14839):**
 
 ```lm2
 net\event\libevent\evrpc_pool_remove_connection(input_pool input_evcon)
@@ -15578,7 +15578,7 @@ The connection object must have been newly created.
 
 **C implementation:** [evrpc.c:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-613)
 
-Source: [rpc.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L437) · [rpc.h:446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L446)
+Source: [rpc.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-437) · [LMX adapter: net.lm2:14825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14825) · [rpc.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-446) · [LMX adapter: net.lm2:14825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14825)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15601,7 +15601,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_pool_set_timeout ( struct evrpc_pool * pool , in
 
 **Native result:** `void`.
 
-**Call shape [`evrpc_pool_set_timeout`](../net.lm2#L14922):**
+**Call shape [`evrpc_pool_set_timeout`](../net.lm2#L14760):**
 
 ```lm2
 net\event\libevent\evrpc_pool_set_timeout(input_pool input_timeout_in_secs)
@@ -15632,7 +15632,7 @@ for the connection itself.
 
 **C implementation:** [evrpc.c:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-620)
 
-Source: [rpc.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L449) · [rpc.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L465)
+Source: [rpc.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-449) · [LMX adapter: net.lm2:14750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14750) · [rpc.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-465) · [LMX adapter: net.lm2:14750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14750)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15647,7 +15647,7 @@ Function for registering a generic RPC with the RPC base.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `base` | `@struct_evrpc_base` | RPC server registry mapping method names to request handlers and serialization callbacks. † |
-| `name` | `const_char_ptr` | RPC method name used for dispatch or registration. † |
+| `name` | `const: @char` | RPC method name used for dispatch or registration. † |
 | `callback` | `evrpc_register_generic_callback_callback` | RPC handler or completion callback associated with the registered/requested method. † |
 | `cbarg` | `@` | Application context passed to the RPC handler/completion callback. † |
 | `req_new` | `evrpc_register_generic_req_new_callback` | Callback allocating a request-message object. † |
@@ -15668,7 +15668,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_register_generic ( struct evrpc_base * base , con
 
 **Native result:** `int`.
 
-**Call shape [`evrpc_register_generic`](../net.lm2#L14890):**
+**Call shape [`evrpc_register_generic`](../net.lm2#L14726):**
 
 ```lm2
 net\event\libevent\evrpc_register_generic(input_base input_name input_callback input_cbarg input_req_new input_req_new_arg input_req_free input_req_unmarshal input_rpl_new input_rpl_new_arg input_rpl_free input_rpl_complete input_rpl_marshal)
@@ -15685,7 +15685,7 @@ see: EVRPC_REGISTER()
 
 **C implementation:** [evrpc.c:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1132)
 
-Source: [rpc.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L595) · [rpc.h:603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L603)
+Source: [rpc.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-595) · [LMX adapter: net.lm2:14692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14692) · [rpc.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-603) · [LMX adapter: net.lm2:14692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14692)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15712,7 +15712,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_register_rpc ( struct evrpc_base * , struct evrpc
 
 **Native result:** `int`.
 
-**Call shape [`evrpc_register_rpc`](../net.lm2#L14907):**
+**Call shape [`evrpc_register_rpc`](../net.lm2#L14745):**
 
 ```lm2
 net\event\libevent\evrpc_register_rpc(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -15729,7 +15729,7 @@ see: EVRPC_REGISTER()
 
 **C implementation:** [evrpc.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-228)
 
-Source: [rpc.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L341) · [rpc.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L349) · [evrpc.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evrpc.c#L228)
+Source: [rpc.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-341) · [LMX adapter: net.lm2:14731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14731) · [rpc.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-349) · [LMX adapter: net.lm2:14731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14731) · [evrpc.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-228)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15755,7 +15755,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_remove_hook ( void * vbase , enum EVRPC_HOOK_TYPE
 
 **Result:** 1 on success or 0 on failure
 
-**Call shape [`evrpc_remove_hook`](../net.lm2#L11629):**
+**Call shape [`evrpc_remove_hook`](../net.lm2#L11447):**
 
 ```lm2
 net\event\libevent\evrpc_remove_hook(input_vbase input_hook_type input_handle)
@@ -15772,7 +15772,7 @@ see: evrpc_add_hook()
 
 **C implementation:** [evrpc.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-169)
 
-Source: [evrpc.c:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evrpc.c#L164) · [rpc.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L518) · [rpc.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L527)
+Source: [evrpc.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-164) · [rpc.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-518) · [LMX adapter: net.lm2:11436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11436) · [rpc.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-527) · [LMX adapter: net.lm2:11436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11436)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15794,7 +15794,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_request_done ( struct evrpc_req_generic * req )
 
 **Native result:** `void`.
 
-**Call shape [`evrpc_request_done`](../net.lm2#L16558):**
+**Call shape [`evrpc_request_done`](../net.lm2#L16417):**
 
 ```lm2
 net\event\libevent\evrpc_request_done(input_req)
@@ -15802,7 +15802,7 @@ net\event\libevent\evrpc_request_done(input_req)
 
 **C implementation:** [evrpc.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-404)
 
-Source: [rpc.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L265) · [rpc.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L267)
+Source: [rpc.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-265) · [LMX adapter: net.lm2:16412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16412) · [rpc.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-267) · [LMX adapter: net.lm2:16412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16412)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15826,7 +15826,7 @@ EVENT2_EXPORT_SYMBOL struct evrpc_pool * evrpc_request_get_pool ( struct evrpc_r
 
 **Native result:** `struct evrpc_pool *`.
 
-**Call shape [`evrpc_request_get_pool`](../net.lm2#L16580):**
+**Call shape [`evrpc_request_get_pool`](../net.lm2#L16440):**
 
 ```lm2
 net\event\libevent\evrpc_request_get_pool(input_ctx)
@@ -15834,7 +15834,7 @@ net\event\libevent\evrpc_request_get_pool(input_ctx)
 
 **C implementation:** [evrpc.c:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1152)
 
-Source: [evrpc.c:1150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evrpc.c#L1150) · [rpc.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L611) · [rpc.h:613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L613)
+Source: [evrpc.c:1150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1150) · [rpc.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-611) · [LMX adapter: net.lm2:16433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16433) · [rpc.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-613) · [LMX adapter: net.lm2:16433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16433)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15856,7 +15856,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_request_set_cb ( struct evrpc_request_wrapper * 
 
 **Native result:** `void`.
 
-**Call shape [`evrpc_request_set_cb`](../net.lm2#L15008):**
+**Call shape [`evrpc_request_set_cb`](../net.lm2#L14854):**
 
 ```lm2
 net\event\libevent\evrpc_request_set_cb(input_ctx input_cb input_cb_arg)
@@ -15864,7 +15864,7 @@ net\event\libevent\evrpc_request_set_cb(input_ctx input_cb input_cb_arg)
 
 **C implementation:** [evrpc.c:1165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1165)
 
-Source: [rpc.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L618)
+Source: [rpc.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-618) · [LMX adapter: net.lm2:14844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14844)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15885,7 +15885,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_request_set_pool ( struct evrpc_request_wrapper 
 
 **Native result:** `void`.
 
-**Call shape [`evrpc_request_set_pool`](../net.lm2#L15019):**
+**Call shape [`evrpc_request_set_pool`](../net.lm2#L14866):**
 
 ```lm2
 net\event\libevent\evrpc_request_set_pool(input_ctx input_pool)
@@ -15893,7 +15893,7 @@ net\event\libevent\evrpc_request_set_pool(input_ctx input_pool)
 
 **C implementation:** [evrpc.c:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1158)
 
-Source: [rpc.h:615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L615)
+Source: [rpc.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-615) · [LMX adapter: net.lm2:14859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14859)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15919,7 +15919,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_resume_request ( void * vbase , void * ctx , enum
 
 **Native result:** `int`.
 
-**Call shape [`evrpc_resume_request`](../net.lm2#L11644):**
+**Call shape [`evrpc_resume_request`](../net.lm2#L11462):**
 
 ```lm2
 net\event\libevent\evrpc_resume_request(input_vbase input_ctx input_res)
@@ -15927,7 +15927,7 @@ net\event\libevent\evrpc_resume_request(input_vbase input_ctx input_res)
 
 **C implementation:** [evrpc.c:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-779)
 
-Source: [rpc.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L531) · [rpc.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L537)
+Source: [rpc.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-531) · [LMX adapter: net.lm2:11452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11452) · [rpc.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-537) · [LMX adapter: net.lm2:11452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11452)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15946,7 +15946,7 @@ Function for sending a generic RPC request.
 | `reply` | `@` | Application reply-message object filled by the RPC response decoder. † |
 | `cb` | `evrpc_send_request_generic_cb_callback` | RPC handler or completion callback associated with the registered/requested method. † |
 | `cb_arg` | `@` | Application context passed to the RPC handler/completion callback. † |
-| `rpcname` | `const_char_ptr` | RPC method name used for dispatch or registration. † |
+| `rpcname` | `const: @char` | RPC method name used for dispatch or registration. † |
 | `req_marshal` | `evrpc_send_request_generic_req_marshal_callback` | Callback serializing the request object into the event buffer. † |
 | `rpl_clear` | `evrpc_send_request_generic_rpl_clear_callback` | Callback resetting the reply object before or after decoding. † |
 | `rpl_unmarshal` | `evrpc_send_request_generic_rpl_unmarshal_callback` | Callback decoding response bytes into the application reply object. † |
@@ -15959,7 +15959,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_send_request_generic ( struct evrpc_pool * pool ,
 
 **Native result:** `int`.
 
-**Call shape [`evrpc_send_request_generic`](../net.lm2#L14976):**
+**Call shape [`evrpc_send_request_generic`](../net.lm2#L14820):**
 
 ```lm2
 net\event\libevent\evrpc_send_request_generic(input_pool input_request input_reply input_cb input_cb_arg input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal)
@@ -15976,7 +15976,7 @@ see: EVRPC_MAKE_REQUEST()
 
 **C implementation:** [evrpc.c:1079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1079)
 
-Source: [rpc.h:578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L578) · [rpc.h:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L586)
+Source: [rpc.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-578) · [LMX adapter: net.lm2:14795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14795) · [rpc.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-586) · [LMX adapter: net.lm2:14795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14795)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -15991,7 +15991,7 @@ Unregisters an already registered RPC
 | Name | LMX type | Meaning |
 |---|---|---|
 | `base` | `@struct_evrpc_base` | the evrpc_base object from which to unregister an RPC |
-| `name` | `const_char_ptr` | the name of the rpc to unregister |
+| `name` | `const: @char` | the name of the rpc to unregister |
 
 **LMX result type:** `int`.
 
@@ -16001,7 +16001,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_unregister_rpc ( struct evrpc_base * base , const
 
 **Result:** -1 on error or 0 when successful.
 
-**Call shape [`evrpc_unregister_rpc`](../net.lm2#L14855):**
+**Call shape [`evrpc_unregister_rpc`](../net.lm2#L14687):**
 
 ```lm2
 net\event\libevent\evrpc_unregister_rpc(input_base input_name)
@@ -16016,7 +16016,7 @@ see: EVRPC_REGISTER()
 
 **C implementation:** [evrpc.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-250)
 
-Source: [rpc.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L352) · [rpc.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L363)
+Source: [rpc.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-352) · [LMX adapter: net.lm2:14678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14678) · [rpc.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Frpc.h&lang=en#line-363) · [LMX adapter: net.lm2:14678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14678)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16038,7 +16038,7 @@ EVENT2_EXPORT_SYMBOL int evtag_consume ( struct evbuffer * evbuf )
 
 **Native result:** `int`.
 
-**Call shape [`evtag_consume`](../net.lm2#L15938):**
+**Call shape [`evtag_consume`](../net.lm2#L15796):**
 
 ```lm2
 net\event\libevent\evtag_consume(input_evbuf)
@@ -16046,7 +16046,7 @@ net\event\libevent\evtag_consume(input_evbuf)
 
 **C implementation:** [event_tagging.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-459)
 
-Source: [tag.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L123)
+Source: [tag.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-123) · [LMX adapter: net.lm2:15791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15791)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16069,7 +16069,7 @@ EVENT2_EXPORT_SYMBOL void evtag_encode_int ( struct evbuffer * evbuf , ev_uint32
 
 **Native result:** `void`.
 
-**Call shape [`evtag_encode_int`](../net.lm2#L12441):**
+**Call shape [`evtag_encode_int`](../net.lm2#L12267):**
 
 ```lm2
 net\event\libevent\evtag_encode_int(input_evbuf input_number)
@@ -16086,7 +16086,7 @@ integers.  This function is byte-order independent.
 
 **C implementation:** [event_tagging.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-157)
 
-Source: [tag.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L83) · [tag.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L94)
+Source: [tag.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-83) · [LMX adapter: net.lm2:12260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12260) · [tag.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-94) · [LMX adapter: net.lm2:12260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12260)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16107,7 +16107,7 @@ EVENT2_EXPORT_SYMBOL void evtag_encode_int64 ( struct evbuffer * evbuf , ev_uint
 
 **Native result:** `void`.
 
-**Call shape [`evtag_encode_int64`](../net.lm2#L12628):**
+**Call shape [`evtag_encode_int64`](../net.lm2#L12454):**
 
 ```lm2
 net\event\libevent\evtag_encode_int64(input_evbuf input_number)
@@ -16115,7 +16115,7 @@ net\event\libevent\evtag_encode_int64(input_evbuf input_number)
 
 **C implementation:** [event_tagging.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-165)
 
-Source: [tag.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L96)
+Source: [tag.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-96) · [LMX adapter: net.lm2:12448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12448)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16135,7 +16135,7 @@ EVENT2_EXPORT_SYMBOL void evtag_init ( void )
 
 **Native result:** `void`.
 
-**Call shape [`evtag_init`](../net.lm2#L15316):**
+**Call shape [`evtag_init`](../net.lm2#L15165):**
 
 ```lm2
 net\event\libevent\evtag_init()
@@ -16143,7 +16143,7 @@ net\event\libevent\evtag_init()
 
 **C implementation:** [event_tagging.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-106)
 
-Source: [tag.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L55) · [tag.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L62)
+Source: [tag.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-55) · [LMX adapter: net.lm2:15145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15145) · [tag.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-62) · [LMX adapter: net.lm2:15145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15145)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16159,7 +16159,7 @@ Marshal a data type, the general format is as follows:
 |---|---|---|
 | `evbuf` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
 | `tag` | `ev_uint32_t` | Field tag number written before this serialized value. † |
-| `data` | `const_void_ptr` | Source payload bytes for the tagged field. † |
+| `data` | `const: @` | Source payload bytes for the tagged field. † |
 | `len` | `ev_uint32_t` | Payload byte length to encode. † |
 
 ```c
@@ -16168,7 +16168,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal ( struct evbuffer * evbuf , ev_uint32_t 
 
 **Native result:** `void`.
 
-**Call shape [`evtag_marshal`](../net.lm2#L12470):**
+**Call shape [`evtag_marshal`](../net.lm2#L12296):**
 
 ```lm2
 net\event\libevent\evtag_marshal(input_evbuf input_tag input_data input_len)
@@ -16183,7 +16183,7 @@ tag number: one byte; length: var bytes; payload: var bytes
 
 **C implementation:** [event_tagging.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-262)
 
-Source: [event_tagging.c:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event_tagging.c#L255) · [tag.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L77)
+Source: [event_tagging.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-255) · [tag.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-77) · [LMX adapter: net.lm2:12285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12285)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16205,7 +16205,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_buffer ( struct evbuffer * evbuf , ev_ui
 
 **Native result:** `void`.
 
-**Call shape [`evtag_marshal_buffer`](../net.lm2#L12570):**
+**Call shape [`evtag_marshal_buffer`](../net.lm2#L12396):**
 
 ```lm2
 net\event\libevent\evtag_marshal_buffer(input_evbuf input_tag input_data)
@@ -16213,7 +16213,7 @@ net\event\libevent\evtag_marshal_buffer(input_evbuf input_tag input_data)
 
 **C implementation:** [event_tagging.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-271)
 
-Source: [tag.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L80)
+Source: [tag.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-80) · [LMX adapter: net.lm2:12388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12388)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16237,7 +16237,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_int ( struct evbuffer * evbuf , ev_uint3
 
 **Native result:** `void`.
 
-**Call shape [`evtag_marshal_int`](../net.lm2#L12484):**
+**Call shape [`evtag_marshal_int`](../net.lm2#L12310):**
 
 ```lm2
 net\event\libevent\evtag_marshal_int(input_evbuf input_tag input_integer)
@@ -16245,7 +16245,7 @@ net\event\libevent\evtag_marshal_int(input_evbuf input_tag input_integer)
 
 **C implementation:** [event_tagging.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-282)
 
-Source: [event_tagging.c:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event_tagging.c#L280) · [tag.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L99)
+Source: [event_tagging.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-280) · [tag.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-99) · [LMX adapter: net.lm2:12301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12301)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16267,7 +16267,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_int64 ( struct evbuffer * evbuf , ev_uin
 
 **Native result:** `void`.
 
-**Call shape [`evtag_marshal_int64`](../net.lm2#L12497):**
+**Call shape [`evtag_marshal_int64`](../net.lm2#L12323):**
 
 ```lm2
 net\event\libevent\evtag_marshal_int64(input_evbuf input_tag input_integer)
@@ -16275,7 +16275,7 @@ net\event\libevent\evtag_marshal_int64(input_evbuf input_tag input_integer)
 
 **C implementation:** [event_tagging.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-293)
 
-Source: [tag.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L102)
+Source: [tag.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-102) · [LMX adapter: net.lm2:12315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12315)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16289,7 +16289,7 @@ Source: [tag.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 |---|---|---|
 | `buf` | `@struct_evbuffer` | Expandable byte buffer used for network I/O. † |
 | `tag` | `ev_uint32_t` | Field tag number written before this serialized value. † |
-| `string` | `const_char_ptr` | Character data processed by this text operation. † |
+| `string` | `const: @char` | Character data processed by this text operation. † |
 
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_marshal_string ( struct evbuffer * buf , ev_uint32_t tag , const char * string )
@@ -16297,7 +16297,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_string ( struct evbuffer * buf , ev_uint
 
 **Native result:** `void`.
 
-**Call shape [`evtag_marshal_string`](../net.lm2#L12454):**
+**Call shape [`evtag_marshal_string`](../net.lm2#L12280):**
 
 ```lm2
 net\event\libevent\evtag_marshal_string(input_buf input_tag input_string)
@@ -16305,7 +16305,7 @@ net\event\libevent\evtag_marshal_string(input_buf input_tag input_string)
 
 **C implementation:** [event_tagging.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-305)
 
-Source: [tag.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L106)
+Source: [tag.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-106) · [LMX adapter: net.lm2:12272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12272)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16327,7 +16327,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_timeval ( struct evbuffer * evbuf , ev_u
 
 **Native result:** `void`.
 
-**Call shape [`evtag_marshal_timeval`](../net.lm2#L12596):**
+**Call shape [`evtag_marshal_timeval`](../net.lm2#L12422):**
 
 ```lm2
 net\event\libevent\evtag_marshal_timeval(input_evbuf input_tag input_tv)
@@ -16335,7 +16335,7 @@ net\event\libevent\evtag_marshal_timeval(input_evbuf input_tag input_tv)
 
 **C implementation:** [event_tagging.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-312)
 
-Source: [tag.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L110)
+Source: [tag.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-110) · [LMX adapter: net.lm2:12414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12414)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16358,7 +16358,7 @@ EVENT2_EXPORT_SYMBOL int evtag_payload_length ( struct evbuffer * evbuf , ev_uin
 
 **Native result:** `int`.
 
-**Call shape [`evtag_payload_length`](../net.lm2#L12855):**
+**Call shape [`evtag_payload_length`](../net.lm2#L12682):**
 
 ```lm2
 net\event\libevent\evtag_payload_length(input_evbuf input_plength)
@@ -16366,7 +16366,7 @@ net\event\libevent\evtag_payload_length(input_evbuf input_plength)
 
 **C implementation:** [event_tagging.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-425)
 
-Source: [tag.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L121)
+Source: [tag.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-121) · [LMX adapter: net.lm2:12675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12675)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16389,7 +16389,7 @@ EVENT2_EXPORT_SYMBOL int evtag_peek ( struct evbuffer * evbuf , ev_uint32_t * pt
 
 **Native result:** `int`.
 
-**Call shape [`evtag_peek`](../net.lm2#L12872):**
+**Call shape [`evtag_peek`](../net.lm2#L12699):**
 
 ```lm2
 net\event\libevent\evtag_peek(input_evbuf input_ptag)
@@ -16397,7 +16397,7 @@ net\event\libevent\evtag_peek(input_evbuf input_ptag)
 
 **C implementation:** [event_tagging.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-401)
 
-Source: [tag.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L117)
+Source: [tag.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-117) · [LMX adapter: net.lm2:12692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12692)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16420,7 +16420,7 @@ EVENT2_EXPORT_SYMBOL int evtag_peek_length ( struct evbuffer * evbuf , ev_uint32
 
 **Native result:** `int`.
 
-**Call shape [`evtag_peek_length`](../net.lm2#L12861):**
+**Call shape [`evtag_peek_length`](../net.lm2#L12688):**
 
 ```lm2
 net\event\libevent\evtag_peek_length(input_evbuf input_plength)
@@ -16428,7 +16428,7 @@ net\event\libevent\evtag_peek_length(input_evbuf input_plength)
 
 **C implementation:** [event_tagging.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-407)
 
-Source: [tag.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L119)
+Source: [tag.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-119) · [LMX adapter: net.lm2:12675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12675)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16454,7 +16454,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal ( struct evbuffer * src , ev_uint32_t *
 
 **Native result:** `int`.
 
-**Call shape [`evtag_unmarshal`](../net.lm2#L12895):**
+**Call shape [`evtag_unmarshal`](../net.lm2#L12722):**
 
 ```lm2
 net\event\libevent\evtag_unmarshal(input_src input_ptag input_dst)
@@ -16462,7 +16462,7 @@ net\event\libevent\evtag_unmarshal(input_src input_ptag input_dst)
 
 **C implementation:** [event_tagging.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-472)
 
-Source: [event_tagging.c:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event_tagging.c#L469) · [tag.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L114)
+Source: [event_tagging.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-469) · [tag.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-114) · [LMX adapter: net.lm2:12712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12712)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16489,7 +16489,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_fixed ( struct evbuffer * src , ev_uint
 
 **Native result:** `int`.
 
-**Call shape [`evtag_unmarshal_fixed`](../net.lm2#L12514):**
+**Call shape [`evtag_unmarshal_fixed`](../net.lm2#L12340):**
 
 ```lm2
 net\event\libevent\evtag_unmarshal_fixed(input_src input_need_tag input_data input_len)
@@ -16497,7 +16497,7 @@ net\event\libevent\evtag_unmarshal_fixed(input_src input_need_tag input_data inp
 
 **C implementation:** [event_tagging.c:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-544)
 
-Source: [event_tagging.c:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event_tagging.c#L541) · [tag.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L133)
+Source: [event_tagging.c:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-541) · [tag.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-133) · [LMX adapter: net.lm2:12328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12328)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16522,7 +16522,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_header ( struct evbuffer * evbuf , ev_u
 
 **Result:** -1 on failure or the number of bytes in the remaining payload.
 
-**Call shape [`evtag_unmarshal_header`](../net.lm2#L12880):**
+**Call shape [`evtag_unmarshal_header`](../net.lm2#L12707):**
 
 ```lm2
 net\event\libevent\evtag_unmarshal_header(input_evbuf input_ptag)
@@ -16539,7 +16539,7 @@ just unmarshals the header and returns the length of the remaining data
 
 **C implementation:** [event_tagging.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-443)
 
-Source: [event_tagging.c:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event_tagging.c#L440) · [tag.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L64) · [tag.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L74)
+Source: [event_tagging.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-440) · [tag.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-64) · [LMX adapter: net.lm2:12692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12692) · [tag.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-74) · [LMX adapter: net.lm2:12692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12692)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16565,7 +16565,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_int ( struct evbuffer * evbuf , ev_uint
 
 **Native result:** `int`.
 
-**Call shape [`evtag_unmarshal_int`](../net.lm2#L12529):**
+**Call shape [`evtag_unmarshal_int`](../net.lm2#L12355):**
 
 ```lm2
 net\event\libevent\evtag_unmarshal_int(input_evbuf input_need_tag input_pinteger)
@@ -16573,7 +16573,7 @@ net\event\libevent\evtag_unmarshal_int(input_evbuf input_need_tag input_pinteger
 
 **C implementation:** [event_tagging.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-490)
 
-Source: [event_tagging.c:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event_tagging.c#L487) · [tag.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L126)
+Source: [event_tagging.c:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-487) · [tag.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-126) · [LMX adapter: net.lm2:12345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12345)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16597,7 +16597,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_int64 ( struct evbuffer * evbuf , ev_ui
 
 **Native result:** `int`.
 
-**Call shape [`evtag_unmarshal_int64`](../net.lm2#L12543):**
+**Call shape [`evtag_unmarshal_int64`](../net.lm2#L12369):**
 
 ```lm2
 net\event\libevent\evtag_unmarshal_int64(input_evbuf input_need_tag input_pinteger)
@@ -16605,7 +16605,7 @@ net\event\libevent\evtag_unmarshal_int64(input_evbuf input_need_tag input_pinteg
 
 **C implementation:** [event_tagging.c:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-516)
 
-Source: [tag.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L129)
+Source: [tag.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-129) · [LMX adapter: net.lm2:12360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12360)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16629,7 +16629,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_string ( struct evbuffer * evbuf , ev_u
 
 **Native result:** `int`.
 
-**Call shape [`evtag_unmarshal_string`](../net.lm2#L12557):**
+**Call shape [`evtag_unmarshal_string`](../net.lm2#L12383):**
 
 ```lm2
 net\event\libevent\evtag_unmarshal_string(input_evbuf input_need_tag input_pstring)
@@ -16637,7 +16637,7 @@ net\event\libevent\evtag_unmarshal_string(input_evbuf input_need_tag input_pstri
 
 **C implementation:** [event_tagging.c:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-563)
 
-Source: [tag.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L137)
+Source: [tag.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-137) · [LMX adapter: net.lm2:12374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12374)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16661,7 +16661,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_timeval ( struct evbuffer * evbuf , ev_
 
 **Native result:** `int`.
 
-**Call shape [`evtag_unmarshal_timeval`](../net.lm2#L12584):**
+**Call shape [`evtag_unmarshal_timeval`](../net.lm2#L12410):**
 
 ```lm2
 net\event\libevent\evtag_unmarshal_timeval(input_evbuf input_need_tag input_ptv)
@@ -16669,7 +16669,7 @@ net\event\libevent\evtag_unmarshal_timeval(input_evbuf input_need_tag input_ptv)
 
 **C implementation:** [event_tagging.c:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-585)
 
-Source: [tag.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L141)
+Source: [tag.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Ftag.h&lang=en#line-141) · [LMX adapter: net.lm2:12401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-12401)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16689,7 +16689,7 @@ EVENT2_EXPORT_SYMBOL void evthread_enable_lock_debugging ( void )
 
 **Native result:** `void`.
 
-**Call shape [`evthread_enable_lock_debugging`](../net.lm2#L15323):**
+**Call shape [`evthread_enable_lock_debugging`](../net.lm2#L15172):**
 
 ```lm2
 net\event\libevent\evthread_enable_lock_debugging()
@@ -16705,7 +16705,7 @@ allocated.
 
 **C implementation:** [evthread.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-318)
 
-Source: [thread.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L221) · [thread.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L228)
+Source: [thread.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-221) · [LMX adapter: net.lm2:15145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15145) · [thread.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-228) · [LMX adapter: net.lm2:15145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15145)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16725,7 +16725,7 @@ EVENT2_EXPORT_SYMBOL void evthread_enable_lock_debuging ( void )
 
 **Native result:** `void`.
 
-**Call shape [`evthread_enable_lock_debuging`](../net.lm2#L15329):**
+**Call shape [`evthread_enable_lock_debuging`](../net.lm2#L15178):**
 
 ```lm2
 net\event\libevent\evthread_enable_lock_debuging()
@@ -16740,7 +16740,7 @@ misspelled version for backward compatibility
 
 **C implementation:** [evthread.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-312)
 
-Source: [evthread.c:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evthread.c#L310) · [thread.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L230) · [thread.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L233)
+Source: [evthread.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-310) · [thread.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-230) · [LMX adapter: net.lm2:15145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15145) · [thread.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-233) · [LMX adapter: net.lm2:15145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15145)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16764,7 +16764,7 @@ EVENT2_EXPORT_SYMBOL int evthread_make_base_notifiable ( struct event_base * bas
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evthread_make_base_notifiable`](../net.lm2#L16226):**
+**Call shape [`evthread_make_base_notifiable`](../net.lm2#L16085):**
 
 ```lm2
 net\event\libevent\evthread_make_base_notifiable(input_base)
@@ -16792,7 +16792,7 @@ support should be necessary and sufficient.
 
 **C implementation:** [event.c:3632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3632)
 
-Source: [thread.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L238) · [thread.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L247)
+Source: [thread.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-238) · [LMX adapter: net.lm2:16071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16071) · [thread.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-247) · [LMX adapter: net.lm2:16071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16071)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16806,7 +16806,7 @@ Sets a group of functions that Libevent should use for condition variables. For 
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_struct_evthread_condition_callbacks` | Threading backend callbacks for condition-variable allocation, waiting and signaling. † |
+| `arg1` | `const: @struct_evthread_condition_callbacks` | Threading backend callbacks for condition-variable allocation, waiting and signaling. † |
 
 **LMX result type:** `int`.
 
@@ -16816,7 +16816,7 @@ EVENT2_EXPORT_SYMBOL int evthread_set_condition_callbacks ( const struct evthrea
 
 **Native result:** `int`.
 
-**Call shape [`evthread_set_condition_callbacks`](../net.lm2#L15612):**
+**Call shape [`evthread_set_condition_callbacks`](../net.lm2#L15463):**
 
 ```lm2
 net\event\libevent\evthread_set_condition_callbacks(input_arg1)
@@ -16833,7 +16833,7 @@ evthread_use_windows_threads() or evthread_use_pthreads() if you can.
 
 **C implementation:** [evthread.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-136)
 
-Source: [thread.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L172) · [thread.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L181) · [evthread.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evthread.c#L136)
+Source: [thread.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-172) · [LMX adapter: net.lm2:15455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15455) · [thread.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-181) · [LMX adapter: net.lm2:15455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15455) · [evthread.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-136)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16855,7 +16855,7 @@ EVENT2_EXPORT_SYMBOL void evthread_set_id_callback ( unsigned long ( * id_fn ) (
 
 **Native result:** `void`.
 
-**Call shape [`evthread_set_id_callback`](../net.lm2#L11021):**
+**Call shape [`evthread_set_id_callback`](../net.lm2#L10847):**
 
 ```lm2
 net\event\libevent\evthread_set_id_callback(input_id_fn)
@@ -16863,7 +16863,7 @@ net\event\libevent\evthread_set_id_callback(input_id_fn)
 
 **C implementation:** [evthread.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-72)
 
-Source: [thread.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L184) · [thread.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L192)
+Source: [thread.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-184) · [LMX adapter: net.lm2:10841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10841) · [thread.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-192) · [LMX adapter: net.lm2:10841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10841)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16877,7 +16877,7 @@ Sets a group of functions that Libevent should use for locking. For full informa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_struct_evthread_lock_callbacks` | Threading backend callbacks for lock allocation, acquisition, release and cleanup. † |
+| `arg1` | `const: @struct_evthread_lock_callbacks` | Threading backend callbacks for lock allocation, acquisition, release and cleanup. † |
 
 **LMX result type:** `int`.
 
@@ -16887,7 +16887,7 @@ EVENT2_EXPORT_SYMBOL int evthread_set_lock_callbacks ( const struct evthread_loc
 
 **Native result:** `int`.
 
-**Call shape [`evthread_set_lock_callbacks`](../net.lm2#L15624):**
+**Call shape [`evthread_set_lock_callbacks`](../net.lm2#L15476):**
 
 ```lm2
 net\event\libevent\evthread_set_lock_callbacks(input_arg1)
@@ -16904,7 +16904,7 @@ evthread_use_windows_threads() or evthread_use_posix_threads() if you can.
 
 **C implementation:** [evthread.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-93)
 
-Source: [thread.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L121) · [thread.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L130) · [evthread.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evthread.c#L93)
+Source: [thread.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-121) · [LMX adapter: net.lm2:15468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15468) · [thread.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-130) · [LMX adapter: net.lm2:15468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15468) · [evthread.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-93)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16926,7 +16926,7 @@ EVENT2_EXPORT_SYMBOL int evthread_use_pthreads ( void )
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evthread_use_pthreads`](../net.lm2#L15189):**
+**Call shape [`evthread_use_pthreads`](../net.lm2#L15038):**
 
 ```lm2
 net\event\libevent\evthread_use_pthreads()
@@ -16934,7 +16934,7 @@ net\event\libevent\evthread_use_pthreads()
 
 **C implementation:** [evthread_pthread.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread_pthread.c&lang=en#line-164)
 
-Source: [thread.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L209) · [thread.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L215)
+Source: [thread.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-209) · [LMX adapter: net.lm2:14991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14991) · [thread.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-215) · [LMX adapter: net.lm2:14991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14991)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16956,7 +16956,7 @@ EVENT2_EXPORT_SYMBOL int evthread_use_windows_threads ( void )
 
 **Result:** 0 on success, -1 on failure.
 
-**Call shape [`evthread_use_windows_threads`](../net.lm2#L15197):**
+**Call shape [`evthread_use_windows_threads`](../net.lm2#L15046):**
 
 ```lm2
 net\event\libevent\evthread_use_windows_threads()
@@ -16964,7 +16964,7 @@ net\event\libevent\evthread_use_windows_threads()
 
 **C implementation:** [evthread_win32.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread_win32.c&lang=en#line-300)
 
-Source: [thread.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L196) · [thread.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L201)
+Source: [thread.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-196) · [LMX adapter: net.lm2:14991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14991) · [thread.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fthread.h&lang=en#line-201) · [LMX adapter: net.lm2:14991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14991)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -16978,8 +16978,8 @@ As strcasecmp, but always compares the characters in locale-independent ASCII. T
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str1` | `const_char_ptr` | One of the ASCII strings compared without case distinctions. † |
-| `str2` | `const_char_ptr` | One of the ASCII strings compared without case distinctions. † |
+| `str1` | `const: @char` | One of the ASCII strings compared without case distinctions. † |
+| `str2` | `const: @char` | One of the ASCII strings compared without case distinctions. † |
 
 **LMX result type:** `int`.
 
@@ -16989,7 +16989,7 @@ EVENT2_EXPORT_SYMBOL int evutil_ascii_strcasecmp ( const char * str1 , const cha
 
 **Native result:** `int`.
 
-**Call shape [`evutil_ascii_strcasecmp`](../net.lm2#L10035):**
+**Call shape [`evutil_ascii_strcasecmp`](../net.lm2#L10041):**
 
 ```lm2
 net\event\libevent\evutil_ascii_strcasecmp(input_str1 input_str2)
@@ -16997,7 +16997,7 @@ net\event\libevent\evutil_ascii_strcasecmp(input_str1 input_str2)
 
 **C implementation:** [evutil.c:2394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-2394)
 
-Source: [util.h:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L658) · [util.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L662)
+Source: [util.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-658) · [LMX adapter: net.lm2:10032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10032) · [util.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-662) · [LMX adapter: net.lm2:10032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10032)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17011,8 +17011,8 @@ As strncasecmp, but always compares the characters in locale-independent ASCII. 
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str1` | `const_char_ptr` | One of the ASCII strings compared without case distinctions. † |
-| `str2` | `const_char_ptr` | One of the ASCII strings compared without case distinctions. † |
+| `str1` | `const: @char` | One of the ASCII strings compared without case distinctions. † |
+| `str2` | `const: @char` | One of the ASCII strings compared without case distinctions. † |
 | `n` | `size_t` | Maximum number of string bytes to compare. † |
 
 **LMX result type:** `int`.
@@ -17023,7 +17023,7 @@ EVENT2_EXPORT_SYMBOL int evutil_ascii_strncasecmp ( const char * str1 , const ch
 
 **Native result:** `int`.
 
-**Call shape [`evutil_ascii_strncasecmp`](../net.lm2#L11205):**
+**Call shape [`evutil_ascii_strncasecmp`](../net.lm2#L11023):**
 
 ```lm2
 net\event\libevent\evutil_ascii_strncasecmp(input_str1 input_str2 input_n)
@@ -17031,7 +17031,7 @@ net\event\libevent\evutil_ascii_strncasecmp(input_str1 input_str2 input_n)
 
 **C implementation:** [evutil.c:2408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-2408)
 
-Source: [util.h:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L663) · [util.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L667)
+Source: [util.h:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-663) · [LMX adapter: net.lm2:11012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11012) · [util.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-667) · [LMX adapter: net.lm2:11012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11012)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17056,7 +17056,7 @@ EVENT2_EXPORT_SYMBOL int evutil_closesocket ( evutil_socket_t sock )
 **Result:** 0 on success (whether the operation is supported or not),
 -1 on failure
 
-**Call shape [`evutil_closesocket`](../net.lm2#L11043):**
+**Call shape [`evutil_closesocket`](../net.lm2#L10869):**
 
 ```lm2
 net\event\libevent\evutil_closesocket(input_sock)
@@ -17076,7 +17076,7 @@ Success gives 1. On failure `status` retains the original diagnostic code.
 
 **C implementation:** [evutil.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-455)
 
-Source: [util.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L447) · [util.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L455)
+Source: [util.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-447) · [LMX adapter: net.lm2:10862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10862) · [util.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-455) · [LMX adapter: net.lm2:10862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10862)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17101,7 +17101,7 @@ EVENT2_EXPORT_SYMBOL int evutil_configure_monotonic_time ( struct evutil_monoton
 
 **Native result:** `int`.
 
-**Call shape [`evutil_configure_monotonic_time`](../net.lm2#L15032):**
+**Call shape [`evutil_configure_monotonic_time`](../net.lm2#L14880):**
 
 ```lm2
 net\event\libevent\evutil_configure_monotonic_time(input_timer input_flags)
@@ -17128,7 +17128,7 @@ Set up a struct evutil_monotonic_timer for initial use
 
 **C implementation:** [evutil_time.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-279)
 
-Source: [evutil_time.c:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evutil_time.c#L275) · [util.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L357) · [util.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L361)
+Source: [evutil_time.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-275) · [util.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-357) · [LMX adapter: net.lm2:14871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14871) · [util.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-361) · [LMX adapter: net.lm2:14871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14871)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17143,8 +17143,8 @@ Format a date string using RFC 1123 format (used in HTTP). If `tm` is NULL, curr
 | Name | LMX type | Meaning |
 |---|---|---|
 | `date` | `@char` | Destination for the RFC 1123-formatted date string. † |
-| `datelen` | `const_size_t` | Length or extent of the data referenced by `date`. † |
-| `tm` | `@const_struct_tm` | Broken-down UTC date/time to format. † |
+| `datelen` | `const: size_t` | Length or extent of the data referenced by `date`. † |
+| `tm` | `const: @tm` | Broken-down UTC date/time to format. † |
 
 **LMX result type:** `int`.
 
@@ -17154,7 +17154,7 @@ EVENT2_EXPORT_SYMBOL int evutil_date_rfc1123 ( char * date , const size_t datele
 
 **Native result:** `int`.
 
-**Call shape [`evutil_date_rfc1123`](../net.lm2#L11673):**
+**Call shape [`evutil_date_rfc1123`](../net.lm2#L11491):**
 
 ```lm2
 net\event\libevent\evutil_date_rfc1123(input_date input_datelen input_tm)
@@ -17162,7 +17162,7 @@ net\event\libevent\evutil_date_rfc1123(input_date input_datelen input_tm)
 
 **C implementation:** [evutil_time.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-184)
 
-Source: [util.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L334) · [util.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L341)
+Source: [util.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-334) · [LMX adapter: net.lm2:11479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11479) · [util.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-341) · [LMX adapter: net.lm2:11479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11479)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17184,7 +17184,7 @@ EVENT2_EXPORT_SYMBOL void evutil_freeaddrinfo ( struct evutil_addrinfo * ai )
 
 **Native result:** `void`.
 
-**Call shape [`evutil_freeaddrinfo`](../net.lm2#L16590):**
+**Call shape [`evutil_freeaddrinfo`](../net.lm2#L16450):**
 
 ```lm2
 net\event\libevent\evutil_freeaddrinfo(input_ai)
@@ -17192,7 +17192,7 @@ net\event\libevent\evutil_freeaddrinfo(input_ai)
 
 **C implementation:** [evutil.c:1577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1577)
 
-Source: [util.h:811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L811) · [util.h:813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L813)
+Source: [util.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-811) · [LMX adapter: net.lm2:16445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16445) · [util.h:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-813) · [LMX adapter: net.lm2:16445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16445)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17206,7 +17206,7 @@ Source: [util.h:811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `err` | `int` | Address-resolution/socket error code whose message is requested. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evutil_gai_strerror ( int err )
@@ -17214,7 +17214,7 @@ EVENT2_EXPORT_SYMBOL const char * evutil_gai_strerror ( int err )
 
 **Native result:** `const char *`.
 
-**Call shape [`evutil_gai_strerror`](../net.lm2#L11136):**
+**Call shape [`evutil_gai_strerror`](../net.lm2#L10952):**
 
 ```lm2
 net\event\libevent\evutil_gai_strerror(input_err)
@@ -17222,7 +17222,7 @@ net\event\libevent\evutil_gai_strerror(input_err)
 
 **C implementation:** [evutil.c:1640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1640)
 
-Source: [util.h:816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L816)
+Source: [util.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-816) · [LMX adapter: net.lm2:10940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10940)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17236,9 +17236,9 @@ This function clones getaddrinfo for systems that don't have it. For full detail
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nodename` | `const_char_ptr` | Host name or textual address to resolve. † |
-| `servname` | `const_char_ptr` | Service name or numeric port text to combine with the resolved address. † |
-| `hints_in` | `@const_struct_evutil_addrinfo` | Constraints on returned addresses: family, socket type, protocol and lookup flags. † |
+| `nodename` | `const: @char` | Host name or textual address to resolve. † |
+| `servname` | `const: @char` | Service name or numeric port text to combine with the resolved address. † |
+| `hints_in` | `const: @struct_evutil_addrinfo` | Constraints on returned addresses: family, socket type, protocol and lookup flags. † |
 | `res` | `@@struct_evutil_addrinfo` | Receives the linked list of matching socket addresses and protocol information. † |
 
 **LMX result type:** `int`.
@@ -17249,7 +17249,7 @@ EVENT2_EXPORT_SYMBOL int evutil_getaddrinfo ( const char * nodename , const char
 
 **Native result:** `int`.
 
-**Call shape [`evutil_getaddrinfo`](../net.lm2#L11189):**
+**Call shape [`evutil_getaddrinfo`](../net.lm2#L11007):**
 
 ```lm2
 net\event\libevent\evutil_getaddrinfo(input_nodename input_servname input_hints_in input_res)
@@ -17269,7 +17269,7 @@ For a nonblocking variant, see evdns_getaddrinfo.
 
 **C implementation:** [evutil.c:1386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1386)
 
-Source: [util.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L796) · [util.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L808)
+Source: [util.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-796) · [LMX adapter: net.lm2:10993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10993) · [util.h:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-808) · [LMX adapter: net.lm2:10993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10993)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17294,7 +17294,7 @@ EVENT2_EXPORT_SYMBOL int evutil_gettime_monotonic ( struct evutil_monotonic_time
 
 **Native result:** `int`.
 
-**Call shape [`evutil_gettime_monotonic`](../net.lm2#L15048):**
+**Call shape [`evutil_gettime_monotonic`](../net.lm2#L14897):**
 
 ```lm2
 net\event\libevent\evutil_gettime_monotonic(input_timer input_tp)
@@ -17312,7 +17312,7 @@ Query the current monotonic time
 
 **C implementation:** [evutil_time.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-289)
 
-Source: [evutil_time.c:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evutil_time.c#L285) · [util.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L364) · [util.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L375)
+Source: [evutil_time.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-285) · [util.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-364) · [LMX adapter: net.lm2:14885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14885) · [util.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-375) · [LMX adapter: net.lm2:14885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14885)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17335,7 +17335,7 @@ EVENT2_EXPORT_SYMBOL int evutil_gettimeofday ( struct timeval * tv , struct time
 
 **Native result:** `int`.
 
-**Call shape [`evutil_gettimeofday`](../net.lm2#L15060):**
+**Call shape [`evutil_gettimeofday`](../net.lm2#L14909):**
 
 ```lm2
 net\event\libevent\evutil_gettimeofday(input_tv input_tz)
@@ -17343,7 +17343,7 @@ net\event\libevent\evutil_gettimeofday(input_tv input_tz)
 
 **C implementation:** [evutil_time.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-72)
 
-Source: [util.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L590)
+Source: [util.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-590) · [LMX adapter: net.lm2:14902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14902)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17358,11 +17358,11 @@ Replacement for inet_ntop for platforms which lack it.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `af` | `int` | Address family determining the IPv4 or IPv6 representation. † |
-| `src` | `const_void_ptr` | Binary network address to format as text. † |
+| `src` | `const: @` | Binary network address to format as text. † |
 | `dst` | `@char` | Destination buffer for the textual network address. † |
 | `len` | `size_t` | Capacity of the destination address-text buffer in bytes. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evutil_inet_ntop ( int af , const void * src , char * dst , size_t len )
@@ -17370,7 +17370,7 @@ EVENT2_EXPORT_SYMBOL const char * evutil_inet_ntop ( int af , const void * src ,
 
 **Native result:** `const char *`.
 
-**Call shape [`evutil_inet_ntop`](../net.lm2#L11524):**
+**Call shape [`evutil_inet_ntop`](../net.lm2#L11342):**
 
 ```lm2
 net\event\libevent\evutil_inet_ntop(input_af input_src input_dst input_len)
@@ -17378,7 +17378,7 @@ net\event\libevent\evutil_inet_ntop(input_af input_src input_dst input_len)
 
 **C implementation:** [evutil.c:1897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1897)
 
-Source: [util.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L612) · [util.h:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L614)
+Source: [util.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-612) · [LMX adapter: net.lm2:11330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11330) · [util.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-614) · [LMX adapter: net.lm2:11330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11330)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17393,7 +17393,7 @@ Replacement for inet_pton for platforms which lack it.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `af` | `int` | Address family determining the IPv4 or IPv6 representation. † |
-| `src` | `const_char_ptr` | Textual IPv4/IPv6 address to parse. † |
+| `src` | `const: @char` | Textual IPv4/IPv6 address to parse. † |
 | `dst` | `@` | Destination for the parsed binary IP address. † |
 
 **LMX result type:** `int`.
@@ -17404,7 +17404,7 @@ EVENT2_EXPORT_SYMBOL int evutil_inet_pton ( int af , const char * src , void * d
 
 **Native result:** `int`.
 
-**Call shape [`evutil_inet_pton`](../net.lm2#L11490):**
+**Call shape [`evutil_inet_pton`](../net.lm2#L11308):**
 
 ```lm2
 net\event\libevent\evutil_inet_pton(input_af input_src input_dst)
@@ -17412,7 +17412,7 @@ net\event\libevent\evutil_inet_pton(input_af input_src input_dst)
 
 **C implementation:** [evutil.c:2029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-2029)
 
-Source: [util.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L621) · [util.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L623)
+Source: [util.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-621) · [LMX adapter: net.lm2:11298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11298) · [util.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-623) · [LMX adapter: net.lm2:11298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11298)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17427,7 +17427,7 @@ Variation of inet_pton that also parses IPv6 scopes. Public for unit tests. No r
 | Name | LMX type | Meaning |
 |---|---|---|
 | `af` | `int` | Address family determining the IPv4 or IPv6 representation. † |
-| `src` | `const_char_ptr` | Textual IPv4/IPv6 address to parse. † |
+| `src` | `const: @char` | Textual IPv4/IPv6 address to parse. † |
 | `dst` | `@` | Destination for the parsed binary IP address. † |
 | `indexp` | `@uint` | Receives the interface/scope index parsed from a scoped IPv6 address. † |
 
@@ -17439,7 +17439,7 @@ EVENT2_EXPORT_SYMBOL int evutil_inet_pton_scope ( int af , const char * src , vo
 
 **Native result:** `int`.
 
-**Call shape [`evutil_inet_pton_scope`](../net.lm2#L11507):**
+**Call shape [`evutil_inet_pton_scope`](../net.lm2#L11325):**
 
 ```lm2
 net\event\libevent\evutil_inet_pton_scope(input_af input_src input_dst input_indexp)
@@ -17447,7 +17447,7 @@ net\event\libevent\evutil_inet_pton_scope(input_af input_src input_dst input_ind
 
 **C implementation:** [evutil.c:1993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1993)
 
-Source: [util.h:615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L615) · [util.h:619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L619)
+Source: [util.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-615) · [LMX adapter: net.lm2:11313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11313) · [util.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-619) · [LMX adapter: net.lm2:11313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11313)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17471,7 +17471,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_ipv6only ( evutil_socket_t so
 
 **Result:** 0 on success, -1 on failure
 
-**Call shape [`evutil_make_listen_socket_ipv6only`](../net.lm2#L11050):**
+**Call shape [`evutil_make_listen_socket_ipv6only`](../net.lm2#L10876):**
 
 ```lm2
 net\event\libevent\evutil_make_listen_socket_ipv6only(input_sock)
@@ -17488,7 +17488,7 @@ to bind same port from different IPv4 and IPv6 handlers.
 
 **C implementation:** [evutil.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-395)
 
-Source: [util.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L426) · [util.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L436)
+Source: [util.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-426) · [LMX adapter: net.lm2:10862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10862) · [util.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-436) · [LMX adapter: net.lm2:10862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10862)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17512,7 +17512,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_reuseable ( evutil_socket_t s
 
 **Result:** 0 on success, -1 on failure
 
-**Call shape [`evutil_make_listen_socket_reuseable`](../net.lm2#L11057):**
+**Call shape [`evutil_make_listen_socket_reuseable`](../net.lm2#L10883):**
 
 ```lm2
 net\event\libevent\evutil_make_listen_socket_reuseable(input_sock)
@@ -17531,7 +17531,7 @@ allows multiple listeners to bind the same address at the same time.
 
 **C implementation:** [evutil.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-366)
 
-Source: [util.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L399) · [util.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L411)
+Source: [util.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-399) · [LMX adapter: net.lm2:10862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10862) · [util.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-411) · [LMX adapter: net.lm2:10862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10862)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17555,7 +17555,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_reuseable_port ( evutil_socke
 
 **Result:** 0 on success, -1 on failure
 
-**Call shape [`evutil_make_listen_socket_reuseable_port`](../net.lm2#L11064):**
+**Call shape [`evutil_make_listen_socket_reuseable_port`](../net.lm2#L10890):**
 
 ```lm2
 net\event\libevent\evutil_make_listen_socket_reuseable_port(input_sock)
@@ -17573,7 +17573,7 @@ This is a feature available only to Linux 3.9+
 
 **C implementation:** [evutil.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-381)
 
-Source: [util.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L413) · [util.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L424)
+Source: [util.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-413) · [LMX adapter: net.lm2:10862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10862) · [util.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-424) · [LMX adapter: net.lm2:10862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10862)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17597,7 +17597,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_socket_closeonexec ( evutil_socket_t sock )
 
 **Result:** 0 on success, -1 on failure
 
-**Call shape [`evutil_make_socket_closeonexec`](../net.lm2#L11072):**
+**Call shape [`evutil_make_socket_closeonexec`](../net.lm2#L10898):**
 
 ```lm2
 net\event\libevent\evutil_make_socket_closeonexec(input_sock)
@@ -17605,7 +17605,7 @@ net\event\libevent\evutil_make_socket_closeonexec(input_sock)
 
 **C implementation:** [evutil.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-420)
 
-Source: [util.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L438) · [util.h:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L445)
+Source: [util.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-438) · [LMX adapter: net.lm2:10862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10862) · [util.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-445) · [LMX adapter: net.lm2:10862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10862)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17629,7 +17629,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_socket_nonblocking ( evutil_socket_t sock )
 
 **Result:** 0 on success, -1 on failure
 
-**Call shape [`evutil_make_socket_nonblocking`](../net.lm2#L11079):**
+**Call shape [`evutil_make_socket_nonblocking`](../net.lm2#L10905):**
 
 ```lm2
 net\event\libevent\evutil_make_socket_nonblocking(input_sock)
@@ -17649,7 +17649,7 @@ Success gives 1. On failure `status` retains the original diagnostic code.
 
 **C implementation:** [evutil.c:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-319)
 
-Source: [util.h:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L391) · [util.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L397)
+Source: [util.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-391) · [LMX adapter: net.lm2:10862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10862) · [util.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-397) · [LMX adapter: net.lm2:10862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10862)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17674,7 +17674,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_tcp_listen_socket_deferred ( evutil_socket_
 **Result:** 0 on success (whether the operation is supported or not),
 -1 on failure
 
-**Call shape [`evutil_make_tcp_listen_socket_deferred`](../net.lm2#L11087):**
+**Call shape [`evutil_make_tcp_listen_socket_deferred`](../net.lm2#L10913):**
 
 ```lm2
 net\event\libevent\evutil_make_tcp_listen_socket_deferred(input_sock)
@@ -17691,7 +17691,7 @@ client transmits before the server needs to respond.
 
 **C implementation:** [evutil.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-406)
 
-Source: [util.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L458) · [util.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L470)
+Source: [util.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-458) · [LMX adapter: net.lm2:10862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10862) · [util.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-470) · [LMX adapter: net.lm2:10862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10862)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17713,7 +17713,7 @@ EVENT2_EXPORT_SYMBOL void evutil_monotonic_timer_free ( struct evutil_monotonic_
 
 **Native result:** `void`.
 
-**Call shape [`evutil_monotonic_timer_free`](../net.lm2#L16600):**
+**Call shape [`evutil_monotonic_timer_free`](../net.lm2#L16461):**
 
 ```lm2
 net\event\libevent\evutil_monotonic_timer_free(input_timer)
@@ -17728,7 +17728,7 @@ Free a struct evutil_monotonic_timer
 
 **C implementation:** [evutil_time.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-268)
 
-Source: [evutil_time.c:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evutil_time.c#L264) · [util.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L351) · [util.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L355)
+Source: [evutil_time.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-264) · [util.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-351) · [LMX adapter: net.lm2:16455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16455) · [util.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-355) · [LMX adapter: net.lm2:16455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-16455)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17750,7 +17750,7 @@ EVENT2_EXPORT_SYMBOL struct evutil_monotonic_timer * evutil_monotonic_timer_new 
 
 **Native result:** `struct evutil_monotonic_timer *`.
 
-**Call shape [`evutil_monotonic_timer_new`](../net.lm2#L15284):**
+**Call shape [`evutil_monotonic_timer_new`](../net.lm2#L15133):**
 
 ```lm2
 net\event\libevent\evutil_monotonic_timer_new()
@@ -17765,7 +17765,7 @@ Allocate a new struct evutil_monotonic_timer
 
 **C implementation:** [evutil_time.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-251)
 
-Source: [evutil_time.c:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evutil_time.c#L247) · [util.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L343) · [util.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L349)
+Source: [evutil_time.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-247) · [util.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-343) · [LMX adapter: net.lm2:15125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15125) · [util.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-349) · [LMX adapter: net.lm2:15125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15125)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17779,7 +17779,7 @@ Parse an IPv4 or IPv6 address, with optional port, from a string.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | The string to parse. |
+| `str` | `const: @char` | The string to parse. |
 | `out` | `@struct_sockaddr` | A struct sockaddr to hold the result.  This should probably be a struct sockaddr_storage. |
 | `outlen` | `@int` | A pointer to the number of bytes that that 'out' can safely hold.  Set to the number of bytes used in 'out' on success. |
 
@@ -17793,7 +17793,7 @@ EVENT2_EXPORT_SYMBOL int evutil_parse_sockaddr_port ( const char * str , struct 
 or if out is not large enough to hold the result.  Otherwise returns
 0 on success.
 
-**Call shape [`evutil_parse_sockaddr_port`](../net.lm2#L11349):**
+**Call shape [`evutil_parse_sockaddr_port`](../net.lm2#L11167):**
 
 ```lm2
 net\event\libevent\evutil_parse_sockaddr_port(input_str input_out input_outlen)
@@ -17827,7 +17827,7 @@ If no port is specified, the port in the output is set to 0.
 
 **C implementation:** [evutil.c:2141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-2141)
 
-Source: [util.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L626) · [util.h:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L647)
+Source: [util.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-626) · [LMX adapter: net.lm2:11153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11153) · [util.h:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-647) · [LMX adapter: net.lm2:11153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11153)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17841,7 +17841,7 @@ Seed the random number generator with extra random bytes.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dat` | `const_char_ptr` | a buffer full of a strong source of random numbers |
+| `dat` | `const: @char` | a buffer full of a strong source of random numbers |
 | `datlen` | `size_t` | the number of bytes to read from datlen |
 
 ```c
@@ -17850,7 +17850,7 @@ EVENT2_EXPORT_SYMBOL void evutil_secure_rng_add_bytes ( const char * dat , size_
 
 **Native result:** `void`.
 
-**Call shape [`evutil_secure_rng_add_bytes`](../net.lm2#L11361):**
+**Call shape [`evutil_secure_rng_add_bytes`](../net.lm2#L11179):**
 
 ```lm2
 net\event\libevent\evutil_secure_rng_add_bytes(input_dat input_datlen)
@@ -17872,7 +17872,7 @@ notoriously hard: most people who try get it wrong.  Watch out!
 
 **C implementation:** [evutil_rand.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-195)
 
-Source: [util.h:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L866) · [util.h:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L881)
+Source: [util.h:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-866) · [LMX adapter: net.lm2:11172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11172) · [util.h:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-881) · [LMX adapter: net.lm2:11172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11172)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17895,7 +17895,7 @@ EVENT2_EXPORT_SYMBOL void evutil_secure_rng_get_bytes ( void * buf , size_t n )
 
 **Native result:** `void`.
 
-**Call shape [`evutil_secure_rng_get_bytes`](../net.lm2#L11656):**
+**Call shape [`evutil_secure_rng_get_bytes`](../net.lm2#L11474):**
 
 ```lm2
 net\event\libevent\evutil_secure_rng_get_bytes(input_buf input_n)
@@ -17928,7 +17928,7 @@ use this for serious cryptographic applications.
 
 **C implementation:** [evutil_rand.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-188)
 
-Source: [util.h:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L818) · [util.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L828)
+Source: [util.h:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-818) · [LMX adapter: net.lm2:11467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11467) · [util.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-828) · [LMX adapter: net.lm2:11467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11467)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17950,7 +17950,7 @@ EVENT2_EXPORT_SYMBOL int evutil_secure_rng_init ( void )
 
 **Native result:** `int`.
 
-**Call shape [`evutil_secure_rng_init`](../net.lm2#L15203):**
+**Call shape [`evutil_secure_rng_init`](../net.lm2#L15052):**
 
 ```lm2
 net\event\libevent\evutil_secure_rng_init()
@@ -17975,7 +17975,7 @@ program loses the ability to do it.
 
 **C implementation — source variants:** [evutil_rand.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-53) · [evutil_rand.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-169)
 
-Source: [util.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L830) · [util.h:847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L847)
+Source: [util.h:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-830) · [LMX adapter: net.lm2:14991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14991) · [util.h:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-847) · [LMX adapter: net.lm2:14991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-14991)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -17999,7 +17999,7 @@ EVENT2_EXPORT_SYMBOL int evutil_secure_rng_set_urandom_device_file ( char * fnam
 
 **Native result:** `int`.
 
-**Call shape [`evutil_secure_rng_set_urandom_device_file`](../net.lm2#L15358):**
+**Call shape [`evutil_secure_rng_set_urandom_device_file`](../net.lm2#L15207):**
 
 ```lm2
 net\event\libevent\evutil_secure_rng_set_urandom_device_file(input_fname)
@@ -18028,7 +18028,7 @@ so that other people can rip it out and use it for whatever.
 
 **C implementation — source variants:** [evutil_rand.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-47) · [evutil_rand.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-158)
 
-Source: [evutil_rand.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evutil_rand.c#L27) · [util.h:849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L849) · [util.h:863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L863)
+Source: [evutil_rand.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-27) · [util.h:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-849) · [LMX adapter: net.lm2:15201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15201) · [util.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-863) · [LMX adapter: net.lm2:15201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15201)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -18044,7 +18044,7 @@ Replacement for snprintf to get consistent behavior on platforms for which the r
 |---|---|---|
 | `buf` | `@char` | Destination buffer for formatted text. † |
 | `buflen` | `size_t` | Length or extent of the data referenced by `buf`. † |
-| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `format` | `const: @char` | Format string describing the conversion of values to or from text. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -18061,7 +18061,7 @@ EVENT2_EXPORT_SYMBOL int evutil_snprintf ( char * buf , size_t buflen , const ch
 
 **C implementation:** [evutil.c:1859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1859)
 
-Source: [util.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L593) · [util.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L597)
+Source: [util.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-593) · [LMX description: network_extra_libevent.lmx:629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_libevent.lmx&lang=en#line-629) · [util.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-597) · [LMX description: network_extra_libevent.lmx:629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_libevent.lmx&lang=en#line-629)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -18075,8 +18075,8 @@ Compare two sockaddrs; return 0 if they are equal, or less than 0 if sa1 preceed
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sa1` | `@const_struct_sockaddr` | One of the socket addresses to compare. † |
-| `sa2` | `@const_struct_sockaddr` | One of the socket addresses to compare. † |
+| `sa1` | `const: @struct_sockaddr` | One of the socket addresses to compare. † |
+| `sa2` | `const: @struct_sockaddr` | One of the socket addresses to compare. † |
 | `include_port` | `int` | Whether socket ports participate in address comparison. † |
 
 **LMX result type:** `int`.
@@ -18087,7 +18087,7 @@ EVENT2_EXPORT_SYMBOL int evutil_sockaddr_cmp ( const struct sockaddr * sa1 , con
 
 **Native result:** `int`.
 
-**Call shape [`evutil_sockaddr_cmp`](../net.lm2#L11797):**
+**Call shape [`evutil_sockaddr_cmp`](../net.lm2#L11615):**
 
 ```lm2
 net\event\libevent\evutil_sockaddr_cmp(input_sa1 input_sa2 input_include_port)
@@ -18095,7 +18095,7 @@ net\event\libevent\evutil_sockaddr_cmp(input_sa1 input_sa2 input_include_port)
 
 **C implementation:** [evutil.c:2277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-2277)
 
-Source: [util.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L649) · [util.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L655)
+Source: [util.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-649) · [LMX adapter: net.lm2:11603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11603) · [util.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-655) · [LMX adapter: net.lm2:11603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11603)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -18111,7 +18111,7 @@ Convert a socket error to a string.
 |---|---|---|
 | `errcode` | `int` | Address-resolution/socket error code whose message is requested. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 EVENT2_EXPORT_SYMBOL const char * evutil_socket_error_to_string ( int errcode )
@@ -18119,7 +18119,7 @@ EVENT2_EXPORT_SYMBOL const char * evutil_socket_error_to_string ( int errcode )
 
 **Native result:** `const char *`.
 
-**Call shape [`evutil_socket_error_to_string`](../net.lm2#L11146):**
+**Call shape [`evutil_socket_error_to_string`](../net.lm2#L10962):**
 
 ```lm2
 net\event\libevent\evutil_socket_error_to_string(input_errcode)
@@ -18134,7 +18134,7 @@ Equivalent to strerror, but for windows socket errors.
 
 **C implementation:** [evutil.c:1758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1758)
 
-Source: [evutil.c:1756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evutil.c#L1756) · [util.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L481) · [util.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L483)
+Source: [evutil.c:1756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1756) · [util.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-481) · [LMX adapter: net.lm2:10956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10956) · [util.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-483) · [LMX adapter: net.lm2:10956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10956)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -18158,7 +18158,7 @@ EVENT2_EXPORT_SYMBOL int evutil_socket_geterror ( evutil_socket_t sock )
 
 **Native result:** `int`.
 
-**Call shape [`evutil_socket_geterror`](../net.lm2#L11093):**
+**Call shape [`evutil_socket_geterror`](../net.lm2#L10919):**
 
 ```lm2
 net\event\libevent\evutil_socket_geterror(input_sock)
@@ -18178,7 +18178,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [evutil.c:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-526)
 
-Source: [util.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L478) · [util.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L480)
+Source: [util.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-478) · [LMX adapter: net.lm2:10862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10862) · [util.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-480) · [LMX adapter: net.lm2:10862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-10862)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -18195,7 +18195,7 @@ Create two new sockets that are connected to each other.
 | `d` | `int` | Address family of the connected socket pair. † |
 | `type` | `int` | Socket communication type requested for the pair. † |
 | `protocol` | `int` | Protocol number for the connected socket pair. † |
-| `sv` | `evutil_socket_t_array_2` | Two-element destination array receiving the connected socket descriptors. † |
+| `sv` | `@[]evutil_socket_t` | Two-element destination array receiving the connected socket descriptors. † |
 
 **LMX result type:** `int`.
 
@@ -18205,7 +18205,7 @@ EVENT2_EXPORT_SYMBOL int evutil_socketpair ( int d , int type , int protocol , e
 
 **Native result:** `int`.
 
-**Call shape [`evutil_socketpair`](../net.lm2#L11560):**
+**Call shape [`evutil_socketpair`](../net.lm2#L11378):**
 
 ```lm2
 net\event\libevent\evutil_socketpair(input_d input_type input_protocol input_sv)
@@ -18227,7 +18227,7 @@ Parameters and return values are as for socketpair()
 
 **C implementation:** [evutil.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-203)
 
-Source: [util.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L378) · [util.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L390)
+Source: [util.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-378) · [LMX adapter: net.lm2:11366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11366) · [util.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-390) · [LMX adapter: net.lm2:11366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11366)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -18241,7 +18241,7 @@ Parse a 64-bit value from a string. Arguments are as for strtol.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | Textual integer to parse. † |
+| `s` | `const: @char` | Textual integer to parse. † |
 | `endptr` | `@@char` | Receives the position after the parsed integer text. † |
 | `base` | `int` | Radix of the textual integer. † |
 
@@ -18253,7 +18253,7 @@ EVENT2_EXPORT_SYMBOL ev_int64_t evutil_strtoll ( const char * s , char * * endpt
 
 **Native result:** `ev_int64_t`.
 
-**Call shape [`evutil_strtoll`](../net.lm2#L11308):**
+**Call shape [`evutil_strtoll`](../net.lm2#L11126):**
 
 ```lm2
 net\event\libevent\evutil_strtoll(input_s input_endptr input_base)
@@ -18261,7 +18261,7 @@ net\event\libevent\evutil_strtoll(input_s input_endptr input_base)
 
 **C implementation:** [evutil.c:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-465)
 
-Source: [util.h:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L580) · [util.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L582)
+Source: [util.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-580) · [LMX adapter: net.lm2:11116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11116) · [util.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-582) · [LMX adapter: net.lm2:11116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11116)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -18277,7 +18277,7 @@ Replacement for vsnprintf to get consistent behavior on platforms for which the 
 |---|---|---|
 | `buf` | `@char` | Destination buffer for formatted text. † |
 | `buflen` | `size_t` | Length or extent of the data referenced by `buf`. † |
-| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `format` | `const: @char` | Format string describing the conversion of values to or from text. † |
 | `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `int`.
@@ -18288,7 +18288,7 @@ EVENT2_EXPORT_SYMBOL int evutil_vsnprintf ( char * buf , size_t buflen , const c
 
 **Native result:** `int`.
 
-**Call shape [`evutil_vsnprintf`](../net.lm2#L11691):**
+**Call shape [`evutil_vsnprintf`](../net.lm2#L11509):**
 
 ```lm2
 net\event\libevent\evutil_vsnprintf(input_buf input_buflen input_format input_ap)
@@ -18296,7 +18296,7 @@ net\event\libevent\evutil_vsnprintf(input_buf input_buflen input_format input_ap
 
 **C implementation:** [evutil.c:1870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1870)
 
-Source: [util.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L602) · [util.h:606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L606)
+Source: [util.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-602) · [LMX adapter: net.lm2:11496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11496) · [util.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Futil.h&lang=en#line-606) · [LMX adapter: net.lm2:11496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-11496)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
 
@@ -18316,7 +18316,7 @@ EVENT2_EXPORT_SYMBOL void libevent_global_shutdown ( void )
 
 **Native result:** `void`.
 
-**Call shape [`libevent_global_shutdown`](../net.lm2#L15335):**
+**Call shape [`libevent_global_shutdown`](../net.lm2#L15184):**
 
 ```lm2
 net\event\libevent\libevent_global_shutdown()
@@ -18341,6 +18341,6 @@ be invoked -- e.g., when cleanly exiting a program.
 
 **C implementation:** [event.c:3946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3946)
 
-Source: [event.h:1651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1651) · [event.h:1666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1666)
+Source: [event.h:1651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1651) · [LMX adapter: net.lm2:15145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15145) · [event.h:1666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fevent.h&lang=en#line-1666) · [LMX adapter: net.lm2:15145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-15145)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)

@@ -1,7 +1,7 @@
 CountOccurrences:
-    @text\search\libdivsufsort\const_sauchar_t: original
-    @text\search\libdivsufsort\const_sauchar_t: pattern
-    @text\search\libdivsufsort\const_saidx_t: suffixes
+    const: @text\search\libdivsufsort\sauchar_t: original
+    const: @text\search\libdivsufsort\sauchar_t: pattern
+    const: @text\search\libdivsufsort\saidx_t: suffixes
     @text\search\libdivsufsort\saidx_t: firstMatch
     return: text\search\libdivsufsort\saidx_t
     run:

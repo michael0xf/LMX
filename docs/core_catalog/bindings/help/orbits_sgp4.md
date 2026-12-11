@@ -86,7 +86,7 @@ void dpper ( double e3 , double ee2 , double peo , double pgho , double pho , do
 
 **Native result:** `void`.
 
-**Call shape [`dpper`](../orbit.lm2#L124):**
+**Call shape [`dpper`](../orbit.lm2#L125):**
 
 ```lm2
 orbit\sgp4\dpper(input_e3 input_ee2 input_peo input_pgho input_pho input_pinco input_plo input_se2 input_se3 input_sgh2 input_sgh3 input_sgh4 input_sh2 input_sh3 input_si2 input_si3 input_sl2 input_sl3 input_sl4 input_t input_xgh2 input_xgh3 input_xgh4 input_xh2 input_xh3 input_xi2 input_xi3 input_xl2 input_xl3 input_xl4 input_zmol input_zmos input_init input_rec input_opsmode)
@@ -164,9 +164,9 @@ vallado, crawford, hujsak, kelso  2006
 
 **C implementation:** [SGP4.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-130)
 
-Source: [SGP4.c:63](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L63) · [SGP4.h:251](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L251)
+Source: [SGP4.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-63) · [SGP4.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-251) · [LMX adapter: orbit.lm2:51](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-51)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: dpper](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L251)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [C source: SGP4.h:251 (sgp4: dpper)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-251) · [LMX adapter: orbit.lm2:51](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-51)
 
 
 <a id="method-capi_9b9904d9db6a9cfc"></a>
@@ -193,7 +193,7 @@ void dscom ( double epoch , double ep , double argpp , double tc , double inclp 
 
 **Native result:** `void`.
 
-**Call shape [`dscom`](../orbit.lm2#L148):**
+**Call shape [`dscom`](../orbit.lm2#L151):**
 
 ```lm2
 orbit\sgp4\dscom(input_epoch input_ep input_argpp input_tc input_inclp input_nodep input_np input_rec)
@@ -272,9 +272,9 @@ vallado, crawford, hujsak, kelso  2006
 
 **C implementation:** [SGP4.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-331)
 
-Source: [SGP4.c:263](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L263) · [SGP4.h:260](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L260) · [SGP4.c:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L276) · [SGP4.c:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L275) · [SGP4.c:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L278) · [SGP4.c:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L279) · [SGP4.c:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L280)
+Source: [SGP4.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-263) · [SGP4.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-260) · [LMX adapter: orbit.lm2:130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-130) · [SGP4.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-276) · [SGP4.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-275) · [SGP4.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-278) · [SGP4.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-279) · [SGP4.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-280)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: dscom](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L260)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [C source: SGP4.h:260 (sgp4: dscom)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-260) · [LMX adapter: orbit.lm2:130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-130)
 
 
 <a id="method-capi_fb4d76cc4ddbd5fc"></a>
@@ -296,7 +296,7 @@ void dsinit ( double tc , double xpidot , ElsetRec * rec )
 
 **Native result:** `void`.
 
-**Call shape [`dsinit`](../orbit.lm2#L162):**
+**Call shape [`dsinit`](../orbit.lm2#L166):**
 
 ```lm2
 orbit\sgp4\dsinit(input_tc input_xpidot input_rec)
@@ -388,9 +388,9 @@ vallado, crawford, hujsak, kelso  2006
 
 **C implementation:** [SGP4.c:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-594)
 
-Source: [SGP4.c:513](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L513) · [SGP4.h:263](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L263)
+Source: [SGP4.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-513) · [SGP4.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-263) · [LMX adapter: orbit.lm2:156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-156)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: dsinit](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L263)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [C source: SGP4.h:263 (sgp4: dsinit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-263) · [LMX adapter: orbit.lm2:156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-156)
 
 
 <a id="method-capi_3ed810363f5a1837"></a>
@@ -411,7 +411,7 @@ void dspace ( double tc , ElsetRec * rec )
 
 **Native result:** `void`.
 
-**Call shape [`dspace`](../orbit.lm2#L185):**
+**Call shape [`dspace`](../orbit.lm2#L191):**
 
 ```lm2
 orbit\sgp4\dspace(input_tc input_rec)
@@ -495,9 +495,9 @@ vallado, crawford, hujsak, kelso  2006
 
 **C implementation:** [SGP4.c:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-874)
 
-Source: [SGP4.c:801](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L801) · [SGP4.h:265](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L265)
+Source: [SGP4.c:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-801) · [SGP4.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-265) · [LMX adapter: orbit.lm2:183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-183)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: dspace](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L265)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [C source: SGP4.h:265 (sgp4: dspace)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-265) · [LMX adapter: orbit.lm2:183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-183)
 
 
 <a id="method-capi_140d403250088d3c"></a>
@@ -509,8 +509,8 @@ Source: [SGP4.c:801](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70
 |---|---|---|
 | `tle` | `@TLE` | Two-line element data together with the initialized SGP4 record and propagation status. † |
 | `minutesAfterEpoch` | `double` | Propagation time in minutes relative to the TLE epoch. † |
-| `r` | `double_array_3_parameter` | Output three-component satellite position in kilometres from the SGP4 propagator. † |
-| `v` | `double_array_3_parameter` | Output three-component satellite velocity in kilometres per second. † |
+| `r` | `@[]double` | Output three-component satellite position in kilometres from the SGP4 propagator. † |
+| `v` | `@[]double` | Output three-component satellite velocity in kilometres per second. † |
 
 ```c
 void getRV ( TLE * tle , double minutesAfterEpoch , double r [ 3 ] , double v [ 3 ] )
@@ -518,7 +518,7 @@ void getRV ( TLE * tle , double minutesAfterEpoch , double r [ 3 ] , double v [ 
 
 **Native result:** `void`.
 
-**Call shape [`getRV`](../orbit.lm2#L265):**
+**Call shape [`getRV`](../orbit.lm2#L273):**
 
 ```lm2
 orbit\sgp4\getRV(input_tle input_minutesAfterEpoch input_r input_v)
@@ -526,9 +526,9 @@ orbit\sgp4\getRV(input_tle input_minutesAfterEpoch input_r input_v)
 
 **C implementation:** [TLE.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=en#line-173)
 
-Source: [TLE.h:34](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L34)
+Source: [TLE.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=en#line-34) · [LMX adapter: orbit.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-263)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: getRV](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L34)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [C source: TLE.h:34 (sgp4: getRV)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=en#line-34) · [LMX adapter: orbit.lm2:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-263)
 
 <a id="scenario-more_science_satellite_epoch_state"></a>
 **A satellite state at its TLE epoch**
@@ -579,8 +579,8 @@ Position agrees with [7022.46529266,−1400.08296755,0.03995155] km within 10⁻
 |---|---|---|
 | `tle` | `@TLE` | Two-line element data together with the initialized SGP4 record and propagation status. † |
 | `millisSince1970` | `long` | Requested propagation date expressed as milliseconds since the Unix epoch. † |
-| `r` | `double_array_3_parameter` | Output three-component satellite position in kilometres from the SGP4 propagator. † |
-| `v` | `double_array_3_parameter` | Output three-component satellite velocity in kilometres per second. † |
+| `r` | `@[]double` | Output three-component satellite position in kilometres from the SGP4 propagator. † |
+| `v` | `@[]double` | Output three-component satellite velocity in kilometres per second. † |
 
 ```c
 void getRVForDate ( TLE * tle , long millisSince1970 , double r [ 3 ] , double v [ 3 ] )
@@ -588,7 +588,7 @@ void getRVForDate ( TLE * tle , long millisSince1970 , double r [ 3 ] , double v
 
 **Native result:** `void`.
 
-**Call shape [`getRVForDate`](../orbit.lm2#L280):**
+**Call shape [`getRVForDate`](../orbit.lm2#L288):**
 
 ```lm2
 orbit\sgp4\getRVForDate(input_tle input_millisSince1970 input_r input_v)
@@ -596,9 +596,9 @@ orbit\sgp4\getRVForDate(input_tle input_millisSince1970 input_r input_v)
 
 **C implementation:** [TLE.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=en#line-166)
 
-Source: [TLE.h:32](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L32)
+Source: [TLE.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=en#line-32) · [LMX adapter: orbit.lm2:278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-278)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: getRVForDate](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L32)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [C source: TLE.h:32 (sgp4: getRVForDate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=en#line-32) · [LMX adapter: orbit.lm2:278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-278)
 
 
 <a id="method-capi_335838512bf0a658"></a>
@@ -619,7 +619,7 @@ void getgravconst ( int whichconst , ElsetRec * rec )
 
 **Native result:** `void`.
 
-**Call shape [`getgravconst`](../orbit.lm2#L221):**
+**Call shape [`getgravconst`](../orbit.lm2#L228):**
 
 ```lm2
 orbit\sgp4\getgravconst(input_whichconst input_rec)
@@ -660,9 +660,9 @@ vallado, crawford, hujsak, kelso  2006
 
 **C implementation:** [SGP4.c:1859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1859)
 
-Source: [SGP4.c:1829](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1829) · [SGP4.h:273](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L273) · [SGP4.c:1839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1839)
+Source: [SGP4.c:1829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1829) · [SGP4.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-273) · [LMX adapter: orbit.lm2:220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-220) · [SGP4.c:1839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1839)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: getgravconst](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L273)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [C source: SGP4.h:273 (sgp4: getgravconst)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-273) · [LMX adapter: orbit.lm2:220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-220)
 
 
 <a id="method-capi_321d925afa0ec545"></a>
@@ -729,9 +729,9 @@ vallado       2013, 187, eq 3-45
 
 **C implementation:** [SGP4.c:1928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1928)
 
-Source: [SGP4.c:1902](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1902) · [SGP4.h:275](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L275) · [SGP4.c:1911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1911)
+Source: [SGP4.c:1902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1902) · [SGP4.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-275) · [LMX adapter: orbit.lm2:27](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-27) · [SGP4.c:1911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1911)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: gstime](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L275)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [C source: SGP4.h:275 (sgp4: gstime)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-275) · [LMX adapter: orbit.lm2:27](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-27)
 
 
 <a id="method-capi_c8c3fa1d86f6a2b3"></a>
@@ -752,7 +752,7 @@ void initl ( double epoch , ElsetRec * rec )
 
 **Native result:** `void`.
 
-**Call shape [`initl`](../orbit.lm2#L174):**
+**Call shape [`initl`](../orbit.lm2#L179):**
 
 ```lm2
 orbit\sgp4\initl(input_epoch input_rec)
@@ -816,9 +816,9 @@ vallado, crawford, hujsak, kelso  2006
 
 **C implementation:** [SGP4.c:1066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1066)
 
-Source: [SGP4.c:1013](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1013) · [SGP4.h:267](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L267) · [SGP4.c:1027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1027)
+Source: [SGP4.c:1013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1013) · [SGP4.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-267) · [LMX adapter: orbit.lm2:171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-171) · [SGP4.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1027)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: initl](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L267)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [C source: SGP4.h:267 (sgp4: initl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-267) · [LMX adapter: orbit.lm2:171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-171)
 
 
 <a id="method-capi_66143cc0ee8ca1e7"></a>
@@ -845,7 +845,7 @@ void jday ( int year , int mon , int day , int hr , int minute , double sec , do
 
 **Native result:** `void`.
 
-**Call shape [`jday`](../orbit.lm2#L209):**
+**Call shape [`jday`](../orbit.lm2#L215):**
 
 ```lm2
 orbit\sgp4\jday(input_year input_mon input_day input_hr input_minute input_sec input_jd input_jdfrac)
@@ -889,9 +889,9 @@ vallado       2013, 183, alg 14, ex 3-4
 
 **C implementation:** [SGP4.c:1977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1977)
 
-Source: [SGP4.c:1944](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1944) · [SGP4.h:277](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L277) · [SGP4.c:1958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1958) · [SGP4.c:1959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1959) · [SGP4.c:1964](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1964) · [SGP4.c:1965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1965) · [SGP4.c:1957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1957) · [SGP4.c:1961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1961) · [SGP4.c:1956](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1956)
+Source: [SGP4.c:1944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1944) · [SGP4.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-277) · [LMX adapter: orbit.lm2:196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-196) · [SGP4.c:1958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1958) · [SGP4.c:1959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1959) · [SGP4.c:1964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1964) · [SGP4.c:1965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1965) · [SGP4.c:1957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1957) · [SGP4.c:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1961) · [SGP4.c:1956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1956)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: jday](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L277)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [C source: SGP4.h:277 (sgp4: jday)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-277) · [LMX adapter: orbit.lm2:196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-196)
 
 
 <a id="method-capi_0a7762e8915ff483"></a>
@@ -912,7 +912,7 @@ long parseEpoch ( ElsetRec * rec , char * str )
 
 **Native result:** `long`.
 
-**Call shape [`parseEpoch`](../orbit.lm2#L250):**
+**Call shape [`parseEpoch`](../orbit.lm2#L258):**
 
 ```lm2
 orbit\sgp4\parseEpoch(input_rec input_str)
@@ -932,9 +932,9 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [TLE.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=en#line-90)
 
-Source: [TLE.h:30](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L30)
+Source: [TLE.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=en#line-30) · [LMX adapter: orbit.lm2:250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-250)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: parseEpoch](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L30)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [C source: TLE.h:30 (sgp4: parseEpoch)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=en#line-30) · [LMX adapter: orbit.lm2:250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-250)
 
 
 <a id="method-capi_d70ec05929b7d3cb"></a>
@@ -954,7 +954,7 @@ void parseLines ( TLE * tle , char * line1 , char * line2 )
 
 **Native result:** `void`.
 
-**Call shape [`parseLines`](../orbit.lm2#L293):**
+**Call shape [`parseLines`](../orbit.lm2#L302):**
 
 ```lm2
 orbit\sgp4\parseLines(input_tle input_line1 input_line2)
@@ -962,9 +962,9 @@ orbit\sgp4\parseLines(input_tle input_line1 input_line2)
 
 **C implementation:** [TLE.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=en#line-16)
 
-Source: [TLE.h:28](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L28)
+Source: [TLE.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=en#line-28) · [LMX adapter: orbit.lm2:293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-293)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: parseLines](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/TLE.h#L28)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [C source: TLE.h:28 (sgp4: parseLines)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=en#line-28) · [LMX adapter: orbit.lm2:293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-293)
 
 
 <a id="method-capi_8d2e944f9c998fbb"></a>
@@ -989,7 +989,7 @@ bool sgp4 ( ElsetRec * satrec , double tsince , double * r , double * v )
 
 **Native result:** `bool`.
 
-**Call shape [`sgp4`](../orbit.lm2#L238):**
+**Call shape [`sgp4`](../orbit.lm2#L245):**
 
 ```lm2
 orbit\sgp4\sgp4(input_satrec input_tsince input_r input_v)
@@ -1087,9 +1087,9 @@ vallado, crawford, hujsak, kelso  2006
 
 **C implementation:** [SGP4.c:1543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1543)
 
-Source: [SGP4.c:1456](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1456) · [SGP4.h:271](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L271) · [SGP4.c:1473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1473) · [SGP4.c:1469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1469) · [SGP4.c:1470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1470) · [SGP4.c:1474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1474)
+Source: [SGP4.c:1456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1456) · [SGP4.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-271) · [LMX adapter: orbit.lm2:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-233) · [SGP4.c:1473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1473) · [SGP4.c:1469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1469) · [SGP4.c:1470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1470) · [SGP4.c:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1474)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: sgp4](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L271)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [C source: SGP4.h:271 (sgp4: sgp4)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-271) · [LMX adapter: orbit.lm2:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-233)
 
 
 <a id="method-capi_e57a6d2055f8f964"></a>
@@ -1219,6 +1219,6 @@ vallado, crawford, hujsak, kelso  2006
 
 **C implementation:** [SGP4.c:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1211)
 
-Source: [SGP4.c:1129](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1129) · [SGP4.h:269](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L269) · [SGP4.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1138) · [SGP4.c:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1151)
+Source: [SGP4.c:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1129) · [SGP4.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-269) · [LMX adapter: orbit.lm2:38](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-38) · [SGP4.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1138) · [SGP4.c:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1151)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [Repository: sgp4: sgp4init](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L269)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Simplified perturbations models](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Wikipedia: Orbital mechanics](https://en.wikipedia.org/wiki/Orbital_mechanics) · [C source: SGP4.h:269 (sgp4: sgp4init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=en#line-269) · [LMX adapter: orbit.lm2:38](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=en#line-38)

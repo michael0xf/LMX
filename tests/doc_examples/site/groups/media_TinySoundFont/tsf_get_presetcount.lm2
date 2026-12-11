@@ -1,5 +1,5 @@
 ReadTsfGetPresetcount:
-    @audio\TinySoundFont\const_tsf: f
+    const: @audio\TinySoundFont\tsf: f
     return: audio\TinySoundFont\TSFDEF_int
     run:
         return: audio\TinySoundFont\tsf_get_presetcount(f)

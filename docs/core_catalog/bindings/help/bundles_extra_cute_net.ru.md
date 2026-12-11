@@ -46,7 +46,7 @@ SameEndpoint:
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client` | `@cn_client_t` | Состояние клиентского соединения с транспортом UDP, токеном авторизации и очередями пакетов. † |
-| `connect_token` | `const_uint8_t_ptr` | Закодированный токен подключения с разрешёнными адресами серверов, сроком действия и криптографическими данными соединения. † |
+| `connect_token` | `const: @uint8_t` | Закодированный токен подключения с разрешёнными адресами серверов, сроком действия и криптографическими данными соединения. † |
 
 **Тип результата LMX:** `cn_result_t`.
 
@@ -56,15 +56,15 @@ cn_result_t cn_client_connect ( cn_client_t * client , const uint8_t * connect_t
 
 **Нативный результат:** `cn_result_t`.
 
-**Форма вызова [`cn_client_connect`](../net.lm2#L3825):**
+**Форма вызова [`cn_client_connect`](../net.lm2#L3856):**
 
 ```lm2
 net\cute_net\cn_client_connect(input_client input_connect_token)
 ```
 
-**Реализация в заголовке:** [cute_net.h:8988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-8988)
+**Реализация в заголовке:** [cute_net.h:8988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-8988) · [Адаптер LMX: net.lm2:3843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3843)
 
-Источник: [cute_net.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L350) · [cute_net.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L357)
+Источник: [cute_net.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-350) · [Адаптер LMX: net.lm2:3843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3843) · [cute_net.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-357) · [Адаптер LMX: net.lm2:3843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3843)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -89,15 +89,15 @@ cn_client_t * cn_client_create ( uint16_t port , uint64_t application_id , bool 
 
 **Нативный результат:** `cn_client_t *`.
 
-**Форма вызова [`cn_client_create`](../net.lm2#L4100):**
+**Форма вызова [`cn_client_create`](../net.lm2#L4144):**
 
 ```lm2
 net\cute_net\cn_client_create(input_port input_application_id input_use_ipv6 input_user_allocator_context)
 ```
 
-**Реализация в заголовке:** [cute_net.h:8957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-8957)
+**Реализация в заголовке:** [cute_net.h:8957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-8957) · [Адаптер LMX: net.lm2:4131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4131)
 
-Источник: [cute_net.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L340) · [cute_net.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L342) · [cute_net.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L341) · [cute_net.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L344) · [cute_net.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L346)
+Источник: [cute_net.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-340) · [Адаптер LMX: net.lm2:4131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4131) · [cute_net.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-342) · [Адаптер LMX: net.lm2:4131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4131) · [cute_net.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-341) · [Адаптер LMX: net.lm2:4131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4131) · [cute_net.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-344) · [Адаптер LMX: net.lm2:4131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4131) · [cute_net.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-346) · [Адаптер LMX: net.lm2:4131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4131)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -117,15 +117,15 @@ void cn_client_destroy ( cn_client_t * client )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cn_client_destroy`](../net.lm2#L4192):**
+**Форма вызова [`cn_client_destroy`](../net.lm2#L4241):**
 
 ```lm2
 net\cute_net\cn_client_destroy(input_client)
 ```
 
-**Реализация в заголовке:** [cute_net.h:8979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-8979)
+**Реализация в заголовке:** [cute_net.h:8979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-8979) · [Адаптер LMX: net.lm2:4236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4236)
 
-Источник: [cute_net.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L348)
+Источник: [cute_net.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-348) · [Адаптер LMX: net.lm2:4236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4236)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -145,15 +145,15 @@ void cn_client_disconnect ( cn_client_t * client )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cn_client_disconnect`](../net.lm2#L4197):**
+**Форма вызова [`cn_client_disconnect`](../net.lm2#L4247):**
 
 ```lm2
 net\cute_net\cn_client_disconnect(input_client)
 ```
 
-**Реализация в заголовке:** [cute_net.h:8993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-8993)
+**Реализация в заголовке:** [cute_net.h:8993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-8993) · [Адаптер LMX: net.lm2:4236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4236)
 
-Источник: [cute_net.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L358)
+Источник: [cute_net.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-358) · [Адаптер LMX: net.lm2:4236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4236)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -177,15 +177,15 @@ void cn_client_enable_network_simulator ( cn_client_t * client , double latency 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cn_client_enable_network_simulator`](../net.lm2#L3860):**
+**Форма вызова [`cn_client_enable_network_simulator`](../net.lm2#L3895):**
 
 ```lm2
 net\cute_net\cn_client_enable_network_simulator(input_client input_latency input_jitter input_drop_chance input_duplicate_chance)
 ```
 
-**Реализация в заголовке:** [cute_net.h:9069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9069)
+**Реализация в заголовке:** [cute_net.h:9069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9069) · [Адаптер LMX: net.lm2:3881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3881)
 
-Источник: [cute_net.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L415)
+Источник: [cute_net.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-415) · [Адаптер LMX: net.lm2:3881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3881)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -206,15 +206,15 @@ void cn_client_free_packet ( cn_client_t * client , void * packet )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cn_client_free_packet`](../net.lm2#L3885):**
+**Форма вызова [`cn_client_free_packet`](../net.lm2#L3923):**
 
 ```lm2
 net\cute_net\cn_client_free_packet(input_client input_packet)
 ```
 
-**Реализация в заголовке:** [cute_net.h:9030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9030)
+**Реализация в заголовке:** [cute_net.h:9030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9030) · [Адаптер LMX: net.lm2:3916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3916)
 
-Источник: [cute_net.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L370)
+Источник: [cute_net.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-370) · [Адаптер LMX: net.lm2:3916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3916)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -236,15 +236,15 @@ float cn_client_get_incoming_kbps_estimate ( cn_client_t * client )
 
 **Нативный результат:** `float`.
 
-**Форма вызова [`cn_client_get_incoming_kbps_estimate`](../net.lm2#L4169):**
+**Форма вызова [`cn_client_get_incoming_kbps_estimate`](../net.lm2#L4214):**
 
 ```lm2
 net\cute_net\cn_client_get_incoming_kbps_estimate(input_client)
 ```
 
-**Реализация в заголовке:** [cute_net.h:9084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9084)
+**Реализация в заголовке:** [cute_net.h:9084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9084) · [Адаптер LMX: net.lm2:4208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4208)
 
-Источник: [cute_net.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L418)
+Источник: [cute_net.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-418) · [Адаптер LMX: net.lm2:4208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4208)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -266,15 +266,15 @@ float cn_client_get_outgoing_kbps_estimate ( cn_client_t * client )
 
 **Нативный результат:** `float`.
 
-**Форма вызова [`cn_client_get_outgoing_kbps_estimate`](../net.lm2#L4174):**
+**Форма вызова [`cn_client_get_outgoing_kbps_estimate`](../net.lm2#L4220):**
 
 ```lm2
 net\cute_net\cn_client_get_outgoing_kbps_estimate(input_client)
 ```
 
-**Реализация в заголовке:** [cute_net.h:9089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9089)
+**Реализация в заголовке:** [cute_net.h:9089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9089) · [Адаптер LMX: net.lm2:4208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4208)
 
-Источник: [cute_net.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L419)
+Источник: [cute_net.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-419) · [Адаптер LMX: net.lm2:4208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4208)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -296,15 +296,15 @@ float cn_client_get_packet_loss_estimate ( cn_client_t * client )
 
 **Нативный результат:** `float`.
 
-**Форма вызова [`cn_client_get_packet_loss_estimate`](../net.lm2#L4179):**
+**Форма вызова [`cn_client_get_packet_loss_estimate`](../net.lm2#L4226):**
 
 ```lm2
 net\cute_net\cn_client_get_packet_loss_estimate(input_client)
 ```
 
-**Реализация в заголовке:** [cute_net.h:9074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9074)
+**Реализация в заголовке:** [cute_net.h:9074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9074) · [Адаптер LMX: net.lm2:4208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4208)
 
-Источник: [cute_net.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L416)
+Источник: [cute_net.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-416) · [Адаптер LMX: net.lm2:4208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4208)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -326,15 +326,15 @@ float cn_client_get_rtt_estimate ( cn_client_t * client )
 
 **Нативный результат:** `float`.
 
-**Форма вызова [`cn_client_get_rtt_estimate`](../net.lm2#L4184):**
+**Форма вызова [`cn_client_get_rtt_estimate`](../net.lm2#L4232):**
 
 ```lm2
 net\cute_net\cn_client_get_rtt_estimate(input_client)
 ```
 
-**Реализация в заголовке:** [cute_net.h:9079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9079)
+**Реализация в заголовке:** [cute_net.h:9079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9079) · [Адаптер LMX: net.lm2:4208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4208)
 
-Источник: [cute_net.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L417)
+Источник: [cute_net.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-417) · [Адаптер LMX: net.lm2:4208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4208)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -361,15 +361,15 @@ bool cn_client_pop_packet ( cn_client_t * client , void * * packet , int * size 
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`cn_client_pop_packet`](../net.lm2#L3903):**
+**Форма вызова [`cn_client_pop_packet`](../net.lm2#L3942):**
 
 ```lm2
 net\cute_net\cn_client_pop_packet(input_client input_packet input_size input_was_sent_reliably)
 ```
 
-**Реализация в заголовке:** [cute_net.h:9015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9015)
+**Реализация в заголовке:** [cute_net.h:9015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9015) · [Адаптер LMX: net.lm2:3928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3928)
 
-Источник: [cute_net.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L365) · [cute_net.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L369)
+Источник: [cute_net.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-365) · [Адаптер LMX: net.lm2:3928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3928) · [cute_net.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-369) · [Адаптер LMX: net.lm2:3928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3928)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -384,7 +384,7 @@ net\cute_net\cn_client_pop_packet(input_client input_packet input_size input_was
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `client` | `@cn_client_t` | Состояние клиентского соединения с транспортом UDP, токеном авторизации и очередями пакетов. † |
-| `packet` | `const_void_ptr` | Байты содержимого приложения для постановки в очередь передачи другой стороне. † |
+| `packet` | `const: @` | Байты содержимого приложения для постановки в очередь передачи другой стороне. † |
 | `size` | `int` | Число передаваемых байтов содержимого приложения. † |
 | `send_reliably` | `native_bool` | Истина запрашивает доставку с подтверждением, повторными отправками и сохранением порядка; ложь — обычную ненадёжную доставку. † |
 
@@ -396,7 +396,7 @@ cn_result_t cn_client_send ( cn_client_t * client , const void * packet , int si
 
 **Нативный результат:** `cn_result_t`.
 
-**Форма вызова [`cn_client_send`](../net.lm2#L3843):**
+**Форма вызова [`cn_client_send`](../net.lm2#L3876):**
 
 ```lm2
 net\cute_net\cn_client_send(input_client input_packet input_size input_send_reliably)
@@ -415,9 +415,9 @@ net\cute_net\cn_client_send(input_client input_packet input_size input_send_reli
 
 </details>
 
-**Реализация в заголовке:** [cute_net.h:9035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9035)
+**Реализация в заголовке:** [cute_net.h:9035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9035) · [Адаптер LMX: net.lm2:3861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3861)
 
-Источник: [cute_net.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L372) · [cute_net.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L397)
+Источник: [cute_net.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-372) · [Адаптер LMX: net.lm2:3861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3861) · [cute_net.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-397) · [Адаптер LMX: net.lm2:3861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3861)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -429,7 +429,7 @@ net\cute_net\cn_client_send(input_client input_packet input_size input_send_reli
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `client` | `@const_cn_client_t` | Состояние клиентского соединения с транспортом UDP, токеном авторизации и очередями пакетов. † |
+| `client` | `const: @cn_client_t` | Состояние клиентского соединения с транспортом UDP, токеном авторизации и очередями пакетов. † |
 
 **Тип результата LMX:** `cn_client_state_t`.
 
@@ -439,15 +439,15 @@ cn_client_state_t cn_client_state_get ( const cn_client_t * client )
 
 **Нативный результат:** `cn_client_state_t`.
 
-**Форма вызова [`cn_client_state_get`](../net.lm2#L4221):**
+**Форма вызова [`cn_client_state_get`](../net.lm2#L4272):**
 
 ```lm2
 net\cute_net\cn_client_state_get(input_client)
 ```
 
-**Реализация в заголовке:** [cute_net.h:9046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9046)
+**Реализация в заголовке:** [cute_net.h:9046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9046) · [Адаптер LMX: net.lm2:4266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4266)
 
-Источник: [cute_net.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L413)
+Источник: [cute_net.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-413) · [Адаптер LMX: net.lm2:4266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4266)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -461,7 +461,7 @@ net\cute_net\cn_client_state_get(input_client)
 |---|---|---|
 | `state` | `cn_client_state_t` | Состояние соединения либо ошибки клиента, для которого запрашивается читаемое имя. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 const char * cn_client_state_string ( cn_client_state_t state )
@@ -469,15 +469,15 @@ const char * cn_client_state_string ( cn_client_state_t state )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`cn_client_state_string`](../net.lm2#L3622):**
+**Форма вызова [`cn_client_state_string`](../net.lm2#L3680):**
 
 ```lm2
 net\cute_net\cn_client_state_string(input_state)
 ```
 
-**Реализация в заголовке:** [cute_net.h:9051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9051)
+**Реализация в заголовке:** [cute_net.h:9051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9051) · [Адаптер LMX: net.lm2:3675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3675)
 
-Источник: [cute_net.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L414)
+Источник: [cute_net.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-414) · [Адаптер LMX: net.lm2:3675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3675)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -501,15 +501,15 @@ void cn_client_update ( cn_client_t * client , double dt , uint64_t current_time
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cn_client_update`](../net.lm2#L3874):**
+**Форма вызова [`cn_client_update`](../net.lm2#L3911):**
 
 ```lm2
 net\cute_net\cn_client_update(input_client input_dt input_current_time)
 ```
 
-**Реализация в заголовке:** [cute_net.h:8998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-8998)
+**Реализация в заголовке:** [cute_net.h:8998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-8998) · [Адаптер LMX: net.lm2:3900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3900)
 
-Источник: [cute_net.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L360) · [cute_net.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L363)
+Источник: [cute_net.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-360) · [Адаптер LMX: net.lm2:3900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3900) · [cute_net.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-363) · [Адаптер LMX: net.lm2:3900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3900)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -533,9 +533,9 @@ cn_crypto_key_t cn_crypto_generate_key ( )
 
 **Форма вызова `cn_crypto_generate_key`:** Объявление f() в C99 не задаёт требования к argument
 
-**Реализация в заголовке:** [cute_net.h:5388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-5388)
+**Реализация в заголовке:** [cute_net.h:5388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-5388) · [Описание LMX: bundles_extra_cute_net.lmx:180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_net.lmx&lang=ru#line-180)
 
-Источник: [cute_net.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L287) · [cute_net.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L290)
+Источник: [cute_net.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-287) · [Описание LMX: bundles_extra_cute_net.lmx:180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_net.lmx&lang=ru#line-180) · [cute_net.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-290) · [Описание LMX: bundles_extra_cute_net.lmx:180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_net.lmx&lang=ru#line-180)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -558,7 +558,7 @@ void cn_crypto_random_bytes ( void * data , int byte_count )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cn_crypto_random_bytes`](../net.lm2#L3809):**
+**Форма вызова [`cn_crypto_random_bytes`](../net.lm2#L3838):**
 
 ```lm2
 net\cute_net\cn_crypto_random_bytes(input_data input_byte_count)
@@ -577,9 +577,9 @@ if: hasItem
 
 Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
-**Реализация в заголовке:** [cute_net.h:5396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-5396)
+**Реализация в заголовке:** [cute_net.h:5396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-5396) · [Адаптер LMX: net.lm2:3831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3831)
 
-Источник: [cute_net.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L292) · [cute_net.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L295)
+Источник: [cute_net.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-292) · [Адаптер LMX: net.lm2:3831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3831) · [cute_net.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-295) · [Адаптер LMX: net.lm2:3831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3831)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -602,15 +602,15 @@ void cn_crypto_sign_keygen ( cn_crypto_sign_public_t * public_key , cn_crypto_si
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cn_crypto_sign_keygen`](../net.lm2#L3915):**
+**Форма вызова [`cn_crypto_sign_keygen`](../net.lm2#L3955):**
 
 ```lm2
 net\cute_net\cn_crypto_sign_keygen(input_public_key input_secret_key)
 ```
 
-**Реализация в заголовке:** [cute_net.h:5402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-5402)
+**Реализация в заголовке:** [cute_net.h:5402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-5402) · [Адаптер LMX: net.lm2:3947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3947)
 
-Источник: [cute_net.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L297) · [cute_net.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L300)
+Источник: [cute_net.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-297) · [Адаптер LMX: net.lm2:3947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3947) · [cute_net.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-300) · [Адаптер LMX: net.lm2:3947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3947)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -633,15 +633,15 @@ int cn_endpoint_equals ( cn_endpoint_t a , cn_endpoint_t b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`cn_endpoint_equals`](../net.lm2#L3684):**
+**Форма вызова [`cn_endpoint_equals`](../net.lm2#L3742):**
 
 ```lm2
 net\cute_net\cn_endpoint_equals(input_a input_b)
 ```
 
-**Реализация в заголовке:** [cute_net.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-4898)
+**Реализация в заголовке:** [cute_net.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-4898) · [Адаптер LMX: net.lm2:3735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3735)
 
-Источник: [cute_net.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L279)
+Источник: [cute_net.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-279) · [Адаптер LMX: net.lm2:3735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3735)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -654,7 +654,7 @@ net\cute_net\cn_endpoint_equals(input_a input_b)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `endpoint` | `@cn_endpoint_t` | Целевая структура сетевого адреса для разобранных IP-адреса и порта. † |
-| `address_and_port_string` | `const_char_ptr` | Текстовое представление IP-адреса и порта для разбора. † |
+| `address_and_port_string` | `const: @char` | Текстовое представление IP-адреса и порта для разбора. † |
 
 **Тип результата LMX:** `int`.
 
@@ -664,15 +664,15 @@ int cn_endpoint_init ( cn_endpoint_t * endpoint , const char * address_and_port_
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`cn_endpoint_init`](../net.lm2#L3927):**
+**Форма вызова [`cn_endpoint_init`](../net.lm2#L3967):**
 
 ```lm2
 net\cute_net\cn_endpoint_init(input_endpoint input_address_and_port_string)
 ```
 
-**Реализация в заголовке:** [cute_net.h:4817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-4817)
+**Реализация в заголовке:** [cute_net.h:4817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-4817) · [Адаптер LMX: net.lm2:3960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3960)
 
-Источник: [cute_net.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L277)
+Источник: [cute_net.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-277) · [Адаптер LMX: net.lm2:3960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3960)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -724,15 +724,15 @@ void cn_endpoint_to_string ( cn_endpoint_t endpoint , char * buffer , int buffer
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cn_endpoint_to_string`](../net.lm2#L3797):**
+**Форма вызова [`cn_endpoint_to_string`](../net.lm2#L3826):**
 
 ```lm2
 net\cute_net\cn_endpoint_to_string(input_endpoint input_buffer input_buffer_size)
 ```
 
-**Реализация в заголовке:** [cute_net.h:4858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-4858)
+**Реализация в заголовке:** [cute_net.h:4858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-4858) · [Адаптер LMX: net.lm2:3818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3818)
 
-Источник: [cute_net.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L278)
+Источник: [cute_net.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-278) · [Адаптер LMX: net.lm2:3818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3818)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -744,7 +744,7 @@ net\cute_net\cn_endpoint_to_string(input_endpoint input_buffer input_buffer_size
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `details` | `const_char_ptr` | Читаемое пояснение, добавляемое к результату ошибки. † |
+| `details` | `const: @char` | Читаемое пояснение, добавляемое к результату ошибки. † |
 
 **Тип результата LMX:** `cn_result_t`.
 
@@ -754,15 +754,15 @@ CN_INLINE cn_result_t cn_error_failure ( const char * details )
 
 **Нативный результат:** `CN_INLINE cn_result_t`.
 
-**Форма вызова [`cn_error_failure`](../net.lm2#L3754):**
+**Форма вызова [`cn_error_failure`](../net.lm2#L3813):**
 
 ```lm2
 net\cute_net\cn_error_failure(input_details)
 ```
 
-**Реализация в заголовке:** [cute_net.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-576)
+**Реализация в заголовке:** [cute_net.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-576) · [Адаптер LMX: net.lm2:3808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3808)
 
-Источник: [cute_net.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L576)
+Источник: [cute_net.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-576) · [Адаптер LMX: net.lm2:3808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3808)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -782,15 +782,15 @@ CN_INLINE cn_result_t cn_error_success ( void )
 
 **Нативный результат:** `CN_INLINE cn_result_t`.
 
-**Форма вызова [`cn_error_success`](../net.lm2#L4151):**
+**Форма вызова [`cn_error_success`](../net.lm2#L4195):**
 
 ```lm2
 net\cute_net\cn_error_success()
 ```
 
-**Реализация в заголовке:** [cute_net.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-577)
+**Реализация в заголовке:** [cute_net.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-577) · [Адаптер LMX: net.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4190)
 
-Источник: [cute_net.h:577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L577)
+Источник: [cute_net.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-577) · [Адаптер LMX: net.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4190)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -806,15 +806,15 @@ net\cute_net\cn_error_success()
 |---|---|---|
 | `application_id` | `uint64_t` | Уникальное число, идентифицирующее вашу игру; значение можно выбрать произвольно. Оно должно совпадать с числом в `cn_client_create` и `cn_server_create`. |
 | `creation_timestamp` | `uint64_t` | Unix timestamp текущего времени. |
-| `client_to_server_key` | `@const_cn_crypto_key_t` | Уникальный key этого connect token для encryption packets клиентом и decryption packets сервером. Его можно сгенерировать через `cn_crypto_generate_key` на вашем web service. |
-| `server_to_client_key` | `@const_cn_crypto_key_t` | Уникальный key этого connect token для encryption packets сервером и decryption packets клиентом. Его можно сгенерировать через `cn_crypto_generate_key` на вашем web service. |
+| `client_to_server_key` | `const: @cn_crypto_key_t` | Уникальный key этого connect token для encryption packets клиентом и decryption packets сервером. Его можно сгенерировать через `cn_crypto_generate_key` на вашем web service. |
+| `server_to_client_key` | `const: @cn_crypto_key_t` | Уникальный key этого connect token для encryption packets сервером и decryption packets клиентом. Его можно сгенерировать через `cn_crypto_generate_key` на вашем web service. |
 | `expiration_timestamp` | `uint64_t` | Unix timestamp, когда этот connect token истекает и становится недействительным. |
 | `handshake_timeout` | `uint32_t` | Число секунд, в течение которых connection остаётся активным во время handshake process, прежде чем client и server отклонят handshake как неудачный. |
 | `address_count` | `int` | Должен быть от 1 до 32 включительно. Число addresses в `address_list`. |
-| `address_list` | `const_char_ptr_ptr` | Список game servers длиной `address_count`, к которым client может попытаться подключиться. |
+| `address_list` | `const: @@char` | Список game servers длиной `address_count`, к которым client может попытаться подключиться. |
 | `client_id` | `uint64_t` | Уникальный identifier клиента. |
-| `user_data` | `const_uint8_t_ptr` | Необязательный data buffer размером `CN_CONNECT_TOKEN_USER_DATA_SIZE` (256) bytes. Может быть NULL. |
-| `shared_secret_key` | `@const_cn_crypto_sign_secret_t` | Этот key известен только вашему webservice и game servers. |
+| `user_data` | `const: @uint8_t` | Необязательный data buffer размером `CN_CONNECT_TOKEN_USER_DATA_SIZE` (256) bytes. Может быть NULL. |
+| `shared_secret_key` | `const: @cn_crypto_sign_secret_t` | Этот key известен только вашему webservice и game servers. |
 | `token_ptr_out` | `@uint8_t` | Pointer на ваш buffer, размер которого должен быть `CN_CONNECT_TOKEN_SIZE` bytes. |
 
 **Тип результата LMX:** `cn_result_t`.
@@ -825,7 +825,7 @@ cn_result_t cn_generate_connect_token ( uint64_t application_id , uint64_t creat
 
 **Нативный результат:** `cn_result_t`.
 
-**Форма вызова [`cn_generate_connect_token`](../net.lm2#L4142):**
+**Форма вызова [`cn_generate_connect_token`](../net.lm2#L4186):**
 
 ```lm2
 net\cute_net\cn_generate_connect_token(input_application_id input_creation_timestamp input_client_to_server_key input_server_to_client_key input_expiration_timestamp input_handshake_timeout input_address_count input_address_list input_client_id input_user_data input_shared_secret_key input_token_ptr_out)
@@ -840,9 +840,9 @@ token подключения защищен примитивом AEAD (https://e
 
 </details>
 
-**Реализация в заголовке:** [cute_net.h:5570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-5570)
+**Реализация в заголовке:** [cute_net.h:5570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-5570) · [Адаптер LMX: net.lm2:4149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4149)
 
-Источник: [cute_net.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L302) · [cute_net.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L318) · [cute_net.h:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L329) · [cute_net.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L330) · [cute_net.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L319) · [cute_net.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L331) · [cute_net.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L322) · [cute_net.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L321) · [cute_net.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L326) · [cute_net.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L327) · [cute_net.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L324) · [cute_net.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L333) · [cute_net.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L334) · [cute_net.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L332)
+Источник: [cute_net.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-302) · [Адаптер LMX: net.lm2:4149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4149) · [cute_net.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-318) · [Адаптер LMX: net.lm2:4149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4149) · [cute_net.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-329) · [Адаптер LMX: net.lm2:4149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4149) · [cute_net.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-330) · [Адаптер LMX: net.lm2:4149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4149) · [cute_net.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-319) · [Адаптер LMX: net.lm2:4149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4149) · [cute_net.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-331) · [Адаптер LMX: net.lm2:4149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4149) · [cute_net.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-322) · [Адаптер LMX: net.lm2:4149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4149) · [cute_net.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-321) · [Адаптер LMX: net.lm2:4149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4149) · [cute_net.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-326) · [Адаптер LMX: net.lm2:4149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4149) · [cute_net.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-327) · [Адаптер LMX: net.lm2:4149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4149) · [cute_net.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-324) · [Адаптер LMX: net.lm2:4149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4149) · [cute_net.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-333) · [Адаптер LMX: net.lm2:4149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4149) · [cute_net.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-334) · [Адаптер LMX: net.lm2:4149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4149) · [cute_net.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-332) · [Адаптер LMX: net.lm2:4149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4149)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -864,15 +864,15 @@ CN_INLINE bool cn_is_error ( cn_result_t result )
 
 **Нативный результат:** `CN_INLINE bool`.
 
-**Форма вызова [`cn_is_error`](../net.lm2#L3704):**
+**Форма вызова [`cn_is_error`](../net.lm2#L3762):**
 
 ```lm2
 net\cute_net\cn_is_error(input_result)
 ```
 
-**Реализация в заголовке:** [cute_net.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-575)
+**Реализация в заголовке:** [cute_net.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-575) · [Адаптер LMX: net.lm2:3757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3757)
 
-Источник: [cute_net.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L575)
+Источник: [cute_net.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-575) · [Адаптер LMX: net.lm2:3757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3757)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -892,15 +892,15 @@ CN_INLINE cn_server_config_t cn_server_config_defaults ( void )
 
 **Нативный результат:** `CN_INLINE cn_server_config_t`.
 
-**Форма вызова [`cn_server_config_defaults`](../net.lm2#L4159):**
+**Форма вызова [`cn_server_config_defaults`](../net.lm2#L4203):**
 
 ```lm2
 net\cute_net\cn_server_config_defaults()
 ```
 
-**Реализация в заголовке:** [cute_net.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-446)
+**Реализация в заголовке:** [cute_net.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-446) · [Адаптер LMX: net.lm2:4198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4198)
 
-Источник: [cute_net.h:446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L446)
+Источник: [cute_net.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-446) · [Адаптер LMX: net.lm2:4198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4198)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -922,15 +922,15 @@ cn_server_t * cn_server_create ( cn_server_config_t config )
 
 **Нативный результат:** `cn_server_t *`.
 
-**Форма вызова [`cn_server_create`](../net.lm2#L3724):**
+**Форма вызова [`cn_server_create`](../net.lm2#L3783):**
 
 ```lm2
 net\cute_net\cn_server_create(input_config)
 ```
 
-**Реализация в заголовке:** [cute_net.h:9118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9118)
+**Реализация в заголовке:** [cute_net.h:9118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9118) · [Адаптер LMX: net.lm2:3777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3777)
 
-Источник: [cute_net.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L457)
+Источник: [cute_net.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-457) · [Адаптер LMX: net.lm2:3777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3777)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -950,15 +950,15 @@ void cn_server_destroy ( cn_server_t * server )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cn_server_destroy`](../net.lm2#L4206):**
+**Форма вызова [`cn_server_destroy`](../net.lm2#L4256):**
 
 ```lm2
 net\cute_net\cn_server_destroy(input_server)
 ```
 
-**Реализация в заголовке:** [cute_net.h:9133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9133)
+**Реализация в заголовке:** [cute_net.h:9133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9133) · [Адаптер LMX: net.lm2:4252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4252)
 
-Источник: [cute_net.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L458)
+Источник: [cute_net.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-458) · [Адаптер LMX: net.lm2:4252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4252)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -980,15 +980,15 @@ void cn_server_disconnect_client ( cn_server_t * server , int client_index , boo
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cn_server_disconnect_client`](../net.lm2#L4055):**
+**Форма вызова [`cn_server_disconnect_client`](../net.lm2#L4098):**
 
 ```lm2
 net\cute_net\cn_server_disconnect_client(input_server input_client_index input_notify_client)
 ```
 
-**Реализация в заголовке:** [cute_net.h:9283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9283)
+**Реализация в заголовке:** [cute_net.h:9283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9283) · [Адаптер LMX: net.lm2:4090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4090)
 
-Источник: [cute_net.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L510)
+Источник: [cute_net.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-510) · [Адаптер LMX: net.lm2:4090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4090)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -1012,15 +1012,15 @@ void cn_server_enable_network_simulator ( cn_server_t * server , double latency 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cn_server_enable_network_simulator`](../net.lm2#L3988):**
+**Форма вызова [`cn_server_enable_network_simulator`](../net.lm2#L4030):**
 
 ```lm2
 net\cute_net\cn_server_enable_network_simulator(input_server input_latency input_jitter input_drop_chance input_duplicate_chance)
 ```
 
-**Реализация в заголовке:** [cute_net.h:9311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9311)
+**Реализация в заголовке:** [cute_net.h:9311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9311) · [Адаптер LMX: net.lm2:4017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4017)
 
-Источник: [cute_net.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L557)
+Источник: [cute_net.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-557) · [Адаптер LMX: net.lm2:4017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4017)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -1042,15 +1042,15 @@ void cn_server_free_packet ( cn_server_t * server , int client_index , void * da
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cn_server_free_packet`](../net.lm2#L4068):**
+**Форма вызова [`cn_server_free_packet`](../net.lm2#L4111):**
 
 ```lm2
 net\cute_net\cn_server_free_packet(input_server input_client_index input_data)
 ```
 
-**Реализация в заголовке:** [cute_net.h:9276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9276)
+**Реализация в заголовке:** [cute_net.h:9276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9276) · [Адаптер LMX: net.lm2:4103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4103)
 
-Источник: [cute_net.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L507)
+Источник: [cute_net.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-507) · [Адаптер LMX: net.lm2:4103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4103)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -1073,15 +1073,15 @@ float cn_server_get_incoming_kbps_estimate ( cn_server_t * server , int client_i
 
 **Нативный результат:** `float`.
 
-**Форма вызова [`cn_server_get_incoming_kbps_estimate`](../net.lm2#L4013):**
+**Форма вызова [`cn_server_get_incoming_kbps_estimate`](../net.lm2#L4056):**
 
 ```lm2
 net\cute_net\cn_server_get_incoming_kbps_estimate(input_server input_client_index)
 ```
 
-**Реализация в заголовке:** [cute_net.h:9328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9328)
+**Реализация в заголовке:** [cute_net.h:9328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9328) · [Адаптер LMX: net.lm2:4049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4049)
 
-Источник: [cute_net.h:560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L560)
+Источник: [cute_net.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-560) · [Адаптер LMX: net.lm2:4049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4049)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -1104,15 +1104,15 @@ float cn_server_get_outgoing_kbps_estimate ( cn_server_t * server , int client_i
 
 **Нативный результат:** `float`.
 
-**Форма вызова [`cn_server_get_outgoing_kbps_estimate`](../net.lm2#L4019):**
+**Форма вызова [`cn_server_get_outgoing_kbps_estimate`](../net.lm2#L4062):**
 
 ```lm2
 net\cute_net\cn_server_get_outgoing_kbps_estimate(input_server input_client_index)
 ```
 
-**Реализация в заголовке:** [cute_net.h:9334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9334)
+**Реализация в заголовке:** [cute_net.h:9334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9334) · [Адаптер LMX: net.lm2:4049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4049)
 
-Источник: [cute_net.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L561)
+Источник: [cute_net.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-561) · [Адаптер LMX: net.lm2:4049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4049)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -1135,15 +1135,15 @@ float cn_server_get_packet_loss_estimate ( cn_server_t * server , int client_ind
 
 **Нативный результат:** `float`.
 
-**Форма вызова [`cn_server_get_packet_loss_estimate`](../net.lm2#L4025):**
+**Форма вызова [`cn_server_get_packet_loss_estimate`](../net.lm2#L4068):**
 
 ```lm2
 net\cute_net\cn_server_get_packet_loss_estimate(input_server input_client_index)
 ```
 
-**Реализация в заголовке:** [cute_net.h:9316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9316)
+**Реализация в заголовке:** [cute_net.h:9316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9316) · [Адаптер LMX: net.lm2:4049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4049)
 
-Источник: [cute_net.h:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L558)
+Источник: [cute_net.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-558) · [Адаптер LMX: net.lm2:4049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4049)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -1166,15 +1166,15 @@ float cn_server_get_rtt_estimate ( cn_server_t * server , int client_index )
 
 **Нативный результат:** `float`.
 
-**Форма вызова [`cn_server_get_rtt_estimate`](../net.lm2#L4031):**
+**Форма вызова [`cn_server_get_rtt_estimate`](../net.lm2#L4074):**
 
 ```lm2
 net\cute_net\cn_server_get_rtt_estimate(input_server input_client_index)
 ```
 
-**Реализация в заголовке:** [cute_net.h:9322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9322)
+**Реализация в заголовке:** [cute_net.h:9322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9322) · [Адаптер LMX: net.lm2:4049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4049)
 
-Источник: [cute_net.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L559)
+Источник: [cute_net.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-559) · [Адаптер LMX: net.lm2:4049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4049)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -1197,7 +1197,7 @@ bool cn_server_is_client_connected ( cn_server_t * server , int client_index )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`cn_server_is_client_connected`](../net.lm2#L4042):**
+**Форма вызова [`cn_server_is_client_connected`](../net.lm2#L4085):**
 
 ```lm2
 net\cute_net\cn_server_is_client_connected(input_server input_client_index)
@@ -1217,9 +1217,9 @@ if: flag
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
-**Реализация в заголовке:** [cute_net.h:9300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9300)
+**Реализация в заголовке:** [cute_net.h:9300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9300) · [Адаптер LMX: net.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4078)
 
-Источник: [cute_net.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L538)
+Источник: [cute_net.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-538) · [Адаптер LMX: net.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4078)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -1244,7 +1244,7 @@ bool cn_server_pop_event ( cn_server_t * server , cn_server_event_t * event )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`cn_server_pop_event`](../net.lm2#L4082):**
+**Форма вызова [`cn_server_pop_event`](../net.lm2#L4126):**
 
 ```lm2
 net\cute_net\cn_server_pop_event(input_server input_event)
@@ -1264,9 +1264,9 @@ if: flag
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
-**Реализация в заголовке:** [cute_net.h:9271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9271)
+**Реализация в заголовке:** [cute_net.h:9271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9271) · [Адаптер LMX: net.lm2:4116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4116)
 
-Источник: [cute_net.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L502) · [cute_net.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L506)
+Источник: [cute_net.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-502) · [Адаптер LMX: net.lm2:4116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4116) · [cute_net.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-506) · [Адаптер LMX: net.lm2:4116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4116)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -1281,7 +1281,7 @@ if: flag
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `server` | `@cn_server_t` | Состояние сервера с принимающим сокетом, записями подключённых клиентов и очередями пакетов. † |
-| `packet` | `const_void_ptr` | Байты содержимого приложения для постановки в очередь передачи другой стороне. † |
+| `packet` | `const: @` | Байты содержимого приложения для постановки в очередь передачи другой стороне. † |
 | `size` | `int` | Число передаваемых байтов содержимого приложения. † |
 | `client_index` | `int` | Индекс записи подключённого клиента, к которому относится операция. † |
 | `send_reliably` | `native_bool` | Истина запрашивает доставку с подтверждением, повторными отправками и сохранением порядка; ложь — обычную ненадёжную доставку. † |
@@ -1294,7 +1294,7 @@ cn_result_t cn_server_send ( cn_server_t * server , const void * packet , int si
 
 **Нативный результат:** `cn_result_t`.
 
-**Форма вызова [`cn_server_send`](../net.lm2#L3971):**
+**Форма вызова [`cn_server_send`](../net.lm2#L4012):**
 
 ```lm2
 net\cute_net\cn_server_send(input_server input_packet input_size input_client_index input_send_reliably)
@@ -1313,9 +1313,9 @@ net\cute_net\cn_server_send(input_server input_packet input_size input_client_in
 
 </details>
 
-**Реализация в заголовке:** [cute_net.h:9290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9290)
+**Реализация в заголовке:** [cute_net.h:9290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9290) · [Адаптер LMX: net.lm2:3996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3996)
 
-Источник: [cute_net.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L512) · [cute_net.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L537)
+Источник: [cute_net.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-512) · [Адаптер LMX: net.lm2:3996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3996) · [cute_net.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-537) · [Адаптер LMX: net.lm2:3996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3996)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -1330,7 +1330,7 @@ net\cute_net\cn_server_send(input_server input_packet input_size input_client_in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `server` | `@cn_server_t` | Состояние сервера с принимающим сокетом, записями подключённых клиентов и очередями пакетов. † |
-| `address_and_port` | `const_char_ptr` | Общедоступные адрес и порт, сообщаемые клиентам для подключения к серверу. † |
+| `address_and_port` | `const: @char` | Общедоступные адрес и порт, сообщаемые клиентам для подключения к серверу. † |
 
 ```c
 void cn_server_set_public_ip ( cn_server_t * server , const char * address_and_port )
@@ -1338,7 +1338,7 @@ void cn_server_set_public_ip ( cn_server_t * server , const char * address_and_p
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cn_server_set_public_ip`](../net.lm2#L3951):**
+**Форма вызова [`cn_server_set_public_ip`](../net.lm2#L3991):**
 
 ```lm2
 net\cute_net\cn_server_set_public_ip(input_server input_address_and_port)
@@ -1355,9 +1355,9 @@ net\cute_net\cn_server_set_public_ip(input_server input_address_and_port)
 
 </details>
 
-**Реализация в заголовке:** [cute_net.h:9305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9305)
+**Реализация в заголовке:** [cute_net.h:9305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9305) · [Адаптер LMX: net.lm2:3984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3984)
 
-Источник: [cute_net.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L540) · [cute_net.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L555)
+Источник: [cute_net.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-540) · [Адаптер LMX: net.lm2:3984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3984) · [cute_net.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-555) · [Адаптер LMX: net.lm2:3984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3984)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -1372,7 +1372,7 @@ net\cute_net\cn_server_set_public_ip(input_server input_address_and_port)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `server` | `@cn_server_t` | Состояние сервера с принимающим сокетом, записями подключённых клиентов и очередями пакетов. † |
-| `address_and_port` | `const_char_ptr` | Локальные адрес и порт, на которых сервер открывает свой сокет UDP. † |
+| `address_and_port` | `const: @char` | Локальные адрес и порт, на которых сервер открывает свой сокет UDP. † |
 
 **Тип результата LMX:** `cn_result_t`.
 
@@ -1382,7 +1382,7 @@ cn_result_t cn_server_start ( cn_server_t * server , const char * address_and_po
 
 **Нативный результат:** `cn_result_t`.
 
-**Форма вызова [`cn_server_start`](../net.lm2#L3940):**
+**Форма вызова [`cn_server_start`](../net.lm2#L3980):**
 
 ```lm2
 net\cute_net\cn_server_start(input_server input_address_and_port)
@@ -1395,9 +1395,9 @@ net\cute_net\cn_server_start(input_server input_address_and_port)
 
 </details>
 
-**Реализация в заголовке:** [cute_net.h:9143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9143)
+**Реализация в заголовке:** [cute_net.h:9143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9143) · [Адаптер LMX: net.lm2:3972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3972)
 
-Источник: [cute_net.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L460) · [cute_net.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L466)
+Источник: [cute_net.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-460) · [Адаптер LMX: net.lm2:3972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3972) · [cute_net.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-466) · [Адаптер LMX: net.lm2:3972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3972)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -1417,15 +1417,15 @@ void cn_server_stop ( cn_server_t * server )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cn_server_stop`](../net.lm2#L4211):**
+**Форма вызова [`cn_server_stop`](../net.lm2#L4261):**
 
 ```lm2
 net\cute_net\cn_server_stop(input_server)
 ```
 
-**Реализация в заголовке:** [cute_net.h:9160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9160)
+**Реализация в заголовке:** [cute_net.h:9160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9160) · [Адаптер LMX: net.lm2:4252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4252)
 
-Источник: [cute_net.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L467)
+Источник: [cute_net.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-467) · [Адаптер LMX: net.lm2:4252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4252)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
 
@@ -1447,14 +1447,14 @@ void cn_server_update ( cn_server_t * server , double dt , uint64_t current_time
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cn_server_update`](../net.lm2#L4001):**
+**Форма вызова [`cn_server_update`](../net.lm2#L4044):**
 
 ```lm2
 net\cute_net\cn_server_update(input_server input_dt input_current_time)
 ```
 
-**Реализация в заголовке:** [cute_net.h:9188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9188)
+**Реализация в заголовке:** [cute_net.h:9188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9188) · [Адаптер LMX: net.lm2:4035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4035)
 
-Источник: [cute_net.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L509)
+Источник: [cute_net.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-509) · [Адаптер LMX: net.lm2:4035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4035)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)

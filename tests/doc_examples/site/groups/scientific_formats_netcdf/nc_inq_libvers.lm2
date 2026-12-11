@@ -1,2 +1,2 @@
-const_char_ptr: address document\netcdf\netcdf\nc_inq_libvers()
+const: @char: address document\netcdf\netcdf\nc_inq_libvers()
 int: hasAddress address != 0

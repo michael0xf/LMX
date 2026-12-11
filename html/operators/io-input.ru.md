@@ -34,13 +34,13 @@
 
 Window — окно, в котором очищается ещё не завершённая композиция ввода IME.
 
-- [`io\input\ClearComposition`](../../docs/core_catalog/bindings/io.lm2#L3403)
+- [`io\input\ClearComposition`](../../docs/core_catalog/bindings/io.lm2#L3373)
 
   Закройте окно композиции/IME, не отключая подсистему.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ClearComposition`](../../docs/core_catalog/bindings/io.lm2#L3403):**
+  **Форма вызова [`SDL_ClearComposition`](../../docs/core_catalog/bindings/io.lm2#L3373):**
 
   ```lm2
   io\input\sdl\ClearComposition(input_window)
@@ -74,7 +74,7 @@ Window — окно, в котором очищается ещё не завер
 
   **Реализация C:** [SDL_video.c:5913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5913)
 
-  Источник: [SDL_keyboard.h:520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L520) · [SDL_keyboard.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L534)
+  Источник: [SDL_keyboard.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-520) · [Адаптер LMX: io.lm2:3366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3366) · [SDL_keyboard.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-534) · [Адаптер LMX: io.lm2:3366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3366)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6dbbc8528d27c9c3).
 
@@ -86,13 +86,13 @@ Window — окно, в котором очищается ещё не завер
 
 Name — текстовое имя клавиши для GetKeyFromName; key — SDL_Keycode для обратного преобразования GetKeyName.
 
-- [`io\input\GetKeyFromName`](../../docs/core_catalog/bindings/io.lm2#L1415)
+- [`io\input\GetKeyFromName`](../../docs/core_catalog/bindings/io.lm2#L1385)
 
   Получите код ключа от удобочитаемого имени.
 
   **Результат:** код ключа или `SDLK_UNKNOWN`, если имя не распознано; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetKeyFromName`](../../docs/core_catalog/bindings/io.lm2#L1415):**
+  **Форма вызова [`SDL_GetKeyFromName`](../../docs/core_catalog/bindings/io.lm2#L1385):**
 
   ```lm2
   io\input\sdl\GetKeyFromName(input_name)
@@ -113,19 +113,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keymap.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=ru#line-1163)
 
-  Источник: [SDL_keyboard.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L342) · [SDL_keyboard.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L357)
+  Источник: [SDL_keyboard.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-342) · [Адаптер LMX: io.lm2:1378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1378) · [SDL_keyboard.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-357) · [Адаптер LMX: io.lm2:1378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1378)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_eb789bddde65498a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetKeyFromName](https://wiki.libsdl.org/SDL3/SDL_GetKeyFromName) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetKeyName`](../../docs/core_catalog/bindings/io.lm2#L975)
+- [`io\input\GetKeyName`](../../docs/core_catalog/bindings/io.lm2#L985)
 
   Получите удобочитаемое имя для ключа.
 
   **Результат:** string имени ключа, закодированная UTF-8 Z.
 
-  **Форма вызова [`SDL_GetKeyName`](../../docs/core_catalog/bindings/io.lm2#L975):**
+  **Форма вызова [`SDL_GetKeyName`](../../docs/core_catalog/bindings/io.lm2#L985):**
 
   ```lm2
   io\input\sdl\GetKeyName(input_key)
@@ -137,7 +137,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   Сохраним адрес, возвращённый `GetKeyName`, и проверим его перед обращением к данным.
 
   ```lm2
-  const_char_ptr: address io\input\sdl\GetKeyName(key)
+  const: @char: address io\input\sdl\GetKeyName(key)
   int: hasAddress address != 0
   ```
 
@@ -162,7 +162,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keymap.c:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=ru#line-1105)
 
-  Источник: [SDL_keyboard.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L322) · [SDL_keyboard.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L340)
+  Источник: [SDL_keyboard.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-322) · [Адаптер LMX: io.lm2:978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-978) · [SDL_keyboard.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-340) · [Адаптер LMX: io.lm2:978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-978)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4e0b7d6bcd10dce3).
 
@@ -180,13 +180,13 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 | `window`, `props` | Window выбирает окно текстового ввода; props задаёт свойства StartTextInputWithProperties. Start/Stop включает и выключает ввод, Active/ScreenKeyboardShown запрашивает состояние. |
 | `rect`, `cursor` | SetTextInputArea получает прямоугольник в координатах окна и смещение курсора относительно rect.x. GetTextInputArea записывает эти значения через выходные указатели rect/cursor. |
 
-- [`io\input\GetKeyFromScancode`](../../docs/core_catalog/bindings/io.lm2#L1645)
+- [`io\input\GetKeyFromScancode`](../../docs/core_catalog/bindings/io.lm2#L1615)
 
   Получите код клавиши, соответствующий данному скан-коду, в соответствии с текущей layout клавиатуры.
 
   **Результат:** SDL_Keycode, соответствующий данному SDL_Scancode.
 
-  **Форма вызова [`SDL_GetKeyFromScancode`](../../docs/core_catalog/bindings/io.lm2#L1645):**
+  **Форма вызова [`SDL_GetKeyFromScancode`](../../docs/core_catalog/bindings/io.lm2#L1615):**
 
   ```lm2
   io\input\sdl\GetKeyFromScancode(input_scancode input_modstate input_key_event)
@@ -208,19 +208,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keyboard.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-491)
 
-  Источник: [SDL_keyboard.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L216) · [SDL_keyboard.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L238)
+  Источник: [SDL_keyboard.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-216) · [Адаптер LMX: io.lm2:1604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1604) · [SDL_keyboard.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-238) · [Адаптер LMX: io.lm2:1604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1604)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7ac0a8507096d5ca).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetKeyFromScancode](https://wiki.libsdl.org/SDL3/SDL_GetKeyFromScancode) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetKeyboardFocus`](../../docs/core_catalog/bindings/io.lm2#L2794)
+- [`io\input\GetKeyboardFocus`](../../docs/core_catalog/bindings/io.lm2#L2764)
 
   Запросите окно, которое в данный момент находится в фокусе клавиатуры.
 
   **Результат:** окно с фокусом клавиатуры.
 
-  **Форма вызова [`SDL_GetKeyboardFocus`](../../docs/core_catalog/bindings/io.lm2#L2794):**
+  **Форма вызова [`SDL_GetKeyboardFocus`](../../docs/core_catalog/bindings/io.lm2#L2764):**
 
   ```lm2
   io\input\sdl\GetKeyboardFocus()
@@ -237,19 +237,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keyboard.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-327)
 
-  Источник: [SDL_keyboard.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L117) · [SDL_keyboard.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L126)
+  Источник: [SDL_keyboard.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-117) · [Адаптер LMX: io.lm2:2757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2757) · [SDL_keyboard.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-126) · [Адаптер LMX: io.lm2:2757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2757)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_72b07aac0378632b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Компьютерная клавиатура](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D0%B0%D1%82%D1%83%D1%80%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetKeyboardFocus](https://wiki.libsdl.org/SDL3/SDL_GetKeyboardFocus) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetKeyboardNameForID`](../../docs/core_catalog/bindings/io.lm2#L953)
+- [`io\input\GetKeyboardNameForID`](../../docs/core_catalog/bindings/io.lm2#L963)
 
   Получить имя клавиатуры.
 
   **Результат:** имя выбранной клавиатуры или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetKeyboardNameForID`](../../docs/core_catalog/bindings/io.lm2#L953):**
+  **Форма вызова [`SDL_GetKeyboardNameForID`](../../docs/core_catalog/bindings/io.lm2#L963):**
 
   ```lm2
   io\input\sdl\GetKeyboardNameForID(input_instance_id)
@@ -270,19 +270,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keyboard.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-201)
 
-  Источник: [SDL_keyboard.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L100) · [SDL_keyboard.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L115)
+  Источник: [SDL_keyboard.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-100) · [Адаптер LMX: io.lm2:956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-956) · [SDL_keyboard.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-115) · [Адаптер LMX: io.lm2:956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-956)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_360fe4cc7c93bdcc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Компьютерная клавиатура](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D0%B0%D1%82%D1%83%D1%80%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetKeyboardNameForID](https://wiki.libsdl.org/SDL3/SDL_GetKeyboardNameForID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetKeyboardState`](../../docs/core_catalog/bindings/io.lm2#L3588)
+- [`io\input\GetKeyboardState`](../../docs/core_catalog/bindings/io.lm2#L3558)
 
   Получите снимок текущего состояния клавиатуры.
 
   **Результат:** pointer на array ключевых состояний.
 
-  **Форма вызова [`SDL_GetKeyboardState`](../../docs/core_catalog/bindings/io.lm2#L3588):**
+  **Форма вызова [`SDL_GetKeyboardState`](../../docs/core_catalog/bindings/io.lm2#L3558):**
 
   ```lm2
   io\input\sdl\GetKeyboardState(input_numkeys)
@@ -314,19 +314,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keyboard.c:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-935)
 
-  Источник: [SDL_keyboard.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L128) · [SDL_keyboard.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L166)
+  Источник: [SDL_keyboard.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-128) · [Адаптер LMX: io.lm2:3551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3551) · [SDL_keyboard.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-166) · [Адаптер LMX: io.lm2:3551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3551)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d8358dbf09a9888e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Компьютерная клавиатура](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D0%B0%D1%82%D1%83%D1%80%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetKeyboardState](https://wiki.libsdl.org/SDL3/SDL_GetKeyboardState) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetKeyboards`](../../docs/core_catalog/bindings/io.lm2#L3541)
+- [`io\input\GetKeyboards`](../../docs/core_catalog/bindings/io.lm2#L3511)
 
   Получите список подключенных в данный момент клавиатур.
 
   **Результат:** array ID instance клавиатур, завершающийся 0, либо NULL при ошибке; дополнительные сведения можно получить вызовом SDL_GetError(). Когда array больше не нужен, его следует освободить через SDL_free().
 
-  **Форма вызова [`SDL_GetKeyboards`](../../docs/core_catalog/bindings/io.lm2#L3541):**
+  **Форма вызова [`SDL_GetKeyboards`](../../docs/core_catalog/bindings/io.lm2#L3511):**
 
   ```lm2
   io\input\sdl\GetKeyboards(input_count)
@@ -348,19 +348,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keyboard.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-177)
 
-  Источник: [SDL_keyboard.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L77) · [SDL_keyboard.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L98)
+  Источник: [SDL_keyboard.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-77) · [Адаптер LMX: io.lm2:3503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3503) · [SDL_keyboard.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-98) · [Адаптер LMX: io.lm2:3503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3503)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_df4ba46500c736ab).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Компьютерная клавиатура](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D0%B0%D1%82%D1%83%D1%80%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetKeyboards](https://wiki.libsdl.org/SDL3/SDL_GetKeyboards) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetScancodeFromKey`](../../docs/core_catalog/bindings/io.lm2#L1614)
+- [`io\input\GetScancodeFromKey`](../../docs/core_catalog/bindings/io.lm2#L1584)
 
   Получите скан-код, соответствующий данному коду клавиши, в соответствии с текущей layout клавиатуры.
 
   **Результат:** SDL_Scancode, соответствующий данному SDL_Keycode.
 
-  **Форма вызова [`SDL_GetScancodeFromKey`](../../docs/core_catalog/bindings/io.lm2#L1614):**
+  **Форма вызова [`SDL_GetScancodeFromKey`](../../docs/core_catalog/bindings/io.lm2#L1584):**
 
   ```lm2
   io\input\sdl\GetScancodeFromKey(input_key input_modstate)
@@ -382,19 +382,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keyboard.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-521)
 
-  Источник: [SDL_keyboard.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L240) · [SDL_keyboard.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L259)
+  Источник: [SDL_keyboard.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-240) · [Адаптер LMX: io.lm2:1574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1574) · [SDL_keyboard.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-259) · [Адаптер LMX: io.lm2:1574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1574)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a6f244090084ffa0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetScancodeFromKey](https://wiki.libsdl.org/SDL3/SDL_GetScancodeFromKey) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetScancodeFromName`](../../docs/core_catalog/bindings/io.lm2#L1427)
+- [`io\input\GetScancodeFromName`](../../docs/core_catalog/bindings/io.lm2#L1397)
 
   Получите сканкод от удобочитаемого имени.
 
   **Результат:** SDL_Scancode или `SDL_SCANCODE_UNKNOWN`, если имя не было распознано; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetScancodeFromName`](../../docs/core_catalog/bindings/io.lm2#L1427):**
+  **Форма вызова [`SDL_GetScancodeFromName`](../../docs/core_catalog/bindings/io.lm2#L1397):**
 
   ```lm2
   io\input\sdl\GetScancodeFromName(input_name)
@@ -415,19 +415,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keymap.c:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=ru#line-1083)
 
-  Источник: [SDL_keyboard.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L305) · [SDL_keyboard.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L320)
+  Источник: [SDL_keyboard.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-305) · [Адаптер LMX: io.lm2:1389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1389) · [SDL_keyboard.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-320) · [Адаптер LMX: io.lm2:1389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1389)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6431c9f46da24435).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetScancodeFromName](https://wiki.libsdl.org/SDL3/SDL_GetScancodeFromName) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1123)
+- [`io\input\GetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1133)
 
   Получите удобочитаемое имя для сканкода.
 
   **Результат:** pointer на имя сканкода. Если у скан-кода нет имени, эта function возвращает пустую string ("").
 
-  **Форма вызова [`SDL_GetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1123):**
+  **Форма вызова [`SDL_GetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1133):**
 
   ```lm2
   io\input\sdl\GetScancodeName(input_scancode)
@@ -450,19 +450,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keymap.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=ru#line-1066)
 
-  Источник: [SDL_keyboard.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L279) · [SDL_keyboard.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L303)
+  Источник: [SDL_keyboard.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-279) · [Адаптер LMX: io.lm2:1125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1125) · [SDL_keyboard.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-303) · [Адаптер LMX: io.lm2:1125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1125)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c9505d0cd4f11c22).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetScancodeName](https://wiki.libsdl.org/SDL3/SDL_GetScancodeName) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2574)
+- [`io\input\GetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2544)
 
   Получите область, используемую для ввода текста в Юникоде.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2574):**
+  **Форма вызова [`SDL_GetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2544):**
 
   ```lm2
   io\input\sdl\GetTextInputArea(input_window input_rect input_cursor)
@@ -483,19 +483,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_video.c:5900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5900)
 
-  Источник: [SDL_keyboard.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L559) · [SDL_keyboard.h:578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L578)
+  Источник: [SDL_keyboard.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-559) · [Адаптер LMX: io.lm2:2533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2533) · [SDL_keyboard.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-578) · [Адаптер LMX: io.lm2:2533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2533)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_840d8d2c71697fc3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetTextInputArea](https://wiki.libsdl.org/SDL3/SDL_GetTextInputArea) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\HasKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2708)
+- [`io\input\HasKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2678)
 
   Возвращает информацию о том, подключена ли в данный момент клавиатура.
 
   **Результат:** true, если клавиатура подключена, в противном случае — false.
 
-  **Форма вызова [`SDL_HasKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2708):**
+  **Форма вызова [`SDL_HasKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2678):**
 
   ```lm2
   io\input\sdl\HasKeyboard()
@@ -528,19 +528,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keyboard.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-172)
 
-  Источник: [SDL_keyboard.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L64) · [SDL_keyboard.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L75)
+  Источник: [SDL_keyboard.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-64) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643) · [SDL_keyboard.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-75) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7f7a1620a0dc5748).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Компьютерная клавиатура](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D0%B0%D1%82%D1%83%D1%80%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasKeyboard](https://wiki.libsdl.org/SDL3/SDL_HasKeyboard) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\HasScreenKeyboardSupport`](../../docs/core_catalog/bindings/io.lm2#L2722)
+- [`io\input\HasScreenKeyboardSupport`](../../docs/core_catalog/bindings/io.lm2#L2692)
 
   Проверьте, поддерживает ли платформа экранную клавиатуру.
 
   **Результат:** true, если платформа поддерживает экранную клавиатуру, или false, если нет.
 
-  **Форма вызова [`SDL_HasScreenKeyboardSupport`](../../docs/core_catalog/bindings/io.lm2#L2722):**
+  **Форма вызова [`SDL_HasScreenKeyboardSupport`](../../docs/core_catalog/bindings/io.lm2#L2692):**
 
   ```lm2
   io\input\sdl\HasScreenKeyboardSupport()
@@ -560,17 +560,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_video.c:5923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5923)
 
-  Источник: [SDL_keyboard.h:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L580) · [SDL_keyboard.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L593)
+  Источник: [SDL_keyboard.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-580) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643) · [SDL_keyboard.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-593) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7072fcd51df93aaa).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Компьютерная клавиатура](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D0%B0%D1%82%D1%83%D1%80%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasScreenKeyboardSupport](https://wiki.libsdl.org/SDL3/SDL_HasScreenKeyboardSupport) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\ResetKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2821)
+- [`io\input\ResetKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2791)
 
   Очистите состояние клавиатуры.
 
-  **Форма вызова [`SDL_ResetKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2821):**
+  **Форма вызова [`SDL_ResetKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2791):**
 
   ```lm2
   io\input\sdl\ResetKeyboard()
@@ -591,19 +591,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keyboard.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-224)
 
-  Источник: [SDL_keyboard.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L168) · [SDL_keyboard.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L179)
+  Источник: [SDL_keyboard.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-168) · [Адаптер LMX: io.lm2:2774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2774) · [SDL_keyboard.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-179) · [Адаптер LMX: io.lm2:2774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2774)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c77a6b81ccfa87d2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Компьютерная клавиатура](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D0%B0%D1%82%D1%83%D1%80%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_ResetKeyboard](https://wiki.libsdl.org/SDL3/SDL_ResetKeyboard) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\ScreenKeyboardShown`](../../docs/core_catalog/bindings/io.lm2#L3417)
+- [`io\input\ScreenKeyboardShown`](../../docs/core_catalog/bindings/io.lm2#L3387)
 
   Проверьте, отображается ли экранная клавиатура для данного окна.
 
   **Результат:** true, если экранная клавиатура отображается, или false, если нет.
 
-  **Форма вызова [`SDL_ScreenKeyboardShown`](../../docs/core_catalog/bindings/io.lm2#L3417):**
+  **Форма вызова [`SDL_ScreenKeyboardShown`](../../docs/core_catalog/bindings/io.lm2#L3387):**
 
   ```lm2
   io\input\sdl\ScreenKeyboardShown(input_window)
@@ -622,19 +622,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_video.c:5931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5931)
 
-  Источник: [SDL_keyboard.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L595) · [SDL_keyboard.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L607)
+  Источник: [SDL_keyboard.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-595) · [Адаптер LMX: io.lm2:3366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3366) · [SDL_keyboard.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-607) · [Адаптер LMX: io.lm2:3366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3366)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c0ecf0161fe6a269).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Компьютерная клавиатура](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D0%B0%D1%82%D1%83%D1%80%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_ScreenKeyboardShown](https://wiki.libsdl.org/SDL3/SDL_ScreenKeyboardShown) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\SetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1660)
+- [`io\input\SetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1630)
 
   Установите удобочитаемое имя для сканкода.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1660):**
+  **Форма вызова [`SDL_SetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1630):**
 
   ```lm2
   io\input\sdl\SetScancodeName(input_scancode input_name)
@@ -653,19 +653,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keymap.c:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=ru#line-1056)
 
-  Источник: [SDL_keyboard.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L261) · [SDL_keyboard.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L277)
+  Источник: [SDL_keyboard.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-261) · [Адаптер LMX: io.lm2:1620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1620) · [SDL_keyboard.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-277) · [Адаптер LMX: io.lm2:1620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1620)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3a09aeab3a81af3c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetScancodeName](https://wiki.libsdl.org/SDL3/SDL_SetScancodeName) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\SetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2591)
+- [`io\input\SetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2561)
 
   Установите область, используемую для ввода текста в Юникоде.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2591):**
+  **Форма вызова [`SDL_SetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2561):**
 
   ```lm2
   io\input\sdl\SetTextInputArea(input_window input_rect input_cursor)
@@ -687,19 +687,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_video.c:5880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5880)
 
-  Источник: [SDL_keyboard.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L536) · [SDL_keyboard.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L557)
+  Источник: [SDL_keyboard.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-536) · [Адаптер LMX: io.lm2:2549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2549) · [SDL_keyboard.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-557) · [Адаптер LMX: io.lm2:2549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2549)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9c8d853dc1163a97).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetTextInputArea](https://wiki.libsdl.org/SDL3/SDL_SetTextInputArea) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\StartTextInput`](../../docs/core_catalog/bindings/io.lm2#L3424)
+- [`io\input\StartTextInput`](../../docs/core_catalog/bindings/io.lm2#L3394)
 
   Начните принимать события ввода текста в формате Unicode в окне.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_StartTextInput`](../../docs/core_catalog/bindings/io.lm2#L3424):**
+  **Форма вызова [`SDL_StartTextInput`](../../docs/core_catalog/bindings/io.lm2#L3394):**
 
   ```lm2
   io\input\sdl\StartTextInput(input_window)
@@ -727,19 +727,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_video.c:5805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5805)
 
-  Источник: [SDL_keyboard.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L359) · [SDL_keyboard.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L385)
+  Источник: [SDL_keyboard.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-359) · [Адаптер LMX: io.lm2:3366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3366) · [SDL_keyboard.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-385) · [Адаптер LMX: io.lm2:3366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3366)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5bf5495e7317546e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_StartTextInput](https://wiki.libsdl.org/SDL3/SDL_StartTextInput) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\StartTextInputWithProperties`](../../docs/core_catalog/bindings/io.lm2#L2530)
+- [`io\input\StartTextInputWithProperties`](../../docs/core_catalog/bindings/io.lm2#L2500)
 
   Начните принимать события ввода текста в Юникоде в окне со свойствами, описывающими ввод.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_StartTextInputWithProperties`](../../docs/core_catalog/bindings/io.lm2#L2530):**
+  **Форма вызова [`SDL_StartTextInputWithProperties`](../../docs/core_catalog/bindings/io.lm2#L2500):**
 
   ```lm2
   io\input\sdl\StartTextInputWithProperties(input_window input_props)
@@ -778,19 +778,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_video.c:5810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5810)
 
-  Источник: [SDL_keyboard.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L430) · [SDL_keyboard.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L480)
+  Источник: [SDL_keyboard.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-430) · [Адаптер LMX: io.lm2:2491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2491) · [SDL_keyboard.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-480) · [Адаптер LMX: io.lm2:2491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2491)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_918091dbb44f9e57).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_StartTextInputWithProperties](https://wiki.libsdl.org/SDL3/SDL_StartTextInputWithProperties) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\StopTextInput`](../../docs/core_catalog/bindings/io.lm2#L3431)
+- [`io\input\StopTextInput`](../../docs/core_catalog/bindings/io.lm2#L3401)
 
   Прекратите получать любые события ввода текста в окне.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_StopTextInput`](../../docs/core_catalog/bindings/io.lm2#L3431):**
+  **Форма вызова [`SDL_StopTextInput`](../../docs/core_catalog/bindings/io.lm2#L3401):**
 
   ```lm2
   io\input\sdl\StopTextInput(input_window)
@@ -811,19 +811,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_video.c:5859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5859)
 
-  Источник: [SDL_keyboard.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L502) · [SDL_keyboard.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L518)
+  Источник: [SDL_keyboard.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-502) · [Адаптер LMX: io.lm2:3366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3366) · [SDL_keyboard.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-518) · [Адаптер LMX: io.lm2:3366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3366)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff9db53d69aa1e94).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_StopTextInput](https://wiki.libsdl.org/SDL3/SDL_StopTextInput) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\TextInputActive`](../../docs/core_catalog/bindings/io.lm2#L3438)
+- [`io\input\TextInputActive`](../../docs/core_catalog/bindings/io.lm2#L3408)
 
   Проверьте, включены ли события ввода текста в Юникоде для окна.
 
   **Результат:** true, если события ввода текста включены, иначе false.
 
-  **Форма вызова [`SDL_TextInputActive`](../../docs/core_catalog/bindings/io.lm2#L3438):**
+  **Форма вызова [`SDL_TextInputActive`](../../docs/core_catalog/bindings/io.lm2#L3408):**
 
   ```lm2
   io\input\sdl\TextInputActive(input_window)
@@ -842,7 +842,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_video.c:5852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5852)
 
-  Источник: [SDL_keyboard.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L488) · [SDL_keyboard.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L500)
+  Источник: [SDL_keyboard.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-488) · [Адаптер LMX: io.lm2:3366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3366) · [SDL_keyboard.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-500) · [Адаптер LMX: io.lm2:3366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3366)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bd121a7dbc5c20a7).
 
@@ -854,13 +854,13 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
 Без аргументов. Возвращает текущую маску модификаторов клавиатуры SDL_Keymod.
 
-- [`io\input\GetModState`](../../docs/core_catalog/bindings/io.lm2#L2670)
+- [`io\input\GetModState`](../../docs/core_catalog/bindings/io.lm2#L2640)
 
   Получите текущее состояние модификатора клавиши для клавиатуры.
 
   **Результат:** комбинация клавиш-модификаторов клавиатуры OR.
 
-  **Форма вызова [`SDL_GetModState`](../../docs/core_catalog/bindings/io.lm2#L2670):**
+  **Форма вызова [`SDL_GetModState`](../../docs/core_catalog/bindings/io.lm2#L2640):**
 
   ```lm2
   io\input\sdl\GetModState()
@@ -894,7 +894,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keyboard.c:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-945)
 
-  Источник: [SDL_keyboard.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L181) · [SDL_keyboard.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L193)
+  Источник: [SDL_keyboard.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-181) · [Адаптер LMX: io.lm2:2633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2633) · [SDL_keyboard.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-193) · [Адаптер LMX: io.lm2:2633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2633)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c4dd0821b877ea31).
 
@@ -906,11 +906,11 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
 Modstate — новая маска модификаторов SDL_Keymod, сохраняемая как текущее состояние.
 
-- [`io\input\SetModState`](../../docs/core_catalog/bindings/io.lm2#L995)
+- [`io\input\SetModState`](../../docs/core_catalog/bindings/io.lm2#L1005)
 
   Установите текущее состояние модификатора клавиши для клавиатуры.
 
-  **Форма вызова [`SDL_SetModState`](../../docs/core_catalog/bindings/io.lm2#L995):**
+  **Форма вызова [`SDL_SetModState`](../../docs/core_catalog/bindings/io.lm2#L1005):**
 
   ```lm2
   io\input\sdl\SetModState(input_modstate)
@@ -946,7 +946,7 @@ Modstate — новая маска модификаторов SDL_Keymod, сох
 
   **Реализация C:** [SDL_keyboard.c:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-952)
 
-  Источник: [SDL_keyboard.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L195) · [SDL_keyboard.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L214)
+  Источник: [SDL_keyboard.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-195) · [Адаптер LMX: io.lm2:1000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1000) · [SDL_keyboard.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-214) · [Адаптер LMX: io.lm2:1000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1000)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ae0437e300527836).
 
@@ -968,13 +968,13 @@ Modstate — новая маска модификаторов SDL_Keymod, сох
 
 ShowCursor/HideCursor меняют видимость без аргументов; CursorVisible и HasMouse запрашивают видимость и наличие мыши.
 
-- [`io\input\CaptureMouse`](../../docs/core_catalog/bindings/io.lm2#L2644)
+- [`io\input\CaptureMouse`](../../docs/core_catalog/bindings/io.lm2#L2614)
 
   Захват мыши и отслеживание ввода за пределами окна SDL.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_CaptureMouse`](../../docs/core_catalog/bindings/io.lm2#L2644):**
+  **Форма вызова [`SDL_CaptureMouse`](../../docs/core_catalog/bindings/io.lm2#L2614):**
 
   ```lm2
   io\input\sdl\CaptureMouse(input_enabled)
@@ -1003,19 +1003,19 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Реализация C:** [SDL_mouse.c:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1482)
 
-  Источник: [SDL_mouse.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L492) · [SDL_mouse.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L538)
+  Источник: [SDL_mouse.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-492) · [Адаптер LMX: io.lm2:2607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2607) · [SDL_mouse.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-538) · [Адаптер LMX: io.lm2:2607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2607)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f5b64df7b2c0c91f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Компьютерная мышь](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%BC%D1%8B%D1%88%D1%8C) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CaptureMouse](https://wiki.libsdl.org/SDL3/SDL_CaptureMouse) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\CursorVisible`](../../docs/core_catalog/bindings/io.lm2#L2680)
+- [`io\input\CursorVisible`](../../docs/core_catalog/bindings/io.lm2#L2650)
 
   Возвращает, отображается ли курсор в данный момент.
 
   **Результат:** `true`, если курсор отображается, или `false`, если курсор скрыт.
 
-  **Форма вызова [`SDL_CursorVisible`](../../docs/core_catalog/bindings/io.lm2#L2680):**
+  **Форма вызова [`SDL_CursorVisible`](../../docs/core_catalog/bindings/io.lm2#L2650):**
 
   ```lm2
   io\input\sdl\CursorVisible()
@@ -1035,19 +1035,19 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Реализация C:** [SDL_mouse.c:1951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1951)
 
-  Источник: [SDL_mouse.h:792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L792) · [SDL_mouse.h:805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L805)
+  Источник: [SDL_mouse.h:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-792) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643) · [SDL_mouse.h:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-805) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_97116dbd30d7627b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CursorVisible](https://wiki.libsdl.org/SDL3/SDL_CursorVisible) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\HasMouse`](../../docs/core_catalog/bindings/io.lm2#L2715)
+- [`io\input\HasMouse`](../../docs/core_catalog/bindings/io.lm2#L2685)
 
   Возвращает информацию о том, подключена ли в данный момент мышь.
 
   **Результат:** true, если мышь подключена, в противном случае — false.
 
-  **Форма вызова [`SDL_HasMouse`](../../docs/core_catalog/bindings/io.lm2#L2715):**
+  **Форма вызова [`SDL_HasMouse`](../../docs/core_catalog/bindings/io.lm2#L2685):**
 
   ```lm2
   io\input\sdl\HasMouse()
@@ -1080,19 +1080,19 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Реализация C:** [SDL_mouse.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-393)
 
-  Источник: [SDL_mouse.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L215) · [SDL_mouse.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L226)
+  Источник: [SDL_mouse.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-215) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643) · [SDL_mouse.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-226) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5bff44e04e67d691).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Компьютерная мышь](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%BC%D1%8B%D1%88%D1%8C) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasMouse](https://wiki.libsdl.org/SDL3/SDL_HasMouse) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\HideCursor`](../../docs/core_catalog/bindings/io.lm2#L2729)
+- [`io\input\HideCursor`](../../docs/core_catalog/bindings/io.lm2#L2699)
 
   Скрыть курсор.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_HideCursor`](../../docs/core_catalog/bindings/io.lm2#L2729):**
+  **Форма вызова [`SDL_HideCursor`](../../docs/core_catalog/bindings/io.lm2#L2699):**
 
   ```lm2
   io\input\sdl\HideCursor()
@@ -1112,19 +1112,19 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Реализация C:** [SDL_mouse.c:1940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1940)
 
-  Источник: [SDL_mouse.h:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L777) · [SDL_mouse.h:790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L790)
+  Источник: [SDL_mouse.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-777) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643) · [SDL_mouse.h:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-790) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_51f0ab7c36d43939).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HideCursor](https://wiki.libsdl.org/SDL3/SDL_HideCursor) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\ShowCursor`](../../docs/core_catalog/bindings/io.lm2#L2757)
+- [`io\input\ShowCursor`](../../docs/core_catalog/bindings/io.lm2#L2727)
 
   Покажите курсор.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ShowCursor`](../../docs/core_catalog/bindings/io.lm2#L2757):**
+  **Форма вызова [`SDL_ShowCursor`](../../docs/core_catalog/bindings/io.lm2#L2727):**
 
   ```lm2
   io\input\sdl\ShowCursor()
@@ -1144,19 +1144,19 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Реализация C:** [SDL_mouse.c:1924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1924)
 
-  Источник: [SDL_mouse.h:762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L762) · [SDL_mouse.h:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L775)
+  Источник: [SDL_mouse.h:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-762) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643) · [SDL_mouse.h:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-775) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6fe18f9ca4658dcf).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_ShowCursor](https://wiki.libsdl.org/SDL3/SDL_ShowCursor) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\WarpMouseGlobal`](../../docs/core_catalog/bindings/io.lm2#L1477)
+- [`io\input\WarpMouseGlobal`](../../docs/core_catalog/bindings/io.lm2#L1447)
 
   Переместите указатель мыши в заданную позицию в глобальном пространстве экрана.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_WarpMouseGlobal`](../../docs/core_catalog/bindings/io.lm2#L1477):**
+  **Форма вызова [`SDL_WarpMouseGlobal`](../../docs/core_catalog/bindings/io.lm2#L1447):**
 
   ```lm2
   io\input\sdl\WarpMouseGlobal(input_x input_y)
@@ -1181,17 +1181,17 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Реализация C:** [SDL_mouse.c:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1347)
 
-  Источник: [SDL_mouse.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L408) · [SDL_mouse.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L430)
+  Источник: [SDL_mouse.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-408) · [Адаптер LMX: io.lm2:1438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1438) · [SDL_mouse.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-430) · [Адаптер LMX: io.lm2:1438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1438)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c8ed05408431e634).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Компьютерная мышь](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%BC%D1%8B%D1%88%D1%8C) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_WarpMouseGlobal](https://wiki.libsdl.org/SDL3/SDL_WarpMouseGlobal) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\WarpMouseInWindow`](../../docs/core_catalog/bindings/io.lm2#L2544)
+- [`io\input\WarpMouseInWindow`](../../docs/core_catalog/bindings/io.lm2#L2514)
 
   Переместите курсор мыши в заданную позицию в окне.
 
-  **Форма вызова [`SDL_WarpMouseInWindow`](../../docs/core_catalog/bindings/io.lm2#L2544):**
+  **Форма вызова [`SDL_WarpMouseInWindow`](../../docs/core_catalog/bindings/io.lm2#L2514):**
 
   ```lm2
   io\input\sdl\WarpMouseInWindow(input_window input_x input_y)
@@ -1214,7 +1214,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Реализация C:** [SDL_mouse.c:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1339)
 
-  Источник: [SDL_mouse.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L384) · [SDL_mouse.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L405)
+  Источник: [SDL_mouse.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-384) · [Адаптер LMX: io.lm2:2505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2505) · [SDL_mouse.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-405) · [Адаптер LMX: io.lm2:2505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2505)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a101f5e59286f219).
 
@@ -1231,13 +1231,13 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 | `hot_x`, `hot_y` | Положение активной точки внутри изображения в пикселях: 0 ≤ hot_x < ширина, 0 ≤ hot_y < высота. |
 | `id` | SDL_SystemCursor выбирает стандартный системный курсор. |
 
-- [`io\input\CreateAnimatedCursor`](../../docs/core_catalog/bindings/io.lm2#L1705)
+- [`io\input\CreateAnimatedCursor`](../../docs/core_catalog/bindings/io.lm2#L1675)
 
   Создайте анимированный цветной курсор.
 
   **Результат:** новый курсор в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateAnimatedCursor`](../../docs/core_catalog/bindings/io.lm2#L1705):**
+  **Форма вызова [`SDL_CreateAnimatedCursor`](../../docs/core_catalog/bindings/io.lm2#L1675):**
 
   ```lm2
   io\input\sdl\CreateAnimatedCursor(input_frames input_frame_count input_hot_x input_hot_y)
@@ -1271,19 +1271,19 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Реализация C:** [SDL_mouse.c:1631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1631)
 
-  Источник: [SDL_mouse.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L626) · [SDL_mouse.h:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L672)
+  Источник: [SDL_mouse.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-626) · [Адаптер LMX: io.lm2:1662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1662) · [SDL_mouse.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-672) · [Адаптер LMX: io.lm2:1662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1662)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cbc68503925a1364).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CreateAnimatedCursor](https://wiki.libsdl.org/SDL3/SDL_CreateAnimatedCursor) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\CreateColorCursor`](../../docs/core_catalog/bindings/io.lm2#L2516)
+- [`io\input\CreateColorCursor`](../../docs/core_catalog/bindings/io.lm2#L2486)
 
   Создайте цветной курсор.
 
   **Результат:** новый курсор в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateColorCursor`](../../docs/core_catalog/bindings/io.lm2#L2516):**
+  **Форма вызова [`SDL_CreateColorCursor`](../../docs/core_catalog/bindings/io.lm2#L2486):**
 
   ```lm2
   io\input\sdl\CreateColorCursor(input_surface input_hot_x input_hot_y)
@@ -1311,19 +1311,19 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Реализация C:** [SDL_mouse.c:1735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1735)
 
-  Источник: [SDL_mouse.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L590) · [SDL_mouse.h:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L622)
+  Источник: [SDL_mouse.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-590) · [Адаптер LMX: io.lm2:2475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2475) · [SDL_mouse.h:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-622) · [Адаптер LMX: io.lm2:2475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2475)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6af18f3e93d96b93).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CreateColorCursor](https://wiki.libsdl.org/SDL3/SDL_CreateColorCursor) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\CreateCursor`](../../docs/core_catalog/bindings/io.lm2#L2632)
+- [`io\input\CreateCursor`](../../docs/core_catalog/bindings/io.lm2#L2602)
 
   Создайте курсор, используя указанные растровые данные и mask (в format MSB).
 
   **Результат:** новый курсор с указанными parameter в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateCursor`](../../docs/core_catalog/bindings/io.lm2#L2632):**
+  **Форма вызова [`SDL_CreateCursor`](../../docs/core_catalog/bindings/io.lm2#L2602):**
 
   ```lm2
   io\input\sdl\CreateCursor(input_data input_mask input_w input_h input_hot_x input_hot_y)
@@ -1363,19 +1363,19 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Реализация C:** [SDL_mouse.c:1509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1509)
 
-  Источник: [SDL_mouse.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L540) · [SDL_mouse.h:585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L585)
+  Источник: [SDL_mouse.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-540) · [Адаптер LMX: io.lm2:2582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2582) · [SDL_mouse.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-585) · [Адаптер LMX: io.lm2:2582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2582)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9745ec2ea8f15b9a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CreateCursor](https://wiki.libsdl.org/SDL3/SDL_CreateCursor) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\CreateSystemCursor`](../../docs/core_catalog/bindings/io.lm2#L1165)
+- [`io\input\CreateSystemCursor`](../../docs/core_catalog/bindings/io.lm2#L1175)
 
   Создайте системный курсор.
 
   **Результат:** курсор в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateSystemCursor`](../../docs/core_catalog/bindings/io.lm2#L1165):**
+  **Форма вызова [`SDL_CreateSystemCursor`](../../docs/core_catalog/bindings/io.lm2#L1175):**
 
   ```lm2
   io\input\sdl\CreateSystemCursor(input_id)
@@ -1406,7 +1406,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Реализация C:** [SDL_mouse.c:1781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1781)
 
-  Источник: [SDL_mouse.h:677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L677) · [SDL_mouse.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L690)
+  Источник: [SDL_mouse.h:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-677) · [Адаптер LMX: io.lm2:1168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1168) · [SDL_mouse.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-690) · [Адаптер LMX: io.lm2:1168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1168)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_969d47d23db58ec1).
 
@@ -1418,11 +1418,11 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
 Cursor — созданный SDL-курсор, память которого освобождается.
 
-- [`io\input\DestroyCursor`](../../docs/core_catalog/bindings/io.lm2#L2860)
+- [`io\input\DestroyCursor`](../../docs/core_catalog/bindings/io.lm2#L2830)
 
   Освободите ранее созданный курсор.
 
-  **Форма вызова [`SDL_DestroyCursor`](../../docs/core_catalog/bindings/io.lm2#L2860):**
+  **Форма вызова [`SDL_DestroyCursor`](../../docs/core_catalog/bindings/io.lm2#L2830):**
 
   ```lm2
   io\input\sdl\DestroyCursor(input_cursor)
@@ -1460,7 +1460,7 @@ Cursor — созданный SDL-курсор, память которого о
 
   **Реализация C:** [SDL_mouse.c:1885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1885)
 
-  Источник: [SDL_mouse.h:743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L743) · [SDL_mouse.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L760)
+  Источник: [SDL_mouse.h:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-743) · [Адаптер LMX: io.lm2:2825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2825) · [SDL_mouse.h:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-760) · [Адаптер LMX: io.lm2:2825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2825)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e61edc4629b4fbe4).
 
@@ -1478,13 +1478,13 @@ Cursor — созданный SDL-курсор, память которого о
 
 GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргументов и возвращают текущий курсор, курсор по умолчанию или окно с фокусом мыши.
 
-- [`io\input\GetCursor`](../../docs/core_catalog/bindings/io.lm2#L2767)
+- [`io\input\GetCursor`](../../docs/core_catalog/bindings/io.lm2#L2737)
 
   Получите активный курсор.
 
   **Результат:** активный курсор или NULL, если мыши нет.
 
-  **Форма вызова [`SDL_GetCursor`](../../docs/core_catalog/bindings/io.lm2#L2767):**
+  **Форма вызова [`SDL_GetCursor`](../../docs/core_catalog/bindings/io.lm2#L2737):**
 
   ```lm2
   io\input\sdl\GetCursor()
@@ -1505,19 +1505,19 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Реализация C:** [SDL_mouse.c:1865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1865)
 
-  Источник: [SDL_mouse.h:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L712) · [SDL_mouse.h:726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L726)
+  Источник: [SDL_mouse.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-712) · [Адаптер LMX: io.lm2:2730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2730) · [SDL_mouse.h:726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-726) · [Адаптер LMX: io.lm2:2730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2730)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f524abb6fc123315).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetCursor](https://wiki.libsdl.org/SDL3/SDL_GetCursor) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetDefaultCursor`](../../docs/core_catalog/bindings/io.lm2#L2774)
+- [`io\input\GetDefaultCursor`](../../docs/core_catalog/bindings/io.lm2#L2744)
 
   Получите курсор по умолчанию.
 
   **Результат:** курсор по умолчанию в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetDefaultCursor`](../../docs/core_catalog/bindings/io.lm2#L2774):**
+  **Форма вызова [`SDL_GetDefaultCursor`](../../docs/core_catalog/bindings/io.lm2#L2744):**
 
   ```lm2
   io\input\sdl\GetDefaultCursor()
@@ -1536,19 +1536,19 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Реализация C:** [SDL_mouse.c:1875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1875)
 
-  Источник: [SDL_mouse.h:728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L728) · [SDL_mouse.h:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L741)
+  Источник: [SDL_mouse.h:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-728) · [Адаптер LMX: io.lm2:2730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2730) · [SDL_mouse.h:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-741) · [Адаптер LMX: io.lm2:2730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2730)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_541dcd8c2b6b9899).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetDefaultCursor](https://wiki.libsdl.org/SDL3/SDL_GetDefaultCursor) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGlobalMouseState`](../../docs/core_catalog/bindings/io.lm2#L3478)
+- [`io\input\GetGlobalMouseState`](../../docs/core_catalog/bindings/io.lm2#L3448)
 
   Запросите у платформы состояние асинхронной кнопки мыши и положение курсора платформы относительно рабочего стола.
 
   **Результат:** bitmask состояния кнопки 32, которую можно побитово сравнить с макросом SDL_BUTTON_MASK(X).
 
-  **Форма вызова [`SDL_GetGlobalMouseState`](../../docs/core_catalog/bindings/io.lm2#L3478):**
+  **Форма вызова [`SDL_GetGlobalMouseState`](../../docs/core_catalog/bindings/io.lm2#L3448):**
 
   ```lm2
   io\input\sdl\GetGlobalMouseState(input_x input_y)
@@ -1577,19 +1577,19 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Реализация C:** [SDL_mouse.c:1228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1228)
 
-  Источник: [SDL_mouse.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L312) · [SDL_mouse.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L347)
+  Источник: [SDL_mouse.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-312) · [Адаптер LMX: io.lm2:3437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3437) · [SDL_mouse.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-347) · [Адаптер LMX: io.lm2:3437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3437)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b3ba5e3dcfcea516).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Компьютерная мышь](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%BC%D1%8B%D1%88%D1%8C) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGlobalMouseState](https://wiki.libsdl.org/SDL3/SDL_GetGlobalMouseState) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetMice`](../../docs/core_catalog/bindings/io.lm2#L3553)
+- [`io\input\GetMice`](../../docs/core_catalog/bindings/io.lm2#L3523)
 
   Получите список подключенных в данный момент мышей.
 
   **Результат:** array mouse instance IDs, завершающийся 0, либо NULL при ошибке; подробности даёт SDL_GetError(). Когда array больше не нужен, его следует освободить вызовом SDL_free().
 
-  **Форма вызова [`SDL_GetMice`](../../docs/core_catalog/bindings/io.lm2#L3553):**
+  **Форма вызова [`SDL_GetMice`](../../docs/core_catalog/bindings/io.lm2#L3523):**
 
   ```lm2
   io\input\sdl\GetMice(input_count)
@@ -1612,19 +1612,19 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Реализация C:** [SDL_mouse.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-398)
 
-  Источник: [SDL_mouse.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L228) · [SDL_mouse.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L249)
+  Источник: [SDL_mouse.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-228) · [Адаптер LMX: io.lm2:3515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3515) · [SDL_mouse.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-249) · [Адаптер LMX: io.lm2:3515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3515)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9af0af1e71b0efb3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetMice](https://wiki.libsdl.org/SDL3/SDL_GetMice) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetMouseFocus`](../../docs/core_catalog/bindings/io.lm2#L2801)
+- [`io\input\GetMouseFocus`](../../docs/core_catalog/bindings/io.lm2#L2771)
 
   Получите окно, которое в данный момент находится в фокусе мыши.
 
   **Результат:** окно с фокусом мыши.
 
-  **Форма вызова [`SDL_GetMouseFocus`](../../docs/core_catalog/bindings/io.lm2#L2801):**
+  **Форма вызова [`SDL_GetMouseFocus`](../../docs/core_catalog/bindings/io.lm2#L2771):**
 
   ```lm2
   io\input\sdl\GetMouseFocus()
@@ -1641,19 +1641,19 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Реализация C:** [SDL_mouse.c:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-543)
 
-  Источник: [SDL_mouse.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L268) · [SDL_mouse.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L277)
+  Источник: [SDL_mouse.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-268) · [Адаптер LMX: io.lm2:2757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2757) · [SDL_mouse.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-277) · [Адаптер LMX: io.lm2:2757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2757)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_17e6fd41e3e61288).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Компьютерная мышь](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%BC%D1%8B%D1%88%D1%8C) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetMouseFocus](https://wiki.libsdl.org/SDL3/SDL_GetMouseFocus) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetMouseState`](../../docs/core_catalog/bindings/io.lm2#L3488)
+- [`io\input\GetMouseState`](../../docs/core_catalog/bindings/io.lm2#L3458)
 
   Запросите cache SDL для синхронного состояния кнопки мыши и положения курсора SDL относительно окна.
 
   **Результат:** bitmask состояния кнопки 32, которую можно побитово сравнить с макросом SDL_BUTTON_MASK(X).
 
-  **Форма вызова [`SDL_GetMouseState`](../../docs/core_catalog/bindings/io.lm2#L3488):**
+  **Форма вызова [`SDL_GetMouseState`](../../docs/core_catalog/bindings/io.lm2#L3458):**
 
   ```lm2
   io\input\sdl\GetMouseState(input_x input_y)
@@ -1681,19 +1681,19 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Реализация C:** [SDL_mouse.c:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1200)
 
-  Источник: [SDL_mouse.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L279) · [SDL_mouse.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L310)
+  Источник: [SDL_mouse.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-279) · [Адаптер LMX: io.lm2:3437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3437) · [SDL_mouse.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-310) · [Адаптер LMX: io.lm2:3437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3437)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5860432ed39cff35).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Компьютерная мышь](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%BC%D1%8B%D1%88%D1%8C) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetMouseState](https://wiki.libsdl.org/SDL3/SDL_GetMouseState) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetRelativeMouseState`](../../docs/core_catalog/bindings/io.lm2#L3496)
+- [`io\input\GetRelativeMouseState`](../../docs/core_catalog/bindings/io.lm2#L3466)
 
   Запросите cache SDL на предмет синхронного состояния кнопки мыши и накопленной разницы мыши с момента последнего вызова.
 
   **Результат:** bitmask состояния кнопки 32, которую можно побитово сравнить с макросом SDL_BUTTON_MASK(X).
 
-  **Форма вызова [`SDL_GetRelativeMouseState`](../../docs/core_catalog/bindings/io.lm2#L3496):**
+  **Форма вызова [`SDL_GetRelativeMouseState`](../../docs/core_catalog/bindings/io.lm2#L3466):**
 
   ```lm2
   io\input\sdl\GetRelativeMouseState(input_x input_y)
@@ -1721,19 +1721,19 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Реализация C:** [SDL_mouse.c:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1213)
 
-  Источник: [SDL_mouse.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L349) · [SDL_mouse.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L382)
+  Источник: [SDL_mouse.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-349) · [Адаптер LMX: io.lm2:3437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3437) · [SDL_mouse.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-382) · [Адаптер LMX: io.lm2:3437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3437)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4287e808bf873bf0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Компьютерная мышь](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%BC%D1%8B%D1%88%D1%8C) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetRelativeMouseState](https://wiki.libsdl.org/SDL3/SDL_GetRelativeMouseState) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L3410)
+- [`io\input\GetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L3380)
 
   Запросить, включен ли относительный режим мыши для окна.
 
   **Результат:** true, если относительный режим включен для окна, или false в противном случае.
 
-  **Форма вызова [`SDL_GetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L3410):**
+  **Форма вызова [`SDL_GetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L3380):**
 
   ```lm2
   io\input\sdl\GetWindowRelativeMouseMode(input_window)
@@ -1766,7 +1766,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Реализация C:** [SDL_video.c:4165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-4165)
 
-  Источник: [SDL_mouse.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L478) · [SDL_mouse.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L490)
+  Источник: [SDL_mouse.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-478) · [Адаптер LMX: io.lm2:3366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3366) · [SDL_mouse.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-490) · [Адаптер LMX: io.lm2:3366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3366)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ea8cb65139f5e9b1).
 
@@ -1778,13 +1778,13 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
 Instance_id — SDL_MouseID мыши, имя которой запрашивается.
 
-- [`io\input\GetMouseNameForID`](../../docs/core_catalog/bindings/io.lm2#L1027)
+- [`io\input\GetMouseNameForID`](../../docs/core_catalog/bindings/io.lm2#L1037)
 
   Узнайте имя мышки.
 
   **Результат:** имя выбранной мыши или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetMouseNameForID`](../../docs/core_catalog/bindings/io.lm2#L1027):**
+  **Форма вызова [`SDL_GetMouseNameForID`](../../docs/core_catalog/bindings/io.lm2#L1037):**
 
   ```lm2
   io\input\sdl\GetMouseNameForID(input_instance_id)
@@ -1796,7 +1796,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
   Сохраним адрес, возвращённый `GetMouseNameForID`, и проверим его перед обращением к данным.
 
   ```lm2
-  const_char_ptr: address io\input\sdl\GetMouseNameForID(instance_id)
+  const: @char: address io\input\sdl\GetMouseNameForID(instance_id)
   int: hasAddress address != 0
   ```
 
@@ -1817,7 +1817,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   **Реализация C:** [SDL_mouse.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-422)
 
-  Источник: [SDL_mouse.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L251) · [SDL_mouse.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L266)
+  Источник: [SDL_mouse.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-251) · [Адаптер LMX: io.lm2:1030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1030) · [SDL_mouse.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-266) · [Адаптер LMX: io.lm2:1030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1030)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3f79a00a7a5e2320).
 
@@ -1829,13 +1829,13 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
 Без аргументов. IsMouseHaptic проверяет поддержку тактильной обратной связи, OpenHapticFromMouse открывает устройство для управления эффектами мыши.
 
-- [`io\input\IsMouseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2736)
+- [`io\input\IsMouseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2706)
 
   Запросите, имеет ли текущая мышь тактильные возможности.
 
   **Результат:** true, если мышь тактильная, или false, если нет.
 
-  **Форма вызова [`SDL_IsMouseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2736):**
+  **Форма вызова [`SDL_IsMouseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2706):**
 
   ```lm2
   io\input\sdl\IsMouseHaptic()
@@ -1866,19 +1866,19 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   **Реализация C:** [SDL_haptic.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-281)
 
-  Источник: [SDL_haptic.h:1056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1056) · [SDL_haptic.h:1065](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1065)
+  Источник: [SDL_haptic.h:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1056) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643) · [SDL_haptic.h:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1065) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cdba7ce382addab6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Компьютерная мышь](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%BC%D1%8B%D1%88%D1%8C) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_IsMouseHaptic](https://wiki.libsdl.org/SDL3/SDL_IsMouseHaptic) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\OpenHapticFromMouse`](../../docs/core_catalog/bindings/io.lm2#L2784)
+- [`io\input\OpenHapticFromMouse`](../../docs/core_catalog/bindings/io.lm2#L2754)
 
   Попробуйте открыть тактильное устройство с помощью текущей мыши.
 
   **Результат:** идентификатор тактильного устройства или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenHapticFromMouse`](../../docs/core_catalog/bindings/io.lm2#L2784):**
+  **Форма вызова [`SDL_OpenHapticFromMouse`](../../docs/core_catalog/bindings/io.lm2#L2754):**
 
   ```lm2
   io\input\sdl\OpenHapticFromMouse()
@@ -1896,7 +1896,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   **Реализация C:** [SDL_haptic.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-289)
 
-  Источник: [SDL_haptic.h:1067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1067) · [SDL_haptic.h:1078](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1078)
+  Источник: [SDL_haptic.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1067) · [Адаптер LMX: io.lm2:2747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2747) · [SDL_haptic.h:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1078) · [Адаптер LMX: io.lm2:2747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2747)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bb0ae4a57a276b22).
 
@@ -1912,13 +1912,13 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 | `window`, `enabled` | Window выбирает окно; enabled включает или выключает относительный режим мыши. |
 | `callback`, `userdata` | Callback преобразует относительное движение мыши и получает userdata; NULL возвращает стандартное преобразование. |
 
-- [`io\input\SetCursor`](../../docs/core_catalog/bindings/io.lm2#L2851)
+- [`io\input\SetCursor`](../../docs/core_catalog/bindings/io.lm2#L2821)
 
   Установите активный курсор.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetCursor`](../../docs/core_catalog/bindings/io.lm2#L2851):**
+  **Форма вызова [`SDL_SetCursor`](../../docs/core_catalog/bindings/io.lm2#L2821):**
 
   ```lm2
   io\input\sdl\SetCursor(input_cursor)
@@ -1955,19 +1955,19 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   **Реализация C:** [SDL_mouse.c:1829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1829)
 
-  Источник: [SDL_mouse.c:1825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/events/SDL_mouse.c#L1825) · [SDL_mouse.h:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L692)
+  Источник: [SDL_mouse.c:1825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1825) · [SDL_mouse.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-692) · [Адаптер LMX: io.lm2:2814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2814)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b18f37ac420274a8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetCursor](https://wiki.libsdl.org/SDL3/SDL_SetCursor) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\SetRelativeMouseTransform`](../../docs/core_catalog/bindings/io.lm2#L1629)
+- [`io\input\SetRelativeMouseTransform`](../../docs/core_catalog/bindings/io.lm2#L1599)
 
   Установите определяемую пользователем function для преобразования относительных входных данных мыши.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetRelativeMouseTransform`](../../docs/core_catalog/bindings/io.lm2#L1629):**
+  **Форма вызова [`SDL_SetRelativeMouseTransform`](../../docs/core_catalog/bindings/io.lm2#L1599):**
 
   ```lm2
   io\input\sdl\SetRelativeMouseTransform(input_callback input_userdata)
@@ -1987,19 +1987,19 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   **Реализация C:** [SDL_mouse.c:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1189)
 
-  Источник: [SDL_mouse.h:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L432) · [SDL_mouse.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L448)
+  Источник: [SDL_mouse.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-432) · [Адаптер LMX: io.lm2:1589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1589) · [SDL_mouse.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-448) · [Адаптер LMX: io.lm2:1589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1589)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5958eb8d683252e0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Компьютерная мышь](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%BC%D1%8B%D1%88%D1%8C) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetRelativeMouseTransform](https://wiki.libsdl.org/SDL3/SDL_SetRelativeMouseTransform) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\SetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2558)
+- [`io\input\SetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2528)
 
   Установите относительный режим мыши для окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2558):**
+  **Форма вызова [`SDL_SetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2528):**
 
   ```lm2
   io\input\sdl\SetWindowRelativeMouseMode(input_window input_enabled)
@@ -2024,7 +2024,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   **Реализация C:** [SDL_video.c:4134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-4134)
 
-  Источник: [SDL_mouse.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L450) · [SDL_mouse.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L476)
+  Источник: [SDL_mouse.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-450) · [Адаптер LMX: io.lm2:2519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2519) · [SDL_mouse.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-476) · [Адаптер LMX: io.lm2:2519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2519)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8b53cc282b2de6a2).
 
@@ -2045,13 +2045,13 @@ Joystick предоставляет оси и кнопки устройства;
 | `gamepad`, `guid`, `instance_id` | Открытый gamepad, GUID модели или ID устройства выбирает привязки для запроса/замены. |
 | `count` | Выходная длина списка привязок или строк mapping, возвращённого запросом. |
 
-- [`io\input\AddGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1404)
+- [`io\input\AddGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1374)
 
   Добавьте поддержку геймпадов, о которых SDL не знает, или измените binding существующего геймпада.
 
   **Результат:** 1, если добавляется новое сопоставление, 0, если существующее сопоставление обновляется, -1 в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_AddGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1404):**
+  **Форма вызова [`SDL_AddGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1374):**
 
   ```lm2
   io\input\sdl\AddGamepadMapping(input_mapping)
@@ -2094,19 +2094,19 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Реализация C:** [SDL_gamepad.c:2727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2727)
 
-  Источник: [SDL_gamepad.c:2724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2724) · [SDL_gamepad.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L306)
+  Источник: [SDL_gamepad.c:2724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2724) · [SDL_gamepad.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-306) · [Адаптер LMX: io.lm2:1366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1366)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_83bde5aa130dcfb5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_AddGamepadMapping](https://wiki.libsdl.org/SDL3/SDL_AddGamepadMapping) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\AddGamepadMappingsFromFile`](../../docs/core_catalog/bindings/io.lm2#L1392)
+- [`io\input\AddGamepadMappingsFromFile`](../../docs/core_catalog/bindings/io.lm2#L1362)
 
   Загрузите набор сопоставлений геймпада из файла.
 
   **Результат:** количество добавленных сопоставлений или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_AddGamepadMappingsFromFile`](../../docs/core_catalog/bindings/io.lm2#L1392):**
+  **Форма вызова [`SDL_AddGamepadMappingsFromFile`](../../docs/core_catalog/bindings/io.lm2#L1362):**
 
   ```lm2
   io\input\sdl\AddGamepadMappingsFromFile(input_file)
@@ -2139,19 +2139,19 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Реализация C:** [SDL_gamepad.c:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2461)
 
-  Источник: [SDL_gamepad.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L389) · [SDL_gamepad.h:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L421)
+  Источник: [SDL_gamepad.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-389) · [Адаптер LMX: io.lm2:1355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1355) · [SDL_gamepad.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-421) · [Адаптер LMX: io.lm2:1355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1355)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3a79610f93b8f855).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_AddGamepadMappingsFromFile](https://wiki.libsdl.org/SDL3/SDL_AddGamepadMappingsFromFile) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\AddGamepadMappingsFromIO`](../../docs/core_catalog/bindings/io.lm2#L2214)
+- [`io\input\AddGamepadMappingsFromIO`](../../docs/core_catalog/bindings/io.lm2#L2184)
 
   Загрузите набор сопоставлений геймпада из SDL_IOStream.
 
   **Результат:** количество добавленных сопоставлений или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_AddGamepadMappingsFromIO`](../../docs/core_catalog/bindings/io.lm2#L2214):**
+  **Форма вызова [`SDL_AddGamepadMappingsFromIO`](../../docs/core_catalog/bindings/io.lm2#L2184):**
 
   ```lm2
   io\input\sdl\AddGamepadMappingsFromIO(input_src input_closeio)
@@ -2188,19 +2188,19 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Реализация C:** [SDL_gamepad.c:2409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2409)
 
-  Источник: [SDL_gamepad.c:2406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2406) · [SDL_gamepad.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L349)
+  Источник: [SDL_gamepad.c:2406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2406) · [SDL_gamepad.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-349) · [Адаптер LMX: io.lm2:2175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2175)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_56e7fb9e58c47b1d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_AddGamepadMappingsFromIO](https://wiki.libsdl.org/SDL3/SDL_AddGamepadMappingsFromIO) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadBindings`](../../docs/core_catalog/bindings/io.lm2#L2050)
+- [`io\input\GetGamepadBindings`](../../docs/core_catalog/bindings/io.lm2#L2020)
 
   Получите binding слоя джойстика SDL для геймпада.
 
   **Результат:** завершенный array pointer на binding NULL или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова [`SDL_GetGamepadBindings`](../../docs/core_catalog/bindings/io.lm2#L2050):**
+  **Форма вызова [`SDL_GetGamepadBindings`](../../docs/core_catalog/bindings/io.lm2#L2020):**
 
   ```lm2
   io\input\sdl\GetGamepadBindings(input_gamepad input_count)
@@ -2219,19 +2219,19 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Реализация C:** [SDL_gamepad.c:4229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4229)
 
-  Источник: [SDL_gamepad.c:4226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4226) · [SDL_gamepad.h:1125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1125)
+  Источник: [SDL_gamepad.c:4226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4226) · [SDL_gamepad.h:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1125) · [Адаптер LMX: io.lm2:2010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2010)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1b797b0b7f493e5a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadBindings](https://wiki.libsdl.org/SDL3/SDL_GetGamepadBindings) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L3065)
+- [`io\input\GetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L3035)
 
   Получите текущее отображение геймпада.
 
   **Результат:** string, содержащая сопоставление геймпада, или NULL, если сопоставление недоступно; позвоните SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова [`SDL_GetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L3065):**
+  **Форма вызова [`SDL_GetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L3035):**
 
   ```lm2
   io\input\sdl\GetGamepadMapping(input_gamepad)
@@ -2257,7 +2257,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Реализация C:** [SDL_gamepad.c:2896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2896)
 
-  Источник: [SDL_gamepad.c:2893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2893) · [SDL_gamepad.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L470)
+  Источник: [SDL_gamepad.c:2893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2893) · [SDL_gamepad.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-470) · [Адаптер LMX: io.lm2:3027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3027)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1fe038ec07478b38).
 
@@ -2291,19 +2291,19 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Реализация C:** [SDL_gamepad.c:2874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2874)
 
-  Источник: [SDL_gamepad.c:2871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2871) · [SDL_gamepad.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L453)
+  Источник: [SDL_gamepad.c:2871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2871) · [SDL_gamepad.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-453) · [Адаптер LMX: io.lm2:483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-483)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a3b5e18172586a3f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadMappingForGUID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadMappingForGUID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadMappingForID`](../../docs/core_catalog/bindings/io.lm2#L921)
+- [`io\input\GetGamepadMappingForID`](../../docs/core_catalog/bindings/io.lm2#L931)
 
   Получите отображение геймпада.
 
   **Результат:** string сопоставления. Возвращает NULL, если сопоставление недоступно. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова [`SDL_GetGamepadMappingForID`](../../docs/core_catalog/bindings/io.lm2#L921):**
+  **Форма вызова [`SDL_GetGamepadMappingForID`](../../docs/core_catalog/bindings/io.lm2#L931):**
 
   ```lm2
   io\input\sdl\GetGamepadMappingForID(input_instance_id)
@@ -2325,19 +2325,19 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Реализация C:** [SDL_gamepad.c:3186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3186)
 
-  Источник: [SDL_gamepad.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L722) · [SDL_gamepad.h:738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L738)
+  Источник: [SDL_gamepad.h:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-722) · [Адаптер LMX: io.lm2:923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-923) · [SDL_gamepad.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-738) · [Адаптер LMX: io.lm2:923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-923)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d92922e73eeb63b0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadMappingForID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadMappingForID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L3577)
+- [`io\input\GetGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L3547)
 
   Получите текущие сопоставления геймпада.
 
   **Результат:** array string сопоставления, завершающийся NULL или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова [`SDL_GetGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L3577):**
+  **Форма вызова [`SDL_GetGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L3547):**
 
   ```lm2
   io\input\sdl\GetGamepadMappings(input_count)
@@ -2354,19 +2354,19 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Реализация C:** [SDL_gamepad.c:2795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2795)
 
-  Источник: [SDL_gamepad.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L437) · [SDL_gamepad.h:451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L451)
+  Источник: [SDL_gamepad.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-437) · [Адаптер LMX: io.lm2:3539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3539) · [SDL_gamepad.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-451) · [Адаптер LMX: io.lm2:3539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3539)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0fa49ee585e253f0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadMappings](https://wiki.libsdl.org/SDL3/SDL_GetGamepadMappings) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\ReloadGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L2750)
+- [`io\input\ReloadGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L2720)
 
   Повторно инициализируйте базу данных сопоставления SDL в исходное состояние.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ReloadGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L2750):**
+  **Форма вызова [`SDL_ReloadGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L2720):**
 
   ```lm2
   io\input\sdl\ReloadGamepadMappings()
@@ -2385,19 +2385,19 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Реализация C:** [SDL_gamepad.c:2470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2470)
 
-  Источник: [SDL_gamepad.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L423) · [SDL_gamepad.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L435)
+  Источник: [SDL_gamepad.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-423) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643) · [SDL_gamepad.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-435) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f229890880a27a80).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_ReloadGamepadMappings](https://wiki.libsdl.org/SDL3/SDL_ReloadGamepadMappings) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\SetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1599)
+- [`io\input\SetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1569)
 
   Установите текущее отображение джойстика или геймпада.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1599):**
+  **Форма вызова [`SDL_SetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1569):**
 
   ```lm2
   io\input\sdl\SetGamepadMapping(input_instance_id input_mapping)
@@ -2435,7 +2435,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Реализация C:** [SDL_gamepad.c:2914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2914)
 
-  Источник: [SDL_gamepad.c:2911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2911) · [SDL_gamepad.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L491)
+  Источник: [SDL_gamepad.c:2911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2911) · [SDL_gamepad.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-491) · [Адаптер LMX: io.lm2:1560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1560)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_47b98ec99688f664).
 
@@ -2453,13 +2453,13 @@ Joystick предоставляет оси и кнопки устройства;
 
 Has*/EventsEnabled запрашивают наличие устройств и включённость событий; Update* обновляет состояние. LockJoysticks/UnlockJoysticks образуют парную блокировку доступа к joystick. Эти операции не принимают аргументов.
 
-- [`io\input\AttachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L3462)
+- [`io\input\AttachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L3432)
 
   Прикрепите новый виртуальный джойстик.
 
   **Результат:** instance джойстика ID или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_AttachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L3462):**
+  **Форма вызова [`SDL_AttachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L3432):**
 
   ```lm2
   io\input\sdl\AttachVirtualJoystick(input_desc)
@@ -2490,19 +2490,19 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_joystick.c:1478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1478)
 
-  Источник: [SDL_joystick.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L508) · [SDL_joystick.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L539)
+  Источник: [SDL_joystick.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-508) · [Адаптер LMX: io.lm2:3425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3425) · [SDL_joystick.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-539) · [Адаптер LMX: io.lm2:3425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3425)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_63e363e39d75d35a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_AttachVirtualJoystick](https://wiki.libsdl.org/SDL3/SDL_AttachVirtualJoystick) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\DetachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L856)
+- [`io\input\DetachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L866)
 
   Отсоедините виртуальный джойстик.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_DetachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L856):**
+  **Форма вызова [`SDL_DetachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L866):**
 
   ```lm2
   io\input\sdl\DetachVirtualJoystick(input_instance_id)
@@ -2521,13 +2521,13 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_joystick.c:1493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1493)
 
-  Источник: [SDL_joystick.h:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L541) · [SDL_joystick.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L555)
+  Источник: [SDL_joystick.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-541) · [Адаптер LMX: io.lm2:859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-859) · [SDL_joystick.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-555) · [Адаптер LMX: io.lm2:859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-859)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0739d246355a0b6c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_DetachVirtualJoystick](https://wiki.libsdl.org/SDL3/SDL_DetachVirtualJoystick) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GamepadConnected`](../../docs/core_catalog/bindings/io.lm2#L3042)
+- [`io\input\GamepadConnected`](../../docs/core_catalog/bindings/io.lm2#L3012)
 
   Проверьте, открыт ли геймпад и подключен ли он в данный момент.
 
@@ -2535,7 +2535,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   0, если не подключен, 1, если все еще присутствует.
 
-  **Форма вызова [`SDL_GamepadConnected`](../../docs/core_catalog/bindings/io.lm2#L3042):**
+  **Форма вызова [`SDL_GamepadConnected`](../../docs/core_catalog/bindings/io.lm2#L3012):**
 
   ```lm2
   io\input\sdl\GamepadConnected(input_gamepad)
@@ -2554,19 +2554,19 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_gamepad.c:4159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4159)
 
-  Источник: [SDL_gamepad.c:4155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4155) · [SDL_gamepad.h:1056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1056)
+  Источник: [SDL_gamepad.c:4155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4155) · [SDL_gamepad.h:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1056) · [Адаптер LMX: io.lm2:3004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3004)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_90fa50de0a477687).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GamepadConnected](https://wiki.libsdl.org/SDL3/SDL_GamepadConnected) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2687)
+- [`io\input\GamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2657)
 
   Запросить состояние обработки событий геймпада.
 
   **Результат:** true, если обрабатываются события геймпада, в противном случае — false.
 
-  **Форма вызова [`SDL_GamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2687):**
+  **Форма вызова [`SDL_GamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2657):**
 
   ```lm2
   io\input\sdl\GamepadEventsEnabled()
@@ -2587,19 +2587,19 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_gamepad.c:4485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4485)
 
-  Источник: [SDL_gamepad.h:1109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1109) · [SDL_gamepad.h:1123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1123)
+  Источник: [SDL_gamepad.h:1109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1109) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643) · [SDL_gamepad.h:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1123) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_19fbb77aefd90b2a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GamepadEventsEnabled](https://wiki.libsdl.org/SDL3/SDL_GamepadEventsEnabled) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\HasGamepad`](../../docs/core_catalog/bindings/io.lm2#L2694)
+- [`io\input\HasGamepad`](../../docs/core_catalog/bindings/io.lm2#L2664)
 
   Возвращает информацию о том, подключен ли в данный момент геймпад.
 
   **Результат:** true, если геймпад подключен, в противном случае — false.
 
-  **Форма вызова [`SDL_HasGamepad`](../../docs/core_catalog/bindings/io.lm2#L2694):**
+  **Форма вызова [`SDL_HasGamepad`](../../docs/core_catalog/bindings/io.lm2#L2664):**
 
   ```lm2
   io\input\sdl\HasGamepad()
@@ -2632,19 +2632,19 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_gamepad.c:3055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3055)
 
-  Источник: [SDL_gamepad.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L511) · [SDL_gamepad.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L522)
+  Источник: [SDL_gamepad.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-511) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643) · [SDL_gamepad.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-522) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_22a16fe1820bb5ff).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasGamepad](https://wiki.libsdl.org/SDL3/SDL_HasGamepad) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\HasJoystick`](../../docs/core_catalog/bindings/io.lm2#L2701)
+- [`io\input\HasJoystick`](../../docs/core_catalog/bindings/io.lm2#L2671)
 
   Возвращает информацию о том, подключен ли в данный момент джойстик.
 
   **Результат:** true, если джойстик подключен, в противном случае — false.
 
-  **Форма вызова [`SDL_HasJoystick`](../../docs/core_catalog/bindings/io.lm2#L2701):**
+  **Форма вызова [`SDL_HasJoystick`](../../docs/core_catalog/bindings/io.lm2#L2671):**
 
   ```lm2
   io\input\sdl\HasJoystick()
@@ -2663,19 +2663,19 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_joystick.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-923)
 
-  Источник: [SDL_joystick.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L201) · [SDL_joystick.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L212)
+  Источник: [SDL_joystick.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-201) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643) · [SDL_joystick.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-212) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_30dbd3d72992f13a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasJoystick](https://wiki.libsdl.org/SDL3/SDL_HasJoystick) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\IsGamepad`](../../docs/core_catalog/bindings/io.lm2#L864)
+- [`io\input\IsGamepad`](../../docs/core_catalog/bindings/io.lm2#L874)
 
   Проверьте, поддерживается ли данный джойстик интерфейсом геймпада.
 
   **Результат:** true, если данный джойстик поддерживается интерфейсом геймпада, false, если это не так или это неверный index.
 
-  **Форма вызова [`SDL_IsGamepad`](../../docs/core_catalog/bindings/io.lm2#L864):**
+  **Форма вызова [`SDL_IsGamepad`](../../docs/core_catalog/bindings/io.lm2#L874):**
 
   ```lm2
   io\input\sdl\IsGamepad(input_instance_id)
@@ -2697,19 +2697,19 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_gamepad.c:3228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3228)
 
-  Источник: [SDL_gamepad.c:3225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3225) · [SDL_gamepad.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L542)
+  Источник: [SDL_gamepad.c:3225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3225) · [SDL_gamepad.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-542) · [Адаптер LMX: io.lm2:859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-859)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_32605296ba0162c8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_IsGamepad](https://wiki.libsdl.org/SDL3/SDL_IsGamepad) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\IsJoystickVirtual`](../../docs/core_catalog/bindings/io.lm2#L871)
+- [`io\input\IsJoystickVirtual`](../../docs/core_catalog/bindings/io.lm2#L881)
 
   Запросите, является ли джойстик виртуальным.
 
   **Результат:** true, если джойстик виртуальный, в противном случае — false.
 
-  **Форма вызова [`SDL_IsJoystickVirtual`](../../docs/core_catalog/bindings/io.lm2#L871):**
+  **Форма вызова [`SDL_IsJoystickVirtual`](../../docs/core_catalog/bindings/io.lm2#L881):**
 
   ```lm2
   io\input\sdl\IsJoystickVirtual(input_instance_id)
@@ -2726,13 +2726,13 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_joystick.c:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1507)
 
-  Источник: [SDL_joystick.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L557) · [SDL_joystick.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L567)
+  Источник: [SDL_joystick.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-557) · [Адаптер LMX: io.lm2:859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-859) · [SDL_joystick.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-567) · [Адаптер LMX: io.lm2:859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-859)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6e0d1ab03b47d382).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_IsJoystickVirtual](https://wiki.libsdl.org/SDL3/SDL_IsJoystickVirtual) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\JoystickConnected`](../../docs/core_catalog/bindings/io.lm2#L3370)
+- [`io\input\JoystickConnected`](../../docs/core_catalog/bindings/io.lm2#L3340)
 
   Получить статус указанного джойстика.
 
@@ -2740,7 +2740,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   false, если не подключен, true, если все еще присутствует.
 
-  **Форма вызова [`SDL_JoystickConnected`](../../docs/core_catalog/bindings/io.lm2#L3370):**
+  **Форма вызова [`SDL_JoystickConnected`](../../docs/core_catalog/bindings/io.lm2#L3340):**
 
   ```lm2
   io\input\sdl\JoystickConnected(input_joystick)
@@ -2759,19 +2759,19 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_joystick.c:1872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1872)
 
-  Источник: [SDL_joystick.c:1868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1868) · [SDL_joystick.h:974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L974)
+  Источник: [SDL_joystick.c:1868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1868) · [SDL_joystick.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-974) · [Адаптер LMX: io.lm2:3325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3325)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fc91aa5308943b50).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_JoystickConnected](https://wiki.libsdl.org/SDL3/SDL_JoystickConnected) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\JoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2743)
+- [`io\input\JoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2713)
 
   Запросить состояние обработки событий джойстика.
 
   **Результат:** true, если события джойстика обрабатываются, в противном случае — false.
 
-  **Форма вызова [`SDL_JoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2743):**
+  **Форма вызова [`SDL_JoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2713):**
 
   ```lm2
   io\input\sdl\JoystickEventsEnabled()
@@ -2792,17 +2792,17 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_joystick.c:2846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2846)
 
-  Источник: [SDL_joystick.h:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1099) · [SDL_joystick.h:1114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1114)
+  Источник: [SDL_joystick.h:1099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1099) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643) · [SDL_joystick.h:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1114) · [Адаптер LMX: io.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2643)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_14d75c7fa35f8b75).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_JoystickEventsEnabled](https://wiki.libsdl.org/SDL3/SDL_JoystickEventsEnabled) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\LockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2809)
+- [`io\input\LockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2779)
 
   Блокировка atomic доступа к джойстику API.
 
-  **Форма вызова [`SDL_LockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2809):**
+  **Форма вызова [`SDL_LockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2779):**
 
   ```lm2
   io\input\sdl\LockJoysticks()
@@ -2821,17 +2821,17 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_joystick.c:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-657)
 
-  Источник: [SDL_joystick.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L178) · [SDL_joystick.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L189)
+  Источник: [SDL_joystick.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-178) · [Адаптер LMX: io.lm2:2774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2774) · [SDL_joystick.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-189) · [Адаптер LMX: io.lm2:2774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2774)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_14164905d7de74ae).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_LockJoysticks](https://wiki.libsdl.org/SDL3/SDL_LockJoysticks) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\UnlockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2827)
+- [`io\input\UnlockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2797)
 
   Разблокировка для атомного доступа к джойстику API.
 
-  **Форма вызова [`SDL_UnlockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2827):**
+  **Форма вызова [`SDL_UnlockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2797):**
 
   ```lm2
   io\input\sdl\UnlockJoysticks()
@@ -2848,17 +2848,17 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_joystick.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-666)
 
-  Источник: [SDL_joystick.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L191) · [SDL_joystick.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L199)
+  Источник: [SDL_joystick.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-191) · [Адаптер LMX: io.lm2:2774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2774) · [SDL_joystick.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-199) · [Адаптер LMX: io.lm2:2774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2774)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_feaa4c7e0fdb9850).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_UnlockJoysticks](https://wiki.libsdl.org/SDL3/SDL_UnlockJoysticks) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\UpdateGamepads`](../../docs/core_catalog/bindings/io.lm2#L2833)
+- [`io\input\UpdateGamepads`](../../docs/core_catalog/bindings/io.lm2#L2803)
 
   Вручную качать обновления геймпада, если не использовать шлейф.
 
-  **Форма вызова [`SDL_UpdateGamepads`](../../docs/core_catalog/bindings/io.lm2#L2833):**
+  **Форма вызова [`SDL_UpdateGamepads`](../../docs/core_catalog/bindings/io.lm2#L2803):**
 
   ```lm2
   io\input\sdl\UpdateGamepads()
@@ -2879,17 +2879,17 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_gamepad.c:3408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3408)
 
-  Источник: [SDL_gamepad.c:3405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3405) · [SDL_gamepad.h:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1141)
+  Источник: [SDL_gamepad.c:3405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3405) · [SDL_gamepad.h:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1141) · [Адаптер LMX: io.lm2:2774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2774)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8685352cb8a52d0a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_UpdateGamepads](https://wiki.libsdl.org/SDL3/SDL_UpdateGamepads) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\UpdateJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2839)
+- [`io\input\UpdateJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2809)
 
   Обновите текущее состояние открытых джойстиков.
 
-  **Форма вызова [`SDL_UpdateJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2839):**
+  **Форма вызова [`SDL_UpdateJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2809):**
 
   ```lm2
   io\input\sdl\UpdateJoysticks()
@@ -2908,7 +2908,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_joystick.c:2741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2741)
 
-  Источник: [SDL_joystick.h:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1116) · [SDL_joystick.h:1126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1126)
+  Источник: [SDL_joystick.h:1116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1116) · [Адаптер LMX: io.lm2:2774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2774) · [SDL_joystick.h:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1126) · [Адаптер LMX: io.lm2:2774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2774)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7ef989e4fb0784ac).
 
@@ -2920,11 +2920,11 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
 Gamepad или joystick — открытое устройство, которое закрывает соответствующая функция.
 
-- [`io\input\CloseGamepad`](../../docs/core_catalog/bindings/io.lm2#L3074)
+- [`io\input\CloseGamepad`](../../docs/core_catalog/bindings/io.lm2#L3044)
 
   Закройте геймпад, ранее открытый с помощью SDL_OpenGamepad().
 
-  **Форма вызова [`SDL_CloseGamepad`](../../docs/core_catalog/bindings/io.lm2#L3074):**
+  **Форма вызова [`SDL_CloseGamepad`](../../docs/core_catalog/bindings/io.lm2#L3044):**
 
   ```lm2
   io\input\sdl\CloseGamepad(input_gamepad)
@@ -2956,17 +2956,17 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:4303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4303)
 
-  Источник: [SDL_gamepad.h:1605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1605) · [SDL_gamepad.h:1617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1617)
+  Источник: [SDL_gamepad.h:1605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1605) · [Адаптер LMX: io.lm2:3039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3039) · [SDL_gamepad.h:1617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1617) · [Адаптер LMX: io.lm2:3039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3039)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1b6588c4d04638ee).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CloseGamepad](https://wiki.libsdl.org/SDL3/SDL_CloseGamepad) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\CloseJoystick`](../../docs/core_catalog/bindings/io.lm2#L3391)
+- [`io\input\CloseJoystick`](../../docs/core_catalog/bindings/io.lm2#L3361)
 
   Закройте джойстик, ранее открытый с помощью SDL_OpenJoystick().
 
-  **Форма вызова [`SDL_CloseJoystick`](../../docs/core_catalog/bindings/io.lm2#L3391):**
+  **Форма вызова [`SDL_CloseJoystick`](../../docs/core_catalog/bindings/io.lm2#L3361):**
 
   ```lm2
   io\input\sdl\CloseJoystick(input_joystick)
@@ -2987,7 +2987,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:2178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2178)
 
-  Источник: [SDL_joystick.c:2175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L2175) · [SDL_joystick.h:1329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1329)
+  Источник: [SDL_joystick.c:2175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2175) · [SDL_joystick.h:1329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1329) · [Адаптер LMX: io.lm2:3356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3356)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dc5725e5472f41c9).
 
@@ -3004,13 +3004,13 @@ Gamepad или joystick — открытое устройство, которо�
 | `state`, `dx`, `dy` | Выходы: начальное значение оси в state или относительное перемещение trackball в dx/dy. |
 | `value`, `xrel`, `yrel` | Входы виртуального устройства: value задаёт значение оси Sint16 либо маску SDL_HAT_*; xrel/yrel — относительное движение trackball. |
 
-- [`io\input\GamepadHasAxis`](../../docs/core_catalog/bindings/io.lm2#L1795)
+- [`io\input\GamepadHasAxis`](../../docs/core_catalog/bindings/io.lm2#L1765)
 
   Запросить, имеет ли геймпад заданную ось.
 
   **Результат:** true, если геймпад имеет эту ось, в противном случае — false.
 
-  **Форма вызова [`SDL_GamepadHasAxis`](../../docs/core_catalog/bindings/io.lm2#L1795):**
+  **Форма вызова [`SDL_GamepadHasAxis`](../../docs/core_catalog/bindings/io.lm2#L1765):**
 
   ```lm2
   io\input\sdl\GamepadHasAxis(input_gamepad input_axis)
@@ -3034,19 +3034,19 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:3417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3417)
 
-  Источник: [SDL_gamepad.c:3414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3414) · [SDL_gamepad.h:1230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1230)
+  Источник: [SDL_gamepad.c:3414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3414) · [SDL_gamepad.h:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1230) · [Адаптер LMX: io.lm2:1756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1756)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9702b01ab60dcc28).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GamepadHasAxis](https://wiki.libsdl.org/SDL3/SDL_GamepadHasAxis) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadAppleSFSymbolsNameForAxis`](../../docs/core_catalog/bindings/io.lm2#L1782)
+- [`io\input\GetGamepadAppleSFSymbolsNameForAxis`](../../docs/core_catalog/bindings/io.lm2#L1752)
 
   Вернуть sfSymbolsName для заданной оси на геймпаде на платформах Apple.
 
   **Результат:** sfSymbolsName или NULL, если имя не найдено.
 
-  **Форма вызова [`SDL_GetGamepadAppleSFSymbolsNameForAxis`](../../docs/core_catalog/bindings/io.lm2#L1782):**
+  **Форма вызова [`SDL_GetGamepadAppleSFSymbolsNameForAxis`](../../docs/core_catalog/bindings/io.lm2#L1752):**
 
   ```lm2
   io\input\sdl\GetGamepadAppleSFSymbolsNameForAxis(input_gamepad input_axis)
@@ -3065,19 +3065,19 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:4535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4535)
 
-  Источник: [SDL_gamepad.h:1635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1635) · [SDL_gamepad.h:1648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1648)
+  Источник: [SDL_gamepad.h:1635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1635) · [Адаптер LMX: io.lm2:1743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1743) · [SDL_gamepad.h:1648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1648) · [Адаптер LMX: io.lm2:1743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1743)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_650fbe8c8c54c1df).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadAppleSFSymbolsNameForAxis](https://wiki.libsdl.org/SDL3/SDL_GetGamepadAppleSFSymbolsNameForAxis) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadAxis`](../../docs/core_catalog/bindings/io.lm2#L1769)
+- [`io\input\GetGamepadAxis`](../../docs/core_catalog/bindings/io.lm2#L1739)
 
   Получите текущее состояние элемента управления осью на геймпаде.
 
   **Результат:** состояние оси.
 
-  **Форма вызова [`SDL_GetGamepadAxis`](../../docs/core_catalog/bindings/io.lm2#L1769):**
+  **Форма вызова [`SDL_GetGamepadAxis`](../../docs/core_catalog/bindings/io.lm2#L1739):**
 
   ```lm2
   io\input\sdl\GetGamepadAxis(input_gamepad input_axis)
@@ -3107,19 +3107,19 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:3443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3443)
 
-  Источник: [SDL_gamepad.c:3440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3440) · [SDL_gamepad.h:1249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1249)
+  Источник: [SDL_gamepad.c:3440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3440) · [SDL_gamepad.h:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1249) · [Адаптер LMX: io.lm2:1730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1730)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7f3602766e462e9b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadAxis](https://wiki.libsdl.org/SDL3/SDL_GetGamepadAxis) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadAxisFromString`](../../docs/core_catalog/bindings/io.lm2#L1439)
+- [`io\input\GetGamepadAxisFromString`](../../docs/core_catalog/bindings/io.lm2#L1409)
 
   Преобразуйте string в перечисление SDL_GamepadAxis.
 
   **Результат:** перечисление SDL_GamepadAxis, соответствующее входной string, или `SDL_GAMEPAD_AXIS_INVALID`, если совпадение не найдено.
 
-  **Форма вызова [`SDL_GetGamepadAxisFromString`](../../docs/core_catalog/bindings/io.lm2#L1439):**
+  **Форма вызова [`SDL_GetGamepadAxisFromString`](../../docs/core_catalog/bindings/io.lm2#L1409):**
 
   ```lm2
   io\input\sdl\GetGamepadAxisFromString(input_str)
@@ -3145,7 +3145,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:1546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1546)
 
-  Источник: [SDL_gamepad.c:1543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1543) · [SDL_gamepad.h:1190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1190)
+  Источник: [SDL_gamepad.c:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1543) · [SDL_gamepad.h:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1190) · [Адаптер LMX: io.lm2:1401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1401)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e575e86796f9b576).
 
@@ -3178,19 +3178,19 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:1569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1569)
 
-  Источник: [SDL_gamepad.c:1566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1566) · [SDL_gamepad.h:1214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1214)
+  Источник: [SDL_gamepad.c:1566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1566) · [SDL_gamepad.h:1214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1214) · [Адаптер LMX: io.lm2:516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-516)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3d1af9e218a67b68).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadStringForAxis](https://wiki.libsdl.org/SDL3/SDL_GetGamepadStringForAxis) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickAxis`](../../docs/core_catalog/bindings/io.lm2#L2318)
+- [`io\input\GetJoystickAxis`](../../docs/core_catalog/bindings/io.lm2#L2288)
 
   Получите текущее состояние управления осью на джойстике.
 
   **Результат:** integer со знаком 16, представляющее текущее положение оси, или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickAxis`](../../docs/core_catalog/bindings/io.lm2#L2318):**
+  **Форма вызова [`SDL_GetJoystickAxis`](../../docs/core_catalog/bindings/io.lm2#L2288):**
 
   ```lm2
   io\input\sdl\GetJoystickAxis(input_joystick input_axis)
@@ -3215,19 +3215,19 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1747)
 
-  Источник: [SDL_joystick.c:1744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1744) · [SDL_joystick.h:1128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1128)
+  Источник: [SDL_joystick.c:1744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1744) · [SDL_joystick.h:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1128) · [Адаптер LMX: io.lm2:2278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2278)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d3647f0463996ebc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickAxis](https://wiki.libsdl.org/SDL3/SDL_GetJoystickAxis) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickAxisInitialState`](../../docs/core_catalog/bindings/io.lm2#L2466)
+- [`io\input\GetJoystickAxisInitialState`](../../docs/core_catalog/bindings/io.lm2#L2436)
 
   Получите исходное состояние управления осью на джойстике.
 
   **Результат:** true, если эта ось имеет какое-либо начальное значение, или false, если нет.
 
-  **Форма вызова [`SDL_GetJoystickAxisInitialState`](../../docs/core_catalog/bindings/io.lm2#L2466):**
+  **Форма вызова [`SDL_GetJoystickAxisInitialState`](../../docs/core_catalog/bindings/io.lm2#L2436):**
 
   ```lm2
   io\input\sdl\GetJoystickAxisInitialState(input_joystick input_axis input_state)
@@ -3250,19 +3250,19 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1770)
 
-  Источник: [SDL_joystick.c:1767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1767) · [SDL_joystick.h:1154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1154)
+  Источник: [SDL_joystick.c:1767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1767) · [SDL_joystick.h:1154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1154) · [Адаптер LMX: io.lm2:2425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2425)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c5e0a4d9d621aa86).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickAxisInitialState](https://wiki.libsdl.org/SDL3/SDL_GetJoystickAxisInitialState) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickBall`](../../docs/core_catalog/bindings/io.lm2#L2484)
+- [`io\input\GetJoystickBall`](../../docs/core_catalog/bindings/io.lm2#L2454)
 
   Получите изменение оси шара с момента последнего опроса.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetJoystickBall`](../../docs/core_catalog/bindings/io.lm2#L2484):**
+  **Форма вызова [`SDL_GetJoystickBall`](../../docs/core_catalog/bindings/io.lm2#L2454):**
 
   ```lm2
   io\input\sdl\GetJoystickBall(input_joystick input_ball input_dx input_dy)
@@ -3287,19 +3287,19 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1819)
 
-  Источник: [SDL_joystick.c:1816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1816) · [SDL_joystick.h:1172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1172)
+  Источник: [SDL_joystick.c:1816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1816) · [SDL_joystick.h:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1172) · [Адаптер LMX: io.lm2:2441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2441)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f06f14dbf961ea09).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickBall](https://wiki.libsdl.org/SDL3/SDL_GetJoystickBall) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickHat`](../../docs/core_catalog/bindings/io.lm2#L2344)
+- [`io\input\GetJoystickHat`](../../docs/core_catalog/bindings/io.lm2#L2314)
 
   Получите текущее состояние шляпы POV на джойстике.
 
   **Результат:** текущая позиция шляпы.
 
-  **Форма вызова [`SDL_GetJoystickHat`](../../docs/core_catalog/bindings/io.lm2#L2344):**
+  **Форма вызова [`SDL_GetJoystickHat`](../../docs/core_catalog/bindings/io.lm2#L2314):**
 
   ```lm2
   io\input\sdl\GetJoystickHat(input_joystick input_hat)
@@ -3322,19 +3322,19 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1796)
 
-  Источник: [SDL_joystick.c:1793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1793) · [SDL_joystick.h:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1195)
+  Источник: [SDL_joystick.c:1793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1793) · [SDL_joystick.h:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1195) · [Адаптер LMX: io.lm2:2305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2305)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8d3c553fc93b2d9a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickHat](https://wiki.libsdl.org/SDL3/SDL_GetJoystickHat) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetNumJoystickBalls`](../../docs/core_catalog/bindings/io.lm2#L3337)
+- [`io\input\GetNumJoystickBalls`](../../docs/core_catalog/bindings/io.lm2#L3307)
 
   Получите количество трекболов на джойстике.
 
   **Результат:** количество трекболов в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetNumJoystickBalls`](../../docs/core_catalog/bindings/io.lm2#L3337):**
+  **Форма вызова [`SDL_GetNumJoystickBalls`](../../docs/core_catalog/bindings/io.lm2#L3307):**
 
   ```lm2
   io\input\sdl\GetNumJoystickBalls(input_joystick)
@@ -3362,19 +3362,19 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1711)
 
-  Источник: [SDL_joystick.c:1708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1708) · [SDL_joystick.h:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1022)
+  Источник: [SDL_joystick.c:1708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1708) · [SDL_joystick.h:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1022) · [Адаптер LMX: io.lm2:3285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3285)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_efafd8df971ddeb3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetNumJoystickBalls](https://wiki.libsdl.org/SDL3/SDL_GetNumJoystickBalls) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetNumJoystickHats`](../../docs/core_catalog/bindings/io.lm2#L3351)
+- [`io\input\GetNumJoystickHats`](../../docs/core_catalog/bindings/io.lm2#L3321)
 
   Получите количество шляп POV на джойстике.
 
   **Результат:** количество шляп POV в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetNumJoystickHats`](../../docs/core_catalog/bindings/io.lm2#L3351):**
+  **Форма вызова [`SDL_GetNumJoystickHats`](../../docs/core_catalog/bindings/io.lm2#L3321):**
 
   ```lm2
   io\input\sdl\GetNumJoystickHats(input_joystick)
@@ -3410,19 +3410,19 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1693)
 
-  Источник: [SDL_joystick.c:1690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1690) · [SDL_joystick.h:1045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1045)
+  Источник: [SDL_joystick.c:1690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1690) · [SDL_joystick.h:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1045) · [Адаптер LMX: io.lm2:3285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3285)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9a6b42dd585b9d17).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetNumJoystickHats](https://wiki.libsdl.org/SDL3/SDL_GetNumJoystickHats) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\SetJoystickVirtualAxis`](../../docs/core_catalog/bindings/io.lm2#L2374)
+- [`io\input\SetJoystickVirtualAxis`](../../docs/core_catalog/bindings/io.lm2#L2344)
 
   Установите состояние оси на открытом виртуальном джойстике.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetJoystickVirtualAxis`](../../docs/core_catalog/bindings/io.lm2#L2374):**
+  **Форма вызова [`SDL_SetJoystickVirtualAxis`](../../docs/core_catalog/bindings/io.lm2#L2344):**
 
   ```lm2
   io\input\sdl\SetJoystickVirtualAxis(input_joystick input_axis input_value)
@@ -3450,19 +3450,19 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1528)
 
-  Источник: [SDL_joystick.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L569) · [SDL_joystick.h:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L598)
+  Источник: [SDL_joystick.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-569) · [Адаптер LMX: io.lm2:2333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2333) · [SDL_joystick.h:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-598) · [Адаптер LMX: io.lm2:2333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2333)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ae029f542c4c782c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetJoystickVirtualAxis](https://wiki.libsdl.org/SDL3/SDL_SetJoystickVirtualAxis) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\SetJoystickVirtualBall`](../../docs/core_catalog/bindings/io.lm2#L2392)
+- [`io\input\SetJoystickVirtualBall`](../../docs/core_catalog/bindings/io.lm2#L2362)
 
   Генерируйте движение мяча с помощью открытого виртуального джойстика.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetJoystickVirtualBall`](../../docs/core_catalog/bindings/io.lm2#L2392):**
+  **Форма вызова [`SDL_SetJoystickVirtualBall`](../../docs/core_catalog/bindings/io.lm2#L2362):**
 
   ```lm2
   io\input\sdl\SetJoystickVirtualBall(input_joystick input_ball input_xrel input_yrel)
@@ -3488,19 +3488,19 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1548)
 
-  Источник: [SDL_joystick.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L600) · [SDL_joystick.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L626)
+  Источник: [SDL_joystick.h:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-600) · [Адаптер LMX: io.lm2:2349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2349) · [SDL_joystick.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-626) · [Адаптер LMX: io.lm2:2349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2349)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_42603187bc387f01).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetJoystickVirtualBall](https://wiki.libsdl.org/SDL3/SDL_SetJoystickVirtualBall) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\SetJoystickVirtualHat`](../../docs/core_catalog/bindings/io.lm2#L2408)
+- [`io\input\SetJoystickVirtualHat`](../../docs/core_catalog/bindings/io.lm2#L2378)
 
   Установите состояние шапки на открытом виртуальном джойстике.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetJoystickVirtualHat`](../../docs/core_catalog/bindings/io.lm2#L2408):**
+  **Форма вызова [`SDL_SetJoystickVirtualHat`](../../docs/core_catalog/bindings/io.lm2#L2378):**
 
   ```lm2
   io\input\sdl\SetJoystickVirtualHat(input_joystick input_hat input_value)
@@ -3526,7 +3526,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1588)
 
-  Источник: [SDL_joystick.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L655) · [SDL_joystick.h:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L680)
+  Источник: [SDL_joystick.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-655) · [Адаптер LMX: io.lm2:2367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2367) · [SDL_joystick.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-680) · [Адаптер LMX: io.lm2:2367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2367)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f5588856a84a6fd3).
 
@@ -3542,13 +3542,13 @@ Gamepad или joystick — открытое устройство, которо�
 | `str`, `type` | Str — имя кнопки для преобразования; type — SDL_GamepadType для выбора обозначения кнопки по виду контроллера. |
 | `down` | Новое состояние кнопки виртуального joystick: true — нажата, false — отпущена. |
 
-- [`io\input\GamepadHasButton`](../../docs/core_catalog/bindings/io.lm2#L1835)
+- [`io\input\GamepadHasButton`](../../docs/core_catalog/bindings/io.lm2#L1805)
 
   Запросить, есть ли на геймпаде данная кнопка.
 
   **Результат:** true, если на геймпаде есть эта кнопка, в противном случае — false.
 
-  **Форма вызова [`SDL_GamepadHasButton`](../../docs/core_catalog/bindings/io.lm2#L1835):**
+  **Форма вызова [`SDL_GamepadHasButton`](../../docs/core_catalog/bindings/io.lm2#L1805):**
 
   ```lm2
   io\input\sdl\GamepadHasButton(input_gamepad input_button)
@@ -3571,19 +3571,19 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:3512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3512)
 
-  Источник: [SDL_gamepad.c:3509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3509) · [SDL_gamepad.h:1313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1313)
+  Источник: [SDL_gamepad.c:3509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3509) · [SDL_gamepad.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1313) · [Адаптер LMX: io.lm2:1796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1796)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_aaa8c3d807ac9930).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GamepadHasButton](https://wiki.libsdl.org/SDL3/SDL_GamepadHasButton) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadAppleSFSymbolsNameForButton`](../../docs/core_catalog/bindings/io.lm2#L1822)
+- [`io\input\GetGamepadAppleSFSymbolsNameForButton`](../../docs/core_catalog/bindings/io.lm2#L1792)
 
   Верните sfSymbolsName для данной кнопки на геймпаде на платформах Apple.
 
   **Результат:** sfSymbolsName или NULL, если имя не найдено.
 
-  **Форма вызова [`SDL_GetGamepadAppleSFSymbolsNameForButton`](../../docs/core_catalog/bindings/io.lm2#L1822):**
+  **Форма вызова [`SDL_GetGamepadAppleSFSymbolsNameForButton`](../../docs/core_catalog/bindings/io.lm2#L1792):**
 
   ```lm2
   io\input\sdl\GetGamepadAppleSFSymbolsNameForButton(input_gamepad input_button)
@@ -3602,19 +3602,19 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:4518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4518)
 
-  Источник: [SDL_gamepad.h:1619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1619) · [SDL_gamepad.h:1633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1633)
+  Источник: [SDL_gamepad.h:1619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1619) · [Адаптер LMX: io.lm2:1783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1783) · [SDL_gamepad.h:1633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1633) · [Адаптер LMX: io.lm2:1783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1783)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6c031962e4f6a149).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadAppleSFSymbolsNameForButton](https://wiki.libsdl.org/SDL3/SDL_GetGamepadAppleSFSymbolsNameForButton) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadButton`](../../docs/core_catalog/bindings/io.lm2#L1843)
+- [`io\input\GetGamepadButton`](../../docs/core_catalog/bindings/io.lm2#L1813)
 
   Получите текущее состояние кнопки на геймпаде.
 
   **Результат:** true, если кнопка нажата, в противном случае — false.
 
-  **Форма вызова [`SDL_GetGamepadButton`](../../docs/core_catalog/bindings/io.lm2#L1843):**
+  **Форма вызова [`SDL_GetGamepadButton`](../../docs/core_catalog/bindings/io.lm2#L1813):**
 
   ```lm2
   io\input\sdl\GetGamepadButton(input_gamepad input_button)
@@ -3636,19 +3636,19 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3538)
 
-  Источник: [SDL_gamepad.c:3535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3535) · [SDL_gamepad.h:1331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1331)
+  Источник: [SDL_gamepad.c:3535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3535) · [SDL_gamepad.h:1331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1331) · [Адаптер LMX: io.lm2:1796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1796)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_905dba56ea6348ae).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadButton](https://wiki.libsdl.org/SDL3/SDL_GetGamepadButton) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadButtonFromString`](../../docs/core_catalog/bindings/io.lm2#L1451)
+- [`io\input\GetGamepadButtonFromString`](../../docs/core_catalog/bindings/io.lm2#L1421)
 
   Преобразуйте string в перечисление SDL_GamepadButton.
 
   **Результат:** перечисление SDL_GamepadButton, соответствующее входной string, или `SDL_GAMEPAD_BUTTON_INVALID`, если совпадение не найдено.
 
-  **Форма вызова [`SDL_GetGamepadButtonFromString`](../../docs/core_catalog/bindings/io.lm2#L1451):**
+  **Форма вызова [`SDL_GetGamepadButtonFromString`](../../docs/core_catalog/bindings/io.lm2#L1421):**
 
   ```lm2
   io\input\sdl\GetGamepadButtonFromString(input_str)
@@ -3670,19 +3670,19 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:1650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1650)
 
-  Источник: [SDL_gamepad.h:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1277) · [SDL_gamepad.h:1295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1295)
+  Источник: [SDL_gamepad.h:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1277) · [Адаптер LMX: io.lm2:1413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1413) · [SDL_gamepad.h:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1295) · [Адаптер LMX: io.lm2:1413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1413)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ce9846cf21edd37c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadButtonFromString](https://wiki.libsdl.org/SDL3/SDL_GetGamepadButtonFromString) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadButtonLabel`](../../docs/core_catalog/bindings/io.lm2#L1809)
+- [`io\input\GetGamepadButtonLabel`](../../docs/core_catalog/bindings/io.lm2#L1779)
 
   Получите метку кнопки на геймпаде.
 
   **Результат:** перечисление SDL_GamepadButtonLabel, соответствующее метке кнопки.
 
-  **Форма вызова [`SDL_GetGamepadButtonLabel`](../../docs/core_catalog/bindings/io.lm2#L1809):**
+  **Форма вызова [`SDL_GetGamepadButtonLabel`](../../docs/core_catalog/bindings/io.lm2#L1779):**
 
   ```lm2
   io\input\sdl\GetGamepadButtonLabel(input_gamepad input_button)
@@ -3701,19 +3701,19 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:3678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3678)
 
-  Источник: [SDL_gamepad.h:1362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1362) · [SDL_gamepad.h:1375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1375)
+  Источник: [SDL_gamepad.h:1362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1362) · [Адаптер LMX: io.lm2:1770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1770) · [SDL_gamepad.h:1375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1375) · [Адаптер LMX: io.lm2:1770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1770)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_76d6664bd3d1b885).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadButtonLabel](https://wiki.libsdl.org/SDL3/SDL_GetGamepadButtonLabel) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadButtonLabelForType`](../../docs/core_catalog/bindings/io.lm2#L1585)
+- [`io\input\GetGamepadButtonLabelForType`](../../docs/core_catalog/bindings/io.lm2#L1555)
 
   Получите метку кнопки на геймпаде.
 
   **Результат:** перечисление SDL_GamepadButtonLabel, соответствующее метке кнопки.
 
-  **Форма вызова [`SDL_GetGamepadButtonLabelForType`](../../docs/core_catalog/bindings/io.lm2#L1585):**
+  **Форма вызова [`SDL_GetGamepadButtonLabelForType`](../../docs/core_catalog/bindings/io.lm2#L1555):**
 
   ```lm2
   io\input\sdl\GetGamepadButtonLabelForType(input_type input_button)
@@ -3732,7 +3732,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:3670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3670)
 
-  Источник: [SDL_gamepad.h:1347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1347) · [SDL_gamepad.h:1360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1360)
+  Источник: [SDL_gamepad.h:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1347) · [Адаптер LMX: io.lm2:1546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1546) · [SDL_gamepad.h:1360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1360) · [Адаптер LMX: io.lm2:1546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1546)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2483587abd475b42).
 
@@ -3765,19 +3765,19 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:1658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1658)
 
-  Источник: [SDL_gamepad.c:1655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1655) · [SDL_gamepad.h:1297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1297)
+  Источник: [SDL_gamepad.c:1655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1655) · [SDL_gamepad.h:1297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1297) · [Адаптер LMX: io.lm2:559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-559)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2e6add0efb903fd0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadStringForButton](https://wiki.libsdl.org/SDL3/SDL_GetGamepadStringForButton) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickButton`](../../docs/core_catalog/bindings/io.lm2#L2331)
+- [`io\input\GetJoystickButton`](../../docs/core_catalog/bindings/io.lm2#L2301)
 
   Получите текущее состояние кнопки на джойстике.
 
   **Результат:** true, если кнопка нажата, в противном случае — false.
 
-  **Форма вызова [`SDL_GetJoystickButton`](../../docs/core_catalog/bindings/io.lm2#L2331):**
+  **Форма вызова [`SDL_GetJoystickButton`](../../docs/core_catalog/bindings/io.lm2#L2301):**
 
   ```lm2
   io\input\sdl\GetJoystickButton(input_joystick input_button)
@@ -3798,19 +3798,19 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1849)
 
-  Источник: [SDL_joystick.c:1846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1846) · [SDL_joystick.h:1222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1222)
+  Источник: [SDL_joystick.c:1846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1846) · [SDL_joystick.h:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1222) · [Адаптер LMX: io.lm2:2292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2292)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_58b8d4aa4c4e2781).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickButton](https://wiki.libsdl.org/SDL3/SDL_GetJoystickButton) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetNumJoystickButtons`](../../docs/core_catalog/bindings/io.lm2#L3344)
+- [`io\input\GetNumJoystickButtons`](../../docs/core_catalog/bindings/io.lm2#L3314)
 
   Получите количество кнопок на джойстике.
 
   **Результат:** количество кнопок в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetNumJoystickButtons`](../../docs/core_catalog/bindings/io.lm2#L3344):**
+  **Форма вызова [`SDL_GetNumJoystickButtons`](../../docs/core_catalog/bindings/io.lm2#L3314):**
 
   ```lm2
   io\input\sdl\GetNumJoystickButtons(input_joystick)
@@ -3846,19 +3846,19 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1729)
 
-  Источник: [SDL_joystick.c:1726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1726) · [SDL_joystick.h:1063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1063)
+  Источник: [SDL_joystick.c:1726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1726) · [SDL_joystick.h:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1063) · [Адаптер LMX: io.lm2:3285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3285)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_59a1399cbfa248a7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetNumJoystickButtons](https://wiki.libsdl.org/SDL3/SDL_GetNumJoystickButtons) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\SetJoystickVirtualButton`](../../docs/core_catalog/bindings/io.lm2#L2450)
+- [`io\input\SetJoystickVirtualButton`](../../docs/core_catalog/bindings/io.lm2#L2420)
 
   Установите состояние кнопки на открытом виртуальном джойстике.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetJoystickVirtualButton`](../../docs/core_catalog/bindings/io.lm2#L2450):**
+  **Форма вызова [`SDL_SetJoystickVirtualButton`](../../docs/core_catalog/bindings/io.lm2#L2420):**
 
   ```lm2
   io\input\sdl\SetJoystickVirtualButton(input_joystick input_button input_down)
@@ -3884,7 +3884,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1568)
 
-  Источник: [SDL_joystick.h:628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L628) · [SDL_joystick.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L653)
+  Источник: [SDL_joystick.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-628) · [Адаптер LMX: io.lm2:2409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2409) · [SDL_joystick.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-653) · [Адаптер LMX: io.lm2:2409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2409)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_da1440fa7a465195).
 
@@ -3903,13 +3903,13 @@ Gamepad или joystick — открытое устройство, которо�
 
 GetGamepadSensorDataRate возвращает частоту обновления сенсора в герцах.
 
-- [`io\input\GamepadHasSensor`](../../docs/core_catalog/bindings/io.lm2#L1870)
+- [`io\input\GamepadHasSensor`](../../docs/core_catalog/bindings/io.lm2#L1840)
 
   Возвращает информацию о том, есть ли на геймпаде определенный датчик.
 
   **Результат:** true, если датчик существует, и false в противном случае.
 
-  **Форма вызова [`SDL_GamepadHasSensor`](../../docs/core_catalog/bindings/io.lm2#L1870):**
+  **Форма вызова [`SDL_GamepadHasSensor`](../../docs/core_catalog/bindings/io.lm2#L1840):**
 
   ```lm2
   io\input\sdl\GamepadHasSensor(input_gamepad input_type)
@@ -3930,19 +3930,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3778)
 
-  Источник: [SDL_gamepad.h:1432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1432) · [SDL_gamepad.h:1447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1447)
+  Источник: [SDL_gamepad.h:1432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1432) · [Адаптер LMX: io.lm2:1831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1831) · [SDL_gamepad.h:1447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1447) · [Адаптер LMX: io.lm2:1831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1831)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_28e4de42b1d165a9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GamepadHasSensor](https://wiki.libsdl.org/SDL3/SDL_GamepadHasSensor) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1878)
+- [`io\input\GamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1848)
 
   Запросите, включена ли передача данных датчиков для геймпада.
 
   **Результат:** true, если датчик включен, в противном случае — false.
 
-  **Форма вызова [`SDL_GamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1878):**
+  **Форма вызова [`SDL_GamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1848):**
 
   ```lm2
   io\input\sdl\GamepadSensorEnabled(input_gamepad input_type)
@@ -3963,19 +3963,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3880)
 
-  Источник: [SDL_gamepad.c:3877](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3877) · [SDL_gamepad.h:1467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1467)
+  Источник: [SDL_gamepad.c:3877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3877) · [SDL_gamepad.h:1467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1467) · [Адаптер LMX: io.lm2:1831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1831)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c79ba8743591248f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GamepadSensorEnabled](https://wiki.libsdl.org/SDL3/SDL_GamepadSensorEnabled) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadSensorData`](../../docs/core_catalog/bindings/io.lm2#L1912)
+- [`io\input\GetGamepadSensorData`](../../docs/core_catalog/bindings/io.lm2#L1882)
 
   Получите текущее состояние датчика геймпада.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetGamepadSensorData`](../../docs/core_catalog/bindings/io.lm2#L1912):**
+  **Форма вызова [`SDL_GetGamepadSensorData`](../../docs/core_catalog/bindings/io.lm2#L1882):**
 
   ```lm2
   io\input\sdl\GetGamepadSensorData(input_gamepad input_type input_data input_num_values)
@@ -3997,19 +3997,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3932)
 
-  Источник: [SDL_gamepad.c:3929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3929) · [SDL_gamepad.h:1495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1495)
+  Источник: [SDL_gamepad.c:3929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3929) · [SDL_gamepad.h:1495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1495) · [Адаптер LMX: io.lm2:1869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1869)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_054e581a0c38a1e2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadSensorData](https://wiki.libsdl.org/SDL3/SDL_GetGamepadSensorData) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadSensorDataRate`](../../docs/core_catalog/bindings/io.lm2#L1857)
+- [`io\input\GetGamepadSensorDataRate`](../../docs/core_catalog/bindings/io.lm2#L1827)
 
   Получите скорость передачи данных (количество событий в секунду) датчика геймпада.
 
   **Результат:** скорость передачи данных или 0.0f, если скорость передачи данных недоступна.
 
-  **Форма вызова [`SDL_GetGamepadSensorDataRate`](../../docs/core_catalog/bindings/io.lm2#L1857):**
+  **Форма вызова [`SDL_GetGamepadSensorDataRate`](../../docs/core_catalog/bindings/io.lm2#L1827):**
 
   ```lm2
   io\input\sdl\GetGamepadSensorDataRate(input_gamepad input_type)
@@ -4028,19 +4028,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3905)
 
-  Источник: [SDL_gamepad.c:3902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3902) · [SDL_gamepad.h:1482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1482)
+  Источник: [SDL_gamepad.c:3902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3902) · [SDL_gamepad.h:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1482) · [Адаптер LMX: io.lm2:1818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1818)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b15bf194634cb1fb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadSensorDataRate](https://wiki.libsdl.org/SDL3/SDL_GetGamepadSensorDataRate) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadTouchpadFinger`](../../docs/core_catalog/bindings/io.lm2#L2035)
+- [`io\input\GetGamepadTouchpadFinger`](../../docs/core_catalog/bindings/io.lm2#L2005)
 
   Получите текущее состояние пальца на тачпаде геймпада.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetGamepadTouchpadFinger`](../../docs/core_catalog/bindings/io.lm2#L2035):**
+  **Форма вызова [`SDL_GetGamepadTouchpadFinger`](../../docs/core_catalog/bindings/io.lm2#L2005):**
 
   ```lm2
   io\input\sdl\GetGamepadTouchpadFinger(input_gamepad input_touchpad input_finger input_down input_x input_y input_pressure)
@@ -4059,19 +4059,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3736)
 
-  Источник: [SDL_gamepad.h:1408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1408) · [SDL_gamepad.h:1430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1430)
+  Источник: [SDL_gamepad.h:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1408) · [Адаптер LMX: io.lm2:1984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1984) · [SDL_gamepad.h:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1430) · [Адаптер LMX: io.lm2:1984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1984)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_244404d7a8e73e94).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadTouchpadFinger](https://wiki.libsdl.org/SDL3/SDL_GetGamepadTouchpadFinger) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetNumGamepadTouchpadFingers`](../../docs/core_catalog/bindings/io.lm2#L2009)
+- [`io\input\GetNumGamepadTouchpadFingers`](../../docs/core_catalog/bindings/io.lm2#L1979)
 
   Получите количество поддерживаемых одновременных пальцев на сенсорной панели игрового геймпада.
 
   **Результат:** количество поддерживаемых одновременно пальцев.
 
-  **Форма вызова [`SDL_GetNumGamepadTouchpadFingers`](../../docs/core_catalog/bindings/io.lm2#L2009):**
+  **Форма вызова [`SDL_GetNumGamepadTouchpadFingers`](../../docs/core_catalog/bindings/io.lm2#L1979):**
 
   ```lm2
   io\input\sdl\GetNumGamepadTouchpadFingers(input_gamepad input_touchpad)
@@ -4093,19 +4093,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3715)
 
-  Источник: [SDL_gamepad.c:3712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3712) · [SDL_gamepad.h:1391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1391)
+  Источник: [SDL_gamepad.c:3712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3712) · [SDL_gamepad.h:1391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1391) · [Адаптер LMX: io.lm2:1970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1970)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_242532cbb9cd3955).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetNumGamepadTouchpadFingers](https://wiki.libsdl.org/SDL3/SDL_GetNumGamepadTouchpadFingers) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetNumGamepadTouchpads`](../../docs/core_catalog/bindings/io.lm2#L3030)
+- [`io\input\GetNumGamepadTouchpads`](../../docs/core_catalog/bindings/io.lm2#L3000)
 
   Получите количество тачпадов на геймпаде.
 
   **Результат:** количество тачпадов.
 
-  **Форма вызова [`SDL_GetNumGamepadTouchpads`](../../docs/core_catalog/bindings/io.lm2#L3030):**
+  **Форма вызова [`SDL_GetNumGamepadTouchpads`](../../docs/core_catalog/bindings/io.lm2#L3000):**
 
   ```lm2
   io\input\sdl\GetNumGamepadTouchpads(input_gamepad)
@@ -4136,19 +4136,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3696)
 
-  Источник: [SDL_gamepad.h:1377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1377) · [SDL_gamepad.h:1389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1389)
+  Источник: [SDL_gamepad.h:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1377) · [Адаптер LMX: io.lm2:2986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2986) · [SDL_gamepad.h:1389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1389) · [Адаптер LMX: io.lm2:2986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2986)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a02158d3bbeb3ce8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetNumGamepadTouchpads](https://wiki.libsdl.org/SDL3/SDL_GetNumGamepadTouchpads) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\SendJoystickVirtualSensorData`](../../docs/core_catalog/bindings/io.lm2#L2234)
+- [`io\input\SendJoystickVirtualSensorData`](../../docs/core_catalog/bindings/io.lm2#L2204)
 
   Отправьте обновление датчика для открытого виртуального джойстика.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SendJoystickVirtualSensorData`](../../docs/core_catalog/bindings/io.lm2#L2234):**
+  **Форма вызова [`SDL_SendJoystickVirtualSensorData`](../../docs/core_catalog/bindings/io.lm2#L2204):**
 
   ```lm2
   io\input\sdl\SendJoystickVirtualSensorData(input_joystick input_type input_sensor_timestamp input_data input_num_values)
@@ -4174,19 +4174,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1628)
 
-  Источник: [SDL_joystick.h:716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L716) · [SDL_joystick.h:744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L744)
+  Источник: [SDL_joystick.h:716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-716) · [Адаптер LMX: io.lm2:2189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2189) · [SDL_joystick.h:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-744) · [Адаптер LMX: io.lm2:2189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2189)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9c14e2897ae4777e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SendJoystickVirtualSensorData](https://wiki.libsdl.org/SDL3/SDL_SendJoystickVirtualSensorData) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\SetGamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1894)
+- [`io\input\SetGamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1864)
 
   Установите, включена ли передача данных для датчика геймпада.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetGamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1894):**
+  **Форма вызова [`SDL_SetGamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1864):**
 
   ```lm2
   io\input\sdl\SetGamepadSensorEnabled(input_gamepad input_type input_enabled)
@@ -4208,19 +4208,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3803)
 
-  Источник: [SDL_gamepad.c:3800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3800) · [SDL_gamepad.h:1449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1449)
+  Источник: [SDL_gamepad.c:3800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3800) · [SDL_gamepad.h:1449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1449) · [Адаптер LMX: io.lm2:1853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1853)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_788329deab311638).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetGamepadSensorEnabled](https://wiki.libsdl.org/SDL3/SDL_SetGamepadSensorEnabled) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\SetJoystickVirtualTouchpad`](../../docs/core_catalog/bindings/io.lm2#L2434)
+- [`io\input\SetJoystickVirtualTouchpad`](../../docs/core_catalog/bindings/io.lm2#L2404)
 
   Установите состояние пальца сенсорной панели на открытом виртуальном джойстике.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetJoystickVirtualTouchpad`](../../docs/core_catalog/bindings/io.lm2#L2434):**
+  **Форма вызова [`SDL_SetJoystickVirtualTouchpad`](../../docs/core_catalog/bindings/io.lm2#L2404):**
 
   ```lm2
   io\input\sdl\SetJoystickVirtualTouchpad(input_joystick input_touchpad input_finger input_down input_x input_y input_pressure)
@@ -4246,7 +4246,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1608)
 
-  Источник: [SDL_joystick.h:682](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L682) · [SDL_joystick.h:714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L714)
+  Источник: [SDL_joystick.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-682) · [Адаптер LMX: io.lm2:2383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2383) · [SDL_joystick.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-714) · [Адаптер LMX: io.lm2:2383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2383)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3366d9eb5f114afc).
 
@@ -4262,13 +4262,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 | `percent` | Выходной заряд в процентах; -1 означает, что оценка неизвестна. |
 | `count` | Выходное число ID в возвращённом списке устройств. |
 
-- [`io\input\GetGamepadConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2919)
+- [`io\input\GetGamepadConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2889)
 
   Получите состояние подключения геймпада.
 
   **Результат:** состояние соединения в случае успеха или `SDL_JOYSTICK_CONNECTION_INVALID` в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetGamepadConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2919):**
+  **Форма вызова [`SDL_GetGamepadConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2889):**
 
   ```lm2
   io\input\sdl\GetGamepadConnectionState(input_gamepad)
@@ -4285,19 +4285,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4132)
 
-  Источник: [SDL_gamepad.h:1020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1020) · [SDL_gamepad.h:1032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1032)
+  Источник: [SDL_gamepad.h:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1020) · [Адаптер LMX: io.lm2:2881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2881) · [SDL_gamepad.h:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1032) · [Адаптер LMX: io.lm2:2881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2881)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_930abfdf179803f0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadConnectionState](https://wiki.libsdl.org/SDL3/SDL_GetGamepadConnectionState) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadJoystick`](../../docs/core_catalog/bindings/io.lm2#L3053)
+- [`io\input\GetGamepadJoystick`](../../docs/core_catalog/bindings/io.lm2#L3023)
 
   Возьмите основной джойстик от геймпада.
 
   **Результат:** object SDL_Joystick или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetGamepadJoystick`](../../docs/core_catalog/bindings/io.lm2#L3053):**
+  **Форма вызова [`SDL_GetGamepadJoystick`](../../docs/core_catalog/bindings/io.lm2#L3023):**
 
   ```lm2
   io\input\sdl\GetGamepadJoystick(input_gamepad)
@@ -4320,19 +4320,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4172)
 
-  Источник: [SDL_gamepad.c:4169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4169) · [SDL_gamepad.h:1070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1070)
+  Источник: [SDL_gamepad.c:4169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4169) · [SDL_gamepad.h:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1070) · [Адаптер LMX: io.lm2:3016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3016)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_475c1973e937d7d2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadJoystick](https://wiki.libsdl.org/SDL3/SDL_GetGamepadJoystick) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2064)
+- [`io\input\GetGamepadPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2034)
 
   Получите состояние батареи геймпада.
 
   **Результат:** текущее состояние батареи.
 
-  **Форма вызова [`SDL_GetGamepadPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2064):**
+  **Форма вызова [`SDL_GetGamepadPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2034):**
 
   ```lm2
   io\input\sdl\GetGamepadPowerInfo(input_gamepad input_percent)
@@ -4351,19 +4351,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4142)
 
-  Источник: [SDL_gamepad.h:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1034) · [SDL_gamepad.h:1054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1054)
+  Источник: [SDL_gamepad.h:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1034) · [Адаптер LMX: io.lm2:2024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2024) · [SDL_gamepad.h:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1054) · [Адаптер LMX: io.lm2:2024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2024)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_765b74291461a701).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadPowerInfo](https://wiki.libsdl.org/SDL3/SDL_GetGamepadPowerInfo) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadSteamHandle`](../../docs/core_catalog/bindings/io.lm2#L2985)
+- [`io\input\GetGamepadSteamHandle`](../../docs/core_catalog/bindings/io.lm2#L2955)
 
   Получите handle ввода Steam открытого геймпада, если он доступен.
 
   **Результат:** handle геймпада или 0, если он недоступен.
 
-  **Форма вызова [`SDL_GetGamepadSteamHandle`](../../docs/core_catalog/bindings/io.lm2#L2985):**
+  **Форма вызова [`SDL_GetGamepadSteamHandle`](../../docs/core_catalog/bindings/io.lm2#L2955):**
 
   ```lm2
   io\input\sdl\GetGamepadSteamHandle(input_gamepad)
@@ -4382,19 +4382,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4117)
 
-  Источник: [SDL_gamepad.h:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1005) · [SDL_gamepad.h:1018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1018)
+  Источник: [SDL_gamepad.h:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1005) · [Адаптер LMX: io.lm2:2948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2948) · [SDL_gamepad.h:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1018) · [Адаптер LMX: io.lm2:2948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2948)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_709f4852cdf0f09f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadSteamHandle](https://wiki.libsdl.org/SDL3/SDL_GetGamepadSteamHandle) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepads`](../../docs/core_catalog/bindings/io.lm2#L3521)
+- [`io\input\GetGamepads`](../../docs/core_catalog/bindings/io.lm2#L3491)
 
   Получите список подключенных в данный момент геймпадов.
 
   **Результат:** array joystick instance IDs, завершающийся 0, либо NULL при ошибке; подробности даёт SDL_GetError(). Когда array больше не нужен, его следует освободить вызовом SDL_free().
 
-  **Форма вызова [`SDL_GetGamepads`](../../docs/core_catalog/bindings/io.lm2#L3521):**
+  **Форма вызова [`SDL_GetGamepads`](../../docs/core_catalog/bindings/io.lm2#L3491):**
 
   ```lm2
   io\input\sdl\GetGamepads(input_count)
@@ -4426,19 +4426,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3075)
 
-  Источник: [SDL_gamepad.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L524) · [SDL_gamepad.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L540)
+  Источник: [SDL_gamepad.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-524) · [Адаптер LMX: io.lm2:3483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3483) · [SDL_gamepad.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-540) · [Адаптер LMX: io.lm2:3483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3483)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2b4e49e184404af6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepads](https://wiki.libsdl.org/SDL3/SDL_GetGamepads) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickConnectionState`](../../docs/core_catalog/bindings/io.lm2#L3218)
+- [`io\input\GetJoystickConnectionState`](../../docs/core_catalog/bindings/io.lm2#L3188)
 
   Получите состояние подключения джойстика.
 
   **Результат:** состояние соединения в случае успеха или `SDL_JOYSTICK_CONNECTION_INVALID` в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickConnectionState`](../../docs/core_catalog/bindings/io.lm2#L3218):**
+  **Форма вызова [`SDL_GetJoystickConnectionState`](../../docs/core_catalog/bindings/io.lm2#L3188):**
 
   ```lm2
   io\input\sdl\GetJoystickConnectionState(input_joystick)
@@ -4455,19 +4455,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3708)
 
-  Источник: [SDL_joystick.h:1342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1342) · [SDL_joystick.h:1354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1354)
+  Источник: [SDL_joystick.h:1342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1342) · [Адаптер LMX: io.lm2:3180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3180) · [SDL_joystick.h:1354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1354) · [Адаптер LMX: io.lm2:3180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3180)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c5fec44b4bdd5310).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickConnectionState](https://wiki.libsdl.org/SDL3/SDL_GetJoystickConnectionState) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2500)
+- [`io\input\GetJoystickPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2470)
 
   Получите состояние батареи джойстика.
 
   **Результат:** текущее состояние батареи или `SDL_POWERSTATE_ERROR` в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2500):**
+  **Форма вызова [`SDL_GetJoystickPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2470):**
 
   ```lm2
   io\input\sdl\GetJoystickPowerInfo(input_joystick input_percent)
@@ -4486,19 +4486,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3723)
 
-  Источник: [SDL_joystick.h:1356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1356) · [SDL_joystick.h:1377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1377)
+  Источник: [SDL_joystick.h:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1356) · [Адаптер LMX: io.lm2:2459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2459) · [SDL_joystick.h:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1377) · [Адаптер LMX: io.lm2:2459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2459)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_29eb16cc07134a52).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickPowerInfo](https://wiki.libsdl.org/SDL3/SDL_GetJoystickPowerInfo) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoysticks`](../../docs/core_catalog/bindings/io.lm2#L3529)
+- [`io\input\GetJoysticks`](../../docs/core_catalog/bindings/io.lm2#L3499)
 
   Получите список подключенных в данный момент джойстиков.
 
   **Результат:** array joystick instance IDs, завершающийся 0, либо NULL при ошибке; подробности даёт SDL_GetError(). Когда array больше не нужен, его следует освободить вызовом SDL_free().
 
-  **Форма вызова [`SDL_GetJoysticks`](../../docs/core_catalog/bindings/io.lm2#L3529):**
+  **Форма вызова [`SDL_GetJoysticks`](../../docs/core_catalog/bindings/io.lm2#L3499):**
 
   ```lm2
   io\input\sdl\GetJoysticks(input_count)
@@ -4518,7 +4518,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-942)
 
-  Источник: [SDL_joystick.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L214) · [SDL_joystick.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L230)
+  Источник: [SDL_joystick.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-214) · [Адаптер LMX: io.lm2:3483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3483) · [SDL_joystick.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-230) · [Адаптер LMX: io.lm2:3483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3483)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b99c4141ee2a0cd9).
 
@@ -4535,13 +4535,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 | `guid`, `vendor`, `product`, `version`, `crc16` | GetJoystickGUIDInfo разбирает входной GUID и записывает vendor/product/version/crc16 через выходные указатели. |
 | `type`, `str` | SDL_GamepadType и его строковое имя для взаимного преобразования. |
 
-- [`io\input\GetGamepadFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2953)
+- [`io\input\GetGamepadFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2923)
 
   Получите версию прошивки открытого геймпада, если таковая имеется.
 
   **Результат:** версию прошивки геймпада или ноль, если она недоступна.
 
-  **Форма вызова [`SDL_GetGamepadFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2953):**
+  **Форма вызова [`SDL_GetGamepadFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2923):**
 
   ```lm2
   io\input\sdl\GetGamepadFirmwareVersion(input_gamepad)
@@ -4560,19 +4560,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4096)
 
-  Источник: [SDL_gamepad.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L977) · [SDL_gamepad.h:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L989)
+  Источник: [SDL_gamepad.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-977) · [Адаптер LMX: io.lm2:2916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2916) · [SDL_gamepad.h:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-989) · [Адаптер LMX: io.lm2:2916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2916)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b4e813c561acc155).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadFirmwareVersion](https://wiki.libsdl.org/SDL3/SDL_GetGamepadFirmwareVersion) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadFromID`](../../docs/core_catalog/bindings/io.lm2#L883)
+- [`io\input\GetGamepadFromID`](../../docs/core_catalog/bindings/io.lm2#L893)
 
   Получите SDL_Gamepad, связанный с instance джойстика ID, если он был открыт.
 
   **Результат:** SDL_Gamepad в случае успеха или NULL в случае неудачи или если он еще не был открыт; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetGamepadFromID`](../../docs/core_catalog/bindings/io.lm2#L883):**
+  **Форма вызова [`SDL_GetGamepadFromID`](../../docs/core_catalog/bindings/io.lm2#L893):**
 
   ```lm2
   io\input\sdl\GetGamepadFromID(input_instance_id)
@@ -4591,19 +4591,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4190)
 
-  Источник: [SDL_gamepad.c:4187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4187) · [SDL_gamepad.h:756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L756)
+  Источник: [SDL_gamepad.c:4187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4187) · [SDL_gamepad.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-756) · [Адаптер LMX: io.lm2:885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-885)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2edb10f1eb187275).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadFromID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadFromID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1501)
+- [`io\input\GetGamepadFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1471)
 
   Получите SDL_Gamepad, связанный с index игрока.
 
   **Результат:** SDL_Gamepad, связанный с index игрока.
 
-  **Форма вызова [`SDL_GetGamepadFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1501):**
+  **Форма вызова [`SDL_GetGamepadFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1471):**
 
   ```lm2
   io\input\sdl\GetGamepadFromPlayerIndex(input_player_index)
@@ -4625,19 +4625,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4210)
 
-  Источник: [SDL_gamepad.c:4207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4207) · [SDL_gamepad.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L770)
+  Источник: [SDL_gamepad.c:4207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4207) · [SDL_gamepad.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-770) · [Адаптер LMX: io.lm2:1464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1464)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e87fd199f7e5d60c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadFromPlayerIndex](https://wiki.libsdl.org/SDL3/SDL_GetGamepadFromPlayerIndex) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L704)
+- [`io\input\GetGamepadGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L714)
 
   Получите зависящий от реализации GUID геймпада.
 
   **Результат:** GUID выбранного геймпада. При вызове по недопустимому index эта function возвращает ноль GUID.
 
-  **Форма вызова [`SDL_GetGamepadGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L704):**
+  **Форма вызова [`SDL_GetGamepadGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L714):**
 
   ```lm2
   io\input\sdl\GetGamepadGUIDForID(input_instance_id)
@@ -4659,19 +4659,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3117)
 
-  Источник: [SDL_gamepad.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L611) · [SDL_gamepad.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L627)
+  Источник: [SDL_gamepad.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-611) · [Адаптер LMX: io.lm2:707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-707) · [SDL_gamepad.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-627) · [Адаптер LMX: io.lm2:707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-707)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_151518aeb9006597).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadGUIDForID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadGUIDForID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadID`](../../docs/core_catalog/bindings/io.lm2#L2931)
+- [`io\input\GetGamepadID`](../../docs/core_catalog/bindings/io.lm2#L2901)
 
   Получите instance ID открытого геймпада.
 
   **Результат:** instance ID указанного геймпада в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetGamepadID`](../../docs/core_catalog/bindings/io.lm2#L2931):**
+  **Форма вызова [`SDL_GetGamepadID`](../../docs/core_catalog/bindings/io.lm2#L2901):**
 
   ```lm2
   io\input\sdl\GetGamepadID(input_gamepad)
@@ -4688,19 +4688,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3956)
 
-  Источник: [SDL_gamepad.h:820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L820) · [SDL_gamepad.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L832)
+  Источник: [SDL_gamepad.h:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-820) · [Адаптер LMX: io.lm2:2893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2893) · [SDL_gamepad.h:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-832) · [Адаптер LMX: io.lm2:2893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2893)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4cbe47f7a6895aeb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadName`](../../docs/core_catalog/bindings/io.lm2#L2997)
+- [`io\input\GetGamepadName`](../../docs/core_catalog/bindings/io.lm2#L2967)
 
   Получите зависящее от реализации имя открытого геймпада.
 
   **Результат:** имя геймпада, зависящее от реализации, или NULL, если имя отсутствует или переданный идентификатор недействителен.
 
-  **Форма вызова [`SDL_GetGamepadName`](../../docs/core_catalog/bindings/io.lm2#L2997):**
+  **Форма вызова [`SDL_GetGamepadName`](../../docs/core_catalog/bindings/io.lm2#L2967):**
 
   ```lm2
   io\input\sdl\GetGamepadName(input_gamepad)
@@ -4719,19 +4719,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3981)
 
-  Источник: [SDL_gamepad.h:834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L834) · [SDL_gamepad.h:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L848)
+  Источник: [SDL_gamepad.h:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-834) · [Адаптер LMX: io.lm2:2959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2959) · [SDL_gamepad.h:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-848) · [Адаптер LMX: io.lm2:2959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2959)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9513800b4c9ed4ad).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadName](https://wiki.libsdl.org/SDL3/SDL_GetGamepadName) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadNameForID`](../../docs/core_catalog/bindings/io.lm2#L803)
+- [`io\input\GetGamepadNameForID`](../../docs/core_catalog/bindings/io.lm2#L813)
 
   Получите имя геймпада, зависящее от реализации.
 
   **Результат:** имя выбранного геймпада. Если имя не найдено, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetGamepadNameForID`](../../docs/core_catalog/bindings/io.lm2#L803):**
+  **Форма вызова [`SDL_GetGamepadNameForID`](../../docs/core_catalog/bindings/io.lm2#L813):**
 
   ```lm2
   io\input\sdl\GetGamepadNameForID(input_instance_id)
@@ -4753,19 +4753,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3096)
 
-  Источник: [SDL_gamepad.h:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L558) · [SDL_gamepad.h:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L574)
+  Источник: [SDL_gamepad.h:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-558) · [Адаптер LMX: io.lm2:805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-805) · [SDL_gamepad.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-574) · [Адаптер LMX: io.lm2:805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-805)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6cbbb24af3389397).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadNameForID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadNameForID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadPath`](../../docs/core_catalog/bindings/io.lm2#L3005)
+- [`io\input\GetGamepadPath`](../../docs/core_catalog/bindings/io.lm2#L2975)
 
   Получите зависящий от реализации путь для открытого геймпада.
 
   **Результат:** путь для геймпада, зависящий от реализации, или NULL, если путь отсутствует или переданный идентификатор недействителен.
 
-  **Форма вызова [`SDL_GetGamepadPath`](../../docs/core_catalog/bindings/io.lm2#L3005):**
+  **Форма вызова [`SDL_GetGamepadPath`](../../docs/core_catalog/bindings/io.lm2#L2975):**
 
   ```lm2
   io\input\sdl\GetGamepadPath(input_gamepad)
@@ -4784,19 +4784,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4001)
 
-  Источник: [SDL_gamepad.h:850](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L850) · [SDL_gamepad.h:864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L864)
+  Источник: [SDL_gamepad.h:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-850) · [Адаптер LMX: io.lm2:2959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2959) · [SDL_gamepad.h:864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-864) · [Адаптер LMX: io.lm2:2959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2959)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_41292a49dd4520c1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadPath](https://wiki.libsdl.org/SDL3/SDL_GetGamepadPath) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadPathForID`](../../docs/core_catalog/bindings/io.lm2#L811)
+- [`io\input\GetGamepadPathForID`](../../docs/core_catalog/bindings/io.lm2#L821)
 
   Получите путь, зависящий от реализации геймпада.
 
   **Результат:** путь выбранного геймпада. Если путь не найден, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetGamepadPathForID`](../../docs/core_catalog/bindings/io.lm2#L811):**
+  **Форма вызова [`SDL_GetGamepadPathForID`](../../docs/core_catalog/bindings/io.lm2#L821):**
 
   ```lm2
   io\input\sdl\GetGamepadPathForID(input_instance_id)
@@ -4818,19 +4818,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3107)
 
-  Источник: [SDL_gamepad.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L576) · [SDL_gamepad.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L592)
+  Источник: [SDL_gamepad.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-576) · [Адаптер LMX: io.lm2:805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-805) · [SDL_gamepad.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-592) · [Адаптер LMX: io.lm2:805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-805)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1408e538a5e2ca87).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadPathForID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadPathForID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L3023)
+- [`io\input\GetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2993)
 
   Получите index игрока открытого геймпада.
 
   **Результат:** index игрока для геймпада или -1, если он недоступен.
 
-  **Форма вызова [`SDL_GetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L3023):**
+  **Форма вызова [`SDL_GetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2993):**
 
   ```lm2
   io\input\sdl\GetGamepadPlayerIndex(input_gamepad)
@@ -4851,19 +4851,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4042)
 
-  Источник: [SDL_gamepad.h:896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L896) · [SDL_gamepad.h:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L910)
+  Источник: [SDL_gamepad.h:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-896) · [Адаптер LMX: io.lm2:2986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2986) · [SDL_gamepad.h:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-910) · [Адаптер LMX: io.lm2:2986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2986)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_726b475d4a6986ba).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadPlayerIndex](https://wiki.libsdl.org/SDL3/SDL_GetGamepadPlayerIndex) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L838)
+- [`io\input\GetGamepadPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L848)
 
   Получите index игрока геймпада.
 
   **Результат:** index игрока геймпада или -1, если он недоступен.
 
-  **Форма вызова [`SDL_GetGamepadPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L838):**
+  **Форма вызова [`SDL_GetGamepadPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L848):**
 
   ```lm2
   io\input\sdl\GetGamepadPlayerIndexForID(input_instance_id)
@@ -4885,19 +4885,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3112)
 
-  Источник: [SDL_gamepad.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L594) · [SDL_gamepad.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L609)
+  Источник: [SDL_gamepad.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-594) · [Адаптер LMX: io.lm2:841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-841) · [SDL_gamepad.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-609) · [Адаптер LMX: io.lm2:841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_028c2d1ce4f9c813).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadPlayerIndexForID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadPlayerIndexForID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadProduct`](../../docs/core_catalog/bindings/io.lm2#L2960)
+- [`io\input\GetGamepadProduct`](../../docs/core_catalog/bindings/io.lm2#L2930)
 
   Получите продукт USB ID открытого геймпада, если таковой имеется.
 
   **Результат:** продукт USB ID или ноль, если он недоступен.
 
-  **Форма вызова [`SDL_GetGamepadProduct`](../../docs/core_catalog/bindings/io.lm2#L2960):**
+  **Форма вызова [`SDL_GetGamepadProduct`](../../docs/core_catalog/bindings/io.lm2#L2930):**
 
   ```lm2
   io\input\sdl\GetGamepadProduct(input_gamepad)
@@ -4918,19 +4918,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4076)
 
-  Источник: [SDL_gamepad.h:945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L945) · [SDL_gamepad.h:959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L959)
+  Источник: [SDL_gamepad.h:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-945) · [Адаптер LMX: io.lm2:2916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2916) · [SDL_gamepad.h:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-959) · [Адаптер LMX: io.lm2:2916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2916)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_970fbbedf7a2bd85).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadProduct](https://wiki.libsdl.org/SDL3/SDL_GetGamepadProduct) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadProductForID`](../../docs/core_catalog/bindings/io.lm2#L753)
+- [`io\input\GetGamepadProductForID`](../../docs/core_catalog/bindings/io.lm2#L763)
 
   Приобретите продукт USB ID для геймпада, если он доступен.
 
   **Результат:** продукт USB ID выбранного геймпада. При вызове по недопустимому index эта function возвращает ноль.
 
-  **Форма вызова [`SDL_GetGamepadProductForID`](../../docs/core_catalog/bindings/io.lm2#L753):**
+  **Форма вызова [`SDL_GetGamepadProductForID`](../../docs/core_catalog/bindings/io.lm2#L763):**
 
   ```lm2
   io\input\sdl\GetGamepadProductForID(input_instance_id)
@@ -4952,19 +4952,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3127)
 
-  Источник: [SDL_gamepad.h:648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L648) · [SDL_gamepad.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L665)
+  Источник: [SDL_gamepad.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-648) · [Адаптер LMX: io.lm2:756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-756) · [SDL_gamepad.h:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-665) · [Адаптер LMX: io.lm2:756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-756)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_aeb77d18af120d70).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadProductForID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadProductForID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2967)
+- [`io\input\GetGamepadProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2937)
 
   Получите версию продукта открытого геймпада, если она доступна.
 
   **Результат:** версию продукта USB или ноль, если она недоступна.
 
-  **Форма вызова [`SDL_GetGamepadProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2967):**
+  **Форма вызова [`SDL_GetGamepadProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2937):**
 
   ```lm2
   io\input\sdl\GetGamepadProductVersion(input_gamepad)
@@ -4985,19 +4985,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4086)
 
-  Источник: [SDL_gamepad.h:961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L961) · [SDL_gamepad.h:975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L975)
+  Источник: [SDL_gamepad.h:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-961) · [Адаптер LMX: io.lm2:2916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2916) · [SDL_gamepad.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-975) · [Адаптер LMX: io.lm2:2916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2916)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_55583181dbbd01ef).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadProductVersion](https://wiki.libsdl.org/SDL3/SDL_GetGamepadProductVersion) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L760)
+- [`io\input\GetGamepadProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L770)
 
   Получите версию геймпада, если таковая имеется.
 
   **Результат:** версию продукта выбранного геймпада. При вызове по недопустимому index эта function возвращает ноль.
 
-  **Форма вызова [`SDL_GetGamepadProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L760):**
+  **Форма вызова [`SDL_GetGamepadProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L770):**
 
   ```lm2
   io\input\sdl\GetGamepadProductVersionForID(input_instance_id)
@@ -5034,19 +5034,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3132)
 
-  Источник: [SDL_gamepad.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L667) · [SDL_gamepad.h:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L684)
+  Источник: [SDL_gamepad.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-667) · [Адаптер LMX: io.lm2:756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-756) · [SDL_gamepad.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-684) · [Адаптер LMX: io.lm2:756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-756)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0e0c3d330834a544).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadProductVersionForID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadProductVersionForID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadProperties`](../../docs/core_catalog/bindings/io.lm2#L2942)
+- [`io\input\GetGamepadProperties`](../../docs/core_catalog/bindings/io.lm2#L2912)
 
   Получите свойства, связанные с открытым геймпадом.
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetGamepadProperties`](../../docs/core_catalog/bindings/io.lm2#L2942):**
+  **Форма вызова [`SDL_GetGamepadProperties`](../../docs/core_catalog/bindings/io.lm2#L2912):**
 
   ```lm2
   io\input\sdl\GetGamepadProperties(input_gamepad)
@@ -5073,19 +5073,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3966)
 
-  Источник: [SDL_gamepad.h:785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L785) · [SDL_gamepad.h:812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L812)
+  Источник: [SDL_gamepad.h:785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-785) · [Адаптер LMX: io.lm2:2905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2905) · [SDL_gamepad.h:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-812) · [Адаптер LMX: io.lm2:2905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2905)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9146e86fd1084567).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadProperties](https://wiki.libsdl.org/SDL3/SDL_GetGamepadProperties) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadSerial`](../../docs/core_catalog/bindings/io.lm2#L3012)
+- [`io\input\GetGamepadSerial`](../../docs/core_catalog/bindings/io.lm2#L2982)
 
   Получите серийный номер открытого геймпада, если таковой имеется.
 
   **Результат:** серийный номер или NULL, если он недоступен.
 
-  **Форма вызова [`SDL_GetGamepadSerial`](../../docs/core_catalog/bindings/io.lm2#L3012):**
+  **Форма вызова [`SDL_GetGamepadSerial`](../../docs/core_catalog/bindings/io.lm2#L2982):**
 
   ```lm2
   io\input\sdl\GetGamepadSerial(input_gamepad)
@@ -5104,7 +5104,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4106)
 
-  Источник: [SDL_gamepad.h:991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L991) · [SDL_gamepad.h:1003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1003)
+  Источник: [SDL_gamepad.h:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-991) · [Адаптер LMX: io.lm2:2959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2959) · [SDL_gamepad.h:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1003) · [Адаптер LMX: io.lm2:2959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2959)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_936ce95f1cae951d).
 
@@ -5137,19 +5137,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1525)
 
-  Источник: [SDL_gamepad.c:1522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1522) · [SDL_gamepad.h:1174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1174)
+  Источник: [SDL_gamepad.c:1522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1522) · [SDL_gamepad.h:1174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1174) · [Адаптер LMX: io.lm2:582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-582)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_db1c4cdf04365c9c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadStringForType](https://wiki.libsdl.org/SDL3/SDL_GetGamepadStringForType) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2900)
+- [`io\input\GetGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2870)
 
   Получите type открытого геймпада.
 
   **Результат:** type геймпада или SDL_GAMEPAD_TYPE_UNKNOWN, если он недоступен.
 
-  **Форма вызова [`SDL_GetGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2900):**
+  **Форма вызова [`SDL_GetGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2870):**
 
   ```lm2
   io\input\sdl\GetGamepadType(input_gamepad)
@@ -5168,19 +5168,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4011)
 
-  Источник: [SDL_gamepad.h:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L866) · [SDL_gamepad.h:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L879)
+  Источник: [SDL_gamepad.h:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-866) · [Адаптер LMX: io.lm2:2863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2863) · [SDL_gamepad.h:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-879) · [Адаптер LMX: io.lm2:2863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2863)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f36e161bed262fad).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadType](https://wiki.libsdl.org/SDL3/SDL_GetGamepadType) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L723)
+- [`io\input\GetGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L733)
 
   Получите type геймпада.
 
   **Результат:** type геймпада.
 
-  **Форма вызова [`SDL_GetGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L723):**
+  **Форма вызова [`SDL_GetGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L733):**
 
   ```lm2
   io\input\sdl\GetGamepadTypeForID(input_instance_id)
@@ -5203,19 +5203,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3137)
 
-  Источник: [SDL_gamepad.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L686) · [SDL_gamepad.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L702)
+  Источник: [SDL_gamepad.h:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-686) · [Адаптер LMX: io.lm2:726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-726) · [SDL_gamepad.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-702) · [Адаптер LMX: io.lm2:726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-726)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4ee764e1d8c2b7f3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadTypeForID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadTypeForID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadTypeFromString`](../../docs/core_catalog/bindings/io.lm2#L1463)
+- [`io\input\GetGamepadTypeFromString`](../../docs/core_catalog/bindings/io.lm2#L1433)
 
   Преобразуйте string в перечисление SDL_GamepadType.
 
   **Результат:** перечисление SDL_GamepadType, соответствующее входной string, или `SDL_GAMEPAD_TYPE_UNKNOWN`, если совпадение не найдено.
 
-  **Форма вызова [`SDL_GetGamepadTypeFromString`](../../docs/core_catalog/bindings/io.lm2#L1463):**
+  **Форма вызова [`SDL_GetGamepadTypeFromString`](../../docs/core_catalog/bindings/io.lm2#L1433):**
 
   ```lm2
   io\input\sdl\GetGamepadTypeFromString(input_str)
@@ -5239,19 +5239,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:1502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1502)
 
-  Источник: [SDL_gamepad.c:1499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1499) · [SDL_gamepad.h:1154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1154)
+  Источник: [SDL_gamepad.c:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1499) · [SDL_gamepad.h:1154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1154) · [Адаптер LMX: io.lm2:1425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1425)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8f4ca1aa973d80ea).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadTypeFromString](https://wiki.libsdl.org/SDL3/SDL_GetGamepadTypeFromString) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadVendor`](../../docs/core_catalog/bindings/io.lm2#L2974)
+- [`io\input\GetGamepadVendor`](../../docs/core_catalog/bindings/io.lm2#L2944)
 
   Получите USB поставщика ID открытого геймпада, если таковой имеется.
 
   **Результат:** поставщик USB ID или ноль, если он недоступен.
 
-  **Форма вызова [`SDL_GetGamepadVendor`](../../docs/core_catalog/bindings/io.lm2#L2974):**
+  **Форма вызова [`SDL_GetGamepadVendor`](../../docs/core_catalog/bindings/io.lm2#L2944):**
 
   ```lm2
   io\input\sdl\GetGamepadVendor(input_gamepad)
@@ -5272,19 +5272,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4066)
 
-  Источник: [SDL_gamepad.h:929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L929) · [SDL_gamepad.h:943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L943)
+  Источник: [SDL_gamepad.h:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-929) · [Адаптер LMX: io.lm2:2916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2916) · [SDL_gamepad.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-943) · [Адаптер LMX: io.lm2:2916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2916)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e054f6aefa8c70eb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadVendor](https://wiki.libsdl.org/SDL3/SDL_GetGamepadVendor) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetGamepadVendorForID`](../../docs/core_catalog/bindings/io.lm2#L767)
+- [`io\input\GetGamepadVendorForID`](../../docs/core_catalog/bindings/io.lm2#L777)
 
   Получите геймпад USB от производителя ID, если таковой имеется.
 
   **Результат:** поставщик USB ID выбранного геймпада. При вызове по недопустимому index эта function возвращает ноль.
 
-  **Форма вызова [`SDL_GetGamepadVendorForID`](../../docs/core_catalog/bindings/io.lm2#L767):**
+  **Форма вызова [`SDL_GetGamepadVendorForID`](../../docs/core_catalog/bindings/io.lm2#L777):**
 
   ```lm2
   io\input\sdl\GetGamepadVendorForID(input_instance_id)
@@ -5306,19 +5306,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3122)
 
-  Источник: [SDL_gamepad.h:629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L629) · [SDL_gamepad.h:646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L646)
+  Источник: [SDL_gamepad.h:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-629) · [Адаптер LMX: io.lm2:756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-756) · [SDL_gamepad.h:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-646) · [Адаптер LMX: io.lm2:756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-756)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cd38e97f01577cad).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGamepadVendorForID](https://wiki.libsdl.org/SDL3/SDL_GetGamepadVendorForID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L3263)
+- [`io\input\GetJoystickFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L3233)
 
   Получите версию прошивки открытого джойстика, если таковая имеется.
 
   **Результат:** версию прошивки выбранного джойстика или 0, если она недоступна.
 
-  **Форма вызова [`SDL_GetJoystickFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L3263):**
+  **Форма вызова [`SDL_GetJoystickFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L3233):**
 
   ```lm2
   io\input\sdl\GetJoystickFirmwareVersion(input_joystick)
@@ -5337,19 +5337,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3638)
 
-  Источник: [SDL_joystick.h:909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L909) · [SDL_joystick.h:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L922)
+  Источник: [SDL_joystick.h:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-909) · [Адаптер LMX: io.lm2:3226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3226) · [SDL_joystick.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-922) · [Адаптер LMX: io.lm2:3226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3226)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7ed7afb14ca56aea).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickFirmwareVersion](https://wiki.libsdl.org/SDL3/SDL_GetJoystickFirmwareVersion) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickFromID`](../../docs/core_catalog/bindings/io.lm2#L902)
+- [`io\input\GetJoystickFromID`](../../docs/core_catalog/bindings/io.lm2#L912)
 
   Получите SDL_Joystick, связанный с instance ID, если он был открыт.
 
   **Результат:** SDL_Joystick в случае успеха или NULL в случае неудачи или если он еще не был открыт; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickFromID`](../../docs/core_catalog/bindings/io.lm2#L902):**
+  **Форма вызова [`SDL_GetJoystickFromID`](../../docs/core_catalog/bindings/io.lm2#L912):**
 
   ```lm2
   io\input\sdl\GetJoystickFromID(input_instance_id)
@@ -5368,19 +5368,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1908)
 
-  Источник: [SDL_joystick.c:1905](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1905) · [SDL_joystick.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L397)
+  Источник: [SDL_joystick.c:1905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1905) · [SDL_joystick.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-397) · [Адаптер LMX: io.lm2:904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-904)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b0919ad7206e2ddb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickFromID](https://wiki.libsdl.org/SDL3/SDL_GetJoystickFromID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1512)
+- [`io\input\GetJoystickFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1482)
 
   Получите SDL_Joystick, связанный с index игрока.
 
   **Результат:** SDL_Joystick в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1512):**
+  **Форма вызова [`SDL_GetJoystickFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1482):**
 
   ```lm2
   io\input\sdl\GetJoystickFromPlayerIndex(input_player_index)
@@ -5402,19 +5402,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1925)
 
-  Источник: [SDL_joystick.c:1922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1922) · [SDL_joystick.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L410)
+  Источник: [SDL_joystick.c:1922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1922) · [SDL_joystick.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-410) · [Адаптер LMX: io.lm2:1475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1475)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_67e8863861195a1b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickFromPlayerIndex](https://wiki.libsdl.org/SDL3/SDL_GetJoystickFromPlayerIndex) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickGUID`](../../docs/core_catalog/bindings/io.lm2#L3206)
+- [`io\input\GetJoystickGUID`](../../docs/core_catalog/bindings/io.lm2#L3176)
 
   Получите зависящий от реализации GUID для джойстика.
 
   **Результат:** GUID данного джойстика. При вызове по недопустимому index эта function возвращает ноль GUID; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickGUID`](../../docs/core_catalog/bindings/io.lm2#L3206):**
+  **Форма вызова [`SDL_GetJoystickGUID`](../../docs/core_catalog/bindings/io.lm2#L3176):**
 
   ```lm2
   io\input\sdl\GetJoystickGUID(input_joystick)
@@ -5436,19 +5436,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3566)
 
-  Источник: [SDL_joystick.h:842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L842) · [SDL_joystick.h:859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L859)
+  Источник: [SDL_joystick.h:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-842) · [Адаптер LMX: io.lm2:3168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3168) · [SDL_joystick.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-859) · [Адаптер LMX: io.lm2:3168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3168)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_88b29367da767372).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickGUID](https://wiki.libsdl.org/SDL3/SDL_GetJoystickGUID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L712)
+- [`io\input\GetJoystickGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L722)
 
   Получите зависящий от реализации GUID джойстика.
 
   **Результат:** GUID выбранного джойстика. При вызове с недопустимым instance_id эта function возвращает ноль GUID.
 
-  **Форма вызова [`SDL_GetJoystickGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L712):**
+  **Форма вызова [`SDL_GetJoystickGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L722):**
 
   ```lm2
   io\input\sdl\GetJoystickGUIDForID(input_instance_id)
@@ -5472,17 +5472,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3488)
 
-  Источник: [SDL_joystick.c:3487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L3487) · [SDL_joystick.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L285)
+  Источник: [SDL_joystick.c:3487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3487) · [SDL_joystick.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-285) · [Адаптер LMX: io.lm2:707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-707)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_36809819eab90aea).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickGUIDForID](https://wiki.libsdl.org/SDL3/SDL_GetJoystickGUIDForID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickGUIDInfo`](../../docs/core_catalog/bindings/io.lm2#L1571)
+- [`io\input\GetJoystickGUIDInfo`](../../docs/core_catalog/bindings/io.lm2#L1541)
 
   Получите информацию об устройстве, закодированную в structure SDL_GUID.
 
-  **Форма вызова [`SDL_GetJoystickGUIDInfo`](../../docs/core_catalog/bindings/io.lm2#L1571):**
+  **Форма вызова [`SDL_GetJoystickGUIDInfo`](../../docs/core_catalog/bindings/io.lm2#L1541):**
 
   ```lm2
   io\input\sdl\GetJoystickGUIDInfo(input_guid input_vendor input_product input_version input_crc16)
@@ -5501,19 +5501,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:2860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2860)
 
-  Источник: [SDL_joystick.h:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L953) · [SDL_joystick.h:972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L972)
+  Источник: [SDL_joystick.h:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-953) · [Адаптер LMX: io.lm2:1527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1527) · [SDL_joystick.h:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-972) · [Адаптер LMX: io.lm2:1527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ad3fd57330e52007).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickGUIDInfo](https://wiki.libsdl.org/SDL3/SDL_GetJoystickGUIDInfo) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickID`](../../docs/core_catalog/bindings/io.lm2#L3230)
+- [`io\input\GetJoystickID`](../../docs/core_catalog/bindings/io.lm2#L3200)
 
   Получите instance ID открытого джойстика.
 
   **Результат:** instance ID указанного джойстика в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickID`](../../docs/core_catalog/bindings/io.lm2#L3230):**
+  **Форма вызова [`SDL_GetJoystickID`](../../docs/core_catalog/bindings/io.lm2#L3200):**
 
   ```lm2
   io\input\sdl\GetJoystickID(input_joystick)
@@ -5532,19 +5532,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1890)
 
-  Источник: [SDL_joystick.c:1887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1887) · [SDL_joystick.h:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L987)
+  Источник: [SDL_joystick.c:1887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1887) · [SDL_joystick.h:987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-987) · [Адаптер LMX: io.lm2:3192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3192)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2daaea183ea944ec).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickID](https://wiki.libsdl.org/SDL3/SDL_GetJoystickID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickName`](../../docs/core_catalog/bindings/io.lm2#L3296)
+- [`io\input\GetJoystickName`](../../docs/core_catalog/bindings/io.lm2#L3266)
 
   Получите имя джойстика, зависящее от реализации.
 
   **Результат:** имя выбранного джойстика. Если имя не найдено, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickName`](../../docs/core_catalog/bindings/io.lm2#L3296):**
+  **Форма вызова [`SDL_GetJoystickName`](../../docs/core_catalog/bindings/io.lm2#L3266):**
 
   ```lm2
   io\input\sdl\GetJoystickName(input_joystick)
@@ -5565,19 +5565,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1965)
 
-  Источник: [SDL_joystick.c:1962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1962) · [SDL_joystick.h:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L778)
+  Источник: [SDL_joystick.c:1962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1962) · [SDL_joystick.h:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-778) · [Адаптер LMX: io.lm2:3258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3258)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c9719d5a4182d669).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickName](https://wiki.libsdl.org/SDL3/SDL_GetJoystickName) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickNameForID`](../../docs/core_catalog/bindings/io.lm2#L819)
+- [`io\input\GetJoystickNameForID`](../../docs/core_catalog/bindings/io.lm2#L829)
 
   Получите имя джойстика, зависящее от реализации.
 
   **Результат:** имя выбранного джойстика. Если имя не найдено, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickNameForID`](../../docs/core_catalog/bindings/io.lm2#L819):**
+  **Форма вызова [`SDL_GetJoystickNameForID`](../../docs/core_catalog/bindings/io.lm2#L829):**
 
   ```lm2
   io\input\sdl\GetJoystickNameForID(input_instance_id)
@@ -5599,19 +5599,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1040)
 
-  Источник: [SDL_joystick.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L232) · [SDL_joystick.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L248)
+  Источник: [SDL_joystick.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-232) · [Адаптер LMX: io.lm2:805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-805) · [SDL_joystick.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-248) · [Адаптер LMX: io.lm2:805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-805)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9e20500eb80cdd01).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickNameForID](https://wiki.libsdl.org/SDL3/SDL_GetJoystickNameForID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickPath`](../../docs/core_catalog/bindings/io.lm2#L3304)
+- [`io\input\GetJoystickPath`](../../docs/core_catalog/bindings/io.lm2#L3274)
 
   Получите путь джойстика, зависящий от реализации.
 
   **Результат:** путь выбранного джойстика. Если путь не найден, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickPath`](../../docs/core_catalog/bindings/io.lm2#L3304):**
+  **Форма вызова [`SDL_GetJoystickPath`](../../docs/core_catalog/bindings/io.lm2#L3274):**
 
   ```lm2
   io\input\sdl\GetJoystickPath(input_joystick)
@@ -5632,19 +5632,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1989)
 
-  Источник: [SDL_joystick.c:1986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1986) · [SDL_joystick.h:793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L793)
+  Источник: [SDL_joystick.c:1986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1986) · [SDL_joystick.h:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-793) · [Адаптер LMX: io.lm2:3258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3258)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6f9ebbf63a0f1c75).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickPath](https://wiki.libsdl.org/SDL3/SDL_GetJoystickPath) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickPathForID`](../../docs/core_catalog/bindings/io.lm2#L827)
+- [`io\input\GetJoystickPathForID`](../../docs/core_catalog/bindings/io.lm2#L837)
 
   Получите путь джойстика, зависящий от реализации.
 
   **Результат:** путь выбранного джойстика. Если путь не найден, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickPathForID`](../../docs/core_catalog/bindings/io.lm2#L827):**
+  **Форма вызова [`SDL_GetJoystickPathForID`](../../docs/core_catalog/bindings/io.lm2#L837):**
 
   ```lm2
   io\input\sdl\GetJoystickPathForID(input_instance_id)
@@ -5668,19 +5668,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1054)
 
-  Источник: [SDL_joystick.c:1051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1051) · [SDL_joystick.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L250)
+  Источник: [SDL_joystick.c:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1051) · [SDL_joystick.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-250) · [Адаптер LMX: io.lm2:805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-805)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_16340c53e5703ec5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickPathForID](https://wiki.libsdl.org/SDL3/SDL_GetJoystickPathForID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L3322)
+- [`io\input\GetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L3292)
 
   Получите index игрока открытого джойстика.
 
   **Результат:** index игрока или -1, если он недоступен.
 
-  **Форма вызова [`SDL_GetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L3322):**
+  **Форма вызова [`SDL_GetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L3292):**
 
   ```lm2
   io\input\sdl\GetJoystickPlayerIndex(input_joystick)
@@ -5703,19 +5703,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:2012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2012)
 
-  Источник: [SDL_joystick.c:2009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L2009) · [SDL_joystick.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L808)
+  Источник: [SDL_joystick.c:2009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2009) · [SDL_joystick.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-808) · [Адаптер LMX: io.lm2:3285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3285)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fe8da8cc9ea6ad4f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickPlayerIndex](https://wiki.libsdl.org/SDL3/SDL_GetJoystickPlayerIndex) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L845)
+- [`io\input\GetJoystickPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L855)
 
   Получите index игрока джойстика.
 
   **Результат:** номер игрока джойстика или -1, если он недоступен.
 
-  **Форма вызова [`SDL_GetJoystickPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L845):**
+  **Форма вызова [`SDL_GetJoystickPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L855):**
 
   ```lm2
   io\input\sdl\GetJoystickPlayerIndexForID(input_instance_id)
@@ -5739,19 +5739,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1075)
 
-  Источник: [SDL_joystick.c:1072](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1072) · [SDL_joystick.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L268)
+  Источник: [SDL_joystick.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1072) · [SDL_joystick.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-268) · [Адаптер LMX: io.lm2:841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_212293911eb1dec0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickPlayerIndexForID](https://wiki.libsdl.org/SDL3/SDL_GetJoystickPlayerIndexForID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickProduct`](../../docs/core_catalog/bindings/io.lm2#L3270)
+- [`io\input\GetJoystickProduct`](../../docs/core_catalog/bindings/io.lm2#L3240)
 
   Получите продукт USB ID открытого джойстика, если таковой имеется.
 
   **Результат:** продукт USB ID выбранного джойстика или 0, если он недоступен.
 
-  **Форма вызова [`SDL_GetJoystickProduct`](../../docs/core_catalog/bindings/io.lm2#L3270):**
+  **Форма вызова [`SDL_GetJoystickProduct`](../../docs/core_catalog/bindings/io.lm2#L3240):**
 
   ```lm2
   io\input\sdl\GetJoystickProduct(input_joystick)
@@ -5772,19 +5772,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3606)
 
-  Источник: [SDL_joystick.h:877](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L877) · [SDL_joystick.h:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L891)
+  Источник: [SDL_joystick.h:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-877) · [Адаптер LMX: io.lm2:3226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3226) · [SDL_joystick.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-891) · [Адаптер LMX: io.lm2:3226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3226)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f122b33d8f32e12d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickProduct](https://wiki.libsdl.org/SDL3/SDL_GetJoystickProduct) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickProductForID`](../../docs/core_catalog/bindings/io.lm2#L775)
+- [`io\input\GetJoystickProductForID`](../../docs/core_catalog/bindings/io.lm2#L785)
 
   Приобретите джойстик USB ID, если таковой имеется.
 
   **Результат:** продукт USB ID выбранного джойстика. При вызове с недопустимым instance_id эта function возвращает 0.
 
-  **Форма вызова [`SDL_GetJoystickProductForID`](../../docs/core_catalog/bindings/io.lm2#L775):**
+  **Форма вызова [`SDL_GetJoystickProductForID`](../../docs/core_catalog/bindings/io.lm2#L785):**
 
   ```lm2
   io\input\sdl\GetJoystickProductForID(input_instance_id)
@@ -5806,19 +5806,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3524)
 
-  Источник: [SDL_joystick.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L322) · [SDL_joystick.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L339)
+  Источник: [SDL_joystick.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-322) · [Адаптер LMX: io.lm2:756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-756) · [SDL_joystick.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-339) · [Адаптер LMX: io.lm2:756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-756)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_29982f6cafcfc69d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickProductForID](https://wiki.libsdl.org/SDL3/SDL_GetJoystickProductForID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickProductVersion`](../../docs/core_catalog/bindings/io.lm2#L3277)
+- [`io\input\GetJoystickProductVersion`](../../docs/core_catalog/bindings/io.lm2#L3247)
 
   Получите версию продукта открытого джойстика, если она доступна.
 
   **Результат:** версию продукта выбранного джойстика или 0, если она недоступна.
 
-  **Форма вызова [`SDL_GetJoystickProductVersion`](../../docs/core_catalog/bindings/io.lm2#L3277):**
+  **Форма вызова [`SDL_GetJoystickProductVersion`](../../docs/core_catalog/bindings/io.lm2#L3247):**
 
   ```lm2
   io\input\sdl\GetJoystickProductVersion(input_joystick)
@@ -5839,19 +5839,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3629)
 
-  Источник: [SDL_joystick.h:893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L893) · [SDL_joystick.h:907](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L907)
+  Источник: [SDL_joystick.h:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-893) · [Адаптер LMX: io.lm2:3226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3226) · [SDL_joystick.h:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-907) · [Адаптер LMX: io.lm2:3226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3226)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_91de7357981f4899).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickProductVersion](https://wiki.libsdl.org/SDL3/SDL_GetJoystickProductVersion) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L783)
+- [`io\input\GetJoystickProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L793)
 
   Получите версию джойстика, если она доступна.
 
   **Результат:** версию продукта выбранного джойстика. При вызове с недопустимым instance_id эта function возвращает 0.
 
-  **Форма вызова [`SDL_GetJoystickProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L783):**
+  **Форма вызова [`SDL_GetJoystickProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L793):**
 
   ```lm2
   io\input\sdl\GetJoystickProductVersionForID(input_instance_id)
@@ -5873,19 +5873,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3543)
 
-  Источник: [SDL_joystick.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L341) · [SDL_joystick.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L358)
+  Источник: [SDL_joystick.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-341) · [Адаптер LMX: io.lm2:756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-756) · [SDL_joystick.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-358) · [Адаптер LMX: io.lm2:756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-756)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2876610c4ca4894e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickProductVersionForID](https://wiki.libsdl.org/SDL3/SDL_GetJoystickProductVersionForID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickProperties`](../../docs/core_catalog/bindings/io.lm2#L3252)
+- [`io\input\GetJoystickProperties`](../../docs/core_catalog/bindings/io.lm2#L3222)
 
   Получите свойства, связанные с джойстиком.
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickProperties`](../../docs/core_catalog/bindings/io.lm2#L3252):**
+  **Форма вызова [`SDL_GetJoystickProperties`](../../docs/core_catalog/bindings/io.lm2#L3222):**
 
   ```lm2
   io\input\sdl\GetJoystickProperties(input_joystick)
@@ -5912,19 +5912,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1944)
 
-  Источник: [SDL_joystick.c:1941](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1941) · [SDL_joystick.h:746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L746)
+  Источник: [SDL_joystick.c:1941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1941) · [SDL_joystick.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-746) · [Адаптер LMX: io.lm2:3215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3215)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d5dc73301a26505d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickProperties](https://wiki.libsdl.org/SDL3/SDL_GetJoystickProperties) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickSerial`](../../docs/core_catalog/bindings/io.lm2#L3311)
+- [`io\input\GetJoystickSerial`](../../docs/core_catalog/bindings/io.lm2#L3281)
 
   Получите серийный номер открытого джойстика, если таковой имеется.
 
   **Результат:** серийный номер выбранного джойстика или NULL, если он недоступен.
 
-  **Форма вызова [`SDL_GetJoystickSerial`](../../docs/core_catalog/bindings/io.lm2#L3311):**
+  **Форма вызова [`SDL_GetJoystickSerial`](../../docs/core_catalog/bindings/io.lm2#L3281):**
 
   ```lm2
   io\input\sdl\GetJoystickSerial(input_joystick)
@@ -5943,19 +5943,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3653)
 
-  Источник: [SDL_joystick.h:924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L924) · [SDL_joystick.h:937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L937)
+  Источник: [SDL_joystick.h:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-924) · [Адаптер LMX: io.lm2:3258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3258) · [SDL_joystick.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-937) · [Адаптер LMX: io.lm2:3258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3258)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_03a0efe22766d595).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickSerial](https://wiki.libsdl.org/SDL3/SDL_GetJoystickSerial) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickType`](../../docs/core_catalog/bindings/io.lm2#L3241)
+- [`io\input\GetJoystickType`](../../docs/core_catalog/bindings/io.lm2#L3211)
 
   Получить type открытого джойстика.
 
   **Результат:** SDL_JoystickType выбранного джойстика.
 
-  **Форма вызова [`SDL_GetJoystickType`](../../docs/core_catalog/bindings/io.lm2#L3241):**
+  **Форма вызова [`SDL_GetJoystickType`](../../docs/core_catalog/bindings/io.lm2#L3211):**
 
   ```lm2
   io\input\sdl\GetJoystickType(input_joystick)
@@ -5974,19 +5974,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3668)
 
-  Источник: [SDL_joystick.h:939](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L939) · [SDL_joystick.h:951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L951)
+  Источник: [SDL_joystick.h:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-939) · [Адаптер LMX: io.lm2:3204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3204) · [SDL_joystick.h:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-951) · [Адаптер LMX: io.lm2:3204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3204)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fecb2efbedfa4200).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickType](https://wiki.libsdl.org/SDL3/SDL_GetJoystickType) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickTypeForID`](../../docs/core_catalog/bindings/io.lm2#L742)
+- [`io\input\GetJoystickTypeForID`](../../docs/core_catalog/bindings/io.lm2#L752)
 
   Получите type джойстика, если он доступен.
 
   **Результат:** SDL_JoystickType выбранного джойстика. При вызове с недопустимым instance_id эта function возвращает `SDL_JOYSTICK_TYPE_UNKNOWN`.
 
-  **Форма вызова [`SDL_GetJoystickTypeForID`](../../docs/core_catalog/bindings/io.lm2#L742):**
+  **Форма вызова [`SDL_GetJoystickTypeForID`](../../docs/core_catalog/bindings/io.lm2#L752):**
 
   ```lm2
   io\input\sdl\GetJoystickTypeForID(input_instance_id)
@@ -6008,19 +6008,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3552)
 
-  Источник: [SDL_joystick.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L360) · [SDL_joystick.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L377)
+  Источник: [SDL_joystick.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-360) · [Адаптер LMX: io.lm2:744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-744) · [SDL_joystick.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-377) · [Адаптер LMX: io.lm2:744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-744)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e4220d07413e7df9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickTypeForID](https://wiki.libsdl.org/SDL3/SDL_GetJoystickTypeForID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickVendor`](../../docs/core_catalog/bindings/io.lm2#L3284)
+- [`io\input\GetJoystickVendor`](../../docs/core_catalog/bindings/io.lm2#L3254)
 
   Получите у поставщика USB ID открытого джойстика, если таковой имеется.
 
   **Результат:** поставщик USB ID выбранного джойстика или 0, если он недоступен.
 
-  **Форма вызова [`SDL_GetJoystickVendor`](../../docs/core_catalog/bindings/io.lm2#L3284):**
+  **Форма вызова [`SDL_GetJoystickVendor`](../../docs/core_catalog/bindings/io.lm2#L3254):**
 
   ```lm2
   io\input\sdl\GetJoystickVendor(input_joystick)
@@ -6041,19 +6041,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3583)
 
-  Источник: [SDL_joystick.h:861](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L861) · [SDL_joystick.h:875](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L875)
+  Источник: [SDL_joystick.h:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-861) · [Адаптер LMX: io.lm2:3226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3226) · [SDL_joystick.h:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-875) · [Адаптер LMX: io.lm2:3226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3226)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a852fb263630303b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickVendor](https://wiki.libsdl.org/SDL3/SDL_GetJoystickVendor) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetJoystickVendorForID`](../../docs/core_catalog/bindings/io.lm2#L791)
+- [`io\input\GetJoystickVendorForID`](../../docs/core_catalog/bindings/io.lm2#L801)
 
   Приобретите джойстик USB у поставщика ID, если таковой имеется.
 
   **Результат:** поставщик USB ID выбранного джойстика. При вызове с недопустимым instance_id эта function возвращает 0.
 
-  **Форма вызова [`SDL_GetJoystickVendorForID`](../../docs/core_catalog/bindings/io.lm2#L791):**
+  **Форма вызова [`SDL_GetJoystickVendorForID`](../../docs/core_catalog/bindings/io.lm2#L801):**
 
   ```lm2
   io\input\sdl\GetJoystickVendorForID(input_instance_id)
@@ -6075,19 +6075,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3505)
 
-  Источник: [SDL_joystick.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L303) · [SDL_joystick.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L320)
+  Источник: [SDL_joystick.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-303) · [Адаптер LMX: io.lm2:756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-756) · [SDL_joystick.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-320) · [Адаптер LMX: io.lm2:756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-756)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5b761b66e8ffee13).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetJoystickVendorForID](https://wiki.libsdl.org/SDL3/SDL_GetJoystickVendorForID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetNumJoystickAxes`](../../docs/core_catalog/bindings/io.lm2#L3330)
+- [`io\input\GetNumJoystickAxes`](../../docs/core_catalog/bindings/io.lm2#L3300)
 
   Получите количество элементов управления общей осью на джойстике.
 
   **Результат:** количество элементов управления осями/количество осей в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetNumJoystickAxes`](../../docs/core_catalog/bindings/io.lm2#L3330):**
+  **Форма вызова [`SDL_GetNumJoystickAxes`](../../docs/core_catalog/bindings/io.lm2#L3300):**
 
   ```lm2
   io\input\sdl\GetNumJoystickAxes(input_joystick)
@@ -6113,19 +6113,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1675)
 
-  Источник: [SDL_joystick.c:1672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1672) · [SDL_joystick.h:1000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1000)
+  Источник: [SDL_joystick.c:1672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1672) · [SDL_joystick.h:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1000) · [Адаптер LMX: io.lm2:3285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3285)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5938cd522dc608fe).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetNumJoystickAxes](https://wiki.libsdl.org/SDL3/SDL_GetNumJoystickAxes) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetRealGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2907)
+- [`io\input\GetRealGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2877)
 
   Получите type открытого геймпада, игнорируя любые переопределения сопоставления.
 
   **Результат:** type геймпада или SDL_GAMEPAD_TYPE_UNKNOWN, если он недоступен.
 
-  **Форма вызова [`SDL_GetRealGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2907):**
+  **Форма вызова [`SDL_GetRealGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2877):**
 
   ```lm2
   io\input\sdl\GetRealGamepadType(input_gamepad)
@@ -6144,19 +6144,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4032)
 
-  Источник: [SDL_gamepad.h:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L881) · [SDL_gamepad.h:894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L894)
+  Источник: [SDL_gamepad.h:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-881) · [Адаптер LMX: io.lm2:2863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2863) · [SDL_gamepad.h:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-894) · [Адаптер LMX: io.lm2:2863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2863)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f0edb0043a8111fc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetRealGamepadType](https://wiki.libsdl.org/SDL3/SDL_GetRealGamepadType) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetRealGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L730)
+- [`io\input\GetRealGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L740)
 
   Получите type геймпада, игнорируя любые переопределения сопоставления.
 
   **Результат:** type геймпада.
 
-  **Форма вызова [`SDL_GetRealGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L730):**
+  **Форма вызова [`SDL_GetRealGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L740):**
 
   ```lm2
   io\input\sdl\GetRealGamepadTypeForID(input_instance_id)
@@ -6179,19 +6179,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3167)
 
-  Источник: [SDL_gamepad.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L704) · [SDL_gamepad.h:720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L720)
+  Источник: [SDL_gamepad.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-704) · [Адаптер LMX: io.lm2:726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-726) · [SDL_gamepad.h:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-720) · [Адаптер LMX: io.lm2:726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-726)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_94ed8509d0675649).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetRealGamepadTypeForID](https://wiki.libsdl.org/SDL3/SDL_GetRealGamepadTypeForID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\SetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1996)
+- [`io\input\SetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1966)
 
   Установите index игрока открытого геймпада.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1996):**
+  **Форма вызова [`SDL_SetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1966):**
 
   ```lm2
   io\input\sdl\SetGamepadPlayerIndex(input_gamepad input_player_index)
@@ -6212,19 +6212,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4055)
 
-  Источник: [SDL_gamepad.c:4052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4052) · [SDL_gamepad.h:912](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L912)
+  Источник: [SDL_gamepad.c:4052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4052) · [SDL_gamepad.h:912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-912) · [Адаптер LMX: io.lm2:1956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1956)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3780d3a1e7ef9100).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetGamepadPlayerIndex](https://wiki.libsdl.org/SDL3/SDL_SetGamepadPlayerIndex) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\SetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2358)
+- [`io\input\SetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2328)
 
   Установите index игрока открытого джойстика.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2358):**
+  **Форма вызова [`SDL_SetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2328):**
 
   ```lm2
   io\input\sdl\SetJoystickPlayerIndex(input_joystick input_player_index)
@@ -6245,7 +6245,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:2030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2030)
 
-  Источник: [SDL_joystick.c:2027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L2027) · [SDL_joystick.h:825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L825)
+  Источник: [SDL_joystick.c:2027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2027) · [SDL_joystick.h:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-825) · [Адаптер LMX: io.lm2:2318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2318)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_600927a9c87561df).
 
@@ -6262,13 +6262,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 | `data`, `size` | Send*Effect читает описание эффекта из входного буфера на size байтов; формат зависит от устройства. |
 | `red`, `green`, `blue` | Входные компоненты LED от 0 до 255. |
 
-- [`io\input\IsJoystickHaptic`](../../docs/core_catalog/bindings/io.lm2#L3362)
+- [`io\input\IsJoystickHaptic`](../../docs/core_catalog/bindings/io.lm2#L3332)
 
   Запросите, есть ли у джойстика тактильные функции.
 
   **Результат:** true, если джойстик тактильный, или false, если нет.
 
-  **Форма вызова [`SDL_IsJoystickHaptic`](../../docs/core_catalog/bindings/io.lm2#L3362):**
+  **Форма вызова [`SDL_IsJoystickHaptic`](../../docs/core_catalog/bindings/io.lm2#L3332):**
 
   ```lm2
   io\input\sdl\IsJoystickHaptic(input_joystick)
@@ -6299,19 +6299,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_haptic.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-303)
 
-  Источник: [SDL_haptic.h:1080](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1080) · [SDL_haptic.h:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1090)
+  Источник: [SDL_haptic.h:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1080) · [Адаптер LMX: io.lm2:3325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3325) · [SDL_haptic.h:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1090) · [Адаптер LMX: io.lm2:3325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3325)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_38c0711c98c8cdf9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_IsJoystickHaptic](https://wiki.libsdl.org/SDL3/SDL_IsJoystickHaptic) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\OpenHapticFromJoystick`](../../docs/core_catalog/bindings/io.lm2#L3382)
+- [`io\input\OpenHapticFromJoystick`](../../docs/core_catalog/bindings/io.lm2#L3352)
 
   Откройте тактильное устройство для использования с джойстика.
 
   **Результат:** действительный идентификатор тактильного устройства в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenHapticFromJoystick`](../../docs/core_catalog/bindings/io.lm2#L3382):**
+  **Форма вызова [`SDL_OpenHapticFromJoystick`](../../docs/core_catalog/bindings/io.lm2#L3352):**
 
   ```lm2
   io\input\sdl\OpenHapticFromJoystick(input_joystick)
@@ -6333,19 +6333,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_haptic.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-324)
 
-  Источник: [SDL_haptic.h:1092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1092) · [SDL_haptic.h:1112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1112)
+  Источник: [SDL_haptic.h:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1092) · [Адаптер LMX: io.lm2:3344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3344) · [SDL_haptic.h:1112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1112) · [Адаптер LMX: io.lm2:3344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3344)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9bb58242c8fe1733).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_OpenHapticFromJoystick](https://wiki.libsdl.org/SDL3/SDL_OpenHapticFromJoystick) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\RumbleGamepad`](../../docs/core_catalog/bindings/io.lm2#L1947)
+- [`io\input\RumbleGamepad`](../../docs/core_catalog/bindings/io.lm2#L1917)
 
   Запустите эффект грохота на геймпаде.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RumbleGamepad`](../../docs/core_catalog/bindings/io.lm2#L1947):**
+  **Форма вызова [`SDL_RumbleGamepad`](../../docs/core_catalog/bindings/io.lm2#L1917):**
 
   ```lm2
   io\input\sdl\RumbleGamepad(input_gamepad input_low_frequency_rumble input_high_frequency_rumble input_duration_ms)
@@ -6366,19 +6366,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4263)
 
-  Источник: [SDL_gamepad.h:1514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1514) · [SDL_gamepad.h:1536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1536)
+  Источник: [SDL_gamepad.h:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1514) · [Адаптер LMX: io.lm2:1904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1904) · [SDL_gamepad.h:1536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1536) · [Адаптер LMX: io.lm2:1904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1904)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_133c339339da6643).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RumbleGamepad](https://wiki.libsdl.org/SDL3/SDL_RumbleGamepad) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\RumbleGamepadTriggers`](../../docs/core_catalog/bindings/io.lm2#L1930)
+- [`io\input\RumbleGamepadTriggers`](../../docs/core_catalog/bindings/io.lm2#L1900)
 
   Запустите эффект грохота в триггерах геймпада.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RumbleGamepadTriggers`](../../docs/core_catalog/bindings/io.lm2#L1930):**
+  **Форма вызова [`SDL_RumbleGamepadTriggers`](../../docs/core_catalog/bindings/io.lm2#L1900):**
 
   ```lm2
   io\input\sdl\RumbleGamepadTriggers(input_gamepad input_left_rumble input_right_rumble input_duration_ms)
@@ -6403,19 +6403,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4273)
 
-  Источник: [SDL_gamepad.h:1538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1538) · [SDL_gamepad.h:1566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1566)
+  Источник: [SDL_gamepad.h:1538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1538) · [Адаптер LMX: io.lm2:1887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1887) · [SDL_gamepad.h:1566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1566) · [Адаптер LMX: io.lm2:1887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1887)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff5f82670245eaa3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RumbleGamepadTriggers](https://wiki.libsdl.org/SDL3/SDL_RumbleGamepadTriggers) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\RumbleJoystick`](../../docs/core_catalog/bindings/io.lm2#L2269)
+- [`io\input\RumbleJoystick`](../../docs/core_catalog/bindings/io.lm2#L2239)
 
   Запустите эффект грохота.
 
   **Результат:** true или false, если этот джойстик не поддерживает функцию Rumble.
 
-  **Форма вызова [`SDL_RumbleJoystick`](../../docs/core_catalog/bindings/io.lm2#L2269):**
+  **Форма вызова [`SDL_RumbleJoystick`](../../docs/core_catalog/bindings/io.lm2#L2239):**
 
   ```lm2
   io\input\sdl\RumbleJoystick(input_joystick input_low_frequency_rumble input_high_frequency_rumble input_duration_ms)
@@ -6436,19 +6436,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:2045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2045)
 
-  Источник: [SDL_joystick.h:1238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1238) · [SDL_joystick.h:1259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1259)
+  Источник: [SDL_joystick.h:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1238) · [Адаптер LMX: io.lm2:2226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2226) · [SDL_joystick.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1259) · [Адаптер LMX: io.lm2:2226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2226)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a0975cf82240c5c7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RumbleJoystick](https://wiki.libsdl.org/SDL3/SDL_RumbleJoystick) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\RumbleJoystickTriggers`](../../docs/core_catalog/bindings/io.lm2#L2252)
+- [`io\input\RumbleJoystickTriggers`](../../docs/core_catalog/bindings/io.lm2#L2222)
 
   Запустите эффект грохота в триггерах джойстика.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RumbleJoystickTriggers`](../../docs/core_catalog/bindings/io.lm2#L2252):**
+  **Форма вызова [`SDL_RumbleJoystickTriggers`](../../docs/core_catalog/bindings/io.lm2#L2222):**
 
   ```lm2
   io\input\sdl\RumbleJoystickTriggers(input_joystick input_left_rumble input_right_rumble input_duration_ms)
@@ -6473,19 +6473,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:2089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2089)
 
-  Источник: [SDL_joystick.h:1261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1261) · [SDL_joystick.h:1290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1290)
+  Источник: [SDL_joystick.h:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1261) · [Адаптер LMX: io.lm2:2209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2209) · [SDL_joystick.h:1290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1290) · [Адаптер LMX: io.lm2:2209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2209)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_13974f2aa8917344).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RumbleJoystickTriggers](https://wiki.libsdl.org/SDL3/SDL_RumbleJoystickTriggers) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\SendGamepadEffect`](../../docs/core_catalog/bindings/io.lm2#L1981)
+- [`io\input\SendGamepadEffect`](../../docs/core_catalog/bindings/io.lm2#L1951)
 
   Отправьте packet эффектов, специфичный для геймпада.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SendGamepadEffect`](../../docs/core_catalog/bindings/io.lm2#L1981):**
+  **Форма вызова [`SDL_SendGamepadEffect`](../../docs/core_catalog/bindings/io.lm2#L1951):**
 
   ```lm2
   io\input\sdl\SendGamepadEffect(input_gamepad input_data input_size)
@@ -6502,19 +6502,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4293)
 
-  Источник: [SDL_gamepad.h:1590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1590) · [SDL_gamepad.h:1603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1603)
+  Источник: [SDL_gamepad.h:1590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1590) · [Адаптер LMX: io.lm2:1940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1940) · [SDL_gamepad.h:1603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1603) · [Адаптер LMX: io.lm2:1940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1940)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f422bde2c52a61ce).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SendGamepadEffect](https://wiki.libsdl.org/SDL3/SDL_SendGamepadEffect) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\SendJoystickEffect`](../../docs/core_catalog/bindings/io.lm2#L2303)
+- [`io\input\SendJoystickEffect`](../../docs/core_catalog/bindings/io.lm2#L2273)
 
   Отправьте packet эффектов, специфичный для джойстика.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SendJoystickEffect`](../../docs/core_catalog/bindings/io.lm2#L2303):**
+  **Форма вызова [`SDL_SendJoystickEffect`](../../docs/core_catalog/bindings/io.lm2#L2273):**
 
   ```lm2
   io\input\sdl\SendJoystickEffect(input_joystick input_data input_size)
@@ -6531,19 +6531,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:2160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2160)
 
-  Источник: [SDL_joystick.h:1314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1314) · [SDL_joystick.h:1327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1327)
+  Источник: [SDL_joystick.h:1314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1314) · [Адаптер LMX: io.lm2:2262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2262) · [SDL_joystick.h:1327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1327) · [Адаптер LMX: io.lm2:2262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2262)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e5c220499288a176).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SendJoystickEffect](https://wiki.libsdl.org/SDL3/SDL_SendJoystickEffect) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\SetGamepadLED`](../../docs/core_catalog/bindings/io.lm2#L1965)
+- [`io\input\SetGamepadLED`](../../docs/core_catalog/bindings/io.lm2#L1935)
 
   Обновите цвет LED геймпада.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetGamepadLED`](../../docs/core_catalog/bindings/io.lm2#L1965):**
+  **Форма вызова [`SDL_SetGamepadLED`](../../docs/core_catalog/bindings/io.lm2#L1935):**
 
   ```lm2
   io\input\sdl\SetGamepadLED(input_gamepad input_red input_green input_blue)
@@ -6564,19 +6564,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4283)
 
-  Источник: [SDL_gamepad.h:1568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1568) · [SDL_gamepad.h:1588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1588)
+  Источник: [SDL_gamepad.h:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1568) · [Адаптер LMX: io.lm2:1922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1922) · [SDL_gamepad.h:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1588) · [Адаптер LMX: io.lm2:1922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1922)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5bc03635a40680af).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetGamepadLED](https://wiki.libsdl.org/SDL3/SDL_SetGamepadLED) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\SetJoystickLED`](../../docs/core_catalog/bindings/io.lm2#L2287)
+- [`io\input\SetJoystickLED`](../../docs/core_catalog/bindings/io.lm2#L2257)
 
   Обновите цвет LED джойстика.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetJoystickLED`](../../docs/core_catalog/bindings/io.lm2#L2287):**
+  **Форма вызова [`SDL_SetJoystickLED`](../../docs/core_catalog/bindings/io.lm2#L2257):**
 
   ```lm2
   io\input\sdl\SetJoystickLED(input_joystick input_red input_green input_blue)
@@ -6597,7 +6597,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:2129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2129)
 
-  Источник: [SDL_joystick.h:1292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1292) · [SDL_joystick.h:1312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1312)
+  Источник: [SDL_joystick.h:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1292) · [Адаптер LMX: io.lm2:2244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2244) · [SDL_joystick.h:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1312) · [Адаптер LMX: io.lm2:2244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2244)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_81e79a5898f90c5d).
 
@@ -6609,13 +6609,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
 Instance_id — SDL_JoystickID устройства; Open возвращает открытый gamepad или joystick для следующих операций.
 
-- [`io\input\OpenGamepad`](../../docs/core_catalog/bindings/io.lm2#L890)
+- [`io\input\OpenGamepad`](../../docs/core_catalog/bindings/io.lm2#L900)
 
   Откройте геймпад для использования.
 
   **Результат:** идентификатор геймпада или NULL, если произошла ошибка; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenGamepad`](../../docs/core_catalog/bindings/io.lm2#L890):**
+  **Форма вызова [`SDL_OpenGamepad`](../../docs/core_catalog/bindings/io.lm2#L900):**
 
   ```lm2
   io\input\sdl\OpenGamepad(input_instance_id)
@@ -6651,19 +6651,19 @@ Instance_id — SDL_JoystickID устройства; Open возвращает �
 
   **Реализация C:** [SDL_gamepad.c:3326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3326)
 
-  Источник: [SDL_gamepad.c:3321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3321) · [SDL_gamepad.h:740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L740)
+  Источник: [SDL_gamepad.c:3321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3321) · [SDL_gamepad.h:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-740) · [Адаптер LMX: io.lm2:885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-885)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_af464113b3c0a0a6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Игровой контроллер](https://ru.wikipedia.org/wiki/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%BB%D0%B5%D1%80) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_OpenGamepad](https://wiki.libsdl.org/SDL3/SDL_OpenGamepad) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\OpenJoystick`](../../docs/core_catalog/bindings/io.lm2#L909)
+- [`io\input\OpenJoystick`](../../docs/core_catalog/bindings/io.lm2#L919)
 
   Откройте джойстик для использования.
 
   **Результат:** идентификатор джойстика или NULL в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenJoystick`](../../docs/core_catalog/bindings/io.lm2#L909):**
+  **Форма вызова [`SDL_OpenJoystick`](../../docs/core_catalog/bindings/io.lm2#L919):**
 
   ```lm2
   io\input\sdl\OpenJoystick(input_instance_id)
@@ -6688,7 +6688,7 @@ Instance_id — SDL_JoystickID устройства; Open возвращает �
 
   **Реализация C:** [SDL_joystick.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1330)
 
-  Источник: [SDL_joystick.c:1323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1323) · [SDL_joystick.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L379)
+  Источник: [SDL_joystick.c:1323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1323) · [SDL_joystick.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-379) · [Адаптер LMX: io.lm2:904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-904)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3aea13bbcf7d101f).
 
@@ -6700,11 +6700,11 @@ Instance_id — SDL_JoystickID устройства; Open возвращает �
 
 Enabled включает или выключает события gamepad либо joystick.
 
-- [`io\input\SetGamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2653)
+- [`io\input\SetGamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2623)
 
   Установите состояние обработки событий геймпада.
 
-  **Форма вызова [`SDL_SetGamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2653):**
+  **Форма вызова [`SDL_SetGamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2623):**
 
   ```lm2
   io\input\sdl\SetGamepadEventsEnabled(input_enabled)
@@ -6739,17 +6739,17 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_gamepad.c:4476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4476)
 
-  Источник: [SDL_gamepad.h:1092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1092) · [SDL_gamepad.h:1107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1107)
+  Источник: [SDL_gamepad.h:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1092) · [Адаптер LMX: io.lm2:2618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2618) · [SDL_gamepad.h:1107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1107) · [Адаптер LMX: io.lm2:2618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2618)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0c671e049c82e9ff).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetGamepadEventsEnabled](https://wiki.libsdl.org/SDL3/SDL_SetGamepadEventsEnabled) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\SetJoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2659)
+- [`io\input\SetJoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2629)
 
   Установите состояние обработки событий джойстика.
 
-  **Форма вызова [`SDL_SetJoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2659):**
+  **Форма вызова [`SDL_SetJoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2629):**
 
   ```lm2
   io\input\sdl\SetJoystickEventsEnabled(input_enabled)
@@ -6771,7 +6771,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_joystick.c:2837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2837)
 
-  Источник: [SDL_joystick.h:1081](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1081) · [SDL_joystick.h:1097](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1097)
+  Источник: [SDL_joystick.h:1081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1081) · [Адаптер LMX: io.lm2:2618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2618) · [SDL_joystick.h:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1097) · [Адаптер LMX: io.lm2:2618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2618)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_28a219371b774ad7).
 
@@ -6788,13 +6788,13 @@ Enabled включает или выключает события gamepad либ
 | `touchID` | Сенсорное устройство для запроса имени, типа или текущих контактов. |
 | `count` | Выходное число устройств или пальцев в возвращённом массиве. |
 
-- [`io\input\GetPenDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1070)
+- [`io\input\GetPenDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1080)
 
   Получите type устройства данного пера.
 
   **Результат:** type устройства данного пера или SDL_PEN_DEVICE_TYPE_INVALID в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetPenDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1070):**
+  **Форма вызова [`SDL_GetPenDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1080):**
 
   ```lm2
   io\input\sdl\GetPenDeviceType(input_instance_id)
@@ -6828,19 +6828,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_pen.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_pen.c&lang=ru#line-231)
 
-  Источник: [SDL_pen.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pen.h#L175) · [SDL_pen.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pen.h#L189)
+  Источник: [SDL_pen.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_pen.h&lang=ru#line-175) · [Адаптер LMX: io.lm2:1072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1072) · [SDL_pen.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_pen.h&lang=ru#line-189) · [Адаптер LMX: io.lm2:1072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1072)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f884441ba237fe30).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetPenDeviceType](https://wiki.libsdl.org/SDL3/SDL_GetPenDeviceType) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetTouchDeviceName`](../../docs/core_catalog/bindings/io.lm2#L1208)
+- [`io\input\GetTouchDeviceName`](../../docs/core_catalog/bindings/io.lm2#L1218)
 
   Получите имя сенсорного устройства, сообщенное драйвером.
 
   **Результат:** коснитесь имени устройства или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetTouchDeviceName`](../../docs/core_catalog/bindings/io.lm2#L1208):**
+  **Форма вызова [`SDL_GetTouchDeviceName`](../../docs/core_catalog/bindings/io.lm2#L1218):**
 
   ```lm2
   io\input\sdl\GetTouchDeviceName(input_touchID)
@@ -6855,19 +6855,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_touch.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=ru#line-148)
 
-  Источник: [SDL_touch.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L142) · [SDL_touch.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L151)
+  Источник: [SDL_touch.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-142) · [Адаптер LMX: io.lm2:1211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1211) · [SDL_touch.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-151) · [Адаптер LMX: io.lm2:1211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1211)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c1a71271f71b8bf9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сенсорный экран](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BD%D1%81%D0%BE%D1%80%D0%BD%D1%8B%D0%B9_%D1%8D%D0%BA%D1%80%D0%B0%D0%BD) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetTouchDeviceName](https://wiki.libsdl.org/SDL3/SDL_GetTouchDeviceName) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetTouchDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1197)
+- [`io\input\GetTouchDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1207)
 
   Получить type данного сенсорного устройства.
 
   **Результат:** type сенсорного устройства.
 
-  **Форма вызова [`SDL_GetTouchDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1197):**
+  **Форма вызова [`SDL_GetTouchDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1207):**
 
   ```lm2
   io\input\sdl\GetTouchDeviceType(input_touchID)
@@ -6882,19 +6882,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_touch.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=ru#line-164)
 
-  Источник: [SDL_touch.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L153) · [SDL_touch.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L161)
+  Источник: [SDL_touch.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-153) · [Адаптер LMX: io.lm2:1200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1200) · [SDL_touch.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-161) · [Адаптер LMX: io.lm2:1200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1200)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_78c6b92fdee32699).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сенсорный экран](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BD%D1%81%D0%BE%D1%80%D0%BD%D1%8B%D0%B9_%D1%8D%D0%BA%D1%80%D0%B0%D0%BD) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetTouchDeviceType](https://wiki.libsdl.org/SDL3/SDL_GetTouchDeviceType) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetTouchDevices`](../../docs/core_catalog/bindings/io.lm2#L3565)
+- [`io\input\GetTouchDevices`](../../docs/core_catalog/bindings/io.lm2#L3535)
 
   Получите список зарегистрированных сенсорных устройств.
 
   **Результат:** Array ID touch device, завершающийся 0, либо NULL при ошибке; для подробностей вызовите SDL_GetError(). Когда array больше не нужен, освободите его с помощью SDL_free().
 
-  **Форма вызова [`SDL_GetTouchDevices`](../../docs/core_catalog/bindings/io.lm2#L3565):**
+  **Форма вызова [`SDL_GetTouchDevices`](../../docs/core_catalog/bindings/io.lm2#L3535):**
 
   ```lm2
   io\input\sdl\GetTouchDevices(input_count)
@@ -6913,19 +6913,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_touch.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=ru#line-86)
 
-  Источник: [SDL_touch.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L125) · [SDL_touch.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L140)
+  Источник: [SDL_touch.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-125) · [Адаптер LMX: io.lm2:3527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3527) · [SDL_touch.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-140) · [Адаптер LMX: io.lm2:3527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_511c2baf8f868b93).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сенсорный экран](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BD%D1%81%D0%BE%D1%80%D0%BD%D1%8B%D0%B9_%D1%8D%D0%BA%D1%80%D0%B0%D0%BD) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetTouchDevices](https://wiki.libsdl.org/SDL3/SDL_GetTouchDevices) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetTouchFingers`](../../docs/core_catalog/bindings/io.lm2#L1675)
+- [`io\input\GetTouchFingers`](../../docs/core_catalog/bindings/io.lm2#L1645)
 
   Получите список активных пальцев для данного сенсорного устройства.
 
   **Результат:** завершенный array pointer NULL SDL_Finger или NULL в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова [`SDL_GetTouchFingers`](../../docs/core_catalog/bindings/io.lm2#L1675):**
+  **Форма вызова [`SDL_GetTouchFingers`](../../docs/core_catalog/bindings/io.lm2#L1645):**
 
   ```lm2
   io\input\sdl\GetTouchFingers(input_touchID input_count)
@@ -6940,19 +6940,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_touch.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=ru#line-204)
 
-  Источник: [SDL_touch.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L163) · [SDL_touch.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L176)
+  Источник: [SDL_touch.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-163) · [Адаптер LMX: io.lm2:1635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1635) · [SDL_touch.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-176) · [Адаптер LMX: io.lm2:1635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1635)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dea12a31209940d8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сенсорный экран](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BD%D1%81%D0%BE%D1%80%D0%BD%D1%8B%D0%B9_%D1%8D%D0%BA%D1%80%D0%B0%D0%BD) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetTouchFingers](https://wiki.libsdl.org/SDL3/SDL_GetTouchFingers) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\OpenHaptic`](../../docs/core_catalog/bindings/io.lm2#L652)
+- [`io\input\OpenHaptic`](../../docs/core_catalog/bindings/io.lm2#L662)
 
   Откройте тактильное устройство для использования.
 
   **Результат:** идентификатор устройства или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenHaptic`](../../docs/core_catalog/bindings/io.lm2#L652):**
+  **Форма вызова [`SDL_OpenHaptic`](../../docs/core_catalog/bindings/io.lm2#L662):**
 
   ```lm2
   io\input\sdl\OpenHaptic(input_instance_id)
@@ -6978,7 +6978,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-190)
 
-  Источник: [SDL_haptic.h:994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L994) · [SDL_haptic.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1017)
+  Источник: [SDL_haptic.h:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-994) · [Адаптер LMX: io.lm2:647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-647) · [SDL_haptic.h:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1017) · [Адаптер LMX: io.lm2:647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-647)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_24091b89c578805d).
 
@@ -6999,11 +6999,11 @@ Enabled включает или выключает события gamepad либ
 | `autocenter`, `gain` | Уровень автоматического центрирования и общий коэффициент усиления в процентах, от 0 до 100. |
 | `count` | Выходная длина списка ID, возвращённого GetHaptics. |
 
-- [`io\input\CloseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3193)
+- [`io\input\CloseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3163)
 
   Закройте тактильное устройство, ранее открытое с помощью SDL_OpenHaptic().
 
-  **Форма вызова [`SDL_CloseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3193):**
+  **Форма вызова [`SDL_CloseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3163):**
 
   ```lm2
   io\input\sdl\CloseHaptic(input_haptic)
@@ -7020,19 +7020,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-419)
 
-  Источник: [SDL_haptic.h:1114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1114) · [SDL_haptic.h:1123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1123)
+  Источник: [SDL_haptic.h:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1114) · [Адаптер LMX: io.lm2:3158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3158) · [SDL_haptic.h:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1123) · [Адаптер LMX: io.lm2:3158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_285392b2b96301fc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CloseHaptic](https://wiki.libsdl.org/SDL3/SDL_CloseHaptic) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\CreateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2187)
+- [`io\input\CreateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2157)
 
   Создайте новый тактильный эффект на указанном устройстве.
 
   **Результат:** ID — эффект в случае успеха или -1 — в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2187):**
+  **Форма вызова [`SDL_CreateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2157):**
 
   ```lm2
   io\input\sdl\CreateHapticEffect(input_haptic input_effect)
@@ -7051,17 +7051,17 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-525)
 
-  Источник: [SDL_haptic.h:1201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1201) · [SDL_haptic.h:1216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1216)
+  Источник: [SDL_haptic.h:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1201) · [Адаптер LMX: io.lm2:2147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2147) · [SDL_haptic.h:1216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1216) · [Адаптер LMX: io.lm2:2147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2147)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a75d9d2771bfaf47).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CreateHapticEffect](https://wiki.libsdl.org/SDL3/SDL_CreateHapticEffect) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\DestroyHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2097)
+- [`io\input\DestroyHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2067)
 
   Уничтожьте тактильный эффект на устройстве.
 
-  **Форма вызова [`SDL_DestroyHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2097):**
+  **Форма вызова [`SDL_DestroyHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2067):**
 
   ```lm2
   io\input\sdl\DestroyHapticEffect(input_haptic input_effect)
@@ -7080,19 +7080,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-653)
 
-  Источник: [SDL_haptic.h:1279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1279) · [SDL_haptic.h:1292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1292)
+  Источник: [SDL_haptic.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1279) · [Адаптер LMX: io.lm2:2060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2060) · [SDL_haptic.h:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1292) · [Адаптер LMX: io.lm2:2060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2060)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_67711fe8d7e2826f).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_DestroyHapticEffect](https://wiki.libsdl.org/SDL3/SDL_DestroyHapticEffect) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetHapticEffectStatus`](../../docs/core_catalog/bindings/io.lm2#L2078)
+- [`io\input\GetHapticEffectStatus`](../../docs/core_catalog/bindings/io.lm2#L2048)
 
   Получите статус текущего эффекта на указанном тактильном устройстве.
 
   **Результат:** true, если он играет, false, если он не воспроизводится или тактильный статус не поддерживается.
 
-  **Форма вызова [`SDL_GetHapticEffectStatus`](../../docs/core_catalog/bindings/io.lm2#L2078):**
+  **Форма вызова [`SDL_GetHapticEffectStatus`](../../docs/core_catalog/bindings/io.lm2#L2048):**
 
   ```lm2
   io\input\sdl\GetHapticEffectStatus(input_haptic input_effect)
@@ -7111,19 +7111,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-676)
 
-  Источник: [SDL_haptic.h:1294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1294) · [SDL_haptic.h:1308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1308)
+  Источник: [SDL_haptic.h:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1294) · [Адаптер LMX: io.lm2:2039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2039) · [SDL_haptic.h:1308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1308) · [Адаптер LMX: io.lm2:2039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2039)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d7d2ea2a93ab7a06).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetHapticEffectStatus](https://wiki.libsdl.org/SDL3/SDL_GetHapticEffectStatus) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetHapticFeatures`](../../docs/core_catalog/bindings/io.lm2#L3099)
+- [`io\input\GetHapticFeatures`](../../docs/core_catalog/bindings/io.lm2#L3069)
 
   Получите побитовую информацию о поддерживаемых функциях тактильного устройства.
 
   **Результат:** список поддерживаемых тактильных функций в поразрядном виде (OR) или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetHapticFeatures`](../../docs/core_catalog/bindings/io.lm2#L3099):**
+  **Форма вызова [`SDL_GetHapticFeatures`](../../docs/core_catalog/bindings/io.lm2#L3069):**
 
   ```lm2
   io\input\sdl\GetHapticFeatures(input_haptic)
@@ -7141,19 +7141,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-497)
 
-  Источник: [SDL_haptic.h:1159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1159) · [SDL_haptic.h:1171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1171)
+  Источник: [SDL_haptic.h:1159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1159) · [Адаптер LMX: io.lm2:3061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3061) · [SDL_haptic.h:1171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1171) · [Адаптер LMX: io.lm2:3061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3061)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0ab5db84d8b5c7da).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetHapticFeatures](https://wiki.libsdl.org/SDL3/SDL_GetHapticFeatures) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetHapticFromID`](../../docs/core_catalog/bindings/io.lm2#L645)
+- [`io\input\GetHapticFromID`](../../docs/core_catalog/bindings/io.lm2#L655)
 
   Получите SDL_Haptic, связанный с instance ID, если он был открыт.
 
   **Результат:** SDL_Haptic в случае успеха или NULL в случае неудачи или если он еще не был открыт; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetHapticFromID`](../../docs/core_catalog/bindings/io.lm2#L645):**
+  **Форма вызова [`SDL_GetHapticFromID`](../../docs/core_catalog/bindings/io.lm2#L655):**
 
   ```lm2
   io\input\sdl\GetHapticFromID(input_instance_id)
@@ -7168,19 +7168,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-255)
 
-  Источник: [SDL_haptic.h:1020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1020) · [SDL_haptic.h:1029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1029)
+  Источник: [SDL_haptic.h:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1020) · [Адаптер LMX: io.lm2:647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-647) · [SDL_haptic.h:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1029) · [Адаптер LMX: io.lm2:647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-647)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_48c2248d54691fbb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetHapticFromID](https://wiki.libsdl.org/SDL3/SDL_GetHapticFromID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetHapticID`](../../docs/core_catalog/bindings/io.lm2#L3087)
+- [`io\input\GetHapticID`](../../docs/core_catalog/bindings/io.lm2#L3057)
 
   Получите instance ID открытого тактильного устройства.
 
   **Результат:** instance ID указанного тактильного устройства в случае успеха или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetHapticID`](../../docs/core_catalog/bindings/io.lm2#L3087):**
+  **Форма вызова [`SDL_GetHapticID`](../../docs/core_catalog/bindings/io.lm2#L3057):**
 
   ```lm2
   io\input\sdl\GetHapticID(input_haptic)
@@ -7195,19 +7195,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-267)
 
-  Источник: [SDL_haptic.h:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1031) · [SDL_haptic.h:1040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1040)
+  Источник: [SDL_haptic.h:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1031) · [Адаптер LMX: io.lm2:3049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3049) · [SDL_haptic.h:1040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1040) · [Адаптер LMX: io.lm2:3049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3049)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_64c10fdf0df8a7d1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetHapticID](https://wiki.libsdl.org/SDL3/SDL_GetHapticID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetHapticName`](../../docs/core_catalog/bindings/io.lm2#L3111)
+- [`io\input\GetHapticName`](../../docs/core_catalog/bindings/io.lm2#L3081)
 
   Получите имя тактильного устройства, зависящее от реализации.
 
   **Результат:** имя выбранного тактильного устройства. Если имя не найдено, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetHapticName`](../../docs/core_catalog/bindings/io.lm2#L3111):**
+  **Форма вызова [`SDL_GetHapticName`](../../docs/core_catalog/bindings/io.lm2#L3081):**
 
   ```lm2
   io\input\sdl\GetHapticName(input_haptic)
@@ -7224,19 +7224,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-274)
 
-  Источник: [SDL_haptic.h:1042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1042) · [SDL_haptic.h:1054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1054)
+  Источник: [SDL_haptic.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1042) · [Адаптер LMX: io.lm2:3073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3073) · [SDL_haptic.h:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1054) · [Адаптер LMX: io.lm2:3073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3073)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_65b5745b1b38b5cb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetHapticName](https://wiki.libsdl.org/SDL3/SDL_GetHapticName) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetHapticNameForID`](../../docs/core_catalog/bindings/io.lm2#L633)
+- [`io\input\GetHapticNameForID`](../../docs/core_catalog/bindings/io.lm2#L643)
 
   Получите имя тактильного устройства, зависящее от реализации.
 
   **Результат:** имя выбранного тактильного устройства. Если имя не найдено, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetHapticNameForID`](../../docs/core_catalog/bindings/io.lm2#L633):**
+  **Форма вызова [`SDL_GetHapticNameForID`](../../docs/core_catalog/bindings/io.lm2#L643):**
 
   ```lm2
   io\input\sdl\GetHapticNameForID(input_instance_id)
@@ -7256,19 +7256,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-179)
 
-  Источник: [SDL_haptic.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L977) · [SDL_haptic.h:992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L992)
+  Источник: [SDL_haptic.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-977) · [Адаптер LMX: io.lm2:635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-635) · [SDL_haptic.h:992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-992) · [Адаптер LMX: io.lm2:635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-635)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_694784dcc4a04800).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetHapticNameForID](https://wiki.libsdl.org/SDL3/SDL_GetHapticNameForID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetHaptics`](../../docs/core_catalog/bindings/io.lm2#L3509)
+- [`io\input\GetHaptics`](../../docs/core_catalog/bindings/io.lm2#L3479)
 
   Получите список подключенных в данный момент тактильных устройств.
 
   **Результат:** array ID instance haptic devices, завершающийся 0, либо NULL при ошибке; дополнительные сведения можно получить вызовом SDL_GetError(). Когда array больше не нужен, его следует освободить через SDL_free().
 
-  **Форма вызова [`SDL_GetHaptics`](../../docs/core_catalog/bindings/io.lm2#L3509):**
+  **Форма вызова [`SDL_GetHaptics`](../../docs/core_catalog/bindings/io.lm2#L3479):**
 
   ```lm2
   io\input\sdl\GetHaptics(input_count)
@@ -7285,19 +7285,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-150)
 
-  Источник: [SDL_haptic.h:962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L962) · [SDL_haptic.h:975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L975)
+  Источник: [SDL_haptic.h:962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-962) · [Адаптер LMX: io.lm2:3471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3471) · [SDL_haptic.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-975) · [Адаптер LMX: io.lm2:3471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3471)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9931ee5c750dd881).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetHaptics](https://wiki.libsdl.org/SDL3/SDL_GetHaptics) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetMaxHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3123)
+- [`io\input\GetMaxHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3093)
 
   Получите количество эффектов, которые может сохранить тактильное устройство.
 
   **Результат:** количество эффектов, которые тактильное устройство может сохранить, или отрицательный error code в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetMaxHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3123):**
+  **Форма вызова [`SDL_GetMaxHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3093):**
 
   ```lm2
   io\input\sdl\GetMaxHapticEffects(input_haptic)
@@ -7317,19 +7317,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-483)
 
-  Источник: [SDL_haptic.h:1125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1125) · [SDL_haptic.h:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1141)
+  Источник: [SDL_haptic.h:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1125) · [Адаптер LMX: io.lm2:3085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3085) · [SDL_haptic.h:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1141) · [Адаптер LMX: io.lm2:3085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3085)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0555cbb375441985).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetMaxHapticEffects](https://wiki.libsdl.org/SDL3/SDL_GetMaxHapticEffects) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetMaxHapticEffectsPlaying`](../../docs/core_catalog/bindings/io.lm2#L3131)
+- [`io\input\GetMaxHapticEffectsPlaying`](../../docs/core_catalog/bindings/io.lm2#L3101)
 
   Получите количество эффектов, которые тактильное устройство может воспроизводить одновременно.
 
   **Результат:** количество эффектов, которые тактильное устройство может воспроизводить одновременно, или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetMaxHapticEffectsPlaying`](../../docs/core_catalog/bindings/io.lm2#L3131):**
+  **Форма вызова [`SDL_GetMaxHapticEffectsPlaying`](../../docs/core_catalog/bindings/io.lm2#L3101):**
 
   ```lm2
   io\input\sdl\GetMaxHapticEffectsPlaying(input_haptic)
@@ -7349,19 +7349,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-490)
 
-  Источник: [SDL_haptic.h:1143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1143) · [SDL_haptic.h:1157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1157)
+  Источник: [SDL_haptic.h:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1143) · [Адаптер LMX: io.lm2:3085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3085) · [SDL_haptic.h:1157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1157) · [Адаптер LMX: io.lm2:3085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3085)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6cb1713200dacae8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetMaxHapticEffectsPlaying](https://wiki.libsdl.org/SDL3/SDL_GetMaxHapticEffectsPlaying) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetNumHapticAxes`](../../docs/core_catalog/bindings/io.lm2#L3138)
+- [`io\input\GetNumHapticAxes`](../../docs/core_catalog/bindings/io.lm2#L3108)
 
   Получите количество тактильных осей, которые имеет устройство.
 
   **Результат:** количество осей в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetNumHapticAxes`](../../docs/core_catalog/bindings/io.lm2#L3138):**
+  **Форма вызова [`SDL_GetNumHapticAxes`](../../docs/core_catalog/bindings/io.lm2#L3108):**
 
   ```lm2
   io\input\sdl\GetNumHapticAxes(input_haptic)
@@ -7391,19 +7391,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-504)
 
-  Источник: [SDL_haptic.h:1173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1173) · [SDL_haptic.h:1185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1185)
+  Источник: [SDL_haptic.h:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1173) · [Адаптер LMX: io.lm2:3085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3085) · [SDL_haptic.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1185) · [Адаптер LMX: io.lm2:3085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3085)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_593e02531011d9ea).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetNumHapticAxes](https://wiki.libsdl.org/SDL3/SDL_GetNumHapticAxes) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\HapticEffectSupported`](../../docs/core_catalog/bindings/io.lm2#L2200)
+- [`io\input\HapticEffectSupported`](../../docs/core_catalog/bindings/io.lm2#L2170)
 
   Проверьте, поддерживается ли эффект тактильным устройством.
 
   **Результат:** true, если эффект поддерживается, или false, если нет.
 
-  **Форма вызова [`SDL_HapticEffectSupported`](../../docs/core_catalog/bindings/io.lm2#L2200):**
+  **Форма вызова [`SDL_HapticEffectSupported`](../../docs/core_catalog/bindings/io.lm2#L2170):**
 
   ```lm2
   io\input\sdl\HapticEffectSupported(input_haptic input_effect)
@@ -7421,19 +7421,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-511)
 
-  Источник: [SDL_haptic.h:1187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1187) · [SDL_haptic.h:1199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1199)
+  Источник: [SDL_haptic.h:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1187) · [Адаптер LMX: io.lm2:2161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2161) · [SDL_haptic.h:1199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1199) · [Адаптер LMX: io.lm2:2161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2161)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3f23f865b408f231).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HapticEffectSupported](https://wiki.libsdl.org/SDL3/SDL_HapticEffectSupported) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\HapticRumbleSupported`](../../docs/core_catalog/bindings/io.lm2#L3149)
+- [`io\input\HapticRumbleSupported`](../../docs/core_catalog/bindings/io.lm2#L3119)
 
   Проверьте, поддерживается ли вибрация на тактильном устройстве.
 
   **Результат:** true, если эффект поддерживается, или false, если нет.
 
-  **Форма вызова [`SDL_HapticRumbleSupported`](../../docs/core_catalog/bindings/io.lm2#L3149):**
+  **Форма вызова [`SDL_HapticRumbleSupported`](../../docs/core_catalog/bindings/io.lm2#L3119):**
 
   ```lm2
   io\input\sdl\HapticRumbleSupported(input_haptic)
@@ -7450,19 +7450,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-809)
 
-  Источник: [SDL_haptic.h:1399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1399) · [SDL_haptic.h:1409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1409)
+  Источник: [SDL_haptic.h:1399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1399) · [Адаптер LMX: io.lm2:3112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3112) · [SDL_haptic.h:1409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1409) · [Адаптер LMX: io.lm2:3112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3112)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_137e73cd06c206eb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HapticRumbleSupported](https://wiki.libsdl.org/SDL3/SDL_HapticRumbleSupported) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\InitHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3156)
+- [`io\input\InitHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3126)
 
   Инициализируйте тактильное устройство для простого воспроизведения грохота.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_InitHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3156):**
+  **Форма вызова [`SDL_InitHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3126):**
 
   ```lm2
   io\input\sdl\InitHapticRumble(input_haptic)
@@ -7481,19 +7481,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-817)
 
-  Источник: [SDL_haptic.h:1411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1411) · [SDL_haptic.h:1424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1424)
+  Источник: [SDL_haptic.h:1411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1411) · [Адаптер LMX: io.lm2:3112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3112) · [SDL_haptic.h:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1424) · [Адаптер LMX: io.lm2:3112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3112)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_580111508b3dddfb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_InitHapticRumble](https://wiki.libsdl.org/SDL3/SDL_InitHapticRumble) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\PauseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3163)
+- [`io\input\PauseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3133)
 
   Приостановите тактильное устройство.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_PauseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3163):**
+  **Форма вызова [`SDL_PauseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3133):**
 
   ```lm2
   io\input\sdl\PauseHaptic(input_haptic)
@@ -7514,19 +7514,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-762)
 
-  Источник: [SDL_haptic.h:1351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1351) · [SDL_haptic.h:1368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1368)
+  Источник: [SDL_haptic.h:1351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1351) · [Адаптер LMX: io.lm2:3112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3112) · [SDL_haptic.h:1368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1368) · [Адаптер LMX: io.lm2:3112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3112)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1ea5d0c1d0d6e730).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_PauseHaptic](https://wiki.libsdl.org/SDL3/SDL_PauseHaptic) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\PlayHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2145)
+- [`io\input\PlayHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2115)
 
   Запустите простой эффект грохота на тактильном устройстве.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_PlayHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2145):**
+  **Форма вызова [`SDL_PlayHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2115):**
 
   ```lm2
   io\input\sdl\PlayHapticRumble(input_haptic input_strength input_length)
@@ -7544,19 +7544,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-853)
 
-  Источник: [SDL_haptic.h:1426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1426) · [SDL_haptic.h:1440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1440)
+  Источник: [SDL_haptic.h:1426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1426) · [Адаптер LMX: io.lm2:2104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2104) · [SDL_haptic.h:1440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1440) · [Адаптер LMX: io.lm2:2104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2104)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_10761a15d4011f6a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_PlayHapticRumble](https://wiki.libsdl.org/SDL3/SDL_PlayHapticRumble) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\ResumeHaptic`](../../docs/core_catalog/bindings/io.lm2#L3170)
+- [`io\input\ResumeHaptic`](../../docs/core_catalog/bindings/io.lm2#L3140)
 
   Возобновите работу тактильного устройства.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ResumeHaptic`](../../docs/core_catalog/bindings/io.lm2#L3170):**
+  **Форма вызова [`SDL_ResumeHaptic`](../../docs/core_catalog/bindings/io.lm2#L3140):**
 
   ```lm2
   io\input\sdl\ResumeHaptic(input_haptic)
@@ -7575,19 +7575,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-779)
 
-  Источник: [SDL_haptic.h:1370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1370) · [SDL_haptic.h:1383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1383)
+  Источник: [SDL_haptic.h:1370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1370) · [Адаптер LMX: io.lm2:3112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3112) · [SDL_haptic.h:1383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1383) · [Адаптер LMX: io.lm2:3112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3112)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a751681b640e5578).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_ResumeHaptic](https://wiki.libsdl.org/SDL3/SDL_ResumeHaptic) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\RunHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2113)
+- [`io\input\RunHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2083)
 
   Запустите тактильный эффект на связанном с ним тактильном устройстве.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RunHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2113):**
+  **Форма вызова [`SDL_RunHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2083):**
 
   ```lm2
   io\input\sdl\RunHapticEffect(input_haptic input_effect input_iterations)
@@ -7608,19 +7608,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-609)
 
-  Источник: [SDL_haptic.h:1240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1240) · [SDL_haptic.h:1262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1262)
+  Источник: [SDL_haptic.h:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1240) · [Адаптер LMX: io.lm2:2072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2072) · [SDL_haptic.h:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1262) · [Адаптер LMX: io.lm2:2072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2072)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8da82d7fdebffd84).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RunHapticEffect](https://wiki.libsdl.org/SDL3/SDL_RunHapticEffect) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\SetHapticAutocenter`](../../docs/core_catalog/bindings/io.lm2#L2159)
+- [`io\input\SetHapticAutocenter`](../../docs/core_catalog/bindings/io.lm2#L2129)
 
   Установите глобальный автоцентр устройства.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetHapticAutocenter`](../../docs/core_catalog/bindings/io.lm2#L2159):**
+  **Форма вызова [`SDL_SetHapticAutocenter`](../../docs/core_catalog/bindings/io.lm2#L2129):**
 
   ```lm2
   io\input\sdl\SetHapticAutocenter(input_haptic input_autocenter)
@@ -7641,19 +7641,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-741)
 
-  Источник: [SDL_haptic.h:1332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1332) · [SDL_haptic.h:1349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1349)
+  Источник: [SDL_haptic.h:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1332) · [Адаптер LMX: io.lm2:2120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2120) · [SDL_haptic.h:1349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1349) · [Адаптер LMX: io.lm2:2120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2120)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9b7bf5611f1e56ab).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetHapticAutocenter](https://wiki.libsdl.org/SDL3/SDL_SetHapticAutocenter) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\SetHapticGain`](../../docs/core_catalog/bindings/io.lm2#L2172)
+- [`io\input\SetHapticGain`](../../docs/core_catalog/bindings/io.lm2#L2142)
 
   Установите глобальное усиление указанного тактильного устройства.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetHapticGain`](../../docs/core_catalog/bindings/io.lm2#L2172):**
+  **Форма вызова [`SDL_SetHapticGain`](../../docs/core_catalog/bindings/io.lm2#L2142):**
 
   ```lm2
   io\input\sdl\SetHapticGain(input_haptic input_gain)
@@ -7674,19 +7674,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-699)
 
-  Источник: [SDL_haptic.h:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1310) · [SDL_haptic.h:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1330)
+  Источник: [SDL_haptic.h:1310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1310) · [Адаптер LMX: io.lm2:2133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2133) · [SDL_haptic.h:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1330) · [Адаптер LMX: io.lm2:2133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2133)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c68448b042a02dca).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetHapticGain](https://wiki.libsdl.org/SDL3/SDL_SetHapticGain) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\StopHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2086)
+- [`io\input\StopHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2056)
 
   Остановите тактильный эффект на связанном с ним тактильном устройстве.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_StopHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2086):**
+  **Форма вызова [`SDL_StopHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2056):**
 
   ```lm2
   io\input\sdl\StopHapticEffect(input_haptic input_effect)
@@ -7704,19 +7704,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-631)
 
-  Источник: [SDL_haptic.h:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1264) · [SDL_haptic.h:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1277)
+  Источник: [SDL_haptic.h:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1264) · [Адаптер LMX: io.lm2:2039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2039) · [SDL_haptic.h:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1277) · [Адаптер LMX: io.lm2:2039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2039)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ea0dbd71c3b9a824).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_StopHapticEffect](https://wiki.libsdl.org/SDL3/SDL_StopHapticEffect) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\StopHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3177)
+- [`io\input\StopHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3147)
 
   Остановите все воспроизводимые в данный момент эффекты на тактильном устройстве.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_StopHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3177):**
+  **Форма вызова [`SDL_StopHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3147):**
 
   ```lm2
   io\input\sdl\StopHapticEffects(input_haptic)
@@ -7734,19 +7734,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-796)
 
-  Источник: [SDL_haptic.h:1385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1385) · [SDL_haptic.h:1397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1397)
+  Источник: [SDL_haptic.h:1385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1385) · [Адаптер LMX: io.lm2:3112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3112) · [SDL_haptic.h:1397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1397) · [Адаптер LMX: io.lm2:3112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3112)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e2897dcbc1a784f1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_StopHapticEffects](https://wiki.libsdl.org/SDL3/SDL_StopHapticEffects) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\StopHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3184)
+- [`io\input\StopHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3154)
 
   Остановите простой грохот на тактильном устройстве.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_StopHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3184):**
+  **Форма вызова [`SDL_StopHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3154):**
 
   ```lm2
   io\input\sdl\StopHapticRumble(input_haptic)
@@ -7763,19 +7763,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-890)
 
-  Источник: [SDL_haptic.h:1442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1442) · [SDL_haptic.h:1453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1453)
+  Источник: [SDL_haptic.h:1442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1442) · [Адаптер LMX: io.lm2:3112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3112) · [SDL_haptic.h:1453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1453) · [Адаптер LMX: io.lm2:3112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3112)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ca6b3636c66a6d00).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_StopHapticRumble](https://wiki.libsdl.org/SDL3/SDL_StopHapticRumble) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\UpdateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2129)
+- [`io\input\UpdateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2099)
 
   Обновите свойства эффекта.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_UpdateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2129):**
+  **Форма вызова [`SDL_UpdateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2099):**
 
   ```lm2
   io\input\sdl\UpdateHapticEffect(input_haptic input_effect input_data)
@@ -7795,7 +7795,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-576)
 
-  Источник: [SDL_haptic.h:1218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1218) · [SDL_haptic.h:1238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1238)
+  Источник: [SDL_haptic.h:1218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1218) · [Адаптер LMX: io.lm2:2088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2088) · [SDL_haptic.h:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1238) · [Адаптер LMX: io.lm2:2088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2088)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d5648ddc92eeccdf).
 
@@ -7818,13 +7818,13 @@ Enabled включает или выключает события gamepad либ
 | `events`, `numevents`, `action` | PeepEvents получает массив и число его элементов; ADD читает events, PEEK/GET заполняет его. RegisterEvents использует numevents как число новых типов для резервирования. |
 | `timeoutMS` | Максимальное время ожидания события в миллисекундах. |
 
-- [`io\input\AddEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1526)
+- [`io\input\AddEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1496)
 
   Добавьте callback, который будет запускаться при добавлении события в queue событий.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_AddEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1526):**
+  **Форма вызова [`SDL_AddEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1496):**
 
   ```lm2
   io\input\sdl\AddEventWatch(input_filter input_userdata)
@@ -7853,19 +7853,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1868)
 
-  Источник: [SDL_events.h:1484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1484) · [SDL_events.h:1514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1514)
+  Источник: [SDL_events.h:1484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1484) · [Адаптер LMX: io.lm2:1487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1487) · [SDL_events.h:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1514) · [Адаптер LMX: io.lm2:1487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1487)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1ae8a6736044ea35).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_AddEventWatch](https://wiki.libsdl.org/SDL3/SDL_AddEventWatch) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\EventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1294)
+- [`io\input\EventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1314)
 
   Запросить состояние обработки событий по type.
 
   **Результат:** true, если событие обрабатывается, в противном случае — false.
 
-  **Форма вызова [`SDL_EventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1294):**
+  **Форма вызова [`SDL_EventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1314):**
 
   ```lm2
   io\input\sdl\EventEnabled(input_type)
@@ -7884,17 +7884,17 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1953)
 
-  Источник: [SDL_events.h:1567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1567) · [SDL_events.h:1579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1579)
+  Источник: [SDL_events.h:1567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1567) · [Адаптер LMX: io.lm2:1307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1307) · [SDL_events.h:1579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1579) · [Адаптер LMX: io.lm2:1307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1307)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_babbe865a77727f4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_EventEnabled](https://wiki.libsdl.org/SDL3/SDL_EventEnabled) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\FilterEvents`](../../docs/core_catalog/bindings/io.lm2#L1538)
+- [`io\input\FilterEvents`](../../docs/core_catalog/bindings/io.lm2#L1508)
 
   Запустите определенную function фильтра в текущей queue событий, удалив все события, для которых фильтр возвращает false.
 
-  **Форма вызова [`SDL_FilterEvents`](../../docs/core_catalog/bindings/io.lm2#L1538):**
+  **Форма вызова [`SDL_FilterEvents`](../../docs/core_catalog/bindings/io.lm2#L1508):**
 
   ```lm2
   io\input\sdl\FilterEvents(input_filter input_userdata)
@@ -7916,17 +7916,17 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1878)
 
-  Источник: [SDL_events.h:1533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1533) · [SDL_events.h:1551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1551)
+  Источник: [SDL_events.h:1533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1533) · [Адаптер LMX: io.lm2:1500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1500) · [SDL_events.h:1551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1551) · [Адаптер LMX: io.lm2:1500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1500)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_54c37e9e35951ec0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_FilterEvents](https://wiki.libsdl.org/SDL3/SDL_FilterEvents) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\FlushEvent`](../../docs/core_catalog/bindings/io.lm2#L1310)
+- [`io\input\FlushEvent`](../../docs/core_catalog/bindings/io.lm2#L1330)
 
   Удалить события определенного type из queue событий.
 
-  **Форма вызова [`SDL_FlushEvent`](../../docs/core_catalog/bindings/io.lm2#L1310):**
+  **Форма вызова [`SDL_FlushEvent`](../../docs/core_catalog/bindings/io.lm2#L1330):**
 
   ```lm2
   io\input\sdl\FlushEvent(input_type)
@@ -7953,17 +7953,17 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1250)
 
-  Источник: [SDL_events.h:1206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1206) · [SDL_events.h:1232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1232)
+  Источник: [SDL_events.h:1206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1206) · [Адаптер LMX: io.lm2:1325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1325) · [SDL_events.h:1232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1232) · [Адаптер LMX: io.lm2:1325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1325)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8ea0394de74c562e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_FlushEvent](https://wiki.libsdl.org/SDL3/SDL_FlushEvent) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\FlushEvents`](../../docs/core_catalog/bindings/io.lm2#L1283)
+- [`io\input\FlushEvents`](../../docs/core_catalog/bindings/io.lm2#L1303)
 
   Удаление событий различных type из queue событий.
 
-  **Форма вызова [`SDL_FlushEvents`](../../docs/core_catalog/bindings/io.lm2#L1283):**
+  **Форма вызова [`SDL_FlushEvents`](../../docs/core_catalog/bindings/io.lm2#L1303):**
 
   ```lm2
   io\input\sdl\FlushEvents(input_minType input_maxType)
@@ -7988,19 +7988,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1255)
 
-  Источник: [SDL_events.h:1234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1234) · [SDL_events.h:1259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1259)
+  Источник: [SDL_events.h:1234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1234) · [Адаптер LMX: io.lm2:1296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1296) · [SDL_events.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1259) · [Адаптер LMX: io.lm2:1296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1296)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cf51a0522001531f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_FlushEvents](https://wiki.libsdl.org/SDL3/SDL_FlushEvents) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\HasEvent`](../../docs/core_catalog/bindings/io.lm2#L1301)
+- [`io\input\HasEvent`](../../docs/core_catalog/bindings/io.lm2#L1321)
 
   Проверьте наличие определенного type событий в queue событий.
 
   **Результат:** true, если события, соответствующие `type`, присутствуют, или false, если события, соответствующие `type`, отсутствуют.
 
-  **Форма вызова [`SDL_HasEvent`](../../docs/core_catalog/bindings/io.lm2#L1301):**
+  **Форма вызова [`SDL_HasEvent`](../../docs/core_catalog/bindings/io.lm2#L1321):**
 
   ```lm2
   io\input\sdl\HasEvent(input_type)
@@ -8035,19 +8035,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1224)
 
-  Источник: [SDL_events.h:1167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1167) · [SDL_events.h:1183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1183)
+  Источник: [SDL_events.h:1167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1167) · [Адаптер LMX: io.lm2:1307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1307) · [SDL_events.h:1183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1183) · [Адаптер LMX: io.lm2:1307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1307)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_065ff86cf84b71c3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasEvent](https://wiki.libsdl.org/SDL3/SDL_HasEvent) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\HasEvents`](../../docs/core_catalog/bindings/io.lm2#L1272)
+- [`io\input\HasEvents`](../../docs/core_catalog/bindings/io.lm2#L1292)
 
   Проверьте наличие определенных type событий в queue событий.
 
   **Результат:** true, если присутствуют события type >= `minType` и <= `maxType`, или false, если нет.
 
-  **Форма вызова [`SDL_HasEvents`](../../docs/core_catalog/bindings/io.lm2#L1272):**
+  **Форма вызова [`SDL_HasEvents`](../../docs/core_catalog/bindings/io.lm2#L1292):**
 
   ```lm2
   io\input\sdl\HasEvents(input_minType input_maxType)
@@ -8068,19 +8068,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1229)
 
-  Источник: [SDL_events.h:1186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1186) · [SDL_events.h:1204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1204)
+  Источник: [SDL_events.h:1186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1186) · [Адаптер LMX: io.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1283) · [SDL_events.h:1204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1204) · [Адаптер LMX: io.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1283)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6d1fe25aee6f86df).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasEvents](https://wiki.libsdl.org/SDL3/SDL_HasEvents) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\PeepEvents`](../../docs/core_catalog/bindings/io.lm2#L1755)
+- [`io\input\PeepEvents`](../../docs/core_catalog/bindings/io.lm2#L1725)
 
   Проверьте queue событий на наличие сообщений и при необходимости верните их.
 
   **Результат:** количество фактически сохраненных событий или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_PeepEvents`](../../docs/core_catalog/bindings/io.lm2#L1755):**
+  **Форма вызова [`SDL_PeepEvents`](../../docs/core_catalog/bindings/io.lm2#L1725):**
 
   ```lm2
   io\input\sdl\PeepEvents(input_events input_numevents input_action input_minType input_maxType)
@@ -8110,19 +8110,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1218)
 
-  Источник: [SDL_events.h:1122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1122) · [SDL_events.h:1164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1164)
+  Источник: [SDL_events.h:1122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1122) · [Адаптер LMX: io.lm2:1708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1708) · [SDL_events.h:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1164) · [Адаптер LMX: io.lm2:1708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1708)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e16c1015b65b7daa).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_PeepEvents](https://wiki.libsdl.org/SDL3/SDL_PeepEvents) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\PollEvent`](../../docs/core_catalog/bindings/io.lm2#L2872)
+- [`io\input\PollEvent`](../../docs/core_catalog/bindings/io.lm2#L2842)
 
   Опрос на предстоящие события.
 
   **Результат:** true, если произошло событие, или false, если таковых нет.
 
-  **Форма вызова [`SDL_PollEvent`](../../docs/core_catalog/bindings/io.lm2#L2872):**
+  **Форма вызова [`SDL_PollEvent`](../../docs/core_catalog/bindings/io.lm2#L2842):**
 
   ```lm2
   io\input\sdl\PollEvent(input_event)
@@ -8170,17 +8170,17 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1550)
 
-  Источник: [SDL_events.c:1548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/events/SDL_events.c#L1548) · [SDL_events.h:1261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1261)
+  Источник: [SDL_events.c:1548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1548) · [SDL_events.h:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1261) · [Адаптер LMX: io.lm2:2835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2835)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f5292c08aae2ce79).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_PollEvent](https://wiki.libsdl.org/SDL3/SDL_PollEvent) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\PumpEvents`](../../docs/core_catalog/bindings/io.lm2#L2815)
+- [`io\input\PumpEvents`](../../docs/core_catalog/bindings/io.lm2#L2785)
 
   Прокачивайте event loop, собирая события с устройств ввода.
 
-  **Форма вызова [`SDL_PumpEvents`](../../docs/core_catalog/bindings/io.lm2#L2815):**
+  **Форма вызова [`SDL_PumpEvents`](../../docs/core_catalog/bindings/io.lm2#L2785):**
 
   ```lm2
   io\input\sdl\PumpEvents()
@@ -8204,19 +8204,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1543)
 
-  Источник: [SDL_events.h:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1086) · [SDL_events.h:1106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1106)
+  Источник: [SDL_events.h:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1086) · [Адаптер LMX: io.lm2:2774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2774) · [SDL_events.h:1106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1106) · [Адаптер LMX: io.lm2:2774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2774)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_736c81f87746ff71).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_PumpEvents](https://wiki.libsdl.org/SDL3/SDL_PumpEvents) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\PushEvent`](../../docs/core_catalog/bindings/io.lm2#L2880)
+- [`io\input\PushEvent`](../../docs/core_catalog/bindings/io.lm2#L2850)
 
   Добавьте событие в queue событий.
 
   **Результат:** true в случае успеха, false, если событие было отфильтровано или в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации. Распространенной причиной ошибки является переполнение queue событий.
 
-  **Форма вызова [`SDL_PushEvent`](../../docs/core_catalog/bindings/io.lm2#L2880):**
+  **Форма вызова [`SDL_PushEvent`](../../docs/core_catalog/bindings/io.lm2#L2850):**
 
   ```lm2
   io\input\sdl\PushEvent(input_event)
@@ -8246,19 +8246,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1806)
 
-  Источник: [SDL_events.h:1366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1366) · [SDL_events.h:1398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1398)
+  Источник: [SDL_events.h:1366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1366) · [Адаптер LMX: io.lm2:2835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2835) · [SDL_events.h:1398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1398) · [Адаптер LMX: io.lm2:2835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2835)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1ea876a78131ed96).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_PushEvent](https://wiki.libsdl.org/SDL3/SDL_PushEvent) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\RegisterEvents`](../../docs/core_catalog/bindings/io.lm2#L1490)
+- [`io\input\RegisterEvents`](../../docs/core_catalog/bindings/io.lm2#L1460)
 
   Выделите набор пользовательских событий и верните начальный номер события для этого набора событий.
 
   **Результат:** номер начального события или 0, если число событий недопустимо или если осталось недостаточно пользовательских событий.
 
-  **Форма вызова [`SDL_RegisterEvents`](../../docs/core_catalog/bindings/io.lm2#L1490):**
+  **Форма вызова [`SDL_RegisterEvents`](../../docs/core_catalog/bindings/io.lm2#L1460):**
 
   ```lm2
   io\input\sdl\RegisterEvents(input_numevents)
@@ -8277,17 +8277,17 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1966)
 
-  Источник: [SDL_events.h:1581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1581) · [SDL_events.h:1595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1595)
+  Источник: [SDL_events.h:1581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1581) · [Адаптер LMX: io.lm2:1452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1452) · [SDL_events.h:1595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1595) · [Адаптер LMX: io.lm2:1452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1452)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5dab8dfc6cadd020).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RegisterEvents](https://wiki.libsdl.org/SDL3/SDL_RegisterEvents) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\RemoveEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1545)
+- [`io\input\RemoveEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1515)
 
   Удалите callback наблюдения за событиями, добавленный с помощью SDL_AddEventWatch().
 
-  **Форма вызова [`SDL_RemoveEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1545):**
+  **Форма вызова [`SDL_RemoveEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1515):**
 
   ```lm2
   io\input\sdl\RemoveEventWatch(input_filter input_userdata)
@@ -8308,19 +8308,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1873)
 
-  Источник: [SDL_events.h:1516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1516) · [SDL_events.h:1531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1531)
+  Источник: [SDL_events.h:1516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1516) · [Адаптер LMX: io.lm2:1500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1500) · [SDL_events.h:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1531) · [Адаптер LMX: io.lm2:1500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1500)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5ea16714a2a148ef).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RemoveEventWatch](https://wiki.libsdl.org/SDL3/SDL_RemoveEventWatch) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\WaitEvent`](../../docs/core_catalog/bindings/io.lm2#L2888)
+- [`io\input\WaitEvent`](../../docs/core_catalog/bindings/io.lm2#L2858)
 
   Подождите бесконечно до следующего доступного события.
 
   **Результат:** true в случае успеха или false, если во время ожидания событий произошла ошибка; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WaitEvent`](../../docs/core_catalog/bindings/io.lm2#L2888):**
+  **Форма вызова [`SDL_WaitEvent`](../../docs/core_catalog/bindings/io.lm2#L2858):**
 
   ```lm2
   io\input\sdl\WaitEvent(input_event)
@@ -8345,19 +8345,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1663)
 
-  Источник: [SDL_events.h:1312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1312) · [SDL_events.h:1334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1334)
+  Источник: [SDL_events.h:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1312) · [Адаптер LMX: io.lm2:2835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2835) · [SDL_events.h:1334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1334) · [Адаптер LMX: io.lm2:2835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2835)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b53ce09f63b4cb45).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_WaitEvent](https://wiki.libsdl.org/SDL3/SDL_WaitEvent) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\WaitEventTimeout`](../../docs/core_catalog/bindings/io.lm2#L1733)
+- [`io\input\WaitEventTimeout`](../../docs/core_catalog/bindings/io.lm2#L1703)
 
   Дождитесь указанного timeout (в миллисекундах) для следующего доступного события.
 
   **Результат:** true, если произошло событие, или false, если timeout истек, а событий нет.
 
-  **Форма вызова [`SDL_WaitEventTimeout`](../../docs/core_catalog/bindings/io.lm2#L1733):**
+  **Форма вызова [`SDL_WaitEventTimeout`](../../docs/core_catalog/bindings/io.lm2#L1703):**
 
   ```lm2
   io\input\sdl\WaitEventTimeout(input_event input_timeoutMS)
@@ -8384,7 +8384,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1668)
 
-  Источник: [SDL_events.h:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1336) · [SDL_events.h:1364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1364)
+  Источник: [SDL_events.h:1336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1336) · [Адаптер LMX: io.lm2:1694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1694) · [SDL_events.h:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1364) · [Адаптер LMX: io.lm2:1694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1694)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_063d8839948c4b71).
 
@@ -8399,13 +8399,13 @@ Enabled включает или выключает события gamepad либ
 | `event`, `buf`, `buflen` | Event — входное событие. GetEventDescription записывает его описание в buf ёмкостью buflen байтов; GetWindowFromEvent возвращает связанное окно. |
 | `filter`, `userdata` | Выходные указатели для установленного фильтра событий и данных, передаваемых ему. |
 
-- [`io\input\GetEventDescription`](../../docs/core_catalog/bindings/io.lm2#L2607)
+- [`io\input\GetEventDescription`](../../docs/core_catalog/bindings/io.lm2#L2577)
 
   Создайте описание события на английском языке.
 
   **Результат:** количество byte, необходимых для полной string, не считая byte нулевого терминатора.
 
-  **Форма вызова [`SDL_GetEventDescription`](../../docs/core_catalog/bindings/io.lm2#L2607):**
+  **Форма вызова [`SDL_GetEventDescription`](../../docs/core_catalog/bindings/io.lm2#L2577):**
 
   ```lm2
   io\input\sdl\GetEventDescription(input_event input_buf input_buflen)
@@ -8432,19 +8432,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-447)
 
-  Источник: [SDL_events.h:1613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1613) · [SDL_events.h:1643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1643)
+  Источник: [SDL_events.h:1613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1613) · [Адаптер LMX: io.lm2:2566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2566) · [SDL_events.h:1643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1643) · [Адаптер LMX: io.lm2:2566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2566)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_81d73f4e47f0f154).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetEventDescription](https://wiki.libsdl.org/SDL3/SDL_GetEventDescription) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1719)
+- [`io\input\GetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1689)
 
   Запросить текущий фильтр событий.
 
   **Результат:** true в случае успеха или false, если фильтр событий не установлен.
 
-  **Форма вызова [`SDL_GetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1719):**
+  **Форма вызова [`SDL_GetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1689):**
 
   ```lm2
   io\input\sdl\GetEventFilter(input_filter input_userdata)
@@ -8479,19 +8479,19 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1849)
 
-  Источник: [SDL_events.h:1465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1465) · [SDL_events.h:1482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1482)
+  Источник: [SDL_events.h:1465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1465) · [Адаптер LMX: io.lm2:1680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1680) · [SDL_events.h:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1482) · [Адаптер LMX: io.lm2:1680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1680)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3c9c003237eaa239).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetEventFilter](https://wiki.libsdl.org/SDL3/SDL_GetEventFilter) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\GetWindowFromEvent`](../../docs/core_catalog/bindings/io.lm2#L3450)
+- [`io\input\GetWindowFromEvent`](../../docs/core_catalog/bindings/io.lm2#L3420)
 
   Получить окно, связанное с событием.
 
   **Результат:** соответствующее окно об успехе или NULL, если его нет.
 
-  **Форма вызова [`SDL_GetWindowFromEvent`](../../docs/core_catalog/bindings/io.lm2#L3450):**
+  **Форма вызова [`SDL_GetWindowFromEvent`](../../docs/core_catalog/bindings/io.lm2#L3420):**
 
   ```lm2
   io\input\sdl\GetWindowFromEvent(input_event)
@@ -8512,7 +8512,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_categories.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_categories.c&lang=ru#line-192)
 
-  Источник: [SDL_events.h:1597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1597) · [SDL_events.h:1611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1611)
+  Источник: [SDL_events.h:1597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1597) · [Адаптер LMX: io.lm2:3413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3413) · [SDL_events.h:1611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1611) · [Адаптер LMX: io.lm2:3413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3413)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e890c010913ace3d).
 
@@ -8527,11 +8527,11 @@ Enabled включает или выключает события gamepad либ
 | `type`, `enabled` | Type выбирает тип события SDL; enabled включает или выключает его поступление. |
 | `filter`, `userdata` | Новый фильтр событий и данные для его вызовов; фильтр решает, пропускать ли событие в очередь. |
 
-- [`io\input\SetEventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1687)
+- [`io\input\SetEventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1657)
 
   Установите состояние обработки событий по type.
 
-  **Форма вызова [`SDL_SetEventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1687):**
+  **Форма вызова [`SDL_SetEventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1657):**
 
   ```lm2
   io\input\sdl\SetEventEnabled(input_type input_enabled)
@@ -8563,17 +8563,17 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1893)
 
-  Источник: [SDL_events.h:1553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1553) · [SDL_events.h:1565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1565)
+  Источник: [SDL_events.h:1553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1553) · [Адаптер LMX: io.lm2:1650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1650) · [SDL_events.h:1565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1565) · [Адаптер LMX: io.lm2:1650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c7996478c1d2a781).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetEventEnabled](https://wiki.libsdl.org/SDL3/SDL_SetEventEnabled) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\input\SetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1552)
+- [`io\input\SetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1522)
 
   Настройте фильтр для обработки всех событий перед их добавлением во внутреннюю queue событий.
 
-  **Форма вызова [`SDL_SetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1552):**
+  **Форма вызова [`SDL_SetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1522):**
 
   ```lm2
   io\input\sdl\SetEventFilter(input_filter input_userdata)
@@ -8609,7 +8609,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1824)
 
-  Источник: [SDL_events.h:1421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1421) · [SDL_events.h:1463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1463)
+  Источник: [SDL_events.h:1421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1421) · [Адаптер LMX: io.lm2:1500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1500) · [SDL_events.h:1463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1463) · [Адаптер LMX: io.lm2:1500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1500)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9a2221456648e6dd).
 

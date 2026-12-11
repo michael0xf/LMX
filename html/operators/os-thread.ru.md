@@ -12,12 +12,12 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cute_sync | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L10660) | Нативные атомарные операции, мьютексы, семафоры и пулы потоков для низкоуровневой интеграции. |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L11163) | Память, строки, контейнеры, файлы и системные службы. |
-| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L8257) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L10295) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L11911) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
-| TinyCThread | [Справка](../../docs/core_catalog/bindings/systems_tinycthread.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L13001) | Системные потоки, мьютексы, переменные условия и локальные данные потоков. |
+| cute_sync | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L10621) | Нативные атомарные операции, мьютексы, семафоры и пулы потоков для низкоуровневой интеграции. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L11128) | Память, строки, контейнеры, файлы и системные службы. |
+| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L8216) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L10256) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L11869) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| TinyCThread | [Справка](../../docs/core_catalog/bindings/systems_tinycthread.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L12959) | Системные потоки, мьютексы, переменные условия и локальные данные потоков. |
 
 ## Содержание
 
@@ -43,11 +43,11 @@
 | `value`, `val`, `data`, `priv`, `new_mem` | Операция записи сохраняет переданный пользовательский указатель; операция чтения возвращает его либо записывает через выходной указатель. |
 | `destructor`, `dtor`, `cleanup`, `dest`, `cont` | `destructor`/`cleanup` освобождает данные ячейки; APR `cont` выбирает pool, владеющий ключом. |
 
-- [`os\thread\CleanupTLS`](../../docs/core_catalog/bindings/os.lm2#L12537)
+- [`os\thread\CleanupTLS`](../../docs/core_catalog/bindings/os.lm2#L12495)
 
   Очистите все данные TLS для этой темы.
 
-  **Форма вызова [`SDL_CleanupTLS`](../../docs/core_catalog/bindings/os.lm2#L12537):**
+  **Форма вызова [`SDL_CleanupTLS`](../../docs/core_catalog/bindings/os.lm2#L12495):**
 
   ```lm2
   os\thread\sdl\CleanupTLS()
@@ -66,19 +66,19 @@
 
   **Реализация C:** [SDL_thread.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2FSDL_thread.c&lang=ru#line-124)
 
-  Источник: [SDL_thread.h:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L583) · [SDL_thread.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L594)
+  Источник: [SDL_thread.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-583) · [Адаптер LMX: os.lm2:12485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12485) · [SDL_thread.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-594) · [Адаптер LMX: os.lm2:12485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12485)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f533ee7e0d057c80).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CleanupTLS](https://wiki.libsdl.org/SDL3/SDL_CleanupTLS) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\GetTLS`](../../docs/core_catalog/bindings/os.lm2#L12822)
+- [`os\thread\GetTLS`](../../docs/core_catalog/bindings/os.lm2#L12780)
 
   Получите значение текущего thread, связанное с thread-local storage ID.
 
   **Результат:** значение, связанное с ID для текущего thread или NULL, если значение не было установлено; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetTLS`](../../docs/core_catalog/bindings/os.lm2#L12822):**
+  **Форма вызова [`SDL_GetTLS`](../../docs/core_catalog/bindings/os.lm2#L12780):**
 
   ```lm2
   os\thread\sdl\GetTLS(input_id)
@@ -97,19 +97,19 @@
 
   **Реализация C:** [SDL_thread.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2FSDL_thread.c&lang=ru#line-39)
 
-  Источник: [SDL_thread.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L527) · [SDL_thread.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L540)
+  Источник: [SDL_thread.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-527) · [Адаптер LMX: os.lm2:12772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12772) · [SDL_thread.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-540) · [Адаптер LMX: os.lm2:12772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12772)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0ca4ec998132bc55).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetTLS](https://wiki.libsdl.org/SDL3/SDL_GetTLS) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\SetTLS`](../../docs/core_catalog/bindings/os.lm2#L12438)
+- [`os\thread\SetTLS`](../../docs/core_catalog/bindings/os.lm2#L12396)
 
   Установите значение текущего thread, связанное с thread-local storage ID.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetTLS`](../../docs/core_catalog/bindings/os.lm2#L12438):**
+  **Форма вызова [`SDL_SetTLS`](../../docs/core_catalog/bindings/os.lm2#L12396):**
 
   ```lm2
   os\thread\sdl\SetTLS(input_id input_value input_destructor)
@@ -148,17 +148,17 @@
 
   **Реализация C:** [SDL_thread.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2FSDL_thread.c&lang=ru#line-57)
 
-  Источник: [SDL_thread.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L555) · [SDL_thread.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L581)
+  Источник: [SDL_thread.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-555) · [Адаптер LMX: os.lm2:12384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12384) · [SDL_thread.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-581) · [Адаптер LMX: os.lm2:12384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12384)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1d510bf263fdd4f1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetTLS](https://wiki.libsdl.org/SDL3/SDL_SetTLS) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\threadkey_data_get`](../../docs/core_catalog/bindings/os.lm2#L9259)
+- [`os\thread\threadkey_data_get`](../../docs/core_catalog/bindings/os.lm2#L9218)
 
   Верните пул, связанный с текущим ключом потока.
 
-  **Форма вызова [`apr_threadkey_data_get`](../../docs/core_catalog/bindings/os.lm2#L9259):**
+  **Форма вызова [`apr_threadkey_data_get`](../../docs/core_catalog/bindings/os.lm2#L9218):**
 
   ```lm2
   os\thread\apr\threadkey_data_get(input_data input_key input_threadkey)
@@ -175,17 +175,17 @@
 
   </details>
 
-  Источник: [apr_thread_proc.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L372) · [apr_thread_proc.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L378)
+  Источник: [apr_thread_proc.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-372) · [Адаптер LMX: os.lm2:9208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9208) · [apr_thread_proc.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-378) · [Адаптер LMX: os.lm2:9208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9208)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_59f79af9b9425f6b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\threadkey_data_set`](../../docs/core_catalog/bindings/os.lm2#L8727)
+- [`os\thread\threadkey_data_set`](../../docs/core_catalog/bindings/os.lm2#L8686)
 
   Верните пул, связанный с текущим ключом потока.
 
-  **Форма вызова [`apr_threadkey_data_set`](../../docs/core_catalog/bindings/os.lm2#L8727):**
+  **Форма вызова [`apr_threadkey_data_set`](../../docs/core_catalog/bindings/os.lm2#L8686):**
 
   ```lm2
   os\thread\apr\threadkey_data_set(input_data input_key input_cleanup input_threadkey)
@@ -202,17 +202,17 @@
 
   </details>
 
-  Источник: [apr_thread_proc.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L381) · [apr_thread_proc.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L388)
+  Источник: [apr_thread_proc.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-381) · [Адаптер LMX: os.lm2:8674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8674) · [apr_thread_proc.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-388) · [Адаптер LMX: os.lm2:8674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8674)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f85de2d81b2fafaf).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\threadkey_private_create`](../../docs/core_catalog/bindings/os.lm2#L9466)
+- [`os\thread\threadkey_private_create`](../../docs/core_catalog/bindings/os.lm2#L9425)
 
   Создайте и инициализируйте частное address space нового thread.
 
-  **Форма вызова [`apr_threadkey_private_create`](../../docs/core_catalog/bindings/os.lm2#L9466):**
+  **Форма вызова [`apr_threadkey_private_create`](../../docs/core_catalog/bindings/os.lm2#L9425):**
 
   ```lm2
   os\thread\apr\threadkey_private_create(input_key input_dest input_cont)
@@ -229,17 +229,17 @@
 
   </details>
 
-  Источник: [apr_thread_proc.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L340) · [apr_thread_proc.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L346)
+  Источник: [apr_thread_proc.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-340) · [Адаптер LMX: os.lm2:9415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9415) · [apr_thread_proc.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-346) · [Адаптер LMX: os.lm2:9415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9415)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7b179646dba6cb5d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\threadkey_private_delete`](../../docs/core_catalog/bindings/os.lm2#L9991)
+- [`os\thread\threadkey_private_delete`](../../docs/core_catalog/bindings/os.lm2#L9952)
 
   Освободите личную memory thread
 
-  **Форма вызова [`apr_threadkey_private_delete`](../../docs/core_catalog/bindings/os.lm2#L9991):**
+  **Форма вызова [`apr_threadkey_private_delete`](../../docs/core_catalog/bindings/os.lm2#L9952):**
 
   ```lm2
   os\thread\apr\threadkey_private_delete(input_key)
@@ -256,17 +256,17 @@
 
   </details>
 
-  Источник: [apr_thread_proc.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L366) · [apr_thread_proc.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L370)
+  Источник: [apr_thread_proc.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-366) · [Адаптер LMX: os.lm2:9946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9946) · [apr_thread_proc.h:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-370) · [Адаптер LMX: os.lm2:9946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9946)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7d1f8af118e375d1).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\threadkey_private_get`](../../docs/core_catalog/bindings/os.lm2#L9272)
+- [`os\thread\threadkey_private_get`](../../docs/core_catalog/bindings/os.lm2#L9231)
 
   Получить pointer на частную memory thread
 
-  **Форма вызова [`apr_threadkey_private_get`](../../docs/core_catalog/bindings/os.lm2#L9272):**
+  **Форма вызова [`apr_threadkey_private_get`](../../docs/core_catalog/bindings/os.lm2#L9231):**
 
   ```lm2
   os\thread\apr\threadkey_private_get(input_new_mem input_key)
@@ -283,17 +283,17 @@
 
   </details>
 
-  Источник: [apr_thread_proc.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L350) · [apr_thread_proc.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L355)
+  Источник: [apr_thread_proc.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-350) · [Адаптер LMX: os.lm2:9223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9223) · [apr_thread_proc.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-355) · [Адаптер LMX: os.lm2:9223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9223)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_970c41216e7f1c24).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\threadkey_private_set`](../../docs/core_catalog/bindings/os.lm2#L8740)
+- [`os\thread\threadkey_private_set`](../../docs/core_catalog/bindings/os.lm2#L8699)
 
   Установите данные, которые будут храниться в частной memory thread
 
-  **Форма вызова [`apr_threadkey_private_set`](../../docs/core_catalog/bindings/os.lm2#L8740):**
+  **Форма вызова [`apr_threadkey_private_set`](../../docs/core_catalog/bindings/os.lm2#L8699):**
 
   ```lm2
   os\thread\apr\threadkey_private_set(input_priv input_key)
@@ -310,19 +310,19 @@
 
   </details>
 
-  Источник: [apr_thread_proc.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L358) · [apr_thread_proc.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L363)
+  Источник: [apr_thread_proc.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-358) · [Адаптер LMX: os.lm2:8691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8691) · [apr_thread_proc.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-363) · [Адаптер LMX: os.lm2:8691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8691)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_1c58d2c71405ed84).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\tss_create`](../../docs/core_catalog/bindings/os.lm2#L13140)
+- [`os\thread\tss_create`](../../docs/core_catalog/bindings/os.lm2#L13088)
 
   Создайте storage для конкретного thread.
 
   **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-  **Форма вызова [`tss_create`](../../docs/core_catalog/bindings/os.lm2#L13140):**
+  **Форма вызова [`tss_create`](../../docs/core_catalog/bindings/os.lm2#L13088):**
 
   ```lm2
   os\thread\tinycthread\tss_create(input_key input_dtor)
@@ -337,11 +337,11 @@
 
   **Реализация C:** [tinycthread.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-515)
 
-  Источник: [tinycthread.h:400](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L400) · [tinycthread.h:410](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L410)
+  Источник: [tinycthread.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-400) · [Адаптер LMX: os.lm2:13079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13079) · [tinycthread.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-410) · [Адаптер LMX: os.lm2:13079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13079)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_f5f067a9a75ec3c2).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: tss_create](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L410)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:410 (tinycthread: tss_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-410) · [Адаптер LMX: os.lm2:13079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13079)
 
   <a id="scenario-more_systems_thread_local_slot"></a>
   **Хранить контекст в локальном слоте потока**
@@ -374,11 +374,11 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_thread_local_slot.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_thread_local_slot.lm3&lang=ru&ref=main#line-1)
 
-- [`os\thread\tss_delete`](../../docs/core_catalog/bindings/os.lm2#L13362)
+- [`os\thread\tss_delete`](../../docs/core_catalog/bindings/os.lm2#L13310)
 
   Удалить storage, специфичное для thread. function освобождает любые ресурсы, используемые данным storage для конкретного thread.
 
-  **Форма вызова [`tss_delete`](../../docs/core_catalog/bindings/os.lm2#L13362):**
+  **Форма вызова [`tss_delete`](../../docs/core_catalog/bindings/os.lm2#L13310):**
 
   ```lm2
   os\thread\tinycthread\tss_delete(input_key)
@@ -386,19 +386,19 @@
 
   **Реализация C:** [tinycthread.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-537)
 
-  Источник: [tinycthread.h:412](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L412) · [tinycthread.h:417](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L417)
+  Источник: [tinycthread.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-412) · [Адаптер LMX: os.lm2:13305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13305) · [tinycthread.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-417) · [Адаптер LMX: os.lm2:13305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13305)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_3dc0631076aa5509).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: tss_delete](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L417)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:417 (tinycthread: tss_delete)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-417) · [Адаптер LMX: os.lm2:13305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13305)
 
-- [`os\thread\tss_get`](../../docs/core_catalog/bindings/os.lm2#L13353)
+- [`os\thread\tss_get`](../../docs/core_catalog/bindings/os.lm2#L13301)
 
   Получите значение для storage, специфичного для thread.
 
   **Результат:** Значение текущего thread, хранящееся в заданном storage thread.
 
-  **Форма вызова [`tss_get`](../../docs/core_catalog/bindings/os.lm2#L13353):**
+  **Форма вызова [`tss_get`](../../docs/core_catalog/bindings/os.lm2#L13301):**
 
   ```lm2
   os\thread\tinycthread\tss_get(input_key)
@@ -406,19 +406,19 @@
 
   **Реализация C:** [tinycthread.c:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-546)
 
-  Источник: [tinycthread.h:419](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L419) · [tinycthread.h:424](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L424)
+  Источник: [tinycthread.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-419) · [Адаптер LMX: os.lm2:13294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13294) · [tinycthread.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-424) · [Адаптер LMX: os.lm2:13294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13294)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_93e89d85a219885b).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: tss_get](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L424)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:424 (tinycthread: tss_get)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-424) · [Адаптер LMX: os.lm2:13294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13294)
 
-- [`os\thread\tss_set`](../../docs/core_catalog/bindings/os.lm2#L13170)
+- [`os\thread\tss_set`](../../docs/core_catalog/bindings/os.lm2#L13118)
 
   Установите значение для storage, специфичного для thread.
 
   **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-  **Форма вызова [`tss_set`](../../docs/core_catalog/bindings/os.lm2#L13170):**
+  **Форма вызова [`tss_set`](../../docs/core_catalog/bindings/os.lm2#L13118):**
 
   ```lm2
   os\thread\tinycthread\tss_set(input_key input_val)
@@ -426,11 +426,11 @@
 
   **Реализация C:** [tinycthread.c:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-555)
 
-  Источник: [tinycthread.h:426](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L426) · [tinycthread.h:433](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L433)
+  Источник: [tinycthread.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-426) · [Адаптер LMX: os.lm2:13109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13109) · [tinycthread.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-433) · [Адаптер LMX: os.lm2:13109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_1647d13164c4813b).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: tss_set](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L433)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:433 (tinycthread: tss_set)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-433) · [Адаптер LMX: os.lm2:13109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13109)
 
 ### Создание и состояние потоков
 
@@ -447,13 +447,13 @@
 | `pfnBeginThread`, `pfnEndThread` | Функции запуска/завершения потока из выбранной runtime Windows для SDL вариантов Runtime. |
 | `thr0`, `thr1` | Два входных дескриптора для проверки, обозначают ли они один поток. |
 
-- [`os\thread\CreateThread`](../../docs/core_catalog/bindings/os.lm2#L12201)
+- [`os\thread\CreateThread`](../../docs/core_catalog/bindings/os.lm2#L12159)
 
   Создайте новый thread с размером stack по умолчанию.
 
   **Результат:** непрозрачный pointer на новый object thread в случае успеха, NULL, если новый thread не может быть создан; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateThread`](../../docs/core_catalog/bindings/os.lm2#L12201):**
+  **Форма вызова [`SDL_CreateThread`](../../docs/core_catalog/bindings/os.lm2#L12159):**
 
   ```lm2
   os\thread\sdl\CreateThread(input_fn input_name input_data)
@@ -481,19 +481,19 @@
 
   </details>
 
-  Источник: [SDL_thread.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L185) · [SDL_thread.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L218)
+  Источник: [SDL_thread.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-185) · [Адаптер LMX: os.lm2:12147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12147) · [SDL_thread.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-218) · [Адаптер LMX: os.lm2:12147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12147)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d0d9a6c826722703).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CreateThread](https://wiki.libsdl.org/SDL3/SDL_CreateThread) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\CreateThreadRuntime`](../../docs/core_catalog/bindings/os.lm2#L12222)
+- [`os\thread\CreateThreadRuntime`](../../docs/core_catalog/bindings/os.lm2#L12180)
 
   Фактическая точка входа для SDL_CreateThread.
 
   **Результат:** непрозрачный pointer на новый object thread в случае успеха, NULL, если новый thread не может быть создан; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateThreadRuntime`](../../docs/core_catalog/bindings/os.lm2#L12222):**
+  **Форма вызова [`SDL_CreateThreadRuntime`](../../docs/core_catalog/bindings/os.lm2#L12180):**
 
   ```lm2
   os\thread\sdl\CreateThreadRuntime(input_fn input_name input_data input_pfnBeginThread input_pfnEndThread)
@@ -510,19 +510,19 @@
 
   **Реализация C:** [SDL_thread.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2FSDL_thread.c&lang=ru#line-413)
 
-  Источник: [SDL_thread.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L324) · [SDL_thread.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L340)
+  Источник: [SDL_thread.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-324) · [Адаптер LMX: os.lm2:12164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12164) · [SDL_thread.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-340) · [Адаптер LMX: os.lm2:12164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12164)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5674eb5b53a84fb7).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\CreateThreadWithProperties`](../../docs/core_catalog/bindings/os.lm2#L12023)
+- [`os\thread\CreateThreadWithProperties`](../../docs/core_catalog/bindings/os.lm2#L11981)
 
   Создайте новый thread с указанными свойствами.
 
   **Результат:** непрозрачный pointer на новый object thread в случае успеха, NULL, если новый thread не может быть создан; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateThreadWithProperties`](../../docs/core_catalog/bindings/os.lm2#L12023):**
+  **Форма вызова [`SDL_CreateThreadWithProperties`](../../docs/core_catalog/bindings/os.lm2#L11981):**
 
   ```lm2
   os\thread\sdl\CreateThreadWithProperties(input_props)
@@ -565,19 +565,19 @@
 
   </details>
 
-  Источник: [SDL_thread.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L220) · [SDL_thread.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L286)
+  Источник: [SDL_thread.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-220) · [Адаптер LMX: os.lm2:11973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11973) · [SDL_thread.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-286) · [Адаптер LMX: os.lm2:11973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11973)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_584b9a7e923f5630).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CreateThreadWithProperties](https://wiki.libsdl.org/SDL3/SDL_CreateThreadWithProperties) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\CreateThreadWithPropertiesRuntime`](../../docs/core_catalog/bindings/os.lm2#L12184)
+- [`os\thread\CreateThreadWithPropertiesRuntime`](../../docs/core_catalog/bindings/os.lm2#L12142)
 
   Фактическая точка входа для SDL_CreateThreadWithProperties.
 
   **Результат:** непрозрачный pointer на новый object thread в случае успеха, NULL, если новый thread не может быть создан; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateThreadWithPropertiesRuntime`](../../docs/core_catalog/bindings/os.lm2#L12184):**
+  **Форма вызова [`SDL_CreateThreadWithPropertiesRuntime`](../../docs/core_catalog/bindings/os.lm2#L12142):**
 
   ```lm2
   os\thread\sdl\CreateThreadWithPropertiesRuntime(input_props input_pfnBeginThread input_pfnEndThread)
@@ -594,17 +594,17 @@
 
   **Реализация C:** [SDL_thread.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2FSDL_thread.c&lang=ru#line-354)
 
-  Источник: [SDL_thread.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L342) · [SDL_thread.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L356)
+  Источник: [SDL_thread.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-342) · [Адаптер LMX: os.lm2:12130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12130) · [SDL_thread.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-356) · [Адаптер LMX: os.lm2:12130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12130)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dc9386a2505a8c52).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\DetachThread`](../../docs/core_catalog/bindings/os.lm2#L12866)
+- [`os\thread\DetachThread`](../../docs/core_catalog/bindings/os.lm2#L12824)
 
   Позвольте thread очиститься при выходе без вмешательства.
 
-  **Форма вызова [`SDL_DetachThread`](../../docs/core_catalog/bindings/os.lm2#L12866):**
+  **Форма вызова [`SDL_DetachThread`](../../docs/core_catalog/bindings/os.lm2#L12824):**
 
   ```lm2
   os\thread\sdl\DetachThread(input_thread)
@@ -636,19 +636,19 @@
 
   **Реализация C:** [SDL_thread.c:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2FSDL_thread.c&lang=ru#line-495)
 
-  Источник: [SDL_thread.h:489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L489) · [SDL_thread.h:525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L525)
+  Источник: [SDL_thread.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-489) · [Адаптер LMX: os.lm2:12818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12818) · [SDL_thread.h:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-525) · [Адаптер LMX: os.lm2:12818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12818)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3a5651f0de1b898d).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_DetachThread](https://wiki.libsdl.org/SDL3/SDL_DetachThread) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\GetCurrentThreadID`](../../docs/core_catalog/bindings/os.lm2#L12493)
+- [`os\thread\GetCurrentThreadID`](../../docs/core_catalog/bindings/os.lm2#L12451)
 
   Получите идентификатор thread для текущего thread.
 
   **Результат:** ID текущего thread.
 
-  **Форма вызова [`SDL_GetCurrentThreadID`](../../docs/core_catalog/bindings/os.lm2#L12493):**
+  **Форма вызова [`SDL_GetCurrentThreadID`](../../docs/core_catalog/bindings/os.lm2#L12451):**
 
   ```lm2
   os\thread\sdl\GetCurrentThreadID()
@@ -683,19 +683,19 @@
 
   </details>
 
-  Источник: [SDL_thread.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L380) · [SDL_thread.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L398)
+  Источник: [SDL_thread.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-380) · [Адаптер LMX: os.lm2:12444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12444) · [SDL_thread.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-398) · [Адаптер LMX: os.lm2:12444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12444)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5610a5532ff0f9a7).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetCurrentThreadID](https://wiki.libsdl.org/SDL3/SDL_GetCurrentThreadID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\GetThreadID`](../../docs/core_catalog/bindings/os.lm2#L12834)
+- [`os\thread\GetThreadID`](../../docs/core_catalog/bindings/os.lm2#L12792)
 
   Получите идентификатор thread для указанного thread.
 
   **Результат:** ID указанного thread или ID текущего thread, если `thread` равен NULL.
 
-  **Форма вызова [`SDL_GetThreadID`](../../docs/core_catalog/bindings/os.lm2#L12834):**
+  **Форма вызова [`SDL_GetThreadID`](../../docs/core_catalog/bindings/os.lm2#L12792):**
 
   ```lm2
   os\thread\sdl\GetThreadID(input_thread)
@@ -717,19 +717,19 @@
 
   **Реализация C:** [SDL_thread.c:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2FSDL_thread.c&lang=ru#line-440)
 
-  Источник: [SDL_thread.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L400) · [SDL_thread.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L417)
+  Источник: [SDL_thread.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-400) · [Адаптер LMX: os.lm2:12785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12785) · [SDL_thread.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-417) · [Адаптер LMX: os.lm2:12785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12785)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7da802f46de56536).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetThreadID](https://wiki.libsdl.org/SDL3/SDL_GetThreadID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\GetThreadName`](../../docs/core_catalog/bindings/os.lm2#L12856)
+- [`os\thread\GetThreadName`](../../docs/core_catalog/bindings/os.lm2#L12814)
 
   Получите имя thread, указанное в SDL_CreateThread().
 
   **Результат:** pointer на string UTF-8 , которая называет указанный thread, или NULL, если у него нет имени.
 
-  **Форма вызова [`SDL_GetThreadName`](../../docs/core_catalog/bindings/os.lm2#L12856):**
+  **Форма вызова [`SDL_GetThreadName`](../../docs/core_catalog/bindings/os.lm2#L12814):**
 
   ```lm2
   os\thread\sdl\GetThreadName(input_thread)
@@ -746,19 +746,19 @@
 
   **Реализация C:** [SDL_thread.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2FSDL_thread.c&lang=ru#line-454)
 
-  Источник: [SDL_thread.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L367) · [SDL_thread.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L378)
+  Источник: [SDL_thread.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-367) · [Адаптер LMX: os.lm2:12807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12807) · [SDL_thread.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-378) · [Адаптер LMX: os.lm2:12807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12807)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4a39918e85130b1a).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetThreadName](https://wiki.libsdl.org/SDL3/SDL_GetThreadName) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\GetThreadState`](../../docs/core_catalog/bindings/os.lm2#L12845)
+- [`os\thread\GetThreadState`](../../docs/core_catalog/bindings/os.lm2#L12803)
 
   Получить текущее состояние thread.
 
   **Результат:** текущее состояние thread или SDL_THREAD_UNKNOWN, если thread недействителен.
 
-  **Форма вызова [`SDL_GetThreadState`](../../docs/core_catalog/bindings/os.lm2#L12845):**
+  **Форма вызова [`SDL_GetThreadState`](../../docs/core_catalog/bindings/os.lm2#L12803):**
 
   ```lm2
   os\thread\sdl\GetThreadState(input_thread)
@@ -777,19 +777,19 @@
 
   **Реализация C:** [SDL_thread.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2FSDL_thread.c&lang=ru#line-486)
 
-  Источник: [SDL_thread.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L474) · [SDL_thread.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L487)
+  Источник: [SDL_thread.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-474) · [Адаптер LMX: os.lm2:12796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12796) · [SDL_thread.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-487) · [Адаптер LMX: os.lm2:12796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12796)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9c87920c246930bb).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetThreadState](https://wiki.libsdl.org/SDL3/SDL_GetThreadState) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\SetCurrentThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L12125)
+- [`os\thread\SetCurrentThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L12083)
 
   Установите приоритет для текущего thread.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetCurrentThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L12125):**
+  **Форма вызова [`SDL_SetCurrentThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L12083):**
 
   ```lm2
   os\thread\sdl\SetCurrentThreadPriority(input_priority)
@@ -823,17 +823,17 @@
 
   **Реализация C:** [SDL_thread.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2FSDL_thread.c&lang=ru#line-463)
 
-  Источник: [SDL_thread.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L419) · [SDL_thread.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L434)
+  Источник: [SDL_thread.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-419) · [Адаптер LMX: os.lm2:12076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12076) · [SDL_thread.h:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-434) · [Адаптер LMX: os.lm2:12076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12076)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c2d2b66f39be5f7a).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetCurrentThreadPriority](https://wiki.libsdl.org/SDL3/SDL_SetCurrentThreadPriority) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\WaitThread`](../../docs/core_catalog/bindings/os.lm2#L12452)
+- [`os\thread\WaitThread`](../../docs/core_catalog/bindings/os.lm2#L12410)
 
   Подождите, пока thread завершится.
 
-  **Форма вызова [`SDL_WaitThread`](../../docs/core_catalog/bindings/os.lm2#L12452):**
+  **Форма вызова [`SDL_WaitThread`](../../docs/core_catalog/bindings/os.lm2#L12410):**
 
   ```lm2
   os\thread\sdl\WaitThread(input_thread input_status)
@@ -865,17 +865,17 @@
 
   **Реализация C:** [SDL_thread.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2FSDL_thread.c&lang=ru#line-468)
 
-  Источник: [SDL_thread.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L436) · [SDL_thread.h:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_thread.h#L472)
+  Источник: [SDL_thread.h:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-436) · [Адаптер LMX: os.lm2:12401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12401) · [SDL_thread.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_thread.h&lang=ru#line-472) · [Адаптер LMX: os.lm2:12401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12401)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e59bc1e1d5f7f384).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_WaitThread](https://wiki.libsdl.org/SDL3/SDL_WaitThread) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\thread_create`](../../docs/core_catalog/bindings/os.lm2#L9438)
+- [`os\thread\thread_create`](../../docs/core_catalog/bindings/os.lm2#L9397)
 
   Создать новый thread выполнения
 
-  **Форма вызова [`apr_thread_create`](../../docs/core_catalog/bindings/os.lm2#L9438):**
+  **Форма вызова [`apr_thread_create`](../../docs/core_catalog/bindings/os.lm2#L9397):**
 
   ```lm2
   os\thread\apr\thread_create(input_new_thread input_attr input_func input_data input_cont)
@@ -892,17 +892,17 @@
 
   </details>
 
-  Источник: [apr_thread_proc.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L259) · [apr_thread_proc.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L267)
+  Источник: [apr_thread_proc.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-259) · [Адаптер LMX: os.lm2:9383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9383) · [apr_thread_proc.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-267) · [Адаптер LMX: os.lm2:9383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9383)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_6b17f758e8e883ed).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\thread_data_get`](../../docs/core_catalog/bindings/os.lm2#L9244)
+- [`os\thread\thread_data_get`](../../docs/core_catalog/bindings/os.lm2#L9203)
 
   Возвращает пользовательские данные, связанные с текущим thread.
 
-  **Форма вызова [`apr_thread_data_get`](../../docs/core_catalog/bindings/os.lm2#L9244):**
+  **Форма вызова [`apr_thread_data_get`](../../docs/core_catalog/bindings/os.lm2#L9203):**
 
   ```lm2
   os\thread\apr\thread_data_get(input_data input_key input_thread)
@@ -919,17 +919,17 @@
 
   </details>
 
-  Источник: [apr_thread_proc.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L320) · [apr_thread_proc.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L326)
+  Источник: [apr_thread_proc.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-320) · [Адаптер LMX: os.lm2:9193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9193) · [apr_thread_proc.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-326) · [Адаптер LMX: os.lm2:9193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9193)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5a67951d8b140ad3).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\thread_data_set`](../../docs/core_catalog/bindings/os.lm2#L8710)
+- [`os\thread\thread_data_set`](../../docs/core_catalog/bindings/os.lm2#L8669)
 
   Установите пользовательские данные, связанные с текущим thread.
 
-  **Форма вызова [`apr_thread_data_set`](../../docs/core_catalog/bindings/os.lm2#L8710):**
+  **Форма вызова [`apr_thread_data_set`](../../docs/core_catalog/bindings/os.lm2#L8669):**
 
   ```lm2
   os\thread\apr\thread_data_set(input_data input_key input_cleanup input_thread)
@@ -946,17 +946,17 @@
 
   </details>
 
-  Источник: [apr_thread_proc.h:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L329) · [apr_thread_proc.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L336)
+  Источник: [apr_thread_proc.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-329) · [Адаптер LMX: os.lm2:8657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8657) · [apr_thread_proc.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-336) · [Адаптер LMX: os.lm2:8657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8657)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5c70efbbafb566f7).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\thread_detach`](../../docs/core_catalog/bindings/os.lm2#L9968)
+- [`os\thread\thread_detach`](../../docs/core_catalog/bindings/os.lm2#L9929)
 
   отсоединить нить
 
-  **Форма вызова [`apr_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L9968):**
+  **Форма вызова [`apr_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L9929):**
 
   ```lm2
   os\thread\apr\thread_detach(input_thd)
@@ -973,17 +973,17 @@
 
   </details>
 
-  Источник: [apr_thread_proc.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L314) · [apr_thread_proc.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L318)
+  Источник: [apr_thread_proc.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-314) · [Адаптер LMX: os.lm2:9923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9923) · [apr_thread_proc.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-318) · [Адаптер LMX: os.lm2:9923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9923)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_203b7ce3ab50e361).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\thread_exit`](../../docs/core_catalog/bindings/os.lm2#L9191)
+- [`os\thread\thread_exit`](../../docs/core_catalog/bindings/os.lm2#L9150)
 
   остановить текущий thread
 
-  **Форма вызова [`apr_thread_exit`](../../docs/core_catalog/bindings/os.lm2#L9191):**
+  **Форма вызова [`apr_thread_exit`](../../docs/core_catalog/bindings/os.lm2#L9150):**
 
   ```lm2
   os\thread\apr\thread_exit(input_thd input_retval)
@@ -1000,17 +1000,17 @@
 
   </details>
 
-  Источник: [apr_thread_proc.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L272) · [apr_thread_proc.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L277)
+  Источник: [apr_thread_proc.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-272) · [Адаптер LMX: os.lm2:9142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9142) · [apr_thread_proc.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-277) · [Адаптер LMX: os.lm2:9142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9142)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_24d080d7da64b67d).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\thread_join`](../../docs/core_catalog/bindings/os.lm2#L9112)
+- [`os\thread\thread_join`](../../docs/core_catalog/bindings/os.lm2#L9071)
 
   блокировать до тех пор, пока нужный thread не перестанет выполняться.
 
-  **Форма вызова [`apr_thread_join`](../../docs/core_catalog/bindings/os.lm2#L9112):**
+  **Форма вызова [`apr_thread_join`](../../docs/core_catalog/bindings/os.lm2#L9071):**
 
   ```lm2
   os\thread\apr\thread_join(input_retval input_thd)
@@ -1027,17 +1027,17 @@
 
   </details>
 
-  Источник: [apr_thread_proc.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L280) · [apr_thread_proc.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L285)
+  Источник: [apr_thread_proc.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-280) · [Адаптер LMX: os.lm2:9063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9063) · [apr_thread_proc.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-285) · [Адаптер LMX: os.lm2:9063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9063)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d7b205692d049219).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\thread_yield`](../../docs/core_catalog/bindings/os.lm2#L9687)
+- [`os\thread\thread_yield`](../../docs/core_catalog/bindings/os.lm2#L9646)
 
   заставить текущий thread передать процессор
 
-  **Форма вызова [`apr_thread_yield`](../../docs/core_catalog/bindings/os.lm2#L9687):**
+  **Форма вызова [`apr_thread_yield`](../../docs/core_catalog/bindings/os.lm2#L9646):**
 
   ```lm2
   os\thread\apr\thread_yield()
@@ -1054,17 +1054,17 @@
 
   </details>
 
-  Источник: [apr_thread_proc.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L288) · [apr_thread_proc.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L291)
+  Источник: [apr_thread_proc.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-288) · [Адаптер LMX: os.lm2:9641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9641) · [apr_thread_proc.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-291) · [Адаптер LMX: os.lm2:9641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9641)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_762411f74a110ec3).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\threadattr_create`](../../docs/core_catalog/bindings/os.lm2#L9451)
+- [`os\thread\threadattr_create`](../../docs/core_catalog/bindings/os.lm2#L9410)
 
   Создайте и инициализируйте новую переменную threadattr.
 
-  **Форма вызова [`apr_threadattr_create`](../../docs/core_catalog/bindings/os.lm2#L9451):**
+  **Форма вызова [`apr_threadattr_create`](../../docs/core_catalog/bindings/os.lm2#L9410):**
 
   ```lm2
   os\thread\apr\threadattr_create(input_new_attr input_cont)
@@ -1081,19 +1081,19 @@
 
   </details>
 
-  Источник: [apr_thread_proc.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L214) · [apr_thread_proc.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L219)
+  Источник: [apr_thread_proc.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-214) · [Адаптер LMX: os.lm2:9402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9402) · [apr_thread_proc.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-219) · [Адаптер LMX: os.lm2:9402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9402)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0360965bfc86e0de).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\threadattr_detach_get`](../../docs/core_catalog/bindings/os.lm2#L9980)
+- [`os\thread\threadattr_detach_get`](../../docs/core_catalog/bindings/os.lm2#L9941)
 
   Получите состояние отсоединения для этого threadattr.
 
   **Результат:** APR_DETACH, если thread должны быть отсоединены, или APR_NOTDETACH, если thread должны быть объединены.
 
-  **Форма вызова [`apr_threadattr_detach_get`](../../docs/core_catalog/bindings/os.lm2#L9980):**
+  **Форма вызова [`apr_threadattr_detach_get`](../../docs/core_catalog/bindings/os.lm2#L9941):**
 
   ```lm2
   os\thread\apr\threadattr_detach_get(input_attr)
@@ -1110,17 +1110,17 @@
 
   </details>
 
-  Источник: [apr_thread_proc.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L230) · [apr_thread_proc.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L236)
+  Источник: [apr_thread_proc.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-230) · [Адаптер LMX: os.lm2:9934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9934) · [apr_thread_proc.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-236) · [Адаптер LMX: os.lm2:9934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9934)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4f581a6bcc874e5f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\threadattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L9204)
+- [`os\thread\threadattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L9163)
 
   Установите, если вновь созданные thread должны создаваться в отключенном состоянии.
 
-  **Форма вызова [`apr_threadattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L9204):**
+  **Форма вызова [`apr_threadattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L9163):**
 
   ```lm2
   os\thread\apr\threadattr_detach_set(input_attr input_on)
@@ -1137,57 +1137,57 @@
 
   </details>
 
-  Источник: [apr_thread_proc.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L222) · [apr_thread_proc.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L227)
+  Источник: [apr_thread_proc.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-222) · [Адаптер LMX: os.lm2:9155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9155) · [apr_thread_proc.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-227) · [Адаптер LMX: os.lm2:9155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9155)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_920e659408179403).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\cute_thread_create`](../../docs/core_catalog/bindings/os.lm2#L10783)
+- [`os\thread\cute_thread_create`](../../docs/core_catalog/bindings/os.lm2#L10744)
 
-  **Форма вызова [`cute_thread_create`](../../docs/core_catalog/bindings/os.lm2#L10783):**
+  **Форма вызова [`cute_thread_create`](../../docs/core_catalog/bindings/os.lm2#L10744):**
 
   ```lm2
   os\thread\cute_sync\cute_thread_create(input_func input_name input_udata)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-638) · [cute_sync.h:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-792) · [cute_sync.h:1074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1074)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-638) · [Адаптер LMX: os.lm2:10735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10735) · [cute_sync.h:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-792) · [Адаптер LMX: os.lm2:10735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10735) · [cute_sync.h:1074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1074) · [Адаптер LMX: os.lm2:10735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10735)
 
-  Источник: [cute_sync.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L150)
+  Источник: [cute_sync.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-150) · [Адаптер LMX: os.lm2:10735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10735)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_b69fbdd447c214db).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L11068)
+- [`os\thread\cute_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L11033)
 
   Оптимизация, означающая, что thread никогда не будет вызывать `cute_thread_wait`. Полезно для некоторых долгоживущих thread. Недопустимо вызывать `cute_thread_wait` в отдельном thread. Недопустимо вызывать `cute_thread_wait` в thread более одного раза. Более подробное описание смотрите по этой ссылке: https://wiki.libsdl.org/SDL3/SDL_DetachThread.
 
-  **Форма вызова [`cute_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L11068):**
+  **Форма вызова [`cute_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L11033):**
 
   ```lm2
   os\thread\cute_sync\cute_thread_detach(input_thread)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-643) · [cute_sync.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-800) · [cute_sync.h:1093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1093)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-643) · [Адаптер LMX: os.lm2:11025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11025) · [cute_sync.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-800) · [Адаптер LMX: os.lm2:11025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11025) · [cute_sync.h:1093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1093) · [Адаптер LMX: os.lm2:11025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11025)
 
-  Источник: [cute_sync.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L152) · [cute_sync.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L159)
+  Источник: [cute_sync.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-152) · [Адаптер LMX: os.lm2:11025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11025) · [cute_sync.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-159) · [Адаптер LMX: os.lm2:11025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11025)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_d6b36eff8e33b8ad).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_thread_get_id`](../../docs/core_catalog/bindings/os.lm2#L11045)
+- [`os\thread\cute_thread_get_id`](../../docs/core_catalog/bindings/os.lm2#L11008)
 
-  **Форма вызова [`cute_thread_get_id`](../../docs/core_catalog/bindings/os.lm2#L11045):**
+  **Форма вызова [`cute_thread_get_id`](../../docs/core_catalog/bindings/os.lm2#L11008):**
 
   ```lm2
   os\thread\cute_sync\cute_thread_get_id(input_thread)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-648) · [cute_sync.h:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-805) · [cute_sync.h:1098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1098)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-648) · [Адаптер LMX: os.lm2:11002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11002) · [cute_sync.h:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-805) · [Адаптер LMX: os.lm2:11002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11002) · [cute_sync.h:1098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1098) · [Адаптер LMX: os.lm2:11002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11002)
 
-  Источник: [cute_sync.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L160)
+  Источник: [cute_sync.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-160) · [Адаптер LMX: os.lm2:11002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11002)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_600144cc7da8077f).
 
@@ -1197,161 +1197,161 @@
 
   **Форма вызова `cute_thread_id`:** Объявление f() в C99 не задаёт требования к argument
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-653) · [cute_sync.h:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-810) · [cute_sync.h:1103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1103)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-653) · [Описание LMX: bundles_extra_cute_sync.lmx:86](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_sync.lmx&lang=ru#line-86) · [cute_sync.h:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-810) · [Описание LMX: bundles_extra_cute_sync.lmx:86](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_sync.lmx&lang=ru#line-86) · [cute_sync.h:1103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1103) · [Описание LMX: bundles_extra_cute_sync.lmx:86](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_sync.lmx&lang=ru#line-86)
 
-  Источник: [cute_sync.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L161)
+  Источник: [cute_sync.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-161) · [Описание LMX: bundles_extra_cute_sync.lmx:86](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_sync.lmx&lang=ru#line-86)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_9c76f3f12ee1686d).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_thread_wait`](../../docs/core_catalog/bindings/os.lm2#L11057)
+- [`os\thread\cute_thread_wait`](../../docs/core_catalog/bindings/os.lm2#L11021)
 
   Ожидает завершения thread (если он еще не завершился) и возвращает код возврата thread. Если thread не был отсоединен, эту function необходимо использовать, в противном случае утечкой считается оставление thread висеть (даже если он завершил выполнение и вернулся).
 
-  **Форма вызова [`cute_thread_wait`](../../docs/core_catalog/bindings/os.lm2#L11057):**
+  **Форма вызова [`cute_thread_wait`](../../docs/core_catalog/bindings/os.lm2#L11021):**
 
   ```lm2
   os\thread\cute_sync\cute_thread_wait(input_thread)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-658) · [cute_sync.h:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-815) · [cute_sync.h:1108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1108)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-658) · [Адаптер LMX: os.lm2:11012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11012) · [cute_sync.h:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-815) · [Адаптер LMX: os.lm2:11012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11012) · [cute_sync.h:1108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1108) · [Адаптер LMX: os.lm2:11012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11012)
 
-  Источник: [cute_sync.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L163) · [cute_sync.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L169)
+  Источник: [cute_sync.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-163) · [Адаптер LMX: os.lm2:11012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11012) · [cute_sync.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-169) · [Адаптер LMX: os.lm2:11012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11012)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_def9e8b0c15c1ce1).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\thread_current_id`](../../docs/core_catalog/bindings/os.lm2#L11604)
+- [`os\thread\thread_current_id`](../../docs/core_catalog/bindings/os.lm2#L11562)
 
-  **Форма вызова [`gb_thread_current_id`](../../docs/core_catalog/bindings/os.lm2#L11604):**
+  **Форма вызова [`gb_thread_current_id`](../../docs/core_catalog/bindings/os.lm2#L11562):**
 
   ```lm2
   os\thread\gb\thread_current_id()
   ```
 
-  **Реализация в заголовке:** [gb.h:4742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4742)
+  **Реализация в заголовке:** [gb.h:4742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4742) · [Адаптер LMX: os.lm2:11557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11557)
 
-  Источник: [gb.h:994](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L994)
+  Источник: [gb.h:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-994) · [Адаптер LMX: os.lm2:11557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11557)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_c4106ad4f180cac5).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_thread_current_id](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L994)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:994 (gb: gb_thread_current_id)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-994) · [Адаптер LMX: os.lm2:11557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11557)
 
-- [`os\thread\thread_destroy`](../../docs/core_catalog/bindings/os.lm2#L11787)
+- [`os\thread\thread_destroy`](../../docs/core_catalog/bindings/os.lm2#L11745)
 
-  **Форма вызова [`gb_thread_destroy`](../../docs/core_catalog/bindings/os.lm2#L11787):**
+  **Форма вызова [`gb_thread_destroy`](../../docs/core_catalog/bindings/os.lm2#L11745):**
 
   ```lm2
   os\thread\gb\thread_destroy(input_t)
   ```
 
-  **Реализация в заголовке:** [gb.h:4670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4670)
+  **Реализация в заголовке:** [gb.h:4670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4670) · [Адаптер LMX: os.lm2:11741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11741)
 
-  Источник: [gb.h:989](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L989)
+  Источник: [gb.h:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-989) · [Адаптер LMX: os.lm2:11741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11741)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_c451c028a1dffd84).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_thread_destroy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L989)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:989 (gb: gb_thread_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-989) · [Адаптер LMX: os.lm2:11741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11741)
 
-- [`os\thread\thread_init`](../../docs/core_catalog/bindings/os.lm2#L11792)
+- [`os\thread\thread_init`](../../docs/core_catalog/bindings/os.lm2#L11750)
 
-  **Форма вызова [`gb_thread_init`](../../docs/core_catalog/bindings/os.lm2#L11792):**
+  **Форма вызова [`gb_thread_init`](../../docs/core_catalog/bindings/os.lm2#L11750):**
 
   ```lm2
   os\thread\gb\thread_init(input_t)
   ```
 
-  **Реализация в заголовке:** [gb.h:4660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4660)
+  **Реализация в заголовке:** [gb.h:4660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4660) · [Адаптер LMX: os.lm2:11741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11741)
 
-  Источник: [gb.h:988](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L988)
+  Источник: [gb.h:988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-988) · [Адаптер LMX: os.lm2:11741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11741)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e129f5d1501a8684).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_thread_init](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L988)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:988 (gb: gb_thread_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-988) · [Адаптер LMX: os.lm2:11741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11741)
 
-- [`os\thread\thread_is_running`](../../docs/core_catalog/bindings/os.lm2#L11807)
+- [`os\thread\thread_is_running`](../../docs/core_catalog/bindings/os.lm2#L11765)
 
-  **Форма вызова [`gb_thread_is_running`](../../docs/core_catalog/bindings/os.lm2#L11807):**
+  **Форма вызова [`gb_thread_is_running`](../../docs/core_catalog/bindings/os.lm2#L11765):**
 
   ```lm2
   os\thread\gb\thread_is_running(input_t)
   ```
 
-  **Реализация в заголовке:** [gb.h:4740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4740)
+  **Реализация в заголовке:** [gb.h:4740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4740) · [Адаптер LMX: os.lm2:11760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11760)
 
-  Источник: [gb.h:993](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L993)
+  Источник: [gb.h:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-993) · [Адаптер LMX: os.lm2:11760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11760)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_56245a4511cc5950).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_thread_is_running](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L993)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:993 (gb: gb_thread_is_running)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-993) · [Адаптер LMX: os.lm2:11760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11760)
 
-- [`os\thread\gb\thread_join`](../../docs/core_catalog/bindings/os.lm2#L11797)
+- [`os\thread\gb\thread_join`](../../docs/core_catalog/bindings/os.lm2#L11755)
 
-  **Форма вызова [`gb_thread_join`](../../docs/core_catalog/bindings/os.lm2#L11797):**
+  **Форма вызова [`gb_thread_join`](../../docs/core_catalog/bindings/os.lm2#L11755):**
 
   ```lm2
   os\thread\gb\thread_join(input_t)
   ```
 
-  **Реализация в заголовке:** [gb.h:4726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4726)
+  **Реализация в заголовке:** [gb.h:4726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4726) · [Адаптер LMX: os.lm2:11741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11741)
 
-  Источник: [gb.h:992](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L992)
+  Источник: [gb.h:992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-992) · [Адаптер LMX: os.lm2:11741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11741)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9d3e630736e28ebd).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_thread_join](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L992)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:992 (gb: gb_thread_join)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-992) · [Адаптер LMX: os.lm2:11741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11741)
 
-- [`os\thread\thread_set_name`](../../docs/core_catalog/bindings/os.lm2#L11567)
+- [`os\thread\thread_set_name`](../../docs/core_catalog/bindings/os.lm2#L11525)
 
-  **Форма вызова [`gb_thread_set_name`](../../docs/core_catalog/bindings/os.lm2#L11567):**
+  **Форма вызова [`gb_thread_set_name`](../../docs/core_catalog/bindings/os.lm2#L11525):**
 
   ```lm2
   os\thread\gb\thread_set_name(input_t input_name)
   ```
 
-  **Реализация в заголовке:** [gb.h:4768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4768)
+  **Реализация в заголовке:** [gb.h:4768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4768) · [Адаптер LMX: os.lm2:11519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11519)
 
-  Источник: [gb.h:995](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L995)
+  Источник: [gb.h:995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-995) · [Адаптер LMX: os.lm2:11519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11519)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_3382350793807fd4).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_thread_set_name](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L995)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:995 (gb: gb_thread_set_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-995) · [Адаптер LMX: os.lm2:11519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11519)
 
-- [`os\thread\thread_start`](../../docs/core_catalog/bindings/os.lm2#L11580)
+- [`os\thread\thread_start`](../../docs/core_catalog/bindings/os.lm2#L11538)
 
-  **Форма вызова [`gb_thread_start`](../../docs/core_catalog/bindings/os.lm2#L11580):**
+  **Форма вызова [`gb_thread_start`](../../docs/core_catalog/bindings/os.lm2#L11538):**
 
   ```lm2
   os\thread\gb\thread_start(input_t input_proc input_data)
   ```
 
-  **Реализация в заголовке:** [gb.h:4697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4697)
+  **Реализация в заголовке:** [gb.h:4697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4697) · [Адаптер LMX: os.lm2:11530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11530)
 
-  Источник: [gb.h:990](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L990)
+  Источник: [gb.h:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-990) · [Адаптер LMX: os.lm2:11530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11530)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_00f653f7179684a1).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_thread_start](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L990)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:990 (gb: gb_thread_start)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-990) · [Адаптер LMX: os.lm2:11530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11530)
 
-- [`os\thread\thread_start_with_stack`](../../docs/core_catalog/bindings/os.lm2#L11595)
+- [`os\thread\thread_start_with_stack`](../../docs/core_catalog/bindings/os.lm2#L11553)
 
-  **Форма вызова [`gb_thread_start_with_stack`](../../docs/core_catalog/bindings/os.lm2#L11595):**
+  **Форма вызова [`gb_thread_start_with_stack`](../../docs/core_catalog/bindings/os.lm2#L11553):**
 
   ```lm2
   os\thread\gb\thread_start_with_stack(input_t input_proc input_data input_stack_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:4699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4699)
+  **Реализация в заголовке:** [gb.h:4699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4699) · [Адаптер LMX: os.lm2:11543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11543)
 
-  Источник: [gb.h:991](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L991)
+  Источник: [gb.h:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-991) · [Адаптер LMX: os.lm2:11543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11543)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_f0d66d3c25dc4cd0).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_thread_start_with_stack](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L991)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:991 (gb: gb_thread_start_with_stack)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-991) · [Адаптер LMX: os.lm2:11543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11543)
 
-- [`os\thread\thrd_create`](../../docs/core_catalog/bindings/os.lm2#L13126)
+- [`os\thread\thrd_create`](../../docs/core_catalog/bindings/os.lm2#L13074)
 
   Создайте новую тему.
 
@@ -1377,7 +1377,7 @@
 
   Лицензия примера — Zlib.
 
-  **Форма вызова [`thrd_create`](../../docs/core_catalog/bindings/os.lm2#L13126):**
+  **Форма вызова [`thrd_create`](../../docs/core_catalog/bindings/os.lm2#L13074):**
 
   ```lm2
   os\thread\tinycthread\thrd_create(input_thr input_func input_arg)
@@ -1392,19 +1392,19 @@
 
   **Реализация C:** [tinycthread.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-355)
 
-  Источник: [tinycthread.h:324](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L324) · [tinycthread.h:336](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L336)
+  Источник: [tinycthread.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-324) · [Адаптер LMX: os.lm2:13062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13062) · [tinycthread.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-336) · [Адаптер LMX: os.lm2:13062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13062)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_2c3107e411f68857).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: thrd_create](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L336)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:336 (tinycthread: thrd_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-336) · [Адаптер LMX: os.lm2:13062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13062)
 
-- [`os\thread\thrd_current`](../../docs/core_catalog/bindings/os.lm2#L13191)
+- [`os\thread\thrd_current`](../../docs/core_catalog/bindings/os.lm2#L13139)
 
   Определите вызывающий thread.
 
   **Результат:** Идентификатор вызывающего thread.
 
-  **Форма вызова [`thrd_current`](../../docs/core_catalog/bindings/os.lm2#L13191):**
+  **Форма вызова [`thrd_current`](../../docs/core_catalog/bindings/os.lm2#L13139):**
 
   ```lm2
   os\thread\tinycthread\thrd_current()
@@ -1412,17 +1412,17 @@
 
   **Реализация C:** [tinycthread.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-387)
 
-  Источник: [tinycthread.h:338](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L338) · [tinycthread.h:341](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L341)
+  Источник: [tinycthread.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-338) · [Адаптер LMX: os.lm2:13132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13132) · [tinycthread.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-341) · [Адаптер LMX: os.lm2:13132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13132)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_0fb1f069aa7ff255).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: thrd_current](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L341)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:341 (tinycthread: thrd_current)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-341) · [Адаптер LMX: os.lm2:13132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13132)
 
-- [`os\thread\thrd_detach`](../../docs/core_catalog/bindings/os.lm2#L13321)
+- [`os\thread\thrd_detach`](../../docs/core_catalog/bindings/os.lm2#L13269)
 
   не YET IMPLEMENTED.
 
-  **Форма вызова [`thrd_detach`](../../docs/core_catalog/bindings/os.lm2#L13321):**
+  **Форма вызова [`thrd_detach`](../../docs/core_catalog/bindings/os.lm2#L13269):**
 
   ```lm2
   os\thread\tinycthread\thrd_detach(input_thr)
@@ -1430,20 +1430,20 @@
 
   **Реализация C:** [tinycthread.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-396)
 
-  Источник: [tinycthread.h:343](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L343) · [tinycthread.h:345](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L345)
+  Источник: [tinycthread.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-343) · [Адаптер LMX: os.lm2:13263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13263) · [tinycthread.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-345) · [Адаптер LMX: os.lm2:13263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13263)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_55d276627c6d821b).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: thrd_detach](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L345)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:345 (tinycthread: thrd_detach)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-345) · [Адаптер LMX: os.lm2:13263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13263)
 
-- [`os\thread\thrd_equal`](../../docs/core_catalog/bindings/os.lm2#L13311)
+- [`os\thread\thrd_equal`](../../docs/core_catalog/bindings/os.lm2#L13259)
 
   Сравните два идентификатора thread. function определяет, относятся ли два идентификатора thread к одному и тому же thread.
 
   **Результат:** Ноль, если два идентификатора thread относятся к разным thread.
   В противном случае возвращается ненулевое значение.
 
-  **Форма вызова [`thrd_equal`](../../docs/core_catalog/bindings/os.lm2#L13311):**
+  **Форма вызова [`thrd_equal`](../../docs/core_catalog/bindings/os.lm2#L13259):**
 
   ```lm2
   os\thread\tinycthread\thrd_equal(input_thr0 input_thr1)
@@ -1451,17 +1451,17 @@
 
   **Реализация C:** [tinycthread.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-403)
 
-  Источник: [tinycthread.h:347](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L347) · [tinycthread.h:352](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L352)
+  Источник: [tinycthread.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-347) · [Адаптер LMX: os.lm2:13250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13250) · [tinycthread.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-352) · [Адаптер LMX: os.lm2:13250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13250)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_dd46ba538bf8ad27).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: thrd_equal](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L352)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:352 (tinycthread: thrd_equal)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-352) · [Адаптер LMX: os.lm2:13250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13250)
 
-- [`os\thread\thrd_exit`](../../docs/core_catalog/bindings/os.lm2#L13029)
+- [`os\thread\thrd_exit`](../../docs/core_catalog/bindings/os.lm2#L12977)
 
   Завершить выполнение вызывающего thread.
 
-  **Форма вызова [`thrd_exit`](../../docs/core_catalog/bindings/os.lm2#L13029):**
+  **Форма вызова [`thrd_exit`](../../docs/core_catalog/bindings/os.lm2#L12977):**
 
   ```lm2
   os\thread\tinycthread\thrd_exit(input_res)
@@ -1469,13 +1469,13 @@
 
   **Реализация C:** [tinycthread.c:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-412)
 
-  Источник: [tinycthread.h:354](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L354) · [tinycthread.h:357](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L357)
+  Источник: [tinycthread.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-354) · [Адаптер LMX: os.lm2:12972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12972) · [tinycthread.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-357) · [Адаптер LMX: os.lm2:12972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12972)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_04aa9365a56af247).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: thrd_exit](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L357)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:357 (tinycthread: thrd_exit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-357) · [Адаптер LMX: os.lm2:12972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12972)
 
-- [`os\thread\thrd_join`](../../docs/core_catalog/bindings/os.lm2#L13156)
+- [`os\thread\thrd_join`](../../docs/core_catalog/bindings/os.lm2#L13104)
 
   Подождите, пока thread завершится. function объединяет данный thread с текущим thread, блокируя его до тех пор, пока другой thread не завершится.
 
@@ -1498,7 +1498,7 @@
 
   Лицензия примера — Zlib.
 
-  **Форма вызова [`thrd_join`](../../docs/core_catalog/bindings/os.lm2#L13156):**
+  **Форма вызова [`thrd_join`](../../docs/core_catalog/bindings/os.lm2#L13104):**
 
   ```lm2
   os\thread\tinycthread\thrd_join(input_thr input_res)
@@ -1506,11 +1506,11 @@
 
   **Реализация C:** [tinycthread.c:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-426)
 
-  Источник: [tinycthread.h:359](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L359) · [tinycthread.h:368](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L368)
+  Источник: [tinycthread.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-359) · [Адаптер LMX: os.lm2:13093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13093) · [tinycthread.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-368) · [Адаптер LMX: os.lm2:13093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13093)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_2f84f25e3140cbce).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: thrd_join](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L368)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:368 (tinycthread: thrd_join)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-368) · [Адаптер LMX: os.lm2:13093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13093)
 
 <a id="example-capi_dd46ba538bf8ad27"></a>
 #### Пример на LMX · `thrd_equal`
@@ -1540,11 +1540,11 @@ SameThread:
 
 `signal_handler` — callback, которому APR передаёт номер полученного сигнала для обработки в выделенном потоке.
 
-- [`os\thread\setup_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L9670)
+- [`os\thread\setup_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L9629)
 
   Настройте процесс для одного thread, который будет использоваться для всей обработки сигналов.
 
-  **Форма вызова [`apr_setup_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L9670):**
+  **Форма вызова [`apr_setup_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L9629):**
 
   ```lm2
   os\thread\apr\setup_signal_thread()
@@ -1571,17 +1571,17 @@ SameThread:
 
   **Реализация C — варианты исходников:** [netware/signals.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fsignals.c&lang=ru#line-67) · [unix/signals.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fsignals.c&lang=ru#line-393)
 
-  Источник: [apr_thread_proc.h:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L807) · [apr_thread_proc.h:811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L811)
+  Источник: [apr_thread_proc.h:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-807) · [Адаптер LMX: os.lm2:9623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9623) · [apr_thread_proc.h:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-811) · [Адаптер LMX: os.lm2:9623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9623)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b3b9b225b1d9f692).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\signal_thread`](../../docs/core_catalog/bindings/os.lm2#L8459)
+- [`os\thread\signal_thread`](../../docs/core_catalog/bindings/os.lm2#L8418)
 
   Заставьте текущий thread прослушивать сигналы. Этот thread будет работать вечно, вызывая предоставленную function всякий раз, когда получает сигнал. Эти function должны возвращать 1, если сигнал был обработан, и 0 в противном случае. В версии APR 1.6 и более ранних версиях SIGUSR2 был частью этих игнорируемых сигналов и поэтому никогда не передавался в signal_handler. Начиная с APR 1.7 , это уже не так, поэтому SIGUSR2 можно обрабатывать в signal_handler и действовать так же, как и другие асинхронные сигналы.
 
-  **Форма вызова [`apr_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L8459):**
+  **Форма вызова [`apr_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L8418):**
 
   ```lm2
   os\thread\apr\signal_thread(input_signal_handler)
@@ -1596,7 +1596,7 @@ SameThread:
 
   **Реализация C:** [signals.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fsignals.c&lang=ru#line-313)
 
-  Источник: [apr_thread_proc.h:813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L813) · [apr_thread_proc.h:827](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L827)
+  Источник: [apr_thread_proc.h:813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-813) · [Адаптер LMX: os.lm2:8409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8409) · [apr_thread_proc.h:827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-827) · [Адаптер LMX: os.lm2:8409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8409)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_1d4abd801065e6ef).
 
@@ -1608,11 +1608,11 @@ SameThread:
 
 `control` — состояние однократной инициализации, разделяемый вызывающими потоками; `func` выполняется один раз. `apr_thread_once_init` создаёт `control` в pool `p`.
 
-- [`os\thread\thread_once`](../../docs/core_catalog/bindings/os.lm2#L9178)
+- [`os\thread\thread_once`](../../docs/core_catalog/bindings/os.lm2#L9137)
 
   Запустите указанную function один раз, независимо от того, сколько thread ее вызывают.
 
-  **Форма вызова [`apr_thread_once`](../../docs/core_catalog/bindings/os.lm2#L9178):**
+  **Форма вызова [`apr_thread_once`](../../docs/core_catalog/bindings/os.lm2#L9137):**
 
   ```lm2
   os\thread\apr\thread_once(input_control input_func)
@@ -1641,17 +1641,17 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_proc.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L302) · [apr_thread_proc.h:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L311)
+  Источник: [apr_thread_proc.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-302) · [Адаптер LMX: os.lm2:9127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9127) · [apr_thread_proc.h:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-311) · [Адаптер LMX: os.lm2:9127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_553093cfd65cd4d7).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\thread_once_init`](../../docs/core_catalog/bindings/os.lm2#L9406)
+- [`os\thread\thread_once_init`](../../docs/core_catalog/bindings/os.lm2#L9365)
 
   Инициализируйте переменную управления для apr_thread_once. Если это не вызывается, apr_initialize не будет работать.
 
-  **Форма вызова [`apr_thread_once_init`](../../docs/core_catalog/bindings/os.lm2#L9406):**
+  **Форма вызова [`apr_thread_once_init`](../../docs/core_catalog/bindings/os.lm2#L9365):**
 
   ```lm2
   os\thread\apr\thread_once_init(input_control input_p)
@@ -1668,7 +1668,7 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_proc.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L293) · [apr_thread_proc.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L299)
+  Источник: [apr_thread_proc.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-293) · [Адаптер LMX: os.lm2:9357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9357) · [apr_thread_proc.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-299) · [Адаптер LMX: os.lm2:9357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9357)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3c7cbb51d4bdf87a).
 
@@ -1680,11 +1680,11 @@ SameThread:
 
 `attr` — атрибуты потока; `guardsize` задаёт защитную область, `stacksize` — размер стека. Оба размера задаются в байтах.
 
-- [`os\thread\threadattr_guardsize_set`](../../docs/core_catalog/bindings/os.lm2#L9217)
+- [`os\thread\threadattr_guardsize_set`](../../docs/core_catalog/bindings/os.lm2#L9176)
 
   Установите размер области защиты stack для вновь создаваемых thread.
 
-  **Форма вызова [`apr_threadattr_guardsize_set`](../../docs/core_catalog/bindings/os.lm2#L9217):**
+  **Форма вызова [`apr_threadattr_guardsize_set`](../../docs/core_catalog/bindings/os.lm2#L9176):**
 
   ```lm2
   os\thread\apr\threadattr_guardsize_set(input_attr input_guardsize)
@@ -1720,17 +1720,17 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_proc.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L246) · [apr_thread_proc.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L256)
+  Источник: [apr_thread_proc.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-246) · [Адаптер LMX: os.lm2:9168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9168) · [apr_thread_proc.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-256) · [Адаптер LMX: os.lm2:9168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9168)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7abd52b8140a5e6c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\threadattr_stacksize_set`](../../docs/core_catalog/bindings/os.lm2#L9229)
+- [`os\thread\threadattr_stacksize_set`](../../docs/core_catalog/bindings/os.lm2#L9188)
 
   Установите размер stack вновь создаваемых thread.
 
-  **Форма вызова [`apr_threadattr_stacksize_set`](../../docs/core_catalog/bindings/os.lm2#L9229):**
+  **Форма вызова [`apr_threadattr_stacksize_set`](../../docs/core_catalog/bindings/os.lm2#L9188):**
 
   ```lm2
   os\thread\apr\threadattr_stacksize_set(input_attr input_stacksize)
@@ -1747,7 +1747,7 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_proc.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L238) · [apr_thread_proc.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L243)
+  Источник: [apr_thread_proc.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-238) · [Адаптер LMX: os.lm2:9180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9180) · [apr_thread_proc.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-243) · [Адаптер LMX: os.lm2:9180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9180)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_6a03d3c14887632a).
 
@@ -1759,13 +1759,13 @@ SameThread:
 
 `time_point` задаёт длительность ожидания как `timespec`: секунды и наносекунды; `remaining` принимает неиспользованный остаток при прерывании. `thrd_yield` вызывается без аргументов.
 
-- [`os\thread\thrd_sleep`](../../docs/core_catalog/bindings/os.lm2#L13080)
+- [`os\thread\thrd_sleep`](../../docs/core_catalog/bindings/os.lm2#L13028)
 
   Усыпите вызывающий thread. Приостановить выполнение вызывающего thread.
 
   **Результат:** 0 (ноль) при успешном переходе в режим сна или -1, если произошло прерывание.
 
-  **Форма вызова [`thrd_sleep`](../../docs/core_catalog/bindings/os.lm2#L13080):**
+  **Форма вызова [`thrd_sleep`](../../docs/core_catalog/bindings/os.lm2#L13028):**
 
   ```lm2
   os\thread\tinycthread\thrd_sleep(input_time_point input_remaining)
@@ -1785,17 +1785,17 @@ SameThread:
 
   **Реализация C:** [tinycthread.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-459)
 
-  Источник: [tinycthread.h:370](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L370) · [tinycthread.h:380](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L380)
+  Источник: [tinycthread.h:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-370) · [Адаптер LMX: os.lm2:13017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13017) · [tinycthread.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-380) · [Адаптер LMX: os.lm2:13017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13017)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_eda223a0470adaa0).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: thrd_sleep](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L380)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:380 (tinycthread: thrd_sleep)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-380) · [Адаптер LMX: os.lm2:13017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13017)
 
-- [`os\thread\thrd_yield`](../../docs/core_catalog/bindings/os.lm2#L13200)
+- [`os\thread\thrd_yield`](../../docs/core_catalog/bindings/os.lm2#L13148)
 
   Передать выполнение другому thread. Разрешить запуск других thread, даже если текущий thread обычно продолжает работать.
 
-  **Форма вызова [`thrd_yield`](../../docs/core_catalog/bindings/os.lm2#L13200):**
+  **Форма вызова [`thrd_yield`](../../docs/core_catalog/bindings/os.lm2#L13148):**
 
   ```lm2
   os\thread\tinycthread\thrd_yield()
@@ -1803,11 +1803,11 @@ SameThread:
 
   **Реализация C:** [tinycthread.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-506)
 
-  Источник: [tinycthread.h:382](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L382) · [tinycthread.h:386](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L386)
+  Источник: [tinycthread.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-382) · [Адаптер LMX: os.lm2:13142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13142) · [tinycthread.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-386) · [Адаптер LMX: os.lm2:13142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13142)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_79b424762d76bcdc).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: thrd_yield](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L386)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:386 (tinycthread: thrd_yield)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-386) · [Адаптер LMX: os.lm2:13142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13142)
 
 <a id="purpose-mutex"></a>
 ## Mutex и критические секции
@@ -1825,13 +1825,13 @@ SameThread:
 | `mutex`, `m`, `mtx`, `rwlock` | Выходной дескриптор или выделенное место для объекта `mutex`/`rwlock` — по сигнатуре выбранного create/init. |
 | `flags`, `type`, `mech`, `fname`, `pool` | Флаги выбирают тип `mutex`; APR `mech`/`fname` задают межпроцессный механизм и необязательный файл блокировки, `pool` владеет объектом. |
 
-- [`os\thread\CreateMutex`](../../docs/core_catalog/bindings/os.lm2#L12513)
+- [`os\thread\CreateMutex`](../../docs/core_catalog/bindings/os.lm2#L12471)
 
   Создайте новый mutex.
 
   **Результат:** инициализированный и разблокированный mutex или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateMutex`](../../docs/core_catalog/bindings/os.lm2#L12513):**
+  **Форма вызова [`SDL_CreateMutex`](../../docs/core_catalog/bindings/os.lm2#L12471):**
 
   ```lm2
   os\thread\sdl\CreateMutex()
@@ -1883,19 +1883,19 @@ SameThread:
 
   </details>
 
-  Источник: [SDL_mutex.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L298) · [SDL_mutex.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L320)
+  Источник: [SDL_mutex.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-298) · [Адаптер LMX: os.lm2:12464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12464) · [SDL_mutex.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-320) · [Адаптер LMX: os.lm2:12464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12464)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_55d357ceb1608b70).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CreateMutex](https://wiki.libsdl.org/SDL3/SDL_CreateMutex) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\CreateRWLock`](../../docs/core_catalog/bindings/os.lm2#L12524)
+- [`os\thread\CreateRWLock`](../../docs/core_catalog/bindings/os.lm2#L12482)
 
   Создайте новую lock чтения/записи.
 
   **Результат:** инициализированная и разблокированная lock чтения/записи или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateRWLock`](../../docs/core_catalog/bindings/os.lm2#L12524):**
+  **Форма вызова [`SDL_CreateRWLock`](../../docs/core_catalog/bindings/os.lm2#L12482):**
 
   ```lm2
   os\thread\sdl\CreateRWLock()
@@ -1929,17 +1929,17 @@ SameThread:
 
   **Реализация C — варианты исходников:** [SDL_sysrwlock.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fpthread%2FSDL_sysrwlock.c&lang=ru#line-32) · [SDL_sysrwlock_srw.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fwindows%2FSDL_sysrwlock_srw.c&lang=ru#line-157)
 
-  Источник: [SDL_mutex.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L440) · [SDL_mutex.h:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L482)
+  Источник: [SDL_mutex.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-440) · [Адаптер LMX: os.lm2:12474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12474) · [SDL_mutex.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-482) · [Адаптер LMX: os.lm2:12474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12474)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6363dd894102b85d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CreateRWLock](https://wiki.libsdl.org/SDL3/SDL_CreateRWLock) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\global_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L9312)
+- [`os\thread\global_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L9271)
 
   Повторно откройте mutex в дочернем процессе. Эту function необходимо вызывать для обеспечения переносимости, даже если базовый механизм lock этого не требует.
 
-  **Форма вызова [`apr_global_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L9312):**
+  **Форма вызова [`apr_global_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L9271):**
 
   ```lm2
   os\thread\apr\global_mutex_child_init(input_mutex input_fname input_pool)
@@ -1947,17 +1947,17 @@ SameThread:
 
   **Реализация C:** [global_mutex.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=ru#line-82)
 
-  Источник: [apr_global_mutex.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_global_mutex.h#L81) · [apr_global_mutex.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_global_mutex.h#L92)
+  Источник: [apr_global_mutex.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=ru#line-81) · [Адаптер LMX: os.lm2:9258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9258) · [apr_global_mutex.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=ru#line-92) · [Адаптер LMX: os.lm2:9258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9258)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f694402fb04517e4).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\global_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9294)
+- [`os\thread\global_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9253)
 
   Создайте и инициализируйте mutex, который можно использовать для синхронизации процессов и thread. Примечание. Использование этого API требует значительных накладных расходов, если требуется только взаимное исключение между процессами или thread. См. apr_proc_mutex.h и apr_thread_mutex.h для более специализированных процедур lock.
 
-  **Форма вызова [`apr_global_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9294):**
+  **Форма вызова [`apr_global_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9253):**
 
   ```lm2
   os\thread\apr\global_mutex_create(input_mutex input_fname input_mech input_pool)
@@ -1972,7 +1972,7 @@ SameThread:
 
   **Реализация C:** [global_mutex.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=ru#line-46)
 
-  Источник: [apr_global_mutex.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_global_mutex.h#L51) · [apr_global_mutex.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_global_mutex.h#L76)
+  Источник: [apr_global_mutex.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=ru#line-51) · [Адаптер LMX: os.lm2:9236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9236) · [apr_global_mutex.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=ru#line-76) · [Адаптер LMX: os.lm2:9236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9236)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_24327330ee56849b).
 
@@ -1984,35 +1984,35 @@ SameThread:
 
   **Форма вызова `cute_mutex_create`:** Объявление f() в C99 не задаёт требования к argument
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-535) · [cute_sync.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-682) · [cute_sync.h:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-866)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-535) · [Описание LMX: bundles_extra_cute_sync.lmx:68](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_sync.lmx&lang=ru#line-68) · [cute_sync.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-682) · [Описание LMX: bundles_extra_cute_sync.lmx:68](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_sync.lmx&lang=ru#line-68) · [cute_sync.h:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-866) · [Описание LMX: bundles_extra_cute_sync.lmx:68](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_sync.lmx&lang=ru#line-68)
 
-  Источник: [cute_sync.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L77) · [cute_sync.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L80)
+  Источник: [cute_sync.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-77) · [Описание LMX: bundles_extra_cute_sync.lmx:68](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_sync.lmx&lang=ru#line-68) · [cute_sync.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-80) · [Описание LMX: bundles_extra_cute_sync.lmx:68](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_sync.lmx&lang=ru#line-68)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_976e1f48c0ed3e12).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\mutex_init`](../../docs/core_catalog/bindings/os.lm2#L11711)
+- [`os\thread\mutex_init`](../../docs/core_catalog/bindings/os.lm2#L11669)
 
-  **Форма вызова [`gb_mutex_init`](../../docs/core_catalog/bindings/os.lm2#L11711):**
+  **Форма вызова [`gb_mutex_init`](../../docs/core_catalog/bindings/os.lm2#L11669):**
 
   ```lm2
   os\thread\gb\mutex_init(input_m)
   ```
 
-  **Реализация в заголовке:** [gb.h:4612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4612)
+  **Реализация в заголовке:** [gb.h:4612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4612) · [Адаптер LMX: os.lm2:11660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11660)
 
-  Источник: [gb.h:947](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L947)
+  Источник: [gb.h:947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-947) · [Адаптер LMX: os.lm2:11660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11660)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_5991e23377880324).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_mutex_init](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L947)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:947 (gb: gb_mutex_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-947) · [Адаптер LMX: os.lm2:11660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11660)
 
-- [`os\thread\thread_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9393)
+- [`os\thread\thread_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9352)
 
   Создайте и инициализируйте mutex, который можно использовать для синхронизации thread.
 
-  **Форма вызова [`apr_thread_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9393):**
+  **Форма вызова [`apr_thread_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9352):**
 
   ```lm2
   os\thread\apr\thread_mutex_create(input_mutex input_flags input_pool)
@@ -2036,17 +2036,17 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_mutex.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_mutex.h#L52) · [apr_thread_mutex.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_mutex.h#L67)
+  Источник: [apr_thread_mutex.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=ru#line-52) · [Адаптер LMX: os.lm2:9340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9340) · [apr_thread_mutex.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=ru#line-67) · [Адаптер LMX: os.lm2:9340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9340)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_dfc91ed87e6c0e90).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\thread_rwlock_create`](../../docs/core_catalog/bindings/os.lm2#L9419)
+- [`os\thread\thread_rwlock_create`](../../docs/core_catalog/bindings/os.lm2#L9378)
 
   Создайте и инициализируйте lock чтения и записи, которую можно использовать для синхронизации thread.
 
-  **Форма вызова [`apr_thread_rwlock_create`](../../docs/core_catalog/bindings/os.lm2#L9419):**
+  **Форма вызова [`apr_thread_rwlock_create`](../../docs/core_catalog/bindings/os.lm2#L9378):**
 
   ```lm2
   os\thread\apr\thread_rwlock_create(input_rwlock input_pool)
@@ -2064,19 +2064,19 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_rwlock.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_rwlock.h#L53) · [apr_thread_rwlock.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_rwlock.h#L60)
+  Источник: [apr_thread_rwlock.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=ru#line-53) · [Адаптер LMX: os.lm2:9370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9370) · [apr_thread_rwlock.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=ru#line-60) · [Адаптер LMX: os.lm2:9370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9370)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_437ba53d5061ce11).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\mtx_init`](../../docs/core_catalog/bindings/os.lm2#L13096)
+- [`os\thread\mtx_init`](../../docs/core_catalog/bindings/os.lm2#L13044)
 
   Создайте object-mutex. `mtx_plain` для простого нерекурсивного mutex `mtx_timed` для нерекурсивного mutex, поддерживающего timeout `mtx_try` для нерекурсивного mutex, поддерживающего проверку и возврат `mtx_plain` | `mtx_recursive` ( (то же, что `mtx_plain`, но рекурсивно) `mtx_timed` | `mtx_recursive` (то же, что `mtx_timed`, но рекурсивно) `mtx_try` | `mtx_recursive` ( то же, что `mtx_try`, но рекурсивно)
 
   **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-  **Форма вызова [`mtx_init`](../../docs/core_catalog/bindings/os.lm2#L13096):**
+  **Форма вызова [`mtx_init`](../../docs/core_catalog/bindings/os.lm2#L13044):**
 
   ```lm2
   os\thread\tinycthread\mtx_init(input_mtx input_type)
@@ -2091,11 +2091,11 @@ SameThread:
 
   **Реализация C:** [tinycthread.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-50)
 
-  Источник: [tinycthread.c:39](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.c#L39) · [tinycthread.h:188](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L188)
+  Источник: [tinycthread.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-39) · [tinycthread.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-188) · [Адаптер LMX: os.lm2:13033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13033)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_c9ec46b33ddf0e4d).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: mtx_init](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L200)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:200 (tinycthread: mtx_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-200) · [Адаптер LMX: os.lm2:13033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13033)
 
 - [`os\thread\cute_rw_lock_create`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_5c534ed27f6792c0)
 
@@ -2103,9 +2103,9 @@ SameThread:
 
   **Форма вызова `cute_rw_lock_create`:** Объявление f() в C99 не задаёт требования к argument
 
-  **Реализация в заголовке:** [cute_sync.h:1144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1144)
+  **Реализация в заголовке:** [cute_sync.h:1144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1144) · [Описание LMX: bundles_extra_cute_sync.lmx:74](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_sync.lmx&lang=ru#line-74)
 
-  Источник: [cute_sync.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L233) · [cute_sync.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L237)
+  Источник: [cute_sync.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-233) · [Описание LMX: bundles_extra_cute_sync.lmx:74](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_sync.lmx&lang=ru#line-74) · [cute_sync.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-237) · [Описание LMX: bundles_extra_cute_sync.lmx:74](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_sync.lmx&lang=ru#line-74)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_5c534ed27f6792c0).
 
@@ -2115,11 +2115,11 @@ SameThread:
 
 `mutex`, `rwlock`, `m`, `mtx` или `rw` выбирает созданный объект синхронизации для destroy. Используйте destroy из того же API, что и create/init.
 
-- [`os\thread\DestroyMutex`](../../docs/core_catalog/bindings/os.lm2#L12641)
+- [`os\thread\DestroyMutex`](../../docs/core_catalog/bindings/os.lm2#L12599)
 
   Уничтожить mutex, созданный с помощью SDL_CreateMutex().
 
-  **Форма вызова [`SDL_DestroyMutex`](../../docs/core_catalog/bindings/os.lm2#L12641):**
+  **Форма вызова [`SDL_DestroyMutex`](../../docs/core_catalog/bindings/os.lm2#L12599):**
 
   ```lm2
   os\thread\sdl\DestroyMutex(input_mutex)
@@ -2150,17 +2150,17 @@ SameThread:
 
   </details>
 
-  Источник: [SDL_mutex.h:393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L393) · [SDL_mutex.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L410)
+  Источник: [SDL_mutex.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-393) · [Адаптер LMX: os.lm2:12594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12594) · [SDL_mutex.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-410) · [Адаптер LMX: os.lm2:12594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12594)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9a22f05bb899edc9).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_DestroyMutex](https://wiki.libsdl.org/SDL3/SDL_DestroyMutex) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\DestroyRWLock`](../../docs/core_catalog/bindings/os.lm2#L12720)
+- [`os\thread\DestroyRWLock`](../../docs/core_catalog/bindings/os.lm2#L12678)
 
   Уничтожьте lock чтения/записи, созданную с помощью SDL_CreateRWLock().
 
-  **Форма вызова [`SDL_DestroyRWLock`](../../docs/core_catalog/bindings/os.lm2#L12720):**
+  **Форма вызова [`SDL_DestroyRWLock`](../../docs/core_catalog/bindings/os.lm2#L12678):**
 
   ```lm2
   os\thread\sdl\DestroyRWLock(input_rwlock)
@@ -2181,17 +2181,17 @@ SameThread:
 
   **Реализация C — варианты исходников:** [SDL_sysrwlock.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fpthread%2FSDL_sysrwlock.c&lang=ru#line-48) · [SDL_sysrwlock_srw.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fwindows%2FSDL_sysrwlock_srw.c&lang=ru#line-186)
 
-  Источник: [SDL_mutex.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L643) · [SDL_mutex.h:660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L660)
+  Источник: [SDL_mutex.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-643) · [Адаптер LMX: os.lm2:12673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12673) · [SDL_mutex.h:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-660) · [Адаптер LMX: os.lm2:12673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12673)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e57fed687223c70f).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_DestroyRWLock](https://wiki.libsdl.org/SDL3/SDL_DestroyRWLock) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\global_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9728)
+- [`os\thread\global_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9687)
 
   Уничтожьте mutex и освободите memory, связанную с lock.
 
-  **Форма вызова [`apr_global_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9728):**
+  **Форма вызова [`apr_global_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9687):**
 
   ```lm2
   os\thread\apr\global_mutex_destroy(input_mutex)
@@ -2211,49 +2211,49 @@ SameThread:
 
   **Реализация C:** [global_mutex.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=ru#line-215)
 
-  Источник: [apr_global_mutex.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_global_mutex.h#L130) · [apr_global_mutex.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_global_mutex.h#L134)
+  Источник: [apr_global_mutex.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=ru#line-130) · [Адаптер LMX: os.lm2:9681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9681) · [apr_global_mutex.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=ru#line-134) · [Адаптер LMX: os.lm2:9681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9681)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_adc78b75b2e28bfe).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\cute_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L10963)
+- [`os\thread\cute_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L10925)
 
-  **Форма вызова [`cute_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L10963):**
+  **Форма вызова [`cute_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L10925):**
 
   ```lm2
   os\thread\cute_sync\cute_mutex_destroy(input_mutex)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-562) · [cute_sync.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-708) · [cute_sync.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-891)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-562) · [Адаптер LMX: os.lm2:10921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10921) · [cute_sync.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-708) · [Адаптер LMX: os.lm2:10921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10921) · [cute_sync.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-891) · [Адаптер LMX: os.lm2:10921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10921)
 
-  Источник: [cute_sync.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L97)
+  Источник: [cute_sync.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-97) · [Адаптер LMX: os.lm2:10921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10921)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_8d9fbf7bab4062b0).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L11706)
+- [`os\thread\mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L11664)
 
-  **Форма вызова [`gb_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L11706):**
+  **Форма вызова [`gb_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L11664):**
 
   ```lm2
   os\thread\gb\mutex_destroy(input_m)
   ```
 
-  **Реализация в заголовке:** [gb.h:4622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4622)
+  **Реализация в заголовке:** [gb.h:4622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4622) · [Адаптер LMX: os.lm2:11660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11660)
 
-  Источник: [gb.h:948](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L948)
+  Источник: [gb.h:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-948) · [Адаптер LMX: os.lm2:11660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11660)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_3ebfe1d1ef728b9c).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_mutex_destroy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L948)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:948 (gb: gb_mutex_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-948) · [Адаптер LMX: os.lm2:11660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11660)
 
-- [`os\thread\thread_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9885)
+- [`os\thread\thread_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9846)
 
   Уничтожьте mutex и освободите memory, связанную с lock.
 
-  **Форма вызова [`apr_thread_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9885):**
+  **Форма вызова [`apr_thread_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9846):**
 
   ```lm2
   os\thread\apr\thread_mutex_destroy(input_mutex)
@@ -2270,17 +2270,17 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_mutex.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_mutex.h#L103) · [apr_thread_mutex.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_mutex.h#L107)
+  Источник: [apr_thread_mutex.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=ru#line-103) · [Адаптер LMX: os.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9840) · [apr_thread_mutex.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=ru#line-107) · [Адаптер LMX: os.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9840)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b1f44a2b523467e6).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\thread_rwlock_destroy`](../../docs/core_catalog/bindings/os.lm2#L9917)
+- [`os\thread\thread_rwlock_destroy`](../../docs/core_catalog/bindings/os.lm2#L9878)
 
   Уничтожьте lock чтения и записи и освободите связанную memory.
 
-  **Форма вызова [`apr_thread_rwlock_destroy`](../../docs/core_catalog/bindings/os.lm2#L9917):**
+  **Форма вызова [`apr_thread_rwlock_destroy`](../../docs/core_catalog/bindings/os.lm2#L9878):**
 
   ```lm2
   os\thread\apr\thread_rwlock_destroy(input_rwlock)
@@ -2298,17 +2298,17 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_rwlock.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_rwlock.h#L109) · [apr_thread_rwlock.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_rwlock.h#L113)
+  Источник: [apr_thread_rwlock.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=ru#line-109) · [Адаптер LMX: os.lm2:9872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9872) · [apr_thread_rwlock.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=ru#line-113) · [Адаптер LMX: os.lm2:9872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9872)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3169cadf575645d8).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\mtx_destroy`](../../docs/core_catalog/bindings/os.lm2#L13277)
+- [`os\thread\mtx_destroy`](../../docs/core_catalog/bindings/os.lm2#L13225)
 
   Освободите все ресурсы, используемые данным mutex.
 
-  **Форма вызова [`mtx_destroy`](../../docs/core_catalog/bindings/os.lm2#L13277):**
+  **Форма вызова [`mtx_destroy`](../../docs/core_catalog/bindings/os.lm2#L13225):**
 
   ```lm2
   os\thread\tinycthread\mtx_destroy(input_mtx)
@@ -2316,25 +2316,25 @@ SameThread:
 
   **Реализация C:** [tinycthread.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-71)
 
-  Источник: [tinycthread.h:202](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L202) · [tinycthread.h:205](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L205)
+  Источник: [tinycthread.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-202) · [Адаптер LMX: os.lm2:13220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13220) · [tinycthread.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-205) · [Адаптер LMX: os.lm2:13220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13220)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_119d50abe17cb7d6).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: mtx_destroy](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L205)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:205 (tinycthread: mtx_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-205) · [Адаптер LMX: os.lm2:13220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13220)
 
-- [`os\thread\cute_rw_lock_destroy`](../../docs/core_catalog/bindings/os.lm2#L10985)
+- [`os\thread\cute_rw_lock_destroy`](../../docs/core_catalog/bindings/os.lm2#L10947)
 
   Уничтожает внутренние semaphore и mutex.
 
-  **Форма вызова [`cute_rw_lock_destroy`](../../docs/core_catalog/bindings/os.lm2#L10985):**
+  **Форма вызова [`cute_rw_lock_destroy`](../../docs/core_catalog/bindings/os.lm2#L10947):**
 
   ```lm2
   os\thread\cute_sync\cute_rw_lock_destroy(input_rw)
   ```
 
-  **Реализация в заголовке:** [cute_sync.h:1203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1203)
+  **Реализация в заголовке:** [cute_sync.h:1203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1203) · [Адаптер LMX: os.lm2:10930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10930)
 
-  Источник: [cute_sync.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L262) · [cute_sync.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L265)
+  Источник: [cute_sync.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-262) · [Адаптер LMX: os.lm2:10930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10930) · [cute_sync.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-265) · [Адаптер LMX: os.lm2:10930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10930)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_47bd4ab7f5be3f30).
 
@@ -2348,11 +2348,11 @@ SameThread:
 | `timeout`, `ts` | APR timedlock принимает относительный `timeout` в микросекундах; `mtx_timedlock` — абсолютный UTC срок в timespec. |
 | `a`, `time_out` | GB atomic spin `lock` использует atomic `a`; `time_out` ограничивает число попыток, отрицательное значение оставляет ожидание без такого предела. |
 
-- [`os\thread\LockMutex`](../../docs/core_catalog/bindings/os.lm2#L12647)
+- [`os\thread\LockMutex`](../../docs/core_catalog/bindings/os.lm2#L12605)
 
   Заблокируйте mutex.
 
-  **Форма вызова [`SDL_LockMutex`](../../docs/core_catalog/bindings/os.lm2#L12647):**
+  **Форма вызова [`SDL_LockMutex`](../../docs/core_catalog/bindings/os.lm2#L12605):**
 
   ```lm2
   os\thread\sdl\LockMutex(input_mutex)
@@ -2388,17 +2388,17 @@ SameThread:
 
   </details>
 
-  Источник: [SDL_mutex.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L322) · [SDL_mutex.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L346)
+  Источник: [SDL_mutex.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-322) · [Адаптер LMX: os.lm2:12594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12594) · [SDL_mutex.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-346) · [Адаптер LMX: os.lm2:12594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12594)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6232e39dd8ae4d1b).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_LockMutex](https://wiki.libsdl.org/SDL3/SDL_LockMutex) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\LockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L12726)
+- [`os\thread\LockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L12684)
 
   Заблокируйте lock чтения/записи для операций _read only_.
 
-  **Форма вызова [`SDL_LockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L12726):**
+  **Форма вызова [`SDL_LockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L12684):**
 
   ```lm2
   os\thread\sdl\LockRWLockForReading(input_rwlock)
@@ -2429,17 +2429,17 @@ SameThread:
 
   **Реализация C — варианты исходников:** [SDL_sysrwlock.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fpthread%2FSDL_sysrwlock.c&lang=ru#line-56) · [SDL_sysrwlock_srw.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fwindows%2FSDL_sysrwlock_srw.c&lang=ru#line-193)
 
-  Источник: [SDL_mutex.h:484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L484) · [SDL_mutex.h:521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L521)
+  Источник: [SDL_mutex.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-484) · [Адаптер LMX: os.lm2:12673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12673) · [SDL_mutex.h:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-521) · [Адаптер LMX: os.lm2:12673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12673)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5805e9c5933e5516).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_LockRWLockForReading](https://wiki.libsdl.org/SDL3/SDL_LockRWLockForReading) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\LockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L12732)
+- [`os\thread\LockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L12690)
 
   Заблокируйте lock чтения/записи для операций _write_.
 
-  **Форма вызова [`SDL_LockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L12732):**
+  **Форма вызова [`SDL_LockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L12690):**
 
   ```lm2
   os\thread\sdl\LockRWLockForWriting(input_rwlock)
@@ -2468,17 +2468,17 @@ SameThread:
 
   **Реализация C — варианты исходников:** [SDL_sysrwlock.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fpthread%2FSDL_sysrwlock.c&lang=ru#line-64) · [SDL_sysrwlock_srw.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fwindows%2FSDL_sysrwlock_srw.c&lang=ru#line-200)
 
-  Источник: [SDL_mutex.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L523) · [SDL_mutex.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L554)
+  Источник: [SDL_mutex.h:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-523) · [Адаптер LMX: os.lm2:12673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12673) · [SDL_mutex.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-554) · [Адаптер LMX: os.lm2:12673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12673)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_999320833591e84c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_LockRWLockForWriting](https://wiki.libsdl.org/SDL3/SDL_LockRWLockForWriting) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\LockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12803)
+- [`os\thread\LockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12761)
 
   Заблокируйте спин-lock, установив для нее ненулевое значение.
 
-  **Форма вызова [`SDL_LockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12803):**
+  **Форма вызова [`SDL_LockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12761):**
 
   ```lm2
   os\thread\sdl\LockSpinlock(input_lock)
@@ -2500,19 +2500,19 @@ SameThread:
 
   **Реализация C:** [SDL_spinlock.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fatomic%2FSDL_spinlock.c&lang=ru#line-150)
 
-  Источник: [SDL_atomic.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L102) · [SDL_atomic.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L117)
+  Источник: [SDL_atomic.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-102) · [Адаптер LMX: os.lm2:12756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12756) · [SDL_atomic.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-117) · [Адаптер LMX: os.lm2:12756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12756)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ef0c05bfe9ef424e).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_LockSpinlock](https://wiki.libsdl.org/SDL3/SDL_LockSpinlock) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\TryLockMutex`](../../docs/core_catalog/bindings/os.lm2#L12632)
+- [`os\thread\TryLockMutex`](../../docs/core_catalog/bindings/os.lm2#L12590)
 
   Попробуйте заблокировать mutex без lock.
 
   **Результат:** true в случае успеха и false, если mutex заблокируется.
 
-  **Форма вызова [`SDL_TryLockMutex`](../../docs/core_catalog/bindings/os.lm2#L12632):**
+  **Форма вызова [`SDL_TryLockMutex`](../../docs/core_catalog/bindings/os.lm2#L12590):**
 
   ```lm2
   os\thread\sdl\TryLockMutex(input_mutex)
@@ -2563,19 +2563,19 @@ SameThread:
 
   </details>
 
-  Источник: [SDL_mutex.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L348) · [SDL_mutex.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L369)
+  Источник: [SDL_mutex.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-348) · [Адаптер LMX: os.lm2:12583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12583) · [SDL_mutex.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-369) · [Адаптер LMX: os.lm2:12583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12583)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b06f069ae97ad589).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_TryLockMutex](https://wiki.libsdl.org/SDL3/SDL_TryLockMutex) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\TryLockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L12704)
+- [`os\thread\TryLockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L12662)
 
   Попробуйте заблокировать lock чтения/записи _для reading_ без lock.
 
   **Результат:** true в случае успеха и false, если lock заблокируется.
 
-  **Форма вызова [`SDL_TryLockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L12704):**
+  **Форма вызова [`SDL_TryLockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L12662):**
 
   ```lm2
   os\thread\sdl\TryLockRWLockForReading(input_rwlock)
@@ -2604,19 +2604,19 @@ SameThread:
 
   **Реализация C — варианты исходников:** [generic/SDL_sysrwlock.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fgeneric%2FSDL_sysrwlock.c&lang=ru#line-142) · [pthread/SDL_sysrwlock.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fpthread%2FSDL_sysrwlock.c&lang=ru#line-72) · [SDL_sysrwlock_srw.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fwindows%2FSDL_sysrwlock_srw.c&lang=ru#line-207)
 
-  Источник: [SDL_mutex.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L556) · [SDL_mutex.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L581)
+  Источник: [SDL_mutex.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-556) · [Адаптер LMX: os.lm2:12655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12655) · [SDL_mutex.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-581) · [Адаптер LMX: os.lm2:12655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12655)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_755ebdd0604da3b6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_TryLockRWLockForReading](https://wiki.libsdl.org/SDL3/SDL_TryLockRWLockForReading) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\TryLockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L12711)
+- [`os\thread\TryLockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L12669)
 
   Попробуйте заблокировать lock чтения/записи _для writing_ без lock.
 
   **Результат:** true в случае успеха и false, если lock заблокируется.
 
-  **Форма вызова [`SDL_TryLockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L12711):**
+  **Форма вызова [`SDL_TryLockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L12669):**
 
   ```lm2
   os\thread\sdl\TryLockRWLockForWriting(input_rwlock)
@@ -2647,19 +2647,19 @@ SameThread:
 
   **Реализация C — варианты исходников:** [generic/SDL_sysrwlock.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fgeneric%2FSDL_sysrwlock.c&lang=ru#line-170) · [pthread/SDL_sysrwlock.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fpthread%2FSDL_sysrwlock.c&lang=ru#line-89) · [SDL_sysrwlock_srw.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fwindows%2FSDL_sysrwlock_srw.c&lang=ru#line-216)
 
-  Источник: [SDL_mutex.h:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L583) · [SDL_mutex.h:613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L613)
+  Источник: [SDL_mutex.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-583) · [Адаптер LMX: os.lm2:12655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12655) · [SDL_mutex.h:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-613) · [Адаптер LMX: os.lm2:12655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12655)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_298b0dc658ac8c3b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_TryLockRWLockForWriting](https://wiki.libsdl.org/SDL3/SDL_TryLockRWLockForWriting) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\TryLockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12794)
+- [`os\thread\TryLockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12752)
 
   Попробуйте заблокировать спин-lock, установив для нее ненулевое значение.
 
   **Результат:** true, если lock прошла успешно, false, если lock уже удержана.
 
-  **Форма вызова [`SDL_TryLockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12794):**
+  **Форма вызова [`SDL_TryLockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12752):**
 
   ```lm2
   os\thread\sdl\TryLockSpinlock(input_lock)
@@ -2683,17 +2683,17 @@ SameThread:
 
   **Реализация C:** [SDL_spinlock.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fatomic%2FSDL_spinlock.c&lang=ru#line-48)
 
-  Источник: [SDL_spinlock.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/atomic/SDL_spinlock.c#L47) · [SDL_atomic.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L84)
+  Источник: [SDL_spinlock.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fatomic%2FSDL_spinlock.c&lang=ru#line-47) · [SDL_atomic.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-84) · [Адаптер LMX: os.lm2:12745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12745)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a2230e125c37bf03).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_TryLockSpinlock](https://wiki.libsdl.org/SDL3/SDL_TryLockSpinlock) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\UnlockMutex`](../../docs/core_catalog/bindings/os.lm2#L12653)
+- [`os\thread\UnlockMutex`](../../docs/core_catalog/bindings/os.lm2#L12611)
 
   Разблокируйте mutex.
 
-  **Форма вызова [`SDL_UnlockMutex`](../../docs/core_catalog/bindings/os.lm2#L12653):**
+  **Форма вызова [`SDL_UnlockMutex`](../../docs/core_catalog/bindings/os.lm2#L12611):**
 
   ```lm2
   os\thread\sdl\UnlockMutex(input_mutex)
@@ -2727,17 +2727,17 @@ SameThread:
 
   </details>
 
-  Источник: [SDL_mutex.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L371) · [SDL_mutex.h:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L391)
+  Источник: [SDL_mutex.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-371) · [Адаптер LMX: os.lm2:12594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12594) · [SDL_mutex.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-391) · [Адаптер LMX: os.lm2:12594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12594)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ae980e51980d06b1).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_UnlockMutex](https://wiki.libsdl.org/SDL3/SDL_UnlockMutex) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\UnlockRWLock`](../../docs/core_catalog/bindings/os.lm2#L12738)
+- [`os\thread\UnlockRWLock`](../../docs/core_catalog/bindings/os.lm2#L12696)
 
   Разблокируйте lock чтения/записи.
 
-  **Форма вызова [`SDL_UnlockRWLock`](../../docs/core_catalog/bindings/os.lm2#L12738):**
+  **Форма вызова [`SDL_UnlockRWLock`](../../docs/core_catalog/bindings/os.lm2#L12696):**
 
   ```lm2
   os\thread\sdl\UnlockRWLock(input_rwlock)
@@ -2766,17 +2766,17 @@ SameThread:
 
   **Реализация C — варианты исходников:** [SDL_sysrwlock.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fpthread%2FSDL_sysrwlock.c&lang=ru#line-106) · [SDL_sysrwlock_srw.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fwindows%2FSDL_sysrwlock_srw.c&lang=ru#line-225)
 
-  Источник: [SDL_mutex.h:615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L615) · [SDL_mutex.h:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L641)
+  Источник: [SDL_mutex.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-615) · [Адаптер LMX: os.lm2:12673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12673) · [SDL_mutex.h:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-641) · [Адаптер LMX: os.lm2:12673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12673)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_327379b54fa91454).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_UnlockRWLock](https://wiki.libsdl.org/SDL3/SDL_UnlockRWLock) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\UnlockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12809)
+- [`os\thread\UnlockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12767)
 
   Разблокируйте спин-lock, установив для нее значение 0.
 
-  **Форма вызова [`SDL_UnlockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12809):**
+  **Форма вызова [`SDL_UnlockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12767):**
 
   ```lm2
   os\thread\sdl\UnlockSpinlock(input_lock)
@@ -2800,17 +2800,17 @@ SameThread:
 
   **Реализация C:** [SDL_spinlock.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fatomic%2FSDL_spinlock.c&lang=ru#line-165)
 
-  Источник: [SDL_atomic.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L119) · [SDL_atomic.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L136)
+  Источник: [SDL_atomic.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-119) · [Адаптер LMX: os.lm2:12756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12756) · [SDL_atomic.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-136) · [Адаптер LMX: os.lm2:12756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12756)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_485456a6c077d97b).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_UnlockSpinlock](https://wiki.libsdl.org/SDL3/SDL_UnlockSpinlock) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\global_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9735)
+- [`os\thread\global_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9694)
 
   Получите lock для данного mutex. Если mutex уже заблокирован, текущий thread будет переведен в режим сна до тех пор, пока lock не станет доступной.
 
-  **Форма вызова [`apr_global_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9735):**
+  **Форма вызова [`apr_global_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9694):**
 
   ```lm2
   os\thread\apr\global_mutex_lock(input_mutex)
@@ -2818,17 +2818,17 @@ SameThread:
 
   **Реализация C:** [global_mutex.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=ru#line-93)
 
-  Источник: [apr_global_mutex.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_global_mutex.h#L97) · [apr_global_mutex.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_global_mutex.h#L102)
+  Источник: [apr_global_mutex.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=ru#line-97) · [Адаптер LMX: os.lm2:9681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9681) · [apr_global_mutex.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=ru#line-102) · [Адаптер LMX: os.lm2:9681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9681)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_effb615d036cda06).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\global_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L9759)
+- [`os\thread\global_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L9719)
 
   Возвращает имя файла lock для mutex или NULL, если mutex не использует файл lock.
 
-  **Форма вызова [`apr_global_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L9759):**
+  **Форма вызова [`apr_global_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L9719):**
 
   ```lm2
   os\thread\apr\global_mutex_lockfile(input_mutex)
@@ -2836,17 +2836,17 @@ SameThread:
 
   **Реализация C:** [global_mutex.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=ru#line-220)
 
-  Источник: [apr_global_mutex.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_global_mutex.h#L136) · [apr_global_mutex.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_global_mutex.h#L140)
+  Источник: [apr_global_mutex.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=ru#line-136) · [Адаптер LMX: os.lm2:9712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9712) · [apr_global_mutex.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=ru#line-140) · [Адаптер LMX: os.lm2:9712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9712)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0dca1ba254f0e266).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\global_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L9718)
+- [`os\thread\global_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L9677)
 
   Получите механизм mutex, связанный с фактическим method, используемым для базового apr_proc_mutex_t.
 
-  **Форма вызова [`apr_global_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L9718):**
+  **Форма вызова [`apr_global_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L9677):**
 
   ```lm2
   os\thread\apr\global_mutex_mech(input_mutex)
@@ -2854,17 +2854,17 @@ SameThread:
 
   **Реализация C:** [global_mutex.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=ru#line-225)
 
-  Источник: [apr_global_mutex.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_global_mutex.h#L142) · [apr_global_mutex.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_global_mutex.h#L147)
+  Источник: [apr_global_mutex.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=ru#line-142) · [Адаптер LMX: os.lm2:9671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9671) · [apr_global_mutex.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=ru#line-147) · [Адаптер LMX: os.lm2:9671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9671)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_67d5333986d167b6).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\global_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L8754)
+- [`os\thread\global_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L8713)
 
   Попытка получить lock для данного mutex до истечения timeout. Если время сбора данных истекло, вызов возвращается с APR_TIMEUP.
 
-  **Форма вызова [`apr_global_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L8754):**
+  **Форма вызова [`apr_global_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L8713):**
 
   ```lm2
   os\thread\apr\global_mutex_timedlock(input_mutex input_timeout)
@@ -2879,17 +2879,17 @@ SameThread:
 
   **Реализация C:** [global_mutex.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=ru#line-145)
 
-  Источник: [apr_global_mutex.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_global_mutex.h#L113) · [apr_global_mutex.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_global_mutex.h#L121)
+  Источник: [apr_global_mutex.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=ru#line-113) · [Адаптер LMX: os.lm2:8704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8704) · [apr_global_mutex.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=ru#line-121) · [Адаптер LMX: os.lm2:8704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8704)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_11510d4af85e2399).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\global_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9743)
+- [`os\thread\global_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9702)
 
   Попытка получить lock для данного mutex. Если mutex уже получен, вызов немедленно возвращается с APR_EBUSY. Примечание. Важно, чтобы макрос APR_STATUS_IS_EBUSY(s) использовался для определения того, было ли return value APR_EBUSY, из соображений переносимости.
 
-  **Форма вызова [`apr_global_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9743):**
+  **Форма вызова [`apr_global_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9702):**
 
   ```lm2
   os\thread\apr\global_mutex_trylock(input_mutex)
@@ -2897,17 +2897,17 @@ SameThread:
 
   **Реализация C:** [global_mutex.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=ru#line-119)
 
-  Источник: [apr_global_mutex.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_global_mutex.h#L104) · [apr_global_mutex.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_global_mutex.h#L111)
+  Источник: [apr_global_mutex.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=ru#line-104) · [Адаптер LMX: os.lm2:9681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9681) · [apr_global_mutex.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=ru#line-111) · [Адаптер LMX: os.lm2:9681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9681)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_71e3667a6b2b301f).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\global_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9749)
+- [`os\thread\global_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9708)
 
   Снимите lock данного mutex.
 
-  **Форма вызова [`apr_global_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9749):**
+  **Форма вызова [`apr_global_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9708):**
 
   ```lm2
   os\thread\apr\global_mutex_unlock(input_mutex)
@@ -2915,65 +2915,65 @@ SameThread:
 
   **Реализация C:** [global_mutex.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=ru#line-186)
 
-  Источник: [apr_global_mutex.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_global_mutex.h#L124) · [apr_global_mutex.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_global_mutex.h#L128)
+  Источник: [apr_global_mutex.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=ru#line-124) · [Адаптер LMX: os.lm2:9681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9681) · [apr_global_mutex.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=ru#line-128) · [Адаптер LMX: os.lm2:9681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9681)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e94506c0fe66291d).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L11716)
+- [`os\thread\mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L11674)
 
-  **Форма вызова [`gb_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L11716):**
+  **Форма вызова [`gb_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L11674):**
 
   ```lm2
   os\thread\gb\mutex_lock(input_m)
   ```
 
-  **Реализация в заголовке:** [gb.h:4630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4630)
+  **Реализация в заголовке:** [gb.h:4630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4630) · [Адаптер LMX: os.lm2:11660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11660)
 
-  Источник: [gb.h:949](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L949)
+  Источник: [gb.h:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-949) · [Адаптер LMX: os.lm2:11660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11660)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b1214a9dcd114a1c).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_mutex_lock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L949)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:949 (gb: gb_mutex_lock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-949) · [Адаптер LMX: os.lm2:11660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11660)
 
-- [`os\thread\mutex_try_lock`](../../docs/core_catalog/bindings/os.lm2#L11698)
+- [`os\thread\mutex_try_lock`](../../docs/core_catalog/bindings/os.lm2#L11656)
 
-  **Форма вызова [`gb_mutex_try_lock`](../../docs/core_catalog/bindings/os.lm2#L11698):**
+  **Форма вызова [`gb_mutex_try_lock`](../../docs/core_catalog/bindings/os.lm2#L11656):**
 
   ```lm2
   os\thread\gb\mutex_try_lock(input_m)
   ```
 
-  **Реализация в заголовке:** [gb.h:4638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4638)
+  **Реализация в заголовке:** [gb.h:4638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4638) · [Адаптер LMX: os.lm2:11651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11651)
 
-  Источник: [gb.h:950](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L950)
+  Источник: [gb.h:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-950) · [Адаптер LMX: os.lm2:11651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11651)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_14f7219be35e9d60).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_mutex_try_lock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L950)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:950 (gb: gb_mutex_try_lock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-950) · [Адаптер LMX: os.lm2:11651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11651)
 
-- [`os\thread\mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L11721)
+- [`os\thread\mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L11679)
 
-  **Форма вызова [`gb_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L11721):**
+  **Форма вызова [`gb_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L11679):**
 
   ```lm2
   os\thread\gb\mutex_unlock(input_m)
   ```
 
-  **Реализация в заголовке:** [gb.h:4646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4646)
+  **Реализация в заголовке:** [gb.h:4646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4646) · [Адаптер LMX: os.lm2:11660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11660)
 
-  Источник: [gb.h:951](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L951)
+  Источник: [gb.h:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-951) · [Адаптер LMX: os.lm2:11660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11660)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9bcd799f65461f24).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_mutex_unlock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L951)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:951 (gb: gb_mutex_unlock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-951) · [Адаптер LMX: os.lm2:11660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11660)
 
-- [`os\thread\thread_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9892)
+- [`os\thread\thread_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9853)
 
   Получите lock для данного mutex. Если mutex уже заблокирован, текущий thread будет переведен в режим сна до тех пор, пока lock не станет доступной.
 
-  **Форма вызова [`apr_thread_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9892):**
+  **Форма вызова [`apr_thread_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9853):**
 
   ```lm2
   os\thread\apr\thread_mutex_lock(input_mutex)
@@ -2990,17 +2990,17 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_mutex.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_mutex.h#L70) · [apr_thread_mutex.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_mutex.h#L75)
+  Источник: [apr_thread_mutex.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=ru#line-70) · [Адаптер LMX: os.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9840) · [apr_thread_mutex.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=ru#line-75) · [Адаптер LMX: os.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9840)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_00d9f6a1d3377d42).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\thread_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L9163)
+- [`os\thread\thread_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L9122)
 
   Попытка получить lock для данного mutex до истечения timeout. Если время сбора данных истекло, вызов возвращается с APR_TIMEUP.
 
-  **Форма вызова [`apr_thread_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L9163):**
+  **Форма вызова [`apr_thread_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L9122):**
 
   ```lm2
   os\thread\apr\thread_mutex_timedlock(input_mutex input_timeout)
@@ -3024,17 +3024,17 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_mutex.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_mutex.h#L86) · [apr_thread_mutex.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_mutex.h#L94)
+  Источник: [apr_thread_mutex.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=ru#line-86) · [Адаптер LMX: os.lm2:9113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9113) · [apr_thread_mutex.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=ru#line-94) · [Адаптер LMX: os.lm2:9113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9113)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c26720ecf799ffc5).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\thread_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9900)
+- [`os\thread\thread_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9861)
 
   Попытка получить lock для данного mutex. Если mutex уже получен, вызов немедленно возвращается с APR_EBUSY. Примечание. Важно, чтобы макрос APR_STATUS_IS_EBUSY(s) использовался для определения того, было ли return value APR_EBUSY, из соображений переносимости.
 
-  **Форма вызова [`apr_thread_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9900):**
+  **Форма вызова [`apr_thread_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9861):**
 
   ```lm2
   os\thread\apr\thread_mutex_trylock(input_mutex)
@@ -3051,17 +3051,17 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_mutex.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_mutex.h#L77) · [apr_thread_mutex.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_mutex.h#L84)
+  Источник: [apr_thread_mutex.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=ru#line-77) · [Адаптер LMX: os.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9840) · [apr_thread_mutex.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=ru#line-84) · [Адаптер LMX: os.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9840)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0afb38cf3b106506).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\thread_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9906)
+- [`os\thread\thread_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9867)
 
   Снимите lock данного mutex.
 
-  **Форма вызова [`apr_thread_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9906):**
+  **Форма вызова [`apr_thread_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9867):**
 
   ```lm2
   os\thread\apr\thread_mutex_unlock(input_mutex)
@@ -3078,17 +3078,17 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_mutex.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_mutex.h#L97) · [apr_thread_mutex.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_mutex.h#L101)
+  Источник: [apr_thread_mutex.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=ru#line-97) · [Адаптер LMX: os.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9840) · [apr_thread_mutex.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=ru#line-101) · [Адаптер LMX: os.lm2:9840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9840)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0116a22d236ed4c5).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\thread_rwlock_rdlock`](../../docs/core_catalog/bindings/os.lm2#L9924)
+- [`os\thread\thread_rwlock_rdlock`](../../docs/core_catalog/bindings/os.lm2#L9885)
 
   Получите общую lock чтения для данной lock чтения-записи. Это позволит нескольким thread войти в одну и ту же критическую секцию, пока они получили lock чтения.
 
-  **Форма вызова [`apr_thread_rwlock_rdlock`](../../docs/core_catalog/bindings/os.lm2#L9924):**
+  **Форма вызова [`apr_thread_rwlock_rdlock`](../../docs/core_catalog/bindings/os.lm2#L9885):**
 
   ```lm2
   os\thread\apr\thread_rwlock_rdlock(input_rwlock)
@@ -3106,17 +3106,17 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_rwlock.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_rwlock.h#L62) · [apr_thread_rwlock.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_rwlock.h#L68)
+  Источник: [apr_thread_rwlock.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=ru#line-62) · [Адаптер LMX: os.lm2:9872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9872) · [apr_thread_rwlock.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=ru#line-68) · [Адаптер LMX: os.lm2:9872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9872)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ee94d01ba0b043c7).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\thread_rwlock_tryrdlock`](../../docs/core_catalog/bindings/os.lm2#L9933)
+- [`os\thread\thread_rwlock_tryrdlock`](../../docs/core_catalog/bindings/os.lm2#L9894)
 
   Попытайтесь получить lock совместного чтения для данной lock чтения и записи. Это то же самое, что и apr_thread_rwlock_rdlock(), только function завершается сбоем, если есть другой thread, удерживающий lock записи, или если есть какие-либо thread записи, блокирующие lock. Если в этом случае function не сработает, будет возвращен APR_EBUSY. Примечание. Важно, чтобы макрос APR_STATUS_IS_EBUSY(s) использовался для определения того, было ли return value APR_EBUSY, из соображений переносимости.
 
-  **Форма вызова [`apr_thread_rwlock_tryrdlock`](../../docs/core_catalog/bindings/os.lm2#L9933):**
+  **Форма вызова [`apr_thread_rwlock_tryrdlock`](../../docs/core_catalog/bindings/os.lm2#L9894):**
 
   ```lm2
   os\thread\apr\thread_rwlock_tryrdlock(input_rwlock)
@@ -3134,17 +3134,17 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_rwlock.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_rwlock.h#L70) · [apr_thread_rwlock.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_rwlock.h#L80)
+  Источник: [apr_thread_rwlock.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=ru#line-70) · [Адаптер LMX: os.lm2:9872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9872) · [apr_thread_rwlock.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=ru#line-80) · [Адаптер LMX: os.lm2:9872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9872)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2f8f2e4250b44774).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\thread_rwlock_trywrlock`](../../docs/core_catalog/bindings/os.lm2#L9942)
+- [`os\thread\thread_rwlock_trywrlock`](../../docs/core_catalog/bindings/os.lm2#L9903)
 
   Попытаться получить lock исключительной записи для данной lock чтения-записи. Это то же самое, что и apr_thread_rwlock_wrlock(), только function завершается с ошибкой, если есть какой-либо другой thread, удерживающий lock (для чтения или записи), и в этом случае function вернет APR_EBUSY. Примечание. Важно, чтобы макрос APR_STATUS_IS_EBUSY(s) использовался для определения того, было ли return value APR_EBUSY, из соображений переносимости.
 
-  **Форма вызова [`apr_thread_rwlock_trywrlock`](../../docs/core_catalog/bindings/os.lm2#L9942):**
+  **Форма вызова [`apr_thread_rwlock_trywrlock`](../../docs/core_catalog/bindings/os.lm2#L9903):**
 
   ```lm2
   os\thread\apr\thread_rwlock_trywrlock(input_rwlock)
@@ -3162,17 +3162,17 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_rwlock.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_rwlock.h#L91) · [apr_thread_rwlock.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_rwlock.h#L100)
+  Источник: [apr_thread_rwlock.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=ru#line-91) · [Адаптер LMX: os.lm2:9872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9872) · [apr_thread_rwlock.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=ru#line-100) · [Адаптер LMX: os.lm2:9872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9872)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9215c67bb1aa4bc7).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\thread_rwlock_unlock`](../../docs/core_catalog/bindings/os.lm2#L9949)
+- [`os\thread\thread_rwlock_unlock`](../../docs/core_catalog/bindings/os.lm2#L9910)
 
   Снимите lock чтения или записи, удерживаемую в данный момент вызывающим thread, связанным с данной lock чтения-записи.
 
-  **Форма вызова [`apr_thread_rwlock_unlock`](../../docs/core_catalog/bindings/os.lm2#L9949):**
+  **Форма вызова [`apr_thread_rwlock_unlock`](../../docs/core_catalog/bindings/os.lm2#L9910):**
 
   ```lm2
   os\thread\apr\thread_rwlock_unlock(input_rwlock)
@@ -3190,17 +3190,17 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_rwlock.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_rwlock.h#L102) · [apr_thread_rwlock.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_rwlock.h#L107)
+  Источник: [apr_thread_rwlock.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=ru#line-102) · [Адаптер LMX: os.lm2:9872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9872) · [apr_thread_rwlock.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=ru#line-107) · [Адаптер LMX: os.lm2:9872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9872)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_1f3200c267743e08).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\thread_rwlock_wrlock`](../../docs/core_catalog/bindings/os.lm2#L9957)
+- [`os\thread\thread_rwlock_wrlock`](../../docs/core_catalog/bindings/os.lm2#L9918)
 
   Получите lock исключительной записи для данной lock чтения и записи. Это позволит только одному thread войти в критические секции. Если в данный момент есть какие-либо thread, удерживающие lock чтения, этот thread приостанавливается до тех пор, пока он не получит монопольный доступ к lock.
 
-  **Форма вызова [`apr_thread_rwlock_wrlock`](../../docs/core_catalog/bindings/os.lm2#L9957):**
+  **Форма вызова [`apr_thread_rwlock_wrlock`](../../docs/core_catalog/bindings/os.lm2#L9918):**
 
   ```lm2
   os\thread\apr\thread_rwlock_wrlock(input_rwlock)
@@ -3218,19 +3218,19 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_rwlock.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_rwlock.h#L82) · [apr_thread_rwlock.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_rwlock.h#L89)
+  Источник: [apr_thread_rwlock.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=ru#line-82) · [Адаптер LMX: os.lm2:9872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9872) · [apr_thread_rwlock.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=ru#line-89) · [Адаптер LMX: os.lm2:9872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9872)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c92499534570acd4).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\mtx_lock`](../../docs/core_catalog/bindings/os.lm2#L13252)
+- [`os\thread\mtx_lock`](../../docs/core_catalog/bindings/os.lm2#L13200)
 
   Заблокируйте данный mutex. Блокируется до тех пор, пока данный mutex не будет заблокирован. Если mutex нерекурсивный и вызывающий thread уже заблокировал mutex, этот вызов будет заблокирован навсегда.
 
   **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-  **Форма вызова [`mtx_lock`](../../docs/core_catalog/bindings/os.lm2#L13252):**
+  **Форма вызова [`mtx_lock`](../../docs/core_catalog/bindings/os.lm2#L13200):**
 
   ```lm2
   os\thread\tinycthread\mtx_lock(input_mtx)
@@ -3238,17 +3238,17 @@ SameThread:
 
   **Реализация C:** [tinycthread.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-80)
 
-  Источник: [tinycthread.h:207](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L207) · [tinycthread.h:215](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L215)
+  Источник: [tinycthread.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-207) · [Адаптер LMX: os.lm2:13192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13192) · [tinycthread.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-215) · [Адаптер LMX: os.lm2:13192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13192)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_f53e11efe3b3d51e).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: mtx_lock](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L215)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:215 (tinycthread: mtx_lock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-215) · [Адаптер LMX: os.lm2:13192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13192)
 
-- [`os\thread\mtx_timedlock`](../../docs/core_catalog/bindings/os.lm2#L13109)
+- [`os\thread\mtx_timedlock`](../../docs/core_catalog/bindings/os.lm2#L13057)
 
   не YET IMPLEMENTED.
 
-  **Форма вызова [`mtx_timedlock`](../../docs/core_catalog/bindings/os.lm2#L13109):**
+  **Форма вызова [`mtx_timedlock`](../../docs/core_catalog/bindings/os.lm2#L13057):**
 
   ```lm2
   os\thread\tinycthread\mtx_timedlock(input_mtx input_ts)
@@ -3256,19 +3256,19 @@ SameThread:
 
   **Реализация C:** [tinycthread.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-95)
 
-  Источник: [tinycthread.h:217](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L217) · [tinycthread.h:219](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L219)
+  Источник: [tinycthread.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-217) · [Адаптер LMX: os.lm2:13049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13049) · [tinycthread.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-219) · [Адаптер LMX: os.lm2:13049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13049)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_f2a12ebae9124e1f).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: mtx_timedlock](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L219)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:219 (tinycthread: mtx_timedlock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-219) · [Адаптер LMX: os.lm2:13049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13049)
 
-- [`os\thread\mtx_trylock`](../../docs/core_catalog/bindings/os.lm2#L13261)
+- [`os\thread\mtx_trylock`](../../docs/core_catalog/bindings/os.lm2#L13209)
 
   Попробуйте заблокировать данный mutex. Указанный mutex должен поддерживать проверку и возврат или timeout. Если mutex уже заблокирован, function возвращается без lock.
 
   **Результат:** `thrd_success` в случае успеха или `thrd_busy`, если запрошенный ресурс уже используется, или `thrd_error`, если запрос не может быть обработан.
 
-  **Форма вызова [`mtx_trylock`](../../docs/core_catalog/bindings/os.lm2#L13261):**
+  **Форма вызова [`mtx_trylock`](../../docs/core_catalog/bindings/os.lm2#L13209):**
 
   ```lm2
   os\thread\tinycthread\mtx_trylock(input_mtx)
@@ -3276,19 +3276,19 @@ SameThread:
 
   **Реализация C:** [tinycthread.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-103)
 
-  Источник: [tinycthread.h:221](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L221) · [tinycthread.h:229](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L229)
+  Источник: [tinycthread.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-221) · [Адаптер LMX: os.lm2:13192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13192) · [tinycthread.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-229) · [Адаптер LMX: os.lm2:13192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13192)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_da17b18e1ba435d7).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: mtx_trylock](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L229)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:229 (tinycthread: mtx_trylock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-229) · [Адаптер LMX: os.lm2:13192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13192)
 
-- [`os\thread\mtx_unlock`](../../docs/core_catalog/bindings/os.lm2#L13268)
+- [`os\thread\mtx_unlock`](../../docs/core_catalog/bindings/os.lm2#L13216)
 
   Разблокируйте данный mutex.
 
   **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-  **Форма вызова [`mtx_unlock`](../../docs/core_catalog/bindings/os.lm2#L13268):**
+  **Форма вызова [`mtx_unlock`](../../docs/core_catalog/bindings/os.lm2#L13216):**
 
   ```lm2
   os\thread\tinycthread\mtx_unlock(input_mtx)
@@ -3296,203 +3296,203 @@ SameThread:
 
   **Реализация C:** [tinycthread.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-118)
 
-  Источник: [tinycthread.h:231](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L231) · [tinycthread.h:236](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L236)
+  Источник: [tinycthread.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-231) · [Адаптер LMX: os.lm2:13192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13192) · [tinycthread.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-236) · [Адаптер LMX: os.lm2:13192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13192)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_c4e904628b6bb302).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: mtx_unlock](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L236)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:236 (tinycthread: mtx_unlock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-236) · [Адаптер LMX: os.lm2:13192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13192)
 
-- [`os\thread\atomic32_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11392)
+- [`os\thread\atomic32_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11348)
 
-  **Форма вызова [`gb_atomic32_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11392):**
+  **Форма вызова [`gb_atomic32_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11348):**
 
   ```lm2
   os\thread\gb\atomic32_spin_lock(input_a input_time_out)
   ```
 
-  **Реализация в заголовке:** [gb.h:4422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4422)
+  **Реализация в заголовке:** [gb.h:4422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4422) · [Адаптер LMX: os.lm2:11340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11340)
 
-  Источник: [gb.h:884](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L884)
+  Источник: [gb.h:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-884) · [Адаптер LMX: os.lm2:11340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11340)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9c1ce246a009413f).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic32_spin_lock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L884)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:884 (gb: gb_atomic32_spin_lock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-884) · [Адаптер LMX: os.lm2:11340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11340)
 
-- [`os\thread\atomic32_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11632)
+- [`os\thread\atomic32_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11590)
 
-  **Форма вызова [`gb_atomic32_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11632):**
+  **Форма вызова [`gb_atomic32_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11590):**
 
   ```lm2
   os\thread\gb\atomic32_spin_unlock(input_a)
   ```
 
-  **Реализация в заголовке:** [gb.h:4432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4432)
+  **Реализация в заголовке:** [gb.h:4432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4432) · [Адаптер LMX: os.lm2:11586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11586)
 
-  Источник: [gb.h:885](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L885)
+  Источник: [gb.h:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-885) · [Адаптер LMX: os.lm2:11586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11586)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_cca08a858992820d).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic32_spin_unlock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L885)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:885 (gb: gb_atomic32_spin_unlock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-885) · [Адаптер LMX: os.lm2:11586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11586)
 
-- [`os\thread\atomic64_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11463)
+- [`os\thread\atomic64_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11420)
 
-  **Форма вызова [`gb_atomic64_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11463):**
+  **Форма вызова [`gb_atomic64_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11420):**
 
   ```lm2
   os\thread\gb\atomic64_spin_lock(input_a input_time_out)
   ```
 
-  **Реализация в заголовке:** [gb.h:4437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4437)
+  **Реализация в заголовке:** [gb.h:4437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4437) · [Адаптер LMX: os.lm2:11412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11412)
 
-  Источник: [gb.h:896](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L896)
+  Источник: [gb.h:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-896) · [Адаптер LMX: os.lm2:11412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11412)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8beaceeb143944d7).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic64_spin_lock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L896)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:896 (gb: gb_atomic64_spin_lock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-896) · [Адаптер LMX: os.lm2:11412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11412)
 
-- [`os\thread\atomic64_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11660)
+- [`os\thread\atomic64_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11618)
 
-  **Форма вызова [`gb_atomic64_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11660):**
+  **Форма вызова [`gb_atomic64_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11618):**
 
   ```lm2
   os\thread\gb\atomic64_spin_unlock(input_a)
   ```
 
-  **Реализация в заголовке:** [gb.h:4448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4448)
+  **Реализация в заголовке:** [gb.h:4448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4448) · [Адаптер LMX: os.lm2:11614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11614)
 
-  Источник: [gb.h:897](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L897)
+  Источник: [gb.h:897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-897) · [Адаптер LMX: os.lm2:11614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11614)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d4137e44e85e2ae6).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic64_spin_unlock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L897)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:897 (gb: gb_atomic64_spin_unlock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-897) · [Адаптер LMX: os.lm2:11614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11614)
 
-- [`os\thread\atomic_ptr_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11475)
+- [`os\thread\atomic_ptr_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11433)
 
-  **Форма вызова [`gb_atomic_ptr_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11475):**
+  **Форма вызова [`gb_atomic_ptr_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11433):**
 
   ```lm2
   os\thread\gb\atomic_ptr_spin_lock(input_a input_time_out)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4494) · [gb.h:4527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4527)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4494) · [Адаптер LMX: os.lm2:11425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11425) · [gb.h:4527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4527) · [Адаптер LMX: os.lm2:11425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11425)
 
-  Источник: [gb.h:908](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L908)
+  Источник: [gb.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-908) · [Адаптер LMX: os.lm2:11425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11425)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_96894ad2f3b9357d).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic_ptr_spin_lock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L908)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:908 (gb: gb_atomic_ptr_spin_lock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-908) · [Адаптер LMX: os.lm2:11425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11425)
 
-- [`os\thread\atomic_ptr_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11688)
+- [`os\thread\atomic_ptr_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11646)
 
-  **Форма вызова [`gb_atomic_ptr_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11688):**
+  **Форма вызова [`gb_atomic_ptr_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11646):**
 
   ```lm2
   os\thread\gb\atomic_ptr_spin_unlock(input_a)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4497) · [gb.h:4530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4530)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4497) · [Адаптер LMX: os.lm2:11642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11642) · [gb.h:4530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4530) · [Адаптер LMX: os.lm2:11642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11642)
 
-  Источник: [gb.h:909](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L909)
+  Источник: [gb.h:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-909) · [Адаптер LMX: os.lm2:11642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11642)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_3f97887e05c08afc).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic_ptr_spin_unlock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L909)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:909 (gb: gb_atomic_ptr_spin_unlock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-909) · [Адаптер LMX: os.lm2:11642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11642)
 
-- [`os\thread\cute_lock`](../../docs/core_catalog/bindings/os.lm2#L10943)
+- [`os\thread\cute_lock`](../../docs/core_catalog/bindings/os.lm2#L10905)
 
   Возвращает 1 в случае успеха, в противном случае — ноль.
 
-  **Форма вызова [`cute_lock`](../../docs/core_catalog/bindings/os.lm2#L10943):**
+  **Форма вызова [`cute_lock`](../../docs/core_catalog/bindings/os.lm2#L10905):**
 
   ```lm2
   os\thread\cute_sync\cute_lock(input_mutex)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-542) · [cute_sync.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-690) · [cute_sync.h:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-874)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-542) · [Адаптер LMX: os.lm2:10899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10899) · [cute_sync.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-690) · [Адаптер LMX: os.lm2:10899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10899) · [cute_sync.h:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-874) · [Адаптер LMX: os.lm2:10899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10899)
 
-  Источник: [cute_sync.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L82) · [cute_sync.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L85)
+  Источник: [cute_sync.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-82) · [Адаптер LMX: os.lm2:10899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10899) · [cute_sync.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-85) · [Адаптер LMX: os.lm2:10899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10899)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_5f88c2dd009e6783).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_read_lock`](../../docs/core_catalog/bindings/os.lm2#L10973)
+- [`os\thread\cute_read_lock`](../../docs/core_catalog/bindings/os.lm2#L10935)
 
   lock для чтения. Допускается одновременное использование нескольких читателей.
 
-  **Форма вызова [`cute_read_lock`](../../docs/core_catalog/bindings/os.lm2#L10973):**
+  **Форма вызова [`cute_read_lock`](../../docs/core_catalog/bindings/os.lm2#L10935):**
 
   ```lm2
   os\thread\cute_sync\cute_read_lock(input_rw)
   ```
 
-  **Реализация в заголовке:** [cute_sync.h:1155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1155)
+  **Реализация в заголовке:** [cute_sync.h:1155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1155) · [Адаптер LMX: os.lm2:10930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10930)
 
-  Источник: [cute_sync.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L239) · [cute_sync.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L242)
+  Источник: [cute_sync.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-239) · [Адаптер LMX: os.lm2:10930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10930) · [cute_sync.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-242) · [Адаптер LMX: os.lm2:10930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10930)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_2f396e4c4b5f2d11).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_read_unlock`](../../docs/core_catalog/bindings/os.lm2#L10979)
+- [`os\thread\cute_read_unlock`](../../docs/core_catalog/bindings/os.lm2#L10941)
 
   Отменяет одиночный вызов `cute_read_lock`.
 
-  **Форма вызова [`cute_read_unlock`](../../docs/core_catalog/bindings/os.lm2#L10979):**
+  **Форма вызова [`cute_read_unlock`](../../docs/core_catalog/bindings/os.lm2#L10941):**
 
   ```lm2
   os\thread\cute_sync\cute_read_unlock(input_rw)
   ```
 
-  **Реализация в заголовке:** [cute_sync.h:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1164)
+  **Реализация в заголовке:** [cute_sync.h:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1164) · [Адаптер LMX: os.lm2:10930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10930)
 
-  Источник: [cute_sync.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L244) · [cute_sync.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L247)
+  Источник: [cute_sync.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-244) · [Адаптер LMX: os.lm2:10930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10930) · [cute_sync.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-247) · [Адаптер LMX: os.lm2:10930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10930)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_3e88166780ee8498).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_trylock`](../../docs/core_catalog/bindings/os.lm2#L10949)
+- [`os\thread\cute_trylock`](../../docs/core_catalog/bindings/os.lm2#L10911)
 
   Пытается заблокировать mutex без lock. Возвращает единицу, если была получена lock, в противном случае возвращает ноль.
 
-  **Форма вызова [`cute_trylock`](../../docs/core_catalog/bindings/os.lm2#L10949):**
+  **Форма вызова [`cute_trylock`](../../docs/core_catalog/bindings/os.lm2#L10911):**
 
   ```lm2
   os\thread\cute_sync\cute_trylock(input_mutex)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-556) · [cute_sync.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-702) · [cute_sync.h:886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-886)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-556) · [Адаптер LMX: os.lm2:10899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10899) · [cute_sync.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-702) · [Адаптер LMX: os.lm2:10899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10899) · [cute_sync.h:886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-886) · [Адаптер LMX: os.lm2:10899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10899)
 
-  Источник: [cute_sync.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L92) · [cute_sync.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L96)
+  Источник: [cute_sync.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-92) · [Адаптер LMX: os.lm2:10899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10899) · [cute_sync.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-96) · [Адаптер LMX: os.lm2:10899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10899)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_54d4465b6ed2b8a7).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_unlock`](../../docs/core_catalog/bindings/os.lm2#L10955)
+- [`os\thread\cute_unlock`](../../docs/core_catalog/bindings/os.lm2#L10917)
 
   Возвращает 1 в случае успеха, в противном случае — ноль.
 
-  **Форма вызова [`cute_unlock`](../../docs/core_catalog/bindings/os.lm2#L10955):**
+  **Форма вызова [`cute_unlock`](../../docs/core_catalog/bindings/os.lm2#L10917):**
 
   ```lm2
   os\thread\cute_sync\cute_unlock(input_mutex)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-549) · [cute_sync.h:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-696) · [cute_sync.h:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-880)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-549) · [Адаптер LMX: os.lm2:10899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10899) · [cute_sync.h:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-696) · [Адаптер LMX: os.lm2:10899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10899) · [cute_sync.h:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-880) · [Адаптер LMX: os.lm2:10899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10899)
 
-  Источник: [cute_sync.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L87) · [cute_sync.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L90)
+  Источник: [cute_sync.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-87) · [Адаптер LMX: os.lm2:10899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10899) · [cute_sync.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-90) · [Адаптер LMX: os.lm2:10899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10899)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_8a6f831c599e07f8).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_write_lock`](../../docs/core_catalog/bindings/os.lm2#L10991)
+- [`os\thread\cute_write_lock`](../../docs/core_catalog/bindings/os.lm2#L10953)
 
   Замки для записи. При lock записи может присутствовать только один писатель и ни один читатель.
 
-  **Форма вызова [`cute_write_lock`](../../docs/core_catalog/bindings/os.lm2#L10991):**
+  **Форма вызова [`cute_write_lock`](../../docs/core_catalog/bindings/os.lm2#L10953):**
 
   ```lm2
   os\thread\cute_sync\cute_write_lock(input_rw)
@@ -3505,27 +3505,27 @@ SameThread:
 
   </details>
 
-  **Реализация в заголовке:** [cute_sync.h:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1175)
+  **Реализация в заголовке:** [cute_sync.h:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1175) · [Адаптер LMX: os.lm2:10930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10930)
 
-  Источник: [cute_sync.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L249) · [cute_sync.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L255)
+  Источник: [cute_sync.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-249) · [Адаптер LMX: os.lm2:10930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10930) · [cute_sync.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-255) · [Адаптер LMX: os.lm2:10930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10930)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_daaa4b874469aac3).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_write_unlock`](../../docs/core_catalog/bindings/os.lm2#L10997)
+- [`os\thread\cute_write_unlock`](../../docs/core_catalog/bindings/os.lm2#L10959)
 
   Отменяет одиночный вызов `cute_write_lock`.
 
-  **Форма вызова [`cute_write_unlock`](../../docs/core_catalog/bindings/os.lm2#L10997):**
+  **Форма вызова [`cute_write_unlock`](../../docs/core_catalog/bindings/os.lm2#L10959):**
 
   ```lm2
   os\thread\cute_sync\cute_write_unlock(input_rw)
   ```
 
-  **Реализация в заголовке:** [cute_sync.h:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1189)
+  **Реализация в заголовке:** [cute_sync.h:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1189) · [Адаптер LMX: os.lm2:10930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10930)
 
-  Источник: [cute_sync.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L257) · [cute_sync.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L260)
+  Источник: [cute_sync.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-257) · [Адаптер LMX: os.lm2:10930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10930) · [cute_sync.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-260) · [Адаптер LMX: os.lm2:10930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10930)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_99ea10d80d5e2f0a).
 
@@ -3535,11 +3535,11 @@ SameThread:
 
 `mutex` — APR global `mutex`; результат сообщает имя используемого механизма.
 
-- [`os\thread\global_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L9766)
+- [`os\thread\global_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L9726)
 
   Получите имя механизма mutex, поскольку оно относится к фактическому method, используемому для базового apr_proc_mutex_t.
 
-  **Форма вызова [`apr_global_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L9766):**
+  **Форма вызова [`apr_global_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L9726):**
 
   ```lm2
   os\thread\apr\global_mutex_name(input_mutex)
@@ -3551,7 +3551,7 @@ SameThread:
   Сохраним адрес, возвращённый `global_mutex_name`, и проверим его перед обращением к данным.
 
   ```lm2
-  const_char_ptr: address os\thread\apr\global_mutex_name(mutex)
+  const: @char: address os\thread\apr\global_mutex_name(mutex)
   int: hasAddress address != 0
   ```
 
@@ -3559,7 +3559,7 @@ SameThread:
 
   **Реализация C:** [global_mutex.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=ru#line-230)
 
-  Источник: [apr_global_mutex.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_global_mutex.h#L149) · [apr_global_mutex.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_global_mutex.h#L154)
+  Источник: [apr_global_mutex.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=ru#line-149) · [Адаптер LMX: os.lm2:9712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9712) · [apr_global_mutex.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=ru#line-154) · [Адаптер LMX: os.lm2:9712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9712)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e700231df22454ca).
 
@@ -3571,11 +3571,11 @@ SameThread:
 
 `state` — SDL_InitState, разделяемый между потоками. ShouldInit/ShouldQuit выбирает поток для перехода; SetInitialized записывает итог в соответствии с `initialized`.
 
-- [`os\thread\SetInitialized`](../../docs/core_catalog/bindings/os.lm2#L12359)
+- [`os\thread\SetInitialized`](../../docs/core_catalog/bindings/os.lm2#L12317)
 
   Завершите переход состояния инициализации.
 
-  **Форма вызова [`SDL_SetInitialized`](../../docs/core_catalog/bindings/os.lm2#L12359):**
+  **Форма вызова [`SDL_SetInitialized`](../../docs/core_catalog/bindings/os.lm2#L12317):**
 
   ```lm2
   os\thread\sdl\SetInitialized(input_state input_initialized)
@@ -3597,19 +3597,19 @@ SameThread:
 
   **Реализация C:** [SDL_thread.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2FSDL_thread.c&lang=ru#line-584)
 
-  Источник: [SDL_mutex.h:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L1090) · [SDL_mutex.h:1107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L1107)
+  Источник: [SDL_mutex.h:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-1090) · [Адаптер LMX: os.lm2:12310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12310) · [SDL_mutex.h:1107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-1107) · [Адаптер LMX: os.lm2:12310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12310)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b0852243c4c3a0a5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetInitialized](https://wiki.libsdl.org/SDL3/SDL_SetInitialized) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\ShouldInit`](../../docs/core_catalog/bindings/os.lm2#L12613)
+- [`os\thread\ShouldInit`](../../docs/core_catalog/bindings/os.lm2#L12571)
 
   Возвращает значение, нужно ли выполнять инициализацию.
 
   **Результат:** true, если необходимо выполнить инициализацию, в противном случае — false.
 
-  **Форма вызова [`SDL_ShouldInit`](../../docs/core_catalog/bindings/os.lm2#L12613):**
+  **Форма вызова [`SDL_ShouldInit`](../../docs/core_catalog/bindings/os.lm2#L12571):**
 
   ```lm2
   os\thread\sdl\ShouldInit(input_state)
@@ -3648,19 +3648,19 @@ SameThread:
 
   **Реализация C:** [SDL_thread.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2FSDL_thread.c&lang=ru#line-556)
 
-  Источник: [SDL_mutex.h:1046](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L1046) · [SDL_mutex.h:1067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L1067)
+  Источник: [SDL_mutex.h:1046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-1046) · [Адаптер LMX: os.lm2:12564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12564) · [SDL_mutex.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-1067) · [Адаптер LMX: os.lm2:12564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12564)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0afe37d6128027de).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_ShouldInit](https://wiki.libsdl.org/SDL3/SDL_ShouldInit) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\ShouldQuit`](../../docs/core_catalog/bindings/os.lm2#L12620)
+- [`os\thread\ShouldQuit`](../../docs/core_catalog/bindings/os.lm2#L12578)
 
   Укажите, следует ли выполнять очистку.
 
   **Результат:** true, если необходимо выполнить очистку, в противном случае — false.
 
-  **Форма вызова [`SDL_ShouldQuit`](../../docs/core_catalog/bindings/os.lm2#L12620):**
+  **Форма вызова [`SDL_ShouldQuit`](../../docs/core_catalog/bindings/os.lm2#L12578):**
 
   ```lm2
   os\thread\sdl\ShouldQuit(input_state)
@@ -3684,7 +3684,7 @@ SameThread:
 
   **Реализация C:** [SDL_thread.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2FSDL_thread.c&lang=ru#line-570)
 
-  Источник: [SDL_mutex.h:1069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L1069) · [SDL_mutex.h:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L1088)
+  Источник: [SDL_mutex.h:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-1069) · [Адаптер LMX: os.lm2:12564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12564) · [SDL_mutex.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-1088) · [Адаптер LMX: os.lm2:12564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12564)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2466b8d0bd34e555).
 
@@ -3705,19 +3705,19 @@ SameThread:
 | `initial_count`, `initial_value`, `count` | Начальное число разрешений и количество, добавляемое multi-post. |
 | `timeoutMS` | Предел ожидания SDL в миллисекундах; -1 означает ожидание без предела. |
 
-- [`os\thread\cute_semaphore_create`](../../docs/core_catalog/bindings/os.lm2#L10769)
+- [`os\thread\cute_semaphore_create`](../../docs/core_catalog/bindings/os.lm2#L10730)
 
   Создает semaphore с начальным внутренним значением `initial_count`. Возвращает NULL в случае сбоя.
 
-  **Форма вызова [`cute_semaphore_create`](../../docs/core_catalog/bindings/os.lm2#L10769):**
+  **Форма вызова [`cute_semaphore_create`](../../docs/core_catalog/bindings/os.lm2#L10730):**
 
   ```lm2
   os\thread\cute_sync\cute_semaphore_create(input_initial_count)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-600) · [cute_sync.h:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-744) · [cute_sync.h:928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-928) · [cute_sync.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-977)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-600) · [Адаптер LMX: os.lm2:10724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10724) · [cute_sync.h:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-744) · [Адаптер LMX: os.lm2:10724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10724) · [cute_sync.h:928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-928) · [Адаптер LMX: os.lm2:10724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10724) · [cute_sync.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-977) · [Адаптер LMX: os.lm2:10724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10724)
 
-  Источник: [cute_sync.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L123) · [cute_sync.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L127)
+  Источник: [cute_sync.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-123) · [Адаптер LMX: os.lm2:10724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10724) · [cute_sync.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-127) · [Адаптер LMX: os.lm2:10724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10724)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_152910621df72896).
 
@@ -3751,179 +3751,179 @@ SameThread:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_semaphore.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_semaphore.lm3&lang=ru&ref=main#line-1)
 
-- [`os\thread\cute_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L11035)
+- [`os\thread\cute_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L10997)
 
-  **Форма вызова [`cute_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L11035):**
+  **Форма вызова [`cute_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L10997):**
 
   ```lm2
   os\thread\cute_sync\cute_semaphore_destroy(input_semaphore)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-633) · [cute_sync.h:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-787) · [cute_sync.h:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-959) · [cute_sync.h:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1043)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-633) · [Адаптер LMX: os.lm2:10993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10993) · [cute_sync.h:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-787) · [Адаптер LMX: os.lm2:10993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10993) · [cute_sync.h:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-959) · [Адаптер LMX: os.lm2:10993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10993) · [cute_sync.h:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1043) · [Адаптер LMX: os.lm2:10993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10993)
 
-  Источник: [cute_sync.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L148)
+  Источник: [cute_sync.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-148) · [Адаптер LMX: os.lm2:10993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10993)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_68cf45f9d492a2f7).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Семафор (программирование)](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BC%D0%B0%D1%84%D0%BE%D1%80_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L11009)
+- [`os\thread\cute_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L10971)
 
   Автоматически увеличивает значение semaphore, а затем пробуждает спящий thread. Возвращает 1 в случае успеха, в противном случае — ноль.
 
-  **Форма вызова [`cute_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L11009):**
+  **Форма вызова [`cute_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L10971):**
 
   ```lm2
   os\thread\cute_sync\cute_semaphore_post(input_semaphore)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-608) · [cute_sync.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-752) · [cute_sync.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-937) · [cute_sync.h:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-990)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-608) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964) · [cute_sync.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-752) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964) · [cute_sync.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-937) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964) · [cute_sync.h:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-990) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964)
 
-  Источник: [cute_sync.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L129) · [cute_sync.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L133)
+  Источник: [cute_sync.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-129) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964) · [cute_sync.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-133) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_2cbf2cb43b92c277).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Семафор (программирование)](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BC%D0%B0%D1%84%D0%BE%D1%80_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_semaphore_try`](../../docs/core_catalog/bindings/os.lm2#L11015)
+- [`os\thread\cute_semaphore_try`](../../docs/core_catalog/bindings/os.lm2#L10977)
 
   Неблокирующая версия `cute_semaphore_wait`. Возвращает 1 в случае успеха, в противном случае — ноль.
 
-  **Форма вызова [`cute_semaphore_try`](../../docs/core_catalog/bindings/os.lm2#L11015):**
+  **Форма вызова [`cute_semaphore_try`](../../docs/core_catalog/bindings/os.lm2#L10977):**
 
   ```lm2
   os\thread\cute_sync\cute_semaphore_try(input_semaphore)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-615) · [cute_sync.h:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-772) · [cute_sync.h:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-942) · [cute_sync.h:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1002)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-615) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964) · [cute_sync.h:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-772) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964) · [cute_sync.h:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-942) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964) · [cute_sync.h:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1002) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964)
 
-  Источник: [cute_sync.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L135) · [cute_sync.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L139)
+  Источник: [cute_sync.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-135) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964) · [cute_sync.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-139) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_324231e1dc372afe).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Семафор (программирование)](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BC%D0%B0%D1%84%D0%BE%D1%80_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_semaphore_value`](../../docs/core_catalog/bindings/os.lm2#L11020)
+- [`os\thread\cute_semaphore_value`](../../docs/core_catalog/bindings/os.lm2#L10982)
 
-  **Форма вызова [`cute_semaphore_value`](../../docs/core_catalog/bindings/os.lm2#L11020):**
+  **Форма вызова [`cute_semaphore_value`](../../docs/core_catalog/bindings/os.lm2#L10982):**
 
   ```lm2
   os\thread\cute_sync\cute_semaphore_value(input_semaphore)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-628) · [cute_sync.h:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-782) · [cute_sync.h:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-952) · [cute_sync.h:1033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1033)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-628) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964) · [cute_sync.h:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-782) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964) · [cute_sync.h:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-952) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964) · [cute_sync.h:1033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1033) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964)
 
-  Источник: [cute_sync.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L147)
+  Источник: [cute_sync.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-147) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_03970cc22bab7d03).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Семафор (программирование)](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BC%D0%B0%D1%84%D0%BE%D1%80_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L11027)
+- [`os\thread\cute_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L10989)
 
   Приостанавливает выполнение вызывающего thread, если значение semaphore не является положительным. После этого значение будет уменьшаться атомарно. Возвращает 1 в случае успеха, в противном случае — ноль.
 
-  **Форма вызова [`cute_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L11027):**
+  **Форма вызова [`cute_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L10989):**
 
   ```lm2
   os\thread\cute_sync\cute_semaphore_wait(input_semaphore)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-621) · [cute_sync.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-777) · [cute_sync.h:947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-947) · [cute_sync.h:1015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1015)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-621) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964) · [cute_sync.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-777) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964) · [cute_sync.h:947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-947) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964) · [cute_sync.h:1015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1015) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964)
 
-  Источник: [cute_sync.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L141) · [cute_sync.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L146)
+  Источник: [cute_sync.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-141) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964) · [cute_sync.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-146) · [Адаптер LMX: os.lm2:10964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10964)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_f3cbf45c69d469f5).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Семафор (программирование)](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BC%D0%B0%D1%84%D0%BE%D1%80_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L11730)
+- [`os\thread\semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L11688)
 
-  **Форма вызова [`gb_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L11730):**
+  **Форма вызова [`gb_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L11688):**
 
   ```lm2
   os\thread\gb\semaphore_destroy(input_s)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4592) · [gb.h:4598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4598) · [gb.h:4604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4604)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4592) · [Адаптер LMX: os.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11684) · [gb.h:4598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4598) · [Адаптер LMX: os.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11684) · [gb.h:4604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4604) · [Адаптер LMX: os.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11684)
 
-  Источник: [gb.h:931](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L931)
+  Источник: [gb.h:931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-931) · [Адаптер LMX: os.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11684)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_6e4bce6607e93e86).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Семафор (программирование)](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BC%D0%B0%D1%84%D0%BE%D1%80_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_semaphore_destroy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L931)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Семафор (программирование)](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BC%D0%B0%D1%84%D0%BE%D1%80_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:931 (gb: gb_semaphore_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-931) · [Адаптер LMX: os.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11684)
 
-- [`os\thread\semaphore_init`](../../docs/core_catalog/bindings/os.lm2#L11735)
+- [`os\thread\semaphore_init`](../../docs/core_catalog/bindings/os.lm2#L11693)
 
-  **Форма вызова [`gb_semaphore_init`](../../docs/core_catalog/bindings/os.lm2#L11735):**
+  **Форма вызова [`gb_semaphore_init`](../../docs/core_catalog/bindings/os.lm2#L11693):**
 
   ```lm2
   os\thread\gb\semaphore_init(input_s)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4591) · [gb.h:4597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4597) · [gb.h:4603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4603)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4591) · [Адаптер LMX: os.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11684) · [gb.h:4597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4597) · [Адаптер LMX: os.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11684) · [gb.h:4603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4603) · [Адаптер LMX: os.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11684)
 
-  Источник: [gb.h:930](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L930)
+  Источник: [gb.h:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-930) · [Адаптер LMX: os.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11684)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_37afd6d717e2731f).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Семафор (программирование)](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BC%D0%B0%D1%84%D0%BE%D1%80_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_semaphore_init](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L930)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Семафор (программирование)](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BC%D0%B0%D1%84%D0%BE%D1%80_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:930 (gb: gb_semaphore_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-930) · [Адаптер LMX: os.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11684)
 
-- [`os\thread\semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L11545)
+- [`os\thread\semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L11503)
 
-  **Форма вызова [`gb_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L11545):**
+  **Форма вызова [`gb_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L11503):**
 
   ```lm2
   os\thread\gb\semaphore_post(input_s input_count)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4593) · [gb.h:4599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4599) · [gb.h:4605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4605)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4593) · [Адаптер LMX: os.lm2:11497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11497) · [gb.h:4599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4599) · [Адаптер LMX: os.lm2:11497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11497) · [gb.h:4605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4605) · [Адаптер LMX: os.lm2:11497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11497)
 
-  Источник: [gb.h:932](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L932)
+  Источник: [gb.h:932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-932) · [Адаптер LMX: os.lm2:11497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11497)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_dfc83f70788bb116).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Семафор (программирование)](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BC%D0%B0%D1%84%D0%BE%D1%80_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_semaphore_post](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L932)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Семафор (программирование)](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BC%D0%B0%D1%84%D0%BE%D1%80_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:932 (gb: gb_semaphore_post)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-932) · [Адаптер LMX: os.lm2:11497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11497)
 
-- [`os\thread\semaphore_release`](../../docs/core_catalog/bindings/os.lm2#L11740)
+- [`os\thread\semaphore_release`](../../docs/core_catalog/bindings/os.lm2#L11698)
 
-  **Форма вызова [`gb_semaphore_release`](../../docs/core_catalog/bindings/os.lm2#L11740):**
+  **Форма вызова [`gb_semaphore_release`](../../docs/core_catalog/bindings/os.lm2#L11698):**
 
   ```lm2
   os\thread\gb\semaphore_release(input_s)
   ```
 
-  **Реализация в заголовке:** [gb.h:4588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4588)
+  **Реализация в заголовке:** [gb.h:4588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4588) · [Адаптер LMX: os.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11684)
 
-  Источник: [gb.h:933](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L933)
+  Источник: [gb.h:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-933) · [Адаптер LMX: os.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11684)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8dd71df9615edfa2).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Семафор (программирование)](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BC%D0%B0%D1%84%D0%BE%D1%80_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_semaphore_release](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L933)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Семафор (программирование)](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BC%D0%B0%D1%84%D0%BE%D1%80_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:933 (gb: gb_semaphore_release)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-933) · [Адаптер LMX: os.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11684)
 
-- [`os\thread\semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L11745)
+- [`os\thread\semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L11703)
 
-  **Форма вызова [`gb_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L11745):**
+  **Форма вызова [`gb_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L11703):**
 
   ```lm2
   os\thread\gb\semaphore_wait(input_s)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4594) · [gb.h:4600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4600) · [gb.h:4606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4606)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4594) · [Адаптер LMX: os.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11684) · [gb.h:4600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4600) · [Адаптер LMX: os.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11684) · [gb.h:4606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4606) · [Адаптер LMX: os.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11684)
 
-  Источник: [gb.h:934](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L934)
+  Источник: [gb.h:934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-934) · [Адаптер LMX: os.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11684)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_06de2943195fe284).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Семафор (программирование)](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BC%D0%B0%D1%84%D0%BE%D1%80_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_semaphore_wait](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L934)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Семафор (программирование)](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D0%BC%D0%B0%D1%84%D0%BE%D1%80_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:934 (gb: gb_semaphore_wait)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-934) · [Адаптер LMX: os.lm2:11684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11684)
 
-- [`os\thread\CreateSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12167)
+- [`os\thread\CreateSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12125)
 
   Создайте semaphore.
 
   **Результат:** новый semaphore или NULL при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12167):**
+  **Форма вызова [`SDL_CreateSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12125):**
 
   ```lm2
   os\thread\sdl\CreateSemaphore(input_initial_value)
@@ -3961,17 +3961,17 @@ SameThread:
 
   </details>
 
-  Источник: [SDL_mutex.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L686) · [SDL_mutex.h:710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L710)
+  Источник: [SDL_mutex.h:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-686) · [Адаптер LMX: os.lm2:12118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12118) · [SDL_mutex.h:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-710) · [Адаптер LMX: os.lm2:12118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12118)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_70673d9b11c5de0b).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CreateSemaphore](https://wiki.libsdl.org/SDL3/SDL_CreateSemaphore) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\DestroySemaphore`](../../docs/core_catalog/bindings/os.lm2#L12770)
+- [`os\thread\DestroySemaphore`](../../docs/core_catalog/bindings/os.lm2#L12728)
 
   Уничтожить semaphore.
 
-  **Форма вызова [`SDL_DestroySemaphore`](../../docs/core_catalog/bindings/os.lm2#L12770):**
+  **Форма вызова [`SDL_DestroySemaphore`](../../docs/core_catalog/bindings/os.lm2#L12728):**
 
   ```lm2
   os\thread\sdl\DestroySemaphore(input_sem)
@@ -4004,19 +4004,19 @@ SameThread:
 
   </details>
 
-  Источник: [SDL_mutex.h:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L712) · [SDL_mutex.h:726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L726)
+  Источник: [SDL_mutex.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-712) · [Адаптер LMX: os.lm2:12723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12723) · [SDL_mutex.h:726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-726) · [Адаптер LMX: os.lm2:12723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12723)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_907a6d8ed3685f7d).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_DestroySemaphore](https://wiki.libsdl.org/SDL3/SDL_DestroySemaphore) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\GetSemaphoreValue`](../../docs/core_catalog/bindings/os.lm2#L12750)
+- [`os\thread\GetSemaphoreValue`](../../docs/core_catalog/bindings/os.lm2#L12708)
 
   Получить текущее значение semaphore.
 
   **Результат:** текущее значение semaphore.
 
-  **Форма вызова [`SDL_GetSemaphoreValue`](../../docs/core_catalog/bindings/os.lm2#L12750):**
+  **Форма вызова [`SDL_GetSemaphoreValue`](../../docs/core_catalog/bindings/os.lm2#L12708):**
 
   ```lm2
   os\thread\sdl\GetSemaphoreValue(input_sem)
@@ -4047,17 +4047,17 @@ SameThread:
 
   </details>
 
-  Источник: [SDL_syssem.c:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/thread/ps2/SDL_syssem.c#L98) · [SDL_mutex.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L808)
+  Источник: [SDL_syssem.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fps2%2FSDL_syssem.c&lang=ru#line-98) · [SDL_mutex.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-808) · [Адаптер LMX: os.lm2:12701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12701)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e5b02904cbe3ee3f).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetSemaphoreValue](https://wiki.libsdl.org/SDL3/SDL_GetSemaphoreValue) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\SignalSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12776)
+- [`os\thread\SignalSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12734)
 
   Атомарно увеличивайте значение semaphore и пробуждайте ожидающие thread.
 
-  **Форма вызова [`SDL_SignalSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12776):**
+  **Форма вызова [`SDL_SignalSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12734):**
 
   ```lm2
   os\thread\sdl\SignalSemaphore(input_sem)
@@ -4090,19 +4090,19 @@ SameThread:
 
   </details>
 
-  Источник: [SDL_mutex.h:793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L793) · [SDL_mutex.h:806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L806)
+  Источник: [SDL_mutex.h:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-793) · [Адаптер LMX: os.lm2:12723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12723) · [SDL_mutex.h:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-806) · [Адаптер LMX: os.lm2:12723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12723)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c5a48287c1db4b1e).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SignalSemaphore](https://wiki.libsdl.org/SDL3/SDL_SignalSemaphore) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\TryWaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12761)
+- [`os\thread\TryWaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12719)
 
   Посмотрите, имеет ли semaphore положительное значение, и уменьшите его, если оно есть.
 
   **Результат:** true, если ожидание успешно, и false, если ожидание будет заблокировано.
 
-  **Форма вызова [`SDL_TryWaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12761):**
+  **Форма вызова [`SDL_TryWaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12719):**
 
   ```lm2
   os\thread\sdl\TryWaitSemaphore(input_sem)
@@ -4139,17 +4139,17 @@ SameThread:
 
   **Реализация C:** [SDL_thread.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2FSDL_thread.c&lang=ru#line-522)
 
-  Источник: [SDL_mutex.h:750](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L750) · [SDL_mutex.h:769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L769)
+  Источник: [SDL_mutex.h:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-750) · [Адаптер LMX: os.lm2:12712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12712) · [SDL_mutex.h:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-769) · [Адаптер LMX: os.lm2:12712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12712)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8cfdb17f4d01142f).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_TryWaitSemaphore](https://wiki.libsdl.org/SDL3/SDL_TryWaitSemaphore) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\WaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12782)
+- [`os\thread\WaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12740)
 
   Подождите, пока semaphore не примет положительное значение, а затем уменьшите его.
 
-  **Форма вызова [`SDL_WaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12782):**
+  **Форма вызова [`SDL_WaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12740):**
 
   ```lm2
   os\thread\sdl\WaitSemaphore(input_sem)
@@ -4174,19 +4174,19 @@ SameThread:
 
   **Реализация C:** [SDL_thread.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2FSDL_thread.c&lang=ru#line-517)
 
-  Источник: [SDL_mutex.h:728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L728) · [SDL_mutex.h:748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L748)
+  Источник: [SDL_mutex.h:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-728) · [Адаптер LMX: os.lm2:12723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12723) · [SDL_mutex.h:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-748) · [Адаптер LMX: os.lm2:12723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12723)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_22468c98da2017cd).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_WaitSemaphore](https://wiki.libsdl.org/SDL3/SDL_WaitSemaphore) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\WaitSemaphoreTimeout`](../../docs/core_catalog/bindings/os.lm2#L12421)
+- [`os\thread\WaitSemaphoreTimeout`](../../docs/core_catalog/bindings/os.lm2#L12379)
 
   Подождите, пока semaphore не примет положительное значение, а затем уменьшите его.
 
   **Результат:** true, если ожидание прошло успешно, или false, если время ожидания истекло.
 
-  **Форма вызова [`SDL_WaitSemaphoreTimeout`](../../docs/core_catalog/bindings/os.lm2#L12421):**
+  **Форма вызова [`SDL_WaitSemaphoreTimeout`](../../docs/core_catalog/bindings/os.lm2#L12379):**
 
   ```lm2
   os\thread\sdl\WaitSemaphoreTimeout(input_sem input_timeoutMS)
@@ -4210,7 +4210,7 @@ SameThread:
 
   **Реализация C:** [SDL_thread.c:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2FSDL_thread.c&lang=ru#line-527)
 
-  Источник: [SDL_mutex.h:771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L771) · [SDL_mutex.h:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L791)
+  Источник: [SDL_mutex.h:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-771) · [Адаптер LMX: os.lm2:12370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12370) · [SDL_mutex.h:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-791) · [Адаптер LMX: os.lm2:12370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12370)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_769c7b1d50571927).
 
@@ -4225,11 +4225,11 @@ SameThread:
 | `cond`, `cv`, `mutex`, `mtx` | Условная переменная связана с проверяемым состоянием под `mutex`. Wait вызывается с захваченным `mutex`, освобождает его на время ожидания и захватывает снова перед возвратом. |
 | `timeout`, `timeoutMS`, `ts`, `pool` | APR `timeout` — относительные микросекунды; SDL `timeoutMS` — миллисекунды (-1 без предела); `cnd_timedwait` `ts` — абсолютный UTC срок. `pool` владеет условной переменной APR. |
 
-- [`os\thread\thread_cond_broadcast`](../../docs/core_catalog/bindings/os.lm2#L9860)
+- [`os\thread\thread_cond_broadcast`](../../docs/core_catalog/bindings/os.lm2#L9821)
 
   Сигнализирует о блокировке всех thread по данной условной переменной. Затем каждый thread, о котором поступил сигнал, должен проснуться и получить соответствующий mutex. Это будет происходить серийно. Если ни один thread не ожидает условной переменной, ничего не происходит.
 
-  **Форма вызова [`apr_thread_cond_broadcast`](../../docs/core_catalog/bindings/os.lm2#L9860):**
+  **Форма вызова [`apr_thread_cond_broadcast`](../../docs/core_catalog/bindings/os.lm2#L9821):**
 
   ```lm2
   os\thread\apr\thread_cond_broadcast(input_cond)
@@ -4246,17 +4246,17 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_cond.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_cond.h#L110) · [apr_thread_cond.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_cond.h#L117)
+  Источник: [apr_thread_cond.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=ru#line-110) · [Адаптер LMX: os.lm2:9813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9813) · [apr_thread_cond.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=ru#line-117) · [Адаптер LMX: os.lm2:9813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9813)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4a4f0d687a25bb69).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Монитор (синхронизация)](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80_%28%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\thread_cond_create`](../../docs/core_catalog/bindings/os.lm2#L9376)
+- [`os\thread\thread_cond_create`](../../docs/core_catalog/bindings/os.lm2#L9335)
 
   Создайте и инициализируйте переменную условия, которую можно использовать для сигнализации и планирования thread в одном процессе.
 
-  **Форма вызова [`apr_thread_cond_create`](../../docs/core_catalog/bindings/os.lm2#L9376):**
+  **Форма вызова [`apr_thread_cond_create`](../../docs/core_catalog/bindings/os.lm2#L9335):**
 
   ```lm2
   os\thread\apr\thread_cond_create(input_cond input_pool)
@@ -4273,17 +4273,17 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_cond.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_cond.h#L52) · [apr_thread_cond.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_cond.h#L59)
+  Источник: [apr_thread_cond.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=ru#line-52) · [Адаптер LMX: os.lm2:9327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9327) · [apr_thread_cond.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=ru#line-59) · [Адаптер LMX: os.lm2:9327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9327)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_658f656c34840ce4).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Монитор (синхронизация)](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80_%28%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\thread_cond_destroy`](../../docs/core_catalog/bindings/os.lm2#L9866)
+- [`os\thread\thread_cond_destroy`](../../docs/core_catalog/bindings/os.lm2#L9827)
 
   Уничтожьте переменную условия и освободите связанную с ней memory.
 
-  **Форма вызова [`apr_thread_cond_destroy`](../../docs/core_catalog/bindings/os.lm2#L9866):**
+  **Форма вызова [`apr_thread_cond_destroy`](../../docs/core_catalog/bindings/os.lm2#L9827):**
 
   ```lm2
   os\thread\apr\thread_cond_destroy(input_cond)
@@ -4300,17 +4300,17 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_cond.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_cond.h#L119) · [apr_thread_cond.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_cond.h#L123)
+  Источник: [apr_thread_cond.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=ru#line-119) · [Адаптер LMX: os.lm2:9813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9813) · [apr_thread_cond.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=ru#line-123) · [Адаптер LMX: os.lm2:9813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9813)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9ad0c362b679e0a7).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Монитор (синхронизация)](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80_%28%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\thread_cond_signal`](../../docs/core_catalog/bindings/os.lm2#L9874)
+- [`os\thread\thread_cond_signal`](../../docs/core_catalog/bindings/os.lm2#L9835)
 
   Сигнализирует об одном thread, если он существует, который блокируется по данной условной переменной. Затем этот thread должен проснуться и получить соответствующий mutex. Хотя это и не обязательно, но если требуется предсказуемое планирование, этот mutex должен быть заблокирован при вызове этой function. Если ни один thread не ожидает условной переменной, ничего не происходит.
 
-  **Форма вызова [`apr_thread_cond_signal`](../../docs/core_catalog/bindings/os.lm2#L9874):**
+  **Форма вызова [`apr_thread_cond_signal`](../../docs/core_catalog/bindings/os.lm2#L9835):**
 
   ```lm2
   os\thread\apr\thread_cond_signal(input_cond)
@@ -4327,17 +4327,17 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_cond.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_cond.h#L100) · [apr_thread_cond.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_cond.h#L108)
+  Источник: [apr_thread_cond.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=ru#line-100) · [Адаптер LMX: os.lm2:9813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9813) · [apr_thread_cond.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=ru#line-108) · [Адаптер LMX: os.lm2:9813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9813)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5a0176a86e5dc358).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Монитор (синхронизация)](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80_%28%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\thread_cond_timedwait`](../../docs/core_catalog/bindings/os.lm2#L9149)
+- [`os\thread\thread_cond_timedwait`](../../docs/core_catalog/bindings/os.lm2#L9108)
 
   Переведите активный вызывающий thread в спящий режим до тех пор, пока не будет получен сигнал о пробуждении или не истечет timeout. Каждая переменная условия должна быть связана с mutex, и этот mutex должен быть заблокирован перед вызовом этой function, иначе поведение будет неопределенным. Когда вызывающий thread переводится в режим сна, данный mutex одновременно освобождается; и когда этот thread просыпается, одновременно снова захватывается lock.
 
-  **Форма вызова [`apr_thread_cond_timedwait`](../../docs/core_catalog/bindings/os.lm2#L9149):**
+  **Форма вызова [`apr_thread_cond_timedwait`](../../docs/core_catalog/bindings/os.lm2#L9108):**
 
   ```lm2
   os\thread\apr\thread_cond_timedwait(input_cond input_mutex input_timeout)
@@ -4354,17 +4354,17 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_cond.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_cond.h#L80) · [apr_thread_cond.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_cond.h#L96)
+  Источник: [apr_thread_cond.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=ru#line-80) · [Адаптер LMX: os.lm2:9093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9093) · [apr_thread_cond.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=ru#line-96) · [Адаптер LMX: os.lm2:9093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9093)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_8dee70d327cfd42e).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Монитор (синхронизация)](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80_%28%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\thread_cond_wait`](../../docs/core_catalog/bindings/os.lm2#L9129)
+- [`os\thread\thread_cond_wait`](../../docs/core_catalog/bindings/os.lm2#L9088)
 
   Поместите активный вызывающий thread в спящий режим до тех пор, пока не будет получен сигнал о пробуждении. Каждая переменная условия должна быть связана с mutex, и этот mutex должен быть заблокирован перед вызовом этой function, иначе поведение будет неопределенным. Когда вызывающий thread переводится в режим сна, данный mutex одновременно освобождается; и когда этот thread просыпается, одновременно снова захватывается lock. Могут возникнуть ложные пробуждения. До и после каждого вызова ожидания условной переменной вызывающая сторона должна проверить, выполнено ли уже условие.
 
-  **Форма вызова [`apr_thread_cond_wait`](../../docs/core_catalog/bindings/os.lm2#L9129):**
+  **Форма вызова [`apr_thread_cond_wait`](../../docs/core_catalog/bindings/os.lm2#L9088):**
 
   ```lm2
   os\thread\apr\thread_cond_wait(input_cond input_mutex)
@@ -4381,19 +4381,19 @@ SameThread:
 
   </details>
 
-  Источник: [apr_thread_cond.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_cond.h#L62) · [apr_thread_cond.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_cond.h#L77)
+  Источник: [apr_thread_cond.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=ru#line-62) · [Адаптер LMX: os.lm2:9076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9076) · [apr_thread_cond.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=ru#line-77) · [Адаптер LMX: os.lm2:9076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9076)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_bf894035f4d34ff3).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Монитор (синхронизация)](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80_%28%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\cnd_broadcast`](../../docs/core_catalog/bindings/os.lm2#L13214)
+- [`os\thread\cnd_broadcast`](../../docs/core_catalog/bindings/os.lm2#L13162)
 
   Передача условной переменной. Разблокирует все thread, заблокированные для данной условной переменной во время вызова. Если во время вызова ни один thread не заблокирован для условной переменной, function ничего не делает и возвращает успех.
 
   **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-  **Форма вызова [`cnd_broadcast`](../../docs/core_catalog/bindings/os.lm2#L13214):**
+  **Форма вызова [`cnd_broadcast`](../../docs/core_catalog/bindings/os.lm2#L13162):**
 
   ```lm2
   os\thread\tinycthread\cnd_broadcast(input_cond)
@@ -4401,17 +4401,17 @@ SameThread:
 
   **Реализация C:** [tinycthread.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-205)
 
-  Источник: [tinycthread.h:271](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L271) · [tinycthread.h:279](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L279)
+  Источник: [tinycthread.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-271) · [Адаптер LMX: os.lm2:13153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13153) · [tinycthread.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-279) · [Адаптер LMX: os.lm2:13153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13153)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_29328a620c741055).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Монитор (синхронизация)](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80_%28%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%29) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: cnd_broadcast](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L279)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Монитор (синхронизация)](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80_%28%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%29) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:279 (tinycthread: cnd_broadcast)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-279) · [Адаптер LMX: os.lm2:13153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13153)
 
-- [`os\thread\cnd_destroy`](../../docs/core_catalog/bindings/os.lm2#L13239)
+- [`os\thread\cnd_destroy`](../../docs/core_catalog/bindings/os.lm2#L13187)
 
   Освободите все ресурсы, используемые данной условной переменной.
 
-  **Форма вызова [`cnd_destroy`](../../docs/core_catalog/bindings/os.lm2#L13239):**
+  **Форма вызова [`cnd_destroy`](../../docs/core_catalog/bindings/os.lm2#L13187):**
 
   ```lm2
   os\thread\tinycthread\cnd_destroy(input_cond)
@@ -4419,19 +4419,19 @@ SameThread:
 
   **Реализация C:** [tinycthread.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-163)
 
-  Источник: [tinycthread.h:256](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L256) · [tinycthread.h:259](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L259)
+  Источник: [tinycthread.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-256) · [Адаптер LMX: os.lm2:13182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13182) · [tinycthread.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-259) · [Адаптер LMX: os.lm2:13182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13182)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_d840eefd9d5ec224).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Монитор (синхронизация)](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80_%28%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%29) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: cnd_destroy](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L259)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Монитор (синхронизация)](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80_%28%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%29) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:259 (tinycthread: cnd_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-259) · [Адаптер LMX: os.lm2:13182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13182)
 
-- [`os\thread\cnd_init`](../../docs/core_catalog/bindings/os.lm2#L13221)
+- [`os\thread\cnd_init`](../../docs/core_catalog/bindings/os.lm2#L13169)
 
   Создайте object переменной условия.
 
   **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-  **Форма вызова [`cnd_init`](../../docs/core_catalog/bindings/os.lm2#L13221):**
+  **Форма вызова [`cnd_init`](../../docs/core_catalog/bindings/os.lm2#L13169):**
 
   ```lm2
   os\thread\tinycthread\cnd_init(input_cond)
@@ -4439,19 +4439,19 @@ SameThread:
 
   **Реализация C:** [tinycthread.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-134)
 
-  Источник: [tinycthread.h:249](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L249) · [tinycthread.h:254](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L254)
+  Источник: [tinycthread.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-249) · [Адаптер LMX: os.lm2:13153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13153) · [tinycthread.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-254) · [Адаптер LMX: os.lm2:13153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13153)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_2276719ae21a476a).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Монитор (синхронизация)](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80_%28%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%29) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: cnd_init](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L254)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Монитор (синхронизация)](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80_%28%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%29) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:254 (tinycthread: cnd_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-254) · [Адаптер LMX: os.lm2:13153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13153)
 
-- [`os\thread\cnd_signal`](../../docs/core_catalog/bindings/os.lm2#L13230)
+- [`os\thread\cnd_signal`](../../docs/core_catalog/bindings/os.lm2#L13178)
 
   Подайте сигнал об условной переменной. Разблокирует один из thread, заблокированных для данной условной переменной во время вызова. Если во время вызова ни один thread не заблокирован для условной переменной, function ничего не делает и возвращает успех.
 
   **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-  **Форма вызова [`cnd_signal`](../../docs/core_catalog/bindings/os.lm2#L13230):**
+  **Форма вызова [`cnd_signal`](../../docs/core_catalog/bindings/os.lm2#L13178):**
 
   ```lm2
   os\thread\tinycthread\cnd_signal(input_cond)
@@ -4459,19 +4459,19 @@ SameThread:
 
   **Реализация C:** [tinycthread.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-180)
 
-  Источник: [tinycthread.h:261](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L261) · [tinycthread.h:269](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L269)
+  Источник: [tinycthread.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-261) · [Адаптер LMX: os.lm2:13153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13153) · [tinycthread.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-269) · [Адаптер LMX: os.lm2:13153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13153)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_f98b5b27791c87b1).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Монитор (синхронизация)](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80_%28%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%29) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: cnd_signal](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L269)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Монитор (синхронизация)](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80_%28%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%29) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:269 (tinycthread: cnd_signal)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-269) · [Адаптер LMX: os.lm2:13153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13153)
 
-- [`os\thread\cnd_timedwait`](../../docs/core_catalog/bindings/os.lm2#L13064)
+- [`os\thread\cnd_timedwait`](../../docs/core_catalog/bindings/os.lm2#L13012)
 
   Подождите, пока условная переменная не станет сигнализированной. function атомарно разблокирует данный mutex и пытается заблокировать его до тех пор, пока данная условная переменная не будет сигнализирована вызовом cnd_signal или cnd_broadcast, или до истечения указанного времени. Когда вызывающий thread разблокируется, он блокирует mutex перед возвратом. thrd_error, если запрос не может быть удовлетворен.
 
   **Результат:** `thrd_success` в случае успеха или `thrd_timeout`, если время, указанное в вызове, было достигнуто без получения запрошенного ресурса, или
 
-  **Форма вызова [`cnd_timedwait`](../../docs/core_catalog/bindings/os.lm2#L13064):**
+  **Форма вызова [`cnd_timedwait`](../../docs/core_catalog/bindings/os.lm2#L13012):**
 
   ```lm2
   os\thread\tinycthread\cnd_timedwait(input_cond input_mtx input_ts)
@@ -4479,19 +4479,19 @@ SameThread:
 
   **Реализация C:** [tinycthread.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-288)
 
-  Источник: [tinycthread.h:293](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L293) · [tinycthread.h:305](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L305)
+  Источник: [tinycthread.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-293) · [Адаптер LMX: os.lm2:12998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12998) · [tinycthread.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-305) · [Адаптер LMX: os.lm2:12998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12998)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_6cd86149e05ecfa6).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Монитор (синхронизация)](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80_%28%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%29) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: cnd_timedwait](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L305)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Монитор (синхронизация)](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80_%28%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%29) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:305 (tinycthread: cnd_timedwait)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-305) · [Адаптер LMX: os.lm2:12998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12998)
 
-- [`os\thread\cnd_wait`](../../docs/core_catalog/bindings/os.lm2#L13045)
+- [`os\thread\cnd_wait`](../../docs/core_catalog/bindings/os.lm2#L12993)
 
   Подождите, пока условная переменная не станет сигнализированной. function атомарно разблокирует данный mutex и пытается заблокировать его до тех пор, пока данная условная переменная не будет сигнализирована вызовом cnd_signal или cnd_broadcast. Когда вызывающий thread разблокируется, он блокирует mutex перед возвратом.
 
   **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
-  **Форма вызова [`cnd_wait`](../../docs/core_catalog/bindings/os.lm2#L13045):**
+  **Форма вызова [`cnd_wait`](../../docs/core_catalog/bindings/os.lm2#L12993):**
 
   ```lm2
   os\thread\tinycthread\cnd_wait(input_cond input_mtx)
@@ -4499,17 +4499,17 @@ SameThread:
 
   **Реализация C:** [tinycthread.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-279)
 
-  Источник: [tinycthread.h:281](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L281) · [tinycthread.h:291](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L291)
+  Источник: [tinycthread.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-281) · [Адаптер LMX: os.lm2:12982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12982) · [tinycthread.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-291) · [Адаптер LMX: os.lm2:12982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12982)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_tinycthread.ru.md#method-capi_7940997da910fc59).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Монитор (синхронизация)](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80_%28%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%29) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Репозиторий: tinycthread: cnd_wait](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L291)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Монитор (синхронизация)](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80_%28%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%29) · [Википедия: C11](https://ru.wikipedia.org/wiki/C11) · [Исходник C: tinycthread.h:291 (tinycthread: cnd_wait)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.h&lang=ru#line-291) · [Адаптер LMX: os.lm2:12982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12982)
 
-- [`os\thread\BroadcastCondition`](../../docs/core_catalog/bindings/os.lm2#L12589)
+- [`os\thread\BroadcastCondition`](../../docs/core_catalog/bindings/os.lm2#L12547)
 
   Перезапустите все thread, ожидающие условной переменной.
 
-  **Форма вызова [`SDL_BroadcastCondition`](../../docs/core_catalog/bindings/os.lm2#L12589):**
+  **Форма вызова [`SDL_BroadcastCondition`](../../docs/core_catalog/bindings/os.lm2#L12547):**
 
   ```lm2
   os\thread\sdl\BroadcastCondition(input_cond)
@@ -4532,19 +4532,19 @@ SameThread:
 
   **Реализация C — варианты исходников:** [SDL_syscond.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fpthread%2FSDL_syscond.c&lang=ru#line-88) · [SDL_syscond_cv.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fwindows%2FSDL_syscond_cv.c&lang=ru#line-210)
 
-  Источник: [SDL_syscond.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/thread/pthread/SDL_syscond.c#L87) · [SDL_mutex.h:889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L889)
+  Источник: [SDL_syscond.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fpthread%2FSDL_syscond.c&lang=ru#line-87) · [SDL_mutex.h:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-889) · [Адаптер LMX: os.lm2:12542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12542)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_51d43ee2819bc7ea).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_BroadcastCondition](https://wiki.libsdl.org/SDL3/SDL_BroadcastCondition) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\CreateCondition`](../../docs/core_catalog/bindings/os.lm2#L12503)
+- [`os\thread\CreateCondition`](../../docs/core_catalog/bindings/os.lm2#L12461)
 
   Создайте переменную условия.
 
   **Результат:** новая переменная условия или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateCondition`](../../docs/core_catalog/bindings/os.lm2#L12503):**
+  **Форма вызова [`SDL_CreateCondition`](../../docs/core_catalog/bindings/os.lm2#L12461):**
 
   ```lm2
   os\thread\sdl\CreateCondition()
@@ -4569,17 +4569,17 @@ SameThread:
 
   **Реализация C — варианты исходников:** [SDL_syscond.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fpthread%2FSDL_syscond.c&lang=ru#line-43) · [SDL_syscond_cv.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fwindows%2FSDL_syscond_cv.c&lang=ru#line-157)
 
-  Источник: [SDL_syscond.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/thread/pthread/SDL_syscond.c#L42) · [SDL_mutex.h:843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L843)
+  Источник: [SDL_syscond.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fpthread%2FSDL_syscond.c&lang=ru#line-42) · [SDL_mutex.h:843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-843) · [Адаптер LMX: os.lm2:12454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12454)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_90b9fa30a63ee1ff).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CreateCondition](https://wiki.libsdl.org/SDL3/SDL_CreateCondition) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\DestroyCondition`](../../docs/core_catalog/bindings/os.lm2#L12595)
+- [`os\thread\DestroyCondition`](../../docs/core_catalog/bindings/os.lm2#L12553)
 
   Уничтожьте переменную условия.
 
-  **Форма вызова [`SDL_DestroyCondition`](../../docs/core_catalog/bindings/os.lm2#L12595):**
+  **Форма вызова [`SDL_DestroyCondition`](../../docs/core_catalog/bindings/os.lm2#L12553):**
 
   ```lm2
   os\thread\sdl\DestroyCondition(input_cond)
@@ -4600,17 +4600,17 @@ SameThread:
 
   **Реализация C — варианты исходников:** [SDL_syscond.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fpthread%2FSDL_syscond.c&lang=ru#line-69) · [SDL_syscond_cv.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fwindows%2FSDL_syscond_cv.c&lang=ru#line-194)
 
-  Источник: [SDL_syscond.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/thread/pthread/SDL_syscond.c#L68) · [SDL_mutex.h:861](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L861)
+  Источник: [SDL_syscond.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fpthread%2FSDL_syscond.c&lang=ru#line-68) · [SDL_mutex.h:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-861) · [Адаптер LMX: os.lm2:12542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12542)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2c9d9f8443a7194c).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_DestroyCondition](https://wiki.libsdl.org/SDL3/SDL_DestroyCondition) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\SignalCondition`](../../docs/core_catalog/bindings/os.lm2#L12601)
+- [`os\thread\SignalCondition`](../../docs/core_catalog/bindings/os.lm2#L12559)
 
   Перезапустите один из thread, ожидающих условной переменной.
 
-  **Форма вызова [`SDL_SignalCondition`](../../docs/core_catalog/bindings/os.lm2#L12601):**
+  **Форма вызова [`SDL_SignalCondition`](../../docs/core_catalog/bindings/os.lm2#L12559):**
 
   ```lm2
   os\thread\sdl\SignalCondition(input_cond)
@@ -4633,17 +4633,17 @@ SameThread:
 
   **Реализация C — варианты исходников:** [SDL_syscond.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fpthread%2FSDL_syscond.c&lang=ru#line-78) · [SDL_syscond_cv.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fwindows%2FSDL_syscond_cv.c&lang=ru#line-201)
 
-  Источник: [SDL_syscond.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/thread/pthread/SDL_syscond.c#L77) · [SDL_mutex.h:874](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L874)
+  Источник: [SDL_syscond.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2Fpthread%2FSDL_syscond.c&lang=ru#line-77) · [SDL_mutex.h:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-874) · [Адаптер LMX: os.lm2:12542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12542)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_290864872afa3197).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SignalCondition](https://wiki.libsdl.org/SDL3/SDL_SignalCondition) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\WaitCondition`](../../docs/core_catalog/bindings/os.lm2#L12331)
+- [`os\thread\WaitCondition`](../../docs/core_catalog/bindings/os.lm2#L12289)
 
   Подождите, пока не будет сигнализирована условная переменная.
 
-  **Форма вызова [`SDL_WaitCondition`](../../docs/core_catalog/bindings/os.lm2#L12331):**
+  **Форма вызова [`SDL_WaitCondition`](../../docs/core_catalog/bindings/os.lm2#L12289):**
 
   ```lm2
   os\thread\sdl\WaitCondition(input_cond input_mutex)
@@ -4670,19 +4670,19 @@ SameThread:
 
   **Реализация C:** [SDL_thread.c:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2FSDL_thread.c&lang=ru#line-539)
 
-  Источник: [SDL_mutex.h:904](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L904) · [SDL_mutex.h:930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L930)
+  Источник: [SDL_mutex.h:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-904) · [Адаптер LMX: os.lm2:12282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12282) · [SDL_mutex.h:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-930) · [Адаптер LMX: os.lm2:12282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12282)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2445621af938320e).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_WaitCondition](https://wiki.libsdl.org/SDL3/SDL_WaitCondition) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\WaitConditionTimeout`](../../docs/core_catalog/bindings/os.lm2#L12347)
+- [`os\thread\WaitConditionTimeout`](../../docs/core_catalog/bindings/os.lm2#L12305)
 
   Подождите, пока не будет сигнализирована условная переменная или не пройдет определенное время.
 
   **Результат:** true, если переменная условия сигнализируется, false, если условие не сигнализируется в течение отведенного времени.
 
-  **Форма вызова [`SDL_WaitConditionTimeout`](../../docs/core_catalog/bindings/os.lm2#L12347):**
+  **Форма вызова [`SDL_WaitConditionTimeout`](../../docs/core_catalog/bindings/os.lm2#L12305):**
 
   ```lm2
   os\thread\sdl\WaitConditionTimeout(input_cond input_mutex input_timeoutMS)
@@ -4721,25 +4721,25 @@ SameThread:
 
   **Реализация C:** [SDL_thread.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fthread%2FSDL_thread.c&lang=ru#line-544)
 
-  Источник: [SDL_mutex.h:932](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L932) · [SDL_mutex.h:960](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mutex.h#L960)
+  Источник: [SDL_mutex.h:932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-932) · [Адаптер LMX: os.lm2:12294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12294) · [SDL_mutex.h:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mutex.h&lang=ru#line-960) · [Адаптер LMX: os.lm2:12294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12294)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6f804628e2256a20).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_WaitConditionTimeout](https://wiki.libsdl.org/SDL3/SDL_WaitConditionTimeout) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\cute_cv_wait`](../../docs/core_catalog/bindings/os.lm2#L10851)
+- [`os\thread\cute_cv_wait`](../../docs/core_catalog/bindings/os.lm2#L10813)
 
   Размещает thread для ожидания условной переменной. Возвращает 1 в случае успеха, в противном случае — ноль.
 
-  **Форма вызова [`cute_cv_wait`](../../docs/core_catalog/bindings/os.lm2#L10851):**
+  **Форма вызова [`cute_cv_wait`](../../docs/core_catalog/bindings/os.lm2#L10813):**
 
   ```lm2
   os\thread\cute_sync\cute_cv_wait(input_cv input_mutex)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-588) · [cute_sync.h:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-733) · [cute_sync.h:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-916)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-588) · [Адаптер LMX: os.lm2:10805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10805) · [cute_sync.h:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-733) · [Адаптер LMX: os.lm2:10805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10805) · [cute_sync.h:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-916) · [Адаптер LMX: os.lm2:10805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10805)
 
-  Источник: [cute_sync.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L116) · [cute_sync.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L120)
+  Источник: [cute_sync.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-116) · [Адаптер LMX: os.lm2:10805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10805) · [cute_sync.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-120) · [Адаптер LMX: os.lm2:10805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10805)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_56735de19e06366b).
 
@@ -4751,61 +4751,61 @@ SameThread:
 
   **Форма вызова `cute_cv_create`:** Объявление f() в C99 не задаёт требования к argument
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-567) · [cute_sync.h:713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-713) · [cute_sync.h:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-896)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-567) · [Описание LMX: bundles_extra_cute_sync.lmx:60](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_sync.lmx&lang=ru#line-60) · [cute_sync.h:713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-713) · [Описание LMX: bundles_extra_cute_sync.lmx:60](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_sync.lmx&lang=ru#line-60) · [cute_sync.h:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-896) · [Описание LMX: bundles_extra_cute_sync.lmx:60](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_sync.lmx&lang=ru#line-60)
 
-  Источник: [cute_sync.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L99) · [cute_sync.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L102)
+  Источник: [cute_sync.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-99) · [Описание LMX: bundles_extra_cute_sync.lmx:60](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_sync.lmx&lang=ru#line-60) · [cute_sync.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-102) · [Описание LMX: bundles_extra_cute_sync.lmx:60](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_sync.lmx&lang=ru#line-60)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_4db5a852c15c5a59).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_cv_destroy`](../../docs/core_catalog/bindings/os.lm2#L10932)
+- [`os\thread\cute_cv_destroy`](../../docs/core_catalog/bindings/os.lm2#L10894)
 
-  **Форма вызова [`cute_cv_destroy`](../../docs/core_catalog/bindings/os.lm2#L10932):**
+  **Форма вызова [`cute_cv_destroy`](../../docs/core_catalog/bindings/os.lm2#L10894):**
 
   ```lm2
   os\thread\cute_sync\cute_cv_destroy(input_cv)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-595) · [cute_sync.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-738) · [cute_sync.h:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-921)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-595) · [Адаптер LMX: os.lm2:10890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10890) · [cute_sync.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-738) · [Адаптер LMX: os.lm2:10890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10890) · [cute_sync.h:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-921) · [Адаптер LMX: os.lm2:10890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10890)
 
-  Источник: [cute_sync.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L121)
+  Источник: [cute_sync.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-121) · [Адаптер LMX: os.lm2:10890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10890)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_463fce82a5ff5123).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_cv_wake_all`](../../docs/core_catalog/bindings/os.lm2#L10917)
+- [`os\thread\cute_cv_wake_all`](../../docs/core_catalog/bindings/os.lm2#L10879)
 
   Сигнализирует о пробуждении всем спящим thread, ожидающим условной переменной. Возвращает 1 в случае успеха, в противном случае — ноль.
 
-  **Форма вызова [`cute_cv_wake_all`](../../docs/core_catalog/bindings/os.lm2#L10917):**
+  **Форма вызова [`cute_cv_wake_all`](../../docs/core_catalog/bindings/os.lm2#L10879):**
 
   ```lm2
   os\thread\cute_sync\cute_cv_wake_all(input_cv)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-574) · [cute_sync.h:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-721) · [cute_sync.h:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-904)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-574) · [Адаптер LMX: os.lm2:10872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10872) · [cute_sync.h:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-721) · [Адаптер LMX: os.lm2:10872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10872) · [cute_sync.h:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-904) · [Адаптер LMX: os.lm2:10872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10872)
 
-  Источник: [cute_sync.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L104) · [cute_sync.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L108)
+  Источник: [cute_sync.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-104) · [Адаптер LMX: os.lm2:10872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10872) · [cute_sync.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-108) · [Адаптер LMX: os.lm2:10872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10872)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_bb4c907529177bf3).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_cv_wake_one`](../../docs/core_catalog/bindings/os.lm2#L10924)
+- [`os\thread\cute_cv_wake_one`](../../docs/core_catalog/bindings/os.lm2#L10886)
 
   Сигнализирует о пробуждении одному thread, ожидающему условной переменной. Возвращает 1 в случае успеха, в противном случае — ноль.
 
-  **Форма вызова [`cute_cv_wake_one`](../../docs/core_catalog/bindings/os.lm2#L10924):**
+  **Форма вызова [`cute_cv_wake_one`](../../docs/core_catalog/bindings/os.lm2#L10886):**
 
   ```lm2
   os\thread\cute_sync\cute_cv_wake_one(input_cv)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-581) · [cute_sync.h:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-727) · [cute_sync.h:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-910)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-581) · [Адаптер LMX: os.lm2:10872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10872) · [cute_sync.h:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-727) · [Адаптер LMX: os.lm2:10872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10872) · [cute_sync.h:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-910) · [Адаптер LMX: os.lm2:10872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10872)
 
-  Источник: [cute_sync.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L110) · [cute_sync.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L114)
+  Источник: [cute_sync.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-110) · [Адаптер LMX: os.lm2:10872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10872) · [cute_sync.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-114) · [Адаптер LMX: os.lm2:10872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10872)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_8e73aebd5dcff0d1).
 
@@ -4826,13 +4826,13 @@ SameThread:
 | `v`, `val`, `value`, `addend`, `operand` | Новое значение для store/exchange либо операнд add/bitwise операции. |
 | `oldval`, `newval`, `with`, `cmp`, `expected`, `desired` | Compare-exchange сравнивает старое значение с `expected`/`cmp`/`oldval` и при совпадении записывает `desired`/`with`/`newval`; форму результата определяет конкретная функция. |
 
-- [`os\thread\AddAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12251)
+- [`os\thread\AddAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12209)
 
   Добавьте к atomic переменной.
 
   **Результат:** предыдущее значение atomic переменной.
 
-  **Форма вызова [`SDL_AddAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12251):**
+  **Форма вызова [`SDL_AddAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12209):**
 
   ```lm2
   os\thread\sdl\AddAtomicInt(input_a input_v)
@@ -4856,19 +4856,19 @@ SameThread:
 
   **Реализация C:** [SDL_atomic.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fatomic%2FSDL_atomic.c&lang=ru#line-254)
 
-  Источник: [SDL_atomic.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L464) · [SDL_atomic.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L483)
+  Источник: [SDL_atomic.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-464) · [Адаптер LMX: os.lm2:12200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12200) · [SDL_atomic.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-483) · [Адаптер LMX: os.lm2:12200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12200)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cb97dedcb980c32f).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_AddAtomicInt](https://wiki.libsdl.org/SDL3/SDL_AddAtomicInt) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\AddAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12319)
+- [`os\thread\AddAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12277)
 
   Добавьте к atomic переменной.
 
   **Результат:** предыдущее значение atomic переменной.
 
-  **Форма вызова [`SDL_AddAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12319):**
+  **Форма вызова [`SDL_AddAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12277):**
 
   ```lm2
   os\thread\sdl\AddAtomicU32(input_a input_v)
@@ -4889,19 +4889,19 @@ SameThread:
 
   **Реализация C:** [SDL_atomic.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fatomic%2FSDL_atomic.c&lang=ru#line-275)
 
-  Источник: [SDL_atomic.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L609) · [SDL_atomic.h:625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L625)
+  Источник: [SDL_atomic.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-609) · [Адаптер LMX: os.lm2:12268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12268) · [SDL_atomic.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-625) · [Адаптер LMX: os.lm2:12268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12268)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_56490eb1c5919abd).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_AddAtomicU32](https://wiki.libsdl.org/SDL3/SDL_AddAtomicU32) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\CompareAndSwapAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12275)
+- [`os\thread\CompareAndSwapAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12233)
 
   Установите для atomic переменной новое значение, если в данный момент это старое значение.
 
   **Результат:** true, если была установлена atomic переменная, в противном случае — false.
 
-  **Форма вызова [`SDL_CompareAndSwapAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12275):**
+  **Форма вызова [`SDL_CompareAndSwapAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12233):**
 
   ```lm2
   os\thread\sdl\CompareAndSwapAtomicInt(input_a input_oldval input_newval)
@@ -4937,19 +4937,19 @@ SameThread:
 
   **Реализация C:** [SDL_atomic.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fatomic%2FSDL_atomic.c&lang=ru#line-94)
 
-  Источник: [SDL_atomic.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L407) · [SDL_atomic.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L425)
+  Источник: [SDL_atomic.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-407) · [Адаптер LMX: os.lm2:12222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12222) · [SDL_atomic.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-425) · [Адаптер LMX: os.lm2:12222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12222)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_38e33d8ac808dfd2).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CompareAndSwapAtomicInt](https://wiki.libsdl.org/SDL3/SDL_CompareAndSwapAtomicInt) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\CompareAndSwapAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12482)
+- [`os\thread\CompareAndSwapAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12440)
 
   Установите pointer на новое значение, если в данный момент это старое значение.
 
   **Результат:** true, если pointer был установлен, в противном случае — false.
 
-  **Форма вызова [`SDL_CompareAndSwapAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12482):**
+  **Форма вызова [`SDL_CompareAndSwapAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12440):**
 
   ```lm2
   os\thread\sdl\CompareAndSwapAtomicPointer(input_a input_oldval input_newval)
@@ -4972,19 +4972,19 @@ SameThread:
 
   **Реализация C:** [SDL_atomic.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fatomic%2FSDL_atomic.c&lang=ru#line-150)
 
-  Источник: [SDL_atomic.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L627) · [SDL_atomic.h:646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L646)
+  Источник: [SDL_atomic.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-627) · [Адаптер LMX: os.lm2:12429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12429) · [SDL_atomic.h:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-646) · [Адаптер LMX: os.lm2:12429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12429)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_92aa93bb85b8e233).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CompareAndSwapAtomicPointer](https://wiki.libsdl.org/SDL3/SDL_CompareAndSwapAtomicPointer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\CompareAndSwapAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12305)
+- [`os\thread\CompareAndSwapAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12263)
 
   Установите для atomic переменной новое значение, если в данный момент это старое значение.
 
   **Результат:** true, если была установлена atomic переменная, в противном случае — false.
 
-  **Форма вызова [`SDL_CompareAndSwapAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12305):**
+  **Форма вызова [`SDL_CompareAndSwapAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12263):**
 
   ```lm2
   os\thread\sdl\CompareAndSwapAtomicU32(input_a input_oldval input_newval)
@@ -5006,19 +5006,19 @@ SameThread:
 
   **Реализация C:** [SDL_atomic.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fatomic%2FSDL_atomic.c&lang=ru#line-122)
 
-  Источник: [SDL_atomic.h:552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L552) · [SDL_atomic.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L570)
+  Источник: [SDL_atomic.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-552) · [Адаптер LMX: os.lm2:12252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12252) · [SDL_atomic.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-570) · [Адаптер LMX: os.lm2:12252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12252)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_42542b04429833fc).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CompareAndSwapAtomicU32](https://wiki.libsdl.org/SDL3/SDL_CompareAndSwapAtomicU32) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\GetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12567)
+- [`os\thread\GetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12525)
 
   Получить значение atomic переменной.
 
   **Результат:** текущее значение atomic переменной.
 
-  **Форма вызова [`SDL_GetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12567):**
+  **Форма вызова [`SDL_GetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12525):**
 
   ```lm2
   os\thread\sdl\GetAtomicInt(input_a)
@@ -5039,19 +5039,19 @@ SameThread:
 
   **Реализация C:** [SDL_atomic.c:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fatomic%2FSDL_atomic.c&lang=ru#line-296)
 
-  Источник: [SDL_atomic.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L447) · [SDL_atomic.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L462)
+  Источник: [SDL_atomic.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-447) · [Адаптер LMX: os.lm2:12518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12518) · [SDL_atomic.h:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-462) · [Адаптер LMX: os.lm2:12518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12518)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b5ec763bd89dae5b).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetAtomicInt](https://wiki.libsdl.org/SDL3/SDL_GetAtomicInt) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\GetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12878)
+- [`os\thread\GetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12836)
 
   Получите значение pointer атомарно.
 
   **Результат:** текущее значение pointer.
 
-  **Форма вызова [`SDL_GetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12878):**
+  **Форма вызова [`SDL_GetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12836):**
 
   ```lm2
   os\thread\sdl\GetAtomicPointer(input_a)
@@ -5073,19 +5073,19 @@ SameThread:
 
   **Реализация C:** [SDL_atomic.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fatomic%2FSDL_atomic.c&lang=ru#line-353)
 
-  Источник: [SDL_atomic.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L667) · [SDL_atomic.h:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L683)
+  Источник: [SDL_atomic.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-667) · [Адаптер LMX: os.lm2:12829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12829) · [SDL_atomic.h:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-683) · [Адаптер LMX: os.lm2:12829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12829)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bdff7beb77e687bf).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetAtomicPointer](https://wiki.libsdl.org/SDL3/SDL_GetAtomicPointer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\GetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12579)
+- [`os\thread\GetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12537)
 
   Получить значение atomic переменной.
 
   **Результат:** текущее значение atomic переменной.
 
-  **Форма вызова [`SDL_GetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12579):**
+  **Форма вызова [`SDL_GetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12537):**
 
   ```lm2
   os\thread\sdl\GetAtomicU32(input_a)
@@ -5106,19 +5106,19 @@ SameThread:
 
   **Реализация C:** [SDL_atomic.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fatomic%2FSDL_atomic.c&lang=ru#line-324)
 
-  Источник: [SDL_atomic.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L592) · [SDL_atomic.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L607)
+  Источник: [SDL_atomic.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-592) · [Адаптер LMX: os.lm2:12530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12530) · [SDL_atomic.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-607) · [Адаптер LMX: os.lm2:12530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12530)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c33266f88aa19205).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetAtomicU32](https://wiki.libsdl.org/SDL3/SDL_GetAtomicU32) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\SetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12259)
+- [`os\thread\SetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12217)
 
   Присвойте atomic переменной значение.
 
   **Результат:** предыдущее значение atomic переменной.
 
-  **Форма вызова [`SDL_SetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12259):**
+  **Форма вызова [`SDL_SetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12217):**
 
   ```lm2
   os\thread\sdl\SetAtomicInt(input_a input_v)
@@ -5141,19 +5141,19 @@ SameThread:
 
   **Реализация C:** [SDL_atomic.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fatomic%2FSDL_atomic.c&lang=ru#line-178)
 
-  Источник: [SDL_atomic.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L427) · [SDL_atomic.h:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L445)
+  Источник: [SDL_atomic.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-427) · [Адаптер LMX: os.lm2:12200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12200) · [SDL_atomic.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-445) · [Адаптер LMX: os.lm2:12200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12200)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_561dae3913b891a4).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetAtomicInt](https://wiki.libsdl.org/SDL3/SDL_SetAtomicInt) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\SetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12466)
+- [`os\thread\SetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12424)
 
   Установите pointer на значение атомарно.
 
   **Результат:** предыдущее значение pointer.
 
-  **Форма вызова [`SDL_SetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12466):**
+  **Форма вызова [`SDL_SetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12424):**
 
   ```lm2
   os\thread\sdl\SetAtomicPointer(input_a input_v)
@@ -5175,19 +5175,19 @@ SameThread:
 
   **Реализация C:** [SDL_atomic.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fatomic%2FSDL_atomic.c&lang=ru#line-230)
 
-  Источник: [SDL_atomic.h:648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L648) · [SDL_atomic.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L665)
+  Источник: [SDL_atomic.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-648) · [Адаптер LMX: os.lm2:12415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12415) · [SDL_atomic.h:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-665) · [Адаптер LMX: os.lm2:12415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12415)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8a28119b5d0cc3af).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetAtomicPointer](https://wiki.libsdl.org/SDL3/SDL_SetAtomicPointer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\SetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12289)
+- [`os\thread\SetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12247)
 
   Присвойте atomic переменной значение.
 
   **Результат:** предыдущее значение atomic переменной.
 
-  **Форма вызова [`SDL_SetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12289):**
+  **Форма вызова [`SDL_SetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12247):**
 
   ```lm2
   os\thread\sdl\SetAtomicU32(input_a input_v)
@@ -5210,19 +5210,19 @@ SameThread:
 
   **Реализация C:** [SDL_atomic.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fatomic%2FSDL_atomic.c&lang=ru#line-204)
 
-  Источник: [SDL_atomic.h:572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L572) · [SDL_atomic.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L590)
+  Источник: [SDL_atomic.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-572) · [Адаптер LMX: os.lm2:12238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12238) · [SDL_atomic.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-590) · [Адаптер LMX: os.lm2:12238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12238)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e5a52a5bf9d4c404).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetAtomicU32](https://wiki.libsdl.org/SDL3/SDL_SetAtomicU32) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\atomic_add32`](../../docs/core_catalog/bindings/os.lm2#L9532)
+- [`os\thread\atomic_add32`](../../docs/core_catalog/bindings/os.lm2#L9491)
 
   атомарно добавить 'val' к apr_uint32_t
 
   **Результат:** старое значение, указанное в памяти
 
-  **Форма вызова [`apr_atomic_add32`](../../docs/core_catalog/bindings/os.lm2#L9532):**
+  **Форма вызова [`apr_atomic_add32`](../../docs/core_catalog/bindings/os.lm2#L9491):**
 
   ```lm2
   os\thread\apr\atomic_add32(input_mem input_val)
@@ -5243,19 +5243,19 @@ SameThread:
 
   </details>
 
-  Источник: [apr_atomic.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L68) · [apr_atomic.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L74)
+  Источник: [apr_atomic.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-68) · [Адаптер LMX: os.lm2:9482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9482) · [apr_atomic.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-74) · [Адаптер LMX: os.lm2:9482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9482)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_77f1eca4c5ef643e).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\atomic_add64`](../../docs/core_catalog/bindings/os.lm2#L9588)
+- [`os\thread\atomic_add64`](../../docs/core_catalog/bindings/os.lm2#L9547)
 
   атомарно добавить 'val' к apr_uint64_t
 
   **Результат:** старое значение, указанное в памяти
 
-  **Форма вызова [`apr_atomic_add64`](../../docs/core_catalog/bindings/os.lm2#L9588):**
+  **Форма вызова [`apr_atomic_add64`](../../docs/core_catalog/bindings/os.lm2#L9547):**
 
   ```lm2
   os\thread\apr\atomic_add64(input_mem input_val)
@@ -5263,19 +5263,19 @@ SameThread:
 
   **Реализация C — варианты исходников:** [builtins64.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=ru#line-53) · [mutex64.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=ru#line-118) · [apr_atomic64.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=ru#line-26)
 
-  Источник: [apr_atomic.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L135) · [apr_atomic.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L141)
+  Источник: [apr_atomic.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-135) · [Адаптер LMX: os.lm2:9538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9538) · [apr_atomic.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-141) · [Адаптер LMX: os.lm2:9538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9538)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3b69c55fe7ebdd1a).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\atomic_cas32`](../../docs/core_catalog/bindings/os.lm2#L9574)
+- [`os\thread\atomic_cas32`](../../docs/core_catalog/bindings/os.lm2#L9533)
 
   сравните значение apr_uint32_t со значением 'cmp'. Если они одинаковые, замените значение на 'with'.
 
   **Результат:** старое значение *mem
 
-  **Форма вызова [`apr_atomic_cas32`](../../docs/core_catalog/bindings/os.lm2#L9574):**
+  **Форма вызова [`apr_atomic_cas32`](../../docs/core_catalog/bindings/os.lm2#L9533):**
 
   ```lm2
   os\thread\apr\atomic_cas32(input_mem input_with input_cmp)
@@ -5296,19 +5296,19 @@ SameThread:
 
   </details>
 
-  Источник: [apr_atomic.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L97) · [apr_atomic.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L105)
+  Источник: [apr_atomic.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-97) · [Адаптер LMX: os.lm2:9522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9522) · [apr_atomic.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-105) · [Адаптер LMX: os.lm2:9522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9522)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_12665e4fc12cd068).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\atomic_cas64`](../../docs/core_catalog/bindings/os.lm2#L9630)
+- [`os\thread\atomic_cas64`](../../docs/core_catalog/bindings/os.lm2#L9589)
 
   сравните значение apr_uint64_t со значением 'cmp'. Если они одинаковые, замените значение на 'with'.
 
   **Результат:** старое значение *mem
 
-  **Форма вызова [`apr_atomic_cas64`](../../docs/core_catalog/bindings/os.lm2#L9630):**
+  **Форма вызова [`apr_atomic_cas64`](../../docs/core_catalog/bindings/os.lm2#L9589):**
 
   ```lm2
   os\thread\apr\atomic_cas64(input_mem input_with input_cmp)
@@ -5316,19 +5316,19 @@ SameThread:
 
   **Реализация C — варианты исходников:** [builtins64.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=ru#line-89) · [mutex64.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=ru#line-156) · [apr_atomic64.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=ru#line-73)
 
-  Источник: [apr_atomic.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L164) · [apr_atomic.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L172)
+  Источник: [apr_atomic.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-164) · [Адаптер LMX: os.lm2:9578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9578) · [apr_atomic.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-172) · [Адаптер LMX: os.lm2:9578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9578)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c1c7ee2bd6f657a8).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\atomic_casptr`](../../docs/core_catalog/bindings/os.lm2#L9660)
+- [`os\thread\atomic_casptr`](../../docs/core_catalog/bindings/os.lm2#L9619)
 
   сравните значение pointer с cmp. Если они одинаковые, замените значение на 'with'.
 
   **Результат:** старое значение pointer
 
-  **Форма вызова [`apr_atomic_casptr`](../../docs/core_catalog/bindings/os.lm2#L9660):**
+  **Форма вызова [`apr_atomic_casptr`](../../docs/core_catalog/bindings/os.lm2#L9619):**
 
   ```lm2
   os\thread\apr\atomic_casptr(input_mem input_with input_cmp)
@@ -5350,19 +5350,19 @@ SameThread:
 
   </details>
 
-  Источник: [apr_atomic.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L183) · [apr_atomic.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L191)
+  Источник: [apr_atomic.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-183) · [Адаптер LMX: os.lm2:9608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9608) · [apr_atomic.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-191) · [Адаптер LMX: os.lm2:9608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9608)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_87f87f4135af563a).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\atomic_dec32`](../../docs/core_catalog/bindings/os.lm2#L10020)
+- [`os\thread\atomic_dec32`](../../docs/core_catalog/bindings/os.lm2#L9981)
 
   атомарно уменьшить apr_uint32_t на 1
 
   **Результат:** ноль, если значение становится нулевым при уменьшении, в противном случае ненулевое значение
 
-  **Форма вызова [`apr_atomic_dec32`](../../docs/core_catalog/bindings/os.lm2#L10020):**
+  **Форма вызова [`apr_atomic_dec32`](../../docs/core_catalog/bindings/os.lm2#L9981):**
 
   ```lm2
   os\thread\apr\atomic_dec32(input_mem)
@@ -5383,19 +5383,19 @@ SameThread:
 
   </details>
 
-  Источник: [apr_atomic.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L90) · [apr_atomic.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L95)
+  Источник: [apr_atomic.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-90) · [Адаптер LMX: os.lm2:9974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9974) · [apr_atomic.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-95) · [Адаптер LMX: os.lm2:9974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9974)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_20ae26dad1f950e0).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\atomic_dec64`](../../docs/core_catalog/bindings/os.lm2#L10049)
+- [`os\thread\atomic_dec64`](../../docs/core_catalog/bindings/os.lm2#L10010)
 
   атомарно уменьшить apr_uint64_t на 1
 
   **Результат:** ноль, если значение становится нулевым при уменьшении, в противном случае ненулевое значение
 
-  **Форма вызова [`apr_atomic_dec64`](../../docs/core_catalog/bindings/os.lm2#L10049):**
+  **Форма вызова [`apr_atomic_dec64`](../../docs/core_catalog/bindings/os.lm2#L10010):**
 
   ```lm2
   os\thread\apr\atomic_dec64(input_mem)
@@ -5403,19 +5403,19 @@ SameThread:
 
   **Реализация C — варианты исходников:** [builtins64.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=ru#line-80) · [mutex64.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=ru#line-143) · [apr_atomic64.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=ru#line-42)
 
-  Источник: [apr_atomic.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L157) · [apr_atomic.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L162)
+  Источник: [apr_atomic.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-157) · [Адаптер LMX: os.lm2:10003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10003) · [apr_atomic.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-162) · [Адаптер LMX: os.lm2:10003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10003)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_cb0cbd1745c47af9).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\atomic_inc32`](../../docs/core_catalog/bindings/os.lm2#L10003)
+- [`os\thread\atomic_inc32`](../../docs/core_catalog/bindings/os.lm2#L9964)
 
   атомарно увеличить apr_uint32_t на 1
 
   **Результат:** старое значение, указанное в памяти
 
-  **Форма вызова [`apr_atomic_inc32`](../../docs/core_catalog/bindings/os.lm2#L10003):**
+  **Форма вызова [`apr_atomic_inc32`](../../docs/core_catalog/bindings/os.lm2#L9964):**
 
   ```lm2
   os\thread\apr\atomic_inc32(input_mem)
@@ -5436,19 +5436,19 @@ SameThread:
 
   </details>
 
-  Источник: [apr_atomic.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L83) · [apr_atomic.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L88)
+  Источник: [apr_atomic.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-83) · [Адаптер LMX: os.lm2:9957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9957) · [apr_atomic.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-88) · [Адаптер LMX: os.lm2:9957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9957)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_87c940f161b9501b).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\atomic_inc64`](../../docs/core_catalog/bindings/os.lm2#L10032)
+- [`os\thread\atomic_inc64`](../../docs/core_catalog/bindings/os.lm2#L9993)
 
   атомарно увеличить apr_uint64_t на 1
 
   **Результат:** старое значение, указанное в памяти
 
-  **Форма вызова [`apr_atomic_inc64`](../../docs/core_catalog/bindings/os.lm2#L10032):**
+  **Форма вызова [`apr_atomic_inc64`](../../docs/core_catalog/bindings/os.lm2#L9993):**
 
   ```lm2
   os\thread\apr\atomic_inc64(input_mem)
@@ -5456,19 +5456,19 @@ SameThread:
 
   **Реализация C — варианты исходников:** [builtins64.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=ru#line-71) · [mutex64.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=ru#line-138) · [apr_atomic64.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=ru#line-36)
 
-  Источник: [apr_atomic.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L150) · [apr_atomic.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L155)
+  Источник: [apr_atomic.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-150) · [Адаптер LMX: os.lm2:9986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9986) · [apr_atomic.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-155) · [Адаптер LMX: os.lm2:9986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9986)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_62b5b2b442cea557).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\atomic_init`](../../docs/core_catalog/bindings/os.lm2#L9779)
+- [`os\thread\atomic_init`](../../docs/core_catalog/bindings/os.lm2#L9739)
 
   эта function требуется на некоторых платформах для инициализации внутренних structure atomic операции. Программам не нужно вызывать ее напрямую. APR автоматически вызовет это из apr_initialize().
 
   **Результат:** APR_SUCCESS при успешном завершении
 
-  **Форма вызова [`apr_atomic_init`](../../docs/core_catalog/bindings/os.lm2#L9779):**
+  **Форма вызова [`apr_atomic_init`](../../docs/core_catalog/bindings/os.lm2#L9739):**
 
   ```lm2
   os\thread\apr\atomic_init(input_p)
@@ -5490,17 +5490,17 @@ SameThread:
 
   </details>
 
-  Источник: [apr_atomic.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L38) · [apr_atomic.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L47)
+  Источник: [apr_atomic.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-38) · [Адаптер LMX: os.lm2:9731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9731) · [apr_atomic.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-47) · [Адаптер LMX: os.lm2:9731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9731)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2404a740fc7b054d).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\atomic_read32`](../../docs/core_catalog/bindings/os.lm2#L10009)
+- [`os\thread\atomic_read32`](../../docs/core_catalog/bindings/os.lm2#L9970)
 
   атомарно прочитать apr_uint32_t из memory
 
-  **Форма вызова [`apr_atomic_read32`](../../docs/core_catalog/bindings/os.lm2#L10009):**
+  **Форма вызова [`apr_atomic_read32`](../../docs/core_catalog/bindings/os.lm2#L9970):**
 
   ```lm2
   os\thread\apr\atomic_read32(input_mem)
@@ -5521,17 +5521,17 @@ SameThread:
 
   </details>
 
-  Источник: [apr_atomic.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L55) · [apr_atomic.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L59)
+  Источник: [apr_atomic.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-55) · [Адаптер LMX: os.lm2:9957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9957) · [apr_atomic.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-59) · [Адаптер LMX: os.lm2:9957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9957)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_373b08403921b3b5).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\atomic_read64`](../../docs/core_catalog/bindings/os.lm2#L10038)
+- [`os\thread\atomic_read64`](../../docs/core_catalog/bindings/os.lm2#L9999)
 
   атомарно прочитать apr_uint64_t из memory
 
-  **Форма вызова [`apr_atomic_read64`](../../docs/core_catalog/bindings/os.lm2#L10038):**
+  **Форма вызова [`apr_atomic_read64`](../../docs/core_catalog/bindings/os.lm2#L9999):**
 
   ```lm2
   os\thread\apr\atomic_read64(input_mem)
@@ -5539,17 +5539,17 @@ SameThread:
 
   **Реализация C — варианты исходников:** [builtins64.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=ru#line-28) · [mutex64.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=ru#line-97) · [apr_atomic64.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=ru#line-59)
 
-  Источник: [apr_atomic.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L122) · [apr_atomic.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L126)
+  Источник: [apr_atomic.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-122) · [Адаптер LMX: os.lm2:9986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9986) · [apr_atomic.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-126) · [Адаптер LMX: os.lm2:9986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9986)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_862ad80b30756355).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\atomic_set32`](../../docs/core_catalog/bindings/os.lm2#L9551)
+- [`os\thread\atomic_set32`](../../docs/core_catalog/bindings/os.lm2#L9510)
 
   атомарно установить apr_uint32_t в memory
 
-  **Форма вызова [`apr_atomic_set32`](../../docs/core_catalog/bindings/os.lm2#L9551):**
+  **Форма вызова [`apr_atomic_set32`](../../docs/core_catalog/bindings/os.lm2#L9510):**
 
   ```lm2
   os\thread\apr\atomic_set32(input_mem input_val)
@@ -5570,17 +5570,17 @@ SameThread:
 
   </details>
 
-  Источник: [apr_atomic.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L61) · [apr_atomic.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L66)
+  Источник: [apr_atomic.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-61) · [Адаптер LMX: os.lm2:9503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9503) · [apr_atomic.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-66) · [Адаптер LMX: os.lm2:9503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9503)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_39316844b3acdee7).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\atomic_set64`](../../docs/core_catalog/bindings/os.lm2#L9607)
+- [`os\thread\atomic_set64`](../../docs/core_catalog/bindings/os.lm2#L9566)
 
   атомарно установить apr_uint64_t в memory
 
-  **Форма вызова [`apr_atomic_set64`](../../docs/core_catalog/bindings/os.lm2#L9607):**
+  **Форма вызова [`apr_atomic_set64`](../../docs/core_catalog/bindings/os.lm2#L9566):**
 
   ```lm2
   os\thread\apr\atomic_set64(input_mem input_val)
@@ -5588,17 +5588,17 @@ SameThread:
 
   **Реализация C — варианты исходников:** [builtins64.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=ru#line-40) · [mutex64.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=ru#line-109) · [apr_atomic64.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=ru#line-47)
 
-  Источник: [apr_atomic.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L128) · [apr_atomic.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L133)
+  Источник: [apr_atomic.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-128) · [Адаптер LMX: os.lm2:9559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9559) · [apr_atomic.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-133) · [Адаптер LMX: os.lm2:9559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9559)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0d093b8e71723400).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\atomic_sub32`](../../docs/core_catalog/bindings/os.lm2#L9558)
+- [`os\thread\atomic_sub32`](../../docs/core_catalog/bindings/os.lm2#L9517)
 
   атомарно вычесть 'val' из apr_uint32_t
 
-  **Форма вызова [`apr_atomic_sub32`](../../docs/core_catalog/bindings/os.lm2#L9558):**
+  **Форма вызова [`apr_atomic_sub32`](../../docs/core_catalog/bindings/os.lm2#L9517):**
 
   ```lm2
   os\thread\apr\atomic_sub32(input_mem input_val)
@@ -5619,17 +5619,17 @@ SameThread:
 
   </details>
 
-  Источник: [apr_atomic.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L76) · [apr_atomic.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L81)
+  Источник: [apr_atomic.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-76) · [Адаптер LMX: os.lm2:9503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9503) · [apr_atomic.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-81) · [Адаптер LMX: os.lm2:9503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9503)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_00b136861fbc657a).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\atomic_sub64`](../../docs/core_catalog/bindings/os.lm2#L9614)
+- [`os\thread\atomic_sub64`](../../docs/core_catalog/bindings/os.lm2#L9573)
 
   атомарно вычесть 'val' из apr_uint64_t
 
-  **Форма вызова [`apr_atomic_sub64`](../../docs/core_catalog/bindings/os.lm2#L9614):**
+  **Форма вызова [`apr_atomic_sub64`](../../docs/core_catalog/bindings/os.lm2#L9573):**
 
   ```lm2
   os\thread\apr\atomic_sub64(input_mem input_val)
@@ -5637,19 +5637,19 @@ SameThread:
 
   **Реализация C — варианты исходников:** [builtins64.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=ru#line-62) · [mutex64.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=ru#line-131) · [apr_atomic64.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=ru#line-31)
 
-  Источник: [apr_atomic.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L143) · [apr_atomic.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L148)
+  Источник: [apr_atomic.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-143) · [Адаптер LMX: os.lm2:9559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9559) · [apr_atomic.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-148) · [Адаптер LMX: os.lm2:9559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9559)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_953ee642f88ce588).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\atomic_xchg32`](../../docs/core_catalog/bindings/os.lm2#L9540)
+- [`os\thread\atomic_xchg32`](../../docs/core_catalog/bindings/os.lm2#L9499)
 
   обменять значение apr_uint32_t на 'val'.
 
   **Результат:** старое значение *mem
 
-  **Форма вызова [`apr_atomic_xchg32`](../../docs/core_catalog/bindings/os.lm2#L9540):**
+  **Форма вызова [`apr_atomic_xchg32`](../../docs/core_catalog/bindings/os.lm2#L9499):**
 
   ```lm2
   os\thread\apr\atomic_xchg32(input_mem input_val)
@@ -5670,19 +5670,19 @@ SameThread:
 
   </details>
 
-  Источник: [apr_atomic.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L108) · [apr_atomic.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L114)
+  Источник: [apr_atomic.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-108) · [Адаптер LMX: os.lm2:9482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9482) · [apr_atomic.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-114) · [Адаптер LMX: os.lm2:9482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9482)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4b2ccf03812ad8db).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\atomic_xchg64`](../../docs/core_catalog/bindings/os.lm2#L9596)
+- [`os\thread\atomic_xchg64`](../../docs/core_catalog/bindings/os.lm2#L9555)
 
   обменять значение apr_uint64_t на 'val'.
 
   **Результат:** старое значение *mem
 
-  **Форма вызова [`apr_atomic_xchg64`](../../docs/core_catalog/bindings/os.lm2#L9596):**
+  **Форма вызова [`apr_atomic_xchg64`](../../docs/core_catalog/bindings/os.lm2#L9555):**
 
   ```lm2
   os\thread\apr\atomic_xchg64(input_mem input_val)
@@ -5690,19 +5690,19 @@ SameThread:
 
   **Реализация C — варианты исходников:** [builtins64.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=ru#line-100) · [mutex64.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=ru#line-172) · [apr_atomic64.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=ru#line-79)
 
-  Источник: [apr_atomic.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L175) · [apr_atomic.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L181)
+  Источник: [apr_atomic.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-175) · [Адаптер LMX: os.lm2:9538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9538) · [apr_atomic.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-181) · [Адаптер LMX: os.lm2:9538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9538)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f12c4351973db402).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\atomic_xchgptr`](../../docs/core_catalog/bindings/os.lm2#L9644)
+- [`os\thread\atomic_xchgptr`](../../docs/core_catalog/bindings/os.lm2#L9603)
 
   обменяться парой значений pointer
 
   **Результат:** старое значение pointer
 
-  **Форма вызова [`apr_atomic_xchgptr`](../../docs/core_catalog/bindings/os.lm2#L9644):**
+  **Форма вызова [`apr_atomic_xchgptr`](../../docs/core_catalog/bindings/os.lm2#L9603):**
 
   ```lm2
   os\thread\apr\atomic_xchgptr(input_mem input_with)
@@ -5723,521 +5723,521 @@ SameThread:
 
   </details>
 
-  Источник: [apr_atomic.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L193) · [apr_atomic.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_atomic.h#L199)
+  Источник: [apr_atomic.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-193) · [Адаптер LMX: os.lm2:9594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9594) · [apr_atomic.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=ru#line-199) · [Адаптер LMX: os.lm2:9594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9594)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0cbd9ff42723f5c9).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\cute_atomic_add`](../../docs/core_catalog/bindings/os.lm2#L10811)
+- [`os\thread\cute_atomic_add`](../../docs/core_catalog/bindings/os.lm2#L10773)
 
   Реализация атомики. Используйте реализацию SDL3, если она доступна, в противном случае compiler, подобные WIN32 и GCC, поддерживаются «из коробки».
 
-  **Форма вызова [`cute_atomic_add`](../../docs/core_catalog/bindings/os.lm2#L10811):**
+  **Форма вызова [`cute_atomic_add`](../../docs/core_catalog/bindings/os.lm2#L10773):**
 
   ```lm2
   os\thread\cute_sync\cute_atomic_add(input_atomic input_addend)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-399) · [cute_sync.h:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-436) · [cute_sync.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-482)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-399) · [Адаптер LMX: os.lm2:10764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10764) · [cute_sync.h:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-436) · [Адаптер LMX: os.lm2:10764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10764) · [cute_sync.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-482) · [Адаптер LMX: os.lm2:10764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10764)
 
-  Источник: [cute_sync.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L395) · [cute_sync.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L190)
+  Источник: [cute_sync.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-395) · [Адаптер LMX: os.lm2:10764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10764) · [cute_sync.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-190) · [Адаптер LMX: os.lm2:10764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10764)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_3b197b4c8378747a).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_atomic_cas`](../../docs/core_catalog/bindings/os.lm2#L10838)
+- [`os\thread\cute_atomic_cas`](../../docs/core_catalog/bindings/os.lm2#L10800)
 
   atomic устанавливает `atomic` в `value`, если `expected` равен `atomic`. Возвращает 1 установленного значения, в противном случае — 0.
 
-  **Форма вызова [`cute_atomic_cas`](../../docs/core_catalog/bindings/os.lm2#L10838):**
+  **Форма вызова [`cute_atomic_cas`](../../docs/core_catalog/bindings/os.lm2#L10800):**
 
   ```lm2
   os\thread\cute_sync\cute_atomic_cas(input_atomic input_expected input_value)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-414) · [cute_sync.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-451) · [cute_sync.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-504)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-414) · [Адаптер LMX: os.lm2:10790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10790) · [cute_sync.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-451) · [Адаптер LMX: os.lm2:10790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10790) · [cute_sync.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-504) · [Адаптер LMX: os.lm2:10790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10790)
 
-  Источник: [cute_sync.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L202) · [cute_sync.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L206)
+  Источник: [cute_sync.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-202) · [Адаптер LMX: os.lm2:10790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10790) · [cute_sync.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-206) · [Адаптер LMX: os.lm2:10790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10790)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_9b0f17d04a998de7).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_atomic_get`](../../docs/core_catalog/bindings/os.lm2#L10905)
+- [`os\thread\cute_atomic_get`](../../docs/core_catalog/bindings/os.lm2#L10867)
 
   atomic извлекает значение по адресу `atomic`.
 
-  **Форма вызова [`cute_atomic_get`](../../docs/core_catalog/bindings/os.lm2#L10905):**
+  **Форма вызова [`cute_atomic_get`](../../docs/core_catalog/bindings/os.lm2#L10867):**
 
   ```lm2
   os\thread\cute_sync\cute_atomic_get(input_atomic)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-409) · [cute_sync.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-446) · [cute_sync.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-499)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-409) · [Адаптер LMX: os.lm2:10861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10861) · [cute_sync.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-446) · [Адаптер LMX: os.lm2:10861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10861) · [cute_sync.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-499) · [Адаптер LMX: os.lm2:10861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10861)
 
-  Источник: [cute_sync.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L197) · [cute_sync.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L200)
+  Источник: [cute_sync.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-197) · [Адаптер LMX: os.lm2:10861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10861) · [cute_sync.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-200) · [Адаптер LMX: os.lm2:10861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10861)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_1485a27592554898).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_atomic_ptr_cas`](../../docs/core_catalog/bindings/os.lm2#L10894)
+- [`os\thread\cute_atomic_ptr_cas`](../../docs/core_catalog/bindings/os.lm2#L10856)
 
   atomic устанавливает `atomic` в `value`, если `expected` равен `atomic`. Возвращает 1 установленного значения, в противном случае — 0.
 
-  **Форма вызова [`cute_atomic_ptr_cas`](../../docs/core_catalog/bindings/os.lm2#L10894):**
+  **Форма вызова [`cute_atomic_ptr_cas`](../../docs/core_catalog/bindings/os.lm2#L10856):**
 
   ```lm2
   os\thread\cute_sync\cute_atomic_ptr_cas(input_atomic input_expected input_value)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-429) · [cute_sync.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-468) · [cute_sync.h:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-526)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-429) · [Адаптер LMX: os.lm2:10846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10846) · [cute_sync.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-468) · [Адаптер LMX: os.lm2:10846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10846) · [cute_sync.h:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-526) · [Адаптер LMX: os.lm2:10846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10846)
 
-  Источник: [cute_sync.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L218) · [cute_sync.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L222)
+  Источник: [cute_sync.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-218) · [Адаптер LMX: os.lm2:10846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10846) · [cute_sync.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-222) · [Адаптер LMX: os.lm2:10846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10846)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_9a15bfa1eda3f4fa).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_atomic_ptr_get`](../../docs/core_catalog/bindings/os.lm2#L11102)
+- [`os\thread\cute_atomic_ptr_get`](../../docs/core_catalog/bindings/os.lm2#L11067)
 
   atomic извлекает значение по адресу `atomic`.
 
-  **Форма вызова [`cute_atomic_ptr_get`](../../docs/core_catalog/bindings/os.lm2#L11102):**
+  **Форма вызова [`cute_atomic_ptr_get`](../../docs/core_catalog/bindings/os.lm2#L11067):**
 
   ```lm2
   os\thread\cute_sync\cute_atomic_ptr_get(input_atomic)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-424) · [cute_sync.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-463) · [cute_sync.h:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-521)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-424) · [Адаптер LMX: os.lm2:11061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11061) · [cute_sync.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-463) · [Адаптер LMX: os.lm2:11061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11061) · [cute_sync.h:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-521) · [Адаптер LMX: os.lm2:11061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11061)
 
-  Источник: [cute_sync.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L213) · [cute_sync.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L216)
+  Источник: [cute_sync.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-213) · [Адаптер LMX: os.lm2:11061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11061) · [cute_sync.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-216) · [Адаптер LMX: os.lm2:11061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11061)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_0e1dd35e3e87f689).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_atomic_ptr_set`](../../docs/core_catalog/bindings/os.lm2#L10879)
+- [`os\thread\cute_atomic_ptr_set`](../../docs/core_catalog/bindings/os.lm2#L10841)
 
   atomic устанавливает `value` в `atomic` и возвращает старое значение в `atomic`.
 
-  **Форма вызова [`cute_atomic_ptr_set`](../../docs/core_catalog/bindings/os.lm2#L10879):**
+  **Форма вызова [`cute_atomic_ptr_set`](../../docs/core_catalog/bindings/os.lm2#L10841):**
 
   ```lm2
   os\thread\cute_sync\cute_atomic_ptr_set(input_atomic input_value)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-419) · [cute_sync.h:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-458) · [cute_sync.h:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-509)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-419) · [Адаптер LMX: os.lm2:10833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10833) · [cute_sync.h:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-458) · [Адаптер LMX: os.lm2:10833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10833) · [cute_sync.h:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-509) · [Адаптер LMX: os.lm2:10833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10833)
 
-  Источник: [cute_sync.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L208) · [cute_sync.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L211)
+  Источник: [cute_sync.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-208) · [Адаптер LMX: os.lm2:10833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10833) · [cute_sync.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-211) · [Адаптер LMX: os.lm2:10833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10833)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_0110f724f313e669).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_atomic_set`](../../docs/core_catalog/bindings/os.lm2#L10823)
+- [`os\thread\cute_atomic_set`](../../docs/core_catalog/bindings/os.lm2#L10785)
 
   atomic устанавливает `value` в `atomic` и возвращает старое значение в `atomic`.
 
-  **Форма вызова [`cute_atomic_set`](../../docs/core_catalog/bindings/os.lm2#L10823):**
+  **Форма вызова [`cute_atomic_set`](../../docs/core_catalog/bindings/os.lm2#L10785):**
 
   ```lm2
   os\thread\cute_sync\cute_atomic_set(input_atomic input_value)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [cute_sync.h:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-404) · [cute_sync.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-441) · [cute_sync.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-487)
+  **Реализация в заголовке — варианты исходников:** [cute_sync.h:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-404) · [Адаптер LMX: os.lm2:10777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10777) · [cute_sync.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-441) · [Адаптер LMX: os.lm2:10777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10777) · [cute_sync.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-487) · [Адаптер LMX: os.lm2:10777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10777)
 
-  Источник: [cute_sync.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L192) · [cute_sync.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L195)
+  Источник: [cute_sync.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-192) · [Адаптер LMX: os.lm2:10777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10777) · [cute_sync.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-195) · [Адаптер LMX: os.lm2:10777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10777)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_fb5c01c55b8ba325).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\atomic32_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11380)
+- [`os\thread\atomic32_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11335)
 
-  **Форма вызова [`gb_atomic32_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11380):**
+  **Форма вызова [`gb_atomic32_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11335):**
 
   ```lm2
   os\thread\gb\atomic32_compare_exchange(input_a input_expected input_desired)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4093) · [gb.h:4222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4222)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4093) · [Адаптер LMX: os.lm2:11326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11326) · [gb.h:4222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4222) · [Адаптер LMX: os.lm2:11326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11326)
 
-  Источник: [gb.h:879](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L879)
+  Источник: [gb.h:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-879) · [Адаптер LMX: os.lm2:11326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11326)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_f54f4e32384c5fad).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic32_compare_exchange](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L879)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:879 (gb: gb_atomic32_compare_exchange)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-879) · [Адаптер LMX: os.lm2:11326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11326)
 
-- [`os\thread\atomic32_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11333)
+- [`os\thread\atomic32_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11288)
 
-  **Форма вызова [`gb_atomic32_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11333):**
+  **Форма вызова [`gb_atomic32_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11288):**
 
   ```lm2
   os\thread\gb\atomic32_exchanged(input_a input_desired)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4096) · [gb.h:4232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4232)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4096) · [Адаптер LMX: os.lm2:11281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11281) · [gb.h:4232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4232) · [Адаптер LMX: os.lm2:11281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11281)
 
-  Источник: [gb.h:880](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L880)
+  Источник: [gb.h:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-880) · [Адаптер LMX: os.lm2:11281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11281)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e5d351c0454c9e63).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic32_exchanged](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L880)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:880 (gb: gb_atomic32_exchanged)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-880) · [Адаптер LMX: os.lm2:11281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11281)
 
-- [`os\thread\atomic32_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11344)
+- [`os\thread\atomic32_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11299)
 
-  **Форма вызова [`gb_atomic32_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11344):**
+  **Форма вызова [`gb_atomic32_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11299):**
 
   ```lm2
   os\thread\gb\atomic32_fetch_add(input_a input_operand)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4099) · [gb.h:4243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4243)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4099) · [Адаптер LMX: os.lm2:11292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11292) · [gb.h:4243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4243) · [Адаптер LMX: os.lm2:11292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11292)
 
-  Источник: [gb.h:881](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L881)
+  Источник: [gb.h:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-881) · [Адаптер LMX: os.lm2:11292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11292)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_7f67492a8d992893).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic32_fetch_add](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L881)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:881 (gb: gb_atomic32_fetch_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-881) · [Адаптер LMX: os.lm2:11292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11292)
 
-- [`os\thread\atomic32_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11350)
+- [`os\thread\atomic32_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11305)
 
-  **Форма вызова [`gb_atomic32_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11350):**
+  **Форма вызова [`gb_atomic32_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11305):**
 
   ```lm2
   os\thread\gb\atomic32_fetch_and(input_a input_operand)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4102) · [gb.h:4253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4253)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4102) · [Адаптер LMX: os.lm2:11292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11292) · [gb.h:4253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4253) · [Адаптер LMX: os.lm2:11292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11292)
 
-  Источник: [gb.h:882](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L882)
+  Источник: [gb.h:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-882) · [Адаптер LMX: os.lm2:11292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11292)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_273997d76ed17613).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic32_fetch_and](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L882)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:882 (gb: gb_atomic32_fetch_and)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-882) · [Адаптер LMX: os.lm2:11292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11292)
 
-- [`os\thread\atomic32_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11356)
+- [`os\thread\atomic32_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11311)
 
-  **Форма вызова [`gb_atomic32_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11356):**
+  **Форма вызова [`gb_atomic32_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11311):**
 
   ```lm2
   os\thread\gb\atomic32_fetch_or(input_a input_operand)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4105) · [gb.h:4268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4268)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4105) · [Адаптер LMX: os.lm2:11292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11292) · [gb.h:4268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4268) · [Адаптер LMX: os.lm2:11292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11292)
 
-  Источник: [gb.h:883](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L883)
+  Источник: [gb.h:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-883) · [Адаптер LMX: os.lm2:11292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11292)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b567a624e913d51d).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic32_fetch_or](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L883)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:883 (gb: gb_atomic32_fetch_or)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-883) · [Адаптер LMX: os.lm2:11292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11292)
 
-- [`os\thread\atomic32_load`](../../docs/core_catalog/bindings/os.lm2#L11614)
+- [`os\thread\atomic32_load`](../../docs/core_catalog/bindings/os.lm2#L11572)
 
-  **Форма вызова [`gb_atomic32_load`](../../docs/core_catalog/bindings/os.lm2#L11614):**
+  **Форма вызова [`gb_atomic32_load`](../../docs/core_catalog/bindings/os.lm2#L11572):**
 
   ```lm2
   os\thread\gb\atomic32_load(input_a)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4090) · [gb.h:4219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4219)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4090) · [Адаптер LMX: os.lm2:11567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11567) · [gb.h:4219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4219) · [Адаптер LMX: os.lm2:11567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11567)
 
-  Источник: [gb.h:877](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L877)
+  Источник: [gb.h:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-877) · [Адаптер LMX: os.lm2:11567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11567)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_25b286ffc58179e9).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic32_load](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L877)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:877 (gb: gb_atomic32_load)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-877) · [Адаптер LMX: os.lm2:11567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11567)
 
-- [`os\thread\atomic32_store`](../../docs/core_catalog/bindings/os.lm2#L11366)
+- [`os\thread\atomic32_store`](../../docs/core_catalog/bindings/os.lm2#L11321)
 
-  **Форма вызова [`gb_atomic32_store`](../../docs/core_catalog/bindings/os.lm2#L11366):**
+  **Форма вызова [`gb_atomic32_store`](../../docs/core_catalog/bindings/os.lm2#L11321):**
 
   ```lm2
   os\thread\gb\atomic32_store(input_a input_value)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4091) · [gb.h:4220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4220)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4091) · [Адаптер LMX: os.lm2:11315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11315) · [gb.h:4220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4220) · [Адаптер LMX: os.lm2:11315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11315)
 
-  Источник: [gb.h:878](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L878)
+  Источник: [gb.h:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-878) · [Адаптер LMX: os.lm2:11315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11315)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d4c1c8a57d9282ec).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic32_store](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L878)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:878 (gb: gb_atomic32_store)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-878) · [Адаптер LMX: os.lm2:11315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11315)
 
-- [`os\thread\atomic32_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11624)
+- [`os\thread\atomic32_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11582)
 
-  **Форма вызова [`gb_atomic32_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11624):**
+  **Форма вызова [`gb_atomic32_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11582):**
 
   ```lm2
   os\thread\gb\atomic32_try_acquire_lock(input_a)
   ```
 
-  **Реализация в заголовке:** [gb.h:4453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4453)
+  **Реализация в заголовке:** [gb.h:4453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4453) · [Адаптер LMX: os.lm2:11577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11577)
 
-  Источник: [gb.h:886](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L886)
+  Источник: [gb.h:886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-886) · [Адаптер LMX: os.lm2:11577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11577)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8314e52a83f37d04).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic32_try_acquire_lock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L886)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:886 (gb: gb_atomic32_try_acquire_lock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-886) · [Адаптер LMX: os.lm2:11577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11577)
 
-- [`os\thread\atomic64_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11451)
+- [`os\thread\atomic64_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11407)
 
-  **Форма вызова [`gb_atomic64_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11451):**
+  **Форма вызова [`gb_atomic64_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11407):**
 
   ```lm2
   os\thread\gb\atomic64_compare_exchange(input_a input_expected input_desired)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4147) · [gb.h:4314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4314)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4147) · [Адаптер LMX: os.lm2:11398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11398) · [gb.h:4314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4314) · [Адаптер LMX: os.lm2:11398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11398)
 
-  Источник: [gb.h:891](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L891)
+  Источник: [gb.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-891) · [Адаптер LMX: os.lm2:11398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11398)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9c6312391a5cbaac).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic64_compare_exchange](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L891)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:891 (gb: gb_atomic64_compare_exchange)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-891) · [Адаптер LMX: os.lm2:11398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11398)
 
-- [`os\thread\atomic64_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11404)
+- [`os\thread\atomic64_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11360)
 
-  **Форма вызова [`gb_atomic64_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11404):**
+  **Форма вызова [`gb_atomic64_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11360):**
 
   ```lm2
   os\thread\gb\atomic64_exchanged(input_a input_desired)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4151) · [gb.h:4334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4334)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4151) · [Адаптер LMX: os.lm2:11353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11353) · [gb.h:4334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4334) · [Адаптер LMX: os.lm2:11353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11353)
 
-  Источник: [gb.h:892](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L892)
+  Источник: [gb.h:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-892) · [Адаптер LMX: os.lm2:11353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11353)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9bdbbb1686a1271b).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic64_exchanged](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L892)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:892 (gb: gb_atomic64_exchanged)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-892) · [Адаптер LMX: os.lm2:11353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11353)
 
-- [`os\thread\atomic64_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11415)
+- [`os\thread\atomic64_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11371)
 
-  **Форма вызова [`gb_atomic64_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11415):**
+  **Форма вызова [`gb_atomic64_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11371):**
 
   ```lm2
   os\thread\gb\atomic64_fetch_add(input_a input_operand)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4167) · [gb.h:4354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4354)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4167) · [Адаптер LMX: os.lm2:11364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11364) · [gb.h:4354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4354) · [Адаптер LMX: os.lm2:11364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11364)
 
-  Источник: [gb.h:893](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L893)
+  Источник: [gb.h:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-893) · [Адаптер LMX: os.lm2:11364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11364)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_15bb78830ccc624b).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic64_fetch_add](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L893)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:893 (gb: gb_atomic64_fetch_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-893) · [Адаптер LMX: os.lm2:11364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11364)
 
-- [`os\thread\atomic64_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11421)
+- [`os\thread\atomic64_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11377)
 
-  **Форма вызова [`gb_atomic64_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11421):**
+  **Форма вызова [`gb_atomic64_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11377):**
 
   ```lm2
   os\thread\gb\atomic64_fetch_and(input_a input_operand)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4183) · [gb.h:4372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4372)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4183) · [Адаптер LMX: os.lm2:11364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11364) · [gb.h:4372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4372) · [Адаптер LMX: os.lm2:11364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11364)
 
-  Источник: [gb.h:894](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L894)
+  Источник: [gb.h:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-894) · [Адаптер LMX: os.lm2:11364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11364)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d21104d9bec842c5).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic64_fetch_and](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L894)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:894 (gb: gb_atomic64_fetch_and)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-894) · [Адаптер LMX: os.lm2:11364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11364)
 
-- [`os\thread\atomic64_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11427)
+- [`os\thread\atomic64_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11383)
 
-  **Форма вызова [`gb_atomic64_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11427):**
+  **Форма вызова [`gb_atomic64_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11383):**
 
   ```lm2
   os\thread\gb\atomic64_fetch_or(input_a input_operand)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4199) · [gb.h:4395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4395)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4199) · [Адаптер LMX: os.lm2:11364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11364) · [gb.h:4395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4395) · [Адаптер LMX: os.lm2:11364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11364)
 
-  Источник: [gb.h:895](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L895)
+  Источник: [gb.h:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-895) · [Адаптер LMX: os.lm2:11364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11364)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_cd623e8bffdeb63b).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic64_fetch_or](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L895)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:895 (gb: gb_atomic64_fetch_or)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-895) · [Адаптер LMX: os.lm2:11364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11364)
 
-- [`os\thread\atomic64_load`](../../docs/core_catalog/bindings/os.lm2#L11642)
+- [`os\thread\atomic64_load`](../../docs/core_catalog/bindings/os.lm2#L11600)
 
-  **Форма вызова [`gb_atomic64_load`](../../docs/core_catalog/bindings/os.lm2#L11642):**
+  **Форма вызова [`gb_atomic64_load`](../../docs/core_catalog/bindings/os.lm2#L11600):**
 
   ```lm2
   os\thread\gb\atomic64_load(input_a)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4109) · [gb.h:4284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4284)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4109) · [Адаптер LMX: os.lm2:11595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11595) · [gb.h:4284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4284) · [Адаптер LMX: os.lm2:11595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11595)
 
-  Источник: [gb.h:889](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L889)
+  Источник: [gb.h:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-889) · [Адаптер LMX: os.lm2:11595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11595)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9056b3ea06998072).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic64_load](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L889)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:889 (gb: gb_atomic64_load)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-889) · [Адаптер LMX: os.lm2:11595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11595)
 
-- [`os\thread\atomic64_store`](../../docs/core_catalog/bindings/os.lm2#L11437)
+- [`os\thread\atomic64_store`](../../docs/core_catalog/bindings/os.lm2#L11393)
 
-  **Форма вызова [`gb_atomic64_store`](../../docs/core_catalog/bindings/os.lm2#L11437):**
+  **Форма вызова [`gb_atomic64_store`](../../docs/core_catalog/bindings/os.lm2#L11393):**
 
   ```lm2
   os\thread\gb\atomic64_store(input_a input_value)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4129) · [gb.h:4300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4300)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4129) · [Адаптер LMX: os.lm2:11387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11387) · [gb.h:4300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4300) · [Адаптер LMX: os.lm2:11387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11387)
 
-  Источник: [gb.h:890](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L890)
+  Источник: [gb.h:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-890) · [Адаптер LMX: os.lm2:11387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11387)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_5aee15c9092c7c95).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic64_store](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L890)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:890 (gb: gb_atomic64_store)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-890) · [Адаптер LMX: os.lm2:11387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11387)
 
-- [`os\thread\atomic64_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11652)
+- [`os\thread\atomic64_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11610)
 
-  **Форма вызова [`gb_atomic64_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11652):**
+  **Форма вызова [`gb_atomic64_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11610):**
 
   ```lm2
   os\thread\gb\atomic64_try_acquire_lock(input_a)
   ```
 
-  **Реализация в заголовке:** [gb.h:4461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4461)
+  **Реализация в заголовке:** [gb.h:4461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4461) · [Адаптер LMX: os.lm2:11605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11605)
 
-  Источник: [gb.h:898](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L898)
+  Источник: [gb.h:898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-898) · [Адаптер LMX: os.lm2:11605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11605)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_2898191b2cc70826).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic64_try_acquire_lock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L898)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:898 (gb: gb_atomic64_try_acquire_lock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-898) · [Адаптер LMX: os.lm2:11605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11605)
 
-- [`os\thread\atomic_ptr_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11534)
+- [`os\thread\atomic_ptr_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11492)
 
-  **Форма вызова [`gb_atomic_ptr_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11534):**
+  **Форма вызова [`gb_atomic_ptr_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11492):**
 
   ```lm2
   os\thread\gb\atomic_ptr_compare_exchange(input_a input_expected input_desired)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4479) · [gb.h:4512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4512)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4479) · [Адаптер LMX: os.lm2:11483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11483) · [gb.h:4512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4512) · [Адаптер LMX: os.lm2:11483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11483)
 
-  Источник: [gb.h:903](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L903)
+  Источник: [gb.h:903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-903) · [Адаптер LMX: os.lm2:11483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11483)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d78092521ca9d8c8).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic_ptr_compare_exchange](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L903)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:903 (gb: gb_atomic_ptr_compare_exchange)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-903) · [Адаптер LMX: os.lm2:11483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11483)
 
-- [`os\thread\atomic_ptr_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11487)
+- [`os\thread\atomic_ptr_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11445)
 
-  **Форма вызова [`gb_atomic_ptr_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11487):**
+  **Форма вызова [`gb_atomic_ptr_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11445):**
 
   ```lm2
   os\thread\gb\atomic_ptr_exchanged(input_a input_desired)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4482) · [gb.h:4515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4515)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4482) · [Адаптер LMX: os.lm2:11438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11438) · [gb.h:4515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4515) · [Адаптер LMX: os.lm2:11438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11438)
 
-  Источник: [gb.h:904](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L904)
+  Источник: [gb.h:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-904) · [Адаптер LMX: os.lm2:11438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11438)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_48d13eb9b1d236d8).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic_ptr_exchanged](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L904)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:904 (gb: gb_atomic_ptr_exchanged)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-904) · [Адаптер LMX: os.lm2:11438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11438)
 
-- [`os\thread\atomic_ptr_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11498)
+- [`os\thread\atomic_ptr_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11456)
 
-  **Форма вызова [`gb_atomic_ptr_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11498):**
+  **Форма вызова [`gb_atomic_ptr_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11456):**
 
   ```lm2
   os\thread\gb\atomic_ptr_fetch_add(input_a input_operand)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4485) · [gb.h:4518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4518)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4485) · [Адаптер LMX: os.lm2:11449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11449) · [gb.h:4518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4518) · [Адаптер LMX: os.lm2:11449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11449)
 
-  Источник: [gb.h:905](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L905)
+  Источник: [gb.h:905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-905) · [Адаптер LMX: os.lm2:11449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11449)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_5df121df5b3b34af).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic_ptr_fetch_add](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L905)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:905 (gb: gb_atomic_ptr_fetch_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-905) · [Адаптер LMX: os.lm2:11449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11449)
 
-- [`os\thread\atomic_ptr_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11504)
+- [`os\thread\atomic_ptr_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11462)
 
-  **Форма вызова [`gb_atomic_ptr_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11504):**
+  **Форма вызова [`gb_atomic_ptr_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11462):**
 
   ```lm2
   os\thread\gb\atomic_ptr_fetch_and(input_a input_operand)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4488) · [gb.h:4521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4521)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4488) · [Адаптер LMX: os.lm2:11449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11449) · [gb.h:4521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4521) · [Адаптер LMX: os.lm2:11449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11449)
 
-  Источник: [gb.h:906](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L906)
+  Источник: [gb.h:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-906) · [Адаптер LMX: os.lm2:11449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11449)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_49f377f870e73f01).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic_ptr_fetch_and](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L906)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:906 (gb: gb_atomic_ptr_fetch_and)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-906) · [Адаптер LMX: os.lm2:11449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11449)
 
-- [`os\thread\atomic_ptr_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11510)
+- [`os\thread\atomic_ptr_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11468)
 
-  **Форма вызова [`gb_atomic_ptr_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11510):**
+  **Форма вызова [`gb_atomic_ptr_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11468):**
 
   ```lm2
   os\thread\gb\atomic_ptr_fetch_or(input_a input_operand)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4491) · [gb.h:4524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4524)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4491) · [Адаптер LMX: os.lm2:11449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11449) · [gb.h:4524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4524) · [Адаптер LMX: os.lm2:11449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11449)
 
-  Источник: [gb.h:907](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L907)
+  Источник: [gb.h:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-907) · [Адаптер LMX: os.lm2:11449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11449)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_954be83385c5ec5e).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic_ptr_fetch_or](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L907)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:907 (gb: gb_atomic_ptr_fetch_or)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-907) · [Адаптер LMX: os.lm2:11449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11449)
 
-- [`os\thread\atomic_ptr_load`](../../docs/core_catalog/bindings/os.lm2#L11670)
+- [`os\thread\atomic_ptr_load`](../../docs/core_catalog/bindings/os.lm2#L11628)
 
-  **Форма вызова [`gb_atomic_ptr_load`](../../docs/core_catalog/bindings/os.lm2#L11670):**
+  **Форма вызова [`gb_atomic_ptr_load`](../../docs/core_catalog/bindings/os.lm2#L11628):**
 
   ```lm2
   os\thread\gb\atomic_ptr_load(input_a)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4473) · [gb.h:4506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4506)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4473) · [Адаптер LMX: os.lm2:11623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11623) · [gb.h:4506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4506) · [Адаптер LMX: os.lm2:11623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11623)
 
-  Источник: [gb.h:901](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L901)
+  Источник: [gb.h:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-901) · [Адаптер LMX: os.lm2:11623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11623)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d5a0368b58d59949).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic_ptr_load](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L901)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:901 (gb: gb_atomic_ptr_load)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-901) · [Адаптер LMX: os.lm2:11623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11623)
 
-- [`os\thread\atomic_ptr_store`](../../docs/core_catalog/bindings/os.lm2#L11520)
+- [`os\thread\atomic_ptr_store`](../../docs/core_catalog/bindings/os.lm2#L11478)
 
-  **Форма вызова [`gb_atomic_ptr_store`](../../docs/core_catalog/bindings/os.lm2#L11520):**
+  **Форма вызова [`gb_atomic_ptr_store`](../../docs/core_catalog/bindings/os.lm2#L11478):**
 
   ```lm2
   os\thread\gb\atomic_ptr_store(input_a input_value)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4476) · [gb.h:4509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4509)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4476) · [Адаптер LMX: os.lm2:11472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11472) · [gb.h:4509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4509) · [Адаптер LMX: os.lm2:11472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11472)
 
-  Источник: [gb.h:902](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L902)
+  Источник: [gb.h:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-902) · [Адаптер LMX: os.lm2:11472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11472)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_317b9eb67565626b).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic_ptr_store](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L902)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:902 (gb: gb_atomic_ptr_store)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-902) · [Адаптер LMX: os.lm2:11472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11472)
 
-- [`os\thread\atomic_ptr_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11680)
+- [`os\thread\atomic_ptr_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11638)
 
-  **Форма вызова [`gb_atomic_ptr_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11680):**
+  **Форма вызова [`gb_atomic_ptr_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11638):**
 
   ```lm2
   os\thread\gb\atomic_ptr_try_acquire_lock(input_a)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4500) · [gb.h:4533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4533)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4500) · [Адаптер LMX: os.lm2:11633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11633) · [gb.h:4533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4533) · [Адаптер LMX: os.lm2:11633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11633)
 
-  Источник: [gb.h:910](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L910)
+  Источник: [gb.h:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-910) · [Адаптер LMX: os.lm2:11633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11633)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_2855f56f3e3b4fa7).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_atomic_ptr_try_acquire_lock](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L910)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Линеаризуемость](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B0%D1%80%D0%B8%D0%B7%D1%83%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:910 (gb: gb_atomic_ptr_try_acquire_lock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-910) · [Адаптер LMX: os.lm2:11633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11633)
 
 <a id="example-capi_1485a27592554898"></a>
 #### Пример на LMX · `cute_atomic_get`
@@ -6267,25 +6267,25 @@ JobsLeft:
 
 Явных аргументов нет. Барьеры компилятора и барьеры acquire/release задают соответствующее упорядочивание доступа к памяти; CPU pause служит инструкцией ожидания в цикле активного ожидания.
 
-- [`os\thread\CPUPauseInstruction`](../../docs/core_catalog/bindings/os.lm2#L12531)
+- [`os\thread\CPUPauseInstruction`](../../docs/core_catalog/bindings/os.lm2#L12489)
 
-  **Форма вызова [`SDL_CPUPauseInstruction`](../../docs/core_catalog/bindings/os.lm2#L12531):**
+  **Форма вызова [`SDL_CPUPauseInstruction`](../../docs/core_catalog/bindings/os.lm2#L12489):**
 
   ```lm2
   os\thread\sdl\CPUPauseInstruction()
   ```
 
-  Источник: [SDL_atomic.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L371)
+  Источник: [SDL_atomic.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-371) · [Адаптер LMX: os.lm2:12485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12485)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a21640f0170a488d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CPUPauseInstruction](https://wiki.libsdl.org/SDL3/SDL_CPUPauseInstruction) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\CompilerBarrier`](../../docs/core_catalog/bindings/os.lm2#L12543)
+- [`os\thread\CompilerBarrier`](../../docs/core_catalog/bindings/os.lm2#L12501)
 
   Это верно для всех CPU при использовании GCC или Solaris Studio 12.1+.
 
-  **Форма вызова [`SDL_CompilerBarrier`](../../docs/core_catalog/bindings/os.lm2#L12543):**
+  **Форма вызова [`SDL_CompilerBarrier`](../../docs/core_catalog/bindings/os.lm2#L12501):**
 
   ```lm2
   os\thread\sdl\CompilerBarrier()
@@ -6304,17 +6304,17 @@ JobsLeft:
 
   Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
-  Источник: [SDL_atomic.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L166) · [SDL_atomic.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L169)
+  Источник: [SDL_atomic.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-166) · [Адаптер LMX: os.lm2:12485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12485) · [SDL_atomic.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-169) · [Адаптер LMX: os.lm2:12485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12485)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d7513c337714ce3d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CompilerBarrier](https://wiki.libsdl.org/SDL3/SDL_CompilerBarrier) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\MemoryBarrierAcquireFunction`](../../docs/core_catalog/bindings/os.lm2#L12549)
+- [`os\thread\MemoryBarrierAcquireFunction`](../../docs/core_catalog/bindings/os.lm2#L12507)
 
   Вставьте барьер захвата memory (версия function).
 
-  **Форма вызова [`SDL_MemoryBarrierAcquireFunction`](../../docs/core_catalog/bindings/os.lm2#L12549):**
+  **Форма вызова [`SDL_MemoryBarrierAcquireFunction`](../../docs/core_catalog/bindings/os.lm2#L12507):**
 
   ```lm2
   os\thread\sdl\MemoryBarrierAcquireFunction()
@@ -6335,17 +6335,17 @@ JobsLeft:
 
   **Реализация C:** [SDL_atomic.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fatomic%2FSDL_atomic.c&lang=ru#line-387)
 
-  Источник: [SDL_atomic.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L197) · [SDL_atomic.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L215)
+  Источник: [SDL_atomic.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-197) · [Адаптер LMX: os.lm2:12485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12485) · [SDL_atomic.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-215) · [Адаптер LMX: os.lm2:12485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12485)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9adfa9dc19610e4a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_MemoryBarrierAcquireFunction](https://wiki.libsdl.org/SDL3/SDL_MemoryBarrierAcquireFunction) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\MemoryBarrierReleaseFunction`](../../docs/core_catalog/bindings/os.lm2#L12555)
+- [`os\thread\MemoryBarrierReleaseFunction`](../../docs/core_catalog/bindings/os.lm2#L12513)
 
   Вставьте барьер освобождения memory (функциональная версия).
 
-  **Форма вызова [`SDL_MemoryBarrierReleaseFunction`](../../docs/core_catalog/bindings/os.lm2#L12555):**
+  **Форма вызова [`SDL_MemoryBarrierReleaseFunction`](../../docs/core_catalog/bindings/os.lm2#L12513):**
 
   ```lm2
   os\thread\sdl\MemoryBarrierReleaseFunction()
@@ -6366,7 +6366,7 @@ JobsLeft:
 
   **Реализация C:** [SDL_atomic.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fatomic%2FSDL_atomic.c&lang=ru#line-382)
 
-  Источник: [SDL_atomic.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L177) · [SDL_atomic.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_atomic.h#L195)
+  Источник: [SDL_atomic.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-177) · [Адаптер LMX: os.lm2:12485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12485) · [SDL_atomic.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-195) · [Адаптер LMX: os.lm2:12485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12485)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fd7683a52daafdda).
 
@@ -6383,57 +6383,57 @@ JobsLeft:
 
 `s` — gbSync, координирующий достижение этапа потоками; `count` задаёт число участников, после которого этап считается достигнутым.
 
-- [`os\thread\sync_reach_and_wait`](../../docs/core_catalog/bindings/os.lm2#L11773)
+- [`os\thread\sync_reach_and_wait`](../../docs/core_catalog/bindings/os.lm2#L11731)
 
-  **Форма вызова [`gb_sync_reach_and_wait`](../../docs/core_catalog/bindings/os.lm2#L11773):**
+  **Форма вызова [`gb_sync_reach_and_wait`](../../docs/core_catalog/bindings/os.lm2#L11731):**
 
   ```lm2
   os\thread\gb\sync_reach_and_wait(input_s)
   ```
 
-  **Реализация в заголовке:** [gb.h:4851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4851)
+  **Реализация в заголовке:** [gb.h:4851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4851) · [Адаптер LMX: os.lm2:11717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11717)
 
-  Источник: [gb.h:1015](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1015)
+  Источник: [gb.h:1015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1015) · [Адаптер LMX: os.lm2:11717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11717)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_10442620d7714b1f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_sync_reach_and_wait](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1015)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1015 (gb: gb_sync_reach_and_wait)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1015) · [Адаптер LMX: os.lm2:11717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11717)
 
-- [`os\thread\sync_destroy`](../../docs/core_catalog/bindings/os.lm2#L11763)
+- [`os\thread\sync_destroy`](../../docs/core_catalog/bindings/os.lm2#L11721)
 
-  **Форма вызова [`gb_sync_destroy`](../../docs/core_catalog/bindings/os.lm2#L11763):**
+  **Форма вызова [`gb_sync_destroy`](../../docs/core_catalog/bindings/os.lm2#L11721):**
 
   ```lm2
   os\thread\gb\sync_destroy(input_s)
   ```
 
-  **Реализация в заголовке:** [gb.h:4811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4811)
+  **Реализация в заголовке:** [gb.h:4811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4811) · [Адаптер LMX: os.lm2:11717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11717)
 
-  Источник: [gb.h:1011](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1011)
+  Источник: [gb.h:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1011) · [Адаптер LMX: os.lm2:11717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11717)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8068f30f748b3db7).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_sync_destroy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1011)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1011 (gb: gb_sync_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1011) · [Адаптер LMX: os.lm2:11717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11717)
 
-- [`os\thread\sync_init`](../../docs/core_catalog/bindings/os.lm2#L11768)
+- [`os\thread\sync_init`](../../docs/core_catalog/bindings/os.lm2#L11726)
 
-  **Форма вызова [`gb_sync_init`](../../docs/core_catalog/bindings/os.lm2#L11768):**
+  **Форма вызова [`gb_sync_init`](../../docs/core_catalog/bindings/os.lm2#L11726):**
 
   ```lm2
   os\thread\gb\sync_init(input_s)
   ```
 
-  **Реализация в заголовке:** [gb.h:4804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4804)
+  **Реализация в заголовке:** [gb.h:4804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4804) · [Адаптер LMX: os.lm2:11717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11717)
 
-  Источник: [gb.h:1010](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1010)
+  Источник: [gb.h:1010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1010) · [Адаптер LMX: os.lm2:11717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11717)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_68cfc9028daf6365).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_sync_init](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1010)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1010 (gb: gb_sync_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1010) · [Адаптер LMX: os.lm2:11717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11717)
 
-- [`os\thread\sync_reach`](../../docs/core_catalog/bindings/os.lm2#L11755)
+- [`os\thread\sync_reach`](../../docs/core_catalog/bindings/os.lm2#L11713)
 
-  **Форма вызова [`gb_sync_reach`](../../docs/core_catalog/bindings/os.lm2#L11755):**
+  **Форма вызова [`gb_sync_reach`](../../docs/core_catalog/bindings/os.lm2#L11713):**
 
   ```lm2
   os\thread\gb\sync_reach(input_s)
@@ -6454,45 +6454,45 @@ JobsLeft:
 
   При вызове `run` получим значение типа `i32`. Его можно передать следующему методу с таким же типом входа.
 
-  **Реализация в заголовке:** [gb.h:4840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4840)
+  **Реализация в заголовке:** [gb.h:4840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4840) · [Адаптер LMX: os.lm2:11708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11708)
 
-  Источник: [gb.h:1014](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1014)
+  Источник: [gb.h:1014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1014) · [Адаптер LMX: os.lm2:11708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11708)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d2e04f9d115524eb).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_sync_reach](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1014)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1014 (gb: gb_sync_reach)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1014) · [Адаптер LMX: os.lm2:11708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11708)
 
-- [`os\thread\sync_release`](../../docs/core_catalog/bindings/os.lm2#L11778)
+- [`os\thread\sync_release`](../../docs/core_catalog/bindings/os.lm2#L11736)
 
-  **Форма вызова [`gb_sync_release`](../../docs/core_catalog/bindings/os.lm2#L11778):**
+  **Форма вызова [`gb_sync_release`](../../docs/core_catalog/bindings/os.lm2#L11736):**
 
   ```lm2
   os\thread\gb\sync_release(input_s)
   ```
 
-  **Реализация в заголовке:** [gb.h:4831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4831)
+  **Реализация в заголовке:** [gb.h:4831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4831) · [Адаптер LMX: os.lm2:11717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11717)
 
-  Источник: [gb.h:1013](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1013)
+  Источник: [gb.h:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1013) · [Адаптер LMX: os.lm2:11717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11717)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e4758038f1c0727a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_sync_release](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1013)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1013 (gb: gb_sync_release)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1013) · [Адаптер LMX: os.lm2:11717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11717)
 
-- [`os\thread\sync_set_target`](../../docs/core_catalog/bindings/os.lm2#L11556)
+- [`os\thread\sync_set_target`](../../docs/core_catalog/bindings/os.lm2#L11514)
 
-  **Форма вызова [`gb_sync_set_target`](../../docs/core_catalog/bindings/os.lm2#L11556):**
+  **Форма вызова [`gb_sync_set_target`](../../docs/core_catalog/bindings/os.lm2#L11514):**
 
   ```lm2
   os\thread\gb\sync_set_target(input_s input_count)
   ```
 
-  **Реализация в заголовке:** [gb.h:4820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4820)
+  **Реализация в заголовке:** [gb.h:4820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4820) · [Адаптер LMX: os.lm2:11508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11508)
 
-  Источник: [gb.h:1012](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1012)
+  Источник: [gb.h:1012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1012) · [Адаптер LMX: os.lm2:11508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11508)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_ce319e7fecf193c8).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_sync_set_target](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1012)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1012 (gb: gb_sync_set_target)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1012) · [Адаптер LMX: os.lm2:11508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11508)
 
 ### Очереди работ
 
@@ -6504,13 +6504,13 @@ JobsLeft:
 | `func`, `param`, `priority`, `owner`, `time` | Задание — callback `func` с `param`; `priority` задаёт порядок, `owner` помечает задания для групповой отмены. APR schedule `time` — задержка в микросекундах. |
 | `timeout`, `thd`, `val` | APR `timeout` — время ожидания свободного потока в микросекундах. `thd` выбирает поток для запроса владельца задания, который записывается через `owner`. `val` — порог числа заданий, после которого создаётся дополнительный рабочий поток. |
 
-- [`os\thread\thread_pool_busy_count`](../../docs/core_catalog/bindings/os.lm2#L10542)
+- [`os\thread\thread_pool_busy_count`](../../docs/core_catalog/bindings/os.lm2#L10503)
 
   Получить текущее количество занятых thread
 
   **Результат:** Количество занятых thread
 
-  **Форма вызова [`apr_thread_pool_busy_count`](../../docs/core_catalog/bindings/os.lm2#L10542):**
+  **Форма вызова [`apr_thread_pool_busy_count`](../../docs/core_catalog/bindings/os.lm2#L10503):**
 
   ```lm2
   os\thread\apr_util\thread_pool_busy_count(input_me)
@@ -6533,19 +6533,19 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-821)
 
-  Источник: [apr_thread_pool.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L165) · [apr_thread_pool.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L170)
+  Источник: [apr_thread_pool.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-165) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-170) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_204596c318ad5316).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_create`](../../docs/core_catalog/bindings/os.lm2#L10521)
+- [`os\thread\thread_pool_create`](../../docs/core_catalog/bindings/os.lm2#L10482)
 
   Создать thread pool
 
   **Результат:** APR_SUCCESS, если thread pool был создан успешно. В противном случае error code.
 
-  **Форма вызова [`apr_thread_pool_create`](../../docs/core_catalog/bindings/os.lm2#L10521):**
+  **Форма вызова [`apr_thread_pool_create`](../../docs/core_catalog/bindings/os.lm2#L10482):**
 
   ```lm2
   os\thread\apr_util\thread_pool_create(input_me input_init_threads input_max_threads input_pool)
@@ -6553,19 +6553,19 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-413)
 
-  Источник: [apr_thread_pool.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L66) · [apr_thread_pool.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L77)
+  Источник: [apr_thread_pool.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-66) · [Адаптер LMX: os.lm2:10467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10467) · [apr_thread_pool.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-77) · [Адаптер LMX: os.lm2:10467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10467)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_bfd9d89b0197d32c).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L10622)
+- [`os\thread\thread_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L10583)
 
   Уничтожить thread pool и остановить все thread
 
   **Результат:** APR_SUCCESS, если все thread остановлены.
 
-  **Форма вызова [`apr_thread_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L10622):**
+  **Форма вызова [`apr_thread_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L10583):**
 
   ```lm2
   os\thread\apr_util\thread_pool_destroy(input_me)
@@ -6573,19 +6573,19 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-453)
 
-  Источник: [apr_thread_pool.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L82) · [apr_thread_pool.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L86)
+  Источник: [apr_thread_pool.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-82) · [Адаптер LMX: os.lm2:10576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10576) · [apr_thread_pool.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-86) · [Адаптер LMX: os.lm2:10576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10576)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_88df12da0f7d12c4).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_idle_count`](../../docs/core_catalog/bindings/os.lm2#L10549)
+- [`os\thread\thread_pool_idle_count`](../../docs/core_catalog/bindings/os.lm2#L10510)
 
   Получить текущее количество простаивающих thread
 
   **Результат:** Количество простаивающих thread
 
-  **Форма вызова [`apr_thread_pool_idle_count`](../../docs/core_catalog/bindings/os.lm2#L10549):**
+  **Форма вызова [`apr_thread_pool_idle_count`](../../docs/core_catalog/bindings/os.lm2#L10510):**
 
   ```lm2
   os\thread\apr_util\thread_pool_idle_count(input_me)
@@ -6593,19 +6593,19 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-826)
 
-  Источник: [apr_thread_pool.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L172) · [apr_thread_pool.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L177)
+  Источник: [apr_thread_pool.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-172) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-177) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_7fdc8f58edf28c2f).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_idle_max_get`](../../docs/core_catalog/bindings/os.lm2#L10556)
+- [`os\thread\thread_pool_idle_max_get`](../../docs/core_catalog/bindings/os.lm2#L10517)
 
   function доступа для максимального количества простаивающих thread
 
   **Результат:** Текущее максимальное количество
 
-  **Форма вызова [`apr_thread_pool_idle_max_get`](../../docs/core_catalog/bindings/os.lm2#L10556):**
+  **Форма вызова [`apr_thread_pool_idle_max_get`](../../docs/core_catalog/bindings/os.lm2#L10517):**
 
   ```lm2
   os\thread\apr_util\thread_pool_idle_max_get(input_me)
@@ -6613,19 +6613,19 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-856)
 
-  Источник: [apr_thread_pool.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L221) · [apr_thread_pool.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L226)
+  Источник: [apr_thread_pool.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-221) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-226) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_c0124367dbcfa6ba).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_idle_max_set`](../../docs/core_catalog/bindings/os.lm2#L10400)
+- [`os\thread\thread_pool_idle_max_set`](../../docs/core_catalog/bindings/os.lm2#L10361)
 
   function доступа для максимального количества простаивающих thread. Количество текущих простаивающих thread будет уменьшено до нового предела.
 
   **Результат:** Количество остановленных thread.
 
-  **Форма вызова [`apr_thread_pool_idle_max_set`](../../docs/core_catalog/bindings/os.lm2#L10400):**
+  **Форма вызова [`apr_thread_pool_idle_max_set`](../../docs/core_catalog/bindings/os.lm2#L10361):**
 
   ```lm2
   os\thread\apr_util\thread_pool_idle_max_set(input_me input_cnt)
@@ -6633,15 +6633,15 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-930)
 
-  Источник: [apr_thread_pool.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L179) · [apr_thread_pool.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L186)
+  Источник: [apr_thread_pool.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-179) · [Адаптер LMX: os.lm2:10351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10351) · [apr_thread_pool.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-186) · [Адаптер LMX: os.lm2:10351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10351)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_7dbe38e14bd04a33).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_idle_wait_get`](../../docs/core_catalog/bindings/os.lm2#L10531)
+- [`os\thread\thread_pool_idle_wait_get`](../../docs/core_catalog/bindings/os.lm2#L10492)
 
-  **Форма вызова [`apr_thread_pool_idle_wait_get`](../../docs/core_catalog/bindings/os.lm2#L10531):**
+  **Форма вызова [`apr_thread_pool_idle_wait_get`](../../docs/core_catalog/bindings/os.lm2#L10492):**
 
   ```lm2
   os\thread\apr_util\thread_pool_idle_wait_get(input_me)
@@ -6649,15 +6649,15 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-862)
 
-  Источник: [apr_thread_pool.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L258) · [apr_thread_pool.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L254)
+  Источник: [apr_thread_pool.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-258) · [Адаптер LMX: os.lm2:10487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10487) · [apr_thread_pool.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-254) · [Адаптер LMX: os.lm2:10487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10487)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_711e0dafd1334b8d).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_idle_wait_set`](../../docs/core_catalog/bindings/os.lm2#L10385)
+- [`os\thread\thread_pool_idle_wait_set`](../../docs/core_catalog/bindings/os.lm2#L10346)
 
-  **Форма вызова [`apr_thread_pool_idle_wait_set`](../../docs/core_catalog/bindings/os.lm2#L10385):**
+  **Форма вызова [`apr_thread_pool_idle_wait_set`](../../docs/core_catalog/bindings/os.lm2#L10346):**
 
   ```lm2
   os\thread\apr_util\thread_pool_idle_wait_set(input_me input_timeout)
@@ -6665,19 +6665,19 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-938)
 
-  Источник: [apr_thread_pool.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L248) · [apr_thread_pool.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L242)
+  Источник: [apr_thread_pool.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-248) · [Адаптер LMX: os.lm2:10339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10339) · [apr_thread_pool.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-242) · [Адаптер LMX: os.lm2:10339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10339)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_63de5dbbfd2ba162).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_push`](../../docs/core_catalog/bindings/os.lm2#L10441)
+- [`os\thread\thread_pool_push`](../../docs/core_catalog/bindings/os.lm2#L10402)
 
   Запланируйте задачу ниже задач с тем же приоритетом.
 
   **Результат:** APR_SUCCESS, если задача была запланирована успешно
 
-  **Форма вызова [`apr_thread_pool_push`](../../docs/core_catalog/bindings/os.lm2#L10441):**
+  **Форма вызова [`apr_thread_pool_push`](../../docs/core_catalog/bindings/os.lm2#L10402):**
 
   ```lm2
   os\thread\apr_util\thread_pool_push(input_me input_func input_param input_priority input_owner)
@@ -6685,19 +6685,19 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-671)
 
-  Источник: [apr_thread_pool.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L88) · [apr_thread_pool.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L97)
+  Источник: [apr_thread_pool.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-88) · [Адаптер LMX: os.lm2:10387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10387) · [apr_thread_pool.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-97) · [Адаптер LMX: os.lm2:10387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10387)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_d53e43e5987cda07).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_schedule`](../../docs/core_catalog/bindings/os.lm2#L10472)
+- [`os\thread\thread_pool_schedule`](../../docs/core_catalog/bindings/os.lm2#L10433)
 
   Запланируйте запуск задачи после задержки
 
   **Результат:** APR_SUCCESS, если задача была запланирована успешно
 
-  **Форма вызова [`apr_thread_pool_schedule`](../../docs/core_catalog/bindings/os.lm2#L10472):**
+  **Форма вызова [`apr_thread_pool_schedule`](../../docs/core_catalog/bindings/os.lm2#L10433):**
 
   ```lm2
   os\thread\apr_util\thread_pool_schedule(input_me input_func input_param input_time input_owner)
@@ -6705,19 +6705,19 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-680)
 
-  Источник: [apr_thread_pool.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L102) · [apr_thread_pool.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L111)
+  Источник: [apr_thread_pool.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-102) · [Адаптер LMX: os.lm2:10418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10418) · [apr_thread_pool.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-111) · [Адаптер LMX: os.lm2:10418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10418)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_b8f8bbae54ccd615).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_scheduled_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L10563)
+- [`os\thread\thread_pool_scheduled_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L10524)
 
   Получить текущее количество запланированных задач, ожидающих в queue.
 
   **Результат:** Количество запланированных задач в queue
 
-  **Форма вызова [`apr_thread_pool_scheduled_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L10563):**
+  **Форма вызова [`apr_thread_pool_scheduled_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L10524):**
 
   ```lm2
   os\thread\apr_util\thread_pool_scheduled_tasks_count(input_me)
@@ -6725,19 +6725,19 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-811)
 
-  Источник: [apr_thread_pool.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L151) · [apr_thread_pool.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L156)
+  Источник: [apr_thread_pool.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-151) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-156) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_509f92dc1b8e975e).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_task_owner_get`](../../docs/core_catalog/bindings/os.lm2#L10501)
+- [`os\thread\thread_pool_task_owner_get`](../../docs/core_catalog/bindings/os.lm2#L10462)
 
   Получить владельца задачи, которая в данный момент выполняется thread.
 
   **Результат:** APR_SUCCESS, если владелец найден успешно
 
-  **Форма вызова [`apr_thread_pool_task_owner_get`](../../docs/core_catalog/bindings/os.lm2#L10501):**
+  **Форма вызова [`apr_thread_pool_task_owner_get`](../../docs/core_catalog/bindings/os.lm2#L10462):**
 
   ```lm2
   os\thread\apr_util\thread_pool_task_owner_get(input_thd input_owner)
@@ -6745,19 +6745,19 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-995)
 
-  Источник: [apr_thread_pool.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L283) · [apr_thread_pool.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L289)
+  Источник: [apr_thread_pool.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-283) · [Адаптер LMX: os.lm2:10453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10453) · [apr_thread_pool.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-289) · [Адаптер LMX: os.lm2:10453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10453)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_5cefbb7a8cf8eed5).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_tasks_cancel`](../../docs/core_catalog/bindings/os.lm2#L10487)
+- [`os\thread\thread_pool_tasks_cancel`](../../docs/core_catalog/bindings/os.lm2#L10448)
 
   Отменить задачи, отправленные владельцем. Если в данный момент выполняется какая-либо задача от владельца, function будет вращаться до тех пор, пока задача не завершится.
 
   **Результат:** APR_SUCCESS, если задача была успешно отменена
 
-  **Форма вызова [`apr_thread_pool_tasks_cancel`](../../docs/core_catalog/bindings/os.lm2#L10487):**
+  **Форма вызова [`apr_thread_pool_tasks_cancel`](../../docs/core_catalog/bindings/os.lm2#L10448):**
 
   ```lm2
   os\thread\apr_util\thread_pool_tasks_cancel(input_me input_owner)
@@ -6772,19 +6772,19 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-784)
 
-  Источник: [apr_thread_pool.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L132) · [apr_thread_pool.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L141)
+  Источник: [apr_thread_pool.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-132) · [Адаптер LMX: os.lm2:10438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10438) · [apr_thread_pool.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-141) · [Адаптер LMX: os.lm2:10438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10438)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_35a5859698f17857).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L10570)
+- [`os\thread\thread_pool_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L10531)
 
   Получить текущее количество задач, ожидающих в queue
 
   **Результат:** Количество задач в queue
 
-  **Форма вызова [`apr_thread_pool_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L10570):**
+  **Форма вызова [`apr_thread_pool_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L10531):**
 
   ```lm2
   os\thread\apr_util\thread_pool_tasks_count(input_me)
@@ -6792,15 +6792,15 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-805)
 
-  Источник: [apr_thread_pool.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L144) · [apr_thread_pool.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L149)
+  Источник: [apr_thread_pool.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-144) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-149) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_f2c3ffecdf6cda05).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_tasks_high_count`](../../docs/core_catalog/bindings/os.lm2#L10575)
+- [`os\thread\thread_pool_tasks_high_count`](../../docs/core_catalog/bindings/os.lm2#L10536)
 
-  **Форма вызова [`apr_thread_pool_tasks_high_count`](../../docs/core_catalog/bindings/os.lm2#L10575):**
+  **Форма вызова [`apr_thread_pool_tasks_high_count`](../../docs/core_catalog/bindings/os.lm2#L10536):**
 
   ```lm2
   os\thread\apr_util\thread_pool_tasks_high_count(input_me)
@@ -6808,15 +6808,15 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-838)
 
-  Источник: [apr_thread_pool.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L203) · [apr_thread_pool.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L199)
+  Источник: [apr_thread_pool.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-203) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-199) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_b97b7bdca6125821).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_tasks_run_count`](../../docs/core_catalog/bindings/os.lm2#L10580)
+- [`os\thread\thread_pool_tasks_run_count`](../../docs/core_catalog/bindings/os.lm2#L10541)
 
-  **Форма вызова [`apr_thread_pool_tasks_run_count`](../../docs/core_catalog/bindings/os.lm2#L10580):**
+  **Форма вызова [`apr_thread_pool_tasks_run_count`](../../docs/core_catalog/bindings/os.lm2#L10541):**
 
   ```lm2
   os\thread\apr_util\thread_pool_tasks_run_count(input_me)
@@ -6824,19 +6824,19 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-832)
 
-  Источник: [apr_thread_pool.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L195) · [apr_thread_pool.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L191)
+  Источник: [apr_thread_pool.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-195) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-191) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_3c84192d1f572ae8).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_thread_max_get`](../../docs/core_catalog/bindings/os.lm2#L10587)
+- [`os\thread\thread_pool_thread_max_get`](../../docs/core_catalog/bindings/os.lm2#L10548)
 
   function доступа для максимального количества thread
 
   **Результат:** Текущее максимальное количество
 
-  **Форма вызова [`apr_thread_pool_thread_max_get`](../../docs/core_catalog/bindings/os.lm2#L10587):**
+  **Форма вызова [`apr_thread_pool_thread_max_get`](../../docs/core_catalog/bindings/os.lm2#L10548):**
 
   ```lm2
   os\thread\apr_util\thread_pool_thread_max_get(input_me)
@@ -6844,19 +6844,19 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-949)
 
-  Источник: [apr_thread_pool.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L260) · [apr_thread_pool.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L265)
+  Источник: [apr_thread_pool.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-260) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-265) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_e23172f7a633e45b).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_thread_max_set`](../../docs/core_catalog/bindings/os.lm2#L10408)
+- [`os\thread\thread_pool_thread_max_set`](../../docs/core_catalog/bindings/os.lm2#L10369)
 
   function доступа для максимального количества thread.
 
   **Результат:** Исходное максимальное количество thread
 
-  **Форма вызова [`apr_thread_pool_thread_max_set`](../../docs/core_catalog/bindings/os.lm2#L10408):**
+  **Форма вызова [`apr_thread_pool_thread_max_set`](../../docs/core_catalog/bindings/os.lm2#L10369):**
 
   ```lm2
   os\thread\apr_util\thread_pool_thread_max_set(input_me input_cnt)
@@ -6864,19 +6864,19 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-958)
 
-  Источник: [apr_thread_pool.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L228) · [apr_thread_pool.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L234)
+  Источник: [apr_thread_pool.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-228) · [Адаптер LMX: os.lm2:10351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10351) · [apr_thread_pool.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-234) · [Адаптер LMX: os.lm2:10351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10351)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_2d3832a4be273cb2).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_threads_count`](../../docs/core_catalog/bindings/os.lm2#L10594)
+- [`os\thread\thread_pool_threads_count`](../../docs/core_catalog/bindings/os.lm2#L10555)
 
   Получить текущее количество thread
 
   **Результат:** Общее количество thread
 
-  **Форма вызова [`apr_thread_pool_threads_count`](../../docs/core_catalog/bindings/os.lm2#L10594):**
+  **Форма вызова [`apr_thread_pool_threads_count`](../../docs/core_catalog/bindings/os.lm2#L10555):**
 
   ```lm2
   os\thread\apr_util\thread_pool_threads_count(input_me)
@@ -6884,15 +6884,15 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-816)
 
-  Источник: [apr_thread_pool.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L158) · [apr_thread_pool.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L163)
+  Источник: [apr_thread_pool.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-158) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-163) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_d8f0aadb4c652ec3).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_threads_high_count`](../../docs/core_catalog/bindings/os.lm2#L10599)
+- [`os\thread\thread_pool_threads_high_count`](../../docs/core_catalog/bindings/os.lm2#L10560)
 
-  **Форма вызова [`apr_thread_pool_threads_high_count`](../../docs/core_catalog/bindings/os.lm2#L10599):**
+  **Форма вызова [`apr_thread_pool_threads_high_count`](../../docs/core_catalog/bindings/os.lm2#L10560):**
 
   ```lm2
   os\thread\apr_util\thread_pool_threads_high_count(input_me)
@@ -6900,15 +6900,15 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-844)
 
-  Источник: [apr_thread_pool.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L211) · [apr_thread_pool.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L207)
+  Источник: [apr_thread_pool.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-211) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-207) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_419298c4e0b7c3a6).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_threads_idle_timeout_count`](../../docs/core_catalog/bindings/os.lm2#L10604)
+- [`os\thread\thread_pool_threads_idle_timeout_count`](../../docs/core_catalog/bindings/os.lm2#L10565)
 
-  **Форма вызова [`apr_thread_pool_threads_idle_timeout_count`](../../docs/core_catalog/bindings/os.lm2#L10604):**
+  **Форма вызова [`apr_thread_pool_threads_idle_timeout_count`](../../docs/core_catalog/bindings/os.lm2#L10565):**
 
   ```lm2
   os\thread\apr_util\thread_pool_threads_idle_timeout_count(input_me)
@@ -6916,19 +6916,19 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-850)
 
-  Источник: [apr_thread_pool.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L219) · [apr_thread_pool.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L215)
+  Источник: [apr_thread_pool.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-219) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-215) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_5265a2d5e74dc28a).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_threshold_get`](../../docs/core_catalog/bindings/os.lm2#L10611)
+- [`os\thread\thread_pool_threshold_get`](../../docs/core_catalog/bindings/os.lm2#L10572)
 
   function доступа к порогу задач в queue для запуска нового thread.
 
   **Результат:** Текущий порог
 
-  **Форма вызова [`apr_thread_pool_threshold_get`](../../docs/core_catalog/bindings/os.lm2#L10611):**
+  **Форма вызова [`apr_thread_pool_threshold_get`](../../docs/core_catalog/bindings/os.lm2#L10572):**
 
   ```lm2
   os\thread\apr_util\thread_pool_threshold_get(input_me)
@@ -6936,19 +6936,19 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-980)
 
-  Источник: [apr_thread_pool.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L276) · [apr_thread_pool.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L281)
+  Источник: [apr_thread_pool.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-276) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496) · [apr_thread_pool.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-281) · [Адаптер LMX: os.lm2:10496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10496)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_63c46f447c13c4e3).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_threshold_set`](../../docs/core_catalog/bindings/os.lm2#L10421)
+- [`os\thread\thread_pool_threshold_set`](../../docs/core_catalog/bindings/os.lm2#L10382)
 
   function доступа к порогу задач в queue для запуска нового thread.
 
   **Результат:** Исходный порог
 
-  **Форма вызова [`apr_thread_pool_threshold_set`](../../docs/core_catalog/bindings/os.lm2#L10421):**
+  **Форма вызова [`apr_thread_pool_threshold_set`](../../docs/core_catalog/bindings/os.lm2#L10382):**
 
   ```lm2
   os\thread\apr_util\thread_pool_threshold_set(input_me input_val)
@@ -6956,19 +6956,19 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-985)
 
-  Источник: [apr_thread_pool.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L267) · [apr_thread_pool.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L273)
+  Источник: [apr_thread_pool.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-267) · [Адаптер LMX: os.lm2:10373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10373) · [apr_thread_pool.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-273) · [Адаптер LMX: os.lm2:10373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10373)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_0b4b73150f470152).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\thread_pool_top`](../../docs/core_catalog/bindings/os.lm2#L10452)
+- [`os\thread\thread_pool_top`](../../docs/core_catalog/bindings/os.lm2#L10413)
 
   Поставьте задачу выше задач с одинаковым приоритетом.
 
   **Результат:** APR_SUCCESS, если задача была запланирована успешно
 
-  **Форма вызова [`apr_thread_pool_top`](../../docs/core_catalog/bindings/os.lm2#L10452):**
+  **Форма вызова [`apr_thread_pool_top`](../../docs/core_catalog/bindings/os.lm2#L10413):**
 
   ```lm2
   os\thread\apr_util\thread_pool_top(input_me input_func input_param input_priority input_owner)
@@ -6976,35 +6976,35 @@ JobsLeft:
 
   **Реализация C:** [apr_thread_pool.c:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-689)
 
-  Источник: [apr_thread_pool.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L117) · [apr_thread_pool.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L126)
+  Источник: [apr_thread_pool.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-117) · [Адаптер LMX: os.lm2:10387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10387) · [apr_thread_pool.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-126) · [Адаптер LMX: os.lm2:10387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10387)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_9af599ef291c5f7b).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\thread\cute_threadpool_add_task`](../../docs/core_catalog/bindings/os.lm2#L10866)
+- [`os\thread\cute_threadpool_add_task`](../../docs/core_catalog/bindings/os.lm2#L10828)
 
   Атомарно добавляет одну задачу во внутренний stack задач (порядок FIFO). Задача представлена ​​в виде function pointer `func`, которая работает. `param` передается `func` при запуске задачи.
 
-  **Форма вызова [`cute_threadpool_add_task`](../../docs/core_catalog/bindings/os.lm2#L10866):**
+  **Форма вызова [`cute_threadpool_add_task`](../../docs/core_catalog/bindings/os.lm2#L10828):**
 
   ```lm2
   os\thread\cute_sync\cute_threadpool_add_task(input_pool input_func input_param)
   ```
 
-  **Реализация в заголовке:** [cute_sync.h:1307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1307)
+  **Реализация в заголовке:** [cute_sync.h:1307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1307) · [Адаптер LMX: os.lm2:10818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10818)
 
-  Источник: [cute_sync.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L281) · [cute_sync.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L286)
+  Источник: [cute_sync.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-281) · [Адаптер LMX: os.lm2:10818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10818) · [cute_sync.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-286) · [Адаптер LMX: os.lm2:10818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10818)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_5309bdba957c9aad).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_threadpool_create`](../../docs/core_catalog/bindings/os.lm2#L10797)
+- [`os\thread\cute_threadpool_create`](../../docs/core_catalog/bindings/os.lm2#L10759)
 
   Создает пул потоков, содержащий `thread_count`, полезный для реализации систем заданий/задач. `mem_ctx` может быть NULL и используется для целей пользовательского распределения.
 
-  **Форма вызова [`cute_threadpool_create`](../../docs/core_catalog/bindings/os.lm2#L10797):**
+  **Форма вызова [`cute_threadpool_create`](../../docs/core_catalog/bindings/os.lm2#L10759):**
 
   ```lm2
   os\thread\cute_sync\cute_threadpool_create(input_thread_count input_mem_ctx)
@@ -7019,63 +7019,63 @@ JobsLeft:
 
   </details>
 
-  **Реализация в заголовке:** [cute_sync.h:1285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1285)
+  **Реализация в заголовке:** [cute_sync.h:1285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1285) · [Адаптер LMX: os.lm2:10749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10749)
 
-  Источник: [cute_sync.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L269) · [cute_sync.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L279)
+  Источник: [cute_sync.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-269) · [Адаптер LMX: os.lm2:10749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10749) · [cute_sync.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-279) · [Адаптер LMX: os.lm2:10749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10749)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_0f6eb245efb585b9).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_threadpool_destroy`](../../docs/core_catalog/bindings/os.lm2#L11078)
+- [`os\thread\cute_threadpool_destroy`](../../docs/core_catalog/bindings/os.lm2#L11043)
 
   Очищает все ресурсы, созданные из `cute_threadpool_create`.
 
-  **Форма вызова [`cute_threadpool_destroy`](../../docs/core_catalog/bindings/os.lm2#L11078):**
+  **Форма вызова [`cute_threadpool_destroy`](../../docs/core_catalog/bindings/os.lm2#L11043):**
 
   ```lm2
   os\thread\cute_sync\cute_threadpool_destroy(input_pool)
   ```
 
-  **Реализация в заголовке:** [cute_sync.h:1363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1363)
+  **Реализация в заголовке:** [cute_sync.h:1363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1363) · [Адаптер LMX: os.lm2:11038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11038)
 
-  Источник: [cute_sync.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L299) · [cute_sync.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L302)
+  Источник: [cute_sync.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-299) · [Адаптер LMX: os.lm2:11038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11038) · [cute_sync.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-302) · [Адаптер LMX: os.lm2:11038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11038)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_c826adbcc3ff62e6).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_threadpool_kick`](../../docs/core_catalog/bindings/os.lm2#L11084)
+- [`os\thread\cute_threadpool_kick`](../../docs/core_catalog/bindings/os.lm2#L11049)
 
   Пробуждает внутренние thread для выполнения задач и немедленно возвращается.
 
-  **Форма вызова [`cute_threadpool_kick`](../../docs/core_catalog/bindings/os.lm2#L11084):**
+  **Форма вызова [`cute_threadpool_kick`](../../docs/core_catalog/bindings/os.lm2#L11049):**
 
   ```lm2
   os\thread\cute_sync\cute_threadpool_kick(input_pool)
   ```
 
-  **Реализация в заголовке:** [cute_sync.h:1348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1348)
+  **Реализация в заголовке:** [cute_sync.h:1348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1348) · [Адаптер LMX: os.lm2:11038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11038)
 
-  Источник: [cute_sync.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L294) · [cute_sync.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L297)
+  Источник: [cute_sync.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-294) · [Адаптер LMX: os.lm2:11038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11038) · [cute_sync.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-297) · [Адаптер LMX: os.lm2:11038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11038)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_7ca1d6785cfa4b14).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Synchronization (computer science) (англ.)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: cute_sync](https://github.com/RandyGaul/cute_headers)
 
-- [`os\thread\cute_threadpool_kick_and_wait`](../../docs/core_catalog/bindings/os.lm2#L11091)
+- [`os\thread\cute_threadpool_kick_and_wait`](../../docs/core_catalog/bindings/os.lm2#L11056)
 
   Пробуждает внутренние thread для выполнения задач и ожидает завершения всех задач перед возвратом. Вызывающий thread поможет выполнить доступные задачи во время ожидания.
 
-  **Форма вызова [`cute_threadpool_kick_and_wait`](../../docs/core_catalog/bindings/os.lm2#L11091):**
+  **Форма вызова [`cute_threadpool_kick_and_wait`](../../docs/core_catalog/bindings/os.lm2#L11056):**
 
   ```lm2
   os\thread\cute_sync\cute_threadpool_kick_and_wait(input_pool)
   ```
 
-  **Реализация в заголовке:** [cute_sync.h:1328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1328)
+  **Реализация в заголовке:** [cute_sync.h:1328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1328) · [Адаптер LMX: os.lm2:11038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11038)
 
-  Источник: [cute_sync.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L288) · [cute_sync.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h#L292)
+  Источник: [cute_sync.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-288) · [Адаптер LMX: os.lm2:11038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11038) · [cute_sync.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-292) · [Адаптер LMX: os.lm2:11038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11038)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_892a8321564b6f4c).
 
@@ -7102,13 +7102,13 @@ JobsLeft:
 | `datasize`, `block` | `SDL_ReadProcess` записывает в `datasize` длину полученного вывода в байтах. `block` выбирает блокирующее ожидание в `SDL_WaitProcess`. |
 | `mutex`, `fname`, `mech`, `timeout` | Отдельное семейство APR process-mutex получает объект `mutex`, необязательный файл блокировки `fname` и механизм `mech`. `timeout` — относительное ожидание в микросекундах; ноль и отрицательное значение означают немедленную попытку. |
 
-- [`os\thread\CreateProcess`](../../docs/core_catalog/bindings/os.lm2#L12237)
+- [`os\thread\CreateProcess`](../../docs/core_catalog/bindings/os.lm2#L12195)
 
   Создайте новый процесс.
 
   **Результат:** вновь созданный и запущенный процесс или NULL, если процесс не удалось создать.
 
-  **Форма вызова [`SDL_CreateProcess`](../../docs/core_catalog/bindings/os.lm2#L12237):**
+  **Форма вызова [`SDL_CreateProcess`](../../docs/core_catalog/bindings/os.lm2#L12195):**
 
   ```lm2
   os\thread\sdl\CreateProcess(input_args input_pipe_stdio)
@@ -7144,19 +7144,19 @@ JobsLeft:
 
   **Реализация C:** [SDL_process.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fprocess%2FSDL_process.c&lang=ru#line-26)
 
-  Источник: [SDL_process.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_process.h#L66) · [SDL_process.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_process.h#L106)
+  Источник: [SDL_process.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_process.h&lang=ru#line-66) · [Адаптер LMX: os.lm2:12185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12185) · [SDL_process.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_process.h&lang=ru#line-106) · [Адаптер LMX: os.lm2:12185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12185)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fd0bfabb5834d5df).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CreateProcess](https://wiki.libsdl.org/SDL3/SDL_CreateProcess) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\CreateProcessWithProperties`](../../docs/core_catalog/bindings/os.lm2#L12011)
+- [`os\thread\CreateProcessWithProperties`](../../docs/core_catalog/bindings/os.lm2#L11969)
 
   Создайте новый процесс с указанными свойствами.
 
   **Результат:** вновь созданный и запущенный процесс или NULL, если процесс не удалось создать.
 
-  **Форма вызова [`SDL_CreateProcessWithProperties`](../../docs/core_catalog/bindings/os.lm2#L12011):**
+  **Форма вызова [`SDL_CreateProcessWithProperties`](../../docs/core_catalog/bindings/os.lm2#L11969):**
 
   ```lm2
   os\thread\sdl\CreateProcessWithProperties(input_props)
@@ -7201,17 +7201,17 @@ JobsLeft:
 
   **Реализация C:** [SDL_process.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fprocess%2FSDL_process.c&lang=ru#line-45)
 
-  Источник: [SDL_process.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_process.h#L158) · [SDL_process.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_process.h#L227)
+  Источник: [SDL_process.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_process.h&lang=ru#line-158) · [Адаптер LMX: os.lm2:11962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11962) · [SDL_process.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_process.h&lang=ru#line-227) · [Адаптер LMX: os.lm2:11962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11962)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_385ed41e633741d3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CreateProcessWithProperties](https://wiki.libsdl.org/SDL3/SDL_CreateProcessWithProperties) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\DestroyProcess`](../../docs/core_catalog/bindings/os.lm2#L12692)
+- [`os\thread\DestroyProcess`](../../docs/core_catalog/bindings/os.lm2#L12650)
 
   Уничтожить ранее созданный object процесса.
 
-  **Форма вызова [`SDL_DestroyProcess`](../../docs/core_catalog/bindings/os.lm2#L12692):**
+  **Форма вызова [`SDL_DestroyProcess`](../../docs/core_catalog/bindings/os.lm2#L12650):**
 
   ```lm2
   os\thread\sdl\DestroyProcess(input_process)
@@ -7234,19 +7234,19 @@ JobsLeft:
 
   **Реализация C:** [SDL_process.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fprocess%2FSDL_process.c&lang=ru#line-190)
 
-  Источник: [SDL_process.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_process.h#L416) · [SDL_process.h:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_process.h#L433)
+  Источник: [SDL_process.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_process.h&lang=ru#line-416) · [Адаптер LMX: os.lm2:12645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12645) · [SDL_process.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_process.h&lang=ru#line-433) · [Адаптер LMX: os.lm2:12645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12645)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d9d41927ec4d19a4).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_DestroyProcess](https://wiki.libsdl.org/SDL3/SDL_DestroyProcess) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\GetProcessInput`](../../docs/core_catalog/bindings/os.lm2#L12676)
+- [`os\thread\GetProcessInput`](../../docs/core_catalog/bindings/os.lm2#L12634)
 
   Получите SDL_IOStream, связанный со стандартным вводом процесса.
 
   **Результат:** input stream или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetProcessInput`](../../docs/core_catalog/bindings/os.lm2#L12676):**
+  **Форма вызова [`SDL_GetProcessInput`](../../docs/core_catalog/bindings/os.lm2#L12634):**
 
   ```lm2
   os\thread\sdl\GetProcessInput(input_process)
@@ -7271,19 +7271,19 @@ JobsLeft:
 
   **Реализация C:** [SDL_process.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fprocess%2FSDL_process.c&lang=ru#line-119)
 
-  Источник: [SDL_process.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_process.h#L310) · [SDL_process.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_process.h#L334)
+  Источник: [SDL_process.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_process.h&lang=ru#line-310) · [Адаптер LMX: os.lm2:12627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12627) · [SDL_process.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_process.h&lang=ru#line-334) · [Адаптер LMX: os.lm2:12627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12627)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fb04d02478c31de2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetProcessInput](https://wiki.libsdl.org/SDL3/SDL_GetProcessInput) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\GetProcessOutput`](../../docs/core_catalog/bindings/os.lm2#L12683)
+- [`os\thread\GetProcessOutput`](../../docs/core_catalog/bindings/os.lm2#L12641)
 
   Получите SDL_IOStream, связанный со стандартным выводом процесса.
 
   **Результат:** output stream или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetProcessOutput`](../../docs/core_catalog/bindings/os.lm2#L12683):**
+  **Форма вызова [`SDL_GetProcessOutput`](../../docs/core_catalog/bindings/os.lm2#L12641):**
 
   ```lm2
   os\thread\sdl\GetProcessOutput(input_process)
@@ -7308,19 +7308,19 @@ JobsLeft:
 
   **Реализация C:** [SDL_process.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fprocess%2FSDL_process.c&lang=ru#line-135)
 
-  Источник: [SDL_process.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_process.h#L336) · [SDL_process.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_process.h#L358)
+  Источник: [SDL_process.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_process.h&lang=ru#line-336) · [Адаптер LMX: os.lm2:12627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12627) · [SDL_process.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_process.h&lang=ru#line-358) · [Адаптер LMX: os.lm2:12627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12627)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2c62d9bd4545cea2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetProcessOutput](https://wiki.libsdl.org/SDL3/SDL_GetProcessOutput) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\GetProcessProperties`](../../docs/core_catalog/bindings/os.lm2#L12665)
+- [`os\thread\GetProcessProperties`](../../docs/core_catalog/bindings/os.lm2#L12623)
 
   Получите свойства, связанные с процессом.
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetProcessProperties`](../../docs/core_catalog/bindings/os.lm2#L12665):**
+  **Форма вызова [`SDL_GetProcessProperties`](../../docs/core_catalog/bindings/os.lm2#L12623):**
 
   ```lm2
   os\thread\sdl\GetProcessProperties(input_process)
@@ -7354,19 +7354,19 @@ JobsLeft:
 
   **Реализация C:** [SDL_process.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fprocess%2FSDL_process.c&lang=ru#line-82)
 
-  Источник: [SDL_process.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_process.h#L242) · [SDL_process.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_process.h#L271)
+  Источник: [SDL_process.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_process.h&lang=ru#line-242) · [Адаптер LMX: os.lm2:12616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12616) · [SDL_process.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_process.h&lang=ru#line-271) · [Адаптер LMX: os.lm2:12616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12616)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cd088d382b32750b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetProcessProperties](https://wiki.libsdl.org/SDL3/SDL_GetProcessProperties) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\KillProcess`](../../docs/core_catalog/bindings/os.lm2#L12375)
+- [`os\thread\KillProcess`](../../docs/core_catalog/bindings/os.lm2#L12333)
 
   Остановить процесс.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_KillProcess`](../../docs/core_catalog/bindings/os.lm2#L12375):**
+  **Форма вызова [`SDL_KillProcess`](../../docs/core_catalog/bindings/os.lm2#L12333):**
 
   ```lm2
   os\thread\sdl\KillProcess(input_process input_force)
@@ -7402,19 +7402,19 @@ JobsLeft:
 
   **Реализация C:** [SDL_process.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fprocess%2FSDL_process.c&lang=ru#line-151)
 
-  Источник: [SDL_process.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_process.h#L360) · [SDL_process.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_process.h#L381)
+  Источник: [SDL_process.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_process.h&lang=ru#line-360) · [Адаптер LMX: os.lm2:12322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12322) · [SDL_process.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_process.h&lang=ru#line-381) · [Адаптер LMX: os.lm2:12322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12322)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3e3ff47f2a17bf3c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_KillProcess](https://wiki.libsdl.org/SDL3/SDL_KillProcess) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\ReadProcess`](../../docs/core_catalog/bindings/os.lm2#L12407)
+- [`os\thread\ReadProcess`](../../docs/core_catalog/bindings/os.lm2#L12365)
 
   Прочитайте весь вывод процесса.
 
   **Результат:** данные или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadProcess`](../../docs/core_catalog/bindings/os.lm2#L12407):**
+  **Форма вызова [`SDL_ReadProcess`](../../docs/core_catalog/bindings/os.lm2#L12365):**
 
   ```lm2
   os\thread\sdl\ReadProcess(input_process input_datasize input_exitcode)
@@ -7441,17 +7441,17 @@ JobsLeft:
 
   **Реализация C:** [SDL_process.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fprocess%2FSDL_process.c&lang=ru#line-90)
 
-  Источник: [SDL_process.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_process.h#L279) · [SDL_process.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_process.h#L308)
+  Источник: [SDL_process.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_process.h&lang=ru#line-279) · [Адаптер LMX: os.lm2:12354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12354) · [SDL_process.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_process.h&lang=ru#line-308) · [Адаптер LMX: os.lm2:12354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12354)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d762e8cbef3fd974).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_ReadProcess](https://wiki.libsdl.org/SDL3/SDL_ReadProcess) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\thread\pool_note_subprocess`](../../docs/core_catalog/bindings/os.lm2#L8784)
+- [`os\thread\pool_note_subprocess`](../../docs/core_catalog/bindings/os.lm2#L8743)
 
   Зарегистрируйте процесс, который будет завершен при выходе из строя пула.
 
-  **Форма вызова [`apr_pool_note_subprocess`](../../docs/core_catalog/bindings/os.lm2#L8784):**
+  **Форма вызова [`apr_pool_note_subprocess`](../../docs/core_catalog/bindings/os.lm2#L8743):**
 
   ```lm2
   os\thread\apr\pool_note_subprocess(input_a input_proc input_how)
@@ -7459,17 +7459,17 @@ JobsLeft:
 
   **Реализация C:** [apr_pools.c:2729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2729)
 
-  Источник: [apr_thread_proc.h:787](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L787) · [apr_thread_proc.h:800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L800)
+  Источник: [apr_thread_proc.h:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-787) · [Адаптер LMX: os.lm2:8731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8731) · [apr_thread_proc.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-800) · [Адаптер LMX: os.lm2:8731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8731)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_64768c8245805e25).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_create`](../../docs/core_catalog/bindings/os.lm2#L8845)
+- [`os\thread\proc_create`](../../docs/core_catalog/bindings/os.lm2#L8804)
 
   Создайте новый процесс и выполните новую программу внутри этого процесса.
 
-  **Форма вызова [`apr_proc_create`](../../docs/core_catalog/bindings/os.lm2#L8845):**
+  **Форма вызова [`apr_proc_create`](../../docs/core_catalog/bindings/os.lm2#L8804):**
 
   ```lm2
   os\thread\apr\proc_create(input_new_proc input_progname input_args input_env input_attr input_pool)
@@ -7493,17 +7493,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_thread_proc.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L607) · [apr_thread_proc.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L623)
+  Источник: [apr_thread_proc.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-607) · [Адаптер LMX: os.lm2:8785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8785) · [apr_thread_proc.h:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-623) · [Адаптер LMX: os.lm2:8785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8785)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_8082b29d759e385d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_detach`](../../docs/core_catalog/bindings/os.lm2#L8641)
+- [`os\thread\proc_detach`](../../docs/core_catalog/bindings/os.lm2#L8600)
 
   Отсоедините процесс от управляющего терминала.
 
-  **Форма вызова [`apr_proc_detach`](../../docs/core_catalog/bindings/os.lm2#L8641):**
+  **Форма вызова [`apr_proc_detach`](../../docs/core_catalog/bindings/os.lm2#L8600):**
 
   ```lm2
   os\thread\apr\proc_detach(input_daemonize)
@@ -7511,17 +7511,17 @@ JobsLeft:
 
   **Реализация C — варианты исходников:** [netware/procsup.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fprocsup.c&lang=ru#line-19) · [os2/proc.c:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fproc.c&lang=ru#line-648) · [unix/procsup.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fprocsup.c&lang=ru#line-19) · [win32/proc.c:1147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fproc.c&lang=ru#line-1147)
 
-  Источник: [apr_thread_proc.h:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L695) · [apr_thread_proc.h:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L701)
+  Источник: [apr_thread_proc.h:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-695) · [Адаптер LMX: os.lm2:8593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8593) · [apr_thread_proc.h:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-701) · [Адаптер LMX: os.lm2:8593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8593)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_6393b7e1c6aa72b4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_fork`](../../docs/core_catalog/bindings/os.lm2#L8888)
+- [`os\thread\proc_fork`](../../docs/core_catalog/bindings/os.lm2#L8847)
 
   На данный момент это единственный непереносимый вызов в APR. Это выполняет стандартную вилку Unix. возвращает APR_INCHILD для дочернего элемента и APR_INPARENT для родительского элемента или ошибку.
 
-  **Форма вызова [`apr_proc_fork`](../../docs/core_catalog/bindings/os.lm2#L8888):**
+  **Форма вызова [`apr_proc_fork`](../../docs/core_catalog/bindings/os.lm2#L8847):**
 
   ```lm2
   os\thread\apr\proc_fork(input_proc input_cont)
@@ -7529,17 +7529,17 @@ JobsLeft:
 
   **Реализация C — варианты исходников:** [beos/proc.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fproc.c&lang=ru#line-133) · [netware/proc.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fproc.c&lang=ru#line-221) · [os2/proc.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fproc.c&lang=ru#line-222) · [unix/proc.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fproc.c&lang=ru#line-219)
 
-  Источник: [apr_thread_proc.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L596) · [apr_thread_proc.h:604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L604)
+  Источник: [apr_thread_proc.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-596) · [Адаптер LMX: os.lm2:8838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8838) · [apr_thread_proc.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-604) · [Адаптер LMX: os.lm2:8838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8838)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_abfc3e230f98aaba).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_kill`](../../docs/core_catalog/bindings/os.lm2#L8858)
+- [`os\thread\proc_kill`](../../docs/core_catalog/bindings/os.lm2#L8817)
 
   Завершить процесс.
 
-  **Форма вызова [`apr_proc_kill`](../../docs/core_catalog/bindings/os.lm2#L8858):**
+  **Форма вызова [`apr_proc_kill`](../../docs/core_catalog/bindings/os.lm2#L8817):**
 
   ```lm2
   os\thread\apr\proc_kill(input_proc input_sig)
@@ -7547,17 +7547,17 @@ JobsLeft:
 
   **Реализация C — варианты исходников:** [netware/signals.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fsignals.c&lang=ru#line-28) · [unix/signals.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fsignals.c&lang=ru#line-35) · [win32/signals.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fsignals.c&lang=ru#line-36)
 
-  Источник: [apr_thread_proc.h:780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L780) · [apr_thread_proc.h:785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L785)
+  Источник: [apr_thread_proc.h:780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-780) · [Адаптер LMX: os.lm2:8809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8809) · [apr_thread_proc.h:785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-785) · [Адаптер LMX: os.lm2:8809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8809)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2bdce5611f79d8a4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_other_child_alert`](../../docs/core_catalog/bindings/os.lm2#L8874)
+- [`os\thread\proc_other_child_alert`](../../docs/core_catalog/bindings/os.lm2#L8833)
 
   Сообщите callback обслуживания зарегистрированного другого дочернего процесса о том, что приложение обнаружило событие, например смерть. Пример кода, использующего такое поведение;
 
-  **Форма вызова [`apr_proc_other_child_alert`](../../docs/core_catalog/bindings/os.lm2#L8874):**
+  **Форма вызова [`apr_proc_other_child_alert`](../../docs/core_catalog/bindings/os.lm2#L8833):**
 
   ```lm2
   os\thread\apr\proc_other_child_alert(input_proc input_reason input_status)
@@ -7572,17 +7572,17 @@ JobsLeft:
 
   **Реализация C — варианты исходников:** [otherchild.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fotherchild.c&lang=ru#line-103) · [otherchild.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fotherchild.c&lang=ru#line-203)
 
-  Источник: [apr_thread_proc.h:738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L738) · [apr_thread_proc.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L758)
+  Источник: [apr_thread_proc.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-738) · [Адаптер LMX: os.lm2:8822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8822) · [apr_thread_proc.h:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-758) · [Адаптер LMX: os.lm2:8822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8822)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a0f99c20c20ebb3f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_other_child_refresh`](../../docs/core_catalog/bindings/os.lm2#L8767)
+- [`os\thread\proc_other_child_refresh`](../../docs/core_catalog/bindings/os.lm2#L8726)
 
   Протестируйте один конкретный другой дочерний процесс и вызовите callback обслуживания с соответствующим кодом причины, если он все еще работает, или с соответствующим кодом причины, если процесс больше не работоспособен.
 
-  **Форма вызова [`apr_proc_other_child_refresh`](../../docs/core_catalog/bindings/os.lm2#L8767):**
+  **Форма вызова [`apr_proc_other_child_refresh`](../../docs/core_catalog/bindings/os.lm2#L8726):**
 
   ```lm2
   os\thread\apr\proc_other_child_refresh(input_ocr input_reason)
@@ -7590,17 +7590,17 @@ JobsLeft:
 
   **Реализация C — варианты исходников:** [otherchild.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fotherchild.c&lang=ru#line-121) · [otherchild.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fotherchild.c&lang=ru#line-210)
 
-  Источник: [apr_thread_proc.h:762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L762) · [apr_thread_proc.h:769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L769)
+  Источник: [apr_thread_proc.h:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-762) · [Адаптер LMX: os.lm2:8718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8718) · [apr_thread_proc.h:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-769) · [Адаптер LMX: os.lm2:8718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8718)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b8a86d42524ca2eb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_other_child_refresh_all`](../../docs/core_catalog/bindings/os.lm2#L8651)
+- [`os\thread\proc_other_child_refresh_all`](../../docs/core_catalog/bindings/os.lm2#L8610)
 
   Протестируйте все зарегистрированные другие дочерние процессы и вызовите callback обслуживания с соответствующим кодом причины, если он все еще работает, или соответствующим кодом причины, если процесс больше не работоспособен.
 
-  **Форма вызова [`apr_proc_other_child_refresh_all`](../../docs/core_catalog/bindings/os.lm2#L8651):**
+  **Форма вызова [`apr_proc_other_child_refresh_all`](../../docs/core_catalog/bindings/os.lm2#L8610):**
 
   ```lm2
   os\thread\apr\proc_other_child_refresh_all(input_reason)
@@ -7608,17 +7608,17 @@ JobsLeft:
 
   **Реализация C — варианты исходников:** [otherchild.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fotherchild.c&lang=ru#line-179) · [otherchild.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fotherchild.c&lang=ru#line-216)
 
-  Источник: [apr_thread_proc.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L772) · [apr_thread_proc.h:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L778)
+  Источник: [apr_thread_proc.h:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-772) · [Адаптер LMX: os.lm2:8604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8604) · [apr_thread_proc.h:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-778) · [Адаптер LMX: os.lm2:8604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8604)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2bdb404b47081028).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_other_child_register`](../../docs/core_catalog/bindings/os.lm2#L8821)
+- [`os\thread\proc_other_child_register`](../../docs/core_catalog/bindings/os.lm2#L8780)
 
   Зарегистрируйте other_child — дочерний элемент, связанный с зарегистрированным callback обслуживания. Этот callback вызывается, когда процесс умирает, отключается или исчезает. write_fd дублирует stream proc->out, он действительно избыточен и должен быть заменен в APR 1.0 API  битовым флагом того, какие handle proc->in/out/err должны быть проверены на работоспособность. ни одна платформа в настоящее время не проверяет работоспособность каналов.
 
-  **Форма вызова [`apr_proc_other_child_register`](../../docs/core_catalog/bindings/os.lm2#L8821):**
+  **Форма вызова [`apr_proc_other_child_register`](../../docs/core_catalog/bindings/os.lm2#L8780):**
 
   ```lm2
   os\thread\apr\proc_other_child_register(input_proc input_maintenance input_data input_write_fd input_p)
@@ -7626,17 +7626,17 @@ JobsLeft:
 
   **Реализация C — варианты исходников:** [otherchild.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fotherchild.c&lang=ru#line-55) · [otherchild.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fotherchild.c&lang=ru#line-191)
 
-  Источник: [apr_thread_proc.h:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L703) · [apr_thread_proc.h:720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L720)
+  Источник: [apr_thread_proc.h:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-703) · [Адаптер LMX: os.lm2:8762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8762) · [apr_thread_proc.h:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-720) · [Адаптер LMX: os.lm2:8762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8762)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9e25d0cf0feb594e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_other_child_unregister`](../../docs/core_catalog/bindings/os.lm2#L9697)
+- [`os\thread\proc_other_child_unregister`](../../docs/core_catalog/bindings/os.lm2#L9656)
 
   Прекратите наблюдать за указанным другим ребенком.
 
-  **Форма вызова [`apr_proc_other_child_unregister`](../../docs/core_catalog/bindings/os.lm2#L9697):**
+  **Форма вызова [`apr_proc_other_child_unregister`](../../docs/core_catalog/bindings/os.lm2#L9656):**
 
   ```lm2
   os\thread\apr\proc_other_child_unregister(input_data)
@@ -7651,17 +7651,17 @@ JobsLeft:
 
   **Реализация C — варианты исходников:** [otherchild.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fotherchild.c&lang=ru#line-86) · [otherchild.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fotherchild.c&lang=ru#line-198)
 
-  Источник: [apr_thread_proc.h:727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L727) · [apr_thread_proc.h:736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L736)
+  Источник: [apr_thread_proc.h:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-727) · [Адаптер LMX: os.lm2:9651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9651) · [apr_thread_proc.h:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-736) · [Адаптер LMX: os.lm2:9651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9651)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_6e5a622c84fbf213).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_wait`](../../docs/core_catalog/bindings/os.lm2#L8910)
+- [`os\thread\proc_wait`](../../docs/core_catalog/bindings/os.lm2#L8869)
 
   Подождите, пока дочерний процесс завершится. Статус дочернего процесса указан в коде возврата этого процесса. Это один из:
 
-  **Форма вызова [`apr_proc_wait`](../../docs/core_catalog/bindings/os.lm2#L8910):**
+  **Форма вызова [`apr_proc_wait`](../../docs/core_catalog/bindings/os.lm2#L8869):**
 
   ```lm2
   os\thread\apr\proc_wait(input_proc input_exitcode input_exitwhy input_waithow)
@@ -7686,17 +7686,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_thread_proc.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L630) · [apr_thread_proc.h:656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L656)
+  Источник: [apr_thread_proc.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-630) · [Адаптер LMX: os.lm2:8852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8852) · [apr_thread_proc.h:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-656) · [Адаптер LMX: os.lm2:8852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8852)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d68365ba7ac6d9cc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_wait_all_procs`](../../docs/core_catalog/bindings/os.lm2#L8935)
+- [`os\thread\proc_wait_all_procs`](../../docs/core_catalog/bindings/os.lm2#L8894)
 
   Подождите, пока любой текущий дочерний процесс завершится, и верните информацию об этом дочернем процессе. Передача proc как *proc, а не **proc была странным выбором для некоторых платформ... к этому следует вернуться в 1.0.
 
-  **Форма вызова [`apr_proc_wait_all_procs`](../../docs/core_catalog/bindings/os.lm2#L8935):**
+  **Форма вызова [`apr_proc_wait_all_procs`](../../docs/core_catalog/bindings/os.lm2#L8894):**
 
   ```lm2
   os\thread\apr\proc_wait_all_procs(input_proc input_exitcode input_exitwhy input_waithow input_p)
@@ -7713,17 +7713,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_thread_proc.h:660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L660) · [apr_thread_proc.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L686)
+  Источник: [apr_thread_proc.h:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-660) · [Адаптер LMX: os.lm2:8874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8874) · [apr_thread_proc.h:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-686) · [Адаптер LMX: os.lm2:8874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8874)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_98595f99f92a2c81).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\procattr_addrspace_set`](../../docs/core_catalog/bindings/os.lm2#L8964)
+- [`os\thread\procattr_addrspace_set`](../../docs/core_catalog/bindings/os.lm2#L8923)
 
   Определите, должен ли дочерний элемент начинать работу в собственном address space или использовать текущее address space своего родителя.
 
-  **Форма вызова [`apr_procattr_addrspace_set`](../../docs/core_catalog/bindings/os.lm2#L8964):**
+  **Форма вызова [`apr_procattr_addrspace_set`](../../docs/core_catalog/bindings/os.lm2#L8923):**
 
   ```lm2
   os\thread\apr\procattr_addrspace_set(input_attr input_addrspace)
@@ -7740,17 +7740,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_thread_proc.h:552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L552) · [apr_thread_proc.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L559)
+  Источник: [apr_thread_proc.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-552) · [Адаптер LMX: os.lm2:8914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8914) · [apr_thread_proc.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-559) · [Адаптер LMX: os.lm2:8914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8914)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c5a55bd9366b6a6a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\procattr_child_err_set`](../../docs/core_catalog/bindings/os.lm2#L9484)
+- [`os\thread\procattr_child_err_set`](../../docs/core_catalog/bindings/os.lm2#L9443)
 
   Установите для значений child_err и parent_err существующие значения apr_file_t. Это не обязательная function инициализатора. Это полезно, если вы уже открыли канал (или несколько файлов), который хотите использовать, возможно, постоянно при нескольких вызовах процесса, например файл журнала. Обратите внимание, что вызов этой function с двумя файлами NULL на некоторых платформах создает канал APR_FULL_BLOCK, но такое поведение не является переносимым и не поддерживается. Вместо этого для простых труб см. apr_procattr_io_set.
 
-  **Форма вызова [`apr_procattr_child_err_set`](../../docs/core_catalog/bindings/os.lm2#L9484):**
+  **Форма вызова [`apr_procattr_child_err_set`](../../docs/core_catalog/bindings/os.lm2#L9443):**
 
   ```lm2
   os\thread\apr\procattr_child_err_set(input_attr input_child_err input_parent_err)
@@ -7767,17 +7767,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_thread_proc.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L456) · [apr_thread_proc.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L469)
+  Источник: [apr_thread_proc.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-456) · [Адаптер LMX: os.lm2:9430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9430) · [apr_thread_proc.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-469) · [Адаптер LMX: os.lm2:9430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9430)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_74302cb3fcc9cad2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\procattr_child_errfn_set`](../../docs/core_catalog/bindings/os.lm2#L9082)
+- [`os\thread\procattr_child_errfn_set`](../../docs/core_catalog/bindings/os.lm2#L9041)
 
   Укажите function ошибки, которая будет вызываться в дочернем процессе, если APR обнаружит ошибку в дочернем процессе перед запуском указанной программы. В настоящее время он будет вызываться только из apr_proc_create() на платформах, где используется fork(). Он никогда не будет вызываться на других платформах, на этих платформах apr_proc_create() вернет ошибку в родительском процессе, а не вызовет callback в теперь разветвленном дочернем процессе.
 
-  **Форма вызова [`apr_procattr_child_errfn_set`](../../docs/core_catalog/bindings/os.lm2#L9082):**
+  **Форма вызова [`apr_procattr_child_errfn_set`](../../docs/core_catalog/bindings/os.lm2#L9041):**
 
   ```lm2
   os\thread\apr\procattr_child_errfn_set(input_attr input_errfn)
@@ -7794,17 +7794,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_thread_proc.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L523) · [apr_thread_proc.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L534)
+  Источник: [apr_thread_proc.h:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-523) · [Адаптер LMX: os.lm2:9030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9030) · [apr_thread_proc.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-534) · [Адаптер LMX: os.lm2:9030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9030)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_49dc93b444814606).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\procattr_child_in_set`](../../docs/core_catalog/bindings/os.lm2#L9501)
+- [`os\thread\procattr_child_in_set`](../../docs/core_catalog/bindings/os.lm2#L9460)
 
   Установите для значений child_in и/или parent_in существующие значения apr_file_t.
 
-  **Форма вызова [`apr_procattr_child_in_set`](../../docs/core_catalog/bindings/os.lm2#L9501):**
+  **Форма вызова [`apr_procattr_child_in_set`](../../docs/core_catalog/bindings/os.lm2#L9460):**
 
   ```lm2
   os\thread\apr\procattr_child_in_set(input_attr input_child_in input_parent_in)
@@ -7828,17 +7828,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_thread_proc.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L420) · [apr_thread_proc.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L435)
+  Источник: [apr_thread_proc.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-420) · [Адаптер LMX: os.lm2:9447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9447) · [apr_thread_proc.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-435) · [Адаптер LMX: os.lm2:9447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9447)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_aaa739b070aad5d0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\procattr_child_out_set`](../../docs/core_catalog/bindings/os.lm2#L9518)
+- [`os\thread\procattr_child_out_set`](../../docs/core_catalog/bindings/os.lm2#L9477)
 
   Установите для значений child_out и parent_out существующие значения apr_file_t. Это не обязательная function инициализатора. Это полезно, если вы уже открыли канал (или несколько файлов), который хотите использовать, возможно, постоянно при нескольких вызовах процесса, например файл журнала. Обратите внимание, что вызов этой function с двумя файлами NULL на некоторых платформах создает канал APR_FULL_BLOCK, но такое поведение не является переносимым и не поддерживается. Вместо этого для простых труб см. apr_procattr_io_set.
 
-  **Форма вызова [`apr_procattr_child_out_set`](../../docs/core_catalog/bindings/os.lm2#L9518):**
+  **Форма вызова [`apr_procattr_child_out_set`](../../docs/core_catalog/bindings/os.lm2#L9477):**
 
   ```lm2
   os\thread\apr\procattr_child_out_set(input_attr input_child_out input_parent_out)
@@ -7855,17 +7855,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_thread_proc.h:439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L439) · [apr_thread_proc.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L452)
+  Источник: [apr_thread_proc.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-439) · [Адаптер LMX: os.lm2:9464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9464) · [apr_thread_proc.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-452) · [Адаптер LMX: os.lm2:9464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9464)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0a5385c48d26640d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\procattr_cmdtype_set`](../../docs/core_catalog/bindings/os.lm2#L8950)
+- [`os\thread\procattr_cmdtype_set`](../../docs/core_catalog/bindings/os.lm2#L8909)
 
   Установите type команды, которую будет вызывать дочерний процесс.
 
-  **Форма вызова [`apr_procattr_cmdtype_set`](../../docs/core_catalog/bindings/os.lm2#L8950):**
+  **Форма вызова [`apr_procattr_cmdtype_set`](../../docs/core_catalog/bindings/os.lm2#L8909):**
 
   ```lm2
   os\thread\apr\procattr_cmdtype_set(input_attr input_cmd)
@@ -7882,17 +7882,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_thread_proc.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L483) · [apr_thread_proc.h:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L494)
+  Источник: [apr_thread_proc.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-483) · [Адаптер LMX: os.lm2:8899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8899) · [apr_thread_proc.h:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-494) · [Адаптер LMX: os.lm2:8899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8899)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_269e91fef18b4dbb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\procattr_create`](../../docs/core_catalog/bindings/os.lm2#L9363)
+- [`os\thread\procattr_create`](../../docs/core_catalog/bindings/os.lm2#L9322)
 
   Создайте и инициализируйте новую переменную procattr.
 
-  **Форма вызова [`apr_procattr_create`](../../docs/core_catalog/bindings/os.lm2#L9363):**
+  **Форма вызова [`apr_procattr_create`](../../docs/core_catalog/bindings/os.lm2#L9322):**
 
   ```lm2
   os\thread\apr\procattr_create(input_new_attr input_cont)
@@ -7909,17 +7909,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_thread_proc.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L394) · [apr_thread_proc.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L399)
+  Источник: [apr_thread_proc.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-394) · [Адаптер LMX: os.lm2:9314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9314) · [apr_thread_proc.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-399) · [Адаптер LMX: os.lm2:9314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9314)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_73c23d7931ea7f08).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\procattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L8992)
+- [`os\thread\procattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L8951)
 
   Определите, следует ли ребенку начинать в отсоединенном состоянии.
 
-  **Форма вызова [`apr_procattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L8992):**
+  **Форма вызова [`apr_procattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L8951):**
 
   ```lm2
   os\thread\apr\procattr_detach_set(input_attr input_detach)
@@ -7936,17 +7936,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_thread_proc.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L497) · [apr_thread_proc.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L502)
+  Источник: [apr_thread_proc.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-497) · [Адаптер LMX: os.lm2:8943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8943) · [apr_thread_proc.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-502) · [Адаптер LMX: os.lm2:8943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8943)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_04d669c849cce5ce).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\procattr_dir_set`](../../docs/core_catalog/bindings/os.lm2#L9038)
+- [`os\thread\procattr_dir_set`](../../docs/core_catalog/bindings/os.lm2#L8997)
 
   Установите, в каком каталоге должен начать выполнение дочерний процесс.
 
-  **Форма вызова [`apr_procattr_dir_set`](../../docs/core_catalog/bindings/os.lm2#L9038):**
+  **Форма вызова [`apr_procattr_dir_set`](../../docs/core_catalog/bindings/os.lm2#L8997):**
 
   ```lm2
   os\thread\apr\procattr_dir_set(input_attr input_dir)
@@ -7963,17 +7963,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_thread_proc.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L473) · [apr_thread_proc.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L480)
+  Источник: [apr_thread_proc.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-473) · [Адаптер LMX: os.lm2:8988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8988) · [apr_thread_proc.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-480) · [Адаптер LMX: os.lm2:8988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8988)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a599a995339db2c0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\procattr_error_check_set`](../../docs/core_catalog/bindings/os.lm2#L8980)
+- [`os\thread\procattr_error_check_set`](../../docs/core_catalog/bindings/os.lm2#L8939)
 
   Укажите, что apr_proc_create() должен делать все возможное, чтобы сообщать об ошибках вызывающей стороне apr_proc_create(), а не выяснять это у дочернего процесса. Этот flag влияет только на apr_proc_create() на платформах, где используется fork(). Это приводит к дополнительным издержкам в вызывающем процессе, но может помочь приложению более корректно обрабатывать такие ошибки.
 
-  **Форма вызова [`apr_procattr_error_check_set`](../../docs/core_catalog/bindings/os.lm2#L8980):**
+  **Форма вызова [`apr_procattr_error_check_set`](../../docs/core_catalog/bindings/os.lm2#L8939):**
 
   ```lm2
   os\thread\apr\procattr_error_check_set(input_attr input_chk)
@@ -7990,17 +7990,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_thread_proc.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L537) · [apr_thread_proc.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L549)
+  Источник: [apr_thread_proc.h:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-537) · [Адаптер LMX: os.lm2:8927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8927) · [apr_thread_proc.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-549) · [Адаптер LMX: os.lm2:8927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8927)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5f97ecd763560aac).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\procattr_group_set`](../../docs/core_catalog/bindings/os.lm2#L9050)
+- [`os\thread\procattr_group_set`](../../docs/core_catalog/bindings/os.lm2#L9009)
 
   Установите группу, используемую для запуска процесса
 
-  **Форма вызова [`apr_procattr_group_set`](../../docs/core_catalog/bindings/os.lm2#L9050):**
+  **Форма вызова [`apr_procattr_group_set`](../../docs/core_catalog/bindings/os.lm2#L9009):**
 
   ```lm2
   os\thread\apr\procattr_group_set(input_attr input_groupname)
@@ -8017,17 +8017,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_thread_proc.h:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L574) · [apr_thread_proc.h:579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L579)
+  Источник: [apr_thread_proc.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-574) · [Адаптер LMX: os.lm2:9001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9001) · [apr_thread_proc.h:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-579) · [Адаптер LMX: os.lm2:9001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9001)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_929599908ab0d436).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\procattr_io_set`](../../docs/core_catalog/bindings/os.lm2#L9009)
+- [`os\thread\procattr_io_set`](../../docs/core_catalog/bindings/os.lm2#L8968)
 
   Определите, должны ли какие-либо из stdin, stdout или stderr быть связаны с каналами при запуске дочернего процесса.
 
-  **Форма вызова [`apr_procattr_io_set`](../../docs/core_catalog/bindings/os.lm2#L9009):**
+  **Форма вызова [`apr_procattr_io_set`](../../docs/core_catalog/bindings/os.lm2#L8968):**
 
   ```lm2
   os\thread\apr\procattr_io_set(input_attr input_in input_out input_err)
@@ -8051,17 +8051,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_thread_proc.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L402) · [apr_thread_proc.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L416)
+  Источник: [apr_thread_proc.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-402) · [Адаптер LMX: os.lm2:8956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8956) · [apr_thread_proc.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-416) · [Адаптер LMX: os.lm2:8956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8956)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2aca5ad89811b014).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\procattr_limit_set`](../../docs/core_catalog/bindings/os.lm2#L9024)
+- [`os\thread\procattr_limit_set`](../../docs/core_catalog/bindings/os.lm2#L8983)
 
   Установите ограничения использования ресурсов при запуске нового процесса.
 
-  **Форма вызова [`apr_procattr_limit_set`](../../docs/core_catalog/bindings/os.lm2#L9024):**
+  **Форма вызова [`apr_procattr_limit_set`](../../docs/core_catalog/bindings/os.lm2#L8983):**
 
   ```lm2
   os\thread\apr\procattr_limit_set(input_attr input_what input_limit)
@@ -8069,17 +8069,17 @@ JobsLeft:
 
   **Реализация C — варианты исходников:** [beos/proc.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fproc.c&lang=ru#line-429) · [netware/proc.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fproc.c&lang=ru#line-452) · [unix/proc.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fproc.c&lang=ru#line-681)
 
-  Источник: [apr_thread_proc.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L506) · [apr_thread_proc.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L518)
+  Источник: [apr_thread_proc.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-506) · [Адаптер LMX: os.lm2:8973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8973) · [apr_thread_proc.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-518) · [Адаптер LMX: os.lm2:8973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8973)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7dfe5d7c867548fd).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\procattr_perms_set_register`](../../docs/core_catalog/bindings/os.lm2#L9099)
+- [`os\thread\procattr_perms_set_register`](../../docs/core_catalog/bindings/os.lm2#L9058)
 
   Регистрация function установки разрешений
 
-  **Форма вызова [`apr_procattr_perms_set_register`](../../docs/core_catalog/bindings/os.lm2#L9099):**
+  **Форма вызова [`apr_procattr_perms_set_register`](../../docs/core_catalog/bindings/os.lm2#L9058):**
 
   ```lm2
   os\thread\apr\procattr_perms_set_register(input_attr input_perms_set_fn input_data input_perms)
@@ -8096,17 +8096,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_thread_proc.h:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L583) · [apr_thread_proc.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L590)
+  Источник: [apr_thread_proc.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-583) · [Адаптер LMX: os.lm2:9046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9046) · [apr_thread_proc.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-590) · [Адаптер LMX: os.lm2:9046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9046)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fdfc8af80a29aed3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\procattr_user_set`](../../docs/core_catalog/bindings/os.lm2#L9066)
+- [`os\thread\procattr_user_set`](../../docs/core_catalog/bindings/os.lm2#L9025)
 
   Установите имя пользователя, используемое для запуска процесса
 
-  **Форма вызова [`apr_procattr_user_set`](../../docs/core_catalog/bindings/os.lm2#L9066):**
+  **Форма вызова [`apr_procattr_user_set`](../../docs/core_catalog/bindings/os.lm2#L9025):**
 
   ```lm2
   os\thread\apr\procattr_user_set(input_attr input_username input_password)
@@ -8123,17 +8123,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_thread_proc.h:562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L562) · [apr_thread_proc.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_thread_proc.h#L570)
+  Источник: [apr_thread_proc.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-562) · [Адаптер LMX: os.lm2:9014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9014) · [apr_thread_proc.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=ru#line-570) · [Адаптер LMX: os.lm2:9014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9014)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_6b2dc9fc33ec48df).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L9350)
+- [`os\thread\proc_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L9309)
 
   Повторно откройте mutex в дочернем процессе. Эту function необходимо вызывать для обеспечения переносимости, даже если базовый механизм lock этого не требует.
 
-  **Форма вызова [`apr_proc_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L9350):**
+  **Форма вызова [`apr_proc_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L9309):**
 
   ```lm2
   os\thread\apr\proc_mutex_child_init(input_mutex input_fname input_pool)
@@ -8150,17 +8150,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_proc_mutex.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L87) · [apr_proc_mutex.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L98)
+  Источник: [apr_proc_mutex.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-87) · [Адаптер LMX: os.lm2:9296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9296) · [apr_proc_mutex.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-98) · [Адаптер LMX: os.lm2:9296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9296)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a228df205062c310).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_mutex_cleanup`](../../docs/core_catalog/bindings/os.lm2#L9707)
+- [`os\thread\proc_mutex_cleanup`](../../docs/core_catalog/bindings/os.lm2#L9666)
 
   Уничтожьте mutex и освободите memory, связанную с lock.
 
-  **Форма вызова [`apr_proc_mutex_cleanup`](../../docs/core_catalog/bindings/os.lm2#L9707):**
+  **Форма вызова [`apr_proc_mutex_cleanup`](../../docs/core_catalog/bindings/os.lm2#L9666):**
 
   ```lm2
   os\thread\apr\proc_mutex_cleanup(input_mutex)
@@ -8184,17 +8184,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_proc_mutex.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L141) · [apr_proc_mutex.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L147)
+  Источник: [apr_proc_mutex.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-141) · [Адаптер LMX: os.lm2:9660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9660) · [apr_proc_mutex.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-147) · [Адаптер LMX: os.lm2:9660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9660)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4dac23351169cce9).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9332)
+- [`os\thread\proc_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9291)
 
   Создайте и инициализируйте mutex, который можно использовать для синхронизации процессов.
 
-  **Форма вызова [`apr_proc_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9332):**
+  **Форма вызова [`apr_proc_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9291):**
 
   ```lm2
   os\thread\apr\proc_mutex_create(input_mutex input_fname input_mech input_pool)
@@ -8219,17 +8219,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_proc_mutex.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L61) · [apr_proc_mutex.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L82)
+  Источник: [apr_proc_mutex.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-61) · [Адаптер LMX: os.lm2:9276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9276) · [apr_proc_mutex.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-82) · [Адаптер LMX: os.lm2:9276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9276)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c08bfc73b1d4dd26).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_mutex_defname`](../../docs/core_catalog/bindings/os.lm2#L9679)
+- [`os\thread\proc_mutex_defname`](../../docs/core_catalog/bindings/os.lm2#L9638)
 
   Отображение имени mutex по умолчанию: APR_LOCK_DEFAULT.
 
-  **Форма вызова [`apr_proc_mutex_defname`](../../docs/core_catalog/bindings/os.lm2#L9679):**
+  **Форма вызова [`apr_proc_mutex_defname`](../../docs/core_catalog/bindings/os.lm2#L9638):**
 
   ```lm2
   os\thread\apr\proc_mutex_defname()
@@ -8246,17 +8246,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_proc_mutex.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L170) · [apr_proc_mutex.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L173)
+  Источник: [apr_proc_mutex.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-170) · [Адаптер LMX: os.lm2:9632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9632) · [apr_proc_mutex.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-173) · [Адаптер LMX: os.lm2:9632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9632)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0d736cb8fc874bcc).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9809)
+- [`os\thread\proc_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9769)
 
   Уничтожьте mutex и освободите memory, связанную с lock.
 
-  **Форма вызова [`apr_proc_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9809):**
+  **Форма вызова [`apr_proc_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9769):**
 
   ```lm2
   os\thread\apr\proc_mutex_destroy(input_mutex)
@@ -8273,17 +8273,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_proc_mutex.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L135) · [apr_proc_mutex.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L139)
+  Источник: [apr_proc_mutex.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-135) · [Адаптер LMX: os.lm2:9763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9763) · [apr_proc_mutex.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-139) · [Адаптер LMX: os.lm2:9763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9763)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5183c36b875fc808).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9816)
+- [`os\thread\proc_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9776)
 
   Получите lock для данного mutex. Если mutex уже заблокирован, текущий thread будет переведен в режим сна до тех пор, пока lock не станет доступной.
 
-  **Форма вызова [`apr_proc_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9816):**
+  **Форма вызова [`apr_proc_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9776):**
 
   ```lm2
   os\thread\apr\proc_mutex_lock(input_mutex)
@@ -8300,17 +8300,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_proc_mutex.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L102) · [apr_proc_mutex.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L107)
+  Источник: [apr_proc_mutex.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-102) · [Адаптер LMX: os.lm2:9763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9763) · [apr_proc_mutex.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-107) · [Адаптер LMX: os.lm2:9763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9763)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f3b484c45f5f183c).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L9840)
+- [`os\thread\proc_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L9801)
 
   Возвращает имя файла lock для mutex или NULL, если mutex не использует файл lock.
 
-  **Форма вызова [`apr_proc_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L9840):**
+  **Форма вызова [`apr_proc_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L9801):**
 
   ```lm2
   os\thread\apr\proc_mutex_lockfile(input_mutex)
@@ -8327,17 +8327,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_proc_mutex.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L149) · [apr_proc_mutex.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L154)
+  Источник: [apr_proc_mutex.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-149) · [Адаптер LMX: os.lm2:9794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9794) · [apr_proc_mutex.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-154) · [Адаптер LMX: os.lm2:9794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9794)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e0bacd822e283019).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L9799)
+- [`os\thread\proc_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L9759)
 
   Получите механизм mutex, связанный с фактическим method, используемым для базового apr_proc_mutex_t.
 
-  **Форма вызова [`apr_proc_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L9799):**
+  **Форма вызова [`apr_proc_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L9759):**
 
   ```lm2
   os\thread\apr\proc_mutex_mech(input_mutex)
@@ -8354,17 +8354,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_proc_mutex.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L156) · [apr_proc_mutex.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L161)
+  Источник: [apr_proc_mutex.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-156) · [Адаптер LMX: os.lm2:9753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9753) · [apr_proc_mutex.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-161) · [Адаптер LMX: os.lm2:9753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9753)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c87de296cd827bea).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L9847)
+- [`os\thread\proc_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L9808)
 
   Получите имя механизма mutex, поскольку оно относится к фактическому method, используемому для базового apr_proc_mutex_t.
 
-  **Форма вызова [`apr_proc_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L9847):**
+  **Форма вызова [`apr_proc_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L9808):**
 
   ```lm2
   os\thread\apr\proc_mutex_name(input_mutex)
@@ -8381,17 +8381,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_proc_mutex.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L163) · [apr_proc_mutex.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L168)
+  Источник: [apr_proc_mutex.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-163) · [Адаптер LMX: os.lm2:9794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9794) · [apr_proc_mutex.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-168) · [Адаптер LMX: os.lm2:9794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9794)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7def6ba9a5a09d98).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L8798)
+- [`os\thread\proc_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L8757)
 
   Попытка получить lock для данного mutex до истечения timeout. Если время сбора данных истекло, вызов возвращается с APR_TIMEUP.
 
-  **Форма вызова [`apr_proc_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L8798):**
+  **Форма вызова [`apr_proc_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L8757):**
 
   ```lm2
   os\thread\apr\proc_mutex_timedlock(input_mutex input_timeout)
@@ -8415,17 +8415,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_proc_mutex.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L118) · [apr_proc_mutex.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L126)
+  Источник: [apr_proc_mutex.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-118) · [Адаптер LMX: os.lm2:8748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8748) · [apr_proc_mutex.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-126) · [Адаптер LMX: os.lm2:8748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8748)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5fc86599d92fc5ca).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9824)
+- [`os\thread\proc_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9784)
 
   Попытка получить lock для данного mutex. Если mutex уже получен, вызов немедленно возвращается с APR_EBUSY. Примечание. Важно, чтобы макрос APR_STATUS_IS_EBUSY(s) использовался для определения того, было ли return value APR_EBUSY, из соображений переносимости.
 
-  **Форма вызова [`apr_proc_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9824):**
+  **Форма вызова [`apr_proc_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9784):**
 
   ```lm2
   os\thread\apr\proc_mutex_trylock(input_mutex)
@@ -8442,17 +8442,17 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_proc_mutex.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L109) · [apr_proc_mutex.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L116)
+  Источник: [apr_proc_mutex.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-109) · [Адаптер LMX: os.lm2:9763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9763) · [apr_proc_mutex.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-116) · [Адаптер LMX: os.lm2:9763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9763)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a1299c8ead96ee28).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\proc_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9830)
+- [`os\thread\proc_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9790)
 
   Снимите lock данного mutex.
 
-  **Форма вызова [`apr_proc_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9830):**
+  **Форма вызова [`apr_proc_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9790):**
 
   ```lm2
   os\thread\apr\proc_mutex_unlock(input_mutex)
@@ -8469,19 +8469,19 @@ JobsLeft:
 
   </details>
 
-  Источник: [apr_proc_mutex.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L129) · [apr_proc_mutex.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_proc_mutex.h#L133)
+  Источник: [apr_proc_mutex.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-129) · [Адаптер LMX: os.lm2:9763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9763) · [apr_proc_mutex.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=ru#line-133) · [Адаптер LMX: os.lm2:9763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9763)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_96be46d91cb2f282).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\WaitProcess`](../../docs/core_catalog/bindings/os.lm2#L12391)
+- [`os\thread\WaitProcess`](../../docs/core_catalog/bindings/os.lm2#L12349)
 
   Подождите завершения процесса.
 
   **Результат:** true, если процесс завершился, в противном случае — false.
 
-  **Форма вызова [`SDL_WaitProcess`](../../docs/core_catalog/bindings/os.lm2#L12391):**
+  **Форма вызова [`SDL_WaitProcess`](../../docs/core_catalog/bindings/os.lm2#L12349):**
 
   ```lm2
   os\thread\sdl\WaitProcess(input_process input_block input_exitcode)
@@ -8509,7 +8509,7 @@ JobsLeft:
 
   **Реализация C:** [SDL_process.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fprocess%2FSDL_process.c&lang=ru#line-164)
 
-  Источник: [SDL_process.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_process.h#L383) · [SDL_process.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_process.h#L414)
+  Источник: [SDL_process.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_process.h&lang=ru#line-383) · [Адаптер LMX: os.lm2:12338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12338) · [SDL_process.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_process.h&lang=ru#line-414) · [Адаптер LMX: os.lm2:12338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12338)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ed478c7ff5a671ff).
 
@@ -8521,11 +8521,11 @@ JobsLeft:
 
 `signo`/`signum` выбирает сигнал; `func` — его handler. Block/unblock меняет маску сигнала, description_get возвращает описание; init получает pool `pglobal`.
 
-- [`os\thread\signal`](../../docs/core_catalog/bindings/os.lm2#L8693)
+- [`os\thread\signal`](../../docs/core_catalog/bindings/os.lm2#L8652)
 
   Установите function обработчика сигнала для данного сигнала
 
-  **Форма вызова [`apr_signal`](../../docs/core_catalog/bindings/os.lm2#L8693):**
+  **Форма вызова [`apr_signal`](../../docs/core_catalog/bindings/os.lm2#L8652):**
 
   ```lm2
   os\thread\apr\signal(input_signo input_func)
@@ -8533,19 +8533,19 @@ JobsLeft:
 
   **Реализация C:** [signals.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fsignals.c&lang=ru#line-74)
 
-  Источник: [apr_signal.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_signal.h#L59) · [apr_signal.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_signal.h#L64)
+  Источник: [apr_signal.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_signal.h&lang=ru#line-59) · [Адаптер LMX: os.lm2:8644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8644) · [apr_signal.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_signal.h&lang=ru#line-64) · [Адаптер LMX: os.lm2:8644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8644)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4f0e92b8d9167b02).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\signal_block`](../../docs/core_catalog/bindings/os.lm2#L8662)
+- [`os\thread\signal_block`](../../docs/core_catalog/bindings/os.lm2#L8621)
 
   Блокировать доставку определенного сигнала
 
   **Результат:** статус
 
-  **Форма вызова [`apr_signal_block`](../../docs/core_catalog/bindings/os.lm2#L8662):**
+  **Форма вызова [`apr_signal_block`](../../docs/core_catalog/bindings/os.lm2#L8621):**
 
   ```lm2
   os\thread\apr\signal_block(input_signum)
@@ -8553,19 +8553,19 @@ JobsLeft:
 
   **Реализация C — варианты исходников:** [netware/signals.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fsignals.c&lang=ru#line-73) · [unix/signals.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fsignals.c&lang=ru#line-429) · [win32/signals.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fsignals.c&lang=ru#line-59)
 
-  Источник: [apr_signal.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_signal.h#L89) · [apr_signal.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_signal.h#L94)
+  Источник: [apr_signal.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_signal.h&lang=ru#line-89) · [Адаптер LMX: os.lm2:8614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8614) · [apr_signal.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_signal.h&lang=ru#line-94) · [Адаптер LMX: os.lm2:8614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8614)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7c2f7cddeb7efffa).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\signal_description_get`](../../docs/core_catalog/bindings/os.lm2#L8680)
+- [`os\thread\signal_description_get`](../../docs/core_catalog/bindings/os.lm2#L8639)
 
   Получить описание для конкретного номера сигнала
 
   **Результат:** Описание сигнала
 
-  **Форма вызова [`apr_signal_description_get`](../../docs/core_catalog/bindings/os.lm2#L8680):**
+  **Форма вызова [`apr_signal_description_get`](../../docs/core_catalog/bindings/os.lm2#L8639):**
 
   ```lm2
   os\thread\apr\signal_description_get(input_signum)
@@ -8577,7 +8577,7 @@ JobsLeft:
   Сохраним адрес, возвращённый `signal_description_get`, и проверим его перед обращением к данным.
 
   ```lm2
-  const_char_ptr: address os\thread\apr\signal_description_get(signum)
+  const: @char: address os\thread\apr\signal_description_get(signum)
   int: hasAddress address != 0
   ```
 
@@ -8585,17 +8585,17 @@ JobsLeft:
 
   **Реализация C — варианты исходников:** [netware/signals.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fsignals.c&lang=ru#line-38) · [unix/signals.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fsignals.c&lang=ru#line-117) · [unix/signals.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fsignals.c&lang=ru#line-262) · [win32/signals.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fsignals.c&lang=ru#line-54)
 
-  Источник: [apr_signal.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_signal.h#L75) · [apr_signal.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_signal.h#L80)
+  Источник: [apr_signal.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_signal.h&lang=ru#line-75) · [Адаптер LMX: os.lm2:8632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8632) · [apr_signal.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_signal.h&lang=ru#line-80) · [Адаптер LMX: os.lm2:8632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8632)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d40215d10b5e8da7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\signal_init`](../../docs/core_catalog/bindings/os.lm2#L9788)
+- [`os\thread\signal_init`](../../docs/core_catalog/bindings/os.lm2#L9748)
 
   APR-приватная function для инициализации пакета сигналов
 
-  **Форма вызова [`apr_signal_init`](../../docs/core_catalog/bindings/os.lm2#L9788):**
+  **Форма вызова [`apr_signal_init`](../../docs/core_catalog/bindings/os.lm2#L9748):**
 
   ```lm2
   os\thread\apr\signal_init(input_pglobal)
@@ -8610,19 +8610,19 @@ JobsLeft:
 
   **Реализация C — варианты исходников:** [netware/signals.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fsignals.c&lang=ru#line-34) · [unix/signals.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fsignals.c&lang=ru#line-114) · [unix/signals.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fsignals.c&lang=ru#line-148) · [win32/signals.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fsignals.c&lang=ru#line-50)
 
-  Источник: [signals.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/threadproc/unix/signals.c#L110) · [apr_signal.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_signal.h#L82)
+  Источник: [signals.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fsignals.c&lang=ru#line-110) · [apr_signal.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_signal.h&lang=ru#line-82) · [Адаптер LMX: os.lm2:9743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-9743)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3353b4a9098d206f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\thread\signal_unblock`](../../docs/core_catalog/bindings/os.lm2#L8669)
+- [`os\thread\signal_unblock`](../../docs/core_catalog/bindings/os.lm2#L8628)
 
   Включить доставку определенного сигнала
 
   **Результат:** статус
 
-  **Форма вызова [`apr_signal_unblock`](../../docs/core_catalog/bindings/os.lm2#L8669):**
+  **Форма вызова [`apr_signal_unblock`](../../docs/core_catalog/bindings/os.lm2#L8628):**
 
   ```lm2
   os\thread\apr\signal_unblock(input_signum)
@@ -8630,7 +8630,7 @@ JobsLeft:
 
   **Реализация C — варианты исходников:** [netware/signals.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fsignals.c&lang=ru#line-78) · [unix/signals.c:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fsignals.c&lang=ru#line-456) · [win32/signals.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fsignals.c&lang=ru#line-64)
 
-  Источник: [apr_signal.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_signal.h#L96) · [apr_signal.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_signal.h#L101)
+  Источник: [apr_signal.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_signal.h&lang=ru#line-96) · [Адаптер LMX: os.lm2:8614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8614) · [apr_signal.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_signal.h&lang=ru#line-101) · [Адаптер LMX: os.lm2:8614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8614)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_78d2cfce5229a4ab).
 
@@ -8662,7 +8662,7 @@ JobsLeft:
 
   Для строки в 64 байта смещение равно 192 байтам. Нулевое смещение здесь означает, что длину строки определить не удалось.
 
-  **Реализация C** [cute_sync.h:1121 (cute_cacheline_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1121)
+  **Реализация C** [cute_sync.h:1121 (cute_cacheline_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1121) · [Адаптер LMX: os.lm2:134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftyped%2Fos.lm2&lang=ru#line-134)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_093da2395376c214).
 
@@ -8690,7 +8690,7 @@ JobsLeft:
 
   При восьми процессорах получим семь рабочих потоков. Если процессор один или число неизвестно, создадим один поток.
 
-  **Реализация C** [cute_sync.h:1116 (cute_core_count)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1116)
+  **Реализация C** [cute_sync.h:1116 (cute_core_count)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1116) · [Адаптер LMX: os.lm2:134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftyped%2Fos.lm2&lang=ru#line-134)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_1e5cf3e629de3a08).
 
@@ -8718,7 +8718,7 @@ JobsLeft:
 
   Если функция вернула 8192 МБ, верхняя граница равна 512 МБ. Свободной памяти может оказаться меньше.
 
-  **Реализация C** [cute_sync.h:1133 (cute_ram_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1133)
+  **Реализация C** [cute_sync.h:1133 (cute_ram_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1133) · [Адаптер LMX: os.lm2:134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftyped%2Fos.lm2&lang=ru#line-134)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.ru.md#method-capi_60b26145a6d4b5f6).
 

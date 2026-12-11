@@ -10,12 +10,12 @@ Group: `image`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| gifdec | [Help](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_gifdec.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2627) | Decode GIF frames and compose RGB canvases using a live GIF decoder and its active palette. |
-| msf_gif | [Help](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73035) | Encode animated GIF frames into owned memory buffers, with explicit encoder and result cleanup. |
-| Olive.c | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_olive.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73281) | Draw into caller-owned pixel canvases with explicit width, height and row stride. |
-| jo_gif | [Help](../../docs/core_catalog/bindings/media_jo_gif.help.lm2) · [Example](../../docs/core_catalog/bindings/help/media_jo_gif.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67016) | Writing images and animations to GIF. |
-| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lm2) · [Example](../../docs/core_catalog/bindings/help/media_libwebp.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L68633) | WebP encoding and decoding, color conversion and animation containers. |
-| LibNSGIF | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2) · [Example](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67260) | Scan and decode animated GIF data, distinguishing global palettes from per-frame palettes. |
+| gifdec | [Help](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_gifdec.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2553) | Decode GIF frames and compose RGB canvases using a live GIF decoder and its active palette. |
+| msf_gif | [Help](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L72355) | Encode animated GIF frames into owned memory buffers, with explicit encoder and result cleanup. |
+| Olive.c | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_olive.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L72601) | Draw into caller-owned pixel canvases with explicit width, height and row stride. |
+| jo_gif | [Help](../../docs/core_catalog/bindings/media_jo_gif.help.lm2) · [Example](../../docs/core_catalog/bindings/help/media_jo_gif.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L66523) | Writing images and animations to GIF. |
+| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lm2) · [Example](../../docs/core_catalog/bindings/help/media_libwebp.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L68125) | WebP encoding and decoding, color conversion and animation containers. |
+| LibNSGIF | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2) · [Example](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L66769) | Scan and decode animated GIF data, distinguishing global palettes from per-frame palettes. |
 
 <a id="purpose-animation"></a>
 ## Frames and animation
@@ -37,29 +37,29 @@ An animation combines frames, timing and rules for updating the composed image. 
 | `table`, `entries`, `color`, `bitmap_fmt`, `bitmap_vt`, `feature` | Palette, pixel format, quality/container options and ownership of copied data. |
 | `gif_out`, `area`, `err` | Output sink or storage for the result, changed region and error code. |
 
-- [`image\WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L71458)
+- [`image\WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L70816)
 
   Parses the full WebP file given by 'data'. For single images the WebP file header alone or the file header and the chunk header may be absent. Returns a WebPDemuxer object on successful parse, NULL otherwise.
 
-  **Call shape [`WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L71458):**
+  **Call shape [`WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L70816):**
 
   ```lm2
   image\libwebp\WebPDemux(input_data)
   ```
 
-  **Implementation in header:** [demux.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-97)
+  **Implementation in header:** [demux.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-97) · [LMX adapter: image.lm2:70809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70809)
 
-  Source: [demux.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L94) · [demux.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L97)
+  Source: [demux.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-94) · [LMX adapter: image.lm2:70809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70809) · [demux.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-97) · [LMX adapter: image.lm2:70809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70809)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_3204c87f4198c840).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L71283)
+- [`image\WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L70639)
 
   Frees memory associated with 'dmux'.
 
-  **Call shape [`WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L71283):**
+  **Call shape [`WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L70639):**
 
   ```lm2
   image\libwebp\WebPDemuxDelete(input_dmux)
@@ -67,17 +67,17 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [demux.c:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-767)
 
-  Source: [demux.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L114) · [demux.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L115)
+  Source: [demux.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-114) · [LMX adapter: image.lm2:70634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70634) · [demux.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-115) · [LMX adapter: image.lm2:70634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70634)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_fdd599e080b05f82).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70694)
+- [`image\WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70048)
 
   Retrieves the 'chunk_number' instance of the chunk with id 'fourcc' from 'dmux'. 'fourcc' is a character array containing the fourcc of the chunk to return, e.g., "ICCP", "XMP ", "EXIF", etc. Setting 'chunk_number' equal to 0 will return the last chunk in a set. Returns true if the chunk is found, false otherwise. Image related chunk payloads are accessed through WebPDemuxGetFrame() and related functions. Call WebPDemuxReleaseChunkIterator() when use of the iterator is complete. NOTE: 'dmux' must persist for the lifetime of the iterator.
 
-  **Call shape [`WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70694):**
+  **Call shape [`WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70048):**
 
   ```lm2
   image\libwebp\WebPDemuxGetChunk(input_dmux input_fourcc input_chunk_number input_iter)
@@ -85,17 +85,17 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [demux.c:947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-947)
 
-  Source: [demux.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L199) · [demux.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L208)
+  Source: [demux.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-199) · [LMX adapter: image.lm2:70033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70033) · [demux.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-208) · [LMX adapter: image.lm2:70033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70033)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b6c544d4c0221619).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L70712)
+- [`image\WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L70066)
 
   Retrieves frame 'frame_number' from 'dmux'. 'iter->fragment' points to the frame on return from this function. Setting 'frame_number' equal to 0 will return the last frame of the image. Returns false if 'dmux' is NULL or frame 'frame_number' is not present. Call WebPDemuxReleaseIterator() when use of the iterator is complete. NOTE: 'dmux' must persist for the lifetime of 'iter'.
 
-  **Call shape [`WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L70712):**
+  **Call shape [`WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L70066):**
 
   ```lm2
   image\libwebp\WebPDemuxGetFrame(input_dmux input_frame_number input_iter)
@@ -103,17 +103,17 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [demux.c:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-875)
 
-  Source: [demux.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L164) · [demux.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L170)
+  Source: [demux.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-164) · [LMX adapter: image.lm2:70053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70053) · [demux.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-170) · [LMX adapter: image.lm2:70053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70053)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_91749a3286fe859c).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L70674)
+- [`image\WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L70028)
 
   Get the 'feature' value from the 'dmux'. NOTE: values are only valid if WebPDemux() was used or WebPDemuxPartial() returned a state > WEBP_DEMUX_PARSING_HEADER. If 'feature' is WEBP_FF_FORMAT_FLAGS, the returned value is a bit-wise combination of WebPFeatureFlags values. If 'feature' is WEBP_FF_LOOP_COUNT, WEBP_FF_BACKGROUND_COLOR, the returned value is only meaningful if the bitstream is animated.
 
-  **Call shape [`WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L70674):**
+  **Call shape [`WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L70028):**
 
   ```lm2
   image\libwebp\WebPDemuxGetI(input_dmux input_feature)
@@ -121,17 +121,17 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [demux.c:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-787)
 
-  Source: [demux.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L133) · [demux.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L140)
+  Source: [demux.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-133) · [LMX adapter: image.lm2:70016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70016) · [demux.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-140) · [LMX adapter: image.lm2:70016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70016)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_299a4f1be02a42b0).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L70595)
+- [`image\WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L69946)
 
   Internal, version-checked, entry point
 
-  **Call shape [`WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L70595):**
+  **Call shape [`WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L69946):**
 
   ```lm2
   image\libwebp\WebPDemuxInternal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -139,17 +139,17 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [demux.c:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-708)
 
-  Source: [demux.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L90) · [demux.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L91)
+  Source: [demux.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-90) · [LMX adapter: image.lm2:69934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69934) · [demux.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-91) · [LMX adapter: image.lm2:69934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69934)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7d7641b573db065d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L71182)
+- [`image\WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L70538)
 
   Sets 'iter->chunk' to point to the next ('iter->chunk_num' + 1) or previous ('iter->chunk_num' - 1) chunk. These functions do not loop. Returns true on success, false otherwise.
 
-  **Call shape [`WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L71182):**
+  **Call shape [`WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L70538):**
 
   ```lm2
   image\libwebp\WebPDemuxNextChunk(input_iter)
@@ -157,17 +157,17 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [demux.c:957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-957)
 
-  Source: [demux.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L213) · [demux.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L216)
+  Source: [demux.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-213) · [LMX adapter: image.lm2:70531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70531) · [demux.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-216) · [LMX adapter: image.lm2:70531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70531)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_10a1fda2e3ec0ba4).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L71306)
+- [`image\WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L70662)
 
   Sets 'iter->fragment' to point to the next ('iter->frame_num' + 1) or previous ('iter->frame_num' - 1) frame. These functions do not loop. Returns true on success, false otherwise.
 
-  **Call shape [`WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L71306):**
+  **Call shape [`WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L70662):**
 
   ```lm2
   image\libwebp\WebPDemuxNextFrame(input_iter)
@@ -175,33 +175,33 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [demux.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-883)
 
-  Source: [demux.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L173) · [demux.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L176)
+  Source: [demux.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-173) · [LMX adapter: image.lm2:70655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70655) · [demux.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-176) · [LMX adapter: image.lm2:70655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70655)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_5524db8ae23c92ae).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L70624)
+- [`image\WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L69976)
 
   Parses the possibly incomplete WebP file given by 'data'. If 'state' is non-NULL it will be set to indicate the status of the demuxer. Returns NULL in case of error or if there isn't enough data to start parsing; and a WebPDemuxer object on successful parse. Note that WebPDemuxer keeps internal pointers to 'data' memory segment. If this data is volatile, the demuxer object should be deleted (by calling WebPDemuxDelete()) and WebPDemuxPartial() called again on the new data. This is usually an inexpensive operation.
 
-  **Call shape [`WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L70624):**
+  **Call shape [`WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L69976):**
 
   ```lm2
   image\libwebp\WebPDemuxPartial(input_data input_state)
   ```
 
-  **Implementation in header:** [demux.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-109)
+  **Implementation in header:** [demux.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-109) · [LMX adapter: image.lm2:69964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69964)
 
-  Source: [demux.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L101) · [demux.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L109)
+  Source: [demux.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-101) · [LMX adapter: image.lm2:69964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69964) · [demux.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-109) · [LMX adapter: image.lm2:69964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69964)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_8fd0075f38566ecf).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L71187)
+- [`image\WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L70543)
 
-  **Call shape [`WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L71187):**
+  **Call shape [`WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L70543):**
 
   ```lm2
   image\libwebp\WebPDemuxPrevChunk(input_iter)
@@ -209,15 +209,15 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [demux.c:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-966)
 
-  Source: [demux.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L217)
+  Source: [demux.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-217) · [LMX adapter: image.lm2:70531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70531)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_698356ffdf68dc4a).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L71311)
+- [`image\WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L70667)
 
-  **Call shape [`WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L71311):**
+  **Call shape [`WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L70667):**
 
   ```lm2
   image\libwebp\WebPDemuxPrevFrame(input_iter)
@@ -225,17 +225,17 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [demux.c:888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-888)
 
-  Source: [demux.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L177)
+  Source: [demux.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-177) · [LMX adapter: image.lm2:70655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70655)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_76f0738567f8ad79).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L71197)
+- [`image\WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L70553)
 
   Releases any memory associated with 'iter'. Must be called before destroying the associated WebPDemuxer with WebPDemuxDelete().
 
-  **Call shape [`WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L71197):**
+  **Call shape [`WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L70553):**
 
   ```lm2
   image\libwebp\WebPDemuxReleaseChunkIterator(input_iter)
@@ -243,17 +243,17 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [demux.c:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-975)
 
-  Source: [demux.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L219) · [demux.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L222)
+  Source: [demux.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-219) · [LMX adapter: image.lm2:70547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70547) · [demux.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-222) · [LMX adapter: image.lm2:70547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70547)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_20a1b105fc736cfa).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L71321)
+- [`image\WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L70677)
 
   Releases any memory associated with 'iter'. Must be called before any subsequent calls to WebPDemuxGetChunk() on the same iter. Also, must be called before destroying the associated WebPDemuxer with WebPDemuxDelete().
 
-  **Call shape [`WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L71321):**
+  **Call shape [`WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L70677):**
 
   ```lm2
   image\libwebp\WebPDemuxReleaseIterator(input_iter)
@@ -261,17 +261,17 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [demux.c:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-894)
 
-  Source: [demux.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L179) · [demux.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L183)
+  Source: [demux.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-179) · [LMX adapter: image.lm2:70671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70671) · [demux.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-183) · [LMX adapter: image.lm2:70671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70671)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_ad8121c5f1924fc7).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L71069)
+- [`image\WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L70423)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L71069):**
+  **Call shape [`WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L70423):**
 
   ```lm2
   image\libwebp\WebPGetDemuxVersion()
@@ -299,15 +299,15 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [demux.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-105)
 
-  Source: [demux.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L73) · [demux.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L77)
+  Source: [demux.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-73) · [LMX adapter: image.lm2:70404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70404) · [demux.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=en#line-77) · [LMX adapter: image.lm2:70404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70404)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_63dd141c89e87558).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2687)
+- [`image\gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2613)
 
-  **Call shape [`gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2687):**
+  **Call shape [`gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2613):**
 
   ```lm2
   image\gifdec\gd_close_gif(input_gif)
@@ -315,17 +315,17 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [gifdec.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-525)
 
-  Source: [gifdec.h:50](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L50) · [gifdec.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/gifdec/gifdec.h#L50)
+  Source: [gifdec.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-50) · [LMX adapter: image.lm2:2609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2609) · [gifdec.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-50) · [LMX adapter: image.lm2:2609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2609)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_gifdec.md#method-capi_4de055fe79192dc9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: gifdec: gd_close_gif](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L50)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: gifdec.h:50 (gifdec: gd_close_gif)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-50) · [LMX adapter: image.lm2:2609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2609)
 
-- [`image\gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2679)
+- [`image\gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2605)
 
   Return 1 if got a frame; 0 if got GIF trailer; -1 if error.
 
-  **Call shape [`gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2679):**
+  **Call shape [`gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2605):**
 
   ```lm2
   image\gifdec\gd_get_frame(input_gif)
@@ -333,15 +333,15 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [gifdec.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-486)
 
-  Source: [gifdec.c:484](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.c#L484) · [gifdec.h:46](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L46)
+  Source: [gifdec.c:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-484) · [gifdec.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-46) · [LMX adapter: image.lm2:2599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2599)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_gifdec.md#method-capi_d4936fc32c91ea9e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: gifdec: gd_get_frame](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L46)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: gifdec.h:46 (gifdec: gd_get_frame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-46) · [LMX adapter: image.lm2:2599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2599)
 
-- [`image\gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2668)
+- [`image\gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2594)
 
-  **Call shape [`gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2668):**
+  **Call shape [`gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2594):**
 
   ```lm2
   image\gifdec\gd_is_bgcolor(input_gif input_color)
@@ -349,15 +349,15 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [gifdec.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-513)
 
-  Source: [gifdec.h:48](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L48) · [gifdec.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/gifdec/gifdec.h#L48)
+  Source: [gifdec.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-48) · [LMX adapter: image.lm2:2587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2587) · [gifdec.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-48) · [LMX adapter: image.lm2:2587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2587)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_gifdec.md#method-capi_f3edcc8f2606fd75).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: gifdec: gd_is_bgcolor](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L48)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: gifdec.h:48 (gifdec: gd_is_bgcolor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-48) · [LMX adapter: image.lm2:2587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2587)
 
-- [`image\gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2656)
+- [`image\gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2582)
 
-  **Call shape [`gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2656):**
+  **Call shape [`gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2582):**
 
   ```lm2
   image\gifdec\gd_render_frame(input_gif input_buffer)
@@ -365,15 +365,15 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [gifdec.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-506)
 
-  Source: [gifdec.h:47](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L47) · [gifdec.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/gifdec/gifdec.h#L47)
+  Source: [gifdec.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-47) · [LMX adapter: image.lm2:2576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2576) · [gifdec.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-47) · [LMX adapter: image.lm2:2576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2576)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_gifdec.md#method-capi_7201a249ce2ea2f3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: gifdec: gd_render_frame](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L47)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: gifdec.h:47 (gifdec: gd_render_frame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-47) · [LMX adapter: image.lm2:2576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2576)
 
-- [`image\gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2692)
+- [`image\gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2618)
 
-  **Call shape [`gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2692):**
+  **Call shape [`gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2618):**
 
   ```lm2
   image\gifdec\gd_rewind(input_gif)
@@ -381,19 +381,19 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [gifdec.c:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-519)
 
-  Source: [gifdec.h:49](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L49) · [gifdec.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/gifdec/gifdec.h#L49)
+  Source: [gifdec.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-49) · [LMX adapter: image.lm2:2609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2609) · [gifdec.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-49) · [LMX adapter: image.lm2:2609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2609)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_gifdec.md#method-capi_873df9178571cf2c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: gifdec: gd_rewind](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L49)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: gifdec.h:49 (gifdec: gd_rewind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-49) · [LMX adapter: image.lm2:2609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2609)
 
-- [`image\nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L67336)
+- [`image\nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L66805)
 
   Create the NSGIF object.
 
   **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-  **Call shape [`nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L67336):**
+  **Call shape [`nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L66805):**
 
   ```lm2
   image\libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
@@ -408,17 +408,17 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [gif.c:1492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1492)
 
-  Source: [gif.c:1491](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1491) · [nsgif.h:251](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L251)
+  Source: [gif.c:1491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1491) · [nsgif.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-251) · [LMX adapter: image.lm2:66794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66794)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_98e336c155c20086).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: libnsgif: nsgif_create](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L260)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: nsgif.h:260 (libnsgif: nsgif_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-260) · [LMX adapter: image.lm2:66794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66794)
 
-- [`image\nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L67542)
+- [`image\nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L67041)
 
   Tell libnsgif that all the gif data has been provided.
 
-  **Call shape [`nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L67542):**
+  **Call shape [`nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L67041):**
 
   ```lm2
   image\libnsgif\nsgif_data_complete(input_gif)
@@ -443,19 +443,19 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [gif.c:1767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1767)
 
-  Source: [gif.c:1766](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1766) · [nsgif.h:306](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L306)
+  Source: [gif.c:1766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1766) · [nsgif.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-306) · [LMX adapter: image.lm2:67036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67036)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_246cd58d9ad18755).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: libnsgif: nsgif_data_complete](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L321)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: nsgif.h:321 (libnsgif: nsgif_data_complete)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-321) · [LMX adapter: image.lm2:67036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67036)
 
-- [`image\nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L67416)
+- [`image\nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L66885)
 
   Scan the source image data.
 
   **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-  **Call shape [`nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L67416):**
+  **Call shape [`nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L66885):**
 
   ```lm2
   image\libnsgif\nsgif_data_scan(input_gif input_size input_data)
@@ -490,17 +490,17 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [gif.c:1612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1612)
 
-  Source: [gif.c:1611](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1611) · [nsgif.h:272](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L272)
+  Source: [gif.c:1611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1611) · [nsgif.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-272) · [LMX adapter: image.lm2:66874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66874)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_2c56dfa10ef8b568).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: libnsgif: nsgif_data_scan](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L301)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: nsgif.h:301 (libnsgif: nsgif_data_scan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-301) · [LMX adapter: image.lm2:66874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66874)
 
-- [`image\nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L67548)
+- [`image\nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L67047)
 
   Free a NSGIF object.
 
-  **Call shape [`nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L67548):**
+  **Call shape [`nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L67047):**
 
   ```lm2
   image\libnsgif\nsgif_destroy(input_gif)
@@ -515,19 +515,19 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [gif.c:1387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1387)
 
-  Source: [gif.c:1386](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1386) · [nsgif.h:265](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L265)
+  Source: [gif.c:1386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1386) · [nsgif.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-265) · [LMX adapter: image.lm2:67036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67036)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_f91738f806f53732).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: libnsgif: nsgif_destroy](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L270)
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: nsgif.h:270 (libnsgif: nsgif_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-270) · [LMX adapter: image.lm2:67036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67036)
 
-- [`image\nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L67400)
+- [`image\nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L66869)
 
   Prepare to show a frame.
 
   **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-  **Call shape [`nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L67400):**
+  **Call shape [`nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L66869):**
 
   ```lm2
   image\libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_frame_new)
@@ -550,19 +550,19 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [gif.c:1877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1877)
 
-  Source: [gif.c:1876](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1876) · [nsgif.h:324](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L324)
+  Source: [gif.c:1876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1876) · [nsgif.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-324) · [LMX adapter: image.lm2:66856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66856)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_f79d51bb6df6f93e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: libnsgif: nsgif_frame_prepare](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L342)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: nsgif.h:342 (libnsgif: nsgif_frame_prepare)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-342) · [LMX adapter: image.lm2:66856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66856)
 
-- [`image\nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L67350)
+- [`image\nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L66819)
 
   Get information about a GIF from an `nsgif_t` object.
 
   **Result:** The gif frame info, or NULL on error.
 
-  **Call shape [`nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L67350):**
+  **Call shape [`nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L66819):**
 
   ```lm2
   image\libnsgif\nsgif_get_frame_info(input_gif input_frame)
@@ -577,19 +577,19 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [gif.c:1994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1994)
 
-  Source: [gif.c:1993](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1993) · [nsgif.h:452](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L452)
+  Source: [gif.c:1993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1993) · [nsgif.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-452) · [LMX adapter: image.lm2:66810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66810)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_033b2f8e2b6ab4f6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: libnsgif: nsgif_get_frame_info](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L460)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: nsgif.h:460 (libnsgif: nsgif_get_frame_info)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-460) · [LMX adapter: image.lm2:66810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66810)
 
-- [`image\nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L67521)
+- [`image\nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L67020)
 
   Get information about a GIF from an `nsgif_t` object.
 
   **Result:** The gif info, or NULL on error.
 
-  **Call shape [`nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L67521):**
+  **Call shape [`nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L67020):**
 
   ```lm2
   image\libnsgif\nsgif_get_info(input_gif)
@@ -604,17 +604,17 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [gif.c:1988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1988)
 
-  Source: [gif.c:1987](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1987) · [nsgif.h:443](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L443)
+  Source: [gif.c:1987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1987) · [nsgif.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-443) · [LMX adapter: image.lm2:67013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67013)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_ee651b4a8b37800a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: libnsgif: nsgif_get_info](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L450)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: nsgif.h:450 (libnsgif: nsgif_get_info)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-450) · [LMX adapter: image.lm2:67013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67013)
 
-- [`image\nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L67364)
+- [`image\nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L66833)
 
   Get the global colour palette.
 
-  **Call shape [`nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L67364):**
+  **Call shape [`nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L66833):**
 
   ```lm2
   image\libnsgif\nsgif_global_palette(input_gif input_table input_entries)
@@ -634,19 +634,19 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [gif.c:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2006)
 
-  Source: [gif.c:2005](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L2005) · [nsgif.h:464](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L464)
+  Source: [gif.c:2005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2005) · [nsgif.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-464) · [LMX adapter: image.lm2:66824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66824)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_7ced7007f6340456).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: libnsgif: nsgif_global_palette](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L476)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: nsgif.h:476 (libnsgif: nsgif_global_palette)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-476) · [LMX adapter: image.lm2:66824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66824)
 
-- [`image\nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L67382)
+- [`image\nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L66851)
 
   Get the local colour palette for a frame.
 
   **Result:** true if a palette is returned, false otherwise.
 
-  **Call shape [`nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L67382):**
+  **Call shape [`nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L66851):**
 
   ```lm2
   image\libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entries)
@@ -666,19 +666,19 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [gif.c:2018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2018)
 
-  Source: [gif.c:2017](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L2017) · [nsgif.h:481](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L481)
+  Source: [gif.c:2017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2017) · [nsgif.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-481) · [LMX adapter: image.lm2:66838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66838)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_7824027916fd19fc).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: libnsgif: nsgif_local_palette](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L495)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: nsgif.h:495 (libnsgif: nsgif_local_palette)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-495) · [LMX adapter: image.lm2:66838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66838)
 
-- [`image\nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L67533)
+- [`image\nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L67032)
 
   Reset a GIF animation.
 
   **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
-  **Call shape [`nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L67533):**
+  **Call shape [`nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L67032):**
 
   ```lm2
   image\libnsgif\nsgif_reset(input_gif)
@@ -696,17 +696,17 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [gif.c:1867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1867)
 
-  Source: [nsgif.h:363](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L363) · [nsgif.h:375](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L375)
+  Source: [nsgif.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-363) · [LMX adapter: image.lm2:67025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67025) · [nsgif.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-375) · [LMX adapter: image.lm2:67025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67025)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_5acdbee38771f57c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: libnsgif: nsgif_reset](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L375)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: nsgif.h:375 (libnsgif: nsgif_reset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-375) · [LMX adapter: image.lm2:67025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67025)
 
-- [`image\nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L67430)
+- [`image\nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L66899)
 
   Configure handling of small frame delays.
 
-  **Call shape [`nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L67430):**
+  **Call shape [`nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L66899):**
 
   ```lm2
   image\libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_delay_default)
@@ -739,19 +739,19 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [gif.c:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1518)
 
-  Source: [gif.c:1517](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1517) · [nsgif.h:501](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L501)
+  Source: [gif.c:1517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1517) · [nsgif.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-501) · [LMX adapter: image.lm2:66890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66890)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_d009b30a7b436657).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: libnsgif: nsgif_set_frame_delay_behaviour](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L527)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: nsgif.h:527 (libnsgif: nsgif_set_frame_delay_behaviour)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-527) · [LMX adapter: image.lm2:66890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66890)
 
-- [`image\nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L67320)
+- [`image\nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L66789)
 
   Convert a disposal method to a string.
 
   **Result:** String representation of given disposal method.
 
-  **Call shape [`nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L67320):**
+  **Call shape [`nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L66789):**
 
   ```lm2
   image\libnsgif\nsgif_str_disposal(input_disposal)
@@ -766,19 +766,19 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [gif.c:2065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2065)
 
-  Source: [gif.c:2064](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L2064) · [nsgif.h:414](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L414)
+  Source: [gif.c:2064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2064) · [nsgif.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-414) · [LMX adapter: image.lm2:66782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66782)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_2c8edb29c9478e34).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: libnsgif: nsgif_str_disposal](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L420)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: nsgif.h:420 (libnsgif: nsgif_str_disposal)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-420) · [LMX adapter: image.lm2:66782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66782)
 
-- [`image\nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L67489)
+- [`image\nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L66968)
 
   Convert an error code to a string.
 
   **Result:** String representation of given error code.
 
-  **Call shape [`nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L67489):**
+  **Call shape [`nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L66968):**
 
   ```lm2
   image\libnsgif\nsgif_strerror(input_err)
@@ -793,11 +793,11 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   **C implementation:** [gif.c:2043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2043)
 
-  Source: [gif.c:2042](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L2042) · [nsgif.h:243](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L243)
+  Source: [gif.c:2042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2042) · [nsgif.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-243) · [LMX adapter: image.lm2:66961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66961)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.md#method-capi_8e35f8b1b5e35732).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: libnsgif: nsgif_strerror](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L249)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: nsgif.h:249 (libnsgif: nsgif_strerror)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=en#line-249) · [LMX adapter: image.lm2:66961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66961)
 
 <a id="example-capi_f3edcc8f2606fd75"></a>
 #### LMX example · `gd_is_bgcolor`
@@ -807,7 +807,7 @@ In the active GIF palette the background has components 10, 20 and 30. Supply th
 ```lm2
 IsBackground:
     @image\gifdec\gd_GIF: gif
-    uint8_t_array_3_parameter: rgb
+    @[]uint8_t: rgb
     return: int
     run:
         return: image\gifdec\gd_is_bgcolor(gif rgb)
@@ -828,8 +828,8 @@ The first frame of a parsed GIF uses the global palette. Ask for frame 0’s own
 
 ```lm2
 HasLocalPalette:
-    @image\libnsgif\const_nsgif_t: gif
-    image\libnsgif\uint32_t_array_NSGIF_MAX_COLOURS: palette
+    const: @image\libnsgif\nsgif_t: gif
+    @[]uint32_t: palette
     @size_t: entries
     return: native_bool
     run:
@@ -859,49 +859,49 @@ The method returns false. The frame has no local palette, so use the global pale
 | `quality`, `localPalette`, `palSize` | Palette, pixel format, quality/container options and ownership of copied data. |
 | `filePointer`, `filename`, `func`, `result` | Output sink or storage for the result, changed region and error code. |
 
-- [`image\jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L67072)
+- [`image\jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L66580)
 
   gif | the state (returned from jo_gif_start)
 
-  **Call shape [`jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L67072):**
+  **Call shape [`jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L66580):**
 
   ```lm2
   image\jo_gif\jo_gif_end(input_gif)
   ```
 
-  Source: [jo_gif.cpp:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L46) · [jo_gif.cpp:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L47)
+  Source: [jo_gif.cpp:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=en#line-46) · [jo_gif.cpp:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=en#line-47)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_jo_gif.md#method-capi_b51b879aeb0dccae).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Author's source: jo_gif](https://www.jonolick.com/code.html)
 
-- [`image\jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L67062)
+- [`image\jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L66570)
 
   gif | the state (returned from jo_gif_start) rgba | the pixels delayCsec | amount of time in between frames (in centiseconds) localPalette | true if you want a unique palette generated for this frame (does not effect future frames)
 
-  **Call shape [`jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L67062):**
+  **Call shape [`jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L66570):**
 
   ```lm2
   image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalette)
   ```
 
-  Source: [jo_gif.cpp:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L40) · [jo_gif.cpp:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L44)
+  Source: [jo_gif.cpp:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=en#line-40) · [jo_gif.cpp:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=en#line-44)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_jo_gif.md#method-capi_d0152a072505d0ae).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Author's source: jo_gif](https://www.jonolick.com/code.html)
 
-- [`image\jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L67044)
+- [`image\jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L66551)
 
   width/height | the same for every frame repeat | 0 = loop forever, 1 = loop once, etc... palSize | must be power of 2 - 1. so, 255 not 256.
 
-  **Call shape [`jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L67044):**
+  **Call shape [`jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L66551):**
 
   ```lm2
   image\jo_gif\jo_gif_start(input_filename input_width input_height input_repeat input_palSize)
   ```
 
-  Source: [jo_gif.cpp:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L35) · [jo_gif.cpp:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L38)
+  Source: [jo_gif.cpp:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=en#line-35) · [jo_gif.cpp:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=en#line-38)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_jo_gif.md#method-capi_004a3b6330597532).
 
@@ -951,23 +951,23 @@ The method returns false. The frame has no local palette, so use the global pale
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jo_gif_file.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jo_gif_file.lm3&lang=en&ref=main#line-1)
 
-- [`image\msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L73087)
+- [`image\msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L72407)
 
   **Result:** Non-zero on success, 0 on error.
 
-  **Call shape [`msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L73087):**
+  **Call shape [`msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L72407):**
 
   ```lm2
   image\msf_gif\msf_gif_begin(input_handle input_width input_height)
   ```
 
-  **Implementation in header:** [msf_gif.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-560)
+  **Implementation in header:** [msf_gif.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-560) · [LMX adapter: image.lm2:72397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72397)
 
-  Source: [msf_gif.h:114](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L114) · [msf_gif.h:119](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L119)
+  Source: [msf_gif.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-114) · [LMX adapter: image.lm2:72397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72397) · [msf_gif.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-119) · [LMX adapter: image.lm2:72397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72397)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_a98b7ab22c3a203c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: msf_gif: msf_gif_begin](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L119)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: msf_gif.h:119 (msf_gif: msf_gif_begin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-119) · [LMX adapter: image.lm2:72397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72397)
 
   <a id="scenario-more_systems_msf_gif_memory"></a>
   **Build a GIF in memory and read its frame**
@@ -1007,11 +1007,11 @@ The method returns false. The frame has no local palette, so use the global pale
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_msf_gif_memory.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_msf_gif_memory.lm3&lang=en&ref=main#line-1)
 
-- [`image\msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L73109)
+- [`image\msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L72429)
 
   TO-FILE FUNCTIONS These functions are equivalent to the ones above, but they write results to a file incrementally, instead of building a buffer in memory. This can result in lower memory usage when saving large gifs, because memory usage is bounded by only the size of a single frame, and is not dependent on the number of frames. There is currently no reason to use these unless you are on a memory-constrained platform.
 
-  **Call shape [`msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L73109):**
+  **Call shape [`msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L72429):**
 
   ```lm2
   image\msf_gif\msf_gif_begin_to_file(input_handle input_width input_height input_func input_filePointer)
@@ -1026,20 +1026,20 @@ The method returns false. The frame has no local palette, so use the global pale
 
   </details>
 
-  **Implementation in header:** [msf_gif.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-667)
+  **Implementation in header:** [msf_gif.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-667) · [LMX adapter: image.lm2:72412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72412)
 
-  Source: [msf_gif.h:162](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L162) · [msf_gif.h:176](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L176)
+  Source: [msf_gif.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-162) · [LMX adapter: image.lm2:72412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72412) · [msf_gif.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-176) · [LMX adapter: image.lm2:72412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72412)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_e2465970a924a42c).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: msf_gif: msf_gif_begin_to_file](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L176)
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: msf_gif.h:176 (msf_gif: msf_gif_begin_to_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-176) · [LMX adapter: image.lm2:72412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72412)
 
-- [`image\msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L73158)
+- [`image\msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L72478)
 
   **Result:** A block of memory containing the gif file data, or NULL on error.
   You are responsible for freeing this via `msf_gif_free()`.
 
-  **Call shape [`msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L73158):**
+  **Call shape [`msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L72478):**
 
   ```lm2
   image\msf_gif\msf_gif_end(input_handle)
@@ -1060,79 +1060,79 @@ The method returns false. The frame has no local palette, so use the global pale
 
   Calling `run` yields a `MsfGifResult` value that another method of the same input type can receive.
 
-  **Implementation in header:** [msf_gif.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-634)
+  **Implementation in header:** [msf_gif.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-634) · [LMX adapter: image.lm2:72471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72471)
 
-  Source: [msf_gif.h:140](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L140) · [msf_gif.h:144](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L144)
+  Source: [msf_gif.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-140) · [LMX adapter: image.lm2:72471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72471) · [msf_gif.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-144) · [LMX adapter: image.lm2:72471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72471)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_e362bf5394bf3291).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: msf_gif: msf_gif_end](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L144)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: msf_gif.h:144 (msf_gif: msf_gif_end)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-144) · [LMX adapter: image.lm2:72471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72471)
 
-- [`image\msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L73167)
+- [`image\msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L72487)
 
-  **Call shape [`msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L73167):**
+  **Call shape [`msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L72487):**
 
   ```lm2
   image\msf_gif\msf_gif_end_to_file(input_handle)
   ```
 
-  **Implementation in header:** [msf_gif.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-684)
+  **Implementation in header:** [msf_gif.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-684) · [LMX adapter: image.lm2:72482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72482)
 
-  Source: [msf_gif.h:178](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L178) · [msf_gif.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h#L178)
+  Source: [msf_gif.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-178) · [LMX adapter: image.lm2:72482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72482) · [msf_gif.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-178) · [LMX adapter: image.lm2:72482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72482)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_bfd93ef75c1c7915).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: msf_gif: msf_gif_end_to_file](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L178)
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: msf_gif.h:178 (msf_gif: msf_gif_end_to_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-178) · [LMX adapter: image.lm2:72482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72482)
 
-- [`image\msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L73137)
+- [`image\msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L72457)
 
   **Result:** Non-zero on success, 0 on error.
 
-  **Call shape [`msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L73137):**
+  **Call shape [`msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L72457):**
 
   ```lm2
   image\msf_gif\msf_gif_frame(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
   ```
 
-  **Implementation in header:** [msf_gif.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-607)
+  **Implementation in header:** [msf_gif.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-607) · [LMX adapter: image.lm2:72434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72434)
 
-  Source: [msf_gif.h:121](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L121) · [msf_gif.h:138](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L138)
+  Source: [msf_gif.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-121) · [LMX adapter: image.lm2:72434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72434) · [msf_gif.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-138) · [LMX adapter: image.lm2:72434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72434)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_3ceab790ef2a7849).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: msf_gif: msf_gif_frame](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L138)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: msf_gif.h:138 (msf_gif: msf_gif_frame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-138) · [LMX adapter: image.lm2:72434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72434)
 
-- [`image\msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L73146)
+- [`image\msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L72466)
 
-  **Call shape [`msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L73146):**
+  **Call shape [`msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L72466):**
 
   ```lm2
   image\msf_gif\msf_gif_frame_to_file(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
   ```
 
-  **Implementation in header:** [msf_gif.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-673)
+  **Implementation in header:** [msf_gif.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-673) · [LMX adapter: image.lm2:72434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72434)
 
-  Source: [msf_gif.h:177](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L177) · [msf_gif.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h#L177)
+  Source: [msf_gif.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-177) · [LMX adapter: image.lm2:72434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72434) · [msf_gif.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-177) · [LMX adapter: image.lm2:72434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72434)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_9736a133ad7c4c13).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: msf_gif: msf_gif_frame_to_file](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L177)
+  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: msf_gif.h:177 (msf_gif: msf_gif_frame_to_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-177) · [LMX adapter: image.lm2:72434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72434)
 
-- [`image\msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L73062)
+- [`image\msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L72382)
 
-  **Call shape [`msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L73062):**
+  **Call shape [`msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L72382):**
 
   ```lm2
   image\msf_gif\msf_gif_free(input_result)
   ```
 
-  **Implementation in header:** [msf_gif.h:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-659)
+  **Implementation in header:** [msf_gif.h:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-659) · [LMX adapter: image.lm2:72378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72378)
 
-  Source: [msf_gif.h:146](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L146) · [msf_gif.h:149](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L149)
+  Source: [msf_gif.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-146) · [LMX adapter: image.lm2:72378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72378) · [msf_gif.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-149) · [LMX adapter: image.lm2:72378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72378)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_msf_gif.md#method-capi_5cc2ad6823eafb44).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: msf_gif: msf_gif_free](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0962fdf66f89a8c2e1188c69579d1845/msf_gif.h#L149)
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: msf_gif.h:149 (msf_gif: msf_gif_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-149) · [LMX adapter: image.lm2:72378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-72378)
 
 <a id="example-capi_004a3b6330597532"></a>
 #### LMX example · `jo_gif_start`
@@ -1141,7 +1141,7 @@ Supply a new GIF filename as a C string. Start a 16 × 16 image with 32 colours.
 
 ```lm2
 CreateSmallGif:
-    const_char_ptr: filename
+    const: @char: filename
     return: image\jo_gif\jo_gif_t
     run:
         short: width 16
@@ -1191,7 +1191,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 | --- | --- |
 | `webp_data`, `src`, `dst` | WebP byte-array description; copying reads src and gives dst its own copy. Clear releases the selected description’s data. |
 
-- [`image\WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L71220)
+- [`image\WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L70576)
 
   Clears the contents of the 'webp_data' object by calling WebPFree(). Does not deallocate the object itself.
 
@@ -1215,39 +1215,39 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Call shape [`WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L71220):**
+  **Call shape [`WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L70576):**
 
   ```lm2
   image\libwebp\WebPDataClear(input_webp_data)
   ```
 
-  **Implementation in header:** [mux_types.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=en#line-74)
+  **Implementation in header:** [mux_types.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=en#line-74) · [LMX adapter: image.lm2:70571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70571)
 
-  Source: [mux_types.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L72) · [mux_types.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L74)
+  Source: [mux_types.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=en#line-72) · [LMX adapter: image.lm2:70571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70571) · [mux_types.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=en#line-74) · [LMX adapter: image.lm2:70571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70571)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_33279b1754e93e04).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L70608)
+- [`image\WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L69959)
 
   Allocates necessary storage for 'dst' and copies the contents of 'src'. Returns true on success.
 
-  **Call shape [`WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L70608):**
+  **Call shape [`WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L69959):**
 
   ```lm2
   image\libwebp\WebPDataCopy(input_src input_dst)
   ```
 
-  **Implementation in header:** [mux_types.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=en#line-83)
+  **Implementation in header:** [mux_types.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=en#line-83) · [LMX adapter: image.lm2:69951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69951)
 
-  Source: [mux_types.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L81) · [mux_types.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L83)
+  Source: [mux_types.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=en#line-81) · [LMX adapter: image.lm2:69951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69951) · [mux_types.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=en#line-83) · [LMX adapter: image.lm2:69951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69951)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7144bfcf73b1bf73).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L71226)
+- [`image\WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L70582)
 
   Initializes the contents of the 'webp_data' object with default values.
 
@@ -1271,7 +1271,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Call shape [`WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L71226):**
+  **Call shape [`WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L70582):**
 
   ```lm2
   image\libwebp\WebPDataInit(input_webp_data)
@@ -1290,9 +1290,9 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   The next pass skips the call. Set the flag again when the settings change.
 
-  **Implementation in header:** [mux_types.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=en#line-66)
+  **Implementation in header:** [mux_types.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=en#line-66) · [LMX adapter: image.lm2:70571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70571)
 
-  Source: [mux_types.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L65) · [mux_types.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux_types.h#L66)
+  Source: [mux_types.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=en#line-65) · [LMX adapter: image.lm2:70571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70571) · [mux_types.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=en#line-66) · [LMX adapter: image.lm2:70571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70571)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_ed404817c844e0d8).
 
@@ -1312,7 +1312,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 | `frame`, `nth`, `fourcc`, `id`, `num_elements` | Frame/chunk index, chunk identifier and storage for its description or count. |
 | `params`, `flags`, `copy_data` | Palette, pixel format, quality/container options and ownership of copied data. |
 
-- [`image\WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L71082)
+- [`image\WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L70436)
 
   ------------------------------------------------------------------------------
 
@@ -1336,7 +1336,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Call shape [`WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L71082):**
+  **Call shape [`WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L70436):**
 
   ```lm2
   image\libwebp\WebPGetMuxVersion()
@@ -1352,13 +1352,13 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   **C implementation:** [muxinternal.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxinternal.c&lang=en#line-45)
 
-  Source: [mux.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L98) · [mux.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L102)
+  Source: [mux.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-98) · [LMX adapter: image.lm2:70404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70404) · [mux.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-102) · [LMX adapter: image.lm2:70404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70404)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_876e6ad063c417b6).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L70198)
+- [`image\WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L69544)
 
   Assembles all chunks in WebP RIFF format and returns in 'assembled_data'. This function also validates the mux object.
 
@@ -1387,7 +1387,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Call shape [`WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L70198):**
+  **Call shape [`WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L69544):**
 
   ```lm2
   image\libwebp\WebPMuxAssemble(input_mux input_assembled_data)
@@ -1404,13 +1404,13 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   **C implementation:** [muxedit.c:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-610)
 
-  Source: [mux.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L386) · [mux.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L401)
+  Source: [mux.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-386) · [LMX adapter: image.lm2:69531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69531) · [mux.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-401) · [LMX adapter: image.lm2:69531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69531)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_92cd8b0256c94397).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L70562)
+- [`image\WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L69913)
 
   Creates a mux object from raw data given in WebP RIFF format. Parameters: bitstream - (in) the bitstream data in WebP RIFF format copy_data - (in) value 1 indicates given data WILL be copied to the mux object and value 0 indicates data will NOT be copied. If the data is not copied, it must exist for the lifetime of the mux object.
 
@@ -1437,25 +1437,25 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Call shape [`WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L70562):**
+  **Call shape [`WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L69913):**
 
   ```lm2
   image\libwebp\WebPMuxCreate(input_bitstream input_copy_data)
   ```
 
-  **Implementation in header:** [mux.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-140)
+  **Implementation in header:** [mux.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-140) · [LMX adapter: image.lm2:69900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69900)
 
-  Source: [mux.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L130) · [mux.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L140)
+  Source: [mux.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-130) · [LMX adapter: image.lm2:69900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69900) · [mux.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-140) · [LMX adapter: image.lm2:69900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69900)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_4e495e7a65bdb14b).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L70578)
+- [`image\WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L69929)
 
   ------------------------------------------------------------------------------ Create a mux object from WebP-RIFF data.
 
-  **Call shape [`WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L70578):**
+  **Call shape [`WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L69929):**
 
   ```lm2
   image\libwebp\WebPMuxCreateInternal(input_arg1 input_arg2 input_arg3)
@@ -1463,13 +1463,13 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   **C implementation:** [muxread.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-187)
 
-  Source: [muxread.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxread.c#L184) · [mux.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L127)
+  Source: [muxread.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-184) · [mux.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-127) · [LMX adapter: image.lm2:69918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69918)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_c67f2c99f5ae8dc2).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L71347)
+- [`image\WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L70705)
 
   Deletes the mux object. Parameters: mux - (in/out) object to be deleted
 
@@ -1493,7 +1493,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Call shape [`WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L71347):**
+  **Call shape [`WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L70705):**
 
   ```lm2
   image\libwebp\WebPMuxDelete(input_mux)
@@ -1501,13 +1501,13 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   **C implementation:** [muxedit.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-65)
 
-  Source: [mux.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L118) · [mux.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L121)
+  Source: [mux.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-118) · [LMX adapter: image.lm2:70700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70700) · [mux.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-121) · [LMX adapter: image.lm2:70700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70700)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_4ae08005508cae8b).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L70142)
+- [`image\WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L69488)
 
   Deletes the chunk with the given 'fourcc' from the mux object. Parameters: mux - (in/out) object from which the chunk is to be deleted fourcc - (in) a character array containing the fourcc of the chunk; e.g., "ICCP", "XMP ", "EXIF" etc.
 
@@ -1536,7 +1536,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Call shape [`WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L70142):**
+  **Call shape [`WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L69488):**
 
   ```lm2
   image\libwebp\WebPMuxDeleteChunk(input_mux input_fourcc)
@@ -1552,13 +1552,13 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   **C implementation:** [muxedit.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-386)
 
-  Source: [muxedit.c:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L383) · [mux.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L188)
+  Source: [muxedit.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-383) · [mux.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-188) · [LMX adapter: image.lm2:69475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69475)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7b617a39a3d0712a).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L70272)
+- [`image\WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L69618)
 
   Deletes a frame from the mux object. nth=0 has a special meaning - last position. Parameters: mux - (in/out) object from which a frame is to be deleted nth - (in) The position from which the frame is to be deleted
 
@@ -1567,7 +1567,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
   before deletion.
   WEBP_MUX_OK - on success.
 
-  **Call shape [`WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L70272):**
+  **Call shape [`WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L69618):**
 
   ```lm2
   image\libwebp\WebPMuxDeleteFrame(input_mux input_nth)
@@ -1575,13 +1575,13 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   **C implementation:** [muxedit.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-391)
 
-  Source: [mux.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L275) · [mux.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L285)
+  Source: [mux.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-275) · [LMX adapter: image.lm2:69607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69607) · [mux.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-285) · [LMX adapter: image.lm2:69607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69607)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b1f340c9d7d08b34).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L70866)
+- [`image\WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L70220)
 
   Gets the animation parameters from the mux object. Parameters: mux - (in) object from which the animation parameters to be fetched params - (out) animation parameters extracted from the ANIM chunk
 
@@ -1609,7 +1609,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Call shape [`WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L70866):**
+  **Call shape [`WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L70220):**
 
   ```lm2
   image\libwebp\WebPMuxGetAnimationParams(input_mux input_params)
@@ -1617,13 +1617,13 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   **C implementation:** [muxread.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-515)
 
-  Source: [mux.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L312) · [mux.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L320)
+  Source: [mux.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-312) · [LMX adapter: image.lm2:70209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70209) · [mux.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-320) · [LMX adapter: image.lm2:70209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70209)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_0d295b5817b0c8a5).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L70885)
+- [`image\WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L70239)
 
   Gets the canvas size from the mux object.
 
@@ -1651,7 +1651,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Call shape [`WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L70885):**
+  **Call shape [`WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L70239):**
 
   ```lm2
   image\libwebp\WebPMuxGetCanvasSize(input_mux input_width input_height)
@@ -1668,13 +1668,13 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   **C implementation:** [muxread.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-374)
 
-  Source: [mux.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L344) · [mux.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L356)
+  Source: [mux.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-344) · [LMX adapter: image.lm2:70225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70225) · [mux.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-356) · [LMX adapter: image.lm2:70225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70225)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_2e8cb8d63b3f2d90).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70850)
+- [`image\WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70204)
 
   Gets a reference to the data of the chunk with id 'fourcc' in the mux object. The caller should NOT free the returned data. Parameters: mux - (in) object from which the chunk data is to be fetched fourcc - (in) a character array containing the fourcc of the chunk; e.g., "ICCP", "XMP ", "EXIF" etc. chunk_data - (out) returned chunk data
 
@@ -1703,7 +1703,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Call shape [`WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70850):**
+  **Call shape [`WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70204):**
 
   ```lm2
   image\libwebp\WebPMuxGetChunk(input_mux input_fourcc input_chunk_data)
@@ -1711,13 +1711,13 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   **C implementation:** [muxread.c:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-437)
 
-  Source: [mux.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L173) · [mux.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L185)
+  Source: [mux.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-173) · [LMX adapter: image.lm2:70188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70188) · [mux.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-185) · [LMX adapter: image.lm2:70188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70188)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_52e3cd93051553c8).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L70904)
+- [`image\WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L70258)
 
   Gets the feature flags from the mux object.
 
@@ -1745,7 +1745,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Call shape [`WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L70904):**
+  **Call shape [`WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L70258):**
 
   ```lm2
   image\libwebp\WebPMuxGetFeatures(input_mux input_flags)
@@ -1762,13 +1762,13 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   **C implementation:** [muxread.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-381)
 
-  Source: [mux.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L359) · [mux.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L372)
+  Source: [mux.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-359) · [LMX adapter: image.lm2:70244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70244) · [mux.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-372) · [LMX adapter: image.lm2:70244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70244)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_8f8c59b620975263).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L70925)
+- [`image\WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L70279)
 
   Gets the nth frame from the mux object. The content of 'frame->bitstream' is allocated using WebPMalloc(), and NOT owned by the 'mux' object. It MUST be deallocated by the caller by calling WebPDataClear(). nth=0 has a special meaning - last position. Parameters: mux - (in) object from which the info is to be fetched nth - (in) index of the frame in the mux object frame - (out) data of the returned frame
 
@@ -1798,7 +1798,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Call shape [`WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L70925):**
+  **Call shape [`WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L70279):**
 
   ```lm2
   image\libwebp\WebPMuxGetFrame(input_mux input_nth input_frame)
@@ -1806,13 +1806,13 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   **C implementation:** [muxread.c:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-494)
 
-  Source: [mux.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L257) · [mux.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L272)
+  Source: [mux.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-257) · [LMX adapter: image.lm2:70263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70263) · [mux.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-272) · [LMX adapter: image.lm2:70263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70263)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_546caf516e3a1cb7).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L71092)
+- [`image\WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L70446)
 
   Creates an empty mux object.
 
@@ -1839,21 +1839,21 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Call shape [`WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L71092):**
+  **Call shape [`WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L70446):**
 
   ```lm2
   image\libwebp\WebPMuxNew()
   ```
 
-  **Implementation in header:** [mux.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-114)
+  **Implementation in header:** [mux.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-114) · [LMX adapter: image.lm2:70439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70439)
 
-  Source: [mux.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L110) · [mux.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L114)
+  Source: [mux.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-110) · [LMX adapter: image.lm2:70439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70439) · [mux.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-114) · [LMX adapter: image.lm2:70439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70439)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_98e2050dd796478f).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L70829)
+- [`image\WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L70183)
 
   Gets number of chunks with the given 'id' in the mux object. Parameters: mux - (in) object from which the info is to be fetched id - (in) chunk id specifying the type of chunk num_elements - (out) number of chunks with the given chunk id
 
@@ -1880,7 +1880,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Call shape [`WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L70829):**
+  **Call shape [`WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L70183):**
 
   ```lm2
   image\libwebp\WebPMuxNumChunks(input_mux input_id input_num_elements)
@@ -1888,13 +1888,13 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   **C implementation:** [muxread.c:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-553)
 
-  Source: [mux.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L375) · [mux.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L383)
+  Source: [mux.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-375) · [LMX adapter: image.lm2:70170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70170) · [mux.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-383) · [LMX adapter: image.lm2:70170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70170)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_553417cff9b70485).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L70256)
+- [`image\WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L69602)
 
   Adds a frame at the end of the mux object.
 
@@ -1923,7 +1923,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Call shape [`WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L70256):**
+  **Call shape [`WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L69602):**
 
   ```lm2
   image\libwebp\WebPMuxPushFrame(input_mux input_frame input_copy_data)
@@ -1938,13 +1938,13 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   **C implementation:** [muxedit.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-275)
 
-  Source: [mux.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L236) · [mux.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L254)
+  Source: [mux.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-236) · [LMX adapter: image.lm2:69586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69586) · [mux.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-254) · [LMX adapter: image.lm2:69586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69586)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b86c576fa2d14c62).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L70235)
+- [`image\WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L69581)
 
   Sets the animation parameters in the mux object. Any existing ANIM chunks will be removed. Parameters: mux - (in/out) object in which ANIM chunk is to be set/added params - (in) animation parameters.
 
@@ -1972,7 +1972,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Call shape [`WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L70235):**
+  **Call shape [`WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L69581):**
 
   ```lm2
   image\libwebp\WebPMuxSetAnimationParams(input_mux input_params)
@@ -1980,13 +1980,13 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   **C implementation:** [muxedit.c:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-336)
 
-  Source: [mux.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L300) · [mux.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L309)
+  Source: [mux.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-300) · [LMX adapter: image.lm2:69570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69570) · [mux.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-309) · [LMX adapter: image.lm2:69570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69570)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_e2f8107d9aa69ed5).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L70180)
+- [`image\WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L69526)
 
   ------------------------------------------------------------------------------ Misc Utilities.
 
@@ -1994,7 +1994,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
   width or height are invalid or out of bounds
   WEBP_MUX_OK - on success.
 
-  **Call shape [`WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L70180):**
+  **Call shape [`WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L69526):**
 
   ```lm2
   image\libwebp\WebPMuxSetCanvasSize(input_mux input_width input_height)
@@ -2036,13 +2036,13 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   **C implementation:** [muxedit.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-357)
 
-  Source: [mux.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L323) · [mux.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L341)
+  Source: [mux.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-323) · [LMX adapter: image.lm2:69514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69514) · [mux.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-341) · [LMX adapter: image.lm2:69514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69514)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_71108fe4dc023c97).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L70163)
+- [`image\WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L69509)
 
   ------------------------------------------------------------------------------ Non-image chunks.
 
@@ -2071,7 +2071,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Call shape [`WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L70163):**
+  **Call shape [`WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L69509):**
 
   ```lm2
   image\libwebp\WebPMuxSetChunk(input_mux input_fourcc input_chunk_data input_copy_data)
@@ -2104,13 +2104,13 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   **C implementation:** [muxedit.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-189)
 
-  Source: [muxedit.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L186) · [mux.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L145)
+  Source: [muxedit.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-186) · [mux.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-145) · [LMX adapter: image.lm2:69493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69493)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_55e09cd02e043d3a).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L70219)
+- [`image\WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L69565)
 
   Sets the (non-animated) image in the mux object.
 
@@ -2138,7 +2138,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   Specify the WebP images and output filenames as command arguments. Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 
-  **Call shape [`WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L70219):**
+  **Call shape [`WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L69565):**
 
   ```lm2
   image\libwebp\WebPMuxSetImage(input_mux input_bitstream input_copy_data)
@@ -2155,15 +2155,15 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   **C implementation:** [muxedit.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-244)
 
-  Source: [mux.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L219) · [mux.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L233)
+  Source: [mux.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-219) · [LMX adapter: image.lm2:69549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69549) · [mux.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-233) · [LMX adapter: image.lm2:69549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7d7fc335f32bad84).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
 
-- [`image\WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L69283)
+- [`image\WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L68615)
 
-  **Call shape [`WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L69283):**
+  **Call shape [`WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L68615):**
 
   ```lm2
   image\libwebp\WebPNewInternal(input_arg1)
@@ -2171,7 +2171,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   **C implementation:** [muxedit.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-37)
 
-  Source: [mux.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L108) · [muxedit.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L37)
+  Source: [mux.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=en#line-108) · [LMX adapter: image.lm2:68610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68610) · [muxedit.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-37)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_5e113a2544a5e9d5).
 
@@ -2189,9 +2189,9 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 | `color` | Packed outline color. |
 | `thiccness` | Outline thickness in pixels. |
 
-- [`image\olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L73581)
+- [`image\olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L72901)
 
-  **Call shape [`olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L73581):**
+  **Call shape [`olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L72901):**
 
   ```lm2
   image\olive\olivec_frame(input_oc input_x input_y input_w input_h input_thiccness input_color)
@@ -2212,10 +2212,10 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   **C implementation:** [olive.c:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-574)
 
-  Source: [olive.c:421](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L421) · [olive.c:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L421)
+  Source: [olive.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-421) · [olive.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-421)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_e48062f17698344a).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [Repository: olive: olivec_frame](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L421)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:421 (olive: olivec_frame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-421)
 
 [All operator groups](../operators.en.md) · [Images](image.en.md)

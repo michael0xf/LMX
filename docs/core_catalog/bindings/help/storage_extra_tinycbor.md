@@ -9,8 +9,8 @@ Use `cbor_encode_uint` to write 24 into an eight-byte buffer. Measure the result
 
 ```lm2
 EncodedBytes:
-    @document\binary\tinycbor\const_CborEncoder: encoder
-    const_uint8_t_ptr: buffer
+    const: @document\binary\tinycbor\CborEncoder: encoder
+    const: @uint8_t: buffer
     return: size_t
     run:
         return: document\binary\tinycbor\cbor_encoder_get_buffer_size(encoder buffer)
@@ -54,17 +54,17 @@ CBOR_INLINE_API CborError cbor_encode_boolean ( CborEncoder * encoder , bool val
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_boolean`](../document.lm2#L15442):**
+**Call shape [`cbor_encode_boolean`](../document.lm2#L15633):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_boolean(input_encoder input_value)
 ```
 
-**Implementation in header:** [cbor.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-255)
+**Implementation in header:** [cbor.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-255) · [LMX adapter: document.lm2:15626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15626)
 
-Source: [cbor.h:255](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L255)
+Source: [cbor.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-255) · [LMX adapter: document.lm2:15626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15626)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_boolean](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L255)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:255 (tinycbor: cbor_encode_boolean)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-255) · [LMX adapter: document.lm2:15626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15626)
 
 
 <a id="method-capi_9897ab74852ae1c3"></a>
@@ -77,7 +77,7 @@ Appends the byte string `string` of length `length` to the CBOR stream provided 
 | Name | LMX type | Meaning |
 |---|---|---|
 | `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `string` | `const_uint8_t_ptr` | Source bytes to encode as a CBOR byte string. † |
+| `string` | `const: @uint8_t` | Source bytes to encode as a CBOR byte string. † |
 | `length` | `size_t` | Length in bytes of the supplied string or encoded data. † |
 
 **LMX result type:** `CborError`.
@@ -88,7 +88,7 @@ CBOR_API CborError cbor_encode_byte_string ( CborEncoder * encoder , const uint8
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_byte_string`](../document.lm2#L15375):**
+**Call shape [`cbor_encode_byte_string`](../document.lm2#L15565):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_byte_string(input_encoder input_string input_length)
@@ -103,9 +103,9 @@ sa: cbor_encode_text_stringz, cbor_encode_text_string
 
 **C implementation:** [cborencoder.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-463)
 
-Source: [cborencoder.c:457](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L457) · [cbor.h:251](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L251) · [cborencoder.c:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L457)
+Source: [cborencoder.c:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-457) · [cbor.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-251) · [LMX adapter: document.lm2:15554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15554) · [cborencoder.c:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-457)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_byte_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L251)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:251 (tinycbor: cbor_encode_byte_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-251) · [LMX adapter: document.lm2:15554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15554)
 
 
 <a id="method-capi_2ec45fef08afa3c8"></a>
@@ -126,17 +126,17 @@ CBOR_INLINE_API CborError cbor_encode_double ( CborEncoder * encoder , double va
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_double`](../document.lm2#L15399):**
+**Call shape [`cbor_encode_double`](../document.lm2#L15590):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_double(input_encoder input_value)
 ```
 
-**Implementation in header:** [cbor.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-267)
+**Implementation in header:** [cbor.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-267) · [LMX adapter: document.lm2:15583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15583)
 
-Source: [cbor.h:267](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L267)
+Source: [cbor.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-267) · [LMX adapter: document.lm2:15583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15583)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_double](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L267)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:267 (tinycbor: cbor_encode_double)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-267) · [LMX adapter: document.lm2:15583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15583)
 
 
 <a id="method-capi_667e2f5d3be5a8fa"></a>
@@ -157,17 +157,17 @@ CBOR_INLINE_API CborError cbor_encode_float ( CborEncoder * encoder , float valu
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_float`](../document.lm2#L15411):**
+**Call shape [`cbor_encode_float`](../document.lm2#L15602):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_float(input_encoder input_value)
 ```
 
-**Implementation in header:** [cbor.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-265)
+**Implementation in header:** [cbor.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-265) · [LMX adapter: document.lm2:15595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15595)
 
-Source: [cbor.h:265](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L265)
+Source: [cbor.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-265) · [LMX adapter: document.lm2:15595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15595)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_float](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L265)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:265 (tinycbor: cbor_encode_float)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-265) · [LMX adapter: document.lm2:15595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15595)
 
 
 <a id="method-capi_5ad9e83294d022bc"></a>
@@ -188,7 +188,7 @@ CBOR_API CborError cbor_encode_float_as_half_float ( CborEncoder * encoder , flo
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_float_as_half_float`](../document.lm2#L15417):**
+**Call shape [`cbor_encode_float_as_half_float`](../document.lm2#L15608):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_float_as_half_float(input_encoder input_value)
@@ -196,9 +196,9 @@ document\binary\tinycbor\cbor_encode_float_as_half_float(input_encoder input_val
 
 **C implementation:** [cborencoder_float.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder_float.c&lang=en#line-32)
 
-Source: [cbor.h:264](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L264)
+Source: [cbor.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-264) · [LMX adapter: document.lm2:15595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15595)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_float_as_half_float](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L264)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:264 (tinycbor: cbor_encode_float_as_half_float)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-264) · [LMX adapter: document.lm2:15595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15595)
 
 
 <a id="method-capi_7a72603aae96a3cf"></a>
@@ -212,7 +212,7 @@ Appends the floating-point value of type `fpType` and pointed to by \a value to 
 |---|---|---|
 | `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
 | `fpType` | `CborType` | CBOR floating-point width/type used to interpret and encode the supplied numeric bytes. † |
-| `value` | `const_void_ptr` | Address of the floating-point representation to encode, with the width selected by this operation. † |
+| `value` | `const: @` | Address of the floating-point representation to encode, with the width selected by this operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -222,7 +222,7 @@ CBOR_API CborError cbor_encode_floating_point ( CborEncoder * encoder , CborType
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_floating_point`](../document.lm2#L15314):**
+**Call shape [`cbor_encode_floating_point`](../document.lm2#L15504):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_floating_point(input_encoder input_fpType input_value)
@@ -240,9 +240,9 @@ sa: cbor_encode_half_float, cbor_encode_float_as_half_float, cbor_encode_float, 
 
 **C implementation:** [cborencoder.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-409)
 
-Source: [cborencoder.c:398](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L398) · [cbor.h:252](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L252) · [cborencoder.c:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L398)
+Source: [cborencoder.c:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-398) · [cbor.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-252) · [LMX adapter: document.lm2:15491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15491) · [cborencoder.c:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-398)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_floating_point](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L252)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:252 (tinycbor: cbor_encode_floating_point)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-252) · [LMX adapter: document.lm2:15491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15491)
 
 
 <a id="method-capi_516d0e40f68be172"></a>
@@ -253,7 +253,7 @@ Source: [cborencoder.c:398](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `value` | `const_void_ptr` | Address of the floating-point representation to encode, with the width selected by this operation. † |
+| `value` | `const: @` | Address of the floating-point representation to encode, with the width selected by this operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -263,17 +263,17 @@ CBOR_INLINE_API CborError cbor_encode_half_float ( CborEncoder * encoder , const
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_half_float`](../document.lm2#L15387):**
+**Call shape [`cbor_encode_half_float`](../document.lm2#L15578):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_half_float(input_encoder input_value)
 ```
 
-**Implementation in header:** [cbor.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-262)
+**Implementation in header:** [cbor.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-262) · [LMX adapter: document.lm2:15570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15570)
 
-Source: [cbor.h:262](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L262)
+Source: [cbor.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-262) · [LMX adapter: document.lm2:15570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15570)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_half_float](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L262)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:262 (tinycbor: cbor_encode_half_float)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-262) · [LMX adapter: document.lm2:15570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15570)
 
 
 <a id="method-capi_870a3e6cf75adef5"></a>
@@ -296,7 +296,7 @@ CBOR_API CborError cbor_encode_int ( CborEncoder * encoder , int64_t value )
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_int`](../document.lm2#L15430):**
+**Call shape [`cbor_encode_int`](../document.lm2#L15621):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_int(input_encoder input_value)
@@ -311,9 +311,9 @@ sa: cbor_encode_negative_int, cbor_encode_uint
 
 **C implementation:** [cborencoder.c:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-372)
 
-Source: [cborencoder.c:366](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L366) · [cbor.h:244](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L244) · [cborencoder.c:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L366)
+Source: [cborencoder.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-366) · [cbor.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-244) · [LMX adapter: document.lm2:15613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15613) · [cborencoder.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-366)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_int](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L244)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:244 (tinycbor: cbor_encode_int)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-244) · [LMX adapter: document.lm2:15613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15613)
 
 
 <a id="method-capi_804ef0db8e4520bf"></a>
@@ -336,7 +336,7 @@ CBOR_API CborError cbor_encode_negative_int ( CborEncoder * encoder , uint64_t a
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_negative_int`](../document.lm2#L15529):**
+**Call shape [`cbor_encode_negative_int`](../document.lm2#L15721):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_negative_int(input_encoder input_absolute_value)
@@ -353,9 +353,9 @@ sa: cbor_encode_uint, cbor_encode_int
 
 **C implementation:** [cborencoder.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-361)
 
-Source: [cborencoder.c:353](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L353) · [cbor.h:245](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L245) · [cborencoder.c:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L353)
+Source: [cborencoder.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-353) · [cbor.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-245) · [LMX adapter: document.lm2:15711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15711) · [cborencoder.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-353)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_negative_int](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L245)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:245 (tinycbor: cbor_encode_negative_int)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-245) · [LMX adapter: document.lm2:15711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15711)
 
 
 <a id="method-capi_0c319438c6713f6e"></a>
@@ -375,17 +375,17 @@ CBOR_INLINE_API CborError cbor_encode_null ( CborEncoder * encoder )
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_null`](../document.lm2#L15994):**
+**Call shape [`cbor_encode_null`](../document.lm2#L16191):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_null(input_encoder)
 ```
 
-**Implementation in header:** [cbor.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-257)
+**Implementation in header:** [cbor.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-257) · [LMX adapter: document.lm2:16186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16186)
 
-Source: [cbor.h:257](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L257)
+Source: [cbor.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-257) · [LMX adapter: document.lm2:16186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16186)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_null](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L257)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:257 (tinycbor: cbor_encode_null)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-257) · [LMX adapter: document.lm2:16186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16186)
 
 
 <a id="method-capi_19d3364e050caf23"></a>
@@ -398,7 +398,7 @@ Puts the data of length `length` in `raw` into to the encoding buffer of \a enco
 | Name | LMX type | Meaning |
 |---|---|---|
 | `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `raw` | `const_uint8_t_ptr` | Already encoded CBOR bytes to append to the output stream. † |
+| `raw` | `const: @uint8_t` | Already encoded CBOR bytes to append to the output stream. † |
 | `length` | `size_t` | Length in bytes of the supplied string or encoded data. † |
 
 **LMX result type:** `CborError`.
@@ -409,7 +409,7 @@ CBOR_API CborError cbor_encode_raw ( CborEncoder * encoder , const uint8_t * raw
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_raw`](../document.lm2#L15360):**
+**Call shape [`cbor_encode_raw`](../document.lm2#L15550):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
@@ -424,9 +424,9 @@ sa: CborError cbor_encode_byte_string
 
 **C implementation:** [cborencoder.c:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-489)
 
-Source: [cborencoder.c:480](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L480) · [cbor.h:253](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L253) · [cborencoder.c:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L480)
+Source: [cborencoder.c:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-480) · [cbor.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-253) · [LMX adapter: document.lm2:15537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15537) · [cborencoder.c:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-480)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_raw](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L253)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:253 (tinycbor: cbor_encode_raw)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-253) · [LMX adapter: document.lm2:15537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15537)
 
 
 <a id="method-capi_f09bcc52bab29783"></a>
@@ -449,7 +449,7 @@ CBOR_API CborError cbor_encode_simple_value ( CborEncoder * encoder , uint8_t va
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_simple_value`](../document.lm2#L15554):**
+**Call shape [`cbor_encode_simple_value`](../document.lm2#L15746):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
@@ -465,9 +465,9 @@ variable contains a number that is not a valid simple type.
 
 **C implementation:** [cborencoder.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-388)
 
-Source: [cborencoder.c:381](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L381) · [cbor.h:246](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L246) · [cborencoder.c:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L381)
+Source: [cborencoder.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-381) · [cbor.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-246) · [LMX adapter: document.lm2:15738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15738) · [cborencoder.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-381)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_simple_value](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L246)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:246 (tinycbor: cbor_encode_simple_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-246) · [LMX adapter: document.lm2:15738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15738)
 
 
 <a id="method-capi_3c731a0a6687cfab"></a>
@@ -490,7 +490,7 @@ CBOR_API CborError cbor_encode_tag ( CborEncoder * encoder , CborTag tag )
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_tag`](../document.lm2#L15297):**
+**Call shape [`cbor_encode_tag`](../document.lm2#L15486):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
@@ -505,9 +505,9 @@ sa: CborTag
 
 **C implementation:** [cborencoder.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-432)
 
-Source: [cborencoder.c:427](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L427) · [cbor.h:247](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L247) · [cborencoder.c:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L427)
+Source: [cborencoder.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-427) · [cbor.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-247) · [LMX adapter: document.lm2:15478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15478) · [cborencoder.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-427)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_tag](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L247)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:247 (tinycbor: cbor_encode_tag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-247) · [LMX adapter: document.lm2:15478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15478)
 
 
 <a id="method-capi_0a4e4e1df444fd28"></a>
@@ -520,7 +520,7 @@ Appends the text string `string` of length `length` to the CBOR stream provided 
 | Name | LMX type | Meaning |
 |---|---|---|
 | `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `string` | `const_char_ptr` | Character data processed by this text operation. † |
+| `string` | `const: @char` | Character data processed by this text operation. † |
 | `length` | `size_t` | Length in bytes of the supplied string or encoded data. † |
 
 **LMX result type:** `CborError`.
@@ -531,7 +531,7 @@ CBOR_API CborError cbor_encode_text_string ( CborEncoder * encoder , const char 
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_text_string`](../document.lm2#L15342):**
+**Call shape [`cbor_encode_text_string`](../document.lm2#L15532):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_text_string(input_encoder input_string input_length)
@@ -546,9 +546,9 @@ sa: CborError cbor_encode_text_stringz, cbor_encode_byte_string
 
 **C implementation:** [cborencoder.c:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-475)
 
-Source: [cborencoder.c:468](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L468) · [cbor.h:248](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L248) · [cborencoder.c:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L468)
+Source: [cborencoder.c:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-468) · [cbor.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-248) · [LMX adapter: document.lm2:15521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15521) · [cborencoder.c:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-468)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_text_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L248)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:248 (tinycbor: cbor_encode_text_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-248) · [LMX adapter: document.lm2:15521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15521)
 
 
 <a id="method-capi_2c514d2518f2afbb"></a>
@@ -559,7 +559,7 @@ Source: [cborencoder.c:468](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `encoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `string` | `const_char_ptr` | Character data processed by this text operation. † |
+| `string` | `const: @char` | Character data processed by this text operation. † |
 
 **LMX result type:** `CborError`.
 
@@ -569,17 +569,17 @@ CBOR_INLINE_API CborError cbor_encode_text_stringz ( CborEncoder * encoder , con
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_text_stringz`](../document.lm2#L15326):**
+**Call shape [`cbor_encode_text_stringz`](../document.lm2#L15516):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_text_stringz(input_encoder input_string)
 ```
 
-**Implementation in header:** [cbor.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-249)
+**Implementation in header:** [cbor.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-249) · [LMX adapter: document.lm2:15509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15509)
 
-Source: [cbor.h:249](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L249)
+Source: [cbor.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-249) · [LMX adapter: document.lm2:15509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15509)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_text_stringz](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L249)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:249 (tinycbor: cbor_encode_text_stringz)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-249) · [LMX adapter: document.lm2:15509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15509)
 
 
 <a id="method-capi_0b001572144f2387"></a>
@@ -602,7 +602,7 @@ CBOR_API CborError cbor_encode_uint ( CborEncoder * encoder , uint64_t value )
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_uint`](../document.lm2#L15541):**
+**Call shape [`cbor_encode_uint`](../document.lm2#L15733):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_uint(input_encoder input_value)
@@ -617,9 +617,9 @@ sa: cbor_encode_negative_int, cbor_encode_int
 
 **C implementation:** [cborencoder.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-348)
 
-Source: [cborencoder.c:342](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L342) · [cbor.h:243](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L243) · [cborencoder.c:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L342)
+Source: [cborencoder.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-342) · [cbor.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-243) · [LMX adapter: document.lm2:15725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15725) · [cborencoder.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-342)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_uint](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L243)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:243 (tinycbor: cbor_encode_uint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-243) · [LMX adapter: document.lm2:15725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15725)
 
 
 <a id="method-capi_e7f2f7406fd20a8b"></a>
@@ -639,17 +639,17 @@ CBOR_INLINE_API CborError cbor_encode_undefined ( CborEncoder * encoder )
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_undefined`](../document.lm2#L15999):**
+**Call shape [`cbor_encode_undefined`](../document.lm2#L16196):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_undefined(input_encoder)
 ```
 
-**Implementation in header:** [cbor.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-259)
+**Implementation in header:** [cbor.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-259) · [LMX adapter: document.lm2:16186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16186)
 
-Source: [cbor.h:259](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L259)
+Source: [cbor.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-259) · [LMX adapter: document.lm2:16186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16186)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encode_undefined](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L259)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:259 (tinycbor: cbor_encode_undefined)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-259) · [LMX adapter: document.lm2:16186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16186)
 
 
 <a id="method-capi_ff38cfdaaceea25a"></a>
@@ -662,7 +662,7 @@ Closes the CBOR container (array or map) provided by `containerEncoder` and upda
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parentEncoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `containerEncoder` | `@const_CborEncoder` | CBOR encoder state for writing values and containers. † |
+| `containerEncoder` | `const: @CborEncoder` | CBOR encoder state for writing values and containers. † |
 
 **LMX result type:** `CborError`.
 
@@ -672,7 +672,7 @@ CBOR_API CborError cbor_encoder_close_container ( CborEncoder * parentEncoder , 
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encoder_close_container`](../document.lm2#L15492):**
+**Call shape [`cbor_encoder_close_container`](../document.lm2#L15683):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_close_container(input_parentEncoder input_containerEncoder)
@@ -691,9 +691,9 @@ sa: cbor_encoder_create_array(), cbor_encoder_create_map()
 
 **C implementation:** [cborencoder.c:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-580)
 
-Source: [cborencoder.c:568](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L568) · [cbor.h:272](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L272)
+Source: [cborencoder.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-568) · [cbor.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-272) · [LMX adapter: document.lm2:15673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15673)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encoder_close_container](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L272)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:272 (tinycbor: cbor_encoder_close_container)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-272) · [LMX adapter: document.lm2:15673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15673)
 
 
 <a id="method-capi_3be371876f420812"></a>
@@ -704,7 +704,7 @@ Source: [cborencoder.c:568](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `parentEncoder` | `@CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `containerEncoder` | `@const_CborEncoder` | CBOR encoder state for writing values and containers. † |
+| `containerEncoder` | `const: @CborEncoder` | CBOR encoder state for writing values and containers. † |
 
 **LMX result type:** `CborError`.
 
@@ -714,7 +714,7 @@ CBOR_API CborError cbor_encoder_close_container_checked ( CborEncoder * parentEn
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encoder_close_container_checked`](../document.lm2#L15498):**
+**Call shape [`cbor_encoder_close_container_checked`](../document.lm2#L15689):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncoder input_containerEncoder)
@@ -740,9 +740,9 @@ sa: cbor_encoder_create_array(), cbor_encoder_create_map()
 
 **C implementation:** [cborencoder_close_container_checked.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder_close_container_checked.c&lang=en#line-48)
 
-Source: [cborencoder_close_container_checked.c:34](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder_close_container_checked.c#L34) · [cbor.h:273](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L273)
+Source: [cborencoder_close_container_checked.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder_close_container_checked.c&lang=en#line-34) · [cbor.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-273) · [LMX adapter: document.lm2:15673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15673)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encoder_close_container_checked](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L273)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:273 (tinycbor: cbor_encoder_close_container_checked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-273) · [LMX adapter: document.lm2:15673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15673)
 
 
 <a id="method-capi_b6416bcee224a875"></a>
@@ -766,7 +766,7 @@ CBOR_API CborError cbor_encoder_create_array ( CborEncoder * parentEncoder , Cbo
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encoder_create_array`](../document.lm2#L15460):**
+**Call shape [`cbor_encoder_create_array`](../document.lm2#L15651):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arrayEncoder input_length)
@@ -786,9 +786,9 @@ sa: cbor_encoder_create_map
 
 **C implementation:** [cborencoder.c:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-537)
 
-Source: [cborencoder.c:523](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L523) · [cbor.h:270](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L270) · [cborencoder.c:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L523)
+Source: [cborencoder.c:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-523) · [cbor.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-270) · [LMX adapter: document.lm2:15638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15638) · [cborencoder.c:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-523)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encoder_create_array](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L270)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:270 (tinycbor: cbor_encoder_create_array)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-270) · [LMX adapter: document.lm2:15638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15638)
 
 <a id="scenario-more_data_tinycbor_array"></a>
 **Visit TinyCBOR array items**
@@ -854,7 +854,7 @@ CBOR_API CborError cbor_encoder_create_map ( CborEncoder * parentEncoder , CborE
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encoder_create_map`](../document.lm2#L15477):**
+**Call shape [`cbor_encoder_create_map`](../document.lm2#L15668):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEncoder input_length)
@@ -879,9 +879,9 @@ sa: cbor_encoder_create_array
 
 **C implementation:** [cborencoder.c:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-561)
 
-Source: [cborencoder.c:542](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L542) · [cbor.h:271](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L271) · [cborencoder.c:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L542)
+Source: [cborencoder.c:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-542) · [cbor.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-271) · [LMX adapter: document.lm2:15655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15655) · [cborencoder.c:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-542)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encoder_create_map](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L271)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:271 (tinycbor: cbor_encoder_create_map)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-271) · [LMX adapter: document.lm2:15655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15655)
 
 
 <a id="method-capi_b4614a8ac8da2f6c"></a>
@@ -891,8 +891,8 @@ Source: [cborencoder.c:542](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@const_CborEncoder` | CBOR encoder state for writing values and containers. † |
-| `buffer` | `const_uint8_t_ptr` | Start of the destination CBOR encoding buffer. † |
+| `encoder` | `const: @CborEncoder` | CBOR encoder state for writing values and containers. † |
+| `buffer` | `const: @uint8_t` | Start of the destination CBOR encoding buffer. † |
 
 **LMX result type:** `size_t`.
 
@@ -902,17 +902,17 @@ CBOR_INLINE_API size_t cbor_encoder_get_buffer_size ( const CborEncoder * encode
 
 **Native result:** `size_t`.
 
-**Call shape [`cbor_encoder_get_buffer_size`](../document.lm2#L15623):**
+**Call shape [`cbor_encoder_get_buffer_size`](../document.lm2#L15815):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_get_buffer_size(input_encoder input_buffer)
 ```
 
-**Implementation in header:** [cbor.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-280)
+**Implementation in header:** [cbor.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-280) · [LMX adapter: document.lm2:15808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15808)
 
-Source: [cbor.h:280](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L280)
+Source: [cbor.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-280) · [LMX adapter: document.lm2:15808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15808)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encoder_get_buffer_size](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L280)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:280 (tinycbor: cbor_encoder_get_buffer_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-280) · [LMX adapter: document.lm2:15808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15808)
 
 
 <a id="method-capi_a902960495df5f9d"></a>
@@ -922,7 +922,7 @@ Source: [cbor.h:280](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@const_CborEncoder` | CBOR encoder state for writing values and containers. † |
+| `encoder` | `const: @CborEncoder` | CBOR encoder state for writing values and containers. † |
 
 **LMX result type:** `size_t`.
 
@@ -932,7 +932,7 @@ CBOR_INLINE_API size_t cbor_encoder_get_extra_bytes_needed ( const CborEncoder *
 
 **Native result:** `size_t`.
 
-**Call shape [`cbor_encoder_get_extra_bytes_needed`](../document.lm2#L16057):**
+**Call shape [`cbor_encoder_get_extra_bytes_needed`](../document.lm2#L16254):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(input_encoder)
@@ -950,11 +950,11 @@ int: atLeast16 measured >= 16
 
 The test is false for 15 and true for 16. The measured value remains available.
 
-**Implementation in header:** [cbor.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-285)
+**Implementation in header:** [cbor.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-285) · [LMX adapter: document.lm2:16249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16249)
 
-Source: [cbor.h:285](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L285)
+Source: [cbor.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-285) · [LMX adapter: document.lm2:16249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16249)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encoder_get_extra_bytes_needed](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L285)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:285 (tinycbor: cbor_encoder_get_extra_bytes_needed)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-285) · [LMX adapter: document.lm2:16249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16249)
 
 
 <a id="method-capi_1cbc8a834cc08c9e"></a>
@@ -977,7 +977,7 @@ CBOR_API void cbor_encoder_init ( CborEncoder * encoder , uint8_t * buffer , siz
 
 **Native result:** `void`.
 
-**Call shape [`cbor_encoder_init`](../document.lm2#L15515):**
+**Call shape [`cbor_encoder_init`](../document.lm2#L15706):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_init(input_encoder input_buffer input_size input_flags)
@@ -985,9 +985,9 @@ document\binary\tinycbor\cbor_encoder_init(input_encoder input_buffer input_size
 
 **C implementation:** [cborencoder.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-195)
 
-Source: [cborencoder.c:190](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L190) · [cbor.h:241](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L241) · [cborencoder.c:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L190)
+Source: [cborencoder.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-190) · [cbor.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-241) · [LMX adapter: document.lm2:15694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15694) · [cborencoder.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-190)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encoder_init](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L241)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:241 (tinycbor: cbor_encoder_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-241) · [LMX adapter: document.lm2:15694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15694)
 
 
 <a id="method-capi_0c0b86380a757226"></a>
@@ -1007,7 +1007,7 @@ CBOR_API void cbor_encoder_init_writer ( CborEncoder * encoder , CborEncoderWrit
 
 **Native result:** `void`.
 
-**Call shape [`cbor_encoder_init_writer`](../document.lm2#L15284):**
+**Call shape [`cbor_encoder_init_writer`](../document.lm2#L15473):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_init_writer(input_encoder input_writer input_arg3)
@@ -1015,9 +1015,9 @@ document\binary\tinycbor\cbor_encoder_init_writer(input_encoder input_writer inp
 
 **C implementation:** [cborencoder.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-203)
 
-Source: [cbor.h:242](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L242) · [cborencoder.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborencoder.c#L203)
+Source: [cbor.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-242) · [LMX adapter: document.lm2:15464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15464) · [cborencoder.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-203)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_encoder_init_writer](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L242)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:242 (tinycbor: cbor_encoder_init_writer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-242) · [LMX adapter: document.lm2:15464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15464)
 
 
 <a id="method-capi_af53907239dc3b15"></a>
@@ -1029,7 +1029,7 @@ Source: [cbor.h:242](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 |---|---|---|
 | `error` | `CborError` | CBOR error code whose explanatory text is requested. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 CBOR_API const char * cbor_error_string ( CborError error )
@@ -1037,7 +1037,7 @@ CBOR_API const char * cbor_error_string ( CborError error )
 
 **Native result:** `const char *`.
 
-**Call shape [`cbor_error_string`](../document.lm2#L15153):**
+**Call shape [`cbor_error_string`](../document.lm2#L15369):**
 
 ```lm2
 document\binary\tinycbor\cbor_error_string(input_error)
@@ -1045,9 +1045,9 @@ document\binary\tinycbor\cbor_error_string(input_error)
 
 **C implementation:** [cborerrorstrings.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborerrorstrings.c&lang=en#line-80)
 
-Source: [cbor.h:206](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L206)
+Source: [cbor.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-206) · [LMX adapter: document.lm2:15364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15364)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_error_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L206)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:206 (tinycbor: cbor_error_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-206) · [LMX adapter: document.lm2:15364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15364)
 
 
 <a id="method-capi_7bc3525d35c88fd2"></a>
@@ -1059,7 +1059,7 @@ Initializes the CBOR parser for parsing `size` bytes beginning at \a buffer. Par
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_uint8_t_ptr` | Encoded CBOR byte stream to parse. † |
+| `buffer` | `const: @uint8_t` | Encoded CBOR byte stream to parse. † |
 | `size` | `size_t` | Number of available encoded CBOR bytes. † |
 | `flags` | `uint32_t` | CBOR parser global flags controlling decoding. † |
 | `parser` | `@CborParser` | Parser state for the encoded CBOR document. † |
@@ -1073,7 +1073,7 @@ CBOR_API CborError cbor_parser_init ( const uint8_t * buffer , size_t size , uin
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_parser_init`](../document.lm2#L15271):**
+**Call shape [`cbor_parser_init`](../document.lm2#L15459):**
 
 ```lm2
 document\binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags input_parser input_it)
@@ -1091,9 +1091,9 @@ threads can iterate.
 
 **C implementation:** [cborparser.c:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-336)
 
-Source: [cborparser.c:326](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L326) · [cbor.h:355](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L355) · [cborparser.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborparser.c#L326)
+Source: [cborparser.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-326) · [cbor.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-355) · [LMX adapter: document.lm2:15444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15444) · [cborparser.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-326)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_parser_init](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L355)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:355 (tinycbor: cbor_parser_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-355) · [LMX adapter: document.lm2:15444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15444)
 
 
 <a id="method-capi_f644a2459f438ebc"></a>
@@ -1103,7 +1103,7 @@ Source: [cborparser.c:326](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ops` | `@const_struct_CborParserOperations` | Custom input-operation table used by the CBOR parser to obtain encoded bytes. † |
+| `ops` | `const: @struct_CborParserOperations` | Custom input-operation table used by the CBOR parser to obtain encoded bytes. † |
 | `parser` | `@CborParser` | Parser state for the encoded CBOR document. † |
 | `it` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `token` | `@` | Application context passed to the custom CBOR reader, writer or presentation callback selected by this operation. † |
@@ -1116,7 +1116,7 @@ CBOR_API CborError cbor_parser_init_reader ( const struct CborParserOperations *
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_parser_init_reader`](../document.lm2#L15984):**
+**Call shape [`cbor_parser_init_reader`](../document.lm2#L16181):**
 
 ```lm2
 document\binary\tinycbor\cbor_parser_init_reader(input_ops input_parser input_it input_token)
@@ -1124,9 +1124,9 @@ document\binary\tinycbor\cbor_parser_init_reader(input_ops input_parser input_it
 
 **C implementation:** [cborparser.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-348)
 
-Source: [cbor.h:356](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L356)
+Source: [cbor.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-356) · [LMX adapter: document.lm2:16168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16168)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_parser_init_reader](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L356)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:356 (tinycbor: cbor_parser_init_reader)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-356) · [LMX adapter: document.lm2:16168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16168)
 
 
 <a id="method-capi_2937b388cc5104b3"></a>
@@ -1148,7 +1148,7 @@ CBOR_API CborError cbor_value_advance ( CborValue * it )
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_advance`](../document.lm2#L16013):**
+**Call shape [`cbor_value_advance`](../document.lm2#L16210):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_advance(input_it)
@@ -1166,9 +1166,9 @@ sa: cbor_value_at_end(), cbor_value_advance_fixed(), cbor_value_enter_container(
 
 **C implementation:** [cborparser.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-506)
 
-Source: [cborparser.c:492](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L492) · [cbor.h:366](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L366)
+Source: [cborparser.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-492) · [cbor.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-366) · [LMX adapter: document.lm2:16201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16201)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_advance](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L366)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:366 (tinycbor: cbor_value_advance)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-366) · [LMX adapter: document.lm2:16201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16201)
 
 
 <a id="method-capi_784ecb09187f3ec5"></a>
@@ -1190,7 +1190,7 @@ CBOR_API CborError cbor_value_advance_fixed ( CborValue * it )
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_advance_fixed`](../document.lm2#L16020):**
+**Call shape [`cbor_value_advance_fixed`](../document.lm2#L16217):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_advance_fixed(input_it)
@@ -1213,9 +1213,9 @@ sa: cbor_value_at_end(), cbor_value_advance(), cbor_value_enter_container(), cbo
 
 **C implementation:** [cborparser.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-454)
 
-Source: [cborparser.c:439](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L439) · [cbor.h:365](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L365)
+Source: [cborparser.c:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-439) · [cbor.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-365) · [LMX adapter: document.lm2:16201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16201)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_advance_fixed](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L365)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:365 (tinycbor: cbor_value_advance_fixed)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-365) · [LMX adapter: document.lm2:16201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16201)
 
 
 <a id="method-capi_1af0653482f65322"></a>
@@ -1225,7 +1225,7 @@ Source: [cborparser.c:439](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `it` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1235,17 +1235,17 @@ CBOR_INLINE_API bool cbor_value_at_end ( const CborValue * it )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_at_end`](../document.lm2#L16088):**
+**Call shape [`cbor_value_at_end`](../document.lm2#L16285):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_at_end(input_it)
 ```
 
-**Implementation in header:** [cbor.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-360)
+**Implementation in header:** [cbor.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-360) · [LMX adapter: document.lm2:16280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16280)
 
-Source: [cbor.h:360](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L360)
+Source: [cbor.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-360) · [LMX adapter: document.lm2:16280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16280)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_at_end](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L360)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:360 (tinycbor: cbor_value_at_end)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-360) · [LMX adapter: document.lm2:16280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16280)
 
 
 <a id="method-capi_aad7518bc060bdde"></a>
@@ -1265,17 +1265,17 @@ CBOR_INLINE_API CborError cbor_value_begin_string_iteration ( CborValue * value 
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_begin_string_iteration`](../document.lm2#L16042):**
+**Call shape [`cbor_value_begin_string_iteration`](../document.lm2#L16239):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_begin_string_iteration(input_value)
 ```
 
-**Implementation in header:** [cbor.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-533)
+**Implementation in header:** [cbor.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-533) · [LMX adapter: document.lm2:16234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16234)
 
-Source: [cbor.h:533](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L533)
+Source: [cbor.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-533) · [LMX adapter: document.lm2:16234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16234)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_begin_string_iteration](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L533)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:533 (tinycbor: cbor_value_begin_string_iteration)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-533) · [LMX adapter: document.lm2:16234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16234)
 
 
 <a id="method-capi_096c8c82958c03c6"></a>
@@ -1287,7 +1287,7 @@ Calculates the length of the byte or text string that `value` points to and stor
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `length` | `@size_t` | Receives the decoded string or current string-chunk length in bytes. † |
 
 **LMX result type:** `CborError`.
@@ -1298,7 +1298,7 @@ CBOR_API CborError cbor_value_calculate_string_length ( const CborValue * value 
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_calculate_string_length`](../document.lm2#L15889):**
+**Call shape [`cbor_value_calculate_string_length`](../document.lm2#L16083):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_calculate_string_length(input_value input_length)
@@ -1322,9 +1322,9 @@ sa: cbor_value_get_string_length(), cbor_value_copy_text_string(), cbor_value_co
 
 **C implementation:** [cborparser.c:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-954)
 
-Source: [cborparser.c:936](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L936) · [cbor.h:491](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L491) · [cborparser.c:936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborparser.c#L936)
+Source: [cborparser.c:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-936) · [cbor.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-491) · [LMX adapter: document.lm2:16073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16073) · [cborparser.c:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-936)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_calculate_string_length](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L491)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:491 (tinycbor: cbor_value_calculate_string_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-491) · [LMX adapter: document.lm2:16073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16073)
 
 
 <a id="method-capi_05cab97bd7031e86"></a>
@@ -1334,7 +1334,7 @@ Source: [cborparser.c:936](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `buffer` | `@uint8_t` | Destination buffer receiving the decoded string contents. † |
 | `buflen` | `@size_t` | On entry, destination capacity in bytes; receives the string length required or copied by the operation. † |
 | `next` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
@@ -1347,17 +1347,17 @@ CBOR_INLINE_API CborError cbor_value_copy_byte_string ( const CborValue * value 
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_copy_byte_string`](../document.lm2#L15953):**
+**Call shape [`cbor_value_copy_byte_string`](../document.lm2#L16148):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_copy_byte_string(input_value input_buffer input_buflen input_next)
 ```
 
-**Implementation in header:** [cbor.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-499)
+**Implementation in header:** [cbor.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-499) · [LMX adapter: document.lm2:16136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16136)
 
-Source: [cbor.h:499](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L499)
+Source: [cbor.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-499) · [LMX adapter: document.lm2:16136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16136)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_copy_byte_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L499)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:499 (tinycbor: cbor_value_copy_byte_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-499) · [LMX adapter: document.lm2:16136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16136)
 
 
 <a id="method-capi_d0c93f6cd720fd8a"></a>
@@ -1367,7 +1367,7 @@ Source: [cbor.h:499](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `buffer` | `@char` | Destination buffer receiving the decoded string contents. † |
 | `buflen` | `@size_t` | On entry, destination capacity in bytes; receives the string length required or copied by the operation. † |
 | `next` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
@@ -1380,17 +1380,17 @@ CBOR_INLINE_API CborError cbor_value_copy_text_string ( const CborValue * value 
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_copy_text_string`](../document.lm2#L15743):**
+**Call shape [`cbor_value_copy_text_string`](../document.lm2#L15937):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_copy_text_string(input_value input_buffer input_buflen input_next)
 ```
 
-**Implementation in header:** [cbor.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-493)
+**Implementation in header:** [cbor.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-493) · [LMX adapter: document.lm2:15925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15925)
 
-Source: [cbor.h:493](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L493)
+Source: [cbor.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-493) · [LMX adapter: document.lm2:15925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15925)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_copy_text_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L493)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:493 (tinycbor: cbor_value_copy_text_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-493) · [LMX adapter: document.lm2:15925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15925)
 
 
 <a id="method-capi_e9508f1d1f19ca9e"></a>
@@ -1400,7 +1400,7 @@ Source: [cbor.h:493](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `buffer` | `@@uint8_t` | Receives the newly allocated copy of the decoded string. † |
 | `buflen` | `@size_t` | Receives the length of the duplicated string in bytes. † |
 | `next` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
@@ -1413,17 +1413,17 @@ CBOR_INLINE_API CborError cbor_value_dup_byte_string ( const CborValue * value ,
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_dup_byte_string`](../document.lm2#L15863):**
+**Call shape [`cbor_value_dup_byte_string`](../document.lm2#L16057):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_dup_byte_string(input_value input_buffer input_buflen input_next)
 ```
 
-**Implementation in header:** [cbor.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-512)
+**Implementation in header:** [cbor.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-512) · [LMX adapter: document.lm2:16046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16046)
 
-Source: [cbor.h:512](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L512)
+Source: [cbor.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-512) · [LMX adapter: document.lm2:16046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16046)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_dup_byte_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L512)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:512 (tinycbor: cbor_value_dup_byte_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-512) · [LMX adapter: document.lm2:16046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16046)
 
 
 <a id="method-capi_02b53f8dda3c1959"></a>
@@ -1433,7 +1433,7 @@ Source: [cbor.h:512](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `buffer` | `@@char` | Receives the newly allocated copy of the decoded string. † |
 | `buflen` | `@size_t` | Receives the length of the duplicated string in bytes. † |
 | `next` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
@@ -1446,17 +1446,17 @@ CBOR_INLINE_API CborError cbor_value_dup_text_string ( const CborValue * value ,
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_dup_text_string`](../document.lm2#L15847):**
+**Call shape [`cbor_value_dup_text_string`](../document.lm2#L16041):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_dup_text_string(input_value input_buffer input_buflen input_next)
 ```
 
-**Implementation in header:** [cbor.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-506)
+**Implementation in header:** [cbor.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-506) · [LMX adapter: document.lm2:16030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16030)
 
-Source: [cbor.h:506](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L506)
+Source: [cbor.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-506) · [LMX adapter: document.lm2:16030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16030)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_dup_text_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L506)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:506 (tinycbor: cbor_value_dup_text_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-506) · [LMX adapter: document.lm2:16030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16030)
 
 
 <a id="method-capi_2c632f573490ee80"></a>
@@ -1468,7 +1468,7 @@ Creates a CborValue iterator pointing to the first element of the container repr
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `it` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `recursed` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
@@ -1479,7 +1479,7 @@ CBOR_API CborError cbor_value_enter_container ( const CborValue * it , CborValue
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_enter_container`](../document.lm2#L15727):**
+**Call shape [`cbor_value_enter_container`](../document.lm2#L15920):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_enter_container(input_it input_recursed)
@@ -1496,9 +1496,9 @@ sa: cbor_value_is_container(), cbor_value_leave_container(), cbor_value_advance(
 
 **C implementation:** [cborparser.c:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-569)
 
-Source: [cborparser.c:559](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L559) · [cbor.h:369](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L369)
+Source: [cborparser.c:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-559) · [cbor.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-369) · [LMX adapter: document.lm2:15910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15910)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_enter_container](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L369)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:369 (tinycbor: cbor_value_enter_container)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-369) · [LMX adapter: document.lm2:15910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15910)
 
 
 <a id="method-capi_fe4672b56ff872cf"></a>
@@ -1518,17 +1518,17 @@ CBOR_INLINE_API CborError cbor_value_finish_string_iteration ( CborValue * value
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_finish_string_iteration`](../document.lm2#L16047):**
+**Call shape [`cbor_value_finish_string_iteration`](../document.lm2#L16244):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_finish_string_iteration(input_value)
 ```
 
-**Implementation in header:** [cbor.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-541)
+**Implementation in header:** [cbor.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-541) · [LMX adapter: document.lm2:16234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16234)
 
-Source: [cbor.h:541](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L541)
+Source: [cbor.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-541) · [LMX adapter: document.lm2:16234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16234)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_finish_string_iteration](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L541)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:541 (tinycbor: cbor_value_finish_string_iteration)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-541) · [LMX adapter: document.lm2:16234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16234)
 
 
 <a id="method-capi_f3637be11f866796"></a>
@@ -1538,7 +1538,7 @@ Source: [cbor.h:541](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `length` | `@size_t` | Receives the number of items in the CBOR array. † |
 
 **LMX result type:** `CborError`.
@@ -1549,17 +1549,17 @@ CBOR_INLINE_API CborError cbor_value_get_array_length ( const CborValue * value 
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_array_length`](../document.lm2#L15895):**
+**Call shape [`cbor_value_get_array_length`](../document.lm2#L16089):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_array_length(input_value input_length)
 ```
 
-**Implementation in header:** [cbor.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-570)
+**Implementation in header:** [cbor.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-570) · [LMX adapter: document.lm2:16073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16073)
 
-Source: [cbor.h:570](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L570)
+Source: [cbor.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-570) · [LMX adapter: document.lm2:16073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16073)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_array_length](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L570)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:570 (tinycbor: cbor_value_get_array_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-570) · [LMX adapter: document.lm2:16073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16073)
 
 
 <a id="method-capi_a607f29694608a30"></a>
@@ -1569,7 +1569,7 @@ Source: [cbor.h:570](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `result` | `@native_bool` | Receives the decoded Boolean value. † |
 
 **LMX result type:** `CborError`.
@@ -1580,17 +1580,17 @@ CBOR_INLINE_API CborError cbor_value_get_boolean ( const CborValue * value , boo
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_boolean`](../document.lm2#L15831):**
+**Call shape [`cbor_value_get_boolean`](../document.lm2#L16025):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_boolean(input_value input_result)
 ```
 
-**Implementation in header:** [cbor.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-393)
+**Implementation in header:** [cbor.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-393) · [LMX adapter: document.lm2:16018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16018)
 
-Source: [cbor.h:393](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L393)
+Source: [cbor.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-393) · [LMX adapter: document.lm2:16018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16018)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_boolean](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L393)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:393 (tinycbor: cbor_value_get_boolean)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-393) · [LMX adapter: document.lm2:16018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16018)
 
 
 <a id="method-capi_745d8feb8134ec17"></a>
@@ -1600,8 +1600,8 @@ Source: [cbor.h:393](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
-| `bufferptr` | `const_uint8_t_ptr_ptr` | Receives the address of the current decoded string chunk within the encoded input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `bufferptr` | `const: @@uint8_t` | Receives the address of the current decoded string chunk within the encoded input. † |
 | `len` | `@size_t` | Receives the size of the current string chunk in bytes. † |
 | `next` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
@@ -1613,17 +1613,17 @@ CBOR_INLINE_API CborError cbor_value_get_byte_string_chunk ( const CborValue * v
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_byte_string_chunk`](../document.lm2#L15688):**
+**Call shape [`cbor_value_get_byte_string_chunk`](../document.lm2#L15881):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_byte_string_chunk(input_value input_bufferptr input_len input_next)
 ```
 
-**Implementation in header:** [cbor.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-555)
+**Implementation in header:** [cbor.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-555) · [LMX adapter: document.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15869)
 
-Source: [cbor.h:555](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L555)
+Source: [cbor.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-555) · [LMX adapter: document.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15869)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_byte_string_chunk](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L555)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:555 (tinycbor: cbor_value_get_byte_string_chunk)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-555) · [LMX adapter: document.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15869)
 
 
 <a id="method-capi_f4720e281781dbf1"></a>
@@ -1633,7 +1633,7 @@ Source: [cbor.h:555](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `result` | `@double` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `CborError`.
@@ -1644,17 +1644,17 @@ CBOR_INLINE_API CborError cbor_value_get_double ( const CborValue * value , doub
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_double`](../document.lm2#L15755):**
+**Call shape [`cbor_value_get_double`](../document.lm2#L15949):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_double(input_value input_result)
 ```
 
-**Implementation in header:** [cbor.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-626)
+**Implementation in header:** [cbor.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-626) · [LMX adapter: document.lm2:15942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15942)
 
-Source: [cbor.h:626](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L626)
+Source: [cbor.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-626) · [LMX adapter: document.lm2:15942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15942)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_double](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L626)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:626 (tinycbor: cbor_value_get_double)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-626) · [LMX adapter: document.lm2:15942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15942)
 
 
 <a id="method-capi_b567ed393663c1b9"></a>
@@ -1664,7 +1664,7 @@ Source: [cbor.h:626](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `result` | `@float` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `CborError`.
@@ -1675,17 +1675,17 @@ CBOR_INLINE_API CborError cbor_value_get_float ( const CborValue * value , float
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_float`](../document.lm2#L15767):**
+**Call shape [`cbor_value_get_float`](../document.lm2#L15961):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_float(input_value input_result)
 ```
 
-**Implementation in header:** [cbor.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-614)
+**Implementation in header:** [cbor.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-614) · [LMX adapter: document.lm2:15954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15954)
 
-Source: [cbor.h:614](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L614)
+Source: [cbor.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-614) · [LMX adapter: document.lm2:15954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15954)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_float](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L614)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:614 (tinycbor: cbor_value_get_float)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-614) · [LMX adapter: document.lm2:15954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15954)
 
 
 <a id="method-capi_92141182197db987"></a>
@@ -1695,7 +1695,7 @@ Source: [cbor.h:614](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `result` | `@` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `CborError`.
@@ -1706,17 +1706,17 @@ CBOR_INLINE_API CborError cbor_value_get_half_float ( const CborValue * value , 
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_half_float`](../document.lm2#L15700):**
+**Call shape [`cbor_value_get_half_float`](../document.lm2#L15893):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_half_float(input_value input_result)
 ```
 
-**Implementation in header:** [cbor.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-602)
+**Implementation in header:** [cbor.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-602) · [LMX adapter: document.lm2:15886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15886)
 
-Source: [cbor.h:602](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L602)
+Source: [cbor.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-602) · [LMX adapter: document.lm2:15886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15886)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_half_float](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L602)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:602 (tinycbor: cbor_value_get_half_float)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-602) · [LMX adapter: document.lm2:15886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15886)
 
 
 <a id="method-capi_05129816d65d6dbc"></a>
@@ -1728,7 +1728,7 @@ Retrieves the CBOR half-precision floating point (16-bit) value that \a value po
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `result` | `@float` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `CborError`.
@@ -1739,7 +1739,7 @@ CBOR_API CborError cbor_value_get_half_float_as_float ( const CborValue * value 
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_half_float_as_float`](../document.lm2#L15777):**
+**Call shape [`cbor_value_get_half_float_as_float`](../document.lm2#L15971):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_half_float_as_float(input_value input_result)
@@ -1754,9 +1754,9 @@ sa: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_half_float(), cb
 
 **C implementation:** [cborparser_float.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser_float.c&lang=en#line-40)
 
-Source: [cborparser_float.c:32](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser_float.c#L32) · [cbor.h:601](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L601)
+Source: [cborparser_float.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser_float.c&lang=en#line-32) · [cbor.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-601) · [LMX adapter: document.lm2:15954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15954)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_half_float_as_float](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L601)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:601 (tinycbor: cbor_value_get_half_float_as_float)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-601) · [LMX adapter: document.lm2:15954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15954)
 
 
 <a id="method-capi_0b05eaa3e1907afb"></a>
@@ -1766,7 +1766,7 @@ Source: [cborparser_float.c:32](https://github.com/intel/tinycbor/blob/56d325f6e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `result` | `@int` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `CborError`.
@@ -1777,17 +1777,17 @@ CBOR_INLINE_API CborError cbor_value_get_int ( const CborValue * value , int * r
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_int`](../document.lm2#L15789):**
+**Call shape [`cbor_value_get_int`](../document.lm2#L15983):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_int(input_value input_result)
 ```
 
-**Implementation in header:** [cbor.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-441)
+**Implementation in header:** [cbor.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-441) · [LMX adapter: document.lm2:15976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15976)
 
-Source: [cbor.h:441](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L441)
+Source: [cbor.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-441) · [LMX adapter: document.lm2:15976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15976)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_int](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L441)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:441 (tinycbor: cbor_value_get_int)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-441) · [LMX adapter: document.lm2:15976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15976)
 
 
 <a id="method-capi_2094ede705034a7d"></a>
@@ -1797,7 +1797,7 @@ Source: [cbor.h:441](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `result` | `@int64_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `CborError`.
@@ -1808,17 +1808,17 @@ CBOR_INLINE_API CborError cbor_value_get_int64 ( const CborValue * value , int64
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_int64`](../document.lm2#L15810):**
+**Call shape [`cbor_value_get_int64`](../document.lm2#L16004):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_int64(input_value input_result)
 ```
 
-**Implementation in header:** [cbor.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-432)
+**Implementation in header:** [cbor.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-432) · [LMX adapter: document.lm2:15997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15997)
 
-Source: [cbor.h:432](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L432)
+Source: [cbor.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-432) · [LMX adapter: document.lm2:15997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15997)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_int64](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L432)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:432 (tinycbor: cbor_value_get_int64)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-432) · [LMX adapter: document.lm2:15997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15997)
 
 
 <a id="method-capi_0a8987391e21c175"></a>
@@ -1830,7 +1830,7 @@ Retrieves the CBOR integer value that `value` points to and stores it in \a resu
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `result` | `@int64_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `CborError`.
@@ -1841,7 +1841,7 @@ CBOR_API CborError cbor_value_get_int64_checked ( const CborValue * value , int6
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_int64_checked`](../document.lm2#L15819):**
+**Call shape [`cbor_value_get_int64_checked`](../document.lm2#L16013):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_int64_checked(input_value input_result)
@@ -1863,9 +1863,9 @@ sa: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_integer(), cbor_
 
 **C implementation:** [cborparser.c:803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-803)
 
-Source: [cborparser.c:788](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L788) · [cbor.h:450](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L450)
+Source: [cborparser.c:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-788) · [cbor.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-450) · [LMX adapter: document.lm2:15997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15997)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_int64_checked](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L450)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:450 (tinycbor: cbor_value_get_int64_checked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-450) · [LMX adapter: document.lm2:15997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15997)
 
 
 <a id="method-capi_15184935148ab459"></a>
@@ -1877,7 +1877,7 @@ Retrieves the CBOR integer value that `value` points to and stores it in \a resu
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `result` | `@int` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `CborError`.
@@ -1888,7 +1888,7 @@ CBOR_API CborError cbor_value_get_int_checked ( const CborValue * value , int * 
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_int_checked`](../document.lm2#L15798):**
+**Call shape [`cbor_value_get_int_checked`](../document.lm2#L15992):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_int_checked(input_value input_result)
@@ -1910,9 +1910,9 @@ cbor_value_get_uint64(), cbor_value_get_int64_checked(), cbor_value_get_raw_inte
 
 **C implementation:** [cborparser.c:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-843)
 
-Source: [cborparser.c:828](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L828) · [cbor.h:451](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L451)
+Source: [cborparser.c:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-828) · [cbor.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-451) · [LMX adapter: document.lm2:15976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15976)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_int_checked](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L451)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:451 (tinycbor: cbor_value_get_int_checked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-451) · [LMX adapter: document.lm2:15976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15976)
 
 
 <a id="method-capi_8136ee58bd80c5ba"></a>
@@ -1922,7 +1922,7 @@ Source: [cborparser.c:828](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `length` | `@size_t` | Receives the number of key/value pairs in the CBOR map. † |
 
 **LMX result type:** `CborError`.
@@ -1933,17 +1933,17 @@ CBOR_INLINE_API CborError cbor_value_get_map_length ( const CborValue * value , 
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_map_length`](../document.lm2#L15901):**
+**Call shape [`cbor_value_get_map_length`](../document.lm2#L16095):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_map_length(input_value input_length)
 ```
 
-**Implementation in header:** [cbor.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-583)
+**Implementation in header:** [cbor.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-583) · [LMX adapter: document.lm2:16073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16073)
 
-Source: [cbor.h:583](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L583)
+Source: [cbor.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-583) · [LMX adapter: document.lm2:16073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16073)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_map_length](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L583)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:583 (tinycbor: cbor_value_get_map_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-583) · [LMX adapter: document.lm2:16073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16073)
 
 
 <a id="method-capi_50ebc140b4cc9e85"></a>
@@ -1953,9 +1953,9 @@ Source: [cbor.h:583](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `it` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
-**LMX result type:** `const_uint8_t_ptr`.
+**LMX result type:** `const: @uint8_t`.
 
 ```c
 CBOR_INLINE_API const uint8_t * cbor_value_get_next_byte ( const CborValue * it )
@@ -1963,17 +1963,17 @@ CBOR_INLINE_API const uint8_t * cbor_value_get_next_byte ( const CborValue * it 
 
 **Native result:** `const uint8_t *`.
 
-**Call shape [`cbor_value_get_next_byte`](../document.lm2#L16079):**
+**Call shape [`cbor_value_get_next_byte`](../document.lm2#L16276):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_next_byte(input_it)
 ```
 
-**Implementation in header:** [cbor.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-362)
+**Implementation in header:** [cbor.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-362) · [LMX adapter: document.lm2:16271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16271)
 
-Source: [cbor.h:362](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L362)
+Source: [cbor.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-362) · [LMX adapter: document.lm2:16271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16271)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_next_byte](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L362)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:362 (tinycbor: cbor_value_get_next_byte)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-362) · [LMX adapter: document.lm2:16271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16271)
 
 
 <a id="method-capi_70abbdab3e416886"></a>
@@ -1983,7 +1983,7 @@ Source: [cbor.h:362](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `result` | `@uint64_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `CborError`.
@@ -1994,17 +1994,17 @@ CBOR_INLINE_API CborError cbor_value_get_raw_integer ( const CborValue * value ,
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_raw_integer`](../document.lm2#L15919):**
+**Call shape [`cbor_value_get_raw_integer`](../document.lm2#L16113):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_raw_integer(input_value input_result)
 ```
 
-**Implementation in header:** [cbor.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-418)
+**Implementation in header:** [cbor.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-418) · [LMX adapter: document.lm2:16106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16106)
 
-Source: [cbor.h:418](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L418)
+Source: [cbor.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-418) · [LMX adapter: document.lm2:16106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16106)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_raw_integer](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L418)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:418 (tinycbor: cbor_value_get_raw_integer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-418) · [LMX adapter: document.lm2:16106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16106)
 
 
 <a id="method-capi_b5abf7e95ffd8633"></a>
@@ -2014,7 +2014,7 @@ Source: [cbor.h:418](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `result` | `@uint8_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `CborError`.
@@ -2025,17 +2025,17 @@ CBOR_INLINE_API CborError cbor_value_get_simple_type ( const CborValue * value ,
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_simple_type`](../document.lm2#L15937):**
+**Call shape [`cbor_value_get_simple_type`](../document.lm2#L16131):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_simple_type(input_value input_result)
 ```
 
-**Implementation in header:** [cbor.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-403)
+**Implementation in header:** [cbor.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-403) · [LMX adapter: document.lm2:16124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16124)
 
-Source: [cbor.h:403](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L403)
+Source: [cbor.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-403) · [LMX adapter: document.lm2:16124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16124)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_simple_type](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L403)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:403 (tinycbor: cbor_value_get_simple_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-403) · [LMX adapter: document.lm2:16124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16124)
 
 
 <a id="method-capi_2346d1c8bc5f4324"></a>
@@ -2045,7 +2045,7 @@ Source: [cbor.h:403](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `len` | `@size_t` | Receives the decoded string or current string-chunk length in bytes. † |
 
 **LMX result type:** `CborError`.
@@ -2056,17 +2056,17 @@ CBOR_INLINE_API CborError cbor_value_get_string_chunk_size ( const CborValue * v
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_string_chunk_size`](../document.lm2#L15875):**
+**Call shape [`cbor_value_get_string_chunk_size`](../document.lm2#L16069):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_string_chunk_size(input_value input_len)
 ```
 
-**Implementation in header:** [cbor.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-520)
+**Implementation in header:** [cbor.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-520) · [LMX adapter: document.lm2:16062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16062)
 
-Source: [cbor.h:520](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L520)
+Source: [cbor.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-520) · [LMX adapter: document.lm2:16062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16062)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_string_chunk_size](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L520)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:520 (tinycbor: cbor_value_get_string_chunk_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-520) · [LMX adapter: document.lm2:16062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16062)
 
 
 <a id="method-capi_c2df0e994bc29db2"></a>
@@ -2076,7 +2076,7 @@ Source: [cbor.h:520](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `length` | `@size_t` | Receives the decoded string or current string-chunk length in bytes. † |
 
 **LMX result type:** `CborError`.
@@ -2087,17 +2087,17 @@ CBOR_INLINE_API CborError cbor_value_get_string_length ( const CborValue * value
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_string_length`](../document.lm2#L15907):**
+**Call shape [`cbor_value_get_string_length`](../document.lm2#L16101):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_string_length(input_value input_length)
 ```
 
-**Implementation in header:** [cbor.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-473)
+**Implementation in header:** [cbor.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-473) · [LMX adapter: document.lm2:16073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16073)
 
-Source: [cbor.h:473](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L473)
+Source: [cbor.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-473) · [LMX adapter: document.lm2:16073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16073)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_string_length](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L473)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:473 (tinycbor: cbor_value_get_string_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-473) · [LMX adapter: document.lm2:16073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16073)
 
 
 <a id="method-capi_475fe9fe7f66dbfe"></a>
@@ -2107,7 +2107,7 @@ Source: [cbor.h:473](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `result` | `@CborTag` | Receives the current CBOR semantic tag number. † |
 
 **LMX result type:** `CborError`.
@@ -2118,17 +2118,17 @@ CBOR_INLINE_API CborError cbor_value_get_tag ( const CborValue * value , CborTag
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_tag`](../document.lm2#L15712):**
+**Call shape [`cbor_value_get_tag`](../document.lm2#L15905):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_tag(input_value input_result)
 ```
 
-**Implementation in header:** [cbor.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-459)
+**Implementation in header:** [cbor.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-459) · [LMX adapter: document.lm2:15898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15898)
 
-Source: [cbor.h:459](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L459)
+Source: [cbor.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-459) · [LMX adapter: document.lm2:15898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15898)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_tag](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L459)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:459 (tinycbor: cbor_value_get_tag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-459) · [LMX adapter: document.lm2:15898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15898)
 
 
 <a id="method-capi_7bd60831b10373ad"></a>
@@ -2138,8 +2138,8 @@ Source: [cbor.h:459](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
-| `bufferptr` | `const_char_ptr_ptr` | Receives the address of the current decoded string chunk within the encoded input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `bufferptr` | `const: @@char` | Receives the address of the current decoded string chunk within the encoded input. † |
 | `len` | `@size_t` | Receives the size of the current string chunk in bytes. † |
 | `next` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
@@ -2151,17 +2151,17 @@ CBOR_INLINE_API CborError cbor_value_get_text_string_chunk ( const CborValue * v
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_text_string_chunk`](../document.lm2#L15639):**
+**Call shape [`cbor_value_get_text_string_chunk`](../document.lm2#L15831):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_text_string_chunk(input_value input_bufferptr input_len input_next)
 ```
 
-**Implementation in header:** [cbor.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-549)
+**Implementation in header:** [cbor.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-549) · [LMX adapter: document.lm2:15820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15820)
 
-Source: [cbor.h:549](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L549)
+Source: [cbor.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-549) · [LMX adapter: document.lm2:15820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15820)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_text_string_chunk](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L549)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:549 (tinycbor: cbor_value_get_text_string_chunk)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-549) · [LMX adapter: document.lm2:15820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15820)
 
 
 <a id="method-capi_e5c03f8959c5fb01"></a>
@@ -2171,7 +2171,7 @@ Source: [cbor.h:549](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborType`.
 
@@ -2181,17 +2181,17 @@ CBOR_INLINE_API CborType cbor_value_get_type ( const CborValue * value )
 
 **Native result:** `CborType`.
 
-**Call shape [`cbor_value_get_type`](../document.lm2#L16102):**
+**Call shape [`cbor_value_get_type`](../document.lm2#L16299):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_type(input_value)
 ```
 
-**Implementation in header:** [cbor.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-381)
+**Implementation in header:** [cbor.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-381) · [LMX adapter: document.lm2:16294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16294)
 
-Source: [cbor.h:381](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L381)
+Source: [cbor.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-381) · [LMX adapter: document.lm2:16294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16294)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_type](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L381)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:381 (tinycbor: cbor_value_get_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-381) · [LMX adapter: document.lm2:16294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16294)
 
 
 <a id="method-capi_466b0b88fb304026"></a>
@@ -2201,7 +2201,7 @@ Source: [cbor.h:381](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `result` | `@uint64_t` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `CborError`.
@@ -2212,17 +2212,17 @@ CBOR_INLINE_API CborError cbor_value_get_uint64 ( const CborValue * value , uint
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_uint64`](../document.lm2#L15925):**
+**Call shape [`cbor_value_get_uint64`](../document.lm2#L16119):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_uint64(input_value input_result)
 ```
 
-**Implementation in header:** [cbor.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-425)
+**Implementation in header:** [cbor.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-425) · [LMX adapter: document.lm2:16106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16106)
 
-Source: [cbor.h:425](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L425)
+Source: [cbor.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-425) · [LMX adapter: document.lm2:16106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16106)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_get_uint64](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L425)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:425 (tinycbor: cbor_value_get_uint64)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-425) · [LMX adapter: document.lm2:16106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16106)
 
 
 <a id="method-capi_8f3aa4c4a6a23c81"></a>
@@ -2234,7 +2234,7 @@ Maps and arrays
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2244,17 +2244,17 @@ CBOR_INLINE_API bool cbor_value_is_array ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_array`](../document.lm2#L16112):**
+**Call shape [`cbor_value_is_array`](../document.lm2#L16309):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_array(input_value)
 ```
 
-**Implementation in header:** [cbor.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-565)
+**Implementation in header:** [cbor.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-565) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-Source: [cbor.h:564](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L564) · [cbor.h:565](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L565)
+Source: [cbor.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-564) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303) · [cbor.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-565) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_array](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L565)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:565 (tinycbor: cbor_value_is_array)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-565) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
 
 <a id="method-capi_2ac31514c16c4bb6"></a>
@@ -2266,7 +2266,7 @@ Booleans
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2276,17 +2276,17 @@ CBOR_INLINE_API bool cbor_value_is_boolean ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_boolean`](../document.lm2#L16118):**
+**Call shape [`cbor_value_is_boolean`](../document.lm2#L16315):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_boolean(input_value)
 ```
 
-**Implementation in header:** [cbor.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-391)
+**Implementation in header:** [cbor.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-391) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-Source: [cbor.h:390](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L390) · [cbor.h:391](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L391)
+Source: [cbor.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-390) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303) · [cbor.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-391) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_boolean](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L391)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:391 (tinycbor: cbor_value_is_boolean)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-391) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
 
 <a id="method-capi_a67b2cea9c83f642"></a>
@@ -2298,7 +2298,7 @@ Strings
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2308,17 +2308,17 @@ CBOR_INLINE_API bool cbor_value_is_byte_string ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_byte_string`](../document.lm2#L16124):**
+**Call shape [`cbor_value_is_byte_string`](../document.lm2#L16321):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_byte_string(input_value)
 ```
 
-**Implementation in header:** [cbor.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-468)
+**Implementation in header:** [cbor.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-468) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-Source: [cbor.h:467](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L467) · [cbor.h:468](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L468)
+Source: [cbor.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-467) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303) · [cbor.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-468) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_byte_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L468)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:468 (tinycbor: cbor_value_is_byte_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-468) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
 
 <a id="method-capi_3aa2c0b16a842617"></a>
@@ -2328,7 +2328,7 @@ Source: [cbor.h:467](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `it` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2338,17 +2338,17 @@ CBOR_INLINE_API bool cbor_value_is_container ( const CborValue * it )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_container`](../document.lm2#L16093):**
+**Call shape [`cbor_value_is_container`](../document.lm2#L16290):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_container(input_it)
 ```
 
-**Implementation in header:** [cbor.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-367)
+**Implementation in header:** [cbor.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-367) · [LMX adapter: document.lm2:16280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16280)
 
-Source: [cbor.h:367](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L367)
+Source: [cbor.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-367) · [LMX adapter: document.lm2:16280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16280)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_container](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L367)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:367 (tinycbor: cbor_value_is_container)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-367) · [LMX adapter: document.lm2:16280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16280)
 
 
 <a id="method-capi_32d87554f8cac0c0"></a>
@@ -2358,7 +2358,7 @@ Source: [cbor.h:367](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2368,17 +2368,17 @@ CBOR_INLINE_API bool cbor_value_is_double ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_double`](../document.lm2#L16129):**
+**Call shape [`cbor_value_is_double`](../document.lm2#L16326):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_double(input_value)
 ```
 
-**Implementation in header:** [cbor.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-624)
+**Implementation in header:** [cbor.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-624) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-Source: [cbor.h:624](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L624)
+Source: [cbor.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-624) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_double](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L624)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:624 (tinycbor: cbor_value_is_double)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-624) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
 
 <a id="method-capi_f2ffd961da556af2"></a>
@@ -2388,7 +2388,7 @@ Source: [cbor.h:624](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2398,17 +2398,17 @@ CBOR_INLINE_API bool cbor_value_is_float ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_float`](../document.lm2#L16134):**
+**Call shape [`cbor_value_is_float`](../document.lm2#L16331):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_float(input_value)
 ```
 
-**Implementation in header:** [cbor.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-612)
+**Implementation in header:** [cbor.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-612) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-Source: [cbor.h:612](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L612)
+Source: [cbor.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-612) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_float](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L612)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:612 (tinycbor: cbor_value_is_float)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-612) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
 
 <a id="method-capi_0f41aa2e09f7fe52"></a>
@@ -2420,7 +2420,7 @@ Floating point
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2430,17 +2430,17 @@ CBOR_INLINE_API bool cbor_value_is_half_float ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_half_float`](../document.lm2#L16140):**
+**Call shape [`cbor_value_is_half_float`](../document.lm2#L16337):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_half_float(input_value)
 ```
 
-**Implementation in header:** [cbor.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-599)
+**Implementation in header:** [cbor.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-599) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-Source: [cbor.h:598](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L598) · [cbor.h:599](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L599)
+Source: [cbor.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-598) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303) · [cbor.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-599) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_half_float](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L599)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:599 (tinycbor: cbor_value_is_half_float)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-599) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
 
 <a id="method-capi_774c9801f967b7b7"></a>
@@ -2452,7 +2452,7 @@ Integers
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2462,17 +2462,17 @@ CBOR_INLINE_API bool cbor_value_is_integer ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_integer`](../document.lm2#L16146):**
+**Call shape [`cbor_value_is_integer`](../document.lm2#L16343):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_integer(input_value)
 ```
 
-**Implementation in header:** [cbor.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-411)
+**Implementation in header:** [cbor.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-411) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-Source: [cbor.h:410](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L410) · [cbor.h:411](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L411)
+Source: [cbor.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-410) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303) · [cbor.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-411) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_integer](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L411)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:411 (tinycbor: cbor_value_is_integer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-411) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
 
 <a id="method-capi_c1957140e474c03a"></a>
@@ -2482,7 +2482,7 @@ Source: [cbor.h:410](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2492,17 +2492,17 @@ CBOR_INLINE_API bool cbor_value_is_length_known ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_length_known`](../document.lm2#L16151):**
+**Call shape [`cbor_value_is_length_known`](../document.lm2#L16348):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_length_known(input_value)
 ```
 
-**Implementation in header:** [cbor.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-453)
+**Implementation in header:** [cbor.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-453) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-Source: [cbor.h:453](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L453)
+Source: [cbor.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-453) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_length_known](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L453)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:453 (tinycbor: cbor_value_is_length_known)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-453) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
 
 <a id="method-capi_abfe3251c653b054"></a>
@@ -2512,7 +2512,7 @@ Source: [cbor.h:453](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2522,17 +2522,17 @@ CBOR_INLINE_API bool cbor_value_is_map ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_map`](../document.lm2#L16156):**
+**Call shape [`cbor_value_is_map`](../document.lm2#L16353):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_map(input_value)
 ```
 
-**Implementation in header:** [cbor.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-567)
+**Implementation in header:** [cbor.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-567) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-Source: [cbor.h:567](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L567)
+Source: [cbor.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-567) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_map](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L567)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:567 (tinycbor: cbor_value_is_map)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-567) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
 
 <a id="method-capi_21099cffbce46150"></a>
@@ -2542,7 +2542,7 @@ Source: [cbor.h:567](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2552,17 +2552,17 @@ CBOR_INLINE_API bool cbor_value_is_negative_integer ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_negative_integer`](../document.lm2#L16161):**
+**Call shape [`cbor_value_is_negative_integer`](../document.lm2#L16358):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_negative_integer(input_value)
 ```
 
-**Implementation in header:** [cbor.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-415)
+**Implementation in header:** [cbor.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-415) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-Source: [cbor.h:415](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L415)
+Source: [cbor.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-415) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_negative_integer](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L415)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:415 (tinycbor: cbor_value_is_negative_integer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-415) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
 
 <a id="method-capi_af63011461e99dd4"></a>
@@ -2574,7 +2574,7 @@ Null & undefined type
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2584,17 +2584,17 @@ CBOR_INLINE_API bool cbor_value_is_null ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_null`](../document.lm2#L16167):**
+**Call shape [`cbor_value_is_null`](../document.lm2#L16364):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_null(input_value)
 ```
 
-**Implementation in header:** [cbor.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-385)
+**Implementation in header:** [cbor.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-385) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-Source: [cbor.h:384](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L384) · [cbor.h:385](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L385)
+Source: [cbor.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-384) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303) · [cbor.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-385) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_null](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L385)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:385 (tinycbor: cbor_value_is_null)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-385) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
 
 <a id="method-capi_ebcbf7e0173784de"></a>
@@ -2606,7 +2606,7 @@ Simple types
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2616,17 +2616,17 @@ CBOR_INLINE_API bool cbor_value_is_simple_type ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_simple_type`](../document.lm2#L16173):**
+**Call shape [`cbor_value_is_simple_type`](../document.lm2#L16370):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_simple_type(input_value)
 ```
 
-**Implementation in header:** [cbor.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-401)
+**Implementation in header:** [cbor.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-401) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-Source: [cbor.h:400](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L400) · [cbor.h:401](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L401)
+Source: [cbor.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-400) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303) · [cbor.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-401) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_simple_type](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L401)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:401 (tinycbor: cbor_value_is_simple_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-401) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
 
 <a id="method-capi_71b4abcc695ccfdd"></a>
@@ -2638,7 +2638,7 @@ Tags
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2648,17 +2648,17 @@ CBOR_INLINE_API bool cbor_value_is_tag ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_tag`](../document.lm2#L16179):**
+**Call shape [`cbor_value_is_tag`](../document.lm2#L16376):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_tag(input_value)
 ```
 
-**Implementation in header:** [cbor.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-457)
+**Implementation in header:** [cbor.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-457) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-Source: [cbor.h:456](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L456) · [cbor.h:457](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L457)
+Source: [cbor.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-456) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303) · [cbor.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-457) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_tag](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L457)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:457 (tinycbor: cbor_value_is_tag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-457) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
 
 <a id="method-capi_ca664bb3647a78a4"></a>
@@ -2668,7 +2668,7 @@ Source: [cbor.h:456](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2678,17 +2678,17 @@ CBOR_INLINE_API bool cbor_value_is_text_string ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_text_string`](../document.lm2#L16184):**
+**Call shape [`cbor_value_is_text_string`](../document.lm2#L16381):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_text_string(input_value)
 ```
 
-**Implementation in header:** [cbor.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-470)
+**Implementation in header:** [cbor.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-470) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-Source: [cbor.h:470](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L470)
+Source: [cbor.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-470) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_text_string](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L470)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:470 (tinycbor: cbor_value_is_text_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-470) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
 
 <a id="method-capi_c9809536c609ebe4"></a>
@@ -2698,7 +2698,7 @@ Source: [cbor.h:470](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2708,17 +2708,17 @@ CBOR_INLINE_API bool cbor_value_is_undefined ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_undefined`](../document.lm2#L16189):**
+**Call shape [`cbor_value_is_undefined`](../document.lm2#L16386):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_undefined(input_value)
 ```
 
-**Implementation in header:** [cbor.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-387)
+**Implementation in header:** [cbor.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-387) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-Source: [cbor.h:387](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L387)
+Source: [cbor.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-387) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_undefined](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L387)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:387 (tinycbor: cbor_value_is_undefined)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-387) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
 
 <a id="method-capi_a152960d8960cc9f"></a>
@@ -2728,7 +2728,7 @@ Source: [cbor.h:387](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2738,17 +2738,17 @@ CBOR_INLINE_API bool cbor_value_is_unsigned_integer ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_unsigned_integer`](../document.lm2#L16194):**
+**Call shape [`cbor_value_is_unsigned_integer`](../document.lm2#L16391):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_unsigned_integer(input_value)
 ```
 
-**Implementation in header:** [cbor.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-413)
+**Implementation in header:** [cbor.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-413) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-Source: [cbor.h:413](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L413)
+Source: [cbor.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-413) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_unsigned_integer](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L413)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:413 (tinycbor: cbor_value_is_unsigned_integer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-413) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
 
 <a id="method-capi_e5d715e8e5b394f8"></a>
@@ -2758,7 +2758,7 @@ Source: [cbor.h:413](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2768,17 +2768,17 @@ CBOR_INLINE_API bool cbor_value_is_valid ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_valid`](../document.lm2#L16199):**
+**Call shape [`cbor_value_is_valid`](../document.lm2#L16396):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_valid(input_value)
 ```
 
-**Implementation in header:** [cbor.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-379)
+**Implementation in header:** [cbor.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-379) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-Source: [cbor.h:379](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L379)
+Source: [cbor.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-379) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_is_valid](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L379)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:379 (tinycbor: cbor_value_is_valid)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-379) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
 
 <a id="method-capi_76f4677539275bad"></a>
@@ -2791,7 +2791,7 @@ Updates `it` to point to the next element after the container. The \a recursed o
 | Name | LMX type | Meaning |
 |---|---|---|
 | `it` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
-| `recursed` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `recursed` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
 
@@ -2801,7 +2801,7 @@ CBOR_API CborError cbor_value_leave_container ( CborValue * it , const CborValue
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_leave_container`](../document.lm2#L15570):**
+**Call shape [`cbor_value_leave_container`](../document.lm2#L15762):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_leave_container(input_it input_recursed)
@@ -2819,9 +2819,9 @@ sa: cbor_value_enter_container(), cbor_value_at_end()
 
 **C implementation:** [cborparser.c:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-618)
 
-Source: [cborparser.c:606](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L606) · [cbor.h:370](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L370)
+Source: [cborparser.c:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-606) · [cbor.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-370) · [LMX adapter: document.lm2:15751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15751)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_leave_container](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L370)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:370 (tinycbor: cbor_value_leave_container)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-370) · [LMX adapter: document.lm2:15751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15751)
 
 
 <a id="method-capi_1d91494299aeb24a"></a>
@@ -2833,8 +2833,8 @@ Attempts to find the value in map `map` that corresponds to the text string entr
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `map` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
-| `string` | `const_char_ptr` | Character data processed by this text operation. † |
+| `map` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `string` | `const: @char` | Character data processed by this text operation. † |
 | `element` | `@CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
@@ -2845,7 +2845,7 @@ CBOR_API CborError cbor_value_map_find_value ( const CborValue * map , const cha
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_map_find_value`](../document.lm2#L15656):**
+**Call shape [`cbor_value_map_find_value`](../document.lm2#L15848):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_map_find_value(input_map input_string input_element)
@@ -2870,9 +2870,9 @@ sa: cbor_value_is_valid(), cbor_value_text_string_equals(), cbor_value_advance()
 
 **C implementation:** [cborparser.c:1402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-1402)
 
-Source: [cborparser.c:1384](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L1384) · [cbor.h:596](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L596)
+Source: [cborparser.c:1384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-1384) · [cbor.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-596) · [LMX adapter: document.lm2:15836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15836)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_map_find_value](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L596)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Associative array](https://en.wikipedia.org/wiki/Associative_array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:596 (tinycbor: cbor_value_map_find_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-596) · [LMX adapter: document.lm2:15836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15836)
 
 
 <a id="method-capi_fe7dea9d4c6a1870"></a>
@@ -2894,7 +2894,7 @@ CBOR_API CborError cbor_value_reparse ( CborValue * it )
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_reparse`](../document.lm2#L16026):**
+**Call shape [`cbor_value_reparse`](../document.lm2#L16223):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_reparse(input_it)
@@ -2928,9 +2928,9 @@ sa: cbor_value_at_end()
 
 **C implementation:** [cborparser.c:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-397)
 
-Source: [cborparser.c:372](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L372) · [cbor.h:364](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L364)
+Source: [cborparser.c:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-372) · [cbor.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-364) · [LMX adapter: document.lm2:16201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16201)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_reparse](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L364)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:364 (tinycbor: cbor_value_reparse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-364) · [LMX adapter: document.lm2:16201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16201)
 
 
 <a id="method-capi_87b6c7149ae690cc"></a>
@@ -2952,7 +2952,7 @@ CBOR_API CborError cbor_value_skip_tag ( CborValue * it )
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_skip_tag`](../document.lm2#L16033):**
+**Call shape [`cbor_value_skip_tag`](../document.lm2#L16230):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_skip_tag(input_it)
@@ -2970,9 +2970,9 @@ sa: cbor_value_advance_fixed(), cbor_value_advance()
 
 **C implementation:** [cborparser.c:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-542)
 
-Source: [cborparser.c:533](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L533) · [cbor.h:465](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L465)
+Source: [cborparser.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-533) · [cbor.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-465) · [LMX adapter: document.lm2:16201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16201)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_skip_tag](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L465)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:465 (tinycbor: cbor_value_skip_tag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-465) · [LMX adapter: document.lm2:16201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16201)
 
 
 <a id="method-capi_015f229ff25f7b26"></a>
@@ -2982,7 +2982,7 @@ Source: [cborparser.c:533](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `native_bool`.
 
@@ -2992,17 +2992,17 @@ CBOR_INLINE_API bool cbor_value_string_iteration_at_end ( const CborValue * valu
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_string_iteration_at_end`](../document.lm2#L16204):**
+**Call shape [`cbor_value_string_iteration_at_end`](../document.lm2#L16401):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_string_iteration_at_end(input_value)
 ```
 
-**Implementation in header:** [cbor.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-526)
+**Implementation in header:** [cbor.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-526) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-Source: [cbor.h:526](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L526)
+Source: [cbor.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-526) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_string_iteration_at_end](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L526)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:526 (tinycbor: cbor_value_string_iteration_at_end)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-526) · [LMX adapter: document.lm2:16303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16303)
 
 
 <a id="method-capi_71903a288229a3c0"></a>
@@ -3014,8 +3014,8 @@ Compares the entry `value` with the string `string` and stores the result in `re
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
-| `string` | `const_char_ptr` | Character data processed by this text operation. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `string` | `const: @char` | Character data processed by this text operation. † |
 | `result` | `@native_bool` | Receives whether the decoded text string equals the comparison string. † |
 
 **LMX result type:** `CborError`.
@@ -3026,7 +3026,7 @@ CBOR_API CborError cbor_value_text_string_equals ( const CborValue * value , con
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_text_string_equals`](../document.lm2#L15672):**
+**Call shape [`cbor_value_text_string_equals`](../document.lm2#L15864):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_text_string_equals(input_value input_string input_result)
@@ -3052,9 +3052,9 @@ sa: cbor_value_skip_tag(), cbor_value_copy_text_string()
 
 **C implementation:** [cborparser.c:1314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-1314)
 
-Source: [cborparser.c:1296](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L1296) · [cbor.h:562](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L562) · [cborparser.c:1296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborparser.c#L1296)
+Source: [cborparser.c:1296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-1296) · [cbor.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-562) · [LMX adapter: document.lm2:15853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15853) · [cborparser.c:1296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-1296)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_text_string_equals](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L562)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:562 (tinycbor: cbor_value_text_string_equals)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-562) · [LMX adapter: document.lm2:15853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15853)
 
 
 <a id="method-capi_49b1d2618442d29d"></a>
@@ -3065,7 +3065,7 @@ Source: [cborparser.c:1296](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `out` | `@FILE` | C file stream used by the operation. † |
-| `value` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `value` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
 
@@ -3075,17 +3075,17 @@ CBOR_INLINE_API CborError cbor_value_to_pretty ( FILE * out , const CborValue * 
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_to_pretty`](../document.lm2#L15611):**
+**Call shape [`cbor_value_to_pretty`](../document.lm2#L15803):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_to_pretty(input_out input_value)
 ```
 
-**Implementation in header:** [cbor.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-712)
+**Implementation in header:** [cbor.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-712) · [LMX adapter: document.lm2:15796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15796)
 
-Source: [cbor.h:712](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L712)
+Source: [cbor.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-712) · [LMX adapter: document.lm2:15796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15796)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_to_pretty](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L712)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:712 (tinycbor: cbor_value_to_pretty)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-712) · [LMX adapter: document.lm2:15796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15796)
 
 
 <a id="method-capi_e28bd8f6a1c33db7"></a>
@@ -3108,7 +3108,7 @@ CBOR_API CborError cbor_value_to_pretty_advance ( FILE * out , CborValue * value
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_to_pretty_advance`](../document.lm2#L15584):**
+**Call shape [`cbor_value_to_pretty_advance`](../document.lm2#L15776):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
@@ -3128,9 +3128,9 @@ sa: cbor_value_to_pretty(), cbor_value_to_pretty_stream(), cbor_value_to_json_ad
 
 **C implementation:** [cborpretty_stdio.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty_stdio.c&lang=en#line-63)
 
-Source: [cborpretty_stdio.c:51](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborpretty_stdio.c#L51) · [cbor.h:711](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L711)
+Source: [cborpretty_stdio.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty_stdio.c&lang=en#line-51) · [cbor.h:711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-711) · [LMX adapter: document.lm2:15767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15767)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_to_pretty_advance](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L711)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:711 (tinycbor: cbor_value_to_pretty_advance)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-711) · [LMX adapter: document.lm2:15767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15767)
 
 
 <a id="method-capi_4a8e7fb84e3628b4"></a>
@@ -3154,7 +3154,7 @@ CBOR_API CborError cbor_value_to_pretty_advance_flags ( FILE * out , CborValue *
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_to_pretty_advance_flags`](../document.lm2#L15599):**
+**Call shape [`cbor_value_to_pretty_advance_flags`](../document.lm2#L15791):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_value input_flags)
@@ -3181,9 +3181,9 @@ sa: cbor_value_to_pretty_stream(), cbor_value_to_pretty(), cbor_value_to_json_ad
 
 **C implementation:** [cborpretty_stdio.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty_stdio.c&lang=en#line-83)
 
-Source: [cborpretty_stdio.c:68](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborpretty_stdio.c#L68) · [cbor.h:708](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L708) · [cbor.h:710](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L710) · [cborpretty_stdio.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborpretty_stdio.c#L68) · [cbor.h:708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h#L708)
+Source: [cborpretty_stdio.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty_stdio.c&lang=en#line-68) · [cbor.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-708) · [LMX adapter: document.lm2:15781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15781) · [cbor.h:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-710) · [LMX adapter: document.lm2:15781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15781) · [cborpretty_stdio.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty_stdio.c&lang=en#line-68) · [cbor.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-708) · [LMX adapter: document.lm2:15781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15781)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_to_pretty_advance_flags](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L710)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:710 (tinycbor: cbor_value_to_pretty_advance_flags)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-710) · [LMX adapter: document.lm2:15781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15781)
 
 
 <a id="method-capi_2074081b3bf81f81"></a>
@@ -3208,7 +3208,7 @@ CBOR_API CborError cbor_value_to_pretty_stream ( CborStreamFunction streamFuncti
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_to_pretty_stream`](../document.lm2#L15251):**
+**Call shape [`cbor_value_to_pretty_stream`](../document.lm2#L15439):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_token input_value input_flags)
@@ -3235,9 +3235,9 @@ sa: cbor_value_to_pretty(), cbor_value_to_json_advance()
 
 **C implementation:** [cborpretty.c:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty.c&lang=en#line-578)
 
-Source: [cborpretty.c:558](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborpretty.c#L558) · [cbor.h:706](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L706) · [cborpretty.c:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborpretty.c#L558)
+Source: [cborpretty.c:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty.c&lang=en#line-558) · [cbor.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-706) · [LMX adapter: document.lm2:15424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15424) · [cborpretty.c:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty.c&lang=en#line-558)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_to_pretty_stream](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L706)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:706 (tinycbor: cbor_value_to_pretty_stream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-706) · [LMX adapter: document.lm2:15424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15424)
 
 
 <a id="method-capi_d1d1b3736292a29c"></a>
@@ -3249,7 +3249,7 @@ Performs a full validation, controlled by the `flags` options, of the CBOR strea
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `it` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 | `flags` | `uint32_t` | CBOR validation checks and restrictions to apply to the encoded item. † |
 
 **LMX result type:** `CborError`.
@@ -3260,7 +3260,7 @@ CBOR_API CborError cbor_value_validate ( const CborValue * it , uint32_t flags )
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_validate`](../document.lm2#L15968):**
+**Call shape [`cbor_value_validate`](../document.lm2#L16163):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_validate(input_it input_flags)
@@ -3281,9 +3281,9 @@ sa: CborValidationFlags, cbor_value_validate_basic(), cbor_value_advance()
 
 **C implementation:** [cborvalidation.c:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborvalidation.c&lang=en#line-640)
 
-Source: [cborvalidation.c:626](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborvalidation.c#L626) · [cbor.h:680](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L680) · [cborvalidation.c:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinycbor/src/cborvalidation.c#L626)
+Source: [cborvalidation.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborvalidation.c&lang=en#line-626) · [cbor.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-680) · [LMX adapter: document.lm2:16153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16153) · [cborvalidation.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborvalidation.c&lang=en#line-626)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_validate](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L680)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:680 (tinycbor: cbor_value_validate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-680) · [LMX adapter: document.lm2:16153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16153)
 
 
 <a id="method-capi_f6842a0b06e031f2"></a>
@@ -3295,7 +3295,7 @@ Performs a basic validation of the CBOR stream pointed by `it` and returns the e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@const_CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
+| `it` | `const: @CborValue` | Iterator positioned at a value in the encoded CBOR input. † |
 
 **LMX result type:** `CborError`.
 
@@ -3305,7 +3305,7 @@ CBOR_API CborError cbor_value_validate_basic ( const CborValue * it )
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_validate_basic`](../document.lm2#L16070):**
+**Call shape [`cbor_value_validate_basic`](../document.lm2#L16267):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_validate_basic(input_it)
@@ -3331,6 +3331,6 @@ sa: cbor_value_validate(), cbor_value_advance()
 
 **C implementation:** [cborparser.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-433)
 
-Source: [cborparser.c:414](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L414) · [cbor.h:358](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L358)
+Source: [cborparser.c:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-414) · [cbor.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-358) · [LMX adapter: document.lm2:16259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16259)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: tinycbor: cbor_value_validate_basic](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L358)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: CBOR](https://en.wikipedia.org/wiki/CBOR) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [C source: cbor.h:358 (tinycbor: cbor_value_validate_basic)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-358) · [LMX adapter: document.lm2:16259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16259)

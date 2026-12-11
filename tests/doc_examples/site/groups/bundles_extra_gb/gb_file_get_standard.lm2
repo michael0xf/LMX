@@ -1,5 +1,5 @@
 ReadFileGetStandard:
     fs\gb\gbFileStandardType: std
-    return: fs\gb\gbFile_ptr_const
+    return: const: @fs\gb\gbFile
     run:
         return: fs\gb\file_get_standard(std)

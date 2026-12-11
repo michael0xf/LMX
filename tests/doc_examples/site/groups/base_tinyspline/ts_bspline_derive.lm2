@@ -1,5 +1,5 @@
 ReadTsBsplineDerive:
-    @math\spline\tinyspline\const_tsBSpline: spline
+    const: @math\spline\tinyspline\tsBSpline: spline
     size_t: n
     math\spline\tinyspline\tsReal: epsilon
     @math\spline\tinyspline\tsBSpline: deriv

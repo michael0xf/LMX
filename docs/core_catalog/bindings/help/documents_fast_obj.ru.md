@@ -9,8 +9,8 @@
 
 ```lm2
 MissingFileHandlers:
-    const_char_ptr: filename
-    @image\scene\fast_obj\const_fastObjCallbacks: handlers
+    const: @char: filename
+    const: @image\scene\fast_obj\fastObjCallbacks: handlers
     @: context
     return: @image\scene\fast_obj\fastObjMesh
     run:
@@ -52,17 +52,17 @@ void fast_obj_destroy ( fastObjMesh * mesh )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`fast_obj_destroy`](../image.lm2#L74832):**
+**Форма вызова [`fast_obj_destroy`](../image.lm2#L74187):**
 
 ```lm2
 image\scene\fast_obj\fast_obj_destroy(input_mesh)
 ```
 
-**Реализация в заголовке:** [fast_obj.h:1378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1378)
+**Реализация в заголовке:** [fast_obj.h:1378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1378) · [Адаптер LMX: image.lm2:74183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74183)
 
-Источник: [fast_obj.h:177](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L177)
+Источник: [fast_obj.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:74183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74183)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Obj](https://ru.wikipedia.org/wiki/Obj) · [Репозиторий: fast_obj: fast_obj_destroy](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L177)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Obj](https://ru.wikipedia.org/wiki/Obj) · [Исходник C: fast_obj.h:177 (fast_obj: fast_obj_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:74183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74183)
 
 
 <a id="method-capi_41fe1c6e5be4d9fe"></a>
@@ -72,7 +72,7 @@ image\scene\fast_obj\fast_obj_destroy(input_mesh)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `path` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `@fastObjMesh`.
 
@@ -82,7 +82,7 @@ fastObjMesh * fast_obj_read ( const char * path )
 
 **Нативный результат:** `fastObjMesh *`.
 
-**Форма вызова [`fast_obj_read`](../image.lm2#L74789):**
+**Форма вызова [`fast_obj_read`](../image.lm2#L74143):**
 
 ```lm2
 image\scene\fast_obj\fast_obj_read(input_path)
@@ -100,11 +100,11 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
-**Реализация в заголовке:** [fast_obj.h:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1411)
+**Реализация в заголовке:** [fast_obj.h:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1411) · [Адаптер LMX: image.lm2:74138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74138)
 
-Источник: [fast_obj.h:175](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L175)
+Источник: [fast_obj.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-175) · [Адаптер LMX: image.lm2:74138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74138)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Obj](https://ru.wikipedia.org/wiki/Obj) · [Репозиторий: fast_obj: fast_obj_read](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L175)
+**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Obj](https://ru.wikipedia.org/wiki/Obj) · [Исходник C: fast_obj.h:175 (fast_obj: fast_obj_read)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-175) · [Адаптер LMX: image.lm2:74138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74138)
 
 <a id="scenario-more_data_fast_obj_triangle"></a>
 **Прочитать треугольник Wavefront OBJ**
@@ -145,8 +145,8 @@ FastObjTriangle:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `callbacks` | `@const_fastObjCallbacks` | Пользовательские обработчики открытия, чтения, определения размера и закрытия входных файлов OBJ. † |
+| `path` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `callbacks` | `const: @fastObjCallbacks` | Пользовательские обработчики открытия, чтения, определения размера и закрытия входных файлов OBJ. † |
 | `user_data` | `@` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `@fastObjMesh`.
@@ -157,14 +157,14 @@ fastObjMesh * fast_obj_read_with_callbacks ( const char * path , const fastObjCa
 
 **Нативный результат:** `fastObjMesh *`.
 
-**Форма вызова [`fast_obj_read_with_callbacks`](../image.lm2#L74823):**
+**Форма вызова [`fast_obj_read_with_callbacks`](../image.lm2#L74178):**
 
 ```lm2
 image\scene\fast_obj\fast_obj_read_with_callbacks(input_path input_callbacks input_user_data)
 ```
 
-**Реализация в заголовке:** [fast_obj.h:1423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1423)
+**Реализация в заголовке:** [fast_obj.h:1423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1423) · [Адаптер LMX: image.lm2:74168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74168)
 
-Источник: [fast_obj.h:176](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L176)
+Источник: [fast_obj.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-176) · [Адаптер LMX: image.lm2:74168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74168)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Obj](https://ru.wikipedia.org/wiki/Obj) · [Репозиторий: fast_obj: fast_obj_read_with_callbacks](https://github.com/thisistherk/fast_obj/blob/42629f744269e004907a6fb4f16c6c7f69acc586/fast_obj.h#L176)
+**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Obj](https://ru.wikipedia.org/wiki/Obj) · [Исходник C: fast_obj.h:176 (fast_obj: fast_obj_read_with_callbacks)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-176) · [Адаптер LMX: image.lm2:74168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74168)

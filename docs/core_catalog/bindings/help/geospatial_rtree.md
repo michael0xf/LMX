@@ -9,7 +9,7 @@ Insert two disjoint rectangles into a spatial index, from (0, 0) to (1, 1) and f
 
 ```lm2
 IndexedObjects:
-    @geo\rtree\const_struct_rtree: tree
+    const: @geo\rtree\struct_rtree: tree
     return: size_t
     run:
         return: geo\rtree\rtree_count(tree)
@@ -54,7 +54,7 @@ struct rtree * rtree_clone ( struct rtree * tr )
 
 **Native result:** `struct rtree *`.
 
-**Call shape [`rtree_clone`](../geo.lm2#L4335):**
+**Call shape [`rtree_clone`](../geo.lm2#L4357):**
 
 ```lm2
 geo\rtree\rtree_clone(input_tr)
@@ -69,9 +69,9 @@ This operation uses shadowing / copy-on-write.
 
 **C implementation:** [rtree.c:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-792)
 
-Source: [rtree.h:25](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L25) · [rtree.h:28](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L28)
+Source: [rtree.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-25) · [LMX adapter: geo.lm2:4351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4351) · [rtree.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-28) · [LMX adapter: geo.lm2:4351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4351)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_clone](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L28)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:28 (rtree: rtree_clone)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-28) · [LMX adapter: geo.lm2:4351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4351)
 
 
 <a id="method-capi_d9aef1298360f406"></a>
@@ -83,7 +83,7 @@ rtree_count returns the number of items in the rtree.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `@const_struct_rtree` | Spatial index holding bounding rectangles and their associated application item pointers. † |
+| `tr` | `const: @struct_rtree` | Spatial index holding bounding rectangles and their associated application item pointers. † |
 
 **LMX result type:** `size_t`.
 
@@ -93,7 +93,7 @@ size_t rtree_count ( const struct rtree * tr )
 
 **Native result:** `size_t`.
 
-**Call shape [`rtree_count`](../geo.lm2#L4324):**
+**Call shape [`rtree_count`](../geo.lm2#L4346):**
 
 ```lm2
 geo\rtree\rtree_count(input_tr)
@@ -101,9 +101,9 @@ geo\rtree\rtree_count(input_tr)
 
 **C implementation:** [rtree.c:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-627)
 
-Source: [rtree.h:77](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L77) · [rtree.h:78](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L78)
+Source: [rtree.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-77) · [LMX adapter: geo.lm2:4339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4339) · [rtree.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-78) · [LMX adapter: geo.lm2:4339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4339)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_count](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L78)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:78 (rtree: rtree_count)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-78) · [LMX adapter: geo.lm2:4339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4339)
 
 
 <a id="method-capi_7a3095ca44af00de"></a>
@@ -116,9 +116,9 @@ rtree_delete deletes an item from the rtree.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tr` | `@struct_rtree` | Spatial index holding bounding rectangles and their associated application item pointers. † |
-| `min` | `const_double_ptr` | Minimum coordinate on each axis of the item or search rectangle. † |
-| `max` | `const_double_ptr` | Maximum coordinate on each axis of the item or search rectangle. † |
-| `data` | `const_void_ptr` | Application item used to identify the entry to remove, by pointer identity or the supplied comparator. † |
+| `min` | `const: @double` | Minimum coordinate on each axis of the item or search rectangle. † |
+| `max` | `const: @double` | Maximum coordinate on each axis of the item or search rectangle. † |
+| `data` | `const: @` | Application item used to identify the entry to remove, by pointer identity or the supplied comparator. † |
 
 **LMX result type:** `native_bool`.
 
@@ -128,7 +128,7 @@ bool rtree_delete ( struct rtree * tr , const double * min , const double * max 
 
 **Native result:** `bool`.
 
-**Call shape [`rtree_delete`](../geo.lm2#L4253):**
+**Call shape [`rtree_delete`](../geo.lm2#L4272):**
 
 ```lm2
 geo\rtree\rtree_delete(input_tr input_min input_max input_data)
@@ -161,9 +161,9 @@ Returns false if the system is out of memory.
 
 **C implementation:** [rtree.c:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-778)
 
-Source: [rtree.h:80](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L80) · [rtree.h:87](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L87)
+Source: [rtree.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-80) · [LMX adapter: geo.lm2:4259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4259) · [rtree.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-87) · [LMX adapter: geo.lm2:4259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4259)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_delete](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L87)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:87 (rtree: rtree_delete)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-87) · [LMX adapter: geo.lm2:4259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4259)
 
 
 <a id="method-capi_884a07bfa7f092bb"></a>
@@ -176,9 +176,9 @@ rtree_delete_with_comparator deletes an item from the rtree. This searches the t
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tr` | `@struct_rtree` | Spatial index holding bounding rectangles and their associated application item pointers. † |
-| `min` | `const_double_ptr` | Minimum coordinate on each axis of the item or search rectangle. † |
-| `max` | `const_double_ptr` | Maximum coordinate on each axis of the item or search rectangle. † |
-| `data` | `const_void_ptr` | Application item used to identify the entry to remove, by pointer identity or the supplied comparator. † |
+| `min` | `const: @double` | Minimum coordinate on each axis of the item or search rectangle. † |
+| `max` | `const: @double` | Maximum coordinate on each axis of the item or search rectangle. † |
+| `data` | `const: @` | Application item used to identify the entry to remove, by pointer identity or the supplied comparator. † |
 | `compare` | `rtree_delete_with_comparator_compare_callback` | Callback comparing a candidate stored item with the requested deletion item. † |
 | `udata` | `@` | Application context passed to the iteration or comparison callback. † |
 
@@ -190,7 +190,7 @@ bool rtree_delete_with_comparator ( struct rtree * tr , const double * min , con
 
 **Native result:** `bool`.
 
-**Call shape [`rtree_delete_with_comparator`](../geo.lm2#L4236):**
+**Call shape [`rtree_delete_with_comparator`](../geo.lm2#L4254):**
 
 ```lm2
 geo\rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data input_compare input_udata)
@@ -205,9 +205,9 @@ Returns false if the system is out of memory.
 
 **C implementation:** [rtree.c:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-784)
 
-Source: [rtree.h:89](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L89) · [rtree.h:95](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L95)
+Source: [rtree.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-89) · [LMX adapter: geo.lm2:4234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4234) · [rtree.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-95) · [LMX adapter: geo.lm2:4234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4234)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_delete_with_comparator](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L95)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:95 (rtree: rtree_delete_with_comparator)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-95) · [LMX adapter: geo.lm2:4234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4234)
 
 
 <a id="method-capi_249f3d97d609fe05"></a>
@@ -227,7 +227,7 @@ void rtree_free ( struct rtree * tr )
 
 **Native result:** `void`.
 
-**Call shape [`rtree_free`](../geo.lm2#L4344):**
+**Call shape [`rtree_free`](../geo.lm2#L4366):**
 
 ```lm2
 geo\rtree\rtree_free(input_tr)
@@ -235,9 +235,9 @@ geo\rtree\rtree_free(input_tr)
 
 **C implementation:** [rtree.c:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-544)
 
-Source: [rtree.h:22](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L22) · [rtree.h:23](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L23)
+Source: [rtree.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-22) · [LMX adapter: geo.lm2:4361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4361) · [rtree.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-23) · [LMX adapter: geo.lm2:4361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4361)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_free](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L23)
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:23 (rtree: rtree_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-23) · [LMX adapter: geo.lm2:4361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4361)
 
 
 <a id="method-capi_4d096ee227d83779"></a>
@@ -250,9 +250,9 @@ rtree_insert inserts an item into the rtree.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tr` | `@struct_rtree` | Spatial index holding bounding rectangles and their associated application item pointers. † |
-| `min` | `const_double_ptr` | Minimum coordinate on each axis of the item or search rectangle. † |
-| `max` | `const_double_ptr` | Maximum coordinate on each axis of the item or search rectangle. † |
-| `data` | `const_void_ptr` | Application item pointer associated with the inserted bounding rectangle. † |
+| `min` | `const: @double` | Minimum coordinate on each axis of the item or search rectangle. † |
+| `max` | `const: @double` | Maximum coordinate on each axis of the item or search rectangle. † |
+| `data` | `const: @` | Application item pointer associated with the inserted bounding rectangle. † |
 
 **LMX result type:** `native_bool`.
 
@@ -262,7 +262,7 @@ bool rtree_insert ( struct rtree * tr , const double * min , const double * max 
 
 **Native result:** `bool`.
 
-**Call shape [`rtree_insert`](../geo.lm2#L4262):**
+**Call shape [`rtree_insert`](../geo.lm2#L4281):**
 
 ```lm2
 geo\rtree\rtree_insert(input_tr input_min input_max input_data)
@@ -285,9 +285,9 @@ Returns false if the system is out of memory.
 
 **C implementation:** [rtree.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-482)
 
-Source: [rtree.h:48](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L48) · [rtree.h:59](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L59)
+Source: [rtree.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-48) · [LMX adapter: geo.lm2:4259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4259) · [rtree.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-59) · [LMX adapter: geo.lm2:4259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4259)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_insert](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L59)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:59 (rtree: rtree_insert)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-59) · [LMX adapter: geo.lm2:4259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4259)
 
 
 <a id="method-capi_ccc9036738a89c4a"></a>
@@ -307,7 +307,7 @@ struct rtree * rtree_new ( void )
 
 **Native result:** `struct rtree *`.
 
-**Call shape [`rtree_new`](../geo.lm2#L4313):**
+**Call shape [`rtree_new`](../geo.lm2#L4334):**
 
 ```lm2
 geo\rtree\rtree_new()
@@ -322,9 +322,9 @@ Returns NULL if the system is out of memory.
 
 **C implementation:** [rtree.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-470)
 
-Source: [rtree.h:11](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L11) · [rtree.h:14](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L14)
+Source: [rtree.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-11) · [LMX adapter: geo.lm2:4328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4328) · [rtree.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-14) · [LMX adapter: geo.lm2:4328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4328)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_new](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L14)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:14 (rtree: rtree_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-14) · [LMX adapter: geo.lm2:4328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4328)
 
 
 <a id="method-capi_5fe0027fb179e342"></a>
@@ -347,7 +347,7 @@ struct rtree * rtree_new_with_allocator ( void * ( * malloc ) ( size_t ) , void 
 
 **Native result:** `struct rtree *`.
 
-**Call shape [`rtree_new_with_allocator`](../geo.lm2#L4181):**
+**Call shape [`rtree_new_with_allocator`](../geo.lm2#L4193):**
 
 ```lm2
 geo\rtree\rtree_new_with_allocator(input_malloc input_free)
@@ -362,9 +362,9 @@ Returns NULL if the system is out of memory.
 
 **C implementation:** [rtree.c:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-457)
 
-Source: [rtree.h:17](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L17) · [rtree.h:20](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L20)
+Source: [rtree.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-17) · [LMX adapter: geo.lm2:4185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4185) · [rtree.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-20) · [LMX adapter: geo.lm2:4185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4185)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_new_with_allocator](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L20)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:20 (rtree: rtree_new_with_allocator)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-20) · [LMX adapter: geo.lm2:4185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4185)
 
 
 <a id="method-capi_2a90151301899328"></a>
@@ -384,7 +384,7 @@ void rtree_opt_relaxed_atomics ( struct rtree * tr )
 
 **Native result:** `void`.
 
-**Call shape [`rtree_opt_relaxed_atomics`](../geo.lm2#L4350):**
+**Call shape [`rtree_opt_relaxed_atomics`](../geo.lm2#L4372):**
 
 ```lm2
 geo\rtree\rtree_opt_relaxed_atomics(input_tr)
@@ -392,9 +392,9 @@ geo\rtree\rtree_opt_relaxed_atomics(input_tr)
 
 **C implementation:** [rtree.c:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-809)
 
-Source: [rtree.c:808](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.c#L808) · [rtree.h:105](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L105) · [rtree.h:106](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L106)
+Source: [rtree.c:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-808) · [rtree.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-105) · [LMX adapter: geo.lm2:4361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4361) · [rtree.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-106) · [LMX adapter: geo.lm2:4361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4361)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_opt_relaxed_atomics](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L106)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:106 (rtree: rtree_opt_relaxed_atomics)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-106) · [LMX adapter: geo.lm2:4361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4361)
 
 
 <a id="method-capi_2c0a805aa5987e82"></a>
@@ -416,7 +416,7 @@ void rtree_rect ( struct rtree * tr , double * min , double * max )
 
 **Native result:** `void`.
 
-**Call shape [`rtree_rect`](../geo.lm2#L4288):**
+**Call shape [`rtree_rect`](../geo.lm2#L4307):**
 
 ```lm2
 geo\rtree\rtree_rect(input_tr input_min input_max)
@@ -424,9 +424,9 @@ geo\rtree\rtree_rect(input_tr input_min input_max)
 
 **C implementation:** [rtree.c:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-801)
 
-Source: [rtree.h:101](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L101) · [rtree.h:102](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L102)
+Source: [rtree.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-101) · [LMX adapter: geo.lm2:4298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4298) · [rtree.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-102) · [LMX adapter: geo.lm2:4298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4298)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_rect](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L102)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:102 (rtree: rtree_rect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-102) · [LMX adapter: geo.lm2:4298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4298)
 
 
 <a id="method-capi_06279c98eef81c4c"></a>
@@ -438,7 +438,7 @@ rtree_scan iterates over every item in the rtree.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `@const_struct_rtree` | Spatial index holding bounding rectangles and their associated application item pointers. † |
+| `tr` | `const: @struct_rtree` | Spatial index holding bounding rectangles and their associated application item pointers. † |
 | `iter` | `rtree_scan_iter_callback` | Callback receiving each selected rectangle and item; false stops iteration. † |
 | `udata` | `@` | Application context passed to the iteration or comparison callback. † |
 
@@ -448,7 +448,7 @@ void rtree_scan ( const struct rtree * tr , bool ( * iter ) ( const double * min
 
 **Native result:** `void`.
 
-**Call shape [`rtree_scan`](../geo.lm2#L4213):**
+**Call shape [`rtree_scan`](../geo.lm2#L4229):**
 
 ```lm2
 geo\rtree\rtree_scan(input_tr input_iter input_udata)
@@ -463,9 +463,9 @@ Returning false from the iter will stop the scan.
 
 **C implementation:** [rtree.c:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-617)
 
-Source: [rtree.h:70](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L70) · [rtree.h:73](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L73)
+Source: [rtree.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-70) · [LMX adapter: geo.lm2:4218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4218) · [rtree.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-73) · [LMX adapter: geo.lm2:4218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4218)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_scan](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L73)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:73 (rtree: rtree_scan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-73) · [LMX adapter: geo.lm2:4218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4218)
 
 
 <a id="method-capi_56aedb6d5e9b2e25"></a>
@@ -477,9 +477,9 @@ rtree_search searches the rtree and iterates over each item that intersect the p
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tr` | `@const_struct_rtree` | Spatial index holding bounding rectangles and their associated application item pointers. † |
-| `min` | `const_double_ptr` | Minimum coordinate on each axis of the item or search rectangle. † |
-| `max` | `const_double_ptr` | Maximum coordinate on each axis of the item or search rectangle. † |
+| `tr` | `const: @struct_rtree` | Spatial index holding bounding rectangles and their associated application item pointers. † |
+| `min` | `const: @double` | Minimum coordinate on each axis of the item or search rectangle. † |
+| `max` | `const: @double` | Maximum coordinate on each axis of the item or search rectangle. † |
 | `iter` | `rtree_search_iter_callback` | Callback receiving each selected rectangle and item; false stops iteration. † |
 | `udata` | `@` | Application context passed to the iteration or comparison callback. † |
 
@@ -489,7 +489,7 @@ void rtree_search ( const struct rtree * tr , const double * min , const double 
 
 **Native result:** `void`.
 
-**Call shape [`rtree_search`](../geo.lm2#L4199):**
+**Call shape [`rtree_search`](../geo.lm2#L4213):**
 
 ```lm2
 geo\rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
@@ -504,9 +504,9 @@ Returning false from the iter will stop the search.
 
 **C implementation:** [rtree.c:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-578)
 
-Source: [rtree.h:62](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L62) · [rtree.h:66](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L66)
+Source: [rtree.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-62) · [LMX adapter: geo.lm2:4198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4198) · [rtree.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-66) · [LMX adapter: geo.lm2:4198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4198)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_search](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L66)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:66 (rtree: rtree_search)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-66) · [LMX adapter: geo.lm2:4198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4198)
 
 <a id="scenario-more_science_rectangle_search"></a>
 **Finding objects in a rectangle**
@@ -565,7 +565,7 @@ void rtree_set_item_callbacks ( struct rtree * tr , bool ( * clone ) ( const voi
 
 **Native result:** `void`.
 
-**Call shape [`rtree_set_item_callbacks`](../geo.lm2#L4303):**
+**Call shape [`rtree_set_item_callbacks`](../geo.lm2#L4324):**
 
 ```lm2
 geo\rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
@@ -584,9 +584,9 @@ system is out of memory.
 
 **C implementation:** [rtree.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-474)
 
-Source: [rtree.h:30](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L30) · [rtree.h:38](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L38)
+Source: [rtree.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-30) · [LMX adapter: geo.lm2:4312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4312) · [rtree.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-38) · [LMX adapter: geo.lm2:4312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4312)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_set_item_callbacks](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L38)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:38 (rtree: rtree_set_item_callbacks)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-38) · [LMX adapter: geo.lm2:4312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4312)
 
 
 <a id="method-capi_12f5649112263d49"></a>
@@ -607,7 +607,7 @@ void rtree_set_udata ( struct rtree * tr , void * udata )
 
 **Native result:** `void`.
 
-**Call shape [`rtree_set_udata`](../geo.lm2#L4274):**
+**Call shape [`rtree_set_udata`](../geo.lm2#L4293):**
 
 ```lm2
 geo\rtree\rtree_set_udata(input_tr input_udata)
@@ -623,6 +623,6 @@ the item callbacks as defined in rtree_set_item_callbacks().
 
 **C implementation:** [rtree.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-131)
 
-Source: [rtree.h:42](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L42) · [rtree.h:46](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L46)
+Source: [rtree.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-42) · [LMX adapter: geo.lm2:4286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4286) · [rtree.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-46) · [LMX adapter: geo.lm2:4286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4286)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [Repository: rtree: rtree_set_udata](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L46)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:46 (rtree: rtree_set_udata)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-46) · [LMX adapter: geo.lm2:4286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4286)

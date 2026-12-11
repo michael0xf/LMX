@@ -10,7 +10,7 @@ In the active GIF palette the background has components 10, 20 and 30. Supply th
 ```lm2
 IsBackground:
     @image\gifdec\gd_GIF: gif
-    uint8_t_array_3_parameter: rgb
+    @[]uint8_t: rgb
     return: int
     run:
         return: image\gifdec\gd_is_bgcolor(gif rgb)
@@ -47,7 +47,7 @@ void gd_close_gif ( gd_GIF * gif )
 
 **Native result:** `void`.
 
-**Call shape [`gd_close_gif`](../image.lm2#L2687):**
+**Call shape [`gd_close_gif`](../image.lm2#L2613):**
 
 ```lm2
 image\gifdec\gd_close_gif(input_gif)
@@ -55,9 +55,9 @@ image\gifdec\gd_close_gif(input_gif)
 
 **C implementation:** [gifdec.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-525)
 
-Source: [gifdec.h:50](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L50) · [gifdec.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/gifdec/gifdec.h#L50)
+Source: [gifdec.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-50) · [LMX adapter: image.lm2:2609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2609) · [gifdec.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-50) · [LMX adapter: image.lm2:2609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2609)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: gifdec: gd_close_gif](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L50)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: gifdec.h:50 (gifdec: gd_close_gif)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-50) · [LMX adapter: image.lm2:2609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2609)
 
 
 <a id="method-capi_d4936fc32c91ea9e"></a>
@@ -79,7 +79,7 @@ int gd_get_frame ( gd_GIF * gif )
 
 **Native result:** `int`.
 
-**Call shape [`gd_get_frame`](../image.lm2#L2679):**
+**Call shape [`gd_get_frame`](../image.lm2#L2605):**
 
 ```lm2
 image\gifdec\gd_get_frame(input_gif)
@@ -87,9 +87,9 @@ image\gifdec\gd_get_frame(input_gif)
 
 **C implementation:** [gifdec.c:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-486)
 
-Source: [gifdec.c:484](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.c#L484) · [gifdec.h:46](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L46) · [gifdec.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/gifdec/gifdec.h#L46)
+Source: [gifdec.c:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-484) · [gifdec.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-46) · [LMX adapter: image.lm2:2599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2599) · [gifdec.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-46) · [LMX adapter: image.lm2:2599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2599)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: gifdec: gd_get_frame](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L46)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: gifdec.h:46 (gifdec: gd_get_frame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-46) · [LMX adapter: image.lm2:2599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2599)
 
 
 <a id="method-capi_f3edcc8f2606fd75"></a>
@@ -100,7 +100,7 @@ Source: [gifdec.c:484](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6
 | Name | LMX type | Meaning |
 |---|---|---|
 | `gif` | `@gd_GIF` | Open GIF decoder and its current animation-frame state. † |
-| `color` | `uint8_t_array_3_parameter` | RGB color to compare with the GIF background color. † |
+| `color` | `@[]uint8_t` | RGB color to compare with the GIF background color. † |
 
 **LMX result type:** `int`.
 
@@ -110,7 +110,7 @@ int gd_is_bgcolor ( gd_GIF * gif , uint8_t color [ 3 ] )
 
 **Native result:** `int`.
 
-**Call shape [`gd_is_bgcolor`](../image.lm2#L2668):**
+**Call shape [`gd_is_bgcolor`](../image.lm2#L2594):**
 
 ```lm2
 image\gifdec\gd_is_bgcolor(input_gif input_color)
@@ -118,9 +118,9 @@ image\gifdec\gd_is_bgcolor(input_gif input_color)
 
 **C implementation:** [gifdec.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-513)
 
-Source: [gifdec.h:48](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L48) · [gifdec.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/gifdec/gifdec.h#L48)
+Source: [gifdec.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-48) · [LMX adapter: image.lm2:2587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2587) · [gifdec.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-48) · [LMX adapter: image.lm2:2587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2587)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: gifdec: gd_is_bgcolor](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L48)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: gifdec.h:48 (gifdec: gd_is_bgcolor)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-48) · [LMX adapter: image.lm2:2587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2587)
 
 
 <a id="method-capi_3f53eb9c0fa1f275"></a>
@@ -130,7 +130,7 @@ Source: [gifdec.h:48](https://github.com/lecram/gifdec/blob/1dcbae19363597314f66
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fname` | `const_char_ptr` | Path of the GIF file to open. † |
+| `fname` | `const: @char` | Path of the GIF file to open. † |
 
 **LMX result type:** `@gd_GIF`.
 
@@ -140,7 +140,7 @@ gd_GIF * gd_open_gif ( const char * fname )
 
 **Native result:** `gd_GIF *`.
 
-**Call shape [`gd_open_gif`](../image.lm2#L2635):**
+**Call shape [`gd_open_gif`](../image.lm2#L2561):**
 
 ```lm2
 image\gifdec\gd_open_gif(input_fname)
@@ -148,9 +148,9 @@ image\gifdec\gd_open_gif(input_fname)
 
 **C implementation:** [gifdec.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-41)
 
-Source: [gifdec.h:45](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L45) · [gifdec.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/gifdec/gifdec.h#L45)
+Source: [gifdec.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-45) · [LMX adapter: image.lm2:2556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2556) · [gifdec.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-45) · [LMX adapter: image.lm2:2556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2556)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: gifdec: gd_open_gif](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L45)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: gifdec.h:45 (gifdec: gd_open_gif)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-45) · [LMX adapter: image.lm2:2556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2556)
 
 <a id="scenario-more_systems_gif_single_frame"></a>
 **Read a GIF frame and rewind**
@@ -204,7 +204,7 @@ void gd_render_frame ( gd_GIF * gif , uint8_t * buffer )
 
 **Native result:** `void`.
 
-**Call shape [`gd_render_frame`](../image.lm2#L2656):**
+**Call shape [`gd_render_frame`](../image.lm2#L2582):**
 
 ```lm2
 image\gifdec\gd_render_frame(input_gif input_buffer)
@@ -212,9 +212,9 @@ image\gifdec\gd_render_frame(input_gif input_buffer)
 
 **C implementation:** [gifdec.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-506)
 
-Source: [gifdec.h:47](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L47) · [gifdec.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/gifdec/gifdec.h#L47)
+Source: [gifdec.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-47) · [LMX adapter: image.lm2:2576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2576) · [gifdec.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-47) · [LMX adapter: image.lm2:2576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2576)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: gifdec: gd_render_frame](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L47)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: gifdec.h:47 (gifdec: gd_render_frame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-47) · [LMX adapter: image.lm2:2576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2576)
 
 
 <a id="method-capi_873df9178571cf2c"></a>
@@ -232,7 +232,7 @@ void gd_rewind ( gd_GIF * gif )
 
 **Native result:** `void`.
 
-**Call shape [`gd_rewind`](../image.lm2#L2692):**
+**Call shape [`gd_rewind`](../image.lm2#L2618):**
 
 ```lm2
 image\gifdec\gd_rewind(input_gif)
@@ -240,6 +240,6 @@ image\gifdec\gd_rewind(input_gif)
 
 **C implementation:** [gifdec.c:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-519)
 
-Source: [gifdec.h:49](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L49) · [gifdec.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/gifdec/gifdec.h#L49)
+Source: [gifdec.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-49) · [LMX adapter: image.lm2:2609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2609) · [gifdec.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-49) · [LMX adapter: image.lm2:2609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2609)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Repository: gifdec: gd_rewind](https://github.com/lecram/gifdec/blob/1dcbae19363597314f6623010cc80abad4e47f7c/gifdec.h#L49)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [C source: gifdec.h:49 (gifdec: gd_rewind)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=en#line-49) · [LMX adapter: image.lm2:2609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2609)

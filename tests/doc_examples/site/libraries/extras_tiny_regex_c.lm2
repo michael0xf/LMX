@@ -1,6 +1,6 @@
 FindRun:
-    const_char_ptr: pattern
-    const_char_ptr: subject
+    const: @char: pattern
+    const: @char: subject
     @int: matchLength
     return: int
     run:

@@ -51,7 +51,7 @@ C99Help_systems_miniz:
     Examples:
         usage:
             archive\miniz\mz_ulong: crc
-            const_uchar_ptr: ptr
+            const: @uchar: ptr
             size_t: buf_len
             return: archive\miniz\mz_ulong
             run:
@@ -66,12 +66,12 @@ C99Help_systems_miniz:
         []char: oracle "Calculate the finalized CRC-32 of ASCII 123456789."
         behavior:
             archive\miniz\mz_ulong: crc
-            const_uchar_ptr: ptr
+            const: @uchar: ptr
             size_t: buf_len
             return: int
             check:
                 archive\miniz\mz_ulong: input00_00 crc
-                const_uchar_ptr: input00_01 ptr
+                const: @uchar: input00_01 ptr
                 size_t: input00_02 buf_len
                 archive\miniz\mz_ulong: actual00 C99Help_systems_miniz\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (3421780262)

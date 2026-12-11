@@ -54,7 +54,7 @@ C99Help_scientific_formats_netcdf:
     Examples:
         usage:
             int: ncid
-            const_char_ptr: name
+            const: @char: name
             @int: varidp
             return: int
             run:
@@ -69,12 +69,12 @@ C99Help_scientific_formats_netcdf:
         []char: oracle "Look up a name that is absent from a valid empty dataset and check NC_ENOTVAR."
         behavior:
             int: ncid
-            const_char_ptr: name
+            const: @char: name
             @int: varidp
             return: int
             check:
                 int: input00_00 ncid
-                const_char_ptr: input00_01 name
+                const: @char: input00_01 name
                 @int: input00_02 varidp
                 int: actual00 C99Help_scientific_formats_netcdf\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (-49)

@@ -42,7 +42,7 @@ C99Help_documents_pdfgen:
     ---
     Examples:
         usage:
-            @document\pdf\pdfgen\const_struct_pdf_doc: pdf
+            const: @document\pdf\pdfgen\struct_pdf_doc: pdf
             return: float
             run:
                 return: document\pdf\pdf_width(pdf)
@@ -55,10 +55,10 @@ C99Help_documents_pdfgen:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Read the configured width of an unsaved 300-by-200-point document."
         behavior:
-            @document\pdf\pdfgen\const_struct_pdf_doc: pdf
+            const: @document\pdf\pdfgen\struct_pdf_doc: pdf
             return: int
             check:
-                @document\pdf\pdfgen\const_struct_pdf_doc: input00_00 pdf
+                const: @document\pdf\pdfgen\struct_pdf_doc: input00_00 pdf
                 float: actual00 C99Help_documents_pdfgen\Examples\usage\run(input00_00)
                 if: actual00 != (300.0)
                     return: 0

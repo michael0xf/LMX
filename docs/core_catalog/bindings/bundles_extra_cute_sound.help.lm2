@@ -42,7 +42,7 @@ C99Help_bundles_extra_cute_sound:
     ---
     Examples:
         usage:
-            @audio\cute_sound\const_cs_audio_source_t: audio
+            const: @audio\cute_sound\cs_audio_source_t: audio
             return: int
             run:
                 return: audio\cs_get_channel_count(audio)
@@ -55,10 +55,10 @@ C99Help_bundles_extra_cute_sound:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Inspect the channel count of a prepared mono PCM source."
         behavior:
-            @audio\cute_sound\const_cs_audio_source_t: audio
+            const: @audio\cute_sound\cs_audio_source_t: audio
             return: int
             check:
-                @audio\cute_sound\const_cs_audio_source_t: input00_00 audio
+                const: @audio\cute_sound\cs_audio_source_t: input00_00 audio
                 int: actual00 C99Help_bundles_extra_cute_sound\Examples\usage\run(input00_00)
                 if: actual00 != (1)
                     return: 0

@@ -41,7 +41,7 @@ C99Help_media_dr_wav:
     ---
     Examples:
         usage:
-            @audio\dr_wav\const_drwav_uint8: data
+            const: @audio\dr_wav\drwav_uint8: data
             return: audio\dr_wav\drwav_int16
             run:
                 return: audio\drwav_bytes_to_s16(data)
@@ -54,10 +54,10 @@ C99Help_media_dr_wav:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Convert bytes [52,18] to signed sample 4660 (0x1234)."
         behavior:
-            @audio\dr_wav\const_drwav_uint8: data
+            const: @audio\dr_wav\drwav_uint8: data
             return: int
             check:
-                @audio\dr_wav\const_drwav_uint8: input00_00 data
+                const: @audio\dr_wav\drwav_uint8: input00_00 data
                 audio\dr_wav\drwav_int16: actual00 C99Help_media_dr_wav\Examples\usage\run(input00_00)
                 if: actual00 != (4660)
                     return: 0

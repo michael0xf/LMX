@@ -1,5 +1,5 @@
 HalfSecond:
-    @audio\miniaudio\const_ma_engine: engine
+    const: @audio\miniaudio\ma_engine: engine
     return: audio\miniaudio\ma_uint32
     run:
         audio\miniaudio\ma_uint32: rate audio\miniaudio\ma_engine_get_sample_rate(engine)

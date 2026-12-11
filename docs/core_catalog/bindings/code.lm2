@@ -5,26 +5,6 @@ include: "lmx_native/platform_extra_sdl3.h"
 code:
     channel:
         libcorrect:
-            const_correct_convolutional_polynomial_t:
-                []char: lmxType "const_correct_convolutional_polynomial_t"
-                []char: cType "const correct_convolutional_polynomial_t"
-                []char: cRole "any"
-                []char: header "correct-sse.h|correct.h"
-                []char: binding "native_alias"
-                []char: component "channel_codes:libcorrect"
-                []char: target "LMX::correct|LMX::correct_fec"
-                []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct-sse.h|third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-            const_correct_convolutional_soft_t:
-                []char: lmxType "const_correct_convolutional_soft_t"
-                []char: cType "const correct_convolutional_soft_t"
-                []char: cRole "any"
-                []char: header "correct-sse.h|correct.h"
-                []char: binding "native_alias"
-                []char: component "channel_codes:libcorrect"
-                []char: target "LMX::correct|LMX::correct_fec"
-                []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct-sse.h|third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
             correct_convolutional:
                 []char: lmxType "correct_convolutional"
                 []char: cType "correct_convolutional"
@@ -34,6 +14,26 @@ code:
                 []char: component "channel_codes:libcorrect"
                 []char: target "LMX::correct|LMX::correct_fec"
                 []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
+                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            correct_convolutional_polynomial_t:
+                []char: lmxType "correct_convolutional_polynomial_t"
+                []char: cType "correct_convolutional_polynomial_t"
+                []char: cRole "any"
+                []char: header "correct-sse.h|correct.h"
+                []char: binding "native_alias"
+                []char: component "channel_codes:libcorrect"
+                []char: target "LMX::correct|LMX::correct_fec"
+                []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct-sse.h|third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
+                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            correct_convolutional_soft_t:
+                []char: lmxType "correct_convolutional_soft_t"
+                []char: cType "correct_convolutional_soft_t"
+                []char: cRole "any"
+                []char: header "correct-sse.h|correct.h"
+                []char: binding "native_alias"
+                []char: component "channel_codes:libcorrect"
+                []char: target "LMX::correct|LMX::correct_fec"
+                []char: source "third_party/lmx_c99_compact/vendor/libcorrect/include/correct-sse.h|third_party/lmx_c99_compact/vendor/libcorrect/include/correct.h"
                 []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
             correct_convolutional_sse:
                 []char: lmxType "correct_convolutional_sse"
@@ -60,25 +60,25 @@ code:
                     int: num_decoded_bits
                     return: @
                     # Arguments:
-                    #   num_decoded_bits (int)
+                    #   num_decoded_bits (int): Expected decoded bit count used to allocate the wrapper's output buffer.
                     # Convolutional Methods
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_054767d4a3f7c150
                     create_viterbi27:
                         return: c.create_viterbi27(num_decoded_bits)
                     # Arguments:
-                    #   num_decoded_bits (int)
+                    #   num_decoded_bits (int): Expected decoded bit count used to allocate the wrapper's output buffer.
                     # Rate 1/2, k = 9
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_5c6d0b1cc6364c3d
                     create_viterbi29:
                         return: c.create_viterbi29(num_decoded_bits)
                     # Arguments:
-                    #   num_decoded_bits (int)
+                    #   num_decoded_bits (int): Expected decoded bit count used to allocate the wrapper's output buffer.
                     # Rate 1/3, k = 9
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_90329349fc535a03
                     create_viterbi39:
                         return: c.create_viterbi39(num_decoded_bits)
                     # Arguments:
-                    #   num_decoded_bits (int)
+                    #   num_decoded_bits (int): Expected decoded bit count used to allocate the wrapper's output buffer.
                     # Rate 1/6, k = 15
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_5919f728de22d7df
                     create_viterbi615:
@@ -94,12 +94,12 @@ code:
                     uint: pad
                     return: @
                     # Arguments:
-                    #   symbol_size (int)
-                    #   primitive_polynomial (int)
-                    #   first_consecutive_root (int)
-                    #   root_gap (int)
-                    #   number_roots (int)
-                    #   pad (unsigned int)
+                    #   symbol_size (int): Bits per Reed–Solomon symbol; the retained implementation accepts only 8.
+                    #   primitive_polynomial (int): Irreducible primitive polynomial defining the 8-bit-symbol finite field.
+                    #   first_consecutive_root (int): Exponent of the first generator-polynomial root.
+                    #   root_gap (int): Exponent spacing between successive generator-polynomial roots.
+                    #   number_roots (int): Number of generator roots, equal to the number of parity symbols.
+                    #   pad (unsigned int): Number of implicit leading symbols omitted to shorten the 255-symbol codeword.
                     # Reed-Solomon
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_2368c531b6f44f28
                     init_rs_char:
@@ -108,12 +108,13 @@ code:
             mixed_ref__const_uchar_ptr_ref_uchar:
                 rs_msg_parity_to_void:
                     @: rs
-                    const_uchar_ptr: msg
+                    const: @uchar: msg
                     @uchar: parity
                     # Arguments:
-                    #   rs (void *)
-                    #   msg (const unsigned char *)
-                    #   parity (unsigned char *)
+                    #   rs (void *): Compatibility wrapper containing the Reed–Solomon instance, shortened block sizes, padding, and
+                    #   work buffers.
+                    #   msg (const unsigned char *): Payload message bytes to which Reed–Solomon parity is added.
+                    #   parity (unsigned char *): Destination for the generated parity symbols only.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_8dc624226f7b146c
                     encode_rs_char:
                         c.encode_rs_char(rs msg parity)
@@ -124,26 +125,26 @@ code:
                     int: _mystery
                     return: int
                     # Arguments:
-                    #   vit (void *)
-                    #   _mystery (int)
+                    #   vit (void *): Viterbi compatibility state with the convolutional decoder and buffered decoded bytes.
+                    #   _mystery (int): Compatibility argument ignored by this wrapper; it does not select a trellis endpoint state.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_e62b8c064b548fa2
                     init_viterbi27:
                         return: c.init_viterbi27(vit _mystery)
                     # Arguments:
-                    #   vit (void *)
-                    #   _mystery (int)
+                    #   vit (void *): Viterbi compatibility state with the convolutional decoder and buffered decoded bytes.
+                    #   _mystery (int): Compatibility argument ignored by this wrapper; it does not select a trellis endpoint state.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_0923d6291774812a
                     init_viterbi29:
                         return: c.init_viterbi29(vit _mystery)
                     # Arguments:
-                    #   vit (void *)
-                    #   _mystery (int)
+                    #   vit (void *): Viterbi compatibility state with the convolutional decoder and buffered decoded bytes.
+                    #   _mystery (int): Compatibility argument ignored by this wrapper; it does not select a trellis endpoint state.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_8b8212a2a0056eef
                     init_viterbi39:
                         return: c.init_viterbi39(vit _mystery)
                     # Arguments:
-                    #   vit (void *)
-                    #   _mystery (int)
+                    #   vit (void *): Viterbi compatibility state with the convolutional decoder and buffered decoded bytes.
+                    #   _mystery (int): Compatibility argument ignored by this wrapper; it does not select a trellis endpoint state.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_2ea9799492b5ed67
                     init_viterbi615:
                         return: c.init_viterbi615(vit _mystery)
@@ -155,30 +156,34 @@ code:
                     int: n_encoded_groups
                     return: int
                     # Arguments:
-                    #   vit (void *)
-                    #   encoded_soft (unsigned char *)
-                    #   n_encoded_groups (int)
+                    #   vit (void *): Viterbi compatibility state with the convolutional decoder and buffered decoded bytes.
+                    #   encoded_soft (unsigned char *): Soft-decision byte for each received encoded bit.
+                    #   n_encoded_groups (int): Number of groups of rate soft bits, including termination groups; the decoder receives
+                    #   this count times the inverse rate.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_06465746ed8393b4
                     update_viterbi27_blk:
                         return: c.update_viterbi27_blk(vit encoded_soft n_encoded_groups)
                     # Arguments:
-                    #   vit (void *)
-                    #   encoded_soft (unsigned char *)
-                    #   n_encoded_groups (int)
+                    #   vit (void *): Viterbi compatibility state with the convolutional decoder and buffered decoded bytes.
+                    #   encoded_soft (unsigned char *): Soft-decision byte for each received encoded bit.
+                    #   n_encoded_groups (int): Number of groups of rate soft bits, including termination groups; the decoder receives
+                    #   this count times the inverse rate.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_08298eab287c426a
                     update_viterbi29_blk:
                         return: c.update_viterbi29_blk(vit encoded_soft n_encoded_groups)
                     # Arguments:
-                    #   vit (void *)
-                    #   encoded_soft (unsigned char *)
-                    #   n_encoded_groups (int)
+                    #   vit (void *): Viterbi compatibility state with the convolutional decoder and buffered decoded bytes.
+                    #   encoded_soft (unsigned char *): Soft-decision byte for each received encoded bit.
+                    #   n_encoded_groups (int): Number of groups of rate soft bits, including termination groups; the decoder receives
+                    #   this count times the inverse rate.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_bfc2c1072983a795
                     update_viterbi39_blk:
                         return: c.update_viterbi39_blk(vit encoded_soft n_encoded_groups)
                     # Arguments:
-                    #   vit (void *)
-                    #   encoded_soft (unsigned char *)
-                    #   n_encoded_groups (int)
+                    #   vit (void *): Viterbi compatibility state with the convolutional decoder and buffered decoded bytes.
+                    #   encoded_soft (unsigned char *): Soft-decision byte for each received encoded bit.
+                    #   n_encoded_groups (int): Number of groups of rate soft bits, including termination groups; the decoder receives
+                    #   this count times the inverse rate.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_6fa3f67d6947da85
                     update_viterbi615_blk:
                         return: c.update_viterbi615_blk(vit encoded_soft n_encoded_groups)
@@ -190,10 +195,13 @@ code:
                     @int: erasure_locations
                     int: num_erasures
                     # Arguments:
-                    #   rs (void *)
-                    #   block (unsigned char *)
-                    #   erasure_locations (int *)
-                    #   num_erasures (int)
+                    #   rs (void *): Compatibility wrapper containing the Reed–Solomon instance, shortened block sizes, padding, and
+                    #   work buffers.
+                    #   block (unsigned char *): Received shortened codeword; corrected payload is written back at the start of this
+                    #   buffer.
+                    #   erasure_locations (int *): Erasure positions in the full codeword coordinates; the wrapper subtracts its
+                    #   configured shortening pad.
+                    #   num_erasures (int): Number of known erased symbol positions.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_5ca74bd1b5fba838
                     decode_rs_char:
                         c.decode_rs_char(rs block erasure_locations num_erasures)
@@ -206,34 +214,38 @@ code:
                     uint: _mystery
                     return: int
                     # Arguments:
-                    #   vit (void *)
-                    #   decoded (unsigned char *)
-                    #   n_decoded_bits (unsigned int)
-                    #   _mystery (unsigned int)
+                    #   vit (void *): Viterbi compatibility state with the convolutional decoder and buffered decoded bytes.
+                    #   decoded (unsigned char *): Destination receiving already decoded bytes from the wrapper buffer.
+                    #   n_decoded_bits (unsigned int): Requested number of decoded bits to copy from the buffered result.
+                    #   _mystery (unsigned int): Compatibility argument ignored by this wrapper; it does not select a trellis endpoint
+                    #   state.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_9c69bf27d8d6e854
                     chainback_viterbi27:
                         return: c.chainback_viterbi27(vit decoded n_decoded_bits _mystery)
                     # Arguments:
-                    #   vit (void *)
-                    #   decoded (unsigned char *)
-                    #   n_decoded_bits (unsigned int)
-                    #   _mystery (unsigned int)
+                    #   vit (void *): Viterbi compatibility state with the convolutional decoder and buffered decoded bytes.
+                    #   decoded (unsigned char *): Destination receiving already decoded bytes from the wrapper buffer.
+                    #   n_decoded_bits (unsigned int): Requested number of decoded bits to copy from the buffered result.
+                    #   _mystery (unsigned int): Compatibility argument ignored by this wrapper; it does not select a trellis endpoint
+                    #   state.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_56e18e9879de279c
                     chainback_viterbi29:
                         return: c.chainback_viterbi29(vit decoded n_decoded_bits _mystery)
                     # Arguments:
-                    #   vit (void *)
-                    #   decoded (unsigned char *)
-                    #   n_decoded_bits (unsigned int)
-                    #   _mystery (unsigned int)
+                    #   vit (void *): Viterbi compatibility state with the convolutional decoder and buffered decoded bytes.
+                    #   decoded (unsigned char *): Destination receiving already decoded bytes from the wrapper buffer.
+                    #   n_decoded_bits (unsigned int): Requested number of decoded bits to copy from the buffered result.
+                    #   _mystery (unsigned int): Compatibility argument ignored by this wrapper; it does not select a trellis endpoint
+                    #   state.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_973feced513ef94f
                     chainback_viterbi39:
                         return: c.chainback_viterbi39(vit decoded n_decoded_bits _mystery)
                     # Arguments:
-                    #   vit (void *)
-                    #   decoded (unsigned char *)
-                    #   n_decoded_bits (unsigned int)
-                    #   _mystery (unsigned int)
+                    #   vit (void *): Viterbi compatibility state with the convolutional decoder and buffered decoded bytes.
+                    #   decoded (unsigned char *): Destination receiving already decoded bytes from the wrapper buffer.
+                    #   n_decoded_bits (unsigned int): Requested number of decoded bits to copy from the buffered result.
+                    #   _mystery (unsigned int): Compatibility argument ignored by this wrapper; it does not select a trellis endpoint
+                    #   state.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_33f36c148b5822b4
                     chainback_viterbi615:
                         return: c.chainback_viterbi615(vit decoded n_decoded_bits _mystery)
@@ -241,15 +253,17 @@ code:
             mixed_ref_correct_convolutional_const_uint8_t_ptr_size_t_ref_uint8_t:
                 conv_encoded_num_encoded_bits_msg_to_native_ssize_t:
                     @correct_convolutional: conv
-                    const_uint8_t_ptr: encoded
+                    const: @uint8_t: encoded
                     size_t: num_encoded_bits
                     @uint8_t: msg
                     return: native_ssize_t
                     # Arguments:
-                    #   conv (correct_convolutional *)
-                    #   encoded (const uint8_t *)
-                    #   num_encoded_bits (size_t)
-                    #   msg (uint8_t *)
+                    #   conv (correct_convolutional *): Convolutional-code instance containing rate/order, generator polynomials, and
+                    #   encoder/Viterbi decoding state.
+                    #   encoded (const uint8_t *): Packed encoded bits to decode through the Viterbi trellis.
+                    #   num_encoded_bits (size_t): Number of encoded bits, a multiple of the code's inverse rate; soft input stores
+                    #   one reliability byte per bit.
+                    #   msg (uint8_t *): Destination for the recovered message bytes.
                     # correct_convolutional_decode uses the given conv instance to decode a block encoded by
                     # correct_convolutional_encode. This call can cope with some bits being corrupted. This function cannot detect if
                     # there are too many bits corrupted, however, and will still write a message even if it is not recovered
@@ -260,15 +274,16 @@ code:
                 ---
                 conv_msg_msg_len_encoded_to_size_t:
                     @correct_convolutional: conv
-                    const_uint8_t_ptr: msg
+                    const: @uint8_t: msg
                     size_t: msg_len
                     @uint8_t: encoded
                     return: size_t
                     # Arguments:
-                    #   conv (correct_convolutional *)
-                    #   msg (const uint8_t *)
-                    #   msg_len (size_t)
-                    #   encoded (uint8_t *)
+                    #   conv (correct_convolutional *): Convolutional-code instance containing rate/order, generator polynomials, and
+                    #   encoder/Viterbi decoding state.
+                    #   msg (const uint8_t *): Uncoded message bytes to protect with the convolutional code.
+                    #   msg_len (size_t): Length or extent of the data referenced by `msg`.
+                    #   encoded (uint8_t *): Destination for packed encoded bits, including code-termination output.
                     # correct_convolutional_encode uses the given conv instance to encode a block of data and write it to encoded. The
                     # length of encoded must be long enough to hold the resulting encoded length, which can be calculated by calling
                     # correct_convolutional_encode_len. However, this length should first be converted to bytes, as that function...
@@ -279,15 +294,18 @@ code:
             mixed_ref_correct_convolutional_ref_const_correct_convolutional_soft_fcf530b3b8ef:
                 conv_encoded_num_encoded_bits_msg_to_native_ssize_t:
                     @correct_convolutional: conv
-                    @const_correct_convolutional_soft_t: encoded
+                    const: @correct_convolutional_soft_t: encoded
                     size_t: num_encoded_bits
                     @uint8_t: msg
                     return: native_ssize_t
                     # Arguments:
-                    #   conv (correct_convolutional *)
-                    #   encoded (const correct_convolutional_soft_t *)
-                    #   num_encoded_bits (size_t)
-                    #   msg (uint8_t *)
+                    #   conv (correct_convolutional *): Convolutional-code instance containing rate/order, generator polynomials, and
+                    #   encoder/Viterbi decoding state.
+                    #   encoded (const correct_convolutional_soft_t *): Soft-decision values: zero represents bit 0, 255 represents
+                    #   bit 1, and 128 an erased/uncertain bit.
+                    #   num_encoded_bits (size_t): Number of encoded bits, a multiple of the code's inverse rate; soft input stores
+                    #   one reliability byte per bit.
+                    #   msg (uint8_t *): Destination for the recovered message bytes.
                     # correct_convolutional_decode_soft uses the given conv instance to decode a block encoded by
                     # correct_convolutional_encode and then modulated/demodulated to 8-bit symbols. This function expects that 1 is
                     # mapped to 255 and 0 to 0. An erased symbol should be set to 128. The decoded message may contain errors.
@@ -301,8 +319,9 @@ code:
                     size_t: msg_len
                     return: size_t
                     # Arguments:
-                    #   conv (correct_convolutional *)
-                    #   msg_len (size_t)
+                    #   conv (correct_convolutional *): Convolutional-code instance containing rate/order, generator polynomials, and
+                    #   encoder/Viterbi decoding state.
+                    #   msg_len (size_t): Input message length in bytes; the returned encoded length is measured in bits.
                     # correct_convolutional_encode_len returns the number of *bits* in a msg_len of given size, in *bytes*. In order
                     # to convert this returned length to bytes, save the result of the length modulo 8. If it's nonzero, then the
                     # length in bytes is length/8 + 1. If it is zero, then the length is just length/8.
@@ -313,30 +332,33 @@ code:
             mixed_ref_correct_convolutional_sse_const_uint8_t_ptr_size_t_ref_uint8_t:
                 conv_encoded_num_encoded_bits_msg_to_native_ssize_t:
                     @correct_convolutional_sse: conv
-                    const_uint8_t_ptr: encoded
+                    const: @uint8_t: encoded
                     size_t: num_encoded_bits
                     @uint8_t: msg
                     return: native_ssize_t
                     # Arguments:
-                    #   conv (correct_convolutional_sse *)
-                    #   encoded (const uint8_t *)
-                    #   num_encoded_bits (size_t)
-                    #   msg (uint8_t *)
+                    #   conv (correct_convolutional_sse *): Convolutional-code instance containing rate/order, generator polynomials,
+                    #   and encoder/Viterbi decoding state.
+                    #   encoded (const uint8_t *): Packed encoded bits to decode through the Viterbi trellis.
+                    #   num_encoded_bits (size_t): Number of encoded bits, a multiple of the code's inverse rate; soft input stores
+                    #   one reliability byte per bit.
+                    #   msg (uint8_t *): Destination for the recovered message bytes.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_62ba1c366a2693ac
                     correct_convolutional_sse_decode:
                         return: c.correct_convolutional_sse_decode(conv encoded num_encoded_bits msg)
                 ---
                 conv_msg_msg_len_encoded_to_size_t:
                     @correct_convolutional_sse: conv
-                    const_uint8_t_ptr: msg
+                    const: @uint8_t: msg
                     size_t: msg_len
                     @uint8_t: encoded
                     return: size_t
                     # Arguments:
-                    #   conv (correct_convolutional_sse *)
-                    #   msg (const uint8_t *)
-                    #   msg_len (size_t)
-                    #   encoded (uint8_t *)
+                    #   conv (correct_convolutional_sse *): Convolutional-code instance containing rate/order, generator polynomials,
+                    #   and encoder/Viterbi decoding state.
+                    #   msg (const uint8_t *): Uncoded message bytes to protect with the convolutional code.
+                    #   msg_len (size_t): Length or extent of the data referenced by `msg`.
+                    #   encoded (uint8_t *): Destination for packed encoded bits, including code-termination output.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_dac08bc78825b8dd
                     correct_convolutional_sse_encode:
                         return: c.correct_convolutional_sse_encode(conv msg msg_len encoded)
@@ -344,15 +366,18 @@ code:
             mixed_ref_correct_convolutional_sse_ref_const_correct_convolutional_814b9cfdb136:
                 conv_encoded_num_encoded_bits_msg_to_native_ssize_t:
                     @correct_convolutional_sse: conv
-                    @const_correct_convolutional_soft_t: encoded
+                    const: @correct_convolutional_soft_t: encoded
                     size_t: num_encoded_bits
                     @uint8_t: msg
                     return: native_ssize_t
                     # Arguments:
-                    #   conv (correct_convolutional_sse *)
-                    #   encoded (const correct_convolutional_soft_t *)
-                    #   num_encoded_bits (size_t)
-                    #   msg (uint8_t *)
+                    #   conv (correct_convolutional_sse *): Convolutional-code instance containing rate/order, generator polynomials,
+                    #   and encoder/Viterbi decoding state.
+                    #   encoded (const correct_convolutional_soft_t *): Soft-decision values: zero represents bit 0, 255 represents
+                    #   bit 1, and 128 an erased/uncertain bit.
+                    #   num_encoded_bits (size_t): Number of encoded bits, a multiple of the code's inverse rate; soft input stores
+                    #   one reliability byte per bit.
+                    #   msg (uint8_t *): Destination for the recovered message bytes.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_6c101c1e93ca8fc8
                     correct_convolutional_sse_decode_soft:
                         return: c.correct_convolutional_sse_decode_soft(conv encoded num_encoded_bits msg)
@@ -363,8 +388,9 @@ code:
                     size_t: msg_len
                     return: size_t
                     # Arguments:
-                    #   conv (correct_convolutional_sse *)
-                    #   msg_len (size_t)
+                    #   conv (correct_convolutional_sse *): Convolutional-code instance containing rate/order, generator polynomials,
+                    #   and encoder/Viterbi decoding state.
+                    #   msg_len (size_t): Input message length in bytes; the returned encoded length is measured in bits.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_35a518dcb32ca340
                     correct_convolutional_sse_encode_len:
                         return: c.correct_convolutional_sse_encode_len(conv msg_len)
@@ -372,19 +398,20 @@ code:
             mixed_ref_correct_reed_solomon_const_uint8_t_ptr_size_t_const_uint8_07cff7e5b492:
                 rs_encoded_encoded_length_erasure_locations_erasure_length_msg_to_native_ssize_t:
                     @correct_reed_solomon: rs
-                    const_uint8_t_ptr: encoded
+                    const: @uint8_t: encoded
                     size_t: encoded_length
-                    const_uint8_t_ptr: erasure_locations
+                    const: @uint8_t: erasure_locations
                     size_t: erasure_length
                     @uint8_t: msg
                     return: native_ssize_t
                     # Arguments:
-                    #   rs (correct_reed_solomon *)
-                    #   encoded (const uint8_t *)
-                    #   encoded_length (size_t)
-                    #   erasure_locations (const uint8_t *)
-                    #   erasure_length (size_t)
-                    #   msg (uint8_t *)
+                    #   rs (correct_reed_solomon *): Reed–Solomon code instance containing finite-field tables, generator roots, and
+                    #   parity/correction state.
+                    #   encoded (const uint8_t *): Received codeword containing payload and parity bytes, possibly with errors.
+                    #   encoded_length (size_t): Length or extent of the data referenced by `encoded`.
+                    #   erasure_locations (const uint8_t *): Known erased symbol positions within the supplied encoded block.
+                    #   erasure_length (size_t): Number of known erased symbol positions.
+                    #   msg (uint8_t *): Destination for the corrected payload bytes.
                     # correct_reed_solomon_decode_with_erasures uses the rs instance to decode a payload from a block containing
                     # payload and parity bytes. Additionally, the user can provide the indices of bytes which have been suspected to
                     # be corrupted. This erasure information is typically provided by a demodulating or receiving device. This
@@ -396,15 +423,16 @@ code:
             mixed_ref_correct_reed_solomon_const_uint8_t_ptr_size_t_ref_uint8_t:
                 rs_encoded_encoded_length_msg_to_native_ssize_t:
                     @correct_reed_solomon: rs
-                    const_uint8_t_ptr: encoded
+                    const: @uint8_t: encoded
                     size_t: encoded_length
                     @uint8_t: msg
                     return: native_ssize_t
                     # Arguments:
-                    #   rs (correct_reed_solomon *)
-                    #   encoded (const uint8_t *)
-                    #   encoded_length (size_t)
-                    #   msg (uint8_t *)
+                    #   rs (correct_reed_solomon *): Reed–Solomon code instance containing finite-field tables, generator roots, and
+                    #   parity/correction state.
+                    #   encoded (const uint8_t *): Received codeword containing payload and parity bytes, possibly with errors.
+                    #   encoded_length (size_t): Length or extent of the data referenced by `encoded`.
+                    #   msg (uint8_t *): Destination for the corrected payload bytes.
                     # correct_reed_solomon_decode uses the rs instance to decode a payload from a block containing payload and parity
                     # bytes. This function can recover in spite of some bytes being corrupted.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_bb61b7190aef74af
@@ -413,15 +441,16 @@ code:
                 ---
                 rs_msg_msg_length_encoded_to_native_ssize_t:
                     @correct_reed_solomon: rs
-                    const_uint8_t_ptr: msg
+                    const: @uint8_t: msg
                     size_t: msg_length
                     @uint8_t: encoded
                     return: native_ssize_t
                     # Arguments:
-                    #   rs (correct_reed_solomon *)
-                    #   msg (const uint8_t *)
-                    #   msg_length (size_t)
-                    #   encoded (uint8_t *)
+                    #   rs (correct_reed_solomon *): Reed–Solomon code instance containing finite-field tables, generator roots, and
+                    #   parity/correction state.
+                    #   msg (const uint8_t *): Payload message bytes to which Reed–Solomon parity is added.
+                    #   msg_length (size_t): Length or extent of the data referenced by `msg`.
+                    #   encoded (uint8_t *): Destination for payload bytes followed by Reed–Solomon parity.
                     # correct_reed_solomon_encode uses the rs instance to encode parity information onto a block of data. msg_length
                     # should be no more than the payload size for one block e.g. no more than 223 for a (255, 223) code. Shorter
                     # blocks will be encoded with virtual padding where the padding is not emitted.
@@ -433,12 +462,13 @@ code:
                 inv_rate_order_poly_to_ref_correct_convolutional:
                     size_t: inv_rate
                     size_t: order
-                    @const_correct_convolutional_polynomial_t: poly
+                    const: @correct_convolutional_polynomial_t: poly
                     return: @correct_convolutional
                     # Arguments:
-                    #   inv_rate (size_t)
-                    #   order (size_t)
-                    #   poly (const correct_convolutional_polynomial_t *)
+                    #   inv_rate (size_t): Number of encoded output bits per input bit; code rate is its reciprocal.
+                    #   order (size_t): Convolutional-code constraint length, determining the encoder memory and trellis size.
+                    #   poly (const correct_convolutional_polynomial_t *): One generator polynomial per encoded bit emitted for each
+                    #   input bit.
                     # correct_convolutional_create allocates and initializes an encoder/decoder for a convolutional code with the
                     # given parameters. This function expects that poly will contain inv_rate elements. E.g., to create a conv. code
                     # instance with rate 1/2, order 7 and polynomials 0161, 0127, call correct_convolutional_create(2, 7,...
@@ -449,12 +479,13 @@ code:
                 rate_order_poly_to_ref_correct_convolutional_sse:
                     size_t: rate
                     size_t: order
-                    @const_correct_convolutional_polynomial_t: poly
+                    const: @correct_convolutional_polynomial_t: poly
                     return: @correct_convolutional_sse
                     # Arguments:
-                    #   rate (size_t)
-                    #   order (size_t)
-                    #   poly (const correct_convolutional_polynomial_t *)
+                    #   rate (size_t): Number of encoded output bits per input bit; code rate is its reciprocal.
+                    #   order (size_t): Convolutional-code constraint length, determining the encoder memory and trellis size.
+                    #   poly (const correct_convolutional_polynomial_t *): One generator polynomial per encoded bit emitted for each
+                    #   input bit.
                     # SSE versions of libcorrect's convolutional encoder/decoder. These instances should not be used with the non-sse
                     # functions, and non-sse instances should not be used with the sse functions.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_3679d2f31b1c9741
@@ -469,10 +500,10 @@ code:
                     size_t: num_roots
                     return: @correct_reed_solomon
                     # Arguments:
-                    #   primitive_polynomial (uint16_t)
-                    #   first_consecutive_root (uint8_t)
-                    #   generator_root_gap (uint8_t)
-                    #   num_roots (size_t)
+                    #   primitive_polynomial (uint16_t): Irreducible primitive polynomial defining the 8-bit-symbol finite field.
+                    #   first_consecutive_root (uint8_t): Exponent of the first generator-polynomial root.
+                    #   generator_root_gap (uint8_t): Exponent spacing between successive generator-polynomial roots.
+                    #   num_roots (size_t): Number of generator roots, equal to the number of parity symbols.
                     # correct_reed_solomon_create allocates and initializes an encoder/decoder for a given reed solomon error
                     # correction code. The block size must be 255 bytes with 8-bit symbols.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_97379cf98839f8c8
@@ -483,7 +514,8 @@ code:
                 rs_to_void:
                     @: rs
                     # Arguments:
-                    #   rs (void *)
+                    #   rs (void *): Compatibility wrapper containing the Reed–Solomon instance, shortened block sizes, padding, and
+                    #   work buffers.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_79473fa948ada8b0
                     free_rs_char:
                         c.free_rs_char(rs)
@@ -491,22 +523,22 @@ code:
                 vit_to_void:
                     @: vit
                     # Arguments:
-                    #   vit (void *)
+                    #   vit (void *): Viterbi compatibility state with the convolutional decoder and buffered decoded bytes.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_6f40a0da46ff3025
                     delete_viterbi27:
                         c.delete_viterbi27(vit)
                     # Arguments:
-                    #   vit (void *)
+                    #   vit (void *): Viterbi compatibility state with the convolutional decoder and buffered decoded bytes.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_f0bd3dfb5c9cf168
                     delete_viterbi29:
                         c.delete_viterbi29(vit)
                     # Arguments:
-                    #   vit (void *)
+                    #   vit (void *): Viterbi compatibility state with the convolutional decoder and buffered decoded bytes.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_ed6311cb1c6231d6
                     delete_viterbi39:
                         c.delete_viterbi39(vit)
                     # Arguments:
-                    #   vit (void *)
+                    #   vit (void *): Viterbi compatibility state with the convolutional decoder and buffered decoded bytes.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_825b0d1b5f0746b8
                     delete_viterbi615:
                         c.delete_viterbi615(vit)
@@ -515,7 +547,8 @@ code:
                 conv_to_void:
                     @correct_convolutional: conv
                     # Arguments:
-                    #   conv (correct_convolutional *)
+                    #   conv (correct_convolutional *): Convolutional-code instance containing rate/order, generator polynomials, and
+                    #   encoder/Viterbi decoding state.
                     # correct_convolutional_destroy releases all resources associated with conv. This pointer should not be used for
                     # further calls after calling destroy.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_b1249244e2976ccc
@@ -526,7 +559,8 @@ code:
                 conv_to_void:
                     @correct_convolutional_sse: conv
                     # Arguments:
-                    #   conv (correct_convolutional_sse *)
+                    #   conv (correct_convolutional_sse *): Convolutional-code instance containing rate/order, generator polynomials,
+                    #   and encoder/Viterbi decoding state.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_055b0252dade3088
                     correct_convolutional_sse_destroy:
                         c.correct_convolutional_sse_destroy(conv)
@@ -535,7 +569,8 @@ code:
                 rs_to_void:
                     @correct_reed_solomon: rs
                     # Arguments:
-                    #   rs (correct_reed_solomon *)
+                    #   rs (correct_reed_solomon *): Reed–Solomon code instance containing finite-field tables, generator roots, and
+                    #   parity/correction state.
                     # correct_reed_solomon_destroy releases the resources associated with rs. This pointer should not be used for any
                     # functions after this call.
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_b72530ca8e8be5f3
@@ -547,7 +582,7 @@ code:
                     uint: x
                     return: int
                     # Arguments:
-                    #   x (unsigned int)
+                    #   x (unsigned int): Bit word whose population-count parity is calculated.
                     # Misc other
                     # Usage and sources: help/channel_codes_libcorrect.md#method-capi_3a3fdd65c233230c
                     parity:
@@ -784,10 +819,11 @@ code:
                     sljit_set_function_context_func_callback: func
                     return: SLJIT_API_FUNC_ATTRIBUTE_void
                     # Arguments:
-                    #   func_ptr (void * *)
-                    #   context (struct sljit_function_context *)
-                    #   addr (sljit_uw)
-                    #   func (void ( * ) ( void ))
+                    #   func_ptr (void * *): Receives a callable function pointer backed by the supplied context descriptor.
+                    #   context (struct sljit_function_context *): Function-context descriptor receiving the entry address and
+                    #   architecture-specific context registers.
+                    #   addr (sljit_uw): Generated code entry address to place in the function descriptor.
+                    #   func (void ( * ) ( void )): Existing function supplying the architecture-specific execution context.
                     # Fill the context arguments using the addr and the function. If func_ptr is NULL, it will not be set to the
                     # address of context If addr is NULL, the function address also comes from the func pointer.
                     # Usage and sources: help/base_sljit.md#method-capi_97843b57a7cf1127
@@ -802,10 +838,10 @@ code:
                     @: allocator_data
                     return: @SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_compiler
                     # Arguments:
-                    #   buffer (sljit_uw *)
-                    #   size (sljit_uw)
-                    #   options (sljit_s32)
-                    #   allocator_data (void *)
+                    #   buffer (sljit_uw *): Serialized compiler-state bytes to reconstruct into a compiler instance.
+                    #   size (sljit_uw): Serialized input buffer length in bytes.
+                    #   options (sljit_s32): Deserialization option flags controlling restoration of compiler state.
+                    #   allocator_data (void *): Custom context forwarded to the configured compiler or stack memory allocator.
                     # Construct a new compiler instance from a buffer produced by sljit_serialize_compiler(). If the operation is
                     # successful, the new compiler instance is returned. Otherwise the returned value is NULL.
                     # Usage and sources: help/base_sljit.md#method-capi_872a5a2a475c00bb
@@ -817,8 +853,8 @@ code:
                     @struct_sljit_compiler: compiler
                     @: user_data
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   user_data (void *)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   user_data (void *): Application-defined context associated with this operation or object.
                     # Sets/get the user data for a compiler.
                     # Usage and sources: help/base_sljit.md#method-capi_48c07dc146d75ffa
                     sljit_compiler_set_user_data:
@@ -830,8 +866,8 @@ code:
                     @FILE: verbose
                     return: SLJIT_API_FUNC_ATTRIBUTE_void
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   verbose (FILE *)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   verbose (FILE *): C file stream used by the operation.
                     # Passing NULL disables verbose.
                     # Usage and sources: help/base_sljit.md#method-capi_06b5b0ec035a99da
                     sljit_compiler_verbose:
@@ -844,9 +880,9 @@ code:
                     sljit_u32: size
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   instruction (void *)
-                    #   size (sljit_u32)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   instruction (void *): Native instruction bytes to insert into the generated code.
+                    #   size (sljit_u32): Number of bytes in the supplied native instruction.
                     # Any instruction can be inserted into the instruction stream by sljit_emit_op_custom. It has a similar purpose as
                     # inline assembly. The size parameter must match to the instruction size of the target architecture:
                     # Usage and sources: help/base_sljit.md#method-capi_bada82f2c1c0695b
@@ -859,8 +895,9 @@ code:
                     sljit_s32: current_flags
                     return: SLJIT_API_FUNC_ATTRIBUTE_void
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   current_flags (sljit_s32)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   current_flags (sljit_s32): Description of the current condition flags after custom or externally tracked
+                    #   instructions.
                     # Define the currently available CPU status flags. It is usually used after an sljit_emit_label or
                     # sljit_emit_op_custom operations to define which CPU status flags are available.
                     # Usage and sources: help/base_sljit.md#method-capi_bfc39a8d1d233241
@@ -872,8 +909,8 @@ code:
                     sljit_s32: op
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   op (sljit_s32)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   op (sljit_s32): SLJIT opcode combined with supported operand-width and result-flag modifiers.
                     # Flags: - (may destroy flags) Skip stack frames before return when Intel Control-flow Enforcement Technology
                     # (CET) is enabled. No instructions are emitted for other architectures.
                     # Usage and sources: help/base_sljit.md#method-capi_3d0c4359f8810532
@@ -885,8 +922,8 @@ code:
                     sljit_s32: size
                     return: @SLJIT_API_FUNC_ATTRIBUTE_void
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   size (sljit_s32)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   size (sljit_s32): Number of auxiliary bytes to allocate with the compiler's lifetime.
                     # Allocate a small amount of memory. The size must be <= 64 bytes on 32 bit, and <= 128 bytes on 64 bit
                     # architectures. The memory area is owned by the compiler, and freed by sljit_free_compiler. The returned pointer
                     # is sizeof(sljit_sw) aligned. Excellent for allocating small blocks during compiling, and no need to worry about
@@ -900,8 +937,8 @@ code:
                     sljit_s32: type
                     return: @SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   type (sljit_s32)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   type (sljit_s32): Branch or selection condition, together with the operation's supported condition flags.
                     # Emit a jump instruction. The destination is not set, only the type of the jump. type must be between SLJIT_JUMP
                     # and SLJIT_FAST_CALL type can be combined (or'ed) with SLJIT_REWRITABLE_JUMP
                     # Usage and sources: help/base_sljit.md#method-capi_13cfe4257a58a99d
@@ -915,9 +952,9 @@ code:
                     @: exec_allocator_data
                     return: @SLJIT_API_FUNC_ATTRIBUTE_void
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   options (sljit_s32)
-                    #   exec_allocator_data (void *)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   options (sljit_s32): Code-generation flags controlling executable allocation and supported generation options.
+                    #   exec_allocator_data (void *): Custom context forwarded to the executable-memory allocator.
                     # Create executable code from the instruction stream. This is the final step of the code generation, and no more
                     # instructions can be emitted after this call.
                     # Usage and sources: help/base_sljit.md#method-capi_19caaac27d8c7c51
@@ -931,9 +968,9 @@ code:
                     @sljit_uw: size
                     return: @SLJIT_API_FUNC_ATTRIBUTE_sljit_uw
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   options (sljit_s32)
-                    #   size (sljit_uw *)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   options (sljit_s32): Serialization option flags selecting which compiler information to retain.
+                    #   size (sljit_uw *): Receives the serialized output buffer size in bytes.
                     # Serialize the internal structure of the compiler into a buffer. If the serialization is successful, the returned
                     # value is a newly allocated buffer which is allocated by the memory allocator assigned to the compiler. Otherwise
                     # the returned value is NULL. Unlike sljit_generate_code(), serialization does not modify the internal state of...
@@ -948,9 +985,10 @@ code:
                     @struct_sljit_read_only_buffer: buffers
                     return: @SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   alignment (sljit_s32)
-                    #   buffers (struct sljit_read_only_buffer *)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   alignment (sljit_s32): Required alignment of the allocated or accessed memory.
+                    #   buffers (struct sljit_read_only_buffer *): Linked descriptors of read-only data blocks placed at the aligned
+                    #   label.
                     # Emits a label which address is aligned to a power of 2 value. When some extra space needs to be added to align
                     # the label, that space is filled with SLJIT_NOP instructions. These labels usually represent the end of a
                     # compilation block, and a new function or some read-only data (e.g. a jump table) follows it. In these typical
@@ -966,9 +1004,9 @@ code:
                     sljit_f32: value
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   freg (sljit_s32)
-                    #   value (sljit_f32)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   freg (sljit_s32): Floating-point destination register receiving the immediate value.
+                    #   value (sljit_f32): Floating-point constant to load into the selected register.
                     # Sets a floating point register to an immediate value.
                     # Usage and sources: help/base_sljit.md#method-capi_a9ad0efac3ae5827
                     sljit_emit_fset32:
@@ -981,9 +1019,9 @@ code:
                     sljit_f64: value
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   freg (sljit_s32)
-                    #   value (sljit_f64)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   freg (sljit_s32): Floating-point destination register receiving the immediate value.
+                    #   value (sljit_f64): Floating-point constant to load into the selected register.
                     # Usage and sources: help/base_sljit.md#method-capi_6da5fc994adf04f6
                     sljit_emit_fset64:
                         return: c.sljit_emit_fset64(compiler freg value)
@@ -995,9 +1033,10 @@ code:
                     sljit_s32: arg_types
                     return: @SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   type (sljit_s32)
-                    #   arg_types (sljit_s32)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   type (sljit_s32): Call-convention and call-behaviour flags for the emitted function call.
+                    #   arg_types (sljit_s32): Encoded return type and ordered argument types defining the generated function's
+                    #   calling convention.
                     # Emit a C compiler (ABI) compatible function call. type must be SLJIT_CALL or SLJIT_CALL_REG_ARG type can be
                     # combined (or'ed) with SLJIT_REWRITABLE_JUMP and/or SLJIT_CALL_RETURN arg_types can be specified by SLJIT_ARGSx
                     # (SLJIT_ARG_RETURN / SLJIT_ARG_VALUE) macros
@@ -1013,10 +1052,10 @@ code:
                     sljit_s32: mem_reg
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   op (sljit_s32)
-                    #   dst_reg (sljit_s32)
-                    #   mem_reg (sljit_s32)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   op (sljit_s32): SLJIT opcode combined with supported operand-width and result-flag modifiers.
+                    #   dst_reg (sljit_s32): General-purpose destination register receiving the operation result.
+                    #   mem_reg (sljit_s32): General-purpose register containing the address of the atomically accessed memory.
                     # The sljit_emit_atomic_load and sljit_emit_atomic_store operation pair can perform an atomic read-modify-write
                     # operation. First, an unsigned value must be loaded from memory using sljit_emit_atomic_load. Then, the updated
                     # value must be written back to the same memory location by sljit_emit_atomic_store. A thread can only perform
@@ -1032,10 +1071,10 @@ code:
                     sljit_s32: reg
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   op (sljit_s32)
-                    #   freg (sljit_s32)
-                    #   reg (sljit_s32)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   op (sljit_s32): SLJIT opcode combined with supported operand-width and result-flag modifiers.
+                    #   freg (sljit_s32): Floating-point register participating in the bit-preserving transfer.
+                    #   reg (sljit_s32): Integer register or register pair participating in the bit-preserving transfer.
                     # Special data copy which involves floating point registers.
                     # Usage and sources: help/base_sljit.md#method-capi_57c4dfc0095f6ae5
                     sljit_emit_fcopy:
@@ -1052,13 +1091,13 @@ code:
                     sljit_sw: src2w
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   op (sljit_s32)
-                    #   dst_freg (sljit_s32)
-                    #   src1 (sljit_s32)
-                    #   src1w (sljit_sw)
-                    #   src2 (sljit_s32)
-                    #   src2w (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   op (sljit_s32): SLJIT opcode combined with supported operand-width and result-flag modifiers.
+                    #   dst_freg (sljit_s32): Floating-point destination register receiving the operation result.
+                    #   src1 (sljit_s32): First source operand encoding a register, immediate value or memory location.
+                    #   src1w (sljit_sw): Immediate value or addressing extension associated with the first source operand.
+                    #   src2 (sljit_s32): Second source operand encoding a register, immediate value or memory location.
+                    #   src2w (sljit_sw): Immediate value or addressing extension associated with the second source operand.
                     # Similar to sljit_emit_fop2, except the destination is always a register.
                     # Usage and sources: help/base_sljit.md#method-capi_b9f62ba062960d38
                     sljit_emit_fop2r:
@@ -1074,13 +1113,13 @@ code:
                     sljit_sw: src2w
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   op (sljit_s32)
-                    #   dst_reg (sljit_s32)
-                    #   src1 (sljit_s32)
-                    #   src1w (sljit_sw)
-                    #   src2 (sljit_s32)
-                    #   src2w (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   op (sljit_s32): SLJIT opcode combined with supported operand-width and result-flag modifiers.
+                    #   dst_reg (sljit_s32): General-purpose destination register receiving the operation result.
+                    #   src1 (sljit_s32): First source operand encoding a register, immediate value or memory location.
+                    #   src1w (sljit_sw): Immediate value or addressing extension associated with the first source operand.
+                    #   src2 (sljit_s32): Second source operand encoding a register, immediate value or memory location.
+                    #   src2w (sljit_sw): Immediate value or addressing extension associated with the second source operand.
                     # Similar to sljit_emit_fop2, except the destination is always a register.
                     # Usage and sources: help/base_sljit.md#method-capi_e65778ab4885b559
                     sljit_emit_op2r:
@@ -1097,13 +1136,13 @@ code:
                     sljit_sw: src3w
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   op (sljit_s32)
-                    #   dst_reg (sljit_s32)
-                    #   src1_reg (sljit_s32)
-                    #   src2_reg (sljit_s32)
-                    #   src3 (sljit_s32)
-                    #   src3w (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   op (sljit_s32): SLJIT opcode combined with supported operand-width and result-flag modifiers.
+                    #   dst_reg (sljit_s32): General-purpose destination register receiving the operation result.
+                    #   src1_reg (sljit_s32): Register holding the first word of the combined shift.
+                    #   src2_reg (sljit_s32): Register supplying bits shifted into the first word.
+                    #   src3 (sljit_s32): Operand selecting the shift amount.
+                    #   src3w (sljit_sw): Immediate shift amount or addressing extension associated with src3.
                     # The src3 operand contains a non-zero value. Improves the generated code on certain architectures, which provides
                     # a small performance improvement.
                     # Usage and sources: help/base_sljit.md#method-capi_32703b839d146144
@@ -1119,11 +1158,12 @@ code:
                     sljit_s32: temp_reg
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   op (sljit_s32)
-                    #   src_reg (sljit_s32)
-                    #   mem_reg (sljit_s32)
-                    #   temp_reg (sljit_s32)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   op (sljit_s32): SLJIT opcode combined with supported operand-width and result-flag modifiers.
+                    #   src_reg (sljit_s32): Register holding the new value to store atomically.
+                    #   mem_reg (sljit_s32): General-purpose register containing the address of the atomically accessed memory.
+                    #   temp_reg (sljit_s32): Scratch register initially holding the corresponding atomic-load value for compare-and-
+                    #   swap.
                     # The sljit_emit_atomic_load and sljit_emit_atomic_store operations allows performing an atomic read-modify-write
                     # operation. See the description of sljit_emit_atomic_load.
                     # Usage and sources: help/base_sljit.md#method-capi_22365a0f0e1ca400
@@ -1138,11 +1178,11 @@ code:
                     sljit_s32: src_lane_index
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   type (sljit_s32)
-                    #   vreg (sljit_s32)
-                    #   src (sljit_s32)
-                    #   src_lane_index (sljit_s32)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   type (sljit_s32): SIMD operation flags selecting vector width, element width and operation-specific modes.
+                    #   vreg (sljit_s32): Vector destination register receiving widened or replicated elements.
+                    #   src (sljit_s32): Source operand encoding a register, immediate value or memory location.
+                    #   src_lane_index (sljit_s32): Zero-based source lane whose value is broadcast to all destination lanes.
                     # Replicates a scalar value from a lane to all lanes of a vector register.
                     # Usage and sources: help/base_sljit.md#method-capi_35d416cd69e0bd0f
                     sljit_emit_simd_lane_replicate:
@@ -1158,23 +1198,25 @@ code:
                     sljit_s32: local_size
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   options (sljit_s32)
-                    #   arg_types (sljit_s32)
-                    #   scratches (sljit_s32)
-                    #   saveds (sljit_s32)
-                    #   local_size (sljit_s32)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   options (sljit_s32): Function-context options controlling calling convention, prologue and register handling.
+                    #   arg_types (sljit_s32): Encoded return type and ordered argument types defining the generated function's
+                    #   calling convention.
+                    #   scratches (sljit_s32): Encoded counts of scratch registers available to the generated function.
+                    #   saveds (sljit_s32): Encoded counts of callee-preserved registers used by the generated function.
+                    #   local_size (sljit_s32): Number of bytes reserved for local data in the function's stack frame.
                     # The local_size must be >= 0 and <= SLJIT_MAX_LOCAL_SIZE.
                     # Usage and sources: help/base_sljit.md#method-capi_b9e11618c06dbbf5
                     sljit_emit_enter:
                         return: c.sljit_emit_enter(compiler options arg_types scratches saveds local_size)
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   options (sljit_s32)
-                    #   arg_types (sljit_s32)
-                    #   scratches (sljit_s32)
-                    #   saveds (sljit_s32)
-                    #   local_size (sljit_s32)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   options (sljit_s32): Function-context options controlling calling convention, prologue and register handling.
+                    #   arg_types (sljit_s32): Encoded return type and ordered argument types defining the generated function's
+                    #   calling convention.
+                    #   scratches (sljit_s32): Encoded counts of scratch registers available to the generated function.
+                    #   saveds (sljit_s32): Encoded counts of callee-preserved registers used by the generated function.
+                    #   local_size (sljit_s32): Number of bytes reserved for local data in the function's stack frame.
                     # The SLJIT compiler has a current context (which contains the local stack space size, number of used registers,
                     # etc.) which is initialized by sljit_emit_enter. Several functions (such as sljit_emit_return) requires this
                     # context to be able to generate the appropriate code. However, some code fragments (compiled separately) may have
@@ -1193,12 +1235,12 @@ code:
                     sljit_sw: src2w
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   type (sljit_s32)
-                    #   dst_vreg (sljit_s32)
-                    #   src1_vreg (sljit_s32)
-                    #   src2 (sljit_s32)
-                    #   src2w (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   type (sljit_s32): SIMD operation flags selecting vector width, element width and operation-specific modes.
+                    #   dst_vreg (sljit_s32): Vector destination register receiving the SIMD result.
+                    #   src1_vreg (sljit_s32): First vector source register for the SIMD operation.
+                    #   src2 (sljit_s32): Second source operand encoding a register, immediate value or memory location.
+                    #   src2w (sljit_sw): Immediate value or addressing extension associated with the second source operand.
                     # Perform simd operations using vector registers.
                     # Usage and sources: help/base_sljit.md#method-capi_44249766b2c6bf1a
                     sljit_emit_simd_op2:
@@ -1213,12 +1255,12 @@ code:
                     sljit_sw: srcdstw
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   type (sljit_s32)
-                    #   vreg (sljit_s32)
-                    #   lane_index (sljit_s32)
-                    #   srcdst (sljit_s32)
-                    #   srcdstw (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   type (sljit_s32): SIMD operation flags selecting vector width, element width and operation-specific modes.
+                    #   vreg (sljit_s32): Vector register loaded or stored according to the operation's direction flag.
+                    #   lane_index (sljit_s32): Zero-based index of the vector lane being transferred.
+                    #   srcdst (sljit_s32): Register or memory operand used as source or destination according to the load/store flag.
+                    #   srcdstw (sljit_sw): Immediate value or addressing extension for the transfer operand.
                     # Moves data between a vector register lane and a register or memory. If the srcdst argument is a register, it
                     # must be a floating point register when SLJIT_SIMD_FLOAT is specified, or a general purpose register otherwise.
                     # Usage and sources: help/base_sljit.md#method-capi_f4e79027b1601892
@@ -1234,11 +1276,12 @@ code:
                     sljit_sw: srcw
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   type (sljit_s32)
-                    #   arg_types (sljit_s32)
-                    #   src (sljit_s32)
-                    #   srcw (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   type (sljit_s32): Call-convention and call-behaviour flags for the emitted function call.
+                    #   arg_types (sljit_s32): Encoded return type and ordered argument types defining the generated function's
+                    #   calling convention.
+                    #   src (sljit_s32): Operand selecting the target function or continuation address.
+                    #   srcw (sljit_sw): Immediate target address or addressing extension associated with src.
                     # Emit a C compiler (ABI) compatible function call. Direct form: set src to SLJIT_IMM() and srcw to the address
                     # Indirect form: any other valid addressing mode type must be SLJIT_CALL or SLJIT_CALL_REG_ARG type can be
                     # combined (or'ed) with SLJIT_CALL_RETURN arg_types can be specified by SLJIT_ARGSx (SLJIT_ARG_RETURN /
@@ -1255,21 +1298,21 @@ code:
                     sljit_sw: memw
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   type (sljit_s32)
-                    #   freg (sljit_s32)
-                    #   mem (sljit_s32)
-                    #   memw (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   type (sljit_s32): Load/store kind, data width and supported memory-address update flags.
+                    #   freg (sljit_s32): Register holding the value to store or receiving the value loaded from memory.
+                    #   mem (sljit_s32): Memory operand encoding the base register and optional index register.
+                    #   memw (sljit_sw): Address displacement or index shift associated with the memory operand.
                     # Same as sljit_emit_mem except the followings:
                     # Usage and sources: help/base_sljit.md#method-capi_12710799cc4f94d4
                     sljit_emit_fmem:
                         return: c.sljit_emit_fmem(compiler type freg mem memw)
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   type (sljit_s32)
-                    #   freg (sljit_s32)
-                    #   mem (sljit_s32)
-                    #   memw (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   type (sljit_s32): Load/store kind, data width and supported memory-address update flags.
+                    #   freg (sljit_s32): Register holding the value to store or receiving the value loaded from memory.
+                    #   mem (sljit_s32): Memory operand encoding the base register and optional index register.
+                    #   memw (sljit_sw): Address displacement or index shift associated with the memory operand.
                     # Same as sljit_emit_mem_update except the followings:
                     # Usage and sources: help/base_sljit.md#method-capi_58369f4d532d513e
                     sljit_emit_fmem_update:
@@ -1283,21 +1326,21 @@ code:
                     sljit_sw: memw
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   type (sljit_s32)
-                    #   reg (sljit_s32)
-                    #   mem (sljit_s32)
-                    #   memw (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   type (sljit_s32): Load/store kind, data width and supported memory-address update flags.
+                    #   reg (sljit_s32): Register holding the value to store or receiving the value loaded from memory.
+                    #   mem (sljit_s32): Memory operand encoding the base register and optional index register.
+                    #   memw (sljit_sw): Address displacement or index shift associated with the memory operand.
                     # The sljit_emit_mem emits instructions for various memory operations:
                     # Usage and sources: help/base_sljit.md#method-capi_ddc85f4a8ee2b31e
                     sljit_emit_mem:
                         return: c.sljit_emit_mem(compiler type reg mem memw)
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   type (sljit_s32)
-                    #   reg (sljit_s32)
-                    #   mem (sljit_s32)
-                    #   memw (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   type (sljit_s32): Load/store kind, data width and supported memory-address update flags.
+                    #   reg (sljit_s32): Register holding the value to store or receiving the value loaded from memory.
+                    #   mem (sljit_s32): Memory operand encoding the base register and optional index register.
+                    #   memw (sljit_sw): Address displacement or index shift associated with the memory operand.
                     # Emit a single memory load or store with update instruction. When the requested instruction form is not supported
                     # by the CPU, it returns with SLJIT_ERR_UNSUPPORTED instead of emulating the instruction. This allows specializing
                     # tight loops based on the supported instruction forms (see SLJIT_MEM_SUPP flag). Absolute address (SLJIT_MEM0)...
@@ -1313,11 +1356,11 @@ code:
                     sljit_sw: dstw
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   type (sljit_s32)
-                    #   vreg (sljit_s32)
-                    #   dst (sljit_s32)
-                    #   dstw (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   type (sljit_s32): SIMD operation flags selecting vector width, element width and operation-specific modes.
+                    #   vreg (sljit_s32): Source vector whose element sign bits are collected.
+                    #   dst (sljit_s32): Destination operand encoding a register or memory location.
+                    #   dstw (sljit_sw): Address displacement or index shift associated with a memory destination.
                     # Extract the highest bit (usually the sign bit) from each elements of a vector.
                     # Usage and sources: help/base_sljit.md#method-capi_df1a6fd74c14c05f
                     sljit_emit_simd_sign:
@@ -1331,22 +1374,22 @@ code:
                     sljit_sw: srcw
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   type (sljit_s32)
-                    #   vreg (sljit_s32)
-                    #   src (sljit_s32)
-                    #   srcw (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   type (sljit_s32): SIMD operation flags selecting vector width, element width and operation-specific modes.
+                    #   vreg (sljit_s32): Vector destination register receiving widened or replicated elements.
+                    #   src (sljit_s32): Source operand encoding a register, immediate value or memory location.
+                    #   srcw (sljit_sw): Immediate value, memory displacement or index shift associated with src.
                     # Extend elements and stores them in a vector register. The extension operation increases the size of the elements
                     # (e.g. from 16 bit to 64 bit). For integer values, the extension can be signed or unsigned.
                     # Usage and sources: help/base_sljit.md#method-capi_24434f760eb220a0
                     sljit_emit_simd_extend:
                         return: c.sljit_emit_simd_extend(compiler type vreg src srcw)
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   type (sljit_s32)
-                    #   vreg (sljit_s32)
-                    #   src (sljit_s32)
-                    #   srcw (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   type (sljit_s32): SIMD operation flags selecting vector width, element width and operation-specific modes.
+                    #   vreg (sljit_s32): Vector destination register receiving widened or replicated elements.
+                    #   src (sljit_s32): Source operand encoding a register, immediate value or memory location.
+                    #   srcw (sljit_sw): Immediate value, memory displacement or index shift associated with src.
                     # Replicates a scalar value to all lanes of a vector register.
                     # Usage and sources: help/base_sljit.md#method-capi_62fad6277fa678c6
                     sljit_emit_simd_replicate:
@@ -1360,11 +1403,11 @@ code:
                     sljit_sw: srcdstw
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   type (sljit_s32)
-                    #   vreg (sljit_s32)
-                    #   srcdst (sljit_s32)
-                    #   srcdstw (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   type (sljit_s32): SIMD operation flags selecting vector width, element width and operation-specific modes.
+                    #   vreg (sljit_s32): Vector register loaded or stored according to the operation's direction flag.
+                    #   srcdst (sljit_s32): Register or memory operand used as source or destination according to the load/store flag.
+                    #   srcdstw (sljit_sw): Immediate value or addressing extension for the transfer operand.
                     # Moves data between a vector register and memory.
                     # Usage and sources: help/base_sljit.md#method-capi_fe406532e63186fd
                     sljit_emit_simd_mov:
@@ -1380,12 +1423,12 @@ code:
                     sljit_s32: src2_freg
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   type (sljit_s32)
-                    #   dst_freg (sljit_s32)
-                    #   src1 (sljit_s32)
-                    #   src1w (sljit_sw)
-                    #   src2_freg (sljit_s32)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   type (sljit_s32): Branch or selection condition, together with the operation's supported condition flags.
+                    #   dst_freg (sljit_s32): Floating-point destination register receiving the operation result.
+                    #   src1 (sljit_s32): First source operand encoding a register, immediate value or memory location.
+                    #   src1w (sljit_sw): Immediate value or addressing extension associated with the first source operand.
+                    #   src2_freg (sljit_s32): Register holding the alternative value selected when the condition is false.
                     # Emit a conditional floating point select instruction which moves src1 to dst_reg, if the conditional flag is
                     # set, or src2_reg to dst_reg otherwise. The conditional flag should be set before executing the select
                     # instruction.
@@ -1402,12 +1445,12 @@ code:
                     sljit_s32: src2_reg
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   type (sljit_s32)
-                    #   dst_reg (sljit_s32)
-                    #   src1 (sljit_s32)
-                    #   src1w (sljit_sw)
-                    #   src2_reg (sljit_s32)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   type (sljit_s32): Branch or selection condition, together with the operation's supported condition flags.
+                    #   dst_reg (sljit_s32): General-purpose destination register receiving the operation result.
+                    #   src1 (sljit_s32): First source operand encoding a register, immediate value or memory location.
+                    #   src1w (sljit_sw): Immediate value or addressing extension associated with the first source operand.
+                    #   src2_reg (sljit_s32): Register holding the alternative value selected when the condition is false.
                     # Emit a conditional select instruction which moves src1 to dst_reg, if the conditional flag is set, or src2_reg
                     # to dst_reg otherwise. The conditional flag should be set before executing the select instruction unless
                     # SLJIT_COMPARE_SELECT is specified.
@@ -1423,10 +1466,10 @@ code:
                     sljit_sw: dstw
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   op (sljit_s32)
-                    #   dst (sljit_s32)
-                    #   dstw (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   op (sljit_s32): SLJIT opcode combined with supported operand-width and result-flag modifiers.
+                    #   dst (sljit_s32): Destination operand encoding a register or memory location.
+                    #   dstw (sljit_sw): Address displacement or index shift associated with a memory destination.
                     # Copies the return address into dst. The return address is the address where the execution continues after the
                     # called function returns (see: sljit_emit_return / sljit_emit_return_void). Flags: - (does not modify flags)
                     # Usage and sources: help/base_sljit.md#method-capi_505ea03dc1f47d16
@@ -1440,10 +1483,10 @@ code:
                     sljit_sw: dstw
                     return: @SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   op (sljit_s32)
-                    #   dst (sljit_s32)
-                    #   dstw (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   op (sljit_s32): SLJIT opcode combined with supported operand-width and result-flag modifiers.
+                    #   dst (sljit_s32): Destination operand encoding a register or memory location.
+                    #   dstw (sljit_sw): Address displacement or index shift associated with a memory destination.
                     # Store the value of a label (see: sljit_set_label / sljit_set_target) Flags: - (does not modify flags)
                     # Usage and sources: help/base_sljit.md#method-capi_b5375daf8329889f
                     sljit_emit_op_addr:
@@ -1456,10 +1499,10 @@ code:
                     sljit_sw: srcw
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   op (sljit_s32)
-                    #   src (sljit_s32)
-                    #   srcw (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   op (sljit_s32): SLJIT opcode combined with supported operand-width and result-flag modifiers.
+                    #   src (sljit_s32): Source operand encoding a register, immediate value or memory location.
+                    #   srcw (sljit_sw): Immediate value, memory displacement or index shift associated with src.
                     # Prefetch a value which is only used once (and can be discarded afterwards) Note: same as SLJIT_PREFETCH_L1 if
                     # the target CPU does not support this instruction form. Note: this instruction never fails, even if the memory
                     # address is invalid. Flags: - (does not modify flags)
@@ -1467,10 +1510,10 @@ code:
                     sljit_emit_op_src:
                         return: c.sljit_emit_op_src(compiler op src srcw)
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   op (sljit_s32)
-                    #   src (sljit_s32)
-                    #   srcw (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   op (sljit_s32): SLJIT opcode combined with supported operand-width and result-flag modifiers.
+                    #   src (sljit_s32): Source operand encoding a register, immediate value or memory location.
+                    #   srcw (sljit_sw): Immediate value, memory displacement or index shift associated with src.
                     # Usage and sources: help/base_sljit.md#method-capi_27c67c56ff6514d4
                     sljit_emit_return:
                         return: c.sljit_emit_return(compiler op src srcw)
@@ -1482,10 +1525,10 @@ code:
                     sljit_sw: srcw
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   type (sljit_s32)
-                    #   src (sljit_s32)
-                    #   srcw (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   type (sljit_s32): Branch or selection condition, together with the operation's supported condition flags.
+                    #   src (sljit_s32): Operand selecting the target function or continuation address.
+                    #   srcw (sljit_sw): Immediate target address or addressing extension associated with src.
                     # Emit an indirect jump or fast call. Direct form: set src to SLJIT_IMM() and srcw to the address Indirect form:
                     # any other valid addressing mode type must be between SLJIT_JUMP and SLJIT_FAST_CALL
                     # Usage and sources: help/base_sljit.md#method-capi_749a507ea3af7d07
@@ -1501,11 +1544,11 @@ code:
                     sljit_s32: type
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   op (sljit_s32)
-                    #   dst (sljit_s32)
-                    #   dstw (sljit_sw)
-                    #   type (sljit_s32)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   op (sljit_s32): SLJIT opcode combined with supported operand-width and result-flag modifiers.
+                    #   dst (sljit_s32): Destination operand encoding a register or memory location.
+                    #   dstw (sljit_sw): Address displacement or index shift associated with a memory destination.
+                    #   type (sljit_s32): Branch or selection condition, together with the operation's supported condition flags.
                     # Perform an operation using the conditional flags as the second argument. Type must always be between SLJIT_EQUAL
                     # and SLJIT_ORDERED_LESS_EQUAL. The value represented by the type is 1, if the condition represented by type is
                     # fulfilled, and 0 otherwise.
@@ -1523,23 +1566,23 @@ code:
                     sljit_sw: srcw
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   op (sljit_s32)
-                    #   dst (sljit_s32)
-                    #   dstw (sljit_sw)
-                    #   src (sljit_s32)
-                    #   srcw (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   op (sljit_s32): SLJIT opcode combined with supported operand-width and result-flag modifiers.
+                    #   dst (sljit_s32): Destination operand encoding a register or memory location.
+                    #   dstw (sljit_sw): Address displacement or index shift associated with a memory destination.
+                    #   src (sljit_s32): Source operand encoding a register, immediate value or memory location.
+                    #   srcw (sljit_sw): Immediate value, memory displacement or index shift associated with src.
                     # Flags: - (may destroy flags)
                     # Usage and sources: help/base_sljit.md#method-capi_83b455229edfb9da
                     sljit_emit_fop1:
                         return: c.sljit_emit_fop1(compiler op dst dstw src srcw)
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   op (sljit_s32)
-                    #   dst (sljit_s32)
-                    #   dstw (sljit_sw)
-                    #   src (sljit_s32)
-                    #   srcw (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   op (sljit_s32): SLJIT opcode combined with supported operand-width and result-flag modifiers.
+                    #   dst (sljit_s32): Destination operand encoding a register or memory location.
+                    #   dstw (sljit_sw): Address displacement or index shift associated with a memory destination.
+                    #   src (sljit_s32): Source operand encoding a register, immediate value or memory location.
+                    #   srcw (sljit_sw): Immediate value, memory displacement or index shift associated with src.
                     # The following unary operations are supported by using sljit_emit_op2: - binary not: SLJIT_XOR with immedate -1
                     # as src1 or src2 - negate: SLJIT_SUB with immedate 0 as src1 Note: these operations are optimized by the compiler
                     # if the target CPU has specialized instruction forms for them.
@@ -1556,12 +1599,12 @@ code:
                     sljit_sw: src2w
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   op (sljit_s32)
-                    #   src1 (sljit_s32)
-                    #   src1w (sljit_sw)
-                    #   src2 (sljit_s32)
-                    #   src2w (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   op (sljit_s32): SLJIT opcode combined with supported operand-width and result-flag modifiers.
+                    #   src1 (sljit_s32): First source operand encoding a register, immediate value or memory location.
+                    #   src1w (sljit_sw): Immediate value or addressing extension associated with the first source operand.
+                    #   src2 (sljit_s32): Second source operand encoding a register, immediate value or memory location.
+                    #   src2w (sljit_sw): Immediate value or addressing extension associated with the second source operand.
                     # The sljit_emit_op2u function is the same as sljit_emit_op2 except the result is discarded.
                     # Usage and sources: help/base_sljit.md#method-capi_7c9af844d1b221d1
                     sljit_emit_op2u:
@@ -1576,12 +1619,12 @@ code:
                     sljit_sw: src2w
                     return: @SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   type (sljit_s32)
-                    #   src1 (sljit_s32)
-                    #   src1w (sljit_sw)
-                    #   src2 (sljit_s32)
-                    #   src2w (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   type (sljit_s32): Branch or selection condition, together with the operation's supported condition flags.
+                    #   src1 (sljit_s32): First source operand encoding a register, immediate value or memory location.
+                    #   src1w (sljit_sw): Immediate value or addressing extension associated with the first source operand.
+                    #   src2 (sljit_s32): Second source operand encoding a register, immediate value or memory location.
+                    #   src2w (sljit_sw): Immediate value or addressing extension associated with the second source operand.
                     # Integer comparison operation. In most architectures it is implemented as a compare (sljit_emit_op2u with
                     # SLJIT_SUB) operation followed by an sljit_emit_jump. However, some architectures (e.g: ARM64 or RISCV) may
                     # optimize the generated code further. It is suggested to use this comparison form when appropriate. type must be
@@ -1590,12 +1633,12 @@ code:
                     sljit_emit_cmp:
                         return: c.sljit_emit_cmp(compiler type src1 src1w src2 src2w)
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   type (sljit_s32)
-                    #   src1 (sljit_s32)
-                    #   src1w (sljit_sw)
-                    #   src2 (sljit_s32)
-                    #   src2w (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   type (sljit_s32): Branch or selection condition, together with the operation's supported condition flags.
+                    #   src1 (sljit_s32): First source operand encoding a register, immediate value or memory location.
+                    #   src1w (sljit_sw): Immediate value or addressing extension associated with the first source operand.
+                    #   src2 (sljit_s32): Second source operand encoding a register, immediate value or memory location.
+                    #   src2w (sljit_sw): Immediate value or addressing extension associated with the second source operand.
                     # Floating point comparison operation. In most architectures it is implemented as a SLJIT_CMP_F32/64 operation
                     # (setting appropriate flags) followed by a sljit_emit_jump. However, some architectures (e.g: MIPS) may optimize
                     # the generated code further. It is suggested to use this comparison form when appropriate. type must be
@@ -1617,15 +1660,15 @@ code:
                     sljit_sw: shift_arg
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   op (sljit_s32)
-                    #   dst (sljit_s32)
-                    #   dstw (sljit_sw)
-                    #   src1 (sljit_s32)
-                    #   src1w (sljit_sw)
-                    #   src2 (sljit_s32)
-                    #   src2w (sljit_sw)
-                    #   shift_arg (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   op (sljit_s32): SLJIT opcode combined with supported operand-width and result-flag modifiers.
+                    #   dst (sljit_s32): Destination operand encoding a register or memory location.
+                    #   dstw (sljit_sw): Address displacement or index shift associated with a memory destination.
+                    #   src1 (sljit_s32): First source operand encoding a register, immediate value or memory location.
+                    #   src1w (sljit_sw): Immediate value or addressing extension associated with the first source operand.
+                    #   src2 (sljit_s32): Second source operand encoding a register, immediate value or memory location.
+                    #   src2w (sljit_sw): Immediate value or addressing extension associated with the second source operand.
+                    #   shift_arg (sljit_sw): Immediate shift amount applied to the shifted-add operand.
                     # Emits an addition operation, where the second argument is shifted by a value.
                     # Usage and sources: help/base_sljit.md#method-capi_cd75c21c3dc411b2
                     sljit_emit_op2_shift:
@@ -1643,27 +1686,27 @@ code:
                     sljit_sw: src2w
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   op (sljit_s32)
-                    #   dst (sljit_s32)
-                    #   dstw (sljit_sw)
-                    #   src1 (sljit_s32)
-                    #   src1w (sljit_sw)
-                    #   src2 (sljit_s32)
-                    #   src2w (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   op (sljit_s32): SLJIT opcode combined with supported operand-width and result-flag modifiers.
+                    #   dst (sljit_s32): Destination operand encoding a register or memory location.
+                    #   dstw (sljit_sw): Address displacement or index shift associated with a memory destination.
+                    #   src1 (sljit_s32): First source operand encoding a register, immediate value or memory location.
+                    #   src1w (sljit_sw): Immediate value or addressing extension associated with the first source operand.
+                    #   src2 (sljit_s32): Second source operand encoding a register, immediate value or memory location.
+                    #   src2w (sljit_sw): Immediate value or addressing extension associated with the second source operand.
                     # Flags: - (may destroy flags)
                     # Usage and sources: help/base_sljit.md#method-capi_b340ec0317bbb8ec
                     sljit_emit_fop2:
                         return: c.sljit_emit_fop2(compiler op dst dstw src1 src1w src2 src2w)
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   op (sljit_s32)
-                    #   dst (sljit_s32)
-                    #   dstw (sljit_sw)
-                    #   src1 (sljit_s32)
-                    #   src1w (sljit_sw)
-                    #   src2 (sljit_s32)
-                    #   src2w (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   op (sljit_s32): SLJIT opcode combined with supported operand-width and result-flag modifiers.
+                    #   dst (sljit_s32): Destination operand encoding a register or memory location.
+                    #   dstw (sljit_sw): Address displacement or index shift associated with a memory destination.
+                    #   src1 (sljit_s32): First source operand encoding a register, immediate value or memory location.
+                    #   src1w (sljit_sw): Immediate value or addressing extension associated with the first source operand.
+                    #   src2 (sljit_s32): Second source operand encoding a register, immediate value or memory location.
+                    #   src2w (sljit_sw): Immediate value or addressing extension associated with the second source operand.
                     # Flags: - (may destroy flags) Let bit_length be the length of the rotate operation: 32 or 64. The second operand
                     # is always masked by (bit_length - 1).
                     # Usage and sources: help/base_sljit.md#method-capi_cee8276803d6605e
@@ -1681,14 +1724,14 @@ code:
                     sljit_sw: src2w
                     return: @SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   op (sljit_s32)
-                    #   dst (sljit_s32)
-                    #   dstw (sljit_sw)
-                    #   src1 (sljit_s32)
-                    #   src1w (sljit_sw)
-                    #   src2 (sljit_s32)
-                    #   src2w (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   op (sljit_s32): SLJIT opcode combined with supported operand-width and result-flag modifiers.
+                    #   dst (sljit_s32): Destination operand encoding a register or memory location.
+                    #   dstw (sljit_sw): Address displacement or index shift associated with a memory destination.
+                    #   src1 (sljit_s32): First source operand encoding a register, immediate value or memory location.
+                    #   src1w (sljit_sw): Immediate value or addressing extension associated with the first source operand.
+                    #   src2 (sljit_s32): Second source operand encoding a register, immediate value or memory location.
+                    #   src2w (sljit_sw): Immediate value or addressing extension associated with the second source operand.
                     # Perform an integer arithmetic operation, then its result is compared to zero. In most architectures it is
                     # implemented as an sljit_emit_op2 followed by an sljit_emit_jump. However, some architectures (e.g: RISCV) may
                     # optimize the generated code further. It is suggested to use this operation form when appropriate (e.g. for loops
@@ -1706,11 +1749,11 @@ code:
                     sljit_sw: init_value
                     return: @SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_const
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   op (sljit_s32)
-                    #   dst (sljit_s32)
-                    #   dstw (sljit_sw)
-                    #   init_value (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   op (sljit_s32): SLJIT opcode combined with supported operand-width and result-flag modifiers.
+                    #   dst (sljit_s32): Destination operand encoding a register or memory location.
+                    #   dstw (sljit_sw): Address displacement or index shift associated with a memory destination.
+                    #   init_value (sljit_sw): Initial value of the emitted constant that can later be patched.
                     # Store a value that can be changed at runtime. The constant can be managed by sljit_get_const_addr and
                     # sljit_set_const.
                     # Usage and sources: help/base_sljit.md#method-capi_f8269fd3ab88345d
@@ -1724,9 +1767,9 @@ code:
                     sljit_sw: srcw
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   src (sljit_s32)
-                    #   srcw (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   src (sljit_s32): Operand selecting the target function or continuation address.
+                    #   srcw (sljit_sw): Immediate target address or addressing extension associated with src.
                     # Restores the saved registers and free the stack area, then the execution continues from the address specified by
                     # the source operand. This operation is similar to sljit_emit_return, but it ignores the return address. The code
                     # where the exection continues should use the same context as the caller function (see sljit_set_context). A
@@ -1743,10 +1786,10 @@ code:
                     sljit_sw: offset
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
-                    #   dst (sljit_s32)
-                    #   dstw (sljit_sw)
-                    #   offset (sljit_sw)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
+                    #   dst (sljit_s32): Destination operand encoding a register or memory location.
+                    #   dstw (sljit_sw): Address displacement or index shift associated with a memory destination.
+                    #   offset (sljit_sw): Byte offset relative to the generated function's local-stack base.
                     # Copies the base address of SLJIT_SP + offset to dst. The offset can represent the starting address of a value in
                     # the local data (stack). The offset is not limited by the local data limits, it can be any value. For example if
                     # an array of bytes are stored on the stack from offset 0x40, and R0 contains the offset of an array item plus...
@@ -1760,8 +1803,8 @@ code:
                     @struct_sljit_label: label
                     return: SLJIT_API_FUNC_ATTRIBUTE_void
                     # Arguments:
-                    #   jump (struct sljit_jump *)
-                    #   label (struct sljit_label *)
+                    #   jump (struct sljit_jump *): Generated jump or call whose target can be assigned.
+                    #   label (struct sljit_label *): Label marking a position in the generated instruction stream.
                     # Set the destination of the jump to this label.
                     # Usage and sources: help/base_sljit.md#method-capi_4c91f95f854e2630
                     sljit_set_label:
@@ -1773,8 +1816,8 @@ code:
                     sljit_uw: target
                     return: SLJIT_API_FUNC_ATTRIBUTE_void
                     # Arguments:
-                    #   jump (struct sljit_jump *)
-                    #   target (sljit_uw)
+                    #   jump (struct sljit_jump *): Generated jump or call whose target can be assigned.
+                    #   target (sljit_uw): Absolute target address assigned to the emitted jump or address reference.
                     # Set the destination address of the jump to this label.
                     # Usage and sources: help/base_sljit.md#method-capi_d811d6781fc64e0e
                     sljit_set_target:
@@ -1786,8 +1829,8 @@ code:
                     @: allocator_data
                     return: SLJIT_API_FUNC_ATTRIBUTE_void_SLJIT_FUNC
                     # Arguments:
-                    #   stack (struct sljit_stack *)
-                    #   allocator_data (void *)
+                    #   stack (struct sljit_stack *): Growable stack descriptor containing the current and reserved address ranges.
+                    #   allocator_data (void *): Custom context forwarded to the configured compiler or stack memory allocator.
                     # Usage and sources: help/base_sljit.md#method-capi_4f0fb179182bcbb8
                     sljit_free_stack:
                         return: c.sljit_free_stack(stack allocator_data)
@@ -1799,9 +1842,9 @@ code:
                     sljit_uw: extra_allocation
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_u8_ptr_SLJIT_FUNC
                     # Arguments:
-                    #   stack (struct sljit_stack *)
-                    #   new_start (sljit_u8 *)
-                    #   extra_allocation (sljit_uw)
+                    #   stack (struct sljit_stack *): Growable stack descriptor containing the current and reserved address ranges.
+                    #   new_start (sljit_u8 *): Requested new lower address of the committed stack region.
+                    #   extra_allocation (sljit_uw): Additional bytes to commit beyond the requested minimum when extending the stack.
                     # Can be used to increase (extend) or decrease (shrink) the stack memory area. The new start location inside the
                     # stack memory area is passed in the new_start argument. If the operation is successful, the returned value
                     # contains the start location. The start field of the stack object is also set to this value. In case of an error,
@@ -1818,10 +1861,11 @@ code:
                     sljit_sw: executable_offset
                     return: SLJIT_API_FUNC_ATTRIBUTE_void
                     # Arguments:
-                    #   addr (sljit_uw)
-                    #   op (sljit_s32)
-                    #   new_constant (sljit_sw)
-                    #   executable_offset (sljit_sw)
+                    #   addr (sljit_uw): Address of the emitted constant patch site.
+                    #   op (sljit_s32): Original move opcode used when the patchable constant was emitted.
+                    #   new_constant (sljit_sw): Replacement value to write into the generated constant instruction.
+                    #   executable_offset (sljit_sw): Address difference between the writable and executable mappings of generated
+                    #   code.
                     # The op opcode must be set to the same value that was passed to sljit_emit_const.
                     # Usage and sources: help/base_sljit.md#method-capi_2cd05aab0b797262
                     sljit_set_const:
@@ -1834,9 +1878,9 @@ code:
                     @: allocator_data
                     return: SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_stack_ptr_SLJIT_FUNC
                     # Arguments:
-                    #   start_size (sljit_uw)
-                    #   max_size (sljit_uw)
-                    #   allocator_data (void *)
+                    #   start_size (sljit_uw): Initially committed stack size in bytes.
+                    #   max_size (sljit_uw): Maximum reserved stack size in bytes.
+                    #   allocator_data (void *): Custom context forwarded to the configured compiler or stack memory allocator.
                     # Allocates a new stack. Returns NULL if unsuccessful. Note: see sljit_create_compiler for the explanation of
                     # allocator_data.
                     # Usage and sources: help/base_sljit.md#method-capi_c0d0ccc561e36951
@@ -1850,9 +1894,10 @@ code:
                     sljit_sw: executable_offset
                     return: SLJIT_API_FUNC_ATTRIBUTE_void
                     # Arguments:
-                    #   addr (sljit_uw)
-                    #   new_target (sljit_uw)
-                    #   executable_offset (sljit_sw)
+                    #   addr (sljit_uw): Address of the emitted jump or call patch site.
+                    #   new_target (sljit_uw): Replacement jump or call destination address.
+                    #   executable_offset (sljit_sw): Address difference between the writable and executable mappings of generated
+                    #   code.
                     # Only the address and executable offset are required to perform dynamic code modifications. See
                     # sljit_get_executable_offset function.
                     # Usage and sources: help/base_sljit.md#method-capi_47e5e6375a190554
@@ -1865,9 +1910,10 @@ code:
                     sljit_sw: executable_offset
                     return: SLJIT_API_FUNC_ATTRIBUTE_void
                     # Arguments:
-                    #   addr (sljit_uw)
-                    #   size (sljit_uw)
-                    #   executable_offset (sljit_sw)
+                    #   addr (sljit_uw): Address of the generated read-only data region whose write access is changed.
+                    #   size (sljit_uw): Length in bytes of the data region whose write access is changed.
+                    #   executable_offset (sljit_sw): Address difference between the writable and executable mappings of generated
+                    #   code.
                     # Usage and sources: help/base_sljit.md#method-capi_a79ca1cd787517cf
                     sljit_read_only_buffer_end_writing:
                         return: c.sljit_read_only_buffer_end_writing(addr size executable_offset)
@@ -1878,9 +1924,10 @@ code:
                     sljit_sw: executable_offset
                     return: @SLJIT_API_FUNC_ATTRIBUTE_void
                     # Arguments:
-                    #   addr (sljit_uw)
-                    #   size (sljit_uw)
-                    #   executable_offset (sljit_sw)
+                    #   addr (sljit_uw): Address of the generated read-only data region whose write access is changed.
+                    #   size (sljit_uw): Length in bytes of the data region whose write access is changed.
+                    #   executable_offset (sljit_sw): Address difference between the writable and executable mappings of generated
+                    #   code.
                     # Only a single buffer is writable at a time, so sljit_read_only_buffer_end_writing() must be called before
                     # sljit_read_only_buffer_start_writing() is called again.
                     # Usage and sources: help/base_sljit.md#method-capi_ce2eda03dea317c4
@@ -1914,7 +1961,7 @@ code:
                     @: allocator_data
                     return: @SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_compiler
                     # Arguments:
-                    #   allocator_data (void *)
+                    #   allocator_data (void *): Custom context forwarded to the configured compiler or stack memory allocator.
                     # Creates an SLJIT compiler. The allocator_data is required by some custom memory managers. This pointer is passed
                     # to SLJIT_MALLOC and SLJIT_FREE macros. Most allocators (including the default one) ignores this value, and it is
                     # recommended to pass NULL as a dummy value for allocator_data.
@@ -1927,8 +1974,8 @@ code:
                     @: exec_allocator_data
                     return: SLJIT_API_FUNC_ATTRIBUTE_void
                     # Arguments:
-                    #   code (void *)
-                    #   exec_allocator_data (void *)
+                    #   code (void *): Generated executable code allocation to release.
+                    #   exec_allocator_data (void *): Custom context forwarded to the executable-memory allocator.
                     # Free executable code.
                     # Usage and sources: help/base_sljit.md#method-capi_9501204662de9933
                     sljit_free_code:
@@ -1939,7 +1986,7 @@ code:
                     @struct_sljit_compiler: compiler
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
                     # Return to the caller function. The sljit_emit_return_void function does not return with any value. The
                     # sljit_emit_return function returns with a single value loaded from its source operand. The load operation can be
                     # between SLJIT_MOV and SLJIT_MOV_P (see sljit_emit_op1) and SLJIT_MOV_F32/SLJIT_MOV_F64 (see sljit_emit_fop1)
@@ -1952,13 +1999,13 @@ code:
                     @struct_sljit_compiler: compiler
                     return: SLJIT_API_FUNC_ATTRIBUTE_void
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
                     # Frees everything except the compiled machine code.
                     # Usage and sources: help/base_sljit.md#method-capi_7dfaf473734e3b73
                     sljit_free_compiler:
                         return: c.sljit_free_compiler(compiler)
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
                     # Sets the compiler error code to SLJIT_ERR_ALLOC_FAILED except if an error was detected before. After the error
                     # code is set the compiler behaves as if the allocation failure happened during an SLJIT function call. This can
                     # greatly simplify error checking, since it is enough to check the compiler status after the code is compiled.
@@ -1970,13 +2017,13 @@ code:
                     @struct_sljit_compiler: compiler
                     return: @
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
                     # Returns the allocator data passed to sljit_create_compiler.
                     # Usage and sources: help/base_sljit.md#method-capi_fe7cf6c412eca20e
                     sljit_compiler_get_allocator_data:
                         return: c.sljit_compiler_get_allocator_data(compiler)
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
                     # Usage and sources: help/base_sljit.md#method-capi_b1e07e9c1248f388
                     sljit_compiler_get_user_data:
                         return: c.sljit_compiler_get_user_data(compiler)
@@ -1985,7 +2032,7 @@ code:
                     @struct_sljit_compiler: compiler
                     return: @SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
                     # Emits a label which can be the target of jump / mov_addr instructions.
                     # Usage and sources: help/base_sljit.md#method-capi_d88ccb833f6ff19b
                     sljit_emit_label:
@@ -1995,7 +2042,7 @@ code:
                     @struct_sljit_compiler: compiler
                     return: @struct_sljit_const
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
                     # Usage and sources: help/base_sljit.md#method-capi_46300508dc8ab139
                     sljit_get_first_const:
                         return: c.sljit_get_first_const(compiler)
@@ -2004,7 +2051,7 @@ code:
                     @struct_sljit_compiler: compiler
                     return: @struct_sljit_jump
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
                     # Usage and sources: help/base_sljit.md#method-capi_5a839b5f4ebd55b6
                     sljit_get_first_jump:
                         return: c.sljit_get_first_jump(compiler)
@@ -2013,7 +2060,7 @@ code:
                     @struct_sljit_compiler: compiler
                     return: @struct_sljit_label
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
                     # Label/jump/const enumeration functions. The items in each group are enumerated in creation order. Serialization
                     # / deserialization preserves this order for each group. For example the fifth label after deserialization refers
                     # to the same machine code location as the fifth label before the serialization.
@@ -2025,7 +2072,7 @@ code:
                     @struct_sljit_compiler: compiler
                     return: sljit_s32
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
                     # Returns the current error code. If an error occurres, future calls which uses the same compiler argument returns
                     # early with the same error code. Thus there is no need for checking the error after every call, it is enough to
                     # do it after the code is compiled. Removing these checks increases the performance of the compiling process.
@@ -2037,7 +2084,7 @@ code:
                     @struct_sljit_compiler: compiler
                     return: sljit_sw
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
                     # When the protected executable allocator is used the JIT code is mapped twice. The first mapping has read/write
                     # and the second mapping has read/exec permissions. This function returns with the relative offset of the
                     # executable mapping using the writable mapping as the base after the machine code is successfully generated. The
@@ -2050,7 +2097,7 @@ code:
                     @struct_sljit_compiler: compiler
                     return: sljit_uw
                     # Arguments:
-                    #   compiler (struct sljit_compiler *)
+                    #   compiler (struct sljit_compiler *): JIT code-emission context used to build the instruction stream.
                     # The executable memory consumption of the generated code can be retrieved by this function. The returned value
                     # can be used for statistical purposes.
                     # Usage and sources: help/base_sljit.md#method-capi_406080f344b99a1e
@@ -2062,7 +2109,8 @@ code:
                     @struct_sljit_const: const_
                     return: @struct_sljit_const
                     # Arguments:
-                    #   const_ (struct sljit_const *)
+                    #   const_ (struct sljit_const *): Emitted patchable-constant descriptor whose code address or next list entry is
+                    #   requested.
                     # Usage and sources: help/base_sljit.md#method-capi_15e35a565499d4c7
                     sljit_get_next_const:
                         return: c.sljit_get_next_const(const_)
@@ -2071,7 +2119,8 @@ code:
                     @struct_sljit_const: const_
                     return: sljit_uw
                     # Arguments:
-                    #   const_ (struct sljit_const *)
+                    #   const_ (struct sljit_const *): Emitted patchable-constant descriptor whose code address or next list entry is
+                    #   requested.
                     # Usage and sources: help/base_sljit.md#method-capi_15d73ba7aaf58862
                     sljit_get_const_addr:
                         return: c.sljit_get_const_addr(const_)
@@ -2081,7 +2130,7 @@ code:
                     @struct_sljit_jump: jump
                     return: @struct_sljit_jump
                     # Arguments:
-                    #   jump (struct sljit_jump *)
+                    #   jump (struct sljit_jump *): Generated jump or call whose target can be assigned.
                     # Usage and sources: help/base_sljit.md#method-capi_2f7cc0cfca1c0862
                     sljit_get_next_jump:
                         return: c.sljit_get_next_jump(jump)
@@ -2090,7 +2139,7 @@ code:
                     @struct_sljit_jump: jump
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   jump (struct sljit_jump *)
+                    #   jump (struct sljit_jump *): Generated jump or call whose target can be assigned.
                     # The sljit_jump_has_label() and sljit_jump_has_target() functions returns non-zero value if a label or target is
                     # set for the jump respectively. Both may return with a zero value. The other two functions return the value
                     # assigned to the jump.
@@ -2098,12 +2147,12 @@ code:
                     sljit_jump_has_label:
                         return: c.sljit_jump_has_label(jump)
                     # Arguments:
-                    #   jump (struct sljit_jump *)
+                    #   jump (struct sljit_jump *): Generated jump or call whose target can be assigned.
                     # Usage and sources: help/base_sljit.md#method-capi_32cc30e5e6f91921
                     sljit_jump_has_target:
                         return: c.sljit_jump_has_target(jump)
                     # Arguments:
-                    #   jump (struct sljit_jump *)
+                    #   jump (struct sljit_jump *): Generated jump or call whose target can be assigned.
                     # Usage and sources: help/base_sljit.md#method-capi_2d956b71920baa4d
                     sljit_jump_is_mov_addr:
                         return: c.sljit_jump_is_mov_addr(jump)
@@ -2112,7 +2161,7 @@ code:
                     @struct_sljit_jump: jump
                     return: @struct_sljit_label
                     # Arguments:
-                    #   jump (struct sljit_jump *)
+                    #   jump (struct sljit_jump *): Generated jump or call whose target can be assigned.
                     # Usage and sources: help/base_sljit.md#method-capi_20f5537baa7c3a08
                     sljit_jump_get_label:
                         return: c.sljit_jump_get_label(jump)
@@ -2121,7 +2170,7 @@ code:
                     @struct_sljit_jump: jump
                     return: sljit_uw
                     # Arguments:
-                    #   jump (struct sljit_jump *)
+                    #   jump (struct sljit_jump *): Generated jump or call whose target can be assigned.
                     # Returns the address of jump and const instructions after sljit_generate_code is called, and before the compiler
                     # is freed by sljit_free_compiler. It is recommended to save these addresses elsewhere before sljit_free_compiler
                     # is called.
@@ -2129,7 +2178,7 @@ code:
                     sljit_get_jump_addr:
                         return: c.sljit_get_jump_addr(jump)
                     # Arguments:
-                    #   jump (struct sljit_jump *)
+                    #   jump (struct sljit_jump *): Generated jump or call whose target can be assigned.
                     # Usage and sources: help/base_sljit.md#method-capi_b4def31a1a0d27b6
                     sljit_jump_get_target:
                         return: c.sljit_jump_get_target(jump)
@@ -2139,7 +2188,7 @@ code:
                     @struct_sljit_label: label
                     return: @struct_sljit_label
                     # Arguments:
-                    #   label (struct sljit_label *)
+                    #   label (struct sljit_label *): Label marking a position in the generated instruction stream.
                     # Usage and sources: help/base_sljit.md#method-capi_0f5e97140ac38178
                     sljit_get_next_label:
                         return: c.sljit_get_next_label(label)
@@ -2148,7 +2197,7 @@ code:
                     @struct_sljit_label: label
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_uw
                     # Arguments:
-                    #   label (struct sljit_label *)
+                    #   label (struct sljit_label *): Label marking a position in the generated instruction stream.
                     # A number starting from 0 is assigned to each label, which represents its creation index. The first label created
                     # by the compiler has index 0, the second one has index 1, the third one has index 2, and so on. The returned
                     # value is unspecified after sljit_generate_code() is called.
@@ -2160,12 +2209,12 @@ code:
                     @struct_sljit_label: label
                     return: sljit_uw
                     # Arguments:
-                    #   label (struct sljit_label *)
+                    #   label (struct sljit_label *): Label marking a position in the generated instruction stream.
                     # Usage and sources: help/base_sljit.md#method-capi_0f1a0192338594a0
                     sljit_get_label_abs_addr:
                         return: c.sljit_get_label_abs_addr(label)
                     # Arguments:
-                    #   label (struct sljit_label *)
+                    #   label (struct sljit_label *): Label marking a position in the generated instruction stream.
                     # Returns the address of a label after sljit_generate_code is called, and before the compiler is freed by
                     # sljit_free_compiler. It is recommended to save these addresses elsewhere before sljit_free_compiler is called.
                     # Usage and sources: help/base_sljit.md#method-capi_1d168eeab7ab7dd9
@@ -2207,7 +2256,7 @@ code:
                     sljit_s32: feature_type
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   feature_type (sljit_s32)
+                    #   feature_type (sljit_s32): CPU capability identifier whose availability is queried.
                     # Usage and sources: help/base_sljit.md#method-capi_fa5718aae5b7d38b
                     sljit_has_cpu_feature:
                         return: c.sljit_has_cpu_feature(feature_type)
@@ -2217,8 +2266,8 @@ code:
                     sljit_s32: reg
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   type (sljit_s32)
-                    #   reg (sljit_s32)
+                    #   type (sljit_s32): Register class: general-purpose, floating-point or a supported SIMD width.
+                    #   reg (sljit_s32): Abstract SLJIT register identifier to translate to a native register number.
                     # The following function is a helper function for sljit_emit_op_custom. It returns with the real machine register
                     # index ( >=0 ) of any registers.
                     # Usage and sources: help/base_sljit.md#method-capi_c1043f8d4f46cc27
@@ -2229,7 +2278,7 @@ code:
                     sljit_s32: type
                     return: SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
                     # Arguments:
-                    #   type (sljit_s32)
+                    #   type (sljit_s32): Comparison condition whose native support or emulation properties are queried.
                     # If type is between SLJIT_ORDERED_EQUAL and SLJIT_ORDERED_LESS_EQUAL, sljit_cmp_info returns with: zero - if the
                     # cpu supports the floating point comparison type one - if the comparison requires two machine instructions two -
                     # if the comparison requires more than two machine instructions
@@ -2683,10 +2732,10 @@ code:
                 []char: target "LMX::sdl3|SDL3::SDL3-static"
                 []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_md5.h"
                 []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-            SDLTest_TestSuiteReference_ptr_array:
-                []char: lmxType "SDLTest_TestSuiteReference_ptr_array"
-                []char: cType "SDLTest_TestSuiteReference * [ ]"
-                []char: cRole "parameter"
+            SDLTest_TestSuiteReference:
+                []char: lmxType "SDLTest_TestSuiteReference"
+                []char: cType "SDLTest_TestSuiteReference"
+                []char: cRole "any"
                 []char: header "SDL3/SDL_test_harness.h"
                 []char: binding "native_alias"
                 []char: component "platform_extra:sdl3"
@@ -2898,16 +2947,6 @@ code:
                 []char: target "LMX::sdl3|SDL3::SDL3-static"
                 []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h"
                 []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-            const_SDL_Event:
-                []char: lmxType "const_SDL_Event"
-                []char: cType "const SDL_Event"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_test_common.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
             float:
                 xywh_to_ref_SDLTest_TextWindow:
                     float: x
@@ -3097,8 +3136,8 @@ code:
             ---
             mixed_const_char_ptr_const_void_ptr_size_t:
                 prefix_buffer_size_to_void:
-                    const_char_ptr: prefix
-                    const_void_ptr: buffer
+                    const: @char: prefix
+                    const: @: buffer
                     size_t: size
                     # Arguments:
                     #   prefix (const char *): Prefix message.
@@ -3112,9 +3151,9 @@ code:
             ---
             mixed_const_void_ptr_size_t_const_void_ptr_size_t:
                 actual_size_actual_reference_size_reference_to_int:
-                    const_void_ptr: actual
+                    const: @: actual
                     size_t: size_actual
-                    const_void_ptr: reference
+                    const: @: reference
                     size_t: size_reference
                     return: int
                     # Arguments:
@@ -3131,7 +3170,7 @@ code:
             mixed_ref_SDLTest_CommonState_SDLTest_TestSuiteReference_ptr_array:
                 state_testSuites_to_ref_SDLTest_TestSuiteRunner:
                     @SDLTest_CommonState: state
-                    SDLTest_TestSuiteReference_ptr_array: testSuites
+                    @[]@SDLTest_TestSuiteReference: testSuites
                     return: @SDLTest_TestSuiteRunner
                     # Arguments:
                     #   state (SDLTest_CommonState *): Common SDL state on which to register CLI arguments.
@@ -3141,13 +3180,13 @@ code:
                     # Result: the test run result: 0 when all tests passed, 1 if any tests failed.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_78dc7a18ef3c421a
                     SDLTest_CreateTestSuiteRunner:
-                        return: c.SDLTest_CreateTestSuiteRunner(state testSuites)
+                        return: c.SDLTest_CreateTestSuiteRunner(state, sys\storage(testSuites))
             ---
             mixed_ref_SDLTest_CommonState_const_char_ptr_const_char_ptr_ptr:
                 state_argv0_options_to_void:
                     @SDLTest_CommonState: state
-                    const_char_ptr: argv0
-                    const_char_ptr_ptr: options
+                    const: @char: argv0
+                    const: @@char: options
                     # Arguments:
                     #   state (SDLTest_CommonState *): The common state describing the test window for the app.
                     #   argv0 (const char *): argv[0], as passed to main/SDL_main.
@@ -3205,7 +3244,7 @@ code:
             mixed_ref_SDLTest_CommonState_ref_const_SDL_Event:
                 state_event_to_SDL_AppResult:
                     @SDLTest_CommonState: state
-                    @const_SDL_Event: event
+                    const: @SDL_Event: event
                     return: SDL_AppResult
                     # Arguments:
                     #   state (SDLTest_CommonState *): The common state used to create test window.
@@ -3284,7 +3323,7 @@ code:
             mixed_ref_SDLTest_TextWindow_const_char_ptr_size_t:
                 textwin_text_len_to_void:
                     @SDLTest_TextWindow: textwin
-                    const_char_ptr: text
+                    const: @char: text
                     size_t: len
                     # Arguments:
                     #   textwin (SDLTest_TextWindow *): The text output window
@@ -3330,7 +3369,7 @@ code:
                     @SDL_Renderer: renderer
                     float: x
                     float: y
-                    const_char_ptr: s
+                    const: @char: s
                     return: native_bool
                     # Arguments:
                     #   renderer (SDL_Renderer *): The renderer to draw on.
@@ -3696,7 +3735,7 @@ code:
             ---
             ref_const_SDL_Event:
                 event_to_void:
-                    @const_SDL_Event: event
+                    const: @SDL_Event: event
                     # Arguments:
                     #   event (const SDL_Event *): The event to print.
                     # Print the details of an event.

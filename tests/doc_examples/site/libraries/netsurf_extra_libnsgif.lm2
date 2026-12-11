@@ -1,6 +1,6 @@
 HasLocalPalette:
-    @image\libnsgif\const_nsgif_t: gif
-    image\libnsgif\uint32_t_array_NSGIF_MAX_COLOURS: palette
+    const: @image\libnsgif\nsgif_t: gif
+    @[]uint32_t: palette
     @size_t: entries
     return: native_bool
     run:

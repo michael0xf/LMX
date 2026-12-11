@@ -1,6 +1,6 @@
 ReadEzxmlChild:
     document\markup\ezxml\ezxml_t: xml
-    const_char_ptr: name
+    const: @char: name
     return: document\markup\ezxml\ezxml_t
     run:
         return: document\markup\ezxml\ezxml_child(xml name)

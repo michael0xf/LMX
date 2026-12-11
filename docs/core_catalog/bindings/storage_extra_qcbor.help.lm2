@@ -52,7 +52,7 @@ C99Help_storage_extra_qcbor:
     Examples:
         usage:
             @document\binary\qcbor\QCBORDecodeContext: pCtx
-            @document\binary\qcbor\const_QCBORItem: pItem
+            const: @document\binary\qcbor\QCBORItem: pItem
             uint32_t: uIndex
             return: uint64_t
             run:
@@ -67,12 +67,12 @@ C99Help_storage_extra_qcbor:
         []char: oracle "Decode CBOR bytes D9 03 E8 01 and recover tag number 1000 from the integer item 1."
         behavior:
             @document\binary\qcbor\QCBORDecodeContext: pCtx
-            @document\binary\qcbor\const_QCBORItem: pItem
+            const: @document\binary\qcbor\QCBORItem: pItem
             uint32_t: uIndex
             return: int
             check:
                 @document\binary\qcbor\QCBORDecodeContext: input00_00 pCtx
-                @document\binary\qcbor\const_QCBORItem: input00_01 pItem
+                const: @document\binary\qcbor\QCBORItem: input00_01 pItem
                 uint32_t: input00_02 uIndex
                 uint64_t: actual00 C99Help_storage_extra_qcbor\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (1000)

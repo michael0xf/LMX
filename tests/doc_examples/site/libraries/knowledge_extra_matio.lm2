@@ -1,6 +1,6 @@
 LastMatrixOffset:
-    const_int_ptr: dimensions
-    const_int_ptr: indices
+    const: @int: dimensions
+    const: @int: indices
     return: document\matrix\matio\EXTERN_int
     run:
         int: rank 2

@@ -1,2 +1,2 @@
-const_char_ptr: address db\document\mongo_c_driver\mongoc_client_get_crypt_shared_version(client)
+const: @char: address db\document\mongo_c_driver\mongoc_client_get_crypt_shared_version(client)
 int: hasAddress address != 0

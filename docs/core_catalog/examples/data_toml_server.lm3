@@ -8,7 +8,7 @@ TomlServer:
         []char: portKey "port\0"
         []char: enabledKey "enabled\0"
         []char: sourceBytes "[server]\nport = 8080\nenabled = true\n\0"
-        const_char_ptr: source @sourceBytes[0]
+        const: @char: source @sourceBytes[0]
         @char: configuration Standard\malloc(Standard\strlen(source) + 1)
         @char: error Standard\malloc(200)
         Standard\assert(configuration != 0 && error != 0)

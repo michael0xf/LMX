@@ -1007,9 +1007,9 @@
     {
       "name": "RxByteText",
       "source": "../../LMX_Fn_Receivers/src/regex/text.lmx",
-      "sha256": "a1f83972b4c00300578a1d3c4e4200013261ec8c6e8fe97d61a81629bb9325eb",
-      "characters": 127,
-      "nonwhitespace": 94,
+      "sha256": "c40a02ae691667abdfeed6441cdbacf71b432b290e4c9089d9f83231f04ef28c",
+      "characters": 128,
+      "nonwhitespace": 95,
       "nonblank_lines": 5
     },
     {
@@ -1223,9 +1223,9 @@
     {
       "name": "RxOctet",
       "source": "../../LMX_Fn_Receivers/src/regex/text.lmx",
-      "sha256": "8e47c3db893f57ca79e13230246c42416055b3f437c2ff9cef7563bf56ba7bee",
-      "characters": 171,
-      "nonwhitespace": 99,
+      "sha256": "b52e3118aea6e792895011cec8db8c0e9c9ae7159ce7f208d284dfb795c0ab13",
+      "characters": 172,
+      "nonwhitespace": 100,
       "nonblank_lines": 9
     },
     {
@@ -1295,7 +1295,7 @@
     {
       "name": "RxPreparedText",
       "source": "../../LMX_Fn_Receivers/src/regex/support.lmx",
-      "sha256": "7c86e9c4dabbb86dbfda3f39905be43b59f1190d34bad11e9ea1b24ba8b2d57c",
+      "sha256": "a0f962d49d627d0aa235915b10dde0f3a0dbdcbfd6a365303db4b018319d7a16",
       "characters": 125,
       "nonwhitespace": 89,
       "nonblank_lines": 6
@@ -1543,10 +1543,10 @@
     {
       "name": "RxTextBuild",
       "source": "../../LMX_Fn_Receivers/src/regex/text.lmx",
-      "sha256": "0f0ff993ecc406e3d7c4a542e9ac6c4c4d2fc990f3d01cfe5761c9558f204b8f",
-      "characters": 3022,
-      "nonwhitespace": 1618,
-      "nonblank_lines": 77
+      "sha256": "1d561c84122326db48c731f2be15fe30d2508dc26d40feb05cedd9951af40edf",
+      "characters": 2976,
+      "nonwhitespace": 1582,
+      "nonblank_lines": 76
     },
     {
       "name": "RxTextDomain",
@@ -1591,10 +1591,10 @@
     {
       "name": "RxTextViewMake",
       "source": "../../LMX_Fn_Receivers/src/regex/text.lmx",
-      "sha256": "0f5821b621477bf466f9fa9c6c08b1a2b5ecef28b69b23cf2ed380ef418e1e3a",
-      "characters": 368,
-      "nonwhitespace": 267,
-      "nonblank_lines": 11
+      "sha256": "d8c690e3b319686084071750334f6becee76f2831854bbfe2b1c0ae7b2defb68",
+      "characters": 322,
+      "nonwhitespace": 231,
+      "nonblank_lines": 10
     },
     {
       "name": "RxThenOperand",
@@ -1623,14 +1623,14 @@
   ],
   "unique_definitions": 165,
   "unique_lmx_total": {
-    "characters": 76572,
-    "nonwhitespace": 50256,
-    "nonblank_lines": 2470
+    "characters": 76482,
+    "nonwhitespace": 50186,
+    "nonblank_lines": 2468
   },
   "shared_not_in_primary": {
-    "characters": 49486,
-    "nonwhitespace": 32604,
-    "nonblank_lines": 1647
+    "characters": 49441,
+    "nonwhitespace": 32569,
+    "nonblank_lines": 1646
   },
   "unpaired_functions": [
     "collect",

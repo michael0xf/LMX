@@ -84,41 +84,42 @@ orbit:
                 @ElsetRec: rec
                 char: opsmode
                 # Arguments:
-                #   e3 (double)
-                #   ee2 (double)
-                #   peo (double)
-                #   pgho (double)
-                #   pho (double)
-                #   pinco (double)
-                #   plo (double)
-                #   se2 (double)
-                #   se3 (double)
-                #   sgh2 (double)
-                #   sgh3 (double)
-                #   sgh4 (double)
-                #   sh2 (double)
-                #   sh3 (double)
-                #   si2 (double)
-                #   si3 (double)
-                #   sl2 (double)
-                #   sl3 (double)
-                #   sl4 (double)
-                #   t (double)
-                #   xgh2 (double)
-                #   xgh3 (double)
-                #   xgh4 (double)
-                #   xh2 (double)
-                #   xh3 (double)
-                #   xi2 (double)
-                #   xi3 (double)
-                #   xl2 (double)
-                #   xl3 (double)
-                #   xl4 (double)
-                #   zmol (double)
-                #   zmos (double)
-                #   init (char)
-                #   rec (ElsetRec *)
-                #   opsmode (char)
+                #   e3 (double): Lunar periodic coefficients for the eccentricity correction.
+                #   ee2 (double): Lunar periodic coefficients for the eccentricity correction.
+                #   peo (double): Epoch offset subtracted from the combined solar/lunar eccentricity periodic term.
+                #   pgho (double): Epoch offset subtracted from the combined solar/lunar argument-of-perigee periodic term.
+                #   pho (double): Epoch offset subtracted from the combined solar/lunar ascending-node periodic term.
+                #   pinco (double): Epoch offset subtracted from the combined solar/lunar inclination periodic term.
+                #   plo (double): Epoch offset subtracted from the combined solar/lunar mean-anomaly periodic term.
+                #   se2 (double): Solar periodic coefficients for the eccentricity correction.
+                #   se3 (double): Solar periodic coefficients for the eccentricity correction.
+                #   sgh2 (double): Solar periodic coefficients entering the argument-of-perigee correction.
+                #   sgh3 (double): Solar periodic coefficients entering the argument-of-perigee correction.
+                #   sgh4 (double): Solar periodic coefficients entering the argument-of-perigee correction.
+                #   sh2 (double): Solar periodic coefficients entering the ascending-node correction.
+                #   sh3 (double): Solar periodic coefficients entering the ascending-node correction.
+                #   si2 (double): Solar periodic coefficients for the inclination correction.
+                #   si3 (double): Solar periodic coefficients for the inclination correction.
+                #   sl2 (double): Solar periodic coefficients for the mean-anomaly correction.
+                #   sl3 (double): Solar periodic coefficients for the mean-anomaly correction.
+                #   sl4 (double): Solar periodic coefficients for the mean-anomaly correction.
+                #   t (double): Minutes since epoch used to evaluate the solar and lunar long-period corrections.
+                #   xgh2 (double): Lunar periodic coefficients entering the argument-of-perigee correction.
+                #   xgh3 (double): Lunar periodic coefficients entering the argument-of-perigee correction.
+                #   xgh4 (double): Lunar periodic coefficients entering the argument-of-perigee correction.
+                #   xh2 (double): Lunar periodic coefficients entering the ascending-node correction.
+                #   xh3 (double): Lunar periodic coefficients entering the ascending-node correction.
+                #   xi2 (double): Lunar periodic coefficients for the inclination correction.
+                #   xi3 (double): Lunar periodic coefficients for the inclination correction.
+                #   xl2 (double): Lunar periodic coefficients for the mean-anomaly correction.
+                #   xl3 (double): Lunar periodic coefficients for the mean-anomaly correction.
+                #   xl4 (double): Lunar periodic coefficients for the mean-anomaly correction.
+                #   zmol (double): Lunar phase angle at epoch used by the periodic correction model.
+                #   zmos (double): Solar phase angle at epoch used by the periodic correction model.
+                #   init (char): Selects initialization at epoch (y) or application of time-dependent periodic corrections (n).
+                #   rec (ElsetRec *): Satellite element record containing epoch/orbital elements, gravity constants and cached
+                #   SGP4 propagation coefficients.
+                #   opsmode (char): Operation mode: a selects the historical AFSPC angle handling; i selects the improved mode.
                 # -----------------------------------------------------------------------------
                 # Usage and sources: help/orbits_sgp4.md#method-capi_e5b083b5177ef7f8
                 dpper:
@@ -135,14 +136,16 @@ orbit:
                 double: np
                 @ElsetRec: rec
                 # Arguments:
-                #   epoch (double)
+                #   epoch (double): Epoch expressed in days from 0 January 1950 (31 December 1949), using the SGP4 epoch
+                #   convention.
                 #   ep (double): eccentricity
                 #   argpp (double): argument of perigee
-                #   tc (double)
+                #   tc (double): Time offset in minutes used to compute the deep-space phase and sidereal-time terms.
                 #   inclp (double): inclination
                 #   nodep (double): right ascension of ascending node
                 #   np (double): mean motion
-                #   rec (ElsetRec *)
+                #   rec (ElsetRec *): Satellite element record containing epoch/orbital elements, gravity constants and cached
+                #   SGP4 propagation coefficients.
                 # -----------------------------------------------------------------------------
                 # Usage and sources: help/orbits_sgp4.md#method-capi_9b9904d9db6a9cfc
                 dscom:
@@ -154,9 +157,10 @@ orbit:
                 double: xpidot
                 @ElsetRec: rec
                 # Arguments:
-                #   tc (double)
-                #   xpidot (double)
-                #   rec (ElsetRec *)
+                #   tc (double): Time offset in minutes used to compute the deep-space phase and sidereal-time terms.
+                #   xpidot (double): Sum of the secular argument-of-perigee and ascending-node rates, argpdot + nodedot.
+                #   rec (ElsetRec *): Satellite element record containing epoch/orbital elements, gravity constants and cached
+                #   SGP4 propagation coefficients.
                 # -----------------------------------------------------------------------------
                 # Usage and sources: help/orbits_sgp4.md#method-capi_fb4d76cc4ddbd5fc
                 dsinit:
@@ -168,7 +172,8 @@ orbit:
                 @ElsetRec: rec
                 # Arguments:
                 #   epoch (double): epoch time in days from jan 0, 1950. 0 hr
-                #   rec (ElsetRec *)
+                #   rec (ElsetRec *): Satellite element record containing epoch/orbital elements, gravity constants and cached
+                #   SGP4 propagation coefficients.
                 # -----------------------------------------------------------------------------
                 # Usage and sources: help/orbits_sgp4.md#method-capi_c8c3fa1d86f6a2b3
                 initl:
@@ -178,8 +183,9 @@ orbit:
                 double: tc
                 @ElsetRec: rec
                 # Arguments:
-                #   tc (double)
-                #   rec (ElsetRec *)
+                #   tc (double): Time offset in minutes used to compute the deep-space phase and sidereal-time terms.
+                #   rec (ElsetRec *): Satellite element record containing epoch/orbital elements, gravity constants and cached
+                #   SGP4 propagation coefficients.
                 # -----------------------------------------------------------------------------
                 # Usage and sources: help/orbits_sgp4.md#method-capi_3ed810363f5a1837
                 dspace:
@@ -200,7 +206,7 @@ orbit:
                 #   mon (int): month 1 .. 12
                 #   day (int): day 1 .. 28,29,30,31
                 #   hr (int): universal time hour 0 .. 23
-                #   minute (int)
+                #   minute (int): Minute component of the calendar time converted to a Julian date.
                 #   sec (double): universal time sec 0.0 .. 59.999
                 #   jd (double *): julian date days from 4713 bc
                 #   jdfrac (double *): julian date fraction into day days from 4713 bc
@@ -215,7 +221,8 @@ orbit:
                 @ElsetRec: rec
                 # Arguments:
                 #   whichconst (int): which set of constants to use wgs72old, wgs72, wgs84
-                #   rec (ElsetRec *)
+                #   rec (ElsetRec *): Satellite element record containing epoch/orbital elements, gravity constants and cached
+                #   SGP4 propagation coefficients.
                 # -----------------------------------------------------------------------------
                 # Usage and sources: help/orbits_sgp4.md#method-capi_335838512bf0a658
                 getgravconst:
@@ -244,8 +251,9 @@ orbit:
                 @char: str
                 return: long
                 # Arguments:
-                #   rec (ElsetRec *)
-                #   str (char *)
+                #   rec (ElsetRec *): Satellite element record containing epoch/orbital elements, gravity constants and cached
+                #   SGP4 propagation coefficients.
+                #   str (char *): Character data processed by this text operation.
                 # Usage and sources: help/orbits_sgp4.md#method-capi_0a7762e8915ff483
                 parseEpoch:
                     return: c.parseEpoch(rec str)
@@ -254,31 +262,31 @@ orbit:
             tle_minutesAfterEpoch_r_v_to_void:
                 @TLE: tle
                 double: minutesAfterEpoch
-                double_array_3_parameter: r
-                double_array_3_parameter: v
+                @[]double: r
+                @[]double: v
                 # Arguments:
-                #   tle (TLE *)
-                #   minutesAfterEpoch (double)
-                #   r (double [ 3 ])
-                #   v (double [ 3 ])
+                #   tle (TLE *): Two-line element data together with the initialized SGP4 record and propagation status.
+                #   minutesAfterEpoch (double): Propagation time in minutes relative to the TLE epoch.
+                #   r (double [ 3 ]): Output three-component satellite position in kilometres from the SGP4 propagator.
+                #   v (double [ 3 ]): Output three-component satellite velocity in kilometres per second.
                 # Usage and sources: help/orbits_sgp4.md#method-capi_140d403250088d3c
                 getRV:
-                    c.getRV(tle minutesAfterEpoch r v)
+                    c.getRV(tle, minutesAfterEpoch, sys\storage(r), sys\storage(v))
         ---
         mixed_ref_TLE_long_double_array_3_parameter_double_array_3_parameter:
             tle_millisSince1970_r_v_to_void:
                 @TLE: tle
                 long: millisSince1970
-                double_array_3_parameter: r
-                double_array_3_parameter: v
+                @[]double: r
+                @[]double: v
                 # Arguments:
-                #   tle (TLE *)
-                #   millisSince1970 (long)
-                #   r (double [ 3 ])
-                #   v (double [ 3 ])
+                #   tle (TLE *): Two-line element data together with the initialized SGP4 record and propagation status.
+                #   millisSince1970 (long): Requested propagation date expressed as milliseconds since the Unix epoch.
+                #   r (double [ 3 ]): Output three-component satellite position in kilometres from the SGP4 propagator.
+                #   v (double [ 3 ]): Output three-component satellite velocity in kilometres per second.
                 # Usage and sources: help/orbits_sgp4.md#method-capi_11f80119cd8d76ac
                 getRVForDate:
-                    c.getRVForDate(tle millisSince1970 r v)
+                    c.getRVForDate(tle, millisSince1970, sys\storage(r), sys\storage(v))
         ---
         mixed_ref_TLE_ref_char_ref_char:
             tle_line1_line2_to_void:
@@ -286,9 +294,10 @@ orbit:
                 @char: line1
                 @char: line2
                 # Arguments:
-                #   tle (TLE *)
-                #   line1 (char *)
-                #   line2 (char *)
+                #   tle (TLE *): Two-line element data together with the initialized SGP4 record and propagation status.
+                #   line1 (char *): First TLE text line, containing the satellite identifier, epoch and drag-related elements.
+                #   line2 (char *): Second TLE text line, containing the inclination, node, eccentricity, perigee, mean anomaly
+                #   and mean motion.
                 # Usage and sources: help/orbits_sgp4.md#method-capi_d70ec05929b7d3cb
                 parseLines:
                     c.parseLines(tle line1 line2)

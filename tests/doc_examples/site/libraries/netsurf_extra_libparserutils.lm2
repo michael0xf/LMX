@@ -1,5 +1,5 @@
 CharsetNumber:
-    const_char_ptr: alias
+    const: @char: alias
     return: uint16_t
     run:
         size_t: length 5

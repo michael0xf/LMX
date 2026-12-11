@@ -62,14 +62,14 @@ C99Help_media_jo_gif:
             []char: valueNotation "32"
     ---
     Contracts:
-        ObserveWidth :: (const_char_ptr: input0; short: input1; short: input2; short: input3; int: input4; image\jo_gif\jo_gif_t: nativeResult; return: int)
-        ObserveHeaderBytes :: (const_char_ptr: input0; short: input1; short: input2; short: input3; int: input4; image\jo_gif\jo_gif_t: nativeResult; return: []uint8_t)
-        ObserveHeight :: (const_char_ptr: input0; short: input1; short: input2; short: input3; int: input4; image\jo_gif\jo_gif_t: nativeResult; return: int)
-        ObserveTrailer :: (const_char_ptr: input0; short: input1; short: input2; short: input3; int: input4; image\jo_gif\jo_gif_t: nativeResult; return: uint8_t)
+        ObserveWidth :: (const: @char: input0; short: input1; short: input2; short: input3; int: input4; image\jo_gif\jo_gif_t: nativeResult; return: int)
+        ObserveHeaderBytes :: (const: @char: input0; short: input1; short: input2; short: input3; int: input4; image\jo_gif\jo_gif_t: nativeResult; return: []uint8_t)
+        ObserveHeight :: (const: @char: input0; short: input1; short: input2; short: input3; int: input4; image\jo_gif\jo_gif_t: nativeResult; return: int)
+        ObserveTrailer :: (const: @char: input0; short: input1; short: input2; short: input3; int: input4; image\jo_gif\jo_gif_t: nativeResult; return: uint8_t)
     ---
     Examples:
         usage:
-            const_char_ptr: filename
+            const: @char: filename
             short: width
             short: height
             short: repeat
@@ -106,7 +106,7 @@ C99Help_media_jo_gif:
             []char: resultType "uint8_t"
             []char: expected "59"
         behavior:
-            const_char_ptr: filename
+            const: @char: filename
             short: width
             short: height
             short: repeat
@@ -122,7 +122,7 @@ C99Help_media_jo_gif:
                 @C99Help_media_jo_gif\Contracts\ObserveHeaderBytes: savedHeaderBytes observeHeaderBytes
                 @C99Help_media_jo_gif\Contracts\ObserveHeight: savedHeight observeHeight
                 @C99Help_media_jo_gif\Contracts\ObserveTrailer: savedTrailer observeTrailer
-                const_char_ptr: input00_00 filename
+                const: @char: input00_00 filename
                 short: input00_01 width
                 short: input00_02 height
                 short: input00_03 repeat

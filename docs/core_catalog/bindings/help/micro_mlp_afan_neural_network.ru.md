@@ -62,7 +62,7 @@ ml\afan_neural_network\activation_function(input_x input_func)
 
 **Реализация C:** [neural_network.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-65)
 
-Источник: [neural_network.h:52](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L52)
+Источник: [neural_network.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-52) · [Адаптер LMX: ml.lm2:65](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-65)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -93,7 +93,7 @@ ml\afan_neural_network\activation_function_derivative(input_x input_func)
 
 **Реализация C:** [neural_network.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-82)
 
-Источник: [neural_network.h:53](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L53)
+Источник: [neural_network.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-53) · [Адаптер LMX: ml.lm2:65](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-65)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -115,7 +115,7 @@ void backward_propagation ( NeuralNetwork * network , double * expected_output ,
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`backward_propagation`](../ml.lm2#L157):**
+**Форма вызова [`backward_propagation`](../ml.lm2#L162):**
 
 ```lm2
 ml\afan_neural_network\backward_propagation(input_network input_expected_output input_learning_rate)
@@ -123,7 +123,7 @@ ml\afan_neural_network\backward_propagation(input_network input_expected_output 
 
 **Реализация C:** [neural_network.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-160)
 
-Источник: [neural_network.h:51](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L51)
+Источник: [neural_network.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-51) · [Адаптер LMX: ml.lm2:153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-153)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -162,7 +162,7 @@ ml\afan_neural_network\compute_error(input_output input_expected_output)
 
 **Реализация C:** [neural_network.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-141)
 
-Источник: [neural_network.h:56](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L56)
+Источник: [neural_network.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-56) · [Адаптер LMX: ml.lm2:53](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-53)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -187,7 +187,7 @@ double compute_loss ( double * output , double * expected_output , int length , 
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`compute_loss`](../ml.lm2#L173):**
+**Форма вызова [`compute_loss`](../ml.lm2#L178):**
 
 ```lm2
 ml\afan_neural_network\compute_loss(input_output input_expected_output input_length input_loss_function)
@@ -195,7 +195,7 @@ ml\afan_neural_network\compute_loss(input_output input_expected_output input_len
 
 **Реализация C:** [neural_network.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-99)
 
-Источник: [neural_network.h:54](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L54) · [neural_network.c:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.c#L99)
+Источник: [neural_network.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-54) · [Адаптер LMX: ml.lm2:167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-167) · [neural_network.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-99)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -239,7 +239,7 @@ double: difference observed - reference
 
 **Реализация C:** [neural_network.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-127)
 
-Источник: [neural_network.h:55](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L55)
+Источник: [neural_network.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-55) · [Адаптер LMX: ml.lm2:83](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-83)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -254,7 +254,7 @@ double: difference observed - reference
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `num_layers` | `int` | Полное число слоёв, включая входной и выходной. † |
-| `neurons_per_layer` | `const_int_ptr` | Число нейронов каждого из num_layers слоёв. † |
+| `neurons_per_layer` | `const: @int` | Число нейронов каждого из num_layers слоёв. † |
 | `activation` | `ActivationFunction` | Функция активации вычисляемых выходов нейронов сети. † |
 | `lossFunction` | `LossFunction` | Выбор функции потерь: MSE, перекрёстная энтропия, бинарная перекрёстная энтропия или абсолютная ошибка. † |
 
@@ -274,7 +274,7 @@ ml\afan_neural_network\create_network(input_num_layers input_neurons_per_layer i
 
 **Реализация C:** [neural_network.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-7)
 
-Источник: [neural_network.c:1](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.c#L1) · [neural_network.h:47](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L47)
+Источник: [neural_network.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-1) · [neural_network.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-47) · [Адаптер LMX: ml.lm2:97](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-97)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -287,7 +287,7 @@ ml\afan_neural_network\create_network(input_num_layers input_neurons_per_layer i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `network` | `@NeuralNetwork` | Сеть со слоями нейронов, весами/смещениями, выходами/дельтами и выбранными функциями активации/потерь. † |
-| `input` | `const_double_ptr` | Значения признаков для выходов нейронов входного слоя. † |
+| `input` | `const: @double` | Значения признаков для выходов нейронов входного слоя. † |
 
 ```c
 void forward_propagation ( NeuralNetwork * network , const double * input )
@@ -295,7 +295,7 @@ void forward_propagation ( NeuralNetwork * network , const double * input )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`forward_propagation`](../ml.lm2#L131):**
+**Форма вызова [`forward_propagation`](../ml.lm2#L133):**
 
 ```lm2
 ml\afan_neural_network\forward_propagation(input_network input_input)
@@ -303,7 +303,7 @@ ml\afan_neural_network\forward_propagation(input_network input_input)
 
 **Реализация C:** [neural_network.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-145)
 
-Источник: [neural_network.h:50](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L50)
+Источник: [neural_network.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-50) · [Адаптер LMX: ml.lm2:126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-126)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -352,7 +352,7 @@ void free_network ( NeuralNetwork * network )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`free_network`](../ml.lm2#L182):**
+**Форма вызова [`free_network`](../ml.lm2#L188):**
 
 ```lm2
 ml\afan_neural_network\free_network(input_network)
@@ -360,7 +360,7 @@ ml\afan_neural_network\free_network(input_network)
 
 **Реализация C:** [neural_network.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-188)
 
-Источник: [neural_network.h:48](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L48)
+Источник: [neural_network.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-48) · [Адаптер LMX: ml.lm2:183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-183)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -382,7 +382,7 @@ void initialize_weights ( NeuralNetwork * network , double min , double max )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`initialize_weights`](../ml.lm2#L144):**
+**Форма вызова [`initialize_weights`](../ml.lm2#L148):**
 
 ```lm2
 ml\afan_neural_network\initialize_weights(input_network input_min input_max)
@@ -390,7 +390,7 @@ ml\afan_neural_network\initialize_weights(input_network input_min input_max)
 
 **Реализация C:** [neural_network.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-47)
 
-Источник: [neural_network.h:49](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L49) · [neural_network.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.c#L47)
+Источник: [neural_network.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-49) · [Адаптер LMX: ml.lm2:138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-138) · [neural_network.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-47)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -402,7 +402,7 @@ ml\afan_neural_network\initialize_weights(input_network input_min input_max)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `filename` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `@NeuralNetwork`.
 
@@ -432,7 +432,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [neural_network.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-231)
 
-Источник: [neural_network.h:58](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L58)
+Источник: [neural_network.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-58) · [Адаптер LMX: ml.lm2:43](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-43)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -445,7 +445,7 @@ int: hasAddress address != 0
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `network` | `@NeuralNetwork` | Сеть со слоями нейронов, весами/смещениями, выходами/дельтами и выбранными функциями активации/потерь. † |
-| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `filename` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 ```c
 void save_network ( NeuralNetwork * network , const char * filename )
@@ -453,7 +453,7 @@ void save_network ( NeuralNetwork * network , const char * filename )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`save_network`](../ml.lm2#L120):**
+**Форма вызова [`save_network`](../ml.lm2#L121):**
 
 ```lm2
 ml\afan_neural_network\save_network(input_network input_filename)
@@ -461,6 +461,6 @@ ml\afan_neural_network\save_network(input_network input_filename)
 
 **Реализация C:** [neural_network.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-201)
 
-Источник: [neural_network.h:57](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L57)
+Источник: [neural_network.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-57) · [Адаптер LMX: ml.lm2:114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-114)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: afan_neural_network](https://github.com/afan0918/Neural-Network)

@@ -1,6 +1,6 @@
 ReadGlGetVaryingLocationNV:
     image\gpu\sdl\GLuint: program
-    @image\gpu\sdl\const_GLchar: name
+    const: @image\gpu\sdl\GLchar: name
     return: image\gpu\sdl\GLAPI_GLint_APIENTRY
     run:
         return: image\gpu\sdl\glGetVaryingLocationNV(program name)

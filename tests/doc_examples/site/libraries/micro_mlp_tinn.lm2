@@ -1,7 +1,7 @@
 FixedPrediction:
     ml\tinn\Tinn: network
-    const_float_ptr: inputValues
-    const_float_ptr: target
+    const: @float: inputValues
+    const: @float: target
     return: float
     run:
         float: rate 0.0

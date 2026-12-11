@@ -41,7 +41,7 @@ C99Help_extras_tinyfiledialogs:
     ---
     Examples:
         usage:
-            const_char_ptr: aIntVariableName
+            const: @char: aIntVariableName
             return: int
             run:
                 return: ui\tinyfd_getGlobalInt(aIntVariableName)
@@ -54,10 +54,10 @@ C99Help_extras_tinyfiledialogs:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Reject an unknown integer configuration key."
         behavior:
-            const_char_ptr: aIntVariableName
+            const: @char: aIntVariableName
             return: int
             check:
-                const_char_ptr: input00_00 aIntVariableName
+                const: @char: input00_00 aIntVariableName
                 int: actual00 C99Help_extras_tinyfiledialogs\Examples\usage\run(input00_00)
                 if: actual00 != (-1)
                     return: 0

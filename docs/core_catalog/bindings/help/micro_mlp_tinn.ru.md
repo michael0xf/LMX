@@ -10,8 +10,8 @@
 ```lm2
 FixedPrediction:
     ml\tinn\Tinn: network
-    const_float_ptr: inputValues
-    const_float_ptr: target
+    const: @float: inputValues
+    const: @float: target
     return: float
     run:
         float: rate 0.0
@@ -53,7 +53,7 @@ Tinn xtbuild ( int nips , int nhid , int nops )
 
 **Нативный результат:** `Tinn`.
 
-**Форма вызова [`xtbuild`](../ml.lm2#L7720):**
+**Форма вызова [`xtbuild`](../ml.lm2#L7721):**
 
 ```lm2
 ml\tinn\xtbuild(input_nips input_nhid input_nops)
@@ -61,9 +61,9 @@ ml\tinn\xtbuild(input_nips input_nhid input_nops)
 
 **Реализация C:** [Tinn.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-112)
 
-Источник: [Tinn.h:32](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L32)
+Источник: [Tinn.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-32) · [Адаптер LMX: ml.lm2:7712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7712)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: tinn: xtbuild](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L32)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: Tinn.h:32 (tinn: xtbuild)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-32) · [Адаптер LMX: ml.lm2:7712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7712)
 
 
 <a id="method-capi_d55539903135f7aa"></a>
@@ -81,7 +81,7 @@ void xtfree ( Tinn )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`xtfree`](../ml.lm2#L7696):**
+**Форма вызова [`xtfree`](../ml.lm2#L7697):**
 
 ```lm2
 ml\tinn\xtfree(input_arg1)
@@ -89,9 +89,9 @@ ml\tinn\xtfree(input_arg1)
 
 **Реализация C:** [Tinn.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-161)
 
-Источник: [Tinn.h:38](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L38)
+Источник: [Tinn.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-38) · [Адаптер LMX: ml.lm2:7693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7693)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: tinn: xtfree](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L38)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: Tinn.h:38 (tinn: xtfree)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-38) · [Адаптер LMX: ml.lm2:7693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7693)
 
 
 <a id="method-capi_eca9a9b4dece9642"></a>
@@ -101,7 +101,7 @@ ml\tinn\xtfree(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `path` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `Tinn`.
 
@@ -111,7 +111,7 @@ Tinn xtload ( const char * path )
 
 **Нативный результат:** `Tinn`.
 
-**Форма вызова [`xtload`](../ml.lm2#L7706):**
+**Форма вызова [`xtload`](../ml.lm2#L7707):**
 
 ```lm2
 ml\tinn\xtload(input_path)
@@ -119,9 +119,9 @@ ml\tinn\xtload(input_path)
 
 **Реализация C:** [Tinn.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-143)
 
-Источник: [Tinn.h:36](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L36)
+Источник: [Tinn.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:7702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7702)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: tinn: xtload](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L36)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: Tinn.h:36 (tinn: xtload)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:7702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7702)
 
 
 <a id="method-capi_443aee4db27f1894"></a>
@@ -132,7 +132,7 @@ ml\tinn\xtload(input_path)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `Tinn` | Значение сети Tinn с массивами весов/смещений, буферами скрытого/выходного слоёв и размерами слоёв. † |
-| `in` | `const_float_ptr` | Массив входных признаков одного примера. † |
+| `in` | `const: @float` | Массив входных признаков одного примера. † |
 
 **Тип результата LMX:** `@float`.
 
@@ -142,7 +142,7 @@ float * xtpredict ( Tinn , const float * in )
 
 **Нативный результат:** `float *`.
 
-**Форма вызова [`xtpredict`](../ml.lm2#L7743):**
+**Форма вызова [`xtpredict`](../ml.lm2#L7744):**
 
 ```lm2
 ml\tinn\xtpredict(input_arg1 input_in)
@@ -150,9 +150,9 @@ ml\tinn\xtpredict(input_arg1 input_in)
 
 **Реализация C:** [Tinn.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-97)
 
-Источник: [Tinn.h:28](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L28)
+Источник: [Tinn.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-28) · [Адаптер LMX: ml.lm2:7737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7737)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: tinn: xtpredict](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L28)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: Tinn.h:28 (tinn: xtpredict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-28) · [Адаптер LMX: ml.lm2:7737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7737)
 
 <a id="scenario-more_science_two_stage_sigmoid"></a>
 **Два последовательных сигмоидных нейрона**
@@ -174,7 +174,7 @@ TwoStageSigmoid:
         net\b[0] := 0
         net\b[1] := -1
         [1]float: input [2]
-        const_float_ptr: out ml\xtpredict(net @input[0])
+        const: @float: out ml\xtpredict(net @input[0])
         double: hidden 1 / (1 + math\exp(-1.0))
         double: expected 1 / (1 + math\exp(-(2 * hidden - 1)))
         Standard\assert(math\fabs(net\h[0] - hidden) < 1e-6)
@@ -198,8 +198,8 @@ TwoStageSigmoid:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `const_float_ptr` | Массив float, элементы которого печатаются. † |
-| `size` | `const_int` | Число выводимых элементов float. † |
+| `arr` | `const: @float` | Массив float, элементы которого печатаются. † |
+| `size` | `const: int` | Число выводимых элементов float. † |
 
 ```c
 void xtprint ( const float * arr , const int size )
@@ -207,7 +207,7 @@ void xtprint ( const float * arr , const int size )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`xtprint`](../ml.lm2#L7771):**
+**Форма вызова [`xtprint`](../ml.lm2#L7772):**
 
 ```lm2
 ml\tinn\xtprint(input_arr input_size)
@@ -215,9 +215,9 @@ ml\tinn\xtprint(input_arr input_size)
 
 **Реализация C:** [Tinn.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-170)
 
-Источник: [Tinn.c:169](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.c#L169) · [Tinn.h:40](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L40)
+Источник: [Tinn.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-169) · [Tinn.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-40) · [Адаптер LMX: ml.lm2:7765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7765)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: tinn: xtprint](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L40)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: Tinn.h:40 (tinn: xtprint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-40) · [Адаптер LMX: ml.lm2:7765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7765)
 
 
 <a id="method-capi_9fbc28e9544b86e3"></a>
@@ -228,7 +228,7 @@ ml\tinn\xtprint(input_arr input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `Tinn` | Значение сети Tinn с массивами весов/смещений, буферами скрытого/выходного слоёв и размерами слоёв. † |
-| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `path` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 ```c
 void xtsave ( Tinn , const char * path )
@@ -236,7 +236,7 @@ void xtsave ( Tinn , const char * path )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`xtsave`](../ml.lm2#L7731):**
+**Форма вызова [`xtsave`](../ml.lm2#L7732):**
 
 ```lm2
 ml\tinn\xtsave(input_arg1 input_path)
@@ -244,9 +244,9 @@ ml\tinn\xtsave(input_arg1 input_path)
 
 **Реализация C:** [Tinn.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-131)
 
-Источник: [Tinn.h:34](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L34)
+Источник: [Tinn.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-34) · [Адаптер LMX: ml.lm2:7726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7726)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: tinn: xtsave](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L34)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: Tinn.h:34 (tinn: xtsave)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-34) · [Адаптер LMX: ml.lm2:7726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7726)
 
 
 <a id="method-capi_4fb2d4d5251fa733"></a>
@@ -257,8 +257,8 @@ ml\tinn\xtsave(input_arg1 input_path)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `Tinn` | Значение сети Tinn с массивами весов/смещений, буферами скрытого/выходного слоёв и размерами слоёв. † |
-| `in` | `const_float_ptr` | Массив входных признаков одного примера. † |
-| `tg` | `const_float_ptr` | Массив целевых выходов для вычисления ошибки обучения. † |
+| `in` | `const: @float` | Массив входных признаков одного примера. † |
+| `tg` | `const: @float` | Массив целевых выходов для вычисления ошибки обучения. † |
 | `rate` | `float` | Скорость обучения, масштабирующая обновление весов. † |
 
 **Тип результата LMX:** `float`.
@@ -269,7 +269,7 @@ float xttrain ( Tinn , const float * in , const float * tg , float rate )
 
 **Нативный результат:** `float`.
 
-**Форма вызова [`xttrain`](../ml.lm2#L7759):**
+**Форма вызова [`xttrain`](../ml.lm2#L7760):**
 
 ```lm2
 ml\tinn\xttrain(input_arg1 input_in input_tg input_rate)
@@ -277,6 +277,6 @@ ml\tinn\xttrain(input_arg1 input_in input_tg input_rate)
 
 **Реализация C:** [Tinn.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-104)
 
-Источник: [Tinn.h:30](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L30)
+Источник: [Tinn.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-30) · [Адаптер LMX: ml.lm2:7749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7749)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Метод обратного распространения ошибки](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%BE%D0%B3%D0%BE_%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F_%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: tinn: xttrain](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb19980f40dc60de6/Tinn.h#L30)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Метод обратного распространения ошибки](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%BE%D0%B3%D0%BE_%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F_%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: Tinn.h:30 (tinn: xttrain)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-30) · [Адаптер LMX: ml.lm2:7749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7749)

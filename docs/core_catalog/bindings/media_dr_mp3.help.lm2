@@ -55,12 +55,12 @@ C99Help_media_dr_mp3:
             []char: meaning "Writable drmp3dec_frame_info initialized to a sentinel state."
     ---
     Contracts:
-        ObserveDetectedLayer :: (@audio\dr_mp3\drmp3dec: input0; @audio\dr_mp3\const_drmp3_uint8: input1; int: input2; @: input3; @audio\dr_mp3\drmp3dec_frame_info: input4; int: nativeResult; return: int)
+        ObserveDetectedLayer :: (@audio\dr_mp3\drmp3dec: input0; const: @audio\dr_mp3\drmp3_uint8: input1; int: input2; @: input3; @audio\dr_mp3\drmp3dec_frame_info: input4; int: nativeResult; return: int)
     ---
     Examples:
         usage:
             @audio\dr_mp3\drmp3dec: dec
-            @audio\dr_mp3\const_drmp3_uint8: mp3
+            const: @audio\dr_mp3\drmp3_uint8: mp3
             int: mp3_bytes
             @: pcm
             @audio\dr_mp3\drmp3dec_frame_info: info
@@ -82,7 +82,7 @@ C99Help_media_dr_mp3:
             []char: expected "0"
         behavior:
             @audio\dr_mp3\drmp3dec: dec
-            @audio\dr_mp3\const_drmp3_uint8: mp3
+            const: @audio\dr_mp3\drmp3_uint8: mp3
             int: mp3_bytes
             @: pcm
             @audio\dr_mp3\drmp3dec_frame_info: info
@@ -92,7 +92,7 @@ C99Help_media_dr_mp3:
                 throws: copy(@observeDetectedLayer\throws)
                 @C99Help_media_dr_mp3\Contracts\ObserveDetectedLayer: savedDetectedLayer observeDetectedLayer
                 @audio\dr_mp3\drmp3dec: input00_00 dec
-                @audio\dr_mp3\const_drmp3_uint8: input00_01 mp3
+                const: @audio\dr_mp3\drmp3_uint8: input00_01 mp3
                 int: input00_02 mp3_bytes
                 @: input00_03 pcm
                 @audio\dr_mp3\drmp3dec_frame_info: input00_04 info

@@ -11,7 +11,7 @@
 FixedCssValue:
     return: document\css\libcss\css_fixed
     run:
-        const_int: whole 2
+        const: int: whole 2
         return: document\css\libcss\css_int_to_fixed(whole)
 ```
 
@@ -44,8 +44,8 @@ FixedCssValue:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `const_css_fixed` | Левый операнд с фиксированной точкой для сложения. † |
-| `y` | `const_css_fixed` | Правый операнд с фиксированной точкой для сложения. † |
+| `x` | `const: css_fixed` | Левый операнд с фиксированной точкой для сложения. † |
+| `y` | `const: css_fixed` | Правый операнд с фиксированной точкой для сложения. † |
 
 **Тип результата LMX:** `css_fixed`.
 
@@ -55,15 +55,15 @@ static inline css_fixed css_add_fixed ( const css_fixed x , const css_fixed y )
 
 **Нативный результат:** `css_fixed`.
 
-**Форма вызова [`css_add_fixed`](../document.lm2#L24371):**
+**Форма вызова [`css_add_fixed`](../document.lm2#L24455):**
 
 ```lm2
 document\css\libcss\css_add_fixed(input_x input_y)
 ```
 
-**Реализация в заголовке:** [fpmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-29)
+**Реализация в заголовке:** [fpmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-29) · [Адаптер LMX: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24448)
 
-Источник: [fpmath.h:29](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L29)
+Источник: [fpmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-29) · [Адаптер LMX: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24448)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -75,7 +75,7 @@ document\css\libcss\css_add_fixed(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -85,7 +85,7 @@ uint8_t css_computed_align_content ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_align_content`](../document.lm2#L25719):**
+**Форма вызова [`css_computed_align_content`](../document.lm2#L25831):**
 
 ```lm2
 document\css\libcss\css_computed_align_content(input_style)
@@ -93,9 +93,9 @@ document\css\libcss\css_computed_align_content(input_style)
 
 **Реализация C:** [computed.c:1200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1200)
 
-Источник: [computed.h:496](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L496)
+Источник: [computed.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-496) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_align_content](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L496)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:496 (libcss: css_computed_align_content)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-496) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_a8fde3542ff7b2c5"></a>
@@ -105,7 +105,7 @@ document\css\libcss\css_computed_align_content(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -115,7 +115,7 @@ uint8_t css_computed_align_items ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_align_items`](../document.lm2#L25724):**
+**Форма вызова [`css_computed_align_items`](../document.lm2#L25836):**
 
 ```lm2
 document\css\libcss\css_computed_align_items(input_style)
@@ -123,9 +123,9 @@ document\css\libcss\css_computed_align_items(input_style)
 
 **Реализация C:** [computed.c:1205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1205)
 
-Источник: [computed.h:499](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L499)
+Источник: [computed.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-499) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_align_items](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L499)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:499 (libcss: css_computed_align_items)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-499) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_c6be7d348fd6cbec"></a>
@@ -135,7 +135,7 @@ document\css\libcss\css_computed_align_items(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -145,7 +145,7 @@ uint8_t css_computed_align_self ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_align_self`](../document.lm2#L25729):**
+**Форма вызова [`css_computed_align_self`](../document.lm2#L25841):**
 
 ```lm2
 document\css\libcss\css_computed_align_self(input_style)
@@ -153,9 +153,9 @@ document\css\libcss\css_computed_align_self(input_style)
 
 **Реализация C:** [computed.c:1210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1210)
 
-Источник: [computed.h:502](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L502)
+Источник: [computed.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-502) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_align_self](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L502)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:502 (libcss: css_computed_align_self)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-502) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_ff8701bf1d5f9499"></a>
@@ -165,7 +165,7 @@ document\css\libcss\css_computed_align_self(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -175,7 +175,7 @@ uint8_t css_computed_background_attachment ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_background_attachment`](../document.lm2#L25734):**
+**Форма вызова [`css_computed_background_attachment`](../document.lm2#L25846):**
 
 ```lm2
 document\css\libcss\css_computed_background_attachment(input_style)
@@ -183,9 +183,9 @@ document\css\libcss\css_computed_background_attachment(input_style)
 
 **Реализация C:** [computed.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-724)
 
-Источник: [computed.h:262](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L262)
+Источник: [computed.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-262) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_background_attachment](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L262)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:262 (libcss: css_computed_background_attachment)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-262) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_5f8197c9547d4fe0"></a>
@@ -195,7 +195,7 @@ document\css\libcss\css_computed_background_attachment(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `color` | `@css_color` | Принимает вычисленное значение цвета CSS-свойства «background-color». † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -206,7 +206,7 @@ uint8_t css_computed_background_color ( const css_computed_style * style , css_c
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_background_color`](../document.lm2#L24802):**
+**Форма вызова [`css_computed_background_color`](../document.lm2#L24877):**
 
 ```lm2
 document\css\libcss\css_computed_background_color(input_style input_color)
@@ -214,9 +214,9 @@ document\css\libcss\css_computed_background_color(input_style input_color)
 
 **Реализация C:** [computed.c:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-688)
 
-Источник: [computed.h:238](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L238)
+Источник: [computed.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-238) · [Адаптер LMX: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24870)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_background_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L238)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:238 (libcss: css_computed_background_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-238) · [Адаптер LMX: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24870)
 
 
 <a id="method-capi_1d46a1f8f2615577"></a>
@@ -226,7 +226,7 @@ document\css\libcss\css_computed_background_color(input_style input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `url` | `@@lwc_string` | Принимает URL изображения, сохранённый в вычисленном свойстве CSS. † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -237,7 +237,7 @@ uint8_t css_computed_background_image ( const css_computed_style * style , lwc_s
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_background_image`](../document.lm2#L25279):**
+**Форма вызова [`css_computed_background_image`](../document.lm2#L25388):**
 
 ```lm2
 document\css\libcss\css_computed_background_image(input_style input_url)
@@ -245,9 +245,9 @@ document\css\libcss\css_computed_background_image(input_style input_url)
 
 **Реализация C:** [computed.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-448)
 
-Источник: [computed.h:179](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L179)
+Источник: [computed.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-179) · [Адаптер LMX: document.lm2:25381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25381)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_background_image](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L179)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:179 (libcss: css_computed_background_image)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-179) · [Адаптер LMX: document.lm2:25381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25381)
 
 
 <a id="method-capi_0c042d9d479727f9"></a>
@@ -257,7 +257,7 @@ document\css\libcss\css_computed_background_image(input_style input_url)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `hlength` | `@css_fixed` | Принимает числовую величину горизонтальной составляющей вычисленного CSS-свойства «background-position»; единица измерения выдаётся отдельно. † |
 | `hunit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «background-position». † |
 | `vlength` | `@css_fixed` | Принимает числовую величину вертикальной составляющей вычисленного CSS-свойства «background-position»; единица измерения выдаётся отдельно. † |
@@ -271,7 +271,7 @@ uint8_t css_computed_background_position ( const css_computed_style * style , cs
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_background_position`](../document.lm2#L25172):**
+**Форма вызова [`css_computed_background_position`](../document.lm2#L25276):**
 
 ```lm2
 document\css\libcss\css_computed_background_position(input_style input_hlength input_hunit input_vlength input_vunit)
@@ -279,9 +279,9 @@ document\css\libcss\css_computed_background_position(input_style input_hlength i
 
 **Реализация C:** [computed.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-965)
 
-Источник: [computed.h:380](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L380)
+Источник: [computed.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-380) · [Адаптер LMX: document.lm2:25261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25261)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_background_position](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L380)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:380 (libcss: css_computed_background_position)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-380) · [Адаптер LMX: document.lm2:25261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25261)
 
 
 <a id="method-capi_6f14260b77dd80e3"></a>
@@ -291,7 +291,7 @@ document\css\libcss\css_computed_background_position(input_style input_hlength i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -301,7 +301,7 @@ uint8_t css_computed_background_repeat ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_background_repeat`](../document.lm2#L25739):**
+**Форма вызова [`css_computed_background_repeat`](../document.lm2#L25851):**
 
 ```lm2
 document\css\libcss\css_computed_background_repeat(input_style)
@@ -309,9 +309,9 @@ document\css\libcss\css_computed_background_repeat(input_style)
 
 **Реализация C:** [computed.c:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-882)
 
-Источник: [computed.h:327](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L327)
+Источник: [computed.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-327) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_background_repeat](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L327)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:327 (libcss: css_computed_background_repeat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-327) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_b268fa4c85a36298"></a>
@@ -321,7 +321,7 @@ document\css\libcss\css_computed_background_repeat(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `color` | `@css_color` | Принимает вычисленное значение цвета CSS-свойства «border-bottom-color». † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -332,7 +332,7 @@ uint8_t css_computed_border_bottom_color ( const css_computed_style * style , cs
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_bottom_color`](../document.lm2#L24808):**
+**Форма вызова [`css_computed_border_bottom_color`](../document.lm2#L24883):**
 
 ```lm2
 document\css\libcss\css_computed_border_bottom_color(input_style input_color)
@@ -340,9 +340,9 @@ document\css\libcss\css_computed_border_bottom_color(input_style input_color)
 
 **Реализация C:** [computed.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-659)
 
-Источник: [computed.h:219](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L219)
+Источник: [computed.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-219) · [Адаптер LMX: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24870)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_border_bottom_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L219)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:219 (libcss: css_computed_border_bottom_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-219) · [Адаптер LMX: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24870)
 
 
 <a id="method-capi_ff7c95481ed2e994"></a>
@@ -352,7 +352,7 @@ document\css\libcss\css_computed_border_bottom_color(input_style input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -362,7 +362,7 @@ uint8_t css_computed_border_bottom_style ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_bottom_style`](../document.lm2#L25744):**
+**Форма вызова [`css_computed_border_bottom_style`](../document.lm2#L25856):**
 
 ```lm2
 document\css\libcss\css_computed_border_bottom_style(input_style)
@@ -370,9 +370,9 @@ document\css\libcss\css_computed_border_bottom_style(input_style)
 
 **Реализация C:** [computed.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1123)
 
-Источник: [computed.h:449](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L449)
+Источник: [computed.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-449) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_border_bottom_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L449)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:449 (libcss: css_computed_border_bottom_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-449) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_3d86e28379dbba51"></a>
@@ -382,7 +382,7 @@ document\css\libcss\css_computed_border_bottom_style(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «border-bottom-width»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «border-bottom-width». † |
 
@@ -394,7 +394,7 @@ uint8_t css_computed_border_bottom_width ( const css_computed_style * style , cs
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_bottom_width`](../document.lm2#L24921):**
+**Форма вызова [`css_computed_border_bottom_width`](../document.lm2#L24997):**
 
 ```lm2
 document\css\libcss\css_computed_border_bottom_width(input_style input_length input_unit)
@@ -402,9 +402,9 @@ document\css\libcss\css_computed_border_bottom_width(input_style input_length in
 
 **Реализация C:** [computed.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-436)
 
-Источник: [computed.h:171](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L171)
+Источник: [computed.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-171) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_border_bottom_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L171)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:171 (libcss: css_computed_border_bottom_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-171) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_f1ab169b2c491612"></a>
@@ -414,7 +414,7 @@ document\css\libcss\css_computed_border_bottom_width(input_style input_length in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -424,7 +424,7 @@ uint8_t css_computed_border_collapse ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_collapse`](../document.lm2#L25749):**
+**Форма вызова [`css_computed_border_collapse`](../document.lm2#L25861):**
 
 ```lm2
 document\css\libcss\css_computed_border_collapse(input_style)
@@ -432,9 +432,9 @@ document\css\libcss\css_computed_border_collapse(input_style)
 
 **Реализация C:** [computed.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-729)
 
-Источник: [computed.h:265](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L265)
+Источник: [computed.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-265) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_border_collapse](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L265)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:265 (libcss: css_computed_border_collapse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-265) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_bd9814eeea6c655a"></a>
@@ -444,7 +444,7 @@ document\css\libcss\css_computed_border_collapse(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `color` | `@css_color` | Принимает вычисленное значение цвета CSS-свойства «border-left-color». † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -455,7 +455,7 @@ uint8_t css_computed_border_left_color ( const css_computed_style * style , css_
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_left_color`](../document.lm2#L24814):**
+**Форма вызова [`css_computed_border_left_color`](../document.lm2#L24889):**
 
 ```lm2
 document\css\libcss\css_computed_border_left_color(input_style input_color)
@@ -463,9 +463,9 @@ document\css\libcss\css_computed_border_left_color(input_style input_color)
 
 **Реализация C:** [computed.c:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-665)
 
-Источник: [computed.h:223](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L223)
+Источник: [computed.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-223) · [Адаптер LMX: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24870)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_border_left_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L223)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:223 (libcss: css_computed_border_left_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-223) · [Адаптер LMX: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24870)
 
 
 <a id="method-capi_7c4b48a30bf906b8"></a>
@@ -475,7 +475,7 @@ document\css\libcss\css_computed_border_left_color(input_style input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -485,7 +485,7 @@ uint8_t css_computed_border_left_style ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_left_style`](../document.lm2#L25754):**
+**Форма вызова [`css_computed_border_left_style`](../document.lm2#L25866):**
 
 ```lm2
 document\css\libcss\css_computed_border_left_style(input_style)
@@ -493,9 +493,9 @@ document\css\libcss\css_computed_border_left_style(input_style)
 
 **Реализация C:** [computed.c:1128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1128)
 
-Источник: [computed.h:452](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L452)
+Источник: [computed.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-452) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_border_left_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L452)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:452 (libcss: css_computed_border_left_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-452) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_7686248e1008f84b"></a>
@@ -505,7 +505,7 @@ document\css\libcss\css_computed_border_left_style(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «border-left-width»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «border-left-width». † |
 
@@ -517,7 +517,7 @@ uint8_t css_computed_border_left_width ( const css_computed_style * style , css_
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_left_width`](../document.lm2#L24928):**
+**Форма вызова [`css_computed_border_left_width`](../document.lm2#L25005):**
 
 ```lm2
 document\css\libcss\css_computed_border_left_width(input_style input_length input_unit)
@@ -525,9 +525,9 @@ document\css\libcss\css_computed_border_left_width(input_style input_length inpu
 
 **Реализация C:** [computed.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-442)
 
-Источник: [computed.h:175](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L175)
+Источник: [computed.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-175) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_border_left_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L175)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:175 (libcss: css_computed_border_left_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-175) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_3de720b500d46295"></a>
@@ -537,7 +537,7 @@ document\css\libcss\css_computed_border_left_width(input_style input_length inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `color` | `@css_color` | Принимает вычисленное значение цвета CSS-свойства «border-right-color». † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -548,7 +548,7 @@ uint8_t css_computed_border_right_color ( const css_computed_style * style , css
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_right_color`](../document.lm2#L24820):**
+**Форма вызова [`css_computed_border_right_color`](../document.lm2#L24895):**
 
 ```lm2
 document\css\libcss\css_computed_border_right_color(input_style input_color)
@@ -556,9 +556,9 @@ document\css\libcss\css_computed_border_right_color(input_style input_color)
 
 **Реализация C:** [computed.c:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-653)
 
-Источник: [computed.h:215](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L215)
+Источник: [computed.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-215) · [Адаптер LMX: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24870)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_border_right_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L215)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:215 (libcss: css_computed_border_right_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-215) · [Адаптер LMX: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24870)
 
 
 <a id="method-capi_e5a624529e0d35da"></a>
@@ -568,7 +568,7 @@ document\css\libcss\css_computed_border_right_color(input_style input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -578,7 +578,7 @@ uint8_t css_computed_border_right_style ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_right_style`](../document.lm2#L25759):**
+**Форма вызова [`css_computed_border_right_style`](../document.lm2#L25871):**
 
 ```lm2
 document\css\libcss\css_computed_border_right_style(input_style)
@@ -586,9 +586,9 @@ document\css\libcss\css_computed_border_right_style(input_style)
 
 **Реализация C:** [computed.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1118)
 
-Источник: [computed.h:446](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L446)
+Источник: [computed.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-446) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_border_right_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L446)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:446 (libcss: css_computed_border_right_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-446) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_87179eb7351cd6b1"></a>
@@ -598,7 +598,7 @@ document\css\libcss\css_computed_border_right_style(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «border-right-width»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «border-right-width». † |
 
@@ -610,7 +610,7 @@ uint8_t css_computed_border_right_width ( const css_computed_style * style , css
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_right_width`](../document.lm2#L24935):**
+**Форма вызова [`css_computed_border_right_width`](../document.lm2#L25013):**
 
 ```lm2
 document\css\libcss\css_computed_border_right_width(input_style input_length input_unit)
@@ -618,9 +618,9 @@ document\css\libcss\css_computed_border_right_width(input_style input_length inp
 
 **Реализация C:** [computed.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-430)
 
-Источник: [computed.h:167](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L167)
+Источник: [computed.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-167) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_border_right_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L167)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:167 (libcss: css_computed_border_right_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-167) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_8614575738748f5b"></a>
@@ -630,7 +630,7 @@ document\css\libcss\css_computed_border_right_width(input_style input_length inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `hlength` | `@css_fixed` | Принимает числовую величину горизонтальной составляющей вычисленного CSS-свойства «border-spacing»; единица измерения выдаётся отдельно. † |
 | `hunit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «border-spacing». † |
 | `vlength` | `@css_fixed` | Принимает числовую величину вертикальной составляющей вычисленного CSS-свойства «border-spacing»; единица измерения выдаётся отдельно. † |
@@ -644,7 +644,7 @@ uint8_t css_computed_border_spacing ( const css_computed_style * style , css_fix
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_spacing`](../document.lm2#L25181):**
+**Форма вызова [`css_computed_border_spacing`](../document.lm2#L25287):**
 
 ```lm2
 document\css\libcss\css_computed_border_spacing(input_style input_hlength input_hunit input_vlength input_vunit)
@@ -652,9 +652,9 @@ document\css\libcss\css_computed_border_spacing(input_style input_hlength input_
 
 **Реализация C:** [computed.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-364)
 
-Источник: [computed.h:126](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L126)
+Источник: [computed.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-126) · [Адаптер LMX: document.lm2:25261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25261)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_border_spacing](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L126)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:126 (libcss: css_computed_border_spacing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-126) · [Адаптер LMX: document.lm2:25261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25261)
 
 
 <a id="method-capi_907c27bafcd5e22a"></a>
@@ -664,7 +664,7 @@ document\css\libcss\css_computed_border_spacing(input_style input_hlength input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `color` | `@css_color` | Принимает вычисленное значение цвета CSS-свойства «border-top-color». † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -675,7 +675,7 @@ uint8_t css_computed_border_top_color ( const css_computed_style * style , css_c
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_top_color`](../document.lm2#L24826):**
+**Форма вызова [`css_computed_border_top_color`](../document.lm2#L24901):**
 
 ```lm2
 document\css\libcss\css_computed_border_top_color(input_style input_color)
@@ -683,9 +683,9 @@ document\css\libcss\css_computed_border_top_color(input_style input_color)
 
 **Реализация C:** [computed.c:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-647)
 
-Источник: [computed.h:211](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L211)
+Источник: [computed.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-211) · [Адаптер LMX: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24870)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_border_top_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L211)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:211 (libcss: css_computed_border_top_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-211) · [Адаптер LMX: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24870)
 
 
 <a id="method-capi_fb978c63ada390a3"></a>
@@ -695,7 +695,7 @@ document\css\libcss\css_computed_border_top_color(input_style input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -705,7 +705,7 @@ uint8_t css_computed_border_top_style ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_top_style`](../document.lm2#L25764):**
+**Форма вызова [`css_computed_border_top_style`](../document.lm2#L25876):**
 
 ```lm2
 document\css\libcss\css_computed_border_top_style(input_style)
@@ -713,9 +713,9 @@ document\css\libcss\css_computed_border_top_style(input_style)
 
 **Реализация C:** [computed.c:1113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1113)
 
-Источник: [computed.h:443](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L443)
+Источник: [computed.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-443) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_border_top_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L443)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:443 (libcss: css_computed_border_top_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-443) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_d9c0a2fd9a8f56e2"></a>
@@ -725,7 +725,7 @@ document\css\libcss\css_computed_border_top_style(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «border-top-width»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «border-top-width». † |
 
@@ -737,7 +737,7 @@ uint8_t css_computed_border_top_width ( const css_computed_style * style , css_f
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_border_top_width`](../document.lm2#L24942):**
+**Форма вызова [`css_computed_border_top_width`](../document.lm2#L25021):**
 
 ```lm2
 document\css\libcss\css_computed_border_top_width(input_style input_length input_unit)
@@ -745,9 +745,9 @@ document\css\libcss\css_computed_border_top_width(input_style input_length input
 
 **Реализация C:** [computed.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-424)
 
-Источник: [computed.h:163](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L163)
+Источник: [computed.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-163) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_border_top_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L163)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:163 (libcss: css_computed_border_top_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-163) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_4b8122c60dbd7531"></a>
@@ -757,7 +757,7 @@ document\css\libcss\css_computed_border_top_width(input_style input_length input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «bottom»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «bottom». † |
 
@@ -769,7 +769,7 @@ uint8_t css_computed_bottom ( const css_computed_style * style , css_fixed * len
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_bottom`](../document.lm2#L24949):**
+**Форма вызова [`css_computed_bottom`](../document.lm2#L25028):**
 
 ```lm2
 document\css\libcss\css_computed_bottom(input_style input_length input_unit)
@@ -777,9 +777,9 @@ document\css\libcss\css_computed_bottom(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-560)
 
-Источник: [computed.h:203](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L203)
+Источник: [computed.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-203) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_bottom](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L203)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:203 (libcss: css_computed_bottom)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-203) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_3ba6ba5a12f344b9"></a>
@@ -789,7 +789,7 @@ document\css\libcss\css_computed_bottom(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -799,7 +799,7 @@ uint8_t css_computed_box_sizing ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_box_sizing`](../document.lm2#L25769):**
+**Форма вызова [`css_computed_box_sizing`](../document.lm2#L25881):**
 
 ```lm2
 document\css\libcss\css_computed_box_sizing(input_style)
@@ -807,9 +807,9 @@ document\css\libcss\css_computed_box_sizing(input_style)
 
 **Реализация C:** [computed.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-671)
 
-Источник: [computed.h:227](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L227)
+Источник: [computed.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-227) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_box_sizing](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L227)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:227 (libcss: css_computed_box_sizing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-227) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_939a37f458ac393b"></a>
@@ -819,7 +819,7 @@ document\css\libcss\css_computed_box_sizing(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -829,7 +829,7 @@ uint8_t css_computed_break_after ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_break_after`](../document.lm2#L25774):**
+**Форма вызова [`css_computed_break_after`](../document.lm2#L25886):**
 
 ```lm2
 document\css\libcss\css_computed_break_after(input_style)
@@ -837,9 +837,9 @@ document\css\libcss\css_computed_break_after(input_style)
 
 **Реализация C:** [computed.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-972)
 
-Источник: [computed.h:385](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L385)
+Источник: [computed.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-385) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_break_after](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L385)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:385 (libcss: css_computed_break_after)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-385) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_e3a8cdddc8394cea"></a>
@@ -849,7 +849,7 @@ document\css\libcss\css_computed_break_after(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -859,7 +859,7 @@ uint8_t css_computed_break_before ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_break_before`](../document.lm2#L25779):**
+**Форма вызова [`css_computed_break_before`](../document.lm2#L25891):**
 
 ```lm2
 document\css\libcss\css_computed_break_before(input_style)
@@ -867,9 +867,9 @@ document\css\libcss\css_computed_break_before(input_style)
 
 **Реализация C:** [computed.c:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-977)
 
-Источник: [computed.h:388](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L388)
+Источник: [computed.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-388) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_break_before](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L388)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:388 (libcss: css_computed_break_before)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-388) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_b7198fe807ac25b6"></a>
@@ -879,7 +879,7 @@ document\css\libcss\css_computed_break_before(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -889,7 +889,7 @@ uint8_t css_computed_break_inside ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_break_inside`](../document.lm2#L25784):**
+**Форма вызова [`css_computed_break_inside`](../document.lm2#L25896):**
 
 ```lm2
 document\css\libcss\css_computed_break_inside(input_style)
@@ -897,9 +897,9 @@ document\css\libcss\css_computed_break_inside(input_style)
 
 **Реализация C:** [computed.c:982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-982)
 
-Источник: [computed.h:391](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L391)
+Источник: [computed.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-391) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_break_inside](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L391)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:391 (libcss: css_computed_break_inside)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-391) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_2626f68cec4561a0"></a>
@@ -909,7 +909,7 @@ document\css\libcss\css_computed_break_inside(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -919,7 +919,7 @@ uint8_t css_computed_caption_side ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_caption_side`](../document.lm2#L25789):**
+**Форма вызова [`css_computed_caption_side`](../document.lm2#L25901):**
 
 ```lm2
 document\css\libcss\css_computed_caption_side(input_style)
@@ -927,9 +927,9 @@ document\css\libcss\css_computed_caption_side(input_style)
 
 **Реализация C:** [computed.c:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-734)
 
-Источник: [computed.h:268](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L268)
+Источник: [computed.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-268) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_caption_side](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L268)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:268 (libcss: css_computed_caption_side)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-268) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_bcdcad5b71b006f5"></a>
@@ -939,7 +939,7 @@ document\css\libcss\css_computed_caption_side(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -949,7 +949,7 @@ uint8_t css_computed_clear ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_clear`](../document.lm2#L25794):**
+**Форма вызова [`css_computed_clear`](../document.lm2#L25906):**
 
 ```lm2
 document\css\libcss\css_computed_clear(input_style)
@@ -957,9 +957,9 @@ document\css\libcss\css_computed_clear(input_style)
 
 **Реализация C:** [computed.c:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-887)
 
-Источник: [computed.h:330](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L330)
+Источник: [computed.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-330) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_clear](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L330)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:330 (libcss: css_computed_clear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-330) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_45910c35c48ad55a"></a>
@@ -969,7 +969,7 @@ document\css\libcss\css_computed_clear(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `rect` | `@css_computed_clip_rect` | Принимает стороны прямоугольника отсечения, их единицы и признаки автоматических значений. † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -980,7 +980,7 @@ uint8_t css_computed_clip ( const css_computed_style * style , css_computed_clip
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_clip`](../document.lm2#L24856):**
+**Форма вызова [`css_computed_clip`](../document.lm2#L24931):**
 
 ```lm2
 document\css\libcss\css_computed_clip(input_style input_rect)
@@ -988,9 +988,9 @@ document\css\libcss\css_computed_clip(input_style input_rect)
 
 **Реализация C:** [computed.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-400)
 
-Источник: [computed.h:147](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L147)
+Источник: [computed.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-147) · [Адаптер LMX: document.lm2:24924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24924)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_clip](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L147)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:147 (libcss: css_computed_clip)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-147) · [Адаптер LMX: document.lm2:24924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24924)
 
 
 <a id="method-capi_077db7f2875e6d82"></a>
@@ -1000,7 +1000,7 @@ document\css\libcss\css_computed_clip(input_style input_rect)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `color` | `@css_color` | Принимает вычисленное значение цвета CSS-свойства «color». † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -1011,7 +1011,7 @@ uint8_t css_computed_color ( const css_computed_style * style , css_color * colo
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_color`](../document.lm2#L24832):**
+**Форма вызова [`css_computed_color`](../document.lm2#L24907):**
 
 ```lm2
 document\css\libcss\css_computed_color(input_style input_color)
@@ -1019,9 +1019,9 @@ document\css\libcss\css_computed_color(input_style input_color)
 
 **Реализация C:** [computed.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-454)
 
-Источник: [computed.h:183](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L183)
+Источник: [computed.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-183) · [Адаптер LMX: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24870)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L183)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:183 (libcss: css_computed_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-183) · [Адаптер LMX: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24870)
 
 
 <a id="method-capi_555951df40efa7cf"></a>
@@ -1031,7 +1031,7 @@ document\css\libcss\css_computed_color(input_style input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `column_count` | `@int32_t` | Принимает числовое значение вычисленного CSS-свойства «column-count». † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -1042,7 +1042,7 @@ uint8_t css_computed_column_count ( const css_computed_style * style , int32_t *
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_count`](../document.lm2#L25193):**
+**Форма вызова [`css_computed_column_count`](../document.lm2#L25299):**
 
 ```lm2
 document\css\libcss\css_computed_column_count(input_style input_column_count)
@@ -1050,9 +1050,9 @@ document\css\libcss\css_computed_column_count(input_style input_column_count)
 
 **Реализация C:** [computed.c:987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-987)
 
-Источник: [computed.h:394](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L394)
+Источник: [computed.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-394) · [Адаптер LMX: document.lm2:25292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25292)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_column_count](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L394)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:394 (libcss: css_computed_column_count)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-394) · [Адаптер LMX: document.lm2:25292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25292)
 
 
 <a id="method-capi_7925b92ceb40ab97"></a>
@@ -1062,7 +1062,7 @@ document\css\libcss\css_computed_column_count(input_style input_column_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1072,7 +1072,7 @@ uint8_t css_computed_column_fill ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_fill`](../document.lm2#L25799):**
+**Форма вызова [`css_computed_column_fill`](../document.lm2#L25911):**
 
 ```lm2
 document\css\libcss\css_computed_column_fill(input_style)
@@ -1080,9 +1080,9 @@ document\css\libcss\css_computed_column_fill(input_style)
 
 **Реализация C:** [computed.c:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-993)
 
-Источник: [computed.h:398](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L398)
+Источник: [computed.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-398) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_column_fill](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L398)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:398 (libcss: css_computed_column_fill)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-398) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_39044cf8c064c97d"></a>
@@ -1092,7 +1092,7 @@ document\css\libcss\css_computed_column_fill(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «column-gap»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «column-gap». † |
 
@@ -1104,7 +1104,7 @@ uint8_t css_computed_column_gap ( const css_computed_style * style , css_fixed *
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_gap`](../document.lm2#L24956):**
+**Форма вызова [`css_computed_column_gap`](../document.lm2#L25036):**
 
 ```lm2
 document\css\libcss\css_computed_column_gap(input_style input_length input_unit)
@@ -1112,9 +1112,9 @@ document\css\libcss\css_computed_column_gap(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-998)
 
-Источник: [computed.h:401](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L401)
+Источник: [computed.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-401) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_column_gap](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L401)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:401 (libcss: css_computed_column_gap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-401) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_37b6a1339cb0672d"></a>
@@ -1124,7 +1124,7 @@ document\css\libcss\css_computed_column_gap(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `color` | `@css_color` | Принимает вычисленное значение цвета CSS-свойства «column-rule-color». † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -1135,7 +1135,7 @@ uint8_t css_computed_column_rule_color ( const css_computed_style * style , css_
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_rule_color`](../document.lm2#L24838):**
+**Форма вызова [`css_computed_column_rule_color`](../document.lm2#L24913):**
 
 ```lm2
 document\css\libcss\css_computed_column_rule_color(input_style input_color)
@@ -1143,9 +1143,9 @@ document\css\libcss\css_computed_column_rule_color(input_style input_color)
 
 **Реализация C:** [computed.c:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1010)
 
-Источник: [computed.h:405](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L405)
+Источник: [computed.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-405) · [Адаптер LMX: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24870)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_column_rule_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L405)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:405 (libcss: css_computed_column_rule_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-405) · [Адаптер LMX: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24870)
 
 
 <a id="method-capi_cf069582bf9726bf"></a>
@@ -1155,7 +1155,7 @@ document\css\libcss\css_computed_column_rule_color(input_style input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1165,7 +1165,7 @@ uint8_t css_computed_column_rule_style ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_rule_style`](../document.lm2#L25804):**
+**Форма вызова [`css_computed_column_rule_style`](../document.lm2#L25916):**
 
 ```lm2
 document\css\libcss\css_computed_column_rule_style(input_style)
@@ -1173,9 +1173,9 @@ document\css\libcss\css_computed_column_rule_style(input_style)
 
 **Реализация C:** [computed.c:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1022)
 
-Источник: [computed.h:409](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L409)
+Источник: [computed.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-409) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_column_rule_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L409)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:409 (libcss: css_computed_column_rule_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-409) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_51bbe120cad17832"></a>
@@ -1185,7 +1185,7 @@ document\css\libcss\css_computed_column_rule_style(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «column-rule-width»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «column-rule-width». † |
 
@@ -1197,7 +1197,7 @@ uint8_t css_computed_column_rule_width ( const css_computed_style * style , css_
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_rule_width`](../document.lm2#L24963):**
+**Форма вызова [`css_computed_column_rule_width`](../document.lm2#L25044):**
 
 ```lm2
 document\css\libcss\css_computed_column_rule_width(input_style input_length input_unit)
@@ -1205,9 +1205,9 @@ document\css\libcss\css_computed_column_rule_width(input_style input_length inpu
 
 **Реализация C:** [computed.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1027)
 
-Источник: [computed.h:412](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L412)
+Источник: [computed.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-412) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_column_rule_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L412)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:412 (libcss: css_computed_column_rule_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-412) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_929e9fa2233bf63e"></a>
@@ -1217,7 +1217,7 @@ document\css\libcss\css_computed_column_rule_width(input_style input_length inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1227,7 +1227,7 @@ uint8_t css_computed_column_span ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_span`](../document.lm2#L25809):**
+**Форма вызова [`css_computed_column_span`](../document.lm2#L25921):**
 
 ```lm2
 document\css\libcss\css_computed_column_span(input_style)
@@ -1235,9 +1235,9 @@ document\css\libcss\css_computed_column_span(input_style)
 
 **Реализация C:** [computed.c:1041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1041)
 
-Источник: [computed.h:416](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L416)
+Источник: [computed.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-416) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_column_span](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L416)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:416 (libcss: css_computed_column_span)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-416) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_bd4f832aa4197d4c"></a>
@@ -1247,7 +1247,7 @@ document\css\libcss\css_computed_column_span(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «column-width»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «column-width». † |
 
@@ -1259,7 +1259,7 @@ uint8_t css_computed_column_width ( const css_computed_style * style , css_fixed
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_column_width`](../document.lm2#L24970):**
+**Форма вызова [`css_computed_column_width`](../document.lm2#L25052):**
 
 ```lm2
 document\css\libcss\css_computed_column_width(input_style input_length input_unit)
@@ -1267,9 +1267,9 @@ document\css\libcss\css_computed_column_width(input_style input_length input_uni
 
 **Реализация C:** [computed.c:1046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1046)
 
-Источник: [computed.h:419](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L419)
+Источник: [computed.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-419) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_column_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L419)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:419 (libcss: css_computed_column_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-419) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_a11fe91bde69df2b"></a>
@@ -1279,8 +1279,8 @@ document\css\libcss\css_computed_column_width(input_style input_length input_uni
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `content` | `@@const_css_computed_content_item` | Принимает список элементов вычисленного генерируемого содержимого: строк, изображений и счётчиков. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `content` | `const: @@css_computed_content_item` | Принимает список элементов вычисленного генерируемого содержимого: строк, изображений и счётчиков. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1290,7 +1290,7 @@ uint8_t css_computed_content ( const css_computed_style * style , const css_comp
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_content`](../document.lm2#L25249):**
+**Форма вызова [`css_computed_content`](../document.lm2#L25356):**
 
 ```lm2
 document\css\libcss\css_computed_content(input_style input_content)
@@ -1298,9 +1298,9 @@ document\css\libcss\css_computed_content(input_style input_content)
 
 **Реализация C:** [computed.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-406)
 
-Источник: [computed.h:151](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L151)
+Источник: [computed.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-151) · [Адаптер LMX: document.lm2:25348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25348)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_content](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L151)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:151 (libcss: css_computed_content)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-151) · [Адаптер LMX: document.lm2:25348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25348)
 
 
 <a id="method-capi_3949bd2169abdc6a"></a>
@@ -1310,8 +1310,8 @@ document\css\libcss\css_computed_content(input_style input_content)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `counters` | `@@const_css_computed_counter` | Принимает имена счётчиков и числовые значения их изменения или сброса из вычисленного свойства CSS. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `counters` | `const: @@css_computed_counter` | Принимает имена счётчиков и числовые значения их изменения или сброса из вычисленного свойства CSS. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1321,7 +1321,7 @@ uint8_t css_computed_counter_increment ( const css_computed_style * style , cons
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_counter_increment`](../document.lm2#L25261):**
+**Форма вызова [`css_computed_counter_increment`](../document.lm2#L25369):**
 
 ```lm2
 document\css\libcss\css_computed_counter_increment(input_style input_counters)
@@ -1329,9 +1329,9 @@ document\css\libcss\css_computed_counter_increment(input_style input_counters)
 
 **Реализация C:** [computed.c:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-382)
 
-Источник: [computed.h:135](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L135)
+Источник: [computed.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-135) · [Адаптер LMX: document.lm2:25361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25361)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_counter_increment](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L135)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:135 (libcss: css_computed_counter_increment)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-135) · [Адаптер LMX: document.lm2:25361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25361)
 
 
 <a id="method-capi_e473c445e6b32615"></a>
@@ -1341,8 +1341,8 @@ document\css\libcss\css_computed_counter_increment(input_style input_counters)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
-| `counters` | `@@const_css_computed_counter` | Принимает имена счётчиков и числовые значения их изменения или сброса из вычисленного свойства CSS. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `counters` | `const: @@css_computed_counter` | Принимает имена счётчиков и числовые значения их изменения или сброса из вычисленного свойства CSS. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1352,7 +1352,7 @@ uint8_t css_computed_counter_reset ( const css_computed_style * style , const cs
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_counter_reset`](../document.lm2#L25267):**
+**Форма вызова [`css_computed_counter_reset`](../document.lm2#L25376):**
 
 ```lm2
 document\css\libcss\css_computed_counter_reset(input_style input_counters)
@@ -1360,9 +1360,9 @@ document\css\libcss\css_computed_counter_reset(input_style input_counters)
 
 **Реализация C:** [computed.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-388)
 
-Источник: [computed.h:139](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L139)
+Источник: [computed.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-139) · [Адаптер LMX: document.lm2:25361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25361)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_counter_reset](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L139)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:139 (libcss: css_computed_counter_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-139) · [Адаптер LMX: document.lm2:25361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25361)
 
 
 <a id="method-capi_1555b9cfa5e0d0bc"></a>
@@ -1372,7 +1372,7 @@ document\css\libcss\css_computed_counter_reset(input_style input_counters)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `urls` | `@@@lwc_string` | Принимает список URL изображений курсора из вычисленного свойства CSS cursor. † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -1383,7 +1383,7 @@ uint8_t css_computed_cursor ( const css_computed_style * style , lwc_string * * 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_cursor`](../document.lm2#L25319):**
+**Форма вызова [`css_computed_cursor`](../document.lm2#L25429):**
 
 ```lm2
 document\css\libcss\css_computed_cursor(input_style input_urls)
@@ -1391,9 +1391,9 @@ document\css\libcss\css_computed_cursor(input_style input_urls)
 
 **Реализация C:** [computed.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-394)
 
-Источник: [computed.h:143](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L143)
+Источник: [computed.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-143) · [Адаптер LMX: document.lm2:25422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25422)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_cursor](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L143)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:143 (libcss: css_computed_cursor)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-143) · [Адаптер LMX: document.lm2:25422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25422)
 
 
 <a id="method-capi_f0c2dc39f3745dc3"></a>
@@ -1403,7 +1403,7 @@ document\css\libcss\css_computed_cursor(input_style input_urls)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1413,7 +1413,7 @@ uint8_t css_computed_direction ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_direction`](../document.lm2#L25814):**
+**Форма вызова [`css_computed_direction`](../document.lm2#L25926):**
 
 ```lm2
 document\css\libcss\css_computed_direction(input_style)
@@ -1421,9 +1421,9 @@ document\css\libcss\css_computed_direction(input_style)
 
 **Реализация C:** [computed.c:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-739)
 
-Источник: [computed.h:271](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L271)
+Источник: [computed.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-271) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_direction](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L271)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:271 (libcss: css_computed_direction)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-271) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_f2e12e301a92e3fd"></a>
@@ -1433,7 +1433,7 @@ document\css\libcss\css_computed_direction(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `root` | `native_bool` | Признак корневого элемента документа, влияющий на уточнение вычисленного display. † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -1444,7 +1444,7 @@ uint8_t css_computed_display ( const css_computed_style * style , bool root )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_display`](../document.lm2#L24734):**
+**Форма вызова [`css_computed_display`](../document.lm2#L24809):**
 
 ```lm2
 document\css\libcss\css_computed_display(input_style input_root)
@@ -1452,9 +1452,9 @@ document\css\libcss\css_computed_display(input_style input_root)
 
 **Реализация C:** [computed.c:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1052)
 
-Источник: [computed.h:427](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L427)
+Источник: [computed.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-427) · [Адаптер LMX: document.lm2:24802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24802)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_display](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L427)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:427 (libcss: css_computed_display)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-427) · [Адаптер LMX: document.lm2:24802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24802)
 
 
 <a id="method-capi_2d28df76be62e36d"></a>
@@ -1464,7 +1464,7 @@ document\css\libcss\css_computed_display(input_style input_root)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1474,7 +1474,7 @@ uint8_t css_computed_display_static ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_display_static`](../document.lm2#L25819):**
+**Форма вызова [`css_computed_display_static`](../document.lm2#L25931):**
 
 ```lm2
 document\css\libcss\css_computed_display_static(input_style)
@@ -1482,9 +1482,9 @@ document\css\libcss\css_computed_display_static(input_style)
 
 **Реализация C:** [computed.c:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1092)
 
-Источник: [computed.h:430](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L430)
+Источник: [computed.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-430) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_display_static](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L430)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:430 (libcss: css_computed_display_static)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-430) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_b4efa8165fab9328"></a>
@@ -1494,7 +1494,7 @@ document\css\libcss\css_computed_display_static(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1504,7 +1504,7 @@ uint8_t css_computed_empty_cells ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_empty_cells`](../document.lm2#L25824):**
+**Форма вызова [`css_computed_empty_cells`](../document.lm2#L25936):**
 
 ```lm2
 document\css\libcss\css_computed_empty_cells(input_style)
@@ -1512,9 +1512,9 @@ document\css\libcss\css_computed_empty_cells(input_style)
 
 **Реализация C:** [computed.c:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-821)
 
-Источник: [computed.h:307](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L307)
+Источник: [computed.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-307) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_empty_cells](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L307)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:307 (libcss: css_computed_empty_cells)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-307) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_706627dc2811a6e4"></a>
@@ -1524,7 +1524,7 @@ document\css\libcss\css_computed_empty_cells(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `fill_opacity` | `@css_fixed` | Принимает числовое значение вычисленного CSS-свойства «fill-opacity». † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -1535,7 +1535,7 @@ uint8_t css_computed_fill_opacity ( const css_computed_style * style , css_fixed
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_fill_opacity`](../document.lm2#L24868):**
+**Форма вызова [`css_computed_fill_opacity`](../document.lm2#L24943):**
 
 ```lm2
 document\css\libcss\css_computed_fill_opacity(input_style input_fill_opacity)
@@ -1543,9 +1543,9 @@ document\css\libcss\css_computed_fill_opacity(input_style input_fill_opacity)
 
 **Реализация C:** [computed.c:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-937)
 
-Источник: [computed.h:362](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L362)
+Источник: [computed.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-362) · [Адаптер LMX: document.lm2:24936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24936)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_fill_opacity](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L362)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:362 (libcss: css_computed_fill_opacity)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-362) · [Адаптер LMX: document.lm2:24936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24936)
 
 
 <a id="method-capi_0a51c432d9732be4"></a>
@@ -1555,7 +1555,7 @@ document\css\libcss\css_computed_fill_opacity(input_style input_fill_opacity)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «flex-basis»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «flex-basis». † |
 
@@ -1567,7 +1567,7 @@ uint8_t css_computed_flex_basis ( const css_computed_style * style , css_fixed *
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_flex_basis`](../document.lm2#L24977):**
+**Форма вызова [`css_computed_flex_basis`](../document.lm2#L25060):**
 
 ```lm2
 document\css\libcss\css_computed_flex_basis(input_style input_length input_unit)
@@ -1575,9 +1575,9 @@ document\css\libcss\css_computed_flex_basis(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:1215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1215)
 
-Источник: [computed.h:505](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L505)
+Источник: [computed.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-505) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_flex_basis](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L505)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:505 (libcss: css_computed_flex_basis)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-505) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_ec9c11a060b2f9f7"></a>
@@ -1587,7 +1587,7 @@ document\css\libcss\css_computed_flex_basis(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1597,7 +1597,7 @@ uint8_t css_computed_flex_direction ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_flex_direction`](../document.lm2#L25829):**
+**Форма вызова [`css_computed_flex_direction`](../document.lm2#L25941):**
 
 ```lm2
 document\css\libcss\css_computed_flex_direction(input_style)
@@ -1605,9 +1605,9 @@ document\css\libcss\css_computed_flex_direction(input_style)
 
 **Реализация C:** [computed.c:1221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1221)
 
-Источник: [computed.h:510](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L510)
+Источник: [computed.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-510) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_flex_direction](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L510)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:510 (libcss: css_computed_flex_direction)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-510) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_6b451636e7a028d7"></a>
@@ -1617,7 +1617,7 @@ document\css\libcss\css_computed_flex_direction(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `number` | `@css_fixed` | Принимает числовое значение вычисленного CSS-свойства «flex-grow». † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -1628,7 +1628,7 @@ uint8_t css_computed_flex_grow ( const css_computed_style * style , css_fixed * 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_flex_grow`](../document.lm2#L24879):**
+**Форма вызова [`css_computed_flex_grow`](../document.lm2#L24954):**
 
 ```lm2
 document\css\libcss\css_computed_flex_grow(input_style input_number)
@@ -1636,9 +1636,9 @@ document\css\libcss\css_computed_flex_grow(input_style input_number)
 
 **Реализация C:** [computed.c:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1226)
 
-Источник: [computed.h:513](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L513)
+Источник: [computed.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-513) · [Адаптер LMX: document.lm2:24947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24947)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_flex_grow](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L513)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:513 (libcss: css_computed_flex_grow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-513) · [Адаптер LMX: document.lm2:24947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24947)
 
 
 <a id="method-capi_d88d157253acfde2"></a>
@@ -1648,7 +1648,7 @@ document\css\libcss\css_computed_flex_grow(input_style input_number)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `number` | `@css_fixed` | Принимает числовое значение вычисленного CSS-свойства «flex-shrink». † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -1659,7 +1659,7 @@ uint8_t css_computed_flex_shrink ( const css_computed_style * style , css_fixed 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_flex_shrink`](../document.lm2#L24885):**
+**Форма вызова [`css_computed_flex_shrink`](../document.lm2#L24960):**
 
 ```lm2
 document\css\libcss\css_computed_flex_shrink(input_style input_number)
@@ -1667,9 +1667,9 @@ document\css\libcss\css_computed_flex_shrink(input_style input_number)
 
 **Реализация C:** [computed.c:1232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1232)
 
-Источник: [computed.h:517](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L517)
+Источник: [computed.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-517) · [Адаптер LMX: document.lm2:24947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24947)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_flex_shrink](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L517)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:517 (libcss: css_computed_flex_shrink)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-517) · [Адаптер LMX: document.lm2:24947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24947)
 
 
 <a id="method-capi_180e044cf9db5661"></a>
@@ -1679,7 +1679,7 @@ document\css\libcss\css_computed_flex_shrink(input_style input_number)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1689,7 +1689,7 @@ uint8_t css_computed_flex_wrap ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_flex_wrap`](../document.lm2#L25834):**
+**Форма вызова [`css_computed_flex_wrap`](../document.lm2#L25946):**
 
 ```lm2
 document\css\libcss\css_computed_flex_wrap(input_style)
@@ -1697,9 +1697,9 @@ document\css\libcss\css_computed_flex_wrap(input_style)
 
 **Реализация C:** [computed.c:1238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1238)
 
-Источник: [computed.h:521](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L521)
+Источник: [computed.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-521) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_flex_wrap](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L521)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:521 (libcss: css_computed_flex_wrap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-521) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_2f2045241c1ad7c0"></a>
@@ -1709,7 +1709,7 @@ document\css\libcss\css_computed_flex_wrap(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1719,7 +1719,7 @@ uint8_t css_computed_float ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_float`](../document.lm2#L25839):**
+**Форма вызова [`css_computed_float`](../document.lm2#L25951):**
 
 ```lm2
 document\css\libcss\css_computed_float(input_style)
@@ -1727,9 +1727,9 @@ document\css\libcss\css_computed_float(input_style)
 
 **Реализация C:** [computed.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-826)
 
-Источник: [computed.h:310](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L310)
+Источник: [computed.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-310) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_float](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L310)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:310 (libcss: css_computed_float)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-310) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_8fbe70a866e2a503"></a>
@@ -1739,7 +1739,7 @@ document\css\libcss\css_computed_float(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `names` | `@@@lwc_string` | Принимает упорядоченные имена семейств шрифтов из вычисленного CSS-свойства font-family. † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -1750,7 +1750,7 @@ uint8_t css_computed_font_family ( const css_computed_style * style , lwc_string
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_font_family`](../document.lm2#L25297):**
+**Форма вызова [`css_computed_font_family`](../document.lm2#L25406):**
 
 ```lm2
 document\css\libcss\css_computed_font_family(input_style input_names)
@@ -1758,9 +1758,9 @@ document\css\libcss\css_computed_font_family(input_style input_names)
 
 **Реализация C:** [computed.c:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1107)
 
-Источник: [computed.h:439](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L439)
+Источник: [computed.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-439) · [Адаптер LMX: document.lm2:25399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25399)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_font_family](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L439)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:439 (libcss: css_computed_font_family)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-439) · [Адаптер LMX: document.lm2:25399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25399)
 
 
 <a id="method-capi_e0ecc82770deb999"></a>
@@ -1770,7 +1770,7 @@ document\css\libcss\css_computed_font_family(input_style input_names)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «font-size»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «font-size». † |
 
@@ -1782,7 +1782,7 @@ uint8_t css_computed_font_size ( const css_computed_style * style , css_fixed * 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_font_size`](../document.lm2#L24984):**
+**Форма вызова [`css_computed_font_size`](../document.lm2#L25068):**
 
 ```lm2
 document\css\libcss\css_computed_font_size(input_style input_length input_unit)
@@ -1790,9 +1790,9 @@ document\css\libcss\css_computed_font_size(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-418)
 
-Источник: [computed.h:159](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L159)
+Источник: [computed.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-159) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_font_size](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L159)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:159 (libcss: css_computed_font_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-159) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_d5f03bac5f2ed943"></a>
@@ -1802,7 +1802,7 @@ document\css\libcss\css_computed_font_size(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1812,7 +1812,7 @@ uint8_t css_computed_font_style ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_font_style`](../document.lm2#L25844):**
+**Форма вызова [`css_computed_font_style`](../document.lm2#L25956):**
 
 ```lm2
 document\css\libcss\css_computed_font_style(input_style)
@@ -1820,9 +1820,9 @@ document\css\libcss\css_computed_font_style(input_style)
 
 **Реализация C:** [computed.c:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-839)
 
-Источник: [computed.h:316](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L316)
+Источник: [computed.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-316) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_font_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L316)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:316 (libcss: css_computed_font_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-316) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_ed42d0741c6d2334"></a>
@@ -1832,7 +1832,7 @@ document\css\libcss\css_computed_font_style(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1842,7 +1842,7 @@ uint8_t css_computed_font_variant ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_font_variant`](../document.lm2#L25849):**
+**Форма вызова [`css_computed_font_variant`](../document.lm2#L25961):**
 
 ```lm2
 document\css\libcss\css_computed_font_variant(input_style)
@@ -1850,9 +1850,9 @@ document\css\libcss\css_computed_font_variant(input_style)
 
 **Реализация C:** [computed.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1097)
 
-Источник: [computed.h:433](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L433)
+Источник: [computed.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-433) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_font_variant](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L433)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:433 (libcss: css_computed_font_variant)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-433) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_cfd99f8008d17782"></a>
@@ -1862,7 +1862,7 @@ document\css\libcss\css_computed_font_variant(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1872,7 +1872,7 @@ uint8_t css_computed_font_weight ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_font_weight`](../document.lm2#L25854):**
+**Форма вызова [`css_computed_font_weight`](../document.lm2#L25966):**
 
 ```lm2
 document\css\libcss\css_computed_font_weight(input_style)
@@ -1880,9 +1880,9 @@ document\css\libcss\css_computed_font_weight(input_style)
 
 **Реализация C:** [computed.c:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1133)
 
-Источник: [computed.h:455](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L455)
+Источник: [computed.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-455) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_font_weight](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L455)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:455 (libcss: css_computed_font_weight)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-455) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_e25444f6455746ef"></a>
@@ -1894,7 +1894,7 @@ document\css\libcss\css_computed_font_weight(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | [in] Вычисленный стиль, используемый для форматирования. |
+| `style` | `const: @css_computed_style` | [in] Вычисленный стиль, используемый для форматирования. |
 | `value` | `int` | [in] Значение для форматирования. |
 | `buffer` | `@char` | [out] buffer для получения форматированного результата. |
 | `buffer_length` | `size_t` | [in] Длина buffer |
@@ -1908,7 +1908,7 @@ css_error css_computed_format_list_style ( const css_computed_style * style , in
 
 **Результат:** CSS_OK об успехе и buffer и format_length обновлены.
 
-**Форма вызова [`css_computed_format_list_style`](../document.lm2#L24722):**
+**Форма вызова [`css_computed_format_list_style`](../document.lm2#L24797):**
 
 ```lm2
 document\css\libcss\css_computed_format_list_style(input_style input_value input_buffer input_buffer_length input_format_length)
@@ -1923,9 +1923,9 @@ document\css\libcss\css_computed_format_list_style(input_style input_value input
 
 **Реализация C:** [format_list_style.c:1192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fformat_list_style.c&lang=ru#line-1192)
 
-Источник: [format_list_style.c:1191](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/format_list_style.c#L1191) · [computed.h:92](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L92) · [computed.h:104](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L104)
+Источник: [format_list_style.c:1191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fformat_list_style.c&lang=ru#line-1191) · [computed.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-92) · [Адаптер LMX: document.lm2:24781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24781) · [computed.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-104) · [Адаптер LMX: document.lm2:24781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24781)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_format_list_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L104)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:104 (libcss: css_computed_format_list_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-104) · [Адаптер LMX: document.lm2:24781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24781)
 
 
 <a id="method-capi_2d601333ca5cdb21"></a>
@@ -1935,7 +1935,7 @@ document\css\libcss\css_computed_format_list_style(input_style input_value input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «height»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «height». † |
 
@@ -1947,7 +1947,7 @@ uint8_t css_computed_height ( const css_computed_style * style , css_fixed * len
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_height`](../document.lm2#L24991):**
+**Форма вызова [`css_computed_height`](../document.lm2#L25075):**
 
 ```lm2
 document\css\libcss\css_computed_height(input_style input_length input_unit)
@@ -1955,9 +1955,9 @@ document\css\libcss\css_computed_height(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-676)
 
-Источник: [computed.h:230](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L230)
+Источник: [computed.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-230) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_height](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L230)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:230 (libcss: css_computed_height)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-230) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_b34dc0eb3875bba6"></a>
@@ -1967,7 +1967,7 @@ document\css\libcss\css_computed_height(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -1977,7 +1977,7 @@ uint8_t css_computed_justify_content ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_justify_content`](../document.lm2#L25859):**
+**Форма вызова [`css_computed_justify_content`](../document.lm2#L25971):**
 
 ```lm2
 document\css\libcss\css_computed_justify_content(input_style)
@@ -1985,9 +1985,9 @@ document\css\libcss\css_computed_justify_content(input_style)
 
 **Реализация C:** [computed.c:1243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1243)
 
-Источник: [computed.h:524](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L524)
+Источник: [computed.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-524) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_justify_content](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L524)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:524 (libcss: css_computed_justify_content)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-524) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_0e15381201183947"></a>
@@ -1997,7 +1997,7 @@ document\css\libcss\css_computed_justify_content(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «left»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «left». † |
 
@@ -2009,7 +2009,7 @@ uint8_t css_computed_left ( const css_computed_style * style , css_fixed * lengt
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_left`](../document.lm2#L24998):**
+**Форма вызова [`css_computed_left`](../document.lm2#L25082):**
 
 ```lm2
 document\css\libcss\css_computed_left(input_style input_length input_unit)
@@ -2017,9 +2017,9 @@ document\css\libcss\css_computed_left(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-598)
 
-Источник: [computed.h:207](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L207)
+Источник: [computed.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-207) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_left](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L207)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:207 (libcss: css_computed_left)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-207) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_978188605ba42988"></a>
@@ -2031,7 +2031,7 @@ document\css\libcss\css_computed_left(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «letter-spacing»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «letter-spacing». † |
 
@@ -2043,7 +2043,7 @@ uint8_t css_computed_letter_spacing ( const css_computed_style * style , css_fix
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_letter_spacing`](../document.lm2#L25007):**
+**Форма вызова [`css_computed_letter_spacing`](../document.lm2#L25092):**
 
 ```lm2
 document\css\libcss\css_computed_letter_spacing(input_style input_length input_unit)
@@ -2051,9 +2051,9 @@ document\css\libcss\css_computed_letter_spacing(input_style input_length input_u
 
 **Реализация C:** [computed.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-339)
 
-Источник: [computed.c:334](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/computed.c#L334) · [computed.h:111](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L111) · [computed.h:115](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L115) · [computed.c:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/computed.c#L334) · [computed.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h#L111)
+Источник: [computed.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-334) · [computed.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-111) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987) · [computed.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-115) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987) · [computed.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-334) · [computed.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-111) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_letter_spacing](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L115)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:115 (libcss: css_computed_letter_spacing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-115) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_d4c1d50bbda43084"></a>
@@ -2063,7 +2063,7 @@ document\css\libcss\css_computed_letter_spacing(input_style input_length input_u
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «line-height»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «line-height». † |
 
@@ -2075,7 +2075,7 @@ uint8_t css_computed_line_height ( const css_computed_style * style , css_fixed 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_line_height`](../document.lm2#L25014):**
+**Форма вызова [`css_computed_line_height`](../document.lm2#L25100):**
 
 ```lm2
 document\css\libcss\css_computed_line_height(input_style input_length input_unit)
@@ -2083,9 +2083,9 @@ document\css\libcss\css_computed_line_height(input_style input_length input_unit
 
 **Реализация C:** [computed.c:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-682)
 
-Источник: [computed.h:234](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L234)
+Источник: [computed.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-234) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_line_height](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L234)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:234 (libcss: css_computed_line_height)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-234) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_7b19aecef074f4ec"></a>
@@ -2095,7 +2095,7 @@ document\css\libcss\css_computed_line_height(input_style input_length input_unit
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `url` | `@@lwc_string` | Принимает URL изображения, сохранённый в вычисленном свойстве CSS. † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -2106,7 +2106,7 @@ uint8_t css_computed_list_style_image ( const css_computed_style * style , lwc_s
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_list_style_image`](../document.lm2#L25285):**
+**Форма вызова [`css_computed_list_style_image`](../document.lm2#L25394):**
 
 ```lm2
 document\css\libcss\css_computed_list_style_image(input_style input_url)
@@ -2114,9 +2114,9 @@ document\css\libcss\css_computed_list_style_image(input_style input_url)
 
 **Реализация C:** [computed.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-460)
 
-Источник: [computed.h:187](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L187)
+Источник: [computed.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-187) · [Адаптер LMX: document.lm2:25381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25381)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_list_style_image](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L187)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:187 (libcss: css_computed_list_style_image)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-187) · [Адаптер LMX: document.lm2:25381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25381)
 
 
 <a id="method-capi_3feeb693ea11d685"></a>
@@ -2126,7 +2126,7 @@ document\css\libcss\css_computed_list_style_image(input_style input_url)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2136,7 +2136,7 @@ uint8_t css_computed_list_style_position ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_list_style_position`](../document.lm2#L25864):**
+**Форма вызова [`css_computed_list_style_position`](../document.lm2#L25976):**
 
 ```lm2
 document\css\libcss\css_computed_list_style_position(input_style)
@@ -2144,9 +2144,9 @@ document\css\libcss\css_computed_list_style_position(input_style)
 
 **Реализация C:** [computed.c:1163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1163)
 
-Источник: [computed.h:473](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L473)
+Источник: [computed.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-473) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_list_style_position](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L473)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:473 (libcss: css_computed_list_style_position)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-473) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_5acda1e1e09c6338"></a>
@@ -2156,7 +2156,7 @@ document\css\libcss\css_computed_list_style_position(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2166,7 +2166,7 @@ uint8_t css_computed_list_style_type ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_list_style_type`](../document.lm2#L25869):**
+**Форма вызова [`css_computed_list_style_type`](../document.lm2#L25981):**
 
 ```lm2
 document\css\libcss\css_computed_list_style_type(input_style)
@@ -2174,9 +2174,9 @@ document\css\libcss\css_computed_list_style_type(input_style)
 
 **Реализация C:** [computed.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1138)
 
-Источник: [computed.h:458](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L458)
+Источник: [computed.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-458) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_list_style_type](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L458)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:458 (libcss: css_computed_list_style_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-458) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_d850f76876251c6f"></a>
@@ -2186,7 +2186,7 @@ document\css\libcss\css_computed_list_style_type(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «margin-bottom»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «margin-bottom». † |
 
@@ -2198,7 +2198,7 @@ uint8_t css_computed_margin_bottom ( const css_computed_style * style , css_fixe
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_margin_bottom`](../document.lm2#L25021):**
+**Форма вызова [`css_computed_margin_bottom`](../document.lm2#L25108):**
 
 ```lm2
 document\css\libcss\css_computed_margin_bottom(input_style input_length input_unit)
@@ -2206,9 +2206,9 @@ document\css\libcss\css_computed_margin_bottom(input_style input_length input_un
 
 **Реализация C:** [computed.c:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-712)
 
-Источник: [computed.h:254](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L254)
+Источник: [computed.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-254) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_margin_bottom](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L254)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:254 (libcss: css_computed_margin_bottom)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-254) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_11bf1fa480f71350"></a>
@@ -2218,7 +2218,7 @@ document\css\libcss\css_computed_margin_bottom(input_style input_length input_un
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «margin-left»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «margin-left». † |
 
@@ -2230,7 +2230,7 @@ uint8_t css_computed_margin_left ( const css_computed_style * style , css_fixed 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_margin_left`](../document.lm2#L25028):**
+**Форма вызова [`css_computed_margin_left`](../document.lm2#L25116):**
 
 ```lm2
 document\css\libcss\css_computed_margin_left(input_style input_length input_unit)
@@ -2238,9 +2238,9 @@ document\css\libcss\css_computed_margin_left(input_style input_length input_unit
 
 **Реализация C:** [computed.c:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-718)
 
-Источник: [computed.h:258](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L258)
+Источник: [computed.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-258) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_margin_left](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L258)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:258 (libcss: css_computed_margin_left)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-258) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_427ee470c36d7a2b"></a>
@@ -2250,7 +2250,7 @@ document\css\libcss\css_computed_margin_left(input_style input_length input_unit
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «margin-right»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «margin-right». † |
 
@@ -2262,7 +2262,7 @@ uint8_t css_computed_margin_right ( const css_computed_style * style , css_fixed
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_margin_right`](../document.lm2#L25035):**
+**Форма вызова [`css_computed_margin_right`](../document.lm2#L25124):**
 
 ```lm2
 document\css\libcss\css_computed_margin_right(input_style input_length input_unit)
@@ -2270,9 +2270,9 @@ document\css\libcss\css_computed_margin_right(input_style input_length input_uni
 
 **Реализация C:** [computed.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-706)
 
-Источник: [computed.h:250](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L250)
+Источник: [computed.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-250) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_margin_right](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L250)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:250 (libcss: css_computed_margin_right)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-250) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_d80a55932e4195f6"></a>
@@ -2282,7 +2282,7 @@ document\css\libcss\css_computed_margin_right(input_style input_length input_uni
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «margin-top»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «margin-top». † |
 
@@ -2294,7 +2294,7 @@ uint8_t css_computed_margin_top ( const css_computed_style * style , css_fixed *
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_margin_top`](../document.lm2#L25042):**
+**Форма вызова [`css_computed_margin_top`](../document.lm2#L25132):**
 
 ```lm2
 document\css\libcss\css_computed_margin_top(input_style input_length input_unit)
@@ -2302,9 +2302,9 @@ document\css\libcss\css_computed_margin_top(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-700)
 
-Источник: [computed.h:246](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L246)
+Источник: [computed.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-246) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_margin_top](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L246)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:246 (libcss: css_computed_margin_top)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-246) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_251e5b2d31c3aa2d"></a>
@@ -2314,7 +2314,7 @@ document\css\libcss\css_computed_margin_top(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «max-height»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «max-height». † |
 
@@ -2326,7 +2326,7 @@ uint8_t css_computed_max_height ( const css_computed_style * style , css_fixed *
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_max_height`](../document.lm2#L25049):**
+**Форма вызова [`css_computed_max_height`](../document.lm2#L25140):**
 
 ```lm2
 document\css\libcss\css_computed_max_height(input_style input_length input_unit)
@@ -2334,9 +2334,9 @@ document\css\libcss\css_computed_max_height(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-744)
 
-Источник: [computed.h:274](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L274)
+Источник: [computed.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-274) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_max_height](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L274)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:274 (libcss: css_computed_max_height)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-274) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_21467ef9da445572"></a>
@@ -2346,7 +2346,7 @@ document\css\libcss\css_computed_max_height(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «max-width»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «max-width». † |
 
@@ -2358,7 +2358,7 @@ uint8_t css_computed_max_width ( const css_computed_style * style , css_fixed * 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_max_width`](../document.lm2#L25056):**
+**Форма вызова [`css_computed_max_width`](../document.lm2#L25148):**
 
 ```lm2
 document\css\libcss\css_computed_max_width(input_style input_length input_unit)
@@ -2366,9 +2366,9 @@ document\css\libcss\css_computed_max_width(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-750)
 
-Источник: [computed.h:278](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L278)
+Источник: [computed.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-278) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_max_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L278)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:278 (libcss: css_computed_max_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-278) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_86b67ba2c7176de2"></a>
@@ -2378,7 +2378,7 @@ document\css\libcss\css_computed_max_width(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «min-height»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «min-height». † |
 
@@ -2390,7 +2390,7 @@ uint8_t css_computed_min_height ( const css_computed_style * style , css_fixed *
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_min_height`](../document.lm2#L25063):**
+**Форма вызова [`css_computed_min_height`](../document.lm2#L25156):**
 
 ```lm2
 document\css\libcss\css_computed_min_height(input_style input_length input_unit)
@@ -2398,9 +2398,9 @@ document\css\libcss\css_computed_min_height(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-844)
 
-Источник: [computed.h:319](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L319)
+Источник: [computed.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-319) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_min_height](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L319)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:319 (libcss: css_computed_min_height)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-319) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_56d680a3572bfb45"></a>
@@ -2410,7 +2410,7 @@ document\css\libcss\css_computed_min_height(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «min-width»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «min-width». † |
 
@@ -2422,7 +2422,7 @@ uint8_t css_computed_min_width ( const css_computed_style * style , css_fixed * 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_min_width`](../document.lm2#L25070):**
+**Форма вызова [`css_computed_min_width`](../document.lm2#L25164):**
 
 ```lm2
 document\css\libcss\css_computed_min_width(input_style input_length input_unit)
@@ -2430,9 +2430,9 @@ document\css\libcss\css_computed_min_width(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-863)
 
-Источник: [computed.h:323](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L323)
+Источник: [computed.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-323) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_min_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L323)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:323 (libcss: css_computed_min_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-323) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_73b45efb3af53c48"></a>
@@ -2442,7 +2442,7 @@ document\css\libcss\css_computed_min_width(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `opacity` | `@css_fixed` | Принимает числовое значение вычисленного CSS-свойства «opacity». † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -2453,7 +2453,7 @@ uint8_t css_computed_opacity ( const css_computed_style * style , css_fixed * op
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_opacity`](../document.lm2#L24896):**
+**Форма вызова [`css_computed_opacity`](../document.lm2#L24971):**
 
 ```lm2
 document\css\libcss\css_computed_opacity(input_style input_opacity)
@@ -2461,9 +2461,9 @@ document\css\libcss\css_computed_opacity(input_style input_opacity)
 
 **Реализация C:** [computed.c:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-931)
 
-Источник: [computed.h:358](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L358)
+Источник: [computed.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-358) · [Адаптер LMX: document.lm2:24964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24964)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_opacity](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L358)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:358 (libcss: css_computed_opacity)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-358) · [Адаптер LMX: document.lm2:24964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24964)
 
 
 <a id="method-capi_2149a281cbf7803f"></a>
@@ -2473,7 +2473,7 @@ document\css\libcss\css_computed_opacity(input_style input_opacity)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `order` | `@int32_t` | Принимает числовое значение вычисленного CSS-свойства «order». † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -2484,7 +2484,7 @@ uint8_t css_computed_order ( const css_computed_style * style , int32_t * order 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_order`](../document.lm2#L25204):**
+**Форма вызова [`css_computed_order`](../document.lm2#L25310):**
 
 ```lm2
 document\css\libcss\css_computed_order(input_style input_order)
@@ -2492,9 +2492,9 @@ document\css\libcss\css_computed_order(input_style input_order)
 
 **Реализация C:** [computed.c:1248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1248)
 
-Источник: [computed.h:527](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L527)
+Источник: [computed.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-527) · [Адаптер LMX: document.lm2:25303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25303)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_order](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L527)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:527 (libcss: css_computed_order)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-527) · [Адаптер LMX: document.lm2:25303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25303)
 
 
 <a id="method-capi_d524ffb05f9a8af6"></a>
@@ -2504,7 +2504,7 @@ document\css\libcss\css_computed_order(input_style input_order)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `orphans` | `@int32_t` | Принимает числовое значение вычисленного CSS-свойства «orphans». † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -2515,7 +2515,7 @@ uint8_t css_computed_orphans ( const css_computed_style * style , int32_t * orph
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_orphans`](../document.lm2#L25215):**
+**Форма вызова [`css_computed_orphans`](../document.lm2#L25321):**
 
 ```lm2
 document\css\libcss\css_computed_orphans(input_style input_orphans)
@@ -2523,9 +2523,9 @@ document\css\libcss\css_computed_orphans(input_style input_orphans)
 
 **Реализация C:** [computed.c:1188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1188)
 
-Источник: [computed.h:488](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L488)
+Источник: [computed.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-488) · [Адаптер LMX: document.lm2:25314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25314)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_orphans](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L488)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:488 (libcss: css_computed_orphans)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-488) · [Адаптер LMX: document.lm2:25314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25314)
 
 
 <a id="method-capi_03bd466568cbad08"></a>
@@ -2535,7 +2535,7 @@ document\css\libcss\css_computed_orphans(input_style input_orphans)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `color` | `@css_color` | Принимает вычисленное значение цвета CSS-свойства «outline-color». † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -2546,7 +2546,7 @@ uint8_t css_computed_outline_color ( const css_computed_style * style , css_colo
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_outline_color`](../document.lm2#L24844):**
+**Форма вызова [`css_computed_outline_color`](../document.lm2#L24919):**
 
 ```lm2
 document\css\libcss\css_computed_outline_color(input_style input_color)
@@ -2554,9 +2554,9 @@ document\css\libcss\css_computed_outline_color(input_style input_color)
 
 **Реализация C:** [computed.c:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-345)
 
-Источник: [computed.h:119](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L119)
+Источник: [computed.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-119) · [Адаптер LMX: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24870)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_outline_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L119)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:119 (libcss: css_computed_outline_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-119) · [Адаптер LMX: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24870)
 
 
 <a id="method-capi_f4337afff33c482a"></a>
@@ -2566,7 +2566,7 @@ document\css\libcss\css_computed_outline_color(input_style input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2576,7 +2576,7 @@ uint8_t css_computed_outline_style ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_outline_style`](../document.lm2#L25874):**
+**Форма вызова [`css_computed_outline_style`](../document.lm2#L25986):**
 
 ```lm2
 document\css\libcss\css_computed_outline_style(input_style)
@@ -2584,9 +2584,9 @@ document\css\libcss\css_computed_outline_style(input_style)
 
 **Реализация C:** [computed.c:1143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1143)
 
-Источник: [computed.h:461](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L461)
+Источник: [computed.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-461) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_outline_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L461)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:461 (libcss: css_computed_outline_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-461) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_51fa364151477df3"></a>
@@ -2596,7 +2596,7 @@ document\css\libcss\css_computed_outline_style(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «outline-width»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «outline-width». † |
 
@@ -2608,7 +2608,7 @@ uint8_t css_computed_outline_width ( const css_computed_style * style , css_fixe
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_outline_width`](../document.lm2#L25077):**
+**Форма вызова [`css_computed_outline_width`](../document.lm2#L25172):**
 
 ```lm2
 document\css\libcss\css_computed_outline_width(input_style input_length input_unit)
@@ -2616,9 +2616,9 @@ document\css\libcss\css_computed_outline_width(input_style input_length input_un
 
 **Реализация C:** [computed.c:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-351)
 
-Источник: [computed.h:122](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L122)
+Источник: [computed.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-122) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_outline_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L122)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:122 (libcss: css_computed_outline_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-122) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_14a1395eb7095fc1"></a>
@@ -2628,7 +2628,7 @@ document\css\libcss\css_computed_outline_width(input_style input_length input_un
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2638,7 +2638,7 @@ uint8_t css_computed_overflow_x ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_overflow_x`](../document.lm2#L25879):**
+**Форма вызова [`css_computed_overflow_x`](../document.lm2#L25991):**
 
 ```lm2
 document\css\libcss\css_computed_overflow_x(input_style)
@@ -2646,9 +2646,9 @@ document\css\libcss\css_computed_overflow_x(input_style)
 
 **Реализация C:** [computed.c:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-916)
 
-Источник: [computed.h:349](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L349)
+Источник: [computed.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-349) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_overflow_x](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L349)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:349 (libcss: css_computed_overflow_x)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-349) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_4d00ac3da1001fdf"></a>
@@ -2658,7 +2658,7 @@ document\css\libcss\css_computed_overflow_x(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2668,7 +2668,7 @@ uint8_t css_computed_overflow_y ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_overflow_y`](../document.lm2#L25884):**
+**Форма вызова [`css_computed_overflow_y`](../document.lm2#L25996):**
 
 ```lm2
 document\css\libcss\css_computed_overflow_y(input_style)
@@ -2676,9 +2676,9 @@ document\css\libcss\css_computed_overflow_y(input_style)
 
 **Реализация C:** [computed.c:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-921)
 
-Источник: [computed.h:352](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L352)
+Источник: [computed.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-352) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_overflow_y](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L352)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:352 (libcss: css_computed_overflow_y)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-352) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_ea28883186608fb6"></a>
@@ -2688,7 +2688,7 @@ document\css\libcss\css_computed_overflow_y(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «padding-bottom»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «padding-bottom». † |
 
@@ -2700,7 +2700,7 @@ uint8_t css_computed_padding_bottom ( const css_computed_style * style , css_fix
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_padding_bottom`](../document.lm2#L25084):**
+**Форма вызова [`css_computed_padding_bottom`](../document.lm2#L25180):**
 
 ```lm2
 document\css\libcss\css_computed_padding_bottom(input_style input_length input_unit)
@@ -2708,9 +2708,9 @@ document\css\libcss\css_computed_padding_bottom(input_style input_length input_u
 
 **Реализация C:** [computed.c:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-904)
 
-Источник: [computed.h:341](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L341)
+Источник: [computed.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-341) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_padding_bottom](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L341)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:341 (libcss: css_computed_padding_bottom)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-341) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_157eff0bf3c8a666"></a>
@@ -2720,7 +2720,7 @@ document\css\libcss\css_computed_padding_bottom(input_style input_length input_u
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «padding-left»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «padding-left». † |
 
@@ -2732,7 +2732,7 @@ uint8_t css_computed_padding_left ( const css_computed_style * style , css_fixed
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_padding_left`](../document.lm2#L25091):**
+**Форма вызова [`css_computed_padding_left`](../document.lm2#L25188):**
 
 ```lm2
 document\css\libcss\css_computed_padding_left(input_style input_length input_unit)
@@ -2740,9 +2740,9 @@ document\css\libcss\css_computed_padding_left(input_style input_length input_uni
 
 **Реализация C:** [computed.c:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-910)
 
-Источник: [computed.h:345](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L345)
+Источник: [computed.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-345) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_padding_left](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L345)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:345 (libcss: css_computed_padding_left)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-345) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_a47d359787ba5b78"></a>
@@ -2752,7 +2752,7 @@ document\css\libcss\css_computed_padding_left(input_style input_length input_uni
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «padding-right»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «padding-right». † |
 
@@ -2764,7 +2764,7 @@ uint8_t css_computed_padding_right ( const css_computed_style * style , css_fixe
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_padding_right`](../document.lm2#L25098):**
+**Форма вызова [`css_computed_padding_right`](../document.lm2#L25196):**
 
 ```lm2
 document\css\libcss\css_computed_padding_right(input_style input_length input_unit)
@@ -2772,9 +2772,9 @@ document\css\libcss\css_computed_padding_right(input_style input_length input_un
 
 **Реализация C:** [computed.c:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-898)
 
-Источник: [computed.h:337](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L337)
+Источник: [computed.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-337) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_padding_right](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L337)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:337 (libcss: css_computed_padding_right)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-337) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_5b0c98a5cfe15718"></a>
@@ -2784,7 +2784,7 @@ document\css\libcss\css_computed_padding_right(input_style input_length input_un
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «padding-top»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «padding-top». † |
 
@@ -2796,7 +2796,7 @@ uint8_t css_computed_padding_top ( const css_computed_style * style , css_fixed 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_padding_top`](../document.lm2#L25105):**
+**Форма вызова [`css_computed_padding_top`](../document.lm2#L25204):**
 
 ```lm2
 document\css\libcss\css_computed_padding_top(input_style input_length input_unit)
@@ -2804,9 +2804,9 @@ document\css\libcss\css_computed_padding_top(input_style input_length input_unit
 
 **Реализация C:** [computed.c:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-892)
 
-Источник: [computed.h:333](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L333)
+Источник: [computed.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-333) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_padding_top](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L333)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:333 (libcss: css_computed_padding_top)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-333) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_e373f21ebf9cd16c"></a>
@@ -2816,7 +2816,7 @@ document\css\libcss\css_computed_padding_top(input_style input_length input_unit
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2826,7 +2826,7 @@ uint8_t css_computed_page_break_after ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_page_break_after`](../document.lm2#L25889):**
+**Форма вызова [`css_computed_page_break_after`](../document.lm2#L26001):**
 
 ```lm2
 document\css\libcss\css_computed_page_break_after(input_style)
@@ -2834,9 +2834,9 @@ document\css\libcss\css_computed_page_break_after(input_style)
 
 **Реализация C:** [computed.c:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1173)
 
-Источник: [computed.h:479](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L479)
+Источник: [computed.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-479) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_page_break_after](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L479)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:479 (libcss: css_computed_page_break_after)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-479) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_daecb92acb9cc04b"></a>
@@ -2846,7 +2846,7 @@ document\css\libcss\css_computed_page_break_after(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2856,7 +2856,7 @@ uint8_t css_computed_page_break_before ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_page_break_before`](../document.lm2#L25894):**
+**Форма вызова [`css_computed_page_break_before`](../document.lm2#L26006):**
 
 ```lm2
 document\css\libcss\css_computed_page_break_before(input_style)
@@ -2864,9 +2864,9 @@ document\css\libcss\css_computed_page_break_before(input_style)
 
 **Реализация C:** [computed.c:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1178)
 
-Источник: [computed.h:482](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L482)
+Источник: [computed.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-482) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_page_break_before](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L482)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:482 (libcss: css_computed_page_break_before)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-482) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_85d1ac9ba3169d73"></a>
@@ -2876,7 +2876,7 @@ document\css\libcss\css_computed_page_break_before(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2886,7 +2886,7 @@ uint8_t css_computed_page_break_inside ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_page_break_inside`](../document.lm2#L25899):**
+**Форма вызова [`css_computed_page_break_inside`](../document.lm2#L26011):**
 
 ```lm2
 document\css\libcss\css_computed_page_break_inside(input_style)
@@ -2894,9 +2894,9 @@ document\css\libcss\css_computed_page_break_inside(input_style)
 
 **Реализация C:** [computed.c:1183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1183)
 
-Источник: [computed.h:485](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L485)
+Источник: [computed.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-485) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_page_break_inside](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L485)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:485 (libcss: css_computed_page_break_inside)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-485) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_3608aea2c7af298e"></a>
@@ -2906,7 +2906,7 @@ document\css\libcss\css_computed_page_break_inside(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -2916,7 +2916,7 @@ uint8_t css_computed_position ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_position`](../document.lm2#L25904):**
+**Форма вызова [`css_computed_position`](../document.lm2#L26016):**
 
 ```lm2
 document\css\libcss\css_computed_position(input_style)
@@ -2924,9 +2924,9 @@ document\css\libcss\css_computed_position(input_style)
 
 **Реализация C:** [computed.c:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-926)
 
-Источник: [computed.h:355](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L355)
+Источник: [computed.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-355) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_position](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L355)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:355 (libcss: css_computed_position)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-355) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_168e069844c55cc9"></a>
@@ -2936,7 +2936,7 @@ document\css\libcss\css_computed_position(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `quotes` | `@@@lwc_string` | Принимает пары открывающих и закрывающих строк кавычек из вычисленного CSS-свойства quotes. † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -2947,7 +2947,7 @@ uint8_t css_computed_quotes ( const css_computed_style * style , lwc_string * * 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_quotes`](../document.lm2#L25308):**
+**Форма вызова [`css_computed_quotes`](../document.lm2#L25418):**
 
 ```lm2
 document\css\libcss\css_computed_quotes(input_style input_quotes)
@@ -2955,9 +2955,9 @@ document\css\libcss\css_computed_quotes(input_style input_quotes)
 
 **Реализация C:** [computed.c:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-466)
 
-Источник: [computed.h:191](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L191)
+Источник: [computed.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-191) · [Адаптер LMX: document.lm2:25410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25410)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_quotes](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L191)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:191 (libcss: css_computed_quotes)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-191) · [Адаптер LMX: document.lm2:25410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25410)
 
 
 <a id="method-capi_0d0092a1c6adbca3"></a>
@@ -2967,7 +2967,7 @@ document\css\libcss\css_computed_quotes(input_style input_quotes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «right»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «right». † |
 
@@ -2979,7 +2979,7 @@ uint8_t css_computed_right ( const css_computed_style * style , css_fixed * leng
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_right`](../document.lm2#L25112):**
+**Форма вызова [`css_computed_right`](../document.lm2#L25211):**
 
 ```lm2
 document\css\libcss\css_computed_right(input_style input_length input_unit)
@@ -2987,9 +2987,9 @@ document\css\libcss\css_computed_right(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-511)
 
-Источник: [computed.h:199](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L199)
+Источник: [computed.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-199) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_right](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L199)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:199 (libcss: css_computed_right)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-199) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_77daa26727cc4206"></a>
@@ -2999,7 +2999,7 @@ document\css\libcss\css_computed_right(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «row-gap»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «row-gap». † |
 
@@ -3011,7 +3011,7 @@ uint8_t css_computed_row_gap ( const css_computed_style * style , css_fixed * le
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_row_gap`](../document.lm2#L25119):**
+**Форма вызова [`css_computed_row_gap`](../document.lm2#L25218):**
 
 ```lm2
 document\css\libcss\css_computed_row_gap(input_style input_length input_unit)
@@ -3019,9 +3019,9 @@ document\css\libcss\css_computed_row_gap(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:1004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1004)
 
-Источник: [computed.h:423](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L423)
+Источник: [computed.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-423) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_row_gap](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L423)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:423 (libcss: css_computed_row_gap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-423) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_132ec53bd8cd6762"></a>
@@ -3031,7 +3031,7 @@ document\css\libcss\css_computed_row_gap(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `stroke_opacity` | `@css_fixed` | Принимает числовое значение вычисленного CSS-свойства «stroke-opacity». † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -3042,7 +3042,7 @@ uint8_t css_computed_stroke_opacity ( const css_computed_style * style , css_fix
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_stroke_opacity`](../document.lm2#L24907):**
+**Форма вызова [`css_computed_stroke_opacity`](../document.lm2#L24982):**
 
 ```lm2
 document\css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity)
@@ -3050,9 +3050,9 @@ document\css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity
 
 **Реализация C:** [computed.c:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-943)
 
-Источник: [computed.h:366](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L366)
+Источник: [computed.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-366) · [Адаптер LMX: document.lm2:24975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24975)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_stroke_opacity](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L366)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:366 (libcss: css_computed_stroke_opacity)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-366) · [Адаптер LMX: document.lm2:24975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24975)
 
 
 <a id="method-capi_3ea89517dc21e917"></a>
@@ -3064,10 +3064,10 @@ document\css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parent` | `const_css_computed_style_ptr_restrict` | Родительский стиль |
-| `child` | `const_css_computed_style_ptr_restrict` | Детский стиль |
-| `unit_ctx` | `@const_css_unit_ctx` | Окружение для разрешения единиц CSS, включая размеры области просмотра и контекст размеров шрифта. † |
-| `result` | `css_computed_style_ptr_ptr_restrict` | Обновлено, чтобы указать на новый составной стиль. Право собственности передано клиенту. |
+| `parent` | `const: @css_computed_style` | Родительский стиль |
+| `child` | `const: @css_computed_style` | Детский стиль |
+| `unit_ctx` | `const: @css_unit_ctx` | Окружение для разрешения единиц CSS, включая размеры области просмотра и контекст размеров шрифта. † |
+| `result` | `@@css_computed_style` | Обновлено, чтобы указать на новый составной стиль. Право собственности передано клиенту. |
 
 **Тип результата LMX:** `css_error`.
 
@@ -3077,7 +3077,7 @@ css_error css_computed_style_compose ( const css_computed_style * restrict paren
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_computed_style_compose`](../document.lm2#L24701):**
+**Форма вызова [`css_computed_style_compose`](../document.lm2#L24776):**
 
 ```lm2
 document\css\libcss\css_computed_style_compose(input_parent input_child input_unit_ctx input_result)
@@ -3092,9 +3092,9 @@ pre: `parent` — полностью составленный стиль (поэ
 
 **Реализация C:** [computed.c:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-296)
 
-Источник: [computed.c:283](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/computed.c#L283) · [computed.h:82](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L82) · [computed.c:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/computed.c#L283)
+Источник: [computed.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-283) · [computed.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-82) · [Адаптер LMX: document.lm2:24762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24762) · [computed.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-283)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_style_compose](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L82)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:82 (libcss: css_computed_style_compose)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-82) · [Адаптер LMX: document.lm2:24762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24762)
 
 
 <a id="method-capi_e1188fc0ff751cdc"></a>
@@ -3116,7 +3116,7 @@ css_error css_computed_style_destroy ( css_computed_style * style )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_computed_style_destroy`](../document.lm2#L25998):**
+**Форма вызова [`css_computed_style_destroy`](../document.lm2#L26112):**
 
 ```lm2
 document\css\libcss\css_computed_style_destroy(input_style)
@@ -3124,9 +3124,9 @@ document\css\libcss\css_computed_style_destroy(input_style)
 
 **Реализация C:** [computed.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-107)
 
-Источник: [computed.c:101](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/computed.c#L101) · [computed.h:80](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L80)
+Источник: [computed.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-101) · [computed.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-80) · [Адаптер LMX: document.lm2:26105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26105)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_style_destroy](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L80)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:80 (libcss: css_computed_style_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-80) · [Адаптер LMX: document.lm2:26105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26105)
 
 
 <a id="method-capi_441e9ecffe40cfe9"></a>
@@ -3136,7 +3136,7 @@ document\css\libcss\css_computed_style_destroy(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3146,7 +3146,7 @@ uint8_t css_computed_table_layout ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_table_layout`](../document.lm2#L25909):**
+**Форма вызова [`css_computed_table_layout`](../document.lm2#L26021):**
 
 ```lm2
 document\css\libcss\css_computed_table_layout(input_style)
@@ -3154,9 +3154,9 @@ document\css\libcss\css_computed_table_layout(input_style)
 
 **Реализация C:** [computed.c:1148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1148)
 
-Источник: [computed.h:464](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L464)
+Источник: [computed.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-464) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_table_layout](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L464)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:464 (libcss: css_computed_table_layout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-464) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_89fa87ae5ebce5b1"></a>
@@ -3166,7 +3166,7 @@ document\css\libcss\css_computed_table_layout(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3176,7 +3176,7 @@ uint8_t css_computed_text_align ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_text_align`](../document.lm2#L25914):**
+**Форма вызова [`css_computed_text_align`](../document.lm2#L26026):**
 
 ```lm2
 document\css\libcss\css_computed_text_align(input_style)
@@ -3184,9 +3184,9 @@ document\css\libcss\css_computed_text_align(input_style)
 
 **Реализация C:** [computed.c:1168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1168)
 
-Источник: [computed.h:476](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L476)
+Источник: [computed.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-476) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_text_align](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L476)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:476 (libcss: css_computed_text_align)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-476) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_8b6397b6cfb44710"></a>
@@ -3196,7 +3196,7 @@ document\css\libcss\css_computed_text_align(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3206,7 +3206,7 @@ uint8_t css_computed_text_decoration ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_text_decoration`](../document.lm2#L25919):**
+**Форма вызова [`css_computed_text_decoration`](../document.lm2#L26031):**
 
 ```lm2
 document\css\libcss\css_computed_text_decoration(input_style)
@@ -3214,9 +3214,9 @@ document\css\libcss\css_computed_text_decoration(input_style)
 
 **Реализация C:** [computed.c:1102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1102)
 
-Источник: [computed.h:436](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L436)
+Источник: [computed.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-436) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_text_decoration](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L436)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:436 (libcss: css_computed_text_decoration)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-436) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_16ed1c995a3faf6f"></a>
@@ -3226,7 +3226,7 @@ document\css\libcss\css_computed_text_decoration(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «text-indent»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «text-indent». † |
 
@@ -3238,7 +3238,7 @@ uint8_t css_computed_text_indent ( const css_computed_style * style , css_fixed 
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_text_indent`](../document.lm2#L25126):**
+**Форма вызова [`css_computed_text_indent`](../document.lm2#L25226):**
 
 ```lm2
 document\css\libcss\css_computed_text_indent(input_style input_length input_unit)
@@ -3246,9 +3246,9 @@ document\css\libcss\css_computed_text_indent(input_style input_length input_unit
 
 **Реализация C:** [computed.c:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-954)
 
-Источник: [computed.h:373](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L373)
+Источник: [computed.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-373) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_text_indent](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L373)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:373 (libcss: css_computed_text_indent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-373) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_5b10913bf6b5f5a0"></a>
@@ -3258,7 +3258,7 @@ document\css\libcss\css_computed_text_indent(input_style input_length input_unit
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3268,7 +3268,7 @@ uint8_t css_computed_text_transform ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_text_transform`](../document.lm2#L25924):**
+**Форма вызова [`css_computed_text_transform`](../document.lm2#L26036):**
 
 ```lm2
 document\css\libcss\css_computed_text_transform(input_style)
@@ -3276,9 +3276,9 @@ document\css\libcss\css_computed_text_transform(input_style)
 
 **Реализация C:** [computed.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-949)
 
-Источник: [computed.h:370](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L370)
+Источник: [computed.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-370) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_text_transform](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L370)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:370 (libcss: css_computed_text_transform)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-370) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_853c7b6b9ea19a1f"></a>
@@ -3288,7 +3288,7 @@ document\css\libcss\css_computed_text_transform(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «top»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «top». † |
 
@@ -3300,7 +3300,7 @@ uint8_t css_computed_top ( const css_computed_style * style , css_fixed * length
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_top`](../document.lm2#L25133):**
+**Форма вызова [`css_computed_top`](../document.lm2#L25233):**
 
 ```lm2
 document\css\libcss\css_computed_top(input_style input_length input_unit)
@@ -3308,9 +3308,9 @@ document\css\libcss\css_computed_top(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-472)
 
-Источник: [computed.h:195](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L195)
+Источник: [computed.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-195) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_top](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L195)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:195 (libcss: css_computed_top)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-195) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_cccaefa3af2bbf9c"></a>
@@ -3320,7 +3320,7 @@ document\css\libcss\css_computed_top(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3330,7 +3330,7 @@ uint8_t css_computed_unicode_bidi ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_unicode_bidi`](../document.lm2#L25929):**
+**Форма вызова [`css_computed_unicode_bidi`](../document.lm2#L26041):**
 
 ```lm2
 document\css\libcss\css_computed_unicode_bidi(input_style)
@@ -3338,9 +3338,9 @@ document\css\libcss\css_computed_unicode_bidi(input_style)
 
 **Реализация C:** [computed.c:1153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1153)
 
-Источник: [computed.h:467](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L467)
+Источник: [computed.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-467) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_unicode_bidi](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L467)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:467 (libcss: css_computed_unicode_bidi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-467) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_cc009cefda557394"></a>
@@ -3350,7 +3350,7 @@ document\css\libcss\css_computed_unicode_bidi(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «vertical-align»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «vertical-align». † |
 
@@ -3362,7 +3362,7 @@ uint8_t css_computed_vertical_align ( const css_computed_style * style , css_fix
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_vertical_align`](../document.lm2#L25140):**
+**Форма вызова [`css_computed_vertical_align`](../document.lm2#L25241):**
 
 ```lm2
 document\css\libcss\css_computed_vertical_align(input_style input_length input_unit)
@@ -3370,9 +3370,9 @@ document\css\libcss\css_computed_vertical_align(input_style input_length input_u
 
 **Реализация C:** [computed.c:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-412)
 
-Источник: [computed.h:155](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L155)
+Источник: [computed.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-155) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_vertical_align](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L155)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:155 (libcss: css_computed_vertical_align)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-155) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_98aec801991de0e3"></a>
@@ -3382,7 +3382,7 @@ document\css\libcss\css_computed_vertical_align(input_style input_length input_u
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3392,7 +3392,7 @@ uint8_t css_computed_visibility ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_visibility`](../document.lm2#L25934):**
+**Форма вызова [`css_computed_visibility`](../document.lm2#L26046):**
 
 ```lm2
 document\css\libcss\css_computed_visibility(input_style)
@@ -3412,9 +3412,9 @@ int: matches observed = expected
 
 **Реализация C:** [computed.c:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1158)
 
-Источник: [computed.h:470](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L470)
+Источник: [computed.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-470) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_visibility](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L470)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:470 (libcss: css_computed_visibility)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-470) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_bc15e74a25dbe04c"></a>
@@ -3424,7 +3424,7 @@ int: matches observed = expected
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3434,7 +3434,7 @@ uint8_t css_computed_white_space ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_white_space`](../document.lm2#L25939):**
+**Форма вызова [`css_computed_white_space`](../document.lm2#L26051):**
 
 ```lm2
 document\css\libcss\css_computed_white_space(input_style)
@@ -3442,9 +3442,9 @@ document\css\libcss\css_computed_white_space(input_style)
 
 **Реализация C:** [computed.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-960)
 
-Источник: [computed.h:377](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L377)
+Источник: [computed.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-377) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_white_space](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L377)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:377 (libcss: css_computed_white_space)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-377) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_637bcd8095608069"></a>
@@ -3454,7 +3454,7 @@ document\css\libcss\css_computed_white_space(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `widows` | `@int32_t` | Принимает числовое значение вычисленного CSS-свойства «widows». † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -3465,7 +3465,7 @@ uint8_t css_computed_widows ( const css_computed_style * style , int32_t * widow
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_widows`](../document.lm2#L25226):**
+**Форма вызова [`css_computed_widows`](../document.lm2#L25332):**
 
 ```lm2
 document\css\libcss\css_computed_widows(input_style input_widows)
@@ -3473,9 +3473,9 @@ document\css\libcss\css_computed_widows(input_style input_widows)
 
 **Реализация C:** [computed.c:1194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-1194)
 
-Источник: [computed.h:492](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L492)
+Источник: [computed.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-492) · [Адаптер LMX: document.lm2:25325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25325)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_widows](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L492)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:492 (libcss: css_computed_widows)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-492) · [Адаптер LMX: document.lm2:25325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25325)
 
 
 <a id="method-capi_596a5dc5062839e0"></a>
@@ -3485,7 +3485,7 @@ document\css\libcss\css_computed_widows(input_style input_widows)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «width»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «width». † |
 
@@ -3497,7 +3497,7 @@ uint8_t css_computed_width ( const css_computed_style * style , css_fixed * leng
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_width`](../document.lm2#L25147):**
+**Форма вызова [`css_computed_width`](../document.lm2#L25248):**
 
 ```lm2
 document\css\libcss\css_computed_width(input_style input_length input_unit)
@@ -3505,9 +3505,9 @@ document\css\libcss\css_computed_width(input_style input_length input_unit)
 
 **Реализация C:** [computed.c:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-807)
 
-Источник: [computed.h:304](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L304)
+Источник: [computed.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-304) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L304)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:304 (libcss: css_computed_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-304) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_e0caeb8b00940f70"></a>
@@ -3519,8 +3519,8 @@ document\css\libcss\css_computed_width(input_style input_length input_unit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | [in] Компьютерный стиль. |
-| `unit_ctx` | `@const_css_unit_ctx` | [in] context преобразования единиц измерения. |
+| `style` | `const: @css_computed_style` | [in] Компьютерный стиль. |
+| `unit_ctx` | `const: @css_unit_ctx` | [in] context преобразования единиц измерения. |
 | `available_px` | `int` | [in] Доступная ширина в пикселях. |
 | `px_out` | `@int` | [out] Возвращает ширину в пикселях тогда и только тогда, когда вызов возвращает CSS_WIDTH_SET. |
 
@@ -3532,7 +3532,7 @@ uint8_t css_computed_width_px ( const css_computed_style * style , const css_uni
 
 **Результат:** CSS_WIDTH_SET или CSS_WIDTH_AUTO.
 
-**Форма вызова [`css_computed_width_px`](../document.lm2#L24790):**
+**Форма вызова [`css_computed_width_px`](../document.lm2#L24865):**
 
 ```lm2
 document\css\libcss\css_computed_width_px(input_style input_unit_ctx input_available_px input_px_out)
@@ -3561,9 +3561,9 @@ int: atLeast16 measured >= 16
 
 **Реализация C:** [computed.c:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-756)
 
-Источник: [computed.h:282](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L282) · [computed.h:298](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L298)
+Источник: [computed.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-282) · [Адаптер LMX: document.lm2:24852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24852) · [computed.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-298) · [Адаптер LMX: document.lm2:24852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24852)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_width_px](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L298)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:298 (libcss: css_computed_width_px)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-298) · [Адаптер LMX: document.lm2:24852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24852)
 
 
 <a id="method-capi_45aac5a3de0e3522"></a>
@@ -3573,7 +3573,7 @@ int: atLeast16 measured >= 16
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `length` | `@css_fixed` | Принимает числовую величину составляющей вычисленного CSS-свойства «word-spacing»; единица измерения выдаётся отдельно. † |
 | `unit` | `@css_unit` | Принимает единицу CSS для возвращаемого размера свойства «word-spacing». † |
 
@@ -3585,7 +3585,7 @@ uint8_t css_computed_word_spacing ( const css_computed_style * style , css_fixed
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_word_spacing`](../document.lm2#L25154):**
+**Форма вызова [`css_computed_word_spacing`](../document.lm2#L25256):**
 
 ```lm2
 document\css\libcss\css_computed_word_spacing(input_style input_length input_unit)
@@ -3593,9 +3593,9 @@ document\css\libcss\css_computed_word_spacing(input_style input_length input_uni
 
 **Реализация C:** [computed.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-371)
 
-Источник: [computed.h:131](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L131)
+Источник: [computed.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-131) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_word_spacing](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L131)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:131 (libcss: css_computed_word_spacing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-131) · [Адаптер LMX: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24987)
 
 
 <a id="method-capi_2075d58ced58983f"></a>
@@ -3605,7 +3605,7 @@ document\css\libcss\css_computed_word_spacing(input_style input_length input_uni
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3615,7 +3615,7 @@ uint8_t css_computed_writing_mode ( const css_computed_style * style )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_writing_mode`](../document.lm2#L25944):**
+**Форма вызова [`css_computed_writing_mode`](../document.lm2#L26056):**
 
 ```lm2
 document\css\libcss\css_computed_writing_mode(input_style)
@@ -3623,9 +3623,9 @@ document\css\libcss\css_computed_writing_mode(input_style)
 
 **Реализация C:** [computed.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-377)
 
-Источник: [computed.h:313](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L313)
+Источник: [computed.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-313) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_writing_mode](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L313)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:313 (libcss: css_computed_writing_mode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-313) · [Адаптер LMX: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25826)
 
 
 <a id="method-capi_baf343d3301bd45c"></a>
@@ -3635,7 +3635,7 @@ document\css\libcss\css_computed_writing_mode(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
+| `style` | `const: @css_computed_style` | Вычисленный стиль CSS с разрешёнными значениями свойств. † |
 | `z_index` | `@int32_t` | Принимает числовое значение вычисленного CSS-свойства «z-index». † |
 
 **Тип результата LMX:** `uint8_t`.
@@ -3646,7 +3646,7 @@ uint8_t css_computed_z_index ( const css_computed_style * style , int32_t * z_in
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`css_computed_z_index`](../document.lm2#L25237):**
+**Форма вызова [`css_computed_z_index`](../document.lm2#L25343):**
 
 ```lm2
 document\css\libcss\css_computed_z_index(input_style input_z_index)
@@ -3654,9 +3654,9 @@ document\css\libcss\css_computed_z_index(input_style input_z_index)
 
 **Реализация C:** [computed.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-694)
 
-Источник: [computed.h:242](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L242)
+Источник: [computed.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-242) · [Адаптер LMX: document.lm2:25336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25336)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_computed_z_index](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L242)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:242 (libcss: css_computed_z_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-242) · [Адаптер LMX: document.lm2:25336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25336)
 
 
 <a id="method-capi_baa366239306685c"></a>
@@ -3666,8 +3666,8 @@ document\css\libcss\css_computed_z_index(input_style input_z_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `const_css_fixed` | Левый операнд с фиксированной точкой для деления. † |
-| `y` | `const_css_fixed` | Правый операнд с фиксированной точкой для деления. † |
+| `x` | `const: css_fixed` | Левый операнд с фиксированной точкой для деления. † |
+| `y` | `const: css_fixed` | Правый операнд с фиксированной точкой для деления. † |
 
 **Тип результата LMX:** `css_fixed`.
 
@@ -3677,15 +3677,15 @@ static inline css_fixed css_divide_fixed ( const css_fixed x , const css_fixed y
 
 **Нативный результат:** `css_fixed`.
 
-**Форма вызова [`css_divide_fixed`](../document.lm2#L24377):**
+**Форма вызова [`css_divide_fixed`](../document.lm2#L24461):**
 
 ```lm2
 document\css\libcss\css_divide_fixed(input_x input_y)
 ```
 
-**Реализация в заголовке:** [fpmath.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-55)
+**Реализация в заголовке:** [fpmath.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-55) · [Адаптер LMX: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24448)
 
-Источник: [fpmath.h:55](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L55)
+Источник: [fpmath.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-55) · [Адаптер LMX: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24448)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3701,7 +3701,7 @@ document\css\libcss\css_divide_fixed(input_x input_y)
 |---|---|---|
 | `error` | `css_error` | error code для преобразования |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 const char * css_error_to_string ( css_error error )
@@ -3709,7 +3709,7 @@ const char * css_error_to_string ( css_error error )
 
 **Результат:** pointer на строковое представление ошибки или NULL, если неизвестно.
 
-**Форма вызова [`css_error_to_string`](../document.lm2#L24541):**
+**Форма вызова [`css_error_to_string`](../document.lm2#L24565):**
 
 ```lm2
 document\css\libcss\css_error_to_string(input_error)
@@ -3724,7 +3724,7 @@ document\css\libcss\css_error_to_string(input_error)
 
 **Реализация C:** [errors.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-18)
 
-Источник: [errors.c:12](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/utils/errors.c#L12) · [errors.h:32](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/errors.h#L32) · [errors.h:33](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/errors.h#L33)
+Источник: [errors.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-12) · [errors.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ferrors.h&lang=ru#line-32) · [Адаптер LMX: document.lm2:24558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24558) · [errors.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ferrors.h&lang=ru#line-33) · [Адаптер LMX: document.lm2:24558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24558)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3736,7 +3736,7 @@ document\css\libcss\css_error_to_string(input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const_float` | Числовое значение для преобразования в представление CSS с фиксированной точкой. † |
+| `a` | `const: float` | Числовое значение для преобразования в представление CSS с фиксированной точкой. † |
 
 **Тип результата LMX:** `css_fixed`.
 
@@ -3746,15 +3746,15 @@ static inline css_fixed css_float_to_fixed ( const float a )
 
 **Нативный результат:** `css_fixed`.
 
-**Форма вызова [`css_float_to_fixed`](../document.lm2#L24469):**
+**Форма вызова [`css_float_to_fixed`](../document.lm2#L24483):**
 
 ```lm2
 document\css\libcss\css_float_to_fixed(input_a)
 ```
 
-**Реализация в заголовке:** [fpmath.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-94)
+**Реализация в заголовке:** [fpmath.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-94) · [Адаптер LMX: document.lm2:24478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24478)
 
-Источник: [fpmath.h:94](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L94)
+Источник: [fpmath.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-94) · [Адаптер LMX: document.lm2:24478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24478)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3768,7 +3768,7 @@ document\css\libcss\css_float_to_fixed(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font_face` | `@const_css_font_face` | Шрифт-лицо |
+| `font_face` | `const: @css_font_face` | Шрифт-лицо |
 | `count` | `@uint32_t` | pointer на местоположение для получения результата |
 
 **Тип результата LMX:** `css_error`.
@@ -3779,7 +3779,7 @@ css_error css_font_face_count_srcs ( const css_font_face * font_face , uint32_t 
 
 **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
 
-**Форма вызова [`css_font_face_count_srcs`](../document.lm2#L25347):**
+**Форма вызова [`css_font_face_count_srcs`](../document.lm2#L25457):**
 
 ```lm2
 document\css\libcss\css_font_face_count_srcs(input_font_face input_count)
@@ -3799,7 +3799,7 @@ int: matched observed = expectedStatus
 
 **Реализация C:** [font_face.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-152)
 
-Источник: [font_face.c:144](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L144) · [font_face.h:60](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L60)
+Источник: [font_face.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-144) · [font_face.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-60) · [Адаптер LMX: document.lm2:25448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25448)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3813,7 +3813,7 @@ int: matched observed = expectedStatus
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font_face` | `@const_css_font_face` | Разобранное описание @font-face с семейством, стилем, насыщенностью и источниками шрифта. † |
+| `font_face` | `const: @css_font_face` | Разобранное описание @font-face с семейством, стилем, насыщенностью и источниками шрифта. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3823,7 +3823,7 @@ uint8_t css_font_face_font_style ( const css_font_face * font_face )
 
 **Результат:** Стиль, как css_font_style_e
 
-**Форма вызова [`css_font_face_font_style`](../document.lm2#L25956):**
+**Форма вызова [`css_font_face_font_style`](../document.lm2#L26069):**
 
 ```lm2
 document\css\libcss\css_font_face_font_style(input_font_face)
@@ -3831,7 +3831,7 @@ document\css\libcss\css_font_face_font_style(input_font_face)
 
 **Реализация C:** [font_face.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-128)
 
-Источник: [font_face.c:122](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L122) · [font_face.h:72](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L72) · [font_face.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/font_face.c#L122)
+Источник: [font_face.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-122) · [font_face.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-72) · [Адаптер LMX: document.lm2:26061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26061) · [font_face.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-122)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3845,7 +3845,7 @@ document\css\libcss\css_font_face_font_style(input_font_face)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font_face` | `@const_css_font_face` | Разобранное описание @font-face с семейством, стилем, насыщенностью и источниками шрифта. † |
+| `font_face` | `const: @css_font_face` | Разобранное описание @font-face с семейством, стилем, насыщенностью и источниками шрифта. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -3855,7 +3855,7 @@ uint8_t css_font_face_font_weight ( const css_font_face * font_face )
 
 **Результат:** Стиль, как css_font_weight_e
 
-**Форма вызова [`css_font_face_font_weight`](../document.lm2#L25963):**
+**Форма вызова [`css_font_face_font_weight`](../document.lm2#L26077):**
 
 ```lm2
 document\css\libcss\css_font_face_font_weight(input_font_face)
@@ -3863,7 +3863,7 @@ document\css\libcss\css_font_face_font_weight(input_font_face)
 
 **Реализация C:** [font_face.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-139)
 
-Источник: [font_face.c:133](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L133) · [font_face.h:73](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L73) · [font_face.c:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/font_face.c#L133)
+Источник: [font_face.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-133) · [font_face.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-73) · [Адаптер LMX: document.lm2:26061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26061) · [font_face.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-133)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3877,7 +3877,7 @@ document\css\libcss\css_font_face_font_weight(input_font_face)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font_face` | `@const_css_font_face` | Шрифт-лицо |
+| `font_face` | `const: @css_font_face` | Шрифт-лицо |
 | `font_family` | `@@lwc_string` | Принимает объявленное имя семейства @font-face. † |
 
 **Тип результата LMX:** `css_error`.
@@ -3888,7 +3888,7 @@ css_error css_font_face_get_font_family ( const css_font_face * font_face , lwc_
 
 **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
 
-**Форма вызова [`css_font_face_get_font_family`](../document.lm2#L25333):**
+**Форма вызова [`css_font_face_get_font_family`](../document.lm2#L25443):**
 
 ```lm2
 document\css\libcss\css_font_face_get_font_family(input_font_face input_font_family)
@@ -3896,7 +3896,7 @@ document\css\libcss\css_font_face_get_font_family(input_font_face input_font_fam
 
 **Реализация C:** [font_face.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-111)
 
-Источник: [font_face.c:103](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L103) · [font_face.h:56](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L56) · [font_face.c:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/font_face.c#L103)
+Источник: [font_face.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-103) · [font_face.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-56) · [Адаптер LMX: document.lm2:25434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25434) · [font_face.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-103)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3910,9 +3910,9 @@ document\css\libcss\css_font_face_get_font_family(input_font_face input_font_fam
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font_face` | `@const_css_font_face` | Шрифт-лицо |
+| `font_face` | `const: @css_font_face` | Шрифт-лицо |
 | `index` | `uint32_t` | index разыскиваемого источника. |
-| `src` | `@@const_css_font_face_src` | Элемент источника шрифта, выбранный индексом. † |
+| `src` | `const: @@css_font_face_src` | Элемент источника шрифта, выбранный индексом. † |
 
 **Тип результата LMX:** `css_error`.
 
@@ -3922,7 +3922,7 @@ css_error css_font_face_get_src ( const css_font_face * font_face , uint32_t ind
 
 **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
 
-**Форма вызова [`css_font_face_get_src`](../document.lm2#L25377):**
+**Форма вызова [`css_font_face_get_src`](../document.lm2#L25489):**
 
 ```lm2
 document\css\libcss\css_font_face_get_src(input_font_face input_index input_src)
@@ -3930,7 +3930,7 @@ document\css\libcss\css_font_face_get_src(input_font_face input_index input_src)
 
 **Реализация C:** [font_face.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-171)
 
-Источник: [font_face.c:162](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L162) · [font_face.h:62](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L62) · [font_face.c:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/font_face.c#L177)
+Источник: [font_face.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-162) · [font_face.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-62) · [Адаптер LMX: document.lm2:25478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25478) · [font_face.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-177)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3944,7 +3944,7 @@ document\css\libcss\css_font_face_get_src(input_font_face input_index input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_css_font_face_src` | Источник шрифта |
+| `src` | `const: @css_font_face_src` | Источник шрифта |
 
 **Тип результата LMX:** `css_font_face_format`.
 
@@ -3954,7 +3954,7 @@ css_font_face_format css_font_face_src_format ( const css_font_face_src * src )
 
 **Результат:** format, если он указан
 
-**Форма вызова [`css_font_face_src_format`](../document.lm2#L25975):**
+**Форма вызова [`css_font_face_src_format`](../document.lm2#L26089):**
 
 ```lm2
 document\css\libcss\css_font_face_src_format(input_src)
@@ -3962,7 +3962,7 @@ document\css\libcss\css_font_face_src_format(input_src)
 
 **Реализация C:** [font_face.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-223)
 
-Источник: [font_face.c:217](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L217) · [font_face.h:70](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L70)
+Источник: [font_face.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-217) · [font_face.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-70) · [Адаптер LMX: document.lm2:26082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26082)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3976,7 +3976,7 @@ document\css\libcss\css_font_face_src_format(input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_css_font_face_src` | Один источник @font-face с именем локального шрифта или URL и сведениями о формате. † |
+| `src` | `const: @css_font_face_src` | Один источник @font-face с именем локального шрифта или URL и сведениями о формате. † |
 | `location` | `@@lwc_string` | Принимает место источника шрифта: URL или локальное имя шрифта согласно типу источника. † |
 
 **Тип результата LMX:** `css_error`.
@@ -3987,7 +3987,7 @@ css_error css_font_face_src_get_location ( const css_font_face_src * src , lwc_s
 
 **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
 
-**Форма вызова [`css_font_face_src_get_location`](../document.lm2#L25361):**
+**Форма вызова [`css_font_face_src_get_location`](../document.lm2#L25473):**
 
 ```lm2
 document\css\libcss\css_font_face_src_get_location(input_src input_location)
@@ -4002,7 +4002,7 @@ document\css\libcss\css_font_face_src_get_location(input_src input_location)
 
 **Реализация C:** [font_face.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-194)
 
-Источник: [font_face.c:182](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L182) · [font_face.h:65](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L65) · [font_face.c:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/font_face.c#L182)
+Источник: [font_face.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-182) · [font_face.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-65) · [Адаптер LMX: document.lm2:25462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25462) · [font_face.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-182)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -4016,7 +4016,7 @@ document\css\libcss\css_font_face_src_get_location(input_src input_location)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `@const_css_font_face_src` | Источник шрифта |
+| `src` | `const: @css_font_face_src` | Источник шрифта |
 
 **Тип результата LMX:** `css_font_face_location_type`.
 
@@ -4026,7 +4026,7 @@ css_font_face_location_type css_font_face_src_location_type ( const css_font_fac
 
 **Результат:** type местоположения
 
-**Форма вызова [`css_font_face_src_location_type`](../document.lm2#L25986):**
+**Форма вызова [`css_font_face_src_location_type`](../document.lm2#L26100):**
 
 ```lm2
 document\css\libcss\css_font_face_src_location_type(input_src)
@@ -4034,7 +4034,7 @@ document\css\libcss\css_font_face_src_location_type(input_src)
 
 **Реализация C:** [font_face.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-211)
 
-Источник: [font_face.c:205](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L205) · [font_face.h:68](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L68)
+Источник: [font_face.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-205) · [font_face.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=ru#line-68) · [Адаптер LMX: document.lm2:26093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26093)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -4046,7 +4046,7 @@ document\css\libcss\css_font_face_src_location_type(input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const_int` | Числовое значение для преобразования в представление CSS с фиксированной точкой. † |
+| `a` | `const: int` | Числовое значение для преобразования в представление CSS с фиксированной точкой. † |
 
 **Тип результата LMX:** `css_fixed`.
 
@@ -4056,15 +4056,15 @@ static inline css_fixed css_int_to_fixed ( const int a )
 
 **Нативный результат:** `css_fixed`.
 
-**Форма вызова [`css_int_to_fixed`](../document.lm2#L24479):**
+**Форма вызова [`css_int_to_fixed`](../document.lm2#L24493):**
 
 ```lm2
 document\css\libcss\css_int_to_fixed(input_a)
 ```
 
-**Реализация в заголовке:** [fpmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-81)
+**Реализация в заголовке:** [fpmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-81) · [Адаптер LMX: document.lm2:24488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24488)
 
-Источник: [fpmath.h:81](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L81)
+Источник: [fpmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-81) · [Адаптер LMX: document.lm2:24488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24488)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -4093,7 +4093,7 @@ css_error css_libcss_node_data_handler ( css_select_handler * handler , css_node
 
 **Результат:** CSS_OK в случае успеха или соответствующая ошибка в противном случае.
 
-**Форма вызова [`css_libcss_node_data_handler`](../document.lm2#L25563):**
+**Форма вызова [`css_libcss_node_data_handler`](../document.lm2#L25675):**
 
 ```lm2
 document\css\libcss\css_libcss_node_data_handler(input_handler input_action input_pw input_node input_clone_node input_libcss_node_data)
@@ -4117,9 +4117,9 @@ document\css\libcss\css_libcss_node_data_handler(input_handler input_action inpu
 
 **Реализация C:** [select.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-184)
 
-Источник: [select.c:183](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L183) · [select.h:171](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L171) · [select.h:198](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L198)
+Источник: [select.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-183) · [select.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-171) · [Адаптер LMX: document.lm2:25658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25658) · [select.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-198) · [Адаптер LMX: document.lm2:25658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25658)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_libcss_node_data_handler](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L198)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:198 (libcss: css_libcss_node_data_handler)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-198) · [Адаптер LMX: document.lm2:25658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25658)
 
 
 <a id="method-capi_e27868817aafe0c4"></a>
@@ -4129,8 +4129,8 @@ document\css\libcss\css_libcss_node_data_handler(input_handler input_action inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `const_css_fixed` | Левый операнд с фиксированной точкой для умножения. † |
-| `y` | `const_css_fixed` | Правый операнд с фиксированной точкой для умножения. † |
+| `x` | `const: css_fixed` | Левый операнд с фиксированной точкой для умножения. † |
+| `y` | `const: css_fixed` | Правый операнд с фиксированной точкой для умножения. † |
 
 **Тип результата LMX:** `css_fixed`.
 
@@ -4140,15 +4140,15 @@ static inline css_fixed css_multiply_fixed ( const css_fixed x , const css_fixed
 
 **Нативный результат:** `css_fixed`.
 
-**Форма вызова [`css_multiply_fixed`](../document.lm2#L24383):**
+**Форма вызова [`css_multiply_fixed`](../document.lm2#L24467):**
 
 ```lm2
 document\css\libcss\css_multiply_fixed(input_x input_y)
 ```
 
-**Реализация в заголовке:** [fpmath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-68)
+**Реализация в заголовке:** [fpmath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-68) · [Адаптер LMX: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24448)
 
-Источник: [fpmath.h:68](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L68)
+Источник: [fpmath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-68) · [Адаптер LMX: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24448)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -4172,7 +4172,7 @@ static inline css_fixed css_round_fixed ( css_fixed value )
 
 **Результат:** Значение округляется до целого числа.
 
-**Форма вызова [`css_round_fixed`](../document.lm2#L24563):**
+**Форма вызова [`css_round_fixed`](../document.lm2#L24587):**
 
 ```lm2
 document\css\libcss\css_round_fixed(input_value)
@@ -4200,9 +4200,9 @@ ReadCssRoundFixed:
 
 </details>
 
-**Реализация в заголовке:** [fpmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-165)
+**Реализация в заголовке:** [fpmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-165) · [Адаптер LMX: document.lm2:24580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24580)
 
-Источник: [fpmath.h:157](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L157) · [fpmath.h:165](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L165)
+Источник: [fpmath.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-157) · [Адаптер LMX: document.lm2:24580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24580) · [fpmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-165) · [Адаптер LMX: document.lm2:24580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24580)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -4217,9 +4217,9 @@ ReadCssRoundFixed:
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ctx` | `@css_select_ctx` | context для добавления |
-| `sheet` | `@const_css_stylesheet` | Лист для добавления |
+| `sheet` | `const: @css_stylesheet` | Лист для добавления |
 | `origin` | `css_origin` | Происхождение листа |
-| `media` | `const_char_ptr` | Медиа-string для таблицы стилей |
+| `media` | `const: @char` | Медиа-string для таблицы стилей |
 
 **Тип результата LMX:** `css_error`.
 
@@ -4229,7 +4229,7 @@ css_error css_select_ctx_append_sheet ( css_select_ctx * ctx , const css_stylesh
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_ctx_append_sheet`](../document.lm2#L25473):**
+**Форма вызова [`css_select_ctx_append_sheet`](../document.lm2#L25585):**
 
 ```lm2
 document\css\libcss\css_select_ctx_append_sheet(input_ctx input_sheet input_origin input_media)
@@ -4237,9 +4237,9 @@ document\css\libcss\css_select_ctx_append_sheet(input_ctx input_sheet input_orig
 
 **Реализация C:** [select.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-309)
 
-Источник: [select.c:300](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L300) · [select.h:205](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L205)
+Источник: [select.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-300) · [select.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-205) · [Адаптер LMX: document.lm2:25572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25572)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_select_ctx_append_sheet](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L205)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:205 (libcss: css_select_ctx_append_sheet)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-205) · [Адаптер LMX: document.lm2:25572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25572)
 
 
 <a id="method-capi_e44b4587256a2cb8"></a>
@@ -4262,7 +4262,7 @@ css_error css_select_ctx_count_sheets ( css_select_ctx * ctx , uint32_t * count 
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_ctx_count_sheets`](../document.lm2#L25525):**
+**Форма вызова [`css_select_ctx_count_sheets`](../document.lm2#L25637):**
 
 ```lm2
 document\css\libcss\css_select_ctx_count_sheets(input_ctx input_count)
@@ -4270,9 +4270,9 @@ document\css\libcss\css_select_ctx_count_sheets(input_ctx input_count)
 
 **Реализация C:** [select.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-428)
 
-Источник: [select.c:421](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L421) · [select.h:214](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L214)
+Источник: [select.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-421) · [select.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-214) · [Адаптер LMX: document.lm2:25628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25628)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_select_ctx_count_sheets](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L214)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:214 (libcss: css_select_ctx_count_sheets)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-214) · [Адаптер LMX: document.lm2:25628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25628)
 
 
 <a id="method-capi_515eca50da17d0ac"></a>
@@ -4294,7 +4294,7 @@ css_error css_select_ctx_create ( css_select_ctx * * result )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_ctx_create`](../document.lm2#L26079):**
+**Форма вызова [`css_select_ctx_create`](../document.lm2#L26193):**
 
 ```lm2
 document\css\libcss\css_select_ctx_create(input_result)
@@ -4314,9 +4314,9 @@ int: matched observed = expectedStatus
 
 **Реализация C:** [select.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-240)
 
-Источник: [select.c:234](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L234) · [select.h:202](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L202)
+Источник: [select.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-234) · [select.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-202) · [Адаптер LMX: document.lm2:26186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26186)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_select_ctx_create](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L202)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:202 (libcss: css_select_ctx_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-202) · [Адаптер LMX: document.lm2:26186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26186)
 
 
 <a id="method-capi_162b0915aa5af4bf"></a>
@@ -4338,7 +4338,7 @@ css_error css_select_ctx_destroy ( css_select_ctx * ctx )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_ctx_destroy`](../document.lm2#L26010):**
+**Форма вызова [`css_select_ctx_destroy`](../document.lm2#L26124):**
 
 ```lm2
 document\css\libcss\css_select_ctx_destroy(input_ctx)
@@ -4346,9 +4346,9 @@ document\css\libcss\css_select_ctx_destroy(input_ctx)
 
 **Реализация C:** [select.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-276)
 
-Источник: [select.c:270](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L270) · [select.h:203](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L203)
+Источник: [select.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-270) · [select.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-203) · [Адаптер LMX: document.lm2:26117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26117)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_select_ctx_destroy](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L203)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:203 (libcss: css_select_ctx_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-203) · [Адаптер LMX: document.lm2:26117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26117)
 
 
 <a id="method-capi_68e8cb54a596970c"></a>
@@ -4362,7 +4362,7 @@ document\css\libcss\css_select_ctx_destroy(input_ctx)
 |---|---|---|
 | `ctx` | `@css_select_ctx` | context для поиска |
 | `index` | `uint32_t` | index в context для просмотра |
-| `sheet` | `@@const_css_stylesheet` | pointer на место получения листа |
+| `sheet` | `const: @@css_stylesheet` | pointer на место получения листа |
 
 **Тип результата LMX:** `css_error`.
 
@@ -4372,7 +4372,7 @@ css_error css_select_ctx_get_sheet ( css_select_ctx * ctx , uint32_t index , con
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_ctx_get_sheet`](../document.lm2#L25541):**
+**Форма вызова [`css_select_ctx_get_sheet`](../document.lm2#L25653):**
 
 ```lm2
 document\css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
@@ -4380,9 +4380,9 @@ document\css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
 
 **Реализация C:** [select.c:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-446)
 
-Источник: [select.c:438](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L438) · [select.h:215](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L215)
+Источник: [select.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-438) · [select.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-215) · [Адаптер LMX: document.lm2:25642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25642)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_select_ctx_get_sheet](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L215)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:215 (libcss: css_select_ctx_get_sheet)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-215) · [Адаптер LMX: document.lm2:25642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25642)
 
 
 <a id="method-capi_af5f0b8f85d20410"></a>
@@ -4395,10 +4395,10 @@ document\css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ctx` | `@css_select_ctx` | context для вставки |
-| `sheet` | `@const_css_stylesheet` | Лист для вставки |
+| `sheet` | `const: @css_stylesheet` | Лист для вставки |
 | `index` | `uint32_t` | index в context для вставки листа |
 | `origin` | `css_origin` | Происхождение листа |
-| `media` | `const_char_ptr` | Медиа-string для таблицы стилей |
+| `media` | `const: @char` | Медиа-string для таблицы стилей |
 
 **Тип результата LMX:** `css_error`.
 
@@ -4408,7 +4408,7 @@ css_error css_select_ctx_insert_sheet ( css_select_ctx * ctx , const css_stylesh
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_ctx_insert_sheet`](../document.lm2#L25493):**
+**Форма вызова [`css_select_ctx_insert_sheet`](../document.lm2#L25605):**
 
 ```lm2
 document\css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_index input_origin input_media)
@@ -4416,9 +4416,9 @@ document\css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_inde
 
 **Реализация C:** [select.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-330)
 
-Источник: [select.c:320](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L320) · [select.h:208](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L208)
+Источник: [select.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-320) · [select.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-208) · [Адаптер LMX: document.lm2:25590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25590)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_select_ctx_insert_sheet](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L208)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:208 (libcss: css_select_ctx_insert_sheet)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-208) · [Адаптер LMX: document.lm2:25590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25590)
 
 
 <a id="method-capi_273e3251e86975fa"></a>
@@ -4431,7 +4431,7 @@ document\css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_inde
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ctx` | `@css_select_ctx` | context, из которого нужно удалить |
-| `sheet` | `@const_css_stylesheet` | Лист для удаления |
+| `sheet` | `const: @css_stylesheet` | Лист для удаления |
 
 **Тип результата LMX:** `css_error`.
 
@@ -4441,7 +4441,7 @@ css_error css_select_ctx_remove_sheet ( css_select_ctx * ctx , const css_stylesh
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_ctx_remove_sheet`](../document.lm2#L25455):**
+**Форма вызова [`css_select_ctx_remove_sheet`](../document.lm2#L25567):**
 
 ```lm2
 document\css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
@@ -4449,9 +4449,9 @@ document\css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
 
 **Реализация C:** [select.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-394)
 
-Источник: [select.c:387](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L387) · [select.h:211](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L211)
+Источник: [select.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-387) · [select.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-211) · [Адаптер LMX: document.lm2:25558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25558)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_select_ctx_remove_sheet](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L211)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:211 (libcss: css_select_ctx_remove_sheet)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-211) · [Адаптер LMX: document.lm2:25558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25558)
 
 
 <a id="method-capi_df18c02f84a02de1"></a>
@@ -4476,7 +4476,7 @@ css_error css_select_default_style ( css_select_ctx * ctx , css_select_handler *
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_default_style`](../document.lm2#L25511):**
+**Форма вызова [`css_select_default_style`](../document.lm2#L25623):**
 
 ```lm2
 document\css\libcss\css_select_default_style(input_ctx input_handler input_pw input_style)
@@ -4484,9 +4484,9 @@ document\css\libcss\css_select_default_style(input_ctx input_handler input_pw in
 
 **Реализация C:** [select.c:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-507)
 
-Источник: [select.c:498](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L498) · [select.h:218](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L218)
+Источник: [select.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-498) · [select.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-218) · [Адаптер LMX: document.lm2:25610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25610)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_select_default_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L218)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:218 (libcss: css_select_default_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-218) · [Адаптер LMX: document.lm2:25610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25610)
 
 
 <a id="method-capi_4d55caf1b0213847"></a>
@@ -4499,8 +4499,8 @@ document\css\libcss\css_select_default_style(input_ctx input_handler input_pw in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ctx` | `@css_select_ctx` | context выбора |
-| `media` | `@const_css_media` | Действующая в настоящее время медиа-спецификация |
-| `unit_ctx` | `@const_css_unit_ctx` | Текущий context преобразования единиц. |
+| `media` | `const: @css_media` | Действующая в настоящее время медиа-спецификация |
+| `unit_ctx` | `const: @css_unit_ctx` | Текущий context преобразования единиц. |
 | `font_family` | `@lwc_string` | Семейство шрифтов для поиска |
 | `result` | `@@css_select_font_faces_results` | pointer на местоположение для получения результата |
 
@@ -4512,7 +4512,7 @@ css_error css_select_font_faces ( css_select_ctx * ctx , const css_media * media
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_font_faces`](../document.lm2#L25441):**
+**Форма вызова [`css_select_font_faces`](../document.lm2#L25553):**
 
 ```lm2
 document\css\libcss\css_select_font_faces(input_ctx input_media input_unit_ctx input_font_family input_result)
@@ -4520,9 +4520,9 @@ document\css\libcss\css_select_font_faces(input_ctx input_media input_unit_ctx i
 
 **Реализация C:** [select.c:1567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-1567)
 
-Источник: [select.c:1557](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L1557) · [select.h:228](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L228)
+Источник: [select.c:1557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-1557) · [select.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-228) · [Адаптер LMX: document.lm2:25538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25538)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_select_font_faces](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L228)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:228 (libcss: css_select_font_faces)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-228) · [Адаптер LMX: document.lm2:25538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25538)
 
 
 <a id="method-capi_a40eaf1db7860b35"></a>
@@ -4544,7 +4544,7 @@ css_error css_select_font_faces_results_destroy ( css_select_font_faces_results 
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_font_faces_results_destroy`](../document.lm2#L26022):**
+**Форма вызова [`css_select_font_faces_results_destroy`](../document.lm2#L26136):**
 
 ```lm2
 document\css\libcss\css_select_font_faces_results_destroy(input_results)
@@ -4564,9 +4564,9 @@ int: matched observed = expectedStatus
 
 **Реализация C:** [select.c:1676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-1676)
 
-Источник: [select.c:1670](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L1670) · [select.h:233](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L233)
+Источник: [select.c:1670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-1670) · [select.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-233) · [Адаптер LMX: document.lm2:26129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26129)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_select_font_faces_results_destroy](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L233)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:233 (libcss: css_select_font_faces_results_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-233) · [Адаптер LMX: document.lm2:26129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26129)
 
 
 <a id="method-capi_8d24c22db59b6570"></a>
@@ -4588,7 +4588,7 @@ css_error css_select_results_destroy ( css_select_results * results )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_select_results_destroy`](../document.lm2#L26034):**
+**Форма вызова [`css_select_results_destroy`](../document.lm2#L26148):**
 
 ```lm2
 document\css\libcss\css_select_results_destroy(input_results)
@@ -4596,9 +4596,9 @@ document\css\libcss\css_select_results_destroy(input_results)
 
 **Реализация C:** [select.c:1540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-1540)
 
-Источник: [select.c:1534](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L1534) · [select.h:226](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L226)
+Источник: [select.c:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-1534) · [select.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-226) · [Адаптер LMX: document.lm2:26141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26141)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_select_results_destroy](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L226)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:226 (libcss: css_select_results_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-226) · [Адаптер LMX: document.lm2:26141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26141)
 
 
 <a id="method-capi_0675c075dbb701ff"></a>
@@ -4612,9 +4612,9 @@ document\css\libcss\css_select_results_destroy(input_results)
 |---|---|---|
 | `ctx` | `@css_select_ctx` | context выбора для использования |
 | `node` | `@` | Узел для выбора стиля |
-| `unit_ctx` | `@const_css_unit_ctx` | context для преобразования единиц длины. |
-| `media` | `@const_css_media` | Текущая активная спецификация носителя |
-| `inline_style` | `@const_css_stylesheet` | Соответствующий встроенный стиль для узла или NULL. |
+| `unit_ctx` | `const: @css_unit_ctx` | context для преобразования единиц длины. |
+| `media` | `const: @css_media` | Текущая активная спецификация носителя |
+| `inline_style` | `const: @css_stylesheet` | Соответствующий встроенный стиль для узла или NULL. |
 | `handler` | `@css_select_handler` | Таблица диспетчеризации function-обработчиков |
 | `pw` | `@` | Персональные данные, специфичные для клиента, для function обработчика |
 | `result` | `@@css_select_results` | pointer на местоположение для получения набора результатов |
@@ -4632,7 +4632,7 @@ css_error css_select_style ( css_select_ctx * ctx , void * node , const css_unit
 
 Этот двухэтапный подход к вычислению стиля позволяет клиенту сохранять частично вычисленный стиль и эффективно обновлять полностью вычисленный стиль узла при изменении макета.
 
-**Форма вызова [`css_select_style`](../document.lm2#L25421):**
+**Форма вызова [`css_select_style`](../document.lm2#L25533):**
 
 ```lm2
 document\css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_media input_inline_style input_handler input_pw input_result)
@@ -4640,9 +4640,9 @@ document\css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_m
 
 **Реализация C:** [select.c:1255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-1255)
 
-Источник: [select.c:1233](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L1233) · [select.h:221](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L221)
+Источник: [select.c:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-1233) · [select.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-221) · [Адаптер LMX: document.lm2:25508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25508)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_select_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L221)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:221 (libcss: css_select_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-221) · [Адаптер LMX: document.lm2:25508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25508)
 
 
 <a id="method-capi_c524fac499dafeeb"></a>
@@ -4655,7 +4655,7 @@ document\css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_m
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sheet` | `@css_stylesheet` | Таблица стилей, в которую добавляются данные |
-| `data` | `const_uint8_t_ptr` | pointer на данные для добавления |
+| `data` | `const: @uint8_t` | pointer на данные для добавления |
 | `len` | `size_t` | Длина добавляемых данных в byte |
 
 **Тип результата LMX:** `css_error`.
@@ -4666,7 +4666,7 @@ css_error css_stylesheet_append_data ( css_stylesheet * sheet , const uint8_t * 
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_append_data`](../document.lm2#L25606):**
+**Форма вызова [`css_stylesheet_append_data`](../document.lm2#L25718):**
 
 ```lm2
 document\css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
@@ -4674,9 +4674,9 @@ document\css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
 
 **Реализация C:** [stylesheet.c:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-314)
 
-Источник: [stylesheet.c:306](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L306) · [stylesheet.h:142](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L142)
+Источник: [stylesheet.c:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-306) · [stylesheet.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-142) · [Адаптер LMX: document.lm2:25707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25707)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_stylesheet_append_data](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L142)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:142 (libcss: css_stylesheet_append_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-142) · [Адаптер LMX: document.lm2:25707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25707)
 
 <a id="scenario-more_data_css_stylesheet"></a>
 **Загрузить таблицу стилей и включить её в каскад**
@@ -4706,7 +4706,7 @@ CssStylesheet:
         options\resolve := CssNative\resolveUrlCallback()
         Standard\assert(document\css\css_stylesheet_create(@options, @sheet) = CssNative\CSS_OK())
         Standard\assert(document\css\css_stylesheet_size(sheet, @before) = CssNative\CSS_OK())
-        document\css\libcss\css_error: status document\css\css_stylesheet_append_data(sheet, (cast: (const_uint8_t_ptr) @text[0]), Standard\strlen(@text[0]))
+        document\css\libcss\css_error: status document\css\css_stylesheet_append_data(sheet, (cast: (const: @uint8_t) @text[0]), Standard\strlen(@text[0]))
         Standard\assert(status = CssNative\CSS_OK() || status = CssNative\CSS_NEEDDATA())
         Standard\assert(document\css\css_stylesheet_data_done(sheet) = CssNative\CSS_OK())
         Standard\assert(document\css\css_stylesheet_size(sheet, @after) = CssNative\CSS_OK() && after > before)
@@ -4735,7 +4735,7 @@ CssStylesheet:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `@const_css_stylesheet_params` | parameter таблицы стилей |
+| `params` | `const: @css_stylesheet_params` | parameter таблицы стилей |
 | `stylesheet` | `@@css_stylesheet` | pointer на место для получения таблицы стилей |
 
 **Тип результата LMX:** `css_error`.
@@ -4746,7 +4746,7 @@ css_error css_stylesheet_create ( const css_stylesheet_params * params , css_sty
 
 **Результат:** CSS_OK при успехе, CSS_BADPARM при неверных parameter, CSS_NOMEM при нехватке memory
 
-**Форма вызова [`css_stylesheet_create`](../document.lm2#L25391):**
+**Форма вызова [`css_stylesheet_create`](../document.lm2#L25503):**
 
 ```lm2
 document\css\libcss\css_stylesheet_create(input_params input_stylesheet)
@@ -4754,9 +4754,9 @@ document\css\libcss\css_stylesheet_create(input_params input_stylesheet)
 
 **Реализация C:** [stylesheet.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-128)
 
-Источник: [stylesheet.c:119](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L119) · [stylesheet.h:138](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L138)
+Источник: [stylesheet.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-119) · [stylesheet.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-138) · [Адаптер LMX: document.lm2:25494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25494)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_stylesheet_create](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L138)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:138 (libcss: css_stylesheet_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-138) · [Адаптер LMX: document.lm2:25494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25494)
 
 
 <a id="method-capi_2b5b28013e80c753"></a>
@@ -4778,7 +4778,7 @@ css_error css_stylesheet_data_done ( css_stylesheet * sheet )
 
 **Результат:** CSS_OK в случае успеха, CSS_IMPORTS_PENDING, если ожидается импорт, в противном случае соответствующая ошибка
 
-**Форма вызова [`css_stylesheet_data_done`](../document.lm2#L26060):**
+**Форма вызова [`css_stylesheet_data_done`](../document.lm2#L26174):**
 
 ```lm2
 document\css\libcss\css_stylesheet_data_done(input_sheet)
@@ -4786,9 +4786,9 @@ document\css\libcss\css_stylesheet_data_done(input_sheet)
 
 **Реализация C:** [stylesheet.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-334)
 
-Источник: [stylesheet.c:326](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L326) · [stylesheet.h:144](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L144)
+Источник: [stylesheet.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-326) · [stylesheet.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-144) · [Адаптер LMX: document.lm2:26167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26167)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_stylesheet_data_done](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L144)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:144 (libcss: css_stylesheet_data_done)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-144) · [Адаптер LMX: document.lm2:26167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26167)
 
 
 <a id="method-capi_ea5c46202801267a"></a>
@@ -4810,7 +4810,7 @@ css_error css_stylesheet_destroy ( css_stylesheet * sheet )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_destroy`](../document.lm2#L26067):**
+**Форма вызова [`css_stylesheet_destroy`](../document.lm2#L26181):**
 
 ```lm2
 document\css\libcss\css_stylesheet_destroy(input_sheet)
@@ -4818,9 +4818,9 @@ document\css\libcss\css_stylesheet_destroy(input_sheet)
 
 **Реализация C:** [stylesheet.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-255)
 
-Источник: [stylesheet.c:249](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L249) · [stylesheet.h:140](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L140)
+Источник: [stylesheet.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-249) · [stylesheet.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-140) · [Адаптер LMX: document.lm2:26167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26167)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_stylesheet_destroy](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L140)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:140 (libcss: css_stylesheet_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-140) · [Адаптер LMX: document.lm2:26167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26167)
 
 
 <a id="method-capi_5dd3193ae10b4656"></a>
@@ -4843,7 +4843,7 @@ css_error css_stylesheet_get_disabled ( css_stylesheet * sheet , bool * disabled
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_get_disabled`](../document.lm2#L25661):**
+**Форма вызова [`css_stylesheet_get_disabled`](../document.lm2#L25773):**
 
 ```lm2
 document\css\libcss\css_stylesheet_get_disabled(input_sheet input_disabled)
@@ -4851,9 +4851,9 @@ document\css\libcss\css_stylesheet_get_disabled(input_sheet input_disabled)
 
 **Реализация C:** [stylesheet.c:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-557)
 
-Источник: [stylesheet.c:550](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L550) · [stylesheet.h:158](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L158)
+Источник: [stylesheet.c:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-550) · [stylesheet.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-158) · [Адаптер LMX: document.lm2:25764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25764)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_stylesheet_get_disabled](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L158)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:158 (libcss: css_stylesheet_get_disabled)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-158) · [Адаптер LMX: document.lm2:25764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25764)
 
 
 <a id="method-capi_9715894bede9ee21"></a>
@@ -4876,7 +4876,7 @@ css_error css_stylesheet_get_language_level ( css_stylesheet * sheet , css_langu
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_get_language_level`](../document.lm2#L25634):**
+**Форма вызова [`css_stylesheet_get_language_level`](../document.lm2#L25746):**
 
 ```lm2
 document\css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
@@ -4884,9 +4884,9 @@ document\css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
 
 **Реализация C:** [stylesheet.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-470)
 
-Источник: [stylesheet.c:463](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L463) · [stylesheet.h:151](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L151)
+Источник: [stylesheet.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-463) · [stylesheet.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-151) · [Адаптер LMX: document.lm2:25737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25737)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_stylesheet_get_language_level](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L151)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:151 (libcss: css_stylesheet_get_language_level)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-151) · [Адаптер LMX: document.lm2:25737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25737)
 
 
 <a id="method-capi_48c7077751189a02"></a>
@@ -4899,7 +4899,7 @@ document\css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sheet` | `@css_stylesheet` | Таблица стилей, из которой нужно получить заголовок |
-| `title` | `const_char_ptr_ptr` | pointer на местоположение, чтобы получить pointer на заголовок |
+| `title` | `const: @@char` | pointer на местоположение, чтобы получить pointer на заголовок |
 
 **Тип результата LMX:** `css_error`.
 
@@ -4909,7 +4909,7 @@ css_error css_stylesheet_get_title ( css_stylesheet * sheet , const char * * tit
 
 **Результат:** CSS_Ok в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_get_title`](../document.lm2#L25577):**
+**Форма вызова [`css_stylesheet_get_title`](../document.lm2#L25689):**
 
 ```lm2
 document\css\libcss\css_stylesheet_get_title(input_sheet input_title)
@@ -4917,9 +4917,9 @@ document\css\libcss\css_stylesheet_get_title(input_sheet input_title)
 
 **Реализация C:** [stylesheet.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-505)
 
-Источник: [stylesheet.c:498](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L498) · [stylesheet.h:154](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L154)
+Источник: [stylesheet.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-498) · [stylesheet.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-154) · [Адаптер LMX: document.lm2:25680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25680)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_stylesheet_get_title](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L154)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:154 (libcss: css_stylesheet_get_title)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-154) · [Адаптер LMX: document.lm2:25680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25680)
 
 
 <a id="method-capi_dcd5aaa34bbe30e6"></a>
@@ -4932,7 +4932,7 @@ document\css\libcss\css_stylesheet_get_title(input_sheet input_title)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sheet` | `@css_stylesheet` | Таблица стилей для получения URL из |
-| `url` | `const_char_ptr_ptr` | pointer на местоположение для получения pointer на URL |
+| `url` | `const: @@char` | pointer на местоположение для получения pointer на URL |
 
 **Тип результата LMX:** `css_error`.
 
@@ -4942,7 +4942,7 @@ css_error css_stylesheet_get_url ( css_stylesheet * sheet , const char * * url )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_get_url`](../document.lm2#L25590):**
+**Форма вызова [`css_stylesheet_get_url`](../document.lm2#L25702):**
 
 ```lm2
 document\css\libcss\css_stylesheet_get_url(input_sheet input_url)
@@ -4950,9 +4950,9 @@ document\css\libcss\css_stylesheet_get_url(input_sheet input_url)
 
 **Реализация C:** [stylesheet.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-488)
 
-Источник: [stylesheet.c:481](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L481) · [stylesheet.h:153](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L153)
+Источник: [stylesheet.c:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-481) · [stylesheet.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-153) · [Адаптер LMX: document.lm2:25693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25693)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_stylesheet_get_url](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L153)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:153 (libcss: css_stylesheet_get_url)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-153) · [Адаптер LMX: document.lm2:25693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25693)
 
 
 <a id="method-capi_bfa6e43f326a21d8"></a>
@@ -4981,7 +4981,7 @@ css_error css_stylesheet_next_pending_import ( css_stylesheet * parent , lwc_str
 
 Если клиент не может получить импортированную таблицу стилей, он должен зарегистрировать на ее месте пустую таблицу стилей с родительским элементом.
 
-**Форма вызова [`css_stylesheet_next_pending_import`](../document.lm2#L25695):**
+**Форма вызова [`css_stylesheet_next_pending_import`](../document.lm2#L25807):**
 
 ```lm2
 document\css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
@@ -4989,9 +4989,9 @@ document\css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
 
 **Реализация C:** [stylesheet.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-400)
 
-Источник: [stylesheet.c:378](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L378) · [stylesheet.h:146](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L146)
+Источник: [stylesheet.c:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-378) · [stylesheet.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-146) · [Адаптер LMX: document.lm2:25791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25791)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_stylesheet_next_pending_import](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L146)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:146 (libcss: css_stylesheet_next_pending_import)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-146) · [Адаптер LMX: document.lm2:25791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25791)
 
 
 <a id="method-capi_e9f2366b60474298"></a>
@@ -5014,7 +5014,7 @@ css_error css_stylesheet_quirks_allowed ( css_stylesheet * sheet , bool * allowe
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_quirks_allowed`](../document.lm2#L25648):**
+**Форма вызова [`css_stylesheet_quirks_allowed`](../document.lm2#L25760):**
 
 ```lm2
 document\css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
@@ -5022,9 +5022,9 @@ document\css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
 
 **Реализация C:** [stylesheet.c:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-522)
 
-Источник: [stylesheet.c:515](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L515) · [stylesheet.h:155](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L155) · [stylesheet.c:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/stylesheet.c#L515)
+Источник: [stylesheet.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-515) · [stylesheet.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-155) · [Адаптер LMX: document.lm2:25751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25751) · [stylesheet.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-515)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_stylesheet_quirks_allowed](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L155)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:155 (libcss: css_stylesheet_quirks_allowed)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-155) · [Адаптер LMX: document.lm2:25751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25751)
 
 
 <a id="method-capi_2b5c74fa3e4286fb"></a>
@@ -5049,7 +5049,7 @@ css_error css_stylesheet_register_import ( css_stylesheet * parent , css_stylesh
 
 Право собственности на импортированную таблицу стилей сохраняется за клиентом.
 
-**Форма вызова [`css_stylesheet_register_import`](../document.lm2#L26049):**
+**Форма вызова [`css_stylesheet_register_import`](../document.lm2#L26163):**
 
 ```lm2
 document\css\libcss\css_stylesheet_register_import(input_parent input_child)
@@ -5057,9 +5057,9 @@ document\css\libcss\css_stylesheet_register_import(input_parent input_child)
 
 **Реализация C:** [stylesheet.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-437)
 
-Источник: [stylesheet.c:426](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L426) · [stylesheet.h:148](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L148)
+Источник: [stylesheet.c:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-426) · [stylesheet.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-148) · [Адаптер LMX: document.lm2:26153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26153)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_stylesheet_register_import](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L148)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:148 (libcss: css_stylesheet_register_import)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-148) · [Адаптер LMX: document.lm2:26153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-26153)
 
 
 <a id="method-capi_9c46cefc8d04c715"></a>
@@ -5082,7 +5082,7 @@ css_error css_stylesheet_set_disabled ( css_stylesheet * sheet , bool disabled )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_set_disabled`](../document.lm2#L25620):**
+**Форма вызова [`css_stylesheet_set_disabled`](../document.lm2#L25732):**
 
 ```lm2
 document\css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
@@ -5090,9 +5090,9 @@ document\css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
 
 **Реализация C:** [stylesheet.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-574)
 
-Источник: [stylesheet.c:567](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L567) · [stylesheet.h:159](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L159)
+Источник: [stylesheet.c:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-567) · [stylesheet.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-159) · [Адаптер LMX: document.lm2:25723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25723)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_stylesheet_set_disabled](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L159)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:159 (libcss: css_stylesheet_set_disabled)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-159) · [Адаптер LMX: document.lm2:25723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25723)
 
 
 <a id="method-capi_722bc72dad943bde"></a>
@@ -5115,7 +5115,7 @@ css_error css_stylesheet_size ( css_stylesheet * sheet , size_t * size )
 
 **Результат:** CSS_OK об успехе.
 
-**Форма вызова [`css_stylesheet_size`](../document.lm2#L25709):**
+**Форма вызова [`css_stylesheet_size`](../document.lm2#L25821):**
 
 ```lm2
 document\css\libcss\css_stylesheet_size(input_sheet input_size)
@@ -5142,9 +5142,9 @@ int: matched observed = expectedStatus
 
 **Реализация C:** [stylesheet.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-596)
 
-Источник: [stylesheet.c:586](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L586) · [stylesheet.h:161](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L161)
+Источник: [stylesheet.c:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-586) · [stylesheet.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-161) · [Адаптер LMX: document.lm2:25812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25812)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_stylesheet_size](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L161)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:161 (libcss: css_stylesheet_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-161) · [Адаптер LMX: document.lm2:25812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25812)
 
 
 <a id="method-capi_8643f22bc690e4db"></a>
@@ -5167,7 +5167,7 @@ css_error css_stylesheet_used_quirks ( css_stylesheet * sheet , bool * quirks )
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-**Форма вызова [`css_stylesheet_used_quirks`](../document.lm2#L25674):**
+**Форма вызова [`css_stylesheet_used_quirks`](../document.lm2#L25786):**
 
 ```lm2
 document\css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
@@ -5175,9 +5175,9 @@ document\css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
 
 **Реализация C:** [stylesheet.c:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-540)
 
-Источник: [stylesheet.c:533](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L533) · [stylesheet.h:156](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L156)
+Источник: [stylesheet.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-533) · [stylesheet.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-156) · [Адаптер LMX: document.lm2:25777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25777)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss: css_stylesheet_used_quirks](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L156)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:156 (libcss: css_stylesheet_used_quirks)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-156) · [Адаптер LMX: document.lm2:25777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25777)
 
 
 <a id="method-capi_85192469cad7a517"></a>
@@ -5187,8 +5187,8 @@ document\css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `const_css_fixed` | Левый операнд с фиксированной точкой для вычитания. † |
-| `y` | `const_css_fixed` | Правый операнд с фиксированной точкой для вычитания. † |
+| `x` | `const: css_fixed` | Левый операнд с фиксированной точкой для вычитания. † |
+| `y` | `const: css_fixed` | Правый операнд с фиксированной точкой для вычитания. † |
 
 **Тип результата LMX:** `css_fixed`.
 
@@ -5198,15 +5198,15 @@ static inline css_fixed css_subtract_fixed ( const css_fixed x , const css_fixed
 
 **Нативный результат:** `css_fixed`.
 
-**Форма вызова [`css_subtract_fixed`](../document.lm2#L24389):**
+**Форма вызова [`css_subtract_fixed`](../document.lm2#L24473):**
 
 ```lm2
 document\css\libcss\css_subtract_fixed(input_x input_y)
 ```
 
-**Реализация в заголовке:** [fpmath.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-42)
+**Реализация в заголовке:** [fpmath.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-42) · [Адаптер LMX: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24448)
 
-Источник: [fpmath.h:42](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L42)
+Источник: [fpmath.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-42) · [Адаптер LMX: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24448)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -5220,8 +5220,8 @@ document\css\libcss\css_subtract_fixed(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `css_pixels` | `const_css_fixed` | [in] Длина в CSS-пикселях. |
-| `device_dpi` | `const_css_fixed` | [in] Устройство точек на дюйм. |
+| `css_pixels` | `const: css_fixed` | [in] Длина в CSS-пикселях. |
+| `device_dpi` | `const: css_fixed` | [in] Устройство точек на дюйм. |
 
 **Тип результата LMX:** `css_fixed`.
 
@@ -5231,15 +5231,15 @@ static inline css_fixed css_unit_css2device_px ( const css_fixed css_pixels , co
 
 **Результат:** Длина в пикселях устройства.
 
-**Форма вызова [`css_unit_css2device_px`](../document.lm2#L24347):**
+**Форма вызова [`css_unit_css2device_px`](../document.lm2#L24431):**
 
 ```lm2
 document\css\libcss\css_unit_css2device_px(input_css_pixels input_device_dpi)
 ```
 
-**Реализация в заголовке:** [unit.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-85)
+**Реализация в заголовке:** [unit.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-85) · [Адаптер LMX: document.lm2:24422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24422)
 
-Источник: [unit.h:78](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L78) · [unit.h:85](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L85)
+Источник: [unit.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-78) · [Адаптер LMX: document.lm2:24422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24422) · [unit.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-85) · [Адаптер LMX: document.lm2:24422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24422)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -5253,8 +5253,8 @@ document\css\libcss\css_unit_css2device_px(input_css_pixels input_device_dpi)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `device_pixels` | `const_css_fixed` | [in] Длина в физических пикселях. |
-| `device_dpi` | `const_css_fixed` | [in] Устройство точек на дюйм. |
+| `device_pixels` | `const: css_fixed` | [in] Длина в физических пикселях. |
+| `device_dpi` | `const: css_fixed` | [in] Устройство точек на дюйм. |
 
 **Тип результата LMX:** `css_fixed`.
 
@@ -5264,15 +5264,15 @@ static inline css_fixed css_unit_device2css_px ( const css_fixed device_pixels ,
 
 **Результат:** Длина в CSS-пикселях.
 
-**Форма вызова [`css_unit_device2css_px`](../document.lm2#L24360):**
+**Форма вызова [`css_unit_device2css_px`](../document.lm2#L24444):**
 
 ```lm2
 document\css\libcss\css_unit_device2css_px(input_device_pixels input_device_dpi)
 ```
 
-**Реализация в заголовке:** [unit.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-99)
+**Реализация в заголовке:** [unit.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:24435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24435)
 
-Источник: [unit.h:92](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L92) · [unit.h:99](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L99)
+Источник: [unit.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-92) · [Адаптер LMX: document.lm2:24435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24435) · [unit.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:24435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24435)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -5286,10 +5286,10 @@ document\css\libcss\css_unit_device2css_px(input_device_pixels input_device_dpi)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | [in] Стиль для выполнения преобразования или NULL. |
-| `ctx` | `@const_css_unit_ctx` | [in] context преобразования единиц длины. |
-| `length` | `const_css_fixed` | [in] Длина для преобразования. |
-| `unit` | `const_css_unit` | [in] Текущая единица длины. |
+| `style` | `const: @css_computed_style` | [in] Стиль для выполнения преобразования или NULL. |
+| `ctx` | `const: @css_unit_ctx` | [in] context преобразования единиц длины. |
+| `length` | `const: css_fixed` | [in] Длина для преобразования. |
+| `unit` | `const: css_unit` | [in] Текущая единица длины. |
 
 **Тип результата LMX:** `css_fixed`.
 
@@ -5299,7 +5299,7 @@ css_fixed css_unit_font_size_len2pt ( const css_computed_style * style , const c
 
 **Результат:** Длина в пунктах.
 
-**Форма вызова [`css_unit_font_size_len2pt`](../document.lm2#L24752):**
+**Форма вызова [`css_unit_font_size_len2pt`](../document.lm2#L24827):**
 
 ```lm2
 document\css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length input_unit)
@@ -5314,7 +5314,7 @@ document\css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length
 
 **Реализация C:** [unit.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=ru#line-119)
 
-Источник: [unit.c:118](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/unit.c#L118) · [unit.h:106](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L106) · [unit.h:115](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L115)
+Источник: [unit.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=ru#line-118) · [unit.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-106) · [Адаптер LMX: document.lm2:24814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24814) · [unit.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-115) · [Адаптер LMX: document.lm2:24814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24814)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -5328,10 +5328,10 @@ document\css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | [in] Стиль для выполнения преобразования или NULL. |
-| `ctx` | `@const_css_unit_ctx` | [in] context преобразования единиц длины. |
-| `length` | `const_css_fixed` | [in] Длина для преобразования. |
-| `unit` | `const_css_unit` | [in] Текущая единица длины. |
+| `style` | `const: @css_computed_style` | [in] Стиль для выполнения преобразования или NULL. |
+| `ctx` | `const: @css_unit_ctx` | [in] context преобразования единиц длины. |
+| `length` | `const: css_fixed` | [in] Длина для преобразования. |
+| `unit` | `const: css_unit` | [in] Текущая единица длины. |
 
 **Тип результата LMX:** `css_fixed`.
 
@@ -5341,7 +5341,7 @@ css_fixed css_unit_len2css_px ( const css_computed_style * style , const css_uni
 
 **Результат:** Длина в пикселях CSS.
 
-**Форма вызова [`css_unit_len2css_px`](../document.lm2#L24762):**
+**Форма вызова [`css_unit_len2css_px`](../document.lm2#L24837):**
 
 ```lm2
 document\css\libcss\css_unit_len2css_px(input_style input_ctx input_length input_unit)
@@ -5356,7 +5356,7 @@ document\css\libcss\css_unit_len2css_px(input_style input_ctx input_length input
 
 **Реализация C:** [unit.c:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=ru#line-338)
 
-Источник: [unit.c:337](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/unit.c#L337) · [unit.h:121](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L121) · [unit.h:130](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L130)
+Источник: [unit.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=ru#line-337) · [unit.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-121) · [Адаптер LMX: document.lm2:24814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24814) · [unit.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-130) · [Адаптер LMX: document.lm2:24814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24814)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -5370,10 +5370,10 @@ document\css\libcss\css_unit_len2css_px(input_style input_ctx input_length input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `@const_css_computed_style` | [in] Стиль для выполнения преобразования или NULL. |
-| `ctx` | `@const_css_unit_ctx` | [in] context преобразования единиц длины. |
-| `length` | `const_css_fixed` | [in] Длина для преобразования. |
-| `unit` | `const_css_unit` | [in] Текущая единица длины. |
+| `style` | `const: @css_computed_style` | [in] Стиль для выполнения преобразования или NULL. |
+| `ctx` | `const: @css_unit_ctx` | [in] context преобразования единиц длины. |
+| `length` | `const: css_fixed` | [in] Длина для преобразования. |
+| `unit` | `const: css_unit` | [in] Текущая единица длины. |
 
 **Тип результата LMX:** `css_fixed`.
 
@@ -5383,7 +5383,7 @@ css_fixed css_unit_len2device_px ( const css_computed_style * style , const css_
 
 **Результат:** Длина в пикселях устройства.
 
-**Форма вызова [`css_unit_len2device_px`](../document.lm2#L24772):**
+**Форма вызова [`css_unit_len2device_px`](../document.lm2#L24847):**
 
 ```lm2
 document\css\libcss\css_unit_len2device_px(input_style input_ctx input_length input_unit)
@@ -5398,6 +5398,6 @@ document\css\libcss\css_unit_len2device_px(input_style input_ctx input_length in
 
 **Реализация C:** [unit.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=ru#line-358)
 
-Источник: [unit.c:357](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/unit.c#L357) · [unit.h:136](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L136) · [unit.h:145](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L145)
+Источник: [unit.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=ru#line-357) · [unit.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-136) · [Адаптер LMX: document.lm2:24814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24814) · [unit.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=ru#line-145) · [Адаптер LMX: document.lm2:24814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24814)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)

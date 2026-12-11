@@ -10,12 +10,12 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_stb.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L77065) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
-| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2337) | Работа с PNG и распаковка DEFLATE. |
-| LodePNG | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L71783) | Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима. |
-| NanoJPEG | [Справка](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/graphics_nanojpeg.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L73183) | Декодирование baseline JPEG в буферы библиотеки. |
-| Olive.c | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L73281) | Рисование в пиксельной памяти вызывающего с явными шириной, высотой и шагом строки. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L74883) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_stb.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L76410) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
+| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2282) | Работа с PNG и распаковка DEFLATE. |
+| LodePNG | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L71151) | Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима. |
+| NanoJPEG | [Справка](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/graphics_nanojpeg.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L72503) | Декодирование baseline JPEG в буферы библиотеки. |
+| Olive.c | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L72601) | Рисование в пиксельной памяти вызывающего с явными шириной, высотой и шагом строки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L74238) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Связанные группы
 
@@ -74,13 +74,13 @@ Pixels:
 | `format` | Представление пикселя: состав и порядок каналов, тип компонента и разрядность. Выбирайте его для фактически передаваемых данных. |
 | `pixels` | Память пикселей для создания поверхности поверх существующего буфера; сохраняйте её до конца использования поверхности. |
 
-- [`image\CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L75247)
+- [`image\CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L74572)
 
   Выделите новую поверхность с определенным format пикселей.
 
   **Результат:** новая structure SDL_Surface, которая создается, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L75247):**
+  **Форма вызова [`SDL_CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L74572):**
 
   ```lm2
   image\sdl\CreateSurface(input_width input_height input_format)
@@ -104,19 +104,19 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-195)
 
-  Источник: [SDL_surface.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L192) · [SDL_surface.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L155)
+  Источник: [SDL_surface.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-192) · [SDL_surface.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-155) · [Адаптер LMX: image.lm2:74560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74560)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1b834c71246af6d5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CreateSurface](https://wiki.libsdl.org/SDL3/SDL_CreateSurface) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L75357)
+- [`image\CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L74682)
 
   Выделите новую поверхность с определенным format пикселей и существующими данными пикселей.
 
   **Результат:** новая structure SDL_Surface, которая создается, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L75357):**
+  **Форма вызова [`SDL_CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L74682):**
 
   ```lm2
   image\sdl\CreateSurfaceFrom(input_width input_height input_format input_pixels input_pitch)
@@ -145,17 +145,17 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-253)
 
-  Источник: [SDL_surface.c:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L249) · [SDL_surface.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L175)
+  Источник: [SDL_surface.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-249) · [SDL_surface.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-175) · [Адаптер LMX: image.lm2:74666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74666)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_00e5e79faeab20dc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CreateSurfaceFrom](https://wiki.libsdl.org/SDL3/SDL_CreateSurfaceFrom) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L76438)
+- [`image\DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L75763)
 
   Освободите поверхность.
 
-  **Форма вызова [`SDL_DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L76438):**
+  **Форма вызова [`SDL_DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L75763):**
 
   ```lm2
   image\sdl\DestroySurface(input_surface)
@@ -179,19 +179,19 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:3069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-3069)
 
-  Источник: [SDL_surface.c:3066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L3066) · [SDL_surface.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L205)
+  Источник: [SDL_surface.c:3066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-3066) · [SDL_surface.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-205) · [Адаптер LMX: image.lm2:75758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75758)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e7e433af554a6353).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_DestroySurface](https://wiki.libsdl.org/SDL3/SDL_DestroySurface) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L76343)
+- [`image\DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L75668)
 
   Создает новую поверхность, идентичную существующей поверхности.
 
   **Результат:** копия поверхности или NULL при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L76343):**
+  **Форма вызова [`SDL_DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L75668):**
 
   ```lm2
   image\sdl\DuplicateSurface(input_surface)
@@ -226,7 +226,7 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:2221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-2221)
 
-  Источник: [SDL_surface.h:1050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1050) · [SDL_surface.h:1069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1069)
+  Источник: [SDL_surface.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1050) · [Адаптер LMX: image.lm2:75661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75661) · [SDL_surface.h:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1069) · [Адаптер LMX: image.lm2:75661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75661)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9e071683c79ced76).
 
@@ -246,13 +246,13 @@ Pixels:
 | `angle`, `flip`, `scale`, `scaleMode` | Поворот, отражение, масштаб и способ фильтрации при изменении размера. |
 | `top_height`, `bottom_height`, `left_width`, `right_width` | Размеры краёв для девятичастного масштабирования; центральная область масштабируется отдельно. |
 
-- [`image\BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L76012)
+- [`image\BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L75337)
 
   Выполняет быстрый перенос от исходной поверхности к целевой поверхности с обрезкой.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L76012):**
+  **Форма вызова [`SDL_BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L75337):**
 
   ```lm2
   image\sdl\BlitSurface(input_src input_srcrect input_dst input_dstrect)
@@ -317,19 +317,19 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1026)
 
-  Источник: [SDL_surface.h:1331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1331) · [SDL_surface.h:1402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1402)
+  Источник: [SDL_surface.h:1331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1331) · [Адаптер LMX: image.lm2:75321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75321) · [SDL_surface.h:1402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1402) · [Адаптер LMX: image.lm2:75321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75321)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8b7fa07421a45bb6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_BlitSurface](https://wiki.libsdl.org/SDL3/SDL_BlitSurface) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L75991)
+- [`image\BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L75316)
 
   Выполните масштабированный блит с использованием алгоритма сетки 9 до целевой поверхности, которая может иметь другой format.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L75991):**
+  **Форма вызова [`SDL_BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L75316):**
 
   ```lm2
   image\sdl\BlitSurface9Grid(input_src input_srcrect input_left_width input_right_width input_top_height input_bottom_height input_scale input_scaleMode input_dst input_dstrect)
@@ -350,19 +350,19 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:1587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1587)
 
-  Источник: [SDL_surface.h:1554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1554) · [SDL_surface.h:1588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1588)
+  Источник: [SDL_surface.h:1554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1554) · [Адаптер LMX: image.lm2:75288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75288) · [SDL_surface.h:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1588) · [Адаптер LMX: image.lm2:75288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75288)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ba0da467e7d1e5b0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_BlitSurface9Grid](https://wiki.libsdl.org/SDL3/SDL_BlitSurface9Grid) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L76024)
+- [`image\BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L75349)
 
   Выполните мозаичный блит до целевой поверхности, которая может иметь другой format.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L76024):**
+  **Форма вызова [`SDL_BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L75349):**
 
   ```lm2
   image\sdl\BlitSurfaceTiled(input_src input_srcrect input_dst input_dstrect)
@@ -383,19 +383,19 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:1362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1362)
 
-  Источник: [SDL_surface.h:1500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1500) · [SDL_surface.h:1523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1523)
+  Источник: [SDL_surface.h:1500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1500) · [Адаптер LMX: image.lm2:75321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75321) · [SDL_surface.h:1523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1523) · [Адаптер LMX: image.lm2:75321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75321)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6945a99db09cc76b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_BlitSurfaceTiled](https://wiki.libsdl.org/SDL3/SDL_BlitSurfaceTiled) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L76035)
+- [`image\BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L75360)
 
   Выполняйте только поверхностный блиттинг на низком уровне.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L76035):**
+  **Форма вызова [`SDL_BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L75360):**
 
   ```lm2
   image\sdl\BlitSurfaceUnchecked(input_src input_srcrect input_dst input_dstrect)
@@ -421,19 +421,19 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1016)
 
-  Источник: [SDL_surface.c:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L1005) · [SDL_surface.h:1404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1404)
+  Источник: [SDL_surface.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1005) · [SDL_surface.h:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1404) · [Адаптер LMX: image.lm2:75321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75321)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_de48f9552a146265).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_BlitSurfaceUnchecked](https://wiki.libsdl.org/SDL3/SDL_BlitSurfaceUnchecked) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L75608)
+- [`image\ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L74933)
 
   Очистите поверхность определенным цветом с точностью с плавающей запятой.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L75608):**
+  **Форма вызова [`SDL_ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L74933):**
 
   ```lm2
   image\sdl\ClearSurface(input_surface input_r input_g input_b input_a)
@@ -454,19 +454,19 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:2687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-2687)
 
-  Источник: [SDL_surface.h:1252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1252) · [SDL_surface.h:1273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1273)
+  Источник: [SDL_surface.h:1252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1252) · [Адаптер LMX: image.lm2:74918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74918) · [SDL_surface.h:1273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1273) · [Адаптер LMX: image.lm2:74918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74918)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_85c9bef8f650e14b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_ClearSurface](https://wiki.libsdl.org/SDL3/SDL_ClearSurface) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L75447)
+- [`image\FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L74772)
 
   Перевернуть поверхность вертикально или горизонтально.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L75447):**
+  **Форма вызова [`SDL_FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L74772):**
 
   ```lm2
   image\sdl\FlipSurface(input_surface input_flip)
@@ -497,19 +497,19 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:1839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1839)
 
-  Источник: [SDL_surface.h:1006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1006) · [SDL_surface.h:1019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1019)
+  Источник: [SDL_surface.h:1006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1006) · [Адаптер LMX: image.lm2:74763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74763) · [SDL_surface.h:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1019) · [Адаптер LMX: image.lm2:74763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74763)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bbdb65bfaabc7fe9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_FlipSurface](https://wiki.libsdl.org/SDL3/SDL_FlipSurface) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L75588)
+- [`image\RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L74913)
 
   Возвращает копию поверхности, повернутой на несколько градусов по часовой стрелке.
 
   **Результат:** повернутая копия поверхности или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L75588):**
+  **Форма вызова [`SDL_RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L74913):**
 
   ```lm2
   image\sdl\RotateSurface(input_surface input_angle)
@@ -532,33 +532,33 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:2181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-2181)
 
-  Источник: [SDL_surface.h:1021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1021) · [SDL_surface.h:1048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1048)
+  Источник: [SDL_surface.h:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1021) · [Адаптер LMX: image.lm2:74904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74904) · [SDL_surface.h:1048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1048) · [Адаптер LMX: image.lm2:74904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74904)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff34f7f20e896699).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RotateSurface](https://wiki.libsdl.org/SDL3/SDL_RotateSurface) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2563)
+- [`image\cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2489)
 
-  **Форма вызова [`cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2563):**
+  **Форма вызова [`cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2489):**
 
   ```lm2
   image\cute_png\cp_flip_image_horizontal(input_img)
   ```
 
-  **Реализация в заголовке:** [cute_png.h:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1359)
+  **Реализация в заголовке:** [cute_png.h:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1359) · [Адаптер LMX: image.lm2:2485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2485)
 
-  Источник: [cute_png.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L173)
+  Источник: [cute_png.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-173) · [Адаптер LMX: image.lm2:2485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2485)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.ru.md#method-capi_87b5c4379f0af786).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
 
-- [`image\lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L72242)
+- [`image\lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L71560)
 
   return value — это error code (0 означает отсутствие ошибки)
 
-  **Форма вызова [`lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L72242):**
+  **Форма вызова [`lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L71560):**
 
   ```lm2
   image\lodepng\lodepng_info_copy(input_dest input_source)
@@ -566,17 +566,17 @@ Pixels:
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:3417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3417)
 
-  Источник: [lodepng.h:776](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L776) · [lodepng.h:777](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L777)
+  Источник: [lodepng.h:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-776) · [Адаптер LMX: image.lm2:71552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71552) · [lodepng.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-777) · [Адаптер LMX: image.lm2:71552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71552)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_bac932605d2c4710).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_info_copy](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L777)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:777 (lodepng: lodepng_info_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-777) · [Адаптер LMX: image.lm2:71552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71552)
 
-- [`image\lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L72255)
+- [`image\lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L71573)
 
   return value — это error code (0 означает отсутствие ошибки)
 
-  **Форма вызова [`lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L72255):**
+  **Форма вызова [`lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L71573):**
 
   ```lm2
   image\lodepng\lodepng_state_copy(input_dest input_source)
@@ -584,13 +584,13 @@ Pixels:
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:5661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5661)
 
-  Источник: [lodepng.h:975](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L975) · [lodepng.h:976](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L976)
+  Источник: [lodepng.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-975) · [Адаптер LMX: image.lm2:71565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71565) · [lodepng.h:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-976) · [Адаптер LMX: image.lm2:71565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71565)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_75c730d77e3b3d6b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_state_copy](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L976)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:976 (lodepng: lodepng_state_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-976) · [Адаптер LMX: image.lm2:71565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71565)
 
-- [`image\olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L73665)
+- [`image\olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L72985)
 
   **Фрагмент исходного примера:**
 
@@ -612,7 +612,7 @@ Pixels:
 
   Понадобится интерактивный терминал с поддержкой управляющих последовательностей ANSI. Лицензия примера — MIT.
 
-  **Форма вызова [`olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L73665):**
+  **Форма вызова [`olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L72985):**
 
   ```lm2
   image\olive\olivec_fill(input_oc input_color)
@@ -620,15 +620,15 @@ Pixels:
 
   **Реализация C:** [olive.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-554)
 
-  Источник: [olive.c:419](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L419) · [dots3d.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L29)
+  Источник: [olive.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-419) · [dots3d.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Folive%2Fdemos%2Fdots3d.c&lang=ru#line-29)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_df883c9ef71b0a37).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_fill](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L419)
+  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:419 (olive: olivec_fill)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-419)
 
-- [`image\olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L73410)
+- [`image\olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L72730)
 
-  **Форма вызова [`olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L73410):**
+  **Форма вызова [`olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L72730):**
 
   ```lm2
   image\olive\olivec_sprite_copy(input_oc input_x input_y input_w input_h input_sprite)
@@ -636,11 +636,11 @@ Pixels:
 
   **Реализация C:** [olive.c:932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-932)
 
-  Источник: [olive.c:435](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L435) · [olive.c:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L435)
+  Источник: [olive.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-435) · [olive.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-435)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_1a8016188a31f69b).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_sprite_copy](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L435)
+  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:435 (olive: olivec_sprite_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-435)
 
 <a id="family-surfaces-access"></a>
 ### Доступ к памяти поверхности
@@ -651,13 +651,13 @@ Pixels:
 | --- | --- |
 | `surface` | Поверхность, память которой блокируется для прямого доступа к пикселям. После работы с пикселями передайте ту же поверхность в UnlockSurface. |
 
-- [`image\LockSurface`](../../docs/core_catalog/bindings/image.lm2#L76389)
+- [`image\LockSurface`](../../docs/core_catalog/bindings/image.lm2#L75714)
 
   Настройте поверхность для прямого доступа к пикселям.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_LockSurface`](../../docs/core_catalog/bindings/image.lm2#L76389):**
+  **Форма вызова [`SDL_LockSurface`](../../docs/core_catalog/bindings/image.lm2#L75714):**
 
   ```lm2
   image\sdl\LockSurface(input_surface)
@@ -697,17 +697,17 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:1729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1729)
 
-  Источник: [SDL_surface.c:1726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L1726) · [SDL_surface.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L469)
+  Источник: [SDL_surface.c:1726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1726) · [SDL_surface.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-469) · [Адаптер LMX: image.lm2:75707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75707)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9e1c11198c5ed9fb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_LockSurface](https://wiki.libsdl.org/SDL3/SDL_LockSurface) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L76450)
+- [`image\UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L75775)
 
   Отпустите поверхность после прямого доступа к пикселям.
 
-  **Форма вызова [`SDL_UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L76450):**
+  **Форма вызова [`SDL_UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L75775):**
 
   ```lm2
   image\sdl\UnlockSurface(input_surface)
@@ -728,7 +728,7 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:1756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1756)
 
-  Источник: [SDL_surface.c:1753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L1753) · [SDL_surface.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L497)
+  Источник: [SDL_surface.c:1753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1753) · [SDL_surface.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-497) · [Адаптер LMX: image.lm2:75758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75758)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1c13ec13e3c50459).
 
@@ -745,13 +745,13 @@ Pixels:
 | `blendMode`, `enabled` | Режим смешивания и включение выбранного свойства поверхности. |
 | `count` | Место для количества возвращённых альтернативных изображений. |
 
-- [`image\AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L76356)
+- [`image\AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L75681)
 
   Добавьте альтернативную версию поверхности.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L76356):**
+  **Форма вызова [`SDL_AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L75681):**
 
   ```lm2
   image\sdl\AddSurfaceAlternateImage(input_surface input_image)
@@ -776,19 +776,19 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-464)
 
-  Источник: [SDL_surface.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L378) · [SDL_surface.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L404)
+  Источник: [SDL_surface.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-378) · [Адаптер LMX: image.lm2:75672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75672) · [SDL_surface.h:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-404) · [Адаптер LMX: image.lm2:75672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75672)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_da59074a3c2d01ca).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_AddSurfaceAlternateImage](https://wiki.libsdl.org/SDL3/SDL_AddSurfaceAlternateImage) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L75784)
+- [`image\GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L75109)
 
   Получите режим наложения, используемый для операций копирования.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L75784):**
+  **Форма вызова [`SDL_GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L75109):**
 
   ```lm2
   image\sdl\GetSurfaceBlendMode(input_surface input_blendMode)
@@ -807,19 +807,19 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-927)
 
-  Источник: [SDL_surface.h:944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L944) · [SDL_surface.h:958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L958)
+  Источник: [SDL_surface.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-944) · [Адаптер LMX: image.lm2:75100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75100) · [SDL_surface.h:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-958) · [Адаптер LMX: image.lm2:75100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75100)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6fe5c0bdc520fbe2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetSurfaceBlendMode](https://wiki.libsdl.org/SDL3/SDL_GetSurfaceBlendMode) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L76097)
+- [`image\GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L75422)
 
   Получите array, включающий все версии поверхности.
 
   **Результат:** завершенный array pointer NULL SDL_Surface или NULL в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова [`SDL_GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L76097):**
+  **Форма вызова [`SDL_GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L75422):**
 
   ```lm2
   image\sdl\GetSurfaceImages(input_surface input_count)
@@ -845,19 +845,19 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-494)
 
-  Источник: [SDL_surface.h:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L422) · [SDL_surface.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L448)
+  Источник: [SDL_surface.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-422) · [Адаптер LMX: image.lm2:75412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75412) · [SDL_surface.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-448) · [Адаптер LMX: image.lm2:75412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75412)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_aeba1cf708f9c7a9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetSurfaceImages](https://wiki.libsdl.org/SDL3/SDL_GetSurfaceImages) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L76378)
+- [`image\GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L75703)
 
   Получите свойства, связанные с поверхностью.
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L76378):**
+  **Форма вызова [`SDL_GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L75703):**
 
   ```lm2
   image\sdl\GetSurfaceProperties(input_surface)
@@ -883,17 +883,17 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-295)
 
-  Источник: [SDL_surface.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L221) · [SDL_surface.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L259)
+  Источник: [SDL_surface.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-221) · [Адаптер LMX: image.lm2:75696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75696) · [SDL_surface.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-259) · [Адаптер LMX: image.lm2:75696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75696)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d3ff48f2a9938158).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetSurfaceProperties](https://wiki.libsdl.org/SDL3/SDL_GetSurfaceProperties) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L76444)
+- [`image\RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L75769)
 
   Удалите все альтернативные версии поверхности.
 
-  **Форма вызова [`SDL_RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L76444):**
+  **Форма вызова [`SDL_RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L75769):**
 
   ```lm2
   image\sdl\RemoveSurfaceAlternateImages(input_surface)
@@ -916,19 +916,19 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-592)
 
-  Источник: [SDL_surface.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L450) · [SDL_surface.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L467)
+  Источник: [SDL_surface.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-450) · [Адаптер LMX: image.lm2:75758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75758) · [SDL_surface.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-467) · [Адаптер LMX: image.lm2:75758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75758)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_65f2c0a89ffc67df).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RemoveSurfaceAlternateImages](https://wiki.libsdl.org/SDL3/SDL_RemoveSurfaceAlternateImages) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L75419)
+- [`image\SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L74744)
 
   Установите режим наложения, используемый для операций копирования.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L75419):**
+  **Форма вызова [`SDL_SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L74744):**
 
   ```lm2
   image\sdl\SetSurfaceBlendMode(input_surface input_blendMode)
@@ -949,19 +949,19 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-879)
 
-  Источник: [SDL_surface.h:923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L923) · [SDL_surface.h:942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L942)
+  Источник: [SDL_surface.h:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-923) · [Адаптер LMX: image.lm2:74735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74735) · [SDL_surface.h:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-942) · [Адаптер LMX: image.lm2:74735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74735)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_adca27232af044f3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetSurfaceBlendMode](https://wiki.libsdl.org/SDL3/SDL_SetSurfaceBlendMode) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L75740)
+- [`image\SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L75065)
 
   Установите подсказку ускорения RLE для поверхности.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L75740):**
+  **Форма вызова [`SDL_SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L75065):**
 
   ```lm2
   image\sdl\SetSurfaceRLE(input_surface input_enabled)
@@ -984,19 +984,19 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-608)
 
-  Источник: [SDL_surface.h:732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L732) · [SDL_surface.h:752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L752)
+  Источник: [SDL_surface.h:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-732) · [Адаптер LMX: image.lm2:75056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75056) · [SDL_surface.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-752) · [Адаптер LMX: image.lm2:75056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75056)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0c766df9738e9d84).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetSurfaceRLE](https://wiki.libsdl.org/SDL3/SDL_SetSurfaceRLE) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L76396)
+- [`image\SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L75721)
 
   Возвращает информацию о том, имеются ли у поверхности альтернативные версии.
 
   **Результат:** true, если доступны альтернативные версии, или false в противном случае.
 
-  **Форма вызова [`SDL_SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L76396):**
+  **Форма вызова [`SDL_SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L75721):**
 
   ```lm2
   image\sdl\SurfaceHasAlternateImages(input_surface)
@@ -1017,19 +1017,19 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-485)
 
-  Источник: [SDL_surface.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L406) · [SDL_surface.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L420)
+  Источник: [SDL_surface.h:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-406) · [Адаптер LMX: image.lm2:75707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75707) · [SDL_surface.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-420) · [Адаптер LMX: image.lm2:75707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75707)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9aba7463a927f3be).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SurfaceHasAlternateImages](https://wiki.libsdl.org/SDL3/SDL_SurfaceHasAlternateImages) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L76410)
+- [`image\SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L75735)
 
   Возвращает, включена ли поверхность RLE.
 
   **Результат:** true, если поверхность включена RLE, в противном случае — false.
 
-  **Форма вызова [`SDL_SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L76410):**
+  **Форма вызова [`SDL_SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L75735):**
 
   ```lm2
   image\sdl\SurfaceHasRLE(input_surface)
@@ -1064,17 +1064,17 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-628)
 
-  Источник: [SDL_surface.h:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L754) · [SDL_surface.h:768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L768)
+  Источник: [SDL_surface.h:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-754) · [Адаптер LMX: image.lm2:75707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75707) · [SDL_surface.h:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-768) · [Адаптер LMX: image.lm2:75707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75707)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_88c9b1946c8b541d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SurfaceHasRLE](https://wiki.libsdl.org/SDL3/SDL_SurfaceHasRLE) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L73224)
+- [`image\njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L72544)
 
   njGetImageSize: Возвращает размер (в byte) данных изображения, возвращаемых функцией njGetImage(). Если njDecode() завершился неудачно, результат njGetImageSize() не определен.
 
-  **Форма вызова [`njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L73224):**
+  **Форма вызова [`njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L72544):**
 
   ```lm2
   image\nanojpeg\njGetImageSize()
@@ -1082,7 +1082,7 @@ Pixels:
 
   **Реализация C:** [nanojpeg.c:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-915)
 
-  Источник: [nanojpeg.c:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L162) · [nanojpeg.c:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L165)
+  Источник: [nanojpeg.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-162) · [nanojpeg.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-165)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nanojpeg.ru.md#method-capi_6f2a7ce8bcc9359a).
 
@@ -1102,7 +1102,7 @@ Pixels:
 | `stride` | Расстояние между строками Olivec в пикселях. |
 | `sprite` | Исходный холст спрайта для смешивания. |
 
-- [`image\olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L73736)
+- [`image\olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L73056)
 
   **Фрагмент исходного примера:**
 
@@ -1124,7 +1124,7 @@ Pixels:
 
   Понадобится интерактивный терминал с поддержкой управляющих последовательностей ANSI. Лицензия примера — MIT.
 
-  **Форма вызова [`olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L73736):**
+  **Форма вызова [`olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L73056):**
 
   ```lm2
   image\olive\olivec_canvas(input_pixels input_width input_height input_stride)
@@ -1132,11 +1132,11 @@ Pixels:
 
   **Реализация C:** [olive.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-469)
 
-  Источник: [olive.c:415](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L415) · [dots3d.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L27)
+  Источник: [olive.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-415) · [dots3d.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Folive%2Fdemos%2Fdots3d.c&lang=ru#line-27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_4d08bfbc3e4edc02).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_canvas](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L415)
+  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:415 (olive: olivec_canvas)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-415)
 
   <a id="scenario-more_systems_olive_clipped_rect"></a>
   **Обрезать прямоугольник по краю изображения**
@@ -1172,9 +1172,9 @@ Pixels:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_olive_clipped_rect.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_olive_clipped_rect.lm3&lang=ru&ref=main#line-1)
 
-- [`image\olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L73400)
+- [`image\olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L72720)
 
-  **Форма вызова [`olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L73400):**
+  **Форма вызова [`olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L72720):**
 
   ```lm2
   image\olive\olivec_sprite_blend(input_oc input_x input_y input_w input_h input_sprite)
@@ -1195,13 +1195,13 @@ Pixels:
 
   **Реализация C:** [olive.c:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-911)
 
-  Источник: [olive.c:434](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L434) · [olive.c:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L434)
+  Источник: [olive.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-434) · [olive.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_53acd31effbfe88a).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_sprite_blend](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L434)
+  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:434 (olive: olivec_sprite_blend)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-434)
 
-- [`image\olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L73362)
+- [`image\olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L72682)
 
   **Фрагмент исходного примера:**
 
@@ -1223,7 +1223,7 @@ Pixels:
 
   Лицензия примера — MIT.
 
-  **Форма вызова [`olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L73362):**
+  **Форма вызова [`olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L72682):**
 
   ```lm2
   image\olive\olivec_subcanvas(input_oc input_x input_y input_w input_h)
@@ -1231,11 +1231,11 @@ Pixels:
 
   **Реализация C:** [olive.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-517)
 
-  Источник: [olive.c:416](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L416) · [vc.c:528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/vc.c#L528)
+  Источник: [olive.c:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-416) · [vc.c:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Folive%2Fdemos%2Fvc.c&lang=ru#line-528)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_7b79d42358deb4c8).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_subcanvas](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L416)
+  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:416 (olive: olivec_subcanvas)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-416)
 
 <a id="family-surfaces-stretch"></a>
 ### Растяжение поверхности
@@ -1248,13 +1248,13 @@ Pixels:
 | `srcrect`, `dstrect` | Координаты и прямоугольники обрабатываемой области. Исходная и целевая области задаются в координатах своих изображений. |
 | `scaleMode` | Фильтр изменения размера: метод применяет его при переносе исходного прямоугольника в целевой. |
 
-- [`image\StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L76082)
+- [`image\StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L75407)
 
   Выполните растянутую копию пикселя с одной поверхности на другую.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L76082):**
+  **Форма вызова [`SDL_StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L75407):**
 
   ```lm2
   image\sdl\StretchSurface(input_src input_srcrect input_dst input_dstrect input_scaleMode)
@@ -1287,7 +1287,7 @@ Pixels:
 
   **Реализация C:** [SDL_stretch.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_stretch.c&lang=ru#line-28)
 
-  Источник: [SDL_surface.h:1477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1477) · [SDL_surface.h:1498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1498)
+  Источник: [SDL_surface.h:1477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1477) · [Адаптер LMX: image.lm2:75365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75365) · [SDL_surface.h:1498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1498) · [Адаптер LMX: image.lm2:75365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75365)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5e151f02904689d3).
 
@@ -1315,13 +1315,13 @@ Pixels:
 | `color` | Цвет или его компоненты. Отдельные каналы и упакованный цвет передаются в представлении, указанном в сигнатуре метода. |
 | `X1`, `Y1`, `X2`, `Y2` | Координаты концов отрезка; операция пересечения с прямоугольником обновляет их. |
 
-- [`image\FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L75915)
+- [`image\FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L75240)
 
   Выполните быструю заливку прямоугольника определенным цветом.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L75915):**
+  **Форма вызова [`SDL_FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L75240):**
 
   ```lm2
   image\sdl\FillSurfaceRect(input_dst input_rect input_color)
@@ -1346,19 +1346,19 @@ Pixels:
 
   **Реализация C:** [SDL_fillrect.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_fillrect.c&lang=ru#line-302)
 
-  Источник: [SDL_fillrect.c:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_fillrect.c#L299) · [SDL_surface.h:1275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1275)
+  Источник: [SDL_fillrect.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_fillrect.c&lang=ru#line-299) · [SDL_surface.h:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1275) · [Адаптер LMX: image.lm2:75228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75228)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5529e806cd22aa69).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_FillSurfaceRect](https://wiki.libsdl.org/SDL3/SDL_FillSurfaceRect) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L75958)
+- [`image\FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L75283)
 
   Выполните быструю заливку набора прямоугольников определенным цветом.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L75958):**
+  **Форма вызова [`SDL_FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L75283):**
 
   ```lm2
   image\sdl\FillSurfaceRects(input_dst input_rects input_count input_color)
@@ -1381,19 +1381,19 @@ Pixels:
 
   **Реализация C:** [SDL_fillrect.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_fillrect.c&lang=ru#line-320)
 
-  Источник: [SDL_surface.h:1303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1303) · [SDL_surface.h:1329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1329)
+  Источник: [SDL_surface.h:1303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1303) · [Адаптер LMX: image.lm2:75270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75270) · [SDL_surface.h:1329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1329) · [Адаптер LMX: image.lm2:75270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75270)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7910f2e5528358cf).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_FillSurfaceRects](https://wiki.libsdl.org/SDL3/SDL_FillSurfaceRects) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L76321)
+- [`image\GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L75646)
 
   Вычислить пересечение прямоугольника и отрезка.
 
   **Результат:** true, если есть пересечение, и false в противном случае.
 
-  **Форма вызова [`SDL_GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L76321):**
+  **Форма вызова [`SDL_GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L75646):**
 
   ```lm2
   image\sdl\GetRectAndLineIntersection(input_rect input_X1 input_Y1 input_X2 input_Y2)
@@ -1410,21 +1410,21 @@ Pixels:
 
   </details>
 
-  **Реализация в заголовке:** [SDL_rect_impl.h:313 (SDL_INTERSECTRECTANDLINE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=ru#line-313)
+  **Реализация в заголовке:** [SDL_rect_impl.h:313 (SDL_INTERSECTRECTANDLINE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=ru#line-313) · [Адаптер LMX: image.lm2:75631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75631)
 
-  Источник: [SDL_rect.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L285) · [SDL_rect.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L305)
+  Источник: [SDL_rect.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-285) · [Адаптер LMX: image.lm2:75631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75631) · [SDL_rect.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-305) · [Адаптер LMX: image.lm2:75631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75631)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_277bf1ec1ccd3669).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetRectAndLineIntersection](https://wiki.libsdl.org/SDL3/SDL_GetRectAndLineIntersection) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L76190)
+- [`image\GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L75515)
 
   Вычислите пересечение прямоугольника и отрезка линии с точностью float.
 
   **Результат:** true, если есть пересечение, и false в противном случае.
 
-  **Форма вызова [`SDL_GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L76190):**
+  **Форма вызова [`SDL_GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L75515):**
 
   ```lm2
   image\sdl\GetRectAndLineIntersectionFloat(input_rect input_X1 input_Y1 input_X2 input_Y2)
@@ -1441,19 +1441,19 @@ Pixels:
 
   </details>
 
-  Источник: [SDL_rect.h:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L499) · [SDL_rect.h:520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L520)
+  Источник: [SDL_rect.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-499) · [Адаптер LMX: image.lm2:75500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75500) · [SDL_rect.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-520) · [Адаптер LMX: image.lm2:75500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75500)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_384d1eda67b1f478).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetRectAndLineIntersectionFloat](https://wiki.libsdl.org/SDL3/SDL_GetRectAndLineIntersectionFloat) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L76250)
+- [`image\GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L75575)
 
   Вычислите минимальный прямоугольник, охватывающий набор точек.
 
   **Результат:** true, если какие-либо точки были заключены в рамки, или false, если все точки находились за пределами прямоугольника отсечения.
 
-  **Форма вызова [`SDL_GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L76250):**
+  **Форма вызова [`SDL_GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L75575):**
 
   ```lm2
   image\sdl\GetRectEnclosingPoints(input_points input_count input_clip input_result)
@@ -1470,21 +1470,21 @@ Pixels:
 
   </details>
 
-  **Реализация в заголовке:** [SDL_rect_impl.h:196 (SDL_ENCLOSEPOINTS)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=ru#line-196)
+  **Реализация в заголовке:** [SDL_rect_impl.h:196 (SDL_ENCLOSEPOINTS)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=ru#line-196) · [Адаптер LMX: image.lm2:75562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75562)
 
-  Источник: [SDL_rect.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L264) · [SDL_rect.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L283)
+  Источник: [SDL_rect.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-264) · [Адаптер LMX: image.lm2:75562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75562) · [SDL_rect.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-283) · [Адаптер LMX: image.lm2:75562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75562)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6360442198ab2ea4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetRectEnclosingPoints](https://wiki.libsdl.org/SDL3/SDL_GetRectEnclosingPoints) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L76115)
+- [`image\GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L75440)
 
   Вычислите минимальный прямоугольник, охватывающий набор точек, с точностью float.
 
   **Результат:** true, если какие-либо точки были заключены в рамки, или false, если все точки находились за пределами прямоугольника отсечения.
 
-  **Форма вызова [`SDL_GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L76115):**
+  **Форма вызова [`SDL_GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L75440):**
 
   ```lm2
   image\sdl\GetRectEnclosingPointsFloat(input_points input_count input_clip input_result)
@@ -1501,19 +1501,19 @@ Pixels:
 
   </details>
 
-  Источник: [SDL_rect.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L477) · [SDL_rect.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L497)
+  Источник: [SDL_rect.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-477) · [Адаптер LMX: image.lm2:75427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75427) · [SDL_rect.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-497) · [Адаптер LMX: image.lm2:75427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75427)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b496aa033b88de04).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetRectEnclosingPointsFloat](https://wiki.libsdl.org/SDL3/SDL_GetRectEnclosingPointsFloat) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L76292)
+- [`image\GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L75617)
 
   Вычислите пересечение двух прямоугольников.
 
   **Результат:** true, если есть пересечение, и false в противном случае.
 
-  **Форма вызова [`SDL_GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L76292):**
+  **Форма вызова [`SDL_GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L75617):**
 
   ```lm2
   image\sdl\GetRectIntersection(input_A input_B input_result)
@@ -1532,9 +1532,9 @@ Pixels:
 
   </details>
 
-  **Реализация в заголовке:** [SDL_rect_impl.h:85 (SDL_INTERSECTRECT)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=ru#line-85)
+  **Реализация в заголовке:** [SDL_rect_impl.h:85 (SDL_INTERSECTRECT)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=ru#line-85) · [Адаптер LMX: image.lm2:75606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75606)
 
-  Источник: [SDL_rect.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L229) · [SDL_rect.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L246)
+  Источник: [SDL_rect.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-229) · [Адаптер LMX: image.lm2:75606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75606) · [SDL_rect.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-246) · [Адаптер LMX: image.lm2:75606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75606)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_82ef3dccbbe72076).
 
@@ -1576,13 +1576,13 @@ Pixels:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sdl_rect_intersection.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_sdl_rect_intersection.lm3&lang=ru&ref=main#line-1)
 
-- [`image\GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L76161)
+- [`image\GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L75486)
 
   Вычислите пересечение двух прямоугольников с точностью float.
 
   **Результат:** true, если есть пересечение, и false в противном случае.
 
-  **Форма вызова [`SDL_GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L76161):**
+  **Форма вызова [`SDL_GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L75486):**
 
   ```lm2
   image\sdl\GetRectIntersectionFloat(input_A input_B input_result)
@@ -1601,19 +1601,19 @@ Pixels:
 
   </details>
 
-  Источник: [SDL_rect.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L442) · [SDL_rect.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L459)
+  Источник: [SDL_rect.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-442) · [Адаптер LMX: image.lm2:75475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75475) · [SDL_rect.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-459) · [Адаптер LMX: image.lm2:75475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75475)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4aa595084225e8f0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetRectIntersectionFloat](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersectionFloat) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L76301)
+- [`image\GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L75626)
 
   Вычислить объединение двух прямоугольников.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L76301):**
+  **Форма вызова [`SDL_GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L75626):**
 
   ```lm2
   image\sdl\GetRectUnion(input_A input_B input_result)
@@ -1628,21 +1628,21 @@ Pixels:
 
   </details>
 
-  **Реализация в заголовке:** [SDL_rect_impl.h:137 (SDL_UNIONRECT)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=ru#line-137)
+  **Реализация в заголовке:** [SDL_rect_impl.h:137 (SDL_UNIONRECT)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=ru#line-137) · [Адаптер LMX: image.lm2:75606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75606)
 
-  Источник: [SDL_rect.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L248) · [SDL_rect.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L262)
+  Источник: [SDL_rect.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-248) · [Адаптер LMX: image.lm2:75606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75606) · [SDL_rect.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-262) · [Адаптер LMX: image.lm2:75606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75606)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b8a445521ecacdcc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetRectUnion](https://wiki.libsdl.org/SDL3/SDL_GetRectUnion) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L76170)
+- [`image\GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L75495)
 
   Вычислите объединение двух прямоугольников с точностью float.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L76170):**
+  **Форма вызова [`SDL_GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L75495):**
 
   ```lm2
   image\sdl\GetRectUnionFloat(input_A input_B input_result)
@@ -1657,19 +1657,19 @@ Pixels:
 
   </details>
 
-  Источник: [SDL_rect.h:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L461) · [SDL_rect.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L475)
+  Источник: [SDL_rect.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-461) · [Адаптер LMX: image.lm2:75475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75475) · [SDL_rect.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-475) · [Адаптер LMX: image.lm2:75475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75475)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ca570da01f65227f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetRectUnionFloat](https://wiki.libsdl.org/SDL3/SDL_GetRectUnionFloat) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L75837)
+- [`image\GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L75162)
 
   Получите обтравочный прямоугольник для поверхности.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L75837):**
+  **Форма вызова [`SDL_GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L75162):**
 
   ```lm2
   image\sdl\GetSurfaceClipRect(input_surface input_rect)
@@ -1690,19 +1690,19 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-990)
 
-  Источник: [SDL_surface.h:984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L984) · [SDL_surface.h:1004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1004)
+  Источник: [SDL_surface.h:984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-984) · [Адаптер LMX: image.lm2:75153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75153) · [SDL_surface.h:1004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1004) · [Адаптер LMX: image.lm2:75153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75153)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_af34d5eb8e98567b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetSurfaceClipRect](https://wiki.libsdl.org/SDL3/SDL_GetSurfaceClipRect) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L76502)
+- [`image\HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L75827)
 
   Определите, пересекаются ли два прямоугольника.
 
   **Результат:** true, если есть пересечение, и false в противном случае.
 
-  **Форма вызова [`SDL_HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L76502):**
+  **Форма вызова [`SDL_HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L75827):**
 
   ```lm2
   image\sdl\HasRectIntersection(input_A input_B)
@@ -1721,21 +1721,21 @@ Pixels:
 
   </details>
 
-  **Реализация в заголовке:** [SDL_rect_impl.h:37 (SDL_HASINTERSECTION)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=ru#line-37)
+  **Реализация в заголовке:** [SDL_rect_impl.h:37 (SDL_HASINTERSECTION)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=ru#line-37) · [Адаптер LMX: image.lm2:75818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75818)
 
-  Источник: [SDL_rect.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L212) · [SDL_rect.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L227)
+  Источник: [SDL_rect.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-212) · [Адаптер LMX: image.lm2:75818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75818) · [SDL_rect.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-227) · [Адаптер LMX: image.lm2:75818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75818)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e5c29ab4ea1ee0b0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasRectIntersection](https://wiki.libsdl.org/SDL3/SDL_HasRectIntersection) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L76464)
+- [`image\HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L75789)
 
   Определите, пересекаются ли два прямоугольника с точностью float.
 
   **Результат:** true, если есть пересечение, и false в противном случае.
 
-  **Форма вызова [`SDL_HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L76464):**
+  **Форма вызова [`SDL_HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L75789):**
 
   ```lm2
   image\sdl\HasRectIntersectionFloat(input_A input_B)
@@ -1754,19 +1754,19 @@ Pixels:
 
   </details>
 
-  Источник: [SDL_rect.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L425) · [SDL_rect.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L440)
+  Источник: [SDL_rect.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-425) · [Адаптер LMX: image.lm2:75780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75780) · [SDL_rect.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-440) · [Адаптер LMX: image.lm2:75780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75780)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5dc8582802856e52).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasRectIntersectionFloat](https://wiki.libsdl.org/SDL3/SDL_HasRectIntersectionFloat) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\PointInRect`](../../docs/core_catalog/bindings/image.lm2#L76264)
+- [`image\PointInRect`](../../docs/core_catalog/bindings/image.lm2#L75589)
 
   Определите, находится ли точка внутри прямоугольника.
 
   **Результат:** true, если `p` содержится в `r`, в противном случае — false.
 
-  **Форма вызова [`SDL_PointInRect`](../../docs/core_catalog/bindings/image.lm2#L76264):**
+  **Форма вызова [`SDL_PointInRect`](../../docs/core_catalog/bindings/image.lm2#L75589):**
 
   ```lm2
   image\sdl\PointInRect(input_p input_r)
@@ -1786,21 +1786,21 @@ Pixels:
 
   </details>
 
-  **Реализация в заголовке:** [SDL_rect.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-158)
+  **Реализация в заголовке:** [SDL_rect.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-158) · [Адаптер LMX: image.lm2:75580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75580)
 
-  Источник: [SDL_rect.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L137) · [SDL_rect.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L158)
+  Источник: [SDL_rect.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-137) · [Адаптер LMX: image.lm2:75580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75580) · [SDL_rect.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-158) · [Адаптер LMX: image.lm2:75580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75580)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_20e87a0d37832af6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_PointInRect](https://wiki.libsdl.org/SDL3/SDL_PointInRect) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L76129)
+- [`image\PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L75454)
 
   Определите, находится ли точка внутри прямоугольника с плавающей запятой.
 
   **Результат:** true, если `p` содержится в `r`, в противном случае — false.
 
-  **Форма вызова [`SDL_PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L76129):**
+  **Форма вызова [`SDL_PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L75454):**
 
   ```lm2
   image\sdl\PointInRectFloat(input_p input_r)
@@ -1819,21 +1819,21 @@ Pixels:
 
   </details>
 
-  **Реализация в заголовке:** [SDL_rect.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-331)
+  **Реализация в заголовке:** [SDL_rect.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-331) · [Адаптер LMX: image.lm2:75445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75445)
 
-  Источник: [SDL_rect.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L310) · [SDL_rect.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L331)
+  Источник: [SDL_rect.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-310) · [Адаптер LMX: image.lm2:75445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75445) · [SDL_rect.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-331) · [Адаптер LMX: image.lm2:75445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75445)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b54baadcfa4eb88e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_PointInRectFloat](https://wiki.libsdl.org/SDL3/SDL_PointInRectFloat) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L76526)
+- [`image\RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L75851)
 
   Определите, имеет ли прямоугольник площадь.
 
   **Результат:** true, если прямоугольник имеет вид "empty", в противном случае — false.
 
-  **Форма вызова [`SDL_RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L76526):**
+  **Форма вызова [`SDL_RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L75851):**
 
   ```lm2
   image\sdl\RectEmpty(input_r)
@@ -1866,21 +1866,21 @@ Pixels:
 
   </details>
 
-  **Реализация в заголовке:** [SDL_rect.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-182)
+  **Реализация в заголовке:** [SDL_rect.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-182) · [Адаптер LMX: image.lm2:75844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75844)
 
-  Источник: [SDL_rect.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L164) · [SDL_rect.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L182)
+  Источник: [SDL_rect.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-164) · [Адаптер LMX: image.lm2:75844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75844) · [SDL_rect.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-182) · [Адаптер LMX: image.lm2:75844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75844)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5158685a8abf0c25).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RectEmpty](https://wiki.libsdl.org/SDL3/SDL_RectEmpty) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L76488)
+- [`image\RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L75813)
 
   Определите, занимает ли прямоугольник с плавающей запятой место.
 
   **Результат:** true, если прямоугольник имеет вид "empty", в противном случае — false.
 
-  **Форма вызова [`SDL_RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L76488):**
+  **Форма вызова [`SDL_RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L75813):**
 
   ```lm2
   image\sdl\RectEmptyFloat(input_r)
@@ -1899,19 +1899,19 @@ Pixels:
 
   </details>
 
-  **Реализация в заголовке:** [SDL_rect.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-355)
+  **Реализация в заголовке:** [SDL_rect.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-355) · [Адаптер LMX: image.lm2:75806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75806)
 
-  Источник: [SDL_rect.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L337) · [SDL_rect.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L355)
+  Источник: [SDL_rect.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-337) · [Адаптер LMX: image.lm2:75806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75806) · [SDL_rect.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-355) · [Адаптер LMX: image.lm2:75806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75806)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9e4b182a7cf6a03c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RectEmptyFloat](https://wiki.libsdl.org/SDL3/SDL_RectEmptyFloat) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L76276)
+- [`image\RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L75601)
 
   Преобразование SDL_Rect в SDL_FRect
 
-  **Форма вызова [`SDL_RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L76276):**
+  **Форма вызова [`SDL_RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L75601):**
 
   ```lm2
   image\sdl\RectToFRect(input_rect input_frect)
@@ -1926,21 +1926,21 @@ Pixels:
 
   </details>
 
-  **Реализация в заголовке:** [SDL_rect.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-129)
+  **Реализация в заголовке:** [SDL_rect.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-129) · [Адаптер LMX: image.lm2:75594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75594)
 
-  Источник: [SDL_rect.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L118) · [SDL_rect.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L129)
+  Источник: [SDL_rect.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-118) · [Адаптер LMX: image.lm2:75594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75594) · [SDL_rect.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-129) · [Адаптер LMX: image.lm2:75594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75594)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6bfb0453c131512e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RectToFRect](https://wiki.libsdl.org/SDL3/SDL_RectToFRect) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L76515)
+- [`image\RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L75840)
 
   Определите, равны ли два прямоугольника.
 
   **Результат:** true, если прямоугольники равны, и false в противном случае.
 
-  **Форма вызова [`SDL_RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L76515):**
+  **Форма вызова [`SDL_RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L75840):**
 
   ```lm2
   image\sdl\RectsEqual(input_a input_b)
@@ -1959,21 +1959,21 @@ Pixels:
 
   </details>
 
-  **Реализация в заголовке:** [SDL_rect.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-206)
+  **Реализация в заголовке:** [SDL_rect.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-206) · [Адаптер LMX: image.lm2:75831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75831)
 
-  Источник: [SDL_rect.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L187) · [SDL_rect.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L206)
+  Источник: [SDL_rect.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-187) · [Адаптер LMX: image.lm2:75831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75831) · [SDL_rect.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-206) · [Адаптер LMX: image.lm2:75831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75831)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c8cb12d90c5337b7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RectsEqual](https://wiki.libsdl.org/SDL3/SDL_RectsEqual) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L76145)
+- [`image\RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L75470)
 
   Определите, равны ли два прямоугольника с плавающей запятой в пределах некоторого заданного эпсилона.
 
   **Результат:** true, если прямоугольники равны, и false в противном случае.
 
-  **Форма вызова [`SDL_RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L76145):**
+  **Форма вызова [`SDL_RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L75470):**
 
   ```lm2
   image\sdl\RectsEqualEpsilon(input_a input_b input_epsilon)
@@ -1994,21 +1994,21 @@ Pixels:
 
   </details>
 
-  **Реализация в заголовке:** [SDL_rect.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-385)
+  **Реализация в заголовке:** [SDL_rect.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-385) · [Адаптер LMX: image.lm2:75459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75459)
 
-  Источник: [SDL_rect.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L360) · [SDL_rect.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L385)
+  Источник: [SDL_rect.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-360) · [Адаптер LMX: image.lm2:75459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75459) · [SDL_rect.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-385) · [Адаптер LMX: image.lm2:75459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75459)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1495063b837d3d73).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RectsEqualEpsilon](https://wiki.libsdl.org/SDL3/SDL_RectsEqualEpsilon) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L76477)
+- [`image\RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L75802)
 
   Определите, равны ли два прямоугольника с плавающей запятой в пределах эпсилона по умолчанию.
 
   **Результат:** true, если прямоугольники равны, и false в противном случае.
 
-  **Форма вызова [`SDL_RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L76477):**
+  **Форма вызова [`SDL_RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L75802):**
 
   ```lm2
   image\sdl\RectsEqualFloat(input_a input_b)
@@ -2029,21 +2029,21 @@ Pixels:
 
   </details>
 
-  **Реализация в заголовке:** [SDL_rect.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-420)
+  **Реализация в заголовке:** [SDL_rect.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-420) · [Адаптер LMX: image.lm2:75793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75793)
 
-  Источник: [SDL_rect.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L395) · [SDL_rect.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L420)
+  Источник: [SDL_rect.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-395) · [Адаптер LMX: image.lm2:75793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75793) · [SDL_rect.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-420) · [Адаптер LMX: image.lm2:75793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75793)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e9ddef1d318fb82d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RectsEqualFloat](https://wiki.libsdl.org/SDL3/SDL_RectsEqualFloat) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L75898)
+- [`image\SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L75223)
 
   Установите прямоугольник отсечения для поверхности.
 
   **Результат:** true, если прямоугольник пересекает поверхность, в противном случае — false, и блики будут полностью обрезаны.
 
-  **Форма вызова [`SDL_SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L75898):**
+  **Форма вызова [`SDL_SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L75223):**
 
   ```lm2
   image\sdl\SetSurfaceClipRect(input_surface input_rect)
@@ -2066,17 +2066,17 @@ Pixels:
 
   **Реализация C:** [SDL_surface.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-967)
 
-  Источник: [SDL_surface.h:960](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L960) · [SDL_surface.h:982](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L982)
+  Источник: [SDL_surface.h:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-960) · [Адаптер LMX: image.lm2:75213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75213) · [SDL_surface.h:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-982) · [Адаптер LMX: image.lm2:75213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75213)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_52532f219bda340f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetSurfaceClipRect](https://wiki.libsdl.org/SDL3/SDL_SetSurfaceClipRect) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L73720)
+- [`image\olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L73040)
 
   Целью этой function является создание двух диапазонов x1..x2 и y1..y2, которые гарантированно можно будет безопасно перебирать по холсту размером pixels_width по pixels_height без каких-либо проверок границ.
 
-  **Форма вызова [`olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L73720):**
+  **Форма вызова [`olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L73040):**
 
   ```lm2
   image\olive\olivec_normalize_rect(input_x input_y input_w input_h input_canvas_width input_canvas_height input_nr)
@@ -2091,15 +2091,15 @@ Pixels:
 
   **Реализация C:** [olive.c:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-480)
 
-  Источник: [olive.c:449](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L449) · [olive.c:461](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L461)
+  Источник: [olive.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-449) · [olive.c:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-461)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_40b10d4f82dc2b17).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_normalize_rect](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L461)
+  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:461 (olive: olivec_normalize_rect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-461)
 
-- [`image\olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L73637)
+- [`image\olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L72957)
 
-  **Форма вызова [`olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L73637):**
+  **Форма вызова [`olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L72957):**
 
   ```lm2
   image\olive\olivec_rect(input_oc input_x input_y input_w input_h input_color)
@@ -2107,25 +2107,25 @@ Pixels:
 
   **Реализация C:** [olive.c:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-563)
 
-  Источник: [olive.c:420](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L420) · [olive.c:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L420)
+  Источник: [olive.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-420) · [olive.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-420)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_259a65bacebe7e97).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_rect](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L420)
+  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:420 (olive: olivec_rect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-420)
 
-- [`image\stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L78948)
+- [`image\stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L78275)
 
   В основном для внутреннего использования, но это максимальное поддерживаемое значение координат.
 
-  **Форма вызова [`stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L78948):**
+  **Форма вызова [`stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L78275):**
 
   ```lm2
   image\stb\stbrp_pack_rects(input_context input_rects input_num_rects)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [stb_rect_pack.h:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-547) · [stb_truetype.h:4043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4043)
+  **Реализация в заголовке — варианты исходников:** [stb_rect_pack.h:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-547) · [Адаптер LMX: image.lm2:78265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78265) · [stb_truetype.h:4043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4043) · [Адаптер LMX: image.lm2:78265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78265)
 
-  Источник: [stb_rect_pack.h:89](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L89) · [stb_rect_pack.h:91](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L91)
+  Источник: [stb_rect_pack.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-89) · [Адаптер LMX: image.lm2:78265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78265) · [stb_rect_pack.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-91) · [Адаптер LMX: image.lm2:78265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78265)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_7089a08a9068cff7).
 
@@ -2193,7 +2193,7 @@ Pixels:
 | `sprite`, `texture` | Исходные пиксели спрайта или текстуры. |
 | `tx1`, `ty1`, `tx2`, `ty2`, `tx3`, `ty3`, `z1`, `z2`, `z3` | Текстурные координаты и глубины вершин для текстурированного треугольника. |
 
-- [`image\olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L73654)
+- [`image\olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L72974)
 
   **Фрагмент исходного примера:**
 
@@ -2215,7 +2215,7 @@ Pixels:
 
   Понадобится интерактивный терминал с поддержкой управляющих последовательностей ANSI. Лицензия примера — MIT.
 
-  **Форма вызова [`olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L73654):**
+  **Форма вызова [`olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L72974):**
 
   ```lm2
   image\olive\olivec_circle(input_oc input_cx input_cy input_r input_color)
@@ -2223,15 +2223,15 @@ Pixels:
 
   **Реализация C:** [olive.c:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-612)
 
-  Источник: [olive.c:422](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L422) · [dots3d.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L59)
+  Источник: [olive.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-422) · [dots3d.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Folive%2Fdemos%2Fdots3d.c&lang=ru#line-59)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_34da2eadac15f32b).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_circle](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L422)
+  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:422 (olive: olivec_circle)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-422)
 
-- [`image\olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L73600)
+- [`image\olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L72920)
 
-  **Форма вызова [`olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L73600):**
+  **Форма вызова [`olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L72920):**
 
   ```lm2
   image\olive\olivec_ellipse(input_oc input_cx input_cy input_rx input_ry input_color)
@@ -2239,17 +2239,17 @@ Pixels:
 
   **Реализация C:** [olive.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-592)
 
-  Источник: [olive.c:423](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L423) · [olive.c:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L423)
+  Источник: [olive.c:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-423) · [olive.c:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-423)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_5066820c9d23df8b).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_ellipse](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L423)
+  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:423 (olive: olivec_ellipse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-423)
 
-- [`image\olivec_line`](../../docs/core_catalog/bindings/image.lm2#L73619)
+- [`image\olivec_line`](../../docs/core_catalog/bindings/image.lm2#L72939)
 
   TODO: линии разной толщины.
 
-  **Форма вызова [`olivec_line`](../../docs/core_catalog/bindings/image.lm2#L73619):**
+  **Форма вызова [`olivec_line`](../../docs/core_catalog/bindings/image.lm2#L72939):**
 
   ```lm2
   image\olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color)
@@ -2264,15 +2264,15 @@ Pixels:
 
   **Реализация C:** [olive.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-644)
 
-  Источник: [olive.c:643](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L643) · [olive.c:424](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L424)
+  Источник: [olive.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-643) · [olive.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-424)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_f122704adca9e1c9).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_line](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L425)
+  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:425 (olive: olivec_line)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-425)
 
-- [`image\olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L73780)
+- [`image\olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L73100)
 
-  **Форма вызова [`olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L73780):**
+  **Форма вызова [`olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L73100):**
 
   ```lm2
   image\olive\olivec_normalize_triangle(input_width input_height input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_lx input_hx input_ly input_hy)
@@ -2280,17 +2280,17 @@ Pixels:
 
   **Реализация C:** [olive.c:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-757)
 
-  Источник: [olive.c:426](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L426) · [olive.c:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L426)
+  Источник: [olive.c:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-426) · [olive.c:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-426)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_c48b262c45308fc4).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_normalize_triangle](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L426)
+  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:426 (olive: olivec_normalize_triangle)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-426)
 
-- [`image\olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L73381)
+- [`image\olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L72701)
 
   TODO: olivec_pixel_bilinear  не проверяет выход за пределы поля. Но, возможно, этого и не должно быть. Возможно, это ответственность вызывающего function.
 
-  **Форма вызова [`olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L73381):**
+  **Форма вызова [`olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L72701):**
 
   ```lm2
   image\olive\olivec_pixel_bilinear(input_sprite input_nx input_ny input_w input_h)
@@ -2310,15 +2310,15 @@ Pixels:
 
   **Реализация C:** [olive.c:957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-957)
 
-  Источник: [olive.c:955](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L955) · [olive.c:437](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L437)
+  Источник: [olive.c:955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-955) · [olive.c:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-437)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_4722bec7f1f36495).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_pixel_bilinear](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L437)
+  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:437 (olive: olivec_pixel_bilinear)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-437)
 
-- [`image\olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L73420)
+- [`image\olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L72740)
 
-  **Форма вызова [`olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L73420):**
+  **Форма вызова [`olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L72740):**
 
   ```lm2
   image\olive\olivec_sprite_copy_bilinear(input_oc input_x input_y input_w input_h input_sprite)
@@ -2326,17 +2326,17 @@ Pixels:
 
   **Реализация C:** [olive.c:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-997)
 
-  Источник: [olive.c:436](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L436) · [olive.c:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L436)
+  Источник: [olive.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-436) · [olive.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-436)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_d78e2fb7afe62b67).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_sprite_copy_bilinear](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L436)
+  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:436 (olive: olivec_sprite_copy_bilinear)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-436)
 
-- [`image\olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L73533)
+- [`image\olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L72853)
 
   TODO: AA для треугольника
 
-  **Форма вызова [`olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L73533):**
+  **Форма вызова [`olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L72853):**
 
   ```lm2
   image\olive\olivec_triangle(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_color)
@@ -2344,13 +2344,13 @@ Pixels:
 
   **Реализация C:** [olive.c:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-876)
 
-  Источник: [olive.c:875](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L875) · [olive.c:428](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L428)
+  Источник: [olive.c:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-875) · [olive.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-428)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_ef98a55772782ac9).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_triangle](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L428)
+  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:428 (olive: olivec_triangle)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-428)
 
-- [`image\olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L73560)
+- [`image\olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L72880)
 
   **Фрагмент исходного примера:**
 
@@ -2372,7 +2372,7 @@ Pixels:
 
   Понадобится интерактивный терминал с поддержкой управляющих последовательностей ANSI. Лицензия примера — MIT.
 
-  **Форма вызова [`olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L73560):**
+  **Форма вызова [`olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L72880):**
 
   ```lm2
   image\olive\olivec_triangle3c(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_c1 input_c2 input_c3)
@@ -2380,15 +2380,15 @@ Pixels:
 
   **Реализация C:** [olive.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-784)
 
-  Источник: [olive.c:429](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L429) · [triangle.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/triangle.c#L49)
+  Источник: [olive.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-429) · [triangle.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Folive%2Fdemos%2Ftriangle.c&lang=ru#line-49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_67b1a70f34528390).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_triangle3c](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L429)
+  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:429 (olive: olivec_triangle3c)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-429)
 
-- [`image\olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L73488)
+- [`image\olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L72808)
 
-  **Форма вызова [`olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L73488):**
+  **Форма вызова [`olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L72808):**
 
   ```lm2
   image\olive\olivec_triangle3uv(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
@@ -2396,15 +2396,15 @@ Pixels:
 
   **Реализация C:** [olive.c:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-816)
 
-  Источник: [olive.c:431](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L431) · [olive.c:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L431)
+  Источник: [olive.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-431) · [olive.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-431)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_a3daab9f275e26b5).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_triangle3uv](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L431)
+  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:431 (olive: olivec_triangle3uv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-431)
 
-- [`image\olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L73509)
+- [`image\olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L72829)
 
-  **Форма вызова [`olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L73509):**
+  **Форма вызова [`olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L72829):**
 
   ```lm2
   image\olive\olivec_triangle3uv_bilinear(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
@@ -2412,13 +2412,13 @@ Pixels:
 
   **Реализация C:** [olive.c:843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-843)
 
-  Источник: [olive.c:432](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L432) · [olive.c:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L432)
+  Источник: [olive.c:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-432) · [olive.c:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-432)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_1cf1fd9093b0bd61).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_triangle3uv_bilinear](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L432)
+  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:432 (olive: olivec_triangle3uv_bilinear)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-432)
 
-- [`image\olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L73447)
+- [`image\olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L72767)
 
   **Фрагмент исходного примера:**
 
@@ -2440,7 +2440,7 @@ Pixels:
 
   Понадобится интерактивный терминал с поддержкой управляющих последовательностей ANSI. Лицензия примера — MIT.
 
-  **Форма вызова [`olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L73447):**
+  **Форма вызова [`olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L72767):**
 
   ```lm2
   image\olive\olivec_triangle3z(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_z1 input_z2 input_z3)
@@ -2448,11 +2448,11 @@ Pixels:
 
   **Реализация C:** [olive.c:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-800)
 
-  Источник: [olive.c:430](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L430) · [triangle3d.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/triangle3d.c#L73)
+  Источник: [olive.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-430) · [triangle3d.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Folive%2Fdemos%2Ftriangle3d.c&lang=ru#line-73)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_e6b34a0c406fae41).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_triangle3z](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L430)
+  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:430 (olive: olivec_triangle3z)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-430)
 
 <a id="family-geometry-points"></a>
 ### Проверка координат
@@ -2464,9 +2464,9 @@ Pixels:
 | `oc`, `x`, `y` | Холст и проверяемая точка для olivec_in_bounds. |
 | `mm`, `bounds` | Построитель воксельного mesh и выходной массив границ `bounds[2][3]`. |
 
-- [`image\olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L73344)
+- [`image\olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L72664)
 
-  **Форма вызова [`olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L73344):**
+  **Форма вызова [`olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L72664):**
 
   ```lm2
   image\olive\olivec_in_bounds(input_oc input_x input_y)
@@ -2474,17 +2474,17 @@ Pixels:
 
   **Реализация C:** [olive.c:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-638)
 
-  Источник: [olive.c:417](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L417) · [olive.c:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/olive/olive.c#L417)
+  Источник: [olive.c:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-417) · [olive.c:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_72a92ba9e6bc5650).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_in_bounds](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L417)
+  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:417 (olive: olivec_in_bounds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-417)
 
-- [`image\stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L79252)
+- [`image\stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L78579)
 
   Устанавливает глобальные координаты для этого фрагмента, например, (0,0,0) относительные координаты будут в (x,y,z) в глобальных координатах.
 
-  **Форма вызова [`stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L79252):**
+  **Форма вызова [`stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L78579):**
 
   ```lm2
   image\stb\stbvox_get_bounds(input_mm input_bounds)
@@ -2503,9 +2503,9 @@ Pixels:
 
   Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
-  **Реализация в заголовке:** [stb_voxel_render.h:3619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3619)
+  **Реализация в заголовке:** [stb_voxel_render.h:3619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3619) · [Адаптер LMX: image.lm2:78570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78570)
 
-  Источник: [stb_voxel_render.h:481](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L481) · [stb_voxel_render.h:484](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L484)
+  Источник: [stb_voxel_render.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-481) · [Адаптер LMX: image.lm2:78570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78570) · [stb_voxel_render.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-484) · [Адаптер LMX: image.lm2:78570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78570)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_cb83e165e06122e7).
 
@@ -2545,27 +2545,27 @@ LastPixel:
 | `width`, `height` | Ширина и высота в пикселях. Для преобразования отдельно задаются размеры входного и выходного изображения. |
 | `allow_out_of_mem`, `heuristic` | Разрешение нехватки рабочих узлов и выбранная эвристика размещения. |
 
-- [`image\stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L78933)
+- [`image\stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L78260)
 
-  **Форма вызова [`stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L78933):**
+  **Форма вызова [`stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L78260):**
 
   ```lm2
   image\stb\stbrp_init_target(input_context input_width input_height input_nodes input_num_nodes)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [stb_rect_pack.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-262) · [stb_truetype.h:4032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4032)
+  **Реализация в заголовке — варианты исходников:** [stb_rect_pack.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-262) · [Адаптер LMX: image.lm2:78248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78248) · [stb_truetype.h:4032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4032) · [Адаптер LMX: image.lm2:78248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78248)
 
-  Источник: [stb_rect_pack.h:131](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L131) · [stb_rect_pack.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_rect_pack.h#L131)
+  Источник: [stb_rect_pack.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-131) · [Адаптер LMX: image.lm2:78248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78248) · [stb_rect_pack.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-131) · [Адаптер LMX: image.lm2:78248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78248)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8ef482fd5e940770).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L78904)
+- [`image\stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L78231)
 
   Инициализировать упаковщик прямоугольников, чтобы: упаковать прямоугольник размером 'width' на 'height' по размерам, используя временное storage, предоставляемое array 'nodes' длиной 'num_nodes'.
 
-  **Форма вызова [`stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L78904):**
+  **Форма вызова [`stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L78231):**
 
   ```lm2
   image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
@@ -2588,19 +2588,19 @@ LastPixel:
 
   </details>
 
-  **Реализация в заголовке:** [stb_rect_pack.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-242)
+  **Реализация в заголовке:** [stb_rect_pack.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-242) · [Адаптер LMX: image.lm2:78223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78223)
 
-  Источник: [stb_rect_pack.h:132](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L132) · [stb_rect_pack.h:152](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L152)
+  Источник: [stb_rect_pack.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-132) · [Адаптер LMX: image.lm2:78223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78223) · [stb_rect_pack.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-152) · [Адаптер LMX: image.lm2:78223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78223)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_cc91fb9034ef88a5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L78916)
+- [`image\stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L78243)
 
   При необходимости вызовите эту function после инициализации, но перед выполнением какой-либо упаковки, чтобы изменить обработку сценария нехватки временной memory, описанного выше. Если вы снова вызовете init, оно будет сброшено до значения по умолчанию (false).
 
-  **Форма вызова [`stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L78916):**
+  **Форма вызова [`stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L78243):**
 
   ```lm2
   image\stb\stbrp_setup_heuristic(input_context input_heuristic)
@@ -2619,9 +2619,9 @@ LastPixel:
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
-  **Реализация в заголовке:** [stb_rect_pack.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-230)
+  **Реализация в заголовке:** [stb_rect_pack.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-230) · [Адаптер LMX: image.lm2:78235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78235)
 
-  Источник: [stb_rect_pack.h:153](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L153) · [stb_rect_pack.h:158](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L158)
+  Источник: [stb_rect_pack.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-153) · [Адаптер LMX: image.lm2:78235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78235) · [stb_rect_pack.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-158) · [Адаптер LMX: image.lm2:78235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78235)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_00aefcbf38860088).
 
@@ -2637,11 +2637,11 @@ LastPixel:
 | `x1`, `y1`, `x2`, `y2`, `x3`, `y3`, `xp`, `yp` | Три вершины треугольника и проверяемая точка. |
 | `u1`, `u2`, `det` | Выходные числители барицентрических координат и определитель. Нормированные координаты получаются делением на det. |
 
-- [`image\olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L73696)
+- [`image\olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L73016)
 
   примечание: мы подразумеваем u3 = det - u1 - u2
 
-  **Форма вызова [`olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L73696):**
+  **Форма вызова [`olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L73016):**
 
   ```lm2
   image\olive\olivec_barycentric(input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_xp input_yp input_u1 input_u2 input_det)
@@ -2663,11 +2663,11 @@ LastPixel:
 
   **Реализация C:** [olive.c:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-744)
 
-  Источник: [olive.c:743](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L743) · [olive.c:427](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L427)
+  Источник: [olive.c:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-743) · [olive.c:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-427)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_c8ba4b084c05d9cb).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: olive: olivec_barycentric](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L427)
+  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:427 (olive: olivec_barycentric)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-427)
 
 <a id="purpose-resize"></a>
 ## Размер, масштаб и фильтрация
@@ -2690,11 +2690,11 @@ LastPixel:
 | `subx`, `suby`, `subw`, `subh`, `s0`, `t0`, `s1`, `t1` | Исходная подобласть, целевая область или масштаб преобразования. |
 | `input_cb`, `output_cb`, `user_data`, `try_splits`, `non_pma_alpha_speed_over_quality` | Обработчики ввода/вывода и их данные, разбиение работы и настройки обработки alpha. Индекс части относится к подготовленному разбиению. |
 
-- [`image\stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L79578)
+- [`image\stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L78908)
 
   ===============================================================
 
-  **Форма вызова [`stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L79578):**
+  **Форма вызова [`stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L78908):**
 
   ```lm2
   image\stb\stbir_build_samplers(input_resize)
@@ -2724,19 +2724,19 @@ LastPixel:
 
   </details>
 
-  **Реализация в заголовке:** [stb_image_resize2.h:10019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10019)
+  **Реализация в заголовке:** [stb_image_resize2.h:10019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10019) · [Адаптер LMX: image.lm2:78902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78902)
 
-  Источник: [stb_image_resize2.h:746](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L746) · [stb_image_resize2.h:757](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L757)
+  Источник: [stb_image_resize2.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-746) · [Адаптер LMX: image.lm2:78902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78902) · [stb_image_resize2.h:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-757) · [Адаптер LMX: image.lm2:78902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78902)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_3af6b0963c29cc16).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L78037)
+- [`image\stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L77364)
 
   =========================================================== Используйте эти function для многопоточности. 1) Сначала вы вызываете stbir_build_samplers_with_splits в main thread 2) Затем stbir_resize_extended_split в каждом thread 3) stbir_free_samplers , когда это делается в main thread --------------------------------
 
-  **Форма вызова [`stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L78037):**
+  **Форма вызова [`stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L77364):**
 
   ```lm2
   image\stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
@@ -2752,37 +2752,37 @@ LastPixel:
 
   </details>
 
-  **Реализация в заголовке:** [stb_image_resize2.h:10003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10003)
+  **Реализация в заголовке:** [stb_image_resize2.h:10003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10003) · [Адаптер LMX: image.lm2:77354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77354)
 
-  Источник: [stb_image_resize2.h:768](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L768) · [stb_image_resize2.h:781](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L781)
+  Источник: [stb_image_resize2.h:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-768) · [Адаптер LMX: image.lm2:77354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77354) · [stb_image_resize2.h:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-781) · [Адаптер LMX: image.lm2:77354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77354)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_0153428a8ff2c4e0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L79592)
+- [`image\stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L78922)
 
   Вы должны позвонить сюда, если вы звоните stbir_build_samplers или stbir_build_samplers_with_splits.
 
-  **Форма вызова [`stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L79592):**
+  **Форма вызова [`stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L78922):**
 
   ```lm2
   image\stb\stbir_free_samplers(input_resize)
   ```
 
-  **Реализация в заголовке:** [stb_image_resize2.h:9993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9993)
+  **Реализация в заголовке:** [stb_image_resize2.h:9993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9993) · [Адаптер LMX: image.lm2:78917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78917)
 
-  Источник: [stb_image_resize2.h:759](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L759) · [stb_image_resize2.h:760](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L760)
+  Источник: [stb_image_resize2.h:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-759) · [Адаптер LMX: image.lm2:78917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78917) · [stb_image_resize2.h:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-760) · [Адаптер LMX: image.lm2:78917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78917)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4aef9a118ed58a70).
 
   **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L77994)
+- [`image\stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L77321)
 
   API расширенной сложности
 
-  **Форма вызова [`stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L77994):**
+  **Форма вызова [`stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L77321):**
 
   ```lm2
   image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type)
@@ -2795,219 +2795,219 @@ LastPixel:
 
   </details>
 
-  **Реализация в заголовке:** [stb_image_resize2.h:9731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9731)
+  **Реализация в заголовке:** [stb_image_resize2.h:9731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9731) · [Адаптер LMX: image.lm2:77296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77296)
 
-  Источник: [stb_image_resize2.h:684](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L684) · [stb_image_resize2.h:688](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L688)
+  Источник: [stb_image_resize2.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-684) · [Адаптер LMX: image.lm2:77296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77296) · [stb_image_resize2.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-688) · [Адаптер LMX: image.lm2:77296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77296)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1fe61da615a9aed5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L78011)
+- [`image\stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L77338)
 
-  **Форма вызова [`stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L78011):**
+  **Форма вызова [`stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L77338):**
 
   ```lm2
   image\stb\stbir_set_buffer_ptrs(input_resize input_input_pixels input_input_stride_in_bytes input_output_pixels input_output_stride_in_bytes)
   ```
 
-  **Реализация в заголовке:** [stb_image_resize2.h:9777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9777)
+  **Реализация в заголовке:** [stb_image_resize2.h:9777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9777) · [Адаптер LMX: image.lm2:77326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77326)
 
-  Источник: [stb_image_resize2.h:700](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L700)
+  Источник: [stb_image_resize2.h:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-700) · [Адаптер LMX: image.lm2:77326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77326)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_08200c0bdf2b84ca).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L78159)
+- [`image\stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L77486)
 
-  **Форма вызова [`stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L78159):**
+  **Форма вызова [`stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L77486):**
 
   ```lm2
   image\stb\stbir_set_datatypes(input_resize input_input_type input_output_type)
   ```
 
-  **Реализация в заголовке:** [stb_image_resize2.h:9750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9750)
+  **Реализация в заголовке:** [stb_image_resize2.h:9750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9750) · [Адаптер LMX: image.lm2:77478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77478)
 
-  Источник: [stb_image_resize2.h:697](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L697) · [stb_image_resize2.h:697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L697)
+  Источник: [stb_image_resize2.h:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-697) · [Адаптер LMX: image.lm2:77478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77478) · [stb_image_resize2.h:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-697) · [Адаптер LMX: image.lm2:77478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77478)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_a51dff097f65b289).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L78173)
+- [`image\stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L77500)
 
-  **Форма вызова [`stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L78173):**
+  **Форма вызова [`stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L77500):**
 
   ```lm2
   image\stb\stbir_set_edgemodes(input_resize input_horizontal_edge input_vertical_edge)
   ```
 
-  **Реализация в заголовке:** [stb_image_resize2.h:9788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9788)
+  **Реализация в заголовке:** [stb_image_resize2.h:9788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9788) · [Адаптер LMX: image.lm2:77491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77491)
 
-  Источник: [stb_image_resize2.h:710](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L710) · [stb_image_resize2.h:710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L710)
+  Источник: [stb_image_resize2.h:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-710) · [Адаптер LMX: image.lm2:77491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77491) · [stb_image_resize2.h:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-710) · [Адаптер LMX: image.lm2:77491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77491)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_a507970306830b55).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78133)
+- [`image\stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L77460)
 
   Старая версия callback фильтра (для обратной совместимости) — для нового кода используйте stbir_set_filter_callbacks_new.
 
-  **Форма вызова [`stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78133):**
+  **Форма вызова [`stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L77460):**
 
   ```lm2
   image\stb\stbir_set_filter_callbacks(input_resize input_horizontal_filter input_horizontal_support input_vertical_filter input_vertical_support)
   ```
 
-  **Реализация в заголовке:** [stb_image_resize2.h:9824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9824)
+  **Реализация в заголовке:** [stb_image_resize2.h:9824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9824) · [Адаптер LMX: image.lm2:77445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77445)
 
-  Источник: [stb_image_resize2.h:734](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L734) · [stb_image_resize2.h:735](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L735)
+  Источник: [stb_image_resize2.h:734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-734) · [Адаптер LMX: image.lm2:77445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77445) · [stb_image_resize2.h:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-735) · [Адаптер LMX: image.lm2:77445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77445)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_807d4f994d675e39).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L78113)
+- [`image\stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L77440)
 
-  **Форма вызова [`stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L78113):**
+  **Форма вызова [`stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L77440):**
 
   ```lm2
   image\stb\stbir_set_filter_callbacks_new(input_resize input_horizontal_filter input_horizontal_support input_horizontal_radius input_vertical_filter input_vertical_support input_vertical_radius)
   ```
 
-  **Реализация в заголовке:** [stb_image_resize2.h:9804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9804)
+  **Реализация в заголовке:** [stb_image_resize2.h:9804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9804) · [Адаптер LMX: image.lm2:77423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77423)
 
-  Источник: [stb_image_resize2.h:732](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L732) · [stb_image_resize2.h:732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L732)
+  Источник: [stb_image_resize2.h:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-732) · [Адаптер LMX: image.lm2:77423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77423) · [stb_image_resize2.h:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-732) · [Адаптер LMX: image.lm2:77423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77423)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_dcf819341bbba78a).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L78187)
+- [`image\stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L77514)
 
-  **Форма вызова [`stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L78187):**
+  **Форма вызова [`stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L77514):**
 
   ```lm2
   image\stb\stbir_set_filters(input_resize input_horizontal_filter input_vertical_filter)
   ```
 
-  **Реализация в заголовке:** [stb_image_resize2.h:9796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9796)
+  **Реализация в заголовке:** [stb_image_resize2.h:9796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9796) · [Адаптер LMX: image.lm2:77505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77505)
 
-  Источник: [stb_image_resize2.h:712](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L712) · [stb_image_resize2.h:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L712)
+  Источник: [stb_image_resize2.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-712) · [Адаптер LMX: image.lm2:77505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77505) · [stb_image_resize2.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-712) · [Адаптер LMX: image.lm2:77505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77505)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_d5f73500c85f6c54).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L78219)
+- [`image\stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L77546)
 
-  **Форма вызова [`stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L78219):**
+  **Форма вызова [`stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L77546):**
 
   ```lm2
   image\stb\stbir_set_input_subrect(input_resize input_s0 input_t0 input_s1 input_t1)
   ```
 
-  **Реализация в заголовке:** [stb_image_resize2.h:9856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9856)
+  **Реализация в заголовке:** [stb_image_resize2.h:9856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9856) · [Адаптер LMX: image.lm2:77533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77533)
 
-  Источник: [stb_image_resize2.h:738](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L738) · [stb_image_resize2.h:738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L738)
+  Источник: [stb_image_resize2.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-738) · [Адаптер LMX: image.lm2:77533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77533) · [stb_image_resize2.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-738) · [Адаптер LMX: image.lm2:77533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77533)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_a8fd8a9c6520e220).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L78023)
+- [`image\stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L77350)
 
-  **Форма вызова [`stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L78023):**
+  **Форма вызова [`stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L77350):**
 
   ```lm2
   image\stb\stbir_set_non_pm_alpha_speed_over_quality(input_resize input_non_pma_alpha_speed_over_quality)
   ```
 
-  **Реализация в заголовке:** [stb_image_resize2.h:9849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9849)
+  **Реализация в заголовке:** [stb_image_resize2.h:9849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9849) · [Адаптер LMX: image.lm2:77343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77343)
 
-  Источник: [stb_image_resize2.h:745](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L745) · [stb_image_resize2.h:745](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L745)
+  Источник: [stb_image_resize2.h:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-745) · [Адаптер LMX: image.lm2:77343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77343) · [stb_image_resize2.h:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-745) · [Адаптер LMX: image.lm2:77343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77343)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_763d5770bb2dd361).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L78071)
+- [`image\stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L77398)
 
-  **Форма вызова [`stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L78071):**
+  **Форма вызова [`stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L77398):**
 
   ```lm2
   image\stb\stbir_set_output_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
   ```
 
-  **Реализация в заголовке:** [stb_image_resize2.h:9876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9876)
+  **Реализация в заголовке:** [stb_image_resize2.h:9876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9876) · [Адаптер LMX: image.lm2:77385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77385)
 
-  Источник: [stb_image_resize2.h:739](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L739) · [stb_image_resize2.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L739)
+  Источник: [stb_image_resize2.h:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-739) · [Адаптер LMX: image.lm2:77385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77385) · [stb_image_resize2.h:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-739) · [Адаптер LMX: image.lm2:77385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77385)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_4aeb4be2ab780d7c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78146)
+- [`image\stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L77473)
 
-  **Форма вызова [`stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L78146):**
+  **Форма вызова [`stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L77473):**
 
   ```lm2
   image\stb\stbir_set_pixel_callbacks(input_resize input_input_cb input_output_cb)
   ```
 
-  **Реализация в заголовке:** [stb_image_resize2.h:9758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9758)
+  **Реализация в заголовке:** [stb_image_resize2.h:9758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9758) · [Адаптер LMX: image.lm2:77465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77465)
 
-  Источник: [stb_image_resize2.h:698](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L698) · [stb_image_resize2.h:698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L698)
+  Источник: [stb_image_resize2.h:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-698) · [Адаптер LMX: image.lm2:77465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77465) · [stb_image_resize2.h:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-698) · [Адаптер LMX: image.lm2:77465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77465)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_9be0ea0f30ac903e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L78201)
+- [`image\stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L77528)
 
-  **Форма вызова [`stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L78201):**
+  **Форма вызова [`stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L77528):**
 
   ```lm2
   image\stb\stbir_set_pixel_layouts(input_resize input_input_pixel_layout input_output_pixel_layout)
   ```
 
-  **Реализация в заголовке:** [stb_image_resize2.h:9840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9840)
+  **Реализация в заголовке:** [stb_image_resize2.h:9840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9840) · [Адаптер LMX: image.lm2:77519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77519)
 
-  Источник: [stb_image_resize2.h:709](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L709) · [stb_image_resize2.h:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L709)
+  Источник: [stb_image_resize2.h:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-709) · [Адаптер LMX: image.lm2:77519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77519) · [stb_image_resize2.h:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-709) · [Адаптер LMX: image.lm2:77519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77519)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_f73351b628826de0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L78080)
+- [`image\stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L77407)
 
-  **Форма вызова [`stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L78080):**
+  **Форма вызова [`stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L77407):**
 
   ```lm2
   image\stb\stbir_set_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
   ```
 
-  **Реализация в заголовке:** [stb_image_resize2.h:9891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9891)
+  **Реализация в заголовке:** [stb_image_resize2.h:9891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9891) · [Адаптер LMX: image.lm2:77385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77385)
 
-  Источник: [stb_image_resize2.h:737](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L737) · [stb_image_resize2.h:737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L737)
+  Источник: [stb_image_resize2.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-737) · [Адаптер LMX: image.lm2:77385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77385) · [stb_image_resize2.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-737) · [Адаптер LMX: image.lm2:77385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77385)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_99465efdbabc57e8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L78091)
+- [`image\stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L77418)
 
-  **Форма вызова [`stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L78091):**
+  **Форма вызова [`stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L77418):**
 
   ```lm2
   image\stb\stbir_set_user_data(input_resize input_user_data)
   ```
 
-  **Реализация в заголовке:** [stb_image_resize2.h:9770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9770)
+  **Реализация в заголовке:** [stb_image_resize2.h:9770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9770) · [Адаптер LMX: image.lm2:77412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77412)
 
-  Источник: [stb_image_resize2.h:699](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L699)
+  Источник: [stb_image_resize2.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-699) · [Адаптер LMX: image.lm2:77412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77412)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_cd86b3d562392281).
 
@@ -3029,13 +3029,13 @@ LastPixel:
 | `src`, `srcrect`, `dst`, `dstrect`, `surface`, `scale` | Исходная подобласть, целевая область или масштаб преобразования. |
 | `split_count`, `split_num`, `split_start`, `out_info` | Обработчики ввода/вывода и их данные, разбиение работы и настройки обработки alpha. Индекс части относится к подготовленному разбиению. |
 
-- [`image\BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L76057)
+- [`image\BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L75382)
 
   Выполните масштабированное копирование на целевую поверхность, которая может иметь другой format.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L76057):**
+  **Форма вызова [`SDL_BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L75382):**
 
   ```lm2
   image\sdl\BlitSurfaceScaled(input_src input_srcrect input_dst input_dstrect input_scaleMode)
@@ -3054,19 +3054,19 @@ LastPixel:
 
   **Реализация C:** [SDL_surface.c:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1128)
 
-  Источник: [SDL_surface.h:1428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1428) · [SDL_surface.h:1450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1450)
+  Источник: [SDL_surface.h:1428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1428) · [Адаптер LMX: image.lm2:75365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75365) · [SDL_surface.h:1450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1450) · [Адаптер LMX: image.lm2:75365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75365)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9ba7c50ea4da61fb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_BlitSurfaceScaled](https://wiki.libsdl.org/SDL3/SDL_BlitSurfaceScaled) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L75940)
+- [`image\BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L75265)
 
   Выполните масштабированный и мозаичный блит до целевой поверхности, которая может иметь другой format.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L75940):**
+  **Форма вызова [`SDL_BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L75265):**
 
   ```lm2
   image\sdl\BlitSurfaceTiledWithScale(input_src input_srcrect input_scale input_scaleMode input_dst input_dstrect)
@@ -3087,19 +3087,19 @@ LastPixel:
 
   **Реализация C:** [SDL_surface.c:1469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1469)
 
-  Источник: [SDL_surface.h:1525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1525) · [SDL_surface.h:1552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1552)
+  Источник: [SDL_surface.h:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1525) · [Адаптер LMX: image.lm2:75245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75245) · [SDL_surface.h:1552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1552) · [Адаптер LMX: image.lm2:75245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75245)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_be0742510a002cdc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_BlitSurfaceTiledWithScale](https://wiki.libsdl.org/SDL3/SDL_BlitSurfaceTiledWithScale) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L76069)
+- [`image\BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L75394)
 
   Выполняйте только масштабированный блиттинг на низком уровне.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L76069):**
+  **Форма вызова [`SDL_BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L75394):**
 
   ```lm2
   image\sdl\BlitSurfaceUncheckedScaled(input_src input_srcrect input_dst input_dstrect input_scaleMode)
@@ -3122,19 +3122,19 @@ LastPixel:
 
   **Реализация C:** [SDL_surface.c:1248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1248)
 
-  Источник: [SDL_surface.c:1244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L1244) · [SDL_surface.h:1452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1452)
+  Источник: [SDL_surface.c:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1244) · [SDL_surface.h:1452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1452) · [Адаптер LMX: image.lm2:75365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75365)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_56598812b15c060a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_BlitSurfaceUncheckedScaled](https://wiki.libsdl.org/SDL3/SDL_BlitSurfaceUncheckedScaled) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L75626)
+- [`image\ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L74951)
 
   Создает новую поверхность, идентичную существующей поверхности, масштабированную до нужного размера.
 
   **Результат:** копия поверхности или NULL при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L75626):**
+  **Форма вызова [`SDL_ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L74951):**
 
   ```lm2
   image\sdl\ScaleSurface(input_surface input_width input_height input_scaleMode)
@@ -3155,83 +3155,83 @@ LastPixel:
 
   **Реализация C:** [SDL_surface.c:2231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-2231)
 
-  Источник: [SDL_surface.h:1071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1071) · [SDL_surface.h:1091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1091)
+  Источник: [SDL_surface.h:1071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1071) · [Адаптер LMX: image.lm2:74938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74938) · [SDL_surface.h:1091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_surface.h&lang=ru#line-1091) · [Адаптер LMX: image.lm2:74938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74938)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_db260b444aefaaa8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_ScaleSurface](https://wiki.libsdl.org/SDL3/SDL_ScaleSurface) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L77229)
+- [`image\stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L76554)
 
-  **Форма вызова [`stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L77229):**
+  **Форма вызова [`stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L76554):**
 
   ```lm2
   image\stb\stbi_hdr_to_ldr_scale(input_scale)
   ```
 
-  **Реализация в заголовке:** [stb_image.h:1645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1645)
+  **Реализация в заголовке:** [stb_image.h:1645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1645) · [Адаптер LMX: image.lm2:76550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76550)
 
-  Источник: [stb_image.h:511](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L511)
+  Источник: [stb_image.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-511) · [Адаптер LMX: image.lm2:76550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76550)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_0017123b4dd58aa7).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_hdr_to_ldr_scale](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L511)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_image.h:511 (stb: stbi_hdr_to_ldr_scale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-511) · [Адаптер LMX: image.lm2:76550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76550)
 
-- [`image\stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L77234)
+- [`image\stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L76559)
 
-  **Форма вызова [`stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L77234):**
+  **Форма вызова [`stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L76559):**
 
   ```lm2
   image\stb\stbi_ldr_to_hdr_scale(input_scale)
   ```
 
-  **Реализация в заголовке:** [stb_image.h:1639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1639)
+  **Реализация в заголовке:** [stb_image.h:1639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1639) · [Адаптер LMX: image.lm2:76550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76550)
 
-  Источник: [stb_image.h:516](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L516)
+  Источник: [stb_image.h:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-516) · [Адаптер LMX: image.lm2:76550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76550)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_73d10a9ddf44a605).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb: stbi_ldr_to_hdr_scale](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L516)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_image.h:516 (stb: stbi_ldr_to_hdr_scale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-516) · [Адаптер LMX: image.lm2:76550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76550)
 
-- [`image\stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L77817)
+- [`image\stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L77144)
 
   средний API
 
-  **Форма вызова [`stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L77817):**
+  **Форма вызова [`stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L77144):**
 
   ```lm2
   image\stb\stbir_resize(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type input_edge input_filter)
   ```
 
-  **Реализация в заголовке:** [stb_image_resize2.h:10186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10186)
+  **Реализация в заголовке:** [stb_image_resize2.h:10186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10186) · [Адаптер LMX: image.lm2:77116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77116)
 
-  Источник: [stb_image_resize2.h:601](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L601) · [stb_image_resize2.h:602](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L602)
+  Источник: [stb_image_resize2.h:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-601) · [Адаптер LMX: image.lm2:77116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77116) · [stb_image_resize2.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-602) · [Адаптер LMX: image.lm2:77116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77116)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_b014bfb1105a2983).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77941)
+- [`image\stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77268)
 
   используйте после вызова stbir_resize_extended (или stbir_build_samplers или stbir_build_samplers_with_splits)
 
-  **Форма вызова [`stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77941):**
+  **Форма вызова [`stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77268):**
 
   ```lm2
   image\stb\stbir_resize_build_profile_info(input_out_info input_resize)
   ```
 
-  **Реализация в заголовке:** [stb_image_resize2.h:10198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10198)
+  **Реализация в заголовке:** [stb_image_resize2.h:10198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10198) · [Адаптер LMX: image.lm2:77261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77261)
 
-  Источник: [stb_image_resize2.h:875](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L875) · [stb_image_resize2.h:876](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L876)
+  Источник: [stb_image_resize2.h:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-875) · [Адаптер LMX: image.lm2:77261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77261) · [stb_image_resize2.h:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-876) · [Адаптер LMX: image.lm2:77261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77261)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1188ed2139a37eec).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L79583)
+- [`image\stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L78913)
 
-  **Форма вызова [`stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L79583):**
+  **Форма вызова [`stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L78913):**
 
   ```lm2
   image\stb\stbir_resize_extended(input_resize)
@@ -3249,37 +3249,37 @@ LastPixel:
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-  **Реализация в заголовке:** [stb_image_resize2.h:10024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10024)
+  **Реализация в заголовке:** [stb_image_resize2.h:10024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10024) · [Адаптер LMX: image.lm2:78902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78902)
 
-  Источник: [stb_image_resize2.h:765](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L765)
+  Источник: [stb_image_resize2.h:765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-765) · [Адаптер LMX: image.lm2:78902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-78902)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_e256e4651278c9a2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77948)
+- [`image\stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77275)
 
   использовать после вызова stbir_resize_extended
 
-  **Форма вызова [`stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77948):**
+  **Форма вызова [`stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77275):**
 
   ```lm2
   image\stb\stbir_resize_extended_profile_info(input_out_info input_resize)
   ```
 
-  **Реализация в заголовке:** [stb_image_resize2.h:10250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10250)
+  **Реализация в заголовке:** [stb_image_resize2.h:10250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10250) · [Адаптер LMX: image.lm2:77261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77261)
 
-  Источник: [stb_image_resize2.h:878](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L878) · [stb_image_resize2.h:879](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L879)
+  Источник: [stb_image_resize2.h:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-878) · [Адаптер LMX: image.lm2:77261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77261) · [stb_image_resize2.h:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-879) · [Адаптер LMX: image.lm2:77261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77261)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_815bd6999038b718).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L78053)
+- [`image\stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L77380)
 
   Эта function выполняет разделение изменения размера (вы вызываете эту function для каждого разделения в нескольких thread). Разделение — это часть выходного пиксельного пространства изменения размера.
 
-  **Форма вызова [`stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L78053):**
+  **Форма вызова [`stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L77380):**
 
   ```lm2
   image\stb\stbir_resize_extended_split(input_resize input_split_start input_split_count)
@@ -3295,69 +3295,69 @@ LastPixel:
 
   </details>
 
-  **Реализация в заголовке:** [stb_image_resize2.h:10062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10062)
+  **Реализация в заголовке:** [stb_image_resize2.h:10062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10062) · [Адаптер LMX: image.lm2:77369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77369)
 
-  Источник: [stb_image_resize2.h:783](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L783) · [stb_image_resize2.h:794](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L794)
+  Источник: [stb_image_resize2.h:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-783) · [Адаптер LMX: image.lm2:77369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77369) · [stb_image_resize2.h:794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-794) · [Адаптер LMX: image.lm2:77369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77369)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_03897341e6f0702f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L77744)
+- [`image\stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L77071)
 
-  **Форма вызова [`stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L77744):**
+  **Форма вызова [`stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L77071):**
 
   ```lm2
   image\stb\stbir_resize_float_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
   ```
 
-  **Реализация в заголовке:** [stb_image_resize2.h:10176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10176)
+  **Реализация в заголовке:** [stb_image_resize2.h:10176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10176) · [Адаптер LMX: image.lm2:77050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77050)
 
-  Источник: [stb_image_resize2.h:549](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L549) · [stb_image_resize2.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L549)
+  Источник: [stb_image_resize2.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-549) · [Адаптер LMX: image.lm2:77050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77050) · [stb_image_resize2.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-549) · [Адаптер LMX: image.lm2:77050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77050)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_ff6fed144300de9e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77964)
+- [`image\stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77291)
 
   использовать после вызова stbir_resize_extended_split
 
-  **Форма вызова [`stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77964):**
+  **Форма вызова [`stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L77291):**
 
   ```lm2
   image\stb\stbir_resize_split_profile_info(input_out_info input_resize input_split_start input_split_num)
   ```
 
-  **Реализация в заголовке:** [stb_image_resize2.h:10212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10212)
+  **Реализация в заголовке:** [stb_image_resize2.h:10212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10212) · [Адаптер LMX: image.lm2:77280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77280)
 
-  Источник: [stb_image_resize2.h:881](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L881) · [stb_image_resize2.h:882](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L882)
+  Источник: [stb_image_resize2.h:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-881) · [Адаптер LMX: image.lm2:77280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77280) · [stb_image_resize2.h:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-882) · [Адаптер LMX: image.lm2:77280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77280)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8fb79974020cb91d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L77770)
+- [`image\stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L77097)
 
-  **Форма вызова [`stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L77770):**
+  **Форма вызова [`stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L77097):**
 
   ```lm2
   image\stb\stbir_resize_uint8_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
   ```
 
-  **Реализация в заголовке:** [stb_image_resize2.h:10157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10157)
+  **Реализация в заголовке:** [stb_image_resize2.h:10157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10157) · [Адаптер LMX: image.lm2:77076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77076)
 
-  Источник: [stb_image_resize2.h:545](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L545) · [stb_image_resize2.h:545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L545)
+  Источник: [stb_image_resize2.h:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-545) · [Адаптер LMX: image.lm2:77076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77076) · [stb_image_resize2.h:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-545) · [Адаптер LMX: image.lm2:77076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77076)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1819c98f201f7a77).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Image file format (англ.)](https://en.wikipedia.org/wiki/Image_file_format) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
 
-- [`image\stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L77784)
+- [`image\stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L77111)
 
   =========================================================== Простое-сложное API
 
-  **Форма вызова [`stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L77784):**
+  **Форма вызова [`stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L77111):**
 
   ```lm2
   image\stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
@@ -3371,9 +3371,9 @@ LastPixel:
 
   </details>
 
-  **Реализация в заголовке:** [stb_image_resize2.h:10166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10166)
+  **Реализация в заголовке:** [stb_image_resize2.h:10166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10166) · [Адаптер LMX: image.lm2:77076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77076)
 
-  Источник: [stb_image_resize2.h:535](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L535) · [stb_image_resize2.h:541](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L541)
+  Источник: [stb_image_resize2.h:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-535) · [Адаптер LMX: image.lm2:77076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77076) · [stb_image_resize2.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-541) · [Адаптер LMX: image.lm2:77076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-77076)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_3d54da49d518a8c2).
 

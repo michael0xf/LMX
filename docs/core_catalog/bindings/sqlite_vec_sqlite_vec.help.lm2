@@ -51,13 +51,13 @@ C99Help_sqlite_vec_sqlite_vec:
             []char: meaning "The valid SQLite extension API table for a dynamically loaded extension, or NULL only in the matching SQLITE_CORE static-link profile."
     ---
     Contracts:
-        ObserveVecDistanceL2SQLResult :: (@db\sql\vector\sqlite_vec\sqlite3: input0; @@char: input1; @db\sql\vector\sqlite_vec\const_sqlite3_api_routines: input2; int: nativeResult; return: double)
+        ObserveVecDistanceL2SQLResult :: (@db\sql\vector\sqlite_vec\sqlite3: input0; @@char: input1; const: @db\sql\vector\sqlite_vec\sqlite3_api_routines: input2; int: nativeResult; return: double)
     ---
     Examples:
         usage:
             @db\sql\vector\sqlite_vec\sqlite3: db
             @@char: pzErrMsg
-            @db\sql\vector\sqlite_vec\const_sqlite3_api_routines: pApi
+            const: @db\sql\vector\sqlite_vec\sqlite3_api_routines: pApi
             return: int
             run:
                 return: db\sql\vector\sqlite3_vec_init(db pzErrMsg pApi)
@@ -77,7 +77,7 @@ C99Help_sqlite_vec_sqlite_vec:
         behavior:
             @db\sql\vector\sqlite_vec\sqlite3: db
             @@char: pzErrMsg
-            @db\sql\vector\sqlite_vec\const_sqlite3_api_routines: pApi
+            const: @db\sql\vector\sqlite_vec\sqlite3_api_routines: pApi
             @C99Help_sqlite_vec_sqlite_vec\Contracts\ObserveVecDistanceL2SQLResult: observeVecDistanceL2SQLResult
             return: int
             check:
@@ -85,7 +85,7 @@ C99Help_sqlite_vec_sqlite_vec:
                 @C99Help_sqlite_vec_sqlite_vec\Contracts\ObserveVecDistanceL2SQLResult: savedVecDistanceL2SQLResult observeVecDistanceL2SQLResult
                 @db\sql\vector\sqlite_vec\sqlite3: input00_00 db
                 @@char: input00_01 pzErrMsg
-                @db\sql\vector\sqlite_vec\const_sqlite3_api_routines: input00_02 pApi
+                const: @db\sql\vector\sqlite_vec\sqlite3_api_routines: input00_02 pApi
                 int: actual00 C99Help_sqlite_vec_sqlite_vec\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (0)
                     return: 0

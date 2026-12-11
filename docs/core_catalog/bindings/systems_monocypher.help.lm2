@@ -46,8 +46,8 @@ C99Help_systems_monocypher:
     ---
     Examples:
         usage:
-            const_uint8_t_array_16_parameter: a
-            const_uint8_t_array_16_parameter: b
+            const: @[]uint8_t: a
+            const: @[]uint8_t: b
             return: int
             run:
                 return: crypto\crypto_verify16(a b)
@@ -60,12 +60,12 @@ C99Help_systems_monocypher:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Compare two 16-byte values differing in one byte and check the mismatch result -1."
         behavior:
-            const_uint8_t_array_16_parameter: a
-            const_uint8_t_array_16_parameter: b
+            const: @[]uint8_t: a
+            const: @[]uint8_t: b
             return: int
             check:
-                const_uint8_t_array_16_parameter: input00_00 a
-                const_uint8_t_array_16_parameter: input00_01 b
+                const: @[]uint8_t: input00_00 a
+                const: @[]uint8_t: input00_01 b
                 int: actual00 C99Help_systems_monocypher\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (-1)
                     return: 0

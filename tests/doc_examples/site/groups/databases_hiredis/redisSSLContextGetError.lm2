@@ -1,2 +1,2 @@
-const_char_ptr: address db\redis\hiredis\redisSSLContextGetError(givenError)
+const: @char: address db\redis\hiredis\redisSSLContextGetError(givenError)
 int: hasAddress address != 0

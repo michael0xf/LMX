@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/storage_extra_flashdb.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [db\flash](../bindings/db.lm2#L15927).
+Адаптеры: [db\flash](../bindings/db.lm2#L15612).
 
 Версия: `2.2.99 header version at pinned snapshot`.
 Записей: **44**; кандидатов вызова: **32**; scalar prototypes: **0**.

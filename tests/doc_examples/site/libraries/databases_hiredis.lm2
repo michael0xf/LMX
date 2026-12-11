@@ -1,7 +1,7 @@
 PingLength:
     @db\redis\hiredis\sds: command
-    const_char_ptr_ptr: words
-    const_size_t_ptr: lengths
+    const: @@char: words
+    const: @size_t: lengths
     return: longlong
     run:
         int: count 1

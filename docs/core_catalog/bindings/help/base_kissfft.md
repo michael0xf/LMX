@@ -49,7 +49,7 @@ void KISS_FFT_API kfc_cleanup ( void )
 
 **Native result:** `void`.
 
-**Call shape [`kfc_cleanup`](../math.lm2#L40539):**
+**Call shape [`kfc_cleanup`](../math.lm2#L40156):**
 
 ```lm2
 math\transform\kissfft\kfc_cleanup()
@@ -57,7 +57,7 @@ math\transform\kissfft\kfc_cleanup()
 
 **C implementation:** [kfc.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.c&lang=en#line-63)
 
-Source: [kfc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kfc.h#L47) · [kfc.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kfc.h#L48)
+Source: [kfc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=en#line-47) · [LMX adapter: math.lm2:40151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40151) · [kfc.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=en#line-48) · [LMX adapter: math.lm2:40151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40151)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -72,7 +72,7 @@ forward complex FFT
 | Name | LMX type | Meaning |
 |---|---|---|
 | `nfft` | `int` | Number of sample points in the one-dimensional Fourier transform. † |
-| `fin` | `@const_kiss_fft_cpx` | Input array of complex Fourier-transform samples. † |
+| `fin` | `const: @kiss_fft_cpx` | Input array of complex Fourier-transform samples. † |
 | `fout` | `@kiss_fft_cpx` | Destination array for the transformed complex samples. † |
 
 ```c
@@ -81,7 +81,7 @@ void KISS_FFT_API kfc_fft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx *
 
 **Native result:** `void`.
 
-**Call shape [`kfc_fft`](../math.lm2#L40421):**
+**Call shape [`kfc_fft`](../math.lm2#L40031):**
 
 ```lm2
 math\transform\kissfft\kfc_fft(input_nfft input_fin input_fout)
@@ -89,7 +89,7 @@ math\transform\kissfft\kfc_fft(input_nfft input_fin input_fout)
 
 **C implementation:** [kfc.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.c&lang=en#line-75)
 
-Source: [kfc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kfc.h#L42) · [kfc.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kfc.h#L43)
+Source: [kfc.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=en#line-42) · [LMX adapter: math.lm2:40022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40022) · [kfc.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=en#line-43) · [LMX adapter: math.lm2:40022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40022)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -104,7 +104,7 @@ reverse complex FFT
 | Name | LMX type | Meaning |
 |---|---|---|
 | `nfft` | `int` | Number of sample points in the one-dimensional Fourier transform. † |
-| `fin` | `@const_kiss_fft_cpx` | Input array of complex Fourier-transform samples. † |
+| `fin` | `const: @kiss_fft_cpx` | Input array of complex Fourier-transform samples. † |
 | `fout` | `@kiss_fft_cpx` | Destination array for the transformed complex samples. † |
 
 ```c
@@ -113,7 +113,7 @@ void KISS_FFT_API kfc_ifft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx 
 
 **Native result:** `void`.
 
-**Call shape [`kfc_ifft`](../math.lm2#L40429):**
+**Call shape [`kfc_ifft`](../math.lm2#L40039):**
 
 ```lm2
 math\transform\kissfft\kfc_ifft(input_nfft input_fin input_fout)
@@ -121,7 +121,7 @@ math\transform\kissfft\kfc_ifft(input_nfft input_fin input_fout)
 
 **C implementation:** [kfc.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.c&lang=en#line-80)
 
-Source: [kfc.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kfc.h#L44) · [kfc.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kfc.h#L45)
+Source: [kfc.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=en#line-44) · [LMX adapter: math.lm2:40022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40022) · [kfc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=en#line-45) · [LMX adapter: math.lm2:40022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40022)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -136,7 +136,7 @@ kiss_fft(cfg,in_out_buf)
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cfg` | `kiss_fft_cfg` | Prepared FFT configuration containing the transform dimensions, direction and precomputed twiddle factors. † |
-| `fin` | `@const_kiss_fft_cpx` | Input array of complex Fourier-transform samples. † |
+| `fin` | `const: @kiss_fft_cpx` | Input array of complex Fourier-transform samples. † |
 | `fout` | `@kiss_fft_cpx` | Destination array for the transformed complex samples. † |
 
 ```c
@@ -145,7 +145,7 @@ void KISS_FFT_API kiss_fft ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin , kiss_
 
 **Native result:** `void`.
 
-**Call shape [`kiss_fft`](../math.lm2#L40443):**
+**Call shape [`kiss_fft`](../math.lm2#L40054):**
 
 ```lm2
 math\transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
@@ -165,7 +165,7 @@ f[k].r and f[k].i
 
 **C implementation:** [kiss_fft.c:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=en#line-397)
 
-Source: [kiss_fft.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.h#L119) · [kiss_fft.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.h#L129)
+Source: [kiss_fft.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=en#line-119) · [LMX adapter: math.lm2:40044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40044) · [kiss_fft.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=en#line-129) · [LMX adapter: math.lm2:40044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40044)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -247,7 +247,7 @@ kiss_fft_cfg KISS_FFT_API kiss_fft_alloc ( int nfft , int inverse_fft , void * m
 
 **Native result:** `kiss_fft_cfg`.
 
-**Call shape [`kiss_fft_alloc`](../math.lm2#L40392):**
+**Call shape [`kiss_fft_alloc`](../math.lm2#L40001):**
 
 ```lm2
 math\transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
@@ -284,7 +284,7 @@ It can be freed with free(), rather than a kiss_fft-specific function.
 
 **C implementation:** [kiss_fft.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=en#line-337)
 
-Source: [kiss_fft.c:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.c#L330) · [kiss_fft.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.h#L94) · [kiss_fft.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.h#L117)
+Source: [kiss_fft.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=en#line-330) · [kiss_fft.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=en#line-94) · [LMX adapter: math.lm2:39988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39988) · [kiss_fft.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=en#line-117) · [LMX adapter: math.lm2:39988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39988)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -304,7 +304,7 @@ void KISS_FFT_API kiss_fft_cleanup ( void )
 
 **Native result:** `void`.
 
-**Call shape [`kiss_fft_cleanup`](../math.lm2#L40546):**
+**Call shape [`kiss_fft_cleanup`](../math.lm2#L40163):**
 
 ```lm2
 math\transform\kissfft\kiss_fft_cleanup()
@@ -312,7 +312,7 @@ math\transform\kissfft\kiss_fft_cleanup()
 
 **C implementation:** [kiss_fft.c:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=en#line-403)
 
-Source: [kiss_fft.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.h#L140) · [kiss_fft.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.h#L144)
+Source: [kiss_fft.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=en#line-140) · [LMX adapter: math.lm2:40151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40151) · [kiss_fft.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=en#line-144) · [LMX adapter: math.lm2:40151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40151)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -344,7 +344,7 @@ math\transform\kissfft\kiss_fft_next_fast_size(17)
 
 Expected result — `18`.
 
-**Call shape [`kiss_fft_next_fast_size`](../math.lm2#L40280):**
+**Call shape [`kiss_fft_next_fast_size`](../math.lm2#L39886):**
 
 ```lm2
 math\transform\kissfft\kiss_fft_next_fast_size(input_n)
@@ -352,7 +352,7 @@ math\transform\kissfft\kiss_fft_next_fast_size(input_n)
 
 **C implementation:** [kiss_fft.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=en#line-408)
 
-Source: [kiss_fft.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.h#L147) · [kiss_fft.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.h#L150)
+Source: [kiss_fft.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=en#line-147) · [LMX adapter: math.lm2:39880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39880) · [kiss_fft.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=en#line-150) · [LMX adapter: math.lm2:39880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39880)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -367,7 +367,7 @@ A more generic version of the above function. It reads its input from every Nth 
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cfg` | `kiss_fft_cfg` | Prepared FFT configuration containing the transform dimensions, direction and precomputed twiddle factors. † |
-| `fin` | `@const_kiss_fft_cpx` | Input array of complex Fourier-transform samples. † |
+| `fin` | `const: @kiss_fft_cpx` | Input array of complex Fourier-transform samples. † |
 | `fout` | `@kiss_fft_cpx` | Destination array for the transformed complex samples. † |
 | `fin_stride` | `int` | Distance between successive input samples, measured in complex elements. † |
 
@@ -377,7 +377,7 @@ void KISS_FFT_API kiss_fft_stride ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin 
 
 **Native result:** `void`.
 
-**Call shape [`kiss_fft_stride`](../math.lm2#L40459):**
+**Call shape [`kiss_fft_stride`](../math.lm2#L40071):**
 
 ```lm2
 math\transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_stride)
@@ -385,7 +385,7 @@ math\transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_
 
 **C implementation:** [kiss_fft.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=en#line-371)
 
-Source: [kiss_fft.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.h#L131) · [kiss_fft.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.h#L134)
+Source: [kiss_fft.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=en#line-131) · [LMX adapter: math.lm2:40059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40059) · [kiss_fft.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=en#line-134) · [LMX adapter: math.lm2:40059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40059)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -442,7 +442,7 @@ This works by tackling one dimension at a time.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cfg` | `kiss_fftnd_cfg` | Prepared FFT configuration containing the transform dimensions, direction and precomputed twiddle factors. † |
-| `fin` | `@const_kiss_fft_cpx` | Input array of complex Fourier-transform samples. † |
+| `fin` | `const: @kiss_fft_cpx` | Input array of complex Fourier-transform samples. † |
 | `fout` | `@kiss_fft_cpx` | Destination array for the transformed complex samples. † |
 
 ```c
@@ -451,7 +451,7 @@ void KISS_FFT_API kiss_fftnd ( kiss_fftnd_cfg cfg , const kiss_fft_cpx * fin , k
 
 **Native result:** `void`.
 
-**Call shape [`kiss_fftnd`](../math.lm2#L40473):**
+**Call shape [`kiss_fftnd`](../math.lm2#L40086):**
 
 ```lm2
 math\transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
@@ -522,7 +522,7 @@ sum( [ sum(ap) sum(bp) sum(cp) sum(dp) ] )
 
 **C implementation:** [kiss_fftnd.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=en#line-156)
 
-Source: [kiss_fftnd.c:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftnd.c#L94) · [kiss_fftnd.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftnd.h#L21)
+Source: [kiss_fftnd.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=en#line-94) · [kiss_fftnd.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.h&lang=en#line-21) · [LMX adapter: math.lm2:40076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40076)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -534,7 +534,7 @@ Source: [kiss_fftnd.c:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dims` | `const_int_ptr` | Array of transform lengths, one length for each of the ndims axes. † |
+| `dims` | `const: @int` | Array of transform lengths, one length for each of the ndims axes. † |
 | `ndims` | `int` | Number of entries in `dims`. † |
 | `inverse_fft` | `int` | Nonzero selects an inverse Fourier transform; zero selects the forward transform. † |
 | `mem` | `@` | Optional caller-supplied storage for the transform configuration, used together with lenmem. † |
@@ -548,7 +548,7 @@ kiss_fftnd_cfg KISS_FFT_API kiss_fftnd_alloc ( const int * dims , int ndims , in
 
 **Native result:** `kiss_fftnd_cfg`.
 
-**Call shape [`kiss_fftnd_alloc`](../math.lm2#L40358):**
+**Call shape [`kiss_fftnd_alloc`](../math.lm2#L39965):**
 
 ```lm2
 math\transform\kissfft\kiss_fftnd_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
@@ -556,7 +556,7 @@ math\transform\kissfft\kiss_fftnd_alloc(input_dims input_ndims input_inverse_fft
 
 **C implementation:** [kiss_fftnd.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=en#line-20)
 
-Source: [kiss_fftnd.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftnd.h#L20)
+Source: [kiss_fftnd.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.h&lang=en#line-20) · [LMX adapter: math.lm2:39951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39951)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -571,7 +571,7 @@ dims[0] must be even
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cfg` | `kiss_fftndr_cfg` | Prepared FFT configuration containing the transform dimensions, direction and precomputed twiddle factors. † |
-| `timedata` | `@const_kiss_fft_scalar` | Input real samples in the time/spatial domain. † |
+| `timedata` | `const: @kiss_fft_scalar` | Input real samples in the time/spatial domain. † |
 | `freqdata` | `@kiss_fft_cpx` | Output complex spectrum of the real input transform. † |
 
 ```c
@@ -580,7 +580,7 @@ void KISS_FFT_API kiss_fftndr ( kiss_fftndr_cfg cfg , const kiss_fft_scalar * ti
 
 **Native result:** `void`.
 
-**Call shape [`kiss_fftndr`](../math.lm2#L40502):**
+**Call shape [`kiss_fftndr`](../math.lm2#L40117):**
 
 ```lm2
 math\transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
@@ -595,7 +595,7 @@ If you don't care to allocate space, use mem = lenmem = NULL
 
 **C implementation:** [kiss_fftndr.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.c&lang=en#line-74)
 
-Source: [kiss_fftndr.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftndr.h#L24) · [kiss_fftndr.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftndr.h#L31)
+Source: [kiss_fftndr.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=en#line-24) · [LMX adapter: math.lm2:40107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40107) · [kiss_fftndr.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=en#line-31) · [LMX adapter: math.lm2:40107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40107)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -607,7 +607,7 @@ Source: [kiss_fftndr.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dims` | `const_int_ptr` | Array of transform lengths, one length for each of the ndims axes. † |
+| `dims` | `const: @int` | Array of transform lengths, one length for each of the ndims axes. † |
 | `ndims` | `int` | Number of entries in `dims`. † |
 | `inverse_fft` | `int` | Nonzero selects an inverse Fourier transform; zero selects the forward transform. † |
 | `mem` | `@` | Optional caller-supplied storage for the transform configuration, used together with lenmem. † |
@@ -621,7 +621,7 @@ kiss_fftndr_cfg KISS_FFT_API kiss_fftndr_alloc ( const int * dims , int ndims , 
 
 **Native result:** `kiss_fftndr_cfg`.
 
-**Call shape [`kiss_fftndr_alloc`](../math.lm2#L40375):**
+**Call shape [`kiss_fftndr_alloc`](../math.lm2#L39983):**
 
 ```lm2
 math\transform\kissfft\kiss_fftndr_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
@@ -629,7 +629,7 @@ math\transform\kissfft\kiss_fftndr_alloc(input_dims input_ndims input_inverse_ff
 
 **C implementation:** [kiss_fftndr.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.c&lang=en#line-30)
 
-Source: [kiss_fftndr.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftndr.h#L23)
+Source: [kiss_fftndr.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=en#line-23) · [LMX adapter: math.lm2:39969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39969)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -644,7 +644,7 @@ input timedata has dims[0] X dims[1] X ... X dims[ndims-1] scalar points output 
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cfg` | `kiss_fftndr_cfg` | Prepared FFT configuration containing the transform dimensions, direction and precomputed twiddle factors. † |
-| `freqdata` | `@const_kiss_fft_cpx` | Input complex spectrum for the inverse real transform. † |
+| `freqdata` | `const: @kiss_fft_cpx` | Input complex spectrum for the inverse real transform. † |
 | `timedata` | `@kiss_fft_scalar` | Destination real samples reconstructed by the inverse transform. † |
 
 ```c
@@ -653,7 +653,7 @@ void KISS_FFT_API kiss_fftndri ( kiss_fftndr_cfg cfg , const kiss_fft_cpx * freq
 
 **Native result:** `void`.
 
-**Call shape [`kiss_fftndri`](../math.lm2#L40488):**
+**Call shape [`kiss_fftndri`](../math.lm2#L40102):**
 
 ```lm2
 math\transform\kissfft\kiss_fftndri(input_cfg input_freqdata input_timedata)
@@ -661,7 +661,7 @@ math\transform\kissfft\kiss_fftndri(input_cfg input_freqdata input_timedata)
 
 **C implementation:** [kiss_fftndr.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.c&lang=en#line-100)
 
-Source: [kiss_fftndr.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftndr.h#L35) · [kiss_fftndr.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftndr.h#L40)
+Source: [kiss_fftndr.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=en#line-35) · [LMX adapter: math.lm2:40091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40091) · [kiss_fftndr.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=en#line-40) · [LMX adapter: math.lm2:40091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40091)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -676,7 +676,7 @@ nfft must be even
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cfg` | `kiss_fftr_cfg` | Prepared FFT configuration containing the transform dimensions, direction and precomputed twiddle factors. † |
-| `timedata` | `@const_kiss_fft_scalar` | Input real samples in the time/spatial domain. † |
+| `timedata` | `const: @kiss_fft_scalar` | Input real samples in the time/spatial domain. † |
 | `freqdata` | `@kiss_fft_cpx` | Output complex spectrum of the real input transform. † |
 
 ```c
@@ -685,7 +685,7 @@ void KISS_FFT_API kiss_fftr ( kiss_fftr_cfg cfg , const kiss_fft_scalar * timeda
 
 **Native result:** `void`.
 
-**Call shape [`kiss_fftr`](../math.lm2#L40530):**
+**Call shape [`kiss_fftr`](../math.lm2#L40147):**
 
 ```lm2
 math\transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
@@ -700,7 +700,7 @@ If you don't care to allocate space, use mem = lenmem = NULL
 
 **C implementation:** [kiss_fftr.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.c&lang=en#line-63)
 
-Source: [kiss_fftr.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftr.h#L30) · [kiss_fftr.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftr.h#L37)
+Source: [kiss_fftr.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=en#line-30) · [LMX adapter: math.lm2:40137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40137) · [kiss_fftr.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=en#line-37) · [LMX adapter: math.lm2:40137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40137)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -768,7 +768,7 @@ kiss_fftr_cfg KISS_FFT_API kiss_fftr_alloc ( int nfft , int inverse_fft , void *
 
 **Native result:** `kiss_fftr_cfg`.
 
-**Call shape [`kiss_fftr_alloc`](../math.lm2#L40407):**
+**Call shape [`kiss_fftr_alloc`](../math.lm2#L40017):**
 
 ```lm2
 math\transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
@@ -776,7 +776,7 @@ math\transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem in
 
 **C implementation:** [kiss_fftr.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.c&lang=en#line-21)
 
-Source: [kiss_fftr.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftr.h#L29)
+Source: [kiss_fftr.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=en#line-29) · [LMX adapter: math.lm2:40005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40005)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -791,7 +791,7 @@ input timedata has nfft scalar points output freqdata has nfft/2+1 complex point
 | Name | LMX type | Meaning |
 |---|---|---|
 | `cfg` | `kiss_fftr_cfg` | Prepared FFT configuration containing the transform dimensions, direction and precomputed twiddle factors. † |
-| `freqdata` | `@const_kiss_fft_cpx` | Input complex spectrum for the inverse real transform. † |
+| `freqdata` | `const: @kiss_fft_cpx` | Input complex spectrum for the inverse real transform. † |
 | `timedata` | `@kiss_fft_scalar` | Destination real samples reconstructed by the inverse transform. † |
 
 ```c
@@ -800,7 +800,7 @@ void KISS_FFT_API kiss_fftri ( kiss_fftr_cfg cfg , const kiss_fft_cpx * freqdata
 
 **Native result:** `void`.
 
-**Call shape [`kiss_fftri`](../math.lm2#L40516):**
+**Call shape [`kiss_fftri`](../math.lm2#L40132):**
 
 ```lm2
 math\transform\kissfft\kiss_fftri(input_cfg input_freqdata input_timedata)
@@ -808,6 +808,6 @@ math\transform\kissfft\kiss_fftri(input_cfg input_freqdata input_timedata)
 
 **C implementation:** [kiss_fftr.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.c&lang=en#line-119)
 
-Source: [kiss_fftr.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftr.h#L38) · [kiss_fftr.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftr.h#L43)
+Source: [kiss_fftr.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=en#line-38) · [LMX adapter: math.lm2:40122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40122) · [kiss_fftr.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=en#line-43) · [LMX adapter: math.lm2:40122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40122)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)

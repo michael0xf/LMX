@@ -1,5 +1,5 @@
 ReadGlmsIvec2:
-    int_ptr_restrict: v
+    @int: v
     return: math\linear\cglm\ivec2s
     run:
         return: math\linear\cglm\glms_ivec2(v)

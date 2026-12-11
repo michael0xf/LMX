@@ -1,2 +1,2 @@
-@net\lwip\const_ip_addr_t: address net\lwip\dns_getserver(numdns)
+const: @net\lwip\ip_addr_t: address net\lwip\dns_getserver(numdns)
 int: hasAddress address != 0

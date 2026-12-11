@@ -12,7 +12,7 @@ BsonDocument:
         Standard\assert(document\bson\bson_append_int32(sensorDocument, "rate", -1, 42))
         Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "rate") && document\bson\bson_iter_int32(@field) = 42)
         Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "name"))
-        const_char_ptr: name document\bson\bson_iter_utf8(@field, @length)
+        const: @char: name document\bson\bson_iter_utf8(@field, @length)
         Standard\assert(length = 5 && Standard\strcmp(name, "north") = 0)
         document\bson\bson_destroy(sensorDocument)
         Standard\puts("BSON sensor north: rate 42")

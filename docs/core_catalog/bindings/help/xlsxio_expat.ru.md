@@ -50,7 +50,7 @@ XMLPARSEAPI ( void ) XML_DefaultCurrent ( XML_Parser parser )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_DefaultCurrent`](../document.lm2#L67027):**
+**Форма вызова [`XML_DefaultCurrent`](../document.lm2#L67112):**
 
 ```lm2
 document\markup\expat\XML_DefaultCurrent(input_parser)
@@ -58,7 +58,7 @@ document\markup\expat\XML_DefaultCurrent(input_parser)
 
 **Реализация C:** [xmlparse.c:3119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3119)
 
-Источник: [expat.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L685)
+Источник: [expat.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-685) · [Адаптер LMX: document.lm2:67108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67108)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -72,7 +72,7 @@ document\markup\expat\XML_DefaultCurrent(input_parser)
 |---|---|---|
 | `code` | `enum_XML_Error` | Код ошибки разбора Expat, для которого запрашивается поясняющий текст. † |
 
-**Тип результата LMX:** `@const_XML_LChar`.
+**Тип результата LMX:** `const: @XML_LChar`.
 
 ```c
 XMLPARSEAPI ( const XML_LChar * ) XML_ErrorString ( enum XML_Error code )
@@ -100,7 +100,7 @@ return 0;
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_ErrorString`](../document.lm2#L67197):**
+**Форма вызова [`XML_ErrorString`](../document.lm2#L67242):**
 
 ```lm2
 document\markup\expat\XML_ErrorString(input_code)
@@ -108,7 +108,7 @@ document\markup\expat\XML_ErrorString(input_code)
 
 **Реализация C:** [xmlparse.c:3134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3134)
 
-Источник: [expat.h:1035](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1035) · [elements.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L110)
+Источник: [expat.h:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1035) · [Адаптер LMX: document.lm2:67237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67237) · [elements.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-110)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -120,7 +120,7 @@ document\markup\expat\XML_ErrorString(input_code)
 
 Без аргументов.
 
-**Тип результата LMX:** `@const_XML_LChar`.
+**Тип результата LMX:** `const: @XML_LChar`.
 
 ```c
 XMLPARSEAPI ( const XML_LChar * ) XML_ExpatVersion ( void )
@@ -128,7 +128,7 @@ XMLPARSEAPI ( const XML_LChar * ) XML_ExpatVersion ( void )
 
 **Нативный результат:** `const XML_LChar *`.
 
-**Форма вызова [`XML_ExpatVersion`](../document.lm2#L67977):**
+**Форма вызова [`XML_ExpatVersion`](../document.lm2#L68039):**
 
 ```lm2
 document\markup\expat\XML_ExpatVersion()
@@ -136,7 +136,7 @@ document\markup\expat\XML_ExpatVersion()
 
 **Реализация C:** [xmlparse.c:3242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3242)
 
-Источник: [expat.h:1039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1039)
+Источник: [expat.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1039) · [Адаптер LMX: document.lm2:68034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68034)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -156,7 +156,7 @@ XMLPARSEAPI ( XML_Expat_Version ) XML_ExpatVersionInfo ( void )
 
 **Нативный результат:** `XML_Expat_Version`.
 
-**Форма вызова [`XML_ExpatVersionInfo`](../document.lm2#L67961):**
+**Форма вызова [`XML_ExpatVersionInfo`](../document.lm2#L68023):**
 
 ```lm2
 document\markup\expat\XML_ExpatVersionInfo()
@@ -164,7 +164,7 @@ document\markup\expat\XML_ExpatVersionInfo()
 
 **Реализация C:** [xmlparse.c:3261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3261)
 
-Источник: [expat.h:1051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1051)
+Источник: [expat.h:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1051) · [Адаптер LMX: document.lm2:68018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68018)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -177,8 +177,8 @@ document\markup\expat\XML_ExpatVersionInfo()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `context` | `@const_XML_Char` | Контекст ссылки на сущность из обработчика внешней сущности, включая пространства имён и открытые сущности. † |
-| `encoding` | `@const_XML_Char` | Явное имя кодирования входных символов либо ноль для определения кодирования XML там, где это разрешено. † |
+| `context` | `const: @XML_Char` | Контекст ссылки на сущность из обработчика внешней сущности, включая пространства имён и открытые сущности. † |
+| `encoding` | `const: @XML_Char` | Явное имя кодирования входных символов либо ноль для определения кодирования XML там, где это разрешено. † |
 
 **Тип результата LMX:** `XML_Parser`.
 
@@ -188,7 +188,7 @@ XMLPARSEAPI ( XML_Parser ) XML_ExternalEntityParserCreate ( XML_Parser parser , 
 
 **Нативный результат:** `XML_Parser`.
 
-**Форма вызова [`XML_ExternalEntityParserCreate`](../document.lm2#L67868):**
+**Форма вызова [`XML_ExternalEntityParserCreate`](../document.lm2#L67924):**
 
 ```lm2
 document\markup\expat\XML_ExternalEntityParserCreate(input_parser input_context input_encoding)
@@ -196,7 +196,7 @@ document\markup\expat\XML_ExternalEntityParserCreate(input_parser input_context 
 
 **Реализация C:** [xmlparse.c:1719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1719)
 
-Источник: [expat.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L887)
+Источник: [expat.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-887) · [Адаптер LMX: document.lm2:67913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67913)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -237,7 +237,7 @@ main(void) {
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_FreeContentModel`](../document.lm2#L67809):**
+**Форма вызова [`XML_FreeContentModel`](../document.lm2#L67861):**
 
 ```lm2
 document\markup\expat\XML_FreeContentModel(input_parser input_model)
@@ -245,7 +245,7 @@ document\markup\expat\XML_FreeContentModel(input_parser input_model)
 
 **Реализация C:** [xmlparse.c:3078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3078)
 
-Источник: [expat.h:1014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1014) · [element_declarations.c:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/element_declarations.c#L183)
+Источник: [expat.h:1014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1014) · [Адаптер LMX: document.lm2:67855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67855) · [element_declarations.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=ru#line-183)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -259,7 +259,7 @@ document\markup\expat\XML_FreeContentModel(input_parser input_model)
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
 
-**Тип результата LMX:** `@const_XML_Char`.
+**Тип результата LMX:** `const: @XML_Char`.
 
 ```c
 XMLPARSEAPI ( const XML_Char * ) XML_GetBase ( XML_Parser parser )
@@ -267,7 +267,7 @@ XMLPARSEAPI ( const XML_Char * ) XML_GetBase ( XML_Parser parser )
 
 **Нативный результат:** `const XML_Char *`.
 
-**Форма вызова [`XML_GetBase`](../document.lm2#L67000):**
+**Форма вызова [`XML_GetBase`](../document.lm2#L67085):**
 
 ```lm2
 document\markup\expat\XML_GetBase(input_parser)
@@ -275,7 +275,7 @@ document\markup\expat\XML_GetBase(input_parser)
 
 **Реализация C:** [xmlparse.c:2040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2040)
 
-Источник: [expat.h:761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L761)
+Источник: [expat.h:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-761) · [Адаптер LMX: document.lm2:67080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67080)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -318,7 +318,7 @@ do {
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_GetBuffer`](../document.lm2#L67753):**
+**Форма вызова [`XML_GetBuffer`](../document.lm2#L67805):**
 
 ```lm2
 document\markup\expat\XML_GetBuffer(input_parser input_len)
@@ -326,7 +326,7 @@ document\markup\expat\XML_GetBuffer(input_parser input_len)
 
 **Реализация C:** [xmlparse.c:2725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2725)
 
-Источник: [expat.h:793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L793) · [elements.c:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L90)
+Источник: [expat.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-793) · [Адаптер LMX: document.lm2:67798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67798) · [elements.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-90)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -349,7 +349,7 @@ XMLPARSEAPI ( void * ) XML_GetBuffer64 ( XML_Parser parser , size_t len )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`XML_GetBuffer64`](../document.lm2#L67894):**
+**Форма вызова [`XML_GetBuffer64`](../document.lm2#L67950):**
 
 ```lm2
 document\markup\expat\XML_GetBuffer64(input_parser input_len)
@@ -357,7 +357,7 @@ document\markup\expat\XML_GetBuffer64(input_parser input_len)
 
 **Реализация C:** [xmlparse.c:2738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2738)
 
-Источник: [expat.h:797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L797)
+Источник: [expat.h:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-797) · [Адаптер LMX: document.lm2:67943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67943)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -383,7 +383,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteCount64 instead" ) XMLPARSEA
 
 **Реализация C:** [xmlparse.c:2971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2971)
 
-Источник: [xmlparse.c:2969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2969) · [expat.h:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L987)
+Источник: [xmlparse.c:2969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2969) · [expat.h:987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-987) · [Описание LMX: xlsxio_expat.lmx:76](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_expat.lmx&lang=ru#line-76)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -405,7 +405,7 @@ XMLPARSEAPI ( uint64_t ) XML_GetCurrentByteCount64 ( XML_Parser parser )
 
 **Нативный результат:** `uint64_t`.
 
-**Форма вызова [`XML_GetCurrentByteCount64`](../document.lm2#L67009):**
+**Форма вызова [`XML_GetCurrentByteCount64`](../document.lm2#L67094):**
 
 ```lm2
 document\markup\expat\XML_GetCurrentByteCount64(input_parser)
@@ -425,7 +425,7 @@ int: atLeast16 measured >= 16
 
 **Реализация C:** [xmlparse.c:2960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2960)
 
-Источник: [expat.h:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L989)
+Источник: [expat.h:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-989) · [Адаптер LMX: document.lm2:67089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67089)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -451,7 +451,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteIndex64 instead" ) XMLPARSEA
 
 **Реализация C:** [xmlparse.c:2950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2950)
 
-Источник: [xmlparse.c:2948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2948) · [expat.h:979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L979)
+Источник: [xmlparse.c:2948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2948) · [expat.h:979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-979) · [Описание LMX: xlsxio_expat.lmx:78](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_expat.lmx&lang=ru#line-78)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -473,7 +473,7 @@ XMLPARSEAPI ( int64_t ) XML_GetCurrentByteIndex64 ( XML_Parser parser )
 
 **Нативный результат:** `int64_t`.
 
-**Форма вызова [`XML_GetCurrentByteIndex64`](../document.lm2#L66991):**
+**Форма вызова [`XML_GetCurrentByteIndex64`](../document.lm2#L67076):**
 
 ```lm2
 document\markup\expat\XML_GetCurrentByteIndex64(input_parser)
@@ -481,7 +481,7 @@ document\markup\expat\XML_GetCurrentByteIndex64(input_parser)
 
 **Реализация C:** [xmlparse.c:2938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2938)
 
-Источник: [expat.h:980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L980)
+Источник: [expat.h:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-980) · [Адаптер LMX: document.lm2:67071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67071)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -507,7 +507,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentColumnNumber64 instead" ) XMLPAR
 
 **Реализация C:** [xmlparse.c:3068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3068)
 
-Источник: [xmlparse.c:3066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L3066) · [expat.h:976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L976)
+Источник: [xmlparse.c:3066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3066) · [expat.h:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-976) · [Описание LMX: xlsxio_expat.lmx:80](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_expat.lmx&lang=ru#line-80)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -529,7 +529,7 @@ XMLPARSEAPI ( uint64_t ) XML_GetCurrentColumnNumber64 ( XML_Parser parser )
 
 **Нативный результат:** `uint64_t`.
 
-**Форма вызова [`XML_GetCurrentColumnNumber64`](../document.lm2#L67014):**
+**Форма вызова [`XML_GetCurrentColumnNumber64`](../document.lm2#L67099):**
 
 ```lm2
 document\markup\expat\XML_GetCurrentColumnNumber64(input_parser)
@@ -537,7 +537,7 @@ document\markup\expat\XML_GetCurrentColumnNumber64(input_parser)
 
 **Реализация C:** [xmlparse.c:3055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3055)
 
-Источник: [expat.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L977)
+Источник: [expat.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-977) · [Адаптер LMX: document.lm2:67089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67089)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -563,7 +563,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentLineNumber64 instead" ) XMLPARSE
 
 **Реализация C:** [xmlparse.c:3045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3045)
 
-Источник: [xmlparse.c:3043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L3043) · [expat.h:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L973)
+Источник: [xmlparse.c:3043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3043) · [expat.h:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-973) · [Описание LMX: xlsxio_expat.lmx:82](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_expat.lmx&lang=ru#line-82)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -605,7 +605,7 @@ XML_ParserFree(parser);
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_GetCurrentLineNumber64`](../document.lm2#L67019):**
+**Форма вызова [`XML_GetCurrentLineNumber64`](../document.lm2#L67104):**
 
 ```lm2
 document\markup\expat\XML_GetCurrentLineNumber64(input_parser)
@@ -613,7 +613,7 @@ document\markup\expat\XML_GetCurrentLineNumber64(input_parser)
 
 **Реализация C:** [xmlparse.c:3032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3032)
 
-Источник: [expat.h:974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L974) · [elements.c:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L109)
+Источник: [expat.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-974) · [Адаптер LMX: document.lm2:67089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67089) · [elements.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-109)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -655,7 +655,7 @@ return 0;
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_GetErrorCode`](../document.lm2#L66959):**
+**Форма вызова [`XML_GetErrorCode`](../document.lm2#L67044):**
 
 ```lm2
 document\markup\expat\XML_GetErrorCode(input_parser)
@@ -663,7 +663,7 @@ document\markup\expat\XML_GetErrorCode(input_parser)
 
 **Реализация C:** [xmlparse.c:2931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2931)
 
-Источник: [expat.h:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L950) · [elements.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L110)
+Источник: [expat.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-950) · [Адаптер LMX: document.lm2:67039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67039) · [elements.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-110)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -675,7 +675,7 @@ document\markup\expat\XML_GetErrorCode(input_parser)
 
 Без аргументов.
 
-**Тип результата LMX:** `@const_XML_Feature`.
+**Тип результата LMX:** `const: @XML_Feature`.
 
 ```c
 XMLPARSEAPI ( const XML_Feature * ) XML_GetFeatureList ( void )
@@ -683,7 +683,7 @@ XMLPARSEAPI ( const XML_Feature * ) XML_GetFeatureList ( void )
 
 **Нативный результат:** `const XML_Feature *`.
 
-**Форма вызова [`XML_GetFeatureList`](../document.lm2#L67969):**
+**Форма вызова [`XML_GetFeatureList`](../document.lm2#L68031):**
 
 ```lm2
 document\markup\expat\XML_GetFeatureList()
@@ -691,7 +691,7 @@ document\markup\expat\XML_GetFeatureList()
 
 **Реализация C:** [xmlparse.c:3272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3272)
 
-Источник: [expat.h:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1088)
+Источник: [expat.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1088) · [Адаптер LMX: document.lm2:68026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68026)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -713,7 +713,7 @@ XMLPARSEAPI ( int ) XML_GetIdAttributeIndex ( XML_Parser parser )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`XML_GetIdAttributeIndex`](../document.lm2#L66977):**
+**Форма вызова [`XML_GetIdAttributeIndex`](../document.lm2#L67062):**
 
 ```lm2
 document\markup\expat\XML_GetIdAttributeIndex(input_parser)
@@ -721,7 +721,7 @@ document\markup\expat\XML_GetIdAttributeIndex(input_parser)
 
 **Реализация C:** [xmlparse.c:2054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2054)
 
-Источник: [expat.h:779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L779)
+Источник: [expat.h:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-779) · [Адаптер LMX: document.lm2:67057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67057)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -749,7 +749,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetInputContext64 instead" ) XMLPARSEAPI (
 
 **Реализация C:** [xmlparse.c:3000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3000)
 
-Источник: [xmlparse.c:2998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2998) · [expat.h:1003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1003)
+Источник: [xmlparse.c:2998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2998) · [expat.h:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1003) · [Описание LMX: xlsxio_expat.lmx:90](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_expat.lmx&lang=ru#line-90)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -765,7 +765,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetInputContext64 instead" ) XMLPARSEAPI (
 | `offset` | `@int64_t` | Принимает текущую позицию разбора как байтовое смещение внутри возвращённого буфера контекста. † |
 | `size` | `@uint64_t` | Принимает полную длину доступного буфера входного контекста в байтах. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 XMLPARSEAPI ( const char * ) XML_GetInputContext64 ( XML_Parser parser , int64_t * offset , uint64_t * size )
@@ -773,7 +773,7 @@ XMLPARSEAPI ( const char * ) XML_GetInputContext64 ( XML_Parser parser , int64_t
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`XML_GetInputContext64`](../document.lm2#L67882):**
+**Форма вызова [`XML_GetInputContext64`](../document.lm2#L67938):**
 
 ```lm2
 document\markup\expat\XML_GetInputContext64(input_parser input_offset input_size)
@@ -781,7 +781,7 @@ document\markup\expat\XML_GetInputContext64(input_parser input_offset input_size
 
 **Реализация C:** [xmlparse.c:2979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2979)
 
-Источник: [expat.h:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1005)
+Источник: [expat.h:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1005) · [Адаптер LMX: document.lm2:67929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67929)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -802,7 +802,7 @@ XMLPARSEAPI ( void ) XML_GetParsingStatus ( XML_Parser parser , XML_ParsingStatu
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_GetParsingStatus`](../document.lm2#L67820):**
+**Форма вызова [`XML_GetParsingStatus`](../document.lm2#L67872):**
 
 ```lm2
 document\markup\expat\XML_GetParsingStatus(input_parser input_status)
@@ -810,7 +810,7 @@ document\markup\expat\XML_GetParsingStatus(input_parser input_status)
 
 **Реализация C:** [xmlparse.c:2923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2923)
 
-Источник: [expat.h:868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L868)
+Источник: [expat.h:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-868) · [Адаптер LMX: document.lm2:67866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67866)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -834,7 +834,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyBool ( XML_Parser parser , en
 
 **Нативный результат:** `enum XML_Prop_Error`.
 
-**Форма вызова [`XML_GetPropertyBool`](../document.lm2#L67671):**
+**Форма вызова [`XML_GetPropertyBool`](../document.lm2#L67722):**
 
 ```lm2
 document\markup\expat\XML_GetPropertyBool(input_parser input_property input_value)
@@ -842,7 +842,7 @@ document\markup\expat\XML_GetPropertyBool(input_parser input_property input_valu
 
 **Реализация C:** [xmlparse.c:3529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3529)
 
-Источник: [expat.h:1107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1107)
+Источник: [expat.h:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1107) · [Адаптер LMX: document.lm2:67713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67713)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -866,7 +866,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyDouble ( XML_Parser parser , 
 
 **Нативный результат:** `enum XML_Prop_Error`.
 
-**Форма вызова [`XML_GetPropertyDouble`](../document.lm2#L67685):**
+**Форма вызова [`XML_GetPropertyDouble`](../document.lm2#L67736):**
 
 ```lm2
 document\markup\expat\XML_GetPropertyDouble(input_parser input_property input_value)
@@ -874,7 +874,7 @@ document\markup\expat\XML_GetPropertyDouble(input_parser input_property input_va
 
 **Реализация C:** [xmlparse.c:3556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3556)
 
-Источник: [expat.h:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1110)
+Источник: [expat.h:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1110) · [Адаптер LMX: document.lm2:67727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67727)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -898,7 +898,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyUInt64 ( XML_Parser parser , 
 
 **Нативный результат:** `enum XML_Prop_Error`.
 
-**Форма вызова [`XML_GetPropertyUInt64`](../document.lm2#L67699):**
+**Форма вызова [`XML_GetPropertyUInt64`](../document.lm2#L67750):**
 
 ```lm2
 document\markup\expat\XML_GetPropertyUInt64(input_parser input_property input_value)
@@ -906,7 +906,7 @@ document\markup\expat\XML_GetPropertyUInt64(input_parser input_property input_va
 
 **Реализация C:** [xmlparse.c:3585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3585)
 
-Источник: [expat.h:1113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1113)
+Источник: [expat.h:1113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1113) · [Адаптер LMX: document.lm2:67741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67741)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -928,7 +928,7 @@ XMLPARSEAPI ( int ) XML_GetSpecifiedAttributeCount ( XML_Parser parser )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`XML_GetSpecifiedAttributeCount`](../document.lm2#L66982):**
+**Форма вызова [`XML_GetSpecifiedAttributeCount`](../document.lm2#L67067):**
 
 ```lm2
 document\markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
@@ -948,7 +948,7 @@ int: atLeast16 measured >= 16
 
 **Реализация C:** [xmlparse.c:2047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2047)
 
-Источник: [expat.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L770)
+Источник: [expat.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-770) · [Адаптер LMX: document.lm2:67057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67057)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -969,7 +969,7 @@ XMLPARSEAPI ( void ) XML_MemFree ( XML_Parser parser , void * ptr )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_MemFree`](../document.lm2#L67788):**
+**Форма вызова [`XML_MemFree`](../document.lm2#L67840):**
 
 ```lm2
 document\markup\expat\XML_MemFree(input_parser input_ptr)
@@ -977,7 +977,7 @@ document\markup\expat\XML_MemFree(input_parser input_ptr)
 
 **Реализация C:** [xmlparse.c:3108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3108)
 
-Источник: [expat.h:1027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1027)
+Источник: [expat.h:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1027) · [Адаптер LMX: document.lm2:67834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67834)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1002,7 +1002,7 @@ XMLPARSEAPI ( void * ) XML_ATTR_MALLOC XML_ATTR_ALLOC_SIZE ( 2 ) XML_MemMalloc (
 
 **Реализация C:** [xmlparse.c:3088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3088)
 
-Источник: [expat.h:1020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1020)
+Источник: [expat.h:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1020) · [Описание LMX: xlsxio_expat.lmx:99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_expat.lmx&lang=ru#line-99)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1028,7 +1028,7 @@ XMLPARSEAPI ( void * ) XML_ATTR_ALLOC_SIZE ( 3 ) XML_MemRealloc ( XML_Parser par
 
 **Реализация C:** [xmlparse.c:3098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3098)
 
-Источник: [expat.h:1024](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1024)
+Источник: [expat.h:1024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1024) · [Описание LMX: xlsxio_expat.lmx:100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_expat.lmx&lang=ru#line-100)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1041,7 +1041,7 @@ XMLPARSEAPI ( void * ) XML_ATTR_ALLOC_SIZE ( 3 ) XML_MemRealloc ( XML_Parser par
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `s` | `const_char_ptr` | Очередной закодированный входной фрагмент XML для передачи разборщику. † |
+| `s` | `const: @char` | Очередной закодированный входной фрагмент XML для передачи разборщику. † |
 | `len` | `int` | Число байтов текущего входного фрагмента. † |
 | `isFinal` | `int` | Ненулевое значение отмечает фрагмент как последний, требуя завершённого XML-документа. † |
 
@@ -1053,7 +1053,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_Parse ( XML_Parser parser , const char * s ,
 
 **Нативный результат:** `enum XML_Status`.
 
-**Форма вызова [`XML_Parse`](../document.lm2#L67589):**
+**Форма вызова [`XML_Parse`](../document.lm2#L67639):**
 
 ```lm2
 document\markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
@@ -1061,7 +1061,7 @@ document\markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
 
 **Реализация C:** [xmlparse.c:2346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2346)
 
-Источник: [expat.h:786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L786)
+Источник: [expat.h:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-786) · [Адаптер LMX: document.lm2:67628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67628)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1106,7 +1106,7 @@ ExpatEvents:
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `s` | `const_char_ptr` | Очередной закодированный входной фрагмент XML для передачи разборщику. † |
+| `s` | `const: @char` | Очередной закодированный входной фрагмент XML для передачи разборщику. † |
 | `len` | `size_t` | Число байтов текущего входного фрагмента. † |
 | `isFinal` | `XML_Bool` | Ненулевое значение отмечает фрагмент как последний, требуя завершённого XML-документа. † |
 
@@ -1118,7 +1118,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_Parse64 ( XML_Parser parser , const char * s
 
 **Нативный результат:** `enum XML_Status`.
 
-**Форма вызова [`XML_Parse64`](../document.lm2#L67605):**
+**Форма вызова [`XML_Parse64`](../document.lm2#L67655):**
 
 ```lm2
 document\markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
@@ -1126,7 +1126,7 @@ document\markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
 
 **Реализация C:** [xmlparse.c:2357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2357)
 
-Источник: [expat.h:790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L790)
+Источник: [expat.h:790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-790) · [Адаптер LMX: document.lm2:67644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67644)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1150,7 +1150,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_ParseBuffer ( XML_Parser parser , int len , 
 
 **Нативный результат:** `enum XML_Status`.
 
-**Форма вызова [`XML_ParseBuffer`](../document.lm2#L67767):**
+**Форма вызова [`XML_ParseBuffer`](../document.lm2#L67819):**
 
 ```lm2
 document\markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
@@ -1158,7 +1158,7 @@ document\markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
 
 **Реализация C:** [xmlparse.c:2606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2606)
 
-Источник: [expat.h:800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L800)
+Источник: [expat.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-800) · [Адаптер LMX: document.lm2:67810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67810)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1202,7 +1202,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_ParseBuffer64 ( XML_Parser parser , size_t l
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_ParseBuffer64`](../document.lm2#L67908):**
+**Форма вызова [`XML_ParseBuffer64`](../document.lm2#L67964):**
 
 ```lm2
 document\markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
@@ -1210,7 +1210,7 @@ document\markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
 
 **Реализация C:** [xmlparse.c:2619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2619)
 
-Источник: [expat.h:804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L804) · [elements.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L107)
+Источник: [expat.h:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-804) · [Адаптер LMX: document.lm2:67955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67955) · [elements.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-107)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1222,7 +1222,7 @@ document\markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoding` | `@const_XML_Char` | Явное имя кодирования входных символов либо ноль для определения кодирования XML там, где это разрешено. † |
+| `encoding` | `const: @XML_Char` | Явное имя кодирования входных символов либо ноль для определения кодирования XML там, где это разрешено. † |
 
 **Тип результата LMX:** `XML_Parser`.
 
@@ -1252,7 +1252,7 @@ main(void) {
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_ParserCreate`](../document.lm2#L67987):**
+**Форма вызова [`XML_ParserCreate`](../document.lm2#L68050):**
 
 ```lm2
 document\markup\expat\XML_ParserCreate(input_encoding)
@@ -1260,7 +1260,7 @@ document\markup\expat\XML_ParserCreate(input_encoding)
 
 **Реализация C:** [xmlparse.c:1083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1083)
 
-Источник: [expat.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L262) · [elements.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L77)
+Источник: [expat.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-262) · [Адаптер LMX: document.lm2:68044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68044) · [elements.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-77)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1272,7 +1272,7 @@ document\markup\expat\XML_ParserCreate(input_encoding)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoding` | `@const_XML_Char` | Явное имя кодирования входных символов либо ноль для определения кодирования XML там, где это разрешено. † |
+| `encoding` | `const: @XML_Char` | Явное имя кодирования входных символов либо ноль для определения кодирования XML там, где это разрешено. † |
 | `namespaceSeparator` | `XML_Char` | Символ между URI пространства имён и локальным именем в раскрытых именах элементов и атрибутов. † |
 
 **Тип результата LMX:** `XML_Parser`.
@@ -1283,7 +1283,7 @@ XMLPARSEAPI ( XML_Parser ) XML_ParserCreateNS ( const XML_Char * encoding , XML_
 
 **Нативный результат:** `XML_Parser`.
 
-**Форма вызова [`XML_ParserCreateNS`](../document.lm2#L67938):**
+**Форма вызова [`XML_ParserCreateNS`](../document.lm2#L67998):**
 
 ```lm2
 document\markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator)
@@ -1291,7 +1291,7 @@ document\markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator
 
 **Реализация C:** [xmlparse.c:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1088)
 
-Источник: [expat.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L287)
+Источник: [expat.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-287) · [Адаптер LMX: document.lm2:67989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67989)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1303,9 +1303,9 @@ document\markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoding` | `@const_XML_Char` | Явное имя кодирования входных символов либо ноль для определения кодирования XML там, где это разрешено. † |
-| `memsuite` | `@const_XML_Memory_Handling_Suite` | Обработчики выделения, изменения размера и освобождения памяти, используемые разборщиком. † |
-| `namespaceSeparator` | `@const_XML_Char` | Необязательный указатель на символ разделителя пространства имён либо ноль для отключения раскрытия имён. † |
+| `encoding` | `const: @XML_Char` | Явное имя кодирования входных символов либо ноль для определения кодирования XML там, где это разрешено. † |
+| `memsuite` | `const: @XML_Memory_Handling_Suite` | Обработчики выделения, изменения размера и освобождения памяти, используемые разборщиком. † |
+| `namespaceSeparator` | `const: @XML_Char` | Необязательный указатель на символ разделителя пространства имён либо ноль для отключения раскрытия имён. † |
 
 **Тип результата LMX:** `XML_Parser`.
 
@@ -1315,7 +1315,7 @@ XMLPARSEAPI ( XML_Parser ) XML_ParserCreate_MM ( const XML_Char * encoding , con
 
 **Нативный результат:** `XML_Parser`.
 
-**Форма вызова [`XML_ParserCreate_MM`](../document.lm2#L67952):**
+**Форма вызова [`XML_ParserCreate_MM`](../document.lm2#L68014):**
 
 ```lm2
 document\markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_namespaceSeparator)
@@ -1323,7 +1323,7 @@ document\markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_na
 
 **Реализация C:** [xmlparse.c:1313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1313)
 
-Источник: [expat.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L299)
+Источник: [expat.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-299) · [Адаптер LMX: document.lm2:68003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68003)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1363,7 +1363,7 @@ do {
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_ParserFree`](../document.lm2#L67032):**
+**Форма вызова [`XML_ParserFree`](../document.lm2#L67117):**
 
 ```lm2
 document\markup\expat\XML_ParserFree(input_parser)
@@ -1371,7 +1371,7 @@ document\markup\expat\XML_ParserFree(input_parser)
 
 **Реализация C:** [xmlparse.c:1904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1904)
 
-Источник: [expat.h:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1031) · [elements.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L93)
+Источник: [expat.h:1031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1031) · [Адаптер LMX: document.lm2:67108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67108) · [elements.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-93)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1384,7 +1384,7 @@ document\markup\expat\XML_ParserFree(input_parser)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `encoding` | `@const_XML_Char` | Явное имя кодирования входных символов либо ноль для определения кодирования XML там, где это разрешено. † |
+| `encoding` | `const: @XML_Char` | Явное имя кодирования входных символов либо ноль для определения кодирования XML там, где это разрешено. † |
 
 **Тип результата LMX:** `XML_Bool`.
 
@@ -1394,7 +1394,7 @@ XMLPARSEAPI ( XML_Bool ) XML_ParserReset ( XML_Parser parser , const XML_Char * 
 
 **Нативный результат:** `XML_Bool`.
 
-**Форма вызова [`XML_ParserReset`](../document.lm2#L67843):**
+**Форма вызова [`XML_ParserReset`](../document.lm2#L67896):**
 
 ```lm2
 document\markup\expat\XML_ParserReset(input_parser input_encoding)
@@ -1402,7 +1402,7 @@ document\markup\expat\XML_ParserReset(input_parser input_encoding)
 
 **Реализация C:** [xmlparse.c:1626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1626)
 
-Источник: [expat.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L313)
+Источник: [expat.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-313) · [Адаптер LMX: document.lm2:67888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67888)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1424,7 +1424,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_ResumeParser ( XML_Parser parser )
 
 **Нативный результат:** `enum XML_Status`.
 
-**Форма вызова [`XML_ResumeParser`](../document.lm2#L66968):**
+**Форма вызова [`XML_ResumeParser`](../document.lm2#L67053):**
 
 ```lm2
 document\markup\expat\XML_ResumeParser(input_parser)
@@ -1432,7 +1432,7 @@ document\markup\expat\XML_ResumeParser(input_parser)
 
 **Реализация C:** [xmlparse.c:2881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2881)
 
-Источник: [expat.h:853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L853)
+Источник: [expat.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-853) · [Адаптер LMX: document.lm2:67048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67048)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1455,7 +1455,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetAllocTrackerActivationThreshold ( XML_Parser par
 
 **Нативный результат:** `XML_Bool`.
 
-**Форма вызова [`XML_SetAllocTrackerActivationThreshold`](../document.lm2#L67920):**
+**Форма вызова [`XML_SetAllocTrackerActivationThreshold`](../document.lm2#L67977):**
 
 ```lm2
 document\markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_activationThresholdBytes)
@@ -1463,7 +1463,7 @@ document\markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_
 
 **Реализация C:** [xmlparse.c:3417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3417)
 
-Источник: [expat.h:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1145)
+Источник: [expat.h:1145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1145) · [Адаптер LMX: document.lm2:67969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67969)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1486,7 +1486,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetAllocTrackerMaximumAmplification ( XML_Parser pa
 
 **Нативный результат:** `XML_Bool`.
 
-**Форма вызова [`XML_SetAllocTrackerMaximumAmplification`](../document.lm2#L67725):**
+**Форма вызова [`XML_SetAllocTrackerMaximumAmplification`](../document.lm2#L67777):**
 
 ```lm2
 document\markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input_maximumAmplificationFactor)
@@ -1494,7 +1494,7 @@ document\markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input
 
 **Реализация C:** [xmlparse.c:3393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3393)
 
-Источник: [expat.h:1140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1140)
+Источник: [expat.h:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1140) · [Адаптер LMX: document.lm2:67769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67769)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1515,7 +1515,7 @@ XMLPARSEAPI ( void ) XML_SetAttlistDeclHandler ( XML_Parser parser , XML_Attlist
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetAttlistDeclHandler`](../document.lm2#L67248):**
+**Форма вызова [`XML_SetAttlistDeclHandler`](../document.lm2#L67293):**
 
 ```lm2
 document\markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
@@ -1523,7 +1523,7 @@ document\markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
 
 **Реализация C:** [xmlparse.c:2247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2247)
 
-Источник: [expat.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L234)
+Источник: [expat.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-234) · [Адаптер LMX: document.lm2:67287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67287)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1536,7 +1536,7 @@ document\markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `base` | `@const_XML_Char` | Базовый URI для разрешения относительных системных идентификаторов внешних сущностей. † |
+| `base` | `const: @XML_Char` | Базовый URI для разрешения относительных системных идентификаторов внешних сущностей. † |
 
 **Тип результата LMX:** `enum_XML_Status`.
 
@@ -1546,7 +1546,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_SetBase ( XML_Parser parser , const XML_Char
 
 **Нативный результат:** `enum XML_Status`.
 
-**Форма вызова [`XML_SetBase`](../document.lm2#L67832):**
+**Форма вызова [`XML_SetBase`](../document.lm2#L67884):**
 
 ```lm2
 document\markup\expat\XML_SetBase(input_parser input_base)
@@ -1554,7 +1554,7 @@ document\markup\expat\XML_SetBase(input_parser input_base)
 
 **Реализация C:** [xmlparse.c:2026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2026)
 
-Источник: [expat.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L758)
+Источник: [expat.h:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-758) · [Адаптер LMX: document.lm2:67877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67877)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1577,7 +1577,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetBillionLaughsAttackProtectionActivationThreshold
 
 **Нативный результат:** `XML_Bool`.
 
-**Форма вызова [`XML_SetBillionLaughsAttackProtectionActivationThreshold`](../document.lm2#L67926):**
+**Форма вызова [`XML_SetBillionLaughsAttackProtectionActivationThreshold`](../document.lm2#L67984):**
 
 ```lm2
 document\markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(input_parser input_activationThresholdBytes)
@@ -1585,7 +1585,7 @@ document\markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(in
 
 **Реализация C:** [xmlparse.c:3365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3365)
 
-Источник: [expat.h:1135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1135)
+Источник: [expat.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1135) · [Адаптер LMX: document.lm2:67969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67969)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1608,7 +1608,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetBillionLaughsAttackProtectionMaximumAmplificatio
 
 **Нативный результат:** `XML_Bool`.
 
-**Форма вызова [`XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../document.lm2#L67731):**
+**Форма вызова [`XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../document.lm2#L67783):**
 
 ```lm2
 document\markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(input_parser input_maximumAmplificationFactor)
@@ -1616,7 +1616,7 @@ document\markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(i
 
 **Реализация C:** [xmlparse.c:3341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3341)
 
-Источник: [expat.h:1129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1129)
+Источник: [expat.h:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1129) · [Адаптер LMX: document.lm2:67769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67769)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1638,7 +1638,7 @@ XMLPARSEAPI ( void ) XML_SetCdataSectionHandler ( XML_Parser parser , XML_StartC
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetCdataSectionHandler`](../document.lm2#L67466):**
+**Форма вызова [`XML_SetCdataSectionHandler`](../document.lm2#L67514):**
 
 ```lm2
 document\markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_end)
@@ -1646,7 +1646,7 @@ document\markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_
 
 **Реализация C:** [xmlparse.c:2102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2102)
 
-Источник: [expat.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L599)
+Источник: [expat.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-599) · [Адаптер LMX: document.lm2:67506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67506)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1667,7 +1667,7 @@ XMLPARSEAPI ( void ) XML_SetCharacterDataHandler ( XML_Parser parser , XML_Chara
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetCharacterDataHandler`](../document.lm2#L67293):**
+**Форма вызова [`XML_SetCharacterDataHandler`](../document.lm2#L67340):**
 
 ```lm2
 document\markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
@@ -1675,7 +1675,7 @@ document\markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
 
 **Реализация C:** [xmlparse.c:2082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2082)
 
-Источник: [expat.h:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L589)
+Источник: [expat.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-589) · [Адаптер LMX: document.lm2:67334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67334)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1696,7 +1696,7 @@ XMLPARSEAPI ( void ) XML_SetCommentHandler ( XML_Parser parser , XML_CommentHand
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetCommentHandler`](../document.lm2#L67304):**
+**Форма вызова [`XML_SetCommentHandler`](../document.lm2#L67351):**
 
 ```lm2
 document\markup\expat\XML_SetCommentHandler(input_parser input_handler)
@@ -1704,7 +1704,7 @@ document\markup\expat\XML_SetCommentHandler(input_parser input_handler)
 
 **Реализация C:** [xmlparse.c:2096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2096)
 
-Источник: [expat.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L596)
+Источник: [expat.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-596) · [Адаптер LMX: document.lm2:67345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67345)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1725,7 +1725,7 @@ XMLPARSEAPI ( void ) XML_SetDefaultHandler ( XML_Parser parser , XML_DefaultHand
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetDefaultHandler`](../document.lm2#L67315):**
+**Форма вызова [`XML_SetDefaultHandler`](../document.lm2#L67362):**
 
 ```lm2
 document\markup\expat\XML_SetDefaultHandler(input_parser input_handler)
@@ -1733,7 +1733,7 @@ document\markup\expat\XML_SetDefaultHandler(input_parser input_handler)
 
 **Реализация C:** [xmlparse.c:2126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2126)
 
-Источник: [expat.h:616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L616)
+Источник: [expat.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-616) · [Адаптер LMX: document.lm2:67356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67356)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1754,7 +1754,7 @@ XMLPARSEAPI ( void ) XML_SetDefaultHandlerExpand ( XML_Parser parser , XML_Defau
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetDefaultHandlerExpand`](../document.lm2#L67321):**
+**Форма вызова [`XML_SetDefaultHandlerExpand`](../document.lm2#L67368):**
 
 ```lm2
 document\markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
@@ -1762,7 +1762,7 @@ document\markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
 
 **Реализация C:** [xmlparse.c:2134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2134)
 
-Источник: [expat.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L623)
+Источник: [expat.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-623) · [Адаптер LMX: document.lm2:67356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67356)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1784,7 +1784,7 @@ XMLPARSEAPI ( void ) XML_SetDoctypeDeclHandler ( XML_Parser parser , XML_StartDo
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetDoctypeDeclHandler`](../document.lm2#L67490):**
+**Форма вызова [`XML_SetDoctypeDeclHandler`](../document.lm2#L67538):**
 
 ```lm2
 document\markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_end)
@@ -1792,7 +1792,7 @@ document\markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_e
 
 **Реализация C:** [xmlparse.c:2142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2142)
 
-Источник: [expat.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L626)
+Источник: [expat.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-626) · [Адаптер LMX: document.lm2:67530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67530)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1833,7 +1833,7 @@ do {
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_SetElementDeclHandler`](../document.lm2#L67332):**
+**Форма вызова [`XML_SetElementDeclHandler`](../document.lm2#L67379):**
 
 ```lm2
 document\markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
@@ -1841,7 +1841,7 @@ document\markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
 
 **Реализация C:** [xmlparse.c:2241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2241)
 
-Источник: [expat.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L219) · [element_declarations.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/element_declarations.c#L200)
+Источник: [expat.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-219) · [Адаптер LMX: document.lm2:67373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67373) · [element_declarations.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=ru#line-200)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1883,7 +1883,7 @@ do {
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_SetElementHandler`](../document.lm2#L67514):**
+**Форма вызова [`XML_SetElementHandler`](../document.lm2#L67562):**
 
 ```lm2
 document\markup\expat\XML_SetElementHandler(input_parser input_start input_end)
@@ -1891,7 +1891,7 @@ document\markup\expat\XML_SetElementHandler(input_parser input_start input_end)
 
 **Реализация C:** [xmlparse.c:2061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2061)
 
-Источник: [expat.h:579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L579) · [elements.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L87)
+Источник: [expat.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-579) · [Адаптер LMX: document.lm2:67554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67554) · [elements.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-87)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1904,7 +1904,7 @@ document\markup\expat\XML_SetElementHandler(input_parser input_start input_end)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `encoding` | `@const_XML_Char` | Явное имя кодирования входных символов либо ноль для определения кодирования XML там, где это разрешено. † |
+| `encoding` | `const: @XML_Char` | Явное имя кодирования входных символов либо ноль для определения кодирования XML там, где это разрешено. † |
 
 **Тип результата LMX:** `enum_XML_Status`.
 
@@ -1914,7 +1914,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_SetEncoding ( XML_Parser parser , const XML_
 
 **Нативный результат:** `enum XML_Status`.
 
-**Форма вызова [`XML_SetEncoding`](../document.lm2#L67854):**
+**Форма вызова [`XML_SetEncoding`](../document.lm2#L67908):**
 
 ```lm2
 document\markup\expat\XML_SetEncoding(input_parser input_encoding)
@@ -1922,7 +1922,7 @@ document\markup\expat\XML_SetEncoding(input_parser input_encoding)
 
 **Реализация C:** [xmlparse.c:1693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1693)
 
-Источник: [expat.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L718)
+Источник: [expat.h:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-718) · [Адаптер LMX: document.lm2:67900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67900)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1943,7 +1943,7 @@ XMLPARSEAPI ( void ) XML_SetEndCdataSectionHandler ( XML_Parser parser , XML_End
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetEndCdataSectionHandler`](../document.lm2#L67343):**
+**Форма вызова [`XML_SetEndCdataSectionHandler`](../document.lm2#L67390):**
 
 ```lm2
 document\markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
@@ -1951,7 +1951,7 @@ document\markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
 
 **Реализация C:** [xmlparse.c:2119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2119)
 
-Источник: [expat.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L608)
+Источник: [expat.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-608) · [Адаптер LMX: document.lm2:67384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67384)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -1972,7 +1972,7 @@ XMLPARSEAPI ( void ) XML_SetEndDoctypeDeclHandler ( XML_Parser parser , XML_EndD
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetEndDoctypeDeclHandler`](../document.lm2#L67354):**
+**Форма вызова [`XML_SetEndDoctypeDeclHandler`](../document.lm2#L67401):**
 
 ```lm2
 document\markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
@@ -1980,7 +1980,7 @@ document\markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
 
 **Реализация C:** [xmlparse.c:2158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2158)
 
-Источник: [expat.h:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L634)
+Источник: [expat.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-634) · [Адаптер LMX: document.lm2:67395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67395)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2001,7 +2001,7 @@ XMLPARSEAPI ( void ) XML_SetEndElementHandler ( XML_Parser parser , XML_EndEleme
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetEndElementHandler`](../document.lm2#L67365):**
+**Форма вызова [`XML_SetEndElementHandler`](../document.lm2#L67412):**
 
 ```lm2
 document\markup\expat\XML_SetEndElementHandler(input_parser input_handler)
@@ -2009,7 +2009,7 @@ document\markup\expat\XML_SetEndElementHandler(input_parser input_handler)
 
 **Реализация C:** [xmlparse.c:2076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2076)
 
-Источник: [expat.h:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L586)
+Источник: [expat.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-586) · [Адаптер LMX: document.lm2:67406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67406)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2030,7 +2030,7 @@ XMLPARSEAPI ( void ) XML_SetEndNamespaceDeclHandler ( XML_Parser parser , XML_En
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetEndNamespaceDeclHandler`](../document.lm2#L67376):**
+**Форма вызова [`XML_SetEndNamespaceDeclHandler`](../document.lm2#L67423):**
 
 ```lm2
 document\markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
@@ -2038,7 +2038,7 @@ document\markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
 
 **Реализация C:** [xmlparse.c:2194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2194)
 
-Источник: [expat.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L653)
+Источник: [expat.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-653) · [Адаптер LMX: document.lm2:67417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67417)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2059,7 +2059,7 @@ XMLPARSEAPI ( void ) XML_SetEntityDeclHandler ( XML_Parser parser , XML_EntityDe
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetEntityDeclHandler`](../document.lm2#L67387):**
+**Форма вызова [`XML_SetEntityDeclHandler`](../document.lm2#L67434):**
 
 ```lm2
 document\markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
@@ -2067,7 +2067,7 @@ document\markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
 
 **Реализация C:** [xmlparse.c:2253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2253)
 
-Источник: [expat.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L396)
+Источник: [expat.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-396) · [Адаптер LMX: document.lm2:67428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67428)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2088,7 +2088,7 @@ XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandler ( XML_Parser parser , XML_E
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetExternalEntityRefHandler`](../document.lm2#L67398):**
+**Форма вызова [`XML_SetExternalEntityRefHandler`](../document.lm2#L67445):**
 
 ```lm2
 document\markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler)
@@ -2096,7 +2096,7 @@ document\markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler
 
 **Реализация C:** [xmlparse.c:2208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2208)
 
-Источник: [expat.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L661)
+Источник: [expat.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-661) · [Адаптер LMX: document.lm2:67439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67439)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2117,7 +2117,7 @@ XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandlerArg ( XML_Parser parser , vo
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetExternalEntityRefHandlerArg`](../document.lm2#L67778):**
+**Форма вызова [`XML_SetExternalEntityRefHandlerArg`](../document.lm2#L67830):**
 
 ```lm2
 document\markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
@@ -2125,7 +2125,7 @@ document\markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
 
 **Реализация C:** [xmlparse.c:2215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2215)
 
-Источник: [expat.h:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L669)
+Источник: [expat.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-669) · [Адаптер LMX: document.lm2:67824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67824)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2152,7 +2152,7 @@ XML_ATTR_DEPRECATED ( "please use XML_SetHashSalt16Bytes instead" ) XMLPARSEAPI 
 
 **Реализация C:** [xmlparse.c:2311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2311)
 
-Источник: [xmlparse.c:2309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c#L2309) · [expat.h:934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L934)
+Источник: [xmlparse.c:2309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2309) · [expat.h:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-934) · [Описание LMX: xlsxio_expat.lmx:136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_expat.lmx&lang=ru#line-136)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2165,7 +2165,7 @@ XML_ATTR_DEPRECATED ( "please use XML_SetHashSalt16Bytes instead" ) XMLPARSEAPI 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `XML_Parser` | Экземпляр XML-разборщика с состоянием разбора и зарегистрированными обработчиками. † |
-| `entropy` | `const_uint8_t_array_16_parameter` | Шестнадцать байтов энтропии для рандомизации хеш-состояния разборщика. † |
+| `entropy` | `const: @[]uint8_t` | Шестнадцать байтов энтропии для рандомизации хеш-состояния разборщика. † |
 
 **Тип результата LMX:** `XML_Bool`.
 
@@ -2175,7 +2175,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetHashSalt16Bytes ( XML_Parser parser , const uint
 
 **Нативный результат:** `XML_Bool`.
 
-**Форма вызова [`XML_SetHashSalt16Bytes`](../document.lm2#L67617):**
+**Форма вызова [`XML_SetHashSalt16Bytes`](../document.lm2#L67667):**
 
 ```lm2
 document\markup\expat\XML_SetHashSalt16Bytes(input_parser input_entropy)
@@ -2189,7 +2189,7 @@ document\markup\expat\XML_SetHashSalt16Bytes(input_parser input_entropy)
 ```lm2
 ReadXMLSetHashSalt16Bytes:
     document\markup\expat\XML_Parser: parser
-    const_uint8_t_array_16_parameter: entropy
+    const: @[]uint8_t: entropy
     return: document\markup\expat\XML_Bool
     run:
         return: document\markup\expat\XML_SetHashSalt16Bytes(parser entropy)
@@ -2199,7 +2199,7 @@ ReadXMLSetHashSalt16Bytes:
 
 **Реализация C:** [xmlparse.c:2316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2316)
 
-Источник: [expat.h:944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L944)
+Источник: [expat.h:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-944) · [Адаптер LMX: document.lm2:67660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67660)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2221,7 +2221,7 @@ XMLPARSEAPI ( void ) XML_SetNamespaceDeclHandler ( XML_Parser parser , XML_Start
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetNamespaceDeclHandler`](../document.lm2#L67538):**
+**Форма вызова [`XML_SetNamespaceDeclHandler`](../document.lm2#L67586):**
 
 ```lm2
 document\markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input_end)
@@ -2229,7 +2229,7 @@ document\markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input
 
 **Реализация C:** [xmlparse.c:2177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2177)
 
-Источник: [expat.h:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L644)
+Источник: [expat.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-644) · [Адаптер LMX: document.lm2:67578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67578)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2250,7 +2250,7 @@ XMLPARSEAPI ( void ) XML_SetNotStandaloneHandler ( XML_Parser parser , XML_NotSt
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetNotStandaloneHandler`](../document.lm2#L67409):**
+**Форма вызова [`XML_SetNotStandaloneHandler`](../document.lm2#L67457):**
 
 ```lm2
 document\markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
@@ -2258,7 +2258,7 @@ document\markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
 
 **Реализация C:** [xmlparse.c:2201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2201)
 
-Источник: [expat.h:657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L657)
+Источник: [expat.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-657) · [Адаптер LMX: document.lm2:67450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67450)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2279,7 +2279,7 @@ XMLPARSEAPI ( void ) XML_SetNotationDeclHandler ( XML_Parser parser , XML_Notati
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetNotationDeclHandler`](../document.lm2#L67420):**
+**Форма вызова [`XML_SetNotationDeclHandler`](../document.lm2#L67468):**
 
 ```lm2
 document\markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
@@ -2287,7 +2287,7 @@ document\markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
 
 **Реализация C:** [xmlparse.c:2171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2171)
 
-Источник: [expat.h:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L641)
+Источник: [expat.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-641) · [Адаптер LMX: document.lm2:67462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67462)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2310,7 +2310,7 @@ XMLPARSEAPI ( int ) XML_SetParamEntityParsing ( XML_Parser parser , enum XML_Par
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`XML_SetParamEntityParsing`](../document.lm2#L67629):**
+**Форма вызова [`XML_SetParamEntityParsing`](../document.lm2#L67680):**
 
 ```lm2
 document\markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
@@ -2318,7 +2318,7 @@ document\markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
 
 **Реализация C:** [xmlparse.c:2265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2265)
 
-Источник: [expat.h:921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L921)
+Источник: [expat.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-921) · [Адаптер LMX: document.lm2:67672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67672)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2339,7 +2339,7 @@ XMLPARSEAPI ( void ) XML_SetProcessingInstructionHandler ( XML_Parser parser , X
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetProcessingInstructionHandler`](../document.lm2#L67431):**
+**Форма вызова [`XML_SetProcessingInstructionHandler`](../document.lm2#L67479):**
 
 ```lm2
 document\markup\expat\XML_SetProcessingInstructionHandler(input_parser input_handler)
@@ -2347,7 +2347,7 @@ document\markup\expat\XML_SetProcessingInstructionHandler(input_parser input_han
 
 **Реализация C:** [xmlparse.c:2089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2089)
 
-Источник: [expat.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L593)
+Источник: [expat.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-593) · [Адаптер LMX: document.lm2:67473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67473)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2371,7 +2371,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyBool ( XML_Parser parser , en
 
 **Нативный результат:** `enum XML_Prop_Error`.
 
-**Форма вызова [`XML_SetPropertyBool`](../document.lm2#L67643):**
+**Форма вызова [`XML_SetPropertyBool`](../document.lm2#L67694):**
 
 ```lm2
 document\markup\expat\XML_SetPropertyBool(input_parser input_property input_value)
@@ -2379,7 +2379,7 @@ document\markup\expat\XML_SetPropertyBool(input_parser input_property input_valu
 
 **Реализация C:** [xmlparse.c:3447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3447)
 
-Источник: [expat.h:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1116)
+Источник: [expat.h:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1116) · [Адаптер LMX: document.lm2:67685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67685)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2403,7 +2403,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyDouble ( XML_Parser parser , 
 
 **Нативный результат:** `enum XML_Prop_Error`.
 
-**Форма вызова [`XML_SetPropertyDouble`](../document.lm2#L67657):**
+**Форма вызова [`XML_SetPropertyDouble`](../document.lm2#L67708):**
 
 ```lm2
 document\markup\expat\XML_SetPropertyDouble(input_parser input_property input_value)
@@ -2411,7 +2411,7 @@ document\markup\expat\XML_SetPropertyDouble(input_parser input_property input_va
 
 **Реализация C:** [xmlparse.c:3470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3470)
 
-Источник: [expat.h:1119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1119)
+Источник: [expat.h:1119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1119) · [Адаптер LMX: document.lm2:67699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67699)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2435,7 +2435,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyUInt64 ( XML_Parser parser , 
 
 **Нативный результат:** `enum XML_Prop_Error`.
 
-**Форма вызова [`XML_SetPropertyUInt64`](../document.lm2#L67713):**
+**Форма вызова [`XML_SetPropertyUInt64`](../document.lm2#L67764):**
 
 ```lm2
 document\markup\expat\XML_SetPropertyUInt64(input_parser input_property input_value)
@@ -2443,7 +2443,7 @@ document\markup\expat\XML_SetPropertyUInt64(input_parser input_property input_va
 
 **Реализация C:** [xmlparse.c:3499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3499)
 
-Источник: [expat.h:1122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1122)
+Источник: [expat.h:1122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1122) · [Адаптер LMX: document.lm2:67755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67755)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2466,7 +2466,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetReparseDeferralEnabled ( XML_Parser parser , XML
 
 **Нативный результат:** `XML_Bool`.
 
-**Форма вызова [`XML_SetReparseDeferralEnabled`](../document.lm2#L67260):**
+**Форма вызова [`XML_SetReparseDeferralEnabled`](../document.lm2#L67306):**
 
 ```lm2
 document\markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
@@ -2474,7 +2474,7 @@ document\markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
 
 **Реализация C:** [xmlparse.c:3440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3440)
 
-Источник: [expat.h:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L1151)
+Источник: [expat.h:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1151) · [Адаптер LMX: document.lm2:67298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67298)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2495,7 +2495,7 @@ XMLPARSEAPI ( void ) XML_SetReturnNSTriplet ( XML_Parser parser , int do_nst )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetReturnNSTriplet`](../document.lm2#L67742):**
+**Форма вызова [`XML_SetReturnNSTriplet`](../document.lm2#L67794):**
 
 ```lm2
 document\markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
@@ -2503,7 +2503,7 @@ document\markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
 
 **Реализация C:** [xmlparse.c:2006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2006)
 
-Источник: [expat.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L702)
+Источник: [expat.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-702) · [Адаптер LMX: document.lm2:67788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67788)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2524,7 +2524,7 @@ XMLPARSEAPI ( void ) XML_SetSkippedEntityHandler ( XML_Parser parser , XML_Skipp
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetSkippedEntityHandler`](../document.lm2#L67442):**
+**Форма вызова [`XML_SetSkippedEntityHandler`](../document.lm2#L67490):**
 
 ```lm2
 document\markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
@@ -2532,7 +2532,7 @@ document\markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
 
 **Реализация C:** [xmlparse.c:2225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2225)
 
-Источник: [expat.h:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L672)
+Источник: [expat.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-672) · [Адаптер LMX: document.lm2:67484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67484)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2553,7 +2553,7 @@ XMLPARSEAPI ( void ) XML_SetStartCdataSectionHandler ( XML_Parser parser , XML_S
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetStartCdataSectionHandler`](../document.lm2#L67453):**
+**Форма вызова [`XML_SetStartCdataSectionHandler`](../document.lm2#L67501):**
 
 ```lm2
 document\markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
@@ -2561,7 +2561,7 @@ document\markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
 
 **Реализация C:** [xmlparse.c:2112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2112)
 
-Источник: [expat.h:604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L604)
+Источник: [expat.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-604) · [Адаптер LMX: document.lm2:67495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67495)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2582,7 +2582,7 @@ XMLPARSEAPI ( void ) XML_SetStartDoctypeDeclHandler ( XML_Parser parser , XML_St
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetStartDoctypeDeclHandler`](../document.lm2#L67477):**
+**Форма вызова [`XML_SetStartDoctypeDeclHandler`](../document.lm2#L67525):**
 
 ```lm2
 document\markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
@@ -2590,7 +2590,7 @@ document\markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
 
 **Реализация C:** [xmlparse.c:2151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2151)
 
-Источник: [expat.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L630)
+Источник: [expat.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-630) · [Адаптер LMX: document.lm2:67519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67519)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2611,7 +2611,7 @@ XMLPARSEAPI ( void ) XML_SetStartElementHandler ( XML_Parser parser , XML_StartE
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetStartElementHandler`](../document.lm2#L67501):**
+**Форма вызова [`XML_SetStartElementHandler`](../document.lm2#L67549):**
 
 ```lm2
 document\markup\expat\XML_SetStartElementHandler(input_parser input_handler)
@@ -2619,7 +2619,7 @@ document\markup\expat\XML_SetStartElementHandler(input_parser input_handler)
 
 **Реализация C:** [xmlparse.c:2070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2070)
 
-Источник: [expat.h:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L583)
+Источник: [expat.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-583) · [Адаптер LMX: document.lm2:67543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67543)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2640,7 +2640,7 @@ XMLPARSEAPI ( void ) XML_SetStartNamespaceDeclHandler ( XML_Parser parser , XML_
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetStartNamespaceDeclHandler`](../document.lm2#L67525):**
+**Форма вызова [`XML_SetStartNamespaceDeclHandler`](../document.lm2#L67573):**
 
 ```lm2
 document\markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
@@ -2648,7 +2648,7 @@ document\markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
 
 **Реализация C:** [xmlparse.c:2187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2187)
 
-Источник: [expat.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L649)
+Источник: [expat.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-649) · [Адаптер LMX: document.lm2:67567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67567)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2670,7 +2670,7 @@ XMLPARSEAPI ( void ) XML_SetUnknownEncodingHandler ( XML_Parser parser , XML_Unk
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetUnknownEncodingHandler`](../document.lm2#L67551):**
+**Форма вызова [`XML_SetUnknownEncodingHandler`](../document.lm2#L67600):**
 
 ```lm2
 document\markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler input_encodingHandlerData)
@@ -2678,7 +2678,7 @@ document\markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler i
 
 **Реализация C:** [xmlparse.c:2232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2232)
 
-Источник: [expat.h:676](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L676)
+Источник: [expat.h:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-676) · [Адаптер LMX: document.lm2:67591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67591)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2699,7 +2699,7 @@ XMLPARSEAPI ( void ) XML_SetUnparsedEntityDeclHandler ( XML_Parser parser , XML_
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetUnparsedEntityDeclHandler`](../document.lm2#L67562):**
+**Форма вызова [`XML_SetUnparsedEntityDeclHandler`](../document.lm2#L67611):**
 
 ```lm2
 document\markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handler)
@@ -2707,7 +2707,7 @@ document\markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handle
 
 **Реализация C:** [xmlparse.c:2164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2164)
 
-Источник: [expat.h:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L637)
+Источник: [expat.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-637) · [Адаптер LMX: document.lm2:67605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67605)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2748,7 +2748,7 @@ do {
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_SetUserData`](../document.lm2#L67798):**
+**Форма вызова [`XML_SetUserData`](../document.lm2#L67850):**
 
 ```lm2
 document\markup\expat\XML_SetUserData(input_parser input_userData)
@@ -2756,7 +2756,7 @@ document\markup\expat\XML_SetUserData(input_parser input_userData)
 
 **Реализация C:** [xmlparse.c:2016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2016)
 
-Источник: [expat.h:706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L706) · [elements.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/elements.c#L86)
+Источник: [expat.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-706) · [Адаптер LMX: document.lm2:67844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67844) · [elements.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-86)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2777,7 +2777,7 @@ XMLPARSEAPI ( void ) XML_SetXmlDeclHandler ( XML_Parser parser , XML_XmlDeclHand
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetXmlDeclHandler`](../document.lm2#L67573):**
+**Форма вызова [`XML_SetXmlDeclHandler`](../document.lm2#L67623):**
 
 ```lm2
 document\markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
@@ -2785,7 +2785,7 @@ document\markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
 
 **Реализация C:** [xmlparse.c:2259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2259)
 
-Источник: [expat.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L250)
+Источник: [expat.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-250) · [Адаптер LMX: document.lm2:67616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67616)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2828,7 +2828,7 @@ main(void) {
 
 Передайте XML через стандартный ввод. Лицензия примера — MIT (library); upstream-declared KDE BSD buildsystem license for CMake files.
 
-**Форма вызова [`XML_StopParser`](../document.lm2#L67271):**
+**Форма вызова [`XML_StopParser`](../document.lm2#L67317):**
 
 ```lm2
 document\markup\expat\XML_StopParser(input_parser input_resumable)
@@ -2836,7 +2836,7 @@ document\markup\expat\XML_StopParser(input_parser input_resumable)
 
 **Реализация C:** [xmlparse.c:2845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2845)
 
-Источник: [expat.h:838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L838) · [element_declarations.c:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/expat/examples/element_declarations.c#L185)
+Источник: [expat.h:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-838) · [Адаптер LMX: document.lm2:67310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67310) · [element_declarations.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=ru#line-185)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2859,7 +2859,7 @@ XMLPARSEAPI ( enum XML_Error ) XML_UseForeignDTD ( XML_Parser parser , XML_Bool 
 
 **Нативный результат:** `enum XML_Error`.
 
-**Форма вызова [`XML_UseForeignDTD`](../document.lm2#L67282):**
+**Форма вызова [`XML_UseForeignDTD`](../document.lm2#L67329):**
 
 ```lm2
 document\markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
@@ -2867,7 +2867,7 @@ document\markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
 
 **Реализация C:** [xmlparse.c:1990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1990)
 
-Источник: [expat.h:747](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L747)
+Источник: [expat.h:747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-747) · [Адаптер LMX: document.lm2:67321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67321)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
 
@@ -2887,7 +2887,7 @@ XMLPARSEAPI ( void ) XML_UseParserAsHandlerArg ( XML_Parser parser )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`XML_UseParserAsHandlerArg`](../document.lm2#L67037):**
+**Форма вызова [`XML_UseParserAsHandlerArg`](../document.lm2#L67122):**
 
 ```lm2
 document\markup\expat\XML_UseParserAsHandlerArg(input_parser)
@@ -2895,6 +2895,6 @@ document\markup\expat\XML_UseParserAsHandlerArg(input_parser)
 
 **Реализация C:** [xmlparse.c:1984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1984)
 
-Источник: [expat.h:725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/expat/lib/expat.h#L725)
+Источник: [expat.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-725) · [Адаптер LMX: document.lm2:67108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67108)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)

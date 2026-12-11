@@ -1,5 +1,5 @@
 NumericQr:
-    const_char_ptr: text
+    const: @char: text
     return: native_bool
     run:
         return: image\code\qrcodegen\qrcodegen_isNumeric(text)

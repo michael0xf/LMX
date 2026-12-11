@@ -9,8 +9,8 @@
 
 ```lm2
 AscendingPair:
-    @number\real\libbf\const_bf_t: first
-    @number\real\libbf\const_bf_t: second
+    const: @number\real\libbf\bf_t: first
+    const: @number\real\libbf\bf_t: second
     return: int
     run:
         int: order number\real\libbf\cmp(first second)
@@ -47,7 +47,7 @@ AscendingPair:
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 
@@ -59,7 +59,7 @@ int bf_acos ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_acos`](../number.lm2#L16439):**
+**Форма вызова [`bf_acos`](../number.lm2#L16654):**
 
 ```lm2
 number\real\libbf\acos(input_r input_a input_prec input_flags)
@@ -67,7 +67,7 @@ number\real\libbf\acos(input_r input_a input_prec input_flags)
 
 **Реализация C:** [libbf.c:5298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-5298)
 
-Источник: [libbf.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L414)
+Источник: [libbf.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-414) · [Адаптер LMX: number.lm2:16643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16643)
 
 **По теме:** [DevDocs: acos (связанная операция C)](https://devdocs.io/c/numeric/math/acos) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -80,8 +80,8 @@ number\real\libbf\acos(input_r input_a input_prec input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 
@@ -93,7 +93,7 @@ int bf_add ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_add`](../number.lm2#L16573):**
+**Форма вызова [`bf_add`](../number.lm2#L16788):**
 
 ```lm2
 number\real\libbf\add(input_r input_a input_b input_prec input_flags)
@@ -101,7 +101,7 @@ number\real\libbf\add(input_r input_a input_b input_prec input_flags)
 
 **Реализация C:** [libbf.c:2225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2225)
 
-Источник: [libbf.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L282)
+Источник: [libbf.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-282) · [Адаптер LMX: number.lm2:16775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16775)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -154,7 +154,7 @@ LibBF возвращает ненулевое значение, точно ра�
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `b1` | `int64_t` | Нативное целое слагаемое либо множитель операнда произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
@@ -167,7 +167,7 @@ int bf_add_si ( bf_t * r , const bf_t * a , int64_t b1 , limb_t prec , bf_flags_
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_add_si`](../number.lm2#L16414):**
+**Форма вызова [`bf_add_si`](../number.lm2#L16629):**
 
 ```lm2
 number\real\libbf\add_si(input_r input_a input_b1 input_prec input_flags)
@@ -175,7 +175,7 @@ number\real\libbf\add_si(input_r input_a input_b1 input_prec input_flags)
 
 **Реализация C:** [libbf.c:2267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2267)
 
-Источник: [libbf.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L284)
+Источник: [libbf.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-284) · [Адаптер LMX: number.lm2:16616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16616)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -188,7 +188,7 @@ number\real\libbf\add_si(input_r input_a input_b1 input_prec input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 
@@ -200,7 +200,7 @@ int bf_asin ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_asin`](../number.lm2#L16447):**
+**Форма вызова [`bf_asin`](../number.lm2#L16662):**
 
 ```lm2
 number\real\libbf\asin(input_r input_a input_prec input_flags)
@@ -208,7 +208,7 @@ number\real\libbf\asin(input_r input_a input_prec input_flags)
 
 **Реализация C:** [libbf.c:5257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-5257)
 
-Источник: [libbf.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L413)
+Источник: [libbf.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-413) · [Адаптер LMX: number.lm2:16643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16643)
 
 **По теме:** [DevDocs: asin (связанная операция C)](https://devdocs.io/c/numeric/math/asin) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -221,7 +221,7 @@ number\real\libbf\asin(input_r input_a input_prec input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 
@@ -233,7 +233,7 @@ int bf_atan ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_atan`](../number.lm2#L16455):**
+**Форма вызова [`bf_atan`](../number.lm2#L16670):**
 
 ```lm2
 number\real\libbf\atan(input_r input_a input_prec input_flags)
@@ -241,7 +241,7 @@ number\real\libbf\atan(input_r input_a input_prec input_flags)
 
 **Реализация C:** [libbf.c:5136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-5136)
 
-Источник: [libbf.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L410)
+Источник: [libbf.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-410) · [Адаптер LMX: number.lm2:16643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16643)
 
 **По теме:** [DevDocs: atan (связанная операция C)](https://devdocs.io/c/numeric/math/atan) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -254,8 +254,8 @@ number\real\libbf\atan(input_r input_a input_prec input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `y` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `x` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `y` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `x` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 
@@ -267,7 +267,7 @@ int bf_atan2 ( bf_t * r , const bf_t * y , const bf_t * x , limb_t prec , bf_fla
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_atan2`](../number.lm2#L16635):**
+**Форма вызова [`bf_atan2`](../number.lm2#L16850):**
 
 ```lm2
 number\real\libbf\atan2(input_r input_y input_x input_prec input_flags)
@@ -275,7 +275,7 @@ number\real\libbf\atan2(input_r input_y input_x input_prec input_flags)
 
 **Реализация C:** [libbf.c:5220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-5220)
 
-Источник: [libbf.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L411)
+Источник: [libbf.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-411) · [Адаптер LMX: number.lm2:16837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16837)
 
 **По теме:** [DevDocs: atan2 (связанная операция C)](https://devdocs.io/c/numeric/math/atan2) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -290,8 +290,8 @@ number\real\libbf\atan2(input_r input_y input_x input_prec input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `a` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `pnext` | `const_char_ptr_ptr` | Место для указателя на первый символ после разобранной части числа. † |
+| `str` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `pnext` | `const: @@char` | Место для указателя на первый символ после разобранной части числа. † |
 | `radix` | `int` | Основание системы счисления для преобразования числа. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Параметры разбора вместе с округлением и границами показателя; BF_ATOF управляют префиксами и специальными значениями. † |
@@ -304,7 +304,7 @@ int bf_atof ( bf_t * a , const char * str , const char * * pnext , int radix , l
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_atof`](../number.lm2#L16217):**
+**Форма вызова [`bf_atof`](../number.lm2#L16432):**
 
 ```lm2
 number\real\libbf\atof(input_a input_str input_pnext input_radix input_prec input_flags)
@@ -312,7 +312,7 @@ number\real\libbf\atof(input_a input_str input_pnext input_radix input_prec inpu
 
 **Реализация C:** [libbf.c:3164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-3164)
 
-Источник: [libbf.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L315) · [libbf.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L318)
+Источник: [libbf.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-315) · [Адаптер LMX: number.lm2:16415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16415) · [libbf.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-318) · [Адаптер LMX: number.lm2:16415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16415)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -328,8 +328,8 @@ number\real\libbf\atof(input_a input_str input_pnext input_radix input_prec inpu
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `pexponent` | `@slimb_t` | Место для показателя заданного основания, возвращаемого отдельно от мантиссы. † |
-| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `pnext` | `const_char_ptr_ptr` | Место для указателя на первый символ после разобранной части числа. † |
+| `str` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `pnext` | `const: @@char` | Место для указателя на первый символ после разобранной части числа. † |
 | `radix` | `int` | Основание системы счисления для преобразования числа. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Параметры разбора вместе с округлением и границами показателя; BF_ATOF управляют префиксами и специальными значениями. † |
@@ -342,7 +342,7 @@ int bf_atof2 ( bf_t * r , slimb_t * pexponent , const char * str , const char * 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_atof2`](../number.lm2#L16713):**
+**Форма вызова [`bf_atof2`](../number.lm2#L16929):**
 
 ```lm2
 number\real\libbf\atof2(input_r input_pexponent input_str input_pnext input_radix input_prec input_flags)
@@ -359,7 +359,7 @@ number\real\libbf\atof2(input_r input_pexponent input_str input_pnext input_radi
 
 **Реализация C:** [libbf.c:3156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-3156)
 
-Источник: [libbf.c:3148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L3148) · [libbf.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L320) · [libbf.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L322)
+Источник: [libbf.c:3148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-3148) · [libbf.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-320) · [Адаптер LMX: number.lm2:16910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16910) · [libbf.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-322) · [Адаптер LMX: number.lm2:16910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16910)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -373,7 +373,7 @@ XXX: проверьте случай, когда показатель степе
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `prec` | `slimb_t` | Требуемая арифметическая точность операции. † |
 | `rnd_mode` | `bf_rnd_t` | Режим округления числового результата. † |
 | `k` | `slimb_t` | Показатель точности, задающий границу неизвестного точного значения: \|точное − a\| ≤ 2^(EXP(a) − k). † |
@@ -386,7 +386,7 @@ int bf_can_round ( const bf_t * a , slimb_t prec , bf_rnd_t rnd_mode , slimb_t k
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_can_round`](../number.lm2#L17098):**
+**Форма вызова [`bf_can_round`](../number.lm2#L17315):**
 
 ```lm2
 number\real\libbf\can_round(input_a input_prec input_rnd_mode input_k)
@@ -394,7 +394,7 @@ number\real\libbf\can_round(input_a input_prec input_rnd_mode input_k)
 
 **Реализация C:** [libbf.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-649)
 
-Источник: [libbf.c:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L647) · [libbf.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L387)
+Источник: [libbf.c:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-647) · [libbf.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-387) · [Адаптер LMX: number.lm2:17303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17303)
 
 **По теме:** [DevDocs: round (связанная операция C)](https://devdocs.io/c/numeric/math/round) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -416,7 +416,7 @@ void bf_clear_cache ( bf_context_t * s )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bf_clear_cache`](../number.lm2#L17344):**
+**Форма вызова [`bf_clear_cache`](../number.lm2#L17563):**
 
 ```lm2
 number\real\libbf\clear_cache(input_s)
@@ -424,7 +424,7 @@ number\real\libbf\clear_cache(input_s)
 
 **Реализация C:** [libbf.c:4203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4203)
 
-Источник: [libbf.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L197) · [libbf.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L198)
+Источник: [libbf.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-197) · [Адаптер LMX: number.lm2:17558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17558) · [libbf.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-198) · [Адаптер LMX: number.lm2:17558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17558)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -438,8 +438,8 @@ number\real\libbf\clear_cache(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -449,7 +449,7 @@ int bf_cmp ( const bf_t * a , const bf_t * b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_cmp`](../number.lm2#L17451):**
+**Форма вызова [`bf_cmp`](../number.lm2#L17670):**
 
 ```lm2
 number\real\libbf\cmp(input_a input_b)
@@ -457,7 +457,7 @@ number\real\libbf\cmp(input_a input_b)
 
 **Реализация C:** [libbf.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-806)
 
-Источник: [libbf.c:803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L803) · [libbf.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L266)
+Источник: [libbf.c:803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-803) · [libbf.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-266) · [Адаптер LMX: number.lm2:17661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17661)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -469,8 +469,8 @@ number\real\libbf\cmp(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -480,15 +480,15 @@ static inline int bf_cmp_eq ( const bf_t * a , const bf_t * b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_cmp_eq`](../number.lm2#L17457):**
+**Форма вызова [`bf_cmp_eq`](../number.lm2#L17676):**
 
 ```lm2
 number\real\libbf\cmp_eq(input_a input_b)
 ```
 
-**Реализация в заголовке:** [libbf.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-267)
+**Реализация в заголовке:** [libbf.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-267) · [Адаптер LMX: number.lm2:17661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17661)
 
-Источник: [libbf.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L267)
+Источник: [libbf.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-267) · [Адаптер LMX: number.lm2:17661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17661)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -502,8 +502,8 @@ number\real\libbf\cmp_eq(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -513,7 +513,7 @@ int bf_cmp_full ( const bf_t * a , const bf_t * b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_cmp_full`](../number.lm2#L17464):**
+**Форма вызова [`bf_cmp_full`](../number.lm2#L17683):**
 
 ```lm2
 number\real\libbf\cmp_full(input_a input_b)
@@ -521,7 +521,7 @@ number\real\libbf\cmp_full(input_a input_b)
 
 **Реализация C:** [libbf.c:782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-782)
 
-Источник: [libbf.c:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L781) · [libbf.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L265)
+Источник: [libbf.c:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-781) · [libbf.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-265) · [Адаптер LMX: number.lm2:17661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17661)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -533,8 +533,8 @@ number\real\libbf\cmp_full(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -544,15 +544,15 @@ static inline int bf_cmp_le ( const bf_t * a , const bf_t * b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_cmp_le`](../number.lm2#L17470):**
+**Форма вызова [`bf_cmp_le`](../number.lm2#L17689):**
 
 ```lm2
 number\real\libbf\cmp_le(input_a input_b)
 ```
 
-**Реализация в заголовке:** [libbf.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-272)
+**Реализация в заголовке:** [libbf.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-272) · [Адаптер LMX: number.lm2:17661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17661)
 
-Источник: [libbf.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L272)
+Источник: [libbf.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-272) · [Адаптер LMX: number.lm2:17661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17661)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -564,8 +564,8 @@ number\real\libbf\cmp_le(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -575,15 +575,15 @@ static inline int bf_cmp_lt ( const bf_t * a , const bf_t * b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_cmp_lt`](../number.lm2#L17476):**
+**Форма вызова [`bf_cmp_lt`](../number.lm2#L17695):**
 
 ```lm2
 number\real\libbf\cmp_lt(input_a input_b)
 ```
 
-**Реализация в заголовке:** [libbf.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-277)
+**Реализация в заголовке:** [libbf.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-277) · [Адаптер LMX: number.lm2:17661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17661)
 
-Источник: [libbf.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L277)
+Источник: [libbf.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-277) · [Адаптер LMX: number.lm2:17661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17661)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -597,8 +597,8 @@ number\real\libbf\cmp_lt(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -608,7 +608,7 @@ int bf_cmpu ( const bf_t * a , const bf_t * b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_cmpu`](../number.lm2#L17483):**
+**Форма вызова [`bf_cmpu`](../number.lm2#L17702):**
 
 ```lm2
 number\real\libbf\cmpu(input_a input_b)
@@ -616,7 +616,7 @@ number\real\libbf\cmpu(input_a input_b)
 
 **Реализация C:** [libbf.c:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-756)
 
-Источник: [libbf.c:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L754) · [libbf.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L264)
+Источник: [libbf.c:754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-754) · [libbf.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-264) · [Адаптер LMX: number.lm2:17661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17661)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -642,7 +642,7 @@ int bf_const_log2 ( bf_t * T , limb_t prec , bf_flags_t flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_const_log2`](../number.lm2#L16299):**
+**Форма вызова [`bf_const_log2`](../number.lm2#L16514):**
 
 ```lm2
 number\real\libbf\const_log2(input_T input_prec input_flags)
@@ -650,7 +650,7 @@ number\real\libbf\const_log2(input_T input_prec input_flags)
 
 **Реализация C:** [libbf.c:4184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4184)
 
-Источник: [libbf.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L400) · [libbf.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L401)
+Источник: [libbf.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-400) · [Адаптер LMX: number.lm2:16504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16504) · [libbf.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-401) · [Адаптер LMX: number.lm2:16504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16504)
 
 **По теме:** [DevDocs: log2 (связанная операция C)](https://devdocs.io/c/numeric/math/log2) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -674,7 +674,7 @@ int bf_const_pi ( bf_t * T , limb_t prec , bf_flags_t flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_const_pi`](../number.lm2#L16306):**
+**Форма вызова [`bf_const_pi`](../number.lm2#L16521):**
 
 ```lm2
 number\real\libbf\const_pi(input_T input_prec input_flags)
@@ -682,7 +682,7 @@ number\real\libbf\const_pi(input_T input_prec input_flags)
 
 **Реализация C:** [libbf.c:4198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4198)
 
-Источник: [libbf.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L402)
+Источник: [libbf.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-402) · [Адаптер LMX: number.lm2:16504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16504)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -702,7 +702,7 @@ void bf_context_end ( bf_context_t * s )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bf_context_end`](../number.lm2#L17349):**
+**Форма вызова [`bf_context_end`](../number.lm2#L17568):**
 
 ```lm2
 number\real\libbf\context_end(input_s)
@@ -710,7 +710,7 @@ number\real\libbf\context_end(input_s)
 
 **Реализация C:** [libbf.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-197)
 
-Источник: [libbf.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L196)
+Источник: [libbf.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-196) · [Адаптер LMX: number.lm2:17558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17558)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -732,7 +732,7 @@ void bf_context_init ( bf_context_t * s , bf_realloc_func_t * realloc_func , voi
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bf_context_init`](../number.lm2#L16104):**
+**Форма вызова [`bf_context_init`](../number.lm2#L16314):**
 
 ```lm2
 number\real\libbf\context_init(input_s input_realloc_func input_realloc_opaque)
@@ -740,7 +740,7 @@ number\real\libbf\context_init(input_s input_realloc_func input_realloc_opaque)
 
 **Реализация C:** [libbf.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-189)
 
-Источник: [libbf.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L194)
+Источник: [libbf.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-194) · [Адаптер LMX: number.lm2:16305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16305)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -753,7 +753,7 @@ number\real\libbf\context_init(input_s input_realloc_func input_realloc_opaque)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 
@@ -765,7 +765,7 @@ int bf_cos ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_cos`](../number.lm2#L16463):**
+**Форма вызова [`bf_cos`](../number.lm2#L16678):**
 
 ```lm2
 number\real\libbf\cos(input_r input_a input_prec input_flags)
@@ -773,7 +773,7 @@ number\real\libbf\cos(input_r input_a input_prec input_flags)
 
 **Реализация C:** [libbf.c:4940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4940)
 
-Источник: [libbf.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L407)
+Источник: [libbf.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-407) · [Адаптер LMX: number.lm2:16643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16643)
 
 **По теме:** [DevDocs: cos (связанная операция C)](https://devdocs.io/c/numeric/math/cos) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -793,15 +793,15 @@ static inline void bf_delete ( bf_t * r )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bf_delete`](../number.lm2#L17358):**
+**Форма вызова [`bf_delete`](../number.lm2#L17577):**
 
 ```lm2
 number\real\libbf\delete(input_r)
 ```
 
-**Реализация в заголовке:** [libbf.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-220)
+**Реализация в заголовке:** [libbf.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-220) · [Адаптер LMX: number.lm2:17573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17573)
 
-Источник: [libbf.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L220)
+Источник: [libbf.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-220) · [Адаптер LMX: number.lm2:17573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17573)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -814,8 +814,8 @@ number\real\libbf\delete(input_r)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 
@@ -827,7 +827,7 @@ int bf_div ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_div`](../number.lm2#L16582):**
+**Форма вызова [`bf_div`](../number.lm2#L16797):**
 
 ```lm2
 number\real\libbf\div(input_r input_a input_b input_prec input_flags)
@@ -835,7 +835,7 @@ number\real\libbf\div(input_r input_a input_b input_prec input_flags)
 
 **Реализация C:** [libbf.c:2237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2237)
 
-Источник: [libbf.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L290)
+Источник: [libbf.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-290) · [Адаптер LMX: number.lm2:16775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16775)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -851,8 +851,8 @@ number\real\libbf\div(input_r input_a input_b input_prec input_flags)
 |---|---|---|
 | `q` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 | `rnd_mode` | `int` | Режим округления числового результата. † |
@@ -865,7 +865,7 @@ int bf_divrem ( bf_t * q , bf_t * r , const bf_t * a , const bf_t * b , limb_t p
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_divrem`](../number.lm2#L16373):**
+**Форма вызова [`bf_divrem`](../number.lm2#L16588):**
 
 ```lm2
 number\real\libbf\divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -882,7 +882,7 @@ rnd_mode — режим округления частного. Поддержи�
 
 **Реализация C:** [libbf.c:1751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1751)
 
-Источник: [libbf.c:1743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1743) · [libbf.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L292)
+Источник: [libbf.c:1743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1743) · [libbf.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-292) · [Адаптер LMX: number.lm2:16570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16570)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -895,7 +895,7 @@ rnd_mode — режим округления частного. Поддержи�
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 
@@ -907,7 +907,7 @@ int bf_exp ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_exp`](../number.lm2#L16471):**
+**Форма вызова [`bf_exp`](../number.lm2#L16686):**
 
 ```lm2
 number\real\libbf\exp(input_r input_a input_prec input_flags)
@@ -915,7 +915,7 @@ number\real\libbf\exp(input_r input_a input_prec input_flags)
 
 **Реализация C:** [libbf.c:4397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4397)
 
-Источник: [libbf.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L403)
+Источник: [libbf.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-403) · [Адаптер LMX: number.lm2:16643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16643)
 
 **По теме:** [DevDocs: exp (связанная операция C)](https://devdocs.io/c/numeric/math/exp) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -936,15 +936,15 @@ static inline void bf_free ( bf_context_t * s , void * ptr )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bf_free`](../number.lm2#L16077):**
+**Форма вызова [`bf_free`](../number.lm2#L16286):**
 
 ```lm2
 number\real\libbf\free(input_s input_ptr)
 ```
 
-**Реализация в заголовке:** [libbf.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-211)
+**Реализация в заголовке:** [libbf.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-211) · [Адаптер LMX: number.lm2:16280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16280)
 
-Источник: [libbf.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L211)
+Источник: [libbf.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-211) · [Адаптер LMX: number.lm2:16280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16280)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -959,7 +959,7 @@ number\real\libbf\free(input_s input_ptr)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `plen` | `@size_t` | Место для длины сформированного числового текста. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `radix` | `int` | Основание системы счисления для преобразования числа. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим и параметры форматирования: округление, фиксированная/дробная/свободная запись, экспоненциальная форма и префиксы. † |
@@ -972,7 +972,7 @@ char * bf_ftoa ( size_t * plen , const bf_t * a , int radix , limb_t prec , bf_f
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`bf_ftoa`](../number.lm2#L17207):**
+**Форма вызова [`bf_ftoa`](../number.lm2#L17425):**
 
 ```lm2
 number\real\libbf\ftoa(input_plen input_a input_radix input_prec input_flags)
@@ -980,7 +980,7 @@ number\real\libbf\ftoa(input_plen input_a input_radix input_prec input_flags)
 
 **Реализация C:** [libbf.c:3991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-3991)
 
-Источник: [libbf.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L368) · [libbf.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L372)
+Источник: [libbf.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-368) · [Адаптер LMX: number.lm2:17410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17410) · [libbf.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-372) · [Адаптер LMX: number.lm2:17410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17410)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1002,15 +1002,15 @@ static inline int bf_get_exp_bits ( bf_flags_t flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_get_exp_bits`](../number.lm2#L15749):**
+**Форма вызова [`bf_get_exp_bits`](../number.lm2#L15988):**
 
 ```lm2
 number\real\libbf\get_exp_bits(input_flags)
 ```
 
-**Реализация в заголовке:** [libbf.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-152)
+**Реализация в заголовке:** [libbf.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-152) · [Адаптер LMX: number.lm2:15983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15983)
 
-Источник: [libbf.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L152)
+Источник: [libbf.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-152) · [Адаптер LMX: number.lm2:15983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15983)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1024,7 +1024,7 @@ number\real\libbf\get_exp_bits(input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `slimb_t`.
 
@@ -1034,7 +1034,7 @@ slimb_t bf_get_exp_min ( const bf_t * a )
 
 **Нативный результат:** `slimb_t`.
 
-**Форма вызова [`bf_get_exp_min`](../number.lm2#L17438):**
+**Форма вызова [`bf_get_exp_min`](../number.lm2#L17657):**
 
 ```lm2
 number\real\libbf\get_exp_min(input_a)
@@ -1042,7 +1042,7 @@ number\real\libbf\get_exp_min(input_a)
 
 **Реализация C:** [libbf.c:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1639)
 
-Источник: [libbf.c:1637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1637) · [libbf.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L303)
+Источник: [libbf.c:1637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1637) · [libbf.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-303) · [Адаптер LMX: number.lm2:17651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17651)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1066,7 +1066,7 @@ int bf_get_fft_size ( int * pdpl , int * pnb_mods , limb_t len )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_get_fft_size`](../number.lm2#L17156):**
+**Форма вызова [`bf_get_fft_size`](../number.lm2#L17373):**
 
 ```lm2
 number\real\libbf\get_fft_size(input_pdpl input_pnb_mods input_len)
@@ -1086,7 +1086,7 @@ int: atLeast16 measured >= 16
 
 **Реализация C — варианты исходников:** [libbf.c:8362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-8362) · [libbf.c:8515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-8515)
 
-Источник: [libbf.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L385)
+Источник: [libbf.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-385) · [Адаптер LMX: number.lm2:17364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17364)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1098,7 +1098,7 @@ int: atLeast16 measured >= 16
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `pres` | `@double` | Место для преобразованного нативного числового значения. † |
 | `rnd_mode` | `bf_rnd_t` | Режим округления числового результата. † |
 
@@ -1110,7 +1110,7 @@ int bf_get_float64 ( const bf_t * a , double * pres , bf_rnd_t rnd_mode )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_get_float64`](../number.lm2#L17081):**
+**Форма вызова [`bf_get_float64`](../number.lm2#L17298):**
 
 ```lm2
 number\real\libbf\get_float64(input_a input_pres input_rnd_mode)
@@ -1118,7 +1118,7 @@ number\real\libbf\get_float64(input_a input_pres input_rnd_mode)
 
 **Реализация C:** [libbf.c:2452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2452)
 
-Источник: [libbf.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L261)
+Источник: [libbf.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-261) · [Адаптер LMX: number.lm2:17289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17289)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1133,7 +1133,7 @@ number\real\libbf\get_float64(input_a input_pres input_rnd_mode)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pres` | `@int` | Место для преобразованного нативного числового значения. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `flags` | `int` | Режим преобразования в целое; BF_GET_INT_MOD выбирает модульную редукцию вместо насыщения. † |
 
 **Тип результата LMX:** `int`.
@@ -1144,7 +1144,7 @@ int bf_get_int32 ( int * pres , const bf_t * a , int flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_get_int32`](../number.lm2#L17128):**
+**Форма вызова [`bf_get_int32`](../number.lm2#L17345):**
 
 ```lm2
 number\real\libbf\get_int32(input_pres input_a input_flags)
@@ -1159,7 +1159,7 @@ number\real\libbf\get_int32(input_pres input_a input_flags)
 
 **Реализация C:** [libbf.c:2552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2552)
 
-Источник: [libbf.c:2550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2550) · [libbf.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L375) · [libbf.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L377)
+Источник: [libbf.c:2550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2550) · [libbf.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-375) · [Адаптер LMX: number.lm2:17335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17335) · [libbf.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-377) · [Адаптер LMX: number.lm2:17335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17335)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1174,7 +1174,7 @@ number\real\libbf\get_int32(input_pres input_a input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pres` | `@int64_t` | Место для преобразованного нативного числового значения. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `flags` | `int` | Режим преобразования в целое; BF_GET_INT_MOD выбирает модульную редукцию вместо насыщения. † |
 
 **Тип результата LMX:** `int`.
@@ -1185,7 +1185,7 @@ int bf_get_int64 ( int64_t * pres , const bf_t * a , int flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_get_int64`](../number.lm2#L17113):**
+**Форма вызова [`bf_get_int64`](../number.lm2#L17330):**
 
 ```lm2
 number\real\libbf\get_int64(input_pres input_a input_flags)
@@ -1193,7 +1193,7 @@ number\real\libbf\get_int64(input_pres input_a input_flags)
 
 **Реализация C:** [libbf.c:2596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2596)
 
-Источник: [libbf.c:2594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2594) · [libbf.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L378)
+Источник: [libbf.c:2594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2594) · [libbf.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-378) · [Адаптер LMX: number.lm2:17320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17320)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1208,7 +1208,7 @@ number\real\libbf\get_int64(input_pres input_a input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pres` | `@uint64_t` | Место для преобразованного нативного числового значения. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1218,7 +1218,7 @@ int bf_get_uint64 ( uint64_t * pres , const bf_t * a )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_get_uint64`](../number.lm2#L17258):**
+**Форма вызова [`bf_get_uint64`](../number.lm2#L17477):**
 
 ```lm2
 number\real\libbf\get_uint64(input_pres input_a)
@@ -1226,7 +1226,7 @@ number\real\libbf\get_uint64(input_pres input_a)
 
 **Реализация C:** [libbf.c:2657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2657)
 
-Источник: [libbf.c:2655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2655) · [libbf.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L379)
+Источник: [libbf.c:2655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2655) · [libbf.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-379) · [Адаптер LMX: number.lm2:17469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17469)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1247,7 +1247,7 @@ void bf_init ( bf_context_t * s , bf_t * r )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bf_init`](../number.lm2#L16115):**
+**Форма вызова [`bf_init`](../number.lm2#L16325):**
 
 ```lm2
 number\real\libbf\init(input_s input_r)
@@ -1255,7 +1255,7 @@ number\real\libbf\init(input_s input_r)
 
 **Реализация C:** [libbf.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-202)
 
-Источник: [libbf.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L218)
+Источник: [libbf.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-218) · [Адаптер LMX: number.lm2:16319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16319)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1267,7 +1267,7 @@ number\real\libbf\init(input_s input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1277,15 +1277,15 @@ static inline int bf_is_finite ( const bf_t * a )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_is_finite`](../number.lm2#L17418):**
+**Форма вызова [`bf_is_finite`](../number.lm2#L17637):**
 
 ```lm2
 number\real\libbf\is_finite(input_a)
 ```
 
-**Реализация в заголовке:** [libbf.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-234)
+**Реализация в заголовке:** [libbf.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-234) · [Адаптер LMX: number.lm2:17632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17632)
 
-Источник: [libbf.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L234)
+Источник: [libbf.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-234) · [Адаптер LMX: number.lm2:17632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17632)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1297,7 +1297,7 @@ number\real\libbf\is_finite(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1307,7 +1307,7 @@ static inline int bf_is_nan ( const bf_t * a )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_is_nan`](../number.lm2#L17423):**
+**Форма вызова [`bf_is_nan`](../number.lm2#L17642):**
 
 ```lm2
 number\real\libbf\is_nan(input_a)
@@ -1325,9 +1325,9 @@ int: matches observed = expected
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-**Реализация в заголовке:** [libbf.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-239)
+**Реализация в заголовке:** [libbf.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-239) · [Адаптер LMX: number.lm2:17632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17632)
 
-Источник: [libbf.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L239)
+Источник: [libbf.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-239) · [Адаптер LMX: number.lm2:17632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17632)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1339,7 +1339,7 @@ int: matches observed = expected
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1349,15 +1349,15 @@ static inline int bf_is_zero ( const bf_t * a )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_is_zero`](../number.lm2#L17428):**
+**Форма вызова [`bf_is_zero`](../number.lm2#L17647):**
 
 ```lm2
 number\real\libbf\is_zero(input_a)
 ```
 
-**Реализация в заголовке:** [libbf.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-244)
+**Реализация в заголовке:** [libbf.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-244) · [Адаптер LMX: number.lm2:17632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17632)
 
-Источник: [libbf.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L244)
+Источник: [libbf.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-244) · [Адаптер LMX: number.lm2:17632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17632)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1381,7 +1381,7 @@ limb_t bf_isqrt ( limb_t a )
 
 **Нативный результат:** `limb_t`.
 
-**Форма вызова [`bf_isqrt`](../number.lm2#L15895):**
+**Форма вызова [`bf_isqrt`](../number.lm2#L16104):**
 
 ```lm2
 number\real\libbf\isqrt(input_a)
@@ -1389,7 +1389,7 @@ number\real\libbf\isqrt(input_a)
 
 **Реализация C:** [libbf.c:1950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1950)
 
-Источник: [libbf.c:1949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1949) · [libbf.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L398)
+Источник: [libbf.c:1949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1949) · [libbf.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-398) · [Адаптер LMX: number.lm2:16098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16098)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1402,7 +1402,7 @@ number\real\libbf\isqrt(input_a)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 
@@ -1414,7 +1414,7 @@ int bf_log ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_log`](../number.lm2#L16479):**
+**Форма вызова [`bf_log`](../number.lm2#L16694):**
 
 ```lm2
 number\real\libbf\log(input_r input_a input_prec input_flags)
@@ -1422,7 +1422,7 @@ number\real\libbf\log(input_r input_a input_prec input_flags)
 
 **Реализация C:** [libbf.c:4527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4527)
 
-Источник: [libbf.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L404)
+Источник: [libbf.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-404) · [Адаптер LMX: number.lm2:16643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16643)
 
 **По теме:** [DevDocs: log (связанная операция C)](https://devdocs.io/c/numeric/math/log) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1437,8 +1437,8 @@ number\real\libbf\log(input_r input_a input_prec input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1448,7 +1448,7 @@ int bf_logic_and ( bf_t * r , const bf_t * a , const bf_t * b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_logic_and`](../number.lm2#L16539):**
+**Форма вызова [`bf_logic_and`](../number.lm2#L16754):**
 
 ```lm2
 number\real\libbf\logic_and(input_r input_a input_b)
@@ -1456,7 +1456,7 @@ number\real\libbf\logic_and(input_r input_a input_b)
 
 **Реализация C:** [libbf.c:2440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2440)
 
-Источник: [libbf.c:2439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2439) · [libbf.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L306)
+Источник: [libbf.c:2439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2439) · [libbf.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-306) · [Адаптер LMX: number.lm2:16744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16744)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1471,8 +1471,8 @@ number\real\libbf\logic_and(input_r input_a input_b)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1482,7 +1482,7 @@ int bf_logic_or ( bf_t * r , const bf_t * a , const bf_t * b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_logic_or`](../number.lm2#L16547):**
+**Форма вызова [`bf_logic_or`](../number.lm2#L16762):**
 
 ```lm2
 number\real\libbf\logic_or(input_r input_a input_b)
@@ -1490,7 +1490,7 @@ number\real\libbf\logic_or(input_r input_a input_b)
 
 **Реализация C:** [libbf.c:2428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2428)
 
-Источник: [libbf.c:2427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2427) · [libbf.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L304)
+Источник: [libbf.c:2427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2427) · [libbf.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-304) · [Адаптер LMX: number.lm2:16744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16744)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1505,8 +1505,8 @@ number\real\libbf\logic_or(input_r input_a input_b)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1516,7 +1516,7 @@ int bf_logic_xor ( bf_t * r , const bf_t * a , const bf_t * b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_logic_xor`](../number.lm2#L16555):**
+**Форма вызова [`bf_logic_xor`](../number.lm2#L16770):**
 
 ```lm2
 number\real\libbf\logic_xor(input_r input_a input_b)
@@ -1524,7 +1524,7 @@ number\real\libbf\logic_xor(input_r input_a input_b)
 
 **Реализация C:** [libbf.c:2434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2434)
 
-Источник: [libbf.c:2433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2433) · [libbf.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L305)
+Источник: [libbf.c:2433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2433) · [libbf.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-305) · [Адаптер LMX: number.lm2:16744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16744)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1549,15 +1549,15 @@ static inline void * bf_malloc ( bf_context_t * s , size_t size )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`bf_malloc`](../number.lm2#L16196):**
+**Форма вызова [`bf_malloc`](../number.lm2#L16410):**
 
 ```lm2
 number\real\libbf\malloc(input_s input_size)
 ```
 
-**Реализация в заголовке:** [libbf.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-206)
+**Реализация в заголовке:** [libbf.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-206) · [Адаптер LMX: number.lm2:16402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16402)
 
-Источник: [libbf.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L205) · [libbf.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L206)
+Источник: [libbf.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-205) · [Адаптер LMX: number.lm2:16402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16402) · [libbf.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-206) · [Адаптер LMX: number.lm2:16402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16402)
 
 **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1580,15 +1580,15 @@ static inline slimb_t bf_max ( slimb_t a , slimb_t b )
 
 **Нативный результат:** `slimb_t`.
 
-**Форма вызова [`bf_max`](../number.lm2#L17566):**
+**Форма вызова [`bf_max`](../number.lm2#L17785):**
 
 ```lm2
 number\real\libbf\max(input_a input_b)
 ```
 
-**Реализация в заголовке:** [libbf.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-178)
+**Реализация в заголовке:** [libbf.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-178) · [Адаптер LMX: number.lm2:17778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17778)
 
-Источник: [libbf.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L178)
+Источник: [libbf.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-178) · [Адаптер LMX: number.lm2:17778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17778)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1601,7 +1601,7 @@ number\real\libbf\max(input_a input_b)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 
 ```c
 static inline void bf_memcpy ( bf_t * r , const bf_t * a )
@@ -1609,15 +1609,15 @@ static inline void bf_memcpy ( bf_t * r , const bf_t * a )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bf_memcpy`](../number.lm2#L16396):**
+**Форма вызова [`bf_memcpy`](../number.lm2#L16611):**
 
 ```lm2
 number\real\libbf\memcpy(input_r input_a)
 ```
 
-**Реализация в заголовке:** [libbf.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-249)
+**Реализация в заголовке:** [libbf.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-249) · [Адаптер LMX: number.lm2:16605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16605)
 
-Источник: [libbf.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L249)
+Источник: [libbf.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-249) · [Адаптер LMX: number.lm2:16605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16605)
 
 **По теме:** [DevDocs: memcpy (связанная операция C)](https://devdocs.io/c/string/byte/memcpy) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1640,15 +1640,15 @@ static inline slimb_t bf_min ( slimb_t a , slimb_t b )
 
 **Нативный результат:** `slimb_t`.
 
-**Форма вызова [`bf_min`](../number.lm2#L17572):**
+**Форма вызова [`bf_min`](../number.lm2#L17791):**
 
 ```lm2
 number\real\libbf\min(input_a input_b)
 ```
 
-**Реализация в заголовке:** [libbf.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-186)
+**Реализация в заголовке:** [libbf.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-186) · [Адаптер LMX: number.lm2:17778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17778)
 
-Источник: [libbf.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L186)
+Источник: [libbf.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-186) · [Адаптер LMX: number.lm2:17778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17778)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1671,7 +1671,7 @@ void bf_move ( bf_t * r , bf_t * a )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bf_move`](../number.lm2#L17379):**
+**Форма вызова [`bf_move`](../number.lm2#L17598):**
 
 ```lm2
 number\real\libbf\move(input_r input_a)
@@ -1679,7 +1679,7 @@ number\real\libbf\move(input_r input_a)
 
 **Реализация C:** [libbf.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-318)
 
-Источник: [libbf.c:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L317) · [libbf.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L260)
+Источник: [libbf.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-317) · [libbf.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-260) · [Адаптер LMX: number.lm2:17591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17591)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1692,8 +1692,8 @@ number\real\libbf\move(input_r input_a)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 
@@ -1705,7 +1705,7 @@ int bf_mul ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_mul`](../number.lm2#L16591):**
+**Форма вызова [`bf_mul`](../number.lm2#L16806):**
 
 ```lm2
 number\real\libbf\mul(input_r input_a input_b input_prec input_flags)
@@ -1713,7 +1713,7 @@ number\real\libbf\mul(input_r input_a input_b input_prec input_flags)
 
 **Реализация C:** [libbf.c:1541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1541)
 
-Источник: [libbf.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L285)
+Источник: [libbf.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-285) · [Адаптер LMX: number.lm2:16775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16775)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1740,7 +1740,7 @@ int bf_mul_2exp ( bf_t * r , slimb_t e , limb_t prec , bf_flags_t flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_mul_2exp`](../number.lm2#L16730):**
+**Форма вызова [`bf_mul_2exp`](../number.lm2#L16946):**
 
 ```lm2
 number\real\libbf\mul_2exp(input_r input_e input_prec input_flags)
@@ -1748,7 +1748,7 @@ number\real\libbf\mul_2exp(input_r input_e input_prec input_flags)
 
 **Реализация C:** [libbf.c:1625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1625)
 
-Источник: [libbf.c:1624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1624) · [libbf.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L289)
+Источник: [libbf.c:1624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1624) · [libbf.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-289) · [Адаптер LMX: number.lm2:16934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16934)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1775,7 +1775,7 @@ slimb_t bf_mul_log2_radix ( slimb_t a1 , unsigned int radix , int is_inv , int i
 
 **Нативный результат:** `slimb_t`.
 
-**Форма вызова [`bf_mul_log2_radix`](../number.lm2#L17311):**
+**Форма вызова [`bf_mul_log2_radix`](../number.lm2#L17530):**
 
 ```lm2
 number\real\libbf\mul_log2_radix(input_a1 input_radix input_is_inv input_is_ceil1)
@@ -1783,7 +1783,7 @@ number\real\libbf\mul_log2_radix(input_a1 input_radix input_is_inv input_is_ceil
 
 **Реализация C:** [libbf.c:3334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-3334)
 
-Источник: [libbf.c:3331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L3331) · [libbf.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L388)
+Источник: [libbf.c:3331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-3331) · [libbf.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-388) · [Адаптер LMX: number.lm2:17517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17517)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1798,7 +1798,7 @@ number\real\libbf\mul_log2_radix(input_a1 input_radix input_is_inv input_is_ceil
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `T` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `T` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `radix` | `limb_t` | Основание системы счисления для преобразования числа. † |
 | `expn` | `slimb_t` | Знаковый показатель степени множителя в заданном основании. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
@@ -1812,7 +1812,7 @@ int bf_mul_pow_radix ( bf_t * r , const bf_t * T , limb_t radix , slimb_t expn ,
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_mul_pow_radix`](../number.lm2#L16524):**
+**Форма вызова [`bf_mul_pow_radix`](../number.lm2#L16739):**
 
 ```lm2
 number\real\libbf\mul_pow_radix(input_r input_T input_radix input_expn input_prec input_flags)
@@ -1820,7 +1820,7 @@ number\real\libbf\mul_pow_radix(input_r input_T input_radix input_expn input_pre
 
 **Реализация C:** [libbf.c:2775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2775)
 
-Источник: [libbf.c:2774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2774) · [libbf.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L325)
+Источник: [libbf.c:2774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2774) · [libbf.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-325) · [Адаптер LMX: number.lm2:16723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16723)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Возведение в степень](https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D1%81%D1%82%D0%B5%D0%BF%D0%B5%D0%BD%D1%8C) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1833,7 +1833,7 @@ number\real\libbf\mul_pow_radix(input_r input_T input_radix input_expn input_pre
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `b1` | `int64_t` | Нативное целое слагаемое либо множитель операнда произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
@@ -1846,7 +1846,7 @@ int bf_mul_si ( bf_t * r , const bf_t * a , int64_t b1 , limb_t prec , bf_flags_
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_mul_si`](../number.lm2#L16423):**
+**Форма вызова [`bf_mul_si`](../number.lm2#L16638):**
 
 ```lm2
 number\real\libbf\mul_si(input_r input_a input_b1 input_prec input_flags)
@@ -1854,7 +1854,7 @@ number\real\libbf\mul_si(input_r input_a input_b1 input_prec input_flags)
 
 **Реализация C:** [libbf.c:2255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2255)
 
-Источник: [libbf.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L287)
+Источник: [libbf.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-287) · [Адаптер LMX: number.lm2:16616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16616)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1867,7 +1867,7 @@ number\real\libbf\mul_si(input_r input_a input_b1 input_prec input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `b1` | `uint64_t` | Нативное целое слагаемое либо множитель операнда произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
@@ -1880,7 +1880,7 @@ int bf_mul_ui ( bf_t * r , const bf_t * a , uint64_t b1 , limb_t prec , bf_flags
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_mul_ui`](../number.lm2#L16673):**
+**Форма вызова [`bf_mul_ui`](../number.lm2#L16888):**
 
 ```lm2
 number\real\libbf\mul_ui(input_r input_a input_b1 input_prec input_flags)
@@ -1888,7 +1888,7 @@ number\real\libbf\mul_ui(input_r input_a input_b1 input_prec input_flags)
 
 **Реализация C:** [libbf.c:2243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2243)
 
-Источник: [libbf.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L286)
+Источник: [libbf.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-286) · [Адаптер LMX: number.lm2:16875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16875)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1908,15 +1908,15 @@ static inline void bf_neg ( bf_t * r )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bf_neg`](../number.lm2#L17363):**
+**Форма вызова [`bf_neg`](../number.lm2#L17582):**
 
 ```lm2
 number\real\libbf\neg(input_r)
 ```
 
-**Реализация в заголовке:** [libbf.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-229)
+**Реализация в заголовке:** [libbf.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-229) · [Адаптер LMX: number.lm2:17573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17573)
 
-Источник: [libbf.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L229)
+Источник: [libbf.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-229) · [Адаптер LMX: number.lm2:17573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17573)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1942,7 +1942,7 @@ int bf_normalize_and_round ( bf_t * r , limb_t prec1 , bf_flags_t flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_normalize_and_round`](../number.lm2#L16320):**
+**Форма вызова [`bf_normalize_and_round`](../number.lm2#L16535):**
 
 ```lm2
 number\real\libbf\normalize_and_round(input_r input_prec1 input_flags)
@@ -1950,7 +1950,7 @@ number\real\libbf\normalize_and_round(input_r input_prec1 input_flags)
 
 **Реализация C:** [libbf.c:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-610)
 
-Источник: [libbf.c:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L609) · [libbf.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L386)
+Источник: [libbf.c:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-609) · [libbf.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-386) · [Адаптер LMX: number.lm2:16525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16525)
 
 **По теме:** [DevDocs: round (связанная операция C)](https://devdocs.io/c/numeric/math/round) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -1965,8 +1965,8 @@ prec = BF_PREC_INF принимается для целых чисел x и y и
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `x` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `y` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `x` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `y` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 
@@ -1978,7 +1978,7 @@ int bf_pow ( bf_t * r , const bf_t * x , const bf_t * y , limb_t prec , bf_flags
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_pow`](../number.lm2#L16618):**
+**Форма вызова [`bf_pow`](../number.lm2#L16833):**
 
 ```lm2
 number\real\libbf\pow(input_r input_x input_y input_prec input_flags)
@@ -1986,7 +1986,7 @@ number\real\libbf\pow(input_r input_x input_y input_prec input_flags)
 
 **Реализация C:** [libbf.c:4653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4653)
 
-Источник: [libbf.c:4652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L4652) · [libbf.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L406)
+Источник: [libbf.c:4652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4652) · [libbf.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-406) · [Адаптер LMX: number.lm2:16819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16819)
 
 **По теме:** [DevDocs: pow (связанная операция C)](https://devdocs.io/c/numeric/math/pow) · [Википедия: Возведение в степень](https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D1%81%D1%82%D0%B5%D0%BF%D0%B5%D0%BD%D1%8C) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2000,8 +2000,8 @@ number\real\libbf\pow(input_r input_x input_y input_prec input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `str` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 
 ```c
 void bf_print_str ( const char * str , const bf_t * a )
@@ -2009,7 +2009,7 @@ void bf_print_str ( const char * str , const bf_t * a )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bf_print_str`](../number.lm2#L15921):**
+**Форма вызова [`bf_print_str`](../number.lm2#L16130):**
 
 ```lm2
 number\real\libbf\print_str(input_str input_a)
@@ -2017,7 +2017,7 @@ number\real\libbf\print_str(input_str input_a)
 
 **Реализация C:** [libbf.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-730)
 
-Источник: [libbf.c:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L729) · [libbf.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L383)
+Источник: [libbf.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-729) · [libbf.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-383) · [Адаптер LMX: number.lm2:16123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16123)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2041,15 +2041,15 @@ static inline void * bf_realloc ( bf_context_t * s , void * ptr , size_t size )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`bf_realloc`](../number.lm2#L16091):**
+**Форма вызова [`bf_realloc`](../number.lm2#L16300):**
 
 ```lm2
 number\real\libbf\realloc(input_s input_ptr input_size)
 ```
 
-**Реализация в заголовке:** [libbf.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-200)
+**Реализация в заголовке:** [libbf.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-200) · [Адаптер LMX: number.lm2:16291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16291)
 
-Источник: [libbf.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L200)
+Источник: [libbf.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-200) · [Адаптер LMX: number.lm2:16291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16291)
 
 **По теме:** [DevDocs: realloc (связанная операция C)](https://devdocs.io/c/memory/realloc) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2062,8 +2062,8 @@ number\real\libbf\realloc(input_s input_ptr input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 | `rnd_mode` | `int` | Режим округления числового результата. † |
@@ -2076,7 +2076,7 @@ int bf_rem ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_rem`](../number.lm2#L16655):**
+**Форма вызова [`bf_rem`](../number.lm2#L16870):**
 
 ```lm2
 number\real\libbf\rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -2084,7 +2084,7 @@ number\real\libbf\rem(input_r input_a input_b input_prec input_flags input_rnd_m
 
 **Реализация C:** [libbf.c:1845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1845)
 
-Источник: [libbf.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L294)
+Источник: [libbf.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-294) · [Адаптер LMX: number.lm2:16855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16855)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2098,8 +2098,8 @@ number\real\libbf\rem(input_r input_a input_b input_prec input_flags input_rnd_m
 |---|---|---|
 | `pq` | `@slimb_t` | Место для целочисленной информации о частном, возвращаемой вместе с остатком. † |
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 | `rnd_mode` | `int` | Режим округления числового результата. † |
@@ -2112,7 +2112,7 @@ int bf_remquo ( slimb_t * pq , bf_t * r , const bf_t * a , const bf_t * b , limb
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_remquo`](../number.lm2#L17245):**
+**Форма вызова [`bf_remquo`](../number.lm2#L17464):**
 
 ```lm2
 number\real\libbf\remquo(input_pq input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -2120,7 +2120,7 @@ number\real\libbf\remquo(input_pq input_r input_a input_b input_prec input_flags
 
 **Реализация C:** [libbf.c:1866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1866)
 
-Источник: [libbf.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L296)
+Источник: [libbf.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-296) · [Адаптер LMX: number.lm2:17447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17447)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2145,7 +2145,7 @@ int bf_resize ( bf_t * r , limb_t len )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_resize`](../number.lm2#L16284):**
+**Форма вызова [`bf_resize`](../number.lm2#L16499):**
 
 ```lm2
 number\real\libbf\resize(input_r input_len)
@@ -2165,7 +2165,7 @@ int: matches observed = expected
 
 **Реализация C:** [libbf.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-212)
 
-Источник: [libbf.c:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L211) · [libbf.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L384)
+Источник: [libbf.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-211) · [libbf.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-384) · [Адаптер LMX: number.lm2:16491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16491)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2190,7 +2190,7 @@ int bf_rint ( bf_t * r , int rnd_mode )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_rint`](../number.lm2#L16258):**
+**Форма вызова [`bf_rint`](../number.lm2#L16473):**
 
 ```lm2
 number\real\libbf\rint(input_r input_rnd_mode)
@@ -2205,7 +2205,7 @@ number\real\libbf\rint(input_r input_rnd_mode)
 
 **Реализация C:** [libbf.c:2318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2318)
 
-Источник: [libbf.c:2317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2317) · [libbf.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L298) · [libbf.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L299)
+Источник: [libbf.c:2317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2317) · [libbf.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-298) · [Адаптер LMX: number.lm2:16465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16465) · [libbf.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-299) · [Адаптер LMX: number.lm2:16465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16465)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2231,7 +2231,7 @@ int bf_round ( bf_t * r , limb_t prec , bf_flags_t flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_round`](../number.lm2#L16334):**
+**Форма вызова [`bf_round`](../number.lm2#L16549):**
 
 ```lm2
 number\real\libbf\round(input_r input_prec input_flags)
@@ -2239,7 +2239,7 @@ number\real\libbf\round(input_r input_prec input_flags)
 
 **Реализация C:** [libbf.c:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-685)
 
-Источник: [libbf.c:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L684) · [libbf.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L300)
+Источник: [libbf.c:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-684) · [libbf.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-300) · [Адаптер LMX: number.lm2:16539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16539)
 
 **По теме:** [DevDocs: round (связанная операция C)](https://devdocs.io/c/numeric/math/round) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2254,7 +2254,7 @@ number\real\libbf\round(input_r input_prec input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2264,7 +2264,7 @@ int bf_set ( bf_t * r , const bf_t * a )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_set`](../number.lm2#L16386):**
+**Форма вызова [`bf_set`](../number.lm2#L16601):**
 
 ```lm2
 number\real\libbf\set(input_r input_a)
@@ -2272,7 +2272,7 @@ number\real\libbf\set(input_r input_a)
 
 **Реализация C:** [libbf.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-303)
 
-Источник: [libbf.c:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L302) · [libbf.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L259)
+Источник: [libbf.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-302) · [libbf.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-259) · [Адаптер LMX: number.lm2:16593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16593)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2294,15 +2294,15 @@ static inline bf_flags_t bf_set_exp_bits ( int n )
 
 **Нативный результат:** `bf_flags_t`.
 
-**Форма вызова [`bf_set_exp_bits`](../number.lm2#L15861):**
+**Форма вызова [`bf_set_exp_bits`](../number.lm2#L16070):**
 
 ```lm2
 number\real\libbf\set_exp_bits(input_n)
 ```
 
-**Реализация в заголовке:** [libbf.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-162)
+**Реализация в заголовке:** [libbf.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-162) · [Адаптер LMX: number.lm2:16065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16065)
 
-Источник: [libbf.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L162)
+Источник: [libbf.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-162) · [Адаптер LMX: number.lm2:16065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16065)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2325,7 +2325,7 @@ int bf_set_float64 ( bf_t * a , double d )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_set_float64`](../number.lm2#L16229):**
+**Форма вызова [`bf_set_float64`](../number.lm2#L16444):**
 
 ```lm2
 number\real\libbf\set_float64(input_a input_d)
@@ -2333,7 +2333,7 @@ number\real\libbf\set_float64(input_a input_d)
 
 **Реализация C:** [libbf.c:2501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2501)
 
-Источник: [libbf.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L262)
+Источник: [libbf.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-262) · [Адаптер LMX: number.lm2:16437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16437)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2354,7 +2354,7 @@ void bf_set_inf ( bf_t * r , int is_neg )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bf_set_inf`](../number.lm2#L16240):**
+**Форма вызова [`bf_set_inf`](../number.lm2#L16455):**
 
 ```lm2
 number\real\libbf\set_inf(input_r input_is_neg)
@@ -2362,7 +2362,7 @@ number\real\libbf\set_inf(input_r input_is_neg)
 
 **Реализация C:** [libbf.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-295)
 
-Источник: [libbf.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L258)
+Источник: [libbf.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-258) · [Адаптер LMX: number.lm2:16449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16449)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2382,7 +2382,7 @@ void bf_set_nan ( bf_t * r )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bf_set_nan`](../number.lm2#L17368):**
+**Форма вызова [`bf_set_nan`](../number.lm2#L17587):**
 
 ```lm2
 number\real\libbf\set_nan(input_r)
@@ -2390,7 +2390,7 @@ number\real\libbf\set_nan(input_r)
 
 **Реализация C:** [libbf.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-281)
 
-Источник: [libbf.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L256)
+Источник: [libbf.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-256) · [Адаптер LMX: number.lm2:17573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17573)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2415,7 +2415,7 @@ int bf_set_si ( bf_t * r , int64_t a )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_set_si`](../number.lm2#L16271):**
+**Форма вызова [`bf_set_si`](../number.lm2#L16486):**
 
 ```lm2
 number\real\libbf\set_si(input_r input_a)
@@ -2423,7 +2423,7 @@ number\real\libbf\set_si(input_r input_a)
 
 **Реализация C:** [libbf.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-268)
 
-Источник: [libbf.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L267) · [libbf.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L255)
+Источник: [libbf.c:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-267) · [libbf.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-255) · [Адаптер LMX: number.lm2:16478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16478)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2448,7 +2448,7 @@ int bf_set_ui ( bf_t * r , uint64_t a )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_set_ui`](../number.lm2#L16743):**
+**Форма вызова [`bf_set_ui`](../number.lm2#L16959):**
 
 ```lm2
 number\real\libbf\set_ui(input_r input_a)
@@ -2456,7 +2456,7 @@ number\real\libbf\set_ui(input_r input_a)
 
 **Реализация C:** [libbf.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-227)
 
-Источник: [libbf.c:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L226) · [libbf.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L254)
+Источник: [libbf.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-226) · [libbf.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-254) · [Адаптер LMX: number.lm2:16951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16951)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2477,7 +2477,7 @@ void bf_set_zero ( bf_t * r , int is_neg )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bf_set_zero`](../number.lm2#L16246):**
+**Форма вызова [`bf_set_zero`](../number.lm2#L16461):**
 
 ```lm2
 number\real\libbf\set_zero(input_r input_is_neg)
@@ -2485,7 +2485,7 @@ number\real\libbf\set_zero(input_r input_is_neg)
 
 **Реализация C:** [libbf.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-288)
 
-Источник: [libbf.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L257)
+Источник: [libbf.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-257) · [Адаптер LMX: number.lm2:16449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16449)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2498,7 +2498,7 @@ number\real\libbf\set_zero(input_r input_is_neg)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 
@@ -2510,7 +2510,7 @@ int bf_sin ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_sin`](../number.lm2#L16487):**
+**Форма вызова [`bf_sin`](../number.lm2#L16702):**
 
 ```lm2
 number\real\libbf\sin(input_r input_a input_prec input_flags)
@@ -2518,7 +2518,7 @@ number\real\libbf\sin(input_r input_a input_prec input_flags)
 
 **Реализация C:** [libbf.c:4974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-4974)
 
-Источник: [libbf.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L408)
+Источник: [libbf.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-408) · [Адаптер LMX: number.lm2:16643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16643)
 
 **По теме:** [DevDocs: sin (связанная операция C)](https://devdocs.io/c/numeric/math/sin) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2531,7 +2531,7 @@ number\real\libbf\sin(input_r input_a input_prec input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 
@@ -2543,7 +2543,7 @@ int bf_sqrt ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_sqrt`](../number.lm2#L16495):**
+**Форма вызова [`bf_sqrt`](../number.lm2#L16710):**
 
 ```lm2
 number\real\libbf\sqrt(input_r input_a input_prec input_flags)
@@ -2551,7 +2551,7 @@ number\real\libbf\sqrt(input_r input_a input_prec input_flags)
 
 **Реализация C:** [libbf.c:2145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2145)
 
-Источник: [libbf.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L302)
+Источник: [libbf.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-302) · [Адаптер LMX: number.lm2:16643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16643)
 
 **По теме:** [DevDocs: sqrt (связанная операция C)](https://devdocs.io/c/numeric/math/sqrt) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2567,7 +2567,7 @@ number\real\libbf\sqrt(input_r input_a input_prec input_flags)
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `rem1` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2577,7 +2577,7 @@ int bf_sqrtrem ( bf_t * r , bf_t * rem1 , const bf_t * a )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_sqrtrem`](../number.lm2#L16350):**
+**Форма вызова [`bf_sqrtrem`](../number.lm2#L16565):**
 
 ```lm2
 number\real\libbf\sqrtrem(input_r input_rem1 input_a)
@@ -2585,7 +2585,7 @@ number\real\libbf\sqrtrem(input_r input_rem1 input_a)
 
 **Реализация C:** [libbf.c:2092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2092)
 
-Источник: [libbf.c:2089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2089) · [libbf.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L301)
+Источник: [libbf.c:2089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2089) · [libbf.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-301) · [Адаптер LMX: number.lm2:16554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16554)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2598,8 +2598,8 @@ number\real\libbf\sqrtrem(input_r input_rem1 input_a)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 
@@ -2611,7 +2611,7 @@ int bf_sub ( bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_sub`](../number.lm2#L16600):**
+**Форма вызова [`bf_sub`](../number.lm2#L16815):**
 
 ```lm2
 number\real\libbf\sub(input_r input_a input_b input_prec input_flags)
@@ -2619,7 +2619,7 @@ number\real\libbf\sub(input_r input_a input_b input_prec input_flags)
 
 **Реализация C:** [libbf.c:2231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2231)
 
-Источник: [libbf.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L283)
+Источник: [libbf.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-283) · [Адаптер LMX: number.lm2:16775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16775)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2632,7 +2632,7 @@ number\real\libbf\sub(input_r input_a input_b input_prec input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 
@@ -2644,7 +2644,7 @@ int bf_tan ( bf_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bf_tan`](../number.lm2#L16503):**
+**Форма вызова [`bf_tan`](../number.lm2#L16718):**
 
 ```lm2
 number\real\libbf\tan(input_r input_a input_prec input_flags)
@@ -2652,7 +2652,7 @@ number\real\libbf\tan(input_r input_a input_prec input_flags)
 
 **Реализация C:** [libbf.c:5018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-5018)
 
-Источник: [libbf.h:409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L409)
+Источник: [libbf.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-409) · [Адаптер LMX: number.lm2:16643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16643)
 
 **По теме:** [DevDocs: tan (связанная операция C)](https://devdocs.io/c/numeric/math/tan) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2665,8 +2665,8 @@ number\real\libbf\tan(input_r input_a input_prec input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 
@@ -2678,7 +2678,7 @@ int bfdec_add ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t pre
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_add`](../number.lm2#L16981):**
+**Форма вызова [`bfdec_add`](../number.lm2#L17198):**
 
 ```lm2
 number\real\libbf\bfdec_add(input_r input_a input_b input_prec input_flags)
@@ -2686,7 +2686,7 @@ number\real\libbf\bfdec_add(input_r input_a input_b input_prec input_flags)
 
 **Реализация C:** [libbf.c:6709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6709)
 
-Источник: [libbf.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L500)
+Источник: [libbf.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-500) · [Адаптер LMX: number.lm2:17185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17185)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2699,7 +2699,7 @@ number\real\libbf\bfdec_add(input_r input_a input_b input_prec input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 | `b1` | `int64_t` | Нативное целое слагаемое либо множитель операнда произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
@@ -2712,7 +2712,7 @@ int bfdec_add_si ( bfdec_t * r , const bfdec_t * a , int64_t b1 , limb_t prec , 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_add_si`](../number.lm2#L16923):**
+**Форма вызова [`bfdec_add_si`](../number.lm2#L17140):**
 
 ```lm2
 number\real\libbf\bfdec_add_si(input_r input_a input_b1 input_prec input_flags)
@@ -2720,7 +2720,7 @@ number\real\libbf\bfdec_add_si(input_r input_a input_b1 input_prec input_flags)
 
 **Реализация C:** [libbf.c:6795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6795)
 
-Источник: [libbf.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L504)
+Источник: [libbf.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-504) · [Адаптер LMX: number.lm2:17127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17127)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2733,8 +2733,8 @@ number\real\libbf\bfdec_add_si(input_r input_a input_b1 input_prec input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `pnext` | `const_char_ptr_ptr` | Место для указателя на первый символ после разобранной части числа. † |
+| `str` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `pnext` | `const: @@char` | Место для указателя на первый символ после разобранной части числа. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Параметры разбора вместе с округлением и границами показателя; BF_ATOF управляют префиксами и специальными значениями. † |
 
@@ -2746,7 +2746,7 @@ int bfdec_atof ( bfdec_t * r , const char * str , const char * * pnext , limb_t 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_atof`](../number.lm2#L16761):**
+**Форма вызова [`bfdec_atof`](../number.lm2#L16978):**
 
 ```lm2
 number\real\libbf\bfdec_atof(input_r input_str input_pnext input_prec input_flags)
@@ -2754,7 +2754,7 @@ number\real\libbf\bfdec_atof(input_r input_str input_pnext input_prec input_flag
 
 **Реализация C:** [libbf.c:7208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7208)
 
-Источник: [libbf.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L523)
+Источник: [libbf.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-523) · [Адаптер LMX: number.lm2:16964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16964)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2766,8 +2766,8 @@ number\real\libbf\bfdec_atof(input_r input_str input_pnext input_prec input_flag
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2777,15 +2777,15 @@ static inline int bfdec_cmp ( const bfdec_t * a , const bfdec_t * b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_cmp`](../number.lm2#L17514):**
+**Форма вызова [`bfdec_cmp`](../number.lm2#L17733):**
 
 ```lm2
 number\real\libbf\bfdec_cmp(input_a input_b)
 ```
 
-**Реализация в заголовке:** [libbf.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-483)
+**Реализация в заголовке:** [libbf.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-483) · [Адаптер LMX: number.lm2:17726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17726)
 
-Источник: [libbf.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L483)
+Источник: [libbf.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-483) · [Адаптер LMX: number.lm2:17726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17726)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2797,8 +2797,8 @@ number\real\libbf\bfdec_cmp(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2808,15 +2808,15 @@ static inline int bfdec_cmp_eq ( const bfdec_t * a , const bfdec_t * b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_cmp_eq`](../number.lm2#L17520):**
+**Форма вызова [`bfdec_cmp_eq`](../number.lm2#L17739):**
 
 ```lm2
 number\real\libbf\bfdec_cmp_eq(input_a input_b)
 ```
 
-**Реализация в заголовке:** [libbf.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-487)
+**Реализация в заголовке:** [libbf.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-487) · [Адаптер LMX: number.lm2:17726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17726)
 
-Источник: [libbf.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L487)
+Источник: [libbf.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-487) · [Адаптер LMX: number.lm2:17726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17726)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2828,8 +2828,8 @@ number\real\libbf\bfdec_cmp_eq(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2839,15 +2839,15 @@ static inline int bfdec_cmp_full ( const bfdec_t * a , const bfdec_t * b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_cmp_full`](../number.lm2#L17526):**
+**Форма вызова [`bfdec_cmp_full`](../number.lm2#L17745):**
 
 ```lm2
 number\real\libbf\bfdec_cmp_full(input_a input_b)
 ```
 
-**Реализация в заголовке:** [libbf.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-479)
+**Реализация в заголовке:** [libbf.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-479) · [Адаптер LMX: number.lm2:17726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17726)
 
-Источник: [libbf.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L479)
+Источник: [libbf.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-479) · [Адаптер LMX: number.lm2:17726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17726)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2859,8 +2859,8 @@ number\real\libbf\bfdec_cmp_full(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2870,15 +2870,15 @@ static inline int bfdec_cmp_le ( const bfdec_t * a , const bfdec_t * b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_cmp_le`](../number.lm2#L17532):**
+**Форма вызова [`bfdec_cmp_le`](../number.lm2#L17751):**
 
 ```lm2
 number\real\libbf\bfdec_cmp_le(input_a input_b)
 ```
 
-**Реализация в заголовке:** [libbf.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-491)
+**Реализация в заголовке:** [libbf.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-491) · [Адаптер LMX: number.lm2:17726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17726)
 
-Источник: [libbf.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L491)
+Источник: [libbf.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-491) · [Адаптер LMX: number.lm2:17726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17726)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2890,8 +2890,8 @@ number\real\libbf\bfdec_cmp_le(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2901,15 +2901,15 @@ static inline int bfdec_cmp_lt ( const bfdec_t * a , const bfdec_t * b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_cmp_lt`](../number.lm2#L17538):**
+**Форма вызова [`bfdec_cmp_lt`](../number.lm2#L17757):**
 
 ```lm2
 number\real\libbf\bfdec_cmp_lt(input_a input_b)
 ```
 
-**Реализация в заголовке:** [libbf.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-495)
+**Реализация в заголовке:** [libbf.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-495) · [Адаптер LMX: number.lm2:17726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17726)
 
-Источник: [libbf.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L495)
+Источник: [libbf.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-495) · [Адаптер LMX: number.lm2:17726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17726)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2921,8 +2921,8 @@ number\real\libbf\bfdec_cmp_lt(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2932,15 +2932,15 @@ static inline int bfdec_cmpu ( const bfdec_t * a , const bfdec_t * b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_cmpu`](../number.lm2#L17544):**
+**Форма вызова [`bfdec_cmpu`](../number.lm2#L17763):**
 
 ```lm2
 number\real\libbf\bfdec_cmpu(input_a input_b)
 ```
 
-**Реализация в заголовке:** [libbf.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-475)
+**Реализация в заголовке:** [libbf.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-475) · [Адаптер LMX: number.lm2:17726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17726)
 
-Источник: [libbf.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L475)
+Источник: [libbf.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-475) · [Адаптер LMX: number.lm2:17726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17726)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2960,15 +2960,15 @@ static inline void bfdec_delete ( bfdec_t * r )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bfdec_delete`](../number.lm2#L17388):**
+**Форма вызова [`bfdec_delete`](../number.lm2#L17607):**
 
 ```lm2
 number\real\libbf\bfdec_delete(input_r)
 ```
 
-**Реализация в заголовке:** [libbf.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-422)
+**Реализация в заголовке:** [libbf.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-422) · [Адаптер LMX: number.lm2:17603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17603)
 
-Источник: [libbf.h:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L422)
+Источник: [libbf.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-422) · [Адаптер LMX: number.lm2:17603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17603)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -2981,8 +2981,8 @@ number\real\libbf\bfdec_delete(input_r)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 
@@ -2994,7 +2994,7 @@ int bfdec_div ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t pre
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_div`](../number.lm2#L16990):**
+**Форма вызова [`bfdec_div`](../number.lm2#L17207):**
 
 ```lm2
 number\real\libbf\bfdec_div(input_r input_a input_b input_prec input_flags)
@@ -3002,7 +3002,7 @@ number\real\libbf\bfdec_div(input_r input_a input_b input_prec input_flags)
 
 **Реализация C:** [libbf.c:6901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6901)
 
-Источник: [libbf.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L510)
+Источник: [libbf.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-510) · [Адаптер LMX: number.lm2:17185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17185)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3018,8 +3018,8 @@ number\real\libbf\bfdec_div(input_r input_a input_b input_prec input_flags)
 |---|---|---|
 | `q` | `@bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 | `r` | `@bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 | `rnd_mode` | `int` | Режим округления числового результата. † |
@@ -3032,7 +3032,7 @@ int bfdec_divrem ( bfdec_t * q , bfdec_t * r , const bfdec_t * a , const bfdec_t
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_divrem`](../number.lm2#L16866):**
+**Форма вызова [`bfdec_divrem`](../number.lm2#L17083):**
 
 ```lm2
 number\real\libbf\bfdec_divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -3049,7 +3049,7 @@ rnd_mode — режим округления частного. Поддержи�
 
 **Реализация C:** [libbf.c:6931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6931)
 
-Источник: [libbf.c:6923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L6923) · [libbf.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L512)
+Источник: [libbf.c:6923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6923) · [libbf.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-512) · [Адаптер LMX: number.lm2:17065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17065)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3064,7 +3064,7 @@ rnd_mode — режим округления частного. Поддержи�
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 
@@ -3076,7 +3076,7 @@ int bfdec_from_f ( bfdec_t * r , const bf_t * a , limb_t prec , bf_flags_t flags
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_from_f`](../number.lm2#L16883):**
+**Форма вызова [`bfdec_from_f`](../number.lm2#L17100):**
 
 ```lm2
 number\real\libbf\bfdec_from_f(input_r input_a input_prec input_flags)
@@ -3084,7 +3084,7 @@ number\real\libbf\bfdec_from_f(input_r input_a input_prec input_flags)
 
 **Реализация C:** [libbf.c:7243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7243)
 
-Источник: [libbf.c:7242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L7242) · [libbf.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L526)
+Источник: [libbf.c:7242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7242) · [libbf.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-526) · [Адаптер LMX: number.lm2:17088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17088)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3097,7 +3097,7 @@ number\real\libbf\bfdec_from_f(input_r input_a input_prec input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `plen` | `@size_t` | Место для длины сформированного числового текста. † |
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим и параметры форматирования: округление, фиксированная/дробная/свободная запись, экспоненциальная форма и префиксы. † |
 
@@ -3109,7 +3109,7 @@ char * bfdec_ftoa ( size_t * plen , const bfdec_t * a , limb_t prec , bf_flags_t
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`bfdec_ftoa`](../number.lm2#L17223):**
+**Форма вызова [`bfdec_ftoa`](../number.lm2#L17442):**
 
 ```lm2
 number\real\libbf\bfdec_ftoa(input_plen input_a input_prec input_flags)
@@ -3117,7 +3117,7 @@ number\real\libbf\bfdec_ftoa(input_plen input_a input_prec input_flags)
 
 **Реализация C:** [libbf.c:7203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7203)
 
-Источник: [libbf.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L522)
+Источник: [libbf.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-522) · [Адаптер LMX: number.lm2:17430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17430)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3132,7 +3132,7 @@ number\real\libbf\bfdec_ftoa(input_plen input_a input_prec input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pres` | `@int` | Место для преобразованного нативного числового значения. † |
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3142,7 +3142,7 @@ int bfdec_get_int32 ( int * pres , const bfdec_t * a )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_get_int32`](../number.lm2#L17142):**
+**Форма вызова [`bfdec_get_int32`](../number.lm2#L17359):**
 
 ```lm2
 number\real\libbf\bfdec_get_int32(input_pres input_a)
@@ -3162,7 +3162,7 @@ int: matches observed = expected
 
 **Реализация C:** [libbf.c:7138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7138)
 
-Источник: [libbf.c:7136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L7136) · [libbf.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L519)
+Источник: [libbf.c:7136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7136) · [libbf.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-519) · [Адаптер LMX: number.lm2:17350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17350)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3185,15 +3185,15 @@ static inline void bfdec_init ( bf_context_t * s , bfdec_t * r )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bfdec_init`](../number.lm2#L16127):**
+**Форма вызова [`bfdec_init`](../number.lm2#L16337):**
 
 ```lm2
 number\real\libbf\bfdec_init(input_s input_r)
 ```
 
-**Реализация в заголовке:** [libbf.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-418)
+**Реализация в заголовке:** [libbf.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-418) · [Адаптер LMX: number.lm2:16330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16330)
 
-Источник: [libbf.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L416) · [libbf.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L418)
+Источник: [libbf.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-416) · [Адаптер LMX: number.lm2:16330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16330) · [libbf.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-418) · [Адаптер LMX: number.lm2:16330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16330)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3205,7 +3205,7 @@ number\real\libbf\bfdec_init(input_s input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3215,15 +3215,15 @@ static inline int bfdec_is_finite ( const bfdec_t * a )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_is_finite`](../number.lm2#L17493):**
+**Форма вызова [`bfdec_is_finite`](../number.lm2#L17712):**
 
 ```lm2
 number\real\libbf\bfdec_is_finite(input_a)
 ```
 
-**Реализация в заголовке:** [libbf.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-432)
+**Реализация в заголовке:** [libbf.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-432) · [Адаптер LMX: number.lm2:17707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17707)
 
-Источник: [libbf.h:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L432)
+Источник: [libbf.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-432) · [Адаптер LMX: number.lm2:17707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17707)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3235,7 +3235,7 @@ number\real\libbf\bfdec_is_finite(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3245,15 +3245,15 @@ static inline int bfdec_is_nan ( const bfdec_t * a )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_is_nan`](../number.lm2#L17498):**
+**Форма вызова [`bfdec_is_nan`](../number.lm2#L17717):**
 
 ```lm2
 number\real\libbf\bfdec_is_nan(input_a)
 ```
 
-**Реализация в заголовке:** [libbf.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-437)
+**Реализация в заголовке:** [libbf.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-437) · [Адаптер LMX: number.lm2:17707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17707)
 
-Источник: [libbf.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L437)
+Источник: [libbf.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-437) · [Адаптер LMX: number.lm2:17707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17707)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3265,7 +3265,7 @@ number\real\libbf\bfdec_is_nan(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3275,15 +3275,15 @@ static inline int bfdec_is_zero ( const bfdec_t * a )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_is_zero`](../number.lm2#L17503):**
+**Форма вызова [`bfdec_is_zero`](../number.lm2#L17722):**
 
 ```lm2
 number\real\libbf\bfdec_is_zero(input_a)
 ```
 
-**Реализация в заголовке:** [libbf.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-442)
+**Реализация в заголовке:** [libbf.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-442) · [Адаптер LMX: number.lm2:17707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17707)
 
-Источник: [libbf.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L442)
+Источник: [libbf.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-442) · [Адаптер LMX: number.lm2:17707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17707)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3296,7 +3296,7 @@ number\real\libbf\bfdec_is_zero(input_a)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 
 ```c
 static inline void bfdec_memcpy ( bfdec_t * r , const bfdec_t * a )
@@ -3304,15 +3304,15 @@ static inline void bfdec_memcpy ( bfdec_t * r , const bfdec_t * a )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bfdec_memcpy`](../number.lm2#L16905):**
+**Форма вызова [`bfdec_memcpy`](../number.lm2#L17122):**
 
 ```lm2
 number\real\libbf\bfdec_memcpy(input_r input_a)
 ```
 
-**Реализация в заголовке:** [libbf.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-447)
+**Реализация в заголовке:** [libbf.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-447) · [Адаптер LMX: number.lm2:17116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17116)
 
-Источник: [libbf.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L447)
+Источник: [libbf.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-447) · [Адаптер LMX: number.lm2:17116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17116)
 
 **По теме:** [DevDocs: memcpy (связанная операция C)](https://devdocs.io/c/string/byte/memcpy) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3333,15 +3333,15 @@ static inline void bfdec_move ( bfdec_t * r , bfdec_t * a )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bfdec_move`](../number.lm2#L17408):**
+**Форма вызова [`bfdec_move`](../number.lm2#L17627):**
 
 ```lm2
 number\real\libbf\bfdec_move(input_r input_a)
 ```
 
-**Реализация в заголовке:** [libbf.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-471)
+**Реализация в заголовке:** [libbf.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-471) · [Адаптер LMX: number.lm2:17621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17621)
 
-Источник: [libbf.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L471)
+Источник: [libbf.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-471) · [Адаптер LMX: number.lm2:17621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17621)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3354,8 +3354,8 @@ number\real\libbf\bfdec_move(input_r input_a)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 
@@ -3367,7 +3367,7 @@ int bfdec_mul ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t pre
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_mul`](../number.lm2#L16999):**
+**Форма вызова [`bfdec_mul`](../number.lm2#L17216):**
 
 ```lm2
 number\real\libbf\bfdec_mul(input_r input_a input_b input_prec input_flags)
@@ -3375,7 +3375,7 @@ number\real\libbf\bfdec_mul(input_r input_a input_b input_prec input_flags)
 
 **Реализация C:** [libbf.c:6723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6723)
 
-Источник: [libbf.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L506)
+Источник: [libbf.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-506) · [Адаптер LMX: number.lm2:17185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17185)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3388,7 +3388,7 @@ number\real\libbf\bfdec_mul(input_r input_a input_b input_prec input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 | `b1` | `int64_t` | Нативное целое слагаемое либо множитель операнда произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
@@ -3401,7 +3401,7 @@ int bfdec_mul_si ( bfdec_t * r , const bfdec_t * a , int64_t b1 , limb_t prec , 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_mul_si`](../number.lm2#L16932):**
+**Форма вызова [`bfdec_mul_si`](../number.lm2#L17149):**
 
 ```lm2
 number\real\libbf\bfdec_mul_si(input_r input_a input_b1 input_prec input_flags)
@@ -3409,7 +3409,7 @@ number\real\libbf\bfdec_mul_si(input_r input_a input_b1 input_prec input_flags)
 
 **Реализация C:** [libbf.c:6783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6783)
 
-Источник: [libbf.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L508)
+Источник: [libbf.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-508) · [Адаптер LMX: number.lm2:17127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17127)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3429,7 +3429,7 @@ static inline void bfdec_neg ( bfdec_t * r )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bfdec_neg`](../number.lm2#L17393):**
+**Форма вызова [`bfdec_neg`](../number.lm2#L17612):**
 
 ```lm2
 number\real\libbf\bfdec_neg(input_r)
@@ -3448,9 +3448,9 @@ if: hasItem
 
 Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
-**Реализация в заголовке:** [libbf.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-427)
+**Реализация в заголовке:** [libbf.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-427) · [Адаптер LMX: number.lm2:17603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17603)
 
-Источник: [libbf.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L427)
+Источник: [libbf.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-427) · [Адаптер LMX: number.lm2:17603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17603)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3476,7 +3476,7 @@ int bfdec_normalize_and_round ( bfdec_t * r , limb_t prec1 , bf_flags_t flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_normalize_and_round`](../number.lm2#L16829):**
+**Форма вызова [`bfdec_normalize_and_round`](../number.lm2#L17046):**
 
 ```lm2
 number\real\libbf\bfdec_normalize_and_round(input_r input_prec1 input_flags)
@@ -3484,7 +3484,7 @@ number\real\libbf\bfdec_normalize_and_round(input_r input_prec1 input_flags)
 
 **Реализация C:** [libbf.c:6509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6509)
 
-Источник: [libbf.c:6508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L6508) · [libbf.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L535)
+Источник: [libbf.c:6508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6508) · [libbf.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-535) · [Адаптер LMX: number.lm2:17036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17036)
 
 **По теме:** [DevDocs: round (связанная операция C)](https://devdocs.io/c/numeric/math/round) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3499,7 +3499,7 @@ number\real\libbf\bfdec_normalize_and_round(input_r input_prec1 input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 | `b` | `limb_t` | Беззнаковый целый показатель степени десятичного числа. † |
 
 **Тип результата LMX:** `int`.
@@ -3510,7 +3510,7 @@ int bfdec_pow_ui ( bfdec_t * r , const bfdec_t * a , limb_t b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_pow_ui`](../number.lm2#L16947):**
+**Форма вызова [`bfdec_pow_ui`](../number.lm2#L17164):**
 
 ```lm2
 number\real\libbf\bfdec_pow_ui(input_r input_a input_b)
@@ -3518,7 +3518,7 @@ number\real\libbf\bfdec_pow_ui(input_r input_a input_b)
 
 **Реализация C:** [libbf.c:7186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7186)
 
-Источник: [libbf.c:7185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L7185) · [libbf.h:520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L520)
+Источник: [libbf.c:7185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7185) · [libbf.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-520) · [Адаптер LMX: number.lm2:17154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17154)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Возведение в степень](https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D1%81%D1%82%D0%B5%D0%BF%D0%B5%D0%BD%D1%8C) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3532,8 +3532,8 @@ number\real\libbf\bfdec_pow_ui(input_r input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `str` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 
 ```c
 void bfdec_print_str ( const char * str , const bfdec_t * a )
@@ -3541,7 +3541,7 @@ void bfdec_print_str ( const char * str , const bfdec_t * a )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bfdec_print_str`](../number.lm2#L15933):**
+**Форма вызова [`bfdec_print_str`](../number.lm2#L16142):**
 
 ```lm2
 number\real\libbf\bfdec_print_str(input_str input_a)
@@ -3549,7 +3549,7 @@ number\real\libbf\bfdec_print_str(input_str input_a)
 
 **Реализация C:** [libbf.c:6252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6252)
 
-Источник: [libbf.c:6251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L6251) · [libbf.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L530)
+Источник: [libbf.c:6251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6251) · [libbf.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-530) · [Адаптер LMX: number.lm2:16135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16135)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3562,8 +3562,8 @@ number\real\libbf\bfdec_print_str(input_str input_a)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 | `rnd_mode` | `int` | Режим округления числового результата. † |
@@ -3576,7 +3576,7 @@ int bfdec_rem ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t pre
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_rem`](../number.lm2#L17028):**
+**Форма вызова [`bfdec_rem`](../number.lm2#L17245):**
 
 ```lm2
 number\real\libbf\bfdec_rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -3584,7 +3584,7 @@ number\real\libbf\bfdec_rem(input_r input_a input_b input_prec input_flags input
 
 **Реализация C:** [libbf.c:7036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7036)
 
-Источник: [libbf.h:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L514)
+Источник: [libbf.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-514) · [Адаптер LMX: number.lm2:17230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17230)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3607,15 +3607,15 @@ static inline int bfdec_resize ( bfdec_t * r , limb_t len )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_resize`](../number.lm2#L16814):**
+**Форма вызова [`bfdec_resize`](../number.lm2#L17031):**
 
 ```lm2
 number\real\libbf\bfdec_resize(input_r input_len)
 ```
 
-**Реализация в заголовке:** [libbf.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-531)
+**Реализация в заголовке:** [libbf.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-531) · [Адаптер LMX: number.lm2:17024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17024)
 
-Источник: [libbf.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L531)
+Источник: [libbf.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-531) · [Адаптер LMX: number.lm2:17024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17024)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3640,7 +3640,7 @@ int bfdec_rint ( bfdec_t * r , int rnd_mode )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_rint`](../number.lm2#L16790):**
+**Форма вызова [`bfdec_rint`](../number.lm2#L17007):**
 
 ```lm2
 number\real\libbf\bfdec_rint(input_r input_rnd_mode)
@@ -3648,7 +3648,7 @@ number\real\libbf\bfdec_rint(input_r input_rnd_mode)
 
 **Реализация C:** [libbf.c:7049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7049)
 
-Источник: [libbf.c:7048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L7048) · [libbf.h:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L516)
+Источник: [libbf.c:7048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7048) · [libbf.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-516) · [Адаптер LMX: number.lm2:16999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16999)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3674,7 +3674,7 @@ int bfdec_round ( bfdec_t * r , limb_t prec , bf_flags_t flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_round`](../number.lm2#L16843):**
+**Форма вызова [`bfdec_round`](../number.lm2#L17060):**
 
 ```lm2
 number\real\libbf\bfdec_round(input_r input_prec input_flags)
@@ -3682,7 +3682,7 @@ number\real\libbf\bfdec_round(input_r input_prec input_flags)
 
 **Реализация C:** [libbf.c:6501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6501)
 
-Источник: [libbf.c:6500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L6500) · [libbf.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L518)
+Источник: [libbf.c:6500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6500) · [libbf.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-518) · [Адаптер LMX: number.lm2:17050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17050)
 
 **По теме:** [DevDocs: round (связанная операция C)](https://devdocs.io/c/numeric/math/round) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3695,7 +3695,7 @@ number\real\libbf\bfdec_round(input_r input_prec input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3705,15 +3705,15 @@ static inline int bfdec_set ( bfdec_t * r , const bfdec_t * a )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_set`](../number.lm2#L16895):**
+**Форма вызова [`bfdec_set`](../number.lm2#L17112):**
 
 ```lm2
 number\real\libbf\bfdec_set(input_r input_a)
 ```
 
-**Реализация в заголовке:** [libbf.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-467)
+**Реализация в заголовке:** [libbf.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-467) · [Адаптер LMX: number.lm2:17105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17105)
 
-Источник: [libbf.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L467)
+Источник: [libbf.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-467) · [Адаптер LMX: number.lm2:17105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17105)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3734,15 +3734,15 @@ static inline void bfdec_set_inf ( bfdec_t * r , int is_neg )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bfdec_set_inf`](../number.lm2#L16772):**
+**Форма вызова [`bfdec_set_inf`](../number.lm2#L16989):**
 
 ```lm2
 number\real\libbf\bfdec_set_inf(input_r input_is_neg)
 ```
 
-**Реализация в заголовке:** [libbf.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-463)
+**Реализация в заголовке:** [libbf.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-463) · [Адаптер LMX: number.lm2:16983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16983)
 
-Источник: [libbf.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L463)
+Источник: [libbf.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-463) · [Адаптер LMX: number.lm2:16983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16983)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3762,15 +3762,15 @@ static inline void bfdec_set_nan ( bfdec_t * r )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bfdec_set_nan`](../number.lm2#L17398):**
+**Форма вызова [`bfdec_set_nan`](../number.lm2#L17617):**
 
 ```lm2
 number\real\libbf\bfdec_set_nan(input_r)
 ```
 
-**Реализация в заголовке:** [libbf.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-455)
+**Реализация в заголовке:** [libbf.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-455) · [Адаптер LMX: number.lm2:17603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17603)
 
-Источник: [libbf.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L455)
+Источник: [libbf.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-455) · [Адаптер LMX: number.lm2:17603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17603)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3793,7 +3793,7 @@ int bfdec_set_si ( bfdec_t * r , int64_t a )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_set_si`](../number.lm2#L16802):**
+**Форма вызова [`bfdec_set_si`](../number.lm2#L17019):**
 
 ```lm2
 number\real\libbf\bfdec_set_si(input_r input_a)
@@ -3801,7 +3801,7 @@ number\real\libbf\bfdec_set_si(input_r input_a)
 
 **Реализация C:** [libbf.c:6570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6570)
 
-Источник: [libbf.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L453)
+Источник: [libbf.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-453) · [Адаптер LMX: number.lm2:17012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17012)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3824,7 +3824,7 @@ int bfdec_set_ui ( bfdec_t * r , uint64_t a )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_set_ui`](../number.lm2#L17040):**
+**Форма вызова [`bfdec_set_ui`](../number.lm2#L17257):**
 
 ```lm2
 number\real\libbf\bfdec_set_ui(input_r input_a)
@@ -3832,7 +3832,7 @@ number\real\libbf\bfdec_set_ui(input_r input_a)
 
 **Реализация C:** [libbf.c:6538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6538)
 
-Источник: [libbf.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L452)
+Источник: [libbf.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-452) · [Адаптер LMX: number.lm2:17250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17250)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3853,15 +3853,15 @@ static inline void bfdec_set_zero ( bfdec_t * r , int is_neg )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`bfdec_set_zero`](../number.lm2#L16778):**
+**Форма вызова [`bfdec_set_zero`](../number.lm2#L16995):**
 
 ```lm2
 number\real\libbf\bfdec_set_zero(input_r input_is_neg)
 ```
 
-**Реализация в заголовке:** [libbf.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-459)
+**Реализация в заголовке:** [libbf.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-459) · [Адаптер LMX: number.lm2:16983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16983)
 
-Источник: [libbf.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L459)
+Источник: [libbf.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-459) · [Адаптер LMX: number.lm2:16983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16983)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3874,7 +3874,7 @@ number\real\libbf\bfdec_set_zero(input_r input_is_neg)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 
@@ -3886,7 +3886,7 @@ int bfdec_sqrt ( bfdec_t * r , const bfdec_t * a , limb_t prec , bf_flags_t flag
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_sqrt`](../number.lm2#L16963):**
+**Форма вызова [`bfdec_sqrt`](../number.lm2#L17180):**
 
 ```lm2
 number\real\libbf\bfdec_sqrt(input_r input_a input_prec input_flags)
@@ -3894,7 +3894,7 @@ number\real\libbf\bfdec_sqrt(input_r input_a input_prec input_flags)
 
 **Реализация C:** [libbf.c:7054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7054)
 
-Источник: [libbf.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L517)
+Источник: [libbf.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-517) · [Адаптер LMX: number.lm2:17169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17169)
 
 **По теме:** [DevDocs: sqrt (связанная операция C)](https://devdocs.io/c/numeric/math/sqrt) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3907,8 +3907,8 @@ number\real\libbf\bfdec_sqrt(input_r input_a input_prec input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
-| `b` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `b` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 
@@ -3920,7 +3920,7 @@ int bfdec_sub ( bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t pre
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_sub`](../number.lm2#L17008):**
+**Форма вызова [`bfdec_sub`](../number.lm2#L17225):**
 
 ```lm2
 number\real\libbf\bfdec_sub(input_r input_a input_b input_prec input_flags)
@@ -3928,7 +3928,7 @@ number\real\libbf\bfdec_sub(input_r input_a input_b input_prec input_flags)
 
 **Реализация C:** [libbf.c:6716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6716)
 
-Источник: [libbf.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L502)
+Источник: [libbf.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-502) · [Адаптер LMX: number.lm2:17185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17185)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3943,7 +3943,7 @@ number\real\libbf\bfdec_sub(input_r input_a input_b input_prec input_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `r` | `@bf_t` | Двоичное число с плавающей точкой произвольной точности. † |
-| `a` | `@const_bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
+| `a` | `const: @bfdec_t` | Десятичное число с плавающей точкой произвольной точности. † |
 | `prec` | `limb_t` | Требуемая арифметическая точность операции. † |
 | `flags` | `bf_flags_t` | Режим округления и ограничения показателя или представления, кодированные в bf_flags_t. † |
 
@@ -3955,7 +3955,7 @@ int bfdec_to_f ( bf_t * r , const bfdec_t * a , limb_t prec , bf_flags_t flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`bfdec_to_f`](../number.lm2#L16690):**
+**Форма вызова [`bfdec_to_f`](../number.lm2#L16905):**
 
 ```lm2
 number\real\libbf\bfdec_to_f(input_r input_a input_prec input_flags)
@@ -3963,7 +3963,7 @@ number\real\libbf\bfdec_to_f(input_r input_a input_prec input_flags)
 
 **Реализация C:** [libbf.c:7217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7217)
 
-Источник: [libbf.c:7216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L7216) · [libbf.h:525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L525)
+Источник: [libbf.c:7216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-7216) · [libbf.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-525) · [Адаптер LMX: number.lm2:16893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16893)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -3987,15 +3987,15 @@ static inline int clamp_int ( int val , int min_val , int max_val )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`clamp_int`](../number.lm2#L15874):**
+**Форма вызова [`clamp_int`](../number.lm2#L16083):**
 
 ```lm2
 number\real\libbf\clamp_int(input_val input_min_val input_max_val)
 ```
 
-**Реализация в заголовке:** [cutils.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-77)
+**Реализация в заголовке:** [cutils.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-77) · [Адаптер LMX: number.lm2:16074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16074)
 
-Источник: [cutils.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L77)
+Источник: [cutils.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-77) · [Адаптер LMX: number.lm2:16074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16074)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4019,7 +4019,7 @@ static inline int clz32 ( unsigned int a )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`clz32`](../number.lm2#L17583):**
+**Форма вызова [`clz32`](../number.lm2#L17802):**
 
 ```lm2
 number\real\libbf\clz32(input_a)
@@ -4037,9 +4037,9 @@ int: digits 32 - number\real\libbf\clz32(value)
 
 Запись 100101 занимает шесть разрядов.
 
-**Реализация в заголовке:** [cutils.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-88)
+**Реализация в заголовке:** [cutils.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-88) · [Адаптер LMX: number.lm2:17796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17796)
 
-Источник: [cutils.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L87) · [cutils.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L88)
+Источник: [cutils.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-87) · [Адаптер LMX: number.lm2:17796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17796) · [cutils.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-88) · [Адаптер LMX: number.lm2:17796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17796)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4063,15 +4063,15 @@ static inline int clz64 ( uint64_t a )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`clz64`](../number.lm2#L17600):**
+**Форма вызова [`clz64`](../number.lm2#L17819):**
 
 ```lm2
 number\real\libbf\clz64(input_a)
 ```
 
-**Реализация в заголовке:** [cutils.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-94)
+**Реализация в заголовке:** [cutils.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-94) · [Адаптер LMX: number.lm2:17813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17813)
 
-Источник: [cutils.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L93) · [cutils.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L94)
+Источник: [cutils.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-93) · [Адаптер LMX: number.lm2:17813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17813) · [cutils.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-94) · [Адаптер LMX: number.lm2:17813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17813)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4095,15 +4095,15 @@ static inline int ctz32 ( unsigned int a )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ctz32`](../number.lm2#L17589):**
+**Форма вызова [`ctz32`](../number.lm2#L17808):**
 
 ```lm2
 number\real\libbf\ctz32(input_a)
 ```
 
-**Реализация в заголовке:** [cutils.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-100)
+**Реализация в заголовке:** [cutils.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-100) · [Адаптер LMX: number.lm2:17796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17796)
 
-Источник: [cutils.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L99) · [cutils.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L100)
+Источник: [cutils.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-99) · [Адаптер LMX: number.lm2:17796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17796) · [cutils.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-100) · [Адаптер LMX: number.lm2:17796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17796)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4127,15 +4127,15 @@ static inline int ctz64 ( uint64_t a )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ctz64`](../number.lm2#L17606):**
+**Форма вызова [`ctz64`](../number.lm2#L17825):**
 
 ```lm2
 number\real\libbf\ctz64(input_a)
 ```
 
-**Реализация в заголовке:** [cutils.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-106)
+**Реализация в заголовке:** [cutils.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-106) · [Адаптер LMX: number.lm2:17813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17813)
 
-Источник: [cutils.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L105) · [cutils.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L106)
+Источник: [cutils.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-105) · [Адаптер LMX: number.lm2:17813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17813) · [cutils.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-106) · [Адаптер LMX: number.lm2:17813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17813)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4157,15 +4157,15 @@ static inline BOOL dbuf_error ( DynBuf * s )
 
 **Нативный результат:** `BOOL`.
 
-**Форма вызова [`dbuf_error`](../number.lm2#L17321):**
+**Форма вызова [`dbuf_error`](../number.lm2#L17540):**
 
 ```lm2
 number\real\libbf\dbuf_error(input_s)
 ```
 
-**Реализация в заголовке:** [cutils.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-168)
+**Реализация в заголовке:** [cutils.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-168) · [Адаптер LMX: number.lm2:17535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17535)
 
-Источник: [cutils.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L168)
+Источник: [cutils.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-168) · [Адаптер LMX: number.lm2:17535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17535)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4185,7 +4185,7 @@ void dbuf_free ( DynBuf * s )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dbuf_free`](../number.lm2#L17329):**
+**Форма вызова [`dbuf_free`](../number.lm2#L17548):**
 
 ```lm2
 number\real\libbf\dbuf_free(input_s)
@@ -4193,7 +4193,7 @@ number\real\libbf\dbuf_free(input_s)
 
 **Реализация C:** [cutils.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-240)
 
-Источник: [cutils.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L167)
+Источник: [cutils.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-167) · [Адаптер LMX: number.lm2:17544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17544)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4213,7 +4213,7 @@ void dbuf_init ( DynBuf * s )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dbuf_init`](../number.lm2#L17334):**
+**Форма вызова [`dbuf_init`](../number.lm2#L17553):**
 
 ```lm2
 number\real\libbf\dbuf_init(input_s)
@@ -4221,7 +4221,7 @@ number\real\libbf\dbuf_init(input_s)
 
 **Реализация C:** [cutils.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-155)
 
-Источник: [cutils.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L150)
+Источник: [cutils.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-150) · [Адаптер LMX: number.lm2:17544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17544)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4243,7 +4243,7 @@ void dbuf_init2 ( DynBuf * s , void * opaque , DynBufReallocFunc * realloc_func 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dbuf_init2`](../number.lm2#L16001):**
+**Форма вызова [`dbuf_init2`](../number.lm2#L16210):**
 
 ```lm2
 number\real\libbf\dbuf_init2(input_s input_opaque input_realloc_func)
@@ -4251,7 +4251,7 @@ number\real\libbf\dbuf_init2(input_s input_opaque input_realloc_func)
 
 **Реализация C:** [cutils.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-143)
 
-Источник: [cutils.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L151)
+Источник: [cutils.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-151) · [Адаптер LMX: number.lm2:16202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16202)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4264,7 +4264,7 @@ number\real\libbf\dbuf_init2(input_s input_opaque input_realloc_func)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `@DynBuf` | Расширяемый байтовый буфер и состояние выделенной для него памяти. † |
-| `fmt` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
+| `fmt` | `const: @char` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -4279,7 +4279,7 @@ int __attribute__ ( ( format ( printf , 2 , 3 ) ) ) dbuf_printf ( DynBuf * s , c
 
 **Реализация C:** [cutils.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-215)
 
-Источник: [cutils.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L165)
+Источник: [cutils.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-165) · [Описание LMX: numeric_extra_libbf.lmx:183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libbf.lmx&lang=ru#line-183)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4292,7 +4292,7 @@ int __attribute__ ( ( format ( printf , 2 , 3 ) ) ) dbuf_printf ( DynBuf * s , c
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `@DynBuf` | Расширяемый байтовый буфер и состояние выделенной для него памяти. † |
-| `data` | `const_uint8_t_ptr` | Исходные байты для добавления либо записи в динамический буфер. † |
+| `data` | `const: @uint8_t` | Исходные байты для добавления либо записи в динамический буфер. † |
 | `len` | `size_t` | Число исходных байтов для копирования в динамический буфер. † |
 
 **Тип результата LMX:** `int`.
@@ -4303,7 +4303,7 @@ int dbuf_put ( DynBuf * s , const uint8_t * data , size_t len )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`dbuf_put`](../number.lm2#L15988):**
+**Форма вызова [`dbuf_put`](../number.lm2#L16197):**
 
 ```lm2
 number\real\libbf\dbuf_put(input_s input_data input_len)
@@ -4311,7 +4311,7 @@ number\real\libbf\dbuf_put(input_s input_data input_len)
 
 **Реализация C:** [cutils.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-194)
 
-Источник: [cutils.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L154)
+Источник: [cutils.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-154) · [Адаптер LMX: number.lm2:16188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16188)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4334,15 +4334,15 @@ static inline int dbuf_put_u16 ( DynBuf * s , uint16_t val )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`dbuf_put_u16`](../number.lm2#L16042):**
+**Форма вызова [`dbuf_put_u16`](../number.lm2#L16251):**
 
 ```lm2
 number\real\libbf\dbuf_put_u16(input_s input_val)
 ```
 
-**Реализация в заголовке:** [cutils.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-161)
+**Реализация в заголовке:** [cutils.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-161) · [Адаптер LMX: number.lm2:16244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16244)
 
-Источник: [cutils.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L161)
+Источник: [cutils.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-161) · [Адаптер LMX: number.lm2:16244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16244)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4365,15 +4365,15 @@ static inline int dbuf_put_u32 ( DynBuf * s , uint32_t val )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`dbuf_put_u32`](../number.lm2#L16054):**
+**Форма вызова [`dbuf_put_u32`](../number.lm2#L16263):**
 
 ```lm2
 number\real\libbf\dbuf_put_u32(input_s input_val)
 ```
 
-**Реализация в заголовке:** [cutils.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-157)
+**Реализация в заголовке:** [cutils.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-157) · [Адаптер LMX: number.lm2:16256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16256)
 
-Источник: [cutils.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L157)
+Источник: [cutils.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-157) · [Адаптер LMX: number.lm2:16256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16256)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4396,7 +4396,7 @@ int dbuf_putc ( DynBuf * s , uint8_t c )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`dbuf_putc`](../number.lm2#L16066):**
+**Форма вызова [`dbuf_putc`](../number.lm2#L16275):**
 
 ```lm2
 number\real\libbf\dbuf_putc(input_s input_c)
@@ -4404,7 +4404,7 @@ number\real\libbf\dbuf_putc(input_s input_c)
 
 **Реализация C:** [cutils.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-205)
 
-Источник: [cutils.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L155)
+Источник: [cutils.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-155) · [Адаптер LMX: number.lm2:16268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16268)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4417,7 +4417,7 @@ number\real\libbf\dbuf_putc(input_s input_c)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `@DynBuf` | Расширяемый байтовый буфер и состояние выделенной для него памяти. † |
-| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `str` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4427,7 +4427,7 @@ int dbuf_putstr ( DynBuf * s , const char * str )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`dbuf_putstr`](../number.lm2#L15974):**
+**Форма вызова [`dbuf_putstr`](../number.lm2#L16183):**
 
 ```lm2
 number\real\libbf\dbuf_putstr(input_s input_str)
@@ -4435,7 +4435,7 @@ number\real\libbf\dbuf_putstr(input_s input_str)
 
 **Реализация C:** [cutils.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-210)
 
-Источник: [cutils.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L156)
+Источник: [cutils.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-156) · [Адаптер LMX: number.lm2:16176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16176)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4460,7 +4460,7 @@ int dbuf_realloc ( DynBuf * s , size_t new_size )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`dbuf_realloc`](../number.lm2#L16014):**
+**Форма вызова [`dbuf_realloc`](../number.lm2#L16223):**
 
 ```lm2
 number\real\libbf\dbuf_realloc(input_s input_new_size)
@@ -4468,7 +4468,7 @@ number\real\libbf\dbuf_realloc(input_s input_new_size)
 
 **Реализация C:** [cutils.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-161)
 
-Источник: [cutils.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.c#L160) · [cutils.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L152)
+Источник: [cutils.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-160) · [cutils.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-152) · [Адаптер LMX: number.lm2:16215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16215)
 
 **По теме:** [DevDocs: realloc (связанная операция C)](https://devdocs.io/c/memory/realloc) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4482,7 +4482,7 @@ number\real\libbf\dbuf_realloc(input_s input_new_size)
 |---|---|---|
 | `s` | `@DynBuf` | Расширяемый байтовый буфер и состояние выделенной для него памяти. † |
 | `offset` | `size_t` | Байтовое смещение в выходном динамическом буфере. † |
-| `data` | `const_uint8_t_ptr` | Исходные байты для добавления либо записи в динамический буфер. † |
+| `data` | `const: @uint8_t` | Исходные байты для добавления либо записи в динамический буфер. † |
 | `len` | `size_t` | Число исходных байтов для копирования в динамический буфер. † |
 
 **Тип результата LMX:** `int`.
@@ -4493,7 +4493,7 @@ int dbuf_write ( DynBuf * s , size_t offset , const uint8_t * data , size_t len 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`dbuf_write`](../number.lm2#L16030):**
+**Форма вызова [`dbuf_write`](../number.lm2#L16239):**
 
 ```lm2
 number\real\libbf\dbuf_write(input_s input_offset input_data input_len)
@@ -4501,7 +4501,7 @@ number\real\libbf\dbuf_write(input_s input_offset input_data input_len)
 
 **Реализация C:** [cutils.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-182)
 
-Источник: [cutils.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L153)
+Источник: [cutils.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-153) · [Адаптер LMX: number.lm2:16228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16228)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4513,7 +4513,7 @@ number\real\libbf\dbuf_write(input_s input_offset input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `const_uint8_t_ptr` | Входная байтовая память для загрузки целого заданной ширины. † |
+| `tab` | `const: @uint8_t` | Входная байтовая память для загрузки целого заданной ширины. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -4523,15 +4523,15 @@ static inline uint32_t get_u16 ( const uint8_t * tab )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`get_u16`](../number.lm2#L15829):**
+**Форма вызова [`get_u16`](../number.lm2#L16038):**
 
 ```lm2
 number\real\libbf\get_u16(input_tab)
 ```
 
-**Реализация в заголовке:** [cutils.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-129)
+**Реализация в заголовке:** [cutils.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-129) · [Адаптер LMX: number.lm2:16033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16033)
 
-Источник: [cutils.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L129)
+Источник: [cutils.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-129) · [Адаптер LMX: number.lm2:16033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16033)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4543,7 +4543,7 @@ number\real\libbf\get_u16(input_tab)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `const_uint8_t_ptr` | Входная байтовая память для загрузки целого заданной ширины. † |
+| `tab` | `const: @uint8_t` | Входная байтовая память для загрузки целого заданной ширины. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -4553,15 +4553,15 @@ static inline uint32_t get_u32 ( const uint8_t * tab )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`get_u32`](../number.lm2#L15834):**
+**Форма вызова [`get_u32`](../number.lm2#L16043):**
 
 ```lm2
 number\real\libbf\get_u32(input_tab)
 ```
 
-**Реализация в заголовке:** [cutils.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-119)
+**Реализация в заголовке:** [cutils.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-119) · [Адаптер LMX: number.lm2:16033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16033)
 
-Источник: [cutils.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L119)
+Источник: [cutils.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-119) · [Адаптер LMX: number.lm2:16033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16033)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4584,15 +4584,15 @@ static inline int max_int ( int a , int b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`max_int`](../number.lm2#L15846):**
+**Форма вызова [`max_int`](../number.lm2#L16055):**
 
 ```lm2
 number\real\libbf\max_int(input_a input_b)
 ```
 
-**Реализация в заголовке:** [cutils.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-61)
+**Реализация в заголовке:** [cutils.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-61) · [Адаптер LMX: number.lm2:16048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16048)
 
-Источник: [cutils.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L61)
+Источник: [cutils.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-61) · [Адаптер LMX: number.lm2:16048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16048)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4615,15 +4615,15 @@ static inline int min_int ( int a , int b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`min_int`](../number.lm2#L15852):**
+**Форма вызова [`min_int`](../number.lm2#L16061):**
 
 ```lm2
 number\real\libbf\min_int(input_a input_b)
 ```
 
-**Реализация в заголовке:** [cutils.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-69)
+**Реализация в заголовке:** [cutils.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-69) · [Адаптер LMX: number.lm2:16048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16048)
 
-Источник: [cutils.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L69)
+Источник: [cutils.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-69) · [Адаптер LMX: number.lm2:16048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16048)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4636,8 +4636,8 @@ number\real\libbf\min_int(input_a input_b)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `res` | `@limb_t` | Выходная сумма op1, op2 и входного переноса из n машинных разрядов; итоговый перенос возвращается отдельно. † |
-| `op1` | `@const_limb_t` | Входное беззнаковое слагаемое из n машинных разрядов от младшего к старшему. † |
-| `op2` | `@const_limb_t` | Входное беззнаковое слагаемое из n машинных разрядов от младшего к старшему. † |
+| `op1` | `const: @limb_t` | Входное беззнаковое слагаемое из n машинных разрядов от младшего к старшему. † |
+| `op2` | `const: @limb_t` | Входное беззнаковое слагаемое из n машинных разрядов от младшего к старшему. † |
 | `n` | `limb_t` | Число машинных разрядов в массиве операнда. † |
 | `carry` | `limb_t` | Входной перенос, прибавляемый к младшему разряду суммы. † |
 
@@ -4649,7 +4649,7 @@ limb_t mp_add ( limb_t * res , const limb_t * op1 , const limb_t * op2 , limb_t 
 
 **Нативный результат:** `limb_t`.
 
-**Форма вызова [`mp_add`](../number.lm2#L17188):**
+**Форма вызова [`mp_add`](../number.lm2#L17405):**
 
 ```lm2
 number\real\libbf\mp_add(input_res input_op1 input_op2 input_n input_carry)
@@ -4657,7 +4657,7 @@ number\real\libbf\mp_add(input_res input_op1 input_op2 input_n input_carry)
 
 **Реализация C:** [libbf.c:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1042)
 
-Источник: [libbf.h:393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L393)
+Источник: [libbf.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-393) · [Адаптер LMX: number.lm2:17392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17392)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4681,7 +4681,7 @@ limb_t mp_add_ui ( limb_t * tab , limb_t b , size_t n )
 
 **Нативный результат:** `limb_t`.
 
-**Форма вызова [`mp_add_ui`](../number.lm2#L17170):**
+**Форма вызова [`mp_add_ui`](../number.lm2#L17387):**
 
 ```lm2
 number\real\libbf\mp_add_ui(input_tab input_b input_n)
@@ -4689,7 +4689,7 @@ number\real\libbf\mp_add_ui(input_tab input_b input_n)
 
 **Реализация C:** [libbf.c:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1060)
 
-Источник: [libbf.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L395)
+Источник: [libbf.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-395) · [Адаптер LMX: number.lm2:17378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17378)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4705,9 +4705,9 @@ XXX: измените API, чтобы можно было распределит
 |---|---|---|
 | `s` | `@bf_context_t` | Контекст арифметики LibBF с выделением памяти и общим состоянием вычислений. † |
 | `result` | `@limb_t` | Место результата умножения для op1_size + op2_size машинных разрядов. † |
-| `op1` | `@const_limb_t` | Входной многословный беззнаковый множитель; длина задаётся соответствующим op1_size или op2_size. † |
+| `op1` | `const: @limb_t` | Входной многословный беззнаковый множитель; длина задаётся соответствующим op1_size или op2_size. † |
 | `op1_size` | `limb_t` | Длина или размер данных, на которые ссылается `op1`. † |
-| `op2` | `@const_limb_t` | Входной многословный беззнаковый множитель; длина задаётся соответствующим op1_size или op2_size. † |
+| `op2` | `const: @limb_t` | Входной многословный беззнаковый множитель; длина задаётся соответствующим op1_size или op2_size. † |
 | `op2_size` | `limb_t` | Длина или размер данных, на которые ссылается `op2`. † |
 
 **Тип результата LMX:** `int`.
@@ -4718,7 +4718,7 @@ int mp_mul ( bf_context_t * s , limb_t * result , const limb_t * op1 , limb_t op
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mp_mul`](../number.lm2#L16166):**
+**Форма вызова [`mp_mul`](../number.lm2#L16379):**
 
 ```lm2
 number\real\libbf\mp_mul(input_s input_result input_op1 input_op1_size input_op2 input_op2_size)
@@ -4726,7 +4726,7 @@ number\real\libbf\mp_mul(input_s input_result input_op1 input_op1_size input_op2
 
 **Реализация C:** [libbf.c:1194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1194)
 
-Источник: [libbf.c:1193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1193) · [libbf.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L390)
+Источник: [libbf.c:1193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1193) · [libbf.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-390) · [Адаптер LMX: number.lm2:16361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16361)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4740,8 +4740,8 @@ number\real\libbf\mp_mul(input_s input_result input_op1 input_op1_size input_op2
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `tab` | `@const_limb_t` | Входное многословное целое для шестнадцатеричной печати; в памяти младшие разряды идут первыми. † |
+| `str` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `tab` | `const: @limb_t` | Входное многословное целое для шестнадцатеричной печати; в памяти младшие разряды идут первыми. † |
 | `n` | `limb_t` | Число машинных разрядов в массиве операнда. † |
 
 ```c
@@ -4750,7 +4750,7 @@ void mp_print_str ( const char * str , const limb_t * tab , limb_t n )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mp_print_str`](../number.lm2#L15947):**
+**Форма вызова [`mp_print_str`](../number.lm2#L16156):**
 
 ```lm2
 number\real\libbf\mp_print_str(input_str input_tab input_n)
@@ -4758,7 +4758,7 @@ number\real\libbf\mp_print_str(input_str input_tab input_n)
 
 **Реализация C:** [libbf.c:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-703)
 
-Источник: [libbf.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L381) · [libbf.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L382)
+Источник: [libbf.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-381) · [Адаптер LMX: number.lm2:16147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16147) · [libbf.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-382) · [Адаптер LMX: number.lm2:16147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16147)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4774,7 +4774,7 @@ number\real\libbf\mp_print_str(input_str input_tab input_n)
 |---|---|---|
 | `s` | `@bf_context_t` | Контекст арифметики LibBF с выделением памяти и общим состоянием вычислений. † |
 | `tabr` | `@limb_t` | Выходное приближение масштабированного обратного числа из n+1 разрядов для алгоритма многословного деления. † |
-| `taba` | `@const_limb_t` | Нормализованный делитель из n разрядов со старшим разрядом не меньше половины основания машинного разряда. † |
+| `taba` | `const: @limb_t` | Нормализованный делитель из n разрядов со старшим разрядом не меньше половины основания машинного разряда. † |
 | `n` | `limb_t` | Число машинных разрядов в массиве операнда. † |
 
 **Тип результата LMX:** `int`.
@@ -4785,7 +4785,7 @@ int mp_recip ( bf_context_t * s , limb_t * tabr , const limb_t * taba , limb_t n
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mp_recip`](../number.lm2#L16145):**
+**Форма вызова [`mp_recip`](../number.lm2#L16356):**
 
 ```lm2
 number\real\libbf\mp_recip(input_s input_tabr input_taba input_n)
@@ -4800,7 +4800,7 @@ number\real\libbf\mp_recip(input_s input_tabr input_taba input_n)
 
 **Реализация C:** [libbf.c:1367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1367)
 
-Источник: [libbf.c:1362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1362) · [libbf.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L397)
+Источник: [libbf.c:1362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1362) · [libbf.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-397) · [Адаптер LMX: number.lm2:16342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16342)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4827,7 +4827,7 @@ int mp_sqrtrem ( bf_context_t * s , limb_t * tabs , limb_t * taba , limb_t n )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mp_sqrtrem`](../number.lm2#L16183):**
+**Форма вызова [`mp_sqrtrem`](../number.lm2#L16397):**
 
 ```lm2
 number\real\libbf\mp_sqrtrem(input_s input_tabs input_taba input_n)
@@ -4835,7 +4835,7 @@ number\real\libbf\mp_sqrtrem(input_s input_tabs input_taba input_n)
 
 **Реализация C:** [libbf.c:2069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2069)
 
-Источник: [libbf.c:2067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2067) · [libbf.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L396)
+Источник: [libbf.c:2067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2067) · [libbf.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=ru#line-396) · [Адаптер LMX: number.lm2:16384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16384)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4851,7 +4851,7 @@ strcat и обрезать.
 |---|---|---|
 | `buf` | `@char` | Строковый буфер для ограниченного копирования либо конкатенации. † |
 | `buf_size` | `int` | Длина или размер данных, на которые ссылается `buf`. † |
-| `s` | `const_char_ptr` | Завершённая нулём строка для добавления к результату. † |
+| `s` | `const: @char` | Завершённая нулём строка для добавления к результату. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -4861,7 +4861,7 @@ char * pstrcat ( char * buf , int buf_size , const char * s )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`pstrcat`](../number.lm2#L17055):**
+**Форма вызова [`pstrcat`](../number.lm2#L17272):**
 
 ```lm2
 number\real\libbf\pstrcat(input_buf input_buf_size input_s)
@@ -4869,7 +4869,7 @@ number\real\libbf\pstrcat(input_buf input_buf_size input_s)
 
 **Реализация C:** [cutils.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-48)
 
-Источник: [cutils.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.c#L47) · [cutils.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L58)
+Источник: [cutils.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-47) · [cutils.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-58) · [Адаптер LMX: number.lm2:17262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17262)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4883,7 +4883,7 @@ number\real\libbf\pstrcat(input_buf input_buf_size input_s)
 |---|---|---|
 | `buf` | `@char` | Строковый буфер для ограниченного копирования либо конкатенации. † |
 | `buf_size` | `int` | Длина или размер данных, на которые ссылается `buf`. † |
-| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `str` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 ```c
 void pstrcpy ( char * buf , int buf_size , const char * str )
@@ -4891,7 +4891,7 @@ void pstrcpy ( char * buf , int buf_size , const char * str )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`pstrcpy`](../number.lm2#L17067):**
+**Форма вызова [`pstrcpy`](../number.lm2#L17284):**
 
 ```lm2
 number\real\libbf\pstrcpy(input_buf input_buf_size input_str)
@@ -4899,7 +4899,7 @@ number\real\libbf\pstrcpy(input_buf input_buf_size input_str)
 
 **Реализация C:** [cutils.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-30)
 
-Источник: [cutils.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L57)
+Источник: [cutils.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-57) · [Адаптер LMX: number.lm2:17276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17276)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4920,15 +4920,15 @@ static inline void put_u16 ( uint8_t * tab , uint16_t val )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`put_u16`](../number.lm2#L17282):**
+**Форма вызова [`put_u16`](../number.lm2#L17501):**
 
 ```lm2
 number\real\libbf\put_u16(input_tab input_val)
 ```
 
-**Реализация в заголовке:** [cutils.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-134)
+**Реализация в заголовке:** [cutils.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-134) · [Адаптер LMX: number.lm2:17495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17495)
 
-Источник: [cutils.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L134)
+Источник: [cutils.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-134) · [Адаптер LMX: number.lm2:17495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17495)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4949,15 +4949,15 @@ static inline void put_u32 ( uint8_t * tab , uint32_t val )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`put_u32`](../number.lm2#L17293):**
+**Форма вызова [`put_u32`](../number.lm2#L17512):**
 
 ```lm2
 number\real\libbf\put_u32(input_tab input_val)
 ```
 
-**Реализация в заголовке:** [cutils.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-124)
+**Реализация в заголовке:** [cutils.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-124) · [Адаптер LMX: number.lm2:17506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17506)
 
-Источник: [cutils.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L124)
+Источник: [cutils.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-124) · [Адаптер LMX: number.lm2:17506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17506)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -4969,9 +4969,9 @@ number\real\libbf\put_u32(input_tab input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `val` | `const_char_ptr` | Строка-префикс для проверки начала входной строки. † |
-| `ptr` | `const_char_ptr_ptr` | Место для указателя сразу после совпавшего префикса. † |
+| `str` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `val` | `const: @char` | Строка-префикс для проверки начала входной строки. † |
+| `ptr` | `const: @@char` | Место для указателя сразу после совпавшего префикса. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4981,7 +4981,7 @@ int strstart ( const char * str , const char * val , const char * * ptr )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`strstart`](../number.lm2#L15909):**
+**Форма вызова [`strstart`](../number.lm2#L16118):**
 
 ```lm2
 number\real\libbf\strstart(input_str input_val input_ptr)
@@ -4989,7 +4989,7 @@ number\real\libbf\strstart(input_str input_val input_ptr)
 
 **Реализация C:** [cutils.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-57)
 
-Источник: [cutils.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L59)
+Источник: [cutils.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-59) · [Адаптер LMX: number.lm2:16109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16109)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -5003,9 +5003,9 @@ number\real\libbf\strstart(input_str input_val input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const_uint8_t_ptr` | Входная последовательность UTF-8 с очередной кодовой точкой. † |
+| `p` | `const: @uint8_t` | Входная последовательность UTF-8 с очередной кодовой точкой. † |
 | `max_len` | `int` | Предельное число доступных входных байтов. † |
-| `pp` | `const_uint8_t_ptr_ptr` | Место для входного указателя, продвинутого за декодированную кодовую точку. † |
+| `pp` | `const: @@uint8_t` | Место для входного указателя, продвинутого за декодированную кодовую точку. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5015,7 +5015,7 @@ int unicode_from_utf8 ( const uint8_t * p , int max_len , const uint8_t * * pp )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unicode_from_utf8`](../number.lm2#L15962):**
+**Форма вызова [`unicode_from_utf8`](../number.lm2#L16171):**
 
 ```lm2
 number\real\libbf\unicode_from_utf8(input_p input_max_len input_pp)
@@ -5023,7 +5023,7 @@ number\real\libbf\unicode_from_utf8(input_p input_max_len input_pp)
 
 **Реализация C:** [cutils.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-104)
 
-Источник: [cutils.c:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.c#L102) · [cutils.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L176)
+Источник: [cutils.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-102) · [cutils.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-176) · [Адаптер LMX: number.lm2:16161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-16161)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)
 
@@ -5048,7 +5048,7 @@ int unicode_to_utf8 ( uint8_t * buf , unsigned int c )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unicode_to_utf8`](../number.lm2#L17271):**
+**Форма вызова [`unicode_to_utf8`](../number.lm2#L17490):**
 
 ```lm2
 number\real\libbf\unicode_to_utf8(input_buf input_c)
@@ -5056,6 +5056,6 @@ number\real\libbf\unicode_to_utf8(input_buf input_c)
 
 **Реализация C:** [cutils.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-75)
 
-Источник: [cutils.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.c#L73) · [cutils.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L175)
+Источник: [cutils.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=ru#line-73) · [cutils.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=ru#line-175) · [Адаптер LMX: number.lm2:17482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17482)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходники автора: libbf](https://bellard.org/libbf/)

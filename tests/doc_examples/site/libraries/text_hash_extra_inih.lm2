@@ -1,5 +1,5 @@
 ErrorLine:
-    const_char_ptr: text
+    const: @char: text
     document\config\inih\ini_handler: handler
     @: context
     return: int

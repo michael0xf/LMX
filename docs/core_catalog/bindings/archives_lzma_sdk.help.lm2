@@ -48,7 +48,7 @@ C99Help_archives_lzma_sdk:
     ---
     Examples:
         usage:
-            const_void_ptr: data
+            const: @: data
             size_t: size
             return: archive\lzma_sdk\UInt32_Z7_FASTCALL
             run:
@@ -62,11 +62,11 @@ C99Help_archives_lzma_sdk:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Compute the standard CRC-32 checksum of the nine ASCII bytes 123456789."
         behavior:
-            const_void_ptr: data
+            const: @: data
             size_t: size
             return: int
             check:
-                const_void_ptr: input00_00 data
+                const: @: input00_00 data
                 size_t: input00_01 size
                 archive\lzma_sdk\UInt32_Z7_FASTCALL: actual00 C99Help_archives_lzma_sdk\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (3421780262)

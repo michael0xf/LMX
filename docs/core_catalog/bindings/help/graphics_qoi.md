@@ -9,7 +9,7 @@ Supply the QOI decoder with 22 zero bytes, space for an image descriptor and a r
 
 ```lm2
 DecodeInvalidHeader:
-    const_void_ptr: data
+    const: @: data
     @image\qoi\qoi_desc: descriptor
     return: @
     run:
@@ -43,7 +43,7 @@ Decode a QOI image from memory.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_void_ptr` | Encoded QOI byte stream to decode. † |
+| `data` | `const: @` | Encoded QOI byte stream to decode. † |
 | `size` | `int` | Size of the encoded QOI input in bytes. † |
 | `desc` | `@qoi_desc` | Result structure receiving the QOI header image description. † |
 | `channels` | `int` | Number of audio or image channels used by the operation. † |
@@ -56,7 +56,7 @@ void * qoi_decode ( const void * data , int size , qoi_desc * desc , int channel
 
 **Native result:** `void *`.
 
-**Call shape [`qoi_decode`](../image.lm2#L73883):**
+**Call shape [`qoi_decode`](../image.lm2#L73193):**
 
 ```lm2
 image\qoi\qoi_decode(input_data input_size input_desc input_channels)
@@ -73,11 +73,11 @@ The returned pixel data should be free()d after use.
 
 </details>
 
-**Implementation in header:** [qoi.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-488)
+**Implementation in header:** [qoi.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-488) · [LMX adapter: image.lm2:73181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73181)
 
-Source: [qoi.h:281](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L281) · [qoi.h:289](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L289) · [qoi.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qoi/qoi.h#L289)
+Source: [qoi.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-281) · [LMX adapter: image.lm2:73181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73181) · [qoi.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-289) · [LMX adapter: image.lm2:73181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73181) · [qoi.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-289) · [LMX adapter: image.lm2:73181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73181)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QOI (image format)](https://en.wikipedia.org/wiki/QOI_%28image_format%29) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Repository: qoi: qoi_decode](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L289)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QOI (image format)](https://en.wikipedia.org/wiki/QOI_%28image_format%29) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [C source: qoi.h:289 (qoi: qoi_decode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-289) · [LMX adapter: image.lm2:73181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73181)
 
 
 <a id="method-capi_de18374fa8b80584"></a>
@@ -89,8 +89,8 @@ Encode raw RGB or RGBA pixels into a QOI image in memory.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_void_ptr` | Raw RGB or RGBA pixel data to encode as QOI. † |
-| `desc` | `@const_qoi_desc` | Input image dimensions, channel count and color-space description. † |
+| `data` | `const: @` | Raw RGB or RGBA pixel data to encode as QOI. † |
+| `desc` | `const: @qoi_desc` | Input image dimensions, channel count and color-space description. † |
 | `out_len` | `@int` | Result location for the encoded QOI byte count. † |
 
 **LMX result type:** `@`.
@@ -101,7 +101,7 @@ void * qoi_encode ( const void * data , const qoi_desc * desc , int * out_len )
 
 **Native result:** `void *`.
 
-**Call shape [`qoi_encode`](../image.lm2#L73898):**
+**Call shape [`qoi_encode`](../image.lm2#L73208):**
 
 ```lm2
 image\qoi\qoi_encode(input_data input_desc input_out_len)
@@ -118,11 +118,11 @@ The returned qoi data should be free()d after use.
 
 </details>
 
-**Implementation in header:** [qoi.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-356)
+**Implementation in header:** [qoi.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-356) · [LMX adapter: image.lm2:73198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73198)
 
-Source: [qoi.h:270](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L270) · [qoi.h:278](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L278) · [qoi.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qoi/qoi.h#L278)
+Source: [qoi.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-270) · [LMX adapter: image.lm2:73198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73198) · [qoi.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-278) · [LMX adapter: image.lm2:73198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73198) · [qoi.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-278) · [LMX adapter: image.lm2:73198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73198)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QOI (image format)](https://en.wikipedia.org/wiki/QOI_%28image_format%29) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Repository: qoi: qoi_encode](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L278)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QOI (image format)](https://en.wikipedia.org/wiki/QOI_%28image_format%29) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [C source: qoi.h:278 (qoi: qoi_encode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-278) · [LMX adapter: image.lm2:73198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73198)
 
 <a id="scenario-more_systems_qoi_pixels"></a>
 **Preserve transparent pixels in QOI**
@@ -170,7 +170,7 @@ Read and decode a QOI image from the file system. If channels is 0, the number o
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `filename` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 | `desc` | `@qoi_desc` | Result structure receiving the QOI header image description. † |
 | `channels` | `int` | Number of audio or image channels used by the operation. † |
 
@@ -202,7 +202,7 @@ if (pixels == NULL) {
 
 Supply a PNG or QOI input and an output filename ending in .png or .qoi. Example license — MIT.
 
-**Call shape [`qoi_read`](../image.lm2#L73866):**
+**Call shape [`qoi_read`](../image.lm2#L73176):**
 
 ```lm2
 image\qoi\qoi_read(input_filename input_desc input_channels)
@@ -219,11 +219,11 @@ The returned pixel data should be free()d after use.
 
 </details>
 
-**Implementation in header:** [qoi.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-619)
+**Implementation in header:** [qoi.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-619) · [LMX adapter: image.lm2:73165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73165)
 
-Source: [qoi.h:255](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L255) · [qoi.h:265](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L265) · [qoiconv.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qoi/qoiconv.c#L60) · [qoi.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qoi/qoi.h#L265)
+Source: [qoi.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-255) · [LMX adapter: image.lm2:73165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73165) · [qoi.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-265) · [LMX adapter: image.lm2:73165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73165) · [qoiconv.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqoi%2Fqoiconv.c&lang=en#line-60) · [qoi.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-265) · [LMX adapter: image.lm2:73165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73165)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QOI (image format)](https://en.wikipedia.org/wiki/QOI_%28image_format%29) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Repository: qoi: qoi_read](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L265)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QOI (image format)](https://en.wikipedia.org/wiki/QOI_%28image_format%29) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [C source: qoi.h:265 (qoi: qoi_read)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-265) · [LMX adapter: image.lm2:73165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73165)
 
 
 <a id="method-capi_fcd773a6b86139d2"></a>
@@ -235,9 +235,9 @@ Encode raw RGB or RGBA pixels into a QOI image and write it to the file system. 
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `data` | `const_void_ptr` | Raw RGB or RGBA pixel data to encode as QOI. † |
-| `desc` | `@const_qoi_desc` | Input image dimensions, channel count and color-space description. † |
+| `filename` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
+| `data` | `const: @` | Raw RGB or RGBA pixel data to encode as QOI. † |
+| `desc` | `const: @qoi_desc` | Input image dimensions, channel count and color-space description. † |
 
 **LMX result type:** `int`.
 
@@ -267,7 +267,7 @@ else if (STR_ENDS_WITH(argv[2], ".qoi")) {
 
 Supply a PNG or QOI input and an output filename ending in .png or .qoi. Example license — MIT.
 
-**Call shape [`qoi_write`](../image.lm2#L73850):**
+**Call shape [`qoi_write`](../image.lm2#L73160):**
 
 ```lm2
 image\qoi\qoi_write(input_filename input_data input_desc)
@@ -281,8 +281,8 @@ failed) or the number of bytes written on success.
 
 </details>
 
-**Implementation in header:** [qoi.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-595)
+**Implementation in header:** [qoi.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-595) · [LMX adapter: image.lm2:73149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73149)
 
-Source: [qoi.h:245](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L245) · [qoi.h:252](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L252) · [qoiconv.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qoi/qoiconv.c#L76) · [qoi.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qoi/qoi.h#L252)
+Source: [qoi.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-245) · [LMX adapter: image.lm2:73149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73149) · [qoi.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-252) · [LMX adapter: image.lm2:73149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73149) · [qoiconv.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqoi%2Fqoiconv.c&lang=en#line-76) · [qoi.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-252) · [LMX adapter: image.lm2:73149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73149)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QOI (image format)](https://en.wikipedia.org/wiki/QOI_%28image_format%29) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Repository: qoi: qoi_write](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L252)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QOI (image format)](https://en.wikipedia.org/wiki/QOI_%28image_format%29) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [C source: qoi.h:252 (qoi: qoi_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-252) · [LMX adapter: image.lm2:73149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73149)

@@ -13,12 +13,12 @@ FlashdbNative:
         []char: source "third_party/lmx_c99_compact/vendor/flashdb/inc/flashdb.h"
         []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
     StorageFileNameCall:
-        @char: buffer
+        @[]char: buffer
         size_t: capacity
         int: sector
         return: int
         run:
-            return: c.snprintf(buffer, capacity, "example.fdb.%d", sector)
+            return: c.snprintf(sys\storage(buffer), capacity, "example.fdb.%d", sector)
     ---
     StorageFileNameCallSignature :: StorageFileNameCall
     @StorageFileNameCallSignature: storageFileName StorageFileNameCall\run

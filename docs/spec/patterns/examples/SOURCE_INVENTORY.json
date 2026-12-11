@@ -3871,11 +3871,11 @@
       "file": "perl_comparison/library_comparisons/shared_dependencies.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 32604,
-        "characters_with_whitespace": 49486,
-        "nonblank_lines": 1647,
-        "utf8_bytes": 49539,
-        "sha256": "93efc0148be472ccc8b08b0eddeffacf4240a5345340faaa9c678c5138fee1a1"
+        "characters": 32569,
+        "characters_with_whitespace": 49441,
+        "nonblank_lines": 1646,
+        "utf8_bytes": 49494,
+        "sha256": "52965682e4a9da8d5ec4b01e6fc726d4d24599089b985e484f5d4348a39ff717"
       }
     },
     {
@@ -3948,11 +3948,11 @@
       "file": "perl_comparison/library_comparisons/source/lmx/PI07.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 8517,
-        "characters_with_whitespace": 12246,
-        "nonblank_lines": 371,
-        "utf8_bytes": 12246,
-        "sha256": "eaac97a92bcd16091672f370709dfa620da8d3e78c02d7a9b5aaff3041dcab29"
+        "characters": 8482,
+        "characters_with_whitespace": 12201,
+        "nonblank_lines": 370,
+        "utf8_bytes": 12201,
+        "sha256": "189cdbba1d05d20892a1e33f4ae32e7c3fd0fcd2fdc36966df1188a59f79a79a"
       }
     },
     {
@@ -4790,11 +4790,11 @@
       "file": "perl_comparison/source/lmx/procedural/P19.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 389,
-        "characters_with_whitespace": 753,
+        "characters": 390,
+        "characters_with_whitespace": 754,
         "nonblank_lines": 31,
-        "utf8_bytes": 753,
-        "sha256": "319bfcb9a76d92fea8990c7e288a06a02b8361e26ac9e3eeb8ef027ad26c023e"
+        "utf8_bytes": 754,
+        "sha256": "5214dc2c9ac20195272948def334a61994aab7c17ad9ac0d2945c2df26d8da07"
       },
       "compared_styles": [
         {

@@ -43,8 +43,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
-| `object` | `@const_cgltf_accessor` | Object within the owning asset or animation array whose zero-based index is requested. † |
+| `data` | `const: @cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `const: @cgltf_accessor` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -54,17 +54,17 @@ cgltf_size cgltf_accessor_index ( const cgltf_data * data , const cgltf_accessor
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_accessor_index`](../image.lm2#L74360):**
+**Call shape [`cgltf_accessor_index`](../image.lm2#L73671):**
 
 ```lm2
 image\scene\cgltf\cgltf_accessor_index(input_data input_object)
 ```
 
-**Implementation in header:** [cgltf.h:2550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2550)
+**Implementation in header:** [cgltf.h:2550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2550) · [LMX adapter: image.lm2:73662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73662)
 
-Source: [cgltf.h:891](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L891)
+Source: [cgltf.h:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-891) · [LMX adapter: image.lm2:73662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73662)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_accessor_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L891)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:891 (cgltf: cgltf_accessor_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-891) · [LMX adapter: image.lm2:73662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73662)
 
 
 <a id="method-capi_1a7cf4ba615bf17a"></a>
@@ -74,7 +74,7 @@ Source: [cgltf.h:891](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `accessor` | `@const_cgltf_accessor` | Data accessor specifying buffer view, element/component types, stride, normalization and optional sparse overrides. † |
+| `accessor` | `const: @cgltf_accessor` | Data accessor specifying buffer view, element/component types, stride, normalization and optional sparse overrides. † |
 | `index` | `cgltf_size` | Zero-based element index within the accessor. † |
 | `out` | `@cgltf_float` | Destination array receiving converted floating-point components. † |
 | `element_size` | `cgltf_size` | Number of scalar component slots available for the returned element. † |
@@ -87,17 +87,17 @@ cgltf_bool cgltf_accessor_read_float ( const cgltf_accessor * accessor , cgltf_s
 
 **Native result:** `cgltf_bool`.
 
-**Call shape [`cgltf_accessor_read_float`](../image.lm2#L74278):**
+**Call shape [`cgltf_accessor_read_float`](../image.lm2#L73582):**
 
 ```lm2
 image\scene\cgltf\cgltf_accessor_read_float(input_accessor input_index input_out input_element_size)
 ```
 
-**Implementation in header:** [cgltf.h:2355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2355)
+**Implementation in header:** [cgltf.h:2355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2355) · [LMX adapter: image.lm2:73570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73570)
 
-Source: [cgltf.h:875](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L875)
+Source: [cgltf.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-875) · [LMX adapter: image.lm2:73570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73570)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_accessor_read_float](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L875)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:875 (cgltf: cgltf_accessor_read_float)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-875) · [LMX adapter: image.lm2:73570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73570)
 
 
 <a id="method-capi_bfbd00176ce64d81"></a>
@@ -107,7 +107,7 @@ Source: [cgltf.h:875](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `accessor` | `@const_cgltf_accessor` | Data accessor specifying buffer view, element/component types, stride, normalization and optional sparse overrides. † |
+| `accessor` | `const: @cgltf_accessor` | Data accessor specifying buffer view, element/component types, stride, normalization and optional sparse overrides. † |
 | `index` | `cgltf_size` | Zero-based element index within the accessor. † |
 
 **LMX result type:** `cgltf_size`.
@@ -118,17 +118,17 @@ cgltf_size cgltf_accessor_read_index ( const cgltf_accessor * accessor , cgltf_s
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_accessor_read_index`](../image.lm2#L74262):**
+**Call shape [`cgltf_accessor_read_index`](../image.lm2#L73565):**
 
 ```lm2
 image\scene\cgltf\cgltf_accessor_read_index(input_accessor input_index)
 ```
 
-**Implementation in header:** [cgltf.h:2519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2519)
+**Implementation in header:** [cgltf.h:2519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2519) · [LMX adapter: image.lm2:73557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73557)
 
-Source: [cgltf.h:877](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L877)
+Source: [cgltf.h:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-877) · [LMX adapter: image.lm2:73557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73557)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_accessor_read_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L877)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:877 (cgltf: cgltf_accessor_read_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-877) · [LMX adapter: image.lm2:73557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73557)
 
 
 <a id="method-capi_b0d34facfba52ca6"></a>
@@ -138,7 +138,7 @@ Source: [cgltf.h:877](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `accessor` | `@const_cgltf_accessor` | Data accessor specifying buffer view, element/component types, stride, normalization and optional sparse overrides. † |
+| `accessor` | `const: @cgltf_accessor` | Data accessor specifying buffer view, element/component types, stride, normalization and optional sparse overrides. † |
 | `index` | `cgltf_size` | Zero-based element index within the accessor. † |
 | `out` | `@cgltf_uint` | Destination array receiving unsigned integer components. † |
 | `element_size` | `cgltf_size` | Number of scalar component slots available for the returned element. † |
@@ -151,17 +151,17 @@ cgltf_bool cgltf_accessor_read_uint ( const cgltf_accessor * accessor , cgltf_si
 
 **Native result:** `cgltf_bool`.
 
-**Call shape [`cgltf_accessor_read_uint`](../image.lm2#L74294):**
+**Call shape [`cgltf_accessor_read_uint`](../image.lm2#L73599):**
 
 ```lm2
 image\scene\cgltf\cgltf_accessor_read_uint(input_accessor input_index input_out input_element_size)
 ```
 
-**Implementation in header:** [cgltf.h:2499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2499)
+**Implementation in header:** [cgltf.h:2499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2499) · [LMX adapter: image.lm2:73587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73587)
 
-Source: [cgltf.h:876](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L876)
+Source: [cgltf.h:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-876) · [LMX adapter: image.lm2:73587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73587)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_accessor_read_uint](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L876)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:876 (cgltf: cgltf_accessor_read_uint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-876) · [LMX adapter: image.lm2:73587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73587)
 
 
 <a id="method-capi_d8b78ada0ce5b661"></a>
@@ -171,7 +171,7 @@ Source: [cgltf.h:876](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `accessor` | `@const_cgltf_accessor` | Data accessor specifying buffer view, element/component types, stride, normalization and optional sparse overrides. † |
+| `accessor` | `const: @cgltf_accessor` | Data accessor specifying buffer view, element/component types, stride, normalization and optional sparse overrides. † |
 | `out` | `@cgltf_float` | Destination array receiving converted floating-point components. † |
 | `float_count` | `cgltf_size` | Capacity of the destination measured in floating-point scalar values. † |
 
@@ -183,17 +183,17 @@ cgltf_size cgltf_accessor_unpack_floats ( const cgltf_accessor * accessor , cglt
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_accessor_unpack_floats`](../image.lm2#L74324):**
+**Call shape [`cgltf_accessor_unpack_floats`](../image.lm2#L73631):**
 
 ```lm2
 image\scene\cgltf\cgltf_accessor_unpack_floats(input_accessor input_out input_float_count)
 ```
 
-**Implementation in header:** [cgltf.h:2375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2375)
+**Implementation in header:** [cgltf.h:2375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2375) · [LMX adapter: image.lm2:73621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73621)
 
-Source: [cgltf.h:883](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L883)
+Source: [cgltf.h:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-883) · [LMX adapter: image.lm2:73621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73621)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_accessor_unpack_floats](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L883)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:883 (cgltf: cgltf_accessor_unpack_floats)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-883) · [LMX adapter: image.lm2:73621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73621)
 
 
 <a id="method-capi_1b650f772050df3e"></a>
@@ -203,7 +203,7 @@ Source: [cgltf.h:883](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `accessor` | `@const_cgltf_accessor` | Data accessor specifying buffer view, element/component types, stride, normalization and optional sparse overrides. † |
+| `accessor` | `const: @cgltf_accessor` | Data accessor specifying buffer view, element/component types, stride, normalization and optional sparse overrides. † |
 | `out` | `@` | Storage for the result produced by the operation. † |
 | `out_component_size` | `cgltf_size` | Byte width of one index value in the destination representation. † |
 | `index_count` | `cgltf_size` | Maximum number of index values the destination can hold. † |
@@ -216,17 +216,17 @@ cgltf_size cgltf_accessor_unpack_indices ( const cgltf_accessor * accessor , voi
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_accessor_unpack_indices`](../image.lm2#L74310):**
+**Call shape [`cgltf_accessor_unpack_indices`](../image.lm2#L73616):**
 
 ```lm2
 image\scene\cgltf\cgltf_accessor_unpack_indices(input_accessor input_out input_out_component_size input_index_count)
 ```
 
-**Implementation in header:** [cgltf.h:2634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2634)
+**Implementation in header:** [cgltf.h:2634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2634) · [LMX adapter: image.lm2:73604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73604)
 
-Source: [cgltf.h:884](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L884)
+Source: [cgltf.h:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-884) · [LMX adapter: image.lm2:73604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73604)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_accessor_unpack_indices](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L884)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:884 (cgltf: cgltf_accessor_unpack_indices)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-884) · [LMX adapter: image.lm2:73604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73604)
 
 
 <a id="method-capi_9ca5b42c229447fc"></a>
@@ -236,8 +236,8 @@ Source: [cgltf.h:884](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `animation` | `@const_cgltf_animation` | Animation object whose channel or sampler array owns the selected object. † |
-| `object` | `@const_cgltf_animation_channel` | Object within the owning asset or animation array whose zero-based index is requested. † |
+| `animation` | `const: @cgltf_animation` | Animation object whose channel or sampler array owns the selected object. † |
+| `object` | `const: @cgltf_animation_channel` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -247,17 +247,17 @@ cgltf_size cgltf_animation_channel_index ( const cgltf_animation * animation , c
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_animation_channel_index`](../image.lm2#L74336):**
+**Call shape [`cgltf_animation_channel_index`](../image.lm2#L73644):**
 
 ```lm2
 image\scene\cgltf\cgltf_animation_channel_index(input_animation input_object)
 ```
 
-**Implementation in header:** [cgltf.h:2628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2628)
+**Implementation in header:** [cgltf.h:2628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2628) · [LMX adapter: image.lm2:73636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73636)
 
-Source: [cgltf.h:904](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L904)
+Source: [cgltf.h:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-904) · [LMX adapter: image.lm2:73636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73636)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_animation_channel_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L904)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:904 (cgltf: cgltf_animation_channel_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-904) · [LMX adapter: image.lm2:73636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73636)
 
 
 <a id="method-capi_f6fdee61f769c570"></a>
@@ -267,8 +267,8 @@ Source: [cgltf.h:904](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
-| `object` | `@const_cgltf_animation` | Object within the owning asset or animation array whose zero-based index is requested. † |
+| `data` | `const: @cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `const: @cgltf_animation` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -278,17 +278,17 @@ cgltf_size cgltf_animation_index ( const cgltf_data * data , const cgltf_animati
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_animation_index`](../image.lm2#L74372):**
+**Call shape [`cgltf_animation_index`](../image.lm2#L73685):**
 
 ```lm2
 image\scene\cgltf\cgltf_animation_index(input_data input_object)
 ```
 
-**Implementation in header:** [cgltf.h:2616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2616)
+**Implementation in header:** [cgltf.h:2616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2616) · [LMX adapter: image.lm2:73676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73676)
 
-Source: [cgltf.h:902](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L902)
+Source: [cgltf.h:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-902) · [LMX adapter: image.lm2:73676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73676)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_animation_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L902)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:902 (cgltf: cgltf_animation_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-902) · [LMX adapter: image.lm2:73676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73676)
 
 
 <a id="method-capi_eb2e8ffe4929340e"></a>
@@ -298,8 +298,8 @@ Source: [cgltf.h:902](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `animation` | `@const_cgltf_animation` | Animation object whose channel or sampler array owns the selected object. † |
-| `object` | `@const_cgltf_animation_sampler` | Object within the owning asset or animation array whose zero-based index is requested. † |
+| `animation` | `const: @cgltf_animation` | Animation object whose channel or sampler array owns the selected object. † |
+| `object` | `const: @cgltf_animation_sampler` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -309,17 +309,17 @@ cgltf_size cgltf_animation_sampler_index ( const cgltf_animation * animation , c
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_animation_sampler_index`](../image.lm2#L74348):**
+**Call shape [`cgltf_animation_sampler_index`](../image.lm2#L73657):**
 
 ```lm2
 image\scene\cgltf\cgltf_animation_sampler_index(input_animation input_object)
 ```
 
-**Implementation in header:** [cgltf.h:2622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2622)
+**Implementation in header:** [cgltf.h:2622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2622) · [LMX adapter: image.lm2:73649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73649)
 
-Source: [cgltf.h:903](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L903)
+Source: [cgltf.h:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-903) · [LMX adapter: image.lm2:73649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73649)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_animation_sampler_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L903)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:903 (cgltf: cgltf_animation_sampler_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-903) · [LMX adapter: image.lm2:73649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73649)
 
 
 <a id="method-capi_db2f8b5a4264cf92"></a>
@@ -329,8 +329,8 @@ Source: [cgltf.h:903](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
-| `object` | `@const_cgltf_buffer` | Object within the owning asset or animation array whose zero-based index is requested. † |
+| `data` | `const: @cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `const: @cgltf_buffer` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -340,17 +340,17 @@ cgltf_size cgltf_buffer_index ( const cgltf_data * data , const cgltf_buffer * o
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_buffer_index`](../image.lm2#L74384):**
+**Call shape [`cgltf_buffer_index`](../image.lm2#L73699):**
 
 ```lm2
 image\scene\cgltf\cgltf_buffer_index(input_data input_object)
 ```
 
-**Implementation in header:** [cgltf.h:2562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2562)
+**Implementation in header:** [cgltf.h:2562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2562) · [LMX adapter: image.lm2:73690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73690)
 
-Source: [cgltf.h:893](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L893)
+Source: [cgltf.h:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-893) · [LMX adapter: image.lm2:73690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73690)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_buffer_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L893)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:893 (cgltf: cgltf_buffer_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-893) · [LMX adapter: image.lm2:73690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73690)
 
 
 <a id="method-capi_7334e23afc76799c"></a>
@@ -360,9 +360,9 @@ Source: [cgltf.h:893](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `view` | `@const_cgltf_buffer_view` | Buffer slice describing the parent buffer, byte offset, byte length and optional stride. † |
+| `view` | `const: @cgltf_buffer_view` | Buffer slice describing the parent buffer, byte offset, byte length and optional stride. † |
 
-**LMX result type:** `const_uint8_t_ptr`.
+**LMX result type:** `const: @uint8_t`.
 
 ```c
 const uint8_t * cgltf_buffer_view_data ( const cgltf_buffer_view * view )
@@ -370,17 +370,17 @@ const uint8_t * cgltf_buffer_view_data ( const cgltf_buffer_view * view )
 
 **Native result:** `const uint8_t *`.
 
-**Call shape [`cgltf_buffer_view_data`](../image.lm2#L74701):**
+**Call shape [`cgltf_buffer_view_data`](../image.lm2#L74055):**
 
 ```lm2
 image\scene\cgltf\cgltf_buffer_view_data(input_view)
 ```
 
-**Implementation in header:** [cgltf.h:2330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2330)
+**Implementation in header:** [cgltf.h:2330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2330) · [LMX adapter: image.lm2:74049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74049)
 
-Source: [cgltf.h:871](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L871)
+Source: [cgltf.h:871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-871) · [LMX adapter: image.lm2:74049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74049)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_buffer_view_data](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L871)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:871 (cgltf: cgltf_buffer_view_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-871) · [LMX adapter: image.lm2:74049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74049)
 
 
 <a id="method-capi_fe3ca672e21d7856"></a>
@@ -390,8 +390,8 @@ Source: [cgltf.h:871](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
-| `object` | `@const_cgltf_buffer_view` | Object within the owning asset or animation array whose zero-based index is requested. † |
+| `data` | `const: @cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `const: @cgltf_buffer_view` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -401,17 +401,17 @@ cgltf_size cgltf_buffer_view_index ( const cgltf_data * data , const cgltf_buffe
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_buffer_view_index`](../image.lm2#L74396):**
+**Call shape [`cgltf_buffer_view_index`](../image.lm2#L73713):**
 
 ```lm2
 image\scene\cgltf\cgltf_buffer_view_index(input_data input_object)
 ```
 
-**Implementation in header:** [cgltf.h:2556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2556)
+**Implementation in header:** [cgltf.h:2556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2556) · [LMX adapter: image.lm2:73704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73704)
 
-Source: [cgltf.h:892](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L892)
+Source: [cgltf.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-892) · [LMX adapter: image.lm2:73704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73704)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_buffer_view_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L892)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:892 (cgltf: cgltf_buffer_view_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-892) · [LMX adapter: image.lm2:73704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73704)
 
 
 <a id="method-capi_528a5e1b0c4c5d28"></a>
@@ -432,17 +432,17 @@ cgltf_size cgltf_calc_size ( cgltf_type type , cgltf_component_type component_ty
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_calc_size`](../image.lm2#L74250):**
+**Call shape [`cgltf_calc_size`](../image.lm2#L73552):**
 
 ```lm2
 image\scene\cgltf\cgltf_calc_size(input_type input_component_type)
 ```
 
-**Implementation in header:** [cgltf.h:6336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-6336)
+**Implementation in header:** [cgltf.h:6336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-6336) · [LMX adapter: image.lm2:73544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73544)
 
-Source: [cgltf.h:881](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L881)
+Source: [cgltf.h:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-881) · [LMX adapter: image.lm2:73544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73544)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_calc_size](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L881)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:881 (cgltf: cgltf_calc_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-881) · [LMX adapter: image.lm2:73544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73544)
 
 
 <a id="method-capi_0876fd4ae0781d18"></a>
@@ -452,8 +452,8 @@ Source: [cgltf.h:881](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
-| `object` | `@const_cgltf_camera` | Object within the owning asset or animation array whose zero-based index is requested. † |
+| `data` | `const: @cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `const: @cgltf_camera` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -463,17 +463,17 @@ cgltf_size cgltf_camera_index ( const cgltf_data * data , const cgltf_camera * o
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_camera_index`](../image.lm2#L74408):**
+**Call shape [`cgltf_camera_index`](../image.lm2#L73727):**
 
 ```lm2
 image\scene\cgltf\cgltf_camera_index(input_data input_object)
 ```
 
-**Implementation in header:** [cgltf.h:2592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2592)
+**Implementation in header:** [cgltf.h:2592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2592) · [LMX adapter: image.lm2:73718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73718)
 
-Source: [cgltf.h:898](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L898)
+Source: [cgltf.h:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-898) · [LMX adapter: image.lm2:73718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73718)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_camera_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L898)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:898 (cgltf: cgltf_camera_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-898) · [LMX adapter: image.lm2:73718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73718)
 
 
 <a id="method-capi_02de531a783504ac"></a>
@@ -493,7 +493,7 @@ cgltf_size cgltf_component_size ( cgltf_component_type component_type )
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_component_size`](../image.lm2#L73958):**
+**Call shape [`cgltf_component_size`](../image.lm2#L73339):**
 
 ```lm2
 image\scene\cgltf\cgltf_component_size(input_component_type)
@@ -514,11 +514,11 @@ ReadCgltfComponentSize:
 
 Calling `run` yields a `cgltf_size` value that another method of the same input type can receive.
 
-**Implementation in header:** [cgltf.h:6318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-6318)
+**Implementation in header:** [cgltf.h:6318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-6318) · [LMX adapter: image.lm2:73333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73333)
 
-Source: [cgltf.h:880](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L880)
+Source: [cgltf.h:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-880) · [LMX adapter: image.lm2:73333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73333)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_component_size](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L880)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:880 (cgltf: cgltf_component_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-880) · [LMX adapter: image.lm2:73333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73333)
 
 
 <a id="method-capi_ec5d557425e57217"></a>
@@ -530,8 +530,8 @@ this function is deprecated and will be removed in the future; use cgltf_extras:
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
-| `extras` | `@const_cgltf_extras` | Metadata locating the object's application-specific extras JSON. † |
+| `data` | `const: @cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `extras` | `const: @cgltf_extras` | Metadata locating the object's application-specific extras JSON. † |
 | `dest` | `@char` | Destination storage for the operation result. † |
 | `dest_size` | `@cgltf_size` | Length or extent of the data referenced by `dest`. † |
 
@@ -543,17 +543,17 @@ cgltf_result cgltf_copy_extras_json ( const cgltf_data * data , const cgltf_extr
 
 **Native result:** `cgltf_result`.
 
-**Call shape [`cgltf_copy_extras_json`](../image.lm2#L74425):**
+**Call shape [`cgltf_copy_extras_json`](../image.lm2#L73745):**
 
 ```lm2
 image\scene\cgltf\cgltf_copy_extras_json(input_data input_extras input_dest input_dest_size)
 ```
 
-**Implementation in header:** [cgltf.h:1803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1803)
+**Implementation in header:** [cgltf.h:1803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1803) · [LMX adapter: image.lm2:73732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73732)
 
-Source: [cgltf.h:886](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L886) · [cgltf.h:887](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L887)
+Source: [cgltf.h:886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-886) · [LMX adapter: image.lm2:73732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73732) · [cgltf.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-887) · [LMX adapter: image.lm2:73732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73732)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_copy_extras_json](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L887)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:887 (cgltf: cgltf_copy_extras_json)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-887) · [LMX adapter: image.lm2:73732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73732)
 
 
 <a id="method-capi_4b7ac177013ac904"></a>
@@ -573,17 +573,17 @@ cgltf_size cgltf_decode_string ( char * string )
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_decode_string`](../image.lm2#L74682):**
+**Call shape [`cgltf_decode_string`](../image.lm2#L74035):**
 
 ```lm2
 image\scene\cgltf\cgltf_decode_string(input_string)
 ```
 
-**Implementation in header:** [cgltf.h:1376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1376)
+**Implementation in header:** [cgltf.h:1376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1376) · [LMX adapter: image.lm2:74030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74030)
 
-Source: [cgltf.h:861](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L861)
+Source: [cgltf.h:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-861) · [LMX adapter: image.lm2:74030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74030)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_decode_string](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L861)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:861 (cgltf: cgltf_decode_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-861) · [LMX adapter: image.lm2:74030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74030)
 
 
 <a id="method-capi_50c98a9ff743973d"></a>
@@ -603,17 +603,17 @@ cgltf_size cgltf_decode_uri ( char * uri )
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_decode_uri`](../image.lm2#L74691):**
+**Call shape [`cgltf_decode_uri`](../image.lm2#L74044):**
 
 ```lm2
 image\scene\cgltf\cgltf_decode_uri(input_uri)
 ```
 
-**Implementation in header:** [cgltf.h:1447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1447)
+**Implementation in header:** [cgltf.h:1447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1447) · [LMX adapter: image.lm2:74039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74039)
 
-Source: [cgltf.h:862](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L862)
+Source: [cgltf.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-862) · [LMX adapter: image.lm2:74039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74039)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_decode_uri](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L862)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:862 (cgltf: cgltf_decode_uri)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-862) · [LMX adapter: image.lm2:74039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74039)
 
 
 <a id="method-capi_171cc78049b42f77"></a>
@@ -623,11 +623,11 @@ Source: [cgltf.h:862](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `prim` | `@const_cgltf_primitive` | Mesh primitive whose named vertex attributes are searched. † |
+| `prim` | `const: @cgltf_primitive` | Mesh primitive whose named vertex attributes are searched. † |
 | `type` | `cgltf_attribute_type` | Attribute semantic, such as position, normal, texture coordinate or colour. † |
 | `index` | `cgltf_int` | Attribute-set number distinguishing repeated semantics such as multiple texture-coordinate sets. † |
 
-**LMX result type:** `@const_cgltf_accessor`.
+**LMX result type:** `const: @cgltf_accessor`.
 
 ```c
 const cgltf_accessor * cgltf_find_accessor ( const cgltf_primitive * prim , cgltf_attribute_type type , cgltf_int index )
@@ -635,17 +635,17 @@ const cgltf_accessor * cgltf_find_accessor ( const cgltf_primitive * prim , cglt
 
 **Native result:** `const cgltf_accessor *`.
 
-**Call shape [`cgltf_find_accessor`](../image.lm2#L74654):**
+**Call shape [`cgltf_find_accessor`](../image.lm2#L74005):**
 
 ```lm2
 image\scene\cgltf\cgltf_find_accessor(input_prim input_type input_index)
 ```
 
-**Implementation in header:** [cgltf.h:2343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2343)
+**Implementation in header:** [cgltf.h:2343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2343) · [LMX adapter: image.lm2:73995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73995)
 
-Source: [cgltf.h:873](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L873)
+Source: [cgltf.h:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-873) · [LMX adapter: image.lm2:73995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73995)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_find_accessor](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L873)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:873 (cgltf: cgltf_find_accessor)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-873) · [LMX adapter: image.lm2:73995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73995)
 
 
 <a id="method-capi_3584c5cfd7558263"></a>
@@ -663,17 +663,17 @@ void cgltf_free ( cgltf_data * data )
 
 **Native result:** `void`.
 
-**Call shape [`cgltf_free`](../image.lm2#L74672):**
+**Call shape [`cgltf_free`](../image.lm2#L74025):**
 
 ```lm2
 image\scene\cgltf\cgltf_free(input_data)
 ```
 
-**Implementation in header:** [cgltf.h:1846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1846)
+**Implementation in header:** [cgltf.h:1846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1846) · [LMX adapter: image.lm2:74020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74020)
 
-Source: [cgltf.h:866](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L866)
+Source: [cgltf.h:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-866) · [LMX adapter: image.lm2:74020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74020)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_free](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L866)
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:866 (cgltf: cgltf_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-866) · [LMX adapter: image.lm2:74020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74020)
 
 
 <a id="method-capi_1e9d0f5097a81139"></a>
@@ -683,8 +683,8 @@ Source: [cgltf.h:866](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
-| `object` | `@const_cgltf_image` | Object within the owning asset or animation array whose zero-based index is requested. † |
+| `data` | `const: @cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `const: @cgltf_image` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -694,17 +694,17 @@ cgltf_size cgltf_image_index ( const cgltf_data * data , const cgltf_image * obj
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_image_index`](../image.lm2#L74437):**
+**Call shape [`cgltf_image_index`](../image.lm2#L73759):**
 
 ```lm2
 image\scene\cgltf\cgltf_image_index(input_data input_object)
 ```
 
-**Implementation in header:** [cgltf.h:2568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2568)
+**Implementation in header:** [cgltf.h:2568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2568) · [LMX adapter: image.lm2:73750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73750)
 
-Source: [cgltf.h:894](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L894)
+Source: [cgltf.h:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-894) · [LMX adapter: image.lm2:73750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73750)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_image_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L894)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:894 (cgltf: cgltf_image_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-894) · [LMX adapter: image.lm2:73750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73750)
 
 
 <a id="method-capi_fc6b95275a286c3b"></a>
@@ -714,8 +714,8 @@ Source: [cgltf.h:894](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
-| `object` | `@const_cgltf_light` | Object within the owning asset or animation array whose zero-based index is requested. † |
+| `data` | `const: @cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `const: @cgltf_light` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -725,17 +725,17 @@ cgltf_size cgltf_light_index ( const cgltf_data * data , const cgltf_light * obj
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_light_index`](../image.lm2#L74449):**
+**Call shape [`cgltf_light_index`](../image.lm2#L73773):**
 
 ```lm2
 image\scene\cgltf\cgltf_light_index(input_data input_object)
 ```
 
-**Implementation in header:** [cgltf.h:2598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2598)
+**Implementation in header:** [cgltf.h:2598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2598) · [LMX adapter: image.lm2:73764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73764)
 
-Source: [cgltf.h:899](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L899)
+Source: [cgltf.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-899) · [LMX adapter: image.lm2:73764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73764)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_light_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L899)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:899 (cgltf: cgltf_light_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-899) · [LMX adapter: image.lm2:73764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73764)
 
 
 <a id="method-capi_3ecfdbde1ed5c3ff"></a>
@@ -745,9 +745,9 @@ Source: [cgltf.h:899](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `@const_cgltf_options` | Asset-processing options selecting file type and custom memory/file callbacks. † |
+| `options` | `const: @cgltf_options` | Asset-processing options selecting file type and custom memory/file callbacks. † |
 | `size` | `cgltf_size` | Expected decoded buffer length in bytes. † |
-| `base64` | `const_char_ptr` | Base64 payload text to decode into binary buffer data. † |
+| `base64` | `const: @char` | Base64 payload text to decode into binary buffer data. † |
 | `out_data` | `@@` | Receives the allocated decoded binary buffer. † |
 
 **LMX result type:** `cgltf_result`.
@@ -758,17 +758,17 @@ cgltf_result cgltf_load_buffer_base64 ( const cgltf_options * options , cgltf_si
 
 **Native result:** `cgltf_result`.
 
-**Call shape [`cgltf_load_buffer_base64`](../image.lm2#L74566):**
+**Call shape [`cgltf_load_buffer_base64`](../image.lm2#L73908):**
 
 ```lm2
 image\scene\cgltf\cgltf_load_buffer_base64(input_options input_size input_base64 input_out_data)
 ```
 
-**Implementation in header:** [cgltf.h:1320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1320)
+**Implementation in header:** [cgltf.h:1320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1320) · [LMX adapter: image.lm2:73896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73896)
 
-Source: [cgltf.h:859](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L859)
+Source: [cgltf.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-859) · [LMX adapter: image.lm2:73896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73896)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_load_buffer_base64](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L859)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:859 (cgltf: cgltf_load_buffer_base64)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-859) · [LMX adapter: image.lm2:73896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73896)
 
 
 <a id="method-capi_d5ade72101be0f63"></a>
@@ -778,9 +778,9 @@ Source: [cgltf.h:859](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `@const_cgltf_options` | Asset-processing options selecting file type and custom memory/file callbacks. † |
+| `options` | `const: @cgltf_options` | Asset-processing options selecting file type and custom memory/file callbacks. † |
 | `data` | `@cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
-| `gltf_path` | `const_char_ptr` | Asset file path used as the base for resolving external buffer URIs. † |
+| `gltf_path` | `const: @char` | Asset file path used as the base for resolving external buffer URIs. † |
 
 **LMX result type:** `cgltf_result`.
 
@@ -790,17 +790,17 @@ cgltf_result cgltf_load_buffers ( const cgltf_options * options , cgltf_data * d
 
 **Native result:** `cgltf_result`.
 
-**Call shape [`cgltf_load_buffers`](../image.lm2#L74624):**
+**Call shape [`cgltf_load_buffers`](../image.lm2#L73972):**
 
 ```lm2
 image\scene\cgltf\cgltf_load_buffers(input_options input_data input_gltf_path)
 ```
 
-**Implementation in header:** [cgltf.h:1478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1478)
+**Implementation in header:** [cgltf.h:1478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1478) · [LMX adapter: image.lm2:73961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73961)
 
-Source: [cgltf.h:854](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L854)
+Source: [cgltf.h:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-854) · [LMX adapter: image.lm2:73961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73961)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_load_buffers](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L854)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:854 (cgltf: cgltf_load_buffers)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-854) · [LMX adapter: image.lm2:73961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73961)
 
 
 <a id="method-capi_7279770fd6922458"></a>
@@ -810,8 +810,8 @@ Source: [cgltf.h:854](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
-| `object` | `@const_cgltf_material` | Object within the owning asset or animation array whose zero-based index is requested. † |
+| `data` | `const: @cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `const: @cgltf_material` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -821,17 +821,17 @@ cgltf_size cgltf_material_index ( const cgltf_data * data , const cgltf_material
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_material_index`](../image.lm2#L74461):**
+**Call shape [`cgltf_material_index`](../image.lm2#L73787):**
 
 ```lm2
 image\scene\cgltf\cgltf_material_index(input_data input_object)
 ```
 
-**Implementation in header:** [cgltf.h:2544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2544)
+**Implementation in header:** [cgltf.h:2544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2544) · [LMX adapter: image.lm2:73778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73778)
 
-Source: [cgltf.h:890](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L890)
+Source: [cgltf.h:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-890) · [LMX adapter: image.lm2:73778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73778)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_material_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L890)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:890 (cgltf: cgltf_material_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-890) · [LMX adapter: image.lm2:73778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73778)
 
 
 <a id="method-capi_6fd247c65a86bf2c"></a>
@@ -841,8 +841,8 @@ Source: [cgltf.h:890](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
-| `object` | `@const_cgltf_mesh` | Object within the owning asset or animation array whose zero-based index is requested. † |
+| `data` | `const: @cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `const: @cgltf_mesh` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -852,7 +852,7 @@ cgltf_size cgltf_mesh_index ( const cgltf_data * data , const cgltf_mesh * objec
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_mesh_index`](../image.lm2#L74473):**
+**Call shape [`cgltf_mesh_index`](../image.lm2#L73801):**
 
 ```lm2
 image\scene\cgltf\cgltf_mesh_index(input_data input_object)
@@ -865,8 +865,8 @@ Collect the inputs of `cgltf_mesh_index` in one method description.
 
 ```lm2
 ReadCgltfMeshIndex:
-    @image\scene\cgltf\const_cgltf_data: data
-    @image\scene\cgltf\const_cgltf_mesh: object
+    const: @image\scene\cgltf\cgltf_data: data
+    const: @image\scene\cgltf\cgltf_mesh: object
     return: image\scene\cgltf\cgltf_size
     run:
         return: image\scene\cgltf\cgltf_mesh_index(data object)
@@ -874,11 +874,11 @@ ReadCgltfMeshIndex:
 
 Calling `run` yields a `cgltf_size` value that another method of the same input type can receive.
 
-**Implementation in header:** [cgltf.h:2538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2538)
+**Implementation in header:** [cgltf.h:2538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2538) · [LMX adapter: image.lm2:73792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73792)
 
-Source: [cgltf.h:889](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L889)
+Source: [cgltf.h:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-889) · [LMX adapter: image.lm2:73792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73792)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_mesh_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L889)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:889 (cgltf: cgltf_mesh_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-889) · [LMX adapter: image.lm2:73792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73792)
 
 
 <a id="method-capi_6765d7f87c6fcb47"></a>
@@ -888,8 +888,8 @@ Source: [cgltf.h:889](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
-| `object` | `@const_cgltf_node` | Object within the owning asset or animation array whose zero-based index is requested. † |
+| `data` | `const: @cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `const: @cgltf_node` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -899,17 +899,17 @@ cgltf_size cgltf_node_index ( const cgltf_data * data , const cgltf_node * objec
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_node_index`](../image.lm2#L74485):**
+**Call shape [`cgltf_node_index`](../image.lm2#L73815):**
 
 ```lm2
 image\scene\cgltf\cgltf_node_index(input_data input_object)
 ```
 
-**Implementation in header:** [cgltf.h:2604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2604)
+**Implementation in header:** [cgltf.h:2604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2604) · [LMX adapter: image.lm2:73806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73806)
 
-Source: [cgltf.h:900](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L900)
+Source: [cgltf.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-900) · [LMX adapter: image.lm2:73806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73806)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_node_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L900)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:900 (cgltf: cgltf_node_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-900) · [LMX adapter: image.lm2:73806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73806)
 
 
 <a id="method-capi_943678db7a8db365"></a>
@@ -919,7 +919,7 @@ Source: [cgltf.h:900](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `@const_cgltf_node` | Scene node containing a matrix or translation/rotation/scale and its parent relationship. † |
+| `node` | `const: @cgltf_node` | Scene node containing a matrix or translation/rotation/scale and its parent relationship. † |
 | `out_matrix` | `@cgltf_float` | Destination for the node's 4×4 local transform in column-major order. † |
 
 ```c
@@ -928,17 +928,17 @@ void cgltf_node_transform_local ( const cgltf_node * node , cgltf_float * out_ma
 
 **Native result:** `void`.
 
-**Call shape [`cgltf_node_transform_local`](../image.lm2#L74544):**
+**Call shape [`cgltf_node_transform_local`](../image.lm2#L73883):**
 
 ```lm2
 image\scene\cgltf\cgltf_node_transform_local(input_node input_out_matrix)
 ```
 
-**Implementation in header:** [cgltf.h:2132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2132)
+**Implementation in header:** [cgltf.h:2132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2132) · [LMX adapter: image.lm2:73876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73876)
 
-Source: [cgltf.h:868](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L868)
+Source: [cgltf.h:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-868) · [LMX adapter: image.lm2:73876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73876)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_node_transform_local](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L868)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:868 (cgltf: cgltf_node_transform_local)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-868) · [LMX adapter: image.lm2:73876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73876)
 
 
 <a id="method-capi_fc4a7701e044c46e"></a>
@@ -948,7 +948,7 @@ Source: [cgltf.h:868](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `@const_cgltf_node` | Scene node containing a matrix or translation/rotation/scale and its parent relationship. † |
+| `node` | `const: @cgltf_node` | Scene node containing a matrix or translation/rotation/scale and its parent relationship. † |
 | `out_matrix` | `@cgltf_float` | Destination for the 4×4 world transform including parent transforms, in column-major order. † |
 
 ```c
@@ -957,17 +957,17 @@ void cgltf_node_transform_world ( const cgltf_node * node , cgltf_float * out_ma
 
 **Native result:** `void`.
 
-**Call shape [`cgltf_node_transform_world`](../image.lm2#L74550):**
+**Call shape [`cgltf_node_transform_world`](../image.lm2#L73891):**
 
 ```lm2
 image\scene\cgltf\cgltf_node_transform_world(input_node input_out_matrix)
 ```
 
-**Implementation in header:** [cgltf.h:2177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2177)
+**Implementation in header:** [cgltf.h:2177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2177) · [LMX adapter: image.lm2:73876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73876)
 
-Source: [cgltf.h:869](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L869)
+Source: [cgltf.h:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-869) · [LMX adapter: image.lm2:73876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73876)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_node_transform_world](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L869)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:869 (cgltf: cgltf_node_transform_world)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-869) · [LMX adapter: image.lm2:73876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73876)
 
 
 <a id="method-capi_0e4d6da9bdb099c2"></a>
@@ -987,17 +987,17 @@ cgltf_size cgltf_num_components ( cgltf_type type )
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_num_components`](../image.lm2#L74028):**
+**Call shape [`cgltf_num_components`](../image.lm2#L73529):**
 
 ```lm2
 image\scene\cgltf\cgltf_num_components(input_type)
 ```
 
-**Implementation in header:** [cgltf.h:6296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-6296)
+**Implementation in header:** [cgltf.h:6296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-6296) · [LMX adapter: image.lm2:73524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73524)
 
-Source: [cgltf.h:879](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L879)
+Source: [cgltf.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-879) · [LMX adapter: image.lm2:73524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73524)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_num_components](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L879)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:879 (cgltf: cgltf_num_components)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-879) · [LMX adapter: image.lm2:73524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73524)
 
 
 <a id="method-capi_638011558c3e39a9"></a>
@@ -1007,8 +1007,8 @@ Source: [cgltf.h:879](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `@const_cgltf_options` | Asset-processing options selecting file type and custom memory/file callbacks. † |
-| `data` | `const_void_ptr` | Encoded glTF JSON or GLB file bytes to parse. † |
+| `options` | `const: @cgltf_options` | Asset-processing options selecting file type and custom memory/file callbacks. † |
+| `data` | `const: @` | Encoded glTF JSON or GLB file bytes to parse. † |
 | `size` | `cgltf_size` | Number of encoded asset bytes available in the input. † |
 | `out_data` | `@@cgltf_data` | Receives the allocated parsed glTF asset graph. † |
 
@@ -1020,17 +1020,17 @@ cgltf_result cgltf_parse ( const cgltf_options * options , const void * data , c
 
 **Native result:** `cgltf_result`.
 
-**Call shape [`cgltf_parse`](../image.lm2#L74610):**
+**Call shape [`cgltf_parse`](../image.lm2#L73956):**
 
 ```lm2
 image\scene\cgltf\cgltf_parse(input_options input_data input_size input_out_data)
 ```
 
-**Implementation in header:** [cgltf.h:1111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1111)
+**Implementation in header:** [cgltf.h:1111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1111) · [LMX adapter: image.lm2:73944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73944)
 
-Source: [cgltf.h:843](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L843)
+Source: [cgltf.h:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-843) · [LMX adapter: image.lm2:73944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73944)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_parse](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L843)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:843 (cgltf: cgltf_parse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-843) · [LMX adapter: image.lm2:73944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73944)
 
 <a id="scenario-more_data_cgltf_transform"></a>
 **Read a glTF node transform**
@@ -1072,8 +1072,8 @@ Validate the scene and inspect its matrix: diagonal entries are one and translat
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `@const_cgltf_options` | Asset-processing options selecting file type and custom memory/file callbacks. † |
-| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `options` | `const: @cgltf_options` | Asset-processing options selecting file type and custom memory/file callbacks. † |
+| `path` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 | `out_data` | `@@cgltf_data` | Receives the allocated parsed glTF asset graph. † |
 
 **LMX result type:** `cgltf_result`.
@@ -1084,17 +1084,17 @@ cgltf_result cgltf_parse_file ( const cgltf_options * options , const char * pat
 
 **Native result:** `cgltf_result`.
 
-**Call shape [`cgltf_parse_file`](../image.lm2#L74594):**
+**Call shape [`cgltf_parse_file`](../image.lm2#L73939):**
 
 ```lm2
 image\scene\cgltf\cgltf_parse_file(input_options input_path input_out_data)
 ```
 
-**Implementation in header:** [cgltf.h:1243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1243)
+**Implementation in header:** [cgltf.h:1243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1243) · [LMX adapter: image.lm2:73929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73929)
 
-Source: [cgltf.h:849](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L849)
+Source: [cgltf.h:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-849) · [LMX adapter: image.lm2:73929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73929)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_parse_file](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L849)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:849 (cgltf: cgltf_parse_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-849) · [LMX adapter: image.lm2:73929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73929)
 
 
 <a id="method-capi_11b85207d942ff09"></a>
@@ -1104,8 +1104,8 @@ Source: [cgltf.h:849](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
-| `object` | `@const_cgltf_sampler` | Object within the owning asset or animation array whose zero-based index is requested. † |
+| `data` | `const: @cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `const: @cgltf_sampler` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -1115,17 +1115,17 @@ cgltf_size cgltf_sampler_index ( const cgltf_data * data , const cgltf_sampler *
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_sampler_index`](../image.lm2#L74497):**
+**Call shape [`cgltf_sampler_index`](../image.lm2#L73829):**
 
 ```lm2
 image\scene\cgltf\cgltf_sampler_index(input_data input_object)
 ```
 
-**Implementation in header:** [cgltf.h:2580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2580)
+**Implementation in header:** [cgltf.h:2580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2580) · [LMX adapter: image.lm2:73820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73820)
 
-Source: [cgltf.h:896](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L896)
+Source: [cgltf.h:896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-896) · [LMX adapter: image.lm2:73820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73820)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_sampler_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L896)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:896 (cgltf: cgltf_sampler_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-896) · [LMX adapter: image.lm2:73820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73820)
 
 
 <a id="method-capi_6aae2e916ef147b3"></a>
@@ -1135,8 +1135,8 @@ Source: [cgltf.h:896](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
-| `object` | `@const_cgltf_scene` | Object within the owning asset or animation array whose zero-based index is requested. † |
+| `data` | `const: @cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `const: @cgltf_scene` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -1146,17 +1146,17 @@ cgltf_size cgltf_scene_index ( const cgltf_data * data , const cgltf_scene * obj
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_scene_index`](../image.lm2#L74509):**
+**Call shape [`cgltf_scene_index`](../image.lm2#L73843):**
 
 ```lm2
 image\scene\cgltf\cgltf_scene_index(input_data input_object)
 ```
 
-**Implementation in header:** [cgltf.h:2610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2610)
+**Implementation in header:** [cgltf.h:2610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2610) · [LMX adapter: image.lm2:73834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73834)
 
-Source: [cgltf.h:901](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L901)
+Source: [cgltf.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-901) · [LMX adapter: image.lm2:73834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73834)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_scene_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L901)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:901 (cgltf: cgltf_scene_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-901) · [LMX adapter: image.lm2:73834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73834)
 
 
 <a id="method-capi_05c1d324e7c8a5c5"></a>
@@ -1166,8 +1166,8 @@ Source: [cgltf.h:901](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
-| `object` | `@const_cgltf_skin` | Object within the owning asset or animation array whose zero-based index is requested. † |
+| `data` | `const: @cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `const: @cgltf_skin` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -1177,17 +1177,17 @@ cgltf_size cgltf_skin_index ( const cgltf_data * data , const cgltf_skin * objec
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_skin_index`](../image.lm2#L74521):**
+**Call shape [`cgltf_skin_index`](../image.lm2#L73857):**
 
 ```lm2
 image\scene\cgltf\cgltf_skin_index(input_data input_object)
 ```
 
-**Implementation in header:** [cgltf.h:2586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2586)
+**Implementation in header:** [cgltf.h:2586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2586) · [LMX adapter: image.lm2:73848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73848)
 
-Source: [cgltf.h:897](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L897)
+Source: [cgltf.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-897) · [LMX adapter: image.lm2:73848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73848)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_skin_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L897)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:897 (cgltf: cgltf_skin_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-897) · [LMX adapter: image.lm2:73848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73848)
 
 
 <a id="method-capi_5cabe6041b41d7de"></a>
@@ -1197,8 +1197,8 @@ Source: [cgltf.h:897](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
-| `object` | `@const_cgltf_texture` | Object within the owning asset or animation array whose zero-based index is requested. † |
+| `data` | `const: @cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `object` | `const: @cgltf_texture` | Object within the owning asset or animation array whose zero-based index is requested. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -1208,17 +1208,17 @@ cgltf_size cgltf_texture_index ( const cgltf_data * data , const cgltf_texture *
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_texture_index`](../image.lm2#L74533):**
+**Call shape [`cgltf_texture_index`](../image.lm2#L73871):**
 
 ```lm2
 image\scene\cgltf\cgltf_texture_index(input_data input_object)
 ```
 
-**Implementation in header:** [cgltf.h:2574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2574)
+**Implementation in header:** [cgltf.h:2574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-2574) · [LMX adapter: image.lm2:73862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73862)
 
-Source: [cgltf.h:895](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L895)
+Source: [cgltf.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-895) · [LMX adapter: image.lm2:73862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73862)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_texture_index](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L895)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:895 (cgltf: cgltf_texture_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-895) · [LMX adapter: image.lm2:73862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73862)
 
 
 <a id="method-capi_fba943c21f20a301"></a>
@@ -1238,17 +1238,17 @@ cgltf_result cgltf_validate ( cgltf_data * data )
 
 **Native result:** `cgltf_result`.
 
-**Call shape [`cgltf_validate`](../image.lm2#L74664):**
+**Call shape [`cgltf_validate`](../image.lm2#L74016):**
 
 ```lm2
 image\scene\cgltf\cgltf_validate(input_data)
 ```
 
-**Implementation in header:** [cgltf.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1592)
+**Implementation in header:** [cgltf.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-1592) · [LMX adapter: image.lm2:74010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74010)
 
-Source: [cgltf.h:864](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L864)
+Source: [cgltf.h:864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-864) · [LMX adapter: image.lm2:74010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74010)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_validate](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf.h#L864)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf.h:864 (cgltf: cgltf_validate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=en#line-864) · [LMX adapter: image.lm2:74010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74010)
 
 
 <a id="method-capi_f19bd2a52afdf8d9"></a>
@@ -1258,10 +1258,10 @@ Source: [cgltf.h:864](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `@const_cgltf_options` | Options parameter retained by the writer interface and unused by the JSON-writing implementation. † |
+| `options` | `const: @cgltf_options` | Options parameter retained by the writer interface and unused by the JSON-writing implementation. † |
 | `buffer` | `@char` | Destination for serialized JSON, or null to request the required size only. † |
 | `size` | `cgltf_size` | Output-buffer capacity in bytes, including the terminating zero. † |
-| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `data` | `const: @cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
 
 **LMX result type:** `cgltf_size`.
 
@@ -1271,17 +1271,17 @@ cgltf_size cgltf_write ( const cgltf_options * options , char * buffer , cgltf_s
 
 **Native result:** `cgltf_size`.
 
-**Call shape [`cgltf_write`](../image.lm2#L74640):**
+**Call shape [`cgltf_write`](../image.lm2#L73990):**
 
 ```lm2
 image\scene\cgltf\cgltf_write(input_options input_buffer input_size input_data)
 ```
 
-**Implementation in header:** [cgltf_write.h:1334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf_write.h&lang=en#line-1334)
+**Implementation in header:** [cgltf_write.h:1334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf_write.h&lang=en#line-1334) · [LMX adapter: image.lm2:73977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73977)
 
-Source: [cgltf_write.h:43](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf_write.h#L43)
+Source: [cgltf_write.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf_write.h&lang=en#line-43) · [LMX adapter: image.lm2:73977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73977)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_write](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf_write.h#L43)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf_write.h:43 (cgltf: cgltf_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf_write.h&lang=en#line-43) · [LMX adapter: image.lm2:73977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73977)
 
 
 <a id="method-capi_f9bda05ccc3cd4b0"></a>
@@ -1291,9 +1291,9 @@ Source: [cgltf_write.h:43](https://github.com/jkuhlmann/cgltf/blob/360db1a95480f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `@const_cgltf_options` | Asset-processing options selecting file type and custom memory/file callbacks. † |
-| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `data` | `@const_cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
+| `options` | `const: @cgltf_options` | Asset-processing options selecting file type and custom memory/file callbacks. † |
+| `path` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
+| `data` | `const: @cgltf_data` | Parsed glTF asset graph containing scenes, nodes, meshes, materials, accessors and buffers. † |
 
 **LMX result type:** `cgltf_result`.
 
@@ -1303,14 +1303,14 @@ cgltf_result cgltf_write_file ( const cgltf_options * options , const char * pat
 
 **Native result:** `cgltf_result`.
 
-**Call shape [`cgltf_write_file`](../image.lm2#L74580):**
+**Call shape [`cgltf_write_file`](../image.lm2#L73924):**
 
 ```lm2
 image\scene\cgltf\cgltf_write_file(input_options input_path input_data)
 ```
 
-**Implementation in header:** [cgltf_write.h:1245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf_write.h&lang=en#line-1245)
+**Implementation in header:** [cgltf_write.h:1245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf_write.h&lang=en#line-1245) · [LMX adapter: image.lm2:73913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73913)
 
-Source: [cgltf_write.h:42](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf_write.h#L42)
+Source: [cgltf_write.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf_write.h&lang=en#line-42) · [LMX adapter: image.lm2:73913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73913)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [Repository: cgltf: cgltf_write_file](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102ae9c69b27c5d101167ff5ba/cgltf_write.h#L42)
+**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: GlTF](https://en.wikipedia.org/wiki/GlTF) · [Wikipedia: 3D computer graphics](https://en.wikipedia.org/wiki/3D_computer_graphics) · [C source: cgltf_write.h:42 (cgltf: cgltf_write_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf_write.h&lang=en#line-42) · [LMX adapter: image.lm2:73913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73913)

@@ -41,7 +41,7 @@ C99Help_graphics_nuklear:
     ---
     Examples:
         usage:
-            const_char_ptr: str
+            const: @char: str
             return: int
             run:
                 return: ui\nk_strlen(str)
@@ -54,10 +54,10 @@ C99Help_graphics_nuklear:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Measure the ASCII string LMX as 3 bytes."
         behavior:
-            const_char_ptr: str
+            const: @char: str
             return: int
             check:
-                const_char_ptr: input00_00 str
+                const: @char: input00_00 str
                 int: actual00 C99Help_graphics_nuklear\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0

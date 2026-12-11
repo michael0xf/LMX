@@ -54,7 +54,7 @@ bool pb_close_string_substream ( pb_istream_t * stream , pb_istream_t * substrea
 
 **Native result:** `bool`.
 
-**Call shape [`pb_close_string_substream`](../document.lm2#L8214):**
+**Call shape [`pb_close_string_substream`](../document.lm2#L8441):**
 
 ```lm2
 document\binary\nanopb\pb_close_string_substream(input_stream input_substream)
@@ -62,9 +62,9 @@ document\binary\nanopb\pb_close_string_substream(input_stream input_substream)
 
 **C implementation:** [pb_decode.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-386)
 
-Source: [pb_decode.h:210](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L210)
+Source: [pb_decode.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-210) · [LMX adapter: document.lm2:8432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8432)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_close_string_substream](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L210)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:210 (nanopb: pb_close_string_substream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-210) · [LMX adapter: document.lm2:8432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8432)
 
 
 <a id="method-capi_eacca447bf380600"></a>
@@ -77,7 +77,7 @@ Decode a single protocol buffers message from input stream into a C structure. R
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stream` | `@pb_istream_t` | Protobuf input stream: read callback and state, remaining byte limit, and error information. † |
-| `fields` | `@const_pb_msgdesc_t` | Generated message descriptor defining field numbers, storage layout, types, and callbacks for the C message structure. † |
+| `fields` | `const: @pb_msgdesc_t` | Generated message descriptor defining field numbers, storage layout, types, and callbacks for the C message structure. † |
 | `dest_struct` | `@` | C message structure to populate according to fields; callback fields must already be initialized. † |
 
 **LMX result type:** `native_bool`.
@@ -88,7 +88,7 @@ bool pb_decode ( pb_istream_t * stream , const pb_msgdesc_t * fields , void * de
 
 **Native result:** `bool`.
 
-**Call shape [`pb_decode`](../document.lm2#L7816):**
+**Call shape [`pb_decode`](../document.lm2#L7988):**
 
 ```lm2
 document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
@@ -111,9 +111,9 @@ pb_decode(&stream, MyMessage_fields, &msg);
 
 **C implementation:** [pb_decode.c:1280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1280)
 
-Source: [pb_decode.h:81](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L81) · [pb_decode.h:97](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L97)
+Source: [pb_decode.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-81) · [LMX adapter: document.lm2:7973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7973) · [pb_decode.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-97) · [LMX adapter: document.lm2:7973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7973)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_decode](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L97)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:97 (nanopb: pb_decode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-97) · [LMX adapter: document.lm2:7973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7973)
 
 
 <a id="method-capi_d09f8c7bad46bb3c"></a>
@@ -136,7 +136,7 @@ bool pb_decode_bool ( pb_istream_t * stream , bool * dest )
 
 **Native result:** `bool`.
 
-**Call shape [`pb_decode_bool`](../document.lm2#L7872):**
+**Call shape [`pb_decode_bool`](../document.lm2#L8051):**
 
 ```lm2
 document\binary\nanopb\pb_decode_bool(input_stream input_dest)
@@ -165,9 +165,9 @@ Field decoders
 
 **C implementation:** [pb_decode.c:1450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1450)
 
-Source: [pb_decode.c:1448](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.c#L1448) · [pb_decode.h:182](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L182) · [pb_decode.h:183](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L183)
+Source: [pb_decode.c:1448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1448) · [pb_decode.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-182) · [LMX adapter: document.lm2:8042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8042) · [pb_decode.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-183) · [LMX adapter: document.lm2:8042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8042)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_decode_bool](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L183)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:183 (nanopb: pb_decode_bool)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-183) · [LMX adapter: document.lm2:8042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8042)
 
 
 <a id="method-capi_ec49aebf299e2229"></a>
@@ -190,7 +190,7 @@ bool pb_decode_double_as_float ( pb_istream_t * stream , float * dest )
 
 **Native result:** `bool`.
 
-**Call shape [`pb_decode_double_as_float`](../document.lm2#L7846):**
+**Call shape [`pb_decode_double_as_float`](../document.lm2#L8023):**
 
 ```lm2
 document\binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
@@ -198,9 +198,9 @@ document\binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
 
 **C implementation:** [pb_decode.c:1767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1767)
 
-Source: [pb_decode.h:204](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L204) · [pb_decode.h:205](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L205)
+Source: [pb_decode.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-204) · [LMX adapter: document.lm2:8014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8014) · [pb_decode.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-205) · [LMX adapter: document.lm2:8014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8014)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_decode_double_as_float](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L205)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:205 (nanopb: pb_decode_double_as_float)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-205) · [LMX adapter: document.lm2:8014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8014)
 
 
 <a id="method-capi_fa118257211c9d67"></a>
@@ -213,7 +213,7 @@ Extended version of pb_decode, with several options to control the decoding proc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stream` | `@pb_istream_t` | Protobuf input stream: read callback and state, remaining byte limit, and error information. † |
-| `fields` | `@const_pb_msgdesc_t` | Generated message descriptor defining field numbers, storage layout, types, and callbacks for the C message structure. † |
+| `fields` | `const: @pb_msgdesc_t` | Generated message descriptor defining field numbers, storage layout, types, and callbacks for the C message structure. † |
 | `dest_struct` | `@` | C message structure to populate according to fields; callback fields must already be initialized. † |
 | `flags` | `uint` | PB_DECODE_* options controlling initialization, length-delimited framing, and null-terminated messages. † |
 
@@ -225,7 +225,7 @@ bool pb_decode_ex ( pb_istream_t * stream , const pb_msgdesc_t * fields , void *
 
 **Native result:** `bool`.
 
-**Call shape [`pb_decode_ex`](../document.lm2#L7833):**
+**Call shape [`pb_decode_ex`](../document.lm2#L8009):**
 
 ```lm2
 document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
@@ -258,9 +258,9 @@ Multiple flags can be combined with bitwise or (| operator)
 
 **C implementation:** [pb_decode.c:1252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1252)
 
-Source: [pb_decode.h:99](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L99) · [pb_decode.h:125](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L125)
+Source: [pb_decode.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-99) · [LMX adapter: document.lm2:7993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7993) · [pb_decode.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-125) · [LMX adapter: document.lm2:7993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7993)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_decode_ex](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L125)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:125 (nanopb: pb_decode_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-125) · [LMX adapter: document.lm2:7993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7993)
 
 
 <a id="method-capi_442a0972c3731f98"></a>
@@ -283,7 +283,7 @@ bool pb_decode_fixed32 ( pb_istream_t * stream , void * dest )
 
 **Native result:** `bool`.
 
-**Call shape [`pb_decode_fixed32`](../document.lm2#L7792):**
+**Call shape [`pb_decode_fixed32`](../document.lm2#L7960):**
 
 ```lm2
 document\binary\nanopb\pb_decode_fixed32(input_stream input_dest)
@@ -291,9 +291,9 @@ document\binary\nanopb\pb_decode_fixed32(input_stream input_dest)
 
 **C implementation:** [pb_decode.c:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1474)
 
-Source: [pb_decode.h:193](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L193) · [pb_decode.h:195](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L195)
+Source: [pb_decode.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-193) · [LMX adapter: document.lm2:7951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7951) · [pb_decode.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-195) · [LMX adapter: document.lm2:7951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7951)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_decode_fixed32](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L195)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:195 (nanopb: pb_decode_fixed32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-195) · [LMX adapter: document.lm2:7951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7951)
 
 
 <a id="method-capi_840a79ecd2f52735"></a>
@@ -316,7 +316,7 @@ bool pb_decode_fixed64 ( pb_istream_t * stream , void * dest )
 
 **Native result:** `bool`.
 
-**Call shape [`pb_decode_fixed64`](../document.lm2#L7799):**
+**Call shape [`pb_decode_fixed64`](../document.lm2#L7968):**
 
 ```lm2
 document\binary\nanopb\pb_decode_fixed64(input_stream input_dest)
@@ -324,9 +324,9 @@ document\binary\nanopb\pb_decode_fixed64(input_stream input_dest)
 
 **C implementation:** [pb_decode.c:1497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1497)
 
-Source: [pb_decode.h:198](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L198) · [pb_decode.h:200](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L200)
+Source: [pb_decode.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-198) · [LMX adapter: document.lm2:7951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7951) · [pb_decode.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-200) · [LMX adapter: document.lm2:7951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7951)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_decode_fixed64](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L200)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:200 (nanopb: pb_decode_fixed64)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-200) · [LMX adapter: document.lm2:7951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7951)
 
 
 <a id="method-capi_d9aadb871499d889"></a>
@@ -349,7 +349,7 @@ bool pb_decode_svarint ( pb_istream_t * stream , int64_t * dest )
 
 **Native result:** `bool`.
 
-**Call shape [`pb_decode_svarint`](../document.lm2#L7859):**
+**Call shape [`pb_decode_svarint`](../document.lm2#L8037):**
 
 ```lm2
 document\binary\nanopb\pb_decode_svarint(input_stream input_dest)
@@ -357,9 +357,9 @@ document\binary\nanopb\pb_decode_svarint(input_stream input_dest)
 
 **C implementation:** [pb_decode.c:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1460)
 
-Source: [pb_decode.h:185](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L185) · [pb_decode.h:188](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L188)
+Source: [pb_decode.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-185) · [LMX adapter: document.lm2:8028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8028) · [pb_decode.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-188) · [LMX adapter: document.lm2:8028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8028)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_decode_svarint](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L188)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:188 (nanopb: pb_decode_svarint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-188) · [LMX adapter: document.lm2:8028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8028)
 
 
 <a id="method-capi_bc02e1b443fd3ecf"></a>
@@ -384,7 +384,7 @@ bool pb_decode_tag ( pb_istream_t * stream , pb_wire_type_t * wire_type , uint32
 
 **Native result:** `bool`.
 
-**Call shape [`pb_decode_tag`](../document.lm2#L7920):**
+**Call shape [`pb_decode_tag`](../document.lm2#L8101):**
 
 ```lm2
 document\binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag input_eof)
@@ -392,9 +392,9 @@ document\binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag inpu
 
 **C implementation:** [pb_decode.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-294)
 
-Source: [pb_decode.h:163](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L163) · [pb_decode.h:165](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L165)
+Source: [pb_decode.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-163) · [LMX adapter: document.lm2:8087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8087) · [pb_decode.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-165) · [LMX adapter: document.lm2:8087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8087)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_decode_tag](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L165)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:165 (nanopb: pb_decode_tag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-165) · [LMX adapter: document.lm2:8087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8087)
 
 
 <a id="method-capi_d4b0434a59cbbe38"></a>
@@ -417,7 +417,7 @@ bool pb_decode_varint ( pb_istream_t * stream , uint64_t * dest )
 
 **Native result:** `bool`.
 
-**Call shape [`pb_decode_varint`](../document.lm2#L7946):**
+**Call shape [`pb_decode_varint`](../document.lm2#L8129):**
 
 ```lm2
 document\binary\nanopb\pb_decode_varint(input_stream input_dest)
@@ -425,9 +425,9 @@ document\binary\nanopb\pb_decode_varint(input_stream input_dest)
 
 **C implementation:** [pb_decode.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-246)
 
-Source: [pb_decode.h:170](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L170) · [pb_decode.h:173](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L173)
+Source: [pb_decode.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-170) · [LMX adapter: document.lm2:8120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8120) · [pb_decode.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-173) · [LMX adapter: document.lm2:8120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8120)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_decode_varint](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L173)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:173 (nanopb: pb_decode_varint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-173) · [LMX adapter: document.lm2:8120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8120)
 
 
 <a id="method-capi_332269acbc6c4581"></a>
@@ -450,7 +450,7 @@ bool pb_decode_varint32 ( pb_istream_t * stream , uint32_t * dest )
 
 **Native result:** `bool`.
 
-**Call shape [`pb_decode_varint32`](../document.lm2#L7933):**
+**Call shape [`pb_decode_varint32`](../document.lm2#L8115):**
 
 ```lm2
 document\binary\nanopb\pb_decode_varint32(input_stream input_dest)
@@ -458,9 +458,9 @@ document\binary\nanopb\pb_decode_varint32(input_stream input_dest)
 
 **C implementation:** [pb_decode.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-240)
 
-Source: [pb_decode.h:178](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L178) · [pb_decode.h:180](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L180)
+Source: [pb_decode.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-178) · [LMX adapter: document.lm2:8106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8106) · [pb_decode.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-180) · [LMX adapter: document.lm2:8106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8106)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_decode_varint32](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L180)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:180 (nanopb: pb_decode_varint32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-180) · [LMX adapter: document.lm2:8106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8106)
 
 
 <a id="method-capi_3eab66be499737ff"></a>
@@ -472,7 +472,7 @@ Source: [pb_decode.h:178](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 |---|---|---|
 | `istream` | `@pb_istream_t` | Input stream when decoding a callback field; null for encoding. † |
 | `ostream` | `@pb_ostream_t` | Output stream when encoding a callback field; null for decoding. † |
-| `field` | `@const_pb_field_t` | Current field descriptor used to locate and invoke its stored callback. † |
+| `field` | `const: @pb_field_t` | Current field descriptor used to locate and invoke its stored callback. † |
 
 **LMX result type:** `native_bool`.
 
@@ -482,7 +482,7 @@ extern bool pb_default_field_callback ( pb_istream_t * istream , pb_ostream_t * 
 
 **Native result:** `bool`.
 
-**Call shape [`pb_default_field_callback`](../document.lm2#L7902):**
+**Call shape [`pb_default_field_callback`](../document.lm2#L8082):**
 
 ```lm2
 document\binary\nanopb\pb_default_field_callback(input_istream input_ostream input_field)
@@ -490,7 +490,7 @@ document\binary\nanopb\pb_default_field_callback(input_istream input_ostream inp
 
 **C implementation:** [pb_common.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-300)
 
-Source: [pb.h:438](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb.h#L438)
+Source: [pb.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb.h&lang=en#line-438) · [LMX adapter: document.lm2:8073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8073)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb](https://github.com/nanopb/nanopb)
 
@@ -505,8 +505,8 @@ Encode a single protocol buffers message from C structure into a stream. Returns
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stream` | `@pb_ostream_t` | Protobuf output stream: write callback and state, byte limit, and number of bytes written. † |
-| `fields` | `@const_pb_msgdesc_t` | Generated message descriptor defining field numbers, storage layout, types, and callbacks for the C message structure. † |
-| `src_struct` | `const_void_ptr` | Initialized C message structure matching fields, whose field values are encoded or measured. † |
+| `fields` | `const: @pb_msgdesc_t` | Generated message descriptor defining field numbers, storage layout, types, and callbacks for the C message structure. † |
+| `src_struct` | `const: @` | Initialized C message structure matching fields, whose field values are encoded or measured. † |
 
 **LMX result type:** `native_bool`.
 
@@ -516,7 +516,7 @@ bool pb_encode ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const voi
 
 **Native result:** `bool`.
 
-**Call shape [`pb_encode`](../document.lm2#L8069):**
+**Call shape [`pb_encode`](../document.lm2#L8263):**
 
 ```lm2
 document\binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
@@ -542,9 +542,9 @@ Encode all fields *
 
 **C implementation:** [pb_encode.c:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-521)
 
-Source: [pb_encode.c:517](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.c#L517) · [pb_encode.h:63](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L63) · [pb_encode.h:77](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L77)
+Source: [pb_encode.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-517) · [pb_encode.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-63) · [LMX adapter: document.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8248) · [pb_encode.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-77) · [LMX adapter: document.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8248)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_encode](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L77)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:77 (nanopb: pb_encode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-77) · [LMX adapter: document.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8248)
 
 
 <a id="method-capi_fd5681b3d8d2645f"></a>
@@ -557,8 +557,8 @@ Extended version of pb_encode, with several options to control the encoding proc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stream` | `@pb_ostream_t` | Protobuf output stream: write callback and state, byte limit, and number of bytes written. † |
-| `fields` | `@const_pb_msgdesc_t` | Generated message descriptor defining field numbers, storage layout, types, and callbacks for the C message structure. † |
-| `src_struct` | `const_void_ptr` | Initialized C message structure matching fields, whose field values are encoded or measured. † |
+| `fields` | `const: @pb_msgdesc_t` | Generated message descriptor defining field numbers, storage layout, types, and callbacks for the C message structure. † |
+| `src_struct` | `const: @` | Initialized C message structure matching fields, whose field values are encoded or measured. † |
 | `flags` | `uint` | PB_ENCODE_* options for a length prefix or a trailing zero byte. † |
 
 **LMX result type:** `native_bool`.
@@ -569,7 +569,7 @@ bool pb_encode_ex ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const 
 
 **Native result:** `bool`.
 
-**Call shape [`pb_encode_ex`](../document.lm2#L8096):**
+**Call shape [`pb_encode_ex`](../document.lm2#L8296):**
 
 ```lm2
 document\binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct input_flags)
@@ -591,9 +591,9 @@ is a better option for compatibility.
 
 **C implementation:** [pb_encode.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-545)
 
-Source: [pb_encode.h:79](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L79) · [pb_encode.h:93](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L93)
+Source: [pb_encode.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-79) · [LMX adapter: document.lm2:8281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8281) · [pb_encode.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-93) · [LMX adapter: document.lm2:8281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8281)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_encode_ex](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L93)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:93 (nanopb: pb_encode_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-93) · [LMX adapter: document.lm2:8281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8281)
 
 
 <a id="method-capi_21725e27a32d82e2"></a>
@@ -606,7 +606,7 @@ Encode a fixed32, sfixed32 or float value. You need to pass a pointer to a 4-byt
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stream` | `@pb_ostream_t` | Protobuf output stream: write callback and state, byte limit, and number of bytes written. † |
-| `value` | `const_void_ptr` | Address of the four-byte C value encoded as fixed32, sfixed32, or float. † |
+| `value` | `const: @` | Address of the four-byte C value encoded as fixed32, sfixed32, or float. † |
 
 **LMX result type:** `native_bool`.
 
@@ -616,7 +616,7 @@ bool pb_encode_fixed32 ( pb_ostream_t * stream , const void * value )
 
 **Native result:** `bool`.
 
-**Call shape [`pb_encode_fixed32`](../document.lm2#L7959):**
+**Call shape [`pb_encode_fixed32`](../document.lm2#L8143):**
 
 ```lm2
 document\binary\nanopb\pb_encode_fixed32(input_stream input_value)
@@ -624,9 +624,9 @@ document\binary\nanopb\pb_encode_fixed32(input_stream input_value)
 
 **C implementation:** [pb_encode.c:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-646)
 
-Source: [pb_encode.h:168](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L168) · [pb_encode.h:170](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L170)
+Source: [pb_encode.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-168) · [LMX adapter: document.lm2:8134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8134) · [pb_encode.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-170) · [LMX adapter: document.lm2:8134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8134)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_encode_fixed32](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L170)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:170 (nanopb: pb_encode_fixed32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-170) · [LMX adapter: document.lm2:8134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8134)
 
 
 <a id="method-capi_88816a066ece8c87"></a>
@@ -639,7 +639,7 @@ Encode a fixed64, sfixed64 or double value. You need to pass a pointer to a 8-by
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stream` | `@pb_ostream_t` | Protobuf output stream: write callback and state, byte limit, and number of bytes written. † |
-| `value` | `const_void_ptr` | Address of the eight-byte C value encoded as fixed64, sfixed64, or double. † |
+| `value` | `const: @` | Address of the eight-byte C value encoded as fixed64, sfixed64, or double. † |
 
 **LMX result type:** `native_bool`.
 
@@ -649,7 +649,7 @@ bool pb_encode_fixed64 ( pb_ostream_t * stream , const void * value )
 
 **Native result:** `bool`.
 
-**Call shape [`pb_encode_fixed64`](../document.lm2#L7966):**
+**Call shape [`pb_encode_fixed64`](../document.lm2#L8151):**
 
 ```lm2
 document\binary\nanopb\pb_encode_fixed64(input_stream input_value)
@@ -657,9 +657,9 @@ document\binary\nanopb\pb_encode_fixed64(input_stream input_value)
 
 **C implementation:** [pb_encode.c:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-663)
 
-Source: [pb_encode.h:173](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L173) · [pb_encode.h:175](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L175)
+Source: [pb_encode.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-173) · [LMX adapter: document.lm2:8134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8134) · [pb_encode.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-175) · [LMX adapter: document.lm2:8134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8134)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_encode_fixed64](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L175)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:175 (nanopb: pb_encode_fixed64)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-175) · [LMX adapter: document.lm2:8134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8134)
 
 
 <a id="method-capi_4d8e57d91903814f"></a>
@@ -682,7 +682,7 @@ bool pb_encode_float_as_double ( pb_ostream_t * stream , float value )
 
 **Native result:** `bool`.
 
-**Call shape [`pb_encode_float_as_double`](../document.lm2#L7979):**
+**Call shape [`pb_encode_float_as_double`](../document.lm2#L8165):**
 
 ```lm2
 document\binary\nanopb\pb_encode_float_as_double(input_stream input_value)
@@ -690,9 +690,9 @@ document\binary\nanopb\pb_encode_float_as_double(input_stream input_value)
 
 **C implementation:** [pb_encode.c:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-964)
 
-Source: [pb_encode.h:179](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L179) · [pb_encode.h:181](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L181)
+Source: [pb_encode.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-179) · [LMX adapter: document.lm2:8156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8156) · [pb_encode.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-181) · [LMX adapter: document.lm2:8156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8156)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_encode_float_as_double](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L181)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:181 (nanopb: pb_encode_float_as_double)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-181) · [LMX adapter: document.lm2:8156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8156)
 
 
 <a id="method-capi_485f0b4ddeac7324"></a>
@@ -705,7 +705,7 @@ Encode a string or bytes type field. For strings, pass strlen(s) as size.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stream` | `@pb_ostream_t` | Protobuf output stream: write callback and state, byte limit, and number of bytes written. † |
-| `buffer` | `@const_pb_byte_t` | String or bytes-field payload to encode after its length. † |
+| `buffer` | `const: @pb_byte_t` | String or bytes-field payload to encode after its length. † |
 | `size` | `size_t` | Payload length in bytes; a C-string terminator is not encoded. † |
 
 **LMX result type:** `native_bool`.
@@ -716,7 +716,7 @@ bool pb_encode_string ( pb_ostream_t * stream , const pb_byte_t * buffer , size_
 
 **Native result:** `bool`.
 
-**Call shape [`pb_encode_string`](../document.lm2#L8038):**
+**Call shape [`pb_encode_string`](../document.lm2#L8228):**
 
 ```lm2
 document\binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
@@ -724,9 +724,9 @@ document\binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
 
 **C implementation:** [pb_encode.c:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-725)
 
-Source: [pb_encode.h:165](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L165) · [pb_encode.h:166](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L166)
+Source: [pb_encode.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-165) · [LMX adapter: document.lm2:8217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8217) · [pb_encode.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-166) · [LMX adapter: document.lm2:8217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8217)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_encode_string](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L166)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:166 (nanopb: pb_encode_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-166) · [LMX adapter: document.lm2:8217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8217)
 
 
 <a id="method-capi_59ee3ef668f7aa1b"></a>
@@ -739,8 +739,8 @@ Encode a submessage field. You need to pass the pb_field_t array and pointer to 
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stream` | `@pb_ostream_t` | Protobuf output stream: write callback and state, byte limit, and number of bytes written. † |
-| `fields` | `@const_pb_msgdesc_t` | Generated message descriptor defining field numbers, storage layout, types, and callbacks for the C message structure. † |
-| `src_struct` | `const_void_ptr` | Initialized C message structure matching fields, whose field values are encoded or measured. † |
+| `fields` | `const: @pb_msgdesc_t` | Generated message descriptor defining field numbers, storage layout, types, and callbacks for the C message structure. † |
+| `src_struct` | `const: @` | Initialized C message structure matching fields, whose field values are encoded or measured. † |
 
 **LMX result type:** `native_bool`.
 
@@ -750,7 +750,7 @@ bool pb_encode_submessage ( pb_ostream_t * stream , const pb_msgdesc_t * fields 
 
 **Native result:** `bool`.
 
-**Call shape [`pb_encode_submessage`](../document.lm2#L8079):**
+**Call shape [`pb_encode_submessage`](../document.lm2#L8276):**
 
 ```lm2
 document\binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_struct)
@@ -758,9 +758,9 @@ document\binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_
 
 **C implementation:** [pb_encode.c:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-733)
 
-Source: [pb_encode.h:184](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L184) · [pb_encode.h:189](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L189)
+Source: [pb_encode.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-184) · [LMX adapter: document.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8248) · [pb_encode.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-189) · [LMX adapter: document.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8248)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_encode_submessage](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L189)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:189 (nanopb: pb_encode_submessage)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-189) · [LMX adapter: document.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8248)
 
 
 <a id="method-capi_80b46ca6f04d3e98"></a>
@@ -783,7 +783,7 @@ bool pb_encode_svarint ( pb_ostream_t * stream , int64_t value )
 
 **Native result:** `bool`.
 
-**Call shape [`pb_encode_svarint`](../document.lm2#L7992):**
+**Call shape [`pb_encode_svarint`](../document.lm2#L8179):**
 
 ```lm2
 document\binary\nanopb\pb_encode_svarint(input_stream input_value)
@@ -791,9 +791,9 @@ document\binary\nanopb\pb_encode_svarint(input_stream input_value)
 
 **C implementation:** [pb_encode.c:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-634)
 
-Source: [pb_encode.h:157](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L157) · [pb_encode.h:160](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L160)
+Source: [pb_encode.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-157) · [LMX adapter: document.lm2:8170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8170) · [pb_encode.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-160) · [LMX adapter: document.lm2:8170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8170)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_encode_svarint](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L160)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:160 (nanopb: pb_encode_svarint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-160) · [LMX adapter: document.lm2:8170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8170)
 
 
 <a id="method-capi_a54e4a7cd9436da1"></a>
@@ -817,7 +817,7 @@ bool pb_encode_tag ( pb_ostream_t * stream , pb_wire_type_t wiretype , uint32_t 
 
 **Native result:** `bool`.
 
-**Call shape [`pb_encode_tag`](../document.lm2#L8008):**
+**Call shape [`pb_encode_tag`](../document.lm2#L8196):**
 
 ```lm2
 document\binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_number)
@@ -825,9 +825,9 @@ document\binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_num
 
 **C implementation:** [pb_encode.c:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-684)
 
-Source: [pb_encode.h:145](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L145) · [pb_encode.h:147](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L147)
+Source: [pb_encode.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-145) · [LMX adapter: document.lm2:8184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8184) · [pb_encode.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-147) · [LMX adapter: document.lm2:8184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8184)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_encode_tag](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L147)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:147 (nanopb: pb_encode_tag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-147) · [LMX adapter: document.lm2:8184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8184)
 
 <a id="scenario-more_data_nanopb_varint"></a>
 **Encode a Protocol Buffers field explicitly**
@@ -876,7 +876,7 @@ Encode field header based on type and field number defined in the field structur
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stream` | `@pb_ostream_t` | Protobuf output stream: write callback and state, byte limit, and number of bytes written. † |
-| `field` | `@const_pb_field_iter_t` | Field iterator whose current field supplies the number and type for the tag. † |
+| `field` | `const: @pb_field_iter_t` | Field iterator whose current field supplies the number and type for the tag. † |
 
 **LMX result type:** `native_bool`.
 
@@ -886,7 +886,7 @@ bool pb_encode_tag_for_field ( pb_ostream_t * stream , const pb_field_iter_t * f
 
 **Native result:** `bool`.
 
-**Call shape [`pb_encode_tag_for_field`](../document.lm2#L8052):**
+**Call shape [`pb_encode_tag_for_field`](../document.lm2#L8243):**
 
 ```lm2
 document\binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
@@ -894,9 +894,9 @@ document\binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
 
 **C implementation:** [pb_encode.c:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-690)
 
-Source: [pb_encode.h:141](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L141) · [pb_encode.h:143](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L143)
+Source: [pb_encode.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-141) · [LMX adapter: document.lm2:8233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8233) · [pb_encode.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-143) · [LMX adapter: document.lm2:8233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8233)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_encode_tag_for_field](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L143)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:143 (nanopb: pb_encode_tag_for_field)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-143) · [LMX adapter: document.lm2:8233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8233)
 
 
 <a id="method-capi_c147d1fb808842eb"></a>
@@ -919,7 +919,7 @@ bool pb_encode_varint ( pb_ostream_t * stream , uint64_t value )
 
 **Native result:** `bool`.
 
-**Call shape [`pb_encode_varint`](../document.lm2#L8109):**
+**Call shape [`pb_encode_varint`](../document.lm2#L8310):**
 
 ```lm2
 document\binary\nanopb\pb_encode_varint(input_stream input_value)
@@ -927,9 +927,9 @@ document\binary\nanopb\pb_encode_varint(input_stream input_value)
 
 **C implementation:** [pb_encode.c:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-616)
 
-Source: [pb_encode.h:149](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L149) · [pb_encode.h:152](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L152)
+Source: [pb_encode.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-149) · [LMX adapter: document.lm2:8301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8301) · [pb_encode.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-152) · [LMX adapter: document.lm2:8301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8301)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_encode_varint](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L152)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:152 (nanopb: pb_encode_varint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-152) · [LMX adapter: document.lm2:8301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8301)
 
 
 <a id="method-capi_eb471c4867fb7323"></a>
@@ -942,7 +942,7 @@ Initialize the field iterator structure to beginning. Returns false if the messa
 | Name | LMX type | Meaning |
 |---|---|---|
 | `iter` | `@pb_field_iter_t` | Field iterator tracking the current descriptor, tag, data pointer, array count, and field type. † |
-| `desc` | `@const_pb_msgdesc_t` | Generated descriptor of the message whose fields will be traversed. † |
+| `desc` | `const: @pb_msgdesc_t` | Generated descriptor of the message whose fields will be traversed. † |
 | `message` | `@` | C message instance whose field storage is associated with the iterator. † |
 
 **LMX result type:** `native_bool`.
@@ -953,7 +953,7 @@ bool pb_field_iter_begin ( pb_field_iter_t * iter , const pb_msgdesc_t * desc , 
 
 **Native result:** `bool`.
 
-**Call shape [`pb_field_iter_begin`](../document.lm2#L7740):**
+**Call shape [`pb_field_iter_begin`](../document.lm2#L7903):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
@@ -961,9 +961,9 @@ document\binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
 
 **C implementation:** [pb_common.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-156)
 
-Source: [pb_common.h:14](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L14) · [pb_common.h:16](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L16)
+Source: [pb_common.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-14) · [LMX adapter: document.lm2:7892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7892) · [pb_common.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-16) · [LMX adapter: document.lm2:7892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7892)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_field_iter_begin](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L16)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_common.h:16 (nanopb: pb_field_iter_begin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-16) · [LMX adapter: document.lm2:7892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7892)
 
 
 <a id="method-capi_b893e321c12cd883"></a>
@@ -976,8 +976,8 @@ Same as pb_field_iter_begin(), but for const message pointer. Note that the poin
 | Name | LMX type | Meaning |
 |---|---|---|
 | `iter` | `@pb_field_iter_t` | Field iterator tracking the current descriptor, tag, data pointer, array count, and field type. † |
-| `desc` | `@const_pb_msgdesc_t` | Generated descriptor of the message whose fields will be traversed. † |
-| `message` | `const_void_ptr` | C message instance whose field storage is associated with the iterator. † |
+| `desc` | `const: @pb_msgdesc_t` | Generated descriptor of the message whose fields will be traversed. † |
+| `message` | `const: @` | C message instance whose field storage is associated with the iterator. † |
 
 **LMX result type:** `native_bool`.
 
@@ -987,7 +987,7 @@ bool pb_field_iter_begin_const ( pb_field_iter_t * iter , const pb_msgdesc_t * d
 
 **Native result:** `bool`.
 
-**Call shape [`pb_field_iter_begin_const`](../document.lm2#L7725):**
+**Call shape [`pb_field_iter_begin_const`](../document.lm2#L7887):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_message)
@@ -995,9 +995,9 @@ document\binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_mes
 
 **C implementation:** [pb_common.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-290)
 
-Source: [pb_common.h:21](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L21) · [pb_common.h:24](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L24)
+Source: [pb_common.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-21) · [LMX adapter: document.lm2:7875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7875) · [pb_common.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-24) · [LMX adapter: document.lm2:7875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7875)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_field_iter_begin_const](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L24)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_common.h:24 (nanopb: pb_field_iter_begin_const)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-24) · [LMX adapter: document.lm2:7875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7875)
 
 
 <a id="method-capi_578b259e10b59f75"></a>
@@ -1020,7 +1020,7 @@ bool pb_field_iter_begin_extension ( pb_field_iter_t * iter , pb_extension_t * e
 
 **Native result:** `bool`.
 
-**Call shape [`pb_field_iter_begin_extension`](../document.lm2#L7753):**
+**Call shape [`pb_field_iter_begin_extension`](../document.lm2#L7918):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
@@ -1028,9 +1028,9 @@ document\binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
 
 **C implementation:** [pb_common.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-166)
 
-Source: [pb_common.h:18](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L18) · [pb_common.h:19](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L19)
+Source: [pb_common.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-18) · [LMX adapter: document.lm2:7908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7908) · [pb_common.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-19) · [LMX adapter: document.lm2:7908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7908)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_field_iter_begin_extension](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L19)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_common.h:19 (nanopb: pb_field_iter_begin_extension)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-19) · [LMX adapter: document.lm2:7908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7908)
 
 
 <a id="method-capi_3eb6e85baedeaa3d"></a>
@@ -1041,7 +1041,7 @@ Source: [pb_common.h:18](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 | Name | LMX type | Meaning |
 |---|---|---|
 | `iter` | `@pb_field_iter_t` | Field iterator tracking the current descriptor, tag, data pointer, array count, and field type. † |
-| `extension` | `@const_pb_extension_t` | Extension record containing its descriptor, destination data, and linked extension state. † |
+| `extension` | `const: @pb_extension_t` | Extension record containing its descriptor, destination data, and linked extension state. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1051,7 +1051,7 @@ bool pb_field_iter_begin_extension_const ( pb_field_iter_t * iter , const pb_ext
 
 **Native result:** `bool`.
 
-**Call shape [`pb_field_iter_begin_extension_const`](../document.lm2#L7709):**
+**Call shape [`pb_field_iter_begin_extension_const`](../document.lm2#L7870):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_extension)
@@ -1059,9 +1059,9 @@ document\binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_exte
 
 **C implementation:** [pb_common.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-295)
 
-Source: [pb_common.h:25](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L25)
+Source: [pb_common.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-25) · [LMX adapter: document.lm2:7861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7861)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_field_iter_begin_extension_const](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L25)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_common.h:25 (nanopb: pb_field_iter_begin_extension_const)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-25) · [LMX adapter: document.lm2:7861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7861)
 
 
 <a id="method-capi_9b9ee467dc069452"></a>
@@ -1084,7 +1084,7 @@ bool pb_field_iter_find ( pb_field_iter_t * iter , uint32_t tag )
 
 **Native result:** `bool`.
 
-**Call shape [`pb_field_iter_find`](../document.lm2#L7766):**
+**Call shape [`pb_field_iter_find`](../document.lm2#L7932):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_find(input_iter input_tag)
@@ -1092,9 +1092,9 @@ document\binary\nanopb\pb_field_iter_find(input_iter input_tag)
 
 **C implementation:** [pb_common.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-195)
 
-Source: [pb_common.h:31](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L31) · [pb_common.h:33](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L33)
+Source: [pb_common.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-31) · [LMX adapter: document.lm2:7923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7923) · [pb_common.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-33) · [LMX adapter: document.lm2:7923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7923)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_field_iter_find](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L33)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_common.h:33 (nanopb: pb_field_iter_find)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-33) · [LMX adapter: document.lm2:7923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7923)
 
 
 <a id="method-capi_0ce51e3e884ffe94"></a>
@@ -1116,7 +1116,7 @@ bool pb_field_iter_find_extension ( pb_field_iter_t * iter )
 
 **Native result:** `bool`.
 
-**Call shape [`pb_field_iter_find_extension`](../document.lm2#L8196):**
+**Call shape [`pb_field_iter_find_extension`](../document.lm2#L8420):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_find_extension(input_iter)
@@ -1124,9 +1124,9 @@ document\binary\nanopb\pb_field_iter_find_extension(input_iter)
 
 **C implementation:** [pb_common.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-246)
 
-Source: [pb_common.h:35](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L35) · [pb_common.h:37](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L37)
+Source: [pb_common.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-35) · [LMX adapter: document.lm2:8412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8412) · [pb_common.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-37) · [LMX adapter: document.lm2:8412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8412)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_field_iter_find_extension](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L37)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_common.h:37 (nanopb: pb_field_iter_find_extension)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-37) · [LMX adapter: document.lm2:8412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8412)
 
 
 <a id="method-capi_b1fbdf1349b110c0"></a>
@@ -1148,7 +1148,7 @@ bool pb_field_iter_next ( pb_field_iter_t * iter )
 
 **Native result:** `bool`.
 
-**Call shape [`pb_field_iter_next`](../document.lm2#L8202):**
+**Call shape [`pb_field_iter_next`](../document.lm2#L8427):**
 
 ```lm2
 document\binary\nanopb\pb_field_iter_next(input_iter)
@@ -1156,9 +1156,9 @@ document\binary\nanopb\pb_field_iter_next(input_iter)
 
 **C implementation:** [pb_common.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-188)
 
-Source: [pb_common.h:27](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L27) · [pb_common.h:29](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L29)
+Source: [pb_common.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-27) · [LMX adapter: document.lm2:8412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8412) · [pb_common.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-29) · [LMX adapter: document.lm2:8412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8412)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_field_iter_next](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L29)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_common.h:29 (nanopb: pb_field_iter_next)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-29) · [LMX adapter: document.lm2:8412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8412)
 
 
 <a id="method-capi_2c2de848b28f8979"></a>
@@ -1171,8 +1171,8 @@ Encode the message to get the size of the encoded data, but do not store the dat
 | Name | LMX type | Meaning |
 |---|---|---|
 | `size` | `@size_t` | Receives the byte length that encoding the supplied message would produce. † |
-| `fields` | `@const_pb_msgdesc_t` | Generated message descriptor defining field numbers, storage layout, types, and callbacks for the C message structure. † |
-| `src_struct` | `const_void_ptr` | Initialized C message structure matching fields, whose field values are encoded or measured. † |
+| `fields` | `const: @pb_msgdesc_t` | Generated message descriptor defining field numbers, storage layout, types, and callbacks for the C message structure. † |
+| `src_struct` | `const: @` | Initialized C message structure matching fields, whose field values are encoded or measured. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1182,7 +1182,7 @@ bool pb_get_encoded_size ( size_t * size , const pb_msgdesc_t * fields , const v
 
 **Native result:** `bool`.
 
-**Call shape [`pb_get_encoded_size`](../document.lm2#L8124):**
+**Call shape [`pb_get_encoded_size`](../document.lm2#L8327):**
 
 ```lm2
 document\binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_struct)
@@ -1190,9 +1190,9 @@ document\binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_str
 
 **C implementation:** [pb_encode.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-566)
 
-Source: [pb_encode.h:99](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L99) · [pb_encode.h:101](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L101)
+Source: [pb_encode.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-99) · [LMX adapter: document.lm2:8315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8315) · [pb_encode.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-101) · [LMX adapter: document.lm2:8315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8315)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_get_encoded_size](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L101)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:101 (nanopb: pb_get_encoded_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-101) · [LMX adapter: document.lm2:8315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8315)
 
 
 <a id="method-capi_749724f6a09cbfc0"></a>
@@ -1204,7 +1204,7 @@ Create an input stream for reading from a memory buffer.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `@const_pb_byte_t` | Encoded message bytes backing the input stream. † |
+| `buf` | `const: @pb_byte_t` | Encoded message bytes backing the input stream. † |
 | `msglen` | `size_t` | Actual encoded message length in bytes, not the allocation capacity. † |
 
 **LMX result type:** `pb_istream_t`.
@@ -1215,7 +1215,7 @@ pb_istream_t pb_istream_from_buffer ( const pb_byte_t * buf , size_t msglen )
 
 **Native result:** `pb_istream_t`.
 
-**Call shape [`pb_istream_from_buffer`](../document.lm2#L7669):**
+**Call shape [`pb_istream_from_buffer`](../document.lm2#L7827):**
 
 ```lm2
 document\binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
@@ -1234,9 +1234,9 @@ a file or a network socket.
 
 **C implementation:** [pb_decode.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-143)
 
-Source: [pb_decode.h:143](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L143) · [pb_decode.h:151](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L151)
+Source: [pb_decode.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-143) · [LMX adapter: document.lm2:7819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7819) · [pb_decode.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-151) · [LMX adapter: document.lm2:7819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7819)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_istream_from_buffer](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L151)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:151 (nanopb: pb_istream_from_buffer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-151) · [LMX adapter: document.lm2:7819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7819)
 
 
 <a id="method-capi_310818ad93097060"></a>
@@ -1259,7 +1259,7 @@ bool pb_make_string_substream ( pb_istream_t * stream , pb_istream_t * substream
 
 **Native result:** `bool`.
 
-**Call shape [`pb_make_string_substream`](../document.lm2#L8221):**
+**Call shape [`pb_make_string_substream`](../document.lm2#L8449):**
 
 ```lm2
 document\binary\nanopb\pb_make_string_substream(input_stream input_substream)
@@ -1275,9 +1275,9 @@ Remember to close the substream using pb_close_string_substream().
 
 **C implementation:** [pb_decode.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-365)
 
-Source: [pb_decode.c:362](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.c#L362) · [pb_decode.h:208](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L208) · [pb_decode.h:209](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L209)
+Source: [pb_decode.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-362) · [pb_decode.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-208) · [LMX adapter: document.lm2:8432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8432) · [pb_decode.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-209) · [LMX adapter: document.lm2:8432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8432)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_make_string_substream](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L209)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:209 (nanopb: pb_make_string_substream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-209) · [LMX adapter: document.lm2:8432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8432)
 
 
 <a id="method-capi_8176051447849d37"></a>
@@ -1300,7 +1300,7 @@ pb_ostream_t pb_ostream_from_buffer ( pb_byte_t * buf , size_t bufsize )
 
 **Native result:** `pb_ostream_t`.
 
-**Call shape [`pb_ostream_from_buffer`](../document.lm2#L7697):**
+**Call shape [`pb_ostream_from_buffer`](../document.lm2#L7856):**
 
 ```lm2
 document\binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
@@ -1316,9 +1316,9 @@ a file or a network socket.
 
 **C implementation:** [pb_encode.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-72)
 
-Source: [pb_encode.h:107](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L107) · [pb_encode.h:114](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L114)
+Source: [pb_encode.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-107) · [LMX adapter: document.lm2:7847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7847) · [pb_encode.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-114) · [LMX adapter: document.lm2:7847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7847)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_ostream_from_buffer](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L114)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:114 (nanopb: pb_ostream_from_buffer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-114) · [LMX adapter: document.lm2:7847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7847)
 
 
 <a id="method-capi_82670cb00e26698b"></a>
@@ -1342,7 +1342,7 @@ bool pb_read ( pb_istream_t * stream , pb_byte_t * buf , size_t count )
 
 **Native result:** `bool`.
 
-**Call shape [`pb_read`](../document.lm2#L7888):**
+**Call shape [`pb_read`](../document.lm2#L8068):**
 
 ```lm2
 document\binary\nanopb\pb_read(input_stream input_buf input_count)
@@ -1350,9 +1350,9 @@ document\binary\nanopb\pb_read(input_stream input_buf input_count)
 
 **C implementation:** [pb_decode.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-82)
 
-Source: [pb_decode.h:153](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L153) · [pb_decode.h:156](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L156)
+Source: [pb_decode.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-153) · [LMX adapter: document.lm2:8056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8056) · [pb_decode.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-156) · [LMX adapter: document.lm2:8056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8056)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_read](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L156)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:156 (nanopb: pb_read)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-156) · [LMX adapter: document.lm2:8056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8056)
 
 
 <a id="method-capi_e214601120be9049"></a>
@@ -1364,7 +1364,7 @@ Release any allocated pointer fields. If you use dynamic allocation, you should 
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fields` | `@const_pb_msgdesc_t` | Generated message descriptor defining field numbers, storage layout, types, and callbacks for the C message structure. † |
+| `fields` | `const: @pb_msgdesc_t` | Generated message descriptor defining field numbers, storage layout, types, and callbacks for the C message structure. † |
 | `dest_struct` | `@` | Decoded C message structure whose dynamically allocated pointer fields are released. † |
 
 ```c
@@ -1373,7 +1373,7 @@ void pb_release ( const pb_msgdesc_t * fields , void * dest_struct )
 
 **Native result:** `void`.
 
-**Call shape [`pb_release`](../document.lm2#L7683):**
+**Call shape [`pb_release`](../document.lm2#L7842):**
 
 ```lm2
 document\binary\nanopb\pb_release(input_fields input_dest_struct)
@@ -1381,9 +1381,9 @@ document\binary\nanopb\pb_release(input_fields input_dest_struct)
 
 **C implementation — source variants:** [pb_decode.c:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1424) · [pb_decode.c:1440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1440)
 
-Source: [pb_decode.h:133](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L133) · [pb_decode.h:137](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L137)
+Source: [pb_decode.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-133) · [LMX adapter: document.lm2:7832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7832) · [pb_decode.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-137) · [LMX adapter: document.lm2:7832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7832)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_release](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L137)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:137 (nanopb: pb_release)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-137) · [LMX adapter: document.lm2:7832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7832)
 
 
 <a id="method-capi_ce05218773a74065"></a>
@@ -1406,7 +1406,7 @@ bool pb_skip_field ( pb_istream_t * stream , pb_wire_type_t wire_type )
 
 **Native result:** `bool`.
 
-**Call shape [`pb_skip_field`](../document.lm2#L7779):**
+**Call shape [`pb_skip_field`](../document.lm2#L7946):**
 
 ```lm2
 document\binary\nanopb\pb_skip_field(input_stream input_wire_type)
@@ -1428,9 +1428,9 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [pb_decode.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-311)
 
-Source: [pb_decode.h:167](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L167) · [pb_decode.h:168](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L168)
+Source: [pb_decode.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-167) · [LMX adapter: document.lm2:7937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7937) · [pb_decode.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-168) · [LMX adapter: document.lm2:7937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7937)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_skip_field](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L168)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:168 (nanopb: pb_skip_field)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-168) · [LMX adapter: document.lm2:7937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7937)
 
 
 <a id="method-capi_a91b7bd7b30e865e"></a>
@@ -1442,7 +1442,7 @@ Validate UTF-8 text string
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | Zero-terminated UTF-8 byte string whose encoding is checked. † |
+| `s` | `const: @char` | Zero-terminated UTF-8 byte string whose encoding is checked. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1452,7 +1452,7 @@ bool pb_validate_utf8 ( const char * s )
 
 **Native result:** `bool`.
 
-**Call shape [`pb_validate_utf8`](../document.lm2#L7606):**
+**Call shape [`pb_validate_utf8`](../document.lm2#L7814):**
 
 ```lm2
 document\binary\nanopb\pb_validate_utf8(input_s)
@@ -1474,9 +1474,9 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [pb_common.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-334)
 
-Source: [pb_common.h:40](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L40) · [pb_common.h:41](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L41)
+Source: [pb_common.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-40) · [LMX adapter: document.lm2:7808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7808) · [pb_common.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-41) · [LMX adapter: document.lm2:7808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7808)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_validate_utf8](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_common.h#L41)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_common.h:41 (nanopb: pb_validate_utf8)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-41) · [LMX adapter: document.lm2:7808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7808)
 
 
 <a id="method-capi_7cbc287123f968c0"></a>
@@ -1489,7 +1489,7 @@ Function to write into a pb_ostream_t stream. You can use this if you need to ap
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stream` | `@pb_ostream_t` | Protobuf output stream: write callback and state, byte limit, and number of bytes written. † |
-| `buf` | `@const_pb_byte_t` | Source bytes to append to the output stream. † |
+| `buf` | `const: @pb_byte_t` | Source bytes to append to the output stream. † |
 | `count` | `size_t` | Number of bytes to transfer through the stream. † |
 
 **LMX result type:** `native_bool`.
@@ -1500,7 +1500,7 @@ bool pb_write ( pb_ostream_t * stream , const pb_byte_t * buf , size_t count )
 
 **Native result:** `bool`.
 
-**Call shape [`pb_write`](../document.lm2#L8024):**
+**Call shape [`pb_write`](../document.lm2#L8213):**
 
 ```lm2
 document\binary\nanopb\pb_write(input_stream input_buf input_count)
@@ -1508,6 +1508,6 @@ document\binary\nanopb\pb_write(input_stream input_buf input_count)
 
 **C implementation:** [pb_encode.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-93)
 
-Source: [pb_encode.h:131](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L131) · [pb_encode.h:134](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L134)
+Source: [pb_encode.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-131) · [LMX adapter: document.lm2:8201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8201) · [pb_encode.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-134) · [LMX adapter: document.lm2:8201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8201)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb: pb_write](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L134)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:134 (nanopb: pb_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-134) · [LMX adapter: document.lm2:8201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8201)

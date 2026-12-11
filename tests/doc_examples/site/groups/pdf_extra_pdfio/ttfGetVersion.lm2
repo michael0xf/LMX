@@ -1,2 +1,2 @@
-const_char_ptr: address document\pdf\pdfio\ttfGetVersion(font)
+const: @char: address document\pdf\pdfio\ttfGetVersion(font)
 int: hasAddress address != 0

@@ -46,7 +46,7 @@ C99Help_documents_yxml:
     Examples:
         usage:
             @document\markup\yxml\yxml_t: x
-            const_char_ptr: s
+            const: @char: s
             return: size_t
             run:
                 return: document\markup\yxml_symlen(x s)
@@ -60,11 +60,11 @@ C99Help_documents_yxml:
         []char: oracle "Measure the root element name immediately after parsing <root>."
         behavior:
             @document\markup\yxml\yxml_t: x
-            const_char_ptr: s
+            const: @char: s
             return: int
             check:
                 @document\markup\yxml\yxml_t: input00_00 x
-                const_char_ptr: input00_01 s
+                const: @char: input00_01 s
                 size_t: actual00 C99Help_documents_yxml\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (4)
                     return: 0

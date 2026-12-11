@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/base_stc.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [seq](../bindings/seq.lm2#L5801).
+Адаптеры: [seq](../bindings/seq.lm2#L5724).
 
 Версия: `5.0`.
 Записей: **561**; кандидатов вызова: **140**; scalar prototypes: **2**.

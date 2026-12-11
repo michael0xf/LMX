@@ -50,7 +50,7 @@ These functions are not related to compression but are exported anyway because t
 | Name | LMX type | Meaning |
 |---|---|---|
 | `adler` | `uLong` | Checksum accumulated before processing this byte block; use the algorithm's initial value for the first block. † |
-| `buf` | `@const_Bytef` | Bytes added to the checksum; a null buffer requests its initial value. † |
+| `buf` | `const: @Bytef` | Bytes added to the checksum; a null buffer requests its initial value. † |
 | `len` | `uInt` | Number of input bytes included in the checksum update. † |
 
 **LMX result type:** `uLong`.
@@ -61,7 +61,7 @@ ZEXTERN uLong ZEXPORT adler32 ( uLong adler , const Bytef * buf , uInt len )
 
 **Native result:** `uLong`.
 
-**Call shape [`adler32`](../archive.lm2#L12586):**
+**Call shape [`adler32`](../archive.lm2#L12594):**
 
 ```lm2
 archive\zlib\adler32(input_adler input_buf input_len)
@@ -69,7 +69,7 @@ archive\zlib\adler32(input_adler input_buf input_len)
 
 **C implementation:** [adler32.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fadler32.c&lang=en#line-128)
 
-Source: [zlib.h:1813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1813) · [zlib.h:1819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1819)
+Source: [zlib.h:1813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1813) · [LMX adapter: archive.lm2:12582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12582) · [zlib.h:1819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1819) · [LMX adapter: archive.lm2:12582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12582)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -123,7 +123,7 @@ ZEXTERN uLong ZEXPORT adler32_combine ( uLong , uLong , z_off_t )
 
 **Native result:** `uLong`.
 
-**Call shape [`adler32_combine`](../archive.lm2#L12669):**
+**Call shape [`adler32_combine`](../archive.lm2#L12680):**
 
 ```lm2
 archive\zlib\adler32_combine(input_arg1 input_arg2 input_arg3)
@@ -131,7 +131,7 @@ archive\zlib\adler32_combine(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [adler32.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fadler32.c&lang=en#line-158)
 
-Source: [zlib.h:2030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2030) · [adler32.c:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/adler32.c#L158)
+Source: [zlib.h:2030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2030) · [LMX adapter: archive.lm2:12671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12671) · [adler32.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fadler32.c&lang=en#line-158)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -155,7 +155,7 @@ ZEXTERN uLong ZEXPORT adler32_combine64 ( uLong , uLong , z_off64_t )
 
 **Native result:** `uLong`.
 
-**Call shape [`adler32_combine64`](../archive.lm2#L12648):**
+**Call shape [`adler32_combine64`](../archive.lm2#L12659):**
 
 ```lm2
 archive\zlib\adler32_combine64(input_arg1 input_arg2 input_arg3)
@@ -163,7 +163,7 @@ archive\zlib\adler32_combine64(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [adler32.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fadler32.c&lang=en#line-162)
 
-Source: [zlib.h:1993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1993) · [adler32.c:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/adler32.c#L162)
+Source: [zlib.h:1993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1993) · [LMX adapter: archive.lm2:12650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12650) · [adler32.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fadler32.c&lang=en#line-162)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -178,7 +178,7 @@ Update a running Adler-32 checksum with the bytes buf[0..len-1] and return the u
 | Name | LMX type | Meaning |
 |---|---|---|
 | `adler` | `uLong` | Checksum accumulated before processing this byte block; use the algorithm's initial value for the first block. † |
-| `buf` | `@const_Bytef` | Bytes added to the checksum; a null buffer requests its initial value. † |
+| `buf` | `const: @Bytef` | Bytes added to the checksum; a null buffer requests its initial value. † |
 | `len` | `z_size_t` | Number of input bytes included in the checksum update. † |
 
 **LMX result type:** `uLong`.
@@ -189,7 +189,7 @@ ZEXTERN uLong ZEXPORT adler32_z ( uLong adler , const Bytef * buf , z_size_t len
 
 **Native result:** `uLong`.
 
-**Call shape [`adler32_z`](../archive.lm2#L12617):**
+**Call shape [`adler32_z`](../archive.lm2#L12627):**
 
 ```lm2
 archive\zlib\adler32_z(input_adler input_buf input_len)
@@ -214,7 +214,7 @@ if (adler != original_adler) error();
 
 **C implementation:** [adler32.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fadler32.c&lang=en#line-61)
 
-Source: [zlib.h:1820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1820) · [zlib.h:1839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1839)
+Source: [zlib.h:1820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1820) · [LMX adapter: archive.lm2:12614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12614) · [zlib.h:1839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1839) · [LMX adapter: archive.lm2:12614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12614)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -230,7 +230,7 @@ The following utility functions are implemented on top of the basic stream-orien
 |---|---|---|
 | `dest` | `@Bytef` | Destination storage for the operation result. † |
 | `destLen` | `@uLongf` | Length or extent of the data referenced by `dest`. † |
-| `source` | `@const_Bytef` | Source data used by the operation. † |
+| `source` | `const: @Bytef` | Source data used by the operation. † |
 | `sourceLen` | `uLong` | Length or extent of the data referenced by `source`. † |
 
 **LMX result type:** `int`.
@@ -241,7 +241,7 @@ ZEXTERN int ZEXPORT compress ( Bytef * dest , uLongf * destLen , const Bytef * s
 
 **Native result:** `int`.
 
-**Call shape [`compress`](../archive.lm2#L12473):**
+**Call shape [`compress`](../archive.lm2#L12478):**
 
 ```lm2
 archive\zlib\compress(input_dest input_destLen input_source input_sourceLen)
@@ -249,7 +249,7 @@ archive\zlib\compress(input_dest input_destLen input_source input_sourceLen)
 
 **C implementation:** [compress.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-82)
 
-Source: [zlib.h:1266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1266) · [zlib.h:1275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1275)
+Source: [zlib.h:1266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1266) · [LMX adapter: archive.lm2:12463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12463) · [zlib.h:1275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1275) · [LMX adapter: archive.lm2:12463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12463)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -265,7 +265,7 @@ Compresses the source buffer into the destination buffer. sourceLen is the byte 
 |---|---|---|
 | `dest` | `@Bytef` | Destination storage for the operation result. † |
 | `destLen` | `@uLongf` | Length or extent of the data referenced by `dest`. † |
-| `source` | `@const_Bytef` | Source data used by the operation. † |
+| `source` | `const: @Bytef` | Source data used by the operation. † |
 | `sourceLen` | `uLong` | Length or extent of the data referenced by `source`. † |
 | `level` | `int` | Compression effort level, including Z_DEFAULT_COMPRESSION; higher levels generally spend more work finding matches. † |
 
@@ -277,7 +277,7 @@ ZEXTERN int ZEXPORT compress2 ( Bytef * dest , uLongf * destLen , const Bytef * 
 
 **Native result:** `int`.
 
-**Call shape [`compress2`](../archive.lm2#L12505):**
+**Call shape [`compress2`](../archive.lm2#L12511):**
 
 ```lm2
 archive\zlib\compress2(input_dest input_destLen input_source input_sourceLen input_level)
@@ -294,7 +294,7 @@ buffer.
 
 **C implementation:** [compress.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-67)
 
-Source: [zlib.h:1279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1279) · [zlib.h:1292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1292)
+Source: [zlib.h:1279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1279) · [LMX adapter: archive.lm2:12493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12493) · [zlib.h:1292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1292) · [LMX adapter: archive.lm2:12493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12493)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -349,7 +349,7 @@ The restored length and every byte match the original. Allocated capacity is kep
 |---|---|---|
 | `dest` | `@Bytef` | Destination storage for the operation result. † |
 | `destLen` | `@z_size_t` | Length or extent of the data referenced by `dest`. † |
-| `source` | `@const_Bytef` | Source data used by the operation. † |
+| `source` | `const: @Bytef` | Source data used by the operation. † |
 | `sourceLen` | `z_size_t` | Length or extent of the data referenced by `source`. † |
 | `level` | `int` | Compression effort level, including Z_DEFAULT_COMPRESSION; higher levels generally spend more work finding matches. † |
 
@@ -361,7 +361,7 @@ ZEXTERN int ZEXPORT compress2_z ( Bytef * dest , z_size_t * destLen , const Byte
 
 **Native result:** `int`.
 
-**Call shape [`compress2_z`](../archive.lm2#L12570):**
+**Call shape [`compress2_z`](../archive.lm2#L12577):**
 
 ```lm2
 archive\zlib\compress2_z(input_dest input_destLen input_source input_sourceLen input_level)
@@ -380,7 +380,7 @@ The _z versions of the functions take size_t length arguments.
 
 **C implementation:** [compress.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-24)
 
-Source: [compress.c:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/compress.c#L11) · [zlib.h:1295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1295)
+Source: [compress.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-11) · [zlib.h:1295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1295) · [LMX adapter: archive.lm2:12560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12560)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -404,7 +404,7 @@ ZEXTERN uLong ZEXPORT compressBound ( uLong sourceLen )
 
 **Native result:** `uLong`.
 
-**Call shape [`compressBound`](../archive.lm2#L13183):**
+**Call shape [`compressBound`](../archive.lm2#L13206):**
 
 ```lm2
 archive\zlib\compressBound(input_sourceLen)
@@ -421,7 +421,7 @@ Z_STREAM_ERROR if the level parameter is invalid.
 
 **C implementation:** [compress.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-96)
 
-Source: [zlib.h:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1298) · [zlib.h:1311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1311)
+Source: [zlib.h:1298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1298) · [LMX adapter: archive.lm2:13197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13197) · [zlib.h:1311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1311) · [LMX adapter: archive.lm2:13197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13197)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -445,7 +445,7 @@ ZEXTERN z_size_t ZEXPORT compressBound_z ( z_size_t sourceLen )
 
 **Native result:** `z_size_t`.
 
-**Call shape [`compressBound_z`](../archive.lm2#L13295):**
+**Call shape [`compressBound_z`](../archive.lm2#L13318):**
 
 ```lm2
 archive\zlib\compressBound_z(input_sourceLen)
@@ -453,7 +453,7 @@ archive\zlib\compressBound_z(input_sourceLen)
 
 **C implementation:** [compress.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-91)
 
-Source: [compress.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/compress.c#L87) · [zlib.h:1312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1312)
+Source: [compress.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-87) · [zlib.h:1312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1312) · [LMX adapter: archive.lm2:13311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13311)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -467,7 +467,7 @@ Source: [compress.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `dest` | `@Bytef` | Destination storage for the operation result. † |
 | `destLen` | `@z_size_t` | Length or extent of the data referenced by `dest`. † |
-| `source` | `@const_Bytef` | Source data used by the operation. † |
+| `source` | `const: @Bytef` | Source data used by the operation. † |
 | `sourceLen` | `z_size_t` | Length or extent of the data referenced by `source`. † |
 
 **LMX result type:** `int`.
@@ -478,7 +478,7 @@ ZEXTERN int ZEXPORT compress_z ( Bytef * dest , z_size_t * destLen , const Bytef
 
 **Native result:** `int`.
 
-**Call shape [`compress_z`](../archive.lm2#L12541):**
+**Call shape [`compress_z`](../archive.lm2#L12547):**
 
 ```lm2
 archive\zlib\compress_z(input_dest input_destLen input_source input_sourceLen)
@@ -486,7 +486,7 @@ archive\zlib\compress_z(input_dest input_destLen input_source input_sourceLen)
 
 **C implementation:** [compress.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-77)
 
-Source: [zlib.h:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1277)
+Source: [zlib.h:1277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1277) · [LMX adapter: archive.lm2:12536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12536)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -501,7 +501,7 @@ ZEXTERN uLong ZEXPORT adler32_combine(uLong adler1, uLong adler2, z_off_t len2);
 | Name | LMX type | Meaning |
 |---|---|---|
 | `crc` | `uLong` | Checksum accumulated before processing this byte block; use the algorithm's initial value for the first block. † |
-| `buf` | `@const_Bytef` | Bytes added to the checksum; a null buffer requests its initial value. † |
+| `buf` | `const: @Bytef` | Bytes added to the checksum; a null buffer requests its initial value. † |
 | `len` | `uInt` | Number of input bytes included in the checksum update. † |
 
 **LMX result type:** `uLong`.
@@ -512,7 +512,7 @@ ZEXTERN uLong ZEXPORT crc32 ( uLong crc , const Bytef * buf , uInt len )
 
 **Native result:** `uLong`.
 
-**Call shape [`crc32`](../archive.lm2#L12600):**
+**Call shape [`crc32`](../archive.lm2#L12609):**
 
 ```lm2
 archive\zlib\crc32(input_crc input_buf input_len)
@@ -532,7 +532,7 @@ negative, the result has no meaning or utility.
 
 **C implementation:** [crc32.c:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-946)
 
-Source: [zlib.h:1846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1846) · [zlib.h:1858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1858)
+Source: [zlib.h:1846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1846) · [LMX adapter: archive.lm2:12598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12598) · [zlib.h:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1858) · [LMX adapter: archive.lm2:12598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12598)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -556,7 +556,7 @@ ZEXTERN uLong ZEXPORT crc32_combine ( uLong , uLong , z_off_t )
 
 **Native result:** `uLong`.
 
-**Call shape [`crc32_combine`](../archive.lm2#L12676):**
+**Call shape [`crc32_combine`](../archive.lm2#L12687):**
 
 ```lm2
 archive\zlib\crc32_combine(input_arg1 input_arg2 input_arg3)
@@ -564,7 +564,7 @@ archive\zlib\crc32_combine(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [crc32.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-981)
 
-Source: [zlib.h:2031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2031) · [crc32.c:981](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/crc32.c#L981)
+Source: [zlib.h:2031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2031) · [LMX adapter: archive.lm2:12671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12671) · [crc32.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-981)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -619,7 +619,7 @@ ZEXTERN uLong ZEXPORT crc32_combine64 ( uLong , uLong , z_off64_t )
 
 **Native result:** `uLong`.
 
-**Call shape [`crc32_combine64`](../archive.lm2#L12655):**
+**Call shape [`crc32_combine64`](../archive.lm2#L12666):**
 
 ```lm2
 archive\zlib\crc32_combine64(input_arg1 input_arg2 input_arg3)
@@ -627,7 +627,7 @@ archive\zlib\crc32_combine64(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [crc32.c:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-976)
 
-Source: [zlib.h:1994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1994) · [crc32.c:976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/crc32.c#L976)
+Source: [zlib.h:1994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1994) · [LMX adapter: archive.lm2:12650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12650) · [crc32.c:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-976)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -649,7 +649,7 @@ ZEXTERN uLong ZEXPORT crc32_combine_gen ( z_off_t )
 
 **Native result:** `uLong`.
 
-**Call shape [`crc32_combine_gen`](../archive.lm2#L13273):**
+**Call shape [`crc32_combine_gen`](../archive.lm2#L13296):**
 
 ```lm2
 archive\zlib\crc32_combine_gen(input_arg1)
@@ -657,7 +657,7 @@ archive\zlib\crc32_combine_gen(input_arg1)
 
 **C implementation:** [crc32.c:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-964)
 
-Source: [zlib.h:2032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2032) · [crc32.c:964](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/crc32.c#L964)
+Source: [zlib.h:2032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2032) · [LMX adapter: archive.lm2:13291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13291) · [crc32.c:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-964)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -679,7 +679,7 @@ ZEXTERN uLong ZEXPORT crc32_combine_gen64 ( z_off64_t )
 
 **Native result:** `uLong`.
 
-**Call shape [`crc32_combine_gen64`](../archive.lm2#L13253):**
+**Call shape [`crc32_combine_gen64`](../archive.lm2#L13276):**
 
 ```lm2
 archive\zlib\crc32_combine_gen64(input_arg1)
@@ -687,7 +687,7 @@ archive\zlib\crc32_combine_gen64(input_arg1)
 
 **C implementation:** [crc32.c:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-954)
 
-Source: [zlib.h:1995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1995) · [crc32.c:954](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/crc32.c#L954)
+Source: [zlib.h:1995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1995) · [LMX adapter: archive.lm2:13271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13271) · [crc32.c:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-954)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -713,7 +713,7 @@ ZEXTERN uLong ZEXPORT crc32_combine_op ( uLong crc1 , uLong crc2 , uLong op )
 
 **Native result:** `uLong`.
 
-**Call shape [`crc32_combine_op`](../archive.lm2#L13170):**
+**Call shape [`crc32_combine_op`](../archive.lm2#L13193):**
 
 ```lm2
 archive\zlib\crc32_combine_op(input_crc1 input_crc2 input_op)
@@ -729,7 +729,7 @@ crc32_combine_op(). len2 must be non-negative, otherwise zero is returned.
 
 **C implementation:** [crc32.c:969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-969)
 
-Source: [zlib.h:1893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1893) · [zlib.h:1900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1900)
+Source: [zlib.h:1893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1893) · [LMX adapter: archive.lm2:13183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13183) · [zlib.h:1900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1900) · [LMX adapter: archive.lm2:13183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13183)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -744,7 +744,7 @@ Update a running CRC-32 with the bytes buf[0..len-1] and return the updated CRC-
 | Name | LMX type | Meaning |
 |---|---|---|
 | `crc` | `uLong` | Checksum accumulated before processing this byte block; use the algorithm's initial value for the first block. † |
-| `buf` | `@const_Bytef` | Bytes added to the checksum; a null buffer requests its initial value. † |
+| `buf` | `const: @Bytef` | Bytes added to the checksum; a null buffer requests its initial value. † |
 | `len` | `z_size_t` | Number of input bytes included in the checksum update. † |
 
 **LMX result type:** `uLong`.
@@ -755,7 +755,7 @@ ZEXTERN uLong ZEXPORT crc32_z ( uLong crc , const Bytef * buf , z_size_t len )
 
 **Native result:** `uLong`.
 
-**Call shape [`crc32_z`](../archive.lm2#L12634):**
+**Call shape [`crc32_z`](../archive.lm2#L12645):**
 
 ```lm2
 archive\zlib\crc32_z(input_crc input_buf input_len)
@@ -777,7 +777,7 @@ if (crc != original_crc) error();
 
 **C implementation — source variants:** [crc32.c:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-508) · [crc32.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-626)
 
-Source: [zlib.h:1859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1859) · [zlib.h:1876](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1876)
+Source: [zlib.h:1859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1859) · [LMX adapter: archive.lm2:12631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12631) · [zlib.h:1876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1876) · [LMX adapter: archive.lm2:12631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12631)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -802,7 +802,7 @@ ZEXTERN int ZEXPORT deflate ( z_streamp strm , int flush )
 
 **Native result:** `int`.
 
-**Call shape [`deflate`](../archive.lm2#L12803):**
+**Call shape [`deflate`](../archive.lm2#L12817):**
 
 ```lm2
 archive\zlib\deflate(input_strm input_flush)
@@ -833,7 +833,7 @@ this will be done by deflate().
 
 **C implementation:** [deflate.c:1000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-1000)
 
-Source: [zlib.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L231) · [zlib.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L254)
+Source: [zlib.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-231) · [LMX adapter: archive.lm2:12808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12808) · [zlib.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-254) · [LMX adapter: archive.lm2:12808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12808)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -858,7 +858,7 @@ ZEXTERN uLong ZEXPORT deflateBound ( z_streamp strm , uLong sourceLen )
 
 **Native result:** `uLong`.
 
-**Call shape [`deflateBound`](../archive.lm2#L13081):**
+**Call shape [`deflateBound`](../archive.lm2#L13104):**
 
 ```lm2
 archive\zlib\deflateBound(input_strm input_sourceLen)
@@ -874,7 +874,7 @@ returns Z_OK on success, or Z_STREAM_ERROR for an invalid deflate stream.
 
 **C implementation:** [deflate.c:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-948)
 
-Source: [zlib.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L758) · [zlib.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L770)
+Source: [zlib.h:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-758) · [LMX adapter: archive.lm2:13093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13093) · [zlib.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-770) · [LMX adapter: archive.lm2:13093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13093)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -899,7 +899,7 @@ ZEXTERN z_size_t ZEXPORT deflateBound_z ( z_streamp strm , z_size_t sourceLen )
 
 **Native result:** `z_size_t`.
 
-**Call shape [`deflateBound_z`](../archive.lm2#L13096):**
+**Call shape [`deflateBound_z`](../archive.lm2#L13119):**
 
 ```lm2
 archive\zlib\deflateBound_z(input_strm input_sourceLen)
@@ -931,7 +931,7 @@ Shifts are used to approximate divisions, for speed.
 
 **C implementation:** [deflate.c:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-875)
 
-Source: [deflate.c:851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/deflate.c#L851) · [zlib.h:771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L771)
+Source: [deflate.c:851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-851) · [zlib.h:771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-771) · [LMX adapter: archive.lm2:13109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13109)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -956,7 +956,7 @@ ZEXTERN int ZEXPORT deflateCopy ( z_streamp dest , z_streamp source )
 
 **Native result:** `int`.
 
-**Call shape [`deflateCopy`](../archive.lm2#L13353):**
+**Call shape [`deflateCopy`](../archive.lm2#L13376):**
 
 ```lm2
 archive\zlib\deflateCopy(input_dest input_source)
@@ -984,7 +984,7 @@ doesn't have enough memory anyway to duplicate compression states).
 
 **C implementation:** [deflate.c:1336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-1336)
 
-Source: [deflate.c:1331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/deflate.c#L1331) · [zlib.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L665) · [zlib.h:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L684)
+Source: [deflate.c:1331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-1331) · [zlib.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-665) · [LMX adapter: archive.lm2:13365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13365) · [zlib.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-684) · [LMX adapter: archive.lm2:13365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13365)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -1008,7 +1008,7 @@ ZEXTERN int ZEXPORT deflateEnd ( z_streamp strm )
 
 **Native result:** `int`.
 
-**Call shape [`deflateEnd`](../archive.lm2#L13373):**
+**Call shape [`deflateEnd`](../archive.lm2#L13396):**
 
 ```lm2
 archive\zlib\deflateEnd(input_strm)
@@ -1125,7 +1125,7 @@ continue compressing.
 
 **C implementation:** [deflate.c:1312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-1312)
 
-Source: [zlib.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L255) · [zlib.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L367)
+Source: [zlib.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-255) · [LMX adapter: archive.lm2:13388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13388) · [zlib.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-367) · [LMX adapter: archive.lm2:13388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13388)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -1151,7 +1151,7 @@ ZEXTERN int ZEXPORT deflateGetDictionary ( z_streamp strm , Bytef * dictionary ,
 
 **Native result:** `int`.
 
-**Call shape [`deflateGetDictionary`](../archive.lm2#L12998):**
+**Call shape [`deflateGetDictionary`](../archive.lm2#L13018):**
 
 ```lm2
 archive\zlib\deflateGetDictionary(input_strm input_dictionary input_dictLength)
@@ -1194,7 +1194,7 @@ not perform any compression: this will be done by deflate().
 
 **C implementation:** [deflate.c:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-625)
 
-Source: [zlib.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L621) · [zlib.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L662)
+Source: [zlib.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-621) · [LMX adapter: archive.lm2:13005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13005) · [zlib.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-662) · [LMX adapter: archive.lm2:13005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13005)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -1212,7 +1212,7 @@ Source: [zlib.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `windowBits` | `int` | Logarithmic sliding-window size plus the raw-deflate or gzip wrapper selection. † |
 | `memLevel` | `int` | Internal compression-memory level controlling hash tables and pending-symbol storage. † |
 | `strategy` | `int` | Z_* compression strategy selecting match-search and coding behavior for the data. † |
-| `version` | `const_char_ptr` | Caller's zlib version string checked for ABI compatibility during initialization. † |
+| `version` | `const: @char` | Caller's zlib version string checked for ABI compatibility during initialization. † |
 | `stream_size` | `int` | Caller's sizeof(z_stream), checked against the library's stream structure size. † |
 
 **LMX result type:** `int`.
@@ -1223,7 +1223,7 @@ ZEXTERN int ZEXPORT deflateInit2_ ( z_streamp strm , int level , int method , in
 
 **Native result:** `int`.
 
-**Call shape [`deflateInit2_`](../archive.lm2#L12960):**
+**Call shape [`deflateInit2_`](../archive.lm2#L12979):**
 
 ```lm2
 archive\zlib\deflateInit2_(input_strm input_level input_method input_windowBits input_memLevel input_strategy input_version input_stream_size)
@@ -1231,7 +1231,7 @@ archive\zlib\deflateInit2_(input_strm input_level input_method input_windowBits 
 
 **C implementation:** [deflate.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-387)
 
-Source: [zlib.h:1917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1917)
+Source: [zlib.h:1917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1917) · [LMX adapter: archive.lm2:12959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12959)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -1247,7 +1247,7 @@ deflateInit and inflateInit are macros to allow checking the zlib version and th
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
 | `level` | `int` | Compression effort level, including Z_DEFAULT_COMPRESSION; higher levels generally spend more work finding matches. † |
-| `version` | `const_char_ptr` | Caller's zlib version string checked for ABI compatibility during initialization. † |
+| `version` | `const: @char` | Caller's zlib version string checked for ABI compatibility during initialization. † |
 | `stream_size` | `int` | Caller's sizeof(z_stream), checked against the library's stream structure size. † |
 
 **LMX result type:** `int`.
@@ -1258,7 +1258,7 @@ ZEXTERN int ZEXPORT deflateInit_ ( z_streamp strm , int level , const char * ver
 
 **Native result:** `int`.
 
-**Call shape [`deflateInit_`](../archive.lm2#L12856):**
+**Call shape [`deflateInit_`](../archive.lm2#L12872):**
 
 ```lm2
 archive\zlib\deflateInit_(input_strm input_level input_version input_stream_size)
@@ -1266,7 +1266,7 @@ archive\zlib\deflateInit_(input_strm input_level input_version input_stream_size
 
 **C implementation:** [deflate.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-379)
 
-Source: [zlib.h:1910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1910) · [zlib.h:1913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1913)
+Source: [zlib.h:1910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1910) · [LMX adapter: archive.lm2:12859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12859) · [zlib.h:1913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1913) · [LMX adapter: archive.lm2:12859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12859)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -1292,7 +1292,7 @@ ZEXTERN int ZEXPORT deflateParams ( z_streamp strm , int level , int strategy )
 
 **Native result:** `int`.
 
-**Call shape [`deflateParams`](../archive.lm2#L12914):**
+**Call shape [`deflateParams`](../archive.lm2#L12932):**
 
 ```lm2
 archive\zlib\deflateParams(input_strm input_level input_strategy)
@@ -1308,7 +1308,7 @@ stream state was inconsistent (such as zalloc or state being Z_NULL).
 
 **C implementation:** [deflate.c:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-793)
 
-Source: [zlib.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L705) · [zlib.h:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L715)
+Source: [zlib.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-705) · [LMX adapter: archive.lm2:12919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12919) · [zlib.h:715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-715) · [LMX adapter: archive.lm2:12919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12919)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -1334,7 +1334,7 @@ ZEXTERN int ZEXPORT deflatePending ( z_streamp strm , unsigned * pending , int *
 
 **Native result:** `int`.
 
-**Call shape [`deflatePending`](../archive.lm2#L13065):**
+**Call shape [`deflatePending`](../archive.lm2#L13088):**
 
 ```lm2
 archive\zlib\deflatePending(input_strm input_pending input_bits)
@@ -1354,7 +1354,7 @@ that a long is 32 bits on Windows.
 
 **C implementation:** [deflate.c:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-736)
 
-Source: [zlib.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L772) · [zlib.h:788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L788)
+Source: [zlib.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-772) · [LMX adapter: archive.lm2:13076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13076) · [zlib.h:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-788) · [LMX adapter: archive.lm2:13076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13076)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -1380,7 +1380,7 @@ ZEXTERN int ZEXPORT deflatePrime ( z_streamp strm , int bits , int value )
 
 **Native result:** `int`.
 
-**Call shape [`deflatePrime`](../archive.lm2#L12888):**
+**Call shape [`deflatePrime`](../archive.lm2#L12904):**
 
 ```lm2
 archive\zlib\deflatePrime(input_strm input_bits input_value)
@@ -1396,7 +1396,7 @@ stream state was inconsistent.
 
 **C implementation:** [deflate.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-759)
 
-Source: [zlib.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L808) · [zlib.h:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L818)
+Source: [zlib.h:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-808) · [LMX adapter: archive.lm2:12892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12892) · [zlib.h:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-818) · [LMX adapter: archive.lm2:12892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12892)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -1420,7 +1420,7 @@ ZEXTERN int ZEXPORT deflateReset ( z_streamp strm )
 
 **Native result:** `int`.
 
-**Call shape [`deflateReset`](../archive.lm2#L13379):**
+**Call shape [`deflateReset`](../archive.lm2#L13402):**
 
 ```lm2
 archive\zlib\deflateReset(input_strm)
@@ -1459,7 +1459,7 @@ be called safely, though dest is not a usable stream.
 
 **C implementation:** [deflate.c:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-718)
 
-Source: [zlib.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L686) · [zlib.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L704)
+Source: [zlib.h:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-686) · [LMX adapter: archive.lm2:13388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13388) · [zlib.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-704) · [LMX adapter: archive.lm2:13388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13388)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -1481,7 +1481,7 @@ ZEXTERN int ZEXPORT deflateResetKeep ( z_streamp )
 
 **Native result:** `int`.
 
-**Call shape [`deflateResetKeep`](../archive.lm2#L13315):**
+**Call shape [`deflateResetKeep`](../archive.lm2#L13338):**
 
 ```lm2
 archive\zlib\deflateResetKeep(input_arg1)
@@ -1489,7 +1489,7 @@ archive\zlib\deflateResetKeep(input_arg1)
 
 **C implementation:** [deflate.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-644)
 
-Source: [zlib.h:2051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2051) · [deflate.c:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/deflate.c#L644)
+Source: [zlib.h:2051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2051) · [LMX adapter: archive.lm2:13333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13333) · [deflate.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-644)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -1504,7 +1504,7 @@ ZEXTERN int ZEXPORT deflateInit2(z_streamp strm, int level, int method, int wind
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `dictionary` | `@const_Bytef` | Preset dictionary bytes used to initialize the compression or decompression history. † |
+| `dictionary` | `const: @Bytef` | Preset dictionary bytes used to initialize the compression or decompression history. † |
 | `dictLength` | `uInt` | Number of preset dictionary bytes. † |
 
 **LMX result type:** `int`.
@@ -1515,7 +1515,7 @@ ZEXTERN int ZEXPORT deflateSetDictionary ( z_streamp strm , const Bytef * dictio
 
 **Native result:** `int`.
 
-**Call shape [`deflateSetDictionary`](../archive.lm2#L13024):**
+**Call shape [`deflateSetDictionary`](../archive.lm2#L13045):**
 
 ```lm2
 archive\zlib\deflateSetDictionary(input_strm input_dictionary input_dictLength)
@@ -1610,7 +1610,7 @@ compression: this will be done by deflate().
 
 **C implementation:** [deflate.c:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-558)
 
-Source: [zlib.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L542) · [zlib.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L618)
+Source: [zlib.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-542) · [LMX adapter: archive.lm2:13033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13033) · [zlib.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-618) · [LMX adapter: archive.lm2:13033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13033)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -1635,7 +1635,7 @@ ZEXTERN int ZEXPORT deflateSetHeader ( z_streamp strm , gz_headerp head )
 
 **Native result:** `int`.
 
-**Call shape [`deflateSetHeader`](../archive.lm2#L12743):**
+**Call shape [`deflateSetHeader`](../archive.lm2#L12754):**
 
 ```lm2
 archive\zlib\deflateSetHeader(input_strm input_head)
@@ -1652,7 +1652,7 @@ source stream state was inconsistent.
 
 **C implementation:** [deflate.c:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-728)
 
-Source: [zlib.h:821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L821) · [zlib.h:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L835)
+Source: [zlib.h:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-821) · [LMX adapter: archive.lm2:12743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12743) · [zlib.h:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-835) · [LMX adapter: archive.lm2:12743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12743)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -1680,7 +1680,7 @@ ZEXTERN int ZEXPORT deflateTune ( z_streamp strm , int good_length , int max_laz
 
 **Native result:** `int`.
 
-**Call shape [`deflateTune`](../archive.lm2#L12936):**
+**Call shape [`deflateTune`](../archive.lm2#L12954):**
 
 ```lm2
 archive\zlib\deflateTune(input_strm input_good_length input_max_lazy input_nice_length input_max_chain)
@@ -1718,7 +1718,7 @@ retried with more output space.
 
 **C implementation:** [deflate.c:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-838)
 
-Source: [zlib.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L718) · [zlib.h:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L753)
+Source: [zlib.h:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-718) · [LMX adapter: archive.lm2:12937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12937) · [zlib.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-753) · [LMX adapter: archive.lm2:12937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12937)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -1743,7 +1743,7 @@ ZEXTERN int ZEXPORT deflateUsed ( z_streamp strm , int * bits )
 
 **Native result:** `int`.
 
-**Call shape [`deflateUsed`](../archive.lm2#L13048):**
+**Call shape [`deflateUsed`](../archive.lm2#L13071):**
 
 ```lm2
 archive\zlib\deflateUsed(input_strm input_bits)
@@ -1762,7 +1762,7 @@ of an unsigned.
 
 **C implementation:** [deflate.c:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-751)
 
-Source: [zlib.h:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L791) · [zlib.h:806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L806)
+Source: [zlib.h:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-791) · [LMX adapter: archive.lm2:13059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13059) · [zlib.h:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-806) · [LMX adapter: archive.lm2:13059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13059)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -1784,7 +1784,7 @@ ZEXTERN const z_crc_t FAR * ZEXPORT get_crc_table ( void )
 
 **Native result:** `const z_crc_t FAR *`.
 
-**Call shape [`get_crc_table`](../archive.lm2#L13116):**
+**Call shape [`get_crc_table`](../archive.lm2#L13139):**
 
 ```lm2
 archive\zlib\get_crc_table()
@@ -1792,7 +1792,7 @@ archive\zlib\get_crc_table()
 
 **C implementation:** [crc32.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-482)
 
-Source: [crc32.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/crc32.c#L478) · [zlib.h:2046](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2046)
+Source: [crc32.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-478) · [zlib.h:2046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2046) · [LMX adapter: archive.lm2:13132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13132)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -1817,7 +1817,7 @@ ZEXTERN int ZEXPORT gzbuffer ( gzFile file , unsigned size )
 
 **Native result:** `int`.
 
-**Call shape [`gzbuffer`](../archive.lm2#L12342):**
+**Call shape [`gzbuffer`](../archive.lm2#L12347):**
 
 ```lm2
 archive\zlib\gzbuffer(input_file input_size)
@@ -1848,7 +1848,7 @@ will not detect if fd is invalid (unless fd is -1).
 
 **C implementation:** [gzlib.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-327)
 
-Source: [gzlib.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L326) · [zlib.h:1409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1409) · [zlib.h:1433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1433)
+Source: [gzlib.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-326) · [zlib.h:1409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1409) · [LMX adapter: archive.lm2:12336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12336) · [zlib.h:1433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1433) · [LMX adapter: archive.lm2:12336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12336)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -1870,7 +1870,7 @@ ZEXTERN void ZEXPORT gzclearerr ( gzFile file )
 
 **Native result:** `void`.
 
-**Call shape [`gzclearerr`](../archive.lm2#L12171):**
+**Call shape [`gzclearerr`](../archive.lm2#L12174):**
 
 ```lm2
 archive\zlib\gzclearerr(input_file)
@@ -1893,7 +1893,7 @@ functions above that do not distinguish those cases in their return values.
 
 **C implementation:** [gzlib.c:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-535)
 
-Source: [gzlib.c:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L534) · [zlib.h:1785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1785) · [zlib.h:1802](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1802)
+Source: [gzlib.c:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-534) · [zlib.h:1785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1785) · [LMX adapter: archive.lm2:12166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12166) · [zlib.h:1802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1802) · [LMX adapter: archive.lm2:12166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12166)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -1917,7 +1917,7 @@ ZEXTERN int ZEXPORT gzclose ( gzFile file )
 
 **Native result:** `int`.
 
-**Call shape [`gzclose`](../archive.lm2#L12111):**
+**Call shape [`gzclose`](../archive.lm2#L12114):**
 
 ```lm2
 archive\zlib\gzclose(input_file)
@@ -1952,7 +1952,7 @@ unneeded compression or decompression routines.
 
 **C implementation:** [gzclose.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzclose.c&lang=en#line-11)
 
-Source: [gzclose.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzclose.c#L8) · [zlib.h:1736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1736) · [zlib.h:1759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1759)
+Source: [gzclose.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzclose.c&lang=en#line-8) · [zlib.h:1736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1736) · [LMX adapter: archive.lm2:12107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12107) · [zlib.h:1759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1759) · [LMX adapter: archive.lm2:12107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12107)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -1976,7 +1976,7 @@ ZEXTERN int ZEXPORT gzclose_r ( gzFile file )
 
 **Native result:** `int`.
 
-**Call shape [`gzclose_r`](../archive.lm2#L12119):**
+**Call shape [`gzclose_r`](../archive.lm2#L12122):**
 
 ```lm2
 archive\zlib\gzclose_r(input_file)
@@ -1995,7 +1995,7 @@ last read ended in the middle of a gzip stream, or Z_OK on success.
 
 **C implementation:** [gzread.c:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-704)
 
-Source: [gzread.c:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzread.c#L703) · [zlib.h:1760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1760) · [zlib.h:1772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1772)
+Source: [gzread.c:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-703) · [zlib.h:1760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1760) · [LMX adapter: archive.lm2:12107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12107) · [zlib.h:1772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1772) · [LMX adapter: archive.lm2:12107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12107)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -2019,7 +2019,7 @@ ZEXTERN int ZEXPORT gzclose_w ( gzFile file )
 
 **Native result:** `int`.
 
-**Call shape [`gzclose_w`](../archive.lm2#L12125):**
+**Call shape [`gzclose_w`](../archive.lm2#L12128):**
 
 ```lm2
 archive\zlib\gzclose_w(input_file)
@@ -2027,7 +2027,7 @@ archive\zlib\gzclose_w(input_file)
 
 **C implementation:** [gzwrite.c:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-702)
 
-Source: [gzwrite.c:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L701) · [zlib.h:1773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1773)
+Source: [gzwrite.c:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-701) · [zlib.h:1773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1773) · [LMX adapter: archive.lm2:12107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12107)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -2051,7 +2051,7 @@ ZEXTERN int ZEXPORT gzdirect ( gzFile file )
 
 **Native result:** `int`.
 
-**Call shape [`gzdirect`](../archive.lm2#L12134):**
+**Call shape [`gzdirect`](../archive.lm2#L12137):**
 
 ```lm2
 archive\zlib\gzdirect(input_file)
@@ -2070,7 +2070,7 @@ has grown since the previous end of file was detected.
 
 **C implementation:** [gzread.c:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-684)
 
-Source: [gzread.c:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzread.c#L683) · [zlib.h:1721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1721) · [zlib.h:1735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1735)
+Source: [gzread.c:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-683) · [zlib.h:1721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1721) · [LMX adapter: archive.lm2:12107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12107) · [zlib.h:1735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1735) · [LMX adapter: archive.lm2:12107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12107)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -2085,7 +2085,7 @@ ZEXTERN gzFile ZEXPORT gzopen(const char *path, const char *mode);
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fd` | `int` | Existing file descriptor to wrap as a gzip stream. † |
-| `mode` | `const_char_ptr` | File open mode selecting read/write/append and optional compression level or strategy. † |
+| `mode` | `const: @char` | File open mode selecting read/write/append and optional compression level or strategy. † |
 
 **LMX result type:** `gzFile`.
 
@@ -2095,7 +2095,7 @@ ZEXTERN gzFile ZEXPORT gzdopen ( int fd , const char * mode )
 
 **Native result:** `gzFile`.
 
-**Call shape [`gzdopen`](../archive.lm2#L12419):**
+**Call shape [`gzdopen`](../archive.lm2#L12424):**
 
 ```lm2
 archive\zlib\gzdopen(input_fd input_mode)
@@ -2160,7 +2160,7 @@ blocking.
 
 **C implementation:** [gzlib.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-303)
 
-Source: [gzlib.c:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L302) · [zlib.h:1360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1360) · [zlib.h:1408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1408)
+Source: [gzlib.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-302) · [zlib.h:1360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1360) · [LMX adapter: archive.lm2:12416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12416) · [zlib.h:1408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1408) · [LMX adapter: archive.lm2:12416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12416)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -2184,7 +2184,7 @@ ZEXTERN int ZEXPORT gzeof ( gzFile file )
 
 **Native result:** `int`.
 
-**Call shape [`gzeof`](../archive.lm2#L12140):**
+**Call shape [`gzeof`](../archive.lm2#L12143):**
 
 ```lm2
 archive\zlib\gzeof(input_file)
@@ -2205,7 +2205,7 @@ be used for a progress indicator.  On error, gzoffset() returns -1.
 
 **C implementation:** [gzlib.c:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-502)
 
-Source: [gzlib.c:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L501) · [zlib.h:1710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1710) · [zlib.h:1720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1720)
+Source: [gzlib.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-501) · [zlib.h:1710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1710) · [LMX adapter: archive.lm2:12107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12107) · [zlib.h:1720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1720) · [LMX adapter: archive.lm2:12107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12107)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -2222,7 +2222,7 @@ Same as gzclose(), but gzclose_r() is only for use when reading, and gzclose_w()
 | `file` | `gzFile` | Handle for reading or writing a gzip-compressed file. † |
 | `errnum` | `@int` | Receives the gzip stream's current zlib error code. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 ZEXTERN const char * ZEXPORT gzerror ( gzFile file , int * errnum )
@@ -2230,7 +2230,7 @@ ZEXTERN const char * ZEXPORT gzerror ( gzFile file , int * errnum )
 
 **Native result:** `const char *`.
 
-**Call shape [`gzerror`](../archive.lm2#L12326):**
+**Call shape [`gzerror`](../archive.lm2#L12331):**
 
 ```lm2
 archive\zlib\gzerror(input_file input_errnum)
@@ -2245,7 +2245,7 @@ archive\zlib\gzerror(input_file input_errnum)
 
 **C implementation:** [gzlib.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-517)
 
-Source: [gzlib.c:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L516) · [zlib.h:1774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1774) · [zlib.h:1784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1784)
+Source: [gzlib.c:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-516) · [zlib.h:1774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1774) · [LMX adapter: archive.lm2:12320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12320) · [zlib.h:1784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1784) · [LMX adapter: archive.lm2:12320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12320)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -2270,7 +2270,7 @@ ZEXTERN int ZEXPORT gzflush ( gzFile file , int flush )
 
 **Native result:** `int`.
 
-**Call shape [`gzflush`](../archive.lm2#L12277):**
+**Call shape [`gzflush`](../archive.lm2#L12281):**
 
 ```lm2
 archive\zlib\gzflush(input_file input_flush)
@@ -2290,7 +2290,7 @@ file without having to read it into a buffer.
 
 **C implementation:** [gzwrite.c:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-638)
 
-Source: [gzwrite.c:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L637) · [zlib.h:1638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1638) · [zlib.h:1654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1654)
+Source: [gzwrite.c:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-637) · [zlib.h:1638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1638) · [LMX adapter: archive.lm2:12269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12269) · [zlib.h:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1654) · [LMX adapter: archive.lm2:12269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12269)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -2317,7 +2317,7 @@ ZEXTERN z_size_t ZEXPORT gzfread ( voidp buf , z_size_t size , z_size_t nitems ,
 
 **Native result:** `z_size_t`.
 
-**Call shape [`gzfread`](../archive.lm2#L12694):**
+**Call shape [`gzfread`](../archive.lm2#L12705):**
 
 ```lm2
 archive\zlib\gzfread(input_buf input_size input_nitems input_file)
@@ -2364,7 +2364,7 @@ returned until exhausted, after which the next call will signal the error.
 
 **C implementation:** [gzread.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-474)
 
-Source: [gzread.c:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzread.c#L473) · [zlib.h:1461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1461) · [zlib.h:1496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1496)
+Source: [gzread.c:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-473) · [zlib.h:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1461) · [LMX adapter: archive.lm2:12692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12692) · [zlib.h:1496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1496) · [LMX adapter: archive.lm2:12692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12692)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -2391,7 +2391,7 @@ ZEXTERN z_size_t ZEXPORT gzfwrite ( voidpc buf , z_size_t size , z_size_t nitems
 
 **Native result:** `z_size_t`.
 
-**Call shape [`gzfwrite`](../archive.lm2#L12713):**
+**Call shape [`gzfwrite`](../archive.lm2#L12724):**
 
 ```lm2
 archive\zlib\gzfwrite(input_buf input_size input_nitems input_file)
@@ -2408,7 +2408,7 @@ If len does not fit in an int, then 0 is returned and nothing is written.
 
 **C implementation:** [gzwrite.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-295)
 
-Source: [gzwrite.c:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L294) · [zlib.h:1527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1527) · [zlib.h:1536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1536)
+Source: [gzwrite.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-294) · [zlib.h:1527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1527) · [LMX adapter: archive.lm2:12710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12710) · [zlib.h:1536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1536) · [LMX adapter: archive.lm2:12710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12710)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -2432,7 +2432,7 @@ ZEXTERN int ZEXPORT gzgetc ( gzFile file )
 
 **Native result:** `int`.
 
-**Call shape [`gzgetc`](../archive.lm2#L12147):**
+**Call shape [`gzgetc`](../archive.lm2#L12150):**
 
 ```lm2
 archive\zlib\gzgetc(input_file)
@@ -2447,7 +2447,7 @@ archive\zlib\gzgetc(input_file)
 
 **C implementation:** [gzread.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-515)
 
-Source: [gzread.c:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzread.c#L509) · [zlib.h:1615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1615) · [zlib.h:1620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1620)
+Source: [gzread.c:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-509) · [zlib.h:1615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1615) · [LMX adapter: archive.lm2:12107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12107) · [zlib.h:1620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1620) · [LMX adapter: archive.lm2:12107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12107)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -2471,7 +2471,7 @@ ZEXTERN int ZEXPORT gzgetc_ ( gzFile file )
 
 **Native result:** `int`.
 
-**Call shape [`gzgetc_`](../archive.lm2#L12153):**
+**Call shape [`gzgetc_`](../archive.lm2#L12156):**
 
 ```lm2
 archive\zlib\gzgetc_(input_file)
@@ -2479,7 +2479,7 @@ archive\zlib\gzgetc_(input_file)
 
 **C implementation:** [gzread.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-546)
 
-Source: [zlib.h:1971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1971)
+Source: [zlib.h:1971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1971) · [LMX adapter: archive.lm2:12107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12107)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -2505,7 +2505,7 @@ ZEXTERN char * ZEXPORT gzgets ( gzFile file , char * buf , int len )
 
 **Native result:** `char *`.
 
-**Call shape [`gzgets`](../archive.lm2#L12310):**
+**Call shape [`gzgets`](../archive.lm2#L12315):**
 
 ```lm2
 archive\zlib\gzgets(input_file input_buf input_len)
@@ -2527,7 +2527,7 @@ and nothing is written.
 
 **C implementation:** [gzread.c:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-618)
 
-Source: [gzread.c:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzread.c#L617) · [zlib.h:1583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1583) · [zlib.h:1595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1595)
+Source: [gzread.c:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-617) · [zlib.h:1583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1583) · [LMX adapter: archive.lm2:12305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12305) · [zlib.h:1595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1595) · [LMX adapter: archive.lm2:12305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12305)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -2551,7 +2551,7 @@ ZEXTERN z_off_t ZEXPORT gzoffset ( gzFile )
 
 **Native result:** `z_off_t`.
 
-**Call shape [`gzoffset`](../archive.lm2#L12094):**
+**Call shape [`gzoffset`](../archive.lm2#L12097):**
 
 ```lm2
 archive\zlib\gzoffset(input_arg1)
@@ -2574,7 +2574,7 @@ Calling `run` yields a `z_off_t` value that another method of the same input typ
 
 **C implementation:** [gzlib.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-494)
 
-Source: [gzlib.c:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L493) · [zlib.h:2029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2029) · [gzlib.c:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L494)
+Source: [gzlib.c:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-493) · [zlib.h:2029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2029) · [LMX adapter: archive.lm2:12091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12091) · [gzlib.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-494)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -2598,7 +2598,7 @@ ZEXTERN z_off64_t ZEXPORT gzoffset64 ( gzFile )
 
 **Native result:** `z_off64_t`.
 
-**Call shape [`gzoffset64`](../archive.lm2#L12078):**
+**Call shape [`gzoffset64`](../archive.lm2#L12081):**
 
 ```lm2
 archive\zlib\gzoffset64(input_arg1)
@@ -2606,7 +2606,7 @@ archive\zlib\gzoffset64(input_arg1)
 
 **C implementation:** [gzlib.c:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-473)
 
-Source: [gzlib.c:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L472) · [zlib.h:1992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1992) · [gzlib.c:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L473)
+Source: [gzlib.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-472) · [zlib.h:1992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1992) · [LMX adapter: archive.lm2:12075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12075) · [gzlib.c:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-473)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -2620,8 +2620,8 @@ Source: [gzlib.c:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `arg2` | `const_char_ptr` | File open mode selecting read/write/append and optional compression level or strategy. † |
+| `arg1` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
+| `arg2` | `const: @char` | File open mode selecting read/write/append and optional compression level or strategy. † |
 
 **LMX result type:** `gzFile`.
 
@@ -2631,7 +2631,7 @@ ZEXTERN gzFile ZEXPORT gzopen ( const char * , const char * )
 
 **Native result:** `gzFile`.
 
-**Call shape [`gzopen`](../archive.lm2#L12038):**
+**Call shape [`gzopen`](../archive.lm2#L12041):**
 
 ```lm2
 archive\zlib\gzopen(input_arg1 input_arg2)
@@ -2639,7 +2639,7 @@ archive\zlib\gzopen(input_arg1 input_arg2)
 
 **C implementation:** [gzlib.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-293)
 
-Source: [gzlib.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L292) · [zlib.h:2026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2026) · [gzlib.c:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L293)
+Source: [gzlib.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-292) · [zlib.h:2026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2026) · [LMX adapter: archive.lm2:12033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12033) · [gzlib.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-293)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -2653,8 +2653,8 @@ provide 64-bit offset functions if _LARGEFILE64_SOURCE defined, and/or change th
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `arg2` | `const_char_ptr` | File open mode selecting read/write/append and optional compression level or strategy. † |
+| `arg1` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
+| `arg2` | `const: @char` | File open mode selecting read/write/append and optional compression level or strategy. † |
 
 **LMX result type:** `gzFile`.
 
@@ -2664,7 +2664,7 @@ ZEXTERN gzFile ZEXPORT gzopen64 ( const char * , const char * )
 
 **Native result:** `gzFile`.
 
-**Call shape [`gzopen64`](../archive.lm2#L12047):**
+**Call shape [`gzopen64`](../archive.lm2#L12050):**
 
 ```lm2
 archive\zlib\gzopen64(input_arg1 input_arg2)
@@ -2679,7 +2679,7 @@ archive\zlib\gzopen64(input_arg1 input_arg2)
 
 **C implementation:** [gzlib.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-298)
 
-Source: [gzlib.c:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L297) · [zlib.h:1981](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1981) · [zlib.h:1989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1989) · [gzlib.c:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L298)
+Source: [gzlib.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-297) · [zlib.h:1981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1981) · [LMX adapter: archive.lm2:12033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12033) · [zlib.h:1989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1989) · [LMX adapter: archive.lm2:12033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12033) · [gzlib.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-298)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -2693,8 +2693,8 @@ Source: [gzlib.c:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_wchar_t_ptr` | Wide-character filesystem path of the gzip file. † |
-| `mode` | `const_char_ptr` | File open mode selecting read/write/append and optional compression level or strategy. † |
+| `path` | `const: @wchar_t` | Wide-character filesystem path of the gzip file. † |
+| `mode` | `const: @char` | File open mode selecting read/write/append and optional compression level or strategy. † |
 
 **LMX result type:** `gzFile`.
 
@@ -2704,7 +2704,7 @@ ZEXTERN gzFile ZEXPORT gzopen_w ( const wchar_t * path , const char * mode )
 
 **Native result:** `gzFile`.
 
-**Call shape [`gzopen_w`](../archive.lm2#L12215):**
+**Call shape [`gzopen_w`](../archive.lm2#L12218):**
 
 ```lm2
 archive\zlib\gzopen_w(input_path input_mode)
@@ -2712,7 +2712,7 @@ archive\zlib\gzopen_w(input_path input_mode)
 
 **C implementation:** [gzlib.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-321)
 
-Source: [gzlib.c:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L319) · [zlib.h:2053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2053)
+Source: [gzlib.c:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-319) · [zlib.h:2053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2053) · [LMX adapter: archive.lm2:12210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12210)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -2727,7 +2727,7 @@ Compress and write nitems items of size size from buf to file, duplicating the i
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `gzFile` | Handle for reading or writing a gzip-compressed file. † |
-| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `format` | `const: @char` | Format string describing the conversion of values to or from text. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -2759,7 +2759,7 @@ gzwrite() instead.
 
 **C implementation:** [gzwrite.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-513)
 
-Source: [zlib.h:1538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1538) · [zlib.h:1556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1556)
+Source: [zlib.h:1538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1538) · [LMX description: base_zlib.lmx:116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_zlib.lmx&lang=en#line-116) · [zlib.h:1556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1556) · [LMX description: base_zlib.lmx:116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_zlib.lmx&lang=en#line-116)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -2784,7 +2784,7 @@ ZEXTERN int ZEXPORT gzputc ( gzFile file , int c )
 
 **Native result:** `int`.
 
-**Call shape [`gzputc`](../archive.lm2#L12262):**
+**Call shape [`gzputc`](../archive.lm2#L12265):**
 
 ```lm2
 archive\zlib\gzputc(input_file input_c)
@@ -2808,7 +2808,7 @@ middle, leaving it up to the application to reassemble them as needed.
 
 **C implementation:** [gzwrite.c:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-322)
 
-Source: [gzwrite.c:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L321) · [zlib.h:1596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1596) · [zlib.h:1614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1614)
+Source: [gzwrite.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-321) · [zlib.h:1596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1596) · [LMX adapter: archive.lm2:12254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12254) · [zlib.h:1614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1614) · [LMX adapter: archive.lm2:12254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12254)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -2823,7 +2823,7 @@ Convert, format, compress, and write the arguments (...) to file under control o
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `gzFile` | Handle for reading or writing a gzip-compressed file. † |
-| `s` | `const_char_ptr` | Zero-terminated text to write without its terminating zero. † |
+| `s` | `const: @char` | Zero-terminated text to write without its terminating zero. † |
 
 **LMX result type:** `int`.
 
@@ -2833,7 +2833,7 @@ ZEXTERN int ZEXPORT gzputs ( gzFile file , const char * s )
 
 **Native result:** `int`.
 
-**Call shape [`gzputs`](../archive.lm2#L12231):**
+**Call shape [`gzputs`](../archive.lm2#L12234):**
 
 ```lm2
 archive\zlib\gzputs(input_file input_s)
@@ -2860,7 +2860,7 @@ the non-blocking write destination. The operation can be retried.
 
 **C implementation:** [gzwrite.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-365)
 
-Source: [gzwrite.c:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L364) · [zlib.h:1560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1560) · [zlib.h:1582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1582)
+Source: [gzwrite.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-364) · [zlib.h:1560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1560) · [LMX adapter: archive.lm2:12223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12223) · [zlib.h:1582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1582) · [LMX adapter: archive.lm2:12223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12223)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -2886,7 +2886,7 @@ ZEXTERN int ZEXPORT gzread ( gzFile file , voidp buf , unsigned len )
 
 **Native result:** `int`.
 
-**Call shape [`gzread`](../archive.lm2#L12358):**
+**Call shape [`gzread`](../archive.lm2#L12363):**
 
 ```lm2
 archive\zlib\gzread(input_file input_buf input_len)
@@ -2905,7 +2905,7 @@ or Z_MEM_ERROR if there is a memory allocation error.
 
 **C implementation:** [gzread.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-425)
 
-Source: [gzread.c:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzread.c#L424) · [zlib.h:1450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1450) · [zlib.h:1460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1460)
+Source: [gzread.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-424) · [zlib.h:1450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1450) · [LMX adapter: archive.lm2:12352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12352) · [zlib.h:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1460) · [LMX adapter: archive.lm2:12352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12352)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -2929,7 +2929,7 @@ ZEXTERN int ZEXPORT gzrewind ( gzFile file )
 
 **Native result:** `int`.
 
-**Call shape [`gzrewind`](../archive.lm2#L12159):**
+**Call shape [`gzrewind`](../archive.lm2#L12162):**
 
 ```lm2
 archive\zlib\gzrewind(input_file)
@@ -2962,7 +2962,7 @@ position is unchanged.
 
 **C implementation:** [gzlib.c:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-351)
 
-Source: [gzlib.c:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L350) · [zlib.h:1669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1669) · [zlib.h:1692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1692)
+Source: [gzlib.c:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-350) · [zlib.h:1669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1669) · [LMX adapter: archive.lm2:12107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12107) · [zlib.h:1692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1692) · [LMX adapter: archive.lm2:12107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12107)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -2988,7 +2988,7 @@ ZEXTERN z_off_t ZEXPORT gzseek ( gzFile , z_off_t , int )
 
 **Native result:** `z_off_t`.
 
-**Call shape [`gzseek`](../archive.lm2#L12406):**
+**Call shape [`gzseek`](../archive.lm2#L12411):**
 
 ```lm2
 archive\zlib\gzseek(input_arg1 input_arg2 input_arg3)
@@ -2996,7 +2996,7 @@ archive\zlib\gzseek(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [gzlib.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-442)
 
-Source: [gzlib.c:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L441) · [zlib.h:2027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2027) · [gzlib.c:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L442)
+Source: [gzlib.c:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-441) · [zlib.h:2027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2027) · [LMX adapter: archive.lm2:12401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12401) · [gzlib.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-442)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -3022,7 +3022,7 @@ ZEXTERN z_off64_t ZEXPORT gzseek64 ( gzFile , z_off64_t , int )
 
 **Native result:** `z_off64_t`.
 
-**Call shape [`gzseek64`](../archive.lm2#L12391):**
+**Call shape [`gzseek64`](../archive.lm2#L12396):**
 
 ```lm2
 archive\zlib\gzseek64(input_arg1 input_arg2 input_arg3)
@@ -3030,7 +3030,7 @@ archive\zlib\gzseek64(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [gzlib.c:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-372)
 
-Source: [gzlib.c:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L371) · [zlib.h:1990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1990) · [gzlib.c:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L372)
+Source: [gzlib.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-371) · [zlib.h:1990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1990) · [LMX adapter: archive.lm2:12386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12386) · [gzlib.c:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-372)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -3056,7 +3056,7 @@ ZEXTERN int ZEXPORT gzsetparams ( gzFile file , int level , int strategy )
 
 **Native result:** `int`.
 
-**Call shape [`gzsetparams`](../archive.lm2#L12295):**
+**Call shape [`gzsetparams`](../archive.lm2#L12300):**
 
 ```lm2
 archive\zlib\gzsetparams(input_file input_level input_strategy)
@@ -3076,7 +3076,7 @@ too late.
 
 **C implementation:** [gzwrite.c:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-665)
 
-Source: [gzwrite.c:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L664) · [zlib.h:1434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1434) · [zlib.h:1449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1449)
+Source: [gzwrite.c:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-664) · [zlib.h:1434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1434) · [LMX adapter: archive.lm2:12286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12286) · [zlib.h:1449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1449) · [LMX adapter: archive.lm2:12286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12286)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -3100,7 +3100,7 @@ ZEXTERN z_off_t ZEXPORT gztell ( gzFile )
 
 **Native result:** `z_off_t`.
 
-**Call shape [`gztell`](../archive.lm2#L12100):**
+**Call shape [`gztell`](../archive.lm2#L12103):**
 
 ```lm2
 archive\zlib\gztell(input_arg1)
@@ -3108,7 +3108,7 @@ archive\zlib\gztell(input_arg1)
 
 **C implementation:** [gzlib.c:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-465)
 
-Source: [gzlib.c:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L464) · [zlib.h:2028](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2028) · [gzlib.c:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L465)
+Source: [gzlib.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-464) · [zlib.h:2028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2028) · [LMX adapter: archive.lm2:12091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12091) · [gzlib.c:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-465)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -3132,7 +3132,7 @@ ZEXTERN z_off64_t ZEXPORT gztell64 ( gzFile )
 
 **Native result:** `z_off64_t`.
 
-**Call shape [`gztell64`](../archive.lm2#L12084):**
+**Call shape [`gztell64`](../archive.lm2#L12087):**
 
 ```lm2
 archive\zlib\gztell64(input_arg1)
@@ -3140,7 +3140,7 @@ archive\zlib\gztell64(input_arg1)
 
 **C implementation:** [gzlib.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-450)
 
-Source: [gzlib.c:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L449) · [zlib.h:1991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1991) · [gzlib.c:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L450)
+Source: [gzlib.c:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-449) · [zlib.h:1991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1991) · [LMX adapter: archive.lm2:12075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12075) · [gzlib.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-450)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -3165,7 +3165,7 @@ ZEXTERN int ZEXPORT gzungetc ( int c , gzFile file )
 
 **Native result:** `int`.
 
-**Call shape [`gzungetc`](../archive.lm2#L12434):**
+**Call shape [`gzungetc`](../archive.lm2#L12439):**
 
 ```lm2
 archive\zlib\gzungetc(input_c input_file)
@@ -3189,7 +3189,7 @@ called again.
 
 **C implementation:** [gzread.c:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-551)
 
-Source: [gzread.c:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzread.c#L550) · [zlib.h:1621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1621) · [zlib.h:1637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1637)
+Source: [gzread.c:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-550) · [zlib.h:1621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1621) · [LMX adapter: archive.lm2:12429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12429) · [zlib.h:1637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1637) · [LMX adapter: archive.lm2:12429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12429)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -3204,7 +3204,7 @@ Source: [gzread.c:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `file` | `gzFile` | Handle for reading or writing a gzip-compressed file. † |
-| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `format` | `const: @char` | Format string describing the conversion of values to or from text. † |
 | `va` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `int`.
@@ -3215,7 +3215,7 @@ ZEXTERN int ZEXPORTVA gzvprintf ( gzFile file , const char * format , va_list va
 
 **Native result:** `int`.
 
-**Call shape [`gzvprintf`](../archive.lm2#L12246):**
+**Call shape [`gzvprintf`](../archive.lm2#L12249):**
 
 ```lm2
 archive\zlib\gzvprintf(input_file input_format input_va)
@@ -3223,7 +3223,7 @@ archive\zlib\gzvprintf(input_file input_format input_va)
 
 **C implementation:** [gzwrite.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-420)
 
-Source: [gzwrite.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L419) · [zlib.h:2058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2058)
+Source: [gzwrite.c:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-419) · [zlib.h:2058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2058) · [LMX adapter: archive.lm2:12239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12239)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -3249,7 +3249,7 @@ ZEXTERN int ZEXPORT gzwrite ( gzFile file , voidpc buf , unsigned len )
 
 **Native result:** `int`.
 
-**Call shape [`gzwrite`](../archive.lm2#L12376):**
+**Call shape [`gzwrite`](../archive.lm2#L12381):**
 
 ```lm2
 archive\zlib\gzwrite(input_file input_buf input_len)
@@ -3284,7 +3284,7 @@ instead.
 
 **C implementation:** [gzwrite.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-270)
 
-Source: [gzwrite.c:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L269) · [zlib.h:1498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1498) · [zlib.h:1526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1526)
+Source: [gzwrite.c:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-269) · [zlib.h:1498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1498) · [LMX adapter: archive.lm2:12368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12368) · [zlib.h:1526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1526) · [LMX adapter: archive.lm2:12368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12368)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -3342,7 +3342,7 @@ stream available.  So the only thing the flush parameter actually does is:
 when flush is set to Z_FINISH, inflate() cannot return Z_OK.  Instead it
 will return Z_BUF_ERROR if it has not reached the end of the stream.
 
-**Call shape [`inflate`](../archive.lm2#L12825):**
+**Call shape [`inflate`](../archive.lm2#L12840):**
 
 ```lm2
 archive\zlib\inflate(input_strm input_flush)
@@ -3430,7 +3430,7 @@ would all have to actually be part of the saved state in case NEEDBITS()
 
 **C implementation:** [inflate.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-482)
 
-Source: [inflate.c:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/inflate.c#L400) · [zlib.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L381) · [zlib.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L405)
+Source: [inflate.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-400) · [zlib.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-381) · [LMX adapter: archive.lm2:12808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12808) · [zlib.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-405) · [LMX adapter: archive.lm2:12808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12808)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -3458,7 +3458,7 @@ ZEXTERN int ZEXPORT inflateBack ( z_streamp strm , in_func in , void FAR * in_de
 
 **Native result:** `int`.
 
-**Call shape [`inflateBack`](../archive.lm2#L12773):**
+**Call shape [`inflateBack`](../archive.lm2#L12785):**
 
 ```lm2
 archive\zlib\inflateBack(input_strm input_in input_in_desc input_out input_out_desc)
@@ -3493,7 +3493,7 @@ are not correct, i.e. strm is Z_NULL or the state was not initialized.
 
 **C implementation:** [infback.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=en#line-191)
 
-Source: [infback.c:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/infback.c#L164) · [zlib.h:1142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1142)
+Source: [infback.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=en#line-164) · [zlib.h:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1142) · [LMX adapter: archive.lm2:12770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12770)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -3517,7 +3517,7 @@ ZEXTERN int ZEXPORT inflateBackEnd ( z_streamp strm )
 
 **Native result:** `int`.
 
-**Call shape [`inflateBackEnd`](../archive.lm2#L13388):**
+**Call shape [`inflateBackEnd`](../archive.lm2#L13411):**
 
 ```lm2
 archive\zlib\inflateBackEnd(input_strm)
@@ -3591,7 +3591,7 @@ cannot return Z_OK.
 
 **C implementation:** [infback.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=en#line-572)
 
-Source: [zlib.h:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1145) · [zlib.h:1212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1212)
+Source: [zlib.h:1145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1145) · [LMX adapter: archive.lm2:13388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13388) · [zlib.h:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1212) · [LMX adapter: archive.lm2:13388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13388)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -3608,7 +3608,7 @@ strm provides memory allocation functions in zalloc and zfree, or Z_NULL to use 
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
 | `windowBits` | `int` | Base-two logarithm of the caller-supplied decompression window size. † |
 | `window` | `@unsigned_char_FAR` | Caller-provided buffer of 2^windowBits bytes used as the decompression sliding window. † |
-| `version` | `const_char_ptr` | Caller's zlib version string checked for ABI compatibility during initialization. † |
+| `version` | `const: @char` | Caller's zlib version string checked for ABI compatibility during initialization. † |
 | `stream_size` | `int` | Caller's sizeof(z_stream), checked against the library's stream structure size. † |
 
 **LMX result type:** `int`.
@@ -3619,7 +3619,7 @@ ZEXTERN int ZEXPORT inflateBackInit_ ( z_streamp strm , int windowBits , unsigne
 
 **Native result:** `int`.
 
-**Call shape [`inflateBackInit_`](../archive.lm2#L12980):**
+**Call shape [`inflateBackInit_`](../archive.lm2#L13000):**
 
 ```lm2
 archive\zlib\inflateBackInit_(input_strm input_windowBits input_window input_version input_stream_size)
@@ -3635,7 +3635,7 @@ window and output buffer that is 2**windowBits bytes.
 
 **C implementation:** [infback.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=en#line-25)
 
-Source: [infback.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/infback.c#L18) · [zlib.h:1923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1923)
+Source: [infback.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=en#line-18) · [zlib.h:1923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1923) · [LMX adapter: archive.lm2:12984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12984)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -3657,7 +3657,7 @@ ZEXTERN unsigned long ZEXPORT inflateCodesUsed ( z_streamp )
 
 **Native result:** `unsigned long`.
 
-**Call shape [`inflateCodesUsed`](../archive.lm2#L13338):**
+**Call shape [`inflateCodesUsed`](../archive.lm2#L13361):**
 
 ```lm2
 archive\zlib\inflateCodesUsed(input_arg1)
@@ -3665,7 +3665,7 @@ archive\zlib\inflateCodesUsed(input_arg1)
 
 **C implementation:** [inflate.c:1438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1438)
 
-Source: [zlib.h:2049](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2049) · [inflate.c:1438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/inflate.c#L1438)
+Source: [zlib.h:2049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2049) · [LMX adapter: archive.lm2:13356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13356) · [inflate.c:1438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1438)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -3690,7 +3690,7 @@ ZEXTERN int ZEXPORT inflateCopy ( z_streamp dest , z_streamp source )
 
 **Native result:** `int`.
 
-**Call shape [`inflateCopy`](../archive.lm2#L13361):**
+**Call shape [`inflateCopy`](../archive.lm2#L13384):**
 
 ```lm2
 archive\zlib\inflateCopy(input_dest input_source)
@@ -3715,7 +3715,7 @@ time, until success or end of the input data.
 
 **C implementation:** [inflate.c:1346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1346)
 
-Source: [zlib.h:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L953) · [zlib.h:971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L971)
+Source: [zlib.h:953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-953) · [LMX adapter: archive.lm2:13365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13365) · [zlib.h:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-971) · [LMX adapter: archive.lm2:13365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13365)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -3739,7 +3739,7 @@ ZEXTERN int ZEXPORT inflateEnd ( z_streamp strm )
 
 **Native result:** `int`.
 
-**Call shape [`inflateEnd`](../archive.lm2#L13396):**
+**Call shape [`inflateEnd`](../archive.lm2#L13419):**
 
 ```lm2
 archive\zlib\inflateEnd(input_strm)
@@ -3868,7 +3868,7 @@ recovery of the data is to be attempted.
 
 **C implementation:** [inflate.c:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1164)
 
-Source: [zlib.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L406) · [zlib.h:525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L525)
+Source: [zlib.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-406) · [LMX adapter: archive.lm2:13388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13388) · [zlib.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-525) · [LMX adapter: archive.lm2:13388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13388)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -3894,7 +3894,7 @@ ZEXTERN int ZEXPORT inflateGetDictionary ( z_streamp strm , Bytef * dictionary ,
 
 **Native result:** `int`.
 
-**Call shape [`inflateGetDictionary`](../archive.lm2#L13008):**
+**Call shape [`inflateGetDictionary`](../archive.lm2#L13028):**
 
 ```lm2
 archive\zlib\inflateGetDictionary(input_strm input_dictionary input_dictLength)
@@ -3920,7 +3920,7 @@ inflate().
 
 **C implementation:** [inflate.c:1176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1176)
 
-Source: [zlib.h:917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L917) · [zlib.h:937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L937)
+Source: [zlib.h:917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-917) · [LMX adapter: archive.lm2:13005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13005) · [zlib.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-937) · [LMX adapter: archive.lm2:13005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13005)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -3945,7 +3945,7 @@ ZEXTERN int ZEXPORT inflateGetHeader ( z_streamp strm , gz_headerp head )
 
 **Native result:** `int`.
 
-**Call shape [`inflateGetHeader`](../archive.lm2#L12753):**
+**Call shape [`inflateGetHeader`](../archive.lm2#L12765):**
 
 ```lm2
 archive\zlib\inflateGetHeader(input_strm input_head)
@@ -3975,7 +3975,7 @@ source stream state was inconsistent.
 
 **C implementation:** [inflate.c:1229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1229)
 
-Source: [zlib.h:1046](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1046) · [zlib.h:1073](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1073)
+Source: [zlib.h:1046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1046) · [LMX adapter: archive.lm2:12743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12743) · [zlib.h:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1073) · [LMX adapter: archive.lm2:12743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12743)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -3989,7 +3989,7 @@ Source: [zlib.h:1046](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
 | `windowBits` | `int` | Window-size bound and zlib/gzip/raw wrapper acceptance mode for decompression. † |
-| `version` | `const_char_ptr` | Caller's zlib version string checked for ABI compatibility during initialization. † |
+| `version` | `const: @char` | Caller's zlib version string checked for ABI compatibility during initialization. † |
 | `stream_size` | `int` | Caller's sizeof(z_stream), checked against the library's stream structure size. † |
 
 **LMX result type:** `int`.
@@ -4000,7 +4000,7 @@ ZEXTERN int ZEXPORT inflateInit2_ ( z_streamp strm , int windowBits , const char
 
 **Native result:** `int`.
 
-**Call shape [`inflateInit2_`](../archive.lm2#L12871):**
+**Call shape [`inflateInit2_`](../archive.lm2#L12887):**
 
 ```lm2
 archive\zlib\inflateInit2_(input_strm input_windowBits input_version input_stream_size)
@@ -4008,7 +4008,7 @@ archive\zlib\inflateInit2_(input_strm input_windowBits input_version input_strea
 
 **C implementation:** [inflate.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-181)
 
-Source: [zlib.h:1921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1921)
+Source: [zlib.h:1921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1921) · [LMX adapter: archive.lm2:12876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12876)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -4021,7 +4021,7 @@ Source: [zlib.h:1921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `version` | `const_char_ptr` | Caller's zlib version string checked for ABI compatibility during initialization. † |
+| `version` | `const: @char` | Caller's zlib version string checked for ABI compatibility during initialization. † |
 | `stream_size` | `int` | Caller's sizeof(z_stream), checked against the library's stream structure size. † |
 
 **LMX result type:** `int`.
@@ -4032,7 +4032,7 @@ ZEXTERN int ZEXPORT inflateInit_ ( z_streamp strm , const char * version , int s
 
 **Native result:** `int`.
 
-**Call shape [`inflateInit_`](../archive.lm2#L12727):**
+**Call shape [`inflateInit_`](../archive.lm2#L12738):**
 
 ```lm2
 archive\zlib\inflateInit_(input_strm input_version input_stream_size)
@@ -4040,7 +4040,7 @@ archive\zlib\inflateInit_(input_strm input_version input_stream_size)
 
 **C implementation:** [inflate.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-222)
 
-Source: [zlib.h:1915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1915)
+Source: [zlib.h:1915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1915) · [LMX adapter: archive.lm2:12729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12729)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -4064,7 +4064,7 @@ ZEXTERN long ZEXPORT inflateMark ( z_streamp strm )
 
 **Native result:** `long`.
 
-**Call shape [`inflateMark`](../archive.lm2#L13424):**
+**Call shape [`inflateMark`](../archive.lm2#L13447):**
 
 ```lm2
 archive\zlib\inflateMark(input_strm)
@@ -4096,7 +4096,7 @@ data_type with the new number of bits in buffer.
 
 **C implementation:** [inflate.c:1427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1427)
 
-Source: [zlib.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1017) · [zlib.h:1045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1045)
+Source: [zlib.h:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1017) · [LMX adapter: archive.lm2:13438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13438) · [zlib.h:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1045) · [LMX adapter: archive.lm2:13438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13438)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -4122,7 +4122,7 @@ ZEXTERN int ZEXPORT inflatePrime ( z_streamp strm , int bits , int value )
 
 **Native result:** `int`.
 
-**Call shape [`inflatePrime`](../archive.lm2#L12898):**
+**Call shape [`inflatePrime`](../archive.lm2#L12915):**
 
 ```lm2
 archive\zlib\inflatePrime(input_strm input_bits input_value)
@@ -4139,7 +4139,7 @@ the windowBits parameter is invalid.
 
 **C implementation:** [inflate.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-227)
 
-Source: [zlib.h:1002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1002) · [zlib.h:1014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1014)
+Source: [zlib.h:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1002) · [LMX adapter: archive.lm2:12892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12892) · [zlib.h:1014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1014) · [LMX adapter: archive.lm2:12892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12892)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -4163,7 +4163,7 @@ ZEXTERN int ZEXPORT inflateReset ( z_streamp strm )
 
 **Native result:** `int`.
 
-**Call shape [`inflateReset`](../archive.lm2#L13402):**
+**Call shape [`inflateReset`](../archive.lm2#L13425):**
 
 ```lm2
 archive\zlib\inflateReset(input_strm)
@@ -4188,7 +4188,7 @@ be called safely, though dest is not a usable stream.
 
 **C implementation:** [inflate.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-125)
 
-Source: [zlib.h:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L973) · [zlib.h:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L989)
+Source: [zlib.h:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-973) · [LMX adapter: archive.lm2:13388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13388) · [zlib.h:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-989) · [LMX adapter: archive.lm2:13388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13388)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -4213,7 +4213,7 @@ ZEXTERN int ZEXPORT inflateReset2 ( z_streamp strm , int windowBits )
 
 **Native result:** `int`.
 
-**Call shape [`inflateReset2`](../archive.lm2#L12839):**
+**Call shape [`inflateReset2`](../archive.lm2#L12854):**
 
 ```lm2
 archive\zlib\inflateReset2(input_strm input_windowBits)
@@ -4229,7 +4229,7 @@ stream state was inconsistent (such as zalloc or state being Z_NULL).
 
 **C implementation:** [inflate.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-144)
 
-Source: [zlib.h:990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L990) · [zlib.h:1000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1000)
+Source: [zlib.h:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-990) · [LMX adapter: archive.lm2:12844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12844) · [zlib.h:1000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1000) · [LMX adapter: archive.lm2:12844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12844)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -4251,7 +4251,7 @@ ZEXTERN int ZEXPORT inflateResetKeep ( z_streamp )
 
 **Native result:** `int`.
 
-**Call shape [`inflateResetKeep`](../archive.lm2#L13320):**
+**Call shape [`inflateResetKeep`](../archive.lm2#L13343):**
 
 ```lm2
 archive\zlib\inflateResetKeep(input_arg1)
@@ -4259,7 +4259,7 @@ archive\zlib\inflateResetKeep(input_arg1)
 
 **C implementation:** [inflate.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-100)
 
-Source: [zlib.h:2050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2050) · [inflate.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/inflate.c#L100)
+Source: [zlib.h:2050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2050) · [LMX adapter: archive.lm2:13333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13333) · [inflate.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-100)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -4274,7 +4274,7 @@ ZEXTERN int ZEXPORT inflateInit2(z_streamp strm, int windowBits);
 | Name | LMX type | Meaning |
 |---|---|---|
 | `strm` | `z_streamp` | zlib compression or decompression stream and its current I/O state. † |
-| `dictionary` | `@const_Bytef` | Preset dictionary bytes used to initialize the compression or decompression history. † |
+| `dictionary` | `const: @Bytef` | Preset dictionary bytes used to initialize the compression or decompression history. † |
 | `dictLength` | `uInt` | Number of preset dictionary bytes. † |
 
 **LMX result type:** `int`.
@@ -4285,7 +4285,7 @@ ZEXTERN int ZEXPORT inflateSetDictionary ( z_streamp strm , const Bytef * dictio
 
 **Native result:** `int`.
 
-**Call shape [`inflateSetDictionary`](../archive.lm2#L13032):**
+**Call shape [`inflateSetDictionary`](../archive.lm2#L13054):**
 
 ```lm2
 archive\zlib\inflateSetDictionary(input_strm input_dictionary input_dictLength)
@@ -4365,7 +4365,7 @@ deferred until inflate() is called.
 
 **C implementation:** [inflate.c:1196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1196)
 
-Source: [zlib.h:860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L860) · [zlib.h:914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L914)
+Source: [zlib.h:860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-860) · [LMX adapter: archive.lm2:13033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13033) · [zlib.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-914) · [LMX adapter: archive.lm2:13033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13033)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -4389,7 +4389,7 @@ ZEXTERN int ZEXPORT inflateSync ( z_streamp strm )
 
 **Native result:** `int`.
 
-**Call shape [`inflateSync`](../archive.lm2#L13411):**
+**Call shape [`inflateSync`](../archive.lm2#L13434):**
 
 ```lm2
 archive\zlib\inflateSync(input_strm)
@@ -4405,7 +4405,7 @@ stream state is inconsistent.
 
 **C implementation:** [inflate.c:1274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1274)
 
-Source: [zlib.h:940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L940) · [zlib.h:952](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L952)
+Source: [zlib.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-940) · [LMX adapter: archive.lm2:13388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13388) · [zlib.h:952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-952) · [LMX adapter: archive.lm2:13388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13388)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -4429,7 +4429,7 @@ ZEXTERN int ZEXPORT inflateSyncPoint ( z_streamp )
 
 **Native result:** `int`.
 
-**Call shape [`inflateSyncPoint`](../archive.lm2#L13329):**
+**Call shape [`inflateSyncPoint`](../archive.lm2#L13352):**
 
 ```lm2
 archive\zlib\inflateSyncPoint(input_arg1)
@@ -4437,7 +4437,7 @@ archive\zlib\inflateSyncPoint(input_arg1)
 
 **C implementation:** [inflate.c:1338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1338)
 
-Source: [inflate.c:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/inflate.c#L1330) · [zlib.h:2045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2045) · [inflate.c:1338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/inflate.c#L1338)
+Source: [inflate.c:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1330) · [zlib.h:2045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2045) · [LMX adapter: archive.lm2:13333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13333) · [inflate.c:1338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1338)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -4460,7 +4460,7 @@ ZEXTERN int ZEXPORT inflateUndermine ( z_streamp , int )
 
 **Native result:** `int`.
 
-**Call shape [`inflateUndermine`](../archive.lm2#L12785):**
+**Call shape [`inflateUndermine`](../archive.lm2#L12798):**
 
 ```lm2
 archive\zlib\inflateUndermine(input_arg1 input_arg2)
@@ -4468,7 +4468,7 @@ archive\zlib\inflateUndermine(input_arg1 input_arg2)
 
 **C implementation:** [inflate.c:1396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1396)
 
-Source: [zlib.h:2047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2047) · [inflate.c:1396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/inflate.c#L1396)
+Source: [zlib.h:2047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2047) · [LMX adapter: archive.lm2:12790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12790) · [inflate.c:1396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1396)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -4491,7 +4491,7 @@ ZEXTERN int ZEXPORT inflateValidate ( z_streamp , int )
 
 **Native result:** `int`.
 
-**Call shape [`inflateValidate`](../archive.lm2#L12791):**
+**Call shape [`inflateValidate`](../archive.lm2#L12804):**
 
 ```lm2
 archive\zlib\inflateValidate(input_arg1 input_arg2)
@@ -4499,7 +4499,7 @@ archive\zlib\inflateValidate(input_arg1 input_arg2)
 
 **C implementation:** [inflate.c:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1411)
 
-Source: [zlib.h:2048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2048) · [inflate.c:1411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/inflate.c#L1411)
+Source: [zlib.h:2048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2048) · [LMX adapter: archive.lm2:12790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12790) · [inflate.c:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1411)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -4515,7 +4515,7 @@ compressBound() returns an upper bound on the compressed size after compress() o
 |---|---|---|
 | `dest` | `@Bytef` | Destination storage for the operation result. † |
 | `destLen` | `@uLongf` | Length or extent of the data referenced by `dest`. † |
-| `source` | `@const_Bytef` | Source data used by the operation. † |
+| `source` | `const: @Bytef` | Source data used by the operation. † |
 | `sourceLen` | `uLong` | Length or extent of the data referenced by `source`. † |
 
 **LMX result type:** `int`.
@@ -4526,7 +4526,7 @@ ZEXTERN int ZEXPORT uncompress ( Bytef * dest , uLongf * destLen , const Bytef *
 
 **Native result:** `int`.
 
-**Call shape [`uncompress`](../archive.lm2#L12483):**
+**Call shape [`uncompress`](../archive.lm2#L12488):**
 
 ```lm2
 archive\zlib\uncompress(input_dest input_destLen input_source input_sourceLen)
@@ -4534,7 +4534,7 @@ archive\zlib\uncompress(input_dest input_destLen input_source input_sourceLen)
 
 **C implementation:** [uncompr.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-97)
 
-Source: [zlib.h:1313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1313) · [zlib.h:1319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1319)
+Source: [zlib.h:1313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1313) · [LMX adapter: archive.lm2:12463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12463) · [zlib.h:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1319) · [LMX adapter: archive.lm2:12463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12463)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -4550,7 +4550,7 @@ Decompresses the source buffer into the destination buffer. sourceLen is the byt
 |---|---|---|
 | `dest` | `@Bytef` | Destination storage for the operation result. † |
 | `destLen` | `@uLongf` | Length or extent of the data referenced by `dest`. † |
-| `source` | `@const_Bytef` | Source data used by the operation. † |
+| `source` | `const: @Bytef` | Source data used by the operation. † |
 | `sourceLen` | `@uLong` | Length or extent of the data referenced by `source`. † |
 
 **LMX result type:** `int`.
@@ -4561,7 +4561,7 @@ ZEXTERN int ZEXPORT uncompress2 ( Bytef * dest , uLongf * destLen , const Bytef 
 
 **Native result:** `int`.
 
-**Call shape [`uncompress2`](../archive.lm2#L12453):**
+**Call shape [`uncompress2`](../archive.lm2#L12458):**
 
 ```lm2
 archive\zlib\uncompress2(input_dest input_destLen input_source input_sourceLen)
@@ -4580,7 +4580,7 @@ buffer with the uncompressed data up to that point.
 
 **C implementation:** [uncompr.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-83)
 
-Source: [zlib.h:1323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1323) · [zlib.h:1339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1339)
+Source: [zlib.h:1323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1323) · [LMX adapter: archive.lm2:12444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12444) · [zlib.h:1339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1339) · [LMX adapter: archive.lm2:12444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12444)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -4596,7 +4596,7 @@ Source: [zlib.h:1323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `dest` | `@Bytef` | Destination storage for the operation result. † |
 | `destLen` | `@z_size_t` | Length or extent of the data referenced by `dest`. † |
-| `source` | `@const_Bytef` | Source data used by the operation. † |
+| `source` | `const: @Bytef` | Source data used by the operation. † |
 | `sourceLen` | `@z_size_t` | Length or extent of the data referenced by `source`. † |
 
 **LMX result type:** `int`.
@@ -4607,7 +4607,7 @@ ZEXTERN int ZEXPORT uncompress2_z ( Bytef * dest , z_size_t * destLen , const By
 
 **Native result:** `int`.
 
-**Call shape [`uncompress2_z`](../archive.lm2#L12525):**
+**Call shape [`uncompress2_z`](../archive.lm2#L12531):**
 
 ```lm2
 archive\zlib\uncompress2_z(input_dest input_destLen input_source input_sourceLen)
@@ -4629,7 +4629,7 @@ The _z versions of the functions take size_t length arguments.
 
 **C implementation:** [uncompr.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-29)
 
-Source: [uncompr.c:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/uncompr.c#L11) · [zlib.h:1341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1341)
+Source: [uncompr.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-11) · [zlib.h:1341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1341) · [LMX adapter: archive.lm2:12516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12516)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -4643,7 +4643,7 @@ Source: [uncompr.c:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `dest` | `@Bytef` | Destination storage for the operation result. † |
 | `destLen` | `@z_size_t` | Length or extent of the data referenced by `dest`. † |
-| `source` | `@const_Bytef` | Source data used by the operation. † |
+| `source` | `const: @Bytef` | Source data used by the operation. † |
 | `sourceLen` | `z_size_t` | Length or extent of the data referenced by `source`. † |
 
 **LMX result type:** `int`.
@@ -4654,7 +4654,7 @@ ZEXTERN int ZEXPORT uncompress_z ( Bytef * dest , z_size_t * destLen , const Byt
 
 **Native result:** `int`.
 
-**Call shape [`uncompress_z`](../archive.lm2#L12549):**
+**Call shape [`uncompress_z`](../archive.lm2#L12555):**
 
 ```lm2
 archive\zlib\uncompress_z(input_dest input_destLen input_source input_sourceLen)
@@ -4662,7 +4662,7 @@ archive\zlib\uncompress_z(input_dest input_destLen input_source input_sourceLen)
 
 **C implementation:** [uncompr.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-92)
 
-Source: [zlib.h:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1321)
+Source: [zlib.h:1321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1321) · [LMX adapter: archive.lm2:12536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12536)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -4678,7 +4678,7 @@ undocumented functions (not part of the zlib API)
 |---|---|---|
 | `arg1` | `int` | Zlib error code to translate to a diagnostic string. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 ZEXTERN const char * ZEXPORT zError ( int )
@@ -4686,7 +4686,7 @@ ZEXTERN const char * ZEXPORT zError ( int )
 
 **Native result:** `const char *`.
 
-**Call shape [`zError`](../archive.lm2#L12202):**
+**Call shape [`zError`](../archive.lm2#L12205):**
 
 ```lm2
 archive\zlib\zError(input_arg1)
@@ -4702,7 +4702,7 @@ uncompress()
 
 **C implementation:** [zutil.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzutil.c&lang=en#line-139)
 
-Source: [zutil.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zutil.c#L136) · [zlib.h:2043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2043) · [zlib.h:2044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2044) · [zutil.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zutil.c#L139)
+Source: [zutil.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzutil.c&lang=en#line-136) · [zlib.h:2043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2043) · [LMX adapter: archive.lm2:12199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12199) · [zlib.h:2044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2044) · [LMX adapter: archive.lm2:12199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12199) · [zutil.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzutil.c&lang=en#line-139)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -4724,7 +4724,7 @@ ZEXTERN uLong ZEXPORT zlibCompileFlags ( void )
 
 **Native result:** `uLong`.
 
-**Call shape [`zlibCompileFlags`](../archive.lm2#L13125):**
+**Call shape [`zlibCompileFlags`](../archive.lm2#L13148):**
 
 ```lm2
 archive\zlib\zlibCompileFlags()
@@ -4740,7 +4740,7 @@ state was inconsistent.
 
 **C implementation:** [zutil.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzutil.c&lang=en#line-31)
 
-Source: [zlib.h:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1213) · [zlib.h:1220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1220)
+Source: [zlib.h:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1213) · [LMX adapter: archive.lm2:13142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13142) · [zlib.h:1220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1220) · [LMX adapter: archive.lm2:13142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13142)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
@@ -4754,7 +4754,7 @@ basic functions
 
 No arguments.
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 ZEXTERN const char * ZEXPORT zlibVersion ( void )
@@ -4762,7 +4762,7 @@ ZEXTERN const char * ZEXPORT zlibVersion ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`zlibVersion`](../archive.lm2#L13106):**
+**Call shape [`zlibVersion`](../archive.lm2#L13129):**
 
 ```lm2
 archive\zlib\zlibVersion()
@@ -4770,6 +4770,6 @@ archive\zlib\zlibVersion()
 
 **C implementation:** [zutil.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzutil.c&lang=en#line-27)
 
-Source: [zlib.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L222) · [zlib.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L224)
+Source: [zlib.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-222) · [LMX adapter: archive.lm2:13123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13123) · [zlib.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-224) · [LMX adapter: archive.lm2:13123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13123)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)

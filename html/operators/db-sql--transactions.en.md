@@ -10,9 +10,9 @@ Group: `db\sql`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SQLite | [Help](../../docs/core_catalog/bindings/base_sqlite3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_sqlite3.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L24690) | Embedded SQL databases, statements, transactions and extension APIs. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L21313) | Additional APR services: encoding, containers, XML and data access. |
-| libpq | [Help](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2) · [Example](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L21951) | PostgreSQL connections, SQL queries and result access. |
+| SQLite | [Help](../../docs/core_catalog/bindings/base_sqlite3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_sqlite3.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L24346) | Embedded SQL databases, statements, transactions and extension APIs. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L20985) | Additional APR services: encoding, containers, XML and data access. |
+| libpq | [Help](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2) · [Example](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L21623) | PostgreSQL connections, SQL queries and result access. |
 
 <a id="purpose-transactions"></a>
 ## Transactions and persistence
@@ -27,9 +27,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 | `driver`, `pool` | Driver selects the APR SQL implementation; pool controls the lifetime of newly created APR objects. |
 | `trans`, `arg1`, `arg2`, `arg3`, `mode` | An APR transaction and its execution mode. In sqlite3_commit_hook/rollback_hook, arg1 is the connection, arg2 the callback and arg3 its user state. |
 
-- [`db\sql\PQtransactionStatus`](../../docs/core_catalog/bindings/db.lm2#L24171)
+- [`db\sql\PQtransactionStatus`](../../docs/core_catalog/bindings/db.lm2#L23827)
 
-  **Call shape [`PQtransactionStatus`](../../docs/core_catalog/bindings/db.lm2#L24171):**
+  **Call shape [`PQtransactionStatus`](../../docs/core_catalog/bindings/db.lm2#L23827):**
 
   ```lm2
   db\sql\postgresql_libpq\PQtransactionStatus(input_conn)
@@ -37,19 +37,19 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [fe-connect.c:7589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7589)
 
-  Source: [libpq-fe.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L408)
+  Source: [libpq-fe.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-408) · [LMX adapter: db.lm2:23822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23822)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_aaca8b2eac1f832c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Database transaction](https://en.wikipedia.org/wiki/Database_transaction) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQtransactionStatus](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\dbd_transaction_end`](../../docs/core_catalog/bindings/db.lm2#L21870)
+- [`db\sql\dbd_transaction_end`](../../docs/core_catalog/bindings/db.lm2#L21542)
 
   apr_dbd_transaction_end: end a transaction (commit on success, rollback on error). May be a no-op.
 
   **Result:** 0 for success or error code
 
-  **Call shape [`apr_dbd_transaction_end`](../../docs/core_catalog/bindings/db.lm2#L21870):**
+  **Call shape [`apr_dbd_transaction_end`](../../docs/core_catalog/bindings/db.lm2#L21542):**
 
   ```lm2
   db\sql\apr_util\dbd_transaction_end(input_driver input_pool input_trans)
@@ -57,19 +57,19 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [apr_dbd.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-255)
 
-  Source: [apr_dbd.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L226) · [apr_dbd.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L235)
+  Source: [apr_dbd.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-226) · [LMX adapter: db.lm2:21531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21531) · [apr_dbd.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-235) · [LMX adapter: db.lm2:21531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21531)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_7db1e1860bf07ebe).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\dbd_transaction_mode_get`](../../docs/core_catalog/bindings/db.lm2#L21568)
+- [`db\sql\dbd_transaction_mode_get`](../../docs/core_catalog/bindings/db.lm2#L21240)
 
   apr_dbd_transaction_mode_get: get the mode of transaction
 
   **Result:** mode of transaction
 
-  **Call shape [`apr_dbd_transaction_mode_get`](../../docs/core_catalog/bindings/db.lm2#L21568):**
+  **Call shape [`apr_dbd_transaction_mode_get`](../../docs/core_catalog/bindings/db.lm2#L21240):**
 
   ```lm2
   db\sql\apr_util\dbd_transaction_mode_get(input_driver input_trans)
@@ -89,19 +89,19 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [apr_dbd.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-263)
 
-  Source: [apr_dbd.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L243) · [apr_dbd.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L249)
+  Source: [apr_dbd.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-243) · [LMX adapter: db.lm2:21231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21231) · [apr_dbd.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-249) · [LMX adapter: db.lm2:21231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21231)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0de1514c4ba9fff3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\dbd_transaction_mode_set`](../../docs/core_catalog/bindings/db.lm2#L21584)
+- [`db\sql\dbd_transaction_mode_set`](../../docs/core_catalog/bindings/db.lm2#L21256)
 
   apr_dbd_transaction_mode_set: set the mode of transaction
 
   **Result:** the mode of transaction in force after the call
 
-  **Call shape [`apr_dbd_transaction_mode_set`](../../docs/core_catalog/bindings/db.lm2#L21584):**
+  **Call shape [`apr_dbd_transaction_mode_set`](../../docs/core_catalog/bindings/db.lm2#L21256):**
 
   ```lm2
   db\sql\apr_util\dbd_transaction_mode_set(input_driver input_trans input_mode)
@@ -109,19 +109,19 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [apr_dbd.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-269)
 
-  Source: [apr_dbd.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L252) · [apr_dbd.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L259)
+  Source: [apr_dbd.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-252) · [LMX adapter: db.lm2:21245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21245) · [apr_dbd.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-259) · [LMX adapter: db.lm2:21245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21245)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3f9f461b6f2e2de6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\dbd_transaction_start`](../../docs/core_catalog/bindings/db.lm2#L21781)
+- [`db\sql\dbd_transaction_start`](../../docs/core_catalog/bindings/db.lm2#L21453)
 
   apr_dbd_transaction_start: start a transaction. May be a no-op.
 
   **Result:** 0 for success or error code
 
-  **Call shape [`apr_dbd_transaction_start`](../../docs/core_catalog/bindings/db.lm2#L21781):**
+  **Call shape [`apr_dbd_transaction_start`](../../docs/core_catalog/bindings/db.lm2#L21453):**
 
   ```lm2
   db\sql\apr_util\dbd_transaction_start(input_driver input_pool input_handle input_trans)
@@ -141,17 +141,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [apr_dbd.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-242)
 
-  Source: [apr_dbd.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L207) · [apr_dbd.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L221)
+  Source: [apr_dbd.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-207) · [LMX adapter: db.lm2:21440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21440) · [apr_dbd.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-221) · [LMX adapter: db.lm2:21440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21440)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_737c2c23dc136946).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\commit_hook`](../../docs/core_catalog/bindings/db.lm2#L27493)
+- [`db\sql\commit_hook`](../../docs/core_catalog/bindings/db.lm2#L27199)
 
   Commit And Rollback Notification Callbacks
 
-  **Call shape [`sqlite3_commit_hook`](../../docs/core_catalog/bindings/db.lm2#L27493):**
+  **Call shape [`sqlite3_commit_hook`](../../docs/core_catalog/bindings/db.lm2#L27199):**
 
   ```lm2
   db\sql\sqlite3\commit_hook(input_arg1 input_arg2 input_arg3)
@@ -180,17 +180,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:190723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190723)
 
-  Source: [sqlite3.h:7164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7164) · [sqlite3.h:7211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7211)
+  Source: [sqlite3.h:7164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7164) · [LMX adapter: db.lm2:27186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27186) · [sqlite3.h:7211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7211) · [LMX adapter: db.lm2:27186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27186)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_18b9c5930973fb5a).
 
   **Further reading:** [DevDocs: sqlite3_commit_hook](https://devdocs.io/sqlite/c3ref/commit_hook) · [Wikipedia: Database transaction](https://en.wikipedia.org/wiki/Database_transaction) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_commit_hook](https://www.sqlite.org/c3ref/commit_hook.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\get_autocommit`](../../docs/core_catalog/bindings/db.lm2#L28854)
+- [`db\sql\get_autocommit`](../../docs/core_catalog/bindings/db.lm2#L28590)
 
   Test For Auto-Commit Mode
 
-  **Call shape [`sqlite3_get_autocommit`](../../docs/core_catalog/bindings/db.lm2#L28854):**
+  **Call shape [`sqlite3_get_autocommit`](../../docs/core_catalog/bindings/db.lm2#L28590):**
 
   ```lm2
   db\sql\sqlite3\get_autocommit(input_arg1)
@@ -216,7 +216,7 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:192354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192354)
 
-  Source: [sqlite3.c:192348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192348) · [sqlite3.h:6996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6996)
+  Source: [sqlite3.c:192348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192348) · [sqlite3.h:6996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6996) · [LMX adapter: db.lm2:28534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28534)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1c39635259c472c1).
 
@@ -264,9 +264,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_rollback.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_rollback.lm3&lang=en&ref=main#line-1)
 
-- [`db\sql\rollback_hook`](../../docs/core_catalog/bindings/db.lm2#L27557)
+- [`db\sql\rollback_hook`](../../docs/core_catalog/bindings/db.lm2#L27265)
 
-  **Call shape [`sqlite3_rollback_hook`](../../docs/core_catalog/bindings/db.lm2#L27557):**
+  **Call shape [`sqlite3_rollback_hook`](../../docs/core_catalog/bindings/db.lm2#L27265):**
 
   ```lm2
   db\sql\sqlite3\rollback_hook(input_arg1 input_arg2 input_arg3)
@@ -274,7 +274,7 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:190773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190773)
 
-  Source: [sqlite3.h:7212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7212) · [sqlite3.c:190774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190774)
+  Source: [sqlite3.h:7212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7212) · [LMX adapter: db.lm2:27256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27256) · [sqlite3.c:190774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190774)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8541dc0d6cda2251).
 
@@ -286,11 +286,11 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 | --- | --- |
 | `p`, `pDest`, `zDestName`, `pSource`, `zSourceName`, `nPage` | Destination/source connections and database names. p is the backup object; nPage is pages per step, with a negative value requesting all remaining pages. |
 
-- [`db\sql\backup_finish`](../../docs/core_catalog/bindings/db.lm2#L29019)
+- [`db\sql\backup_finish`](../../docs/core_catalog/bindings/db.lm2#L28755)
 
   * Release all resources associated with an sqlite3_backup* handle.
 
-  **Call shape [`sqlite3_backup_finish`](../../docs/core_catalog/bindings/db.lm2#L29019):**
+  **Call shape [`sqlite3_backup_finish`](../../docs/core_catalog/bindings/db.lm2#L28755):**
 
   ```lm2
   db\sql\sqlite3\backup_finish(input_p)
@@ -298,17 +298,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:84986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-84986)
 
-  Source: [sqlite3.c:84983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L84983) · [sqlite3.h:9843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9843)
+  Source: [sqlite3.c:84983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-84983) · [sqlite3.h:9843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9843) · [LMX adapter: db.lm2:28749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28749)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_848f9f2442847981).
 
   **Further reading:** [DevDocs: sqlite3_backup_finish](https://devdocs.io/sqlite/c3ref/backup_finish) · [Wikipedia: Backup](https://en.wikipedia.org/wiki/Backup) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_backup_finish](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backupfinish) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\backup_init`](../../docs/core_catalog/bindings/db.lm2#L26270)
+- [`db\sql\backup_init`](../../docs/core_catalog/bindings/db.lm2#L25927)
 
   Online Backup API.
 
-  **Call shape [`sqlite3_backup_init`](../../docs/core_catalog/bindings/db.lm2#L26270):**
+  **Call shape [`sqlite3_backup_init`](../../docs/core_catalog/bindings/db.lm2#L25927):**
 
   ```lm2
   db\sql\sqlite3\backup_init(input_pDest input_zDestName input_pSource input_zSourceName)
@@ -396,17 +396,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:84529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-84529)
 
-  Source: [sqlite3.h:9640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9640) · [sqlite3.h:9836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9836)
+  Source: [sqlite3.h:9640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9640) · [LMX adapter: db.lm2:25912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25912) · [sqlite3.h:9836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9836) · [LMX adapter: db.lm2:25912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25912)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_47dbd8a055218cee).
 
   **Further reading:** [DevDocs: sqlite3_backup_init](https://devdocs.io/sqlite/c3ref/backup_finish) · [Wikipedia: Backup](https://en.wikipedia.org/wiki/Backup) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_backup_init](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backupinit) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\backup_pagecount`](../../docs/core_catalog/bindings/db.lm2#L29025)
+- [`db\sql\backup_pagecount`](../../docs/core_catalog/bindings/db.lm2#L28761)
 
   * Return the total number of pages in the source database as of the most * recent call to sqlite3_backup_step().
 
-  **Call shape [`sqlite3_backup_pagecount`](../../docs/core_catalog/bindings/db.lm2#L29025):**
+  **Call shape [`sqlite3_backup_pagecount`](../../docs/core_catalog/bindings/db.lm2#L28761):**
 
   ```lm2
   db\sql\sqlite3\backup_pagecount(input_p)
@@ -426,17 +426,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:85056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-85056)
 
-  Source: [sqlite3.c:85052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L85052) · [sqlite3.h:9845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9845)
+  Source: [sqlite3.c:85052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-85052) · [sqlite3.h:9845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9845) · [LMX adapter: db.lm2:28749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28749)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_634eb57b6bb82d58).
 
   **Further reading:** [DevDocs: sqlite3_backup_pagecount](https://devdocs.io/sqlite/c3ref/backup_finish) · [Wikipedia: Backup](https://en.wikipedia.org/wiki/Backup) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_backup_pagecount](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backuppagecount) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\backup_remaining`](../../docs/core_catalog/bindings/db.lm2#L29031)
+- [`db\sql\backup_remaining`](../../docs/core_catalog/bindings/db.lm2#L28767)
 
   * Return the number of pages still to be backed up as of the most recent * call to sqlite3_backup_step().
 
-  **Call shape [`sqlite3_backup_remaining`](../../docs/core_catalog/bindings/db.lm2#L29031):**
+  **Call shape [`sqlite3_backup_remaining`](../../docs/core_catalog/bindings/db.lm2#L28767):**
 
   ```lm2
   db\sql\sqlite3\backup_remaining(input_p)
@@ -444,17 +444,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:85042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-85042)
 
-  Source: [sqlite3.c:85038](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L85038) · [sqlite3.h:9844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9844)
+  Source: [sqlite3.c:85038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-85038) · [sqlite3.h:9844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9844) · [LMX adapter: db.lm2:28749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28749)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8e71cdc34bef7cba).
 
   **Further reading:** [DevDocs: sqlite3_backup_remaining](https://devdocs.io/sqlite/c3ref/backup_finish) · [Wikipedia: Backup](https://en.wikipedia.org/wiki/Backup) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_backup_remaining](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backupremaining) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\backup_step`](../../docs/core_catalog/bindings/db.lm2#L25291)
+- [`db\sql\backup_step`](../../docs/core_catalog/bindings/db.lm2#L24931)
 
   * Copy nPage pages from the source b-tree to the destination.
 
-  **Call shape [`sqlite3_backup_step`](../../docs/core_catalog/bindings/db.lm2#L25291):**
+  **Call shape [`sqlite3_backup_step`](../../docs/core_catalog/bindings/db.lm2#L24931):**
 
   ```lm2
   db\sql\sqlite3\backup_step(input_p input_nPage)
@@ -462,7 +462,7 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:84713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-84713)
 
-  Source: [sqlite3.c:84710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L84710) · [sqlite3.h:9842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9842)
+  Source: [sqlite3.c:84710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-84710) · [sqlite3.h:9842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9842) · [LMX adapter: db.lm2:24922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24922)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2b921eceea567b06).
 
@@ -520,11 +520,11 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 | `db` | The open database connection on which the operation runs. |
 | `db`, `zSchema`, `zDb`, `ppSnapshot`, `pSnapshot`, `p1`, `p2`, `arg1` | Connection and schema name, the snapshot to obtain/open or two snapshots to compare. In sqlite3_snapshot_free, arg1 is the snapshot to release. |
 
-- [`db\sql\snapshot_cmp`](../../docs/core_catalog/bindings/db.lm2#L29306)
+- [`db\sql\snapshot_cmp`](../../docs/core_catalog/bindings/db.lm2#L29044)
 
   Compare the ages of two snapshot handles.
 
-  **Call shape [`sqlite3_snapshot_cmp`](../../docs/core_catalog/bindings/db.lm2#L29306):**
+  **Call shape [`sqlite3_snapshot_cmp`](../../docs/core_catalog/bindings/db.lm2#L29044):**
 
   ```lm2
   db\sql\sqlite3\snapshot_cmp(input_p1 input_p2)
@@ -552,17 +552,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:71531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-71531)
 
-  Source: [sqlite3.c:71527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L71527) · [sqlite3.h:11163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11163)
+  Source: [sqlite3.c:71527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-71527) · [sqlite3.h:11163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11163) · [LMX adapter: db.lm2:29033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29033)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cad4b378a2cf8565).
 
   **Further reading:** [DevDocs: sqlite3_snapshot_cmp](https://devdocs.io/sqlite/c3ref/snapshot_cmp) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_snapshot_cmp](https://www.sqlite.org/c3ref/snapshot_cmp.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\snapshot_free`](../../docs/core_catalog/bindings/db.lm2#L29291)
+- [`db\sql\snapshot_free`](../../docs/core_catalog/bindings/db.lm2#L29029)
 
   Destroy a snapshot
 
-  **Call shape [`sqlite3_snapshot_free`](../../docs/core_catalog/bindings/db.lm2#L29291):**
+  **Call shape [`sqlite3_snapshot_free`](../../docs/core_catalog/bindings/db.lm2#L29029):**
 
   ```lm2
   db\sql\sqlite3\snapshot_free(input_arg1)
@@ -596,17 +596,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:193569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193569)
 
-  Source: [sqlite3.c:193566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193566) · [sqlite3.h:11150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11150)
+  Source: [sqlite3.c:193566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193566) · [sqlite3.h:11150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11150) · [LMX adapter: db.lm2:29022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29022)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_36de700cd1d32470).
 
   **Further reading:** [DevDocs: sqlite3_snapshot_free](https://devdocs.io/sqlite/c3ref/snapshot_free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_snapshot_free](https://www.sqlite.org/c3ref/snapshot_free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\snapshot_get`](../../docs/core_catalog/bindings/db.lm2#L26250)
+- [`db\sql\snapshot_get`](../../docs/core_catalog/bindings/db.lm2#L25907)
 
   Record A Database Snapshot
 
-  **Call shape [`sqlite3_snapshot_get`](../../docs/core_catalog/bindings/db.lm2#L26250):**
+  **Call shape [`sqlite3_snapshot_get`](../../docs/core_catalog/bindings/db.lm2#L25907):**
 
   ```lm2
   db\sql\sqlite3\snapshot_get(input_db input_zSchema input_ppSnapshot)
@@ -644,17 +644,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:193442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193442)
 
-  Source: [sqlite3.c:193438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193438) · [sqlite3.h:11044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11044)
+  Source: [sqlite3.c:193438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193438) · [sqlite3.h:11044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11044) · [LMX adapter: db.lm2:25893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25893)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d304c51f744ac869).
 
   **Further reading:** [DevDocs: sqlite3_snapshot_get](https://devdocs.io/sqlite/c3ref/snapshot_get) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_snapshot_get](https://www.sqlite.org/c3ref/snapshot_get.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\snapshot_open`](../../docs/core_catalog/bindings/db.lm2#L26308)
+- [`db\sql\snapshot_open`](../../docs/core_catalog/bindings/db.lm2#L25965)
 
   Start a read transaction on an historical snapshot
 
-  **Call shape [`sqlite3_snapshot_open`](../../docs/core_catalog/bindings/db.lm2#L26308):**
+  **Call shape [`sqlite3_snapshot_open`](../../docs/core_catalog/bindings/db.lm2#L25965):**
 
   ```lm2
   db\sql\sqlite3\snapshot_open(input_db input_zSchema input_pSnapshot)
@@ -683,17 +683,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:193482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193482)
 
-  Source: [sqlite3.c:193479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193479) · [sqlite3.h:11101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11101)
+  Source: [sqlite3.c:193479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193479) · [sqlite3.h:11101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11101) · [LMX adapter: db.lm2:25951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25951)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9c09a16711476334).
 
   **Further reading:** [DevDocs: sqlite3_snapshot_open](https://devdocs.io/sqlite/c3ref/snapshot_open) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_snapshot_open](https://www.sqlite.org/c3ref/snapshot_open.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\snapshot_recover`](../../docs/core_catalog/bindings/db.lm2#L25790)
+- [`db\sql\snapshot_recover`](../../docs/core_catalog/bindings/db.lm2#L25432)
 
   Recover snapshots from a wal file
 
-  **Call shape [`sqlite3_snapshot_recover`](../../docs/core_catalog/bindings/db.lm2#L25790):**
+  **Call shape [`sqlite3_snapshot_recover`](../../docs/core_catalog/bindings/db.lm2#L25432):**
 
   ```lm2
   db\sql\sqlite3\snapshot_recover(input_db input_zDb)
@@ -719,7 +719,7 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:193538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193538)
 
-  Source: [sqlite3.c:193534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193534) · [sqlite3.h:11193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11193)
+  Source: [sqlite3.c:193534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193534) · [sqlite3.h:11193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11193) · [LMX adapter: db.lm2:25420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25420)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7f77e63380f1b9c3).
 
@@ -737,11 +737,11 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 | `arg2`, `arg3`, `arg4`, `bNew`, `iCol`, `iVal`, `pVal`, `nVal` | In change_double/null/text, arg2/arg3 correspond to bNew/iCol: new or old value and column index. For change_double, arg4 is the number to add; text receives UTF-8 through pVal/nVal, where nVal is a byte count or negative for a NUL-terminated string. |
 | `pp`, `ppNew`, `ppSession` | Output locations for newly created objects: pp for a changegroup, ppNew for a rebaser and ppSession for a session. Release each with its corresponding *_delete method. |
 
-- [`db\sql\wal_autocheckpoint`](../../docs/core_catalog/bindings/db.lm2#L26926)
+- [`db\sql\wal_autocheckpoint`](../../docs/core_catalog/bindings/db.lm2#L26613)
 
   Configure an auto-checkpoint
 
-  **Call shape [`sqlite3_wal_autocheckpoint`](../../docs/core_catalog/bindings/db.lm2#L26926):**
+  **Call shape [`sqlite3_wal_autocheckpoint`](../../docs/core_catalog/bindings/db.lm2#L26613):**
 
   ```lm2
   db\sql\sqlite3\wal_autocheckpoint(input_db input_N)
@@ -778,17 +778,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:190882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190882)
 
-  Source: [sqlite3.c:190871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190871) · [sqlite3.h:10097](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10097)
+  Source: [sqlite3.c:190871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190871) · [sqlite3.h:10097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10097) · [LMX adapter: db.lm2:26601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26601)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_80d10de21a109dd1).
 
   **Further reading:** [DevDocs: sqlite3_wal_autocheckpoint](https://devdocs.io/sqlite/c3ref/wal_autocheckpoint) · [Wikipedia: Write-ahead logging](https://en.wikipedia.org/wiki/Write-ahead_logging) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_wal_autocheckpoint](https://www.sqlite.org/c3ref/wal_autocheckpoint.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\wal_checkpoint`](../../docs/core_catalog/bindings/db.lm2#L25801)
+- [`db\sql\wal_checkpoint`](../../docs/core_catalog/bindings/db.lm2#L25443)
 
   Checkpoint a database
 
-  **Call shape [`sqlite3_wal_checkpoint`](../../docs/core_catalog/bindings/db.lm2#L25801):**
+  **Call shape [`sqlite3_wal_checkpoint`](../../docs/core_catalog/bindings/db.lm2#L25443):**
 
   ```lm2
   db\sql\sqlite3\wal_checkpoint(input_db input_zDb)
@@ -813,17 +813,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:191003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191003)
 
-  Source: [sqlite3.c:190998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190998) · [sqlite3.h:10129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10129)
+  Source: [sqlite3.c:190998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190998) · [sqlite3.h:10129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10129) · [LMX adapter: db.lm2:25420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25420)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0a1c8391469b1256).
 
   **Further reading:** [DevDocs: sqlite3_wal_checkpoint](https://devdocs.io/sqlite/c3ref/wal_checkpoint) · [Wikipedia: Write-ahead logging](https://en.wikipedia.org/wiki/Write-ahead_logging) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_wal_checkpoint](https://www.sqlite.org/c3ref/wal_checkpoint.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\wal_checkpoint_v2`](../../docs/core_catalog/bindings/db.lm2#L26070)
+- [`db\sql\wal_checkpoint_v2`](../../docs/core_catalog/bindings/db.lm2#L25727)
 
   Checkpoint a database
 
-  **Call shape [`sqlite3_wal_checkpoint_v2`](../../docs/core_catalog/bindings/db.lm2#L26070):**
+  **Call shape [`sqlite3_wal_checkpoint_v2`](../../docs/core_catalog/bindings/db.lm2#L25727):**
 
   ```lm2
   db\sql\sqlite3\wal_checkpoint_v2(input_db input_zDb input_eMode input_pnLog input_pnCkpt)
@@ -878,17 +878,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:190933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190933)
 
-  Source: [sqlite3.h:10151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10151) · [sqlite3.h:10248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10248)
+  Source: [sqlite3.h:10151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10151) · [LMX adapter: db.lm2:25710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25710) · [sqlite3.h:10248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10248) · [LMX adapter: db.lm2:25710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25710)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4e031fb5a1b3cb62).
 
   **Further reading:** [DevDocs: sqlite3_wal_checkpoint_v2](https://devdocs.io/sqlite/c3ref/wal_checkpoint_v2) · [Wikipedia: Write-ahead logging](https://en.wikipedia.org/wiki/Write-ahead_logging) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_wal_checkpoint_v2](https://www.sqlite.org/c3ref/wal_checkpoint_v2.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\wal_hook`](../../docs/core_catalog/bindings/db.lm2#L27650)
+- [`db\sql\wal_hook`](../../docs/core_catalog/bindings/db.lm2#L27361)
 
   Write-Ahead Log Commit Hook
 
-  **Call shape [`sqlite3_wal_hook`](../../docs/core_catalog/bindings/db.lm2#L27650):**
+  **Call shape [`sqlite3_wal_hook`](../../docs/core_catalog/bindings/db.lm2#L27361):**
 
   ```lm2
   db\sql\sqlite3\wal_hook(input_arg1 input_arg2 input_arg3)
@@ -921,17 +921,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:190903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190903)
 
-  Source: [sqlite3.h:10043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10043) · [sqlite3.h:10091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10091)
+  Source: [sqlite3.h:10043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10043) · [LMX adapter: db.lm2:27347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27347) · [sqlite3.h:10091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10091) · [LMX adapter: db.lm2:27347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27347)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5f23495b42d7a29c).
 
   **Further reading:** [DevDocs: sqlite3_wal_hook](https://devdocs.io/sqlite/c3ref/wal_hook) · [Wikipedia: Write-ahead logging](https://en.wikipedia.org/wiki/Write-ahead_logging) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_wal_hook](https://www.sqlite.org/c3ref/wal_hook.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3changegroup_add`](../../docs/core_catalog/bindings/db.lm2#L25499)
+- [`db\sql\sqlite3changegroup_add`](../../docs/core_catalog/bindings/db.lm2#L25139)
 
   Add A Changeset To A Changegroup
 
-  **Call shape [`sqlite3changegroup_add`](../../docs/core_catalog/bindings/db.lm2#L25499):**
+  **Call shape [`sqlite3changegroup_add`](../../docs/core_catalog/bindings/db.lm2#L25139):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changegroup_add(input_arg1 input_nData input_pData)
@@ -965,17 +965,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:241868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241868)
 
-  Source: [sqlite3.c:241864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241864) · [sqlite3.h:12553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12553)
+  Source: [sqlite3.c:241864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241864) · [sqlite3.h:12553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12553) · [LMX adapter: db.lm2:25126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25126)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a4a5f269247467f5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3changegroup_add_change`](../../docs/core_catalog/bindings/db.lm2#L25551)
+- [`db\sql\sqlite3changegroup_add_change`](../../docs/core_catalog/bindings/db.lm2#L25191)
 
   Add A Single Change To A Changegroup
 
-  **Call shape [`sqlite3changegroup_add_change`](../../docs/core_catalog/bindings/db.lm2#L25551):**
+  **Call shape [`sqlite3changegroup_add_change`](../../docs/core_catalog/bindings/db.lm2#L25191):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changegroup_add_change(input_arg1 input_arg2)
@@ -998,17 +998,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:241883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241883)
 
-  Source: [sqlite3.c:241880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241880) · [sqlite3.h:12636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12636)
+  Source: [sqlite3.c:241880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241880) · [sqlite3.h:12636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12636) · [LMX adapter: db.lm2:25180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25180)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1b0af884a9d4dbc5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3changegroup_add_strm`](../../docs/core_catalog/bindings/db.lm2#L25585)
+- [`db\sql\sqlite3changegroup_add_strm`](../../docs/core_catalog/bindings/db.lm2#L25226)
 
   * Streaming versions of changegroup_add().
 
-  **Call shape [`sqlite3changegroup_add_strm`](../../docs/core_catalog/bindings/db.lm2#L25585):**
+  **Call shape [`sqlite3changegroup_add_strm`](../../docs/core_catalog/bindings/db.lm2#L25226):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changegroup_add_strm(input_arg1 input_xInput input_pIn)
@@ -1016,17 +1016,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:241917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241917)
 
-  Source: [sqlite3.c:241914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241914) · [sqlite3.h:13399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13399)
+  Source: [sqlite3.c:241914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241914) · [sqlite3.h:13399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13399) · [LMX adapter: db.lm2:25215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25215)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_6db4532509aadad7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3changegroup_change_begin`](../../docs/core_catalog/bindings/db.lm2#L25368)
+- [`db\sql\sqlite3changegroup_change_begin`](../../docs/core_catalog/bindings/db.lm2#L25008)
 
   Begin adding a change to a changegroup
 
-  **Call shape [`sqlite3changegroup_change_begin`](../../docs/core_catalog/bindings/db.lm2#L25368):**
+  **Call shape [`sqlite3changegroup_change_begin`](../../docs/core_catalog/bindings/db.lm2#L25008):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changegroup_change_begin(input_arg1 input_eOp input_zTab input_bIndirect input_pzErr)
@@ -1059,17 +1059,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:242392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242392)
 
-  Source: [sqlite3.c:242389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242389) · [sqlite3.h:13492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13492)
+  Source: [sqlite3.c:242389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242389) · [sqlite3.h:13492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13492) · [LMX adapter: db.lm2:24991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24991)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ef390ffb8ee283be).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3changegroup_change_double`](../../docs/core_catalog/bindings/db.lm2#L25446)
+- [`db\sql\sqlite3changegroup_change_double`](../../docs/core_catalog/bindings/db.lm2#L25086)
 
   Add an double to a changegroup
 
-  **Call shape [`sqlite3changegroup_change_double`](../../docs/core_catalog/bindings/db.lm2#L25446):**
+  **Call shape [`sqlite3changegroup_change_double`](../../docs/core_catalog/bindings/db.lm2#L25086):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changegroup_change_double(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1088,17 +1088,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:242524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242524)
 
-  Source: [sqlite3.c:242521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242521) · [sqlite3.h:13591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13591)
+  Source: [sqlite3.c:242521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242521) · [sqlite3.h:13591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13591) · [LMX adapter: db.lm2:25072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25072)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_6901362ece7ab082).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3changegroup_change_finish`](../../docs/core_catalog/bindings/db.lm2#L25517)
+- [`db\sql\sqlite3changegroup_change_finish`](../../docs/core_catalog/bindings/db.lm2#L25157)
 
   Finish adding one-at-at-time changes to a changegroup
 
-  **Call shape [`sqlite3changegroup_change_finish`](../../docs/core_catalog/bindings/db.lm2#L25517):**
+  **Call shape [`sqlite3changegroup_change_finish`](../../docs/core_catalog/bindings/db.lm2#L25157):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changegroup_change_finish(input_arg1 input_bDiscard input_pzErr)
@@ -1137,17 +1137,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:242598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242598)
 
-  Source: [sqlite3.c:242595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242595) · [sqlite3.h:13626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13626)
+  Source: [sqlite3.c:242595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242595) · [sqlite3.h:13626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13626) · [LMX adapter: db.lm2:25144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25144)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3eb5bfbaa0183d53).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3changegroup_change_int64`](../../docs/core_catalog/bindings/db.lm2#L25466)
+- [`db\sql\sqlite3changegroup_change_int64`](../../docs/core_catalog/bindings/db.lm2#L25106)
 
   Add a 64-bit integer to a changegroup
 
-  **Call shape [`sqlite3changegroup_change_int64`](../../docs/core_catalog/bindings/db.lm2#L25466):**
+  **Call shape [`sqlite3changegroup_change_int64`](../../docs/core_catalog/bindings/db.lm2#L25106):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changegroup_change_int64(input_arg1 input_bNew input_iCol input_iVal)
@@ -1174,17 +1174,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:242484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242484)
 
-  Source: [sqlite3.c:242481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242481) · [sqlite3.h:13544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13544)
+  Source: [sqlite3.c:242481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242481) · [sqlite3.h:13544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13544) · [LMX adapter: db.lm2:25091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25091)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5e60b5306dcf627a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3changegroup_change_null`](../../docs/core_catalog/bindings/db.lm2#L25385)
+- [`db\sql\sqlite3changegroup_change_null`](../../docs/core_catalog/bindings/db.lm2#L25025)
 
   Add a NULL to a changegroup
 
-  **Call shape [`sqlite3changegroup_change_null`](../../docs/core_catalog/bindings/db.lm2#L25385):**
+  **Call shape [`sqlite3changegroup_change_null`](../../docs/core_catalog/bindings/db.lm2#L25025):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changegroup_change_null(input_arg1 input_arg2 input_arg3)
@@ -1203,17 +1203,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:242505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242505)
 
-  Source: [sqlite3.c:242502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242502) · [sqlite3.h:13582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13582)
+  Source: [sqlite3.c:242502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242502) · [sqlite3.h:13582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13582) · [LMX adapter: db.lm2:25013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25013)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_25d9f9da26106d93).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3changegroup_change_text`](../../docs/core_catalog/bindings/db.lm2#L25406)
+- [`db\sql\sqlite3changegroup_change_text`](../../docs/core_catalog/bindings/db.lm2#L25046)
 
   Add a text value to a changegroup
 
-  **Call shape [`sqlite3changegroup_change_text`](../../docs/core_catalog/bindings/db.lm2#L25406):**
+  **Call shape [`sqlite3changegroup_change_text`](../../docs/core_catalog/bindings/db.lm2#L25046):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changegroup_change_text(input_arg1 input_arg2 input_arg3 input_pVal input_nVal)
@@ -1232,17 +1232,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:242545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242545)
 
-  Source: [sqlite3.c:242542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242542) · [sqlite3.h:13600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13600)
+  Source: [sqlite3.c:242542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242542) · [sqlite3.h:13600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13600) · [LMX adapter: db.lm2:25030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25030)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_eb98eeb0137f011e).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3changegroup_config`](../../docs/core_catalog/bindings/db.lm2#L25482)
+- [`db\sql\sqlite3changegroup_config`](../../docs/core_catalog/bindings/db.lm2#L25122)
 
   Configure a changegroup object
 
-  **Call shape [`sqlite3changegroup_config`](../../docs/core_catalog/bindings/db.lm2#L25482):**
+  **Call shape [`sqlite3changegroup_config`](../../docs/core_catalog/bindings/db.lm2#L25122):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changegroup_config(input_arg1 input_arg2 input_pArg)
@@ -1261,17 +1261,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:241815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241815)
 
-  Source: [sqlite3.c:241812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241812) · [sqlite3.h:13455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13455)
+  Source: [sqlite3.c:241812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241812) · [sqlite3.h:13455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13455) · [LMX adapter: db.lm2:25111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25111)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4bb73412a4a2d046).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3changegroup_delete`](../../docs/core_catalog/bindings/db.lm2#L29063)
+- [`db\sql\sqlite3changegroup_delete`](../../docs/core_catalog/bindings/db.lm2#L28799)
 
   Delete A Changegroup Object
 
-  **Call shape [`sqlite3changegroup_delete`](../../docs/core_catalog/bindings/db.lm2#L29063):**
+  **Call shape [`sqlite3changegroup_delete`](../../docs/core_catalog/bindings/db.lm2#L28799):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changegroup_delete(input_arg1)
@@ -1301,17 +1301,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:241947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241947)
 
-  Source: [sqlite3.c:241944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241944) · [sqlite3.h:12691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12691)
+  Source: [sqlite3.c:241944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241944) · [sqlite3.h:12691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12691) · [LMX adapter: db.lm2:28794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28794)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_437514c827c5037a).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3changegroup_new`](../../docs/core_catalog/bindings/db.lm2#L28758)
+- [`db\sql\sqlite3changegroup_new`](../../docs/core_catalog/bindings/db.lm2#L28494)
 
   Create A New Changegroup Object
 
-  **Call shape [`sqlite3changegroup_new`](../../docs/core_catalog/bindings/db.lm2#L28758):**
+  **Call shape [`sqlite3changegroup_new`](../../docs/core_catalog/bindings/db.lm2#L28494):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changegroup_new(input_pp)
@@ -1346,17 +1346,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:241799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241799)
 
-  Source: [sqlite3.c:241796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241796) · [sqlite3.h:12483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12483)
+  Source: [sqlite3.c:241796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241796) · [sqlite3.h:12483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12483) · [LMX adapter: db.lm2:28485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28485)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_727374fec09cac73).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3changegroup_output`](../../docs/core_catalog/bindings/db.lm2#L25535)
+- [`db\sql\sqlite3changegroup_output`](../../docs/core_catalog/bindings/db.lm2#L25175)
 
   Obtain A Composite Changeset From A Changegroup
 
-  **Call shape [`sqlite3changegroup_output`](../../docs/core_catalog/bindings/db.lm2#L25535):**
+  **Call shape [`sqlite3changegroup_output`](../../docs/core_catalog/bindings/db.lm2#L25175):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changegroup_output(input_arg1 input_pnData input_ppData)
@@ -1380,17 +1380,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:241906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241906)
 
-  Source: [sqlite3.c:241902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241902) · [sqlite3.h:12660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12660)
+  Source: [sqlite3.c:241902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241902) · [sqlite3.h:12660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12660) · [LMX adapter: db.lm2:25162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25162)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ca3450039d05d6c3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3changegroup_output_strm`](../../docs/core_catalog/bindings/db.lm2#L25600)
+- [`db\sql\sqlite3changegroup_output_strm`](../../docs/core_catalog/bindings/db.lm2#L25242)
 
   * Streaming versions of changegroup_output().
 
-  **Call shape [`sqlite3changegroup_output_strm`](../../docs/core_catalog/bindings/db.lm2#L25600):**
+  **Call shape [`sqlite3changegroup_output_strm`](../../docs/core_catalog/bindings/db.lm2#L25242):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changegroup_output_strm(input_arg1 input_xOutput input_pOut)
@@ -1398,17 +1398,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:241936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241936)
 
-  Source: [sqlite3.c:241933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241933) · [sqlite3.h:13403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13403)
+  Source: [sqlite3.c:241933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241933) · [sqlite3.h:13403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13403) · [LMX adapter: db.lm2:25231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25231)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a92f59441818cabf).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3changegroup_schema`](../../docs/core_catalog/bindings/db.lm2#L25570)
+- [`db\sql\sqlite3changegroup_schema`](../../docs/core_catalog/bindings/db.lm2#L25210)
 
   Add a Schema to a Changegroup
 
-  **Call shape [`sqlite3changegroup_schema`](../../docs/core_catalog/bindings/db.lm2#L25570):**
+  **Call shape [`sqlite3changegroup_schema`](../../docs/core_catalog/bindings/db.lm2#L25210):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changegroup_schema(input_arg1 input_arg2 input_zDb)
@@ -1435,17 +1435,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:241842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241842)
 
-  Source: [sqlite3.c:241839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241839) · [sqlite3.h:12521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12521)
+  Source: [sqlite3.c:241839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241839) · [sqlite3.h:12521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12521) · [LMX adapter: db.lm2:25196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25196)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b20764d7b0196c9b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3rebaser_configure`](../../docs/core_catalog/bindings/db.lm2#L27177)
+- [`db\sql\sqlite3rebaser_configure`](../../docs/core_catalog/bindings/db.lm2#L26872)
 
   Configure a changeset rebaser object. EXPERIMENTAL
 
-  **Call shape [`sqlite3rebaser_configure`](../../docs/core_catalog/bindings/db.lm2#L27177):**
+  **Call shape [`sqlite3rebaser_configure`](../../docs/core_catalog/bindings/db.lm2#L26872):**
 
   ```lm2
   db\sql\sqlite3\sqlite3rebaser_configure(input_arg1 input_nRebase input_pRebase)
@@ -1464,17 +1464,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:242303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242303)
 
-  Source: [sqlite3.c:242300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242300) · [sqlite3.h:13181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13181)
+  Source: [sqlite3.c:242300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242300) · [sqlite3.h:13181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13181) · [LMX adapter: db.lm2:26859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26859)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f2a3208cfcb6b88d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3rebaser_create`](../../docs/core_catalog/bindings/db.lm2#L28771)
+- [`db\sql\sqlite3rebaser_create`](../../docs/core_catalog/bindings/db.lm2#L28507)
 
   Create a changeset rebaser object. EXPERIMENTAL
 
-  **Call shape [`sqlite3rebaser_create`](../../docs/core_catalog/bindings/db.lm2#L28771):**
+  **Call shape [`sqlite3rebaser_create`](../../docs/core_catalog/bindings/db.lm2#L28507):**
 
   ```lm2
   db\sql\sqlite3\sqlite3rebaser_create(input_ppNew)
@@ -1493,17 +1493,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:242286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242286)
 
-  Source: [sqlite3.c:242283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242283) · [sqlite3.h:13170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13170)
+  Source: [sqlite3.c:242283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242283) · [sqlite3.h:13170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13170) · [LMX adapter: db.lm2:28499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28499)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b0291872bd99dc07).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3rebaser_delete`](../../docs/core_catalog/bindings/db.lm2#L29234)
+- [`db\sql\sqlite3rebaser_delete`](../../docs/core_catalog/bindings/db.lm2#L28972)
 
   Delete a changeset rebaser object. EXPERIMENTAL
 
-  **Call shape [`sqlite3rebaser_delete`](../../docs/core_catalog/bindings/db.lm2#L29234):**
+  **Call shape [`sqlite3rebaser_delete`](../../docs/core_catalog/bindings/db.lm2#L28972):**
 
   ```lm2
   db\sql\sqlite3\sqlite3rebaser_delete(input_p)
@@ -1522,17 +1522,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:242360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242360)
 
-  Source: [sqlite3.c:242357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242357) · [sqlite3.h:13215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13215)
+  Source: [sqlite3.c:242357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242357) · [sqlite3.h:13215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13215) · [LMX adapter: db.lm2:28964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28964)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a2f6946f1d136e90).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3rebaser_rebase`](../../docs/core_catalog/bindings/db.lm2#L27199)
+- [`db\sql\sqlite3rebaser_rebase`](../../docs/core_catalog/bindings/db.lm2#L26895)
 
   Rebase a changeset EXPERIMENTAL
 
-  **Call shape [`sqlite3rebaser_rebase`](../../docs/core_catalog/bindings/db.lm2#L27199):**
+  **Call shape [`sqlite3rebaser_rebase`](../../docs/core_catalog/bindings/db.lm2#L26895):**
 
   ```lm2
   db\sql\sqlite3\sqlite3rebaser_rebase(input_arg1 input_nIn input_pIn input_pnOut input_ppOut)
@@ -1551,17 +1551,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:242320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242320)
 
-  Source: [sqlite3.c:242317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242317) · [sqlite3.h:13195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13195)
+  Source: [sqlite3.c:242317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242317) · [sqlite3.h:13195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13195) · [LMX adapter: db.lm2:26877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26877)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_deb542c4af9d8b92).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3rebaser_rebase_strm`](../../docs/core_catalog/bindings/db.lm2#L27218)
+- [`db\sql\sqlite3rebaser_rebase_strm`](../../docs/core_catalog/bindings/db.lm2#L26917)
 
   * Rebase a changeset according to current rebaser configuration
 
-  **Call shape [`sqlite3rebaser_rebase_strm`](../../docs/core_catalog/bindings/db.lm2#L27218):**
+  **Call shape [`sqlite3rebaser_rebase_strm`](../../docs/core_catalog/bindings/db.lm2#L26917):**
 
   ```lm2
   db\sql\sqlite3\sqlite3rebaser_rebase_strm(input_pRebaser input_xInput input_pIn input_xOutput input_pOut)
@@ -1569,17 +1569,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:242339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242339)
 
-  Source: [sqlite3.c:242336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242336) · [sqlite3.h:13407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13407)
+  Source: [sqlite3.c:242336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242336) · [sqlite3.h:13407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13407) · [LMX adapter: db.lm2:26900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26900)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_beeccb619a412569).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3session_attach`](../../docs/core_catalog/bindings/db.lm2#L27287)
+- [`db\sql\sqlite3session_attach`](../../docs/core_catalog/bindings/db.lm2#L26988)
 
   Attach A Table To A Session Object
 
-  **Call shape [`sqlite3session_attach`](../../docs/core_catalog/bindings/db.lm2#L27287):**
+  **Call shape [`sqlite3session_attach`](../../docs/core_catalog/bindings/db.lm2#L26988):**
 
   ```lm2
   db\sql\sqlite3\sqlite3session_attach(input_pSession input_zTab)
@@ -1618,17 +1618,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:237527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-237527)
 
-  Source: [sqlite3.h:11765](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11765) · [sqlite3.h:11823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11823)
+  Source: [sqlite3.h:11765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11765) · [LMX adapter: db.lm2:26978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26978) · [sqlite3.h:11823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11823) · [LMX adapter: db.lm2:26978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26978)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4626439567666dd2).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3session_config`](../../docs/core_catalog/bindings/db.lm2#L25108)
+- [`db\sql\sqlite3session_config`](../../docs/core_catalog/bindings/db.lm2#L24745)
 
   Configure global parameters
 
-  **Call shape [`sqlite3session_config`](../../docs/core_catalog/bindings/db.lm2#L25108):**
+  **Call shape [`sqlite3session_config`](../../docs/core_catalog/bindings/db.lm2#L24745):**
 
   ```lm2
   db\sql\sqlite3\sqlite3session_config(input_op input_pArg)
@@ -1657,17 +1657,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:242371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242371)
 
-  Source: [sqlite3.c:242368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242368) · [sqlite3.h:13415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13415)
+  Source: [sqlite3.c:242368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242368) · [sqlite3.h:13415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13415) · [LMX adapter: db.lm2:24734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24734)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ec6ed651229c9f77).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3session_create`](../../docs/core_catalog/bindings/db.lm2#L26231)
+- [`db\sql\sqlite3session_create`](../../docs/core_catalog/bindings/db.lm2#L25888)
 
   Create A New Session Object
 
-  **Call shape [`sqlite3session_create`](../../docs/core_catalog/bindings/db.lm2#L26231):**
+  **Call shape [`sqlite3session_create`](../../docs/core_catalog/bindings/db.lm2#L25888):**
 
   ```lm2
   db\sql\sqlite3\sqlite3session_create(input_db input_zDb input_ppSession)
@@ -1692,17 +1692,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:237416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-237416)
 
-  Source: [sqlite3.h:11617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11617) · [sqlite3.h:11648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11648)
+  Source: [sqlite3.h:11617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11617) · [LMX adapter: db.lm2:25876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25876) · [sqlite3.h:11648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11648) · [LMX adapter: db.lm2:25876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25876)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7962fd7e9d2a92a1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3session_delete`](../../docs/core_catalog/bindings/db.lm2#L29279)
+- [`db\sql\sqlite3session_delete`](../../docs/core_catalog/bindings/db.lm2#L29017)
 
   Delete A Session Object
 
-  **Call shape [`sqlite3session_delete`](../../docs/core_catalog/bindings/db.lm2#L29279):**
+  **Call shape [`sqlite3session_delete`](../../docs/core_catalog/bindings/db.lm2#L29017):**
 
   ```lm2
   db\sql\sqlite3\sqlite3session_delete(input_pSession)
@@ -1723,17 +1723,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:237479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-237479)
 
-  Source: [sqlite3.c:237476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L237476) · [sqlite3.h:11654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11654)
+  Source: [sqlite3.c:237476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-237476) · [sqlite3.h:11654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11654) · [LMX adapter: db.lm2:29009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29009)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d2ffd7ed60140f23).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3session_diff`](../../docs/core_catalog/bindings/db.lm2#L27307)
+- [`db\sql\sqlite3session_diff`](../../docs/core_catalog/bindings/db.lm2#L27008)
 
   Load The Difference Between Tables Into A Session
 
-  **Call shape [`sqlite3session_diff`](../../docs/core_catalog/bindings/db.lm2#L27307):**
+  **Call shape [`sqlite3session_diff`](../../docs/core_catalog/bindings/db.lm2#L27008):**
 
   ```lm2
   db\sql\sqlite3\sqlite3session_diff(input_pSession input_zFromDb input_zTbl input_pzErrMsg)
@@ -1772,17 +1772,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:237289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-237289)
 
-  Source: [sqlite3.h:11975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11975) · [sqlite3.h:12033](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12033)
+  Source: [sqlite3.h:11975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11975) · [LMX adapter: db.lm2:26993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26993) · [sqlite3.h:12033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12033) · [LMX adapter: db.lm2:26993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26993)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8bca689cbb705c6e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3session_enable`](../../docs/core_catalog/bindings/db.lm2#L27322)
+- [`db\sql\sqlite3session_enable`](../../docs/core_catalog/bindings/db.lm2#L27023)
 
   Enable Or Disable A Session Object
 
-  **Call shape [`sqlite3session_enable`](../../docs/core_catalog/bindings/db.lm2#L27322):**
+  **Call shape [`sqlite3session_enable`](../../docs/core_catalog/bindings/db.lm2#L27023):**
 
   ```lm2
   db\sql\sqlite3\sqlite3session_enable(input_pSession input_bEnable)
@@ -1805,17 +1805,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:238352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238352)
 
-  Source: [sqlite3.c:238349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238349) · [sqlite3.h:11715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11715)
+  Source: [sqlite3.c:238349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238349) · [sqlite3.h:11715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11715) · [LMX adapter: db.lm2:27013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27013)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8144953da61c8de2).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3session_indirect`](../../docs/core_catalog/bindings/db.lm2#L27337)
+- [`db\sql\sqlite3session_indirect`](../../docs/core_catalog/bindings/db.lm2#L27038)
 
   Set Or Clear the Indirect Change Flag
 
-  **Call shape [`sqlite3session_indirect`](../../docs/core_catalog/bindings/db.lm2#L27337):**
+  **Call shape [`sqlite3session_indirect`](../../docs/core_catalog/bindings/db.lm2#L27038):**
 
   ```lm2
   db\sql\sqlite3\sqlite3session_indirect(input_pSession input_bIndirect)
@@ -1843,17 +1843,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:238366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238366)
 
-  Source: [sqlite3.c:238363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238363) · [sqlite3.h:11735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11735)
+  Source: [sqlite3.c:238363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238363) · [sqlite3.h:11735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11735) · [LMX adapter: db.lm2:27027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27027)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d54dc8c78a1edcd3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3session_isempty`](../../docs/core_catalog/bindings/db.lm2#L29247)
+- [`db\sql\sqlite3session_isempty`](../../docs/core_catalog/bindings/db.lm2#L28985)
 
   Test if a changeset has recorded any changes.
 
-  **Call shape [`sqlite3session_isempty`](../../docs/core_catalog/bindings/db.lm2#L29247):**
+  **Call shape [`sqlite3session_isempty`](../../docs/core_catalog/bindings/db.lm2#L28985):**
 
   ```lm2
   db\sql\sqlite3\sqlite3session_isempty(input_pSession)
@@ -1875,17 +1875,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:238381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238381)
 
-  Source: [sqlite3.c:238377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238377) · [sqlite3.h:12076](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12076)
+  Source: [sqlite3.c:238377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238377) · [sqlite3.h:12076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12076) · [LMX adapter: db.lm2:28977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28977)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cbcc6ec156c6ab6c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3session_memory_used`](../../docs/core_catalog/bindings/db.lm2#L29267)
+- [`db\sql\sqlite3session_memory_used`](../../docs/core_catalog/bindings/db.lm2#L29005)
 
   Query for the amount of heap memory used by a session object.
 
-  **Call shape [`sqlite3session_memory_used`](../../docs/core_catalog/bindings/db.lm2#L29267):**
+  **Call shape [`sqlite3session_memory_used`](../../docs/core_catalog/bindings/db.lm2#L29005):**
 
   ```lm2
   db\sql\sqlite3\sqlite3session_memory_used(input_pSession)
@@ -1904,17 +1904,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:238397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238397)
 
-  Source: [sqlite3.c:238394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238394) · [sqlite3.h:12093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12093)
+  Source: [sqlite3.c:238394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238394) · [sqlite3.h:12093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12093) · [LMX adapter: db.lm2:28989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28989)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_bc6c53a119a941c5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3session_object_config`](../../docs/core_catalog/bindings/db.lm2#L27354)
+- [`db\sql\sqlite3session_object_config`](../../docs/core_catalog/bindings/db.lm2#L27055)
 
   Configure a Session Object
 
-  **Call shape [`sqlite3session_object_config`](../../docs/core_catalog/bindings/db.lm2#L27354):**
+  **Call shape [`sqlite3session_object_config`](../../docs/core_catalog/bindings/db.lm2#L27055):**
 
   ```lm2
   db\sql\sqlite3\sqlite3session_object_config(input_arg1 input_op input_pArg)
@@ -1933,17 +1933,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:238404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238404)
 
-  Source: [sqlite3.c:238401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238401) · [sqlite3.h:11669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11669)
+  Source: [sqlite3.c:238401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238401) · [sqlite3.h:11669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11669) · [LMX adapter: db.lm2:27043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27043)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_566fc9d9dd64a5f0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3session_patchset`](../../docs/core_catalog/bindings/db.lm2#L27389)
+- [`db\sql\sqlite3session_patchset`](../../docs/core_catalog/bindings/db.lm2#L27090)
 
   Generate A Patchset From A Session Object
 
-  **Call shape [`sqlite3session_patchset`](../../docs/core_catalog/bindings/db.lm2#L27389):**
+  **Call shape [`sqlite3session_patchset`](../../docs/core_catalog/bindings/db.lm2#L27090):**
 
   ```lm2
   db\sql\sqlite3\sqlite3session_patchset(input_pSession input_pnPatchset input_ppPatchset)
@@ -1969,17 +1969,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:238340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238340)
 
-  Source: [sqlite3.h:12041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12041) · [sqlite3.h:12070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12070)
+  Source: [sqlite3.h:12041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12041) · [LMX adapter: db.lm2:27077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27077) · [sqlite3.h:12070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-12070) · [LMX adapter: db.lm2:27077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27077)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ebcad9c7f9975360).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3session_patchset_strm`](../../docs/core_catalog/bindings/db.lm2#L27419)
+- [`db\sql\sqlite3session_patchset_strm`](../../docs/core_catalog/bindings/db.lm2#L27122)
 
   * Streaming version of sqlite3session_patchset().
 
-  **Call shape [`sqlite3session_patchset_strm`](../../docs/core_catalog/bindings/db.lm2#L27419):**
+  **Call shape [`sqlite3session_patchset_strm`](../../docs/core_catalog/bindings/db.lm2#L27122):**
 
   ```lm2
   db\sql\sqlite3\sqlite3session_patchset_strm(input_pSession input_xOutput input_pOut)
@@ -1987,17 +1987,17 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:238324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238324)
 
-  Source: [sqlite3.c:238321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238321) · [sqlite3.h:13394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13394)
+  Source: [sqlite3.c:238321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238321) · [sqlite3.h:13394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-13394) · [LMX adapter: db.lm2:27111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27111)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_faa40046c9489353).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sqlite3session_table_filter`](../../docs/core_catalog/bindings/db.lm2#L27436)
+- [`db\sql\sqlite3session_table_filter`](../../docs/core_catalog/bindings/db.lm2#L27140)
 
   Set a table filter on a Session Object.
 
-  **Call shape [`sqlite3session_table_filter`](../../docs/core_catalog/bindings/db.lm2#L27436):**
+  **Call shape [`sqlite3session_table_filter`](../../docs/core_catalog/bindings/db.lm2#L27140):**
 
   ```lm2
   db\sql\sqlite3\sqlite3session_table_filter(input_pSession input_xFilter input_pCtx)
@@ -2014,7 +2014,7 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   **C implementation:** [sqlite3.c:237509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-237509)
 
-  Source: [sqlite3.h:11828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11828) · [sqlite3.h:11838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11838)
+  Source: [sqlite3.h:11828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11828) · [LMX adapter: db.lm2:27127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27127) · [sqlite3.h:11838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11838) · [LMX adapter: db.lm2:27127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27127)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_93208dd99399029e).
 

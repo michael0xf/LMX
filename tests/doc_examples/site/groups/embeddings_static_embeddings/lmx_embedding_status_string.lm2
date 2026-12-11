@@ -1,2 +1,2 @@
-const_char_ptr: address ml\embedding\static_embeddings\lmx_embedding_status_string(status)
+const: @char: address ml\embedding\static_embeddings\lmx_embedding_status_string(status)
 int: hasAddress address != 0

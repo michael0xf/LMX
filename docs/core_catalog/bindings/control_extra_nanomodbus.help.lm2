@@ -50,7 +50,7 @@ C99Help_control_extra_nanomodbus:
     ---
     Examples:
         usage:
-            const_uint8_t_ptr: data
+            const: @uint8_t: data
             uint32_t: length
             @: arg
             return: uint16_t
@@ -65,12 +65,12 @@ C99Help_control_extra_nanomodbus:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Compute the library wire-order CRC of the ASCII bytes 123456789."
         behavior:
-            const_uint8_t_ptr: data
+            const: @uint8_t: data
             uint32_t: length
             @: arg
             return: int
             check:
-                const_uint8_t_ptr: input00_00 data
+                const: @uint8_t: input00_00 data
                 uint32_t: input00_01 length
                 @: input00_02 arg
                 uint16_t: actual00 C99Help_control_extra_nanomodbus\Examples\usage\run(input00_00 input00_01 input00_02)

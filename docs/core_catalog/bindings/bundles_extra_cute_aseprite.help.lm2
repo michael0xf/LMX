@@ -46,7 +46,7 @@ C99Help_bundles_extra_cute_aseprite:
     ---
     Examples:
         usage:
-            const_char_ptr: path
+            const: @char: path
             @: mem_ctx
             return: @image\sprite\cute_aseprite\ase_t
             run:
@@ -60,11 +60,11 @@ C99Help_bundles_extra_cute_aseprite:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Verify that a guaranteed absent input file returns a native null document."
         behavior:
-            const_char_ptr: path
+            const: @char: path
             @: mem_ctx
             return: int
             check:
-                const_char_ptr: input00_00 path
+                const: @char: input00_00 path
                 @: input00_01 mem_ctx
                 @image\sprite\cute_aseprite\ase_t: actual00 C99Help_bundles_extra_cute_aseprite\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != 0

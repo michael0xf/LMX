@@ -1,5 +1,5 @@
 ZipChecksum:
-    const_uchar_ptr: bytes
+    const: @uchar: bytes
     return: archive\miniz\mz_ulong
     run:
         archive\miniz\mz_ulong: initial 0

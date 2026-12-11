@@ -1,5 +1,5 @@
 SoftenTreble:
-    @audio\miniaudio\const_ma_lpf_config: lowPass
+    const: @audio\miniaudio\ma_lpf_config: lowPass
     return: int
     run:
         size_t: bytes 0

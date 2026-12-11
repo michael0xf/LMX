@@ -1,7 +1,7 @@
 IntersectingCubes:
-    const_void_ptr: first
-    const_void_ptr: second
-    @geo\collision\libccd\const_ccd_t: geometry
+    const: @: first
+    const: @: second
+    const: @geo\collision\libccd\ccd_t: geometry
     return: int
     run:
         return: geo\collision\libccd\ccdGJKIntersect(first second geometry)

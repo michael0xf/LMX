@@ -1,6 +1,6 @@
 SameProtocol:
-    const_char_ptr: supplied
-    const_char_ptr: expected
+    const: @char: supplied
+    const: @char: expected
     return: int
     run:
         return: net\curl\curl_strequal(supplied expected)

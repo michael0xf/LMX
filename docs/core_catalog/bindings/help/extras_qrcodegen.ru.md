@@ -9,7 +9,7 @@
 
 ```lm2
 NumericQr:
-    const_char_ptr: text
+    const: @char: text
     return: native_bool
     run:
         return: image\code\qrcodegen\qrcodegen_isNumeric(text)
@@ -76,7 +76,7 @@ size_t qrcodegen_calcSegmentBufferSize ( enum qrcodegen_Mode mode , size_t numCh
 
 Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
-**Форма вызова [`qrcodegen_calcSegmentBufferSize`](../image.lm2#L2028):**
+**Форма вызова [`qrcodegen_calcSegmentBufferSize`](../image.lm2#L1993):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
@@ -97,9 +97,9 @@ image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
 
 **Реализация C:** [qrcodegen.c:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-832)
 
-Источник: [qrcodegen.c:831](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L831) · [qrcodegen.h:321](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L321) · [qrcodegen.h:332](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L332) · [qrcodegen-demo.c:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L144) · [qrcodegen.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L332)
+Источник: [qrcodegen.c:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-831) · [qrcodegen.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-321) · [Адаптер LMX: image.lm2:1981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1981) · [qrcodegen.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-332) · [Адаптер LMX: image.lm2:1981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1981) · [qrcodegen-demo.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=ru#line-144) · [qrcodegen.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-332) · [Адаптер LMX: image.lm2:1981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1981)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_calcSegmentBufferSize](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L332)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: qrcodegen.h:332 (qrcodegen: qrcodegen_calcSegmentBufferSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-332) · [Адаптер LMX: image.lm2:1981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1981)
 
 
 <a id="method-capi_65187046eaffcf92"></a>
@@ -111,9 +111,9 @@ image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dataAndTemp` | `uint8_t_array_parameter` | Буфер исходных двоичных данных, затем используемый кодировщиком как рабочая память. † |
+| `dataAndTemp` | `@[]uint8_t` | Буфер исходных двоичных данных, затем используемый кодировщиком как рабочая память. † |
 | `dataLen` | `size_t` | Количество исходных байтов в dataAndTemp. † |
-| `qrcode` | `uint8_t_array_parameter` | Буфер результата для закодированного QR-символа, включая сетку модулей. † |
+| `qrcode` | `@[]uint8_t` | Буфер результата для закодированного QR-символа, включая сетку модулей. † |
 | `ecl` | `enum_qrcodegen_Ecc` | Запрошенный минимальный уровень коррекции ошибок QR-кода. † |
 | `minVersion` | `int` | Минимально допустимая версия создаваемого QR-символа. † |
 | `maxVersion` | `int` | Максимально допустимая версия создаваемого QR-символа. † |
@@ -128,7 +128,7 @@ bool qrcodegen_encodeBinary ( uint8_t dataAndTemp [ ] , size_t dataLen , uint8_t
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`qrcodegen_encodeBinary`](../image.lm2#L2068):**
+**Форма вызова [`qrcodegen_encodeBinary`](../image.lm2#L2033):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
@@ -164,9 +164,9 @@ image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen inpu
 
 **Реализация C:** [qrcodegen.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-167)
 
-Источник: [qrcodegen.c:166](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L166) · [qrcodegen.h:191](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L191) · [qrcodegen.h:226](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L226) · [qrcodegen.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L226)
+Источник: [qrcodegen.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-166) · [qrcodegen.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-191) · [Адаптер LMX: image.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2012) · [qrcodegen.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-226) · [Адаптер LMX: image.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2012) · [qrcodegen.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-226) · [Адаптер LMX: image.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2012)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_encodeBinary](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L226)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: qrcodegen.h:226 (qrcodegen: qrcodegen_encodeBinary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-226) · [Адаптер LMX: image.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2012)
 
 <a id="scenario-qr-binary-capacity"></a>
 **Подобрать размер QR для двоичных данных**
@@ -217,11 +217,11 @@ QrBinaryCapacity:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `segs` | `const_struct_qrcodegen_Segment_array` | Упорядоченная последовательность сегментов данных для QR-кодирования. † |
+| `segs` | `const: @[]struct_qrcodegen_Segment` | Упорядоченная последовательность сегментов данных для QR-кодирования. † |
 | `len` | `size_t` | Количество сегментов данных QR-кода в массиве segs. † |
 | `ecl` | `enum_qrcodegen_Ecc` | Запрошенный минимальный уровень коррекции ошибок QR-кода. † |
-| `tempBuffer` | `uint8_t_array_parameter` | Рабочий буфер, используемый при построении QR-символа. † |
-| `qrcode` | `uint8_t_array_parameter` | Буфер результата для закодированного QR-символа, включая сетку модулей. † |
+| `tempBuffer` | `@[]uint8_t` | Рабочий буфер, используемый при построении QR-символа. † |
+| `qrcode` | `@[]uint8_t` | Буфер результата для закодированного QR-символа, включая сетку модулей. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -251,7 +251,7 @@ bool qrcodegen_encodeSegments ( const struct qrcodegen_Segment segs [ ] , size_t
 
 Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
-**Форма вызова [`qrcodegen_encodeSegments`](../image.lm2#L1979):**
+**Форма вызова [`qrcodegen_encodeSegments`](../image.lm2#L1943):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl input_tempBuffer input_qrcode)
@@ -285,9 +285,9 @@ image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl inp
 
 **Реализация C:** [qrcodegen.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-196)
 
-Источник: [qrcodegen.c:195](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L195) · [qrcodegen.h:232](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L232) · [qrcodegen.h:263](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L263) · [qrcodegen-demo.c:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L154) · [qrcodegen.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L263)
+Источник: [qrcodegen.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-195) · [qrcodegen.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-232) · [Адаптер LMX: image.lm2:1928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1928) · [qrcodegen.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-263) · [Адаптер LMX: image.lm2:1928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1928) · [qrcodegen-demo.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=ru#line-154) · [qrcodegen.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-263) · [Адаптер LMX: image.lm2:1928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1928)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_encodeSegments](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L263)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: qrcodegen.h:263 (qrcodegen: qrcodegen_encodeSegments)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-263) · [Адаптер LMX: image.lm2:1928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1928)
 
 
 <a id="method-capi_7f218d1787f90060"></a>
@@ -299,15 +299,15 @@ image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `segs` | `const_struct_qrcodegen_Segment_array` | Упорядоченная последовательность сегментов данных для QR-кодирования. † |
+| `segs` | `const: @[]struct_qrcodegen_Segment` | Упорядоченная последовательность сегментов данных для QR-кодирования. † |
 | `len` | `size_t` | Количество сегментов данных QR-кода в массиве segs. † |
 | `ecl` | `enum_qrcodegen_Ecc` | Запрошенный минимальный уровень коррекции ошибок QR-кода. † |
 | `minVersion` | `int` | Минимально допустимая версия создаваемого QR-символа. † |
 | `maxVersion` | `int` | Максимально допустимая версия создаваемого QR-символа. † |
 | `mask` | `enum_qrcodegen_Mask` | Шаблон маски QR-кода либо qrcodegen_Mask_AUTO для автоматического выбора. † |
 | `boostEcl` | `native_bool` | Разрешение повысить уровень коррекции ошибок, если выбранная версия QR-кода это позволяет. † |
-| `tempBuffer` | `uint8_t_array_parameter` | Рабочий буфер, используемый при построении QR-символа. † |
-| `qrcode` | `uint8_t_array_parameter` | Буфер результата для закодированного QR-символа, включая сетку модулей. † |
+| `tempBuffer` | `@[]uint8_t` | Рабочий буфер, используемый при построении QR-символа. † |
+| `qrcode` | `@[]uint8_t` | Буфер результата для закодированного QR-символа, включая сетку модулей. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -317,7 +317,7 @@ bool qrcodegen_encodeSegmentsAdvanced ( const struct qrcodegen_Segment segs [ ] 
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`qrcodegen_encodeSegmentsAdvanced`](../image.lm2#L1959):**
+**Форма вызова [`qrcodegen_encodeSegmentsAdvanced`](../image.lm2#L1923):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input_ecl input_minVersion input_maxVersion input_mask input_boostEcl input_tempBuffer input_qrcode)
@@ -353,9 +353,9 @@ image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input
 
 **Реализация C:** [qrcodegen.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-204)
 
-Источник: [qrcodegen.c:203](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L203) · [qrcodegen.h:267](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L267) · [qrcodegen.h:302](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L302) · [qrcodegen.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L302)
+Источник: [qrcodegen.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-203) · [qrcodegen.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-267) · [Адаптер LMX: image.lm2:1900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1900) · [qrcodegen.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-302) · [Адаптер LMX: image.lm2:1900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1900) · [qrcodegen.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-302) · [Адаптер LMX: image.lm2:1900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1900)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_encodeSegmentsAdvanced](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L302)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: qrcodegen.h:302 (qrcodegen: qrcodegen_encodeSegmentsAdvanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-302) · [Адаптер LMX: image.lm2:1900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1900)
 
 
 <a id="method-capi_8accdad006b01311"></a>
@@ -367,9 +367,9 @@ image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `tempBuffer` | `uint8_t_array_parameter` | Рабочий буфер, используемый при построении QR-символа. † |
-| `qrcode` | `uint8_t_array_parameter` | Буфер результата для закодированного QR-символа, включая сетку модулей. † |
+| `text` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `tempBuffer` | `@[]uint8_t` | Рабочий буфер, используемый при построении QR-символа. † |
+| `qrcode` | `@[]uint8_t` | Буфер результата для закодированного QR-символа, включая сетку модулей. † |
 | `ecl` | `enum_qrcodegen_Ecc` | Запрошенный минимальный уровень коррекции ошибок QR-кода. † |
 | `minVersion` | `int` | Минимально допустимая версия создаваемого QR-символа. † |
 | `maxVersion` | `int` | Максимально допустимая версия создаваемого QR-символа. † |
@@ -404,7 +404,7 @@ bool qrcodegen_encodeText ( const char * text , uint8_t tempBuffer [ ] , uint8_t
 
 Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
-**Форма вызова [`qrcodegen_encodeText`](../image.lm2#L1931):**
+**Форма вызова [`qrcodegen_encodeText`](../image.lm2#L1895):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
@@ -441,9 +441,9 @@ image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrco
 
 **Реализация C:** [qrcodegen.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-129)
 
-Источник: [qrcodegen.c:128](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L128) · [qrcodegen.h:150](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L150) · [qrcodegen.h:187](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L187) · [qrcodegen-demo.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L64) · [qrcodegen.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L187)
+Источник: [qrcodegen.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-128) · [qrcodegen.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-150) · [Адаптер LMX: image.lm2:1874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1874) · [qrcodegen.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-187) · [Адаптер LMX: image.lm2:1874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1874) · [qrcodegen-demo.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=ru#line-64) · [qrcodegen.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-187) · [Адаптер LMX: image.lm2:1874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1874)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_encodeText](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L187)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: qrcodegen.h:187 (qrcodegen: qrcodegen_encodeText)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-187) · [Адаптер LMX: image.lm2:1874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1874)
 
 <a id="scenario-qr-text-grid"></a>
 **Превратить короткий текст в сетку QR**
@@ -496,7 +496,7 @@ QrTextGrid:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `qrcode` | `const_uint8_t_array_parameter` | Закодированный QR-символ, сетка модулей которого считывается. † |
+| `qrcode` | `const: @[]uint8_t` | Закодированный QR-символ, сетка модулей которого считывается. † |
 | `x` | `int` | Горизонтальный индекс модуля в сетке QR-кода. † |
 | `y` | `int` | Вертикальный индекс модуля в сетке QR-кода. † |
 
@@ -526,7 +526,7 @@ static void printQr(const uint8_t qrcode[]) {
 
 Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
-**Форма вызова [`qrcodegen_getModule`](../image.lm2#L1996):**
+**Форма вызова [`qrcodegen_getModule`](../image.lm2#L1960):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
@@ -541,9 +541,9 @@ image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
 
 **Реализация C:** [qrcodegen.c:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-762)
 
-Источник: [qrcodegen.c:761](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L761) · [qrcodegen.h:375](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L375) · [qrcodegen.h:380](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L380) · [qrcodegen-demo.c:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L330) · [qrcodegen.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L380)
+Источник: [qrcodegen.c:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-761) · [qrcodegen.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-375) · [Адаптер LMX: image.lm2:1948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1948) · [qrcodegen.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-380) · [Адаптер LMX: image.lm2:1948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1948) · [qrcodegen-demo.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=ru#line-330) · [qrcodegen.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-380) · [Адаптер LMX: image.lm2:1948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1948)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_getModule](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L380)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: qrcodegen.h:380 (qrcodegen: qrcodegen_getModule)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-380) · [Адаптер LMX: image.lm2:1948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1948)
 
 
 <a id="method-capi_be22a293de9daf6d"></a>
@@ -555,7 +555,7 @@ image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `qrcode` | `const_uint8_t_array_parameter` | Закодированный QR-символ, сетка модулей которого считывается. † |
+| `qrcode` | `const: @[]uint8_t` | Закодированный QR-символ, сетка модулей которого считывается. † |
 
 **Тип результата LMX:** `int`.
 
@@ -585,7 +585,7 @@ static void printQr(const uint8_t qrcode[]) {
 
 Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
-**Форма вызова [`qrcodegen_getSize`](../image.lm2#L1849):**
+**Форма вызова [`qrcodegen_getSize`](../image.lm2#L1813):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_getSize(input_qrcode)
@@ -612,9 +612,9 @@ int: atLeast16 measured >= 16
 
 **Реализация C:** [qrcodegen.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-752)
 
-Источник: [qrcodegen.c:751](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L751) · [qrcodegen.h:366](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L366) · [qrcodegen.h:372](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L372) · [qrcodegen-demo.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L326) · [qrcodegen.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L372)
+Источник: [qrcodegen.c:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-751) · [qrcodegen.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-366) · [Адаптер LMX: image.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1805) · [qrcodegen.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-372) · [Адаптер LMX: image.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1805) · [qrcodegen-demo.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=ru#line-326) · [qrcodegen.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-372) · [Адаптер LMX: image.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1805)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_getSize](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L372)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: qrcodegen.h:372 (qrcodegen: qrcodegen_getSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-372) · [Адаптер LMX: image.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1805)
 
 
 <a id="method-capi_afdcdccab64f388a"></a>
@@ -626,7 +626,7 @@ int: atLeast16 measured >= 16
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `text` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -636,7 +636,7 @@ bool qrcodegen_isAlphanumeric ( const char * text )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`qrcodegen_isAlphanumeric`](../image.lm2#L1819):**
+**Форма вызова [`qrcodegen_isAlphanumeric`](../image.lm2#L1793):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
@@ -651,9 +651,9 @@ image\code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
 
 **Реализация C:** [qrcodegen.c:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-821)
 
-Источник: [qrcodegen.c:820](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L820) · [qrcodegen.h:313](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L313) · [qrcodegen.h:318](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L318)
+Источник: [qrcodegen.c:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-820) · [qrcodegen.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-313) · [Адаптер LMX: image.lm2:1785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1785) · [qrcodegen.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-318) · [Адаптер LMX: image.lm2:1785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1785)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_isAlphanumeric](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L318)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: qrcodegen.h:318 (qrcodegen: qrcodegen_isAlphanumeric)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-318) · [Адаптер LMX: image.lm2:1785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1785)
 
 
 <a id="method-capi_4768e115539dce6b"></a>
@@ -665,7 +665,7 @@ image\code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `text` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -675,7 +675,7 @@ bool qrcodegen_isNumeric ( const char * text )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`qrcodegen_isNumeric`](../image.lm2#L1826):**
+**Форма вызова [`qrcodegen_isNumeric`](../image.lm2#L1800):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_isNumeric(input_text)
@@ -690,9 +690,9 @@ image\code\qrcodegen\qrcodegen_isNumeric(input_text)
 
 **Реализация C:** [qrcodegen.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-810)
 
-Источник: [qrcodegen.c:809](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L809) · [qrcodegen.h:306](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L306) · [qrcodegen.h:310](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L310)
+Источник: [qrcodegen.c:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-809) · [qrcodegen.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-306) · [Адаптер LMX: image.lm2:1785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1785) · [qrcodegen.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-310) · [Адаптер LMX: image.lm2:1785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1785)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_isNumeric](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L310)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: qrcodegen.h:310 (qrcodegen: qrcodegen_isNumeric)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-310) · [Адаптер LMX: image.lm2:1785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1785)
 
 
 <a id="method-capi_b8f00c94c4a07583"></a>
@@ -704,8 +704,8 @@ image\code\qrcodegen\qrcodegen_isNumeric(input_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
-| `buf` | `uint8_t_array_parameter` | Память для закодированных битовых данных создаваемого сегмента. † |
+| `text` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `buf` | `@[]uint8_t` | Память для закодированных битовых данных создаваемого сегмента. † |
 
 **Тип результата LMX:** `struct_qrcodegen_Segment`.
 
@@ -735,7 +735,7 @@ if (ok)
 
 Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
-**Форма вызова [`qrcodegen_makeAlphanumeric`](../image.lm2#L1905):**
+**Форма вызова [`qrcodegen_makeAlphanumeric`](../image.lm2#L1869):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
@@ -750,9 +750,9 @@ image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
 
 **Реализация C:** [qrcodegen.c:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-925)
 
-Источник: [qrcodegen.c:924](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L924) · [qrcodegen.h:349](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L349) · [qrcodegen.h:354](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L354) · [qrcodegen-demo.c:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L151) · [qrcodegen.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L354)
+Источник: [qrcodegen.c:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-924) · [qrcodegen.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-349) · [Адаптер LMX: image.lm2:1860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1860) · [qrcodegen.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-354) · [Адаптер LMX: image.lm2:1860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1860) · [qrcodegen-demo.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=ru#line-151) · [qrcodegen.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-354) · [Адаптер LMX: image.lm2:1860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1860)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_makeAlphanumeric](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L354)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: qrcodegen.h:354 (qrcodegen: qrcodegen_makeAlphanumeric)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-354) · [Адаптер LMX: image.lm2:1860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1860)
 
 
 <a id="method-capi_0fd95e0845734005"></a>
@@ -764,9 +764,9 @@ image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_uint8_t_array_parameter` | Исходные байты для сегмента QR-кода в байтовом режиме. † |
+| `data` | `const: @[]uint8_t` | Исходные байты для сегмента QR-кода в байтовом режиме. † |
 | `len` | `size_t` | Количество исходных байтов сегмента. † |
-| `buf` | `uint8_t_array_parameter` | Память для закодированных битовых данных создаваемого сегмента. † |
+| `buf` | `@[]uint8_t` | Память для закодированных битовых данных создаваемого сегмента. † |
 
 **Тип результата LMX:** `struct_qrcodegen_Segment`.
 
@@ -796,7 +796,7 @@ free(segBuf1);
 
 Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
-**Форма вызова [`qrcodegen_makeBytes`](../image.lm2#L2012):**
+**Форма вызова [`qrcodegen_makeBytes`](../image.lm2#L1976):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
@@ -811,9 +811,9 @@ image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
 
 **Реализация C:** [qrcodegen.c:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-876)
 
-Источник: [qrcodegen.c:875](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L875) · [qrcodegen.h:335](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L335) · [qrcodegen.h:340](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L340) · [qrcodegen-demo.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L200) · [qrcodegen.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L340)
+Источник: [qrcodegen.c:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-875) · [qrcodegen.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-335) · [Адаптер LMX: image.lm2:1965](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1965) · [qrcodegen.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-340) · [Адаптер LMX: image.lm2:1965](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1965) · [qrcodegen-demo.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=ru#line-200) · [qrcodegen.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-340) · [Адаптер LMX: image.lm2:1965](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1965)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_makeBytes](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L340)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: qrcodegen.h:340 (qrcodegen: qrcodegen_makeBytes)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-340) · [Адаптер LMX: image.lm2:1965](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1965)
 
 
 <a id="method-capi_56f12dbc5a34ae1f"></a>
@@ -826,7 +826,7 @@ image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `assignVal` | `long` | Код назначения Extended Channel Interpretation для кодирования. † |
-| `buf` | `uint8_t_array_parameter` | Память для закодированных битовых данных создаваемого сегмента. † |
+| `buf` | `@[]uint8_t` | Память для закодированных битовых данных создаваемого сегмента. † |
 
 **Тип результата LMX:** `struct_qrcodegen_Segment`.
 
@@ -836,7 +836,7 @@ struct qrcodegen_Segment qrcodegen_makeEci ( long assignVal , uint8_t buf [ ] )
 
 **Нативный результат:** `struct qrcodegen_Segment`.
 
-**Форма вызова [`qrcodegen_makeEci`](../image.lm2#L2042):**
+**Форма вызова [`qrcodegen_makeEci`](../image.lm2#L2007):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
@@ -851,9 +851,9 @@ image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
 
 **Реализация C:** [qrcodegen.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-959)
 
-Источник: [qrcodegen.c:958](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L958) · [qrcodegen.h:357](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L357) · [qrcodegen.h:361](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L361) · [qrcodegen.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L361)
+Источник: [qrcodegen.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-958) · [qrcodegen.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-357) · [Адаптер LMX: image.lm2:1998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1998) · [qrcodegen.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-361) · [Адаптер LMX: image.lm2:1998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1998) · [qrcodegen.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-361) · [Адаптер LMX: image.lm2:1998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1998)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_makeEci](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L361)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: qrcodegen.h:361 (qrcodegen: qrcodegen_makeEci)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-361) · [Адаптер LMX: image.lm2:1998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1998)
 
 
 <a id="method-capi_d61d105219a1b755"></a>
@@ -865,8 +865,8 @@ image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `digits` | `const_char_ptr` | Строка десятичных цифр для сегмента QR-кода в числовом режиме. † |
-| `buf` | `uint8_t_array_parameter` | Память для закодированных битовых данных создаваемого сегмента. † |
+| `digits` | `const: @char` | Строка десятичных цифр для сегмента QR-кода в числовом режиме. † |
+| `buf` | `@[]uint8_t` | Память для закодированных битовых данных создаваемого сегмента. † |
 
 **Тип результата LMX:** `struct_qrcodegen_Segment`.
 
@@ -896,7 +896,7 @@ struct qrcodegen_Segment qrcodegen_makeNumeric ( const char * digits , uint8_t b
 
 Входные тексты приведены в коде. Результат поступит в стандартный вывод. Лицензия примера — MIT.
 
-**Форма вызова [`qrcodegen_makeNumeric`](../image.lm2#L1892):**
+**Форма вызова [`qrcodegen_makeNumeric`](../image.lm2#L1856):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_makeNumeric(input_digits input_buf)
@@ -909,8 +909,8 @@ image\code\qrcodegen\qrcodegen_makeNumeric(input_digits input_buf)
 
 ```lm2
 ReadQrcodegenMakeNumeric:
-    const_char_ptr: digits
-    uint8_t_array_parameter: buf
+    const: @char: digits
+    @[]uint8_t: buf
     return: image\code\qrcodegen\struct_qrcodegen_Segment
     run:
         return: image\code\qrcodegen\qrcodegen_makeNumeric(digits buf)
@@ -927,6 +927,6 @@ ReadQrcodegenMakeNumeric:
 
 **Реализация C:** [qrcodegen.c:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-891)
 
-Источник: [qrcodegen.c:890](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L890) · [qrcodegen.h:343](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L343) · [qrcodegen.h:346](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L346) · [qrcodegen-demo.c:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L152) · [qrcodegen.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L346)
+Источник: [qrcodegen.c:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-890) · [qrcodegen.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-343) · [Адаптер LMX: image.lm2:1848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1848) · [qrcodegen.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-346) · [Адаптер LMX: image.lm2:1848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1848) · [qrcodegen-demo.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fqrcodegen%2Fc%2Fqrcodegen-demo.c&lang=ru#line-152) · [qrcodegen.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-346) · [Адаптер LMX: image.lm2:1848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1848)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_makeNumeric](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L346)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Исходник C: qrcodegen.h:346 (qrcodegen: qrcodegen_makeNumeric)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-346) · [Адаптер LMX: image.lm2:1848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1848)

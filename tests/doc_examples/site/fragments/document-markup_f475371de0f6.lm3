@@ -1,0 +1,42 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/document.lm2"
+  include: "../bindings/extensions/yxml.lm2"
+
+  YxmlStream:
+      return: int
+      run:
+          []char: inputBytes "<shelf><book/><book/></shelf>\0"
+          const: @char: input @inputBytes[0]
+          []char: invalidBytes "<a></b>\0"
+          const: @char: invalid @invalidBytes[0]
+          @char: stack Standard\malloc(512)
+          document\markup\yxml\yxml_t: parser
+          document\markup\yxml\yxml_ret_t: event
+          int: starts 0
+          int: ends 0
+          int: rejected 0
+          size_t: i 0
+          Standard\assert(stack != 0)
+          document\markup\yxml_init(@parser, stack, 512)
+          while: input[i] != 0
+              event := document\markup\yxml_parse(@parser, input[i])
+              Standard\assert(event >= 0)
+              if: event = YxmlNative\YXML_ELEMSTART()
+                  starts := starts + 1
+              if: event = YxmlNative\YXML_ELEMEND()
+                  ends := ends + 1
+              i := i + 1
+          Standard\assert(document\markup\yxml_eof(@parser) = YxmlNative\YXML_OK())
+          Standard\assert(starts = 3 && ends = 3)
+          document\markup\yxml_init(@parser, stack, 512)
+          i := 0
+          while: invalid[i] != 0
+              event := document\markup\yxml_parse(@parser, invalid[i])
+              if: event < 0
+                  rejected := 1
+                  break
+              i := i + 1
+          Standard\assert(rejected)
+          Standard\free(stack)
+          Standard\puts("elements: 3, malformed XML rejected")
+          return: 0

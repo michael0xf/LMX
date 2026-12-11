@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/pdf_extra_pdfio.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\pdf](../bindings/document.lm2#L100085).
+Адаптеры: [document\pdf](../bindings/document.lm2#L100065).
 
 Версия: `1.6.6`.
 Записей: **223**; кандидатов вызова: **218**; scalar prototypes: **0**.

@@ -10,7 +10,7 @@ Group: `document\netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L70192) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L70224) | Reading and writing scientific arrays, dimensions, variables and metadata. |
 
 <a id="purpose-types"></a>
 ## Types and compound values
@@ -26,13 +26,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 | `xtype`, `xtypeid`, `typeidp` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `fieldid`, `sizep`, `nfieldsp`, `field_typeid`, `field_typeidp`, `offset`, `offsetp`, `dim_sizes` | Compound size, member index/type, byte offset and array-member shape. Def/insert receives this description; inq returns it through the corresponding result locations. |
 
-- [`document\netcdf\NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L78152)
+- [`document\netcdf\NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L78179)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L78152):**
+  **Call shape [`NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L78179):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_def_compound(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -40,19 +40,19 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dnotnc4.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-207)
 
-  Source: [dnotnc4.c:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L195) · [netcdf_dispatch.h.in:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L198)
+  Source: [dnotnc4.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-195) · [netcdf_dispatch.h.in:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-198) · [LMX adapter: document.lm2:78166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78166)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c0529f17f8dc8680).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L77214)
+- [`document\netcdf\NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L77240)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L77214):**
+  **Call shape [`NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L77240):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_compound_field(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8)
@@ -60,19 +60,19 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dnotnc4.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-269)
 
-  Source: [dnotnc4.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L253) · [netcdf_dispatch.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L203)
+  Source: [dnotnc4.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-253) · [netcdf_dispatch.h.in:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-203) · [LMX adapter: document.lm2:77217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77217)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_3ec35f1c12418fed).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L76918)
+- [`document\netcdf\NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L76934)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L76918):**
+  **Call shape [`NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L76934):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_compound_fieldindex(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -80,15 +80,15 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dnotnc4.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-288)
 
-  Source: [dnotnc4.c:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L276) · [netcdf_dispatch.h.in:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L205)
+  Source: [dnotnc4.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-276) · [netcdf_dispatch.h.in:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-205) · [LMX adapter: document.lm2:76921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76921)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ea5393407a92a016).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L77039)
+- [`document\netcdf\NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L77063)
 
-  **Call shape [`NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L77039):**
+  **Call shape [`NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L77063):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_insert_array_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -96,19 +96,19 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dnotnc4.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-246)
 
-  Source: [netcdf_dispatch.h.in:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L200) · [dnotnc4.c:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L246)
+  Source: [netcdf_dispatch.h.in:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-200) · [LMX adapter: document.lm2:77039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77039) · [dnotnc4.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-246)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_09aedf363e5a516b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L76995)
+- [`document\netcdf\NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L77012)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L76995):**
+  **Call shape [`NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L77012):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_insert_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -116,13 +116,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dnotnc4.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-225)
 
-  Source: [dnotnc4.c:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L212) · [netcdf_dispatch.h.in:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L199)
+  Source: [dnotnc4.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-212) · [netcdf_dispatch.h.in:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-199) · [LMX adapter: document.lm2:76996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76996)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1f5fa5bd082cc381).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L78184)
+- [`document\netcdf\nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L78212)
 
   Create a compound type.
 
@@ -160,7 +160,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   if (nc_close(ncid)) ERR;
   ```
 
-  **Call shape [`nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L78184):**
+  **Call shape [`nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L78212):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_compound(input_ncid input_size input_name input_typeidp)
@@ -175,13 +175,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dcompound.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-63)
 
-  Source: [dcompound.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L14) · [netcdf.h:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L730)
+  Source: [dcompound.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-14) · [netcdf.h:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-730) · [LMX adapter: document.lm2:78194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78194)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fb1b34b00856f485).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L77599)
+- [`document\netcdf\nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L77626)
 
   Get the name, size, and number of fields in a compound type.
 
@@ -191,7 +191,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L77599):**
+  **Call shape [`nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L77626):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound(input_ncid input_xtype input_name input_sizep input_nfieldsp)
@@ -199,13 +199,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dcompound.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-175)
 
-  Source: [dcompound.c:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L151) · [netcdf.h:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L753)
+  Source: [dcompound.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-151) · [netcdf.h:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-753) · [LMX adapter: document.lm2:77610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77610)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_02bd18884575dc28).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L77240)
+- [`document\netcdf\nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L77266)
 
   Given the xtype and the fieldid, get all info about it.
 
@@ -215,7 +215,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L77240):**
+  **Call shape [`nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L77266):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_field(input_ncid input_xtype input_fieldid input_name input_offsetp input_field_typeidp input_ndimsp input_dim_sizesp)
@@ -223,13 +223,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dcompound.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-287)
 
-  Source: [dcompound.c:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L254) · [netcdf.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L770)
+  Source: [dcompound.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-254) · [netcdf.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-770) · [LMX adapter: document.lm2:77244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77244)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_2c0a321b6a32f2cb).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L77260)
+- [`document\netcdf\nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L77286)
 
   Given the xtype and the fieldid, get the sizes of dimensions for that field. User must have allocated storage for the dim_sizes.
 
@@ -239,7 +239,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L77260):**
+  **Call shape [`nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L77286):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_fielddim_sizes(input_ncid input_xtype input_fieldid input_dim_sizes)
@@ -247,13 +247,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dcompound.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-443)
 
-  Source: [dcompound.c:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L422) · [netcdf.h:802](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L802)
+  Source: [dcompound.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-422) · [netcdf.h:802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-802) · [LMX adapter: document.lm2:77271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77271)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_dbb5c725bbf61d55).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L76936)
+- [`document\netcdf\nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L76952)
 
   Given the xtype and the name, get the fieldid.
 
@@ -263,7 +263,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L76936):**
+  **Call shape [`nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L76952):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_fieldindex(input_ncid input_xtype input_name input_fieldidp)
@@ -271,13 +271,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dcompound.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-475)
 
-  Source: [dcompound.c:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L454) · [netcdf.h:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L781)
+  Source: [dcompound.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-454) · [netcdf.h:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-781) · [LMX adapter: document.lm2:76938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76938)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1932aab50827f7b0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L77148)
+- [`document\netcdf\nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L77172)
 
   Given the typeid and the fieldid, get the name.
 
@@ -287,7 +287,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L77148):**
+  **Call shape [`nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L77172):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_fieldname(input_ncid input_xtype input_fieldid input_name)
@@ -295,13 +295,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dcompound.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-321)
 
-  Source: [dcompound.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L300) · [netcdf.h:776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L776)
+  Source: [dcompound.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-300) · [netcdf.h:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-776) · [LMX adapter: document.lm2:77158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77158)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_284a4a419836baf3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L77278)
+- [`document\netcdf\nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L77304)
 
   Given the xtype and the fieldid, get the number of dimensions for that field (scalars are 0).
 
@@ -311,7 +311,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L77278):**
+  **Call shape [`nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L77304):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_fieldndims(input_ncid input_xtype input_fieldid input_ndimsp)
@@ -319,13 +319,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dcompound.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-413)
 
-  Source: [dcompound.c:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L392) · [netcdf.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L796)
+  Source: [dcompound.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-392) · [netcdf.h:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-796) · [LMX adapter: document.lm2:77290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77290)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5dd4fa198932f6e2).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L77316)
+- [`document\netcdf\nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L77342)
 
   Given the xtype and fieldid, get the offset.
 
@@ -335,7 +335,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L77316):**
+  **Call shape [`nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L77342):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_fieldoffset(input_ncid input_xtype input_fieldid input_offsetp)
@@ -343,13 +343,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dcompound.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-353)
 
-  Source: [dcompound.c:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L332) · [netcdf.h:786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L786)
+  Source: [dcompound.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-332) · [netcdf.h:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-786) · [LMX adapter: document.lm2:77328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77328)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_84f872b9aab055e9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L77297)
+- [`document\netcdf\nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L77323)
 
   Given the xtype and the fieldid, get the type of that field.
 
@@ -359,7 +359,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L77297):**
+  **Call shape [`nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L77323):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_fieldtype(input_ncid input_xtype input_fieldid input_field_typeidp)
@@ -367,13 +367,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dcompound.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-383)
 
-  Source: [dcompound.c:362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L362) · [netcdf.h:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L791)
+  Source: [dcompound.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-362) · [netcdf.h:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-791) · [LMX adapter: document.lm2:77309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77309)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_93b2711016c43f97).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L77416)
+- [`document\netcdf\nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L77443)
 
   Get the name of a compound type.
 
@@ -383,7 +383,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L77416):**
+  **Call shape [`nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L77443):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_name(input_ncid input_xtype input_name)
@@ -391,13 +391,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dcompound.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-203)
 
-  Source: [dcompound.c:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L185) · [netcdf.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L758)
+  Source: [dcompound.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-185) · [netcdf.h:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-758) · [LMX adapter: document.lm2:77431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77431)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8d039cb798dfd153).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L77616)
+- [`document\netcdf\nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L77643)
 
   Get the number of fields in this compound type.
 
@@ -407,7 +407,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L77616):**
+  **Call shape [`nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L77643):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_nfields(input_ncid input_xtype input_nfieldsp)
@@ -415,13 +415,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dcompound.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-249)
 
-  Source: [dcompound.c:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L231) · [netcdf.h:766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L766)
+  Source: [dcompound.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-231) · [netcdf.h:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-766) · [LMX adapter: document.lm2:77631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77631)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_450c277f1ebd0c3f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L77632)
+- [`document\netcdf\nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L77659)
 
   Get the size of a compound type.
 
@@ -431,7 +431,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L77632):**
+  **Call shape [`nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L77659):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_compound_size(input_ncid input_xtype input_sizep)
@@ -451,13 +451,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dcompound.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-226)
 
-  Source: [dcompound.c:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L208) · [netcdf.h:762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L762)
+  Source: [dcompound.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-208) · [netcdf.h:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-762) · [LMX adapter: document.lm2:77647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77647)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0ca9c5eb5fd63b37).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L77066)
+- [`document\netcdf\nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L77090)
 
   Insert a named array into a compound type.
 
@@ -473,7 +473,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_EPERM Attempt to write to a read-only file.
   ::NC_ENOTINDEFINE Not in define mode.
 
-  **Call shape [`nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L77066):**
+  **Call shape [`nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L77090):**
 
   ```lm2
   document\netcdf\netcdf\nc_insert_array_compound(input_ncid input_xtype input_name input_offset input_field_typeid input_ndims input_dim_sizes)
@@ -481,13 +481,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dcompound.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-141)
 
-  Source: [dcompound.c:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L109) · [netcdf.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L739)
+  Source: [dcompound.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-109) · [netcdf.h:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-739) · [LMX adapter: document.lm2:77067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77067)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ddb5678aa282b3be).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L77017)
+- [`document\netcdf\nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L77034)
 
   Insert a named field into a compound type.
 
@@ -502,7 +502,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_EPERM Attempt to write to a read-only file.
   ::NC_ENOTINDEFINE Not in define mode.
 
-  **Call shape [`nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L77017):**
+  **Call shape [`nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L77034):**
 
   ```lm2
   document\netcdf\netcdf\nc_insert_compound(input_ncid input_xtype input_name input_offset input_field_typeid)
@@ -510,15 +510,15 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dcompound.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-99)
 
-  Source: [dcompound.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L72) · [netcdf.h:734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L734)
+  Source: [dcompound.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-72) · [netcdf.h:734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-734) · [LMX adapter: document.lm2:77016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77016)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b55ba291b249d9c0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L78700)
+- [`document\netcdf\ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L78719)
 
-  **Call shape [`ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L78700):**
+  **Call shape [`ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L78719):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_abort_compound(input_tag)
@@ -526,17 +526,17 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [daux.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-104)
 
-  Source: [netcdf_aux.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L95)
+  Source: [netcdf_aux.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-95) · [LMX adapter: document.lm2:78714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78714)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_3f018a55c4a7a61b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L71353)
+- [`document\netcdf\ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L71365)
 
   This code is a variant of the H5detect.c code from HDF5. Author: D. Heimbigner 10/7/2008
 
-  **Call shape [`ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L71353):**
+  **Call shape [`ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L71365):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_begin_compound(input_ncid input_name input_alignmode input_tag)
@@ -544,15 +544,15 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [daux.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-72)
 
-  Source: [daux.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/daux.c#L66) · [netcdf_aux.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L93)
+  Source: [daux.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-66) · [netcdf_aux.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-93) · [LMX adapter: document.lm2:71353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71353)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6f1f0a9d2b089e33).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L78433)
+- [`document\netcdf\ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L78461)
 
-  **Call shape [`ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L78433):**
+  **Call shape [`ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L78461):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_end_compound(input_tag input_xtypeid)
@@ -560,7 +560,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [daux.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-166)
 
-  Source: [netcdf_aux.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L94)
+  Source: [netcdf_aux.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-94) · [LMX adapter: document.lm2:78454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78454)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_eb68850278fc5773).
 
@@ -575,13 +575,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 | `xtype`, `typeidp`, `base_typeid`, `base_nc_typep` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `value`, `base_typeid`, `base_nc_typep`, `base_sizep`, `num_membersp`, `identifier`, `idx` | An enum’s base integer type, member name/value or index. Queries separately return base-type size and member count. |
 
-- [`document\netcdf\NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L76954)
+- [`document\netcdf\NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L76970)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L76954):**
+  **Call shape [`NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L76970):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_def_enum(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -589,19 +589,19 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dnotnc4.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-343)
 
-  Source: [dnotnc4.c:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L331) · [netcdf_dispatch.h.in:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L209)
+  Source: [dnotnc4.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-331) · [netcdf_dispatch.h.in:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-209) · [LMX adapter: document.lm2:76957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76957)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e38cdd833fbfd494).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L77334)
+- [`document\netcdf\NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L77360)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L77334):**
+  **Call shape [`NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L77360):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_enum_ident(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -609,19 +609,19 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dnotnc4.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-362)
 
-  Source: [dnotnc4.c:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L350) · [netcdf_dispatch.h.in:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L212)
+  Source: [dnotnc4.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-350) · [netcdf_dispatch.h.in:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-212) · [LMX adapter: document.lm2:77347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77347)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_297595b3a5ff39cf).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L77168)
+- [`document\netcdf\NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L77192)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L77168):**
+  **Call shape [`NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L77192):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_enum_member(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -629,19 +629,19 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dnotnc4.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-380)
 
-  Source: [dnotnc4.c:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L367) · [netcdf_dispatch.h.in:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L211)
+  Source: [dnotnc4.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-367) · [netcdf_dispatch.h.in:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-211) · [LMX adapter: document.lm2:77177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77177)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b856df72b2e345ec).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L76879)
+- [`document\netcdf\NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L76895)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L76879):**
+  **Call shape [`NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L76895):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_insert_enum(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -649,13 +649,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dnotnc4.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-398)
 
-  Source: [dnotnc4.c:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L386) · [netcdf_dispatch.h.in:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L210)
+  Source: [dnotnc4.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-386) · [netcdf_dispatch.h.in:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-210) · [LMX adapter: document.lm2:76882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76882)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_904759afdb0b14f5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L76975)
+- [`document\netcdf\nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L76991)
 
   Create an enum type. Provide a base type and a name. At the moment only ints are accepted as base types.
 
@@ -670,7 +670,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_EPERM Attempt to write to a read-only file.
   ::NC_ENOTINDEFINE Not in define mode.
 
-  **Call shape [`nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L76975):**
+  **Call shape [`nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L76991):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_enum(input_ncid input_base_typeid input_name input_typeidp)
@@ -678,13 +678,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [denum.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=en#line-43)
 
-  Source: [denum.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/denum.c#L13) · [netcdf.h:854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L854)
+  Source: [denum.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=en#line-13) · [netcdf.h:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-854) · [LMX adapter: document.lm2:76974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76974)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7fb5e3d705f4c8e8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L77440)
+- [`document\netcdf\nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L77467)
 
   Get information about an enum type: its name, base type and the number of members defined.
 
@@ -694,7 +694,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L77440):**
+  **Call shape [`nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L77467):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_enum(input_ncid input_xtype input_name input_base_nc_typep input_base_sizep input_num_membersp)
@@ -702,13 +702,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [denum.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=en#line-107)
 
-  Source: [denum.c:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/denum.c#L81) · [netcdf.h:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L866)
+  Source: [denum.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=en#line-81) · [netcdf.h:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-866) · [LMX adapter: document.lm2:77448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77448)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a7eb2eaed65a7fdd).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L77352)
+- [`document\netcdf\nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L77378)
 
   If value is zero and there is no matching ident, then return _UNDEFINED
 
@@ -718,7 +718,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L77352):**
+  **Call shape [`nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L77378):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_enum_ident(input_ncid input_xtype input_value input_identifier)
@@ -726,13 +726,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [denum.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=en#line-164)
 
-  Source: [denum.c:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/denum.c#L149) · [netcdf.h:880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L880)
+  Source: [denum.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=en#line-149) · [netcdf.h:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-880) · [LMX adapter: document.lm2:77364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77364)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_cfa299fabc452bd3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L77188)
+- [`document\netcdf\nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L77212)
 
   Get information about an enum member: a name and value. Name size will be <= NC_MAX_NAME.
 
@@ -742,7 +742,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L77188):**
+  **Call shape [`nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L77212):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_enum_member(input_ncid input_xtype input_idx input_name input_value)
@@ -750,13 +750,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [denum.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=en#line-140)
 
-  Source: [denum.c:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/denum.c#L118) · [netcdf.h:872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L872)
+  Source: [denum.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=en#line-118) · [netcdf.h:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-872) · [LMX adapter: document.lm2:77196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77196)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_49a95f21947059f5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L76900)
+- [`document\netcdf\nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L76916)
 
   Insert a named value into an enum type. The value must fit within the size of the enum type, the name size must be <= NC_MAX_NAME.
 
@@ -771,7 +771,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_EPERM Attempt to write to a read-only file.
   ::NC_ENOTINDEFINE Not in define mode.
 
-  **Call shape [`nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L76900):**
+  **Call shape [`nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L76916):**
 
   ```lm2
   document\netcdf\netcdf\nc_insert_enum(input_ncid input_xtype input_name input_value)
@@ -791,7 +791,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [denum.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=en#line-71)
 
-  Source: [denum.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/denum.c#L51) · [netcdf.h:860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L860)
+  Source: [denum.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=en#line-51) · [netcdf.h:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-860) · [LMX adapter: document.lm2:76899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76899)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a4d3e31cc08e79af).
 
@@ -806,13 +806,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 | `xtype`, `xtypep`, `base_typeid`, `base_nc_typep` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `size`, `sizep`, `vl`, `vlens`, `nelems`, `datum_sizep` | An opaque datatype size or variable-length values. Vl/vlens supplies one value or an array; nelems is the array’s element count. |
 
-- [`document\netcdf\NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L78162)
+- [`document\netcdf\NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L78190)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L78162):**
+  **Call shape [`NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L78190):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_def_opaque(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -820,19 +820,19 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dnotnc4.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-307)
 
-  Source: [dnotnc4.c:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L295) · [netcdf_dispatch.h.in:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L213)
+  Source: [dnotnc4.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-295) · [netcdf_dispatch.h.in:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-213) · [LMX adapter: document.lm2:78166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78166)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_cbdfc65f3d5e527c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L71449)
+- [`document\netcdf\NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L71461)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L71449):**
+  **Call shape [`NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L71461):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_def_vlen(input_arg1 input_arg2 input_base_typeid input_arg4)
@@ -840,13 +840,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dnotnc4.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-325)
 
-  Source: [dnotnc4.c:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L313) · [netcdf_dispatch.h.in:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L206)
+  Source: [dnotnc4.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-313) · [netcdf_dispatch.h.in:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-206) · [LMX adapter: document.lm2:71448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71448)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_52277822afabf028).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L78204)
+- [`document\netcdf\nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L78232)
 
   Create an opaque type. Provide a size and a name.
 
@@ -861,7 +861,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_EPERM Attempt to write to a read-only file.
   ::NC_ENOTINDEFINE Not in define mode.
 
-  **Call shape [`nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L78204):**
+  **Call shape [`nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L78232):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_opaque(input_ncid input_size input_name input_xtypep)
@@ -869,13 +869,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dopaque.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdopaque.c&lang=en#line-33)
 
-  Source: [dopaque.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dopaque.c#L13) · [netcdf.h:888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L888)
+  Source: [dopaque.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdopaque.c&lang=en#line-13) · [netcdf.h:888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-888) · [LMX adapter: document.lm2:78216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78216)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_69e2a39e28bf605e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L71470)
+- [`document\netcdf\nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L71482)
 
   Create a variable length type.
 
@@ -890,7 +890,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_EPERM Attempt to write to a read-only file.
   ::NC_ENOTINDEFINE Not in define mode.
 
-  **Call shape [`nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L71470):**
+  **Call shape [`nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L71482):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_vlen(input_ncid input_name input_base_typeid input_xtypep)
@@ -898,19 +898,19 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dvlen.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=en#line-92)
 
-  Source: [dvlen.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvlen.c#L66) · [netcdf.h:820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L820)
+  Source: [dvlen.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=en#line-66) · [netcdf.h:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-820) · [LMX adapter: document.lm2:71465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71465)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ed142449a1d2aa02).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L78806)
+- [`document\netcdf\nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L78825)
 
   This function is a special case of "nc_free_vlens" where nelem == 1
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape [`nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L78806):**
+  **Call shape [`nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L78825):**
 
   ```lm2
   document\netcdf\netcdf\nc_free_vlen(input_vl)
@@ -930,19 +930,19 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dvlen.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=en#line-60)
 
-  Source: [dvlen.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvlen.c#L51) · [netcdf.h:1858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1858)
+  Source: [dvlen.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=en#line-51) · [netcdf.h:1858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1858) · [LMX adapter: document.lm2:78818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78818)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_74a7071b00924fa1).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L78546)
+- [`document\netcdf\nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L78575)
 
   When you read an array of VLEN typed instances, the library will allocate the storage space for the data in each VLEN in the array (but not the array itself). That VLEN data must be freed eventually, so pass the pointer to the array plus the number of elements in the array to this function when you're done with the data, and it will free the all the VLEN instances. The caller is still responsible for free'ing the array itself, if it was dynamically allocated.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape [`nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L78546):**
+  **Call shape [`nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L78575):**
 
   ```lm2
   document\netcdf\netcdf\nc_free_vlens(input_nelems input_vlens)
@@ -960,13 +960,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dvlen.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=en#line-39)
 
-  Source: [dvlen.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvlen.c#L14) · [netcdf.h:1842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1842)
+  Source: [dvlen.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=en#line-14) · [netcdf.h:1842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1842) · [LMX adapter: document.lm2:78563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78563)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8a7bd71771cf02ac).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L77484)
+- [`document\netcdf\nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L77511)
 
   Get information about an opaque type.
 
@@ -976,7 +976,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L77484):**
+  **Call shape [`nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L77511):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_opaque(input_ncid input_xtype input_name input_sizep)
@@ -984,13 +984,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dopaque.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdopaque.c&lang=en#line-61)
 
-  Source: [dopaque.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dopaque.c#L41) · [netcdf.h:892](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L892)
+  Source: [dopaque.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdopaque.c&lang=en#line-41) · [netcdf.h:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-892) · [LMX adapter: document.lm2:77497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77497)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_523bfb96cafe9a3d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L77506)
+- [`document\netcdf\nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L77533)
 
   Find out about a vlen.
 
@@ -1000,7 +1000,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L77506):**
+  **Call shape [`nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L77533):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_vlen(input_ncid input_xtype input_name input_datum_sizep input_base_nc_typep)
@@ -1008,7 +1008,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dvlen.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=en#line-120)
 
-  Source: [dvlen.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvlen.c#L100) · [netcdf.h:824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L824)
+  Source: [dvlen.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=en#line-100) · [netcdf.h:824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-824) · [LMX adapter: document.lm2:77516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77516)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5960b084bdc24380).
 
@@ -1022,13 +1022,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 | `xtype`, `xtypeid` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `memory`, `count`, `nelems`, `copy`, `copyp`, `data` | An array and element count for deep copying/reclamation. Copyp receives a new buffer; the datatype identifies nested strings and variable-length values. |
 
-- [`document\netcdf\nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L77087)
+- [`document\netcdf\nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L77111)
 
   Copy vector of arbitrary type instances. This recursively walks the top-level instances to copy any nested data such as vlen or strings or such.
 
   **Result:** error code
 
-  **Call shape [`nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L77087):**
+  **Call shape [`nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L77111):**
 
   ```lm2
   document\netcdf\netcdf\nc_copy_data(input_ncid input_xtypeid input_memory input_count input_copy)
@@ -1048,17 +1048,17 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dinstance.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=en#line-184)
 
-  Source: [dinstance.c:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dinstance.c#L157) · [netcdf.h:1883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1883)
+  Source: [dinstance.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=en#line-157) · [netcdf.h:1883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1883) · [LMX adapter: document.lm2:77095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77095)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_478c57de784adbac).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L77106)
+- [`document\netcdf\nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L77130)
 
   **Result:** error code
 
-  **Call shape [`nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L77106):**
+  **Call shape [`nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L77130):**
 
   ```lm2
   document\netcdf\netcdf\nc_copy_data_all(input_ncid input_xtypeid input_memory input_count input_copyp)
@@ -1066,19 +1066,19 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dinstance.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=en#line-229)
 
-  Source: [dinstance.c:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dinstance.c#L211) · [netcdf.h:1897](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1897)
+  Source: [dinstance.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=en#line-211) · [netcdf.h:1897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1897) · [LMX adapter: document.lm2:77116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_80febe0712c8e96a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L78563)
+- [`document\netcdf\nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L78592)
 
   When you read an array of string typed instances, the library will allocate the storage space for the strings in the array (but not the array itself). The strings must be freed eventually, so pass the pointer to the array plus the number of elements in the array to this function when you're done with the data, and it will free the all the string instances. The caller is still responsible for free'ing the array itself, if it was dynamically allocated.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape [`nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L78563):**
+  **Call shape [`nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L78592):**
 
   ```lm2
   document\netcdf\netcdf\nc_free_string(input_nelems input_data)
@@ -1113,19 +1113,19 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dvar.c:1320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-1320)
 
-  Source: [dvar.c:1302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L1302) · [netcdf.h:1831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1831)
+  Source: [dvar.c:1302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-1302) · [netcdf.h:1831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1831) · [LMX adapter: document.lm2:78580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78580)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_955e3e5d165f1f62).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L77372)
+- [`document\netcdf\nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L77398)
 
   Reclaim an array of instances of an arbitrary type. This function is intended for use with e.g. nc_get_vara or the input to e.g. nc_put_vara. This function recursively walks the top-level instances to reclaim any nested data such as vlen or strings or such.
 
   **Result:** error code
 
-  **Call shape [`nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L77372):**
+  **Call shape [`nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L77398):**
 
   ```lm2
   document\netcdf\netcdf\nc_reclaim_data(input_ncid input_xtypeid input_memory input_nelems)
@@ -1148,17 +1148,17 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dinstance.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=en#line-95)
 
-  Source: [dinstance.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dinstance.c#L63) · [netcdf.h:1862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1862)
+  Source: [dinstance.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=en#line-63) · [netcdf.h:1862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1862) · [LMX adapter: document.lm2:77383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77383)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_bfa47070e49547bd).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L77381)
+- [`document\netcdf\nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L77407)
 
   **Result:** error code
 
-  **Call shape [`nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L77381):**
+  **Call shape [`nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L77407):**
 
   ```lm2
   document\netcdf\netcdf\nc_reclaim_data_all(input_ncid input_xtypeid input_memory input_nelems)
@@ -1166,7 +1166,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dinstance.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=en#line-146)
 
-  Source: [dinstance.c:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dinstance.c#L129) · [netcdf.h:1881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1881)
+  Source: [dinstance.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=en#line-129) · [netcdf.h:1881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1881) · [LMX adapter: document.lm2:77383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77383)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_91b18bd7ff0dbd57).
 
@@ -1176,7 +1176,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **Call form `ncaux_copy_data`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
-  Source: [netcdf_aux.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L51)
+  Source: [netcdf_aux.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-51) · [LMX description: scientific_formats_netcdf.lmx:603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_netcdf.lmx&lang=en#line-603)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ecfbcbfadedf9650).
 
@@ -1186,19 +1186,19 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **Call form `ncaux_copy_data_all`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
-  Source: [netcdf_aux.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L52)
+  Source: [netcdf_aux.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-52) · [LMX description: scientific_formats_netcdf.lmx:604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_netcdf.lmx&lang=en#line-604)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fddf07b7e34051e8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L75862)
+- [`document\netcdf\ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L75878)
 
   Reclaim a vector of instances of arbitrary type. Intended for use with e.g. nc_get_vara or the input to e.g. nc_put_vara. This recursively walks the top-level instances to reclaim any nested data such as vlen or strings or such.
 
   **Result:** error code
 
-  **Call shape [`ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L75862):**
+  **Call shape [`ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L75878):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory input_count)
@@ -1234,19 +1234,19 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [daux.c:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-902)
 
-  Source: [daux.c:886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/daux.c#L886) · [netcdf_aux.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L26)
+  Source: [daux.c:886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-886) · [netcdf_aux.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-26) · [LMX adapter: document.lm2:75863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-75863)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a0bd1a559e17595b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L75872)
+- [`document\netcdf\ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L75888)
 
   This function is just a wrapper around nc_reclaim_data_all.
 
   **Result:** error code
 
-  **Call shape [`ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L75872):**
+  **Call shape [`ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L75888):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_reclaim_data_all(input_ncid input_xtype input_memory input_count)
@@ -1254,7 +1254,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [daux.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-918)
 
-  Source: [daux.c:908](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/daux.c#L908) · [netcdf_aux.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L50)
+  Source: [daux.c:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-908) · [netcdf_aux.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-50) · [LMX adapter: document.lm2:75863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-75863)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_124bb3b7c0b7ec98).
 
@@ -1269,13 +1269,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 | `xtype`, `typeidp`, `base_nc_typep`, `datatype` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `size`, `nfieldsp`, `classp`, `ntypes`, `typeids`, `basetypep`, `alignp`, `datatype` | Outputs for size, class, base type and alignment; typeids/ntypes returns the user-defined type list. |
 
-- [`document\netcdf\NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L71617)
+- [`document\netcdf\NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L71629)
 
   Get the id of a type from the name.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L71617):**
+  **Call shape [`NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L71629):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_typeid(input_arg1 input_arg2 input_arg3)
@@ -1283,19 +1283,19 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dnotnc4.c:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-740)
 
-  Source: [dnotnc4.c:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L729) · [netcdf_dispatch.h.in:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L202)
+  Source: [dnotnc4.c:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-729) · [netcdf_dispatch.h.in:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-202) · [LMX adapter: document.lm2:71618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71618)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5c41036cbd5a3589).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L77855)
+- [`document\netcdf\NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L77882)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L77855):**
+  **Call shape [`NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L77882):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_typeids(input_arg1 input_arg2 input_arg3)
@@ -1303,19 +1303,19 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dnotnc4.c:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-703)
 
-  Source: [dnotnc4.c:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L692) · [netcdf_dispatch.h.in:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L229)
+  Source: [dnotnc4.c:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-692) · [netcdf_dispatch.h.in:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-229) · [LMX adapter: document.lm2:77862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77862)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_70f063beb029a845).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L77530)
+- [`document\netcdf\NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L77557)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L77530):**
+  **Call shape [`NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L77557):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_user_type(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -1323,13 +1323,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dnotnc4.c:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-723)
 
-  Source: [dnotnc4.c:708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L708) · [netcdf_dispatch.h.in:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L230)
+  Source: [dnotnc4.c:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-708) · [netcdf_dispatch.h.in:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-230) · [LMX adapter: document.lm2:77538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77538)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_014567aa24d74df8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L77466)
+- [`document\netcdf\nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L77493)
 
   Get the name and size of a type.
 
@@ -1375,7 +1375,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
      if (nc_close(ncid)) ERR;
   ```
 
-  **Call shape [`nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L77466):**
+  **Call shape [`nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L77493):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_type(input_ncid input_xtype input_name input_size)
@@ -1383,13 +1383,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dfile.c:1758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1758)
 
-  Source: [dfile.c:1692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L1692) · [netcdf.h:745](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L745)
+  Source: [dfile.c:1692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1692) · [netcdf.h:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-745) · [LMX adapter: document.lm2:77472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77472)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6c2680747e67b709).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L71633)
+- [`document\netcdf\nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L71645)
 
   Get the id of a type from the name, which might be a fully qualified name
 
@@ -1399,7 +1399,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L71633):**
+  **Call shape [`nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L71645):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_typeid(input_ncid input_name input_typeidp)
@@ -1407,20 +1407,20 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dtype.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdtype.c&lang=en#line-102)
 
-  Source: [dtype.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dtype.c#L83) · [netcdf.h:749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L749)
+  Source: [dtype.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdtype.c&lang=en#line-83) · [netcdf.h:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-749) · [LMX adapter: document.lm2:71633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71633)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e24ec1da8e63afe6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L77895)
+- [`document\netcdf\nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L77922)
 
   Find all user-defined types for a location. This finds all user-defined types in a group.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
 
-  **Call shape [`nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L77895):**
+  **Call shape [`nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L77922):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_typeids(input_ncid input_ntypes input_typeids)
@@ -1428,13 +1428,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dgroup.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-245)
 
-  Source: [dgroup.c:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dgroup.c#L234) · [netcdf.h:710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L710)
+  Source: [dgroup.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-234) · [netcdf.h:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-710) · [LMX adapter: document.lm2:77911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77911)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fa6751c816e4ec04).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L77578)
+- [`document\netcdf\nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L77605)
 
   Find out about a user defined type.
 
@@ -1444,7 +1444,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L77578):**
+  **Call shape [`nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L77605):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_user_type(input_ncid input_xtype input_name input_size input_base_nc_typep input_nfieldsp input_classp)
@@ -1452,15 +1452,15 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dtype.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdtype.c&lang=en#line-146)
 
-  Source: [dtype.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dtype.c#L110) · [netcdf.h:838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L838)
+  Source: [dtype.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdtype.c&lang=en#line-110) · [netcdf.h:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-838) · [LMX adapter: document.lm2:77582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77582)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_14dea96e40318c1c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L77551)
+- [`document\netcdf\ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L77578)
 
-  **Call shape [`ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L77551):**
+  **Call shape [`ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L77578):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_inq_any_type(input_ncid input_typeid input_name input_size input_basetypep input_nfieldsp input_classp)
@@ -1468,17 +1468,17 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [daux.c:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-927)
 
-  Source: [netcdf_aux.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L57)
+  Source: [netcdf_aux.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-57) · [LMX adapter: document.lm2:77561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77561)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9c44967fa4688704).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L76503)
+- [`document\netcdf\ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L76519)
 
   Takes any type
 
-  **Call shape [`ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L76503):**
+  **Call shape [`ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L76519):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_type_alignment(input_xtype input_ncid input_alignp)
@@ -1486,19 +1486,19 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [daux.c:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-938)
 
-  Source: [daux.c:933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/daux.c#L933) · [netcdf_aux.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L83)
+  Source: [daux.c:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-933) · [netcdf_aux.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=en#line-83) · [LMX adapter: document.lm2:76509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76509)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fc506059e074e545).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nctypelen`](../../docs/core_catalog/bindings/document.lm2#L78611)
+- [`document\netcdf\nctypelen`](../../docs/core_catalog/bindings/document.lm2#L78640)
 
   This v2 function is used in the nc_test program.
 
   **Result:** Length of the type in bytes, or -1 if type not found.
 
-  **Call shape [`nctypelen`](../../docs/core_catalog/bindings/document.lm2#L78611):**
+  **Call shape [`nctypelen`](../../docs/core_catalog/bindings/document.lm2#L78640):**
 
   ```lm2
   document\netcdf\netcdf\nctypelen(input_datatype)
@@ -1526,7 +1526,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   **C implementation:** [dvar.c:1091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-1091)
 
-  Source: [dvar.c:1080](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L1080) · [netcdf.h:1989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1989)
+  Source: [dvar.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-1080) · [netcdf.h:1989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1989) · [LMX adapter: document.lm2:78633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78633)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4df8717902fc9622).
 

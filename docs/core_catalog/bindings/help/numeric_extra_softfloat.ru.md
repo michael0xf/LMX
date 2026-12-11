@@ -51,8 +51,8 @@ SignedZeros:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_extFloat80_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @extFloat80_t` | Второй числовой операнд арифметической операции или сравнения. † |
 | `arg3` | `@extFloat80_t` | Место для полученного значения с плавающей точкой. † |
 
 ```c
@@ -61,7 +61,7 @@ void extF80M_add ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`extF80M_add`](../number.lm2#L14461):**
+**Форма вызова [`extF80M_add`](../number.lm2#L14700):**
 
 ```lm2
 number\float\softfloat\extF80M_add(input_arg1 input_arg2 input_arg3)
@@ -69,7 +69,7 @@ number\float\softfloat\extF80M_add(input_arg1 input_arg2 input_arg3)
 
 **Реализация C — варианты исходников:** [extF80M_add.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_add.c&lang=ru#line-45) · [extF80M_add.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_add.c&lang=ru#line-86)
 
-Источник: [softfloat.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L294) · [extF80M_add.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_add.c#L45)
+Источник: [softfloat.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-294) · [Адаптер LMX: number.lm2:14692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14692) · [extF80M_add.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_add.c&lang=ru#line-45)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -81,8 +81,8 @@ number\float\softfloat\extF80M_add(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_extFloat80_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @extFloat80_t` | Второй числовой операнд арифметической операции или сравнения. † |
 | `arg3` | `@extFloat80_t` | Место для полученного значения с плавающей точкой. † |
 
 ```c
@@ -91,7 +91,7 @@ void extF80M_div ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`extF80M_div`](../number.lm2#L14468):**
+**Форма вызова [`extF80M_div`](../number.lm2#L14707):**
 
 ```lm2
 number\float\softfloat\extF80M_div(input_arg1 input_arg2 input_arg3)
@@ -99,7 +99,7 @@ number\float\softfloat\extF80M_div(input_arg1 input_arg2 input_arg3)
 
 **Реализация C — варианты исходников:** [extF80M_div.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_div.c&lang=ru#line-47) · [extF80M_div.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_div.c&lang=ru#line-58)
 
-Источник: [softfloat.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L297) · [extF80M_div.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_div.c#L47)
+Источник: [softfloat.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-297) · [Адаптер LMX: number.lm2:14692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14692) · [extF80M_div.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_div.c&lang=ru#line-47)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -111,8 +111,8 @@ number\float\softfloat\extF80M_div(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_extFloat80_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @extFloat80_t` | Второй числовой операнд арифметической операции или сравнения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -122,7 +122,7 @@ bool extF80M_eq ( const extFloat80_t * , const extFloat80_t * )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`extF80M_eq`](../number.lm2#L14826):**
+**Форма вызова [`extF80M_eq`](../number.lm2#L15065):**
 
 ```lm2
 number\float\softfloat\extF80M_eq(input_arg1 input_arg2)
@@ -130,7 +130,7 @@ number\float\softfloat\extF80M_eq(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [extF80M_eq.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_eq.c&lang=ru#line-46) · [extF80M_eq.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_eq.c&lang=ru#line-55)
 
-Источник: [softfloat.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L300) · [extF80M_eq.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_eq.c#L46)
+Источник: [softfloat.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-300) · [Адаптер LMX: number.lm2:15058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15058) · [extF80M_eq.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_eq.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -142,8 +142,8 @@ number\float\softfloat\extF80M_eq(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_extFloat80_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @extFloat80_t` | Второй числовой операнд арифметической операции или сравнения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -153,7 +153,7 @@ bool extF80M_eq_signaling ( const extFloat80_t * , const extFloat80_t * )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`extF80M_eq_signaling`](../number.lm2#L14832):**
+**Форма вызова [`extF80M_eq_signaling`](../number.lm2#L15071):**
 
 ```lm2
 number\float\softfloat\extF80M_eq_signaling(input_arg1 input_arg2)
@@ -161,7 +161,7 @@ number\float\softfloat\extF80M_eq_signaling(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [extF80M_eq_signaling.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_eq_signaling.c&lang=ru#line-45) · [extF80M_eq_signaling.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_eq_signaling.c&lang=ru#line-54)
 
-Источник: [softfloat.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L303) · [extF80M_eq_signaling.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_eq_signaling.c#L45)
+Источник: [softfloat.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-303) · [Адаптер LMX: number.lm2:15058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15058) · [extF80M_eq_signaling.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_eq_signaling.c&lang=ru#line-45)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -173,7 +173,7 @@ number\float\softfloat\extF80M_eq_signaling(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -183,7 +183,7 @@ bool extF80M_isSignalingNaN ( const extFloat80_t * )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`extF80M_isSignalingNaN`](../number.lm2#L14892):**
+**Форма вызова [`extF80M_isSignalingNaN`](../number.lm2#L15131):**
 
 ```lm2
 number\float\softfloat\extF80M_isSignalingNaN(input_arg1)
@@ -191,7 +191,7 @@ number\float\softfloat\extF80M_isSignalingNaN(input_arg1)
 
 **Реализация C:** [extF80M_isSignalingNaN.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2F8086-SSE%2FextF80M_isSignalingNaN.c&lang=ru#line-44)
 
-Источник: [softfloat.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L306) · [extF80M_isSignalingNaN.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/8086-SSE/extF80M_isSignalingNaN.c#L44)
+Источник: [softfloat.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-306) · [Адаптер LMX: number.lm2:15126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15126) · [extF80M_isSignalingNaN.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2F8086-SSE%2FextF80M_isSignalingNaN.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -203,8 +203,8 @@ number\float\softfloat\extF80M_isSignalingNaN(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_extFloat80_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @extFloat80_t` | Второй числовой операнд арифметической операции или сравнения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -214,7 +214,7 @@ bool extF80M_le ( const extFloat80_t * , const extFloat80_t * )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`extF80M_le`](../number.lm2#L14838):**
+**Форма вызова [`extF80M_le`](../number.lm2#L15077):**
 
 ```lm2
 number\float\softfloat\extF80M_le(input_arg1 input_arg2)
@@ -222,7 +222,7 @@ number\float\softfloat\extF80M_le(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [extF80M_le.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_le.c&lang=ru#line-45) · [extF80M_le.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_le.c&lang=ru#line-54)
 
-Источник: [softfloat.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L301) · [extF80M_le.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_le.c#L45)
+Источник: [softfloat.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-301) · [Адаптер LMX: number.lm2:15058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15058) · [extF80M_le.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_le.c&lang=ru#line-45)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -234,8 +234,8 @@ number\float\softfloat\extF80M_le(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_extFloat80_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @extFloat80_t` | Второй числовой операнд арифметической операции или сравнения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -245,7 +245,7 @@ bool extF80M_le_quiet ( const extFloat80_t * , const extFloat80_t * )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`extF80M_le_quiet`](../number.lm2#L14844):**
+**Форма вызова [`extF80M_le_quiet`](../number.lm2#L15083):**
 
 ```lm2
 number\float\softfloat\extF80M_le_quiet(input_arg1 input_arg2)
@@ -253,7 +253,7 @@ number\float\softfloat\extF80M_le_quiet(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [extF80M_le_quiet.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_le_quiet.c&lang=ru#line-46) · [extF80M_le_quiet.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_le_quiet.c&lang=ru#line-55)
 
-Источник: [softfloat.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L304) · [extF80M_le_quiet.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_le_quiet.c#L46)
+Источник: [softfloat.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-304) · [Адаптер LMX: number.lm2:15058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15058) · [extF80M_le_quiet.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_le_quiet.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -265,8 +265,8 @@ number\float\softfloat\extF80M_le_quiet(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_extFloat80_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @extFloat80_t` | Второй числовой операнд арифметической операции или сравнения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -276,7 +276,7 @@ bool extF80M_lt ( const extFloat80_t * , const extFloat80_t * )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`extF80M_lt`](../number.lm2#L14850):**
+**Форма вызова [`extF80M_lt`](../number.lm2#L15089):**
 
 ```lm2
 number\float\softfloat\extF80M_lt(input_arg1 input_arg2)
@@ -284,7 +284,7 @@ number\float\softfloat\extF80M_lt(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [extF80M_lt.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_lt.c&lang=ru#line-45) · [extF80M_lt.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_lt.c&lang=ru#line-54)
 
-Источник: [softfloat.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L302) · [extF80M_lt.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_lt.c#L45)
+Источник: [softfloat.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-302) · [Адаптер LMX: number.lm2:15058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15058) · [extF80M_lt.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_lt.c&lang=ru#line-45)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -296,8 +296,8 @@ number\float\softfloat\extF80M_lt(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_extFloat80_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @extFloat80_t` | Второй числовой операнд арифметической операции или сравнения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -307,7 +307,7 @@ bool extF80M_lt_quiet ( const extFloat80_t * , const extFloat80_t * )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`extF80M_lt_quiet`](../number.lm2#L14856):**
+**Форма вызова [`extF80M_lt_quiet`](../number.lm2#L15095):**
 
 ```lm2
 number\float\softfloat\extF80M_lt_quiet(input_arg1 input_arg2)
@@ -315,7 +315,7 @@ number\float\softfloat\extF80M_lt_quiet(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [extF80M_lt_quiet.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_lt_quiet.c&lang=ru#line-46) · [extF80M_lt_quiet.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_lt_quiet.c&lang=ru#line-55)
 
-Источник: [softfloat.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L305) · [extF80M_lt_quiet.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_lt_quiet.c#L46)
+Источник: [softfloat.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-305) · [Адаптер LMX: number.lm2:15058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15058) · [extF80M_lt_quiet.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_lt_quiet.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -327,8 +327,8 @@ number\float\softfloat\extF80M_lt_quiet(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_extFloat80_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @extFloat80_t` | Второй числовой операнд арифметической операции или сравнения. † |
 | `arg3` | `@extFloat80_t` | Место для полученного значения с плавающей точкой. † |
 
 ```c
@@ -337,7 +337,7 @@ void extF80M_mul ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`extF80M_mul`](../number.lm2#L14475):**
+**Форма вызова [`extF80M_mul`](../number.lm2#L14714):**
 
 ```lm2
 number\float\softfloat\extF80M_mul(input_arg1 input_arg2 input_arg3)
@@ -345,7 +345,7 @@ number\float\softfloat\extF80M_mul(input_arg1 input_arg2 input_arg3)
 
 **Реализация C — варианты исходников:** [extF80M_mul.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_mul.c&lang=ru#line-47) · [extF80M_mul.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_mul.c&lang=ru#line-58)
 
-Источник: [softfloat.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L296) · [extF80M_mul.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_mul.c#L47)
+Источник: [softfloat.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-296) · [Адаптер LMX: number.lm2:14692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14692) · [extF80M_mul.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_mul.c&lang=ru#line-47)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -357,8 +357,8 @@ number\float\softfloat\extF80M_mul(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_extFloat80_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @extFloat80_t` | Второй числовой операнд арифметической операции или сравнения. † |
 | `arg3` | `@extFloat80_t` | Место для полученного значения с плавающей точкой. † |
 
 ```c
@@ -367,7 +367,7 @@ void extF80M_rem ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`extF80M_rem`](../number.lm2#L14482):**
+**Форма вызова [`extF80M_rem`](../number.lm2#L14721):**
 
 ```lm2
 number\float\softfloat\extF80M_rem(input_arg1 input_arg2 input_arg3)
@@ -375,7 +375,7 @@ number\float\softfloat\extF80M_rem(input_arg1 input_arg2 input_arg3)
 
 **Реализация C — варианты исходников:** [extF80M_rem.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_rem.c&lang=ru#line-47) · [extF80M_rem.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_rem.c&lang=ru#line-58)
 
-Источник: [softfloat.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L298) · [extF80M_rem.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_rem.c#L47)
+Источник: [softfloat.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-298) · [Адаптер LMX: number.lm2:14692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14692) · [extF80M_rem.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_rem.c&lang=ru#line-47)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -387,7 +387,7 @@ number\float\softfloat\extF80M_rem(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
 | `arg2` | `uint_fast8_t` | Режим округления для преобразования или операции округления. † |
 | `arg3` | `native_bool` | Указывает, должен ли неточный результат устанавливать флаг исключения неточности. † |
 | `arg4` | `@extFloat80_t` | Место для полученного значения с плавающей точкой. † |
@@ -398,7 +398,7 @@ void extF80M_roundToInt ( const extFloat80_t * , uint_fast8_t , bool , extFloat8
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`extF80M_roundToInt`](../number.lm2#L14579):**
+**Форма вызова [`extF80M_roundToInt`](../number.lm2#L14818):**
 
 ```lm2
 number\float\softfloat\extF80M_roundToInt(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -406,7 +406,7 @@ number\float\softfloat\extF80M_roundToInt(input_arg1 input_arg2 input_arg3 input
 
 **Реализация C — варианты исходников:** [extF80M_roundToInt.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_roundToInt.c&lang=ru#line-47) · [extF80M_roundToInt.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_roundToInt.c&lang=ru#line-62)
 
-Источник: [softfloat.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L292) · [extF80M_roundToInt.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_roundToInt.c#L47) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-292) · [Адаптер LMX: number.lm2:14808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14808) · [extF80M_roundToInt.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_roundToInt.c&lang=ru#line-47) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Числовые преобразования в C: по теме](https://devdocs.io/c/language/conversion) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -418,7 +418,7 @@ number\float\softfloat\extF80M_roundToInt(input_arg1 input_arg2 input_arg3 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
 | `arg2` | `@extFloat80_t` | Место для полученного значения с плавающей точкой. † |
 
 ```c
@@ -427,7 +427,7 @@ void extF80M_sqrt ( const extFloat80_t * , extFloat80_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`extF80M_sqrt`](../number.lm2#L14500):**
+**Форма вызова [`extF80M_sqrt`](../number.lm2#L14739):**
 
 ```lm2
 number\float\softfloat\extF80M_sqrt(input_arg1 input_arg2)
@@ -435,7 +435,7 @@ number\float\softfloat\extF80M_sqrt(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [extF80M_sqrt.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_sqrt.c&lang=ru#line-46) · [extF80M_sqrt.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_sqrt.c&lang=ru#line-55)
 
-Источник: [softfloat.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L299) · [extF80M_sqrt.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_sqrt.c#L46)
+Источник: [softfloat.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-299) · [Адаптер LMX: number.lm2:14733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14733) · [extF80M_sqrt.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_sqrt.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: sqrt (связанная операция C)](https://devdocs.io/c/numeric/math/sqrt) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -447,8 +447,8 @@ number\float\softfloat\extF80M_sqrt(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_extFloat80_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @extFloat80_t` | Второй числовой операнд арифметической операции или сравнения. † |
 | `arg3` | `@extFloat80_t` | Место для полученного значения с плавающей точкой. † |
 
 ```c
@@ -457,7 +457,7 @@ void extF80M_sub ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`extF80M_sub`](../number.lm2#L14489):**
+**Форма вызова [`extF80M_sub`](../number.lm2#L14728):**
 
 ```lm2
 number\float\softfloat\extF80M_sub(input_arg1 input_arg2 input_arg3)
@@ -465,7 +465,7 @@ number\float\softfloat\extF80M_sub(input_arg1 input_arg2 input_arg3)
 
 **Реализация C — варианты исходников:** [extF80M_sub.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_sub.c&lang=ru#line-45) · [extF80M_sub.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_sub.c&lang=ru#line-86)
 
-Источник: [softfloat.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L295) · [extF80M_sub.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_sub.c#L45)
+Источник: [softfloat.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-295) · [Адаптер LMX: number.lm2:14692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14692) · [extF80M_sub.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_sub.c&lang=ru#line-45)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -477,7 +477,7 @@ number\float\softfloat\extF80M_sub(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
 | `arg2` | `@float128_t` | Место для полученного значения с плавающей точкой. † |
 
 ```c
@@ -486,7 +486,7 @@ void extF80M_to_f128M ( const extFloat80_t * , float128_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`extF80M_to_f128M`](../number.lm2#L14511):**
+**Форма вызова [`extF80M_to_f128M`](../number.lm2#L14750):**
 
 ```lm2
 number\float\softfloat\extF80M_to_f128M(input_arg1 input_arg2)
@@ -494,7 +494,7 @@ number\float\softfloat\extF80M_to_f128M(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [extF80M_to_f128M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f128M.c&lang=ru#line-46) · [extF80M_to_f128M.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f128M.c&lang=ru#line-55)
 
-Источник: [softfloat.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L290) · [extF80M_to_f128M.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_to_f128M.c#L46)
+Источник: [softfloat.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-290) · [Адаптер LMX: number.lm2:14744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14744) · [extF80M_to_f128M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f128M.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -506,7 +506,7 @@ number\float\softfloat\extF80M_to_f128M(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
 
 **Тип результата LMX:** `float16_t`.
 
@@ -516,7 +516,7 @@ float16_t extF80M_to_f16 ( const extFloat80_t * )
 
 **Нативный результат:** `float16_t`.
 
-**Форма вызова [`extF80M_to_f16`](../number.lm2#L14865):**
+**Форма вызова [`extF80M_to_f16`](../number.lm2#L15104):**
 
 ```lm2
 number\float\softfloat\extF80M_to_f16(input_arg1)
@@ -524,7 +524,7 @@ number\float\softfloat\extF80M_to_f16(input_arg1)
 
 **Реализация C — варианты исходников:** [extF80M_to_f16.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f16.c&lang=ru#line-46) · [extF80M_to_f16.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f16.c&lang=ru#line-55)
 
-Источник: [softfloat.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L287) · [extF80M_to_f16.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_to_f16.c#L46)
+Источник: [softfloat.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-287) · [Адаптер LMX: number.lm2:15099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15099) · [extF80M_to_f16.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f16.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -536,7 +536,7 @@ number\float\softfloat\extF80M_to_f16(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
 
 **Тип результата LMX:** `float32_t`.
 
@@ -546,7 +546,7 @@ float32_t extF80M_to_f32 ( const extFloat80_t * )
 
 **Нативный результат:** `float32_t`.
 
-**Форма вызова [`extF80M_to_f32`](../number.lm2#L14874):**
+**Форма вызова [`extF80M_to_f32`](../number.lm2#L15113):**
 
 ```lm2
 number\float\softfloat\extF80M_to_f32(input_arg1)
@@ -554,7 +554,7 @@ number\float\softfloat\extF80M_to_f32(input_arg1)
 
 **Реализация C — варианты исходников:** [extF80M_to_f32.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f32.c&lang=ru#line-46) · [extF80M_to_f32.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f32.c&lang=ru#line-55)
 
-Источник: [softfloat.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L288) · [extF80M_to_f32.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_to_f32.c#L46)
+Источник: [softfloat.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-288) · [Адаптер LMX: number.lm2:15108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15108) · [extF80M_to_f32.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f32.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -566,7 +566,7 @@ number\float\softfloat\extF80M_to_f32(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
 
 **Тип результата LMX:** `float64_t`.
 
@@ -576,7 +576,7 @@ float64_t extF80M_to_f64 ( const extFloat80_t * )
 
 **Нативный результат:** `float64_t`.
 
-**Форма вызова [`extF80M_to_f64`](../number.lm2#L14883):**
+**Форма вызова [`extF80M_to_f64`](../number.lm2#L15122):**
 
 ```lm2
 number\float\softfloat\extF80M_to_f64(input_arg1)
@@ -584,7 +584,7 @@ number\float\softfloat\extF80M_to_f64(input_arg1)
 
 **Реализация C — варианты исходников:** [extF80M_to_f64.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f64.c&lang=ru#line-46) · [extF80M_to_f64.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f64.c&lang=ru#line-55)
 
-Источник: [softfloat.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L289) · [extF80M_to_f64.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_to_f64.c#L46)
+Источник: [softfloat.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-289) · [Адаптер LMX: number.lm2:15117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15117) · [extF80M_to_f64.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f64.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -596,7 +596,7 @@ number\float\softfloat\extF80M_to_f64(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
 | `arg2` | `uint_fast8_t` | Режим округления для преобразования или операции округления. † |
 | `arg3` | `native_bool` | Указывает, должен ли неточный результат устанавливать флаг исключения неточности. † |
 
@@ -608,7 +608,7 @@ int_fast32_t extF80M_to_i32 ( const extFloat80_t * , uint_fast8_t , bool )
 
 **Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`extF80M_to_i32`](../number.lm2#L14525):**
+**Форма вызова [`extF80M_to_i32`](../number.lm2#L14764):**
 
 ```lm2
 number\float\softfloat\extF80M_to_i32(input_arg1 input_arg2 input_arg3)
@@ -616,7 +616,7 @@ number\float\softfloat\extF80M_to_i32(input_arg1 input_arg2 input_arg3)
 
 **Реализация C — варианты исходников:** [extF80M_to_i32.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i32.c&lang=ru#line-47) · [extF80M_to_i32.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i32.c&lang=ru#line-58)
 
-Источник: [softfloat.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L281) · [extF80M_to_i32.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_to_i32.c#L47) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-281) · [Адаптер LMX: number.lm2:14755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14755) · [extF80M_to_i32.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i32.c&lang=ru#line-47) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -628,7 +628,7 @@ number\float\softfloat\extF80M_to_i32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
 | `arg2` | `native_bool` | Указывает, должен ли неточный результат устанавливать флаг исключения неточности. † |
 
 **Тип результата LMX:** `int_fast32_t`.
@@ -639,7 +639,7 @@ int_fast32_t extF80M_to_i32_r_minMag ( const extFloat80_t * , bool )
 
 **Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`extF80M_to_i32_r_minMag`](../number.lm2#L14415):**
+**Форма вызова [`extF80M_to_i32_r_minMag`](../number.lm2#L14654):**
 
 ```lm2
 number\float\softfloat\extF80M_to_i32_r_minMag(input_arg1 input_arg2)
@@ -647,7 +647,7 @@ number\float\softfloat\extF80M_to_i32_r_minMag(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [extF80M_to_i32_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i32_r_minMag.c&lang=ru#line-46) · [extF80M_to_i32_r_minMag.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i32_r_minMag.c&lang=ru#line-55)
 
-Источник: [softfloat.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L285) · [extF80M_to_i32_r_minMag.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_to_i32_r_minMag.c#L46) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-285) · [Адаптер LMX: number.lm2:14647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14647) · [extF80M_to_i32_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i32_r_minMag.c&lang=ru#line-46) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -659,7 +659,7 @@ number\float\softfloat\extF80M_to_i32_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
 | `arg2` | `uint_fast8_t` | Режим округления для преобразования или операции округления. † |
 | `arg3` | `native_bool` | Указывает, должен ли неточный результат устанавливать флаг исключения неточности. † |
 
@@ -671,7 +671,7 @@ int_fast64_t extF80M_to_i64 ( const extFloat80_t * , uint_fast8_t , bool )
 
 **Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`extF80M_to_i64`](../number.lm2#L14538):**
+**Форма вызова [`extF80M_to_i64`](../number.lm2#L14777):**
 
 ```lm2
 number\float\softfloat\extF80M_to_i64(input_arg1 input_arg2 input_arg3)
@@ -679,7 +679,7 @@ number\float\softfloat\extF80M_to_i64(input_arg1 input_arg2 input_arg3)
 
 **Реализация C — варианты исходников:** [extF80M_to_i64.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i64.c&lang=ru#line-47) · [extF80M_to_i64.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i64.c&lang=ru#line-58)
 
-Источник: [softfloat.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L282) · [extF80M_to_i64.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_to_i64.c#L47) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-282) · [Адаптер LMX: number.lm2:14768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14768) · [extF80M_to_i64.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i64.c&lang=ru#line-47) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -691,7 +691,7 @@ number\float\softfloat\extF80M_to_i64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
 | `arg2` | `native_bool` | Указывает, должен ли неточный результат устанавливать флаг исключения неточности. † |
 
 **Тип результата LMX:** `int_fast64_t`.
@@ -702,7 +702,7 @@ int_fast64_t extF80M_to_i64_r_minMag ( const extFloat80_t * , bool )
 
 **Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`extF80M_to_i64_r_minMag`](../number.lm2#L14426):**
+**Форма вызова [`extF80M_to_i64_r_minMag`](../number.lm2#L14665):**
 
 ```lm2
 number\float\softfloat\extF80M_to_i64_r_minMag(input_arg1 input_arg2)
@@ -710,7 +710,7 @@ number\float\softfloat\extF80M_to_i64_r_minMag(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [extF80M_to_i64_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i64_r_minMag.c&lang=ru#line-46) · [extF80M_to_i64_r_minMag.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i64_r_minMag.c&lang=ru#line-55)
 
-Источник: [softfloat.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L286) · [extF80M_to_i64_r_minMag.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_to_i64_r_minMag.c#L46) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-286) · [Адаптер LMX: number.lm2:14658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14658) · [extF80M_to_i64_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i64_r_minMag.c&lang=ru#line-46) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -722,7 +722,7 @@ number\float\softfloat\extF80M_to_i64_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
 | `arg2` | `uint_fast8_t` | Режим округления для преобразования или операции округления. † |
 | `arg3` | `native_bool` | Указывает, должен ли неточный результат устанавливать флаг исключения неточности. † |
 
@@ -734,7 +734,7 @@ uint_fast32_t extF80M_to_ui32 ( const extFloat80_t * , uint_fast8_t , bool )
 
 **Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`extF80M_to_ui32`](../number.lm2#L14551):**
+**Форма вызова [`extF80M_to_ui32`](../number.lm2#L14790):**
 
 ```lm2
 number\float\softfloat\extF80M_to_ui32(input_arg1 input_arg2 input_arg3)
@@ -742,7 +742,7 @@ number\float\softfloat\extF80M_to_ui32(input_arg1 input_arg2 input_arg3)
 
 **Реализация C — варианты исходников:** [extF80M_to_ui32.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui32.c&lang=ru#line-47) · [extF80M_to_ui32.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui32.c&lang=ru#line-58)
 
-Источник: [softfloat.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L279) · [extF80M_to_ui32.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_to_ui32.c#L47) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-279) · [Адаптер LMX: number.lm2:14781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14781) · [extF80M_to_ui32.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui32.c&lang=ru#line-47) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -754,7 +754,7 @@ number\float\softfloat\extF80M_to_ui32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
 | `arg2` | `native_bool` | Указывает, должен ли неточный результат устанавливать флаг исключения неточности. † |
 
 **Тип результата LMX:** `uint_fast32_t`.
@@ -765,7 +765,7 @@ uint_fast32_t extF80M_to_ui32_r_minMag ( const extFloat80_t * , bool )
 
 **Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`extF80M_to_ui32_r_minMag`](../number.lm2#L14437):**
+**Форма вызова [`extF80M_to_ui32_r_minMag`](../number.lm2#L14676):**
 
 ```lm2
 number\float\softfloat\extF80M_to_ui32_r_minMag(input_arg1 input_arg2)
@@ -773,7 +773,7 @@ number\float\softfloat\extF80M_to_ui32_r_minMag(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [extF80M_to_ui32_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui32_r_minMag.c&lang=ru#line-46) · [extF80M_to_ui32_r_minMag.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui32_r_minMag.c&lang=ru#line-55)
 
-Источник: [softfloat.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L283) · [extF80M_to_ui32_r_minMag.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_to_ui32_r_minMag.c#L46) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-283) · [Адаптер LMX: number.lm2:14669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14669) · [extF80M_to_ui32_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui32_r_minMag.c&lang=ru#line-46) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -785,7 +785,7 @@ number\float\softfloat\extF80M_to_ui32_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
 | `arg2` | `uint_fast8_t` | Режим округления для преобразования или операции округления. † |
 | `arg3` | `native_bool` | Указывает, должен ли неточный результат устанавливать флаг исключения неточности. † |
 
@@ -797,7 +797,7 @@ uint_fast64_t extF80M_to_ui64 ( const extFloat80_t * , uint_fast8_t , bool )
 
 **Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`extF80M_to_ui64`](../number.lm2#L14564):**
+**Форма вызова [`extF80M_to_ui64`](../number.lm2#L14803):**
 
 ```lm2
 number\float\softfloat\extF80M_to_ui64(input_arg1 input_arg2 input_arg3)
@@ -805,7 +805,7 @@ number\float\softfloat\extF80M_to_ui64(input_arg1 input_arg2 input_arg3)
 
 **Реализация C — варианты исходников:** [extF80M_to_ui64.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui64.c&lang=ru#line-47) · [extF80M_to_ui64.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui64.c&lang=ru#line-58)
 
-Источник: [softfloat.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L280) · [extF80M_to_ui64.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_to_ui64.c#L47) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-280) · [Адаптер LMX: number.lm2:14794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14794) · [extF80M_to_ui64.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui64.c&lang=ru#line-47) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -817,7 +817,7 @@ number\float\softfloat\extF80M_to_ui64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @extFloat80_t` | Первый числовой операнд или исходное значение преобразования. † |
 | `arg2` | `native_bool` | Указывает, должен ли неточный результат устанавливать флаг исключения неточности. † |
 
 **Тип результата LMX:** `uint_fast64_t`.
@@ -828,7 +828,7 @@ uint_fast64_t extF80M_to_ui64_r_minMag ( const extFloat80_t * , bool )
 
 **Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`extF80M_to_ui64_r_minMag`](../number.lm2#L14448):**
+**Форма вызова [`extF80M_to_ui64_r_minMag`](../number.lm2#L14687):**
 
 ```lm2
 number\float\softfloat\extF80M_to_ui64_r_minMag(input_arg1 input_arg2)
@@ -836,7 +836,7 @@ number\float\softfloat\extF80M_to_ui64_r_minMag(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [extF80M_to_ui64_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui64_r_minMag.c&lang=ru#line-46) · [extF80M_to_ui64_r_minMag.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui64_r_minMag.c&lang=ru#line-55)
 
-Источник: [softfloat.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L284) · [extF80M_to_ui64_r_minMag.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80M_to_ui64_r_minMag.c#L46) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-284) · [Адаптер LMX: number.lm2:14680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14680) · [extF80M_to_ui64_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui64_r_minMag.c&lang=ru#line-46) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -859,7 +859,7 @@ extFloat80_t extF80_add ( extFloat80_t , extFloat80_t )
 
 **Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`extF80_add`](../number.lm2#L12920):**
+**Форма вызова [`extF80_add`](../number.lm2#L13159):**
 
 ```lm2
 number\float\softfloat\extF80_add(input_arg1 input_arg2)
@@ -883,7 +883,7 @@ ReadExtF80Add:
 
 **Реализация C:** [extF80_add.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_add.c&lang=ru#line-43)
 
-Источник: [softfloat.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L265) · [extF80_add.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_add.c#L43)
+Источник: [softfloat.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-265) · [Адаптер LMX: number.lm2:13152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13152) · [extF80_add.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_add.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -906,7 +906,7 @@ extFloat80_t extF80_div ( extFloat80_t , extFloat80_t )
 
 **Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`extF80_div`](../number.lm2#L12926):**
+**Форма вызова [`extF80_div`](../number.lm2#L13165):**
 
 ```lm2
 number\float\softfloat\extF80_div(input_arg1 input_arg2)
@@ -914,7 +914,7 @@ number\float\softfloat\extF80_div(input_arg1 input_arg2)
 
 **Реализация C:** [extF80_div.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_div.c&lang=ru#line-44)
 
-Источник: [softfloat.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L268) · [extF80_div.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_div.c#L44)
+Источник: [softfloat.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-268) · [Адаптер LMX: number.lm2:13152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13152) · [extF80_div.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_div.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -937,7 +937,7 @@ bool extF80_eq ( extFloat80_t , extFloat80_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`extF80_eq`](../number.lm2#L12955):**
+**Форма вызова [`extF80_eq`](../number.lm2#L13194):**
 
 ```lm2
 number\float\softfloat\extF80_eq(input_arg1 input_arg2)
@@ -945,7 +945,7 @@ number\float\softfloat\extF80_eq(input_arg1 input_arg2)
 
 **Реализация C:** [extF80_eq.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_eq.c&lang=ru#line-44)
 
-Источник: [softfloat.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L271) · [extF80_eq.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_eq.c#L44)
+Источник: [softfloat.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-271) · [Адаптер LMX: number.lm2:13187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13187) · [extF80_eq.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_eq.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -968,7 +968,7 @@ bool extF80_eq_signaling ( extFloat80_t , extFloat80_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`extF80_eq_signaling`](../number.lm2#L12961):**
+**Форма вызова [`extF80_eq_signaling`](../number.lm2#L13200):**
 
 ```lm2
 number\float\softfloat\extF80_eq_signaling(input_arg1 input_arg2)
@@ -976,7 +976,7 @@ number\float\softfloat\extF80_eq_signaling(input_arg1 input_arg2)
 
 **Реализация C:** [extF80_eq_signaling.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_eq_signaling.c&lang=ru#line-43)
 
-Источник: [softfloat.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L274) · [extF80_eq_signaling.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_eq_signaling.c#L43)
+Источник: [softfloat.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-274) · [Адаптер LMX: number.lm2:13187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13187) · [extF80_eq_signaling.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_eq_signaling.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -998,7 +998,7 @@ bool extF80_isSignalingNaN ( extFloat80_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`extF80_isSignalingNaN`](../number.lm2#L13030):**
+**Форма вызова [`extF80_isSignalingNaN`](../number.lm2#L13269):**
 
 ```lm2
 number\float\softfloat\extF80_isSignalingNaN(input_arg1)
@@ -1020,7 +1020,7 @@ if: flag
 
 **Реализация C:** [extF80_isSignalingNaN.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_isSignalingNaN.c&lang=ru#line-43)
 
-Источник: [softfloat.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L277) · [extF80_isSignalingNaN.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_isSignalingNaN.c#L43)
+Источник: [softfloat.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-277) · [Адаптер LMX: number.lm2:13264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13264) · [extF80_isSignalingNaN.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_isSignalingNaN.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1043,7 +1043,7 @@ bool extF80_le ( extFloat80_t , extFloat80_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`extF80_le`](../number.lm2#L12967):**
+**Форма вызова [`extF80_le`](../number.lm2#L13206):**
 
 ```lm2
 number\float\softfloat\extF80_le(input_arg1 input_arg2)
@@ -1051,7 +1051,7 @@ number\float\softfloat\extF80_le(input_arg1 input_arg2)
 
 **Реализация C:** [extF80_le.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_le.c&lang=ru#line-44)
 
-Источник: [softfloat.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L272) · [extF80_le.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_le.c#L44)
+Источник: [softfloat.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-272) · [Адаптер LMX: number.lm2:13187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13187) · [extF80_le.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_le.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1074,7 +1074,7 @@ bool extF80_le_quiet ( extFloat80_t , extFloat80_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`extF80_le_quiet`](../number.lm2#L12973):**
+**Форма вызова [`extF80_le_quiet`](../number.lm2#L13212):**
 
 ```lm2
 number\float\softfloat\extF80_le_quiet(input_arg1 input_arg2)
@@ -1082,7 +1082,7 @@ number\float\softfloat\extF80_le_quiet(input_arg1 input_arg2)
 
 **Реализация C:** [extF80_le_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_le_quiet.c&lang=ru#line-44)
 
-Источник: [softfloat.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L275) · [extF80_le_quiet.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_le_quiet.c#L44)
+Источник: [softfloat.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-275) · [Адаптер LMX: number.lm2:13187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13187) · [extF80_le_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_le_quiet.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1105,7 +1105,7 @@ bool extF80_lt ( extFloat80_t , extFloat80_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`extF80_lt`](../number.lm2#L12979):**
+**Форма вызова [`extF80_lt`](../number.lm2#L13218):**
 
 ```lm2
 number\float\softfloat\extF80_lt(input_arg1 input_arg2)
@@ -1113,7 +1113,7 @@ number\float\softfloat\extF80_lt(input_arg1 input_arg2)
 
 **Реализация C:** [extF80_lt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_lt.c&lang=ru#line-44)
 
-Источник: [softfloat.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L273) · [extF80_lt.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_lt.c#L44)
+Источник: [softfloat.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-273) · [Адаптер LMX: number.lm2:13187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13187) · [extF80_lt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_lt.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1136,7 +1136,7 @@ bool extF80_lt_quiet ( extFloat80_t , extFloat80_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`extF80_lt_quiet`](../number.lm2#L12985):**
+**Форма вызова [`extF80_lt_quiet`](../number.lm2#L13224):**
 
 ```lm2
 number\float\softfloat\extF80_lt_quiet(input_arg1 input_arg2)
@@ -1144,7 +1144,7 @@ number\float\softfloat\extF80_lt_quiet(input_arg1 input_arg2)
 
 **Реализация C:** [extF80_lt_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_lt_quiet.c&lang=ru#line-44)
 
-Источник: [softfloat.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L276) · [extF80_lt_quiet.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_lt_quiet.c#L44)
+Источник: [softfloat.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-276) · [Адаптер LMX: number.lm2:13187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13187) · [extF80_lt_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_lt_quiet.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1167,7 +1167,7 @@ extFloat80_t extF80_mul ( extFloat80_t , extFloat80_t )
 
 **Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`extF80_mul`](../number.lm2#L12932):**
+**Форма вызова [`extF80_mul`](../number.lm2#L13171):**
 
 ```lm2
 number\float\softfloat\extF80_mul(input_arg1 input_arg2)
@@ -1175,7 +1175,7 @@ number\float\softfloat\extF80_mul(input_arg1 input_arg2)
 
 **Реализация C:** [extF80_mul.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_mul.c&lang=ru#line-44)
 
-Источник: [softfloat.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L267) · [extF80_mul.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_mul.c#L44)
+Источник: [softfloat.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-267) · [Адаптер LMX: number.lm2:13152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13152) · [extF80_mul.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_mul.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1198,7 +1198,7 @@ extFloat80_t extF80_rem ( extFloat80_t , extFloat80_t )
 
 **Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`extF80_rem`](../number.lm2#L12938):**
+**Форма вызова [`extF80_rem`](../number.lm2#L13177):**
 
 ```lm2
 number\float\softfloat\extF80_rem(input_arg1 input_arg2)
@@ -1206,7 +1206,7 @@ number\float\softfloat\extF80_rem(input_arg1 input_arg2)
 
 **Реализация C:** [extF80_rem.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_rem.c&lang=ru#line-44)
 
-Источник: [softfloat.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L269) · [extF80_rem.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_rem.c#L44)
+Источник: [softfloat.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-269) · [Адаптер LMX: number.lm2:13152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13152) · [extF80_rem.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_rem.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1230,7 +1230,7 @@ extFloat80_t extF80_roundToInt ( extFloat80_t , uint_fast8_t , bool )
 
 **Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`extF80_roundToInt`](../number.lm2#L13797):**
+**Форма вызова [`extF80_roundToInt`](../number.lm2#L14036):**
 
 ```lm2
 number\float\softfloat\extF80_roundToInt(input_arg1 input_arg2 input_arg3)
@@ -1238,7 +1238,7 @@ number\float\softfloat\extF80_roundToInt(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [extF80_roundToInt.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_roundToInt.c&lang=ru#line-45)
 
-Источник: [softfloat.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L264) · [extF80_roundToInt.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_roundToInt.c#L45) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-264) · [Адаптер LMX: number.lm2:14027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14027) · [extF80_roundToInt.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_roundToInt.c&lang=ru#line-45) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Числовые преобразования в C: по теме](https://devdocs.io/c/language/conversion) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1260,7 +1260,7 @@ extFloat80_t extF80_sqrt ( extFloat80_t )
 
 **Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`extF80_sqrt`](../number.lm2#L12909):**
+**Форма вызова [`extF80_sqrt`](../number.lm2#L13148):**
 
 ```lm2
 number\float\softfloat\extF80_sqrt(input_arg1)
@@ -1268,7 +1268,7 @@ number\float\softfloat\extF80_sqrt(input_arg1)
 
 **Реализация C:** [extF80_sqrt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_sqrt.c&lang=ru#line-44)
 
-Источник: [softfloat.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L270) · [extF80_sqrt.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_sqrt.c#L44)
+Источник: [softfloat.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-270) · [Адаптер LMX: number.lm2:13143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13143) · [extF80_sqrt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_sqrt.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: sqrt (связанная операция C)](https://devdocs.io/c/numeric/math/sqrt) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1291,7 +1291,7 @@ extFloat80_t extF80_sub ( extFloat80_t , extFloat80_t )
 
 **Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`extF80_sub`](../number.lm2#L12944):**
+**Форма вызова [`extF80_sub`](../number.lm2#L13183):**
 
 ```lm2
 number\float\softfloat\extF80_sub(input_arg1 input_arg2)
@@ -1299,7 +1299,7 @@ number\float\softfloat\extF80_sub(input_arg1 input_arg2)
 
 **Реализация C:** [extF80_sub.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_sub.c&lang=ru#line-43)
 
-Источник: [softfloat.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L266) · [extF80_sub.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_sub.c#L43)
+Источник: [softfloat.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-266) · [Адаптер LMX: number.lm2:13152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13152) · [extF80_sub.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_sub.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1321,7 +1321,7 @@ float128_t extF80_to_f128 ( extFloat80_t )
 
 **Нативный результат:** `float128_t`.
 
-**Форма вызова [`extF80_to_f128`](../number.lm2#L12994):**
+**Форма вызова [`extF80_to_f128`](../number.lm2#L13233):**
 
 ```lm2
 number\float\softfloat\extF80_to_f128(input_arg1)
@@ -1329,7 +1329,7 @@ number\float\softfloat\extF80_to_f128(input_arg1)
 
 **Реализация C:** [extF80_to_f128.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_f128.c&lang=ru#line-44)
 
-Источник: [softfloat.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L263) · [extF80_to_f128.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_to_f128.c#L44)
+Источник: [softfloat.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-263) · [Адаптер LMX: number.lm2:13228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13228) · [extF80_to_f128.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_f128.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1351,7 +1351,7 @@ float16_t extF80_to_f16 ( extFloat80_t )
 
 **Нативный результат:** `float16_t`.
 
-**Форма вызова [`extF80_to_f16`](../number.lm2#L13003):**
+**Форма вызова [`extF80_to_f16`](../number.lm2#L13242):**
 
 ```lm2
 number\float\softfloat\extF80_to_f16(input_arg1)
@@ -1374,7 +1374,7 @@ ReadExtF80ToF16:
 
 **Реализация C:** [extF80_to_f16.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_f16.c&lang=ru#line-44)
 
-Источник: [softfloat.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L260) · [extF80_to_f16.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_to_f16.c#L44)
+Источник: [softfloat.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-260) · [Адаптер LMX: number.lm2:13237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13237) · [extF80_to_f16.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_f16.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1396,7 +1396,7 @@ float32_t extF80_to_f32 ( extFloat80_t )
 
 **Нативный результат:** `float32_t`.
 
-**Форма вызова [`extF80_to_f32`](../number.lm2#L13012):**
+**Форма вызова [`extF80_to_f32`](../number.lm2#L13251):**
 
 ```lm2
 number\float\softfloat\extF80_to_f32(input_arg1)
@@ -1404,7 +1404,7 @@ number\float\softfloat\extF80_to_f32(input_arg1)
 
 **Реализация C:** [extF80_to_f32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_f32.c&lang=ru#line-44)
 
-Источник: [softfloat.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L261) · [extF80_to_f32.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_to_f32.c#L44)
+Источник: [softfloat.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-261) · [Адаптер LMX: number.lm2:13246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13246) · [extF80_to_f32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_f32.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1426,7 +1426,7 @@ float64_t extF80_to_f64 ( extFloat80_t )
 
 **Нативный результат:** `float64_t`.
 
-**Форма вызова [`extF80_to_f64`](../number.lm2#L13021):**
+**Форма вызова [`extF80_to_f64`](../number.lm2#L13260):**
 
 ```lm2
 number\float\softfloat\extF80_to_f64(input_arg1)
@@ -1434,7 +1434,7 @@ number\float\softfloat\extF80_to_f64(input_arg1)
 
 **Реализация C:** [extF80_to_f64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_f64.c&lang=ru#line-44)
 
-Источник: [softfloat.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L262) · [extF80_to_f64.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_to_f64.c#L44)
+Источник: [softfloat.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-262) · [Адаптер LMX: number.lm2:13255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13255) · [extF80_to_f64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_f64.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1458,7 +1458,7 @@ int_fast32_t extF80_to_i32 ( extFloat80_t , uint_fast8_t , bool )
 
 **Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`extF80_to_i32`](../number.lm2#L13810):**
+**Форма вызова [`extF80_to_i32`](../number.lm2#L14049):**
 
 ```lm2
 number\float\softfloat\extF80_to_i32(input_arg1 input_arg2 input_arg3)
@@ -1466,7 +1466,7 @@ number\float\softfloat\extF80_to_i32(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [extF80_to_i32.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_i32.c&lang=ru#line-45)
 
-Источник: [softfloat.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L254) · [extF80_to_i32.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_to_i32.c#L45) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-254) · [Адаптер LMX: number.lm2:14040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14040) · [extF80_to_i32.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_i32.c&lang=ru#line-45) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1489,7 +1489,7 @@ int_fast32_t extF80_to_i32_r_minMag ( extFloat80_t , bool )
 
 **Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`extF80_to_i32_r_minMag`](../number.lm2#L13750):**
+**Форма вызова [`extF80_to_i32_r_minMag`](../number.lm2#L13989):**
 
 ```lm2
 number\float\softfloat\extF80_to_i32_r_minMag(input_arg1 input_arg2)
@@ -1497,7 +1497,7 @@ number\float\softfloat\extF80_to_i32_r_minMag(input_arg1 input_arg2)
 
 **Реализация C:** [extF80_to_i32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_i32_r_minMag.c&lang=ru#line-44)
 
-Источник: [softfloat.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L258) · [extF80_to_i32_r_minMag.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_to_i32_r_minMag.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-258) · [Адаптер LMX: number.lm2:13982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13982) · [extF80_to_i32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_i32_r_minMag.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1521,7 +1521,7 @@ int_fast64_t extF80_to_i64 ( extFloat80_t , uint_fast8_t , bool )
 
 **Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`extF80_to_i64`](../number.lm2#L13823):**
+**Форма вызова [`extF80_to_i64`](../number.lm2#L14062):**
 
 ```lm2
 number\float\softfloat\extF80_to_i64(input_arg1 input_arg2 input_arg3)
@@ -1529,7 +1529,7 @@ number\float\softfloat\extF80_to_i64(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [extF80_to_i64.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_i64.c&lang=ru#line-45)
 
-Источник: [softfloat.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L255) · [extF80_to_i64.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_to_i64.c#L45) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-255) · [Адаптер LMX: number.lm2:14053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14053) · [extF80_to_i64.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_i64.c&lang=ru#line-45) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1552,7 +1552,7 @@ int_fast64_t extF80_to_i64_r_minMag ( extFloat80_t , bool )
 
 **Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`extF80_to_i64_r_minMag`](../number.lm2#L13761):**
+**Форма вызова [`extF80_to_i64_r_minMag`](../number.lm2#L14000):**
 
 ```lm2
 number\float\softfloat\extF80_to_i64_r_minMag(input_arg1 input_arg2)
@@ -1560,7 +1560,7 @@ number\float\softfloat\extF80_to_i64_r_minMag(input_arg1 input_arg2)
 
 **Реализация C:** [extF80_to_i64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_i64_r_minMag.c&lang=ru#line-44)
 
-Источник: [softfloat.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L259) · [extF80_to_i64_r_minMag.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_to_i64_r_minMag.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-259) · [Адаптер LMX: number.lm2:13993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13993) · [extF80_to_i64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_i64_r_minMag.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1584,7 +1584,7 @@ uint_fast32_t extF80_to_ui32 ( extFloat80_t , uint_fast8_t , bool )
 
 **Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`extF80_to_ui32`](../number.lm2#L13836):**
+**Форма вызова [`extF80_to_ui32`](../number.lm2#L14075):**
 
 ```lm2
 number\float\softfloat\extF80_to_ui32(input_arg1 input_arg2 input_arg3)
@@ -1592,7 +1592,7 @@ number\float\softfloat\extF80_to_ui32(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [extF80_to_ui32.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_ui32.c&lang=ru#line-45)
 
-Источник: [softfloat.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L252) · [extF80_to_ui32.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_to_ui32.c#L45) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-252) · [Адаптер LMX: number.lm2:14066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14066) · [extF80_to_ui32.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_ui32.c&lang=ru#line-45) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1615,7 +1615,7 @@ uint_fast32_t extF80_to_ui32_r_minMag ( extFloat80_t , bool )
 
 **Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`extF80_to_ui32_r_minMag`](../number.lm2#L13772):**
+**Форма вызова [`extF80_to_ui32_r_minMag`](../number.lm2#L14011):**
 
 ```lm2
 number\float\softfloat\extF80_to_ui32_r_minMag(input_arg1 input_arg2)
@@ -1623,7 +1623,7 @@ number\float\softfloat\extF80_to_ui32_r_minMag(input_arg1 input_arg2)
 
 **Реализация C:** [extF80_to_ui32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_ui32_r_minMag.c&lang=ru#line-44)
 
-Источник: [softfloat.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L256) · [extF80_to_ui32_r_minMag.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_to_ui32_r_minMag.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-256) · [Адаптер LMX: number.lm2:14004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14004) · [extF80_to_ui32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_ui32_r_minMag.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1647,7 +1647,7 @@ uint_fast64_t extF80_to_ui64 ( extFloat80_t , uint_fast8_t , bool )
 
 **Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`extF80_to_ui64`](../number.lm2#L13849):**
+**Форма вызова [`extF80_to_ui64`](../number.lm2#L14088):**
 
 ```lm2
 number\float\softfloat\extF80_to_ui64(input_arg1 input_arg2 input_arg3)
@@ -1655,7 +1655,7 @@ number\float\softfloat\extF80_to_ui64(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [extF80_to_ui64.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_ui64.c&lang=ru#line-45)
 
-Источник: [softfloat.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L253) · [extF80_to_ui64.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_to_ui64.c#L45) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-253) · [Адаптер LMX: number.lm2:14079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14079) · [extF80_to_ui64.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_ui64.c&lang=ru#line-45) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1678,7 +1678,7 @@ uint_fast64_t extF80_to_ui64_r_minMag ( extFloat80_t , bool )
 
 **Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`extF80_to_ui64_r_minMag`](../number.lm2#L13783):**
+**Форма вызова [`extF80_to_ui64_r_minMag`](../number.lm2#L14022):**
 
 ```lm2
 number\float\softfloat\extF80_to_ui64_r_minMag(input_arg1 input_arg2)
@@ -1686,7 +1686,7 @@ number\float\softfloat\extF80_to_ui64_r_minMag(input_arg1 input_arg2)
 
 **Реализация C:** [extF80_to_ui64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_ui64_r_minMag.c&lang=ru#line-44)
 
-Источник: [softfloat.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L257) · [extF80_to_ui64_r_minMag.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/extF80_to_ui64_r_minMag.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-257) · [Адаптер LMX: number.lm2:14015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14015) · [extF80_to_ui64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_ui64_r_minMag.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1698,8 +1698,8 @@ number\float\softfloat\extF80_to_ui64_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
 | `arg3` | `@float128_t` | Место для полученного значения с плавающей точкой. † |
 
 ```c
@@ -1708,7 +1708,7 @@ void f128M_add ( const float128_t * , const float128_t * , float128_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`f128M_add`](../number.lm2#L14652):**
+**Форма вызова [`f128M_add`](../number.lm2#L14891):**
 
 ```lm2
 number\float\softfloat\f128M_add(input_arg1 input_arg2 input_arg3)
@@ -1716,7 +1716,7 @@ number\float\softfloat\f128M_add(input_arg1 input_arg2 input_arg3)
 
 **Реализация C — варианты исходников:** [f128M_add.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_add.c&lang=ru#line-46) · [f128M_add.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_add.c&lang=ru#line-84)
 
-Источник: [softfloat.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L353) · [f128M_add.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_add.c#L46)
+Источник: [softfloat.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-353) · [Адаптер LMX: number.lm2:14883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14883) · [f128M_add.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_add.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1728,8 +1728,8 @@ number\float\softfloat\f128M_add(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
 | `arg3` | `@float128_t` | Место для полученного значения с плавающей точкой. † |
 
 ```c
@@ -1738,7 +1738,7 @@ void f128M_div ( const float128_t * , const float128_t * , float128_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`f128M_div`](../number.lm2#L14659):**
+**Форма вызова [`f128M_div`](../number.lm2#L14898):**
 
 ```lm2
 number\float\softfloat\f128M_div(input_arg1 input_arg2 input_arg3)
@@ -1746,7 +1746,7 @@ number\float\softfloat\f128M_div(input_arg1 input_arg2 input_arg3)
 
 **Реализация C — варианты исходников:** [f128M_div.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_div.c&lang=ru#line-47) · [f128M_div.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_div.c&lang=ru#line-57)
 
-Источник: [softfloat.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L360) · [f128M_div.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_div.c#L47)
+Источник: [softfloat.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-360) · [Адаптер LMX: number.lm2:14883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14883) · [f128M_div.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_div.c&lang=ru#line-47)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1758,8 +1758,8 @@ number\float\softfloat\f128M_div(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1769,7 +1769,7 @@ bool f128M_eq ( const float128_t * , const float128_t * )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f128M_eq`](../number.lm2#L14904):**
+**Форма вызова [`f128M_eq`](../number.lm2#L15143):**
 
 ```lm2
 number\float\softfloat\f128M_eq(input_arg1 input_arg2)
@@ -1777,7 +1777,7 @@ number\float\softfloat\f128M_eq(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [f128M_eq.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_eq.c&lang=ru#line-46) · [f128M_eq.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_eq.c&lang=ru#line-55)
 
-Источник: [softfloat.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L363) · [f128M_eq.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_eq.c#L46)
+Источник: [softfloat.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-363) · [Адаптер LMX: number.lm2:15136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15136) · [f128M_eq.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_eq.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1789,8 +1789,8 @@ number\float\softfloat\f128M_eq(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1800,7 +1800,7 @@ bool f128M_eq_signaling ( const float128_t * , const float128_t * )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f128M_eq_signaling`](../number.lm2#L14910):**
+**Форма вызова [`f128M_eq_signaling`](../number.lm2#L15149):**
 
 ```lm2
 number\float\softfloat\f128M_eq_signaling(input_arg1 input_arg2)
@@ -1808,7 +1808,7 @@ number\float\softfloat\f128M_eq_signaling(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [f128M_eq_signaling.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_eq_signaling.c&lang=ru#line-46) · [f128M_eq_signaling.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_eq_signaling.c&lang=ru#line-55)
 
-Источник: [softfloat.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L366) · [f128M_eq_signaling.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_eq_signaling.c#L46)
+Источник: [softfloat.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-366) · [Адаптер LMX: number.lm2:15136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15136) · [f128M_eq_signaling.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_eq_signaling.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1820,7 +1820,7 @@ number\float\softfloat\f128M_eq_signaling(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1830,7 +1830,7 @@ bool f128M_isSignalingNaN ( const float128_t * )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f128M_isSignalingNaN`](../number.lm2#L14970):**
+**Форма вызова [`f128M_isSignalingNaN`](../number.lm2#L15209):**
 
 ```lm2
 number\float\softfloat\f128M_isSignalingNaN(input_arg1)
@@ -1838,7 +1838,7 @@ number\float\softfloat\f128M_isSignalingNaN(input_arg1)
 
 **Реализация C:** [f128M_isSignalingNaN.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2F8086-SSE%2Ff128M_isSignalingNaN.c&lang=ru#line-45)
 
-Источник: [softfloat.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L369) · [f128M_isSignalingNaN.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/8086-SSE/f128M_isSignalingNaN.c#L45)
+Источник: [softfloat.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-369) · [Адаптер LMX: number.lm2:15204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15204) · [f128M_isSignalingNaN.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2F8086-SSE%2Ff128M_isSignalingNaN.c&lang=ru#line-45)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1850,8 +1850,8 @@ number\float\softfloat\f128M_isSignalingNaN(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1861,7 +1861,7 @@ bool f128M_le ( const float128_t * , const float128_t * )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f128M_le`](../number.lm2#L14916):**
+**Форма вызова [`f128M_le`](../number.lm2#L15155):**
 
 ```lm2
 number\float\softfloat\f128M_le(input_arg1 input_arg2)
@@ -1869,7 +1869,7 @@ number\float\softfloat\f128M_le(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [f128M_le.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_le.c&lang=ru#line-45) · [f128M_le.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_le.c&lang=ru#line-54)
 
-Источник: [softfloat.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L364) · [f128M_le.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_le.c#L45)
+Источник: [softfloat.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-364) · [Адаптер LMX: number.lm2:15136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15136) · [f128M_le.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_le.c&lang=ru#line-45)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1881,8 +1881,8 @@ number\float\softfloat\f128M_le(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1892,7 +1892,7 @@ bool f128M_le_quiet ( const float128_t * , const float128_t * )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f128M_le_quiet`](../number.lm2#L14922):**
+**Форма вызова [`f128M_le_quiet`](../number.lm2#L15161):**
 
 ```lm2
 number\float\softfloat\f128M_le_quiet(input_arg1 input_arg2)
@@ -1900,7 +1900,7 @@ number\float\softfloat\f128M_le_quiet(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [f128M_le_quiet.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_le_quiet.c&lang=ru#line-46) · [f128M_le_quiet.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_le_quiet.c&lang=ru#line-55)
 
-Источник: [softfloat.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L367) · [f128M_le_quiet.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_le_quiet.c#L46)
+Источник: [softfloat.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-367) · [Адаптер LMX: number.lm2:15136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15136) · [f128M_le_quiet.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_le_quiet.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1912,8 +1912,8 @@ number\float\softfloat\f128M_le_quiet(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1923,7 +1923,7 @@ bool f128M_lt ( const float128_t * , const float128_t * )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f128M_lt`](../number.lm2#L14928):**
+**Форма вызова [`f128M_lt`](../number.lm2#L15167):**
 
 ```lm2
 number\float\softfloat\f128M_lt(input_arg1 input_arg2)
@@ -1931,7 +1931,7 @@ number\float\softfloat\f128M_lt(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [f128M_lt.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_lt.c&lang=ru#line-45) · [f128M_lt.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_lt.c&lang=ru#line-54)
 
-Источник: [softfloat.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L365) · [f128M_lt.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_lt.c#L45)
+Источник: [softfloat.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-365) · [Адаптер LMX: number.lm2:15136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15136) · [f128M_lt.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_lt.c&lang=ru#line-45)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1943,8 +1943,8 @@ number\float\softfloat\f128M_lt(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -1954,7 +1954,7 @@ bool f128M_lt_quiet ( const float128_t * , const float128_t * )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f128M_lt_quiet`](../number.lm2#L14934):**
+**Форма вызова [`f128M_lt_quiet`](../number.lm2#L15173):**
 
 ```lm2
 number\float\softfloat\f128M_lt_quiet(input_arg1 input_arg2)
@@ -1962,7 +1962,7 @@ number\float\softfloat\f128M_lt_quiet(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [f128M_lt_quiet.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_lt_quiet.c&lang=ru#line-46) · [f128M_lt_quiet.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_lt_quiet.c&lang=ru#line-55)
 
-Источник: [softfloat.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L368) · [f128M_lt_quiet.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_lt_quiet.c#L46)
+Источник: [softfloat.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-368) · [Адаптер LMX: number.lm2:15136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15136) · [f128M_lt_quiet.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_lt_quiet.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -1974,8 +1974,8 @@ number\float\softfloat\f128M_lt_quiet(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
 | `arg3` | `@float128_t` | Место для полученного значения с плавающей точкой. † |
 
 ```c
@@ -1984,7 +1984,7 @@ void f128M_mul ( const float128_t * , const float128_t * , float128_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`f128M_mul`](../number.lm2#L14666):**
+**Форма вызова [`f128M_mul`](../number.lm2#L14905):**
 
 ```lm2
 number\float\softfloat\f128M_mul(input_arg1 input_arg2 input_arg3)
@@ -1992,7 +1992,7 @@ number\float\softfloat\f128M_mul(input_arg1 input_arg2 input_arg3)
 
 **Реализация C — варианты исходников:** [f128M_mul.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_mul.c&lang=ru#line-47) · [f128M_mul.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_mul.c&lang=ru#line-57)
 
-Источник: [softfloat.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L355) · [f128M_mul.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_mul.c#L47)
+Источник: [softfloat.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-355) · [Адаптер LMX: number.lm2:14883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14883) · [f128M_mul.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_mul.c&lang=ru#line-47)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2004,9 +2004,9 @@ number\float\softfloat\f128M_mul(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
-| `arg3` | `@const_float128_t` | Слагаемое объединённой операции умножения и сложения. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg3` | `const: @float128_t` | Слагаемое объединённой операции умножения и сложения. † |
 | `arg4` | `@float128_t` | Место для полученного значения с плавающей точкой. † |
 
 ```c
@@ -2015,7 +2015,7 @@ void f128M_mulAdd ( const float128_t * , const float128_t * , const float128_t *
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`f128M_mulAdd`](../number.lm2#L14639):**
+**Форма вызова [`f128M_mulAdd`](../number.lm2#L14878):**
 
 ```lm2
 number\float\softfloat\f128M_mulAdd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2023,7 +2023,7 @@ number\float\softfloat\f128M_mulAdd(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **Реализация C — варианты исходников:** [f128M_mulAdd.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_mulAdd.c&lang=ru#line-45) · [f128M_mulAdd.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_mulAdd.c&lang=ru#line-73)
 
-Источник: [softfloat.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L357) · [f128M_mulAdd.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_mulAdd.c#L45)
+Источник: [softfloat.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-357) · [Адаптер LMX: number.lm2:14868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14868) · [f128M_mulAdd.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_mulAdd.c&lang=ru#line-45)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2035,8 +2035,8 @@ number\float\softfloat\f128M_mulAdd(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
 | `arg3` | `@float128_t` | Место для полученного значения с плавающей точкой. † |
 
 ```c
@@ -2045,7 +2045,7 @@ void f128M_rem ( const float128_t * , const float128_t * , float128_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`f128M_rem`](../number.lm2#L14673):**
+**Форма вызова [`f128M_rem`](../number.lm2#L14912):**
 
 ```lm2
 number\float\softfloat\f128M_rem(input_arg1 input_arg2 input_arg3)
@@ -2053,7 +2053,7 @@ number\float\softfloat\f128M_rem(input_arg1 input_arg2 input_arg3)
 
 **Реализация C — варианты исходников:** [f128M_rem.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_rem.c&lang=ru#line-47) · [f128M_rem.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_rem.c&lang=ru#line-57)
 
-Источник: [softfloat.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L361) · [f128M_rem.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_rem.c#L47)
+Источник: [softfloat.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-361) · [Адаптер LMX: number.lm2:14883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14883) · [f128M_rem.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_rem.c&lang=ru#line-47)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2065,7 +2065,7 @@ number\float\softfloat\f128M_rem(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
 | `arg2` | `uint_fast8_t` | Режим округления для преобразования или операции округления. † |
 | `arg3` | `native_bool` | Указывает, должен ли неточный результат устанавливать флаг исключения неточности. † |
 | `arg4` | `@float128_t` | Место для полученного значения с плавающей точкой. † |
@@ -2076,7 +2076,7 @@ void f128M_roundToInt ( const float128_t * , uint_fast8_t , bool , float128_t * 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`f128M_roundToInt`](../number.lm2#L14770):**
+**Форма вызова [`f128M_roundToInt`](../number.lm2#L15009):**
 
 ```lm2
 number\float\softfloat\f128M_roundToInt(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2084,7 +2084,7 @@ number\float\softfloat\f128M_roundToInt(input_arg1 input_arg2 input_arg3 input_a
 
 **Реализация C — варианты исходников:** [f128M_roundToInt.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_roundToInt.c&lang=ru#line-47) · [f128M_roundToInt.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_roundToInt.c&lang=ru#line-62)
 
-Источник: [softfloat.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L352) · [f128M_roundToInt.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_roundToInt.c#L47) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-352) · [Адаптер LMX: number.lm2:14999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14999) · [f128M_roundToInt.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_roundToInt.c&lang=ru#line-47) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Числовые преобразования в C: по теме](https://devdocs.io/c/language/conversion) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2096,7 +2096,7 @@ number\float\softfloat\f128M_roundToInt(input_arg1 input_arg2 input_arg3 input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
 | `arg2` | `@float128_t` | Место для полученного значения с плавающей точкой. † |
 
 ```c
@@ -2105,7 +2105,7 @@ void f128M_sqrt ( const float128_t * , float128_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`f128M_sqrt`](../number.lm2#L14702):**
+**Форма вызова [`f128M_sqrt`](../number.lm2#L14941):**
 
 ```lm2
 number\float\softfloat\f128M_sqrt(input_arg1 input_arg2)
@@ -2113,7 +2113,7 @@ number\float\softfloat\f128M_sqrt(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [f128M_sqrt.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_sqrt.c&lang=ru#line-46) · [f128M_sqrt.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_sqrt.c&lang=ru#line-55)
 
-Источник: [softfloat.h:362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L362) · [f128M_sqrt.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_sqrt.c#L46)
+Источник: [softfloat.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-362) · [Адаптер LMX: number.lm2:14935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14935) · [f128M_sqrt.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_sqrt.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: sqrt (связанная операция C)](https://devdocs.io/c/numeric/math/sqrt) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2125,8 +2125,8 @@ number\float\softfloat\f128M_sqrt(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
-| `arg2` | `@const_float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg2` | `const: @float128_t` | Второй числовой операнд арифметической операции или сравнения. † |
 | `arg3` | `@float128_t` | Место для полученного значения с плавающей точкой. † |
 
 ```c
@@ -2135,7 +2135,7 @@ void f128M_sub ( const float128_t * , const float128_t * , float128_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`f128M_sub`](../number.lm2#L14680):**
+**Форма вызова [`f128M_sub`](../number.lm2#L14919):**
 
 ```lm2
 number\float\softfloat\f128M_sub(input_arg1 input_arg2 input_arg3)
@@ -2143,7 +2143,7 @@ number\float\softfloat\f128M_sub(input_arg1 input_arg2 input_arg3)
 
 **Реализация C — варианты исходников:** [f128M_sub.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_sub.c&lang=ru#line-46) · [f128M_sub.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_sub.c&lang=ru#line-84)
 
-Источник: [softfloat.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L354) · [f128M_sub.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_sub.c#L46)
+Источник: [softfloat.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-354) · [Адаптер LMX: number.lm2:14883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14883) · [f128M_sub.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_sub.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2155,7 +2155,7 @@ number\float\softfloat\f128M_sub(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
 | `arg2` | `@extFloat80_t` | Место для полученного значения с плавающей точкой. † |
 
 ```c
@@ -2164,7 +2164,7 @@ void f128M_to_extF80M ( const float128_t * , extFloat80_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`f128M_to_extF80M`](../number.lm2#L14691):**
+**Форма вызова [`f128M_to_extF80M`](../number.lm2#L14930):**
 
 ```lm2
 number\float\softfloat\f128M_to_extF80M(input_arg1 input_arg2)
@@ -2172,7 +2172,7 @@ number\float\softfloat\f128M_to_extF80M(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [f128M_to_extF80M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_extF80M.c&lang=ru#line-46) · [f128M_to_extF80M.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_extF80M.c&lang=ru#line-55)
 
-Источник: [softfloat.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L351) · [f128M_to_extF80M.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_to_extF80M.c#L46)
+Источник: [softfloat.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-351) · [Адаптер LMX: number.lm2:14924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14924) · [f128M_to_extF80M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_extF80M.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2184,7 +2184,7 @@ number\float\softfloat\f128M_to_extF80M(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
 
 **Тип результата LMX:** `float16_t`.
 
@@ -2194,7 +2194,7 @@ float16_t f128M_to_f16 ( const float128_t * )
 
 **Нативный результат:** `float16_t`.
 
-**Форма вызова [`f128M_to_f16`](../number.lm2#L14943):**
+**Форма вызова [`f128M_to_f16`](../number.lm2#L15182):**
 
 ```lm2
 number\float\softfloat\f128M_to_f16(input_arg1)
@@ -2202,7 +2202,7 @@ number\float\softfloat\f128M_to_f16(input_arg1)
 
 **Реализация C — варианты исходников:** [f128M_to_f16.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_f16.c&lang=ru#line-46) · [f128M_to_f16.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_f16.c&lang=ru#line-55)
 
-Источник: [softfloat.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L348) · [f128M_to_f16.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_to_f16.c#L46)
+Источник: [softfloat.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-348) · [Адаптер LMX: number.lm2:15177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15177) · [f128M_to_f16.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_f16.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2214,7 +2214,7 @@ number\float\softfloat\f128M_to_f16(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
 
 **Тип результата LMX:** `float32_t`.
 
@@ -2224,7 +2224,7 @@ float32_t f128M_to_f32 ( const float128_t * )
 
 **Нативный результат:** `float32_t`.
 
-**Форма вызова [`f128M_to_f32`](../number.lm2#L14952):**
+**Форма вызова [`f128M_to_f32`](../number.lm2#L15191):**
 
 ```lm2
 number\float\softfloat\f128M_to_f32(input_arg1)
@@ -2232,7 +2232,7 @@ number\float\softfloat\f128M_to_f32(input_arg1)
 
 **Реализация C — варианты исходников:** [f128M_to_f32.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_f32.c&lang=ru#line-46) · [f128M_to_f32.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_f32.c&lang=ru#line-55)
 
-Источник: [softfloat.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L349) · [f128M_to_f32.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_to_f32.c#L46)
+Источник: [softfloat.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-349) · [Адаптер LMX: number.lm2:15186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15186) · [f128M_to_f32.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_f32.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2244,7 +2244,7 @@ number\float\softfloat\f128M_to_f32(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
 
 **Тип результата LMX:** `float64_t`.
 
@@ -2254,7 +2254,7 @@ float64_t f128M_to_f64 ( const float128_t * )
 
 **Нативный результат:** `float64_t`.
 
-**Форма вызова [`f128M_to_f64`](../number.lm2#L14961):**
+**Форма вызова [`f128M_to_f64`](../number.lm2#L15200):**
 
 ```lm2
 number\float\softfloat\f128M_to_f64(input_arg1)
@@ -2262,7 +2262,7 @@ number\float\softfloat\f128M_to_f64(input_arg1)
 
 **Реализация C — варианты исходников:** [f128M_to_f64.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_f64.c&lang=ru#line-46) · [f128M_to_f64.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_f64.c&lang=ru#line-55)
 
-Источник: [softfloat.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L350) · [f128M_to_f64.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_to_f64.c#L46)
+Источник: [softfloat.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-350) · [Адаптер LMX: number.lm2:15195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15195) · [f128M_to_f64.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_f64.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2274,7 +2274,7 @@ number\float\softfloat\f128M_to_f64(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
 | `arg2` | `uint_fast8_t` | Режим округления для преобразования или операции округления. † |
 | `arg3` | `native_bool` | Указывает, должен ли неточный результат устанавливать флаг исключения неточности. † |
 
@@ -2286,7 +2286,7 @@ int_fast32_t f128M_to_i32 ( const float128_t * , uint_fast8_t , bool )
 
 **Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`f128M_to_i32`](../number.lm2#L14716):**
+**Форма вызова [`f128M_to_i32`](../number.lm2#L14955):**
 
 ```lm2
 number\float\softfloat\f128M_to_i32(input_arg1 input_arg2 input_arg3)
@@ -2294,7 +2294,7 @@ number\float\softfloat\f128M_to_i32(input_arg1 input_arg2 input_arg3)
 
 **Реализация C — варианты исходников:** [f128M_to_i32.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i32.c&lang=ru#line-47) · [f128M_to_i32.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i32.c&lang=ru#line-57)
 
-Источник: [softfloat.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L342) · [f128M_to_i32.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_to_i32.c#L47) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-342) · [Адаптер LMX: number.lm2:14946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14946) · [f128M_to_i32.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i32.c&lang=ru#line-47) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2306,7 +2306,7 @@ number\float\softfloat\f128M_to_i32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
 | `arg2` | `native_bool` | Указывает, должен ли неточный результат устанавливать флаг исключения неточности. † |
 
 **Тип результата LMX:** `int_fast32_t`.
@@ -2317,7 +2317,7 @@ int_fast32_t f128M_to_i32_r_minMag ( const float128_t * , bool )
 
 **Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`f128M_to_i32_r_minMag`](../number.lm2#L14591):**
+**Форма вызова [`f128M_to_i32_r_minMag`](../number.lm2#L14830):**
 
 ```lm2
 number\float\softfloat\f128M_to_i32_r_minMag(input_arg1 input_arg2)
@@ -2325,7 +2325,7 @@ number\float\softfloat\f128M_to_i32_r_minMag(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [f128M_to_i32_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i32_r_minMag.c&lang=ru#line-46) · [f128M_to_i32_r_minMag.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i32_r_minMag.c&lang=ru#line-55)
 
-Источник: [softfloat.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L346) · [f128M_to_i32_r_minMag.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_to_i32_r_minMag.c#L46) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-346) · [Адаптер LMX: number.lm2:14823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14823) · [f128M_to_i32_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i32_r_minMag.c&lang=ru#line-46) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2337,7 +2337,7 @@ number\float\softfloat\f128M_to_i32_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
 | `arg2` | `uint_fast8_t` | Режим округления для преобразования или операции округления. † |
 | `arg3` | `native_bool` | Указывает, должен ли неточный результат устанавливать флаг исключения неточности. † |
 
@@ -2349,7 +2349,7 @@ int_fast64_t f128M_to_i64 ( const float128_t * , uint_fast8_t , bool )
 
 **Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`f128M_to_i64`](../number.lm2#L14729):**
+**Форма вызова [`f128M_to_i64`](../number.lm2#L14968):**
 
 ```lm2
 number\float\softfloat\f128M_to_i64(input_arg1 input_arg2 input_arg3)
@@ -2357,7 +2357,7 @@ number\float\softfloat\f128M_to_i64(input_arg1 input_arg2 input_arg3)
 
 **Реализация C — варианты исходников:** [f128M_to_i64.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i64.c&lang=ru#line-47) · [f128M_to_i64.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i64.c&lang=ru#line-57)
 
-Источник: [softfloat.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L343) · [f128M_to_i64.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_to_i64.c#L47) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-343) · [Адаптер LMX: number.lm2:14959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14959) · [f128M_to_i64.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i64.c&lang=ru#line-47) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2369,7 +2369,7 @@ number\float\softfloat\f128M_to_i64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
 | `arg2` | `native_bool` | Указывает, должен ли неточный результат устанавливать флаг исключения неточности. † |
 
 **Тип результата LMX:** `int_fast64_t`.
@@ -2380,7 +2380,7 @@ int_fast64_t f128M_to_i64_r_minMag ( const float128_t * , bool )
 
 **Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`f128M_to_i64_r_minMag`](../number.lm2#L14602):**
+**Форма вызова [`f128M_to_i64_r_minMag`](../number.lm2#L14841):**
 
 ```lm2
 number\float\softfloat\f128M_to_i64_r_minMag(input_arg1 input_arg2)
@@ -2388,7 +2388,7 @@ number\float\softfloat\f128M_to_i64_r_minMag(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [f128M_to_i64_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i64_r_minMag.c&lang=ru#line-46) · [f128M_to_i64_r_minMag.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i64_r_minMag.c&lang=ru#line-55)
 
-Источник: [softfloat.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L347) · [f128M_to_i64_r_minMag.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_to_i64_r_minMag.c#L46) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-347) · [Адаптер LMX: number.lm2:14834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14834) · [f128M_to_i64_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i64_r_minMag.c&lang=ru#line-46) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2400,7 +2400,7 @@ number\float\softfloat\f128M_to_i64_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
 | `arg2` | `uint_fast8_t` | Режим округления для преобразования или операции округления. † |
 | `arg3` | `native_bool` | Указывает, должен ли неточный результат устанавливать флаг исключения неточности. † |
 
@@ -2412,7 +2412,7 @@ uint_fast32_t f128M_to_ui32 ( const float128_t * , uint_fast8_t , bool )
 
 **Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`f128M_to_ui32`](../number.lm2#L14742):**
+**Форма вызова [`f128M_to_ui32`](../number.lm2#L14981):**
 
 ```lm2
 number\float\softfloat\f128M_to_ui32(input_arg1 input_arg2 input_arg3)
@@ -2420,7 +2420,7 @@ number\float\softfloat\f128M_to_ui32(input_arg1 input_arg2 input_arg3)
 
 **Реализация C — варианты исходников:** [f128M_to_ui32.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui32.c&lang=ru#line-47) · [f128M_to_ui32.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui32.c&lang=ru#line-57)
 
-Источник: [softfloat.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L340) · [f128M_to_ui32.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_to_ui32.c#L47) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-340) · [Адаптер LMX: number.lm2:14972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14972) · [f128M_to_ui32.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui32.c&lang=ru#line-47) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2432,7 +2432,7 @@ number\float\softfloat\f128M_to_ui32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
 | `arg2` | `native_bool` | Указывает, должен ли неточный результат устанавливать флаг исключения неточности. † |
 
 **Тип результата LMX:** `uint_fast32_t`.
@@ -2443,7 +2443,7 @@ uint_fast32_t f128M_to_ui32_r_minMag ( const float128_t * , bool )
 
 **Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`f128M_to_ui32_r_minMag`](../number.lm2#L14613):**
+**Форма вызова [`f128M_to_ui32_r_minMag`](../number.lm2#L14852):**
 
 ```lm2
 number\float\softfloat\f128M_to_ui32_r_minMag(input_arg1 input_arg2)
@@ -2451,7 +2451,7 @@ number\float\softfloat\f128M_to_ui32_r_minMag(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [f128M_to_ui32_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui32_r_minMag.c&lang=ru#line-46) · [f128M_to_ui32_r_minMag.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui32_r_minMag.c&lang=ru#line-55)
 
-Источник: [softfloat.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L344) · [f128M_to_ui32_r_minMag.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_to_ui32_r_minMag.c#L46) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-344) · [Адаптер LMX: number.lm2:14845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14845) · [f128M_to_ui32_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui32_r_minMag.c&lang=ru#line-46) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2463,7 +2463,7 @@ number\float\softfloat\f128M_to_ui32_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
 | `arg2` | `uint_fast8_t` | Режим округления для преобразования или операции округления. † |
 | `arg3` | `native_bool` | Указывает, должен ли неточный результат устанавливать флаг исключения неточности. † |
 
@@ -2475,7 +2475,7 @@ uint_fast64_t f128M_to_ui64 ( const float128_t * , uint_fast8_t , bool )
 
 **Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`f128M_to_ui64`](../number.lm2#L14755):**
+**Форма вызова [`f128M_to_ui64`](../number.lm2#L14994):**
 
 ```lm2
 number\float\softfloat\f128M_to_ui64(input_arg1 input_arg2 input_arg3)
@@ -2483,7 +2483,7 @@ number\float\softfloat\f128M_to_ui64(input_arg1 input_arg2 input_arg3)
 
 **Реализация C — варианты исходников:** [f128M_to_ui64.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui64.c&lang=ru#line-47) · [f128M_to_ui64.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui64.c&lang=ru#line-57)
 
-Источник: [softfloat.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L341) · [f128M_to_ui64.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_to_ui64.c#L47) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-341) · [Адаптер LMX: number.lm2:14985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14985) · [f128M_to_ui64.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui64.c&lang=ru#line-47) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2495,7 +2495,7 @@ number\float\softfloat\f128M_to_ui64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_float128_t` | Первый числовой операнд или исходное значение преобразования. † |
+| `arg1` | `const: @float128_t` | Первый числовой операнд или исходное значение преобразования. † |
 | `arg2` | `native_bool` | Указывает, должен ли неточный результат устанавливать флаг исключения неточности. † |
 
 **Тип результата LMX:** `uint_fast64_t`.
@@ -2506,7 +2506,7 @@ uint_fast64_t f128M_to_ui64_r_minMag ( const float128_t * , bool )
 
 **Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`f128M_to_ui64_r_minMag`](../number.lm2#L14624):**
+**Форма вызова [`f128M_to_ui64_r_minMag`](../number.lm2#L14863):**
 
 ```lm2
 number\float\softfloat\f128M_to_ui64_r_minMag(input_arg1 input_arg2)
@@ -2514,7 +2514,7 @@ number\float\softfloat\f128M_to_ui64_r_minMag(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [f128M_to_ui64_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui64_r_minMag.c&lang=ru#line-46) · [f128M_to_ui64_r_minMag.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui64_r_minMag.c&lang=ru#line-55)
 
-Источник: [softfloat.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L345) · [f128M_to_ui64_r_minMag.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128M_to_ui64_r_minMag.c#L46) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-345) · [Адаптер LMX: number.lm2:14856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14856) · [f128M_to_ui64_r_minMag.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui64_r_minMag.c&lang=ru#line-46) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2537,7 +2537,7 @@ float128_t f128_add ( float128_t , float128_t )
 
 **Нативный результат:** `float128_t`.
 
-**Форма вызова [`f128_add`](../number.lm2#L13061):**
+**Форма вызова [`f128_add`](../number.lm2#L13300):**
 
 ```lm2
 number\float\softfloat\f128_add(input_arg1 input_arg2)
@@ -2561,7 +2561,7 @@ ReadF128Add:
 
 **Реализация C:** [f128_add.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_add.c&lang=ru#line-43)
 
-Источник: [softfloat.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L325) · [f128_add.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_add.c#L43)
+Источник: [softfloat.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-325) · [Адаптер LMX: number.lm2:13293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13293) · [f128_add.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_add.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2584,7 +2584,7 @@ float128_t f128_div ( float128_t , float128_t )
 
 **Нативный результат:** `float128_t`.
 
-**Форма вызова [`f128_div`](../number.lm2#L13067):**
+**Форма вызова [`f128_div`](../number.lm2#L13306):**
 
 ```lm2
 number\float\softfloat\f128_div(input_arg1 input_arg2)
@@ -2592,7 +2592,7 @@ number\float\softfloat\f128_div(input_arg1 input_arg2)
 
 **Реализация C:** [f128_div.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_div.c&lang=ru#line-44)
 
-Источник: [softfloat.h:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L329) · [f128_div.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_div.c#L44)
+Источник: [softfloat.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-329) · [Адаптер LMX: number.lm2:13293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13293) · [f128_div.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_div.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2615,7 +2615,7 @@ bool f128_eq ( float128_t , float128_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f128_eq`](../number.lm2#L13109):**
+**Форма вызова [`f128_eq`](../number.lm2#L13348):**
 
 ```lm2
 number\float\softfloat\f128_eq(input_arg1 input_arg2)
@@ -2623,7 +2623,7 @@ number\float\softfloat\f128_eq(input_arg1 input_arg2)
 
 **Реализация C:** [f128_eq.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_eq.c&lang=ru#line-44)
 
-Источник: [softfloat.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L332) · [f128_eq.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_eq.c#L44)
+Источник: [softfloat.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-332) · [Адаптер LMX: number.lm2:13341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13341) · [f128_eq.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_eq.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2646,7 +2646,7 @@ bool f128_eq_signaling ( float128_t , float128_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f128_eq_signaling`](../number.lm2#L13115):**
+**Форма вызова [`f128_eq_signaling`](../number.lm2#L13354):**
 
 ```lm2
 number\float\softfloat\f128_eq_signaling(input_arg1 input_arg2)
@@ -2654,7 +2654,7 @@ number\float\softfloat\f128_eq_signaling(input_arg1 input_arg2)
 
 **Реализация C:** [f128_eq_signaling.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_eq_signaling.c&lang=ru#line-43)
 
-Источник: [softfloat.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L335) · [f128_eq_signaling.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_eq_signaling.c#L43)
+Источник: [softfloat.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-335) · [Адаптер LMX: number.lm2:13341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13341) · [f128_eq_signaling.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_eq_signaling.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2676,7 +2676,7 @@ bool f128_isSignalingNaN ( float128_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f128_isSignalingNaN`](../number.lm2#L13184):**
+**Форма вызова [`f128_isSignalingNaN`](../number.lm2#L13423):**
 
 ```lm2
 number\float\softfloat\f128_isSignalingNaN(input_arg1)
@@ -2698,7 +2698,7 @@ if: flag
 
 **Реализация C:** [f128_isSignalingNaN.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_isSignalingNaN.c&lang=ru#line-43)
 
-Источник: [softfloat.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L338) · [f128_isSignalingNaN.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_isSignalingNaN.c#L43)
+Источник: [softfloat.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-338) · [Адаптер LMX: number.lm2:13418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13418) · [f128_isSignalingNaN.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_isSignalingNaN.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2721,7 +2721,7 @@ bool f128_le ( float128_t , float128_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f128_le`](../number.lm2#L13121):**
+**Форма вызова [`f128_le`](../number.lm2#L13360):**
 
 ```lm2
 number\float\softfloat\f128_le(input_arg1 input_arg2)
@@ -2729,7 +2729,7 @@ number\float\softfloat\f128_le(input_arg1 input_arg2)
 
 **Реализация C:** [f128_le.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_le.c&lang=ru#line-43)
 
-Источник: [softfloat.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L333) · [f128_le.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_le.c#L43)
+Источник: [softfloat.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-333) · [Адаптер LMX: number.lm2:13341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13341) · [f128_le.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_le.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2752,7 +2752,7 @@ bool f128_le_quiet ( float128_t , float128_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f128_le_quiet`](../number.lm2#L13127):**
+**Форма вызова [`f128_le_quiet`](../number.lm2#L13366):**
 
 ```lm2
 number\float\softfloat\f128_le_quiet(input_arg1 input_arg2)
@@ -2760,7 +2760,7 @@ number\float\softfloat\f128_le_quiet(input_arg1 input_arg2)
 
 **Реализация C:** [f128_le_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_le_quiet.c&lang=ru#line-44)
 
-Источник: [softfloat.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L336) · [f128_le_quiet.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_le_quiet.c#L44)
+Источник: [softfloat.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-336) · [Адаптер LMX: number.lm2:13341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13341) · [f128_le_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_le_quiet.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2783,7 +2783,7 @@ bool f128_lt ( float128_t , float128_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f128_lt`](../number.lm2#L13133):**
+**Форма вызова [`f128_lt`](../number.lm2#L13372):**
 
 ```lm2
 number\float\softfloat\f128_lt(input_arg1 input_arg2)
@@ -2791,7 +2791,7 @@ number\float\softfloat\f128_lt(input_arg1 input_arg2)
 
 **Реализация C:** [f128_lt.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_lt.c&lang=ru#line-43)
 
-Источник: [softfloat.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L334) · [f128_lt.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_lt.c#L43)
+Источник: [softfloat.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-334) · [Адаптер LMX: number.lm2:13341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13341) · [f128_lt.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_lt.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2814,7 +2814,7 @@ bool f128_lt_quiet ( float128_t , float128_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f128_lt_quiet`](../number.lm2#L13139):**
+**Форма вызова [`f128_lt_quiet`](../number.lm2#L13378):**
 
 ```lm2
 number\float\softfloat\f128_lt_quiet(input_arg1 input_arg2)
@@ -2822,7 +2822,7 @@ number\float\softfloat\f128_lt_quiet(input_arg1 input_arg2)
 
 **Реализация C:** [f128_lt_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_lt_quiet.c&lang=ru#line-44)
 
-Источник: [softfloat.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L337) · [f128_lt_quiet.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_lt_quiet.c#L44)
+Источник: [softfloat.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-337) · [Адаптер LMX: number.lm2:13341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13341) · [f128_lt_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_lt_quiet.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2845,7 +2845,7 @@ float128_t f128_mul ( float128_t , float128_t )
 
 **Нативный результат:** `float128_t`.
 
-**Форма вызова [`f128_mul`](../number.lm2#L13073):**
+**Форма вызова [`f128_mul`](../number.lm2#L13312):**
 
 ```lm2
 number\float\softfloat\f128_mul(input_arg1 input_arg2)
@@ -2853,7 +2853,7 @@ number\float\softfloat\f128_mul(input_arg1 input_arg2)
 
 **Реализация C:** [f128_mul.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_mul.c&lang=ru#line-44)
 
-Источник: [softfloat.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L327) · [f128_mul.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_mul.c#L44)
+Источник: [softfloat.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-327) · [Адаптер LMX: number.lm2:13293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13293) · [f128_mul.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_mul.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2877,7 +2877,7 @@ float128_t f128_mulAdd ( float128_t , float128_t , float128_t )
 
 **Нативный результат:** `float128_t`.
 
-**Форма вызова [`f128_mulAdd`](../number.lm2#L13098):**
+**Форма вызова [`f128_mulAdd`](../number.lm2#L13337):**
 
 ```lm2
 number\float\softfloat\f128_mulAdd(input_arg1 input_arg2 input_arg3)
@@ -2885,7 +2885,7 @@ number\float\softfloat\f128_mulAdd(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f128_mulAdd.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_mulAdd.c&lang=ru#line-42)
 
-Источник: [softfloat.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L328) · [f128_mulAdd.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_mulAdd.c#L42)
+Источник: [softfloat.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-328) · [Адаптер LMX: number.lm2:13328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13328) · [f128_mulAdd.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_mulAdd.c&lang=ru#line-42)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2908,7 +2908,7 @@ float128_t f128_rem ( float128_t , float128_t )
 
 **Нативный результат:** `float128_t`.
 
-**Форма вызова [`f128_rem`](../number.lm2#L13079):**
+**Форма вызова [`f128_rem`](../number.lm2#L13318):**
 
 ```lm2
 number\float\softfloat\f128_rem(input_arg1 input_arg2)
@@ -2916,7 +2916,7 @@ number\float\softfloat\f128_rem(input_arg1 input_arg2)
 
 **Реализация C:** [f128_rem.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_rem.c&lang=ru#line-44)
 
-Источник: [softfloat.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L330) · [f128_rem.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_rem.c#L44)
+Источник: [softfloat.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-330) · [Адаптер LMX: number.lm2:13293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13293) · [f128_rem.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_rem.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2940,7 +2940,7 @@ float128_t f128_roundToInt ( float128_t , uint_fast8_t , bool )
 
 **Нативный результат:** `float128_t`.
 
-**Форма вызова [`f128_roundToInt`](../number.lm2#L13908):**
+**Форма вызова [`f128_roundToInt`](../number.lm2#L14147):**
 
 ```lm2
 number\float\softfloat\f128_roundToInt(input_arg1 input_arg2 input_arg3)
@@ -2948,7 +2948,7 @@ number\float\softfloat\f128_roundToInt(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f128_roundToInt.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_roundToInt.c&lang=ru#line-45)
 
-Источник: [softfloat.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L324) · [f128_roundToInt.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_roundToInt.c#L45) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-324) · [Адаптер LMX: number.lm2:14138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14138) · [f128_roundToInt.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_roundToInt.c&lang=ru#line-45) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Числовые преобразования в C: по теме](https://devdocs.io/c/language/conversion) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -2970,7 +2970,7 @@ float128_t f128_sqrt ( float128_t )
 
 **Нативный результат:** `float128_t`.
 
-**Форма вызова [`f128_sqrt`](../number.lm2#L13050):**
+**Форма вызова [`f128_sqrt`](../number.lm2#L13289):**
 
 ```lm2
 number\float\softfloat\f128_sqrt(input_arg1)
@@ -2978,7 +2978,7 @@ number\float\softfloat\f128_sqrt(input_arg1)
 
 **Реализация C:** [f128_sqrt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_sqrt.c&lang=ru#line-44)
 
-Источник: [softfloat.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L331) · [f128_sqrt.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_sqrt.c#L44)
+Источник: [softfloat.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-331) · [Адаптер LMX: number.lm2:13284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13284) · [f128_sqrt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_sqrt.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: sqrt (связанная операция C)](https://devdocs.io/c/numeric/math/sqrt) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3001,7 +3001,7 @@ float128_t f128_sub ( float128_t , float128_t )
 
 **Нативный результат:** `float128_t`.
 
-**Форма вызова [`f128_sub`](../number.lm2#L13085):**
+**Форма вызова [`f128_sub`](../number.lm2#L13324):**
 
 ```lm2
 number\float\softfloat\f128_sub(input_arg1 input_arg2)
@@ -3009,7 +3009,7 @@ number\float\softfloat\f128_sub(input_arg1 input_arg2)
 
 **Реализация C:** [f128_sub.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_sub.c&lang=ru#line-43)
 
-Источник: [softfloat.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L326) · [f128_sub.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_sub.c#L43)
+Источник: [softfloat.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-326) · [Адаптер LMX: number.lm2:13293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13293) · [f128_sub.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_sub.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3031,7 +3031,7 @@ extFloat80_t f128_to_extF80 ( float128_t )
 
 **Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`f128_to_extF80`](../number.lm2#L13148):**
+**Форма вызова [`f128_to_extF80`](../number.lm2#L13387):**
 
 ```lm2
 number\float\softfloat\f128_to_extF80(input_arg1)
@@ -3039,7 +3039,7 @@ number\float\softfloat\f128_to_extF80(input_arg1)
 
 **Реализация C:** [f128_to_extF80.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_extF80.c&lang=ru#line-44)
 
-Источник: [softfloat.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L323) · [f128_to_extF80.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_to_extF80.c#L44)
+Источник: [softfloat.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-323) · [Адаптер LMX: number.lm2:13382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13382) · [f128_to_extF80.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_extF80.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3061,7 +3061,7 @@ float16_t f128_to_f16 ( float128_t )
 
 **Нативный результат:** `float16_t`.
 
-**Форма вызова [`f128_to_f16`](../number.lm2#L13157):**
+**Форма вызова [`f128_to_f16`](../number.lm2#L13396):**
 
 ```lm2
 number\float\softfloat\f128_to_f16(input_arg1)
@@ -3084,7 +3084,7 @@ ReadF128ToF16:
 
 **Реализация C:** [f128_to_f16.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_f16.c&lang=ru#line-44)
 
-Источник: [softfloat.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L320) · [f128_to_f16.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_to_f16.c#L44)
+Источник: [softfloat.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-320) · [Адаптер LMX: number.lm2:13391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13391) · [f128_to_f16.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_f16.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3106,7 +3106,7 @@ float32_t f128_to_f32 ( float128_t )
 
 **Нативный результат:** `float32_t`.
 
-**Форма вызова [`f128_to_f32`](../number.lm2#L13166):**
+**Форма вызова [`f128_to_f32`](../number.lm2#L13405):**
 
 ```lm2
 number\float\softfloat\f128_to_f32(input_arg1)
@@ -3114,7 +3114,7 @@ number\float\softfloat\f128_to_f32(input_arg1)
 
 **Реализация C:** [f128_to_f32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_f32.c&lang=ru#line-44)
 
-Источник: [softfloat.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L321) · [f128_to_f32.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_to_f32.c#L44)
+Источник: [softfloat.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-321) · [Адаптер LMX: number.lm2:13400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13400) · [f128_to_f32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_f32.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3136,7 +3136,7 @@ float64_t f128_to_f64 ( float128_t )
 
 **Нативный результат:** `float64_t`.
 
-**Форма вызова [`f128_to_f64`](../number.lm2#L13175):**
+**Форма вызова [`f128_to_f64`](../number.lm2#L13414):**
 
 ```lm2
 number\float\softfloat\f128_to_f64(input_arg1)
@@ -3144,7 +3144,7 @@ number\float\softfloat\f128_to_f64(input_arg1)
 
 **Реализация C:** [f128_to_f64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_f64.c&lang=ru#line-44)
 
-Источник: [softfloat.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L322) · [f128_to_f64.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_to_f64.c#L44)
+Источник: [softfloat.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-322) · [Адаптер LMX: number.lm2:13409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13409) · [f128_to_f64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_f64.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3168,7 +3168,7 @@ int_fast32_t f128_to_i32 ( float128_t , uint_fast8_t , bool )
 
 **Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`f128_to_i32`](../number.lm2#L13921):**
+**Форма вызова [`f128_to_i32`](../number.lm2#L14160):**
 
 ```lm2
 number\float\softfloat\f128_to_i32(input_arg1 input_arg2 input_arg3)
@@ -3176,7 +3176,7 @@ number\float\softfloat\f128_to_i32(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f128_to_i32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_i32.c&lang=ru#line-44)
 
-Источник: [softfloat.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L314) · [f128_to_i32.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_to_i32.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-314) · [Адаптер LMX: number.lm2:14151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14151) · [f128_to_i32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_i32.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3199,7 +3199,7 @@ int_fast32_t f128_to_i32_r_minMag ( float128_t , bool )
 
 **Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`f128_to_i32_r_minMag`](../number.lm2#L13861):**
+**Форма вызова [`f128_to_i32_r_minMag`](../number.lm2#L14100):**
 
 ```lm2
 number\float\softfloat\f128_to_i32_r_minMag(input_arg1 input_arg2)
@@ -3207,7 +3207,7 @@ number\float\softfloat\f128_to_i32_r_minMag(input_arg1 input_arg2)
 
 **Реализация C:** [f128_to_i32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_i32_r_minMag.c&lang=ru#line-44)
 
-Источник: [softfloat.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L318) · [f128_to_i32_r_minMag.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_to_i32_r_minMag.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-318) · [Адаптер LMX: number.lm2:14093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14093) · [f128_to_i32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_i32_r_minMag.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3231,7 +3231,7 @@ int_fast64_t f128_to_i64 ( float128_t , uint_fast8_t , bool )
 
 **Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`f128_to_i64`](../number.lm2#L13934):**
+**Форма вызова [`f128_to_i64`](../number.lm2#L14173):**
 
 ```lm2
 number\float\softfloat\f128_to_i64(input_arg1 input_arg2 input_arg3)
@@ -3239,7 +3239,7 @@ number\float\softfloat\f128_to_i64(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f128_to_i64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_i64.c&lang=ru#line-44)
 
-Источник: [softfloat.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L315) · [f128_to_i64.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_to_i64.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-315) · [Адаптер LMX: number.lm2:14164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14164) · [f128_to_i64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_i64.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3262,7 +3262,7 @@ int_fast64_t f128_to_i64_r_minMag ( float128_t , bool )
 
 **Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`f128_to_i64_r_minMag`](../number.lm2#L13872):**
+**Форма вызова [`f128_to_i64_r_minMag`](../number.lm2#L14111):**
 
 ```lm2
 number\float\softfloat\f128_to_i64_r_minMag(input_arg1 input_arg2)
@@ -3270,7 +3270,7 @@ number\float\softfloat\f128_to_i64_r_minMag(input_arg1 input_arg2)
 
 **Реализация C:** [f128_to_i64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_i64_r_minMag.c&lang=ru#line-44)
 
-Источник: [softfloat.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L319) · [f128_to_i64_r_minMag.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_to_i64_r_minMag.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-319) · [Адаптер LMX: number.lm2:14104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14104) · [f128_to_i64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_i64_r_minMag.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3294,7 +3294,7 @@ uint_fast32_t f128_to_ui32 ( float128_t , uint_fast8_t , bool )
 
 **Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`f128_to_ui32`](../number.lm2#L13947):**
+**Форма вызова [`f128_to_ui32`](../number.lm2#L14186):**
 
 ```lm2
 number\float\softfloat\f128_to_ui32(input_arg1 input_arg2 input_arg3)
@@ -3302,7 +3302,7 @@ number\float\softfloat\f128_to_ui32(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f128_to_ui32.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_ui32.c&lang=ru#line-45)
 
-Источник: [softfloat.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L312) · [f128_to_ui32.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_to_ui32.c#L45) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-312) · [Адаптер LMX: number.lm2:14177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14177) · [f128_to_ui32.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_ui32.c&lang=ru#line-45) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3325,7 +3325,7 @@ uint_fast32_t f128_to_ui32_r_minMag ( float128_t , bool )
 
 **Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`f128_to_ui32_r_minMag`](../number.lm2#L13883):**
+**Форма вызова [`f128_to_ui32_r_minMag`](../number.lm2#L14122):**
 
 ```lm2
 number\float\softfloat\f128_to_ui32_r_minMag(input_arg1 input_arg2)
@@ -3333,7 +3333,7 @@ number\float\softfloat\f128_to_ui32_r_minMag(input_arg1 input_arg2)
 
 **Реализация C:** [f128_to_ui32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_ui32_r_minMag.c&lang=ru#line-44)
 
-Источник: [softfloat.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L316) · [f128_to_ui32_r_minMag.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_to_ui32_r_minMag.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-316) · [Адаптер LMX: number.lm2:14115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14115) · [f128_to_ui32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_ui32_r_minMag.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3357,7 +3357,7 @@ uint_fast64_t f128_to_ui64 ( float128_t , uint_fast8_t , bool )
 
 **Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`f128_to_ui64`](../number.lm2#L13960):**
+**Форма вызова [`f128_to_ui64`](../number.lm2#L14199):**
 
 ```lm2
 number\float\softfloat\f128_to_ui64(input_arg1 input_arg2 input_arg3)
@@ -3365,7 +3365,7 @@ number\float\softfloat\f128_to_ui64(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f128_to_ui64.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_ui64.c&lang=ru#line-45)
 
-Источник: [softfloat.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L313) · [f128_to_ui64.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_to_ui64.c#L45) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-313) · [Адаптер LMX: number.lm2:14190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14190) · [f128_to_ui64.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_ui64.c&lang=ru#line-45) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3388,7 +3388,7 @@ uint_fast64_t f128_to_ui64_r_minMag ( float128_t , bool )
 
 **Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`f128_to_ui64_r_minMag`](../number.lm2#L13894):**
+**Форма вызова [`f128_to_ui64_r_minMag`](../number.lm2#L14133):**
 
 ```lm2
 number\float\softfloat\f128_to_ui64_r_minMag(input_arg1 input_arg2)
@@ -3396,7 +3396,7 @@ number\float\softfloat\f128_to_ui64_r_minMag(input_arg1 input_arg2)
 
 **Реализация C:** [f128_to_ui64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_ui64_r_minMag.c&lang=ru#line-44)
 
-Источник: [softfloat.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L317) · [f128_to_ui64_r_minMag.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f128_to_ui64_r_minMag.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-317) · [Адаптер LMX: number.lm2:14126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14126) · [f128_to_ui64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_ui64_r_minMag.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3419,7 +3419,7 @@ float16_t f16_add ( float16_t , float16_t )
 
 **Нативный результат:** `float16_t`.
 
-**Форма вызова [`f16_add`](../number.lm2#L13215):**
+**Форма вызова [`f16_add`](../number.lm2#L13454):**
 
 ```lm2
 number\float\softfloat\f16_add(input_arg1 input_arg2)
@@ -3443,7 +3443,7 @@ ReadF16Add:
 
 **Реализация C:** [f16_add.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_add.c&lang=ru#line-43)
 
-Источник: [softfloat.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L157) · [f16_add.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_add.c#L43)
+Источник: [softfloat.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-157) · [Адаптер LMX: number.lm2:13447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13447) · [f16_add.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_add.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3466,7 +3466,7 @@ float16_t f16_div ( float16_t , float16_t )
 
 **Нативный результат:** `float16_t`.
 
-**Форма вызова [`f16_div`](../number.lm2#L13221):**
+**Форма вызова [`f16_div`](../number.lm2#L13460):**
 
 ```lm2
 number\float\softfloat\f16_div(input_arg1 input_arg2)
@@ -3474,7 +3474,7 @@ number\float\softfloat\f16_div(input_arg1 input_arg2)
 
 **Реализация C:** [f16_div.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_div.c&lang=ru#line-47)
 
-Источник: [softfloat.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L161) · [f16_div.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_div.c#L47)
+Источник: [softfloat.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-161) · [Адаптер LMX: number.lm2:13447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13447) · [f16_div.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_div.c&lang=ru#line-47)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3497,7 +3497,7 @@ bool f16_eq ( float16_t , float16_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f16_eq`](../number.lm2#L13263):**
+**Форма вызова [`f16_eq`](../number.lm2#L13502):**
 
 ```lm2
 number\float\softfloat\f16_eq(input_arg1 input_arg2)
@@ -3505,7 +3505,7 @@ number\float\softfloat\f16_eq(input_arg1 input_arg2)
 
 **Реализация C:** [f16_eq.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_eq.c&lang=ru#line-44)
 
-Источник: [softfloat.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L164) · [f16_eq.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_eq.c#L44)
+Источник: [softfloat.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-164) · [Адаптер LMX: number.lm2:13495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13495) · [f16_eq.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_eq.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3528,7 +3528,7 @@ bool f16_eq_signaling ( float16_t , float16_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f16_eq_signaling`](../number.lm2#L13269):**
+**Форма вызова [`f16_eq_signaling`](../number.lm2#L13508):**
 
 ```lm2
 number\float\softfloat\f16_eq_signaling(input_arg1 input_arg2)
@@ -3536,7 +3536,7 @@ number\float\softfloat\f16_eq_signaling(input_arg1 input_arg2)
 
 **Реализация C:** [f16_eq_signaling.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_eq_signaling.c&lang=ru#line-43)
 
-Источник: [softfloat.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L167) · [f16_eq_signaling.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_eq_signaling.c#L43)
+Источник: [softfloat.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-167) · [Адаптер LMX: number.lm2:13495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13495) · [f16_eq_signaling.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_eq_signaling.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3558,7 +3558,7 @@ bool f16_isSignalingNaN ( float16_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f16_isSignalingNaN`](../number.lm2#L13338):**
+**Форма вызова [`f16_isSignalingNaN`](../number.lm2#L13577):**
 
 ```lm2
 number\float\softfloat\f16_isSignalingNaN(input_arg1)
@@ -3580,7 +3580,7 @@ if: flag
 
 **Реализация C:** [f16_isSignalingNaN.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_isSignalingNaN.c&lang=ru#line-43)
 
-Источник: [softfloat.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L170) · [f16_isSignalingNaN.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_isSignalingNaN.c#L43)
+Источник: [softfloat.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-170) · [Адаптер LMX: number.lm2:13572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13572) · [f16_isSignalingNaN.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_isSignalingNaN.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3603,7 +3603,7 @@ bool f16_le ( float16_t , float16_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f16_le`](../number.lm2#L13275):**
+**Форма вызова [`f16_le`](../number.lm2#L13514):**
 
 ```lm2
 number\float\softfloat\f16_le(input_arg1 input_arg2)
@@ -3611,7 +3611,7 @@ number\float\softfloat\f16_le(input_arg1 input_arg2)
 
 **Реализация C:** [f16_le.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_le.c&lang=ru#line-43)
 
-Источник: [softfloat.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L165) · [f16_le.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_le.c#L43)
+Источник: [softfloat.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-165) · [Адаптер LMX: number.lm2:13495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13495) · [f16_le.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_le.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3634,7 +3634,7 @@ bool f16_le_quiet ( float16_t , float16_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f16_le_quiet`](../number.lm2#L13281):**
+**Форма вызова [`f16_le_quiet`](../number.lm2#L13520):**
 
 ```lm2
 number\float\softfloat\f16_le_quiet(input_arg1 input_arg2)
@@ -3642,7 +3642,7 @@ number\float\softfloat\f16_le_quiet(input_arg1 input_arg2)
 
 **Реализация C:** [f16_le_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_le_quiet.c&lang=ru#line-44)
 
-Источник: [softfloat.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L168) · [f16_le_quiet.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_le_quiet.c#L44)
+Источник: [softfloat.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-168) · [Адаптер LMX: number.lm2:13495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13495) · [f16_le_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_le_quiet.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3665,7 +3665,7 @@ bool f16_lt ( float16_t , float16_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f16_lt`](../number.lm2#L13287):**
+**Форма вызова [`f16_lt`](../number.lm2#L13526):**
 
 ```lm2
 number\float\softfloat\f16_lt(input_arg1 input_arg2)
@@ -3673,7 +3673,7 @@ number\float\softfloat\f16_lt(input_arg1 input_arg2)
 
 **Реализация C:** [f16_lt.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_lt.c&lang=ru#line-43)
 
-Источник: [softfloat.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L166) · [f16_lt.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_lt.c#L43)
+Источник: [softfloat.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-166) · [Адаптер LMX: number.lm2:13495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13495) · [f16_lt.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_lt.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3696,7 +3696,7 @@ bool f16_lt_quiet ( float16_t , float16_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f16_lt_quiet`](../number.lm2#L13293):**
+**Форма вызова [`f16_lt_quiet`](../number.lm2#L13532):**
 
 ```lm2
 number\float\softfloat\f16_lt_quiet(input_arg1 input_arg2)
@@ -3704,7 +3704,7 @@ number\float\softfloat\f16_lt_quiet(input_arg1 input_arg2)
 
 **Реализация C:** [f16_lt_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_lt_quiet.c&lang=ru#line-44)
 
-Источник: [softfloat.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L169) · [f16_lt_quiet.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_lt_quiet.c#L44)
+Источник: [softfloat.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-169) · [Адаптер LMX: number.lm2:13495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13495) · [f16_lt_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_lt_quiet.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3727,7 +3727,7 @@ float16_t f16_mul ( float16_t , float16_t )
 
 **Нативный результат:** `float16_t`.
 
-**Форма вызова [`f16_mul`](../number.lm2#L13227):**
+**Форма вызова [`f16_mul`](../number.lm2#L13466):**
 
 ```lm2
 number\float\softfloat\f16_mul(input_arg1 input_arg2)
@@ -3735,7 +3735,7 @@ number\float\softfloat\f16_mul(input_arg1 input_arg2)
 
 **Реализация C:** [f16_mul.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_mul.c&lang=ru#line-44)
 
-Источник: [softfloat.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L159) · [f16_mul.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_mul.c#L44)
+Источник: [softfloat.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-159) · [Адаптер LMX: number.lm2:13447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13447) · [f16_mul.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_mul.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3759,7 +3759,7 @@ float16_t f16_mulAdd ( float16_t , float16_t , float16_t )
 
 **Нативный результат:** `float16_t`.
 
-**Форма вызова [`f16_mulAdd`](../number.lm2#L13252):**
+**Форма вызова [`f16_mulAdd`](../number.lm2#L13491):**
 
 ```lm2
 number\float\softfloat\f16_mulAdd(input_arg1 input_arg2 input_arg3)
@@ -3767,7 +3767,7 @@ number\float\softfloat\f16_mulAdd(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f16_mulAdd.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_mulAdd.c&lang=ru#line-42)
 
-Источник: [softfloat.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L160) · [f16_mulAdd.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_mulAdd.c#L42)
+Источник: [softfloat.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-160) · [Адаптер LMX: number.lm2:13482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13482) · [f16_mulAdd.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_mulAdd.c&lang=ru#line-42)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3790,7 +3790,7 @@ float16_t f16_rem ( float16_t , float16_t )
 
 **Нативный результат:** `float16_t`.
 
-**Форма вызова [`f16_rem`](../number.lm2#L13233):**
+**Форма вызова [`f16_rem`](../number.lm2#L13472):**
 
 ```lm2
 number\float\softfloat\f16_rem(input_arg1 input_arg2)
@@ -3798,7 +3798,7 @@ number\float\softfloat\f16_rem(input_arg1 input_arg2)
 
 **Реализация C:** [f16_rem.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_rem.c&lang=ru#line-44)
 
-Источник: [softfloat.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L162) · [f16_rem.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_rem.c#L44)
+Источник: [softfloat.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-162) · [Адаптер LMX: number.lm2:13447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13447) · [f16_rem.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_rem.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3822,7 +3822,7 @@ float16_t f16_roundToInt ( float16_t , uint_fast8_t , bool )
 
 **Нативный результат:** `float16_t`.
 
-**Форма вызова [`f16_roundToInt`](../number.lm2#L14041):**
+**Форма вызова [`f16_roundToInt`](../number.lm2#L14280):**
 
 ```lm2
 number\float\softfloat\f16_roundToInt(input_arg1 input_arg2 input_arg3)
@@ -3830,7 +3830,7 @@ number\float\softfloat\f16_roundToInt(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f16_roundToInt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_roundToInt.c&lang=ru#line-44)
 
-Источник: [softfloat.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L156) · [f16_roundToInt.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_roundToInt.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-156) · [Адаптер LMX: number.lm2:14271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14271) · [f16_roundToInt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_roundToInt.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Числовые преобразования в C: по теме](https://devdocs.io/c/language/conversion) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3852,7 +3852,7 @@ float16_t f16_sqrt ( float16_t )
 
 **Нативный результат:** `float16_t`.
 
-**Форма вызова [`f16_sqrt`](../number.lm2#L13204):**
+**Форма вызова [`f16_sqrt`](../number.lm2#L13443):**
 
 ```lm2
 number\float\softfloat\f16_sqrt(input_arg1)
@@ -3875,7 +3875,7 @@ ReadF16Sqrt:
 
 **Реализация C:** [f16_sqrt.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_sqrt.c&lang=ru#line-47)
 
-Источник: [softfloat.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L163) · [f16_sqrt.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_sqrt.c#L47)
+Источник: [softfloat.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-163) · [Адаптер LMX: number.lm2:13438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13438) · [f16_sqrt.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_sqrt.c&lang=ru#line-47)
 
 **По теме:** [DevDocs: sqrt (связанная операция C)](https://devdocs.io/c/numeric/math/sqrt) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3898,7 +3898,7 @@ float16_t f16_sub ( float16_t , float16_t )
 
 **Нативный результат:** `float16_t`.
 
-**Форма вызова [`f16_sub`](../number.lm2#L13239):**
+**Форма вызова [`f16_sub`](../number.lm2#L13478):**
 
 ```lm2
 number\float\softfloat\f16_sub(input_arg1 input_arg2)
@@ -3906,7 +3906,7 @@ number\float\softfloat\f16_sub(input_arg1 input_arg2)
 
 **Реализация C:** [f16_sub.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_sub.c&lang=ru#line-43)
 
-Источник: [softfloat.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L158) · [f16_sub.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_sub.c#L43)
+Источник: [softfloat.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-158) · [Адаптер LMX: number.lm2:13447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13447) · [f16_sub.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_sub.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3928,7 +3928,7 @@ extFloat80_t f16_to_extF80 ( float16_t )
 
 **Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`f16_to_extF80`](../number.lm2#L13302):**
+**Форма вызова [`f16_to_extF80`](../number.lm2#L13541):**
 
 ```lm2
 number\float\softfloat\f16_to_extF80(input_arg1)
@@ -3936,7 +3936,7 @@ number\float\softfloat\f16_to_extF80(input_arg1)
 
 **Реализация C:** [f16_to_extF80.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_extF80.c&lang=ru#line-44)
 
-Источник: [softfloat.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L151) · [f16_to_extF80.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_to_extF80.c#L44)
+Источник: [softfloat.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-151) · [Адаптер LMX: number.lm2:13536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13536) · [f16_to_extF80.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_extF80.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3957,7 +3957,7 @@ void f16_to_extF80M ( float16_t , extFloat80_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`f16_to_extF80M`](../number.lm2#L14016):**
+**Форма вызова [`f16_to_extF80M`](../number.lm2#L14255):**
 
 ```lm2
 number\float\softfloat\f16_to_extF80M(input_arg1 input_arg2)
@@ -3965,7 +3965,7 @@ number\float\softfloat\f16_to_extF80M(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [f16_to_extF80M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_extF80M.c&lang=ru#line-46) · [f16_to_extF80M.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_extF80M.c&lang=ru#line-55)
 
-Источник: [softfloat.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L154) · [f16_to_extF80M.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_to_extF80M.c#L46)
+Источник: [softfloat.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-154) · [Адаптер LMX: number.lm2:14249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14249) · [f16_to_extF80M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_extF80M.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -3987,7 +3987,7 @@ float128_t f16_to_f128 ( float16_t )
 
 **Нативный результат:** `float128_t`.
 
-**Форма вызова [`f16_to_f128`](../number.lm2#L13311):**
+**Форма вызова [`f16_to_f128`](../number.lm2#L13550):**
 
 ```lm2
 number\float\softfloat\f16_to_f128(input_arg1)
@@ -3995,7 +3995,7 @@ number\float\softfloat\f16_to_f128(input_arg1)
 
 **Реализация C:** [f16_to_f128.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_f128.c&lang=ru#line-44)
 
-Источник: [softfloat.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L152) · [f16_to_f128.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_to_f128.c#L44)
+Источник: [softfloat.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-152) · [Адаптер LMX: number.lm2:13545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13545) · [f16_to_f128.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_f128.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4016,7 +4016,7 @@ void f16_to_f128M ( float16_t , float128_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`f16_to_f128M`](../number.lm2#L14027):**
+**Форма вызова [`f16_to_f128M`](../number.lm2#L14266):**
 
 ```lm2
 number\float\softfloat\f16_to_f128M(input_arg1 input_arg2)
@@ -4024,7 +4024,7 @@ number\float\softfloat\f16_to_f128M(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [f16_to_f128M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_f128M.c&lang=ru#line-46) · [f16_to_f128M.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_f128M.c&lang=ru#line-55)
 
-Источник: [softfloat.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L155) · [f16_to_f128M.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_to_f128M.c#L46)
+Источник: [softfloat.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-155) · [Адаптер LMX: number.lm2:14260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14260) · [f16_to_f128M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_f128M.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4046,7 +4046,7 @@ float32_t f16_to_f32 ( float16_t )
 
 **Нативный результат:** `float32_t`.
 
-**Форма вызова [`f16_to_f32`](../number.lm2#L13320):**
+**Форма вызова [`f16_to_f32`](../number.lm2#L13559):**
 
 ```lm2
 number\float\softfloat\f16_to_f32(input_arg1)
@@ -4054,7 +4054,7 @@ number\float\softfloat\f16_to_f32(input_arg1)
 
 **Реализация C:** [f16_to_f32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_f32.c&lang=ru#line-44)
 
-Источник: [softfloat.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L148) · [f16_to_f32.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_to_f32.c#L44)
+Источник: [softfloat.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-148) · [Адаптер LMX: number.lm2:13554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13554) · [f16_to_f32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_f32.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4076,7 +4076,7 @@ float64_t f16_to_f64 ( float16_t )
 
 **Нативный результат:** `float64_t`.
 
-**Форма вызова [`f16_to_f64`](../number.lm2#L13329):**
+**Форма вызова [`f16_to_f64`](../number.lm2#L13568):**
 
 ```lm2
 number\float\softfloat\f16_to_f64(input_arg1)
@@ -4084,7 +4084,7 @@ number\float\softfloat\f16_to_f64(input_arg1)
 
 **Реализация C:** [f16_to_f64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_f64.c&lang=ru#line-44)
 
-Источник: [softfloat.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L149) · [f16_to_f64.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_to_f64.c#L44)
+Источник: [softfloat.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-149) · [Адаптер LMX: number.lm2:13563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13563) · [f16_to_f64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_f64.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4108,7 +4108,7 @@ int_fast32_t f16_to_i32 ( float16_t , uint_fast8_t , bool )
 
 **Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`f16_to_i32`](../number.lm2#L14054):**
+**Форма вызова [`f16_to_i32`](../number.lm2#L14293):**
 
 ```lm2
 number\float\softfloat\f16_to_i32(input_arg1 input_arg2 input_arg3)
@@ -4116,7 +4116,7 @@ number\float\softfloat\f16_to_i32(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f16_to_i32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_i32.c&lang=ru#line-44)
 
-Источник: [softfloat.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L142) · [f16_to_i32.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_to_i32.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-142) · [Адаптер LMX: number.lm2:14284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14284) · [f16_to_i32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_i32.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4139,7 +4139,7 @@ int_fast32_t f16_to_i32_r_minMag ( float16_t , bool )
 
 **Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`f16_to_i32_r_minMag`](../number.lm2#L13972):**
+**Форма вызова [`f16_to_i32_r_minMag`](../number.lm2#L14211):**
 
 ```lm2
 number\float\softfloat\f16_to_i32_r_minMag(input_arg1 input_arg2)
@@ -4147,7 +4147,7 @@ number\float\softfloat\f16_to_i32_r_minMag(input_arg1 input_arg2)
 
 **Реализация C:** [f16_to_i32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_i32_r_minMag.c&lang=ru#line-44)
 
-Источник: [softfloat.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L146) · [f16_to_i32_r_minMag.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_to_i32_r_minMag.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-146) · [Адаптер LMX: number.lm2:14204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14204) · [f16_to_i32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_i32_r_minMag.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4171,7 +4171,7 @@ int_fast64_t f16_to_i64 ( float16_t , uint_fast8_t , bool )
 
 **Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`f16_to_i64`](../number.lm2#L14067):**
+**Форма вызова [`f16_to_i64`](../number.lm2#L14306):**
 
 ```lm2
 number\float\softfloat\f16_to_i64(input_arg1 input_arg2 input_arg3)
@@ -4179,7 +4179,7 @@ number\float\softfloat\f16_to_i64(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f16_to_i64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_i64.c&lang=ru#line-44)
 
-Источник: [softfloat.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L143) · [f16_to_i64.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_to_i64.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-143) · [Адаптер LMX: number.lm2:14297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14297) · [f16_to_i64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_i64.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4202,7 +4202,7 @@ int_fast64_t f16_to_i64_r_minMag ( float16_t , bool )
 
 **Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`f16_to_i64_r_minMag`](../number.lm2#L13983):**
+**Форма вызова [`f16_to_i64_r_minMag`](../number.lm2#L14222):**
 
 ```lm2
 number\float\softfloat\f16_to_i64_r_minMag(input_arg1 input_arg2)
@@ -4210,7 +4210,7 @@ number\float\softfloat\f16_to_i64_r_minMag(input_arg1 input_arg2)
 
 **Реализация C:** [f16_to_i64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_i64_r_minMag.c&lang=ru#line-44)
 
-Источник: [softfloat.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L147) · [f16_to_i64_r_minMag.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_to_i64_r_minMag.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-147) · [Адаптер LMX: number.lm2:14215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14215) · [f16_to_i64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_i64_r_minMag.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4234,7 +4234,7 @@ uint_fast32_t f16_to_ui32 ( float16_t , uint_fast8_t , bool )
 
 **Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`f16_to_ui32`](../number.lm2#L14080):**
+**Форма вызова [`f16_to_ui32`](../number.lm2#L14319):**
 
 ```lm2
 number\float\softfloat\f16_to_ui32(input_arg1 input_arg2 input_arg3)
@@ -4242,7 +4242,7 @@ number\float\softfloat\f16_to_ui32(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f16_to_ui32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_ui32.c&lang=ru#line-44)
 
-Источник: [softfloat.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L140) · [f16_to_ui32.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_to_ui32.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-140) · [Адаптер LMX: number.lm2:14310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14310) · [f16_to_ui32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_ui32.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4265,7 +4265,7 @@ uint_fast32_t f16_to_ui32_r_minMag ( float16_t , bool )
 
 **Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`f16_to_ui32_r_minMag`](../number.lm2#L13994):**
+**Форма вызова [`f16_to_ui32_r_minMag`](../number.lm2#L14233):**
 
 ```lm2
 number\float\softfloat\f16_to_ui32_r_minMag(input_arg1 input_arg2)
@@ -4273,7 +4273,7 @@ number\float\softfloat\f16_to_ui32_r_minMag(input_arg1 input_arg2)
 
 **Реализация C:** [f16_to_ui32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_ui32_r_minMag.c&lang=ru#line-44)
 
-Источник: [softfloat.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L144) · [f16_to_ui32_r_minMag.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_to_ui32_r_minMag.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-144) · [Адаптер LMX: number.lm2:14226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14226) · [f16_to_ui32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_ui32_r_minMag.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4297,7 +4297,7 @@ uint_fast64_t f16_to_ui64 ( float16_t , uint_fast8_t , bool )
 
 **Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`f16_to_ui64`](../number.lm2#L14093):**
+**Форма вызова [`f16_to_ui64`](../number.lm2#L14332):**
 
 ```lm2
 number\float\softfloat\f16_to_ui64(input_arg1 input_arg2 input_arg3)
@@ -4305,7 +4305,7 @@ number\float\softfloat\f16_to_ui64(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f16_to_ui64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_ui64.c&lang=ru#line-44)
 
-Источник: [softfloat.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L141) · [f16_to_ui64.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_to_ui64.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-141) · [Адаптер LMX: number.lm2:14323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14323) · [f16_to_ui64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_ui64.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4328,7 +4328,7 @@ uint_fast64_t f16_to_ui64_r_minMag ( float16_t , bool )
 
 **Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`f16_to_ui64_r_minMag`](../number.lm2#L14005):**
+**Форма вызова [`f16_to_ui64_r_minMag`](../number.lm2#L14244):**
 
 ```lm2
 number\float\softfloat\f16_to_ui64_r_minMag(input_arg1 input_arg2)
@@ -4336,7 +4336,7 @@ number\float\softfloat\f16_to_ui64_r_minMag(input_arg1 input_arg2)
 
 **Реализация C:** [f16_to_ui64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_ui64_r_minMag.c&lang=ru#line-44)
 
-Источник: [softfloat.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L145) · [f16_to_ui64_r_minMag.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f16_to_ui64_r_minMag.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-145) · [Адаптер LMX: number.lm2:14237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14237) · [f16_to_ui64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_ui64_r_minMag.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4359,7 +4359,7 @@ float32_t f32_add ( float32_t , float32_t )
 
 **Нативный результат:** `float32_t`.
 
-**Форма вызова [`f32_add`](../number.lm2#L13369):**
+**Форма вызова [`f32_add`](../number.lm2#L13608):**
 
 ```lm2
 number\float\softfloat\f32_add(input_arg1 input_arg2)
@@ -4383,7 +4383,7 @@ ReadF32Add:
 
 **Реализация C:** [f32_add.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_add.c&lang=ru#line-43)
 
-Источник: [softfloat.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L192) · [f32_add.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_add.c#L43)
+Источник: [softfloat.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-192) · [Адаптер LMX: number.lm2:13601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13601) · [f32_add.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_add.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4406,7 +4406,7 @@ float32_t f32_div ( float32_t , float32_t )
 
 **Нативный результат:** `float32_t`.
 
-**Форма вызова [`f32_div`](../number.lm2#L13375):**
+**Форма вызова [`f32_div`](../number.lm2#L13614):**
 
 ```lm2
 number\float\softfloat\f32_div(input_arg1 input_arg2)
@@ -4414,7 +4414,7 @@ number\float\softfloat\f32_div(input_arg1 input_arg2)
 
 **Реализация C:** [f32_div.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_div.c&lang=ru#line-44)
 
-Источник: [softfloat.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L196) · [f32_div.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_div.c#L44)
+Источник: [softfloat.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-196) · [Адаптер LMX: number.lm2:13601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13601) · [f32_div.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_div.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4437,7 +4437,7 @@ bool f32_eq ( float32_t , float32_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f32_eq`](../number.lm2#L13417):**
+**Форма вызова [`f32_eq`](../number.lm2#L13656):**
 
 ```lm2
 number\float\softfloat\f32_eq(input_arg1 input_arg2)
@@ -4445,7 +4445,7 @@ number\float\softfloat\f32_eq(input_arg1 input_arg2)
 
 **Реализация C:** [f32_eq.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_eq.c&lang=ru#line-44)
 
-Источник: [softfloat.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L199) · [f32_eq.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_eq.c#L44)
+Источник: [softfloat.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-199) · [Адаптер LMX: number.lm2:13649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13649) · [f32_eq.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_eq.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4468,7 +4468,7 @@ bool f32_eq_signaling ( float32_t , float32_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f32_eq_signaling`](../number.lm2#L13423):**
+**Форма вызова [`f32_eq_signaling`](../number.lm2#L13662):**
 
 ```lm2
 number\float\softfloat\f32_eq_signaling(input_arg1 input_arg2)
@@ -4476,7 +4476,7 @@ number\float\softfloat\f32_eq_signaling(input_arg1 input_arg2)
 
 **Реализация C:** [f32_eq_signaling.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_eq_signaling.c&lang=ru#line-43)
 
-Источник: [softfloat.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L202) · [f32_eq_signaling.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_eq_signaling.c#L43)
+Источник: [softfloat.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-202) · [Адаптер LMX: number.lm2:13649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13649) · [f32_eq_signaling.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_eq_signaling.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4498,7 +4498,7 @@ bool f32_isSignalingNaN ( float32_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f32_isSignalingNaN`](../number.lm2#L13492):**
+**Форма вызова [`f32_isSignalingNaN`](../number.lm2#L13731):**
 
 ```lm2
 number\float\softfloat\f32_isSignalingNaN(input_arg1)
@@ -4520,7 +4520,7 @@ if: flag
 
 **Реализация C:** [f32_isSignalingNaN.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_isSignalingNaN.c&lang=ru#line-43)
 
-Источник: [softfloat.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L205) · [f32_isSignalingNaN.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_isSignalingNaN.c#L43)
+Источник: [softfloat.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-205) · [Адаптер LMX: number.lm2:13726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13726) · [f32_isSignalingNaN.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_isSignalingNaN.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4543,7 +4543,7 @@ bool f32_le ( float32_t , float32_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f32_le`](../number.lm2#L13429):**
+**Форма вызова [`f32_le`](../number.lm2#L13668):**
 
 ```lm2
 number\float\softfloat\f32_le(input_arg1 input_arg2)
@@ -4551,7 +4551,7 @@ number\float\softfloat\f32_le(input_arg1 input_arg2)
 
 **Реализация C:** [f32_le.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_le.c&lang=ru#line-43)
 
-Источник: [softfloat.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L200) · [f32_le.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_le.c#L43)
+Источник: [softfloat.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-200) · [Адаптер LMX: number.lm2:13649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13649) · [f32_le.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_le.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4574,7 +4574,7 @@ bool f32_le_quiet ( float32_t , float32_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f32_le_quiet`](../number.lm2#L13435):**
+**Форма вызова [`f32_le_quiet`](../number.lm2#L13674):**
 
 ```lm2
 number\float\softfloat\f32_le_quiet(input_arg1 input_arg2)
@@ -4582,7 +4582,7 @@ number\float\softfloat\f32_le_quiet(input_arg1 input_arg2)
 
 **Реализация C:** [f32_le_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_le_quiet.c&lang=ru#line-44)
 
-Источник: [softfloat.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L203) · [f32_le_quiet.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_le_quiet.c#L44)
+Источник: [softfloat.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-203) · [Адаптер LMX: number.lm2:13649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13649) · [f32_le_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_le_quiet.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4605,7 +4605,7 @@ bool f32_lt ( float32_t , float32_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f32_lt`](../number.lm2#L13441):**
+**Форма вызова [`f32_lt`](../number.lm2#L13680):**
 
 ```lm2
 number\float\softfloat\f32_lt(input_arg1 input_arg2)
@@ -4613,7 +4613,7 @@ number\float\softfloat\f32_lt(input_arg1 input_arg2)
 
 **Реализация C:** [f32_lt.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_lt.c&lang=ru#line-43)
 
-Источник: [softfloat.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L201) · [f32_lt.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_lt.c#L43)
+Источник: [softfloat.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-201) · [Адаптер LMX: number.lm2:13649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13649) · [f32_lt.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_lt.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4636,7 +4636,7 @@ bool f32_lt_quiet ( float32_t , float32_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f32_lt_quiet`](../number.lm2#L13447):**
+**Форма вызова [`f32_lt_quiet`](../number.lm2#L13686):**
 
 ```lm2
 number\float\softfloat\f32_lt_quiet(input_arg1 input_arg2)
@@ -4644,7 +4644,7 @@ number\float\softfloat\f32_lt_quiet(input_arg1 input_arg2)
 
 **Реализация C:** [f32_lt_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_lt_quiet.c&lang=ru#line-44)
 
-Источник: [softfloat.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L204) · [f32_lt_quiet.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_lt_quiet.c#L44)
+Источник: [softfloat.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-204) · [Адаптер LMX: number.lm2:13649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13649) · [f32_lt_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_lt_quiet.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4667,7 +4667,7 @@ float32_t f32_mul ( float32_t , float32_t )
 
 **Нативный результат:** `float32_t`.
 
-**Форма вызова [`f32_mul`](../number.lm2#L13381):**
+**Форма вызова [`f32_mul`](../number.lm2#L13620):**
 
 ```lm2
 number\float\softfloat\f32_mul(input_arg1 input_arg2)
@@ -4675,7 +4675,7 @@ number\float\softfloat\f32_mul(input_arg1 input_arg2)
 
 **Реализация C:** [f32_mul.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_mul.c&lang=ru#line-44)
 
-Источник: [softfloat.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L194) · [f32_mul.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_mul.c#L44)
+Источник: [softfloat.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-194) · [Адаптер LMX: number.lm2:13601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13601) · [f32_mul.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_mul.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4699,7 +4699,7 @@ float32_t f32_mulAdd ( float32_t , float32_t , float32_t )
 
 **Нативный результат:** `float32_t`.
 
-**Форма вызова [`f32_mulAdd`](../number.lm2#L13406):**
+**Форма вызова [`f32_mulAdd`](../number.lm2#L13645):**
 
 ```lm2
 number\float\softfloat\f32_mulAdd(input_arg1 input_arg2 input_arg3)
@@ -4707,7 +4707,7 @@ number\float\softfloat\f32_mulAdd(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f32_mulAdd.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_mulAdd.c&lang=ru#line-42)
 
-Источник: [softfloat.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L195) · [f32_mulAdd.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_mulAdd.c#L42)
+Источник: [softfloat.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-195) · [Адаптер LMX: number.lm2:13636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13636) · [f32_mulAdd.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_mulAdd.c&lang=ru#line-42)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4730,7 +4730,7 @@ float32_t f32_rem ( float32_t , float32_t )
 
 **Нативный результат:** `float32_t`.
 
-**Форма вызова [`f32_rem`](../number.lm2#L13387):**
+**Форма вызова [`f32_rem`](../number.lm2#L13626):**
 
 ```lm2
 number\float\softfloat\f32_rem(input_arg1 input_arg2)
@@ -4738,7 +4738,7 @@ number\float\softfloat\f32_rem(input_arg1 input_arg2)
 
 **Реализация C:** [f32_rem.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_rem.c&lang=ru#line-44)
 
-Источник: [softfloat.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L197) · [f32_rem.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_rem.c#L44)
+Источник: [softfloat.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-197) · [Адаптер LMX: number.lm2:13601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13601) · [f32_rem.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_rem.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4762,7 +4762,7 @@ float32_t f32_roundToInt ( float32_t , uint_fast8_t , bool )
 
 **Нативный результат:** `float32_t`.
 
-**Форма вызова [`f32_roundToInt`](../number.lm2#L14174):**
+**Форма вызова [`f32_roundToInt`](../number.lm2#L14413):**
 
 ```lm2
 number\float\softfloat\f32_roundToInt(input_arg1 input_arg2 input_arg3)
@@ -4770,7 +4770,7 @@ number\float\softfloat\f32_roundToInt(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f32_roundToInt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_roundToInt.c&lang=ru#line-44)
 
-Источник: [softfloat.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L191) · [f32_roundToInt.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_roundToInt.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-191) · [Адаптер LMX: number.lm2:14404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14404) · [f32_roundToInt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_roundToInt.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Числовые преобразования в C: по теме](https://devdocs.io/c/language/conversion) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4792,7 +4792,7 @@ float32_t f32_sqrt ( float32_t )
 
 **Нативный результат:** `float32_t`.
 
-**Форма вызова [`f32_sqrt`](../number.lm2#L13358):**
+**Форма вызова [`f32_sqrt`](../number.lm2#L13597):**
 
 ```lm2
 number\float\softfloat\f32_sqrt(input_arg1)
@@ -4800,7 +4800,7 @@ number\float\softfloat\f32_sqrt(input_arg1)
 
 **Реализация C:** [f32_sqrt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_sqrt.c&lang=ru#line-44)
 
-Источник: [softfloat.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L198) · [f32_sqrt.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_sqrt.c#L44)
+Источник: [softfloat.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-198) · [Адаптер LMX: number.lm2:13592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13592) · [f32_sqrt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_sqrt.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: sqrt (связанная операция C)](https://devdocs.io/c/numeric/math/sqrt) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4823,7 +4823,7 @@ float32_t f32_sub ( float32_t , float32_t )
 
 **Нативный результат:** `float32_t`.
 
-**Форма вызова [`f32_sub`](../number.lm2#L13393):**
+**Форма вызова [`f32_sub`](../number.lm2#L13632):**
 
 ```lm2
 number\float\softfloat\f32_sub(input_arg1 input_arg2)
@@ -4831,7 +4831,7 @@ number\float\softfloat\f32_sub(input_arg1 input_arg2)
 
 **Реализация C:** [f32_sub.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_sub.c&lang=ru#line-43)
 
-Источник: [softfloat.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L193) · [f32_sub.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_sub.c#L43)
+Источник: [softfloat.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-193) · [Адаптер LMX: number.lm2:13601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13601) · [f32_sub.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_sub.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4853,7 +4853,7 @@ extFloat80_t f32_to_extF80 ( float32_t )
 
 **Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`f32_to_extF80`](../number.lm2#L13456):**
+**Форма вызова [`f32_to_extF80`](../number.lm2#L13695):**
 
 ```lm2
 number\float\softfloat\f32_to_extF80(input_arg1)
@@ -4861,7 +4861,7 @@ number\float\softfloat\f32_to_extF80(input_arg1)
 
 **Реализация C:** [f32_to_extF80.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_extF80.c&lang=ru#line-44)
 
-Источник: [softfloat.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L186) · [f32_to_extF80.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_to_extF80.c#L44)
+Источник: [softfloat.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-186) · [Адаптер LMX: number.lm2:13690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13690) · [f32_to_extF80.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_extF80.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4882,7 +4882,7 @@ void f32_to_extF80M ( float32_t , extFloat80_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`f32_to_extF80M`](../number.lm2#L14149):**
+**Форма вызова [`f32_to_extF80M`](../number.lm2#L14388):**
 
 ```lm2
 number\float\softfloat\f32_to_extF80M(input_arg1 input_arg2)
@@ -4890,7 +4890,7 @@ number\float\softfloat\f32_to_extF80M(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [f32_to_extF80M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_extF80M.c&lang=ru#line-46) · [f32_to_extF80M.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_extF80M.c&lang=ru#line-55)
 
-Источник: [softfloat.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L189) · [f32_to_extF80M.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_to_extF80M.c#L46)
+Источник: [softfloat.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-189) · [Адаптер LMX: number.lm2:14382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14382) · [f32_to_extF80M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_extF80M.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4912,7 +4912,7 @@ float128_t f32_to_f128 ( float32_t )
 
 **Нативный результат:** `float128_t`.
 
-**Форма вызова [`f32_to_f128`](../number.lm2#L13465):**
+**Форма вызова [`f32_to_f128`](../number.lm2#L13704):**
 
 ```lm2
 number\float\softfloat\f32_to_f128(input_arg1)
@@ -4920,7 +4920,7 @@ number\float\softfloat\f32_to_f128(input_arg1)
 
 **Реализация C:** [f32_to_f128.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_f128.c&lang=ru#line-44)
 
-Источник: [softfloat.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L187) · [f32_to_f128.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_to_f128.c#L44)
+Источник: [softfloat.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-187) · [Адаптер LMX: number.lm2:13699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13699) · [f32_to_f128.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_f128.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4941,7 +4941,7 @@ void f32_to_f128M ( float32_t , float128_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`f32_to_f128M`](../number.lm2#L14160):**
+**Форма вызова [`f32_to_f128M`](../number.lm2#L14399):**
 
 ```lm2
 number\float\softfloat\f32_to_f128M(input_arg1 input_arg2)
@@ -4949,7 +4949,7 @@ number\float\softfloat\f32_to_f128M(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [f32_to_f128M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_f128M.c&lang=ru#line-46) · [f32_to_f128M.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_f128M.c&lang=ru#line-55)
 
-Источник: [softfloat.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L190) · [f32_to_f128M.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_to_f128M.c#L46)
+Источник: [softfloat.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-190) · [Адаптер LMX: number.lm2:14393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14393) · [f32_to_f128M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_f128M.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -4971,7 +4971,7 @@ float16_t f32_to_f16 ( float32_t )
 
 **Нативный результат:** `float16_t`.
 
-**Форма вызова [`f32_to_f16`](../number.lm2#L13474):**
+**Форма вызова [`f32_to_f16`](../number.lm2#L13713):**
 
 ```lm2
 number\float\softfloat\f32_to_f16(input_arg1)
@@ -4994,7 +4994,7 @@ ReadF32ToF16:
 
 **Реализация C:** [f32_to_f16.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_f16.c&lang=ru#line-44)
 
-Источник: [softfloat.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L183) · [f32_to_f16.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_to_f16.c#L44)
+Источник: [softfloat.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-183) · [Адаптер LMX: number.lm2:13708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13708) · [f32_to_f16.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_f16.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5016,7 +5016,7 @@ float64_t f32_to_f64 ( float32_t )
 
 **Нативный результат:** `float64_t`.
 
-**Форма вызова [`f32_to_f64`](../number.lm2#L13483):**
+**Форма вызова [`f32_to_f64`](../number.lm2#L13722):**
 
 ```lm2
 number\float\softfloat\f32_to_f64(input_arg1)
@@ -5024,7 +5024,7 @@ number\float\softfloat\f32_to_f64(input_arg1)
 
 **Реализация C:** [f32_to_f64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_f64.c&lang=ru#line-44)
 
-Источник: [softfloat.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L184) · [f32_to_f64.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_to_f64.c#L44)
+Источник: [softfloat.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-184) · [Адаптер LMX: number.lm2:13717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13717) · [f32_to_f64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_f64.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5048,7 +5048,7 @@ int_fast32_t f32_to_i32 ( float32_t , uint_fast8_t , bool )
 
 **Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`f32_to_i32`](../number.lm2#L14187):**
+**Форма вызова [`f32_to_i32`](../number.lm2#L14426):**
 
 ```lm2
 number\float\softfloat\f32_to_i32(input_arg1 input_arg2 input_arg3)
@@ -5056,7 +5056,7 @@ number\float\softfloat\f32_to_i32(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f32_to_i32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_i32.c&lang=ru#line-44)
 
-Источник: [softfloat.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L177) · [f32_to_i32.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_to_i32.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-177) · [Адаптер LMX: number.lm2:14417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14417) · [f32_to_i32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_i32.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5079,7 +5079,7 @@ int_fast32_t f32_to_i32_r_minMag ( float32_t , bool )
 
 **Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`f32_to_i32_r_minMag`](../number.lm2#L14105):**
+**Форма вызова [`f32_to_i32_r_minMag`](../number.lm2#L14344):**
 
 ```lm2
 number\float\softfloat\f32_to_i32_r_minMag(input_arg1 input_arg2)
@@ -5087,7 +5087,7 @@ number\float\softfloat\f32_to_i32_r_minMag(input_arg1 input_arg2)
 
 **Реализация C:** [f32_to_i32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_i32_r_minMag.c&lang=ru#line-44)
 
-Источник: [softfloat.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L181) · [f32_to_i32_r_minMag.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_to_i32_r_minMag.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-181) · [Адаптер LMX: number.lm2:14337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14337) · [f32_to_i32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_i32_r_minMag.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5111,7 +5111,7 @@ int_fast64_t f32_to_i64 ( float32_t , uint_fast8_t , bool )
 
 **Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`f32_to_i64`](../number.lm2#L14200):**
+**Форма вызова [`f32_to_i64`](../number.lm2#L14439):**
 
 ```lm2
 number\float\softfloat\f32_to_i64(input_arg1 input_arg2 input_arg3)
@@ -5119,7 +5119,7 @@ number\float\softfloat\f32_to_i64(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f32_to_i64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_i64.c&lang=ru#line-44)
 
-Источник: [softfloat.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L178) · [f32_to_i64.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_to_i64.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-178) · [Адаптер LMX: number.lm2:14430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14430) · [f32_to_i64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_i64.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5142,7 +5142,7 @@ int_fast64_t f32_to_i64_r_minMag ( float32_t , bool )
 
 **Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`f32_to_i64_r_minMag`](../number.lm2#L14116):**
+**Форма вызова [`f32_to_i64_r_minMag`](../number.lm2#L14355):**
 
 ```lm2
 number\float\softfloat\f32_to_i64_r_minMag(input_arg1 input_arg2)
@@ -5150,7 +5150,7 @@ number\float\softfloat\f32_to_i64_r_minMag(input_arg1 input_arg2)
 
 **Реализация C:** [f32_to_i64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_i64_r_minMag.c&lang=ru#line-44)
 
-Источник: [softfloat.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L182) · [f32_to_i64_r_minMag.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_to_i64_r_minMag.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-182) · [Адаптер LMX: number.lm2:14348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14348) · [f32_to_i64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_i64_r_minMag.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5174,7 +5174,7 @@ uint_fast32_t f32_to_ui32 ( float32_t , uint_fast8_t , bool )
 
 **Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`f32_to_ui32`](../number.lm2#L14213):**
+**Форма вызова [`f32_to_ui32`](../number.lm2#L14452):**
 
 ```lm2
 number\float\softfloat\f32_to_ui32(input_arg1 input_arg2 input_arg3)
@@ -5182,7 +5182,7 @@ number\float\softfloat\f32_to_ui32(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f32_to_ui32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_ui32.c&lang=ru#line-44)
 
-Источник: [softfloat.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L175) · [f32_to_ui32.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_to_ui32.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-175) · [Адаптер LMX: number.lm2:14443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14443) · [f32_to_ui32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_ui32.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5205,7 +5205,7 @@ uint_fast32_t f32_to_ui32_r_minMag ( float32_t , bool )
 
 **Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`f32_to_ui32_r_minMag`](../number.lm2#L14127):**
+**Форма вызова [`f32_to_ui32_r_minMag`](../number.lm2#L14366):**
 
 ```lm2
 number\float\softfloat\f32_to_ui32_r_minMag(input_arg1 input_arg2)
@@ -5213,7 +5213,7 @@ number\float\softfloat\f32_to_ui32_r_minMag(input_arg1 input_arg2)
 
 **Реализация C:** [f32_to_ui32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_ui32_r_minMag.c&lang=ru#line-44)
 
-Источник: [softfloat.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L179) · [f32_to_ui32_r_minMag.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_to_ui32_r_minMag.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-179) · [Адаптер LMX: number.lm2:14359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14359) · [f32_to_ui32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_ui32_r_minMag.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5237,7 +5237,7 @@ uint_fast64_t f32_to_ui64 ( float32_t , uint_fast8_t , bool )
 
 **Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`f32_to_ui64`](../number.lm2#L14226):**
+**Форма вызова [`f32_to_ui64`](../number.lm2#L14465):**
 
 ```lm2
 number\float\softfloat\f32_to_ui64(input_arg1 input_arg2 input_arg3)
@@ -5245,7 +5245,7 @@ number\float\softfloat\f32_to_ui64(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f32_to_ui64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_ui64.c&lang=ru#line-44)
 
-Источник: [softfloat.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L176) · [f32_to_ui64.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_to_ui64.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-176) · [Адаптер LMX: number.lm2:14456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14456) · [f32_to_ui64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_ui64.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5268,7 +5268,7 @@ uint_fast64_t f32_to_ui64_r_minMag ( float32_t , bool )
 
 **Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`f32_to_ui64_r_minMag`](../number.lm2#L14138):**
+**Форма вызова [`f32_to_ui64_r_minMag`](../number.lm2#L14377):**
 
 ```lm2
 number\float\softfloat\f32_to_ui64_r_minMag(input_arg1 input_arg2)
@@ -5276,7 +5276,7 @@ number\float\softfloat\f32_to_ui64_r_minMag(input_arg1 input_arg2)
 
 **Реализация C:** [f32_to_ui64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_ui64_r_minMag.c&lang=ru#line-44)
 
-Источник: [softfloat.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L180) · [f32_to_ui64_r_minMag.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f32_to_ui64_r_minMag.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-180) · [Адаптер LMX: number.lm2:14370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14370) · [f32_to_ui64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_ui64_r_minMag.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5299,7 +5299,7 @@ float64_t f64_add ( float64_t , float64_t )
 
 **Нативный результат:** `float64_t`.
 
-**Форма вызова [`f64_add`](../number.lm2#L13523):**
+**Форма вызова [`f64_add`](../number.lm2#L13762):**
 
 ```lm2
 number\float\softfloat\f64_add(input_arg1 input_arg2)
@@ -5323,7 +5323,7 @@ ReadF64Add:
 
 **Реализация C:** [f64_add.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_add.c&lang=ru#line-43)
 
-Источник: [softfloat.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L227) · [f64_add.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_add.c#L43)
+Источник: [softfloat.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-227) · [Адаптер LMX: number.lm2:13755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13755) · [f64_add.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_add.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5382,7 +5382,7 @@ float64_t f64_div ( float64_t , float64_t )
 
 **Нативный результат:** `float64_t`.
 
-**Форма вызова [`f64_div`](../number.lm2#L13529):**
+**Форма вызова [`f64_div`](../number.lm2#L13768):**
 
 ```lm2
 number\float\softfloat\f64_div(input_arg1 input_arg2)
@@ -5390,7 +5390,7 @@ number\float\softfloat\f64_div(input_arg1 input_arg2)
 
 **Реализация C:** [f64_div.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_div.c&lang=ru#line-44)
 
-Источник: [softfloat.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L231) · [f64_div.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_div.c#L44)
+Источник: [softfloat.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-231) · [Адаптер LMX: number.lm2:13755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13755) · [f64_div.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_div.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5413,7 +5413,7 @@ bool f64_eq ( float64_t , float64_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f64_eq`](../number.lm2#L13571):**
+**Форма вызова [`f64_eq`](../number.lm2#L13810):**
 
 ```lm2
 number\float\softfloat\f64_eq(input_arg1 input_arg2)
@@ -5421,7 +5421,7 @@ number\float\softfloat\f64_eq(input_arg1 input_arg2)
 
 **Реализация C:** [f64_eq.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_eq.c&lang=ru#line-44)
 
-Источник: [softfloat.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L234) · [f64_eq.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_eq.c#L44)
+Источник: [softfloat.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-234) · [Адаптер LMX: number.lm2:13803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13803) · [f64_eq.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_eq.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5444,7 +5444,7 @@ bool f64_eq_signaling ( float64_t , float64_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f64_eq_signaling`](../number.lm2#L13577):**
+**Форма вызова [`f64_eq_signaling`](../number.lm2#L13816):**
 
 ```lm2
 number\float\softfloat\f64_eq_signaling(input_arg1 input_arg2)
@@ -5452,7 +5452,7 @@ number\float\softfloat\f64_eq_signaling(input_arg1 input_arg2)
 
 **Реализация C:** [f64_eq_signaling.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_eq_signaling.c&lang=ru#line-43)
 
-Источник: [softfloat.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L237) · [f64_eq_signaling.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_eq_signaling.c#L43)
+Источник: [softfloat.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-237) · [Адаптер LMX: number.lm2:13803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13803) · [f64_eq_signaling.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_eq_signaling.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5474,7 +5474,7 @@ bool f64_isSignalingNaN ( float64_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f64_isSignalingNaN`](../number.lm2#L13646):**
+**Форма вызова [`f64_isSignalingNaN`](../number.lm2#L13885):**
 
 ```lm2
 number\float\softfloat\f64_isSignalingNaN(input_arg1)
@@ -5496,7 +5496,7 @@ if: flag
 
 **Реализация C:** [f64_isSignalingNaN.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_isSignalingNaN.c&lang=ru#line-43)
 
-Источник: [softfloat.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L240) · [f64_isSignalingNaN.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_isSignalingNaN.c#L43)
+Источник: [softfloat.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-240) · [Адаптер LMX: number.lm2:13880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13880) · [f64_isSignalingNaN.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_isSignalingNaN.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5519,7 +5519,7 @@ bool f64_le ( float64_t , float64_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f64_le`](../number.lm2#L13583):**
+**Форма вызова [`f64_le`](../number.lm2#L13822):**
 
 ```lm2
 number\float\softfloat\f64_le(input_arg1 input_arg2)
@@ -5527,7 +5527,7 @@ number\float\softfloat\f64_le(input_arg1 input_arg2)
 
 **Реализация C:** [f64_le.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_le.c&lang=ru#line-43)
 
-Источник: [softfloat.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L235) · [f64_le.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_le.c#L43)
+Источник: [softfloat.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-235) · [Адаптер LMX: number.lm2:13803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13803) · [f64_le.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_le.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5550,7 +5550,7 @@ bool f64_le_quiet ( float64_t , float64_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f64_le_quiet`](../number.lm2#L13589):**
+**Форма вызова [`f64_le_quiet`](../number.lm2#L13828):**
 
 ```lm2
 number\float\softfloat\f64_le_quiet(input_arg1 input_arg2)
@@ -5558,7 +5558,7 @@ number\float\softfloat\f64_le_quiet(input_arg1 input_arg2)
 
 **Реализация C:** [f64_le_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_le_quiet.c&lang=ru#line-44)
 
-Источник: [softfloat.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L238) · [f64_le_quiet.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_le_quiet.c#L44)
+Источник: [softfloat.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-238) · [Адаптер LMX: number.lm2:13803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13803) · [f64_le_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_le_quiet.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5581,7 +5581,7 @@ bool f64_lt ( float64_t , float64_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f64_lt`](../number.lm2#L13595):**
+**Форма вызова [`f64_lt`](../number.lm2#L13834):**
 
 ```lm2
 number\float\softfloat\f64_lt(input_arg1 input_arg2)
@@ -5589,7 +5589,7 @@ number\float\softfloat\f64_lt(input_arg1 input_arg2)
 
 **Реализация C:** [f64_lt.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_lt.c&lang=ru#line-43)
 
-Источник: [softfloat.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L236) · [f64_lt.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_lt.c#L43)
+Источник: [softfloat.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-236) · [Адаптер LMX: number.lm2:13803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13803) · [f64_lt.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_lt.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5612,7 +5612,7 @@ bool f64_lt_quiet ( float64_t , float64_t )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`f64_lt_quiet`](../number.lm2#L13601):**
+**Форма вызова [`f64_lt_quiet`](../number.lm2#L13840):**
 
 ```lm2
 number\float\softfloat\f64_lt_quiet(input_arg1 input_arg2)
@@ -5620,7 +5620,7 @@ number\float\softfloat\f64_lt_quiet(input_arg1 input_arg2)
 
 **Реализация C:** [f64_lt_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_lt_quiet.c&lang=ru#line-44)
 
-Источник: [softfloat.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L239) · [f64_lt_quiet.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_lt_quiet.c#L44)
+Источник: [softfloat.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-239) · [Адаптер LMX: number.lm2:13803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13803) · [f64_lt_quiet.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_lt_quiet.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5643,7 +5643,7 @@ float64_t f64_mul ( float64_t , float64_t )
 
 **Нативный результат:** `float64_t`.
 
-**Форма вызова [`f64_mul`](../number.lm2#L13535):**
+**Форма вызова [`f64_mul`](../number.lm2#L13774):**
 
 ```lm2
 number\float\softfloat\f64_mul(input_arg1 input_arg2)
@@ -5651,7 +5651,7 @@ number\float\softfloat\f64_mul(input_arg1 input_arg2)
 
 **Реализация C:** [f64_mul.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_mul.c&lang=ru#line-44)
 
-Источник: [softfloat.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L229) · [f64_mul.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_mul.c#L44)
+Источник: [softfloat.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-229) · [Адаптер LMX: number.lm2:13755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13755) · [f64_mul.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_mul.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5675,7 +5675,7 @@ float64_t f64_mulAdd ( float64_t , float64_t , float64_t )
 
 **Нативный результат:** `float64_t`.
 
-**Форма вызова [`f64_mulAdd`](../number.lm2#L13560):**
+**Форма вызова [`f64_mulAdd`](../number.lm2#L13799):**
 
 ```lm2
 number\float\softfloat\f64_mulAdd(input_arg1 input_arg2 input_arg3)
@@ -5683,7 +5683,7 @@ number\float\softfloat\f64_mulAdd(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f64_mulAdd.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_mulAdd.c&lang=ru#line-42)
 
-Источник: [softfloat.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L230) · [f64_mulAdd.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_mulAdd.c#L42)
+Источник: [softfloat.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-230) · [Адаптер LMX: number.lm2:13790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13790) · [f64_mulAdd.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_mulAdd.c&lang=ru#line-42)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5706,7 +5706,7 @@ float64_t f64_rem ( float64_t , float64_t )
 
 **Нативный результат:** `float64_t`.
 
-**Форма вызова [`f64_rem`](../number.lm2#L13541):**
+**Форма вызова [`f64_rem`](../number.lm2#L13780):**
 
 ```lm2
 number\float\softfloat\f64_rem(input_arg1 input_arg2)
@@ -5714,7 +5714,7 @@ number\float\softfloat\f64_rem(input_arg1 input_arg2)
 
 **Реализация C:** [f64_rem.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_rem.c&lang=ru#line-44)
 
-Источник: [softfloat.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L232) · [f64_rem.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_rem.c#L44)
+Источник: [softfloat.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-232) · [Адаптер LMX: number.lm2:13755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13755) · [f64_rem.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_rem.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5738,7 +5738,7 @@ float64_t f64_roundToInt ( float64_t , uint_fast8_t , bool )
 
 **Нативный результат:** `float64_t`.
 
-**Форма вызова [`f64_roundToInt`](../number.lm2#L14307):**
+**Форма вызова [`f64_roundToInt`](../number.lm2#L14546):**
 
 ```lm2
 number\float\softfloat\f64_roundToInt(input_arg1 input_arg2 input_arg3)
@@ -5746,7 +5746,7 @@ number\float\softfloat\f64_roundToInt(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f64_roundToInt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_roundToInt.c&lang=ru#line-44)
 
-Источник: [softfloat.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L226) · [f64_roundToInt.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_roundToInt.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-226) · [Адаптер LMX: number.lm2:14537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14537) · [f64_roundToInt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_roundToInt.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Числовые преобразования в C: по теме](https://devdocs.io/c/language/conversion) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5768,7 +5768,7 @@ float64_t f64_sqrt ( float64_t )
 
 **Нативный результат:** `float64_t`.
 
-**Форма вызова [`f64_sqrt`](../number.lm2#L13512):**
+**Форма вызова [`f64_sqrt`](../number.lm2#L13751):**
 
 ```lm2
 number\float\softfloat\f64_sqrt(input_arg1)
@@ -5776,7 +5776,7 @@ number\float\softfloat\f64_sqrt(input_arg1)
 
 **Реализация C:** [f64_sqrt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_sqrt.c&lang=ru#line-44)
 
-Источник: [softfloat.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L233) · [f64_sqrt.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_sqrt.c#L44)
+Источник: [softfloat.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-233) · [Адаптер LMX: number.lm2:13746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13746) · [f64_sqrt.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_sqrt.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: sqrt (связанная операция C)](https://devdocs.io/c/numeric/math/sqrt) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5799,7 +5799,7 @@ float64_t f64_sub ( float64_t , float64_t )
 
 **Нативный результат:** `float64_t`.
 
-**Форма вызова [`f64_sub`](../number.lm2#L13547):**
+**Форма вызова [`f64_sub`](../number.lm2#L13786):**
 
 ```lm2
 number\float\softfloat\f64_sub(input_arg1 input_arg2)
@@ -5807,7 +5807,7 @@ number\float\softfloat\f64_sub(input_arg1 input_arg2)
 
 **Реализация C:** [f64_sub.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_sub.c&lang=ru#line-43)
 
-Источник: [softfloat.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L228) · [f64_sub.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_sub.c#L43)
+Источник: [softfloat.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-228) · [Адаптер LMX: number.lm2:13755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13755) · [f64_sub.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_sub.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5829,7 +5829,7 @@ extFloat80_t f64_to_extF80 ( float64_t )
 
 **Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`f64_to_extF80`](../number.lm2#L13610):**
+**Форма вызова [`f64_to_extF80`](../number.lm2#L13849):**
 
 ```lm2
 number\float\softfloat\f64_to_extF80(input_arg1)
@@ -5837,7 +5837,7 @@ number\float\softfloat\f64_to_extF80(input_arg1)
 
 **Реализация C:** [f64_to_extF80.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_extF80.c&lang=ru#line-44)
 
-Источник: [softfloat.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L221) · [f64_to_extF80.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_to_extF80.c#L44)
+Источник: [softfloat.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-221) · [Адаптер LMX: number.lm2:13844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13844) · [f64_to_extF80.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_extF80.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5858,7 +5858,7 @@ void f64_to_extF80M ( float64_t , extFloat80_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`f64_to_extF80M`](../number.lm2#L14282):**
+**Форма вызова [`f64_to_extF80M`](../number.lm2#L14521):**
 
 ```lm2
 number\float\softfloat\f64_to_extF80M(input_arg1 input_arg2)
@@ -5866,7 +5866,7 @@ number\float\softfloat\f64_to_extF80M(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [f64_to_extF80M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_extF80M.c&lang=ru#line-46) · [f64_to_extF80M.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_extF80M.c&lang=ru#line-55)
 
-Источник: [softfloat.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L224) · [f64_to_extF80M.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_to_extF80M.c#L46)
+Источник: [softfloat.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-224) · [Адаптер LMX: number.lm2:14515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14515) · [f64_to_extF80M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_extF80M.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5888,7 +5888,7 @@ float128_t f64_to_f128 ( float64_t )
 
 **Нативный результат:** `float128_t`.
 
-**Форма вызова [`f64_to_f128`](../number.lm2#L13619):**
+**Форма вызова [`f64_to_f128`](../number.lm2#L13858):**
 
 ```lm2
 number\float\softfloat\f64_to_f128(input_arg1)
@@ -5896,7 +5896,7 @@ number\float\softfloat\f64_to_f128(input_arg1)
 
 **Реализация C:** [f64_to_f128.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_f128.c&lang=ru#line-44)
 
-Источник: [softfloat.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L222) · [f64_to_f128.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_to_f128.c#L44)
+Источник: [softfloat.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-222) · [Адаптер LMX: number.lm2:13853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13853) · [f64_to_f128.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_f128.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5917,7 +5917,7 @@ void f64_to_f128M ( float64_t , float128_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`f64_to_f128M`](../number.lm2#L14293):**
+**Форма вызова [`f64_to_f128M`](../number.lm2#L14532):**
 
 ```lm2
 number\float\softfloat\f64_to_f128M(input_arg1 input_arg2)
@@ -5925,7 +5925,7 @@ number\float\softfloat\f64_to_f128M(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [f64_to_f128M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_f128M.c&lang=ru#line-46) · [f64_to_f128M.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_f128M.c&lang=ru#line-55)
 
-Источник: [softfloat.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L225) · [f64_to_f128M.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_to_f128M.c#L46)
+Источник: [softfloat.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-225) · [Адаптер LMX: number.lm2:14526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14526) · [f64_to_f128M.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_f128M.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5947,7 +5947,7 @@ float16_t f64_to_f16 ( float64_t )
 
 **Нативный результат:** `float16_t`.
 
-**Форма вызова [`f64_to_f16`](../number.lm2#L13628):**
+**Форма вызова [`f64_to_f16`](../number.lm2#L13867):**
 
 ```lm2
 number\float\softfloat\f64_to_f16(input_arg1)
@@ -5970,7 +5970,7 @@ ReadF64ToF16:
 
 **Реализация C:** [f64_to_f16.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_f16.c&lang=ru#line-44)
 
-Источник: [softfloat.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L218) · [f64_to_f16.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_to_f16.c#L44)
+Источник: [softfloat.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-218) · [Адаптер LMX: number.lm2:13862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13862) · [f64_to_f16.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_f16.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -5992,7 +5992,7 @@ float32_t f64_to_f32 ( float64_t )
 
 **Нативный результат:** `float32_t`.
 
-**Форма вызова [`f64_to_f32`](../number.lm2#L13637):**
+**Форма вызова [`f64_to_f32`](../number.lm2#L13876):**
 
 ```lm2
 number\float\softfloat\f64_to_f32(input_arg1)
@@ -6000,7 +6000,7 @@ number\float\softfloat\f64_to_f32(input_arg1)
 
 **Реализация C:** [f64_to_f32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_f32.c&lang=ru#line-44)
 
-Источник: [softfloat.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L219) · [f64_to_f32.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_to_f32.c#L44)
+Источник: [softfloat.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-219) · [Адаптер LMX: number.lm2:13871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13871) · [f64_to_f32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_f32.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6024,7 +6024,7 @@ int_fast32_t f64_to_i32 ( float64_t , uint_fast8_t , bool )
 
 **Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`f64_to_i32`](../number.lm2#L14320):**
+**Форма вызова [`f64_to_i32`](../number.lm2#L14559):**
 
 ```lm2
 number\float\softfloat\f64_to_i32(input_arg1 input_arg2 input_arg3)
@@ -6032,7 +6032,7 @@ number\float\softfloat\f64_to_i32(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f64_to_i32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_i32.c&lang=ru#line-44)
 
-Источник: [softfloat.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L212) · [f64_to_i32.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_to_i32.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-212) · [Адаптер LMX: number.lm2:14550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14550) · [f64_to_i32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_i32.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6055,7 +6055,7 @@ int_fast32_t f64_to_i32_r_minMag ( float64_t , bool )
 
 **Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`f64_to_i32_r_minMag`](../number.lm2#L14238):**
+**Форма вызова [`f64_to_i32_r_minMag`](../number.lm2#L14477):**
 
 ```lm2
 number\float\softfloat\f64_to_i32_r_minMag(input_arg1 input_arg2)
@@ -6063,7 +6063,7 @@ number\float\softfloat\f64_to_i32_r_minMag(input_arg1 input_arg2)
 
 **Реализация C:** [f64_to_i32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_i32_r_minMag.c&lang=ru#line-44)
 
-Источник: [softfloat.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L216) · [f64_to_i32_r_minMag.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_to_i32_r_minMag.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-216) · [Адаптер LMX: number.lm2:14470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14470) · [f64_to_i32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_i32_r_minMag.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6087,7 +6087,7 @@ int_fast64_t f64_to_i64 ( float64_t , uint_fast8_t , bool )
 
 **Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`f64_to_i64`](../number.lm2#L14333):**
+**Форма вызова [`f64_to_i64`](../number.lm2#L14572):**
 
 ```lm2
 number\float\softfloat\f64_to_i64(input_arg1 input_arg2 input_arg3)
@@ -6095,7 +6095,7 @@ number\float\softfloat\f64_to_i64(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f64_to_i64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_i64.c&lang=ru#line-44)
 
-Источник: [softfloat.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L213) · [f64_to_i64.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_to_i64.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-213) · [Адаптер LMX: number.lm2:14563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14563) · [f64_to_i64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_i64.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6118,7 +6118,7 @@ int_fast64_t f64_to_i64_r_minMag ( float64_t , bool )
 
 **Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`f64_to_i64_r_minMag`](../number.lm2#L14249):**
+**Форма вызова [`f64_to_i64_r_minMag`](../number.lm2#L14488):**
 
 ```lm2
 number\float\softfloat\f64_to_i64_r_minMag(input_arg1 input_arg2)
@@ -6126,7 +6126,7 @@ number\float\softfloat\f64_to_i64_r_minMag(input_arg1 input_arg2)
 
 **Реализация C:** [f64_to_i64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_i64_r_minMag.c&lang=ru#line-44)
 
-Источник: [softfloat.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L217) · [f64_to_i64_r_minMag.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_to_i64_r_minMag.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-217) · [Адаптер LMX: number.lm2:14481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14481) · [f64_to_i64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_i64_r_minMag.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6150,7 +6150,7 @@ uint_fast32_t f64_to_ui32 ( float64_t , uint_fast8_t , bool )
 
 **Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`f64_to_ui32`](../number.lm2#L14346):**
+**Форма вызова [`f64_to_ui32`](../number.lm2#L14585):**
 
 ```lm2
 number\float\softfloat\f64_to_ui32(input_arg1 input_arg2 input_arg3)
@@ -6158,7 +6158,7 @@ number\float\softfloat\f64_to_ui32(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f64_to_ui32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_ui32.c&lang=ru#line-44)
 
-Источник: [softfloat.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L210) · [f64_to_ui32.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_to_ui32.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-210) · [Адаптер LMX: number.lm2:14576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14576) · [f64_to_ui32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_ui32.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6181,7 +6181,7 @@ uint_fast32_t f64_to_ui32_r_minMag ( float64_t , bool )
 
 **Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`f64_to_ui32_r_minMag`](../number.lm2#L14260):**
+**Форма вызова [`f64_to_ui32_r_minMag`](../number.lm2#L14499):**
 
 ```lm2
 number\float\softfloat\f64_to_ui32_r_minMag(input_arg1 input_arg2)
@@ -6189,7 +6189,7 @@ number\float\softfloat\f64_to_ui32_r_minMag(input_arg1 input_arg2)
 
 **Реализация C:** [f64_to_ui32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_ui32_r_minMag.c&lang=ru#line-44)
 
-Источник: [softfloat.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L214) · [f64_to_ui32_r_minMag.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_to_ui32_r_minMag.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-214) · [Адаптер LMX: number.lm2:14492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14492) · [f64_to_ui32_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_ui32_r_minMag.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6213,7 +6213,7 @@ uint_fast64_t f64_to_ui64 ( float64_t , uint_fast8_t , bool )
 
 **Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`f64_to_ui64`](../number.lm2#L14359):**
+**Форма вызова [`f64_to_ui64`](../number.lm2#L14598):**
 
 ```lm2
 number\float\softfloat\f64_to_ui64(input_arg1 input_arg2 input_arg3)
@@ -6221,7 +6221,7 @@ number\float\softfloat\f64_to_ui64(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [f64_to_ui64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_ui64.c&lang=ru#line-44)
 
-Источник: [softfloat.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L211) · [f64_to_ui64.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_to_ui64.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-211) · [Адаптер LMX: number.lm2:14589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14589) · [f64_to_ui64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_ui64.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6244,7 +6244,7 @@ uint_fast64_t f64_to_ui64_r_minMag ( float64_t , bool )
 
 **Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`f64_to_ui64_r_minMag`](../number.lm2#L14271):**
+**Форма вызова [`f64_to_ui64_r_minMag`](../number.lm2#L14510):**
 
 ```lm2
 number\float\softfloat\f64_to_ui64_r_minMag(input_arg1 input_arg2)
@@ -6252,7 +6252,7 @@ number\float\softfloat\f64_to_ui64_r_minMag(input_arg1 input_arg2)
 
 **Реализация C:** [f64_to_ui64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_ui64_r_minMag.c&lang=ru#line-44)
 
-Источник: [softfloat.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L215) · [f64_to_ui64_r_minMag.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/f64_to_ui64_r_minMag.c#L44) · [s_roundToI32.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/s_roundToI32.c#L88)
+Источник: [softfloat.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-215) · [Адаптер LMX: number.lm2:14503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14503) · [f64_to_ui64_r_minMag.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_ui64_r_minMag.c&lang=ru#line-44) · [s_roundToI32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fs_roundToI32.c&lang=ru#line-88)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6274,7 +6274,7 @@ extFloat80_t i32_to_extF80 ( int32_t )
 
 **Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`i32_to_extF80`](../number.lm2#L13656):**
+**Форма вызова [`i32_to_extF80`](../number.lm2#L13895):**
 
 ```lm2
 number\float\softfloat\i32_to_extF80(input_arg1)
@@ -6282,7 +6282,7 @@ number\float\softfloat\i32_to_extF80(input_arg1)
 
 **Реализация C:** [i32_to_extF80.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_extF80.c&lang=ru#line-43)
 
-Источник: [softfloat.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L122) · [i32_to_extF80.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/i32_to_extF80.c#L43)
+Источник: [softfloat.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-122) · [Адаптер LMX: number.lm2:13890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13890) · [i32_to_extF80.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_extF80.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6303,7 +6303,7 @@ void i32_to_extF80M ( int32_t , extFloat80_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`i32_to_extF80M`](../number.lm2#L14370):**
+**Форма вызова [`i32_to_extF80M`](../number.lm2#L14609):**
 
 ```lm2
 number\float\softfloat\i32_to_extF80M(input_arg1 input_arg2)
@@ -6311,7 +6311,7 @@ number\float\softfloat\i32_to_extF80M(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [i32_to_extF80M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_extF80M.c&lang=ru#line-44) · [i32_to_extF80M.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_extF80M.c&lang=ru#line-53)
 
-Источник: [softfloat.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L125) · [i32_to_extF80M.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/i32_to_extF80M.c#L44)
+Источник: [softfloat.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-125) · [Адаптер LMX: number.lm2:14603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14603) · [i32_to_extF80M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_extF80M.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6333,7 +6333,7 @@ float128_t i32_to_f128 ( int32_t )
 
 **Нативный результат:** `float128_t`.
 
-**Форма вызова [`i32_to_f128`](../number.lm2#L13665):**
+**Форма вызова [`i32_to_f128`](../number.lm2#L13904):**
 
 ```lm2
 number\float\softfloat\i32_to_f128(input_arg1)
@@ -6341,7 +6341,7 @@ number\float\softfloat\i32_to_f128(input_arg1)
 
 **Реализация C:** [i32_to_f128.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_f128.c&lang=ru#line-42)
 
-Источник: [softfloat.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L123) · [i32_to_f128.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/i32_to_f128.c#L42)
+Источник: [softfloat.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-123) · [Адаптер LMX: number.lm2:13899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13899) · [i32_to_f128.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_f128.c&lang=ru#line-42)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6362,7 +6362,7 @@ void i32_to_f128M ( int32_t , float128_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`i32_to_f128M`](../number.lm2#L14381):**
+**Форма вызова [`i32_to_f128M`](../number.lm2#L14620):**
 
 ```lm2
 number\float\softfloat\i32_to_f128M(input_arg1 input_arg2)
@@ -6370,7 +6370,7 @@ number\float\softfloat\i32_to_f128M(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [i32_to_f128M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_f128M.c&lang=ru#line-44) · [i32_to_f128M.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_f128M.c&lang=ru#line-53)
 
-Источник: [softfloat.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L126) · [i32_to_f128M.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/i32_to_f128M.c#L44)
+Источник: [softfloat.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-126) · [Адаптер LMX: number.lm2:14614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14614) · [i32_to_f128M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_f128M.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6392,7 +6392,7 @@ float16_t i32_to_f16 ( int32_t )
 
 **Нативный результат:** `float16_t`.
 
-**Форма вызова [`i32_to_f16`](../number.lm2#L13674):**
+**Форма вызова [`i32_to_f16`](../number.lm2#L13913):**
 
 ```lm2
 number\float\softfloat\i32_to_f16(input_arg1)
@@ -6415,7 +6415,7 @@ ReadI32ToF16:
 
 **Реализация C:** [i32_to_f16.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_f16.c&lang=ru#line-43)
 
-Источник: [softfloat.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L118) · [i32_to_f16.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/i32_to_f16.c#L43)
+Источник: [softfloat.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-118) · [Адаптер LMX: number.lm2:13908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13908) · [i32_to_f16.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_f16.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6437,7 +6437,7 @@ float32_t i32_to_f32 ( int32_t )
 
 **Нативный результат:** `float32_t`.
 
-**Форма вызова [`i32_to_f32`](../number.lm2#L13683):**
+**Форма вызова [`i32_to_f32`](../number.lm2#L13922):**
 
 ```lm2
 number\float\softfloat\i32_to_f32(input_arg1)
@@ -6445,7 +6445,7 @@ number\float\softfloat\i32_to_f32(input_arg1)
 
 **Реализация C:** [i32_to_f32.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_f32.c&lang=ru#line-43)
 
-Источник: [softfloat.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L119) · [i32_to_f32.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/i32_to_f32.c#L43)
+Источник: [softfloat.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-119) · [Адаптер LMX: number.lm2:13917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13917) · [i32_to_f32.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_f32.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6467,7 +6467,7 @@ float64_t i32_to_f64 ( int32_t )
 
 **Нативный результат:** `float64_t`.
 
-**Форма вызова [`i32_to_f64`](../number.lm2#L13692):**
+**Форма вызова [`i32_to_f64`](../number.lm2#L13931):**
 
 ```lm2
 number\float\softfloat\i32_to_f64(input_arg1)
@@ -6475,7 +6475,7 @@ number\float\softfloat\i32_to_f64(input_arg1)
 
 **Реализация C:** [i32_to_f64.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_f64.c&lang=ru#line-43)
 
-Источник: [softfloat.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L120) · [i32_to_f64.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/i32_to_f64.c#L43)
+Источник: [softfloat.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-120) · [Адаптер LMX: number.lm2:13926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13926) · [i32_to_f64.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_f64.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6497,7 +6497,7 @@ extFloat80_t i64_to_extF80 ( int64_t )
 
 **Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`i64_to_extF80`](../number.lm2#L13702):**
+**Форма вызова [`i64_to_extF80`](../number.lm2#L13941):**
 
 ```lm2
 number\float\softfloat\i64_to_extF80(input_arg1)
@@ -6505,7 +6505,7 @@ number\float\softfloat\i64_to_extF80(input_arg1)
 
 **Реализация C:** [i64_to_extF80.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_extF80.c&lang=ru#line-43)
 
-Источник: [softfloat.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L131) · [i64_to_extF80.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/i64_to_extF80.c#L43)
+Источник: [softfloat.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-131) · [Адаптер LMX: number.lm2:13936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13936) · [i64_to_extF80.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_extF80.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6526,7 +6526,7 @@ void i64_to_extF80M ( int64_t , extFloat80_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`i64_to_extF80M`](../number.lm2#L14392):**
+**Форма вызова [`i64_to_extF80M`](../number.lm2#L14631):**
 
 ```lm2
 number\float\softfloat\i64_to_extF80M(input_arg1 input_arg2)
@@ -6534,7 +6534,7 @@ number\float\softfloat\i64_to_extF80M(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [i64_to_extF80M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_extF80M.c&lang=ru#line-44) · [i64_to_extF80M.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_extF80M.c&lang=ru#line-53)
 
-Источник: [softfloat.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L134) · [i64_to_extF80M.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/i64_to_extF80M.c#L44)
+Источник: [softfloat.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-134) · [Адаптер LMX: number.lm2:14625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14625) · [i64_to_extF80M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_extF80M.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6556,7 +6556,7 @@ float128_t i64_to_f128 ( int64_t )
 
 **Нативный результат:** `float128_t`.
 
-**Форма вызова [`i64_to_f128`](../number.lm2#L13711):**
+**Форма вызова [`i64_to_f128`](../number.lm2#L13950):**
 
 ```lm2
 number\float\softfloat\i64_to_f128(input_arg1)
@@ -6564,7 +6564,7 @@ number\float\softfloat\i64_to_f128(input_arg1)
 
 **Реализация C:** [i64_to_f128.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f128.c&lang=ru#line-42)
 
-Источник: [softfloat.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L132) · [i64_to_f128.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/i64_to_f128.c#L42)
+Источник: [softfloat.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-132) · [Адаптер LMX: number.lm2:13945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13945) · [i64_to_f128.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f128.c&lang=ru#line-42)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6585,7 +6585,7 @@ void i64_to_f128M ( int64_t , float128_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`i64_to_f128M`](../number.lm2#L14403):**
+**Форма вызова [`i64_to_f128M`](../number.lm2#L14642):**
 
 ```lm2
 number\float\softfloat\i64_to_f128M(input_arg1 input_arg2)
@@ -6593,7 +6593,7 @@ number\float\softfloat\i64_to_f128M(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [i64_to_f128M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f128M.c&lang=ru#line-44) · [i64_to_f128M.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f128M.c&lang=ru#line-53)
 
-Источник: [softfloat.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L135) · [i64_to_f128M.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/i64_to_f128M.c#L44)
+Источник: [softfloat.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-135) · [Адаптер LMX: number.lm2:14636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-14636) · [i64_to_f128M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f128M.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6615,7 +6615,7 @@ float16_t i64_to_f16 ( int64_t )
 
 **Нативный результат:** `float16_t`.
 
-**Форма вызова [`i64_to_f16`](../number.lm2#L13720):**
+**Форма вызова [`i64_to_f16`](../number.lm2#L13959):**
 
 ```lm2
 number\float\softfloat\i64_to_f16(input_arg1)
@@ -6623,7 +6623,7 @@ number\float\softfloat\i64_to_f16(input_arg1)
 
 **Реализация C:** [i64_to_f16.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f16.c&lang=ru#line-43)
 
-Источник: [softfloat.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L127) · [i64_to_f16.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/i64_to_f16.c#L43)
+Источник: [softfloat.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-127) · [Адаптер LMX: number.lm2:13954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13954) · [i64_to_f16.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f16.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6645,7 +6645,7 @@ float32_t i64_to_f32 ( int64_t )
 
 **Нативный результат:** `float32_t`.
 
-**Форма вызова [`i64_to_f32`](../number.lm2#L13729):**
+**Форма вызова [`i64_to_f32`](../number.lm2#L13968):**
 
 ```lm2
 number\float\softfloat\i64_to_f32(input_arg1)
@@ -6653,7 +6653,7 @@ number\float\softfloat\i64_to_f32(input_arg1)
 
 **Реализация C:** [i64_to_f32.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f32.c&lang=ru#line-43)
 
-Источник: [softfloat.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L128) · [i64_to_f32.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/i64_to_f32.c#L43)
+Источник: [softfloat.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-128) · [Адаптер LMX: number.lm2:13963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13963) · [i64_to_f32.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f32.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6675,7 +6675,7 @@ float64_t i64_to_f64 ( int64_t )
 
 **Нативный результат:** `float64_t`.
 
-**Форма вызова [`i64_to_f64`](../number.lm2#L13738):**
+**Форма вызова [`i64_to_f64`](../number.lm2#L13977):**
 
 ```lm2
 number\float\softfloat\i64_to_f64(input_arg1)
@@ -6683,7 +6683,7 @@ number\float\softfloat\i64_to_f64(input_arg1)
 
 **Реализация C:** [i64_to_f64.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f64.c&lang=ru#line-43)
 
-Источник: [softfloat.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L129) · [i64_to_f64.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/i64_to_f64.c#L43)
+Источник: [softfloat.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-129) · [Адаптер LMX: number.lm2:13972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-13972) · [i64_to_f64.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f64.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6705,7 +6705,7 @@ void softfloat_raiseFlags ( uint_fast8_t )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`softfloat_raiseFlags`](../number.lm2#L15074):**
+**Форма вызова [`softfloat_raiseFlags`](../number.lm2#L15313):**
 
 ```lm2
 number\float\softfloat\softfloat_raiseFlags(input_arg1)
@@ -6726,7 +6726,7 @@ if: hasItem
 
 **Реализация C:** [softfloat_raiseFlags.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2F8086-SSE%2Fsoftfloat_raiseFlags.c&lang=ru#line-46)
 
-Источник: [softfloat_raiseFlags.c:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/8086-SSE/softfloat_raiseFlags.c#L40) · [softfloat.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L95) · [softfloat_raiseFlags.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/8086-SSE/softfloat_raiseFlags.c#L46)
+Источник: [softfloat_raiseFlags.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2F8086-SSE%2Fsoftfloat_raiseFlags.c&lang=ru#line-40) · [softfloat.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-95) · [Адаптер LMX: number.lm2:15306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15306) · [softfloat_raiseFlags.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2F8086-SSE%2Fsoftfloat_raiseFlags.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6748,7 +6748,7 @@ extFloat80_t ui32_to_extF80 ( uint32_t )
 
 **Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`ui32_to_extF80`](../number.lm2#L14980):**
+**Форма вызова [`ui32_to_extF80`](../number.lm2#L15219):**
 
 ```lm2
 number\float\softfloat\ui32_to_extF80(input_arg1)
@@ -6756,7 +6756,7 @@ number\float\softfloat\ui32_to_extF80(input_arg1)
 
 **Реализация C:** [ui32_to_extF80.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_extF80.c&lang=ru#line-42)
 
-Источник: [softfloat.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L104) · [ui32_to_extF80.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/ui32_to_extF80.c#L42)
+Источник: [softfloat.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-104) · [Адаптер LMX: number.lm2:15214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15214) · [ui32_to_extF80.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_extF80.c&lang=ru#line-42)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6777,7 +6777,7 @@ void ui32_to_extF80M ( uint32_t , extFloat80_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ui32_to_extF80M`](../number.lm2#L14781):**
+**Форма вызова [`ui32_to_extF80M`](../number.lm2#L15020):**
 
 ```lm2
 number\float\softfloat\ui32_to_extF80M(input_arg1 input_arg2)
@@ -6785,7 +6785,7 @@ number\float\softfloat\ui32_to_extF80M(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [ui32_to_extF80M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_extF80M.c&lang=ru#line-44) · [ui32_to_extF80M.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_extF80M.c&lang=ru#line-53)
 
-Источник: [softfloat.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L107) · [ui32_to_extF80M.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/ui32_to_extF80M.c#L44)
+Источник: [softfloat.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-107) · [Адаптер LMX: number.lm2:15014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15014) · [ui32_to_extF80M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_extF80M.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6807,7 +6807,7 @@ float128_t ui32_to_f128 ( uint32_t )
 
 **Нативный результат:** `float128_t`.
 
-**Форма вызова [`ui32_to_f128`](../number.lm2#L14989):**
+**Форма вызова [`ui32_to_f128`](../number.lm2#L15228):**
 
 ```lm2
 number\float\softfloat\ui32_to_f128(input_arg1)
@@ -6815,7 +6815,7 @@ number\float\softfloat\ui32_to_f128(input_arg1)
 
 **Реализация C:** [ui32_to_f128.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f128.c&lang=ru#line-42)
 
-Источник: [softfloat.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L105) · [ui32_to_f128.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/ui32_to_f128.c#L42)
+Источник: [softfloat.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-105) · [Адаптер LMX: number.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15223) · [ui32_to_f128.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f128.c&lang=ru#line-42)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6836,7 +6836,7 @@ void ui32_to_f128M ( uint32_t , float128_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ui32_to_f128M`](../number.lm2#L14792):**
+**Форма вызова [`ui32_to_f128M`](../number.lm2#L15031):**
 
 ```lm2
 number\float\softfloat\ui32_to_f128M(input_arg1 input_arg2)
@@ -6844,7 +6844,7 @@ number\float\softfloat\ui32_to_f128M(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [ui32_to_f128M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f128M.c&lang=ru#line-44) · [ui32_to_f128M.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f128M.c&lang=ru#line-53)
 
-Источник: [softfloat.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L108) · [ui32_to_f128M.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/ui32_to_f128M.c#L44)
+Источник: [softfloat.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-108) · [Адаптер LMX: number.lm2:15025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15025) · [ui32_to_f128M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f128M.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6866,7 +6866,7 @@ float16_t ui32_to_f16 ( uint32_t )
 
 **Нативный результат:** `float16_t`.
 
-**Форма вызова [`ui32_to_f16`](../number.lm2#L14998):**
+**Форма вызова [`ui32_to_f16`](../number.lm2#L15237):**
 
 ```lm2
 number\float\softfloat\ui32_to_f16(input_arg1)
@@ -6874,7 +6874,7 @@ number\float\softfloat\ui32_to_f16(input_arg1)
 
 **Реализация C:** [ui32_to_f16.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f16.c&lang=ru#line-42)
 
-Источник: [softfloat.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L100) · [ui32_to_f16.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/ui32_to_f16.c#L42)
+Источник: [softfloat.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-100) · [Адаптер LMX: number.lm2:15232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15232) · [ui32_to_f16.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f16.c&lang=ru#line-42)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6896,7 +6896,7 @@ float32_t ui32_to_f32 ( uint32_t )
 
 **Нативный результат:** `float32_t`.
 
-**Форма вызова [`ui32_to_f32`](../number.lm2#L15007):**
+**Форма вызова [`ui32_to_f32`](../number.lm2#L15246):**
 
 ```lm2
 number\float\softfloat\ui32_to_f32(input_arg1)
@@ -6904,7 +6904,7 @@ number\float\softfloat\ui32_to_f32(input_arg1)
 
 **Реализация C:** [ui32_to_f32.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f32.c&lang=ru#line-42)
 
-Источник: [softfloat.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L101) · [ui32_to_f32.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/ui32_to_f32.c#L42)
+Источник: [softfloat.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-101) · [Адаптер LMX: number.lm2:15241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15241) · [ui32_to_f32.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f32.c&lang=ru#line-42)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6926,7 +6926,7 @@ float64_t ui32_to_f64 ( uint32_t )
 
 **Нативный результат:** `float64_t`.
 
-**Форма вызова [`ui32_to_f64`](../number.lm2#L15016):**
+**Форма вызова [`ui32_to_f64`](../number.lm2#L15255):**
 
 ```lm2
 number\float\softfloat\ui32_to_f64(input_arg1)
@@ -6934,7 +6934,7 @@ number\float\softfloat\ui32_to_f64(input_arg1)
 
 **Реализация C:** [ui32_to_f64.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f64.c&lang=ru#line-42)
 
-Источник: [softfloat.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L102) · [ui32_to_f64.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/ui32_to_f64.c#L42)
+Источник: [softfloat.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-102) · [Адаптер LMX: number.lm2:15250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15250) · [ui32_to_f64.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f64.c&lang=ru#line-42)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6956,7 +6956,7 @@ extFloat80_t ui64_to_extF80 ( uint64_t )
 
 **Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`ui64_to_extF80`](../number.lm2#L15026):**
+**Форма вызова [`ui64_to_extF80`](../number.lm2#L15265):**
 
 ```lm2
 number\float\softfloat\ui64_to_extF80(input_arg1)
@@ -6964,7 +6964,7 @@ number\float\softfloat\ui64_to_extF80(input_arg1)
 
 **Реализация C:** [ui64_to_extF80.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_extF80.c&lang=ru#line-42)
 
-Источник: [softfloat.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L113) · [ui64_to_extF80.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/ui64_to_extF80.c#L42)
+Источник: [softfloat.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-113) · [Адаптер LMX: number.lm2:15260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15260) · [ui64_to_extF80.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_extF80.c&lang=ru#line-42)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -6985,7 +6985,7 @@ void ui64_to_extF80M ( uint64_t , extFloat80_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ui64_to_extF80M`](../number.lm2#L14803):**
+**Форма вызова [`ui64_to_extF80M`](../number.lm2#L15042):**
 
 ```lm2
 number\float\softfloat\ui64_to_extF80M(input_arg1 input_arg2)
@@ -6993,7 +6993,7 @@ number\float\softfloat\ui64_to_extF80M(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [ui64_to_extF80M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_extF80M.c&lang=ru#line-44) · [ui64_to_extF80M.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_extF80M.c&lang=ru#line-53)
 
-Источник: [softfloat.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L116) · [ui64_to_extF80M.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/ui64_to_extF80M.c#L44)
+Источник: [softfloat.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-116) · [Адаптер LMX: number.lm2:15036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15036) · [ui64_to_extF80M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_extF80M.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -7015,7 +7015,7 @@ float128_t ui64_to_f128 ( uint64_t )
 
 **Нативный результат:** `float128_t`.
 
-**Форма вызова [`ui64_to_f128`](../number.lm2#L15035):**
+**Форма вызова [`ui64_to_f128`](../number.lm2#L15274):**
 
 ```lm2
 number\float\softfloat\ui64_to_f128(input_arg1)
@@ -7023,7 +7023,7 @@ number\float\softfloat\ui64_to_f128(input_arg1)
 
 **Реализация C:** [ui64_to_f128.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f128.c&lang=ru#line-42)
 
-Источник: [softfloat.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L114) · [ui64_to_f128.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/ui64_to_f128.c#L42)
+Источник: [softfloat.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-114) · [Адаптер LMX: number.lm2:15269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15269) · [ui64_to_f128.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f128.c&lang=ru#line-42)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -7044,7 +7044,7 @@ void ui64_to_f128M ( uint64_t , float128_t * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ui64_to_f128M`](../number.lm2#L14814):**
+**Форма вызова [`ui64_to_f128M`](../number.lm2#L15053):**
 
 ```lm2
 number\float\softfloat\ui64_to_f128M(input_arg1 input_arg2)
@@ -7052,7 +7052,7 @@ number\float\softfloat\ui64_to_f128M(input_arg1 input_arg2)
 
 **Реализация C — варианты исходников:** [ui64_to_f128M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f128M.c&lang=ru#line-44) · [ui64_to_f128M.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f128M.c&lang=ru#line-53)
 
-Источник: [softfloat.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L117) · [ui64_to_f128M.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/ui64_to_f128M.c#L44)
+Источник: [softfloat.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-117) · [Адаптер LMX: number.lm2:15047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15047) · [ui64_to_f128M.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f128M.c&lang=ru#line-44)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -7074,7 +7074,7 @@ float16_t ui64_to_f16 ( uint64_t )
 
 **Нативный результат:** `float16_t`.
 
-**Форма вызова [`ui64_to_f16`](../number.lm2#L15044):**
+**Форма вызова [`ui64_to_f16`](../number.lm2#L15283):**
 
 ```lm2
 number\float\softfloat\ui64_to_f16(input_arg1)
@@ -7082,7 +7082,7 @@ number\float\softfloat\ui64_to_f16(input_arg1)
 
 **Реализация C:** [ui64_to_f16.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f16.c&lang=ru#line-42)
 
-Источник: [softfloat.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L109) · [ui64_to_f16.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/ui64_to_f16.c#L42)
+Источник: [softfloat.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-109) · [Адаптер LMX: number.lm2:15278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15278) · [ui64_to_f16.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f16.c&lang=ru#line-42)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -7104,7 +7104,7 @@ float32_t ui64_to_f32 ( uint64_t )
 
 **Нативный результат:** `float32_t`.
 
-**Форма вызова [`ui64_to_f32`](../number.lm2#L15053):**
+**Форма вызова [`ui64_to_f32`](../number.lm2#L15292):**
 
 ```lm2
 number\float\softfloat\ui64_to_f32(input_arg1)
@@ -7112,7 +7112,7 @@ number\float\softfloat\ui64_to_f32(input_arg1)
 
 **Реализация C:** [ui64_to_f32.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f32.c&lang=ru#line-42)
 
-Источник: [softfloat.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L110) · [ui64_to_f32.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/ui64_to_f32.c#L42)
+Источник: [softfloat.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-110) · [Адаптер LMX: number.lm2:15287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15287) · [ui64_to_f32.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f32.c&lang=ru#line-42)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)
 
@@ -7134,7 +7134,7 @@ float64_t ui64_to_f64 ( uint64_t )
 
 **Нативный результат:** `float64_t`.
 
-**Форма вызова [`ui64_to_f64`](../number.lm2#L15062):**
+**Форма вызова [`ui64_to_f64`](../number.lm2#L15301):**
 
 ```lm2
 number\float\softfloat\ui64_to_f64(input_arg1)
@@ -7142,6 +7142,6 @@ number\float\softfloat\ui64_to_f64(input_arg1)
 
 **Реализация C:** [ui64_to_f64.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f64.c&lang=ru#line-42)
 
-Источник: [softfloat.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h#L111) · [ui64_to_f64.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/softfloat/source/ui64_to_f64.c#L42)
+Источник: [softfloat.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Finclude%2Fsoftfloat.h&lang=ru#line-111) · [Адаптер LMX: number.lm2:15296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-15296) · [ui64_to_f64.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f64.c&lang=ru#line-42)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: IEEE 754](https://ru.wikipedia.org/wiki/IEEE_754) · [Исходники автора: softfloat](https://www.jhauser.us/arithmetic/SoftFloat.html)

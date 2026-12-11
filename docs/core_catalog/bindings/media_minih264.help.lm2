@@ -48,12 +48,12 @@ C99Help_media_minih264:
             []char: meaning "Writable native int initialized to sentinel 88."
     ---
     Contracts:
-        ObservePersistentSizeUnchanged :: (@video\minih264\const_H264E_create_param_t: input0; @int: input1; @int: input2; int: nativeResult; return: int)
-        ObserveScratchSizeUnchanged :: (@video\minih264\const_H264E_create_param_t: input0; @int: input1; @int: input2; int: nativeResult; return: int)
+        ObservePersistentSizeUnchanged :: (const: @video\minih264\H264E_create_param_t: input0; @int: input1; @int: input2; int: nativeResult; return: int)
+        ObserveScratchSizeUnchanged :: (const: @video\minih264\H264E_create_param_t: input0; @int: input1; @int: input2; int: nativeResult; return: int)
     ---
     Examples:
         usage:
-            @video\minih264\const_H264E_create_param_t: param
+            const: @video\minih264\H264E_create_param_t: param
             @int: sizeof_persist
             @int: sizeof_scratch
             return: int
@@ -78,7 +78,7 @@ C99Help_media_minih264:
             []char: resultType "int"
             []char: expected "88"
         behavior:
-            @video\minih264\const_H264E_create_param_t: param
+            const: @video\minih264\H264E_create_param_t: param
             @int: sizeof_persist
             @int: sizeof_scratch
             @C99Help_media_minih264\Contracts\ObservePersistentSizeUnchanged: observePersistentSizeUnchanged
@@ -88,7 +88,7 @@ C99Help_media_minih264:
                 throws: copy(@observePersistentSizeUnchanged\throws) copy(@observeScratchSizeUnchanged\throws)
                 @C99Help_media_minih264\Contracts\ObservePersistentSizeUnchanged: savedPersistentSizeUnchanged observePersistentSizeUnchanged
                 @C99Help_media_minih264\Contracts\ObserveScratchSizeUnchanged: savedScratchSizeUnchanged observeScratchSizeUnchanged
-                @video\minih264\const_H264E_create_param_t: input00_00 param
+                const: @video\minih264\H264E_create_param_t: input00_00 param
                 @int: input00_01 sizeof_persist
                 @int: input00_02 sizeof_scratch
                 int: actual00 C99Help_media_minih264\Examples\usage\run(input00_00 input00_01 input00_02)

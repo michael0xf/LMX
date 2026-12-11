@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/systems_microtar.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [archive](../bindings/archive.lm2#L8163).
+Адаптеры: [archive](../bindings/archive.lm2#L8113).
 
 Версия: `v0.1.0`.
 Записей: **18**; кандидатов вызова: **14**; scalar prototypes: **0**.

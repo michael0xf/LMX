@@ -1,6 +1,6 @@
 PaletteColour:
     return: document\sheet\libxls\DWORD
     run:
-        document\sheet\libxls\const_WORD: index 8
+        const: document\sheet\libxls\WORD: index 8
         document\sheet\libxls\WORD: fallback 0
         return: document\sheet\libxls\xls_getColor(index fallback)

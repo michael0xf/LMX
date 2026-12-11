@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/extras_tiny_regex_c.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [text](../bindings/text.lm2#L9565).
+Адаптеры: [text](../bindings/text.lm2#L9491).
 
 Версия: `pinned upstream HEAD`.
 Записей: **3**; кандидатов вызова: **3**; scalar prototypes: **0**.

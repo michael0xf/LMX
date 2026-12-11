@@ -1,2 +1,2 @@
-const_char_ptr: address net\ssh\libssh2\agent_get_identity_path(agent)
+const: @char: address net\ssh\libssh2\agent_get_identity_path(agent)
 int: hasAddress address != 0

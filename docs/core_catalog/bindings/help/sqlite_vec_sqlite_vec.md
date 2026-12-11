@@ -11,7 +11,7 @@ Open an in-memory SQLite connection. Register sqlite-vec using that connection, 
 EnableVectors:
     @db\sql\vector\sqlite_vec\sqlite3: database
     @@char: errorMessage
-    @db\sql\vector\sqlite_vec\const_sqlite3_api_routines: api
+    const: @db\sql\vector\sqlite_vec\sqlite3_api_routines: api
     return: int
     run:
         return: db\sql\vector\sqlite_vec\sqlite3_vec_init(database errorMessage api)
@@ -46,7 +46,7 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 |---|---|---|
 | `db` | `@sqlite3` | SQLite connection on which the vector extension registers its functions and modules. † |
 | `pzErrMsg` | `@@char` | Receives extension-initialization error text when initialization fails. † |
-| `pApi` | `@const_sqlite3_api_routines` | SQLite extension API function table supplied by the host SQLite library. † |
+| `pApi` | `const: @sqlite3_api_routines` | SQLite extension API function table supplied by the host SQLite library. † |
 
 **LMX result type:** `int`.
 
@@ -56,7 +56,7 @@ SQLITE_VEC_API int sqlite3_vec_init ( sqlite3 * db , char * * pzErrMsg , const s
 
 **Native result:** `int`.
 
-**Call shape [`sqlite3_vec_init`](../db.lm2#L31556):**
+**Call shape [`sqlite3_vec_init`](../db.lm2#L31300):**
 
 ```lm2
 db\sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
@@ -64,7 +64,7 @@ db\sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
 
 **C implementation:** [sqlite-vec.c:10064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=en#line-10064)
 
-Source: [sqlite-vec.h:34](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.h#L34)
+Source: [sqlite-vec.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.h&lang=en#line-34) · [LMX adapter: db.lm2:31291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-31291)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Vector database](https://en.wikipedia.org/wiki/Vector_database) · [Wikipedia: Database](https://en.wikipedia.org/wiki/Database) · [Repository: sqlite_vec](https://github.com/asg017/sqlite-vec)
 
@@ -107,7 +107,7 @@ The query returns 5 because the coordinate differences are 3 and 4. Finish readi
 |---|---|---|
 | `db` | `@sqlite3` | SQLite connection on which the vector extension registers its functions and modules. † |
 | `pzErrMsg` | `@@char` | Receives extension-initialization error text when initialization fails. † |
-| `pApi` | `@const_sqlite3_api_routines` | SQLite extension API function table supplied by the host SQLite library. † |
+| `pApi` | `const: @sqlite3_api_routines` | SQLite extension API function table supplied by the host SQLite library. † |
 
 **LMX result type:** `int`.
 
@@ -117,7 +117,7 @@ SQLITE_VEC_API int sqlite3_vec_numpy_init ( sqlite3 * db , char * * pzErrMsg , c
 
 **Native result:** `int`.
 
-**Call shape [`sqlite3_vec_numpy_init`](../db.lm2#L31563):**
+**Call shape [`sqlite3_vec_numpy_init`](../db.lm2#L31307):**
 
 ```lm2
 db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(input_db input_pzErrMsg input_pApi)
@@ -137,9 +137,9 @@ A zero status means both the `vec_npy_file` function and the `vec_npy_each` modu
 
 **C implementation:** [sqlite-vec.c:10149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=en#line-10149)
 
-Source: [sqlite-vec.c:10149](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.c#L10149)
+Source: [sqlite-vec.c:10149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=en#line-10149)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Vector database](https://en.wikipedia.org/wiki/Vector_database) · [Wikipedia: Database](https://en.wikipedia.org/wiki/Database) · [Repository: sqlite_vec: sqlite3_vec_numpy_init](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.c#L10149)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Vector database](https://en.wikipedia.org/wiki/Vector_database) · [Wikipedia: Database](https://en.wikipedia.org/wiki/Database) · [C source: sqlite-vec.c:10149 (sqlite_vec: sqlite3_vec_numpy_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=en#line-10149)
 
 
 <a id="method-capi_76a7ef813c7b5a8c"></a>
@@ -151,7 +151,7 @@ Source: [sqlite-vec.c:10149](https://github.com/asg017/sqlite-vec/blob/e9f598abf
 |---|---|---|
 | `db` | `@sqlite3` | SQLite connection on which the vector extension registers its functions and modules. † |
 | `pzErrMsg` | `@@char` | Receives extension-initialization error text when initialization fails. † |
-| `pApi` | `@const_sqlite3_api_routines` | SQLite extension API function table supplied by the host SQLite library. † |
+| `pApi` | `const: @sqlite3_api_routines` | SQLite extension API function table supplied by the host SQLite library. † |
 
 **LMX result type:** `int`.
 
@@ -161,7 +161,7 @@ SQLITE_VEC_API int sqlite3_vec_static_blobs_init ( sqlite3 * db , char * * pzErr
 
 **Native result:** `int`.
 
-**Call shape [`sqlite3_vec_static_blobs_init`](../db.lm2#L31570):**
+**Call shape [`sqlite3_vec_static_blobs_init`](../db.lm2#L31314):**
 
 ```lm2
 db\sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(input_db input_pzErrMsg input_pApi)
@@ -169,6 +169,6 @@ db\sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(input_db input_pzErrMsg i
 
 **C implementation:** [sqlite-vec.c:10167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=en#line-10167)
 
-Source: [sqlite-vec.c:10167](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.c#L10167)
+Source: [sqlite-vec.c:10167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=en#line-10167)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Object storage](https://en.wikipedia.org/wiki/Object_storage) · [Wikipedia: Vector database](https://en.wikipedia.org/wiki/Vector_database) · [Wikipedia: Database](https://en.wikipedia.org/wiki/Database) · [Repository: sqlite_vec: sqlite3_vec_static_blobs_init](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.c#L10167)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Object storage](https://en.wikipedia.org/wiki/Object_storage) · [Wikipedia: Vector database](https://en.wikipedia.org/wiki/Vector_database) · [Wikipedia: Database](https://en.wikipedia.org/wiki/Database) · [C source: sqlite-vec.c:10167 (sqlite_vec: sqlite3_vec_static_blobs_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=en#line-10167)

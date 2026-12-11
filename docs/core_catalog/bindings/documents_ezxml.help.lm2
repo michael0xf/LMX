@@ -14,8 +14,8 @@ C99Help_documents_ezxml:
         []char: nativeSymbol "ezxml_attr"
         []char: cDeclaration "const char * ezxml_attr ( ezxml_t xml , const char * attr )"
         []char: nativeResult "const char *"
-        []char: resultModel "const_char_ptr"
-        []char: adapterResult "const_char_ptr"
+        []char: resultModel "const: @char"
+        []char: adapterResult "const: @char"
         []char: version "0.8.6"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -46,8 +46,8 @@ C99Help_documents_ezxml:
     Examples:
         usage:
             document\markup\ezxml\ezxml_t: xml
-            const_char_ptr: attr
-            return: const_char_ptr
+            const: @char: attr
+            return: const: @char
             run:
                 return: document\markup\ezxml_attr(xml attr)
     ---
@@ -60,12 +60,12 @@ C99Help_documents_ezxml:
         []char: oracle "Look up a missing id attribute on a root element with no attributes or DTD defaults."
         behavior:
             document\markup\ezxml\ezxml_t: xml
-            const_char_ptr: attr
+            const: @char: attr
             return: int
             check:
                 document\markup\ezxml\ezxml_t: input00_00 xml
-                const_char_ptr: input00_01 attr
-                const_char_ptr: actual00 C99Help_documents_ezxml\Examples\usage\run(input00_00 input00_01)
+                const: @char: input00_01 attr
+                const: @char: actual00 C99Help_documents_ezxml\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != 0
                     return: 0
                 return: 1

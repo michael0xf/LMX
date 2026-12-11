@@ -45,7 +45,7 @@ C99Help_media_nestegg:
     ---
     Examples:
         usage:
-            const_uchar_ptr: buffer
+            const: @uchar: buffer
             size_t: length
             return: int
             run:
@@ -59,11 +59,11 @@ C99Help_media_nestegg:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Four zero bytes do not begin a WebM EBML header."
         behavior:
-            const_uchar_ptr: buffer
+            const: @uchar: buffer
             size_t: length
             return: int
             check:
-                const_uchar_ptr: input00_00 buffer
+                const: @uchar: input00_00 buffer
                 size_t: input00_01 length
                 int: actual00 C99Help_media_nestegg\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (0)

@@ -42,7 +42,7 @@ C99Help_network_extra_mdns:
     ---
     Examples:
         usage:
-            const_void_ptr: data
+            const: @: data
             return: uint16_t
             run:
                 return: net\discovery\mdns_ntohs(data)
@@ -55,10 +55,10 @@ C99Help_network_extra_mdns:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Decode the two DNS wire bytes 0x12, 0x34 as the integer 4660."
         behavior:
-            const_void_ptr: data
+            const: @: data
             return: int
             check:
-                const_void_ptr: input00_00 data
+                const: @: input00_00 data
                 uint16_t: actual00 C99Help_network_extra_mdns\Examples\usage\run(input00_00)
                 if: actual00 != (4660)
                     return: 0

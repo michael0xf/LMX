@@ -42,7 +42,7 @@ C99Help_netsurf_extra_libcss:
     ---
     Examples:
         usage:
-            const_int: a
+            const: int: a
             return: document\css\libcss\css_fixed
             run:
                 return: document\css\css_int_to_fixed(a)
@@ -55,10 +55,10 @@ C99Help_netsurf_extra_libcss:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Integer 2 becomes fixed-point payload 2048 with ten fractional bits."
         behavior:
-            const_int: a
+            const: int: a
             return: int
             check:
-                const_int: input00_00 a
+                const: int: input00_00 a
                 document\css\libcss\css_fixed: actual00 C99Help_netsurf_extra_libcss\Examples\usage\run(input00_00)
                 if: actual00 != (2048)
                     return: 0

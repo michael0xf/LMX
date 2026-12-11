@@ -12,7 +12,7 @@ Establish an SSH session, verify the remote peer’s key and authenticate the us
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libssh2 | [Help](../../docs/core_catalog/bindings/systems_libssh2.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_libssh2.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L29804) | SSH2 connections, remote commands and SCP/SFTP file transfer. |
+| libssh2 | [Help](../../docs/core_catalog/bindings/systems_libssh2.help.lm2) · [Example](../../docs/core_catalog/bindings/help/systems_libssh2.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L29557) | SSH2 connections, remote commands and SCP/SFTP file transfer. |
 
 ## Contents
 
@@ -37,11 +37,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `cbtype`, `callback`, `errcode`, `errmsg` | cbtype selects the callback role. Set_last_error stores errcode and errmsg in the session. |
 | `want_reply`, `interval`, `timeout` | want_reply requests a keepalive reply; interval is seconds between checks. Set_timeout takes milliseconds and 0 disables the timeout. Set_read_timeout takes seconds; a value ≤ 0 selects 60 seconds. |
 
-- [`net\ssh\keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L31091)
+- [`net\ssh\keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L30858)
 
   libssh2_keepalive_config()
 
-  **Call shape [`libssh2_keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L31091):**
+  **Call shape [`libssh2_keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L30858):**
 
   ```lm2
   net\ssh\libssh2\keepalive_config(input_session input_want_reply input_interval)
@@ -66,17 +66,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [keepalive.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkeepalive.c&lang=en#line-46)
 
-  Source: [keepalive.c:43](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/keepalive.c#L43) · [libssh2.h:1459](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1459)
+  Source: [keepalive.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkeepalive.c&lang=en#line-43) · [libssh2.h:1459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1459) · [LMX adapter: net.lm2:30849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30849)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_922b44198dec93cf).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_keepalive_config](https://libssh2.org/libssh2_keepalive_config.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L30713)
+- [`net\ssh\session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L30480)
 
   libssh2_session_banner_set Set the local banner to use in the server handshake.
 
-  **Call shape [`libssh2_session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L30713):**
+  **Call shape [`libssh2_session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L30480):**
 
   ```lm2
   net\ssh\libssh2\session_banner_set(input_session input_banner)
@@ -96,7 +96,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [session.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-390)
 
-  Source: [session.c:386](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L386) · [libssh2.h:662](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L662)
+  Source: [session.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-386) · [libssh2.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-662) · [LMX adapter: net.lm2:30472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30472)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d49326b6895bfa61).
 
@@ -110,17 +110,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [session.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-576)
 
-  Source: [session.c:569](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L569) · [libssh2.h:660](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L660)
+  Source: [session.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-569) · [libssh2.h:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-660) · [LMX description: systems_libssh2.lmx:194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_libssh2.lmx&lang=en#line-194)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d434939f4decbffd).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_callback_set](https://libssh2.org/libssh2_session_callback_set.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L31077)
+- [`net\ssh\session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L30844)
 
   libssh2_session_callback_set2
 
-  **Call shape [`libssh2_session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L31077):**
+  **Call shape [`libssh2_session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L30844):**
 
   ```lm2
   net\ssh\libssh2\session_callback_set2(input_session input_cbtype input_callback)
@@ -136,13 +136,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [session.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-492)
 
-  Source: [session.c:485](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L485) · [libssh2.h:656](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L656)
+  Source: [session.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-485) · [libssh2.h:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-656) · [LMX adapter: net.lm2:30834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30834)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_41d2708655d39350).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_callback_set2](https://libssh2.org/libssh2_session_callback_set2.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30962)
+- [`net\ssh\session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30729)
 
   libssh2_session_set_blocking
 
@@ -166,7 +166,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30962):**
+  **Call shape [`libssh2_session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30729):**
 
   ```lm2
   net\ssh\libssh2\session_set_blocking(input_session input_blocking)
@@ -182,17 +182,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [session.c:1464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1464)
 
-  Source: [session.c:1458](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1458) · [libssh2.h:988](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L988)
+  Source: [session.c:1458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1458) · [libssh2.h:988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-988) · [LMX adapter: net.lm2:30722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30722)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_dec40dc1cf20fe86).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_set_blocking](https://libssh2.org/libssh2_session_set_blocking.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L31001)
+- [`net\ssh\session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L30768)
 
   libssh2_session_set_last_error
 
-  **Call shape [`libssh2_session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L31001):**
+  **Call shape [`libssh2_session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L30768):**
 
   ```lm2
   net\ssh\libssh2\session_set_last_error(input_session input_errcode input_errmsg)
@@ -211,17 +211,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [session.c:1406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1406)
 
-  Source: [session.c:1397](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1397) · [libssh2.h:699](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L699)
+  Source: [session.c:1397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1397) · [libssh2.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-699) · [LMX adapter: net.lm2:30758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30758)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_08db38349e9ff476).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_set_last_error](https://libssh2.org/libssh2_session_set_last_error.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L31117)
+- [`net\ssh\session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L30884)
 
   libssh2_session_set_read_timeout
 
-  **Call shape [`libssh2_session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L31117):**
+  **Call shape [`libssh2_session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L30884):**
 
   ```lm2
   net\ssh\libssh2\session_set_read_timeout(input_session input_timeout)
@@ -237,17 +237,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [session.c:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1507)
 
-  Source: [session.c:1501](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1501) · [libssh2.h:999](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L999)
+  Source: [session.c:1501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1501) · [libssh2.h:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-999) · [LMX adapter: net.lm2:30877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30877)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_206ddc39c1b4d003).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_set_read_timeout](https://libssh2.org/libssh2_session_set_read_timeout.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L31124)
+- [`net\ssh\session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L30891)
 
   libssh2_session_set_timeout
 
-  **Call shape [`libssh2_session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L31124):**
+  **Call shape [`libssh2_session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L30891):**
 
   ```lm2
   net\ssh\libssh2\session_set_timeout(input_session input_timeout)
@@ -263,7 +263,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [session.c:1486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1486)
 
-  Source: [session.c:1480](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1480) · [libssh2.h:995](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L995)
+  Source: [session.c:1480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1480) · [libssh2.h:995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-995) · [LMX adapter: net.lm2:30877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30877)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_3c73ef10426fa31a).
 
@@ -280,11 +280,11 @@ The following methods operate on the selected family’s state and data.
 | `errmsg`, `errmsg_len`, `want_buf` | Last_error returns text and its byte length; want_buf requests an allocated copy instead of the internal pointer. Release the copy with libssh2_free. |
 | `method_type`, `prefs`, `algs` | method_type selects an algorithm category. prefs supplies preferences, methods returns the negotiated algorithm, and supported_algs returns available names through algs. |
 
-- [`net\ssh\keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L31163)
+- [`net\ssh\keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L30930)
 
   libssh2_keepalive_send()
 
-  **Call shape [`libssh2_keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L31163):**
+  **Call shape [`libssh2_keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L30930):**
 
   ```lm2
   net\ssh\libssh2\keepalive_send(input_session input_seconds_to_next)
@@ -302,17 +302,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [keepalive.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkeepalive.c&lang=en#line-58)
 
-  Source: [libssh2.h:1476](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1476) · [libssh2.h:1484](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1484)
+  Source: [libssh2.h:1476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1476) · [LMX adapter: net.lm2:30922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30922) · [libssh2.h:1484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1484) · [LMX adapter: net.lm2:30922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30922)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b3e06160e6e38e7b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_keepalive_send](https://libssh2.org/libssh2_keepalive_send.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\session_abstract`](../../docs/core_catalog/bindings/net.lm2#L31784)
+- [`net\ssh\session_abstract`](../../docs/core_catalog/bindings/net.lm2#L31562)
 
   libssh2_session_abstract Retrieve a pointer to the abstract property
 
-  **Call shape [`libssh2_session_abstract`](../../docs/core_catalog/bindings/net.lm2#L31784):**
+  **Call shape [`libssh2_session_abstract`](../../docs/core_catalog/bindings/net.lm2#L31562):**
 
   ```lm2
   net\ssh\libssh2\session_abstract(input_session)
@@ -320,17 +320,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [session.c:1327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1327)
 
-  Source: [session.c:1323](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1323) · [libssh2.h:651](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L651)
+  Source: [session.c:1323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1323) · [libssh2.h:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-651) · [LMX adapter: net.lm2:31556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31556)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_47aa38ff0fa10c0f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_abstract](https://libssh2.org/libssh2_session_abstract.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L31032)
+- [`net\ssh\session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L30799)
 
   libssh2_session_disconnect_ex
 
-  **Call shape [`libssh2_session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L31032):**
+  **Call shape [`libssh2_session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L30799):**
 
   ```lm2
   net\ssh\libssh2\session_disconnect_ex(input_session input_reason input_description input_lang)
@@ -338,17 +338,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [session.c:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1244)
 
-  Source: [session.c:1240](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1240) · [libssh2.h:674](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L674)
+  Source: [session.c:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1240) · [libssh2.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-674) · [LMX adapter: net.lm2:30787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30787)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b2a6c5a7294a0702).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_disconnect_ex](https://libssh2.org/libssh2_session_disconnect_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\session_flag`](../../docs/core_catalog/bindings/net.lm2#L31062)
+- [`net\ssh\session_flag`](../../docs/core_catalog/bindings/net.lm2#L30829)
 
   libssh2_session_flag
 
-  **Call shape [`libssh2_session_flag`](../../docs/core_catalog/bindings/net.lm2#L31062):**
+  **Call shape [`libssh2_session_flag`](../../docs/core_catalog/bindings/net.lm2#L30829):**
 
   ```lm2
   net\ssh\libssh2\session_flag(input_session input_flag input_value)
@@ -365,13 +365,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [session.c:1421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1421)
 
-  Source: [session.c:1414](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1414) · [libssh2.h:704](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L704)
+  Source: [session.c:1414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1414) · [libssh2.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-704) · [LMX adapter: net.lm2:30819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30819)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b1ea56fab3b87cda).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_flag](https://libssh2.org/libssh2_session_flag.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\session_handshake`](../../docs/core_catalog/bindings/net.lm2#L31105)
+- [`net\ssh\session_handshake`](../../docs/core_catalog/bindings/net.lm2#L30872)
 
   libssh2_session_handshake
 
@@ -397,7 +397,7 @@ The following methods operate on the selected family’s state and data.
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_session_handshake`](../../docs/core_catalog/bindings/net.lm2#L31105):**
+  **Call shape [`libssh2_session_handshake`](../../docs/core_catalog/bindings/net.lm2#L30872):**
 
   ```lm2
   net\ssh\libssh2\session_handshake(input_session input_sock)
@@ -417,13 +417,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [session.c:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-874)
 
-  Source: [session.c:865](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L865) · [libssh2.h:672](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L672)
+  Source: [session.c:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-865) · [libssh2.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-672) · [LMX adapter: net.lm2:30863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30863)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_0f77e79cdd32c328).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_handshake](https://libssh2.org/libssh2_session_handshake.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L31711)
+- [`net\ssh\session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L31489)
 
   libssh2_session_last_errno
 
@@ -447,7 +447,7 @@ The following methods operate on the selected family’s state and data.
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L31711):**
+  **Call shape [`libssh2_session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L31489):**
 
   ```lm2
   net\ssh\libssh2\session_last_errno(input_session)
@@ -462,13 +462,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [session.c:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1392)
 
-  Source: [session.c:1387](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1387) · [libssh2.h:698](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L698)
+  Source: [session.c:1387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1387) · [libssh2.h:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-698) · [LMX adapter: net.lm2:31465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31465)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_3ec512da8f82916d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_last_errno](https://libssh2.org/libssh2_session_last_errno.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\session_last_error`](../../docs/core_catalog/bindings/net.lm2#L31193)
+- [`net\ssh\session_last_error`](../../docs/core_catalog/bindings/net.lm2#L30960)
 
   libssh2_session_last_error
 
@@ -492,7 +492,7 @@ The following methods operate on the selected family’s state and data.
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_session_last_error`](../../docs/core_catalog/bindings/net.lm2#L31193):**
+  **Call shape [`libssh2_session_last_error`](../../docs/core_catalog/bindings/net.lm2#L30960):**
 
   ```lm2
   net\ssh\libssh2\session_last_error(input_session input_errmsg input_errmsg_len input_want_buf)
@@ -509,17 +509,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [session.c:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1339)
 
-  Source: [session.c:1332](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1332) · [libssh2.h:695](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L695)
+  Source: [session.c:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1332) · [libssh2.h:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-695) · [LMX adapter: net.lm2:30948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30948)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_0ce0e800cd9a0091).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_last_error](https://libssh2.org/libssh2_session_last_error.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L31015)
+- [`net\ssh\session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L30782)
 
   libssh2_session_method_pref Set preferred method
 
-  **Call shape [`libssh2_session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L31015):**
+  **Call shape [`libssh2_session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L30782):**
 
   ```lm2
   net\ssh\libssh2\session_method_pref(input_session input_method_type input_prefs)
@@ -527,17 +527,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [kex.c:4192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=en#line-4192)
 
-  Source: [kex.c:4188](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/kex.c#L4188) · [libssh2.h:690](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L690)
+  Source: [kex.c:4188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=en#line-4188) · [libssh2.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-690) · [LMX adapter: net.lm2:30772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30772)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_719b0229e833d928).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_method_pref](https://libssh2.org/libssh2_session_method_pref.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\session_methods`](../../docs/core_catalog/bindings/net.lm2#L30986)
+- [`net\ssh\session_methods`](../../docs/core_catalog/bindings/net.lm2#L30753)
 
   libssh2_session_methods
 
-  **Call shape [`libssh2_session_methods`](../../docs/core_catalog/bindings/net.lm2#L30986):**
+  **Call shape [`libssh2_session_methods`](../../docs/core_catalog/bindings/net.lm2#L30753):**
 
   ```lm2
   net\ssh\libssh2\session_methods(input_session input_method_type)
@@ -555,7 +555,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [session.c:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1264)
 
-  Source: [session.c:1256](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1256) · [libssh2.h:693](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L693)
+  Source: [session.c:1256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1256) · [libssh2.h:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-693) · [LMX adapter: net.lm2:30745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30745)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_acda8a99e838a70d).
 
@@ -579,17 +579,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [session.c:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-896)
 
-  Source: [session.c:884](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L884) · [libssh2.h:670](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L670)
+  Source: [session.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-884) · [libssh2.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-670) · [LMX description: systems_libssh2.lmx:215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_libssh2.lmx&lang=en#line-215)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_2e7e2cc2bee2615a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_startup](https://libssh2.org/libssh2_session_startup.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L31047)
+- [`net\ssh\session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L30814)
 
   libssh2_session_supported_algs()
 
-  **Call shape [`libssh2_session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L31047):**
+  **Call shape [`libssh2_session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L30814):**
 
   ```lm2
   net\ssh\libssh2\session_supported_algs(input_session input_method_type input_algs)
@@ -613,7 +613,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [kex.c:4331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=en#line-4331)
 
-  Source: [kex.c:4325](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/kex.c#L4325) · [libssh2.h:630](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L630)
+  Source: [kex.c:4325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=en#line-4325) · [libssh2.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-630) · [LMX adapter: net.lm2:30804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30804)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_cfa87105ea531c6e).
 
@@ -625,11 +625,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `session` is an existing session; the query returns its banner, blocking mode, or timeout. Get_timeout returns milliseconds; get_read_timeout returns seconds.
 
-- [`net\ssh\session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L31683)
+- [`net\ssh\session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L31461)
 
   libssh2_session_banner_get Get the remote banner (server ID string)
 
-  **Call shape [`libssh2_session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L31683):**
+  **Call shape [`libssh2_session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L31461):**
 
   ```lm2
   net\ssh\libssh2\session_banner_get(input_session)
@@ -641,7 +641,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Save the address returned by `session_banner_get` and check it before accessing the data.
 
   ```lm2
-  const_char_ptr: address net\ssh\libssh2\session_banner_get(session)
+  const: @char: address net\ssh\libssh2\session_banner_get(session)
   int: hasAddress address != 0
   ```
 
@@ -649,17 +649,17 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [session.c:1948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1948)
 
-  Source: [session.c:1943](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1943) · [libssh2.h:706](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L706)
+  Source: [session.c:1943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1943) · [libssh2.h:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-706) · [LMX adapter: net.lm2:31455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31455)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6e6338cbe1ee54d4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_banner_get](https://libssh2.org/libssh2_session_banner_get.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L31705)
+- [`net\ssh\session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L31483)
 
   libssh2_session_get_blocking
 
-  **Call shape [`libssh2_session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L31705):**
+  **Call shape [`libssh2_session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L31483):**
 
   ```lm2
   net\ssh\libssh2\session_get_blocking(input_session)
@@ -674,17 +674,17 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [session.c:1474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1474)
 
-  Source: [session.c:1469](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1469) · [libssh2.h:990](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L990)
+  Source: [session.c:1469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1469) · [libssh2.h:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-990) · [LMX adapter: net.lm2:31465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31465)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a6a231b558cfc21e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_get_blocking](https://libssh2.org/libssh2_session_get_blocking.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L31728)
+- [`net\ssh\session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L31506)
 
   libssh2_session_get_read_timeout
 
-  **Call shape [`libssh2_session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L31728):**
+  **Call shape [`libssh2_session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L31506):**
 
   ```lm2
   net\ssh\libssh2\session_get_read_timeout(input_session)
@@ -699,17 +699,17 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [session.c:1520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1520)
 
-  Source: [session.c:1515](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1515) · [libssh2.h:1001](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1001)
+  Source: [session.c:1515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1515) · [libssh2.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1001) · [LMX adapter: net.lm2:31500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31500)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4b844768fb82112d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_get_read_timeout](https://libssh2.org/libssh2_session_get_read_timeout.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L31734)
+- [`net\ssh\session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L31512)
 
   libssh2_session_get_timeout
 
-  **Call shape [`libssh2_session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L31734):**
+  **Call shape [`libssh2_session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L31512):**
 
   ```lm2
   net\ssh\libssh2\session_get_timeout(input_session)
@@ -724,7 +724,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [session.c:1496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1496)
 
-  Source: [session.c:1491](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1491) · [libssh2.h:997](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L997)
+  Source: [session.c:1491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1491) · [libssh2.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-997) · [LMX adapter: net.lm2:31500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31500)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_9804452fd85ac2ba).
 
@@ -758,7 +758,7 @@ Completion operations close an exchange or release resources owned by an object.
 
 `session` is the SSH session to free; a successful return ends its lifetime.
 
-- [`net\ssh\session_free`](../../docs/core_catalog/bindings/net.lm2#L31699)
+- [`net\ssh\session_free`](../../docs/core_catalog/bindings/net.lm2#L31477)
 
   libssh2_session_free
 
@@ -782,7 +782,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_session_free`](../../docs/core_catalog/bindings/net.lm2#L31699):**
+  **Call shape [`libssh2_session_free`](../../docs/core_catalog/bindings/net.lm2#L31477):**
 
   ```lm2
   net\ssh\libssh2\session_free(input_session)
@@ -810,7 +810,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [session.c:1176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1176)
 
-  Source: [session.c:1169](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1169) · [libssh2.h:682](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L682)
+  Source: [session.c:1169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1169) · [libssh2.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-682) · [LMX adapter: net.lm2:31465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31465)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b648ae195fcbd073).
 
@@ -868,11 +868,11 @@ The following methods operate on the selected family’s state and data.
 | `filename`, `line`, `len`, `type`, `known`, `buffer`, `buflen`, `outlen`, `comment`, `commentlen` | Readfile/writeline reads or writes records in format type; line/comment have byte lengths. Writeline formats known into buffer of capacity buflen and reports outlen. For session_hostkey, len/type are key-length/type outputs. |
 | `name`, `name_len`, `blob`, `blob_len`, `attrs`, `num_attrs`, `overwrite`, `num_keys`, `pkey_list`, `banner` | Public-key management takes a name, binary data, and num_attrs attributes; overwrite permits replacement. List_fetch returns num_keys records through pkey_list. Userauth_banner returns a greeting through banner. |
 
-- [`net\ssh\agent_connect`](../../docs/core_catalog/bindings/net.lm2#L31556)
+- [`net\ssh\agent_connect`](../../docs/core_catalog/bindings/net.lm2#L31333)
 
   libssh2_agent_connect()
 
-  **Call shape [`libssh2_agent_connect`](../../docs/core_catalog/bindings/net.lm2#L31556):**
+  **Call shape [`libssh2_agent_connect`](../../docs/core_catalog/bindings/net.lm2#L31333):**
 
   ```lm2
   net\ssh\libssh2\agent_connect(input_agent)
@@ -895,17 +895,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [agent.c:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-816)
 
-  Source: [agent.c:808](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L808) · [libssh2.h:1355](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1355)
+  Source: [agent.c:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-808) · [libssh2.h:1355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1355) · [LMX adapter: net.lm2:31327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31327)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_f4a34fad7704030c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_agent_connect](https://libssh2.org/libssh2_agent_connect.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L31562)
+- [`net\ssh\agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L31339)
 
   libssh2_agent_disconnect()
 
-  **Call shape [`libssh2_agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L31562):**
+  **Call shape [`libssh2_agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L31339):**
 
   ```lm2
   net\ssh\libssh2\agent_disconnect(input_agent)
@@ -928,17 +928,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [agent.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-970)
 
-  Source: [agent.c:962](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L962) · [libssh2.h:1421](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1421)
+  Source: [agent.c:962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-962) · [libssh2.h:1421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1421) · [LMX adapter: net.lm2:31327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31327)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_1ecb223bb7401e6e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_agent_disconnect](https://libssh2.org/libssh2_agent_disconnect.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L31568)
+- [`net\ssh\agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L31345)
 
   libssh2_agent_list_identities()
 
-  **Call shape [`libssh2_agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L31568):**
+  **Call shape [`libssh2_agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L31345):**
 
   ```lm2
   net\ssh\libssh2\agent_list_identities(input_agent)
@@ -961,17 +961,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [agent.c:836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-836)
 
-  Source: [agent.c:828](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L828) · [libssh2.h:1365](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1365)
+  Source: [agent.c:828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-828) · [libssh2.h:1365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1365) · [LMX adapter: net.lm2:31327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31327)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_3b175b5881bd333f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_agent_list_identities](https://libssh2.org/libssh2_agent_list_identities.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\agent_sign`](../../docs/core_catalog/bindings/net.lm2#L30160)
+- [`net\ssh\agent_sign`](../../docs/core_catalog/bindings/net.lm2#L29913)
 
   libssh2_agent_sign()
 
-  **Call shape [`libssh2_agent_sign`](../../docs/core_catalog/bindings/net.lm2#L30160):**
+  **Call shape [`libssh2_agent_sign`](../../docs/core_catalog/bindings/net.lm2#L29913):**
 
   ```lm2
   net\ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len input_data input_d_len input_method input_method_len)
@@ -994,17 +994,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [agent.c:919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-919)
 
-  Source: [agent.c:911](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L911) · [libssh2.h:1404](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1404)
+  Source: [agent.c:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-911) · [libssh2.h:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1404) · [LMX adapter: net.lm2:29893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29893)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_c14b67e02db40f2d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_agent_sign](https://libssh2.org/libssh2_agent_sign.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L30119)
+- [`net\ssh\agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L29872)
 
   libssh2_agent_userauth()
 
-  **Call shape [`libssh2_agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L30119):**
+  **Call shape [`libssh2_agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L29872):**
 
   ```lm2
   net\ssh\libssh2\agent_userauth(input_agent input_username input_identity)
@@ -1027,17 +1027,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [agent.c:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-889)
 
-  Source: [agent.c:881](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L881) · [libssh2.h:1392](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1392)
+  Source: [agent.c:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-881) · [libssh2.h:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1392) · [LMX adapter: net.lm2:29862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29862)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_cef5e4bd797a009c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_agent_userauth](https://libssh2.org/libssh2_agent_userauth.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L31612)
+- [`net\ssh\channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L31389)
 
   libssh2_channel_request_auth_agent
 
-  **Call shape [`libssh2_channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L31612):**
+  **Call shape [`libssh2_channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L31389):**
 
   ```lm2
   net\ssh\libssh2\channel_request_auth_agent(input_channel)
@@ -1055,13 +1055,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1222)
 
-  Source: [channel.c:1213](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1213) · [libssh2.h:883](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L883)
+  Source: [channel.c:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1213) · [libssh2.h:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-883) · [LMX adapter: net.lm2:31359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31359)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_1a92a97867dee381).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_request_auth_agent](https://libssh2.org/libssh2_channel_request_auth_agent.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L30974)
+- [`net\ssh\hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L30741)
 
   libssh2_hostkey_hash
 
@@ -1085,7 +1085,7 @@ The following methods operate on the selected family’s state and data.
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L30974):**
+  **Call shape [`libssh2_hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L30741):**
 
   ```lm2
   net\ssh\libssh2\hostkey_hash(input_session input_hash_type)
@@ -1103,17 +1103,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [hostkey.c:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=en#line-1392)
 
-  Source: [hostkey.c:1383](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/hostkey.c#L1383) · [libssh2.h:684](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L684)
+  Source: [hostkey.c:1383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=en#line-1383) · [libssh2.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-684) · [LMX adapter: net.lm2:30733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30733)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b29d195275c1b6a0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_hostkey_hash](https://libssh2.org/libssh2_hostkey_hash.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L30474)
+- [`net\ssh\knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L30230)
 
   libssh2_knownhost_add
 
-  **Call shape [`libssh2_knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L30474):**
+  **Call shape [`libssh2_knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L30230):**
 
   ```lm2
   net\ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_keylen input_typemask input_store)
@@ -1144,17 +1144,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [knownhost.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-284)
 
-  Source: [knownhost.c:261](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L261) · [libssh2.h:1158](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1158)
+  Source: [knownhost.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-261) · [libssh2.h:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1158) · [LMX adapter: net.lm2:30212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_25c6910a61a3edcb).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_knownhost_add](https://libssh2.org/libssh2_knownhost_add.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L30451)
+- [`net\ssh\knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L30207)
 
   libssh2_knownhost_addc()
 
-  **Call shape [`libssh2_knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L30451):**
+  **Call shape [`libssh2_knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L30207):**
 
   ```lm2
   net\ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input_keylen input_comment input_commentlen input_typemask input_store)
@@ -1215,13 +1215,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [knownhost.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-322)
 
-  Source: [knownhost.c:294](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L294) · [libssh2.h:1164](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1164)
+  Source: [knownhost.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-294) · [libssh2.h:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1164) · [LMX adapter: net.lm2:30185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b36be01363a6c0ad).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_knownhost_addc](https://libssh2.org/libssh2_knownhost_addc.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L30497)
+- [`net\ssh\knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L30254)
 
   libssh2_knownhost_check()
 
@@ -1232,7 +1232,7 @@ The following methods operate on the selected family’s state and data.
   LIBSSH2_KNOWNHOST_CHECK_MATCH
   LIBSSH2_KNOWNHOST_CHECK_MISMATCH
 
-  **Call shape [`libssh2_knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L30497):**
+  **Call shape [`libssh2_knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L30254):**
 
   ```lm2
   net\ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen input_typemask input_knownhost)
@@ -1264,13 +1264,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [knownhost.c:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-518)
 
-  Source: [knownhost.c:499](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L499) · [libssh2.h:1199](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1199)
+  Source: [knownhost.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-499) · [libssh2.h:1199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1199) · [LMX adapter: net.lm2:30235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30235)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_7dabfdfc1ca7606c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_knownhost_check](https://libssh2.org/libssh2_knownhost_check.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L30546)
+- [`net\ssh\knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L30304)
 
   this function is identital to the above one, but also takes a port argument that allows libssh2 to do a better check
 
@@ -1299,7 +1299,7 @@ The following methods operate on the selected family’s state and data.
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L30546):**
+  **Call shape [`libssh2_knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L30304):**
 
   ```lm2
   net\ssh\libssh2\knownhost_checkp(input_hosts input_host input_port input_key input_keylen input_typemask input_knownhost)
@@ -1327,17 +1327,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [knownhost.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-551)
 
-  Source: [knownhost.c:527](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L527) · [libssh2.h:1229](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1229)
+  Source: [knownhost.c:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-527) · [libssh2.h:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1229) · [LMX adapter: net.lm2:30282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30282)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4bf9e2b984771692).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_knownhost_checkp](https://libssh2.org/libssh2_knownhost_checkp.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L30592)
+- [`net\ssh\knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L30352)
 
   libssh2_knownhost_del()
 
-  **Call shape [`libssh2_knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L30592):**
+  **Call shape [`libssh2_knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L30352):**
 
   ```lm2
   net\ssh\libssh2\knownhost_del(input_hosts input_entry)
@@ -1357,13 +1357,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [knownhost.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-569)
 
-  Source: [knownhost.c:562](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L562) · [libssh2.h:1238](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1238)
+  Source: [knownhost.c:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-562) · [libssh2.h:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1238) · [LMX adapter: net.lm2:30343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30343)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_2bfbf83ba1fdf475).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_knownhost_del](https://libssh2.org/libssh2_knownhost_del.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L30512)
+- [`net\ssh\knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L30269)
 
   libssh2_knownhost_readfile()
 
@@ -1387,7 +1387,7 @@ The following methods operate on the selected family’s state and data.
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L30512):**
+  **Call shape [`libssh2_knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L30269):**
 
   ```lm2
   net\ssh\libssh2\knownhost_readfile(input_hosts input_filename input_type)
@@ -1413,17 +1413,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [knownhost.c:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-960)
 
-  Source: [knownhost.c:950](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L950) · [libssh2.h:1270](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1270)
+  Source: [knownhost.c:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-950) · [libssh2.h:1270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1270) · [LMX adapter: net.lm2:30259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30259)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_fb03d0be8dc139a2).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_knownhost_readfile](https://libssh2.org/libssh2_knownhost_readfile.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L30563)
+- [`net\ssh\knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L30321)
 
   libssh2_knownhost_readline()
 
-  **Call shape [`libssh2_knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L30563):**
+  **Call shape [`libssh2_knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L30321):**
 
   ```lm2
   net\ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
@@ -1466,13 +1466,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [knownhost.c:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-879)
 
-  Source: [knownhost.c:850](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L850) · [libssh2.h:1258](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1258)
+  Source: [knownhost.c:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-850) · [libssh2.h:1258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1258) · [LMX adapter: net.lm2:30309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30309)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_3d2af56b34609659).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_knownhost_readline](https://libssh2.org/libssh2_knownhost_readline.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L30520)
+- [`net\ssh\knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L30277)
 
   libssh2_knownhost_writefile()
 
@@ -1496,7 +1496,7 @@ The following methods operate on the selected family’s state and data.
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L30520):**
+  **Call shape [`libssh2_knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L30277):**
 
   ```lm2
   net\ssh\libssh2\knownhost_writefile(input_hosts input_filename input_type)
@@ -1518,17 +1518,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [knownhost.c:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-1200)
 
-  Source: [knownhost.c:1194](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L1194) · [libssh2.h:1306](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1306)
+  Source: [knownhost.c:1194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-1194) · [libssh2.h:1306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1306) · [LMX adapter: net.lm2:30259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30259)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_2c138bfd0cd9a675).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_knownhost_writefile](https://libssh2.org/libssh2_knownhost_writefile.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L30613)
+- [`net\ssh\knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L30374)
 
   libssh2_knownhost_writeline()
 
-  **Call shape [`libssh2_knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L30613):**
+  **Call shape [`libssh2_knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L30374):**
 
   ```lm2
   net\ssh\libssh2\knownhost_writeline(input_hosts input_known input_buffer input_buflen input_outlen input_type)
@@ -1549,17 +1549,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [knownhost.c:1177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-1177)
 
-  Source: [libssh2.h:1287](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1287) · [libssh2.h:1300](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1300)
+  Source: [libssh2.h:1287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1287) · [LMX adapter: net.lm2:30357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30357) · [libssh2.h:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1300) · [LMX adapter: net.lm2:30357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30357)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_959f615e4685c70b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_knownhost_writeline](https://libssh2.org/libssh2_knownhost_writeline.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L30653)
+- [`net\ssh\publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L30417)
 
   libssh2_publickey_add_ex
 
-  **Call shape [`libssh2_publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L30653):**
+  **Call shape [`libssh2_publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L30417):**
 
   ```lm2
   net\ssh\libssh2\publickey_add_ex(input_pkey input_name input_name_len input_blob input_blob_len input_overwrite input_num_attrs input_attrs)
@@ -1574,17 +1574,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [publickey.c:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-589)
 
-  Source: [publickey.c:583](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L583) · [libssh2_publickey.h:90](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L90)
+  Source: [publickey.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-583) · [libssh2_publickey.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-90) · [LMX adapter: net.lm2:30395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30395)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_c8fc0a4d736106dd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_publickey_add_ex](https://libssh2.org/libssh2_publickey_add_ex.html) · [Repository: libssh2: libssh2_publickey_add_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L90)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_publickey_add_ex](https://libssh2.org/libssh2_publickey_add_ex.html) · [C source: libssh2_publickey.h:90 (libssh2: libssh2_publickey_add_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-90) · [LMX adapter: net.lm2:30395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30395)
 
-- [`net\ssh\publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L30700)
+- [`net\ssh\publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L30467)
 
   libssh2_publickey_list_fetch Fetch a list of supported public key from a server
 
-  **Call shape [`libssh2_publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L30700):**
+  **Call shape [`libssh2_publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L30467):**
 
   ```lm2
   net\ssh\libssh2\publickey_list_fetch(input_pkey input_num_keys input_pkey_list)
@@ -1592,17 +1592,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [publickey.c:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-822)
 
-  Source: [publickey.c:818](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L818) · [libssh2_publickey.h:115](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L115)
+  Source: [publickey.c:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-818) · [libssh2_publickey.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-115) · [LMX adapter: net.lm2:30456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30456)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b5dba35622047202).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_publickey_list_fetch](https://libssh2.org/libssh2_publickey_list_fetch.html) · [Repository: libssh2: libssh2_publickey_list_fetch](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L115)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_publickey_list_fetch](https://libssh2.org/libssh2_publickey_list_fetch.html) · [C source: libssh2_publickey.h:115 (libssh2: libssh2_publickey_list_fetch)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-115) · [LMX adapter: net.lm2:30456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30456)
 
-- [`net\ssh\publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L30673)
+- [`net\ssh\publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L30438)
 
   libssh2_publickey_remove_ex Remove an existing publickey so that authentication can no longer be performed using it
 
-  **Call shape [`libssh2_publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L30673):**
+  **Call shape [`libssh2_publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L30438):**
 
   ```lm2
   net\ssh\libssh2\publickey_remove_ex(input_pkey input_name input_name_len input_blob input_blob_len)
@@ -1610,13 +1610,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [publickey.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-737)
 
-  Source: [publickey.c:732](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L732) · [libssh2_publickey.h:104](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L104)
+  Source: [publickey.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-732) · [libssh2_publickey.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-104) · [LMX adapter: net.lm2:30422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30422)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_787cf16e0a8d3973).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_publickey_remove_ex](https://libssh2.org/libssh2_publickey_remove_ex.html) · [Repository: libssh2: libssh2_publickey_remove_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L104)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_publickey_remove_ex](https://libssh2.org/libssh2_publickey_remove_ex.html) · [C source: libssh2_publickey.h:104 (libssh2: libssh2_publickey_remove_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-104) · [LMX adapter: net.lm2:30422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30422)
 
-- [`net\ssh\session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L31247)
+- [`net\ssh\session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L31014)
 
   libssh2_session_hostkey
 
@@ -1640,7 +1640,7 @@ The following methods operate on the selected family’s state and data.
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L31247):**
+  **Call shape [`libssh2_session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L31014):**
 
   ```lm2
   net\ssh\libssh2\session_hostkey(input_session input_len input_type)
@@ -1655,20 +1655,20 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [hostkey.c:1479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=en#line-1479)
 
-  Source: [hostkey.c:1472](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/hostkey.c#L1472) · [libssh2.h:687](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L687)
+  Source: [hostkey.c:1472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=en#line-1472) · [libssh2.h:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-687) · [LMX adapter: net.lm2:31004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31004)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_1ca62bf4663872fe).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_hostkey](https://libssh2.org/libssh2_session_hostkey.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L31718)
+- [`net\ssh\userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L31496)
 
   libssh2_userauth_authenticated
 
   **Result:** 0 if not yet authenticated
   1 if already authenticated
 
-  **Call shape [`libssh2_userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L31718):**
+  **Call shape [`libssh2_userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L31496):**
 
   ```lm2
   net\ssh\libssh2\userauth_authenticated(input_session)
@@ -1688,17 +1688,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [userauth.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-278)
 
-  Source: [userauth.c:271](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L271) · [libssh2.h:714](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L714)
+  Source: [userauth.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-271) · [libssh2.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-714) · [LMX adapter: net.lm2:31465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31465)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_dcbe8b7dab6343f5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_userauth_authenticated](https://libssh2.org/libssh2_userauth_authenticated.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L31176)
+- [`net\ssh\userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L30943)
 
   libssh2_userauth_banner
 
-  **Call shape [`libssh2_userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L31176):**
+  **Call shape [`libssh2_userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L30943):**
 
   ```lm2
   net\ssh\libssh2\userauth_banner(input_session input_banner)
@@ -1715,17 +1715,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [userauth.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-254)
 
-  Source: [userauth.c:247](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L247) · [libssh2.h:712](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L712)
+  Source: [userauth.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-247) · [libssh2.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-712) · [LMX adapter: net.lm2:30935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30935)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_2f63f6fe3c1e96a0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_userauth_banner](https://libssh2.org/libssh2_userauth_banner.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30915)
+- [`net\ssh\userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30682)
 
   libssh2_userauth_hostbased_fromfile_ex Authenticate using a keypair found in the named files
 
-  **Call shape [`libssh2_userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30915):**
+  **Call shape [`libssh2_userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30682):**
 
   ```lm2
   net\ssh\libssh2\userauth_hostbased_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase input_hostname input_hostname_len input_local_username input_local_username_len)
@@ -1733,7 +1733,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [userauth.c:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-1239)
 
-  Source: [userauth.c:1235](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L1235) · [libssh2.h:756](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L756)
+  Source: [userauth.c:1235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-1235) · [libssh2.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-756) · [LMX adapter: net.lm2:30658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30658)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_7f2103dcb411aac4).
 
@@ -1756,13 +1756,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [userauth.c:2374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2374)
 
-  Source: [userauth.c:2368](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2368) · [libssh2.h:788](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L788)
+  Source: [userauth.c:2368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2368) · [libssh2.h:788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-788) · [LMX description: systems_libssh2.lmx:271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_libssh2.lmx&lang=en#line-271)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_5c25bd71c5fa0b69).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_userauth_keyboard_interactive_ex](https://libssh2.org/libssh2_userauth_keyboard_interactive_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\userauth_list`](../../docs/core_catalog/bindings/net.lm2#L30865)
+- [`net\ssh\userauth_list`](../../docs/core_catalog/bindings/net.lm2#L30632)
 
   Userauth API
 
@@ -1786,7 +1786,7 @@ The following methods operate on the selected family’s state and data.
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_userauth_list`](../../docs/core_catalog/bindings/net.lm2#L30865):**
+  **Call shape [`libssh2_userauth_list`](../../docs/core_catalog/bindings/net.lm2#L30632):**
 
   ```lm2
   net\ssh\libssh2\userauth_list(input_session input_username input_username_len)
@@ -1806,7 +1806,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [userauth.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-238)
 
-  Source: [userauth.c:230](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L230) · [libssh2.h:708](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L708)
+  Source: [userauth.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-230) · [libssh2.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-708) · [LMX adapter: net.lm2:30622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30622)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_39c7acb5656ff490).
 
@@ -1827,7 +1827,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [userauth.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-548)
 
-  Source: [userauth.c:541](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L541) · [libssh2.h:717](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L717)
+  Source: [userauth.c:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-541) · [libssh2.h:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-717) · [LMX description: systems_libssh2.lmx:274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_libssh2.lmx&lang=en#line-274)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6d47999b1b28d253).
 
@@ -1841,17 +1841,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [userauth.c:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2072)
 
-  Source: [userauth.c:2068](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2068) · [libssh2.h:747](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L747)
+  Source: [userauth.c:2068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2068) · [libssh2.h:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-747) · [LMX description: systems_libssh2.lmx:275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_libssh2.lmx&lang=en#line-275)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_80c74a563918c3b1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_userauth_publickey](https://libssh2.org/libssh2_userauth_publickey.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30886)
+- [`net\ssh\userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30653)
 
   libssh2_userauth_publickey_fromfile_ex Authenticate using a keypair found in the named files
 
-  **Call shape [`libssh2_userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30886):**
+  **Call shape [`libssh2_userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30653):**
 
   ```lm2
   net\ssh\libssh2\userauth_publickey_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase)
@@ -1859,17 +1859,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [userauth.c:2047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2047)
 
-  Source: [userauth.c:2043](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2043) · [libssh2.h:732](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L732)
+  Source: [userauth.c:2043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2043) · [libssh2.h:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-732) · [LMX adapter: net.lm2:30637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30637)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4c6e8a25c016e258).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_userauth_publickey_fromfile_ex](https://libssh2.org/libssh2_userauth_publickey_fromfile_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L30850)
+- [`net\ssh\userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L30617)
 
   libssh2_userauth_publickey_frommemory Authenticate using a keypair from memory
 
-  **Call shape [`libssh2_userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L30850):**
+  **Call shape [`libssh2_userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L30617):**
 
   ```lm2
   net\ssh\libssh2\userauth_publickey_frommemory(input_session input_username input_username_len input_publickeyfiledata input_publickeyfiledata_len input_privatekeyfiledata input_privatekeyfiledata_len input_passphrase)
@@ -1877,7 +1877,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [userauth.c:2017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2017)
 
-  Source: [userauth.c:2013](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2013) · [libssh2.h:779](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L779)
+  Source: [userauth.c:2013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2013) · [libssh2.h:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-779) · [LMX adapter: net.lm2:30597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30597)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_53d7382f4479ca49).
 
@@ -1898,7 +1898,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [userauth.c:2393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2393)
 
-  Source: [userauth.c:2387](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2387) · [libssh2.h:808](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L808)
+  Source: [userauth.c:2387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2387) · [libssh2.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-808) · [LMX description: systems_libssh2.lmx:279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_libssh2.lmx&lang=en#line-279)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_440751f915e4f005).
 
@@ -1913,11 +1913,11 @@ Completion operations close an exchange or release resources owned by an object.
 | `agent`, `hosts` | Agent object or known-host collection released by the corresponding free function. |
 | `pkey`, `pkey_list` | List_free releases pkey_list obtained from subsystem pkey; shutdown closes the subsystem itself. |
 
-- [`net\ssh\agent_free`](../../docs/core_catalog/bindings/net.lm2#L31577)
+- [`net\ssh\agent_free`](../../docs/core_catalog/bindings/net.lm2#L31354)
 
   libssh2_agent_free()
 
-  **Call shape [`libssh2_agent_free`](../../docs/core_catalog/bindings/net.lm2#L31577):**
+  **Call shape [`libssh2_agent_free`](../../docs/core_catalog/bindings/net.lm2#L31354):**
 
   ```lm2
   net\ssh\libssh2\agent_free(input_agent)
@@ -1938,13 +1938,13 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [agent.c:984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-984)
 
-  Source: [agent.c:977](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L977) · [libssh2.h:1431](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1431)
+  Source: [agent.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-977) · [libssh2.h:1431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1431) · [LMX adapter: net.lm2:31349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31349)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a612651f2d8bd1a7).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_agent_free](https://libssh2.org/libssh2_agent_free.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L31640)
+- [`net\ssh\knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L31417)
 
   libssh2_knownhost_free()
 
@@ -1968,7 +1968,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L31640):**
+  **Call shape [`libssh2_knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L31417):**
 
   ```lm2
   net\ssh\libssh2\knownhost_free(input_hosts)
@@ -1987,17 +1987,17 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [knownhost.c:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-602)
 
-  Source: [knownhost.c:595](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L595) · [libssh2.h:1249](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1249)
+  Source: [knownhost.c:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-595) · [libssh2.h:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1249) · [LMX adapter: net.lm2:31412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31412)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_16a9392296e547b5).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_knownhost_free](https://libssh2.org/libssh2_knownhost_free.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L30685)
+- [`net\ssh\publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L30451)
 
   libssh2_publickey_list_free Free a previously fetched list of public keys
 
-  **Call shape [`libssh2_publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L30685):**
+  **Call shape [`libssh2_publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L30451):**
 
   ```lm2
   net\ssh\libssh2\publickey_list_free(input_pkey input_pkey_list)
@@ -2005,17 +2005,17 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [publickey.c:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-1222)
 
-  Source: [publickey.c:1218](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L1218) · [libssh2_publickey.h:119](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L119)
+  Source: [publickey.c:1218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-1218) · [libssh2_publickey.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-119) · [LMX adapter: net.lm2:30443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30443)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_12c83ff6bd789d63).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_publickey_list_free](https://libssh2.org/libssh2_publickey_list_free.html) · [Repository: libssh2: libssh2_publickey_list_free](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L119)
+  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_publickey_list_free](https://libssh2.org/libssh2_publickey_list_free.html) · [C source: libssh2_publickey.h:119 (libssh2: libssh2_publickey_list_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-119) · [LMX adapter: net.lm2:30443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30443)
 
-- [`net\ssh\publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31672)
+- [`net\ssh\publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31450)
 
   libssh2_publickey_shutdown Shutdown the publickey subsystem
 
-  **Call shape [`libssh2_publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31672):**
+  **Call shape [`libssh2_publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31450):**
 
   ```lm2
   net\ssh\libssh2\publickey_shutdown(input_pkey)
@@ -2035,11 +2035,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [publickey.c:1248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-1248)
 
-  Source: [publickey.c:1244](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L1244) · [libssh2_publickey.h:122](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L122)
+  Source: [publickey.c:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-1244) · [libssh2_publickey.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-122) · [LMX adapter: net.lm2:31443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31443)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4a312f4dbe0b3300).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_publickey_shutdown](https://libssh2.org/libssh2_publickey_shutdown.html) · [Repository: libssh2: libssh2_publickey_shutdown](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L122)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_publickey_shutdown](https://libssh2.org/libssh2_publickey_shutdown.html) · [C source: libssh2_publickey.h:122 (libssh2: libssh2_publickey_shutdown)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-122) · [LMX adapter: net.lm2:31443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31443)
 
 ### State and parameter queries
 
@@ -2050,7 +2050,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `agent`, `hosts` | Agent object or known-host collection to enumerate; get_identity_path returns the agent socket path. |
 | `prev`, `store` | prev is the previous record, or NULL to start enumeration; store receives the next record. |
 
-- [`net\ssh\agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L30135)
+- [`net\ssh\agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L29888)
 
   libssh2_agent_get_identity()
 
@@ -2058,7 +2058,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   1 if end of public keys
   [negative] on errors
 
-  **Call shape [`libssh2_agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L30135):**
+  **Call shape [`libssh2_agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L29888):**
 
   ```lm2
   net\ssh\libssh2\agent_get_identity(input_agent input_store input_prev)
@@ -2081,17 +2081,17 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [agent.c:857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-857)
 
-  Source: [agent.c:844](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L844) · [libssh2.h:1375](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1375)
+  Source: [agent.c:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-844) · [libssh2.h:1375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1375) · [LMX adapter: net.lm2:29877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29877)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_c8fb2fa8cd8e04e5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_agent_get_identity](https://libssh2.org/libssh2_agent_get_identity.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L31546)
+- [`net\ssh\agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L31323)
 
   libssh2_agent_get_identity_path()
 
-  **Call shape [`libssh2_agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L31546):**
+  **Call shape [`libssh2_agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L31323):**
 
   ```lm2
   net\ssh\libssh2\agent_get_identity_path(input_agent)
@@ -2103,7 +2103,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Save the address returned by `agent_get_identity_path` and check it before accessing the data.
 
   ```lm2
-  const_char_ptr: address net\ssh\libssh2\agent_get_identity_path(agent)
+  const: @char: address net\ssh\libssh2\agent_get_identity_path(agent)
   int: hasAddress address != 0
   ```
 
@@ -2122,13 +2122,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [agent.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-1029)
 
-  Source: [agent.c:1023](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L1023) · [libssh2.h:1450](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1450)
+  Source: [agent.c:1023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-1023) · [libssh2.h:1450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1450) · [LMX adapter: net.lm2:31317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6278d81e00628fa5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_agent_get_identity_path](https://libssh2.org/libssh2_agent_get_identity_path.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L30579)
+- [`net\ssh\knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L30338)
 
   libssh2_knownhost_get()
 
@@ -2136,7 +2136,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   1 if end of hosts
   [negative] on errors
 
-  **Call shape [`libssh2_knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L30579):**
+  **Call shape [`libssh2_knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L30338):**
 
   ```lm2
   net\ssh\libssh2\knownhost_get(input_hosts input_store input_prev)
@@ -2158,7 +2158,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [knownhost.c:1257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-1257)
 
-  Source: [knownhost.c:1245](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L1245) · [libssh2.h:1319](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1319)
+  Source: [knownhost.c:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-1245) · [libssh2.h:1319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1319) · [LMX adapter: net.lm2:30326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30326)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_df235e6d19d02f1c).
 
@@ -2170,11 +2170,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `session` is the session associated with the new agent, known-host collection, or public-key subsystem.
 
-- [`net\ssh\agent_init`](../../docs/core_catalog/bindings/net.lm2#L31744)
+- [`net\ssh\agent_init`](../../docs/core_catalog/bindings/net.lm2#L31522)
 
   libssh2_agent_init()
 
-  **Call shape [`libssh2_agent_init`](../../docs/core_catalog/bindings/net.lm2#L31744):**
+  **Call shape [`libssh2_agent_init`](../../docs/core_catalog/bindings/net.lm2#L31522):**
 
   ```lm2
   net\ssh\libssh2\agent_init(input_session)
@@ -2205,13 +2205,13 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [agent.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-784)
 
-  Source: [agent.c:777](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L777) · [libssh2.h:1346](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1346)
+  Source: [agent.c:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-777) · [libssh2.h:1346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1346) · [LMX adapter: net.lm2:31516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31516)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_227f387c01fc0796).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_agent_init](https://libssh2.org/libssh2_agent_init.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L31754)
+- [`net\ssh\knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L31532)
 
   libssh2_knownhost_init()
 
@@ -2235,7 +2235,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L31754):**
+  **Call shape [`libssh2_knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L31532):**
 
   ```lm2
   net\ssh\libssh2\knownhost_init(input_session)
@@ -2254,17 +2254,17 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [knownhost.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-94)
 
-  Source: [knownhost.c:87](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L87) · [libssh2.h:1103](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1103)
+  Source: [knownhost.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-87) · [libssh2.h:1103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1103) · [LMX adapter: net.lm2:31526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31526)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6c838e22d303555a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_knownhost_init](https://libssh2.org/libssh2_knownhost_init.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\publickey_init`](../../docs/core_catalog/bindings/net.lm2#L31764)
+- [`net\ssh\publickey_init`](../../docs/core_catalog/bindings/net.lm2#L31542)
 
   Publickey Subsystem
 
-  **Call shape [`libssh2_publickey_init`](../../docs/core_catalog/bindings/net.lm2#L31764):**
+  **Call shape [`libssh2_publickey_init`](../../docs/core_catalog/bindings/net.lm2#L31542):**
 
   ```lm2
   net\ssh\libssh2\publickey_init(input_session)
@@ -2281,11 +2281,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [publickey.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-572)
 
-  Source: [publickey.c:566](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/publickey.c#L566) · [libssh2_publickey.h:85](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L85)
+  Source: [publickey.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-566) · [libssh2_publickey.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-85) · [LMX adapter: net.lm2:31536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_46bcbc15085bfab4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_publickey_init](https://libssh2.org/libssh2_publickey_init.html) · [Repository: libssh2: libssh2_publickey_init](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_publickey.h#L87)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_publickey_init](https://libssh2.org/libssh2_publickey_init.html) · [C source: libssh2_publickey.h:87 (libssh2: libssh2_publickey_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=en#line-87) · [LMX adapter: net.lm2:31536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31536)
 
 ### Settings and callbacks
 
@@ -2293,11 +2293,11 @@ Settings control subsequent work; a callback connects an event to an application
 
 `agent` is the agent object; `path` supplies its socket path for the subsequent connection.
 
-- [`net\ssh\agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L30104)
+- [`net\ssh\agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L29857)
 
   libssh2_agent_set_identity_path()
 
-  **Call shape [`libssh2_agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L30104):**
+  **Call shape [`libssh2_agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L29857):**
 
   ```lm2
   net\ssh\libssh2\agent_set_identity_path(input_agent input_path)
@@ -2329,7 +2329,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [agent.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-1005)
 
-  Source: [agent.c:998](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L998) · [libssh2.h:1440](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1440)
+  Source: [agent.c:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-998) · [libssh2.h:1440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1440) · [LMX adapter: net.lm2:29850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29850)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_ac1ee00684dbfb77).
 
@@ -2346,7 +2346,7 @@ Completion operations close an exchange or release resources owned by an object.
 
 `channel` is the channel: close starts closing it, wait_closed waits for completion, and free releases the channel object.
 
-- [`net\ssh\channel_close`](../../docs/core_catalog/bindings/net.lm2#L31588)
+- [`net\ssh\channel_close`](../../docs/core_catalog/bindings/net.lm2#L31365)
 
   libssh2_channel_close
 
@@ -2370,7 +2370,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_channel_close`](../../docs/core_catalog/bindings/net.lm2#L31588):**
+  **Call shape [`libssh2_channel_close`](../../docs/core_catalog/bindings/net.lm2#L31365):**
 
   ```lm2
   net\ssh\libssh2\channel_close(input_channel)
@@ -2385,13 +2385,13 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [channel.c:2735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2735)
 
-  Source: [channel.c:2729](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2729) · [libssh2.h:1045](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1045)
+  Source: [channel.c:2729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2729) · [libssh2.h:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1045) · [LMX adapter: net.lm2:31359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31359)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_29cb60341dd84180).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_close](https://libssh2.org/libssh2_channel_close.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_free`](../../docs/core_catalog/bindings/net.lm2#L31600)
+- [`net\ssh\channel_free`](../../docs/core_catalog/bindings/net.lm2#L31377)
 
   libssh2_channel_free
 
@@ -2415,7 +2415,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_channel_free`](../../docs/core_catalog/bindings/net.lm2#L31600):**
+  **Call shape [`libssh2_channel_free`](../../docs/core_catalog/bindings/net.lm2#L31377):**
 
   ```lm2
   net\ssh\libssh2\channel_free(input_channel)
@@ -2445,17 +2445,17 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [channel.c:2902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2902)
 
-  Source: [channel.c:2893](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2893) · [libssh2.h:1047](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1047)
+  Source: [channel.c:2893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2893) · [libssh2.h:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1047) · [LMX adapter: net.lm2:31359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31359)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_f1699f30b1988a24).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_free](https://libssh2.org/libssh2_channel_free.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L31624)
+- [`net\ssh\channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L31401)
 
   libssh2_channel_wait_closed
 
-  **Call shape [`libssh2_channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L31624):**
+  **Call shape [`libssh2_channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L31401):**
 
   ```lm2
   net\ssh\libssh2\channel_wait_closed(input_channel)
@@ -2470,7 +2470,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [channel.c:2796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2796)
 
-  Source: [channel.c:2790](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2790) · [libssh2.h:1046](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1046)
+  Source: [channel.c:2790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2790) · [libssh2.h:1046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1046) · [LMX adapter: net.lm2:31359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31359)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_bc98da778b57d7d3).
 
@@ -2490,11 +2490,11 @@ The following methods operate on the selected family’s state and data.
 | `term`, `term_len`, `modes`, `modes_len`, `width`, `height`, `width_px`, `height_px` | PTY takes a terminal name and encoded modes with byte lengths; width/height are columns/rows and width_px/height_px are pixels. |
 | `signame`, `signame_len`, `single_connection`, `auth_proto`, `auth_cookie`, `screen_number` | signame identifies the signal to send. For X11, single_connection limits connections, auth_proto/auth_cookie supplies authentication, and screen_number selects the screen. |
 
-- [`net\ssh\channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L30730)
+- [`net\ssh\channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L30497)
 
   libssh2_channel_direct_streamlocal_ex
 
-  **Call shape [`libssh2_channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L30730):**
+  **Call shape [`libssh2_channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L30497):**
 
   ```lm2
   net\ssh\libssh2\channel_direct_streamlocal_ex(input_session input_socket_path input_shost input_sport)
@@ -2509,17 +2509,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-521)
 
-  Source: [channel.c:515](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L515) · [libssh2.h:856](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L856)
+  Source: [channel.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-515) · [libssh2.h:856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-856) · [LMX adapter: net.lm2:30485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30485)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_5b4de338abe80f04).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_direct_streamlocal_ex](https://libssh2.org/libssh2_channel_direct_streamlocal_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L30749)
+- [`net\ssh\channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L30516)
 
   libssh2_channel_direct_tcpip_ex
 
-  **Call shape [`libssh2_channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L30749):**
+  **Call shape [`libssh2_channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L30516):**
 
   ```lm2
   net\ssh\libssh2\channel_direct_tcpip_ex(input_session input_host input_port input_shost input_sport)
@@ -2534,17 +2534,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-443)
 
-  Source: [channel.c:437](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L437) · [libssh2.h:850](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L850)
+  Source: [channel.c:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-437) · [libssh2.h:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-850) · [LMX adapter: net.lm2:30502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30502)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_0d07ae9c9df07499).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_direct_tcpip_ex](https://libssh2.org/libssh2_channel_direct_tcpip_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_eof`](../../docs/core_catalog/bindings/net.lm2#L31594)
+- [`net\ssh\channel_eof`](../../docs/core_catalog/bindings/net.lm2#L31371)
 
   libssh2_channel_eof
 
-  **Call shape [`libssh2_channel_eof`](../../docs/core_catalog/bindings/net.lm2#L31594):**
+  **Call shape [`libssh2_channel_eof`](../../docs/core_catalog/bindings/net.lm2#L31371):**
 
   ```lm2
   net\ssh\libssh2\channel_eof(input_channel)
@@ -2571,17 +2571,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:2544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2544)
 
-  Source: [channel.c:2538](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2538) · [libssh2.h:1043](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1043)
+  Source: [channel.c:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2538) · [libssh2.h:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1043) · [LMX adapter: net.lm2:31359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31359)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4bbed693c5d12453).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_eof](https://libssh2.org/libssh2_channel_eof.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L30286)
+- [`net\ssh\channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L30039)
 
   libssh2_channel_flush_ex
 
-  **Call shape [`libssh2_channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L30286):**
+  **Call shape [`libssh2_channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L30039):**
 
   ```lm2
   net\ssh\libssh2\channel_flush_ex(input_channel input_streamid)
@@ -2597,17 +2597,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:1768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1768)
 
-  Source: [channel.c:1761](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1761) · [libssh2.h:1028](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1028)
+  Source: [channel.c:1761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1761) · [libssh2.h:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1028) · [LMX adapter: net.lm2:30031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30031)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_c7a3771913413b26).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_flush_ex](https://libssh2.org/libssh2_channel_flush_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L31661)
+- [`net\ssh\channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L31438)
 
   libssh2_channel_forward_accept
 
-  **Call shape [`libssh2_channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L31661):**
+  **Call shape [`libssh2_channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L31438):**
 
   ```lm2
   net\ssh\libssh2\channel_forward_accept(input_listener)
@@ -2622,17 +2622,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-865)
 
-  Source: [channel.c:859](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L859) · [libssh2.h:870](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L870)
+  Source: [channel.c:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-859) · [libssh2.h:870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-870) · [LMX adapter: net.lm2:31432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31432)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a7569e0363015ed4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_forward_accept](https://libssh2.org/libssh2_channel_forward_accept.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L31651)
+- [`net\ssh\channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L31428)
 
   libssh2_channel_forward_cancel
 
-  **Call shape [`libssh2_channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L31651):**
+  **Call shape [`libssh2_channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L31428):**
 
   ```lm2
   net\ssh\libssh2\channel_forward_cancel(input_listener)
@@ -2650,17 +2650,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-809)
 
-  Source: [channel.c:800](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L800) · [libssh2.h:867](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L867)
+  Source: [channel.c:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-800) · [libssh2.h:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-867) · [LMX adapter: net.lm2:31422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31422)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_84ab3728bf1adf4e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_forward_cancel](https://libssh2.org/libssh2_channel_forward_cancel.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L30789)
+- [`net\ssh\channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L30556)
 
   libssh2_channel_forward_listen_ex
 
-  **Call shape [`libssh2_channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L30789):**
+  **Call shape [`libssh2_channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L30556):**
 
   ```lm2
   net\ssh\libssh2\channel_forward_listen_ex(input_session input_host input_port input_bound_port input_queue_maxsize)
@@ -2675,7 +2675,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-696)
 
-  Source: [channel.c:690](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L690) · [libssh2.h:861](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L861)
+  Source: [channel.c:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-690) · [libssh2.h:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-861) · [LMX adapter: net.lm2:30542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30542)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_646dc8de5f49b8cb).
 
@@ -2699,17 +2699,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:2051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2051)
 
-  Source: [channel.c:2042](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2042) · [libssh2.h:1005](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1005)
+  Source: [channel.c:2042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2042) · [libssh2.h:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1005) · [LMX description: systems_libssh2.lmx:119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_libssh2.lmx&lang=en#line-119)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a327227147429239).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_handle_extended_data](https://libssh2.org/libssh2_channel_handle_extended_data.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L30274)
+- [`net\ssh\channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L30027)
 
   libssh2_channel_handle_extended_data2
 
-  **Call shape [`libssh2_channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L30274):**
+  **Call shape [`libssh2_channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L30027):**
 
   ```lm2
   net\ssh\libssh2\channel_handle_extended_data2(input_channel input_ignore_mode)
@@ -2717,17 +2717,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:2028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2028)
 
-  Source: [channel.c:2023](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2023) · [libssh2.h:1008](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1008)
+  Source: [channel.c:2023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2023) · [libssh2.h:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1008) · [LMX adapter: net.lm2:30019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30019)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_efdfa59577d4b8a1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_handle_extended_data2](https://libssh2.org/libssh2_channel_handle_extended_data2.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L30938)
+- [`net\ssh\channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L30705)
 
   Returned by any function that would block during a read/write operation
 
-  **Call shape [`libssh2_channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L30938):**
+  **Call shape [`libssh2_channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L30705):**
 
   ```lm2
   net\ssh\libssh2\channel_open_ex(input_session input_channel_type input_channel_type_len input_window_size input_packet_size input_message input_message_len)
@@ -2744,17 +2744,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-358)
 
-  Source: [channel.c:352](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L352) · [libssh2.h:835](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L835)
+  Source: [channel.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-352) · [libssh2.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-835) · [LMX adapter: net.lm2:30687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30687)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_8795cf0e3701a886).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_open_ex](https://libssh2.org/libssh2_channel_open_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L30193)
+- [`net\ssh\channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L29946)
 
   libssh2_channel_process_startup
 
-  **Call shape [`libssh2_channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L30193):**
+  **Call shape [`libssh2_channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L29946):**
 
   ```lm2
   net\ssh\libssh2\channel_process_startup(input_channel input_request input_request_len input_message input_message_len)
@@ -2769,17 +2769,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:1634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1634)
 
-  Source: [channel.c:1628](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1628) · [libssh2.h:922](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L922)
+  Source: [channel.c:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1628) · [libssh2.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-922) · [LMX adapter: net.lm2:29932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_ae41489e08b6da18).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_process_startup](https://libssh2.org/libssh2_channel_process_startup.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L30357)
+- [`net\ssh\channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L30110)
 
   libssh2_channel_read_ex
 
-  **Call shape [`libssh2_channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L30357):**
+  **Call shape [`libssh2_channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L30110):**
 
   ```lm2
   net\ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_buflen)
@@ -2803,7 +2803,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2242)
 
-  Source: [channel.c:2227](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2227) · [libssh2.h:938](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L938)
+  Source: [channel.c:2227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2227) · [libssh2.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-938) · [LMX adapter: net.lm2:30098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30098)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_201906a64d697ce9).
 
@@ -2829,17 +2829,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:1946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1946)
 
-  Source: [channel.c:1934](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1934) · [libssh2.h:961](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L961)
+  Source: [channel.c:1934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1934) · [libssh2.h:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-961) · [LMX description: systems_libssh2.lmx:128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_libssh2.lmx&lang=en#line-128)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6aca0076577e2710).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_receive_window_adjust](https://libssh2.org/libssh2_channel_receive_window_adjust.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L30424)
+- [`net\ssh\channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L30180)
 
   libssh2_channel_receive_window_adjust2
 
-  **Call shape [`libssh2_channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L30424):**
+  **Call shape [`libssh2_channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L30180):**
 
   ```lm2
   net\ssh\libssh2\channel_receive_window_adjust2(input_channel input_adjustment input_force input_storewindow)
@@ -2860,17 +2860,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:1979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1979)
 
-  Source: [channel.c:1967](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1967) · [libssh2.h:966](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L966)
+  Source: [channel.c:1967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1967) · [libssh2.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-966) · [LMX adapter: net.lm2:30167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30167)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_557b5bc57d5cd720).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_receive_window_adjust2](https://libssh2.org/libssh2_channel_receive_window_adjust2.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L30238)
+- [`net\ssh\channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L29991)
 
   libssh2_channel_request_pty_ex Duh... Request a PTY
 
-  **Call shape [`libssh2_channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L30238):**
+  **Call shape [`libssh2_channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L29991):**
 
   ```lm2
   net\ssh\libssh2\channel_request_pty_ex(input_channel input_term input_term_len input_modes input_modes_len input_width input_height input_width_px input_height_px)
@@ -2878,17 +2878,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:1272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1272)
 
-  Source: [channel.c:1267](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1267) · [libssh2.h:885](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L885)
+  Source: [channel.c:1267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1267) · [libssh2.h:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-885) · [LMX adapter: net.lm2:29969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29969)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d46838c0bd6285d1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_request_pty_ex](https://libssh2.org/libssh2_channel_request_pty_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L31618)
+- [`net\ssh\channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L31395)
 
   libssh2_channel_send_eof
 
-  **Call shape [`libssh2_channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L31618):**
+  **Call shape [`libssh2_channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L31395):**
 
   ```lm2
   net\ssh\libssh2\channel_send_eof(input_channel)
@@ -2903,15 +2903,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:2527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2527)
 
-  Source: [channel.c:2521](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2521) · [libssh2.h:1042](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1042)
+  Source: [channel.c:2521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2521) · [libssh2.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1042) · [LMX adapter: net.lm2:31359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31359)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_c7dea1e9c895aacf).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_send_eof](https://libssh2.org/libssh2_channel_send_eof.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L30174)
+- [`net\ssh\channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L29927)
 
-  **Call shape [`libssh2_channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L30174):**
+  **Call shape [`libssh2_channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L29927):**
 
   ```lm2
   net\ssh\libssh2\channel_signal_ex(input_channel input_signame input_signame_len)
@@ -2919,17 +2919,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:3063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-3063)
 
-  Source: [libssh2.h:916](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L916)
+  Source: [libssh2.h:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-916) · [LMX adapter: net.lm2:29918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29918)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_617e229cdc8a9574).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_signal_ex](https://libssh2.org/libssh2_channel_signal_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L31630)
+- [`net\ssh\channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L31407)
 
   libssh2_channel_wait_eof
 
-  **Call shape [`libssh2_channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L31630):**
+  **Call shape [`libssh2_channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L31407):**
 
   ```lm2
   net\ssh\libssh2\channel_wait_eof(input_channel)
@@ -2944,15 +2944,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:2635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2635)
 
-  Source: [channel.c:2629](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2629) · [libssh2.h:1044](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1044)
+  Source: [channel.c:2629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2629) · [libssh2.h:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1044) · [LMX adapter: net.lm2:31359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31359)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_f4f7fb14a0a26456).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_wait_eof](https://libssh2.org/libssh2_channel_wait_eof.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L30407)
+- [`net\ssh\channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L30162)
 
-  **Call shape [`libssh2_channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L30407):**
+  **Call shape [`libssh2_channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L30162):**
 
   ```lm2
   net\ssh\libssh2\channel_window_read_ex(input_channel input_read_avail input_window_size_initial)
@@ -2960,17 +2960,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2922)
 
-  Source: [libssh2.h:952](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L952)
+  Source: [libssh2.h:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-952) · [LMX adapter: net.lm2:30152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30152)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_00a091b3db677d48).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_window_read_ex](https://libssh2.org/libssh2_channel_window_read_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L30393)
+- [`net\ssh\channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L30147)
 
   libssh2_channel_window_write_ex
 
-  **Call shape [`libssh2_channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L30393):**
+  **Call shape [`libssh2_channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L30147):**
 
   ```lm2
   net\ssh\libssh2\channel_window_write_ex(input_channel input_window_size_initial)
@@ -2988,17 +2988,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:2978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2978)
 
-  Source: [channel.c:2969](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2969) · [libssh2.h:983](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L983)
+  Source: [channel.c:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2969) · [libssh2.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-983) · [LMX adapter: net.lm2:30138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30138)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_98c75183f8d2440e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_window_write_ex](https://libssh2.org/libssh2_channel_window_write_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L30322)
+- [`net\ssh\channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L30075)
 
   libssh2_channel_write_ex
 
-  **Call shape [`libssh2_channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L30322):**
+  **Call shape [`libssh2_channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L30075):**
 
   ```lm2
   net\ssh\libssh2\channel_write_ex(input_channel input_stream_id input_buf input_buflen)
@@ -3013,17 +3013,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2476)
 
-  Source: [channel.c:2470](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2470) · [libssh2.h:971](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L971)
+  Source: [channel.c:2470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2470) · [libssh2.h:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-971) · [LMX adapter: net.lm2:30063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30063)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_33ed26c8697e55d6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_write_ex](https://libssh2.org/libssh2_channel_write_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L30305)
+- [`net\ssh\channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L30058)
 
   libssh2_channel_x11_req_ex Request X11 forwarding
 
-  **Call shape [`libssh2_channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L30305):**
+  **Call shape [`libssh2_channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L30058):**
 
   ```lm2
   net\ssh\libssh2\channel_x11_req_ex(input_channel input_single_connection input_auth_proto input_auth_cookie input_screen_number)
@@ -3031,17 +3031,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [channel.c:1504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1504)
 
-  Source: [channel.c:1499](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1499) · [libssh2.h:908](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L908)
+  Source: [channel.c:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1499) · [libssh2.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-908) · [LMX adapter: net.lm2:30044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30044)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_313bc317232d20b7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_x11_req_ex](https://libssh2.org/libssh2_channel_x11_req_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L30262)
+- [`net\ssh\poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L30015)
 
   libssh2_poll_channel_read
 
-  **Call shape [`libssh2_poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L30262):**
+  **Call shape [`libssh2_poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L30015):**
 
   ```lm2
   net\ssh\libssh2\poll_channel_read(input_channel input_extended)
@@ -3057,7 +3057,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [session.c:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1532)
 
-  Source: [session.c:1525](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1525) · [libssh2.h:948](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L948)
+  Source: [session.c:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1525) · [libssh2.h:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-948) · [LMX adapter: net.lm2:30007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30007)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_ced40319b1b973c0).
 
@@ -3073,7 +3073,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `exitsignal`, `exitsignal_len`, `errmsg`, `errmsg_len`, `langtag`, `langtag_len` | Outputs receive the exit signal, error description, and language with separate byte lengths. |
 | `width`, `height`, `width_px`, `height_px` | Request_pty_size changes terminal dimensions: columns/rows and optional pixel dimensions. |
 
-- [`net\ssh\channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L30380)
+- [`net\ssh\channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L30133)
 
   libssh2_channel_get_exit_signal
 
@@ -3097,7 +3097,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L30380):**
+  **Call shape [`libssh2_channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L30133):**
 
   ```lm2
   net\ssh\libssh2\channel_get_exit_signal(input_channel input_exitsignal input_exitsignal_len input_errmsg input_errmsg_len input_langtag input_langtag_len)
@@ -3117,13 +3117,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [channel.c:1808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1808)
 
-  Source: [channel.c:1797](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1797) · [libssh2.h:1035](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1035)
+  Source: [channel.c:1797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1797) · [libssh2.h:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1035) · [LMX adapter: net.lm2:30115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_c869d83719fe01ea).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_get_exit_signal](https://libssh2.org/libssh2_channel_get_exit_signal.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L31606)
+- [`net\ssh\channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L31383)
 
   libssh2_channel_get_exit_status
 
@@ -3147,7 +3147,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L31606):**
+  **Call shape [`libssh2_channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L31383):**
 
   ```lm2
   net\ssh\libssh2\channel_get_exit_status(input_channel)
@@ -3165,15 +3165,15 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [channel.c:1789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1789)
 
-  Source: [channel.c:1780](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1780) · [libssh2.h:1034](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1034)
+  Source: [channel.c:1780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1780) · [libssh2.h:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1034) · [LMX adapter: net.lm2:31359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31359)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_8c6a767239004f0c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_get_exit_status](https://libssh2.org/libssh2_channel_get_exit_status.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L30340)
+- [`net\ssh\channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L30093)
 
-  **Call shape [`libssh2_channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L30340):**
+  **Call shape [`libssh2_channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L30093):**
 
   ```lm2
   net\ssh\libssh2\channel_request_pty_size_ex(input_channel input_width input_height input_width_px input_height_px)
@@ -3181,17 +3181,17 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [channel.c:1348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1348)
 
-  Source: [libssh2.h:901](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L901)
+  Source: [libssh2.h:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-901) · [LMX adapter: net.lm2:30080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b28aafd557264b20).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_request_pty_size_ex](https://libssh2.org/libssh2_channel_request_pty_size_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L31805)
+- [`net\ssh\sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L31583)
 
   libssh2_sftp_get_channel Return the channel of sftp, then caller can control the channel's behavior.
 
-  **Call shape [`libssh2_sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L31805):**
+  **Call shape [`libssh2_sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L31583):**
 
   ```lm2
   net\ssh\libssh2\sftp_get_channel(input_sftp)
@@ -3211,11 +3211,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [sftp.c:3968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3968)
 
-  Source: [sftp.c:3964](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3964) · [libssh2_sftp.h:226](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L226)
+  Source: [sftp.c:3964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3964) · [libssh2_sftp.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-226) · [LMX adapter: net.lm2:31577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31577)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_1f9eb3e647267e4f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_get_channel](https://libssh2.org/libssh2_sftp_get_channel.html) · [Repository: libssh2: libssh2_sftp_get_channel](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L226)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_get_channel](https://libssh2.org/libssh2_sftp_get_channel.html) · [C source: libssh2_sftp.h:226 (libssh2: libssh2_sftp_get_channel)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-226) · [LMX adapter: net.lm2:31577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31577)
 
 ### Settings and callbacks
 
@@ -3226,11 +3226,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `channel`, `blocking` | Channel and blocking-mode flag; the mode is associated with the session containing the channel. |
 | `varname`, `varname_len`, `value`, `value_len` | Remote-process environment variable name and value, each with its byte length. |
 
-- [`net\ssh\channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30250)
+- [`net\ssh\channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30003)
 
   libssh2_channel_set_blocking
 
-  **Call shape [`libssh2_channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30250):**
+  **Call shape [`libssh2_channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30003):**
 
   ```lm2
   net\ssh\libssh2\channel_set_blocking(input_channel input_blocking)
@@ -3259,17 +3259,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [channel.c:1657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1657)
 
-  Source: [channel.c:1650](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1650) · [libssh2.h:992](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L992)
+  Source: [channel.c:1650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1650) · [libssh2.h:992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-992) · [LMX adapter: net.lm2:29996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29996)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_076f159eff9774af).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_channel_set_blocking](https://libssh2.org/libssh2_channel_set_blocking.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L30211)
+- [`net\ssh\channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L29964)
 
   libssh2_channel_setenv_ex
 
-  **Call shape [`libssh2_channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L30211):**
+  **Call shape [`libssh2_channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L29964):**
 
   ```lm2
   net\ssh\libssh2\channel_setenv_ex(input_channel input_varname input_varname_len input_value input_value_len)
@@ -3284,7 +3284,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [channel.c:992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-992)
 
-  Source: [channel.c:986](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L986) · [libssh2.h:872](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L872)
+  Source: [channel.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-986) · [libssh2.h:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-872) · [LMX adapter: net.lm2:29950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29950)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a893b43d8abf410e).
 
@@ -3327,17 +3327,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [scp.c:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-807)
 
-  Source: [scp.c:796](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L796) · [libssh2.h:1051](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1051)
+  Source: [scp.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-796) · [libssh2.h:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1051) · [LMX description: systems_libssh2.lmx:185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_libssh2.lmx&lang=en#line-185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_f28f18025ebd8d5b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Secure copy protocol](https://en.wikipedia.org/wiki/Secure_copy_protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_scp_recv](https://libssh2.org/libssh2_scp_recv.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L30825)
+- [`net\ssh\scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L30592)
 
   Use libssh2_scp_recv2() for large (> 2GB) file support on windows
 
-  **Call shape [`libssh2_scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L30825):**
+  **Call shape [`libssh2_scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L30592):**
 
   ```lm2
   net\ssh\libssh2\scp_recv2(input_session input_path input_sb)
@@ -3355,17 +3355,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [scp.c:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-842)
 
-  Source: [scp.c:834](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L834) · [libssh2.h:1055](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1055)
+  Source: [scp.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-834) · [libssh2.h:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1055) · [LMX adapter: net.lm2:30582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30582)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_10b582d6f0c5d488).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Secure copy protocol](https://en.wikipedia.org/wiki/Secure_copy_protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_scp_recv2](https://libssh2.org/libssh2_scp_recv2.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\scp_send64`](../../docs/core_catalog/bindings/net.lm2#L30770)
+- [`net\ssh\scp_send64`](../../docs/core_catalog/bindings/net.lm2#L30537)
 
   libssh2_scp_send64
 
-  **Call shape [`libssh2_scp_send64`](../../docs/core_catalog/bindings/net.lm2#L30770):**
+  **Call shape [`libssh2_scp_send64`](../../docs/core_catalog/bindings/net.lm2#L30537):**
 
   ```lm2
   net\ssh\libssh2\scp_send64(input_session input_path input_mode input_size input_mtime input_atime)
@@ -3380,17 +3380,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [scp.c:1178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-1178)
 
-  Source: [scp.c:1172](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L1172) · [libssh2.h:1064](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1064)
+  Source: [scp.c:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-1172) · [libssh2.h:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1064) · [LMX adapter: net.lm2:30521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30521)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_f7c5ff43bfaa6a6e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Secure copy protocol](https://en.wikipedia.org/wiki/Secure_copy_protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_scp_send64](https://libssh2.org/libssh2_scp_send64.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L30810)
+- [`net\ssh\scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L30577)
 
   libssh2_scp_send_ex
 
-  **Call shape [`libssh2_scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L30810):**
+  **Call shape [`libssh2_scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L30577):**
 
   ```lm2
   net\ssh\libssh2\scp_send_ex(input_session input_path input_mode input_size input_mtime input_atime)
@@ -3405,13 +3405,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [scp.c:1162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-1162)
 
-  Source: [scp.c:1156](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L1156) · [libssh2.h:1059](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1059)
+  Source: [scp.c:1156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-1156) · [libssh2.h:1059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1059) · [LMX adapter: net.lm2:30561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30561)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_bdd56adb547cf008).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Secure copy protocol](https://en.wikipedia.org/wiki/Secure_copy_protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_scp_send_ex](https://libssh2.org/libssh2_scp_send_ex.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L31693)
+- [`net\ssh\session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L31471)
 
   libssh2_session_block_directions
 
@@ -3435,7 +3435,7 @@ The following methods operate on the selected family’s state and data.
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L31693):**
+  **Call shape [`libssh2_session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L31471):**
 
   ```lm2
   net\ssh\libssh2\session_block_directions(input_session)
@@ -3452,17 +3452,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [session.c:1938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1938)
 
-  Source: [session.c:1930](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1930) · [libssh2.h:702](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L702)
+  Source: [session.c:1930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1930) · [libssh2.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-702) · [LMX adapter: net.lm2:31465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31465)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_155648a6f97585a5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_session_block_directions](https://libssh2.org/libssh2_session_block_directions.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L31289)
+- [`net\ssh\sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L31057)
 
   libssh2_sftp_fstat_ex Get or Set stat on a file
 
-  **Call shape [`libssh2_sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L31289):**
+  **Call shape [`libssh2_sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L31057):**
 
   ```lm2
   net\ssh\libssh2\sftp_fstat_ex(input_handle input_attrs input_setstat)
@@ -3470,17 +3470,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [sftp.c:2527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2527)
 
-  Source: [sftp.c:2523](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2523) · [libssh2_sftp.h:283](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L283)
+  Source: [sftp.c:2523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2523) · [libssh2_sftp.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-283) · [LMX adapter: net.lm2:31046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31046)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_bcd4fd3e5b3d0d83).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_fstat_ex](https://libssh2.org/libssh2_sftp_fstat_ex.html) · [Repository: libssh2: libssh2_sftp_fstat_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L283)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_fstat_ex](https://libssh2.org/libssh2_sftp_fstat_ex.html) · [C source: libssh2_sftp.h:283 (libssh2: libssh2_sftp_fstat_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-283) · [LMX adapter: net.lm2:31046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31046)
 
-- [`net\ssh\sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L31303)
+- [`net\ssh\sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L31072)
 
   libssh2_sftp_fstatvfs Get filesystem space and inode utilization (requires fstatvfs@openssh.com support on the server)
 
-  **Call shape [`libssh2_sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L31303):**
+  **Call shape [`libssh2_sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L31072):**
 
   ```lm2
   net\ssh\libssh2\sftp_fstatvfs(input_handle input_st)
@@ -3488,17 +3488,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [sftp.c:3277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3277)
 
-  Source: [sftp.c:3272](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3272) · [libssh2_sftp.h:321](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L321)
+  Source: [sftp.c:3272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3272) · [libssh2_sftp.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-321) · [LMX adapter: net.lm2:31062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31062)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4271df1d8bf7937a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_fstatvfs](https://libssh2.org/libssh2_sftp_fstatvfs.html) · [Repository: libssh2: libssh2_sftp_fstatvfs](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L321)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_fstatvfs](https://libssh2.org/libssh2_sftp_fstatvfs.html) · [C source: libssh2_sftp.h:321 (libssh2: libssh2_sftp_fstatvfs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-321) · [LMX adapter: net.lm2:31062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31062)
 
-- [`net\ssh\sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L31832)
+- [`net\ssh\sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L31610)
 
   libssh2_sftp_fsync Commit data on the handle to disk.
 
-  **Call shape [`libssh2_sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L31832):**
+  **Call shape [`libssh2_sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L31610):**
 
   ```lm2
   net\ssh\libssh2\sftp_fsync(input_handle)
@@ -3506,13 +3506,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [sftp.c:2403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2403)
 
-  Source: [sftp.c:2399](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2399) · [libssh2_sftp.h:269](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L269)
+  Source: [sftp.c:2399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2399) · [libssh2_sftp.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-269) · [LMX adapter: net.lm2:31598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31598)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_e5b955b2b6204c5a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_fsync](https://libssh2.org/libssh2_sftp_fsync.html) · [Repository: libssh2: libssh2_sftp_fsync](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L269)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_fsync](https://libssh2.org/libssh2_sftp_fsync.html) · [C source: libssh2_sftp.h:269 (libssh2: libssh2_sftp_fsync)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-269) · [LMX adapter: net.lm2:31598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31598)
 
-- [`net\ssh\sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L31815)
+- [`net\ssh\sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L31593)
 
   libssh2_sftp_last_error Returns the last error code reported by SFTP
 
@@ -3536,7 +3536,7 @@ The following methods operate on the selected family’s state and data.
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L31815):**
+  **Call shape [`libssh2_sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L31593):**
 
   ```lm2
   net\ssh\libssh2\sftp_last_error(input_sftp)
@@ -3544,17 +3544,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [sftp.c:3956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3956)
 
-  Source: [sftp.c:3952](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3952) · [libssh2_sftp.h:225](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L225)
+  Source: [sftp.c:3952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3952) · [libssh2_sftp.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-225) · [LMX adapter: net.lm2:31587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31587)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_2179e8f3ca5e952b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_last_error](https://libssh2.org/libssh2_sftp_last_error.html) · [Repository: libssh2: libssh2_sftp_last_error](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L225)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_last_error](https://libssh2.org/libssh2_sftp_last_error.html) · [C source: libssh2_sftp.h:225 (libssh2: libssh2_sftp_last_error)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-225) · [LMX adapter: net.lm2:31587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31587)
 
-- [`net\ssh\sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L31476)
+- [`net\ssh\sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L31251)
 
   libssh2_sftp_mkdir_ex Create an SFTP directory
 
-  **Call shape [`libssh2_sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L31476):**
+  **Call shape [`libssh2_sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L31251):**
 
   ```lm2
   net\ssh\libssh2\sftp_mkdir_ex(input_sftp input_path input_path_len input_mode)
@@ -3562,17 +3562,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [sftp.c:3532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3532)
 
-  Source: [sftp.c:3528](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3528) · [libssh2_sftp.h:329](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L329)
+  Source: [sftp.c:3528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3528) · [libssh2_sftp.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-329) · [LMX adapter: net.lm2:31239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31239)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4b193c5b48d3f857).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_mkdir_ex](https://libssh2.org/libssh2_sftp_mkdir_ex.html) · [Repository: libssh2: libssh2_sftp_mkdir_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L329)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_mkdir_ex](https://libssh2.org/libssh2_sftp_mkdir_ex.html) · [C source: libssh2_sftp.h:329 (libssh2: libssh2_sftp_mkdir_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-329) · [LMX adapter: net.lm2:31239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31239)
 
-- [`net\ssh\sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L31518)
+- [`net\ssh\sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L31295)
 
   File / Directory Ops
 
-  **Call shape [`libssh2_sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L31518):**
+  **Call shape [`libssh2_sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L31295):**
 
   ```lm2
   net\ssh\libssh2\sftp_open_ex(input_sftp input_filename input_filename_len input_flags input_mode input_open_type)
@@ -3587,17 +3587,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [sftp.c:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1364)
 
-  Source: [sftp.c:1361](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1361) · [libssh2_sftp.h:228](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L228)
+  Source: [sftp.c:1361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1361) · [libssh2_sftp.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-228) · [LMX adapter: net.lm2:31278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31278)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_447cc4fe1e29752f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_open_ex](https://libssh2.org/libssh2_sftp_open_ex.html) · [Repository: libssh2: libssh2_sftp_open_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L230)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_open_ex](https://libssh2.org/libssh2_sftp_open_ex.html) · [C source: libssh2_sftp.h:230 (libssh2: libssh2_sftp_open_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-230) · [LMX adapter: net.lm2:31278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31278)
 
-- [`net\ssh\sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L31390)
+- [`net\ssh\sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L31163)
 
   libssh2_sftp_open_ex_r
 
-  **Call shape [`libssh2_sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L31390):**
+  **Call shape [`libssh2_sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L31163):**
 
   ```lm2
   net\ssh\libssh2\sftp_open_ex_r(input_sftp input_filename input_filename_len input_flags input_mode input_open_type input_attrs)
@@ -3605,17 +3605,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [sftp.c:1382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1382)
 
-  Source: [sftp.c:1379](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1379) · [libssh2_sftp.h:244](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L244)
+  Source: [sftp.c:1379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1379) · [libssh2_sftp.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-244) · [LMX adapter: net.lm2:31143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31143)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_85130bc48d4a9b2e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_open_ex_r](https://libssh2.org/libssh2_sftp_open_ex_r.html) · [Repository: libssh2: libssh2_sftp_open_ex_r](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L244)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_open_ex_r](https://libssh2.org/libssh2_sftp_open_ex_r.html) · [C source: libssh2_sftp.h:244 (libssh2: libssh2_sftp_open_ex_r)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-244) · [LMX adapter: net.lm2:31143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31143)
 
-- [`net\ssh\sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L31349)
+- [`net\ssh\sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L31119)
 
   libssh2_sftp_posix_rename_ex Rename a file on the remote server using the posix-rename@openssh.com extension.
 
-  **Call shape [`libssh2_sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L31349):**
+  **Call shape [`libssh2_sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L31119):**
 
   ```lm2
   net\ssh\libssh2\sftp_posix_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len)
@@ -3623,13 +3623,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [sftp.c:3137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3137)
 
-  Source: [sftp.c:3132](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3132) · [libssh2_sftp.h:306](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L306)
+  Source: [sftp.c:3132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3132) · [libssh2_sftp.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-306) · [LMX adapter: net.lm2:31104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31104)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_825dc0350b0b3808).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_posix_rename_ex](https://libssh2.org/libssh2_sftp_posix_rename_ex.html) · [Repository: libssh2: libssh2_sftp_posix_rename_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L306)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_posix_rename_ex](https://libssh2.org/libssh2_sftp_posix_rename_ex.html) · [C source: libssh2_sftp.h:306 (libssh2: libssh2_sftp_posix_rename_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-306) · [LMX adapter: net.lm2:31104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31104)
 
-- [`net\ssh\sftp_read`](../../docs/core_catalog/bindings/net.lm2#L31318)
+- [`net\ssh\sftp_read`](../../docs/core_catalog/bindings/net.lm2#L31087)
 
   libssh2_sftp_read Read from an SFTP file handle
 
@@ -3653,7 +3653,7 @@ The following methods operate on the selected family’s state and data.
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_sftp_read`](../../docs/core_catalog/bindings/net.lm2#L31318):**
+  **Call shape [`libssh2_sftp_read`](../../docs/core_catalog/bindings/net.lm2#L31087):**
 
   ```lm2
   net\ssh\libssh2\sftp_read(input_handle input_buffer input_buffer_maxlen)
@@ -3661,11 +3661,11 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [sftp.c:1797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1797)
 
-  Source: [sftp.c:1793](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1793) · [libssh2_sftp.h:255](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L255)
+  Source: [sftp.c:1793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1793) · [libssh2_sftp.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-255) · [LMX adapter: net.lm2:31077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31077)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_93a9ba4deae5aca9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_read](https://libssh2.org/libssh2_sftp_read.html) · [Repository: libssh2: libssh2_sftp_read](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L255)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_read](https://libssh2.org/libssh2_sftp_read.html) · [C source: libssh2_sftp.h:255 (libssh2: libssh2_sftp_read)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-255) · [LMX adapter: net.lm2:31077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31077)
 
 - [`net\ssh\sftp_readdir_ex`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_57278a8942ada1d9)
 
@@ -3673,17 +3673,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [sftp.c:2030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2030)
 
-  Source: [libssh2_sftp.h:258](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L258)
+  Source: [libssh2_sftp.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-258) · [LMX description: systems_libssh2.lmx:240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_libssh2.lmx&lang=en#line-240)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_57278a8942ada1d9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_readdir_ex](https://libssh2.org/libssh2_sftp_readdir_ex.html) · [Repository: libssh2: libssh2_sftp_readdir_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L258)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_readdir_ex](https://libssh2.org/libssh2_sftp_readdir_ex.html) · [C source: libssh2_sftp.h:258 (libssh2: libssh2_sftp_readdir_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-258) · [LMX description: systems_libssh2.lmx:240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_libssh2.lmx&lang=en#line-240)
 
-- [`net\ssh\sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L31440)
+- [`net\ssh\sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L31214)
 
   Miscellaneous Ops
 
-  **Call shape [`libssh2_sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L31440):**
+  **Call shape [`libssh2_sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L31214):**
 
   ```lm2
   net\ssh\libssh2\sftp_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len input_flags)
@@ -3699,17 +3699,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [sftp.c:3007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3007)
 
-  Source: [sftp.c:3003](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3003) · [libssh2_sftp.h:291](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L291)
+  Source: [sftp.c:3003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3003) · [libssh2_sftp.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-291) · [LMX adapter: net.lm2:31197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31197)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_0a968e5e684d38e2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_rename_ex](https://libssh2.org/libssh2_sftp_rename_ex.html) · [Repository: libssh2: libssh2_sftp_rename_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L292)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_rename_ex](https://libssh2.org/libssh2_sftp_rename_ex.html) · [C source: libssh2_sftp.h:292 (libssh2: libssh2_sftp_rename_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-292) · [LMX adapter: net.lm2:31197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31197)
 
-- [`net\ssh\sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L31419)
+- [`net\ssh\sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L31192)
 
   libssh2_sftp_rmdir_ex Remove a directory
 
-  **Call shape [`libssh2_sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L31419):**
+  **Call shape [`libssh2_sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L31192):**
 
   ```lm2
   net\ssh\libssh2\sftp_rmdir_ex(input_sftp input_path input_path_len)
@@ -3717,17 +3717,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [sftp.c:3636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3636)
 
-  Source: [sftp.c:3632](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3632) · [libssh2_sftp.h:335](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L335)
+  Source: [sftp.c:3632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3632) · [libssh2_sftp.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-335) · [LMX adapter: net.lm2:31182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31182)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_4ad12504d74337fe).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_rmdir_ex](https://libssh2.org/libssh2_sftp_rmdir_ex.html) · [Repository: libssh2: libssh2_sftp_rmdir_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L335)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_rmdir_ex](https://libssh2.org/libssh2_sftp_rmdir_ex.html) · [C source: libssh2_sftp.h:335 (libssh2: libssh2_sftp_rmdir_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-335) · [LMX adapter: net.lm2:31182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31182)
 
-- [`net\ssh\sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L31330)
+- [`net\ssh\sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L31099)
 
   libssh2_sftp_seek Set the read/write pointer to an arbitrary position within the file
 
-  **Call shape [`libssh2_sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L31330):**
+  **Call shape [`libssh2_sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L31099):**
 
   ```lm2
   net\ssh\libssh2\sftp_seek(input_handle input_offset)
@@ -3735,17 +3735,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [sftp.c:2569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2569)
 
-  Source: [sftp.c:2565](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2565) · [libssh2_sftp.h:275](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L275)
+  Source: [sftp.c:2565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2565) · [libssh2_sftp.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-275) · [LMX adapter: net.lm2:31092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31092)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b6a32bd3b0c4746a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_seek](https://libssh2.org/libssh2_sftp_seek.html) · [Repository: libssh2: libssh2_sftp_seek](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L275)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_seek](https://libssh2.org/libssh2_sftp_seek.html) · [C source: libssh2_sftp.h:275 (libssh2: libssh2_sftp_seek)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-275) · [LMX adapter: net.lm2:31092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31092)
 
-- [`net\ssh\sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L31274)
+- [`net\ssh\sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L31041)
 
   libssh2_sftp_seek64 Set the read/write pointer to an arbitrary position within the file
 
-  **Call shape [`libssh2_sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L31274):**
+  **Call shape [`libssh2_sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L31041):**
 
   ```lm2
   net\ssh\libssh2\sftp_seek64(input_handle input_offset)
@@ -3753,17 +3753,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [sftp.c:2543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2543)
 
-  Source: [sftp.c:2539](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2539) · [libssh2_sftp.h:276](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L276)
+  Source: [sftp.c:2539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2539) · [libssh2_sftp.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-276) · [LMX adapter: net.lm2:31034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31034)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_5d90aa1cc207e87c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_seek64](https://libssh2.org/libssh2_sftp_seek64.html) · [Repository: libssh2: libssh2_sftp_seek64](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L276)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_seek64](https://libssh2.org/libssh2_sftp_seek64.html) · [C source: libssh2_sftp.h:276 (libssh2: libssh2_sftp_seek64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-276) · [LMX adapter: net.lm2:31034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31034)
 
-- [`net\ssh\sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L31459)
+- [`net\ssh\sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L31234)
 
   libssh2_sftp_stat_ex Stat a file or symbolic link
 
-  **Call shape [`libssh2_sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L31459):**
+  **Call shape [`libssh2_sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L31234):**
 
   ```lm2
   net\ssh\libssh2\sftp_stat_ex(input_sftp input_path input_path_len input_stat_type input_attrs)
@@ -3771,17 +3771,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [sftp.c:3777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3777)
 
-  Source: [sftp.c:3773](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3773) · [libssh2_sftp.h:341](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L341)
+  Source: [sftp.c:3773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3773) · [libssh2_sftp.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-341) · [LMX adapter: net.lm2:31219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31219)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_5ba3b6e6b339c446).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_stat_ex](https://libssh2.org/libssh2_sftp_stat_ex.html) · [Repository: libssh2: libssh2_sftp_stat_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L341)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_stat_ex](https://libssh2.org/libssh2_sftp_stat_ex.html) · [C source: libssh2_sftp.h:341 (libssh2: libssh2_sftp_stat_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-341) · [LMX adapter: net.lm2:31219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31219)
 
-- [`net\ssh\sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L31367)
+- [`net\ssh\sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L31138)
 
   libssh2_sftp_statvfs_ex Get filesystem space and inode utilization (requires statvfs@openssh.com support on the server)
 
-  **Call shape [`libssh2_sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L31367):**
+  **Call shape [`libssh2_sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L31138):**
 
   ```lm2
   net\ssh\libssh2\sftp_statvfs(input_sftp input_path input_path_len input_st)
@@ -3789,17 +3789,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [sftp.c:3412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3412)
 
-  Source: [sftp.c:3407](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3407) · [libssh2_sftp.h:324](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L324)
+  Source: [sftp.c:3407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3407) · [libssh2_sftp.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-324) · [LMX adapter: net.lm2:31124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31124)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_84afa6da9808c7ce).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_statvfs](https://libssh2.org/libssh2_sftp_statvfs.html) · [Repository: libssh2: libssh2_sftp_statvfs](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L324)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_statvfs](https://libssh2.org/libssh2_sftp_statvfs.html) · [C source: libssh2_sftp.h:324 (libssh2: libssh2_sftp_statvfs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-324) · [LMX adapter: net.lm2:31124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31124)
 
-- [`net\ssh\sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L31497)
+- [`net\ssh\sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L31273)
 
   libssh2_sftp_symlink_ex Read or set a symlink
 
-  **Call shape [`libssh2_sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L31497):**
+  **Call shape [`libssh2_sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L31273):**
 
   ```lm2
   net\ssh\libssh2\sftp_symlink_ex(input_sftp input_path input_path_len input_target input_target_len input_link_type)
@@ -3807,17 +3807,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [sftp.c:3939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3939)
 
-  Source: [sftp.c:3935](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L3935) · [libssh2_sftp.h:356](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L356)
+  Source: [sftp.c:3935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3935) · [libssh2_sftp.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-356) · [LMX adapter: net.lm2:31256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31256)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a3007cba8463940d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_symlink_ex](https://libssh2.org/libssh2_sftp_symlink_ex.html) · [Repository: libssh2: libssh2_sftp_symlink_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L356)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_symlink_ex](https://libssh2.org/libssh2_sftp_symlink_ex.html) · [C source: libssh2_sftp.h:356 (libssh2: libssh2_sftp_symlink_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-356) · [LMX adapter: net.lm2:31256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31256)
 
-- [`net\ssh\sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L31852)
+- [`net\ssh\sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L31630)
 
   libssh2_sftp_tell Return the current read/write pointer's offset
 
-  **Call shape [`libssh2_sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L31852):**
+  **Call shape [`libssh2_sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L31630):**
 
   ```lm2
   net\ssh\libssh2\sftp_tell(input_handle)
@@ -3837,17 +3837,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [sftp.c:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2578)
 
-  Source: [sftp.c:2574](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2574) · [libssh2_sftp.h:280](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L280)
+  Source: [sftp.c:2574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2574) · [libssh2_sftp.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-280) · [LMX adapter: net.lm2:31624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31624)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_94d3e65703ee3026).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_tell](https://libssh2.org/libssh2_sftp_tell.html) · [Repository: libssh2: libssh2_sftp_tell](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L280)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_tell](https://libssh2.org/libssh2_sftp_tell.html) · [C source: libssh2_sftp.h:280 (libssh2: libssh2_sftp_tell)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-280) · [LMX adapter: net.lm2:31624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31624)
 
-- [`net\ssh\sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L31842)
+- [`net\ssh\sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L31620)
 
   libssh2_sftp_tell64 Return the current read/write pointer's offset
 
-  **Call shape [`libssh2_sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L31842):**
+  **Call shape [`libssh2_sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L31620):**
 
   ```lm2
   net\ssh\libssh2\sftp_tell64(input_handle)
@@ -3855,17 +3855,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [sftp.c:2593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2593)
 
-  Source: [sftp.c:2589](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2589) · [libssh2_sftp.h:281](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L281)
+  Source: [sftp.c:2589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2589) · [libssh2_sftp.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-281) · [LMX adapter: net.lm2:31614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31614)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b507f35658462b24).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_tell64](https://libssh2.org/libssh2_sftp_tell64.html) · [Repository: libssh2: libssh2_sftp_tell64](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L281)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_tell64](https://libssh2.org/libssh2_sftp_tell64.html) · [C source: libssh2_sftp.h:281 (libssh2: libssh2_sftp_tell64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-281) · [LMX adapter: net.lm2:31614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31614)
 
-- [`net\ssh\sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L31405)
+- [`net\ssh\sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L31178)
 
   libssh2_sftp_unlink_ex Delete a file from the remote server
 
-  **Call shape [`libssh2_sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L31405):**
+  **Call shape [`libssh2_sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L31178):**
 
   ```lm2
   net\ssh\libssh2\sftp_unlink_ex(input_sftp input_filename input_filename_len)
@@ -3873,17 +3873,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [sftp.c:2868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2868)
 
-  Source: [sftp.c:2864](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2864) · [libssh2_sftp.h:315](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L315)
+  Source: [sftp.c:2864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2864) · [libssh2_sftp.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-315) · [LMX adapter: net.lm2:31168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31168)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_c5b364146b72541b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_unlink_ex](https://libssh2.org/libssh2_sftp_unlink_ex.html) · [Repository: libssh2: libssh2_sftp_unlink_ex](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L315)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_unlink_ex](https://libssh2.org/libssh2_sftp_unlink_ex.html) · [C source: libssh2_sftp.h:315 (libssh2: libssh2_sftp_unlink_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-315) · [LMX adapter: net.lm2:31168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31168)
 
-- [`net\ssh\sftp_write`](../../docs/core_catalog/bindings/net.lm2#L31262)
+- [`net\ssh\sftp_write`](../../docs/core_catalog/bindings/net.lm2#L31029)
 
   libssh2_sftp_write Write data to a file handle
 
-  **Call shape [`libssh2_sftp_write`](../../docs/core_catalog/bindings/net.lm2#L31262):**
+  **Call shape [`libssh2_sftp_write`](../../docs/core_catalog/bindings/net.lm2#L31029):**
 
   ```lm2
   net\ssh\libssh2\sftp_write(input_handle input_buffer input_count)
@@ -3891,11 +3891,11 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [sftp.c:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2298)
 
-  Source: [sftp.c:2294](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2294) · [libssh2_sftp.h:267](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L267)
+  Source: [sftp.c:2294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2294) · [libssh2_sftp.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-267) · [LMX adapter: net.lm2:31019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31019)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_f73e2d46aa018fb8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_write](https://libssh2.org/libssh2_sftp_write.html) · [Repository: libssh2: libssh2_sftp_write](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L267)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_write](https://libssh2.org/libssh2_sftp_write.html) · [C source: libssh2_sftp.h:267 (libssh2: libssh2_sftp_write)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-267) · [LMX adapter: net.lm2:31019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31019)
 
 ### Completion and release
 
@@ -3903,11 +3903,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 `handle` is the file/directory to close; `sftp` is the file-transfer subsystem to shut down.
 
-- [`net\ssh\sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L31826)
+- [`net\ssh\sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L31604)
 
   libssh2_sftp_close_handle
 
-  **Call shape [`libssh2_sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L31826):**
+  **Call shape [`libssh2_sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L31604):**
 
   ```lm2
   net\ssh\libssh2\sftp_close_handle(input_handle)
@@ -3923,13 +3923,13 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [sftp.c:2766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2766)
 
-  Source: [sftp.c:2760](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2760) · [libssh2_sftp.h:271](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L271)
+  Source: [sftp.c:2760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2760) · [libssh2_sftp.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-271) · [LMX adapter: net.lm2:31598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31598)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_e16496f5ee64722b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_close_handle](https://libssh2.org/libssh2_sftp_close_handle.html) · [Repository: libssh2: libssh2_sftp_close_handle](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L271)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_close_handle](https://libssh2.org/libssh2_sftp_close_handle.html) · [C source: libssh2_sftp.h:271 (libssh2: libssh2_sftp_close_handle)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-271) · [LMX adapter: net.lm2:31598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31598)
 
-- [`net\ssh\sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31795)
+- [`net\ssh\sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31573)
 
   libssh2_sftp_shutdown Shutsdown the SFTP subsystem
 
@@ -3953,7 +3953,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31795):**
+  **Call shape [`libssh2_sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31573):**
 
   ```lm2
   net\ssh\libssh2\sftp_shutdown(input_sftp)
@@ -3973,11 +3973,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [sftp.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1129)
 
-  Source: [sftp.c:1125](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1125) · [libssh2_sftp.h:224](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L224)
+  Source: [sftp.c:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1125) · [libssh2_sftp.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-224) · [LMX adapter: net.lm2:31567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31567)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_366f8f706ec4ad61).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_shutdown](https://libssh2.org/libssh2_sftp_shutdown.html) · [Repository: libssh2: libssh2_sftp_shutdown](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L224)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_shutdown](https://libssh2.org/libssh2_sftp_shutdown.html) · [C source: libssh2_sftp.h:224 (libssh2: libssh2_sftp_shutdown)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-224) · [LMX adapter: net.lm2:31567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31567)
 
 ### State preparation and reset
 
@@ -3985,7 +3985,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `session` is the established SSH session in which the SFTP subsystem is created.
 
-- [`net\ssh\sftp_init`](../../docs/core_catalog/bindings/net.lm2#L31774)
+- [`net\ssh\sftp_init`](../../docs/core_catalog/bindings/net.lm2#L31552)
 
   SFTP API
 
@@ -4009,7 +4009,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_sftp_init`](../../docs/core_catalog/bindings/net.lm2#L31774):**
+  **Call shape [`libssh2_sftp_init`](../../docs/core_catalog/bindings/net.lm2#L31552):**
 
   ```lm2
   net\ssh\libssh2\sftp_init(input_session)
@@ -4037,11 +4037,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [sftp.c:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1034)
 
-  Source: [sftp.c:1031](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1031) · [libssh2_sftp.h:222](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L222)
+  Source: [sftp.c:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1031) · [libssh2_sftp.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-222) · [LMX adapter: net.lm2:31546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31546)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_dcb0478dd26d6763).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_init](https://libssh2.org/libssh2_sftp_init.html) · [Repository: libssh2: libssh2_sftp_init](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L223)
+  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH File Transfer Protocol](https://en.wikipedia.org/wiki/SSH_File_Transfer_Protocol) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sftp_init](https://libssh2.org/libssh2_sftp_init.html) · [C source: libssh2_sftp.h:223 (libssh2: libssh2_sftp_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-223) · [LMX adapter: net.lm2:31546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31546)
 
 <a id="purpose-resources"></a>
 ## Configuration, resources and diagnostics
@@ -4064,17 +4064,17 @@ Settings determine operating mode; error codes and text describe session-operati
 
   **C implementation:** [session.c:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-426)
 
-  Source: [session.c:422](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L422) · [libssh2.h:666](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L666)
+  Source: [session.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-422) · [libssh2.h:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-666) · [LMX description: systems_libssh2.lmx:100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_libssh2.lmx&lang=en#line-100)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_cdf0133956abeb3e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_banner_set](https://libssh2.org/libssh2_banner_set.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\base64_decode`](../../docs/core_catalog/bindings/net.lm2#L31212)
+- [`net\ssh\base64_decode`](../../docs/core_catalog/bindings/net.lm2#L30979)
 
   DEPRECATED
 
-  **Call shape [`libssh2_base64_decode`](../../docs/core_catalog/bindings/net.lm2#L31212):**
+  **Call shape [`libssh2_base64_decode`](../../docs/core_catalog/bindings/net.lm2#L30979):**
 
   ```lm2
   net\ssh\libssh2\base64_decode(input_session input_dest input_dest_len input_src input_src_len)
@@ -4091,15 +4091,15 @@ Settings determine operating mode; error codes and text describe session-operati
 
   **C implementation:** [misc.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-361)
 
-  Source: [misc.c:356](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/misc.c#L356) · [libssh2.h:1070](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1070)
+  Source: [misc.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-356) · [libssh2.h:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1070) · [LMX adapter: net.lm2:30965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30965)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_cf3ddf31bace3461).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_base64_decode](https://libssh2.org/libssh2_base64_decode.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L31527)
+- [`net\ssh\crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L31304)
 
-  **Call shape [`libssh2_crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L31527):**
+  **Call shape [`libssh2_crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L31304):**
 
   ```lm2
   net\ssh\libssh2\crypto_engine()
@@ -4107,13 +4107,13 @@ Settings determine operating mode; error codes and text describe session-operati
 
   **C implementation:** [version.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fversion.c&lang=en#line-51)
 
-  Source: [libssh2.h:1088](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1088)
+  Source: [libssh2.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1088) · [LMX adapter: net.lm2:31299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31299)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d2ae6c00b02086bd).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_crypto_engine](https://libssh2.org/libssh2_crypto_engine.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\exit`](../../docs/core_catalog/bindings/net.lm2#L31535)
+- [`net\ssh\exit`](../../docs/core_catalog/bindings/net.lm2#L31312)
 
   libssh2_exit()
 
@@ -4137,7 +4137,7 @@ Settings determine operating mode; error codes and text describe session-operati
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_exit`](../../docs/core_catalog/bindings/net.lm2#L31535):**
+  **Call shape [`libssh2_exit`](../../docs/core_catalog/bindings/net.lm2#L31312):**
 
   ```lm2
   net\ssh\libssh2\exit()
@@ -4152,17 +4152,17 @@ Settings determine operating mode; error codes and text describe session-operati
 
   **C implementation:** [global.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fglobal.c&lang=en#line-60)
 
-  Source: [libssh2.h:616](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L616) · [libssh2.h:621](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L621)
+  Source: [libssh2.h:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-616) · [LMX adapter: net.lm2:31307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31307) · [libssh2.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-621) · [LMX adapter: net.lm2:31307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31307)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_1b35217636878d6a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_exit](https://libssh2.org/libssh2_exit.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\free`](../../docs/core_catalog/bindings/net.lm2#L31136)
+- [`net\ssh\free`](../../docs/core_catalog/bindings/net.lm2#L30903)
 
   libssh2_free()
 
-  **Call shape [`libssh2_free`](../../docs/core_catalog/bindings/net.lm2#L31136):**
+  **Call shape [`libssh2_free`](../../docs/core_catalog/bindings/net.lm2#L30903):**
 
   ```lm2
   net\ssh\libssh2\free(input_session input_ptr)
@@ -4179,13 +4179,13 @@ Settings determine operating mode; error codes and text describe session-operati
 
   **C implementation:** [misc.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-512)
 
-  Source: [misc.c:509](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/misc.c#L509) · [libssh2.h:623](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L623)
+  Source: [misc.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-509) · [libssh2.h:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-623) · [LMX adapter: net.lm2:30896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30896)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_09cc2e799c91c792).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_free](https://libssh2.org/libssh2_free.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\init`](../../docs/core_catalog/bindings/net.lm2#L30003)
+- [`net\ssh\init`](../../docs/core_catalog/bindings/net.lm2#L29746)
 
   libssh2_init()
 
@@ -4209,7 +4209,7 @@ Settings determine operating mode; error codes and text describe session-operati
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_init`](../../docs/core_catalog/bindings/net.lm2#L30003):**
+  **Call shape [`libssh2_init`](../../docs/core_catalog/bindings/net.lm2#L29746):**
 
   ```lm2
   net\ssh\libssh2\init(input_flags)
@@ -4233,7 +4233,7 @@ Settings determine operating mode; error codes and text describe session-operati
 
   **C implementation:** [global.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fglobal.c&lang=en#line-47)
 
-  Source: [libssh2.h:600](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L600) · [libssh2.h:614](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L614)
+  Source: [libssh2.h:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-600) · [LMX adapter: net.lm2:29740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29740) · [libssh2.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-614) · [LMX adapter: net.lm2:29740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29740)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d2e2a72555aba9ee).
 
@@ -4274,11 +4274,11 @@ Settings determine operating mode; error codes and text describe session-operati
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_ssh_known_host.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_ssh_known_host.lm3&lang=en&ref=main#line-1)
 
-- [`net\ssh\poll`](../../docs/core_catalog/bindings/net.lm2#L30628)
+- [`net\ssh\poll`](../../docs/core_catalog/bindings/net.lm2#L30390)
 
   libssh2_poll
 
-  **Call shape [`libssh2_poll`](../../docs/core_catalog/bindings/net.lm2#L30628):**
+  **Call shape [`libssh2_poll`](../../docs/core_catalog/bindings/net.lm2#L30390):**
 
   ```lm2
   net\ssh\libssh2\poll(input_fds input_nfds input_timeout)
@@ -4293,15 +4293,15 @@ Settings determine operating mode; error codes and text describe session-operati
 
   **C implementation:** [session.c:1596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1596)
 
-  Source: [session.c:1590](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1590) · [libssh2.h:820](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L820)
+  Source: [session.c:1590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1590) · [libssh2.h:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-820) · [LMX adapter: net.lm2:30379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30379)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_11a50de4e7a9fece).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_poll](https://libssh2.org/libssh2_poll.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\sign_sk`](../../docs/core_catalog/bindings/net.lm2#L31232)
+- [`net\ssh\sign_sk`](../../docs/core_catalog/bindings/net.lm2#L30999)
 
-  **Call shape [`libssh2_sign_sk`](../../docs/core_catalog/bindings/net.lm2#L31232):**
+  **Call shape [`libssh2_sign_sk`](../../docs/core_catalog/bindings/net.lm2#L30999):**
 
   ```lm2
   net\ssh\libssh2\sign_sk(input_session input_sig input_sig_len input_data input_data_len input_abstract)
@@ -4309,13 +4309,13 @@ Settings determine operating mode; error codes and text describe session-operati
 
   **C implementation:** [userauth.c:903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-903)
 
-  Source: [libssh2.h:442](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L442)
+  Source: [libssh2.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-442) · [LMX adapter: net.lm2:30984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30984)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_bab9f4e3f5f3c953).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_sign_sk](https://libssh2.org/libssh2_sign_sk.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\trace`](../../docs/core_catalog/bindings/net.lm2#L30951)
+- [`net\ssh\trace`](../../docs/core_catalog/bindings/net.lm2#L30718)
 
   NOTE NOTE NOTE libssh2_trace() has no function in builds that aren't built with debug enabled
 
@@ -4339,7 +4339,7 @@ Settings determine operating mode; error codes and text describe session-operati
 
   Use your own SSH server and valid credentials. Check the commands and paths in the source and arguments. Example license — BSD-3-Clause.
 
-  **Call shape [`libssh2_trace`](../../docs/core_catalog/bindings/net.lm2#L30951):**
+  **Call shape [`libssh2_trace`](../../docs/core_catalog/bindings/net.lm2#L30718):**
 
   ```lm2
   net\ssh\libssh2\trace(input_session input_bitmask)
@@ -4347,15 +4347,15 @@ Settings determine operating mode; error codes and text describe session-operati
 
   **C implementation — source variants:** [misc.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-521) · [misc.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-603)
 
-  Source: [libssh2.h:1487](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1487) · [libssh2.h:1491](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1491)
+  Source: [libssh2.h:1487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1487) · [LMX adapter: net.lm2:30710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30710) · [libssh2.h:1491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1491) · [LMX adapter: net.lm2:30710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30710)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_b2920da4f2ecf27d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_trace](https://libssh2.org/libssh2_trace.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L31150)
+- [`net\ssh\trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L30917)
 
-  **Call shape [`libssh2_trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L31150):**
+  **Call shape [`libssh2_trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L30917):**
 
   ```lm2
   net\ssh\libssh2\trace_sethandler(input_session input_context input_callback)
@@ -4363,15 +4363,15 @@ Settings determine operating mode; error codes and text describe session-operati
 
   **C implementation — source variants:** [misc.c:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-528) · [misc.c:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-611)
 
-  Source: [libssh2.h:1506](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1506)
+  Source: [libssh2.h:1506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1506) · [LMX adapter: net.lm2:30908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30908)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d3d7d932e64b5a15).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SSH](https://en.wikipedia.org/wiki/SSH) · [Documentation: libssh2_trace_sethandler](https://libssh2.org/libssh2_trace_sethandler.html) · [Repository: libssh2](https://github.com/libssh2/libssh2)
 
-- [`net\ssh\version`](../../docs/core_catalog/bindings/net.lm2#L30012)
+- [`net\ssh\version`](../../docs/core_catalog/bindings/net.lm2#L29755)
 
-  **Call shape [`libssh2_version`](../../docs/core_catalog/bindings/net.lm2#L30012):**
+  **Call shape [`libssh2_version`](../../docs/core_catalog/bindings/net.lm2#L29755):**
 
   ```lm2
   net\ssh\libssh2\version(input_req_version_num)
@@ -4383,7 +4383,7 @@ Settings determine operating mode; error codes and text describe session-operati
   Save the address returned by `version` and check it before accessing the data.
 
   ```lm2
-  const_char_ptr: address net\ssh\libssh2\version(req_version_num)
+  const: @char: address net\ssh\libssh2\version(req_version_num)
   int: hasAddress address != 0
   ```
 
@@ -4391,7 +4391,7 @@ Settings determine operating mode; error codes and text describe session-operati
 
   **C implementation:** [version.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fversion.c&lang=en#line-43)
 
-  Source: [libssh2.h:1076](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1076)
+  Source: [libssh2.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=en#line-1076) · [LMX adapter: net.lm2:29750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29750)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_9de08b4af9d25c94).
 

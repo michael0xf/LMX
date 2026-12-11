@@ -1,5 +1,5 @@
 ListenerLayout:
-    @audio\miniaudio\const_ma_spatializer_listener_config: listener
+    const: @audio\miniaudio\ma_spatializer_listener_config: listener
     return: int
     run:
         size_t: bytes 0

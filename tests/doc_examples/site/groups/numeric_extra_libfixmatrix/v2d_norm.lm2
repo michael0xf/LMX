@@ -1,5 +1,5 @@
 ReadV2dNorm:
-    @math\linear\libfixmatrix\const_v2d: a
+    const: @math\linear\libfixmatrix\v2d: a
     return: math\linear\libfixmatrix\fix16_t
     run:
         return: math\linear\libfixmatrix\v2d_norm(a)

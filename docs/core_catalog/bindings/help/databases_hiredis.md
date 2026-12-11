@@ -10,8 +10,8 @@ Prepare a Redis command consisting of the single word `PING`. Supply one string 
 ```lm2
 PingLength:
     @db\redis\hiredis\sds: command
-    const_char_ptr_ptr: words
-    const_size_t_ptr: lengths
+    const: @@char: words
+    const: @size_t: lengths
     return: longlong
     run:
         int: count 1
@@ -53,7 +53,7 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 |---|---|---|
 | `str` | `@char` | Character data processed by this text operation. † |
 | `size` | `size_t` | Capacity of the formatted-output buffer in bytes, including terminator space. † |
-| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `format` | `const: @char` | Format string describing the conversion of values to or from text. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -68,9 +68,9 @@ __inline int c99_snprintf ( char * str , size_t size , const char * format , ...
 
 **Call form `c99_snprintf`:** variadic arguments require a finite typed specialization
 
-**Implementation in header:** [win32.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fwin32.h&lang=en#line-38)
+**Implementation in header:** [win32.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fwin32.h&lang=en#line-38) · [LMX description: databases_hiredis.lmx:113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-113)
 
-Source: [win32.h:38](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/win32.h#L38)
+Source: [win32.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fwin32.h&lang=en#line-38) · [LMX description: databases_hiredis.lmx:113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-113)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -84,7 +84,7 @@ Source: [win32.h:38](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 |---|---|---|
 | `str` | `@char` | Character data processed by this text operation. † |
 | `size` | `size_t` | Capacity of the formatted-output buffer in bytes, including terminator space. † |
-| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `format` | `const: @char` | Format string describing the conversion of values to or from text. † |
 | `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `int`.
@@ -95,15 +95,15 @@ __inline int c99_vsnprintf ( char * str , size_t size , const char * format , va
 
 **Native result:** `int`.
 
-**Call shape [`c99_vsnprintf`](../db.lm2#L18270):**
+**Call shape [`c99_vsnprintf`](../db.lm2#L17906):**
 
 ```lm2
 db\redis\hiredis\c99_vsnprintf(input_str input_size input_format input_ap)
 ```
 
-**Implementation in header:** [win32.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fwin32.h&lang=en#line-26)
+**Implementation in header:** [win32.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fwin32.h&lang=en#line-26) · [LMX adapter: db.lm2:17895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17895)
 
-Source: [win32.h:26](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/win32.h#L26)
+Source: [win32.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fwin32.h&lang=en#line-26) · [LMX adapter: db.lm2:17895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17895)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -129,7 +129,7 @@ static int dictAdd ( dict * ht , void * key , void * val )
 
 **Native result:** `int`.
 
-**Call shape [`dictAdd`](../db.lm2#L18333):**
+**Call shape [`dictAdd`](../db.lm2#L17970):**
 
 ```lm2
 db\redis\hiredis\dictAdd(input_ht input_key input_val)
@@ -137,7 +137,7 @@ db\redis\hiredis\dictAdd(input_ht input_key input_val)
 
 **C implementation:** [dict.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-141)
 
-Source: [dict.c:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L140) · [dict.h:117](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L117) · [dict.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/dict.c#L140)
+Source: [dict.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-140) · [dict.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-117) · [LMX adapter: db.lm2:17960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17960) · [dict.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-140)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -162,7 +162,7 @@ static dict * dictCreate ( dictType * type , void * privDataPtr )
 
 **Native result:** `dict *`.
 
-**Call shape [`dictCreate`](../db.lm2#L18294):**
+**Call shape [`dictCreate`](../db.lm2#L17931):**
 
 ```lm2
 db\redis\hiredis\dictCreate(input_type input_privDataPtr)
@@ -170,7 +170,7 @@ db\redis\hiredis\dictCreate(input_type input_privDataPtr)
 
 **C implementation:** [dict.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-74)
 
-Source: [dict.c:73](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L73) · [dict.h:115](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L115) · [dict.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/dict.c#L73)
+Source: [dict.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-73) · [dict.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-115) · [LMX adapter: db.lm2:17922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17922) · [dict.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-73)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -185,7 +185,7 @@ Search and remove an element
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ht` | `@dict` | Hash dictionary containing its key/value entries and hash/equality/ownership callbacks. † |
-| `key` | `const_void_ptr` | Dictionary key to insert, locate, replace or remove. † |
+| `key` | `const: @` | Dictionary key to insert, locate, replace or remove. † |
 
 **LMX result type:** `int`.
 
@@ -195,7 +195,7 @@ static int dictDelete ( dict * ht , const void * key )
 
 **Native result:** `int`.
 
-**Call shape [`dictDelete`](../db.lm2#L18307):**
+**Call shape [`dictDelete`](../db.lm2#L17944):**
 
 ```lm2
 db\redis\hiredis\dictDelete(input_ht input_key)
@@ -203,7 +203,7 @@ db\redis\hiredis\dictDelete(input_ht input_key)
 
 **C implementation:** [dict.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-194)
 
-Source: [dict.c:193](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L193) · [dict.h:119](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L119) · [dict.c:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/dict.c#L193)
+Source: [dict.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-193) · [dict.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-119) · [LMX adapter: db.lm2:17936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17936) · [dict.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-193)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -228,7 +228,7 @@ static int dictExpand ( dict * ht , unsigned long size )
 
 **Native result:** `int`.
 
-**Call shape [`dictExpand`](../db.lm2#L18355):**
+**Call shape [`dictExpand`](../db.lm2#L17992):**
 
 ```lm2
 db\redis\hiredis\dictExpand(input_ht input_size)
@@ -236,7 +236,7 @@ db\redis\hiredis\dictExpand(input_ht input_size)
 
 **C implementation:** [dict.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-92)
 
-Source: [dict.c:91](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L91) · [dict.h:116](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L116) · [dict.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/dict.c#L91)
+Source: [dict.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-91) · [dict.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-116) · [LMX adapter: db.lm2:17984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17984) · [dict.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-91)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -249,7 +249,7 @@ Source: [dict.c:91](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ht` | `@dict` | Hash dictionary containing its key/value entries and hash/equality/ownership callbacks. † |
-| `key` | `const_void_ptr` | Dictionary key to insert, locate, replace or remove. † |
+| `key` | `const: @` | Dictionary key to insert, locate, replace or remove. † |
 
 **LMX result type:** `@dictEntry`.
 
@@ -259,7 +259,7 @@ static dictEntry * dictFind ( dict * ht , const void * key )
 
 **Native result:** `dictEntry *`.
 
-**Call shape [`dictFind`](../db.lm2#L18318):**
+**Call shape [`dictFind`](../db.lm2#L17955):**
 
 ```lm2
 db\redis\hiredis\dictFind(input_ht input_key)
@@ -267,7 +267,7 @@ db\redis\hiredis\dictFind(input_ht input_key)
 
 **C implementation:** [dict.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-255)
 
-Source: [dict.h:121](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L121)
+Source: [dict.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-121) · [LMX adapter: db.lm2:17948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17948)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -281,7 +281,7 @@ API
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `const_uchar_ptr` | Key bytes whose hash is computed. † |
+| `buf` | `const: @uchar` | Key bytes whose hash is computed. † |
 | `len` | `int` | Number of key bytes included in the hash. † |
 
 **LMX result type:** `uint`.
@@ -292,7 +292,7 @@ static unsigned int dictGenHashFunction ( const unsigned char * buf , int len )
 
 **Native result:** `unsigned int`.
 
-**Call shape [`dictGenHashFunction`](../db.lm2#L18009):**
+**Call shape [`dictGenHashFunction`](../db.lm2#L17635):**
 
 ```lm2
 db\redis\hiredis\dictGenHashFunction(input_buf input_len)
@@ -320,7 +320,7 @@ I tested a few and this was the best.
 
 **C implementation:** [dict.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-54)
 
-Source: [dict.c:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L52) · [dict.h:113](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L113) · [dict.h:114](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L114) · [dict.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/dict.c#L52) · [dict.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/dict.h#L113)
+Source: [dict.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-52) · [dict.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-113) · [LMX adapter: db.lm2:17627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17627) · [dict.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-114) · [LMX adapter: db.lm2:17627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17627) · [dict.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-52) · [dict.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-113) · [LMX adapter: db.lm2:17627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17627)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -341,7 +341,7 @@ static void dictInitIterator ( dictIterator * iter , dict * ht )
 
 **Native result:** `void`.
 
-**Call shape [`dictInitIterator`](../db.lm2#L18281):**
+**Call shape [`dictInitIterator`](../db.lm2#L17917):**
 
 ```lm2
 db\redis\hiredis\dictInitIterator(input_iter input_ht)
@@ -349,7 +349,7 @@ db\redis\hiredis\dictInitIterator(input_iter input_ht)
 
 **C implementation:** [dict.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-270)
 
-Source: [dict.h:122](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L122)
+Source: [dict.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-122) · [LMX adapter: db.lm2:17911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17911)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -371,7 +371,7 @@ static dictEntry * dictNext ( dictIterator * iter )
 
 **Native result:** `dictEntry *`.
 
-**Call shape [`dictNext`](../db.lm2#L20083):**
+**Call shape [`dictNext`](../db.lm2#L19741):**
 
 ```lm2
 db\redis\hiredis\dictNext(input_iter)
@@ -379,7 +379,7 @@ db\redis\hiredis\dictNext(input_iter)
 
 **C implementation:** [dict.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-277)
 
-Source: [dict.h:123](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L123)
+Source: [dict.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-123) · [LMX adapter: db.lm2:19736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19736)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -401,7 +401,7 @@ static void dictRelease ( dict * ht )
 
 **Native result:** `void`.
 
-**Call shape [`dictRelease`](../db.lm2#L20073):**
+**Call shape [`dictRelease`](../db.lm2#L19731):**
 
 ```lm2
 db\redis\hiredis\dictRelease(input_ht)
@@ -409,7 +409,7 @@ db\redis\hiredis\dictRelease(input_ht)
 
 **C implementation:** [dict.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-250)
 
-Source: [dict.c:249](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L249) · [dict.h:120](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L120) · [dict.c:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/dict.c#L249)
+Source: [dict.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-249) · [dict.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-120) · [LMX adapter: db.lm2:19726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19726) · [dict.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-249)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -435,7 +435,7 @@ static int dictReplace ( dict * ht , void * key , void * val )
 
 **Native result:** `int`.
 
-**Call shape [`dictReplace`](../db.lm2#L18342):**
+**Call shape [`dictReplace`](../db.lm2#L17979):**
 
 ```lm2
 db\redis\hiredis\dictReplace(input_ht input_key input_val)
@@ -443,7 +443,7 @@ db\redis\hiredis\dictReplace(input_ht input_key input_val)
 
 **C implementation:** [dict.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-169)
 
-Source: [dict.c:165](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.c#L165) · [dict.h:118](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/dict.h#L118) · [dict.c:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/dict.c#L165)
+Source: [dict.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-165) · [dict.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-118) · [LMX adapter: db.lm2:17960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17960) · [dict.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-165)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -457,8 +457,8 @@ When included from a FFC_IMPL translation unit, the critical-path API functions 
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `start` | `const_char_ptr` | First character of the numeric text range to parse. † |
-| `end` | `const_char_ptr` | One-past-end boundary of the numeric text range to parse. † |
+| `start` | `const: @char` | First character of the numeric text range to parse. † |
+| `end` | `const: @char` | One-past-end boundary of the numeric text range to parse. † |
 | `out` | `@double` | Receives the parsed numeric value in the requested destination representation. † |
 
 **LMX result type:** `ffc_result`.
@@ -469,13 +469,13 @@ ffc_result ffc_from_chars_double ( const char * start , const char * end , doubl
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_from_chars_double`](../db.lm2#L17805):**
+**Call shape [`ffc_from_chars_double`](../db.lm2#L17429):**
 
 ```lm2
 db\redis\hiredis\ffc_from_chars_double(input_start input_end input_out)
 ```
 
-Source: [ffc.h:239](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L239) · [ffc.h:254](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L254) · [ffc.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/ffc.h#L239)
+Source: [ffc.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-239) · [LMX adapter: db.lm2:17418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17418) · [ffc.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-254) · [LMX adapter: db.lm2:17418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17418) · [ffc.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-239) · [LMX adapter: db.lm2:17418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17418)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -487,8 +487,8 @@ Source: [ffc.h:239](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `start` | `const_char_ptr` | First character of the numeric text range to parse. † |
-| `end` | `const_char_ptr` | One-past-end boundary of the numeric text range to parse. † |
+| `start` | `const: @char` | First character of the numeric text range to parse. † |
+| `end` | `const: @char` | One-past-end boundary of the numeric text range to parse. † |
 | `out` | `@double` | Receives the parsed numeric value in the requested destination representation. † |
 | `options` | `ffc_parse_options` | Numeric parsing options selecting permitted formats and conversion behaviour. † |
 
@@ -500,15 +500,15 @@ ffc_result ffc_from_chars_double_options ( const char * start , const char * end
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_from_chars_double_options`](../db.lm2#L17821):**
+**Call shape [`ffc_from_chars_double_options`](../db.lm2#L17445):**
 
 ```lm2
 db\redis\hiredis\ffc_from_chars_double_options(input_start input_end input_out input_options)
 ```
 
-**Implementation in header:** [ffc.h:3252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3252)
+**Implementation in header:** [ffc.h:3252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3252) · [LMX adapter: db.lm2:17434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17434)
 
-Source: [ffc.h:255](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L255)
+Source: [ffc.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-255) · [LMX adapter: db.lm2:17434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17434)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -520,8 +520,8 @@ Source: [ffc.h:255](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `start` | `const_char_ptr` | First character of the numeric text range to parse. † |
-| `end` | `const_char_ptr` | One-past-end boundary of the numeric text range to parse. † |
+| `start` | `const: @char` | First character of the numeric text range to parse. † |
+| `end` | `const: @char` | One-past-end boundary of the numeric text range to parse. † |
 | `out` | `@float` | Receives the parsed numeric value in the requested destination representation. † |
 
 **LMX result type:** `ffc_result`.
@@ -532,7 +532,7 @@ ffc_result ffc_from_chars_float ( const char * start , const char * end , float 
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_from_chars_float`](../db.lm2#L17849):**
+**Call shape [`ffc_from_chars_float`](../db.lm2#L17473):**
 
 ```lm2
 db\redis\hiredis\ffc_from_chars_float(input_start input_end input_out)
@@ -545,8 +545,8 @@ Collect the inputs of `ffc_from_chars_float` in one method description.
 
 ```lm2
 ReadFfcFromCharsFloat:
-    const_char_ptr: start
-    const_char_ptr: end
+    const: @char: start
+    const: @char: end
     @float: givenOut
     return: db\redis\hiredis\ffc_result
     run:
@@ -555,7 +555,7 @@ ReadFfcFromCharsFloat:
 
 Calling `run` yields a `ffc_result` value that another method of the same input type can receive.
 
-Source: [ffc.h:263](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L263)
+Source: [ffc.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-263) · [LMX adapter: db.lm2:17464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17464)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -567,8 +567,8 @@ Source: [ffc.h:263](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `start` | `const_char_ptr` | First character of the numeric text range to parse. † |
-| `end` | `const_char_ptr` | One-past-end boundary of the numeric text range to parse. † |
+| `start` | `const: @char` | First character of the numeric text range to parse. † |
+| `end` | `const: @char` | One-past-end boundary of the numeric text range to parse. † |
 | `out` | `@float` | Receives the parsed numeric value in the requested destination representation. † |
 | `options` | `ffc_parse_options` | Numeric parsing options selecting permitted formats and conversion behaviour. † |
 
@@ -580,15 +580,15 @@ ffc_result ffc_from_chars_float_options ( const char * start , const char * end 
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_from_chars_float_options`](../db.lm2#L17865):**
+**Call shape [`ffc_from_chars_float_options`](../db.lm2#L17489):**
 
 ```lm2
 db\redis\hiredis\ffc_from_chars_float_options(input_start input_end input_out input_options)
 ```
 
-**Implementation in header:** [ffc.h:3278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3278)
+**Implementation in header:** [ffc.h:3278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3278) · [LMX adapter: db.lm2:17478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17478)
 
-Source: [ffc.h:264](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L264)
+Source: [ffc.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-264) · [LMX adapter: db.lm2:17478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17478)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -601,7 +601,7 @@ Source: [ffc.h:264](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | Length of the source numeric text in bytes. † |
-| `input` | `const_char_ptr` | Input data consumed by the operation. † |
+| `input` | `const: @char` | Input data consumed by the operation. † |
 | `out` | `@double` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `ffc_result`.
@@ -612,15 +612,15 @@ ffc_result ffc_parse_double ( size_t len , const char * input , double * out )
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_parse_double`](../db.lm2#L19397):**
+**Call shape [`ffc_parse_double`](../db.lm2#L19040):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_double(input_len input_input input_out)
 ```
 
-**Implementation in header:** [ffc.h:3265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3265)
+**Implementation in header:** [ffc.h:3265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3265) · [LMX adapter: db.lm2:19031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19031)
 
-Source: [ffc.h:211](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L211)
+Source: [ffc.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-211) · [LMX adapter: db.lm2:19031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19031)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -635,7 +635,7 @@ A simplified API; the result will be 0.0 on error, not uninitialized. If outcome
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | Length of the source numeric text in bytes. † |
-| `input` | `const_char_ptr` | Input data consumed by the operation. † |
+| `input` | `const: @char` | Input data consumed by the operation. † |
 | `outcome` | `@ffc_outcome` | Receives conversion status bits: success, invalid input or numeric out-of-range. † |
 
 **LMX result type:** `double`.
@@ -646,15 +646,15 @@ double ffc_parse_double_simple ( size_t len , const char * input , ffc_outcome *
 
 **Native result:** `double`.
 
-**Call shape [`ffc_parse_double_simple`](../db.lm2#L19413):**
+**Call shape [`ffc_parse_double_simple`](../db.lm2#L19056):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_double_simple(input_len input_input input_outcome)
 ```
 
-**Implementation in header:** [ffc.h:3269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3269)
+**Implementation in header:** [ffc.h:3269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3269) · [LMX adapter: db.lm2:19045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19045)
 
-Source: [ffc.h:206](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L206) · [ffc.h:210](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L210) · [ffc.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/ffc.h#L206)
+Source: [ffc.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-206) · [LMX adapter: db.lm2:19045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19045) · [ffc.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-210) · [LMX adapter: db.lm2:19045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19045) · [ffc.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-206) · [LMX adapter: db.lm2:19045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19045)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -667,7 +667,7 @@ Source: [ffc.h:206](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | Length of the source numeric text in bytes. † |
-| `s` | `const_char_ptr` | Source numeric text to parse. † |
+| `s` | `const: @char` | Source numeric text to parse. † |
 | `out` | `@float` | Storage for the result produced by the operation. † |
 
 **LMX result type:** `ffc_result`.
@@ -678,15 +678,15 @@ ffc_result ffc_parse_float ( size_t len , const char * s , float * out )
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_parse_float`](../db.lm2#L19442):**
+**Call shape [`ffc_parse_float`](../db.lm2#L19085):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_float(input_len input_s input_out)
 ```
 
-**Implementation in header:** [ffc.h:3288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3288)
+**Implementation in header:** [ffc.h:3288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3288) · [LMX adapter: db.lm2:19076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19076)
 
-Source: [ffc.h:262](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L262)
+Source: [ffc.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-262) · [LMX adapter: db.lm2:19076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19076)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -701,7 +701,7 @@ A simplified API; the result will be 0.0 on error, not uninitialized. If outcome
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | Length of the source numeric text in bytes. † |
-| `s` | `const_char_ptr` | Source numeric text to parse. † |
+| `s` | `const: @char` | Source numeric text to parse. † |
 | `outcome` | `@ffc_outcome` | Receives conversion status bits: success, invalid input or numeric out-of-range. † |
 
 **LMX result type:** `float`.
@@ -712,15 +712,15 @@ float ffc_parse_float_simple ( size_t len , const char * s , ffc_outcome * outco
 
 **Native result:** `float`.
 
-**Call shape [`ffc_parse_float_simple`](../db.lm2#L19428):**
+**Call shape [`ffc_parse_float_simple`](../db.lm2#L19071):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_float_simple(input_len input_s input_outcome)
 ```
 
-**Implementation in header:** [ffc.h:3292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3292)
+**Implementation in header:** [ffc.h:3292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3292) · [LMX adapter: db.lm2:19060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19060)
 
-Source: [ffc.h:257](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L257) · [ffc.h:261](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L261) · [ffc.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/ffc.h#L257)
+Source: [ffc.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-257) · [LMX adapter: db.lm2:19060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19060) · [ffc.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-261) · [LMX adapter: db.lm2:19060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19060) · [ffc.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-257) · [LMX adapter: db.lm2:19060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19060)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -733,7 +733,7 @@ Source: [ffc.h:257](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | Length of the source numeric text in bytes. † |
-| `input` | `const_char_ptr` | Input data consumed by the operation. † |
+| `input` | `const: @char` | Input data consumed by the operation. † |
 | `base` | `int` | Radix used for integer conversion. † |
 | `out` | `@int32_t` | Storage for the result produced by the operation. † |
 
@@ -745,15 +745,15 @@ ffc_result ffc_parse_i32 ( size_t len , const char * input , int base , int32_t 
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_parse_i32`](../db.lm2#L19335):**
+**Call shape [`ffc_parse_i32`](../db.lm2#L18978):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_i32(input_len input_input input_base input_out)
 ```
 
-**Implementation in header:** [ffc.h:3315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3315)
+**Implementation in header:** [ffc.h:3315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3315) · [LMX adapter: db.lm2:18967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18967)
 
-Source: [ffc.h:268](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L268)
+Source: [ffc.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-268) · [LMX adapter: db.lm2:18967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18967)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -766,7 +766,7 @@ Source: [ffc.h:268](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | Length of the source numeric text in bytes. † |
-| `input` | `const_char_ptr` | Input data consumed by the operation. † |
+| `input` | `const: @char` | Input data consumed by the operation. † |
 | `base` | `int` | Radix used for integer conversion. † |
 | `outcome` | `@ffc_outcome` | Receives conversion status bits: success, invalid input or numeric out-of-range. † |
 
@@ -778,15 +778,15 @@ int32_t ffc_parse_i32_simple ( size_t len , const char * input , int base , ffc_
 
 **Native result:** `int32_t`.
 
-**Call shape [`ffc_parse_i32_simple`](../db.lm2#L19272):**
+**Call shape [`ffc_parse_i32_simple`](../db.lm2#L18915):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_i32_simple(input_len input_input input_base input_outcome)
 ```
 
-**Implementation in header:** [ffc.h:3346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3346)
+**Implementation in header:** [ffc.h:3346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3346) · [LMX adapter: db.lm2:18904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18904)
 
-Source: [ffc.h:277](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L277)
+Source: [ffc.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-277) · [LMX adapter: db.lm2:18904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18904)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -799,7 +799,7 @@ Source: [ffc.h:277](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | Length of the source numeric text in bytes. † |
-| `input` | `const_char_ptr` | Input data consumed by the operation. † |
+| `input` | `const: @char` | Input data consumed by the operation. † |
 | `base` | `int` | Radix used for integer conversion. † |
 | `out` | `@int64_t` | Storage for the result produced by the operation. † |
 
@@ -811,15 +811,15 @@ ffc_result ffc_parse_i64 ( size_t len , const char * input , int base , int64_t 
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_parse_i64`](../db.lm2#L19351):**
+**Call shape [`ffc_parse_i64`](../db.lm2#L18994):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_i64(input_len input_input input_base input_out)
 ```
 
-**Implementation in header:** [ffc.h:3301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3301)
+**Implementation in header:** [ffc.h:3301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3301) · [LMX adapter: db.lm2:18983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18983)
 
-Source: [ffc.h:266](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L266)
+Source: [ffc.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-266) · [LMX adapter: db.lm2:18983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18983)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -834,7 +834,7 @@ A simplified API; the result will be 0 on error, not uninitialized. If outcome i
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | Length of the source numeric text in bytes. † |
-| `input` | `const_char_ptr` | Input data consumed by the operation. † |
+| `input` | `const: @char` | Input data consumed by the operation. † |
 | `base` | `int` | Radix used for integer conversion. † |
 | `outcome` | `@ffc_outcome` | Receives conversion status bits: success, invalid input or numeric out-of-range. † |
 
@@ -846,15 +846,15 @@ int64_t ffc_parse_i64_simple ( size_t len , const char * input , int base , ffc_
 
 **Native result:** `int64_t`.
 
-**Call shape [`ffc_parse_i64_simple`](../db.lm2#L19289):**
+**Call shape [`ffc_parse_i64_simple`](../db.lm2#L18932):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_i64_simple(input_len input_input input_base input_outcome)
 ```
 
-**Implementation in header:** [ffc.h:3330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3330)
+**Implementation in header:** [ffc.h:3330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3330) · [LMX adapter: db.lm2:18919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18919)
 
-Source: [ffc.h:271](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L271) · [ffc.h:275](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L275) · [ffc.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/ffc.h#L271)
+Source: [ffc.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-271) · [LMX adapter: db.lm2:18919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18919) · [ffc.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-275) · [LMX adapter: db.lm2:18919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18919) · [ffc.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-271) · [LMX adapter: db.lm2:18919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18919)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -866,8 +866,8 @@ Source: [ffc.h:271](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `start` | `const_char_ptr` | First character of the numeric text range to parse. † |
-| `end` | `const_char_ptr` | One-past-end boundary of the numeric text range to parse. † |
+| `start` | `const: @char` | First character of the numeric text range to parse. † |
+| `end` | `const: @char` | One-past-end boundary of the numeric text range to parse. † |
 | `out` | `@ffc_json_number` | Receives the parsed numeric value in the requested destination representation. † |
 
 **LMX result type:** `ffc_result`.
@@ -878,7 +878,7 @@ ffc_result ffc_parse_json_number ( const char * start , const char * end , ffc_j
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_parse_json_number`](../db.lm2#L17835):**
+**Call shape [`ffc_parse_json_number`](../db.lm2#L17459):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_json_number(input_start input_end input_out)
@@ -891,8 +891,8 @@ Collect the inputs of `ffc_parse_json_number` in one method description.
 
 ```lm2
 ReadFfcParseJsonNumber:
-    const_char_ptr: start
-    const_char_ptr: end
+    const: @char: start
+    const: @char: end
     @db\redis\hiredis\ffc_json_number: givenOut
     return: db\redis\hiredis\ffc_result
     run:
@@ -901,9 +901,9 @@ ReadFfcParseJsonNumber:
 
 Calling `run` yields a `ffc_result` value that another method of the same input type can receive.
 
-**Implementation in header:** [ffc.h:3363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3363)
+**Implementation in header:** [ffc.h:3363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3363) · [LMX adapter: db.lm2:17450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17450)
 
-Source: [ffc.h:304](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L304)
+Source: [ffc.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-304) · [LMX adapter: db.lm2:17450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17450)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -925,15 +925,15 @@ ffc_parse_options ffc_parse_options_default ( void )
 
 **Native result:** `ffc_parse_options`.
 
-**Call shape [`ffc_parse_options_default`](../db.lm2#L19470):**
+**Call shape [`ffc_parse_options_default`](../db.lm2#L19113):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_options_default()
 ```
 
-**Implementation in header:** [ffc.h:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-1226)
+**Implementation in header:** [ffc.h:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-1226) · [LMX adapter: db.lm2:19107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19107)
 
-Source: [ffc.h:1224](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L1224) · [ffc.h:185](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L185)
+Source: [ffc.h:1224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-1224) · [LMX adapter: db.lm2:19107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19107) · [ffc.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-185) · [LMX adapter: db.lm2:19107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19107)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -946,7 +946,7 @@ Source: [ffc.h:1224](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | Length of the source numeric text in bytes. † |
-| `input` | `const_char_ptr` | Input data consumed by the operation. † |
+| `input` | `const: @char` | Input data consumed by the operation. † |
 | `base` | `int` | Radix used for integer conversion. † |
 | `out` | `@uint32_t` | Storage for the result produced by the operation. † |
 
@@ -958,15 +958,15 @@ ffc_result ffc_parse_u32 ( size_t len , const char * input , int base , uint32_t
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_parse_u32`](../db.lm2#L19367):**
+**Call shape [`ffc_parse_u32`](../db.lm2#L19010):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_u32(input_len input_input input_base input_out)
 ```
 
-**Implementation in header:** [ffc.h:3322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3322)
+**Implementation in header:** [ffc.h:3322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3322) · [LMX adapter: db.lm2:18999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18999)
 
-Source: [ffc.h:269](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L269)
+Source: [ffc.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-269) · [LMX adapter: db.lm2:18999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18999)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -979,7 +979,7 @@ Source: [ffc.h:269](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | Length of the source numeric text in bytes. † |
-| `input` | `const_char_ptr` | Input data consumed by the operation. † |
+| `input` | `const: @char` | Input data consumed by the operation. † |
 | `base` | `int` | Radix used for integer conversion. † |
 | `outcome` | `@ffc_outcome` | Receives conversion status bits: success, invalid input or numeric out-of-range. † |
 
@@ -991,15 +991,15 @@ uint32_t ffc_parse_u32_simple ( size_t len , const char * input , int base , ffc
 
 **Native result:** `uint32_t`.
 
-**Call shape [`ffc_parse_u32_simple`](../db.lm2#L19304):**
+**Call shape [`ffc_parse_u32_simple`](../db.lm2#L18947):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_u32_simple(input_len input_input input_base input_outcome)
 ```
 
-**Implementation in header:** [ffc.h:3354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3354)
+**Implementation in header:** [ffc.h:3354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3354) · [LMX adapter: db.lm2:18936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18936)
 
-Source: [ffc.h:278](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L278)
+Source: [ffc.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-278) · [LMX adapter: db.lm2:18936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18936)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -1012,7 +1012,7 @@ Source: [ffc.h:278](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | Length of the source numeric text in bytes. † |
-| `input` | `const_char_ptr` | Input data consumed by the operation. † |
+| `input` | `const: @char` | Input data consumed by the operation. † |
 | `base` | `int` | Radix used for integer conversion. † |
 | `out` | `@uint64_t` | Storage for the result produced by the operation. † |
 
@@ -1024,15 +1024,15 @@ ffc_result ffc_parse_u64 ( size_t len , const char * input , int base , uint64_t
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_parse_u64`](../db.lm2#L19383):**
+**Call shape [`ffc_parse_u64`](../db.lm2#L19026):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_u64(input_len input_input input_base input_out)
 ```
 
-**Implementation in header:** [ffc.h:3308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3308)
+**Implementation in header:** [ffc.h:3308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3308) · [LMX adapter: db.lm2:19015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19015)
 
-Source: [ffc.h:267](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L267)
+Source: [ffc.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-267) · [LMX adapter: db.lm2:19015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19015)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -1045,7 +1045,7 @@ Source: [ffc.h:267](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | Length of the source numeric text in bytes. † |
-| `input` | `const_char_ptr` | Input data consumed by the operation. † |
+| `input` | `const: @char` | Input data consumed by the operation. † |
 | `base` | `int` | Radix used for integer conversion. † |
 | `outcome` | `@ffc_outcome` | Receives conversion status bits: success, invalid input or numeric out-of-range. † |
 
@@ -1057,15 +1057,15 @@ uint64_t ffc_parse_u64_simple ( size_t len , const char * input , int base , ffc
 
 **Native result:** `uint64_t`.
 
-**Call shape [`ffc_parse_u64_simple`](../db.lm2#L19319):**
+**Call shape [`ffc_parse_u64_simple`](../db.lm2#L18962):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_u64_simple(input_len input_input input_base input_outcome)
 ```
 
-**Implementation in header:** [ffc.h:3338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3338)
+**Implementation in header:** [ffc.h:3338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-3338) · [LMX adapter: db.lm2:18951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18951)
 
-Source: [ffc.h:276](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ffc.h#L276)
+Source: [ffc.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-276) · [LMX adapter: db.lm2:18951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18951)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -1087,15 +1087,15 @@ static int freeRedisRunLoop ( RedisRunLoop * redisRunLoop )
 
 **Native result:** `int`.
 
-**Call shape [`freeRedisRunLoop`](../db.lm2#L20034):**
+**Call shape [`freeRedisRunLoop`](../db.lm2#L19690):**
 
 ```lm2
 db\redis\hiredis\freeRedisRunLoop(input_redisRunLoop)
 ```
 
-**Implementation in header:** [macosx.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-48)
+**Implementation in header:** [macosx.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-48) · [LMX adapter: db.lm2:19685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19685)
 
-Source: [macosx.h:48](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L48)
+Source: [macosx.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-48) · [LMX adapter: db.lm2:19685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19685)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -1137,7 +1137,7 @@ free(argv);
 
 Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:6379. Example license — BSD-3-Clause.
 
-**Call shape [`freeReplyObject`](../db.lm2#L19968):**
+**Call shape [`freeReplyObject`](../db.lm2#L19621):**
 
 ```lm2
 db\redis\hiredis\freeReplyObject(input_reply)
@@ -1152,9 +1152,9 @@ Free a reply object
 
 **C implementation:** [hiredis.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-91)
 
-Source: [hiredis.c:90](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L90) · [hiredis.h:136](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L136) · [hiredis.h:137](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L137) · [example.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L47) · [hiredis.c:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.c#L90) · [hiredis.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.h#L136)
+Source: [hiredis.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-90) · [hiredis.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-136) · [LMX adapter: db.lm2:19616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19616) · [hiredis.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-137) · [LMX adapter: db.lm2:19616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19616) · [example.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-47) · [hiredis.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-90) · [hiredis.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-136) · [LMX adapter: db.lm2:19616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19616)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: freeReplyObject](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L137)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:137 (hiredis: freeReplyObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-137) · [LMX adapter: db.lm2:19616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19616)
 
 
 <a id="method-capi_bdfd54abc10f2e40"></a>
@@ -1175,7 +1175,7 @@ void * hi_calloc ( size_t nmemb , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`hi_calloc`](../db.lm2#L20438):**
+**Call shape [`hi_calloc`](../db.lm2#L20100):**
 
 ```lm2
 db\redis\hiredis\hi_calloc(input_nmemb input_size)
@@ -1183,9 +1183,9 @@ db\redis\hiredis\hi_calloc(input_nmemb input_size)
 
 **C implementation:** [alloc.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-70)
 
-**Implementation in header:** [alloc.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-62)
+**Implementation in header:** [alloc.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-62) · [LMX adapter: db.lm2:20093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20093)
 
-Source: [alloc.h:85](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L85)
+Source: [alloc.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-85) · [LMX adapter: db.lm2:20093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20093)
 
 **Further reading:** [DevDocs: calloc (related C operation)](https://devdocs.io/c/memory/calloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -1205,7 +1205,7 @@ void hi_free ( void * ptr )
 
 **Native result:** `void`.
 
-**Call shape [`hi_free`](../db.lm2#L19954):**
+**Call shape [`hi_free`](../db.lm2#L19607):**
 
 ```lm2
 db\redis\hiredis\hi_free(input_ptr)
@@ -1213,9 +1213,9 @@ db\redis\hiredis\hi_free(input_ptr)
 
 **C implementation:** [alloc.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-86)
 
-**Implementation in header:** [alloc.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-78)
+**Implementation in header:** [alloc.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-78) · [LMX adapter: db.lm2:19603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19603)
 
-Source: [alloc.h:88](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L88)
+Source: [alloc.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-88) · [LMX adapter: db.lm2:19603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19603)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -1237,7 +1237,7 @@ void * hi_malloc ( size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`hi_malloc`](../db.lm2#L20447):**
+**Call shape [`hi_malloc`](../db.lm2#L20109):**
 
 ```lm2
 db\redis\hiredis\hi_malloc(input_size)
@@ -1245,9 +1245,9 @@ db\redis\hiredis\hi_malloc(input_size)
 
 **C implementation:** [alloc.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-66)
 
-**Implementation in header:** [alloc.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-58)
+**Implementation in header:** [alloc.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-58) · [LMX adapter: db.lm2:20104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20104)
 
-Source: [alloc.h:84](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L84)
+Source: [alloc.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-84) · [LMX adapter: db.lm2:20104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20104)
 
 **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -1270,7 +1270,7 @@ void * hi_realloc ( void * ptr , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`hi_realloc`](../db.lm2#L18158):**
+**Call shape [`hi_realloc`](../db.lm2#L17787):**
 
 ```lm2
 db\redis\hiredis\hi_realloc(input_ptr input_size)
@@ -1278,9 +1278,9 @@ db\redis\hiredis\hi_realloc(input_ptr input_size)
 
 **C implementation:** [alloc.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-78)
 
-**Implementation in header:** [alloc.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-70)
+**Implementation in header:** [alloc.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-70) · [LMX adapter: db.lm2:17780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17780)
 
-Source: [alloc.h:86](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L86)
+Source: [alloc.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-86) · [LMX adapter: db.lm2:17780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17780)
 
 **Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -1292,7 +1292,7 @@ Source: [alloc.h:86](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | Character data processed by this text operation. † |
+| `str` | `const: @char` | Character data processed by this text operation. † |
 
 **LMX result type:** `@char`.
 
@@ -1302,7 +1302,7 @@ char * hi_strdup ( const char * str )
 
 **Native result:** `char *`.
 
-**Call shape [`hi_strdup`](../db.lm2#L17290):**
+**Call shape [`hi_strdup`](../db.lm2#L16959):**
 
 ```lm2
 db\redis\hiredis\hi_strdup(input_str)
@@ -1310,9 +1310,9 @@ db\redis\hiredis\hi_strdup(input_str)
 
 **C implementation:** [alloc.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-82)
 
-**Implementation in header:** [alloc.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-74)
+**Implementation in header:** [alloc.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-74) · [LMX adapter: db.lm2:16954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16954)
 
-Source: [alloc.h:87](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L87)
+Source: [alloc.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-87) · [LMX adapter: db.lm2:16954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16954)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -1332,7 +1332,7 @@ void hiredisResetAllocators ( void )
 
 **Native result:** `void`.
 
-**Call shape [`hiredisResetAllocators`](../db.lm2#L19510):**
+**Call shape [`hiredisResetAllocators`](../db.lm2#L19153):**
 
 ```lm2
 db\redis\hiredis\hiredisResetAllocators()
@@ -1340,7 +1340,7 @@ db\redis\hiredis\hiredisResetAllocators()
 
 **C implementation:** [alloc.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-54)
 
-Source: [alloc.c:53](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.c#L53) · [alloc.h:51](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L51)
+Source: [alloc.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-53) · [alloc.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-51) · [LMX adapter: db.lm2:19148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19148)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -1364,7 +1364,7 @@ hiredisAllocFuncs hiredisSetAllocators ( hiredisAllocFuncs * ha )
 
 **Native result:** `hiredisAllocFuncs`.
 
-**Call shape [`hiredisSetAllocators`](../db.lm2#L20103):**
+**Call shape [`hiredisSetAllocators`](../db.lm2#L19761):**
 
 ```lm2
 db\redis\hiredis\hiredisSetAllocators(input_ha)
@@ -1387,7 +1387,7 @@ Calling `run` yields a `hiredisAllocFuncs` value that another method of the same
 
 **C implementation:** [alloc.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-45)
 
-Source: [alloc.c:44](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.c#L44) · [alloc.h:50](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/alloc.h#L50) · [alloc.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/alloc.c#L44)
+Source: [alloc.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-44) · [alloc.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-50) · [LMX adapter: db.lm2:19755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19755) · [alloc.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-44)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -1407,15 +1407,15 @@ static void on_handle_close ( uv_handle_t * handle )
 
 **Native result:** `void`.
 
-**Call shape [`on_handle_close`](../db.lm2#L20323):**
+**Call shape [`on_handle_close`](../db.lm2#L19985):**
 
 ```lm2
 db\redis\hiredis\on_handle_close(input_handle)
 ```
 
-**Implementation in header:** [libuv.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-91)
+**Implementation in header:** [libuv.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-91) · [LMX adapter: db.lm2:19981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19981)
 
-Source: [libuv.h:91](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L91)
+Source: [libuv.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-91) · [LMX adapter: db.lm2:19981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19981)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -1435,15 +1435,15 @@ static void on_timer_close ( uv_handle_t * handle )
 
 **Native result:** `void`.
 
-**Call shape [`on_timer_close`](../db.lm2#L20328):**
+**Call shape [`on_timer_close`](../db.lm2#L19990):**
 
 ```lm2
 db\redis\hiredis\on_timer_close(input_handle)
 ```
 
-**Implementation in header:** [libuv.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-81)
+**Implementation in header:** [libuv.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-81) · [LMX adapter: db.lm2:19981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19981)
 
-Source: [libuv.h:81](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L81)
+Source: [libuv.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-81) · [LMX adapter: db.lm2:19981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19981)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -1463,15 +1463,15 @@ static void redisAeAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisAeAddRead`](../db.lm2#L19741):**
+**Call shape [`redisAeAddRead`](../db.lm2#L19394):**
 
 ```lm2
 db\redis\hiredis\redisAeAddRead(input_privdata)
 ```
 
-**Implementation in header:** [ae.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-59)
+**Implementation in header:** [ae.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-59) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [ae.h:59](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L59)
+Source: [ae.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-59) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -1491,15 +1491,15 @@ static void redisAeAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisAeAddWrite`](../db.lm2#L19746):**
+**Call shape [`redisAeAddWrite`](../db.lm2#L19399):**
 
 ```lm2
 db\redis\hiredis\redisAeAddWrite(input_privdata)
 ```
 
-**Implementation in header:** [ae.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-77)
+**Implementation in header:** [ae.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-77) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [ae.h:77](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L77)
+Source: [ae.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-77) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -1522,15 +1522,15 @@ static int redisAeAttach ( aeEventLoop * loop , redisAsyncContext * ac )
 
 **Native result:** `int`.
 
-**Call shape [`redisAeAttach`](../db.lm2#L18254):**
+**Call shape [`redisAeAttach`](../db.lm2#L17890):**
 
 ```lm2
 db\redis\hiredis\redisAeAttach(input_loop input_ac)
 ```
 
-**Implementation in header:** [ae.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-102)
+**Implementation in header:** [ae.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-102) · [LMX adapter: db.lm2:17883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17883)
 
-Source: [ae.h:102](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L102)
+Source: [ae.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-102) · [LMX adapter: db.lm2:17883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17883)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -1550,15 +1550,15 @@ static void redisAeCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisAeCleanup`](../db.lm2#L19751):**
+**Call shape [`redisAeCleanup`](../db.lm2#L19404):**
 
 ```lm2
 db\redis\hiredis\redisAeCleanup(input_privdata)
 ```
 
-**Implementation in header:** [ae.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-95)
+**Implementation in header:** [ae.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-95) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [ae.h:95](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L95)
+Source: [ae.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-95) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -1578,15 +1578,15 @@ static void redisAeDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisAeDelRead`](../db.lm2#L19756):**
+**Call shape [`redisAeDelRead`](../db.lm2#L19409):**
 
 ```lm2
 db\redis\hiredis\redisAeDelRead(input_privdata)
 ```
 
-**Implementation in header:** [ae.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-68)
+**Implementation in header:** [ae.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-68) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [ae.h:68](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L68)
+Source: [ae.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-68) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -1606,15 +1606,15 @@ static void redisAeDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisAeDelWrite`](../db.lm2#L19761):**
+**Call shape [`redisAeDelWrite`](../db.lm2#L19414):**
 
 ```lm2
 db\redis\hiredis\redisAeDelWrite(input_privdata)
 ```
 
-**Implementation in header:** [ae.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-86)
+**Implementation in header:** [ae.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-86) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [ae.h:86](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L86)
+Source: [ae.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-86) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -1637,15 +1637,15 @@ static void redisAeReadEvent ( aeEventLoop * el , int fd , void * privdata , int
 
 **Native result:** `void`.
 
-**Call shape [`redisAeReadEvent`](../db.lm2#L18234):**
+**Call shape [`redisAeReadEvent`](../db.lm2#L17870):**
 
 ```lm2
 db\redis\hiredis\redisAeReadEvent(input_el input_fd input_privdata input_mask)
 ```
 
-**Implementation in header:** [ae.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-45)
+**Implementation in header:** [ae.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-45) · [LMX adapter: db.lm2:17860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17860)
 
-Source: [ae.h:45](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L45)
+Source: [ae.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-45) · [LMX adapter: db.lm2:17860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17860)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -1668,15 +1668,15 @@ static void redisAeWriteEvent ( aeEventLoop * el , int fd , void * privdata , in
 
 **Native result:** `void`.
 
-**Call shape [`redisAeWriteEvent`](../db.lm2#L18242):**
+**Call shape [`redisAeWriteEvent`](../db.lm2#L17878):**
 
 ```lm2
 db\redis\hiredis\redisAeWriteEvent(input_el input_fd input_privdata input_mask)
 ```
 
-**Implementation in header:** [ae.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-52)
+**Implementation in header:** [ae.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-52) · [LMX adapter: db.lm2:17860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17860)
 
-Source: [ae.h:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ae.h#L52)
+Source: [ae.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-52) · [LMX adapter: db.lm2:17860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17860)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -1689,7 +1689,7 @@ Source: [ae.h:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
-| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `format` | `const: @char` | Format string describing the conversion of values to or from text. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -1706,9 +1706,9 @@ int redisAppendCommand ( redisContext * c , const char * format , ... )
 
 **C implementation:** [hiredis.c:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1160)
 
-Source: [hiredis.h:347](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L347)
+Source: [hiredis.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-347) · [LMX description: databases_hiredis.lmx:314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-314)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAppendCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L347)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:347 (hiredis: redisAppendCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-347) · [LMX description: databases_hiredis.lmx:314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-314)
 
 
 <a id="method-capi_61a4b4b1d14d8b7a"></a>
@@ -1720,8 +1720,8 @@ Source: [hiredis.h:347](https://github.com/redis/hiredis/blob/644e39907c7722a992
 |---|---|---|
 | `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 | `argc` | `int` | Number of arguments in the Redis command vector, including the command name. † |
-| `argv` | `const_char_ptr_ptr` | Redis command argument byte strings in protocol order, beginning with the command name. † |
-| `argvlen` | `const_size_t_ptr` | Length or extent of the data referenced by `argv`. † |
+| `argv` | `const: @@char` | Redis command argument byte strings in protocol order, beginning with the command name. † |
+| `argvlen` | `const: @size_t` | Length or extent of the data referenced by `argv`. † |
 
 **LMX result type:** `int`.
 
@@ -1731,7 +1731,7 @@ int redisAppendCommandArgv ( redisContext * c , int argc , const char * * argv ,
 
 **Native result:** `int`.
 
-**Call shape [`redisAppendCommandArgv`](../db.lm2#L18708):**
+**Call shape [`redisAppendCommandArgv`](../db.lm2#L18349):**
 
 ```lm2
 db\redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argvlen)
@@ -1739,9 +1739,9 @@ db\redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argv
 
 **C implementation:** [hiredis.c:1170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1170)
 
-Source: [hiredis.h:348](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L348)
+Source: [hiredis.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-348) · [LMX adapter: db.lm2:18338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18338)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAppendCommandArgv](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L348)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:348 (hiredis: redisAppendCommandArgv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-348) · [LMX adapter: db.lm2:18338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18338)
 
 
 <a id="method-capi_22ad5640fbe781bb"></a>
@@ -1754,7 +1754,7 @@ Write a formatted command to the output buffer. Use these functions in blocking 
 | Name | LMX type | Meaning |
 |---|---|---|
 | `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
-| `cmd` | `const_char_ptr` | Already RESP-formatted command bytes to queue or send. † |
+| `cmd` | `const: @char` | Already RESP-formatted command bytes to queue or send. † |
 | `len` | `size_t` | Length of the RESP-formatted command in bytes. † |
 
 **LMX result type:** `int`.
@@ -1765,7 +1765,7 @@ int redisAppendFormattedCommand ( redisContext * c , const char * cmd , size_t l
 
 **Native result:** `int`.
 
-**Call shape [`redisAppendFormattedCommand`](../db.lm2#L18623):**
+**Call shape [`redisAppendFormattedCommand`](../db.lm2#L18262):**
 
 ```lm2
 db\redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
@@ -1773,9 +1773,9 @@ db\redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
 
 **C implementation:** [hiredis.c:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1129)
 
-Source: [hiredis.h:340](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L340) · [hiredis.h:342](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L342) · [hiredis.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.h#L340)
+Source: [hiredis.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-340) · [LMX adapter: db.lm2:18251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18251) · [hiredis.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-342) · [LMX adapter: db.lm2:18251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18251) · [hiredis.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-340) · [LMX adapter: db.lm2:18251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18251)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAppendFormattedCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L342)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:342 (hiredis: redisAppendFormattedCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-342) · [LMX adapter: db.lm2:18251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18251)
 
 
 <a id="method-capi_0b1ee0ce1c286c18"></a>
@@ -1788,7 +1788,7 @@ Source: [hiredis.h:340](https://github.com/redis/hiredis/blob/644e39907c7722a992
 | `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 | `fn` | `@redisCallbackFn` | Completion callback invoked with the Redis reply for this command. † |
 | `privdata` | `@` | Application-defined context associated with this operation or object. † |
-| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `format` | `const: @char` | Format string describing the conversion of values to or from text. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -1825,9 +1825,9 @@ This example uses Redis at 127.0.0.1:6379. The last argument supplies the value 
 
 **C implementation:** [async.c:985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-985)
 
-Source: [async.h:144](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L144) · [example-poll.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L55)
+Source: [async.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-144) · [LMX description: databases_hiredis.lmx:317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-317) · [example-poll.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-55)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L144)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:144 (hiredis: redisAsyncCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-144) · [LMX description: databases_hiredis.lmx:317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-317)
 
 
 <a id="method-capi_a431c12dac94a1fb"></a>
@@ -1841,8 +1841,8 @@ Source: [async.h:144](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 | `fn` | `@redisCallbackFn` | Completion callback invoked with the Redis reply for this command. † |
 | `privdata` | `@` | Application-defined context associated with this operation or object. † |
 | `argc` | `int` | Number of arguments in the Redis command vector, including the command name. † |
-| `argv` | `const_char_ptr_ptr` | Redis command argument byte strings in protocol order, beginning with the command name. † |
-| `argvlen` | `const_size_t_ptr` | Length or extent of the data referenced by `argv`. † |
+| `argv` | `const: @@char` | Redis command argument byte strings in protocol order, beginning with the command name. † |
+| `argvlen` | `const: @size_t` | Length or extent of the data referenced by `argv`. † |
 
 **LMX result type:** `int`.
 
@@ -1852,7 +1852,7 @@ int redisAsyncCommandArgv ( redisAsyncContext * ac , redisCallbackFn * fn , void
 
 **Native result:** `int`.
 
-**Call shape [`redisAsyncCommandArgv`](../db.lm2#L18475):**
+**Call shape [`redisAsyncCommandArgv`](../db.lm2#L18113):**
 
 ```lm2
 db\redis\hiredis\redisAsyncCommandArgv(input_ac input_fn input_privdata input_argc input_argv input_argvlen)
@@ -1860,9 +1860,9 @@ db\redis\hiredis\redisAsyncCommandArgv(input_ac input_fn input_privdata input_ar
 
 **C implementation:** [async.c:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-994)
 
-Source: [async.h:145](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L145)
+Source: [async.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-145) · [LMX adapter: db.lm2:18098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18098)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncCommandArgv](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L145)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:145 (hiredis: redisAsyncCommandArgv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-145) · [LMX adapter: db.lm2:18098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18098)
 
 
 <a id="method-capi_0c4e7861afb94ae4"></a>
@@ -1872,7 +1872,7 @@ Source: [async.h:145](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const_char_ptr` | Host name or network address of the peer. † |
+| `ip` | `const: @char` | Host name or network address of the peer. † |
 | `port` | `int` | Network port number for the endpoint. † |
 
 **LMX result type:** `@redisAsyncContext`.
@@ -1903,7 +1903,7 @@ int main (int argc, char **argv) {
 
 This example uses Redis at 127.0.0.1:6379. The last argument supplies the value for SET. Example license — BSD-3-Clause.
 
-**Call shape [`redisAsyncConnect`](../db.lm2#L17889):**
+**Call shape [`redisAsyncConnect`](../db.lm2#L17514):**
 
 ```lm2
 db\redis\hiredis\redisAsyncConnect(input_ip input_port)
@@ -1911,9 +1911,9 @@ db\redis\hiredis\redisAsyncConnect(input_ip input_port)
 
 **C implementation:** [async.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-201)
 
-Source: [async.h:120](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L120) · [example-poll.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L45)
+Source: [async.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-120) · [LMX adapter: db.lm2:17507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17507) · [example-poll.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-45)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncConnect](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L120)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:120 (hiredis: redisAsyncConnect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-120) · [LMX adapter: db.lm2:17507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17507)
 
 
 <a id="method-capi_83edad76e9bec3a1"></a>
@@ -1923,9 +1923,9 @@ Source: [async.h:120](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const_char_ptr` | Host name or network address of the peer. † |
+| `ip` | `const: @char` | Host name or network address of the peer. † |
 | `port` | `int` | Network port number for the endpoint. † |
-| `source_addr` | `const_char_ptr` | Local source address to bind before connecting to Redis. † |
+| `source_addr` | `const: @char` | Local source address to bind before connecting to Redis. † |
 
 **LMX result type:** `@redisAsyncContext`.
 
@@ -1935,7 +1935,7 @@ redisAsyncContext * redisAsyncConnectBind ( const char * ip , int port , const c
 
 **Native result:** `redisAsyncContext *`.
 
-**Call shape [`redisAsyncConnectBind`](../db.lm2#L17922):**
+**Call shape [`redisAsyncConnectBind`](../db.lm2#L17547):**
 
 ```lm2
 db\redis\hiredis\redisAsyncConnectBind(input_ip input_port input_source_addr)
@@ -1943,9 +1943,9 @@ db\redis\hiredis\redisAsyncConnectBind(input_ip input_port input_source_addr)
 
 **C implementation:** [async.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-207)
 
-Source: [async.h:121](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L121)
+Source: [async.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-121) · [LMX adapter: db.lm2:17538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17538)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncConnectBind](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L121)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:121 (hiredis: redisAsyncConnectBind)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-121) · [LMX adapter: db.lm2:17538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17538)
 
 
 <a id="method-capi_09de4a221fa36d19"></a>
@@ -1955,9 +1955,9 @@ Source: [async.h:121](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const_char_ptr` | Host name or network address of the peer. † |
+| `ip` | `const: @char` | Host name or network address of the peer. † |
 | `port` | `int` | Network port number for the endpoint. † |
-| `source_addr` | `const_char_ptr` | Local source address to bind before connecting to Redis. † |
+| `source_addr` | `const: @char` | Local source address to bind before connecting to Redis. † |
 
 **LMX result type:** `@redisAsyncContext`.
 
@@ -1967,7 +1967,7 @@ redisAsyncContext * redisAsyncConnectBindWithReuse ( const char * ip , int port 
 
 **Native result:** `redisAsyncContext *`.
 
-**Call shape [`redisAsyncConnectBindWithReuse`](../db.lm2#L17929):**
+**Call shape [`redisAsyncConnectBindWithReuse`](../db.lm2#L17554):**
 
 ```lm2
 db\redis\hiredis\redisAsyncConnectBindWithReuse(input_ip input_port input_source_addr)
@@ -1975,9 +1975,9 @@ db\redis\hiredis\redisAsyncConnectBindWithReuse(input_ip input_port input_source
 
 **C implementation:** [async.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-215)
 
-Source: [async.h:122](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L122)
+Source: [async.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-122) · [LMX adapter: db.lm2:17538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17538)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncConnectBindWithReuse](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L122)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:122 (hiredis: redisAsyncConnectBindWithReuse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-122) · [LMX adapter: db.lm2:17538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17538)
 
 
 <a id="method-capi_1ecfffa584a16868"></a>
@@ -1987,7 +1987,7 @@ Source: [async.h:122](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `path` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `@redisAsyncContext`.
 
@@ -1997,7 +1997,7 @@ redisAsyncContext * redisAsyncConnectUnix ( const char * path )
 
 **Native result:** `redisAsyncContext *`.
 
-**Call shape [`redisAsyncConnectUnix`](../db.lm2#L17267):**
+**Call shape [`redisAsyncConnectUnix`](../db.lm2#L16936):**
 
 ```lm2
 db\redis\hiredis\redisAsyncConnectUnix(input_path)
@@ -2005,9 +2005,9 @@ db\redis\hiredis\redisAsyncConnectUnix(input_path)
 
 **C implementation:** [async.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-224)
 
-Source: [async.h:124](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L124)
+Source: [async.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-124) · [LMX adapter: db.lm2:16931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16931)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncConnectUnix](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L124)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:124 (hiredis: redisAsyncConnectUnix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-124) · [LMX adapter: db.lm2:16931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16931)
 
 
 <a id="method-capi_6ec48896532c5ceb"></a>
@@ -2019,7 +2019,7 @@ Functions that proxy to hiredis
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `@const_redisOptions` | Redis connection options: endpoint, connection flags, timeout and callback-related settings. † |
+| `options` | `const: @redisOptions` | Redis connection options: endpoint, connection flags, timeout and callback-related settings. † |
 
 **LMX result type:** `@redisAsyncContext`.
 
@@ -2029,7 +2029,7 @@ redisAsyncContext * redisAsyncConnectWithOptions ( const redisOptions * options 
 
 **Native result:** `redisAsyncContext *`.
 
-**Call shape [`redisAsyncConnectWithOptions`](../db.lm2#L20054):**
+**Call shape [`redisAsyncConnectWithOptions`](../db.lm2#L19711):**
 
 ```lm2
 db\redis\hiredis\redisAsyncConnectWithOptions(input_options)
@@ -2049,9 +2049,9 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [async.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-172)
 
-Source: [async.h:118](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L118) · [async.h:119](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L119) · [async.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/async.h#L118)
+Source: [async.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-118) · [LMX adapter: db.lm2:19704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19704) · [async.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-119) · [LMX adapter: db.lm2:19704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19704) · [async.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-118) · [LMX adapter: db.lm2:19704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19704)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncConnectWithOptions](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L119)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:119 (hiredis: redisAsyncConnectWithOptions)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-119) · [LMX adapter: db.lm2:19704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19704)
 
 
 <a id="method-capi_58e2fd3c29629174"></a>
@@ -2091,7 +2091,7 @@ void connectCallback(const redisAsyncContext *c, int status) {
 
 This example uses Redis at 127.0.0.1:6379. The last argument supplies the value for SET. Example license — BSD-3-Clause.
 
-**Call shape [`redisAsyncDisconnect`](../db.lm2#L20148):**
+**Call shape [`redisAsyncDisconnect`](../db.lm2#L19806):**
 
 ```lm2
 db\redis\hiredis\redisAsyncDisconnect(input_ac)
@@ -2099,9 +2099,9 @@ db\redis\hiredis\redisAsyncDisconnect(input_ac)
 
 **C implementation:** [async.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-460)
 
-Source: [async.c:454](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.c#L454) · [async.h:131](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L131) · [example-poll.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L19)
+Source: [async.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-454) · [async.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-131) · [LMX adapter: db.lm2:19798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19798) · [example-poll.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-19)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncDisconnect](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L131)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:131 (hiredis: redisAsyncDisconnect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-131) · [LMX adapter: db.lm2:19798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19798)
 
 
 <a id="method-capi_ebf5fb4dd47db3ec"></a>
@@ -2114,7 +2114,7 @@ Source: [async.c:454](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 | `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 | `fn` | `@redisCallbackFn` | Completion callback invoked with the Redis reply for this command. † |
 | `privdata` | `@` | Application-defined context associated with this operation or object. † |
-| `cmd` | `const_char_ptr` | Already RESP-formatted command bytes to queue or send. † |
+| `cmd` | `const: @char` | Already RESP-formatted command bytes to queue or send. † |
 | `len` | `size_t` | Length of the RESP-formatted command in bytes. † |
 
 **LMX result type:** `int`.
@@ -2125,7 +2125,7 @@ int redisAsyncFormattedCommand ( redisAsyncContext * ac , redisCallbackFn * fn ,
 
 **Native result:** `int`.
 
-**Call shape [`redisAsyncFormattedCommand`](../db.lm2#L18435):**
+**Call shape [`redisAsyncFormattedCommand`](../db.lm2#L18073):**
 
 ```lm2
 db\redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata input_cmd input_len)
@@ -2133,9 +2133,9 @@ db\redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata inp
 
 **C implementation:** [async.c:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-1006)
 
-Source: [async.h:146](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L146)
+Source: [async.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-146) · [LMX adapter: db.lm2:18060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18060)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncFormattedCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L146)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:146 (hiredis: redisAsyncFormattedCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-146) · [LMX adapter: db.lm2:18060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18060)
 
 
 <a id="method-capi_90ab66d82a8938c0"></a>
@@ -2155,7 +2155,7 @@ void redisAsyncFree ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Call shape [`redisAsyncFree`](../db.lm2#L20156):**
+**Call shape [`redisAsyncFree`](../db.lm2#L19814):**
 
 ```lm2
 db\redis\hiredis\redisAsyncFree(input_ac)
@@ -2163,9 +2163,9 @@ db\redis\hiredis\redisAsyncFree(input_ac)
 
 **C implementation:** [async.c:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-415)
 
-Source: [async.c:411](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.c#L411) · [async.h:132](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L132)
+Source: [async.c:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-411) · [async.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-132) · [LMX adapter: db.lm2:19798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19798)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncFree](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L132)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:132 (hiredis: redisAsyncFree)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-132) · [LMX adapter: db.lm2:19798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19798)
 
 
 <a id="method-capi_3ec6cf1138b5bda5"></a>
@@ -2185,7 +2185,7 @@ void redisAsyncHandleRead ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Call shape [`redisAsyncHandleRead`](../db.lm2#L20162):**
+**Call shape [`redisAsyncHandleRead`](../db.lm2#L19820):**
 
 ```lm2
 db\redis\hiredis\redisAsyncHandleRead(input_ac)
@@ -2201,9 +2201,9 @@ It processes all replies that can be read and executes their callbacks.
 
 **C implementation:** [async.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-724)
 
-Source: [async.c:721](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.c#L721) · [async.h:134](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L134) · [async.h:135](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L135)
+Source: [async.c:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-721) · [async.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-134) · [LMX adapter: db.lm2:19798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19798) · [async.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-135) · [LMX adapter: db.lm2:19798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19798)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncHandleRead](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L135)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:135 (hiredis: redisAsyncHandleRead)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-135) · [LMX adapter: db.lm2:19798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19798)
 
 
 <a id="method-capi_4c8f658626d0a607"></a>
@@ -2221,7 +2221,7 @@ void redisAsyncHandleTimeout ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Call shape [`redisAsyncHandleTimeout`](../db.lm2#L20167):**
+**Call shape [`redisAsyncHandleTimeout`](../db.lm2#L19825):**
 
 ```lm2
 db\redis\hiredis\redisAsyncHandleTimeout(input_ac)
@@ -2229,9 +2229,9 @@ db\redis\hiredis\redisAsyncHandleTimeout(input_ac)
 
 **C implementation:** [async.c:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-776)
 
-Source: [async.h:137](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L137)
+Source: [async.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-137) · [LMX adapter: db.lm2:19798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19798)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncHandleTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L137)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:137 (hiredis: redisAsyncHandleTimeout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-137) · [LMX adapter: db.lm2:19798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19798)
 
 
 <a id="method-capi_d0b3b4254736f724"></a>
@@ -2249,7 +2249,7 @@ void redisAsyncHandleWrite ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Call shape [`redisAsyncHandleWrite`](../db.lm2#L20172):**
+**Call shape [`redisAsyncHandleWrite`](../db.lm2#L19830):**
 
 ```lm2
 db\redis\hiredis\redisAsyncHandleWrite(input_ac)
@@ -2257,9 +2257,9 @@ db\redis\hiredis\redisAsyncHandleWrite(input_ac)
 
 **C implementation:** [async.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-759)
 
-Source: [async.h:136](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L136)
+Source: [async.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-136) · [LMX adapter: db.lm2:19798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19798)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncHandleWrite](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L136)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:136 (hiredis: redisAsyncHandleWrite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-136) · [LMX adapter: db.lm2:19798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19798)
 
 
 <a id="method-capi_e069a9fa84543ce1"></a>
@@ -2277,7 +2277,7 @@ void redisAsyncRead ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Call shape [`redisAsyncRead`](../db.lm2#L20177):**
+**Call shape [`redisAsyncRead`](../db.lm2#L19835):**
 
 ```lm2
 db\redis\hiredis\redisAsyncRead(input_ac)
@@ -2285,9 +2285,9 @@ db\redis\hiredis\redisAsyncRead(input_ac)
 
 **C implementation:** [async.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-709)
 
-Source: [async.h:138](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L138)
+Source: [async.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-138) · [LMX adapter: db.lm2:19798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19798)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncRead](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L138)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:138 (hiredis: redisAsyncRead)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-138) · [LMX adapter: db.lm2:19798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19798)
 
 
 <a id="method-capi_ef18b315062a682b"></a>
@@ -2328,7 +2328,7 @@ while (!exit_loop)
 
 This example uses Redis at 127.0.0.1:6379. The last argument supplies the value for SET. Example license — BSD-3-Clause.
 
-**Call shape [`redisAsyncSetConnectCallback`](../db.lm2#L18487):**
+**Call shape [`redisAsyncSetConnectCallback`](../db.lm2#L18125):**
 
 ```lm2
 db\redis\hiredis\redisAsyncSetConnectCallback(input_ac input_fn)
@@ -2336,9 +2336,9 @@ db\redis\hiredis\redisAsyncSetConnectCallback(input_ac input_fn)
 
 **C implementation:** [async.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-252)
 
-Source: [async.h:125](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L125) · [example-poll.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L53)
+Source: [async.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-125) · [LMX adapter: db.lm2:18118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18118) · [example-poll.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-53)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncSetConnectCallback](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L125)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:125 (hiredis: redisAsyncSetConnectCallback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-125) · [LMX adapter: db.lm2:18118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18118)
 
 
 <a id="method-capi_dd0ed4396cfc86f6"></a>
@@ -2359,7 +2359,7 @@ int redisAsyncSetConnectCallbackNC ( redisAsyncContext * ac , redisConnectCallba
 
 **Native result:** `int`.
 
-**Call shape [`redisAsyncSetConnectCallbackNC`](../db.lm2#L18499):**
+**Call shape [`redisAsyncSetConnectCallbackNC`](../db.lm2#L18137):**
 
 ```lm2
 db\redis\hiredis\redisAsyncSetConnectCallbackNC(input_ac input_fn)
@@ -2367,9 +2367,9 @@ db\redis\hiredis\redisAsyncSetConnectCallbackNC(input_ac input_fn)
 
 **C implementation:** [async.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-256)
 
-Source: [async.h:126](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L126)
+Source: [async.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-126) · [LMX adapter: db.lm2:18130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18130)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncSetConnectCallbackNC](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L126)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:126 (hiredis: redisAsyncSetConnectCallbackNC)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-126) · [LMX adapter: db.lm2:18130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18130)
 
 
 <a id="method-capi_06aaf1ab1be2401e"></a>
@@ -2410,7 +2410,7 @@ return 0;
 
 This example uses Redis at 127.0.0.1:6379. The last argument supplies the value for SET. Example license — BSD-3-Clause.
 
-**Call shape [`redisAsyncSetDisconnectCallback`](../db.lm2#L18511):**
+**Call shape [`redisAsyncSetDisconnectCallback`](../db.lm2#L18149):**
 
 ```lm2
 db\redis\hiredis\redisAsyncSetDisconnectCallback(input_ac input_fn)
@@ -2418,9 +2418,9 @@ db\redis\hiredis\redisAsyncSetDisconnectCallback(input_ac input_fn)
 
 **C implementation:** [async.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-260)
 
-Source: [async.h:127](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L127) · [example-poll.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L54)
+Source: [async.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-127) · [LMX adapter: db.lm2:18142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18142) · [example-poll.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-54)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncSetDisconnectCallback](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L127)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:127 (hiredis: redisAsyncSetDisconnectCallback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-127) · [LMX adapter: db.lm2:18142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18142)
 
 
 <a id="method-capi_a64d0373cb5c13d2"></a>
@@ -2441,7 +2441,7 @@ redisAsyncPushFn * redisAsyncSetPushCallback ( redisAsyncContext * ac , redisAsy
 
 **Native result:** `redisAsyncPushFn *`.
 
-**Call shape [`redisAsyncSetPushCallback`](../db.lm2#L18417):**
+**Call shape [`redisAsyncSetPushCallback`](../db.lm2#L18055):**
 
 ```lm2
 db\redis\hiredis\redisAsyncSetPushCallback(input_ac input_fn)
@@ -2449,9 +2449,9 @@ db\redis\hiredis\redisAsyncSetPushCallback(input_ac input_fn)
 
 **C implementation:** [async.c:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-1011)
 
-Source: [async.h:129](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L129)
+Source: [async.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-129) · [LMX adapter: db.lm2:18048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18048)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncSetPushCallback](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L129)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:129 (hiredis: redisAsyncSetPushCallback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-129) · [LMX adapter: db.lm2:18048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18048)
 
 
 <a id="method-capi_2e09b5ef036246fd"></a>
@@ -2472,7 +2472,7 @@ int redisAsyncSetTimeout ( redisAsyncContext * ac , struct timeval tv )
 
 **Native result:** `int`.
 
-**Call shape [`redisAsyncSetTimeout`](../db.lm2#L18559):**
+**Call shape [`redisAsyncSetTimeout`](../db.lm2#L18198):**
 
 ```lm2
 db\redis\hiredis\redisAsyncSetTimeout(input_ac input_tv)
@@ -2480,9 +2480,9 @@ db\redis\hiredis\redisAsyncSetTimeout(input_ac input_tv)
 
 **C implementation:** [async.c:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-1017)
 
-Source: [async.h:130](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L130)
+Source: [async.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-130) · [LMX adapter: db.lm2:18190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18190)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncSetTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L130)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:130 (hiredis: redisAsyncSetTimeout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-130) · [LMX adapter: db.lm2:18190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18190)
 
 
 <a id="method-capi_a69c5aa3d3c638dc"></a>
@@ -2500,7 +2500,7 @@ void redisAsyncWrite ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Call shape [`redisAsyncWrite`](../db.lm2#L20182):**
+**Call shape [`redisAsyncWrite`](../db.lm2#L19840):**
 
 ```lm2
 db\redis\hiredis\redisAsyncWrite(input_ac)
@@ -2508,9 +2508,9 @@ db\redis\hiredis\redisAsyncWrite(input_ac)
 
 **C implementation:** [async.c:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-741)
 
-Source: [async.h:139](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L139)
+Source: [async.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-139) · [LMX adapter: db.lm2:19798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19798)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisAsyncWrite](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L139)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:139 (hiredis: redisAsyncWrite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-139) · [LMX adapter: db.lm2:19798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19798)
 
 
 <a id="method-capi_0105c75108213bcd"></a>
@@ -2532,7 +2532,7 @@ int redisBufferRead ( redisContext * c )
 
 **Native result:** `int`.
 
-**Call shape [`redisBufferRead`](../db.lm2#L20194):**
+**Call shape [`redisBufferRead`](../db.lm2#L19852):**
 
 ```lm2
 db\redis\hiredis\redisBufferRead(input_c)
@@ -2560,9 +2560,9 @@ see if there is a reply available.
 
 **C implementation:** [hiredis.c:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-983)
 
-Source: [hiredis.c:978](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L978) · [hiredis.h:330](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L330)
+Source: [hiredis.c:978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-978) · [hiredis.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-330) · [LMX adapter: db.lm2:19845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19845)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisBufferRead](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L330)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:330 (hiredis: redisBufferRead)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-330) · [LMX adapter: db.lm2:19845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19845)
 
 
 <a id="method-capi_a52bcefafbc2c14e"></a>
@@ -2585,7 +2585,7 @@ int redisBufferWrite ( redisContext * c , int * done )
 
 **Native result:** `int`.
 
-**Call shape [`redisBufferWrite`](../db.lm2#L18761):**
+**Call shape [`redisBufferWrite`](../db.lm2#L18402):**
 
 ```lm2
 db\redis\hiredis\redisBufferWrite(input_c input_done)
@@ -2617,9 +2617,9 @@ c->funcs->write function.
 
 **C implementation:** [hiredis.c:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1011)
 
-Source: [hiredis.c:1002](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L1002) · [hiredis.h:331](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L331) · [hiredis.c:1002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.c#L1002)
+Source: [hiredis.c:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1002) · [hiredis.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-331) · [LMX adapter: db.lm2:18394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18394) · [hiredis.c:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1002)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisBufferWrite](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L331)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:331 (hiredis: redisBufferWrite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-331) · [LMX adapter: db.lm2:18394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18394)
 
 
 <a id="method-capi_5f8b85a8c33b2c87"></a>
@@ -2640,7 +2640,7 @@ int redisCheckConnectDone ( redisContext * c , int * completed )
 
 **Native result:** `int`.
 
-**Call shape [`redisCheckConnectDone`](../db.lm2#L18749):**
+**Call shape [`redisCheckConnectDone`](../db.lm2#L18390):**
 
 ```lm2
 db\redis\hiredis\redisCheckConnectDone(input_c input_completed)
@@ -2648,7 +2648,7 @@ db\redis\hiredis\redisCheckConnectDone(input_c input_completed)
 
 **C implementation:** [net.c:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-375)
 
-Source: [net.h:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L52)
+Source: [net.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-52) · [LMX adapter: db.lm2:18383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18383)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -2670,7 +2670,7 @@ int redisCheckSocketError ( redisContext * c )
 
 **Native result:** `int`.
 
-**Call shape [`redisCheckSocketError`](../db.lm2#L20199):**
+**Call shape [`redisCheckSocketError`](../db.lm2#L19857):**
 
 ```lm2
 db\redis\hiredis\redisCheckSocketError(input_c)
@@ -2678,7 +2678,7 @@ db\redis\hiredis\redisCheckSocketError(input_c)
 
 **C implementation:** [net.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-433)
 
-Source: [net.h:44](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L44)
+Source: [net.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-44) · [LMX adapter: db.lm2:19845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19845)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -2691,7 +2691,7 @@ Source: [net.h:44](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
-| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `format` | `const: @char` | Format string describing the conversion of values to or from text. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -2728,9 +2728,9 @@ Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:
 
 **C implementation:** [hiredis.c:1217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1217)
 
-Source: [hiredis.h:356](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L356) · [example.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L91)
+Source: [hiredis.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-356) · [LMX description: databases_hiredis.lmx:343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-343) · [example.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-91)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L356)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:356 (hiredis: redisCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-356) · [LMX description: databases_hiredis.lmx:343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-343)
 
 
 <a id="method-capi_b917bba49abc7171"></a>
@@ -2742,8 +2742,8 @@ Source: [hiredis.h:356](https://github.com/redis/hiredis/blob/644e39907c7722a992
 |---|---|---|
 | `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
 | `argc` | `int` | Number of arguments in the Redis command vector, including the command name. † |
-| `argv` | `const_char_ptr_ptr` | Redis command argument byte strings in protocol order, beginning with the command name. † |
-| `argvlen` | `const_size_t_ptr` | Length or extent of the data referenced by `argv`. † |
+| `argv` | `const: @@char` | Redis command argument byte strings in protocol order, beginning with the command name. † |
+| `argvlen` | `const: @size_t` | Length or extent of the data referenced by `argv`. † |
 
 **LMX result type:** `@`.
 
@@ -2773,7 +2773,7 @@ if (reply->type == REDIS_REPLY_INTEGER) {
 
 Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:6379. Example license — BSD-3-Clause.
 
-**Call shape [`redisCommandArgv`](../db.lm2#L18723):**
+**Call shape [`redisCommandArgv`](../db.lm2#L18364):**
 
 ```lm2
 db\redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
@@ -2781,9 +2781,9 @@ db\redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
 
 **C implementation:** [hiredis.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1225)
 
-Source: [hiredis.h:357](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L357) · [example.c:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L36)
+Source: [hiredis.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-357) · [LMX adapter: db.lm2:18353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18353) · [example.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-36)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisCommandArgv](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L357)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:357 (hiredis: redisCommandArgv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-357) · [LMX adapter: db.lm2:18353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18353)
 
 
 <a id="method-capi_0f369f836396b201"></a>
@@ -2795,7 +2795,7 @@ Connect to a Redis instance. On error the field error in the returned context wi
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const_char_ptr` | Host name or network address of the peer. † |
+| `ip` | `const: @char` | Host name or network address of the peer. † |
 | `port` | `int` | Network port number for the endpoint. † |
 
 **LMX result type:** `@redisContext`.
@@ -2806,7 +2806,7 @@ redisContext * redisConnect ( const char * ip , int port )
 
 **Native result:** `redisContext *`.
 
-**Call shape [`redisConnect`](../db.lm2#L17902):**
+**Call shape [`redisConnect`](../db.lm2#L17527):**
 
 ```lm2
 db\redis\hiredis\redisConnect(input_ip input_port)
@@ -2814,9 +2814,9 @@ db\redis\hiredis\redisConnect(input_ip input_port)
 
 **C implementation:** [hiredis.c:885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-885)
 
-Source: [hiredis.c:882](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L882) · [hiredis.h:300](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L300)
+Source: [hiredis.c:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-882) · [hiredis.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-300) · [LMX adapter: db.lm2:17518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17518)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnect](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L300)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:300 (hiredis: redisConnect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-300) · [LMX adapter: db.lm2:17518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17518)
 
 
 <a id="method-capi_8056b9b91dddc767"></a>
@@ -2826,9 +2826,9 @@ Source: [hiredis.c:882](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const_char_ptr` | Host name or network address of the peer. † |
+| `ip` | `const: @char` | Host name or network address of the peer. † |
 | `port` | `int` | Network port number for the endpoint. † |
-| `source_addr` | `const_char_ptr` | Local source address to bind before connecting to Redis. † |
+| `source_addr` | `const: @char` | Local source address to bind before connecting to Redis. † |
 
 **LMX result type:** `@redisContext`.
 
@@ -2838,7 +2838,7 @@ redisContext * redisConnectBindNonBlock ( const char * ip , int port , const cha
 
 **Native result:** `redisContext *`.
 
-**Call shape [`redisConnectBindNonBlock`](../db.lm2#L17942):**
+**Call shape [`redisConnectBindNonBlock`](../db.lm2#L17567):**
 
 ```lm2
 db\redis\hiredis\redisConnectBindNonBlock(input_ip input_port input_source_addr)
@@ -2846,9 +2846,9 @@ db\redis\hiredis\redisConnectBindNonBlock(input_ip input_port input_source_addr)
 
 **C implementation:** [hiredis.c:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-905)
 
-Source: [hiredis.h:303](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L303)
+Source: [hiredis.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-303) · [LMX adapter: db.lm2:17558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17558)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectBindNonBlock](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L303)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:303 (hiredis: redisConnectBindNonBlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-303) · [LMX adapter: db.lm2:17558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17558)
 
 
 <a id="method-capi_99d77ffa2485b14b"></a>
@@ -2858,9 +2858,9 @@ Source: [hiredis.h:303](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const_char_ptr` | Host name or network address of the peer. † |
+| `ip` | `const: @char` | Host name or network address of the peer. † |
 | `port` | `int` | Network port number for the endpoint. † |
-| `source_addr` | `const_char_ptr` | Local source address to bind before connecting to Redis. † |
+| `source_addr` | `const: @char` | Local source address to bind before connecting to Redis. † |
 
 **LMX result type:** `@redisContext`.
 
@@ -2870,7 +2870,7 @@ redisContext * redisConnectBindNonBlockWithReuse ( const char * ip , int port , 
 
 **Native result:** `redisContext *`.
 
-**Call shape [`redisConnectBindNonBlockWithReuse`](../db.lm2#L17949):**
+**Call shape [`redisConnectBindNonBlockWithReuse`](../db.lm2#L17574):**
 
 ```lm2
 db\redis\hiredis\redisConnectBindNonBlockWithReuse(input_ip input_port input_source_addr)
@@ -2878,9 +2878,9 @@ db\redis\hiredis\redisConnectBindNonBlockWithReuse(input_ip input_port input_sou
 
 **C implementation:** [hiredis.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-914)
 
-Source: [hiredis.h:305](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L305)
+Source: [hiredis.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-305) · [LMX adapter: db.lm2:17558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17558)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectBindNonBlockWithReuse](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L305)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:305 (hiredis: redisConnectBindNonBlockWithReuse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-305) · [LMX adapter: db.lm2:17558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17558)
 
 
 <a id="method-capi_94582831454d18d9"></a>
@@ -2900,7 +2900,7 @@ redisContext * redisConnectFd ( redisFD fd )
 
 **Native result:** `redisContext *`.
 
-**Call shape [`redisConnectFd`](../db.lm2#L19600):**
+**Call shape [`redisConnectFd`](../db.lm2#L19243):**
 
 ```lm2
 db\redis\hiredis\redisConnectFd(input_fd)
@@ -2908,9 +2908,9 @@ db\redis\hiredis\redisConnectFd(input_fd)
 
 **C implementation:** [hiredis.c:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-943)
 
-Source: [hiredis.h:310](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L310)
+Source: [hiredis.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-310) · [LMX adapter: db.lm2:19238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19238)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectFd](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L310)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:310 (hiredis: redisConnectFd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-310) · [LMX adapter: db.lm2:19238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19238)
 
 
 <a id="method-capi_2df90ea392573b13"></a>
@@ -2920,7 +2920,7 @@ Source: [hiredis.h:310](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const_char_ptr` | Host name or network address of the peer. † |
+| `ip` | `const: @char` | Host name or network address of the peer. † |
 | `port` | `int` | Network port number for the endpoint. † |
 
 **LMX result type:** `@redisContext`.
@@ -2931,7 +2931,7 @@ redisContext * redisConnectNonBlock ( const char * ip , int port )
 
 **Native result:** `redisContext *`.
 
-**Call shape [`redisConnectNonBlock`](../db.lm2#L17908):**
+**Call shape [`redisConnectNonBlock`](../db.lm2#L17533):**
 
 ```lm2
 db\redis\hiredis\redisConnectNonBlock(input_ip input_port)
@@ -2939,9 +2939,9 @@ db\redis\hiredis\redisConnectNonBlock(input_ip input_port)
 
 **C implementation:** [hiredis.c:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-898)
 
-Source: [hiredis.h:302](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L302)
+Source: [hiredis.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-302) · [LMX adapter: db.lm2:17518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17518)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectNonBlock](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L302)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:302 (hiredis: redisConnectNonBlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-302) · [LMX adapter: db.lm2:17518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17518)
 
 
 <a id="method-capi_7eb0d7c9a7b51076"></a>
@@ -2951,7 +2951,7 @@ Source: [hiredis.h:302](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `path` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `@redisContext`.
 
@@ -2961,7 +2961,7 @@ redisContext * redisConnectUnix ( const char * path )
 
 **Native result:** `redisContext *`.
 
-**Call shape [`redisConnectUnix`](../db.lm2#L17276):**
+**Call shape [`redisConnectUnix`](../db.lm2#L16945):**
 
 ```lm2
 db\redis\hiredis\redisConnectUnix(input_path)
@@ -2969,9 +2969,9 @@ db\redis\hiredis\redisConnectUnix(input_path)
 
 **C implementation:** [hiredis.c:923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-923)
 
-Source: [hiredis.h:307](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L307)
+Source: [hiredis.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-307) · [LMX adapter: db.lm2:16940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16940)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectUnix](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L307)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:307 (hiredis: redisConnectUnix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-307) · [LMX adapter: db.lm2:16940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16940)
 
 
 <a id="method-capi_9e08f133778f5b47"></a>
@@ -2981,7 +2981,7 @@ Source: [hiredis.h:307](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `path` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `@redisContext`.
 
@@ -2991,7 +2991,7 @@ redisContext * redisConnectUnixNonBlock ( const char * path )
 
 **Native result:** `redisContext *`.
 
-**Call shape [`redisConnectUnixNonBlock`](../db.lm2#L17281):**
+**Call shape [`redisConnectUnixNonBlock`](../db.lm2#L16950):**
 
 ```lm2
 db\redis\hiredis\redisConnectUnixNonBlock(input_path)
@@ -2999,9 +2999,9 @@ db\redis\hiredis\redisConnectUnixNonBlock(input_path)
 
 **C implementation:** [hiredis.c:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-936)
 
-Source: [hiredis.h:309](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L309)
+Source: [hiredis.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-309) · [LMX adapter: db.lm2:16940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16940)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectUnixNonBlock](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L309)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:309 (hiredis: redisConnectUnixNonBlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-309) · [LMX adapter: db.lm2:16940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16940)
 
 
 <a id="method-capi_3b8a2746a2ea4b2f"></a>
@@ -3011,8 +3011,8 @@ Source: [hiredis.h:309](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `tv` | `const_struct_timeval` | Timeout interval represented as seconds plus microseconds for the Redis connection/event timer. † |
+| `path` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
+| `tv` | `const: struct_timeval` | Timeout interval represented as seconds plus microseconds for the Redis connection/event timer. † |
 
 **LMX result type:** `@redisContext`.
 
@@ -3042,7 +3042,7 @@ if (c == NULL || c->err) {
 
 Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:6379. Example license — BSD-3-Clause.
 
-**Call shape [`redisConnectUnixWithTimeout`](../db.lm2#L17877):**
+**Call shape [`redisConnectUnixWithTimeout`](../db.lm2#L17502):**
 
 ```lm2
 db\redis\hiredis\redisConnectUnixWithTimeout(input_path input_tv)
@@ -3050,9 +3050,9 @@ db\redis\hiredis\redisConnectUnixWithTimeout(input_path input_tv)
 
 **C implementation:** [hiredis.c:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-929)
 
-Source: [hiredis.h:308](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L308) · [example.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L76)
+Source: [hiredis.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-308) · [LMX adapter: db.lm2:17494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17494) · [example.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-76)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectUnixWithTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L308)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:308 (hiredis: redisConnectUnixWithTimeout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-308) · [LMX adapter: db.lm2:17494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17494)
 
 
 <a id="method-capi_56cc03626d7bd5c0"></a>
@@ -3062,7 +3062,7 @@ Source: [hiredis.h:308](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `@const_redisOptions` | Redis connection options: endpoint, connection flags, timeout and callback-related settings. † |
+| `options` | `const: @redisOptions` | Redis connection options: endpoint, connection flags, timeout and callback-related settings. † |
 
 **LMX result type:** `@redisContext`.
 
@@ -3092,7 +3092,7 @@ enableClientTracking(c);
 
 Use an isolated Redis 6 or later instance with RESP3 and no required TLS or authentication. This example changes `key:*` entries. Example license — BSD-3-Clause.
 
-**Call shape [`redisConnectWithOptions`](../db.lm2#L20063):**
+**Call shape [`redisConnectWithOptions`](../db.lm2#L19721):**
 
 ```lm2
 db\redis\hiredis\redisConnectWithOptions(input_options)
@@ -3100,9 +3100,9 @@ db\redis\hiredis\redisConnectWithOptions(input_options)
 
 **C implementation:** [hiredis.c:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-815)
 
-Source: [hiredis.h:299](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L299) · [example-push.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-push.c#L130)
+Source: [hiredis.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-299) · [LMX adapter: db.lm2:19715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19715) · [example-push.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-push.c&lang=en#line-130)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectWithOptions](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L299)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:299 (hiredis: redisConnectWithOptions)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-299) · [LMX adapter: db.lm2:19715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19715)
 
 
 <a id="method-capi_13bae3d6d987b06a"></a>
@@ -3112,9 +3112,9 @@ Source: [hiredis.h:299](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `const_char_ptr` | Host name or network address of the peer. † |
+| `ip` | `const: @char` | Host name or network address of the peer. † |
 | `port` | `int` | Network port number for the endpoint. † |
-| `tv` | `const_struct_timeval` | Timeout interval represented as seconds plus microseconds for the Redis connection/event timer. † |
+| `tv` | `const: struct_timeval` | Timeout interval represented as seconds plus microseconds for the Redis connection/event timer. † |
 
 **LMX result type:** `@redisContext`.
 
@@ -3144,7 +3144,7 @@ if (c == NULL || c->err) {
 
 Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:6379. Example license — BSD-3-Clause.
 
-**Call shape [`redisConnectWithTimeout`](../db.lm2#L17983):**
+**Call shape [`redisConnectWithTimeout`](../db.lm2#L17609):**
 
 ```lm2
 db\redis\hiredis\redisConnectWithTimeout(input_ip input_port input_tv)
@@ -3152,9 +3152,9 @@ db\redis\hiredis\redisConnectWithTimeout(input_ip input_port input_tv)
 
 **C implementation:** [hiredis.c:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-891)
 
-Source: [hiredis.h:301](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L301) · [example.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L78)
+Source: [hiredis.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-301) · [LMX adapter: db.lm2:17599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17599) · [example.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-78)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisConnectWithTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L301)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:301 (hiredis: redisConnectWithTimeout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-301) · [LMX adapter: db.lm2:17599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17599)
 
 
 <a id="method-capi_2d3ce92b3f6ff183"></a>
@@ -3165,10 +3165,10 @@ Source: [hiredis.h:301](https://github.com/redis/hiredis/blob/644e39907c7722a992
 | Name | LMX type | Meaning |
 |---|---|---|
 | `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
-| `addr` | `const_char_ptr` | Redis server host/address to connect to. † |
+| `addr` | `const: @char` | Redis server host/address to connect to. † |
 | `port` | `int` | Network port number for the endpoint. † |
-| `timeout` | `@const_struct_timeval` | Maximum connection-establishment wait as a timeval interval. † |
-| `source_addr` | `const_char_ptr` | Local source address to bind before connecting to Redis. † |
+| `timeout` | `const: @struct_timeval` | Maximum connection-establishment wait as a timeval interval. † |
+| `source_addr` | `const: @char` | Local source address to bind before connecting to Redis. † |
 
 **LMX result type:** `int`.
 
@@ -3178,7 +3178,7 @@ int redisContextConnectBindTcp ( redisContext * c , const char * addr , int port
 
 **Native result:** `int`.
 
-**Call shape [`redisContextConnectBindTcp`](../db.lm2#L18593):**
+**Call shape [`redisContextConnectBindTcp`](../db.lm2#L18232):**
 
 ```lm2
 db\redis\hiredis\redisContextConnectBindTcp(input_c input_addr input_port input_timeout input_source_addr)
@@ -3186,7 +3186,7 @@ db\redis\hiredis\redisContextConnectBindTcp(input_c input_addr input_port input_
 
 **C implementation:** [net.c:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-701)
 
-Source: [net.h:47](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L47)
+Source: [net.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-47) · [LMX adapter: db.lm2:18219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18219)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -3199,9 +3199,9 @@ Source: [net.h:47](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
-| `addr` | `const_char_ptr` | Redis server host/address to connect to. † |
+| `addr` | `const: @char` | Redis server host/address to connect to. † |
 | `port` | `int` | Network port number for the endpoint. † |
-| `timeout` | `@const_struct_timeval` | Maximum connection-establishment wait as a timeval interval. † |
+| `timeout` | `const: @struct_timeval` | Maximum connection-establishment wait as a timeval interval. † |
 
 **LMX result type:** `int`.
 
@@ -3211,7 +3211,7 @@ int redisContextConnectTcp ( redisContext * c , const char * addr , int port , c
 
 **Native result:** `int`.
 
-**Call shape [`redisContextConnectTcp`](../db.lm2#L18575):**
+**Call shape [`redisContextConnectTcp`](../db.lm2#L18214):**
 
 ```lm2
 db\redis\hiredis\redisContextConnectTcp(input_c input_addr input_port input_timeout)
@@ -3219,7 +3219,7 @@ db\redis\hiredis\redisContextConnectTcp(input_c input_addr input_port input_time
 
 **C implementation:** [net.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-696)
 
-Source: [net.h:46](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L46)
+Source: [net.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-46) · [LMX adapter: db.lm2:18203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18203)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -3232,8 +3232,8 @@ Source: [net.h:46](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
-| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `timeout` | `@const_struct_timeval` | Maximum connection-establishment wait as a timeval interval. † |
+| `path` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
+| `timeout` | `const: @struct_timeval` | Maximum connection-establishment wait as a timeval interval. † |
 
 **LMX result type:** `int`.
 
@@ -3243,7 +3243,7 @@ int redisContextConnectUnix ( redisContext * c , const char * path , const struc
 
 **Native result:** `int`.
 
-**Call shape [`redisContextConnectUnix`](../db.lm2#L18607):**
+**Call shape [`redisContextConnectUnix`](../db.lm2#L18246):**
 
 ```lm2
 db\redis\hiredis\redisContextConnectUnix(input_c input_path input_timeout)
@@ -3251,7 +3251,7 @@ db\redis\hiredis\redisContextConnectUnix(input_c input_path input_timeout)
 
 **C implementation:** [net.c:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-707)
 
-Source: [net.h:50](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L50)
+Source: [net.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-50) · [LMX adapter: db.lm2:18237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18237)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -3274,7 +3274,7 @@ int redisContextSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
 
 **Native result:** `int`.
 
-**Call shape [`redisContextSetTcpUserTimeout`](../db.lm2#L18834):**
+**Call shape [`redisContextSetTcpUserTimeout`](../db.lm2#L18476):**
 
 ```lm2
 db\redis\hiredis\redisContextSetTcpUserTimeout(input_c input_timeout)
@@ -3282,7 +3282,7 @@ db\redis\hiredis\redisContextSetTcpUserTimeout(input_c input_timeout)
 
 **C implementation:** [net.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-265)
 
-Source: [net.h:55](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L55)
+Source: [net.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-55) · [LMX adapter: db.lm2:18469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18469)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -3295,7 +3295,7 @@ Source: [net.h:55](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e5
 | Name | LMX type | Meaning |
 |---|---|---|
 | `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
-| `tv` | `const_struct_timeval` | Timeout interval represented as seconds plus microseconds for the Redis connection/event timer. † |
+| `tv` | `const: struct_timeval` | Timeout interval represented as seconds plus microseconds for the Redis connection/event timer. † |
 
 **LMX result type:** `int`.
 
@@ -3305,7 +3305,7 @@ int redisContextSetTimeout ( redisContext * c , const struct timeval tv )
 
 **Native result:** `int`.
 
-**Call shape [`redisContextSetTimeout`](../db.lm2#L18667):**
+**Call shape [`redisContextSetTimeout`](../db.lm2#L18307):**
 
 ```lm2
 db\redis\hiredis\redisContextSetTimeout(input_c input_tv)
@@ -3313,7 +3313,7 @@ db\redis\hiredis\redisContextSetTimeout(input_c input_tv)
 
 **C implementation:** [net.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-455)
 
-Source: [net.h:45](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L45)
+Source: [net.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-45) · [LMX adapter: db.lm2:18299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18299)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -3327,11 +3327,11 @@ Helper function to initialize an OpenSSL context that can be used to initiate SS
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cacert_filename` | `const_char_ptr` | Certificate-authority certificate file used to verify the Redis TLS peer. † |
-| `capath` | `const_char_ptr` | Directory containing trusted certificate-authority certificates. † |
-| `cert_filename` | `const_char_ptr` | Client certificate file used for Redis TLS authentication. † |
-| `private_key_filename` | `const_char_ptr` | Private-key file corresponding to the client TLS certificate. † |
-| `server_name` | `const_char_ptr` | TLS server name used for certificate validation and server-name indication. † |
+| `cacert_filename` | `const: @char` | Certificate-authority certificate file used to verify the Redis TLS peer. † |
+| `capath` | `const: @char` | Directory containing trusted certificate-authority certificates. † |
+| `cert_filename` | `const: @char` | Client certificate file used for Redis TLS authentication. † |
+| `private_key_filename` | `const: @char` | Private-key file corresponding to the client TLS certificate. † |
+| `server_name` | `const: @char` | TLS server name used for certificate validation and server-name indication. † |
 | `error` | `@redisSSLContextError` | Receives the reason TLS-context creation failed. † |
 
 **LMX result type:** `@redisSSLContext`.
@@ -3342,7 +3342,7 @@ redisSSLContext * redisCreateSSLContext ( const char * cacert_filename , const c
 
 **Native result:** `redisSSLContext *`.
 
-**Call shape [`redisCreateSSLContext`](../db.lm2#L17772):**
+**Call shape [`redisCreateSSLContext`](../db.lm2#L17395):**
 
 ```lm2
 db\redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_cert_filename input_private_key_filename input_server_name input_error)
@@ -3375,7 +3375,7 @@ redisSSLContext helper context initialization.
 
 **C implementation:** [ssl.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-251)
 
-Source: [ssl.c:247](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ssl.c#L247) · [hiredis_ssl.h:117](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L117) · [hiredis_ssl.h:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L140) · [ssl.c:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/ssl.c#L247) · [hiredis_ssl.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis_ssl.h#L117)
+Source: [ssl.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-247) · [hiredis_ssl.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-117) · [LMX adapter: db.lm2:17379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17379) · [hiredis_ssl.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-140) · [LMX adapter: db.lm2:17379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17379) · [ssl.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-247) · [hiredis_ssl.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-117) · [LMX adapter: db.lm2:17379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17379)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -3400,7 +3400,7 @@ redisSSLContext * redisCreateSSLContextWithOptions ( redisSSLOptions * options ,
 
 **Native result:** `redisSSLContext *`.
 
-**Call shape [`redisCreateSSLContextWithOptions`](../db.lm2#L18881):**
+**Call shape [`redisCreateSSLContextWithOptions`](../db.lm2#L18524):**
 
 ```lm2
 db\redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
@@ -3418,7 +3418,7 @@ If error is non-null, it will be populated in case the context creation fails
 
 **C implementation:** [ssl.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-312)
 
-Source: [hiredis_ssl.h:144](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L144) · [hiredis_ssl.h:153](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L153) · [hiredis_ssl.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis_ssl.h#L144)
+Source: [hiredis_ssl.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-144) · [LMX adapter: db.lm2:18514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18514) · [hiredis_ssl.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-153) · [LMX adapter: db.lm2:18514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18514) · [hiredis_ssl.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-144) · [LMX adapter: db.lm2:18514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18514)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -3442,7 +3442,7 @@ int redisEnableKeepAlive ( redisContext * c )
 
 **Native result:** `int`.
 
-**Call shape [`redisEnableKeepAlive`](../db.lm2#L20205):**
+**Call shape [`redisEnableKeepAlive`](../db.lm2#L19863):**
 
 ```lm2
 db\redis\hiredis\redisEnableKeepAlive(input_c)
@@ -3450,9 +3450,9 @@ db\redis\hiredis\redisEnableKeepAlive(input_c)
 
 **C implementation:** [hiredis.c:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-962)
 
-Source: [hiredis.c:961](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L961) · [hiredis.h:325](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L325)
+Source: [hiredis.c:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-961) · [hiredis.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-325) · [LMX adapter: db.lm2:19845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19845)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisEnableKeepAlive](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L325)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:325 (hiredis: redisEnableKeepAlive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-325) · [LMX adapter: db.lm2:19845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19845)
 
 
 <a id="method-capi_7f76854790dd2ded"></a>
@@ -3473,7 +3473,7 @@ int redisEnableKeepAliveWithInterval ( redisContext * c , int interval )
 
 **Native result:** `int`.
 
-**Call shape [`redisEnableKeepAliveWithInterval`](../db.lm2#L18686):**
+**Call shape [`redisEnableKeepAliveWithInterval`](../db.lm2#L18327):**
 
 ```lm2
 db\redis\hiredis\redisEnableKeepAliveWithInterval(input_c input_interval)
@@ -3481,9 +3481,9 @@ db\redis\hiredis\redisEnableKeepAliveWithInterval(input_c input_interval)
 
 **C implementation:** [hiredis.c:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-957)
 
-Source: [hiredis.h:326](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L326)
+Source: [hiredis.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-326) · [LMX adapter: db.lm2:18320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18320)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisEnableKeepAliveWithInterval](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L326)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:326 (hiredis: redisEnableKeepAliveWithInterval)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-326) · [LMX adapter: db.lm2:18320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18320)
 
 
 <a id="method-capi_2d3cb82f2fc80432"></a>
@@ -3494,7 +3494,7 @@ Source: [hiredis.h:326](https://github.com/redis/hiredis/blob/644e39907c7722a992
 | Name | LMX type | Meaning |
 |---|---|---|
 | `target` | `@@char` | Receives the newly formatted Redis protocol command buffer. † |
-| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `format` | `const: @char` | Format string describing the conversion of values to or from text. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -3511,9 +3511,9 @@ int redisFormatCommand ( char * * target , const char * format , ... )
 
 **C implementation:** [hiredis.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-572)
 
-Source: [hiredis.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L141)
+Source: [hiredis.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-141) · [LMX description: databases_hiredis.lmx:367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-367)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisFormatCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L141)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:141 (hiredis: redisFormatCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-141) · [LMX description: databases_hiredis.lmx:367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-367)
 
 
 <a id="method-capi_b605fa0d5546549d"></a>
@@ -3527,8 +3527,8 @@ Format a command according to the Redis protocol. This function takes the number
 |---|---|---|
 | `target` | `@@char` | Receives the newly formatted Redis protocol command buffer. † |
 | `argc` | `int` | Number of arguments in the Redis command vector, including the command name. † |
-| `argv` | `const_char_ptr_ptr` | Redis command argument byte strings in protocol order, beginning with the command name. † |
-| `argvlen` | `const_size_t_ptr` | Length or extent of the data referenced by `argv`. † |
+| `argv` | `const: @@char` | Redis command argument byte strings in protocol order, beginning with the command name. † |
+| `argvlen` | `const: @size_t` | Length or extent of the data referenced by `argv`. † |
 
 **LMX result type:** `longlong`.
 
@@ -3538,7 +3538,7 @@ long long redisFormatCommandArgv ( char * * target , int argc , const char * * a
 
 **Native result:** `long long`.
 
-**Call shape [`redisFormatCommandArgv`](../db.lm2#L18915):**
+**Call shape [`redisFormatCommandArgv`](../db.lm2#L18558):**
 
 ```lm2
 db\redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input_argvlen)
@@ -3546,9 +3546,9 @@ db\redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input
 
 **C implementation:** [hiredis.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-649)
 
-Source: [hiredis.c:644](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L644) · [hiredis.h:142](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L142) · [hiredis.c:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.c#L644)
+Source: [hiredis.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-644) · [hiredis.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-142) · [LMX adapter: db.lm2:18544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18544) · [hiredis.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-644)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisFormatCommandArgv](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L142)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:142 (hiredis: redisFormatCommandArgv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-142) · [LMX adapter: db.lm2:18544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18544)
 
 
 <a id="method-capi_4a84191e1a0e863d"></a>
@@ -3562,8 +3562,8 @@ Format a command according to the Redis protocol using an sds string and sdscatf
 |---|---|---|
 | `target` | `@sds` | Redis dynamic string containing character data and a stored length. † |
 | `argc` | `int` | Number of arguments in the Redis command vector, including the command name. † |
-| `argv` | `const_char_ptr_ptr` | Redis command argument byte strings in protocol order, beginning with the command name. † |
-| `argvlen` | `const_size_t_ptr` | Length or extent of the data referenced by `argv`. † |
+| `argv` | `const: @@char` | Redis command argument byte strings in protocol order, beginning with the command name. † |
+| `argvlen` | `const: @size_t` | Length or extent of the data referenced by `argv`. † |
 
 **LMX result type:** `longlong`.
 
@@ -3573,7 +3573,7 @@ long long redisFormatSdsCommandArgv ( sds * target , int argc , const char * * a
 
 **Native result:** `long long`.
 
-**Call shape [`redisFormatSdsCommandArgv`](../db.lm2#L18991):**
+**Call shape [`redisFormatSdsCommandArgv`](../db.lm2#L18634):**
 
 ```lm2
 db\redis\hiredis\redisFormatSdsCommandArgv(input_target input_argc input_argv input_argvlen)
@@ -3581,9 +3581,9 @@ db\redis\hiredis\redisFormatSdsCommandArgv(input_target input_argc input_argv in
 
 **C implementation:** [hiredis.c:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-593)
 
-Source: [hiredis.c:587](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L587) · [hiredis.h:143](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L143) · [hiredis.c:587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.c#L587)
+Source: [hiredis.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-587) · [hiredis.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-143) · [LMX adapter: db.lm2:18620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18620) · [hiredis.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-587)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisFormatSdsCommandArgv](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L143)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:143 (hiredis: redisFormatSdsCommandArgv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-143) · [LMX adapter: db.lm2:18620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18620)
 
 
 <a id="method-capi_14aab942ef923835"></a>
@@ -3621,7 +3621,7 @@ if (c == NULL || c->err) {
 
 Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:6379. Example license — BSD-3-Clause.
 
-**Call shape [`redisFree`](../db.lm2#L20242):**
+**Call shape [`redisFree`](../db.lm2#L19900):**
 
 ```lm2
 db\redis\hiredis\redisFree(input_c)
@@ -3629,9 +3629,9 @@ db\redis\hiredis\redisFree(input_c)
 
 **C implementation:** [hiredis.c:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-737)
 
-Source: [hiredis.h:328](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L328) · [example.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L83)
+Source: [hiredis.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-328) · [LMX adapter: db.lm2:19896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19896) · [example.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-83)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisFree](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L328)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:328 (hiredis: redisFree)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-328) · [LMX adapter: db.lm2:19896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19896)
 
 
 <a id="method-capi_2f2e9b9f58f0ccdd"></a>
@@ -3649,7 +3649,7 @@ void redisFreeCommand ( char * cmd )
 
 **Native result:** `void`.
 
-**Call shape [`redisFreeCommand`](../db.lm2#L20043):**
+**Call shape [`redisFreeCommand`](../db.lm2#L19699):**
 
 ```lm2
 db\redis\hiredis\redisFreeCommand(input_cmd)
@@ -3657,9 +3657,9 @@ db\redis\hiredis\redisFreeCommand(input_cmd)
 
 **C implementation:** [hiredis.c:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-687)
 
-Source: [hiredis.h:144](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L144)
+Source: [hiredis.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-144) · [LMX adapter: db.lm2:19695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19695)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisFreeCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L144)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:144 (hiredis: redisFreeCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-144) · [LMX adapter: db.lm2:19695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19695)
 
 
 <a id="method-capi_a5f503659de112ca"></a>
@@ -3679,7 +3679,7 @@ redisFD redisFreeKeepFd ( redisContext * c )
 
 **Native result:** `redisFD`.
 
-**Call shape [`redisFreeKeepFd`](../db.lm2#L20234):**
+**Call shape [`redisFreeKeepFd`](../db.lm2#L19892):**
 
 ```lm2
 db\redis\hiredis\redisFreeKeepFd(input_c)
@@ -3687,9 +3687,9 @@ db\redis\hiredis\redisFreeKeepFd(input_c)
 
 **C implementation:** [hiredis.c:764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-764)
 
-Source: [hiredis.h:329](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L329)
+Source: [hiredis.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-329) · [LMX adapter: db.lm2:19887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19887)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisFreeKeepFd](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L329)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:329 (hiredis: redisFreeKeepFd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-329) · [LMX adapter: db.lm2:19887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19887)
 
 
 <a id="method-capi_fbc98851836ec6dd"></a>
@@ -3709,7 +3709,7 @@ void redisFreeSSLContext ( redisSSLContext * redis_ssl_ctx )
 
 **Native result:** `void`.
 
-**Call shape [`redisFreeSSLContext`](../db.lm2#L20295):**
+**Call shape [`redisFreeSSLContext`](../db.lm2#L19956):**
 
 ```lm2
 db\redis\hiredis\redisFreeSSLContext(input_redis_ssl_ctx)
@@ -3717,7 +3717,7 @@ db\redis\hiredis\redisFreeSSLContext(input_redis_ssl_ctx)
 
 **C implementation:** [ssl.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-228)
 
-Source: [hiredis_ssl.h:156](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L156) · [hiredis_ssl.h:159](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L159) · [hiredis_ssl.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis_ssl.h#L156)
+Source: [hiredis_ssl.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-156) · [LMX adapter: db.lm2:19950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19950) · [hiredis_ssl.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-159) · [LMX adapter: db.lm2:19950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19950) · [hiredis_ssl.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-156) · [LMX adapter: db.lm2:19950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19950)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -3737,7 +3737,7 @@ void redisFreeSdsCommand ( sds cmd )
 
 **Native result:** `void`.
 
-**Call shape [`redisFreeSdsCommand`](../db.lm2#L20357):**
+**Call shape [`redisFreeSdsCommand`](../db.lm2#L20019):**
 
 ```lm2
 db\redis\hiredis\redisFreeSdsCommand(input_cmd)
@@ -3758,9 +3758,9 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 **C implementation:** [hiredis.c:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-640)
 
-Source: [hiredis.h:145](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L145)
+Source: [hiredis.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-145) · [LMX adapter: db.lm2:20015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20015)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisFreeSdsCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L145)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:145 (hiredis: redisFreeSdsCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-145) · [LMX adapter: db.lm2:20015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20015)
 
 
 <a id="method-capi_f7ac7d2f306ce3e6"></a>
@@ -3783,7 +3783,7 @@ int redisGetReply ( redisContext * c , void * * reply )
 
 **Native result:** `int`.
 
-**Call shape [`redisGetReply`](../db.lm2#L18802):**
+**Call shape [`redisGetReply`](../db.lm2#L18444):**
 
 ```lm2
 db\redis\hiredis\redisGetReply(input_c input_reply)
@@ -3791,9 +3791,9 @@ db\redis\hiredis\redisGetReply(input_c input_reply)
 
 **C implementation:** [hiredis.c:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1073)
 
-Source: [hiredis.h:333](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L333) · [hiredis.h:337](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L337) · [hiredis.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.h#L333)
+Source: [hiredis.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-333) · [LMX adapter: db.lm2:18434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18434) · [hiredis.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-337) · [LMX adapter: db.lm2:18434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18434) · [hiredis.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-333) · [LMX adapter: db.lm2:18434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18434)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisGetReply](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L337)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:337 (hiredis: redisGetReply)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-337) · [LMX adapter: db.lm2:18434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18434)
 
 
 <a id="method-capi_fa0c23fefdb1d5e7"></a>
@@ -3816,7 +3816,7 @@ int redisGetReplyFromReader ( redisContext * c , void * * reply )
 
 **Native result:** `int`.
 
-**Call shape [`redisGetReplyFromReader`](../db.lm2#L18809):**
+**Call shape [`redisGetReplyFromReader`](../db.lm2#L18451):**
 
 ```lm2
 db\redis\hiredis\redisGetReplyFromReader(input_c input_reply)
@@ -3824,9 +3824,9 @@ db\redis\hiredis\redisGetReplyFromReader(input_c input_reply)
 
 **C implementation:** [hiredis.c:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1052)
 
-Source: [hiredis.c:1051](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L1051) · [hiredis.h:338](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L338) · [hiredis.c:1051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.c#L1051)
+Source: [hiredis.c:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1051) · [hiredis.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-338) · [LMX adapter: db.lm2:18434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18434) · [hiredis.c:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1051)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisGetReplyFromReader](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L338)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:338 (hiredis: redisGetReplyFromReader)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-338) · [LMX adapter: db.lm2:18434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18434)
 
 
 <a id="method-capi_5b6ff81e5e32a64c"></a>
@@ -3846,7 +3846,7 @@ int redisInitOpenSSL ( void )
 
 **Native result:** `int`.
 
-**Call shape [`redisInitOpenSSL`](../db.lm2#L19479):**
+**Call shape [`redisInitOpenSSL`](../db.lm2#L19122):**
 
 ```lm2
 db\redis\hiredis\redisInitOpenSSL()
@@ -3863,7 +3863,7 @@ elsewhere.
 
 **C implementation:** [ssl.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-188)
 
-Source: [hiredis_ssl.h:108](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L108) · [hiredis_ssl.h:115](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L115)
+Source: [hiredis_ssl.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-108) · [LMX adapter: db.lm2:19116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19116) · [hiredis_ssl.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-115) · [LMX adapter: db.lm2:19116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19116)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -3888,7 +3888,7 @@ int redisInitiateSSL ( redisContext * c , struct ssl_st * ssl )
 
 **Native result:** `int`.
 
-**Call shape [`redisInitiateSSL`](../db.lm2#L18822):**
+**Call shape [`redisInitiateSSL`](../db.lm2#L18464):**
 
 ```lm2
 db\redis\hiredis\redisInitiateSSL(input_c input_ssl)
@@ -3896,7 +3896,7 @@ db\redis\hiredis\redisInitiateSSL(input_c input_ssl)
 
 **C implementation:** [ssl.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-499)
 
-Source: [hiredis_ssl.h:171](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L171) · [hiredis_ssl.h:175](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L175) · [hiredis_ssl.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis_ssl.h#L171)
+Source: [hiredis_ssl.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-171) · [LMX adapter: db.lm2:18456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18456) · [hiredis_ssl.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-175) · [LMX adapter: db.lm2:18456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18456) · [hiredis_ssl.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-171) · [LMX adapter: db.lm2:18456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18456)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -3921,7 +3921,7 @@ int redisInitiateSSLWithContext ( redisContext * c , redisSSLContext * redis_ssl
 
 **Native result:** `int`.
 
-**Call shape [`redisInitiateSSLWithContext`](../db.lm2#L18787):**
+**Call shape [`redisInitiateSSLWithContext`](../db.lm2#L18429):**
 
 ```lm2
 db\redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
@@ -3941,7 +3941,7 @@ manage their own SSL objects.
 
 **C implementation:** [ssl.c:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-508)
 
-Source: [ssl.c:503](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ssl.c#L503) · [hiredis_ssl.h:161](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L161) · [hiredis_ssl.h:169](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L169) · [ssl.c:503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/ssl.c#L503) · [hiredis_ssl.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis_ssl.h#L161)
+Source: [ssl.c:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-503) · [hiredis_ssl.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-161) · [LMX adapter: db.lm2:18420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18420) · [hiredis_ssl.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-169) · [LMX adapter: db.lm2:18420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18420) · [ssl.c:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-503) · [hiredis_ssl.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-161) · [LMX adapter: db.lm2:18420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18420)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -3961,15 +3961,15 @@ static void redisIvykisAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisIvykisAddRead`](../db.lm2#L19766):**
+**Call shape [`redisIvykisAddRead`](../db.lm2#L19419):**
 
 ```lm2
 db\redis\hiredis\redisIvykisAddRead(input_privdata)
 ```
 
-**Implementation in header:** [ivykis.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-22)
+**Implementation in header:** [ivykis.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-22) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [ivykis.h:22](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L22)
+Source: [ivykis.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-22) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -3989,15 +3989,15 @@ static void redisIvykisAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisIvykisAddWrite`](../db.lm2#L19771):**
+**Call shape [`redisIvykisAddWrite`](../db.lm2#L19424):**
 
 ```lm2
 db\redis\hiredis\redisIvykisAddWrite(input_privdata)
 ```
 
-**Implementation in header:** [ivykis.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-32)
+**Implementation in header:** [ivykis.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-32) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [ivykis.h:32](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L32)
+Source: [ivykis.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-32) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4019,15 +4019,15 @@ static int redisIvykisAttach ( redisAsyncContext * ac )
 
 **Native result:** `int`.
 
-**Call shape [`redisIvykisAttach`](../db.lm2#L20122):**
+**Call shape [`redisIvykisAttach`](../db.lm2#L19780):**
 
 ```lm2
 db\redis\hiredis\redisIvykisAttach(input_ac)
 ```
 
-**Implementation in header:** [ivykis.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-49)
+**Implementation in header:** [ivykis.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-49) · [LMX adapter: db.lm2:19775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19775)
 
-Source: [ivykis.h:49](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L49)
+Source: [ivykis.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-49) · [LMX adapter: db.lm2:19775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19775)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4047,15 +4047,15 @@ static void redisIvykisCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisIvykisCleanup`](../db.lm2#L19776):**
+**Call shape [`redisIvykisCleanup`](../db.lm2#L19429):**
 
 ```lm2
 db\redis\hiredis\redisIvykisCleanup(input_privdata)
 ```
 
-**Implementation in header:** [ivykis.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-42)
+**Implementation in header:** [ivykis.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-42) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [ivykis.h:42](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L42)
+Source: [ivykis.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-42) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4075,15 +4075,15 @@ static void redisIvykisDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisIvykisDelRead`](../db.lm2#L19781):**
+**Call shape [`redisIvykisDelRead`](../db.lm2#L19434):**
 
 ```lm2
 db\redis\hiredis\redisIvykisDelRead(input_privdata)
 ```
 
-**Implementation in header:** [ivykis.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-27)
+**Implementation in header:** [ivykis.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-27) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [ivykis.h:27](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L27)
+Source: [ivykis.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-27) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4103,15 +4103,15 @@ static void redisIvykisDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisIvykisDelWrite`](../db.lm2#L19786):**
+**Call shape [`redisIvykisDelWrite`](../db.lm2#L19439):**
 
 ```lm2
 db\redis\hiredis\redisIvykisDelWrite(input_privdata)
 ```
 
-**Implementation in header:** [ivykis.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-37)
+**Implementation in header:** [ivykis.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-37) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [ivykis.h:37](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L37)
+Source: [ivykis.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-37) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4131,15 +4131,15 @@ static void redisIvykisReadEvent ( void * arg )
 
 **Native result:** `void`.
 
-**Call shape [`redisIvykisReadEvent`](../db.lm2#L19700):**
+**Call shape [`redisIvykisReadEvent`](../db.lm2#L19353):**
 
 ```lm2
 db\redis\hiredis\redisIvykisReadEvent(input_arg)
 ```
 
-**Implementation in header:** [ivykis.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-12)
+**Implementation in header:** [ivykis.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-12) · [LMX adapter: db.lm2:19349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19349)
 
-Source: [ivykis.h:12](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L12)
+Source: [ivykis.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-12) · [LMX adapter: db.lm2:19349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19349)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4159,15 +4159,15 @@ static void redisIvykisWriteEvent ( void * arg )
 
 **Native result:** `void`.
 
-**Call shape [`redisIvykisWriteEvent`](../db.lm2#L19705):**
+**Call shape [`redisIvykisWriteEvent`](../db.lm2#L19358):**
 
 ```lm2
 db\redis\hiredis\redisIvykisWriteEvent(input_arg)
 ```
 
-**Implementation in header:** [ivykis.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-17)
+**Implementation in header:** [ivykis.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-17) · [LMX adapter: db.lm2:19349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19349)
 
-Source: [ivykis.h:17](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/ivykis.h#L17)
+Source: [ivykis.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-17) · [LMX adapter: db.lm2:19349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19349)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4190,7 +4190,7 @@ int redisKeepAlive ( redisContext * c , int interval )
 
 **Native result:** `int`.
 
-**Call shape [`redisKeepAlive`](../db.lm2#L18692):**
+**Call shape [`redisKeepAlive`](../db.lm2#L18333):**
 
 ```lm2
 db\redis\hiredis\redisKeepAlive(input_c input_interval)
@@ -4198,7 +4198,7 @@ db\redis\hiredis\redisKeepAlive(input_c input_interval)
 
 **C implementation:** [net.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-201)
 
-Source: [net.h:51](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L51)
+Source: [net.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-51) · [LMX adapter: db.lm2:18320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18320)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4218,15 +4218,15 @@ static void redisLibevAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevAddRead`](../db.lm2#L19791):**
+**Call shape [`redisLibevAddRead`](../db.lm2#L19444):**
 
 ```lm2
 db\redis\hiredis\redisLibevAddRead(input_privdata)
 ```
 
-**Implementation in header:** [libev.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-67)
+**Implementation in header:** [libev.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-67) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [libev.h:67](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L67)
+Source: [libev.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-67) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4246,15 +4246,15 @@ static void redisLibevAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevAddWrite`](../db.lm2#L19796):**
+**Call shape [`redisLibevAddWrite`](../db.lm2#L19449):**
 
 ```lm2
 db\redis\hiredis\redisLibevAddWrite(input_privdata)
 ```
 
-**Implementation in header:** [libev.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-89)
+**Implementation in header:** [libev.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-89) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [libev.h:89](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L89)
+Source: [libev.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-89) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4276,7 +4276,7 @@ static int redisLibevAttach ( EV_P_ redisAsyncContext * ac )
 
 **Native result:** `int`.
 
-**Call shape [`redisLibevAttach`](../db.lm2#L20006):**
+**Call shape [`redisLibevAttach`](../db.lm2#L19660):**
 
 ```lm2
 db\redis\hiredis\redisLibevAttach(input_ac)
@@ -4294,9 +4294,9 @@ int: matches observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
-**Implementation in header:** [libev.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-151)
+**Implementation in header:** [libev.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-151) · [LMX adapter: db.lm2:19654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19654)
 
-Source: [libev.h:151](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L151)
+Source: [libev.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-151) · [LMX adapter: db.lm2:19654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19654)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4316,15 +4316,15 @@ static void redisLibevCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevCleanup`](../db.lm2#L19801):**
+**Call shape [`redisLibevCleanup`](../db.lm2#L19454):**
 
 ```lm2
 db\redis\hiredis\redisLibevCleanup(input_privdata)
 ```
 
-**Implementation in header:** [libev.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-119)
+**Implementation in header:** [libev.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-119) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [libev.h:119](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L119)
+Source: [libev.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-119) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4344,15 +4344,15 @@ static void redisLibevDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevDelRead`](../db.lm2#L19806):**
+**Call shape [`redisLibevDelRead`](../db.lm2#L19459):**
 
 ```lm2
 db\redis\hiredis\redisLibevDelRead(input_privdata)
 ```
 
-**Implementation in header:** [libev.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-78)
+**Implementation in header:** [libev.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-78) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [libev.h:78](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L78)
+Source: [libev.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-78) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4372,15 +4372,15 @@ static void redisLibevDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevDelWrite`](../db.lm2#L19811):**
+**Call shape [`redisLibevDelWrite`](../db.lm2#L19464):**
 
 ```lm2
 db\redis\hiredis\redisLibevDelWrite(input_privdata)
 ```
 
-**Implementation in header:** [libev.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-100)
+**Implementation in header:** [libev.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-100) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [libev.h:100](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L100)
+Source: [libev.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-100) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4401,15 +4401,15 @@ static void redisLibevReadEvent ( EV_P_ ev_io * watcher , int revents )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevReadEvent`](../db.lm2#L18079):**
+**Call shape [`redisLibevReadEvent`](../db.lm2#L17705):**
 
 ```lm2
 db\redis\hiredis\redisLibevReadEvent(input_watcher input_revents)
 ```
 
-**Implementation in header:** [libev.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-47)
+**Implementation in header:** [libev.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-47) · [LMX adapter: db.lm2:17699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17699)
 
-Source: [libev.h:47](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L47)
+Source: [libev.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-47) · [LMX adapter: db.lm2:17699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17699)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4430,15 +4430,15 @@ static void redisLibevSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevSetTimeout`](../db.lm2#L18185):**
+**Call shape [`redisLibevSetTimeout`](../db.lm2#L17816):**
 
 ```lm2
 db\redis\hiredis\redisLibevSetTimeout(input_privdata input_tv)
 ```
 
-**Implementation in header:** [libev.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-136)
+**Implementation in header:** [libev.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-136) · [LMX adapter: db.lm2:17809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17809)
 
-Source: [libev.h:136](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L136)
+Source: [libev.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-136) · [LMX adapter: db.lm2:17809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17809)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4458,15 +4458,15 @@ static void redisLibevStopTimer ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevStopTimer`](../db.lm2#L19816):**
+**Call shape [`redisLibevStopTimer`](../db.lm2#L19469):**
 
 ```lm2
 db\redis\hiredis\redisLibevStopTimer(input_privdata)
 ```
 
-**Implementation in header:** [libev.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-111)
+**Implementation in header:** [libev.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-111) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [libev.h:111](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L111)
+Source: [libev.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-111) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4487,15 +4487,15 @@ static void redisLibevTimeout ( EV_P_ ev_timer * timer , int revents )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevTimeout`](../db.lm2#L18096):**
+**Call shape [`redisLibevTimeout`](../db.lm2#L17722):**
 
 ```lm2
 db\redis\hiredis\redisLibevTimeout(input_timer input_revents)
 ```
 
-**Implementation in header:** [libev.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-127)
+**Implementation in header:** [libev.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-127) · [LMX adapter: db.lm2:17716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17716)
 
-Source: [libev.h:127](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L127)
+Source: [libev.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-127) · [LMX adapter: db.lm2:17716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17716)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4516,15 +4516,15 @@ static void redisLibevWriteEvent ( EV_P_ ev_io * watcher , int revents )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevWriteEvent`](../db.lm2#L18085):**
+**Call shape [`redisLibevWriteEvent`](../db.lm2#L17711):**
 
 ```lm2
 db\redis\hiredis\redisLibevWriteEvent(input_watcher input_revents)
 ```
 
-**Implementation in header:** [libev.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-57)
+**Implementation in header:** [libev.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-57) · [LMX adapter: db.lm2:17699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17699)
 
-Source: [libev.h:57](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libev.h#L57)
+Source: [libev.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-57) · [LMX adapter: db.lm2:17699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17699)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4544,15 +4544,15 @@ static void redisLibeventAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventAddRead`](../db.lm2#L19821):**
+**Call shape [`redisLibeventAddRead`](../db.lm2#L19474):**
 
 ```lm2
 db\redis\hiredis\redisLibeventAddRead(input_privdata)
 ```
 
-**Implementation in header:** [libevent.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-106)
+**Implementation in header:** [libevent.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-106) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [libevent.h:106](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L106)
+Source: [libevent.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-106) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4572,15 +4572,15 @@ static void redisLibeventAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventAddWrite`](../db.lm2#L19826):**
+**Call shape [`redisLibeventAddWrite`](../db.lm2#L19479):**
 
 ```lm2
 db\redis\hiredis\redisLibeventAddWrite(input_privdata)
 ```
 
-**Implementation in header:** [libevent.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-114)
+**Implementation in header:** [libevent.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-114) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [libevent.h:114](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L114)
+Source: [libevent.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-114) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4603,15 +4603,15 @@ static int redisLibeventAttach ( redisAsyncContext * ac , struct event_base * ba
 
 **Native result:** `int`.
 
-**Call shape [`redisLibeventAttach`](../db.lm2#L18523):**
+**Call shape [`redisLibeventAttach`](../db.lm2#L18161):**
 
 ```lm2
 db\redis\hiredis\redisLibeventAttach(input_ac input_base)
 ```
 
-**Implementation in header:** [libevent.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-146)
+**Implementation in header:** [libevent.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-146) · [LMX adapter: db.lm2:18154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18154)
 
-Source: [libevent.h:146](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L146)
+Source: [libevent.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-146) · [LMX adapter: db.lm2:18154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18154)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4631,15 +4631,15 @@ static void redisLibeventCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventCleanup`](../db.lm2#L19831):**
+**Call shape [`redisLibeventCleanup`](../db.lm2#L19484):**
 
 ```lm2
 db\redis\hiredis\redisLibeventCleanup(input_privdata)
 ```
 
-**Implementation in header:** [libevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-122)
+**Implementation in header:** [libevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-122) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [libevent.h:122](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L122)
+Source: [libevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-122) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4659,15 +4659,15 @@ static void redisLibeventDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventDelRead`](../db.lm2#L19836):**
+**Call shape [`redisLibeventDelRead`](../db.lm2#L19489):**
 
 ```lm2
 db\redis\hiredis\redisLibeventDelRead(input_privdata)
 ```
 
-**Implementation in header:** [libevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-110)
+**Implementation in header:** [libevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-110) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [libevent.h:110](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L110)
+Source: [libevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-110) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4687,15 +4687,15 @@ static void redisLibeventDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventDelWrite`](../db.lm2#L19841):**
+**Call shape [`redisLibeventDelWrite`](../db.lm2#L19494):**
 
 ```lm2
 db\redis\hiredis\redisLibeventDelWrite(input_privdata)
 ```
 
-**Implementation in header:** [libevent.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-118)
+**Implementation in header:** [libevent.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-118) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [libevent.h:118](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L118)
+Source: [libevent.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-118) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4715,15 +4715,15 @@ static void redisLibeventDestroy ( redisLibeventEvents * e )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventDestroy`](../db.lm2#L20256):**
+**Call shape [`redisLibeventDestroy`](../db.lm2#L19915):**
 
 ```lm2
 db\redis\hiredis\redisLibeventDestroy(input_e)
 ```
 
-**Implementation in header:** [libevent.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-49)
+**Implementation in header:** [libevent.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-49) · [LMX adapter: db.lm2:19910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19910)
 
-Source: [libevent.h:49](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L49)
+Source: [libevent.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-49) · [LMX adapter: db.lm2:19910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19910)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4745,15 +4745,15 @@ static void redisLibeventHandler ( evutil_socket_t fd , short event , void * arg
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventHandler`](../db.lm2#L18036):**
+**Call shape [`redisLibeventHandler`](../db.lm2#L17662):**
 
 ```lm2
 db\redis\hiredis\redisLibeventHandler(input_fd input_event input_arg)
 ```
 
-**Implementation in header:** [libevent.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-53)
+**Implementation in header:** [libevent.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-53) · [LMX adapter: db.lm2:17654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17654)
 
-Source: [libevent.h:53](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L53)
+Source: [libevent.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-53) · [LMX adapter: db.lm2:17654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17654)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4774,15 +4774,15 @@ static void redisLibeventSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventSetTimeout`](../db.lm2#L18191):**
+**Call shape [`redisLibeventSetTimeout`](../db.lm2#L17823):**
 
 ```lm2
 db\redis\hiredis\redisLibeventSetTimeout(input_privdata input_tv)
 ```
 
-**Implementation in header:** [libevent.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-138)
+**Implementation in header:** [libevent.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-138) · [LMX adapter: db.lm2:17809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17809)
 
-Source: [libevent.h:138](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L138)
+Source: [libevent.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-138) · [LMX adapter: db.lm2:17809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17809)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4804,15 +4804,15 @@ static void redisLibeventUpdate ( void * privdata , short flag , int isRemove )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventUpdate`](../db.lm2#L18146):**
+**Call shape [`redisLibeventUpdate`](../db.lm2#L17775):**
 
 ```lm2
 db\redis\hiredis\redisLibeventUpdate(input_privdata input_flag input_isRemove)
 ```
 
-**Implementation in header:** [libevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-82)
+**Implementation in header:** [libevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-82) · [LMX adapter: db.lm2:17767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17767)
 
-Source: [libevent.h:82](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libevent.h#L82)
+Source: [libevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-82) · [LMX adapter: db.lm2:17767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17767)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4832,15 +4832,15 @@ static void redisLibhvAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvAddRead`](../db.lm2#L19846):**
+**Call shape [`redisLibhvAddRead`](../db.lm2#L19499):**
 
 ```lm2
 db\redis\hiredis\redisLibhvAddRead(input_privdata)
 ```
 
-**Implementation in header:** [libhv.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-25)
+**Implementation in header:** [libhv.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-25) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [libhv.h:25](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L25)
+Source: [libhv.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-25) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4860,15 +4860,15 @@ static void redisLibhvAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvAddWrite`](../db.lm2#L19851):**
+**Call shape [`redisLibhvAddWrite`](../db.lm2#L19504):**
 
 ```lm2
 db\redis\hiredis\redisLibhvAddWrite(input_privdata)
 ```
 
-**Implementation in header:** [libhv.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-35)
+**Implementation in header:** [libhv.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-35) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [libhv.h:35](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L35)
+Source: [libhv.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-35) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4891,15 +4891,15 @@ static int redisLibhvAttach ( redisAsyncContext * ac , hloop_t * loop )
 
 **Native result:** `int`.
 
-**Call shape [`redisLibhvAttach`](../db.lm2#L18405):**
+**Call shape [`redisLibhvAttach`](../db.lm2#L18043):**
 
 ```lm2
 db\redis\hiredis\redisLibhvAttach(input_ac input_loop)
 ```
 
-**Implementation in header:** [libhv.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-87)
+**Implementation in header:** [libhv.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-87) · [LMX adapter: db.lm2:18036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18036)
 
-Source: [libhv.h:87](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L87)
+Source: [libhv.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-87) · [LMX adapter: db.lm2:18036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18036)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4919,15 +4919,15 @@ static void redisLibhvCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvCleanup`](../db.lm2#L19856):**
+**Call shape [`redisLibhvCleanup`](../db.lm2#L19509):**
 
 ```lm2
 db\redis\hiredis\redisLibhvCleanup(input_privdata)
 ```
 
-**Implementation in header:** [libhv.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-45)
+**Implementation in header:** [libhv.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-45) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [libhv.h:45](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L45)
+Source: [libhv.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-45) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4947,15 +4947,15 @@ static void redisLibhvDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvDelRead`](../db.lm2#L19861):**
+**Call shape [`redisLibhvDelRead`](../db.lm2#L19514):**
 
 ```lm2
 db\redis\hiredis\redisLibhvDelRead(input_privdata)
 ```
 
-**Implementation in header:** [libhv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-30)
+**Implementation in header:** [libhv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-30) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [libhv.h:30](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L30)
+Source: [libhv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-30) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -4975,15 +4975,15 @@ static void redisLibhvDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvDelWrite`](../db.lm2#L19866):**
+**Call shape [`redisLibhvDelWrite`](../db.lm2#L19519):**
 
 ```lm2
 db\redis\hiredis\redisLibhvDelWrite(input_privdata)
 ```
 
-**Implementation in header:** [libhv.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-40)
+**Implementation in header:** [libhv.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-40) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [libhv.h:40](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L40)
+Source: [libhv.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-40) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5003,15 +5003,15 @@ static void redisLibhvHandleEvents ( hio_t * io )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvHandleEvents`](../db.lm2#L20092):**
+**Call shape [`redisLibhvHandleEvents`](../db.lm2#L19750):**
 
 ```lm2
 db\redis\hiredis\redisLibhvHandleEvents(input_io)
 ```
 
-**Implementation in header:** [libhv.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-13)
+**Implementation in header:** [libhv.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-13) · [LMX adapter: db.lm2:19746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19746)
 
-Source: [libhv.h:13](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L13)
+Source: [libhv.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-13) · [LMX adapter: db.lm2:19746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19746)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5032,15 +5032,15 @@ static void redisLibhvSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvSetTimeout`](../db.lm2#L18197):**
+**Call shape [`redisLibhvSetTimeout`](../db.lm2#L17830):**
 
 ```lm2
 db\redis\hiredis\redisLibhvSetTimeout(input_privdata input_tv)
 ```
 
-**Implementation in header:** [libhv.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-62)
+**Implementation in header:** [libhv.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-62) · [LMX adapter: db.lm2:17809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17809)
 
-Source: [libhv.h:62](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L62)
+Source: [libhv.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-62) · [LMX adapter: db.lm2:17809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17809)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5060,15 +5060,15 @@ static void redisLibhvTimeout ( htimer_t * timer )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvTimeout`](../db.lm2#L20112):**
+**Call shape [`redisLibhvTimeout`](../db.lm2#L19770):**
 
 ```lm2
 db\redis\hiredis\redisLibhvTimeout(input_timer)
 ```
 
-**Implementation in header:** [libhv.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-57)
+**Implementation in header:** [libhv.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-57) · [LMX adapter: db.lm2:19766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19766)
 
-Source: [libhv.h:57](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libhv.h#L57)
+Source: [libhv.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-57) · [LMX adapter: db.lm2:19766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19766)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5088,15 +5088,15 @@ static void redisLibsdeventAddRead ( void * userdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibsdeventAddRead`](../db.lm2#L19976):**
+**Call shape [`redisLibsdeventAddRead`](../db.lm2#L19629):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventAddRead(input_userdata)
 ```
 
-**Implementation in header:** [libsdevent.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-66)
+**Implementation in header:** [libsdevent.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-66) · [LMX adapter: db.lm2:19625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19625)
 
-Source: [libsdevent.h:66](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L66)
+Source: [libsdevent.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-66) · [LMX adapter: db.lm2:19625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19625)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5116,15 +5116,15 @@ static void redisLibsdeventAddWrite ( void * userdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibsdeventAddWrite`](../db.lm2#L19981):**
+**Call shape [`redisLibsdeventAddWrite`](../db.lm2#L19634):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventAddWrite(input_userdata)
 ```
 
-**Implementation in header:** [libsdevent.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-94)
+**Implementation in header:** [libsdevent.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-94) · [LMX adapter: db.lm2:19625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19625)
 
-Source: [libsdevent.h:94](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L94)
+Source: [libsdevent.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-94) · [LMX adapter: db.lm2:19625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19625)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5147,15 +5147,15 @@ static int redisLibsdeventAttach ( redisAsyncContext * ac , struct sd_event * ev
 
 **Native result:** `int`.
 
-**Call shape [`redisLibsdeventAttach`](../db.lm2#L18535):**
+**Call shape [`redisLibsdeventAttach`](../db.lm2#L18173):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventAttach(input_ac input_event)
 ```
 
-**Implementation in header:** [libsdevent.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-147)
+**Implementation in header:** [libsdevent.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-147) · [LMX adapter: db.lm2:18166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18166)
 
-Source: [libsdevent.h:147](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L147)
+Source: [libsdevent.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-147) · [LMX adapter: db.lm2:18166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18166)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5175,15 +5175,15 @@ static void redisLibsdeventCleanup ( void * userdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibsdeventCleanup`](../db.lm2#L19986):**
+**Call shape [`redisLibsdeventCleanup`](../db.lm2#L19639):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventCleanup(input_userdata)
 ```
 
-**Implementation in header:** [libsdevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-122)
+**Implementation in header:** [libsdevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-122) · [LMX adapter: db.lm2:19625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19625)
 
-Source: [libsdevent.h:122](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L122)
+Source: [libsdevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-122) · [LMX adapter: db.lm2:19625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19625)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5203,15 +5203,15 @@ static void redisLibsdeventDelRead ( void * userdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibsdeventDelRead`](../db.lm2#L19991):**
+**Call shape [`redisLibsdeventDelRead`](../db.lm2#L19644):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventDelRead(input_userdata)
 ```
 
-**Implementation in header:** [libsdevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-82)
+**Implementation in header:** [libsdevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-82) · [LMX adapter: db.lm2:19625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19625)
 
-Source: [libsdevent.h:82](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L82)
+Source: [libsdevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-82) · [LMX adapter: db.lm2:19625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19625)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5231,15 +5231,15 @@ static void redisLibsdeventDelWrite ( void * userdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibsdeventDelWrite`](../db.lm2#L19996):**
+**Call shape [`redisLibsdeventDelWrite`](../db.lm2#L19649):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventDelWrite(input_userdata)
 ```
 
-**Implementation in header:** [libsdevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-110)
+**Implementation in header:** [libsdevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-110) · [LMX adapter: db.lm2:19625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19625)
 
-Source: [libsdevent.h:110](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L110)
+Source: [libsdevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-110) · [LMX adapter: db.lm2:19625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19625)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5259,15 +5259,15 @@ static void redisLibsdeventDestroy ( redisLibsdeventEvents * e )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibsdeventDestroy`](../db.lm2#L20265):**
+**Call shape [`redisLibsdeventDestroy`](../db.lm2#L19925):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventDestroy(input_e)
 ```
 
-**Implementation in header:** [libsdevent.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-20)
+**Implementation in header:** [libsdevent.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-20) · [LMX adapter: db.lm2:19920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19920)
 
-Source: [libsdevent.h:20](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L20)
+Source: [libsdevent.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-20) · [LMX adapter: db.lm2:19920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19920)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5292,15 +5292,15 @@ static int redisLibsdeventHandler ( sd_event_source * s , int fd , uint32_t even
 
 **Native result:** `int`.
 
-**Call shape [`redisLibsdeventHandler`](../db.lm2#L18946):**
+**Call shape [`redisLibsdeventHandler`](../db.lm2#L18589):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventHandler(input_s input_fd input_event input_userdata)
 ```
 
-**Implementation in header:** [libsdevent.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-39)
+**Implementation in header:** [libsdevent.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-39) · [LMX adapter: db.lm2:18578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18578)
 
-Source: [libsdevent.h:39](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L39)
+Source: [libsdevent.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-39) · [LMX adapter: db.lm2:18578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18578)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5321,15 +5321,15 @@ static void redisLibsdeventSetTimeout ( void * userdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibsdeventSetTimeout`](../db.lm2#L18219):**
+**Call shape [`redisLibsdeventSetTimeout`](../db.lm2#L17855):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventSetTimeout(input_userdata input_tv)
 ```
 
-**Implementation in header:** [libsdevent.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-136)
+**Implementation in header:** [libsdevent.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-136) · [LMX adapter: db.lm2:17848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17848)
 
-Source: [libsdevent.h:136](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L136)
+Source: [libsdevent.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-136) · [LMX adapter: db.lm2:17848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17848)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5353,15 +5353,15 @@ static int redisLibsdeventTimeoutHandler ( sd_event_source * s , uint64_t usec ,
 
 **Native result:** `int`.
 
-**Call shape [`redisLibsdeventTimeoutHandler`](../db.lm2#L18960):**
+**Call shape [`redisLibsdeventTimeoutHandler`](../db.lm2#L18603):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventTimeoutHandler(input_s input_usec input_userdata)
 ```
 
-**Implementation in header:** [libsdevent.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-31)
+**Implementation in header:** [libsdevent.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-31) · [LMX adapter: db.lm2:18594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18594)
 
-Source: [libsdevent.h:31](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libsdevent.h#L31)
+Source: [libsdevent.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-31) · [LMX adapter: db.lm2:18594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18594)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5381,15 +5381,15 @@ static void redisLibuvAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvAddRead`](../db.lm2#L19871):**
+**Call shape [`redisLibuvAddRead`](../db.lm2#L19524):**
 
 ```lm2
 db\redis\hiredis\redisLibuvAddRead(input_privdata)
 ```
 
-**Implementation in header:** [libuv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-30)
+**Implementation in header:** [libuv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-30) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [libuv.h:30](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L30)
+Source: [libuv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-30) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5409,15 +5409,15 @@ static void redisLibuvAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvAddWrite`](../db.lm2#L19876):**
+**Call shape [`redisLibuvAddWrite`](../db.lm2#L19529):**
 
 ```lm2
 db\redis\hiredis\redisLibuvAddWrite(input_privdata)
 ```
 
-**Implementation in header:** [libuv.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-56)
+**Implementation in header:** [libuv.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-56) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [libuv.h:56](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L56)
+Source: [libuv.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-56) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5440,15 +5440,15 @@ static int redisLibuvAttach ( redisAsyncContext * ac , uv_loop_t * loop )
 
 **Native result:** `int`.
 
-**Call shape [`redisLibuvAttach`](../db.lm2#L18547):**
+**Call shape [`redisLibuvAttach`](../db.lm2#L18185):**
 
 ```lm2
 db\redis\hiredis\redisLibuvAttach(input_ac input_loop)
 ```
 
-**Implementation in header:** [libuv.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-141)
+**Implementation in header:** [libuv.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-141) · [LMX adapter: db.lm2:18178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18178)
 
-Source: [libuv.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L141)
+Source: [libuv.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-141) · [LMX adapter: db.lm2:18178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18178)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5468,15 +5468,15 @@ static void redisLibuvCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvCleanup`](../db.lm2#L19881):**
+**Call shape [`redisLibuvCleanup`](../db.lm2#L19534):**
 
 ```lm2
 db\redis\hiredis\redisLibuvCleanup(input_privdata)
 ```
 
-**Implementation in header:** [libuv.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-130)
+**Implementation in header:** [libuv.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-130) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [libuv.h:130](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L130)
+Source: [libuv.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-130) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5496,15 +5496,15 @@ static void redisLibuvDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvDelRead`](../db.lm2#L19886):**
+**Call shape [`redisLibuvDelRead`](../db.lm2#L19539):**
 
 ```lm2
 db\redis\hiredis\redisLibuvDelRead(input_privdata)
 ```
 
-**Implementation in header:** [libuv.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-43)
+**Implementation in header:** [libuv.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-43) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [libuv.h:43](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L43)
+Source: [libuv.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-43) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5524,15 +5524,15 @@ static void redisLibuvDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvDelWrite`](../db.lm2#L19891):**
+**Call shape [`redisLibuvDelWrite`](../db.lm2#L19544):**
 
 ```lm2
 db\redis\hiredis\redisLibuvDelWrite(input_privdata)
 ```
 
-**Implementation in header:** [libuv.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-69)
+**Implementation in header:** [libuv.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-69) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [libuv.h:69](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L69)
+Source: [libuv.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-69) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5554,15 +5554,15 @@ static void redisLibuvPoll ( uv_poll_t * handle , int status , int events )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvPoll`](../db.lm2#L19035):**
+**Call shape [`redisLibuvPoll`](../db.lm2#L18678):**
 
 ```lm2
 db\redis\hiredis\redisLibuvPoll(input_handle input_status input_events)
 ```
 
-**Implementation in header:** [libuv.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-17)
+**Implementation in header:** [libuv.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-17) · [LMX adapter: db.lm2:18670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18670)
 
-Source: [libuv.h:17](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L17)
+Source: [libuv.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-17) · [LMX adapter: db.lm2:18670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18670)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5583,15 +5583,15 @@ static void redisLibuvSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvSetTimeout`](../db.lm2#L18203):**
+**Call shape [`redisLibuvSetTimeout`](../db.lm2#L17837):**
 
 ```lm2
 db\redis\hiredis\redisLibuvSetTimeout(input_privdata input_tv)
 ```
 
-**Implementation in header:** [libuv.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-114)
+**Implementation in header:** [libuv.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-114) · [LMX adapter: db.lm2:17809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17809)
 
-Source: [libuv.h:114](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L114)
+Source: [libuv.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-114) · [LMX adapter: db.lm2:17809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17809)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5612,15 +5612,15 @@ static void redisLibuvTimeout ( uv_timer_t * timer , int status )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvTimeout`](../db.lm2#L19046):**
+**Call shape [`redisLibuvTimeout`](../db.lm2#L18689):**
 
 ```lm2
 db\redis\hiredis\redisLibuvTimeout(input_timer input_status)
 ```
 
-**Implementation in header:** [libuv.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-105)
+**Implementation in header:** [libuv.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-105) · [LMX adapter: db.lm2:18683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18683)
 
-Source: [libuv.h:105](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/libuv.h#L105)
+Source: [libuv.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-105) · [LMX adapter: db.lm2:18683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18683)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5640,15 +5640,15 @@ static void redisMacOSAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisMacOSAddRead`](../db.lm2#L19896):**
+**Call shape [`redisMacOSAddRead`](../db.lm2#L19549):**
 
 ```lm2
 db\redis\hiredis\redisMacOSAddRead(input_privdata)
 ```
 
-**Implementation in header:** [macosx.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-63)
+**Implementation in header:** [macosx.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-63) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [macosx.h:63](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L63)
+Source: [macosx.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-63) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5668,15 +5668,15 @@ static void redisMacOSAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisMacOSAddWrite`](../db.lm2#L19901):**
+**Call shape [`redisMacOSAddWrite`](../db.lm2#L19554):**
 
 ```lm2
 db\redis\hiredis\redisMacOSAddWrite(input_privdata)
 ```
 
-**Implementation in header:** [macosx.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-73)
+**Implementation in header:** [macosx.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-73) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [macosx.h:73](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L73)
+Source: [macosx.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-73) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5700,15 +5700,15 @@ static void redisMacOSAsyncCallback ( CFSocketRef __unused s , CFSocketCallBackT
 
 **Native result:** `void`.
 
-**Call shape [`redisMacOSAsyncCallback`](../db.lm2#L17636):**
+**Call shape [`redisMacOSAsyncCallback`](../db.lm2#L17255):**
 
 ```lm2
 db\redis\hiredis\redisMacOSAsyncCallback(input_s input_callbackType input_address input_data input_info)
 ```
 
-**Implementation in header:** [macosx.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-88)
+**Implementation in header:** [macosx.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-88) · [LMX adapter: db.lm2:17243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17243)
 
-Source: [macosx.h:88](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L88)
+Source: [macosx.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-88) · [LMX adapter: db.lm2:17243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17243)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5731,15 +5731,15 @@ static int redisMacOSAttach ( redisAsyncContext * redisAsyncCtx , CFRunLoopRef r
 
 **Native result:** `int`.
 
-**Call shape [`redisMacOSAttach`](../db.lm2#L18367):**
+**Call shape [`redisMacOSAttach`](../db.lm2#L18004):**
 
 ```lm2
 db\redis\hiredis\redisMacOSAttach(input_redisAsyncCtx input_runLoop)
 ```
 
-**Implementation in header:** [macosx.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-105)
+**Implementation in header:** [macosx.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-105) · [LMX adapter: db.lm2:17997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17997)
 
-Source: [macosx.h:105](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L105)
+Source: [macosx.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-105) · [LMX adapter: db.lm2:17997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17997)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5759,15 +5759,15 @@ static void redisMacOSCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisMacOSCleanup`](../db.lm2#L19906):**
+**Call shape [`redisMacOSCleanup`](../db.lm2#L19559):**
 
 ```lm2
 db\redis\hiredis\redisMacOSCleanup(input_privdata)
 ```
 
-**Implementation in header:** [macosx.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-83)
+**Implementation in header:** [macosx.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-83) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [macosx.h:83](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L83)
+Source: [macosx.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-83) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5787,15 +5787,15 @@ static void redisMacOSDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisMacOSDelRead`](../db.lm2#L19911):**
+**Call shape [`redisMacOSDelRead`](../db.lm2#L19564):**
 
 ```lm2
 db\redis\hiredis\redisMacOSDelRead(input_privdata)
 ```
 
-**Implementation in header:** [macosx.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-68)
+**Implementation in header:** [macosx.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-68) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [macosx.h:68](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L68)
+Source: [macosx.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-68) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5815,15 +5815,15 @@ static void redisMacOSDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisMacOSDelWrite`](../db.lm2#L19916):**
+**Call shape [`redisMacOSDelWrite`](../db.lm2#L19569):**
 
 ```lm2
 db\redis\hiredis\redisMacOSDelWrite(input_privdata)
 ```
 
-**Implementation in header:** [macosx.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-78)
+**Implementation in header:** [macosx.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-78) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [macosx.h:78](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/macosx.h#L78)
+Source: [macosx.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-78) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5843,15 +5843,15 @@ static inline void redisModuleAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleAddRead`](../db.lm2#L19921):**
+**Call shape [`redisModuleAddRead`](../db.lm2#L19574):**
 
 ```lm2
 db\redis\hiredis\redisModuleAddRead(input_privdata)
 ```
 
-**Implementation in header:** [redismoduleapi.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-36)
+**Implementation in header:** [redismoduleapi.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-36) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [redismoduleapi.h:36](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L36)
+Source: [redismoduleapi.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-36) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5871,15 +5871,15 @@ static inline void redisModuleAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleAddWrite`](../db.lm2#L19926):**
+**Call shape [`redisModuleAddWrite`](../db.lm2#L19579):**
 
 ```lm2
 db\redis\hiredis\redisModuleAddWrite(input_privdata)
 ```
 
-**Implementation in header:** [redismoduleapi.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-52)
+**Implementation in header:** [redismoduleapi.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-52) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [redismoduleapi.h:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L52)
+Source: [redismoduleapi.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-52) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5902,15 +5902,15 @@ static inline int redisModuleAttach ( redisAsyncContext * ac , RedisModuleCtx * 
 
 **Native result:** `int`.
 
-**Call shape [`redisModuleAttach`](../db.lm2#L18393):**
+**Call shape [`redisModuleAttach`](../db.lm2#L18031):**
 
 ```lm2
 db\redis\hiredis\redisModuleAttach(input_ac input_module_ctx)
 ```
 
-**Implementation in header:** [redismoduleapi.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-113)
+**Implementation in header:** [redismoduleapi.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-113) · [LMX adapter: db.lm2:18023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18023)
 
-Source: [redismoduleapi.h:113](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L113)
+Source: [redismoduleapi.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-113) · [LMX adapter: db.lm2:18023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18023)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5930,15 +5930,15 @@ static inline void redisModuleCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleCleanup`](../db.lm2#L19931):**
+**Call shape [`redisModuleCleanup`](../db.lm2#L19584):**
 
 ```lm2
 db\redis\hiredis\redisModuleCleanup(input_privdata)
 ```
 
-**Implementation in header:** [redismoduleapi.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-76)
+**Implementation in header:** [redismoduleapi.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-76) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [redismoduleapi.h:76](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L76)
+Source: [redismoduleapi.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-76) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5960,15 +5960,15 @@ static inline int redisModuleCompatibilityCheck ( void )
 
 **Native result:** `int`.
 
-**Call shape [`redisModuleCompatibilityCheck`](../db.lm2#L19485):**
+**Call shape [`redisModuleCompatibilityCheck`](../db.lm2#L19128):**
 
 ```lm2
 db\redis\hiredis\redisModuleCompatibilityCheck()
 ```
 
-**Implementation in header:** [redismoduleapi.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-103)
+**Implementation in header:** [redismoduleapi.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-103) · [LMX adapter: db.lm2:19116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19116)
 
-Source: [redismoduleapi.h:102](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L102) · [redismoduleapi.h:103](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L103)
+Source: [redismoduleapi.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-102) · [LMX adapter: db.lm2:19116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19116) · [redismoduleapi.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-103) · [LMX adapter: db.lm2:19116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19116)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -5988,15 +5988,15 @@ static inline void redisModuleDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleDelRead`](../db.lm2#L19936):**
+**Call shape [`redisModuleDelRead`](../db.lm2#L19589):**
 
 ```lm2
 db\redis\hiredis\redisModuleDelRead(input_privdata)
 ```
 
-**Implementation in header:** [redismoduleapi.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-44)
+**Implementation in header:** [redismoduleapi.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-44) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [redismoduleapi.h:44](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L44)
+Source: [redismoduleapi.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-44) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6016,15 +6016,15 @@ static inline void redisModuleDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleDelWrite`](../db.lm2#L19941):**
+**Call shape [`redisModuleDelWrite`](../db.lm2#L19594):**
 
 ```lm2
 db\redis\hiredis\redisModuleDelWrite(input_privdata)
 ```
 
-**Implementation in header:** [redismoduleapi.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-60)
+**Implementation in header:** [redismoduleapi.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-60) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [redismoduleapi.h:60](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L60)
+Source: [redismoduleapi.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-60) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6046,15 +6046,15 @@ static inline void redisModuleReadEvent ( int fd , void * privdata , int mask )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleReadEvent`](../db.lm2#L18061):**
+**Call shape [`redisModuleReadEvent`](../db.lm2#L17687):**
 
 ```lm2
 db\redis\hiredis\redisModuleReadEvent(input_fd input_privdata input_mask)
 ```
 
-**Implementation in header:** [redismoduleapi.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-20)
+**Implementation in header:** [redismoduleapi.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-20) · [LMX adapter: db.lm2:17679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17679)
 
-Source: [redismoduleapi.h:20](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L20)
+Source: [redismoduleapi.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-20) · [LMX adapter: db.lm2:17679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17679)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6075,15 +6075,15 @@ static inline void redisModuleSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleSetTimeout`](../db.lm2#L18209):**
+**Call shape [`redisModuleSetTimeout`](../db.lm2#L17844):**
 
 ```lm2
 db\redis\hiredis\redisModuleSetTimeout(input_privdata input_tv)
 ```
 
-**Implementation in header:** [redismoduleapi.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-92)
+**Implementation in header:** [redismoduleapi.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-92) · [LMX adapter: db.lm2:17809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17809)
 
-Source: [redismoduleapi.h:92](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L92)
+Source: [redismoduleapi.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-92) · [LMX adapter: db.lm2:17809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17809)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6103,15 +6103,15 @@ static inline void redisModuleStopTimer ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleStopTimer`](../db.lm2#L19946):**
+**Call shape [`redisModuleStopTimer`](../db.lm2#L19599):**
 
 ```lm2
 db\redis\hiredis\redisModuleStopTimer(input_privdata)
 ```
 
-**Implementation in header:** [redismoduleapi.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-68)
+**Implementation in header:** [redismoduleapi.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-68) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
-Source: [redismoduleapi.h:68](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L68)
+Source: [redismoduleapi.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-68) · [LMX adapter: db.lm2:19390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19390)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6132,15 +6132,15 @@ static inline void redisModuleTimeout ( RedisModuleCtx * ctx , void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleTimeout`](../db.lm2#L18133):**
+**Call shape [`redisModuleTimeout`](../db.lm2#L17762):**
 
 ```lm2
 db\redis\hiredis\redisModuleTimeout(input_ctx input_privdata)
 ```
 
-**Implementation in header:** [redismoduleapi.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-84)
+**Implementation in header:** [redismoduleapi.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-84) · [LMX adapter: db.lm2:17756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17756)
 
-Source: [redismoduleapi.h:84](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L84)
+Source: [redismoduleapi.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-84) · [LMX adapter: db.lm2:17756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17756)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6162,15 +6162,15 @@ static inline void redisModuleWriteEvent ( int fd , void * privdata , int mask )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleWriteEvent`](../db.lm2#L18068):**
+**Call shape [`redisModuleWriteEvent`](../db.lm2#L17694):**
 
 ```lm2
 db\redis\hiredis\redisModuleWriteEvent(input_fd input_privdata input_mask)
 ```
 
-**Implementation in header:** [redismoduleapi.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-28)
+**Implementation in header:** [redismoduleapi.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-28) · [LMX adapter: db.lm2:17679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17679)
 
-Source: [redismoduleapi.h:28](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/redismoduleapi.h#L28)
+Source: [redismoduleapi.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-28) · [LMX adapter: db.lm2:17679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17679)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6190,7 +6190,7 @@ void redisNetClose ( redisContext * c )
 
 **Native result:** `void`.
 
-**Call shape [`redisNetClose`](../db.lm2#L20247):**
+**Call shape [`redisNetClose`](../db.lm2#L19905):**
 
 ```lm2
 db\redis\hiredis\redisNetClose(input_c)
@@ -6198,7 +6198,7 @@ db\redis\hiredis\redisNetClose(input_c)
 
 **C implementation:** [net.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-76)
 
-Source: [net.h:40](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L40)
+Source: [net.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-40) · [LMX adapter: db.lm2:19896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19896)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6222,7 +6222,7 @@ ssize_t redisNetRead ( redisContext * c , char * buf , size_t bufcap )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`redisNetRead`](../db.lm2#L18737):**
+**Call shape [`redisNetRead`](../db.lm2#L18378):**
 
 ```lm2
 db\redis\hiredis\redisNetRead(input_c input_buf input_bufcap)
@@ -6230,7 +6230,7 @@ db\redis\hiredis\redisNetRead(input_c input_buf input_bufcap)
 
 **C implementation:** [net.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-83)
 
-Source: [net.h:41](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L41)
+Source: [net.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-41) · [LMX adapter: db.lm2:18369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18369)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6252,7 +6252,7 @@ ssize_t redisNetWrite ( redisContext * c )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`redisNetWrite`](../db.lm2#L20225):**
+**Call shape [`redisNetWrite`](../db.lm2#L19883):**
 
 ```lm2
 db\redis\hiredis\redisNetWrite(input_c)
@@ -6260,7 +6260,7 @@ db\redis\hiredis\redisNetWrite(input_c)
 
 **C implementation:** [net.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-105)
 
-Source: [net.h:42](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L42)
+Source: [net.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-42) · [LMX adapter: db.lm2:19878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19878)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6280,15 +6280,15 @@ static void redisPollAddRead ( void * data )
 
 **Native result:** `void`.
 
-**Call shape [`redisPollAddRead`](../db.lm2#L19713):**
+**Call shape [`redisPollAddRead`](../db.lm2#L19366):**
 
 ```lm2
 db\redis\hiredis\redisPollAddRead(input_data)
 ```
 
-**Implementation in header:** [poll.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-129)
+**Implementation in header:** [poll.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-129) · [LMX adapter: db.lm2:19362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19362)
 
-Source: [poll.h:129](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L129)
+Source: [poll.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-129) · [LMX adapter: db.lm2:19362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19362)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6308,15 +6308,15 @@ static void redisPollAddWrite ( void * data )
 
 **Native result:** `void`.
 
-**Call shape [`redisPollAddWrite`](../db.lm2#L19718):**
+**Call shape [`redisPollAddWrite`](../db.lm2#L19371):**
 
 ```lm2
 db\redis\hiredis\redisPollAddWrite(input_data)
 ```
 
-**Implementation in header:** [poll.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-139)
+**Implementation in header:** [poll.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-139) · [LMX adapter: db.lm2:19362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19362)
 
-Source: [poll.h:139](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L139)
+Source: [poll.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-139) · [LMX adapter: db.lm2:19362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19362)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6358,15 +6358,15 @@ while (!exit_loop)
 
 This example uses Redis at 127.0.0.1:6379. The last argument supplies the value for SET. Example license — BSD-3-Clause.
 
-**Call shape [`redisPollAttach`](../db.lm2#L20127):**
+**Call shape [`redisPollAttach`](../db.lm2#L19785):**
 
 ```lm2
 db\redis\hiredis\redisPollAttach(input_ac)
 ```
 
-**Implementation in header:** [poll.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-166)
+**Implementation in header:** [poll.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-166) · [LMX adapter: db.lm2:19775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19775)
 
-Source: [poll.h:166](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L166) · [example-poll.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L52)
+Source: [poll.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-166) · [LMX adapter: db.lm2:19775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19775) · [example-poll.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-52)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6386,15 +6386,15 @@ static void redisPollCleanup ( void * data )
 
 **Native result:** `void`.
 
-**Call shape [`redisPollCleanup`](../db.lm2#L19723):**
+**Call shape [`redisPollCleanup`](../db.lm2#L19376):**
 
 ```lm2
 db\redis\hiredis\redisPollCleanup(input_data)
 ```
 
-**Implementation in header:** [poll.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-149)
+**Implementation in header:** [poll.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-149) · [LMX adapter: db.lm2:19362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19362)
 
-Source: [poll.h:149](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L149)
+Source: [poll.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-149) · [LMX adapter: db.lm2:19362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19362)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6414,15 +6414,15 @@ static void redisPollDelRead ( void * data )
 
 **Native result:** `void`.
 
-**Call shape [`redisPollDelRead`](../db.lm2#L19728):**
+**Call shape [`redisPollDelRead`](../db.lm2#L19381):**
 
 ```lm2
 db\redis\hiredis\redisPollDelRead(input_data)
 ```
 
-**Implementation in header:** [poll.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-134)
+**Implementation in header:** [poll.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-134) · [LMX adapter: db.lm2:19362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19362)
 
-Source: [poll.h:134](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L134)
+Source: [poll.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-134) · [LMX adapter: db.lm2:19362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19362)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6442,15 +6442,15 @@ static void redisPollDelWrite ( void * data )
 
 **Native result:** `void`.
 
-**Call shape [`redisPollDelWrite`](../db.lm2#L19733):**
+**Call shape [`redisPollDelWrite`](../db.lm2#L19386):**
 
 ```lm2
 db\redis\hiredis\redisPollDelWrite(input_data)
 ```
 
-**Implementation in header:** [poll.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-144)
+**Implementation in header:** [poll.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-144) · [LMX adapter: db.lm2:19362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19362)
 
-Source: [poll.h:144](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L144)
+Source: [poll.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-144) · [LMX adapter: db.lm2:19362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19362)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6470,7 +6470,7 @@ static double redisPollGetNow ( void )
 
 **Native result:** `double`.
 
-**Call shape [`redisPollGetNow`](../db.lm2#L19461):**
+**Call shape [`redisPollGetNow`](../db.lm2#L19104):**
 
 ```lm2
 db\redis\hiredis\redisPollGetNow()
@@ -6488,9 +6488,9 @@ double: difference observed - reference
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
-**Implementation in header:** [poll.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-34)
+**Implementation in header:** [poll.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-34) · [LMX adapter: db.lm2:19099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19099)
 
-Source: [poll.h:34](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L34)
+Source: [poll.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-34) · [LMX adapter: db.lm2:19099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19099)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6511,15 +6511,15 @@ static void redisPollScheduleTimer ( void * data , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape [`redisPollScheduleTimer`](../db.lm2#L18175):**
+**Call shape [`redisPollScheduleTimer`](../db.lm2#L17805):**
 
 ```lm2
 db\redis\hiredis\redisPollScheduleTimer(input_data input_tv)
 ```
 
-**Implementation in header:** [poll.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-159)
+**Implementation in header:** [poll.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-159) · [LMX adapter: db.lm2:17798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17798)
 
-Source: [poll.h:159](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L159)
+Source: [poll.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-159) · [LMX adapter: db.lm2:17798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17798)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6560,15 +6560,15 @@ static int redisPollTick ( redisAsyncContext * ac , double timeout )
 
 This example uses Redis at 127.0.0.1:6379. The last argument supplies the value for SET. Example license — BSD-3-Clause.
 
-**Call shape [`redisPollTick`](../db.lm2#L18381):**
+**Call shape [`redisPollTick`](../db.lm2#L18018):**
 
 ```lm2
 db\redis\hiredis\redisPollTick(input_ac input_timeout)
 ```
 
-**Implementation in header:** [poll.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-52)
+**Implementation in header:** [poll.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-52) · [LMX adapter: db.lm2:18009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18009)
 
-Source: [poll.h:49](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L49) · [poll.h:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L52) · [example-poll.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L59) · [poll.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/adapters/poll.h#L49)
+Source: [poll.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-49) · [LMX adapter: db.lm2:18009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18009) · [poll.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-52) · [LMX adapter: db.lm2:18009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18009) · [example-poll.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-59) · [poll.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-49) · [LMX adapter: db.lm2:18009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18009)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6590,15 +6590,15 @@ static double redisPollTimevalToDouble ( struct timeval * tv )
 
 **Native result:** `double`.
 
-**Call shape [`redisPollTimevalToDouble`](../db.lm2#L20314):**
+**Call shape [`redisPollTimevalToDouble`](../db.lm2#L19976):**
 
 ```lm2
 db\redis\hiredis\redisPollTimevalToDouble(input_tv)
 ```
 
-**Implementation in header:** [poll.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-28)
+**Implementation in header:** [poll.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-28) · [LMX adapter: db.lm2:19970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19970)
 
-Source: [poll.h:28](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L28)
+Source: [poll.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-28) · [LMX adapter: db.lm2:19970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19970)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6618,7 +6618,7 @@ redisReader * redisReaderCreate ( void )
 
 **Native result:** `redisReader *`.
 
-**Call shape [`redisReaderCreate`](../db.lm2#L19493):**
+**Call shape [`redisReaderCreate`](../db.lm2#L19136):**
 
 ```lm2
 db\redis\hiredis\redisReaderCreate()
@@ -6626,9 +6626,9 @@ db\redis\hiredis\redisReaderCreate()
 
 **C implementation:** [hiredis.c:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-707)
 
-Source: [hiredis.h:134](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L134)
+Source: [hiredis.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-134) · [LMX adapter: db.lm2:19131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19131)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisReaderCreate](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L134)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:134 (hiredis: redisReaderCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-134) · [LMX adapter: db.lm2:19131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19131)
 
 
 <a id="method-capi_b43120338b695dd9"></a>
@@ -6650,7 +6650,7 @@ redisReader * redisReaderCreateWithFunctions ( redisReplyObjectFunctions * fn )
 
 **Native result:** `redisReader *`.
 
-**Call shape [`redisReaderCreateWithFunctions`](../db.lm2#L20285):**
+**Call shape [`redisReaderCreateWithFunctions`](../db.lm2#L19945):**
 
 ```lm2
 db\redis\hiredis\redisReaderCreateWithFunctions(input_fn)
@@ -6670,7 +6670,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [read.c:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.c&lang=en#line-736)
 
-Source: [read.h:120](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/read.h#L120) · [read.h:121](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/read.h#L121) · [read.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/read.h#L120)
+Source: [read.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-120) · [LMX adapter: db.lm2:19939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19939) · [read.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-121) · [LMX adapter: db.lm2:19939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19939) · [read.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-120) · [LMX adapter: db.lm2:19939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19939)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6683,7 +6683,7 @@ Source: [read.h:120](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `@redisReader` | Redis protocol reply parser and its input state. † |
-| `buf` | `const_char_ptr` | Next block of RESP wire bytes to feed to the reply parser. † |
+| `buf` | `const: @char` | Next block of RESP wire bytes to feed to the reply parser. † |
 | `len` | `size_t` | Number of RESP bytes supplied to the reply parser. † |
 
 **LMX result type:** `int`.
@@ -6694,7 +6694,7 @@ int redisReaderFeed ( redisReader * r , const char * buf , size_t len )
 
 **Native result:** `int`.
 
-**Call shape [`redisReaderFeed`](../db.lm2#L18855):**
+**Call shape [`redisReaderFeed`](../db.lm2#L18497):**
 
 ```lm2
 db\redis\hiredis\redisReaderFeed(input_r input_buf input_len)
@@ -6702,7 +6702,7 @@ db\redis\hiredis\redisReaderFeed(input_r input_buf input_len)
 
 **C implementation:** [read.c:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.c&lang=en#line-789)
 
-Source: [read.h:123](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/read.h#L123)
+Source: [read.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-123) · [LMX adapter: db.lm2:18488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18488)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6756,7 +6756,7 @@ void redisReaderFree ( redisReader * r )
 
 **Native result:** `void`.
 
-**Call shape [`redisReaderFree`](../db.lm2#L20274):**
+**Call shape [`redisReaderFree`](../db.lm2#L19934):**
 
 ```lm2
 db\redis\hiredis\redisReaderFree(input_r)
@@ -6764,7 +6764,7 @@ db\redis\hiredis\redisReaderFree(input_r)
 
 **C implementation:** [read.c:769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.c&lang=en#line-769)
 
-Source: [read.h:122](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/read.h#L122)
+Source: [read.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-122) · [LMX adapter: db.lm2:19930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19930)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6787,7 +6787,7 @@ int redisReaderGetReply ( redisReader * r , void * * reply )
 
 **Native result:** `int`.
 
-**Call shape [`redisReaderGetReply`](../db.lm2#L18867):**
+**Call shape [`redisReaderGetReply`](../db.lm2#L18509):**
 
 ```lm2
 db\redis\hiredis\redisReaderGetReply(input_r input_reply)
@@ -6795,7 +6795,7 @@ db\redis\hiredis\redisReaderGetReply(input_r input_reply)
 
 **C implementation:** [read.c:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.c&lang=en#line-820)
 
-Source: [read.h:124](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/read.h#L124)
+Source: [read.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-124) · [LMX adapter: db.lm2:18502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18502)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6819,7 +6819,7 @@ int redisReconnect ( redisContext * c )
 
 **Native result:** `int`.
 
-**Call shape [`redisReconnect`](../db.lm2#L20211):**
+**Call shape [`redisReconnect`](../db.lm2#L19869):**
 
 ```lm2
 db\redis\hiredis\redisReconnect(input_c)
@@ -6850,9 +6850,9 @@ Returns REDIS_OK on successful connect or REDIS_ERR otherwise.
 
 **C implementation:** [hiredis.c:771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-771)
 
-Source: [hiredis.h:312](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L312) · [hiredis.h:321](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L321)
+Source: [hiredis.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-312) · [LMX adapter: db.lm2:19845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19845) · [hiredis.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-321) · [LMX adapter: db.lm2:19845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19845)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisReconnect](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L321)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:321 (hiredis: redisReconnect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-321) · [LMX adapter: db.lm2:19845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19845)
 
 
 <a id="method-capi_568167b3f322b8d6"></a>
@@ -6866,7 +6866,7 @@ Return the error message corresponding with the specified error code.
 |---|---|---|
 | `error` | `redisSSLContextError` | Redis TLS-context error code whose description is requested. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 const char * redisSSLContextGetError ( redisSSLContextError error )
@@ -6874,7 +6874,7 @@ const char * redisSSLContextGetError ( redisSSLContextError error )
 
 **Native result:** `const char *`.
 
-**Call shape [`redisSSLContextGetError`](../db.lm2#L19681):**
+**Call shape [`redisSSLContextGetError`](../db.lm2#L19334):**
 
 ```lm2
 db\redis\hiredis\redisSSLContextGetError(input_error)
@@ -6886,7 +6886,7 @@ db\redis\hiredis\redisSSLContextGetError(input_error)
 Save the address returned by `redisSSLContextGetError` and check it before accessing the data.
 
 ```lm2
-const_char_ptr: address db\redis\hiredis\redisSSLContextGetError(givenError)
+const: @char: address db\redis\hiredis\redisSSLContextGetError(givenError)
 int: hasAddress address != 0
 ```
 
@@ -6901,7 +6901,7 @@ redisSSLContext helper context destruction.
 
 **C implementation:** [ssl.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-202)
 
-Source: [ssl.c:198](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ssl.c#L198) · [hiredis_ssl.h:102](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L102) · [hiredis_ssl.h:106](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L106) · [ssl.c:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/ssl.c#L198) · [hiredis_ssl.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis_ssl.h#L102)
+Source: [ssl.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-198) · [hiredis_ssl.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-102) · [LMX adapter: db.lm2:19328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19328) · [hiredis_ssl.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-106) · [LMX adapter: db.lm2:19328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19328) · [ssl.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-198) · [hiredis_ssl.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-102) · [LMX adapter: db.lm2:19328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19328)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6926,7 +6926,7 @@ redisPushFn * redisSetPushCallback ( redisContext * c , redisPushFn * fn )
 
 **Native result:** `redisPushFn *`.
 
-**Call shape [`redisSetPushCallback`](../db.lm2#L18774):**
+**Call shape [`redisSetPushCallback`](../db.lm2#L18415):**
 
 ```lm2
 db\redis\hiredis\redisSetPushCallback(input_c input_fn)
@@ -6934,9 +6934,9 @@ db\redis\hiredis\redisSetPushCallback(input_c input_fn)
 
 **C implementation:** [hiredis.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-972)
 
-Source: [hiredis.c:971](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L971) · [hiredis.h:323](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L323) · [hiredis.c:971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.c#L971)
+Source: [hiredis.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-971) · [hiredis.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-323) · [LMX adapter: db.lm2:18407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18407) · [hiredis.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-971)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisSetPushCallback](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L323)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:323 (hiredis: redisSetPushCallback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-323) · [LMX adapter: db.lm2:18407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18407)
 
 
 <a id="method-capi_45f0944409996f9b"></a>
@@ -6956,7 +6956,7 @@ int redisSetTcpNoDelay ( redisContext * c )
 
 **Native result:** `int`.
 
-**Call shape [`redisSetTcpNoDelay`](../db.lm2#L20216):**
+**Call shape [`redisSetTcpNoDelay`](../db.lm2#L19874):**
 
 ```lm2
 db\redis\hiredis\redisSetTcpNoDelay(input_c)
@@ -6964,7 +6964,7 @@ db\redis\hiredis\redisSetTcpNoDelay(input_c)
 
 **C implementation:** [net.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.c&lang=en#line-255)
 
-Source: [net.h:54](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/net.h#L54)
+Source: [net.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-54) · [LMX adapter: db.lm2:19845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19845)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -6989,7 +6989,7 @@ int redisSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
 
 **Native result:** `int`.
 
-**Call shape [`redisSetTcpUserTimeout`](../db.lm2#L18841):**
+**Call shape [`redisSetTcpUserTimeout`](../db.lm2#L18483):**
 
 ```lm2
 db\redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
@@ -6997,9 +6997,9 @@ db\redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
 
 **C implementation:** [hiredis.c:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-967)
 
-Source: [hiredis.c:966](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L966) · [hiredis.h:327](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L327) · [hiredis.c:966](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.c#L966)
+Source: [hiredis.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-966) · [hiredis.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-327) · [LMX adapter: db.lm2:18469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18469) · [hiredis.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-966)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisSetTcpUserTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L327)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:327 (hiredis: redisSetTcpUserTimeout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-327) · [LMX adapter: db.lm2:18469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18469)
 
 
 <a id="method-capi_88032263b64c4a77"></a>
@@ -7012,7 +7012,7 @@ Set read/write timeout on a blocking socket.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
-| `tv` | `const_struct_timeval` | Timeout interval represented as seconds plus microseconds for the Redis connection/event timer. † |
+| `tv` | `const: struct_timeval` | Timeout interval represented as seconds plus microseconds for the Redis connection/event timer. † |
 
 **LMX result type:** `int`.
 
@@ -7022,7 +7022,7 @@ int redisSetTimeout ( redisContext * c , const struct timeval tv )
 
 **Native result:** `int`.
 
-**Call shape [`redisSetTimeout`](../db.lm2#L18674):**
+**Call shape [`redisSetTimeout`](../db.lm2#L18315):**
 
 ```lm2
 db\redis\hiredis\redisSetTimeout(input_c input_tv)
@@ -7030,9 +7030,9 @@ db\redis\hiredis\redisSetTimeout(input_c input_tv)
 
 **C implementation:** [hiredis.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-951)
 
-Source: [hiredis.c:950](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L950) · [hiredis.h:324](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L324) · [hiredis.c:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.c#L950)
+Source: [hiredis.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-950) · [hiredis.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-324) · [LMX adapter: db.lm2:18299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18299) · [hiredis.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-950)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisSetTimeout](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L324)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:324 (hiredis: redisSetTimeout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-324) · [LMX adapter: db.lm2:18299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18299)
 
 
 <a id="method-capi_e21ced71d3f77542"></a>
@@ -7050,15 +7050,15 @@ static void redis_source_add_read ( gpointer data )
 
 **Native result:** `void`.
 
-**Call shape [`redis_source_add_read`](../db.lm2#L17525):**
+**Call shape [`redis_source_add_read`](../db.lm2#L17144):**
 
 ```lm2
 db\redis\hiredis\redis_source_add_read(input_data)
 ```
 
-**Implementation in header:** [glib.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-17)
+**Implementation in header:** [glib.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-17) · [LMX adapter: db.lm2:17140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17140)
 
-Source: [glib.h:17](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L17)
+Source: [glib.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-17) · [LMX adapter: db.lm2:17140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17140)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -7078,15 +7078,15 @@ static void redis_source_add_write ( gpointer data )
 
 **Native result:** `void`.
 
-**Call shape [`redis_source_add_write`](../db.lm2#L17530):**
+**Call shape [`redis_source_add_write`](../db.lm2#L17149):**
 
 ```lm2
 db\redis\hiredis\redis_source_add_write(input_data)
 ```
 
-**Implementation in header:** [glib.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-35)
+**Implementation in header:** [glib.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-35) · [LMX adapter: db.lm2:17140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17140)
 
-Source: [glib.h:35](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L35)
+Source: [glib.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-35) · [LMX adapter: db.lm2:17140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17140)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -7108,15 +7108,15 @@ static gboolean redis_source_check ( GSource * source )
 
 **Native result:** `gboolean`.
 
-**Call shape [`redis_source_check`](../db.lm2#L20016):**
+**Call shape [`redis_source_check`](../db.lm2#L19671):**
 
 ```lm2
 db\redis\hiredis\redis_source_check(input_source)
 ```
 
-**Implementation in header:** [glib.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-81)
+**Implementation in header:** [glib.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-81) · [LMX adapter: db.lm2:19665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19665)
 
-Source: [glib.h:81](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L81)
+Source: [glib.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-81) · [LMX adapter: db.lm2:19665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19665)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -7136,15 +7136,15 @@ static void redis_source_cleanup ( gpointer data )
 
 **Native result:** `void`.
 
-**Call shape [`redis_source_cleanup`](../db.lm2#L17535):**
+**Call shape [`redis_source_cleanup`](../db.lm2#L17154):**
 
 ```lm2
 db\redis\hiredis\redis_source_cleanup(input_data)
 ```
 
-**Implementation in header:** [glib.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-53)
+**Implementation in header:** [glib.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-53) · [LMX adapter: db.lm2:17140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17140)
 
-Source: [glib.h:53](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L53)
+Source: [glib.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-53) · [LMX adapter: db.lm2:17140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17140)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -7164,15 +7164,15 @@ static void redis_source_del_read ( gpointer data )
 
 **Native result:** `void`.
 
-**Call shape [`redis_source_del_read`](../db.lm2#L17540):**
+**Call shape [`redis_source_del_read`](../db.lm2#L17159):**
 
 ```lm2
 db\redis\hiredis\redis_source_del_read(input_data)
 ```
 
-**Implementation in header:** [glib.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-26)
+**Implementation in header:** [glib.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-26) · [LMX adapter: db.lm2:17140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17140)
 
-Source: [glib.h:26](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L26)
+Source: [glib.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-26) · [LMX adapter: db.lm2:17140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17140)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -7192,15 +7192,15 @@ static void redis_source_del_write ( gpointer data )
 
 **Native result:** `void`.
 
-**Call shape [`redis_source_del_write`](../db.lm2#L17545):**
+**Call shape [`redis_source_del_write`](../db.lm2#L17164):**
 
 ```lm2
 db\redis\hiredis\redis_source_del_write(input_data)
 ```
 
-**Implementation in header:** [glib.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-44)
+**Implementation in header:** [glib.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-44) · [LMX adapter: db.lm2:17140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17140)
 
-Source: [glib.h:44](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L44)
+Source: [glib.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-44) · [LMX adapter: db.lm2:17140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17140)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -7224,15 +7224,15 @@ static gboolean redis_source_dispatch ( GSource * source , GSourceFunc callback 
 
 **Native result:** `gboolean`.
 
-**Call shape [`redis_source_dispatch`](../db.lm2#L18110):**
+**Call shape [`redis_source_dispatch`](../db.lm2#L17738):**
 
 ```lm2
 db\redis\hiredis\redis_source_dispatch(input_source input_callback input_user_data)
 ```
 
-**Implementation in header:** [glib.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-88)
+**Implementation in header:** [glib.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-88) · [LMX adapter: db.lm2:17727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17727)
 
-Source: [glib.h:88](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L88)
+Source: [glib.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-88) · [LMX adapter: db.lm2:17727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17727)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -7252,15 +7252,15 @@ static void redis_source_finalize ( GSource * source )
 
 **Native result:** `void`.
 
-**Call shape [`redis_source_finalize`](../db.lm2#L20024):**
+**Call shape [`redis_source_finalize`](../db.lm2#L19680):**
 
 ```lm2
 db\redis\hiredis\redis_source_finalize(input_source)
 ```
 
-**Implementation in header:** [glib.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-112)
+**Implementation in header:** [glib.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-112) · [LMX adapter: db.lm2:19675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19675)
 
-Source: [glib.h:112](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L112)
+Source: [glib.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-112) · [LMX adapter: db.lm2:19675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19675)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -7282,15 +7282,15 @@ static GSource * redis_source_new ( redisAsyncContext * ac )
 
 **Native result:** `GSource *`.
 
-**Call shape [`redis_source_new`](../db.lm2#L20136):**
+**Call shape [`redis_source_new`](../db.lm2#L19794):**
 
 ```lm2
 db\redis\hiredis\redis_source_new(input_ac)
 ```
 
-**Implementation in header:** [glib.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-123)
+**Implementation in header:** [glib.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-123) · [LMX adapter: db.lm2:19789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19789)
 
-Source: [glib.h:123](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L123)
+Source: [glib.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-123) · [LMX adapter: db.lm2:19789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19789)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -7313,15 +7313,15 @@ static gboolean redis_source_prepare ( GSource * source , gint * timeout_ )
 
 **Native result:** `gboolean`.
 
-**Call shape [`redis_source_prepare`](../db.lm2#L18122):**
+**Call shape [`redis_source_prepare`](../db.lm2#L17751):**
 
 ```lm2
 db\redis\hiredis\redis_source_prepare(input_source input_timeout_)
 ```
 
-**Implementation in header:** [glib.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-72)
+**Implementation in header:** [glib.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-72) · [LMX adapter: db.lm2:17743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17743)
 
-Source: [glib.h:72](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/glib.h#L72)
+Source: [glib.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-72) · [LMX adapter: db.lm2:17743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17743)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -7336,7 +7336,7 @@ Write a command to the output buffer. Use these functions in blocking mode to ge
 | Name | LMX type | Meaning |
 |---|---|---|
 | `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
-| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `format` | `const: @char` | Format string describing the conversion of values to or from text. † |
 | `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `int`.
@@ -7347,7 +7347,7 @@ int redisvAppendCommand ( redisContext * c , const char * format , va_list ap )
 
 **Native result:** `int`.
 
-**Call shape [`redisvAppendCommand`](../db.lm2#L18638):**
+**Call shape [`redisvAppendCommand`](../db.lm2#L18277):**
 
 ```lm2
 db\redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
@@ -7355,9 +7355,9 @@ db\redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
 
 **C implementation:** [hiredis.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1138)
 
-Source: [hiredis.h:344](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L344) · [hiredis.h:346](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L346)
+Source: [hiredis.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-344) · [LMX adapter: db.lm2:18267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18267) · [hiredis.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-346) · [LMX adapter: db.lm2:18267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18267)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisvAppendCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L346)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:346 (hiredis: redisvAppendCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-346) · [LMX adapter: db.lm2:18267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18267)
 
 
 <a id="method-capi_22af62533c2900ae"></a>
@@ -7372,7 +7372,7 @@ Command functions for an async context. Write the command to the output buffer a
 | `ac` | `@redisAsyncContext` | Asynchronous Redis connection context and its event callbacks. † |
 | `fn` | `@redisCallbackFn` | Completion callback invoked with the Redis reply for this command. † |
 | `privdata` | `@` | Application-defined context associated with this operation or object. † |
-| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `format` | `const: @char` | Format string describing the conversion of values to or from text. † |
 | `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `int`.
@@ -7383,7 +7383,7 @@ int redisvAsyncCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * 
 
 **Native result:** `int`.
 
-**Call shape [`redisvAsyncCommand`](../db.lm2#L18455):**
+**Call shape [`redisvAsyncCommand`](../db.lm2#L18093):**
 
 ```lm2
 db\redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_format input_ap)
@@ -7391,9 +7391,9 @@ db\redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_forma
 
 **C implementation:** [async.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-970)
 
-Source: [async.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L141) · [async.h:143](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L143) · [async.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/async.h#L141)
+Source: [async.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-141) · [LMX adapter: db.lm2:18078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18078) · [async.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-143) · [LMX adapter: db.lm2:18078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18078) · [async.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-141) · [LMX adapter: db.lm2:18078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18078)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisvAsyncCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L143)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:143 (hiredis: redisvAsyncCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-143) · [LMX adapter: db.lm2:18078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18078)
 
 
 <a id="method-capi_7574b3cb7b6069d2"></a>
@@ -7406,7 +7406,7 @@ Issue a command to Redis. In a blocking context, it is identical to calling redi
 | Name | LMX type | Meaning |
 |---|---|---|
 | `c` | `@redisContext` | Redis connection context with protocol I/O and connection state. † |
-| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `format` | `const: @char` | Format string describing the conversion of values to or from text. † |
 | `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `@`.
@@ -7417,7 +7417,7 @@ void * redisvCommand ( redisContext * c , const char * format , va_list ap )
 
 **Native result:** `void *`.
 
-**Call shape [`redisvCommand`](../db.lm2#L18655):**
+**Call shape [`redisvCommand`](../db.lm2#L18294):**
 
 ```lm2
 db\redis\hiredis\redisvCommand(input_c input_format input_ap)
@@ -7425,9 +7425,9 @@ db\redis\hiredis\redisvCommand(input_c input_format input_ap)
 
 **C implementation:** [hiredis.c:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1211)
 
-Source: [hiredis.h:350](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L350) · [hiredis.h:355](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L355)
+Source: [hiredis.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-350) · [LMX adapter: db.lm2:18281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18281) · [hiredis.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-355) · [LMX adapter: db.lm2:18281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18281)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisvCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L355)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:355 (hiredis: redisvCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-355) · [LMX adapter: db.lm2:18281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18281)
 
 
 <a id="method-capi_1a0bf8e8a4c09416"></a>
@@ -7440,7 +7440,7 @@ Functions to format a command according to the protocol.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `target` | `@@char` | Receives the newly formatted Redis protocol command buffer. † |
-| `format` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `format` | `const: @char` | Format string describing the conversion of values to or from text. † |
 | `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `int`.
@@ -7451,7 +7451,7 @@ int redisvFormatCommand ( char * * target , const char * format , va_list ap )
 
 **Native result:** `int`.
 
-**Call shape [`redisvFormatCommand`](../db.lm2#L18896):**
+**Call shape [`redisvFormatCommand`](../db.lm2#L18539):**
 
 ```lm2
 db\redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
@@ -7459,9 +7459,9 @@ db\redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
 
 **C implementation:** [hiredis.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-323)
 
-Source: [hiredis.h:139](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L139) · [hiredis.h:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L140) · [hiredis.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis.h#L139)
+Source: [hiredis.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-139) · [LMX adapter: db.lm2:18529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18529) · [hiredis.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-140) · [LMX adapter: db.lm2:18529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18529) · [hiredis.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-139) · [LMX adapter: db.lm2:18529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18529)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: redisvFormatCommand](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L140)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:140 (hiredis: redisvFormatCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-140) · [LMX adapter: db.lm2:18529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18529)
 
 
 <a id="method-capi_5ea7d1363dddcc81"></a>
@@ -7483,7 +7483,7 @@ void * sdsAllocPtr ( sds s )
 
 **Native result:** `void *`.
 
-**Call shape [`sdsAllocPtr`](../db.lm2#L20379):**
+**Call shape [`sdsAllocPtr`](../db.lm2#L20041):**
 
 ```lm2
 db\redis\hiredis\sdsAllocPtr(input_s)
@@ -7491,9 +7491,9 @@ db\redis\hiredis\sdsAllocPtr(input_s)
 
 **C implementation:** [sds.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-290)
 
-Source: [sds.c:288](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L288) · [sds.h:270](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L270)
+Source: [sds.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-288) · [sds.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-270) · [LMX adapter: db.lm2:20034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20034)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsAllocPtr](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L270)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:270 (hiredis: sdsAllocPtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-270) · [LMX adapter: db.lm2:20034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20034)
 
 
 <a id="method-capi_c372b436a49df255"></a>
@@ -7515,7 +7515,7 @@ size_t sdsAllocSize ( sds s )
 
 **Native result:** `size_t`.
 
-**Call shape [`sdsAllocSize`](../db.lm2#L20390):**
+**Call shape [`sdsAllocSize`](../db.lm2#L20052):**
 
 ```lm2
 db\redis\hiredis\sdsAllocSize(input_s)
@@ -7535,9 +7535,9 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [sds.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-283)
 
-Source: [sds.c:276](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L276) · [sds.h:269](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L269)
+Source: [sds.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-276) · [sds.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-269) · [LMX adapter: db.lm2:20045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20045)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsAllocSize](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L269)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:269 (hiredis: sdsAllocSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-269) · [LMX adapter: db.lm2:20045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20045)
 
 
 <a id="method-capi_d65909a53c2109f9"></a>
@@ -7558,7 +7558,7 @@ void sdsIncrLen ( sds s , int incr )
 
 **Native result:** `void`.
 
-**Call shape [`sdsIncrLen`](../db.lm2#L19186):**
+**Call shape [`sdsIncrLen`](../db.lm2#L18829):**
 
 ```lm2
 db\redis\hiredis\sdsIncrLen(input_s input_incr)
@@ -7590,9 +7590,9 @@ sdsIncrLen(s, nread);
 
 **C implementation:** [sds.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-317)
 
-Source: [sds.c:294](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L294) · [sds.h:267](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L267) · [sds.c:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L294)
+Source: [sds.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-294) · [sds.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-267) · [LMX adapter: db.lm2:18821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18821) · [sds.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-294)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsIncrLen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L267)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:267 (hiredis: sdsIncrLen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-267) · [LMX adapter: db.lm2:18821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18821)
 
 
 <a id="method-capi_625857ea8da979dd"></a>
@@ -7615,7 +7615,7 @@ sds sdsMakeRoomFor ( sds s , size_t addlen )
 
 **Native result:** `sds`.
 
-**Call shape [`sdsMakeRoomFor`](../db.lm2#L19217):**
+**Call shape [`sdsMakeRoomFor`](../db.lm2#L18860):**
 
 ```lm2
 db\redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
@@ -7635,9 +7635,9 @@ by sdslen(), but only the free buffer space we have.
 
 **C implementation:** [sds.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-197)
 
-Source: [sds.c:191](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L191) · [sds.h:265](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L265) · [sds.h:266](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L266) · [sds.c:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L191) · [sds.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.h#L265)
+Source: [sds.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-191) · [sds.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-265) · [LMX adapter: db.lm2:18852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18852) · [sds.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-266) · [LMX adapter: db.lm2:18852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18852) · [sds.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-191) · [sds.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-265) · [LMX adapter: db.lm2:18852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18852)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsMakeRoomFor](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L266)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:266 (hiredis: sdsMakeRoomFor)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-266) · [LMX adapter: db.lm2:18852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18852)
 
 
 <a id="method-capi_0e8553d2517efa63"></a>
@@ -7659,7 +7659,7 @@ sds sdsRemoveFreeSpace ( sds s )
 
 **Native result:** `sds`.
 
-**Call shape [`sdsRemoveFreeSpace`](../db.lm2#L20368):**
+**Call shape [`sdsRemoveFreeSpace`](../db.lm2#L20030):**
 
 ```lm2
 db\redis\hiredis\sdsRemoveFreeSpace(input_s)
@@ -7675,9 +7675,9 @@ references must be substituted with the new pointer returned by the call.
 
 **C implementation:** [sds.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-250)
 
-Source: [sds.c:244](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L244) · [sds.h:268](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L268)
+Source: [sds.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-244) · [sds.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-268) · [LMX adapter: db.lm2:20023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20023)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsRemoveFreeSpace](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L268)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:268 (hiredis: sdsRemoveFreeSpace)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-268) · [LMX adapter: db.lm2:20023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20023)
 
 
 <a id="method-capi_3140008981a5ca51"></a>
@@ -7688,7 +7688,7 @@ Source: [sds.c:244](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `argc` | `int` | Number of strings to join or argument slots produced by splitting, according to this operation. † |
-| `argv` | `char_ptr_array_parameter` | Array of strings to join into one SDS string. † |
+| `argv` | `@[]@char` | Array of strings to join into one SDS string. † |
 
 **LMX result type:** `int`.
 
@@ -7698,15 +7698,15 @@ int sdsTest ( int argc , char * argv [ ] )
 
 **Native result:** `int`.
 
-**Call shape [`sdsTest`](../db.lm2#L18048):**
+**Call shape [`sdsTest`](../db.lm2#L17674):**
 
 ```lm2
 db\redis\hiredis\sdsTest(input_argc input_argv)
 ```
 
-Source: [sds.h:281](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L281)
+Source: [sds.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-281) · [LMX adapter: db.lm2:17667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17667)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsTest](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L281)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:281 (hiredis: sdsTest)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-281) · [LMX adapter: db.lm2:17667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17667)
 
 
 <a id="method-capi_cff81671f128a4bf"></a>
@@ -7724,7 +7724,7 @@ void sds_free ( void * ptr )
 
 **Native result:** `void`.
 
-**Call shape [`sds_free`](../db.lm2#L19959):**
+**Call shape [`sds_free`](../db.lm2#L19612):**
 
 ```lm2
 db\redis\hiredis\sds_free(input_ptr)
@@ -7732,9 +7732,9 @@ db\redis\hiredis\sds_free(input_ptr)
 
 **C implementation:** [sds.c:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1116)
 
-Source: [sds.h:278](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L278)
+Source: [sds.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-278) · [LMX adapter: db.lm2:19603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19603)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sds_free](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L278)
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:278 (hiredis: sds_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-278) · [LMX adapter: db.lm2:19603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19603)
 
 
 <a id="method-capi_1195bd3f70855df0"></a>
@@ -7756,7 +7756,7 @@ void * sds_malloc ( size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`sds_malloc`](../db.lm2#L20455):**
+**Call shape [`sds_malloc`](../db.lm2#L20117):**
 
 ```lm2
 db\redis\hiredis\sds_malloc(input_size)
@@ -7775,9 +7775,9 @@ even if they use a different allocator.
 
 **C implementation:** [sds.c:1114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1114)
 
-Source: [sds.c:1109](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L1109) · [sds.h:272](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L272) · [sds.h:276](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L276) · [sds.c:1109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L1109) · [sds.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.h#L272)
+Source: [sds.c:1109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1109) · [sds.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-272) · [LMX adapter: db.lm2:20104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20104) · [sds.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-276) · [LMX adapter: db.lm2:20104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20104) · [sds.c:1109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1109) · [sds.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-272) · [LMX adapter: db.lm2:20104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20104)
 
-**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sds_malloc](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L276)
+**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:276 (hiredis: sds_malloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-276) · [LMX adapter: db.lm2:20104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20104)
 
 
 <a id="method-capi_d5f2eea9b536de88"></a>
@@ -7798,7 +7798,7 @@ void * sds_realloc ( void * ptr , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`sds_realloc`](../db.lm2#L18164):**
+**Call shape [`sds_realloc`](../db.lm2#L17793):**
 
 ```lm2
 db\redis\hiredis\sds_realloc(input_ptr input_size)
@@ -7806,9 +7806,9 @@ db\redis\hiredis\sds_realloc(input_ptr input_size)
 
 **C implementation:** [sds.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1115)
 
-Source: [sds.h:277](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L277)
+Source: [sds.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-277) · [LMX adapter: db.lm2:17780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17780)
 
-**Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sds_realloc](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L277)
+**Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:277 (hiredis: sds_realloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-277) · [LMX adapter: db.lm2:17780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17780)
 
 
 <a id="method-capi_a07f1f7b78e3037c"></a>
@@ -7820,7 +7820,7 @@ sdsalloc() = sdsavail() + sdslen()
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_sds` | Redis dynamic string containing character data and a stored length. † |
+| `s` | `const: sds` | Redis dynamic string containing character data and a stored length. † |
 
 **LMX result type:** `size_t`.
 
@@ -7830,17 +7830,17 @@ static inline size_t sdsalloc ( const sds s )
 
 **Native result:** `size_t`.
 
-**Call shape [`sdsalloc`](../db.lm2#L17346):**
+**Call shape [`sdsalloc`](../db.lm2#L16995):**
 
 ```lm2
 db\redis\hiredis\sdsalloc(input_s)
 ```
 
-**Implementation in header:** [sds.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-190)
+**Implementation in header:** [sds.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-190) · [LMX adapter: db.lm2:16989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16989)
 
-Source: [sds.h:189](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L189) · [sds.h:190](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L190)
+Source: [sds.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-189) · [LMX adapter: db.lm2:16989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16989) · [sds.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-190) · [LMX adapter: db.lm2:16989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16989)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsalloc](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L190)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:190 (hiredis: sdsalloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-190) · [LMX adapter: db.lm2:16989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16989)
 
 
 <a id="method-capi_6f092252bab7e64b"></a>
@@ -7850,7 +7850,7 @@ Source: [sds.h:189](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_sds` | Redis dynamic string containing character data and a stored length. † |
+| `s` | `const: sds` | Redis dynamic string containing character data and a stored length. † |
 
 **LMX result type:** `size_t`.
 
@@ -7860,17 +7860,17 @@ static inline size_t sdsavail ( const sds s )
 
 **Native result:** `size_t`.
 
-**Call shape [`sdsavail`](../db.lm2#L17351):**
+**Call shape [`sdsavail`](../db.lm2#L17000):**
 
 ```lm2
 db\redis\hiredis\sdsavail(input_s)
 ```
 
-**Implementation in header:** [sds.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-114)
+**Implementation in header:** [sds.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-114) · [LMX adapter: db.lm2:16989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16989)
 
-Source: [sds.h:114](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L114)
+Source: [sds.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-114) · [LMX adapter: db.lm2:16989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16989)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsavail](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L114)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:114 (hiredis: sdsavail)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-114) · [LMX adapter: db.lm2:16989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16989)
 
 
 <a id="method-capi_c663a12f3c6c3465"></a>
@@ -7883,7 +7883,7 @@ Append the specified null termianted C string to the sds string 's'.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
-| `t` | `const_char_ptr` | Source text/bytes used to initialize, append to or replace the SDS contents. † |
+| `t` | `const: @char` | Source text/bytes used to initialize, append to or replace the SDS contents. † |
 
 **LMX result type:** `sds`.
 
@@ -7893,7 +7893,7 @@ sds sdscat ( sds s , const char * t )
 
 **Native result:** `sds`.
 
-**Call shape [`sdscat`](../db.lm2#L19072):**
+**Call shape [`sdscat`](../db.lm2#L18715):**
 
 ```lm2
 db\redis\hiredis\sdscat(input_s input_t)
@@ -7909,9 +7909,9 @@ references must be substituted with the new pointer returned by the call.
 
 **C implementation:** [sds.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-396)
 
-Source: [sds.c:392](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L392) · [sds.h:235](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L235) · [sds.c:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L392)
+Source: [sds.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-392) · [sds.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-235) · [LMX adapter: db.lm2:18707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18707) · [sds.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-392)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscat](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L235)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:235 (hiredis: sdscat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-235) · [LMX adapter: db.lm2:18707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18707)
 
 
 <a id="method-capi_ea1817eabf280a90"></a>
@@ -7922,7 +7922,7 @@ Source: [sds.c:392](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
-| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `fmt` | `const: @char` | Format string describing the conversion of values to or from text. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -7939,9 +7939,9 @@ sds sdscatfmt ( sds s , char const * fmt , ... )
 
 **C implementation:** [sds.c:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-584)
 
-Source: [sds.h:248](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L248)
+Source: [sds.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-248) · [LMX description: databases_hiredis.lmx:518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-518)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscatfmt](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L248)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:248 (hiredis: sdscatfmt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-248) · [LMX description: databases_hiredis.lmx:518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-518)
 
 
 <a id="method-capi_770021b9490020c8"></a>
@@ -7954,7 +7954,7 @@ Append the specified binary-safe string pointed by 't' of 'len' bytes to the end
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
-| `t` | `const_void_ptr` | Source text/bytes used to initialize, append to or replace the SDS contents. † |
+| `t` | `const: @` | Source text/bytes used to initialize, append to or replace the SDS contents. † |
 | `len` | `size_t` | Byte length of the source text or requested resulting string size. † |
 
 **LMX result type:** `sds`.
@@ -7965,7 +7965,7 @@ sds sdscatlen ( sds s , const void * t , size_t len )
 
 **Native result:** `sds`.
 
-**Call shape [`sdscatlen`](../db.lm2#L19173):**
+**Call shape [`sdscatlen`](../db.lm2#L18816):**
 
 ```lm2
 db\redis\hiredis\sdscatlen(input_s input_t input_len)
@@ -7981,9 +7981,9 @@ references must be substituted with the new pointer returned by the call.
 
 **C implementation:** [sds.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-381)
 
-Source: [sds.c:376](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L376) · [sds.h:234](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L234) · [sds.c:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L376)
+Source: [sds.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-376) · [sds.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-234) · [LMX adapter: db.lm2:18805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18805) · [sds.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-376)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscatlen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L234)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:234 (hiredis: sdscatlen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-234) · [LMX adapter: db.lm2:18805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18805)
 
 
 <a id="method-capi_22804c7b2d8d47ab"></a>
@@ -7994,7 +7994,7 @@ Source: [sds.c:376](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
-| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `fmt` | `const: @char` | Format string describing the conversion of values to or from text. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -8011,9 +8011,9 @@ sds sdscatprintf ( sds s , const char * fmt , ... ) __attribute__ ( ( format ( p
 
 **C implementation:** [sds.c:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-559)
 
-Source: [sds.h:242](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L242)
+Source: [sds.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-242) · [LMX description: databases_hiredis.lmx:520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-520)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscatprintf](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L242)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:242 (hiredis: sdscatprintf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-242) · [LMX description: databases_hiredis.lmx:520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-520)
 
 
 <a id="method-capi_15a8ebc275173bed"></a>
@@ -8026,7 +8026,7 @@ Append to the sds string "s" an escaped string representation where all the non-
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
-| `p` | `const_char_ptr` | Source bytes to append using an escaped printable representation. † |
+| `p` | `const: @char` | Source bytes to append using an escaped printable representation. † |
 | `len` | `size_t` | Byte length of the source text or requested resulting string size. † |
 
 **LMX result type:** `sds`.
@@ -8037,7 +8037,7 @@ sds sdscatrepr ( sds s , const char * p , size_t len )
 
 **Native result:** `sds`.
 
-**Call shape [`sdscatrepr`](../db.lm2#L19114):**
+**Call shape [`sdscatrepr`](../db.lm2#L18757):**
 
 ```lm2
 db\redis\hiredis\sdscatrepr(input_s input_p input_len)
@@ -8053,9 +8053,9 @@ references must be substituted with the new pointer returned by the call.
 
 **C implementation:** [sds.c:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-875)
 
-Source: [sds.c:869](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L869) · [sds.h:259](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L259) · [sds.c:869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L869)
+Source: [sds.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-869) · [sds.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-259) · [LMX adapter: db.lm2:18746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18746) · [sds.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-869)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscatrepr](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L259)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:259 (hiredis: sdscatrepr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-259) · [LMX adapter: db.lm2:18746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18746)
 
 
 <a id="method-capi_1219456f18aa2970"></a>
@@ -8068,7 +8068,7 @@ Append the specified sds 't' to the existing sds 's'.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
-| `t` | `const_sds` | Redis dynamic string containing character data and a stored length. † |
+| `t` | `const: sds` | Redis dynamic string containing character data and a stored length. † |
 
 **LMX result type:** `sds`.
 
@@ -8078,7 +8078,7 @@ sds sdscatsds ( sds s , const sds t )
 
 **Native result:** `sds`.
 
-**Call shape [`sdscatsds`](../db.lm2#L19157):**
+**Call shape [`sdscatsds`](../db.lm2#L18800):**
 
 ```lm2
 db\redis\hiredis\sdscatsds(input_s input_t)
@@ -8094,9 +8094,9 @@ references must be substituted with the new pointer returned by the call.
 
 **C implementation:** [sds.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-404)
 
-Source: [sds.c:400](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L400) · [sds.h:236](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L236)
+Source: [sds.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-400) · [sds.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-236) · [LMX adapter: db.lm2:18792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18792)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscatsds](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L236)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:236 (hiredis: sdscatsds)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-236) · [LMX adapter: db.lm2:18792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18792)
 
 
 <a id="method-capi_36effcd5d7e6769b"></a>
@@ -8109,7 +8109,7 @@ Like sdscatprintf() but gets va_list instead of being variadic.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
-| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `fmt` | `const: @char` | Format string describing the conversion of values to or from text. † |
 | `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `sds`.
@@ -8120,7 +8120,7 @@ sds sdscatvprintf ( sds s , const char * fmt , va_list ap )
 
 **Native result:** `sds`.
 
-**Call shape [`sdscatvprintf`](../db.lm2#L19144):**
+**Call shape [`sdscatvprintf`](../db.lm2#L18787):**
 
 ```lm2
 db\redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
@@ -8128,9 +8128,9 @@ db\redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
 
 **C implementation:** [sds.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-506)
 
-Source: [sds.c:505](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L505) · [sds.h:240](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L240)
+Source: [sds.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-505) · [sds.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-240) · [LMX adapter: db.lm2:18777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18777)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscatvprintf](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L240)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:240 (hiredis: sdscatvprintf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-240) · [LMX adapter: db.lm2:18777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18777)
 
 
 <a id="method-capi_904e39db26b10c4f"></a>
@@ -8150,7 +8150,7 @@ void sdsclear ( sds s )
 
 **Native result:** `void`.
 
-**Call shape [`sdsclear`](../db.lm2#L20401):**
+**Call shape [`sdsclear`](../db.lm2#L20063):**
 
 ```lm2
 db\redis\hiredis\sdsclear(input_s)
@@ -8158,9 +8158,9 @@ db\redis\hiredis\sdsclear(input_s)
 
 **C implementation:** [sds.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-186)
 
-Source: [sds.c:182](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L182) · [sds.h:252](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L252)
+Source: [sds.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-182) · [sds.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-252) · [LMX adapter: db.lm2:20056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20056)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsclear](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L252)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:252 (hiredis: sdsclear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-252) · [LMX adapter: db.lm2:20056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20056)
 
 
 <a id="method-capi_eb5f7451e448fa2e"></a>
@@ -8172,8 +8172,8 @@ Compare two sds strings s1 and s2 with memcmp().
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `const_sds` | Redis dynamic string containing character data and a stored length. † |
-| `s2` | `const_sds` | Redis dynamic string containing character data and a stored length. † |
+| `s1` | `const: sds` | Redis dynamic string containing character data and a stored length. † |
+| `s2` | `const: sds` | Redis dynamic string containing character data and a stored length. † |
 
 **LMX result type:** `int`.
 
@@ -8189,7 +8189,7 @@ If two strings share exactly the same prefix, but one of the two has
 additional characters, the longer string is considered to be greater than
 the smaller one.
 
-**Call shape [`sdscmp`](../db.lm2#L17326):**
+**Call shape [`sdscmp`](../db.lm2#L16975):**
 
 ```lm2
 db\redis\hiredis\sdscmp(input_s1 input_s2)
@@ -8197,9 +8197,9 @@ db\redis\hiredis\sdscmp(input_s1 input_s2)
 
 **C implementation:** [sds.c:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-784)
 
-Source: [sds.c:773](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L773) · [sds.h:253](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L253)
+Source: [sds.c:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-773) · [sds.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-253) · [LMX adapter: db.lm2:16964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16964)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscmp](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L253)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:253 (hiredis: sdscmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-253) · [LMX adapter: db.lm2:16964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16964)
 
 
 <a id="method-capi_b4ce178c3dd22948"></a>
@@ -8212,7 +8212,7 @@ Like sdscpylen() but 't' must be a null-terminated string so that the length of 
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
-| `t` | `const_char_ptr` | Source text/bytes used to initialize, append to or replace the SDS contents. † |
+| `t` | `const: @char` | Source text/bytes used to initialize, append to or replace the SDS contents. † |
 
 **LMX result type:** `sds`.
 
@@ -8222,7 +8222,7 @@ sds sdscpy ( sds s , const char * t )
 
 **Native result:** `sds`.
 
-**Call shape [`sdscpy`](../db.lm2#L19080):**
+**Call shape [`sdscpy`](../db.lm2#L18723):**
 
 ```lm2
 db\redis\hiredis\sdscpy(input_s input_t)
@@ -8230,9 +8230,9 @@ db\redis\hiredis\sdscpy(input_s input_t)
 
 **C implementation:** [sds.c:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-423)
 
-Source: [sds.c:421](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L421) · [sds.h:238](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L238) · [sds.c:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L421)
+Source: [sds.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-421) · [sds.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-238) · [LMX adapter: db.lm2:18707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18707) · [sds.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-421)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscpy](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L238)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:238 (hiredis: sdscpy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-238) · [LMX adapter: db.lm2:18707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18707)
 
 
 <a id="method-capi_208fff52ff97d2c0"></a>
@@ -8245,7 +8245,7 @@ Destructively modify the sds string 's' to hold the specified binary safe string
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
-| `t` | `const_char_ptr` | Source text/bytes used to initialize, append to or replace the SDS contents. † |
+| `t` | `const: @char` | Source text/bytes used to initialize, append to or replace the SDS contents. † |
 | `len` | `size_t` | Byte length of the source text or requested resulting string size. † |
 
 **LMX result type:** `sds`.
@@ -8256,7 +8256,7 @@ sds sdscpylen ( sds s , const char * t , size_t len )
 
 **Native result:** `sds`.
 
-**Call shape [`sdscpylen`](../db.lm2#L19129):**
+**Call shape [`sdscpylen`](../db.lm2#L18772):**
 
 ```lm2
 db\redis\hiredis\sdscpylen(input_s input_t input_len)
@@ -8264,9 +8264,9 @@ db\redis\hiredis\sdscpylen(input_s input_t input_len)
 
 **C implementation:** [sds.c:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-410)
 
-Source: [sds.c:408](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L408) · [sds.h:237](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L237) · [sds.c:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L408)
+Source: [sds.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-408) · [sds.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-237) · [LMX adapter: db.lm2:18761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18761) · [sds.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-408)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdscpylen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L237)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:237 (hiredis: sdscpylen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-237) · [LMX adapter: db.lm2:18761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18761)
 
 
 <a id="method-capi_2573fd0ba47db05c"></a>
@@ -8278,7 +8278,7 @@ Duplicate an sds string.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_sds` | Redis dynamic string containing character data and a stored length. † |
+| `s` | `const: sds` | Redis dynamic string containing character data and a stored length. † |
 
 **LMX result type:** `sds`.
 
@@ -8288,7 +8288,7 @@ sds sdsdup ( const sds s )
 
 **Native result:** `sds`.
 
-**Call shape [`sdsdup`](../db.lm2#L17336):**
+**Call shape [`sdsdup`](../db.lm2#L16985):**
 
 ```lm2
 db\redis\hiredis\sdsdup(input_s)
@@ -8296,9 +8296,9 @@ db\redis\hiredis\sdsdup(input_s)
 
 **C implementation:** [sds.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-153)
 
-Source: [sds.c:152](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L152) · [sds.h:231](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L231)
+Source: [sds.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-152) · [sds.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-231) · [LMX adapter: db.lm2:16979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16979)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsdup](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L231)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:231 (hiredis: sdsdup)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-231) · [LMX adapter: db.lm2:16979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16979)
 
 
 <a id="method-capi_71b9a254666d4ec2"></a>
@@ -8318,7 +8318,7 @@ sds sdsempty ( void )
 
 **Native result:** `sds`.
 
-**Call shape [`sdsempty`](../db.lm2#L19502):**
+**Call shape [`sdsempty`](../db.lm2#L19145):**
 
 ```lm2
 db\redis\hiredis\sdsempty()
@@ -8326,9 +8326,9 @@ db\redis\hiredis\sdsempty()
 
 **C implementation:** [sds.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-142)
 
-Source: [sds.c:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L140) · [sds.h:230](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L230)
+Source: [sds.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-140) · [sds.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-230) · [LMX adapter: db.lm2:19139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19139)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsempty](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L230)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:230 (hiredis: sdsempty)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-230) · [LMX adapter: db.lm2:19139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19139)
 
 
 <a id="method-capi_571e7a3d75625160"></a>
@@ -8348,7 +8348,7 @@ void sdsfree ( sds s )
 
 **Native result:** `void`.
 
-**Call shape [`sdsfree`](../db.lm2#L20407):**
+**Call shape [`sdsfree`](../db.lm2#L20069):**
 
 ```lm2
 db\redis\hiredis\sdsfree(input_s)
@@ -8356,9 +8356,9 @@ db\redis\hiredis\sdsfree(input_s)
 
 **C implementation:** [sds.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-158)
 
-Source: [sds.c:157](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L157) · [sds.h:232](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L232)
+Source: [sds.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-157) · [sds.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-232) · [LMX adapter: db.lm2:20056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20056)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsfree](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L232)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:232 (hiredis: sdsfree)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-232) · [LMX adapter: db.lm2:20056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20056)
 
 
 <a id="method-capi_6070977ddb5dcee7"></a>
@@ -8379,7 +8379,7 @@ void sdsfreesplitres ( sds * tokens , int count )
 
 **Native result:** `void`.
 
-**Call shape [`sdsfreesplitres`](../db.lm2#L18972):**
+**Call shape [`sdsfreesplitres`](../db.lm2#L18615):**
 
 ```lm2
 db\redis\hiredis\sdsfreesplitres(input_tokens input_count)
@@ -8387,9 +8387,9 @@ db\redis\hiredis\sdsfreesplitres(input_tokens input_count)
 
 **C implementation:** [sds.c:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-862)
 
-Source: [sds.c:861](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L861) · [sds.h:255](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L255) · [sds.c:861](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L861)
+Source: [sds.c:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-861) · [sds.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-255) · [LMX adapter: db.lm2:18608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18608) · [sds.c:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-861)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsfreesplitres](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L255)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:255 (hiredis: sdsfreesplitres)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-255) · [LMX adapter: db.lm2:18608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18608)
 
 
 <a id="method-capi_7bc95fdc5e030697"></a>
@@ -8411,7 +8411,7 @@ sds sdsfromlonglong ( long long value )
 
 **Native result:** `sds`.
 
-**Call shape [`sdsfromlonglong`](../db.lm2#L17619):**
+**Call shape [`sdsfromlonglong`](../db.lm2#L17238):**
 
 ```lm2
 db\redis\hiredis\sdsfromlonglong(input_value)
@@ -8426,9 +8426,9 @@ sdscatprintf(sdsempty(),"%lld\n", value);
 
 **C implementation:** [sds.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-498)
 
-Source: [sds.c:494](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L494) · [sds.h:258](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L258) · [sds.c:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L494)
+Source: [sds.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-494) · [sds.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-258) · [LMX adapter: db.lm2:17232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17232) · [sds.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-494)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsfromlonglong](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L258)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:258 (hiredis: sdsfromlonglong)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-258) · [LMX adapter: db.lm2:17232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17232)
 
 
 <a id="method-capi_e28f98ce51d45b5a"></a>
@@ -8451,7 +8451,7 @@ sds sdsgrowzero ( sds s , size_t len )
 
 **Native result:** `sds`.
 
-**Call shape [`sdsgrowzero`](../db.lm2#L19240):**
+**Call shape [`sdsgrowzero`](../db.lm2#L18883):**
 
 ```lm2
 db\redis\hiredis\sdsgrowzero(input_s input_len)
@@ -8467,9 +8467,9 @@ is performed.
 
 **C implementation:** [sds.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-363)
 
-Source: [sds.c:358](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L358) · [sds.h:233](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L233) · [sds.c:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L358)
+Source: [sds.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-358) · [sds.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-233) · [LMX adapter: db.lm2:18874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18874) · [sds.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-358)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsgrowzero](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L233)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:233 (hiredis: sdsgrowzero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-233) · [LMX adapter: db.lm2:18874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18874)
 
 
 <a id="method-capi_ac4646f1a3f022cb"></a>
@@ -8488,17 +8488,17 @@ static inline void sdsinclen ( sds s , size_t inc )
 
 **Native result:** `void`.
 
-**Call shape [`sdsinclen`](../db.lm2#L19227):**
+**Call shape [`sdsinclen`](../db.lm2#L18870):**
 
 ```lm2
 db\redis\hiredis\sdsinclen(input_s input_inc)
 ```
 
-**Implementation in header:** [sds.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-164)
+**Implementation in header:** [sds.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-164) · [LMX adapter: db.lm2:18864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18864)
 
-Source: [sds.h:164](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L164)
+Source: [sds.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-164) · [LMX adapter: db.lm2:18864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18864)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsinclen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L164)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:164 (hiredis: sdsinclen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-164) · [LMX adapter: db.lm2:18864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18864)
 
 
 <a id="method-capi_62cc635fee6ac47e"></a>
@@ -8522,7 +8522,7 @@ sds sdsjoin ( char * * argv , int argc , char * sep )
 
 **Native result:** `sds`.
 
-**Call shape [`sdsjoin`](../db.lm2#L18930):**
+**Call shape [`sdsjoin`](../db.lm2#L18573):**
 
 ```lm2
 db\redis\hiredis\sdsjoin(input_argv input_argc input_sep)
@@ -8530,9 +8530,9 @@ db\redis\hiredis\sdsjoin(input_argv input_argc input_sep)
 
 **C implementation:** [sds.c:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1086)
 
-Source: [sds.c:1084](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L1084) · [sds.h:262](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L262) · [sds.c:1084](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L1084)
+Source: [sds.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1084) · [sds.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-262) · [LMX adapter: db.lm2:18563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18563) · [sds.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1084)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsjoin](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L262)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:262 (hiredis: sdsjoin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-262) · [LMX adapter: db.lm2:18563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18563)
 
 
 <a id="method-capi_1aeb3ac667375cb6"></a>
@@ -8546,7 +8546,7 @@ Like sdsjoin, but joins an array of SDS strings.
 |---|---|---|
 | `argv` | `@sds` | Redis dynamic string containing character data and a stored length. † |
 | `argc` | `int` | Number of strings to join or argument slots produced by splitting, according to this operation. † |
-| `sep` | `const_char_ptr` | Separator text inserted between strings or used to split the source text. † |
+| `sep` | `const: @char` | Separator text inserted between strings or used to split the source text. † |
 | `seplen` | `size_t` | Length or extent of the data referenced by `sep`. † |
 
 **LMX result type:** `sds`.
@@ -8557,7 +8557,7 @@ sds sdsjoinsds ( sds * argv , int argc , const char * sep , size_t seplen )
 
 **Native result:** `sds`.
 
-**Call shape [`sdsjoinsds`](../db.lm2#L19008):**
+**Call shape [`sdsjoinsds`](../db.lm2#L18651):**
 
 ```lm2
 db\redis\hiredis\sdsjoinsds(input_argv input_argc input_sep input_seplen)
@@ -8565,9 +8565,9 @@ db\redis\hiredis\sdsjoinsds(input_argv input_argc input_sep input_seplen)
 
 **C implementation:** [sds.c:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1098)
 
-Source: [sds.c:1097](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L1097) · [sds.h:263](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L263) · [sds.c:1097](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L1097)
+Source: [sds.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1097) · [sds.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-263) · [LMX adapter: db.lm2:18639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18639) · [sds.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1097)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsjoinsds](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L263)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:263 (hiredis: sdsjoinsds)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-263) · [LMX adapter: db.lm2:18639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18639)
 
 
 <a id="method-capi_7c33f7f035161c35"></a>
@@ -8577,7 +8577,7 @@ Source: [sds.c:1097](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_sds` | Redis dynamic string containing character data and a stored length. † |
+| `s` | `const: sds` | Redis dynamic string containing character data and a stored length. † |
 
 **LMX result type:** `size_t`.
 
@@ -8587,17 +8587,17 @@ static inline size_t sdslen ( const sds s )
 
 **Native result:** `size_t`.
 
-**Call shape [`sdslen`](../db.lm2#L17356):**
+**Call shape [`sdslen`](../db.lm2#L17005):**
 
 ```lm2
 db\redis\hiredis\sdslen(input_s)
 ```
 
-**Implementation in header:** [sds.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-97)
+**Implementation in header:** [sds.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-97) · [LMX adapter: db.lm2:16989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16989)
 
-Source: [sds.h:97](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L97)
+Source: [sds.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-97) · [LMX adapter: db.lm2:16989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16989)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdslen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L97)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:97 (hiredis: sdslen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-97) · [LMX adapter: db.lm2:16989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16989)
 
 
 <a id="method-capi_cb6a6d6763f47f98"></a>
@@ -8610,8 +8610,8 @@ Modify the string substituting all the occurrences of the set of characters spec
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
-| `from` | `const_char_ptr` | Parallel source/replacement character table for in-place character mapping. † |
-| `to` | `const_char_ptr` | Parallel source/replacement character table for in-place character mapping. † |
+| `from` | `const: @char` | Parallel source/replacement character table for in-place character mapping. † |
+| `to` | `const: @char` | Parallel source/replacement character table for in-place character mapping. † |
 | `setlen` | `size_t` | Number of character mappings in the parallel from/to tables. † |
 
 **LMX result type:** `sds`.
@@ -8622,7 +8622,7 @@ sds sdsmapchars ( sds s , const char * from , const char * to , size_t setlen )
 
 **Native result:** `sds`.
 
-**Call shape [`sdsmapchars`](../db.lm2#L19098):**
+**Call shape [`sdsmapchars`](../db.lm2#L18741):**
 
 ```lm2
 db\redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
@@ -8641,9 +8641,9 @@ as the input pointer since no resize is needed.
 
 **C implementation:** [sds.c:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1070)
 
-Source: [sds.c:1061](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L1061) · [sds.h:261](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L261) · [sds.c:1061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L1061)
+Source: [sds.c:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1061) · [sds.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-261) · [LMX adapter: db.lm2:18728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18728) · [sds.c:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1061)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsmapchars](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L261)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:261 (hiredis: sdsmapchars)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-261) · [LMX adapter: db.lm2:18728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18728)
 
 
 <a id="method-capi_de12b44eb4bf15d6"></a>
@@ -8655,7 +8655,7 @@ Create a new sds string starting from a null terminated C string.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `init` | `const_char_ptr` | Source text/bytes used to initialize, append to or replace the SDS contents. † |
+| `init` | `const: @char` | Source text/bytes used to initialize, append to or replace the SDS contents. † |
 
 **LMX result type:** `sds`.
 
@@ -8665,7 +8665,7 @@ sds sdsnew ( const char * init )
 
 **Native result:** `sds`.
 
-**Call shape [`sdsnew`](../db.lm2#L17258):**
+**Call shape [`sdsnew`](../db.lm2#L16927):**
 
 ```lm2
 db\redis\hiredis\sdsnew(input_init)
@@ -8673,9 +8673,9 @@ db\redis\hiredis\sdsnew(input_init)
 
 **C implementation:** [sds.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-147)
 
-Source: [sds.c:146](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L146) · [sds.h:229](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L229) · [sds.c:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L146)
+Source: [sds.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-146) · [sds.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-229) · [LMX adapter: db.lm2:16921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16921) · [sds.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-146)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsnew](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L229)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:229 (hiredis: sdsnew)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-229) · [LMX adapter: db.lm2:16921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16921)
 
 
 <a id="method-capi_de7fa1cce642e54b"></a>
@@ -8687,7 +8687,7 @@ Create a new sds string with the content specified by the 'init' pointer and 'in
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `init` | `const_void_ptr` | Source text/bytes used to initialize, append to or replace the SDS contents. † |
+| `init` | `const: @` | Source text/bytes used to initialize, append to or replace the SDS contents. † |
 | `initlen` | `size_t` | Length or extent of the data referenced by `init`. † |
 
 **LMX result type:** `sds`.
@@ -8698,7 +8698,7 @@ sds sdsnewlen ( const void * init , size_t initlen )
 
 **Native result:** `sds`.
 
-**Call shape [`sdsnewlen`](../db.lm2#L18023):**
+**Call shape [`sdsnewlen`](../db.lm2#L17649):**
 
 ```lm2
 db\redis\hiredis\sdsnewlen(input_init input_initlen)
@@ -8720,9 +8720,9 @@ end of the string. However the string is binary safe and can contain
 
 **C implementation:** [sds.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-83)
 
-Source: [sds.c:71](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L71) · [sds.h:228](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L228) · [sds.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L71)
+Source: [sds.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-71) · [sds.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-228) · [LMX adapter: db.lm2:17640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17640) · [sds.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-71)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsnewlen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L228)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:228 (hiredis: sdsnewlen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-228) · [LMX adapter: db.lm2:17640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17640)
 
 
 <a id="method-capi_89268329fd5df91a"></a>
@@ -8752,7 +8752,7 @@ Example:
 s = sdsnew("Hello World");
 sdsrange(s,1,-1); => "ello World"
 
-**Call shape [`sdsrange`](../db.lm2#L19204):**
+**Call shape [`sdsrange`](../db.lm2#L18847):**
 
 ```lm2
 db\redis\hiredis\sdsrange(input_s input_start input_end)
@@ -8773,9 +8773,9 @@ The string is modified in-place.
 
 **C implementation:** [sds.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-729)
 
-Source: [sds.c:709](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L709) · [sds.h:250](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L250) · [sds.c:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L709)
+Source: [sds.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-709) · [sds.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-250) · [LMX adapter: db.lm2:18834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18834) · [sds.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-709)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsrange](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L250)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:250 (hiredis: sdsrange)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-250) · [LMX adapter: db.lm2:18834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18834)
 
 
 <a id="method-capi_b8a0ebd788edd852"></a>
@@ -8794,17 +8794,17 @@ static inline void sdssetalloc ( sds s , size_t newlen )
 
 **Native result:** `void`.
 
-**Call shape [`sdssetalloc`](../db.lm2#L19250):**
+**Call shape [`sdssetalloc`](../db.lm2#L18893):**
 
 ```lm2
 db\redis\hiredis\sdssetalloc(input_s input_newlen)
 ```
 
-**Implementation in header:** [sds.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-207)
+**Implementation in header:** [sds.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-207) · [LMX adapter: db.lm2:18887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18887)
 
-Source: [sds.h:207](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L207)
+Source: [sds.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-207) · [LMX adapter: db.lm2:18887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18887)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdssetalloc](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L207)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:207 (hiredis: sdssetalloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-207) · [LMX adapter: db.lm2:18887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18887)
 
 
 <a id="method-capi_1ef63e9b3ad0032a"></a>
@@ -8823,17 +8823,17 @@ static inline void sdssetlen ( sds s , size_t newlen )
 
 **Native result:** `void`.
 
-**Call shape [`sdssetlen`](../db.lm2#L19256):**
+**Call shape [`sdssetlen`](../db.lm2#L18899):**
 
 ```lm2
 db\redis\hiredis\sdssetlen(input_s input_newlen)
 ```
 
-**Implementation in header:** [sds.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-140)
+**Implementation in header:** [sds.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-140) · [LMX adapter: db.lm2:18887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18887)
 
-Source: [sds.h:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L140)
+Source: [sds.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-140) · [LMX adapter: db.lm2:18887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18887)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdssetlen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L140)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:140 (hiredis: sdssetlen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-140) · [LMX adapter: db.lm2:18887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18887)
 
 
 <a id="method-capi_9ecdf24d0dd115d4"></a>
@@ -8845,7 +8845,7 @@ Split a line into arguments, where every argument can be in the following progra
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `line` | `const_char_ptr` | Command-like text to tokenize into an argument vector, honoring quotes and escapes. † |
+| `line` | `const: @char` | Command-like text to tokenize into an argument vector, honoring quotes and escapes. † |
 | `argc` | `@int` | Number of strings to join or argument slots produced by splitting, according to this operation. † |
 
 **LMX result type:** `@sds`.
@@ -8856,7 +8856,7 @@ sds * sdssplitargs ( const char * line , int * argc )
 
 **Native result:** `sds *`.
 
-**Call shape [`sdssplitargs`](../db.lm2#L17996):**
+**Call shape [`sdssplitargs`](../db.lm2#L17622):**
 
 ```lm2
 db\redis\hiredis\sdssplitargs(input_line input_argc)
@@ -8885,9 +8885,9 @@ as in: "foo"bar or "foo'
 
 **C implementation:** [sds.c:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-943)
 
-Source: [sds.c:924](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L924) · [sds.h:260](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L260) · [sds.c:924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L924)
+Source: [sds.c:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-924) · [sds.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-260) · [LMX adapter: db.lm2:17614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17614) · [sds.c:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-924)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdssplitargs](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L260)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:260 (hiredis: sdssplitargs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-260) · [LMX adapter: db.lm2:17614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17614)
 
 
 <a id="method-capi_0b17891cf6ecd908"></a>
@@ -8899,9 +8899,9 @@ Split 's' with separator in 'sep'. An array of sds strings is returned. *count w
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | Source text to split into substrings. † |
+| `s` | `const: @char` | Source text to split into substrings. † |
 | `len` | `int` | Byte length of the source text or requested resulting string size. † |
-| `sep` | `const_char_ptr` | Separator text inserted between strings or used to split the source text. † |
+| `sep` | `const: @char` | Separator text inserted between strings or used to split the source text. † |
 | `seplen` | `int` | Length or extent of the data referenced by `sep`. † |
 | `count` | `@int` | Number of strings in the split result, read for freeing or returned by splitting. † |
 
@@ -8913,7 +8913,7 @@ sds * sdssplitlen ( const char * s , int len , const char * sep , int seplen , i
 
 **Native result:** `sds *`.
 
-**Call shape [`sdssplitlen`](../db.lm2#L17969):**
+**Call shape [`sdssplitlen`](../db.lm2#L17594):**
 
 ```lm2
 db\redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_count)
@@ -8938,9 +8938,9 @@ same function but for zero-terminated strings.
 
 **C implementation:** [sds.c:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-812)
 
-Source: [sds.c:796](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L796) · [sds.h:254](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L254) · [sds.c:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L796)
+Source: [sds.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-796) · [sds.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-254) · [LMX adapter: db.lm2:17579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17579) · [sds.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-796)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdssplitlen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L254)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:254 (hiredis: sdssplitlen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-254) · [LMX adapter: db.lm2:17579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17579)
 
 
 <a id="method-capi_dcd2fb8040cfc31d"></a>
@@ -8960,7 +8960,7 @@ void sdstolower ( sds s )
 
 **Native result:** `void`.
 
-**Call shape [`sdstolower`](../db.lm2#L20413):**
+**Call shape [`sdstolower`](../db.lm2#L20075):**
 
 ```lm2
 db\redis\hiredis\sdstolower(input_s)
@@ -8968,9 +8968,9 @@ db\redis\hiredis\sdstolower(input_s)
 
 **C implementation:** [sds.c:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-760)
 
-Source: [sds.c:759](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L759) · [sds.h:256](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L256)
+Source: [sds.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-759) · [sds.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-256) · [LMX adapter: db.lm2:20056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20056)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdstolower](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L256)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:256 (hiredis: sdstolower)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-256) · [LMX adapter: db.lm2:20056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20056)
 
 
 <a id="method-capi_6c891d56da70276e"></a>
@@ -8990,7 +8990,7 @@ void sdstoupper ( sds s )
 
 **Native result:** `void`.
 
-**Call shape [`sdstoupper`](../db.lm2#L20419):**
+**Call shape [`sdstoupper`](../db.lm2#L20081):**
 
 ```lm2
 db\redis\hiredis\sdstoupper(input_s)
@@ -8998,9 +8998,9 @@ db\redis\hiredis\sdstoupper(input_s)
 
 **C implementation:** [sds.c:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-767)
 
-Source: [sds.c:766](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L766) · [sds.h:257](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L257)
+Source: [sds.c:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-766) · [sds.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-257) · [LMX adapter: db.lm2:20056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20056)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdstoupper](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L257)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:257 (hiredis: sdstoupper)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-257) · [LMX adapter: db.lm2:20056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20056)
 
 
 <a id="method-capi_0b44087a60a6b5ad"></a>
@@ -9013,7 +9013,7 @@ Remove the part of the string from left and from right composed just of contiguo
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `sds` | Redis dynamic string containing character data and a stored length. † |
-| `cset` | `const_char_ptr` | Set of characters to remove from both ends of the string. † |
+| `cset` | `const: @char` | Set of characters to remove from both ends of the string. † |
 
 **LMX result type:** `sds`.
 
@@ -9023,7 +9023,7 @@ sds sdstrim ( sds s , const char * cset )
 
 **Native result:** `sds`.
 
-**Call shape [`sdstrim`](../db.lm2#L19060):**
+**Call shape [`sdstrim`](../db.lm2#L18703):**
 
 ```lm2
 db\redis\hiredis\sdstrim(input_s input_cset)
@@ -9047,9 +9047,9 @@ Output will be just "Hello World".
 
 **C implementation:** [sds.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-694)
 
-Source: [sds.c:680](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L680) · [sds.h:249](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L249) · [sds.c:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sds.c#L680)
+Source: [sds.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-680) · [sds.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-249) · [LMX adapter: db.lm2:18694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18694) · [sds.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-680)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdstrim](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L249)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:249 (hiredis: sdstrim)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-249) · [LMX adapter: db.lm2:18694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18694)
 
 
 <a id="method-capi_945373c122e9a167"></a>
@@ -9069,7 +9069,7 @@ void sdsupdatelen ( sds s )
 
 **Native result:** `void`.
 
-**Call shape [`sdsupdatelen`](../db.lm2#L20426):**
+**Call shape [`sdsupdatelen`](../db.lm2#L20088):**
 
 ```lm2
 db\redis\hiredis\sdsupdatelen(input_s)
@@ -9094,9 +9094,9 @@ remains 6 bytes.
 
 **C implementation:** [sds.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-177)
 
-Source: [sds.c:163](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L163) · [sds.h:251](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L251)
+Source: [sds.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-163) · [sds.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-251) · [LMX adapter: db.lm2:20056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20056)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis: sdsupdatelen](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L251)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:251 (hiredis: sdsupdatelen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-251) · [LMX adapter: db.lm2:20056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20056)
 
 
 <a id="method-capi_d8ac9ee770ed0bec"></a>
@@ -9107,7 +9107,7 @@ Source: [sds.c:163](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sockfd` | `SOCKET` | Socket descriptor on which the network operation is performed. † |
-| `addr` | `@const_struct_sockaddr` | Local socket address to bind. † |
+| `addr` | `const: @struct_sockaddr` | Local socket address to bind. † |
 | `addrlen` | `socklen_t` | Length or extent of the data referenced by `addr`. † |
 
 **LMX result type:** `int`.
@@ -9118,7 +9118,7 @@ int win32_bind ( SOCKET sockfd , const struct sockaddr * addr , socklen_t addrle
 
 **Native result:** `int`.
 
-**Call shape [`win32_bind`](../db.lm2#L17730):**
+**Call shape [`win32_bind`](../db.lm2#L17353):**
 
 ```lm2
 db\redis\hiredis\win32_bind(input_sockfd input_addr input_addrlen)
@@ -9126,7 +9126,7 @@ db\redis\hiredis\win32_bind(input_sockfd input_addr input_addrlen)
 
 **C implementation:** [sockcompat.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-171)
 
-Source: [sockcompat.h:65](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L65)
+Source: [sockcompat.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-65) · [LMX adapter: db.lm2:17344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17344)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -9148,7 +9148,7 @@ int win32_close ( SOCKET fd )
 
 **Native result:** `int`.
 
-**Call shape [`win32_close`](../db.lm2#L17237):**
+**Call shape [`win32_close`](../db.lm2#L16906):**
 
 ```lm2
 db\redis\hiredis\win32_close(input_fd)
@@ -9156,7 +9156,7 @@ db\redis\hiredis\win32_close(input_fd)
 
 **C implementation:** [sockcompat.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-240)
 
-Source: [sockcompat.h:69](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L69)
+Source: [sockcompat.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-69) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -9169,7 +9169,7 @@ Source: [sockcompat.h:69](https://github.com/redis/hiredis/blob/644e39907c7722a9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sockfd` | `SOCKET` | Socket descriptor on which the network operation is performed. † |
-| `addr` | `@const_struct_sockaddr` | Remote socket address to connect to. † |
+| `addr` | `const: @struct_sockaddr` | Remote socket address to connect to. † |
 | `addrlen` | `socklen_t` | Length or extent of the data referenced by `addr`. † |
 
 **LMX result type:** `int`.
@@ -9180,7 +9180,7 @@ int win32_connect ( SOCKET sockfd , const struct sockaddr * addr , socklen_t add
 
 **Native result:** `int`.
 
-**Call shape [`win32_connect`](../db.lm2#L17737):**
+**Call shape [`win32_connect`](../db.lm2#L17360):**
 
 ```lm2
 db\redis\hiredis\win32_connect(input_sockfd input_addr input_addrlen)
@@ -9188,7 +9188,7 @@ db\redis\hiredis\win32_connect(input_sockfd input_addr input_addrlen)
 
 **C implementation:** [sockcompat.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-177)
 
-Source: [sockcompat.h:66](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L66)
+Source: [sockcompat.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-66) · [LMX adapter: db.lm2:17344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17344)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -9208,7 +9208,7 @@ void win32_freeaddrinfo ( struct addrinfo * res )
 
 **Native result:** `void`.
 
-**Call shape [`win32_freeaddrinfo`](../db.lm2#L20304):**
+**Call shape [`win32_freeaddrinfo`](../db.lm2#L19965):**
 
 ```lm2
 db\redis\hiredis\win32_freeaddrinfo(input_res)
@@ -9216,7 +9216,7 @@ db\redis\hiredis\win32_freeaddrinfo(input_res)
 
 **C implementation:** [sockcompat.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-149)
 
-Source: [sockcompat.h:62](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L62)
+Source: [sockcompat.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-62) · [LMX adapter: db.lm2:19961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19961)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -9230,7 +9230,7 @@ Source: [sockcompat.h:62](https://github.com/redis/hiredis/blob/644e39907c7722a9
 |---|---|---|
 | `errcode` | `int` | Address-resolution error code whose message is requested. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 const char * win32_gai_strerror ( int errcode )
@@ -9238,7 +9238,7 @@ const char * win32_gai_strerror ( int errcode )
 
 **Native result:** `const char *`.
 
-**Call shape [`win32_gai_strerror`](../db.lm2#L17608):**
+**Call shape [`win32_gai_strerror`](../db.lm2#L17227):**
 
 ```lm2
 db\redis\hiredis\win32_gai_strerror(input_errcode)
@@ -9246,7 +9246,7 @@ db\redis\hiredis\win32_gai_strerror(input_errcode)
 
 **C implementation:** [sockcompat.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-134)
 
-Source: [sockcompat.h:61](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L61)
+Source: [sockcompat.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-61) · [LMX adapter: db.lm2:17222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17222)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -9260,9 +9260,9 @@ Emulate the parts of the BSD socket API that we need (override the winsock signa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `const_char_ptr` | Host name or textual address to resolve. † |
-| `service` | `const_char_ptr` | Service name or numeric port text to combine with the resolved address. † |
-| `hints` | `@const_struct_addrinfo` | Constraints on returned addresses: family, socket type, protocol and lookup flags. † |
+| `node` | `const: @char` | Host name or textual address to resolve. † |
+| `service` | `const: @char` | Service name or numeric port text to combine with the resolved address. † |
+| `hints` | `const: @struct_addrinfo` | Constraints on returned addresses: family, socket type, protocol and lookup flags. † |
 | `res` | `@@struct_addrinfo` | Receives the linked list of matching socket addresses and protocol information. † |
 
 **LMX result type:** `int`.
@@ -9273,7 +9273,7 @@ int win32_getaddrinfo ( const char * node , const char * service , const struct 
 
 **Native result:** `int`.
 
-**Call shape [`win32_getaddrinfo`](../db.lm2#L17789):**
+**Call shape [`win32_getaddrinfo`](../db.lm2#L17413):**
 
 ```lm2
 db\redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_res)
@@ -9281,7 +9281,7 @@ db\redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_re
 
 **C implementation:** [sockcompat.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-115)
 
-Source: [sockcompat.h:59](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L59) · [sockcompat.h:60](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L60) · [sockcompat.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/sockcompat.h#L59)
+Source: [sockcompat.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-59) · [LMX adapter: db.lm2:17400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17400) · [sockcompat.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-60) · [LMX adapter: db.lm2:17400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17400) · [sockcompat.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-59) · [LMX adapter: db.lm2:17400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17400)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -9307,7 +9307,7 @@ int win32_getsockopt ( SOCKET sockfd , int level , int optname , void * optval ,
 
 **Native result:** `int`.
 
-**Call shape [`win32_getsockopt`](../db.lm2#L17700):**
+**Call shape [`win32_getsockopt`](../db.lm2#L17321):**
 
 ```lm2
 db\redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_optval input_optlen)
@@ -9315,7 +9315,7 @@ db\redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_o
 
 **C implementation:** [sockcompat.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-198)
 
-Source: [sockcompat.h:67](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L67)
+Source: [sockcompat.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-67) · [LMX adapter: db.lm2:17308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17308)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -9339,7 +9339,7 @@ int win32_ioctl ( SOCKET fd , unsigned long request , unsigned long * argp )
 
 **Native result:** `int`.
 
-**Call shape [`win32_ioctl`](../db.lm2#L17751):**
+**Call shape [`win32_ioctl`](../db.lm2#L17374):**
 
 ```lm2
 db\redis\hiredis\win32_ioctl(input_fd input_request input_argp)
@@ -9347,7 +9347,7 @@ db\redis\hiredis\win32_ioctl(input_fd input_request input_argp)
 
 **C implementation:** [sockcompat.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-165)
 
-Source: [sockcompat.h:64](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L64)
+Source: [sockcompat.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-64) · [LMX adapter: db.lm2:17365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17365)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -9371,7 +9371,7 @@ int win32_poll ( struct pollfd * fds , nfds_t nfds , int timeout )
 
 **Native result:** `int`.
 
-**Call shape [`win32_poll`](../db.lm2#L19022):**
+**Call shape [`win32_poll`](../db.lm2#L18665):**
 
 ```lm2
 db\redis\hiredis\win32_poll(input_fds input_nfds input_timeout)
@@ -9379,7 +9379,7 @@ db\redis\hiredis\win32_poll(input_fds input_nfds input_timeout)
 
 **C implementation:** [sockcompat.c:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-258)
 
-Source: [sockcompat.h:73](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L73)
+Source: [sockcompat.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-73) · [LMX adapter: db.lm2:18656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18656)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -9404,7 +9404,7 @@ ssize_t win32_recv ( SOCKET sockfd , void * buf , size_t len , int flags )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`win32_recv`](../db.lm2#L17716):**
+**Call shape [`win32_recv`](../db.lm2#L17339):**
 
 ```lm2
 db\redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
@@ -9412,7 +9412,7 @@ db\redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
 
 **C implementation:** [sockcompat.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-246)
 
-Source: [sockcompat.h:70](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L70)
+Source: [sockcompat.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-70) · [LMX adapter: db.lm2:17326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17326)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -9435,7 +9435,7 @@ int win32_redisKeepAlive ( SOCKET sockfd , int interval_ms )
 
 **Native result:** `int`.
 
-**Call shape [`win32_redisKeepAlive`](../db.lm2#L17664):**
+**Call shape [`win32_redisKeepAlive`](../db.lm2#L17285):**
 
 ```lm2
 db\redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
@@ -9443,7 +9443,7 @@ db\redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
 
 **C implementation:** [sockcompat.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-264)
 
-Source: [sockcompat.h:75](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L75)
+Source: [sockcompat.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-75) · [LMX adapter: db.lm2:17277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17277)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -9456,7 +9456,7 @@ Source: [sockcompat.h:75](https://github.com/redis/hiredis/blob/644e39907c7722a9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sockfd` | `SOCKET` | Socket descriptor on which the network operation is performed. † |
-| `buf` | `const_void_ptr` | Source bytes to transmit through the socket; vector forms contain the source segments. † |
+| `buf` | `const: @` | Source bytes to transmit through the socket; vector forms contain the source segments. † |
 | `len` | `size_t` | Number of source bytes to transmit. † |
 | `flags` | `int` | Socket message flags controlling this receive/send operation, such as peeking or nonblocking handling where supported. † |
 
@@ -9468,7 +9468,7 @@ ssize_t win32_send ( SOCKET sockfd , const void * buf , size_t len , int flags )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`win32_send`](../db.lm2#L17652):**
+**Call shape [`win32_send`](../db.lm2#L17272):**
 
 ```lm2
 db\redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
@@ -9476,7 +9476,7 @@ db\redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
 
 **C implementation:** [sockcompat.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-252)
 
-Source: [sockcompat.h:71](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L71)
+Source: [sockcompat.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-71) · [LMX adapter: db.lm2:17260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17260)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -9491,7 +9491,7 @@ Source: [sockcompat.h:71](https://github.com/redis/hiredis/blob/644e39907c7722a9
 | `sockfd` | `SOCKET` | Socket descriptor on which the network operation is performed. † |
 | `level` | `int` | Protocol layer at which the socket option is interpreted. † |
 | `optname` | `int` | Identifier of the socket option being queried or configured. † |
-| `optval` | `const_void_ptr` | New value for the selected socket option. † |
+| `optval` | `const: @` | New value for the selected socket option. † |
 | `optlen` | `socklen_t` | Size of the supplied socket-option value in bytes. † |
 
 **LMX result type:** `int`.
@@ -9502,7 +9502,7 @@ int win32_setsockopt ( SOCKET sockfd , int level , int optname , const void * op
 
 **Native result:** `int`.
 
-**Call shape [`win32_setsockopt`](../db.lm2#L17682):**
+**Call shape [`win32_setsockopt`](../db.lm2#L17303):**
 
 ```lm2
 db\redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_optval input_optlen)
@@ -9510,7 +9510,7 @@ db\redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_o
 
 **C implementation:** [sockcompat.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-227)
 
-Source: [sockcompat.h:68](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L68)
+Source: [sockcompat.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-68) · [LMX adapter: db.lm2:17290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17290)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
 
@@ -9534,7 +9534,7 @@ SOCKET win32_socket ( int domain , int type , int protocol )
 
 **Native result:** `SOCKET`.
 
-**Call shape [`win32_socket`](../db.lm2#L17599):**
+**Call shape [`win32_socket`](../db.lm2#L17218):**
 
 ```lm2
 db\redis\hiredis\win32_socket(input_domain input_type input_protocol)
@@ -9542,6 +9542,6 @@ db\redis\hiredis\win32_socket(input_domain input_type input_protocol)
 
 **C implementation:** [sockcompat.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.c&lang=en#line-153)
 
-Source: [sockcompat.h:63](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sockcompat.h#L63)
+Source: [sockcompat.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-63) · [LMX adapter: db.lm2:17209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17209)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)

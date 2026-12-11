@@ -42,7 +42,7 @@ C99Help_scientific_formats_libxml2:
     ---
     Examples:
         usage:
-            @document\xml\libxml2\const_xmlChar: str
+            const: @document\xml\libxml2\xmlChar: str
             return: int
             run:
                 return: document\xml\xmlStrlen(str)
@@ -55,10 +55,10 @@ C99Help_scientific_formats_libxml2:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Count bytes in the NUL-terminated UTF-8 string cafe with e-acute: 63 61 66 C3 A9."
         behavior:
-            @document\xml\libxml2\const_xmlChar: str
+            const: @document\xml\libxml2\xmlChar: str
             return: int
             check:
-                @document\xml\libxml2\const_xmlChar: input00_00 str
+                const: @document\xml\libxml2\xmlChar: input00_00 str
                 int: actual00 C99Help_scientific_formats_libxml2\Examples\usage\run(input00_00)
                 if: actual00 != (5)
                     return: 0

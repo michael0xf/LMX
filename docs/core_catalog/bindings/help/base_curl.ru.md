@@ -9,8 +9,8 @@
 
 ```lm2
 SameProtocol:
-    const_char_ptr: supplied
-    const_char_ptr: expected
+    const: @char: supplied
+    const: @char: expected
     return: int
     run:
         return: net\curl\curl_strequal(supplied expected)
@@ -98,7 +98,7 @@ CURL_EXTERN void curl_easy_cleanup ( CURL * curl )
 
 Замените `postit.example.com` адресом своего обработчика POST. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_easy_cleanup`](../net.lm2#L3249):**
+**Форма вызова [`curl_easy_cleanup`](../net.lm2#L3295):**
 
 ```lm2
 net\curl\curl_easy_cleanup(input_curl)
@@ -106,7 +106,7 @@ net\curl\curl_easy_cleanup(input_curl)
 
 **Реализация C:** [easy.c:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-883)
 
-Источник: [easy.c:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L879) · [easy.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L44) · [http-post.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/http-post.c#L59)
+Источник: [easy.c:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-879) · [easy.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-44) · [Адаптер LMX: net.lm2:3290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3290) · [http-post.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-59)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_cleanup](https://curl.se/libcurl/c/curl_easy_cleanup.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -130,7 +130,7 @@ CURL_EXTERN CURL * curl_easy_duphandle ( CURL * curl )
 
 **Нативный результат:** `CURL *`.
 
-**Форма вызова [`curl_easy_duphandle`](../net.lm2#L3214):**
+**Форма вызова [`curl_easy_duphandle`](../net.lm2#L3260):**
 
 ```lm2
 net\curl\curl_easy_duphandle(input_curl)
@@ -150,7 +150,7 @@ curl_easy_duphandle() — это внешний интерфейс, позвол
 
 **Реализация C:** [easy.c:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1002)
 
-Источник: [easy.c:997](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L997) · [easy.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L61) · [easy.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L73)
+Источник: [easy.c:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-997) · [easy.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-61) · [Адаптер LMX: net.lm2:3254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3254) · [easy.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-73) · [Адаптер LMX: net.lm2:3254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3254)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_duphandle](https://curl.se/libcurl/c/curl_easy_duphandle.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -165,7 +165,7 @@ NAME curl_easy_escape()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `curl` | `@CURL` | Дескриптор libcurl easy с настройками отдельной передачи данных. † |
-| `string` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `string` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `length` | `int` | Число входных байтов для процентного кодирования или декодирования; ноль задаёт входную строку с завершающим NUL. † |
 
 **Тип результата LMX:** `@char`.
@@ -176,7 +176,7 @@ CURL_EXTERN char * curl_easy_escape ( CURL * curl , const char * string , int le
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`curl_easy_escape`](../net.lm2#L2730):**
+**Форма вызова [`curl_easy_escape`](../net.lm2#L2760):**
 
 ```lm2
 net\curl\curl_easy_escape(input_curl input_string input_length)
@@ -196,7 +196,7 @@ net\curl\curl_easy_escape(input_curl input_string input_length)
 
 **Реализация C:** [escape.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-156)
 
-Источник: [escape.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L153) · [curl.h:2719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2719) · [curl.h:2728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2728)
+Источник: [escape.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-153) · [curl.h:2719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2719) · [Адаптер LMX: net.lm2:2750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2750) · [curl.h:2728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2728) · [Адаптер LMX: net.lm2:2750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2750)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_escape](https://curl.se/libcurl/c/curl_easy_escape.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -258,7 +258,7 @@ CURL_EXTERN CURLcode curl_easy_getinfo ( CURL * curl , CURLINFO info , ... )
 
 **Реализация C:** [easy.c:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-902)
 
-Источник: [easy.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L46) · [easy.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L59) · [progressfunc.c:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/progressfunc.c#L50)
+Источник: [easy.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-46) · [Описание LMX: base_curl.lmx:193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-193) · [easy.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-59) · [Описание LMX: base_curl.lmx:193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-193) · [progressfunc.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fprogressfunc.c&lang=ru#line-50)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_getinfo](https://curl.se/libcurl/c/curl_easy_getinfo.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -611,7 +611,7 @@ int: slow status = 0 && seconds > 0.25
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `curl` | `@CURL` | Дескриптор libcurl easy с настройками отдельной передачи данных. † |
-| `name` | `const_char_ptr` | Имя поля HTTP-заголовка для поиска. † |
+| `name` | `const: @char` | Имя поля HTTP-заголовка для поиска. † |
 | `nameindex` | `size_t` | Номер с нуля данного вхождения имени заголовка среди повторяющихся полей. † |
 | `origin` | `uint` | Маска источников заголовков для поиска: обычный ответ, завершающие поля, CONNECT, промежуточный ответ или псевдозаголовок. † |
 | `request` | `int` | Индекс запроса в истории передачи, заголовки которого выбираются. † |
@@ -645,7 +645,7 @@ printf("All server headers:\n");
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_easy_header`](../net.lm2#L2768):**
+**Форма вызова [`curl_easy_header`](../net.lm2#L2800):**
 
 ```lm2
 net\curl\curl_easy_header(input_curl input_name input_nameindex input_origin input_request input_hout)
@@ -653,7 +653,7 @@ net\curl\curl_easy_header(input_curl input_name input_nameindex input_origin inp
 
 **Реализация C — варианты исходников:** [headers.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=ru#line-56) · [headers.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=ru#line-485)
 
-Источник: [headers.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/headers.c#L55) · [header.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/header.h#L58) · [headerapi.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/headerapi.c#L65)
+Источник: [headers.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=ru#line-55) · [header.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fheader.h&lang=ru#line-58) · [Адаптер LMX: net.lm2:2782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2782) · [headerapi.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fheaderapi.c&lang=ru#line-65)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_header](https://curl.se/libcurl/c/curl_easy_header.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -695,7 +695,7 @@ if(curl) {
 
 Замените `postit.example.com` адресом своего обработчика POST. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_easy_init`](../net.lm2#L3149):**
+**Форма вызова [`curl_easy_init`](../net.lm2#L3195):**
 
 ```lm2
 net\curl\curl_easy_init()
@@ -703,7 +703,7 @@ net\curl\curl_easy_init()
 
 **Реализация C:** [easy.c:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-368)
 
-Источник: [easy.c:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L364) · [easy.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L41) · [http-post.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/http-post.c#L43)
+Источник: [easy.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-364) · [easy.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-41) · [Адаптер LMX: net.lm2:3188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3188) · [http-post.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-43)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_init](https://curl.se/libcurl/c/curl_easy_init.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -750,7 +750,7 @@ curl_easy_cleanup(curl);
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_easy_nextheader`](../net.lm2#L2902):**
+**Форма вызова [`curl_easy_nextheader`](../net.lm2#L2937):**
 
 ```lm2
 net\curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
@@ -758,7 +758,7 @@ net\curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
 
 **Реализация C — варианты исходников:** [headers.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=ru#line-218) · [headers.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=ru#line-501)
 
-Источник: [headers.c:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/headers.c#L217) · [header.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/header.h#L65) · [headerapi.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/headerapi.c#L74)
+Источник: [headers.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=ru#line-217) · [header.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fheader.h&lang=ru#line-65) · [Адаптер LMX: net.lm2:2924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2924) · [headerapi.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fheaderapi.c&lang=ru#line-74)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_nextheader](https://curl.se/libcurl/c/curl_easy_nextheader.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -772,7 +772,7 @@ net\curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
 |---|---|---|
 | `id` | `CURLoption` | Идентификатор CURLoption, метаданные которого запрашиваются. † |
 
-**Тип результата LMX:** `@const_struct_curl_easyoption`.
+**Тип результата LMX:** `const: @struct_curl_easyoption`.
 
 ```c
 CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_id ( CURLoption id )
@@ -780,7 +780,7 @@ CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_id ( CURLoption i
 
 **Нативный результат:** `const struct curl_easyoption *`.
 
-**Форма вызова [`curl_easy_option_by_id`](../net.lm2#L2035):**
+**Форма вызова [`curl_easy_option_by_id`](../net.lm2#L2097):**
 
 ```lm2
 net\curl\curl_easy_option_by_id(input_id)
@@ -788,7 +788,7 @@ net\curl\curl_easy_option_by_id(input_id)
 
 **Реализация C — варианты исходников:** [easygetopt.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=ru#line-59) · [easygetopt.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=ru#line-85)
 
-Источник: [options.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/options.h#L62)
+Источник: [options.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=ru#line-62) · [Адаптер LMX: net.lm2:2092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2092)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_option_by_id](https://curl.se/libcurl/c/curl_easy_option_by_id.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -800,9 +800,9 @@ net\curl\curl_easy_option_by_id(input_id)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const_char_ptr` | Текстовое имя настройки easy для поиска в реестре настроек. † |
+| `name` | `const: @char` | Текстовое имя настройки easy для поиска в реестре настроек. † |
 
-**Тип результата LMX:** `@const_struct_curl_easyoption`.
+**Тип результата LMX:** `const: @struct_curl_easyoption`.
 
 ```c
 CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_name ( const char * name )
@@ -810,7 +810,7 @@ CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_name ( const char
 
 **Нативный результат:** `const struct curl_easyoption *`.
 
-**Форма вызова [`curl_easy_option_by_name`](../net.lm2#L2107):**
+**Форма вызова [`curl_easy_option_by_name`](../net.lm2#L2159):**
 
 ```lm2
 net\curl\curl_easy_option_by_name(input_name)
@@ -818,7 +818,7 @@ net\curl\curl_easy_option_by_name(input_name)
 
 **Реализация C — варианты исходников:** [easygetopt.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=ru#line-53) · [easygetopt.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=ru#line-79)
 
-Источник: [options.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/options.h#L59)
+Источник: [options.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=ru#line-59) · [Адаптер LMX: net.lm2:2154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2154)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_option_by_name](https://curl.se/libcurl/c/curl_easy_option_by_name.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -832,9 +832,9 @@ net\curl\curl_easy_option_by_name(input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prev` | `@const_struct_curl_easyoption` | Предыдущая запись метаданных настройки для продолжения перечисления. † |
+| `prev` | `const: @struct_curl_easyoption` | Предыдущая запись метаданных настройки для продолжения перечисления. † |
 
-**Тип результата LMX:** `@const_struct_curl_easyoption`.
+**Тип результата LMX:** `const: @struct_curl_easyoption`.
 
 ```c
 CURL_EXTERN const struct curl_easyoption * curl_easy_option_next ( const struct curl_easyoption * prev )
@@ -842,7 +842,7 @@ CURL_EXTERN const struct curl_easyoption * curl_easy_option_next ( const struct 
 
 **Нативный результат:** `const struct curl_easyoption *`.
 
-**Форма вызова [`curl_easy_option_next`](../net.lm2#L3339):**
+**Форма вызова [`curl_easy_option_next`](../net.lm2#L3387):**
 
 ```lm2
 net\curl\curl_easy_option_next(input_prev)
@@ -850,7 +850,7 @@ net\curl\curl_easy_option_next(input_prev)
 
 **Реализация C — варианты исходников:** [easygetopt.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=ru#line-65) · [easygetopt.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=ru#line-91)
 
-Источник: [easygetopt.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easygetopt.c#L64) · [options.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/options.h#L65)
+Источник: [easygetopt.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=ru#line-64) · [options.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=ru#line-65) · [Адаптер LMX: net.lm2:3381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3381)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_option_next](https://curl.se/libcurl/c/curl_easy_option_next.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -875,7 +875,7 @@ CURL_EXTERN CURLcode curl_easy_pause ( CURL * curl , int action )
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_easy_pause`](../net.lm2#L2819):**
+**Форма вызова [`curl_easy_pause`](../net.lm2#L2851):**
 
 ```lm2
 net\curl\curl_easy_pause(input_curl input_action)
@@ -900,7 +900,7 @@ curl_easy_pause() позволяет приложению приостанавл
 
 **Реализация C:** [easy.c:1194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1194)
 
-Источник: [easy.c:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L1181) · [curl.h:3273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3273) · [curl.h:3282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3282)
+Источник: [easy.c:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1181) · [curl.h:3273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3273) · [Адаптер LMX: net.lm2:2843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2843) · [curl.h:3282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3282) · [Адаптер LMX: net.lm2:2843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2843)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_pause](https://curl.se/libcurl/c/curl_easy_pause.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -944,7 +944,7 @@ curl_easy_cleanup(curl);
 
 Замените `postit.example.com` адресом своего обработчика POST. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_easy_perform`](../net.lm2#L3224):**
+**Форма вызова [`curl_easy_perform`](../net.lm2#L3270):**
 
 ```lm2
 net\curl\curl_easy_perform(input_curl)
@@ -952,7 +952,7 @@ net\curl\curl_easy_perform(input_curl)
 
 **Реализация C:** [easy.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-849)
 
-Источник: [easy.c:845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L845) · [easy.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L43) · [http-post.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/http-post.c#L52)
+Источник: [easy.c:845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-845) · [easy.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-43) · [Адаптер LMX: net.lm2:3264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3264) · [http-post.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-52)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_perform](https://curl.se/libcurl/c/curl_easy_perform.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -979,7 +979,7 @@ CURL_EXTERN CURLcode curl_easy_recv ( CURL * curl , void * buffer , size_t bufle
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_easy_recv`](../net.lm2#L2836):**
+**Форма вызова [`curl_easy_recv`](../net.lm2#L2868):**
 
 ```lm2
 net\curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
@@ -996,7 +996,7 @@ net\curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
 
 **Реализация C:** [easy.c:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1300)
 
-Источник: [easy.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L88) · [easy.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L96)
+Источник: [easy.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-88) · [Адаптер LMX: net.lm2:2856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2856) · [easy.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-96) · [Адаптер LMX: net.lm2:2856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2856)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_recv](https://curl.se/libcurl/c/curl_easy_recv.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -1018,7 +1018,7 @@ CURL_EXTERN void curl_easy_reset ( CURL * curl )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`curl_easy_reset`](../net.lm2#L3255):**
+**Форма вызова [`curl_easy_reset`](../net.lm2#L3301):**
 
 ```lm2
 net\curl\curl_easy_reset(input_curl)
@@ -1039,7 +1039,7 @@ curl_easy_reset() — это внешний интерфейс, который �
 
 **Реализация C:** [easy.c:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1142)
 
-Источник: [easy.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L1138) · [easy.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L75) · [easy.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L86)
+Источник: [easy.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1138) · [easy.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-75) · [Адаптер LMX: net.lm2:3290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3290) · [easy.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-86) · [Адаптер LMX: net.lm2:3290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3290)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_reset](https://curl.se/libcurl/c/curl_easy_reset.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -1054,7 +1054,7 @@ NAME curl_easy_send()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `curl` | `@CURL` | Дескриптор libcurl easy с настройками отдельной передачи данных. † |
-| `buffer` | `const_void_ptr` | Исходные байты для отправки по установленному соединению. † |
+| `buffer` | `const: @` | Исходные байты для отправки по установленному соединению. † |
 | `buflen` | `size_t` | Число исходных байтов, предлагаемых в данном вызове отправки. † |
 | `n` | `@size_t` | Принимает число исходных байтов, фактически принятых для отправки. † |
 
@@ -1066,7 +1066,7 @@ CURL_EXTERN CURLcode curl_easy_send ( CURL * curl , const void * buffer , size_t
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_easy_send`](../net.lm2#L2785):**
+**Форма вызова [`curl_easy_send`](../net.lm2#L2817):**
 
 ```lm2
 net\curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
@@ -1085,7 +1085,7 @@ net\curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
 
 **Реализация C:** [easy.c:1371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1371)
 
-Источник: [easy.c:1367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L1367) · [easy.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L99) · [easy.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L107)
+Источник: [easy.c:1367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1367) · [easy.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-99) · [Адаптер LMX: net.lm2:2805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2805) · [easy.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-107) · [Адаптер LMX: net.lm2:2805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2805)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_send](https://curl.se/libcurl/c/curl_easy_send.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -1135,7 +1135,7 @@ if(curl) {
 
 **Реализация C:** [setopt.c:2932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-Источник: [easy.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L42) · [http-post.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/http-post.c#L47)
+Источник: [easy.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-42) · [Описание LMX: base_curl.lmx:206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-206) · [http-post.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-47)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_setopt](https://curl.se/libcurl/c/curl_easy_setopt.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -2641,7 +2641,7 @@ CURL_EXTERN CURLcode curl_easy_ssls_export ( CURL * curl , curl_ssls_export_cb *
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_easy_ssls_export`](../net.lm2#L2870):**
+**Форма вызова [`curl_easy_ssls_export`](../net.lm2#L2904):**
 
 ```lm2
 net\curl\curl_easy_ssls_export(input_curl input_export_fn input_userptr)
@@ -2658,7 +2658,7 @@ function curl_easy_ssls_export перебирает все сеансы SSL, х�
 
 **Реализация C:** [easy.c:1437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1437)
 
-Источник: [curl.h:3322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3322) · [curl.h:3332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3332)
+Источник: [curl.h:3322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3322) · [Адаптер LMX: net.lm2:2893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2893) · [curl.h:3332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3332) · [Адаптер LMX: net.lm2:2893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2893)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_ssls_export](https://curl.se/libcurl/c/curl_easy_ssls_export.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -2673,10 +2673,10 @@ NAME curl_easy_ssls_import()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `curl` | `@CURL` | Дескриптор libcurl easy с настройками отдельной передачи данных. † |
-| `session_key` | `const_char_ptr` | Ключ кэша, определяющий контекст соединения экспортированного сеанса TLS. † |
-| `shmac` | `const_uchar_ptr` | Данные аутентификации или HMAC, сопровождающие экспортированный сеанс TLS. † |
+| `session_key` | `const: @char` | Ключ кэша, определяющий контекст соединения экспортированного сеанса TLS. † |
+| `shmac` | `const: @uchar` | Данные аутентификации или HMAC, сопровождающие экспортированный сеанс TLS. † |
 | `shmac_len` | `size_t` | Длина или размер данных, на которые ссылается `shmac`. † |
-| `sdata` | `const_uchar_ptr` | Сериализованные байты сеанса или билета TLS для импорта в кэш сеансов. † |
+| `sdata` | `const: @uchar` | Сериализованные байты сеанса или билета TLS для импорта в кэш сеансов. † |
 | `sdata_len` | `size_t` | Длина или размер данных, на которые ссылается `sdata`. † |
 
 **Тип результата LMX:** `CURLcode`.
@@ -2687,7 +2687,7 @@ CURL_EXTERN CURLcode curl_easy_ssls_import ( CURL * curl , const char * session_
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_easy_ssls_import`](../net.lm2#L2715):**
+**Форма вызова [`curl_easy_ssls_import`](../net.lm2#L2745):**
 
 ```lm2
 net\curl\curl_easy_ssls_import(input_curl input_session_key input_shmac input_shmac_len input_sdata input_sdata_len)
@@ -2704,7 +2704,7 @@ function curl_easy_ssls_import добавляет ранее экспортир�
 
 **Реализация C:** [easy.c:1409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1409)
 
-Источник: [curl.h:3293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3293) · [curl.h:3301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3301)
+Источник: [curl.h:3293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3293) · [Адаптер LMX: net.lm2:2729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2729) · [curl.h:3301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3301) · [Адаптер LMX: net.lm2:2729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2729)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_ssls_import](https://curl.se/libcurl/c/curl_easy_ssls_import.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -2720,7 +2720,7 @@ NAME curl_easy_strerror()
 |---|---|---|
 | `error` | `CURLcode` | Код ошибки или состояния этой группы API curl, для которого запрашивается читаемое объяснение. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 CURL_EXTERN const char * curl_easy_strerror ( CURLcode error )
@@ -2748,7 +2748,7 @@ CURL_EXTERN const char * curl_easy_strerror ( CURLcode error )
 
 Замените `postit.example.com` адресом своего обработчика POST. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_easy_strerror`](../net.lm2#L2015):**
+**Форма вызова [`curl_easy_strerror`](../net.lm2#L2077):**
 
 ```lm2
 net\curl\curl_easy_strerror(input_error)
@@ -2760,7 +2760,7 @@ net\curl\curl_easy_strerror(input_error)
 Сохраним адрес, возвращённый `curl_easy_strerror`, и проверим его перед обращением к данным.
 
 ```lm2
-const_char_ptr: address net\curl\curl_easy_strerror(givenError)
+const: @char: address net\curl\curl_easy_strerror(givenError)
 int: hasAddress address != 0
 ```
 
@@ -2777,7 +2777,7 @@ function curl_easy_strerror можно использовать для прео�
 
 **Реализация C:** [strerror.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=ru#line-34)
 
-Источник: [curl.h:3251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3251) · [curl.h:3260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3260) · [http-post.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/http-post.c#L56)
+Источник: [curl.h:3251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3251) · [Адаптер LMX: net.lm2:2071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2071) · [curl.h:3260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3260) · [Адаптер LMX: net.lm2:2071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2071) · [http-post.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-56)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_strerror](https://curl.se/libcurl/c/curl_easy_strerror.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -2792,7 +2792,7 @@ NAME curl_easy_unescape()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `curl` | `@CURL` | Дескриптор libcurl easy с настройками отдельной передачи данных. † |
-| `string` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `string` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `inlength` | `int` | Число входных байтов для процентного кодирования или декодирования; ноль задаёт входную строку с завершающим NUL. † |
 | `outlength` | `@int` | Принимает длину декодированных данных в байтах, включая возможные внутренние байты NUL. † |
 
@@ -2804,7 +2804,7 @@ CURL_EXTERN char * curl_easy_unescape ( CURL * curl , const char * string , int 
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`curl_easy_unescape`](../net.lm2#L2747):**
+**Форма вызова [`curl_easy_unescape`](../net.lm2#L2777):**
 
 ```lm2
 net\curl\curl_easy_unescape(input_curl input_string input_inlength input_outlength)
@@ -2827,7 +2827,7 @@ net\curl\curl_easy_unescape(input_curl input_string input_inlength input_outleng
 
 **Реализация C:** [escape.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-312)
 
-Источник: [escape.c:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L305) · [curl.h:2736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2736) · [curl.h:2747](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2747)
+Источник: [escape.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-305) · [curl.h:2736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2736) · [Адаптер LMX: net.lm2:2765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2765) · [curl.h:2747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2747) · [Адаптер LMX: net.lm2:2765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2765)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_unescape](https://curl.se/libcurl/c/curl_easy_unescape.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -2851,7 +2851,7 @@ CURL_EXTERN CURLcode curl_easy_upkeep ( CURL * curl )
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_easy_upkeep`](../net.lm2#L3230):**
+**Форма вызова [`curl_easy_upkeep`](../net.lm2#L3276):**
 
 ```lm2
 net\curl\curl_easy_upkeep(input_curl)
@@ -2870,7 +2870,7 @@ net\curl\curl_easy_upkeep(input_curl)
 
 **Реализация C:** [easy.c:1396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1396)
 
-Источник: [easy.c:1393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L1393) · [easy.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L110) · [easy.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/easy.h#L117)
+Источник: [easy.c:1393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1393) · [easy.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-110) · [Адаптер LMX: net.lm2:3264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3264) · [easy.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-117) · [Адаптер LMX: net.lm2:3264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3264)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_upkeep](https://curl.se/libcurl/c/curl_easy_upkeep.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -2884,7 +2884,7 @@ net\curl\curl_easy_upkeep(input_curl)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `string` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `length` | `int` | Число входных байтов для процентного кодирования или декодирования; ноль задаёт входную строку с завершающим NUL. † |
 
 **Тип результата LMX:** `@char`.
@@ -2895,7 +2895,7 @@ CURL_EXTERN char * curl_escape ( const char * string , int length )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`curl_escape`](../net.lm2#L2381):**
+**Форма вызова [`curl_escape`](../net.lm2#L2403):**
 
 ```lm2
 net\curl\curl_escape(input_string input_length)
@@ -2910,7 +2910,7 @@ net\curl\curl_escape(input_string input_length)
 
 **Реализация C:** [escape.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-36)
 
-Источник: [escape.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L35) · [curl.h:2732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2732) · [curl.h:2733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2733)
+Источник: [escape.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-35) · [curl.h:2732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2732) · [Адаптер LMX: net.lm2:2395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2395) · [curl.h:2733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2733) · [Адаптер LMX: net.lm2:2395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2395)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_escape](https://curl.se/libcurl/c/curl_escape.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -2938,7 +2938,7 @@ CURL_EXTERN CURLFORMcode CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_init()" ) c
 
 **Реализация C — варианты исходников:** [formdata.c:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fformdata.c&lang=ru#line-615) · [formdata.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fformdata.c&lang=ru#line-850)
 
-Источник: [curl.h:2662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2662)
+Источник: [curl.h:2662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2662) · [Описание LMX: base_curl.lmx:216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-216)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_formadd](https://curl.se/libcurl/c/curl_formadd.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -2964,7 +2964,7 @@ CURL_EXTERN void CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_free()" ) curl_form
 
 **Реализация C — варианты исходников:** [formdata.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fformdata.c&lang=ru#line-671) · [formdata.c:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fformdata.c&lang=ru#line-867)
 
-Источник: [formdata.c:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/formdata.c#L667) · [curl.h:2698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2698)
+Источник: [formdata.c:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fformdata.c&lang=ru#line-667) · [curl.h:2698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2698) · [Описание LMX: base_curl.lmx:217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-217)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_formfree](https://curl.se/libcurl/c/curl_formfree.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -2992,7 +2992,7 @@ CURL_EXTERN int CURL_DEPRECATED ( 7.56 . 0 , "" ) curl_formget ( struct curl_htt
 
 **Реализация C — варианты исходников:** [formdata.c:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fformdata.c&lang=ru#line-633) · [formdata.c:858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fformdata.c&lang=ru#line-858)
 
-Источник: [formdata.c:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/formdata.c#L626) · [curl.h:2688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2688)
+Источник: [formdata.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fformdata.c&lang=ru#line-626) · [curl.h:2688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2688) · [Описание LMX: base_curl.lmx:218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-218)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_formget](https://curl.se/libcurl/c/curl_formget.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3014,7 +3014,7 @@ CURL_EXTERN void curl_free ( void * p )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`curl_free`](../net.lm2#L3203):**
+**Форма вызова [`curl_free`](../net.lm2#L3249):**
 
 ```lm2
 net\curl\curl_free(input_p)
@@ -3046,7 +3046,7 @@ if: releasePending
 
 **Реализация C:** [escape.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-339)
 
-Источник: [escape.c:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L336) · [curl.h:2756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2756) · [curl.h:2764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2764)
+Источник: [escape.c:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-336) · [curl.h:2756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2756) · [Адаптер LMX: net.lm2:3244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3244) · [curl.h:2764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2764) · [Адаптер LMX: net.lm2:3244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3244)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_free](https://curl.se/libcurl/c/curl_free.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3060,8 +3060,8 @@ NAME curl_getdate()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const_char_ptr` | Текстовые дата и время для разбора в отметку времени Unix. † |
-| `unused` | `@const_time_t` | Неиспользуемый параметр совместимости; в этой реализации он не задаёт текущее время. † |
+| `p` | `const: @char` | Текстовые дата и время для разбора в отметку времени Unix. † |
+| `unused` | `const: @time_t` | Неиспользуемый параметр совместимости; в этой реализации он не задаёт текущее время. † |
 
 **Тип результата LMX:** `time_t`.
 
@@ -3071,7 +3071,7 @@ CURL_EXTERN time_t curl_getdate ( const char * p , const time_t * unused )
 
 **Нативный результат:** `time_t`.
 
-**Форма вызова [`curl_getdate`](../net.lm2#L2401):**
+**Форма вызова [`curl_getdate`](../net.lm2#L2424):**
 
 ```lm2
 net\curl\curl_getdate(input_p input_unused)
@@ -3088,7 +3088,7 @@ net\curl\curl_getdate(input_p input_unused)
 
 **Реализация C:** [parsedate.c:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fparsedate.c&lang=ru#line-718)
 
-Источник: [curl.h:2890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2890) · [curl.h:2899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2899)
+Источник: [curl.h:2890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2890) · [Адаптер LMX: net.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2415) · [curl.h:2899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2899) · [Адаптер LMX: net.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2415)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_getdate](https://curl.se/libcurl/c/curl_getdate.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3102,7 +3102,7 @@ NAME curl_getenv()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `variable` | `const_char_ptr` | Имя переменной окружения, значение которой запрашивается. † |
+| `variable` | `const: @char` | Имя переменной окружения, значение которой запрашивается. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -3112,7 +3112,7 @@ CURL_EXTERN char * curl_getenv ( const char * variable )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`curl_getenv`](../net.lm2#L2129):**
+**Форма вызова [`curl_getenv`](../net.lm2#L2181):**
 
 ```lm2
 net\curl\curl_getenv(input_variable)
@@ -3129,7 +3129,7 @@ net\curl\curl_getenv(input_variable)
 
 **Реализация C:** [getenv.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fgetenv.c&lang=ru#line-26)
 
-Источник: [curl.h:2700](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2700) · [curl.h:2708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2708)
+Источник: [curl.h:2700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2700) · [Адаптер LMX: net.lm2:2175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2175) · [curl.h:2708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2708) · [Адаптер LMX: net.lm2:2175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2175)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_getenv](https://curl.se/libcurl/c/curl_getenv.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3164,7 +3164,7 @@ CURL_EXTERN void curl_global_cleanup ( void )
 
 Замените `postit.example.com` адресом своего обработчика POST. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_global_cleanup`](../net.lm2#L3193):**
+**Форма вызова [`curl_global_cleanup`](../net.lm2#L3239):**
 
 ```lm2
 net\curl\curl_global_cleanup()
@@ -3183,7 +3183,7 @@ curl_global_cleanup() глобально очищает завиток.
 
 **Реализация C:** [easy.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-289)
 
-Источник: [easy.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L286) · [curl.h:2799](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2799) · [curl.h:2807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2807) · [http-post.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/http-post.c#L61)
+Источник: [easy.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-286) · [curl.h:2799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2799) · [Адаптер LMX: net.lm2:3234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3234) · [curl.h:2807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2807) · [Адаптер LMX: net.lm2:3234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3234) · [http-post.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-61)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_global_cleanup](https://curl.se/libcurl/c/curl_global_cleanup.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3227,7 +3227,7 @@ CURL_EXTERN CURLcode curl_global_init ( long flags )
 
 Замените `postit.example.com` адресом своего обработчика POST. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_global_init`](../net.lm2#L2340):**
+**Форма вызова [`curl_global_init`](../net.lm2#L2362):**
 
 ```lm2
 net\curl\curl_global_init(input_flags)
@@ -3248,7 +3248,7 @@ curl_global_init()  глобально инициализирует Curl с уч
 
 **Реализация C:** [easy.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-233)
 
-Источник: [easy.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L229) · [curl.h:2766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2766) · [curl.h:2777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2777) · [http-post.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/http-post.c#L38)
+Источник: [easy.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-229) · [curl.h:2766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2766) · [Адаптер LMX: net.lm2:2356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2356) · [curl.h:2777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2777) · [Адаптер LMX: net.lm2:2356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2356) · [http-post.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-38)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_global_init](https://curl.se/libcurl/c/curl_global_init.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3277,7 +3277,7 @@ CURL_EXTERN CURLcode curl_global_init_mem ( long flags , curl_malloc_callback m 
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_global_init_mem`](../net.lm2#L2476):**
+**Форма вызова [`curl_global_init_mem`](../net.lm2#L2499):**
 
 ```lm2
 net\curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_c)
@@ -3296,7 +3296,7 @@ curl_global_init_mem() глобально инициализирует Curl, а 
 
 **Реализация C:** [easy.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-249)
 
-Источник: [easy.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L245) · [curl.h:2779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2779) · [curl.h:2792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2792)
+Источник: [easy.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-245) · [curl.h:2779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2779) · [Адаптер LMX: net.lm2:2483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2483) · [curl.h:2792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2792) · [Адаптер LMX: net.lm2:2483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2483)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_global_init_mem](https://curl.se/libcurl/c/curl_global_init_mem.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3311,8 +3311,8 @@ curl_global_sslset() глобально инициализирует испол�
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `id` | `curl_sslbackend` | Идентификатор запрашиваемой для глобального выбора реализации TLS. † |
-| `name` | `const_char_ptr` | Имя запрашиваемой для глобального выбора реализации TLS. † |
-| `avail` | `@@@const_curl_ssl_backend` | Принимает список доступных реализаций TLS. † |
+| `name` | `const: @char` | Имя запрашиваемой для глобального выбора реализации TLS. † |
+| `avail` | `const: @@@curl_ssl_backend` | Принимает список доступных реализаций TLS. † |
 
 **Тип результата LMX:** `CURLsslset`.
 
@@ -3322,7 +3322,7 @@ CURL_EXTERN CURLsslset curl_global_sslset ( curl_sslbackend id , const char * na
 
 **Нативный результат:** `CURLsslset`.
 
-**Форма вызова [`curl_global_sslset`](../net.lm2#L2455):**
+**Форма вызова [`curl_global_sslset`](../net.lm2#L2478):**
 
 ```lm2
 net\curl\curl_global_sslset(input_id input_name input_avail)
@@ -3330,7 +3330,7 @@ net\curl\curl_global_sslset(input_id input_name input_avail)
 
 **Реализация C:** [easy.c:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-350)
 
-Источник: [easy.c:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L347) · [curl.h:2867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2867)
+Источник: [easy.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-347) · [curl.h:2867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2867) · [Адаптер LMX: net.lm2:2468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2468)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_global_sslset](https://curl.se/libcurl/c/curl_global_sslset.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3344,7 +3344,7 @@ NAME curl_global_trace()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `const_char_ptr` | Текстовая конфигурация выбора компонентов трассировки libcurl. † |
+| `config` | `const: @char` | Текстовая конфигурация выбора компонентов трассировки libcurl. † |
 
 **Тип результата LMX:** `CURLcode`.
 
@@ -3354,7 +3354,7 @@ CURL_EXTERN CURLcode curl_global_trace ( const char * config )
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_global_trace`](../net.lm2#L2098):**
+**Форма вызова [`curl_global_trace`](../net.lm2#L2150):**
 
 ```lm2
 net\curl\curl_global_trace(input_config)
@@ -3375,7 +3375,7 @@ curl_global_trace()  глобально инициализирует веден�
 
 **Реализация C:** [easy.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-330)
 
-Источник: [easy.c:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L327) · [curl.h:2809](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2809) · [curl.h:2820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2820)
+Источник: [easy.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-327) · [curl.h:2809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2809) · [Адаптер LMX: net.lm2:2144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2144) · [curl.h:2820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2820) · [Адаптер LMX: net.lm2:2144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2144)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_global_trace](https://curl.se/libcurl/c/curl_global_trace.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3387,7 +3387,7 @@ curl_global_trace()  глобально инициализирует веден�
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
+| `format` | `const: @char` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -3404,7 +3404,7 @@ CURL_EXTERN char * curl_maprintf ( const char * format , ... ) CURL_TEMP_PRINTF 
 
 **Реализация C:** [mprintf.c:1417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=ru#line-1417)
 
-Источник: [mprintf.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L74)
+Источник: [mprintf.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-74) · [Описание LMX: base_curl.lmx:234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-234)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_maprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3417,7 +3417,7 @@ CURL_EXTERN char * curl_maprintf ( const char * format , ... ) CURL_TEMP_PRINTF 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `fd` | `@FILE` | Файловый поток C, используемый операцией. † |
-| `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
+| `format` | `const: @char` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -3434,7 +3434,7 @@ CURL_EXTERN int curl_mfprintf ( FILE * fd , const char * format , ... ) CURL_TEM
 
 **Реализация C:** [mprintf.c:1488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=ru#line-1488)
 
-Источник: [mprintf.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L58)
+Источник: [mprintf.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-58) · [Описание LMX: base_curl.lmx:235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-235)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mfprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3458,7 +3458,7 @@ CURL_EXTERN curl_mimepart * curl_mime_addpart ( curl_mime * mime )
 
 **Нативный результат:** `curl_mimepart *`.
 
-**Форма вызова [`curl_mime_addpart`](../net.lm2#L3350):**
+**Форма вызова [`curl_mime_addpart`](../net.lm2#L3398):**
 
 ```lm2
 net\curl\curl_mime_addpart(input_mime)
@@ -3477,7 +3477,7 @@ net\curl\curl_mime_addpart(input_mime)
 
 **Реализация C — варианты исходников:** [mime.c:1278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1278) · [mime.c:2245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2245)
 
-Источник: [mime.c:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1277) · [curl.h:2482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2482) · [curl.h:2490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2490)
+Источник: [mime.c:1277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1277) · [curl.h:2482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2482) · [Адаптер LMX: net.lm2:3392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3392) · [curl.h:2490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2490) · [Адаптер LMX: net.lm2:3392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3392)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_addpart](https://curl.se/libcurl/c/curl_mime_addpart.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3492,7 +3492,7 @@ NAME curl_mime_data()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `part` | `@curl_mimepart` | Одна часть тела MIME, для которой настраиваются имя, содержимое, медиатип, кодирование и заголовки. † |
-| `data` | `const_char_ptr` | Полезные данные в памяти для тела этой части MIME. † |
+| `data` | `const: @char` | Полезные данные в памяти для тела этой части MIME. † |
 | `datasize` | `size_t` | Длина или размер данных, на которые ссылается `data`. † |
 
 **Тип результата LMX:** `CURLcode`.
@@ -3503,7 +3503,7 @@ CURL_EXTERN CURLcode curl_mime_data ( curl_mimepart * part , const char * data ,
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_data`](../net.lm2#L3051):**
+**Форма вызова [`curl_mime_data`](../net.lm2#L3093):**
 
 ```lm2
 net\curl\curl_mime_data(input_part input_data input_datasize)
@@ -3522,7 +3522,7 @@ net\curl\curl_mime_data(input_part input_data input_datasize)
 
 **Реализация C — варианты исходников:** [mime.c:1337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1337) · [mime.c:2279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2279)
 
-Источник: [mime.c:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1336) · [curl.h:2530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2530) · [curl.h:2537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2537)
+Источник: [mime.c:1336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1336) · [curl.h:2530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2530) · [Адаптер LMX: net.lm2:3082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3082) · [curl.h:2537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2537) · [Адаптер LMX: net.lm2:3082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3082)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_data](https://curl.se/libcurl/c/curl_mime_data.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3551,7 +3551,7 @@ CURL_EXTERN CURLcode curl_mime_data_cb ( curl_mimepart * part , curl_off_t datas
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_data_cb`](../net.lm2#L3072):**
+**Форма вызова [`curl_mime_data_cb`](../net.lm2#L3116):**
 
 ```lm2
 net\curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfunc input_freefunc input_arg)
@@ -3570,7 +3570,7 @@ net\curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfu
 
 **Реализация C — варианты исходников:** [mime.c:1479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1479) · [mime.c:2294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2294)
 
-Источник: [mime.c:1478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1478) · [curl.h:2550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2550) · [curl.h:2557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2557)
+Источник: [mime.c:1478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1478) · [curl.h:2550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2550) · [Адаптер LMX: net.lm2:3098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3098) · [curl.h:2557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2557) · [Адаптер LMX: net.lm2:3098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3098)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_data_cb](https://curl.se/libcurl/c/curl_mime_data_cb.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3585,7 +3585,7 @@ NAME curl_mime_encoder()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `part` | `@curl_mimepart` | Одна часть тела MIME, для которой настраиваются имя, содержимое, медиатип, кодирование и заголовки. † |
-| `encoding` | `const_char_ptr` | Имя кодирования Content-Transfer-Encoding, применяемого к части MIME. † |
+| `encoding` | `const: @char` | Имя кодирования Content-Transfer-Encoding, применяемого к части MIME. † |
 
 **Тип результата LMX:** `CURLcode`.
 
@@ -3595,7 +3595,7 @@ CURL_EXTERN CURLcode curl_mime_encoder ( curl_mimepart * part , const char * enc
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_encoder`](../net.lm2#L2993):**
+**Форма вызова [`curl_mime_encoder`](../net.lm2#L3030):**
 
 ```lm2
 net\curl\curl_mime_encoder(input_part input_encoding)
@@ -3614,7 +3614,7 @@ net\curl\curl_mime_encoder(input_part input_encoding)
 
 **Реализация C — варианты исходников:** [mime.c:1438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1438) · [mime.c:2272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2272)
 
-Источник: [mime.c:1437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1437) · [curl.h:2520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2520) · [curl.h:2527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2527)
+Источник: [mime.c:1437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1437) · [curl.h:2520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2520) · [Адаптер LMX: net.lm2:3021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3021) · [curl.h:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2527) · [Адаптер LMX: net.lm2:3021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3021)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_encoder](https://curl.se/libcurl/c/curl_mime_encoder.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3629,7 +3629,7 @@ NAME curl_mime_filedata()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `part` | `@curl_mimepart` | Одна часть тела MIME, для которой настраиваются имя, содержимое, медиатип, кодирование и заголовки. † |
-| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `filename` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `CURLcode`.
 
@@ -3639,7 +3639,7 @@ CURL_EXTERN CURLcode curl_mime_filedata ( curl_mimepart * part , const char * fi
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_filedata`](../net.lm2#L3005):**
+**Форма вызова [`curl_mime_filedata`](../net.lm2#L3043):**
 
 ```lm2
 net\curl\curl_mime_filedata(input_part input_filename)
@@ -3658,7 +3658,7 @@ net\curl\curl_mime_filedata(input_part input_filename)
 
 **Реализация C — варианты исходников:** [mime.c:1364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1364) · [mime.c:2287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2287)
 
-Источник: [mime.c:1363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1363) · [curl.h:2540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2540) · [curl.h:2547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2547)
+Источник: [mime.c:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1363) · [curl.h:2540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2540) · [Адаптер LMX: net.lm2:3034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3034) · [curl.h:2547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2547) · [Адаптер LMX: net.lm2:3034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3034)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_filedata](https://curl.se/libcurl/c/curl_mime_filedata.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3673,7 +3673,7 @@ NAME curl_mime_filename()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `part` | `@curl_mimepart` | Одна часть тела MIME, для которой настраиваются имя, содержимое, медиатип, кодирование и заголовки. † |
-| `filename` | `const_char_ptr` | Имя файла, сообщаемое для части MIME. † |
+| `filename` | `const: @char` | Имя файла, сообщаемое для части MIME. † |
 
 **Тип результата LMX:** `CURLcode`.
 
@@ -3683,7 +3683,7 @@ CURL_EXTERN CURLcode curl_mime_filename ( curl_mimepart * part , const char * fi
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_filename`](../net.lm2#L3012):**
+**Форма вызова [`curl_mime_filename`](../net.lm2#L3051):**
 
 ```lm2
 net\curl\curl_mime_filename(input_part input_filename)
@@ -3697,7 +3697,7 @@ net\curl\curl_mime_filename(input_part input_filename)
 ```lm2
 ReadCurlMimeFilename:
     @net\curl\curl_mimepart: part
-    const_char_ptr: filename
+    const: @char: filename
     return: net\curl\CURLcode
     run:
         return: net\curl\curl_mime_filename(part filename)
@@ -3718,7 +3718,7 @@ ReadCurlMimeFilename:
 
 **Реализация C — варианты исходников:** [mime.c:1320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1320) · [mime.c:2258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2258)
 
-Источник: [mime.c:1319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1319) · [curl.h:2501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2501) · [curl.h:2508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2508)
+Источник: [mime.c:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1319) · [curl.h:2501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2501) · [Адаптер LMX: net.lm2:3034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3034) · [curl.h:2508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2508) · [Адаптер LMX: net.lm2:3034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3034)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_filename](https://curl.se/libcurl/c/curl_mime_filename.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3740,7 +3740,7 @@ CURL_EXTERN void curl_mime_free ( curl_mime * mime )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`curl_mime_free`](../net.lm2#L3359):**
+**Форма вызова [`curl_mime_free`](../net.lm2#L3407):**
 
 ```lm2
 net\curl\curl_mime_free(input_mime)
@@ -3759,7 +3759,7 @@ net\curl\curl_mime_free(input_mime)
 
 **Реализация C — варианты исходников:** [mime.c:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1094) · [mime.c:2240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2240)
 
-Источник: [mime.c:1093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1093) · [curl.h:2473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2473) · [curl.h:2480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2480)
+Источник: [mime.c:1093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1093) · [curl.h:2473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2473) · [Адаптер LMX: net.lm2:3402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3402) · [curl.h:2480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2480) · [Адаптер LMX: net.lm2:3402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3402)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_free](https://curl.se/libcurl/c/curl_mime_free.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3785,7 +3785,7 @@ CURL_EXTERN CURLcode curl_mime_headers ( curl_mimepart * part , struct curl_slis
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_headers`](../net.lm2#L3100):**
+**Форма вызова [`curl_mime_headers`](../net.lm2#L3146):**
 
 ```lm2
 net\curl\curl_mime_headers(input_part input_headers input_take_ownership)
@@ -3804,7 +3804,7 @@ net\curl\curl_mime_headers(input_part input_headers input_take_ownership)
 
 **Реализация C — варианты исходников:** [mime.c:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1461) · [mime.c:2316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2316)
 
-Источник: [mime.c:1460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1460) · [curl.h:2573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2573) · [curl.h:2580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2580)
+Источник: [mime.c:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1460) · [curl.h:2573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2573) · [Адаптер LMX: net.lm2:3135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3135) · [curl.h:2580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2580) · [Адаптер LMX: net.lm2:3135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3135)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_headers](https://curl.se/libcurl/c/curl_mime_headers.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3828,7 +3828,7 @@ CURL_EXTERN curl_mime * curl_mime_init ( CURL * easy )
 
 **Нативный результат:** `curl_mime *`.
 
-**Форма вызова [`curl_mime_init`](../net.lm2#L3265):**
+**Форма вызова [`curl_mime_init`](../net.lm2#L3311):**
 
 ```lm2
 net\curl\curl_mime_init(input_easy)
@@ -3847,7 +3847,7 @@ Mime не скомпилирован: определите заглушки дл
 
 **Реализация C — варианты исходников:** [mime.c:1246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1246) · [mime.c:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2234)
 
-Источник: [mime.c:2233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L2233) · [curl.h:2463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2463) · [curl.h:2471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2471)
+Источник: [mime.c:2233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2233) · [curl.h:2463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2463) · [Адаптер LMX: net.lm2:3305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3305) · [curl.h:2471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2471) · [Адаптер LMX: net.lm2:3305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3305)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_init](https://curl.se/libcurl/c/curl_mime_init.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3862,7 +3862,7 @@ NAME curl_mime_name()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `part` | `@curl_mimepart` | Одна часть тела MIME, для которой настраиваются имя, содержимое, медиатип, кодирование и заголовки. † |
-| `name` | `const_char_ptr` | Имя поля формы, объявляемое для этой части MIME. † |
+| `name` | `const: @char` | Имя поля формы, объявляемое для этой части MIME. † |
 
 **Тип результата LMX:** `CURLcode`.
 
@@ -3872,7 +3872,7 @@ CURL_EXTERN CURLcode curl_mime_name ( curl_mimepart * part , const char * name )
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_name`](../net.lm2#L3036):**
+**Форма вызова [`curl_mime_name`](../net.lm2#L3077):**
 
 ```lm2
 net\curl\curl_mime_name(input_part input_name)
@@ -3891,7 +3891,7 @@ net\curl\curl_mime_name(input_part input_name)
 
 **Реализация C — варианты исходников:** [mime.c:1303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1303) · [mime.c:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2251)
 
-Источник: [mime.c:1302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1302) · [curl.h:2492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2492) · [curl.h:2499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2499)
+Источник: [mime.c:1302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1302) · [curl.h:2492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2492) · [Адаптер LMX: net.lm2:3068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3068) · [curl.h:2499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2499) · [Адаптер LMX: net.lm2:3068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3068)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_name](https://curl.se/libcurl/c/curl_mime_name.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3916,7 +3916,7 @@ CURL_EXTERN CURLcode curl_mime_subparts ( curl_mimepart * part , curl_mime * sub
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_subparts`](../net.lm2#L3085):**
+**Форма вызова [`curl_mime_subparts`](../net.lm2#L3130):**
 
 ```lm2
 net\curl\curl_mime_subparts(input_part input_subparts)
@@ -3933,7 +3933,7 @@ net\curl\curl_mime_subparts(input_part input_subparts)
 
 **Реализация C — варианты исходников:** [mime.c:1553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1553) · [mime.c:2309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2309)
 
-Источник: [curl.h:2564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2564) · [curl.h:2571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2571)
+Источник: [curl.h:2564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2564) · [Адаптер LMX: net.lm2:3121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3121) · [curl.h:2571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2571) · [Адаптер LMX: net.lm2:3121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3121)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_subparts](https://curl.se/libcurl/c/curl_mime_subparts.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3948,7 +3948,7 @@ NAME curl_mime_type()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `part` | `@curl_mimepart` | Одна часть тела MIME, для которой настраиваются имя, содержимое, медиатип, кодирование и заголовки. † |
-| `mimetype` | `const_char_ptr` | Медиатип, объявляемый заголовком Content-Type этой части. † |
+| `mimetype` | `const: @char` | Медиатип, объявляемый заголовком Content-Type этой части. † |
 
 **Тип результата LMX:** `CURLcode`.
 
@@ -3958,7 +3958,7 @@ CURL_EXTERN CURLcode curl_mime_type ( curl_mimepart * part , const char * mimety
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_mime_type`](../net.lm2#L3024):**
+**Форма вызова [`curl_mime_type`](../net.lm2#L3064):**
 
 ```lm2
 net\curl\curl_mime_type(input_part input_mimetype)
@@ -3977,7 +3977,7 @@ net\curl\curl_mime_type(input_part input_mimetype)
 
 **Реализация C — варианты исходников:** [mime.c:1412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1412) · [mime.c:2265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2265)
 
-Источник: [mime.c:1411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1411) · [curl.h:2511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2511) · [curl.h:2518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2518)
+Источник: [mime.c:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1411) · [curl.h:2511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2511) · [Адаптер LMX: net.lm2:3055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3055) · [curl.h:2518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2518) · [Адаптер LMX: net.lm2:3055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3055)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_type](https://curl.se/libcurl/c/curl_mime_type.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -3989,7 +3989,7 @@ net\curl\curl_mime_type(input_part input_mimetype)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
+| `format` | `const: @char` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -4006,7 +4006,7 @@ CURL_EXTERN int curl_mprintf ( const char * format , ... ) CURL_TEMP_PRINTF ( 1 
 
 **Реализация C:** [mprintf.c:1498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=ru#line-1498)
 
-Источник: [mprintf.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L56)
+Источник: [mprintf.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-56) · [Описание LMX: base_curl.lmx:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-248)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -4020,7 +4020,7 @@ CURL_EXTERN int curl_mprintf ( const char * format , ... ) CURL_TEMP_PRINTF ( 1 
 |---|---|---|
 | `buffer` | `@char` | Место записи форматированного выходного текста. † |
 | `maxlength` | `size_t` | Максимальный размер целевого буфера в байтах, включая завершающий NUL. † |
-| `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
+| `format` | `const: @char` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -4037,7 +4037,7 @@ CURL_EXTERN int curl_msnprintf ( char * buffer , size_t maxlength , const char *
 
 **Реализация C:** [mprintf.c:1272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=ru#line-1272)
 
-Источник: [mprintf.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L62)
+Источник: [mprintf.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-62) · [Описание LMX: base_curl.lmx:249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-249)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_msnprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -4050,7 +4050,7 @@ CURL_EXTERN int curl_msnprintf ( char * buffer , size_t maxlength , const char *
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `buffer` | `@char` | Место записи форматированного выходного текста. † |
-| `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
+| `format` | `const: @char` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -4067,7 +4067,7 @@ CURL_EXTERN int curl_msprintf ( char * buffer , const char * format , ... ) CURL
 
 **Реализация C:** [mprintf.c:1444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=ru#line-1444)
 
-Источник: [mprintf.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L60)
+Источник: [mprintf.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-60) · [Описание LMX: base_curl.lmx:250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-250)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_msprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -4112,7 +4112,7 @@ if(multi) {
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_multi_add_handle`](../net.lm2#L2538):**
+**Форма вызова [`curl_multi_add_handle`](../net.lm2#L2561):**
 
 ```lm2
 net\curl\curl_multi_add_handle(input_m input_curl)
@@ -4127,7 +4127,7 @@ net\curl\curl_multi_add_handle(input_m input_curl)
 
 **Реализация C:** [multi.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-573)
 
-Источник: [multi.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L128) · [multi.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L135) · [multi-single.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/multi-single.c#L59)
+Источник: [multi.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-128) · [Адаптер LMX: net.lm2:2552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2552) · [multi.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-135) · [Адаптер LMX: net.lm2:2552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2552) · [multi-single.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-59)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_add_handle](https://curl.se/libcurl/c/curl_multi_add_handle.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -4153,7 +4153,7 @@ CURL_EXTERN CURLMcode curl_multi_assign ( CURLM * m , curl_socket_t sockfd , voi
 
 **Результат:** error code CURLM.
 
-**Форма вызова [`curl_multi_assign`](../net.lm2#L2524):**
+**Форма вызова [`curl_multi_assign`](../net.lm2#L2547):**
 
 ```lm2
 net\curl\curl_multi_assign(input_m input_sockfd input_sockp)
@@ -4168,7 +4168,7 @@ net\curl\curl_multi_assign(input_m input_sockfd input_sockp)
 
 **Реализация C:** [multi.c:3835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3835)
 
-Источник: [multi.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L441) · [multi.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L450)
+Источник: [multi.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-441) · [Адаптер LMX: net.lm2:2536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2536) · [multi.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-450) · [Адаптер LMX: net.lm2:2536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2536)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_assign](https://curl.se/libcurl/c/curl_multi_assign.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -4212,7 +4212,7 @@ curl_global_cleanup();
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_multi_cleanup`](../net.lm2#L3277):**
+**Форма вызова [`curl_multi_cleanup`](../net.lm2#L3323):**
 
 ```lm2
 net\curl\curl_multi_cleanup(input_m)
@@ -4227,7 +4227,7 @@ net\curl\curl_multi_cleanup(input_m)
 
 **Реализация C:** [multi.c:2984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-2984)
 
-Источник: [multi.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L219) · [multi.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L229) · [multi-single.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/multi-single.c#L78)
+Источник: [multi.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-219) · [Адаптер LMX: net.lm2:3316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3316) · [multi.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-229) · [Адаптер LMX: net.lm2:3316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3316) · [multi-single.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-78)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_cleanup](https://curl.se/libcurl/c/curl_multi_cleanup.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -4255,7 +4255,7 @@ CURL_EXTERN CURLMcode curl_multi_fdset ( CURLM * m , fd_set * read_fd_set , fd_s
 
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
-**Форма вызова [`curl_multi_fdset`](../net.lm2#L2566):**
+**Форма вызова [`curl_multi_fdset`](../net.lm2#L2592):**
 
 ```lm2
 net\curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc_fd_set input_max_fd)
@@ -4270,7 +4270,7 @@ net\curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc
 
 **Реализация C:** [multi.c:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-1240)
 
-Источник: [multi.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L148) · [multi.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L157)
+Источник: [multi.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-148) · [Адаптер LMX: net.lm2:2574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2574) · [multi.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-157) · [Адаптер LMX: net.lm2:2574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2574)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_fdset](https://curl.se/libcurl/c/curl_multi_fdset.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -4294,7 +4294,7 @@ CURL_EXTERN CURL * * curl_multi_get_handles ( CURLM * m )
 
 **Результат:** NULL при ошибке; иначе — pointer типа CURL ** на array.
 
-**Форма вызова [`curl_multi_get_handles`](../net.lm2#L3295):**
+**Форма вызова [`curl_multi_get_handles`](../net.lm2#L3341):**
 
 ```lm2
 net\curl\curl_multi_get_handles(input_m)
@@ -4321,7 +4321,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [multi.c:3916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3916)
 
-Источник: [multi.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L453) · [multi.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L463)
+Источник: [multi.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-453) · [Адаптер LMX: net.lm2:3334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3334) · [multi.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-463) · [Адаптер LMX: net.lm2:3334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3334)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_get_handles](https://curl.se/libcurl/c/curl_multi_get_handles.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -4347,7 +4347,7 @@ CURL_EXTERN CURLMcode curl_multi_get_offt ( CURLM * m , CURLMinfo_offt info , cu
 
 **Результат:** CULRM_OK или ошибка, когда значение невозможно получить.
 
-**Форма вызова [`curl_multi_get_offt`](../net.lm2#L2492):**
+**Форма вызова [`curl_multi_get_offt`](../net.lm2#L2515):**
 
 ```lm2
 net\curl\curl_multi_get_offt(input_m input_info input_pvalue)
@@ -4362,7 +4362,7 @@ net\curl\curl_multi_get_offt(input_m input_info input_pvalue)
 
 **Реализация C:** [multi.c:3946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3946)
 
-Источник: [multi.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L485) · [multi.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L492)
+Источник: [multi.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-485) · [Адаптер LMX: net.lm2:2504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2504) · [multi.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-492) · [Адаптер LMX: net.lm2:2504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2504)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_get_offt](https://curl.se/libcurl/c/curl_multi_get_offt.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -4387,7 +4387,7 @@ CURL_EXTERN CURLMsg * curl_multi_info_read ( CURLM * m , int * msgs_in_queue )
 
 **Результат:** pointer на заполненную структуру или NULL, если она не удалась или структуры закончились. Он также записывает количество сообщений, оставшихся в queue (после этого чтения) в виде integer, на которое указывает второй argument.
 
-**Форма вызова [`curl_multi_info_read`](../net.lm2#L2581):**
+**Форма вызова [`curl_multi_info_read`](../net.lm2#L2607):**
 
 ```lm2
 net\curl\curl_multi_info_read(input_m input_msgs_in_queue)
@@ -4419,7 +4419,7 @@ curl_multi_info_read()
 
 **Реализация C:** [multi.c:3094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3094)
 
-Источник: [multi.c:3087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/multi.c#L3087) · [multi.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L231) · [multi.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L259)
+Источник: [multi.c:3087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3087) · [multi.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-231) · [Адаптер LMX: net.lm2:2597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2597) · [multi.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-259) · [Адаптер LMX: net.lm2:2597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2597)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_info_read](https://curl.se/libcurl/c/curl_multi_info_read.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -4461,7 +4461,7 @@ if(multi) {
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_multi_init`](../net.lm2#L3159):**
+**Форма вызова [`curl_multi_init`](../net.lm2#L3205):**
 
 ```lm2
 net\curl\curl_multi_init()
@@ -4476,7 +4476,7 @@ net\curl\curl_multi_init()
 
 **Реализация C:** [multi.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-377)
 
-Источник: [multi.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L119) · [multi.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L126) · [multi-single.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/multi-single.c#L55)
+Источник: [multi.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-119) · [Адаптер LMX: net.lm2:3198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3198) · [multi.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-126) · [Адаптер LMX: net.lm2:3198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3198) · [multi-single.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-55)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_init](https://curl.se/libcurl/c/curl_multi_init.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -4499,7 +4499,7 @@ CURL_EXTERN CURLMcode curl_multi_notify_disable ( CURLM * m , unsigned int notif
 
 **Нативный результат:** `CURLMcode`.
 
-**Форма вызова [`curl_multi_notify_disable`](../net.lm2#L2670):**
+**Форма вызова [`curl_multi_notify_disable`](../net.lm2#L2700):**
 
 ```lm2
 net\curl\curl_multi_notify_disable(input_m input_notification)
@@ -4507,7 +4507,7 @@ net\curl\curl_multi_notify_disable(input_m input_notification)
 
 **Реализация C:** [multi.c:4226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-4226)
 
-Источник: [multi.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L551)
+Источник: [multi.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-551) · [Адаптер LMX: net.lm2:2693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2693)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_notify_disable](https://curl.se/libcurl/c/curl_multi_notify_disable.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -4530,7 +4530,7 @@ CURL_EXTERN CURLMcode curl_multi_notify_enable ( CURLM * m , unsigned int notifi
 
 **Нативный результат:** `CURLMcode`.
 
-**Форма вызова [`curl_multi_notify_enable`](../net.lm2#L2676):**
+**Форма вызова [`curl_multi_notify_enable`](../net.lm2#L2706):**
 
 ```lm2
 net\curl\curl_multi_notify_enable(input_m input_notification)
@@ -4538,7 +4538,7 @@ net\curl\curl_multi_notify_enable(input_m input_notification)
 
 **Реализация C:** [multi.c:4214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-4214)
 
-Источник: [multi.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L554)
+Источник: [multi.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-554) · [Адаптер LMX: net.lm2:2693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2693)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_notify_enable](https://curl.se/libcurl/c/curl_multi_notify_enable.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -4583,7 +4583,7 @@ do {
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_multi_perform`](../net.lm2#L2595):**
+**Форма вызова [`curl_multi_perform`](../net.lm2#L2621):**
 
 ```lm2
 net\curl\curl_multi_perform(input_m input_running_handles)
@@ -4598,7 +4598,7 @@ net\curl\curl_multi_perform(input_m input_running_handles)
 
 **Реализация C:** [multi.c:2972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-2972)
 
-Источник: [multi.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L200) · [multi.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L216) · [multi-single.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/multi-single.c#L62)
+Источник: [multi.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-200) · [Адаптер LMX: net.lm2:2611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2611) · [multi.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-216) · [Адаптер LMX: net.lm2:2611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2611) · [multi-single.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-62)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_perform](https://curl.se/libcurl/c/curl_multi_perform.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -4613,7 +4613,7 @@ net\curl\curl_multi_perform(input_m input_running_handles)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `m` | `@CURLM` | Дескриптор libcurl multi для координации нескольких передач. † |
-| `extra_fds` | `struct_curl_waitfd_array` | Дополнительные прикладные дескрипторы сокетов с запрошенными и возвращаемыми событиями готовности для ожидания. † |
+| `extra_fds` | `@[]struct_curl_waitfd` | Дополнительные прикладные дескрипторы сокетов с запрошенными и возвращаемыми событиями готовности для ожидания. † |
 | `extra_nfds` | `uint` | Число дополнительных записей дескрипторов в extra_fds. † |
 | `timeout_ms` | `int` | Время ожидания или длительность в миллисекундах. † |
 | `ret` | `@int` | Принимает число дескрипторов, сообщивших события готовности. † |
@@ -4646,7 +4646,7 @@ do {
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_multi_poll`](../net.lm2#L2647):**
+**Форма вызова [`curl_multi_poll`](../net.lm2#L2676):**
 
 ```lm2
 net\curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
@@ -4661,7 +4661,7 @@ net\curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_
 
 **Реализация C:** [multi.c:1660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-1660)
 
-Источник: [multi.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L177) · [multi.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L185) · [multi-single.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/multi-single.c#L66)
+Источник: [multi.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-177) · [Адаптер LMX: net.lm2:2660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2660) · [multi.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-185) · [Адаптер LMX: net.lm2:2660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2660) · [multi-single.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-66)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_poll](https://curl.se/libcurl/c/curl_multi_poll.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -4706,7 +4706,7 @@ CURL_EXTERN CURLMcode curl_multi_remove_handle ( CURLM * m , CURL * curl )
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_multi_remove_handle`](../net.lm2#L2546):**
+**Форма вызова [`curl_multi_remove_handle`](../net.lm2#L2569):**
 
 ```lm2
 net\curl\curl_multi_remove_handle(input_m input_curl)
@@ -4721,7 +4721,7 @@ net\curl\curl_multi_remove_handle(input_m input_curl)
 
 **Реализация C:** [multi.c:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-884)
 
-Источник: [multi.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L138) · [multi.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L145) · [multi-single.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/multi-single.c#L76)
+Источник: [multi.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-138) · [Адаптер LMX: net.lm2:2552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2552) · [multi.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-145) · [Адаптер LMX: net.lm2:2552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2552) · [multi-single.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-76)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_remove_handle](https://curl.se/libcurl/c/curl_multi_remove_handle.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -4760,7 +4760,7 @@ CURL_EXTERN CURLMcode curl_multi_setopt ( CURLM * m , CURLMoption option , ... )
 
 **Реализация C:** [multi.c:3330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3330)
 
-Источник: [multi.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L431) · [multi.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L438)
+Источник: [multi.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-431) · [Описание LMX: base_curl.lmx:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-264) · [multi.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-438) · [Описание LMX: base_curl.lmx:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-264)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_setopt](https://curl.se/libcurl/c/curl_multi_setopt.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5117,7 +5117,7 @@ CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action
 
 **Реализация C:** [multi.c:3464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3464)
 
-Источник: [multi.c:3461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/multi.c#L3461) · [multi.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L317)
+Источник: [multi.c:3461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3461) · [multi.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-317) · [Описание LMX: base_curl.lmx:266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-266)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_socket](https://curl.se/libcurl/c/curl_multi_socket.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5142,7 +5142,7 @@ CURL_EXTERN CURLMcode curl_multi_socket_action ( CURLM * m , curl_socket_t s , i
 
 **Нативный результат:** `CURLMcode`.
 
-**Форма вызова [`curl_multi_socket_action`](../net.lm2#L2508):**
+**Форма вызова [`curl_multi_socket_action`](../net.lm2#L2531):**
 
 ```lm2
 net\curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running_handles)
@@ -5150,7 +5150,7 @@ net\curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running
 
 **Реализация C:** [multi.c:3476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3476)
 
-Источник: [multi.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L319)
+Источник: [multi.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-319) · [Адаптер LMX: net.lm2:2520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2520)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_socket_action](https://curl.se/libcurl/c/curl_multi_socket_action.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5175,7 +5175,7 @@ CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action
 
 **Реализация C:** [multi.c:3489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3489)
 
-Источник: [multi.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L325)
+Источник: [multi.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-325) · [Описание LMX: base_curl.lmx:269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-269)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_socket_all](https://curl.se/libcurl/c/curl_multi_socket_all.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5191,7 +5191,7 @@ CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action
 |---|---|---|
 | `error` | `CURLMcode` | Код ошибки или состояния этой группы API curl, для которого запрашивается читаемое объяснение. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 CURL_EXTERN const char * curl_multi_strerror ( CURLMcode error )
@@ -5199,7 +5199,7 @@ CURL_EXTERN const char * curl_multi_strerror ( CURLMcode error )
 
 **Результат:** pointer на сообщение об ошибке, завершающееся нулем.
 
-**Форма вызова [`curl_multi_strerror`](../net.lm2#L1881):**
+**Форма вызова [`curl_multi_strerror`](../net.lm2#L1943):**
 
 ```lm2
 net\curl\curl_multi_strerror(input_error)
@@ -5214,7 +5214,7 @@ net\curl\curl_multi_strerror(input_error)
 
 **Реализация C:** [strerror.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=ru#line-326)
 
-Источник: [multi.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L262) · [multi.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L271)
+Источник: [multi.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-262) · [Адаптер LMX: net.lm2:1936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1936) · [multi.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-271) · [Адаптер LMX: net.lm2:1936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1936)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_strerror](https://curl.se/libcurl/c/curl_multi_strerror.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5239,7 +5239,7 @@ CURL_EXTERN CURLMcode curl_multi_timeout ( CURLM * m , long * timeout_ms )
 
 **Результат:** error code CURLM.
 
-**Форма вызова [`curl_multi_timeout`](../net.lm2#L2609):**
+**Форма вызова [`curl_multi_timeout`](../net.lm2#L2636):**
 
 ```lm2
 net\curl\curl_multi_timeout(input_m input_timeout_ms)
@@ -5254,7 +5254,7 @@ net\curl\curl_multi_timeout(input_m input_timeout_ms)
 
 **Реализация C:** [multi.c:3562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3562)
 
-Источник: [multi.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L334) · [multi.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L343)
+Источник: [multi.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-334) · [Адаптер LMX: net.lm2:2626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2626) · [multi.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-343) · [Адаптер LMX: net.lm2:2626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2626)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_timeout](https://curl.se/libcurl/c/curl_multi_timeout.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5269,7 +5269,7 @@ net\curl\curl_multi_timeout(input_m input_timeout_ms)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `m` | `@CURLM` | Дескриптор libcurl multi для координации нескольких передач. † |
-| `extra_fds` | `struct_curl_waitfd_array` | Дополнительные прикладные дескрипторы сокетов с запрошенными и возвращаемыми событиями готовности для ожидания. † |
+| `extra_fds` | `@[]struct_curl_waitfd` | Дополнительные прикладные дескрипторы сокетов с запрошенными и возвращаемыми событиями готовности для ожидания. † |
 | `extra_nfds` | `uint` | Число дополнительных записей дескрипторов в extra_fds. † |
 | `timeout_ms` | `int` | Время ожидания или длительность в миллисекундах. † |
 | `ret` | `@int` | Принимает число дескрипторов, сообщивших события готовности. † |
@@ -5282,7 +5282,7 @@ CURL_EXTERN CURLMcode curl_multi_wait ( CURLM * m , struct curl_waitfd extra_fds
 
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
-**Форма вызова [`curl_multi_wait`](../net.lm2#L2658):**
+**Форма вызова [`curl_multi_wait`](../net.lm2#L2688):**
 
 ```lm2
 net\curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
@@ -5297,7 +5297,7 @@ net\curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_
 
 **Реализация C:** [multi.c:1644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-1644)
 
-Источник: [multi.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L163) · [multi.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L171)
+Источник: [multi.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-163) · [Адаптер LMX: net.lm2:2660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2660) · [multi.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-171) · [Адаптер LMX: net.lm2:2660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2660)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_wait](https://curl.se/libcurl/c/curl_multi_wait.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5324,7 +5324,7 @@ CURL_EXTERN CURLMcode curl_multi_waitfds ( CURLM * m , struct curl_waitfd * ufds
 
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
-**Форма вызова [`curl_multi_waitfds`](../net.lm2#L2627):**
+**Форма вызова [`curl_multi_waitfds`](../net.lm2#L2655):**
 
 ```lm2
 net\curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
@@ -5340,7 +5340,7 @@ net\curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
 
 **Реализация C:** [multi.c:1295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-1295)
 
-Источник: [multi.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L522) · [multi.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L531)
+Источник: [multi.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-522) · [Адаптер LMX: net.lm2:2641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2641) · [multi.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-531) · [Адаптер LMX: net.lm2:2641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2641)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_waitfds](https://curl.se/libcurl/c/curl_multi_waitfds.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5364,7 +5364,7 @@ CURL_EXTERN CURLMcode curl_multi_wakeup ( CURLM * m )
 
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
-**Форма вызова [`curl_multi_wakeup`](../net.lm2#L3284):**
+**Форма вызова [`curl_multi_wakeup`](../net.lm2#L3330):**
 
 ```lm2
 net\curl\curl_multi_wakeup(input_m)
@@ -5379,7 +5379,7 @@ net\curl\curl_multi_wakeup(input_m)
 
 **Реализация C:** [multi.c:1676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-1676)
 
-Источник: [multi.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L191) · [multi.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L198)
+Источник: [multi.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-191) · [Адаптер LMX: net.lm2:3316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3316) · [multi.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-198) · [Адаптер LMX: net.lm2:3316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3316)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_wakeup](https://curl.se/libcurl/c/curl_multi_wakeup.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5391,7 +5391,7 @@ net\curl\curl_multi_wakeup(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
+| `format` | `const: @char` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `args` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
 **Тип результата LMX:** `@char`.
@@ -5402,7 +5402,7 @@ CURL_EXTERN char * curl_mvaprintf ( const char * format , va_list args ) CURL_TE
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`curl_mvaprintf`](../net.lm2#L2424):**
+**Форма вызова [`curl_mvaprintf`](../net.lm2#L2447):**
 
 ```lm2
 net\curl\curl_mvaprintf(input_format input_args)
@@ -5410,7 +5410,7 @@ net\curl\curl_mvaprintf(input_format input_args)
 
 **Реализация C:** [mprintf.c:1395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=ru#line-1395)
 
-Источник: [mprintf.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L76)
+Источник: [mprintf.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-76) · [Адаптер LMX: net.lm2:2440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2440)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mvaprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5423,7 +5423,7 @@ net\curl\curl_mvaprintf(input_format input_args)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `fd` | `@FILE` | Файловый поток C, используемый операцией. † |
-| `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
+| `format` | `const: @char` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `args` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
 **Тип результата LMX:** `int`.
@@ -5434,7 +5434,7 @@ CURL_EXTERN int curl_mvfprintf ( FILE * fd , const char * format , va_list args 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`curl_mvfprintf`](../net.lm2#L2916):**
+**Форма вызова [`curl_mvfprintf`](../net.lm2#L2951):**
 
 ```lm2
 net\curl\curl_mvfprintf(input_fd input_format input_args)
@@ -5442,7 +5442,7 @@ net\curl\curl_mvfprintf(input_fd input_format input_args)
 
 **Реализация C:** [mprintf.c:1476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=ru#line-1476)
 
-Источник: [mprintf.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L67)
+Источник: [mprintf.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-67) · [Адаптер LMX: net.lm2:2942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2942)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mvfprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5454,7 +5454,7 @@ net\curl\curl_mvfprintf(input_fd input_format input_args)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
+| `format` | `const: @char` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `args` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
 **Тип результата LMX:** `int`.
@@ -5465,7 +5465,7 @@ CURL_EXTERN int curl_mvprintf ( const char * format , va_list args ) CURL_TEMP_P
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`curl_mvprintf`](../net.lm2#L2413):**
+**Форма вызова [`curl_mvprintf`](../net.lm2#L2436):**
 
 ```lm2
 net\curl\curl_mvprintf(input_format input_args)
@@ -5473,7 +5473,7 @@ net\curl\curl_mvprintf(input_format input_args)
 
 **Реализация C:** [mprintf.c:1515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=ru#line-1515)
 
-Источник: [mprintf.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L65)
+Источник: [mprintf.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-65) · [Адаптер LMX: net.lm2:2429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2429)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mvprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5487,7 +5487,7 @@ net\curl\curl_mvprintf(input_format input_args)
 |---|---|---|
 | `buffer` | `@char` | Место записи форматированного выходного текста. † |
 | `maxlength` | `size_t` | Максимальный размер целевого буфера в байтах, включая завершающий NUL. † |
-| `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
+| `format` | `const: @char` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `args` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
 **Тип результата LMX:** `int`.
@@ -5498,7 +5498,7 @@ CURL_EXTERN int curl_mvsnprintf ( char * buffer , size_t maxlength , const char 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`curl_mvsnprintf`](../net.lm2#L2962):**
+**Форма вызова [`curl_mvsnprintf`](../net.lm2#L2997):**
 
 ```lm2
 net\curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
@@ -5506,7 +5506,7 @@ net\curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
 
 **Реализация C:** [mprintf.c:1247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=ru#line-1247)
 
-Источник: [mprintf.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L71)
+Источник: [mprintf.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-71) · [Адаптер LMX: net.lm2:2986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2986)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mvsnprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5519,7 +5519,7 @@ net\curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `buffer` | `@char` | Место записи форматированного выходного текста. † |
-| `format` | `const_char_ptr` | Строка формата, описывающая преобразование значений в текст или из текста. † |
+| `format` | `const: @char` | Строка формата, описывающая преобразование значений в текст или из текста. † |
 | `args` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
 **Тип результата LMX:** `int`.
@@ -5530,7 +5530,7 @@ CURL_EXTERN int curl_mvsprintf ( char * buffer , const char * format , va_list a
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`curl_mvsprintf`](../net.lm2#L2946):**
+**Форма вызова [`curl_mvsprintf`](../net.lm2#L2981):**
 
 ```lm2
 net\curl\curl_mvsprintf(input_buffer input_format input_args)
@@ -5538,7 +5538,7 @@ net\curl\curl_mvsprintf(input_buffer input_format input_args)
 
 **Реализация C:** [mprintf.c:1508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=ru#line-1508)
 
-Источник: [mprintf.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/mprintf.h#L69)
+Источник: [mprintf.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-69) · [Адаптер LMX: net.lm2:2972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2972)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mvsprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5553,7 +5553,7 @@ function доступа к заголовку push. Используется т�
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `h` | `@struct_curl_pushheaders` | Коллекция заголовков серверной отправки HTTP/2, предоставленная обработчику push. † |
-| `name` | `const_char_ptr` | Имя поля заголовка для получения из запроса push. † |
+| `name` | `const: @char` | Имя поля заголовка для получения из запроса push. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -5563,7 +5563,7 @@ CURL_EXTERN char * curl_pushheader_byname ( struct curl_pushheaders * h , const 
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`curl_pushheader_byname`](../net.lm2#L3113):**
+**Форма вызова [`curl_pushheader_byname`](../net.lm2#L3159):**
 
 ```lm2
 net\curl\curl_pushheader_byname(input_h input_name)
@@ -5571,7 +5571,7 @@ net\curl\curl_pushheader_byname(input_h input_name)
 
 **Реализация C — варианты исходников:** [http2.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=ru#line-696) · [http2.c:3009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=ru#line-3009)
 
-Источник: [http2.c:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/http2.c#L693) · [multi.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L513)
+Источник: [http2.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=ru#line-693) · [multi.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-513) · [Адаптер LMX: net.lm2:3151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3151)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_pushheader_byname](https://curl.se/libcurl/c/curl_pushheader_byname.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5594,7 +5594,7 @@ CURL_EXTERN char * curl_pushheader_bynum ( struct curl_pushheaders * h , size_t 
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`curl_pushheader_bynum`](../net.lm2#L3125):**
+**Форма вызова [`curl_pushheader_bynum`](../net.lm2#L3171):**
 
 ```lm2
 net\curl\curl_pushheader_bynum(input_h input_num)
@@ -5614,7 +5614,7 @@ int: hasAddress address != 0
 
 **Реализация C — варианты исходников:** [http2.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=ru#line-680) · [http2.c:3002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=ru#line-3002)
 
-Источник: [multi.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L511)
+Источник: [multi.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-511) · [Адаптер LMX: net.lm2:3164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3164)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_pushheader_bynum](https://curl.se/libcurl/c/curl_pushheader_bynum.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5636,7 +5636,7 @@ CURL_EXTERN CURLSHcode curl_share_cleanup ( CURLSH * sh )
 
 **Нативный результат:** `CURLSHcode`.
 
-**Форма вызова [`curl_share_cleanup`](../net.lm2#L3305):**
+**Форма вызова [`curl_share_cleanup`](../net.lm2#L3352):**
 
 ```lm2
 net\curl\curl_share_cleanup(input_sh)
@@ -5644,7 +5644,7 @@ net\curl\curl_share_cleanup(input_sh)
 
 **Реализация C:** [curl_share.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fcurl_share.c&lang=ru#line-359)
 
-Источник: [curl.h:3111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3111)
+Источник: [curl.h:3111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3111) · [Адаптер LMX: net.lm2:3346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3346)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_share_cleanup](https://curl.se/libcurl/c/curl_share_cleanup.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5664,7 +5664,7 @@ CURL_EXTERN CURLSH * curl_share_init ( void )
 
 **Нативный результат:** `CURLSH *`.
 
-**Форма вызова [`curl_share_init`](../net.lm2#L3167):**
+**Форма вызова [`curl_share_init`](../net.lm2#L3213):**
 
 ```lm2
 net\curl\curl_share_init()
@@ -5672,7 +5672,7 @@ net\curl\curl_share_init()
 
 **Реализация C:** [curl_share.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fcurl_share.c&lang=ru#line-71)
 
-Источник: [curl.h:3109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3109)
+Источник: [curl.h:3109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3109) · [Адаптер LMX: net.lm2:3208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3208)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_share_init](https://curl.se/libcurl/c/curl_share_init.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5702,7 +5702,7 @@ CURL_EXTERN CURLSHcode curl_share_setopt ( CURLSH * sh , CURLSHoption option , .
 
 **Реализация C:** [curl_share.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fcurl_share.c&lang=ru#line-194)
 
-Источник: [curl.h:3110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3110)
+Источник: [curl.h:3110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3110) · [Описание LMX: base_curl.lmx:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-294)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_share_setopt](https://curl.se/libcurl/c/curl_share_setopt.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5718,7 +5718,7 @@ NAME curl_share_strerror()
 |---|---|---|
 | `error` | `CURLSHcode` | Код ошибки или состояния этой группы API curl, для которого запрашивается читаемое объяснение. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 CURL_EXTERN const char * curl_share_strerror ( CURLSHcode error )
@@ -5726,7 +5726,7 @@ CURL_EXTERN const char * curl_share_strerror ( CURLSHcode error )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`curl_share_strerror`](../net.lm2#L1942):**
+**Форма вызова [`curl_share_strerror`](../net.lm2#L2004):**
 
 ```lm2
 net\curl\curl_share_strerror(input_error)
@@ -5738,7 +5738,7 @@ net\curl\curl_share_strerror(input_error)
 Сохраним адрес, возвращённый `curl_share_strerror`, и проверим его перед обращением к данным.
 
 ```lm2
-const_char_ptr: address net\curl\curl_share_strerror(givenError)
+const: @char: address net\curl\curl_share_strerror(givenError)
 int: hasAddress address != 0
 ```
 
@@ -5755,7 +5755,7 @@ function curl_share_strerror можно использовать для прео
 
 **Реализация C:** [strerror.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=ru#line-385)
 
-Источник: [curl.h:3262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3262) · [curl.h:3271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3271)
+Источник: [curl.h:3262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3262) · [Адаптер LMX: net.lm2:1998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1998) · [curl.h:3271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3271) · [Адаптер LMX: net.lm2:1998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1998)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_share_strerror](https://curl.se/libcurl/c/curl_share_strerror.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5770,7 +5770,7 @@ NAME curl_slist_append()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `list` | `@struct_curl_slist` | Связный список строк, используемый libcurl. † |
-| `data` | `const_char_ptr` | Текст с завершающим NUL для копирования в новую запись списка строк. † |
+| `data` | `const: @char` | Текст с завершающим NUL для копирования в новую запись списка строк. † |
 
 **Тип результата LMX:** `@struct_curl_slist`.
 
@@ -5800,7 +5800,7 @@ if(curl) {
 
 Подготовьте локальный сервер HTTP или замените адрес localhost в исходнике. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_slist_append`](../net.lm2#L3138):**
+**Форма вызова [`curl_slist_append`](../net.lm2#L3184):**
 
 ```lm2
 net\curl\curl_slist_append(input_list input_data)
@@ -5820,7 +5820,7 @@ curl_slist_append() добавляет string в связанный список
 
 **Реализация C:** [slist.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=ru#line-85)
 
-Источник: [slist.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/slist.c#L78) · [curl.h:2870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2870) · [curl.h:2878](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2878) · [httpcustomheader.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/httpcustomheader.c#L45)
+Источник: [slist.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=ru#line-78) · [curl.h:2870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2870) · [Адаптер LMX: net.lm2:3176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3176) · [curl.h:2878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2878) · [Адаптер LMX: net.lm2:3176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3176) · [httpcustomheader.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttpcustomheader.c&lang=ru#line-45)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_slist_append](https://curl.se/libcurl/c/curl_slist_append.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5859,7 +5859,7 @@ CURL_EXTERN void curl_slist_free_all ( struct curl_slist * list )
 
 Подготовьте локальный сервер HTTP или замените адрес localhost в исходнике. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_slist_free_all`](../net.lm2#L3369):**
+**Форма вызова [`curl_slist_free_all`](../net.lm2#L3417):**
 
 ```lm2
 net\curl\curl_slist_free_all(input_list)
@@ -5878,7 +5878,7 @@ net\curl\curl_slist_free_all(input_list)
 
 **Реализация C:** [slist.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=ru#line-124)
 
-Источник: [slist.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/slist.c#L123) · [curl.h:2881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2881) · [curl.h:2888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2888) · [httpcustomheader.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/httpcustomheader.c#L73)
+Источник: [slist.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=ru#line-123) · [curl.h:2881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2881) · [Адаптер LMX: net.lm2:3412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3412) · [curl.h:2888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2888) · [Адаптер LMX: net.lm2:3412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3412) · [httpcustomheader.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttpcustomheader.c&lang=ru#line-73)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_slist_free_all](https://curl.se/libcurl/c/curl_slist_free_all.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5892,8 +5892,8 @@ curl_strequal() и curl_strnequal() подлежат удалению в буд�
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `const_char_ptr` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
-| `s2` | `const_char_ptr` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
+| `s1` | `const: @char` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
+| `s2` | `const: @char` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
 
 **Тип результата LMX:** `int`.
 
@@ -5903,7 +5903,7 @@ CURL_EXTERN int curl_strequal ( const char * s1 , const char * s2 )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`curl_strequal`](../net.lm2#L2119):**
+**Форма вызова [`curl_strequal`](../net.lm2#L2171):**
 
 ```lm2
 net\curl\curl_strequal(input_s1 input_s2)
@@ -5918,7 +5918,7 @@ net\curl\curl_strequal(input_s1 input_s2)
 
 **Реализация C:** [strequal.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=ru#line-76)
 
-Источник: [strequal.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/strequal.c#L75) · [curl.h:2451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2451) · [curl.h:2453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2453)
+Источник: [strequal.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=ru#line-75) · [curl.h:2451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2451) · [Адаптер LMX: net.lm2:2163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2163) · [curl.h:2453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2453) · [Адаптер LMX: net.lm2:2163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2163)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_strequal](https://curl.se/libcurl/c/curl_strequal.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5932,8 +5932,8 @@ net\curl\curl_strequal(input_s1 input_s2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `const_char_ptr` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
-| `s2` | `const_char_ptr` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
+| `s1` | `const: @char` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
+| `s2` | `const: @char` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
 | `n` | `size_t` | Максимальное число сравниваемых байтов строк. † |
 
 **Тип результата LMX:** `int`.
@@ -5944,7 +5944,7 @@ CURL_EXTERN int curl_strnequal ( const char * s1 , const char * s2 , size_t n )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`curl_strnequal`](../net.lm2#L2368):**
+**Форма вызова [`curl_strnequal`](../net.lm2#L2390):**
 
 ```lm2
 net\curl\curl_strnequal(input_s1 input_s2 input_n)
@@ -5952,7 +5952,7 @@ net\curl\curl_strnequal(input_s1 input_s2 input_n)
 
 **Реализация C:** [strequal.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=ru#line-87)
 
-Источник: [strequal.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/strequal.c#L86) · [curl.h:2454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2454)
+Источник: [strequal.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=ru#line-86) · [curl.h:2454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2454) · [Адаптер LMX: net.lm2:2380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2380)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_strnequal](https://curl.se/libcurl/c/curl_strnequal.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -5966,7 +5966,7 @@ net\curl\curl_strnequal(input_s1 input_s2 input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `string` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `length` | `int` | Число входных байтов для процентного кодирования или декодирования; ноль задаёт входную строку с завершающим NUL. † |
 
 **Тип результата LMX:** `@char`.
@@ -5977,7 +5977,7 @@ CURL_EXTERN char * curl_unescape ( const char * string , int length )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`curl_unescape`](../net.lm2#L2388):**
+**Форма вызова [`curl_unescape`](../net.lm2#L2410):**
 
 ```lm2
 net\curl\curl_unescape(input_string input_length)
@@ -5992,7 +5992,7 @@ net\curl\curl_unescape(input_string input_length)
 
 **Реализация C:** [escape.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-42)
 
-Источник: [escape.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L41) · [curl.h:2752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2752) · [curl.h:2753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2753)
+Источник: [escape.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-41) · [curl.h:2752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2752) · [Адаптер LMX: net.lm2:2395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2395) · [curl.h:2753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2753) · [Адаптер LMX: net.lm2:2395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2395)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_unescape](https://curl.se/libcurl/c/curl_unescape.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -6034,7 +6034,7 @@ if(uc) {
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_url`](../net.lm2#L3176):**
+**Форма вызова [`curl_url`](../net.lm2#L3222):**
 
 ```lm2
 net\curl\curl_url()
@@ -6042,7 +6042,7 @@ net\curl\curl_url()
 
 **Реализация C:** [urlapi.c:1412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=ru#line-1412)
 
-Источник: [urlapi.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L110) · [urlapi.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L114) · [urlapi.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/urlapi.c#L46)
+Источник: [urlapi.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-110) · [Адаптер LMX: net.lm2:3216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3216) · [urlapi.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-114) · [Адаптер LMX: net.lm2:3216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3216) · [urlapi.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=ru#line-46)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_url](https://curl.se/libcurl/c/curl_url.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -6116,7 +6116,7 @@ cleanup:
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_url_cleanup`](../net.lm2#L3316):**
+**Форма вызова [`curl_url_cleanup`](../net.lm2#L3363):**
 
 ```lm2
 net\curl\curl_url_cleanup(input_u)
@@ -6124,7 +6124,7 @@ net\curl\curl_url_cleanup(input_u)
 
 **Реализация C:** [urlapi.c:1417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=ru#line-1417)
 
-Источник: [urlapi.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L116) · [urlapi.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L121) · [urlapi.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/urlapi.c#L73)
+Источник: [urlapi.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-116) · [Адаптер LMX: net.lm2:3357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3357) · [urlapi.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-121) · [Адаптер LMX: net.lm2:3357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3357) · [urlapi.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=ru#line-73)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_url_cleanup](https://curl.se/libcurl/c/curl_url_cleanup.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -6138,7 +6138,7 @@ curl_url_dup() дублирует handle CURLU и возвращает нову�
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `@const_CURLU` | Объект разобранного URL с отдельно хранимыми компонентами схемы, узла, пути, запроса и фрагмента. † |
+| `in` | `const: @CURLU` | Объект разобранного URL с отдельно хранимыми компонентами схемы, узла, пути, запроса и фрагмента. † |
 
 **Тип результата LMX:** `@CURLU`.
 
@@ -6148,7 +6148,7 @@ CURL_EXTERN CURLU * curl_url_dup ( const CURLU * in )
 
 **Нативный результат:** `CURLU *`.
 
-**Форма вызова [`curl_url_dup`](../net.lm2#L3328):**
+**Форма вызова [`curl_url_dup`](../net.lm2#L3376):**
 
 ```lm2
 net\curl\curl_url_dup(input_in)
@@ -6156,7 +6156,7 @@ net\curl\curl_url_dup(input_in)
 
 **Реализация C:** [urlapi.c:1434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=ru#line-1434)
 
-Источник: [urlapi.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L123) · [urlapi.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L127)
+Источник: [urlapi.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-123) · [Адаптер LMX: net.lm2:3368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3368) · [urlapi.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-127) · [Адаптер LMX: net.lm2:3368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3368)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_url_dup](https://curl.se/libcurl/c/curl_url_dup.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -6170,7 +6170,7 @@ curl_url_get() извлекает определенную часть URL из h
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `u` | `@const_CURLU` | Объект разобранного URL с отдельно хранимыми компонентами схемы, узла, пути, запроса и фрагмента. † |
+| `u` | `const: @CURLU` | Объект разобранного URL с отдельно хранимыми компонентами схемы, узла, пути, запроса и фрагмента. † |
 | `what` | `CURLUPart` | Выбор компонента URL, например всего URL, схемы, узла, пути либо запроса. † |
 | `part` | `@@char` | Принимает выбранный компонент URL как выделенную строку. † |
 | `flags` | `uint` | Флаги API URL, управляющие разбором, кодированием и оформлением компонента в этой операции. † |
@@ -6183,7 +6183,7 @@ CURL_EXTERN CURLUcode curl_url_get ( const CURLU * u , CURLUPart what , char * *
 
 **Нативный результат:** `CURLUcode`.
 
-**Форма вызова [`curl_url_get`](../net.lm2#L2980):**
+**Форма вызова [`curl_url_get`](../net.lm2#L3016):**
 
 ```lm2
 net\curl\curl_url_get(input_u input_what input_part input_flags)
@@ -6191,7 +6191,7 @@ net\curl\curl_url_get(input_u input_what input_part input_flags)
 
 **Реализация C:** [urlapi.c:1682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=ru#line-1682)
 
-Источник: [urlapi.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L129) · [urlapi.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L134)
+Источник: [urlapi.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-129) · [Адаптер LMX: net.lm2:3002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3002) · [urlapi.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-134) · [Адаптер LMX: net.lm2:3002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3002)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_url_get](https://curl.se/libcurl/c/curl_url_get.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -6207,7 +6207,7 @@ curl_url_set() устанавливает определенную часть UR
 |---|---|---|
 | `u` | `@CURLU` | Объект разобранного URL с отдельно хранимыми компонентами схемы, узла, пути, запроса и фрагмента. † |
 | `what` | `CURLUPart` | Выбор компонента URL, например всего URL, схемы, узла, пути либо запроса. † |
-| `part` | `const_char_ptr` | Новое текстовое значение выбранного компонента URL. † |
+| `part` | `const: @char` | Новое текстовое значение выбранного компонента URL. † |
 | `flags` | `uint` | Флаги API URL, управляющие разбором, кодированием и оформлением компонента в этой операции. † |
 
 **Тип результата LMX:** `CURLUcode`.
@@ -6238,7 +6238,7 @@ if(uc) {
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_url_set`](../net.lm2#L2694):**
+**Форма вызова [`curl_url_set`](../net.lm2#L2724):**
 
 ```lm2
 net\curl\curl_url_set(input_u input_what input_part input_flags)
@@ -6246,7 +6246,7 @@ net\curl\curl_url_set(input_u input_what input_part input_flags)
 
 **Реализация C:** [urlapi.c:2090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=ru#line-2090)
 
-Источник: [urlapi.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L137) · [urlapi.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L142) · [urlapi.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/urlapi.c#L47)
+Источник: [urlapi.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-137) · [Адаптер LMX: net.lm2:2711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2711) · [urlapi.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-142) · [Адаптер LMX: net.lm2:2711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2711) · [urlapi.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=ru#line-47)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_url_set](https://curl.se/libcurl/c/curl_url_set.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -6262,7 +6262,7 @@ curl_url_strerror() превращает значение CURLUcode в экви�
 |---|---|---|
 | `error` | `CURLUcode` | Код ошибки или состояния этой группы API curl, для которого запрашивается читаемое объяснение. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 CURL_EXTERN const char * curl_url_strerror ( CURLUcode error )
@@ -6290,7 +6290,7 @@ if(curl) {
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`curl_url_strerror`](../net.lm2#L1994):**
+**Форма вызова [`curl_url_strerror`](../net.lm2#L2056):**
 
 ```lm2
 net\curl\curl_url_strerror(input_error)
@@ -6298,7 +6298,7 @@ net\curl\curl_url_strerror(input_error)
 
 **Реализация C:** [strerror.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=ru#line-420)
 
-Источник: [urlapi.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L145) · [urlapi.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/urlapi.h#L150) · [urlapi.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/urlapi.c#L51)
+Источник: [urlapi.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-145) · [Адаптер LMX: net.lm2:2049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2049) · [urlapi.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-150) · [Адаптер LMX: net.lm2:2049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2049) · [urlapi.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=ru#line-51)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_url_strerror](https://curl.se/libcurl/c/curl_url_strerror.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -6320,7 +6320,7 @@ CURL_EXTERN char * curl_version ( void )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`curl_version`](../net.lm2#L3185):**
+**Форма вызова [`curl_version`](../net.lm2#L3231):**
 
 ```lm2
 net\curl\curl_version()
@@ -6341,7 +6341,7 @@ curl_version() возвращает pointer на статический buffer.
 
 **Реализация C:** [version.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=ru#line-140)
 
-Источник: [version.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/version.c#L130) · [curl.h:2710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2710) · [curl.h:2717](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2717)
+Источник: [version.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=ru#line-130) · [curl.h:2710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2710) · [Адаптер LMX: net.lm2:3225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3225) · [curl.h:2717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2717) · [Адаптер LMX: net.lm2:3225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3225)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_version](https://curl.se/libcurl/c/curl_version.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -6365,7 +6365,7 @@ CURL_EXTERN curl_version_info_data * curl_version_info ( CURLversion stamp )
 
 **Нативный результат:** `curl_version_info_data *`.
 
-**Форма вызова [`curl_version_info`](../net.lm2#L2066):**
+**Форма вызова [`curl_version_info`](../net.lm2#L2128):**
 
 ```lm2
 net\curl\curl_version_info(input_stamp)
@@ -6394,7 +6394,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [version.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=ru#line-574)
 
-Источник: [curl.h:3241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3241) · [curl.h:3249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3249)
+Источник: [curl.h:3241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3241) · [Адаптер LMX: net.lm2:2122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2122) · [curl.h:3249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3249) · [Адаптер LMX: net.lm2:2122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2122)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_version_info](https://curl.se/libcurl/c/curl_version_info.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -6410,7 +6410,7 @@ bit для bitmask CURLOPT_WS_OPTIONS:
 |---|---|---|
 | `curl` | `@CURL` | Дескриптор libcurl easy с настройками отдельной передачи данных. † |
 
-**Тип результата LMX:** `@const_struct_curl_ws_frame`.
+**Тип результата LMX:** `const: @struct_curl_ws_frame`.
 
 ```c
 CURL_EXTERN const struct curl_ws_frame * curl_ws_meta ( CURL * curl )
@@ -6418,7 +6418,7 @@ CURL_EXTERN const struct curl_ws_frame * curl_ws_meta ( CURL * curl )
 
 **Нативный результат:** `const struct curl_ws_frame *`.
 
-**Форма вызова [`curl_ws_meta`](../net.lm2#L3240):**
+**Форма вызова [`curl_ws_meta`](../net.lm2#L3286):**
 
 ```lm2
 net\curl\curl_ws_meta(input_curl)
@@ -6430,7 +6430,7 @@ net\curl\curl_ws_meta(input_curl)
 Сохраним адрес, возвращённый `curl_ws_meta`, и проверим его перед обращением к данным.
 
 ```lm2
-@net\curl\const_struct_curl_ws_frame: address net\curl\curl_ws_meta(curl)
+const: @net\curl\struct_curl_ws_frame: address net\curl\curl_ws_meta(curl)
 int: hasAddress address != 0
 ```
 
@@ -6438,7 +6438,7 @@ int: hasAddress address != 0
 
 **Реализация C — варианты исходников:** [ws.c:1948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-1948) · [ws.c:2060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-2060)
 
-Источник: [websockets.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L88) · [websockets.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L92)
+Источник: [websockets.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-88) · [Адаптер LMX: net.lm2:3280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3280) · [websockets.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-92) · [Адаптер LMX: net.lm2:3280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3280)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_ws_meta](https://curl.se/libcurl/c/curl_ws_meta.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -6456,7 +6456,7 @@ NAME curl_ws_recv()
 | `buffer` | `@` | Целевой байтовый буфер принятых данных соединения. † |
 | `buflen` | `size_t` | Вместимость буфера приёма в байтах. † |
 | `recv` | `@size_t` | Принимает число байтов, фактически прочитанных в буфер. † |
-| `metap` | `@@const_struct_curl_ws_frame` | Принимает метаданные кадра WebSocket: флаги типа, смещение данных, остаток байтов и длину текущего фрагмента. † |
+| `metap` | `const: @@struct_curl_ws_frame` | Принимает метаданные кадра WebSocket: флаги типа, смещение данных, остаток байтов и длину текущего фрагмента. † |
 
 **Тип результата LMX:** `CURLcode`.
 
@@ -6466,7 +6466,7 @@ CURL_EXTERN CURLcode curl_ws_recv ( CURL * curl , void * buffer , size_t buflen 
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_ws_recv`](../net.lm2#L2855):**
+**Форма вызова [`curl_ws_recv`](../net.lm2#L2888):**
 
 ```lm2
 net\curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_metap)
@@ -6483,7 +6483,7 @@ net\curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_meta
 
 **Реализация C — варианты исходников:** [ws.c:1596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-1596) · [ws.c:2034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-2034)
 
-Источник: [websockets.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L47) · [websockets.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L55)
+Источник: [websockets.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-47) · [Адаптер LMX: net.lm2:2873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2873) · [websockets.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-55) · [Адаптер LMX: net.lm2:2873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2873)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_ws_recv](https://curl.se/libcurl/c/curl_ws_recv.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -6498,7 +6498,7 @@ NAME curl_ws_send()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `curl` | `@CURL` | Дескриптор libcurl easy с настройками отдельной передачи данных. † |
-| `buffer_arg` | `const_void_ptr` | Исходные байты для отправки по установленному соединению. † |
+| `buffer_arg` | `const: @` | Исходные байты для отправки по установленному соединению. † |
 | `buflen` | `size_t` | Число исходных байтов, предлагаемых в данном вызове отправки. † |
 | `sent` | `@size_t` | Принимает число исходных байтов, фактически принятых для отправки. † |
 | `fragsize` | `curl_off_t` | Полный размер полезных данных кадра, передаваемого частями с CURLWS_OFFSET. † |
@@ -6512,7 +6512,7 @@ CURL_EXTERN CURLcode curl_ws_send ( CURL * curl , const void * buffer_arg , size
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_ws_send`](../net.lm2#L2806):**
+**Форма вызова [`curl_ws_send`](../net.lm2#L2838):**
 
 ```lm2
 net\curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_fragsize input_flags)
@@ -6529,7 +6529,7 @@ net\curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_
 
 **Реализация C — варианты исходников:** [ws.c:1855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-1855) · [ws.c:2046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-2046)
 
-Источник: [websockets.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L62) · [websockets.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L70)
+Источник: [websockets.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-62) · [Адаптер LMX: net.lm2:2822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2822) · [websockets.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-70) · [Адаптер LMX: net.lm2:2822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2822)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_ws_send](https://curl.se/libcurl/c/curl_ws_send.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -6555,7 +6555,7 @@ CURL_EXTERN CURLcode curl_ws_start_frame ( CURL * curl , unsigned int flags , cu
 
 **Нативный результат:** `CURLcode`.
 
-**Форма вызова [`curl_ws_start_frame`](../net.lm2#L2885):**
+**Форма вызова [`curl_ws_start_frame`](../net.lm2#L2919):**
 
 ```lm2
 net\curl\curl_ws_start_frame(input_curl input_flags input_frame_len)
@@ -6573,7 +6573,7 @@ net\curl\curl_ws_start_frame(input_curl input_flags input_frame_len)
 
 **Реализация C — варианты исходников:** [ws.c:1963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-1963) · [ws.c:2066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-2066)
 
-Источник: [websockets.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L75) · [websockets.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/websockets.h#L84)
+Источник: [websockets.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-75) · [Адаптер LMX: net.lm2:2909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2909) · [websockets.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-84) · [Адаптер LMX: net.lm2:2909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2909)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_ws_start_frame](https://curl.se/libcurl/c/curl_ws_start_frame.html) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -6598,13 +6598,13 @@ size_t fread ( void * , size_t , size_t , FILE * )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`fread`](../net.lm2#L2932):**
+**Форма вызова [`fread`](../net.lm2#L2967):**
 
 ```lm2
 net\curl\fread(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-Источник: [stdcheaders.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L29)
+Источник: [stdcheaders.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=ru#line-29) · [Адаптер LMX: net.lm2:2956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2956)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -6616,7 +6616,7 @@ net\curl\fread(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_void_ptr` | Исходные элементы для записи в выходной поток FILE. † |
+| `arg1` | `const: @` | Исходные элементы для записи в выходной поток FILE. † |
 | `arg2` | `size_t` | Размер одного элемента потока в байтах. † |
 | `arg3` | `size_t` | Запрошенное число элементов передачи потока. † |
 | `arg4` | `@FILE` | Файловый поток C, используемый операцией. † |
@@ -6649,13 +6649,13 @@ int main(void)
 
 Понадобятся сервер SSH/SFTP, учётная запись и ключ, поддерживаемый libssh2, в агенте SSH. Лицензия примера — curl; COPYING retained.
 
-**Форма вызова [`fwrite`](../net.lm2#L2440):**
+**Форма вызова [`fwrite`](../net.lm2#L2463):**
 
 ```lm2
 net\curl\fwrite(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-Источник: [stdcheaders.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L30) · [sftpget.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/sftpget.c#L62)
+Источник: [stdcheaders.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=ru#line-30) · [Адаптер LMX: net.lm2:2452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2452) · [sftpget.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fsftpget.c&lang=ru#line-62)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -6667,8 +6667,8 @@ net\curl\fwrite(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_char_ptr` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
-| `arg2` | `const_char_ptr` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
+| `arg1` | `const: @char` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
+| `arg2` | `const: @char` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
 
 **Тип результата LMX:** `int`.
 
@@ -6678,13 +6678,13 @@ int strcasecmp ( const char * , const char * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`strcasecmp`](../net.lm2#L2088):**
+**Форма вызова [`strcasecmp`](../net.lm2#L2140):**
 
 ```lm2
 net\curl\strcasecmp(input_arg1 input_arg2)
 ```
 
-Источник: [stdcheaders.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L32)
+Источник: [stdcheaders.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=ru#line-32) · [Адаптер LMX: net.lm2:2133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2133)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
 
@@ -6696,8 +6696,8 @@ net\curl\strcasecmp(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_char_ptr` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
-| `arg2` | `const_char_ptr` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
+| `arg1` | `const: @char` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
+| `arg2` | `const: @char` | Одна из двух входных строк, сравниваемых без учёта регистра. † |
 | `arg3` | `size_t` | Максимальное число сравниваемых байтов строк. † |
 
 **Тип результата LMX:** `int`.
@@ -6708,12 +6708,12 @@ int strncasecmp ( const char * , const char * , size_t )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`strncasecmp`](../net.lm2#L2354):**
+**Форма вызова [`strncasecmp`](../net.lm2#L2376):**
 
 ```lm2
 net\curl\strncasecmp(input_arg1 input_arg2 input_arg3)
 ```
 
-Источник: [stdcheaders.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/stdcheaders.h#L33)
+Источник: [stdcheaders.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=ru#line-33) · [Адаптер LMX: net.lm2:2367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2367)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)

@@ -70,7 +70,7 @@ extern double lmx_cephes_acos ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_acos`](../math.lm2#L248):**
+**Call shape [`lmx_cephes_acos`](../math.lm2#L253):**
 
 ```lm2
 math\cephes\acos(input_x)
@@ -78,7 +78,7 @@ math\cephes\acos(input_x)
 
 **C implementation:** [asin.c:306 (acos)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasin.c&lang=en#line-306)
 
-Source: [lmx_cephes.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L12) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-12) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: acos (related C operation)](https://devdocs.io/c/numeric/math/acos) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -100,7 +100,7 @@ extern double lmx_cephes_acosh ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_acosh`](../math.lm2#L253):**
+**Call shape [`lmx_cephes_acosh`](../math.lm2#L258):**
 
 ```lm2
 math\cephes\acosh(input_x)
@@ -108,7 +108,7 @@ math\cephes\acosh(input_x)
 
 **C implementation:** [acosh.c:137 (acosh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Facosh.c&lang=en#line-137)
 
-Source: [lmx_cephes.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L13) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-13) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -134,7 +134,7 @@ extern int lmx_cephes_airy ( double x , double * ai , double * aip , double * bi
 
 **Native result:** `int`.
 
-**Call shape [`lmx_cephes_airy`](../math.lm2#L693):**
+**Call shape [`lmx_cephes_airy`](../math.lm2#L708):**
 
 ```lm2
 math\cephes\airy(input_x input_ai input_aip input_bi input_bip)
@@ -142,7 +142,7 @@ math\cephes\airy(input_x input_ai input_aip input_bi input_bip)
 
 **C implementation:** [airy.c:838 (airy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fairy.c&lang=en#line-838)
 
-Source: [lmx_cephes.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L14) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-14) · [LMX adapter: math.lm2:695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-695) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -164,7 +164,7 @@ extern double lmx_cephes_asin ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_asin`](../math.lm2#L258):**
+**Call shape [`lmx_cephes_asin`](../math.lm2#L263):**
 
 ```lm2
 math\cephes\asin(input_x)
@@ -172,7 +172,7 @@ math\cephes\asin(input_x)
 
 **C implementation:** [asin.c:255 (asin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasin.c&lang=en#line-255)
 
-Source: [lmx_cephes.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L15) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-15) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: asin (related C operation)](https://devdocs.io/c/numeric/math/asin) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -194,7 +194,7 @@ extern double lmx_cephes_asinh ( double xx )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_asinh`](../math.lm2#L506):**
+**Call shape [`lmx_cephes_asinh`](../math.lm2#L511):**
 
 ```lm2
 math\cephes\asinh(input_xx)
@@ -202,7 +202,7 @@ math\cephes\asinh(input_xx)
 
 **C implementation:** [asinh.c:123 (asinh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasinh.c&lang=en#line-123)
 
-Source: [lmx_cephes.h:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L16) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-16) · [LMX adapter: math.lm2:506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-506) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -224,7 +224,7 @@ extern double lmx_cephes_atan ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_atan`](../math.lm2#L263):**
+**Call shape [`lmx_cephes_atan`](../math.lm2#L268):**
 
 ```lm2
 math\cephes\atan(input_x)
@@ -232,7 +232,7 @@ math\cephes\atan(input_x)
 
 **C implementation:** [atan.c:191 (atan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatan.c&lang=en#line-191)
 
-Source: [lmx_cephes.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L17) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-17) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: atan (related C operation)](https://devdocs.io/c/numeric/math/atan) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -255,7 +255,7 @@ extern double lmx_cephes_atan2 ( double y , double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_atan2`](../math.lm2#L552):**
+**Call shape [`lmx_cephes_atan2`](../math.lm2#L557):**
 
 ```lm2
 math\cephes\atan2(input_y input_x)
@@ -263,7 +263,7 @@ math\cephes\atan2(input_y input_x)
 
 **C implementation:** [atan.c:250 (atan2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatan.c&lang=en#line-250)
 
-Source: [lmx_cephes.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L18) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-18) · [LMX adapter: math.lm2:550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-550) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: atan2 (related C operation)](https://devdocs.io/c/numeric/math/atan2) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -285,7 +285,7 @@ extern double lmx_cephes_atanh ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_atanh`](../math.lm2#L268):**
+**Call shape [`lmx_cephes_atanh`](../math.lm2#L273):**
 
 ```lm2
 math\cephes\atanh(input_x)
@@ -293,7 +293,7 @@ math\cephes\atanh(input_x)
 
 **C implementation:** [atanh.c:125 (atanh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatanh.c&lang=en#line-125)
 
-Source: [lmx_cephes.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L19) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-19) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -317,7 +317,7 @@ extern double lmx_cephes_bdtr ( int k , int n , double p )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_bdtr`](../math.lm2#L853):**
+**Call shape [`lmx_cephes_bdtr`](../math.lm2#L869):**
 
 ```lm2
 math\cephes\bdtr(input_k input_n input_p)
@@ -325,7 +325,7 @@ math\cephes\bdtr(input_k input_n input_p)
 
 **C implementation:** [bdtr.c:198 (bdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=en#line-198)
 
-Source: [lmx_cephes.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L20) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-20) · [LMX adapter: math.lm2:860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-860) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -373,7 +373,7 @@ extern double lmx_cephes_bdtrc ( int k , int n , double p )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_bdtrc`](../math.lm2#L860):**
+**Call shape [`lmx_cephes_bdtrc`](../math.lm2#L876):**
 
 ```lm2
 math\cephes\bdtrc(input_k input_n input_p)
@@ -381,7 +381,7 @@ math\cephes\bdtrc(input_k input_n input_p)
 
 **C implementation:** [bdtr.c:160 (bdtrc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=en#line-160)
 
-Source: [lmx_cephes.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L21) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-21) · [LMX adapter: math.lm2:860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-860) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -405,7 +405,7 @@ extern double lmx_cephes_bdtri ( int k , int n , double y )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_bdtri`](../math.lm2#L894):**
+**Call shape [`lmx_cephes_bdtri`](../math.lm2#L910):**
 
 ```lm2
 math\cephes\bdtri(input_k input_n input_y)
@@ -413,7 +413,7 @@ math\cephes\bdtri(input_k input_n input_y)
 
 **C implementation:** [bdtr.c:230 (bdtri)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=en#line-230)
 
-Source: [lmx_cephes.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L22) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-22) · [LMX adapter: math.lm2:901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-901) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -460,7 +460,7 @@ Integrating one from 0 to 1 gives 1.
 
 **C implementation:** [beta.c:80 (beta)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fmisc%2Fbeta.c&lang=en#line-80)
 
-Source: [lmx_cephes.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L23) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-23) · [LMX adapter: math.lm2:76](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-76) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -484,7 +484,7 @@ extern double lmx_cephes_btdtr ( double a , double b , double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_btdtr`](../math.lm2#L117):**
+**Call shape [`lmx_cephes_btdtr`](../math.lm2#L120):**
 
 ```lm2
 math\cephes\btdtr(input_a input_b input_x)
@@ -492,7 +492,7 @@ math\cephes\btdtr(input_a input_b input_x)
 
 **C implementation:** [btdtr.c:59 (btdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbtdtr.c&lang=en#line-59)
 
-Source: [lmx_cephes.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L24) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-24) · [LMX adapter: math.lm2:111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-111) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -514,7 +514,7 @@ extern double lmx_cephes_cabs ( lmx_cephes_complex * z )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_cabs`](../math.lm2#L990):**
+**Call shape [`lmx_cephes_cabs`](../math.lm2#L1006):**
 
 ```lm2
 math\cephes\cabs(input_z)
@@ -534,7 +534,7 @@ The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
 **C implementation:** [cmplx.c:276 (cabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-276)
 
-Source: [lmx_cephes.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L25) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-25) · [LMX adapter: math.lm2:1001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1001) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -555,7 +555,7 @@ extern void lmx_cephes_cacos ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_cacos`](../math.lm2#L1000):**
+**Call shape [`lmx_cephes_cacos`](../math.lm2#L1016):**
 
 ```lm2
 math\cephes\cacos(input_z input_w)
@@ -563,7 +563,7 @@ math\cephes\cacos(input_z input_w)
 
 **C implementation:** [clog.c:642 (cacos)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-642)
 
-Source: [lmx_cephes.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L26) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-26) · [LMX adapter: math.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1010) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -584,7 +584,7 @@ extern void lmx_cephes_cacosh ( lmx_cephes_complex * z , lmx_cephes_complex * w 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_cacosh`](../math.lm2#L1006):**
+**Call shape [`lmx_cephes_cacosh`](../math.lm2#L1022):**
 
 ```lm2
 math\cephes\cacosh(input_z input_w)
@@ -592,7 +592,7 @@ math\cephes\cacosh(input_z input_w)
 
 **C implementation:** [clog.c:887 (cacosh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-887)
 
-Source: [lmx_cephes.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L27) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-27) · [LMX adapter: math.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1010) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -614,7 +614,7 @@ extern void lmx_cephes_cadd ( lmx_cephes_complex * a , lmx_cephes_complex * b , 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_cadd`](../math.lm2#L948):**
+**Call shape [`lmx_cephes_cadd`](../math.lm2#L964):**
 
 ```lm2
 math\cephes\cadd(input_a input_b input_c)
@@ -622,7 +622,7 @@ math\cephes\cadd(input_a input_b input_c)
 
 **C implementation:** [cmplx.c:109 (cadd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-109)
 
-Source: [lmx_cephes.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L28) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127) · [cmplx.c:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cephes/cmath/cmplx.c#L145)
+Source: [lmx_cephes.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-28) · [LMX adapter: math.lm2:956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-956) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127) · [cmplx.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-145)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -643,7 +643,7 @@ extern void lmx_cephes_casin ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_casin`](../math.lm2#L1012):**
+**Call shape [`lmx_cephes_casin`](../math.lm2#L1028):**
 
 ```lm2
 math\cephes\casin(input_z input_w)
@@ -651,7 +651,7 @@ math\cephes\casin(input_z input_w)
 
 **C implementation:** [clog.c:524 (casin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-524)
 
-Source: [lmx_cephes.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L29) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-29) · [LMX adapter: math.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1010) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -672,7 +672,7 @@ extern void lmx_cephes_casinh ( lmx_cephes_complex * z , lmx_cephes_complex * w 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_casinh`](../math.lm2#L1018):**
+**Call shape [`lmx_cephes_casinh`](../math.lm2#L1034):**
 
 ```lm2
 math\cephes\casinh(input_z input_w)
@@ -680,7 +680,7 @@ math\cephes\casinh(input_z input_w)
 
 **C implementation:** [clog.c:805 (casinh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-805)
 
-Source: [lmx_cephes.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L30) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-30) · [LMX adapter: math.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1010) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -701,7 +701,7 @@ extern void lmx_cephes_catan ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_catan`](../math.lm2#L1024):**
+**Call shape [`lmx_cephes_catan`](../math.lm2#L1040):**
 
 ```lm2
 math\cephes\catan(input_z input_w)
@@ -709,7 +709,7 @@ math\cephes\catan(input_z input_w)
 
 **C implementation:** [clog.c:697 (catan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-697)
 
-Source: [lmx_cephes.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L31) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-31) · [LMX adapter: math.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1010) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -730,7 +730,7 @@ extern void lmx_cephes_catanh ( lmx_cephes_complex * z , lmx_cephes_complex * w 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_catanh`](../math.lm2#L1030):**
+**Call shape [`lmx_cephes_catanh`](../math.lm2#L1046):**
 
 ```lm2
 math\cephes\catanh(input_z input_w)
@@ -738,7 +738,7 @@ math\cephes\catanh(input_z input_w)
 
 **C implementation:** [clog.c:971 (catanh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-971)
 
-Source: [lmx_cephes.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L32) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-32) · [LMX adapter: math.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1010) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -760,7 +760,7 @@ extern double lmx_cephes_cbrt ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_cbrt`](../math.lm2#L273):**
+**Call shape [`lmx_cephes_cbrt`](../math.lm2#L278):**
 
 ```lm2
 math\cephes\cbrt(input_x)
@@ -783,7 +783,7 @@ Each edge measures 5 cm.
 
 **C implementation:** [cbrt.c:61 (cbrt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcbrt.c&lang=en#line-61)
 
-Source: [lmx_cephes.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L33) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-33) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: cbrt (related C operation)](https://devdocs.io/c/numeric/math/cbrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -804,7 +804,7 @@ extern void lmx_cephes_ccos ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_ccos`](../math.lm2#L1036):**
+**Call shape [`lmx_cephes_ccos`](../math.lm2#L1052):**
 
 ```lm2
 math\cephes\ccos(input_z input_w)
@@ -812,7 +812,7 @@ math\cephes\ccos(input_z input_w)
 
 **C implementation:** [clog.c:255 (ccos)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-255)
 
-Source: [lmx_cephes.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L34) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-34) · [LMX adapter: math.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1010) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -833,7 +833,7 @@ extern void lmx_cephes_ccosh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_ccosh`](../math.lm2#L1042):**
+**Call shape [`lmx_cephes_ccosh`](../math.lm2#L1058):**
 
 ```lm2
 math\cephes\ccosh(input_z input_w)
@@ -841,7 +841,7 @@ math\cephes\ccosh(input_z input_w)
 
 **C implementation:** [clog.c:847 (ccosh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-847)
 
-Source: [lmx_cephes.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L35) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-35) · [LMX adapter: math.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1010) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -862,7 +862,7 @@ extern void lmx_cephes_ccot ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_ccot`](../math.lm2#L1048):**
+**Call shape [`lmx_cephes_ccot`](../math.lm2#L1064):**
 
 ```lm2
 math\cephes\ccot(input_z input_w)
@@ -870,7 +870,7 @@ math\cephes\ccot(input_z input_w)
 
 **C implementation:** [clog.c:365 (ccot)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-365)
 
-Source: [lmx_cephes.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L36) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-36) · [LMX adapter: math.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1010) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -892,7 +892,7 @@ extern void lmx_cephes_cdiv ( lmx_cephes_complex * a , lmx_cephes_complex * b , 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_cdiv`](../math.lm2#L955):**
+**Call shape [`lmx_cephes_cdiv`](../math.lm2#L971):**
 
 ```lm2
 math\cephes\cdiv(input_a input_b input_c)
@@ -900,7 +900,7 @@ math\cephes\cdiv(input_a input_b input_c)
 
 **C implementation:** [cmplx.c:147 (cdiv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-147)
 
-Source: [lmx_cephes.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L37) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127) · [cmplx.c:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cephes/cmath/cmplx.c#L145)
+Source: [lmx_cephes.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-37) · [LMX adapter: math.lm2:956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-956) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127) · [cmplx.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-145)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -922,7 +922,7 @@ extern double lmx_cephes_ceil ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_ceil`](../math.lm2#L278):**
+**Call shape [`lmx_cephes_ceil`](../math.lm2#L283):**
 
 ```lm2
 math\cephes\ceil(input_x)
@@ -930,7 +930,7 @@ math\cephes\ceil(input_x)
 
 **C implementation:** [floor.c:109 (ceil)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=en#line-109)
 
-Source: [lmx_cephes.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L38) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-38) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: ceil (related C operation)](https://devdocs.io/c/numeric/math/ceil) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -951,7 +951,7 @@ extern void lmx_cephes_cexp ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_cexp`](../math.lm2#L1054):**
+**Call shape [`lmx_cephes_cexp`](../math.lm2#L1070):**
 
 ```lm2
 math\cephes\cexp(input_z input_w)
@@ -959,7 +959,7 @@ math\cephes\cexp(input_z input_w)
 
 **C implementation:** [clog.c:142 (cexp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-142)
 
-Source: [lmx_cephes.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L39) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-39) · [LMX adapter: math.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1010) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -983,7 +983,7 @@ extern double lmx_cephes_chbevl ( double x , double * array , int n )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_chbevl`](../math.lm2#L655):**
+**Call shape [`lmx_cephes_chbevl`](../math.lm2#L670):**
 
 ```lm2
 math\cephes\chbevl(input_x input_array input_n)
@@ -991,7 +991,7 @@ math\cephes\chbevl(input_x input_array input_n)
 
 **C implementation:** [chbevl.c:60 (chbevl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fchbevl.c&lang=en#line-60)
 
-Source: [lmx_cephes.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L40) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-40) · [LMX adapter: math.lm2:661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-661) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1014,7 +1014,7 @@ extern double lmx_cephes_chdtr ( double df , double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_chdtr`](../math.lm2#L166):**
+**Call shape [`lmx_cephes_chdtr`](../math.lm2#L171):**
 
 ```lm2
 math\cephes\chdtr(input_df input_x)
@@ -1022,7 +1022,7 @@ math\cephes\chdtr(input_df input_x)
 
 **C implementation:** [chdtr.c:173 (chdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=en#line-173)
 
-Source: [lmx_cephes.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L41) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-41) · [LMX adapter: math.lm2:164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-164) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1045,7 +1045,7 @@ extern double lmx_cephes_chdtrc ( double df , double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_chdtrc`](../math.lm2#L172):**
+**Call shape [`lmx_cephes_chdtrc`](../math.lm2#L177):**
 
 ```lm2
 math\cephes\chdtrc(input_df input_x)
@@ -1053,7 +1053,7 @@ math\cephes\chdtrc(input_df input_x)
 
 **C implementation:** [chdtr.c:159 (chdtrc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=en#line-159)
 
-Source: [lmx_cephes.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L42) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-42) · [LMX adapter: math.lm2:164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-164) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1076,7 +1076,7 @@ extern double lmx_cephes_chdtri ( double df , double y )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_chdtri`](../math.lm2#L183):**
+**Call shape [`lmx_cephes_chdtri`](../math.lm2#L188):**
 
 ```lm2
 math\cephes\chdtri(input_df input_y)
@@ -1084,7 +1084,7 @@ math\cephes\chdtri(input_df input_y)
 
 **C implementation:** [chdtr.c:187 (chdtri)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=en#line-187)
 
-Source: [lmx_cephes.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L43) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-43) · [LMX adapter: math.lm2:181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-181) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1105,7 +1105,7 @@ extern void lmx_cephes_clog ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_clog`](../math.lm2#L1060):**
+**Call shape [`lmx_cephes_clog`](../math.lm2#L1076):**
 
 ```lm2
 math\cephes\clog(input_z input_w)
@@ -1113,7 +1113,7 @@ math\cephes\clog(input_z input_w)
 
 **C implementation:** [clog.c:86 (clog)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-86)
 
-Source: [lmx_cephes.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L44) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-44) · [LMX adapter: math.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1010) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1134,7 +1134,7 @@ extern void lmx_cephes_cmov ( void * a , void * b )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_cmov`](../math.lm2#L917):**
+**Call shape [`lmx_cephes_cmov`](../math.lm2#L933):**
 
 ```lm2
 math\cephes\cmov(input_a input_b)
@@ -1142,7 +1142,7 @@ math\cephes\cmov(input_a input_b)
 
 **C implementation:** [cmplx.c:177 (cmov)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-177)
 
-Source: [lmx_cephes.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L45) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-45) · [LMX adapter: math.lm2:927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-927) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1164,7 +1164,7 @@ extern void lmx_cephes_cmul ( lmx_cephes_complex * a , lmx_cephes_complex * b , 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_cmul`](../math.lm2#L962):**
+**Call shape [`lmx_cephes_cmul`](../math.lm2#L978):**
 
 ```lm2
 math\cephes\cmul(input_a input_b input_c)
@@ -1172,7 +1172,7 @@ math\cephes\cmul(input_a input_b input_c)
 
 **C implementation:** [cmplx.c:132 (cmul)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-132)
 
-Source: [lmx_cephes.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L46) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127) · [cmplx.c:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cephes/cmath/cmplx.c#L145)
+Source: [lmx_cephes.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-46) · [LMX adapter: math.lm2:956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-956) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127) · [cmplx.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-145)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1192,7 +1192,7 @@ extern void lmx_cephes_cneg ( lmx_cephes_complex * a )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_cneg`](../math.lm2#L936):**
+**Call shape [`lmx_cephes_cneg`](../math.lm2#L952):**
 
 ```lm2
 math\cephes\cneg(input_a)
@@ -1200,7 +1200,7 @@ math\cephes\cneg(input_a)
 
 **C implementation:** [cmplx.c:192 (cneg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-192)
 
-Source: [lmx_cephes.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L47) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-47) · [LMX adapter: math.lm2:948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-948) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1222,7 +1222,7 @@ extern double lmx_cephes_cos ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_cos`](../math.lm2#L283):**
+**Call shape [`lmx_cephes_cos`](../math.lm2#L288):**
 
 ```lm2
 math\cephes\cos(input_x)
@@ -1230,7 +1230,7 @@ math\cephes\cos(input_x)
 
 **C implementation:** [sin.c:297 (cos)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=en#line-297)
 
-Source: [lmx_cephes.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L48) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-48) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: cos (related C operation)](https://devdocs.io/c/numeric/math/cos) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1252,7 +1252,7 @@ extern double lmx_cephes_cosdg ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_cosdg`](../math.lm2#L288):**
+**Call shape [`lmx_cephes_cosdg`](../math.lm2#L293):**
 
 ```lm2
 math\cephes\cosdg(input_x)
@@ -1275,7 +1275,7 @@ The projection is 4 m.
 
 **C implementation:** [sindg.c:251 (cosdg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsindg.c&lang=en#line-251)
 
-Source: [lmx_cephes.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L49) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-49) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1297,7 +1297,7 @@ extern double lmx_cephes_cosh ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_cosh`](../math.lm2#L293):**
+**Call shape [`lmx_cephes_cosh`](../math.lm2#L298):**
 
 ```lm2
 math\cephes\cosh(input_x)
@@ -1305,7 +1305,7 @@ math\cephes\cosh(input_x)
 
 **C implementation:** [cosh.c:58 (cosh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcosh.c&lang=en#line-58)
 
-Source: [lmx_cephes.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L50) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-50) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1327,7 +1327,7 @@ extern double lmx_cephes_cosm1 ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_cosm1`](../math.lm2#L298):**
+**Call shape [`lmx_cephes_cosm1`](../math.lm2#L303):**
 
 ```lm2
 math\cephes\cosm1(input_x)
@@ -1335,7 +1335,7 @@ math\cephes\cosm1(input_x)
 
 **C implementation:** [unity.c:128 (cosm1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=en#line-128)
 
-Source: [lmx_cephes.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L51) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-51) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1357,7 +1357,7 @@ extern double lmx_cephes_cot ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_cot`](../math.lm2#L303):**
+**Call shape [`lmx_cephes_cot`](../math.lm2#L308):**
 
 ```lm2
 math\cephes\cot(input_x)
@@ -1365,7 +1365,7 @@ math\cephes\cot(input_x)
 
 **C implementation:** [tan.c:219 (cot)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftan.c&lang=en#line-219)
 
-Source: [lmx_cephes.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L52) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-52) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1387,7 +1387,7 @@ extern double lmx_cephes_cotdg ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_cotdg`](../math.lm2#L308):**
+**Call shape [`lmx_cephes_cotdg`](../math.lm2#L313):**
 
 ```lm2
 math\cephes\cotdg(input_x)
@@ -1395,7 +1395,7 @@ math\cephes\cotdg(input_x)
 
 **C implementation:** [tandg.c:171 (cotdg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftandg.c&lang=en#line-171)
 
-Source: [lmx_cephes.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L53) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-53) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1417,7 +1417,7 @@ extern void lmx_cephes_cpow ( lmx_cephes_complex * a , lmx_cephes_complex * z , 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_cpow`](../math.lm2#L981):**
+**Call shape [`lmx_cephes_cpow`](../math.lm2#L997):**
 
 ```lm2
 math\cephes\cpow(input_a input_z input_w)
@@ -1425,7 +1425,7 @@ math\cephes\cpow(input_a input_z input_w)
 
 **C implementation:** [clog.c:1018 (cpow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-1018)
 
-Source: [lmx_cephes.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L54) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-54) · [LMX adapter: math.lm2:989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-989) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1446,7 +1446,7 @@ extern void lmx_cephes_csin ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_csin`](../math.lm2#L1066):**
+**Call shape [`lmx_cephes_csin`](../math.lm2#L1082):**
 
 ```lm2
 math\cephes\csin(input_z input_w)
@@ -1454,7 +1454,7 @@ math\cephes\csin(input_z input_w)
 
 **C implementation:** [clog.c:187 (csin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-187)
 
-Source: [lmx_cephes.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L55) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-55) · [LMX adapter: math.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1010) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1475,7 +1475,7 @@ extern void lmx_cephes_csinh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_csinh`](../math.lm2#L1072):**
+**Call shape [`lmx_cephes_csinh`](../math.lm2#L1088):**
 
 ```lm2
 math\cephes\csinh(input_z input_w)
@@ -1483,7 +1483,7 @@ math\cephes\csinh(input_z input_w)
 
 **C implementation:** [clog.c:765 (csinh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-765)
 
-Source: [lmx_cephes.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L56) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-56) · [LMX adapter: math.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1010) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1504,7 +1504,7 @@ extern void lmx_cephes_csqrt ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_csqrt`](../math.lm2#L1078):**
+**Call shape [`lmx_cephes_csqrt`](../math.lm2#L1094):**
 
 ```lm2
 math\cephes\csqrt(input_z input_w)
@@ -1512,7 +1512,7 @@ math\cephes\csqrt(input_z input_w)
 
 **C implementation:** [cmplx.c:390 (csqrt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-390)
 
-Source: [lmx_cephes.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L57) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-57) · [LMX adapter: math.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1010) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1534,7 +1534,7 @@ extern void lmx_cephes_csub ( lmx_cephes_complex * a , lmx_cephes_complex * b , 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_csub`](../math.lm2#L969):**
+**Call shape [`lmx_cephes_csub`](../math.lm2#L985):**
 
 ```lm2
 math\cephes\csub(input_a input_b input_c)
@@ -1542,7 +1542,7 @@ math\cephes\csub(input_a input_b input_c)
 
 **C implementation:** [cmplx.c:121 (csub)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-121)
 
-Source: [lmx_cephes.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L58) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127) · [cmplx.c:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cephes/cmath/cmplx.c#L121)
+Source: [lmx_cephes.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-58) · [LMX adapter: math.lm2:956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-956) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127) · [cmplx.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-121)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1563,7 +1563,7 @@ extern void lmx_cephes_ctan ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_ctan`](../math.lm2#L1084):**
+**Call shape [`lmx_cephes_ctan`](../math.lm2#L1100):**
 
 ```lm2
 math\cephes\ctan(input_z input_w)
@@ -1571,7 +1571,7 @@ math\cephes\ctan(input_z input_w)
 
 **C implementation:** [clog.c:304 (ctan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-304)
 
-Source: [lmx_cephes.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L59) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-59) · [LMX adapter: math.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1010) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1592,7 +1592,7 @@ extern void lmx_cephes_ctanh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_cephes_ctanh`](../math.lm2#L1090):**
+**Call shape [`lmx_cephes_ctanh`](../math.lm2#L1106):**
 
 ```lm2
 math\cephes\ctanh(input_z input_w)
@@ -1600,7 +1600,7 @@ math\cephes\ctanh(input_z input_w)
 
 **C implementation:** [clog.c:929 (ctanh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-929)
 
-Source: [lmx_cephes.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L60) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-60) · [LMX adapter: math.lm2:1010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1010) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1622,7 +1622,7 @@ extern int lmx_cephes_drand ( double * a )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_cephes_drand`](../math.lm2#L927):**
+**Call shape [`lmx_cephes_drand`](../math.lm2#L943):**
 
 ```lm2
 math\cephes\drand(input_a)
@@ -1630,7 +1630,7 @@ math\cephes\drand(input_a)
 
 **C implementation:** [drand.c:106 (drand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fdrand.c&lang=en#line-106)
 
-Source: [lmx_cephes.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L61) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-61) · [LMX adapter: math.lm2:938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-938) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1660,7 +1660,7 @@ math\cephes\erf(0.0)
 
 Expected result — `0.0`.
 
-**Call shape [`lmx_cephes_erf`](../math.lm2#L313):**
+**Call shape [`lmx_cephes_erf`](../math.lm2#L318):**
 
 ```lm2
 math\cephes\erf(input_x)
@@ -1668,7 +1668,7 @@ math\cephes\erf(input_x)
 
 **C implementation:** [ndtr.c:513 (erf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=en#line-513)
 
-Source: [lmx_cephes.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L62) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-62) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1698,7 +1698,7 @@ math\cephes\erfc(input_a)
 
 **C implementation:** [ndtr.c:435 (erfc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=en#line-435)
 
-Source: [lmx_cephes.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L63) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-63) · [LMX adapter: math.lm2:25](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1720,7 +1720,7 @@ extern double lmx_cephes_exp ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_exp`](../math.lm2#L318):**
+**Call shape [`lmx_cephes_exp`](../math.lm2#L323):**
 
 ```lm2
 math\cephes\exp(input_x)
@@ -1728,7 +1728,7 @@ math\cephes\exp(input_x)
 
 **C implementation:** [exp.c:154 (exp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fexp.c&lang=en#line-154)
 
-Source: [lmx_cephes.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L64) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-64) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: exp (related C operation)](https://devdocs.io/c/numeric/math/exp) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1750,7 +1750,7 @@ extern double lmx_cephes_exp10 ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_exp10`](../math.lm2#L323):**
+**Call shape [`lmx_cephes_exp10`](../math.lm2#L328):**
 
 ```lm2
 math\cephes\exp10(input_x)
@@ -1773,7 +1773,7 @@ A kilometre contains 1,000 metres.
 
 **C implementation:** [exp10.c:173 (exp10)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fexp10.c&lang=en#line-173)
 
-Source: [lmx_cephes.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L65) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-65) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1795,7 +1795,7 @@ extern double lmx_cephes_exp2 ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_exp2`](../math.lm2#L328):**
+**Call shape [`lmx_cephes_exp2`](../math.lm2#L333):**
 
 ```lm2
 math\cephes\exp2(input_x)
@@ -1818,7 +1818,7 @@ Eight binary digits give 256 distinct codes.
 
 **C implementation:** [exp2.c:137 (exp2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fexp2.c&lang=en#line-137)
 
-Source: [lmx_cephes.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L66) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-66) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1840,7 +1840,7 @@ extern double lmx_cephes_expm1 ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_expm1`](../math.lm2#L333):**
+**Call shape [`lmx_cephes_expm1`](../math.lm2#L338):**
 
 ```lm2
 math\cephes\expm1(input_x)
@@ -1848,7 +1848,7 @@ math\cephes\expm1(input_x)
 
 **C implementation:** [unity.c:89 (expm1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=en#line-89)
 
-Source: [lmx_cephes.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L67) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-67) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1871,7 +1871,7 @@ extern double lmx_cephes_expx2 ( double x , int sign )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_expx2`](../math.lm2#L641):**
+**Call shape [`lmx_cephes_expx2`](../math.lm2#L656):**
 
 ```lm2
 math\cephes\expx2(input_x input_sign)
@@ -1879,7 +1879,7 @@ math\cephes\expx2(input_x input_sign)
 
 **C implementation:** [expx2.c:61 (expx2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fexpx2.c&lang=en#line-61)
 
-Source: [lmx_cephes.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L68) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-68) · [LMX adapter: math.lm2:649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-649) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1901,7 +1901,7 @@ extern double lmx_cephes_fabs ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_fabs`](../math.lm2#L338):**
+**Call shape [`lmx_cephes_fabs`](../math.lm2#L343):**
 
 ```lm2
 math\cephes\fabs(input_x)
@@ -1909,7 +1909,7 @@ math\cephes\fabs(input_x)
 
 **C implementation:** [fabs.c:32 (fabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffabs.c&lang=en#line-32)
 
-Source: [lmx_cephes.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L69) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-69) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: fabs (related C operation)](https://devdocs.io/c/numeric/math/fabs) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1933,7 +1933,7 @@ extern double lmx_cephes_fdtr ( int ia , int ib , double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_fdtr`](../math.lm2#L820):**
+**Call shape [`lmx_cephes_fdtr`](../math.lm2#L836):**
 
 ```lm2
 math\cephes\fdtr(input_ia input_ib input_x)
@@ -1941,7 +1941,7 @@ math\cephes\fdtr(input_ia input_ib input_x)
 
 **C implementation:** [fdtr.c:190 (fdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=en#line-190)
 
-Source: [lmx_cephes.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L70) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-70) · [LMX adapter: math.lm2:827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-827) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1965,7 +1965,7 @@ extern double lmx_cephes_fdtrc ( int ia , int ib , double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_fdtrc`](../math.lm2#L827):**
+**Call shape [`lmx_cephes_fdtrc`](../math.lm2#L843):**
 
 ```lm2
 math\cephes\fdtrc(input_ia input_ib input_x)
@@ -1973,7 +1973,7 @@ math\cephes\fdtrc(input_ia input_ib input_x)
 
 **C implementation:** [fdtr.c:171 (fdtrc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=en#line-171)
 
-Source: [lmx_cephes.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L71) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-71) · [LMX adapter: math.lm2:827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-827) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -1997,7 +1997,7 @@ extern double lmx_cephes_fdtri ( int ia , int ib , double y )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_fdtri`](../math.lm2#L840):**
+**Call shape [`lmx_cephes_fdtri`](../math.lm2#L856):**
 
 ```lm2
 math\cephes\fdtri(input_ia input_ib input_y)
@@ -2005,7 +2005,7 @@ math\cephes\fdtri(input_ia input_ib input_y)
 
 **C implementation:** [fdtr.c:209 (fdtri)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=en#line-209)
 
-Source: [lmx_cephes.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L72) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-72) · [LMX adapter: math.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-847) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2027,7 +2027,7 @@ extern double lmx_cephes_floor ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_floor`](../math.lm2#L343):**
+**Call shape [`lmx_cephes_floor`](../math.lm2#L348):**
 
 ```lm2
 math\cephes\floor(input_x)
@@ -2035,7 +2035,7 @@ math\cephes\floor(input_x)
 
 **C implementation:** [floor.c:166 (floor)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=en#line-166)
 
-Source: [lmx_cephes.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L73) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-73) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: floor (related C operation)](https://devdocs.io/c/numeric/math/floor) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2058,7 +2058,7 @@ extern double lmx_cephes_frexp ( double x , int * pw2 )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_frexp`](../math.lm2#L705):**
+**Call shape [`lmx_cephes_frexp`](../math.lm2#L721):**
 
 ```lm2
 math\cephes\frexp(input_x input_pw2)
@@ -2066,7 +2066,7 @@ math\cephes\frexp(input_x input_pw2)
 
 **C implementation:** [floor.c:252 (frexp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=en#line-252)
 
-Source: [lmx_cephes.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L74) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-74) · [LMX adapter: math.lm2:713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-713) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2088,7 +2088,7 @@ extern double lmx_cephes_gamma ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_gamma`](../math.lm2#L348):**
+**Call shape [`lmx_cephes_gamma`](../math.lm2#L353):**
 
 ```lm2
 math\cephes\gamma(input_x)
@@ -2111,7 +2111,7 @@ There are 120 arrangements.
 
 **C implementation:** [gamma.c:324 (gamma)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgamma.c&lang=en#line-324)
 
-Source: [lmx_cephes.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L75) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-75) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2159,7 +2159,7 @@ extern double lmx_cephes_gdtr ( double a , double b , double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_gdtr`](../math.lm2#L124):**
+**Call shape [`lmx_cephes_gdtr`](../math.lm2#L127):**
 
 ```lm2
 math\cephes\gdtr(input_a input_b input_x)
@@ -2167,7 +2167,7 @@ math\cephes\gdtr(input_a input_b input_x)
 
 **C implementation:** [gdtr.c:106 (gdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgdtr.c&lang=en#line-106)
 
-Source: [lmx_cephes.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L76) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-76) · [LMX adapter: math.lm2:111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-111) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2191,7 +2191,7 @@ extern double lmx_cephes_gdtrc ( double a , double b , double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_gdtrc`](../math.lm2#L131):**
+**Call shape [`lmx_cephes_gdtrc`](../math.lm2#L134):**
 
 ```lm2
 math\cephes\gdtrc(input_a input_b input_x)
@@ -2199,7 +2199,7 @@ math\cephes\gdtrc(input_a input_b input_x)
 
 **C implementation:** [gdtr.c:120 (gdtrc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgdtr.c&lang=en#line-120)
 
-Source: [lmx_cephes.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L77) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-77) · [LMX adapter: math.lm2:111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-111) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2225,7 +2225,7 @@ extern double lmx_cephes_hyp2f0 ( double a , double b , double x , int type , do
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_hyp2f0`](../math.lm2#L607):**
+**Call shape [`lmx_cephes_hyp2f0`](../math.lm2#L621):**
 
 ```lm2
 math\cephes\hyp2f0(input_a input_b input_x input_type input_err)
@@ -2233,7 +2233,7 @@ math\cephes\hyp2f0(input_a input_b input_x input_type input_err)
 
 **C implementation:** [hyperg.c:288 (hyp2f0)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyperg.c&lang=en#line-288)
 
-Source: [lmx_cephes.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L78) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-78) · [LMX adapter: math.lm2:605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-605) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2258,7 +2258,7 @@ extern double lmx_cephes_hyp2f1 ( double a , double b , double c , double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_hyp2f1`](../math.lm2#L104):**
+**Call shape [`lmx_cephes_hyp2f1`](../math.lm2#L107):**
 
 ```lm2
 math\cephes\hyp2f1(input_a input_b input_c input_x)
@@ -2266,7 +2266,7 @@ math\cephes\hyp2f1(input_a input_b input_c input_x)
 
 **C implementation:** [hyp2f1.c:111 (hyp2f1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyp2f1.c&lang=en#line-111)
 
-Source: [lmx_cephes.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L79) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-79) · [LMX adapter: math.lm2:93](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-93) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2290,7 +2290,7 @@ extern double lmx_cephes_hyperg ( double a , double b , double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_hyperg`](../math.lm2#L138):**
+**Call shape [`lmx_cephes_hyperg`](../math.lm2#L143):**
 
 ```lm2
 math\cephes\hyperg(input_a input_b input_x)
@@ -2298,7 +2298,7 @@ math\cephes\hyperg(input_a input_b input_x)
 
 **C implementation:** [hyperg.c:87 (hyperg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyperg.c&lang=en#line-87)
 
-Source: [lmx_cephes.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L80) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-80) · [LMX adapter: math.lm2:111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-111) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2321,7 +2321,7 @@ extern double lmx_cephes_hypot ( double x , double y )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_hypot`](../math.lm2#L517):**
+**Call shape [`lmx_cephes_hypot`](../math.lm2#L522):**
 
 ```lm2
 math\cephes\hypot(input_x input_y)
@@ -2345,7 +2345,7 @@ The diagonal measures 13 cm.
 
 **C implementation:** [cmplx.c:453 (hypot)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-453)
 
-Source: [lmx_cephes.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L81) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-81) · [LMX adapter: math.lm2:515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-515) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2367,7 +2367,7 @@ extern double lmx_cephes_i0 ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_i0`](../math.lm2#L353):**
+**Call shape [`lmx_cephes_i0`](../math.lm2#L358):**
 
 ```lm2
 math\cephes\i0(input_x)
@@ -2375,7 +2375,7 @@ math\cephes\i0(input_x)
 
 **C implementation:** [i0.c:362 (i0)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi0.c&lang=en#line-362)
 
-Source: [lmx_cephes.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L82) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-82) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2397,7 +2397,7 @@ extern double lmx_cephes_i0e ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_i0e`](../math.lm2#L358):**
+**Call shape [`lmx_cephes_i0e`](../math.lm2#L363):**
 
 ```lm2
 math\cephes\i0e(input_x)
@@ -2405,7 +2405,7 @@ math\cephes\i0e(input_x)
 
 **C implementation:** [i0.c:382 (i0e)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi0.c&lang=en#line-382)
 
-Source: [lmx_cephes.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L83) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-83) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2427,7 +2427,7 @@ extern double lmx_cephes_i1 ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_i1`](../math.lm2#L363):**
+**Call shape [`lmx_cephes_i1`](../math.lm2#L368):**
 
 ```lm2
 math\cephes\i1(input_x)
@@ -2435,7 +2435,7 @@ math\cephes\i1(input_x)
 
 **C implementation:** [i1.c:362 (i1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi1.c&lang=en#line-362)
 
-Source: [lmx_cephes.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L84) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-84) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2457,7 +2457,7 @@ extern double lmx_cephes_i1e ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_i1e`](../math.lm2#L368):**
+**Call shape [`lmx_cephes_i1e`](../math.lm2#L373):**
 
 ```lm2
 math\cephes\i1e(input_x)
@@ -2465,7 +2465,7 @@ math\cephes\i1e(input_x)
 
 **C implementation:** [i1.c:384 (i1e)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi1.c&lang=en#line-384)
 
-Source: [lmx_cephes.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L85) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-85) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2488,7 +2488,7 @@ extern double lmx_cephes_igam ( double a , double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_igam`](../math.lm2#L149):**
+**Call shape [`lmx_cephes_igam`](../math.lm2#L154):**
 
 ```lm2
 math\cephes\igam(input_a input_x)
@@ -2496,7 +2496,7 @@ math\cephes\igam(input_a input_x)
 
 **C implementation:** [igam.c:176 (igam)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figam.c&lang=en#line-176)
 
-Source: [lmx_cephes.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L86) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-86) · [LMX adapter: math.lm2:147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-147) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2519,7 +2519,7 @@ extern double lmx_cephes_igamc ( double a , double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_igamc`](../math.lm2#L155):**
+**Call shape [`lmx_cephes_igamc`](../math.lm2#L160):**
 
 ```lm2
 math\cephes\igamc(input_a input_x)
@@ -2527,7 +2527,7 @@ math\cephes\igamc(input_a input_x)
 
 **C implementation:** [igam.c:101 (igamc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figam.c&lang=en#line-101)
 
-Source: [lmx_cephes.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L87) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-87) · [LMX adapter: math.lm2:147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-147) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2558,7 +2558,7 @@ math\cephes\igami(input_a input_y0)
 
 **C implementation:** [igami.c:66 (igami)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figami.c&lang=en#line-66)
 
-Source: [lmx_cephes.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L88) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-88) · [LMX adapter: math.lm2:39](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2590,7 +2590,7 @@ math\cephes\incbet(input_aa input_bb input_xx)
 
 **C implementation:** [incbet.c:90 (incbet)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fincbet.c&lang=en#line-90)
 
-Source: [lmx_cephes.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L89) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-89) · [LMX adapter: math.lm2:50](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-50) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2622,7 +2622,7 @@ math\cephes\incbi(input_aa input_bb input_yy0)
 
 **C implementation:** [incbi.c:62 (incbi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fincbi.c&lang=en#line-62)
 
-Source: [lmx_cephes.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L90) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-90) · [LMX adapter: math.lm2:63](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-63) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2644,7 +2644,7 @@ extern int lmx_cephes_isfinite ( double x )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_cephes_isfinite`](../math.lm2#L487):**
+**Call shape [`lmx_cephes_isfinite`](../math.lm2#L492):**
 
 ```lm2
 math\cephes\isfinite(input_x)
@@ -2667,7 +2667,7 @@ A nonzero result says the reading is finite.
 
 **C implementation:** [isnan.c:188 (isfinite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=en#line-188)
 
-Source: [lmx_cephes.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L91) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-91) · [LMX adapter: math.lm2:487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-487) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2689,7 +2689,7 @@ extern int lmx_cephes_isnan ( double x )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_cephes_isnan`](../math.lm2#L492):**
+**Call shape [`lmx_cephes_isnan`](../math.lm2#L497):**
 
 ```lm2
 math\cephes\isnan(input_x)
@@ -2697,7 +2697,7 @@ math\cephes\isnan(input_x)
 
 **C implementation:** [isnan.c:119 (isnan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=en#line-119)
 
-Source: [lmx_cephes.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L92) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-92) · [LMX adapter: math.lm2:487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-487) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2720,7 +2720,7 @@ extern double lmx_cephes_iv ( double v , double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_iv`](../math.lm2#L227):**
+**Call shape [`lmx_cephes_iv`](../math.lm2#L232):**
 
 ```lm2
 math\cephes\iv(input_v input_x)
@@ -2728,7 +2728,7 @@ math\cephes\iv(input_v input_x)
 
 **C implementation:** [iv.c:68 (iv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fiv.c&lang=en#line-68)
 
-Source: [lmx_cephes.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L93) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-93) · [LMX adapter: math.lm2:225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-225) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2750,7 +2750,7 @@ extern double lmx_cephes_j0 ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_j0`](../math.lm2#L373):**
+**Call shape [`lmx_cephes_j0`](../math.lm2#L378):**
 
 ```lm2
 math\cephes\j0(input_x)
@@ -2758,7 +2758,7 @@ math\cephes\j0(input_x)
 
 **C implementation:** [j0.c:475 (j0)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj0.c&lang=en#line-475)
 
-Source: [lmx_cephes.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L94) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-94) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2805,7 +2805,7 @@ extern double lmx_cephes_j1 ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_j1`](../math.lm2#L378):**
+**Call shape [`lmx_cephes_j1`](../math.lm2#L383):**
 
 ```lm2
 math\cephes\j1(input_x)
@@ -2813,7 +2813,7 @@ math\cephes\j1(input_x)
 
 **C implementation:** [j1.c:461 (j1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj1.c&lang=en#line-461)
 
-Source: [lmx_cephes.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L95) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-95) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2836,7 +2836,7 @@ extern double lmx_cephes_jn ( int n , double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_jn`](../math.lm2#L800):**
+**Call shape [`lmx_cephes_jn`](../math.lm2#L816):**
 
 ```lm2
 math\cephes\jn(input_n input_x)
@@ -2844,7 +2844,7 @@ math\cephes\jn(input_n input_x)
 
 **C implementation:** [jn.c:58 (jn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fjn.c&lang=en#line-58)
 
-Source: [lmx_cephes.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L96) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-96) · [LMX adapter: math.lm2:809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-809) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2867,7 +2867,7 @@ extern double lmx_cephes_jv ( double n , double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_jv`](../math.lm2#L207):**
+**Call shape [`lmx_cephes_jv`](../math.lm2#L212):**
 
 ```lm2
 math\cephes\jv(input_n input_x)
@@ -2875,7 +2875,7 @@ math\cephes\jv(input_n input_x)
 
 **C implementation:** [jv.c:92 (jv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fjv.c&lang=en#line-92)
 
-Source: [lmx_cephes.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L97) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-97) · [LMX adapter: math.lm2:205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-205) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2897,7 +2897,7 @@ extern double lmx_cephes_k0 ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_k0`](../math.lm2#L383):**
+**Call shape [`lmx_cephes_k0`](../math.lm2#L388):**
 
 ```lm2
 math\cephes\k0(input_x)
@@ -2905,7 +2905,7 @@ math\cephes\k0(input_x)
 
 **C implementation:** [k0.c:288 (k0)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk0.c&lang=en#line-288)
 
-Source: [lmx_cephes.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L98) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-98) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2927,7 +2927,7 @@ extern double lmx_cephes_k0e ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_k0e`](../math.lm2#L388):**
+**Call shape [`lmx_cephes_k0e`](../math.lm2#L393):**
 
 ```lm2
 math\cephes\k0e(input_x)
@@ -2935,7 +2935,7 @@ math\cephes\k0e(input_x)
 
 **C implementation:** [k0.c:313 (k0e)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk0.c&lang=en#line-313)
 
-Source: [lmx_cephes.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L99) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-99) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2957,7 +2957,7 @@ extern double lmx_cephes_k1 ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_k1`](../math.lm2#L393):**
+**Call shape [`lmx_cephes_k1`](../math.lm2#L398):**
 
 ```lm2
 math\cephes\k1(input_x)
@@ -2965,7 +2965,7 @@ math\cephes\k1(input_x)
 
 **C implementation:** [k1.c:291 (k1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk1.c&lang=en#line-291)
 
-Source: [lmx_cephes.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L100) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-100) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -2987,7 +2987,7 @@ extern double lmx_cephes_k1e ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_k1e`](../math.lm2#L398):**
+**Call shape [`lmx_cephes_k1e`](../math.lm2#L403):**
 
 ```lm2
 math\cephes\k1e(input_x)
@@ -2995,7 +2995,7 @@ math\cephes\k1e(input_x)
 
 **C implementation:** [k1.c:316 (k1e)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk1.c&lang=en#line-316)
 
-Source: [lmx_cephes.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L101) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-101) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3018,7 +3018,7 @@ extern double lmx_cephes_kn ( int nn , double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_kn`](../math.lm2#L778):**
+**Call shape [`lmx_cephes_kn`](../math.lm2#L794):**
 
 ```lm2
 math\cephes\kn(input_nn input_x)
@@ -3026,7 +3026,7 @@ math\cephes\kn(input_nn input_x)
 
 **C implementation:** [kn.c:94 (kn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fkn.c&lang=en#line-94)
 
-Source: [lmx_cephes.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L102) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-102) · [LMX adapter: math.lm2:787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-787) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3048,7 +3048,7 @@ extern double lmx_cephes_kolmogi ( double p )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_kolmogi`](../math.lm2#L216):**
+**Call shape [`lmx_cephes_kolmogi`](../math.lm2#L221):**
 
 ```lm2
 math\cephes\kolmogi(input_p)
@@ -3056,7 +3056,7 @@ math\cephes\kolmogi(input_p)
 
 **C implementation:** [kolmogorov.c:160 (kolmogi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=en#line-160)
 
-Source: [lmx_cephes.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L103) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-103) · [LMX adapter: math.lm2:216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-216) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3078,7 +3078,7 @@ extern double lmx_cephes_kolmogorov ( double y )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_kolmogorov`](../math.lm2#L532):**
+**Call shape [`lmx_cephes_kolmogorov`](../math.lm2#L537):**
 
 ```lm2
 math\cephes\kolmogorov(input_y)
@@ -3086,7 +3086,7 @@ math\cephes\kolmogorov(input_y)
 
 **C implementation:** [kolmogorov.c:93 (kolmogorov)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=en#line-93)
 
-Source: [lmx_cephes.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L104) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-104) · [LMX adapter: math.lm2:532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-532) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3117,7 +3117,7 @@ math\cephes\lbeta(input_a input_b)
 
 **C implementation:** [beta.c:140 (lbeta)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fmisc%2Fbeta.c&lang=en#line-140)
 
-Source: [lmx_cephes.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L105) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-105) · [LMX adapter: math.lm2:76](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-76) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3140,7 +3140,7 @@ extern double lmx_cephes_ldexp ( double x , int pw2 )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_ldexp`](../math.lm2#L630):**
+**Call shape [`lmx_cephes_ldexp`](../math.lm2#L645):**
 
 ```lm2
 math\cephes\ldexp(input_x input_pw2)
@@ -3164,7 +3164,7 @@ The result is 12.
 
 **C implementation:** [floor.c:359 (ldexp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=en#line-359)
 
-Source: [lmx_cephes.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L106) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-106) · [LMX adapter: math.lm2:637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-637) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3186,7 +3186,7 @@ extern double lmx_cephes_lgam ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_lgam`](../math.lm2#L403):**
+**Call shape [`lmx_cephes_lgam`](../math.lm2#L408):**
 
 ```lm2
 math\cephes\lgam(input_x)
@@ -3194,7 +3194,7 @@ math\cephes\lgam(input_x)
 
 **C implementation:** [gamma.c:577 (lgam)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgamma.c&lang=en#line-577)
 
-Source: [lmx_cephes.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L107) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-107) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3216,7 +3216,7 @@ extern double lmx_cephes_log ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_log`](../math.lm2#L408):**
+**Call shape [`lmx_cephes_log`](../math.lm2#L413):**
 
 ```lm2
 math\cephes\log(input_x)
@@ -3224,7 +3224,7 @@ math\cephes\log(input_x)
 
 **C implementation:** [log.c:209 (log)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Flog.c&lang=en#line-209)
 
-Source: [lmx_cephes.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L108) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-108) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: log (related C operation)](https://devdocs.io/c/numeric/math/log) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3246,7 +3246,7 @@ extern double lmx_cephes_log10 ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_log10`](../math.lm2#L413):**
+**Call shape [`lmx_cephes_log10`](../math.lm2#L418):**
 
 ```lm2
 math\cephes\log10(input_x)
@@ -3269,7 +3269,7 @@ The scales are four orders of magnitude apart.
 
 **C implementation:** [log10.c:157 (log10)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Flog10.c&lang=en#line-157)
 
-Source: [lmx_cephes.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L109) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-109) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: log10 (related C operation)](https://devdocs.io/c/numeric/math/log10) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3291,7 +3291,7 @@ extern double lmx_cephes_log1p ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_log1p`](../math.lm2#L418):**
+**Call shape [`lmx_cephes_log1p`](../math.lm2#L423):**
 
 ```lm2
 math\cephes\log1p(input_x)
@@ -3299,7 +3299,7 @@ math\cephes\log1p(input_x)
 
 **C implementation:** [unity.c:56 (log1p)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=en#line-56)
 
-Source: [lmx_cephes.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L110) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-110) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3346,7 +3346,7 @@ extern double lmx_cephes_log2 ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_log2`](../math.lm2#L423):**
+**Call shape [`lmx_cephes_log2`](../math.lm2#L428):**
 
 ```lm2
 math\cephes\log2(input_x)
@@ -3369,7 +3369,7 @@ Five bits suffice because 2⁵ = 32.
 
 **C implementation:** [log2.c:218 (log2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Flog2.c&lang=en#line-218)
 
-Source: [lmx_cephes.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L111) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-111) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: log2 (related C operation)](https://devdocs.io/c/numeric/math/log2) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3392,7 +3392,7 @@ extern int lmx_cephes_mtherr ( char * name , int code )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_cephes_mtherr`](../math.lm2#L906):**
+**Call shape [`lmx_cephes_mtherr`](../math.lm2#L922):**
 
 ```lm2
 math\cephes\mtherr(input_name input_code)
@@ -3412,7 +3412,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [mtherr.c:77 (mtherr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fmtherr.c&lang=en#line-77)
 
-Source: [lmx_cephes.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L112) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-112) · [LMX adapter: math.lm2:915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-915) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3436,7 +3436,7 @@ extern double lmx_cephes_nbdtr ( int k , int n , double p )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_nbdtr`](../math.lm2#L867):**
+**Call shape [`lmx_cephes_nbdtr`](../math.lm2#L883):**
 
 ```lm2
 math\cephes\nbdtr(input_k input_n input_p)
@@ -3444,7 +3444,7 @@ math\cephes\nbdtr(input_k input_n input_p)
 
 **C implementation:** [nbdtr.c:147 (nbdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=en#line-147)
 
-Source: [lmx_cephes.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L113) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-113) · [LMX adapter: math.lm2:860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-860) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3468,7 +3468,7 @@ extern double lmx_cephes_nbdtrc ( int k , int n , double p )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_nbdtrc`](../math.lm2#L874):**
+**Call shape [`lmx_cephes_nbdtrc`](../math.lm2#L890):**
 
 ```lm2
 math\cephes\nbdtrc(input_k input_n input_p)
@@ -3476,7 +3476,7 @@ math\cephes\nbdtrc(input_k input_n input_p)
 
 **C implementation:** [nbdtr.c:125 (nbdtrc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=en#line-125)
 
-Source: [lmx_cephes.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L114) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-114) · [LMX adapter: math.lm2:860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-860) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3500,7 +3500,7 @@ extern double lmx_cephes_nbdtri ( int k , int n , double p )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_nbdtri`](../math.lm2#L881):**
+**Call shape [`lmx_cephes_nbdtri`](../math.lm2#L897):**
 
 ```lm2
 math\cephes\nbdtri(input_k input_n input_p)
@@ -3508,7 +3508,7 @@ math\cephes\nbdtri(input_k input_n input_p)
 
 **C implementation:** [nbdtr.c:168 (nbdtri)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=en#line-168)
 
-Source: [lmx_cephes.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L115) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-115) · [LMX adapter: math.lm2:860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-860) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3553,7 +3553,7 @@ By symmetry the probability is 0.5.
 
 **C implementation:** [ndtr.c:404 (ndtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=en#line-404)
 
-Source: [lmx_cephes.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L116) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-116) · [LMX adapter: math.lm2:25](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3598,7 +3598,7 @@ extern double lmx_cephes_ndtri ( double y0 )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_ndtri`](../math.lm2#L541):**
+**Call shape [`lmx_cephes_ndtri`](../math.lm2#L546):**
 
 ```lm2
 math\cephes\ndtri(input_y0)
@@ -3621,7 +3621,7 @@ Half the distribution lies below zero. The median is 0.
 
 **C implementation:** [ndtri.c:372 (ndtri)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtri.c&lang=en#line-372)
 
-Source: [lmx_cephes.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L117) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-117) · [LMX adapter: math.lm2:541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-541) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3671,7 +3671,7 @@ extern double lmx_cephes_onef2 ( double a , double b , double c , double x , dou
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_onef2`](../math.lm2#L580):**
+**Call shape [`lmx_cephes_onef2`](../math.lm2#L588):**
 
 ```lm2
 math\cephes\onef2(input_a input_b input_c input_x input_err)
@@ -3679,7 +3679,7 @@ math\cephes\onef2(input_a input_b input_c input_x input_err)
 
 **C implementation:** [struve.c:60 (onef2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=en#line-60)
 
-Source: [lmx_cephes.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L118) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-118) · [LMX adapter: math.lm2:572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-572) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3703,7 +3703,7 @@ extern double lmx_cephes_p1evl ( double x , double * coef , int N )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_p1evl`](../math.lm2#L668):**
+**Call shape [`lmx_cephes_p1evl`](../math.lm2#L683):**
 
 ```lm2
 math\cephes\p1evl(input_x input_coef input_N)
@@ -3724,7 +3724,7 @@ The result is 16 + 8 + 3 = 27.
 
 **C implementation:** [polevl.c:79 (p1evl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpolevl.c&lang=en#line-79)
 
-Source: [lmx_cephes.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L119) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-119) · [LMX adapter: math.lm2:674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-674) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3747,7 +3747,7 @@ extern double lmx_cephes_pdtr ( int k , double m )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_pdtr`](../math.lm2#L717):**
+**Call shape [`lmx_cephes_pdtr`](../math.lm2#L733):**
 
 ```lm2
 math\cephes\pdtr(input_k input_m)
@@ -3755,7 +3755,7 @@ math\cephes\pdtr(input_k input_m)
 
 **C implementation:** [pdtr.c:154 (pdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=en#line-154)
 
-Source: [lmx_cephes.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L120) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-120) · [LMX adapter: math.lm2:726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-726) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3778,7 +3778,7 @@ extern double lmx_cephes_pdtrc ( int k , double m )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_pdtrc`](../math.lm2#L723):**
+**Call shape [`lmx_cephes_pdtrc`](../math.lm2#L739):**
 
 ```lm2
 math\cephes\pdtrc(input_k input_m)
@@ -3786,7 +3786,7 @@ math\cephes\pdtrc(input_k input_m)
 
 **C implementation:** [pdtr.c:137 (pdtrc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=en#line-137)
 
-Source: [lmx_cephes.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L121) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-121) · [LMX adapter: math.lm2:726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-726) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3833,7 +3833,7 @@ extern double lmx_cephes_pdtri ( int k , double y )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_pdtri`](../math.lm2#L756):**
+**Call shape [`lmx_cephes_pdtri`](../math.lm2#L772):**
 
 ```lm2
 math\cephes\pdtri(input_k input_y)
@@ -3841,7 +3841,7 @@ math\cephes\pdtri(input_k input_y)
 
 **C implementation:** [pdtr.c:170 (pdtri)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=en#line-170)
 
-Source: [lmx_cephes.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L122) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-122) · [LMX adapter: math.lm2:765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-765) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3865,7 +3865,7 @@ extern double lmx_cephes_polevl ( double x , double * coef , int N )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_polevl`](../math.lm2#L675):**
+**Call shape [`lmx_cephes_polevl`](../math.lm2#L690):**
 
 ```lm2
 math\cephes\polevl(input_x input_coef input_N)
@@ -3873,7 +3873,7 @@ math\cephes\polevl(input_x input_coef input_N)
 
 **C implementation:** [polevl.c:53 (polevl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpolevl.c&lang=en#line-53)
 
-Source: [lmx_cephes.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L123) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-123) · [LMX adapter: math.lm2:674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-674) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3919,7 +3919,7 @@ extern double lmx_cephes_pow ( double x , double y )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_pow`](../math.lm2#L523):**
+**Call shape [`lmx_cephes_pow`](../math.lm2#L528):**
 
 ```lm2
 math\cephes\pow(input_x input_y)
@@ -3927,7 +3927,7 @@ math\cephes\pow(input_x input_y)
 
 **C implementation:** [pow.c:366 (pow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fpow.c&lang=en#line-366)
 
-Source: [lmx_cephes.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L124) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-124) · [LMX adapter: math.lm2:515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-515) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: pow (related C operation)](https://devdocs.io/c/numeric/math/pow) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3950,7 +3950,7 @@ extern double lmx_cephes_powi ( double x , int nn )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_powi`](../math.lm2#L619):**
+**Call shape [`lmx_cephes_powi`](../math.lm2#L633):**
 
 ```lm2
 math\cephes\powi(input_x input_nn)
@@ -3974,7 +3974,7 @@ It contains 512 cells.
 
 **C implementation:** [powi.c:57 (powi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fpowi.c&lang=en#line-57)
 
-Source: [lmx_cephes.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L125) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-125) · [LMX adapter: math.lm2:626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-626) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -3996,7 +3996,7 @@ extern double lmx_cephes_psi ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_psi`](../math.lm2#L428):**
+**Call shape [`lmx_cephes_psi`](../math.lm2#L433):**
 
 ```lm2
 math\cephes\psi(input_x)
@@ -4004,7 +4004,7 @@ math\cephes\psi(input_x)
 
 **C implementation:** [psi.c:122 (psi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fpsi.c&lang=en#line-122)
 
-Source: [lmx_cephes.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L126) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-126) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -4028,7 +4028,7 @@ extern double lmx_cephes_radian ( double d , double m , double s )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_radian`](../math.lm2#L196):**
+**Call shape [`lmx_cephes_radian`](../math.lm2#L201):**
 
 ```lm2
 math\cephes\radian(input_d input_m input_s)
@@ -4053,7 +4053,7 @@ A quarter turn is π/2, about 1.5708 radians.
 
 **C implementation:** [sin.c:382 (radian)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=en#line-382)
 
-Source: [lmx_cephes.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L127) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-127) · [LMX adapter: math.lm2:192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-192) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -4075,7 +4075,7 @@ extern double lmx_cephes_round ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_round`](../math.lm2#L433):**
+**Call shape [`lmx_cephes_round`](../math.lm2#L438):**
 
 ```lm2
 math\cephes\round(input_x)
@@ -4083,7 +4083,7 @@ math\cephes\round(input_x)
 
 **C implementation:** [round.c:42 (round)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fround.c&lang=en#line-42)
 
-Source: [lmx_cephes.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L128) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-128) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: round (related C operation)](https://devdocs.io/c/numeric/math/round) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -4105,7 +4105,7 @@ extern int lmx_cephes_signbit ( double x )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_cephes_signbit`](../math.lm2#L497):**
+**Call shape [`lmx_cephes_signbit`](../math.lm2#L502):**
 
 ```lm2
 math\cephes\signbit(input_x)
@@ -4113,7 +4113,7 @@ math\cephes\signbit(input_x)
 
 **C implementation:** [isnan.c:78 (signbit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=en#line-78)
 
-Source: [lmx_cephes.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L129) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-129) · [LMX adapter: math.lm2:487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-487) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -4135,7 +4135,7 @@ extern double lmx_cephes_sin ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_sin`](../math.lm2#L438):**
+**Call shape [`lmx_cephes_sin`](../math.lm2#L443):**
 
 ```lm2
 math\cephes\sin(input_x)
@@ -4143,7 +4143,7 @@ math\cephes\sin(input_x)
 
 **C implementation:** [sin.c:217 (sin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=en#line-217)
 
-Source: [lmx_cephes.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L130) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-130) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: sin (related C operation)](https://devdocs.io/c/numeric/math/sin) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -4165,7 +4165,7 @@ extern double lmx_cephes_sindg ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_sindg`](../math.lm2#L443):**
+**Call shape [`lmx_cephes_sindg`](../math.lm2#L448):**
 
 ```lm2
 math\cephes\sindg(input_x)
@@ -4188,7 +4188,7 @@ The sine is 0.5, so the height is 3 m.
 
 **C implementation:** [sindg.c:186 (sindg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsindg.c&lang=en#line-186)
 
-Source: [lmx_cephes.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L131) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-131) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -4210,7 +4210,7 @@ extern double lmx_cephes_sinh ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_sinh`](../math.lm2#L448):**
+**Call shape [`lmx_cephes_sinh`](../math.lm2#L453):**
 
 ```lm2
 math\cephes\sinh(input_x)
@@ -4218,7 +4218,7 @@ math\cephes\sinh(input_x)
 
 **C implementation:** [sinh.c:111 (sinh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsinh.c&lang=en#line-111)
 
-Source: [lmx_cephes.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L132) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-132) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -4241,7 +4241,7 @@ extern double lmx_cephes_smirnov ( int n , double e )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_smirnov`](../math.lm2#L767):**
+**Call shape [`lmx_cephes_smirnov`](../math.lm2#L783):**
 
 ```lm2
 math\cephes\smirnov(input_n input_e)
@@ -4249,7 +4249,7 @@ math\cephes\smirnov(input_n input_e)
 
 **C implementation:** [kolmogorov.c:41 (smirnov)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=en#line-41)
 
-Source: [lmx_cephes.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L133) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-133) · [LMX adapter: math.lm2:776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-776) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -4272,7 +4272,7 @@ extern double lmx_cephes_smirnovi ( int n , double p )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_smirnovi`](../math.lm2#L789):**
+**Call shape [`lmx_cephes_smirnovi`](../math.lm2#L805):**
 
 ```lm2
 math\cephes\smirnovi(input_n input_p)
@@ -4280,7 +4280,7 @@ math\cephes\smirnovi(input_n input_p)
 
 **C implementation:** [kolmogorov.c:118 (smirnovi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=en#line-118)
 
-Source: [lmx_cephes.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L134) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-134) · [LMX adapter: math.lm2:798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-798) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -4302,7 +4302,7 @@ extern double lmx_cephes_sqrt ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_sqrt`](../math.lm2#L453):**
+**Call shape [`lmx_cephes_sqrt`](../math.lm2#L458):**
 
 ```lm2
 math\cephes\sqrt(input_x)
@@ -4325,7 +4325,7 @@ Each side measures 12 m.
 
 **C implementation:** [sqrt.c:57 (sqrt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsqrt.c&lang=en#line-57)
 
-Source: [lmx_cephes.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L135) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-135) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -4348,7 +4348,7 @@ extern double lmx_cephes_stdtr ( int k , double t )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_stdtr`](../math.lm2#L745):**
+**Call shape [`lmx_cephes_stdtr`](../math.lm2#L761):**
 
 ```lm2
 math\cephes\stdtr(input_k input_t)
@@ -4356,7 +4356,7 @@ math\cephes\stdtr(input_k input_t)
 
 **C implementation:** [stdtr.c:100 (stdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fstdtr.c&lang=en#line-100)
 
-Source: [lmx_cephes.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L136) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-136) · [LMX adapter: math.lm2:754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-754) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -4379,7 +4379,7 @@ extern double lmx_cephes_stdtri ( int k , double p )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_stdtri`](../math.lm2#L734):**
+**Call shape [`lmx_cephes_stdtri`](../math.lm2#L750):**
 
 ```lm2
 math\cephes\stdtri(input_k input_p)
@@ -4387,7 +4387,7 @@ math\cephes\stdtri(input_k input_p)
 
 **C implementation:** [stdtr.c:187 (stdtri)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fstdtr.c&lang=en#line-187)
 
-Source: [lmx_cephes.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L137) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-137) · [LMX adapter: math.lm2:743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-743) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -4410,7 +4410,7 @@ extern double lmx_cephes_struve ( double v , double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_struve`](../math.lm2#L233):**
+**Call shape [`lmx_cephes_struve`](../math.lm2#L238):**
 
 ```lm2
 math\cephes\struve(input_v input_x)
@@ -4430,7 +4430,7 @@ The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
 **C implementation:** [struve.c:217 (struve)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=en#line-217)
 
-Source: [lmx_cephes.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L138) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-138) · [LMX adapter: math.lm2:225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-225) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -4452,7 +4452,7 @@ extern double lmx_cephes_tan ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_tan`](../math.lm2#L458):**
+**Call shape [`lmx_cephes_tan`](../math.lm2#L463):**
 
 ```lm2
 math\cephes\tan(input_x)
@@ -4460,7 +4460,7 @@ math\cephes\tan(input_x)
 
 **C implementation:** [tan.c:199 (tan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftan.c&lang=en#line-199)
 
-Source: [lmx_cephes.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L139) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-139) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: tan (related C operation)](https://devdocs.io/c/numeric/math/tan) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -4482,7 +4482,7 @@ extern double lmx_cephes_tandg ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_tandg`](../math.lm2#L463):**
+**Call shape [`lmx_cephes_tandg`](../math.lm2#L468):**
 
 ```lm2
 math\cephes\tandg(input_x)
@@ -4505,7 +4505,7 @@ The tangent of 45° is 1, so the rise is 3 m.
 
 **C implementation:** [tandg.c:163 (tandg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftandg.c&lang=en#line-163)
 
-Source: [lmx_cephes.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L140) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-140) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -4527,7 +4527,7 @@ extern double lmx_cephes_tanh ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_tanh`](../math.lm2#L468):**
+**Call shape [`lmx_cephes_tanh`](../math.lm2#L473):**
 
 ```lm2
 math\cephes\tanh(input_x)
@@ -4535,7 +4535,7 @@ math\cephes\tanh(input_x)
 
 **C implementation:** [tanh.c:107 (tanh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftanh.c&lang=en#line-107)
 
-Source: [lmx_cephes.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L141) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-141) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -4561,7 +4561,7 @@ extern double lmx_cephes_threef0 ( double a , double b , double c , double x , d
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_threef0`](../math.lm2#L589):**
+**Call shape [`lmx_cephes_threef0`](../math.lm2#L600):**
 
 ```lm2
 math\cephes\threef0(input_a input_b input_c input_x input_err)
@@ -4569,7 +4569,7 @@ math\cephes\threef0(input_a input_b input_c input_x input_err)
 
 **C implementation:** [struve.c:129 (threef0)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=en#line-129)
 
-Source: [lmx_cephes.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L142) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-142) · [LMX adapter: math.lm2:572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-572) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -4591,7 +4591,7 @@ extern double lmx_cephes_y0 ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_y0`](../math.lm2#L473):**
+**Call shape [`lmx_cephes_y0`](../math.lm2#L478):**
 
 ```lm2
 math\cephes\y0(input_x)
@@ -4599,7 +4599,7 @@ math\cephes\y0(input_x)
 
 **C implementation:** [j0.c:518 (y0)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj0.c&lang=en#line-518)
 
-Source: [lmx_cephes.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L143) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-143) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -4621,7 +4621,7 @@ extern double lmx_cephes_y1 ( double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_y1`](../math.lm2#L478):**
+**Call shape [`lmx_cephes_y1`](../math.lm2#L483):**
 
 ```lm2
 math\cephes\y1(input_x)
@@ -4629,7 +4629,7 @@ math\cephes\y1(input_x)
 
 **C implementation:** [j1.c:490 (y1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj1.c&lang=en#line-490)
 
-Source: [lmx_cephes.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L144) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-144) · [LMX adapter: math.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-248) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -4652,7 +4652,7 @@ extern double lmx_cephes_yn ( int n , double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_yn`](../math.lm2#L806):**
+**Call shape [`lmx_cephes_yn`](../math.lm2#L822):**
 
 ```lm2
 math\cephes\yn(input_n input_x)
@@ -4660,7 +4660,7 @@ math\cephes\yn(input_n input_x)
 
 **C implementation:** [yn.c:65 (yn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fyn.c&lang=en#line-65)
 
-Source: [lmx_cephes.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L145) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-145) · [LMX adapter: math.lm2:809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-809) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
@@ -4683,7 +4683,7 @@ extern double lmx_cephes_yv ( double v , double x )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_cephes_yv`](../math.lm2#L239):**
+**Call shape [`lmx_cephes_yv`](../math.lm2#L244):**
 
 ```lm2
 math\cephes\yv(input_v input_x)
@@ -4691,6 +4691,6 @@ math\cephes\yv(input_v input_x)
 
 **C implementation:** [struve.c:280 (yv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=en#line-280)
 
-Source: [lmx_cephes.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L146) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Source: [lmx_cephes.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-146) · [LMX adapter: math.lm2:225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-225) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)

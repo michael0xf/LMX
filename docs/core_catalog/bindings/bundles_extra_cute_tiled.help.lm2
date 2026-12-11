@@ -77,10 +77,10 @@ C99Help_bundles_extra_cute_tiled:
             []char: sha256 "9e050b42d5f9c929d5834d2eee7907156d511a142bdd0d77b2dfee094902b733"
         local002:
             []char: file "document.lm2"
-            int: line 66642
+            int: line 66694
             []char: role "Source of this example and its expected behavior; not the LMX test entry."
             []char: note "Authoritative grouped scalar adapter DATA and method body, including the scalar return type."
-            []char: sha256 "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+            []char: sha256 "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         upstream000:
             []char: url "https://github.com/RandyGaul/cute_headers/tree/476d688d8cdcaf1c3890a106a6421849a29ed988"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

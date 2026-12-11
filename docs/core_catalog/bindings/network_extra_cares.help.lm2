@@ -49,15 +49,15 @@ C99Help_network_extra_cares:
             []char: meaning "Writable buffer at least sizeof(struct in_addr), with alignment appropriate for the admitted IPv4 address representation."
     ---
     Contracts:
-        ObserveAddressByte0 :: (int: input0; const_char_ptr: input1; @: input2; int: nativeResult; return: uint8_t)
-        ObserveAddressByte1 :: (int: input0; const_char_ptr: input1; @: input2; int: nativeResult; return: uint8_t)
-        ObserveAddressByte2 :: (int: input0; const_char_ptr: input1; @: input2; int: nativeResult; return: uint8_t)
-        ObserveAddressByte3 :: (int: input0; const_char_ptr: input1; @: input2; int: nativeResult; return: uint8_t)
+        ObserveAddressByte0 :: (int: input0; const: @char: input1; @: input2; int: nativeResult; return: uint8_t)
+        ObserveAddressByte1 :: (int: input0; const: @char: input1; @: input2; int: nativeResult; return: uint8_t)
+        ObserveAddressByte2 :: (int: input0; const: @char: input1; @: input2; int: nativeResult; return: uint8_t)
+        ObserveAddressByte3 :: (int: input0; const: @char: input1; @: input2; int: nativeResult; return: uint8_t)
     ---
     Examples:
         usage:
             int: af
-            const_char_ptr: src
+            const: @char: src
             @: dst
             return: int
             run:
@@ -92,7 +92,7 @@ C99Help_network_extra_cares:
             []char: expected "1"
         behavior:
             int: af
-            const_char_ptr: src
+            const: @char: src
             @: dst
             @C99Help_network_extra_cares\Contracts\ObserveAddressByte0: observeAddressByte0
             @C99Help_network_extra_cares\Contracts\ObserveAddressByte1: observeAddressByte1
@@ -106,7 +106,7 @@ C99Help_network_extra_cares:
                 @C99Help_network_extra_cares\Contracts\ObserveAddressByte2: savedAddressByte2 observeAddressByte2
                 @C99Help_network_extra_cares\Contracts\ObserveAddressByte3: savedAddressByte3 observeAddressByte3
                 int: input00_00 af
-                const_char_ptr: input00_01 src
+                const: @char: input00_01 src
                 @: input00_02 dst
                 int: actual00 C99Help_network_extra_cares\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (1)

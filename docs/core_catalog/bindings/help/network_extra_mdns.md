@@ -9,7 +9,7 @@ A DNS message stores the high byte first. Read hexadecimal bytes `12 34`.
 
 ```lm2
 DnsNumber:
-    const_void_ptr: bytes
+    const: @: bytes
     return: uint16_t
     run:
         return: net\discovery\mdns\mdns_ntohs(bytes)
@@ -50,9 +50,9 @@ Send a variable multicast mDNS announcement (as an unsolicited answer) with vari
 | `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
 | `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
 | `answer` | `mdns_record_t` | Primary DNS answer record, carrying its name, type and type-specific record data. † |
-| `authority` | `@const_mdns_record_t` | Array of DNS records included in the authority section. † |
+| `authority` | `const: @mdns_record_t` | Array of DNS records included in the authority section. † |
 | `authority_count` | `size_t` | Number of entries in `authority`. † |
-| `additional` | `@const_mdns_record_t` | Array of supplemental DNS records included in the additional section. † |
+| `additional` | `const: @mdns_record_t` | Array of supplemental DNS records included in the additional section. † |
 | `additional_count` | `size_t` | Number of entries in `additional`. † |
 
 **LMX result type:** `int`.
@@ -63,17 +63,17 @@ static inline int mdns_announce_multicast ( int sock , void * buffer , size_t ca
 
 **Native result:** `int`.
 
-**Call shape [`mdns_announce_multicast`](../net.lm2#L4875):**
+**Call shape [`mdns_announce_multicast`](../net.lm2#L4914):**
 
 ```lm2
 net\discovery\mdns\mdns_announce_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
 ```
 
-**Implementation in header:** [mdns.h:1485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1485)
+**Implementation in header:** [mdns.h:1485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1485) · [LMX adapter: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4891)
 
-Source: [mdns.h:287](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L287) · [mdns.h:291](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L291) · [mdns.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L287)
+Source: [mdns.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-287) · [LMX adapter: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4891) · [mdns.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-291) · [LMX adapter: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4891) · [mdns.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-287) · [LMX adapter: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4891)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_announce_multicast](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L291)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:291 (mdns: mdns_announce_multicast)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-291) · [LMX adapter: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4891)
 
 
 <a id="method-capi_ec2f65bceca4d6f8"></a>
@@ -87,7 +87,7 @@ Source: [mdns.h:287](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 | `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
 | `data` | `@` | Current destination cursor within the DNS packet where the next encoded field is written. † |
 | `record_type` | `mdns_record_type_t` | DNS resource-record type of the question or answer. † |
-| `name` | `const_char_ptr` | DNS service/host name to encode in the question or record. † |
+| `name` | `const: @char` | DNS service/host name to encode in the question or record. † |
 | `name_length` | `size_t` | Length or extent of the data referenced by `name`. † |
 | `string_table` | `@mdns_string_table_t` | DNS name-compression table recording prior label offsets within the packet. † |
 
@@ -99,17 +99,17 @@ static inline void * mdns_answer_add_question_unicast ( void * buffer , size_t c
 
 **Native result:** `void *`.
 
-**Call shape [`mdns_answer_add_question_unicast`](../net.lm2#L5060):**
+**Call shape [`mdns_answer_add_question_unicast`](../net.lm2#L5116):**
 
 ```lm2
 net\discovery\mdns\mdns_answer_add_question_unicast(input_buffer input_capacity input_data input_record_type input_name input_name_length input_string_table)
 ```
 
-**Implementation in header:** [mdns.h:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1195)
+**Implementation in header:** [mdns.h:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1195) · [LMX adapter: net.lm2:5097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5097)
 
-Source: [mdns.h:1195](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1195)
+Source: [mdns.h:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1195) · [LMX adapter: net.lm2:5097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5097)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_answer_add_question_unicast](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1195)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:1195 (mdns: mdns_answer_add_question_unicast)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1195) · [LMX adapter: net.lm2:5097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5097)
 
 
 <a id="method-capi_efea4498a780a29f"></a>
@@ -133,17 +133,17 @@ static inline void * mdns_answer_add_record ( void * buffer , size_t capacity , 
 
 **Native result:** `void *`.
 
-**Call shape [`mdns_answer_add_record`](../net.lm2#L5029):**
+**Call shape [`mdns_answer_add_record`](../net.lm2#L5081):**
 
 ```lm2
 net\discovery\mdns\mdns_answer_add_record(input_buffer input_capacity input_data input_record input_string_table)
 ```
 
-**Implementation in header:** [mdns.h:1229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1229)
+**Implementation in header:** [mdns.h:1229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1229) · [LMX adapter: net.lm2:5066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5066)
 
-Source: [mdns.h:1229](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1229)
+Source: [mdns.h:1229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1229) · [LMX adapter: net.lm2:5066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5066)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_answer_add_record](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1229)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:1229 (mdns: mdns_answer_add_record)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1229) · [LMX adapter: net.lm2:5066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5066)
 
 
 <a id="method-capi_b05b0d71f487e44f"></a>
@@ -167,17 +167,17 @@ static inline void * mdns_answer_add_record_header ( void * buffer , size_t capa
 
 **Native result:** `void *`.
 
-**Call shape [`mdns_answer_add_record_header`](../net.lm2#L5038):**
+**Call shape [`mdns_answer_add_record_header`](../net.lm2#L5092):**
 
 ```lm2
 net\discovery\mdns\mdns_answer_add_record_header(input_buffer input_capacity input_data input_record input_string_table)
 ```
 
-**Implementation in header:** [mdns.h:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1212)
+**Implementation in header:** [mdns.h:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1212) · [LMX adapter: net.lm2:5066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5066)
 
-Source: [mdns.h:1212](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1212)
+Source: [mdns.h:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1212) · [LMX adapter: net.lm2:5066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5066)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_answer_add_record_header](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1212)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:1212 (mdns: mdns_answer_add_record_header)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1212) · [LMX adapter: net.lm2:5066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5066)
 
 
 <a id="method-capi_d7ade5cc4a9564e6"></a>
@@ -190,7 +190,7 @@ Source: [mdns.h:1212](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7b
 | `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
 | `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
 | `data` | `@` | Current destination cursor within the DNS packet where the next encoded field is written. † |
-| `records` | `@const_mdns_record_t` | Source array of DNS resource-record descriptors. † |
+| `records` | `const: @mdns_record_t` | Source array of DNS resource-record descriptors. † |
 | `record_count` | `size_t` | Number of resource-record descriptors in the supplied array. † |
 | `rclass` | `uint16_t` | DNS record class and any mDNS class flag bits used by the packet. † |
 | `ttl` | `uint32_t` | Record time to live in seconds; a goodbye record uses an expired lifetime. † |
@@ -204,17 +204,17 @@ static inline void * mdns_answer_add_txt_record ( void * buffer , size_t capacit
 
 **Native result:** `void *`.
 
-**Call shape [`mdns_answer_add_txt_record`](../net.lm2#L5084):**
+**Call shape [`mdns_answer_add_txt_record`](../net.lm2#L5142):**
 
 ```lm2
 net\discovery\mdns\mdns_answer_add_txt_record(input_buffer input_capacity input_data input_records input_record_count input_rclass input_ttl input_string_table)
 ```
 
-**Implementation in header:** [mdns.h:1299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1299)
+**Implementation in header:** [mdns.h:1299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1299) · [LMX adapter: net.lm2:5121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5121)
 
-Source: [mdns.h:1299](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1299)
+Source: [mdns.h:1299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1299) · [LMX adapter: net.lm2:5121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5121)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_answer_add_txt_record](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1299)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:1299 (mdns: mdns_answer_add_txt_record)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1299) · [LMX adapter: net.lm2:5121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5121)
 
 
 <a id="method-capi_bc5da6d05ca907af"></a>
@@ -224,7 +224,7 @@ Source: [mdns.h:1299](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `records` | `@const_mdns_record_t` | Source array of DNS resource-record descriptors. † |
+| `records` | `const: @mdns_record_t` | Source array of DNS resource-record descriptors. † |
 | `record_count` | `size_t` | Number of resource-record descriptors in the supplied array. † |
 
 **LMX result type:** `uint16_t`.
@@ -235,7 +235,7 @@ static inline uint16_t mdns_answer_get_record_count ( const mdns_record_t * reco
 
 **Native result:** `uint16_t`.
 
-**Call shape [`mdns_answer_get_record_count`](../net.lm2#L5134):**
+**Call shape [`mdns_answer_get_record_count`](../net.lm2#L5192):**
 
 ```lm2
 net\discovery\mdns\mdns_answer_get_record_count(input_records input_record_count)
@@ -253,11 +253,11 @@ int: atLeast16 measured >= 16
 
 The test is false for 15 and true for 16. The measured value remains available.
 
-**Implementation in header:** [mdns.h:1349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1349)
+**Implementation in header:** [mdns.h:1349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1349) · [LMX adapter: net.lm2:5185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5185)
 
-Source: [mdns.h:1349](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1349)
+Source: [mdns.h:1349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1349) · [LMX adapter: net.lm2:5185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5185)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_answer_get_record_count](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1349)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:1349 (mdns: mdns_answer_get_record_count)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1349) · [LMX adapter: net.lm2:5185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5185)
 
 
 <a id="method-capi_0ab316597d6a7642"></a>
@@ -271,9 +271,9 @@ Source: [mdns.h:1349](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7b
 | `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
 | `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
 | `answer` | `mdns_record_t` | Primary DNS answer record, carrying its name, type and type-specific record data. † |
-| `authority` | `@const_mdns_record_t` | Array of DNS records included in the authority section. † |
+| `authority` | `const: @mdns_record_t` | Array of DNS records included in the authority section. † |
 | `authority_count` | `size_t` | Number of entries in `authority`. † |
-| `additional` | `@const_mdns_record_t` | Array of supplemental DNS records included in the additional section. † |
+| `additional` | `const: @mdns_record_t` | Array of supplemental DNS records included in the additional section. † |
 | `additional_count` | `size_t` | Number of entries in `additional`. † |
 | `rclass` | `uint16_t` | DNS record class and any mDNS class flag bits used by the packet. † |
 | `ttl` | `uint32_t` | Record time to live in seconds; a goodbye record uses an expired lifetime. † |
@@ -286,17 +286,17 @@ static inline int mdns_answer_multicast_rclass_ttl ( int sock , void * buffer , 
 
 **Native result:** `int`.
 
-**Call shape [`mdns_answer_multicast_rclass_ttl`](../net.lm2#L4848):**
+**Call shape [`mdns_answer_multicast_rclass_ttl`](../net.lm2#L4886):**
 
 ```lm2
 net\discovery\mdns\mdns_answer_multicast_rclass_ttl(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count input_rclass input_ttl)
 ```
 
-**Implementation in header:** [mdns.h:1427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1427)
+**Implementation in header:** [mdns.h:1427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1427) · [LMX adapter: net.lm2:4862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4862)
 
-Source: [mdns.h:1427](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1427)
+Source: [mdns.h:1427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1427) · [LMX adapter: net.lm2:4862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4862)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_answer_multicast_rclass_ttl](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1427)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:1427 (mdns: mdns_answer_multicast_rclass_ttl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1427) · [LMX adapter: net.lm2:4862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4862)
 
 
 <a id="method-capi_da7693767397058a"></a>
@@ -322,17 +322,17 @@ static inline size_t mdns_discovery_recv ( int sock , void * buffer , size_t cap
 
 **Native result:** `size_t`.
 
-**Call shape [`mdns_discovery_recv`](../net.lm2#L4784):**
+**Call shape [`mdns_discovery_recv`](../net.lm2#L4817):**
 
 ```lm2
 net\discovery\mdns\mdns_discovery_recv(input_sock input_buffer input_capacity input_callback input_user_data)
 ```
 
-**Implementation in header:** [mdns.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-879)
+**Implementation in header:** [mdns.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-879) · [LMX adapter: net.lm2:4799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4799)
 
-Source: [mdns.h:228](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L228) · [mdns.h:232](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L232) · [mdns.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L228)
+Source: [mdns.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-228) · [LMX adapter: net.lm2:4799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4799) · [mdns.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-232) · [LMX adapter: net.lm2:4799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4799) · [mdns.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-228) · [LMX adapter: net.lm2:4799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4799)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_discovery_recv](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L232)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:232 (mdns: mdns_discovery_recv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-232) · [LMX adapter: net.lm2:4799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4799)
 
 
 <a id="method-capi_1a17c528ee5ca7a0"></a>
@@ -354,7 +354,7 @@ static inline int mdns_discovery_send ( int sock )
 
 **Native result:** `int`.
 
-**Call shape [`mdns_discovery_send`](../net.lm2#L4379):**
+**Call shape [`mdns_discovery_send`](../net.lm2#L4380):**
 
 ```lm2
 net\discovery\mdns\mdns_discovery_send(input_sock)
@@ -372,11 +372,11 @@ int: matches observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
-**Implementation in header:** [mdns.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-874)
+**Implementation in header:** [mdns.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-874) · [LMX adapter: net.lm2:4373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4373)
 
-Source: [mdns.h:223](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L223) · [mdns.h:226](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L226) · [mdns.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L223)
+Source: [mdns.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-223) · [LMX adapter: net.lm2:4373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4373) · [mdns.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-226) · [LMX adapter: net.lm2:4373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4373) · [mdns.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-223) · [LMX adapter: net.lm2:4373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4373)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_discovery_send](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L226)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:226 (mdns: mdns_discovery_send)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-226) · [LMX adapter: net.lm2:4373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4373)
 
 
 <a id="method-capi_2c56395c37e49ceb"></a>
@@ -386,7 +386,7 @@ Source: [mdns.h:223](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rawdata` | `const_void_ptr` | Raw DNS packet bytes containing the encoded label sequence. † |
+| `rawdata` | `const: @` | Raw DNS packet bytes containing the encoded label sequence. † |
 | `size` | `size_t` | Available length of the encoded DNS packet in bytes. † |
 | `offset` | `size_t` | Byte position within the supplied packet/name; pointer forms are advanced as encoded content is consumed. † |
 
@@ -398,17 +398,17 @@ static inline mdns_string_pair_t mdns_get_next_substring ( const void * rawdata 
 
 **Native result:** `mdns_string_pair_t`.
 
-**Call shape [`mdns_get_next_substring`](../net.lm2#L4564):**
+**Call shape [`mdns_get_next_substring`](../net.lm2#L4581):**
 
 ```lm2
 net\discovery\mdns\mdns_get_next_substring(input_rawdata input_size input_offset)
 ```
 
-**Implementation in header:** [mdns.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-529)
+**Implementation in header:** [mdns.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-529) · [LMX adapter: net.lm2:4571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4571)
 
-Source: [mdns.h:529](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L529)
+Source: [mdns.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-529) · [LMX adapter: net.lm2:4571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4571)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_get_next_substring](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L529)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:529 (mdns: mdns_get_next_substring)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-529) · [LMX adapter: net.lm2:4571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4571)
 
 
 <a id="method-capi_7d9b2d5a0eda1c06"></a>
@@ -424,9 +424,9 @@ Send a variable multicast mDNS announcement. Use this on service end for removin
 | `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
 | `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
 | `answer` | `mdns_record_t` | Primary DNS answer record, carrying its name, type and type-specific record data. † |
-| `authority` | `@const_mdns_record_t` | Array of DNS records included in the authority section. † |
+| `authority` | `const: @mdns_record_t` | Array of DNS records included in the authority section. † |
 | `authority_count` | `size_t` | Number of entries in `authority`. † |
-| `additional` | `@const_mdns_record_t` | Array of supplemental DNS records included in the additional section. † |
+| `additional` | `const: @mdns_record_t` | Array of supplemental DNS records included in the additional section. † |
 | `additional_count` | `size_t` | Number of entries in `additional`. † |
 
 **LMX result type:** `int`.
@@ -437,17 +437,17 @@ static inline int mdns_goodbye_multicast ( int sock , void * buffer , size_t cap
 
 **Native result:** `int`.
 
-**Call shape [`mdns_goodbye_multicast`](../net.lm2#L4889):**
+**Call shape [`mdns_goodbye_multicast`](../net.lm2#L4929):**
 
 ```lm2
 net\discovery\mdns\mdns_goodbye_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
 ```
 
-**Implementation in header:** [mdns.h:1494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1494)
+**Implementation in header:** [mdns.h:1494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1494) · [LMX adapter: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4891)
 
-Source: [mdns.h:295](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L295) · [mdns.h:298](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L298) · [mdns.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L295)
+Source: [mdns.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-295) · [LMX adapter: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4891) · [mdns.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-298) · [LMX adapter: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4891) · [mdns.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-295) · [LMX adapter: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4891)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_goodbye_multicast](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L298)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:298 (mdns: mdns_goodbye_multicast)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-298) · [LMX adapter: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4891)
 
 
 <a id="method-capi_bc9e0d8a3104f2cc"></a>
@@ -468,17 +468,17 @@ static inline void * mdns_htonl ( void * data , uint32_t val )
 
 **Native result:** `void *`.
 
-**Call shape [`mdns_htonl`](../net.lm2#L5122):**
+**Call shape [`mdns_htonl`](../net.lm2#L5180):**
 
 ```lm2
 net\discovery\mdns\mdns_htonl(input_data input_val)
 ```
 
-**Implementation in header:** [mdns.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-380)
+**Implementation in header:** [mdns.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-380) · [LMX adapter: net.lm2:5173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5173)
 
-Source: [mdns.h:380](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L380)
+Source: [mdns.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-380) · [LMX adapter: net.lm2:5173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5173)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_htonl](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L380)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:380 (mdns: mdns_htonl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-380) · [LMX adapter: net.lm2:5173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5173)
 
 
 <a id="method-capi_d424090b5ccc1ee0"></a>
@@ -499,17 +499,17 @@ static inline void * mdns_htons ( void * data , uint16_t val )
 
 **Native result:** `void *`.
 
-**Call shape [`mdns_htons`](../net.lm2#L5110):**
+**Call shape [`mdns_htons`](../net.lm2#L5168):**
 
 ```lm2
 net\discovery\mdns\mdns_htons(input_data input_val)
 ```
 
-**Implementation in header:** [mdns.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-373)
+**Implementation in header:** [mdns.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-373) · [LMX adapter: net.lm2:5161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5161)
 
-Source: [mdns.h:373](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L373)
+Source: [mdns.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-373) · [LMX adapter: net.lm2:5161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5161)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_htons](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L373)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:373 (mdns: mdns_htons)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-373) · [LMX adapter: net.lm2:5161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5161)
 
 
 <a id="method-capi_86bb8d8fb1a9f919"></a>
@@ -529,7 +529,7 @@ static inline int mdns_is_string_ref ( uint8_t val )
 
 **Native result:** `int`.
 
-**Call shape [`mdns_is_string_ref`](../net.lm2#L5233):**
+**Call shape [`mdns_is_string_ref`](../net.lm2#L5308):**
 
 ```lm2
 net\discovery\mdns\mdns_is_string_ref(input_val)
@@ -549,11 +549,11 @@ if: flag
 
 After this call the count is 1 for true and 0 for false.
 
-**Implementation in header:** [mdns.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-524)
+**Implementation in header:** [mdns.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-524) · [LMX adapter: net.lm2:5303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5303)
 
-Source: [mdns.h:524](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L524)
+Source: [mdns.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-524) · [LMX adapter: net.lm2:5303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5303)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_is_string_ref](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L524)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:524 (mdns: mdns_is_string_ref)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-524) · [LMX adapter: net.lm2:5303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5303)
 
 
 <a id="method-capi_ea92f8e9c5dd89c4"></a>
@@ -564,7 +564,7 @@ Source: [mdns.h:524](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
-| `buffer` | `const_void_ptr` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `buffer` | `const: @` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
 | `size` | `size_t` | Available length of the encoded DNS packet in bytes. † |
 
 **LMX result type:** `int`.
@@ -575,17 +575,17 @@ static inline int mdns_multicast_send ( int sock , const void * buffer , size_t 
 
 **Native result:** `int`.
 
-**Call shape [`mdns_multicast_send`](../net.lm2#L4679):**
+**Call shape [`mdns_multicast_send`](../net.lm2#L4707):**
 
 ```lm2
 net\discovery\mdns\mdns_multicast_send(input_sock input_buffer input_size)
 ```
 
-**Implementation in header:** [mdns.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-819)
+**Implementation in header:** [mdns.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-819) · [LMX adapter: net.lm2:4697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4697)
 
-Source: [mdns.h:819](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L819)
+Source: [mdns.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-819) · [LMX adapter: net.lm2:4697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4697)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_multicast_send](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L819)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:819 (mdns: mdns_multicast_send)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-819) · [LMX adapter: net.lm2:4697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4697)
 
 
 <a id="method-capi_5571ffa97b189815"></a>
@@ -598,7 +598,7 @@ Send a multicast mDNS query on the given socket for the given service names. The
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
-| `query` | `@const_mdns_query_t` | Array of DNS questions, each giving a record type and name. † |
+| `query` | `const: @mdns_query_t` | Array of DNS questions, each giving a record type and name. † |
 | `count` | `size_t` | Number of DNS questions in the query array. † |
 | `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
 | `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
@@ -612,7 +612,7 @@ static inline int mdns_multiquery_send ( int sock , const mdns_query_t * query ,
 
 **Native result:** `int`.
 
-**Call shape [`mdns_multiquery_send`](../net.lm2#L4929):**
+**Call shape [`mdns_multiquery_send`](../net.lm2#L4971):**
 
 ```lm2
 net\discovery\mdns\mdns_multiquery_send(input_sock input_query input_count input_buffer input_capacity input_query_id)
@@ -629,11 +629,11 @@ Returns the used query ID, or <0 if error.
 
 </details>
 
-**Implementation in header:** [mdns.h:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1074)
+**Implementation in header:** [mdns.h:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1074) · [LMX adapter: net.lm2:4951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4951)
 
-Source: [mdns.h:245](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L245) · [mdns.h:254](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L254) · [mdns.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L245)
+Source: [mdns.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-245) · [LMX adapter: net.lm2:4951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4951) · [mdns.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-254) · [LMX adapter: net.lm2:4951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4951) · [mdns.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-245) · [LMX adapter: net.lm2:4951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4951)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_multiquery_send](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L254)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:254 (mdns: mdns_multiquery_send)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-254) · [LMX adapter: net.lm2:4951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4951)
 
 
 <a id="method-capi_378426872175fead"></a>
@@ -643,7 +643,7 @@ Source: [mdns.h:245](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_void_ptr` | Source address of an integer encoded in network byte order. † |
+| `data` | `const: @` | Source address of an integer encoded in network byte order. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -653,17 +653,17 @@ static inline uint32_t mdns_ntohl ( const void * data )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`mdns_ntohl`](../net.lm2#L4367):**
+**Call shape [`mdns_ntohl`](../net.lm2#L4368):**
 
 ```lm2
 net\discovery\mdns\mdns_ntohl(input_data)
 ```
 
-**Implementation in header:** [mdns.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-366)
+**Implementation in header:** [mdns.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-366) · [LMX adapter: net.lm2:4363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4363)
 
-Source: [mdns.h:366](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L366)
+Source: [mdns.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-366) · [LMX adapter: net.lm2:4363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4363)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_ntohl](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L366)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:366 (mdns: mdns_ntohl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-366) · [LMX adapter: net.lm2:4363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4363)
 
 
 <a id="method-capi_37a84d2fbf02d1ca"></a>
@@ -675,7 +675,7 @@ Implementations
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_void_ptr` | Source address of an integer encoded in network byte order. † |
+| `data` | `const: @` | Source address of an integer encoded in network byte order. † |
 
 **LMX result type:** `uint16_t`.
 
@@ -685,17 +685,17 @@ static inline uint16_t mdns_ntohs ( const void * data )
 
 **Native result:** `uint16_t`.
 
-**Call shape [`mdns_ntohs`](../net.lm2#L4358):**
+**Call shape [`mdns_ntohs`](../net.lm2#L4359):**
 
 ```lm2
 net\discovery\mdns\mdns_ntohs(input_data)
 ```
 
-**Implementation in header:** [mdns.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-359)
+**Implementation in header:** [mdns.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-359) · [LMX adapter: net.lm2:4353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4353)
 
-Source: [mdns.h:356](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L356) · [mdns.h:359](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L359) · [mdns.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L356)
+Source: [mdns.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-356) · [LMX adapter: net.lm2:4353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4353) · [mdns.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-359) · [LMX adapter: net.lm2:4353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4353) · [mdns.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-356) · [LMX adapter: net.lm2:4353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4353)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_ntohs](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L359)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:359 (mdns: mdns_ntohs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-359) · [LMX adapter: net.lm2:4353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4353)
 
 
 <a id="method-capi_981c2be807c5abac"></a>
@@ -711,9 +711,9 @@ Send a variable multicast mDNS query answer to any question with variable number
 | `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
 | `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
 | `answer` | `mdns_record_t` | Primary DNS answer record, carrying its name, type and type-specific record data. † |
-| `authority` | `@const_mdns_record_t` | Array of DNS records included in the authority section. † |
+| `authority` | `const: @mdns_record_t` | Array of DNS records included in the authority section. † |
 | `authority_count` | `size_t` | Number of entries in `authority`. † |
-| `additional` | `@const_mdns_record_t` | Array of supplemental DNS records included in the additional section. † |
+| `additional` | `const: @mdns_record_t` | Array of supplemental DNS records included in the additional section. † |
 | `additional_count` | `size_t` | Number of entries in `additional`. † |
 
 **LMX result type:** `int`.
@@ -724,17 +724,17 @@ static inline int mdns_query_answer_multicast ( int sock , void * buffer , size_
 
 **Native result:** `int`.
 
-**Call shape [`mdns_query_answer_multicast`](../net.lm2#L4905):**
+**Call shape [`mdns_query_answer_multicast`](../net.lm2#L4946):**
 
 ```lm2
 net\discovery\mdns\mdns_query_answer_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
 ```
 
-**Implementation in header:** [mdns.h:1476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1476)
+**Implementation in header:** [mdns.h:1476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1476) · [LMX adapter: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4891)
 
-Source: [mdns.h:278](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L278) · [mdns.h:283](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L283) · [mdns.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L278)
+Source: [mdns.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-278) · [LMX adapter: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4891) · [mdns.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-283) · [LMX adapter: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4891) · [mdns.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-278) · [LMX adapter: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4891)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_query_answer_multicast](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L283)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:283 (mdns: mdns_query_answer_multicast)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-283) · [LMX adapter: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4891)
 
 
 <a id="method-capi_2cc0bd03e586fe76"></a>
@@ -747,18 +747,18 @@ Send a variable unicast mDNS query answer to any question with variable number o
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
-| `address` | `const_void_ptr` | Destination socket address for the unicast DNS packet. † |
+| `address` | `const: @` | Destination socket address for the unicast DNS packet. † |
 | `address_size` | `size_t` | Length or extent of the data referenced by `address`. † |
 | `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
 | `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
 | `query_id` | `uint16_t` | DNS query transaction identifier used in outgoing packets or to select matching replies. † |
 | `record_type` | `mdns_record_type_t` | DNS resource-record type of the question or answer. † |
-| `name` | `const_char_ptr` | DNS service/host name to encode in the question or record. † |
+| `name` | `const: @char` | DNS service/host name to encode in the question or record. † |
 | `name_length` | `size_t` | Length or extent of the data referenced by `name`. † |
 | `answer` | `mdns_record_t` | Primary DNS answer record, carrying its name, type and type-specific record data. † |
-| `authority` | `@const_mdns_record_t` | Array of DNS records included in the authority section. † |
+| `authority` | `const: @mdns_record_t` | Array of DNS records included in the authority section. † |
 | `authority_count` | `size_t` | Number of entries in `authority`. † |
-| `additional` | `@const_mdns_record_t` | Array of supplemental DNS records included in the additional section. † |
+| `additional` | `const: @mdns_record_t` | Array of supplemental DNS records included in the additional section. † |
 | `additional_count` | `size_t` | Number of entries in `additional`. † |
 
 **LMX result type:** `int`.
@@ -769,17 +769,17 @@ static inline int mdns_query_answer_unicast ( int sock , const void * address , 
 
 **Native result:** `int`.
 
-**Call shape [`mdns_query_answer_unicast`](../net.lm2#L4737):**
+**Call shape [`mdns_query_answer_unicast`](../net.lm2#L4767):**
 
 ```lm2
 net\discovery\mdns\mdns_query_answer_unicast(input_sock input_address input_address_size input_buffer input_capacity input_query_id input_record_type input_name input_name_length input_answer input_authority input_authority_count input_additional input_additional_count)
 ```
 
-**Implementation in header:** [mdns.h:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1363)
+**Implementation in header:** [mdns.h:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1363) · [LMX adapter: net.lm2:4731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4731)
 
-Source: [mdns.h:266](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L266) · [mdns.h:272](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L272) · [mdns.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L266)
+Source: [mdns.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-266) · [LMX adapter: net.lm2:4731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4731) · [mdns.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-272) · [LMX adapter: net.lm2:4731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4731) · [mdns.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-266) · [LMX adapter: net.lm2:4731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4731)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_query_answer_unicast](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L272)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:272 (mdns: mdns_query_answer_unicast)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-272) · [LMX adapter: net.lm2:4731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4731)
 
 
 <a id="method-capi_72f6900ad2547067"></a>
@@ -806,17 +806,17 @@ static inline size_t mdns_query_recv ( int sock , void * buffer , size_t capacit
 
 **Native result:** `size_t`.
 
-**Call shape [`mdns_query_recv`](../net.lm2#L4820):**
+**Call shape [`mdns_query_recv`](../net.lm2#L4857):**
 
 ```lm2
 net\discovery\mdns\mdns_query_recv(input_sock input_buffer input_capacity input_callback input_user_data input_query_id)
 ```
 
-**Implementation in header:** [mdns.h:1128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1128)
+**Implementation in header:** [mdns.h:1128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1128) · [LMX adapter: net.lm2:4836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4836)
 
-Source: [mdns.h:257](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L257) · [mdns.h:263](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L263) · [mdns.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L257)
+Source: [mdns.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-257) · [LMX adapter: net.lm2:4836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4836) · [mdns.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-263) · [LMX adapter: net.lm2:4836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4836) · [mdns.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-257) · [LMX adapter: net.lm2:4836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4836)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_query_recv](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L263)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:263 (mdns: mdns_query_recv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-263) · [LMX adapter: net.lm2:4836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4836)
 
 
 <a id="method-capi_780cb7c04ca944dc"></a>
@@ -830,7 +830,7 @@ Send a multicast mDNS query on the given socket for the given service name. The 
 |---|---|---|
 | `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
 | `type` | `mdns_record_type_t` | DNS resource-record type to request. † |
-| `name` | `const_char_ptr` | DNS service/host name to encode in the question or record. † |
+| `name` | `const: @char` | DNS service/host name to encode in the question or record. † |
 | `length` | `size_t` | Length of the supplied DNS name/text in bytes. † |
 | `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
 | `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
@@ -844,17 +844,17 @@ static inline int mdns_query_send ( int sock , mdns_record_type_t type , const c
 
 **Native result:** `int`.
 
-**Call shape [`mdns_query_send`](../net.lm2#L4763):**
+**Call shape [`mdns_query_send`](../net.lm2#L4794):**
 
 ```lm2
 net\discovery\mdns\mdns_query_send(input_sock input_type input_name input_length input_buffer input_capacity input_query_id)
 ```
 
-**Implementation in header:** [mdns.h:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1064)
+**Implementation in header:** [mdns.h:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1064) · [LMX adapter: net.lm2:4772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4772)
 
-Source: [mdns.h:235](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L235) · [mdns.h:242](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L242) · [mdns.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L235)
+Source: [mdns.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-235) · [LMX adapter: net.lm2:4772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4772) · [mdns.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-242) · [LMX adapter: net.lm2:4772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4772) · [mdns.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-235) · [LMX adapter: net.lm2:4772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4772)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_query_send](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L242)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:242 (mdns: mdns_query_send)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-242) · [LMX adapter: net.lm2:4772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4772)
 
 
 <a id="method-capi_a74f2a5478d19ca2"></a>
@@ -866,7 +866,7 @@ Parse an A record, returns the IPv4 address in the record
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_void_ptr` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `buffer` | `const: @` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
 | `size` | `size_t` | Available length of the encoded DNS packet in bytes. † |
 | `offset` | `size_t` | Byte position within the supplied packet/name; pointer forms are advanced as encoded content is consumed. † |
 | `length` | `size_t` | Byte length of the record data at the supplied packet offset. † |
@@ -880,7 +880,7 @@ static inline struct sockaddr_in * mdns_record_parse_a ( const void * buffer , s
 
 **Native result:** `struct sockaddr_in *`.
 
-**Call shape [`mdns_record_parse_a`](../net.lm2#L4646):**
+**Call shape [`mdns_record_parse_a`](../net.lm2#L4671):**
 
 ```lm2
 net\discovery\mdns\mdns_record_parse_a(input_buffer input_size input_offset input_length input_addr)
@@ -898,11 +898,11 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
-**Implementation in header:** [mdns.h:1536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1536)
+**Implementation in header:** [mdns.h:1536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1536) · [LMX adapter: net.lm2:4655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4655)
 
-Source: [mdns.h:314](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L314) · [mdns.h:316](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L316) · [mdns.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L314)
+Source: [mdns.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-314) · [LMX adapter: net.lm2:4655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4655) · [mdns.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-316) · [LMX adapter: net.lm2:4655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4655) · [mdns.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-314) · [LMX adapter: net.lm2:4655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4655)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_record_parse_a](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L316)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:316 (mdns: mdns_record_parse_a)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-316) · [LMX adapter: net.lm2:4655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4655)
 
 
 <a id="method-capi_200d23e2526dfe95"></a>
@@ -914,7 +914,7 @@ Parse an AAAA record, returns the IPv6 address in the record
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_void_ptr` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `buffer` | `const: @` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
 | `size` | `size_t` | Available length of the encoded DNS packet in bytes. † |
 | `offset` | `size_t` | Byte position within the supplied packet/name; pointer forms are advanced as encoded content is consumed. † |
 | `length` | `size_t` | Byte length of the record data at the supplied packet offset. † |
@@ -928,17 +928,17 @@ static inline struct sockaddr_in6 * mdns_record_parse_aaaa ( const void * buffer
 
 **Native result:** `struct sockaddr_in6 *`.
 
-**Call shape [`mdns_record_parse_aaaa`](../net.lm2#L4665):**
+**Call shape [`mdns_record_parse_aaaa`](../net.lm2#L4692):**
 
 ```lm2
 net\discovery\mdns\mdns_record_parse_aaaa(input_buffer input_size input_offset input_length input_addr)
 ```
 
-**Implementation in header:** [mdns.h:1549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1549)
+**Implementation in header:** [mdns.h:1549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1549) · [LMX adapter: net.lm2:4676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4676)
 
-Source: [mdns.h:319](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L319) · [mdns.h:321](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L321) · [mdns.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L319)
+Source: [mdns.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-319) · [LMX adapter: net.lm2:4676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4676) · [mdns.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-321) · [LMX adapter: net.lm2:4676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4676) · [mdns.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-319) · [LMX adapter: net.lm2:4676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4676)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_record_parse_aaaa](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L321)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:321 (mdns: mdns_record_parse_aaaa)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-321) · [LMX adapter: net.lm2:4676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4676)
 
 
 <a id="method-capi_f136557c653d82f0"></a>
@@ -950,7 +950,7 @@ Parse records functions
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_void_ptr` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `buffer` | `const: @` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
 | `size` | `size_t` | Available length of the encoded DNS packet in bytes. † |
 | `offset` | `size_t` | Byte position within the supplied packet/name; pointer forms are advanced as encoded content is consumed. † |
 | `length` | `size_t` | Byte length of the record data at the supplied packet offset. † |
@@ -965,7 +965,7 @@ static inline mdns_string_t mdns_record_parse_ptr ( const void * buffer , size_t
 
 **Native result:** `mdns_string_t`.
 
-**Call shape [`mdns_record_parse_ptr`](../net.lm2#L4605):**
+**Call shape [`mdns_record_parse_ptr`](../net.lm2#L4626):**
 
 ```lm2
 net\discovery\mdns\mdns_record_parse_ptr(input_buffer input_size input_offset input_length input_strbuffer input_capacity)
@@ -978,11 +978,11 @@ Parse a PTR record, returns the name in the record
 
 </details>
 
-**Implementation in header:** [mdns.h:1504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1504)
+**Implementation in header:** [mdns.h:1504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1504) · [LMX adapter: net.lm2:4608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4608)
 
-Source: [mdns.h:302](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L302) · [mdns.h:306](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L306) · [mdns.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L302)
+Source: [mdns.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-302) · [LMX adapter: net.lm2:4608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4608) · [mdns.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-306) · [LMX adapter: net.lm2:4608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4608) · [mdns.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-302) · [LMX adapter: net.lm2:4608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4608)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_record_parse_ptr](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L306)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:306 (mdns: mdns_record_parse_ptr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-306) · [LMX adapter: net.lm2:4608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4608)
 
 
 <a id="method-capi_3863965362d81c3a"></a>
@@ -994,7 +994,7 @@ Parse a SRV record, returns the priority, weight, port and name in the record
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_void_ptr` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `buffer` | `const: @` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
 | `size` | `size_t` | Available length of the encoded DNS packet in bytes. † |
 | `offset` | `size_t` | Byte position within the supplied packet/name; pointer forms are advanced as encoded content is consumed. † |
 | `length` | `size_t` | Byte length of the record data at the supplied packet offset. † |
@@ -1009,17 +1009,17 @@ static inline mdns_record_srv_t mdns_record_parse_srv ( const void * buffer , si
 
 **Native result:** `mdns_record_srv_t`.
 
-**Call shape [`mdns_record_parse_srv`](../net.lm2#L4585):**
+**Call shape [`mdns_record_parse_srv`](../net.lm2#L4604):**
 
 ```lm2
 net\discovery\mdns\mdns_record_parse_srv(input_buffer input_size input_offset input_length input_strbuffer input_capacity)
 ```
 
-**Implementation in header:** [mdns.h:1514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1514)
+**Implementation in header:** [mdns.h:1514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1514) · [LMX adapter: net.lm2:4586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4586)
 
-Source: [mdns.h:309](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L309) · [mdns.h:311](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L311) · [mdns.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L309)
+Source: [mdns.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-309) · [LMX adapter: net.lm2:4586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4586) · [mdns.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-311) · [LMX adapter: net.lm2:4586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4586) · [mdns.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-309) · [LMX adapter: net.lm2:4586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4586)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_record_parse_srv](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L311)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:311 (mdns: mdns_record_parse_srv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-311) · [LMX adapter: net.lm2:4586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4586)
 
 
 <a id="method-capi_d68661b4cf425fb7"></a>
@@ -1031,7 +1031,7 @@ Parse a TXT record, returns the number of key=value records parsed and stores th
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_void_ptr` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `buffer` | `const: @` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
 | `size` | `size_t` | Available length of the encoded DNS packet in bytes. † |
 | `offset` | `size_t` | Byte position within the supplied packet/name; pointer forms are advanced as encoded content is consumed. † |
 | `length` | `size_t` | Byte length of the record data at the supplied packet offset. † |
@@ -1046,17 +1046,17 @@ static inline size_t mdns_record_parse_txt ( const void * buffer , size_t size ,
 
 **Native result:** `size_t`.
 
-**Call shape [`mdns_record_parse_txt`](../net.lm2#L4627):**
+**Call shape [`mdns_record_parse_txt`](../net.lm2#L4650):**
 
 ```lm2
 net\discovery\mdns\mdns_record_parse_txt(input_buffer input_size input_offset input_length input_records input_capacity)
 ```
 
-**Implementation in header:** [mdns.h:1562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1562)
+**Implementation in header:** [mdns.h:1562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1562) · [LMX adapter: net.lm2:4631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4631)
 
-Source: [mdns.h:324](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L324) · [mdns.h:327](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L327) · [mdns.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L324)
+Source: [mdns.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-324) · [LMX adapter: net.lm2:4631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4631) · [mdns.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-327) · [LMX adapter: net.lm2:4631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4631) · [mdns.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-324) · [LMX adapter: net.lm2:4631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4631)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_record_parse_txt](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L327)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:327 (mdns: mdns_record_parse_txt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-327) · [LMX adapter: net.lm2:4631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4631)
 
 
 <a id="method-capi_bc34ebced1b41a21"></a>
@@ -1076,17 +1076,17 @@ static inline void mdns_record_update_rclass_ttl ( mdns_record_t * record , uint
 
 **Native result:** `void`.
 
-**Call shape [`mdns_record_update_rclass_ttl`](../net.lm2#L5147):**
+**Call shape [`mdns_record_update_rclass_ttl`](../net.lm2#L5205):**
 
 ```lm2
 net\discovery\mdns\mdns_record_update_rclass_ttl(input_record input_rclass input_ttl)
 ```
 
-**Implementation in header:** [mdns.h:1287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1287)
+**Implementation in header:** [mdns.h:1287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1287) · [LMX adapter: net.lm2:5197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5197)
 
-Source: [mdns.h:1287](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1287)
+Source: [mdns.h:1287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1287) · [LMX adapter: net.lm2:5197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5197)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_record_update_rclass_ttl](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1287)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:1287 (mdns: mdns_record_update_rclass_ttl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1287) · [LMX adapter: net.lm2:5197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5197)
 
 
 <a id="method-capi_899e7ffb87dd17c0"></a>
@@ -1097,9 +1097,9 @@ Source: [mdns.h:1287](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
-| `from` | `@const_struct_sockaddr` | Sender socket address supplied to callbacks for this received DNS packet. † |
+| `from` | `const: @struct_sockaddr` | Sender socket address supplied to callbacks for this received DNS packet. † |
 | `addrlen` | `size_t` | Size of the sender socket-address structure in bytes. † |
-| `buffer` | `const_void_ptr` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `buffer` | `const: @` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
 | `size` | `size_t` | Available length of the encoded DNS packet in bytes. † |
 | `offset` | `@size_t` | Byte position within the supplied packet/name; pointer forms are advanced as encoded content is consumed. † |
 | `type` | `mdns_entry_type_t` | DNS packet section whose entries are being parsed: question, answer, authority or additional. † |
@@ -1116,17 +1116,17 @@ static inline size_t mdns_records_parse ( int sock , const struct sockaddr * fro
 
 **Native result:** `size_t`.
 
-**Call shape [`mdns_records_parse`](../net.lm2#L4991):**
+**Call shape [`mdns_records_parse`](../net.lm2#L5039):**
 
 ```lm2
 net\discovery\mdns\mdns_records_parse(input_sock input_from input_addrlen input_buffer input_size input_offset input_type input_query_id input_records input_callback input_user_data)
 ```
 
-**Implementation in header:** [mdns.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-776)
+**Implementation in header:** [mdns.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-776) · [LMX adapter: net.lm2:5010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5010)
 
-Source: [mdns.h:776](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L776)
+Source: [mdns.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-776) · [LMX adapter: net.lm2:5010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5010)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_records_parse](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L776)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:776 (mdns: mdns_records_parse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-776) · [LMX adapter: net.lm2:5010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5010)
 
 
 <a id="method-capi_3fddaf01b5767298"></a>
@@ -1146,7 +1146,7 @@ static inline void mdns_socket_close ( int sock )
 
 **Native result:** `void`.
 
-**Call shape [`mdns_socket_close`](../net.lm2#L4388):**
+**Call shape [`mdns_socket_close`](../net.lm2#L4389):**
 
 ```lm2
 net\discovery\mdns\mdns_socket_close(input_sock)
@@ -1165,11 +1165,11 @@ if: releasePending
 
 The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `mdns_socket_close`.
 
-**Implementation in header:** [mdns.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-515)
+**Implementation in header:** [mdns.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-515) · [LMX adapter: net.lm2:4384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4384)
 
-Source: [mdns.h:211](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L211) · [mdns.h:213](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L213) · [mdns.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L211)
+Source: [mdns.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-211) · [LMX adapter: net.lm2:4384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4384) · [mdns.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-213) · [LMX adapter: net.lm2:4384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4384) · [mdns.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-211) · [LMX adapter: net.lm2:4384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4384)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_socket_close](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L213)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:213 (mdns: mdns_socket_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-213) · [LMX adapter: net.lm2:4384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4384)
 
 
 <a id="method-capi_46072de6decf85ed"></a>
@@ -1195,17 +1195,17 @@ static inline size_t mdns_socket_listen ( int sock , void * buffer , size_t capa
 
 **Native result:** `size_t`.
 
-**Call shape [`mdns_socket_listen`](../net.lm2#L4796):**
+**Call shape [`mdns_socket_listen`](../net.lm2#L4831):**
 
 ```lm2
 net\discovery\mdns\mdns_socket_listen(input_sock input_buffer input_capacity input_callback input_user_data)
 ```
 
-**Implementation in header:** [mdns.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-983)
+**Implementation in header:** [mdns.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-983) · [LMX adapter: net.lm2:4799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4799)
 
-Source: [mdns.h:215](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L215) · [mdns.h:220](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L220) · [mdns.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L215)
+Source: [mdns.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-215) · [LMX adapter: net.lm2:4799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4799) · [mdns.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-220) · [LMX adapter: net.lm2:4799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4799) · [mdns.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-215) · [LMX adapter: net.lm2:4799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4799)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_socket_listen](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L220)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:220 (mdns: mdns_socket_listen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-220) · [LMX adapter: net.lm2:4799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4799)
 
 
 <a id="method-capi_1f6234831ce23796"></a>
@@ -1217,7 +1217,7 @@ mDNS/DNS-SD public API
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `saddr` | `@const_struct_sockaddr_in` | Local IPv4/IPv6 socket address selecting the interface/address for multicast DNS. † |
+| `saddr` | `const: @struct_sockaddr_in` | Local IPv4/IPv6 socket address selecting the interface/address for multicast DNS. † |
 
 **LMX result type:** `int`.
 
@@ -1227,7 +1227,7 @@ static inline int mdns_socket_open_ipv4 ( const struct sockaddr_in * saddr )
 
 **Native result:** `int`.
 
-**Call shape [`mdns_socket_open_ipv4`](../net.lm2#L5189):**
+**Call shape [`mdns_socket_open_ipv4`](../net.lm2#L5253):**
 
 ```lm2
 net\discovery\mdns\mdns_socket_open_ipv4(input_saddr)
@@ -1244,11 +1244,11 @@ and queries, you must set MDNS_PORT as port.
 
 </details>
 
-**Implementation in header:** [mdns.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-387)
+**Implementation in header:** [mdns.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-387) · [LMX adapter: net.lm2:5246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5246)
 
-Source: [mdns.h:177](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L177) · [mdns.h:185](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L185) · [mdns.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L177)
+Source: [mdns.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-177) · [LMX adapter: net.lm2:5246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5246) · [mdns.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-185) · [LMX adapter: net.lm2:5246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5246) · [mdns.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-177) · [LMX adapter: net.lm2:5246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5246)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_socket_open_ipv4](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L185)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:185 (mdns: mdns_socket_open_ipv4)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-185) · [LMX adapter: net.lm2:5246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5246)
 
 
 <a id="method-capi_8717cb23910b640f"></a>
@@ -1260,7 +1260,7 @@ Open and setup a IPv6 socket for mDNS/DNS-SD. To bind the socket to a specific i
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `saddr` | `@const_struct_sockaddr_in6` | Local IPv4/IPv6 socket address selecting the interface/address for multicast DNS. † |
+| `saddr` | `const: @struct_sockaddr_in6` | Local IPv4/IPv6 socket address selecting the interface/address for multicast DNS. † |
 
 **LMX result type:** `int`.
 
@@ -1270,17 +1270,17 @@ static inline int mdns_socket_open_ipv6 ( const struct sockaddr_in6 * saddr )
 
 **Native result:** `int`.
 
-**Call shape [`mdns_socket_open_ipv6`](../net.lm2#L5203):**
+**Call shape [`mdns_socket_open_ipv6`](../net.lm2#L5268):**
 
 ```lm2
 net\discovery\mdns\mdns_socket_open_ipv6(input_saddr)
 ```
 
-**Implementation in header:** [mdns.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-451)
+**Implementation in header:** [mdns.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-451) · [LMX adapter: net.lm2:5258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5258)
 
-Source: [mdns.h:195](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L195) · [mdns.h:201](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L201) · [mdns.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L195)
+Source: [mdns.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-195) · [LMX adapter: net.lm2:5258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5258) · [mdns.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-201) · [LMX adapter: net.lm2:5258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5258) · [mdns.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-195) · [LMX adapter: net.lm2:5258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5258)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_socket_open_ipv6](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L201)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:201 (mdns: mdns_socket_open_ipv6)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-201) · [LMX adapter: net.lm2:5258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5258)
 
 
 <a id="method-capi_f95f9e332768de1b"></a>
@@ -1293,7 +1293,7 @@ Setup an already opened IPv4 socket for mDNS/DNS-SD. To bind the socket to a spe
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
-| `saddr` | `@const_struct_sockaddr_in` | Local IPv4/IPv6 socket address selecting the interface/address for multicast DNS. † |
+| `saddr` | `const: @struct_sockaddr_in` | Local IPv4/IPv6 socket address selecting the interface/address for multicast DNS. † |
 
 **LMX result type:** `int`.
 
@@ -1303,7 +1303,7 @@ static inline int mdns_socket_setup_ipv4 ( int sock , const struct sockaddr_in *
 
 **Native result:** `int`.
 
-**Call shape [`mdns_socket_setup_ipv4`](../net.lm2#L4945):**
+**Call shape [`mdns_socket_setup_ipv4`](../net.lm2#L4988):**
 
 ```lm2
 net\discovery\mdns\mdns_socket_setup_ipv4(input_sock input_saddr)
@@ -1321,11 +1321,11 @@ int: matches observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
-**Implementation in header:** [mdns.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-399)
+**Implementation in header:** [mdns.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-399) · [LMX adapter: net.lm2:4976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4976)
 
-Source: [mdns.h:187](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L187) · [mdns.h:193](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L193) · [mdns.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L187)
+Source: [mdns.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-187) · [LMX adapter: net.lm2:4976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4976) · [mdns.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-193) · [LMX adapter: net.lm2:4976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4976) · [mdns.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-187) · [LMX adapter: net.lm2:4976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4976)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_socket_setup_ipv4](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L193)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:193 (mdns: mdns_socket_setup_ipv4)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-193) · [LMX adapter: net.lm2:4976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4976)
 
 
 <a id="method-capi_33d90b6d763b00af"></a>
@@ -1338,7 +1338,7 @@ Setup an already opened IPv6 socket for mDNS/DNS-SD. To bind the socket to a spe
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
-| `saddr` | `@const_struct_sockaddr_in6` | Local IPv4/IPv6 socket address selecting the interface/address for multicast DNS. † |
+| `saddr` | `const: @struct_sockaddr_in6` | Local IPv4/IPv6 socket address selecting the interface/address for multicast DNS. † |
 
 **LMX result type:** `int`.
 
@@ -1348,17 +1348,17 @@ static inline int mdns_socket_setup_ipv6 ( int sock , const struct sockaddr_in6 
 
 **Native result:** `int`.
 
-**Call shape [`mdns_socket_setup_ipv6`](../net.lm2#L4961):**
+**Call shape [`mdns_socket_setup_ipv6`](../net.lm2#L5005):**
 
 ```lm2
 net\discovery\mdns\mdns_socket_setup_ipv6(input_sock input_saddr)
 ```
 
-**Implementation in header:** [mdns.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-463)
+**Implementation in header:** [mdns.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-463) · [LMX adapter: net.lm2:4993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4993)
 
-Source: [mdns.h:203](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L203) · [mdns.h:209](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L209) · [mdns.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L203)
+Source: [mdns.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-203) · [LMX adapter: net.lm2:4993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4993) · [mdns.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-209) · [LMX adapter: net.lm2:4993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4993) · [mdns.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-203) · [LMX adapter: net.lm2:4993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4993)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_socket_setup_ipv6](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L209)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:209 (mdns: mdns_socket_setup_ipv6)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-209) · [LMX adapter: net.lm2:4993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4993)
 
 
 <a id="method-capi_8e59e636acd9c41b"></a>
@@ -1370,10 +1370,10 @@ Compare if two strings are equal. If the strings are equal it returns >0 and the
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer_lhs` | `const_void_ptr` | One of the DNS packets containing the encoded name being compared. † |
+| `buffer_lhs` | `const: @` | One of the DNS packets containing the encoded name being compared. † |
 | `size_lhs` | `size_t` | Available byte size of the corresponding DNS packet. † |
 | `ofs_lhs` | `@size_t` | Position of the corresponding encoded DNS name, advanced while comparing its labels. † |
-| `buffer_rhs` | `const_void_ptr` | One of the DNS packets containing the encoded name being compared. † |
+| `buffer_rhs` | `const: @` | One of the DNS packets containing the encoded name being compared. † |
 | `size_rhs` | `size_t` | Available byte size of the corresponding DNS packet. † |
 | `ofs_rhs` | `@size_t` | Position of the corresponding encoded DNS name, advanced while comparing its labels. † |
 
@@ -1385,17 +1385,17 @@ static inline int mdns_string_equal ( const void * buffer_lhs , size_t size_lhs 
 
 **Native result:** `int`.
 
-**Call shape [`mdns_string_equal`](../net.lm2#L4531):**
+**Call shape [`mdns_string_equal`](../net.lm2#L4545):**
 
 ```lm2
 net\discovery\mdns\mdns_string_equal(input_buffer_lhs input_size_lhs input_ofs_lhs input_buffer_rhs input_size_rhs input_ofs_rhs)
 ```
 
-**Implementation in header:** [mdns.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-583)
+**Implementation in header:** [mdns.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-583) · [LMX adapter: net.lm2:4527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4527)
 
-Source: [mdns.h:341](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L341) · [mdns.h:345](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L345) · [mdns.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L341)
+Source: [mdns.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-341) · [LMX adapter: net.lm2:4527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4527) · [mdns.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-345) · [LMX adapter: net.lm2:4527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4527) · [mdns.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-341) · [LMX adapter: net.lm2:4527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4527)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_string_equal](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L345)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:345 (mdns: mdns_string_equal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-345) · [LMX adapter: net.lm2:4527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4527)
 
 
 <a id="method-capi_642a96e44e5c447d"></a>
@@ -1407,7 +1407,7 @@ Internal functions
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_void_ptr` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `buffer` | `const: @` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
 | `size` | `size_t` | Available length of the encoded DNS packet in bytes. † |
 | `offset` | `@size_t` | Byte position within the supplied packet/name; pointer forms are advanced as encoded content is consumed. † |
 | `str` | `@char` | Character data processed by this text operation. † |
@@ -1421,17 +1421,17 @@ static inline mdns_string_t mdns_string_extract ( const void * buffer , size_t s
 
 **Native result:** `mdns_string_t`.
 
-**Call shape [`mdns_string_extract`](../net.lm2#L4550):**
+**Call shape [`mdns_string_extract`](../net.lm2#L4566):**
 
 ```lm2
 net\discovery\mdns\mdns_string_extract(input_buffer input_size input_offset input_str input_capacity)
 ```
 
-**Implementation in header:** [mdns.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-624)
+**Implementation in header:** [mdns.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-624) · [LMX adapter: net.lm2:4550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4550)
 
-Source: [mdns.h:330](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L330) · [mdns.h:333](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L333) · [mdns.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L330)
+Source: [mdns.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-330) · [LMX adapter: net.lm2:4550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4550) · [mdns.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-333) · [LMX adapter: net.lm2:4550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4550) · [mdns.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-330) · [LMX adapter: net.lm2:4550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4550)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_string_extract](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L333)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:333 (mdns: mdns_string_extract)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-333) · [LMX adapter: net.lm2:4550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4550)
 
 
 <a id="method-capi_884a7667dd951244"></a>
@@ -1441,7 +1441,7 @@ Source: [mdns.h:330](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | Character data processed by this text operation. † |
+| `str` | `const: @char` | Character data processed by this text operation. † |
 | `length` | `size_t` | Length of the supplied DNS name/text in bytes. † |
 | `c` | `char` | Character to find in the supplied DNS-name text. † |
 | `offset` | `size_t` | Byte position within the supplied packet/name; pointer forms are advanced as encoded content is consumed. † |
@@ -1454,17 +1454,17 @@ static inline size_t mdns_string_find ( const char * str , size_t length , char 
 
 **Native result:** `size_t`.
 
-**Call shape [`mdns_string_find`](../net.lm2#L4494):**
+**Call shape [`mdns_string_find`](../net.lm2#L4506):**
 
 ```lm2
 net\discovery\mdns\mdns_string_find(input_str input_length input_c input_offset)
 ```
 
-**Implementation in header:** [mdns.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-720)
+**Implementation in header:** [mdns.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-720) · [LMX adapter: net.lm2:4494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4494)
 
-Source: [mdns.h:339](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L339)
+Source: [mdns.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-339) · [LMX adapter: net.lm2:4494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4494)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_string_find](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L339)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:339 (mdns: mdns_string_find)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-339) · [LMX adapter: net.lm2:4494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4494)
 
 
 <a id="method-capi_b09883d699f0366e"></a>
@@ -1477,7 +1477,7 @@ Source: [mdns.h:339](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 | `buffer` | `@` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
 | `capacity` | `size_t` | Available destination/work-buffer capacity in bytes. † |
 | `data` | `@` | Current destination cursor within the DNS packet where the next encoded field is written. † |
-| `name` | `const_char_ptr` | DNS service/host name to encode in the question or record. † |
+| `name` | `const: @char` | DNS service/host name to encode in the question or record. † |
 | `length` | `size_t` | Length of the supplied DNS name/text in bytes. † |
 | `string_table` | `@mdns_string_table_t` | DNS name-compression table recording prior label offsets within the packet. † |
 
@@ -1489,17 +1489,17 @@ static inline void * mdns_string_make ( void * buffer , size_t capacity , void *
 
 **Native result:** `void *`.
 
-**Call shape [`mdns_string_make`](../net.lm2#L5011):**
+**Call shape [`mdns_string_make`](../net.lm2#L5061):**
 
 ```lm2
 net\discovery\mdns\mdns_string_make(input_buffer input_capacity input_data input_name input_length input_string_table)
 ```
 
-**Implementation in header:** [mdns.h:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-738)
+**Implementation in header:** [mdns.h:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-738) · [LMX adapter: net.lm2:5044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5044)
 
-Source: [mdns.h:349](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L349)
+Source: [mdns.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-349) · [LMX adapter: net.lm2:5044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5044)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_string_make](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L349)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:349 (mdns: mdns_string_make)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-349) · [LMX adapter: net.lm2:5044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5044)
 
 <a id="scenario-more_systems_mdns_name"></a>
 **Pack a domain name into mDNS wire format**
@@ -1550,17 +1550,17 @@ static inline void * mdns_string_make_ref ( void * data , size_t capacity , size
 
 **Native result:** `void *`.
 
-**Call shape [`mdns_string_make_ref`](../net.lm2#L5098):**
+**Call shape [`mdns_string_make_ref`](../net.lm2#L5156):**
 
 ```lm2
 net\discovery\mdns\mdns_string_make_ref(input_data input_capacity input_ref_offset)
 ```
 
-**Implementation in header:** [mdns.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-731)
+**Implementation in header:** [mdns.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-731) · [LMX adapter: net.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5147)
 
-Source: [mdns.h:731](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L731)
+Source: [mdns.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-731) · [LMX adapter: net.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5147)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_string_make_ref](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L731)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:731 (mdns: mdns_string_make_ref)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-731) · [LMX adapter: net.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5147)
 
 
 <a id="method-capi_32f779f0e904eadb"></a>
@@ -1570,7 +1570,7 @@ Source: [mdns.h:731](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const_void_ptr` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `buffer` | `const: @` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
 | `size` | `size_t` | Available length of the encoded DNS packet in bytes. † |
 | `offset` | `@size_t` | Byte position within the supplied packet/name; pointer forms are advanced as encoded content is consumed. † |
 
@@ -1582,17 +1582,17 @@ static inline int mdns_string_skip ( const void * buffer , size_t size , size_t 
 
 **Native result:** `int`.
 
-**Call shape [`mdns_string_skip`](../net.lm2#L4508):**
+**Call shape [`mdns_string_skip`](../net.lm2#L4522):**
 
 ```lm2
 net\discovery\mdns\mdns_string_skip(input_buffer input_size input_offset)
 ```
 
-**Implementation in header:** [mdns.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-563)
+**Implementation in header:** [mdns.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-563) · [LMX adapter: net.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4511)
 
-Source: [mdns.h:336](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L336)
+Source: [mdns.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-336) · [LMX adapter: net.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4511)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_string_skip](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L336)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:336 (mdns: mdns_string_skip)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-336) · [LMX adapter: net.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4511)
 
 
 <a id="method-capi_402df844843cc741"></a>
@@ -1611,17 +1611,17 @@ static inline void mdns_string_table_add ( mdns_string_table_t * string_table , 
 
 **Native result:** `void`.
 
-**Call shape [`mdns_string_table_add`](../net.lm2#L5178):**
+**Call shape [`mdns_string_table_add`](../net.lm2#L5241):**
 
 ```lm2
 net\discovery\mdns\mdns_string_table_add(input_string_table input_offset)
 ```
 
-**Implementation in header:** [mdns.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-706)
+**Implementation in header:** [mdns.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-706) · [LMX adapter: net.lm2:5233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5233)
 
-Source: [mdns.h:706](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L706)
+Source: [mdns.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-706) · [LMX adapter: net.lm2:5233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5233)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_string_table_add](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L706)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:706 (mdns: mdns_string_table_add)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-706) · [LMX adapter: net.lm2:5233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5233)
 
 
 <a id="method-capi_86c71b9670a73bb6"></a>
@@ -1632,9 +1632,9 @@ Source: [mdns.h:706](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 | Name | LMX type | Meaning |
 |---|---|---|
 | `string_table` | `@mdns_string_table_t` | DNS name-compression table recording prior label offsets within the packet. † |
-| `buffer` | `const_void_ptr` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `buffer` | `const: @` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
 | `capacity` | `size_t` | Byte bound of the encoded DNS packet examined while looking for an existing name-compression suffix. † |
-| `str` | `const_char_ptr` | Character data processed by this text operation. † |
+| `str` | `const: @char` | Character data processed by this text operation. † |
 | `first_length` | `size_t` | Length in bytes of the first name component used in the compression-table lookup. † |
 | `total_length` | `size_t` | Total byte length of the name considered for compression-table reuse. † |
 
@@ -1646,17 +1646,17 @@ static inline size_t mdns_string_table_find ( mdns_string_table_t * string_table
 
 **Native result:** `size_t`.
 
-**Call shape [`mdns_string_table_find`](../net.lm2#L5167):**
+**Call shape [`mdns_string_table_find`](../net.lm2#L5228):**
 
 ```lm2
 net\discovery\mdns\mdns_string_table_find(input_string_table input_buffer input_capacity input_str input_first_length input_total_length)
 ```
 
-**Implementation in header:** [mdns.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-662)
+**Implementation in header:** [mdns.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-662) · [LMX adapter: net.lm2:5210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5210)
 
-Source: [mdns.h:353](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L353)
+Source: [mdns.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-353) · [LMX adapter: net.lm2:5210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5210)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_string_table_find](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L353)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:353 (mdns: mdns_string_table_find)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-353) · [LMX adapter: net.lm2:5210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5210)
 
 
 <a id="method-capi_934c8b2d08754182"></a>
@@ -1667,9 +1667,9 @@ Source: [mdns.h:353](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `int` | UDP socket used for multicast DNS queries, responses or packet reception. † |
-| `address` | `const_void_ptr` | Destination socket address for the unicast DNS packet. † |
+| `address` | `const: @` | Destination socket address for the unicast DNS packet. † |
 | `address_size` | `size_t` | Length or extent of the data referenced by `address`. † |
-| `buffer` | `const_void_ptr` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
+| `buffer` | `const: @` | DNS packet buffer used by this operation: encoded input for parsing/sending or working storage for receiving/building the packet. † |
 | `size` | `size_t` | Available length of the encoded DNS packet in bytes. † |
 
 **LMX result type:** `int`.
@@ -1680,14 +1680,14 @@ static inline int mdns_unicast_send ( int sock , const void * address , size_t a
 
 **Native result:** `int`.
 
-**Call shape [`mdns_unicast_send`](../net.lm2#L4697):**
+**Call shape [`mdns_unicast_send`](../net.lm2#L4726):**
 
 ```lm2
 net\discovery\mdns\mdns_unicast_send(input_sock input_address input_address_size input_buffer input_size)
 ```
 
-**Implementation in header:** [mdns.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-810)
+**Implementation in header:** [mdns.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-810) · [LMX adapter: net.lm2:4712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4712)
 
-Source: [mdns.h:810](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L810)
+Source: [mdns.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-810) · [LMX adapter: net.lm2:4712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4712)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [Repository: mdns: mdns_unicast_send](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L810)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: Multicast DNS](https://en.wikipedia.org/wiki/Multicast_DNS) · [C source: mdns.h:810 (mdns: mdns_unicast_send)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-810) · [LMX adapter: net.lm2:4712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4712)

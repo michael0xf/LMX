@@ -52,12 +52,12 @@ C99Help_graphics_tpng:
             []char: meaning "Writable uint32_t initialized to 99."
     ---
     Contracts:
-        ObserveWidth :: (const_uint8_t_ptr: input0; uint32_t: input1; @uint32_t: input2; @uint32_t: input3; @uint8_t: nativeResult; return: uint32_t)
-        ObserveHeight :: (const_uint8_t_ptr: input0; uint32_t: input1; @uint32_t: input2; @uint32_t: input3; @uint8_t: nativeResult; return: uint32_t)
+        ObserveWidth :: (const: @uint8_t: input0; uint32_t: input1; @uint32_t: input2; @uint32_t: input3; @uint8_t: nativeResult; return: uint32_t)
+        ObserveHeight :: (const: @uint8_t: input0; uint32_t: input1; @uint32_t: input2; @uint32_t: input3; @uint8_t: nativeResult; return: uint32_t)
     ---
     Examples:
         usage:
-            const_uint8_t_ptr: rawData
+            const: @uint8_t: rawData
             uint32_t: rawSize
             @uint32_t: w
             @uint32_t: h
@@ -83,7 +83,7 @@ C99Help_graphics_tpng:
             []char: resultType "uint32_t"
             []char: expected "0"
         behavior:
-            const_uint8_t_ptr: rawData
+            const: @uint8_t: rawData
             uint32_t: rawSize
             @uint32_t: w
             @uint32_t: h
@@ -94,7 +94,7 @@ C99Help_graphics_tpng:
                 throws: copy(@observeWidth\throws) copy(@observeHeight\throws)
                 @C99Help_graphics_tpng\Contracts\ObserveWidth: savedWidth observeWidth
                 @C99Help_graphics_tpng\Contracts\ObserveHeight: savedHeight observeHeight
-                const_uint8_t_ptr: input00_00 rawData
+                const: @uint8_t: input00_00 rawData
                 uint32_t: input00_01 rawSize
                 @uint32_t: input00_02 w
                 @uint32_t: input00_03 h

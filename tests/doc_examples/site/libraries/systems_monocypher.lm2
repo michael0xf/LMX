@@ -1,6 +1,6 @@
 SameBlock:
-    const_uint8_t_array_16_parameter: first
-    const_uint8_t_array_16_parameter: second
+    const: @[]uint8_t: first
+    const: @[]uint8_t: second
     return: int
     run:
         int: status crypto\monocypher\crypto_verify16(first second)

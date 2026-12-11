@@ -62,6 +62,15 @@ def source_path(value):
     return path
 
 
+def is_header_source(path):
+    return str(path).lower().endswith((".h", ".h.in", ".h.generic"))
+
+
+def is_viewer_source(path):
+    return (PurePosixPath(path).suffix.lower() in SOURCE_SUFFIXES | {".lmx", ".lm1", ".lm2", ".lm3"}
+            or is_header_source(path))
+
+
 def validate_location(location):
     source_path(location["path"])
     first, last = location.get("line"), location.get("end_line", location.get("line"))
@@ -222,7 +231,7 @@ def viewer_url(location, document_path, language="en"):
     return source_viewer_url(location["path"], location["line"], document_path, language)
 
 
-def render_links(record, language="en", compact=False):
+def render_links(record, language="en", compact=False, *, adapter_link=""):
     if "implementation_locations" not in record:
         return ""
     locations = record["implementation_locations"]
@@ -236,6 +245,10 @@ def render_links(record, language="en", compact=False):
               ("macro", [x for x in locations if x["implementation_kind"] == "c_macro_instantiation"]),
               ("header", [x for x in locations if x["implementation_kind"].startswith("header_")])]
     lines = []
+
+    def with_adapter(link, path):
+        return link + (" · " + adapter_link if adapter_link and is_header_source(path) else "")
+
     for kind, rows in groups:
         if not rows:
             continue
@@ -265,12 +278,12 @@ def render_links(record, language="en", compact=False):
                 label += " (" + original + ")"
             if location["implementation_kind"] == "header_macro":
                 label += " (макрос)" if ru else " (macro)"
-            links.append("[" + label + "](" + viewer_url(location, document, language) + ")")
+            links.append(with_adapter("[" + label + "](" + viewer_url(location, document, language) + ")", path))
             for proof in macro_bodies(location):
                 bodies.setdefault((proof["path"], proof["line"]), proof)
         for (path, line), proof in sorted(bodies.items()):
             label = ("тело макроса: " if ru else "macro body: ") + PurePosixPath(path).name + ":" + str(line)
-            links.append("[" + label + "](" + source_viewer_url(path, line, document, language) + ")")
+            links.append(with_adapter("[" + label + "](" + source_viewer_url(path, line, document, language) + ")", path))
         if len(links) > 4:
             lines.append("<details>\n<summary>" + title + " (" + str(len(links)) + ")</summary>\n\n" +
                          "\n".join("- " + link for link in links) + "\n\n</details>")

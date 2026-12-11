@@ -1,2 +1,2 @@
-const_char_ptr: address net\event\libevent\get_version()
+const: @char: address net\event\libevent\get_version()
 int: hasAddress address != 0

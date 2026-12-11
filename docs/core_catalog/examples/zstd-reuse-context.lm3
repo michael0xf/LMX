@@ -14,7 +14,7 @@ ZstdReuseContext:
         int: failed 0
         int: i 0
         while: i < 2
-            const_char_ptr: message @first[0]
+            @char: message @first[0]
             size_t: messageSize length(first)
             if: i = 1
                 message := @second[0]

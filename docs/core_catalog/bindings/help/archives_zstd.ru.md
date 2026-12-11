@@ -48,8 +48,8 @@ HasZstd16:
 | `dictBuffer` | `@` | Данные словаря кодека Zstandard. † |
 | `dictContentSize` | `size_t` | Длина исходного необработанного содержимого словаря в байтах до добавления энтропийных таблиц. † |
 | `dictBufferCapacity` | `size_t` | Доступная вместимость буфера `dictBuffer`. † |
-| `samplesBuffer` | `const_void_ptr` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
-| `samplesSizes` | `const_size_t_ptr` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
+| `samplesBuffer` | `const: @` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
+| `samplesSizes` | `const: @size_t` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
 | `nbSamples` | `uint` | Количество образцов для обучения словаря сжатия. † |
 
 ```c
@@ -62,9 +62,9 @@ ZDICT_DEPRECATED ( "use ZDICT_finalizeDictionary() instead" ) ZDICTLIB_STATIC_AP
 
 **Реализация C:** [zstd.c:53853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-53853)
 
-Источник: [zdict.h:474](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L474)
+Источник: [zdict.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-474) · [Описание LMX: archives_zstd.lmx:57](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-57)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZDICT_addEntropyTablesFromBuffer](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L474)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zdict.h:474 (zstd: ZDICT_addEntropyTablesFromBuffer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-474) · [Описание LMX: archives_zstd.lmx:57](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-57)
 
 
 <a id="method-capi_b18c051e098d0327"></a>
@@ -78,10 +78,10 @@ ZDICT_DEPRECATED ( "use ZDICT_finalizeDictionary() instead" ) ZDICTLIB_STATIC_AP
 |---|---|---|
 | `dstDictBuffer` | `@` | Буфер для готового словаря Zstandard с заголовком и энтропийными таблицами. † |
 | `maxDictSize` | `size_t` | Максимальное число байтов словаря, помещающихся в dstDictBuffer. † |
-| `dictContent` | `const_void_ptr` | Необработанное содержимое словаря для объединения с обученными энтропийными таблицами. † |
+| `dictContent` | `const: @` | Необработанное содержимое словаря для объединения с обученными энтропийными таблицами. † |
 | `dictContentSize` | `size_t` | Длина или размер данных, на которые ссылается `dictContent`. † |
-| `samplesBuffer` | `const_void_ptr` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
-| `samplesSizes` | `const_size_t_ptr` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
+| `samplesBuffer` | `const: @` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
+| `samplesSizes` | `const: @size_t` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
 | `nbSamples` | `uint` | Количество образцов для обучения словаря сжатия. † |
 | `parameters` | `ZDICT_params_t` | Настройки завершения словаря: уровень сжатия, уровень сообщений и необязательный идентификатор словаря. † |
 
@@ -93,7 +93,7 @@ ZDICTLIB_API size_t ZDICT_finalizeDictionary ( void * dstDictBuffer , size_t max
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_finalizeDictionary`](../archive.lm2#L15706):**
+**Форма вызова [`ZDICT_finalizeDictionary`](../archive.lm2#L15661):**
 
 ```lm2
 archive\zstd\ZDICT_finalizeDictionary(input_dstDictBuffer input_maxDictSize input_dictContent input_dictContentSize input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -116,9 +116,9 @@ dstDictBuffer и dictContent могут перекрываться, и соде�
 
 **Реализация C:** [zstd.c:53586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-53586)
 
-Источник: [zdict.h:227](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L227) · [zdict.h:262](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L262)
+Источник: [zdict.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-227) · [Адаптер LMX: archive.lm2:15637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15637) · [zdict.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-262) · [Адаптер LMX: archive.lm2:15637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15637)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZDICT_finalizeDictionary](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L262)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zdict.h:262 (zstd: ZDICT_finalizeDictionary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-262) · [Адаптер LMX: archive.lm2:15637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15637)
 
 
 <a id="method-capi_6db03808d7ca41c3"></a>
@@ -130,7 +130,7 @@ dstDictBuffer и dictContent могут перекрываться, и соде�
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dictBuffer` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Размер словаря в байтах для анализа, подготовки или оценки ресурсов. † |
 
 **Тип результата LMX:** `size_t`.
@@ -141,7 +141,7 @@ ZDICTLIB_API size_t ZDICT_getDictHeaderSize ( const void * dictBuffer , size_t d
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_getDictHeaderSize`](../archive.lm2#L14214):**
+**Форма вызова [`ZDICT_getDictHeaderSize`](../archive.lm2#L14128):**
 
 ```lm2
 archive\zstd\ZDICT_getDictHeaderSize(input_dictBuffer input_dictSize)
@@ -163,9 +163,9 @@ if: failed = 0
 
 **Реализация C:** [zstd.c:52833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-52833)
 
-Источник: [zdict.h:270](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L270)
+Источник: [zdict.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-270) · [Адаптер LMX: archive.lm2:14120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14120)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZDICT_getDictHeaderSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L270)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zdict.h:270 (zstd: ZDICT_getDictHeaderSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-270) · [Адаптер LMX: archive.lm2:14120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14120)
 
 
 <a id="method-capi_04d3c199196dab74"></a>
@@ -177,7 +177,7 @@ if: failed = 0
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dictBuffer` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Размер словаря в байтах для анализа, подготовки или оценки ресурсов. † |
 
 **Тип результата LMX:** `uint`.
@@ -188,7 +188,7 @@ ZDICTLIB_API unsigned ZDICT_getDictID ( const void * dictBuffer , size_t dictSiz
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`ZDICT_getDictID`](../archive.lm2#L14226):**
+**Форма вызова [`ZDICT_getDictID`](../archive.lm2#L14140):**
 
 ```lm2
 archive\zstd\ZDICT_getDictID(input_dictBuffer input_dictSize)
@@ -196,9 +196,9 @@ archive\zstd\ZDICT_getDictID(input_dictBuffer input_dictSize)
 
 **Реализация C:** [zstd.c:52826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-52826)
 
-Источник: [zdict.h:269](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L269)
+Источник: [zdict.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-269) · [Адаптер LMX: archive.lm2:14132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14132)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZDICT_getDictID](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L269)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zdict.h:269 (zstd: ZDICT_getDictID)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-269) · [Адаптер LMX: archive.lm2:14132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14132)
 
 
 <a id="method-capi_9a6a17c6da99e008"></a>
@@ -210,7 +210,7 @@ archive\zstd\ZDICT_getDictID(input_dictBuffer input_dictSize)
 |---|---|---|
 | `errorCode` | `size_t` | Результат операции библиотеки, который может кодировать ошибку вместо успешного размера. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 ZDICTLIB_API const char * ZDICT_getErrorName ( size_t errorCode )
@@ -218,7 +218,7 @@ ZDICTLIB_API const char * ZDICT_getErrorName ( size_t errorCode )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`ZDICT_getErrorName`](../archive.lm2#L16232):**
+**Форма вызова [`ZDICT_getErrorName`](../archive.lm2#L16189):**
 
 ```lm2
 archive\zstd\ZDICT_getErrorName(input_errorCode)
@@ -226,9 +226,9 @@ archive\zstd\ZDICT_getErrorName(input_errorCode)
 
 **Реализация C:** [zstd.c:52824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-52824)
 
-Источник: [zdict.h:272](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L272)
+Источник: [zdict.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-272) · [Адаптер LMX: archive.lm2:16184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16184)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZDICT_getErrorName](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L272)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zdict.h:272 (zstd: ZDICT_getErrorName)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-272) · [Адаптер LMX: archive.lm2:16184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16184)
 
 
 <a id="method-capi_b3a9cb40516483b6"></a>
@@ -248,7 +248,7 @@ ZDICTLIB_API unsigned ZDICT_isError ( size_t errorCode )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`ZDICT_isError`](../archive.lm2#L16241):**
+**Форма вызова [`ZDICT_isError`](../archive.lm2#L16198):**
 
 ```lm2
 archive\zstd\ZDICT_isError(input_errorCode)
@@ -256,9 +256,9 @@ archive\zstd\ZDICT_isError(input_errorCode)
 
 **Реализация C:** [zstd.c:52822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-52822)
 
-Источник: [zdict.h:271](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L271)
+Источник: [zdict.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-271) · [Адаптер LMX: archive.lm2:16193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16193)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZDICT_isError](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L271)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zdict.h:271 (zstd: ZDICT_isError)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-271) · [Адаптер LMX: archive.lm2:16193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16193)
 
 
 <a id="method-capi_94bd8f06bee54e81"></a>
@@ -272,8 +272,8 @@ archive\zstd\ZDICT_isError(input_errorCode)
 |---|---|---|
 | `dictBuffer` | `@` | Данные словаря кодека Zstandard. † |
 | `dictBufferCapacity` | `size_t` | Доступная вместимость буфера `dictBuffer`. † |
-| `samplesBuffer` | `const_void_ptr` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
-| `samplesSizes` | `const_size_t_ptr` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
+| `samplesBuffer` | `const: @` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
+| `samplesSizes` | `const: @size_t` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
 | `nbSamples` | `uint` | Количество образцов для обучения словаря сжатия. † |
 | `parameters` | `@ZDICT_cover_params_t` | Параметры поиска обучения на входе; принимает параметры выбранного лучшего словаря. † |
 
@@ -285,7 +285,7 @@ ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_cover ( void * dictBuff
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_optimizeTrainFromBuffer_cover`](../archive.lm2#L15590):**
+**Форма вызова [`ZDICT_optimizeTrainFromBuffer_cover`](../archive.lm2#L15536):**
 
 ```lm2
 archive\zstd\ZDICT_optimizeTrainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -303,9 +303,9 @@ archive\zstd\ZDICT_optimizeTrainFromBuffer_cover(input_dictBuffer input_dictBuff
 
 **Реализация C:** [zstd.c:49839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-49839)
 
-Источник: [zdict.h:357](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L357) · [zdict.h:374](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L374)
+Источник: [zdict.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-357) · [Адаптер LMX: archive.lm2:15516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15516) · [zdict.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-374) · [Адаптер LMX: archive.lm2:15516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15516)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZDICT_optimizeTrainFromBuffer_cover](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L374)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zdict.h:374 (zstd: ZDICT_optimizeTrainFromBuffer_cover)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-374) · [Адаптер LMX: archive.lm2:15516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15516)
 
 
 <a id="method-capi_a95b7bf003875787"></a>
@@ -319,8 +319,8 @@ archive\zstd\ZDICT_optimizeTrainFromBuffer_cover(input_dictBuffer input_dictBuff
 |---|---|---|
 | `dictBuffer` | `@` | Данные словаря кодека Zstandard. † |
 | `dictBufferCapacity` | `size_t` | Доступная вместимость буфера `dictBuffer`. † |
-| `samplesBuffer` | `const_void_ptr` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
-| `samplesSizes` | `const_size_t_ptr` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
+| `samplesBuffer` | `const: @` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
+| `samplesSizes` | `const: @size_t` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
 | `nbSamples` | `uint` | Количество образцов для обучения словаря сжатия. † |
 | `parameters` | `@ZDICT_fastCover_params_t` | Параметры поиска обучения на входе; принимает параметры выбранного лучшего словаря. † |
 
@@ -332,7 +332,7 @@ ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_fastCover ( void * dict
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_optimizeTrainFromBuffer_fastCover`](../archive.lm2#L15614):**
+**Форма вызова [`ZDICT_optimizeTrainFromBuffer_fastCover`](../archive.lm2#L15562):**
 
 ```lm2
 archive\zstd\ZDICT_optimizeTrainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -351,9 +351,9 @@ archive\zstd\ZDICT_optimizeTrainFromBuffer_fastCover(input_dictBuffer input_dict
 
 **Реализация C:** [zstd.c:52573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-52573)
 
-Источник: [zdict.h:400](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L400) · [zdict.h:418](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L418)
+Источник: [zdict.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-400) · [Адаптер LMX: archive.lm2:15541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15541) · [zdict.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-418) · [Адаптер LMX: archive.lm2:15541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15541)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZDICT_optimizeTrainFromBuffer_fastCover](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L418)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zdict.h:418 (zstd: ZDICT_optimizeTrainFromBuffer_fastCover)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-418) · [Адаптер LMX: archive.lm2:15541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15541)
 
 
 <a id="method-capi_6b3f975322b406cf"></a>
@@ -367,8 +367,8 @@ archive\zstd\ZDICT_optimizeTrainFromBuffer_fastCover(input_dictBuffer input_dict
 |---|---|---|
 | `dictBuffer` | `@` | Данные словаря кодека Zstandard. † |
 | `dictBufferCapacity` | `size_t` | Доступная вместимость буфера `dictBuffer`. † |
-| `samplesBuffer` | `const_void_ptr` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
-| `samplesSizes` | `const_size_t_ptr` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
+| `samplesBuffer` | `const: @` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
+| `samplesSizes` | `const: @size_t` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
 | `nbSamples` | `uint` | Количество образцов для обучения словаря сжатия. † |
 
 **Тип результата LMX:** `size_t`.
@@ -379,7 +379,7 @@ ZDICTLIB_API size_t ZDICT_trainFromBuffer ( void * dictBuffer , size_t dictBuffe
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_trainFromBuffer`](../archive.lm2#L15497):**
+**Форма вызова [`ZDICT_trainFromBuffer`](../archive.lm2#L15435):**
 
 ```lm2
 archive\zstd\ZDICT_trainFromBuffer(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples)
@@ -387,9 +387,9 @@ archive\zstd\ZDICT_trainFromBuffer(input_dictBuffer input_dictBufferCapacity inp
 
 **Реализация C:** [zstd.c:53835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-53835)
 
-Источник: [zdict.h:190](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L190) · [zdict.h:210](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L210)
+Источник: [zdict.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-190) · [Адаптер LMX: archive.lm2:15417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15417) · [zdict.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-210) · [Адаптер LMX: archive.lm2:15417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15417)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZDICT_trainFromBuffer](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L210)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zdict.h:210 (zstd: ZDICT_trainFromBuffer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-210) · [Адаптер LMX: archive.lm2:15417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15417)
 
 
 <a id="method-capi_ea0c70926df0a9f3"></a>
@@ -403,8 +403,8 @@ archive\zstd\ZDICT_trainFromBuffer(input_dictBuffer input_dictBufferCapacity inp
 |---|---|---|
 | `dictBuffer` | `@` | Данные словаря кодека Zstandard. † |
 | `dictBufferCapacity` | `size_t` | Доступная вместимость буфера `dictBuffer`. † |
-| `samplesBuffer` | `const_void_ptr` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
-| `samplesSizes` | `const_size_t_ptr` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
+| `samplesBuffer` | `const: @` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
+| `samplesSizes` | `const: @size_t` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
 | `nbSamples` | `uint` | Количество образцов для обучения словаря сжатия. † |
 | `parameters` | `ZDICT_cover_params_t` | Настройки выбранного алгоритма обучения словаря, включая поиск/сегментацию и параметры завершения словаря. † |
 
@@ -416,7 +416,7 @@ ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_cover ( void * dictBuffer , siz
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_trainFromBuffer_cover`](../archive.lm2#L15520):**
+**Форма вызова [`ZDICT_trainFromBuffer_cover`](../archive.lm2#L15460):**
 
 ```lm2
 archive\zstd\ZDICT_trainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -424,9 +424,9 @@ archive\zstd\ZDICT_trainFromBuffer_cover(input_dictBuffer input_dictBufferCapaci
 
 **Реализация C:** [zstd.c:49452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-49452)
 
-Источник: [zdict.h:338](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L338) · [zdict.h:352](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L352)
+Источник: [zdict.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-338) · [Адаптер LMX: archive.lm2:15440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15440) · [zdict.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-352) · [Адаптер LMX: archive.lm2:15440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15440)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZDICT_trainFromBuffer_cover](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L352)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zdict.h:352 (zstd: ZDICT_trainFromBuffer_cover)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-352) · [Адаптер LMX: archive.lm2:15440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15440)
 
 
 <a id="method-capi_adcd988bc86cb263"></a>
@@ -440,8 +440,8 @@ archive\zstd\ZDICT_trainFromBuffer_cover(input_dictBuffer input_dictBufferCapaci
 |---|---|---|
 | `dictBuffer` | `@` | Данные словаря кодека Zstandard. † |
 | `dictBufferCapacity` | `size_t` | Доступная вместимость буфера `dictBuffer`. † |
-| `samplesBuffer` | `const_void_ptr` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
-| `samplesSizes` | `const_size_t_ptr` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
+| `samplesBuffer` | `const: @` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
+| `samplesSizes` | `const: @size_t` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
 | `nbSamples` | `uint` | Количество образцов для обучения словаря сжатия. † |
 | `parameters` | `ZDICT_fastCover_params_t` | Настройки выбранного алгоритма обучения словаря, включая поиск/сегментацию и параметры завершения словаря. † |
 
@@ -453,7 +453,7 @@ ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_fastCover ( void * dictBuffer ,
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_trainFromBuffer_fastCover`](../archive.lm2#L15543):**
+**Форма вызова [`ZDICT_trainFromBuffer_fastCover`](../archive.lm2#L15485):**
 
 ```lm2
 archive\zstd\ZDICT_trainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -461,9 +461,9 @@ archive\zstd\ZDICT_trainFromBuffer_fastCover(input_dictBuffer input_dictBufferCa
 
 **Реализация C:** [zstd.c:52505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-52505)
 
-Источник: [zdict.h:379](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L379) · [zdict.h:395](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L395)
+Источник: [zdict.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-379) · [Адаптер LMX: archive.lm2:15465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15465) · [zdict.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-395) · [Адаптер LMX: archive.lm2:15465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15465)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZDICT_trainFromBuffer_fastCover](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L395)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zdict.h:395 (zstd: ZDICT_trainFromBuffer_fastCover)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-395) · [Адаптер LMX: archive.lm2:15465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15465)
 
 
 <a id="method-capi_6252951d0241d27c"></a>
@@ -477,8 +477,8 @@ archive\zstd\ZDICT_trainFromBuffer_fastCover(input_dictBuffer input_dictBufferCa
 |---|---|---|
 | `dictBuffer` | `@` | Данные словаря кодека Zstandard. † |
 | `dictBufferCapacity` | `size_t` | Доступная вместимость буфера `dictBuffer`. † |
-| `samplesBuffer` | `const_void_ptr` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
-| `samplesSizes` | `const_size_t_ptr` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
+| `samplesBuffer` | `const: @` | Объединённые обучающие образцы для построения содержимого словаря или энтропийных таблиц. † |
+| `samplesSizes` | `const: @size_t` | Массив длин отдельных обучающих образцов в байтах в порядке samplesBuffer. † |
 | `nbSamples` | `uint` | Количество образцов для обучения словаря сжатия. † |
 | `parameters` | `ZDICT_legacy_params_t` | Настройки выбранного алгоритма обучения словаря, включая поиск/сегментацию и параметры завершения словаря. † |
 
@@ -490,7 +490,7 @@ ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_legacy ( void * dictBuffer , si
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZDICT_trainFromBuffer_legacy`](../archive.lm2#L15567):**
+**Форма вызова [`ZDICT_trainFromBuffer_legacy`](../archive.lm2#L15511):**
 
 ```lm2
 archive\zstd\ZDICT_trainFromBuffer_legacy(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -498,9 +498,9 @@ archive\zstd\ZDICT_trainFromBuffer_legacy(input_dictBuffer input_dictBufferCapac
 
 **Реализация C:** [zstd.c:53812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-53812)
 
-Источник: [zdict.h:428](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L428) · [zdict.h:443](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L443)
+Источник: [zdict.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-428) · [Адаптер LMX: archive.lm2:15490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15490) · [zdict.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-443) · [Адаптер LMX: archive.lm2:15490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15490)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZDICT_trainFromBuffer_legacy](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L443)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zdict.h:443 (zstd: ZDICT_trainFromBuffer_legacy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=ru#line-443) · [Адаптер LMX: archive.lm2:15490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15490)
 
 
 <a id="method-capi_ded0f917ca2b318a"></a>
@@ -512,7 +512,7 @@ archive\zstd\ZDICT_trainFromBuffer_legacy(input_dictBuffer input_dictBufferCapac
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `@const_ZSTD_CCtx_params` | Настройки сжатия Zstandard, передаваемые операции. † |
+| `params` | `const: @ZSTD_CCtx_params` | Настройки сжатия Zstandard, передаваемые операции. † |
 | `param` | `ZSTD_cParameter` | Значение ZSTD_cParameter, выбирающее параметр сжатия для изменения, чтения или проверки границ. † |
 | `value` | `@int` | Принимает текущее значение настройки, выбранной param. † |
 
@@ -524,7 +524,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_getParameter ( const ZSTD_CCtx_params 
 
 **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_CCtxParams_getParameter`](../archive.lm2#L15804):**
+**Форма вызова [`ZSTD_CCtxParams_getParameter`](../archive.lm2#L15759):**
 
 ```lm2
 archive\zstd\CCtxParams_getParameter(input_params input_param input_value)
@@ -532,9 +532,9 @@ archive\zstd\CCtxParams_getParameter(input_params input_param input_value)
 
 **Реализация C:** [zstd.c:24611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24611)
 
-Источник: [zstd.h:2484](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2484) · [zstd.h:2489](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2489)
+Источник: [zstd.h:2484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2484) · [Адаптер LMX: archive.lm2:15747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15747) · [zstd.h:2489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2489) · [Адаптер LMX: archive.lm2:15747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15747)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CCtxParams_getParameter](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2489)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2489 (zstd: ZSTD_CCtxParams_getParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2489) · [Адаптер LMX: archive.lm2:15747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15747)
 
 
 <a id="method-capi_801eefdd93e7c15b"></a>
@@ -557,7 +557,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_init ( ZSTD_CCtx_params * cctxParams ,
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtxParams_init`](../archive.lm2#L14692):**
+**Форма вызова [`ZSTD_CCtxParams_init`](../archive.lm2#L14618):**
 
 ```lm2
 archive\zstd\CCtxParams_init(input_cctxParams input_compressionLevel)
@@ -565,9 +565,9 @@ archive\zstd\CCtxParams_init(input_cctxParams input_compressionLevel)
 
 **Реализация C:** [zstd.c:23941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23941)
 
-Источник: [zstd.h:2462](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2462) · [zstd.h:2466](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2466)
+Источник: [zstd.h:2462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2462) · [Адаптер LMX: archive.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14609) · [zstd.h:2466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2466) · [Адаптер LMX: archive.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14609)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CCtxParams_init](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2466)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2466 (zstd: ZSTD_CCtxParams_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2466) · [Адаптер LMX: archive.lm2:14609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14609)
 
 
 <a id="method-capi_69505a85fb6391d9"></a>
@@ -607,7 +607,7 @@ Example:
 
 Подключите расширенный интерфейс Zstandard. Метод создаёт набор параметров, проверяет код состояния и освобождает набор. Сами данные при этом не сжимаются.
 
-**Форма вызова [`ZSTD_CCtxParams_init_advanced`](../archive.lm2#L14678):**
+**Форма вызова [`ZSTD_CCtxParams_init_advanced`](../archive.lm2#L14604):**
 
 ```lm2
 archive\zstd\CCtxParams_init_advanced(input_cctxParams input_params)
@@ -622,9 +622,9 @@ archive\zstd\CCtxParams_init_advanced(input_cctxParams input_params)
 
 **Реализация C:** [zstd.c:23978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23978)
 
-Источник: [zstd.c:23978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L23978) · [zstd.h:2468](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2468) · [zstd.h:2438](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2438) · [zstd.h:2472](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2472)
+Источник: [zstd.c:23978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23978) · [zstd.h:2468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2468) · [Адаптер LMX: archive.lm2:14590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14590) · [zstd.h:2438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2438) · [Адаптер LMX: archive.lm2:14590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14590) · [zstd.h:2472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2472) · [Адаптер LMX: archive.lm2:14590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14590)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CCtxParams_init_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2472)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2472 (zstd: ZSTD_CCtxParams_init_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2472) · [Адаптер LMX: archive.lm2:14590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14590)
 
 
 <a id="method-capi_ec358fa1f7ee7801"></a>
@@ -646,7 +646,7 @@ ZSTDLIB_STATIC_API void ZSTD_CCtxParams_registerSequenceProducer ( ZSTD_CCtx_par
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ZSTD_CCtxParams_registerSequenceProducer`](../archive.lm2#L14708):**
+**Форма вызова [`ZSTD_CCtxParams_registerSequenceProducer`](../archive.lm2#L14635):**
 
 ```lm2
 archive\zstd\CCtxParams_registerSequenceProducer(input_params input_sequenceProducerState input_sequenceProducer)
@@ -663,9 +663,9 @@ archive\zstd\CCtxParams_registerSequenceProducer(input_params input_sequenceProd
 
 **Реализация C:** [zstd.c:32088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-32088)
 
-Источник: [zstd.h:3038](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3038) · [zstd.h:3048](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3048)
+Источник: [zstd.h:3038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3038) · [Адаптер LMX: archive.lm2:14623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14623) · [zstd.h:3048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3048) · [Адаптер LMX: archive.lm2:14623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14623)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CCtxParams_registerSequenceProducer](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3048)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3048 (zstd: ZSTD_CCtxParams_registerSequenceProducer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3048) · [Адаптер LMX: archive.lm2:14623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14623)
 
 
 <a id="method-capi_f8f424ebeb24753e"></a>
@@ -687,7 +687,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_reset ( ZSTD_CCtx_params * params )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtxParams_reset`](../archive.lm2#L16008):**
+**Форма вызова [`ZSTD_CCtxParams_reset`](../archive.lm2#L15965):**
 
 ```lm2
 archive\zstd\CCtxParams_reset(input_params)
@@ -695,9 +695,9 @@ archive\zstd\CCtxParams_reset(input_params)
 
 **Реализация C:** [zstd.c:23936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23936)
 
-Источник: [zstd.h:2457](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2457) · [zstd.h:2460](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2460)
+Источник: [zstd.h:2457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2457) · [Адаптер LMX: archive.lm2:15959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15959) · [zstd.h:2460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2460) · [Адаптер LMX: archive.lm2:15959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15959)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CCtxParams_reset](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2460)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2460 (zstd: ZSTD_CCtxParams_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2460) · [Адаптер LMX: archive.lm2:15959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15959)
 
 
 <a id="method-capi_2970801b0014132e"></a>
@@ -721,7 +721,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_setParameter ( ZSTD_CCtx_params * para
 
 **Результат:** : код, обозначающий успех или неудачу (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_CCtxParams_setParameter`](../archive.lm2#L14659):**
+**Форма вызова [`ZSTD_CCtxParams_setParameter`](../archive.lm2#L14585):**
 
 ```lm2
 archive\zstd\CCtxParams_setParameter(input_params input_param input_value)
@@ -729,9 +729,9 @@ archive\zstd\CCtxParams_setParameter(input_params input_param input_value)
 
 **Реализация C:** [zstd.c:24353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24353)
 
-Источник: [zstd.h:2474](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2474) · [zstd.h:2482](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2482)
+Источник: [zstd.h:2474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2474) · [Адаптер LMX: archive.lm2:14573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14573) · [zstd.h:2482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2482) · [Адаптер LMX: archive.lm2:14573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14573)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CCtxParams_setParameter](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2482)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2482 (zstd: ZSTD_CCtxParams_setParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2482) · [Адаптер LMX: archive.lm2:14573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14573)
 
 
 <a id="method-capi_a84059c77d420e5f"></a>
@@ -743,7 +743,7 @@ archive\zstd\CCtxParams_setParameter(input_params input_param input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@const_ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
+| `cctx` | `const: @ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
 | `param` | `ZSTD_cParameter` | Значение ZSTD_cParameter, выбирающее параметр сжатия для изменения, чтения или проверки границ. † |
 | `value` | `@int` | Принимает текущее значение настройки, выбранной param. † |
 
@@ -755,7 +755,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_getParameter ( const ZSTD_CCtx * cctx , ZSTD
 
 **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_CCtx_getParameter`](../archive.lm2#L15787):**
+**Форма вызова [`ZSTD_CCtx_getParameter`](../archive.lm2#L15742):**
 
 ```lm2
 archive\zstd\CCtx_getParameter(input_cctx input_param input_value)
@@ -763,9 +763,9 @@ archive\zstd\CCtx_getParameter(input_cctx input_param input_value)
 
 **Реализация C:** [zstd.c:24606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24606)
 
-Источник: [zstd.h:2429](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2429) · [zstd.h:2434](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2434)
+Источник: [zstd.h:2429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2429) · [Адаптер LMX: archive.lm2:15731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15731) · [zstd.h:2434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2434) · [Адаптер LMX: archive.lm2:15731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15731)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CCtx_getParameter](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2434)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2434 (zstd: ZSTD_CCtx_getParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2434) · [Адаптер LMX: archive.lm2:15731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15731)
 
 
 <a id="method-capi_3f17413822328e60"></a>
@@ -778,7 +778,7 @@ archive\zstd\CCtx_getParameter(input_cctx input_param input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
-| `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dict` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -797,7 +797,7 @@ ZSTDLIB_API size_t ZSTD_CCtx_loadDictionary ( ZSTD_CCtx * cctx , const void * di
 
 Если вы хотите использовать LDM для большого содержимого словаря, предпочитайте использовать ZSTD_CCtx_refPrefix(), описанный ниже.
 
-**Форма вызова [`ZSTD_CCtx_loadDictionary`](../archive.lm2#L14570):**
+**Форма вызова [`ZSTD_CCtx_loadDictionary`](../archive.lm2#L14493):**
 
 ```lm2
 archive\zstd\CCtx_loadDictionary(input_cctx input_dict input_dictSize)
@@ -805,9 +805,9 @@ archive\zstd\CCtx_loadDictionary(input_cctx input_dict input_dictSize)
 
 **Реализация C:** [zstd.c:24911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24911)
 
-Источник: [zstd.h:1131](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1131) · [zstd.h:1153](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1153)
+Источник: [zstd.h:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1131) · [Адаптер LMX: archive.lm2:14472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14472) · [zstd.h:1153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1153) · [Адаптер LMX: archive.lm2:14472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14472)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CCtx_loadDictionary](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1153)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1153 (zstd: ZSTD_CCtx_loadDictionary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1153) · [Адаптер LMX: archive.lm2:14472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14472)
 
 
 <a id="method-capi_607374ecf6587de3"></a>
@@ -820,7 +820,7 @@ archive\zstd\CCtx_loadDictionary(input_cctx input_dict input_dictSize)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
-| `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dict` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 | `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Выбирает копирование байтов словаря либо сохранение ссылки на словарь вызывающей стороны. † |
 | `dictContentType` | `ZSTD_dictContentType_e` | Выбирает автоматическое распознавание, необработанную историю либо полный словарь Zstandard. † |
@@ -833,7 +833,7 @@ ZSTDLIB_API size_t ZSTD_CCtx_loadDictionary_advanced ( ZSTD_CCtx * cctx , const 
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtx_loadDictionary_advanced`](../archive.lm2#L14642):**
+**Форма вызова [`ZSTD_CCtx_loadDictionary_advanced`](../archive.lm2#L14568):**
 
 ```lm2
 archive\zstd\CCtx_loadDictionary_advanced(input_cctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
@@ -841,9 +841,9 @@ archive\zstd\CCtx_loadDictionary_advanced(input_cctx input_dict input_dictSize i
 
 **Реализация C:** [zstd.c:24873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24873)
 
-Источник: [zstd.h:1166](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1166) · [zstd.h:1170](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1170)
+Источник: [zstd.h:1166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1166) · [Адаптер LMX: archive.lm2:14551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14551) · [zstd.h:1170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1170) · [Адаптер LMX: archive.lm2:14551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14551)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CCtx_loadDictionary_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1170)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1170 (zstd: ZSTD_CCtx_loadDictionary_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1170) · [Адаптер LMX: archive.lm2:14551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14551)
 
 
 <a id="method-capi_a586a20ce5d40c8b"></a>
@@ -856,7 +856,7 @@ archive\zstd\CCtx_loadDictionary_advanced(input_cctx input_dict input_dictSize i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
-| `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dict` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -867,7 +867,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_loadDictionary_byReference ( ZSTD_CCtx * cct
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtx_loadDictionary_byReference`](../archive.lm2#L14579):**
+**Форма вызова [`ZSTD_CCtx_loadDictionary_byReference`](../archive.lm2#L14502):**
 
 ```lm2
 archive\zstd\CCtx_loadDictionary_byReference(input_cctx input_dict input_dictSize)
@@ -875,9 +875,9 @@ archive\zstd\CCtx_loadDictionary_byReference(input_cctx input_dict input_dictSiz
 
 **Реализация C:** [zstd.c:24904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24904)
 
-Источник: [zstd.h:2086](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2086) · [zstd.h:2089](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2089)
+Источник: [zstd.h:2086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2086) · [Адаптер LMX: archive.lm2:14472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14472) · [zstd.h:2089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2089) · [Адаптер LMX: archive.lm2:14472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14472)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CCtx_loadDictionary_byReference](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2089)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2089 (zstd: ZSTD_CCtx_loadDictionary_byReference)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2089) · [Адаптер LMX: archive.lm2:14472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14472)
 
 
 <a id="method-capi_62bb525677bb6a1d"></a>
@@ -890,7 +890,7 @@ archive\zstd\CCtx_loadDictionary_byReference(input_cctx input_dict input_dictSiz
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
-| `cdict` | `@const_ZSTD_CDict` | Подготовленный словарь сжатия Zstandard. † |
+| `cdict` | `const: @ZSTD_CDict` | Подготовленный словарь сжатия Zstandard. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -904,7 +904,7 @@ ZSTDLIB_API size_t ZSTD_CCtx_refCDict ( ZSTD_CCtx * cctx , const ZSTD_CDict * cd
 Ссылка на новый словарь эффективно "discards" на любой предыдущий.
 Примечание 2: CDict просто упоминается, срок его службы должен пережить его использование в CCtx.
 
-**Форма вызова [`ZSTD_CCtx_refCDict`](../archive.lm2#L14970):**
+**Форма вызова [`ZSTD_CCtx_refCDict`](../archive.lm2#L14900):**
 
 ```lm2
 archive\zstd\CCtx_refCDict(input_cctx input_cdict)
@@ -912,9 +912,9 @@ archive\zstd\CCtx_refCDict(input_cctx input_cdict)
 
 **Реализация C:** [zstd.c:24918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24918)
 
-Источник: [zstd.h:1172](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1172) · [zstd.h:1184](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1184)
+Источник: [zstd.h:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1172) · [Адаптер LMX: archive.lm2:14885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14885) · [zstd.h:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1184) · [Адаптер LMX: archive.lm2:14885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14885)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CCtx_refCDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1184)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1184 (zstd: ZSTD_CCtx_refCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1184) · [Адаптер LMX: archive.lm2:14885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14885)
 
 
 <a id="method-capi_f2b4d49ad6f0de55"></a>
@@ -927,7 +927,7 @@ archive\zstd\CCtx_refCDict(input_cctx input_cdict)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
-| `prefix` | `const_void_ptr` | Предыдущие несжатые байты, используемые как префиксный словарь следующего кадра. † |
+| `prefix` | `const: @` | Предыдущие несжатые байты, используемые как префиксный словарь следующего кадра. † |
 | `prefixSize` | `size_t` | Длина или размер данных, на которые ссылается `prefix`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -946,7 +946,7 @@ ZSTDLIB_API size_t ZSTD_CCtx_refPrefix ( ZSTD_CCtx * cctx , const void * prefix 
 
 Используйте экспериментальную функцию ZSTD_CCtx_refPrefix_advanced(), чтобы изменить интерпретацию словаря.
 
-**Форма вызова [`ZSTD_CCtx_refPrefix`](../archive.lm2#L14604):**
+**Форма вызова [`ZSTD_CCtx_refPrefix`](../archive.lm2#L14527):**
 
 ```lm2
 archive\zstd\CCtx_refPrefix(input_cctx input_prefix input_prefixSize)
@@ -954,9 +954,9 @@ archive\zstd\CCtx_refPrefix(input_cctx input_prefix input_prefixSize)
 
 **Реализация C:** [zstd.c:24945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24945)
 
-Источник: [zstd.h:1186](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1186) · [zstd.h:1205](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1205)
+Источник: [zstd.h:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1186) · [Адаптер LMX: archive.lm2:14506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14506) · [zstd.h:1205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1205) · [Адаптер LMX: archive.lm2:14506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14506)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CCtx_refPrefix](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1205)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1205 (zstd: ZSTD_CCtx_refPrefix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1205) · [Адаптер LMX: archive.lm2:14506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14506)
 
 
 <a id="method-capi_db33a091ad0af70f"></a>
@@ -969,7 +969,7 @@ archive\zstd\CCtx_refPrefix(input_cctx input_prefix input_prefixSize)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
-| `prefix` | `const_void_ptr` | Предыдущие несжатые байты, используемые как префиксный словарь следующего кадра. † |
+| `prefix` | `const: @` | Предыдущие несжатые байты, используемые как префиксный словарь следующего кадра. † |
 | `prefixSize` | `size_t` | Длина или размер данных, на которые ссылается `prefix`. † |
 | `dictContentType` | `ZSTD_dictContentType_e` | Выбирает автоматическое распознавание, необработанную историю либо полный словарь Zstandard. † |
 
@@ -981,7 +981,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refPrefix_advanced ( ZSTD_CCtx * cctx , cons
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtx_refPrefix_advanced`](../archive.lm2#L14622):**
+**Форма вызова [`ZSTD_CCtx_refPrefix_advanced`](../archive.lm2#L14546):**
 
 ```lm2
 archive\zstd\CCtx_refPrefix_advanced(input_cctx input_prefix input_prefixSize input_dictContentType)
@@ -989,9 +989,9 @@ archive\zstd\CCtx_refPrefix_advanced(input_cctx input_prefix input_prefixSize in
 
 **Реализация C:** [zstd.c:24950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24950)
 
-Источник: [zstd.h:2091](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2091) · [zstd.h:2094](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2094)
+Источник: [zstd.h:2091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2091) · [Адаптер LMX: archive.lm2:14532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14532) · [zstd.h:2094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2094) · [Адаптер LMX: archive.lm2:14532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14532)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CCtx_refPrefix_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2094)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2094 (zstd: ZSTD_CCtx_refPrefix_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2094) · [Адаптер LMX: archive.lm2:14532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14532)
 
 
 <a id="method-capi_7e3f469b101f525b"></a>
@@ -1012,7 +1012,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refThreadPool ( ZSTD_CCtx * cctx , ZSTD_thre
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtx_refThreadPool`](../archive.lm2#L14740):**
+**Форма вызова [`ZSTD_CCtx_refThreadPool`](../archive.lm2#L14667):**
 
 ```lm2
 archive\zstd\CCtx_refThreadPool(input_cctx input_pool)
@@ -1020,9 +1020,9 @@ archive\zstd\CCtx_refThreadPool(input_cctx input_pool)
 
 **Реализация C:** [zstd.c:24928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24928)
 
-Источник: [zstd.h:1985](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1985)
+Источник: [zstd.h:1985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1985) · [Адаптер LMX: archive.lm2:14660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14660)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CCtx_refThreadPool](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1985)
+**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1985 (zstd: ZSTD_CCtx_refThreadPool)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1985) · [Адаптер LMX: archive.lm2:14660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14660)
 
 
 <a id="method-capi_d7bc88eb5f8d7f87"></a>
@@ -1045,7 +1045,7 @@ ZSTDLIB_API size_t ZSTD_CCtx_reset ( ZSTD_CCtx * cctx , ZSTD_ResetDirective rese
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtx_reset`](../archive.lm2#L14482):**
+**Форма вызова [`ZSTD_CCtx_reset`](../archive.lm2#L14404):**
 
 ```lm2
 archive\zstd\CCtx_reset(input_cctx input_reset)
@@ -1064,9 +1064,9 @@ archive\zstd\CCtx_reset(input_cctx input_reset)
 
 **Реализация C:** [zstd.c:24966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24966)
 
-Источник: [zstd.h:620](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L620) · [zstd.h:635](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L635)
+Источник: [zstd.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-620) · [Адаптер LMX: archive.lm2:14393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14393) · [zstd.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-635) · [Адаптер LMX: archive.lm2:14393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14393)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CCtx_reset](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L635)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:635 (zstd: ZSTD_CCtx_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-635) · [Адаптер LMX: archive.lm2:14393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14393)
 
 
 <a id="method-capi_743e7d1d99721176"></a>
@@ -1090,7 +1090,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setCParams ( ZSTD_CCtx * cctx , ZSTD_compres
 **Результат:** 0 в случае успеха или error code (можно проверить с помощью ZSTD_isError()).
 В случае сбоя никакие parameter не обновляются.
 
-**Форма вызова [`ZSTD_CCtx_setCParams`](../archive.lm2#L14516):**
+**Форма вызова [`ZSTD_CCtx_setCParams`](../archive.lm2#L14438):**
 
 ```lm2
 archive\zstd\CCtx_setCParams(input_cctx input_cparams)
@@ -1098,9 +1098,9 @@ archive\zstd\CCtx_setCParams(input_cctx input_cparams)
 
 **Реализация C:** [zstd.c:24775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24775)
 
-Источник: [zstd.h:2040](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2040) · [zstd.h:2047](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2047)
+Источник: [zstd.h:2040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2040) · [Адаптер LMX: archive.lm2:14427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14427) · [zstd.h:2047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2047) · [Адаптер LMX: archive.lm2:14427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14427)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CCtx_setCParams](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2047)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2047 (zstd: ZSTD_CCtx_setCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2047) · [Адаптер LMX: archive.lm2:14427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14427)
 
 
 <a id="method-capi_8e4e9c64711e31fd"></a>
@@ -1123,7 +1123,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setFParams ( ZSTD_CCtx * cctx , ZSTD_framePa
 
 **Результат:** 0 в случае успеха или error code (можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_CCtx_setFParams`](../archive.lm2#L14530):**
+**Форма вызова [`ZSTD_CCtx_setFParams`](../archive.lm2#L14453):**
 
 ```lm2
 archive\zstd\CCtx_setFParams(input_cctx input_fparams)
@@ -1131,9 +1131,9 @@ archive\zstd\CCtx_setFParams(input_cctx input_fparams)
 
 **Реализация C:** [zstd.c:24791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24791)
 
-Источник: [zstd.h:2049](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2049) · [zstd.h:2053](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2053)
+Источник: [zstd.h:2049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2049) · [Адаптер LMX: archive.lm2:14443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14443) · [zstd.h:2053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2053) · [Адаптер LMX: archive.lm2:14443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14443)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CCtx_setFParams](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2053)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2053 (zstd: ZSTD_CCtx_setFParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2053) · [Адаптер LMX: archive.lm2:14443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14443)
 
 
 <a id="method-capi_93c9693e62b6a194"></a>
@@ -1177,7 +1177,7 @@ if (nbThreads > 1) {
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_CCtx_setParameter`](../archive.lm2#L14500):**
+**Форма вызова [`ZSTD_CCtx_setParameter`](../archive.lm2#L14422):**
 
 ```lm2
 archive\zstd\CCtx_setParameter(input_cctx input_param input_value)
@@ -1194,9 +1194,9 @@ archive\zstd\CCtx_setParameter(input_cctx input_param input_value)
 
 **Реализация C:** [zstd.c:24291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24291)
 
-Источник: [zstd.h:584](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L584) · [zstd.h:595](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L595) · [streaming_compression.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/streaming_compression.c#L43)
+Источник: [zstd.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-584) · [Адаптер LMX: archive.lm2:14409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14409) · [zstd.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-595) · [Адаптер LMX: archive.lm2:14409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14409) · [streaming_compression.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=ru#line-43)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CCtx_setParameter](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L595)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:595 (zstd: ZSTD_CCtx_setParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-595) · [Адаптер LMX: archive.lm2:14409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14409)
 
 
 <a id="method-capi_6d0a56829cd2948f"></a>
@@ -1209,7 +1209,7 @@ archive\zstd\CCtx_setParameter(input_cctx input_param input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
-| `params` | `@const_ZSTD_CCtx_params` | Настройки сжатия Zstandard, передаваемые операции. † |
+| `params` | `const: @ZSTD_CCtx_params` | Настройки сжатия Zstandard, передаваемые операции. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1219,7 +1219,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParametersUsingCCtxParams ( ZSTD_CCtx * c
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_CCtx_setParametersUsingCCtxParams`](../archive.lm2#L14950):**
+**Форма вызова [`ZSTD_CCtx_setParametersUsingCCtxParams`](../archive.lm2#L14880):**
 
 ```lm2
 archive\zstd\CCtx_setParametersUsingCCtxParams(input_cctx input_params)
@@ -1227,9 +1227,9 @@ archive\zstd\CCtx_setParametersUsingCCtxParams(input_cctx input_params)
 
 **Реализация C:** [zstd.c:24761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24761)
 
-Источник: [zstd.h:2491](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2491) · [zstd.h:2498](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2498)
+Источник: [zstd.h:2491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2491) · [Адаптер LMX: archive.lm2:14870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14870) · [zstd.h:2498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2498) · [Адаптер LMX: archive.lm2:14870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14870)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CCtx_setParametersUsingCCtxParams](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2498)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2498 (zstd: ZSTD_CCtx_setParametersUsingCCtxParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2498) · [Адаптер LMX: archive.lm2:14870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14870)
 
 
 <a id="method-capi_de4aab0228e56298"></a>
@@ -1252,7 +1252,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParams ( ZSTD_CCtx * cctx , ZSTD_paramete
 
 **Результат:** 0 в случае успеха или error code (можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_CCtx_setParams`](../archive.lm2#L14544):**
+**Форма вызова [`ZSTD_CCtx_setParams`](../archive.lm2#L14467):**
 
 ```lm2
 archive\zstd\CCtx_setParams(input_cctx input_params)
@@ -1260,9 +1260,9 @@ archive\zstd\CCtx_setParams(input_cctx input_params)
 
 **Реализация C:** [zstd.c:24801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24801)
 
-Источник: [zstd.h:2055](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2055) · [zstd.h:2059](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2059)
+Источник: [zstd.h:2055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2055) · [Адаптер LMX: archive.lm2:14458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14458) · [zstd.h:2059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2059) · [Адаптер LMX: archive.lm2:14458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14458)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CCtx_setParams](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2059)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2059 (zstd: ZSTD_CCtx_setParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2059) · [Адаптер LMX: archive.lm2:14458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14458)
 
 
 <a id="method-capi_e32c63bc2283ddaf"></a>
@@ -1290,7 +1290,7 @@ ZSTD_CONTENTSIZE_UNKNOWN  — значение по умолчанию для л
 Примечание 3: всякий раз, когда все входные данные предоставляются и используются в одном раунде, например, с помощью ZSTD_compress2() или немедленного вызова ZSTD_compressStream2(,,,ZSTD_e_end),
 , вместо этого это значение автоматически переопределяется srcSize.
 
-**Форма вызова [`ZSTD_CCtx_setPledgedSrcSize`](../archive.lm2#L14991):**
+**Форма вызова [`ZSTD_CCtx_setPledgedSrcSize`](../archive.lm2#L14922):**
 
 ```lm2
 archive\zstd\CCtx_setPledgedSrcSize(input_cctx input_pledgedSrcSize)
@@ -1298,9 +1298,9 @@ archive\zstd\CCtx_setPledgedSrcSize(input_cctx input_pledgedSrcSize)
 
 **Реализация C:** [zstd.c:24813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24813)
 
-Источник: [zstd.h:597](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L597) · [zstd.h:612](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L612)
+Источник: [zstd.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-597) · [Адаптер LMX: archive.lm2:14905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14905) · [zstd.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-612) · [Адаптер LMX: archive.lm2:14905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14905)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CCtx_setPledgedSrcSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L612)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:612 (zstd: ZSTD_CCtx_setPledgedSrcSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-612) · [Адаптер LMX: archive.lm2:14905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14905)
 
 
 <a id="method-capi_4ae0e367a636eb2e"></a>
@@ -1340,7 +1340,7 @@ CHECK(cctx != NULL, "ZSTD_createCCtx() failed!");
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_CStreamInSize`](../archive.lm2#L15942):**
+**Форма вызова [`ZSTD_CStreamInSize`](../archive.lm2#L15899):**
 
 ```lm2
 archive\zstd\CStreamInSize()
@@ -1358,9 +1358,9 @@ archive\zstd\CStreamInSize()
 
 **Реализация C:** [zstd.c:29544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29544)
 
-Источник: [zstd.h:859](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L859) · [zstd.h:872](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L872) · [streaming_compression.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/streaming_compression.c#L31)
+Источник: [zstd.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-859) · [Адаптер LMX: archive.lm2:15890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15890) · [zstd.h:872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-872) · [Адаптер LMX: archive.lm2:15890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15890) · [streaming_compression.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=ru#line-31)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CStreamInSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L872)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:872 (zstd: ZSTD_CStreamInSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-872) · [Адаптер LMX: archive.lm2:15890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15890)
 
 
 <a id="method-capi_1ba8316f8ac7e521"></a>
@@ -1400,7 +1400,7 @@ CHECK(cctx != NULL, "ZSTD_createCCtx() failed!");
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_CStreamOutSize`](../archive.lm2#L15948):**
+**Форма вызова [`ZSTD_CStreamOutSize`](../archive.lm2#L15905):**
 
 ```lm2
 archive\zstd\CStreamOutSize()
@@ -1408,9 +1408,9 @@ archive\zstd\CStreamOutSize()
 
 **Реализация C:** [zstd.c:29546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29546)
 
-Источник: [zstd.h:873](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L873) · [streaming_compression.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/streaming_compression.c#L33)
+Источник: [zstd.h:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-873) · [Адаптер LMX: archive.lm2:15890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15890) · [streaming_compression.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=ru#line-33)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_CStreamOutSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L873)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:873 (zstd: ZSTD_CStreamOutSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-873) · [Адаптер LMX: archive.lm2:15890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15890)
 
 
 <a id="method-capi_61a80d3a9f791f59"></a>
@@ -1434,7 +1434,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_getParameter ( ZSTD_DCtx * dctx , ZSTD_dPara
 
 **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_DCtx_getParameter`](../archive.lm2#L15092):**
+**Форма вызова [`ZSTD_DCtx_getParameter`](../archive.lm2#L15023):**
 
 ```lm2
 archive\zstd\DCtx_getParameter(input_dctx input_param input_value)
@@ -1442,9 +1442,9 @@ archive\zstd\DCtx_getParameter(input_dctx input_param input_value)
 
 **Реализация C:** [zstd.c:45079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45079)
 
-Источник: [zstd.h:2548](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2548) · [zstd.h:2553](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2553)
+Источник: [zstd.h:2548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2548) · [Адаптер LMX: archive.lm2:15012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15012) · [zstd.h:2553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2553) · [Адаптер LMX: archive.lm2:15012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15012)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_DCtx_getParameter](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2553)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2553 (zstd: ZSTD_DCtx_getParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2553) · [Адаптер LMX: archive.lm2:15012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15012)
 
 
 <a id="method-capi_cc837f674d445e3a"></a>
@@ -1457,7 +1457,7 @@ archive\zstd\DCtx_getParameter(input_dctx input_param input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
-| `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dict` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -1472,7 +1472,7 @@ ZSTDLIB_API size_t ZSTD_DCtx_loadDictionary ( ZSTD_DCtx * dctx , const void * di
 
 Содержимое 2 :`dict`  будет скопировано внутри системы, поэтому `dict` можно будет освободить после загрузки. Вместо этого используйте ZSTD_DCtx_loadDictionary_byReference() для ссылки на содержимое словаря. Примечание 3: используйте ZSTD_DCtx_loadDictionary_advanced(), чтобы контролировать загрузку и интерпретацию содержимого словаря.
 
-**Форма вызова [`ZSTD_DCtx_loadDictionary`](../archive.lm2#L15116):**
+**Форма вызова [`ZSTD_DCtx_loadDictionary`](../archive.lm2#L15047):**
 
 ```lm2
 archive\zstd\DCtx_loadDictionary(input_dctx input_dict input_dictSize)
@@ -1480,9 +1480,9 @@ archive\zstd\DCtx_loadDictionary(input_dctx input_dict input_dictSize)
 
 **Реализация C:** [zstd.c:44918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44918)
 
-Источник: [zstd.h:1208](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1208) · [zstd.h:1225](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1225)
+Источник: [zstd.h:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1208) · [Адаптер LMX: archive.lm2:15028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15028) · [zstd.h:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1225) · [Адаптер LMX: archive.lm2:15028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15028)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_DCtx_loadDictionary](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1225)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1225 (zstd: ZSTD_DCtx_loadDictionary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1225) · [Адаптер LMX: archive.lm2:15028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15028)
 
 
 <a id="method-capi_7ce5520a8506281b"></a>
@@ -1495,7 +1495,7 @@ archive\zstd\DCtx_loadDictionary(input_dctx input_dict input_dictSize)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
-| `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dict` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 | `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Выбирает копирование байтов словаря либо сохранение ссылки на словарь вызывающей стороны. † |
 | `dictContentType` | `ZSTD_dictContentType_e` | Выбирает автоматическое распознавание, необработанную историю либо полный словарь Zstandard. † |
@@ -1508,7 +1508,7 @@ ZSTDLIB_API size_t ZSTD_DCtx_loadDictionary_advanced ( ZSTD_DCtx * dctx , const 
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_DCtx_loadDictionary_advanced`](../archive.lm2#L15197):**
+**Форма вызова [`ZSTD_DCtx_loadDictionary_advanced`](../archive.lm2#L15131):**
 
 ```lm2
 archive\zstd\DCtx_loadDictionary_advanced(input_dctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
@@ -1516,9 +1516,9 @@ archive\zstd\DCtx_loadDictionary_advanced(input_dctx input_dict input_dictSize i
 
 **Реализация C:** [zstd.c:44894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44894)
 
-Источник: [zstd.h:1227](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1227) · [zstd.h:1232](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1232)
+Источник: [zstd.h:1227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1227) · [Адаптер LMX: archive.lm2:15114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15114) · [zstd.h:1232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1232) · [Адаптер LMX: archive.lm2:15114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15114)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_DCtx_loadDictionary_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1232)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1232 (zstd: ZSTD_DCtx_loadDictionary_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1232) · [Адаптер LMX: archive.lm2:15114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15114)
 
 
 <a id="method-capi_c96cee22f3ba266f"></a>
@@ -1531,7 +1531,7 @@ archive\zstd\DCtx_loadDictionary_advanced(input_dctx input_dict input_dictSize i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
-| `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dict` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -1542,7 +1542,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_loadDictionary_byReference ( ZSTD_DCtx * dct
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_DCtx_loadDictionary_byReference`](../archive.lm2#L15126):**
+**Форма вызова [`ZSTD_DCtx_loadDictionary_byReference`](../archive.lm2#L15057):**
 
 ```lm2
 archive\zstd\DCtx_loadDictionary_byReference(input_dctx input_dict input_dictSize)
@@ -1550,9 +1550,9 @@ archive\zstd\DCtx_loadDictionary_byReference(input_dctx input_dict input_dictSiz
 
 **Реализация C:** [zstd.c:44913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44913)
 
-Источник: [zstd.h:2525](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2525) · [zstd.h:2530](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2530)
+Источник: [zstd.h:2525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2525) · [Адаптер LMX: archive.lm2:15028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15028) · [zstd.h:2530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2530) · [Адаптер LMX: archive.lm2:15028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15028)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_DCtx_loadDictionary_byReference](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2530)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2530 (zstd: ZSTD_DCtx_loadDictionary_byReference)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2530) · [Адаптер LMX: archive.lm2:15028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15028)
 
 
 <a id="method-capi_32a0586a4f99cba0"></a>
@@ -1565,7 +1565,7 @@ archive\zstd\DCtx_loadDictionary_byReference(input_dctx input_dict input_dictSiz
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
-| `ddict` | `@const_ZSTD_DDict` | Подготовленный словарь распаковки Zstandard. † |
+| `ddict` | `const: @ZSTD_DDict` | Подготовленный словарь распаковки Zstandard. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1577,7 +1577,7 @@ ZSTDLIB_API size_t ZSTD_DCtx_refDDict ( ZSTD_DCtx * dctx , const ZSTD_DDict * dd
 Специально: ссылка на NULL DDict означает "return to no-dictionary mode".
 Примечание. 2: DDict только что упоминается, срок его службы должен пережить его использование из DCtx.
 
-**Форма вызова [`ZSTD_DCtx_refDDict`](../archive.lm2#L15319):**
+**Форма вызова [`ZSTD_DCtx_refDDict`](../archive.lm2#L15253):**
 
 ```lm2
 archive\zstd\DCtx_refDDict(input_dctx input_ddict)
@@ -1597,9 +1597,9 @@ memory для таблицы выделяется при первом вызов
 
 **Реализация C:** [zstd.c:44978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44978)
 
-Источник: [zstd.h:1234](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1234) · [zstd.h:1258](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1258)
+Источник: [zstd.h:1234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1234) · [Адаптер LMX: archive.lm2:15241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15241) · [zstd.h:1258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1258) · [Адаптер LMX: archive.lm2:15241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15241)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_DCtx_refDDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1258)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1258 (zstd: ZSTD_DCtx_refDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1258) · [Адаптер LMX: archive.lm2:15241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15241)
 
 
 <a id="method-capi_5756e43130beb926"></a>
@@ -1612,7 +1612,7 @@ memory для таблицы выделяется при первом вызов
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
-| `prefix` | `const_void_ptr` | Предыдущие несжатые байты, используемые как префиксный словарь следующего кадра. † |
+| `prefix` | `const: @` | Предыдущие несжатые байты, используемые как префиксный словарь следующего кадра. † |
 | `prefixSize` | `size_t` | Длина или размер данных, на которые ссылается `prefix`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -1629,7 +1629,7 @@ ZSTDLIB_API size_t ZSTD_DCtx_refPrefix ( ZSTD_DCtx * dctx , const void * prefix 
 
 Полный словарь обходится дороже, так как требует построения таблиц.
 
-**Форма вызова [`ZSTD_DCtx_refPrefix`](../archive.lm2#L15158):**
+**Форма вызова [`ZSTD_DCtx_refPrefix`](../archive.lm2#L15089):**
 
 ```lm2
 archive\zstd\DCtx_refPrefix(input_dctx input_prefix input_prefixSize)
@@ -1652,9 +1652,9 @@ ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only) сохраняет неиспол
 
 **Реализация C:** [zstd.c:44930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44930)
 
-Источник: [zstd.h:1260](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1260) · [zstd.h:1298](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1298)
+Источник: [zstd.h:1260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1260) · [Адаптер LMX: archive.lm2:15068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15068) · [zstd.h:1298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1298) · [Адаптер LMX: archive.lm2:15068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15068)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_DCtx_refPrefix](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1298)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1298 (zstd: ZSTD_DCtx_refPrefix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1298) · [Адаптер LMX: archive.lm2:15068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15068)
 
 
 <a id="method-capi_2d37a56a395a1ca0"></a>
@@ -1667,7 +1667,7 @@ ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only) сохраняет неиспол
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
-| `prefix` | `const_void_ptr` | Предыдущие несжатые байты, используемые как префиксный словарь следующего кадра. † |
+| `prefix` | `const: @` | Предыдущие несжатые байты, используемые как префиксный словарь следующего кадра. † |
 | `prefixSize` | `size_t` | Длина или размер данных, на которые ссылается `prefix`. † |
 | `dictContentType` | `ZSTD_dictContentType_e` | Выбирает автоматическое распознавание, необработанную историю либо полный словарь Zstandard. † |
 
@@ -1679,7 +1679,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_refPrefix_advanced ( ZSTD_DCtx * dctx , cons
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_DCtx_refPrefix_advanced`](../archive.lm2#L15177):**
+**Форма вызова [`ZSTD_DCtx_refPrefix_advanced`](../archive.lm2#L15109):**
 
 ```lm2
 archive\zstd\DCtx_refPrefix_advanced(input_dctx input_prefix input_prefixSize input_dictContentType)
@@ -1687,9 +1687,9 @@ archive\zstd\DCtx_refPrefix_advanced(input_dctx input_prefix input_prefixSize in
 
 **Реализация C:** [zstd.c:44923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44923)
 
-Источник: [zstd.h:2532](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2532) · [zstd.h:2537](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2537)
+Источник: [zstd.h:2532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2532) · [Адаптер LMX: archive.lm2:15094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15094) · [zstd.h:2537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2537) · [Адаптер LMX: archive.lm2:15094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15094)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_DCtx_refPrefix_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2537)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2537 (zstd: ZSTD_DCtx_refPrefix_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2537) · [Адаптер LMX: archive.lm2:15094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15094)
 
 
 <a id="method-capi_49eb19328ba53014"></a>
@@ -1712,7 +1712,7 @@ ZSTDLIB_API size_t ZSTD_DCtx_reset ( ZSTD_DCtx * dctx , ZSTD_ResetDirective rese
 
 **Результат:** : 0 или error code, который можно проверить с помощью ZSTD_isError().
 
-**Форма вызова [`ZSTD_DCtx_reset`](../archive.lm2#L15058):**
+**Форма вызова [`ZSTD_DCtx_reset`](../archive.lm2#L14989):**
 
 ```lm2
 archive\zstd\DCtx_reset(input_dctx input_reset)
@@ -1720,9 +1720,9 @@ archive\zstd\DCtx_reset(input_dctx input_reset)
 
 **Реализация C:** [zstd.c:45155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45155)
 
-Источник: [zstd.h:714](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L714) · [zstd.h:724](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L724)
+Источник: [zstd.h:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-714) · [Адаптер LMX: archive.lm2:14977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14977) · [zstd.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-724) · [Адаптер LMX: archive.lm2:14977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14977)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_DCtx_reset](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L724)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:724 (zstd: ZSTD_DCtx_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-724) · [Адаптер LMX: archive.lm2:14977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14977)
 
 
 <a id="method-capi_d3c29a0d00eaf687"></a>
@@ -1745,9 +1745,9 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_setParameter() instead" ) ZSTDLIB_STATIC_API si
 
 **Реализация C:** [zstd.c:45018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45018)
 
-Источник: [zstd.h:2677](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2677)
+Источник: [zstd.h:2677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2677) · [Описание LMX: archives_zstd.lmx:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-101)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_DCtx_setFormat](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2677)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2677 (zstd: ZSTD_DCtx_setFormat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2677) · [Описание LMX: archives_zstd.lmx:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-101)
 
 
 <a id="method-capi_80731b804c70b4db"></a>
@@ -1770,7 +1770,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_setMaxWindowSize ( ZSTD_DCtx * dctx , size_t
 
 **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_DCtx_setMaxWindowSize`](../archive.lm2#L15341):**
+**Форма вызова [`ZSTD_DCtx_setMaxWindowSize`](../archive.lm2#L15275):**
 
 ```lm2
 archive\zstd\DCtx_setMaxWindowSize(input_dctx input_maxWindowSize)
@@ -1778,9 +1778,9 @@ archive\zstd\DCtx_setMaxWindowSize(input_dctx input_maxWindowSize)
 
 **Реализация C:** [zstd.c:45006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45006)
 
-Источник: [zstd.h:2539](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2539) · [zstd.h:2546](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2546)
+Источник: [zstd.h:2539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2539) · [Адаптер LMX: archive.lm2:15264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15264) · [zstd.h:2546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2546) · [Адаптер LMX: archive.lm2:15264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15264)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_DCtx_setMaxWindowSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2546)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2546 (zstd: ZSTD_DCtx_setMaxWindowSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2546) · [Адаптер LMX: archive.lm2:15264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15264)
 
 
 <a id="method-capi_a93ca57ef335f1e9"></a>
@@ -1804,7 +1804,7 @@ ZSTDLIB_API size_t ZSTD_DCtx_setParameter ( ZSTD_DCtx * dctx , ZSTD_dParameter p
 
 **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_DCtx_setParameter`](../archive.lm2#L15076):**
+**Форма вызова [`ZSTD_DCtx_setParameter`](../archive.lm2#L15007):**
 
 ```lm2
 archive\zstd\DCtx_setParameter(input_dctx input_param input_value)
@@ -1812,9 +1812,9 @@ archive\zstd\DCtx_setParameter(input_dctx input_param input_value)
 
 **Реализация C:** [zstd.c:45108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45108)
 
-Источник: [zstd.h:705](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L705) · [zstd.h:712](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L712)
+Источник: [zstd.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-705) · [Адаптер LMX: archive.lm2:14994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14994) · [zstd.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-712) · [Адаптер LMX: archive.lm2:14994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14994)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_DCtx_setParameter](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L712)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:712 (zstd: ZSTD_DCtx_setParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-712) · [Адаптер LMX: archive.lm2:14994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14994)
 
 
 <a id="method-capi_4d8d9157edf28331"></a>
@@ -1854,7 +1854,7 @@ static void decompressFile_orDie(const char* fname)
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_DStreamInSize`](../archive.lm2#L15954):**
+**Форма вызова [`ZSTD_DStreamInSize`](../archive.lm2#L15911):**
 
 ```lm2
 archive\zstd\DStreamInSize()
@@ -1874,9 +1874,9 @@ int: atLeast16 measured >= 16
 
 **Реализация C:** [zstd.c:44891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44891)
 
-Источник: [zstd.h:983](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L983) · [streaming_decompression.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/streaming_decompression.c#L20)
+Источник: [zstd.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-983) · [Адаптер LMX: archive.lm2:15890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15890) · [streaming_decompression.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_decompression.c&lang=ru#line-20)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_DStreamInSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L983)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:983 (zstd: ZSTD_DStreamInSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-983) · [Адаптер LMX: archive.lm2:15890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15890)
 
 
 <a id="method-capi_c144a9956e42118b"></a>
@@ -1916,7 +1916,7 @@ ZSTDLIB_API size_t ZSTD_DStreamOutSize ( void )
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_DStreamOutSize`](../archive.lm2#L15961):**
+**Форма вызова [`ZSTD_DStreamOutSize`](../archive.lm2#L15918):**
 
 ```lm2
 archive\zstd\DStreamOutSize()
@@ -1924,9 +1924,9 @@ archive\zstd\DStreamOutSize()
 
 **Реализация C:** [zstd.c:44892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44892)
 
-Источник: [zstd.h:984](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L984) · [streaming_decompression.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/streaming_decompression.c#L23)
+Источник: [zstd.h:984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-984) · [Адаптер LMX: archive.lm2:15890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15890) · [streaming_decompression.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_decompression.c&lang=ru#line-23)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_DStreamOutSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L984)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:984 (zstd: ZSTD_DStreamOutSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-984) · [Адаптер LMX: archive.lm2:15890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15890)
 
 
 <a id="method-capi_af69013399075e52"></a>
@@ -1950,7 +1950,7 @@ ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_adjustCParams ( ZSTD_compress
 
 **Нативный результат:** `ZSTD_compressionParameters`.
 
-**Форма вызова [`ZSTD_adjustCParams`](../archive.lm2#L14158):**
+**Форма вызова [`ZSTD_adjustCParams`](../archive.lm2#L14072):**
 
 ```lm2
 archive\zstd\adjustCParams(input_cPar input_srcSize input_dictSize)
@@ -1958,9 +1958,9 @@ archive\zstd\adjustCParams(input_cPar input_srcSize input_dictSize)
 
 **Реализация C:** [zstd.c:25216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25216)
 
-Источник: [zstd.h:2032](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2032) · [zstd.h:2038](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2038)
+Источник: [zstd.h:2032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2032) · [Адаптер LMX: archive.lm2:14059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14059) · [zstd.h:2038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2038) · [Адаптер LMX: archive.lm2:14059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14059)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_adjustCParams](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2038)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2038 (zstd: ZSTD_adjustCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2038) · [Адаптер LMX: archive.lm2:14059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14059)
 
 
 <a id="method-capi_0638446e33efbb21"></a>
@@ -1984,7 +1984,7 @@ ZSTDLIB_API ZSTD_bounds ZSTD_cParam_getBounds ( ZSTD_cParameter cParam )
 - field статуса ошибки, которое необходимо проверить с помощью ZSTD_isError().
 - нижняя и верхняя границы, оба включительно
 
-**Форма вызова [`ZSTD_cParam_getBounds`](../archive.lm2#L13802):**
+**Форма вызова [`ZSTD_cParam_getBounds`](../archive.lm2#L13815):**
 
 ```lm2
 archive\zstd\cParam_getBounds(input_cParam)
@@ -1992,9 +1992,9 @@ archive\zstd\cParam_getBounds(input_cParam)
 
 **Реализация C:** [zstd.c:24002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24002)
 
-Источник: [zstd.h:575](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L575) · [zstd.h:582](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L582)
+Источник: [zstd.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-575) · [Адаптер LMX: archive.lm2:13806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13806) · [zstd.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-582) · [Адаптер LMX: archive.lm2:13806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13806)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_cParam_getBounds](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L582)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:582 (zstd: ZSTD_cParam_getBounds)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-582) · [Адаптер LMX: archive.lm2:13806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13806)
 
 
 <a id="method-capi_b869fe1f5d9a625d"></a>
@@ -2016,7 +2016,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_checkCParams ( ZSTD_compressionParameters params 
 
 **Результат:** 0 в случае успеха или error code (можно проверить с помощью ZSTD_isError())
 
-**Форма вызова [`ZSTD_checkCParams`](../archive.lm2#L13838):**
+**Форма вызова [`ZSTD_checkCParams`](../archive.lm2#L13851):**
 
 ```lm2
 archive\zstd\checkCParams(input_params)
@@ -2024,9 +2024,9 @@ archive\zstd\checkCParams(input_params)
 
 **Реализация C:** [zstd.c:24992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24992)
 
-Источник: [zstd.h:2027](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2027) · [zstd.h:2030](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2030)
+Источник: [zstd.h:2027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2027) · [Адаптер LMX: archive.lm2:13844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13844) · [zstd.h:2030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2030) · [Адаптер LMX: archive.lm2:13844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13844)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_checkCParams](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2030)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2030 (zstd: ZSTD_checkCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2030) · [Адаптер LMX: archive.lm2:13844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13844)
 
 
 <a id="method-capi_401975d9a2ff1e21"></a>
@@ -2040,7 +2040,7 @@ archive\zstd\checkCParams(input_params)
 |---|---|---|
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 | `compressionLevel` | `int` | Уровень сжатия для настройки Zstandard. † |
 
@@ -2072,7 +2072,7 @@ printf("%25s : %6u -> %7u - %s \n", fname, (unsigned)fSize, (unsigned)cSize, ona
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_compress`](../archive.lm2#L15729):**
+**Форма вызова [`ZSTD_compress`](../archive.lm2#L15684):**
 
 ```lm2
 archive\zstd\compress(input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
@@ -2080,9 +2080,9 @@ archive\zstd\compress(input_dst input_dstCapacity input_src input_srcSize input_
 
 **Реализация C:** [zstd.c:29049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29049)
 
-Источник: [zstd.h:154](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L154) · [zstd.h:160](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L160) · [simple_compression.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/simple_compression.c#L28)
+Источник: [zstd.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-154) · [Адаптер LMX: archive.lm2:15666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15666) · [zstd.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-160) · [Адаптер LMX: archive.lm2:15666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15666) · [simple_compression.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_compression.c&lang=ru#line-28)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_compress](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L160)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:160 (zstd: ZSTD_compress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-160) · [Адаптер LMX: archive.lm2:15666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15666)
 
 
 <a id="method-capi_3168cdfe9fad46f0"></a>
@@ -2097,7 +2097,7 @@ archive\zstd\compress(input_dst input_dstCapacity input_src input_srcSize input_
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -2108,7 +2108,7 @@ ZSTDLIB_API size_t ZSTD_compress2 ( ZSTD_CCtx * cctx , void * dst , size_t dstCa
 
 **Результат:** : сжатый размер, записанный в `dst` (<= `dstCapacity), или error code в случае сбоя (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова [`ZSTD_compress2`](../archive.lm2#L14777):**
+**Форма вызова [`ZSTD_compress2`](../archive.lm2#L14705):**
 
 ```lm2
 archive\zstd\compress2(input_cctx input_dst input_dstCapacity input_src input_srcSize)
@@ -2123,9 +2123,9 @@ archive\zstd\compress2(input_cctx input_dst input_dstCapacity input_src input_sr
 
 **Реализация C:** [zstd.c:30179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-30179)
 
-Источник: [zstd.h:637](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L637) · [zstd.h:649](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L649)
+Источник: [zstd.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-637) · [Адаптер LMX: archive.lm2:14687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14687) · [zstd.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-649) · [Адаптер LMX: archive.lm2:14687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14687)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_compress2](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L649)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:649 (zstd: ZSTD_compress2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-649) · [Адаптер LMX: archive.lm2:14687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14687)
 
 
 <a id="method-capi_e7c80db3af5ed6a9"></a>
@@ -2148,9 +2148,9 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 **Реализация C:** [zstd.c:28887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-28887)
 
-Источник: [zstd.h:3100](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3100)
+Источник: [zstd.h:3100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3100) · [Описание LMX: archives_zstd.lmx:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-118)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_compressBegin](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3100)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3100 (zstd: ZSTD_compressBegin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3100) · [Описание LMX: archives_zstd.lmx:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-118)
 
 
 <a id="method-capi_ed54e9830079d9da"></a>
@@ -2163,7 +2163,7 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
-| `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dict` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 | `params` | `ZSTD_parameters` | Настройки сжатия Zstandard, передаваемые операции. † |
 | `pledgedSrcSize` | `ulonglong` | Обещанная полная длина несжатого входа кадра либо предусмотренное значение неизвестного размера. † |
@@ -2178,9 +2178,9 @@ ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATI
 
 **Реализация C:** [zstd.c:28857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-28857)
 
-Источник: [zstd.h:3114](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3114)
+Источник: [zstd.h:3114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3114) · [Описание LMX: archives_zstd.lmx:119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-119)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_compressBegin_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3114)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3114 (zstd: ZSTD_compressBegin_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3114) · [Описание LMX: archives_zstd.lmx:119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-119)
 
 
 <a id="method-capi_bbbbd21d58448763"></a>
@@ -2193,7 +2193,7 @@ ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATI
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
-| `cdict` | `@const_ZSTD_CDict` | Подготовленный словарь сжатия Zstandard. † |
+| `cdict` | `const: @ZSTD_CDict` | Подготовленный словарь сжатия Zstandard. † |
 
 ```c
 ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_usingCDict ( ZSTD_CCtx * cctx , const ZSTD_CDict * cdict )
@@ -2205,9 +2205,9 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 **Реализация C:** [zstd.c:29471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29471)
 
-Источник: [zstd.h:3104](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3104)
+Источник: [zstd.h:3104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3104) · [Описание LMX: archives_zstd.lmx:120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-120)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_compressBegin_usingCDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3104)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3104 (zstd: ZSTD_compressBegin_usingCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3104) · [Описание LMX: archives_zstd.lmx:120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-120)
 
 
 <a id="method-capi_c233b9717fb39d2c"></a>
@@ -2219,10 +2219,10 @@ parameter сжатия уже установлены в cdict. pledgedSrcSize д
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx_ptr_const` | Контекст или состояние потока сжатия Zstandard. † |
-| `cdict` | `const_ZSTD_CDict_ptr_const` | Подготовленный словарь сжатия Zstandard. † |
-| `fParams` | `ZSTD_frameParameters_const` | Настройки заголовка кадра: наличие размера данных, контрольной суммы и идентификатора словаря. † |
-| `pledgedSrcSize` | `const_ulonglong` | Обещанная полная длина несжатого входа кадра либо предусмотренное значение неизвестного размера. † |
+| `cctx` | `const: @ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
+| `cdict` | `const: @ZSTD_CDict` | Подготовленный словарь сжатия Zstandard. † |
+| `fParams` | `const: ZSTD_frameParameters` | Настройки заголовка кадра: наличие размера данных, контрольной суммы и идентификатора словаря. † |
+| `pledgedSrcSize` | `const: ulonglong` | Обещанная полная длина несжатого входа кадра либо предусмотренное значение неизвестного размера. † |
 
 ```c
 ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_usingCDict_advanced ( ZSTD_CCtx * const cctx , const ZSTD_CDict * const cdict , ZSTD_frameParameters const fParams , unsigned long long const pledgedSrcSize )
@@ -2234,9 +2234,9 @@ ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATI
 
 **Реализация C:** [zstd.c:29456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29456)
 
-Источник: [zstd.h:3117](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3117)
+Источник: [zstd.h:3117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3117) · [Описание LMX: archives_zstd.lmx:121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-121)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_compressBegin_usingCDict_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3117)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3117 (zstd: ZSTD_compressBegin_usingCDict_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3117) · [Описание LMX: archives_zstd.lmx:121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-121)
 
 
 <a id="method-capi_0186d65c5b0142f6"></a>
@@ -2247,7 +2247,7 @@ ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATI
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
-| `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dict` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 | `compressionLevel` | `int` | Уровень сжатия для настройки Zstandard. † |
 
@@ -2261,9 +2261,9 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 **Реализация C:** [zstd.c:28882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-28882)
 
-Источник: [zstd.h:3102](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3102)
+Источник: [zstd.h:3102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3102) · [Описание LMX: archives_zstd.lmx:122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-122)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_compressBegin_usingDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3102)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3102 (zstd: ZSTD_compressBegin_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3102) · [Описание LMX: archives_zstd.lmx:122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-122)
 
 
 <a id="method-capi_fa9b04f6f2324929"></a>
@@ -2276,7 +2276,7 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 ```c
@@ -2289,9 +2289,9 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 **Реализация C:** [zstd.c:28426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-28426)
 
-Источник: [zstd.h:3285](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3285)
+Источник: [zstd.h:3285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3285) · [Описание LMX: archives_zstd.lmx:123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-123)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_compressBlock](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3285)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3285 (zstd: ZSTD_compressBlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3285) · [Описание LMX: archives_zstd.lmx:123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-123)
 
 
 <a id="method-capi_c8501e55fe98b393"></a>
@@ -2333,7 +2333,7 @@ static void compress_orDie(const char* fname, const char* oname)
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_compressBound`](../archive.lm2#L16300):**
+**Форма вызова [`ZSTD_compressBound`](../archive.lm2#L16257):**
 
 ```lm2
 archive\zstd\compressBound(input_srcSize)
@@ -2341,9 +2341,9 @@ archive\zstd\compressBound(input_srcSize)
 
 **Реализация C:** [zstd.c:23641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23641)
 
-Источник: [zstd.h:272](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L272) · [simple_compression.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/simple_compression.c#L21)
+Источник: [zstd.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-272) · [Адаптер LMX: archive.lm2:16251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16251) · [simple_compression.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_compression.c&lang=ru#line-21)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_compressBound](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L272)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:272 (zstd: ZSTD_compressBound)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-272) · [Адаптер LMX: archive.lm2:16251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16251)
 
 
 <a id="method-capi_4d2b4f8b1c29abc9"></a>
@@ -2358,7 +2358,7 @@ archive\zstd\compressBound(input_srcSize)
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 | `compressionLevel` | `int` | Уровень сжатия для настройки Zstandard. † |
 
@@ -2370,7 +2370,7 @@ ZSTDLIB_API size_t ZSTD_compressCCtx ( ZSTD_CCtx * cctx , void * dst , size_t ds
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_compressCCtx`](../archive.lm2#L14828):**
+**Форма вызова [`ZSTD_compressCCtx`](../archive.lm2#L14756):**
 
 ```lm2
 archive\zstd\compressCCtx(input_cctx input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
@@ -2378,9 +2378,9 @@ archive\zstd\compressCCtx(input_cctx input_dst input_dstCapacity input_src input
 
 **Реализация C:** [zstd.c:29039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29039)
 
-Источник: [zstd.h:306](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L306) · [zstd.h:314](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L314)
+Источник: [zstd.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-306) · [Адаптер LMX: archive.lm2:14738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14738) · [zstd.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-314) · [Адаптер LMX: archive.lm2:14738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14738)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_compressCCtx](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L314)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:314 (zstd: ZSTD_compressCCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-314) · [Адаптер LMX: archive.lm2:14738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14738)
 
 <a id="scenario-zstd-reuse-context"></a>
 **Использовать один контекст для разных сообщений**
@@ -2404,7 +2404,7 @@ ZstdReuseContext:
         int: failed 0
         int: i 0
         while: i < 2
-            const_char_ptr: message @first[0]
+            @char: message @first[0]
             size_t: messageSize length(first)
             if: i = 1
                 message := @second[0]
@@ -2442,7 +2442,7 @@ ZstdReuseContext:
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 ```c
@@ -2455,9 +2455,9 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 **Реализация C:** [zstd.c:28395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-28395)
 
-Источник: [zstd.h:3107](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3107)
+Источник: [zstd.h:3107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3107) · [Описание LMX: archives_zstd.lmx:126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-126)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_compressContinue](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3107)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3107 (zstd: ZSTD_compressContinue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3107) · [Описание LMX: archives_zstd.lmx:126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-126)
 
 
 <a id="method-capi_f1da51615ff14a8d"></a>
@@ -2470,7 +2470,7 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 ```c
@@ -2483,9 +2483,9 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 **Реализация C:** [zstd.c:28986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-28986)
 
-Источник: [zstd.h:3109](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3109)
+Источник: [zstd.h:3109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3109) · [Описание LMX: archives_zstd.lmx:127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-127)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_compressEnd](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3109)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3109 (zstd: ZSTD_compressEnd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3109) · [Описание LMX: archives_zstd.lmx:127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-127)
 
 
 <a id="method-capi_6f432648a70fbf44"></a>
@@ -2500,9 +2500,9 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `inSeqs` | `@const_ZSTD_Sequence` | Входные последовательности с длинами литералов, длинами совпадений, смещениями и необязательными разделителями блоков. † |
+| `inSeqs` | `const: @ZSTD_Sequence` | Входные последовательности с длинами литералов, длинами совпадений, смещениями и необязательными разделителями блоков. † |
 | `inSeqsSize` | `size_t` | Длина или размер данных, на которые ссылается `inSeqs`. † |
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -2513,7 +2513,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_compressSequences ( ZSTD_CCtx * cctx , void * dst
 
 **Результат:** : окончательный сжатый размер или error code ZSTD.
 
-**Форма вызова [`ZSTD_compressSequences`](../archive.lm2#L14909):**
+**Форма вызова [`ZSTD_compressSequences`](../archive.lm2#L14839):**
 
 ```lm2
 archive\zstd\compressSequences(input_cctx input_dst input_dstCapacity input_inSeqs input_inSeqsSize input_src input_srcSize)
@@ -2545,9 +2545,9 @@ ZSTD_c_repcodeResolution , что позволяет напрямую управ
 
 **Реализация C:** [zstd.c:30679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-30679)
 
-Источник: [zstd.h:1712](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1712) · [zstd.h:1749](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1749)
+Источник: [zstd.h:1712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1712) · [Адаптер LMX: archive.lm2:14816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14816) · [zstd.h:1749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1749) · [Адаптер LMX: archive.lm2:14816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14816)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_compressSequences](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1749)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1749 (zstd: ZSTD_compressSequences)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1749) · [Адаптер LMX: archive.lm2:14816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14816)
 
 
 <a id="method-capi_35a5ef2b5d261329"></a>
@@ -2562,9 +2562,9 @@ ZSTD_c_repcodeResolution , что позволяет напрямую управ
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `inSeqs` | `@const_ZSTD_Sequence` | Входные последовательности с длинами литералов, длинами совпадений, смещениями и необязательными разделителями блоков. † |
+| `inSeqs` | `const: @ZSTD_Sequence` | Входные последовательности с длинами литералов, длинами совпадений, смещениями и необязательными разделителями блоков. † |
 | `nbSequences` | `size_t` | Число записей последовательностей в inSeqs. † |
-| `literals` | `const_void_ptr` | Непрерывный массив байтов всех литералов, указанных входными последовательностями. † |
+| `literals` | `const: @` | Непрерывный массив байтов всех литералов, указанных входными последовательностями. † |
 | `litSize` | `size_t` | Число байтов литералов, равное сумме их длин в последовательностях. † |
 | `litBufCapacity` | `size_t` | Вместимость буфера литералов, минимум на восемь байтов больше litSize. † |
 | `decompressedSize` | `size_t` | Точное число несжатых байтов, представленных последовательностями. † |
@@ -2577,7 +2577,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_compressSequencesAndLiterals ( ZSTD_CCtx * cctx ,
 
 **Результат:** : окончательный сжатый размер или error code ZSTD.
 
-**Форма вызова [`ZSTD_compressSequencesAndLiterals`](../archive.lm2#L14882):**
+**Форма вызова [`ZSTD_compressSequencesAndLiterals`](../archive.lm2#L14811):**
 
 ```lm2
 archive\zstd\compressSequencesAndLiterals(input_cctx input_dst input_dstCapacity input_inSeqs input_nbSequences input_literals input_litSize input_litBufCapacity input_decompressedSize)
@@ -2596,9 +2596,9 @@ archive\zstd\compressSequencesAndLiterals(input_cctx input_dst input_dstCapacity
 
 **Реализация C:** [zstd.c:31706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-31706)
 
-Источник: [zstd.h:1755](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1755) · [zstd.h:1776](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1776)
+Источник: [zstd.h:1755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1755) · [Адаптер LMX: archive.lm2:14784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14784) · [zstd.h:1776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1776) · [Адаптер LMX: archive.lm2:14784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14784)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_compressSequencesAndLiterals](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1776)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1776 (zstd: ZSTD_compressSequencesAndLiterals)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1776) · [Адаптер LMX: archive.lm2:14784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14784)
 
 
 <a id="method-capi_3f70e5f5fba5fa85"></a>
@@ -2622,7 +2622,7 @@ ZSTDLIB_API size_t ZSTD_compressStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * o
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_compressStream`](../archive.lm2#L15041):**
+**Форма вызова [`ZSTD_compressStream`](../archive.lm2#L14972):**
 
 ```lm2
 archive\zstd\compressStream(input_zcs input_output input_input)
@@ -2630,9 +2630,9 @@ archive\zstd\compressStream(input_zcs input_output input_input)
 
 **Реализация C:** [zstd.c:29893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29893)
 
-Источник: [zstd.h:893](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L893) · [zstd.h:899](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L899)
+Источник: [zstd.h:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-893) · [Адаптер LMX: archive.lm2:14960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14960) · [zstd.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-899) · [Адаптер LMX: archive.lm2:14960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14960)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_compressStream](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L899)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:899 (zstd: ZSTD_compressStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-899) · [Адаптер LMX: archive.lm2:14960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14960)
 
 
 <a id="method-capi_9f378ce5eb81d8eb"></a>
@@ -2677,7 +2677,7 @@ do {
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_compressStream2`](../archive.lm2#L14728):**
+**Форма вызова [`ZSTD_compressStream2`](../archive.lm2#L14655):**
 
 ```lm2
 archive\zstd\compressStream2(input_cctx input_output input_input input_endOp)
@@ -2700,9 +2700,9 @@ archive\zstd\compressStream2(input_cctx input_output input_input input_endOp)
 
 **Реализация C:** [zstd.c:30039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-30039)
 
-Источник: [zstd.h:826](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L826) · [zstd.h:853](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L853) · [streaming_compression.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/streaming_compression.c#L78)
+Источник: [zstd.h:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-826) · [Адаптер LMX: archive.lm2:14640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14640) · [zstd.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-853) · [Адаптер LMX: archive.lm2:14640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14640) · [streaming_compression.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=ru#line-78)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_compressStream2](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L853)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:853 (zstd: ZSTD_compressStream2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-853) · [Адаптер LMX: archive.lm2:14640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14640)
 
 
 <a id="method-capi_1324394bcea9a01a"></a>
@@ -2718,7 +2718,7 @@ archive\zstd\compressStream2(input_cctx input_output input_input input_endOp)
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
 | `dstPos` | `@size_t` | Выходная позиция в байтах, обновляемая после записанных данных. † |
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 | `srcPos` | `@size_t` | Входная позиция в байтах, обновляемая до позиции после использованных данных. † |
 | `endOp` | `ZSTD_EndDirective` | Указание продолжения, сброса либо завершения кадра при потоковом сжатии. † |
@@ -2731,7 +2731,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_compressStream2_simpleArgs ( ZSTD_CCtx * cctx , v
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_compressStream2_simpleArgs`](../archive.lm2#L14935):**
+**Форма вызова [`ZSTD_compressStream2_simpleArgs`](../archive.lm2#L14865):**
 
 ```lm2
 archive\zstd\compressStream2_simpleArgs(input_cctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos input_endOp)
@@ -2739,9 +2739,9 @@ archive\zstd\compressStream2_simpleArgs(input_cctx input_dst input_dstCapacity i
 
 **Реализация C:** [zstd.c:30157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-30157)
 
-Источник: [zstd.h:2501](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2501) · [zstd.h:2507](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2507)
+Источник: [zstd.h:2501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2501) · [Адаптер LMX: archive.lm2:14844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14844) · [zstd.h:2507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2507) · [Адаптер LMX: archive.lm2:14844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14844)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_compressStream2_simpleArgs](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2507)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2507 (zstd: ZSTD_compressStream2_simpleArgs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2507) · [Адаптер LMX: archive.lm2:14844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14844)
 
 
 <a id="method-capi_c95e85baefd4e85b"></a>
@@ -2754,9 +2754,9 @@ archive\zstd\compressStream2_simpleArgs(input_cctx input_dst input_dstCapacity i
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
-| `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dict` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 | `params` | `ZSTD_parameters` | Настройки сжатия Zstandard, передаваемые операции. † |
 
@@ -2770,9 +2770,9 @@ ZSTD_DEPRECATED ( "use ZSTD_compress2" ) ZSTDLIB_STATIC_API size_t ZSTD_compress
 
 **Реализация C:** [zstd.c:28993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-28993)
 
-Источник: [zstd.h:2067](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2067)
+Источник: [zstd.h:2067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2067) · [Описание LMX: archives_zstd.lmx:133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-133)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_compress_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2067)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2067 (zstd: ZSTD_compress_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2067) · [Описание LMX: archives_zstd.lmx:133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-133)
 
 
 <a id="method-capi_6769cf30a5489526"></a>
@@ -2787,9 +2787,9 @@ ZSTD_DEPRECATED ( "use ZSTD_compress2" ) ZSTDLIB_STATIC_API size_t ZSTD_compress
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
-| `cdict` | `@const_ZSTD_CDict` | Подготовленный словарь сжатия Zstandard. † |
+| `cdict` | `const: @ZSTD_CDict` | Подготовленный словарь сжатия Zstandard. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2819,7 +2819,7 @@ printf("%25s : %6u -> %7u - %s \n", fname, (unsigned)fSize, (unsigned)cSize, ona
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_compress_usingCDict`](../archive.lm2#L14851):**
+**Форма вызова [`ZSTD_compress_usingCDict`](../archive.lm2#L14779):**
 
 ```lm2
 archive\zstd\compress_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict)
@@ -2827,9 +2827,9 @@ archive\zstd\compress_usingCDict(input_cctx input_dst input_dstCapacity input_sr
 
 **Реализация C:** [zstd.c:29504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29504)
 
-Источник: [zstd.h:1042](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1042) · [zstd.h:1047](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1047) · [dictionary_compression.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/dictionary_compression.c#L55)
+Источник: [zstd.h:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1042) · [Адаптер LMX: archive.lm2:14761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14761) · [zstd.h:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1047) · [Адаптер LMX: archive.lm2:14761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14761) · [dictionary_compression.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=ru#line-55)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_compress_usingCDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1047)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1047 (zstd: ZSTD_compress_usingCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1047) · [Адаптер LMX: archive.lm2:14761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14761)
 
 
 <a id="method-capi_21ea11cd55880e80"></a>
@@ -2842,9 +2842,9 @@ archive\zstd\compress_usingCDict(input_cctx input_dst input_dstCapacity input_sr
 | `cctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
-| `cdict` | `@const_ZSTD_CDict` | Подготовленный словарь сжатия Zstandard. † |
+| `cdict` | `const: @ZSTD_CDict` | Подготовленный словарь сжатия Zstandard. † |
 | `fParams` | `ZSTD_frameParameters` | Настройки заголовка кадра: наличие размера данных, контрольной суммы и идентификатора словаря. † |
 
 ```c
@@ -2857,9 +2857,9 @@ ZSTD_DEPRECATED ( "use ZSTD_compress2 with ZSTD_CCtx_loadDictionary" ) ZSTDLIB_S
 
 **Реализация C:** [zstd.c:29491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29491)
 
-Источник: [zstd.h:2079](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2079)
+Источник: [zstd.h:2079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2079) · [Описание LMX: archives_zstd.lmx:135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-135)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_compress_usingCDict_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2079)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2079 (zstd: ZSTD_compress_usingCDict_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2079) · [Описание LMX: archives_zstd.lmx:135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-135)
 
 
 <a id="method-capi_7a8d2bfc173590cd"></a>
@@ -2874,9 +2874,9 @@ ZSTD_DEPRECATED ( "use ZSTD_compress2 with ZSTD_CCtx_loadDictionary" ) ZSTDLIB_S
 | `ctx` | `@ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
-| `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dict` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 | `compressionLevel` | `int` | Уровень сжатия для настройки Zstandard. † |
 
@@ -2888,7 +2888,7 @@ ZSTDLIB_API size_t ZSTD_compress_usingDict ( ZSTD_CCtx * ctx , void * dst , size
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_compress_usingDict`](../archive.lm2#L14805):**
+**Форма вызова [`ZSTD_compress_usingDict`](../archive.lm2#L14733):**
 
 ```lm2
 archive\zstd\compress_usingDict(input_ctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize input_compressionLevel)
@@ -2896,9 +2896,9 @@ archive\zstd\compress_usingDict(input_ctx input_dst input_dstCapacity input_src 
 
 **Реализация C:** [zstd.c:29024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29024)
 
-Источник: [zstd.h:990](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L990) · [zstd.h:997](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L997)
+Источник: [zstd.h:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-990) · [Адаптер LMX: archive.lm2:14710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14710) · [zstd.h:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-997) · [Адаптер LMX: archive.lm2:14710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14710)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_compress_usingDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L997)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:997 (zstd: ZSTD_compress_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-997) · [Адаптер LMX: archive.lm2:14710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14710)
 
 
 <a id="method-capi_48a996bd5f8619db"></a>
@@ -2936,7 +2936,7 @@ saveFile_orDie(oname, cBuff, cSize);
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_createCCtx`](../archive.lm2#L15894):**
+**Форма вызова [`ZSTD_createCCtx`](../archive.lm2#L15851):**
 
 ```lm2
 archive\zstd\createCCtx()
@@ -2944,9 +2944,9 @@ archive\zstd\createCCtx()
 
 **Реализация C:** [zstd.c:23668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23668)
 
-Источник: [zstd.h:303](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L303) · [dictionary_compression.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/dictionary_compression.c#L53)
+Источник: [zstd.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-303) · [Адаптер LMX: archive.lm2:15846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15846) · [dictionary_compression.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=ru#line-53)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_createCCtx](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L303)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:303 (zstd: ZSTD_createCCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-303) · [Адаптер LMX: archive.lm2:15846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15846)
 
 
 <a id="method-capi_3dc4ec7ad278a871"></a>
@@ -2966,7 +2966,7 @@ ZSTDLIB_STATIC_API ZSTD_CCtx_params * ZSTD_createCCtxParams ( void )
 
 **Нативный результат:** `ZSTD_CCtx_params *`.
 
-**Форма вызова [`ZSTD_createCCtxParams`](../archive.lm2#L15906):**
+**Форма вызова [`ZSTD_createCCtxParams`](../archive.lm2#L15863):**
 
 ```lm2
 archive\zstd\createCCtxParams()
@@ -2981,9 +2981,9 @@ archive\zstd\createCCtxParams()
 
 **Реализация C:** [zstd.c:23924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23924)
 
-Источник: [zstd.h:2437](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2437) · [zstd.h:2454](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2454)
+Источник: [zstd.h:2437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2437) · [Адаптер LMX: archive.lm2:15854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15854) · [zstd.h:2454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2454) · [Адаптер LMX: archive.lm2:15854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15854)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_createCCtxParams](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2454)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2454 (zstd: ZSTD_createCCtxParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2454) · [Адаптер LMX: archive.lm2:15854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15854)
 
 
 <a id="method-capi_2ef482ee099ffa8e"></a>
@@ -3003,7 +3003,7 @@ ZSTDLIB_STATIC_API ZSTD_CCtx * ZSTD_createCCtx_advanced ( ZSTD_customMem customM
 
 **Нативный результат:** `ZSTD_CCtx *`.
 
-**Форма вызова [`ZSTD_createCCtx_advanced`](../archive.lm2#L13858):**
+**Форма вызова [`ZSTD_createCCtx_advanced`](../archive.lm2#L13871):**
 
 ```lm2
 archive\zstd\createCCtx_advanced(input_customMem)
@@ -3011,9 +3011,9 @@ archive\zstd\createCCtx_advanced(input_customMem)
 
 **Реализация C:** [zstd.c:23687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23687)
 
-Источник: [zstd.h:1960](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1960)
+Источник: [zstd.h:1960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1960) · [Адаптер LMX: archive.lm2:13866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13866)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_createCCtx_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1960)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1960 (zstd: ZSTD_createCCtx_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1960) · [Адаптер LMX: archive.lm2:13866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13866)
 
 
 <a id="method-capi_06471215fc1afac5"></a>
@@ -3025,7 +3025,7 @@ archive\zstd\createCCtx_advanced(input_customMem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dictBuffer` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Размер словаря в байтах для анализа, подготовки или оценки ресурсов. † |
 | `compressionLevel` | `int` | Уровень сжатия для настройки Zstandard. † |
 
@@ -3057,7 +3057,7 @@ static void compress(const char* fname, const char* oname, const ZSTD_CDict* cdi
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_createCDict`](../archive.lm2#L14424):**
+**Форма вызова [`ZSTD_createCDict`](../archive.lm2#L14344):**
 
 ```lm2
 archive\zstd\createCDict(input_dictBuffer input_dictSize input_compressionLevel)
@@ -3076,9 +3076,9 @@ ZSTD_CDict может быть создан один раз и использо�
 
 **Реализация C:** [zstd.c:29307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29307)
 
-Источник: [zstd.h:1022](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1022) · [zstd.h:1034](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1034) · [dictionary_compression.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/dictionary_compression.c#L33)
+Источник: [zstd.h:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1022) · [Адаптер LMX: archive.lm2:14331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14331) · [zstd.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1034) · [Адаптер LMX: archive.lm2:14331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14331) · [dictionary_compression.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=ru#line-33)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_createCDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1034)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1034 (zstd: ZSTD_createCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1034) · [Адаптер LMX: archive.lm2:14331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14331)
 
 
 <a id="method-capi_b6bcc1abbb1b473e"></a>
@@ -3088,7 +3088,7 @@ ZSTD_CDict может быть создан один раз и использо�
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dict` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 | `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Выбирает копирование байтов словаря либо сохранение ссылки на словарь вызывающей стороны. † |
 | `dictContentType` | `ZSTD_dictContentType_e` | Выбирает автоматическое распознавание, необработанную историю либо полный словарь Zstandard. † |
@@ -3103,7 +3103,7 @@ ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced ( const void * dict , 
 
 **Нативный результат:** `ZSTD_CDict *`.
 
-**Форма вызова [`ZSTD_createCDict_advanced`](../archive.lm2#L14388):**
+**Форма вызова [`ZSTD_createCDict_advanced`](../archive.lm2#L14306):**
 
 ```lm2
 archive\zstd\createCDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams input_customMem)
@@ -3111,9 +3111,9 @@ archive\zstd\createCDict_advanced(input_dict input_dictSize input_dictLoadMethod
 
 **Реализация C:** [zstd.c:29215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29215)
 
-Источник: [zstd.h:1965](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1965)
+Источник: [zstd.h:1965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1965) · [Адаптер LMX: archive.lm2:14289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14289)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_createCDict_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1965)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1965 (zstd: ZSTD_createCDict_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1965) · [Адаптер LMX: archive.lm2:14289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14289)
 
 
 <a id="method-capi_5af12ec3d6fa4b3b"></a>
@@ -3125,11 +3125,11 @@ archive\zstd\createCDict_advanced(input_dict input_dictSize input_dictLoadMethod
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dict` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 | `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Выбирает копирование байтов словаря либо сохранение ссылки на словарь вызывающей стороны. † |
 | `dictContentType` | `ZSTD_dictContentType_e` | Выбирает автоматическое распознавание, необработанную историю либо полный словарь Zstandard. † |
-| `cctxParams` | `@const_ZSTD_CCtx_params` | Настройки сжатия Zstandard, передаваемые операции. † |
+| `cctxParams` | `const: @ZSTD_CCtx_params` | Настройки сжатия Zstandard, передаваемые операции. † |
 | `customMem` | `ZSTD_customMem` | Пользовательские обработчики выделения и освобождения памяти с контекстом аллокатора. † |
 
 **Тип результата LMX:** `@ZSTD_CDict`.
@@ -3140,7 +3140,7 @@ ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced2 ( const void * dict ,
 
 **Нативный результат:** `ZSTD_CDict *`.
 
-**Форма вызова [`ZSTD_createCDict_advanced2`](../archive.lm2#L14368):**
+**Форма вызова [`ZSTD_createCDict_advanced2`](../archive.lm2#L14284):**
 
 ```lm2
 archive\zstd\createCDict_advanced2(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cctxParams input_customMem)
@@ -3148,9 +3148,9 @@ archive\zstd\createCDict_advanced2(input_dict input_dictSize input_dictLoadMetho
 
 **Реализация C:** [zstd.c:29292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29292)
 
-Источник: [zstd.h:1988](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1988) · [zstd.h:1991](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1991)
+Источник: [zstd.h:1988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1988) · [Адаптер LMX: archive.lm2:14266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14266) · [zstd.h:1991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1991) · [Адаптер LMX: archive.lm2:14266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14266)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_createCDict_advanced2](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1991)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1991 (zstd: ZSTD_createCDict_advanced2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1991) · [Адаптер LMX: archive.lm2:14266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14266)
 
 
 <a id="method-capi_64643ee7b93df014"></a>
@@ -3162,7 +3162,7 @@ archive\zstd\createCDict_advanced2(input_dict input_dictSize input_dictLoadMetho
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dictBuffer` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Размер словаря в байтах для анализа, подготовки или оценки ресурсов. † |
 | `compressionLevel` | `int` | Уровень сжатия для настройки Zstandard. † |
 
@@ -3174,7 +3174,7 @@ ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_byReference ( const void * dict
 
 **Нативный результат:** `ZSTD_CDict *`.
 
-**Форма вызова [`ZSTD_createCDict_byReference`](../archive.lm2#L14434):**
+**Форма вызова [`ZSTD_createCDict_byReference`](../archive.lm2#L14354):**
 
 ```lm2
 archive\zstd\createCDict_byReference(input_dictBuffer input_dictSize input_compressionLevel)
@@ -3182,9 +3182,9 @@ archive\zstd\createCDict_byReference(input_dictBuffer input_dictSize input_compr
 
 **Реализация C:** [zstd.c:29318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29318)
 
-Источник: [zstd.h:2009](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2009) · [zstd.h:2015](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2015)
+Источник: [zstd.h:2009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2009) · [Адаптер LMX: archive.lm2:14331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14331) · [zstd.h:2015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2015) · [Адаптер LMX: archive.lm2:14331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14331)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_createCDict_byReference](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2015)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2015 (zstd: ZSTD_createCDict_byReference)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2015) · [Адаптер LMX: archive.lm2:14331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14331)
 
 
 <a id="method-capi_de49286640ae8dd7"></a>
@@ -3202,7 +3202,7 @@ ZSTDLIB_API ZSTD_CStream * ZSTD_createCStream ( void )
 
 **Нативный результат:** `ZSTD_CStream *`.
 
-**Форма вызова [`ZSTD_createCStream`](../archive.lm2#L15914):**
+**Форма вызова [`ZSTD_createCStream`](../archive.lm2#L15871):**
 
 ```lm2
 archive\zstd\createCStream()
@@ -3210,9 +3210,9 @@ archive\zstd\createCStream()
 
 **Реализация C:** [zstd.c:29519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29519)
 
-Источник: [zstd.h:809](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L809)
+Источник: [zstd.h:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-809) · [Адаптер LMX: archive.lm2:15866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15866)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_createCStream](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L809)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:809 (zstd: ZSTD_createCStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-809) · [Адаптер LMX: archive.lm2:15866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15866)
 
 
 <a id="method-capi_0c816f0d0bef0ce0"></a>
@@ -3232,7 +3232,7 @@ ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_createCStream_advanced ( ZSTD_customMem c
 
 **Нативный результат:** `ZSTD_CStream *`.
 
-**Форма вызова [`ZSTD_createCStream_advanced`](../archive.lm2#L13867):**
+**Форма вызова [`ZSTD_createCStream_advanced`](../archive.lm2#L13880):**
 
 ```lm2
 archive\zstd\createCStream_advanced(input_customMem)
@@ -3240,9 +3240,9 @@ archive\zstd\createCStream_advanced(input_customMem)
 
 **Реализация C:** [zstd.c:29530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29530)
 
-Источник: [zstd.h:1961](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1961)
+Источник: [zstd.h:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1961) · [Адаптер LMX: archive.lm2:13875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13875)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_createCStream_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1961)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1961 (zstd: ZSTD_createCStream_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1961) · [Адаптер LMX: archive.lm2:13875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13875)
 
 
 <a id="method-capi_9717a8c1ea09e8b2"></a>
@@ -3280,7 +3280,7 @@ CHECK(dSize == rSize, "Impossible because zstd will check this condition!");
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_createDCtx`](../archive.lm2#L15922):**
+**Форма вызова [`ZSTD_createDCtx`](../archive.lm2#L15879):**
 
 ```lm2
 archive\zstd\createDCtx()
@@ -3288,9 +3288,9 @@ archive\zstd\createDCtx()
 
 **Реализация C:** [zstd.c:43436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43436)
 
-Источник: [zstd.h:326](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L326) · [dictionary_decompression.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/dictionary_decompression.c#L62)
+Источник: [zstd.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-326) · [Адаптер LMX: archive.lm2:15874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15874) · [dictionary_decompression.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=ru#line-62)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_createDCtx](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L326)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:326 (zstd: ZSTD_createDCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-326) · [Адаптер LMX: archive.lm2:15874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15874)
 
 
 <a id="method-capi_b0b8b0ddbe49a107"></a>
@@ -3310,7 +3310,7 @@ ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_createDCtx_advanced ( ZSTD_customMem customM
 
 **Нативный результат:** `ZSTD_DCtx *`.
 
-**Форма вызова [`ZSTD_createDCtx_advanced`](../archive.lm2#L13876):**
+**Форма вызова [`ZSTD_createDCtx_advanced`](../archive.lm2#L13889):**
 
 ```lm2
 archive\zstd\createDCtx_advanced(input_customMem)
@@ -3318,9 +3318,9 @@ archive\zstd\createDCtx_advanced(input_customMem)
 
 **Реализация C:** [zstd.c:43431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43431)
 
-Источник: [zstd.h:1962](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1962)
+Источник: [zstd.h:1962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1962) · [Адаптер LMX: archive.lm2:13884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13884)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_createDCtx_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1962)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1962 (zstd: ZSTD_createDCtx_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1962) · [Адаптер LMX: archive.lm2:13884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13884)
 
 
 <a id="method-capi_6a8ab66afd95b092"></a>
@@ -3332,7 +3332,7 @@ archive\zstd\createDCtx_advanced(input_customMem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dictBuffer` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Размер словаря в байтах для анализа, подготовки или оценки ресурсов. † |
 
 **Тип результата LMX:** `@ZSTD_DDict`.
@@ -3363,7 +3363,7 @@ static void decompress(const char* fname, const ZSTD_DDict* ddict)
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_createDDict`](../archive.lm2#L14193):**
+**Форма вызова [`ZSTD_createDDict`](../archive.lm2#L14107):**
 
 ```lm2
 archive\zstd\createDDict(input_dictBuffer input_dictSize)
@@ -3371,9 +3371,9 @@ archive\zstd\createDDict(input_dictBuffer input_dictSize)
 
 **Реализация C:** [zstd.c:42976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-42976)
 
-Источник: [zstd.h:1055](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1055) · [zstd.h:1058](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1058) · [dictionary_decompression.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/dictionary_decompression.c#L24)
+Источник: [zstd.h:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1055) · [Адаптер LMX: archive.lm2:14098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14098) · [zstd.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1058) · [Адаптер LMX: archive.lm2:14098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14098) · [dictionary_decompression.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=ru#line-24)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_createDDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1058)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1058 (zstd: ZSTD_createDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1058) · [Адаптер LMX: archive.lm2:14098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14098)
 
 
 <a id="method-capi_d7e3c880dff31b96"></a>
@@ -3383,7 +3383,7 @@ archive\zstd\createDDict(input_dictBuffer input_dictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dict` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 | `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Выбирает копирование байтов словаря либо сохранение ссылки на словарь вызывающей стороны. † |
 | `dictContentType` | `ZSTD_dictContentType_e` | Выбирает автоматическое распознавание, необработанную историю либо полный словарь Zstandard. † |
@@ -3397,7 +3397,7 @@ ZSTDLIB_STATIC_API ZSTD_DDict * ZSTD_createDDict_advanced ( const void * dict , 
 
 **Нативный результат:** `ZSTD_DDict *`.
 
-**Форма вызова [`ZSTD_createDDict_advanced`](../archive.lm2#L14406):**
+**Форма вызова [`ZSTD_createDDict_advanced`](../archive.lm2#L14326):**
 
 ```lm2
 archive\zstd\createDDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_customMem)
@@ -3405,9 +3405,9 @@ archive\zstd\createDDict_advanced(input_dict input_dictSize input_dictLoadMethod
 
 **Реализация C:** [zstd.c:42960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-42960)
 
-Источник: [zstd.h:1998](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1998)
+Источник: [zstd.h:1998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1998) · [Адаптер LMX: archive.lm2:14311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14311)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_createDDict_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1998)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1998 (zstd: ZSTD_createDDict_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1998) · [Адаптер LMX: archive.lm2:14311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14311)
 
 
 <a id="method-capi_5b939b11f335548d"></a>
@@ -3419,7 +3419,7 @@ archive\zstd\createDDict_advanced(input_dict input_dictSize input_dictLoadMethod
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dictBuffer` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Размер словаря в байтах для анализа, подготовки или оценки ресурсов. † |
 
 **Тип результата LMX:** `@ZSTD_DDict`.
@@ -3430,7 +3430,7 @@ ZSTDLIB_API ZSTD_DDict * ZSTD_createDDict_byReference ( const void * dictBuffer 
 
 **Нативный результат:** `ZSTD_DDict *`.
 
-**Форма вызова [`ZSTD_createDDict_byReference`](../archive.lm2#L14202):**
+**Форма вызова [`ZSTD_createDDict_byReference`](../archive.lm2#L14116):**
 
 ```lm2
 archive\zstd\createDDict_byReference(input_dictBuffer input_dictSize)
@@ -3438,9 +3438,9 @@ archive\zstd\createDDict_byReference(input_dictBuffer input_dictSize)
 
 **Реализация C:** [zstd.c:42986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-42986)
 
-Источник: [zstd.h:1060](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1060) · [zstd.h:1065](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1065)
+Источник: [zstd.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1060) · [Адаптер LMX: archive.lm2:14098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14098) · [zstd.h:1065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1065) · [Адаптер LMX: archive.lm2:14098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14098)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_createDDict_byReference](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1065)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1065 (zstd: ZSTD_createDDict_byReference)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1065) · [Адаптер LMX: archive.lm2:14098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14098)
 
 
 <a id="method-capi_27799ab343d77f2b"></a>
@@ -3458,7 +3458,7 @@ ZSTDLIB_API ZSTD_DStream * ZSTD_createDStream ( void )
 
 **Нативный результат:** `ZSTD_DStream *`.
 
-**Форма вызова [`ZSTD_createDStream`](../archive.lm2#L15930):**
+**Форма вызова [`ZSTD_createDStream`](../archive.lm2#L15887):**
 
 ```lm2
 archive\zstd\createDStream()
@@ -3466,9 +3466,9 @@ archive\zstd\createDStream()
 
 **Реализация C:** [zstd.c:44867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44867)
 
-Источник: [zstd.h:941](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L941)
+Источник: [zstd.h:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-941) · [Адаптер LMX: archive.lm2:15882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15882)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_createDStream](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L941)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:941 (zstd: ZSTD_createDStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-941) · [Адаптер LMX: archive.lm2:15882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15882)
 
 
 <a id="method-capi_23d5343fcde9726c"></a>
@@ -3488,7 +3488,7 @@ ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_createDStream_advanced ( ZSTD_customMem c
 
 **Нативный результат:** `ZSTD_DStream *`.
 
-**Форма вызова [`ZSTD_createDStream_advanced`](../archive.lm2#L13885):**
+**Форма вызова [`ZSTD_createDStream_advanced`](../archive.lm2#L13898):**
 
 ```lm2
 archive\zstd\createDStream_advanced(input_customMem)
@@ -3496,9 +3496,9 @@ archive\zstd\createDStream_advanced(input_customMem)
 
 **Реализация C:** [zstd.c:44878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44878)
 
-Источник: [zstd.h:1963](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1963)
+Источник: [zstd.h:1963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1963) · [Адаптер LMX: archive.lm2:13893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13893)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_createDStream_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1963)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1963 (zstd: ZSTD_createDStream_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1963) · [Адаптер LMX: archive.lm2:13893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13893)
 
 
 <a id="method-capi_90a57ad6d60eae0c"></a>
@@ -3518,7 +3518,7 @@ ZSTDLIB_STATIC_API ZSTD_threadPool * ZSTD_createThreadPool ( size_t numThreads )
 
 **Нативный результат:** `ZSTD_threadPool *`.
 
-**Форма вызова [`ZSTD_createThreadPool`](../archive.lm2#L16269):**
+**Форма вызова [`ZSTD_createThreadPool`](../archive.lm2#L16226):**
 
 ```lm2
 archive\zstd\createThreadPool(input_numThreads)
@@ -3526,9 +3526,9 @@ archive\zstd\createThreadPool(input_numThreads)
 
 **Реализация C:** [zstd.c:7925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-7925)
 
-Источник: [zstd.h:1983](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1983)
+Источник: [zstd.h:1983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1983) · [Адаптер LMX: archive.lm2:16221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16221)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_createThreadPool](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1983)
+**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1983 (zstd: ZSTD_createThreadPool)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1983) · [Адаптер LMX: archive.lm2:16221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16221)
 
 
 <a id="method-capi_566072334303ae06"></a>
@@ -3552,7 +3552,7 @@ ZSTDLIB_API ZSTD_bounds ZSTD_dParam_getBounds ( ZSTD_dParameter dParam )
 - field статуса ошибки, которое необходимо проверить с помощью ZSTD_isError().
 - как нижняя, так и верхняя границы включительно
 
-**Форма вызова [`ZSTD_dParam_getBounds`](../archive.lm2#L13909):**
+**Форма вызова [`ZSTD_dParam_getBounds`](../archive.lm2#L13922):**
 
 ```lm2
 archive\zstd\dParam_getBounds(input_dParam)
@@ -3560,9 +3560,9 @@ archive\zstd\dParam_getBounds(input_dParam)
 
 **Реализация C:** [zstd.c:45023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45023)
 
-Источник: [zstd.h:696](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L696) · [zstd.h:703](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L703)
+Источник: [zstd.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-696) · [Адаптер LMX: archive.lm2:13913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13913) · [zstd.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-703) · [Адаптер LMX: archive.lm2:13913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13913)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_dParam_getBounds](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L703)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:703 (zstd: ZSTD_dParam_getBounds)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-703) · [Адаптер LMX: archive.lm2:13913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13913)
 
 
 <a id="method-capi_2cf106090bb714d1"></a>
@@ -3585,7 +3585,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decodingBufferSize_min ( unsigned long long windo
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decodingBufferSize_min`](../archive.lm2#L16321):**
+**Форма вызова [`ZSTD_decodingBufferSize_min`](../archive.lm2#L16279):**
 
 ```lm2
 archive\zstd\decodingBufferSize_min(input_windowSize input_frameContentSize)
@@ -3593,9 +3593,9 @@ archive\zstd\decodingBufferSize_min(input_windowSize input_frameContentSize)
 
 **Реализация C:** [zstd.c:45195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45195)
 
-Источник: [zstd.h:3197](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3197)
+Источник: [zstd.h:3197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3197) · [Адаптер LMX: archive.lm2:16270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16270)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_decodingBufferSize_min](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3197)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3197 (zstd: ZSTD_decodingBufferSize_min)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3197) · [Адаптер LMX: archive.lm2:16270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16270)
 
 
 <a id="method-capi_ad16ae631e328c4a"></a>
@@ -3609,7 +3609,7 @@ archive\zstd\decodingBufferSize_min(input_windowSize input_frameContentSize)
 |---|---|---|
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `compressedSize` | `size_t` | Длина предоставленного сжатого входа в байтах. † |
 
 **Тип результата LMX:** `size_t`.
@@ -3641,7 +3641,7 @@ printf("%25s : %6u -> %7u \n", fname, (unsigned)cSize, (unsigned)rSize);
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_decompress`](../archive.lm2#L15636):**
+**Форма вызова [`ZSTD_decompress`](../archive.lm2#L15584):**
 
 ```lm2
 archive\zstd\decompress(input_dst input_dstCapacity input_src input_compressedSize)
@@ -3649,9 +3649,9 @@ archive\zstd\decompress(input_dst input_dstCapacity input_src input_compressedSi
 
 **Реализация C:** [zstd.c:44373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44373)
 
-Источник: [zstd.h:164](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L164) · [zstd.h:173](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L173) · [simple_decompression.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/simple_decompression.c#L37)
+Источник: [zstd.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-164) · [Адаптер LMX: archive.lm2:15567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15567) · [zstd.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-173) · [Адаптер LMX: archive.lm2:15567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15567) · [simple_decompression.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_decompression.c&lang=ru#line-37)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_decompress](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L173)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:173 (zstd: ZSTD_decompress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-173) · [Адаптер LMX: archive.lm2:15567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15567)
 
 
 <a id="method-capi_5274d213365784b7"></a>
@@ -3673,7 +3673,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin ( ZSTD_DCtx * dctx )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decompressBegin`](../archive.lm2#L16059):**
+**Форма вызова [`ZSTD_decompressBegin`](../archive.lm2#L16016):**
 
 ```lm2
 archive\zstd\decompressBegin(input_dctx)
@@ -3681,9 +3681,9 @@ archive\zstd\decompressBegin(input_dctx)
 
 **Реализация C:** [zstd.c:44747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44747)
 
-Источник: [zstd.h:3199](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3199) · [zstd.h:3206](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3206)
+Источник: [zstd.h:3199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3199) · [Адаптер LMX: archive.lm2:16007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16007) · [zstd.h:3206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3206) · [Адаптер LMX: archive.lm2:16007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16007)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_decompressBegin](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3206)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3206 (zstd: ZSTD_decompressBegin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3206) · [Адаптер LMX: archive.lm2:16007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16007)
 
 
 <a id="method-capi_3820e06f91e5ef2a"></a>
@@ -3694,7 +3694,7 @@ archive\zstd\decompressBegin(input_dctx)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
-| `ddict` | `@const_ZSTD_DDict` | Подготовленный словарь распаковки Zstandard. † |
+| `ddict` | `const: @ZSTD_DDict` | Подготовленный словарь распаковки Zstandard. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -3704,7 +3704,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDDict ( ZSTD_DCtx * dctx , c
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decompressBegin_usingDDict`](../archive.lm2#L15325):**
+**Форма вызова [`ZSTD_decompressBegin_usingDDict`](../archive.lm2#L15259):**
 
 ```lm2
 archive\zstd\decompressBegin_usingDDict(input_dctx input_ddict)
@@ -3712,9 +3712,9 @@ archive\zstd\decompressBegin_usingDDict(input_dctx input_ddict)
 
 **Реализация C:** [zstd.c:44792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44792)
 
-Источник: [zstd.h:3208](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3208)
+Источник: [zstd.h:3208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3208) · [Адаптер LMX: archive.lm2:15241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15241)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_decompressBegin_usingDDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3208)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3208 (zstd: ZSTD_decompressBegin_usingDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3208) · [Адаптер LMX: archive.lm2:15241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15241)
 
 
 <a id="method-capi_a3ef8128b5314c9a"></a>
@@ -3725,7 +3725,7 @@ archive\zstd\decompressBegin_usingDDict(input_dctx input_ddict)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
-| `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dict` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -3736,7 +3736,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDict ( ZSTD_DCtx * dctx , co
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decompressBegin_usingDict`](../archive.lm2#L15133):**
+**Форма вызова [`ZSTD_decompressBegin_usingDict`](../archive.lm2#L15064):**
 
 ```lm2
 archive\zstd\decompressBegin_usingDict(input_dctx input_dict input_dictSize)
@@ -3744,9 +3744,9 @@ archive\zstd\decompressBegin_usingDict(input_dctx input_dict input_dictSize)
 
 **Реализация C:** [zstd.c:44776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44776)
 
-Источник: [zstd.h:3207](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3207)
+Источник: [zstd.h:3207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3207) · [Адаптер LMX: archive.lm2:15028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15028)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_decompressBegin_usingDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3207)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3207 (zstd: ZSTD_decompressBegin_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3207) · [Адаптер LMX: archive.lm2:15028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15028)
 
 
 <a id="method-capi_bf8b1a4f34d984b4"></a>
@@ -3759,7 +3759,7 @@ archive\zstd\decompressBegin_usingDict(input_dctx input_dict input_dictSize)
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 ```c
@@ -3772,9 +3772,9 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 **Реализация C:** [zstd.c:47985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-47985)
 
-Источник: [zstd.h:3287](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3287)
+Источник: [zstd.h:3287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3287) · [Описание LMX: archives_zstd.lmx:160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-160)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_decompressBlock](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3287)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3287 (zstd: ZSTD_decompressBlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3287) · [Описание LMX: archives_zstd.lmx:160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-160)
 
 
 <a id="method-capi_1f25ccb11bc703ff"></a>
@@ -3786,7 +3786,7 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 **Тип результата LMX:** `ulonglong`.
@@ -3804,7 +3804,7 @@ note 2 : верхняя граница является точной, когда
 примечание 3: если field размера в распакованном виде недоступно, верхняя граница для этого frame рассчитывается по формуле:
 верхняя граница = # блоков * мин(128 KB, Window_Size)
 
-**Форма вызова [`ZSTD_decompressBound`](../archive.lm2#L14316):**
+**Форма вызова [`ZSTD_decompressBound`](../archive.lm2#L14230):**
 
 ```lm2
 archive\zstd\decompressBound(input_src input_srcSize)
@@ -3812,9 +3812,9 @@ archive\zstd\decompressBound(input_src input_srcSize)
 
 **Реализация C:** [zstd.c:43957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43957)
 
-Источник: [zstd.h:1578](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1578) · [zstd.h:1592](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1592)
+Источник: [zstd.h:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1578) · [Адаптер LMX: archive.lm2:14214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14214) · [zstd.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1592) · [Адаптер LMX: archive.lm2:14214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14214)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_decompressBound](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1592)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1592 (zstd: ZSTD_decompressBound)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1592) · [Адаптер LMX: archive.lm2:14214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14214)
 
 
 <a id="method-capi_9c211fad7df28e49"></a>
@@ -3829,7 +3829,7 @@ archive\zstd\decompressBound(input_src input_srcSize)
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Должен точно совпадать с ожидаемым числом bytes (см. ZSTD_nextSrcSizeToDecompress()). |
 
 **Тип результата LMX:** `size_t`.
@@ -3840,7 +3840,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressContinue ( ZSTD_DCtx * dctx , void * ds
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decompressContinue`](../archive.lm2#L15218):**
+**Форма вызова [`ZSTD_decompressContinue`](../archive.lm2#L15152):**
 
 ```lm2
 archive\zstd\decompressContinue(input_dctx input_dst input_dstCapacity input_src input_srcSize)
@@ -3848,9 +3848,9 @@ archive\zstd\decompressContinue(input_dctx input_dst input_dstCapacity input_src
 
 **Реализация C:** [zstd.c:44447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44447)
 
-Источник: [zstd.h:3212](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3212) · [zstd.h:3218](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3218) · [zstd.c:44444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L44444)
+Источник: [zstd.h:3212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3212) · [Адаптер LMX: archive.lm2:15136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15136) · [zstd.h:3218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3218) · [Адаптер LMX: archive.lm2:15136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15136) · [zstd.c:44444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44444)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_decompressContinue](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3218)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3218 (zstd: ZSTD_decompressContinue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3218) · [Адаптер LMX: archive.lm2:15136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15136)
 
 
 <a id="method-capi_bfaccc708e5dbecf"></a>
@@ -3865,7 +3865,7 @@ archive\zstd\decompressContinue(input_dctx input_dst input_dstCapacity input_src
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -3876,7 +3876,7 @@ ZSTDLIB_API size_t ZSTD_decompressDCtx ( ZSTD_DCtx * dctx , void * dst , size_t 
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decompressDCtx`](../archive.lm2#L15230):**
+**Форма вызова [`ZSTD_decompressDCtx`](../archive.lm2#L15164):**
 
 ```lm2
 archive\zstd\decompressDCtx(input_dctx input_dst input_dstCapacity input_src input_srcSize)
@@ -3884,9 +3884,9 @@ archive\zstd\decompressDCtx(input_dctx input_dst input_dstCapacity input_src inp
 
 **Реализация C:** [zstd.c:44358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44358)
 
-Источник: [zstd.h:329](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L329) · [zstd.h:337](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L337)
+Источник: [zstd.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-329) · [Адаптер LMX: archive.lm2:15136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15136) · [zstd.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-337) · [Адаптер LMX: archive.lm2:15136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15136)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_decompressDCtx](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L337)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:337 (zstd: ZSTD_decompressDCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-337) · [Адаптер LMX: archive.lm2:15136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15136)
 
 
 <a id="method-capi_679d14c1ce5224b2"></a>
@@ -3936,7 +3936,7 @@ if (isEmpty) {
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_decompressStream`](../archive.lm2#L15367):**
+**Форма вызова [`ZSTD_decompressStream`](../archive.lm2#L15301):**
 
 ```lm2
 archive\zstd\decompressStream(input_zds input_output input_input)
@@ -3955,9 +3955,9 @@ function потоковой декомпрессии.
 
 **Реализация C:** [zstd.c:45293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45293)
 
-Источник: [zstd.h:956](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L956) · [zstd.h:981](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L981) · [streaming_decompression.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/streaming_decompression.c#L56)
+Источник: [zstd.h:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-956) · [Адаптер LMX: archive.lm2:15280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15280) · [zstd.h:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-981) · [Адаптер LMX: archive.lm2:15280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15280) · [streaming_decompression.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_decompression.c&lang=ru#line-56)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_decompressStream](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L981)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:981 (zstd: ZSTD_decompressStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-981) · [Адаптер LMX: archive.lm2:15280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15280)
 
 
 <a id="method-capi_de82321fd284fd28"></a>
@@ -3973,7 +3973,7 @@ function потоковой декомпрессии.
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
 | `dstPos` | `@size_t` | Выходная позиция в байтах, обновляемая после записанных данных. † |
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 | `srcPos` | `@size_t` | Входная позиция в байтах, обновляемая до позиции после использованных данных. † |
 
@@ -3985,7 +3985,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressStream_simpleArgs ( ZSTD_DCtx * dctx , 
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decompressStream_simpleArgs`](../archive.lm2#L15302):**
+**Форма вызова [`ZSTD_decompressStream_simpleArgs`](../archive.lm2#L15236):**
 
 ```lm2
 archive\zstd\decompressStream_simpleArgs(input_dctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos)
@@ -3993,9 +3993,9 @@ archive\zstd\decompressStream_simpleArgs(input_dctx input_dst input_dstCapacity 
 
 **Реализация C:** [zstd.c:45621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45621)
 
-Источник: [zstd.h:2679](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2679) · [zstd.h:2685](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2685)
+Источник: [zstd.h:2679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2679) · [Адаптер LMX: archive.lm2:15217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15217) · [zstd.h:2685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2685) · [Адаптер LMX: archive.lm2:15217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15217)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_decompressStream_simpleArgs](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2685)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2685 (zstd: ZSTD_decompressStream_simpleArgs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2685) · [Адаптер LMX: archive.lm2:15217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15217)
 
 
 <a id="method-capi_9300c14320bcd1df"></a>
@@ -4010,9 +4010,9 @@ archive\zstd\decompressStream_simpleArgs(input_dctx input_dst input_dstCapacity 
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
-| `ddict` | `@const_ZSTD_DDict` | Подготовленный словарь распаковки Zstandard. † |
+| `ddict` | `const: @ZSTD_DDict` | Подготовленный словарь распаковки Zstandard. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -4042,7 +4042,7 @@ printf("%25s : %6u -> %7u \n", fname, (unsigned)cSize, (unsigned)rSize);
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_decompress_usingDDict`](../archive.lm2#L15278):**
+**Форма вызова [`ZSTD_decompress_usingDDict`](../archive.lm2#L15212):**
 
 ```lm2
 archive\zstd\decompress_usingDDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_ddict)
@@ -4050,9 +4050,9 @@ archive\zstd\decompress_usingDDict(input_dctx input_dst input_dstCapacity input_
 
 **Реализация C:** [zstd.c:44851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44851)
 
-Источник: [zstd.h:1072](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1072) · [zstd.h:1078](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1078) · [dictionary_decompression.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/dictionary_decompression.c#L64)
+Источник: [zstd.h:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1072) · [Адаптер LMX: archive.lm2:15194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15194) · [zstd.h:1078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1078) · [Адаптер LMX: archive.lm2:15194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15194) · [dictionary_decompression.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=ru#line-64)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_decompress_usingDDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1078)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1078 (zstd: ZSTD_decompress_usingDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1078) · [Адаптер LMX: archive.lm2:15194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15194)
 
 
 <a id="method-capi_b3552a02896e9e53"></a>
@@ -4067,9 +4067,9 @@ archive\zstd\decompress_usingDDict(input_dctx input_dst input_dstCapacity input_
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
-| `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dict` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -4080,7 +4080,7 @@ ZSTDLIB_API size_t ZSTD_decompress_usingDict ( ZSTD_DCtx * dctx , void * dst , s
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_decompress_usingDict`](../archive.lm2#L15255):**
+**Форма вызова [`ZSTD_decompress_usingDict`](../archive.lm2#L15189):**
 
 ```lm2
 archive\zstd\decompress_usingDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize)
@@ -4088,9 +4088,9 @@ archive\zstd\decompress_usingDict(input_dctx input_dst input_dstCapacity input_s
 
 **Реализация C:** [zstd.c:44330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44330)
 
-Источник: [zstd.h:1003](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1003) · [zstd.h:1011](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1011)
+Источник: [zstd.h:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1003) · [Адаптер LMX: archive.lm2:15169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15169) · [zstd.h:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1011) · [Адаптер LMX: archive.lm2:15169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15169)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_decompress_usingDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1011)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1011 (zstd: ZSTD_decompress_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1011) · [Адаптер LMX: archive.lm2:15169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15169)
 
 
 <a id="method-capi_e6c5d428dab7e149"></a>
@@ -4102,7 +4102,7 @@ Zstd поддерживает декомпрессию на месте, при �
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_void_ptr` | Сжатый frame(ы) |
+| `src` | `const: @` | Сжатый frame(ы) |
 | `srcSize` | `size_t` | Размер сжатого frame(ов) |
 
 **Тип результата LMX:** `size_t`.
@@ -4113,7 +4113,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressionMargin ( const void * src , size_t s
 
 **Результат:** Запас декомпрессии или ошибка, которую можно проверить с помощью ZSTD_isError().
 
-**Форма вызова [`ZSTD_decompressionMargin`](../archive.lm2#L14254):**
+**Форма вызова [`ZSTD_decompressionMargin`](../archive.lm2#L14168):**
 
 ```lm2
 archive\zstd\decompressionMargin(input_src input_srcSize)
@@ -4137,9 +4137,9 @@ v v v
 
 </details>
 
-Источник: [zstd.h:1605](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1605) · [zstd.h:1628](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1628)
+Источник: [zstd.h:1605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1605) · [Адаптер LMX: archive.lm2:14157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14157) · [zstd.h:1628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1628) · [Адаптер LMX: archive.lm2:14157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14157)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_decompressionMargin](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1628)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1628 (zstd: ZSTD_decompressionMargin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1628) · [Адаптер LMX: archive.lm2:14157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14157)
 
 
 <a id="method-capi_dfaf2482220625de"></a>
@@ -4159,7 +4159,7 @@ ZSTDLIB_API int ZSTD_defaultCLevel ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ZSTD_defaultCLevel`](../archive.lm2#L15865):**
+**Форма вызова [`ZSTD_defaultCLevel`](../archive.lm2#L15822):**
 
 ```lm2
 archive\zstd\defaultCLevel()
@@ -4167,9 +4167,9 @@ archive\zstd\defaultCLevel()
 
 **Реализация C:** [zstd.c:31933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-31933)
 
-Источник: [zstd.h:286](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L286)
+Источник: [zstd.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-286) · [Адаптер LMX: archive.lm2:15816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15816)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_defaultCLevel](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L286)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:286 (zstd: ZSTD_defaultCLevel)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-286) · [Адаптер LMX: archive.lm2:15816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15816)
 
 
 <a id="method-capi_fe1d50c3f54854fe"></a>
@@ -4192,7 +4192,7 @@ ZSTDLIB_API size_t ZSTD_endStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_endStream`](../archive.lm2#L15017):**
+**Форма вызова [`ZSTD_endStream`](../archive.lm2#L14948):**
 
 ```lm2
 archive\zstd\endStream(input_zcs input_output)
@@ -4200,9 +4200,9 @@ archive\zstd\endStream(input_zcs input_output)
 
 **Реализация C:** [zstd.c:31777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-31777)
 
-Источник: [zstd.h:902](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L902) · [zstd.h:903](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L903)
+Источник: [zstd.h:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-902) · [Адаптер LMX: archive.lm2:14940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14940) · [zstd.h:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-903) · [Адаптер LMX: archive.lm2:14940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14940)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_endStream](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L903)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:903 (zstd: ZSTD_endStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-903) · [Адаптер LMX: archive.lm2:14940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14940)
 
 
 <a id="method-capi_71d2b336e05d254d"></a>
@@ -4224,7 +4224,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize ( int maxCompressionLevel )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCCtxSize`](../archive.lm2#L14132):**
+**Форма вызова [`ZSTD_estimateCCtxSize`](../archive.lm2#L14045):**
 
 ```lm2
 archive\zstd\estimateCCtxSize(input_maxCompressionLevel)
@@ -4249,9 +4249,9 @@ ZSTD_estimateCCtxSize_usingCCtxParams() вернет error code, если ZSTD_c
 
 **Реализация C:** [zstd.c:25407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25407)
 
-Источник: [zstd.h:1826](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1826) · [zstd.h:1853](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1853)
+Источник: [zstd.h:1826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1826) · [Адаптер LMX: archive.lm2:14037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14037) · [zstd.h:1853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1853) · [Адаптер LMX: archive.lm2:14037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14037)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_estimateCCtxSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1853)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1853 (zstd: ZSTD_estimateCCtxSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1853) · [Адаптер LMX: archive.lm2:14037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14037)
 
 
 <a id="method-capi_63daf399bfb00f0a"></a>
@@ -4261,7 +4261,7 @@ ZSTD_estimateCCtxSize_usingCCtxParams() вернет error code, если ZSTD_c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `@const_ZSTD_CCtx_params` | Настройки сжатия Zstandard, передаваемые операции. † |
+| `params` | `const: @ZSTD_CCtx_params` | Настройки сжатия Zstandard, передаваемые операции. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -4271,7 +4271,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCCtxParams ( const ZSTD_CCt
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCCtxSize_usingCCtxParams`](../archive.lm2#L16143):**
+**Форма вызова [`ZSTD_estimateCCtxSize_usingCCtxParams`](../archive.lm2#L16100):**
 
 ```lm2
 archive\zstd\estimateCCtxSize_usingCCtxParams(input_params)
@@ -4279,9 +4279,9 @@ archive\zstd\estimateCCtxSize_usingCCtxParams(input_params)
 
 **Реализация C:** [zstd.c:25358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25358)
 
-Источник: [zstd.h:1855](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1855)
+Источник: [zstd.h:1855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1855) · [Адаптер LMX: archive.lm2:16095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16095)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_estimateCCtxSize_usingCCtxParams](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1855)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1855 (zstd: ZSTD_estimateCCtxSize_usingCCtxParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1855) · [Адаптер LMX: archive.lm2:16095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16095)
 
 
 <a id="method-capi_d7d6a878e04b7eca"></a>
@@ -4301,7 +4301,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCParams ( ZSTD_compressionP
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCCtxSize_usingCParams`](../archive.lm2#L13822):**
+**Форма вызова [`ZSTD_estimateCCtxSize_usingCParams`](../archive.lm2#L13835):**
 
 ```lm2
 archive\zstd\estimateCCtxSize_usingCParams(input_cParams)
@@ -4309,9 +4309,9 @@ archive\zstd\estimateCCtxSize_usingCParams(input_cParams)
 
 **Реализация C:** [zstd.c:25377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25377)
 
-Источник: [zstd.h:1854](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1854)
+Источник: [zstd.h:1854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1854) · [Адаптер LMX: archive.lm2:13830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13830)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_estimateCCtxSize_usingCParams](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1854)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1854 (zstd: ZSTD_estimateCCtxSize_usingCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1854) · [Адаптер LMX: archive.lm2:13830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13830)
 
 
 <a id="method-capi_7b98909dc81e2d4a"></a>
@@ -4334,7 +4334,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCDictSize ( size_t dictSize , int compres
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCDictSize`](../archive.lm2#L15846):**
+**Форма вызова [`ZSTD_estimateCDictSize`](../archive.lm2#L15803):**
 
 ```lm2
 archive\zstd\estimateCDictSize(input_dictSize input_compressionLevel)
@@ -4342,9 +4342,9 @@ archive\zstd\estimateCDictSize(input_dictSize input_compressionLevel)
 
 **Реализация C:** [zstd.c:29109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29109)
 
-Источник: [zstd.h:1884](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1884) · [zstd.h:1891](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1891)
+Источник: [zstd.h:1884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1884) · [Адаптер LMX: archive.lm2:15792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15792) · [zstd.h:1891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1891) · [Адаптер LMX: archive.lm2:15792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15792)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_estimateCDictSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1891)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1891 (zstd: ZSTD_estimateCDictSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1891) · [Адаптер LMX: archive.lm2:15792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15792)
 
 
 <a id="method-capi_5af7d6123f171e3b"></a>
@@ -4366,7 +4366,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCDictSize_advanced ( size_t dictSize , ZS
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCDictSize_advanced`](../archive.lm2#L15818):**
+**Форма вызова [`ZSTD_estimateCDictSize_advanced`](../archive.lm2#L15774):**
 
 ```lm2
 archive\zstd\estimateCDictSize_advanced(input_dictSize input_cParams input_dictLoadMethod)
@@ -4374,9 +4374,9 @@ archive\zstd\estimateCDictSize_advanced(input_dictSize input_cParams input_dictL
 
 **Реализация C:** [zstd.c:29096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29096)
 
-Источник: [zstd.h:1892](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1892)
+Источник: [zstd.h:1892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1892) · [Адаптер LMX: archive.lm2:15764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15764)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_estimateCDictSize_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1892)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1892 (zstd: ZSTD_estimateCDictSize_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1892) · [Адаптер LMX: archive.lm2:15764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15764)
 
 
 <a id="method-capi_54b1dee9d87ca3d2"></a>
@@ -4398,7 +4398,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize ( int maxCompressionLevel )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCStreamSize`](../archive.lm2#L14141):**
+**Форма вызова [`ZSTD_estimateCStreamSize`](../archive.lm2#L14054):**
 
 ```lm2
 archive\zstd\estimateCStreamSize(input_maxCompressionLevel)
@@ -4425,9 +4425,9 @@ ZSTD_estimateCStreamSize_usingCCtxParams() вернет error code, если ZST
 
 **Реализация C:** [zstd.c:25466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25466)
 
-Источник: [zstd.h:1858](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1858) · [zstd.h:1878](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1878)
+Источник: [zstd.h:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1858) · [Адаптер LMX: archive.lm2:14037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14037) · [zstd.h:1878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1878) · [Адаптер LMX: archive.lm2:14037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14037)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_estimateCStreamSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1878)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1878 (zstd: ZSTD_estimateCStreamSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1878) · [Адаптер LMX: archive.lm2:14037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14037)
 
 
 <a id="method-capi_e17b59ec85ca081b"></a>
@@ -4437,7 +4437,7 @@ ZSTD_estimateCStreamSize_usingCCtxParams() вернет error code, если ZST
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `@const_ZSTD_CCtx_params` | Настройки сжатия Zstandard, передаваемые операции. † |
+| `params` | `const: @ZSTD_CCtx_params` | Настройки сжатия Zstandard, передаваемые операции. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -4447,7 +4447,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCCtxParams ( const ZSTD_
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCStreamSize_usingCCtxParams`](../archive.lm2#L16148):**
+**Форма вызова [`ZSTD_estimateCStreamSize_usingCCtxParams`](../archive.lm2#L16105):**
 
 ```lm2
 archive\zstd\estimateCStreamSize_usingCCtxParams(input_params)
@@ -4455,9 +4455,9 @@ archive\zstd\estimateCStreamSize_usingCCtxParams(input_params)
 
 **Реализация C:** [zstd.c:25419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25419)
 
-Источник: [zstd.h:1880](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1880)
+Источник: [zstd.h:1880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1880) · [Адаптер LMX: archive.lm2:16095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16095)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_estimateCStreamSize_usingCCtxParams](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1880)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1880 (zstd: ZSTD_estimateCStreamSize_usingCCtxParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1880) · [Адаптер LMX: archive.lm2:16095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16095)
 
 
 <a id="method-capi_af004c4456b31fea"></a>
@@ -4477,7 +4477,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCParams ( ZSTD_compressi
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateCStreamSize_usingCParams`](../archive.lm2#L13827):**
+**Форма вызова [`ZSTD_estimateCStreamSize_usingCParams`](../archive.lm2#L13840):**
 
 ```lm2
 archive\zstd\estimateCStreamSize_usingCParams(input_cParams)
@@ -4485,9 +4485,9 @@ archive\zstd\estimateCStreamSize_usingCParams(input_cParams)
 
 **Реализация C:** [zstd.c:25443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25443)
 
-Источник: [zstd.h:1879](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1879)
+Источник: [zstd.h:1879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1879) · [Адаптер LMX: archive.lm2:13830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13830)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_estimateCStreamSize_usingCParams](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1879)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1879 (zstd: ZSTD_estimateCStreamSize_usingCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1879) · [Адаптер LMX: archive.lm2:13830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13830)
 
 
 <a id="method-capi_4593046add561c9c"></a>
@@ -4505,7 +4505,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDCtxSize ( void )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateDCtxSize`](../archive.lm2#L15966):**
+**Форма вызова [`ZSTD_estimateDCtxSize`](../archive.lm2#L15923):**
 
 ```lm2
 archive\zstd\estimateDCtxSize()
@@ -4513,9 +4513,9 @@ archive\zstd\estimateDCtxSize()
 
 **Реализация C:** [zstd.c:43353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43353)
 
-Источник: [zstd.h:1856](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1856)
+Источник: [zstd.h:1856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1856) · [Адаптер LMX: archive.lm2:15890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15890)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_estimateDCtxSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1856)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1856 (zstd: ZSTD_estimateDCtxSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1856) · [Адаптер LMX: archive.lm2:15890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15890)
 
 
 <a id="method-capi_e774c65661fac9f3"></a>
@@ -4536,7 +4536,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDDictSize ( size_t dictSize , ZSTD_dictLo
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateDDictSize`](../archive.lm2#L15830):**
+**Форма вызова [`ZSTD_estimateDDictSize`](../archive.lm2#L15787):**
 
 ```lm2
 archive\zstd\estimateDDictSize(input_dictSize input_dictLoadMethod)
@@ -4544,9 +4544,9 @@ archive\zstd\estimateDDictSize(input_dictSize input_dictLoadMethod)
 
 **Реализация C:** [zstd.c:43030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43030)
 
-Источник: [zstd.h:1893](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1893)
+Источник: [zstd.h:1893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1893) · [Адаптер LMX: archive.lm2:15779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15779)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_estimateDDictSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1893)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1893 (zstd: ZSTD_estimateDDictSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1893) · [Адаптер LMX: archive.lm2:15779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15779)
 
 
 <a id="method-capi_b12d9dc9727f1800"></a>
@@ -4566,7 +4566,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize ( size_t maxWindowSize )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateDStreamSize`](../archive.lm2#L16260):**
+**Форма вызова [`ZSTD_estimateDStreamSize`](../archive.lm2#L16217):**
 
 ```lm2
 archive\zstd\estimateDStreamSize(input_maxWindowSize)
@@ -4574,9 +4574,9 @@ archive\zstd\estimateDStreamSize(input_maxWindowSize)
 
 **Реализация C:** [zstd.c:45200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45200)
 
-Источник: [zstd.h:1881](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1881)
+Источник: [zstd.h:1881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1881) · [Адаптер LMX: archive.lm2:16212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16212)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_estimateDStreamSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1881)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1881 (zstd: ZSTD_estimateDStreamSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1881) · [Адаптер LMX: archive.lm2:16212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16212)
 
 
 <a id="method-capi_a522d9c627454efb"></a>
@@ -4586,7 +4586,7 @@ archive\zstd\estimateDStreamSize(input_maxWindowSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_void_ptr` | Байты закодированного кадра для анализа заголовка или пропускаемого содержимого. † |
+| `src` | `const: @` | Байты закодированного кадра для анализа заголовка или пропускаемого содержимого. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -4597,7 +4597,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize_fromFrame ( const void * src 
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_estimateDStreamSize_fromFrame`](../archive.lm2#L14260):**
+**Форма вызова [`ZSTD_estimateDStreamSize_fromFrame`](../archive.lm2#L14174):**
 
 ```lm2
 archive\zstd\estimateDStreamSize_fromFrame(input_src input_srcSize)
@@ -4605,9 +4605,9 @@ archive\zstd\estimateDStreamSize_fromFrame(input_src input_srcSize)
 
 **Реализация C:** [zstd.c:45208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45208)
 
-Источник: [zstd.h:1882](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1882)
+Источник: [zstd.h:1882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1882) · [Адаптер LMX: archive.lm2:14157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14157)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_estimateDStreamSize_fromFrame](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1882)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1882 (zstd: ZSTD_estimateDStreamSize_fromFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1882) · [Адаптер LMX: archive.lm2:14157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14157)
 
 
 <a id="method-capi_b20cfa599edf96bd"></a>
@@ -4619,7 +4619,7 @@ archive\zstd\estimateDStreamSize_fromFrame(input_src input_srcSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 **Тип результата LMX:** `ulonglong`.
@@ -4640,7 +4640,7 @@ note 2 : распакованный размер всегда присутств
 
 Каждое приложение может устанавливать свои собственные ограничения. Примечание. 5 : ZSTD_findDecompressedSize  обрабатывает несколько frame, поэтому он должен пройти через вход, чтобы прочитать каждый содержащийся заголовок frame. Это быстро, поскольку большая часть данных пропускается, однако это означает, что все данные frame должны присутствовать и действительны.
 
-**Форма вызова [`ZSTD_findDecompressedSize`](../archive.lm2#L14336):**
+**Форма вызова [`ZSTD_findDecompressedSize`](../archive.lm2#L14250):**
 
 ```lm2
 archive\zstd\findDecompressedSize(input_src input_srcSize)
@@ -4648,9 +4648,9 @@ archive\zstd\findDecompressedSize(input_src input_srcSize)
 
 **Реализация C:** [zstd.c:43786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43786)
 
-Источник: [zstd.h:1555](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1555) · [zstd.h:1576](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1576)
+Источник: [zstd.h:1555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1555) · [Адаптер LMX: archive.lm2:14214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14214) · [zstd.h:1576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1576) · [Адаптер LMX: archive.lm2:14214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14214)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_findDecompressedSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1576)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1576 (zstd: ZSTD_findDecompressedSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1576) · [Адаптер LMX: archive.lm2:14214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14214)
 
 
 <a id="method-capi_aa79a7c76921c349"></a>
@@ -4662,7 +4662,7 @@ archive\zstd\findDecompressedSize(input_src input_srcSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -4674,7 +4674,7 @@ ZSTDLIB_API size_t ZSTD_findFrameCompressedSize ( const void * src , size_t srcS
 **Результат:** : сжатый размер первого frame, начиная с `src`, подходящий для передачи от `srcSize` до `ZSTD_decompress` или аналогичного, или error code, если введенные данные недействительны. Примечание 1: этот method называется _find*(), потому что недостаточно прочитать заголовок, возможно, ему придется сканировать содержимое frame, чтобы достичь его конца.
 Примечание 2: этот method также работает с пропускаемыми frame. В этом случае он возвращает размер всего пропускаемого frame, который всегда равен размеру его содержимого + 8 byte для заголовков.
 
-**Форма вызова [`ZSTD_findFrameCompressedSize`](../archive.lm2#L14273):**
+**Форма вызова [`ZSTD_findFrameCompressedSize`](../archive.lm2#L14187):**
 
 ```lm2
 archive\zstd\findFrameCompressedSize(input_src input_srcSize)
@@ -4694,9 +4694,9 @@ int: matches observed = expected
 
 **Реализация C:** [zstd.c:43946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43946)
 
-Источник: [zstd.h:216](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L216) · [zstd.h:227](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L227)
+Источник: [zstd.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-216) · [Адаптер LMX: archive.lm2:14157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14157) · [zstd.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-227) · [Адаптер LMX: archive.lm2:14157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14157)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_findFrameCompressedSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L227)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:227 (zstd: ZSTD_findFrameCompressedSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-227) · [Адаптер LMX: archive.lm2:14157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14157)
 
 
 <a id="method-capi_0edae9e26573f9c2"></a>
@@ -4719,7 +4719,7 @@ ZSTDLIB_API size_t ZSTD_flushStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * outp
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_flushStream`](../archive.lm2#L15024):**
+**Форма вызова [`ZSTD_flushStream`](../archive.lm2#L14955):**
 
 ```lm2
 archive\zstd\flushStream(input_zcs input_output)
@@ -4727,9 +4727,9 @@ archive\zstd\flushStream(input_zcs input_output)
 
 **Реализация C:** [zstd.c:31770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-31770)
 
-Источник: [zstd.h:900](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L900) · [zstd.h:901](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L901)
+Источник: [zstd.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-900) · [Адаптер LMX: archive.lm2:14940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14940) · [zstd.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-901) · [Адаптер LMX: archive.lm2:14940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14940)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_flushStream](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L901)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:901 (zstd: ZSTD_flushStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-901) · [Адаптер LMX: archive.lm2:14940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14940)
 
 
 <a id="method-capi_d0600b77263e088d"></a>
@@ -4741,7 +4741,7 @@ srcSize должен быть достаточно большим, то есть
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_void_ptr` | Байты закодированного кадра для анализа заголовка или пропускаемого содержимого. † |
+| `src` | `const: @` | Байты закодированного кадра для анализа заголовка или пропускаемого содержимого. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -4752,7 +4752,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_frameHeaderSize ( const void * src , size_t srcSi
 
 **Результат:** : размер заголовка frame или error code (если srcSize слишком мал)
 
-**Форма вызова [`ZSTD_frameHeaderSize`](../archive.lm2#L14281):**
+**Форма вызова [`ZSTD_frameHeaderSize`](../archive.lm2#L14195):**
 
 ```lm2
 archive\zstd\frameHeaderSize(input_src input_srcSize)
@@ -4774,9 +4774,9 @@ if: failed = 0
 
 **Реализация C:** [zstd.c:43578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43578)
 
-Источник: [zstd.h:1594](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1594) · [zstd.h:1598](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1598)
+Источник: [zstd.h:1594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1594) · [Адаптер LMX: archive.lm2:14157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14157) · [zstd.h:1598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1598) · [Адаптер LMX: archive.lm2:14157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14157)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_frameHeaderSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1598)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1598 (zstd: ZSTD_frameHeaderSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1598) · [Адаптер LMX: archive.lm2:14157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14157)
 
 
 <a id="method-capi_e3f5c3c6e141fcc6"></a>
@@ -4818,7 +4818,7 @@ static char* createOutFilename_orDie(const char* filename)
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_freeCCtx`](../archive.lm2#L15986):**
+**Форма вызова [`ZSTD_freeCCtx`](../archive.lm2#L15943):**
 
 ```lm2
 archive\zstd\freeCCtx(input_cctx)
@@ -4826,9 +4826,9 @@ archive\zstd\freeCCtx(input_cctx)
 
 **Реализация C:** [zstd.c:23756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23756)
 
-Источник: [zstd.h:304](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L304) · [dictionary_compression.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/dictionary_compression.c#L63)
+Источник: [zstd.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-304) · [Адаптер LMX: archive.lm2:15937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15937) · [dictionary_compression.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=ru#line-63)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_freeCCtx](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L304)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:304 (zstd: ZSTD_freeCCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-304) · [Адаптер LMX: archive.lm2:15937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15937)
 
 
 <a id="method-capi_a988b594bb4a21c9"></a>
@@ -4850,7 +4850,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_freeCCtxParams ( ZSTD_CCtx_params * params )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_freeCCtxParams`](../archive.lm2#L16014):**
+**Форма вызова [`ZSTD_freeCCtxParams`](../archive.lm2#L15971):**
 
 ```lm2
 archive\zstd\freeCCtxParams(input_params)
@@ -4858,9 +4858,9 @@ archive\zstd\freeCCtxParams(input_params)
 
 **Реализация C:** [zstd.c:23929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23929)
 
-Источник: [zstd.h:2455](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2455)
+Источник: [zstd.h:2455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2455) · [Адаптер LMX: archive.lm2:15959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15959)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_freeCCtxParams](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2455)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2455 (zstd: ZSTD_freeCCtxParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2455) · [Адаптер LMX: archive.lm2:15959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15959)
 
 
 <a id="method-capi_b8f26b19fb621e5a"></a>
@@ -4898,7 +4898,7 @@ ZSTDLIB_API size_t ZSTD_freeCDict ( ZSTD_CDict * CDict )
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_freeCDict`](../archive.lm2#L16025):**
+**Форма вызова [`ZSTD_freeCDict`](../archive.lm2#L15982):**
 
 ```lm2
 archive\zstd\freeCDict(input_CDict)
@@ -4906,9 +4906,9 @@ archive\zstd\freeCDict(input_CDict)
 
 **Реализация C:** [zstd.c:29329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29329)
 
-Источник: [zstd.h:1037](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1037) · [zstd.h:1040](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1040) · [dictionary_compression.c:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/dictionary_compression.c#L104)
+Источник: [zstd.h:1037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1037) · [Адаптер LMX: archive.lm2:15976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15976) · [zstd.h:1040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1040) · [Адаптер LMX: archive.lm2:15976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15976) · [dictionary_compression.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=ru#line-104)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_freeCDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1040)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1040 (zstd: ZSTD_freeCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1040) · [Адаптер LMX: archive.lm2:15976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15976)
 
 
 <a id="method-capi_e48f3c63ea7fe5c7"></a>
@@ -4930,7 +4930,7 @@ ZSTDLIB_API size_t ZSTD_freeCStream ( ZSTD_CStream * zcs )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_freeCStream`](../archive.lm2#L16036):**
+**Форма вызова [`ZSTD_freeCStream`](../archive.lm2#L15993):**
 
 ```lm2
 archive\zstd\freeCStream(input_zcs)
@@ -4938,9 +4938,9 @@ archive\zstd\freeCStream(input_zcs)
 
 **Реализация C:** [zstd.c:29535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29535)
 
-Источник: [zstd.h:810](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L810)
+Источник: [zstd.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-810) · [Адаптер LMX: archive.lm2:15987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15987)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_freeCStream](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L810)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:810 (zstd: ZSTD_freeCStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-810) · [Адаптер LMX: archive.lm2:15987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15987)
 
 
 <a id="method-capi_9519bc16376e96aa"></a>
@@ -4982,7 +4982,7 @@ int main(int argc, const char** argv)
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_freeDCtx`](../archive.lm2#L16065):**
+**Форма вызова [`ZSTD_freeDCtx`](../archive.lm2#L16022):**
 
 ```lm2
 archive\zstd\freeDCtx(input_dctx)
@@ -4990,9 +4990,9 @@ archive\zstd\freeDCtx(input_dctx)
 
 **Реализация C:** [zstd.c:43476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43476)
 
-Источник: [zstd.h:327](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L327) · [dictionary_decompression.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/dictionary_decompression.c#L72)
+Источник: [zstd.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-327) · [Адаптер LMX: archive.lm2:16007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16007) · [dictionary_decompression.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=ru#line-72)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_freeDCtx](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L327)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:327 (zstd: ZSTD_freeDCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-327) · [Адаптер LMX: archive.lm2:16007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16007)
 
 
 <a id="method-capi_8194a25f0ec8d847"></a>
@@ -5030,7 +5030,7 @@ ZSTDLIB_API size_t ZSTD_freeDDict ( ZSTD_DDict * ddict )
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_freeDDict`](../archive.lm2#L16081):**
+**Форма вызова [`ZSTD_freeDDict`](../archive.lm2#L16038):**
 
 ```lm2
 archive\zstd\freeDDict(input_ddict)
@@ -5038,9 +5038,9 @@ archive\zstd\freeDDict(input_ddict)
 
 **Реализация C:** [zstd.c:43017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43017)
 
-Источник: [zstd.h:1067](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1067) · [zstd.h:1070](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1070) · [dictionary_decompression.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/dictionary_decompression.c#L96)
+Источник: [zstd.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1067) · [Адаптер LMX: archive.lm2:16032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16032) · [zstd.h:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1070) · [Адаптер LMX: archive.lm2:16032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16032) · [dictionary_decompression.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=ru#line-96)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_freeDDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1070)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1070 (zstd: ZSTD_freeDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1070) · [Адаптер LMX: archive.lm2:16032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16032)
 
 
 <a id="method-capi_529d7b119ee8f933"></a>
@@ -5062,7 +5062,7 @@ ZSTDLIB_API size_t ZSTD_freeDStream ( ZSTD_DStream * zds )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_freeDStream`](../archive.lm2#L16092):**
+**Форма вызова [`ZSTD_freeDStream`](../archive.lm2#L16049):**
 
 ```lm2
 archive\zstd\freeDStream(input_zds)
@@ -5070,9 +5070,9 @@ archive\zstd\freeDStream(input_zds)
 
 **Реализация C:** [zstd.c:44883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44883)
 
-Источник: [zstd.h:942](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L942)
+Источник: [zstd.h:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-942) · [Адаптер LMX: archive.lm2:16043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16043)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_freeDStream](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L942)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:942 (zstd: ZSTD_freeDStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-942) · [Адаптер LMX: archive.lm2:16043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16043)
 
 
 <a id="method-capi_b625862812a3c2ab"></a>
@@ -5092,7 +5092,7 @@ ZSTDLIB_STATIC_API void ZSTD_freeThreadPool ( ZSTD_threadPool * pool )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ZSTD_freeThreadPool`](../archive.lm2#L16109):**
+**Форма вызова [`ZSTD_freeThreadPool`](../archive.lm2#L16066):**
 
 ```lm2
 archive\zstd\freeThreadPool(input_pool)
@@ -5100,9 +5100,9 @@ archive\zstd\freeThreadPool(input_pool)
 
 **Реализация C:** [zstd.c:8018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-8018)
 
-Источник: [zstd.h:1984](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1984)
+Источник: [zstd.h:1984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1984) · [Адаптер LMX: archive.lm2:16061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16061)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_freeThreadPool](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1984)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1984 (zstd: ZSTD_freeThreadPool)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1984) · [Адаптер LMX: archive.lm2:16061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16061)
 
 
 <a id="method-capi_90803b6c8419d2ee"></a>
@@ -5115,7 +5115,7 @@ archive\zstd\freeThreadPool(input_pool)
 | `zc` | `@ZSTD_CCtx` | Compression context для ZSTD_compress2(). Установите на нём необходимые параметры compression. |
 | `outSeqs` | `@ZSTD_Sequence` | Выходной buffer sequences размером `outSeqsSize` |
 | `outSeqsCapacity` | `size_t` | Размер выходного buffer sequences. ZSTD_sequenceBound(srcSize) задаёт верхнюю границу числа sequences, которые могут быть созданы. |
-| `src` | `const_void_ptr` | Source buffer размером `srcSize.`, из которого создаются sequences. |
+| `src` | `const: @` | Source buffer размером `srcSize.`, из которого создаются sequences. |
 | `srcSize` | `size_t` | Размер source buffer. |
 
 ```c
@@ -5128,9 +5128,9 @@ ZSTD_DEPRECATED ( "For debugging only, will be replaced by ZSTD_extractSequences
 
 **Реализация C:** [zstd.c:27050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-27050)
 
-Источник: [zstd.h:1695](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1695) · [zstd.c:6089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L6089) · [zstd.c:6090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L6090) · [zstd.c:6093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L6093) · [zstd.c:6094](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L6094) · [zstd.c:6087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L6087)
+Источник: [zstd.h:1695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1695) · [Описание LMX: archives_zstd.lmx:196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-196) · [zstd.c:6089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-6089) · [zstd.c:6090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-6090) · [zstd.c:6093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-6093) · [zstd.c:6094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-6094) · [zstd.c:6087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-6087)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_generateSequences](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1695)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1695 (zstd: ZSTD_generateSequences)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1695) · [Описание LMX: archives_zstd.lmx:196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-196)
 
 
 <a id="method-capi_6d220f0cceac8118"></a>
@@ -5140,7 +5140,7 @@ ZSTD_DEPRECATED ( "For debugging only, will be replaced by ZSTD_extractSequences
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@const_ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
+| `cctx` | `const: @ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
 
 ```c
 ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_getBlockSize ( const ZSTD_CCtx * cctx )
@@ -5152,9 +5152,9 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 **Реализация C:** [zstd.c:28410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-28410)
 
-Источник: [zstd.h:3283](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3283)
+Источник: [zstd.h:3283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3283) · [Описание LMX: archives_zstd.lmx:197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-197)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_getBlockSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3283)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3283 (zstd: ZSTD_getBlockSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3283) · [Описание LMX: archives_zstd.lmx:197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-197)
 
 
 <a id="method-capi_a3addaaba370fde2"></a>
@@ -5177,7 +5177,7 @@ ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_getCParams ( int compressionL
 **Результат:** structure ZSTD_compressionParameters для выбранного уровня сжатия и расчетное значение srcSize.
 `estimatedSrcSize`  не являются обязательными, выберите 0, если неизвестно.
 
-**Форма вызова [`ZSTD_getCParams`](../archive.lm2#L14450):**
+**Форма вызова [`ZSTD_getCParams`](../archive.lm2#L14371):**
 
 ```lm2
 archive\zstd\getCParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
@@ -5185,9 +5185,9 @@ archive\zstd\getCParams(input_compressionLevel input_estimatedSrcSize input_dict
 
 **Реализация C:** [zstd.c:32045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-32045)
 
-Источник: [zstd.h:2017](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2017) · [zstd.h:2020](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2020)
+Источник: [zstd.h:2017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2017) · [Адаптер LMX: archive.lm2:14359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14359) · [zstd.h:2020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2020) · [Адаптер LMX: archive.lm2:14359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14359)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_getCParams](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2020)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2020 (zstd: ZSTD_getCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2020) · [Адаптер LMX: archive.lm2:14359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14359)
 
 
 <a id="method-capi_a30eb585b0e111be"></a>
@@ -5197,7 +5197,7 @@ archive\zstd\getCParams(input_compressionLevel input_estimatedSrcSize input_dict
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 ```c
@@ -5210,9 +5210,9 @@ ZSTD_DEPRECATED ( "Replaced by ZSTD_getFrameContentSize" ) ZSTDLIB_API unsigned 
 
 **Реализация C:** [zstd.c:43833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43833)
 
-Источник: [zstd.h:214](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L214)
+Источник: [zstd.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-214) · [Описание LMX: archives_zstd.lmx:199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-199)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_getDecompressedSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L214)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:214 (zstd: ZSTD_getDecompressedSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-214) · [Описание LMX: archives_zstd.lmx:199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-199)
 
 
 <a id="method-capi_1a6f075cf11d4ffb"></a>
@@ -5224,7 +5224,7 @@ ZSTD_DEPRECATED ( "Replaced by ZSTD_getFrameContentSize" ) ZSTDLIB_API unsigned 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdict` | `@const_ZSTD_CDict` | Подготовленный словарь сжатия Zstandard. † |
+| `cdict` | `const: @ZSTD_CDict` | Подготовленный словарь сжатия Zstandard. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -5234,7 +5234,7 @@ ZSTDLIB_API unsigned ZSTD_getDictID_fromCDict ( const ZSTD_CDict * cdict )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`ZSTD_getDictID_fromCDict`](../archive.lm2#L16170):**
+**Форма вызова [`ZSTD_getDictID_fromCDict`](../archive.lm2#L16127):**
 
 ```lm2
 archive\zstd\getDictID_fromCDict(input_cdict)
@@ -5242,9 +5242,9 @@ archive\zstd\getDictID_fromCDict(input_cdict)
 
 **Реализация C:** [zstd.c:29406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29406)
 
-Источник: [zstd.h:1094](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1094) · [zstd.h:1098](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1098)
+Источник: [zstd.h:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1094) · [Адаптер LMX: archive.lm2:16119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16119) · [zstd.h:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1098) · [Адаптер LMX: archive.lm2:16119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16119)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_getDictID_fromCDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1098)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1098 (zstd: ZSTD_getDictID_fromCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1098) · [Адаптер LMX: archive.lm2:16119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16119)
 
 
 <a id="method-capi_6ae584679becb71d"></a>
@@ -5256,7 +5256,7 @@ archive\zstd\getDictID_fromCDict(input_cdict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ddict` | `@const_ZSTD_DDict` | Подготовленный словарь распаковки Zstandard. † |
+| `ddict` | `const: @ZSTD_DDict` | Подготовленный словарь распаковки Zstandard. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -5286,7 +5286,7 @@ CHECK(actualDictID == expectedDictID,
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_getDictID_fromDDict`](../archive.lm2#L16212):**
+**Форма вызова [`ZSTD_getDictID_fromDDict`](../archive.lm2#L16169):**
 
 ```lm2
 archive\zstd\getDictID_fromDDict(input_ddict)
@@ -5294,9 +5294,9 @@ archive\zstd\getDictID_fromDDict(input_ddict)
 
 **Реализация C:** [zstd.c:43048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43048)
 
-Источник: [zstd.h:1100](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1100) · [zstd.h:1104](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1104) · [dictionary_decompression.c:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/dictionary_decompression.c#L50)
+Источник: [zstd.h:1100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1100) · [Адаптер LMX: archive.lm2:16161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16161) · [zstd.h:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1104) · [Адаптер LMX: archive.lm2:16161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16161) · [dictionary_decompression.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=ru#line-50)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_getDictID_fromDDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1104)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1104 (zstd: ZSTD_getDictID_fromDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1104) · [Адаптер LMX: archive.lm2:16161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16161)
 
 
 <a id="method-capi_041813f41e26ad9d"></a>
@@ -5308,7 +5308,7 @@ archive\zstd\getDictID_fromDDict(input_ddict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dict` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 
 **Тип результата LMX:** `uint`.
@@ -5319,7 +5319,7 @@ ZSTDLIB_API unsigned ZSTD_getDictID_fromDict ( const void * dict , size_t dictSi
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`ZSTD_getDictID_fromDict`](../archive.lm2#L14239):**
+**Форма вызова [`ZSTD_getDictID_fromDict`](../archive.lm2#L14153):**
 
 ```lm2
 archive\zstd\getDictID_fromDict(input_dict input_dictSize)
@@ -5327,9 +5327,9 @@ archive\zstd\getDictID_fromDict(input_dict input_dictSize)
 
 **Реализация C:** [zstd.c:44819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44819)
 
-Источник: [zstd.h:1088](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1088) · [zstd.h:1092](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1092)
+Источник: [zstd.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1088) · [Адаптер LMX: archive.lm2:14144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14144) · [zstd.h:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1092) · [Адаптер LMX: archive.lm2:14144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14144)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_getDictID_fromDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1092)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1092 (zstd: ZSTD_getDictID_fromDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1092) · [Адаптер LMX: archive.lm2:14144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14144)
 
 
 <a id="method-capi_c5e192fbf915632c"></a>
@@ -5341,7 +5341,7 @@ archive\zstd\getDictID_fromDict(input_dict input_dictSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_void_ptr` | Байты закодированного кадра для анализа заголовка или пропускаемого содержимого. † |
+| `src` | `const: @` | Байты закодированного кадра для анализа заголовка или пропускаемого содержимого. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 **Тип результата LMX:** `uint`.
@@ -5372,7 +5372,7 @@ CHECK(actualDictID == expectedDictID,
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_getDictID_fromFrame`](../archive.lm2#L14296):**
+**Форма вызова [`ZSTD_getDictID_fromFrame`](../archive.lm2#L14210):**
 
 ```lm2
 archive\zstd\getDictID_fromFrame(input_src input_srcSize)
@@ -5391,9 +5391,9 @@ archive\zstd\getDictID_fromFrame(input_src input_srcSize)
 
 **Реализация C:** [zstd.c:44839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44839)
 
-Источник: [zstd.h:1106](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1106) · [zstd.h:1116](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1116) · [dictionary_decompression.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/dictionary_decompression.c#L51)
+Источник: [zstd.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1106) · [Адаптер LMX: archive.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14199) · [zstd.h:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1116) · [Адаптер LMX: archive.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14199) · [dictionary_decompression.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=ru#line-51)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_getDictID_fromFrame](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1116)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1116 (zstd: ZSTD_getDictID_fromFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1116) · [Адаптер LMX: archive.lm2:14199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14199)
 
 
 <a id="method-capi_76814638b8f45501"></a>
@@ -5415,7 +5415,7 @@ ZSTDLIB_API ZSTD_ErrorCode ZSTD_getErrorCode ( size_t functionResult )
 
 **Нативный результат:** `ZSTD_ErrorCode`.
 
-**Форма вызова [`ZSTD_getErrorCode`](../archive.lm2#L16251):**
+**Форма вызова [`ZSTD_getErrorCode`](../archive.lm2#L16208):**
 
 ```lm2
 archive\zstd\getErrorCode(input_functionResult)
@@ -5423,9 +5423,9 @@ archive\zstd\getErrorCode(input_functionResult)
 
 **Реализация C:** [zstd.c:16061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16061)
 
-Источник: [zstd.h:282](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L282)
+Источник: [zstd.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-282) · [Адаптер LMX: archive.lm2:16202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16202)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_getErrorCode](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L282)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:282 (zstd: ZSTD_getErrorCode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-282) · [Адаптер LMX: archive.lm2:16202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16202)
 
 
 <a id="method-capi_44bbfeb8d8ce01cb"></a>
@@ -5439,7 +5439,7 @@ archive\zstd\getErrorCode(input_functionResult)
 |---|---|---|
 | `result` | `size_t` | Результат операции библиотеки, который может кодировать ошибку вместо успешного размера. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 ZSTDLIB_API const char * ZSTD_getErrorName ( size_t result )
@@ -5447,7 +5447,7 @@ ZSTDLIB_API const char * ZSTD_getErrorName ( size_t result )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`ZSTD_getErrorName`](../archive.lm2#L16279):**
+**Форма вызова [`ZSTD_getErrorName`](../archive.lm2#L16236):**
 
 ```lm2
 archive\zstd\getErrorName(input_result)
@@ -5455,9 +5455,9 @@ archive\zstd\getErrorName(input_result)
 
 **Реализация C:** [zstd.c:16057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16057)
 
-Источник: [zstd.h:283](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L283)
+Источник: [zstd.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-283) · [Адаптер LMX: archive.lm2:16230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16230)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_getErrorName](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L283)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:283 (zstd: ZSTD_getErrorName)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-283) · [Адаптер LMX: archive.lm2:16230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16230)
 
 
 <a id="method-capi_58f634ae736cf2c3"></a>
@@ -5471,7 +5471,7 @@ archive\zstd\getErrorName(input_result)
 |---|---|---|
 | `code` | `ZSTD_ErrorCode` | Значение ZSTD_ErrorCode для преобразования в диагностический текст. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 ZSTDERRORLIB_API const char * ZSTD_getErrorString ( ZSTD_ErrorCode code )
@@ -5479,7 +5479,7 @@ ZSTDERRORLIB_API const char * ZSTD_getErrorString ( ZSTD_ErrorCode code )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`ZSTD_getErrorString`](../archive.lm2#L13738):**
+**Форма вызова [`ZSTD_getErrorString`](../archive.lm2#L13751):**
 
 ```lm2
 archive\zstd\getErrorString(input_code)
@@ -5487,9 +5487,9 @@ archive\zstd\getErrorString(input_code)
 
 **Реализация C:** [zstd.c:16065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16065)
 
-Источник: [zstd_errors.h:100](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd_errors.h#L100)
+Источник: [zstd_errors.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd_errors.h&lang=ru#line-100) · [Адаптер LMX: archive.lm2:13745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13745)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_getErrorString](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd_errors.h#L100)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd_errors.h:100 (zstd: ZSTD_getErrorString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd_errors.h&lang=ru#line-100) · [Адаптер LMX: archive.lm2:13745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13745)
 
 
 <a id="method-capi_13af5c9a3b508a69"></a>
@@ -5501,7 +5501,7 @@ archive\zstd\getErrorString(input_code)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_void_ptr` | pointer на начало frame, закодированного ZSTD. |
+| `src` | `const: @` | pointer на начало frame, закодированного ZSTD. |
 | `srcSize` | `size_t` | Размер buffer, на который указывает `src.`. Он должен быть не меньше заголовка frame. Достаточно любого значения, большего или равного `ZSTD_frameHeaderSize_max`. |
 
 **Тип результата LMX:** `ulonglong`.
@@ -5534,7 +5534,7 @@ void* const rBuff = malloc_orDie((size_t)rSize);
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_getFrameContentSize`](../archive.lm2#L14347):**
+**Форма вызова [`ZSTD_getFrameContentSize`](../archive.lm2#L14261):**
 
 ```lm2
 archive\zstd\getFrameContentSize(input_src input_srcSize)
@@ -5558,9 +5558,9 @@ archive\zstd\getFrameContentSize(input_src input_srcSize)
 
 **Реализация C:** [zstd.c:43712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43712)
 
-Источник: [zstd.h:179](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L179) · [zstd.h:205](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L205) · [simple_decompression.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/simple_decompression.c#L26)
+Источник: [zstd.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-179) · [Адаптер LMX: archive.lm2:14214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14214) · [zstd.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-205) · [Адаптер LMX: archive.lm2:14214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14214) · [simple_decompression.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_decompression.c&lang=ru#line-26)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_getFrameContentSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L205)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:205 (zstd: ZSTD_getFrameContentSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-205) · [Адаптер LMX: archive.lm2:14214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14214)
 
 <a id="scenario-zstd-frame-size"></a>
 **Прочитать размер данных из кадра Zstandard**
@@ -5613,7 +5613,7 @@ ZstdFrameSize:
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `zfhPtr` | `@ZSTD_FrameHeader` | Принимает свойства кадра: размер содержимого, размер окна, идентификатор словаря и флаг контрольной суммы. † |
-| `src` | `const_void_ptr` | Байты закодированного кадра для анализа заголовка или пропускаемого содержимого. † |
+| `src` | `const: @` | Байты закодированного кадра для анализа заголовка или пропускаемого содержимого. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -5625,7 +5625,7 @@ ZSTDLIB_API size_t ZSTD_getFrameHeader ( ZSTD_FrameHeader * zfhPtr , const void 
 **Результат:** : 0 => заголовок заполнен, `zfhPtr` заполнен правильно,
 >0 => `srcSize`  слишком мал, @return value — это желаемая сумма `srcSize`, `zfhPtr` не заполнен или error code, который можно проверить с помощью ZSTD_isError().
 
-**Форма вызова [`ZSTD_getFrameHeader`](../archive.lm2#L15384):**
+**Форма вызова [`ZSTD_getFrameHeader`](../archive.lm2#L15319):**
 
 ```lm2
 archive\zstd\getFrameHeader(input_zfhPtr input_src input_srcSize)
@@ -5633,9 +5633,9 @@ archive\zstd\getFrameHeader(input_zfhPtr input_src input_srcSize)
 
 **Реализация C:** [zstd.c:43702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43702)
 
-Источник: [zstd.h:244](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L244) · [zstd.h:249](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L249)
+Источник: [zstd.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-244) · [Адаптер LMX: archive.lm2:15306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15306) · [zstd.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-249) · [Адаптер LMX: archive.lm2:15306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15306)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_getFrameHeader](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L249)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:249 (zstd: ZSTD_getFrameHeader)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-249) · [Адаптер LMX: archive.lm2:15306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15306)
 
 
 <a id="method-capi_2346f1c391c9ea22"></a>
@@ -5648,7 +5648,7 @@ archive\zstd\getFrameHeader(input_zfhPtr input_src input_srcSize)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `zfhPtr` | `@ZSTD_FrameHeader` | Принимает свойства кадра: размер содержимого, размер окна, идентификатор словаря и флаг контрольной суммы. † |
-| `src` | `const_void_ptr` | Байты закодированного кадра для анализа заголовка или пропускаемого содержимого. † |
+| `src` | `const: @` | Байты закодированного кадра для анализа заголовка или пропускаемого содержимого. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 | `format` | `ZSTD_format_e` | Выбор формата кадра: обычный Zstandard либо вариант без сигнатуры. † |
 
@@ -5660,7 +5660,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_getFrameHeader_advanced ( ZSTD_FrameHeader * zfhP
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_getFrameHeader_advanced`](../archive.lm2#L15401):**
+**Форма вызова [`ZSTD_getFrameHeader_advanced`](../archive.lm2#L15337):**
 
 ```lm2
 archive\zstd\getFrameHeader_advanced(input_zfhPtr input_src input_srcSize input_format)
@@ -5668,9 +5668,9 @@ archive\zstd\getFrameHeader_advanced(input_zfhPtr input_src input_srcSize input_
 
 **Реализация C:** [zstd.c:43590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43590)
 
-Источник: [zstd.h:1600](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1600) · [zstd.h:1603](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1603)
+Источник: [zstd.h:1600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1600) · [Адаптер LMX: archive.lm2:15324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15324) · [zstd.h:1603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1603) · [Адаптер LMX: archive.lm2:15324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15324)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_getFrameHeader_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1603)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1603 (zstd: ZSTD_getFrameHeader_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1603) · [Адаптер LMX: archive.lm2:15324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15324)
 
 
 <a id="method-capi_87f801e8240409ad"></a>
@@ -5682,7 +5682,7 @@ archive\zstd\getFrameHeader_advanced(input_zfhPtr input_src input_srcSize input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@const_ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
+| `cctx` | `const: @ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
 
 **Тип результата LMX:** `ZSTD_frameProgression`.
 
@@ -5692,7 +5692,7 @@ ZSTDLIB_STATIC_API ZSTD_frameProgression ZSTD_getFrameProgression ( const ZSTD_C
 
 **Нативный результат:** `ZSTD_frameProgression`.
 
-**Форма вызова [`ZSTD_getFrameProgression`](../archive.lm2#L16122):**
+**Форма вызова [`ZSTD_getFrameProgression`](../archive.lm2#L16079):**
 
 ```lm2
 archive\zstd\getFrameProgression(input_cctx)
@@ -5700,9 +5700,9 @@ archive\zstd\getFrameProgression(input_cctx)
 
 **Реализация C:** [zstd.c:25481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25481)
 
-Источник: [zstd.h:2818](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2818) · [zstd.h:2824](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2824)
+Источник: [zstd.h:2818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2818) · [Адаптер LMX: archive.lm2:16071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16071) · [zstd.h:2824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2824) · [Адаптер LMX: archive.lm2:16071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16071)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_getFrameProgression](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2824)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2824 (zstd: ZSTD_getFrameProgression)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2824) · [Адаптер LMX: archive.lm2:16071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16071)
 
 
 <a id="method-capi_622bc55c200ead3e"></a>
@@ -5726,7 +5726,7 @@ ZSTDLIB_STATIC_API ZSTD_parameters ZSTD_getParams ( int compressionLevel , unsig
 
 **Нативный результат:** `ZSTD_parameters`.
 
-**Форма вызова [`ZSTD_getParams`](../archive.lm2#L14466):**
+**Форма вызова [`ZSTD_getParams`](../archive.lm2#L14388):**
 
 ```lm2
 archive\zstd\getParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
@@ -5734,9 +5734,9 @@ archive\zstd\getParams(input_compressionLevel input_estimatedSrcSize input_dictS
 
 **Реализация C:** [zstd.c:32071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-32071)
 
-Источник: [zstd.h:2022](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2022) · [zstd.h:2025](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2025)
+Источник: [zstd.h:2022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2022) · [Адаптер LMX: archive.lm2:14375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14375) · [zstd.h:2025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2025) · [Адаптер LMX: archive.lm2:14375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14375)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_getParams](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2025)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2025 (zstd: ZSTD_getParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2025) · [Адаптер LMX: archive.lm2:14375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14375)
 
 
 <a id="method-capi_fe3cad5a76fe302e"></a>
@@ -5759,7 +5759,7 @@ ZSTDLIB_API size_t ZSTD_initCStream ( ZSTD_CStream * zcs , int compressionLevel 
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_initCStream`](../archive.lm2#L15004):**
+**Форма вызова [`ZSTD_initCStream`](../archive.lm2#L14935):**
 
 ```lm2
 archive\zstd\initCStream(input_zcs input_compressionLevel)
@@ -5777,9 +5777,9 @@ ZSTD_CCtx_refCDict(zcs, NULL); // очищаем словарь (если ест
 
 **Реализация C:** [zstd.c:29669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29669)
 
-Источник: [zstd.h:882](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L882) · [zstd.h:892](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L892)
+Источник: [zstd.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-882) · [Адаптер LMX: archive.lm2:14927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14927) · [zstd.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-892) · [Адаптер LMX: archive.lm2:14927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14927)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_initCStream](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L892)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:892 (zstd: ZSTD_initCStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-892) · [Адаптер LMX: archive.lm2:14927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14927)
 
 
 <a id="method-capi_36ff9e540b219002"></a>
@@ -5790,7 +5790,7 @@ ZSTD_CCtx_refCDict(zcs, NULL); // очищаем словарь (если ест
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `zcs` | `@ZSTD_CStream` | Контекст или состояние потока сжатия Zstandard. † |
-| `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dict` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 | `params` | `ZSTD_parameters` | Настройки сжатия Zstandard, передаваемые операции. † |
 | `pledgedSrcSize` | `ulonglong` | Обещанная полная длина несжатого входа кадра либо предусмотренное значение неизвестного размера. † |
@@ -5805,9 +5805,9 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 **Реализация C:** [zstd.c:29627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29627)
 
-Источник: [zstd.h:2750](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2750)
+Источник: [zstd.h:2750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2750) · [Описание LMX: archives_zstd.lmx:213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-213)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_initCStream_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2750)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2750 (zstd: ZSTD_initCStream_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2750) · [Описание LMX: archives_zstd.lmx:213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-213)
 
 
 <a id="method-capi_e78c155bac5860e5"></a>
@@ -5831,9 +5831,9 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 **Реализация C:** [zstd.c:29654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29654)
 
-Источник: [zstd.h:2714](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2714)
+Источник: [zstd.h:2714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2714) · [Описание LMX: archives_zstd.lmx:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-214)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_initCStream_srcSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2714)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2714 (zstd: ZSTD_initCStream_srcSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2714) · [Описание LMX: archives_zstd.lmx:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-214)
 
 
 <a id="method-capi_d73c0b39a455dd4a"></a>
@@ -5844,7 +5844,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `zcs` | `@ZSTD_CStream` | Контекст или состояние потока сжатия Zstandard. † |
-| `cdict` | `@const_ZSTD_CDict` | Подготовленный словарь сжатия Zstandard. † |
+| `cdict` | `const: @ZSTD_CDict` | Подготовленный словарь сжатия Zstandard. † |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_usingCDict ( ZSTD_CStream * zcs , const ZSTD_CDict * cdict )
@@ -5856,9 +5856,9 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for de
 
 **Реализация C:** [zstd.c:29614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29614)
 
-Источник: [zstd.h:2765](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2765)
+Источник: [zstd.h:2765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2765) · [Описание LMX: archives_zstd.lmx:215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-215)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_initCStream_usingCDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2765)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2765 (zstd: ZSTD_initCStream_usingCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2765) · [Описание LMX: archives_zstd.lmx:215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-215)
 
 
 <a id="method-capi_a2f606ed3fcaf549"></a>
@@ -5869,7 +5869,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for de
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `zcs` | `@ZSTD_CStream` | Контекст или состояние потока сжатия Zstandard. † |
-| `cdict` | `@const_ZSTD_CDict` | Подготовленный словарь сжатия Zstandard. † |
+| `cdict` | `const: @ZSTD_CDict` | Подготовленный словарь сжатия Zstandard. † |
 | `fParams` | `ZSTD_frameParameters` | Настройки заголовка кадра: наличие размера данных, контрольной суммы и идентификатора словаря. † |
 | `pledgedSrcSize` | `ulonglong` | Обещанная полная длина несжатого входа кадра либо предусмотренное значение неизвестного размера. † |
 
@@ -5883,9 +5883,9 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for de
 
 **Реализация C:** [zstd.c:29600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29600)
 
-Источник: [zstd.h:2781](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2781)
+Источник: [zstd.h:2781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2781) · [Описание LMX: archives_zstd.lmx:216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-216)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_initCStream_usingCDict_advanced](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2781)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2781 (zstd: ZSTD_initCStream_usingCDict_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2781) · [Описание LMX: archives_zstd.lmx:216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-216)
 
 
 <a id="method-capi_cc19338a9fd0065e"></a>
@@ -5896,7 +5896,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for de
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `zcs` | `@ZSTD_CStream` | Контекст или состояние потока сжатия Zstandard. † |
-| `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dict` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 | `compressionLevel` | `int` | Уровень сжатия для настройки Zstandard. † |
 
@@ -5910,9 +5910,9 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 **Реализация C:** [zstd.c:29645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29645)
 
-Источник: [zstd.h:2732](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2732)
+Источник: [zstd.h:2732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2732) · [Описание LMX: archives_zstd.lmx:217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-217)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_initCStream_usingDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2732)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2732 (zstd: ZSTD_initCStream_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2732) · [Описание LMX: archives_zstd.lmx:217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-217)
 
 
 <a id="method-capi_4b578587d85d89db"></a>
@@ -5934,7 +5934,7 @@ ZSTDLIB_API size_t ZSTD_initDStream ( ZSTD_DStream * zds )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_initDStream`](../archive.lm2#L16099):**
+**Форма вызова [`ZSTD_initDStream`](../archive.lm2#L16056):**
 
 ```lm2
 archive\zstd\initDStream(input_zds)
@@ -5951,9 +5951,9 @@ ZSTD_DCtx_refDDict(zds, NULL);
 
 **Реализация C:** [zstd.c:44948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44948)
 
-Источник: [zstd.h:946](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L946) · [zstd.h:954](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L954)
+Источник: [zstd.h:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-946) · [Адаптер LMX: archive.lm2:16043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16043) · [zstd.h:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-954) · [Адаптер LMX: archive.lm2:16043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16043)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_initDStream](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L954)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:954 (zstd: ZSTD_initDStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-954) · [Адаптер LMX: archive.lm2:16043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16043)
 
 
 <a id="method-capi_db92c717ae962271"></a>
@@ -5964,7 +5964,7 @@ ZSTD_DCtx_refDDict(zds, NULL);
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `zds` | `@ZSTD_DStream` | Контекст или состояние потока распаковки Zstandard. † |
-| `ddict` | `@const_ZSTD_DDict` | Подготовленный словарь распаковки Zstandard. † |
+| `ddict` | `const: @ZSTD_DDict` | Подготовленный словарь распаковки Zstandard. † |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_refDDict, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initDStream_usingDDict ( ZSTD_DStream * zds , const ZSTD_DDict * ddict )
@@ -5976,9 +5976,9 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_refDDict, see zstd.h for deta
 
 **Реализация C:** [zstd.c:44959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44959)
 
-Источник: [zstd.h:2864](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2864)
+Источник: [zstd.h:2864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2864) · [Описание LMX: archives_zstd.lmx:219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-219)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_initDStream_usingDDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2864)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2864 (zstd: ZSTD_initDStream_usingDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2864) · [Описание LMX: archives_zstd.lmx:219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-219)
 
 
 <a id="method-capi_bf58228fbdd4a13d"></a>
@@ -5989,7 +5989,7 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_refDDict, see zstd.h for deta
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `zds` | `@ZSTD_DStream` | Контекст или состояние потока распаковки Zstandard. † |
-| `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dict` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 
 ```c
@@ -6002,9 +6002,9 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_loadDictionary, see zstd.h fo
 
 **Реализация C:** [zstd.c:44939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44939)
 
-Источник: [zstd.h:2853](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2853)
+Источник: [zstd.h:2853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2853) · [Описание LMX: archives_zstd.lmx:220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-220)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_initDStream_usingDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2853)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2853 (zstd: ZSTD_initDStream_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2853) · [Описание LMX: archives_zstd.lmx:220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-220)
 
 
 <a id="method-capi_b674299c1eca324c"></a>
@@ -6036,7 +6036,7 @@ ZSTD_initCStream_usingDict()  или ZSTD_initDStream_usingDict(). Для одн
 
 Ограничение 2: статический cctx в настоящее время несовместим с многопоточностью. Ограничение 3: статический dctx несовместим с устаревшей поддержкой.
 
-**Форма вызова [`ZSTD_initStaticCCtx`](../archive.lm2#L15440):**
+**Форма вызова [`ZSTD_initStaticCCtx`](../archive.lm2#L15377):**
 
 ```lm2
 archive\zstd\initStaticCCtx(input_workspace input_workspaceSize)
@@ -6044,9 +6044,9 @@ archive\zstd\initStaticCCtx(input_workspace input_workspaceSize)
 
 **Реализация C:** [zstd.c:23699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23699)
 
-Источник: [zstd.h:1895](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1895) · [zstd.h:1919](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1919)
+Источник: [zstd.h:1895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1895) · [Адаптер LMX: archive.lm2:15358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15358) · [zstd.h:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1919) · [Адаптер LMX: archive.lm2:15358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15358)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_initStaticCCtx](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1919)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1919 (zstd: ZSTD_initStaticCCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1919) · [Адаптер LMX: archive.lm2:15358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15358)
 
 
 <a id="method-capi_fa5375ef900d0d39"></a>
@@ -6058,13 +6058,13 @@ archive\zstd\initStaticCCtx(input_workspace input_workspaceSize)
 |---|---|---|
 | `workspace` | `@` | Область memory для размещения dictionary. Заданный pointer должен иметь выравнивание 8-bytes. Область должна существовать всё время использования dictionary. |
 | `workspaceSize` | `size_t` | Используйте ZSTD_estimateCDictSize(), чтобы определить необходимый размер workspace. |
-| `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dict` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 | `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Выбирает копирование байтов словаря либо сохранение ссылки на словарь вызывающей стороны. † |
 | `dictContentType` | `ZSTD_dictContentType_e` | Выбирает автоматическое распознавание, необработанную историю либо полный словарь Zstandard. † |
 | `cParams` | `ZSTD_compressionParameters` | Используйте ZSTD_getCParams() для преобразования compression level в соответствующие cParams. |
 
-**Тип результата LMX:** `@const_ZSTD_CDict`.
+**Тип результата LMX:** `const: @ZSTD_CDict`.
 
 ```c
 ZSTDLIB_STATIC_API const ZSTD_CDict * ZSTD_initStaticCDict ( void * workspace , size_t workspaceSize , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType , ZSTD_compressionParameters cParams )
@@ -6072,7 +6072,7 @@ ZSTDLIB_STATIC_API const ZSTD_CDict * ZSTD_initStaticCDict ( void * workspace , 
 
 **Нативный результат:** `const ZSTD_CDict *`.
 
-**Форма вызова [`ZSTD_initStaticCDict`](../archive.lm2#L15660):**
+**Форма вызова [`ZSTD_initStaticCDict`](../archive.lm2#L15610):**
 
 ```lm2
 archive\zstd\initStaticCDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams)
@@ -6080,9 +6080,9 @@ archive\zstd\initStaticCDict(input_workspace input_workspaceSize input_dict inpu
 
 **Реализация C:** [zstd.c:29355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29355)
 
-Источник: [zstd.h:1925](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1925) · [zstd.c:29349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L29349) · [zstd.c:29344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L29344) · [zstd.c:29347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L29347)
+Источник: [zstd.h:1925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1925) · [Адаптер LMX: archive.lm2:15589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15589) · [zstd.c:29349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29349) · [zstd.c:29344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29344) · [zstd.c:29347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29347)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_initStaticCDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1925)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1925 (zstd: ZSTD_initStaticCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1925) · [Адаптер LMX: archive.lm2:15589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15589)
 
 
 <a id="method-capi_bcd3b262c5c0ff73"></a>
@@ -6105,7 +6105,7 @@ ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_initStaticCStream ( void * workspace , si
 
 **Нативный результат:** `ZSTD_CStream *`.
 
-**Форма вызова [`ZSTD_initStaticCStream`](../archive.lm2#L15452):**
+**Форма вызова [`ZSTD_initStaticCStream`](../archive.lm2#L15389):**
 
 ```lm2
 archive\zstd\initStaticCStream(input_workspace input_workspaceSize)
@@ -6113,9 +6113,9 @@ archive\zstd\initStaticCStream(input_workspace input_workspaceSize)
 
 **Реализация C:** [zstd.c:29525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29525)
 
-Источник: [zstd.h:1920](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1920) · [zstd.c:29525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L29525) · [zstd.h:1895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h#L1895)
+Источник: [zstd.h:1920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1920) · [Адаптер LMX: archive.lm2:15381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15381) · [zstd.c:29525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29525) · [zstd.h:1895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1895) · [Адаптер LMX: archive.lm2:15381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15381)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_initStaticCStream](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1920)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1920 (zstd: ZSTD_initStaticCStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1920) · [Адаптер LMX: archive.lm2:15381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15381)
 
 
 <a id="method-capi_eb12b2fe87c7e12e"></a>
@@ -6136,7 +6136,7 @@ ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_initStaticDCtx ( void * workspace , size_t w
 
 **Нативный результат:** `ZSTD_DCtx *`.
 
-**Форма вызова [`ZSTD_initStaticDCtx`](../archive.lm2#L15463):**
+**Форма вызова [`ZSTD_initStaticDCtx`](../archive.lm2#L15400):**
 
 ```lm2
 archive\zstd\initStaticDCtx(input_workspace input_workspaceSize)
@@ -6144,9 +6144,9 @@ archive\zstd\initStaticDCtx(input_workspace input_workspaceSize)
 
 **Реализация C:** [zstd.c:43408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43408)
 
-Источник: [zstd.h:1922](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1922)
+Источник: [zstd.h:1922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1922) · [Адаптер LMX: archive.lm2:15393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15393)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_initStaticDCtx](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1922)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1922 (zstd: ZSTD_initStaticDCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1922) · [Адаптер LMX: archive.lm2:15393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15393)
 
 
 <a id="method-capi_c4f5334b719e9e88"></a>
@@ -6158,12 +6158,12 @@ archive\zstd\initStaticDCtx(input_workspace input_workspaceSize)
 |---|---|---|
 | `workspace` | `@` | Предоставленная выровненная рабочая память для статического контекста распаковки или словаря. † |
 | `workspaceSize` | `size_t` | Длина или размер данных, на которые ссылается `workspace`. † |
-| `dict` | `const_void_ptr` | Данные словаря кодека Zstandard. † |
+| `dict` | `const: @` | Данные словаря кодека Zstandard. † |
 | `dictSize` | `size_t` | Длина или размер данных, на которые ссылается `dict`. † |
 | `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Выбирает копирование байтов словаря либо сохранение ссылки на словарь вызывающей стороны. † |
 | `dictContentType` | `ZSTD_dictContentType_e` | Выбирает автоматическое распознавание, необработанную историю либо полный словарь Zstandard. † |
 
-**Тип результата LMX:** `@const_ZSTD_DDict`.
+**Тип результата LMX:** `const: @ZSTD_DDict`.
 
 ```c
 ZSTDLIB_STATIC_API const ZSTD_DDict * ZSTD_initStaticDDict ( void * workspace , size_t workspaceSize , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType )
@@ -6171,7 +6171,7 @@ ZSTDLIB_STATIC_API const ZSTD_DDict * ZSTD_initStaticDDict ( void * workspace , 
 
 **Нативный результат:** `const ZSTD_DDict *`.
 
-**Форма вызова [`ZSTD_initStaticDDict`](../archive.lm2#L15680):**
+**Форма вызова [`ZSTD_initStaticDDict`](../archive.lm2#L15632):**
 
 ```lm2
 archive\zstd\initStaticDDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType)
@@ -6179,9 +6179,9 @@ archive\zstd\initStaticDDict(input_workspace input_workspaceSize input_dict inpu
 
 **Реализация C:** [zstd.c:42993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-42993)
 
-Источник: [zstd.h:1932](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1932)
+Источник: [zstd.h:1932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1932) · [Адаптер LMX: archive.lm2:15615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15615)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_initStaticDDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1932)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1932 (zstd: ZSTD_initStaticDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1932) · [Адаптер LMX: archive.lm2:15615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15615)
 
 
 <a id="method-capi_956e2742c7fd5dd6"></a>
@@ -6204,7 +6204,7 @@ ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_initStaticDStream ( void * workspace , si
 
 **Нативный результат:** `ZSTD_DStream *`.
 
-**Форма вызова [`ZSTD_initStaticDStream`](../archive.lm2#L15475):**
+**Форма вызова [`ZSTD_initStaticDStream`](../archive.lm2#L15412):**
 
 ```lm2
 archive\zstd\initStaticDStream(input_workspace input_workspaceSize)
@@ -6212,9 +6212,9 @@ archive\zstd\initStaticDStream(input_workspace input_workspaceSize)
 
 **Реализация C:** [zstd.c:44873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44873)
 
-Источник: [zstd.h:1923](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1923)
+Источник: [zstd.h:1923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1923) · [Адаптер LMX: archive.lm2:15404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15404)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_initStaticDStream](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1923)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1923 (zstd: ZSTD_initStaticDStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1923) · [Адаптер LMX: archive.lm2:15404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15404)
 
 
 <a id="method-capi_357cc420a044f45f"></a>
@@ -6227,7 +6227,7 @@ archive\zstd\initStaticDStream(input_workspace input_workspaceSize)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dctx` | `@ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
-| `blockStart` | `const_void_ptr` | Байты несжатого блока для добавления в историю распаковки. † |
+| `blockStart` | `const: @` | Байты несжатого блока для добавления в историю распаковки. † |
 | `blockSize` | `size_t` | Число байтов несжатого блока, добавляемых в историю. † |
 
 ```c
@@ -6240,9 +6240,9 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 **Реализация C:** [zstd.c:44029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44029)
 
-Источник: [zstd.h:3289](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3289)
+Источник: [zstd.h:3289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3289) · [Описание LMX: archives_zstd.lmx:227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-227)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_insertBlock](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3289)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3289 (zstd: ZSTD_insertBlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3289) · [Описание LMX: archives_zstd.lmx:227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-227)
 
 
 <a id="method-capi_b631dccf97cf6f6a"></a>
@@ -6262,7 +6262,7 @@ ZSTDLIB_API int ZSTD_isDeterministicBuild ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ZSTD_isDeterministicBuild`](../archive.lm2#L15874):**
+**Форма вызова [`ZSTD_isDeterministicBuild`](../archive.lm2#L15831):**
 
 ```lm2
 archive\zstd\isDeterministicBuild()
@@ -6270,9 +6270,9 @@ archive\zstd\isDeterministicBuild()
 
 **Реализация C:** [zstd.c:16067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16067)
 
-Источник: [zstd.h:3226](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3226) · [zstd.h:3236](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3236)
+Источник: [zstd.h:3226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3226) · [Адаптер LMX: archive.lm2:15816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15816) · [zstd.h:3236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3236) · [Адаптер LMX: archive.lm2:15816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15816)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_isDeterministicBuild](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3236)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3236 (zstd: ZSTD_isDeterministicBuild)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3236) · [Адаптер LMX: archive.lm2:15816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15816)
 
 
 <a id="method-capi_9dd75f33780541a0"></a>
@@ -6314,7 +6314,7 @@ if (nbThreads > 1) {
 
 Укажите исходные файлы. Примерам `dictionary_*` также нужен файл словаря. Лицензия примера — BSD-3-Clause.
 
-**Форма вызова [`ZSTD_isError`](../archive.lm2#L16290):**
+**Форма вызова [`ZSTD_isError`](../archive.lm2#L16247):**
 
 ```lm2
 archive\zstd\isError(input_result)
@@ -6322,9 +6322,9 @@ archive\zstd\isError(input_result)
 
 **Реализация C:** [zstd.c:16053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16053)
 
-Источник: [zstd.h:276](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L276) · [zstd.h:281](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L281) · [streaming_compression.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/streaming_compression.c#L47)
+Источник: [zstd.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-276) · [Адаптер LMX: archive.lm2:16240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16240) · [zstd.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-281) · [Адаптер LMX: archive.lm2:16240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16240) · [streaming_compression.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=ru#line-47)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_isError](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L281)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:281 (zstd: ZSTD_isError)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-281) · [Адаптер LMX: archive.lm2:16240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16240)
 
 
 <a id="method-capi_e42cdb55c836df41"></a>
@@ -6336,7 +6336,7 @@ archive\zstd\isError(input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_void_ptr` | Начало закодированных данных для проверки сигнатуры кадра. † |
+| `buffer` | `const: @` | Начало закодированных данных для проверки сигнатуры кадра. † |
 | `size` | `size_t` | Число доступных байтов для проверки сигнатуры кадра. † |
 
 **Тип результата LMX:** `uint`.
@@ -6347,7 +6347,7 @@ ZSTDLIB_STATIC_API unsigned ZSTD_isFrame ( const void * buffer , size_t size )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`ZSTD_isFrame`](../archive.lm2#L14173):**
+**Форма вызова [`ZSTD_isFrame`](../archive.lm2#L14087):**
 
 ```lm2
 archive\zstd\isFrame(input_buffer input_size)
@@ -6355,9 +6355,9 @@ archive\zstd\isFrame(input_buffer input_size)
 
 **Реализация C:** [zstd.c:43528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43528)
 
-Источник: [zstd.h:2518](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2518) · [zstd.h:2523](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2523)
+Источник: [zstd.h:2518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2518) · [Адаптер LMX: archive.lm2:14077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14077) · [zstd.h:2523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2523) · [Адаптер LMX: archive.lm2:14077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14077)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_isFrame](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2523)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2523 (zstd: ZSTD_isFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2523) · [Адаптер LMX: archive.lm2:14077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14077)
 
 
 <a id="method-capi_9dad9af652a2116d"></a>
@@ -6369,7 +6369,7 @@ archive\zstd\isFrame(input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_void_ptr` | Начало закодированных данных для проверки сигнатуры кадра. † |
+| `buffer` | `const: @` | Начало закодированных данных для проверки сигнатуры кадра. † |
 | `size` | `size_t` | Число доступных байтов для проверки сигнатуры кадра. † |
 
 **Тип результата LMX:** `uint`.
@@ -6380,7 +6380,7 @@ ZSTDLIB_STATIC_API unsigned ZSTD_isSkippableFrame ( const void * buffer , size_t
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`ZSTD_isSkippableFrame`](../archive.lm2#L14180):**
+**Форма вызова [`ZSTD_isSkippableFrame`](../archive.lm2#L14094):**
 
 ```lm2
 archive\zstd\isSkippableFrame(input_buffer input_size)
@@ -6388,9 +6388,9 @@ archive\zstd\isSkippableFrame(input_buffer input_size)
 
 **Реализация C:** [zstd.c:43545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43545)
 
-Источник: [zstd.h:1815](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1815) · [zstd.h:1818](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1818)
+Источник: [zstd.h:1815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1815) · [Адаптер LMX: archive.lm2:14077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14077) · [zstd.h:1818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1818) · [Адаптер LMX: archive.lm2:14077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14077)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_isSkippableFrame](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1818)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1818 (zstd: ZSTD_isSkippableFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1818) · [Адаптер LMX: archive.lm2:14077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14077)
 
 
 <a id="method-capi_4e215c2c331de2c6"></a>
@@ -6410,7 +6410,7 @@ ZSTDLIB_API int ZSTD_maxCLevel ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ZSTD_maxCLevel`](../archive.lm2#L15880):**
+**Форма вызова [`ZSTD_maxCLevel`](../archive.lm2#L15837):**
 
 ```lm2
 archive\zstd\maxCLevel()
@@ -6418,9 +6418,9 @@ archive\zstd\maxCLevel()
 
 **Реализация C:** [zstd.c:31931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-31931)
 
-Источник: [zstd.h:285](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L285)
+Источник: [zstd.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-285) · [Адаптер LMX: archive.lm2:15816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15816)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_maxCLevel](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L285)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:285 (zstd: ZSTD_maxCLevel)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-285) · [Адаптер LMX: archive.lm2:15816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15816)
 
 
 <a id="method-capi_78817dc0b704ec5a"></a>
@@ -6443,7 +6443,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_mergeBlockDelimiters ( ZSTD_Sequence * sequences 
 
 **Результат:** : количество последовательностей, оставшихся после слияния
 
-**Форма вызова [`ZSTD_mergeBlockDelimiters`](../archive.lm2#L15416):**
+**Форма вызова [`ZSTD_mergeBlockDelimiters`](../archive.lm2#L15353):**
 
 ```lm2
 archive\zstd\mergeBlockDelimiters(input_sequences input_seqsSize)
@@ -6460,9 +6460,9 @@ archive\zstd\mergeBlockDelimiters(input_sequences input_seqsSize)
 
 **Реализация C:** [zstd.c:27085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-27085)
 
-Источник: [zstd.h:1699](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1699) · [zstd.h:1710](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1710)
+Источник: [zstd.h:1699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1699) · [Адаптер LMX: archive.lm2:15342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15342) · [zstd.h:1710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1710) · [Адаптер LMX: archive.lm2:15342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15342)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_mergeBlockDelimiters](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1710)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1710 (zstd: ZSTD_mergeBlockDelimiters)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1710) · [Адаптер LMX: archive.lm2:15342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15342)
 
 
 <a id="method-capi_97ca6b7d954da259"></a>
@@ -6482,7 +6482,7 @@ ZSTDLIB_API int ZSTD_minCLevel ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`ZSTD_minCLevel`](../archive.lm2#L15886):**
+**Форма вызова [`ZSTD_minCLevel`](../archive.lm2#L15843):**
 
 ```lm2
 archive\zstd\minCLevel()
@@ -6490,9 +6490,9 @@ archive\zstd\minCLevel()
 
 **Реализация C:** [zstd.c:31932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-31932)
 
-Источник: [zstd.h:284](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L284)
+Источник: [zstd.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-284) · [Адаптер LMX: archive.lm2:15816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15816)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_minCLevel](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L284)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:284 (zstd: ZSTD_minCLevel)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-284) · [Адаптер LMX: archive.lm2:15816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15816)
 
 
 <a id="method-capi_43befd72b02b80f0"></a>
@@ -6512,7 +6512,7 @@ ZSTDLIB_STATIC_API ZSTD_nextInputType_e ZSTD_nextInputType ( ZSTD_DCtx * dctx )
 
 **Нативный результат:** `ZSTD_nextInputType_e`.
 
-**Форма вызова [`ZSTD_nextInputType`](../archive.lm2#L16046):**
+**Форма вызова [`ZSTD_nextInputType`](../archive.lm2#L16003):**
 
 ```lm2
 archive\zstd\nextInputType(input_dctx)
@@ -6520,9 +6520,9 @@ archive\zstd\nextInputType(input_dctx)
 
 **Реализация C:** [zstd.c:44414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44414)
 
-Источник: [zstd.h:3222](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3222)
+Источник: [zstd.h:3222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3222) · [Адаптер LMX: archive.lm2:15998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15998)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_nextInputType](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3222)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3222 (zstd: ZSTD_nextInputType)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3222) · [Адаптер LMX: archive.lm2:15998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15998)
 
 
 <a id="method-capi_4704d1af4174d333"></a>
@@ -6542,7 +6542,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_nextSrcSizeToDecompress ( ZSTD_DCtx * dctx )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_nextSrcSizeToDecompress`](../archive.lm2#L16070):**
+**Форма вызова [`ZSTD_nextSrcSizeToDecompress`](../archive.lm2#L16027):**
 
 ```lm2
 archive\zstd\nextSrcSizeToDecompress(input_dctx)
@@ -6550,9 +6550,9 @@ archive\zstd\nextSrcSizeToDecompress(input_dctx)
 
 **Реализация C:** [zstd.c:44394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44394)
 
-Источник: [zstd.h:3210](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3210)
+Источник: [zstd.h:3210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3210) · [Адаптер LMX: archive.lm2:16007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16007)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_nextSrcSizeToDecompress](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3210)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3210 (zstd: ZSTD_nextSrcSizeToDecompress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3210) · [Адаптер LMX: archive.lm2:16007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16007)
 
 
 <a id="method-capi_c2bf796aa3e0957d"></a>
@@ -6567,7 +6567,7 @@ archive\zstd\nextSrcSizeToDecompress(input_dctx)
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
 | `magicVariant` | `@uint` | Получает вариант magicVariant, заданный при записи кадра: magicNumber − ZSTD_MAGIC_SKIPPABLE_START. Допускается NULL, если вызывающей стороне это значение не нужно. |
-| `src` | `const_void_ptr` | Байты закодированного кадра для анализа заголовка или пропускаемого содержимого. † |
+| `src` | `const: @` | Байты закодированного кадра для анализа заголовка или пропускаемого содержимого. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 
 **Тип результата LMX:** `size_t`.
@@ -6578,7 +6578,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_readSkippableFrame ( void * dst , size_t dstCapac
 
 **Результат:** : количество записанных byte или ошибка ZSTD.
 
-**Форма вызова [`ZSTD_readSkippableFrame`](../archive.lm2#L15771):**
+**Форма вызова [`ZSTD_readSkippableFrame`](../archive.lm2#L15726):**
 
 ```lm2
 archive\zstd\readSkippableFrame(input_dst input_dstCapacity input_magicVariant input_src input_srcSize)
@@ -6596,9 +6596,9 @@ parameter @magicVariant получит magicVariant, который был пр�
 
 **Реализация C:** [zstd.c:43757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43757)
 
-Источник: [zstd.h:1800](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1800) · [zstd.h:1811](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1811) · [zstd.c:43749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L43749)
+Источник: [zstd.h:1800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1800) · [Адаптер LMX: archive.lm2:15709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15709) · [zstd.h:1811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1811) · [Адаптер LMX: archive.lm2:15709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15709) · [zstd.c:43749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43749)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_readSkippableFrame](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1811)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1811 (zstd: ZSTD_readSkippableFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1811) · [Адаптер LMX: archive.lm2:15709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15709)
 
 
 <a id="method-capi_0204a01127fc15e3"></a>
@@ -6620,7 +6620,7 @@ ZSTDLIB_STATIC_API void ZSTD_registerSequenceProducer ( ZSTD_CCtx * cctx , void 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ZSTD_registerSequenceProducer`](../archive.lm2#L14754):**
+**Форма вызова [`ZSTD_registerSequenceProducer`](../archive.lm2#L14682):**
 
 ```lm2
 archive\zstd\registerSequenceProducer(input_cctx input_sequenceProducerState input_sequenceProducer)
@@ -6642,9 +6642,9 @@ sequenceProducerState должен быть инициализирован вы�
 
 **Реализация C:** [zstd.c:32077](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-32077)
 
-Источник: [zstd.h:3012](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3012) · [zstd.h:3032](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3032)
+Источник: [zstd.h:3012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3012) · [Адаптер LMX: archive.lm2:14672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14672) · [zstd.h:3032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3032) · [Адаптер LMX: archive.lm2:14672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14672)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_registerSequenceProducer](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3032)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3032 (zstd: ZSTD_registerSequenceProducer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3032) · [Адаптер LMX: archive.lm2:14672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14672)
 
 
 <a id="method-capi_29cc3122c194a213"></a>
@@ -6667,9 +6667,9 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 **Реализация C:** [zstd.c:29561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29561)
 
-Источник: [zstd.h:2806](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2806)
+Источник: [zstd.h:2806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2806) · [Описание LMX: archives_zstd.lmx:239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-239)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_resetCStream](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2806)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2806 (zstd: ZSTD_resetCStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2806) · [Описание LMX: archives_zstd.lmx:239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-239)
 
 
 <a id="method-capi_8a854b1a8d75c682"></a>
@@ -6691,9 +6691,9 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset, see zstd.h for detailed instructions" ) 
 
 **Реализация C:** [zstd.c:44970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44970)
 
-Источник: [zstd.h:2874](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2874)
+Источник: [zstd.h:2874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2874) · [Описание LMX: archives_zstd.lmx:240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-240)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_resetDStream](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2874)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2874 (zstd: ZSTD_resetDStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2874) · [Описание LMX: archives_zstd.lmx:240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-240)
 
 
 <a id="method-capi_7dbefc9b47df67de"></a>
@@ -6717,7 +6717,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_sequenceBound ( size_t srcSize )
 
 примечание: возвращает количество последовательностей — чтобы получить byte, умножьте на sizeof(ZSTD_Sequence).
 
-**Форма вызова [`ZSTD_sequenceBound`](../archive.lm2#L16308):**
+**Форма вызова [`ZSTD_sequenceBound`](../archive.lm2#L16265):**
 
 ```lm2
 archive\zstd\sequenceBound(input_srcSize)
@@ -6725,9 +6725,9 @@ archive\zstd\sequenceBound(input_srcSize)
 
 **Реализация C:** [zstd.c:27044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-27044)
 
-Источник: [zstd.h:1656](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1656) · [zstd.h:1663](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1663)
+Источник: [zstd.h:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1656) · [Адаптер LMX: archive.lm2:16251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16251) · [zstd.h:1663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1663) · [Адаптер LMX: archive.lm2:16251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16251)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_sequenceBound](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1663)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1663 (zstd: ZSTD_sequenceBound)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1663) · [Адаптер LMX: archive.lm2:16251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16251)
 
 
 <a id="method-capi_94accdbfaea32920"></a>
@@ -6739,7 +6739,7 @@ ZSTD_sizeof_*() : требуется версия 1.4.0+. Эти function опр
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `@const_ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
+| `cctx` | `const: @ZSTD_CCtx` | Контекст или состояние потока сжатия Zstandard. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -6749,7 +6749,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_CCtx ( const ZSTD_CCtx * cctx )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_sizeof_CCtx`](../archive.lm2#L16133):**
+**Форма вызова [`ZSTD_sizeof_CCtx`](../archive.lm2#L16090):**
 
 ```lm2
 archive\zstd\sizeof_CCtx(input_cctx)
@@ -6757,9 +6757,9 @@ archive\zstd\sizeof_CCtx(input_cctx)
 
 **Реализация C:** [zstd.c:23781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23781)
 
-Источник: [zstd.h:1303](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1303) · [zstd.h:1306](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1306)
+Источник: [zstd.h:1303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1303) · [Адаптер LMX: archive.lm2:16083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16083) · [zstd.h:1306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1306) · [Адаптер LMX: archive.lm2:16083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16083)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_sizeof_CCtx](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1306)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1306 (zstd: ZSTD_sizeof_CCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1306) · [Адаптер LMX: archive.lm2:16083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16083)
 
 
 <a id="method-capi_8fe3f13389cb8466"></a>
@@ -6769,7 +6769,7 @@ archive\zstd\sizeof_CCtx(input_cctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdict` | `@const_ZSTD_CDict` | Подготовленный словарь сжатия Zstandard. † |
+| `cdict` | `const: @ZSTD_CDict` | Подготовленный словарь сжатия Zstandard. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -6779,7 +6779,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_CDict ( const ZSTD_CDict * cdict )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_sizeof_CDict`](../archive.lm2#L16158):**
+**Форма вызова [`ZSTD_sizeof_CDict`](../archive.lm2#L16115):**
 
 ```lm2
 archive\zstd\sizeof_CDict(input_cdict)
@@ -6799,9 +6799,9 @@ int: atLeast16 measured >= 16
 
 **Реализация C:** [zstd.c:29115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29115)
 
-Источник: [zstd.h:1310](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1310)
+Источник: [zstd.h:1310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1310) · [Адаптер LMX: archive.lm2:16110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16110)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_sizeof_CDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1310)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1310 (zstd: ZSTD_sizeof_CDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1310) · [Адаптер LMX: archive.lm2:16110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16110)
 
 
 <a id="method-capi_ca2a92c5df8c382a"></a>
@@ -6811,7 +6811,7 @@ int: atLeast16 measured >= 16
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `@const_ZSTD_CStream` | Контекст или состояние потока сжатия Zstandard. † |
+| `zcs` | `const: @ZSTD_CStream` | Контекст или состояние потока сжатия Zstandard. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -6821,7 +6821,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_CStream ( const ZSTD_CStream * zcs )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_sizeof_CStream`](../archive.lm2#L16180):**
+**Форма вызова [`ZSTD_sizeof_CStream`](../archive.lm2#L16137):**
 
 ```lm2
 archive\zstd\sizeof_CStream(input_zcs)
@@ -6829,9 +6829,9 @@ archive\zstd\sizeof_CStream(input_zcs)
 
 **Реализация C:** [zstd.c:23791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-23791)
 
-Источник: [zstd.h:1308](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1308)
+Источник: [zstd.h:1308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1308) · [Адаптер LMX: archive.lm2:16132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16132)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_sizeof_CStream](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1308)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1308 (zstd: ZSTD_sizeof_CStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1308) · [Адаптер LMX: archive.lm2:16132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16132)
 
 
 <a id="method-capi_0831aef15fc5b10a"></a>
@@ -6841,7 +6841,7 @@ archive\zstd\sizeof_CStream(input_zcs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `@const_ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
+| `dctx` | `const: @ZSTD_DCtx` | Контекст или состояние потока распаковки Zstandard. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -6851,7 +6851,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_DCtx ( const ZSTD_DCtx * dctx )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_sizeof_DCtx`](../archive.lm2#L16190):**
+**Форма вызова [`ZSTD_sizeof_DCtx`](../archive.lm2#L16147):**
 
 ```lm2
 archive\zstd\sizeof_DCtx(input_dctx)
@@ -6859,9 +6859,9 @@ archive\zstd\sizeof_DCtx(input_dctx)
 
 **Реализация C:** [zstd.c:43345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43345)
 
-Источник: [zstd.h:1307](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1307)
+Источник: [zstd.h:1307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1307) · [Адаптер LMX: archive.lm2:16142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16142)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_sizeof_DCtx](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1307)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1307 (zstd: ZSTD_sizeof_DCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1307) · [Адаптер LMX: archive.lm2:16142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16142)
 
 
 <a id="method-capi_072bdc2ab5be510c"></a>
@@ -6871,7 +6871,7 @@ archive\zstd\sizeof_DCtx(input_dctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ddict` | `@const_ZSTD_DDict` | Подготовленный словарь распаковки Zstandard. † |
+| `ddict` | `const: @ZSTD_DDict` | Подготовленный словарь распаковки Zstandard. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -6881,7 +6881,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_DDict ( const ZSTD_DDict * ddict )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_sizeof_DDict`](../archive.lm2#L16200):**
+**Форма вызова [`ZSTD_sizeof_DDict`](../archive.lm2#L16157):**
 
 ```lm2
 archive\zstd\sizeof_DDict(input_ddict)
@@ -6889,9 +6889,9 @@ archive\zstd\sizeof_DDict(input_ddict)
 
 **Реализация C:** [zstd.c:43038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43038)
 
-Источник: [zstd.h:1311](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1311)
+Источник: [zstd.h:1311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1311) · [Адаптер LMX: archive.lm2:16152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16152)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_sizeof_DDict](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1311)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1311 (zstd: ZSTD_sizeof_DDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1311) · [Адаптер LMX: archive.lm2:16152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16152)
 
 
 <a id="method-capi_df7c54bc0fbf57d6"></a>
@@ -6901,7 +6901,7 @@ archive\zstd\sizeof_DDict(input_ddict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zds` | `@const_ZSTD_DStream` | Контекст или состояние потока распаковки Zstandard. † |
+| `zds` | `const: @ZSTD_DStream` | Контекст или состояние потока распаковки Zstandard. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -6911,7 +6911,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_DStream ( const ZSTD_DStream * zds )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`ZSTD_sizeof_DStream`](../archive.lm2#L16222):**
+**Форма вызова [`ZSTD_sizeof_DStream`](../archive.lm2#L16179):**
 
 ```lm2
 archive\zstd\sizeof_DStream(input_zds)
@@ -6919,9 +6919,9 @@ archive\zstd\sizeof_DStream(input_zds)
 
 **Реализация C:** [zstd.c:45172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45172)
 
-Источник: [zstd.h:1309](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1309)
+Источник: [zstd.h:1309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1309) · [Адаптер LMX: archive.lm2:16174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16174)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_sizeof_DStream](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1309)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1309 (zstd: ZSTD_sizeof_DStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1309) · [Адаптер LMX: archive.lm2:16174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16174)
 
 
 <a id="method-capi_4838977939ca9de9"></a>
@@ -6945,7 +6945,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_toFlushNow ( ZSTD_CCtx * cctx )
 если @return == 0, это означает либо:
 + нет активного задания (можно проверить с помощью ZSTD_frameProgression()), или + самое старое задание все еще активно сжимает данные, но все, что оно создало, также было сброшено, поэтому скорость очистки ограничена скоростью производства самого старого задания, независимо от скорости параллельных (и более новых) заданий.
 
-**Форма вызова [`ZSTD_toFlushNow`](../archive.lm2#L15997):**
+**Форма вызова [`ZSTD_toFlushNow`](../archive.lm2#L15954):**
 
 ```lm2
 archive\zstd\toFlushNow(input_cctx)
@@ -6953,9 +6953,9 @@ archive\zstd\toFlushNow(input_cctx)
 
 **Реализация C:** [zstd.c:25505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25505)
 
-Источник: [zstd.h:2826](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2826) · [zstd.h:2839](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2839)
+Источник: [zstd.h:2826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2826) · [Адаптер LMX: archive.lm2:15937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15937) · [zstd.h:2839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2839) · [Адаптер LMX: archive.lm2:15937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15937)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_toFlushNow](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2839)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2839 (zstd: ZSTD_toFlushNow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2839) · [Адаптер LMX: archive.lm2:15937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15937)
 
 
 <a id="method-capi_4ff949c990ba23b6"></a>
@@ -6983,7 +6983,7 @@ archive\zstd\versionNumber()
 
 Ожидаемый результат — `10600`.
 
-**Форма вызова [`ZSTD_versionNumber`](../archive.lm2#L15975):**
+**Форма вызова [`ZSTD_versionNumber`](../archive.lm2#L15932):**
 
 ```lm2
 archive\zstd\versionNumber()
@@ -6991,9 +6991,9 @@ archive\zstd\versionNumber()
 
 **Реализация C:** [zstd.c:16041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16041)
 
-Источник: [zstd.h:117](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L117) · [zstd.h:119](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L119)
+Источник: [zstd.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-117) · [Адаптер LMX: archive.lm2:15926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15926) · [zstd.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-119) · [Адаптер LMX: archive.lm2:15926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15926)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_versionNumber](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L119)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:119 (zstd: ZSTD_versionNumber)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-119) · [Адаптер LMX: archive.lm2:15926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15926)
 
 
 <a id="method-capi_fb3d37ab8d5de945"></a>
@@ -7005,7 +7005,7 @@ archive\zstd\versionNumber()
 
 Без аргументов.
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 ZSTDLIB_API const char * ZSTD_versionString ( void )
@@ -7013,7 +7013,7 @@ ZSTDLIB_API const char * ZSTD_versionString ( void )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`ZSTD_versionString`](../archive.lm2#L15856):**
+**Форма вызова [`ZSTD_versionString`](../archive.lm2#L15813):**
 
 ```lm2
 archive\zstd\versionString()
@@ -7021,9 +7021,9 @@ archive\zstd\versionString()
 
 **Реализация C:** [zstd.c:16043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16043)
 
-Источник: [zstd.h:126](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L126) · [zstd.h:128](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L128)
+Источник: [zstd.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-126) · [Адаптер LMX: archive.lm2:15807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15807) · [zstd.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-128) · [Адаптер LMX: archive.lm2:15807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15807)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_versionString](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L128)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:128 (zstd: ZSTD_versionString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-128) · [Адаптер LMX: archive.lm2:15807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15807)
 
 
 <a id="method-capi_8e7ef085db6d9595"></a>
@@ -7037,7 +7037,7 @@ archive\zstd\versionString()
 |---|---|---|
 | `dst` | `@` | Целевое хранилище результата операции. † |
 | `dstCapacity` | `size_t` | Доступная вместимость буфера `dst`. † |
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `srcSize` | `size_t` | Длина или размер данных, на которые ссылается `src`. † |
 | `magicVariant` | `uint` | Вариант сигнатуры пропускаемого кадра от 0 до 15, добавляемый к ZSTD_MAGIC_SKIPPABLE_START. † |
 
@@ -7049,7 +7049,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_writeSkippableFrame ( void * dst , size_t dstCapa
 
 **Результат:** : количество записанных byte или ошибка ZSTD.
 
-**Форма вызова [`ZSTD_writeSkippableFrame`](../archive.lm2#L15749):**
+**Форма вызова [`ZSTD_writeSkippableFrame`](../archive.lm2#L15704):**
 
 ```lm2
 archive\zstd\writeSkippableFrame(input_dst input_dstCapacity input_src input_srcSize input_magicVariant)
@@ -7067,6 +7067,6 @@ archive\zstd\writeSkippableFrame(input_dst input_dstCapacity input_src input_src
 
 **Реализация C:** [zstd.c:28284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-28284)
 
-Источник: [zstd.h:1783](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1783) · [zstd.h:1796](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1796)
+Источник: [zstd.h:1783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1783) · [Адаптер LMX: archive.lm2:15689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15689) · [zstd.h:1796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1796) · [Адаптер LMX: archive.lm2:15689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15689)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_writeSkippableFrame](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1796)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1796 (zstd: ZSTD_writeSkippableFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1796) · [Адаптер LMX: archive.lm2:15689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15689)

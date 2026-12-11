@@ -9,8 +9,8 @@ Find a run of one or more letters a in `caaab`. Supply C strings `a+` and `caaab
 
 ```lm2
 FindRun:
-    const_char_ptr: pattern
-    const_char_ptr: subject
+    const: @char: pattern
+    const: @char: subject
     @int: matchLength
     return: int
     run:
@@ -43,7 +43,7 @@ Compile regex string pattern to a regex_t-array.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `const_char_ptr` | Regular-expression source text to compile or match against the input. † |
+| `pattern` | `const: @char` | Regular-expression source text to compile or match against the input. † |
 
 **LMX result type:** `re_t`.
 
@@ -53,7 +53,7 @@ re_t re_compile ( const char * pattern )
 
 **Native result:** `re_t`.
 
-**Call shape [`re_compile`](../text.lm2#L9574):**
+**Call shape [`re_compile`](../text.lm2#L9500):**
 
 ```lm2
 text\tiny_regex_c\re_compile(input_pattern)
@@ -61,9 +61,9 @@ text\tiny_regex_c\re_compile(input_pattern)
 
 **C implementation:** [re.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-109)
 
-Source: [re.h:49](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L49) · [re.h:50](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L50)
+Source: [re.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-49) · [LMX adapter: text.lm2:9494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9494) · [re.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-50) · [LMX adapter: text.lm2:9494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9494)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Regular expression](https://en.wikipedia.org/wiki/Regular_expression) · [Repository: tiny_regex_c: re_compile](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L50)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Regular expression](https://en.wikipedia.org/wiki/Regular_expression) · [C source: re.h:50 (tiny_regex_c: re_compile)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-50) · [LMX adapter: text.lm2:9494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9494)
 
 
 <a id="method-capi_25f09bf8f4ed9160"></a>
@@ -75,8 +75,8 @@ Find matches of the txt pattern inside text (will compile automatically first).
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `const_char_ptr` | Regular-expression source text to compile or match against the input. † |
-| `text` | `const_char_ptr` | Character data processed by this text operation. † |
+| `pattern` | `const: @char` | Regular-expression source text to compile or match against the input. † |
+| `text` | `const: @char` | Character data processed by this text operation. † |
 | `matchlength` | `@int` | Receives the length in bytes of the matched input substring. † |
 
 **LMX result type:** `int`.
@@ -87,7 +87,7 @@ int re_match ( const char * pattern , const char * text , int * matchlength )
 
 **Native result:** `int`.
 
-**Call shape [`re_match`](../text.lm2#L9589):**
+**Call shape [`re_match`](../text.lm2#L9515):**
 
 ```lm2
 text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
@@ -102,9 +102,9 @@ Public functions:
 
 **C implementation:** [re.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-73)
 
-Source: [re.c:72](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.c#L72) · [re.h:57](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L57) · [re.h:58](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L58)
+Source: [re.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-72) · [re.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-57) · [LMX adapter: text.lm2:9505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9505) · [re.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-58) · [LMX adapter: text.lm2:9505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9505)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Regular expression](https://en.wikipedia.org/wiki/Regular_expression) · [Repository: tiny_regex_c: re_match](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L58)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Regular expression](https://en.wikipedia.org/wiki/Regular_expression) · [C source: re.h:58 (tiny_regex_c: re_match)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-58) · [LMX adapter: text.lm2:9505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9505)
 
 <a id="scenario-data_regex_extract_price"></a>
 **Extract a price from text**
@@ -120,7 +120,7 @@ RegexExtractPrice:
     run:
         []char: pricePattern "[0-9]+\\.[0-9][0-9]\0"
         []char: inputBytes "price: 12.50 EUR\0"
-        const_char_ptr: input @inputBytes[0]
+        const: @char: input @inputBytes[0]
         int: length 0
         int: offset text\re_match(@pricePattern[0], input, @length)
         Standard\assert(offset = 7 && length = 5)
@@ -145,7 +145,7 @@ Find matches of the compiled pattern inside text.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pattern` | `re_t` | Previously compiled regular-expression instruction array to execute. † |
-| `text` | `const_char_ptr` | Character data processed by this text operation. † |
+| `text` | `const: @char` | Character data processed by this text operation. † |
 | `matchlength` | `@int` | Receives the length in bytes of the matched input substring. † |
 
 **LMX result type:** `int`.
@@ -156,7 +156,7 @@ int re_matchp ( re_t pattern , const char * text , int * matchlength )
 
 **Native result:** `int`.
 
-**Call shape [`re_matchp`](../text.lm2#L9604):**
+**Call shape [`re_matchp`](../text.lm2#L9530):**
 
 ```lm2
 text\tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
@@ -164,9 +164,9 @@ text\tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
 
 **C implementation:** [re.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-78)
 
-Source: [re.h:53](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L53) · [re.h:54](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L54)
+Source: [re.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-53) · [LMX adapter: text.lm2:9520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9520) · [re.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-54) · [LMX adapter: text.lm2:9520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9520)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Regular expression](https://en.wikipedia.org/wiki/Regular_expression) · [Repository: tiny_regex_c: re_matchp](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L54)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Regular expression](https://en.wikipedia.org/wiki/Regular_expression) · [C source: re.h:54 (tiny_regex_c: re_matchp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-54) · [LMX adapter: text.lm2:9520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9520)
 
 <a id="scenario-data_regex_reuse_pattern"></a>
 **Validate several codes with one pattern**

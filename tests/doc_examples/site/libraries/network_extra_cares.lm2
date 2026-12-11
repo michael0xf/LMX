@@ -1,6 +1,6 @@
 ParseLoopback:
     int: family
-    const_char_ptr: address
+    const: @char: address
     @: bytes
     return: int
     run:

@@ -26,13 +26,13 @@
 | [P16. Именованные группы с явным отсутствием](P16_comparision.md) | 549 | 458 | <span style="color:#176233"><u>144</u></span> |
 | [P17. Слова журнала с порогом длины](P17_comparision.md) | 580 | 480 | <span style="color:#176233"><u>182</u></span> |
 | [P18. Буквальная замена с отчётом о числе изменений](P18_comparision.md) | 490 | 509 | <span style="color:#176233"><u>155</u></span> |
-| [P19. Вычисляемая замена с сохранением ширины](P19_comparision.md) | 389 | 310 | <span style="color:#176233"><u>88</u></span> |
+| [P19. Вычисляемая замена с сохранением ширины](P19_comparision.md) | 390 | 310 | <span style="color:#176233"><u>88</u></span> |
 | [P20. Исправление повторённого слова в списке строк](P20_comparision.md) | 727 | 546 | <span style="color:#176233"><u>153</u></span> |
 | [P21. Обратная комплементарная последовательность ДНК](P21_comparision.md) | 287 | 131 | <span style="color:#176233"><u>90</u></span> |
 | [P22. Независимые замыкания со своим счётчиком](P22_comparision.md) | 526 | 292 | <span style="color:#176233"><u>224</u></span> |
 | [P23. Ленивый итератор, в котором ноль не означает конец](P23_comparision.md) | 376 | 249 | <span style="color:#176233"><u>242</u></span> |
 | [P24. Освобождение ресурса при успехе и исключении](P24_comparision.md) | 801 | 680 | <span style="color:#176233"><u>365</u></span> |
-| **Всего** | 10998 | 6394 | <span style="color:#176233"><u>3963</u></span> |
+| **Всего** | 10999 | 6394 | <span style="color:#176233"><u>3963</u></span> |
 
 [Единые библиотечные реализации](library_comparisons/README.md) PI01–PI07 и [общие зависимости](validation/implementation_dependencies.json) учитываются отдельно.
 

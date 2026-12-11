@@ -45,7 +45,7 @@ C99Help_media_minimp3:
     ---
     Examples:
         usage:
-            const_uint8_t_ptr: buf
+            const: @uint8_t: buf
             size_t: buf_size
             return: int
             run:
@@ -59,11 +59,11 @@ C99Help_media_minimp3:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Sixteen zero bytes contain neither an ID3 tag nor a valid MPEG audio frame."
         behavior:
-            const_uint8_t_ptr: buf
+            const: @uint8_t: buf
             size_t: buf_size
             return: int
             check:
-                const_uint8_t_ptr: input00_00 buf
+                const: @uint8_t: input00_00 buf
                 size_t: input00_01 buf_size
                 int: actual00 C99Help_media_minimp3\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (-4)

@@ -18,6 +18,7 @@ from check_lmx_sources import check as lexical_check
 from call_syntax import format_actuals
 from library_help_types import companion_header, observation_type
 from native_type_table import load_table
+from native_bindings import native_call_arguments
 
 STRINGS = re.compile(r'^\s*\[\]char: (\w+) ("(?:[^"\\]|\\.)*")\s*$', re.M)
 
@@ -176,7 +177,7 @@ def header(text, root):
             continue
         if re.fullmatch(r'[^:]+:', owned):
             break
-        match = re.fullmatch(r'([^:]+): (.+)', owned)
+        match = re.fullmatch(r'((?:const: )?[^:]+): (.+)', owned)
         if not match:
             if owned.strip() and not owned.startswith('#') and owned != '---':
                 raise ValueError('unsupported adapter header line: ' + line)
@@ -304,7 +305,7 @@ def run(project):
                     text_binding = read(core / binding['adapter_file'])
                     require(header(text_binding, binding['data_path']) == selected['actual_data_header'], cid, 'actual DATA differs from index')
                     invoke = block(text_binding, binding['body_path'])
-                    operands = format_actuals(f['name'] for f in formals)
+                    operands = format_actuals(native_call_arguments(binding))
                     require(binding['native_gate'] + '(' + operands + ')' in invoke, cid, 'native body does not pass exact native operands')
                     require(binding['native_gate'].startswith('c.') and not binding['native_gate'].startswith('c.lmx_bridge_'), cid, 'body uses a bridge wrapper')
                     require(text_binding.splitlines()[selected['binding_source']['line'] - 1].strip() == binding['body_path'].rsplit('\\', 1)[-1] + ':', cid, 'provenance is not the first method declaration')

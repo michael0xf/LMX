@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/bundles_extra_cute_net.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net](../bindings/net.lm2#L3604).
+Адаптеры: [net](../bindings/net.lm2#L3662).
 
 Версия: `1.03`.
 Записей: **502**; кандидатов вызова: **42**; scalar prototypes: **0**.

@@ -2,7 +2,7 @@ ReadGlPathMemoryGlyphIndexArrayNV:
     image\gpu\sdl\GLuint: firstPathName
     image\gpu\sdl\GLenum: fontTarget
     image\gpu\sdl\GLsizeiptr: fontSize
-    const_void_ptr: fontData
+    const: @: fontData
     image\gpu\sdl\GLsizei: faceIndex
     image\gpu\sdl\GLuint: firstGlyphIndex
     image\gpu\sdl\GLsizei: numGlyphs

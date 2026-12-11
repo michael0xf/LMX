@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LibSVGTiny | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L80350) | Разбор поддерживаемого подмножества SVG в диаграмму путей, текста и цветов с явным владением диаграммой. |
+| LibSVGTiny | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L79670) | Разбор поддерживаемого подмножества SVG в диаграмму путей, текста и цветов с явным владением диаграммой. |
 
 <a id="purpose-operations"></a>
 ## Разбор SVG в векторные фигуры
@@ -26,11 +26,11 @@
 | `buffer`, `size` | Исходные байты SVG и их длина. |
 | `url` | Базовый адрес документа. |
 
-- [`image\svg\svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L80379)
+- [`image\svg\svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L79699)
 
   Создайте новую structure svgtiny_diagram.
 
-  **Форма вызова [`svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L80379):**
+  **Форма вызова [`svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L79699):**
 
   ```lm2
   image\svg\libsvgtiny\svgtiny_create()
@@ -50,17 +50,17 @@
 
   **Реализация C:** [svgtiny.c:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1300)
 
-  Источник: [svgtiny.c:1297](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/src/svgtiny.c#L1297) · [svgtiny.h:66](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L66)
+  Источник: [svgtiny.c:1297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1297) · [svgtiny.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=ru#line-66) · [Адаптер LMX: image.lm2:79693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79693)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.ru.md#method-capi_6cf4d2e35be6982c).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: SVG](https://ru.wikipedia.org/wiki/SVG) · [Репозиторий: libsvgtiny: svgtiny_create](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L66)
+  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: SVG](https://ru.wikipedia.org/wiki/SVG) · [Исходник C: svgtiny.h:66 (libsvgtiny: svgtiny_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=ru#line-66) · [Адаптер LMX: image.lm2:79693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79693)
 
-- [`image\svg\svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L80389)
+- [`image\svg\svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L79710)
 
   Освободите всю memory, используемую диаграммой.
 
-  **Форма вызова [`svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L80389):**
+  **Форма вызова [`svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L79710):**
 
   ```lm2
   image\svg\libsvgtiny\svgtiny_free(input_svg)
@@ -68,17 +68,17 @@
 
   **Реализация C:** [svgtiny.c:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1356)
 
-  Источник: [svgtiny.c:1353](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/src/svgtiny.c#L1353) · [svgtiny.h:70](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L70)
+  Источник: [svgtiny.c:1353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1353) · [svgtiny.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=ru#line-70) · [Адаптер LMX: image.lm2:79704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79704)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.ru.md#method-capi_352a1c0fb5fe6ac7).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: SVG](https://ru.wikipedia.org/wiki/SVG) · [Репозиторий: libsvgtiny: svgtiny_free](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L70)
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: SVG](https://ru.wikipedia.org/wiki/SVG) · [Исходник C: svgtiny.h:70 (libsvgtiny: svgtiny_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=ru#line-70) · [Адаптер LMX: image.lm2:79704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79704)
 
-- [`image\svg\svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L80369)
+- [`image\svg\svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L79689)
 
   Разобрать блок memory на svgtiny_diagram.
 
-  **Форма вызова [`svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L80369):**
+  **Форма вызова [`svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L79689):**
 
   ```lm2
   image\svg\libsvgtiny\svgtiny_parse(input_diagram input_buffer input_size input_url input_width input_height)
@@ -86,11 +86,11 @@
 
   **Реализация C:** [svgtiny.c:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1313)
 
-  Источник: [svgtiny.c:1310](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/src/svgtiny.c#L1310) · [svgtiny.h:67](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L67)
+  Источник: [svgtiny.c:1310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1310) · [svgtiny.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=ru#line-67) · [Адаптер LMX: image.lm2:79673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79673)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libsvgtiny.ru.md#method-capi_58bd4a7e8160fa7a).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: SVG](https://ru.wikipedia.org/wiki/SVG) · [Репозиторий: libsvgtiny: svgtiny_parse](https://github.com/netsurf-browser/libsvgtiny/blob/848424e7328eb5bf1c96783250d322bc3edf1d57/include/svgtiny.h#L67)
+  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: SVG](https://ru.wikipedia.org/wiki/SVG) · [Исходник C: svgtiny.h:67 (libsvgtiny: svgtiny_parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Finclude%2Fsvgtiny.h&lang=ru#line-67) · [Адаптер LMX: image.lm2:79673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-79673)
 
   <a id="scenario-more_data_svgtiny_rectangle"></a>
   **Превратить прямоугольник SVG в контур**
@@ -129,8 +129,8 @@
 ```lm2
 ReadRectangle:
     @image\svg\libsvgtiny\struct_svgtiny_diagram: diagram
-    const_char_ptr: svg
-    const_char_ptr: url
+    const: @char: svg
+    const: @char: url
     return: image\svg\libsvgtiny\svgtiny_code
     run:
         size_t: length 108

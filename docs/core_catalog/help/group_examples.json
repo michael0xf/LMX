@@ -11,7 +11,7 @@
     ],
     "code": [
       "VoiceSlots:",
-      "    @audio\\miniaudio\\const_ma_slot_allocator_config: slots",
+      "    const: @audio\\miniaudio\\ma_slot_allocator_config: slots",
       "    return: int",
       "    run:",
       "        size_t: bytes 0",
@@ -48,7 +48,7 @@
     ],
     "code": [
       "PixelLabel:",
-      "    return: const_char_ptr",
+      "    return: const: @char",
       "    run:",
       "        image\\sdl\\SDL_PixelFormat: format 0x17101803",
       "        return: image\\sdl\\GetPixelFormatName(format)"
@@ -114,7 +114,7 @@
     ],
     "code": [
       "BiquadBudget:",
-      "    @audio\\miniaudio\\const_ma_biquad_config: stereo",
+      "    const: @audio\\miniaudio\\ma_biquad_config: stereo",
       "    return: int",
       "    run:",
       "        size_t: bytes 0",
@@ -213,7 +213,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address net\\tls\\mbedtls\\mbedtls_ssl_get_version(ssl)",
+      "const: @char: address net\\tls\\mbedtls\\mbedtls_ssl_get_version(ssl)",
       "int: hasAddress address != 0"
     ]
   },
@@ -279,7 +279,7 @@
     ],
     "code": [
       "ReadWebPAnimDecoderGetInfo:",
-      "    @image\\libwebp\\const_WebPAnimDecoder: dec",
+      "    const: @image\\libwebp\\WebPAnimDecoder: dec",
       "    @image\\libwebp\\WebPAnimInfo: info",
       "    return: image\\libwebp\\WEBP_NODISCARD_int",
       "    run:",
@@ -486,7 +486,7 @@
     ],
     "code": [
       "ReadCanardKindVersion:",
-      "    net\\can\\libcanard\\const_canard_kind_t: kind",
+      "    const: net\\can\\libcanard\\canard_kind_t: kind",
       "    return: uint_least8_t",
       "    run:",
       "        return: net\\can\\libcanard\\canard_kind_version(kind)"
@@ -616,7 +616,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address sensor\\fusion\\FusionConventionToString(convention)",
+      "const: @char: address sensor\\fusion\\FusionConventionToString(convention)",
       "int: hasAddress address != 0"
     ]
   },
@@ -744,7 +744,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_void_ptr: address text\\unicode\\libparserutils\\parserutils_vector_iterate(vector ctx)",
+      "const: @: address text\\unicode\\libparserutils\\parserutils_vector_iterate(vector ctx)",
       "int: hasAddress address != 0"
     ]
   },
@@ -1032,7 +1032,7 @@
     ],
     "code": [
       "ReadShmSizeGet:",
-      "    @os\\memory\\apr\\const_apr_shm_t: m",
+      "    const: @os\\memory\\apr\\apr_shm_t: m",
       "    return: os\\memory\\apr\\apr_size_t",
       "    run:",
       "        return: os\\memory\\apr\\shm_size_get(m)"
@@ -1387,7 +1387,7 @@
     ],
     "code": [
       "LoadChime:",
-      "    const_char_ptr: filename",
+      "    const: @char: filename",
       "    @audio\\sdl\\SDL_AudioSpec: format",
       "    @@audio\\sdl\\Uint8: data",
       "    @audio\\sdl\\Uint32: bytes",
@@ -1667,17 +1667,17 @@
   "capi_0f32d2228a61ca86": {
     "method": "capi_0f32d2228a61ca86",
     "ru": [
-      "Пусть по адресу `coefficients` лежат два комплексных числа двойной точности, −i и 1. Получаем многочлен x − i.",
-      "У линейного уравнения один корень. Если `solved` равно 1, в `root` находится число i."
+      "Пусть массив `coefficients` типа `[]double_complex` содержит два числа, −i и 1. Это коэффициенты многочлена x − i.",
+      "У линейного уравнения один корень. Если `solved` равно 1, элемент `roots[0]` содержит число i."
     ],
     "en": [
-      "Let `coefficients` point to two double-precision complex numbers, −i and 1. They describe x − i.",
-      "A linear equation has one root. When `solved` is 1, `root` contains i."
+      "Let the `[]double_complex` array `coefficients` contain −i and 1. These are the coefficients of x − i.",
+      "A linear equation has one root. When `solved` is 1, `roots[0]` contains i."
     ],
     "code": [
-      "double_complex: root",
+      "[1]double_complex: roots",
       "uint: count 2",
-      "int: status audio\\dsp\\liquid_dsp\\polyc_findroots_durandkerner(coefficients, count, @root)",
+      "int: status audio\\dsp\\liquid_dsp\\polyc_findroots_durandkerner(coefficients, count, roots)",
       "int: solved status = 0"
     ]
   },
@@ -1753,7 +1753,7 @@
     ],
     "code": [
       "ReadNkWindowGetSize:",
-      "    @ui\\nuklear\\const_struct_nk_context: ctx",
+      "    const: @ui\\nuklear\\struct_nk_context: ctx",
       "    return: ui\\nuklear\\struct_nk_vec2",
       "    run:",
       "        return: ui\\nuklear\\nk_window_get_size(ctx)"
@@ -1931,7 +1931,7 @@
     ],
     "code": [
       "ReadV2dNorm:",
-      "    @math\\linear\\libfixmatrix\\const_v2d: a",
+      "    const: @math\\linear\\libfixmatrix\\v2d: a",
       "    return: math\\linear\\libfixmatrix\\fix16_t",
       "    run:",
       "        return: math\\linear\\libfixmatrix\\v2d_norm(a)"
@@ -2330,7 +2330,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "@ui\\nuklear\\const_nk_rune: address ui\\nuklear\\nk_font_default_glyph_ranges()",
+      "const: @ui\\nuklear\\nk_rune: address ui\\nuklear\\nk_font_default_glyph_ranges()",
       "int: hasAddress address != 0"
     ]
   },
@@ -2451,7 +2451,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address net\\curl\\curl_share_strerror(givenError)",
+      "const: @char: address net\\curl\\curl_share_strerror(givenError)",
       "int: hasAddress address != 0"
     ]
   },
@@ -2584,17 +2584,17 @@
     "method": "capi_171fdad98ae31e9c",
     "ru": [
       "Найдём оба корня многочлена x² − 1. Коэффициенты запишем от свободного члена до старшего, включая нулевой коэффициент при x.",
-      "Передаём адреса первых элементов двух массивов. При коде 0 в массиве `roots` получим приближённые значения −1 и 1 в любом порядке."
+      "Оба массива передаются по имени в формалы `@[]...`, без копирования. При коде 0 массив `roots` содержит приближённые значения −1 и 1 в любом порядке."
     ],
     "en": [
       "Find both roots of x² − 1. Start with the constant term and keep the zero coefficient of x.",
-      "Pass the address of the first element in each array. On status 0 the roots are approximately −1 and 1, in either order."
+      "Pass both arrays by name to the `@[]...` formals, without copying. On status 0, `roots` contains approximately −1 and 1, in either order."
     ],
     "code": [
       "[]double: coefficients [-1.0, 0.0, 1.0]",
       "[2]double_complex: roots",
       "uint: count 3",
-      "int: status audio\\dsp\\liquid_dsp\\poly_findroots_durandkerner(@coefficients[0], count, @roots[0])"
+      "int: status audio\\dsp\\liquid_dsp\\poly_findroots_durandkerner(coefficients, count, roots)"
     ]
   },
   "capi_17358ef8cfa21d14": {
@@ -2640,7 +2640,7 @@
     ],
     "code": [
       "ReadMaxPolygonToCellsSize:",
-      "    @geo\\h3\\const_GeoPolygon: geoPolygon",
+      "    const: @geo\\h3\\GeoPolygon: geoPolygon",
       "    int: res",
       "    uint32_t: flags",
       "    @int64_t: givenOut",
@@ -2847,7 +2847,7 @@
     ],
     "code": [
       "ReadCbitsSize:",
-      "    @seq\\stc\\const_cbits: self",
+      "    const: @seq\\stc\\cbits: self",
       "    return: seq\\stc\\isize",
       "    run:",
       "        return: seq\\stc\\cbits_size(self)"
@@ -2898,7 +2898,7 @@
     ],
     "code": [
       "ReadXXH32HashFromCanonical:",
-      "    @hash\\xxhash_modern\\const_XXH32_canonical_t: src",
+      "    const: @hash\\xxhash_modern\\XXH32_canonical_t: src",
       "    return: hash\\xxhash_modern\\XXH_PUREF_XXH32_hash_t",
       "    run:",
       "        return: hash\\xxhash_modern\\XXH32_hashFromCanonical(src)"
@@ -3203,7 +3203,7 @@
     ],
     "code": [
       "ReadTsfGetPresetcount:",
-      "    @audio\\TinySoundFont\\const_tsf: f",
+      "    const: @audio\\TinySoundFont\\tsf: f",
       "    return: audio\\TinySoundFont\\TSFDEF_int",
       "    run:",
       "        return: audio\\TinySoundFont\\tsf_get_presetcount(f)"
@@ -3370,7 +3370,7 @@
     ],
     "code": [
       "ReadGumboTagEnum:",
-      "    const_char_ptr: tagname",
+      "    const: @char: tagname",
       "    return: document\\markup\\gumbo\\GumboTag",
       "    run:",
       "        return: document\\markup\\gumbo\\gumbo_tag_enum(tagname)"
@@ -3778,7 +3778,7 @@
       "The buffer holds 32 bytes but may be only partly filled. A 12-byte identifier takes 24 digits. When the length is zero, leave `data` unread."
     ],
     "code": [
-      "const_uchar_ptr: data crypto\\mbedtls\\session_id_bytes(session)",
+      "const: @uchar: data crypto\\mbedtls\\session_id_bytes(session)",
       "size_t: used net\\tls\\mbedtls\\mbedtls_ssl_session_get_id_len(session)",
       "size_t: digits used * 2"
     ]
@@ -3810,7 +3810,7 @@
     ],
     "code": [
       "RemoveRumble:",
-      "    @audio\\miniaudio\\const_ma_hpf_config: highPass",
+      "    const: @audio\\miniaudio\\ma_hpf_config: highPass",
       "    return: int",
       "    run:",
       "        size_t: bytes 0",
@@ -4056,7 +4056,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address image\\lodepng\\lodepng_error_text(code)",
+      "const: @char: address image\\lodepng\\lodepng_error_text(code)",
       "int: hasAddress address != 0"
     ]
   },
@@ -4120,7 +4120,7 @@
     ],
     "code": [
       "ReadSglMakeContext:",
-      "    @image\\gpu\\sokol\\const_sgl_context_desc_t: desc",
+      "    const: @image\\gpu\\sokol\\sgl_context_desc_t: desc",
       "    return: image\\gpu\\sokol\\sgl_context",
       "    run:",
       "        return: image\\gpu\\sokol\\sgl_make_context(desc)"
@@ -4330,7 +4330,7 @@
     ],
     "code": [
       "StereoGain:",
-      "    @audio\\miniaudio\\const_ma_gainer_config: stereo",
+      "    const: @audio\\miniaudio\\ma_gainer_config: stereo",
       "    return: int",
       "    run:",
       "        size_t: bytes 0",
@@ -4351,7 +4351,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_void_ptr: address image\\gpu\\sokol\\sapp_win32_get_hwnd()",
+      "const: @: address image\\gpu\\sokol\\sapp_win32_get_hwnd()",
       "int: hasAddress address != 0"
     ]
   },
@@ -4499,7 +4499,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address net\\event\\libevent\\get_version()",
+      "const: @char: address net\\event\\libevent\\get_version()",
       "int: hasAddress address != 0"
     ]
   },
@@ -4750,7 +4750,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address net\\dns\\cares\\ares_inet_ntop(af src dst size)",
+      "const: @char: address net\\dns\\cares\\ares_inet_ntop(af src dst size)",
       "int: hasAddress address != 0"
     ]
   },
@@ -4781,7 +4781,7 @@
     ],
     "code": [
       "ReadDrwavBytesToU16:",
-      "    @audio\\dr_wav\\const_drwav_uint8: data",
+      "    const: @audio\\dr_wav\\drwav_uint8: data",
       "    return: audio\\dr_wav\\drwav_uint16",
       "    run:",
       "        return: audio\\dr_wav\\drwav_bytes_to_u16(data)"
@@ -4832,8 +4832,8 @@
     ],
     "code": [
       "ReadFfcParseJsonNumber:",
-      "    const_char_ptr: start",
-      "    const_char_ptr: end",
+      "    const: @char: start",
+      "    const: @char: end",
       "    @db\\redis\\hiredis\\ffc_json_number: givenOut",
       "    return: db\\redis\\hiredis\\ffc_result",
       "    run:",
@@ -4851,7 +4851,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_void_ptr: address document\\binary\\qcbor\\UsefulInputBuf_GetBytes(pUInBuf uNum)",
+      "const: @: address document\\binary\\qcbor\\UsefulInputBuf_GetBytes(pUInBuf uNum)",
       "int: hasAddress address != 0"
     ]
   },
@@ -5094,7 +5094,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address ml\\embedding\\static_embeddings\\lmx_embedding_status_string(status)",
+      "const: @char: address ml\\embedding\\static_embeddings\\lmx_embedding_status_string(status)",
       "int: hasAddress address != 0"
     ]
   },
@@ -5269,7 +5269,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address text\\apr\\pescape_urlencoded(p str)",
+      "const: @char: address text\\apr\\pescape_urlencoded(p str)",
       "int: hasAddress address != 0"
     ]
   },
@@ -5299,7 +5299,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address ui\\tinyfiledialogs\\tinyfd_getGlobalChar(aCharVariableName)",
+      "const: @char: address ui\\tinyfiledialogs\\tinyfd_getGlobalChar(aCharVariableName)",
       "int: hasAddress address != 0"
     ]
   },
@@ -5314,7 +5314,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address net\\curl\\curl_easy_strerror(givenError)",
+      "const: @char: address net\\curl\\curl_easy_strerror(givenError)",
       "int: hasAddress address != 0"
     ]
   },
@@ -5409,7 +5409,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address document\\sheet\\libxls\\xls_getVersion()",
+      "const: @char: address document\\sheet\\libxls\\xls_getVersion()",
       "int: hasAddress address != 0"
     ]
   },
@@ -5630,7 +5630,7 @@
     ],
     "code": [
       "MixStereo:",
-      "    @audio\\miniaudio\\const_ma_channel_converter_config: stereoToMono",
+      "    const: @audio\\miniaudio\\ma_channel_converter_config: stereoToMono",
       "    return: int",
       "    run:",
       "        size_t: bytes 0",
@@ -5687,7 +5687,7 @@
     ],
     "code": [
       "DirectSignal:",
-      "    @audio\\miniaudio\\const_ma_delay: delay",
+      "    const: @audio\\miniaudio\\ma_delay: delay",
       "    return: float",
       "    run:",
       "        float: dry audio\\miniaudio\\ma_delay_get_dry(delay)",
@@ -5705,7 +5705,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address image\\libwebp\\WebPAnimEncoderGetError(enc)",
+      "const: @char: address image\\libwebp\\WebPAnimEncoderGetError(enc)",
       "int: hasAddress address != 0"
     ]
   },
@@ -5767,7 +5767,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address db\\document\\mongo_c_driver\\mongoc_get_version()",
+      "const: @char: address db\\document\\mongo_c_driver\\mongoc_get_version()",
       "int: hasAddress address != 0"
     ]
   },
@@ -6159,7 +6159,7 @@
     ],
     "code": [
       "ReadTsBsplineEval:",
-      "    @math\\spline\\tinyspline\\const_tsBSpline: spline",
+      "    const: @math\\spline\\tinyspline\\tsBSpline: spline",
       "    math\\spline\\tinyspline\\tsReal: knot",
       "    @math\\spline\\tinyspline\\tsDeBoorNet: net",
       "    @math\\spline\\tinyspline\\tsStatus: status",
@@ -6650,7 +6650,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address net\\modbus\\nanomodbus\\nmbs_strerror(givenError)",
+      "const: @char: address net\\modbus\\nanomodbus\\nmbs_strerror(givenError)",
       "int: hasAddress address != 0"
     ]
   },
@@ -6997,7 +6997,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "@text\\search\\apr_util\\const_apr_strmatch_pattern: address text\\search\\apr_util\\strmatch_precompile(p s case_sensitive)",
+      "const: @text\\search\\apr_util\\apr_strmatch_pattern: address text\\search\\apr_util\\strmatch_precompile(p s case_sensitive)",
       "int: hasAddress address != 0"
     ]
   },
@@ -7013,7 +7013,7 @@
     ],
     "code": [
       "CanMixPair:",
-      "    @audio\\miniaudio\\const_ma_node: mixer",
+      "    const: @audio\\miniaudio\\ma_node: mixer",
       "    return: int",
       "    run:",
       "        audio\\miniaudio\\ma_uint32: buses audio\\miniaudio\\ma_node_get_input_bus_count(mixer)",
@@ -7031,7 +7031,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address io\\input\\sdl\\GetMouseNameForID(instance_id)",
+      "const: @char: address io\\input\\sdl\\GetMouseNameForID(instance_id)",
       "int: hasAddress address != 0"
     ]
   },
@@ -7466,7 +7466,7 @@
     ],
     "code": [
       "PendingJobs:",
-      "    @audio\\miniaudio\\const_ma_job_queue_config: queue",
+      "    const: @audio\\miniaudio\\ma_job_queue_config: queue",
       "    return: int",
       "    run:",
       "        size_t: bytes 0",
@@ -7517,7 +7517,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address text\\search\\apr_util\\strmatch(pattern s slen)",
+      "const: @char: address text\\search\\apr_util\\strmatch(pattern s slen)",
       "int: hasAddress address != 0"
     ]
   },
@@ -7806,7 +7806,7 @@
     ],
     "code": [
       "ReadEzxmlParseFile:",
-      "    const_char_ptr: file",
+      "    const: @char: file",
       "    return: document\\markup\\ezxml\\ezxml_t",
       "    run:",
       "        return: document\\markup\\ezxml\\ezxml_parse_file(file)"
@@ -7902,7 +7902,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "@ui\\nuklear\\const_struct_nk_command: address ui\\nuklear\\nk__begin(inputStructNkContext1)",
+      "const: @ui\\nuklear\\struct_nk_command: address ui\\nuklear\\nk__begin(inputStructNkContext1)",
       "int: hasAddress address != 0"
     ]
   },
@@ -7986,7 +7986,7 @@
     ],
     "code": [
       "ReadMongocServerApiGetVersion:",
-      "    @db\\document\\mongo_c_driver\\const_mongoc_server_api_t: api",
+      "    const: @db\\document\\mongo_c_driver\\mongoc_server_api_t: api",
       "    return: db\\document\\mongo_c_driver\\mongoc_server_api_version_t",
       "    run:",
       "        return: db\\document\\mongo_c_driver\\mongoc_server_api_get_version(api)"
@@ -8419,7 +8419,7 @@
     ],
     "code": [
       "ReadSfbMakeFramebuffer:",
-      "    @image\\gpu\\sokol\\const_sfb_framebuffer_desc: desc",
+      "    const: @image\\gpu\\sokol\\sfb_framebuffer_desc: desc",
       "    return: image\\gpu\\sokol\\sfb_framebuffer",
       "    run:",
       "        return: image\\gpu\\sokol\\sfb_make_framebuffer(desc)"
@@ -8529,7 +8529,7 @@
     ],
     "code": [
       "WhiteNoise:",
-      "    @audio\\miniaudio\\const_ma_noise_config: white",
+      "    const: @audio\\miniaudio\\ma_noise_config: white",
       "    return: int",
       "    run:",
       "        size_t: bytes 0",
@@ -8649,7 +8649,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address io\\input\\sdl\\GetKeyName(key)",
+      "const: @char: address io\\input\\sdl\\GetKeyName(key)",
       "int: hasAddress address != 0"
     ]
   },
@@ -8665,7 +8665,7 @@
     ],
     "code": [
       "ReadSglMakePipeline:",
-      "    @image\\gpu\\sokol\\const_sg_pipeline_desc: desc",
+      "    const: @image\\gpu\\sokol\\sg_pipeline_desc: desc",
       "    return: image\\gpu\\sokol\\sgl_pipeline",
       "    run:",
       "        return: image\\gpu\\sokol\\sgl_make_pipeline(desc)"
@@ -8699,7 +8699,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "@net\\lwip\\const_ip_addr_t: address net\\lwip\\dns_getserver(numdns)",
+      "const: @net\\lwip\\ip_addr_t: address net\\lwip\\dns_getserver(numdns)",
       "int: hasAddress address != 0"
     ]
   },
@@ -8745,7 +8745,7 @@
     ],
     "code": [
       "ChannelName:",
-      "    return: const_char_ptr",
+      "    return: const: @char",
       "    run:",
       "        audio\\miniaudio\\ma_channel: channel 2",
       "        return: audio\\miniaudio\\ma_channel_position_to_string(channel)"
@@ -8780,7 +8780,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address number\\decimal\\decnumber\\decDoubleVersion()",
+      "const: @char: address number\\decimal\\decnumber\\decDoubleVersion()",
       "int: hasAddress address != 0"
     ]
   },
@@ -9066,7 +9066,7 @@
       "ReadCpMakeAtlas:",
       "    int: atlasWidth",
       "    int: atlasHeight",
-      "    @image\\cute_png\\const_cp_image_t: pngs",
+      "    const: @image\\cute_png\\cp_image_t: pngs",
       "    int: png_count",
       "    @image\\cute_png\\cp_atlas_image_t: imgs_out",
       "    return: image\\cute_png\\cp_image_t",
@@ -9217,7 +9217,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "@image\\libwebp\\const_SharpYuvConversionMatrix: address image\\libwebp\\SharpYuvGetConversionMatrix(matrix_type)",
+      "const: @image\\libwebp\\SharpYuvConversionMatrix: address image\\libwebp\\SharpYuvGetConversionMatrix(matrix_type)",
       "int: hasAddress address != 0"
     ]
   },
@@ -9486,7 +9486,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address crypto\\mbedtls\\mbedtls_low_level_strerr(error_code)",
+      "const: @char: address crypto\\mbedtls\\mbedtls_low_level_strerr(error_code)",
       "int: hasAddress address != 0"
     ]
   },
@@ -9614,7 +9614,7 @@
     ],
     "code": [
       "ReadMatVarGetSize:",
-      "    @document\\matrix\\matio\\const_matvar_t: matvar",
+      "    const: @document\\matrix\\matio\\matvar_t: matvar",
       "    return: document\\matrix\\matio\\EXTERN_size_t",
       "    run:",
       "        return: document\\matrix\\matio\\Mat_VarGetSize(matvar)"
@@ -9631,7 +9631,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address db\\redis\\hiredis\\redisSSLContextGetError(givenError)",
+      "const: @char: address db\\redis\\hiredis\\redisSSLContextGetError(givenError)",
       "int: hasAddress address != 0"
     ]
   },
@@ -9843,7 +9843,7 @@
     "code": [
       "ReadZipEntriesDelete:",
       "    @archive\\kuba_zip\\struct_zip_t: zip",
-      "    char_ptr_const_array_parameter: entries",
+      "    const: @[]@char: entries",
       "    size_t: len",
       "    return: native_ssize_t",
       "    run:",
@@ -9878,7 +9878,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address os\\apr\\version_string()",
+      "const: @char: address os\\apr\\version_string()",
       "int: hasAddress address != 0"
     ]
   },
@@ -10365,7 +10365,7 @@
     ],
     "code": [
       "TitleStorage:",
-      "    const_char_ptr: title",
+      "    const: @char: title",
       "    return: size_t",
       "    run:",
       "        size_t: length text\\sdl\\strlen(title)",
@@ -10415,7 +10415,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address db\\sql\\sqlite3\\compileoption_get(N)",
+      "const: @char: address db\\sql\\sqlite3\\compileoption_get(N)",
       "int: hasAddress address != 0"
     ]
   },
@@ -10721,7 +10721,7 @@
     ],
     "code": [
       "VoiceBand:",
-      "    @audio\\miniaudio\\const_ma_bpf_config: speech",
+      "    const: @audio\\miniaudio\\ma_bpf_config: speech",
       "    return: int",
       "    run:",
       "        size_t: bytes 0",
@@ -10758,7 +10758,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address net\\ssh\\libssh2\\agent_get_identity_path(agent)",
+      "const: @char: address net\\ssh\\libssh2\\agent_get_identity_path(agent)",
       "int: hasAddress address != 0"
     ]
   },
@@ -10788,7 +10788,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address image\\libspng\\spng_strerror(err)",
+      "const: @char: address image\\libspng\\spng_strerror(err)",
       "int: hasAddress address != 0"
     ]
   },
@@ -11281,7 +11281,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address text\\unicode\\libparserutils\\parserutils_charset_mibenum_to_name(mibenum)",
+      "const: @char: address text\\unicode\\libparserutils\\parserutils_charset_mibenum_to_name(mibenum)",
       "int: hasAddress address != 0"
     ]
   },
@@ -11794,7 +11794,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address tensor\\mint\\mt_layer_kind_to_string(kind)",
+      "const: @char: address tensor\\mint\\mt_layer_kind_to_string(kind)",
       "int: hasAddress address != 0"
     ]
   },
@@ -11926,7 +11926,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address net\\ssh\\libssh2\\session_banner_get(session)",
+      "const: @char: address net\\ssh\\libssh2\\session_banner_get(session)",
       "int: hasAddress address != 0"
     ]
   },
@@ -12056,8 +12056,8 @@
     ],
     "code": [
       "ReadCgltfMeshIndex:",
-      "    @image\\scene\\cgltf\\const_cgltf_data: data",
-      "    @image\\scene\\cgltf\\const_cgltf_mesh: object",
+      "    const: @image\\scene\\cgltf\\cgltf_data: data",
+      "    const: @image\\scene\\cgltf\\cgltf_mesh: object",
       "    return: image\\scene\\cgltf\\cgltf_size",
       "    run:",
       "        return: image\\scene\\cgltf\\cgltf_mesh_index(data object)"
@@ -12076,7 +12076,7 @@
     "code": [
       "ReadCurlMimeFilename:",
       "    @net\\curl\\curl_mimepart: part",
-      "    const_char_ptr: filename",
+      "    const: @char: filename",
       "    return: net\\curl\\CURLcode",
       "    run:",
       "        return: net\\curl\\curl_mime_filename(part filename)"
@@ -12123,7 +12123,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address ui\\nuklear\\nk_style_get_color_by_name(inputEnumNkStyleColors1)",
+      "const: @char: address ui\\nuklear\\nk_style_get_color_by_name(inputEnumNkStyleColors1)",
       "int: hasAddress address != 0"
     ]
   },
@@ -12158,7 +12158,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address number\\decimal\\decnumber\\decQuadVersion()",
+      "const: @char: address number\\decimal\\decnumber\\decQuadVersion()",
       "int: hasAddress address != 0"
     ]
   },
@@ -13174,7 +13174,7 @@
     ],
     "code": [
       "ReadDecQuadClass:",
-      "    @number\\decimal\\decnumber\\const_decQuad: inputDecQuad1",
+      "    const: @number\\decimal\\decnumber\\decQuad: inputDecQuad1",
       "    return: number\\decimal\\decnumber\\enum_decClass",
       "    run:",
       "        return: number\\decimal\\decnumber\\decQuadClass(inputDecQuad1)"
@@ -13352,7 +13352,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address document\\bson\\mongo_c_driver\\bson_get_version()",
+      "const: @char: address document\\bson\\mongo_c_driver\\bson_get_version()",
       "int: hasAddress address != 0"
     ]
   },
@@ -13368,7 +13368,7 @@
     ],
     "code": [
       "ReadStringAllocationSize:",
-      "    text\\gb\\gbString_const: str",
+      "    const: text\\gb\\gbString: str",
       "    return: text\\gb\\isize",
       "    run:",
       "        return: text\\gb\\string_allocation_size(str)"
@@ -13388,7 +13388,7 @@
       "[]float: coefficients [6.0, -5.0, 1.0]",
       "[2]float_complex: roots",
       "uint: count 3",
-      "int: status audio\\dsp\\liquid_dsp\\polyf_findroots_durandkerner(@coefficients[0], count, @roots[0])"
+      "int: status audio\\dsp\\liquid_dsp\\polyf_findroots_durandkerner(coefficients, count, roots)"
     ]
   },
   "capi_7f4e2ae11c2700bf": {
@@ -13529,7 +13529,7 @@
     ],
     "code": [
       "ReadGlmsIvec2:",
-      "    int_ptr_restrict: v",
+      "    @int: v",
       "    return: math\\linear\\cglm\\ivec2s",
       "    run:",
       "        return: math\\linear\\cglm\\glms_ivec2(v)"
@@ -13598,7 +13598,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address db\\sql\\sqlite3\\filename_wal(inputSqlite3Filename1)",
+      "const: @char: address db\\sql\\sqlite3\\filename_wal(inputSqlite3Filename1)",
       "int: hasAddress address != 0"
     ]
   },
@@ -13745,7 +13745,7 @@
     ],
     "code": [
       "ReadUriPortOfScheme:",
-      "    const_char_ptr: scheme_str",
+      "    const: @char: scheme_str",
       "    return: net\\apr_util\\apr_port_t",
       "    run:",
       "        return: net\\apr_util\\uri_port_of_scheme(scheme_str)"
@@ -13860,8 +13860,8 @@
     ],
     "code": [
       "ReadFfcFromCharsFloat:",
-      "    const_char_ptr: start",
-      "    const_char_ptr: end",
+      "    const: @char: start",
+      "    const: @char: end",
       "    @float: givenOut",
       "    return: db\\redis\\hiredis\\ffc_result",
       "    run:",
@@ -13925,7 +13925,7 @@
     ],
     "code": [
       "ReadSgMakeShader:",
-      "    @image\\gpu\\sokol\\const_sg_shader_desc: desc",
+      "    const: @image\\gpu\\sokol\\sg_shader_desc: desc",
       "    return: image\\gpu\\sokol\\sg_shader",
       "    run:",
       "        return: image\\gpu\\sokol\\sg_make_shader(desc)"
@@ -14202,7 +14202,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address net\\dns\\cares\\ares_dns_class_tostr(qclass)",
+      "const: @char: address net\\dns\\cares\\ares_dns_class_tostr(qclass)",
       "int: hasAddress address != 0"
     ]
   },
@@ -14313,7 +14313,7 @@
     "code": [
       "ReadSokolMain:",
       "    int: argc",
-      "    char_ptr_array_parameter: argv",
+      "    @[]@char: argv",
       "    return: image\\gpu\\sokol\\sapp_desc",
       "    run:",
       "        return: image\\gpu\\sokol\\sokol_main(argc argv)"
@@ -14575,7 +14575,7 @@
     ],
     "code": [
       "ReadLlhttpGetErrno:",
-      "    @net\\http\\llhttp\\const_llhttp_t: parser",
+      "    const: @net\\http\\llhttp\\llhttp_t: parser",
       "    return: net\\http\\llhttp\\llhttp_errno_t",
       "    run:",
       "        return: net\\http\\llhttp\\llhttp_get_errno(parser)"
@@ -14594,8 +14594,8 @@
     "code": [
       "ReadMemcacheHash:",
       "    @db\\apr_util\\apr_memcache_t: mc",
-      "    const_char_ptr: data",
-      "    db\\apr_util\\const_apr_size_t: data_len",
+      "    const: @char: data",
+      "    const: db\\apr_util\\apr_size_t: data_len",
       "    return: db\\apr_util\\apr_uint32_t",
       "    run:",
       "        return: db\\apr_util\\memcache_hash(mc data data_len)"
@@ -14649,7 +14649,7 @@
     "code": [
       "ReadGlGetVaryingLocationNV:",
       "    image\\gpu\\sdl\\GLuint: program",
-      "    @image\\gpu\\sdl\\const_GLchar: name",
+      "    const: @image\\gpu\\sdl\\GLchar: name",
       "    return: image\\gpu\\sdl\\GLAPI_GLint_APIENTRY",
       "    run:",
       "        return: image\\gpu\\sdl\\glGetVaryingLocationNV(program name)"
@@ -14818,7 +14818,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address db\\document\\mongo_c_driver\\mongoc_client_get_crypt_shared_version(client)",
+      "const: @char: address db\\document\\mongo_c_driver\\mongoc_client_get_crypt_shared_version(client)",
       "int: hasAddress address != 0"
     ]
   },
@@ -14895,7 +14895,7 @@
     ],
     "code": [
       "ReadFusionAhrsGetFlags:",
-      "    sensor\\fusion\\const_FusionAhrs_ptr_const: ahrs",
+      "    const: @sensor\\fusion\\FusionAhrs: ahrs",
       "    return: sensor\\fusion\\FusionAhrsFlags",
       "    run:",
       "        return: sensor\\fusion\\FusionAhrsGetFlags(ahrs)"
@@ -15055,7 +15055,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address image\\code\\quirc\\quirc_version()",
+      "const: @char: address image\\code\\quirc\\quirc_version()",
       "int: hasAddress address != 0"
     ]
   },
@@ -15362,7 +15362,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address text\\search\\libdivsufsort\\divsufsort_version()",
+      "const: @char: address text\\search\\libdivsufsort\\divsufsort_version()",
       "int: hasAddress address != 0"
     ]
   },
@@ -16075,7 +16075,7 @@
     ],
     "code": [
       "ReadDecNumberClass:",
-      "    @number\\decimal\\decnumber\\const_decNumber: inputDecNumber1",
+      "    const: @number\\decimal\\decnumber\\decNumber: inputDecNumber1",
       "    @number\\decimal\\decnumber\\decContext: inputDecContext2",
       "    return: number\\decimal\\decnumber\\enum_decClass",
       "    run:",
@@ -16239,7 +16239,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "@document\\html\\libxml2\\const_xmlChar: address document\\html\\libxml2\\htmlGetMetaEncoding(doc)",
+      "const: @document\\html\\libxml2\\xmlChar: address document\\html\\libxml2\\htmlGetMetaEncoding(doc)",
       "int: hasAddress address != 0"
     ]
   },
@@ -16355,7 +16355,7 @@
     "code": [
       "ReadEzxmlChild:",
       "    document\\markup\\ezxml\\ezxml_t: xml",
-      "    const_char_ptr: name",
+      "    const: @char: name",
       "    return: document\\markup\\ezxml\\ezxml_t",
       "    run:",
       "        return: document\\markup\\ezxml\\ezxml_child(xml name)"
@@ -16420,7 +16420,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address document\\netcdf\\netcdf\\nc_inq_libvers()",
+      "const: @char: address document\\netcdf\\netcdf\\nc_inq_libvers()",
       "int: hasAddress address != 0"
     ]
   },
@@ -16466,7 +16466,7 @@
     ],
     "code": [
       "ListenerLayout:",
-      "    @audio\\miniaudio\\const_ma_spatializer_listener_config: listener",
+      "    const: @audio\\miniaudio\\ma_spatializer_listener_config: listener",
       "    return: int",
       "    run:",
       "        size_t: bytes 0",
@@ -16522,7 +16522,7 @@
     "code": [
       "ReadH5LDgetDsetTypeSize:",
       "    document\\hdf5\\hdf5\\hid_t: did",
-      "    const_char_ptr: fields",
+      "    const: @char: fields",
       "    return: document\\hdf5\\hdf5\\H5HL_DLL_size_t",
       "    run:",
       "        return: document\\hdf5\\hdf5\\H5LDget_dset_type_size(did fields)"
@@ -16751,7 +16751,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address net\\ssh\\libssh2\\version(req_version_num)",
+      "const: @char: address net\\ssh\\libssh2\\version(req_version_num)",
       "int: hasAddress address != 0"
     ]
   },
@@ -16925,7 +16925,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address document\\config\\tomlc99\\toml_array_key(arr)",
+      "const: @char: address document\\config\\tomlc99\\toml_array_key(arr)",
       "int: hasAddress address != 0"
     ]
   },
@@ -16972,7 +16972,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address audio\\dsp\\liquid_dsp\\liquid_libversion()",
+      "const: @char: address audio\\dsp\\liquid_dsp\\liquid_libversion()",
       "int: hasAddress address != 0"
     ]
   },
@@ -17049,7 +17049,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "@db\\document\\mongo_c_driver\\const_mongoc_uri_t: address db\\document\\mongo_c_driver\\mongoc_client_get_uri(client)",
+      "const: @db\\document\\mongo_c_driver\\mongoc_uri_t: address db\\document\\mongo_c_driver\\mongoc_client_get_uri(client)",
       "int: hasAddress address != 0"
     ]
   },
@@ -17509,7 +17509,7 @@
     ],
     "code": [
       "SameRate:",
-      "    @audio\\miniaudio\\const_ma_pcm_rb: ring",
+      "    const: @audio\\miniaudio\\ma_pcm_rb: ring",
       "    return: int",
       "    run:",
       "        audio\\miniaudio\\ma_uint32: rate audio\\miniaudio\\ma_pcm_rb_get_sample_rate(ring)",
@@ -17798,7 +17798,7 @@
     ],
     "code": [
       "VersionLabel:",
-      "    return: const_char_ptr",
+      "    return: const: @char",
       "    run:",
       "        return: audio\\miniaudio\\ma_version_string()"
     ]
@@ -17845,7 +17845,7 @@
     ],
     "code": [
       "HalfSecond:",
-      "    @audio\\miniaudio\\const_ma_engine: engine",
+      "    const: @audio\\miniaudio\\ma_engine: engine",
       "    return: audio\\miniaudio\\ma_uint32",
       "    run:",
       "        audio\\miniaudio\\ma_uint32: rate audio\\miniaudio\\ma_engine_get_sample_rate(engine)",
@@ -18027,7 +18027,7 @@
     "code": [
       "ReadFileGetStandard:",
       "    fs\\gb\\gbFileStandardType: std",
-      "    return: fs\\gb\\gbFile_ptr_const",
+      "    return: const: @fs\\gb\\gbFile",
       "    run:",
       "        return: fs\\gb\\file_get_standard(std)"
     ]
@@ -18322,7 +18322,7 @@
     ],
     "code": [
       "ReadDecDoubleClass:",
-      "    @number\\decimal\\decnumber\\const_decDouble: inputDecDouble1",
+      "    const: @number\\decimal\\decnumber\\decDouble: inputDecDouble1",
       "    return: number\\decimal\\decnumber\\enum_decClass",
       "    run:",
       "        return: number\\decimal\\decnumber\\decDoubleClass(inputDecDouble1)"
@@ -18388,8 +18388,8 @@
     ],
     "code": [
       "ReadTsVecDot:",
-      "    @math\\spline\\tinyspline\\const_tsReal: x",
-      "    @math\\spline\\tinyspline\\const_tsReal: y",
+      "    const: @math\\spline\\tinyspline\\tsReal: x",
+      "    const: @math\\spline\\tinyspline\\tsReal: y",
       "    size_t: dim",
       "    return: math\\spline\\tinyspline\\tsReal",
       "    run:",
@@ -18711,7 +18711,7 @@
     ],
     "code": [
       "BufferFrames:",
-      "    @audio\\miniaudio\\const_ma_audio_buffer: sound",
+      "    const: @audio\\miniaudio\\ma_audio_buffer: sound",
       "    @audio\\miniaudio\\ma_uint64: frames",
       "    return: audio\\miniaudio\\ma_result",
       "    run:",
@@ -18761,8 +18761,8 @@
     ],
     "code": [
       "ReadSHPOpen:",
-      "    const_char_ptr: pszShapeFile",
-      "    const_char_ptr: pszAccess",
+      "    const: @char: pszShapeFile",
+      "    const: @char: pszAccess",
       "    return: geo\\shapelib\\SHPHandle",
       "    run:",
       "        return: geo\\shapelib\\SHPOpen(pszShapeFile pszAccess)"
@@ -19393,7 +19393,7 @@
     "code": [
       "ReadXMLSetHashSalt16Bytes:",
       "    document\\markup\\expat\\XML_Parser: parser",
-      "    const_uint8_t_array_16_parameter: entropy",
+      "    const: @[]uint8_t: entropy",
       "    return: document\\markup\\expat\\XML_Bool",
       "    run:",
       "        return: document\\markup\\expat\\XML_SetHashSalt16Bytes(parser entropy)"
@@ -19464,7 +19464,7 @@
     ],
     "code": [
       "ReadXXH32Digest:",
-      "    @hash\\xxhash_modern\\const_XXH32_state_t: statePtr",
+      "    const: @hash\\xxhash_modern\\XXH32_state_t: statePtr",
       "    return: hash\\xxhash_modern\\XXH_PUREF_XXH32_hash_t",
       "    run:",
       "        return: hash\\xxhash_modern\\XXH32_digest(statePtr)"
@@ -19745,7 +19745,7 @@
     ],
     "code": [
       "PlaceSound:",
-      "    @audio\\miniaudio\\const_ma_spatializer_config: monoToStereo",
+      "    const: @audio\\miniaudio\\ma_spatializer_config: monoToStereo",
       "    return: int",
       "    run:",
       "        size_t: bytes 0",
@@ -19945,7 +19945,7 @@
     ],
     "code": [
       "ReadXmlCheckFilename:",
-      "    const_char_ptr: path",
+      "    const: @char: path",
       "    return: document\\xml\\libxml2\\XML_DEPRECATED_int",
       "    run:",
       "        return: document\\xml\\libxml2\\xmlCheckFilename(path)"
@@ -20012,7 +20012,7 @@
     "code": [
       "ReadCorrectReedSolomonDecode:",
       "    @code\\channel\\libcorrect\\correct_reed_solomon: rs",
-      "    const_uint8_t_ptr: encoded",
+      "    const: @uint8_t: encoded",
       "    size_t: encoded_length",
       "    @uint8_t: msg",
       "    return: native_ssize_t",
@@ -20125,7 +20125,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address db\\sql\\sqlite3\\errstr(inputInt1)",
+      "const: @char: address db\\sql\\sqlite3\\errstr(inputInt1)",
       "int: hasAddress address != 0"
     ]
   },
@@ -20142,7 +20142,7 @@
     "code": [
       "ReadH5LTpathValid:",
       "    document\\hdf5\\hdf5\\hid_t: loc_id",
-      "    const_char_ptr: path",
+      "    const: @char: path",
       "    native_bool: check_object_valid",
       "    return: document\\hdf5\\hdf5\\H5HL_DLL_htri_t",
       "    run:",
@@ -20460,7 +20460,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_void_ptr: address image\\gpu\\sokol\\sg_wgpu_queue()",
+      "const: @: address image\\gpu\\sokol\\sg_wgpu_queue()",
       "int: hasAddress address != 0"
     ]
   },
@@ -20490,7 +20490,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address audio\\dr_flac\\drflac_version_string()",
+      "const: @char: address audio\\dr_flac\\drflac_version_string()",
       "int: hasAddress address != 0"
     ]
   },
@@ -20680,7 +20680,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address net\\dns\\cares\\ares_version(version)",
+      "const: @char: address net\\dns\\cares\\ares_version(version)",
       "int: hasAddress address != 0"
     ]
   },
@@ -20696,7 +20696,7 @@
     ],
     "code": [
       "ReadWebPValidateConfig:",
-      "    @image\\libwebp\\const_WebPConfig: config",
+      "    const: @image\\libwebp\\WebPConfig: config",
       "    return: image\\libwebp\\WEBP_NODISCARD_int",
       "    run:",
       "        return: image\\libwebp\\WebPValidateConfig(config)"
@@ -20801,17 +20801,17 @@
   "capi_c58b131823cdf0ca": {
     "method": "capi_c58b131823cdf0ca",
     "ru": [
-      "По адресу `coefficients` лежат три комплексных числа одинарной точности, −2 − i, 2 − 2i и i. Передадим их решателю в этом порядке.",
+      "Массив `coefficients` типа `[]float_complex` содержит три числа, −2 − i, 2 − 2i и i. Передадим его решателю с сохранением порядка коэффициентов.",
       "При коде 0 корни близки к i и 2 + i. Проверить результат можно, раскрыв скобки в i(x − i)(x − 2 − i)."
     ],
     "en": [
-      "Let `coefficients` point to three single-precision complex numbers, −2 − i, 2 − 2i and i. Pass them in this order.",
+      "The `[]float_complex` array `coefficients` contains −2 − i, 2 − 2i and i. Pass the array to the solver, preserving this coefficient order.",
       "On status 0 the roots are close to i and 2 + i. Expand i(x − i)(x − 2 − i) to check the coefficients."
     ],
     "code": [
       "[2]float_complex: roots",
       "uint: count 3",
-      "int: status audio\\dsp\\liquid_dsp\\polycf_findroots_durandkerner(coefficients, count, @roots[0])"
+      "int: status audio\\dsp\\liquid_dsp\\polycf_findroots_durandkerner(coefficients, count, roots)"
     ]
   },
   "capi_c63d4c01fba76858": {
@@ -20941,7 +20941,7 @@
     ],
     "code": [
       "SoftenTreble:",
-      "    @audio\\miniaudio\\const_ma_lpf_config: lowPass",
+      "    const: @audio\\miniaudio\\ma_lpf_config: lowPass",
       "    return: int",
       "    run:",
       "        size_t: bytes 0",
@@ -21106,7 +21106,7 @@
     ],
     "code": [
       "ReadUtf8size:",
-      "    @text\\utf8\\const_utf8_int8_t: str",
+      "    const: @text\\utf8\\utf8_int8_t: str",
       "    return: text\\utf8\\utf8_nonnull_utf8_pure_size_t",
       "    run:",
       "        return: text\\utf8\\utf8size(str)"
@@ -21124,7 +21124,7 @@
     ],
     "code": [
       "ReadFa16Norm:",
-      "    @math\\linear\\libfixmatrix\\const_fix16_t: a",
+      "    const: @math\\linear\\libfixmatrix\\fix16_t: a",
       "    uint_fast8_t: a_stride",
       "    uint_fast8_t: n",
       "    return: math\\linear\\libfixmatrix\\fix16_t",
@@ -21227,7 +21227,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "@net\\curl\\const_struct_curl_ws_frame: address net\\curl\\curl_ws_meta(curl)",
+      "const: @net\\curl\\struct_curl_ws_frame: address net\\curl\\curl_ws_meta(curl)",
       "int: hasAddress address != 0"
     ]
   },
@@ -21418,7 +21418,7 @@
     ],
     "code": [
       "ReadGlmsOrthoAabb:",
-      "    math\\linear\\cglm\\vec3s_array_2: box",
+      "    @[]math\\linear\\cglm\\vec3s: box",
       "    return: math\\linear\\cglm\\mat4s",
       "    run:",
       "        return: math\\linear\\cglm\\glms_ortho_aabb(box)"
@@ -21545,7 +21545,7 @@
     ],
     "code": [
       "ReadTsBsplineDerive:",
-      "    @math\\spline\\tinyspline\\const_tsBSpline: spline",
+      "    const: @math\\spline\\tinyspline\\tsBSpline: spline",
       "    size_t: n",
       "    math\\spline\\tinyspline\\tsReal: epsilon",
       "    @math\\spline\\tinyspline\\tsBSpline: deriv",
@@ -21600,7 +21600,7 @@
     ],
     "code": [
       "ReadSgMakeImage:",
-      "    @image\\gpu\\sokol\\const_sg_image_desc: desc",
+      "    const: @image\\gpu\\sokol\\sg_image_desc: desc",
       "    return: image\\gpu\\sokol\\sg_image",
       "    run:",
       "        return: image\\gpu\\sokol\\sg_make_image(desc)"
@@ -21745,7 +21745,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address net\\http\\llhttp\\llhttp_method_name(method)",
+      "const: @char: address net\\http\\llhttp\\llhttp_method_name(method)",
       "int: hasAddress address != 0"
     ]
   },
@@ -22165,7 +22165,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address number\\decimal\\decnumber\\decSingleVersion()",
+      "const: @char: address number\\decimal\\decnumber\\decSingleVersion()",
       "int: hasAddress address != 0"
     ]
   },
@@ -22229,7 +22229,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address os\\thread\\apr\\signal_description_get(signum)",
+      "const: @char: address os\\thread\\apr\\signal_description_get(signum)",
       "int: hasAddress address != 0"
     ]
   },
@@ -22355,8 +22355,8 @@
     ],
     "code": [
       "ReadQrcodegenMakeNumeric:",
-      "    const_char_ptr: digits",
-      "    uint8_t_array_parameter: buf",
+      "    const: @char: digits",
+      "    @[]uint8_t: buf",
       "    return: image\\code\\qrcodegen\\struct_qrcodegen_Segment",
       "    run:",
       "        return: image\\code\\qrcodegen\\qrcodegen_makeNumeric(digits buf)"
@@ -22483,7 +22483,7 @@
     ],
     "code": [
       "StereoView:",
-      "    @audio\\miniaudio\\const_ma_engine: engine",
+      "    const: @audio\\miniaudio\\ma_engine: engine",
       "    return: int",
       "    run:",
       "        audio\\miniaudio\\ma_uint32: listeners audio\\miniaudio\\ma_engine_get_listener_count(engine)",
@@ -22564,7 +22564,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "@document\\xml\\libxml2\\const_xmlError: address document\\xml\\libxml2\\xmlGetLastError()",
+      "const: @document\\xml\\libxml2\\xmlError: address document\\xml\\libxml2\\xmlGetLastError()",
       "int: hasAddress address != 0"
     ]
   },
@@ -23451,7 +23451,7 @@
     ],
     "code": [
       "ReadWebPAnimDecoderHasMoreFrames:",
-      "    @image\\libwebp\\const_WebPAnimDecoder: dec",
+      "    const: @image\\libwebp\\WebPAnimDecoder: dec",
       "    return: image\\libwebp\\WEBP_NODISCARD_int",
       "    run:",
       "        return: image\\libwebp\\WebPAnimDecoderHasMoreFrames(dec)"
@@ -23517,7 +23517,7 @@
     ],
     "code": [
       "ReadDrwavTargetWriteSizeBytes:",
-      "    @audio\\dr_wav\\const_drwav_data_format: pFormat",
+      "    const: @audio\\dr_wav\\drwav_data_format: pFormat",
       "    audio\\dr_wav\\drwav_uint64: totalFrameCount",
       "    @audio\\dr_wav\\drwav_metadata: pMetadata",
       "    audio\\dr_wav\\drwav_uint32: metadataCount",
@@ -23694,7 +23694,7 @@
     ],
     "code": [
       "ReadCcdQuatLen2:",
-      "    @geo\\collision\\libccd\\const_ccd_quat_t: q",
+      "    const: @geo\\collision\\libccd\\ccd_quat_t: q",
       "    return: geo\\collision\\libccd\\ccd_inline_ccd_real_t",
       "    run:",
       "        return: geo\\collision\\libccd\\ccdQuatLen2(q)"
@@ -23742,7 +23742,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_void_ptr: address image\\gpu\\sokol\\sapp_x11_get_window()",
+      "const: @: address image\\gpu\\sokol\\sapp_x11_get_window()",
       "int: hasAddress address != 0"
     ]
   },
@@ -23887,7 +23887,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address image\\tiff\\libtiff\\TIFFGetVersion()",
+      "const: @char: address image\\tiff\\libtiff\\TIFFGetVersion()",
       "int: hasAddress address != 0"
     ]
   },
@@ -24308,7 +24308,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address os\\thread\\apr\\global_mutex_name(mutex)",
+      "const: @char: address os\\thread\\apr\\global_mutex_name(mutex)",
       "int: hasAddress address != 0"
     ]
   },
@@ -25153,7 +25153,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address document\\json\\cjson\\Version()",
+      "const: @char: address document\\json\\cjson\\Version()",
       "int: hasAddress address != 0"
     ]
   },
@@ -25833,7 +25833,7 @@
     ],
     "code": [
       "EqualizerBand:",
-      "    @audio\\miniaudio\\const_ma_peak2_config: band",
+      "    const: @audio\\miniaudio\\ma_peak2_config: band",
       "    return: int",
       "    run:",
       "        size_t: bytes 0",
@@ -26375,7 +26375,7 @@
       "    image\\gpu\\sdl\\GLuint: firstPathName",
       "    image\\gpu\\sdl\\GLenum: fontTarget",
       "    image\\gpu\\sdl\\GLsizeiptr: fontSize",
-      "    const_void_ptr: fontData",
+      "    const: @: fontData",
       "    image\\gpu\\sdl\\GLsizei: faceIndex",
       "    image\\gpu\\sdl\\GLuint: firstGlyphIndex",
       "    image\\gpu\\sdl\\GLsizei: numGlyphs",
@@ -26537,7 +26537,7 @@
     ],
     "code": [
       "ReadSgInstallTraceHooks:",
-      "    @image\\gpu\\sokol\\const_sg_trace_hooks: trace_hooks",
+      "    const: @image\\gpu\\sokol\\sg_trace_hooks: trace_hooks",
       "    return: image\\gpu\\sokol\\sg_trace_hooks",
       "    run:",
       "        return: image\\gpu\\sokol\\sg_install_trace_hooks(trace_hooks)"
@@ -26677,7 +26677,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address document\\pdf\\pdfio\\ttfGetVersion(font)",
+      "const: @char: address document\\pdf\\pdfio\\ttfGetVersion(font)",
       "int: hasAddress address != 0"
     ]
   },
@@ -26723,7 +26723,7 @@
       "Zero means there is no address. For a nonzero result the library determines how long it is valid."
     ],
     "code": [
-      "const_char_ptr: address document\\config\\libyaml\\yaml_get_version_string()",
+      "const: @char: address document\\config\\libyaml\\yaml_get_version_string()",
       "int: hasAddress address != 0"
     ]
   },
@@ -26843,7 +26843,7 @@
     ],
     "code": [
       "RejectHum:",
-      "    @audio\\miniaudio\\const_ma_notch2_config: notch",
+      "    const: @audio\\miniaudio\\ma_notch2_config: notch",
       "    return: int",
       "    run:",
       "        size_t: bytes 0",

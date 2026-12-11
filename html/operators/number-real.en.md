@@ -12,8 +12,8 @@ Configurable-precision numbers require prepared storage and calculation paramete
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libbf | [Help](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lm2) · [Example](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#example) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L15691) | Arbitrary-precision binary floating-point arithmetic. |
-| LibTomFloat | [Help](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2) · [Example](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#example) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L17863) | Multiprecision floating-point arithmetic backed by LibTomMath integer mantissas. |
+| libbf | [Help](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lm2) · [Example](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#example) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L15930) | Arbitrary-precision binary floating-point arithmetic. |
+| LibTomFloat | [Help](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2) · [Example](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#example) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L18082) | Multiprecision floating-point arithmetic backed by LibTomMath integer mantissas. |
 
 ## Contents
 
@@ -37,11 +37,11 @@ Mathematical constants are computed with specified precision and rounding so the
 | `a`, `T` | Number receiving the selected constant. |
 | `prec`, `flags` | libbf precision in bits and rounding/exponent-limit flags. |
 
-- [`number\real\const_log2`](../../docs/core_catalog/bindings/number.lm2#L16299)
+- [`number\real\const_log2`](../../docs/core_catalog/bindings/number.lm2#L16514)
 
   transcendental functions
 
-  **Call shape [`bf_const_log2`](../../docs/core_catalog/bindings/number.lm2#L16299):**
+  **Call shape [`bf_const_log2`](../../docs/core_catalog/bindings/number.lm2#L16514):**
 
   ```lm2
   number\real\libbf\const_log2(input_T input_prec input_flags)
@@ -49,15 +49,15 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:4184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-4184)
 
-  Source: [libbf.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L400) · [libbf.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L401)
+  Source: [libbf.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-400) · [LMX adapter: number.lm2:16504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16504) · [libbf.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-401) · [LMX adapter: number.lm2:16504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16504)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_276b1f570ec2f057).
 
   **Further reading:** [DevDocs: log2 (related C operation)](https://devdocs.io/c/numeric/math/log2) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\const_pi`](../../docs/core_catalog/bindings/number.lm2#L16306)
+- [`number\real\const_pi`](../../docs/core_catalog/bindings/number.lm2#L16521)
 
-  **Call shape [`bf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L16306):**
+  **Call shape [`bf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L16521):**
 
   ```lm2
   number\real\libbf\const_pi(input_T input_prec input_flags)
@@ -65,17 +65,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:4198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-4198)
 
-  Source: [libbf.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L402)
+  Source: [libbf.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-402) · [LMX adapter: number.lm2:16504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16504)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_2b78612ef40998b3).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\mpf_const_0`](../../docs/core_catalog/bindings/number.lm2#L17997)
+- [`number\real\mpf_const_0`](../../docs/core_catalog/bindings/number.lm2#L18216)
 
   constants
 
-  **Call shape [`mpf_const_0`](../../docs/core_catalog/bindings/number.lm2#L17997):**
+  **Call shape [`mpf_const_0`](../../docs/core_catalog/bindings/number.lm2#L18216):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_0(input_a)
@@ -102,17 +102,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [mpf_const_0.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_0.c&lang=en#line-16)
 
-  Source: [mpf_const_0.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_0.c#L15) · [tomfloat.h:42](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L42)
+  Source: [mpf_const_0.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_0.c&lang=en#line-15) · [tomfloat.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-42) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_f730f5dac6fc7c4d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_0](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L43)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:43 (libtomfloat: mpf_const_0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-43) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
-- [`number\real\mpf_const_1pi`](../../docs/core_catalog/bindings/number.lm2#L18003)
+- [`number\real\mpf_const_1pi`](../../docs/core_catalog/bindings/number.lm2#L18222)
 
   1/Pi
 
-  **Call shape [`mpf_const_1pi`](../../docs/core_catalog/bindings/number.lm2#L18003):**
+  **Call shape [`mpf_const_1pi`](../../docs/core_catalog/bindings/number.lm2#L18222):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_1pi(input_a)
@@ -137,17 +137,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [mpf_const_1pi.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_1pi.c&lang=en#line-15)
 
-  Source: [mpf_const_1pi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_1pi.c#L1) · [tomfloat.h:56](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L56)
+  Source: [mpf_const_1pi.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_1pi.c&lang=en#line-1) · [tomfloat.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-56) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_98ca656df55090da).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_1pi](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L56)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:56 (libtomfloat: mpf_const_1pi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-56) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
-- [`number\real\mpf_const_1r2`](../../docs/core_catalog/bindings/number.lm2#L18009)
+- [`number\real\mpf_const_1r2`](../../docs/core_catalog/bindings/number.lm2#L18228)
 
   1/sqrt(2)
 
-  **Call shape [`mpf_const_1r2`](../../docs/core_catalog/bindings/number.lm2#L18009):**
+  **Call shape [`mpf_const_1r2`](../../docs/core_catalog/bindings/number.lm2#L18228):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_1r2(input_a)
@@ -172,17 +172,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [mpf_const_1r2.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_1r2.c&lang=en#line-15)
 
-  Source: [mpf_const_1r2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_1r2.c#L1) · [tomfloat.h:60](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L60)
+  Source: [mpf_const_1r2.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_1r2.c&lang=en#line-1) · [tomfloat.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-60) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_7b0ed449f1d4ffcc).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_1r2](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L60)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:60 (libtomfloat: mpf_const_1r2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-60) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
-- [`number\real\mpf_const_2pi`](../../docs/core_catalog/bindings/number.lm2#L18015)
+- [`number\real\mpf_const_2pi`](../../docs/core_catalog/bindings/number.lm2#L18234)
 
   2/Pi
 
-  **Call shape [`mpf_const_2pi`](../../docs/core_catalog/bindings/number.lm2#L18015):**
+  **Call shape [`mpf_const_2pi`](../../docs/core_catalog/bindings/number.lm2#L18234):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_2pi(input_a)
@@ -207,17 +207,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [mpf_const_2pi.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_2pi.c&lang=en#line-15)
 
-  Source: [mpf_const_2pi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_2pi.c#L1) · [tomfloat.h:57](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L57)
+  Source: [mpf_const_2pi.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_2pi.c&lang=en#line-1) · [tomfloat.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-57) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_7aa952d7cb6ac57f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_2pi](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L57)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:57 (libtomfloat: mpf_const_2pi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-57) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
-- [`number\real\mpf_const_2rpi`](../../docs/core_catalog/bindings/number.lm2#L18021)
+- [`number\real\mpf_const_2rpi`](../../docs/core_catalog/bindings/number.lm2#L18240)
 
   2/sqrt(Pi)
 
-  **Call shape [`mpf_const_2rpi`](../../docs/core_catalog/bindings/number.lm2#L18021):**
+  **Call shape [`mpf_const_2rpi`](../../docs/core_catalog/bindings/number.lm2#L18240):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_2rpi(input_a)
@@ -242,17 +242,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [mpf_const_2rpi.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_2rpi.c&lang=en#line-15)
 
-  Source: [mpf_const_2rpi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_2rpi.c#L1) · [tomfloat.h:58](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L58)
+  Source: [mpf_const_2rpi.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_2rpi.c&lang=en#line-1) · [tomfloat.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-58) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_c333f3df8b97b454).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_2rpi](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L58)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:58 (libtomfloat: mpf_const_2rpi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-58) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
-- [`number\real\mpf_const_d`](../../docs/core_catalog/bindings/number.lm2#L17912)
+- [`number\real\mpf_const_d`](../../docs/core_catalog/bindings/number.lm2#L18131)
 
   valid d
 
-  **Call shape [`mpf_const_d`](../../docs/core_catalog/bindings/number.lm2#L17912):**
+  **Call shape [`mpf_const_d`](../../docs/core_catalog/bindings/number.lm2#L18131):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_d(input_a input_d)
@@ -277,17 +277,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [mpf_const_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_d.c&lang=en#line-15)
 
-  Source: [mpf_const_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_d.c#L1) · [tomfloat.h:44](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L44)
+  Source: [mpf_const_d.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_d.c&lang=en#line-1) · [tomfloat.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-44) · [LMX adapter: number.lm2:18123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18123)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_18a254230cc03683).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_d](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L44)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:44 (libtomfloat: mpf_const_d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-44) · [LMX adapter: number.lm2:18123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18123)
 
-- [`number\real\mpf_const_e`](../../docs/core_catalog/bindings/number.lm2#L18027)
+- [`number\real\mpf_const_e`](../../docs/core_catalog/bindings/number.lm2#L18246)
 
   math constants as they appear in math.h
 
-  **Call shape [`mpf_const_e`](../../docs/core_catalog/bindings/number.lm2#L18027):**
+  **Call shape [`mpf_const_e`](../../docs/core_catalog/bindings/number.lm2#L18246):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_e(input_a)
@@ -312,17 +312,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [mpf_const_e.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_e.c&lang=en#line-15)
 
-  Source: [mpf_const_e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_e.c#L1) · [tomfloat.h:48](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L48)
+  Source: [mpf_const_e.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_e.c&lang=en#line-1) · [tomfloat.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-48) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_a9c26559e130ddba).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_e](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L49)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:49 (libtomfloat: mpf_const_e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-49) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
-- [`number\real\mpf_const_l10e`](../../docs/core_catalog/bindings/number.lm2#L18033)
+- [`number\real\mpf_const_l10e`](../../docs/core_catalog/bindings/number.lm2#L18252)
 
   log_10 e
 
-  **Call shape [`mpf_const_l10e`](../../docs/core_catalog/bindings/number.lm2#L18033):**
+  **Call shape [`mpf_const_l10e`](../../docs/core_catalog/bindings/number.lm2#L18252):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_l10e(input_a)
@@ -347,17 +347,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [mpf_const_l10e.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_l10e.c&lang=en#line-15)
 
-  Source: [mpf_const_l10e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_l10e.c#L1) · [tomfloat.h:51](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L51)
+  Source: [mpf_const_l10e.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_l10e.c&lang=en#line-1) · [tomfloat.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-51) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_d4cf5f51443d88f1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_l10e](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L51)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:51 (libtomfloat: mpf_const_l10e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-51) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
-- [`number\real\mpf_const_l2e`](../../docs/core_catalog/bindings/number.lm2#L18039)
+- [`number\real\mpf_const_l2e`](../../docs/core_catalog/bindings/number.lm2#L18258)
 
   log_2 e
 
-  **Call shape [`mpf_const_l2e`](../../docs/core_catalog/bindings/number.lm2#L18039):**
+  **Call shape [`mpf_const_l2e`](../../docs/core_catalog/bindings/number.lm2#L18258):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_l2e(input_a)
@@ -382,17 +382,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [mpf_const_l2e.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_l2e.c&lang=en#line-15)
 
-  Source: [mpf_const_l2e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_l2e.c#L1) · [tomfloat.h:50](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L50)
+  Source: [mpf_const_l2e.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_l2e.c&lang=en#line-1) · [tomfloat.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-50) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_02d37ba18de7d7bc).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_l2e](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L50)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:50 (libtomfloat: mpf_const_l2e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-50) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
-- [`number\real\mpf_const_le2`](../../docs/core_catalog/bindings/number.lm2#L18045)
+- [`number\real\mpf_const_le2`](../../docs/core_catalog/bindings/number.lm2#L18264)
 
   log_e 2
 
-  **Call shape [`mpf_const_le2`](../../docs/core_catalog/bindings/number.lm2#L18045):**
+  **Call shape [`mpf_const_le2`](../../docs/core_catalog/bindings/number.lm2#L18264):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_le2(input_a)
@@ -417,17 +417,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [mpf_const_le2.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_le2.c&lang=en#line-15)
 
-  Source: [mpf_const_le2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_le2.c#L1) · [tomfloat.h:52](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L52)
+  Source: [mpf_const_le2.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_le2.c&lang=en#line-1) · [tomfloat.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-52) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_007bc709b0f5f8a4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_le2](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L52)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:52 (libtomfloat: mpf_const_le2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-52) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
-- [`number\real\mpf_const_ln_d`](../../docs/core_catalog/bindings/number.lm2#L17893)
+- [`number\real\mpf_const_ln_d`](../../docs/core_catalog/bindings/number.lm2#L18112)
 
   a = ln(b)
 
-  **Call shape [`mpf_const_ln_d`](../../docs/core_catalog/bindings/number.lm2#L17893):**
+  **Call shape [`mpf_const_ln_d`](../../docs/core_catalog/bindings/number.lm2#L18112):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_ln_d(input_a input_b)
@@ -452,17 +452,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [mpf_const_ln_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_ln_d.c&lang=en#line-15)
 
-  Source: [mpf_const_ln_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_ln_d.c#L1) · [tomfloat.h:45](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L45)
+  Source: [mpf_const_ln_d.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_ln_d.c&lang=en#line-1) · [tomfloat.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-45) · [LMX adapter: number.lm2:18104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18104)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_3fbe6e72764f71ef).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_ln_d](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L45)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:45 (libtomfloat: mpf_const_ln_d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-45) · [LMX adapter: number.lm2:18104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18104)
 
-- [`number\real\mpf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L18051)
+- [`number\real\mpf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L18270)
 
   Pi
 
-  **Call shape [`mpf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L18051):**
+  **Call shape [`mpf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L18270):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_pi(input_a)
@@ -477,17 +477,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [mpf_const_pi.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi.c&lang=en#line-17)
 
-  Source: [mpf_const_pi.c:16](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_pi.c#L16) · [tomfloat.h:53](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L53)
+  Source: [mpf_const_pi.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi.c&lang=en#line-16) · [tomfloat.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-53) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_84bae14db7413476).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_pi](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L53)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:53 (libtomfloat: mpf_const_pi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-53) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
-- [`number\real\mpf_const_pi2`](../../docs/core_catalog/bindings/number.lm2#L18057)
+- [`number\real\mpf_const_pi2`](../../docs/core_catalog/bindings/number.lm2#L18276)
 
   Pi/2
 
-  **Call shape [`mpf_const_pi2`](../../docs/core_catalog/bindings/number.lm2#L18057):**
+  **Call shape [`mpf_const_pi2`](../../docs/core_catalog/bindings/number.lm2#L18276):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_pi2(input_a)
@@ -512,17 +512,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [mpf_const_pi2.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi2.c&lang=en#line-15)
 
-  Source: [mpf_const_pi2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_pi2.c#L1) · [tomfloat.h:54](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L54)
+  Source: [mpf_const_pi2.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi2.c&lang=en#line-1) · [tomfloat.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-54) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_e8c0c280fa256be8).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_pi2](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L54)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:54 (libtomfloat: mpf_const_pi2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-54) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
-- [`number\real\mpf_const_pi4`](../../docs/core_catalog/bindings/number.lm2#L18063)
+- [`number\real\mpf_const_pi4`](../../docs/core_catalog/bindings/number.lm2#L18282)
 
   Pi/4
 
-  **Call shape [`mpf_const_pi4`](../../docs/core_catalog/bindings/number.lm2#L18063):**
+  **Call shape [`mpf_const_pi4`](../../docs/core_catalog/bindings/number.lm2#L18282):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_pi4(input_a)
@@ -547,17 +547,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [mpf_const_pi4.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi4.c&lang=en#line-15)
 
-  Source: [mpf_const_pi4.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_pi4.c#L1) · [tomfloat.h:55](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L55)
+  Source: [mpf_const_pi4.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi4.c&lang=en#line-1) · [tomfloat.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-55) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_375b1c9ba8112b5c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_pi4](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L55)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:55 (libtomfloat: mpf_const_pi4)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-55) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
-- [`number\real\mpf_const_r2`](../../docs/core_catalog/bindings/number.lm2#L18069)
+- [`number\real\mpf_const_r2`](../../docs/core_catalog/bindings/number.lm2#L18288)
 
   sqrt(2)
 
-  **Call shape [`mpf_const_r2`](../../docs/core_catalog/bindings/number.lm2#L18069):**
+  **Call shape [`mpf_const_r2`](../../docs/core_catalog/bindings/number.lm2#L18288):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_r2(input_a)
@@ -582,17 +582,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [mpf_const_r2.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_r2.c&lang=en#line-15)
 
-  Source: [mpf_const_r2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_r2.c#L1) · [tomfloat.h:59](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L59)
+  Source: [mpf_const_r2.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_r2.c&lang=en#line-1) · [tomfloat.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-59) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_8a841622c7c8fd55).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_r2](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L59)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:59 (libtomfloat: mpf_const_r2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-59) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
-- [`number\real\mpf_const_sqrt_d`](../../docs/core_catalog/bindings/number.lm2#L17900)
+- [`number\real\mpf_const_sqrt_d`](../../docs/core_catalog/bindings/number.lm2#L18119)
 
   a = sqrt(b);
 
-  **Call shape [`mpf_const_sqrt_d`](../../docs/core_catalog/bindings/number.lm2#L17900):**
+  **Call shape [`mpf_const_sqrt_d`](../../docs/core_catalog/bindings/number.lm2#L18119):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_sqrt_d(input_a input_b)
@@ -617,11 +617,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [mpf_const_sqrt_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_sqrt_d.c&lang=en#line-15)
 
-  Source: [mpf_const_sqrt_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_sqrt_d.c#L1) · [tomfloat.h:46](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L46)
+  Source: [mpf_const_sqrt_d.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_sqrt_d.c&lang=en#line-1) · [tomfloat.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-46) · [LMX adapter: number.lm2:18104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18104)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_fc0c8b3f89779159).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_const_sqrt_d](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L46)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:46 (libtomfloat: mpf_const_sqrt_d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-46) · [LMX adapter: number.lm2:18104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18104)
 
 <a id="purpose-conversion"></a>
 ## Conversion and formatting
@@ -640,11 +640,11 @@ Mathematical constants are computed with specified precision and rounding so the
 | `val`, `d`, `is_neg`, `c` | Machine number or byte to store; `is_neg` selects the sign of zero or infinity. In `unicode_to_utf8`, `c` is a Unicode code point. |
 | `p`, `max_len`, `pp` | UTF-8 start, available byte count and output address of the next character in `unicode_from_utf8`. |
 
-- [`number\real\atof`](../../docs/core_catalog/bindings/number.lm2#L16217)
+- [`number\real\atof`](../../docs/core_catalog/bindings/number.lm2#L16432)
 
   return the exponent separately
 
-  **Call shape [`bf_atof`](../../docs/core_catalog/bindings/number.lm2#L16217):**
+  **Call shape [`bf_atof`](../../docs/core_catalog/bindings/number.lm2#L16432):**
 
   ```lm2
   number\real\libbf\atof(input_a input_str input_pnext input_radix input_prec input_flags)
@@ -652,17 +652,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:3164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-3164)
 
-  Source: [libbf.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L315) · [libbf.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L318)
+  Source: [libbf.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-315) · [LMX adapter: number.lm2:16415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16415) · [libbf.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-318) · [LMX adapter: number.lm2:16415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16415)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9f888009c89e55f5).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\atof2`](../../docs/core_catalog/bindings/number.lm2#L16713)
+- [`number\real\atof2`](../../docs/core_catalog/bindings/number.lm2#L16929)
 
   this version accepts prec = BF_PREC_INF and returns the radix exponent
 
-  **Call shape [`bf_atof2`](../../docs/core_catalog/bindings/number.lm2#L16713):**
+  **Call shape [`bf_atof2`](../../docs/core_catalog/bindings/number.lm2#L16929):**
 
   ```lm2
   number\real\libbf\atof2(input_r input_pexponent input_str input_pnext input_radix input_prec input_flags)
@@ -682,17 +682,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:3156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-3156)
 
-  Source: [libbf.c:3148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L3148) · [libbf.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L320)
+  Source: [libbf.c:3148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-3148) · [libbf.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-320) · [LMX adapter: number.lm2:16910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16910)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9b76c8a8c91e5e13).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\ftoa`](../../docs/core_catalog/bindings/number.lm2#L17207)
+- [`number\real\ftoa`](../../docs/core_catalog/bindings/number.lm2#L17425)
 
   return "Infinity" instead of "Inf" and add a "+" for positive exponents
 
-  **Call shape [`bf_ftoa`](../../docs/core_catalog/bindings/number.lm2#L17207):**
+  **Call shape [`bf_ftoa`](../../docs/core_catalog/bindings/number.lm2#L17425):**
 
   ```lm2
   number\real\libbf\ftoa(input_plen input_a input_radix input_prec input_flags)
@@ -700,33 +700,33 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:3991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-3991)
 
-  Source: [libbf.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L368) · [libbf.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L372)
+  Source: [libbf.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-368) · [LMX adapter: number.lm2:17410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17410) · [libbf.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-372) · [LMX adapter: number.lm2:17410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17410)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0572138ef2b679cb).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\get_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L15749)
+- [`number\real\get_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L15988)
 
-  **Call shape [`bf_get_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L15749):**
+  **Call shape [`bf_get_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L15988):**
 
   ```lm2
   number\real\libbf\get_exp_bits(input_flags)
   ```
 
-  **Implementation in header:** [libbf.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-152)
+  **Implementation in header:** [libbf.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-152) · [LMX adapter: number.lm2:15983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-15983)
 
-  Source: [libbf.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L152)
+  Source: [libbf.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-152) · [LMX adapter: number.lm2:15983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-15983)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_c6f7119684b5d039).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\get_exp_min`](../../docs/core_catalog/bindings/number.lm2#L17438)
+- [`number\real\get_exp_min`](../../docs/core_catalog/bindings/number.lm2#L17657)
 
   Return e such as a=m*2^e with m odd integer. return 0 if a is zero, Infinite or Nan.
 
-  **Call shape [`bf_get_exp_min`](../../docs/core_catalog/bindings/number.lm2#L17438):**
+  **Call shape [`bf_get_exp_min`](../../docs/core_catalog/bindings/number.lm2#L17657):**
 
   ```lm2
   number\real\libbf\get_exp_min(input_a)
@@ -734,15 +734,15 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:1639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-1639)
 
-  Source: [libbf.c:1637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1637) · [libbf.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L303)
+  Source: [libbf.c:1637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-1637) · [libbf.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-303) · [LMX adapter: number.lm2:17651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17651)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_db382467ffe60684).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\get_fft_size`](../../docs/core_catalog/bindings/number.lm2#L17156)
+- [`number\real\get_fft_size`](../../docs/core_catalog/bindings/number.lm2#L17373)
 
-  **Call shape [`bf_get_fft_size`](../../docs/core_catalog/bindings/number.lm2#L17156):**
+  **Call shape [`bf_get_fft_size`](../../docs/core_catalog/bindings/number.lm2#L17373):**
 
   ```lm2
   number\real\libbf\get_fft_size(input_pdpl input_pnb_mods input_len)
@@ -762,15 +762,15 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation — source variants:** [libbf.c:8362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-8362) · [libbf.c:8515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-8515)
 
-  Source: [libbf.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L385)
+  Source: [libbf.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-385) · [LMX adapter: number.lm2:17364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17364)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_191ddf7f12270312).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\get_float64`](../../docs/core_catalog/bindings/number.lm2#L17081)
+- [`number\real\get_float64`](../../docs/core_catalog/bindings/number.lm2#L17298)
 
-  **Call shape [`bf_get_float64`](../../docs/core_catalog/bindings/number.lm2#L17081):**
+  **Call shape [`bf_get_float64`](../../docs/core_catalog/bindings/number.lm2#L17298):**
 
   ```lm2
   number\real\libbf\get_float64(input_a input_pres input_rnd_mode)
@@ -778,17 +778,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:2452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2452)
 
-  Source: [libbf.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L261)
+  Source: [libbf.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-261) · [LMX adapter: number.lm2:17289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17289)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_89460ca5a3853585).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\get_int32`](../../docs/core_catalog/bindings/number.lm2#L17128)
+- [`number\real\get_int32`](../../docs/core_catalog/bindings/number.lm2#L17345)
 
   modulo 2^n instead of saturation. NaN and infinity return 0
 
-  **Call shape [`bf_get_int32`](../../docs/core_catalog/bindings/number.lm2#L17128):**
+  **Call shape [`bf_get_int32`](../../docs/core_catalog/bindings/number.lm2#L17345):**
 
   ```lm2
   number\real\libbf\get_int32(input_pres input_a input_flags)
@@ -804,17 +804,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:2552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2552)
 
-  Source: [libbf.c:2550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2550) · [libbf.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L375)
+  Source: [libbf.c:2550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2550) · [libbf.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-375) · [LMX adapter: number.lm2:17335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17335)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b9755024318ed55b).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\get_int64`](../../docs/core_catalog/bindings/number.lm2#L17113)
+- [`number\real\get_int64`](../../docs/core_catalog/bindings/number.lm2#L17330)
 
   The rounding mode is always BF_RNDZ. Return BF_ST_OVERFLOW if there is an overflow and 0 otherwise.
 
-  **Call shape [`bf_get_int64`](../../docs/core_catalog/bindings/number.lm2#L17113):**
+  **Call shape [`bf_get_int64`](../../docs/core_catalog/bindings/number.lm2#L17330):**
 
   ```lm2
   number\real\libbf\get_int64(input_pres input_a input_flags)
@@ -822,17 +822,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:2596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2596)
 
-  Source: [libbf.c:2594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2594) · [libbf.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L378)
+  Source: [libbf.c:2594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2594) · [libbf.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-378) · [LMX adapter: number.lm2:17320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_26de958ce1107171).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\get_uint64`](../../docs/core_catalog/bindings/number.lm2#L17258)
+- [`number\real\get_uint64`](../../docs/core_catalog/bindings/number.lm2#L17477)
 
   The rounding mode is always BF_RNDZ. Return BF_ST_INVALID_OP if there is an overflow and 0 otherwise.
 
-  **Call shape [`bf_get_uint64`](../../docs/core_catalog/bindings/number.lm2#L17258):**
+  **Call shape [`bf_get_uint64`](../../docs/core_catalog/bindings/number.lm2#L17477):**
 
   ```lm2
   number\real\libbf\get_uint64(input_pres input_a)
@@ -840,17 +840,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:2657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2657)
 
-  Source: [libbf.c:2655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2655) · [libbf.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L379)
+  Source: [libbf.c:2655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2655) · [libbf.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-379) · [LMX adapter: number.lm2:17469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17469)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b8dfab4e78b286c6).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\print_str`](../../docs/core_catalog/bindings/number.lm2#L15921)
+- [`number\real\print_str`](../../docs/core_catalog/bindings/number.lm2#L16130)
 
   for debugging
 
-  **Call shape [`bf_print_str`](../../docs/core_catalog/bindings/number.lm2#L15921):**
+  **Call shape [`bf_print_str`](../../docs/core_catalog/bindings/number.lm2#L16130):**
 
   ```lm2
   number\real\libbf\print_str(input_str input_a)
@@ -858,17 +858,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-730)
 
-  Source: [libbf.c:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L729) · [libbf.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L383)
+  Source: [libbf.c:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-729) · [libbf.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-383) · [LMX adapter: number.lm2:16123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16123)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e0f2b0069ed0f28b).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\set`](../../docs/core_catalog/bindings/number.lm2#L16386)
+- [`number\real\set`](../../docs/core_catalog/bindings/number.lm2#L16601)
 
   return 0 or BF_ST_MEM_ERROR
 
-  **Call shape [`bf_set`](../../docs/core_catalog/bindings/number.lm2#L16386):**
+  **Call shape [`bf_set`](../../docs/core_catalog/bindings/number.lm2#L16601):**
 
   ```lm2
   number\real\libbf\set(input_r input_a)
@@ -876,31 +876,31 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-303)
 
-  Source: [libbf.c:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L302) · [libbf.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L259)
+  Source: [libbf.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-302) · [libbf.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-259) · [LMX adapter: number.lm2:16593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16593)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_543d821aaf9341eb).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\set_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L15861)
+- [`number\real\set_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L16070)
 
-  **Call shape [`bf_set_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L15861):**
+  **Call shape [`bf_set_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L16070):**
 
   ```lm2
   number\real\libbf\set_exp_bits(input_n)
   ```
 
-  **Implementation in header:** [libbf.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-162)
+  **Implementation in header:** [libbf.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-162) · [LMX adapter: number.lm2:16065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16065)
 
-  Source: [libbf.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L162)
+  Source: [libbf.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-162) · [LMX adapter: number.lm2:16065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16065)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0ea20f78ba9de14b).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\set_float64`](../../docs/core_catalog/bindings/number.lm2#L16229)
+- [`number\real\set_float64`](../../docs/core_catalog/bindings/number.lm2#L16444)
 
-  **Call shape [`bf_set_float64`](../../docs/core_catalog/bindings/number.lm2#L16229):**
+  **Call shape [`bf_set_float64`](../../docs/core_catalog/bindings/number.lm2#L16444):**
 
   ```lm2
   number\real\libbf\set_float64(input_a input_d)
@@ -908,15 +908,15 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:2501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2501)
 
-  Source: [libbf.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L262)
+  Source: [libbf.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-262) · [LMX adapter: number.lm2:16437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16437)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0542aec3f2a72265).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\set_inf`](../../docs/core_catalog/bindings/number.lm2#L16240)
+- [`number\real\set_inf`](../../docs/core_catalog/bindings/number.lm2#L16455)
 
-  **Call shape [`bf_set_inf`](../../docs/core_catalog/bindings/number.lm2#L16240):**
+  **Call shape [`bf_set_inf`](../../docs/core_catalog/bindings/number.lm2#L16455):**
 
   ```lm2
   number\real\libbf\set_inf(input_r input_is_neg)
@@ -924,15 +924,15 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-295)
 
-  Source: [libbf.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L258)
+  Source: [libbf.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-258) · [LMX adapter: number.lm2:16449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16449)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_81af920de0f98e69).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\set_nan`](../../docs/core_catalog/bindings/number.lm2#L17368)
+- [`number\real\set_nan`](../../docs/core_catalog/bindings/number.lm2#L17587)
 
-  **Call shape [`bf_set_nan`](../../docs/core_catalog/bindings/number.lm2#L17368):**
+  **Call shape [`bf_set_nan`](../../docs/core_catalog/bindings/number.lm2#L17587):**
 
   ```lm2
   number\real\libbf\set_nan(input_r)
@@ -940,17 +940,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-281)
 
-  Source: [libbf.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L256)
+  Source: [libbf.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-256) · [LMX adapter: number.lm2:17573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17573)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5dc00a71ef0d0230).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\set_si`](../../docs/core_catalog/bindings/number.lm2#L16271)
+- [`number\real\set_si`](../../docs/core_catalog/bindings/number.lm2#L16486)
 
   return 0 or BF_ST_MEM_ERROR
 
-  **Call shape [`bf_set_si`](../../docs/core_catalog/bindings/number.lm2#L16271):**
+  **Call shape [`bf_set_si`](../../docs/core_catalog/bindings/number.lm2#L16486):**
 
   ```lm2
   number\real\libbf\set_si(input_r input_a)
@@ -958,17 +958,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-268)
 
-  Source: [libbf.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L267) · [libbf.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L255)
+  Source: [libbf.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-267) · [libbf.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-255) · [LMX adapter: number.lm2:16478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16478)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_ebccf2b4e5b03801).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\set_ui`](../../docs/core_catalog/bindings/number.lm2#L16743)
+- [`number\real\set_ui`](../../docs/core_catalog/bindings/number.lm2#L16959)
 
   return 0 or BF_ST_MEM_ERROR
 
-  **Call shape [`bf_set_ui`](../../docs/core_catalog/bindings/number.lm2#L16743):**
+  **Call shape [`bf_set_ui`](../../docs/core_catalog/bindings/number.lm2#L16959):**
 
   ```lm2
   number\real\libbf\set_ui(input_r input_a)
@@ -976,15 +976,15 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-227)
 
-  Source: [libbf.c:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L226) · [libbf.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L254)
+  Source: [libbf.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-226) · [libbf.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-254) · [LMX adapter: number.lm2:16951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16951)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e05ec20c7410f2ac).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\set_zero`](../../docs/core_catalog/bindings/number.lm2#L16246)
+- [`number\real\set_zero`](../../docs/core_catalog/bindings/number.lm2#L16461)
 
-  **Call shape [`bf_set_zero`](../../docs/core_catalog/bindings/number.lm2#L16246):**
+  **Call shape [`bf_set_zero`](../../docs/core_catalog/bindings/number.lm2#L16461):**
 
   ```lm2
   number\real\libbf\set_zero(input_r input_is_neg)
@@ -992,31 +992,31 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-288)
 
-  Source: [libbf.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L257)
+  Source: [libbf.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-257) · [LMX adapter: number.lm2:16449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16449)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_efc90be011d59ffa).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\dbuf_error`](../../docs/core_catalog/bindings/number.lm2#L17321)
+- [`number\real\dbuf_error`](../../docs/core_catalog/bindings/number.lm2#L17540)
 
-  **Call shape [`dbuf_error`](../../docs/core_catalog/bindings/number.lm2#L17321):**
+  **Call shape [`dbuf_error`](../../docs/core_catalog/bindings/number.lm2#L17540):**
 
   ```lm2
   number\real\libbf\dbuf_error(input_s)
   ```
 
-  **Implementation in header:** [cutils.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-168)
+  **Implementation in header:** [cutils.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-168) · [LMX adapter: number.lm2:17535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17535)
 
-  Source: [cutils.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L168)
+  Source: [cutils.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-168) · [LMX adapter: number.lm2:17535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17535)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_daeafcb0e886021c).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\dbuf_free`](../../docs/core_catalog/bindings/number.lm2#L17329)
+- [`number\real\dbuf_free`](../../docs/core_catalog/bindings/number.lm2#L17548)
 
-  **Call shape [`dbuf_free`](../../docs/core_catalog/bindings/number.lm2#L17329):**
+  **Call shape [`dbuf_free`](../../docs/core_catalog/bindings/number.lm2#L17548):**
 
   ```lm2
   number\real\libbf\dbuf_free(input_s)
@@ -1024,15 +1024,15 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [cutils.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=en#line-240)
 
-  Source: [cutils.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L167)
+  Source: [cutils.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-167) · [LMX adapter: number.lm2:17544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17544)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_24734d37f4d63c22).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\dbuf_init`](../../docs/core_catalog/bindings/number.lm2#L17334)
+- [`number\real\dbuf_init`](../../docs/core_catalog/bindings/number.lm2#L17553)
 
-  **Call shape [`dbuf_init`](../../docs/core_catalog/bindings/number.lm2#L17334):**
+  **Call shape [`dbuf_init`](../../docs/core_catalog/bindings/number.lm2#L17553):**
 
   ```lm2
   number\real\libbf\dbuf_init(input_s)
@@ -1040,15 +1040,15 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [cutils.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=en#line-155)
 
-  Source: [cutils.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L150)
+  Source: [cutils.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-150) · [LMX adapter: number.lm2:17544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17544)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b6e8d4bacefbee34).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\dbuf_init2`](../../docs/core_catalog/bindings/number.lm2#L16001)
+- [`number\real\dbuf_init2`](../../docs/core_catalog/bindings/number.lm2#L16210)
 
-  **Call shape [`dbuf_init2`](../../docs/core_catalog/bindings/number.lm2#L16001):**
+  **Call shape [`dbuf_init2`](../../docs/core_catalog/bindings/number.lm2#L16210):**
 
   ```lm2
   number\real\libbf\dbuf_init2(input_s input_opaque input_realloc_func)
@@ -1056,7 +1056,7 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [cutils.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=en#line-143)
 
-  Source: [cutils.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L151)
+  Source: [cutils.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-151) · [LMX adapter: number.lm2:16202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16202)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_37d4e8eb69b291fe).
 
@@ -1068,15 +1068,15 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [cutils.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=en#line-215)
 
-  Source: [cutils.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L165)
+  Source: [cutils.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-165) · [LMX description: numeric_extra_libbf.lmx:183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libbf.lmx&lang=en#line-183)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cc04122f1d3d5c9e).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\dbuf_put`](../../docs/core_catalog/bindings/number.lm2#L15988)
+- [`number\real\dbuf_put`](../../docs/core_catalog/bindings/number.lm2#L16197)
 
-  **Call shape [`dbuf_put`](../../docs/core_catalog/bindings/number.lm2#L15988):**
+  **Call shape [`dbuf_put`](../../docs/core_catalog/bindings/number.lm2#L16197):**
 
   ```lm2
   number\real\libbf\dbuf_put(input_s input_data input_len)
@@ -1084,47 +1084,47 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [cutils.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=en#line-194)
 
-  Source: [cutils.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L154)
+  Source: [cutils.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-154) · [LMX adapter: number.lm2:16188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16188)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_db5f88b4de481195).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\dbuf_put_u16`](../../docs/core_catalog/bindings/number.lm2#L16042)
+- [`number\real\dbuf_put_u16`](../../docs/core_catalog/bindings/number.lm2#L16251)
 
-  **Call shape [`dbuf_put_u16`](../../docs/core_catalog/bindings/number.lm2#L16042):**
+  **Call shape [`dbuf_put_u16`](../../docs/core_catalog/bindings/number.lm2#L16251):**
 
   ```lm2
   number\real\libbf\dbuf_put_u16(input_s input_val)
   ```
 
-  **Implementation in header:** [cutils.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-161)
+  **Implementation in header:** [cutils.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-161) · [LMX adapter: number.lm2:16244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16244)
 
-  Source: [cutils.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L161)
+  Source: [cutils.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-161) · [LMX adapter: number.lm2:16244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16244)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d587c69df2190991).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\dbuf_put_u32`](../../docs/core_catalog/bindings/number.lm2#L16054)
+- [`number\real\dbuf_put_u32`](../../docs/core_catalog/bindings/number.lm2#L16263)
 
-  **Call shape [`dbuf_put_u32`](../../docs/core_catalog/bindings/number.lm2#L16054):**
+  **Call shape [`dbuf_put_u32`](../../docs/core_catalog/bindings/number.lm2#L16263):**
 
   ```lm2
   number\real\libbf\dbuf_put_u32(input_s input_val)
   ```
 
-  **Implementation in header:** [cutils.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-157)
+  **Implementation in header:** [cutils.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-157) · [LMX adapter: number.lm2:16256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16256)
 
-  Source: [cutils.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L157)
+  Source: [cutils.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-157) · [LMX adapter: number.lm2:16256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16256)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9d21cf271e0c05b3).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\dbuf_putc`](../../docs/core_catalog/bindings/number.lm2#L16066)
+- [`number\real\dbuf_putc`](../../docs/core_catalog/bindings/number.lm2#L16275)
 
-  **Call shape [`dbuf_putc`](../../docs/core_catalog/bindings/number.lm2#L16066):**
+  **Call shape [`dbuf_putc`](../../docs/core_catalog/bindings/number.lm2#L16275):**
 
   ```lm2
   number\real\libbf\dbuf_putc(input_s input_c)
@@ -1132,15 +1132,15 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [cutils.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=en#line-205)
 
-  Source: [cutils.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L155)
+  Source: [cutils.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-155) · [LMX adapter: number.lm2:16268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16268)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4db99230635cbedd).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\dbuf_putstr`](../../docs/core_catalog/bindings/number.lm2#L15974)
+- [`number\real\dbuf_putstr`](../../docs/core_catalog/bindings/number.lm2#L16183)
 
-  **Call shape [`dbuf_putstr`](../../docs/core_catalog/bindings/number.lm2#L15974):**
+  **Call shape [`dbuf_putstr`](../../docs/core_catalog/bindings/number.lm2#L16183):**
 
   ```lm2
   number\real\libbf\dbuf_putstr(input_s input_str)
@@ -1148,17 +1148,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [cutils.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=en#line-210)
 
-  Source: [cutils.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L156)
+  Source: [cutils.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-156) · [LMX adapter: number.lm2:16176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16176)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f5a681b15b72a573).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\dbuf_realloc`](../../docs/core_catalog/bindings/number.lm2#L16014)
+- [`number\real\dbuf_realloc`](../../docs/core_catalog/bindings/number.lm2#L16223)
 
   return < 0 if error
 
-  **Call shape [`dbuf_realloc`](../../docs/core_catalog/bindings/number.lm2#L16014):**
+  **Call shape [`dbuf_realloc`](../../docs/core_catalog/bindings/number.lm2#L16223):**
 
   ```lm2
   number\real\libbf\dbuf_realloc(input_s input_new_size)
@@ -1166,15 +1166,15 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [cutils.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=en#line-161)
 
-  Source: [cutils.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.c#L160) · [cutils.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L152)
+  Source: [cutils.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=en#line-160) · [cutils.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-152) · [LMX adapter: number.lm2:16215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16215)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_ba894702a7d1b1cf).
 
   **Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\dbuf_write`](../../docs/core_catalog/bindings/number.lm2#L16030)
+- [`number\real\dbuf_write`](../../docs/core_catalog/bindings/number.lm2#L16239)
 
-  **Call shape [`dbuf_write`](../../docs/core_catalog/bindings/number.lm2#L16030):**
+  **Call shape [`dbuf_write`](../../docs/core_catalog/bindings/number.lm2#L16239):**
 
   ```lm2
   number\real\libbf\dbuf_write(input_s input_offset input_data input_len)
@@ -1182,49 +1182,49 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [cutils.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=en#line-182)
 
-  Source: [cutils.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L153)
+  Source: [cutils.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-153) · [LMX adapter: number.lm2:16228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16228)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_089d2c3ccf35cb00).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\get_u16`](../../docs/core_catalog/bindings/number.lm2#L15829)
+- [`number\real\get_u16`](../../docs/core_catalog/bindings/number.lm2#L16038)
 
-  **Call shape [`get_u16`](../../docs/core_catalog/bindings/number.lm2#L15829):**
+  **Call shape [`get_u16`](../../docs/core_catalog/bindings/number.lm2#L16038):**
 
   ```lm2
   number\real\libbf\get_u16(input_tab)
   ```
 
-  **Implementation in header:** [cutils.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-129)
+  **Implementation in header:** [cutils.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-129) · [LMX adapter: number.lm2:16033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16033)
 
-  Source: [cutils.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L129)
+  Source: [cutils.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-129) · [LMX adapter: number.lm2:16033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16033)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b2b9719a77e881b7).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\get_u32`](../../docs/core_catalog/bindings/number.lm2#L15834)
+- [`number\real\get_u32`](../../docs/core_catalog/bindings/number.lm2#L16043)
 
-  **Call shape [`get_u32`](../../docs/core_catalog/bindings/number.lm2#L15834):**
+  **Call shape [`get_u32`](../../docs/core_catalog/bindings/number.lm2#L16043):**
 
   ```lm2
   number\real\libbf\get_u32(input_tab)
   ```
 
-  **Implementation in header:** [cutils.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-119)
+  **Implementation in header:** [cutils.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-119) · [LMX adapter: number.lm2:16033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16033)
 
-  Source: [cutils.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L119)
+  Source: [cutils.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-119) · [LMX adapter: number.lm2:16033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16033)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a1bf1a3f0c71b441).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\mp_print_str`](../../docs/core_catalog/bindings/number.lm2#L15947)
+- [`number\real\mp_print_str`](../../docs/core_catalog/bindings/number.lm2#L16156)
 
   the following functions are exported for testing only.
 
-  **Call shape [`mp_print_str`](../../docs/core_catalog/bindings/number.lm2#L15947):**
+  **Call shape [`mp_print_str`](../../docs/core_catalog/bindings/number.lm2#L16156):**
 
   ```lm2
   number\real\libbf\mp_print_str(input_str input_tab input_n)
@@ -1232,7 +1232,7 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-703)
 
-  Source: [libbf.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L381) · [libbf.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L382)
+  Source: [libbf.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-381) · [LMX adapter: number.lm2:16147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16147) · [libbf.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-382) · [LMX adapter: number.lm2:16147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16147)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5bbfe1a319d1ffab).
 
@@ -1242,11 +1242,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **Call form `mpf_from_string`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
-  Source: [tomfloat.h:103](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L103)
+  Source: [tomfloat.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-103) · [LMX description: numeric_extra_libtomfloat.lmx:76](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libtomfloat.lmx&lang=en#line-76)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_5abf8394302bb334).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_from_string](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L103)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:103 (libtomfloat: mpf_from_string)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-103) · [LMX description: numeric_extra_libtomfloat.lmx:76](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libtomfloat.lmx&lang=en#line-76)
 
 - [`number\real\mpf_to_string`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_7ddf466f5c2f9226)
 
@@ -1254,17 +1254,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **Call form `mpf_to_string`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
-  Source: [tomfloat.h:101](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L101) · [tomfloat.h:102](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L102)
+  Source: [tomfloat.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-101) · [LMX description: numeric_extra_libtomfloat.lmx:98](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libtomfloat.lmx&lang=en#line-98) · [tomfloat.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-102) · [LMX description: numeric_extra_libtomfloat.lmx:98](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libtomfloat.lmx&lang=en#line-98)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_7ddf466f5c2f9226).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_to_string](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L102)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:102 (libtomfloat: mpf_to_string)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-102) · [LMX description: numeric_extra_libtomfloat.lmx:98](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libtomfloat.lmx&lang=en#line-98)
 
-- [`number\real\pstrcat`](../../docs/core_catalog/bindings/number.lm2#L17055)
+- [`number\real\pstrcat`](../../docs/core_catalog/bindings/number.lm2#L17272)
 
   strcat and truncate.
 
-  **Call shape [`pstrcat`](../../docs/core_catalog/bindings/number.lm2#L17055):**
+  **Call shape [`pstrcat`](../../docs/core_catalog/bindings/number.lm2#L17272):**
 
   ```lm2
   number\real\libbf\pstrcat(input_buf input_buf_size input_s)
@@ -1272,15 +1272,15 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [cutils.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=en#line-48)
 
-  Source: [cutils.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.c#L47) · [cutils.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L58)
+  Source: [cutils.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=en#line-47) · [cutils.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-58) · [LMX adapter: number.lm2:17262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4700be90f5073a78).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\pstrcpy`](../../docs/core_catalog/bindings/number.lm2#L17067)
+- [`number\real\pstrcpy`](../../docs/core_catalog/bindings/number.lm2#L17284)
 
-  **Call shape [`pstrcpy`](../../docs/core_catalog/bindings/number.lm2#L17067):**
+  **Call shape [`pstrcpy`](../../docs/core_catalog/bindings/number.lm2#L17284):**
 
   ```lm2
   number\real\libbf\pstrcpy(input_buf input_buf_size input_str)
@@ -1288,47 +1288,47 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [cutils.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=en#line-30)
 
-  Source: [cutils.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L57)
+  Source: [cutils.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-57) · [LMX adapter: number.lm2:17276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17276)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4b70cc672378faa6).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\put_u16`](../../docs/core_catalog/bindings/number.lm2#L17282)
+- [`number\real\put_u16`](../../docs/core_catalog/bindings/number.lm2#L17501)
 
-  **Call shape [`put_u16`](../../docs/core_catalog/bindings/number.lm2#L17282):**
+  **Call shape [`put_u16`](../../docs/core_catalog/bindings/number.lm2#L17501):**
 
   ```lm2
   number\real\libbf\put_u16(input_tab input_val)
   ```
 
-  **Implementation in header:** [cutils.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-134)
+  **Implementation in header:** [cutils.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-134) · [LMX adapter: number.lm2:17495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17495)
 
-  Source: [cutils.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L134)
+  Source: [cutils.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-134) · [LMX adapter: number.lm2:17495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17495)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_1de74354ee1a02fa).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\put_u32`](../../docs/core_catalog/bindings/number.lm2#L17293)
+- [`number\real\put_u32`](../../docs/core_catalog/bindings/number.lm2#L17512)
 
-  **Call shape [`put_u32`](../../docs/core_catalog/bindings/number.lm2#L17293):**
+  **Call shape [`put_u32`](../../docs/core_catalog/bindings/number.lm2#L17512):**
 
   ```lm2
   number\real\libbf\put_u32(input_tab input_val)
   ```
 
-  **Implementation in header:** [cutils.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-124)
+  **Implementation in header:** [cutils.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-124) · [LMX adapter: number.lm2:17506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17506)
 
-  Source: [cutils.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L124)
+  Source: [cutils.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-124) · [LMX adapter: number.lm2:17506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17506)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f06e09c4c96a910f).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\strstart`](../../docs/core_catalog/bindings/number.lm2#L15909)
+- [`number\real\strstart`](../../docs/core_catalog/bindings/number.lm2#L16118)
 
-  **Call shape [`strstart`](../../docs/core_catalog/bindings/number.lm2#L15909):**
+  **Call shape [`strstart`](../../docs/core_catalog/bindings/number.lm2#L16118):**
 
   ```lm2
   number\real\libbf\strstart(input_str input_val input_ptr)
@@ -1336,17 +1336,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [cutils.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=en#line-57)
 
-  Source: [cutils.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L59)
+  Source: [cutils.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-59) · [LMX adapter: number.lm2:16109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16109)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e4216f6ad082ba4b).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\unicode_from_utf8`](../../docs/core_catalog/bindings/number.lm2#L15962)
+- [`number\real\unicode_from_utf8`](../../docs/core_catalog/bindings/number.lm2#L16171)
 
   return -1 if error. *pp is not updated in this case. max_len must be >= 1.
 
-  **Call shape [`unicode_from_utf8`](../../docs/core_catalog/bindings/number.lm2#L15962):**
+  **Call shape [`unicode_from_utf8`](../../docs/core_catalog/bindings/number.lm2#L16171):**
 
   ```lm2
   number\real\libbf\unicode_from_utf8(input_p input_max_len input_pp)
@@ -1354,17 +1354,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [cutils.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=en#line-104)
 
-  Source: [cutils.c:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.c#L102) · [cutils.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L176)
+  Source: [cutils.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=en#line-102) · [cutils.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-176) · [LMX adapter: number.lm2:16161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16161)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d828f607eb066697).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\unicode_to_utf8`](../../docs/core_catalog/bindings/number.lm2#L17271)
+- [`number\real\unicode_to_utf8`](../../docs/core_catalog/bindings/number.lm2#L17490)
 
   Note: at most 21 bits are encoded. At most UTF8_CHAR_LEN_MAX bytes are output.
 
-  **Call shape [`unicode_to_utf8`](../../docs/core_catalog/bindings/number.lm2#L17271):**
+  **Call shape [`unicode_to_utf8`](../../docs/core_catalog/bindings/number.lm2#L17490):**
 
   ```lm2
   number\real\libbf\unicode_to_utf8(input_buf input_c)
@@ -1372,7 +1372,7 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [cutils.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=en#line-75)
 
-  Source: [cutils.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.c#L73) · [cutils.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L175)
+  Source: [cutils.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.c&lang=en#line-73) · [cutils.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-175) · [LMX adapter: number.lm2:17482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17482)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d7e23a9e8940c7b4).
 
@@ -1389,9 +1389,9 @@ Mathematical constants are computed with specified precision and rounding so the
 | `prec`, `flags` | Decimal computation precision is in decimal digits; `bfdec_to_f` produces a binary result and takes bit precision. Formatting flags select the format and `prec` specifies significant or fractional digits. |
 | `is_neg` | Sign of the zero or infinity being set. |
 
-- [`number\real\bfdec_atof`](../../docs/core_catalog/bindings/number.lm2#L16761)
+- [`number\real\bfdec_atof`](../../docs/core_catalog/bindings/number.lm2#L16978)
 
-  **Call shape [`bfdec_atof`](../../docs/core_catalog/bindings/number.lm2#L16761):**
+  **Call shape [`bfdec_atof`](../../docs/core_catalog/bindings/number.lm2#L16978):**
 
   ```lm2
   number\real\libbf\bfdec_atof(input_r input_str input_pnext input_prec input_flags)
@@ -1399,17 +1399,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:7208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-7208)
 
-  Source: [libbf.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L523)
+  Source: [libbf.h:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-523) · [LMX adapter: number.lm2:16964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16964)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0a9fc8a04ca610a5).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_from_f`](../../docs/core_catalog/bindings/number.lm2#L16883)
+- [`number\real\bfdec_from_f`](../../docs/core_catalog/bindings/number.lm2#L17100)
 
   convert a binary float to decimal float.
 
-  **Call shape [`bfdec_from_f`](../../docs/core_catalog/bindings/number.lm2#L16883):**
+  **Call shape [`bfdec_from_f`](../../docs/core_catalog/bindings/number.lm2#L17100):**
 
   ```lm2
   number\real\libbf\bfdec_from_f(input_r input_a input_prec input_flags)
@@ -1417,15 +1417,15 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:7243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-7243)
 
-  Source: [libbf.c:7242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L7242) · [libbf.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L526)
+  Source: [libbf.c:7242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-7242) · [libbf.h:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-526) · [LMX adapter: number.lm2:17088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17088)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_8cde6e90baae9fd4).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_ftoa`](../../docs/core_catalog/bindings/number.lm2#L17223)
+- [`number\real\bfdec_ftoa`](../../docs/core_catalog/bindings/number.lm2#L17442)
 
-  **Call shape [`bfdec_ftoa`](../../docs/core_catalog/bindings/number.lm2#L17223):**
+  **Call shape [`bfdec_ftoa`](../../docs/core_catalog/bindings/number.lm2#L17442):**
 
   ```lm2
   number\real\libbf\bfdec_ftoa(input_plen input_a input_prec input_flags)
@@ -1433,17 +1433,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:7203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-7203)
 
-  Source: [libbf.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L522)
+  Source: [libbf.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-522) · [LMX adapter: number.lm2:17430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17430)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5e8f3d6fcfbc7438).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_get_int32`](../../docs/core_catalog/bindings/number.lm2#L17142)
+- [`number\real\bfdec_get_int32`](../../docs/core_catalog/bindings/number.lm2#L17359)
 
   The rounding mode is always BF_RNDZ. Return BF_ST_OVERFLOW if there is an overflow and 0 otherwise. No memory error is possible.
 
-  **Call shape [`bfdec_get_int32`](../../docs/core_catalog/bindings/number.lm2#L17142):**
+  **Call shape [`bfdec_get_int32`](../../docs/core_catalog/bindings/number.lm2#L17359):**
 
   ```lm2
   number\real\libbf\bfdec_get_int32(input_pres input_a)
@@ -1463,17 +1463,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:7138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-7138)
 
-  Source: [libbf.c:7136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L7136) · [libbf.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L519)
+  Source: [libbf.c:7136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-7136) · [libbf.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-519) · [LMX adapter: number.lm2:17350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17350)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_bbefd6dc01cb1250).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_print_str`](../../docs/core_catalog/bindings/number.lm2#L15933)
+- [`number\real\bfdec_print_str`](../../docs/core_catalog/bindings/number.lm2#L16142)
 
   for debugging
 
-  **Call shape [`bfdec_print_str`](../../docs/core_catalog/bindings/number.lm2#L15933):**
+  **Call shape [`bfdec_print_str`](../../docs/core_catalog/bindings/number.lm2#L16142):**
 
   ```lm2
   number\real\libbf\bfdec_print_str(input_str input_a)
@@ -1481,63 +1481,63 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:6252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-6252)
 
-  Source: [libbf.c:6251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L6251) · [libbf.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L530)
+  Source: [libbf.c:6251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-6251) · [libbf.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-530) · [LMX adapter: number.lm2:16135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16135)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d518c77c391450a3).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_set`](../../docs/core_catalog/bindings/number.lm2#L16895)
+- [`number\real\bfdec_set`](../../docs/core_catalog/bindings/number.lm2#L17112)
 
-  **Call shape [`bfdec_set`](../../docs/core_catalog/bindings/number.lm2#L16895):**
+  **Call shape [`bfdec_set`](../../docs/core_catalog/bindings/number.lm2#L17112):**
 
   ```lm2
   number\real\libbf\bfdec_set(input_r input_a)
   ```
 
-  **Implementation in header:** [libbf.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-467)
+  **Implementation in header:** [libbf.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-467) · [LMX adapter: number.lm2:17105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17105)
 
-  Source: [libbf.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L467)
+  Source: [libbf.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-467) · [LMX adapter: number.lm2:17105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17105)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_3e68d59ab265b450).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_set_inf`](../../docs/core_catalog/bindings/number.lm2#L16772)
+- [`number\real\bfdec_set_inf`](../../docs/core_catalog/bindings/number.lm2#L16989)
 
-  **Call shape [`bfdec_set_inf`](../../docs/core_catalog/bindings/number.lm2#L16772):**
+  **Call shape [`bfdec_set_inf`](../../docs/core_catalog/bindings/number.lm2#L16989):**
 
   ```lm2
   number\real\libbf\bfdec_set_inf(input_r input_is_neg)
   ```
 
-  **Implementation in header:** [libbf.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-463)
+  **Implementation in header:** [libbf.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-463) · [LMX adapter: number.lm2:16983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16983)
 
-  Source: [libbf.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L463)
+  Source: [libbf.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-463) · [LMX adapter: number.lm2:16983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16983)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d223ca9914128778).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_set_nan`](../../docs/core_catalog/bindings/number.lm2#L17398)
+- [`number\real\bfdec_set_nan`](../../docs/core_catalog/bindings/number.lm2#L17617)
 
-  **Call shape [`bfdec_set_nan`](../../docs/core_catalog/bindings/number.lm2#L17398):**
+  **Call shape [`bfdec_set_nan`](../../docs/core_catalog/bindings/number.lm2#L17617):**
 
   ```lm2
   number\real\libbf\bfdec_set_nan(input_r)
   ```
 
-  **Implementation in header:** [libbf.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-455)
+  **Implementation in header:** [libbf.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-455) · [LMX adapter: number.lm2:17603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17603)
 
-  Source: [libbf.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L455)
+  Source: [libbf.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-455) · [LMX adapter: number.lm2:17603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17603)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9dac58158323e931).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_set_si`](../../docs/core_catalog/bindings/number.lm2#L16802)
+- [`number\real\bfdec_set_si`](../../docs/core_catalog/bindings/number.lm2#L17019)
 
-  **Call shape [`bfdec_set_si`](../../docs/core_catalog/bindings/number.lm2#L16802):**
+  **Call shape [`bfdec_set_si`](../../docs/core_catalog/bindings/number.lm2#L17019):**
 
   ```lm2
   number\real\libbf\bfdec_set_si(input_r input_a)
@@ -1545,15 +1545,15 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:6570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-6570)
 
-  Source: [libbf.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L453)
+  Source: [libbf.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-453) · [LMX adapter: number.lm2:17012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17012)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_7991ddc3b763cefa).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_set_ui`](../../docs/core_catalog/bindings/number.lm2#L17040)
+- [`number\real\bfdec_set_ui`](../../docs/core_catalog/bindings/number.lm2#L17257)
 
-  **Call shape [`bfdec_set_ui`](../../docs/core_catalog/bindings/number.lm2#L17040):**
+  **Call shape [`bfdec_set_ui`](../../docs/core_catalog/bindings/number.lm2#L17257):**
 
   ```lm2
   number\real\libbf\bfdec_set_ui(input_r input_a)
@@ -1561,33 +1561,33 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:6538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-6538)
 
-  Source: [libbf.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L452)
+  Source: [libbf.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-452) · [LMX adapter: number.lm2:17250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17250)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cf16cf534f9875f5).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_set_zero`](../../docs/core_catalog/bindings/number.lm2#L16778)
+- [`number\real\bfdec_set_zero`](../../docs/core_catalog/bindings/number.lm2#L16995)
 
-  **Call shape [`bfdec_set_zero`](../../docs/core_catalog/bindings/number.lm2#L16778):**
+  **Call shape [`bfdec_set_zero`](../../docs/core_catalog/bindings/number.lm2#L16995):**
 
   ```lm2
   number\real\libbf\bfdec_set_zero(input_r input_is_neg)
   ```
 
-  **Implementation in header:** [libbf.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-459)
+  **Implementation in header:** [libbf.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-459) · [LMX adapter: number.lm2:16983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16983)
 
-  Source: [libbf.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L459)
+  Source: [libbf.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-459) · [LMX adapter: number.lm2:16983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16983)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_84db3940ff82e735).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_to_f`](../../docs/core_catalog/bindings/number.lm2#L16690)
+- [`number\real\bfdec_to_f`](../../docs/core_catalog/bindings/number.lm2#L16905)
 
   convert a decimal float to binary float.
 
-  **Call shape [`bfdec_to_f`](../../docs/core_catalog/bindings/number.lm2#L16690):**
+  **Call shape [`bfdec_to_f`](../../docs/core_catalog/bindings/number.lm2#L16905):**
 
   ```lm2
   number\real\libbf\bfdec_to_f(input_r input_a input_prec input_flags)
@@ -1595,7 +1595,7 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:7217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-7217)
 
-  Source: [libbf.c:7216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L7216) · [libbf.h:525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L525)
+  Source: [libbf.c:7216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-7216) · [libbf.h:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-525) · [LMX adapter: number.lm2:16893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16893)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4fba6d3872f296b5).
 
@@ -1609,11 +1609,11 @@ Mathematical constants are computed with specified precision and rounding so the
 | `a`, `b` | Numbers to compare or test. |
 | `val`, `min_val`, `max_val`, `res` | Small value, interval bounds and separate result location in applicable forms. |
 
-- [`number\real\cmp`](../../docs/core_catalog/bindings/number.lm2#L17451)
+- [`number\real\cmp`](../../docs/core_catalog/bindings/number.lm2#L17670)
 
   Standard floating point comparison: return 2 if one of the operands is NaN (unordered) or -1, 0, 1 depending on the ordering assuming -0 == +0
 
-  **Call shape [`bf_cmp`](../../docs/core_catalog/bindings/number.lm2#L17451):**
+  **Call shape [`bf_cmp`](../../docs/core_catalog/bindings/number.lm2#L17670):**
 
   ```lm2
   number\real\libbf\cmp(input_a input_b)
@@ -1621,33 +1621,33 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-806)
 
-  Source: [libbf.c:803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L803) · [libbf.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L266)
+  Source: [libbf.c:803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-803) · [libbf.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-266) · [LMX adapter: number.lm2:17661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17661)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_da0b7b16007e4fd2).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17457)
+- [`number\real\cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17676)
 
-  **Call shape [`bf_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17457):**
+  **Call shape [`bf_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17676):**
 
   ```lm2
   number\real\libbf\cmp_eq(input_a input_b)
   ```
 
-  **Implementation in header:** [libbf.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-267)
+  **Implementation in header:** [libbf.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-267) · [LMX adapter: number.lm2:17661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17661)
 
-  Source: [libbf.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L267)
+  Source: [libbf.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-267) · [LMX adapter: number.lm2:17661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17661)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_72d483ccc0f6925a).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17464)
+- [`number\real\cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17683)
 
   Full order: -0 < 0, NaN == NaN and NaN is larger than all other numbers
 
-  **Call shape [`bf_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17464):**
+  **Call shape [`bf_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17683):**
 
   ```lm2
   number\real\libbf\cmp_full(input_a input_b)
@@ -1655,49 +1655,49 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-782)
 
-  Source: [libbf.c:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L781) · [libbf.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L265)
+  Source: [libbf.c:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-781) · [libbf.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-265) · [LMX adapter: number.lm2:17661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17661)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_6e56743d98b2dc2f).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17470)
+- [`number\real\cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17689)
 
-  **Call shape [`bf_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17470):**
+  **Call shape [`bf_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17689):**
 
   ```lm2
   number\real\libbf\cmp_le(input_a input_b)
   ```
 
-  **Implementation in header:** [libbf.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-272)
+  **Implementation in header:** [libbf.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-272) · [LMX adapter: number.lm2:17661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17661)
 
-  Source: [libbf.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L272)
+  Source: [libbf.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-272) · [LMX adapter: number.lm2:17661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17661)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e0ed8d93d89cac66).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17476)
+- [`number\real\cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17695)
 
-  **Call shape [`bf_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17476):**
+  **Call shape [`bf_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17695):**
 
   ```lm2
   number\real\libbf\cmp_lt(input_a input_b)
   ```
 
-  **Implementation in header:** [libbf.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-277)
+  **Implementation in header:** [libbf.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-277) · [LMX adapter: number.lm2:17661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17661)
 
-  Source: [libbf.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L277)
+  Source: [libbf.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-277) · [LMX adapter: number.lm2:17661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17661)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_18388a5dd92e3c90).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\cmpu`](../../docs/core_catalog/bindings/number.lm2#L17483)
+- [`number\real\cmpu`](../../docs/core_catalog/bindings/number.lm2#L17702)
 
   compare the absolute value of 'a' and 'b'. Return < 0 if a < b, 0 if a = b and > 0 otherwise.
 
-  **Call shape [`bf_cmpu`](../../docs/core_catalog/bindings/number.lm2#L17483):**
+  **Call shape [`bf_cmpu`](../../docs/core_catalog/bindings/number.lm2#L17702):**
 
   ```lm2
   number\real\libbf\cmpu(input_a input_b)
@@ -1705,31 +1705,31 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-756)
 
-  Source: [libbf.c:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L754) · [libbf.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L264)
+  Source: [libbf.c:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-754) · [libbf.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-264) · [LMX adapter: number.lm2:17661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17661)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d932f4d8cc7c673e).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\is_finite`](../../docs/core_catalog/bindings/number.lm2#L17418)
+- [`number\real\is_finite`](../../docs/core_catalog/bindings/number.lm2#L17637)
 
-  **Call shape [`bf_is_finite`](../../docs/core_catalog/bindings/number.lm2#L17418):**
+  **Call shape [`bf_is_finite`](../../docs/core_catalog/bindings/number.lm2#L17637):**
 
   ```lm2
   number\real\libbf\is_finite(input_a)
   ```
 
-  **Implementation in header:** [libbf.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-234)
+  **Implementation in header:** [libbf.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-234) · [LMX adapter: number.lm2:17632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17632)
 
-  Source: [libbf.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L234)
+  Source: [libbf.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-234) · [LMX adapter: number.lm2:17632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17632)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_858e9215d96658f9).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\is_nan`](../../docs/core_catalog/bindings/number.lm2#L17423)
+- [`number\real\is_nan`](../../docs/core_catalog/bindings/number.lm2#L17642)
 
-  **Call shape [`bf_is_nan`](../../docs/core_catalog/bindings/number.lm2#L17423):**
+  **Call shape [`bf_is_nan`](../../docs/core_catalog/bindings/number.lm2#L17642):**
 
   ```lm2
   number\real\libbf\is_nan(input_a)
@@ -1747,35 +1747,35 @@ Mathematical constants are computed with specified precision and rounding so the
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
-  **Implementation in header:** [libbf.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-239)
+  **Implementation in header:** [libbf.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-239) · [LMX adapter: number.lm2:17632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17632)
 
-  Source: [libbf.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L239)
+  Source: [libbf.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-239) · [LMX adapter: number.lm2:17632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17632)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b7b6b7def5381422).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\is_zero`](../../docs/core_catalog/bindings/number.lm2#L17428)
+- [`number\real\is_zero`](../../docs/core_catalog/bindings/number.lm2#L17647)
 
-  **Call shape [`bf_is_zero`](../../docs/core_catalog/bindings/number.lm2#L17428):**
+  **Call shape [`bf_is_zero`](../../docs/core_catalog/bindings/number.lm2#L17647):**
 
   ```lm2
   number\real\libbf\is_zero(input_a)
   ```
 
-  **Implementation in header:** [libbf.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-244)
+  **Implementation in header:** [libbf.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-244) · [LMX adapter: number.lm2:17632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17632)
 
-  Source: [libbf.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L244)
+  Source: [libbf.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-244) · [LMX adapter: number.lm2:17632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17632)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_68347bd44ec60f0b).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\isqrt`](../../docs/core_catalog/bindings/number.lm2#L15895)
+- [`number\real\isqrt`](../../docs/core_catalog/bindings/number.lm2#L16104)
 
   return floor(sqrt(a))
 
-  **Call shape [`bf_isqrt`](../../docs/core_catalog/bindings/number.lm2#L15895):**
+  **Call shape [`bf_isqrt`](../../docs/core_catalog/bindings/number.lm2#L16104):**
 
   ```lm2
   number\real\libbf\isqrt(input_a)
@@ -1783,241 +1783,241 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [libbf.c:1950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-1950)
 
-  Source: [libbf.c:1949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1949) · [libbf.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L398)
+  Source: [libbf.c:1949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-1949) · [libbf.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-398) · [LMX adapter: number.lm2:16098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16098)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_345ed07460974413).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\max`](../../docs/core_catalog/bindings/number.lm2#L17566)
+- [`number\real\max`](../../docs/core_catalog/bindings/number.lm2#L17785)
 
-  **Call shape [`bf_max`](../../docs/core_catalog/bindings/number.lm2#L17566):**
+  **Call shape [`bf_max`](../../docs/core_catalog/bindings/number.lm2#L17785):**
 
   ```lm2
   number\real\libbf\max(input_a input_b)
   ```
 
-  **Implementation in header:** [libbf.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-178)
+  **Implementation in header:** [libbf.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-178) · [LMX adapter: number.lm2:17778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17778)
 
-  Source: [libbf.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L178)
+  Source: [libbf.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-178) · [LMX adapter: number.lm2:17778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17778)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5f942455c6375ec8).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\min`](../../docs/core_catalog/bindings/number.lm2#L17572)
+- [`number\real\min`](../../docs/core_catalog/bindings/number.lm2#L17791)
 
-  **Call shape [`bf_min`](../../docs/core_catalog/bindings/number.lm2#L17572):**
+  **Call shape [`bf_min`](../../docs/core_catalog/bindings/number.lm2#L17791):**
 
   ```lm2
   number\real\libbf\min(input_a input_b)
   ```
 
-  **Implementation in header:** [libbf.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-186)
+  **Implementation in header:** [libbf.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-186) · [LMX adapter: number.lm2:17778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17778)
 
-  Source: [libbf.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L186)
+  Source: [libbf.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-186) · [LMX adapter: number.lm2:17778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17778)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_ceea2093a7c26836).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_cmp`](../../docs/core_catalog/bindings/number.lm2#L17514)
+- [`number\real\bfdec_cmp`](../../docs/core_catalog/bindings/number.lm2#L17733)
 
-  **Call shape [`bfdec_cmp`](../../docs/core_catalog/bindings/number.lm2#L17514):**
+  **Call shape [`bfdec_cmp`](../../docs/core_catalog/bindings/number.lm2#L17733):**
 
   ```lm2
   number\real\libbf\bfdec_cmp(input_a input_b)
   ```
 
-  **Implementation in header:** [libbf.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-483)
+  **Implementation in header:** [libbf.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-483) · [LMX adapter: number.lm2:17726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17726)
 
-  Source: [libbf.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L483)
+  Source: [libbf.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-483) · [LMX adapter: number.lm2:17726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17726)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_68748a2e4fed1df8).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17520)
+- [`number\real\bfdec_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17739)
 
-  **Call shape [`bfdec_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17520):**
+  **Call shape [`bfdec_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17739):**
 
   ```lm2
   number\real\libbf\bfdec_cmp_eq(input_a input_b)
   ```
 
-  **Implementation in header:** [libbf.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-487)
+  **Implementation in header:** [libbf.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-487) · [LMX adapter: number.lm2:17726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17726)
 
-  Source: [libbf.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L487)
+  Source: [libbf.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-487) · [LMX adapter: number.lm2:17726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17726)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_daef5b9c45617055).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17526)
+- [`number\real\bfdec_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17745)
 
-  **Call shape [`bfdec_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17526):**
+  **Call shape [`bfdec_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17745):**
 
   ```lm2
   number\real\libbf\bfdec_cmp_full(input_a input_b)
   ```
 
-  **Implementation in header:** [libbf.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-479)
+  **Implementation in header:** [libbf.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-479) · [LMX adapter: number.lm2:17726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17726)
 
-  Source: [libbf.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L479)
+  Source: [libbf.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-479) · [LMX adapter: number.lm2:17726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17726)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_c96fa220e2ed13c5).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17532)
+- [`number\real\bfdec_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17751)
 
-  **Call shape [`bfdec_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17532):**
+  **Call shape [`bfdec_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17751):**
 
   ```lm2
   number\real\libbf\bfdec_cmp_le(input_a input_b)
   ```
 
-  **Implementation in header:** [libbf.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-491)
+  **Implementation in header:** [libbf.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-491) · [LMX adapter: number.lm2:17726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17726)
 
-  Source: [libbf.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L491)
+  Source: [libbf.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-491) · [LMX adapter: number.lm2:17726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17726)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9ff606d07da55da3).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17538)
+- [`number\real\bfdec_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17757)
 
-  **Call shape [`bfdec_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17538):**
+  **Call shape [`bfdec_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17757):**
 
   ```lm2
   number\real\libbf\bfdec_cmp_lt(input_a input_b)
   ```
 
-  **Implementation in header:** [libbf.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-495)
+  **Implementation in header:** [libbf.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-495) · [LMX adapter: number.lm2:17726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17726)
 
-  Source: [libbf.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L495)
+  Source: [libbf.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-495) · [LMX adapter: number.lm2:17726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17726)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_7c021c27ea610efb).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_cmpu`](../../docs/core_catalog/bindings/number.lm2#L17544)
+- [`number\real\bfdec_cmpu`](../../docs/core_catalog/bindings/number.lm2#L17763)
 
-  **Call shape [`bfdec_cmpu`](../../docs/core_catalog/bindings/number.lm2#L17544):**
+  **Call shape [`bfdec_cmpu`](../../docs/core_catalog/bindings/number.lm2#L17763):**
 
   ```lm2
   number\real\libbf\bfdec_cmpu(input_a input_b)
   ```
 
-  **Implementation in header:** [libbf.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-475)
+  **Implementation in header:** [libbf.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-475) · [LMX adapter: number.lm2:17726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17726)
 
-  Source: [libbf.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L475)
+  Source: [libbf.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-475) · [LMX adapter: number.lm2:17726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17726)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0eee2c75869d4b56).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_is_finite`](../../docs/core_catalog/bindings/number.lm2#L17493)
+- [`number\real\bfdec_is_finite`](../../docs/core_catalog/bindings/number.lm2#L17712)
 
-  **Call shape [`bfdec_is_finite`](../../docs/core_catalog/bindings/number.lm2#L17493):**
+  **Call shape [`bfdec_is_finite`](../../docs/core_catalog/bindings/number.lm2#L17712):**
 
   ```lm2
   number\real\libbf\bfdec_is_finite(input_a)
   ```
 
-  **Implementation in header:** [libbf.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-432)
+  **Implementation in header:** [libbf.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-432) · [LMX adapter: number.lm2:17707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17707)
 
-  Source: [libbf.h:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L432)
+  Source: [libbf.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-432) · [LMX adapter: number.lm2:17707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17707)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_1c24b4caa6fbd56d).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_is_nan`](../../docs/core_catalog/bindings/number.lm2#L17498)
+- [`number\real\bfdec_is_nan`](../../docs/core_catalog/bindings/number.lm2#L17717)
 
-  **Call shape [`bfdec_is_nan`](../../docs/core_catalog/bindings/number.lm2#L17498):**
+  **Call shape [`bfdec_is_nan`](../../docs/core_catalog/bindings/number.lm2#L17717):**
 
   ```lm2
   number\real\libbf\bfdec_is_nan(input_a)
   ```
 
-  **Implementation in header:** [libbf.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-437)
+  **Implementation in header:** [libbf.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-437) · [LMX adapter: number.lm2:17707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17707)
 
-  Source: [libbf.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L437)
+  Source: [libbf.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-437) · [LMX adapter: number.lm2:17707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17707)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_99e98c85bda73cb1).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_is_zero`](../../docs/core_catalog/bindings/number.lm2#L17503)
+- [`number\real\bfdec_is_zero`](../../docs/core_catalog/bindings/number.lm2#L17722)
 
-  **Call shape [`bfdec_is_zero`](../../docs/core_catalog/bindings/number.lm2#L17503):**
+  **Call shape [`bfdec_is_zero`](../../docs/core_catalog/bindings/number.lm2#L17722):**
 
   ```lm2
   number\real\libbf\bfdec_is_zero(input_a)
   ```
 
-  **Implementation in header:** [libbf.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-442)
+  **Implementation in header:** [libbf.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-442) · [LMX adapter: number.lm2:17707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17707)
 
-  Source: [libbf.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L442)
+  Source: [libbf.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-442) · [LMX adapter: number.lm2:17707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17707)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_63cae543134b0467).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\clamp_int`](../../docs/core_catalog/bindings/number.lm2#L15874)
+- [`number\real\clamp_int`](../../docs/core_catalog/bindings/number.lm2#L16083)
 
-  **Call shape [`clamp_int`](../../docs/core_catalog/bindings/number.lm2#L15874):**
+  **Call shape [`clamp_int`](../../docs/core_catalog/bindings/number.lm2#L16083):**
 
   ```lm2
   number\real\libbf\clamp_int(input_val input_min_val input_max_val)
   ```
 
-  **Implementation in header:** [cutils.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-77)
+  **Implementation in header:** [cutils.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-77) · [LMX adapter: number.lm2:16074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16074)
 
-  Source: [cutils.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L77)
+  Source: [cutils.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-77) · [LMX adapter: number.lm2:16074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16074)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_50ad8168b6ceb3ba).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\max_int`](../../docs/core_catalog/bindings/number.lm2#L15846)
+- [`number\real\max_int`](../../docs/core_catalog/bindings/number.lm2#L16055)
 
-  **Call shape [`max_int`](../../docs/core_catalog/bindings/number.lm2#L15846):**
+  **Call shape [`max_int`](../../docs/core_catalog/bindings/number.lm2#L16055):**
 
   ```lm2
   number\real\libbf\max_int(input_a input_b)
   ```
 
-  **Implementation in header:** [cutils.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-61)
+  **Implementation in header:** [cutils.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-61) · [LMX adapter: number.lm2:16048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16048)
 
-  Source: [cutils.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L61)
+  Source: [cutils.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-61) · [LMX adapter: number.lm2:16048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16048)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e2197016912d4fff).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\min_int`](../../docs/core_catalog/bindings/number.lm2#L15852)
+- [`number\real\min_int`](../../docs/core_catalog/bindings/number.lm2#L16061)
 
-  **Call shape [`min_int`](../../docs/core_catalog/bindings/number.lm2#L15852):**
+  **Call shape [`min_int`](../../docs/core_catalog/bindings/number.lm2#L16061):**
 
   ```lm2
   number\real\libbf\min_int(input_a input_b)
   ```
 
-  **Implementation in header:** [cutils.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-69)
+  **Implementation in header:** [cutils.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-69) · [LMX adapter: number.lm2:16048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16048)
 
-  Source: [cutils.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L69)
+  Source: [cutils.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-69) · [LMX adapter: number.lm2:16048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16048)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5b4d32ac5267f622).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\mpf_cmp`](../../docs/core_catalog/bindings/number.lm2#L18130)
+- [`number\real\mpf_cmp`](../../docs/core_catalog/bindings/number.lm2#L18349)
 
   compares
 
-  **Call shape [`mpf_cmp`](../../docs/core_catalog/bindings/number.lm2#L18130):**
+  **Call shape [`mpf_cmp`](../../docs/core_catalog/bindings/number.lm2#L18349):**
 
   ```lm2
   number\real\libtomfloat\mpf_cmp(input_a input_b)
@@ -2042,17 +2042,17 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [mpf_cmp.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cmp.c&lang=en#line-15)
 
-  Source: [mpf_cmp.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_cmp.c#L1) · [tomfloat.h:80](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L80)
+  Source: [mpf_cmp.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cmp.c&lang=en#line-1) · [tomfloat.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-80) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_48095c3c0ba9665c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_cmp](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L81)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:81 (libtomfloat: mpf_cmp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-81) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
-- [`number\real\mpf_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L17927)
+- [`number\real\mpf_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L18146)
 
   LibTomFloat, multiple-precision floating-point library
 
-  **Call shape [`mpf_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L17927):**
+  **Call shape [`mpf_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L18146):**
 
   ```lm2
   number\real\libtomfloat\mpf_cmp_d(input_a input_b input_res)
@@ -2075,11 +2075,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   **C implementation:** [mpf_cmp_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cmp_d.c&lang=en#line-15)
 
-  Source: [mpf_cmp_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_cmp_d.c#L1) · [tomfloat.h:82](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L82)
+  Source: [mpf_cmp_d.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cmp_d.c&lang=en#line-1) · [tomfloat.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-82) · [LMX adapter: number.lm2:18136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18136)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2f9408b56a46ad38).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_cmp_d](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L82)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:82 (libtomfloat: mpf_cmp_d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-82) · [LMX adapter: number.lm2:18136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18136)
 
 <a id="example-capi_da0b7b16007e4fd2"></a>
 ### LMX example · `bf_cmp`
@@ -2088,8 +2088,8 @@ Create two values in the same LibBF context and set them to 2 and 3. Are they in
 
 ```lm2
 AscendingPair:
-    @number\real\libbf\const_bf_t: first
-    @number\real\libbf\const_bf_t: second
+    const: @number\real\libbf\bf_t: first
+    const: @number\real\libbf\bf_t: second
     return: int
     run:
         int: order number\real\libbf\cmp(first second)
@@ -2142,9 +2142,9 @@ The negative result −1 places the first number before the second in ascending 
 | `op1`, `op2`, `op1_size`, `op2_size`, `n`, `carry` | For limb-array integers: input arrays and lengths in `limb_t` elements; `mp_add` reads `n` limbs from each array and the input `carry`. |
 | `res`, `result`, `tab`, `tabr`, `taba` | `res`/`result` receive the sum/product; `mp_add_ui` modifies `tab`. `mp_recip` reads `n` limbs from `taba` and writes `n+1` limbs to `tabr`. |
 
-- [`number\real\add`](../../docs/core_catalog/bindings/number.lm2#L16573)
+- [`number\real\add`](../../docs/core_catalog/bindings/number.lm2#L16788)
 
-  **Call shape [`bf_add`](../../docs/core_catalog/bindings/number.lm2#L16573):**
+  **Call shape [`bf_add`](../../docs/core_catalog/bindings/number.lm2#L16788):**
 
   ```lm2
   number\real\libbf\add(input_r input_a input_b input_prec input_flags)
@@ -2152,7 +2152,7 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:2225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2225)
 
-  Source: [libbf.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L282)
+  Source: [libbf.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-282) · [LMX adapter: number.lm2:16775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16775)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_40fbf3b4bdad0bea).
 
@@ -2198,9 +2198,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_retain_tiny_increment.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_retain_tiny_increment.lm3&lang=en&ref=main#line-1)
 
-- [`number\real\add_si`](../../docs/core_catalog/bindings/number.lm2#L16414)
+- [`number\real\add_si`](../../docs/core_catalog/bindings/number.lm2#L16629)
 
-  **Call shape [`bf_add_si`](../../docs/core_catalog/bindings/number.lm2#L16414):**
+  **Call shape [`bf_add_si`](../../docs/core_catalog/bindings/number.lm2#L16629):**
 
   ```lm2
   number\real\libbf\add_si(input_r input_a input_b1 input_prec input_flags)
@@ -2208,15 +2208,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:2267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2267)
 
-  Source: [libbf.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L284)
+  Source: [libbf.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-284) · [LMX adapter: number.lm2:16616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16616)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_11151dd089183532).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\div`](../../docs/core_catalog/bindings/number.lm2#L16582)
+- [`number\real\div`](../../docs/core_catalog/bindings/number.lm2#L16797)
 
-  **Call shape [`bf_div`](../../docs/core_catalog/bindings/number.lm2#L16582):**
+  **Call shape [`bf_div`](../../docs/core_catalog/bindings/number.lm2#L16797):**
 
   ```lm2
   number\real\libbf\div(input_r input_a input_b input_prec input_flags)
@@ -2224,17 +2224,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:2237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2237)
 
-  Source: [libbf.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L290)
+  Source: [libbf.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-290) · [LMX adapter: number.lm2:16775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16775)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b8f10be2d77b158a).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\divrem`](../../docs/core_catalog/bindings/number.lm2#L16373)
+- [`number\real\divrem`](../../docs/core_catalog/bindings/number.lm2#L16588)
 
   division and remainder.
 
-  **Call shape [`bf_divrem`](../../docs/core_catalog/bindings/number.lm2#L16373):**
+  **Call shape [`bf_divrem`](../../docs/core_catalog/bindings/number.lm2#L16588):**
 
   ```lm2
   number\real\libbf\divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -2253,15 +2253,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:1751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-1751)
 
-  Source: [libbf.c:1743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1743) · [libbf.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L292)
+  Source: [libbf.c:1743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-1743) · [libbf.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-292) · [LMX adapter: number.lm2:16570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16570)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_1035c68376448cbb).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\mul`](../../docs/core_catalog/bindings/number.lm2#L16591)
+- [`number\real\mul`](../../docs/core_catalog/bindings/number.lm2#L16806)
 
-  **Call shape [`bf_mul`](../../docs/core_catalog/bindings/number.lm2#L16591):**
+  **Call shape [`bf_mul`](../../docs/core_catalog/bindings/number.lm2#L16806):**
 
   ```lm2
   number\real\libbf\mul(input_r input_a input_b input_prec input_flags)
@@ -2269,17 +2269,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:1541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-1541)
 
-  Source: [libbf.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L285)
+  Source: [libbf.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-285) · [LMX adapter: number.lm2:16775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16775)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b8b79c72bfa05c6e).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\mul_2exp`](../../docs/core_catalog/bindings/number.lm2#L16730)
+- [`number\real\mul_2exp`](../../docs/core_catalog/bindings/number.lm2#L16946)
 
   multiply 'r' by 2^e
 
-  **Call shape [`bf_mul_2exp`](../../docs/core_catalog/bindings/number.lm2#L16730):**
+  **Call shape [`bf_mul_2exp`](../../docs/core_catalog/bindings/number.lm2#L16946):**
 
   ```lm2
   number\real\libbf\mul_2exp(input_r input_e input_prec input_flags)
@@ -2287,17 +2287,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:1625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-1625)
 
-  Source: [libbf.c:1624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1624) · [libbf.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L289)
+  Source: [libbf.c:1624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-1624) · [libbf.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-289) · [LMX adapter: number.lm2:16934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16934)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_30083e3c852a611f).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\mul_log2_radix`](../../docs/core_catalog/bindings/number.lm2#L17311)
+- [`number\real\mul_log2_radix`](../../docs/core_catalog/bindings/number.lm2#L17530)
 
   compute floor(a*b) or ceil(a*b) with b = log2(radix) or b=1/log2(radix). For is_inv = 0, strict accuracy is not guaranteed when radix is not a power of two.
 
-  **Call shape [`bf_mul_log2_radix`](../../docs/core_catalog/bindings/number.lm2#L17311):**
+  **Call shape [`bf_mul_log2_radix`](../../docs/core_catalog/bindings/number.lm2#L17530):**
 
   ```lm2
   number\real\libbf\mul_log2_radix(input_a1 input_radix input_is_inv input_is_ceil1)
@@ -2305,17 +2305,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:3334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-3334)
 
-  Source: [libbf.c:3331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L3331) · [libbf.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L388)
+  Source: [libbf.c:3331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-3331) · [libbf.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-388) · [LMX adapter: number.lm2:17517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17517)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_20ae7197e6d55e04).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\mul_pow_radix`](../../docs/core_catalog/bindings/number.lm2#L16524)
+- [`number\real\mul_pow_radix`](../../docs/core_catalog/bindings/number.lm2#L16739)
 
   compute and round T * radix^expn.
 
-  **Call shape [`bf_mul_pow_radix`](../../docs/core_catalog/bindings/number.lm2#L16524):**
+  **Call shape [`bf_mul_pow_radix`](../../docs/core_catalog/bindings/number.lm2#L16739):**
 
   ```lm2
   number\real\libbf\mul_pow_radix(input_r input_T input_radix input_expn input_prec input_flags)
@@ -2323,15 +2323,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:2775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2775)
 
-  Source: [libbf.c:2774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2774) · [libbf.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L325)
+  Source: [libbf.c:2774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2774) · [libbf.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-325) · [LMX adapter: number.lm2:16723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16723)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f8d9dbe3a5deb830).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\mul_si`](../../docs/core_catalog/bindings/number.lm2#L16423)
+- [`number\real\mul_si`](../../docs/core_catalog/bindings/number.lm2#L16638)
 
-  **Call shape [`bf_mul_si`](../../docs/core_catalog/bindings/number.lm2#L16423):**
+  **Call shape [`bf_mul_si`](../../docs/core_catalog/bindings/number.lm2#L16638):**
 
   ```lm2
   number\real\libbf\mul_si(input_r input_a input_b1 input_prec input_flags)
@@ -2339,15 +2339,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:2255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2255)
 
-  Source: [libbf.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L287)
+  Source: [libbf.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-287) · [LMX adapter: number.lm2:16616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16616)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_1c0a505e70244aa1).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\mul_ui`](../../docs/core_catalog/bindings/number.lm2#L16673)
+- [`number\real\mul_ui`](../../docs/core_catalog/bindings/number.lm2#L16888)
 
-  **Call shape [`bf_mul_ui`](../../docs/core_catalog/bindings/number.lm2#L16673):**
+  **Call shape [`bf_mul_ui`](../../docs/core_catalog/bindings/number.lm2#L16888):**
 
   ```lm2
   number\real\libbf\mul_ui(input_r input_a input_b1 input_prec input_flags)
@@ -2355,31 +2355,31 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:2243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2243)
 
-  Source: [libbf.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L286)
+  Source: [libbf.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-286) · [LMX adapter: number.lm2:16875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16875)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_692e7d836ebc10c9).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\neg`](../../docs/core_catalog/bindings/number.lm2#L17363)
+- [`number\real\neg`](../../docs/core_catalog/bindings/number.lm2#L17582)
 
-  **Call shape [`bf_neg`](../../docs/core_catalog/bindings/number.lm2#L17363):**
+  **Call shape [`bf_neg`](../../docs/core_catalog/bindings/number.lm2#L17582):**
 
   ```lm2
   number\real\libbf\neg(input_r)
   ```
 
-  **Implementation in header:** [libbf.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-229)
+  **Implementation in header:** [libbf.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-229) · [LMX adapter: number.lm2:17573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17573)
 
-  Source: [libbf.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L229)
+  Source: [libbf.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-229) · [LMX adapter: number.lm2:17573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17573)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_3757aac35f030522).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\rem`](../../docs/core_catalog/bindings/number.lm2#L16655)
+- [`number\real\rem`](../../docs/core_catalog/bindings/number.lm2#L16870)
 
-  **Call shape [`bf_rem`](../../docs/core_catalog/bindings/number.lm2#L16655):**
+  **Call shape [`bf_rem`](../../docs/core_catalog/bindings/number.lm2#L16870):**
 
   ```lm2
   number\real\libbf\rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -2387,15 +2387,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:1845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-1845)
 
-  Source: [libbf.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L294)
+  Source: [libbf.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-294) · [LMX adapter: number.lm2:16855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16855)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_2f8afe2a7c6198aa).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\remquo`](../../docs/core_catalog/bindings/number.lm2#L17245)
+- [`number\real\remquo`](../../docs/core_catalog/bindings/number.lm2#L17464)
 
-  **Call shape [`bf_remquo`](../../docs/core_catalog/bindings/number.lm2#L17245):**
+  **Call shape [`bf_remquo`](../../docs/core_catalog/bindings/number.lm2#L17464):**
 
   ```lm2
   number\real\libbf\remquo(input_pq input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -2403,15 +2403,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:1866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-1866)
 
-  Source: [libbf.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L296)
+  Source: [libbf.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-296) · [LMX adapter: number.lm2:17447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17447)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_8a660ec350654cc7).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\sub`](../../docs/core_catalog/bindings/number.lm2#L16600)
+- [`number\real\sub`](../../docs/core_catalog/bindings/number.lm2#L16815)
 
-  **Call shape [`bf_sub`](../../docs/core_catalog/bindings/number.lm2#L16600):**
+  **Call shape [`bf_sub`](../../docs/core_catalog/bindings/number.lm2#L16815):**
 
   ```lm2
   number\real\libbf\sub(input_r input_a input_b input_prec input_flags)
@@ -2419,15 +2419,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:2231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2231)
 
-  Source: [libbf.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L283)
+  Source: [libbf.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-283) · [LMX adapter: number.lm2:16775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16775)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a57b85c5788a183e).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\mp_add`](../../docs/core_catalog/bindings/number.lm2#L17188)
+- [`number\real\mp_add`](../../docs/core_catalog/bindings/number.lm2#L17405)
 
-  **Call shape [`mp_add`](../../docs/core_catalog/bindings/number.lm2#L17188):**
+  **Call shape [`mp_add`](../../docs/core_catalog/bindings/number.lm2#L17405):**
 
   ```lm2
   number\real\libbf\mp_add(input_res input_op1 input_op2 input_n input_carry)
@@ -2435,15 +2435,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-1042)
 
-  Source: [libbf.h:393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L393)
+  Source: [libbf.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-393) · [LMX adapter: number.lm2:17392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17392)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_8312182933c41b88).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\mp_add_ui`](../../docs/core_catalog/bindings/number.lm2#L17170)
+- [`number\real\mp_add_ui`](../../docs/core_catalog/bindings/number.lm2#L17387)
 
-  **Call shape [`mp_add_ui`](../../docs/core_catalog/bindings/number.lm2#L17170):**
+  **Call shape [`mp_add_ui`](../../docs/core_catalog/bindings/number.lm2#L17387):**
 
   ```lm2
   number\real\libbf\mp_add_ui(input_tab input_b input_n)
@@ -2451,17 +2451,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-1060)
 
-  Source: [libbf.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L395)
+  Source: [libbf.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-395) · [LMX adapter: number.lm2:17378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17378)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f6eec8629a9d1111).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\mp_mul`](../../docs/core_catalog/bindings/number.lm2#L16166)
+- [`number\real\mp_mul`](../../docs/core_catalog/bindings/number.lm2#L16379)
 
   XXX: change API so that result can be allocated
 
-  **Call shape [`mp_mul`](../../docs/core_catalog/bindings/number.lm2#L16166):**
+  **Call shape [`mp_mul`](../../docs/core_catalog/bindings/number.lm2#L16379):**
 
   ```lm2
   number\real\libbf\mp_mul(input_s input_result input_op1 input_op1_size input_op2 input_op2_size)
@@ -2469,17 +2469,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:1194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-1194)
 
-  Source: [libbf.c:1193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1193) · [libbf.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L390)
+  Source: [libbf.c:1193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-1193) · [libbf.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-390) · [LMX adapter: number.lm2:16361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16361)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cdfa10d0667a4a68).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\mp_recip`](../../docs/core_catalog/bindings/number.lm2#L16145)
+- [`number\real\mp_recip`](../../docs/core_catalog/bindings/number.lm2#L16356)
 
   compute r=B^(2*n)/a such as a*r < B^(2*n) < a*r + 2 with n >= 1. 'a' has n limbs with a[n-1] >= B/2 and 'r' has n+1 limbs with r[n] = 1.
 
-  **Call shape [`mp_recip`](../../docs/core_catalog/bindings/number.lm2#L16145):**
+  **Call shape [`mp_recip`](../../docs/core_catalog/bindings/number.lm2#L16356):**
 
   ```lm2
   number\real\libbf\mp_recip(input_s input_tabr input_taba input_n)
@@ -2495,17 +2495,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-1367)
 
-  Source: [libbf.c:1362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1362) · [libbf.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L397)
+  Source: [libbf.c:1362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-1362) · [libbf.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-397) · [LMX adapter: number.lm2:16342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16342)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e648f88c0ca0576a).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\mpf_abs`](../../docs/core_catalog/bindings/number.lm2#L18102)
+- [`number\real\mpf_abs`](../../docs/core_catalog/bindings/number.lm2#L18321)
 
   sign operators
 
-  **Call shape [`mpf_abs`](../../docs/core_catalog/bindings/number.lm2#L18102):**
+  **Call shape [`mpf_abs`](../../docs/core_catalog/bindings/number.lm2#L18321):**
 
   ```lm2
   number\real\libtomfloat\mpf_abs(input_a input_b)
@@ -2542,17 +2542,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_abs.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_abs.c&lang=en#line-15)
 
-  Source: [mpf_abs.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_abs.c#L1) · [tomfloat.h:62](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L62)
+  Source: [mpf_abs.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_abs.c&lang=en#line-1) · [tomfloat.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-62) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_87cafad4034d4a0a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_abs](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L63)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:63 (libtomfloat: mpf_abs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-63) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
-- [`number\real\mpf_add`](../../docs/core_catalog/bindings/number.lm2#L18246)
+- [`number\real\mpf_add`](../../docs/core_catalog/bindings/number.lm2#L18465)
 
   c = a + b
 
-  **Call shape [`mpf_add`](../../docs/core_catalog/bindings/number.lm2#L18246):**
+  **Call shape [`mpf_add`](../../docs/core_catalog/bindings/number.lm2#L18465):**
 
   ```lm2
   number\real\libtomfloat\mpf_add(input_a input_b input_c)
@@ -2577,11 +2577,11 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_add.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_add.c&lang=en#line-15)
 
-  Source: [mpf_add.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_add.c#L1) · [tomfloat.h:69](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L69)
+  Source: [mpf_add.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_add.c&lang=en#line-1) · [tomfloat.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-69) · [LMX adapter: number.lm2:18455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18455)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_ffcea5ccf6129986).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_add](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L69)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:69 (libtomfloat: mpf_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-69) · [LMX adapter: number.lm2:18455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18455)
 
   <a id="scenario-more_science_extended_precision_increment"></a>
   **An increment at extended precision**
@@ -2619,11 +2619,11 @@ The negative result −1 places the first number before the second in ascending 
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_extended_precision_increment.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_extended_precision_increment.lm3&lang=en&ref=main#line-1)
 
-- [`number\real\mpf_add_d`](../../docs/core_catalog/bindings/number.lm2#L17942)
+- [`number\real\mpf_add_d`](../../docs/core_catalog/bindings/number.lm2#L18161)
 
   c = a + b
 
-  **Call shape [`mpf_add_d`](../../docs/core_catalog/bindings/number.lm2#L17942):**
+  **Call shape [`mpf_add_d`](../../docs/core_catalog/bindings/number.lm2#L18161):**
 
   ```lm2
   number\real\libtomfloat\mpf_add_d(input_a input_b input_c)
@@ -2648,17 +2648,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_add_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_add_d.c&lang=en#line-15)
 
-  Source: [mpf_add_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_add_d.c#L1) · [tomfloat.h:75](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L75)
+  Source: [mpf_add_d.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_add_d.c&lang=en#line-1) · [tomfloat.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-75) · [LMX adapter: number.lm2:18151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_f44fa6912feb2c9e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_add_d](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L75)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:75 (libtomfloat: mpf_add_d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-75) · [LMX adapter: number.lm2:18151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18151)
 
-- [`number\real\mpf_div`](../../docs/core_catalog/bindings/number.lm2#L18254)
+- [`number\real\mpf_div`](../../docs/core_catalog/bindings/number.lm2#L18473)
 
   c = a / b
 
-  **Call shape [`mpf_div`](../../docs/core_catalog/bindings/number.lm2#L18254):**
+  **Call shape [`mpf_div`](../../docs/core_catalog/bindings/number.lm2#L18473):**
 
   ```lm2
   number\real\libtomfloat\mpf_div(input_a input_b input_c)
@@ -2683,17 +2683,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_div.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div.c&lang=en#line-15)
 
-  Source: [mpf_div.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_div.c#L1) · [tomfloat.h:72](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L72)
+  Source: [mpf_div.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div.c&lang=en#line-1) · [tomfloat.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-72) · [LMX adapter: number.lm2:18455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18455)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_03ccb17d61954630).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_div](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L72)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:72 (libtomfloat: mpf_div)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-72) · [LMX adapter: number.lm2:18455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18455)
 
-- [`number\real\mpf_div_2`](../../docs/core_catalog/bindings/number.lm2#L18144)
+- [`number\real\mpf_div_2`](../../docs/core_catalog/bindings/number.lm2#L18363)
 
   b = a/2
 
-  **Call shape [`mpf_div_2`](../../docs/core_catalog/bindings/number.lm2#L18144):**
+  **Call shape [`mpf_div_2`](../../docs/core_catalog/bindings/number.lm2#L18363):**
 
   ```lm2
   number\real\libtomfloat\mpf_div_2(input_a input_b)
@@ -2718,17 +2718,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_div_2.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div_2.c&lang=en#line-15)
 
-  Source: [mpf_div_2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_div_2.c#L1) · [tomfloat.h:68](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L68)
+  Source: [mpf_div_2.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div_2.c&lang=en#line-1) · [tomfloat.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-68) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_0aa63fe908b6a181).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_div_2](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L68)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:68 (libtomfloat: mpf_div_2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-68) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
-- [`number\real\mpf_div_d`](../../docs/core_catalog/bindings/number.lm2#L17950)
+- [`number\real\mpf_div_d`](../../docs/core_catalog/bindings/number.lm2#L18169)
 
   c = a / b
 
-  **Call shape [`mpf_div_d`](../../docs/core_catalog/bindings/number.lm2#L17950):**
+  **Call shape [`mpf_div_d`](../../docs/core_catalog/bindings/number.lm2#L18169):**
 
   ```lm2
   number\real\libtomfloat\mpf_div_d(input_a input_b input_c)
@@ -2753,17 +2753,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_div_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div_d.c&lang=en#line-15)
 
-  Source: [mpf_div_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_div_d.c#L1) · [tomfloat.h:78](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L78)
+  Source: [mpf_div_d.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div_d.c&lang=en#line-1) · [tomfloat.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-78) · [LMX adapter: number.lm2:18151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2744afd3163b7aa4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_div_d](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L78)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:78 (libtomfloat: mpf_div_d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-78) · [LMX adapter: number.lm2:18151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18151)
 
-- [`number\real\mpf_inv`](../../docs/core_catalog/bindings/number.lm2#L18165)
+- [`number\real\mpf_inv`](../../docs/core_catalog/bindings/number.lm2#L18384)
 
   b = 1/a
 
-  **Call shape [`mpf_inv`](../../docs/core_catalog/bindings/number.lm2#L18165):**
+  **Call shape [`mpf_inv`](../../docs/core_catalog/bindings/number.lm2#L18384):**
 
   ```lm2
   number\real\libtomfloat\mpf_inv(input_a input_b)
@@ -2778,17 +2778,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_inv.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_inv.c&lang=en#line-16)
 
-  Source: [mpf_inv.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_inv.c#L15) · [tomfloat.h:90](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L90)
+  Source: [mpf_inv.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_inv.c&lang=en#line-15) · [tomfloat.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-90) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_19dc811c7ef17da6).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_inv](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L90)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:90 (libtomfloat: mpf_inv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-90) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
-- [`number\real\mpf_mul`](../../docs/core_catalog/bindings/number.lm2#L18262)
+- [`number\real\mpf_mul`](../../docs/core_catalog/bindings/number.lm2#L18481)
 
   c = a * b
 
-  **Call shape [`mpf_mul`](../../docs/core_catalog/bindings/number.lm2#L18262):**
+  **Call shape [`mpf_mul`](../../docs/core_catalog/bindings/number.lm2#L18481):**
 
   ```lm2
   number\real\libtomfloat\mpf_mul(input_a input_b input_c)
@@ -2813,17 +2813,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_mul.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul.c&lang=en#line-15)
 
-  Source: [mpf_mul.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_mul.c#L1) · [tomfloat.h:71](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L71)
+  Source: [mpf_mul.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul.c&lang=en#line-1) · [tomfloat.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-71) · [LMX adapter: number.lm2:18455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18455)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2186c8ebda070eb5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_mul](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L71)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:71 (libtomfloat: mpf_mul)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-71) · [LMX adapter: number.lm2:18455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18455)
 
-- [`number\real\mpf_mul_2`](../../docs/core_catalog/bindings/number.lm2#L18186)
+- [`number\real\mpf_mul_2`](../../docs/core_catalog/bindings/number.lm2#L18405)
 
   basic math
 
-  **Call shape [`mpf_mul_2`](../../docs/core_catalog/bindings/number.lm2#L18186):**
+  **Call shape [`mpf_mul_2`](../../docs/core_catalog/bindings/number.lm2#L18405):**
 
   ```lm2
   number\real\libtomfloat\mpf_mul_2(input_a input_b)
@@ -2848,17 +2848,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_mul_2.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul_2.c&lang=en#line-15)
 
-  Source: [mpf_mul_2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_mul_2.c#L1) · [tomfloat.h:66](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L66)
+  Source: [mpf_mul_2.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul_2.c&lang=en#line-1) · [tomfloat.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-66) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_e6f12c286aebde9a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_mul_2](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L67)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:67 (libtomfloat: mpf_mul_2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-67) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
-- [`number\real\mpf_mul_d`](../../docs/core_catalog/bindings/number.lm2#L17958)
+- [`number\real\mpf_mul_d`](../../docs/core_catalog/bindings/number.lm2#L18177)
 
   c = a * b
 
-  **Call shape [`mpf_mul_d`](../../docs/core_catalog/bindings/number.lm2#L17958):**
+  **Call shape [`mpf_mul_d`](../../docs/core_catalog/bindings/number.lm2#L18177):**
 
   ```lm2
   number\real\libtomfloat\mpf_mul_d(input_a input_b input_c)
@@ -2883,17 +2883,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_mul_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul_d.c&lang=en#line-15)
 
-  Source: [mpf_mul_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_mul_d.c#L1) · [tomfloat.h:77](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L77)
+  Source: [mpf_mul_d.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul_d.c&lang=en#line-1) · [tomfloat.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-77) · [LMX adapter: number.lm2:18151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_e6c67d24cd0d5706).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_mul_d](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L77)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:77 (libtomfloat: mpf_mul_d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-77) · [LMX adapter: number.lm2:18151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18151)
 
-- [`number\real\mpf_neg`](../../docs/core_catalog/bindings/number.lm2#L18193)
+- [`number\real\mpf_neg`](../../docs/core_catalog/bindings/number.lm2#L18412)
 
   negation
 
-  **Call shape [`mpf_neg`](../../docs/core_catalog/bindings/number.lm2#L18193):**
+  **Call shape [`mpf_neg`](../../docs/core_catalog/bindings/number.lm2#L18412):**
 
   ```lm2
   number\real\libtomfloat\mpf_neg(input_a input_b)
@@ -2918,17 +2918,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_neg.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_neg.c&lang=en#line-15)
 
-  Source: [mpf_neg.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_neg.c#L1) · [tomfloat.h:64](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L64)
+  Source: [mpf_neg.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_neg.c&lang=en#line-1) · [tomfloat.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-64) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_9df98605170586f7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_neg](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L64)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:64 (libtomfloat: mpf_neg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-64) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
-- [`number\real\mpf_sqr`](../../docs/core_catalog/bindings/number.lm2#L18207)
+- [`number\real\mpf_sqr`](../../docs/core_catalog/bindings/number.lm2#L18426)
 
   b = a^2
 
-  **Call shape [`mpf_sqr`](../../docs/core_catalog/bindings/number.lm2#L18207):**
+  **Call shape [`mpf_sqr`](../../docs/core_catalog/bindings/number.lm2#L18426):**
 
   ```lm2
   number\real\libtomfloat\mpf_sqr(input_a input_b)
@@ -2953,17 +2953,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_sqr.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sqr.c&lang=en#line-15)
 
-  Source: [mpf_sqr.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sqr.c#L1) · [tomfloat.h:73](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L73)
+  Source: [mpf_sqr.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sqr.c&lang=en#line-1) · [tomfloat.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-73) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_f6f51896f924bded).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_sqr](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L73)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:73 (libtomfloat: mpf_sqr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-73) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
-- [`number\real\mpf_sub`](../../docs/core_catalog/bindings/number.lm2#L18278)
+- [`number\real\mpf_sub`](../../docs/core_catalog/bindings/number.lm2#L18497)
 
   c = a - b
 
-  **Call shape [`mpf_sub`](../../docs/core_catalog/bindings/number.lm2#L18278):**
+  **Call shape [`mpf_sub`](../../docs/core_catalog/bindings/number.lm2#L18497):**
 
   ```lm2
   number\real\libtomfloat\mpf_sub(input_a input_b input_c)
@@ -2988,17 +2988,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_sub.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sub.c&lang=en#line-15)
 
-  Source: [mpf_sub.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sub.c#L1) · [tomfloat.h:70](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L70)
+  Source: [mpf_sub.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sub.c&lang=en#line-1) · [tomfloat.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-70) · [LMX adapter: number.lm2:18455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18455)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_12cbe832d8704371).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_sub](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L70)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:70 (libtomfloat: mpf_sub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-70) · [LMX adapter: number.lm2:18455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18455)
 
-- [`number\real\mpf_sub_d`](../../docs/core_catalog/bindings/number.lm2#L17966)
+- [`number\real\mpf_sub_d`](../../docs/core_catalog/bindings/number.lm2#L18185)
 
   c = a - b
 
-  **Call shape [`mpf_sub_d`](../../docs/core_catalog/bindings/number.lm2#L17966):**
+  **Call shape [`mpf_sub_d`](../../docs/core_catalog/bindings/number.lm2#L18185):**
 
   ```lm2
   number\real\libtomfloat\mpf_sub_d(input_a input_b input_c)
@@ -3023,11 +3023,11 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_sub_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sub_d.c&lang=en#line-15)
 
-  Source: [mpf_sub_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sub_d.c#L1) · [tomfloat.h:76](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L76)
+  Source: [mpf_sub_d.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sub_d.c&lang=en#line-1) · [tomfloat.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-76) · [LMX adapter: number.lm2:18151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_82f606dc7085092e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_sub_d](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L76)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:76 (libtomfloat: mpf_sub_d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-76) · [LMX adapter: number.lm2:18151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18151)
 
 <a id="family-decimal-2"></a>
 ### Decimal values
@@ -3039,9 +3039,9 @@ The negative result −1 places the first number before the second in ascending 
 | `prec` | Result precision in decimal digits. |
 | `flags`, `rnd_mode` | Rounding mode and result-representation limits. |
 
-- [`number\real\bfdec_add`](../../docs/core_catalog/bindings/number.lm2#L16981)
+- [`number\real\bfdec_add`](../../docs/core_catalog/bindings/number.lm2#L17198)
 
-  **Call shape [`bfdec_add`](../../docs/core_catalog/bindings/number.lm2#L16981):**
+  **Call shape [`bfdec_add`](../../docs/core_catalog/bindings/number.lm2#L17198):**
 
   ```lm2
   number\real\libbf\bfdec_add(input_r input_a input_b input_prec input_flags)
@@ -3049,15 +3049,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:6709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-6709)
 
-  Source: [libbf.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L500)
+  Source: [libbf.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-500) · [LMX adapter: number.lm2:17185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b935cc3e8bb22c57).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_add_si`](../../docs/core_catalog/bindings/number.lm2#L16923)
+- [`number\real\bfdec_add_si`](../../docs/core_catalog/bindings/number.lm2#L17140)
 
-  **Call shape [`bfdec_add_si`](../../docs/core_catalog/bindings/number.lm2#L16923):**
+  **Call shape [`bfdec_add_si`](../../docs/core_catalog/bindings/number.lm2#L17140):**
 
   ```lm2
   number\real\libbf\bfdec_add_si(input_r input_a input_b1 input_prec input_flags)
@@ -3065,15 +3065,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:6795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-6795)
 
-  Source: [libbf.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L504)
+  Source: [libbf.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-504) · [LMX adapter: number.lm2:17127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17127)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4f2f6e001edf7d6d).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_div`](../../docs/core_catalog/bindings/number.lm2#L16990)
+- [`number\real\bfdec_div`](../../docs/core_catalog/bindings/number.lm2#L17207)
 
-  **Call shape [`bfdec_div`](../../docs/core_catalog/bindings/number.lm2#L16990):**
+  **Call shape [`bfdec_div`](../../docs/core_catalog/bindings/number.lm2#L17207):**
 
   ```lm2
   number\real\libbf\bfdec_div(input_r input_a input_b input_prec input_flags)
@@ -3081,17 +3081,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:6901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-6901)
 
-  Source: [libbf.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L510)
+  Source: [libbf.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-510) · [LMX adapter: number.lm2:17185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_6dd19e96cf628012).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_divrem`](../../docs/core_catalog/bindings/number.lm2#L16866)
+- [`number\real\bfdec_divrem`](../../docs/core_catalog/bindings/number.lm2#L17083)
 
   division and remainder.
 
-  **Call shape [`bfdec_divrem`](../../docs/core_catalog/bindings/number.lm2#L16866):**
+  **Call shape [`bfdec_divrem`](../../docs/core_catalog/bindings/number.lm2#L17083):**
 
   ```lm2
   number\real\libbf\bfdec_divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -3110,15 +3110,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:6931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-6931)
 
-  Source: [libbf.c:6923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L6923) · [libbf.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L512)
+  Source: [libbf.c:6923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-6923) · [libbf.h:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-512) · [LMX adapter: number.lm2:17065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17065)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_edd2de0aa5e8c2c8).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_mul`](../../docs/core_catalog/bindings/number.lm2#L16999)
+- [`number\real\bfdec_mul`](../../docs/core_catalog/bindings/number.lm2#L17216)
 
-  **Call shape [`bfdec_mul`](../../docs/core_catalog/bindings/number.lm2#L16999):**
+  **Call shape [`bfdec_mul`](../../docs/core_catalog/bindings/number.lm2#L17216):**
 
   ```lm2
   number\real\libbf\bfdec_mul(input_r input_a input_b input_prec input_flags)
@@ -3126,15 +3126,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:6723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-6723)
 
-  Source: [libbf.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L506)
+  Source: [libbf.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-506) · [LMX adapter: number.lm2:17185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f0bdfa54c8acb96c).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_mul_si`](../../docs/core_catalog/bindings/number.lm2#L16932)
+- [`number\real\bfdec_mul_si`](../../docs/core_catalog/bindings/number.lm2#L17149)
 
-  **Call shape [`bfdec_mul_si`](../../docs/core_catalog/bindings/number.lm2#L16932):**
+  **Call shape [`bfdec_mul_si`](../../docs/core_catalog/bindings/number.lm2#L17149):**
 
   ```lm2
   number\real\libbf\bfdec_mul_si(input_r input_a input_b1 input_prec input_flags)
@@ -3142,15 +3142,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:6783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-6783)
 
-  Source: [libbf.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L508)
+  Source: [libbf.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-508) · [LMX adapter: number.lm2:17127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17127)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_8d9f06075530acf5).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_neg`](../../docs/core_catalog/bindings/number.lm2#L17393)
+- [`number\real\bfdec_neg`](../../docs/core_catalog/bindings/number.lm2#L17612)
 
-  **Call shape [`bfdec_neg`](../../docs/core_catalog/bindings/number.lm2#L17393):**
+  **Call shape [`bfdec_neg`](../../docs/core_catalog/bindings/number.lm2#L17612):**
 
   ```lm2
   number\real\libbf\bfdec_neg(input_r)
@@ -3169,17 +3169,17 @@ The negative result −1 places the first number before the second in ascending 
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-  **Implementation in header:** [libbf.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-427)
+  **Implementation in header:** [libbf.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-427) · [LMX adapter: number.lm2:17603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17603)
 
-  Source: [libbf.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L427)
+  Source: [libbf.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-427) · [LMX adapter: number.lm2:17603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17603)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_ec0d3338f87c168e).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_rem`](../../docs/core_catalog/bindings/number.lm2#L17028)
+- [`number\real\bfdec_rem`](../../docs/core_catalog/bindings/number.lm2#L17245)
 
-  **Call shape [`bfdec_rem`](../../docs/core_catalog/bindings/number.lm2#L17028):**
+  **Call shape [`bfdec_rem`](../../docs/core_catalog/bindings/number.lm2#L17245):**
 
   ```lm2
   number\real\libbf\bfdec_rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -3187,15 +3187,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:7036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-7036)
 
-  Source: [libbf.h:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L514)
+  Source: [libbf.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-514) · [LMX adapter: number.lm2:17230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17230)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5db9bb540f23fe41).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_sub`](../../docs/core_catalog/bindings/number.lm2#L17008)
+- [`number\real\bfdec_sub`](../../docs/core_catalog/bindings/number.lm2#L17225)
 
-  **Call shape [`bfdec_sub`](../../docs/core_catalog/bindings/number.lm2#L17008):**
+  **Call shape [`bfdec_sub`](../../docs/core_catalog/bindings/number.lm2#L17225):**
 
   ```lm2
   number\real\libbf\bfdec_sub(input_r input_a input_b input_prec input_flags)
@@ -3203,7 +3203,7 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:6716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-6716)
 
-  Source: [libbf.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L502)
+  Source: [libbf.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-502) · [LMX adapter: number.lm2:17185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4d2a7af96201d181).
 
@@ -3217,11 +3217,11 @@ The negative result −1 places the first number before the second in ascending 
 | `a`, `b` | Input integer values. `clz32`/`clz64` and `ctz32`/`ctz64` take a machine word `a`. |
 | `r` | Destination for the bitwise operation on `a` and `b`. |
 
-- [`number\real\logic_or`](../../docs/core_catalog/bindings/number.lm2#L16547)
+- [`number\real\logic_or`](../../docs/core_catalog/bindings/number.lm2#L16762)
 
   'a' and 'b' must be integers. Return 0 or BF_ST_MEM_ERROR.
 
-  **Call shape [`bf_logic_or`](../../docs/core_catalog/bindings/number.lm2#L16547):**
+  **Call shape [`bf_logic_or`](../../docs/core_catalog/bindings/number.lm2#L16762):**
 
   ```lm2
   number\real\libbf\logic_or(input_r input_a input_b)
@@ -3229,17 +3229,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:2428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2428)
 
-  Source: [libbf.c:2427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2427) · [libbf.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L304)
+  Source: [libbf.c:2427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2427) · [libbf.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-304) · [LMX adapter: number.lm2:16744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16744)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_bb593c1ff96d9cfd).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\logic_and`](../../docs/core_catalog/bindings/number.lm2#L16539)
+- [`number\real\logic_and`](../../docs/core_catalog/bindings/number.lm2#L16754)
 
   'a' and 'b' must be integers. Return 0 or BF_ST_MEM_ERROR.
 
-  **Call shape [`bf_logic_and`](../../docs/core_catalog/bindings/number.lm2#L16539):**
+  **Call shape [`bf_logic_and`](../../docs/core_catalog/bindings/number.lm2#L16754):**
 
   ```lm2
   number\real\libbf\logic_and(input_r input_a input_b)
@@ -3247,17 +3247,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:2440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2440)
 
-  Source: [libbf.c:2439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2439) · [libbf.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L306)
+  Source: [libbf.c:2439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2439) · [libbf.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-306) · [LMX adapter: number.lm2:16744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16744)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_6cba8d131c3a6d77).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\logic_xor`](../../docs/core_catalog/bindings/number.lm2#L16555)
+- [`number\real\logic_xor`](../../docs/core_catalog/bindings/number.lm2#L16770)
 
   'a' and 'b' must be integers. Return 0 or BF_ST_MEM_ERROR.
 
-  **Call shape [`bf_logic_xor`](../../docs/core_catalog/bindings/number.lm2#L16555):**
+  **Call shape [`bf_logic_xor`](../../docs/core_catalog/bindings/number.lm2#L16770):**
 
   ```lm2
   number\real\libbf\logic_xor(input_r input_a input_b)
@@ -3265,17 +3265,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:2434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2434)
 
-  Source: [libbf.c:2433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2433) · [libbf.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L305)
+  Source: [libbf.c:2433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2433) · [libbf.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-305) · [LMX adapter: number.lm2:16744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16744)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a4d27fb2ccb12955).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\clz32`](../../docs/core_catalog/bindings/number.lm2#L17583)
+- [`number\real\clz32`](../../docs/core_catalog/bindings/number.lm2#L17802)
 
   WARNING: undefined if a = 0
 
-  **Call shape [`clz32`](../../docs/core_catalog/bindings/number.lm2#L17583):**
+  **Call shape [`clz32`](../../docs/core_catalog/bindings/number.lm2#L17802):**
 
   ```lm2
   number\real\libbf\clz32(input_a)
@@ -3293,63 +3293,63 @@ The negative result −1 places the first number before the second in ascending 
 
   The binary value 100101 takes six bits.
 
-  **Implementation in header:** [cutils.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-88)
+  **Implementation in header:** [cutils.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-88) · [LMX adapter: number.lm2:17796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17796)
 
-  Source: [cutils.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L87) · [cutils.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L88)
+  Source: [cutils.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-87) · [LMX adapter: number.lm2:17796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17796) · [cutils.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-88) · [LMX adapter: number.lm2:17796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17796)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a78e57fb2a55e230).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\clz64`](../../docs/core_catalog/bindings/number.lm2#L17600)
+- [`number\real\clz64`](../../docs/core_catalog/bindings/number.lm2#L17819)
 
   WARNING: undefined if a = 0
 
-  **Call shape [`clz64`](../../docs/core_catalog/bindings/number.lm2#L17600):**
+  **Call shape [`clz64`](../../docs/core_catalog/bindings/number.lm2#L17819):**
 
   ```lm2
   number\real\libbf\clz64(input_a)
   ```
 
-  **Implementation in header:** [cutils.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-94)
+  **Implementation in header:** [cutils.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-94) · [LMX adapter: number.lm2:17813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17813)
 
-  Source: [cutils.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L93) · [cutils.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L94)
+  Source: [cutils.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-93) · [LMX adapter: number.lm2:17813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17813) · [cutils.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-94) · [LMX adapter: number.lm2:17813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17813)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_94c0b73bb37c7b47).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\ctz32`](../../docs/core_catalog/bindings/number.lm2#L17589)
+- [`number\real\ctz32`](../../docs/core_catalog/bindings/number.lm2#L17808)
 
   WARNING: undefined if a = 0
 
-  **Call shape [`ctz32`](../../docs/core_catalog/bindings/number.lm2#L17589):**
+  **Call shape [`ctz32`](../../docs/core_catalog/bindings/number.lm2#L17808):**
 
   ```lm2
   number\real\libbf\ctz32(input_a)
   ```
 
-  **Implementation in header:** [cutils.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-100)
+  **Implementation in header:** [cutils.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-100) · [LMX adapter: number.lm2:17796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17796)
 
-  Source: [cutils.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L99) · [cutils.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L100)
+  Source: [cutils.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-99) · [LMX adapter: number.lm2:17796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17796) · [cutils.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-100) · [LMX adapter: number.lm2:17796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17796)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_aa932435fa2a5e51).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\ctz64`](../../docs/core_catalog/bindings/number.lm2#L17606)
+- [`number\real\ctz64`](../../docs/core_catalog/bindings/number.lm2#L17825)
 
   WARNING: undefined if a = 0
 
-  **Call shape [`ctz64`](../../docs/core_catalog/bindings/number.lm2#L17606):**
+  **Call shape [`ctz64`](../../docs/core_catalog/bindings/number.lm2#L17825):**
 
   ```lm2
   number\real\libbf\ctz64(input_a)
   ```
 
-  **Implementation in header:** [cutils.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-106)
+  **Implementation in header:** [cutils.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-106) · [LMX adapter: number.lm2:17813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17813)
 
-  Source: [cutils.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L105) · [cutils.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/cutils.h#L106)
+  Source: [cutils.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-105) · [LMX adapter: number.lm2:17813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17813) · [cutils.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Fcutils.h&lang=en#line-106) · [LMX adapter: number.lm2:17813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17813)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_94c5bffbfa030b78).
 
@@ -3365,11 +3365,11 @@ The negative result −1 places the first number before the second in ascending 
 | `flags`, `rnd_mode` | Rounding mode and result-representation limits. |
 | `k` | In `bf_can_round`, specifies the known approximation-error bound: `\|exact − a\| ≤ 2^(EXP(a)−k)`. |
 
-- [`number\real\can_round`](../../docs/core_catalog/bindings/number.lm2#L17098)
+- [`number\real\can_round`](../../docs/core_catalog/bindings/number.lm2#L17315)
 
   XXX: check the case where the exponent would be incremented by the rounding
 
-  **Call shape [`bf_can_round`](../../docs/core_catalog/bindings/number.lm2#L17098):**
+  **Call shape [`bf_can_round`](../../docs/core_catalog/bindings/number.lm2#L17315):**
 
   ```lm2
   number\real\libbf\can_round(input_a input_prec input_rnd_mode input_k)
@@ -3377,17 +3377,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-649)
 
-  Source: [libbf.c:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L647) · [libbf.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L387)
+  Source: [libbf.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-647) · [libbf.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-387) · [LMX adapter: number.lm2:17303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17303)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_1f94194f44ff425d).
 
   **Further reading:** [DevDocs: round (related C operation)](https://devdocs.io/c/numeric/math/round) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L16320)
+- [`number\real\normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L16535)
 
   'r' must be a finite number.
 
-  **Call shape [`bf_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L16320):**
+  **Call shape [`bf_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L16535):**
 
   ```lm2
   number\real\libbf\normalize_and_round(input_r input_prec1 input_flags)
@@ -3395,17 +3395,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-610)
 
-  Source: [libbf.c:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L609) · [libbf.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L386)
+  Source: [libbf.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-609) · [libbf.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-386) · [LMX adapter: number.lm2:16525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16525)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_af2ec6c129d47d06).
 
   **Further reading:** [DevDocs: round (related C operation)](https://devdocs.io/c/numeric/math/round) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\rint`](../../docs/core_catalog/bindings/number.lm2#L16258)
+- [`number\real\rint`](../../docs/core_catalog/bindings/number.lm2#L16473)
 
   round to integer with infinite precision
 
-  **Call shape [`bf_rint`](../../docs/core_catalog/bindings/number.lm2#L16258):**
+  **Call shape [`bf_rint`](../../docs/core_catalog/bindings/number.lm2#L16473):**
 
   ```lm2
   number\real\libbf\rint(input_r input_rnd_mode)
@@ -3420,17 +3420,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:2318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2318)
 
-  Source: [libbf.c:2317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2317) · [libbf.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L298)
+  Source: [libbf.c:2317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2317) · [libbf.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-298) · [LMX adapter: number.lm2:16465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16465)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_75fbac45f1fa7937).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\round`](../../docs/core_catalog/bindings/number.lm2#L16334)
+- [`number\real\round`](../../docs/core_catalog/bindings/number.lm2#L16549)
 
   Cannot fail with BF_ST_MEM_ERROR.
 
-  **Call shape [`bf_round`](../../docs/core_catalog/bindings/number.lm2#L16334):**
+  **Call shape [`bf_round`](../../docs/core_catalog/bindings/number.lm2#L16549):**
 
   ```lm2
   number\real\libbf\round(input_r input_prec input_flags)
@@ -3438,17 +3438,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-685)
 
-  Source: [libbf.c:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L684) · [libbf.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L300)
+  Source: [libbf.c:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-684) · [libbf.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-300) · [LMX adapter: number.lm2:16539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16539)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_91408160fff3fef6).
 
   **Further reading:** [DevDocs: round (related C operation)](https://devdocs.io/c/numeric/math/round) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L16829)
+- [`number\real\bfdec_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L17046)
 
   'r' must be a finite number. Cannot fail with BF_ST_MEM_ERROR.
 
-  **Call shape [`bfdec_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L16829):**
+  **Call shape [`bfdec_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L17046):**
 
   ```lm2
   number\real\libbf\bfdec_normalize_and_round(input_r input_prec1 input_flags)
@@ -3456,17 +3456,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:6509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-6509)
 
-  Source: [libbf.c:6508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L6508) · [libbf.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L535)
+  Source: [libbf.c:6508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-6508) · [libbf.h:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-535) · [LMX adapter: number.lm2:17036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17036)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_2b573dc88d5868fd).
 
   **Further reading:** [DevDocs: round (related C operation)](https://devdocs.io/c/numeric/math/round) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_rint`](../../docs/core_catalog/bindings/number.lm2#L16790)
+- [`number\real\bfdec_rint`](../../docs/core_catalog/bindings/number.lm2#L17007)
 
   convert to integer (infinite precision)
 
-  **Call shape [`bfdec_rint`](../../docs/core_catalog/bindings/number.lm2#L16790):**
+  **Call shape [`bfdec_rint`](../../docs/core_catalog/bindings/number.lm2#L17007):**
 
   ```lm2
   number\real\libbf\bfdec_rint(input_r input_rnd_mode)
@@ -3474,17 +3474,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:7049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-7049)
 
-  Source: [libbf.c:7048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L7048) · [libbf.h:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L516)
+  Source: [libbf.c:7048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-7048) · [libbf.h:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-516) · [LMX adapter: number.lm2:16999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16999)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a50ce035e8b8625f).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_round`](../../docs/core_catalog/bindings/number.lm2#L16843)
+- [`number\real\bfdec_round`](../../docs/core_catalog/bindings/number.lm2#L17060)
 
   Cannot fail with BF_ST_MEM_ERROR.
 
-  **Call shape [`bfdec_round`](../../docs/core_catalog/bindings/number.lm2#L16843):**
+  **Call shape [`bfdec_round`](../../docs/core_catalog/bindings/number.lm2#L17060):**
 
   ```lm2
   number\real\libbf\bfdec_round(input_r input_prec input_flags)
@@ -3492,17 +3492,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:6501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-6501)
 
-  Source: [libbf.c:6500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L6500) · [libbf.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L518)
+  Source: [libbf.c:6500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-6500) · [libbf.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-518) · [LMX adapter: number.lm2:17050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17050)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4e67051435674471).
 
   **Further reading:** [DevDocs: round (related C operation)](https://devdocs.io/c/numeric/math/round) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\mpf_normalize`](../../docs/core_catalog/bindings/number.lm2#L18081)
+- [`number\real\mpf_normalize`](../../docs/core_catalog/bindings/number.lm2#L18300)
 
   maintainers/misc
 
-  **Call shape [`mpf_normalize`](../../docs/core_catalog/bindings/number.lm2#L18081):**
+  **Call shape [`mpf_normalize`](../../docs/core_catalog/bindings/number.lm2#L18300):**
 
   ```lm2
   number\real\libtomfloat\mpf_normalize(input_a)
@@ -3539,17 +3539,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_normalize.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_normalize.c&lang=en#line-15)
 
-  Source: [mpf_normalize.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_normalize.c#L1) · [tomfloat.h:37](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L37)
+  Source: [mpf_normalize.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_normalize.c&lang=en#line-1) · [tomfloat.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-37) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_84d532432567cdf5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_normalize](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L38)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:38 (libtomfloat: mpf_normalize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-38) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
-- [`number\real\mpf_normalize_to`](../../docs/core_catalog/bindings/number.lm2#L17881)
+- [`number\real\mpf_normalize_to`](../../docs/core_catalog/bindings/number.lm2#L18100)
 
   LibTomFloat, multiple-precision floating-point library
 
-  **Call shape [`mpf_normalize_to`](../../docs/core_catalog/bindings/number.lm2#L17881):**
+  **Call shape [`mpf_normalize_to`](../../docs/core_catalog/bindings/number.lm2#L18100):**
 
   ```lm2
   number\real\libtomfloat\mpf_normalize_to(input_a input_radix)
@@ -3572,11 +3572,11 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_normalize_to.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_normalize_to.c&lang=en#line-15)
 
-  Source: [mpf_normalize_to.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_normalize_to.c#L1) · [tomfloat.h:39](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L39)
+  Source: [mpf_normalize_to.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_normalize_to.c&lang=en#line-1) · [tomfloat.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-39) · [LMX adapter: number.lm2:18085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18085)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_936f2bedaf895c87).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_normalize_to](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L39)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:39 (libtomfloat: mpf_normalize_to)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-39) · [LMX adapter: number.lm2:18085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18085)
 
 <a id="purpose-trigonometry"></a>
 ## Trigonometric functions
@@ -3587,9 +3587,9 @@ The negative result −1 places the first number before the second in ascending 
 | `r`, `b` | Destination: `r` in libbf, `b` in LibTomFloat. |
 | `prec`, `flags` | libbf bit precision, rounding mode and representation limits. |
 
-- [`number\real\acos`](../../docs/core_catalog/bindings/number.lm2#L16439)
+- [`number\real\acos`](../../docs/core_catalog/bindings/number.lm2#L16654)
 
-  **Call shape [`bf_acos`](../../docs/core_catalog/bindings/number.lm2#L16439):**
+  **Call shape [`bf_acos`](../../docs/core_catalog/bindings/number.lm2#L16654):**
 
   ```lm2
   number\real\libbf\acos(input_r input_a input_prec input_flags)
@@ -3597,15 +3597,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:5298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-5298)
 
-  Source: [libbf.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L414)
+  Source: [libbf.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-414) · [LMX adapter: number.lm2:16643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16643)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d2d973366e726240).
 
   **Further reading:** [DevDocs: acos (related C operation)](https://devdocs.io/c/numeric/math/acos) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\asin`](../../docs/core_catalog/bindings/number.lm2#L16447)
+- [`number\real\asin`](../../docs/core_catalog/bindings/number.lm2#L16662)
 
-  **Call shape [`bf_asin`](../../docs/core_catalog/bindings/number.lm2#L16447):**
+  **Call shape [`bf_asin`](../../docs/core_catalog/bindings/number.lm2#L16662):**
 
   ```lm2
   number\real\libbf\asin(input_r input_a input_prec input_flags)
@@ -3613,15 +3613,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:5257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-5257)
 
-  Source: [libbf.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L413)
+  Source: [libbf.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-413) · [LMX adapter: number.lm2:16643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16643)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4f5d4530d6164277).
 
   **Further reading:** [DevDocs: asin (related C operation)](https://devdocs.io/c/numeric/math/asin) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\atan`](../../docs/core_catalog/bindings/number.lm2#L16455)
+- [`number\real\atan`](../../docs/core_catalog/bindings/number.lm2#L16670)
 
-  **Call shape [`bf_atan`](../../docs/core_catalog/bindings/number.lm2#L16455):**
+  **Call shape [`bf_atan`](../../docs/core_catalog/bindings/number.lm2#L16670):**
 
   ```lm2
   number\real\libbf\atan(input_r input_a input_prec input_flags)
@@ -3629,15 +3629,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:5136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-5136)
 
-  Source: [libbf.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L410)
+  Source: [libbf.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-410) · [LMX adapter: number.lm2:16643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16643)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_222a546fd2c86a66).
 
   **Further reading:** [DevDocs: atan (related C operation)](https://devdocs.io/c/numeric/math/atan) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\atan2`](../../docs/core_catalog/bindings/number.lm2#L16635)
+- [`number\real\atan2`](../../docs/core_catalog/bindings/number.lm2#L16850)
 
-  **Call shape [`bf_atan2`](../../docs/core_catalog/bindings/number.lm2#L16635):**
+  **Call shape [`bf_atan2`](../../docs/core_catalog/bindings/number.lm2#L16850):**
 
   ```lm2
   number\real\libbf\atan2(input_r input_y input_x input_prec input_flags)
@@ -3645,15 +3645,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:5220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-5220)
 
-  Source: [libbf.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L411)
+  Source: [libbf.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-411) · [LMX adapter: number.lm2:16837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16837)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_c922f0bed533db98).
 
   **Further reading:** [DevDocs: atan2 (related C operation)](https://devdocs.io/c/numeric/math/atan2) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\cos`](../../docs/core_catalog/bindings/number.lm2#L16463)
+- [`number\real\cos`](../../docs/core_catalog/bindings/number.lm2#L16678)
 
-  **Call shape [`bf_cos`](../../docs/core_catalog/bindings/number.lm2#L16463):**
+  **Call shape [`bf_cos`](../../docs/core_catalog/bindings/number.lm2#L16678):**
 
   ```lm2
   number\real\libbf\cos(input_r input_a input_prec input_flags)
@@ -3661,15 +3661,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:4940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-4940)
 
-  Source: [libbf.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L407)
+  Source: [libbf.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-407) · [LMX adapter: number.lm2:16643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16643)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_2c50a2d45866896e).
 
   **Further reading:** [DevDocs: cos (related C operation)](https://devdocs.io/c/numeric/math/cos) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\sin`](../../docs/core_catalog/bindings/number.lm2#L16487)
+- [`number\real\sin`](../../docs/core_catalog/bindings/number.lm2#L16702)
 
-  **Call shape [`bf_sin`](../../docs/core_catalog/bindings/number.lm2#L16487):**
+  **Call shape [`bf_sin`](../../docs/core_catalog/bindings/number.lm2#L16702):**
 
   ```lm2
   number\real\libbf\sin(input_r input_a input_prec input_flags)
@@ -3677,15 +3677,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:4974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-4974)
 
-  Source: [libbf.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L408)
+  Source: [libbf.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-408) · [LMX adapter: number.lm2:16643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16643)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9bb0678881715dc8).
 
   **Further reading:** [DevDocs: sin (related C operation)](https://devdocs.io/c/numeric/math/sin) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\tan`](../../docs/core_catalog/bindings/number.lm2#L16503)
+- [`number\real\tan`](../../docs/core_catalog/bindings/number.lm2#L16718)
 
-  **Call shape [`bf_tan`](../../docs/core_catalog/bindings/number.lm2#L16503):**
+  **Call shape [`bf_tan`](../../docs/core_catalog/bindings/number.lm2#L16718):**
 
   ```lm2
   number\real\libbf\tan(input_r input_a input_prec input_flags)
@@ -3693,17 +3693,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:5018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-5018)
 
-  Source: [libbf.h:409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L409)
+  Source: [libbf.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-409) · [LMX adapter: number.lm2:16643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16643)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_09b1affb58faf55d).
 
   **Further reading:** [DevDocs: tan (related C operation)](https://devdocs.io/c/numeric/math/tan) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\mpf_acos`](../../docs/core_catalog/bindings/number.lm2#L18109)
+- [`number\real\mpf_acos`](../../docs/core_catalog/bindings/number.lm2#L18328)
 
   b = acos(a)
 
-  **Call shape [`mpf_acos`](../../docs/core_catalog/bindings/number.lm2#L18109):**
+  **Call shape [`mpf_acos`](../../docs/core_catalog/bindings/number.lm2#L18328):**
 
   ```lm2
   number\real\libtomfloat\mpf_acos(input_a input_b)
@@ -3728,17 +3728,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_acos.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_acos.c&lang=en#line-15)
 
-  Source: [mpf_acos.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_acos.c#L1) · [tomfloat.h:97](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L97)
+  Source: [mpf_acos.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_acos.c&lang=en#line-1) · [tomfloat.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-97) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_688b08b1817f98c5).
 
-  **Further reading:** [DevDocs: acos (related C operation)](https://devdocs.io/c/numeric/math/acos) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_acos](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L97)
+  **Further reading:** [DevDocs: acos (related C operation)](https://devdocs.io/c/numeric/math/acos) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:97 (libtomfloat: mpf_acos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-97) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
-- [`number\real\mpf_asin`](../../docs/core_catalog/bindings/number.lm2#L18116)
+- [`number\real\mpf_asin`](../../docs/core_catalog/bindings/number.lm2#L18335)
 
   b = asin(a)
 
-  **Call shape [`mpf_asin`](../../docs/core_catalog/bindings/number.lm2#L18116):**
+  **Call shape [`mpf_asin`](../../docs/core_catalog/bindings/number.lm2#L18335):**
 
   ```lm2
   number\real\libtomfloat\mpf_asin(input_a input_b)
@@ -3763,17 +3763,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_asin.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_asin.c&lang=en#line-15)
 
-  Source: [mpf_asin.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_asin.c#L1) · [tomfloat.h:98](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L98)
+  Source: [mpf_asin.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_asin.c&lang=en#line-1) · [tomfloat.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-98) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_e70f465842658115).
 
-  **Further reading:** [DevDocs: asin (related C operation)](https://devdocs.io/c/numeric/math/asin) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_asin](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L98)
+  **Further reading:** [DevDocs: asin (related C operation)](https://devdocs.io/c/numeric/math/asin) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:98 (libtomfloat: mpf_asin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-98) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
-- [`number\real\mpf_atan`](../../docs/core_catalog/bindings/number.lm2#L18123)
+- [`number\real\mpf_atan`](../../docs/core_catalog/bindings/number.lm2#L18342)
 
   b = atan(a)
 
-  **Call shape [`mpf_atan`](../../docs/core_catalog/bindings/number.lm2#L18123):**
+  **Call shape [`mpf_atan`](../../docs/core_catalog/bindings/number.lm2#L18342):**
 
   ```lm2
   number\real\libtomfloat\mpf_atan(input_a input_b)
@@ -3788,17 +3788,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_atan.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_atan.c&lang=en#line-17)
 
-  Source: [mpf_atan.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_atan.c#L15) · [tomfloat.h:99](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L99)
+  Source: [mpf_atan.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_atan.c&lang=en#line-15) · [tomfloat.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-99) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_fc987d7507330bc2).
 
-  **Further reading:** [DevDocs: atan (related C operation)](https://devdocs.io/c/numeric/math/atan) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_atan](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L99)
+  **Further reading:** [DevDocs: atan (related C operation)](https://devdocs.io/c/numeric/math/atan) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:99 (libtomfloat: mpf_atan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-99) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
-- [`number\real\mpf_cos`](../../docs/core_catalog/bindings/number.lm2#L18137)
+- [`number\real\mpf_cos`](../../docs/core_catalog/bindings/number.lm2#L18356)
 
   Trig
 
-  **Call shape [`mpf_cos`](../../docs/core_catalog/bindings/number.lm2#L18137):**
+  **Call shape [`mpf_cos`](../../docs/core_catalog/bindings/number.lm2#L18356):**
 
   ```lm2
   number\real\libtomfloat\mpf_cos(input_a input_b)
@@ -3825,17 +3825,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_cos.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cos.c&lang=en#line-16)
 
-  Source: [mpf_cos.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_cos.c#L15) · [tomfloat.h:93](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L93)
+  Source: [mpf_cos.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cos.c&lang=en#line-15) · [tomfloat.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-93) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_d5aa6643b3cc0f87).
 
-  **Further reading:** [DevDocs: cos (related C operation)](https://devdocs.io/c/numeric/math/cos) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_cos](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L94)
+  **Further reading:** [DevDocs: cos (related C operation)](https://devdocs.io/c/numeric/math/cos) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:94 (libtomfloat: mpf_cos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-94) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
-- [`number\real\mpf_sin`](../../docs/core_catalog/bindings/number.lm2#L18200)
+- [`number\real\mpf_sin`](../../docs/core_catalog/bindings/number.lm2#L18419)
 
   b = sin(a)
 
-  **Call shape [`mpf_sin`](../../docs/core_catalog/bindings/number.lm2#L18200):**
+  **Call shape [`mpf_sin`](../../docs/core_catalog/bindings/number.lm2#L18419):**
 
   ```lm2
   number\real\libtomfloat\mpf_sin(input_a input_b)
@@ -3850,17 +3850,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_sin.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sin.c&lang=en#line-16)
 
-  Source: [mpf_sin.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sin.c#L15) · [tomfloat.h:95](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L95)
+  Source: [mpf_sin.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sin.c&lang=en#line-15) · [tomfloat.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-95) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_466d7935555a7392).
 
-  **Further reading:** [DevDocs: sin (related C operation)](https://devdocs.io/c/numeric/math/sin) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_sin](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L95)
+  **Further reading:** [DevDocs: sin (related C operation)](https://devdocs.io/c/numeric/math/sin) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:95 (libtomfloat: mpf_sin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-95) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
-- [`number\real\mpf_tan`](../../docs/core_catalog/bindings/number.lm2#L18221)
+- [`number\real\mpf_tan`](../../docs/core_catalog/bindings/number.lm2#L18440)
 
   b = tan(a)
 
-  **Call shape [`mpf_tan`](../../docs/core_catalog/bindings/number.lm2#L18221):**
+  **Call shape [`mpf_tan`](../../docs/core_catalog/bindings/number.lm2#L18440):**
 
   ```lm2
   number\real\libtomfloat\mpf_tan(input_a input_b)
@@ -3875,11 +3875,11 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_tan.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_tan.c&lang=en#line-16)
 
-  Source: [mpf_tan.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_tan.c#L15) · [tomfloat.h:96](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L96)
+  Source: [mpf_tan.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_tan.c&lang=en#line-15) · [tomfloat.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-96) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_d08816e66a905e52).
 
-  **Further reading:** [DevDocs: tan (related C operation)](https://devdocs.io/c/numeric/math/tan) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_tan](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L96)
+  **Further reading:** [DevDocs: tan (related C operation)](https://devdocs.io/c/numeric/math/tan) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:96 (libtomfloat: mpf_tan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-96) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
 <a id="purpose-transcendental"></a>
 ## Powers, roots and special functions
@@ -3891,9 +3891,9 @@ The negative result −1 places the first number before the second in ascending 
 | `prec`, `flags` | Result precision: bits for `bf_*`, decimal digits for `bfdec_*`; `flags` selects rounding and representation limits. |
 | `tabs`, `taba`, `n` | In `mp_sqrtrem`, `taba` holds 2n input limbs; `tabs` receives n root limbs and the low limbs of `taba` receive the remainder. |
 
-- [`number\real\exp`](../../docs/core_catalog/bindings/number.lm2#L16471)
+- [`number\real\exp`](../../docs/core_catalog/bindings/number.lm2#L16686)
 
-  **Call shape [`bf_exp`](../../docs/core_catalog/bindings/number.lm2#L16471):**
+  **Call shape [`bf_exp`](../../docs/core_catalog/bindings/number.lm2#L16686):**
 
   ```lm2
   number\real\libbf\exp(input_r input_a input_prec input_flags)
@@ -3901,15 +3901,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:4397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-4397)
 
-  Source: [libbf.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L403)
+  Source: [libbf.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-403) · [LMX adapter: number.lm2:16643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16643)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9bf952830b155e9c).
 
   **Further reading:** [DevDocs: exp (related C operation)](https://devdocs.io/c/numeric/math/exp) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\log`](../../docs/core_catalog/bindings/number.lm2#L16479)
+- [`number\real\log`](../../docs/core_catalog/bindings/number.lm2#L16694)
 
-  **Call shape [`bf_log`](../../docs/core_catalog/bindings/number.lm2#L16479):**
+  **Call shape [`bf_log`](../../docs/core_catalog/bindings/number.lm2#L16694):**
 
   ```lm2
   number\real\libbf\log(input_r input_a input_prec input_flags)
@@ -3917,17 +3917,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:4527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-4527)
 
-  Source: [libbf.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L404)
+  Source: [libbf.h:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-404) · [LMX adapter: number.lm2:16643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16643)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4d061f477eb79022).
 
   **Further reading:** [DevDocs: log (related C operation)](https://devdocs.io/c/numeric/math/log) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\pow`](../../docs/core_catalog/bindings/number.lm2#L16618)
+- [`number\real\pow`](../../docs/core_catalog/bindings/number.lm2#L16833)
 
   prec = BF_PREC_INF is accepted for x and y integers and y >= 0
 
-  **Call shape [`bf_pow`](../../docs/core_catalog/bindings/number.lm2#L16618):**
+  **Call shape [`bf_pow`](../../docs/core_catalog/bindings/number.lm2#L16833):**
 
   ```lm2
   number\real\libbf\pow(input_r input_x input_y input_prec input_flags)
@@ -3935,15 +3935,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:4653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-4653)
 
-  Source: [libbf.c:4652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L4652) · [libbf.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L406)
+  Source: [libbf.c:4652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-4652) · [libbf.h:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-406) · [LMX adapter: number.lm2:16819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16819)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0182f6ab12e9f336).
 
   **Further reading:** [DevDocs: pow (related C operation)](https://devdocs.io/c/numeric/math/pow) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\sqrt`](../../docs/core_catalog/bindings/number.lm2#L16495)
+- [`number\real\sqrt`](../../docs/core_catalog/bindings/number.lm2#L16710)
 
-  **Call shape [`bf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L16495):**
+  **Call shape [`bf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L16710):**
 
   ```lm2
   number\real\libbf\sqrt(input_r input_a input_prec input_flags)
@@ -3951,17 +3951,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:2145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2145)
 
-  Source: [libbf.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L302)
+  Source: [libbf.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-302) · [LMX adapter: number.lm2:16643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16643)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_44c211ab62339d27).
 
   **Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16350)
+- [`number\real\sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16565)
 
   Integer square root with remainder. 'a' must be an integer. r = floor(sqrt(a)) and rem = a - r^2. BF_ST_INEXACT is set if the result is inexact. 'rem' can be NULL if the remainder is not needed.
 
-  **Call shape [`bf_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16350):**
+  **Call shape [`bf_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16565):**
 
   ```lm2
   number\real\libbf\sqrtrem(input_r input_rem1 input_a)
@@ -3969,17 +3969,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:2092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2092)
 
-  Source: [libbf.c:2089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2089) · [libbf.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L301)
+  Source: [libbf.c:2089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2089) · [libbf.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-301) · [LMX adapter: number.lm2:16554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16554)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_959def0550091688).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_pow_ui`](../../docs/core_catalog/bindings/number.lm2#L16947)
+- [`number\real\bfdec_pow_ui`](../../docs/core_catalog/bindings/number.lm2#L17164)
 
   power to an integer with infinite precision
 
-  **Call shape [`bfdec_pow_ui`](../../docs/core_catalog/bindings/number.lm2#L16947):**
+  **Call shape [`bfdec_pow_ui`](../../docs/core_catalog/bindings/number.lm2#L17164):**
 
   ```lm2
   number\real\libbf\bfdec_pow_ui(input_r input_a input_b)
@@ -3987,15 +3987,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:7186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-7186)
 
-  Source: [libbf.c:7185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L7185) · [libbf.h:520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L520)
+  Source: [libbf.c:7185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-7185) · [libbf.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-520) · [LMX adapter: number.lm2:17154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17154)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e451b242b811ff66).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_sqrt`](../../docs/core_catalog/bindings/number.lm2#L16963)
+- [`number\real\bfdec_sqrt`](../../docs/core_catalog/bindings/number.lm2#L17180)
 
-  **Call shape [`bfdec_sqrt`](../../docs/core_catalog/bindings/number.lm2#L16963):**
+  **Call shape [`bfdec_sqrt`](../../docs/core_catalog/bindings/number.lm2#L17180):**
 
   ```lm2
   number\real\libbf\bfdec_sqrt(input_r input_a input_prec input_flags)
@@ -4003,17 +4003,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:7054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-7054)
 
-  Source: [libbf.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L517)
+  Source: [libbf.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-517) · [LMX adapter: number.lm2:17169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17169)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a9964ff9e4118428).
 
   **Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\mp_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16183)
+- [`number\real\mp_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16397)
 
   Algorithm from the article "Karatsuba Square Root" by Paul Zimmermann and inspirated from its GMP implementation
 
-  **Call shape [`mp_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16183):**
+  **Call shape [`mp_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16397):**
 
   ```lm2
   number\real\libbf\mp_sqrtrem(input_s input_tabs input_taba input_n)
@@ -4021,17 +4021,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:2069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2069)
 
-  Source: [libbf.c:2067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2067) · [libbf.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L396)
+  Source: [libbf.c:2067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2067) · [libbf.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-396) · [LMX adapter: number.lm2:16384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16384)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f9f1ec93d6bc034e).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\mpf_exp`](../../docs/core_catalog/bindings/number.lm2#L18151)
+- [`number\real\mpf_exp`](../../docs/core_catalog/bindings/number.lm2#L18370)
 
   Algebra
 
-  **Call shape [`mpf_exp`](../../docs/core_catalog/bindings/number.lm2#L18151):**
+  **Call shape [`mpf_exp`](../../docs/core_catalog/bindings/number.lm2#L18370):**
 
   ```lm2
   number\real\libtomfloat\mpf_exp(input_a input_b)
@@ -4046,17 +4046,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_exp.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_exp.c&lang=en#line-17)
 
-  Source: [mpf_exp.c:16](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_exp.c#L16) · [tomfloat.h:85](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L85)
+  Source: [mpf_exp.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_exp.c&lang=en#line-16) · [tomfloat.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-85) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_8cd3d17e7e95bc52).
 
-  **Further reading:** [DevDocs: exp (related C operation)](https://devdocs.io/c/numeric/math/exp) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_exp](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L86)
+  **Further reading:** [DevDocs: exp (related C operation)](https://devdocs.io/c/numeric/math/exp) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:86 (libtomfloat: mpf_exp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-86) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
-- [`number\real\mpf_invsqrt`](../../docs/core_catalog/bindings/number.lm2#L18172)
+- [`number\real\mpf_invsqrt`](../../docs/core_catalog/bindings/number.lm2#L18391)
 
   b = 1/sqrt(a)
 
-  **Call shape [`mpf_invsqrt`](../../docs/core_catalog/bindings/number.lm2#L18172):**
+  **Call shape [`mpf_invsqrt`](../../docs/core_catalog/bindings/number.lm2#L18391):**
 
   ```lm2
   number\real\libtomfloat\mpf_invsqrt(input_a input_b)
@@ -4071,17 +4071,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_invsqrt.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_invsqrt.c&lang=en#line-16)
 
-  Source: [mpf_invsqrt.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_invsqrt.c#L15) · [tomfloat.h:89](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L89)
+  Source: [mpf_invsqrt.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_invsqrt.c&lang=en#line-15) · [tomfloat.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-89) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_afce5d2174c7764a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_invsqrt](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L89)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:89 (libtomfloat: mpf_invsqrt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-89) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
-- [`number\real\mpf_ln`](../../docs/core_catalog/bindings/number.lm2#L18179)
+- [`number\real\mpf_ln`](../../docs/core_catalog/bindings/number.lm2#L18398)
 
   b = ln a
 
-  **Call shape [`mpf_ln`](../../docs/core_catalog/bindings/number.lm2#L18179):**
+  **Call shape [`mpf_ln`](../../docs/core_catalog/bindings/number.lm2#L18398):**
 
   ```lm2
   number\real\libtomfloat\mpf_ln(input_a input_b)
@@ -4110,17 +4110,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_ln.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_ln.c&lang=en#line-22)
 
-  Source: [mpf_ln.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_ln.c#L15) · [tomfloat.h:88](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L88)
+  Source: [mpf_ln.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_ln.c&lang=en#line-15) · [tomfloat.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-88) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_69c7250e3bd01b34).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_ln](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L88)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:88 (libtomfloat: mpf_ln)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-88) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
-- [`number\real\mpf_pow`](../../docs/core_catalog/bindings/number.lm2#L18270)
+- [`number\real\mpf_pow`](../../docs/core_catalog/bindings/number.lm2#L18489)
 
   c = a^b
 
-  **Call shape [`mpf_pow`](../../docs/core_catalog/bindings/number.lm2#L18270):**
+  **Call shape [`mpf_pow`](../../docs/core_catalog/bindings/number.lm2#L18489):**
 
   ```lm2
   number\real\libtomfloat\mpf_pow(input_a input_b input_c)
@@ -4135,17 +4135,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_pow.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_pow.c&lang=en#line-16)
 
-  Source: [mpf_pow.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_pow.c#L15) · [tomfloat.h:87](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L87)
+  Source: [mpf_pow.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_pow.c&lang=en#line-15) · [tomfloat.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-87) · [LMX adapter: number.lm2:18455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18455)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_b586c0bbce1f11e6).
 
-  **Further reading:** [DevDocs: pow (related C operation)](https://devdocs.io/c/numeric/math/pow) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_pow](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L87)
+  **Further reading:** [DevDocs: pow (related C operation)](https://devdocs.io/c/numeric/math/pow) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:87 (libtomfloat: mpf_pow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-87) · [LMX adapter: number.lm2:18455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18455)
 
-- [`number\real\mpf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L18214)
+- [`number\real\mpf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L18433)
 
   b = sqrt(a)
 
-  **Call shape [`mpf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L18214):**
+  **Call shape [`mpf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L18433):**
 
   ```lm2
   number\real\libtomfloat\mpf_sqrt(input_a input_b)
@@ -4160,11 +4160,11 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_sqrt.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sqrt.c&lang=en#line-16)
 
-  Source: [mpf_sqrt.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sqrt.c#L15) · [tomfloat.h:91](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L91)
+  Source: [mpf_sqrt.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sqrt.c&lang=en#line-15) · [tomfloat.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-91) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_82518e7ce3f7f104).
 
-  **Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_sqrt](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L91)
+  **Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:91 (libtomfloat: mpf_sqrt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-91) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
 <a id="purpose-context"></a>
 ## Contexts, memory and diagnostics
@@ -4176,11 +4176,11 @@ The negative result −1 places the first number before the second in ascending 
 | `radix`, `len`, `size`, `ptr` | In LibTomFloat, `radix` is mantissa precision in bits; `len`/`size` and `ptr` control storage. |
 | `realloc_func`, `realloc_opaque` | Context reallocation function and its user data. |
 
-- [`number\real\clear_cache`](../../docs/core_catalog/bindings/number.lm2#L17344)
+- [`number\real\clear_cache`](../../docs/core_catalog/bindings/number.lm2#L17563)
 
   free memory allocated for the bf cache data
 
-  **Call shape [`bf_clear_cache`](../../docs/core_catalog/bindings/number.lm2#L17344):**
+  **Call shape [`bf_clear_cache`](../../docs/core_catalog/bindings/number.lm2#L17563):**
 
   ```lm2
   number\real\libbf\clear_cache(input_s)
@@ -4188,15 +4188,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:4203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-4203)
 
-  Source: [libbf.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L197) · [libbf.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L198)
+  Source: [libbf.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-197) · [LMX adapter: number.lm2:17558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17558) · [libbf.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-198) · [LMX adapter: number.lm2:17558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17558)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_47bbd9dc90a56774).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\context_end`](../../docs/core_catalog/bindings/number.lm2#L17349)
+- [`number\real\context_end`](../../docs/core_catalog/bindings/number.lm2#L17568)
 
-  **Call shape [`bf_context_end`](../../docs/core_catalog/bindings/number.lm2#L17349):**
+  **Call shape [`bf_context_end`](../../docs/core_catalog/bindings/number.lm2#L17568):**
 
   ```lm2
   number\real\libbf\context_end(input_s)
@@ -4204,15 +4204,15 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-197)
 
-  Source: [libbf.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L196)
+  Source: [libbf.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-196) · [LMX adapter: number.lm2:17558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17558)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4ed51b1f7bfdc6a8).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\context_init`](../../docs/core_catalog/bindings/number.lm2#L16104)
+- [`number\real\context_init`](../../docs/core_catalog/bindings/number.lm2#L16314)
 
-  **Call shape [`bf_context_init`](../../docs/core_catalog/bindings/number.lm2#L16104):**
+  **Call shape [`bf_context_init`](../../docs/core_catalog/bindings/number.lm2#L16314):**
 
   ```lm2
   number\real\libbf\context_init(input_s input_realloc_func input_realloc_opaque)
@@ -4220,47 +4220,47 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-189)
 
-  Source: [libbf.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L194)
+  Source: [libbf.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-194) · [LMX adapter: number.lm2:16305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16305)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_6ff60e60e0353b1c).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\delete`](../../docs/core_catalog/bindings/number.lm2#L17358)
+- [`number\real\delete`](../../docs/core_catalog/bindings/number.lm2#L17577)
 
-  **Call shape [`bf_delete`](../../docs/core_catalog/bindings/number.lm2#L17358):**
+  **Call shape [`bf_delete`](../../docs/core_catalog/bindings/number.lm2#L17577):**
 
   ```lm2
   number\real\libbf\delete(input_r)
   ```
 
-  **Implementation in header:** [libbf.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-220)
+  **Implementation in header:** [libbf.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-220) · [LMX adapter: number.lm2:17573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17573)
 
-  Source: [libbf.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L220)
+  Source: [libbf.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-220) · [LMX adapter: number.lm2:17573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17573)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_487d280ed8a51e14).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\free`](../../docs/core_catalog/bindings/number.lm2#L16077)
+- [`number\real\free`](../../docs/core_catalog/bindings/number.lm2#L16286)
 
-  **Call shape [`bf_free`](../../docs/core_catalog/bindings/number.lm2#L16077):**
+  **Call shape [`bf_free`](../../docs/core_catalog/bindings/number.lm2#L16286):**
 
   ```lm2
   number\real\libbf\free(input_s input_ptr)
   ```
 
-  **Implementation in header:** [libbf.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-211)
+  **Implementation in header:** [libbf.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-211) · [LMX adapter: number.lm2:16280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16280)
 
-  Source: [libbf.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L211)
+  Source: [libbf.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-211) · [LMX adapter: number.lm2:16280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16280)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a915f313b72729a0).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\init`](../../docs/core_catalog/bindings/number.lm2#L16115)
+- [`number\real\init`](../../docs/core_catalog/bindings/number.lm2#L16325)
 
-  **Call shape [`bf_init`](../../docs/core_catalog/bindings/number.lm2#L16115):**
+  **Call shape [`bf_init`](../../docs/core_catalog/bindings/number.lm2#L16325):**
 
   ```lm2
   number\real\libbf\init(input_s input_r)
@@ -4268,51 +4268,51 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-202)
 
-  Source: [libbf.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L218)
+  Source: [libbf.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-218) · [LMX adapter: number.lm2:16319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16319)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_7f930b09ea096b4e).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\malloc`](../../docs/core_catalog/bindings/number.lm2#L16196)
+- [`number\real\malloc`](../../docs/core_catalog/bindings/number.lm2#L16410)
 
   'size' must be != 0
 
-  **Call shape [`bf_malloc`](../../docs/core_catalog/bindings/number.lm2#L16196):**
+  **Call shape [`bf_malloc`](../../docs/core_catalog/bindings/number.lm2#L16410):**
 
   ```lm2
   number\real\libbf\malloc(input_s input_size)
   ```
 
-  **Implementation in header:** [libbf.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-206)
+  **Implementation in header:** [libbf.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-206) · [LMX adapter: number.lm2:16402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16402)
 
-  Source: [libbf.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L205) · [libbf.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L206)
+  Source: [libbf.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-205) · [LMX adapter: number.lm2:16402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16402) · [libbf.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-206) · [LMX adapter: number.lm2:16402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16402)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a9cb5a4804cd5372).
 
   **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\memcpy`](../../docs/core_catalog/bindings/number.lm2#L16396)
+- [`number\real\memcpy`](../../docs/core_catalog/bindings/number.lm2#L16611)
 
-  **Call shape [`bf_memcpy`](../../docs/core_catalog/bindings/number.lm2#L16396):**
+  **Call shape [`bf_memcpy`](../../docs/core_catalog/bindings/number.lm2#L16611):**
 
   ```lm2
   number\real\libbf\memcpy(input_r input_a)
   ```
 
-  **Implementation in header:** [libbf.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-249)
+  **Implementation in header:** [libbf.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-249) · [LMX adapter: number.lm2:16605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16605)
 
-  Source: [libbf.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L249)
+  Source: [libbf.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-249) · [LMX adapter: number.lm2:16605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16605)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_016aac46c700d1ac).
 
   **Further reading:** [DevDocs: memcpy (related C operation)](https://devdocs.io/c/string/byte/memcpy) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\move`](../../docs/core_catalog/bindings/number.lm2#L17379)
+- [`number\real\move`](../../docs/core_catalog/bindings/number.lm2#L17598)
 
   equivalent to bf_set(r, a); bf_delete(a)
 
-  **Call shape [`bf_move`](../../docs/core_catalog/bindings/number.lm2#L17379):**
+  **Call shape [`bf_move`](../../docs/core_catalog/bindings/number.lm2#L17598):**
 
   ```lm2
   number\real\libbf\move(input_r input_a)
@@ -4320,33 +4320,33 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-318)
 
-  Source: [libbf.c:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L317) · [libbf.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L260)
+  Source: [libbf.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-317) · [libbf.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-260) · [LMX adapter: number.lm2:17591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17591)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_adc5f17dcd68908d).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\realloc`](../../docs/core_catalog/bindings/number.lm2#L16091)
+- [`number\real\realloc`](../../docs/core_catalog/bindings/number.lm2#L16300)
 
-  **Call shape [`bf_realloc`](../../docs/core_catalog/bindings/number.lm2#L16091):**
+  **Call shape [`bf_realloc`](../../docs/core_catalog/bindings/number.lm2#L16300):**
 
   ```lm2
   number\real\libbf\realloc(input_s input_ptr input_size)
   ```
 
-  **Implementation in header:** [libbf.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-200)
+  **Implementation in header:** [libbf.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-200) · [LMX adapter: number.lm2:16291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16291)
 
-  Source: [libbf.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L200)
+  Source: [libbf.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-200) · [LMX adapter: number.lm2:16291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16291)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_de97c4bb9a40f8dc).
 
   **Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\resize`](../../docs/core_catalog/bindings/number.lm2#L16284)
+- [`number\real\resize`](../../docs/core_catalog/bindings/number.lm2#L16499)
 
   return 0 if OK, -1 if alloc error
 
-  **Call shape [`bf_resize`](../../docs/core_catalog/bindings/number.lm2#L16284):**
+  **Call shape [`bf_resize`](../../docs/core_catalog/bindings/number.lm2#L16499):**
 
   ```lm2
   number\real\libbf\resize(input_r input_len)
@@ -4366,99 +4366,99 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [libbf.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-212)
 
-  Source: [libbf.c:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L211) · [libbf.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L384)
+  Source: [libbf.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-211) · [libbf.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-384) · [LMX adapter: number.lm2:16491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16491)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0817dbcfc406c738).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_delete`](../../docs/core_catalog/bindings/number.lm2#L17388)
+- [`number\real\bfdec_delete`](../../docs/core_catalog/bindings/number.lm2#L17607)
 
-  **Call shape [`bfdec_delete`](../../docs/core_catalog/bindings/number.lm2#L17388):**
+  **Call shape [`bfdec_delete`](../../docs/core_catalog/bindings/number.lm2#L17607):**
 
   ```lm2
   number\real\libbf\bfdec_delete(input_r)
   ```
 
-  **Implementation in header:** [libbf.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-422)
+  **Implementation in header:** [libbf.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-422) · [LMX adapter: number.lm2:17603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17603)
 
-  Source: [libbf.h:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L422)
+  Source: [libbf.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-422) · [LMX adapter: number.lm2:17603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17603)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cf1e4849947b38bf).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_init`](../../docs/core_catalog/bindings/number.lm2#L16127)
+- [`number\real\bfdec_init`](../../docs/core_catalog/bindings/number.lm2#L16337)
 
   decimal floating point
 
-  **Call shape [`bfdec_init`](../../docs/core_catalog/bindings/number.lm2#L16127):**
+  **Call shape [`bfdec_init`](../../docs/core_catalog/bindings/number.lm2#L16337):**
 
   ```lm2
   number\real\libbf\bfdec_init(input_s input_r)
   ```
 
-  **Implementation in header:** [libbf.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-418)
+  **Implementation in header:** [libbf.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-418) · [LMX adapter: number.lm2:16330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16330)
 
-  Source: [libbf.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L416) · [libbf.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L418)
+  Source: [libbf.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-416) · [LMX adapter: number.lm2:16330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16330) · [libbf.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-418) · [LMX adapter: number.lm2:16330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-16330)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_260405adae2be8c3).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_memcpy`](../../docs/core_catalog/bindings/number.lm2#L16905)
+- [`number\real\bfdec_memcpy`](../../docs/core_catalog/bindings/number.lm2#L17122)
 
-  **Call shape [`bfdec_memcpy`](../../docs/core_catalog/bindings/number.lm2#L16905):**
+  **Call shape [`bfdec_memcpy`](../../docs/core_catalog/bindings/number.lm2#L17122):**
 
   ```lm2
   number\real\libbf\bfdec_memcpy(input_r input_a)
   ```
 
-  **Implementation in header:** [libbf.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-447)
+  **Implementation in header:** [libbf.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-447) · [LMX adapter: number.lm2:17116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17116)
 
-  Source: [libbf.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L447)
+  Source: [libbf.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-447) · [LMX adapter: number.lm2:17116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cc9862ef86beeb78).
 
   **Further reading:** [DevDocs: memcpy (related C operation)](https://devdocs.io/c/string/byte/memcpy) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_move`](../../docs/core_catalog/bindings/number.lm2#L17408)
+- [`number\real\bfdec_move`](../../docs/core_catalog/bindings/number.lm2#L17627)
 
-  **Call shape [`bfdec_move`](../../docs/core_catalog/bindings/number.lm2#L17408):**
+  **Call shape [`bfdec_move`](../../docs/core_catalog/bindings/number.lm2#L17627):**
 
   ```lm2
   number\real\libbf\bfdec_move(input_r input_a)
   ```
 
-  **Implementation in header:** [libbf.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-471)
+  **Implementation in header:** [libbf.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-471) · [LMX adapter: number.lm2:17621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17621)
 
-  Source: [libbf.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L471)
+  Source: [libbf.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-471) · [LMX adapter: number.lm2:17621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17621)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_479c50cc8742a857).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\bfdec_resize`](../../docs/core_catalog/bindings/number.lm2#L16814)
+- [`number\real\bfdec_resize`](../../docs/core_catalog/bindings/number.lm2#L17031)
 
-  **Call shape [`bfdec_resize`](../../docs/core_catalog/bindings/number.lm2#L16814):**
+  **Call shape [`bfdec_resize`](../../docs/core_catalog/bindings/number.lm2#L17031):**
 
   ```lm2
   number\real\libbf\bfdec_resize(input_r input_len)
   ```
 
-  **Implementation in header:** [libbf.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-531)
+  **Implementation in header:** [libbf.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-531) · [LMX adapter: number.lm2:17024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17024)
 
-  Source: [libbf.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L531)
+  Source: [libbf.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.h&lang=en#line-531) · [LMX adapter: number.lm2:17024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17024)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_420dd0ba183f77a4).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
 
-- [`number\real\mpf_clear`](../../docs/core_catalog/bindings/number.lm2#L18090)
+- [`number\real\mpf_clear`](../../docs/core_catalog/bindings/number.lm2#L18309)
 
   LibTomFloat, multiple-precision floating-point library
 
-  **Call shape [`mpf_clear`](../../docs/core_catalog/bindings/number.lm2#L18090):**
+  **Call shape [`mpf_clear`](../../docs/core_catalog/bindings/number.lm2#L18309):**
 
   ```lm2
   number\real\libtomfloat\mpf_clear(input_a)
@@ -4481,11 +4481,11 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_clear.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_clear.c&lang=en#line-15)
 
-  Source: [mpf_clear.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_clear.c#L1) · [tomfloat.h:27](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L27)
+  Source: [mpf_clear.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_clear.c&lang=en#line-1) · [tomfloat.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-27) · [LMX adapter: number.lm2:18304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18304)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_20240fc501ba4d4f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_clear](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L27)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:27 (libtomfloat: mpf_clear)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-27) · [LMX adapter: number.lm2:18304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18304)
 
 - [`number\real\mpf_clear_multi`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2f1b4a09677d8ef8)
 
@@ -4493,17 +4493,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_clear_multi.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_clear_multi.c&lang=en#line-16)
 
-  Source: [tomfloat.h:30](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L30)
+  Source: [tomfloat.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-30) · [LMX description: numeric_extra_libtomfloat.lmx:50](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libtomfloat.lmx&lang=en#line-50)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2f1b4a09677d8ef8).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_clear_multi](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L30)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:30 (libtomfloat: mpf_clear_multi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-30) · [LMX description: numeric_extra_libtomfloat.lmx:50](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libtomfloat.lmx&lang=en#line-50)
 
-- [`number\real\mpf_copy`](../../docs/core_catalog/bindings/number.lm2#L18290)
+- [`number\real\mpf_copy`](../../docs/core_catalog/bindings/number.lm2#L18509)
 
   LibTomFloat, multiple-precision floating-point library
 
-  **Call shape [`mpf_copy`](../../docs/core_catalog/bindings/number.lm2#L18290):**
+  **Call shape [`mpf_copy`](../../docs/core_catalog/bindings/number.lm2#L18509):**
 
   ```lm2
   number\real\libtomfloat\mpf_copy(input_src input_dest)
@@ -4526,17 +4526,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_copy.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_copy.c&lang=en#line-15)
 
-  Source: [mpf_copy.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_copy.c#L1) · [tomfloat.h:34](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L34)
+  Source: [mpf_copy.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_copy.c&lang=en#line-1) · [tomfloat.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-34) · [LMX adapter: number.lm2:18501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18501)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2f421e9a36dd92d9).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_copy](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L34)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:34 (libtomfloat: mpf_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-34) · [LMX adapter: number.lm2:18501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18501)
 
-- [`number\real\mpf_exch`](../../docs/core_catalog/bindings/number.lm2#L18232)
+- [`number\real\mpf_exch`](../../docs/core_catalog/bindings/number.lm2#L18451)
 
   LibTomFloat, multiple-precision floating-point library
 
-  **Call shape [`mpf_exch`](../../docs/core_catalog/bindings/number.lm2#L18232):**
+  **Call shape [`mpf_exch`](../../docs/core_catalog/bindings/number.lm2#L18451):**
 
   ```lm2
   number\real\libtomfloat\mpf_exch(input_a input_b)
@@ -4559,17 +4559,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_exch.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_exch.c&lang=en#line-15)
 
-  Source: [mpf_exch.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_exch.c#L1) · [tomfloat.h:35](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L35)
+  Source: [mpf_exch.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_exch.c&lang=en#line-1) · [tomfloat.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-35) · [LMX adapter: number.lm2:18444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18444)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_8c46b35b56ad2f9b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_exch](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L35)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:35 (libtomfloat: mpf_exch)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-35) · [LMX adapter: number.lm2:18444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18444)
 
-- [`number\real\mpf_init`](../../docs/core_catalog/bindings/number.lm2#L17874)
+- [`number\real\mpf_init`](../../docs/core_catalog/bindings/number.lm2#L18093)
 
   initializers
 
-  **Call shape [`mpf_init`](../../docs/core_catalog/bindings/number.lm2#L17874):**
+  **Call shape [`mpf_init`](../../docs/core_catalog/bindings/number.lm2#L18093):**
 
   ```lm2
   number\real\libtomfloat\mpf_init(input_a input_radix)
@@ -4594,17 +4594,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_init.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_init.c&lang=en#line-15)
 
-  Source: [mpf_init.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_init.c#L1) · [tomfloat.h:25](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L25)
+  Source: [mpf_init.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_init.c&lang=en#line-1) · [tomfloat.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-25) · [LMX adapter: number.lm2:18085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18085)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_8e03711a1c8704c5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_init](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L26)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:26 (libtomfloat: mpf_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-26) · [LMX adapter: number.lm2:18085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18085)
 
-- [`number\real\mpf_init_copy`](../../docs/core_catalog/bindings/number.lm2#L18158)
+- [`number\real\mpf_init_copy`](../../docs/core_catalog/bindings/number.lm2#L18377)
 
   LibTomFloat, multiple-precision floating-point library
 
-  **Call shape [`mpf_init_copy`](../../docs/core_catalog/bindings/number.lm2#L18158):**
+  **Call shape [`mpf_init_copy`](../../docs/core_catalog/bindings/number.lm2#L18377):**
 
   ```lm2
   number\real\libtomfloat\mpf_init_copy(input_a input_b)
@@ -4627,11 +4627,11 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_init_copy.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_init_copy.c&lang=en#line-15)
 
-  Source: [mpf_init_copy.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_init_copy.c#L1) · [tomfloat.h:32](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L32)
+  Source: [mpf_init_copy.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_init_copy.c&lang=en#line-1) · [tomfloat.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-32) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_7311b870ffdbb78e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_init_copy](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L32)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:32 (libtomfloat: mpf_init_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-32) · [LMX adapter: number.lm2:18313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18313)
 
 - [`number\real\mpf_init_multi`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_b27014a0c9682c7b)
 
@@ -4639,17 +4639,17 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_init_multi.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_init_multi.c&lang=en#line-16)
 
-  Source: [tomfloat.h:29](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L29)
+  Source: [tomfloat.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-29) · [LMX description: numeric_extra_libtomfloat.lmx:79](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libtomfloat.lmx&lang=en#line-79)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_b27014a0c9682c7b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_init_multi](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L29)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:29 (libtomfloat: mpf_init_multi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-29) · [LMX description: numeric_extra_libtomfloat.lmx:79](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libtomfloat.lmx&lang=en#line-79)
 
-- [`number\real\mpf_iterations`](../../docs/core_catalog/bindings/number.lm2#L18075)
+- [`number\real\mpf_iterations`](../../docs/core_catalog/bindings/number.lm2#L18294)
 
   LibTomFloat, multiple-precision floating-point library
 
-  **Call shape [`mpf_iterations`](../../docs/core_catalog/bindings/number.lm2#L18075):**
+  **Call shape [`mpf_iterations`](../../docs/core_catalog/bindings/number.lm2#L18294):**
 
   ```lm2
   number\real\libtomfloat\mpf_iterations(input_a)
@@ -4672,10 +4672,10 @@ The negative result −1 places the first number before the second in ascending 
 
   **C implementation:** [mpf_iterations.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_iterations.c&lang=en#line-15)
 
-  Source: [mpf_iterations.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_iterations.c#L1) · [tomfloat.h:40](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L40)
+  Source: [mpf_iterations.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_iterations.c&lang=en#line-1) · [tomfloat.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-40) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_582d2cacdc5ad7c3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtomfloat: mpf_iterations](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L40)
+  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:40 (libtomfloat: mpf_iterations)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-40) · [LMX adapter: number.lm2:18210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18210)
 
 [All operator groups](../operators.en.md)

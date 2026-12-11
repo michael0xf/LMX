@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/storage_extra_fatfs.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [fs](../bindings/fs.lm2#L1243).
+Адаптеры: [fs](../bindings/fs.lm2#L1244).
 
 Версия: `R0.16 + official patch 1 + patch 2 (2026-07-10) + official compact Unicode source`.
 Записей: **61**; кандидатов вызова: **49**; scalar prototypes: **0**.

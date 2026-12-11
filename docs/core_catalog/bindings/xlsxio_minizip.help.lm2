@@ -49,8 +49,8 @@ C99Help_xlsxio_minizip:
     ---
     Examples:
         usage:
-            const_char_ptr: fileName1
-            const_char_ptr: fileName2
+            const: @char: fileName1
+            const: @char: fileName2
             int: iCaseSensitivity
             return: int
             run:
@@ -64,13 +64,13 @@ C99Help_xlsxio_minizip:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Compare Report.xml and report.XML using explicit case-insensitive matching."
         behavior:
-            const_char_ptr: fileName1
-            const_char_ptr: fileName2
+            const: @char: fileName1
+            const: @char: fileName2
             int: iCaseSensitivity
             return: int
             check:
-                const_char_ptr: input00_00 fileName1
-                const_char_ptr: input00_01 fileName2
+                const: @char: input00_00 fileName1
+                const: @char: input00_01 fileName2
                 int: input00_02 iCaseSensitivity
                 int: actual00 C99Help_xlsxio_minizip\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (0)

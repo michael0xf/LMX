@@ -50,7 +50,7 @@ C99Help_text_hash_extra_xxhash_modern:
     ---
     Examples:
         usage:
-            const_void_ptr: input
+            const: @: input
             size_t: length
             hash\xxhash_modern\XXH32_hash_t: seed
             return: hash\xxhash_modern\XXH_PUREF_XXH32_hash_t
@@ -65,12 +65,12 @@ C99Help_text_hash_extra_xxhash_modern:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Hash the three ASCII bytes abc with XXH32 seed zero."
         behavior:
-            const_void_ptr: input
+            const: @: input
             size_t: length
             hash\xxhash_modern\XXH32_hash_t: seed
             return: int
             check:
-                const_void_ptr: input00_00 input
+                const: @: input00_00 input
                 size_t: input00_01 length
                 hash\xxhash_modern\XXH32_hash_t: input00_02 seed
                 hash\xxhash_modern\XXH_PUREF_XXH32_hash_t: actual00 C99Help_text_hash_extra_xxhash_modern\Examples\usage\run(input00_00 input00_01 input00_02)

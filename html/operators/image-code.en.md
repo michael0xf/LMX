@@ -10,8 +10,8 @@ Group: `image\code`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| QR Code Generator | [Help](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2) · [Example](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L1808) | Generate QR symbols with caller-managed work buffers and select compact segment modes. |
-| quirc | [Help](../../docs/core_catalog/bindings/extras_quirc.help.lm2) · [Example](../../docs/core_catalog/bindings/help/extras_quirc.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2106) | Detect and decode QR symbols from grayscale image buffers owned by a quirc decoder. |
+| QR Code Generator | [Help](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2) · [Example](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L1782) | Generate QR symbols with caller-managed work buffers and select compact segment modes. |
+| quirc | [Help](../../docs/core_catalog/bindings/extras_quirc.help.lm2) · [Example](../../docs/core_catalog/bindings/help/extras_quirc.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2071) | Detect and decode QR symbols from grayscale image buffers owned by a quirc decoder. |
 
 ## Contents
 
@@ -35,11 +35,11 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 | `qrcode`, `tempBuffer`, `dataAndTemp` | Result array and encoder work storage. For qrcodegen, size them for the largest allowed QR version. |
 | `ecl`, `boostEcl`, `minVersion`, `maxVersion`, `mask` | Error-correction level, permission to increase it, QR-version bounds and module mask. |
 
-- [`image\code\qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L2068)
+- [`image\code\qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L2033)
 
   Encodes the given binary data to a QR Code, returning true if successful. If the data is too long to fit in any version in the given range at the given ECC level, then false is returned.
 
-  **Call shape [`qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L2068):**
+  **Call shape [`qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L2033):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
@@ -84,11 +84,11 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   **C implementation:** [qrcodegen.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-167)
 
-  Source: [qrcodegen.c:166](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L166) · [qrcodegen.h:191](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L191)
+  Source: [qrcodegen.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-166) · [qrcodegen.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-191) · [LMX adapter: image.lm2:2012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2012)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_65187046eaffcf92).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_encodeBinary](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L226)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:226 (qrcodegen: qrcodegen_encodeBinary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-226) · [LMX adapter: image.lm2:2012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2012)
 
   <a id="scenario-qr-binary-capacity"></a>
   **Choose a QR size for binary data**
@@ -129,7 +129,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.lm3&lang=en&ref=main#line-1)
 
-- [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1979)
+- [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1943)
 
   Encodes the given segments to a QR Code, returning true if successful. If the data is too long to fit in any version at the given ECC level, then false is returned.
 
@@ -153,7 +153,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
-  **Call shape [`qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1979):**
+  **Call shape [`qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1943):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl input_tempBuffer input_qrcode)
@@ -194,17 +194,17 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   **C implementation:** [qrcodegen.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-196)
 
-  Source: [qrcodegen.c:195](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L195) · [qrcodegen.h:232](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L232)
+  Source: [qrcodegen.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-195) · [qrcodegen.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-232) · [LMX adapter: image.lm2:1928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1928)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_d3a76b5635b38a20).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_encodeSegments](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L263)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:263 (qrcodegen: qrcodegen_encodeSegments)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-263) · [LMX adapter: image.lm2:1928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1928)
 
-- [`image\code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1959)
+- [`image\code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1923)
 
   Encodes the given segments to a QR Code, returning true if successful. If the data is too long to fit in any version in the given range at the given ECC level, then false is returned.
 
-  **Call shape [`qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1959):**
+  **Call shape [`qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1923):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input_ecl input_minVersion input_maxVersion input_mask input_boostEcl input_tempBuffer input_qrcode)
@@ -249,13 +249,13 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   **C implementation:** [qrcodegen.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-204)
 
-  Source: [qrcodegen.c:203](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L203) · [qrcodegen.h:267](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L267)
+  Source: [qrcodegen.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-203) · [qrcodegen.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-267) · [LMX adapter: image.lm2:1900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1900)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_7f218d1787f90060).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_encodeSegmentsAdvanced](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L302)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:302 (qrcodegen: qrcodegen_encodeSegmentsAdvanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-302) · [LMX adapter: image.lm2:1900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1900)
 
-- [`image\code\qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1931)
+- [`image\code\qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1895)
 
   Encodes the given text string to a QR Code, returning true if successful. If the data is too long to fit in any version in the given range at the given ECC level, then false is returned.
 
@@ -279,7 +279,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
-  **Call shape [`qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1931):**
+  **Call shape [`qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1895):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
@@ -326,11 +326,11 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   **C implementation:** [qrcodegen.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-129)
 
-  Source: [qrcodegen.c:128](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L128) · [qrcodegen.h:150](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L150)
+  Source: [qrcodegen.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-128) · [qrcodegen.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-150) · [LMX adapter: image.lm2:1874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1874)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_8accdad006b01311).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_encodeText](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L187)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:187 (qrcodegen: qrcodegen_encodeText)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-187) · [LMX adapter: image.lm2:1874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1874)
 
   <a id="scenario-qr-text-grid"></a>
   **Turn short text into a QR module grid**
@@ -373,7 +373,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.lm3&lang=en&ref=main#line-1)
 
-- [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1905)
+- [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1869)
 
   Returns a segment representing the given text string encoded in alphanumeric mode. The characters allowed are: 0 to 9, A to Z (uppercase only), space, dollar, percent, asterisk, plus, hyphen, period, slash, colon.
 
@@ -397,7 +397,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
-  **Call shape [`qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1905):**
+  **Call shape [`qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1869):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
@@ -412,13 +412,13 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   **C implementation:** [qrcodegen.c:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-925)
 
-  Source: [qrcodegen.c:924](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L924) · [qrcodegen.h:349](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L349)
+  Source: [qrcodegen.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-924) · [qrcodegen.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-349) · [LMX adapter: image.lm2:1860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1860)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_b8f00c94c4a07583).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_makeAlphanumeric](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L354)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:354 (qrcodegen: qrcodegen_makeAlphanumeric)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-354) · [LMX adapter: image.lm2:1860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1860)
 
-- [`image\code\qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L2012)
+- [`image\code\qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L1976)
 
   Returns a segment representing the given binary data encoded in byte mode. All input byte arrays are acceptable. Any text string can be converted to UTF-8 bytes and encoded as a byte mode segment.
 
@@ -442,7 +442,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
-  **Call shape [`qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L2012):**
+  **Call shape [`qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L1976):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
@@ -457,17 +457,17 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   **C implementation:** [qrcodegen.c:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-876)
 
-  Source: [qrcodegen.c:875](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L875) · [qrcodegen.h:335](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L335)
+  Source: [qrcodegen.c:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-875) · [qrcodegen.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-335) · [LMX adapter: image.lm2:1965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1965)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_0fd95e0845734005).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_makeBytes](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L340)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:340 (qrcodegen: qrcodegen_makeBytes)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-340) · [LMX adapter: image.lm2:1965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1965)
 
-- [`image\code\qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L2042)
+- [`image\code\qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L2007)
 
   Returns a segment representing an Extended Channel Interpretation (ECI) designator with the given assignment value.
 
-  **Call shape [`qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L2042):**
+  **Call shape [`qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L2007):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
@@ -482,13 +482,13 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   **C implementation:** [qrcodegen.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-959)
 
-  Source: [qrcodegen.c:958](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L958) · [qrcodegen.h:357](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L357)
+  Source: [qrcodegen.c:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-958) · [qrcodegen.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-357) · [LMX adapter: image.lm2:1998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1998)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_56f12dbc5a34ae1f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_makeEci](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L361)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:361 (qrcodegen: qrcodegen_makeEci)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-361) · [LMX adapter: image.lm2:1998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1998)
 
-- [`image\code\qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1892)
+- [`image\code\qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1856)
 
   Returns a segment representing the given string of decimal digits encoded in numeric mode.
 
@@ -512,7 +512,7 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
-  **Call shape [`qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1892):**
+  **Call shape [`qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1856):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_makeNumeric(input_digits input_buf)
@@ -525,8 +525,8 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   ```lm2
   ReadQrcodegenMakeNumeric:
-      const_char_ptr: digits
-      uint8_t_array_parameter: buf
+      const: @char: digits
+      @[]uint8_t: buf
       return: image\code\qrcodegen\struct_qrcodegen_Segment
       run:
           return: image\code\qrcodegen\qrcodegen_makeNumeric(digits buf)
@@ -543,11 +543,11 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   **C implementation:** [qrcodegen.c:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-891)
 
-  Source: [qrcodegen.c:890](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L890) · [qrcodegen.h:343](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L343)
+  Source: [qrcodegen.c:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-890) · [qrcodegen.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-343) · [LMX adapter: image.lm2:1848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1848)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_d61d105219a1b755).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_makeNumeric](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L346)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:346 (qrcodegen: qrcodegen_makeNumeric)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-346) · [LMX adapter: image.lm2:1848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1848)
 
 <a id="purpose-modules"></a>
 ## Code modules and geometry
@@ -564,7 +564,7 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 | `w`, `h` | Recognizer image dimensions. |
 | `mode`, `numChars` | Segment mode and character count used to calculate size. |
 
-- [`image\code\qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L2028)
+- [`image\code\qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L1993)
 
   Returns the number of bytes (uint8_t) needed for the data buffer of a segment containing the given number of characters using the given mode.
 
@@ -588,7 +588,7 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
-  **Call shape [`qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L2028):**
+  **Call shape [`qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L1993):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
@@ -607,13 +607,13 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   **C implementation:** [qrcodegen.c:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-832)
 
-  Source: [qrcodegen.c:831](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L831) · [qrcodegen.h:321](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L321)
+  Source: [qrcodegen.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-831) · [qrcodegen.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-321) · [LMX adapter: image.lm2:1981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1981)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_32335b1553244aae).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_calcSegmentBufferSize](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L332)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:332 (qrcodegen: qrcodegen_calcSegmentBufferSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-332) · [LMX adapter: image.lm2:1981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1981)
 
-- [`image\code\qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1996)
+- [`image\code\qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1960)
 
   Returns the color of the module (pixel) at the given coordinates, which is false for light or true for dark. The top left corner has the coordinates (x=0, y=0). If the given coordinates are out of bounds, then false (light) is returned.
 
@@ -635,7 +635,7 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
-  **Call shape [`qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1996):**
+  **Call shape [`qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1960):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
@@ -650,13 +650,13 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   **C implementation:** [qrcodegen.c:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-762)
 
-  Source: [qrcodegen.c:761](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L761) · [qrcodegen.h:375](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L375)
+  Source: [qrcodegen.c:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-761) · [qrcodegen.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-375) · [LMX adapter: image.lm2:1948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1948)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_a122e965b5e2274b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_getModule](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L380)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:380 (qrcodegen: qrcodegen_getModule)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-380) · [LMX adapter: image.lm2:1948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1948)
 
-- [`image\code\qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1849)
+- [`image\code\qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1813)
 
   Returns the side length of the given QR Code, assuming that encoding succeeded. The result is in the range [21, 177]. Note that the length of the array buffer is related to the side length - every 'uint8_t qrcode[]' must have length at least qrcodegen_BUFFER_LEN_FOR_VERSION(version), which equals ceil(size^2 / 8 + 1).
 
@@ -680,7 +680,7 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   The input texts are embedded in the code. Results go to standard output. Example license — MIT.
 
-  **Call shape [`qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1849):**
+  **Call shape [`qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1813):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_getSize(input_qrcode)
@@ -707,17 +707,17 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   **C implementation:** [qrcodegen.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-752)
 
-  Source: [qrcodegen.c:751](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L751) · [qrcodegen.h:366](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L366)
+  Source: [qrcodegen.c:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-751) · [qrcodegen.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-366) · [LMX adapter: image.lm2:1805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1805)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_be22a293de9daf6d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_getSize](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L372)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:372 (qrcodegen: qrcodegen_getSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-372) · [LMX adapter: image.lm2:1805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1805)
 
-- [`image\code\quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2166)
+- [`image\code\quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2111)
 
   Resize the QR-code recognizer. The size of an image must be specified before codes can be analyzed.
 
-  **Call shape [`quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2166):**
+  **Call shape [`quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2111):**
 
   ```lm2
   image\code\quirc\quirc_resize(input_q input_w input_h)
@@ -733,11 +733,11 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   **C implementation:** [quirc.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-48)
 
-  Source: [quirc.h:39](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L39) · [quirc.h:45](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L45)
+  Source: [quirc.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-39) · [LMX adapter: image.lm2:2101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2101) · [quirc.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-45) · [LMX adapter: image.lm2:2101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_b1a990fe277e9878).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_resize](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L45)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:45 (quirc: quirc_resize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-45) · [LMX adapter: image.lm2:2101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2101)
 
 <a id="purpose-configuration"></a>
 ## Data and options
@@ -753,11 +753,11 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 | `text` | Text checked when selecting a QR mode. |
 | `err` | Error code to describe as text. |
 
-- [`image\code\qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1819)
+- [`image\code\qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1793)
 
   Tests whether the given string can be encoded as a segment in alphanumeric mode. A string is encodable iff each character is in the following set: 0 to 9, A to Z (uppercase only), space, dollar, percent, asterisk, plus, hyphen, period, slash, colon.
 
-  **Call shape [`qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1819):**
+  **Call shape [`qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1793):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
@@ -772,17 +772,17 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   **C implementation:** [qrcodegen.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-821)
 
-  Source: [qrcodegen.c:820](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L820) · [qrcodegen.h:313](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L313)
+  Source: [qrcodegen.c:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-820) · [qrcodegen.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-313) · [LMX adapter: image.lm2:1785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1785)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_afdcdccab64f388a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_isAlphanumeric](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L318)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:318 (qrcodegen: qrcodegen_isAlphanumeric)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-318) · [LMX adapter: image.lm2:1785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1785)
 
-- [`image\code\qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1826)
+- [`image\code\qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1800)
 
   Tests whether the given string can be encoded as a segment in numeric mode. A string is encodable iff each character is in the range 0 to 9.
 
-  **Call shape [`qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1826):**
+  **Call shape [`qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1800):**
 
   ```lm2
   image\code\qrcodegen\qrcodegen_isNumeric(input_text)
@@ -797,17 +797,17 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   **C implementation:** [qrcodegen.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-810)
 
-  Source: [qrcodegen.c:809](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L809) · [qrcodegen.h:306](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L306)
+  Source: [qrcodegen.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-809) · [qrcodegen.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-306) · [LMX adapter: image.lm2:1785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1785)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_4768e115539dce6b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_isNumeric](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L310)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:310 (qrcodegen: qrcodegen_isNumeric)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-310) · [LMX adapter: image.lm2:1785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1785)
 
-- [`image\code\quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2183)
+- [`image\code\quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2128)
 
   These functions are used to process images for QR-code recognition. quirc_begin() must first be called to obtain access to a buffer into which the input image should be placed. Optionally, the current width and height may be returned.
 
-  **Call shape [`quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2183):**
+  **Call shape [`quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2128):**
 
   ```lm2
   image\code\quirc\quirc_begin(input_q input_w input_h)
@@ -824,17 +824,17 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   **C implementation:** [identify.c:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=en#line-1090)
 
-  Source: [quirc.h:47](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L47) · [quirc.h:56](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L56)
+  Source: [quirc.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-47) · [LMX adapter: image.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2116) · [quirc.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-56) · [LMX adapter: image.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_03f6ef7bc55621cb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_begin](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L56)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:56 (quirc: quirc_begin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-56) · [LMX adapter: image.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2116)
 
-- [`image\code\quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2234)
+- [`image\code\quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2179)
 
   Return the number of QR-codes identified in the last processed image.
 
-  **Call shape [`quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2234):**
+  **Call shape [`quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2179):**
 
   ```lm2
   image\code\quirc\quirc_count(input_q)
@@ -842,17 +842,17 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   **C implementation:** [quirc.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-143)
 
-  Source: [quirc.h:158](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L158) · [quirc.h:161](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L161)
+  Source: [quirc.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-158) · [LMX adapter: image.lm2:2173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2173) · [quirc.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-161) · [LMX adapter: image.lm2:2173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2173)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_ec93b02db9ed6c17).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_count](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L161)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:161 (quirc: quirc_count)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-161) · [LMX adapter: image.lm2:2173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2173)
 
-- [`image\code\quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2137)
+- [`image\code\quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2082)
 
   Decode a QR-code, returning the payload data.
 
-  **Call shape [`quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2137):**
+  **Call shape [`quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2082):**
 
   ```lm2
   image\code\quirc\quirc_decode(input_code input_data)
@@ -860,17 +860,17 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   **C implementation:** [decode.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fdecode.c&lang=en#line-883)
 
-  Source: [quirc.h:167](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L167) · [quirc.h:168](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L168)
+  Source: [quirc.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-167) · [LMX adapter: image.lm2:2074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2074) · [quirc.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-168) · [LMX adapter: image.lm2:2074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2074)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_e61edb7fe7deb593).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_decode](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L168)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:168 (quirc: quirc_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-168) · [LMX adapter: image.lm2:2074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2074)
 
-- [`image\code\quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2244)
+- [`image\code\quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2189)
 
   Destroy a QR-code recognizer.
 
-  **Call shape [`quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2244):**
+  **Call shape [`quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2189):**
 
   ```lm2
   image\code\quirc\quirc_destroy(input_q)
@@ -878,15 +878,15 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   **C implementation:** [quirc.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-37)
 
-  Source: [quirc.h:36](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L36) · [quirc.h:37](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L37)
+  Source: [quirc.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-36) · [LMX adapter: image.lm2:2184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2184) · [quirc.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-37) · [LMX adapter: image.lm2:2184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2184)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_4138438764bdc40f).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_destroy](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L37)
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:37 (quirc: quirc_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-37) · [LMX adapter: image.lm2:2184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2184)
 
-- [`image\code\quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2249)
+- [`image\code\quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2194)
 
-  **Call shape [`quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2249):**
+  **Call shape [`quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2194):**
 
   ```lm2
   image\code\quirc\quirc_end(input_q)
@@ -894,17 +894,17 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   **C implementation:** [identify.c:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=en#line-1104)
 
-  Source: [quirc.h:57](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L57) · [quirc.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/quirc/lib/quirc.h#L57)
+  Source: [quirc.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-57) · [LMX adapter: image.lm2:2184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2184) · [quirc.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-57) · [LMX adapter: image.lm2:2184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2184)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_8de134e55c0f39b8).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_end](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L57)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:57 (quirc: quirc_end)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-57) · [LMX adapter: image.lm2:2184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2184)
 
-- [`image\code\quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2151)
+- [`image\code\quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2096)
 
   Extract the QR-code specified by the given index.
 
-  **Call shape [`quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2151):**
+  **Call shape [`quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2096):**
 
   ```lm2
   image\code\quirc\quirc_extract(input_q input_index input_code)
@@ -912,17 +912,17 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   **C implementation:** [identify.c:1118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=en#line-1118)
 
-  Source: [quirc.h:163](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L163) · [quirc.h:164](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L164)
+  Source: [quirc.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-163) · [LMX adapter: image.lm2:2087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2087) · [quirc.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-164) · [LMX adapter: image.lm2:2087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2087)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_924cbcce0b44151b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_extract](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L164)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:164 (quirc: quirc_extract)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-164) · [LMX adapter: image.lm2:2087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2087)
 
-- [`image\code\quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2259)
+- [`image\code\quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2204)
 
   Flip a QR-code according to optional mirror feature of ISO 18004:2015
 
-  **Call shape [`quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2259):**
+  **Call shape [`quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2204):**
 
   ```lm2
   image\code\quirc\quirc_flip(input_code)
@@ -930,17 +930,17 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   **C implementation:** [decode.c:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fdecode.c&lang=en#line-935)
 
-  Source: [quirc.h:171](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L171) · [quirc.h:172](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L172)
+  Source: [quirc.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-171) · [LMX adapter: image.lm2:2199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2199) · [quirc.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-172) · [LMX adapter: image.lm2:2199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2199)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_8965102ceee75c04).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_flip](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L172)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:172 (quirc: quirc_flip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-172) · [LMX adapter: image.lm2:2199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2199)
 
-- [`image\code\quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2202)
+- [`image\code\quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2147)
 
   Construct a new QR-code recognizer. This function will return NULL if sufficient memory could not be allocated.
 
-  **Call shape [`quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2202):**
+  **Call shape [`quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2147):**
 
   ```lm2
   image\code\quirc\quirc_new()
@@ -948,11 +948,11 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   **C implementation:** [quirc.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-26)
 
-  Source: [quirc.h:31](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L31) · [quirc.h:34](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L34)
+  Source: [quirc.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-31) · [LMX adapter: image.lm2:2141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2141) · [quirc.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-34) · [LMX adapter: image.lm2:2141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2141)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_10f25b8a0ab13248).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_new](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L34)
+  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:34 (quirc: quirc_new)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-34) · [LMX adapter: image.lm2:2141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2141)
 
   <a id="scenario-more_systems_quirc_read_code"></a>
   **Read a QR code from an in-memory image**
@@ -1011,11 +1011,11 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_quirc_read_code.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_quirc_read_code.lm3&lang=en&ref=main#line-1)
 
-- [`image\code\quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2223)
+- [`image\code\quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2168)
 
   Return a string error message for an error code.
 
-  **Call shape [`quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2223):**
+  **Call shape [`quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2168):**
 
   ```lm2
   image\code\quirc\quirc_strerror(input_err)
@@ -1023,17 +1023,17 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   **C implementation:** [quirc.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-159)
 
-  Source: [quirc.h:77](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L77) · [quirc.h:78](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L78)
+  Source: [quirc.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-77) · [LMX adapter: image.lm2:2162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2162) · [quirc.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-78) · [LMX adapter: image.lm2:2162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2162)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_b0acb2607813b0a1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_strerror](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L78)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:78 (quirc: quirc_strerror)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-78) · [LMX adapter: image.lm2:2162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2162)
 
-- [`image\code\quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2193)
+- [`image\code\quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2138)
 
   Obtain the library version string.
 
-  **Call shape [`quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2193):**
+  **Call shape [`quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2138):**
 
   ```lm2
   image\code\quirc\quirc_version()
@@ -1045,7 +1045,7 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   Save the address returned by `quirc_version` and check it before accessing the data.
 
   ```lm2
-  const_char_ptr: address image\code\quirc\quirc_version()
+  const: @char: address image\code\quirc\quirc_version()
   int: hasAddress address != 0
   ```
 
@@ -1053,11 +1053,11 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   **C implementation:** [quirc.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-21)
 
-  Source: [quirc.h:28](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L28) · [quirc.h:29](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L29)
+  Source: [quirc.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-28) · [LMX adapter: image.lm2:2132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2132) · [quirc.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-29) · [LMX adapter: image.lm2:2132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2132)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_8f7438bdf0f21bf5).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: quirc: quirc_version](https://github.com/dlbeer/quirc/blob/542848dd6b9b0eaa9587bbf25b9bc67bd8a71fca/lib/quirc.h#L29)
+  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:29 (quirc: quirc_version)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-29) · [LMX adapter: image.lm2:2132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2132)
 
 <a id="example-capi_4768e115539dce6b"></a>
 ### LMX example · `qrcodegen_isNumeric`
@@ -1066,7 +1066,7 @@ Check whether the C string `123456` fits the compact numeric mode of a QR code.
 
 ```lm2
 NumericQr:
-    const_char_ptr: text
+    const: @char: text
     return: native_bool
     run:
         return: image\code\qrcodegen\qrcodegen_isNumeric(text)
@@ -1088,7 +1088,7 @@ Set all pixels of a 32 × 32 image to white (255) and finish detection with `qui
 
 ```lm2
 FoundQr:
-    @image\code\quirc\const_struct_quirc: decoder
+    const: @image\code\quirc\struct_quirc: decoder
     return: int
     run:
         int: count image\code\quirc\quirc_count(decoder)

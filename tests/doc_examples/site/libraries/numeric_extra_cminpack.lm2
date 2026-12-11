@@ -1,5 +1,5 @@
 ResidualLength:
-    const_double_ptr: residuals
+    const: @double: residuals
     return: double
     run:
         int: count 2

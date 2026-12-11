@@ -9,7 +9,7 @@
 
 ```lm2
 IndexedObjects:
-    @geo\rtree\const_struct_rtree: tree
+    const: @geo\rtree\struct_rtree: tree
     return: size_t
     run:
         return: geo\rtree\rtree_count(tree)
@@ -54,7 +54,7 @@ struct rtree * rtree_clone ( struct rtree * tr )
 
 **Нативный результат:** `struct rtree *`.
 
-**Форма вызова [`rtree_clone`](../geo.lm2#L4335):**
+**Форма вызова [`rtree_clone`](../geo.lm2#L4357):**
 
 ```lm2
 geo\rtree\rtree_clone(input_tr)
@@ -69,9 +69,9 @@ geo\rtree\rtree_clone(input_tr)
 
 **Реализация C:** [rtree.c:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-792)
 
-Источник: [rtree.h:25](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L25) · [rtree.h:28](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L28)
+Источник: [rtree.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-25) · [Адаптер LMX: geo.lm2:4351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4351) · [rtree.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-28) · [Адаптер LMX: geo.lm2:4351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4351)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: rtree: rtree_clone](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L28)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Исходник C: rtree.h:28 (rtree: rtree_clone)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-28) · [Адаптер LMX: geo.lm2:4351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4351)
 
 
 <a id="method-capi_d9aef1298360f406"></a>
@@ -83,7 +83,7 @@ rtree_count возвращает количество элементов в де
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `@const_struct_rtree` | Пространственный индекс с ограничивающими прямоугольниками и связанными указателями на объекты приложения. † |
+| `tr` | `const: @struct_rtree` | Пространственный индекс с ограничивающими прямоугольниками и связанными указателями на объекты приложения. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -93,7 +93,7 @@ size_t rtree_count ( const struct rtree * tr )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`rtree_count`](../geo.lm2#L4324):**
+**Форма вызова [`rtree_count`](../geo.lm2#L4346):**
 
 ```lm2
 geo\rtree\rtree_count(input_tr)
@@ -101,9 +101,9 @@ geo\rtree\rtree_count(input_tr)
 
 **Реализация C:** [rtree.c:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-627)
 
-Источник: [rtree.h:77](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L77) · [rtree.h:78](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L78)
+Источник: [rtree.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-77) · [Адаптер LMX: geo.lm2:4339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4339) · [rtree.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-78) · [Адаптер LMX: geo.lm2:4339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4339)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: rtree: rtree_count](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L78)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Исходник C: rtree.h:78 (rtree: rtree_count)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-78) · [Адаптер LMX: geo.lm2:4339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4339)
 
 
 <a id="method-capi_7a3095ca44af00de"></a>
@@ -116,9 +116,9 @@ rtree_delete удаляет элемент из дерева.
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tr` | `@struct_rtree` | Пространственный индекс с ограничивающими прямоугольниками и связанными указателями на объекты приложения. † |
-| `min` | `const_double_ptr` | Минимальная координата по каждой оси прямоугольника объекта либо поиска. † |
-| `max` | `const_double_ptr` | Максимальная координата по каждой оси прямоугольника объекта либо поиска. † |
-| `data` | `const_void_ptr` | Объект приложения для определения удаляемой записи по равенству указателя либо переданному сравнению. † |
+| `min` | `const: @double` | Минимальная координата по каждой оси прямоугольника объекта либо поиска. † |
+| `max` | `const: @double` | Максимальная координата по каждой оси прямоугольника объекта либо поиска. † |
+| `data` | `const: @` | Объект приложения для определения удаляемой записи по равенству указателя либо переданному сравнению. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -128,7 +128,7 @@ bool rtree_delete ( struct rtree * tr , const double * min , const double * max 
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`rtree_delete`](../geo.lm2#L4253):**
+**Форма вызова [`rtree_delete`](../geo.lm2#L4272):**
 
 ```lm2
 geo\rtree\rtree_delete(input_tr input_min input_max input_data)
@@ -159,9 +159,9 @@ if: flag
 
 **Реализация C:** [rtree.c:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-778)
 
-Источник: [rtree.h:80](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L80) · [rtree.h:87](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L87)
+Источник: [rtree.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-80) · [Адаптер LMX: geo.lm2:4259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4259) · [rtree.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-87) · [Адаптер LMX: geo.lm2:4259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4259)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: rtree: rtree_delete](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L87)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Исходник C: rtree.h:87 (rtree: rtree_delete)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-87) · [Адаптер LMX: geo.lm2:4259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4259)
 
 
 <a id="method-capi_884a07bfa7f092bb"></a>
@@ -174,9 +174,9 @@ rtree_delete_with_comparator удаляет элемент из дерева. П
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tr` | `@struct_rtree` | Пространственный индекс с ограничивающими прямоугольниками и связанными указателями на объекты приложения. † |
-| `min` | `const_double_ptr` | Минимальная координата по каждой оси прямоугольника объекта либо поиска. † |
-| `max` | `const_double_ptr` | Максимальная координата по каждой оси прямоугольника объекта либо поиска. † |
-| `data` | `const_void_ptr` | Объект приложения для определения удаляемой записи по равенству указателя либо переданному сравнению. † |
+| `min` | `const: @double` | Минимальная координата по каждой оси прямоугольника объекта либо поиска. † |
+| `max` | `const: @double` | Максимальная координата по каждой оси прямоугольника объекта либо поиска. † |
+| `data` | `const: @` | Объект приложения для определения удаляемой записи по равенству указателя либо переданному сравнению. † |
 | `compare` | `rtree_delete_with_comparator_compare_callback` | Обработчик сравнения сохранённого кандидата с запрошенным для удаления объектом. † |
 | `udata` | `@` | Контекст приложения, передаваемый обработчику обхода либо сравнения. † |
 
@@ -188,7 +188,7 @@ bool rtree_delete_with_comparator ( struct rtree * tr , const double * min , con
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`rtree_delete_with_comparator`](../geo.lm2#L4236):**
+**Форма вызова [`rtree_delete_with_comparator`](../geo.lm2#L4254):**
 
 ```lm2
 geo\rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data input_compare input_udata)
@@ -203,9 +203,9 @@ geo\rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data i
 
 **Реализация C:** [rtree.c:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-784)
 
-Источник: [rtree.h:89](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L89) · [rtree.h:95](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L95)
+Источник: [rtree.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-89) · [Адаптер LMX: geo.lm2:4234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4234) · [rtree.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-95) · [Адаптер LMX: geo.lm2:4234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4234)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: rtree: rtree_delete_with_comparator](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L95)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Исходник C: rtree.h:95 (rtree: rtree_delete_with_comparator)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-95) · [Адаптер LMX: geo.lm2:4234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4234)
 
 
 <a id="method-capi_249f3d97d609fe05"></a>
@@ -225,7 +225,7 @@ void rtree_free ( struct rtree * tr )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`rtree_free`](../geo.lm2#L4344):**
+**Форма вызова [`rtree_free`](../geo.lm2#L4366):**
 
 ```lm2
 geo\rtree\rtree_free(input_tr)
@@ -233,9 +233,9 @@ geo\rtree\rtree_free(input_tr)
 
 **Реализация C:** [rtree.c:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-544)
 
-Источник: [rtree.h:22](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L22) · [rtree.h:23](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L23)
+Источник: [rtree.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-22) · [Адаптер LMX: geo.lm2:4361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4361) · [rtree.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-23) · [Адаптер LMX: geo.lm2:4361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4361)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: rtree: rtree_free](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L23)
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Исходник C: rtree.h:23 (rtree: rtree_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-23) · [Адаптер LMX: geo.lm2:4361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4361)
 
 
 <a id="method-capi_4d096ee227d83779"></a>
@@ -248,9 +248,9 @@ rtree_insert вставляет элемент в дерево.
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tr` | `@struct_rtree` | Пространственный индекс с ограничивающими прямоугольниками и связанными указателями на объекты приложения. † |
-| `min` | `const_double_ptr` | Минимальная координата по каждой оси прямоугольника объекта либо поиска. † |
-| `max` | `const_double_ptr` | Максимальная координата по каждой оси прямоугольника объекта либо поиска. † |
-| `data` | `const_void_ptr` | Указатель объекта приложения, связываемый со вставляемым ограничивающим прямоугольником. † |
+| `min` | `const: @double` | Минимальная координата по каждой оси прямоугольника объекта либо поиска. † |
+| `max` | `const: @double` | Максимальная координата по каждой оси прямоугольника объекта либо поиска. † |
+| `data` | `const: @` | Указатель объекта приложения, связываемый со вставляемым ограничивающим прямоугольником. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -260,7 +260,7 @@ bool rtree_insert ( struct rtree * tr , const double * min , const double * max 
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`rtree_insert`](../geo.lm2#L4262):**
+**Форма вызова [`rtree_insert`](../geo.lm2#L4281):**
 
 ```lm2
 geo\rtree\rtree_insert(input_tr input_min input_max input_data)
@@ -279,9 +279,9 @@ geo\rtree\rtree_insert(input_tr input_min input_max input_data)
 
 **Реализация C:** [rtree.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-482)
 
-Источник: [rtree.h:48](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L48) · [rtree.h:59](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L59)
+Источник: [rtree.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-48) · [Адаптер LMX: geo.lm2:4259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4259) · [rtree.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-59) · [Адаптер LMX: geo.lm2:4259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4259)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: rtree: rtree_insert](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L59)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Исходник C: rtree.h:59 (rtree: rtree_insert)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-59) · [Адаптер LMX: geo.lm2:4259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4259)
 
 
 <a id="method-capi_ccc9036738a89c4a"></a>
@@ -301,7 +301,7 @@ struct rtree * rtree_new ( void )
 
 **Нативный результат:** `struct rtree *`.
 
-**Форма вызова [`rtree_new`](../geo.lm2#L4313):**
+**Форма вызова [`rtree_new`](../geo.lm2#L4334):**
 
 ```lm2
 geo\rtree\rtree_new()
@@ -316,9 +316,9 @@ geo\rtree\rtree_new()
 
 **Реализация C:** [rtree.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-470)
 
-Источник: [rtree.h:11](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L11) · [rtree.h:14](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L14)
+Источник: [rtree.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-11) · [Адаптер LMX: geo.lm2:4328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4328) · [rtree.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-14) · [Адаптер LMX: geo.lm2:4328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4328)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: rtree: rtree_new](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L14)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Исходник C: rtree.h:14 (rtree: rtree_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-14) · [Адаптер LMX: geo.lm2:4328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4328)
 
 
 <a id="method-capi_5fe0027fb179e342"></a>
@@ -341,7 +341,7 @@ struct rtree * rtree_new_with_allocator ( void * ( * malloc ) ( size_t ) , void 
 
 **Нативный результат:** `struct rtree *`.
 
-**Форма вызова [`rtree_new_with_allocator`](../geo.lm2#L4181):**
+**Форма вызова [`rtree_new_with_allocator`](../geo.lm2#L4193):**
 
 ```lm2
 geo\rtree\rtree_new_with_allocator(input_malloc input_free)
@@ -356,9 +356,9 @@ geo\rtree\rtree_new_with_allocator(input_malloc input_free)
 
 **Реализация C:** [rtree.c:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-457)
 
-Источник: [rtree.h:17](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L17) · [rtree.h:20](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L20)
+Источник: [rtree.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-17) · [Адаптер LMX: geo.lm2:4185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4185) · [rtree.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-20) · [Адаптер LMX: geo.lm2:4185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4185)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: rtree: rtree_new_with_allocator](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L20)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Исходник C: rtree.h:20 (rtree: rtree_new_with_allocator)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-20) · [Адаптер LMX: geo.lm2:4185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4185)
 
 
 <a id="method-capi_2a90151301899328"></a>
@@ -378,7 +378,7 @@ void rtree_opt_relaxed_atomics ( struct rtree * tr )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`rtree_opt_relaxed_atomics`](../geo.lm2#L4350):**
+**Форма вызова [`rtree_opt_relaxed_atomics`](../geo.lm2#L4372):**
 
 ```lm2
 geo\rtree\rtree_opt_relaxed_atomics(input_tr)
@@ -386,9 +386,9 @@ geo\rtree\rtree_opt_relaxed_atomics(input_tr)
 
 **Реализация C:** [rtree.c:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-809)
 
-Источник: [rtree.c:808](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.c#L808) · [rtree.h:105](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L105) · [rtree.h:106](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L106)
+Источник: [rtree.c:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-808) · [rtree.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-105) · [Адаптер LMX: geo.lm2:4361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4361) · [rtree.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-106) · [Адаптер LMX: geo.lm2:4361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4361)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: rtree: rtree_opt_relaxed_atomics](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L106)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Исходник C: rtree.h:106 (rtree: rtree_opt_relaxed_atomics)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-106) · [Адаптер LMX: geo.lm2:4361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4361)
 
 
 <a id="method-capi_2c0a805aa5987e82"></a>
@@ -410,7 +410,7 @@ void rtree_rect ( struct rtree * tr , double * min , double * max )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`rtree_rect`](../geo.lm2#L4288):**
+**Форма вызова [`rtree_rect`](../geo.lm2#L4307):**
 
 ```lm2
 geo\rtree\rtree_rect(input_tr input_min input_max)
@@ -418,9 +418,9 @@ geo\rtree\rtree_rect(input_tr input_min input_max)
 
 **Реализация C:** [rtree.c:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-801)
 
-Источник: [rtree.h:101](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L101) · [rtree.h:102](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L102)
+Источник: [rtree.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-101) · [Адаптер LMX: geo.lm2:4298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4298) · [rtree.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-102) · [Адаптер LMX: geo.lm2:4298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4298)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: rtree: rtree_rect](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L102)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Исходник C: rtree.h:102 (rtree: rtree_rect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-102) · [Адаптер LMX: geo.lm2:4298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4298)
 
 
 <a id="method-capi_06279c98eef81c4c"></a>
@@ -432,7 +432,7 @@ rtree_scan перебирает каждый элемент в дереве.
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `@const_struct_rtree` | Пространственный индекс с ограничивающими прямоугольниками и связанными указателями на объекты приложения. † |
+| `tr` | `const: @struct_rtree` | Пространственный индекс с ограничивающими прямоугольниками и связанными указателями на объекты приложения. † |
 | `iter` | `rtree_scan_iter_callback` | Обработчик получения каждого выбранного прямоугольника и объекта; ложь прекращает обход. † |
 | `udata` | `@` | Контекст приложения, передаваемый обработчику обхода либо сравнения. † |
 
@@ -442,7 +442,7 @@ void rtree_scan ( const struct rtree * tr , bool ( * iter ) ( const double * min
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`rtree_scan`](../geo.lm2#L4213):**
+**Форма вызова [`rtree_scan`](../geo.lm2#L4229):**
 
 ```lm2
 geo\rtree\rtree_scan(input_tr input_iter input_udata)
@@ -457,9 +457,9 @@ geo\rtree\rtree_scan(input_tr input_iter input_udata)
 
 **Реализация C:** [rtree.c:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-617)
 
-Источник: [rtree.h:70](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L70) · [rtree.h:73](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L73)
+Источник: [rtree.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-70) · [Адаптер LMX: geo.lm2:4218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4218) · [rtree.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-73) · [Адаптер LMX: geo.lm2:4218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4218)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: rtree: rtree_scan](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L73)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Исходник C: rtree.h:73 (rtree: rtree_scan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-73) · [Адаптер LMX: geo.lm2:4218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4218)
 
 
 <a id="method-capi_56aedb6d5e9b2e25"></a>
@@ -471,9 +471,9 @@ rtree_search выполняет поиск в дереве и перебирае
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `@const_struct_rtree` | Пространственный индекс с ограничивающими прямоугольниками и связанными указателями на объекты приложения. † |
-| `min` | `const_double_ptr` | Минимальная координата по каждой оси прямоугольника объекта либо поиска. † |
-| `max` | `const_double_ptr` | Максимальная координата по каждой оси прямоугольника объекта либо поиска. † |
+| `tr` | `const: @struct_rtree` | Пространственный индекс с ограничивающими прямоугольниками и связанными указателями на объекты приложения. † |
+| `min` | `const: @double` | Минимальная координата по каждой оси прямоугольника объекта либо поиска. † |
+| `max` | `const: @double` | Максимальная координата по каждой оси прямоугольника объекта либо поиска. † |
 | `iter` | `rtree_search_iter_callback` | Обработчик получения каждого выбранного прямоугольника и объекта; ложь прекращает обход. † |
 | `udata` | `@` | Контекст приложения, передаваемый обработчику обхода либо сравнения. † |
 
@@ -483,7 +483,7 @@ void rtree_search ( const struct rtree * tr , const double * min , const double 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`rtree_search`](../geo.lm2#L4199):**
+**Форма вызова [`rtree_search`](../geo.lm2#L4213):**
 
 ```lm2
 geo\rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
@@ -498,9 +498,9 @@ geo\rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
 
 **Реализация C:** [rtree.c:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-578)
 
-Источник: [rtree.h:62](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L62) · [rtree.h:66](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L66)
+Источник: [rtree.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-62) · [Адаптер LMX: geo.lm2:4198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4198) · [rtree.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-66) · [Адаптер LMX: geo.lm2:4198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4198)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: rtree: rtree_search](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L66)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Исходник C: rtree.h:66 (rtree: rtree_search)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-66) · [Адаптер LMX: geo.lm2:4198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4198)
 
 <a id="scenario-more_science_rectangle_search"></a>
 **Поиск объектов в прямоугольнике**
@@ -559,7 +559,7 @@ void rtree_set_item_callbacks ( struct rtree * tr , bool ( * clone ) ( const voi
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`rtree_set_item_callbacks`](../geo.lm2#L4303):**
+**Форма вызова [`rtree_set_item_callbacks`](../geo.lm2#L4324):**
 
 ```lm2
 geo\rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
@@ -576,9 +576,9 @@ function клонирования должна возвращать true, есл
 
 **Реализация C:** [rtree.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-474)
 
-Источник: [rtree.h:30](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L30) · [rtree.h:38](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L38)
+Источник: [rtree.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-30) · [Адаптер LMX: geo.lm2:4312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4312) · [rtree.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-38) · [Адаптер LMX: geo.lm2:4312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4312)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: rtree: rtree_set_item_callbacks](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L38)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Исходник C: rtree.h:38 (rtree: rtree_set_item_callbacks)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-38) · [Адаптер LMX: geo.lm2:4312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4312)
 
 
 <a id="method-capi_12f5649112263d49"></a>
@@ -599,7 +599,7 @@ void rtree_set_udata ( struct rtree * tr , void * udata )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`rtree_set_udata`](../geo.lm2#L4274):**
+**Форма вызова [`rtree_set_udata`](../geo.lm2#L4293):**
 
 ```lm2
 geo\rtree\rtree_set_udata(input_tr input_udata)
@@ -614,6 +614,6 @@ geo\rtree\rtree_set_udata(input_tr input_udata)
 
 **Реализация C:** [rtree.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-131)
 
-Источник: [rtree.h:42](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L42) · [rtree.h:46](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L46)
+Источник: [rtree.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-42) · [Адаптер LMX: geo.lm2:4286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4286) · [rtree.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-46) · [Адаптер LMX: geo.lm2:4286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4286)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: rtree: rtree_set_udata](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L46)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: R-дерево (структура данных)](https://ru.wikipedia.org/wiki/R-%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE_%28%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Исходник C: rtree.h:46 (rtree: rtree_set_udata)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=ru#line-46) · [Адаптер LMX: geo.lm2:4286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4286)

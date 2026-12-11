@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/nnom_nnom.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [ml](../bindings/ml.lm2#L3985).
+Адаптеры: [ml](../bindings/ml.lm2#L3973).
 
 Версия: `0.4.3 API, pinned post-release snapshot 2024-04-08`.
 Записей: **267**; кандидатов вызова: **244**; scalar prototypes: **1**.

@@ -50,7 +50,7 @@ Context size inspection : v1.11.0+ These functions return the total memory footp
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `@const_LZ4F_cctx` | Frame-compression context holding frame settings, compression history, temporary buffers, and checksum state. † |
+| `cctx` | `const: @LZ4F_cctx` | Frame-compression context holding frame settings, compression history, temporary buffers, and checksum state. † |
 
 **LMX result type:** `size_t`.
 
@@ -60,7 +60,7 @@ LZ4FLIB_STATIC_API size_t LZ4F_cctx_size ( const LZ4F_cctx * cctx )
 
 **Native result:** `size_t`.
 
-**Call shape [`LZ4F_cctx_size`](../archive.lm2#L2926):**
+**Call shape [`LZ4F_cctx_size`](../archive.lm2#L2889):**
 
 ```lm2
 archive\lz4\LZ4F_cctx_size(input_cctx)
@@ -80,9 +80,9 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [lz4frame.c:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-905)
 
-Source: [lz4frame.h:902](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L902) · [lz4frame.h:905](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L905)
+Source: [lz4frame.h:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-902) · [LMX adapter: archive.lm2:2882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2882) · [lz4frame.h:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-905) · [LMX adapter: archive.lm2:2882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2882)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_cctx_size](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L905)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:905 (lz4: LZ4F_cctx_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-905) · [LMX adapter: archive.lm2:2882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2882)
 
 
 <a id="method-capi_2e464b35b2defd0e"></a>
@@ -97,7 +97,7 @@ will write the frame header into dstBuffer. Success is guaranteed when dstCapaci
 | `cctx` | `@LZ4F_cctx` | Frame-compression context holding frame settings, compression history, temporary buffers, and checksum state. † |
 | `dstBuffer` | `@` | Destination for encoded LZ4 frame headers, blocks, or trailer emitted by this call. † |
 | `dstCapacity` | `size_t` | Available destination capacity in bytes. † |
-| `prefsPtr` | `@const_LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
+| `prefsPtr` | `const: @LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
 
 **LMX result type:** `size_t`.
 
@@ -108,7 +108,7 @@ LZ4FLIB_API size_t LZ4F_compressBegin ( LZ4F_cctx * cctx , void * dstBuffer , si
 **Result:** : number of bytes written into dstBuffer for the header
 or an error code (which can be tested using LZ4F_isError())
 
-**Call shape [`LZ4F_compressBegin`](../archive.lm2#L1837):**
+**Call shape [`LZ4F_compressBegin`](../archive.lm2#L1757):**
 
 ```lm2
 archive\lz4\LZ4F_compressBegin(input_cctx input_dstBuffer input_dstCapacity input_prefsPtr)
@@ -116,9 +116,9 @@ archive\lz4\LZ4F_compressBegin(input_cctx input_dstBuffer input_dstCapacity inpu
 
 **C implementation:** [lz4frame.c:1093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-1093)
 
-Source: [lz4frame.h:375](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L375) · [lz4frame.h:386](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L386)
+Source: [lz4frame.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-375) · [LMX adapter: archive.lm2:1738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1738) · [lz4frame.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-386) · [LMX adapter: archive.lm2:1738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1738)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_compressBegin](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L386)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:386 (lz4: LZ4F_compressBegin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-386) · [LMX adapter: archive.lm2:1738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1738)
 
 
 <a id="method-capi_6e734cddaa8451e5"></a>
@@ -133,8 +133,8 @@ stable since v1.10 Inits streaming dictionary compression, and writes the frame 
 | `cctx` | `@LZ4F_cctx` | Frame-compression context holding frame settings, compression history, temporary buffers, and checksum state. † |
 | `dstBuffer` | `@` | Destination for encoded LZ4 frame headers, blocks, or trailer emitted by this call. † |
 | `dstCapacity` | `size_t` | Available destination capacity in bytes. † |
-| `cdict` | `@const_LZ4F_CDict` | Prepared compression dictionary containing reusable dictionary bytes and search state. † |
-| `prefsPtr` | `@const_LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
+| `cdict` | `const: @LZ4F_CDict` | Prepared compression dictionary containing reusable dictionary bytes and search state. † |
+| `prefsPtr` | `const: @LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
 
 **LMX result type:** `size_t`.
 
@@ -145,7 +145,7 @@ LZ4FLIB_API size_t LZ4F_compressBegin_usingCDict ( LZ4F_cctx * cctx , void * dst
 **Result:** : number of bytes written into dstBuffer for the header,
 or an error code, which can be tested using LZ4F_isError().
 
-**Call shape [`LZ4F_compressBegin_usingCDict`](../archive.lm2#L1777):**
+**Call shape [`LZ4F_compressBegin_usingCDict`](../archive.lm2#L1691):**
 
 ```lm2
 archive\lz4\LZ4F_compressBegin_usingCDict(input_cctx input_dstBuffer input_dstCapacity input_cdict input_prefsPtr)
@@ -153,9 +153,9 @@ archive\lz4\LZ4F_compressBegin_usingCDict(input_cctx input_dstBuffer input_dstCa
 
 **C implementation:** [lz4frame.c:1112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-1112)
 
-Source: [lz4frame.h:731](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L731) · [lz4frame.h:740](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L740)
+Source: [lz4frame.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-731) · [LMX adapter: archive.lm2:1670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1670) · [lz4frame.h:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-740) · [LMX adapter: archive.lm2:1670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1670)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_compressBegin_usingCDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L740)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:740 (lz4: LZ4F_compressBegin_usingCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-740) · [LMX adapter: archive.lm2:1670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1670)
 
 
 <a id="method-capi_bf973f07b73f3eb5"></a>
@@ -170,9 +170,9 @@ stable since v1.10 Inits dictionary compression streaming, and writes the frame 
 | `cctx` | `@LZ4F_cctx` | Frame-compression context holding frame settings, compression history, temporary buffers, and checksum state. † |
 | `dstBuffer` | `@` | Destination for encoded LZ4 frame headers, blocks, or trailer emitted by this call. † |
 | `dstCapacity` | `size_t` | Available destination capacity in bytes. † |
-| `dictBuffer` | `const_void_ptr` | Dictionary bytes used as compression history. † |
+| `dictBuffer` | `const: @` | Dictionary bytes used as compression history. † |
 | `dictSize` | `size_t` | Dictionary length in bytes. † |
-| `prefsPtr` | `@const_LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
+| `prefsPtr` | `const: @LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
 
 **LMX result type:** `size_t`.
 
@@ -189,7 +189,7 @@ The dictionary is digested at each frame start, for its compression level : fast
 but less thoroughly at fast levels (frames can be slightly larger than with a CDict, or smaller at level 2).
 To compress multiple frames, prefer a CDict.
 
-**Call shape [`LZ4F_compressBegin_usingDict`](../archive.lm2#L1754):**
+**Call shape [`LZ4F_compressBegin_usingDict`](../archive.lm2#L1665):**
 
 ```lm2
 archive\lz4\LZ4F_compressBegin_usingDict(input_cctx input_dstBuffer input_dstCapacity input_dictBuffer input_dictSize input_prefsPtr)
@@ -197,9 +197,9 @@ archive\lz4\LZ4F_compressBegin_usingDict(input_cctx input_dstBuffer input_dstCap
 
 **C implementation:** [lz4frame.c:1102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-1102)
 
-Source: [lz4frame.h:656](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L656) · [lz4frame.h:672](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L672)
+Source: [lz4frame.h:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-656) · [LMX adapter: archive.lm2:1638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1638) · [lz4frame.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-672) · [LMX adapter: archive.lm2:1638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1638)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_compressBegin_usingDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L672)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:672 (lz4: LZ4F_compressBegin_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-672) · [LMX adapter: archive.lm2:1638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1638)
 
 
 <a id="method-capi_6d7e0d1c4c02c5e9"></a>
@@ -212,7 +212,7 @@ Provides minimum dstCapacity required to guarantee success of LZ4F_compressUpdat
 | Name | LMX type | Meaning |
 |---|---|---|
 | `srcSize` | `size_t` | Number of uncompressed input bytes, also used when computing an output bound. † |
-| `prefsPtr` | `@const_LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
+| `prefsPtr` | `const: @LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
 
 **LMX result type:** `size_t`.
 
@@ -235,7 +235,7 @@ minimum capacity of dstBuffer for a given srcSize to handle worst case scenario.
 LZ4F_preferences_t structure is optional : if NULL, preferences will be set to cover worst case scenario.
 This function cannot fail.
 
-**Call shape [`LZ4F_compressBound`](../archive.lm2#L2680):**
+**Call shape [`LZ4F_compressBound`](../archive.lm2#L2637):**
 
 ```lm2
 archive\lz4\LZ4F_compressBound(input_srcSize input_prefsPtr)
@@ -254,9 +254,9 @@ LZ4F_compressBound() :
 
 **C implementation:** [lz4frame.c:1128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-1128)
 
-Source: [lz4frame.c:1123](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L1123) · [lz4frame.h:390](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L390) · [lz4frame.h:412](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L412)
+Source: [lz4frame.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-1123) · [lz4frame.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-390) · [LMX adapter: archive.lm2:2616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2616) · [lz4frame.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-412) · [LMX adapter: archive.lm2:2616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2616)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_compressBound](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L412)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:412 (lz4: LZ4F_compressBound)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-412) · [LMX adapter: archive.lm2:2616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2616)
 
 
 <a id="method-capi_956619cc8a84e6e8"></a>
@@ -271,7 +271,7 @@ To properly finish an LZ4 frame, invoke LZ4F_compressEnd().
 | `cctx` | `@LZ4F_cctx` | Frame-compression context holding frame settings, compression history, temporary buffers, and checksum state. † |
 | `dstBuffer` | `@` | Destination for encoded LZ4 frame headers, blocks, or trailer emitted by this call. † |
 | `dstCapacity` | `size_t` | Available destination capacity in bytes. † |
-| `cOptPtr` | `@const_LZ4F_compressOptions_t` | Per-call compression options, including whether the source buffer remains stable. † |
+| `cOptPtr` | `const: @LZ4F_compressOptions_t` | Per-call compression options, including whether the source buffer remains stable. † |
 
 **LMX result type:** `size_t`.
 
@@ -284,7 +284,7 @@ or an error code if it fails (which can be tested using LZ4F_isError())
 dstCapacity == 0 is rejected (LZ4F_ERROR_dstCapacity_tooSmall), without modifying the frame.
 Once completed, or after an error, `cctx` is available again for another compression task.
 
-**Call shape [`LZ4F_compressEnd`](../archive.lm2#L1799):**
+**Call shape [`LZ4F_compressEnd`](../archive.lm2#L1715):**
 
 ```lm2
 archive\lz4\LZ4F_compressEnd(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
@@ -307,9 +307,9 @@ LZ4F_compressOptions_t structure is optional : you can provide NULL as argument.
 
 **C implementation:** [lz4frame.c:2656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2656)
 
-Source: [lz4frame.c:2645](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2645) · [lz4frame.h:452](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L452) · [lz4frame.h:466](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L466)
+Source: [lz4frame.c:2645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2645) · [lz4frame.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-452) · [LMX adapter: archive.lm2:1696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1696) · [lz4frame.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-466) · [LMX adapter: archive.lm2:1696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1696)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_compressEnd](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L466)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:466 (lz4: LZ4F_compressEnd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-466) · [LMX adapter: archive.lm2:1696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1696)
 
 
 <a id="method-capi_4c9e983d4377eba2"></a>
@@ -323,9 +323,9 @@ Compress srcBuffer content into an LZ4-compressed frame. It's a one shot operati
 |---|---|---|
 | `dstBuffer` | `@` | Destination for encoded LZ4 frame headers, blocks, or trailer emitted by this call. † |
 | `dstCapacity` | `size_t` | Available destination capacity in bytes. † |
-| `srcBuffer` | `const_void_ptr` | Uncompressed input bytes to encode in the LZ4 frame. † |
+| `srcBuffer` | `const: @` | Uncompressed input bytes to encode in the LZ4 frame. † |
 | `srcSize` | `size_t` | Number of uncompressed input bytes, also used when computing an output bound. † |
-| `preferencesPtr` | `@const_LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
+| `preferencesPtr` | `const: @LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
 
 **LMX result type:** `size_t`.
 
@@ -336,7 +336,7 @@ LZ4FLIB_API size_t LZ4F_compressFrame ( void * dstBuffer , size_t dstCapacity , 
 **Result:** : number of bytes written into dstBuffer.
 or an error code if it fails (can be tested using LZ4F_isError())
 
-**Call shape [`LZ4F_compressFrame`](../archive.lm2#L2540):**
+**Call shape [`LZ4F_compressFrame`](../archive.lm2#L2491):**
 
 ```lm2
 archive\lz4\LZ4F_compressFrame(input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_preferencesPtr)
@@ -369,9 +369,9 @@ The LZ4F_preferences_t structure is optional : you can provide NULL as argument.
 
 **C implementation:** [lz4frame.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-649)
 
-Source: [lz4frame.c:641](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L641) · [lz4frame.h:264](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L264) · [lz4frame.h:284](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L284)
+Source: [lz4frame.c:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-641) · [lz4frame.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-264) · [LMX adapter: archive.lm2:2473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2473) · [lz4frame.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-284) · [LMX adapter: archive.lm2:2473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2473)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_compressFrame](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L284)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:284 (lz4: LZ4F_compressFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-284) · [LMX adapter: archive.lm2:2473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2473)
 
 
 <a id="method-capi_edec6f0d099544d1"></a>
@@ -384,7 +384,7 @@ Returns the maximum possible compressed size with LZ4F_compressFrame() given src
 | Name | LMX type | Meaning |
 |---|---|---|
 | `srcSize` | `size_t` | Number of uncompressed input bytes, also used when computing an output bound. † |
-| `preferencesPtr` | `@const_LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
+| `preferencesPtr` | `const: @LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
 
 **LMX result type:** `size_t`.
 
@@ -394,7 +394,7 @@ LZ4FLIB_API size_t LZ4F_compressFrameBound ( size_t srcSize , const LZ4F_prefere
 
 **Native result:** `size_t`.
 
-**Call shape [`LZ4F_compressFrameBound`](../archive.lm2#L2656):**
+**Call shape [`LZ4F_compressFrameBound`](../archive.lm2#L2612):**
 
 ```lm2
 archive\lz4\LZ4F_compressFrameBound(input_srcSize input_preferencesPtr)
@@ -402,9 +402,9 @@ archive\lz4\LZ4F_compressFrameBound(input_srcSize input_preferencesPtr)
 
 **C implementation:** [lz4frame.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-470)
 
-Source: [lz4frame.h:288](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L288) · [lz4frame.h:294](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L294)
+Source: [lz4frame.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-288) · [LMX adapter: archive.lm2:2600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2600) · [lz4frame.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-294) · [LMX adapter: archive.lm2:2600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2600)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_compressFrameBound](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L294)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:294 (lz4: LZ4F_compressFrameBound)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-294) · [LMX adapter: archive.lm2:2600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2600)
 
 
 <a id="method-capi_315fd6294166b280"></a>
@@ -419,10 +419,10 @@ stable since v1.10 Compress an entire srcBuffer into a valid LZ4 frame using a d
 | `cctx` | `@LZ4F_cctx` | Frame-compression context holding frame settings, compression history, temporary buffers, and checksum state. † |
 | `dst` | `@` | Destination storage for the operation result. † |
 | `dstCapacity` | `size_t` | Available capacity of the `dst` buffer. † |
-| `src` | `const_void_ptr` | Source data used by the operation. † |
+| `src` | `const: @` | Source data used by the operation. † |
 | `srcSize` | `size_t` | Length or extent of the data referenced by `src`. † |
-| `cdict` | `@const_LZ4F_CDict` | Prepared compression dictionary containing reusable dictionary bytes and search state. † |
-| `preferencesPtr` | `@const_LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
+| `cdict` | `const: @LZ4F_CDict` | Prepared compression dictionary containing reusable dictionary bytes and search state. † |
+| `preferencesPtr` | `const: @LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
 
 **LMX result type:** `size_t`.
 
@@ -439,7 +439,7 @@ this entry point uses the dictionary for each block.
 : number of bytes written into dstBuffer,
 or an error code if it fails (can be tested using LZ4F_isError())
 
-**Call shape [`LZ4F_compressFrame_usingCDict`](../archive.lm2#L1696):**
+**Call shape [`LZ4F_compressFrame_usingCDict`](../archive.lm2#L1603):**
 
 ```lm2
 archive\lz4\LZ4F_compressFrame_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict input_preferencesPtr)
@@ -462,9 +462,9 @@ however, it's the only way to provide a dictID, so it's not recommended.
 
 **C implementation:** [lz4frame.c:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-580)
 
-Source: [lz4frame.c:570](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L570) · [lz4frame.h:711](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L711) · [lz4frame.h:725](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L725)
+Source: [lz4frame.c:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-570) · [lz4frame.h:711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-711) · [LMX adapter: archive.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1575) · [lz4frame.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-725) · [LMX adapter: archive.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1575)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_compressFrame_usingCDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L725)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:725 (lz4: LZ4F_compressFrame_usingCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-725) · [LMX adapter: archive.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1575)
 
 
 <a id="method-capi_5b4eef8c2c74fc46"></a>
@@ -479,9 +479,9 @@ LZ4F_compressUpdate() can be called repetitively to compress as much data as nec
 | `cctx` | `@LZ4F_cctx` | Frame-compression context holding frame settings, compression history, temporary buffers, and checksum state. † |
 | `dstBuffer` | `@` | Destination for encoded LZ4 frame headers, blocks, or trailer emitted by this call. † |
 | `dstCapacity` | `size_t` | Available destination capacity in bytes. † |
-| `srcBuffer` | `const_void_ptr` | Uncompressed input bytes to encode in the LZ4 frame. † |
+| `srcBuffer` | `const: @` | Uncompressed input bytes to encode in the LZ4 frame. † |
 | `srcSize` | `size_t` | Number of uncompressed input bytes, also used when computing an output bound. † |
-| `cOptPtr` | `@const_LZ4F_compressOptions_t` | Per-call compression options, including whether the source buffer remains stable. † |
+| `cOptPtr` | `const: @LZ4F_compressOptions_t` | Per-call compression options, including whether the source buffer remains stable. † |
 
 **LMX result type:** `size_t`.
 
@@ -496,7 +496,7 @@ or an error code if it fails (which can be tested using LZ4F_isError())
 or an error code if it fails (which can be tested using LZ4F_isError())
 After an error, the frame is invalidated, and must be restarted with LZ4F_compressBegin().
 
-**Call shape [`LZ4F_compressUpdate`](../archive.lm2#L1724):**
+**Call shape [`LZ4F_compressUpdate`](../archive.lm2#L1633):**
 
 ```lm2
 archive\lz4\LZ4F_compressUpdate(input_cctx input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_cOptPtr)
@@ -525,9 +525,9 @@ is optional : provide NULL to mean "default".
 
 **C implementation:** [lz4frame.c:2538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2538)
 
-Source: [lz4frame.c:2523](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2523) · [lz4frame.h:414](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L414) · [lz4frame.h:429](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L429)
+Source: [lz4frame.c:2523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2523) · [lz4frame.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-414) · [LMX adapter: archive.lm2:1608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1608) · [lz4frame.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-429) · [LMX adapter: archive.lm2:1608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1608)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_compressUpdate](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L429)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:429 (lz4: LZ4F_compressUpdate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-429) · [LMX adapter: archive.lm2:1608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1608)
 
 
 <a id="method-capi_519ff7bfd8138dc3"></a>
@@ -545,7 +545,7 @@ LZ4FLIB_API int LZ4F_compressionLevel_max ( void )
 
 **Result:** maximum allowed compression level (currently: 12)
 
-**Call shape [`LZ4F_compressionLevel_max`](../archive.lm2#L2699):**
+**Call shape [`LZ4F_compressionLevel_max`](../archive.lm2#L2656):**
 
 ```lm2
 archive\lz4\LZ4F_compressionLevel_max()
@@ -565,9 +565,9 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [lz4frame.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-409)
 
-Source: [lz4frame.h:297](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L297) · [lz4frame.h:300](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L300)
+Source: [lz4frame.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-297) · [LMX adapter: archive.lm2:2650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2650) · [lz4frame.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-300) · [LMX adapter: archive.lm2:2650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2650)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_compressionLevel_max](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L300)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:300 (lz4: LZ4F_compressionLevel_max)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-300) · [LMX adapter: archive.lm2:2650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2650)
 
 
 <a id="method-capi_3f7c1ab22daa31ba"></a>
@@ -579,7 +579,7 @@ stable since v1.10 When compressing multiple messages / blocks using the same di
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `const_void_ptr` | Dictionary bytes used as compression history. † |
+| `dictBuffer` | `const: @` | Dictionary bytes used as compression history. † |
 | `dictSize` | `size_t` | Dictionary length in bytes. † |
 
 **LMX result type:** `@LZ4F_CDict`.
@@ -590,7 +590,7 @@ LZ4FLIB_API LZ4F_CDict * LZ4F_createCDict ( const void * dictBuffer , size_t dic
 
 **Result:** : digested dictionary for compression, or NULL if failed
 
-**Call shape [`LZ4F_createCDict`](../archive.lm2#L1616):**
+**Call shape [`LZ4F_createCDict`](../archive.lm2#L1520):**
 
 ```lm2
 archive\lz4\LZ4F_createCDict(input_dictBuffer input_dictSize)
@@ -609,9 +609,9 @@ can be released after LZ4F_CDict creation, since its content is copied within CD
 
 **C implementation:** [lz4frame.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-742)
 
-Source: [lz4frame.c:736](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L736) · [lz4frame.h:703](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L703) · [lz4frame.h:708](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L708)
+Source: [lz4frame.c:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-736) · [lz4frame.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-703) · [LMX adapter: archive.lm2:1508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1508) · [lz4frame.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-708) · [LMX adapter: archive.lm2:1508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1508)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_createCDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L708)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:708 (lz4: LZ4F_createCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-708) · [LMX adapter: archive.lm2:1508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1508)
 
 
 <a id="method-capi_2189444d6c02c9db"></a>
@@ -624,7 +624,7 @@ Source: [lz4frame.c:736](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 | Name | LMX type | Meaning |
 |---|---|---|
 | `customMem` | `LZ4F_CustomMem` | Allocation, optional zero-allocation, and free callbacks with their opaque context. † |
-| `dictBuffer` | `const_void_ptr` | Dictionary bytes used as compression history. † |
+| `dictBuffer` | `const: @` | Dictionary bytes used as compression history. † |
 | `dictSize` | `size_t` | Dictionary length in bytes. † |
 
 **LMX result type:** `@LZ4F_CDict`.
@@ -635,7 +635,7 @@ LZ4FLIB_STATIC_API LZ4F_CDict * LZ4F_createCDict_advanced ( LZ4F_CustomMem custo
 
 **Native result:** `LZ4F_CDict *`.
 
-**Call shape [`LZ4F_createCDict_advanced`](../archive.lm2#L1374):**
+**Call shape [`LZ4F_createCDict_advanced`](../archive.lm2#L1275):**
 
 ```lm2
 archive\lz4\LZ4F_createCDict_advanced(input_customMem input_dictBuffer input_dictSize)
@@ -643,9 +643,9 @@ archive\lz4\LZ4F_createCDict_advanced(input_customMem input_dictBuffer input_dic
 
 **C implementation:** [lz4frame.c:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-699)
 
-Source: [lz4frame.c:694](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L694) · [lz4frame.h:900](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L900)
+Source: [lz4frame.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-694) · [lz4frame.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-900) · [LMX adapter: archive.lm2:1263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1263)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_createCDict_advanced](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L900)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:900 (lz4: LZ4F_createCDict_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-900) · [LMX adapter: archive.lm2:1263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1263)
 
 
 <a id="method-capi_5f4bfc960aab214d"></a>
@@ -668,7 +668,7 @@ LZ4FLIB_API LZ4F_errorCode_t LZ4F_createCompressionContext ( LZ4F_cctx * * cctxP
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Call shape [`LZ4F_createCompressionContext`](../archive.lm2#L2556):**
+**Call shape [`LZ4F_createCompressionContext`](../archive.lm2#L2507):**
 
 ```lm2
 archive\lz4\LZ4F_createCompressionContext(input_cctxPtr input_version)
@@ -697,9 +697,9 @@ Object can release its memory using LZ4F_freeCompressionContext();
 
 **C implementation:** [lz4frame.c:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-785)
 
-Source: [lz4frame.c:776](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L776) · [lz4frame.h:339](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L339) · [lz4frame.h:354](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L354)
+Source: [lz4frame.c:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-776) · [lz4frame.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-339) · [LMX adapter: archive.lm2:2496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2496) · [lz4frame.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-354) · [LMX adapter: archive.lm2:2496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2496)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_createCompressionContext](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L354)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:354 (lz4: LZ4F_createCompressionContext)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-354) · [LMX adapter: archive.lm2:2496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2496)
 
 
 <a id="method-capi_cc52dedfe58be919"></a>
@@ -722,7 +722,7 @@ LZ4FLIB_STATIC_API LZ4F_cctx * LZ4F_createCompressionContext_advanced ( LZ4F_Cus
 
 **Native result:** `LZ4F_cctx *`.
 
-**Call shape [`LZ4F_createCompressionContext_advanced`](../archive.lm2#L1387):**
+**Call shape [`LZ4F_createCompressionContext_advanced`](../archive.lm2#L1289):**
 
 ```lm2
 archive\lz4\LZ4F_createCompressionContext_advanced(input_customMem input_version)
@@ -730,9 +730,9 @@ archive\lz4\LZ4F_createCompressionContext_advanced(input_customMem input_version
 
 **C implementation:** [lz4frame.c:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-763)
 
-Source: [lz4frame.c:758](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L758) · [lz4frame.h:898](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L898)
+Source: [lz4frame.c:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-758) · [lz4frame.h:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-898) · [LMX adapter: archive.lm2:1280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1280)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_createCompressionContext_advanced](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L898)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:898 (lz4: LZ4F_createCompressionContext_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-898) · [LMX adapter: archive.lm2:1280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1280)
 
 
 <a id="method-capi_8b2d0118f6b5ca8a"></a>
@@ -755,7 +755,7 @@ LZ4FLIB_API LZ4F_errorCode_t LZ4F_createDecompressionContext ( LZ4F_dctx * * dct
 
 **Result:** : if != 0, there was an error during context creation.
 
-**Call shape [`LZ4F_createDecompressionContext`](../archive.lm2#L2572):**
+**Call shape [`LZ4F_createDecompressionContext`](../archive.lm2#L2523):**
 
 ```lm2
 archive\lz4\LZ4F_createDecompressionContext(input_dctxPtr input_version)
@@ -773,9 +773,9 @@ Object can later be released using LZ4F_freeDecompressionContext().
 
 **C implementation:** [lz4frame.c:2771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2771)
 
-Source: [lz4frame.c:2764](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2764) · [lz4frame.h:490](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L490) · [lz4frame.h:500](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L500)
+Source: [lz4frame.c:2764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2764) · [lz4frame.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-490) · [LMX adapter: archive.lm2:2512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2512) · [lz4frame.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-500) · [LMX adapter: archive.lm2:2512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2512)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_createDecompressionContext](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L500)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:500 (lz4: LZ4F_createDecompressionContext)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-500) · [LMX adapter: archive.lm2:2512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2512)
 
 
 <a id="method-capi_1576e5d628e1ea65"></a>
@@ -796,7 +796,7 @@ LZ4FLIB_STATIC_API LZ4F_dctx * LZ4F_createDecompressionContext_advanced ( LZ4F_C
 
 **Native result:** `LZ4F_dctx *`.
 
-**Call shape [`LZ4F_createDecompressionContext_advanced`](../archive.lm2#L1398):**
+**Call shape [`LZ4F_createDecompressionContext_advanced`](../archive.lm2#L1301):**
 
 ```lm2
 archive\lz4\LZ4F_createDecompressionContext_advanced(input_customMem input_version)
@@ -804,9 +804,9 @@ archive\lz4\LZ4F_createDecompressionContext_advanced(input_customMem input_versi
 
 **C implementation:** [lz4frame.c:2754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2754)
 
-Source: [lz4frame.h:899](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L899)
+Source: [lz4frame.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-899) · [LMX adapter: archive.lm2:1293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1293)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_createDecompressionContext_advanced](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L899)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:899 (lz4: LZ4F_createDecompressionContext_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-899) · [LMX adapter: archive.lm2:1293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1293)
 
 
 <a id="method-capi_19025645f5c9748a"></a>
@@ -816,7 +816,7 @@ Source: [lz4frame.h:899](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `@const_LZ4F_dctx` | Frame-decompression context holding parsing stage, decoded frame metadata, buffers, and dictionary history. † |
+| `dctx` | `const: @LZ4F_dctx` | Frame-decompression context holding parsing stage, decoded frame metadata, buffers, and dictionary history. † |
 
 **LMX result type:** `size_t`.
 
@@ -826,7 +826,7 @@ LZ4FLIB_STATIC_API size_t LZ4F_dctx_size ( const LZ4F_dctx * dctx )
 
 **Native result:** `size_t`.
 
-**Call shape [`LZ4F_dctx_size`](../archive.lm2#L2936):**
+**Call shape [`LZ4F_dctx_size`](../archive.lm2#L2900):**
 
 ```lm2
 archive\lz4\LZ4F_dctx_size(input_dctx)
@@ -834,9 +834,9 @@ archive\lz4\LZ4F_dctx_size(input_dctx)
 
 **C implementation:** [lz4frame.c:2795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2795)
 
-Source: [lz4frame.h:906](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L906)
+Source: [lz4frame.h:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-906) · [LMX adapter: archive.lm2:2894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2894)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_dctx_size](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L906)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:906 (lz4: LZ4F_dctx_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-906) · [LMX adapter: archive.lm2:2894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2894)
 
 
 <a id="method-capi_682724a25a80e59f"></a>
@@ -851,9 +851,9 @@ Incrementally decompresses an LZ4 frame into user-provided buffers.
 | `dctx` | `@LZ4F_dctx` | [in] A valid decompression context created by LZ4F_createDecompressionContext(). |
 | `dstBuffer` | `@` | [out] Destination buffer for decompressed bytes. May change between calls. |
 | `dstSizePtr` | `@size_t` | [in,out] In: capacity of `dstBuffer` in bytes. Out: number of bytes written (<= input value). |
-| `srcBuffer` | `const_void_ptr` | [in] Source buffer containing (more) compressed data. May point to the middle of a larger buffer. |
+| `srcBuffer` | `const: @` | [in] Source buffer containing (more) compressed data. May point to the middle of a larger buffer. |
 | `srcSizePtr` | `@size_t` | [in,out] In: number of available bytes in `srcBuffer.` Out: number of bytes consumed (<= input value). |
-| `dOptPtr` | `@const_LZ4F_decompressOptions_t` | Per-call decompression options, including destination stability and checksum handling. † |
+| `dOptPtr` | `const: @LZ4F_decompressOptions_t` | Per-call decompression options, including destination stability and checksum handling. † |
 
 **LMX result type:** `size_t`.
 
@@ -876,7 +876,7 @@ error  An error code; test with LZ4F_isError(ret).
 The size pointers still report
 the bytes consumed and produced before the error, but produced bytes may be invalid. After an error, dctx is not resumable: call LZ4F_resetDecompressionContext() before reusing it.
 
-**Call shape [`LZ4F_decompress`](../archive.lm2#L1922):**
+**Call shape [`LZ4F_decompress`](../archive.lm2#L1847):**
 
 ```lm2
 archive\lz4\LZ4F_decompress(input_dctx input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dOptPtr)
@@ -935,9 +935,9 @@ LZ4F_createDecompressionContext(), LZ4F_freeDecompressionContext()
 
 **C implementation:** [lz4frame.c:3170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-3170)
 
-Source: [lz4frame.c:3152](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L3152) · [lz4frame.h:571](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L571) · [lz4frame.h:625](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L625)
+Source: [lz4frame.c:3152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-3152) · [lz4frame.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-571) · [LMX adapter: archive.lm2:1817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1817) · [lz4frame.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-625) · [LMX adapter: archive.lm2:1817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1817)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_decompress](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L625)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:625 (lz4: LZ4F_decompress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-625) · [LMX adapter: archive.lm2:1817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1817)
 
 
 <a id="method-capi_06a5c94488ccffbb"></a>
@@ -952,11 +952,11 @@ stable since v1.10 Same as LZ4F_decompress(), using a predefined dictionary. Dic
 | `dctxPtr` | `@LZ4F_dctx` | Frame-decompression context holding parsing stage, decoded frame metadata, buffers, and dictionary history. † |
 | `dstBuffer` | `@` | Destination for decompressed bytes. † |
 | `dstSizePtr` | `@size_t` | Destination capacity on entry; receives the number of decompressed bytes produced. † |
-| `srcBuffer` | `const_void_ptr` | Compressed frame bytes to decode or inspect. † |
+| `srcBuffer` | `const: @` | Compressed frame bytes to decode or inspect. † |
 | `srcSizePtr` | `@size_t` | Available compressed input bytes on entry; receives the number consumed. † |
-| `dict` | `const_void_ptr` | Dictionary bytes used to resolve compressed back-references. † |
+| `dict` | `const: @` | Dictionary bytes used to resolve compressed back-references. † |
 | `dictSize` | `size_t` | Length or extent of the data referenced by `dict`. † |
-| `decompressOptionsPtr` | `@const_LZ4F_decompressOptions_t` | Per-call decompression options, including destination stability and checksum handling. † |
+| `decompressOptionsPtr` | `const: @LZ4F_decompressOptions_t` | Per-call decompression options, including destination stability and checksum handling. † |
 
 **LMX result type:** `size_t`.
 
@@ -966,7 +966,7 @@ LZ4FLIB_API size_t LZ4F_decompress_usingDict ( LZ4F_dctx * dctxPtr , void * dstB
 
 **Native result:** `size_t`.
 
-**Call shape [`LZ4F_decompress_usingDict`](../archive.lm2#L1888):**
+**Call shape [`LZ4F_decompress_usingDict`](../archive.lm2#L1812):**
 
 ```lm2
 archive\lz4\LZ4F_decompress_usingDict(input_dctxPtr input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dict input_dictSize input_decompressOptionsPtr)
@@ -984,9 +984,9 @@ It must remain accessible throughout the entire frame decoding.
 
 **C implementation:** [lz4frame.c:3583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-3583)
 
-Source: [lz4frame.c:3578](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L3578) · [lz4frame.h:677](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L677) · [lz4frame.h:682](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L682)
+Source: [lz4frame.c:3578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-3578) · [lz4frame.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-677) · [LMX adapter: archive.lm2:1789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1789) · [lz4frame.h:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-682) · [LMX adapter: archive.lm2:1789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1789)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_decompress_usingDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L682)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:682 (lz4: LZ4F_decompress_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-682) · [LMX adapter: archive.lm2:1789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1789)
 
 
 <a id="method-capi_ec3c95732054f619"></a>
@@ -1001,7 +1001,7 @@ When data must be generated and sent immediately, without waiting for a block to
 | `cctx` | `@LZ4F_cctx` | Frame-compression context holding frame settings, compression history, temporary buffers, and checksum state. † |
 | `dstBuffer` | `@` | Destination for encoded LZ4 frame headers, blocks, or trailer emitted by this call. † |
 | `dstCapacity` | `size_t` | Available destination capacity in bytes. † |
-| `cOptPtr` | `@const_LZ4F_compressOptions_t` | Per-call compression options, including whether the source buffer remains stable. † |
+| `cOptPtr` | `const: @LZ4F_compressOptions_t` | Per-call compression options, including whether the source buffer remains stable. † |
 
 **LMX result type:** `size_t`.
 
@@ -1014,7 +1014,7 @@ or an error code if it fails (which can be tested using LZ4F_isError())
 dstCapacity == 0 is rejected (LZ4F_ERROR_dstCapacity_tooSmall) when output remains, without modifying the frame.
 LZ4F_flush() requires a frame in progress.
 
-**Call shape [`LZ4F_flush`](../archive.lm2#L1815):**
+**Call shape [`LZ4F_flush`](../archive.lm2#L1733):**
 
 ```lm2
 archive\lz4\LZ4F_flush(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
@@ -1042,9 +1042,9 @@ LZ4F_compressOptions_t* is optional : NULL is a valid argument.
 
 **C implementation:** [lz4frame.c:2619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2619)
 
-Source: [lz4frame.c:2606](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2606) · [lz4frame.h:434](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L434) · [lz4frame.h:448](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L448)
+Source: [lz4frame.c:2606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2606) · [lz4frame.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-434) · [LMX adapter: archive.lm2:1696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1696) · [lz4frame.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-448) · [LMX adapter: archive.lm2:1696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1696)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_flush](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L448)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:448 (lz4: LZ4F_flush)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-448) · [LMX adapter: archive.lm2:1696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1696)
 
 
 <a id="method-capi_87a1ab23603124d8"></a>
@@ -1062,7 +1062,7 @@ LZ4FLIB_API void LZ4F_freeCDict ( LZ4F_CDict * CDict )
 
 **Native result:** `void`.
 
-**Call shape [`LZ4F_freeCDict`](../archive.lm2#L2800):**
+**Call shape [`LZ4F_freeCDict`](../archive.lm2#L2757):**
 
 ```lm2
 archive\lz4\LZ4F_freeCDict(input_CDict)
@@ -1070,9 +1070,9 @@ archive\lz4\LZ4F_freeCDict(input_CDict)
 
 **C implementation:** [lz4frame.c:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-748)
 
-Source: [lz4frame.h:709](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L709)
+Source: [lz4frame.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-709) · [LMX adapter: archive.lm2:2753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2753)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_freeCDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L709)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:709 (lz4: LZ4F_freeCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-709) · [LMX adapter: archive.lm2:2753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2753)
 
 
 <a id="method-capi_f5c52f591f5cb304"></a>
@@ -1092,7 +1092,7 @@ LZ4FLIB_API LZ4F_errorCode_t LZ4F_freeCompressionContext ( LZ4F_cctx * cctx )
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Call shape [`LZ4F_freeCompressionContext`](../archive.lm2#L2810):**
+**Call shape [`LZ4F_freeCompressionContext`](../archive.lm2#L2768):**
 
 ```lm2
 archive\lz4\LZ4F_freeCompressionContext(input_cctx)
@@ -1100,9 +1100,9 @@ archive\lz4\LZ4F_freeCompressionContext(input_cctx)
 
 **C implementation:** [lz4frame.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-796)
 
-Source: [lz4frame.h:355](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L355)
+Source: [lz4frame.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-355) · [LMX adapter: archive.lm2:2762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2762)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_freeCompressionContext](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L355)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:355 (lz4: LZ4F_freeCompressionContext)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-355) · [LMX adapter: archive.lm2:2762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2762)
 
 
 <a id="method-capi_350600653c9f475d"></a>
@@ -1122,7 +1122,7 @@ LZ4FLIB_API LZ4F_errorCode_t LZ4F_freeDecompressionContext ( LZ4F_dctx * dctx )
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Call shape [`LZ4F_freeDecompressionContext`](../archive.lm2#L2820):**
+**Call shape [`LZ4F_freeDecompressionContext`](../archive.lm2#L2779):**
 
 ```lm2
 archive\lz4\LZ4F_freeDecompressionContext(input_dctx)
@@ -1130,9 +1130,9 @@ archive\lz4\LZ4F_freeDecompressionContext(input_dctx)
 
 **C implementation:** [lz4frame.c:2783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2783)
 
-Source: [lz4frame.h:501](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L501)
+Source: [lz4frame.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-501) · [LMX adapter: archive.lm2:2773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2773)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_freeDecompressionContext](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L501)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:501 (lz4: LZ4F_freeDecompressionContext)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-501) · [LMX adapter: archive.lm2:2773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2773)
 
 
 <a id="method-capi_b5fdfcd9b267dfe1"></a>
@@ -1154,7 +1154,7 @@ LZ4FLIB_STATIC_API size_t LZ4F_getBlockSize ( LZ4F_blockSizeID_t blockSizeID )
 the maximum block size associated with @blockSizeID,
 or an error code (can be tested using LZ4F_isError()) if @blockSizeID is invalid.
 
-**Call shape [`LZ4F_getBlockSize`](../archive.lm2#L998):**
+**Call shape [`LZ4F_getBlockSize`](../archive.lm2#L1008):**
 
 ```lm2
 archive\lz4\LZ4F_getBlockSize(input_blockSizeID)
@@ -1162,9 +1162,9 @@ archive\lz4\LZ4F_getBlockSize(input_blockSizeID)
 
 **C implementation:** [lz4frame.c:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-411)
 
-Source: [lz4frame.h:821](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L821) · [lz4frame.h:826](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L826)
+Source: [lz4frame.h:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-821) · [LMX adapter: archive.lm2:1001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1001) · [lz4frame.h:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-826) · [LMX adapter: archive.lm2:1001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1001)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_getBlockSize](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L826)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:826 (lz4: LZ4F_getBlockSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-826) · [LMX adapter: archive.lm2:1001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1001)
 
 
 <a id="method-capi_9d8371761afd7873"></a>
@@ -1186,7 +1186,7 @@ LZ4FLIB_STATIC_API LZ4F_errorCodes LZ4F_getErrorCode ( size_t functionResult )
 
 **Native result:** `LZ4F_errorCodes`.
 
-**Call shape [`LZ4F_getErrorCode`](../archive.lm2#L2999):**
+**Call shape [`LZ4F_getErrorCode`](../archive.lm2#L2966):**
 
 ```lm2
 archive\lz4\LZ4F_getErrorCode(input_functionResult)
@@ -1209,9 +1209,9 @@ Calling `run` yields a `LZ4F_errorCodes` value that another method of the same i
 
 **C implementation:** [lz4frame.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-362)
 
-Source: [lz4frame.h:812](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L812) · [lz4frame.h:815](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L815)
+Source: [lz4frame.h:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-812) · [LMX adapter: archive.lm2:2960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2960) · [lz4frame.h:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-815) · [LMX adapter: archive.lm2:2960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2960)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_getErrorCode](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L815)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:815 (lz4: LZ4F_getErrorCode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-815) · [LMX adapter: archive.lm2:2960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2960)
 
 
 <a id="method-capi_d0700752777414d1"></a>
@@ -1225,7 +1225,7 @@ Source: [lz4frame.h:812](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 |---|---|---|
 | `code` | `LZ4F_errorCode_t` | LZ4 frame result or encoded error code to inspect. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 LZ4FLIB_API const char * LZ4F_getErrorName ( LZ4F_errorCode_t code )
@@ -1233,7 +1233,7 @@ LZ4FLIB_API const char * LZ4F_getErrorName ( LZ4F_errorCode_t code )
 
 **Native result:** `const char *`.
 
-**Call shape [`LZ4F_getErrorName`](../archive.lm2#L1039):**
+**Call shape [`LZ4F_getErrorName`](../archive.lm2#L1069):**
 
 ```lm2
 archive\lz4\LZ4F_getErrorName(input_code)
@@ -1241,9 +1241,9 @@ archive\lz4\LZ4F_getErrorName(input_code)
 
 **C implementation:** [lz4frame.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-355)
 
-Source: [lz4frame.h:120](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L120)
+Source: [lz4frame.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-120) · [LMX adapter: archive.lm2:1063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1063)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_getErrorName](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L120)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:120 (lz4: LZ4F_getErrorName)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-120) · [LMX adapter: archive.lm2:1063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1063)
 
 
 <a id="method-capi_81734c5f1e7c9f60"></a>
@@ -1257,7 +1257,7 @@ This function extracts frame parameters (max blockSize, dictID, etc.). Its usage
 |---|---|---|
 | `dctx` | `@LZ4F_dctx` | Frame-decompression context holding parsing stage, decoded frame metadata, buffers, and dictionary history. † |
 | `frameInfoPtr` | `@LZ4F_frameInfo_t` | Receives decoded frame metadata such as block mode, checksums, content size, and dictionary identifier. † |
-| `srcBuffer` | `const_void_ptr` | Compressed frame bytes to decode or inspect. † |
+| `srcBuffer` | `const: @` | Compressed frame bytes to decode or inspect. † |
 | `srcSizePtr` | `@size_t` | Available compressed input bytes on entry; receives the number consumed. † |
 
 **LMX result type:** `size_t`.
@@ -1276,7 +1276,7 @@ or an error code which can be tested using LZ4F_isError()
 note 1 : in case of error, dctx is not modified. Decoding operations can resume from where they stopped.
 note 2 : frame parameters are *copied into* an already allocated LZ4F_frameInfo_t structure.
 
-**Call shape [`LZ4F_getFrameInfo`](../archive.lm2#L1862):**
+**Call shape [`LZ4F_getFrameInfo`](../archive.lm2#L1784):**
 
 ```lm2
 archive\lz4\LZ4F_getFrameInfo(input_dctx input_frameInfoPtr input_srcBuffer input_srcSizePtr)
@@ -1334,9 +1334,9 @@ Decompression must resume from (srcBuffer + *srcSizePtr).
 
 **C implementation:** [lz4frame.c:2961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2961)
 
-Source: [lz4frame.c:2946](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2946) · [lz4frame.h:523](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L523) · [lz4frame.h:567](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L567)
+Source: [lz4frame.c:2946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2946) · [lz4frame.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-523) · [LMX adapter: archive.lm2:1762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1762) · [lz4frame.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-567) · [LMX adapter: archive.lm2:1762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1762)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_getFrameInfo](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L567)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:567 (lz4: LZ4F_getFrameInfo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-567) · [LMX adapter: archive.lm2:1762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1762)
 
 
 <a id="method-capi_4feb96acae0c09df"></a>
@@ -1358,7 +1358,7 @@ LZ4FLIB_STATIC_API unsigned LZ4F_getMaxNbWorkers ( void )
 0 when this library is compiled without multi-threading support (LZ4F_MULTITHREAD),
 otherwise the cap applied to LZ4F_preferences_t.nbWorkers (1024, or 128 on 32-bit systems).
 
-**Call shape [`LZ4F_getMaxNbWorkers`](../archive.lm2#L2780):**
+**Call shape [`LZ4F_getMaxNbWorkers`](../archive.lm2#L2737):**
 
 ```lm2
 archive\lz4\LZ4F_getMaxNbWorkers()
@@ -1366,9 +1366,9 @@ archive\lz4\LZ4F_getMaxNbWorkers()
 
 **C implementation:** [lz4frame.c:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-510)
 
-Source: [lz4frame.h:828](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L828) · [lz4frame.h:833](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L833)
+Source: [lz4frame.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-828) · [LMX adapter: archive.lm2:2728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2728) · [lz4frame.h:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-833) · [LMX adapter: archive.lm2:2728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2728)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_getMaxNbWorkers](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L833)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:833 (lz4: LZ4F_getMaxNbWorkers)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-833) · [LMX adapter: archive.lm2:2728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2728)
 
 
 <a id="method-capi_6c992c810a9d4bf8"></a>
@@ -1386,7 +1386,7 @@ LZ4FLIB_API unsigned LZ4F_getVersion ( void )
 
 **Native result:** `unsigned`.
 
-**Call shape [`LZ4F_getVersion`](../archive.lm2#L2785):**
+**Call shape [`LZ4F_getVersion`](../archive.lm2#L2742):**
 
 ```lm2
 archive\lz4\LZ4F_getVersion()
@@ -1394,9 +1394,9 @@ archive\lz4\LZ4F_getVersion()
 
 **C implementation:** [lz4frame.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-407)
 
-Source: [lz4frame.h:337](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L337)
+Source: [lz4frame.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-337) · [LMX adapter: archive.lm2:2728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2728)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_getVersion](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L337)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:337 (lz4: LZ4F_getVersion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-337) · [LMX adapter: archive.lm2:2728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2728)
 
 
 <a id="method-capi_f89a1e927bcd6da3"></a>
@@ -1408,7 +1408,7 @@ v1.9.0+ Provide the header size of a frame starting at `src`. `srcSize` must be 
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const_void_ptr` | Start of an encoded LZ4 frame header. † |
+| `src` | `const: @` | Start of an encoded LZ4 frame header. † |
 | `srcSize` | `size_t` | Length or extent of the data referenced by `src`. † |
 
 **LMX result type:** `size_t`.
@@ -1425,7 +1425,7 @@ note : Frame header size is variable, but is guaranteed to be
 : size of frame header
 or an error code, which can be tested using LZ4F_isError()
 
-**Call shape [`LZ4F_headerSize`](../archive.lm2#L1632):**
+**Call shape [`LZ4F_headerSize`](../archive.lm2#L1536):**
 
 ```lm2
 archive\lz4\LZ4F_headerSize(input_src input_srcSize)
@@ -1440,9 +1440,9 @@ LZ4F_headerSize() :
 
 **C implementation:** [lz4frame.c:2920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2920)
 
-Source: [lz4frame.c:2916](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2916) · [lz4frame.h:512](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L512) · [lz4frame.h:521](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L521)
+Source: [lz4frame.c:2916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2916) · [lz4frame.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-512) · [LMX adapter: archive.lm2:1524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1524) · [lz4frame.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-521) · [LMX adapter: archive.lm2:1524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1524)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_headerSize](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L521)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:521 (lz4: LZ4F_headerSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-521) · [LMX adapter: archive.lm2:1524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1524)
 
 
 <a id="method-capi_961ebc4ec0dc51a1"></a>
@@ -1464,7 +1464,7 @@ LZ4FLIB_API unsigned LZ4F_isError ( LZ4F_errorCode_t code )
 
 **Native result:** `unsigned`.
 
-**Call shape [`LZ4F_isError`](../archive.lm2#L1049):**
+**Call shape [`LZ4F_isError`](../archive.lm2#L1079):**
 
 ```lm2
 archive\lz4\LZ4F_isError(input_code)
@@ -1472,9 +1472,9 @@ archive\lz4\LZ4F_isError(input_code)
 
 **C implementation:** [lz4frame.c:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-350)
 
-Source: [lz4frame.h:119](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L119)
+Source: [lz4frame.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-119) · [LMX adapter: archive.lm2:1073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1073)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_isError](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L119)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:119 (lz4: LZ4F_isError)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-119) · [LMX adapter: archive.lm2:1073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1073)
 
 
 <a id="method-capi_be6f4b92f91ba64e"></a>
@@ -1500,7 +1500,7 @@ LZ4FLIB_STATIC_API size_t LZ4F_read ( LZ4_readFile_t * lz4fRead , void * buf , s
 A file ending within a frame (truncated) is reported as an error (ERROR_io_read).
 After a decoding error (corrupted data), it keeps returning that error, until a backward LZ4F_seek().
 
-**Call shape [`LZ4F_read`](../archive.lm2#L1984):**
+**Call shape [`LZ4F_read`](../archive.lm2#L1912):**
 
 ```lm2
 archive\lz4\LZ4F_read(input_lz4fRead input_buf input_size)
@@ -1508,7 +1508,7 @@ archive\lz4\LZ4F_read(input_lz4fRead input_buf input_size)
 
 **C implementation:** [lz4file.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=en#line-292)
 
-Source: [lz4file.h:74](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L74) · [lz4file.h:83](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L83)
+Source: [lz4file.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=en#line-74) · [LMX adapter: archive.lm2:1898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1898) · [lz4file.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=en#line-83) · [LMX adapter: archive.lm2:1898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1898)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -1532,7 +1532,7 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readClose ( LZ4_readFile_t * lz4fRead )
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Call shape [`LZ4F_readClose`](../archive.lm2#L2842):**
+**Call shape [`LZ4F_readClose`](../archive.lm2#L2802):**
 
 ```lm2
 archive\lz4\LZ4F_readClose(input_lz4fRead)
@@ -1540,7 +1540,7 @@ archive\lz4\LZ4F_readClose(input_lz4fRead)
 
 **C implementation:** [lz4file.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=en#line-448)
 
-Source: [lz4file.h:104](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L104) · [lz4file.h:108](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L108)
+Source: [lz4file.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=en#line-104) · [LMX adapter: archive.lm2:2796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2796) · [lz4file.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=en#line-108) · [LMX adapter: archive.lm2:2796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2796)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -1566,7 +1566,7 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readOpen ( LZ4_readFile_t * * lz4fRead 
 **Result:** LZ4F_OK_NoError on success, or error code on failure.
 Can be tested with LZ4F_isError().
 
-**Call shape [`LZ4F_readOpen`](../archive.lm2#L2588):**
+**Call shape [`LZ4F_readOpen`](../archive.lm2#L2539):**
 
 ```lm2
 archive\lz4\LZ4F_readOpen(input_lz4fRead input_fp)
@@ -1581,7 +1581,7 @@ note: Must be closed with LZ4F_readClose() when done.
 
 **C implementation:** [lz4file.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=en#line-222)
 
-Source: [lz4file.h:51](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L51) · [lz4file.h:66](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L66)
+Source: [lz4file.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=en#line-51) · [LMX adapter: archive.lm2:2528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2528) · [lz4file.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=en#line-66) · [LMX adapter: archive.lm2:2528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2528)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -1607,7 +1607,7 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readOpen_advanced ( LZ4_readFile_t * * 
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Call shape [`LZ4F_readOpen_advanced`](../archive.lm2#L2604):**
+**Call shape [`LZ4F_readOpen_advanced`](../archive.lm2#L2556):**
 
 ```lm2
 archive\lz4\LZ4F_readOpen_advanced(input_lz4fRead input_fp input_customMem)
@@ -1615,7 +1615,7 @@ archive\lz4\LZ4F_readOpen_advanced(input_lz4fRead input_fp input_customMem)
 
 **C implementation:** [lz4file.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=en#line-180)
 
-Source: [lz4file.h:68](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L68) · [lz4file.h:72](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L72)
+Source: [lz4file.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=en#line-68) · [LMX adapter: archive.lm2:2544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2544) · [lz4file.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=en#line-72) · [LMX adapter: archive.lm2:2544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2544)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -1637,7 +1637,7 @@ LZ4FLIB_API void LZ4F_resetDecompressionContext ( LZ4F_dctx * dctx )
 
 **Native result:** `void`.
 
-**Call shape [`LZ4F_resetDecompressionContext`](../archive.lm2#L2831):**
+**Call shape [`LZ4F_resetDecompressionContext`](../archive.lm2#L2791):**
 
 ```lm2
 archive\lz4\LZ4F_resetDecompressionContext(input_dctx)
@@ -1652,9 +1652,9 @@ archive\lz4\LZ4F_resetDecompressionContext(input_dctx)
 
 **C implementation:** [lz4frame.c:2804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2804)
 
-Source: [lz4frame.c:2803](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2803) · [lz4frame.h:631](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L631) · [lz4frame.h:636](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L636)
+Source: [lz4frame.c:2803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2803) · [lz4frame.h:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-631) · [LMX adapter: archive.lm2:2783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2783) · [lz4frame.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-636) · [LMX adapter: archive.lm2:2783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2783)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_resetDecompressionContext](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L636)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:636 (lz4: LZ4F_resetDecompressionContext)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-636) · [LMX adapter: archive.lm2:2783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2783)
 
 
 <a id="method-capi_50eaa9b6efe028c6"></a>
@@ -1667,9 +1667,9 @@ v1.11.0+ Prepares @dctx to decode a frame starting from one of its blocks, inste
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dctx` | `@LZ4F_dctx` | Frame-decompression context holding parsing stage, decoded frame metadata, buffers, and dictionary history. † |
-| `frameInfo` | `@const_LZ4F_frameInfo_t` | Previously decoded metadata of the frame being resumed. † |
+| `frameInfo` | `const: @LZ4F_frameInfo_t` | Previously decoded metadata of the frame being resumed. † |
 | `decodedPos` | `ulonglong` | Number of bytes already decoded within the resumed frame before the new block boundary. † |
-| `dict` | `const_void_ptr` | History bytes preceding the resumed block for linked blocks, or the frame dictionary for independent blocks. † |
+| `dict` | `const: @` | History bytes preceding the resumed block for linked blocks, or the frame dictionary for independent blocks. † |
 | `dictSize` | `size_t` | Length or extent of the data referenced by `dict`. † |
 
 **LMX result type:** `size_t`.
@@ -1680,7 +1680,7 @@ LZ4FLIB_STATIC_API size_t LZ4F_resumeFrame ( LZ4F_dctx * dctx , const LZ4F_frame
 
 **Result:** : 0, or an error code (can be tested using LZ4F_isError())
 
-**Call shape [`LZ4F_resumeFrame`](../archive.lm2#L1945):**
+**Call shape [`LZ4F_resumeFrame`](../archive.lm2#L1873):**
 
 ```lm2
 archive\lz4\LZ4F_resumeFrame(input_dctx input_frameInfo input_decodedPos input_dict input_dictSize)
@@ -1704,9 +1704,9 @@ see lz4frame.h (static section)
 
 **C implementation:** [lz4frame.c:3600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-3600)
 
-Source: [lz4frame.c:3598](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L3598) · [lz4frame.h:850](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L850) · [lz4frame.h:870](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L870)
+Source: [lz4frame.c:3598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-3598) · [lz4frame.h:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-850) · [LMX adapter: archive.lm2:1852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1852) · [lz4frame.h:870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-870) · [LMX adapter: archive.lm2:1852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1852)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_resumeFrame](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L870)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:870 (lz4: LZ4F_resumeFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-870) · [LMX adapter: archive.lm2:1852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1852)
 
 
 <a id="method-capi_66bf90bcd786c72d"></a>
@@ -1731,7 +1731,7 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_seek ( LZ4_readFile_t * lz4fRead , long
 **Result:** : 0 on success, or an error code (can be tested using LZ4F_isError()).
 Seeking beyond the end of decoded data stops at the end, and returns an error.
 
-**Call shape [`LZ4F_seek`](../archive.lm2#L1965):**
+**Call shape [`LZ4F_seek`](../archive.lm2#L1893):**
 
 ```lm2
 archive\lz4\LZ4F_seek(input_lz4fRead input_offset input_origin)
@@ -1739,7 +1739,7 @@ archive\lz4\LZ4F_seek(input_lz4fRead input_offset input_origin)
 
 **C implementation:** [lz4file.c:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=en#line-397)
 
-Source: [lz4file.h:85](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L85) · [lz4file.h:97](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L97)
+Source: [lz4file.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=en#line-85) · [LMX adapter: archive.lm2:1878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1878) · [lz4file.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=en#line-97) · [LMX adapter: archive.lm2:1878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1878)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -1753,7 +1753,7 @@ v1.11.0+
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fRead` | `@const_LZ4_readFile_t` | LZ4 input-file handle with decompression state, buffers, and decoded position. † |
+| `lz4fRead` | `const: @LZ4_readFile_t` | LZ4 input-file handle with decompression state, buffers, and decoded position. † |
 
 **LMX result type:** `ulonglong`.
 
@@ -1763,7 +1763,7 @@ LZ4FLIB_STATIC_API unsigned long long LZ4F_tell ( const LZ4_readFile_t * lz4fRea
 
 **Result:** : current reading position within decoded data.
 
-**Call shape [`LZ4F_tell`](../archive.lm2#L2948):**
+**Call shape [`LZ4F_tell`](../archive.lm2#L2913):**
 
 ```lm2
 archive\lz4\LZ4F_tell(input_lz4fRead)
@@ -1783,7 +1783,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [lz4file.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=en#line-443)
 
-Source: [lz4file.h:99](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L99) · [lz4file.h:102](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L102)
+Source: [lz4file.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=en#line-99) · [LMX adapter: archive.lm2:2905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2905) · [lz4file.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=en#line-102) · [LMX adapter: archive.lm2:2905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2905)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -1800,9 +1800,9 @@ deprecated LZ4F_compressUpdate() with option uncompressed.
 | `cctx` | `@LZ4F_cctx` | Frame-compression context holding frame settings, compression history, temporary buffers, and checksum state. † |
 | `dstBuffer` | `@` | Destination for encoded LZ4 frame headers, blocks, or trailer emitted by this call. † |
 | `dstCapacity` | `size_t` | Available destination capacity in bytes. † |
-| `srcBuffer` | `const_void_ptr` | Uncompressed input bytes to encode in the LZ4 frame. † |
+| `srcBuffer` | `const: @` | Uncompressed input bytes to encode in the LZ4 frame. † |
 | `srcSize` | `size_t` | Number of uncompressed input bytes, also used when computing an output bound. † |
-| `cOptPtr` | `@const_LZ4F_compressOptions_t` | Per-call compression options, including whether the source buffer remains stable. † |
+| `cOptPtr` | `const: @LZ4F_compressOptions_t` | Per-call compression options, including whether the source buffer remains stable. † |
 
 ```c
 LZ4F_DEPRECATED ( "use LZ4F_compressUpdate() with LZ4F_compressOptions_t.uncompressed instead" ) LZ4FLIB_STATIC_API size_t LZ4F_uncompressedUpdate ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const void * srcBuffer , size_t srcSize , const LZ4F_compressOptions_t * cOptPtr )
@@ -1814,9 +1814,9 @@ LZ4F_DEPRECATED ( "use LZ4F_compressUpdate() with LZ4F_compressOptions_t.uncompr
 
 **C implementation:** [lz4frame.c:2554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2554)
 
-Source: [lz4frame.c:2551](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2551) · [lz4frame.h:841](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L841)
+Source: [lz4frame.c:2551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2551) · [lz4frame.h:841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-841) · [LMX description: systems_lz4.lmx:105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_lz4.lmx&lang=en#line-105)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4F_uncompressedUpdate](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L841)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:841 (lz4: LZ4F_uncompressedUpdate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-841) · [LMX description: systems_lz4.lmx:105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_lz4.lmx&lang=en#line-105)
 
 
 <a id="method-capi_f695ee67bdc6b0ed"></a>
@@ -1829,7 +1829,7 @@ Write buffer to lz4file. `lz4f` must use LZ4F_writeOpen to set first. `buf` writ
 | Name | LMX type | Meaning |
 |---|---|---|
 | `lz4fWrite` | `@LZ4_writeFile_t` | LZ4 output-file handle with compression state and output buffers. † |
-| `buf` | `const_void_ptr` | Uncompressed file bytes to encode and write. † |
+| `buf` | `const: @` | Uncompressed file bytes to encode and write. † |
 | `size` | `size_t` | Requested number of uncompressed bytes to read or write. † |
 
 **LMX result type:** `size_t`.
@@ -1840,7 +1840,7 @@ LZ4FLIB_STATIC_API size_t LZ4F_write ( LZ4_writeFile_t * lz4fWrite , const void 
 
 **Native result:** `size_t`.
 
-**Call shape [`LZ4F_write`](../archive.lm2#L2275):**
+**Call shape [`LZ4F_write`](../archive.lm2#L2217):**
 
 ```lm2
 archive\lz4\LZ4F_write(input_lz4fWrite input_buf input_size)
@@ -1848,7 +1848,7 @@ archive\lz4\LZ4F_write(input_lz4fWrite input_buf input_size)
 
 **C implementation:** [lz4file.c:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=en#line-558)
 
-Source: [lz4file.h:136](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L136) · [lz4file.h:142](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L142)
+Source: [lz4file.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=en#line-136) · [LMX adapter: archive.lm2:2206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2206) · [lz4file.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=en#line-142) · [LMX adapter: archive.lm2:2206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2206)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -1874,7 +1874,7 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeClose ( LZ4_writeFile_t * lz4fWrit
 including one from a previous LZ4F_write() : the frame is then incomplete.
 Resources are released in all cases.
 
-**Call shape [`LZ4F_writeClose`](../archive.lm2#L2895):**
+**Call shape [`LZ4F_writeClose`](../archive.lm2#L2857):**
 
 ```lm2
 archive\lz4\LZ4F_writeClose(input_lz4fWrite)
@@ -1882,7 +1882,7 @@ archive\lz4\LZ4F_writeClose(input_lz4fWrite)
 
 **C implementation:** [lz4file.c:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=en#line-593)
 
-Source: [lz4file.h:144](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L144) · [lz4file.h:151](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L151)
+Source: [lz4file.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=en#line-144) · [LMX adapter: archive.lm2:2849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2849) · [lz4file.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=en#line-151) · [LMX adapter: archive.lm2:2849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2849)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -1898,7 +1898,7 @@ Opens an LZ4 file for writing. Note that the FILE* handle `fp` must be opened in
 |---|---|---|
 | `lz4fWrite` | `@@LZ4_writeFile_t` | Pointer to receive the write file handle. It is an OUT parameter, so its initial value is ignored and will be overwritten. Its value on exit is only valid if the function returns LZ4F_OK_NoError. On failure, it is set to NULL. |
 | `fp` | `@FILE` | FILE* positioned at start of LZ4 file (binary mode). |
-| `prefsPtr` | `@const_LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
+| `prefsPtr` | `const: @LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
 
 **LMX result type:** `LZ4F_errorCode_t`.
 
@@ -1909,7 +1909,7 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeOpen ( LZ4_writeFile_t * * lz4fWri
 **Result:** LZ4F_OK_NoError on success, or error code on failure.
 Can be tested with LZ4F_isError().
 
-**Call shape [`LZ4F_writeOpen`](../archive.lm2#L2622):**
+**Call shape [`LZ4F_writeOpen`](../archive.lm2#L2575):**
 
 ```lm2
 archive\lz4\LZ4F_writeOpen(input_lz4fWrite input_fp input_prefsPtr)
@@ -1924,7 +1924,7 @@ note: Must be closed with LZ4F_writeClose() when done.
 
 **C implementation:** [lz4file.c:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=en#line-553)
 
-Source: [lz4file.h:112](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L112) · [lz4file.h:127](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L127)
+Source: [lz4file.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=en#line-112) · [LMX adapter: archive.lm2:2561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2561) · [lz4file.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=en#line-127) · [LMX adapter: archive.lm2:2561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2561)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -1940,7 +1940,7 @@ v1.11.0+ Same as LZ4F_writeOpen(), with all allocations performed by @customMem 
 |---|---|---|
 | `lz4fWrite` | `@@LZ4_writeFile_t` | Receives the newly created LZ4 output-file handle. † |
 | `fp` | `@FILE` | C file stream used by the operation. † |
-| `prefsPtr` | `@const_LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
+| `prefsPtr` | `const: @LZ4F_preferences_t` | Optional frame preferences: block size and mode, checksum settings, content size, and compression level. † |
 | `customMem` | `LZ4F_CustomMem` | Allocation, optional zero-allocation, and free callbacks with their opaque context. † |
 
 **LMX result type:** `LZ4F_errorCode_t`.
@@ -1951,7 +1951,7 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeOpen_advanced ( LZ4_writeFile_t * 
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Call shape [`LZ4F_writeOpen_advanced`](../archive.lm2#L2640):**
+**Call shape [`LZ4F_writeOpen_advanced`](../archive.lm2#L2595):**
 
 ```lm2
 archive\lz4\LZ4F_writeOpen_advanced(input_lz4fWrite input_fp input_prefsPtr input_customMem)
@@ -1959,7 +1959,7 @@ archive\lz4\LZ4F_writeOpen_advanced(input_lz4fWrite input_fp input_prefsPtr inpu
 
 **C implementation:** [lz4file.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=en#line-497)
 
-Source: [lz4file.h:129](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L129) · [lz4file.h:133](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L133)
+Source: [lz4file.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=en#line-129) · [LMX adapter: archive.lm2:2580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2580) · [lz4file.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.h&lang=en#line-133) · [LMX adapter: archive.lm2:2580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2580)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -1974,7 +1974,7 @@ stable since v1.10.0 This API allows for the efficient re-use of a static dictio
 | Name | LMX type | Meaning |
 |---|---|---|
 | `working_stream` | `@LZ4_streamHC_t` | High-compression stream state containing match-search tables and dictionary history. † |
-| `dictionary_stream` | `@const_LZ4_streamHC_t` | Prepared dictionary stream whose compression history is attached to the working stream. † |
+| `dictionary_stream` | `const: @LZ4_streamHC_t` | Prepared dictionary stream whose compression history is attached to the working stream. † |
 
 ```c
 LZ4LIB_API void LZ4_attach_HC_dictionary ( LZ4_streamHC_t * working_stream , const LZ4_streamHC_t * dictionary_stream )
@@ -1982,7 +1982,7 @@ LZ4LIB_API void LZ4_attach_HC_dictionary ( LZ4_streamHC_t * working_stream , con
 
 **Native result:** `void`.
 
-**Call shape [`LZ4_attach_HC_dictionary`](../archive.lm2#L2166):**
+**Call shape [`LZ4_attach_HC_dictionary`](../archive.lm2#L2107):**
 
 ```lm2
 archive\lz4\attach_HC_dictionary(input_working_stream input_dictionary_stream)
@@ -2016,7 +2016,7 @@ through the lifetime of the stream session.
 
 **C implementation:** [lz4hc.c:1763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1763)
 
-Source: [lz4hc.h:191](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L191) · [lz4hc.h:216](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L216)
+Source: [lz4hc.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-191) · [LMX adapter: archive.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2098) · [lz4hc.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-216) · [LMX adapter: archive.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2098)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -2031,7 +2031,7 @@ stable since v1.10.0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `workingStream` | `@LZ4_stream_t` | Block-compression stream state with hash tables and dictionary history. † |
-| `dictionaryStream` | `@const_LZ4_stream_t` | Prepared dictionary stream whose compression history is attached to the working stream. † |
+| `dictionaryStream` | `const: @LZ4_stream_t` | Prepared dictionary stream whose compression history is attached to the working stream. † |
 
 ```c
 LZ4LIB_API void LZ4_attach_dictionary ( LZ4_stream_t * workingStream , const LZ4_stream_t * dictionaryStream )
@@ -2039,7 +2039,7 @@ LZ4LIB_API void LZ4_attach_dictionary ( LZ4_stream_t * workingStream , const LZ4
 
 **Native result:** `void`.
 
-**Call shape [`LZ4_attach_dictionary`](../archive.lm2#L2259):**
+**Call shape [`LZ4_attach_dictionary`](../archive.lm2#L2201):**
 
 ```lm2
 archive\lz4\attach_dictionary(input_workingStream input_dictionaryStream)
@@ -2082,9 +2082,9 @@ or the stateless LZ4_decompress_safe_usingDict() for one-shot decompression.
 
 **C implementation:** [lz4.c:1790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1790)
 
-Source: [lz4.h:391](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L391) · [lz4.h:424](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L424)
+Source: [lz4.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-391) · [LMX adapter: archive.lm2:2193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2193) · [lz4.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-424) · [LMX adapter: archive.lm2:2193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2193)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_attach_dictionary](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L424)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:424 (lz4: LZ4_attach_dictionary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-424) · [LMX adapter: archive.lm2:2193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2193)
 
 
 <a id="method-capi_0ee85d15bc2c0093"></a>
@@ -2115,7 +2115,7 @@ archive\lz4\compressBound(0)
 
 Expected result — `16`.
 
-**Call shape [`LZ4_compressBound`](../archive.lm2#L1344):**
+**Call shape [`LZ4_compressBound`](../archive.lm2#L1244):**
 
 ```lm2
 archive\lz4\compressBound(input_inputSize)
@@ -2123,9 +2123,9 @@ archive\lz4\compressBound(input_inputSize)
 
 **C implementation:** [lz4.c:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-779)
 
-Source: [lz4.h:224](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L224) · [lz4.h:233](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L233)
+Source: [lz4.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-224) · [LMX adapter: archive.lm2:1234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1234) · [lz4.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-233) · [LMX adapter: archive.lm2:1234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1234)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_compressBound](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L233)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:233 (lz4: LZ4_compressBound)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-233) · [LMX adapter: archive.lm2:1234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1234)
 
 
 <a id="method-capi_5cf766a8517df0ea"></a>
@@ -2137,7 +2137,7 @@ Compress data from `src` into `dst`, using the powerful but slower "HC" algorith
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const_char_ptr` | Source data used by the operation. † |
+| `src` | `const: @char` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSize` | `int` | Length or extent of the data referenced by `src`. † |
 | `dstCapacity` | `int` | Available capacity of the `dst` buffer. † |
@@ -2152,7 +2152,7 @@ LZ4LIB_API int LZ4_compress_HC ( const char * src , char * dst , int srcSize , i
 **Result:** : the number of bytes written into 'dst'
 or 0 if compression fails.
 
-**Call shape [`LZ4_compress_HC`](../archive.lm2#L1516):**
+**Call shape [`LZ4_compress_HC`](../archive.lm2#L1419):**
 
 ```lm2
 archive\lz4\compress_HC(input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
@@ -2167,7 +2167,7 @@ Compress data from `src` into `dst`, using the powerful but slower "HC" algorith
 
 **C implementation:** [lz4hc.c:1619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1619)
 
-Source: [lz4hc.h:55](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L55) · [lz4hc.h:69](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L69)
+Source: [lz4hc.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-55) · [LMX adapter: archive.lm2:1402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1402) · [lz4hc.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-69) · [LMX adapter: archive.lm2:1402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1402)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -2220,7 +2220,7 @@ Both representations use the ordinary LZ4 decoder and recover the same bytes. Fo
 | Name | LMX type | Meaning |
 |---|---|---|
 | `streamHCPtr` | `@LZ4_streamHC_t` | High-compression stream state containing match-search tables and dictionary history. † |
-| `src` | `const_char_ptr` | Source data used by the operation. † |
+| `src` | `const: @char` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSize` | `int` | Length or extent of the data referenced by `src`. † |
 | `maxDstSize` | `int` | Capacity of the destination buffer in bytes. † |
@@ -2233,7 +2233,7 @@ LZ4LIB_API int LZ4_compress_HC_continue ( LZ4_streamHC_t * streamHCPtr , const c
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_compress_HC_continue`](../archive.lm2#L2073):**
+**Call shape [`LZ4_compress_HC_continue`](../archive.lm2#L2005):**
 
 ```lm2
 archive\lz4\compress_HC_continue(input_streamHCPtr input_src input_dst input_srcSize input_maxDstSize)
@@ -2241,7 +2241,7 @@ archive\lz4\compress_HC_continue(input_streamHCPtr input_src input_dst input_src
 
 **C implementation:** [lz4hc.c:1836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1836)
 
-Source: [lz4hc.h:163](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L163)
+Source: [lz4hc.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-163) · [LMX adapter: archive.lm2:1991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1991)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -2256,7 +2256,7 @@ v1.9.0+ Similar to LZ4_compress_HC_continue(), but will read as much data as pos
 | Name | LMX type | Meaning |
 |---|---|---|
 | `LZ4_streamHCPtr` | `@LZ4_streamHC_t` | High-compression stream state containing match-search tables and dictionary history. † |
-| `src` | `const_char_ptr` | Source data used by the operation. † |
+| `src` | `const: @char` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSizePtr` | `@int` | Input byte count on entry; receives how many source bytes were compressed into the output budget. † |
 | `targetDstSize` | `int` | Maximum compressed-output byte budget; only as much input as fits is consumed. † |
@@ -2272,7 +2272,7 @@ or 0 if compression fails.
 `srcSizePtr` : on success, *srcSizePtr will be updated to indicate how much bytes were read from `src`.
 Note that this function may not consume the entire input.
 
-**Call shape [`LZ4_compress_HC_continue_destSize`](../archive.lm2#L2096):**
+**Call shape [`LZ4_compress_HC_continue_destSize`](../archive.lm2#L2030):**
 
 ```lm2
 archive\lz4\compress_HC_continue_destSize(input_LZ4_streamHCPtr input_src input_dst input_srcSizePtr input_targetDstSize)
@@ -2280,7 +2280,7 @@ archive\lz4\compress_HC_continue_destSize(input_LZ4_streamHCPtr input_src input_
 
 **C implementation:** [lz4hc.c:1845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1845)
 
-Source: [lz4hc.h:167](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L167) · [lz4hc.h:177](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L177)
+Source: [lz4hc.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-167) · [LMX adapter: archive.lm2:2010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2010) · [lz4hc.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-177) · [LMX adapter: archive.lm2:2010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2010)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -2295,7 +2295,7 @@ v1.9.0+ Will compress as much data as possible from `src` to fit into `targetDst
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stateHC` | `@` | Caller-allocated workspace for LZ4 compression search state; its required size is given by the matching sizeofState API. † |
-| `src` | `const_char_ptr` | Source data used by the operation. † |
+| `src` | `const: @char` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSizePtr` | `@int` | Input byte count on entry; receives how many source bytes were compressed into the output budget. † |
 | `targetDstSize` | `int` | Maximum compressed-output byte budget; only as much input as fits is consumed. † |
@@ -2311,7 +2311,7 @@ LZ4LIB_API int LZ4_compress_HC_destSize ( void * stateHC , const char * src , ch
 or 0 if compression fails.
 `srcSizePtr` : on success, *srcSizePtr is updated to indicate how much bytes were read from `src`
 
-**Call shape [`LZ4_compress_HC_destSize`](../archive.lm2#L2470):**
+**Call shape [`LZ4_compress_HC_destSize`](../archive.lm2#L2418):**
 
 ```lm2
 archive\lz4\compress_HC_destSize(input_stateHC input_src input_dst input_srcSizePtr input_targetDstSize input_compressionLevel)
@@ -2326,7 +2326,7 @@ state is presumed sized correctly (>= sizeof(LZ4_streamHC_t))
 
 **C implementation:** [lz4hc.c:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1639)
 
-Source: [lz4hc.c:1638](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1638) · [lz4hc.h:86](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L86) · [lz4hc.h:94](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L94)
+Source: [lz4hc.c:1638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1638) · [lz4hc.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-86) · [LMX adapter: archive.lm2:2397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2397) · [lz4hc.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-94) · [LMX adapter: archive.lm2:2397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2397)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -2339,7 +2339,7 @@ Source: [lz4hc.c:1638](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `stateHC` | `@` | Caller-allocated workspace for LZ4 compression search state; its required size is given by the matching sizeofState API. † |
-| `src` | `const_char_ptr` | Source data used by the operation. † |
+| `src` | `const: @char` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSize` | `int` | Length or extent of the data referenced by `src`. † |
 | `maxDstSize` | `int` | Capacity of the destination buffer in bytes. † |
@@ -2353,7 +2353,7 @@ LZ4LIB_API int LZ4_compress_HC_extStateHC ( void * stateHC , const char * src , 
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_compress_HC_extStateHC`](../archive.lm2#L2396):**
+**Call shape [`LZ4_compress_HC_extStateHC`](../archive.lm2#L2339):**
 
 ```lm2
 archive\lz4\compress_HC_extStateHC(input_stateHC input_src input_dst input_srcSize input_maxDstSize input_compressionLevel)
@@ -2361,7 +2361,7 @@ archive\lz4\compress_HC_extStateHC(input_stateHC input_src input_dst input_srcSi
 
 **C implementation:** [lz4hc.c:1612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1612)
 
-Source: [lz4hc.h:83](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L83)
+Source: [lz4hc.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-83) · [LMX adapter: archive.lm2:2323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2323)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -2376,7 +2376,7 @@ A variant of LZ4_compress_HC_extStateHC().
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@` | Caller-allocated workspace for LZ4 compression search state; its required size is given by the matching sizeofState API. † |
-| `src` | `const_char_ptr` | Source data used by the operation. † |
+| `src` | `const: @char` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSize` | `int` | Length or extent of the data referenced by `src`. † |
 | `dstCapacity` | `int` | Available capacity of the `dst` buffer. † |
@@ -2390,7 +2390,7 @@ LZ4LIB_STATIC_API int LZ4_compress_HC_extStateHC_fastReset ( void * state , cons
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_compress_HC_extStateHC_fastReset`](../archive.lm2#L2446):**
+**Call shape [`LZ4_compress_HC_extStateHC_fastReset`](../archive.lm2#L2392):**
 
 ```lm2
 archive\lz4\compress_HC_extStateHC_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
@@ -2414,7 +2414,7 @@ in which case its size and alignment have already been validate
 
 **C implementation:** [lz4hc.c:1600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1600)
 
-Source: [lz4hc.c:1598](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1598) · [lz4hc.h:380](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L380) · [lz4hc.h:391](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L391)
+Source: [lz4hc.c:1598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1598) · [lz4hc.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-380) · [LMX adapter: archive.lm2:2375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2375) · [lz4hc.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-391) · [LMX adapter: archive.lm2:2375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2375)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -2428,7 +2428,7 @@ Compresses 'srcSize' bytes from buffer 'src' into already allocated 'dst' buffer
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const_char_ptr` | Source data used by the operation. † |
+| `src` | `const: @char` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSize` | `int` | max supported value is LZ4_MAX_INPUT_SIZE. |
 | `dstCapacity` | `int` | size of buffer 'dst' (which must be already allocated) |
@@ -2443,7 +2443,7 @@ LZ4LIB_API int LZ4_compress_default ( const char * src , char * dst , int srcSiz
 or 0 if compression fails
 Note : This function is protected against buffer overflow scenarios (never writes outside 'dst' buffer, nor read outside 'source' buffer).
 
-**Call shape [`LZ4_compress_default`](../archive.lm2#L1449):**
+**Call shape [`LZ4_compress_default`](../archive.lm2#L1352):**
 
 ```lm2
 archive\lz4\compress_default(input_src input_dst input_srcSize input_dstCapacity)
@@ -2451,9 +2451,9 @@ archive\lz4\compress_default(input_src input_dst input_srcSize input_dstCapacity
 
 **C implementation:** [lz4.c:1602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1602)
 
-Source: [lz4.h:181](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L181) · [lz4.h:195](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L195)
+Source: [lz4.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-181) · [LMX adapter: archive.lm2:1334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1334) · [lz4.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-195) · [LMX adapter: archive.lm2:1334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1334)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_compress_default](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L195)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:195 (lz4: LZ4_compress_default)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-195) · [LMX adapter: archive.lm2:1334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1334)
 
 <a id="scenario-lz4-block-roundtrip"></a>
 **Transfer an LZ4 block with its length**
@@ -2499,7 +2499,7 @@ Reverse the logic : compresses as much data as possible from 'src' buffer into a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const_char_ptr` | Source data used by the operation. † |
+| `src` | `const: @char` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSizePtr` | `@int` | Input byte count on entry; receives how many source bytes were compressed into the output budget. † |
 | `targetDstSize` | `int` | Maximum compressed-output byte budget; only as much input as fits is consumed. † |
@@ -2526,7 +2526,7 @@ the receiving decompression function should provide
 a dstCapacity which is > decompressedSize, by at least 1 byte.
 See https://github.com/lz4/lz4/issues/859 for details
 
-**Call shape [`LZ4_compress_destSize`](../archive.lm2#L1599):**
+**Call shape [`LZ4_compress_destSize`](../archive.lm2#L1503):**
 
 ```lm2
 archive\lz4\compress_destSize(input_src input_dst input_srcSizePtr input_targetDstSize)
@@ -2543,9 +2543,9 @@ New value is necessarily <= input value.
 
 **C implementation:** [lz4.c:1636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1636)
 
-Source: [lz4.h:255](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L255) · [lz4.h:281](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L281)
+Source: [lz4.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-255) · [LMX adapter: archive.lm2:1480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1480) · [lz4.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-281) · [LMX adapter: archive.lm2:1480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1480)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_compress_destSize](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L281)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:281 (lz4: LZ4_compress_destSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-281) · [LMX adapter: archive.lm2:1480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1480)
 
 
 <a id="method-capi_8515a2519fe9eb72"></a>
@@ -2558,7 +2558,7 @@ introduced in v1.10.0 Same as LZ4_compress_destSize(), but using an externally a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@` | Caller-allocated workspace for LZ4 compression search state; its required size is given by the matching sizeofState API. † |
-| `src` | `const_char_ptr` | Source data used by the operation. † |
+| `src` | `const: @char` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSizePtr` | `@int` | Input byte count on entry; receives how many source bytes were compressed into the output budget. † |
 | `targetDstSize` | `int` | Maximum compressed-output byte budget; only as much input as fits is consumed. † |
@@ -2572,7 +2572,7 @@ int LZ4_compress_destSize_extState ( void * state , const char * src , char * ds
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_compress_destSize_extState`](../archive.lm2#L2491):**
+**Call shape [`LZ4_compress_destSize_extState`](../archive.lm2#L2441):**
 
 ```lm2
 archive\lz4\compress_destSize_extState(input_state input_src input_dst input_srcSizePtr input_targetDstSize input_acceleration)
@@ -2580,9 +2580,9 @@ archive\lz4\compress_destSize_extState(input_state input_src input_dst input_src
 
 **C implementation:** [lz4.c:1627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1627)
 
-Source: [lz4.h:630](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L630) · [lz4.h:634](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L634)
+Source: [lz4.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-630) · [LMX adapter: archive.lm2:2422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2422) · [lz4.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-634) · [LMX adapter: archive.lm2:2422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2422)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_compress_destSize_extState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L634)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:634 (lz4: LZ4_compress_destSize_extState)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-634) · [LMX adapter: archive.lm2:2422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2422)
 
 
 <a id="method-capi_b1e0a8d65957c079"></a>
@@ -2594,7 +2594,7 @@ Same as LZ4_compress_default(), but allows selection of "acceleration" factor. T
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const_char_ptr` | Source data used by the operation. † |
+| `src` | `const: @char` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSize` | `int` | Length or extent of the data referenced by `src`. † |
 | `dstCapacity` | `int` | Available capacity of the `dst` buffer. † |
@@ -2608,7 +2608,7 @@ LZ4LIB_API int LZ4_compress_fast ( const char * src , char * dst , int srcSize ,
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_compress_fast`](../archive.lm2#L1495):**
+**Call shape [`LZ4_compress_fast`](../archive.lm2#L1398):**
 
 ```lm2
 archive\lz4\compress_fast(input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -2616,9 +2616,9 @@ archive\lz4\compress_fast(input_src input_dst input_srcSize input_dstCapacity in
 
 **C implementation:** [lz4.c:1583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1583)
 
-Source: [lz4.h:235](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L235) · [lz4.h:243](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L243)
+Source: [lz4.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-235) · [LMX adapter: archive.lm2:1381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1381) · [lz4.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-243) · [LMX adapter: archive.lm2:1381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1381)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_compress_fast](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L243)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:243 (lz4: LZ4_compress_fast)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-243) · [LMX adapter: archive.lm2:1381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1381)
 
 
 <a id="method-capi_cc10d850e9ac99a4"></a>
@@ -2631,7 +2631,7 @@ Compress 'src' content using data from previously compressed blocks, for better 
 | Name | LMX type | Meaning |
 |---|---|---|
 | `streamPtr` | `@LZ4_stream_t` | Block-compression stream state with hash tables and dictionary history. † |
-| `src` | `const_char_ptr` | Source data used by the operation. † |
+| `src` | `const: @char` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSize` | `int` | Length or extent of the data referenced by `src`. † |
 | `dstCapacity` | `int` | Available capacity of the `dst` buffer. † |
@@ -2661,7 +2661,7 @@ Note 4 : If input buffer is a ring-buffer, it can have any size, including < 64 
 
 Note 5 : After an error, the stream status is undefined (invalid), it can only be reset or freed.
 
-**Call shape [`LZ4_compress_fast_continue`](../archive.lm2#L2228):**
+**Call shape [`LZ4_compress_fast_continue`](../archive.lm2#L2169):**
 
 ```lm2
 archive\lz4\compress_fast_continue(input_streamPtr input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -2678,9 +2678,9 @@ The copy cost follows the table size.
 
 **C implementation:** [lz4.c:1854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1854)
 
-Source: [lz4.c:1848](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1848) · [lz4.h:427](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L427) · [lz4.h:450](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L450)
+Source: [lz4.c:1848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1848) · [lz4.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-427) · [LMX adapter: archive.lm2:2142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2142) · [lz4.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-450) · [LMX adapter: archive.lm2:2142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2142)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_compress_fast_continue](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L450)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:450 (lz4: LZ4_compress_fast_continue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-450) · [LMX adapter: archive.lm2:2142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2142)
 
 
 <a id="method-capi_88d9eb840c3b84e6"></a>
@@ -2691,7 +2691,7 @@ Source: [lz4.c:1848](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@` | Caller-allocated workspace for LZ4 compression search state; its required size is given by the matching sizeofState API. † |
-| `src` | `const_char_ptr` | Source data used by the operation. † |
+| `src` | `const: @char` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSize` | `int` | Length or extent of the data referenced by `src`. † |
 | `dstCapacity` | `int` | Available capacity of the `dst` buffer. † |
@@ -2705,7 +2705,7 @@ LZ4LIB_API int LZ4_compress_fast_extState ( void * state , const char * src , ch
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_compress_fast_extState`](../archive.lm2#L2415):**
+**Call shape [`LZ4_compress_fast_extState`](../archive.lm2#L2359):**
 
 ```lm2
 archive\lz4\compress_fast_extState(input_state input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -2713,9 +2713,9 @@ archive\lz4\compress_fast_extState(input_state input_src input_dst input_srcSize
 
 **C implementation:** [lz4.c:1552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1552)
 
-Source: [lz4.h:253](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L253)
+Source: [lz4.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-253) · [LMX adapter: archive.lm2:2343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2343)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_compress_fast_extState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L253)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:253 (lz4: LZ4_compress_fast_extState)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-253) · [LMX adapter: archive.lm2:2343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2343)
 
 
 <a id="method-capi_96bf5921acdc9697"></a>
@@ -2728,7 +2728,7 @@ A variant of LZ4_compress_fast_extState().
 | Name | LMX type | Meaning |
 |---|---|---|
 | `state` | `@` | Caller-allocated workspace for LZ4 compression search state; its required size is given by the matching sizeofState API. † |
-| `src` | `const_char_ptr` | Source data used by the operation. † |
+| `src` | `const: @char` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSize` | `int` | Length or extent of the data referenced by `src`. † |
 | `dstCapacity` | `int` | Available capacity of the `dst` buffer. † |
@@ -2742,7 +2742,7 @@ LZ4LIB_STATIC_API int LZ4_compress_fast_extState_fastReset ( void * state , cons
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_compress_fast_extState_fastReset`](../archive.lm2#L2426):**
+**Call shape [`LZ4_compress_fast_extState_fastReset`](../archive.lm2#L2371):**
 
 ```lm2
 archive\lz4\compress_fast_extState_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -2770,9 +2770,9 @@ to call if the state buffer is known to be correctly initialized already
 
 **C implementation:** [lz4.c:1569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1569)
 
-Source: [lz4.c:1560](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1560) · [lz4.h:618](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L618) · [lz4.h:628](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L628)
+Source: [lz4.c:1560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1560) · [lz4.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-618) · [LMX adapter: archive.lm2:2343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2343) · [lz4.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-628) · [LMX adapter: archive.lm2:2343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2343)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_compress_fast_extState_fastReset](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L628)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:628 (lz4: LZ4_compress_fast_extState_fastReset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-628) · [LMX adapter: archive.lm2:2343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2343)
 
 
 <a id="method-capi_3ba7b90f4e0e1228"></a>
@@ -2792,7 +2792,7 @@ LZ4LIB_API LZ4_stream_t * LZ4_createStream ( void )
 
 **Native result:** `LZ4_stream_t *`.
 
-**Call shape [`LZ4_createStream`](../archive.lm2#L2750):**
+**Call shape [`LZ4_createStream`](../archive.lm2#L2707):**
 
 ```lm2
 archive\lz4\createStream()
@@ -2812,9 +2812,9 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [lz4.c:1661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1661)
 
-Source: [lz4.c:1656](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1656) · [lz4.h:340](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L340)
+Source: [lz4.c:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1656) · [lz4.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-340) · [LMX adapter: archive.lm2:2701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2701)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_createStream](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L340)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:340 (lz4: LZ4_createStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-340) · [LMX adapter: archive.lm2:2701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2701)
 
 
 <a id="method-capi_439c57dd8c21b6ec"></a>
@@ -2834,7 +2834,7 @@ LZ4LIB_API LZ4_streamDecode_t * LZ4_createStreamDecode ( void )
 
 **Native result:** `LZ4_streamDecode_t *`.
 
-**Call shape [`LZ4_createStreamDecode`](../archive.lm2#L2730):**
+**Call shape [`LZ4_createStreamDecode`](../archive.lm2#L2687):**
 
 ```lm2
 archive\lz4\createStreamDecode()
@@ -2854,9 +2854,9 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [lz4.c:2687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2687)
 
-Source: [lz4.c:2684](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L2684) · [lz4.h:474](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L474)
+Source: [lz4.c:2684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2684) · [lz4.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-474) · [LMX adapter: archive.lm2:2681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2681)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_createStreamDecode](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L474)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:474 (lz4: LZ4_createStreamDecode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-474) · [LMX adapter: archive.lm2:2681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2681)
 
 
 <a id="method-capi_67b9f928e1b7b43e"></a>
@@ -2876,7 +2876,7 @@ LZ4LIB_API LZ4_streamHC_t * LZ4_createStreamHC ( void )
 
 **Native result:** `LZ4_streamHC_t *`.
 
-**Call shape [`LZ4_createStreamHC`](../archive.lm2#L2741):**
+**Call shape [`LZ4_createStreamHC`](../archive.lm2#L2698):**
 
 ```lm2
 archive\lz4\createStreamHC()
@@ -2891,7 +2891,7 @@ allocation
 
 **C implementation:** [lz4hc.c:1655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1655)
 
-Source: [lz4hc.c:1653](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1653) · [lz4hc.h:106](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L106) · [lz4hc.h:112](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L112)
+Source: [lz4hc.c:1653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1653) · [lz4hc.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-106) · [LMX adapter: archive.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2690) · [lz4hc.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-112) · [LMX adapter: archive.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2690)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -2916,7 +2916,7 @@ LZ4LIB_API int LZ4_decoderRingBufferSize ( int maxBlockSize )
 **Result:** : minimum ring buffer size,
 or 0 if there is an error (invalid maxBlockSize).
 
-**Call shape [`LZ4_decoderRingBufferSize`](../archive.lm2#L1358):**
+**Call shape [`LZ4_decoderRingBufferSize`](../archive.lm2#L1258):**
 
 ```lm2
 archive\lz4\decoderRingBufferSize(input_maxBlockSize)
@@ -2951,9 +2951,9 @@ decoding resumes from beginning of ring buffer.
 
 **C implementation:** [lz4.c:2734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2734)
 
-Source: [lz4.c:2723](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L2723) · [lz4.h:488](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L488) · [lz4.h:499](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L499)
+Source: [lz4.c:2723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2723) · [lz4.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-488) · [LMX adapter: archive.lm2:1248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1248) · [lz4.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-499) · [LMX adapter: archive.lm2:1248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1248)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_decoderRingBufferSize](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L499)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:499 (lz4: LZ4_decoderRingBufferSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-499) · [LMX adapter: archive.lm2:1248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1248)
 
 
 <a id="method-capi_20884cc781464c6c"></a>
@@ -2963,7 +2963,7 @@ Source: [lz4.c:2723](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const_char_ptr` | Source data used by the operation. † |
+| `src` | `const: @char` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `originalSize` | `int` | is the uncompressed size to regenerate. `dst` must be already allocated, its size must be >= 'originalSize' bytes. |
 
@@ -2977,9 +2977,9 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_dec
 
 **C implementation:** [lz4.c:2586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2586)
 
-Source: [lz4.h:852](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L852) · [lz4.h:839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h#L839)
+Source: [lz4.h:852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-852) · [LMX description: systems_lz4.lmx:138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_lz4.lmx&lang=en#line-138) · [lz4.h:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-839) · [LMX description: systems_lz4.lmx:138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_lz4.lmx&lang=en#line-138)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_decompress_fast](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L852)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:852 (lz4: LZ4_decompress_fast)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-852) · [LMX description: systems_lz4.lmx:138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_lz4.lmx&lang=en#line-138)
 
 
 <a id="method-capi_03c649b8bd70e8f7"></a>
@@ -2990,7 +2990,7 @@ Source: [lz4.h:852](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 | Name | LMX type | Meaning |
 |---|---|---|
 | `LZ4_streamDecode` | `@LZ4_streamDecode_t` | Block-decompression history containing prefix and external-dictionary references. † |
-| `src` | `const_char_ptr` | Source data used by the operation. † |
+| `src` | `const: @char` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `originalSize` | `int` | Exact uncompressed block length in bytes required by the fast decoder. † |
 
@@ -3004,9 +3004,9 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider migrating tow
 
 **C implementation:** [lz4.c:2794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2794)
 
-Source: [lz4.h:855](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L855)
+Source: [lz4.h:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-855) · [LMX description: systems_lz4.lmx:139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_lz4.lmx&lang=en#line-139)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_decompress_fast_continue](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L855)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:855 (lz4: LZ4_decompress_fast_continue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-855) · [LMX description: systems_lz4.lmx:139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_lz4.lmx&lang=en#line-139)
 
 
 <a id="method-capi_413c69d70ce27de1"></a>
@@ -3016,10 +3016,10 @@ Source: [lz4.h:855](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const_char_ptr` | Source data used by the operation. † |
+| `src` | `const: @char` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `originalSize` | `int` | Exact uncompressed block length in bytes required by the fast decoder. † |
-| `dictStart` | `const_char_ptr` | Dictionary history bytes used by this block compressor or decoder. † |
+| `dictStart` | `const: @char` | Dictionary history bytes used by this block compressor or decoder. † |
 | `dictSize` | `int` | Length of the supplied dictionary history in bytes. † |
 
 ```c
@@ -3032,9 +3032,9 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_dec
 
 **C implementation:** [lz4.c:2874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2874)
 
-Source: [lz4.h:857](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L857)
+Source: [lz4.h:857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-857) · [LMX description: systems_lz4.lmx:140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_lz4.lmx&lang=en#line-140)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_decompress_fast_usingDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L857)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:857 (lz4: LZ4_decompress_fast_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-857) · [LMX description: systems_lz4.lmx:140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_lz4.lmx&lang=en#line-140)
 
 
 <a id="method-capi_2624c67b655554ba"></a>
@@ -3046,7 +3046,7 @@ Source: [lz4.h:857](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const_char_ptr` | Source data used by the operation. † |
+| `src` | `const: @char` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `compressedSize` | `int` | Available compressed block length in bytes. † |
 | `dstCapacity` | `int` | Available capacity of the `dst` buffer. † |
@@ -3070,7 +3070,7 @@ even if the compressed block is maliciously modified to order the decoder to do 
 
 The implementation is free to send / store / derive this information in whichever way is most beneficial. If there is a need for a different format which bundles together both compressed data and its metadata, consider looking at lz4frame.h instead.
 
-**Call shape [`LZ4_decompress_safe`](../archive.lm2#L1427):**
+**Call shape [`LZ4_decompress_safe`](../archive.lm2#L1330):**
 
 ```lm2
 archive\lz4\decompress_safe(input_src input_dst input_compressedSize input_dstCapacity)
@@ -3085,9 +3085,9 @@ archive\lz4\decompress_safe(input_src input_dst input_compressedSize input_dstCa
 
 **C implementation:** [lz4.c:2569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2569)
 
-Source: [lz4.c:2566](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L2566) · [lz4.h:197](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L197) · [lz4.h:215](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L215)
+Source: [lz4.c:2566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2566) · [lz4.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-197) · [LMX adapter: archive.lm2:1306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1306) · [lz4.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-215) · [LMX adapter: archive.lm2:1306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1306)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_decompress_safe](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L215)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:215 (lz4: LZ4_decompress_safe)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-215) · [LMX adapter: archive.lm2:1306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1306)
 
 
 <a id="method-capi_b7771acf889e315b"></a>
@@ -3100,7 +3100,7 @@ This decoding function allows decompression of consecutive blocks in "streaming"
 | Name | LMX type | Meaning |
 |---|---|---|
 | `LZ4_streamDecode` | `@LZ4_streamDecode_t` | Block-decompression history containing prefix and external-dictionary references. † |
-| `src` | `const_char_ptr` | Source data used by the operation. † |
+| `src` | `const: @char` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSize` | `int` | Length or extent of the data referenced by `src`. † |
 | `dstCapacity` | `int` | Available capacity of the `dst` buffer. † |
@@ -3137,7 +3137,7 @@ Whenever these conditions are not possible,
 save the last 64KB of decoded data into a safe buffer where it can't be modified during decompression,
 then indicate where this data is saved using LZ4_setStreamDecode(), before decompressing next block.
 
-**Call shape [`LZ4_decompress_safe_continue`](../archive.lm2#L2040):**
+**Call shape [`LZ4_decompress_safe_continue`](../archive.lm2#L1970):**
 
 ```lm2
 archive\lz4\decompress_safe_continue(input_LZ4_streamDecode input_src input_dst input_srcSize input_dstCapacity)
@@ -3161,9 +3161,9 @@ and indicate where it stands using LZ4_setStreamDecode()
 
 **C implementation:** [lz4.c:2754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2754)
 
-Source: [lz4.c:2746](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L2746) · [lz4.h:502](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L502) · [lz4.h:541](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L541)
+Source: [lz4.c:2746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2746) · [lz4.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-502) · [LMX adapter: archive.lm2:1936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1936) · [lz4.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-541) · [LMX adapter: archive.lm2:1936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1936)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_decompress_safe_continue](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L541)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:541 (lz4: LZ4_decompress_safe_continue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-541) · [LMX adapter: archive.lm2:1936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1936)
 
 
 <a id="method-capi_7805f144f9e885f8"></a>
@@ -3175,7 +3175,7 @@ Decompress an LZ4 compressed block, of size 'srcSize' at position 'src', into de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const_char_ptr` | Source data used by the operation. † |
+| `src` | `const: @char` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSize` | `int` | Length or extent of the data referenced by `src`. † |
 | `targetOutputSize` | `int` | Requested number of decompressed bytes before stopping the partial decoder. † |
@@ -3213,7 +3213,7 @@ Note 5 : If srcSize is _larger_ than block's compressed size,
 then targetOutputSize **MUST** be <= block's decompressed size.
 Otherwise, *silent corruption will occur*.
 
-**Call shape [`LZ4_decompress_safe_partial`](../archive.lm2#L1548):**
+**Call shape [`LZ4_decompress_safe_partial`](../archive.lm2#L1451):**
 
 ```lm2
 archive\lz4\decompress_safe_partial(input_src input_dst input_srcSize input_targetOutputSize input_dstCapacity)
@@ -3221,9 +3221,9 @@ archive\lz4\decompress_safe_partial(input_src input_dst input_srcSize input_targ
 
 **C implementation:** [lz4.c:2577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2577)
 
-Source: [lz4.h:283](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L283) · [lz4.h:317](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L317)
+Source: [lz4.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-283) · [LMX adapter: archive.lm2:1423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1423) · [lz4.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-317) · [LMX adapter: archive.lm2:1423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1423)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_decompress_safe_partial](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L317)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:317 (lz4: LZ4_decompress_safe_partial)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-317) · [LMX adapter: archive.lm2:1423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1423)
 
 
 <a id="method-capi_fdb66a6865f2b666"></a>
@@ -3235,12 +3235,12 @@ Behaves the same as LZ4_decompress_safe_partial() with the added ability to spec
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const_char_ptr` | Source data used by the operation. † |
+| `src` | `const: @char` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `compressedSize` | `int` | Available compressed block length in bytes. † |
 | `targetOutputSize` | `int` | Requested number of decompressed bytes before stopping the partial decoder. † |
 | `maxOutputSize` | `int` | Capacity of the destination buffer in bytes. † |
-| `dictStart` | `const_char_ptr` | Dictionary history bytes used by this block compressor or decoder. † |
+| `dictStart` | `const: @char` | Dictionary history bytes used by this block compressor or decoder. † |
 | `dictSize` | `int` | Length of the supplied dictionary history in bytes. † |
 
 **LMX result type:** `int`.
@@ -3251,7 +3251,7 @@ LZ4LIB_API int LZ4_decompress_safe_partial_usingDict ( const char * src , char *
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_decompress_safe_partial_usingDict`](../archive.lm2#L1572):**
+**Call shape [`LZ4_decompress_safe_partial_usingDict`](../archive.lm2#L1475):**
 
 ```lm2
 archive\lz4\decompress_safe_partial_usingDict(input_src input_dst input_compressedSize input_targetOutputSize input_maxOutputSize input_dictStart input_dictSize)
@@ -3259,9 +3259,9 @@ archive\lz4\decompress_safe_partial_usingDict(input_src input_dst input_compress
 
 **C implementation:** [lz4.c:2858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2858)
 
-Source: [lz4.h:559](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L559) · [lz4.h:566](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L566)
+Source: [lz4.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-559) · [LMX adapter: archive.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1456) · [lz4.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-566) · [LMX adapter: archive.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1456)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_decompress_safe_partial_usingDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L566)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:566 (lz4: LZ4_decompress_safe_partial_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-566) · [LMX adapter: archive.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1456)
 
 
 <a id="method-capi_be7ef5ae67e767e7"></a>
@@ -3273,11 +3273,11 @@ Works the same as a combination of LZ4_setStreamDecode() followed by LZ4_decompr
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const_char_ptr` | Source data used by the operation. † |
+| `src` | `const: @char` | Source data used by the operation. † |
 | `dst` | `@char` | Destination storage for the operation result. † |
 | `srcSize` | `int` | Length or extent of the data referenced by `src`. † |
 | `dstCapacity` | `int` | Available capacity of the `dst` buffer. † |
-| `dictStart` | `const_char_ptr` | Dictionary history bytes used by this block compressor or decoder. † |
+| `dictStart` | `const: @char` | Dictionary history bytes used by this block compressor or decoder. † |
 | `dictSize` | `int` | Length of the supplied dictionary history in bytes. † |
 
 **LMX result type:** `int`.
@@ -3288,7 +3288,7 @@ LZ4LIB_API int LZ4_decompress_safe_usingDict ( const char * src , char * dst , i
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_decompress_safe_usingDict`](../archive.lm2#L1473):**
+**Call shape [`LZ4_decompress_safe_usingDict`](../archive.lm2#L1376):**
 
 ```lm2
 archive\lz4\decompress_safe_usingDict(input_src input_dst input_srcSize input_dstCapacity input_dictStart input_dictSize)
@@ -3306,9 +3306,9 @@ the dictionary must be explicitly provided within parameters
 
 **C implementation:** [lz4.c:2842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2842)
 
-Source: [lz4.c:2835](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L2835) · [lz4.h:546](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L546) · [lz4.h:555](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L555)
+Source: [lz4.c:2835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2835) · [lz4.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-546) · [LMX adapter: archive.lm2:1357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1357) · [lz4.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-555) · [LMX adapter: archive.lm2:1357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1357)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_decompress_safe_usingDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L555)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:555 (lz4: LZ4_decompress_safe_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-555) · [LMX adapter: archive.lm2:1357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1357)
 
 
 <a id="method-capi_191e3f77f1311bfb"></a>
@@ -3329,7 +3329,7 @@ LZ4LIB_STATIC_API void LZ4_favorDecompressionSpeed ( LZ4_streamHC_t * LZ4_stream
 
 **Native result:** `void`.
 
-**Call shape [`LZ4_favorDecompressionSpeed`](../archive.lm2#L2122):**
+**Call shape [`LZ4_favorDecompressionSpeed`](../archive.lm2#L2059):**
 
 ```lm2
 archive\lz4\favorDecompressionSpeed(input_LZ4_streamHCPtr input_favor)
@@ -3337,7 +3337,7 @@ archive\lz4\favorDecompressionSpeed(input_LZ4_streamHCPtr input_favor)
 
 **C implementation:** [lz4hc.c:1725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1725)
 
-Source: [lz4hc.h:341](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L341) · [lz4hc.h:347](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L347)
+Source: [lz4hc.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-341) · [LMX adapter: archive.lm2:2048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2048) · [lz4hc.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-347) · [LMX adapter: archive.lm2:2048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2048)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -3359,7 +3359,7 @@ LZ4LIB_API int LZ4_freeStream ( LZ4_stream_t * streamPtr )
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_freeStream`](../archive.lm2#L2872):**
+**Call shape [`LZ4_freeStream`](../archive.lm2#L2834):**
 
 ```lm2
 archive\lz4\freeStream(input_streamPtr)
@@ -3367,9 +3367,9 @@ archive\lz4\freeStream(input_streamPtr)
 
 **C implementation:** [lz4.c:1705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1705)
 
-Source: [lz4.h:341](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L341)
+Source: [lz4.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-341) · [LMX adapter: archive.lm2:2829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2829)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_freeStream](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L341)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:341 (lz4: LZ4_freeStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-341) · [LMX adapter: archive.lm2:2829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2829)
 
 
 <a id="method-capi_6d91a69eb6b9cacf"></a>
@@ -3389,7 +3389,7 @@ LZ4LIB_API int LZ4_freeStreamDecode ( LZ4_streamDecode_t * LZ4_stream )
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_freeStreamDecode`](../archive.lm2#L2852):**
+**Call shape [`LZ4_freeStreamDecode`](../archive.lm2#L2813):**
 
 ```lm2
 archive\lz4\freeStreamDecode(input_LZ4_stream)
@@ -3397,9 +3397,9 @@ archive\lz4\freeStreamDecode(input_LZ4_stream)
 
 **C implementation:** [lz4.c:2693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2693)
 
-Source: [lz4.h:475](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L475)
+Source: [lz4.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-475) · [LMX adapter: archive.lm2:2807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2807)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_freeStreamDecode](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L475)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:475 (lz4: LZ4_freeStreamDecode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-475) · [LMX adapter: archive.lm2:2807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2807)
 
 
 <a id="method-capi_f4a4e9f9feb23246"></a>
@@ -3419,7 +3419,7 @@ LZ4LIB_API int LZ4_freeStreamHC ( LZ4_streamHC_t * streamHCPtr )
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_freeStreamHC`](../archive.lm2#L2862):**
+**Call shape [`LZ4_freeStreamHC`](../archive.lm2#L2824):**
 
 ```lm2
 archive\lz4\freeStreamHC(input_streamHCPtr)
@@ -3427,7 +3427,7 @@ archive\lz4\freeStreamHC(input_streamHCPtr)
 
 **C implementation:** [lz4hc.c:1665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1665)
 
-Source: [lz4hc.h:113](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L113)
+Source: [lz4hc.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-113) · [LMX adapter: archive.lm2:2818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2818)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -3452,7 +3452,7 @@ LZ4LIB_API LZ4_stream_t * LZ4_initStream ( void * stateBuffer , size_t size )
 
 **Native result:** `LZ4_stream_t *`.
 
-**Call shape [`LZ4_initStream`](../archive.lm2#L2518):**
+**Call shape [`LZ4_initStream`](../archive.lm2#L2468):**
 
 ```lm2
 archive\lz4\initStream(input_stateBuffer input_size)
@@ -3474,9 +3474,9 @@ Note3: Before v1.9.0, use LZ4_resetStream() instead
 
 **C implementation:** [lz4.c:1682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1682)
 
-Source: [lz4.h:752](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L752) · [lz4.h:766](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L766)
+Source: [lz4.h:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-752) · [LMX adapter: archive.lm2:2459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2459) · [lz4.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-766) · [LMX adapter: archive.lm2:2459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2459)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_initStream](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L766)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:766 (lz4: LZ4_initStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-766) · [LMX adapter: archive.lm2:2459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2459)
 
 
 <a id="method-capi_2ca520f16aa82984"></a>
@@ -3499,7 +3499,7 @@ LZ4LIB_API LZ4_streamHC_t * LZ4_initStreamHC ( void * buffer , size_t size )
 
 **Native result:** `LZ4_streamHC_t *`.
 
-**Call shape [`LZ4_initStreamHC`](../archive.lm2#L2505):**
+**Call shape [`LZ4_initStreamHC`](../archive.lm2#L2455):**
 
 ```lm2
 archive\lz4\initStreamHC(input_buffer input_size)
@@ -3507,7 +3507,7 @@ archive\lz4\initStreamHC(input_buffer input_size)
 
 **C implementation:** [lz4hc.c:1675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1675)
 
-Source: [lz4hc.h:281](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L281) · [lz4hc.h:285](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L285)
+Source: [lz4hc.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-281) · [LMX adapter: archive.lm2:2446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2446) · [lz4hc.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-285) · [LMX adapter: archive.lm2:2446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2446)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -3522,7 +3522,7 @@ Use this function to reference a static dictionary into LZ4_stream_t. The dictio
 | Name | LMX type | Meaning |
 |---|---|---|
 | `streamPtr` | `@LZ4_stream_t` | Block-compression stream state with hash tables and dictionary history. † |
-| `dictionary` | `const_char_ptr` | Dictionary history bytes used by this block compressor or decoder. † |
+| `dictionary` | `const: @char` | Dictionary history bytes used by this block compressor or decoder. † |
 | `dictSize` | `int` | Length of the supplied dictionary history in bytes. † |
 
 **LMX result type:** `int`.
@@ -3533,7 +3533,7 @@ LZ4LIB_API int LZ4_loadDict ( LZ4_stream_t * streamPtr , const char * dictionary
 
 **Result:** : loaded dictionary size, in bytes (note: only the last 64 KB are loaded)
 
-**Call shape [`LZ4_loadDict`](../archive.lm2#L2185):**
+**Call shape [`LZ4_loadDict`](../archive.lm2#L2126):**
 
 ```lm2
 archive\lz4\loadDict(input_streamPtr input_dictionary input_dictSize)
@@ -3541,9 +3541,9 @@ archive\lz4\loadDict(input_streamPtr input_dictionary input_dictSize)
 
 **C implementation:** [lz4.c:1780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1780)
 
-Source: [lz4.h:369](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L369) · [lz4.h:380](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L380)
+Source: [lz4.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-369) · [LMX adapter: archive.lm2:2112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2112) · [lz4.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-380) · [LMX adapter: archive.lm2:2112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2112)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_loadDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L380)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:380 (lz4: LZ4_loadDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-380) · [LMX adapter: archive.lm2:2112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2112)
 
 
 <a id="method-capi_b136e0761dcffdad"></a>
@@ -3556,7 +3556,7 @@ LZ4_streamHCPtr is presumed properly initialized
 | Name | LMX type | Meaning |
 |---|---|---|
 | `streamHCPtr` | `@LZ4_streamHC_t` | High-compression stream state containing match-search tables and dictionary history. † |
-| `dictionary` | `const_char_ptr` | Dictionary history bytes used by this block compressor or decoder. † |
+| `dictionary` | `const: @char` | Dictionary history bytes used by this block compressor or decoder. † |
 | `dictSize` | `int` | Length of the supplied dictionary history in bytes. † |
 
 **LMX result type:** `int`.
@@ -3567,7 +3567,7 @@ LZ4LIB_API int LZ4_loadDictHC ( LZ4_streamHC_t * streamHCPtr , const char * dict
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_loadDictHC`](../archive.lm2#L2055):**
+**Call shape [`LZ4_loadDictHC`](../archive.lm2#L1986):**
 
 ```lm2
 archive\lz4\loadDictHC(input_streamHCPtr input_dictionary input_dictSize)
@@ -3575,7 +3575,7 @@ archive\lz4\loadDictHC(input_streamHCPtr input_dictionary input_dictSize)
 
 **C implementation:** [lz4hc.c:1732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1732)
 
-Source: [lz4hc.c:1730](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1730) · [lz4hc.h:161](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L161)
+Source: [lz4hc.c:1730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1730) · [lz4hc.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-161) · [LMX adapter: archive.lm2:1975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1975)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -3590,7 +3590,7 @@ v1.10.0+ Same as LZ4_loadDict(), but uses a bit more cpu to reference the dictio
 | Name | LMX type | Meaning |
 |---|---|---|
 | `streamPtr` | `@LZ4_stream_t` | Block-compression stream state with hash tables and dictionary history. † |
-| `dictionary` | `const_char_ptr` | Dictionary history bytes used by this block compressor or decoder. † |
+| `dictionary` | `const: @char` | Dictionary history bytes used by this block compressor or decoder. † |
 | `dictSize` | `int` | Length of the supplied dictionary history in bytes. † |
 
 **LMX result type:** `int`.
@@ -3601,7 +3601,7 @@ LZ4LIB_API int LZ4_loadDictSlow ( LZ4_stream_t * streamPtr , const char * dictio
 
 **Result:** : loaded dictionary size, in bytes (note: only the last 64 KB are loaded)
 
-**Call shape [`LZ4_loadDictSlow`](../archive.lm2#L2196):**
+**Call shape [`LZ4_loadDictSlow`](../archive.lm2#L2137):**
 
 ```lm2
 archive\lz4\loadDictSlow(input_streamPtr input_dictionary input_dictSize)
@@ -3609,9 +3609,9 @@ archive\lz4\loadDictSlow(input_streamPtr input_dictionary input_dictSize)
 
 **C implementation:** [lz4.c:1785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1785)
 
-Source: [lz4.h:382](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L382) · [lz4.h:389](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L389)
+Source: [lz4.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-382) · [LMX adapter: archive.lm2:2112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2112) · [lz4.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-389) · [LMX adapter: archive.lm2:2112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2112)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_loadDictSlow](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L389)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:389 (lz4: LZ4_loadDictSlow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-389) · [LMX adapter: archive.lm2:2112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2112)
 
 
 <a id="method-capi_4a91aca907d594e4"></a>
@@ -3643,9 +3643,9 @@ prefer initStream() which is more general
 
 **C implementation:** [lz4.c:1694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1694)
 
-Source: [lz4.c:1692](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1692) · [lz4.h:859](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L859) · [lz4.h:863](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L863)
+Source: [lz4.c:1692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1692) · [lz4.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-859) · [LMX description: systems_lz4.lmx:155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_lz4.lmx&lang=en#line-155) · [lz4.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-863) · [LMX description: systems_lz4.lmx:155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_lz4.lmx&lang=en#line-155)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_resetStream](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L863)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:863 (lz4: LZ4_resetStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-863) · [LMX description: systems_lz4.lmx:155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_lz4.lmx&lang=en#line-155)
 
 
 <a id="method-capi_61605422b5ff3e24"></a>
@@ -3677,7 +3677,7 @@ initializes arbitrary data, as LZ4_initStreamHC() : its extension marker can't b
 
 **C implementation:** [lz4hc.c:1698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1698)
 
-Source: [lz4hc.c:1697](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1697) · [lz4hc.h:297](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L297) · [lz4hc.h:304](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L304)
+Source: [lz4hc.c:1697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1697) · [lz4hc.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-297) · [LMX description: systems_lz4.lmx:156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_lz4.lmx&lang=en#line-156) · [lz4hc.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-304) · [LMX description: systems_lz4.lmx:156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_lz4.lmx&lang=en#line-156)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -3700,7 +3700,7 @@ LZ4LIB_API void LZ4_resetStreamHC_fast ( LZ4_streamHC_t * streamHCPtr , int comp
 
 **Native result:** `void`.
 
-**Call shape [`LZ4_resetStreamHC_fast`](../archive.lm2#L2136):**
+**Call shape [`LZ4_resetStreamHC_fast`](../archive.lm2#L2074):**
 
 ```lm2
 archive\lz4\resetStreamHC_fast(input_streamHCPtr input_compressionLevel)
@@ -3751,7 +3751,7 @@ just by resetting it, using LZ4_resetStreamHC_fast().
 
 **C implementation:** [lz4hc.c:1704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1704)
 
-Source: [lz4hc.h:115](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L115) · [lz4hc.h:160](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L160)
+Source: [lz4hc.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-115) · [LMX adapter: archive.lm2:2063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2063) · [lz4hc.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-160) · [LMX adapter: archive.lm2:2063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2063)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -3773,7 +3773,7 @@ LZ4LIB_API void LZ4_resetStream_fast ( LZ4_stream_t * streamPtr )
 
 **Native result:** `void`.
 
-**Call shape [`LZ4_resetStream_fast`](../archive.lm2#L2882):**
+**Call shape [`LZ4_resetStream_fast`](../archive.lm2#L2844):**
 
 ```lm2
 archive\lz4\resetStream_fast(input_streamPtr)
@@ -3804,9 +3804,9 @@ Invoking LZ4_resetStream_fast() before is redundant, and even counterproductive.
 
 **C implementation:** [lz4.c:1700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1700)
 
-Source: [lz4.h:345](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L345) · [lz4.h:367](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L367)
+Source: [lz4.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-345) · [LMX adapter: archive.lm2:2838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2838) · [lz4.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-367) · [LMX adapter: archive.lm2:2838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2838)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_resetStream_fast](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L367)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:367 (lz4: LZ4_resetStream_fast)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-367) · [LMX adapter: archive.lm2:2838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2838)
 
 
 <a id="method-capi_245644ee0e8808fc"></a>
@@ -3832,7 +3832,7 @@ LZ4LIB_API int LZ4_saveDict ( LZ4_stream_t * streamPtr , char * safeBuffer , int
 
 : saved dictionary size in bytes (necessarily <= dictSize), or 0 if error.
 
-**Call shape [`LZ4_saveDict`](../archive.lm2#L2247):**
+**Call shape [`LZ4_saveDict`](../archive.lm2#L2188):**
 
 ```lm2
 archive\lz4\saveDict(input_streamPtr input_safeBuffer input_maxDictSize)
@@ -3851,9 +3851,9 @@ one can therefore call LZ4_compress_fast_continue() right after.
 
 **C implementation:** [lz4.c:1965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1965)
 
-Source: [lz4.c:1958](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1958) · [lz4.h:452](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L452) · [lz4.h:459](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L459)
+Source: [lz4.c:1958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1958) · [lz4.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-452) · [LMX adapter: archive.lm2:2174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2174) · [lz4.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-459) · [LMX adapter: archive.lm2:2174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2174)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_saveDict](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L459)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:459 (lz4: LZ4_saveDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-459) · [LMX adapter: archive.lm2:2174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2174)
 
 
 <a id="method-capi_6a54d0b127fd9d33"></a>
@@ -3880,7 +3880,7 @@ This function is always successful, and expects its arguments to be valid.
 To this end, let's remind that (NULL,0) is valid,
 but (NULL,!0) is not, and will result in a segfault (or assert() depending on compilation mode).
 
-**Call shape [`LZ4_saveDictHC`](../archive.lm2#L2154):**
+**Call shape [`LZ4_saveDictHC`](../archive.lm2#L2093):**
 
 ```lm2
 archive\lz4\saveDictHC(input_streamHCPtr input_safeBuffer input_maxDictSize)
@@ -3898,7 +3898,7 @@ which is then used to continue compression
 
 **C implementation:** [lz4hc.c:1856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1856)
 
-Source: [lz4hc.c:1851](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1851) · [lz4hc.h:181](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L181) · [lz4hc.h:188](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L188)
+Source: [lz4hc.c:1851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1851) · [lz4hc.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-181) · [LMX adapter: archive.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2079) · [lz4hc.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-188) · [LMX adapter: archive.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2079)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -3921,7 +3921,7 @@ LZ4LIB_STATIC_API void LZ4_setCompressionLevel ( LZ4_streamHC_t * LZ4_streamHCPt
 
 **Native result:** `void`.
 
-**Call shape [`LZ4_setCompressionLevel`](../archive.lm2#L2109):**
+**Call shape [`LZ4_setCompressionLevel`](../archive.lm2#L2044):**
 
 ```lm2
 archive\lz4\setCompressionLevel(input_LZ4_streamHCPtr input_compressionLevel)
@@ -3929,7 +3929,7 @@ archive\lz4\setCompressionLevel(input_LZ4_streamHCPtr input_compressionLevel)
 
 **C implementation:** [lz4hc.c:1717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1717)
 
-Source: [lz4hc.h:333](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L333) · [lz4hc.h:338](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L338)
+Source: [lz4hc.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-333) · [LMX adapter: archive.lm2:2035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2035) · [lz4hc.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-338) · [LMX adapter: archive.lm2:2035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2035)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -3944,7 +3944,7 @@ An LZ4_streamDecode_t context can be allocated once and re-used multiple times. 
 | Name | LMX type | Meaning |
 |---|---|---|
 | `LZ4_streamDecode` | `@LZ4_streamDecode_t` | Block-decompression history containing prefix and external-dictionary references. † |
-| `dictionary` | `const_char_ptr` | Dictionary history bytes used by this block compressor or decoder. † |
+| `dictionary` | `const: @char` | Dictionary history bytes used by this block compressor or decoder. † |
 | `dictSize` | `int` | Length of the supplied dictionary history in bytes. † |
 
 **LMX result type:** `int`.
@@ -3955,7 +3955,7 @@ LZ4LIB_API int LZ4_setStreamDecode ( LZ4_streamDecode_t * LZ4_streamDecode , con
 
 **Result:** : 1 if OK, 0 if error
 
-**Call shape [`LZ4_setStreamDecode`](../archive.lm2#L2002):**
+**Call shape [`LZ4_setStreamDecode`](../archive.lm2#L1931):**
 
 ```lm2
 archive\lz4\setStreamDecode(input_LZ4_streamDecode input_dictionary input_dictSize)
@@ -3973,9 +3973,9 @@ Loading a size of 0 is allowed (same effect as no dictionary).
 
 **C implementation:** [lz4.c:2707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2707)
 
-Source: [lz4.c:2701](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L2701) · [lz4.h:479](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L479) · [lz4.h:486](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L486)
+Source: [lz4.c:2701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2701) · [lz4.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-479) · [LMX adapter: archive.lm2:1917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1917) · [lz4.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-486) · [LMX adapter: archive.lm2:1917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1917)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_setStreamDecode](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L486)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:486 (lz4: LZ4_setStreamDecode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-486) · [LMX adapter: archive.lm2:1917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1917)
 
 
 <a id="method-capi_a3e61d7d0c1b5b30"></a>
@@ -3995,7 +3995,7 @@ LZ4LIB_API int LZ4_sizeofState ( void )
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_sizeofState`](../archive.lm2#L2707):**
+**Call shape [`LZ4_sizeofState`](../archive.lm2#L2664):**
 
 ```lm2
 archive\lz4\sizeofState()
@@ -4003,9 +4003,9 @@ archive\lz4\sizeofState()
 
 **C implementation:** [lz4.c:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-780)
 
-Source: [lz4.h:246](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L246) · [lz4.h:252](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L252)
+Source: [lz4.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-246) · [LMX adapter: archive.lm2:2650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2650) · [lz4.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-252) · [LMX adapter: archive.lm2:2650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2650)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_sizeofState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L252)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:252 (lz4: LZ4_sizeofState)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-252) · [LMX adapter: archive.lm2:2650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2650)
 
 
 <a id="method-capi_1622b4c3fd922208"></a>
@@ -4025,7 +4025,7 @@ LZ4LIB_API int LZ4_sizeofStateHC ( void )
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_sizeofStateHC`](../archive.lm2#L2715):**
+**Call shape [`LZ4_sizeofStateHC`](../archive.lm2#L2672):**
 
 ```lm2
 archive\lz4\sizeofStateHC()
@@ -4033,7 +4033,7 @@ archive\lz4\sizeofStateHC()
 
 **C implementation:** [lz4hc.c:1586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1586)
 
-Source: [lz4hc.h:77](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L77) · [lz4hc.h:82](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L82)
+Source: [lz4hc.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-77) · [LMX adapter: archive.lm2:2650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2650) · [lz4hc.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=en#line-82) · [LMX adapter: archive.lm2:2650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2650)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
@@ -4055,7 +4055,7 @@ LZ4LIB_API int LZ4_versionNumber ( void )
 
 **Native result:** `int`.
 
-**Call shape [`LZ4_versionNumber`](../archive.lm2#L2721):**
+**Call shape [`LZ4_versionNumber`](../archive.lm2#L2678):**
 
 ```lm2
 archive\lz4\versionNumber()
@@ -4072,9 +4072,9 @@ Local Utils
 
 **C implementation:** [lz4.c:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-777)
 
-Source: [lz4.c:774](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L774) · [lz4.h:146](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L146)
+Source: [lz4.c:774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-774) · [lz4.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-146) · [LMX adapter: archive.lm2:2650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2650)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_versionNumber](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L146)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:146 (lz4: LZ4_versionNumber)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-146) · [LMX adapter: archive.lm2:2650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2650)
 
 
 <a id="method-capi_0e8e0a9aaf11a490"></a>
@@ -4086,7 +4086,7 @@ Source: [lz4.c:774](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 No arguments.
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 LZ4LIB_API const char * LZ4_versionString ( void )
@@ -4094,7 +4094,7 @@ LZ4LIB_API const char * LZ4_versionString ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`LZ4_versionString`](../archive.lm2#L2690):**
+**Call shape [`LZ4_versionString`](../archive.lm2#L2647):**
 
 ```lm2
 archive\lz4\versionString()
@@ -4102,9 +4102,9 @@ archive\lz4\versionString()
 
 **C implementation:** [lz4.c:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-778)
 
-Source: [lz4.h:147](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L147)
+Source: [lz4.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-147) · [LMX adapter: archive.lm2:2641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2641)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_versionString](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L147)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:147 (lz4: LZ4_versionString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-147) · [LMX adapter: archive.lm2:2641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2641)
 
 
 <a id="method-capi_333a3dcb43470d1b"></a>
@@ -4116,7 +4116,7 @@ Calculate the 32-bit hash of sequence "length" bytes stored at memory address "i
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_void_ptr` | Input data consumed by the operation. † |
+| `input` | `const: @` | Input data consumed by the operation. † |
 | `length` | `size_t` | Number of input bytes included in the xxHash calculation. † |
 | `seed` | `uint` | Seed mixed into the hash calculation. † |
 
@@ -4128,7 +4128,7 @@ XXH_PUBLIC_API XXH32_hash_t XXH32 ( const void * input , size_t length , unsigne
 
 **Native result:** `XXH32_hash_t`.
 
-**Call shape [`XXH32`](../archive.lm2#L1649):**
+**Call shape [`XXH32`](../archive.lm2#L1553):**
 
 ```lm2
 archive\lz4\XXH32(input_input input_length input_seed)
@@ -4136,9 +4136,9 @@ archive\lz4\XXH32(input_input input_length input_seed)
 
 **C implementation:** [xxhash.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-392)
 
-Source: [xxhash.h:164](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L164) · [xxhash.h:169](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L169)
+Source: [xxhash.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-164) · [LMX adapter: archive.lm2:1541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1541) · [xxhash.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-169) · [LMX adapter: archive.lm2:1541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1541)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH32](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L169)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: xxhash.h:169 (lz4: XXH32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-169) · [LMX adapter: archive.lm2:1541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1541)
 
 
 <a id="method-capi_74b63ddd20e0abce"></a>
@@ -4159,7 +4159,7 @@ XXH_PUBLIC_API void XXH32_canonicalFromHash ( XXH32_canonical_t * dst , XXH32_ha
 
 **Native result:** `void`.
 
-**Call shape [`XXH32_canonicalFromHash`](../archive.lm2#L2290):**
+**Call shape [`XXH32_canonicalFromHash`](../archive.lm2#L2232):**
 
 ```lm2
 archive\lz4\XXH32_canonicalFromHash(input_dst input_hash)
@@ -4167,9 +4167,9 @@ archive\lz4\XXH32_canonicalFromHash(input_dst input_hash)
 
 **C implementation:** [xxhash.c:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-565)
 
-Source: [xxhash.c:559](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.c#L559) · [xxhash.h:205](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L205)
+Source: [xxhash.c:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-559) · [xxhash.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-205) · [LMX adapter: archive.lm2:2222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2222)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH32_canonicalFromHash](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L205)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: xxhash.h:205 (lz4: XXH32_canonicalFromHash)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-205) · [LMX adapter: archive.lm2:2222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2222)
 
 
 <a id="method-capi_839cae9e58b5db87"></a>
@@ -4180,7 +4180,7 @@ Source: [xxhash.c:559](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dst_state` | `@XXH32_state_t` | Destination state receiving an independent copy of the hash calculation. † |
-| `src_state` | `@const_XXH32_state_t` | Existing incremental hash state to copy. † |
+| `src_state` | `const: @XXH32_state_t` | Existing incremental hash state to copy. † |
 
 ```c
 XXH_PUBLIC_API void XXH32_copyState ( XXH32_state_t * dst_state , const XXH32_state_t * src_state )
@@ -4188,7 +4188,7 @@ XXH_PUBLIC_API void XXH32_copyState ( XXH32_state_t * dst_state , const XXH32_st
 
 **Native result:** `void`.
 
-**Call shape [`XXH32_copyState`](../archive.lm2#L2315):**
+**Call shape [`XXH32_copyState`](../archive.lm2#L2257):**
 
 ```lm2
 archive\lz4\XXH32_copyState(input_dst_state input_src_state)
@@ -4196,9 +4196,9 @@ archive\lz4\XXH32_copyState(input_dst_state input_src_state)
 
 **C implementation:** [xxhash.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-432)
 
-Source: [xxhash.h:175](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L175)
+Source: [xxhash.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-175) · [LMX adapter: archive.lm2:2251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2251)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH32_copyState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L175)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: xxhash.h:175 (lz4: XXH32_copyState)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-175) · [LMX adapter: archive.lm2:2251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2251)
 
 
 <a id="method-capi_2bc8cd91c141b3fd"></a>
@@ -4218,7 +4218,7 @@ XXH_PUBLIC_API XXH32_state_t * XXH32_createState ( void )
 
 **Native result:** `XXH32_state_t *`.
 
-**Call shape [`XXH32_createState`](../archive.lm2#L2759):**
+**Call shape [`XXH32_createState`](../archive.lm2#L2716):**
 
 ```lm2
 archive\lz4\XXH32_createState()
@@ -4226,9 +4226,9 @@ archive\lz4\XXH32_createState()
 
 **C implementation:** [xxhash.c:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-422)
 
-Source: [xxhash.c:420](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.c#L420) · [xxhash.h:173](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L173)
+Source: [xxhash.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-420) · [xxhash.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-173) · [LMX adapter: archive.lm2:2710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2710)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH32_createState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L173)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: xxhash.h:173 (lz4: XXH32_createState)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-173) · [LMX adapter: archive.lm2:2710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2710)
 
 
 <a id="method-capi_020d9f7dd118c06e"></a>
@@ -4238,7 +4238,7 @@ Source: [xxhash.c:420](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `@const_XXH32_state_t` | Incremental xxHash state containing the running accumulators and buffered bytes. † |
+| `statePtr` | `const: @XXH32_state_t` | Incremental xxHash state containing the running accumulators and buffered bytes. † |
 
 **LMX result type:** `XXH32_hash_t`.
 
@@ -4248,7 +4248,7 @@ XXH_PUBLIC_API XXH32_hash_t XXH32_digest ( const XXH32_state_t * statePtr )
 
 **Native result:** `XXH32_hash_t`.
 
-**Call shape [`XXH32_digest`](../archive.lm2#L2968):**
+**Call shape [`XXH32_digest`](../archive.lm2#L2934):**
 
 ```lm2
 archive\lz4\XXH32_digest(input_statePtr)
@@ -4256,9 +4256,9 @@ archive\lz4\XXH32_digest(input_statePtr)
 
 **C implementation:** [xxhash.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-546)
 
-Source: [xxhash.h:179](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L179)
+Source: [xxhash.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-179) · [LMX adapter: archive.lm2:2928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2928)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH32_digest](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L179)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: xxhash.h:179 (lz4: XXH32_digest)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-179) · [LMX adapter: archive.lm2:2928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2928)
 
 
 <a id="method-capi_83575a233cf6f418"></a>
@@ -4278,7 +4278,7 @@ XXH_PUBLIC_API XXH_errorcode XXH32_freeState ( XXH32_state_t * statePtr )
 
 **Native result:** `XXH_errorcode`.
 
-**Call shape [`XXH32_freeState`](../archive.lm2#L2905):**
+**Call shape [`XXH32_freeState`](../archive.lm2#L2867):**
 
 ```lm2
 archive\lz4\XXH32_freeState(input_statePtr)
@@ -4286,9 +4286,9 @@ archive\lz4\XXH32_freeState(input_statePtr)
 
 **C implementation:** [xxhash.c:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-426)
 
-Source: [xxhash.h:174](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L174)
+Source: [xxhash.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-174) · [LMX adapter: archive.lm2:2862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2862)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH32_freeState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L174)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: xxhash.h:174 (lz4: XXH32_freeState)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-174) · [LMX adapter: archive.lm2:2862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2862)
 
 
 <a id="method-capi_e2a6119f38bb68b7"></a>
@@ -4298,7 +4298,7 @@ Source: [xxhash.h:174](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@const_XXH32_canonical_t` | Source data used by the operation. † |
+| `src` | `const: @XXH32_canonical_t` | Source data used by the operation. † |
 
 **LMX result type:** `XXH32_hash_t`.
 
@@ -4308,7 +4308,7 @@ XXH_PUBLIC_API XXH32_hash_t XXH32_hashFromCanonical ( const XXH32_canonical_t * 
 
 **Native result:** `XXH32_hash_t`.
 
-**Call shape [`XXH32_hashFromCanonical`](../archive.lm2#L2958):**
+**Call shape [`XXH32_hashFromCanonical`](../archive.lm2#L2923):**
 
 ```lm2
 archive\lz4\XXH32_hashFromCanonical(input_src)
@@ -4316,9 +4316,9 @@ archive\lz4\XXH32_hashFromCanonical(input_src)
 
 **C implementation:** [xxhash.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-572)
 
-Source: [xxhash.h:206](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L206)
+Source: [xxhash.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-206) · [LMX adapter: archive.lm2:2918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2918)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH32_hashFromCanonical](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L206)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: xxhash.h:206 (lz4: XXH32_hashFromCanonical)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-206) · [LMX adapter: archive.lm2:2918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2918)
 
 
 <a id="method-capi_a0f7e7b9b288a477"></a>
@@ -4339,7 +4339,7 @@ XXH_PUBLIC_API XXH_errorcode XXH32_reset ( XXH32_state_t * statePtr , unsigned i
 
 **Native result:** `XXH_errorcode`.
 
-**Call shape [`XXH32_reset`](../archive.lm2#L2327):**
+**Call shape [`XXH32_reset`](../archive.lm2#L2269):**
 
 ```lm2
 archive\lz4\XXH32_reset(input_statePtr input_seed)
@@ -4347,9 +4347,9 @@ archive\lz4\XXH32_reset(input_statePtr input_seed)
 
 **C implementation:** [xxhash.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-437)
 
-Source: [xxhash.h:177](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L177)
+Source: [xxhash.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-177) · [LMX adapter: archive.lm2:2262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2262)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH32_reset](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L177)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: xxhash.h:177 (lz4: XXH32_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-177) · [LMX adapter: archive.lm2:2262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2262)
 
 
 <a id="method-capi_4ad88edf4fda95e9"></a>
@@ -4360,7 +4360,7 @@ Source: [xxhash.h:177](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `statePtr` | `@XXH32_state_t` | Incremental xxHash state containing the running accumulators and buffered bytes. † |
-| `input` | `const_void_ptr` | Input data consumed by the operation. † |
+| `input` | `const: @` | Input data consumed by the operation. † |
 | `length` | `size_t` | Number of input bytes included in the xxHash calculation. † |
 
 **LMX result type:** `XXH_errorcode`.
@@ -4371,7 +4371,7 @@ XXH_PUBLIC_API XXH_errorcode XXH32_update ( XXH32_state_t * statePtr , const voi
 
 **Native result:** `XXH_errorcode`.
 
-**Call shape [`XXH32_update`](../archive.lm2#L2304):**
+**Call shape [`XXH32_update`](../archive.lm2#L2246):**
 
 ```lm2
 archive\lz4\XXH32_update(input_statePtr input_input input_length)
@@ -4379,9 +4379,9 @@ archive\lz4\XXH32_update(input_statePtr input_input input_length)
 
 **C implementation:** [xxhash.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-515)
 
-Source: [xxhash.h:178](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L178)
+Source: [xxhash.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-178) · [LMX adapter: archive.lm2:2237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2237)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH32_update](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L178)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: xxhash.h:178 (lz4: XXH32_update)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-178) · [LMX adapter: archive.lm2:2237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2237)
 
 
 <a id="method-capi_13faa360c257c582"></a>
@@ -4393,7 +4393,7 @@ Calculate the 64-bit hash of sequence of length "len" stored at memory address "
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_void_ptr` | Input data consumed by the operation. † |
+| `input` | `const: @` | Input data consumed by the operation. † |
 | `length` | `size_t` | Number of input bytes included in the xxHash calculation. † |
 | `seed` | `ulonglong` | Seed mixed into the hash calculation. † |
 
@@ -4405,7 +4405,7 @@ XXH_PUBLIC_API XXH64_hash_t XXH64 ( const void * input , size_t length , unsigne
 
 **Native result:** `XXH64_hash_t`.
 
-**Call shape [`XXH64`](../archive.lm2#L1666):**
+**Call shape [`XXH64`](../archive.lm2#L1570):**
 
 ```lm2
 archive\lz4\XXH64(input_input input_length input_seed)
@@ -4413,9 +4413,9 @@ archive\lz4\XXH64(input_input input_length input_seed)
 
 **C implementation:** [xxhash.c:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-855)
 
-Source: [xxhash.h:221](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L221) · [xxhash.h:226](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L226)
+Source: [xxhash.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-221) · [LMX adapter: archive.lm2:1558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1558) · [xxhash.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-226) · [LMX adapter: archive.lm2:1558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1558)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH64](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L226)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: xxhash.h:226 (lz4: XXH64)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-226) · [LMX adapter: archive.lm2:1558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1558)
 
 
 <a id="method-capi_4850cb63b001141c"></a>
@@ -4436,7 +4436,7 @@ XXH_PUBLIC_API void XXH64_canonicalFromHash ( XXH64_canonical_t * dst , XXH64_ha
 
 **Native result:** `void`.
 
-**Call shape [`XXH64_canonicalFromHash`](../archive.lm2#L2339):**
+**Call shape [`XXH64_canonicalFromHash`](../archive.lm2#L2281):**
 
 ```lm2
 archive\lz4\XXH64_canonicalFromHash(input_dst input_hash)
@@ -4444,9 +4444,9 @@ archive\lz4\XXH64_canonicalFromHash(input_dst input_hash)
 
 **C implementation:** [xxhash.c:1018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-1018)
 
-Source: [xxhash.c:1016](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.c#L1016) · [xxhash.h:240](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L240)
+Source: [xxhash.c:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-1016) · [xxhash.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-240) · [LMX adapter: archive.lm2:2274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2274)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH64_canonicalFromHash](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L240)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: xxhash.h:240 (lz4: XXH64_canonicalFromHash)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-240) · [LMX adapter: archive.lm2:2274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2274)
 
 
 <a id="method-capi_eb9459af6144c1f8"></a>
@@ -4457,7 +4457,7 @@ Source: [xxhash.c:1016](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dst_state` | `@XXH64_state_t` | Destination state receiving an independent copy of the hash calculation. † |
-| `src_state` | `@const_XXH64_state_t` | Existing incremental hash state to copy. † |
+| `src_state` | `const: @XXH64_state_t` | Existing incremental hash state to copy. † |
 
 ```c
 XXH_PUBLIC_API void XXH64_copyState ( XXH64_state_t * dst_state , const XXH64_state_t * src_state )
@@ -4465,7 +4465,7 @@ XXH_PUBLIC_API void XXH64_copyState ( XXH64_state_t * dst_state , const XXH64_st
 
 **Native result:** `void`.
 
-**Call shape [`XXH64_copyState`](../archive.lm2#L2364):**
+**Call shape [`XXH64_copyState`](../archive.lm2#L2306):**
 
 ```lm2
 archive\lz4\XXH64_copyState(input_dst_state input_src_state)
@@ -4473,9 +4473,9 @@ archive\lz4\XXH64_copyState(input_dst_state input_src_state)
 
 **C implementation:** [xxhash.c:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-893)
 
-Source: [xxhash.h:232](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L232)
+Source: [xxhash.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-232) · [LMX adapter: archive.lm2:2300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2300)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH64_copyState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L232)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: xxhash.h:232 (lz4: XXH64_copyState)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-232) · [LMX adapter: archive.lm2:2300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2300)
 
 
 <a id="method-capi_a45be822702e4ae1"></a>
@@ -4495,7 +4495,7 @@ XXH_PUBLIC_API XXH64_state_t * XXH64_createState ( void )
 
 **Native result:** `XXH64_state_t *`.
 
-**Call shape [`XXH64_createState`](../archive.lm2#L2768):**
+**Call shape [`XXH64_createState`](../archive.lm2#L2725):**
 
 ```lm2
 archive\lz4\XXH64_createState()
@@ -4503,9 +4503,9 @@ archive\lz4\XXH64_createState()
 
 **C implementation:** [xxhash.c:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-883)
 
-Source: [xxhash.c:881](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.c#L881) · [xxhash.h:230](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L230)
+Source: [xxhash.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-881) · [xxhash.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-230) · [LMX adapter: archive.lm2:2719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2719)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH64_createState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L230)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: xxhash.h:230 (lz4: XXH64_createState)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-230) · [LMX adapter: archive.lm2:2719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2719)
 
 
 <a id="method-capi_c568af6e247c2597"></a>
@@ -4515,7 +4515,7 @@ Source: [xxhash.c:881](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `@const_XXH64_state_t` | Incremental xxHash state containing the running accumulators and buffered bytes. † |
+| `statePtr` | `const: @XXH64_state_t` | Incremental xxHash state containing the running accumulators and buffered bytes. † |
 
 **LMX result type:** `XXH64_hash_t`.
 
@@ -4525,7 +4525,7 @@ XXH_PUBLIC_API XXH64_hash_t XXH64_digest ( const XXH64_state_t * statePtr )
 
 **Native result:** `XXH64_hash_t`.
 
-**Call shape [`XXH64_digest`](../archive.lm2#L2988):**
+**Call shape [`XXH64_digest`](../archive.lm2#L2955):**
 
 ```lm2
 archive\lz4\XXH64_digest(input_statePtr)
@@ -4533,9 +4533,9 @@ archive\lz4\XXH64_digest(input_statePtr)
 
 **C implementation:** [xxhash.c:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-1005)
 
-Source: [xxhash.h:236](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L236)
+Source: [xxhash.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-236) · [LMX adapter: archive.lm2:2949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2949)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH64_digest](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L236)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: xxhash.h:236 (lz4: XXH64_digest)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-236) · [LMX adapter: archive.lm2:2949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2949)
 
 
 <a id="method-capi_e62966bfeb11cfe7"></a>
@@ -4555,7 +4555,7 @@ XXH_PUBLIC_API XXH_errorcode XXH64_freeState ( XXH64_state_t * statePtr )
 
 **Native result:** `XXH_errorcode`.
 
-**Call shape [`XXH64_freeState`](../archive.lm2#L2915):**
+**Call shape [`XXH64_freeState`](../archive.lm2#L2877):**
 
 ```lm2
 archive\lz4\XXH64_freeState(input_statePtr)
@@ -4563,9 +4563,9 @@ archive\lz4\XXH64_freeState(input_statePtr)
 
 **C implementation:** [xxhash.c:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-887)
 
-Source: [xxhash.h:231](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L231)
+Source: [xxhash.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-231) · [LMX adapter: archive.lm2:2872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2872)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH64_freeState](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L231)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: xxhash.h:231 (lz4: XXH64_freeState)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-231) · [LMX adapter: archive.lm2:2872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2872)
 
 
 <a id="method-capi_6dc86d289022441e"></a>
@@ -4575,7 +4575,7 @@ Source: [xxhash.h:231](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@const_XXH64_canonical_t` | Source data used by the operation. † |
+| `src` | `const: @XXH64_canonical_t` | Source data used by the operation. † |
 
 **LMX result type:** `XXH64_hash_t`.
 
@@ -4585,7 +4585,7 @@ XXH_PUBLIC_API XXH64_hash_t XXH64_hashFromCanonical ( const XXH64_canonical_t * 
 
 **Native result:** `XXH64_hash_t`.
 
-**Call shape [`XXH64_hashFromCanonical`](../archive.lm2#L2978):**
+**Call shape [`XXH64_hashFromCanonical`](../archive.lm2#L2944):**
 
 ```lm2
 archive\lz4\XXH64_hashFromCanonical(input_src)
@@ -4593,9 +4593,9 @@ archive\lz4\XXH64_hashFromCanonical(input_src)
 
 **C implementation:** [xxhash.c:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-1025)
 
-Source: [xxhash.h:241](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L241)
+Source: [xxhash.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-241) · [LMX adapter: archive.lm2:2939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2939)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH64_hashFromCanonical](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L241)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: xxhash.h:241 (lz4: XXH64_hashFromCanonical)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-241) · [LMX adapter: archive.lm2:2939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2939)
 
 
 <a id="method-capi_882563d7a1ae60e3"></a>
@@ -4616,7 +4616,7 @@ XXH_PUBLIC_API XXH_errorcode XXH64_reset ( XXH64_state_t * statePtr , unsigned l
 
 **Native result:** `XXH_errorcode`.
 
-**Call shape [`XXH64_reset`](../archive.lm2#L2376):**
+**Call shape [`XXH64_reset`](../archive.lm2#L2318):**
 
 ```lm2
 archive\lz4\XXH64_reset(input_statePtr input_seed)
@@ -4624,9 +4624,9 @@ archive\lz4\XXH64_reset(input_statePtr input_seed)
 
 **C implementation:** [xxhash.c:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-898)
 
-Source: [xxhash.h:234](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L234)
+Source: [xxhash.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-234) · [LMX adapter: archive.lm2:2311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2311)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH64_reset](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L234)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: xxhash.h:234 (lz4: XXH64_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-234) · [LMX adapter: archive.lm2:2311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2311)
 
 
 <a id="method-capi_2d6bc3e529cc381f"></a>
@@ -4637,7 +4637,7 @@ Source: [xxhash.h:234](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 | Name | LMX type | Meaning |
 |---|---|---|
 | `statePtr` | `@XXH64_state_t` | Incremental xxHash state containing the running accumulators and buffered bytes. † |
-| `input` | `const_void_ptr` | Input data consumed by the operation. † |
+| `input` | `const: @` | Input data consumed by the operation. † |
 | `length` | `size_t` | Number of input bytes included in the xxHash calculation. † |
 
 **LMX result type:** `XXH_errorcode`.
@@ -4648,7 +4648,7 @@ XXH_PUBLIC_API XXH_errorcode XXH64_update ( XXH64_state_t * statePtr , const voi
 
 **Native result:** `XXH_errorcode`.
 
-**Call shape [`XXH64_update`](../archive.lm2#L2353):**
+**Call shape [`XXH64_update`](../archive.lm2#L2295):**
 
 ```lm2
 archive\lz4\XXH64_update(input_statePtr input_input input_length)
@@ -4656,9 +4656,9 @@ archive\lz4\XXH64_update(input_statePtr input_input input_length)
 
 **C implementation:** [xxhash.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-971)
 
-Source: [xxhash.h:235](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L235)
+Source: [xxhash.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-235) · [LMX adapter: archive.lm2:2286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2286)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH64_update](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L235)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: xxhash.h:235 (lz4: XXH64_update)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-235) · [LMX adapter: archive.lm2:2286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2286)
 
 
 <a id="method-capi_06f3187ba047c0ca"></a>
@@ -4678,7 +4678,7 @@ XXH_PUBLIC_API unsigned XXH_versionNumber ( void )
 
 **Native result:** `unsigned`.
 
-**Call shape [`XXH_versionNumber`](../archive.lm2#L2791):**
+**Call shape [`XXH_versionNumber`](../archive.lm2#L2748):**
 
 ```lm2
 archive\lz4\XXH_versionNumber()
@@ -4698,6 +4698,6 @@ If they differ, both numbers remain available for display.
 
 **C implementation:** [xxhash.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.c&lang=en#line-257)
 
-Source: [xxhash.h:149](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L149) · [xxhash.h:156](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L156)
+Source: [xxhash.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-149) · [LMX adapter: archive.lm2:2728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2728) · [xxhash.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-156) · [LMX adapter: archive.lm2:2728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2728)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: XXH_versionNumber](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/xxhash.h#L156)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: xxhash.h:156 (lz4: XXH_versionNumber)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Fxxhash.h&lang=en#line-156) · [LMX adapter: archive.lm2:2728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2728)

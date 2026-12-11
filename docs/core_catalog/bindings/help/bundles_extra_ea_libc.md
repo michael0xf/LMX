@@ -60,7 +60,7 @@ math\ea_libc\lmx_ea_abs(-17)
 
 Expected result — `17`.
 
-**Call shape [`lmx_ea_abs`](../math.lm2#L1327):**
+**Call shape [`lmx_ea_abs`](../math.lm2#L1343):**
 
 ```lm2
 math\ea_libc\lmx_ea_abs(input_value)
@@ -68,7 +68,7 @@ math\ea_libc\lmx_ea_abs(input_value)
 
 **C implementation:** [abs.c:32 (abs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fabs.c&lang=en#line-32)
 
-Source: [lmx_ea_libc.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L64)
+Source: [lmx_ea_libc.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-64) · [LMX adapter: math.lm2:1338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1338)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -80,8 +80,8 @@ Source: [lmx_ea_libc.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `const_void_ptr` | Key compared against sorted array elements. † |
-| `base` | `const_void_ptr` | First element of the array being searched or sorted. † |
+| `key` | `const: @` | Key compared against sorted array elements. † |
+| `base` | `const: @` | First element of the array being searched or sorted. † |
 | `count` | `size_t` | Number of array elements participating in the operation. † |
 | `size` | `size_t` | Size in bytes of one array element. † |
 | `compare` | `comparator` | Comparison callback returning negative, zero or positive according to element ordering. † |
@@ -94,7 +94,7 @@ void * lmx_ea_bsearch ( const void * key , const void * base , size_t count , si
 
 **Native result:** `void *`.
 
-**Call shape [`lmx_ea_bsearch`](../seq.lm2#L2306):**
+**Call shape [`lmx_ea_bsearch`](../seq.lm2#L2268):**
 
 ```lm2
 seq\ea_libc\lmx_ea_bsearch(input_key input_base input_count input_size input_compare)
@@ -102,7 +102,7 @@ seq\ea_libc\lmx_ea_bsearch(input_key input_base input_count input_size input_com
 
 **C implementation:** [bsearch.c:49 (bsearch)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fbsearch.c&lang=en#line-49)
 
-Source: [lmx_ea_libc.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L59)
+Source: [lmx_ea_libc.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-59) · [LMX adapter: seq.lm2:2254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2254)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -125,7 +125,7 @@ void * lmx_ea_calloc ( size_t count , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`lmx_ea_calloc`](../os.lm2#L4664):**
+**Call shape [`lmx_ea_calloc`](../os.lm2#L4638):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_calloc(input_count input_size)
@@ -133,7 +133,7 @@ os\memory\ea_libc\lmx_ea_calloc(input_count input_size)
 
 **C implementation:** [calloc.c:11 (calloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fcalloc.c&lang=en#line-11)
 
-Source: [lmx_ea_libc.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L58)
+Source: [lmx_ea_libc.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-58) · [LMX adapter: os.lm2:4631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4631)
 
 **Further reading:** [DevDocs: calloc (related C operation)](https://devdocs.io/c/memory/calloc) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -156,7 +156,7 @@ div_t lmx_ea_div ( int a , int b )
 
 **Native result:** `div_t`.
 
-**Call shape [`lmx_ea_div`](../math.lm2#L1318):**
+**Call shape [`lmx_ea_div`](../math.lm2#L1334):**
 
 ```lm2
 math\ea_libc\lmx_ea_div(input_a input_b)
@@ -164,7 +164,7 @@ math\ea_libc\lmx_ea_div(input_a input_b)
 
 **C implementation:** [div.c:35 (div)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fdiv.c&lang=en#line-35)
 
-Source: [lmx_ea_libc.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L68)
+Source: [lmx_ea_libc.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-68) · [LMX adapter: math.lm2:1327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1327)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -186,7 +186,7 @@ double lmx_ea_fabs ( double value )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_ea_fabs`](../math.lm2#L1286):**
+**Call shape [`lmx_ea_fabs`](../math.lm2#L1302):**
 
 ```lm2
 math\ea_libc\lmx_ea_fabs(input_value)
@@ -194,7 +194,7 @@ math\ea_libc\lmx_ea_fabs(input_value)
 
 **C implementation:** [fabs.c:4 (fabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fmath%2Ffabs.c&lang=en#line-4)
 
-Source: [lmx_ea_libc.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L81)
+Source: [lmx_ea_libc.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-81) · [LMX adapter: math.lm2:1297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1297)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -216,7 +216,7 @@ float lmx_ea_fabsf ( float value )
 
 **Native result:** `float`.
 
-**Call shape [`lmx_ea_fabsf`](../math.lm2#L1296):**
+**Call shape [`lmx_ea_fabsf`](../math.lm2#L1312):**
 
 ```lm2
 math\ea_libc\lmx_ea_fabsf(input_value)
@@ -224,7 +224,7 @@ math\ea_libc\lmx_ea_fabsf(input_value)
 
 **C implementation:** [fabsf.c:4 (fabsf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fmath%2Ffabsf.c&lang=en#line-4)
 
-Source: [lmx_ea_libc.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L80)
+Source: [lmx_ea_libc.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-80) · [LMX adapter: math.lm2:1307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1307)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -246,7 +246,7 @@ int lmx_ea_fls ( int value )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_fls`](../math.lm2#L1332):**
+**Call shape [`lmx_ea_fls`](../math.lm2#L1348):**
 
 ```lm2
 math\ea_libc\lmx_ea_fls(input_value)
@@ -254,7 +254,7 @@ math\ea_libc\lmx_ea_fls(input_value)
 
 **C implementation — source variants:** [fls.c:36 (fls)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Ffls.c&lang=en#line-36) · [fls.c:66 (fls)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Ffls.c&lang=en#line-66)
 
-Source: [lmx_ea_libc.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L77)
+Source: [lmx_ea_libc.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-77) · [LMX adapter: math.lm2:1338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1338)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -276,7 +276,7 @@ int lmx_ea_flsl ( long value )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_flsl`](../math.lm2#L1383):**
+**Call shape [`lmx_ea_flsl`](../math.lm2#L1399):**
 
 ```lm2
 math\ea_libc\lmx_ea_flsl(input_value)
@@ -284,7 +284,7 @@ math\ea_libc\lmx_ea_flsl(input_value)
 
 **C implementation — source variants:** [flsl.c:36 (flsl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsl.c&lang=en#line-36) · [flsl.c:66 (flsl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsl.c&lang=en#line-66)
 
-Source: [lmx_ea_libc.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L78)
+Source: [lmx_ea_libc.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-78) · [LMX adapter: math.lm2:1394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1394)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -306,7 +306,7 @@ int lmx_ea_flsll ( long long value )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_flsll`](../math.lm2#L1413):**
+**Call shape [`lmx_ea_flsll`](../math.lm2#L1429):**
 
 ```lm2
 math\ea_libc\lmx_ea_flsll(input_value)
@@ -314,7 +314,7 @@ math\ea_libc\lmx_ea_flsll(input_value)
 
 **C implementation — source variants:** [flsll.c:36 (flsll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsll.c&lang=en#line-36) · [flsll.c:66 (flsll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsll.c&lang=en#line-66)
 
-Source: [lmx_ea_libc.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L79)
+Source: [lmx_ea_libc.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-79) · [LMX adapter: math.lm2:1424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1424)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -339,7 +339,7 @@ int lmx_ea_heapsort ( void * base , size_t count , size_t size , int ( * compare
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_heapsort`](../seq.lm2#L2322):**
+**Call shape [`lmx_ea_heapsort`](../seq.lm2#L2285):**
 
 ```lm2
 seq\ea_libc\lmx_ea_heapsort(input_base input_count input_size input_compare)
@@ -347,7 +347,7 @@ seq\ea_libc\lmx_ea_heapsort(input_base input_count input_size input_compare)
 
 **C implementation:** [heapsort.c:142 (heapsort)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fheapsort.c&lang=en#line-142)
 
-Source: [lmx_ea_libc.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L62)
+Source: [lmx_ea_libc.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-62) · [LMX adapter: seq.lm2:2273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2273)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -373,7 +373,7 @@ int lmx_ea_heapsort_r ( void * base , size_t count , size_t size , void * contex
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_heapsort_r`](../seq.lm2#L2354):**
+**Call shape [`lmx_ea_heapsort_r`](../seq.lm2#L2319):**
 
 ```lm2
 seq\ea_libc\lmx_ea_heapsort_r(input_base input_count input_size input_context input_compare)
@@ -381,7 +381,7 @@ seq\ea_libc\lmx_ea_heapsort_r(input_base input_count input_size input_context in
 
 **C implementation:** [heapsort_r.c:142 (heapsort_r)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fheapsort_r.c&lang=en#line-142)
 
-Source: [lmx_ea_libc.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L63)
+Source: [lmx_ea_libc.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-63) · [LMX adapter: seq.lm2:2305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2305)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -403,7 +403,7 @@ intmax_t lmx_ea_imaxabs ( intmax_t value )
 
 **Native result:** `intmax_t`.
 
-**Call shape [`lmx_ea_imaxabs`](../math.lm2#L1353):**
+**Call shape [`lmx_ea_imaxabs`](../math.lm2#L1369):**
 
 ```lm2
 math\ea_libc\lmx_ea_imaxabs(input_value)
@@ -411,7 +411,7 @@ math\ea_libc\lmx_ea_imaxabs(input_value)
 
 **C implementation:** [imaxabs.c:29 (imaxabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fimaxabs.c&lang=en#line-29)
 
-Source: [lmx_ea_libc.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L67)
+Source: [lmx_ea_libc.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-67) · [LMX adapter: math.lm2:1364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1364)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -434,7 +434,7 @@ imaxdiv_t lmx_ea_imaxdiv ( intmax_t a , intmax_t b )
 
 **Native result:** `imaxdiv_t`.
 
-**Call shape [`lmx_ea_imaxdiv`](../math.lm2#L1344):**
+**Call shape [`lmx_ea_imaxdiv`](../math.lm2#L1360):**
 
 ```lm2
 math\ea_libc\lmx_ea_imaxdiv(input_a input_b)
@@ -442,7 +442,7 @@ math\ea_libc\lmx_ea_imaxdiv(input_a input_b)
 
 **C implementation:** [imaxdiv.c:30 (imaxdiv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fimaxdiv.c&lang=en#line-30)
 
-Source: [lmx_ea_libc.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L71)
+Source: [lmx_ea_libc.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-71) · [LMX adapter: math.lm2:1353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1353)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -464,7 +464,7 @@ int lmx_ea_isalnum ( int ch )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_isalnum`](../text.lm2#L1446):**
+**Call shape [`lmx_ea_isalnum`](../text.lm2#L1438):**
 
 ```lm2
 text\ea_libc\lmx_ea_isalnum(input_ch)
@@ -472,7 +472,7 @@ text\ea_libc\lmx_ea_isalnum(input_ch)
 
 **C implementation:** [isalnum.c:5 (isalnum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisalnum.c&lang=en#line-5)
 
-Source: [lmx_ea_libc.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L18)
+Source: [lmx_ea_libc.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-18) · [LMX adapter: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1433)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -494,7 +494,7 @@ int lmx_ea_isalpha ( int ch )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_isalpha`](../text.lm2#L1451):**
+**Call shape [`lmx_ea_isalpha`](../text.lm2#L1443):**
 
 ```lm2
 text\ea_libc\lmx_ea_isalpha(input_ch)
@@ -502,7 +502,7 @@ text\ea_libc\lmx_ea_isalpha(input_ch)
 
 **C implementation:** [isalpha.c:5 (isalpha)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisalpha.c&lang=en#line-5)
 
-Source: [lmx_ea_libc.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L19)
+Source: [lmx_ea_libc.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-19) · [LMX adapter: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1433)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -524,7 +524,7 @@ int lmx_ea_isascii ( int ch )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_isascii`](../text.lm2#L1456):**
+**Call shape [`lmx_ea_isascii`](../text.lm2#L1448):**
 
 ```lm2
 text\ea_libc\lmx_ea_isascii(input_ch)
@@ -532,7 +532,7 @@ text\ea_libc\lmx_ea_isascii(input_ch)
 
 **C implementation:** [isascii.c:5 (isascii)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisascii.c&lang=en#line-5)
 
-Source: [lmx_ea_libc.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L20)
+Source: [lmx_ea_libc.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-20) · [LMX adapter: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1433)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -554,7 +554,7 @@ int lmx_ea_isblank ( int ch )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_isblank`](../text.lm2#L1461):**
+**Call shape [`lmx_ea_isblank`](../text.lm2#L1453):**
 
 ```lm2
 text\ea_libc\lmx_ea_isblank(input_ch)
@@ -562,7 +562,7 @@ text\ea_libc\lmx_ea_isblank(input_ch)
 
 **C implementation:** [isblank.c:5 (isblank)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisblank.c&lang=en#line-5)
 
-Source: [lmx_ea_libc.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L21)
+Source: [lmx_ea_libc.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-21) · [LMX adapter: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1433)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -584,7 +584,7 @@ int lmx_ea_iscntrl ( int ch )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iscntrl`](../text.lm2#L1466):**
+**Call shape [`lmx_ea_iscntrl`](../text.lm2#L1458):**
 
 ```lm2
 text\ea_libc\lmx_ea_iscntrl(input_ch)
@@ -592,7 +592,7 @@ text\ea_libc\lmx_ea_iscntrl(input_ch)
 
 **C implementation:** [iscntrl.c:5 (iscntrl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fiscntrl.c&lang=en#line-5)
 
-Source: [lmx_ea_libc.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L22)
+Source: [lmx_ea_libc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-22) · [LMX adapter: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1433)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -614,7 +614,7 @@ int lmx_ea_isdigit ( int ch )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_isdigit`](../text.lm2#L1471):**
+**Call shape [`lmx_ea_isdigit`](../text.lm2#L1463):**
 
 ```lm2
 text\ea_libc\lmx_ea_isdigit(input_ch)
@@ -622,7 +622,7 @@ text\ea_libc\lmx_ea_isdigit(input_ch)
 
 **C implementation:** [isdigit.c:5 (isdigit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisdigit.c&lang=en#line-5)
 
-Source: [lmx_ea_libc.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L23)
+Source: [lmx_ea_libc.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-23) · [LMX adapter: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1433)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -644,7 +644,7 @@ int lmx_ea_isgraph ( int ch )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_isgraph`](../text.lm2#L1476):**
+**Call shape [`lmx_ea_isgraph`](../text.lm2#L1468):**
 
 ```lm2
 text\ea_libc\lmx_ea_isgraph(input_ch)
@@ -652,7 +652,7 @@ text\ea_libc\lmx_ea_isgraph(input_ch)
 
 **C implementation:** [isgraph.c:5 (isgraph)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisgraph.c&lang=en#line-5)
 
-Source: [lmx_ea_libc.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L24)
+Source: [lmx_ea_libc.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-24) · [LMX adapter: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1433)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -674,7 +674,7 @@ int lmx_ea_islower ( int ch )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_islower`](../text.lm2#L1481):**
+**Call shape [`lmx_ea_islower`](../text.lm2#L1473):**
 
 ```lm2
 text\ea_libc\lmx_ea_islower(input_ch)
@@ -682,7 +682,7 @@ text\ea_libc\lmx_ea_islower(input_ch)
 
 **C implementation:** [islower.c:5 (islower)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fislower.c&lang=en#line-5)
 
-Source: [lmx_ea_libc.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L25)
+Source: [lmx_ea_libc.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-25) · [LMX adapter: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1433)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -704,7 +704,7 @@ int lmx_ea_isprint ( int ch )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_isprint`](../text.lm2#L1486):**
+**Call shape [`lmx_ea_isprint`](../text.lm2#L1478):**
 
 ```lm2
 text\ea_libc\lmx_ea_isprint(input_ch)
@@ -712,7 +712,7 @@ text\ea_libc\lmx_ea_isprint(input_ch)
 
 **C implementation:** [isprint.c:5 (isprint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisprint.c&lang=en#line-5)
 
-Source: [lmx_ea_libc.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L26)
+Source: [lmx_ea_libc.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-26) · [LMX adapter: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1433)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -734,7 +734,7 @@ int lmx_ea_ispunct ( int ch )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_ispunct`](../text.lm2#L1491):**
+**Call shape [`lmx_ea_ispunct`](../text.lm2#L1483):**
 
 ```lm2
 text\ea_libc\lmx_ea_ispunct(input_ch)
@@ -742,7 +742,7 @@ text\ea_libc\lmx_ea_ispunct(input_ch)
 
 **C implementation:** [ispunct.c:5 (ispunct)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fispunct.c&lang=en#line-5)
 
-Source: [lmx_ea_libc.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L27)
+Source: [lmx_ea_libc.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-27) · [LMX adapter: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1433)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -764,7 +764,7 @@ int lmx_ea_isspace ( int ch )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_isspace`](../text.lm2#L1496):**
+**Call shape [`lmx_ea_isspace`](../text.lm2#L1488):**
 
 ```lm2
 text\ea_libc\lmx_ea_isspace(input_ch)
@@ -772,7 +772,7 @@ text\ea_libc\lmx_ea_isspace(input_ch)
 
 **C implementation:** [isspace.c:5 (isspace)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisspace.c&lang=en#line-5)
 
-Source: [lmx_ea_libc.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L28)
+Source: [lmx_ea_libc.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-28) · [LMX adapter: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1433)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -794,7 +794,7 @@ int lmx_ea_isupper ( int ch )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_isupper`](../text.lm2#L1501):**
+**Call shape [`lmx_ea_isupper`](../text.lm2#L1493):**
 
 ```lm2
 text\ea_libc\lmx_ea_isupper(input_ch)
@@ -802,7 +802,7 @@ text\ea_libc\lmx_ea_isupper(input_ch)
 
 **C implementation:** [isupper.c:5 (isupper)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisupper.c&lang=en#line-5)
 
-Source: [lmx_ea_libc.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L29)
+Source: [lmx_ea_libc.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-29) · [LMX adapter: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1433)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -824,7 +824,7 @@ int lmx_ea_iswalnum ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswalnum`](../text.lm2#L9840):**
+**Call shape [`lmx_ea_iswalnum`](../text.lm2#L9760):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswalnum(input_codepoint)
@@ -845,7 +845,7 @@ The classification is nonzero for “7”, making `allowed` equal to 1. The clas
 
 **C implementation:** [iswalnum.c:3 (iswalnum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswalnum.c&lang=en#line-3)
 
-Source: [lmx_ea_libc.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L82)
+Source: [lmx_ea_libc.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-82) · [LMX adapter: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -867,7 +867,7 @@ int lmx_ea_iswalpha ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswalpha`](../text.lm2#L9845):**
+**Call shape [`lmx_ea_iswalpha`](../text.lm2#L9766):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
@@ -875,7 +875,7 @@ text\unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
 
 **C implementation:** [iswalpha.c:7 (iswalpha)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswalpha.c&lang=en#line-7)
 
-Source: [lmx_ea_libc.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L83)
+Source: [lmx_ea_libc.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-83) · [LMX adapter: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -897,7 +897,7 @@ int lmx_ea_iswblank ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswblank`](../text.lm2#L9850):**
+**Call shape [`lmx_ea_iswblank`](../text.lm2#L9772):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
@@ -905,7 +905,7 @@ text\unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
 
 **C implementation:** [iswblank.c:4 (iswblank)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswblank.c&lang=en#line-4)
 
-Source: [lmx_ea_libc.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L84)
+Source: [lmx_ea_libc.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-84) · [LMX adapter: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -927,7 +927,7 @@ int lmx_ea_iswcntrl ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswcntrl`](../text.lm2#L9855):**
+**Call shape [`lmx_ea_iswcntrl`](../text.lm2#L9778):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
@@ -935,7 +935,7 @@ text\unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
 
 **C implementation:** [iswcntrl.c:3 (iswcntrl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswcntrl.c&lang=en#line-3)
 
-Source: [lmx_ea_libc.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L85)
+Source: [lmx_ea_libc.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-85) · [LMX adapter: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -957,7 +957,7 @@ int lmx_ea_iswdigit ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswdigit`](../text.lm2#L9860):**
+**Call shape [`lmx_ea_iswdigit`](../text.lm2#L9784):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
@@ -965,7 +965,7 @@ text\unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
 
 **C implementation:** [iswdigit.c:3 (iswdigit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswdigit.c&lang=en#line-3)
 
-Source: [lmx_ea_libc.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L86)
+Source: [lmx_ea_libc.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-86) · [LMX adapter: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -987,7 +987,7 @@ int lmx_ea_iswgraph ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswgraph`](../text.lm2#L9865):**
+**Call shape [`lmx_ea_iswgraph`](../text.lm2#L9790):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
@@ -995,7 +995,7 @@ text\unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
 
 **C implementation:** [iswgraph.c:3 (iswgraph)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswgraph.c&lang=en#line-3)
 
-Source: [lmx_ea_libc.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L87)
+Source: [lmx_ea_libc.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-87) · [LMX adapter: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1017,7 +1017,7 @@ int lmx_ea_iswlower ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswlower`](../text.lm2#L9870):**
+**Call shape [`lmx_ea_iswlower`](../text.lm2#L9796):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
@@ -1025,7 +1025,7 @@ text\unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
 
 **C implementation:** [iswlower.c:3 (iswlower)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswlower.c&lang=en#line-3)
 
-Source: [lmx_ea_libc.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L88)
+Source: [lmx_ea_libc.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-88) · [LMX adapter: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1047,7 +1047,7 @@ int lmx_ea_iswprint ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswprint`](../text.lm2#L9875):**
+**Call shape [`lmx_ea_iswprint`](../text.lm2#L9802):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
@@ -1055,7 +1055,7 @@ text\unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
 
 **C implementation:** [iswprint.c:10 (iswprint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswprint.c&lang=en#line-10)
 
-Source: [lmx_ea_libc.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L89)
+Source: [lmx_ea_libc.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-89) · [LMX adapter: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1077,7 +1077,7 @@ int lmx_ea_iswpunct ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswpunct`](../text.lm2#L9880):**
+**Call shape [`lmx_ea_iswpunct`](../text.lm2#L9808):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
@@ -1085,7 +1085,7 @@ text\unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
 
 **C implementation:** [iswpunct.c:7 (iswpunct)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswpunct.c&lang=en#line-7)
 
-Source: [lmx_ea_libc.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L90)
+Source: [lmx_ea_libc.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-90) · [LMX adapter: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1107,7 +1107,7 @@ int lmx_ea_iswspace ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswspace`](../text.lm2#L9885):**
+**Call shape [`lmx_ea_iswspace`](../text.lm2#L9814):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
@@ -1115,7 +1115,7 @@ text\unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
 
 **C implementation:** [iswspace.c:8 (iswspace)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswspace.c&lang=en#line-8)
 
-Source: [lmx_ea_libc.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L91)
+Source: [lmx_ea_libc.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-91) · [LMX adapter: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1137,7 +1137,7 @@ int lmx_ea_iswupper ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswupper`](../text.lm2#L9890):**
+**Call shape [`lmx_ea_iswupper`](../text.lm2#L9820):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
@@ -1145,7 +1145,7 @@ text\unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
 
 **C implementation:** [iswupper.c:3 (iswupper)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswupper.c&lang=en#line-3)
 
-Source: [lmx_ea_libc.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L92)
+Source: [lmx_ea_libc.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-92) · [LMX adapter: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1167,7 +1167,7 @@ int lmx_ea_iswxdigit ( lmx_ea_wint_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_iswxdigit`](../text.lm2#L9895):**
+**Call shape [`lmx_ea_iswxdigit`](../text.lm2#L9826):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
@@ -1175,7 +1175,7 @@ text\unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
 
 **C implementation:** [iswxdigit.c:3 (iswxdigit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswxdigit.c&lang=en#line-3)
 
-Source: [lmx_ea_libc.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L93)
+Source: [lmx_ea_libc.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-93) · [LMX adapter: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9754)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1197,7 +1197,7 @@ int lmx_ea_isxdigit ( int ch )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_isxdigit`](../text.lm2#L1506):**
+**Call shape [`lmx_ea_isxdigit`](../text.lm2#L1498):**
 
 ```lm2
 text\ea_libc\lmx_ea_isxdigit(input_ch)
@@ -1205,7 +1205,7 @@ text\ea_libc\lmx_ea_isxdigit(input_ch)
 
 **C implementation:** [isxdigit.c:5 (isxdigit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisxdigit.c&lang=en#line-5)
 
-Source: [lmx_ea_libc.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L30)
+Source: [lmx_ea_libc.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-30) · [LMX adapter: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1433)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1227,7 +1227,7 @@ long lmx_ea_labs ( long value )
 
 **Native result:** `long`.
 
-**Call shape [`lmx_ea_labs`](../math.lm2#L1374):**
+**Call shape [`lmx_ea_labs`](../math.lm2#L1390):**
 
 ```lm2
 math\ea_libc\lmx_ea_labs(input_value)
@@ -1235,7 +1235,7 @@ math\ea_libc\lmx_ea_labs(input_value)
 
 **C implementation:** [labs.c:32 (labs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Flabs.c&lang=en#line-32)
 
-Source: [lmx_ea_libc.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L65)
+Source: [lmx_ea_libc.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-65) · [LMX adapter: math.lm2:1385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1385)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1258,7 +1258,7 @@ ldiv_t lmx_ea_ldiv ( long a , long b )
 
 **Native result:** `ldiv_t`.
 
-**Call shape [`lmx_ea_ldiv`](../math.lm2#L1365):**
+**Call shape [`lmx_ea_ldiv`](../math.lm2#L1381):**
 
 ```lm2
 math\ea_libc\lmx_ea_ldiv(input_a input_b)
@@ -1266,7 +1266,7 @@ math\ea_libc\lmx_ea_ldiv(input_a input_b)
 
 **C implementation:** [ldiv.c:35 (ldiv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fldiv.c&lang=en#line-35)
 
-Source: [lmx_ea_libc.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L69)
+Source: [lmx_ea_libc.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-69) · [LMX adapter: math.lm2:1374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1374)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1288,7 +1288,7 @@ long long lmx_ea_llabs ( long long value )
 
 **Native result:** `long long`.
 
-**Call shape [`lmx_ea_llabs`](../math.lm2#L1404):**
+**Call shape [`lmx_ea_llabs`](../math.lm2#L1420):**
 
 ```lm2
 math\ea_libc\lmx_ea_llabs(input_value)
@@ -1296,7 +1296,7 @@ math\ea_libc\lmx_ea_llabs(input_value)
 
 **C implementation:** [llabs.c:29 (llabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fllabs.c&lang=en#line-29)
 
-Source: [lmx_ea_libc.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L66)
+Source: [lmx_ea_libc.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-66) · [LMX adapter: math.lm2:1415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1415)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1319,7 +1319,7 @@ lldiv_t lmx_ea_lldiv ( long long a , long long b )
 
 **Native result:** `lldiv_t`.
 
-**Call shape [`lmx_ea_lldiv`](../math.lm2#L1395):**
+**Call shape [`lmx_ea_lldiv`](../math.lm2#L1411):**
 
 ```lm2
 math\ea_libc\lmx_ea_lldiv(input_a input_b)
@@ -1327,7 +1327,7 @@ math\ea_libc\lmx_ea_lldiv(input_a input_b)
 
 **C implementation:** [lldiv.c:30 (lldiv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Flldiv.c&lang=en#line-30)
 
-Source: [lmx_ea_libc.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L70)
+Source: [lmx_ea_libc.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-70) · [LMX adapter: math.lm2:1404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1404)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1339,7 +1339,7 @@ Source: [lmx_ea_libc.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const_void_ptr` | Input memory region searched for a matching byte. † |
+| `src` | `const: @` | Input memory region searched for a matching byte. † |
 | `value` | `int` | Byte value to locate, obtained by unsigned-character conversion. † |
 | `n` | `size_t` | Number of bytes to inspect, copy, move or fill. † |
 
@@ -1351,7 +1351,7 @@ void * lmx_ea_memchr ( const void * src , int value , size_t n )
 
 **Native result:** `void *`.
 
-**Call shape [`lmx_ea_memchr`](../os.lm2#L4594):**
+**Call shape [`lmx_ea_memchr`](../os.lm2#L4568):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memchr(input_src input_value input_n)
@@ -1359,7 +1359,7 @@ os\memory\ea_libc\lmx_ea_memchr(input_src input_value input_n)
 
 **C implementation:** [memchr.c:13 (memchr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemchr.c&lang=en#line-13)
 
-Source: [lmx_ea_libc.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L38)
+Source: [lmx_ea_libc.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-38) · [LMX adapter: os.lm2:4559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4559)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1371,8 +1371,8 @@ Source: [lmx_ea_libc.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const_void_ptr` | One of the two memory regions compared lexicographically as unsigned bytes. † |
-| `b` | `const_void_ptr` | One of the two memory regions compared lexicographically as unsigned bytes. † |
+| `a` | `const: @` | One of the two memory regions compared lexicographically as unsigned bytes. † |
+| `b` | `const: @` | One of the two memory regions compared lexicographically as unsigned bytes. † |
 | `n` | `size_t` | Number of bytes to inspect, copy, move or fill. † |
 
 **LMX result type:** `int`.
@@ -1383,7 +1383,7 @@ int lmx_ea_memcmp ( const void * a , const void * b , size_t n )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_memcmp`](../os.lm2#L4580):**
+**Call shape [`lmx_ea_memcmp`](../os.lm2#L4554):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memcmp(input_a input_b input_n)
@@ -1391,7 +1391,7 @@ os\memory\ea_libc\lmx_ea_memcmp(input_a input_b input_n)
 
 **C implementation:** [memcmp.c:3 (memcmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemcmp.c&lang=en#line-3)
 
-Source: [lmx_ea_libc.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L37)
+Source: [lmx_ea_libc.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-37) · [LMX adapter: os.lm2:4545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4545)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1404,7 +1404,7 @@ Source: [lmx_ea_libc.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dst` | `@` | Destination storage for the operation result. † |
-| `src` | `const_void_ptr` | Source data used by the operation. † |
+| `src` | `const: @` | Source data used by the operation. † |
 | `n` | `size_t` | Number of bytes to inspect, copy, move or fill. † |
 
 **LMX result type:** `@`.
@@ -1415,7 +1415,7 @@ void * lmx_ea_memcpy ( void * dst , const void * src , size_t n )
 
 **Native result:** `void *`.
 
-**Call shape [`lmx_ea_memcpy`](../os.lm2#L4631):**
+**Call shape [`lmx_ea_memcpy`](../os.lm2#L4605):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memcpy(input_dst input_src input_n)
@@ -1423,7 +1423,7 @@ os\memory\ea_libc\lmx_ea_memcpy(input_dst input_src input_n)
 
 **C implementation:** [memcpy.c:49 (memcpy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemcpy.c&lang=en#line-49)
 
-Source: [lmx_ea_libc.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L34)
+Source: [lmx_ea_libc.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-34) · [LMX adapter: os.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4596)
 
 **Further reading:** [DevDocs: memcpy (related C operation)](https://devdocs.io/c/string/byte/memcpy) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1435,9 +1435,9 @@ Source: [lmx_ea_libc.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hay` | `const_void_ptr` | Bounded byte sequence in which the needle is sought. † |
+| `hay` | `const: @` | Bounded byte sequence in which the needle is sought. † |
 | `hay_n` | `size_t` | Length of the searched memory region in bytes. † |
-| `needle` | `const_void_ptr` | Byte pattern to locate within the searched memory. † |
+| `needle` | `const: @` | Byte pattern to locate within the searched memory. † |
 | `needle_n` | `size_t` | Byte length of the searched-for pattern. † |
 
 **LMX result type:** `@`.
@@ -1448,7 +1448,7 @@ void * lmx_ea_memmem ( const void * hay , size_t hay_n , const void * needle , s
 
 **Native result:** `void *`.
 
-**Call shape [`lmx_ea_memmem`](../os.lm2#L4617):**
+**Call shape [`lmx_ea_memmem`](../os.lm2#L4591):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memmem(input_hay input_hay_n input_needle input_needle_n)
@@ -1456,7 +1456,7 @@ os\memory\ea_libc\lmx_ea_memmem(input_hay input_hay_n input_needle input_needle_
 
 **C implementation:** [memmem.c:34 (memmem)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemmem.c&lang=en#line-34)
 
-Source: [lmx_ea_libc.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L40)
+Source: [lmx_ea_libc.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-40) · [LMX adapter: os.lm2:4580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4580)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1469,7 +1469,7 @@ Source: [lmx_ea_libc.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dst` | `@` | Destination storage for the operation result. † |
-| `src` | `const_void_ptr` | Source data used by the operation. † |
+| `src` | `const: @` | Source data used by the operation. † |
 | `n` | `size_t` | Number of bytes to inspect, copy, move or fill. † |
 
 **LMX result type:** `@`.
@@ -1480,7 +1480,7 @@ void * lmx_ea_memmove ( void * dst , const void * src , size_t n )
 
 **Native result:** `void *`.
 
-**Call shape [`lmx_ea_memmove`](../os.lm2#L4638):**
+**Call shape [`lmx_ea_memmove`](../os.lm2#L4612):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memmove(input_dst input_src input_n)
@@ -1488,7 +1488,7 @@ os\memory\ea_libc\lmx_ea_memmove(input_dst input_src input_n)
 
 **C implementation:** [memmove.c:3 (memmove)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemmove.c&lang=en#line-3)
 
-Source: [lmx_ea_libc.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L35)
+Source: [lmx_ea_libc.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-35) · [LMX adapter: os.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4596)
 
 **Further reading:** [DevDocs: memmove (related C operation)](https://devdocs.io/c/string/byte/memmove) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1500,7 +1500,7 @@ Source: [lmx_ea_libc.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const_void_ptr` | Input memory region searched for a matching byte. † |
+| `src` | `const: @` | Input memory region searched for a matching byte. † |
 | `value` | `int` | Byte value to locate, obtained by unsigned-character conversion. † |
 | `n` | `size_t` | Number of bytes to inspect, copy, move or fill. † |
 
@@ -1512,7 +1512,7 @@ void * lmx_ea_memrchr ( const void * src , int value , size_t n )
 
 **Native result:** `void *`.
 
-**Call shape [`lmx_ea_memrchr`](../os.lm2#L4601):**
+**Call shape [`lmx_ea_memrchr`](../os.lm2#L4575):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memrchr(input_src input_value input_n)
@@ -1520,7 +1520,7 @@ os\memory\ea_libc\lmx_ea_memrchr(input_src input_value input_n)
 
 **C implementation:** [memrchr.c:7 (__memrchr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemrchr.c&lang=en#line-7)
 
-Source: [lmx_ea_libc.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L39)
+Source: [lmx_ea_libc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-39) · [LMX adapter: os.lm2:4559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4559)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1544,7 +1544,7 @@ void * lmx_ea_memset ( void * dst , int value , size_t n )
 
 **Native result:** `void *`.
 
-**Call shape [`lmx_ea_memset`](../os.lm2#L4652):**
+**Call shape [`lmx_ea_memset`](../os.lm2#L4626):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memset(input_dst input_value input_n)
@@ -1552,7 +1552,7 @@ os\memory\ea_libc\lmx_ea_memset(input_dst input_value input_n)
 
 **C implementation:** [memset.c:7 (memset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemset.c&lang=en#line-7)
 
-Source: [lmx_ea_libc.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L36)
+Source: [lmx_ea_libc.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-36) · [LMX adapter: os.lm2:4617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4617)
 
 **Further reading:** [DevDocs: memset (related C operation)](https://devdocs.io/c/string/byte/memset) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1575,7 +1575,7 @@ void lmx_ea_qsort ( void * base , size_t count , size_t size , int ( * compare )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_ea_qsort`](../seq.lm2#L2336):**
+**Call shape [`lmx_ea_qsort`](../seq.lm2#L2300):**
 
 ```lm2
 seq\ea_libc\lmx_ea_qsort(input_base input_count input_size input_compare)
@@ -1583,7 +1583,7 @@ seq\ea_libc\lmx_ea_qsort(input_base input_count input_size input_compare)
 
 **C implementation:** [qsort.c:255 (qsort)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fqsort.c&lang=en#line-255)
 
-Source: [lmx_ea_libc.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L60)
+Source: [lmx_ea_libc.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-60) · [LMX adapter: seq.lm2:2289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2289)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1607,13 +1607,13 @@ void lmx_ea_qsort_r ( void * base , size_t count , size_t size , void * context 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_ea_qsort_r`](../seq.lm2#L2370):**
+**Call shape [`lmx_ea_qsort_r`](../seq.lm2#L2336):**
 
 ```lm2
 seq\ea_libc\lmx_ea_qsort_r(input_base input_count input_size input_context input_compare)
 ```
 
-Source: [lmx_ea_libc.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L61)
+Source: [lmx_ea_libc.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-61) · [LMX adapter: seq.lm2:2323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2323)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1633,7 +1633,7 @@ int lmx_ea_rand ( void )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_rand`](../random.lm2#L287):**
+**Call shape [`lmx_ea_rand`](../random.lm2#L277):**
 
 ```lm2
 random\ea_libc\lmx_ea_rand()
@@ -1641,7 +1641,7 @@ random\ea_libc\lmx_ea_rand()
 
 **C implementation:** [rand.c:85 (rand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Frand.c&lang=en#line-85)
 
-Source: [lmx_ea_libc.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L74)
+Source: [lmx_ea_libc.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-74) · [LMX adapter: random.lm2:272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-272)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1663,7 +1663,7 @@ int lmx_ea_rand_r ( unsigned int * state )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_rand_r`](../random.lm2#L297):**
+**Call shape [`lmx_ea_rand_r`](../random.lm2#L287):**
 
 ```lm2
 random\ea_libc\lmx_ea_rand_r(input_state)
@@ -1671,7 +1671,7 @@ random\ea_libc\lmx_ea_rand_r(input_state)
 
 **C implementation:** [rand.c:76 (rand_r)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Frand.c&lang=en#line-76)
 
-Source: [lmx_ea_libc.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L75)
+Source: [lmx_ea_libc.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-75) · [LMX adapter: random.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-282)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1691,7 +1691,7 @@ void lmx_ea_srand ( unsigned int seed )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_ea_srand`](../random.lm2#L306):**
+**Call shape [`lmx_ea_srand`](../random.lm2#L296):**
 
 ```lm2
 random\ea_libc\lmx_ea_srand(input_seed)
@@ -1699,7 +1699,7 @@ random\ea_libc\lmx_ea_srand(input_seed)
 
 **C implementation:** [rand.c:90 (srand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Frand.c&lang=en#line-90)
 
-Source: [lmx_ea_libc.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L76)
+Source: [lmx_ea_libc.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-76) · [LMX adapter: random.lm2:292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-292)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1711,7 +1711,7 @@ Source: [lmx_ea_libc.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
+| `s` | `const: @char` | Zero-terminated source text to inspect, search or copy. † |
 | `c` | `int` | Character value whose first or last occurrence is requested. † |
 
 **LMX result type:** `@char`.
@@ -1722,7 +1722,7 @@ char * lmx_ea_strchr ( const char * s , int c )
 
 **Native result:** `char *`.
 
-**Call shape [`lmx_ea_strchr`](../text.lm2#L1560):**
+**Call shape [`lmx_ea_strchr`](../text.lm2#L1552):**
 
 ```lm2
 text\ea_libc\lmx_ea_strchr(input_s input_c)
@@ -1730,7 +1730,7 @@ text\ea_libc\lmx_ea_strchr(input_s input_c)
 
 **C implementation:** [strchr.c:7 (strchr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrchr.c&lang=en#line-7)
 
-Source: [lmx_ea_libc.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L46)
+Source: [lmx_ea_libc.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-46) · [LMX adapter: text.lm2:1545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1545)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1742,7 +1742,7 @@ Source: [lmx_ea_libc.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
+| `s` | `const: @char` | Zero-terminated source text to inspect, search or copy. † |
 | `c` | `int` | Character value whose first or last occurrence is requested. † |
 
 **LMX result type:** `@char`.
@@ -1753,7 +1753,7 @@ char * lmx_ea_strchrnul ( const char * s , int c )
 
 **Native result:** `char *`.
 
-**Call shape [`lmx_ea_strchrnul`](../text.lm2#L1566):**
+**Call shape [`lmx_ea_strchrnul`](../text.lm2#L1558):**
 
 ```lm2
 text\ea_libc\lmx_ea_strchrnul(input_s input_c)
@@ -1761,7 +1761,7 @@ text\ea_libc\lmx_ea_strchrnul(input_s input_c)
 
 **C implementation:** [strchrnul.c:13 (__strchrnul)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrchrnul.c&lang=en#line-13)
 
-Source: [lmx_ea_libc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L47)
+Source: [lmx_ea_libc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-47) · [LMX adapter: text.lm2:1545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1545)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1773,8 +1773,8 @@ Source: [lmx_ea_libc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const_char_ptr` | One of the two zero-terminated strings compared for ordering. † |
-| `b` | `const_char_ptr` | One of the two zero-terminated strings compared for ordering. † |
+| `a` | `const: @char` | One of the two zero-terminated strings compared for ordering. † |
+| `b` | `const: @char` | One of the two zero-terminated strings compared for ordering. † |
 
 **LMX result type:** `int`.
 
@@ -1784,7 +1784,7 @@ int lmx_ea_strcmp ( const char * a , const char * b )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_strcmp`](../text.lm2#L1368):**
+**Call shape [`lmx_ea_strcmp`](../text.lm2#L1360):**
 
 ```lm2
 text\ea_libc\lmx_ea_strcmp(input_a input_b)
@@ -1792,7 +1792,7 @@ text\ea_libc\lmx_ea_strcmp(input_a input_b)
 
 **C implementation:** [strcmp.c:12 (strcmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrcmp.c&lang=en#line-12)
 
-Source: [lmx_ea_libc.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L43)
+Source: [lmx_ea_libc.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-43) · [LMX adapter: text.lm2:1353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1353)
 
 **Further reading:** [DevDocs: strcmp (related C operation)](https://devdocs.io/c/string/byte/strcmp) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1804,8 +1804,8 @@ Source: [lmx_ea_libc.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const_char_ptr` | One of the two zero-terminated strings compared for ordering. † |
-| `b` | `const_char_ptr` | One of the two zero-terminated strings compared for ordering. † |
+| `a` | `const: @char` | One of the two zero-terminated strings compared for ordering. † |
+| `b` | `const: @char` | One of the two zero-terminated strings compared for ordering. † |
 
 **LMX result type:** `int`.
 
@@ -1815,7 +1815,7 @@ int lmx_ea_strcoll ( const char * a , const char * b )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_strcoll`](../text.lm2#L1374):**
+**Call shape [`lmx_ea_strcoll`](../text.lm2#L1366):**
 
 ```lm2
 text\ea_libc\lmx_ea_strcoll(input_a input_b)
@@ -1823,7 +1823,7 @@ text\ea_libc\lmx_ea_strcoll(input_a input_b)
 
 **C implementation:** [strcoll.c:3 (strcoll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrcoll.c&lang=en#line-3)
 
-Source: [lmx_ea_libc.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L45)
+Source: [lmx_ea_libc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-45) · [LMX adapter: text.lm2:1353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1353)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1835,8 +1835,8 @@ Source: [lmx_ea_libc.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
-| `reject` | `const_char_ptr` | Set of characters defining the rejected or accepted portion of the scan. † |
+| `s` | `const: @char` | Zero-terminated source text to inspect, search or copy. † |
+| `reject` | `const: @char` | Set of characters defining the rejected or accepted portion of the scan. † |
 
 **LMX result type:** `size_t`.
 
@@ -1846,7 +1846,7 @@ size_t lmx_ea_strcspn ( const char * s , const char * reject )
 
 **Native result:** `size_t`.
 
-**Call shape [`lmx_ea_strcspn`](../text.lm2#L1418):**
+**Call shape [`lmx_ea_strcspn`](../text.lm2#L1410):**
 
 ```lm2
 text\ea_libc\lmx_ea_strcspn(input_s input_reject)
@@ -1854,7 +1854,7 @@ text\ea_libc\lmx_ea_strcspn(input_s input_reject)
 
 **C implementation:** [strcspn.c:8 (strcspn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrcspn.c&lang=en#line-8)
 
-Source: [lmx_ea_libc.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L52)
+Source: [lmx_ea_libc.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-52) · [LMX adapter: text.lm2:1403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1403)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1893,7 +1893,7 @@ The result is “value”, five bytes long. Move the terminating zero byte toget
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
+| `s` | `const: @char` | Zero-terminated source text to inspect, search or copy. † |
 
 **LMX result type:** `@char`.
 
@@ -1903,7 +1903,7 @@ char * lmx_ea_strdup ( const char * s )
 
 **Native result:** `char *`.
 
-**Call shape [`lmx_ea_strdup`](../text.lm2#L1427):**
+**Call shape [`lmx_ea_strdup`](../text.lm2#L1419):**
 
 ```lm2
 text\ea_libc\lmx_ea_strdup(input_s)
@@ -1911,7 +1911,7 @@ text\ea_libc\lmx_ea_strdup(input_s)
 
 **C implementation:** [strdup.c:42 (strdup)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrdup.c&lang=en#line-42)
 
-Source: [lmx_ea_libc.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L56)
+Source: [lmx_ea_libc.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-56) · [LMX adapter: text.lm2:1414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1414)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1923,7 +1923,7 @@ Source: [lmx_ea_libc.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
+| `s` | `const: @char` | Zero-terminated source text to inspect, search or copy. † |
 
 **LMX result type:** `size_t`.
 
@@ -1933,7 +1933,7 @@ size_t lmx_ea_strlen ( const char * s )
 
 **Native result:** `size_t`.
 
-**Call shape [`lmx_ea_strlen`](../text.lm2#L1436):**
+**Call shape [`lmx_ea_strlen`](../text.lm2#L1428):**
 
 ```lm2
 text\ea_libc\lmx_ea_strlen(input_s)
@@ -1941,7 +1941,7 @@ text\ea_libc\lmx_ea_strlen(input_s)
 
 **C implementation:** [strlen.c:77 (strlen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrlen.c&lang=en#line-77)
 
-Source: [lmx_ea_libc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L41)
+Source: [lmx_ea_libc.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-41) · [LMX adapter: text.lm2:1423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1423)
 
 **Further reading:** [DevDocs: strlen (related C operation)](https://devdocs.io/c/string/byte/strlen) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1953,8 +1953,8 @@ Source: [lmx_ea_libc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const_char_ptr` | One of the two zero-terminated strings compared for ordering. † |
-| `b` | `const_char_ptr` | One of the two zero-terminated strings compared for ordering. † |
+| `a` | `const: @char` | One of the two zero-terminated strings compared for ordering. † |
+| `b` | `const: @char` | One of the two zero-terminated strings compared for ordering. † |
 | `n` | `size_t` | Maximum number of character bytes to compare. † |
 
 **LMX result type:** `int`.
@@ -1965,7 +1965,7 @@ int lmx_ea_strncmp ( const char * a , const char * b , size_t n )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_strncmp`](../text.lm2#L1535):**
+**Call shape [`lmx_ea_strncmp`](../text.lm2#L1527):**
 
 ```lm2
 text\ea_libc\lmx_ea_strncmp(input_a input_b input_n)
@@ -1973,7 +1973,7 @@ text\ea_libc\lmx_ea_strncmp(input_a input_b input_n)
 
 **C implementation:** [strncmp.c:12 (strncmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrncmp.c&lang=en#line-12)
 
-Source: [lmx_ea_libc.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L44)
+Source: [lmx_ea_libc.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-44) · [LMX adapter: text.lm2:1518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1518)
 
 **Further reading:** [DevDocs: strncmp (related C operation)](https://devdocs.io/c/string/byte/strncmp) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1985,7 +1985,7 @@ Source: [lmx_ea_libc.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
+| `s` | `const: @char` | Zero-terminated source text to inspect, search or copy. † |
 | `n` | `size_t` | Maximum number of source bytes copied before appending a terminating zero. † |
 
 **LMX result type:** `@char`.
@@ -1996,7 +1996,7 @@ char * lmx_ea_strndup ( const char * s , size_t n )
 
 **Native result:** `char *`.
 
-**Call shape [`lmx_ea_strndup`](../text.lm2#L1622):**
+**Call shape [`lmx_ea_strndup`](../text.lm2#L1614):**
 
 ```lm2
 text\ea_libc\lmx_ea_strndup(input_s input_n)
@@ -2004,7 +2004,7 @@ text\ea_libc\lmx_ea_strndup(input_s input_n)
 
 **C implementation:** [strndup.c:41 (strndup)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrndup.c&lang=en#line-41)
 
-Source: [lmx_ea_libc.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L57)
+Source: [lmx_ea_libc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-57) · [LMX adapter: text.lm2:1607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1607)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2016,7 +2016,7 @@ Source: [lmx_ea_libc.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
+| `s` | `const: @char` | Zero-terminated source text to inspect, search or copy. † |
 | `max_n` | `size_t` | Maximum number of bytes inspected while measuring string length. † |
 
 **LMX result type:** `size_t`.
@@ -2027,7 +2027,7 @@ size_t lmx_ea_strnlen ( const char * s , size_t max_n )
 
 **Native result:** `size_t`.
 
-**Call shape [`lmx_ea_strnlen`](../text.lm2#L1611):**
+**Call shape [`lmx_ea_strnlen`](../text.lm2#L1603):**
 
 ```lm2
 text\ea_libc\lmx_ea_strnlen(input_s input_max_n)
@@ -2035,7 +2035,7 @@ text\ea_libc\lmx_ea_strnlen(input_s input_max_n)
 
 **C implementation:** [strnlen.c:21 (strnlen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrnlen.c&lang=en#line-21)
 
-Source: [lmx_ea_libc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L42)
+Source: [lmx_ea_libc.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-42) · [LMX adapter: text.lm2:1596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1596)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2047,8 +2047,8 @@ Source: [lmx_ea_libc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
-| `needle` | `const_char_ptr` | Zero-terminated substring sought within the input string. † |
+| `s` | `const: @char` | Zero-terminated source text to inspect, search or copy. † |
+| `needle` | `const: @char` | Zero-terminated substring sought within the input string. † |
 | `n` | `size_t` | Maximum number of input bytes searched for the substring. † |
 
 **LMX result type:** `@char`.
@@ -2059,7 +2059,7 @@ char * lmx_ea_strnstr ( const char * s , const char * needle , size_t n )
 
 **Native result:** `char *`.
 
-**Call shape [`lmx_ea_strnstr`](../text.lm2#L1548):**
+**Call shape [`lmx_ea_strnstr`](../text.lm2#L1540):**
 
 ```lm2
 text\ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
@@ -2067,7 +2067,7 @@ text\ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
 
 **C implementation:** [strnstr.c:48 (strnstr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrnstr.c&lang=en#line-48)
 
-Source: [lmx_ea_libc.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L50)
+Source: [lmx_ea_libc.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-50) · [LMX adapter: text.lm2:1531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1531)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2079,8 +2079,8 @@ Source: [lmx_ea_libc.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
-| `accept` | `const_char_ptr` | Set of characters defining the rejected or accepted portion of the scan. † |
+| `s` | `const: @char` | Zero-terminated source text to inspect, search or copy. † |
+| `accept` | `const: @char` | Set of characters defining the rejected or accepted portion of the scan. † |
 
 **LMX result type:** `@char`.
 
@@ -2090,7 +2090,7 @@ char * lmx_ea_strpbrk ( const char * s , const char * accept )
 
 **Native result:** `char *`.
 
-**Call shape [`lmx_ea_strpbrk`](../text.lm2#L1385):**
+**Call shape [`lmx_ea_strpbrk`](../text.lm2#L1377):**
 
 ```lm2
 text\ea_libc\lmx_ea_strpbrk(input_s input_accept)
@@ -2098,7 +2098,7 @@ text\ea_libc\lmx_ea_strpbrk(input_s input_accept)
 
 **C implementation:** [strpbrk.c:3 (strpbrk)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrpbrk.c&lang=en#line-3)
 
-Source: [lmx_ea_libc.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L53)
+Source: [lmx_ea_libc.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-53) · [LMX adapter: text.lm2:1370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1370)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2110,7 +2110,7 @@ Source: [lmx_ea_libc.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
+| `s` | `const: @char` | Zero-terminated source text to inspect, search or copy. † |
 | `c` | `int` | Character value whose first or last occurrence is requested. † |
 
 **LMX result type:** `@char`.
@@ -2121,7 +2121,7 @@ char * lmx_ea_strrchr ( const char * s , int c )
 
 **Native result:** `char *`.
 
-**Call shape [`lmx_ea_strrchr`](../text.lm2#L1572):**
+**Call shape [`lmx_ea_strrchr`](../text.lm2#L1564):**
 
 ```lm2
 text\ea_libc\lmx_ea_strrchr(input_s input_c)
@@ -2129,7 +2129,7 @@ text\ea_libc\lmx_ea_strrchr(input_s input_c)
 
 **C implementation:** [strrchr.c:7 (strrchr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrrchr.c&lang=en#line-7)
 
-Source: [lmx_ea_libc.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L48)
+Source: [lmx_ea_libc.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-48) · [LMX adapter: text.lm2:1545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1545)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2141,8 +2141,8 @@ Source: [lmx_ea_libc.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
-| `accept` | `const_char_ptr` | Set of characters defining the rejected or accepted portion of the scan. † |
+| `s` | `const: @char` | Zero-terminated source text to inspect, search or copy. † |
+| `accept` | `const: @char` | Set of characters defining the rejected or accepted portion of the scan. † |
 
 **LMX result type:** `size_t`.
 
@@ -2152,7 +2152,7 @@ size_t lmx_ea_strspn ( const char * s , const char * accept )
 
 **Native result:** `size_t`.
 
-**Call shape [`lmx_ea_strspn`](../text.lm2#L1396):**
+**Call shape [`lmx_ea_strspn`](../text.lm2#L1388):**
 
 ```lm2
 text\ea_libc\lmx_ea_strspn(input_s input_accept)
@@ -2160,7 +2160,7 @@ text\ea_libc\lmx_ea_strspn(input_s input_accept)
 
 **C implementation:** [strspn.c:7 (strspn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrspn.c&lang=en#line-7)
 
-Source: [lmx_ea_libc.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L51)
+Source: [lmx_ea_libc.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-51) · [LMX adapter: text.lm2:1381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1381)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2172,8 +2172,8 @@ Source: [lmx_ea_libc.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | Zero-terminated source text to inspect, search or copy. † |
-| `needle` | `const_char_ptr` | Zero-terminated substring sought within the input string. † |
+| `s` | `const: @char` | Zero-terminated source text to inspect, search or copy. † |
+| `needle` | `const: @char` | Zero-terminated substring sought within the input string. † |
 
 **LMX result type:** `@char`.
 
@@ -2183,7 +2183,7 @@ char * lmx_ea_strstr ( const char * s , const char * needle )
 
 **Native result:** `char *`.
 
-**Call shape [`lmx_ea_strstr`](../text.lm2#L1407):**
+**Call shape [`lmx_ea_strstr`](../text.lm2#L1399):**
 
 ```lm2
 text\ea_libc\lmx_ea_strstr(input_s input_needle)
@@ -2191,7 +2191,7 @@ text\ea_libc\lmx_ea_strstr(input_s input_needle)
 
 **C implementation:** [strstr.c:38 (strstr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrstr.c&lang=en#line-38)
 
-Source: [lmx_ea_libc.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L49)
+Source: [lmx_ea_libc.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-49) · [LMX adapter: text.lm2:1392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1392)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2204,7 +2204,7 @@ Source: [lmx_ea_libc.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `@char` | Mutable text to tokenize, or null to continue the previous scan. † |
-| `delimiters` | `const_char_ptr` | Set of delimiter characters separating tokens. † |
+| `delimiters` | `const: @char` | Set of delimiter characters separating tokens. † |
 
 **LMX result type:** `@char`.
 
@@ -2214,7 +2214,7 @@ char * lmx_ea_strtok ( char * s , const char * delimiters )
 
 **Native result:** `char *`.
 
-**Call shape [`lmx_ea_strtok`](../text.lm2#L1634):**
+**Call shape [`lmx_ea_strtok`](../text.lm2#L1626):**
 
 ```lm2
 text\ea_libc\lmx_ea_strtok(input_s input_delimiters)
@@ -2222,7 +2222,7 @@ text\ea_libc\lmx_ea_strtok(input_s input_delimiters)
 
 **C implementation:** [strtok.c:103 (strtok)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrtok.c&lang=en#line-103)
 
-Source: [lmx_ea_libc.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L54)
+Source: [lmx_ea_libc.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-54) · [LMX adapter: text.lm2:1619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1619)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2235,7 +2235,7 @@ Source: [lmx_ea_libc.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `@char` | Mutable text to tokenize, or null to continue the previous scan. † |
-| `delimiters` | `const_char_ptr` | Set of delimiter characters separating tokens. † |
+| `delimiters` | `const: @char` | Set of delimiter characters separating tokens. † |
 | `state` | `@@char` | In/out scan position retained between tokenization calls. † |
 
 **LMX result type:** `@char`.
@@ -2246,7 +2246,7 @@ char * lmx_ea_strtok_r ( char * s , const char * delimiters , char * * state )
 
 **Native result:** `char *`.
 
-**Call shape [`lmx_ea_strtok_r`](../text.lm2#L1648):**
+**Call shape [`lmx_ea_strtok_r`](../text.lm2#L1640):**
 
 ```lm2
 text\ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
@@ -2254,7 +2254,7 @@ text\ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
 
 **C implementation:** [strtok.c:43 (__strtok_r)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrtok.c&lang=en#line-43)
 
-Source: [lmx_ea_libc.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L55)
+Source: [lmx_ea_libc.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-55) · [LMX adapter: text.lm2:1631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1631)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2266,7 +2266,7 @@ Source: [lmx_ea_libc.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | Textual integer representation to parse. † |
+| `s` | `const: @char` | Textual integer representation to parse. † |
 | `end` | `@@char` | Receives a pointer to the first character not consumed by number parsing. † |
 | `base` | `int` | Numeral radix from 2 to 36, or zero for prefix-based automatic detection. † |
 
@@ -2278,7 +2278,7 @@ long long lmx_ea_strtoll ( const char * s , char * * end , int base )
 
 **Native result:** `long long`.
 
-**Call shape [`lmx_ea_strtoll`](../text.lm2#L1586):**
+**Call shape [`lmx_ea_strtoll`](../text.lm2#L1578):**
 
 ```lm2
 text\ea_libc\lmx_ea_strtoll(input_s input_end input_base)
@@ -2286,7 +2286,7 @@ text\ea_libc\lmx_ea_strtoll(input_s input_end input_base)
 
 **C implementation:** [strtoll.c:43 (strtoll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fstrtoll.c&lang=en#line-43)
 
-Source: [lmx_ea_libc.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L72)
+Source: [lmx_ea_libc.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-72) · [LMX adapter: text.lm2:1569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1569)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2298,7 +2298,7 @@ Source: [lmx_ea_libc.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | Textual integer representation to parse. † |
+| `s` | `const: @char` | Textual integer representation to parse. † |
 | `end` | `@@char` | Receives a pointer to the first character not consumed by number parsing. † |
 | `base` | `int` | Numeral radix from 2 to 36, or zero for prefix-based automatic detection. † |
 
@@ -2310,7 +2310,7 @@ unsigned long long lmx_ea_strtoull ( const char * s , char * * end , int base )
 
 **Native result:** `unsigned long long`.
 
-**Call shape [`lmx_ea_strtoull`](../text.lm2#L1599):**
+**Call shape [`lmx_ea_strtoull`](../text.lm2#L1591):**
 
 ```lm2
 text\ea_libc\lmx_ea_strtoull(input_s input_end input_base)
@@ -2318,7 +2318,7 @@ text\ea_libc\lmx_ea_strtoull(input_s input_end input_base)
 
 **C implementation:** [strtoull.c:44 (strtoull)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fstrtoull.c&lang=en#line-44)
 
-Source: [lmx_ea_libc.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L73)
+Source: [lmx_ea_libc.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-73) · [LMX adapter: text.lm2:1582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1582)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2340,7 +2340,7 @@ int lmx_ea_toascii ( int ch )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_toascii`](../text.lm2#L1511):**
+**Call shape [`lmx_ea_toascii`](../text.lm2#L1503):**
 
 ```lm2
 text\ea_libc\lmx_ea_toascii(input_ch)
@@ -2348,7 +2348,7 @@ text\ea_libc\lmx_ea_toascii(input_ch)
 
 **C implementation:** [toascii.c:5 (toascii)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Ftoascii.c&lang=en#line-5)
 
-Source: [lmx_ea_libc.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L31)
+Source: [lmx_ea_libc.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-31) · [LMX adapter: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1433)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2370,7 +2370,7 @@ int lmx_ea_tolower ( int ch )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_tolower`](../text.lm2#L1516):**
+**Call shape [`lmx_ea_tolower`](../text.lm2#L1508):**
 
 ```lm2
 text\ea_libc\lmx_ea_tolower(input_ch)
@@ -2378,7 +2378,7 @@ text\ea_libc\lmx_ea_tolower(input_ch)
 
 **C implementation:** [tolower.c:5 (tolower)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Ftolower.c&lang=en#line-5)
 
-Source: [lmx_ea_libc.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L32)
+Source: [lmx_ea_libc.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-32) · [LMX adapter: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1433)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2400,7 +2400,7 @@ int lmx_ea_toupper ( int ch )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_toupper`](../text.lm2#L1521):**
+**Call shape [`lmx_ea_toupper`](../text.lm2#L1513):**
 
 ```lm2
 text\ea_libc\lmx_ea_toupper(input_ch)
@@ -2408,7 +2408,7 @@ text\ea_libc\lmx_ea_toupper(input_ch)
 
 **C implementation:** [toupper.c:5 (toupper)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Ftoupper.c&lang=en#line-5)
 
-Source: [lmx_ea_libc.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L33)
+Source: [lmx_ea_libc.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-33) · [LMX adapter: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1433)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2430,7 +2430,7 @@ lmx_ea_wint_t lmx_ea_towlower ( lmx_ea_wint_t codepoint )
 
 **Native result:** `lmx_ea_wint_t`.
 
-**Call shape [`lmx_ea_towlower`](../text.lm2#L9826):**
+**Call shape [`lmx_ea_towlower`](../text.lm2#L9744):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_towlower(input_codepoint)
@@ -2438,7 +2438,7 @@ text\unicode\ea_libc\lmx_ea_towlower(input_codepoint)
 
 **C implementation:** [towlower.c:4 (towlower)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Ftowlower.c&lang=en#line-4)
 
-Source: [lmx_ea_libc.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L94)
+Source: [lmx_ea_libc.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-94) · [LMX adapter: text.lm2:9738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9738)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2460,7 +2460,7 @@ lmx_ea_wint_t lmx_ea_towupper ( lmx_ea_wint_t codepoint )
 
 **Native result:** `lmx_ea_wint_t`.
 
-**Call shape [`lmx_ea_towupper`](../text.lm2#L9831):**
+**Call shape [`lmx_ea_towupper`](../text.lm2#L9750):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_towupper(input_codepoint)
@@ -2468,7 +2468,7 @@ text\unicode\ea_libc\lmx_ea_towupper(input_codepoint)
 
 **C implementation:** [towupper.c:4 (towupper)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Ftowupper.c&lang=en#line-4)
 
-Source: [lmx_ea_libc.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L95)
+Source: [lmx_ea_libc.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-95) · [LMX adapter: text.lm2:9738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9738)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2480,7 +2480,7 @@ Source: [lmx_ea_libc.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `@const_lmx_ea_wchar_t` | Wide-character text whose terminal display width is measured. † |
+| `text` | `const: @lmx_ea_wchar_t` | Wide-character text whose terminal display width is measured. † |
 | `count` | `size_t` | Maximum number of wide-character elements inspected. † |
 
 **LMX result type:** `int`.
@@ -2491,7 +2491,7 @@ int lmx_ea_wcswidth ( const lmx_ea_wchar_t * text , size_t count )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_wcswidth`](../text.lm2#L9907):**
+**Call shape [`lmx_ea_wcswidth`](../text.lm2#L9838):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
@@ -2499,7 +2499,7 @@ text\unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
 
 **C implementation:** [wcswidth.c:3 (wcswidth)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fwcswidth.c&lang=en#line-3)
 
-Source: [lmx_ea_libc.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L97)
+Source: [lmx_ea_libc.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-97) · [LMX adapter: text.lm2:9831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9831)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2521,7 +2521,7 @@ int lmx_ea_wcwidth ( lmx_ea_wchar_t codepoint )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_ea_wcwidth`](../text.lm2#L9806):**
+**Call shape [`lmx_ea_wcwidth`](../text.lm2#L9723):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)
@@ -2529,6 +2529,6 @@ text\unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)
 
 **C implementation:** [wcwidth.c:14 (wcwidth)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fwcwidth.c&lang=en#line-14)
 
-Source: [lmx_ea_libc.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L96)
+Source: [lmx_ea_libc.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-96) · [LMX adapter: text.lm2:9717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9717)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)

@@ -9,7 +9,7 @@ Query a dialog setting named `lmx_unknown_option`. Supply its name as a C string
 
 ```lm2
 UnknownOption:
-    const_char_ptr: name
+    const: @char: name
     return: int
     run:
         int: option ui\tinyfiledialogs\tinyfd_getGlobalInt(name)
@@ -69,7 +69,7 @@ wcscat(lBuffer, lWcharBuff);
 
 The example uses Win32 system dialogs. Example license — Zlib.
 
-**Call shape [`tinyfd_beep`](../ui.lm2#L14210):**
+**Call shape [`tinyfd_beep`](../ui.lm2#L14025):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_beep()
@@ -77,7 +77,7 @@ ui\tinyfiledialogs\tinyfd_beep()
 
 **C implementation — source variants:** [tinyfiledialogs.c:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-738) · [tinyfiledialogs.c:4713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-4713)
 
-Source: [tinyfiledialogs.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L120) · [tinyfiledialogs.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L132) · [hello_wchar_t.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello_wchar_t.c#L76)
+Source: [tinyfiledialogs.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-120) · [LMX adapter: ui.lm2:14017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14017) · [tinyfiledialogs.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-132) · [LMX adapter: ui.lm2:14017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-14017) · [hello_wchar_t.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-76)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -91,10 +91,10 @@ returns NULL on cancel
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `const_char_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aDefaultHexRGB` | `const_char_ptr` | [in] Initial color as a hexadecimal RGB string such as "#FF0000"; when absent, aDefaultRGB supplies the initial color. |
-| `aDefaultRGB` | `const_uchar_array_3_parameter` | [in] Three initial color bytes in red, green, blue order, used when aDefaultHexRGB is absent. This array may also be used as aoResultRGB. |
-| `aoResultRGB` | `uchar_array_3_parameter` | [out] Output array of three bytes receiving the accepted color in red, green, blue order. |
+| `aTitle` | `const: @char` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aDefaultHexRGB` | `const: @char` | [in] Initial color as a hexadecimal RGB string such as "#FF0000"; when absent, aDefaultRGB supplies the initial color. |
+| `aDefaultRGB` | `const: @[]uchar` | [in] Three initial color bytes in red, green, blue order, used when aDefaultHexRGB is absent. This array may also be used as aoResultRGB. |
+| `aoResultRGB` | `@[]uchar` | [out] Output array of three bytes receiving the accepted color in red, green, blue order. |
 
 **LMX result type:** `@char`.
 
@@ -124,7 +124,7 @@ if (!lTheHexColor)
 
 Windows uses system dialogs. POSIX uses an external dialog tool or the console. Example license — Zlib.
 
-**Call shape [`tinyfd_colorChooser`](../ui.lm2#L14044):**
+**Call shape [`tinyfd_colorChooser`](../ui.lm2#L13859):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_colorChooser(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
@@ -132,7 +132,7 @@ ui\tinyfiledialogs\tinyfd_colorChooser(input_aTitle input_aDefaultHexRGB input_a
 
 **C implementation — source variants:** [tinyfiledialogs.c:3572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3572) · [tinyfiledialogs.c:8063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-8063)
 
-Source: [tinyfiledialogs.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L175) · [tinyfiledialogs.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L177) · [hello.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L253) · [tinyfiledialogs.c:3572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L3572)
+Source: [tinyfiledialogs.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-175) · [LMX adapter: ui.lm2:13843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13843) · [tinyfiledialogs.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-177) · [LMX adapter: ui.lm2:13843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13843) · [hello.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-253) · [tinyfiledialogs.c:3572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3572)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -146,10 +146,10 @@ windows only - utf-16 version
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `const_wchar_t_ptr` | [in] Reserved dialog-title parameter; this Windows color dialog does not display it. "tinyfd_query" still requests backend information. |
-| `aDefaultHexRGB` | `const_wchar_t_ptr` | [in] Initial color as a hexadecimal RGB string such as "#FF0000"; when absent, aDefaultRGB supplies the initial color. |
-| `aDefaultRGB` | `const_uchar_array_3_parameter` | [in] Three initial color bytes in red, green, blue order, used when aDefaultHexRGB is absent. This array may also be used as aoResultRGB. |
-| `aoResultRGB` | `uchar_array_3_parameter` | [out] Output array of three bytes receiving the accepted color in red, green, blue order. |
+| `aTitle` | `const: @wchar_t` | [in] Reserved dialog-title parameter; this Windows color dialog does not display it. "tinyfd_query" still requests backend information. |
+| `aDefaultHexRGB` | `const: @wchar_t` | [in] Initial color as a hexadecimal RGB string such as "#FF0000"; when absent, aDefaultRGB supplies the initial color. |
+| `aDefaultRGB` | `const: @[]uchar` | [in] Three initial color bytes in red, green, blue order, used when aDefaultHexRGB is absent. This array may also be used as aoResultRGB. |
+| `aoResultRGB` | `@[]uchar` | [out] Output array of three bytes receiving the accepted color in red, green, blue order. |
 
 **LMX result type:** `@wchar_t`.
 
@@ -179,7 +179,7 @@ if (!lTheHexColor)
 
 The example uses Win32 system dialogs. Example license — Zlib.
 
-**Call shape [`tinyfd_colorChooserW`](../ui.lm2#L14128):**
+**Call shape [`tinyfd_colorChooserW`](../ui.lm2#L13943):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_colorChooserW(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
@@ -187,7 +187,7 @@ ui\tinyfiledialogs\tinyfd_colorChooserW(input_aTitle input_aDefaultHexRGB input_
 
 **C implementation:** [tinyfiledialogs.c:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-2234)
 
-Source: [tinyfiledialogs.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L239) · [tinyfiledialogs.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L240) · [hello_wchar_t.c:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello_wchar_t.c#L194) · [tinyfiledialogs.c:2234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L2234)
+Source: [tinyfiledialogs.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-239) · [LMX adapter: ui.lm2:13927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13927) · [tinyfiledialogs.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-240) · [LMX adapter: ui.lm2:13927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13927) · [hello_wchar_t.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-194) · [tinyfiledialogs.c:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-2234)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -201,9 +201,9 @@ Source: [tinyfiledialogs.h:239](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aCharVariableName` | `const_char_ptr` | [in] Name of the global string to read: "tinyfd_version", "tinyfd_needs", or "tinyfd_response". |
+| `aCharVariableName` | `const: @char` | [in] Name of the global string to read: "tinyfd_version", "tinyfd_needs", or "tinyfd_response". |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 char const * tinyfd_getGlobalChar ( char const * aCharVariableName )
@@ -211,7 +211,7 @@ char const * tinyfd_getGlobalChar ( char const * aCharVariableName )
 
 **Native result:** `char const *`.
 
-**Call shape [`tinyfd_getGlobalChar`](../ui.lm2#L13851):**
+**Call shape [`tinyfd_getGlobalChar`](../ui.lm2#L13666):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_getGlobalChar(input_aCharVariableName)
@@ -223,7 +223,7 @@ ui\tinyfiledialogs\tinyfd_getGlobalChar(input_aCharVariableName)
 Save the address returned by `tinyfd_getGlobalChar` and check it before accessing the data.
 
 ```lm2
-const_char_ptr: address ui\tinyfiledialogs\tinyfd_getGlobalChar(aCharVariableName)
+const: @char: address ui\tinyfiledialogs\tinyfd_getGlobalChar(aCharVariableName)
 int: hasAddress address != 0
 ```
 
@@ -231,7 +231,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [tinyfiledialogs.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-488)
 
-Source: [tinyfiledialogs.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L90) · [tinyfiledialogs.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L91) · [tinyfiledialogs.c:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L488)
+Source: [tinyfiledialogs.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-90) · [LMX adapter: ui.lm2:13659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13659) · [tinyfiledialogs.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-91) · [LMX adapter: ui.lm2:13659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13659) · [tinyfiledialogs.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-488)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -245,7 +245,7 @@ returns -1 on error
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aIntVariableName` | `const_char_ptr` | [in] Name of the global integer setting: "tinyfd_verbose", "tinyfd_silent", "tinyfd_allowCursesDialogs", "tinyfd_forceConsole", or, on Windows, "tinyfd_winUtf8". |
+| `aIntVariableName` | `const: @char` | [in] Name of the global integer setting: "tinyfd_verbose", "tinyfd_silent", "tinyfd_allowCursesDialogs", "tinyfd_forceConsole", or, on Windows, "tinyfd_winUtf8". |
 
 **LMX result type:** `int`.
 
@@ -255,7 +255,7 @@ int tinyfd_getGlobalInt ( char const * aIntVariableName )
 
 **Native result:** `int`.
 
-**Call shape [`tinyfd_getGlobalInt`](../ui.lm2#L13862):**
+**Call shape [`tinyfd_getGlobalInt`](../ui.lm2#L13677):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_getGlobalInt(input_aIntVariableName)
@@ -263,7 +263,7 @@ ui\tinyfiledialogs\tinyfd_getGlobalInt(input_aIntVariableName)
 
 **C implementation:** [tinyfiledialogs.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-498)
 
-Source: [tinyfiledialogs.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L92) · [tinyfiledialogs.c:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L498)
+Source: [tinyfiledialogs.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-92) · [LMX adapter: ui.lm2:13670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13670) · [tinyfiledialogs.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-498)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -304,9 +304,9 @@ Reading returns the selected value 1. An unknown setting is rejected with −1, 
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `const_char_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aMessage` | `const_char_ptr` | [in] Message or prompt text displayed to the user. |
-| `aDefaultInput` | `const_char_ptr` | [in] Initial input-field text. NULL selects a password field; an empty string selects an empty ordinary input field. |
+| `aTitle` | `const: @char` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aMessage` | `const: @char` | [in] Message or prompt text displayed to the user. |
+| `aDefaultInput` | `const: @char` | [in] Initial input-field text. NULL selects a password field; an empty string selects an empty ordinary input field. |
 
 **LMX result type:** `@char`.
 
@@ -336,7 +336,7 @@ char * tinyfd_inputBox ( char const * aTitle , char const * aMessage , char cons
 
 Windows uses system dialogs. POSIX uses an external dialog tool or the console. Example license — Zlib.
 
-**Call shape [`tinyfd_inputBox`](../ui.lm2#L13909):**
+**Call shape [`tinyfd_inputBox`](../ui.lm2#L13724):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_inputBox(input_aTitle input_aMessage input_aDefaultInput)
@@ -344,7 +344,7 @@ ui\tinyfiledialogs\tinyfd_inputBox(input_aTitle input_aMessage input_aDefaultInp
 
 **C implementation — source variants:** [tinyfiledialogs.c:3249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3249) · [tinyfiledialogs.c:6074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-6074)
 
-Source: [tinyfiledialogs.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L146) · [tinyfiledialogs.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L148) · [hello.c:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L114) · [tinyfiledialogs.c:3249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L3249)
+Source: [tinyfiledialogs.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-146) · [LMX adapter: ui.lm2:13712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13712) · [tinyfiledialogs.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-148) · [LMX adapter: ui.lm2:13712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13712) · [hello.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-114) · [tinyfiledialogs.c:3249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3249)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -358,9 +358,9 @@ windows only - utf-16 version
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `const_wchar_t_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aMessage` | `const_wchar_t_ptr` | [in] Message or prompt text displayed to the user. |
-| `aDefaultInput` | `const_wchar_t_ptr` | [in] Initial input-field text. NULL selects a password field; an empty string selects an empty ordinary input field. |
+| `aTitle` | `const: @wchar_t` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aMessage` | `const: @wchar_t` | [in] Message or prompt text displayed to the user. |
+| `aDefaultInput` | `const: @wchar_t` | [in] Initial input-field text. NULL selects a password field; an empty string selects an empty ordinary input field. |
 
 **LMX result type:** `@wchar_t`.
 
@@ -390,7 +390,7 @@ if (lWillBeGraphicMode)
 
 The example uses Win32 system dialogs. Example license — Zlib.
 
-**Call shape [`tinyfd_inputBoxW`](../ui.lm2#L13973):**
+**Call shape [`tinyfd_inputBoxW`](../ui.lm2#L13788):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_inputBoxW(input_aTitle input_aMessage input_aDefaultInput)
@@ -398,7 +398,7 @@ ui\tinyfiledialogs\tinyfd_inputBoxW(input_aTitle input_aMessage input_aDefaultIn
 
 **C implementation:** [tinyfiledialogs.c:1734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1734)
 
-Source: [tinyfiledialogs.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L207) · [tinyfiledialogs.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L208) · [hello_wchar_t.c:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello_wchar_t.c#L79) · [tinyfiledialogs.c:1734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L1734)
+Source: [tinyfiledialogs.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-207) · [LMX adapter: ui.lm2:13776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13776) · [tinyfiledialogs.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-208) · [LMX adapter: ui.lm2:13776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13776) · [hello_wchar_t.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-79) · [tinyfiledialogs.c:1734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1734)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -410,7 +410,7 @@ Source: [tinyfiledialogs.h:207](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aMbcsString` | `const_char_ptr` | [in] Null-terminated source string in Windows MBCS to convert to UTF-16. |
+| `aMbcsString` | `const: @char` | [in] Null-terminated source string in Windows MBCS to convert to UTF-16. |
 
 **LMX result type:** `@wchar_t`.
 
@@ -420,7 +420,7 @@ wchar_t * tinyfd_mbcsTo16 ( char const * aMbcsString )
 
 **Native result:** `wchar_t *`.
 
-**Call shape [`tinyfd_mbcsTo16`](../ui.lm2#L13880):**
+**Call shape [`tinyfd_mbcsTo16`](../ui.lm2#L13695):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_mbcsTo16(input_aMbcsString)
@@ -428,7 +428,7 @@ ui\tinyfiledialogs\tinyfd_mbcsTo16(input_aMbcsString)
 
 **C implementation:** [tinyfiledialogs.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-644)
 
-Source: [tinyfiledialogs.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L81) · [tinyfiledialogs.c:644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L644)
+Source: [tinyfiledialogs.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-81) · [LMX adapter: ui.lm2:13690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13690) · [tinyfiledialogs.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-644)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -440,7 +440,7 @@ Source: [tinyfiledialogs.h:81](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aMbcsString` | `const_char_ptr` | [in] Null-terminated source string in Windows MBCS to convert to UTF-8. |
+| `aMbcsString` | `const: @char` | [in] Null-terminated source string in Windows MBCS to convert to UTF-8. |
 
 **LMX result type:** `@char`.
 
@@ -450,7 +450,7 @@ char * tinyfd_mbcsTo8 ( char const * aMbcsString )
 
 **Native result:** `char *`.
 
-**Call shape [`tinyfd_mbcsTo8`](../ui.lm2#L13871):**
+**Call shape [`tinyfd_mbcsTo8`](../ui.lm2#L13686):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_mbcsTo8(input_aMbcsString)
@@ -458,7 +458,7 @@ ui\tinyfiledialogs\tinyfd_mbcsTo8(input_aMbcsString)
 
 **C implementation:** [tinyfiledialogs.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-730)
 
-Source: [tinyfiledialogs.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L82) · [tinyfiledialogs.c:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L730)
+Source: [tinyfiledialogs.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-82) · [LMX adapter: ui.lm2:13681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13681) · [tinyfiledialogs.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-730)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -472,10 +472,10 @@ return has only meaning for tinyfd_query
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `const_char_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aMessage` | `const_char_ptr` | [in] Message or prompt text displayed to the user. |
-| `aDialogType` | `const_char_ptr` | [in] Button arrangement: "ok", "okcancel", "yesno", or "yesnocancel". |
-| `aIconType` | `const_char_ptr` | [in] Message icon: "info", "warning", "error", or "question". |
+| `aTitle` | `const: @char` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aMessage` | `const: @char` | [in] Message or prompt text displayed to the user. |
+| `aDialogType` | `const: @char` | [in] Button arrangement: "ok", "okcancel", "yesno", or "yesnocancel". |
+| `aIconType` | `const: @char` | [in] Message icon: "info", "warning", "error", or "question". |
 | `aDefaultButton` | `int` | [in] Initially selected button: 1 selects OK/Yes, 0 selects Cancel/No; in a yesnocancel dialog, 0 selects Cancel and 2 selects No. |
 
 **LMX result type:** `int`.
@@ -506,7 +506,7 @@ int tinyfd_messageBox ( char const * aTitle , char const * aMessage , char const
 
 Windows uses system dialogs. POSIX uses an external dialog tool or the console. Example license — Zlib.
 
-**Call shape [`tinyfd_messageBox`](../ui.lm2#L14023):**
+**Call shape [`tinyfd_messageBox`](../ui.lm2#L13838):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_messageBox(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
@@ -514,7 +514,7 @@ ui\tinyfiledialogs\tinyfd_messageBox(input_aTitle input_aMessage input_aDialogTy
 
 **C implementation — source variants:** [tinyfiledialogs.c:3108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3108) · [tinyfiledialogs.c:4784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-4784)
 
-Source: [tinyfiledialogs.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L138) · [tinyfiledialogs.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L140) · [hello.c:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L127) · [tinyfiledialogs.c:3108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L3108)
+Source: [tinyfiledialogs.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-138) · [LMX adapter: ui.lm2:13822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13822) · [tinyfiledialogs.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-140) · [LMX adapter: ui.lm2:13822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13822) · [hello.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-127) · [tinyfiledialogs.c:3108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3108)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -528,10 +528,10 @@ windows only - utf-16 version
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `const_wchar_t_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aMessage` | `const_wchar_t_ptr` | [in] Message or prompt text displayed to the user. |
-| `aDialogType` | `const_wchar_t_ptr` | [in] Button arrangement: "ok", "okcancel", "yesno", or "yesnocancel". |
-| `aIconType` | `const_wchar_t_ptr` | [in] Message icon: "info", "warning", "error", or "question". |
+| `aTitle` | `const: @wchar_t` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aMessage` | `const: @wchar_t` | [in] Message or prompt text displayed to the user. |
+| `aDialogType` | `const: @wchar_t` | [in] Button arrangement: "ok", "okcancel", "yesno", or "yesnocancel". |
+| `aIconType` | `const: @wchar_t` | [in] Message icon: "info", "warning", "error", or "question". |
 | `aDefaultButton` | `int` | [in] Initially selected button: 1 selects OK/Yes, 0 selects Cancel/No; in a yesnocancel dialog, 0 selects Cancel and 2 selects No. |
 
 **LMX result type:** `int`.
@@ -562,7 +562,7 @@ if (!lPassword) return 1;
 
 The example uses Win32 system dialogs. Example license — Zlib.
 
-**Call shape [`tinyfd_messageBoxW`](../ui.lm2#L14149):**
+**Call shape [`tinyfd_messageBoxW`](../ui.lm2#L13964):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_messageBoxW(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
@@ -570,7 +570,7 @@ ui\tinyfiledialogs\tinyfd_messageBoxW(input_aTitle input_aMessage input_aDialogT
 
 **C implementation:** [tinyfiledialogs.c:1069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1069)
 
-Source: [tinyfiledialogs.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L198) · [tinyfiledialogs.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L199) · [hello_wchar_t.c:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello_wchar_t.c#L98) · [tinyfiledialogs.c:1069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L1069)
+Source: [tinyfiledialogs.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-198) · [LMX adapter: ui.lm2:13948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13948) · [tinyfiledialogs.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-199) · [LMX adapter: ui.lm2:13948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13948) · [hello_wchar_t.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-98) · [tinyfiledialogs.c:1069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1069)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -584,9 +584,9 @@ Source: [tinyfiledialogs.h:198](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `const_char_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aMessage` | `const_char_ptr` | [in] Message or prompt text displayed to the user. |
-| `aIconType` | `const_char_ptr` | [in] Notification icon: "info", "warning", or "error". |
+| `aTitle` | `const: @char` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aMessage` | `const: @char` | [in] Message or prompt text displayed to the user. |
+| `aIconType` | `const: @char` | [in] Notification icon: "info", "warning", or "error". |
 
 **LMX result type:** `int`.
 
@@ -616,7 +616,7 @@ console mode [No]\n\
 
 Windows uses system dialogs. POSIX uses an external dialog tool or the console. Example license — Zlib.
 
-**Call shape [`tinyfd_notifyPopup`](../ui.lm2#L13924):**
+**Call shape [`tinyfd_notifyPopup`](../ui.lm2#L13739):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_notifyPopup(input_aTitle input_aMessage input_aIconType)
@@ -624,7 +624,7 @@ ui\tinyfiledialogs\tinyfd_notifyPopup(input_aTitle input_aMessage input_aIconTyp
 
 **C implementation — source variants:** [tinyfiledialogs.c:3229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3229) · [tinyfiledialogs.c:5819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-5819)
 
-Source: [tinyfiledialogs.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L134) · [hello.c:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L129) · [tinyfiledialogs.c:3229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L3229)
+Source: [tinyfiledialogs.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-134) · [LMX adapter: ui.lm2:13728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13728) · [hello.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-129) · [tinyfiledialogs.c:3229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3229)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -638,9 +638,9 @@ windows only - utf-16 version
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `const_wchar_t_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aMessage` | `const_wchar_t_ptr` | [in] Message or prompt text displayed to the user. |
-| `aIconType` | `const_wchar_t_ptr` | [in] Notification icon: "info", "warning", or "error". |
+| `aTitle` | `const: @wchar_t` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aMessage` | `const: @wchar_t` | [in] Message or prompt text displayed to the user. |
+| `aIconType` | `const: @wchar_t` | [in] Notification icon: "info", "warning", or "error". |
 
 **LMX result type:** `int`.
 
@@ -670,7 +670,7 @@ lTheSaveFileName = tinyfd_saveFileDialogW(
 
 The example uses Win32 system dialogs. Example license — Zlib.
 
-**Call shape [`tinyfd_notifyPopupW`](../ui.lm2#L13988):**
+**Call shape [`tinyfd_notifyPopupW`](../ui.lm2#L13803):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_notifyPopupW(input_aTitle input_aMessage input_aIconType)
@@ -678,7 +678,7 @@ ui\tinyfiledialogs\tinyfd_notifyPopupW(input_aTitle input_aMessage input_aIconTy
 
 **C implementation:** [tinyfiledialogs.c:1545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1545)
 
-Source: [tinyfiledialogs.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L192) · [tinyfiledialogs.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L193) · [hello_wchar_t.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello_wchar_t.c#L100) · [tinyfiledialogs.c:1545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L1545)
+Source: [tinyfiledialogs.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-192) · [LMX adapter: ui.lm2:13792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13792) · [tinyfiledialogs.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-193) · [LMX adapter: ui.lm2:13792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13792) · [hello_wchar_t.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-100) · [tinyfiledialogs.c:1545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1545)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -692,11 +692,11 @@ returns NULL on cancel
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `const_char_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aDefaultPathAndOrFile` | `const_char_ptr` | [in] Initial directory and/or filename shown in the file dialog. A trailing / specifies only a directory. |
+| `aTitle` | `const: @char` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aDefaultPathAndOrFile` | `const: @char` | [in] Initial directory and/or filename shown in the file dialog. A trailing / specifies only a directory. |
 | `aNumOfFilterPatterns` | `int` | [in] Number of filename patterns in aFilterPatterns; 0 means no supplied patterns. |
 | `aFilterPatterns` | `const_char_ptr_const_ptr` | [in] Array of filename patterns used to filter the displayed files, for example "*.png" and "*.jpg". |
-| `aSingleFilterDescription` | `const_char_ptr` | [in] Human-readable label for the supplied group of filename patterns. |
+| `aSingleFilterDescription` | `const: @char` | [in] Human-readable label for the supplied group of filename patterns. |
 | `aAllowMultipleSelects` | `int` | [in] Whether the user may select multiple files: 0 permits one file, 1 permits multiple files. Multiple returned paths are separated by \|. |
 
 **LMX result type:** `@char`.
@@ -727,7 +727,7 @@ lTheOpenFileName = tinyfd_openFileDialog(
 
 Windows uses system dialogs. POSIX uses an external dialog tool or the console. Example license — Zlib.
 
-**Call shape [`tinyfd_openFileDialog`](../ui.lm2#L14093):**
+**Call shape [`tinyfd_openFileDialog`](../ui.lm2#L13908):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_openFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
@@ -735,7 +735,7 @@ ui\tinyfiledialogs\tinyfd_openFileDialog(input_aTitle input_aDefaultPathAndOrFil
 
 **C implementation — source variants:** [tinyfiledialogs.c:3457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3457) · [tinyfiledialogs.c:7146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-7146)
 
-Source: [tinyfiledialogs.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L160) · [tinyfiledialogs.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L162) · [hello.c:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L194) · [tinyfiledialogs.c:3457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L3457)
+Source: [tinyfiledialogs.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-160) · [LMX adapter: ui.lm2:13887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13887) · [tinyfiledialogs.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-162) · [LMX adapter: ui.lm2:13887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13887) · [hello.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-194) · [tinyfiledialogs.c:3457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3457)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -749,11 +749,11 @@ windows only - utf-16 version
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `const_wchar_t_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aDefaultPathAndOrFile` | `const_wchar_t_ptr` | [in] Initial directory and/or filename shown in the file dialog. A trailing / specifies only a directory. |
+| `aTitle` | `const: @wchar_t` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aDefaultPathAndOrFile` | `const: @wchar_t` | [in] Initial directory and/or filename shown in the file dialog. A trailing / specifies only a directory. |
 | `aNumOfFilterPatterns` | `int` | [in] Number of filename patterns in aFilterPatterns; 0 means no supplied patterns. |
 | `aFilterPatterns` | `const_wchar_t_ptr_const_ptr` | [in] Array of filename patterns used to filter the displayed files, for example "*.png" and "*.jpg". |
-| `aSingleFilterDescription` | `const_wchar_t_ptr` | [in] Human-readable label for the supplied group of filename patterns. |
+| `aSingleFilterDescription` | `const: @wchar_t` | [in] Human-readable label for the supplied group of filename patterns. |
 | `aAllowMultipleSelects` | `int` | [in] Whether the user may select multiple files: 0 permits one file, 1 permits multiple files. Multiple returned paths are separated by \|. |
 
 **LMX result type:** `@wchar_t`.
@@ -784,7 +784,7 @@ lTheOpenFileName = tinyfd_openFileDialogW(
 
 The example uses Win32 system dialogs. Example license — Zlib.
 
-**Call shape [`tinyfd_openFileDialogW`](../ui.lm2#L14175):**
+**Call shape [`tinyfd_openFileDialogW`](../ui.lm2#L13990):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_openFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
@@ -792,7 +792,7 @@ ui\tinyfiledialogs\tinyfd_openFileDialogW(input_aTitle input_aDefaultPathAndOrFi
 
 **C implementation:** [tinyfiledialogs.c:1986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1986)
 
-Source: [tinyfiledialogs.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L222) · [tinyfiledialogs.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L223) · [hello_wchar_t.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello_wchar_t.c#L139) · [tinyfiledialogs.c:1986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L1986)
+Source: [tinyfiledialogs.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-222) · [LMX adapter: ui.lm2:13969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13969) · [tinyfiledialogs.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-223) · [LMX adapter: ui.lm2:13969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13969) · [hello_wchar_t.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-139) · [tinyfiledialogs.c:1986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1986)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -806,11 +806,11 @@ returns NULL on cancel
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `const_char_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aDefaultPathAndOrFile` | `const_char_ptr` | [in] Initial directory and/or filename shown in the file dialog. A trailing / specifies only a directory. |
+| `aTitle` | `const: @char` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aDefaultPathAndOrFile` | `const: @char` | [in] Initial directory and/or filename shown in the file dialog. A trailing / specifies only a directory. |
 | `aNumOfFilterPatterns` | `int` | [in] Number of filename patterns in aFilterPatterns; 0 means no supplied patterns. |
 | `aFilterPatterns` | `const_char_ptr_const_ptr` | [in] Array of filename patterns used to filter the displayed files, for example "*.png" and "*.jpg". |
-| `aSingleFilterDescription` | `const_char_ptr` | [in] Human-readable label for the supplied group of filename patterns. |
+| `aSingleFilterDescription` | `const: @char` | [in] Human-readable label for the supplied group of filename patterns. |
 
 **LMX result type:** `@char`.
 
@@ -840,7 +840,7 @@ if (! lTheSaveFileName)
 
 Windows uses system dialogs. POSIX uses an external dialog tool or the console. Example license — Zlib.
 
-**Call shape [`tinyfd_saveFileDialog`](../ui.lm2#L14067):**
+**Call shape [`tinyfd_saveFileDialog`](../ui.lm2#L13882):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_saveFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
@@ -848,7 +848,7 @@ ui\tinyfiledialogs\tinyfd_saveFileDialog(input_aTitle input_aDefaultPathAndOrFil
 
 **C implementation — source variants:** [tinyfiledialogs.c:3387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3387) · [tinyfiledialogs.c:6672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-6672)
 
-Source: [tinyfiledialogs.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L152) · [tinyfiledialogs.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L154) · [hello.c:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L156) · [tinyfiledialogs.c:3387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L3387)
+Source: [tinyfiledialogs.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-152) · [LMX adapter: ui.lm2:13864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13864) · [tinyfiledialogs.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-154) · [LMX adapter: ui.lm2:13864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13864) · [hello.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-156) · [tinyfiledialogs.c:3387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3387)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -862,11 +862,11 @@ windows only - utf-16 version
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `const_wchar_t_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aDefaultPathAndOrFile` | `const_wchar_t_ptr` | [in] Initial directory and/or filename shown in the file dialog. A trailing / specifies only a directory. |
+| `aTitle` | `const: @wchar_t` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aDefaultPathAndOrFile` | `const: @wchar_t` | [in] Initial directory and/or filename shown in the file dialog. A trailing / specifies only a directory. |
 | `aNumOfFilterPatterns` | `int` | [in] Number of filename patterns in aFilterPatterns; 0 means no supplied patterns. |
 | `aFilterPatterns` | `const_wchar_t_ptr_const_ptr` | [in] Array of filename patterns used to filter the displayed files, for example "*.png" and "*.jpg". |
-| `aSingleFilterDescription` | `const_wchar_t_ptr` | [in] Human-readable label for the supplied group of filename patterns. |
+| `aSingleFilterDescription` | `const: @wchar_t` | [in] Human-readable label for the supplied group of filename patterns. |
 
 **LMX result type:** `@wchar_t`.
 
@@ -896,7 +896,7 @@ if (! lTheSaveFileName)
 
 The example uses Win32 system dialogs. Example license — Zlib.
 
-**Call shape [`tinyfd_saveFileDialogW`](../ui.lm2#L14198):**
+**Call shape [`tinyfd_saveFileDialogW`](../ui.lm2#L14013):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_saveFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
@@ -904,7 +904,7 @@ ui\tinyfiledialogs\tinyfd_saveFileDialogW(input_aTitle input_aDefaultPathAndOrFi
 
 **C implementation:** [tinyfiledialogs.c:1884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1884)
 
-Source: [tinyfiledialogs.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L213) · [tinyfiledialogs.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L214) · [hello_wchar_t.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello_wchar_t.c#L107) · [tinyfiledialogs.c:1884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L1884)
+Source: [tinyfiledialogs.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-213) · [LMX adapter: ui.lm2:13995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13995) · [tinyfiledialogs.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-214) · [LMX adapter: ui.lm2:13995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13995) · [hello_wchar_t.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-107) · [tinyfiledialogs.c:1884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1884)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -918,8 +918,8 @@ returns NULL on cancel
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `const_char_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aDefaultPath` | `const_char_ptr` | [in] Initial directory shown in the folder-selection dialog. |
+| `aTitle` | `const: @char` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aDefaultPath` | `const: @char` | [in] Initial directory shown in the folder-selection dialog. |
 
 **LMX result type:** `@char`.
 
@@ -949,7 +949,7 @@ if (!lTheSelectFolderName)
 
 Windows uses system dialogs. POSIX uses an external dialog tool or the console. Example license — Zlib.
 
-**Call shape [`tinyfd_selectFolderDialog`](../ui.lm2#L13893):**
+**Call shape [`tinyfd_selectFolderDialog`](../ui.lm2#L13708):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_selectFolderDialog(input_aTitle input_aDefaultPath)
@@ -957,7 +957,7 @@ ui\tinyfiledialogs\tinyfd_selectFolderDialog(input_aTitle input_aDefaultPath)
 
 **C implementation — source variants:** [tinyfiledialogs.c:3522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3522) · [tinyfiledialogs.c:7736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-7736)
 
-Source: [tinyfiledialogs.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L170) · [tinyfiledialogs.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L172) · [hello.c:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L237) · [tinyfiledialogs.c:3522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L3522)
+Source: [tinyfiledialogs.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-170) · [LMX adapter: ui.lm2:13699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13699) · [tinyfiledialogs.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-172) · [LMX adapter: ui.lm2:13699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13699) · [hello.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-237) · [tinyfiledialogs.c:3522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3522)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -971,8 +971,8 @@ windows only - utf-16 version
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aTitle` | `const_wchar_t_ptr` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
-| `aDefaultPath` | `const_wchar_t_ptr` | [in] Initial directory shown in the folder-selection dialog. |
+| `aTitle` | `const: @wchar_t` | [in] Dialog title; "tinyfd_query" requests information about the available dialog backend without displaying the dialog. |
+| `aDefaultPath` | `const: @wchar_t` | [in] Initial directory shown in the folder-selection dialog. |
 
 **LMX result type:** `@wchar_t`.
 
@@ -1002,7 +1002,7 @@ if (!lTheSelectFolderName)
 
 The example uses Win32 system dialogs. Example license — Zlib.
 
-**Call shape [`tinyfd_selectFolderDialogW`](../ui.lm2#L13957):**
+**Call shape [`tinyfd_selectFolderDialogW`](../ui.lm2#L13772):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_selectFolderDialogW(input_aTitle input_aDefaultPath)
@@ -1010,7 +1010,7 @@ ui\tinyfiledialogs\tinyfd_selectFolderDialogW(input_aTitle input_aDefaultPath)
 
 **C implementation:** [tinyfiledialogs.c:2183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-2183)
 
-Source: [tinyfiledialogs.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L233) · [tinyfiledialogs.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L234) · [hello_wchar_t.c:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello_wchar_t.c#L177) · [tinyfiledialogs.c:2183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L2183)
+Source: [tinyfiledialogs.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-233) · [LMX adapter: ui.lm2:13763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13763) · [tinyfiledialogs.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-234) · [LMX adapter: ui.lm2:13763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13763) · [hello_wchar_t.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello_wchar_t.c&lang=en#line-177) · [tinyfiledialogs.c:2183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-2183)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -1024,7 +1024,7 @@ returns -1 on error
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aIntVariableName` | `const_char_ptr` | [in] Name of the global integer setting: "tinyfd_verbose", "tinyfd_silent", "tinyfd_allowCursesDialogs", "tinyfd_forceConsole", or, on Windows, "tinyfd_winUtf8". |
+| `aIntVariableName` | `const: @char` | [in] Name of the global integer setting: "tinyfd_verbose", "tinyfd_silent", "tinyfd_allowCursesDialogs", "tinyfd_forceConsole", or, on Windows, "tinyfd_winUtf8". |
 | `aValue` | `int` | [in] New integer value to store in the setting named by aIntVariableName. |
 
 **LMX result type:** `int`.
@@ -1035,7 +1035,7 @@ int tinyfd_setGlobalInt ( char const * aIntVariableName , int aValue )
 
 **Native result:** `int`.
 
-**Call shape [`tinyfd_setGlobalInt`](../ui.lm2#L14107):**
+**Call shape [`tinyfd_setGlobalInt`](../ui.lm2#L13922):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_setGlobalInt(input_aIntVariableName input_aValue)
@@ -1055,7 +1055,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [tinyfiledialogs.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-513)
 
-Source: [tinyfiledialogs.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L93) · [tinyfiledialogs.c:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L513)
+Source: [tinyfiledialogs.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-93) · [LMX adapter: ui.lm2:13913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13913) · [tinyfiledialogs.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-513)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -1067,7 +1067,7 @@ Source: [tinyfiledialogs.h:93](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aUtf16string` | `const_wchar_t_ptr` | [in] Null-terminated source string in UTF-16 to convert to UTF-8. |
+| `aUtf16string` | `const: @wchar_t` | [in] Null-terminated source string in UTF-16 to convert to UTF-8. |
 
 **LMX result type:** `@char`.
 
@@ -1077,7 +1077,7 @@ char * tinyfd_utf16to8 ( wchar_t const * aUtf16string )
 
 **Native result:** `char *`.
 
-**Call shape [`tinyfd_utf16to8`](../ui.lm2#L13997):**
+**Call shape [`tinyfd_utf16to8`](../ui.lm2#L13812):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_utf16to8(input_aUtf16string)
@@ -1085,7 +1085,7 @@ ui\tinyfiledialogs\tinyfd_utf16to8(input_aUtf16string)
 
 **C implementation:** [tinyfiledialogs.c:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-712)
 
-Source: [tinyfiledialogs.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L84) · [tinyfiledialogs.c:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L712)
+Source: [tinyfiledialogs.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-84) · [LMX adapter: ui.lm2:13807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13807) · [tinyfiledialogs.c:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-712)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -1097,7 +1097,7 @@ Source: [tinyfiledialogs.h:84](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aUtf16string` | `const_wchar_t_ptr` | [in] Null-terminated source string in UTF-16 to convert to Windows MBCS. |
+| `aUtf16string` | `const: @wchar_t` | [in] Null-terminated source string in UTF-16 to convert to Windows MBCS. |
 
 **LMX result type:** `@char`.
 
@@ -1107,7 +1107,7 @@ char * tinyfd_utf16toMbcs ( wchar_t const * aUtf16string )
 
 **Native result:** `char *`.
 
-**Call shape [`tinyfd_utf16toMbcs`](../ui.lm2#L14002):**
+**Call shape [`tinyfd_utf16toMbcs`](../ui.lm2#L13817):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_utf16toMbcs(input_aUtf16string)
@@ -1115,7 +1115,7 @@ ui\tinyfiledialogs\tinyfd_utf16toMbcs(input_aUtf16string)
 
 **C implementation:** [tinyfiledialogs.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-686)
 
-Source: [tinyfiledialogs.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L80) · [tinyfiledialogs.c:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L686)
+Source: [tinyfiledialogs.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-80) · [LMX adapter: ui.lm2:13807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13807) · [tinyfiledialogs.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-686)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -1127,7 +1127,7 @@ Source: [tinyfiledialogs.h:80](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aUtf8string` | `const_char_ptr` | [in] Null-terminated source string in UTF-8 to convert to UTF-16. |
+| `aUtf8string` | `const: @char` | [in] Null-terminated source string in UTF-8 to convert to UTF-16. |
 
 **LMX result type:** `@wchar_t`.
 
@@ -1157,7 +1157,7 @@ wchar_t * tinyfd_utf8to16 ( char const * aUtf8string )
 
 Windows uses system dialogs. POSIX uses an external dialog tool or the console. Example license — Zlib.
 
-**Call shape [`tinyfd_utf8to16`](../ui.lm2#L13943):**
+**Call shape [`tinyfd_utf8to16`](../ui.lm2#L13758):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_utf8to16(input_aUtf8string)
@@ -1165,7 +1165,7 @@ ui\tinyfiledialogs\tinyfd_utf8to16(input_aUtf8string)
 
 **C implementation:** [tinyfiledialogs.c:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-662)
 
-Source: [tinyfiledialogs.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L83) · [hello.c:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinyfiledialogs/hello.c#L176) · [tinyfiledialogs.c:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L662)
+Source: [tinyfiledialogs.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-83) · [LMX adapter: ui.lm2:13753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13753) · [hello.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinyfiledialogs%2Fhello.c&lang=en#line-176) · [tinyfiledialogs.c:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-662)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)
 
@@ -1179,7 +1179,7 @@ Here are some functions to help you convert between UTF-16 UTF-8 MBSC
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aUtf8string` | `const_char_ptr` | [in] Null-terminated source string in UTF-8 to convert to Windows MBCS. |
+| `aUtf8string` | `const: @char` | [in] Null-terminated source string in UTF-8 to convert to Windows MBCS. |
 
 **LMX result type:** `@char`.
 
@@ -1189,7 +1189,7 @@ char * tinyfd_utf8toMbcs ( char const * aUtf8string )
 
 **Native result:** `char *`.
 
-**Call shape [`tinyfd_utf8toMbcs`](../ui.lm2#L13934):**
+**Call shape [`tinyfd_utf8toMbcs`](../ui.lm2#L13749):**
 
 ```lm2
 ui\tinyfiledialogs\tinyfd_utf8toMbcs(input_aUtf8string)
@@ -1197,6 +1197,6 @@ ui\tinyfiledialogs\tinyfd_utf8toMbcs(input_aUtf8string)
 
 **C implementation:** [tinyfiledialogs.c:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-704)
 
-Source: [tinyfiledialogs.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L78) · [tinyfiledialogs.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.h#L79) · [tinyfiledialogs.c:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c#L704)
+Source: [tinyfiledialogs.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-78) · [LMX adapter: ui.lm2:13743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13743) · [tinyfiledialogs.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.h&lang=en#line-79) · [LMX adapter: ui.lm2:13743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13743) · [tinyfiledialogs.c:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-704)
 
 **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: File dialog](https://en.wikipedia.org/wiki/File_dialog) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [Repository: tinyfiledialogs](https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/)

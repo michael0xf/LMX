@@ -62,7 +62,7 @@ ml\afan_neural_network\activation_function(input_x input_func)
 
 **C implementation:** [neural_network.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-65)
 
-Source: [neural_network.h:52](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L52)
+Source: [neural_network.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=en#line-52) · [LMX adapter: ml.lm2:65](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-65)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -93,7 +93,7 @@ ml\afan_neural_network\activation_function_derivative(input_x input_func)
 
 **C implementation:** [neural_network.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-82)
 
-Source: [neural_network.h:53](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L53)
+Source: [neural_network.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=en#line-53) · [LMX adapter: ml.lm2:65](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-65)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -115,7 +115,7 @@ void backward_propagation ( NeuralNetwork * network , double * expected_output ,
 
 **Native result:** `void`.
 
-**Call shape [`backward_propagation`](../ml.lm2#L157):**
+**Call shape [`backward_propagation`](../ml.lm2#L162):**
 
 ```lm2
 ml\afan_neural_network\backward_propagation(input_network input_expected_output input_learning_rate)
@@ -123,7 +123,7 @@ ml\afan_neural_network\backward_propagation(input_network input_expected_output 
 
 **C implementation:** [neural_network.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-160)
 
-Source: [neural_network.h:51](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L51)
+Source: [neural_network.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=en#line-51) · [LMX adapter: ml.lm2:153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-153)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -162,7 +162,7 @@ ml\afan_neural_network\compute_error(input_output input_expected_output)
 
 **C implementation:** [neural_network.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-141)
 
-Source: [neural_network.h:56](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L56)
+Source: [neural_network.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=en#line-56) · [LMX adapter: ml.lm2:53](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-53)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -187,7 +187,7 @@ double compute_loss ( double * output , double * expected_output , int length , 
 
 **Native result:** `double`.
 
-**Call shape [`compute_loss`](../ml.lm2#L173):**
+**Call shape [`compute_loss`](../ml.lm2#L178):**
 
 ```lm2
 ml\afan_neural_network\compute_loss(input_output input_expected_output input_length input_loss_function)
@@ -195,7 +195,7 @@ ml\afan_neural_network\compute_loss(input_output input_expected_output input_len
 
 **C implementation:** [neural_network.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-99)
 
-Source: [neural_network.h:54](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L54) · [neural_network.c:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.c#L99)
+Source: [neural_network.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=en#line-54) · [LMX adapter: ml.lm2:167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-167) · [neural_network.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-99)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -239,7 +239,7 @@ The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
 **C implementation:** [neural_network.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-127)
 
-Source: [neural_network.h:55](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L55)
+Source: [neural_network.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=en#line-55) · [LMX adapter: ml.lm2:83](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-83)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -254,7 +254,7 @@ Created by afan on 2024/7/6.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `num_layers` | `int` | Total number of layers, including the input and output layers. † |
-| `neurons_per_layer` | `const_int_ptr` | Number of neurons in each of the num_layers layers. † |
+| `neurons_per_layer` | `const: @int` | Number of neurons in each of the num_layers layers. † |
 | `activation` | `ActivationFunction` | Activation function selected for the network's computed neuron outputs. † |
 | `lossFunction` | `LossFunction` | Loss enum selecting MSE, cross-entropy, binary cross-entropy, or absolute error. † |
 
@@ -274,7 +274,7 @@ ml\afan_neural_network\create_network(input_num_layers input_neurons_per_layer i
 
 **C implementation:** [neural_network.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-7)
 
-Source: [neural_network.c:1](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.c#L1) · [neural_network.h:47](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L47)
+Source: [neural_network.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-1) · [neural_network.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=en#line-47) · [LMX adapter: ml.lm2:97](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-97)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -287,7 +287,7 @@ Source: [neural_network.c:1](https://github.com/afan0918/Neural-Network/blob/739
 | Name | LMX type | Meaning |
 |---|---|---|
 | `network` | `@NeuralNetwork` | Network containing layers of neurons, their weights/biases, outputs/deltas, and selected activation/loss functions. † |
-| `input` | `const_double_ptr` | Feature values assigned to the input-layer neuron outputs. † |
+| `input` | `const: @double` | Feature values assigned to the input-layer neuron outputs. † |
 
 ```c
 void forward_propagation ( NeuralNetwork * network , const double * input )
@@ -295,7 +295,7 @@ void forward_propagation ( NeuralNetwork * network , const double * input )
 
 **Native result:** `void`.
 
-**Call shape [`forward_propagation`](../ml.lm2#L131):**
+**Call shape [`forward_propagation`](../ml.lm2#L133):**
 
 ```lm2
 ml\afan_neural_network\forward_propagation(input_network input_input)
@@ -303,7 +303,7 @@ ml\afan_neural_network\forward_propagation(input_network input_input)
 
 **C implementation:** [neural_network.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-145)
 
-Source: [neural_network.h:50](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L50)
+Source: [neural_network.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=en#line-50) · [LMX adapter: ml.lm2:126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-126)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -352,7 +352,7 @@ void free_network ( NeuralNetwork * network )
 
 **Native result:** `void`.
 
-**Call shape [`free_network`](../ml.lm2#L182):**
+**Call shape [`free_network`](../ml.lm2#L188):**
 
 ```lm2
 ml\afan_neural_network\free_network(input_network)
@@ -360,7 +360,7 @@ ml\afan_neural_network\free_network(input_network)
 
 **C implementation:** [neural_network.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-188)
 
-Source: [neural_network.h:48](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L48)
+Source: [neural_network.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=en#line-48) · [LMX adapter: ml.lm2:183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-183)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -382,7 +382,7 @@ void initialize_weights ( NeuralNetwork * network , double min , double max )
 
 **Native result:** `void`.
 
-**Call shape [`initialize_weights`](../ml.lm2#L144):**
+**Call shape [`initialize_weights`](../ml.lm2#L148):**
 
 ```lm2
 ml\afan_neural_network\initialize_weights(input_network input_min input_max)
@@ -390,7 +390,7 @@ ml\afan_neural_network\initialize_weights(input_network input_min input_max)
 
 **C implementation:** [neural_network.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-47)
 
-Source: [neural_network.h:49](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L49) · [neural_network.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.c#L47)
+Source: [neural_network.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=en#line-49) · [LMX adapter: ml.lm2:138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-138) · [neural_network.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-47)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -402,7 +402,7 @@ Source: [neural_network.h:49](https://github.com/afan0918/Neural-Network/blob/73
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `filename` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `@NeuralNetwork`.
 
@@ -432,7 +432,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [neural_network.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-231)
 
-Source: [neural_network.h:58](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L58)
+Source: [neural_network.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=en#line-58) · [LMX adapter: ml.lm2:43](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-43)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)
 
@@ -445,7 +445,7 @@ Source: [neural_network.h:58](https://github.com/afan0918/Neural-Network/blob/73
 | Name | LMX type | Meaning |
 |---|---|---|
 | `network` | `@NeuralNetwork` | Network containing layers of neurons, their weights/biases, outputs/deltas, and selected activation/loss functions. † |
-| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `filename` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 
 ```c
 void save_network ( NeuralNetwork * network , const char * filename )
@@ -453,7 +453,7 @@ void save_network ( NeuralNetwork * network , const char * filename )
 
 **Native result:** `void`.
 
-**Call shape [`save_network`](../ml.lm2#L120):**
+**Call shape [`save_network`](../ml.lm2#L121):**
 
 ```lm2
 ml\afan_neural_network\save_network(input_network input_filename)
@@ -461,6 +461,6 @@ ml\afan_neural_network\save_network(input_network input_filename)
 
 **C implementation:** [neural_network.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-201)
 
-Source: [neural_network.h:57](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L57)
+Source: [neural_network.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=en#line-57) · [LMX adapter: ml.lm2:114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-114)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: afan_neural_network](https://github.com/afan0918/Neural-Network)

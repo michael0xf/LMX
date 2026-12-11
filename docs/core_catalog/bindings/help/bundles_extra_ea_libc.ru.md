@@ -60,7 +60,7 @@ math\ea_libc\lmx_ea_abs(-17)
 
 Ожидаемый результат — `17`.
 
-**Форма вызова [`lmx_ea_abs`](../math.lm2#L1327):**
+**Форма вызова [`lmx_ea_abs`](../math.lm2#L1343):**
 
 ```lm2
 math\ea_libc\lmx_ea_abs(input_value)
@@ -68,7 +68,7 @@ math\ea_libc\lmx_ea_abs(input_value)
 
 **Реализация C:** [abs.c:32 (abs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fabs.c&lang=ru#line-32)
 
-Источник: [lmx_ea_libc.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L64)
+Источник: [lmx_ea_libc.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-64) · [Адаптер LMX: math.lm2:1338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1338)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -80,8 +80,8 @@ math\ea_libc\lmx_ea_abs(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `const_void_ptr` | Ключ, сравниваемый с элементами отсортированного массива. † |
-| `base` | `const_void_ptr` | Первый элемент массива для поиска либо сортировки. † |
+| `key` | `const: @` | Ключ, сравниваемый с элементами отсортированного массива. † |
+| `base` | `const: @` | Первый элемент массива для поиска либо сортировки. † |
 | `count` | `size_t` | Число элементов массива, участвующих в операции. † |
 | `size` | `size_t` | Размер одного элемента массива в байтах. † |
 | `compare` | `comparator` | Обработчик сравнения с отрицательным, нулевым либо положительным результатом согласно порядку элементов. † |
@@ -94,7 +94,7 @@ void * lmx_ea_bsearch ( const void * key , const void * base , size_t count , si
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_bsearch`](../seq.lm2#L2306):**
+**Форма вызова [`lmx_ea_bsearch`](../seq.lm2#L2268):**
 
 ```lm2
 seq\ea_libc\lmx_ea_bsearch(input_key input_base input_count input_size input_compare)
@@ -102,7 +102,7 @@ seq\ea_libc\lmx_ea_bsearch(input_key input_base input_count input_size input_com
 
 **Реализация C:** [bsearch.c:49 (bsearch)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fbsearch.c&lang=ru#line-49)
 
-Источник: [lmx_ea_libc.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L59)
+Источник: [lmx_ea_libc.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-59) · [Адаптер LMX: seq.lm2:2254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2254)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -125,7 +125,7 @@ void * lmx_ea_calloc ( size_t count , size_t size )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_calloc`](../os.lm2#L4664):**
+**Форма вызова [`lmx_ea_calloc`](../os.lm2#L4638):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_calloc(input_count input_size)
@@ -133,7 +133,7 @@ os\memory\ea_libc\lmx_ea_calloc(input_count input_size)
 
 **Реализация C:** [calloc.c:11 (calloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fcalloc.c&lang=ru#line-11)
 
-Источник: [lmx_ea_libc.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L58)
+Источник: [lmx_ea_libc.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-58) · [Адаптер LMX: os.lm2:4631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4631)
 
 **По теме:** [DevDocs: calloc (связанная операция C)](https://devdocs.io/c/memory/calloc) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -156,7 +156,7 @@ div_t lmx_ea_div ( int a , int b )
 
 **Нативный результат:** `div_t`.
 
-**Форма вызова [`lmx_ea_div`](../math.lm2#L1318):**
+**Форма вызова [`lmx_ea_div`](../math.lm2#L1334):**
 
 ```lm2
 math\ea_libc\lmx_ea_div(input_a input_b)
@@ -164,7 +164,7 @@ math\ea_libc\lmx_ea_div(input_a input_b)
 
 **Реализация C:** [div.c:35 (div)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fdiv.c&lang=ru#line-35)
 
-Источник: [lmx_ea_libc.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L68)
+Источник: [lmx_ea_libc.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-68) · [Адаптер LMX: math.lm2:1327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1327)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -186,7 +186,7 @@ double lmx_ea_fabs ( double value )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`lmx_ea_fabs`](../math.lm2#L1286):**
+**Форма вызова [`lmx_ea_fabs`](../math.lm2#L1302):**
 
 ```lm2
 math\ea_libc\lmx_ea_fabs(input_value)
@@ -194,7 +194,7 @@ math\ea_libc\lmx_ea_fabs(input_value)
 
 **Реализация C:** [fabs.c:4 (fabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fmath%2Ffabs.c&lang=ru#line-4)
 
-Источник: [lmx_ea_libc.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L81)
+Источник: [lmx_ea_libc.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-81) · [Адаптер LMX: math.lm2:1297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1297)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -216,7 +216,7 @@ float lmx_ea_fabsf ( float value )
 
 **Нативный результат:** `float`.
 
-**Форма вызова [`lmx_ea_fabsf`](../math.lm2#L1296):**
+**Форма вызова [`lmx_ea_fabsf`](../math.lm2#L1312):**
 
 ```lm2
 math\ea_libc\lmx_ea_fabsf(input_value)
@@ -224,7 +224,7 @@ math\ea_libc\lmx_ea_fabsf(input_value)
 
 **Реализация C:** [fabsf.c:4 (fabsf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fmath%2Ffabsf.c&lang=ru#line-4)
 
-Источник: [lmx_ea_libc.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L80)
+Источник: [lmx_ea_libc.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-80) · [Адаптер LMX: math.lm2:1307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1307)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -246,7 +246,7 @@ int lmx_ea_fls ( int value )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_fls`](../math.lm2#L1332):**
+**Форма вызова [`lmx_ea_fls`](../math.lm2#L1348):**
 
 ```lm2
 math\ea_libc\lmx_ea_fls(input_value)
@@ -254,7 +254,7 @@ math\ea_libc\lmx_ea_fls(input_value)
 
 **Реализация C — варианты исходников:** [fls.c:36 (fls)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Ffls.c&lang=ru#line-36) · [fls.c:66 (fls)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Ffls.c&lang=ru#line-66)
 
-Источник: [lmx_ea_libc.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L77)
+Источник: [lmx_ea_libc.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-77) · [Адаптер LMX: math.lm2:1338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1338)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -276,7 +276,7 @@ int lmx_ea_flsl ( long value )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_flsl`](../math.lm2#L1383):**
+**Форма вызова [`lmx_ea_flsl`](../math.lm2#L1399):**
 
 ```lm2
 math\ea_libc\lmx_ea_flsl(input_value)
@@ -284,7 +284,7 @@ math\ea_libc\lmx_ea_flsl(input_value)
 
 **Реализация C — варианты исходников:** [flsl.c:36 (flsl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsl.c&lang=ru#line-36) · [flsl.c:66 (flsl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsl.c&lang=ru#line-66)
 
-Источник: [lmx_ea_libc.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L78)
+Источник: [lmx_ea_libc.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-78) · [Адаптер LMX: math.lm2:1394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1394)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -306,7 +306,7 @@ int lmx_ea_flsll ( long long value )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_flsll`](../math.lm2#L1413):**
+**Форма вызова [`lmx_ea_flsll`](../math.lm2#L1429):**
 
 ```lm2
 math\ea_libc\lmx_ea_flsll(input_value)
@@ -314,7 +314,7 @@ math\ea_libc\lmx_ea_flsll(input_value)
 
 **Реализация C — варианты исходников:** [flsll.c:36 (flsll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsll.c&lang=ru#line-36) · [flsll.c:66 (flsll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fsupport%2Fflsll.c&lang=ru#line-66)
 
-Источник: [lmx_ea_libc.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L79)
+Источник: [lmx_ea_libc.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-79) · [Адаптер LMX: math.lm2:1424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1424)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -339,7 +339,7 @@ int lmx_ea_heapsort ( void * base , size_t count , size_t size , int ( * compare
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_heapsort`](../seq.lm2#L2322):**
+**Форма вызова [`lmx_ea_heapsort`](../seq.lm2#L2285):**
 
 ```lm2
 seq\ea_libc\lmx_ea_heapsort(input_base input_count input_size input_compare)
@@ -347,7 +347,7 @@ seq\ea_libc\lmx_ea_heapsort(input_base input_count input_size input_compare)
 
 **Реализация C:** [heapsort.c:142 (heapsort)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fheapsort.c&lang=ru#line-142)
 
-Источник: [lmx_ea_libc.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L62)
+Источник: [lmx_ea_libc.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-62) · [Адаптер LMX: seq.lm2:2273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2273)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -373,7 +373,7 @@ int lmx_ea_heapsort_r ( void * base , size_t count , size_t size , void * contex
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_heapsort_r`](../seq.lm2#L2354):**
+**Форма вызова [`lmx_ea_heapsort_r`](../seq.lm2#L2319):**
 
 ```lm2
 seq\ea_libc\lmx_ea_heapsort_r(input_base input_count input_size input_context input_compare)
@@ -381,7 +381,7 @@ seq\ea_libc\lmx_ea_heapsort_r(input_base input_count input_size input_context in
 
 **Реализация C:** [heapsort_r.c:142 (heapsort_r)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fheapsort_r.c&lang=ru#line-142)
 
-Источник: [lmx_ea_libc.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L63)
+Источник: [lmx_ea_libc.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-63) · [Адаптер LMX: seq.lm2:2305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2305)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -403,7 +403,7 @@ intmax_t lmx_ea_imaxabs ( intmax_t value )
 
 **Нативный результат:** `intmax_t`.
 
-**Форма вызова [`lmx_ea_imaxabs`](../math.lm2#L1353):**
+**Форма вызова [`lmx_ea_imaxabs`](../math.lm2#L1369):**
 
 ```lm2
 math\ea_libc\lmx_ea_imaxabs(input_value)
@@ -411,7 +411,7 @@ math\ea_libc\lmx_ea_imaxabs(input_value)
 
 **Реализация C:** [imaxabs.c:29 (imaxabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fimaxabs.c&lang=ru#line-29)
 
-Источник: [lmx_ea_libc.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L67)
+Источник: [lmx_ea_libc.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-67) · [Адаптер LMX: math.lm2:1364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1364)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -434,7 +434,7 @@ imaxdiv_t lmx_ea_imaxdiv ( intmax_t a , intmax_t b )
 
 **Нативный результат:** `imaxdiv_t`.
 
-**Форма вызова [`lmx_ea_imaxdiv`](../math.lm2#L1344):**
+**Форма вызова [`lmx_ea_imaxdiv`](../math.lm2#L1360):**
 
 ```lm2
 math\ea_libc\lmx_ea_imaxdiv(input_a input_b)
@@ -442,7 +442,7 @@ math\ea_libc\lmx_ea_imaxdiv(input_a input_b)
 
 **Реализация C:** [imaxdiv.c:30 (imaxdiv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fimaxdiv.c&lang=ru#line-30)
 
-Источник: [lmx_ea_libc.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L71)
+Источник: [lmx_ea_libc.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:1353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1353)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -464,7 +464,7 @@ int lmx_ea_isalnum ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isalnum`](../text.lm2#L1446):**
+**Форма вызова [`lmx_ea_isalnum`](../text.lm2#L1438):**
 
 ```lm2
 text\ea_libc\lmx_ea_isalnum(input_ch)
@@ -472,7 +472,7 @@ text\ea_libc\lmx_ea_isalnum(input_ch)
 
 **Реализация C:** [isalnum.c:5 (isalnum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisalnum.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L18)
+Источник: [lmx_ea_libc.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-18) · [Адаптер LMX: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1433)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -494,7 +494,7 @@ int lmx_ea_isalpha ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isalpha`](../text.lm2#L1451):**
+**Форма вызова [`lmx_ea_isalpha`](../text.lm2#L1443):**
 
 ```lm2
 text\ea_libc\lmx_ea_isalpha(input_ch)
@@ -502,7 +502,7 @@ text\ea_libc\lmx_ea_isalpha(input_ch)
 
 **Реализация C:** [isalpha.c:5 (isalpha)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisalpha.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L19)
+Источник: [lmx_ea_libc.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-19) · [Адаптер LMX: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1433)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -524,7 +524,7 @@ int lmx_ea_isascii ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isascii`](../text.lm2#L1456):**
+**Форма вызова [`lmx_ea_isascii`](../text.lm2#L1448):**
 
 ```lm2
 text\ea_libc\lmx_ea_isascii(input_ch)
@@ -532,7 +532,7 @@ text\ea_libc\lmx_ea_isascii(input_ch)
 
 **Реализация C:** [isascii.c:5 (isascii)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisascii.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L20)
+Источник: [lmx_ea_libc.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-20) · [Адаптер LMX: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1433)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -554,7 +554,7 @@ int lmx_ea_isblank ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isblank`](../text.lm2#L1461):**
+**Форма вызова [`lmx_ea_isblank`](../text.lm2#L1453):**
 
 ```lm2
 text\ea_libc\lmx_ea_isblank(input_ch)
@@ -562,7 +562,7 @@ text\ea_libc\lmx_ea_isblank(input_ch)
 
 **Реализация C:** [isblank.c:5 (isblank)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisblank.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L21)
+Источник: [lmx_ea_libc.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-21) · [Адаптер LMX: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1433)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -584,7 +584,7 @@ int lmx_ea_iscntrl ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iscntrl`](../text.lm2#L1466):**
+**Форма вызова [`lmx_ea_iscntrl`](../text.lm2#L1458):**
 
 ```lm2
 text\ea_libc\lmx_ea_iscntrl(input_ch)
@@ -592,7 +592,7 @@ text\ea_libc\lmx_ea_iscntrl(input_ch)
 
 **Реализация C:** [iscntrl.c:5 (iscntrl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fiscntrl.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L22)
+Источник: [lmx_ea_libc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-22) · [Адаптер LMX: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1433)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -614,7 +614,7 @@ int lmx_ea_isdigit ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isdigit`](../text.lm2#L1471):**
+**Форма вызова [`lmx_ea_isdigit`](../text.lm2#L1463):**
 
 ```lm2
 text\ea_libc\lmx_ea_isdigit(input_ch)
@@ -622,7 +622,7 @@ text\ea_libc\lmx_ea_isdigit(input_ch)
 
 **Реализация C:** [isdigit.c:5 (isdigit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisdigit.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L23)
+Источник: [lmx_ea_libc.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-23) · [Адаптер LMX: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1433)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -644,7 +644,7 @@ int lmx_ea_isgraph ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isgraph`](../text.lm2#L1476):**
+**Форма вызова [`lmx_ea_isgraph`](../text.lm2#L1468):**
 
 ```lm2
 text\ea_libc\lmx_ea_isgraph(input_ch)
@@ -652,7 +652,7 @@ text\ea_libc\lmx_ea_isgraph(input_ch)
 
 **Реализация C:** [isgraph.c:5 (isgraph)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisgraph.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L24)
+Источник: [lmx_ea_libc.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-24) · [Адаптер LMX: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1433)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -674,7 +674,7 @@ int lmx_ea_islower ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_islower`](../text.lm2#L1481):**
+**Форма вызова [`lmx_ea_islower`](../text.lm2#L1473):**
 
 ```lm2
 text\ea_libc\lmx_ea_islower(input_ch)
@@ -682,7 +682,7 @@ text\ea_libc\lmx_ea_islower(input_ch)
 
 **Реализация C:** [islower.c:5 (islower)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fislower.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L25)
+Источник: [lmx_ea_libc.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-25) · [Адаптер LMX: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1433)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -704,7 +704,7 @@ int lmx_ea_isprint ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isprint`](../text.lm2#L1486):**
+**Форма вызова [`lmx_ea_isprint`](../text.lm2#L1478):**
 
 ```lm2
 text\ea_libc\lmx_ea_isprint(input_ch)
@@ -712,7 +712,7 @@ text\ea_libc\lmx_ea_isprint(input_ch)
 
 **Реализация C:** [isprint.c:5 (isprint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisprint.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L26)
+Источник: [lmx_ea_libc.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-26) · [Адаптер LMX: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1433)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -734,7 +734,7 @@ int lmx_ea_ispunct ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_ispunct`](../text.lm2#L1491):**
+**Форма вызова [`lmx_ea_ispunct`](../text.lm2#L1483):**
 
 ```lm2
 text\ea_libc\lmx_ea_ispunct(input_ch)
@@ -742,7 +742,7 @@ text\ea_libc\lmx_ea_ispunct(input_ch)
 
 **Реализация C:** [ispunct.c:5 (ispunct)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fispunct.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L27)
+Источник: [lmx_ea_libc.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-27) · [Адаптер LMX: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1433)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -764,7 +764,7 @@ int lmx_ea_isspace ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isspace`](../text.lm2#L1496):**
+**Форма вызова [`lmx_ea_isspace`](../text.lm2#L1488):**
 
 ```lm2
 text\ea_libc\lmx_ea_isspace(input_ch)
@@ -772,7 +772,7 @@ text\ea_libc\lmx_ea_isspace(input_ch)
 
 **Реализация C:** [isspace.c:5 (isspace)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisspace.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L28)
+Источник: [lmx_ea_libc.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-28) · [Адаптер LMX: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1433)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -794,7 +794,7 @@ int lmx_ea_isupper ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isupper`](../text.lm2#L1501):**
+**Форма вызова [`lmx_ea_isupper`](../text.lm2#L1493):**
 
 ```lm2
 text\ea_libc\lmx_ea_isupper(input_ch)
@@ -802,7 +802,7 @@ text\ea_libc\lmx_ea_isupper(input_ch)
 
 **Реализация C:** [isupper.c:5 (isupper)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisupper.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L29)
+Источник: [lmx_ea_libc.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-29) · [Адаптер LMX: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1433)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -824,7 +824,7 @@ int lmx_ea_iswalnum ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswalnum`](../text.lm2#L9840):**
+**Форма вызова [`lmx_ea_iswalnum`](../text.lm2#L9760):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswalnum(input_codepoint)
@@ -845,7 +845,7 @@ int: allowed classification != 0
 
 **Реализация C:** [iswalnum.c:3 (iswalnum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswalnum.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L82)
+Источник: [lmx_ea_libc.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-82) · [Адаптер LMX: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9754)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -867,7 +867,7 @@ int lmx_ea_iswalpha ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswalpha`](../text.lm2#L9845):**
+**Форма вызова [`lmx_ea_iswalpha`](../text.lm2#L9766):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
@@ -875,7 +875,7 @@ text\unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
 
 **Реализация C:** [iswalpha.c:7 (iswalpha)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswalpha.c&lang=ru#line-7)
 
-Источник: [lmx_ea_libc.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L83)
+Источник: [lmx_ea_libc.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-83) · [Адаптер LMX: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9754)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -897,7 +897,7 @@ int lmx_ea_iswblank ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswblank`](../text.lm2#L9850):**
+**Форма вызова [`lmx_ea_iswblank`](../text.lm2#L9772):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
@@ -905,7 +905,7 @@ text\unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
 
 **Реализация C:** [iswblank.c:4 (iswblank)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswblank.c&lang=ru#line-4)
 
-Источник: [lmx_ea_libc.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L84)
+Источник: [lmx_ea_libc.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-84) · [Адаптер LMX: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9754)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -927,7 +927,7 @@ int lmx_ea_iswcntrl ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswcntrl`](../text.lm2#L9855):**
+**Форма вызова [`lmx_ea_iswcntrl`](../text.lm2#L9778):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
@@ -935,7 +935,7 @@ text\unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
 
 **Реализация C:** [iswcntrl.c:3 (iswcntrl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswcntrl.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L85)
+Источник: [lmx_ea_libc.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-85) · [Адаптер LMX: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9754)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -957,7 +957,7 @@ int lmx_ea_iswdigit ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswdigit`](../text.lm2#L9860):**
+**Форма вызова [`lmx_ea_iswdigit`](../text.lm2#L9784):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
@@ -965,7 +965,7 @@ text\unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
 
 **Реализация C:** [iswdigit.c:3 (iswdigit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswdigit.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L86)
+Источник: [lmx_ea_libc.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-86) · [Адаптер LMX: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9754)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -987,7 +987,7 @@ int lmx_ea_iswgraph ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswgraph`](../text.lm2#L9865):**
+**Форма вызова [`lmx_ea_iswgraph`](../text.lm2#L9790):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
@@ -995,7 +995,7 @@ text\unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
 
 **Реализация C:** [iswgraph.c:3 (iswgraph)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswgraph.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L87)
+Источник: [lmx_ea_libc.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-87) · [Адаптер LMX: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9754)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1017,7 +1017,7 @@ int lmx_ea_iswlower ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswlower`](../text.lm2#L9870):**
+**Форма вызова [`lmx_ea_iswlower`](../text.lm2#L9796):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
@@ -1025,7 +1025,7 @@ text\unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
 
 **Реализация C:** [iswlower.c:3 (iswlower)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswlower.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L88)
+Источник: [lmx_ea_libc.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-88) · [Адаптер LMX: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9754)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1047,7 +1047,7 @@ int lmx_ea_iswprint ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswprint`](../text.lm2#L9875):**
+**Форма вызова [`lmx_ea_iswprint`](../text.lm2#L9802):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
@@ -1055,7 +1055,7 @@ text\unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
 
 **Реализация C:** [iswprint.c:10 (iswprint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswprint.c&lang=ru#line-10)
 
-Источник: [lmx_ea_libc.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L89)
+Источник: [lmx_ea_libc.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-89) · [Адаптер LMX: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9754)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1077,7 +1077,7 @@ int lmx_ea_iswpunct ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswpunct`](../text.lm2#L9880):**
+**Форма вызова [`lmx_ea_iswpunct`](../text.lm2#L9808):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
@@ -1085,7 +1085,7 @@ text\unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
 
 **Реализация C:** [iswpunct.c:7 (iswpunct)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswpunct.c&lang=ru#line-7)
 
-Источник: [lmx_ea_libc.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L90)
+Источник: [lmx_ea_libc.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-90) · [Адаптер LMX: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9754)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1107,7 +1107,7 @@ int lmx_ea_iswspace ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswspace`](../text.lm2#L9885):**
+**Форма вызова [`lmx_ea_iswspace`](../text.lm2#L9814):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
@@ -1115,7 +1115,7 @@ text\unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
 
 **Реализация C:** [iswspace.c:8 (iswspace)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswspace.c&lang=ru#line-8)
 
-Источник: [lmx_ea_libc.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L91)
+Источник: [lmx_ea_libc.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-91) · [Адаптер LMX: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9754)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1137,7 +1137,7 @@ int lmx_ea_iswupper ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswupper`](../text.lm2#L9890):**
+**Форма вызова [`lmx_ea_iswupper`](../text.lm2#L9820):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
@@ -1145,7 +1145,7 @@ text\unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
 
 **Реализация C:** [iswupper.c:3 (iswupper)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswupper.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L92)
+Источник: [lmx_ea_libc.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-92) · [Адаптер LMX: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9754)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1167,7 +1167,7 @@ int lmx_ea_iswxdigit ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswxdigit`](../text.lm2#L9895):**
+**Форма вызова [`lmx_ea_iswxdigit`](../text.lm2#L9826):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
@@ -1175,7 +1175,7 @@ text\unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
 
 **Реализация C:** [iswxdigit.c:3 (iswxdigit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswxdigit.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L93)
+Источник: [lmx_ea_libc.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-93) · [Адаптер LMX: text.lm2:9754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9754)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1197,7 +1197,7 @@ int lmx_ea_isxdigit ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isxdigit`](../text.lm2#L1506):**
+**Форма вызова [`lmx_ea_isxdigit`](../text.lm2#L1498):**
 
 ```lm2
 text\ea_libc\lmx_ea_isxdigit(input_ch)
@@ -1205,7 +1205,7 @@ text\ea_libc\lmx_ea_isxdigit(input_ch)
 
 **Реализация C:** [isxdigit.c:5 (isxdigit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Fisxdigit.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L30)
+Источник: [lmx_ea_libc.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-30) · [Адаптер LMX: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1433)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1227,7 +1227,7 @@ long lmx_ea_labs ( long value )
 
 **Нативный результат:** `long`.
 
-**Форма вызова [`lmx_ea_labs`](../math.lm2#L1374):**
+**Форма вызова [`lmx_ea_labs`](../math.lm2#L1390):**
 
 ```lm2
 math\ea_libc\lmx_ea_labs(input_value)
@@ -1235,7 +1235,7 @@ math\ea_libc\lmx_ea_labs(input_value)
 
 **Реализация C:** [labs.c:32 (labs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Flabs.c&lang=ru#line-32)
 
-Источник: [lmx_ea_libc.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L65)
+Источник: [lmx_ea_libc.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-65) · [Адаптер LMX: math.lm2:1385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1385)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1258,7 +1258,7 @@ ldiv_t lmx_ea_ldiv ( long a , long b )
 
 **Нативный результат:** `ldiv_t`.
 
-**Форма вызова [`lmx_ea_ldiv`](../math.lm2#L1365):**
+**Форма вызова [`lmx_ea_ldiv`](../math.lm2#L1381):**
 
 ```lm2
 math\ea_libc\lmx_ea_ldiv(input_a input_b)
@@ -1266,7 +1266,7 @@ math\ea_libc\lmx_ea_ldiv(input_a input_b)
 
 **Реализация C:** [ldiv.c:35 (ldiv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fldiv.c&lang=ru#line-35)
 
-Источник: [lmx_ea_libc.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L69)
+Источник: [lmx_ea_libc.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-69) · [Адаптер LMX: math.lm2:1374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1374)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1288,7 +1288,7 @@ long long lmx_ea_llabs ( long long value )
 
 **Нативный результат:** `long long`.
 
-**Форма вызова [`lmx_ea_llabs`](../math.lm2#L1404):**
+**Форма вызова [`lmx_ea_llabs`](../math.lm2#L1420):**
 
 ```lm2
 math\ea_libc\lmx_ea_llabs(input_value)
@@ -1296,7 +1296,7 @@ math\ea_libc\lmx_ea_llabs(input_value)
 
 **Реализация C:** [llabs.c:29 (llabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fllabs.c&lang=ru#line-29)
 
-Источник: [lmx_ea_libc.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L66)
+Источник: [lmx_ea_libc.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-66) · [Адаптер LMX: math.lm2:1415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1415)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1319,7 +1319,7 @@ lldiv_t lmx_ea_lldiv ( long long a , long long b )
 
 **Нативный результат:** `lldiv_t`.
 
-**Форма вызова [`lmx_ea_lldiv`](../math.lm2#L1395):**
+**Форма вызова [`lmx_ea_lldiv`](../math.lm2#L1411):**
 
 ```lm2
 math\ea_libc\lmx_ea_lldiv(input_a input_b)
@@ -1327,7 +1327,7 @@ math\ea_libc\lmx_ea_lldiv(input_a input_b)
 
 **Реализация C:** [lldiv.c:30 (lldiv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Flldiv.c&lang=ru#line-30)
 
-Источник: [lmx_ea_libc.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L70)
+Источник: [lmx_ea_libc.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:1404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1404)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1339,7 +1339,7 @@ math\ea_libc\lmx_ea_lldiv(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_void_ptr` | Входная область памяти для поиска совпадающего байта. † |
+| `src` | `const: @` | Входная область памяти для поиска совпадающего байта. † |
 | `value` | `int` | Искомое значение байта, получаемое преобразованием к беззнаковому символу. † |
 | `n` | `size_t` | Число байтов для просмотра, копирования, перемещения либо заполнения. † |
 
@@ -1351,7 +1351,7 @@ void * lmx_ea_memchr ( const void * src , int value , size_t n )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_memchr`](../os.lm2#L4594):**
+**Форма вызова [`lmx_ea_memchr`](../os.lm2#L4568):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memchr(input_src input_value input_n)
@@ -1359,7 +1359,7 @@ os\memory\ea_libc\lmx_ea_memchr(input_src input_value input_n)
 
 **Реализация C:** [memchr.c:13 (memchr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemchr.c&lang=ru#line-13)
 
-Источник: [lmx_ea_libc.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L38)
+Источник: [lmx_ea_libc.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-38) · [Адаптер LMX: os.lm2:4559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4559)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1371,8 +1371,8 @@ os\memory\ea_libc\lmx_ea_memchr(input_src input_value input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const_void_ptr` | Одна из двух областей памяти, лексикографически сравниваемых как беззнаковые байты. † |
-| `b` | `const_void_ptr` | Одна из двух областей памяти, лексикографически сравниваемых как беззнаковые байты. † |
+| `a` | `const: @` | Одна из двух областей памяти, лексикографически сравниваемых как беззнаковые байты. † |
+| `b` | `const: @` | Одна из двух областей памяти, лексикографически сравниваемых как беззнаковые байты. † |
 | `n` | `size_t` | Число байтов для просмотра, копирования, перемещения либо заполнения. † |
 
 **Тип результата LMX:** `int`.
@@ -1383,7 +1383,7 @@ int lmx_ea_memcmp ( const void * a , const void * b , size_t n )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_memcmp`](../os.lm2#L4580):**
+**Форма вызова [`lmx_ea_memcmp`](../os.lm2#L4554):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memcmp(input_a input_b input_n)
@@ -1391,7 +1391,7 @@ os\memory\ea_libc\lmx_ea_memcmp(input_a input_b input_n)
 
 **Реализация C:** [memcmp.c:3 (memcmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemcmp.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L37)
+Источник: [lmx_ea_libc.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-37) · [Адаптер LMX: os.lm2:4545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4545)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1404,7 +1404,7 @@ os\memory\ea_libc\lmx_ea_memcmp(input_a input_b input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dst` | `@` | Целевое хранилище результата операции. † |
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `n` | `size_t` | Число байтов для просмотра, копирования, перемещения либо заполнения. † |
 
 **Тип результата LMX:** `@`.
@@ -1415,7 +1415,7 @@ void * lmx_ea_memcpy ( void * dst , const void * src , size_t n )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_memcpy`](../os.lm2#L4631):**
+**Форма вызова [`lmx_ea_memcpy`](../os.lm2#L4605):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memcpy(input_dst input_src input_n)
@@ -1423,7 +1423,7 @@ os\memory\ea_libc\lmx_ea_memcpy(input_dst input_src input_n)
 
 **Реализация C:** [memcpy.c:49 (memcpy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemcpy.c&lang=ru#line-49)
 
-Источник: [lmx_ea_libc.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L34)
+Источник: [lmx_ea_libc.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-34) · [Адаптер LMX: os.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4596)
 
 **По теме:** [DevDocs: memcpy (связанная операция C)](https://devdocs.io/c/string/byte/memcpy) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1435,9 +1435,9 @@ os\memory\ea_libc\lmx_ea_memcpy(input_dst input_src input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hay` | `const_void_ptr` | Ограниченная байтовая последовательность, в которой ищется образец. † |
+| `hay` | `const: @` | Ограниченная байтовая последовательность, в которой ищется образец. † |
 | `hay_n` | `size_t` | Длина просматриваемой области памяти в байтах. † |
-| `needle` | `const_void_ptr` | Байтовый образец для поиска в просматриваемой памяти. † |
+| `needle` | `const: @` | Байтовый образец для поиска в просматриваемой памяти. † |
 | `needle_n` | `size_t` | Длина искомого образца в байтах. † |
 
 **Тип результата LMX:** `@`.
@@ -1448,7 +1448,7 @@ void * lmx_ea_memmem ( const void * hay , size_t hay_n , const void * needle , s
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_memmem`](../os.lm2#L4617):**
+**Форма вызова [`lmx_ea_memmem`](../os.lm2#L4591):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memmem(input_hay input_hay_n input_needle input_needle_n)
@@ -1456,7 +1456,7 @@ os\memory\ea_libc\lmx_ea_memmem(input_hay input_hay_n input_needle input_needle_
 
 **Реализация C:** [memmem.c:34 (memmem)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemmem.c&lang=ru#line-34)
 
-Источник: [lmx_ea_libc.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L40)
+Источник: [lmx_ea_libc.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-40) · [Адаптер LMX: os.lm2:4580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4580)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1469,7 +1469,7 @@ os\memory\ea_libc\lmx_ea_memmem(input_hay input_hay_n input_needle input_needle_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dst` | `@` | Целевое хранилище результата операции. † |
-| `src` | `const_void_ptr` | Исходные данные операции. † |
+| `src` | `const: @` | Исходные данные операции. † |
 | `n` | `size_t` | Число байтов для просмотра, копирования, перемещения либо заполнения. † |
 
 **Тип результата LMX:** `@`.
@@ -1480,7 +1480,7 @@ void * lmx_ea_memmove ( void * dst , const void * src , size_t n )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_memmove`](../os.lm2#L4638):**
+**Форма вызова [`lmx_ea_memmove`](../os.lm2#L4612):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memmove(input_dst input_src input_n)
@@ -1488,7 +1488,7 @@ os\memory\ea_libc\lmx_ea_memmove(input_dst input_src input_n)
 
 **Реализация C:** [memmove.c:3 (memmove)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemmove.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L35)
+Источник: [lmx_ea_libc.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-35) · [Адаптер LMX: os.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4596)
 
 **По теме:** [DevDocs: memmove (связанная операция C)](https://devdocs.io/c/string/byte/memmove) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1500,7 +1500,7 @@ os\memory\ea_libc\lmx_ea_memmove(input_dst input_src input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const_void_ptr` | Входная область памяти для поиска совпадающего байта. † |
+| `src` | `const: @` | Входная область памяти для поиска совпадающего байта. † |
 | `value` | `int` | Искомое значение байта, получаемое преобразованием к беззнаковому символу. † |
 | `n` | `size_t` | Число байтов для просмотра, копирования, перемещения либо заполнения. † |
 
@@ -1512,7 +1512,7 @@ void * lmx_ea_memrchr ( const void * src , int value , size_t n )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_memrchr`](../os.lm2#L4601):**
+**Форма вызова [`lmx_ea_memrchr`](../os.lm2#L4575):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memrchr(input_src input_value input_n)
@@ -1520,7 +1520,7 @@ os\memory\ea_libc\lmx_ea_memrchr(input_src input_value input_n)
 
 **Реализация C:** [memrchr.c:7 (__memrchr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemrchr.c&lang=ru#line-7)
 
-Источник: [lmx_ea_libc.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L39)
+Источник: [lmx_ea_libc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-39) · [Адаптер LMX: os.lm2:4559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4559)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1544,7 +1544,7 @@ void * lmx_ea_memset ( void * dst , int value , size_t n )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_memset`](../os.lm2#L4652):**
+**Форма вызова [`lmx_ea_memset`](../os.lm2#L4626):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memset(input_dst input_value input_n)
@@ -1552,7 +1552,7 @@ os\memory\ea_libc\lmx_ea_memset(input_dst input_value input_n)
 
 **Реализация C:** [memset.c:7 (memset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemset.c&lang=ru#line-7)
 
-Источник: [lmx_ea_libc.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L36)
+Источник: [lmx_ea_libc.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-36) · [Адаптер LMX: os.lm2:4617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4617)
 
 **По теме:** [DevDocs: memset (связанная операция C)](https://devdocs.io/c/string/byte/memset) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1575,7 +1575,7 @@ void lmx_ea_qsort ( void * base , size_t count , size_t size , int ( * compare )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lmx_ea_qsort`](../seq.lm2#L2336):**
+**Форма вызова [`lmx_ea_qsort`](../seq.lm2#L2300):**
 
 ```lm2
 seq\ea_libc\lmx_ea_qsort(input_base input_count input_size input_compare)
@@ -1583,7 +1583,7 @@ seq\ea_libc\lmx_ea_qsort(input_base input_count input_size input_compare)
 
 **Реализация C:** [qsort.c:255 (qsort)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fqsort.c&lang=ru#line-255)
 
-Источник: [lmx_ea_libc.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L60)
+Источник: [lmx_ea_libc.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-60) · [Адаптер LMX: seq.lm2:2289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2289)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1607,13 +1607,13 @@ void lmx_ea_qsort_r ( void * base , size_t count , size_t size , void * context 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lmx_ea_qsort_r`](../seq.lm2#L2370):**
+**Форма вызова [`lmx_ea_qsort_r`](../seq.lm2#L2336):**
 
 ```lm2
 seq\ea_libc\lmx_ea_qsort_r(input_base input_count input_size input_context input_compare)
 ```
 
-Источник: [lmx_ea_libc.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L61)
+Источник: [lmx_ea_libc.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-61) · [Адаптер LMX: seq.lm2:2323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2323)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1633,7 +1633,7 @@ int lmx_ea_rand ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_rand`](../random.lm2#L287):**
+**Форма вызова [`lmx_ea_rand`](../random.lm2#L277):**
 
 ```lm2
 random\ea_libc\lmx_ea_rand()
@@ -1641,7 +1641,7 @@ random\ea_libc\lmx_ea_rand()
 
 **Реализация C:** [rand.c:85 (rand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Frand.c&lang=ru#line-85)
 
-Источник: [lmx_ea_libc.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L74)
+Источник: [lmx_ea_libc.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-74) · [Адаптер LMX: random.lm2:272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-272)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1663,7 +1663,7 @@ int lmx_ea_rand_r ( unsigned int * state )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_rand_r`](../random.lm2#L297):**
+**Форма вызова [`lmx_ea_rand_r`](../random.lm2#L287):**
 
 ```lm2
 random\ea_libc\lmx_ea_rand_r(input_state)
@@ -1671,7 +1671,7 @@ random\ea_libc\lmx_ea_rand_r(input_state)
 
 **Реализация C:** [rand.c:76 (rand_r)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Frand.c&lang=ru#line-76)
 
-Источник: [lmx_ea_libc.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L75)
+Источник: [lmx_ea_libc.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-75) · [Адаптер LMX: random.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-282)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1691,7 +1691,7 @@ void lmx_ea_srand ( unsigned int seed )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lmx_ea_srand`](../random.lm2#L306):**
+**Форма вызова [`lmx_ea_srand`](../random.lm2#L296):**
 
 ```lm2
 random\ea_libc\lmx_ea_srand(input_seed)
@@ -1699,7 +1699,7 @@ random\ea_libc\lmx_ea_srand(input_seed)
 
 **Реализация C:** [rand.c:90 (srand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Frand.c&lang=ru#line-90)
 
-Источник: [lmx_ea_libc.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L76)
+Источник: [lmx_ea_libc.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-76) · [Адаптер LMX: random.lm2:292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-292)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1711,7 +1711,7 @@ random\ea_libc\lmx_ea_srand(input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
+| `s` | `const: @char` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
 | `c` | `int` | Значение символа, первое либо последнее вхождение которого запрашивается. † |
 
 **Тип результата LMX:** `@char`.
@@ -1722,7 +1722,7 @@ char * lmx_ea_strchr ( const char * s , int c )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strchr`](../text.lm2#L1560):**
+**Форма вызова [`lmx_ea_strchr`](../text.lm2#L1552):**
 
 ```lm2
 text\ea_libc\lmx_ea_strchr(input_s input_c)
@@ -1730,7 +1730,7 @@ text\ea_libc\lmx_ea_strchr(input_s input_c)
 
 **Реализация C:** [strchr.c:7 (strchr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrchr.c&lang=ru#line-7)
 
-Источник: [lmx_ea_libc.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L46)
+Источник: [lmx_ea_libc.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-46) · [Адаптер LMX: text.lm2:1545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1545)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1742,7 +1742,7 @@ text\ea_libc\lmx_ea_strchr(input_s input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
+| `s` | `const: @char` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
 | `c` | `int` | Значение символа, первое либо последнее вхождение которого запрашивается. † |
 
 **Тип результата LMX:** `@char`.
@@ -1753,7 +1753,7 @@ char * lmx_ea_strchrnul ( const char * s , int c )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strchrnul`](../text.lm2#L1566):**
+**Форма вызова [`lmx_ea_strchrnul`](../text.lm2#L1558):**
 
 ```lm2
 text\ea_libc\lmx_ea_strchrnul(input_s input_c)
@@ -1761,7 +1761,7 @@ text\ea_libc\lmx_ea_strchrnul(input_s input_c)
 
 **Реализация C:** [strchrnul.c:13 (__strchrnul)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrchrnul.c&lang=ru#line-13)
 
-Источник: [lmx_ea_libc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L47)
+Источник: [lmx_ea_libc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-47) · [Адаптер LMX: text.lm2:1545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1545)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1773,8 +1773,8 @@ text\ea_libc\lmx_ea_strchrnul(input_s input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const_char_ptr` | Одна из двух строк с завершающим нулём, сравниваемых по порядку. † |
-| `b` | `const_char_ptr` | Одна из двух строк с завершающим нулём, сравниваемых по порядку. † |
+| `a` | `const: @char` | Одна из двух строк с завершающим нулём, сравниваемых по порядку. † |
+| `b` | `const: @char` | Одна из двух строк с завершающим нулём, сравниваемых по порядку. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1784,7 +1784,7 @@ int lmx_ea_strcmp ( const char * a , const char * b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_strcmp`](../text.lm2#L1368):**
+**Форма вызова [`lmx_ea_strcmp`](../text.lm2#L1360):**
 
 ```lm2
 text\ea_libc\lmx_ea_strcmp(input_a input_b)
@@ -1792,7 +1792,7 @@ text\ea_libc\lmx_ea_strcmp(input_a input_b)
 
 **Реализация C:** [strcmp.c:12 (strcmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrcmp.c&lang=ru#line-12)
 
-Источник: [lmx_ea_libc.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L43)
+Источник: [lmx_ea_libc.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-43) · [Адаптер LMX: text.lm2:1353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1353)
 
 **По теме:** [DevDocs: strcmp (связанная операция C)](https://devdocs.io/c/string/byte/strcmp) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1804,8 +1804,8 @@ text\ea_libc\lmx_ea_strcmp(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const_char_ptr` | Одна из двух строк с завершающим нулём, сравниваемых по порядку. † |
-| `b` | `const_char_ptr` | Одна из двух строк с завершающим нулём, сравниваемых по порядку. † |
+| `a` | `const: @char` | Одна из двух строк с завершающим нулём, сравниваемых по порядку. † |
+| `b` | `const: @char` | Одна из двух строк с завершающим нулём, сравниваемых по порядку. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1815,7 +1815,7 @@ int lmx_ea_strcoll ( const char * a , const char * b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_strcoll`](../text.lm2#L1374):**
+**Форма вызова [`lmx_ea_strcoll`](../text.lm2#L1366):**
 
 ```lm2
 text\ea_libc\lmx_ea_strcoll(input_a input_b)
@@ -1823,7 +1823,7 @@ text\ea_libc\lmx_ea_strcoll(input_a input_b)
 
 **Реализация C:** [strcoll.c:3 (strcoll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrcoll.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L45)
+Источник: [lmx_ea_libc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-45) · [Адаптер LMX: text.lm2:1353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1353)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1835,8 +1835,8 @@ text\ea_libc\lmx_ea_strcoll(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
-| `reject` | `const_char_ptr` | Набор символов, определяющий отклоняемую либо принимаемую часть просмотра. † |
+| `s` | `const: @char` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
+| `reject` | `const: @char` | Набор символов, определяющий отклоняемую либо принимаемую часть просмотра. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1846,7 +1846,7 @@ size_t lmx_ea_strcspn ( const char * s , const char * reject )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`lmx_ea_strcspn`](../text.lm2#L1418):**
+**Форма вызова [`lmx_ea_strcspn`](../text.lm2#L1410):**
 
 ```lm2
 text\ea_libc\lmx_ea_strcspn(input_s input_reject)
@@ -1854,7 +1854,7 @@ text\ea_libc\lmx_ea_strcspn(input_s input_reject)
 
 **Реализация C:** [strcspn.c:8 (strcspn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrcspn.c&lang=ru#line-8)
 
-Источник: [lmx_ea_libc.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L52)
+Источник: [lmx_ea_libc.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-52) · [Адаптер LMX: text.lm2:1403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1403)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1893,7 +1893,7 @@ MoreSystemsEaOverlapMove:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
+| `s` | `const: @char` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -1903,7 +1903,7 @@ char * lmx_ea_strdup ( const char * s )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strdup`](../text.lm2#L1427):**
+**Форма вызова [`lmx_ea_strdup`](../text.lm2#L1419):**
 
 ```lm2
 text\ea_libc\lmx_ea_strdup(input_s)
@@ -1911,7 +1911,7 @@ text\ea_libc\lmx_ea_strdup(input_s)
 
 **Реализация C:** [strdup.c:42 (strdup)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrdup.c&lang=ru#line-42)
 
-Источник: [lmx_ea_libc.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L56)
+Источник: [lmx_ea_libc.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-56) · [Адаптер LMX: text.lm2:1414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1414)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1923,7 +1923,7 @@ text\ea_libc\lmx_ea_strdup(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
+| `s` | `const: @char` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1933,7 +1933,7 @@ size_t lmx_ea_strlen ( const char * s )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`lmx_ea_strlen`](../text.lm2#L1436):**
+**Форма вызова [`lmx_ea_strlen`](../text.lm2#L1428):**
 
 ```lm2
 text\ea_libc\lmx_ea_strlen(input_s)
@@ -1941,7 +1941,7 @@ text\ea_libc\lmx_ea_strlen(input_s)
 
 **Реализация C:** [strlen.c:77 (strlen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrlen.c&lang=ru#line-77)
 
-Источник: [lmx_ea_libc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L41)
+Источник: [lmx_ea_libc.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-41) · [Адаптер LMX: text.lm2:1423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1423)
 
 **По теме:** [DevDocs: strlen (связанная операция C)](https://devdocs.io/c/string/byte/strlen) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1953,8 +1953,8 @@ text\ea_libc\lmx_ea_strlen(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const_char_ptr` | Одна из двух строк с завершающим нулём, сравниваемых по порядку. † |
-| `b` | `const_char_ptr` | Одна из двух строк с завершающим нулём, сравниваемых по порядку. † |
+| `a` | `const: @char` | Одна из двух строк с завершающим нулём, сравниваемых по порядку. † |
+| `b` | `const: @char` | Одна из двух строк с завершающим нулём, сравниваемых по порядку. † |
 | `n` | `size_t` | Максимальное число сравниваемых байтов символов. † |
 
 **Тип результата LMX:** `int`.
@@ -1965,7 +1965,7 @@ int lmx_ea_strncmp ( const char * a , const char * b , size_t n )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_strncmp`](../text.lm2#L1535):**
+**Форма вызова [`lmx_ea_strncmp`](../text.lm2#L1527):**
 
 ```lm2
 text\ea_libc\lmx_ea_strncmp(input_a input_b input_n)
@@ -1973,7 +1973,7 @@ text\ea_libc\lmx_ea_strncmp(input_a input_b input_n)
 
 **Реализация C:** [strncmp.c:12 (strncmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrncmp.c&lang=ru#line-12)
 
-Источник: [lmx_ea_libc.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L44)
+Источник: [lmx_ea_libc.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-44) · [Адаптер LMX: text.lm2:1518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1518)
 
 **По теме:** [DevDocs: strncmp (связанная операция C)](https://devdocs.io/c/string/byte/strncmp) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -1985,7 +1985,7 @@ text\ea_libc\lmx_ea_strncmp(input_a input_b input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
+| `s` | `const: @char` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
 | `n` | `size_t` | Максимальное число копируемых исходных байтов перед добавлением завершающего нуля. † |
 
 **Тип результата LMX:** `@char`.
@@ -1996,7 +1996,7 @@ char * lmx_ea_strndup ( const char * s , size_t n )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strndup`](../text.lm2#L1622):**
+**Форма вызова [`lmx_ea_strndup`](../text.lm2#L1614):**
 
 ```lm2
 text\ea_libc\lmx_ea_strndup(input_s input_n)
@@ -2004,7 +2004,7 @@ text\ea_libc\lmx_ea_strndup(input_s input_n)
 
 **Реализация C:** [strndup.c:41 (strndup)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrndup.c&lang=ru#line-41)
 
-Источник: [lmx_ea_libc.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L57)
+Источник: [lmx_ea_libc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-57) · [Адаптер LMX: text.lm2:1607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1607)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2016,7 +2016,7 @@ text\ea_libc\lmx_ea_strndup(input_s input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
+| `s` | `const: @char` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
 | `max_n` | `size_t` | Максимальное число просматриваемых байтов при измерении длины строки. † |
 
 **Тип результата LMX:** `size_t`.
@@ -2027,7 +2027,7 @@ size_t lmx_ea_strnlen ( const char * s , size_t max_n )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`lmx_ea_strnlen`](../text.lm2#L1611):**
+**Форма вызова [`lmx_ea_strnlen`](../text.lm2#L1603):**
 
 ```lm2
 text\ea_libc\lmx_ea_strnlen(input_s input_max_n)
@@ -2035,7 +2035,7 @@ text\ea_libc\lmx_ea_strnlen(input_s input_max_n)
 
 **Реализация C:** [strnlen.c:21 (strnlen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrnlen.c&lang=ru#line-21)
 
-Источник: [lmx_ea_libc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L42)
+Источник: [lmx_ea_libc.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-42) · [Адаптер LMX: text.lm2:1596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1596)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2047,8 +2047,8 @@ text\ea_libc\lmx_ea_strnlen(input_s input_max_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
-| `needle` | `const_char_ptr` | Подстрока с завершающим нулём, искомая во входной строке. † |
+| `s` | `const: @char` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
+| `needle` | `const: @char` | Подстрока с завершающим нулём, искомая во входной строке. † |
 | `n` | `size_t` | Максимальное число входных байтов для поиска подстроки. † |
 
 **Тип результата LMX:** `@char`.
@@ -2059,7 +2059,7 @@ char * lmx_ea_strnstr ( const char * s , const char * needle , size_t n )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strnstr`](../text.lm2#L1548):**
+**Форма вызова [`lmx_ea_strnstr`](../text.lm2#L1540):**
 
 ```lm2
 text\ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
@@ -2067,7 +2067,7 @@ text\ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
 
 **Реализация C:** [strnstr.c:48 (strnstr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrnstr.c&lang=ru#line-48)
 
-Источник: [lmx_ea_libc.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L50)
+Источник: [lmx_ea_libc.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-50) · [Адаптер LMX: text.lm2:1531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1531)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2079,8 +2079,8 @@ text\ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
-| `accept` | `const_char_ptr` | Набор символов, определяющий отклоняемую либо принимаемую часть просмотра. † |
+| `s` | `const: @char` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
+| `accept` | `const: @char` | Набор символов, определяющий отклоняемую либо принимаемую часть просмотра. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2090,7 +2090,7 @@ char * lmx_ea_strpbrk ( const char * s , const char * accept )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strpbrk`](../text.lm2#L1385):**
+**Форма вызова [`lmx_ea_strpbrk`](../text.lm2#L1377):**
 
 ```lm2
 text\ea_libc\lmx_ea_strpbrk(input_s input_accept)
@@ -2098,7 +2098,7 @@ text\ea_libc\lmx_ea_strpbrk(input_s input_accept)
 
 **Реализация C:** [strpbrk.c:3 (strpbrk)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrpbrk.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L53)
+Источник: [lmx_ea_libc.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-53) · [Адаптер LMX: text.lm2:1370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1370)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2110,7 +2110,7 @@ text\ea_libc\lmx_ea_strpbrk(input_s input_accept)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
+| `s` | `const: @char` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
 | `c` | `int` | Значение символа, первое либо последнее вхождение которого запрашивается. † |
 
 **Тип результата LMX:** `@char`.
@@ -2121,7 +2121,7 @@ char * lmx_ea_strrchr ( const char * s , int c )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strrchr`](../text.lm2#L1572):**
+**Форма вызова [`lmx_ea_strrchr`](../text.lm2#L1564):**
 
 ```lm2
 text\ea_libc\lmx_ea_strrchr(input_s input_c)
@@ -2129,7 +2129,7 @@ text\ea_libc\lmx_ea_strrchr(input_s input_c)
 
 **Реализация C:** [strrchr.c:7 (strrchr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrrchr.c&lang=ru#line-7)
 
-Источник: [lmx_ea_libc.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L48)
+Источник: [lmx_ea_libc.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-48) · [Адаптер LMX: text.lm2:1545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1545)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2141,8 +2141,8 @@ text\ea_libc\lmx_ea_strrchr(input_s input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
-| `accept` | `const_char_ptr` | Набор символов, определяющий отклоняемую либо принимаемую часть просмотра. † |
+| `s` | `const: @char` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
+| `accept` | `const: @char` | Набор символов, определяющий отклоняемую либо принимаемую часть просмотра. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2152,7 +2152,7 @@ size_t lmx_ea_strspn ( const char * s , const char * accept )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`lmx_ea_strspn`](../text.lm2#L1396):**
+**Форма вызова [`lmx_ea_strspn`](../text.lm2#L1388):**
 
 ```lm2
 text\ea_libc\lmx_ea_strspn(input_s input_accept)
@@ -2160,7 +2160,7 @@ text\ea_libc\lmx_ea_strspn(input_s input_accept)
 
 **Реализация C:** [strspn.c:7 (strspn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrspn.c&lang=ru#line-7)
 
-Источник: [lmx_ea_libc.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L51)
+Источник: [lmx_ea_libc.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-51) · [Адаптер LMX: text.lm2:1381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1381)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2172,8 +2172,8 @@ text\ea_libc\lmx_ea_strspn(input_s input_accept)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
-| `needle` | `const_char_ptr` | Подстрока с завершающим нулём, искомая во входной строке. † |
+| `s` | `const: @char` | Исходный текст с завершающим нулём для просмотра, поиска либо копирования. † |
+| `needle` | `const: @char` | Подстрока с завершающим нулём, искомая во входной строке. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2183,7 +2183,7 @@ char * lmx_ea_strstr ( const char * s , const char * needle )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strstr`](../text.lm2#L1407):**
+**Форма вызова [`lmx_ea_strstr`](../text.lm2#L1399):**
 
 ```lm2
 text\ea_libc\lmx_ea_strstr(input_s input_needle)
@@ -2191,7 +2191,7 @@ text\ea_libc\lmx_ea_strstr(input_s input_needle)
 
 **Реализация C:** [strstr.c:38 (strstr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrstr.c&lang=ru#line-38)
 
-Источник: [lmx_ea_libc.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L49)
+Источник: [lmx_ea_libc.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-49) · [Адаптер LMX: text.lm2:1392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1392)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2204,7 +2204,7 @@ text\ea_libc\lmx_ea_strstr(input_s input_needle)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `@char` | Изменяемый текст для выделения токенов либо ноль для продолжения прежнего просмотра. † |
-| `delimiters` | `const_char_ptr` | Набор символов-разделителей токенов. † |
+| `delimiters` | `const: @char` | Набор символов-разделителей токенов. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2214,7 +2214,7 @@ char * lmx_ea_strtok ( char * s , const char * delimiters )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strtok`](../text.lm2#L1634):**
+**Форма вызова [`lmx_ea_strtok`](../text.lm2#L1626):**
 
 ```lm2
 text\ea_libc\lmx_ea_strtok(input_s input_delimiters)
@@ -2222,7 +2222,7 @@ text\ea_libc\lmx_ea_strtok(input_s input_delimiters)
 
 **Реализация C:** [strtok.c:103 (strtok)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrtok.c&lang=ru#line-103)
 
-Источник: [lmx_ea_libc.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L54)
+Источник: [lmx_ea_libc.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-54) · [Адаптер LMX: text.lm2:1619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1619)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2235,7 +2235,7 @@ text\ea_libc\lmx_ea_strtok(input_s input_delimiters)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `@char` | Изменяемый текст для выделения токенов либо ноль для продолжения прежнего просмотра. † |
-| `delimiters` | `const_char_ptr` | Набор символов-разделителей токенов. † |
+| `delimiters` | `const: @char` | Набор символов-разделителей токенов. † |
 | `state` | `@@char` | Входная и выходная позиция просмотра, сохраняемая между вызовами выделения токенов. † |
 
 **Тип результата LMX:** `@char`.
@@ -2246,7 +2246,7 @@ char * lmx_ea_strtok_r ( char * s , const char * delimiters , char * * state )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strtok_r`](../text.lm2#L1648):**
+**Форма вызова [`lmx_ea_strtok_r`](../text.lm2#L1640):**
 
 ```lm2
 text\ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
@@ -2254,7 +2254,7 @@ text\ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
 
 **Реализация C:** [strtok.c:43 (__strtok_r)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrtok.c&lang=ru#line-43)
 
-Источник: [lmx_ea_libc.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L55)
+Источник: [lmx_ea_libc.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-55) · [Адаптер LMX: text.lm2:1631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1631)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2266,7 +2266,7 @@ text\ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | Текстовое представление целого для разбора. † |
+| `s` | `const: @char` | Текстовое представление целого для разбора. † |
 | `end` | `@@char` | Принимает указатель на первый символ, не использованный при разборе числа. † |
 | `base` | `int` | Основание системы счисления от 2 до 36 либо ноль для автоматического определения по префиксу. † |
 
@@ -2278,7 +2278,7 @@ long long lmx_ea_strtoll ( const char * s , char * * end , int base )
 
 **Нативный результат:** `long long`.
 
-**Форма вызова [`lmx_ea_strtoll`](../text.lm2#L1586):**
+**Форма вызова [`lmx_ea_strtoll`](../text.lm2#L1578):**
 
 ```lm2
 text\ea_libc\lmx_ea_strtoll(input_s input_end input_base)
@@ -2286,7 +2286,7 @@ text\ea_libc\lmx_ea_strtoll(input_s input_end input_base)
 
 **Реализация C:** [strtoll.c:43 (strtoll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fstrtoll.c&lang=ru#line-43)
 
-Источник: [lmx_ea_libc.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L72)
+Источник: [lmx_ea_libc.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-72) · [Адаптер LMX: text.lm2:1569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1569)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2298,7 +2298,7 @@ text\ea_libc\lmx_ea_strtoll(input_s input_end input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const_char_ptr` | Текстовое представление целого для разбора. † |
+| `s` | `const: @char` | Текстовое представление целого для разбора. † |
 | `end` | `@@char` | Принимает указатель на первый символ, не использованный при разборе числа. † |
 | `base` | `int` | Основание системы счисления от 2 до 36 либо ноль для автоматического определения по префиксу. † |
 
@@ -2310,7 +2310,7 @@ unsigned long long lmx_ea_strtoull ( const char * s , char * * end , int base )
 
 **Нативный результат:** `unsigned long long`.
 
-**Форма вызова [`lmx_ea_strtoull`](../text.lm2#L1599):**
+**Форма вызова [`lmx_ea_strtoull`](../text.lm2#L1591):**
 
 ```lm2
 text\ea_libc\lmx_ea_strtoull(input_s input_end input_base)
@@ -2318,7 +2318,7 @@ text\ea_libc\lmx_ea_strtoull(input_s input_end input_base)
 
 **Реализация C:** [strtoull.c:44 (strtoull)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fstrtoull.c&lang=ru#line-44)
 
-Источник: [lmx_ea_libc.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L73)
+Источник: [lmx_ea_libc.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-73) · [Адаптер LMX: text.lm2:1582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1582)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2340,7 +2340,7 @@ int lmx_ea_toascii ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_toascii`](../text.lm2#L1511):**
+**Форма вызова [`lmx_ea_toascii`](../text.lm2#L1503):**
 
 ```lm2
 text\ea_libc\lmx_ea_toascii(input_ch)
@@ -2348,7 +2348,7 @@ text\ea_libc\lmx_ea_toascii(input_ch)
 
 **Реализация C:** [toascii.c:5 (toascii)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Ftoascii.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L31)
+Источник: [lmx_ea_libc.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-31) · [Адаптер LMX: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1433)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2370,7 +2370,7 @@ int lmx_ea_tolower ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_tolower`](../text.lm2#L1516):**
+**Форма вызова [`lmx_ea_tolower`](../text.lm2#L1508):**
 
 ```lm2
 text\ea_libc\lmx_ea_tolower(input_ch)
@@ -2378,7 +2378,7 @@ text\ea_libc\lmx_ea_tolower(input_ch)
 
 **Реализация C:** [tolower.c:5 (tolower)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Ftolower.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L32)
+Источник: [lmx_ea_libc.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-32) · [Адаптер LMX: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1433)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2400,7 +2400,7 @@ int lmx_ea_toupper ( int ch )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_toupper`](../text.lm2#L1521):**
+**Форма вызова [`lmx_ea_toupper`](../text.lm2#L1513):**
 
 ```lm2
 text\ea_libc\lmx_ea_toupper(input_ch)
@@ -2408,7 +2408,7 @@ text\ea_libc\lmx_ea_toupper(input_ch)
 
 **Реализация C:** [toupper.c:5 (toupper)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fctype%2Ftoupper.c&lang=ru#line-5)
 
-Источник: [lmx_ea_libc.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L33)
+Источник: [lmx_ea_libc.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-33) · [Адаптер LMX: text.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1433)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2430,7 +2430,7 @@ lmx_ea_wint_t lmx_ea_towlower ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `lmx_ea_wint_t`.
 
-**Форма вызова [`lmx_ea_towlower`](../text.lm2#L9826):**
+**Форма вызова [`lmx_ea_towlower`](../text.lm2#L9744):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_towlower(input_codepoint)
@@ -2438,7 +2438,7 @@ text\unicode\ea_libc\lmx_ea_towlower(input_codepoint)
 
 **Реализация C:** [towlower.c:4 (towlower)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Ftowlower.c&lang=ru#line-4)
 
-Источник: [lmx_ea_libc.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L94)
+Источник: [lmx_ea_libc.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-94) · [Адаптер LMX: text.lm2:9738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9738)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2460,7 +2460,7 @@ lmx_ea_wint_t lmx_ea_towupper ( lmx_ea_wint_t codepoint )
 
 **Нативный результат:** `lmx_ea_wint_t`.
 
-**Форма вызова [`lmx_ea_towupper`](../text.lm2#L9831):**
+**Форма вызова [`lmx_ea_towupper`](../text.lm2#L9750):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_towupper(input_codepoint)
@@ -2468,7 +2468,7 @@ text\unicode\ea_libc\lmx_ea_towupper(input_codepoint)
 
 **Реализация C:** [towupper.c:4 (towupper)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Ftowupper.c&lang=ru#line-4)
 
-Источник: [lmx_ea_libc.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L95)
+Источник: [lmx_ea_libc.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-95) · [Адаптер LMX: text.lm2:9738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9738)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2480,7 +2480,7 @@ text\unicode\ea_libc\lmx_ea_towupper(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `@const_lmx_ea_wchar_t` | Текст из широких символов, ширина отображения которого измеряется. † |
+| `text` | `const: @lmx_ea_wchar_t` | Текст из широких символов, ширина отображения которого измеряется. † |
 | `count` | `size_t` | Максимальное число просматриваемых элементов широких символов. † |
 
 **Тип результата LMX:** `int`.
@@ -2491,7 +2491,7 @@ int lmx_ea_wcswidth ( const lmx_ea_wchar_t * text , size_t count )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_wcswidth`](../text.lm2#L9907):**
+**Форма вызова [`lmx_ea_wcswidth`](../text.lm2#L9838):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
@@ -2499,7 +2499,7 @@ text\unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
 
 **Реализация C:** [wcswidth.c:3 (wcswidth)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fwcswidth.c&lang=ru#line-3)
 
-Источник: [lmx_ea_libc.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L97)
+Источник: [lmx_ea_libc.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-97) · [Адаптер LMX: text.lm2:9831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9831)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
 
@@ -2521,7 +2521,7 @@ int lmx_ea_wcwidth ( lmx_ea_wchar_t codepoint )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_wcwidth`](../text.lm2#L9806):**
+**Форма вызова [`lmx_ea_wcwidth`](../text.lm2#L9723):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)
@@ -2529,6 +2529,6 @@ text\unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)
 
 **Реализация C:** [wcwidth.c:14 (wcwidth)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fwcwidth.c&lang=ru#line-14)
 
-Источник: [lmx_ea_libc.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L96)
+Источник: [lmx_ea_libc.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-96) · [Адаптер LMX: text.lm2:9717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9717)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)

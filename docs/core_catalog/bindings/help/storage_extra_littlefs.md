@@ -9,7 +9,7 @@ Start the littlefs CRC with all 32 bits set. Process the nine ASCII bytes `12345
 
 ```lm2
 CrcState:
-    const_void_ptr: bytes
+    const: @: bytes
     return: uint32_t
     run:
         uint32_t: initial 0xFFFFFFFF
@@ -57,17 +57,17 @@ static inline uint32_t lfs_aligndown ( uint32_t a , uint32_t alignment )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`lfs_aligndown`](../fs.lm2#L3183):**
+**Call shape [`lfs_aligndown`](../fs.lm2#L3138):**
 
 ```lm2
 fs\littlefs\lfs_aligndown(input_a input_alignment)
 ```
 
-**Implementation in header:** [lfs_util.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-135)
+**Implementation in header:** [lfs_util.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-135) · [LMX adapter: fs.lm2:3130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3130)
 
-Source: [lfs_util.h:134](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L134) · [lfs_util.h:135](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L135) · [lfs_util.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h#L134)
+Source: [lfs_util.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-134) · [LMX adapter: fs.lm2:3130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3130) · [lfs_util.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-135) · [LMX adapter: fs.lm2:3130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3130) · [lfs_util.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-134) · [LMX adapter: fs.lm2:3130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3130)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_aligndown](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L135)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:135 (littlefs: lfs_aligndown)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-135) · [LMX adapter: fs.lm2:3130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3130)
 
 
 <a id="method-capi_736ce293ff8efd3e"></a>
@@ -88,17 +88,17 @@ static inline uint32_t lfs_alignup ( uint32_t a , uint32_t alignment )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`lfs_alignup`](../fs.lm2#L3189):**
+**Call shape [`lfs_alignup`](../fs.lm2#L3144):**
 
 ```lm2
 fs\littlefs\lfs_alignup(input_a input_alignment)
 ```
 
-**Implementation in header:** [lfs_util.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-139)
+**Implementation in header:** [lfs_util.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-139) · [LMX adapter: fs.lm2:3130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3130)
 
-Source: [lfs_util.h:139](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L139)
+Source: [lfs_util.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-139) · [LMX adapter: fs.lm2:3130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3130)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_alignup](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L139)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:139 (littlefs: lfs_alignup)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-139) · [LMX adapter: fs.lm2:3130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3130)
 
 
 <a id="method-capi_f288d7d026fe4d39"></a>
@@ -111,7 +111,7 @@ Software CRC implementation with small lookup table
 | Name | LMX type | Meaning |
 |---|---|---|
 | `crc` | `uint32_t` | Current CRC accumulator to update with the supplied bytes. † |
-| `buffer` | `const_void_ptr` | Source bytes to write or include in the checksum. † |
+| `buffer` | `const: @` | Source bytes to write or include in the checksum. † |
 | `size` | `size_t` | Number of bytes to transfer, or destination capacity for a read. † |
 
 **LMX result type:** `uint32_t`.
@@ -122,7 +122,7 @@ uint32_t lfs_crc ( uint32_t crc , const void * buffer , size_t size )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`lfs_crc`](../fs.lm2#L3052):**
+**Call shape [`lfs_crc`](../fs.lm2#L2987):**
 
 ```lm2
 fs\littlefs\lfs_crc(input_crc input_buffer input_size)
@@ -130,11 +130,11 @@ fs\littlefs\lfs_crc(input_crc input_buffer input_size)
 
 **C implementation:** [lfs_util.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.c&lang=en#line-17)
 
-**Implementation in header:** [lfs_util.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-234)
+**Implementation in header:** [lfs_util.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-234) · [LMX adapter: fs.lm2:2977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2977)
 
-Source: [lfs_util.c:16](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.c#L16) · [lfs_util.h:238](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L238) · [lfs_util.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs_util.c#L16)
+Source: [lfs_util.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.c&lang=en#line-16) · [lfs_util.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-238) · [LMX adapter: fs.lm2:2977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2977) · [lfs_util.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.c&lang=en#line-16)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_crc](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L238)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:238 (littlefs: lfs_crc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-238) · [LMX adapter: fs.lm2:2977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2977)
 
 
 <a id="method-capi_2d0092af553b87ec"></a>
@@ -156,17 +156,17 @@ static inline uint32_t lfs_ctz ( uint32_t a )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`lfs_ctz`](../fs.lm2#L3137):**
+**Call shape [`lfs_ctz`](../fs.lm2#L3092):**
 
 ```lm2
 fs\littlefs\lfs_ctz(input_a)
 ```
 
-**Implementation in header:** [lfs_util.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-161)
+**Implementation in header:** [lfs_util.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-161) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086)
 
-Source: [lfs_util.h:159](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L159) · [lfs_util.h:161](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L161) · [lfs_util.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h#L159)
+Source: [lfs_util.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-159) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086) · [lfs_util.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-161) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086) · [lfs_util.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-159) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_ctz](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L161)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:161 (littlefs: lfs_ctz)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-161) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086)
 
 
 <a id="method-capi_888448bad9b79919"></a>
@@ -189,7 +189,7 @@ int lfs_dir_close ( lfs_t * lfs , lfs_dir_t * dir )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_dir_close`](../fs.lm2#L2812):**
+**Call shape [`lfs_dir_close`](../fs.lm2#L2746):**
 
 ```lm2
 fs\littlefs\lfs_dir_close(input_lfs input_dir)
@@ -205,9 +205,9 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6365)
 
-Source: [lfs.h:676](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L676) · [lfs.h:680](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L680)
+Source: [lfs.h:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-676) · [LMX adapter: fs.lm2:2738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2738) · [lfs.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-680) · [LMX adapter: fs.lm2:2738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2738)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_dir_close](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L680)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:680 (littlefs: lfs_dir_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-680) · [LMX adapter: fs.lm2:2738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2738)
 
 
 <a id="method-capi_d228af52ecc9100b"></a>
@@ -221,7 +221,7 @@ Open a directory
 |---|---|---|
 | `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
 | `dir` | `@lfs_dir_t` | LittleFS directory iterator. † |
-| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `path` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `int`.
 
@@ -231,7 +231,7 @@ int lfs_dir_open ( lfs_t * lfs , lfs_dir_t * dir , const char * path )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_dir_open`](../fs.lm2#L2846):**
+**Call shape [`lfs_dir_open`](../fs.lm2#L2780):**
 
 ```lm2
 fs\littlefs\lfs_dir_open(input_lfs input_dir input_path)
@@ -247,9 +247,9 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6350)
 
-Source: [lfs.h:670](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L670) · [lfs.h:674](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L674)
+Source: [lfs.h:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-670) · [LMX adapter: fs.lm2:2770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2770) · [lfs.h:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-674) · [LMX adapter: fs.lm2:2770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2770)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_dir_open](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L674)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:674 (littlefs: lfs_dir_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-674) · [LMX adapter: fs.lm2:2770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2770)
 
 
 <a id="method-capi_45e9f601871c8e69"></a>
@@ -273,7 +273,7 @@ int lfs_dir_read ( lfs_t * lfs , lfs_dir_t * dir , struct lfs_info * info )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_dir_read`](../fs.lm2#L2876):**
+**Call shape [`lfs_dir_read`](../fs.lm2#L2810):**
 
 ```lm2
 fs\littlefs\lfs_dir_read(input_lfs input_dir input_info)
@@ -290,9 +290,9 @@ or a negative error code on failure.
 
 **C implementation:** [lfs.c:6379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6379)
 
-Source: [lfs.h:682](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L682) · [lfs.h:687](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L687) · [lfs.h:682](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs.h#L682)
+Source: [lfs.h:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-682) · [LMX adapter: fs.lm2:2800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2800) · [lfs.h:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-687) · [LMX adapter: fs.lm2:2800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2800) · [lfs.h:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-682) · [LMX adapter: fs.lm2:2800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2800)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_dir_read](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L687)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:687 (littlefs: lfs_dir_read)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-687) · [LMX adapter: fs.lm2:2800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2800)
 
 
 <a id="method-capi_6ee038a45fe40691"></a>
@@ -315,7 +315,7 @@ int lfs_dir_rewind ( lfs_t * lfs , lfs_dir_t * dir )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_dir_rewind`](../fs.lm2#L2819):**
+**Call shape [`lfs_dir_rewind`](../fs.lm2#L2753):**
 
 ```lm2
 fs\littlefs\lfs_dir_rewind(input_lfs input_dir)
@@ -330,9 +330,9 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6423)
 
-Source: [lfs.h:705](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L705) · [lfs.h:708](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L708)
+Source: [lfs.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-705) · [LMX adapter: fs.lm2:2738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2738) · [lfs.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-708) · [LMX adapter: fs.lm2:2738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2738)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_dir_rewind](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L708)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:708 (littlefs: lfs_dir_rewind)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-708) · [LMX adapter: fs.lm2:2738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2738)
 
 
 <a id="method-capi_83d833cf91e17ead"></a>
@@ -356,7 +356,7 @@ int lfs_dir_seek ( lfs_t * lfs , lfs_dir_t * dir , lfs_off_t off )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_dir_seek`](../fs.lm2#L2861):**
+**Call shape [`lfs_dir_seek`](../fs.lm2#L2795):**
 
 ```lm2
 fs\littlefs\lfs_dir_seek(input_lfs input_dir input_off)
@@ -374,9 +374,9 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6394)
 
-Source: [lfs.h:689](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L689) · [lfs.h:695](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L695) · [lfs.h:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs.h#L689)
+Source: [lfs.h:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-689) · [LMX adapter: fs.lm2:2785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2785) · [lfs.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-695) · [LMX adapter: fs.lm2:2785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2785) · [lfs.h:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-689) · [LMX adapter: fs.lm2:2785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2785)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_dir_seek](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L695)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:695 (littlefs: lfs_dir_seek)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-695) · [LMX adapter: fs.lm2:2785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2785)
 
 
 <a id="method-capi_da313469df66e007"></a>
@@ -399,7 +399,7 @@ lfs_soff_t lfs_dir_tell ( lfs_t * lfs , lfs_dir_t * dir )
 
 **Native result:** `lfs_soff_t`.
 
-**Call shape [`lfs_dir_tell`](../fs.lm2#L2831):**
+**Call shape [`lfs_dir_tell`](../fs.lm2#L2765):**
 
 ```lm2
 fs\littlefs\lfs_dir_tell(input_lfs input_dir)
@@ -417,9 +417,9 @@ Returns the position of the directory, or a negative error code on failure.
 
 **C implementation:** [lfs.c:6409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6409)
 
-Source: [lfs.h:697](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L697) · [lfs.h:703](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L703)
+Source: [lfs.h:697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-697) · [LMX adapter: fs.lm2:2757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2757) · [lfs.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-703) · [LMX adapter: fs.lm2:2757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2757)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_dir_tell](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L703)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:703 (littlefs: lfs_dir_tell)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-703) · [LMX adapter: fs.lm2:2757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2757)
 
 
 <a id="method-capi_fac298f7bfa02e40"></a>
@@ -442,7 +442,7 @@ int lfs_file_close ( lfs_t * lfs , lfs_file_t * file )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_file_close`](../fs.lm2#L2889):**
+**Call shape [`lfs_file_close`](../fs.lm2#L2823):**
 
 ```lm2
 fs\littlefs\lfs_file_close(input_lfs input_file)
@@ -460,9 +460,9 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6187)
 
-Source: [lfs.h:596](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L596) · [lfs.h:602](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L602)
+Source: [lfs.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-596) · [LMX adapter: fs.lm2:2815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2815) · [lfs.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-602) · [LMX adapter: fs.lm2:2815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2815)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_close](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L602)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:602 (littlefs: lfs_file_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-602) · [LMX adapter: fs.lm2:2815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2815)
 
 
 <a id="method-capi_690940a9fd865800"></a>
@@ -476,7 +476,7 @@ Open a file
 |---|---|---|
 | `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
 | `file` | `@lfs_file_t` | LittleFS file handle and its current position. † |
-| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `path` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 | `flags` | `int` | File-open mode flags selecting read/write access and creation, truncation or append behaviour. † |
 
 **LMX result type:** `int`.
@@ -487,7 +487,7 @@ int lfs_file_open ( lfs_t * lfs , lfs_file_t * file , const char * path , int fl
 
 **Native result:** `int`.
 
-**Call shape [`lfs_file_open`](../fs.lm2#L2939):**
+**Call shape [`lfs_file_open`](../fs.lm2#L2873):**
 
 ```lm2
 fs\littlefs\lfs_file_open(input_lfs input_file input_path input_flags)
@@ -505,9 +505,9 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6150)
 
-Source: [lfs.h:569](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L569) · [lfs.h:575](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L575) · [lfs.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs.h#L569)
+Source: [lfs.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-569) · [LMX adapter: fs.lm2:2861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2861) · [lfs.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-575) · [LMX adapter: fs.lm2:2861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2861) · [lfs.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-569) · [LMX adapter: fs.lm2:2861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2861)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_open](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L575)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:575 (littlefs: lfs_file_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-575) · [LMX adapter: fs.lm2:2861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2861)
 
 
 <a id="method-capi_6e8b268b535e49a0"></a>
@@ -521,9 +521,9 @@ Open a file with extra configuration
 |---|---|---|
 | `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
 | `file` | `@lfs_file_t` | LittleFS file handle and its current position. † |
-| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `path` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 | `flags` | `int` | File-open mode flags selecting read/write access and creation, truncation or append behaviour. † |
-| `config` | `@const_struct_lfs_file_config` | Per-file configuration containing its cache buffer and custom attributes. † |
+| `config` | `const: @struct_lfs_file_config` | Per-file configuration containing its cache buffer and custom attributes. † |
 
 **LMX result type:** `int`.
 
@@ -533,7 +533,7 @@ int lfs_file_opencfg ( lfs_t * lfs , lfs_file_t * file , const char * path , int
 
 **Native result:** `int`.
 
-**Call shape [`lfs_file_opencfg`](../fs.lm2#L2958):**
+**Call shape [`lfs_file_opencfg`](../fs.lm2#L2893):**
 
 ```lm2
 fs\littlefs\lfs_file_opencfg(input_lfs input_file input_path input_flags input_config)
@@ -555,9 +555,9 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6167)
 
-Source: [lfs.h:582](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L582) · [lfs.h:592](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L592) · [lfs.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs.h#L582)
+Source: [lfs.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-582) · [LMX adapter: fs.lm2:2878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2878) · [lfs.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-592) · [LMX adapter: fs.lm2:2878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2878) · [lfs.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-582) · [LMX adapter: fs.lm2:2878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2878)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_opencfg](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L592)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:592 (littlefs: lfs_file_opencfg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-592) · [LMX adapter: fs.lm2:2878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2878)
 
 
 <a id="method-capi_10fd33f8982a93bb"></a>
@@ -582,7 +582,7 @@ lfs_ssize_t lfs_file_read ( lfs_t * lfs , lfs_file_t * file , void * buffer , lf
 
 **Native result:** `lfs_ssize_t`.
 
-**Call shape [`lfs_file_read`](../fs.lm2#L3024):**
+**Call shape [`lfs_file_read`](../fs.lm2#L2959):**
 
 ```lm2
 fs\littlefs\lfs_file_read(input_lfs input_file input_buffer input_size)
@@ -598,9 +598,9 @@ Returns the number of bytes read, or a negative error code on failure.
 
 **C implementation:** [lfs.c:6219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6219)
 
-Source: [lfs.h:610](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L610) · [lfs.h:614](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L614) · [lfs.h:610](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs.h#L610)
+Source: [lfs.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-610) · [LMX adapter: fs.lm2:2947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2947) · [lfs.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-614) · [LMX adapter: fs.lm2:2947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2947) · [lfs.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-610) · [LMX adapter: fs.lm2:2947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2947)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_read](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L614)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:614 (littlefs: lfs_file_read)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-614) · [LMX adapter: fs.lm2:2947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2947)
 
 
 <a id="method-capi_1ce652a11d5ec996"></a>
@@ -623,7 +623,7 @@ int lfs_file_rewind ( lfs_t * lfs , lfs_file_t * file )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_file_rewind`](../fs.lm2#L2896):**
+**Call shape [`lfs_file_rewind`](../fs.lm2#L2830):**
 
 ```lm2
 fs\littlefs\lfs_file_rewind(input_lfs input_file)
@@ -639,9 +639,9 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6305)
 
-Source: [lfs.h:648](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L648) · [lfs.h:652](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L652)
+Source: [lfs.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-648) · [LMX adapter: fs.lm2:2815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2815) · [lfs.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-652) · [LMX adapter: fs.lm2:2815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2815)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_rewind](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L652)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:652 (littlefs: lfs_file_rewind)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-652) · [LMX adapter: fs.lm2:2815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2815)
 
 
 <a id="method-capi_fd0262a1d612a677"></a>
@@ -666,7 +666,7 @@ lfs_soff_t lfs_file_seek ( lfs_t * lfs , lfs_file_t * file , lfs_soff_t off , in
 
 **Native result:** `lfs_soff_t`.
 
-**Call shape [`lfs_file_seek`](../fs.lm2#L3007):**
+**Call shape [`lfs_file_seek`](../fs.lm2#L2942):**
 
 ```lm2
 fs\littlefs\lfs_file_seek(input_lfs input_file input_off input_whence)
@@ -682,9 +682,9 @@ Returns the new position of the file, or a negative error code on failure.
 
 **C implementation:** [lfs.c:6255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6255)
 
-Source: [lfs.h:628](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L628) · [lfs.h:632](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L632) · [lfs.h:628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs.h#L628)
+Source: [lfs.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-628) · [LMX adapter: fs.lm2:2930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2930) · [lfs.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-632) · [LMX adapter: fs.lm2:2930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2930) · [lfs.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-628) · [LMX adapter: fs.lm2:2930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2930)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_seek](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L632)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:632 (littlefs: lfs_file_seek)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-632) · [LMX adapter: fs.lm2:2930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2930)
 
 
 <a id="method-capi_184f71b945ba3346"></a>
@@ -707,7 +707,7 @@ lfs_soff_t lfs_file_size ( lfs_t * lfs , lfs_file_t * file )
 
 **Native result:** `lfs_soff_t`.
 
-**Call shape [`lfs_file_size`](../fs.lm2#L2915):**
+**Call shape [`lfs_file_size`](../fs.lm2#L2849):**
 
 ```lm2
 fs\littlefs\lfs_file_size(input_lfs input_file)
@@ -723,9 +723,9 @@ Returns the size of the file, or a negative error code on failure.
 
 **C implementation:** [lfs.c:6319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6319)
 
-Source: [lfs.h:654](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L654) · [lfs.h:658](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L658)
+Source: [lfs.h:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-654) · [LMX adapter: fs.lm2:2841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2841) · [lfs.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-658) · [LMX adapter: fs.lm2:2841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2841)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_size](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L658)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:658 (littlefs: lfs_file_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-658) · [LMX adapter: fs.lm2:2841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2841)
 
 
 <a id="method-capi_fbd86351756b9f08"></a>
@@ -748,7 +748,7 @@ int lfs_file_sync ( lfs_t * lfs , lfs_file_t * file )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_file_sync`](../fs.lm2#L2903):**
+**Call shape [`lfs_file_sync`](../fs.lm2#L2837):**
 
 ```lm2
 fs\littlefs\lfs_file_sync(input_lfs input_file)
@@ -764,9 +764,9 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6203)
 
-Source: [lfs.h:604](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L604) · [lfs.h:608](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L608)
+Source: [lfs.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-604) · [LMX adapter: fs.lm2:2815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2815) · [lfs.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-608) · [LMX adapter: fs.lm2:2815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2815)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_sync](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L608)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:608 (littlefs: lfs_file_sync)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-608) · [LMX adapter: fs.lm2:2815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2815)
 
 
 <a id="method-capi_695b3e309f358952"></a>
@@ -789,7 +789,7 @@ lfs_soff_t lfs_file_tell ( lfs_t * lfs , lfs_file_t * file )
 
 **Native result:** `lfs_soff_t`.
 
-**Call shape [`lfs_file_tell`](../fs.lm2#L2922):**
+**Call shape [`lfs_file_tell`](../fs.lm2#L2856):**
 
 ```lm2
 fs\littlefs\lfs_file_tell(input_lfs input_file)
@@ -805,9 +805,9 @@ Returns the position of the file, or a negative error code on failure.
 
 **C implementation:** [lfs.c:6290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6290)
 
-Source: [lfs.h:642](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L642) · [lfs.h:646](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L646)
+Source: [lfs.h:642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-642) · [LMX adapter: fs.lm2:2841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2841) · [lfs.h:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-646) · [LMX adapter: fs.lm2:2841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2841)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_tell](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L646)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:646 (littlefs: lfs_file_tell)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-646) · [LMX adapter: fs.lm2:2841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2841)
 
 
 <a id="method-capi_aaa6f67f738228e6"></a>
@@ -831,7 +831,7 @@ int lfs_file_truncate ( lfs_t * lfs , lfs_file_t * file , lfs_off_t size )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_file_truncate`](../fs.lm2#L2990):**
+**Call shape [`lfs_file_truncate`](../fs.lm2#L2925):**
 
 ```lm2
 fs\littlefs\lfs_file_truncate(input_lfs input_file input_size)
@@ -846,9 +846,9 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6273)
 
-Source: [lfs.h:636](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L636) · [lfs.h:639](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L639) · [lfs.h:636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs.h#L636)
+Source: [lfs.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-636) · [LMX adapter: fs.lm2:2915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2915) · [lfs.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-639) · [LMX adapter: fs.lm2:2915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2915) · [lfs.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-636) · [LMX adapter: fs.lm2:2915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2915)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_truncate](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L639)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:639 (littlefs: lfs_file_truncate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-639) · [LMX adapter: fs.lm2:2915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2915)
 
 
 <a id="method-capi_9de086690de004a7"></a>
@@ -862,7 +862,7 @@ Write data to file
 |---|---|---|
 | `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
 | `file` | `@lfs_file_t` | LittleFS file handle and its current position. † |
-| `buffer` | `const_void_ptr` | Source bytes to write or include in the checksum. † |
+| `buffer` | `const: @` | Source bytes to write or include in the checksum. † |
 | `size` | `lfs_size_t` | Number of bytes to transfer, or destination capacity for a read. † |
 
 **LMX result type:** `lfs_ssize_t`.
@@ -873,7 +873,7 @@ lfs_ssize_t lfs_file_write ( lfs_t * lfs , lfs_file_t * file , const void * buff
 
 **Native result:** `lfs_ssize_t`.
 
-**Call shape [`lfs_file_write`](../fs.lm2#L2975):**
+**Call shape [`lfs_file_write`](../fs.lm2#L2910):**
 
 ```lm2
 fs\littlefs\lfs_file_write(input_lfs input_file input_buffer input_size)
@@ -891,9 +891,9 @@ Returns the number of bytes written, or a negative error code on failure.
 
 **C implementation:** [lfs.c:6237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6237)
 
-Source: [lfs.h:618](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L618) · [lfs.h:624](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L624) · [lfs.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs.h#L618)
+Source: [lfs.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-618) · [LMX adapter: fs.lm2:2898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2898) · [lfs.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-624) · [LMX adapter: fs.lm2:2898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2898) · [lfs.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-618) · [LMX adapter: fs.lm2:2898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2898)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_file_write](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L624)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:624 (littlefs: lfs_file_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-624) · [LMX adapter: fs.lm2:2898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2898)
 
 <a id="scenario-more_data_littlefs_remount"></a>
 **Keep a littlefs file across remounting**
@@ -941,7 +941,7 @@ Format a block device with the littlefs
 | Name | LMX type | Meaning |
 |---|---|---|
 | `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
-| `config` | `@const_struct_lfs_config` | Filesystem/block-device configuration with read/program/erase/sync callbacks, geometry and cache settings. † |
+| `config` | `const: @struct_lfs_config` | Filesystem/block-device configuration with read/program/erase/sync callbacks, geometry and cache settings. † |
 
 **LMX result type:** `int`.
 
@@ -951,7 +951,7 @@ int lfs_format ( lfs_t * lfs , const struct lfs_config * config )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_format`](../fs.lm2#L2792):**
+**Call shape [`lfs_format`](../fs.lm2#L2725):**
 
 ```lm2
 fs\littlefs\lfs_format(input_lfs input_config)
@@ -972,9 +972,9 @@ Public API
 
 **C implementation:** [lfs.c:5980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-5980)
 
-Source: [lfs.c:5978](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.c#L5978) · [lfs.h:477](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L477) · [lfs.h:484](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L484) · [lfs.c:5978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs.c#L5978) · [lfs.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs.h#L477)
+Source: [lfs.c:5978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-5978) · [lfs.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-477) · [LMX adapter: fs.lm2:2716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2716) · [lfs.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-484) · [LMX adapter: fs.lm2:2716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2716) · [lfs.c:5978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-5978) · [lfs.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-477) · [LMX adapter: fs.lm2:2716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2716)
 
-**Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_format](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L484)
+**Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:484 (littlefs: lfs_format)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-484) · [LMX adapter: fs.lm2:2716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2716)
 
 
 <a id="method-capi_9cca701c6004bf99"></a>
@@ -994,17 +994,17 @@ static inline void lfs_free ( void * p )
 
 **Native result:** `void`.
 
-**Call shape [`lfs_free`](../fs.lm2#L3062):**
+**Call shape [`lfs_free`](../fs.lm2#L2997):**
 
 ```lm2
 fs\littlefs\lfs_free(input_p)
 ```
 
-**Implementation in header:** [lfs_util.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-257)
+**Implementation in header:** [lfs_util.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-257) · [LMX adapter: fs.lm2:2992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2992)
 
-Source: [lfs_util.h:256](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L256) · [lfs_util.h:257](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L257) · [lfs_util.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h#L256)
+Source: [lfs_util.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-256) · [LMX adapter: fs.lm2:2992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2992) · [lfs_util.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-257) · [LMX adapter: fs.lm2:2992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2992) · [lfs_util.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-256) · [LMX adapter: fs.lm2:2992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2992)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_free](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L257)
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:257 (littlefs: lfs_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-257) · [LMX adapter: fs.lm2:2992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2992)
 
 
 <a id="method-capi_bd152e8b78fa2fcd"></a>
@@ -1026,17 +1026,17 @@ static inline uint32_t lfs_frombe32 ( uint32_t a )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`lfs_frombe32`](../fs.lm2#L3143):**
+**Call shape [`lfs_frombe32`](../fs.lm2#L3098):**
 
 ```lm2
 fs\littlefs\lfs_frombe32(input_a)
 ```
 
-**Implementation in header:** [lfs_util.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-210)
+**Implementation in header:** [lfs_util.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-210) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086)
 
-Source: [lfs_util.h:209](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L209) · [lfs_util.h:210](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L210) · [lfs_util.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h#L209)
+Source: [lfs_util.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-209) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086) · [lfs_util.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-210) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086) · [lfs_util.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-209) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_frombe32](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L210)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:210 (littlefs: lfs_frombe32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-210) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086)
 
 
 <a id="method-capi_58291d026c5bef02"></a>
@@ -1058,17 +1058,17 @@ static inline uint32_t lfs_fromle32 ( uint32_t a )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`lfs_fromle32`](../fs.lm2#L3149):**
+**Call shape [`lfs_fromle32`](../fs.lm2#L3104):**
 
 ```lm2
 fs\littlefs\lfs_fromle32(input_a)
 ```
 
-**Implementation in header:** [lfs_util.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-187)
+**Implementation in header:** [lfs_util.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-187) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086)
 
-Source: [lfs_util.h:186](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L186) · [lfs_util.h:187](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L187) · [lfs_util.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h#L186)
+Source: [lfs_util.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-186) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086) · [lfs_util.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-187) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086) · [lfs_util.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-186) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_fromle32](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L187)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:187 (littlefs: lfs_fromle32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-187) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086)
 
 
 <a id="method-capi_44fe64437205c7fa"></a>
@@ -1090,7 +1090,7 @@ int lfs_fs_gc ( lfs_t * lfs )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_fs_gc`](../fs.lm2#L3073):**
+**Call shape [`lfs_fs_gc`](../fs.lm2#L3008):**
 
 ```lm2
 fs\littlefs\lfs_fs_gc(input_lfs)
@@ -1116,9 +1116,9 @@ an error.
 
 **C implementation:** [lfs.c:6497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6497)
 
-Source: [lfs.h:749](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L749) · [lfs.h:763](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L763)
+Source: [lfs.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-749) · [LMX adapter: fs.lm2:3002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3002) · [lfs.h:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-763) · [LMX adapter: fs.lm2:3002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3002)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_fs_gc](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L763)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:763 (littlefs: lfs_fs_gc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-763) · [LMX adapter: fs.lm2:3002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3002)
 
 
 <a id="method-capi_a00f8b023b4041c8"></a>
@@ -1141,7 +1141,7 @@ int lfs_fs_grow ( lfs_t * lfs , lfs_size_t block_count )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_fs_grow`](../fs.lm2#L2767):**
+**Call shape [`lfs_fs_grow`](../fs.lm2#L2698):**
 
 ```lm2
 fs\littlefs\lfs_fs_grow(input_lfs input_block_count)
@@ -1162,9 +1162,9 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6513)
 
-Source: [lfs.h:767](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L767) · [lfs.h:777](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L777) · [lfs.h:767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs.h#L767)
+Source: [lfs.h:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-767) · [LMX adapter: fs.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2690) · [lfs.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-777) · [LMX adapter: fs.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2690) · [lfs.h:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-767) · [LMX adapter: fs.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2690)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_fs_grow](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L777)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:777 (littlefs: lfs_fs_grow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-777) · [LMX adapter: fs.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2690)
 
 
 <a id="method-capi_a1e4e1d35ef5a281"></a>
@@ -1186,7 +1186,7 @@ int lfs_fs_mkconsistent ( lfs_t * lfs )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_fs_mkconsistent`](../fs.lm2#L3079):**
+**Call shape [`lfs_fs_mkconsistent`](../fs.lm2#L3014):**
 
 ```lm2
 fs\littlefs\lfs_fs_mkconsistent(input_lfs)
@@ -1206,9 +1206,9 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6481)
 
-Source: [lfs.h:737](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L737) · [lfs.h:745](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L745)
+Source: [lfs.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-737) · [LMX adapter: fs.lm2:3002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3002) · [lfs.h:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-745) · [LMX adapter: fs.lm2:3002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3002)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_fs_mkconsistent](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L745)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:745 (littlefs: lfs_fs_mkconsistent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-745) · [LMX adapter: fs.lm2:3002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3002)
 
 
 <a id="method-capi_2b2c64b0a60be730"></a>
@@ -1230,7 +1230,7 @@ lfs_ssize_t lfs_fs_size ( lfs_t * lfs )
 
 **Native result:** `lfs_ssize_t`.
 
-**Call shape [`lfs_fs_size`](../fs.lm2#L3095):**
+**Call shape [`lfs_fs_size`](../fs.lm2#L3030):**
 
 ```lm2
 fs\littlefs\lfs_fs_size(input_lfs)
@@ -1263,9 +1263,9 @@ Returns the number of allocated blocks, or a negative error code on failure.
 
 **C implementation:** [lfs.c:6451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6451)
 
-Source: [lfs.h:719](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L719) · [lfs.h:725](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L725)
+Source: [lfs.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-719) · [LMX adapter: fs.lm2:3024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3024) · [lfs.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-725) · [LMX adapter: fs.lm2:3024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3024)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_fs_size](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L725)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:725 (littlefs: lfs_fs_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-725) · [LMX adapter: fs.lm2:3024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3024)
 
 
 <a id="method-capi_d3841decb195e8a7"></a>
@@ -1288,7 +1288,7 @@ int lfs_fs_stat ( lfs_t * lfs , struct lfs_fsinfo * fsinfo )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_fs_stat`](../fs.lm2#L3037):**
+**Call shape [`lfs_fs_stat`](../fs.lm2#L2972):**
 
 ```lm2
 fs\littlefs\lfs_fs_stat(input_lfs input_fsinfo)
@@ -1306,9 +1306,9 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6437)
 
-Source: [lfs.h:711](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L711) · [lfs.h:717](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L717) · [lfs.h:711](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs.h#L711)
+Source: [lfs.h:711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-711) · [LMX adapter: fs.lm2:2964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2964) · [lfs.h:717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-717) · [LMX adapter: fs.lm2:2964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2964) · [lfs.h:711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-711) · [LMX adapter: fs.lm2:2964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2964)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_fs_stat](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L717)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:717 (littlefs: lfs_fs_stat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-717) · [LMX adapter: fs.lm2:2964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2964)
 
 
 <a id="method-capi_d281d61542ee7c6e"></a>
@@ -1332,7 +1332,7 @@ int lfs_fs_traverse ( lfs_t * lfs , int ( * cb ) ( void * , lfs_block_t ) , void
 
 **Native result:** `int`.
 
-**Call shape [`lfs_fs_traverse`](../fs.lm2#L2754):**
+**Call shape [`lfs_fs_traverse`](../fs.lm2#L2685):**
 
 ```lm2
 fs\littlefs\lfs_fs_traverse(input_lfs input_cb input_data)
@@ -1351,9 +1351,9 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6465)
 
-Source: [lfs.h:727](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L727) · [lfs.h:734](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L734) · [lfs.h:727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs.h#L727)
+Source: [lfs.h:727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-727) · [LMX adapter: fs.lm2:2675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2675) · [lfs.h:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-734) · [LMX adapter: fs.lm2:2675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2675) · [lfs.h:727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-727) · [LMX adapter: fs.lm2:2675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2675)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_fs_traverse](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L734)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:734 (littlefs: lfs_fs_traverse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-734) · [LMX adapter: fs.lm2:2675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2675)
 
 
 <a id="method-capi_980354c31342d150"></a>
@@ -1366,7 +1366,7 @@ Get a custom attribute
 | Name | LMX type | Meaning |
 |---|---|---|
 | `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
-| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `path` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 | `type` | `uint8_t` | Application-defined attribute type identifier attached to the file/directory. † |
 | `buffer` | `@` | Destination for bytes read from the file or its attribute. † |
 | `size` | `lfs_size_t` | Number of bytes to transfer, or destination capacity for a read. † |
@@ -1379,7 +1379,7 @@ lfs_ssize_t lfs_getattr ( lfs_t * lfs , const char * path , uint8_t type , void 
 
 **Native result:** `lfs_ssize_t`.
 
-**Call shape [`lfs_getattr`](../fs.lm2#L2739):**
+**Call shape [`lfs_getattr`](../fs.lm2#L2670):**
 
 ```lm2
 fs\littlefs\lfs_getattr(input_lfs input_path input_type input_buffer input_size)
@@ -1403,9 +1403,9 @@ or check for existence.
 
 **C implementation:** [lfs.c:6099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6099)
 
-Source: [lfs.h:529](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L529) · [lfs.h:541](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L541) · [lfs.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs.h#L529)
+Source: [lfs.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-529) · [LMX adapter: fs.lm2:2656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2656) · [lfs.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-541) · [LMX adapter: fs.lm2:2656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2656) · [lfs.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-529) · [LMX adapter: fs.lm2:2656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2656)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_getattr](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L541)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:541 (littlefs: lfs_getattr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-541) · [LMX adapter: fs.lm2:2656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2656)
 
 
 <a id="method-capi_e625f27624dd60c8"></a>
@@ -1427,7 +1427,7 @@ static inline void * lfs_malloc ( size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`lfs_malloc`](../fs.lm2#L3106):**
+**Call shape [`lfs_malloc`](../fs.lm2#L3041):**
 
 ```lm2
 fs\littlefs\lfs_malloc(input_size)
@@ -1441,11 +1441,11 @@ byte-level buffers.
 
 </details>
 
-**Implementation in header:** [lfs_util.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-245)
+**Implementation in header:** [lfs_util.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-245) · [LMX adapter: fs.lm2:3035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3035)
 
-Source: [lfs_util.h:241](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L241) · [lfs_util.h:245](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L245) · [lfs_util.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h#L241)
+Source: [lfs_util.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-241) · [LMX adapter: fs.lm2:3035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3035) · [lfs_util.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-245) · [LMX adapter: fs.lm2:3035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3035) · [lfs_util.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-241) · [LMX adapter: fs.lm2:3035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3035)
 
-**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_malloc](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L245)
+**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:245 (littlefs: lfs_malloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-245) · [LMX adapter: fs.lm2:3035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3035)
 
 
 <a id="method-capi_685b4aac2078dfa0"></a>
@@ -1468,7 +1468,7 @@ static inline uint32_t lfs_max ( uint32_t a , uint32_t b )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`lfs_max`](../fs.lm2#L3202):**
+**Call shape [`lfs_max`](../fs.lm2#L3157):**
 
 ```lm2
 fs\littlefs\lfs_max(input_a input_b)
@@ -1481,11 +1481,11 @@ Min/max functions for unsigned 32-bit numbers
 
 </details>
 
-**Implementation in header:** [lfs_util.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-126)
+**Implementation in header:** [lfs_util.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-126) · [LMX adapter: fs.lm2:3148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3148)
 
-Source: [lfs_util.h:121](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L121) · [lfs_util.h:126](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L126) · [lfs_util.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h#L121)
+Source: [lfs_util.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-121) · [LMX adapter: fs.lm2:3148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3148) · [lfs_util.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-126) · [LMX adapter: fs.lm2:3148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3148) · [lfs_util.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-121) · [LMX adapter: fs.lm2:3148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3148)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_max](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L126)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:126 (littlefs: lfs_max)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-126) · [LMX adapter: fs.lm2:3148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3148)
 
 
 <a id="method-capi_be348c9b5fab59dc"></a>
@@ -1498,7 +1498,7 @@ Attempts to migrate a previous version of littlefs
 | Name | LMX type | Meaning |
 |---|---|---|
 | `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
-| `cfg` | `@const_struct_lfs_config` | Filesystem/block-device configuration with read/program/erase/sync callbacks, geometry and cache settings. † |
+| `cfg` | `const: @struct_lfs_config` | Filesystem/block-device configuration with read/program/erase/sync callbacks, geometry and cache settings. † |
 
 **LMX result type:** `int`.
 
@@ -1508,7 +1508,7 @@ int lfs_migrate ( lfs_t * lfs , const struct lfs_config * cfg )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_migrate`](../fs.lm2#L2780):**
+**Call shape [`lfs_migrate`](../fs.lm2#L2712):**
 
 ```lm2
 fs\littlefs\lfs_migrate(input_lfs input_cfg)
@@ -1531,9 +1531,9 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6529)
 
-Source: [lfs.h:782](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L782) · [lfs.h:793](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L793) · [lfs.h:782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs.h#L782)
+Source: [lfs.h:782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-782) · [LMX adapter: fs.lm2:2703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2703) · [lfs.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-793) · [LMX adapter: fs.lm2:2703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2703) · [lfs.h:782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-782) · [LMX adapter: fs.lm2:2703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2703)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_migrate](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L793)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:793 (littlefs: lfs_migrate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-793) · [LMX adapter: fs.lm2:2703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2703)
 
 
 <a id="method-capi_2f4bbe1e1dcf2f49"></a>
@@ -1554,17 +1554,17 @@ static inline uint32_t lfs_min ( uint32_t a , uint32_t b )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`lfs_min`](../fs.lm2#L3208):**
+**Call shape [`lfs_min`](../fs.lm2#L3163):**
 
 ```lm2
 fs\littlefs\lfs_min(input_a input_b)
 ```
 
-**Implementation in header:** [lfs_util.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-130)
+**Implementation in header:** [lfs_util.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-130) · [LMX adapter: fs.lm2:3148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3148)
 
-Source: [lfs_util.h:130](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L130)
+Source: [lfs_util.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-130) · [LMX adapter: fs.lm2:3148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3148)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_min](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L130)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:130 (littlefs: lfs_min)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-130) · [LMX adapter: fs.lm2:3148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3148)
 
 
 <a id="method-capi_6236ae4923d8b151"></a>
@@ -1577,7 +1577,7 @@ Create a directory
 | Name | LMX type | Meaning |
 |---|---|---|
 | `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
-| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `path` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `int`.
 
@@ -1587,7 +1587,7 @@ int lfs_mkdir ( lfs_t * lfs , const char * path )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_mkdir`](../fs.lm2#L2649):**
+**Call shape [`lfs_mkdir`](../fs.lm2#L2580):**
 
 ```lm2
 fs\littlefs\lfs_mkdir(input_lfs input_path)
@@ -1602,9 +1602,9 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6335)
 
-Source: [lfs.h:664](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L664) · [lfs.h:667](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L667)
+Source: [lfs.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-664) · [LMX adapter: fs.lm2:2572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2572) · [lfs.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-667) · [LMX adapter: fs.lm2:2572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2572)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_mkdir](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L667)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:667 (littlefs: lfs_mkdir)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-667) · [LMX adapter: fs.lm2:2572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2572)
 
 
 <a id="method-capi_aced235de146b953"></a>
@@ -1617,7 +1617,7 @@ Mounts a littlefs
 | Name | LMX type | Meaning |
 |---|---|---|
 | `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
-| `config` | `@const_struct_lfs_config` | Filesystem/block-device configuration with read/program/erase/sync callbacks, geometry and cache settings. † |
+| `config` | `const: @struct_lfs_config` | Filesystem/block-device configuration with read/program/erase/sync callbacks, geometry and cache settings. † |
 
 **LMX result type:** `int`.
 
@@ -1627,7 +1627,7 @@ int lfs_mount ( lfs_t * lfs , const struct lfs_config * config )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_mount`](../fs.lm2#L2799):**
+**Call shape [`lfs_mount`](../fs.lm2#L2733):**
 
 ```lm2
 fs\littlefs\lfs_mount(input_lfs input_config)
@@ -1647,9 +1647,9 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6010)
 
-Source: [lfs.h:487](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L487) · [lfs.h:495](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L495) · [lfs.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs.h#L487)
+Source: [lfs.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-487) · [LMX adapter: fs.lm2:2716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2716) · [lfs.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-495) · [LMX adapter: fs.lm2:2716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2716) · [lfs.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-487) · [LMX adapter: fs.lm2:2716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2716)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_mount](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L495)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:495 (littlefs: lfs_mount)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-495) · [LMX adapter: fs.lm2:2716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2716)
 
 
 <a id="method-capi_3476f2a76bf94a23"></a>
@@ -1671,17 +1671,17 @@ static inline uint32_t lfs_npw2 ( uint32_t a )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`lfs_npw2`](../fs.lm2#L3155):**
+**Call shape [`lfs_npw2`](../fs.lm2#L3110):**
 
 ```lm2
 fs\littlefs\lfs_npw2(input_a)
 ```
 
-**Implementation in header:** [lfs_util.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-144)
+**Implementation in header:** [lfs_util.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-144) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086)
 
-Source: [lfs_util.h:143](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L143) · [lfs_util.h:144](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L144) · [lfs_util.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h#L143)
+Source: [lfs_util.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-143) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086) · [lfs_util.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-144) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086) · [lfs_util.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-143) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_npw2](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L144)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:144 (littlefs: lfs_npw2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-144) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086)
 
 
 <a id="method-capi_809c15c037b7bbfc"></a>
@@ -1703,17 +1703,17 @@ static inline uint32_t lfs_popc ( uint32_t a )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`lfs_popc`](../fs.lm2#L3161):**
+**Call shape [`lfs_popc`](../fs.lm2#L3116):**
 
 ```lm2
 fs\littlefs\lfs_popc(input_a)
 ```
 
-**Implementation in header:** [lfs_util.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-170)
+**Implementation in header:** [lfs_util.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-170) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086)
 
-Source: [lfs_util.h:169](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L169) · [lfs_util.h:170](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L170) · [lfs_util.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h#L169)
+Source: [lfs_util.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-169) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086) · [lfs_util.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-170) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086) · [lfs_util.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-169) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_popc](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L170)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:170 (littlefs: lfs_popc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-170) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086)
 
 
 <a id="method-capi_7e16810b5cc7fb9c"></a>
@@ -1726,7 +1726,7 @@ Removes a file or directory
 | Name | LMX type | Meaning |
 |---|---|---|
 | `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
-| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `path` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `int`.
 
@@ -1736,7 +1736,7 @@ int lfs_remove ( lfs_t * lfs , const char * path )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_remove`](../fs.lm2#L2656):**
+**Call shape [`lfs_remove`](../fs.lm2#L2587):**
 
 ```lm2
 fs\littlefs\lfs_remove(input_lfs input_path)
@@ -1752,9 +1752,9 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6054)
 
-Source: [lfs.h:506](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L506) · [lfs.h:510](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L510)
+Source: [lfs.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-506) · [LMX adapter: fs.lm2:2572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2572) · [lfs.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-510) · [LMX adapter: fs.lm2:2572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2572)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_remove](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L510)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:510 (littlefs: lfs_remove)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-510) · [LMX adapter: fs.lm2:2572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2572)
 
 
 <a id="method-capi_605604dc0f4d5f20"></a>
@@ -1767,7 +1767,7 @@ Removes a custom attribute
 | Name | LMX type | Meaning |
 |---|---|---|
 | `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
-| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `path` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 | `type` | `uint8_t` | Application-defined attribute type identifier attached to the file/directory. † |
 
 **LMX result type:** `int`.
@@ -1778,7 +1778,7 @@ int lfs_removeattr ( lfs_t * lfs , const char * path , uint8_t type )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_removeattr`](../fs.lm2#L2701):**
+**Call shape [`lfs_removeattr`](../fs.lm2#L2632):**
 
 ```lm2
 fs\littlefs\lfs_removeattr(input_lfs input_path input_type)
@@ -1795,9 +1795,9 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6134)
 
-Source: [lfs.h:557](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L557) · [lfs.h:562](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L562) · [lfs.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs.h#L557)
+Source: [lfs.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-557) · [LMX adapter: fs.lm2:2622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2622) · [lfs.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-562) · [LMX adapter: fs.lm2:2622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2622) · [lfs.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-557) · [LMX adapter: fs.lm2:2622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2622)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_removeattr](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L562)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:562 (littlefs: lfs_removeattr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-562) · [LMX adapter: fs.lm2:2622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2622)
 
 
 <a id="method-capi_165f07a9105c62e7"></a>
@@ -1810,8 +1810,8 @@ Rename or move a file or directory
 | Name | LMX type | Meaning |
 |---|---|---|
 | `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
-| `oldpath` | `const_char_ptr` | Existing filesystem path to rename. † |
-| `newpath` | `const_char_ptr` | Destination filesystem path after the rename. † |
+| `oldpath` | `const: @char` | Existing filesystem path to rename. † |
+| `newpath` | `const: @char` | Destination filesystem path after the rename. † |
 
 **LMX result type:** `int`.
 
@@ -1821,7 +1821,7 @@ int lfs_rename ( lfs_t * lfs , const char * oldpath , const char * newpath )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_rename`](../fs.lm2#L2671):**
+**Call shape [`lfs_rename`](../fs.lm2#L2602):**
 
 ```lm2
 fs\littlefs\lfs_rename(input_lfs input_oldpath input_newpath)
@@ -1839,9 +1839,9 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6070)
 
-Source: [lfs.h:514](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L514) · [lfs.h:520](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L520) · [lfs.h:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs.h#L514)
+Source: [lfs.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-514) · [LMX adapter: fs.lm2:2592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2592) · [lfs.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-520) · [LMX adapter: fs.lm2:2592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2592) · [lfs.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-514) · [LMX adapter: fs.lm2:2592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2592)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_rename](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L520)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:520 (littlefs: lfs_rename)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-520) · [LMX adapter: fs.lm2:2592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2592)
 
 
 <a id="method-capi_6e6913024e7ed885"></a>
@@ -1864,17 +1864,17 @@ static inline int lfs_scmp ( uint32_t a , uint32_t b )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_scmp`](../fs.lm2#L3220):**
+**Call shape [`lfs_scmp`](../fs.lm2#L3175):**
 
 ```lm2
 fs\littlefs\lfs_scmp(input_a input_b)
 ```
 
-**Implementation in header:** [lfs_util.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-182)
+**Implementation in header:** [lfs_util.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-182) · [LMX adapter: fs.lm2:3167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3167)
 
-Source: [lfs_util.h:180](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L180) · [lfs_util.h:182](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L182) · [lfs_util.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs_util.h#L180)
+Source: [lfs_util.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-180) · [LMX adapter: fs.lm2:3167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3167) · [lfs_util.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-182) · [LMX adapter: fs.lm2:3167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3167) · [lfs_util.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-180) · [LMX adapter: fs.lm2:3167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3167)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_scmp](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L182)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:182 (littlefs: lfs_scmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-182) · [LMX adapter: fs.lm2:3167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3167)
 
 
 <a id="method-capi_9c2b2494b2cf7a90"></a>
@@ -1887,9 +1887,9 @@ Set custom attributes
 | Name | LMX type | Meaning |
 |---|---|---|
 | `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
-| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `path` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 | `type` | `uint8_t` | Application-defined attribute type identifier attached to the file/directory. † |
-| `buffer` | `const_void_ptr` | Source bytes to write or include in the checksum. † |
+| `buffer` | `const: @` | Source bytes to write or include in the checksum. † |
 | `size` | `lfs_size_t` | Number of bytes to transfer, or destination capacity for a read. † |
 
 **LMX result type:** `int`.
@@ -1900,7 +1900,7 @@ int lfs_setattr ( lfs_t * lfs , const char * path , uint8_t type , const void * 
 
 **Native result:** `int`.
 
-**Call shape [`lfs_setattr`](../fs.lm2#L2720):**
+**Call shape [`lfs_setattr`](../fs.lm2#L2651):**
 
 ```lm2
 fs\littlefs\lfs_setattr(input_lfs input_path input_type input_buffer input_size)
@@ -1919,9 +1919,9 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6116)
 
-Source: [lfs.h:545](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L545) · [lfs.h:552](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L552) · [lfs.h:545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs.h#L545)
+Source: [lfs.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-545) · [LMX adapter: fs.lm2:2637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2637) · [lfs.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-552) · [LMX adapter: fs.lm2:2637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2637) · [lfs.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-545) · [LMX adapter: fs.lm2:2637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2637)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_setattr](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L552)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:552 (littlefs: lfs_setattr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-552) · [LMX adapter: fs.lm2:2637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2637)
 
 
 <a id="method-capi_627816752992aa9c"></a>
@@ -1934,7 +1934,7 @@ Find info about a file or directory
 | Name | LMX type | Meaning |
 |---|---|---|
 | `lfs` | `@lfs_t` | LittleFS filesystem instance and its mounted filesystem state. † |
-| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `path` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 | `info` | `@struct_lfs_info` | Receives file or directory-entry metadata: name, kind and file size. † |
 
 **LMX result type:** `int`.
@@ -1945,7 +1945,7 @@ int lfs_stat ( lfs_t * lfs , const char * path , struct lfs_info * info )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_stat`](../fs.lm2#L2686):**
+**Call shape [`lfs_stat`](../fs.lm2#L2617):**
 
 ```lm2
 fs\littlefs\lfs_stat(input_lfs input_path input_info)
@@ -1961,9 +1961,9 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6085)
 
-Source: [lfs.h:523](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L523) · [lfs.h:527](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L527) · [lfs.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/littlefs/lfs.h#L523)
+Source: [lfs.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-523) · [LMX adapter: fs.lm2:2607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2607) · [lfs.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-527) · [LMX adapter: fs.lm2:2607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2607) · [lfs.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-523) · [LMX adapter: fs.lm2:2607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2607)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_stat](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L527)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:527 (littlefs: lfs_stat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-527) · [LMX adapter: fs.lm2:2607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2607)
 
 
 <a id="method-capi_c2e9f788e7390168"></a>
@@ -1983,17 +1983,17 @@ static inline uint32_t lfs_tobe32 ( uint32_t a )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`lfs_tobe32`](../fs.lm2#L3166):**
+**Call shape [`lfs_tobe32`](../fs.lm2#L3121):**
 
 ```lm2
 fs\littlefs\lfs_tobe32(input_a)
 ```
 
-**Implementation in header:** [lfs_util.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-228)
+**Implementation in header:** [lfs_util.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-228) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086)
 
-Source: [lfs_util.h:228](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L228)
+Source: [lfs_util.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-228) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_tobe32](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L228)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:228 (littlefs: lfs_tobe32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-228) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086)
 
 
 <a id="method-capi_df9ba43deda98c35"></a>
@@ -2013,17 +2013,17 @@ static inline uint32_t lfs_tole32 ( uint32_t a )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`lfs_tole32`](../fs.lm2#L3171):**
+**Call shape [`lfs_tole32`](../fs.lm2#L3126):**
 
 ```lm2
 fs\littlefs\lfs_tole32(input_a)
 ```
 
-**Implementation in header:** [lfs_util.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-205)
+**Implementation in header:** [lfs_util.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-205) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086)
 
-Source: [lfs_util.h:205](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L205)
+Source: [lfs_util.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-205) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_tole32](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L205)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:205 (littlefs: lfs_tole32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-205) · [LMX adapter: fs.lm2:3086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3086)
 
 
 <a id="method-capi_d2935483c91c5e03"></a>
@@ -2045,7 +2045,7 @@ int lfs_unmount ( lfs_t * lfs )
 
 **Native result:** `int`.
 
-**Call shape [`lfs_unmount`](../fs.lm2#L3085):**
+**Call shape [`lfs_unmount`](../fs.lm2#L3020):**
 
 ```lm2
 fs\littlefs\lfs_unmount(input_lfs)
@@ -2061,6 +2061,6 @@ Returns a negative error code on failure.
 
 **C implementation:** [lfs.c:6039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6039)
 
-Source: [lfs.h:497](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L497) · [lfs.h:501](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L501)
+Source: [lfs.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-497) · [LMX adapter: fs.lm2:3002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3002) · [lfs.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-501) · [LMX adapter: fs.lm2:3002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3002)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: littlefs: lfs_unmount](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L501)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:501 (littlefs: lfs_unmount)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-501) · [LMX adapter: fs.lm2:3002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3002)

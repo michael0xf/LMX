@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/base_kissfft.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\transform](../bindings/math.lm2#L40251).
+Адаптеры: [math\transform](../bindings/math.lm2#L39877).
 
 Версия: `131.1.0`.
 Записей: **20**; кандидатов вызова: **16**; scalar prototypes: **3**.

@@ -9,7 +9,7 @@
 
 ```lm2
 LastItemIndex:
-    @document\json\cjson\const_cJSON: items
+    const: @document\json\cjson\cJSON: items
     return: int
     run:
         int: length document\json\cjson\GetArraySize(items)
@@ -49,10 +49,10 @@ LastItemIndex:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `operation` | `const_char_ptr_const` | Имя операции JSON Patch, например add, remove либо replace. † |
-| `path` | `const_char_ptr_const` | JSON Pointer, указывающий место изменения операцией исправления. † |
-| `value` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `array` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `operation` | `const: @char` | Имя операции JSON Patch, например add, remove либо replace. † |
+| `path` | `const: @char` | JSON Pointer, указывающий место изменения операцией исправления. † |
+| `value` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_AddPatchToArray ( cJSON * const array , const char * const operation , const char * const path , const cJSON * const value )
@@ -60,7 +60,7 @@ CJSON_PUBLIC ( void ) cJSONUtils_AddPatchToArray ( cJSON * const array , const c
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cJSONUtils_AddPatchToArray`](../document.lm2#L64022):**
+**Форма вызова [`cJSONUtils_AddPatchToArray`](../document.lm2#L64080):**
 
 ```lm2
 document\json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input_path input_value)
@@ -68,9 +68,9 @@ document\json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input
 
 **Реализация C:** [cJSON_Utils.c:1136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1136)
 
-Источник: [cJSON_Utils.h:41](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L41) · [cJSON_Utils.h:42](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L42)
+Источник: [cJSON_Utils.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-41) · [Адаптер LMX: document.lm2:64069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64069) · [cJSON_Utils.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-42) · [Адаптер LMX: document.lm2:64069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64069)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_AddPatchToArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L42)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON_Utils.h:42 (cjson: cJSONUtils_AddPatchToArray)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-42) · [Адаптер LMX: document.lm2:64069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64069)
 
 
 <a id="method-capi_6f3e6a0190bcb582"></a>
@@ -82,8 +82,8 @@ document\json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `patches` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `object` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `patches` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `int`.
 
@@ -93,7 +93,7 @@ CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatches ( cJSON * const object , const cJSO
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`cJSONUtils_ApplyPatches`](../document.lm2#L63902):**
+**Форма вызова [`cJSONUtils_ApplyPatches`](../document.lm2#L63960):**
 
 ```lm2
 document\json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
@@ -101,9 +101,9 @@ document\json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
 
 **Реализация C:** [cJSON_Utils.c:1038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1038)
 
-Источник: [cJSON_Utils.h:43](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L43) · [cJSON_Utils.h:44](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L44)
+Источник: [cJSON_Utils.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-43) · [Адаптер LMX: document.lm2:63952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63952) · [cJSON_Utils.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-44) · [Адаптер LMX: document.lm2:63952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63952)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_ApplyPatches](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L44)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON_Utils.h:44 (cjson: cJSONUtils_ApplyPatches)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-44) · [Адаптер LMX: document.lm2:63952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63952)
 
 
 <a id="method-capi_0d65ca09e311aefb"></a>
@@ -113,8 +113,8 @@ document\json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `patches` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `object` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `patches` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `int`.
 
@@ -124,7 +124,7 @@ CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatchesCaseSensitive ( cJSON * const object
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`cJSONUtils_ApplyPatchesCaseSensitive`](../document.lm2#L63908):**
+**Форма вызова [`cJSONUtils_ApplyPatchesCaseSensitive`](../document.lm2#L63966):**
 
 ```lm2
 document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patches)
@@ -132,9 +132,9 @@ document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patc
 
 **Реализация C:** [cJSON_Utils.c:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1067)
 
-Источник: [cJSON_Utils.h:45](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L45)
+Источник: [cJSON_Utils.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-45) · [Адаптер LMX: document.lm2:63952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63952)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_ApplyPatchesCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L45)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON_Utils.h:45 (cjson: cJSONUtils_ApplyPatchesCaseSensitive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-45) · [Адаптер LMX: document.lm2:63952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63952)
 
 <a id="scenario-data_json_patch"></a>
 **Применить изменения JSON Patch**
@@ -181,8 +181,8 @@ JsonPatch:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `target` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `object` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `target` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -192,7 +192,7 @@ CJSON_PUBLIC ( char * ) cJSONUtils_FindPointerFromObjectTo ( const cJSON * const
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`cJSONUtils_FindPointerFromObjectTo`](../document.lm2#L63829):**
+**Форма вызова [`cJSONUtils_FindPointerFromObjectTo`](../document.lm2#L63887):**
 
 ```lm2
 document\json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target)
@@ -200,9 +200,9 @@ document\json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target
 
 **Реализация C:** [cJSON_Utils.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-198)
 
-Источник: [cJSON_Utils.h:77](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L77) · [cJSON_Utils.h:78](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L78)
+Источник: [cJSON_Utils.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-77) · [Адаптер LMX: document.lm2:63879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63879) · [cJSON_Utils.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-78) · [Адаптер LMX: document.lm2:63879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63879)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_FindPointerFromObjectTo](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L78)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON_Utils.h:78 (cjson: cJSONUtils_FindPointerFromObjectTo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-78) · [Адаптер LMX: document.lm2:63879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63879)
 
 
 <a id="method-capi_fb19933555533426"></a>
@@ -214,8 +214,8 @@ document\json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `from` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `to` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `from` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `to` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -225,7 +225,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatch ( cJSON * const from , cJ
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSONUtils_GenerateMergePatch`](../document.lm2#L63679):**
+**Форма вызова [`cJSONUtils_GenerateMergePatch`](../document.lm2#L63767):**
 
 ```lm2
 document\json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
@@ -233,9 +233,9 @@ document\json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
 
 **Реализация C:** [cJSON_Utils.c:1473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1473)
 
-Источник: [cJSON_Utils.h:73](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L73) · [cJSON_Utils.h:74](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L74)
+Источник: [cJSON_Utils.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-73) · [Адаптер LMX: document.lm2:63759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63759) · [cJSON_Utils.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-74) · [Адаптер LMX: document.lm2:63759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63759)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_GenerateMergePatch](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L74)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON_Utils.h:74 (cjson: cJSONUtils_GenerateMergePatch)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-74) · [Адаптер LMX: document.lm2:63759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63759)
 
 
 <a id="method-capi_fdea25977f4a30bd"></a>
@@ -245,8 +245,8 @@ document\json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `from` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `to` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `from` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `to` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -256,7 +256,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatchCaseSensitive ( cJSON * co
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSONUtils_GenerateMergePatchCaseSensitive`](../document.lm2#L63685):**
+**Форма вызова [`cJSONUtils_GenerateMergePatchCaseSensitive`](../document.lm2#L63773):**
 
 ```lm2
 document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_to)
@@ -264,9 +264,9 @@ document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_
 
 **Реализация C:** [cJSON_Utils.c:1478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1478)
 
-Источник: [cJSON_Utils.h:75](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L75)
+Источник: [cJSON_Utils.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-75) · [Адаптер LMX: document.lm2:63759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63759)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_GenerateMergePatchCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L75)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON_Utils.h:75 (cjson: cJSONUtils_GenerateMergePatchCaseSensitive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-75) · [Адаптер LMX: document.lm2:63759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63759)
 
 
 <a id="method-capi_da0dc2df211ea13d"></a>
@@ -278,8 +278,8 @@ document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `from` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `to` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `from` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `to` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -289,7 +289,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatches ( cJSON * const from , cJSON
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSONUtils_GeneratePatches`](../document.lm2#L63692):**
+**Форма вызова [`cJSONUtils_GeneratePatches`](../document.lm2#L63780):**
 
 ```lm2
 document\json\cjson\cJSONUtils_GeneratePatches(input_from input_to)
@@ -309,9 +309,9 @@ int: hasAddress address != 0
 
 **Реализация C:** [cJSON_Utils.c:1281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1281)
 
-Источник: [cJSON_Utils.h:38](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L38) · [cJSON_Utils.h:39](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L39)
+Источник: [cJSON_Utils.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-38) · [Адаптер LMX: document.lm2:63759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63759) · [cJSON_Utils.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-39) · [Адаптер LMX: document.lm2:63759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63759)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_GeneratePatches](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L39)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON_Utils.h:39 (cjson: cJSONUtils_GeneratePatches)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-39) · [Адаптер LMX: document.lm2:63759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63759)
 
 
 <a id="method-capi_c1342475a3494547"></a>
@@ -321,8 +321,8 @@ int: hasAddress address != 0
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `from` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `to` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `from` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `to` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -332,7 +332,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatchesCaseSensitive ( cJSON * const
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSONUtils_GeneratePatchesCaseSensitive`](../document.lm2#L63698):**
+**Форма вызова [`cJSONUtils_GeneratePatchesCaseSensitive`](../document.lm2#L63786):**
 
 ```lm2
 document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
@@ -340,9 +340,9 @@ document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
 
 **Реализация C:** [cJSON_Utils.c:1296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1296)
 
-Источник: [cJSON_Utils.h:40](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L40)
+Источник: [cJSON_Utils.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-40) · [Адаптер LMX: document.lm2:63759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63759)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_GeneratePatchesCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L40)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON_Utils.h:40 (cjson: cJSONUtils_GeneratePatchesCaseSensitive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-40) · [Адаптер LMX: document.lm2:63759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63759)
 
 
 <a id="method-capi_1489abc5688aab5d"></a>
@@ -354,8 +354,8 @@ document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `pointer` | `const_char_ptr` | Путь JSON Pointer, определяющий значение внутри документа. † |
+| `object` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `pointer` | `const: @char` | Путь JSON Pointer, определяющий значение внутри документа. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -365,7 +365,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointer ( cJSON * const object , const ch
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSONUtils_GetPointer`](../document.lm2#L63921):**
+**Форма вызова [`cJSONUtils_GetPointer`](../document.lm2#L63979):**
 
 ```lm2
 document\json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
@@ -373,9 +373,9 @@ document\json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
 
 **Реализация C:** [cJSON_Utils.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-348)
 
-Источник: [cJSON_Utils.h:33](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L33) · [cJSON_Utils.h:34](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L34)
+Источник: [cJSON_Utils.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-33) · [Адаптер LMX: document.lm2:63971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63971) · [cJSON_Utils.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-34) · [Адаптер LMX: document.lm2:63971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63971)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_GetPointer](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L34)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON_Utils.h:34 (cjson: cJSONUtils_GetPointer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-34) · [Адаптер LMX: document.lm2:63971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63971)
 
 
 <a id="method-capi_1081368bfd397ef5"></a>
@@ -385,8 +385,8 @@ document\json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `pointer` | `const_char_ptr` | Путь JSON Pointer, определяющий значение внутри документа. † |
+| `object` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `pointer` | `const: @char` | Путь JSON Pointer, определяющий значение внутри документа. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -396,7 +396,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointerCaseSensitive ( cJSON * const obje
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSONUtils_GetPointerCaseSensitive`](../document.lm2#L63927):**
+**Форма вызова [`cJSONUtils_GetPointerCaseSensitive`](../document.lm2#L63985):**
 
 ```lm2
 document\json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointer)
@@ -404,9 +404,9 @@ document\json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointe
 
 **Реализация C:** [cJSON_Utils.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-353)
 
-Источник: [cJSON_Utils.h:35](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L35)
+Источник: [cJSON_Utils.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-35) · [Адаптер LMX: document.lm2:63971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63971)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_GetPointerCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L35)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON_Utils.h:35 (cjson: cJSONUtils_GetPointerCaseSensitive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-35) · [Адаптер LMX: document.lm2:63971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63971)
 
 
 <a id="method-capi_3027d21dc7dec654"></a>
@@ -419,7 +419,7 @@ document\json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointe
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `target` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `patch` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `patch` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -429,7 +429,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatch ( cJSON * target , const cJSON * 
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSONUtils_MergePatch`](../document.lm2#L64191):**
+**Форма вызова [`cJSONUtils_MergePatch`](../document.lm2#L64253):**
 
 ```lm2
 document\json\cjson\cJSONUtils_MergePatch(input_target input_patch)
@@ -437,9 +437,9 @@ document\json\cjson\cJSONUtils_MergePatch(input_target input_patch)
 
 **Реализация C:** [cJSON_Utils.c:1381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1381)
 
-Источник: [cJSON_Utils.h:69](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L69) · [cJSON_Utils.h:70](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L70)
+Источник: [cJSON_Utils.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-69) · [Адаптер LMX: document.lm2:64245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64245) · [cJSON_Utils.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-70) · [Адаптер LMX: document.lm2:64245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64245)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_MergePatch](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L70)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON_Utils.h:70 (cjson: cJSONUtils_MergePatch)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-70) · [Адаптер LMX: document.lm2:64245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64245)
 
 
 <a id="method-capi_5e58eb7d4eeafcb5"></a>
@@ -450,7 +450,7 @@ document\json\cjson\cJSONUtils_MergePatch(input_target input_patch)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `target` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `patch` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `patch` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -460,7 +460,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatchCaseSensitive ( cJSON * target , c
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSONUtils_MergePatchCaseSensitive`](../document.lm2#L64197):**
+**Форма вызова [`cJSONUtils_MergePatchCaseSensitive`](../document.lm2#L64259):**
 
 ```lm2
 document\json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
@@ -468,9 +468,9 @@ document\json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
 
 **Реализация C:** [cJSON_Utils.c:1386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1386)
 
-Источник: [cJSON_Utils.h:71](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L71)
+Источник: [cJSON_Utils.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-71) · [Адаптер LMX: document.lm2:64245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64245)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_MergePatchCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L71)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON_Utils.h:71 (cjson: cJSONUtils_MergePatchCaseSensitive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-71) · [Адаптер LMX: document.lm2:64245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64245)
 
 
 <a id="method-capi_fefb9b455083d88c"></a>
@@ -482,7 +482,7 @@ document\json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `object` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_SortObject ( cJSON * const object )
@@ -490,7 +490,7 @@ CJSON_PUBLIC ( void ) cJSONUtils_SortObject ( cJSON * const object )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cJSONUtils_SortObject`](../document.lm2#L63707):**
+**Форма вызова [`cJSONUtils_SortObject`](../document.lm2#L63795):**
 
 ```lm2
 document\json\cjson\cJSONUtils_SortObject(input_object)
@@ -498,9 +498,9 @@ document\json\cjson\cJSONUtils_SortObject(input_object)
 
 **Реализация C:** [cJSON_Utils.c:1311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1311)
 
-Источник: [cJSON_Utils.h:80](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L80) · [cJSON_Utils.h:81](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L81)
+Источник: [cJSON_Utils.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-80) · [Адаптер LMX: document.lm2:63790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63790) · [cJSON_Utils.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-81) · [Адаптер LMX: document.lm2:63790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63790)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_SortObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L81)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON_Utils.h:81 (cjson: cJSONUtils_SortObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-81) · [Адаптер LMX: document.lm2:63790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63790)
 
 
 <a id="method-capi_9981830564d954f0"></a>
@@ -510,7 +510,7 @@ document\json\cjson\cJSONUtils_SortObject(input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `object` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_SortObjectCaseSensitive ( cJSON * const object )
@@ -518,7 +518,7 @@ CJSON_PUBLIC ( void ) cJSONUtils_SortObjectCaseSensitive ( cJSON * const object 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cJSONUtils_SortObjectCaseSensitive`](../document.lm2#L63712):**
+**Форма вызова [`cJSONUtils_SortObjectCaseSensitive`](../document.lm2#L63800):**
 
 ```lm2
 document\json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
@@ -526,9 +526,9 @@ document\json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
 
 **Реализация C:** [cJSON_Utils.c:1316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1316)
 
-Источник: [cJSON_Utils.h:82](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L82)
+Источник: [cJSON_Utils.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-82) · [Адаптер LMX: document.lm2:63790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63790)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_SortObjectCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L82)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON_Utils.h:82 (cjson: cJSONUtils_SortObjectCaseSensitive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.h&lang=ru#line-82) · [Адаптер LMX: document.lm2:63790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63790)
 
 
 <a id="method-capi_c928ad112b484a48"></a>
@@ -538,8 +538,8 @@ document\json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `name` | `const_char_ptr_const` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
+| `object` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `name` | `const: @char` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -549,7 +549,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddArrayToObject ( cJSON * const object , const c
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_AddArrayToObject`](../document.lm2#L63939):**
+**Форма вызова [`cJSON_AddArrayToObject`](../document.lm2#L63997):**
 
 ```lm2
 document\json\cjson\AddArrayToObject(input_object input_name)
@@ -557,9 +557,9 @@ document\json\cjson\AddArrayToObject(input_object input_name)
 
 **Реализация C:** [cJSON.c:2231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2231)
 
-Источник: [cJSON.h:278](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L278)
+Источник: [cJSON.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-278) · [Адаптер LMX: document.lm2:63990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63990)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddArrayToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L278)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:278 (cjson: cJSON_AddArrayToObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-278) · [Адаптер LMX: document.lm2:63990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63990)
 
 
 <a id="method-capi_ae503c3f6aa00f53"></a>
@@ -569,9 +569,9 @@ document\json\cjson\AddArrayToObject(input_object input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `name` | `const_char_ptr_const` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
-| `boolean` | `const_cJSON_bool` | Логическое значение, представляемое создаваемым узлом JSON. † |
+| `object` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `name` | `const: @char` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
+| `boolean` | `const: cJSON_bool` | Логическое значение, представляемое создаваемым узлом JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -581,7 +581,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddBoolToObject ( cJSON * const object , const ch
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_AddBoolToObject`](../document.lm2#L63979):**
+**Форма вызова [`cJSON_AddBoolToObject`](../document.lm2#L64037):**
 
 ```lm2
 document\json\cjson\AddBoolToObject(input_object input_name input_boolean)
@@ -589,9 +589,9 @@ document\json\cjson\AddBoolToObject(input_object input_name input_boolean)
 
 **Реализация C:** [cJSON.c:2171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2171)
 
-Источник: [cJSON.h:273](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L273)
+Источник: [cJSON.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-273) · [Адаптер LMX: document.lm2:64028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64028)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddBoolToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L273)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:273 (cjson: cJSON_AddBoolToObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-273) · [Адаптер LMX: document.lm2:64028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64028)
 
 
 <a id="method-capi_619bfe8fef63a269"></a>
@@ -601,8 +601,8 @@ document\json\cjson\AddBoolToObject(input_object input_name input_boolean)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `name` | `const_char_ptr_const` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
+| `object` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `name` | `const: @char` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -632,7 +632,7 @@ if (print_preallocated(root) != 0) {
 
 Лицензия примера — MIT.
 
-**Форма вызова [`cJSON_AddFalseToObject`](../document.lm2#L63945):**
+**Форма вызова [`cJSON_AddFalseToObject`](../document.lm2#L64003):**
 
 ```lm2
 document\json\cjson\AddFalseToObject(input_object input_name)
@@ -640,9 +640,9 @@ document\json\cjson\AddFalseToObject(input_object input_name)
 
 **Реализация C:** [cJSON.c:2159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2159)
 
-Источник: [cJSON.h:272](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L272) · [test.c:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L174)
+Источник: [cJSON.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-272) · [Адаптер LMX: document.lm2:63990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63990) · [test.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-174)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddFalseToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L272)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:272 (cjson: cJSON_AddFalseToObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-272) · [Адаптер LMX: document.lm2:63990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63990)
 
 
 <a id="method-capi_b4e1b120b313bb47"></a>
@@ -665,7 +665,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToArray ( cJSON * array , cJSO
 
 **Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_AddItemReferenceToArray`](../document.lm2#L64492):**
+**Форма вызова [`cJSON_AddItemReferenceToArray`](../document.lm2#L64554):**
 
 ```lm2
 document\json\cjson\AddItemReferenceToArray(input_array input_item)
@@ -673,9 +673,9 @@ document\json\cjson\AddItemReferenceToArray(input_array input_item)
 
 **Реализация C:** [cJSON.c:2115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2115)
 
-Источник: [cJSON.h:234](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L234) · [cJSON.h:235](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L235)
+Источник: [cJSON.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-234) · [Адаптер LMX: document.lm2:64545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64545) · [cJSON.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-235) · [Адаптер LMX: document.lm2:64545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64545)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddItemReferenceToArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L235)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:235 (cjson: cJSON_AddItemReferenceToArray)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-235) · [Адаптер LMX: document.lm2:64545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64545)
 
 
 <a id="method-capi_ccb9c7b509eb5562"></a>
@@ -686,7 +686,7 @@ document\json\cjson\AddItemReferenceToArray(input_array input_item)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `string` | `const_char_ptr` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
+| `string` | `const: @char` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
 | `item` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
@@ -697,7 +697,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToObject ( cJSON * object , co
 
 **Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_AddItemReferenceToObject`](../document.lm2#L64257):**
+**Форма вызова [`cJSON_AddItemReferenceToObject`](../document.lm2#L64319):**
 
 ```lm2
 document\json\cjson\AddItemReferenceToObject(input_object input_string input_item)
@@ -705,9 +705,9 @@ document\json\cjson\AddItemReferenceToObject(input_object input_string input_ite
 
 **Реализация C:** [cJSON.c:2125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2125)
 
-Источник: [cJSON.h:236](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L236)
+Источник: [cJSON.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-236) · [Адаптер LMX: document.lm2:64310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64310)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddItemReferenceToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L236)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:236 (cjson: cJSON_AddItemReferenceToObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-236) · [Адаптер LMX: document.lm2:64310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64310)
 
 
 <a id="method-capi_ef79228db58cf768"></a>
@@ -750,7 +750,7 @@ if (print_preallocated(root) != 0) {
 
 Лицензия примера — MIT.
 
-**Форма вызова [`cJSON_AddItemToArray`](../document.lm2#L64499):**
+**Форма вызова [`cJSON_AddItemToArray`](../document.lm2#L64561):**
 
 ```lm2
 document\json\cjson\AddItemToArray(input_array input_item)
@@ -758,9 +758,9 @@ document\json\cjson\AddItemToArray(input_array input_item)
 
 **Реализация C:** [cJSON.c:2046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2046)
 
-Источник: [cJSON.h:227](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L227) · [cJSON.h:228](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L228) · [test.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L197)
+Источник: [cJSON.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-227) · [Адаптер LMX: document.lm2:64545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64545) · [cJSON.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-228) · [Адаптер LMX: document.lm2:64545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64545) · [test.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-197)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddItemToArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L228)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:228 (cjson: cJSON_AddItemToArray)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-228) · [Адаптер LMX: document.lm2:64545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64545)
 
 
 <a id="method-capi_a7bba9352476a968"></a>
@@ -771,7 +771,7 @@ document\json\cjson\AddItemToArray(input_array input_item)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `string` | `const_char_ptr` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
+| `string` | `const: @char` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
 | `item` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
@@ -802,7 +802,7 @@ cJSON_AddNumberToObject(fmt, "frame rate", 24);
 
 Лицензия примера — MIT.
 
-**Форма вызова [`cJSON_AddItemToObject`](../document.lm2#L64264):**
+**Форма вызова [`cJSON_AddItemToObject`](../document.lm2#L64326):**
 
 ```lm2
 document\json\cjson\AddItemToObject(input_object input_string input_item)
@@ -810,9 +810,9 @@ document\json\cjson\AddItemToObject(input_object input_string input_item)
 
 **Реализация C:** [cJSON.c:2104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2104)
 
-Источник: [cJSON.h:229](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L229) · [test.c:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L169)
+Источник: [cJSON.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-229) · [Адаптер LMX: document.lm2:64310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64310) · [test.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-169)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddItemToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L229)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:229 (cjson: cJSON_AddItemToObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-229) · [Адаптер LMX: document.lm2:64310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64310)
 
 
 <a id="method-capi_8f0b8b8e2e420729"></a>
@@ -825,7 +825,7 @@ document\json\cjson\AddItemToObject(input_object input_string input_item)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `string` | `const_char_ptr` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
+| `string` | `const: @char` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
 | `item` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
@@ -836,7 +836,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToObjectCS ( cJSON * object , const cha
 
 **Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_AddItemToObjectCS`](../document.lm2#L64274):**
+**Форма вызова [`cJSON_AddItemToObjectCS`](../document.lm2#L64336):**
 
 ```lm2
 document\json\cjson\AddItemToObjectCS(input_object input_string input_item)
@@ -844,9 +844,9 @@ document\json\cjson\AddItemToObjectCS(input_object input_string input_item)
 
 **Реализация C:** [cJSON.c:2110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2110)
 
-Источник: [cJSON.h:230](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L230) · [cJSON.h:233](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L233)
+Источник: [cJSON.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-230) · [Адаптер LMX: document.lm2:64310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64310) · [cJSON.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-233) · [Адаптер LMX: document.lm2:64310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64310)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddItemToObjectCS](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L233)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:233 (cjson: cJSON_AddItemToObjectCS)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-233) · [Адаптер LMX: document.lm2:64310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64310)
 
 
 <a id="method-capi_0b051d5f7a7d4b73"></a>
@@ -858,8 +858,8 @@ document\json\cjson\AddItemToObjectCS(input_object input_string input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `name` | `const_char_ptr_const` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
+| `object` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `name` | `const: @char` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -869,7 +869,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddNullToObject ( cJSON * const object , const ch
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_AddNullToObject`](../document.lm2#L63953):**
+**Форма вызова [`cJSON_AddNullToObject`](../document.lm2#L64011):**
 
 ```lm2
 document\json\cjson\AddNullToObject(input_object input_name)
@@ -877,9 +877,9 @@ document\json\cjson\AddNullToObject(input_object input_name)
 
 **Реализация C:** [cJSON.c:2135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2135)
 
-Источник: [cJSON.h:268](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L268) · [cJSON.h:270](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L270)
+Источник: [cJSON.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-268) · [Адаптер LMX: document.lm2:63990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63990) · [cJSON.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-270) · [Адаптер LMX: document.lm2:63990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63990)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddNullToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L270)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:270 (cjson: cJSON_AddNullToObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-270) · [Адаптер LMX: document.lm2:63990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63990)
 
 
 <a id="method-capi_baa5a20a052977bd"></a>
@@ -889,9 +889,9 @@ document\json\cjson\AddNullToObject(input_object input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `name` | `const_char_ptr_const` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
-| `number` | `const_double` | Числовое значение, сохраняемое в числовом узле JSON. † |
+| `object` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `name` | `const: @char` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
+| `number` | `const: double` | Числовое значение, сохраняемое в числовом узле JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -921,7 +921,7 @@ if (print_preallocated(root) != 0) {
 
 Лицензия примера — MIT.
 
-**Форма вызова [`cJSON_AddNumberToObject`](../document.lm2#L64036):**
+**Форма вызова [`cJSON_AddNumberToObject`](../document.lm2#L64094):**
 
 ```lm2
 document\json\cjson\AddNumberToObject(input_object input_name input_number)
@@ -941,9 +941,9 @@ int: hasAddress address != 0
 
 **Реализация C:** [cJSON.c:2183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2183)
 
-Источник: [cJSON.h:274](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L274) · [test.c:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L172)
+Источник: [cJSON.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-274) · [Адаптер LMX: document.lm2:64085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64085) · [test.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-172)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddNumberToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L274)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:274 (cjson: cJSON_AddNumberToObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-274) · [Адаптер LMX: document.lm2:64085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64085)
 
 
 <a id="method-capi_ad1fcafe6f903629"></a>
@@ -953,8 +953,8 @@ int: hasAddress address != 0
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `name` | `const_char_ptr_const` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
+| `object` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `name` | `const: @char` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -964,7 +964,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddObjectToObject ( cJSON * const object , const 
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_AddObjectToObject`](../document.lm2#L63959):**
+**Форма вызова [`cJSON_AddObjectToObject`](../document.lm2#L64017):**
 
 ```lm2
 document\json\cjson\AddObjectToObject(input_object input_name)
@@ -972,9 +972,9 @@ document\json\cjson\AddObjectToObject(input_object input_name)
 
 **Реализация C:** [cJSON.c:2219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2219)
 
-Источник: [cJSON.h:277](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L277)
+Источник: [cJSON.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-277) · [Адаптер LMX: document.lm2:63990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63990)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddObjectToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L277)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:277 (cjson: cJSON_AddObjectToObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-277) · [Адаптер LMX: document.lm2:63990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63990)
 
 
 <a id="method-capi_2b2aade8d745c3fa"></a>
@@ -984,9 +984,9 @@ document\json\cjson\AddObjectToObject(input_object input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `name` | `const_char_ptr_const` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
-| `raw` | `const_char_ptr_const` | Уже сериализованный фрагмент JSON, сохраняемый без разбора и экранирования. † |
+| `object` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `name` | `const: @char` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
+| `raw` | `const: @char` | Уже сериализованный фрагмент JSON, сохраняемый без разбора и экранирования. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -996,7 +996,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddRawToObject ( cJSON * const object , const cha
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_AddRawToObject`](../document.lm2#L63993):**
+**Форма вызова [`cJSON_AddRawToObject`](../document.lm2#L64051):**
 
 ```lm2
 document\json\cjson\AddRawToObject(input_object input_name input_raw)
@@ -1004,9 +1004,9 @@ document\json\cjson\AddRawToObject(input_object input_name input_raw)
 
 **Реализация C:** [cJSON.c:2207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2207)
 
-Источник: [cJSON.h:276](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L276)
+Источник: [cJSON.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-276) · [Адаптер LMX: document.lm2:64042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64042)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddRawToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L276)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:276 (cjson: cJSON_AddRawToObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-276) · [Адаптер LMX: document.lm2:64042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64042)
 
 
 <a id="method-capi_123a39cfe586905a"></a>
@@ -1016,9 +1016,9 @@ document\json\cjson\AddRawToObject(input_object input_name input_raw)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `name` | `const_char_ptr_const` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
-| `string` | `const_char_ptr_const` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
+| `object` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `name` | `const: @char` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
+| `string` | `const: @char` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1048,7 +1048,7 @@ if (print_preallocated(root) != 0) {
 
 Лицензия примера — MIT.
 
-**Форма вызова [`cJSON_AddStringToObject`](../document.lm2#L64006):**
+**Форма вызова [`cJSON_AddStringToObject`](../document.lm2#L64064):**
 
 ```lm2
 document\json\cjson\AddStringToObject(input_object input_name input_string)
@@ -1056,9 +1056,9 @@ document\json\cjson\AddStringToObject(input_object input_name input_string)
 
 **Реализация C:** [cJSON.c:2195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2195)
 
-Источник: [cJSON.h:275](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L275) · [test.c:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L171)
+Источник: [cJSON.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-275) · [Адаптер LMX: document.lm2:64055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64055) · [test.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-171)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddStringToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L275)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:275 (cjson: cJSON_AddStringToObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-275) · [Адаптер LMX: document.lm2:64055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64055)
 
 
 <a id="method-capi_96b4a336b95e6828"></a>
@@ -1068,8 +1068,8 @@ document\json\cjson\AddStringToObject(input_object input_name input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `name` | `const_char_ptr_const` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
+| `object` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `name` | `const: @char` | Имя поля объекта, назначаемое добавляемому значению JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1079,7 +1079,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddTrueToObject ( cJSON * const object , const ch
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_AddTrueToObject`](../document.lm2#L63965):**
+**Форма вызова [`cJSON_AddTrueToObject`](../document.lm2#L64023):**
 
 ```lm2
 document\json\cjson\AddTrueToObject(input_object input_name)
@@ -1087,9 +1087,9 @@ document\json\cjson\AddTrueToObject(input_object input_name)
 
 **Реализация C:** [cJSON.c:2147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2147)
 
-Источник: [cJSON.h:271](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L271)
+Источник: [cJSON.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-271) · [Адаптер LMX: document.lm2:63990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63990)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_AddTrueToObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L271)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:271 (cjson: cJSON_AddTrueToObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-271) · [Адаптер LMX: document.lm2:63990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63990)
 
 
 <a id="method-capi_8f265bd96daedb57"></a>
@@ -1101,9 +1101,9 @@ document\json\cjson\AddTrueToObject(input_object input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `b` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `case_sensitive` | `const_cJSON_bool` | Ненулевое значение сравнивает имена полей объектов с учётом регистра. † |
+| `a` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `b` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `case_sensitive` | `const: cJSON_bool` | Ненулевое значение сравнивает имена полей объектов с учётом регистра. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -1113,7 +1113,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_Compare ( const cJSON * const a , const cJSON 
 
 **Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_Compare`](../document.lm2#L64052):**
+**Форма вызова [`cJSON_Compare`](../document.lm2#L64110):**
 
 ```lm2
 document\json\cjson\Compare(input_a input_b input_case_sensitive)
@@ -1121,9 +1121,9 @@ document\json\cjson\Compare(input_a input_b input_case_sensitive)
 
 **Реализация C:** [cJSON.c:3057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3057)
 
-Источник: [cJSON.h:259](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L259) · [cJSON.h:261](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L261)
+Источник: [cJSON.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-259) · [Адаптер LMX: document.lm2:64099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64099) · [cJSON.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-261) · [Адаптер LMX: document.lm2:64099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64099)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_Compare](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L261)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:261 (cjson: cJSON_Compare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-261) · [Адаптер LMX: document.lm2:64099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64099)
 
 
 <a id="method-capi_ddc3525e2fb4c934"></a>
@@ -1161,7 +1161,7 @@ for (i = 0; i < 3; i++)
 
 Лицензия примера — MIT.
 
-**Форма вызова [`cJSON_CreateArray`](../document.lm2#L64448):**
+**Форма вызова [`cJSON_CreateArray`](../document.lm2#L64510):**
 
 ```lm2
 document\json\cjson\CreateArray()
@@ -1169,9 +1169,9 @@ document\json\cjson\CreateArray()
 
 **Реализация C:** [cJSON.c:2583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2583)
 
-Источник: [cJSON.h:209](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L209) · [test.c:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L194)
+Источник: [cJSON.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-209) · [Адаптер LMX: document.lm2:64505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64505) · [test.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-194)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L209)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:209 (cjson: cJSON_CreateArray)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-209) · [Адаптер LMX: document.lm2:64505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64505)
 
 
 <a id="method-capi_12d7a6c318ff6b47"></a>
@@ -1181,7 +1181,7 @@ document\json\cjson\CreateArray()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `child` | `@const_cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `child` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1191,7 +1191,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateArrayReference ( const cJSON * child )
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_CreateArrayReference`](../document.lm2#L64550):**
+**Форма вызова [`cJSON_CreateArrayReference`](../document.lm2#L64612):**
 
 ```lm2
 document\json\cjson\CreateArrayReference(input_child)
@@ -1199,9 +1199,9 @@ document\json\cjson\CreateArrayReference(input_child)
 
 **Реализация C:** [cJSON.c:2556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2556)
 
-Источник: [cJSON.h:218](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L218)
+Источник: [cJSON.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-218) · [Адаптер LMX: document.lm2:64607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64607)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateArrayReference](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L218)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:218 (cjson: cJSON_CreateArrayReference)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-218) · [Адаптер LMX: document.lm2:64607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64607)
 
 
 <a id="method-capi_0ec1f23e77ce61c8"></a>
@@ -1221,7 +1221,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateBool ( cJSON_bool boolean )
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_CreateBool`](../document.lm2#L63656):**
+**Форма вызова [`cJSON_CreateBool`](../document.lm2#L63754):**
 
 ```lm2
 document\json\cjson\CreateBool(input_boolean)
@@ -1229,9 +1229,9 @@ document\json\cjson\CreateBool(input_boolean)
 
 **Реализация C:** [cJSON.c:2479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2479)
 
-Источник: [cJSON.h:204](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L204)
+Источник: [cJSON.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-204) · [Адаптер LMX: document.lm2:63749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63749)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateBool](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L204)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:204 (cjson: cJSON_CreateBool)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-204) · [Адаптер LMX: document.lm2:63749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63749)
 
 
 <a id="method-capi_6de62591e40aaef6"></a>
@@ -1241,7 +1241,7 @@ document\json\cjson\CreateBool(input_boolean)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `numbers` | `const_double_ptr` | Входной числовой массив для копирования в числовые элементы JSON. † |
+| `numbers` | `const: @double` | Входной числовой массив для копирования в числовые элементы JSON. † |
 | `count` | `int` | Число входных элементов для включения в массив JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
@@ -1252,7 +1252,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateDoubleArray ( const double * numbers , int 
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_CreateDoubleArray`](../document.lm2#L64139):**
+**Форма вызова [`cJSON_CreateDoubleArray`](../document.lm2#L64201):**
 
 ```lm2
 document\json\cjson\CreateDoubleArray(input_numbers input_count)
@@ -1260,9 +1260,9 @@ document\json\cjson\CreateDoubleArray(input_numbers input_count)
 
 **Реализация C:** [cJSON.c:2686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2686)
 
-Источник: [cJSON.h:224](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L224)
+Источник: [cJSON.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-224) · [Адаптер LMX: document.lm2:64194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64194)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateDoubleArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L224)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:224 (cjson: cJSON_CreateDoubleArray)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-224) · [Адаптер LMX: document.lm2:64194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64194)
 
 
 <a id="method-capi_8d882cbd2e36b344"></a>
@@ -1280,7 +1280,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateFalse ( void )
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_CreateFalse`](../document.lm2#L64453):**
+**Форма вызова [`cJSON_CreateFalse`](../document.lm2#L64515):**
 
 ```lm2
 document\json\cjson\CreateFalse()
@@ -1288,9 +1288,9 @@ document\json\cjson\CreateFalse()
 
 **Реализация C:** [cJSON.c:2468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2468)
 
-Источник: [cJSON.h:203](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L203)
+Источник: [cJSON.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-203) · [Адаптер LMX: document.lm2:64505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64505)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateFalse](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L203)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:203 (cjson: cJSON_CreateFalse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-203) · [Адаптер LMX: document.lm2:64505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64505)
 
 
 <a id="method-capi_73a73a8a11767810"></a>
@@ -1300,7 +1300,7 @@ document\json\cjson\CreateFalse()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `numbers` | `const_float_ptr` | Входной числовой массив для копирования в числовые элементы JSON. † |
+| `numbers` | `const: @float` | Входной числовой массив для копирования в числовые элементы JSON. † |
 | `count` | `int` | Число входных элементов для включения в массив JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
@@ -1311,7 +1311,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateFloatArray ( const float * numbers , int co
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_CreateFloatArray`](../document.lm2#L64151):**
+**Форма вызова [`cJSON_CreateFloatArray`](../document.lm2#L64213):**
 
 ```lm2
 document\json\cjson\CreateFloatArray(input_numbers input_count)
@@ -1319,9 +1319,9 @@ document\json\cjson\CreateFloatArray(input_numbers input_count)
 
 **Реализация C:** [cJSON.c:2646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2646)
 
-Источник: [cJSON.h:223](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L223)
+Источник: [cJSON.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-223) · [Адаптер LMX: document.lm2:64206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64206)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateFloatArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L223)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:223 (cjson: cJSON_CreateFloatArray)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-223) · [Адаптер LMX: document.lm2:64206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64206)
 
 
 <a id="method-capi_d868d9881e6c8bea"></a>
@@ -1333,7 +1333,7 @@ document\json\cjson\CreateFloatArray(input_numbers input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `numbers` | `const_int_ptr` | Входной числовой массив для копирования в числовые элементы JSON. † |
+| `numbers` | `const: @int` | Входной числовой массив для копирования в числовые элементы JSON. † |
 | `count` | `int` | Число входных элементов для включения в массив JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
@@ -1364,7 +1364,7 @@ if (print_preallocated(root) != 0) {
 
 Лицензия примера — MIT.
 
-**Форма вызова [`cJSON_CreateIntArray`](../document.lm2#L64165):**
+**Форма вызова [`cJSON_CreateIntArray`](../document.lm2#L64227):**
 
 ```lm2
 document\json\cjson\CreateIntArray(input_numbers input_count)
@@ -1372,9 +1372,9 @@ document\json\cjson\CreateIntArray(input_numbers input_count)
 
 **Реализация C:** [cJSON.c:2606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2606)
 
-Источник: [cJSON.h:220](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L220) · [cJSON.h:222](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L222) · [test.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L197)
+Источник: [cJSON.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-220) · [Адаптер LMX: document.lm2:64218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64218) · [cJSON.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-222) · [Адаптер LMX: document.lm2:64218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64218) · [test.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-197)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateIntArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L222)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:222 (cjson: cJSON_CreateIntArray)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-222) · [Адаптер LMX: document.lm2:64218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64218)
 
 
 <a id="method-capi_55eb6cb3082f6b16"></a>
@@ -1394,7 +1394,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateNull ( void )
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_CreateNull`](../document.lm2#L64459):**
+**Форма вызова [`cJSON_CreateNull`](../document.lm2#L64521):**
 
 ```lm2
 document\json\cjson\CreateNull()
@@ -1402,9 +1402,9 @@ document\json\cjson\CreateNull()
 
 **Реализация C:** [cJSON.c:2446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2446)
 
-Источник: [cJSON.h:200](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L200) · [cJSON.h:201](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L201)
+Источник: [cJSON.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-200) · [Адаптер LMX: document.lm2:64505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64505) · [cJSON.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-201) · [Адаптер LMX: document.lm2:64505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64505)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateNull](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L201)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:201 (cjson: cJSON_CreateNull)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-201) · [Адаптер LMX: document.lm2:64505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64505)
 
 
 <a id="method-capi_72fec9bea70cfa89"></a>
@@ -1424,7 +1424,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateNumber ( double num )
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_CreateNumber`](../document.lm2#L63875):**
+**Форма вызова [`cJSON_CreateNumber`](../document.lm2#L63933):**
 
 ```lm2
 document\json\cjson\CreateNumber(input_num)
@@ -1432,9 +1432,9 @@ document\json\cjson\CreateNumber(input_num)
 
 **Реализация C:** [cJSON.c:2490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2490)
 
-Источник: [cJSON.h:205](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L205)
+Источник: [cJSON.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-205) · [Адаптер LMX: document.lm2:63928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63928)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateNumber](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L205)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:205 (cjson: cJSON_CreateNumber)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-205) · [Адаптер LMX: document.lm2:63928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63928)
 
 
 <a id="method-capi_06f026ea9c0a7001"></a>
@@ -1472,7 +1472,7 @@ cJSON_AddNumberToObject(fmt, "frame rate", 24);
 
 Лицензия примера — MIT.
 
-**Форма вызова [`cJSON_CreateObject`](../document.lm2#L64464):**
+**Форма вызова [`cJSON_CreateObject`](../document.lm2#L64526):**
 
 ```lm2
 document\json\cjson\CreateObject()
@@ -1480,9 +1480,9 @@ document\json\cjson\CreateObject()
 
 **Реализация C:** [cJSON.c:2594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2594)
 
-Источник: [cJSON.h:210](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L210) · [test.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L168)
+Источник: [cJSON.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-210) · [Адаптер LMX: document.lm2:64505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64505) · [test.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-168)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L210)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:210 (cjson: cJSON_CreateObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-210) · [Адаптер LMX: document.lm2:64505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64505)
 
 
 <a id="method-capi_4572a5afe012f72c"></a>
@@ -1494,7 +1494,7 @@ document\json\cjson\CreateObject()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `child` | `@const_cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `child` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1504,7 +1504,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateObjectReference ( const cJSON * child )
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_CreateObjectReference`](../document.lm2#L64556):**
+**Форма вызова [`cJSON_CreateObjectReference`](../document.lm2#L64618):**
 
 ```lm2
 document\json\cjson\CreateObjectReference(input_child)
@@ -1512,9 +1512,9 @@ document\json\cjson\CreateObjectReference(input_child)
 
 **Реализация C:** [cJSON.c:2545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2545)
 
-Источник: [cJSON.h:215](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L215) · [cJSON.h:217](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L217)
+Источник: [cJSON.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-215) · [Адаптер LMX: document.lm2:64607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64607) · [cJSON.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-217) · [Адаптер LMX: document.lm2:64607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64607)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateObjectReference](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L217)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:217 (cjson: cJSON_CreateObjectReference)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-217) · [Адаптер LMX: document.lm2:64607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64607)
 
 
 <a id="method-capi_15c90a02fae96779"></a>
@@ -1526,7 +1526,7 @@ document\json\cjson\CreateObjectReference(input_child)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `raw` | `const_char_ptr` | Уже сериализованный фрагмент JSON, сохраняемый без разбора и экранирования. † |
+| `raw` | `const: @char` | Уже сериализованный фрагмент JSON, сохраняемый без разбора и экранирования. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1536,7 +1536,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateRaw ( const char * raw )
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_CreateRaw`](../document.lm2#L63840):**
+**Форма вызова [`cJSON_CreateRaw`](../document.lm2#L63898):**
 
 ```lm2
 document\json\cjson\CreateRaw(input_raw)
@@ -1544,9 +1544,9 @@ document\json\cjson\CreateRaw(input_raw)
 
 **Реализация C:** [cJSON.c:2566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2566)
 
-Источник: [cJSON.h:207](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L207) · [cJSON.h:208](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L208)
+Источник: [cJSON.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-207) · [Адаптер LMX: document.lm2:63892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63892) · [cJSON.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-208) · [Адаптер LMX: document.lm2:63892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63892)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateRaw](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L208)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:208 (cjson: cJSON_CreateRaw)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-208) · [Адаптер LMX: document.lm2:63892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63892)
 
 
 <a id="method-capi_0896bc4d15671f96"></a>
@@ -1556,7 +1556,7 @@ document\json\cjson\CreateRaw(input_raw)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `string` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1586,7 +1586,7 @@ cJSON_AddNumberToObject(fmt, "frame rate", 24);
 
 Лицензия примера — MIT.
 
-**Форма вызова [`cJSON_CreateString`](../document.lm2#L63849):**
+**Форма вызова [`cJSON_CreateString`](../document.lm2#L63907):**
 
 ```lm2
 document\json\cjson\CreateString(input_string)
@@ -1594,9 +1594,9 @@ document\json\cjson\CreateString(input_string)
 
 **Реализация C:** [cJSON.c:2516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2516)
 
-Источник: [cJSON.h:206](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L206) · [test.c:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L169)
+Источник: [cJSON.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-206) · [Адаптер LMX: document.lm2:63902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63902) · [test.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-169)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateString](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L206)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:206 (cjson: cJSON_CreateString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-206) · [Адаптер LMX: document.lm2:63902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63902)
 
 
 <a id="method-capi_6a4825ad69241e2d"></a>
@@ -1637,7 +1637,7 @@ cJSON_Delete(root);
 
 Лицензия примера — MIT.
 
-**Форма вызова [`cJSON_CreateStringArray`](../document.lm2#L64099):**
+**Форма вызова [`cJSON_CreateStringArray`](../document.lm2#L64159):**
 
 ```lm2
 document\json\cjson\CreateStringArray(input_strings input_count)
@@ -1645,9 +1645,9 @@ document\json\cjson\CreateStringArray(input_strings input_count)
 
 **Реализация C:** [cJSON.c:2726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2726)
 
-Источник: [cJSON.h:225](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L225) · [test.c:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L185)
+Источник: [cJSON.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-225) · [Адаптер LMX: document.lm2:64152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64152) · [test.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-185)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateStringArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L225)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:225 (cjson: cJSON_CreateStringArray)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-225) · [Адаптер LMX: document.lm2:64152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64152)
 
 
 <a id="method-capi_572f2d4478e81705"></a>
@@ -1659,7 +1659,7 @@ document\json\cjson\CreateStringArray(input_strings input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `string` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1669,7 +1669,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateStringReference ( const char * string )
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_CreateStringReference`](../document.lm2#L63855):**
+**Форма вызова [`cJSON_CreateStringReference`](../document.lm2#L63913):**
 
 ```lm2
 document\json\cjson\CreateStringReference(input_string)
@@ -1677,9 +1677,9 @@ document\json\cjson\CreateStringReference(input_string)
 
 **Реализация C:** [cJSON.c:2533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2533)
 
-Источник: [cJSON.h:212](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L212) · [cJSON.h:214](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L214)
+Источник: [cJSON.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-212) · [Адаптер LMX: document.lm2:63902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63902) · [cJSON.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-214) · [Адаптер LMX: document.lm2:63902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63902)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateStringReference](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L214)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:214 (cjson: cJSON_CreateStringReference)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-214) · [Адаптер LMX: document.lm2:63902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63902)
 
 
 <a id="method-capi_c22f956b8c477581"></a>
@@ -1697,7 +1697,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateTrue ( void )
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_CreateTrue`](../document.lm2#L64469):**
+**Форма вызова [`cJSON_CreateTrue`](../document.lm2#L64531):**
 
 ```lm2
 document\json\cjson\CreateTrue()
@@ -1705,9 +1705,9 @@ document\json\cjson\CreateTrue()
 
 **Реализация C:** [cJSON.c:2457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2457)
 
-Источник: [cJSON.h:202](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L202)
+Источник: [cJSON.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-202) · [Адаптер LMX: document.lm2:64505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64505)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_CreateTrue](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L202)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:202 (cjson: cJSON_CreateTrue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-202) · [Адаптер LMX: document.lm2:64505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64505)
 
 
 <a id="method-capi_c285911607d0ab37"></a>
@@ -1747,7 +1747,7 @@ root = cJSON_CreateStringArray(strings, 7);
 
 Лицензия примера — MIT.
 
-**Форма вызова [`cJSON_Delete`](../document.lm2#L64508):**
+**Форма вызова [`cJSON_Delete`](../document.lm2#L64570):**
 
 ```lm2
 document\json\cjson\Delete(input_item)
@@ -1755,9 +1755,9 @@ document\json\cjson\Delete(input_item)
 
 **Реализация C:** [cJSON.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-253)
 
-Источник: [cJSON.h:170](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L170) · [cJSON.h:171](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L171) · [test.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L179)
+Источник: [cJSON.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-170) · [Адаптер LMX: document.lm2:64565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64565) · [cJSON.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-171) · [Адаптер LMX: document.lm2:64565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64565) · [test.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-179)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_Delete](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L171)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:171 (cjson: cJSON_Delete)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-171) · [Адаптер LMX: document.lm2:64565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64565)
 
 
 <a id="method-capi_5516e9f341108c34"></a>
@@ -1776,7 +1776,7 @@ CJSON_PUBLIC ( void ) cJSON_DeleteItemFromArray ( cJSON * array , int which )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cJSON_DeleteItemFromArray`](../document.lm2#L64329):**
+**Форма вызова [`cJSON_DeleteItemFromArray`](../document.lm2#L64391):**
 
 ```lm2
 document\json\cjson\DeleteItemFromArray(input_array input_which)
@@ -1784,9 +1784,9 @@ document\json\cjson\DeleteItemFromArray(input_array input_which)
 
 **Реализация C:** [cJSON.c:2289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2289)
 
-Источник: [cJSON.h:241](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L241)
+Источник: [cJSON.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-241) · [Адаптер LMX: document.lm2:64385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64385)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_DeleteItemFromArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L241)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:241 (cjson: cJSON_DeleteItemFromArray)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-241) · [Адаптер LMX: document.lm2:64385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64385)
 
 
 <a id="method-capi_6a81a6b560582431"></a>
@@ -1797,7 +1797,7 @@ document\json\cjson\DeleteItemFromArray(input_array input_which)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `string` | `const_char_ptr` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
+| `string` | `const: @char` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObject ( cJSON * object , const char * string )
@@ -1805,7 +1805,7 @@ CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObject ( cJSON * object , const char *
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cJSON_DeleteItemFromObject`](../document.lm2#L64225):**
+**Форма вызова [`cJSON_DeleteItemFromObject`](../document.lm2#L64287):**
 
 ```lm2
 document\json\cjson\DeleteItemFromObject(input_object input_string)
@@ -1813,9 +1813,9 @@ document\json\cjson\DeleteItemFromObject(input_object input_string)
 
 **Реализация C:** [cJSON.c:2308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2308)
 
-Источник: [cJSON.h:244](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L244)
+Источник: [cJSON.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-244) · [Адаптер LMX: document.lm2:64281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64281)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_DeleteItemFromObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L244)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:244 (cjson: cJSON_DeleteItemFromObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-244) · [Адаптер LMX: document.lm2:64281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64281)
 
 
 <a id="method-capi_0f9e66223f1bfa29"></a>
@@ -1826,7 +1826,7 @@ document\json\cjson\DeleteItemFromObject(input_object input_string)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `string` | `const_char_ptr` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
+| `string` | `const: @char` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
 
 ```c
 CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObjectCaseSensitive ( cJSON * object , const char * string )
@@ -1834,7 +1834,7 @@ CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObjectCaseSensitive ( cJSON * object ,
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cJSON_DeleteItemFromObjectCaseSensitive`](../document.lm2#L64231):**
+**Форма вызова [`cJSON_DeleteItemFromObjectCaseSensitive`](../document.lm2#L64293):**
 
 ```lm2
 document\json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
@@ -1842,9 +1842,9 @@ document\json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
 
 **Реализация C:** [cJSON.c:2313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2313)
 
-Источник: [cJSON.h:245](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L245)
+Источник: [cJSON.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-245) · [Адаптер LMX: document.lm2:64281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64281)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_DeleteItemFromObjectCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L245)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:245 (cjson: cJSON_DeleteItemFromObjectCaseSensitive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-245) · [Адаптер LMX: document.lm2:64281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64281)
 
 
 <a id="method-capi_96fd59068a047c58"></a>
@@ -1865,7 +1865,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromArray ( cJSON * array , int which )
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_DetachItemFromArray`](../document.lm2#L64319):**
+**Форма вызова [`cJSON_DetachItemFromArray`](../document.lm2#L64381):**
 
 ```lm2
 document\json\cjson\DetachItemFromArray(input_array input_which)
@@ -1873,9 +1873,9 @@ document\json\cjson\DetachItemFromArray(input_array input_which)
 
 **Реализация C:** [cJSON.c:2279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2279)
 
-Источник: [cJSON.h:240](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L240)
+Источник: [cJSON.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-240) · [Адаптер LMX: document.lm2:64374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64374)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_DetachItemFromArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L240)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:240 (cjson: cJSON_DetachItemFromArray)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-240) · [Адаптер LMX: document.lm2:64374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64374)
 
 
 <a id="method-capi_b7e2e074353e57a1"></a>
@@ -1886,7 +1886,7 @@ document\json\cjson\DetachItemFromArray(input_array input_which)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `string` | `const_char_ptr` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
+| `string` | `const: @char` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1896,7 +1896,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromObject ( cJSON * object , const cha
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_DetachItemFromObject`](../document.lm2#L64209):**
+**Форма вызова [`cJSON_DetachItemFromObject`](../document.lm2#L64271):**
 
 ```lm2
 document\json\cjson\DetachItemFromObject(input_object input_string)
@@ -1904,9 +1904,9 @@ document\json\cjson\DetachItemFromObject(input_object input_string)
 
 **Реализация C:** [cJSON.c:2294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2294)
 
-Источник: [cJSON.h:242](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L242)
+Источник: [cJSON.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-242) · [Адаптер LMX: document.lm2:64264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64264)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_DetachItemFromObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L242)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:242 (cjson: cJSON_DetachItemFromObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-242) · [Адаптер LMX: document.lm2:64264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64264)
 
 
 <a id="method-capi_a7e695f9f8d08be0"></a>
@@ -1917,7 +1917,7 @@ document\json\cjson\DetachItemFromObject(input_object input_string)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `string` | `const_char_ptr` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
+| `string` | `const: @char` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1927,7 +1927,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromObjectCaseSensitive ( cJSON * objec
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_DetachItemFromObjectCaseSensitive`](../document.lm2#L64215):**
+**Форма вызова [`cJSON_DetachItemFromObjectCaseSensitive`](../document.lm2#L64277):**
 
 ```lm2
 document\json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
@@ -1935,9 +1935,9 @@ document\json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
 
 **Реализация C:** [cJSON.c:2301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2301)
 
-Источник: [cJSON.h:243](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L243)
+Источник: [cJSON.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-243) · [Адаптер LMX: document.lm2:64264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64264)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_DetachItemFromObjectCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L243)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:243 (cjson: cJSON_DetachItemFromObjectCaseSensitive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-243) · [Адаптер LMX: document.lm2:64264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64264)
 
 
 <a id="method-capi_c0efa9342246610d"></a>
@@ -1950,7 +1950,7 @@ document\json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parent` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `item` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `item` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -1960,7 +1960,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemViaPointer ( cJSON * parent , cJSON * c
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_DetachItemViaPointer`](../document.lm2#L64178):**
+**Форма вызова [`cJSON_DetachItemViaPointer`](../document.lm2#L64240):**
 
 ```lm2
 document\json\cjson\DetachItemViaPointer(input_parent input_item)
@@ -1968,9 +1968,9 @@ document\json\cjson\DetachItemViaPointer(input_parent input_item)
 
 **Реализация C:** [cJSON.c:2243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2243)
 
-Источник: [cJSON.h:238](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L238) · [cJSON.h:239](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L239)
+Источник: [cJSON.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-238) · [Адаптер LMX: document.lm2:64232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64232) · [cJSON.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-239) · [Адаптер LMX: document.lm2:64232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64232)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_DetachItemViaPointer](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L239)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:239 (cjson: cJSON_DetachItemViaPointer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-239) · [Адаптер LMX: document.lm2:64232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64232)
 
 
 <a id="method-capi_bc19b8166d03b36f"></a>
@@ -1982,7 +1982,7 @@ document\json\cjson\DetachItemViaPointer(input_parent input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `@const_cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `item` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `recurse` | `cJSON_bool` | Ненулевое значение рекурсивно копирует дочерние узлы вместе с выбранным узлом. † |
 
 **Тип результата LMX:** `@cJSON`.
@@ -1993,7 +1993,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_Duplicate ( const cJSON * item , cJSON_bool recur
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_Duplicate`](../document.lm2#L64382):**
+**Форма вызова [`cJSON_Duplicate`](../document.lm2#L64444):**
 
 ```lm2
 document\json\cjson\Duplicate(input_item input_recurse)
@@ -2001,9 +2001,9 @@ document\json\cjson\Duplicate(input_item input_recurse)
 
 **Реализация C:** [cJSON.c:2769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2769)
 
-Источник: [cJSON.h:254](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L254) · [cJSON.h:255](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L255)
+Источник: [cJSON.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-254) · [Адаптер LMX: document.lm2:64436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64436) · [cJSON.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-255) · [Адаптер LMX: document.lm2:64436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64436)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_Duplicate](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L255)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:255 (cjson: cJSON_Duplicate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-255) · [Адаптер LMX: document.lm2:64436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64436)
 
 
 <a id="method-capi_7ab11c51415909db"></a>
@@ -2015,7 +2015,7 @@ document\json\cjson\Duplicate(input_item input_recurse)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@const_cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `array` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `index` | `int` | Позиция элемента массива JSON для доступа либо изменения, начиная с нуля. † |
 
 **Тип результата LMX:** `@cJSON`.
@@ -2026,7 +2026,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_GetArrayItem ( const cJSON * array , int index )
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_GetArrayItem`](../document.lm2#L64407):**
+**Форма вызова [`cJSON_GetArrayItem`](../document.lm2#L64469):**
 
 ```lm2
 document\json\cjson\GetArrayItem(input_array input_index)
@@ -2034,9 +2034,9 @@ document\json\cjson\GetArrayItem(input_array input_index)
 
 **Реализация C:** [cJSON.c:1926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1926)
 
-Источник: [cJSON.h:175](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L175) · [cJSON.h:176](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L176)
+Источник: [cJSON.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-175) · [Адаптер LMX: document.lm2:64461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64461) · [cJSON.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-176) · [Адаптер LMX: document.lm2:64461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64461)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_GetArrayItem](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L176)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:176 (cjson: cJSON_GetArrayItem)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-176) · [Адаптер LMX: document.lm2:64461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64461)
 
 <a id="scenario-data_json_array_total"></a>
 **Прочитать числовой массив JSON**
@@ -2083,7 +2083,7 @@ JsonArrayTotal:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `array` | `@const_cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `array` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2093,7 +2093,7 @@ CJSON_PUBLIC ( int ) cJSON_GetArraySize ( const cJSON * array )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`cJSON_GetArraySize`](../document.lm2#L64541):**
+**Форма вызова [`cJSON_GetArraySize`](../document.lm2#L64603):**
 
 ```lm2
 document\json\cjson\GetArraySize(input_array)
@@ -2101,9 +2101,9 @@ document\json\cjson\GetArraySize(input_array)
 
 **Реализация C:** [cJSON.c:1884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1884)
 
-Источник: [cJSON.h:173](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L173) · [cJSON.h:174](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L174)
+Источник: [cJSON.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-173) · [Адаптер LMX: document.lm2:64597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64597) · [cJSON.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-174) · [Адаптер LMX: document.lm2:64597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64597)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_GetArraySize](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L174)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:174 (cjson: cJSON_GetArraySize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-174) · [Адаптер LMX: document.lm2:64597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64597)
 
 
 <a id="method-capi_34d6625128c4b72a"></a>
@@ -2115,7 +2115,7 @@ document\json\cjson\GetArraySize(input_array)
 
 Без аргументов.
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 CJSON_PUBLIC ( const char * ) cJSON_GetErrorPtr ( void )
@@ -2123,7 +2123,7 @@ CJSON_PUBLIC ( const char * ) cJSON_GetErrorPtr ( void )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`cJSON_GetErrorPtr`](../document.lm2#L64434):**
+**Форма вызова [`cJSON_GetErrorPtr`](../document.lm2#L64496):**
 
 ```lm2
 document\json\cjson\GetErrorPtr()
@@ -2131,9 +2131,9 @@ document\json\cjson\GetErrorPtr()
 
 **Реализация C:** [cJSON.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-94)
 
-Источник: [cJSON.h:181](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L181) · [cJSON.h:182](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L182)
+Источник: [cJSON.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-181) · [Адаптер LMX: document.lm2:64489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64489) · [cJSON.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-182) · [Адаптер LMX: document.lm2:64489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64489)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_GetErrorPtr](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L182)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:182 (cjson: cJSON_GetErrorPtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-182) · [Адаптер LMX: document.lm2:64489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64489)
 
 
 <a id="method-capi_298964f847a81abd"></a>
@@ -2143,7 +2143,7 @@ document\json\cjson\GetErrorPtr()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `item` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `double`.
 
@@ -2153,7 +2153,7 @@ CJSON_PUBLIC ( double ) cJSON_GetNumberValue ( const cJSON * const item )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`cJSON_GetNumberValue`](../document.lm2#L63807):**
+**Форма вызова [`cJSON_GetNumberValue`](../document.lm2#L63865):**
 
 ```lm2
 document\json\cjson\GetNumberValue(input_item)
@@ -2173,9 +2173,9 @@ double: total 3.0 * unitPrice
 
 **Реализация C:** [cJSON.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-109)
 
-Источник: [cJSON.h:186](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L186)
+Источник: [cJSON.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-186) · [Адаптер LMX: document.lm2:63860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63860)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_GetNumberValue](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L186)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:186 (cjson: cJSON_GetNumberValue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-186) · [Адаптер LMX: document.lm2:63860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63860)
 
 
 <a id="method-capi_4fc6f4796a64735d"></a>
@@ -2187,8 +2187,8 @@ double: total 3.0 * unitPrice
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `string` | `const_char_ptr_const` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
+| `object` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `string` | `const: @char` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -2198,7 +2198,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItem ( const cJSON * const object , cons
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_GetObjectItem`](../document.lm2#L64065):**
+**Форма вызова [`cJSON_GetObjectItem`](../document.lm2#L64123):**
 
 ```lm2
 document\json\cjson\GetObjectItem(input_object input_string)
@@ -2206,9 +2206,9 @@ document\json\cjson\GetObjectItem(input_object input_string)
 
 **Реализация C:** [cJSON.c:1968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1968)
 
-Источник: [cJSON.h:177](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L177) · [cJSON.h:178](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L178)
+Источник: [cJSON.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-177) · [Адаптер LMX: document.lm2:64115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64115) · [cJSON.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-178) · [Адаптер LMX: document.lm2:64115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64115)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_GetObjectItem](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L178)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:178 (cjson: cJSON_GetObjectItem)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-178) · [Адаптер LMX: document.lm2:64115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64115)
 
 
 <a id="method-capi_d0b754680b26cd14"></a>
@@ -2218,8 +2218,8 @@ document\json\cjson\GetObjectItem(input_object input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `string` | `const_char_ptr_const` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
+| `object` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `string` | `const: @char` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -2229,7 +2229,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItemCaseSensitive ( const cJSON * const 
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_GetObjectItemCaseSensitive`](../document.lm2#L64071):**
+**Форма вызова [`cJSON_GetObjectItemCaseSensitive`](../document.lm2#L64129):**
 
 ```lm2
 document\json\cjson\GetObjectItemCaseSensitive(input_object input_string)
@@ -2237,9 +2237,9 @@ document\json\cjson\GetObjectItemCaseSensitive(input_object input_string)
 
 **Реализация C:** [cJSON.c:1973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1973)
 
-Источник: [cJSON.h:179](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L179)
+Источник: [cJSON.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-179) · [Адаптер LMX: document.lm2:64115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64115)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_GetObjectItemCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L179)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:179 (cjson: cJSON_GetObjectItemCaseSensitive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-179) · [Адаптер LMX: document.lm2:64115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64115)
 
 
 <a id="method-capi_262fa54ff6113e0d"></a>
@@ -2251,7 +2251,7 @@ document\json\cjson\GetObjectItemCaseSensitive(input_object input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `item` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2261,7 +2261,7 @@ CJSON_PUBLIC ( char * ) cJSON_GetStringValue ( const cJSON * const item )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`cJSON_GetStringValue`](../document.lm2#L63817):**
+**Форма вызова [`cJSON_GetStringValue`](../document.lm2#L63875):**
 
 ```lm2
 document\json\cjson\GetStringValue(input_item)
@@ -2269,9 +2269,9 @@ document\json\cjson\GetStringValue(input_item)
 
 **Реализация C:** [cJSON.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-99)
 
-Источник: [cJSON.h:184](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L184) · [cJSON.h:185](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L185)
+Источник: [cJSON.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-184) · [Адаптер LMX: document.lm2:63869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63869) · [cJSON.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-185) · [Адаптер LMX: document.lm2:63869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63869)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_GetStringValue](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L185)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:185 (cjson: cJSON_GetStringValue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-185) · [Адаптер LMX: document.lm2:63869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63869)
 
 
 <a id="method-capi_0c8915191b68c279"></a>
@@ -2281,8 +2281,8 @@ document\json\cjson\GetStringValue(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@const_cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `string` | `const_char_ptr` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
+| `object` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `string` | `const: @char` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2292,7 +2292,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_HasObjectItem ( const cJSON * object , const c
 
 **Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_HasObjectItem`](../document.lm2#L64394):**
+**Форма вызова [`cJSON_HasObjectItem`](../document.lm2#L64456):**
 
 ```lm2
 document\json\cjson\HasObjectItem(input_object input_string)
@@ -2300,9 +2300,9 @@ document\json\cjson\HasObjectItem(input_object input_string)
 
 **Реализация C:** [cJSON.c:1978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1978)
 
-Источник: [cJSON.h:180](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L180)
+Источник: [cJSON.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-180) · [Адаптер LMX: document.lm2:64449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64449)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_HasObjectItem](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L180)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:180 (cjson: cJSON_HasObjectItem)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-180) · [Адаптер LMX: document.lm2:64449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64449)
 
 
 <a id="method-capi_df737a5add77b3f8"></a>
@@ -2322,7 +2322,7 @@ CJSON_PUBLIC ( void ) cJSON_InitHooks ( cJSON_Hooks * hooks )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cJSON_InitHooks`](../document.lm2#L64518):**
+**Форма вызова [`cJSON_InitHooks`](../document.lm2#L64580):**
 
 ```lm2
 document\json\cjson\InitHooks(input_hooks)
@@ -2330,9 +2330,9 @@ document\json\cjson\InitHooks(input_hooks)
 
 **Реализация C:** [cJSON.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-209)
 
-Источник: [cJSON.h:149](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L149) · [cJSON.h:150](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L150)
+Источник: [cJSON.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-149) · [Адаптер LMX: document.lm2:64575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64575) · [cJSON.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-150) · [Адаптер LMX: document.lm2:64575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64575)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_InitHooks](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L150)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:150 (cjson: cJSON_InitHooks)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-150) · [Адаптер LMX: document.lm2:64575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64575)
 
 
 <a id="method-capi_0f91941d3da3dfc9"></a>
@@ -2356,7 +2356,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_InsertItemInArray ( cJSON * array , int which 
 
 **Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_InsertItemInArray`](../document.lm2#L64344):**
+**Форма вызова [`cJSON_InsertItemInArray`](../document.lm2#L64406):**
 
 ```lm2
 document\json\cjson\InsertItemInArray(input_array input_which input_newitem)
@@ -2364,9 +2364,9 @@ document\json\cjson\InsertItemInArray(input_array input_which input_newitem)
 
 **Реализация C:** [cJSON.c:2319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2319)
 
-Источник: [cJSON.h:247](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L247) · [cJSON.h:248](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L248)
+Источник: [cJSON.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-247) · [Адаптер LMX: document.lm2:64396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64396) · [cJSON.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-248) · [Адаптер LMX: document.lm2:64396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64396)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_InsertItemInArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L248)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:248 (cjson: cJSON_InsertItemInArray)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-248) · [Адаптер LMX: document.lm2:64396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64396)
 
 
 <a id="method-capi_40f72071b318024b"></a>
@@ -2376,7 +2376,7 @@ document\json\cjson\InsertItemInArray(input_array input_which input_newitem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `item` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2386,7 +2386,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsArray ( const cJSON * const item )
 
 **Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_IsArray`](../document.lm2#L63752):**
+**Форма вызова [`cJSON_IsArray`](../document.lm2#L63810):**
 
 ```lm2
 document\json\cjson\IsArray(input_item)
@@ -2394,9 +2394,9 @@ document\json\cjson\IsArray(input_item)
 
 **Реализация C:** [cJSON.c:3027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3027)
 
-Источник: [cJSON.h:196](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L196)
+Источник: [cJSON.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-196) · [Адаптер LMX: document.lm2:63805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63805)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_IsArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L196)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:196 (cjson: cJSON_IsArray)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-196) · [Адаптер LMX: document.lm2:63805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63805)
 
 
 <a id="method-capi_6a0ddea37a20d74e"></a>
@@ -2406,7 +2406,7 @@ document\json\cjson\IsArray(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `item` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2416,7 +2416,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsBool ( const cJSON * const item )
 
 **Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_IsBool`](../document.lm2#L63757):**
+**Форма вызова [`cJSON_IsBool`](../document.lm2#L63815):**
 
 ```lm2
 document\json\cjson\IsBool(input_item)
@@ -2424,9 +2424,9 @@ document\json\cjson\IsBool(input_item)
 
 **Реализация C:** [cJSON.c:2988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2988)
 
-Источник: [cJSON.h:192](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L192)
+Источник: [cJSON.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-192) · [Адаптер LMX: document.lm2:63805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63805)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_IsBool](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L192)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:192 (cjson: cJSON_IsBool)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-192) · [Адаптер LMX: document.lm2:63805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63805)
 
 
 <a id="method-capi_c571cb2e33aa3ded"></a>
@@ -2436,7 +2436,7 @@ document\json\cjson\IsBool(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `item` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2446,7 +2446,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsFalse ( const cJSON * const item )
 
 **Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_IsFalse`](../document.lm2#L63762):**
+**Форма вызова [`cJSON_IsFalse`](../document.lm2#L63820):**
 
 ```lm2
 document\json\cjson\IsFalse(input_item)
@@ -2454,9 +2454,9 @@ document\json\cjson\IsFalse(input_item)
 
 **Реализация C:** [cJSON.c:2967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2967)
 
-Источник: [cJSON.h:190](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L190)
+Источник: [cJSON.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-190) · [Адаптер LMX: document.lm2:63805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63805)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_IsFalse](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L190)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:190 (cjson: cJSON_IsFalse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-190) · [Адаптер LMX: document.lm2:63805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63805)
 
 
 <a id="method-capi_f6edb7b8f71c3b58"></a>
@@ -2468,7 +2468,7 @@ document\json\cjson\IsFalse(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `item` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2478,7 +2478,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsInvalid ( const cJSON * const item )
 
 **Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_IsInvalid`](../document.lm2#L63768):**
+**Форма вызова [`cJSON_IsInvalid`](../document.lm2#L63826):**
 
 ```lm2
 document\json\cjson\IsInvalid(input_item)
@@ -2486,9 +2486,9 @@ document\json\cjson\IsInvalid(input_item)
 
 **Реализация C:** [cJSON.c:2957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2957)
 
-Источник: [cJSON.h:188](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L188) · [cJSON.h:189](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L189)
+Источник: [cJSON.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-188) · [Адаптер LMX: document.lm2:63805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63805) · [cJSON.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-189) · [Адаптер LMX: document.lm2:63805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63805)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_IsInvalid](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L189)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:189 (cjson: cJSON_IsInvalid)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-189) · [Адаптер LMX: document.lm2:63805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63805)
 
 
 <a id="method-capi_947bbfc53ed53b1c"></a>
@@ -2498,7 +2498,7 @@ document\json\cjson\IsInvalid(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `item` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2508,7 +2508,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsNull ( const cJSON * const item )
 
 **Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_IsNull`](../document.lm2#L63773):**
+**Форма вызова [`cJSON_IsNull`](../document.lm2#L63831):**
 
 ```lm2
 document\json\cjson\IsNull(input_item)
@@ -2516,9 +2516,9 @@ document\json\cjson\IsNull(input_item)
 
 **Реализация C:** [cJSON.c:2997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2997)
 
-Источник: [cJSON.h:193](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L193)
+Источник: [cJSON.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-193) · [Адаптер LMX: document.lm2:63805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63805)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_IsNull](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L193)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:193 (cjson: cJSON_IsNull)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-193) · [Адаптер LMX: document.lm2:63805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63805)
 
 
 <a id="method-capi_b9de74b4c3d2ce70"></a>
@@ -2528,7 +2528,7 @@ document\json\cjson\IsNull(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `item` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2538,7 +2538,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsNumber ( const cJSON * const item )
 
 **Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_IsNumber`](../document.lm2#L63778):**
+**Форма вызова [`cJSON_IsNumber`](../document.lm2#L63836):**
 
 ```lm2
 document\json\cjson\IsNumber(input_item)
@@ -2546,9 +2546,9 @@ document\json\cjson\IsNumber(input_item)
 
 **Реализация C:** [cJSON.c:3007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3007)
 
-Источник: [cJSON.h:194](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L194)
+Источник: [cJSON.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-194) · [Адаптер LMX: document.lm2:63805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63805)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_IsNumber](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L194)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:194 (cjson: cJSON_IsNumber)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-194) · [Адаптер LMX: document.lm2:63805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63805)
 
 
 <a id="method-capi_a563c3dcd6c9d40b"></a>
@@ -2558,7 +2558,7 @@ document\json\cjson\IsNumber(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `item` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2568,7 +2568,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsObject ( const cJSON * const item )
 
 **Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_IsObject`](../document.lm2#L63783):**
+**Форма вызова [`cJSON_IsObject`](../document.lm2#L63841):**
 
 ```lm2
 document\json\cjson\IsObject(input_item)
@@ -2576,9 +2576,9 @@ document\json\cjson\IsObject(input_item)
 
 **Реализация C:** [cJSON.c:3037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3037)
 
-Источник: [cJSON.h:197](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L197)
+Источник: [cJSON.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-197) · [Адаптер LMX: document.lm2:63805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63805)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_IsObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L197)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:197 (cjson: cJSON_IsObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-197) · [Адаптер LMX: document.lm2:63805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63805)
 
 
 <a id="method-capi_3c12740fda6d7661"></a>
@@ -2588,7 +2588,7 @@ document\json\cjson\IsObject(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `item` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2598,7 +2598,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsRaw ( const cJSON * const item )
 
 **Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_IsRaw`](../document.lm2#L63788):**
+**Форма вызова [`cJSON_IsRaw`](../document.lm2#L63846):**
 
 ```lm2
 document\json\cjson\IsRaw(input_item)
@@ -2606,9 +2606,9 @@ document\json\cjson\IsRaw(input_item)
 
 **Реализация C:** [cJSON.c:3047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3047)
 
-Источник: [cJSON.h:198](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L198)
+Источник: [cJSON.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-198) · [Адаптер LMX: document.lm2:63805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63805)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_IsRaw](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L198)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:198 (cjson: cJSON_IsRaw)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-198) · [Адаптер LMX: document.lm2:63805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63805)
 
 
 <a id="method-capi_cfea6d78c22a84c5"></a>
@@ -2618,7 +2618,7 @@ document\json\cjson\IsRaw(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `item` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2628,7 +2628,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsString ( const cJSON * const item )
 
 **Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_IsString`](../document.lm2#L63793):**
+**Форма вызова [`cJSON_IsString`](../document.lm2#L63851):**
 
 ```lm2
 document\json\cjson\IsString(input_item)
@@ -2636,9 +2636,9 @@ document\json\cjson\IsString(input_item)
 
 **Реализация C:** [cJSON.c:3017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3017)
 
-Источник: [cJSON.h:195](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L195)
+Источник: [cJSON.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-195) · [Адаптер LMX: document.lm2:63805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63805)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_IsString](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L195)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:195 (cjson: cJSON_IsString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-195) · [Адаптер LMX: document.lm2:63805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63805)
 
 
 <a id="method-capi_451fad2f91a06a8f"></a>
@@ -2648,7 +2648,7 @@ document\json\cjson\IsString(input_item)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `const_cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `item` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2658,7 +2658,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsTrue ( const cJSON * const item )
 
 **Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_IsTrue`](../document.lm2#L63798):**
+**Форма вызова [`cJSON_IsTrue`](../document.lm2#L63856):**
 
 ```lm2
 document\json\cjson\IsTrue(input_item)
@@ -2666,9 +2666,9 @@ document\json\cjson\IsTrue(input_item)
 
 **Реализация C:** [cJSON.c:2977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2977)
 
-Источник: [cJSON.h:191](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L191)
+Источник: [cJSON.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-191) · [Адаптер LMX: document.lm2:63805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63805)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_IsTrue](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L191)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:191 (cjson: cJSON_IsTrue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-191) · [Адаптер LMX: document.lm2:63805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63805)
 
 
 <a id="method-capi_b9b4174e0abfe58c"></a>
@@ -2688,7 +2688,7 @@ CJSON_PUBLIC ( void ) cJSON_Minify ( char * json )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cJSON_Minify`](../document.lm2#L64530):**
+**Форма вызова [`cJSON_Minify`](../document.lm2#L64592):**
 
 ```lm2
 document\json\cjson\Minify(input_json)
@@ -2696,9 +2696,9 @@ document\json\cjson\Minify(input_json)
 
 **Реализация C:** [cJSON.c:2909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2909)
 
-Источник: [cJSON.h:263](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L263) · [cJSON.h:266](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L266)
+Источник: [cJSON.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-263) · [Адаптер LMX: document.lm2:64585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64585) · [cJSON.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-266) · [Адаптер LMX: document.lm2:64585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64585)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_Minify](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L266)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:266 (cjson: cJSON_Minify)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-266) · [Адаптер LMX: document.lm2:64585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64585)
 
 
 <a id="method-capi_c222152e596a3f84"></a>
@@ -2710,7 +2710,7 @@ document\json\cjson\Minify(input_json)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const_char_ptr` | Входной текст JSON для разбора в дерево значений. † |
+| `value` | `const: @char` | Входной текст JSON для разбора в дерево значений. † |
 
 **Тип результата LMX:** `@cJSON`.
 
@@ -2720,7 +2720,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_Parse ( const char * value )
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_Parse`](../document.lm2#L63865):**
+**Форма вызова [`cJSON_Parse`](../document.lm2#L63923):**
 
 ```lm2
 document\json\cjson\Parse(input_value)
@@ -2728,9 +2728,9 @@ document\json\cjson\Parse(input_value)
 
 **Реализация C:** [cJSON.c:1222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1222)
 
-Источник: [cJSON.h:153](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L153) · [cJSON.h:154](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L154)
+Источник: [cJSON.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-153) · [Адаптер LMX: document.lm2:63917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63917) · [cJSON.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-154) · [Адаптер LMX: document.lm2:63917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63917)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_Parse](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L154)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:154 (cjson: cJSON_Parse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-154) · [Адаптер LMX: document.lm2:63917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63917)
 
 
 <a id="method-capi_38d234b288ea6b0c"></a>
@@ -2740,7 +2740,7 @@ document\json\cjson\Parse(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const_char_ptr` | Входной текст JSON для разбора в дерево значений. † |
+| `value` | `const: @char` | Входной текст JSON для разбора в дерево значений. † |
 | `buffer_length` | `size_t` | Число доступных байтов входного буфера JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
@@ -2751,7 +2751,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithLength ( const char * value , size_t buf
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_ParseWithLength`](../document.lm2#L64111):**
+**Форма вызова [`cJSON_ParseWithLength`](../document.lm2#L64171):**
 
 ```lm2
 document\json\cjson\ParseWithLength(input_value input_buffer_length)
@@ -2771,9 +2771,9 @@ int: hasAddress address != 0
 
 **Реализация C:** [cJSON.c:1227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1227)
 
-Источник: [cJSON.h:155](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L155)
+Источник: [cJSON.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-155) · [Адаптер LMX: document.lm2:64164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64164)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_ParseWithLength](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L155)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:155 (cjson: cJSON_ParseWithLength)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-155) · [Адаптер LMX: document.lm2:64164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64164)
 
 
 <a id="method-capi_2f39b2e2b0a8865a"></a>
@@ -2783,9 +2783,9 @@ int: hasAddress address != 0
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const_char_ptr` | Входной текст JSON для разбора в дерево значений. † |
+| `value` | `const: @char` | Входной текст JSON для разбора в дерево значений. † |
 | `buffer_length` | `size_t` | Число доступных байтов входного буфера JSON. † |
-| `return_parse_end` | `const_char_ptr_ptr` | Принимает позицию после разобранного значения либо позицию ошибки при неудаче. † |
+| `return_parse_end` | `const: @@char` | Принимает позицию после разобранного значения либо позицию ошибки при неудаче. † |
 | `require_null_terminated` | `cJSON_bool` | Ненулевое значение требует завершающего нуля после разобранного значения JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
@@ -2796,7 +2796,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithLengthOpts ( const char * value , size_t
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_ParseWithLengthOpts`](../document.lm2#L64127):**
+**Форма вызова [`cJSON_ParseWithLengthOpts`](../document.lm2#L64189):**
 
 ```lm2
 document\json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_return_parse_end input_require_null_terminated)
@@ -2804,9 +2804,9 @@ document\json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_re
 
 **Реализация C:** [cJSON.c:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1142)
 
-Источник: [cJSON.h:159](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L159)
+Источник: [cJSON.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-159) · [Адаптер LMX: document.lm2:64176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64176)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_ParseWithLengthOpts](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L159)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:159 (cjson: cJSON_ParseWithLengthOpts)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-159) · [Адаптер LMX: document.lm2:64176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64176)
 
 
 <a id="method-capi_dd90774df991f74c"></a>
@@ -2818,8 +2818,8 @@ document\json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_re
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const_char_ptr` | Входной текст JSON для разбора в дерево значений. † |
-| `return_parse_end` | `const_char_ptr_ptr` | Принимает позицию после разобранного значения либо позицию ошибки при неудаче. † |
+| `value` | `const: @char` | Входной текст JSON для разбора в дерево значений. † |
+| `return_parse_end` | `const: @@char` | Принимает позицию после разобранного значения либо позицию ошибки при неудаче. † |
 | `require_null_terminated` | `cJSON_bool` | Ненулевое значение требует завершающего нуля после разобранного значения JSON. † |
 
 **Тип результата LMX:** `@cJSON`.
@@ -2830,7 +2830,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithOpts ( const char * value , const char *
 
 **Нативный результат:** `cJSON *`.
 
-**Форма вызова [`cJSON_ParseWithOpts`](../document.lm2#L64087):**
+**Форма вызова [`cJSON_ParseWithOpts`](../document.lm2#L64147):**
 
 ```lm2
 document\json\cjson\ParseWithOpts(input_value input_return_parse_end input_require_null_terminated)
@@ -2838,9 +2838,9 @@ document\json\cjson\ParseWithOpts(input_value input_return_parse_end input_requi
 
 **Реализация C:** [cJSON.c:1126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1126)
 
-Источник: [cJSON.h:157](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L157) · [cJSON.h:158](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L158)
+Источник: [cJSON.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-157) · [Адаптер LMX: document.lm2:64134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64134) · [cJSON.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-158) · [Адаптер LMX: document.lm2:64134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64134)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_ParseWithOpts](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L158)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:158 (cjson: cJSON_ParseWithOpts)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-158) · [Адаптер LMX: document.lm2:64134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64134)
 
 
 <a id="method-capi_daa1ad85f1c3d335"></a>
@@ -2852,7 +2852,7 @@ document\json\cjson\ParseWithOpts(input_value input_return_parse_end input_requi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `@const_cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `item` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -2882,7 +2882,7 @@ if (buf == NULL)
 
 Лицензия примера — MIT.
 
-**Форма вызова [`cJSON_Print`](../document.lm2#L64566):**
+**Форма вызова [`cJSON_Print`](../document.lm2#L64628):**
 
 ```lm2
 document\json\cjson\Print(input_item)
@@ -2902,9 +2902,9 @@ int: hasAddress address != 0
 
 **Реализация C:** [cJSON.c:1302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1302)
 
-Источник: [cJSON.h:161](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L161) · [cJSON.h:162](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L162) · [test.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L53)
+Источник: [cJSON.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-161) · [Адаптер LMX: document.lm2:64622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64622) · [cJSON.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-162) · [Адаптер LMX: document.lm2:64622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64622) · [test.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-53)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_Print](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L162)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:162 (cjson: cJSON_Print)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-162) · [Адаптер LMX: document.lm2:64622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64622)
 
 
 <a id="method-capi_637eec934817bced"></a>
@@ -2916,7 +2916,7 @@ int: hasAddress address != 0
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `@const_cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `item` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `prebuffer` | `int` | Начальная оценка вместимости выходного буфера в байтах до автоматического расширения. † |
 | `fmt` | `cJSON_bool` | Ненулевое значение запрашивает форматированный вывод с отступами и пробелами. † |
 
@@ -2928,7 +2928,7 @@ CJSON_PUBLIC ( char * ) cJSON_PrintBuffered ( const cJSON * item , int prebuffer
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`cJSON_PrintBuffered`](../document.lm2#L64423):**
+**Форма вызова [`cJSON_PrintBuffered`](../document.lm2#L64485):**
 
 ```lm2
 document\json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
@@ -2936,9 +2936,9 @@ document\json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
 
 **Реализация C:** [cJSON.c:1312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1312)
 
-Источник: [cJSON.h:165](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L165) · [cJSON.h:166](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L166)
+Источник: [cJSON.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-165) · [Адаптер LMX: document.lm2:64474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64474) · [cJSON.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-166) · [Адаптер LMX: document.lm2:64474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64474)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_PrintBuffered](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L166)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:166 (cjson: cJSON_PrintBuffered)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-166) · [Адаптер LMX: document.lm2:64474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64474)
 
 
 <a id="method-capi_f95daf60173b78e0"></a>
@@ -2952,8 +2952,8 @@ document\json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
 |---|---|---|
 | `item` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `buffer` | `@char` | Предоставленный вызывающим кодом буфер для сериализованного текста JSON. † |
-| `length` | `const_int` | Вместимость предоставленного выходного буфера в байтах. † |
-| `format` | `const_cJSON_bool` | Ненулевое значение запрашивает читаемый вывод с отступами. † |
+| `length` | `const: int` | Вместимость предоставленного выходного буфера в байтах. † |
+| `format` | `const: cJSON_bool` | Ненулевое значение запрашивает читаемый вывод с отступами. † |
 
 **Тип результата LMX:** `cJSON_bool`.
 
@@ -2983,7 +2983,7 @@ if (!cJSON_PrintPreallocated(root, buf, (int)len, 1)) {
 
 Лицензия примера — MIT.
 
-**Форма вызова [`cJSON_PrintPreallocated`](../document.lm2#L64369):**
+**Форма вызова [`cJSON_PrintPreallocated`](../document.lm2#L64431):**
 
 ```lm2
 document\json\cjson\PrintPreallocated(input_item input_buffer input_length input_format)
@@ -2991,9 +2991,9 @@ document\json\cjson\PrintPreallocated(input_item input_buffer input_length input
 
 **Реализация C:** [cJSON.c:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1343)
 
-Источник: [cJSON.h:168](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L168) · [cJSON.h:169](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L169) · [test.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L75)
+Источник: [cJSON.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-168) · [Адаптер LMX: document.lm2:64418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64418) · [cJSON.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-169) · [Адаптер LMX: document.lm2:64418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64418) · [test.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-75)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_PrintPreallocated](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L169)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:169 (cjson: cJSON_PrintPreallocated)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-169) · [Адаптер LMX: document.lm2:64418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64418)
 
 
 <a id="method-capi_7a063f6659c8e1d6"></a>
@@ -3005,7 +3005,7 @@ document\json\cjson\PrintPreallocated(input_item input_buffer input_length input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `item` | `@const_cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `item` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -3015,7 +3015,7 @@ CJSON_PUBLIC ( char * ) cJSON_PrintUnformatted ( const cJSON * item )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`cJSON_PrintUnformatted`](../document.lm2#L64572):**
+**Форма вызова [`cJSON_PrintUnformatted`](../document.lm2#L64634):**
 
 ```lm2
 document\json\cjson\PrintUnformatted(input_item)
@@ -3023,9 +3023,9 @@ document\json\cjson\PrintUnformatted(input_item)
 
 **Реализация C:** [cJSON.c:1307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1307)
 
-Источник: [cJSON.h:163](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L163) · [cJSON.h:164](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L164)
+Источник: [cJSON.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-163) · [Адаптер LMX: document.lm2:64622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64622) · [cJSON.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-164) · [Адаптер LMX: document.lm2:64622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64622)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_PrintUnformatted](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L164)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:164 (cjson: cJSON_PrintUnformatted)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-164) · [Адаптер LMX: document.lm2:64622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64622)
 
 <a id="scenario-data_json_build_roundtrip"></a>
 **Собрать JSON и прочитать его обратно**
@@ -3082,7 +3082,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInArray ( cJSON * array , int which
 
 **Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_ReplaceItemInArray`](../document.lm2#L64351):**
+**Форма вызова [`cJSON_ReplaceItemInArray`](../document.lm2#L64413):**
 
 ```lm2
 document\json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
@@ -3090,9 +3090,9 @@ document\json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
 
 **Реализация C:** [cJSON.c:2402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2402)
 
-Источник: [cJSON.h:250](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L250)
+Источник: [cJSON.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-250) · [Адаптер LMX: document.lm2:64396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64396)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_ReplaceItemInArray](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L250)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:250 (cjson: cJSON_ReplaceItemInArray)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-250) · [Адаптер LMX: document.lm2:64396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64396)
 
 
 <a id="method-capi_b287c1ebacdd63b8"></a>
@@ -3103,7 +3103,7 @@ document\json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `string` | `const_char_ptr` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
+| `string` | `const: @char` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
 | `newitem` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
@@ -3114,7 +3114,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInObject ( cJSON * object , const c
 
 **Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_ReplaceItemInObject`](../document.lm2#L64287):**
+**Форма вызова [`cJSON_ReplaceItemInObject`](../document.lm2#L64349):**
 
 ```lm2
 document\json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
@@ -3122,9 +3122,9 @@ document\json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
 
 **Реализация C:** [cJSON.c:2435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2435)
 
-Источник: [cJSON.h:251](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L251)
+Источник: [cJSON.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-251) · [Адаптер LMX: document.lm2:64340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64340)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_ReplaceItemInObject](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L251)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:251 (cjson: cJSON_ReplaceItemInObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-251) · [Адаптер LMX: document.lm2:64340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64340)
 
 
 <a id="method-capi_91544beecd21763f"></a>
@@ -3135,7 +3135,7 @@ document\json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `string` | `const_char_ptr` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
+| `string` | `const: @char` | Имя поля объекта JSON, выбираемого или записываемого операцией. † |
 | `newitem` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
@@ -3146,7 +3146,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInObjectCaseSensitive ( cJSON * obj
 
 **Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_ReplaceItemInObjectCaseSensitive`](../document.lm2#L64294):**
+**Форма вызова [`cJSON_ReplaceItemInObjectCaseSensitive`](../document.lm2#L64356):**
 
 ```lm2
 document\json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string input_newitem)
@@ -3154,9 +3154,9 @@ document\json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string i
 
 **Реализация C:** [cJSON.c:2440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2440)
 
-Источник: [cJSON.h:252](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L252)
+Источник: [cJSON.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-252) · [Адаптер LMX: document.lm2:64340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64340)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_ReplaceItemInObjectCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L252)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:252 (cjson: cJSON_ReplaceItemInObjectCaseSensitive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-252) · [Адаптер LMX: document.lm2:64340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64340)
 
 
 <a id="method-capi_e6ef052750e8a8e5"></a>
@@ -3166,8 +3166,8 @@ document\json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parent` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `item` | `cJSON_ptr_const` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `parent` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
+| `item` | `const: @cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 | `replacement` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
 
 **Тип результата LMX:** `cJSON_bool`.
@@ -3178,7 +3178,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemViaPointer ( cJSON * const parent ,
 
 **Нативный результат:** `cJSON_bool`.
 
-**Форма вызова [`cJSON_ReplaceItemViaPointer`](../document.lm2#L63889):**
+**Форма вызова [`cJSON_ReplaceItemViaPointer`](../document.lm2#L63947):**
 
 ```lm2
 document\json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacement)
@@ -3186,9 +3186,9 @@ document\json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacem
 
 **Реализация C:** [cJSON.c:2353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2353)
 
-Источник: [cJSON.h:249](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L249)
+Источник: [cJSON.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-249) · [Адаптер LMX: document.lm2:63938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63938)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_ReplaceItemViaPointer](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L249)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:249 (cjson: cJSON_ReplaceItemViaPointer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-249) · [Адаптер LMX: document.lm2:63938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63938)
 
 
 <a id="method-capi_64fd9ff7160b37f2"></a>
@@ -3211,7 +3211,7 @@ CJSON_PUBLIC ( double ) cJSON_SetNumberHelper ( cJSON * object , double number )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`cJSON_SetNumberHelper`](../document.lm2#L64307):**
+**Форма вызова [`cJSON_SetNumberHelper`](../document.lm2#L64369):**
 
 ```lm2
 document\json\cjson\SetNumberHelper(input_object input_number)
@@ -3219,9 +3219,9 @@ document\json\cjson\SetNumberHelper(input_object input_number)
 
 **Реализация C:** [cJSON.c:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-411)
 
-Источник: [cJSON.h:282](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L282) · [cJSON.h:283](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L283)
+Источник: [cJSON.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-282) · [Адаптер LMX: document.lm2:64361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64361) · [cJSON.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-283) · [Адаптер LMX: document.lm2:64361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64361)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_SetNumberHelper](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L283)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:283 (cjson: cJSON_SetNumberHelper)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-283) · [Адаптер LMX: document.lm2:64361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64361)
 
 
 <a id="method-capi_e0fcbbfe16a474bd"></a>
@@ -3234,7 +3234,7 @@ document\json\cjson\SetNumberHelper(input_object input_number)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `object` | `@cJSON` | Узел значения JSON и его связи внутри объекта или массива JSON. † |
-| `valuestring` | `const_char_ptr` | Новое строковое значение для копирования в существующий строковый узел JSON. † |
+| `valuestring` | `const: @char` | Новое строковое значение для копирования в существующий строковый узел JSON. † |
 
 **Тип результата LMX:** `@char`.
 
@@ -3244,7 +3244,7 @@ CJSON_PUBLIC ( char * ) cJSON_SetValuestring ( cJSON * object , const char * val
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`cJSON_SetValuestring`](../document.lm2#L64243):**
+**Форма вызова [`cJSON_SetValuestring`](../document.lm2#L64305):**
 
 ```lm2
 document\json\cjson\SetValuestring(input_object input_valuestring)
@@ -3252,9 +3252,9 @@ document\json\cjson\SetValuestring(input_object input_valuestring)
 
 **Реализация C:** [cJSON.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-430)
 
-Источник: [cJSON.h:285](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L285) · [cJSON.h:286](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L286)
+Источник: [cJSON.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-285) · [Адаптер LMX: document.lm2:64297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64297) · [cJSON.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-286) · [Адаптер LMX: document.lm2:64297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64297)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_SetValuestring](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L286)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:286 (cjson: cJSON_SetValuestring)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-286) · [Адаптер LMX: document.lm2:64297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64297)
 
 
 <a id="method-capi_f06f233d0a8ebb48"></a>
@@ -3266,7 +3266,7 @@ document\json\cjson\SetValuestring(input_object input_valuestring)
 
 Без аргументов.
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 CJSON_PUBLIC ( const char * ) cJSON_Version ( void )
@@ -3293,7 +3293,7 @@ int CJSON_CDECL main(void)
 
 Лицензия примера — MIT.
 
-**Форма вызова [`cJSON_Version`](../document.lm2#L64440):**
+**Форма вызова [`cJSON_Version`](../document.lm2#L64502):**
 
 ```lm2
 document\json\cjson\Version()
@@ -3305,7 +3305,7 @@ document\json\cjson\Version()
 Сохраним адрес, возвращённый `Version`, и проверим его перед обращением к данным.
 
 ```lm2
-const_char_ptr: address document\json\cjson\Version()
+const: @char: address document\json\cjson\Version()
 int: hasAddress address != 0
 ```
 
@@ -3313,9 +3313,9 @@ int: hasAddress address != 0
 
 **Реализация C:** [cJSON.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-124)
 
-Источник: [cJSON.h:146](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L146) · [cJSON.h:147](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L147) · [test.c:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L262)
+Источник: [cJSON.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-146) · [Адаптер LMX: document.lm2:64489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64489) · [cJSON.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-147) · [Адаптер LMX: document.lm2:64489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64489) · [test.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcjson%2Ftest.c&lang=ru#line-262)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_Version](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L147)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:147 (cjson: cJSON_Version)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-147) · [Адаптер LMX: document.lm2:64489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64489)
 
 
 <a id="method-capi_82f823ad5301e890"></a>
@@ -3333,7 +3333,7 @@ CJSON_PUBLIC ( void ) cJSON_free ( void * object )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cJSON_free`](../document.lm2#L64478):**
+**Форма вызова [`cJSON_free`](../document.lm2#L64540):**
 
 ```lm2
 document\json\cjson\free(input_object)
@@ -3341,9 +3341,9 @@ document\json\cjson\free(input_object)
 
 **Реализация C:** [cJSON.c:3187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3187)
 
-Источник: [cJSON.h:300](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L300)
+Источник: [cJSON.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-300) · [Адаптер LMX: document.lm2:64536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64536)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_free](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L300)
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:300 (cjson: cJSON_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-300) · [Адаптер LMX: document.lm2:64536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64536)
 
 
 <a id="method-capi_a969b97d074e0f05"></a>
@@ -3365,7 +3365,7 @@ CJSON_PUBLIC ( void * ) cJSON_malloc ( size_t size )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`cJSON_malloc`](../document.lm2#L64583):**
+**Форма вызова [`cJSON_malloc`](../document.lm2#L64645):**
 
 ```lm2
 document\json\cjson\malloc(input_size)
@@ -3373,6 +3373,6 @@ document\json\cjson\malloc(input_size)
 
 **Реализация C:** [cJSON.c:3182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3182)
 
-Источник: [cJSON.h:298](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L298) · [cJSON.h:299](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L299)
+Источник: [cJSON.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-298) · [Адаптер LMX: document.lm2:64639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64639) · [cJSON.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-299) · [Адаптер LMX: document.lm2:64639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64639)
 
-**По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_malloc](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L299)
+**По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: cJSON.h:299 (cjson: cJSON_malloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=ru#line-299) · [Адаптер LMX: document.lm2:64639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64639)

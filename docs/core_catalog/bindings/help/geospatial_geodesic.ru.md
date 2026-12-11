@@ -9,7 +9,7 @@
 
 ```lm2
 SamePlace:
-    @geo\geodesic\const_struct_geod_geodesic: earth
+    const: @geo\geodesic\struct_geod_geodesic: earth
     @double: distance
     @double: azimuthA
     @double: azimuthB
@@ -50,7 +50,7 @@ SamePlace:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@const_struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `g` | `const: @struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
 | `lat1` | `double` | [in] Широта точки 1 (градусы). |
 | `lon1` | `double` | [in] Долгота точки 1 (градусы). |
 | `azi1` | `double` | [in] Азимут на точку 1 (градусы). |
@@ -94,7 +94,7 @@ void GEOD_DLL geod_direct ( const struct geod_geodesic * g , double lat1 , doubl
 
 Передайте строки чисел через стандартный ввод. Форматы приведены в комментарии к программе. Лицензия примера — MIT.
 
-**Форма вызова [`geod_direct`](../geo.lm2#L2078):**
+**Форма вызова [`geod_direct`](../geo.lm2#L2096):**
 
 ```lm2
 geo\geodesic\geod_direct(input_g input_lat1 input_lon1 input_azi1 input_s12 input_plat2 input_plon2 input_pazi2)
@@ -115,9 +115,9 @@ g должен быть инициализирован вызовом geod_init(
 
 **Реализация C:** [geodesic.c:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-692)
 
-Источник: [geodesic.h:147](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L147) · [geodesic.h:183](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L183) · [direct.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/geodesic/tools/direct.c#L28)
+Источник: [geodesic.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-147) · [Адаптер LMX: geo.lm2:2076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2076) · [geodesic.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-183) · [Адаптер LMX: geo.lm2:2076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2076) · [direct.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgeodesic%2Ftools%2Fdirect.c&lang=ru#line-28)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_direct](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L183)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Исходник C: geodesic.h:183 (geodesic: geod_direct)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-183) · [Адаптер LMX: geo.lm2:2076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2076)
 
 
 <a id="method-capi_56093e955659ac4e"></a>
@@ -130,7 +130,7 @@ g должен быть инициализирован вызовом geod_init(
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `l` | `@struct_geod_geodesicline` | [out] — pointer на инициализируемый object. |
-| `g` | `@const_struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `g` | `const: @struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
 | `lat1` | `double` | [in] Широта точки 1 (градусы). |
 | `lon1` | `double` | [in] Долгота точки 1 (градусы). |
 | `azi1` | `double` | [in] Азимут на точку 1 (градусы). |
@@ -145,7 +145,7 @@ void GEOD_DLL geod_directline ( struct geod_geodesicline * l , const struct geod
 
 **Нативный результат:** `void GEOD_DLL`.
 
-**Форма вызова [`geod_directline`](../geo.lm2#L2420):**
+**Форма вызова [`geod_directline`](../geo.lm2#L2438):**
 
 ```lm2
 geo\geodesic\geod_directline(input_l input_g input_lat1 input_lon1 input_azi1 input_s12 input_caps)
@@ -153,9 +153,9 @@ geo\geodesic\geod_directline(input_l input_g input_lat1 input_lon1 input_azi1 in
 
 **Реализация C:** [geodesic.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-438)
 
-Источник: [geodesic.h:354](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L354) · [geodesic.h:375](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L375)
+Источник: [geodesic.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-354) · [Адаптер LMX: geo.lm2:2416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2416) · [geodesic.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-375) · [Адаптер LMX: geo.lm2:2416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2416)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_directline](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L375)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Исходник C: geodesic.h:375 (geodesic: geod_directline)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-375) · [Адаптер LMX: geo.lm2:2416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2416)
 
 
 <a id="method-capi_ff5d23aa23cd4fa2"></a>
@@ -167,7 +167,7 @@ geo\geodesic\geod_directline(input_l input_g input_lat1 input_lon1 input_azi1 in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@const_struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `g` | `const: @struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
 | `lat1` | `double` | [in] Широта точки 1 (градусы). |
 | `lon1` | `double` | [in] Долгота точки 1 (градусы). |
 | `azi1` | `double` | [in] Азимут на точку 1 (градусы). |
@@ -190,7 +190,7 @@ double GEOD_DLL geod_gendirect ( const struct geod_geodesic * g , double lat1 , 
 
 **Результат:** `a12` Длина дуги от точки 1 до точки 2 (градусы).
 
-**Форма вызова [`geod_gendirect`](../geo.lm2#L2176):**
+**Форма вызова [`geod_gendirect`](../geo.lm2#L2194):**
 
 ```lm2
 geo\geodesic\geod_gendirect(input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
@@ -209,9 +209,9 @@ g должен быть инициализирован вызовом geod_init(
 
 **Реализация C:** [geodesic.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-668)
 
-Источник: [geodesic.h:187](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L187) · [geodesic.h:225](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L225)
+Источник: [geodesic.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-187) · [Адаптер LMX: geo.lm2:2159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2159) · [geodesic.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-225) · [Адаптер LMX: geo.lm2:2159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2159)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_gendirect](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L225)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Исходник C: geodesic.h:225 (geodesic: geod_gendirect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-225) · [Адаптер LMX: geo.lm2:2159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2159)
 
 
 <a id="method-capi_a095513452939bb2"></a>
@@ -224,7 +224,7 @@ g должен быть инициализирован вызовом geod_init(
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `l` | `@struct_geod_geodesicline` | [out] — pointer на инициализируемый object. |
-| `g` | `@const_struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `g` | `const: @struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
 | `lat1` | `double` | [in] Широта точки 1 (градусы). |
 | `lon1` | `double` | [in] Долгота точки 1 (градусы). |
 | `azi1` | `double` | [in] Азимут на точку 1 (градусы). |
@@ -240,7 +240,7 @@ void GEOD_DLL geod_gendirectline ( struct geod_geodesicline * l , const struct g
 
 **Нативный результат:** `void GEOD_DLL`.
 
-**Форма вызова [`geod_gendirectline`](../geo.lm2#L2477):**
+**Форма вызова [`geod_gendirectline`](../geo.lm2#L2495):**
 
 ```lm2
 geo\geodesic\geod_gendirectline(input_l input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_caps)
@@ -248,9 +248,9 @@ geo\geodesic\geod_gendirectline(input_l input_g input_lat1 input_lon1 input_azi1
 
 **Реализация C:** [geodesic.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-429)
 
-Источник: [geodesic.h:381](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L381) · [geodesic.h:406](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L406)
+Источник: [geodesic.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-381) · [Адаптер LMX: geo.lm2:2469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2469) · [geodesic.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-406) · [Адаптер LMX: geo.lm2:2469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2469)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_gendirectline](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L406)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Исходник C: geodesic.h:406 (geodesic: geod_gendirectline)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-406) · [Адаптер LMX: geo.lm2:2469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2469)
 
 
 <a id="method-capi_526003efb9fc7595"></a>
@@ -262,7 +262,7 @@ geo\geodesic\geod_gendirectline(input_l input_g input_lat1 input_lon1 input_azi1
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@const_struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `g` | `const: @struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
 | `lat1` | `double` | [in] Широта точки 1 (градусы). |
 | `lon1` | `double` | [in] Долгота точки 1 (градусы). |
 | `lat2` | `double` | [in] Широта точки 2 (градусы). |
@@ -283,7 +283,7 @@ double GEOD_DLL geod_geninverse ( const struct geod_geodesic * g , double lat1 ,
 
 **Результат:** `a12` Длина дуги от точки 1 до точки 2 (градусы).
 
-**Форма вызова [`geod_geninverse`](../geo.lm2#L2136):**
+**Форма вызова [`geod_geninverse`](../geo.lm2#L2154):**
 
 ```lm2
 geo\geodesic\geod_geninverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2 input_pm12 input_pM12 input_pM21 input_pS12)
@@ -299,9 +299,9 @@ g должен быть инициализирован вызовом geod_init(
 
 **Реализация C:** [geodesic.c:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1054)
 
-Источник: [geodesic.h:276](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L276) · [geodesic.h:303](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L303)
+Источник: [geodesic.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-276) · [Адаптер LMX: geo.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2125) · [geodesic.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-303) · [Адаптер LMX: geo.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2125)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_geninverse](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L303)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Исходник C: geodesic.h:303 (geodesic: geod_geninverse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-303) · [Адаптер LMX: geo.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2125)
 
 
 <a id="method-capi_d523970b980f6516"></a>
@@ -313,7 +313,7 @@ function общего положения.
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@const_struct_geod_geodesicline` | [in] — pointer на object geod_geodesicline, задающий геодезическую линию. |
+| `l` | `const: @struct_geod_geodesicline` | [in] — pointer на object geod_geodesicline, задающий геодезическую линию. |
 | `flags` | `uint` | Битовая комбинация [in] ::geod_flags; `flags` & ::GEOD_ARCMODE определяет значение `s12_a12` и `flags` & ::GEOD_LONG_UNROLL "unrolls" `lon2`; , если `flags` & ::GEOD_ARCMODE 0, затем `l` должен быть инициализирован с помощью `caps` \|= ::GEOD_DISTANCE_IN.. |
 | `s12_a12` | `double` | [in], если `flags` &:GEOD_ARCMODE равно 0, это расстояние от точки 1 до точки 2 (в метрах); в противном случае это длина дуги от точки 1 до точки 2 (градусы); оно может быть отрицательным. |
 | `plat2` | `@double` | [out] pointer широты точки 2 (градусы). |
@@ -350,7 +350,7 @@ double GEOD_DLL geod_genposition ( const struct geod_geodesicline * l , unsigned
    }
 ```
 
-**Форма вызова [`geod_genposition`](../geo.lm2#L2363):**
+**Форма вызова [`geod_genposition`](../geo.lm2#L2381):**
 
 ```lm2
 geo\geodesic\geod_genposition(input_l input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
@@ -370,9 +370,9 @@ l должен быть инициализирован вызовом geod_linei
 
 **Реализация C:** [geodesic.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-445)
 
-Источник: [geodesic.h:486](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L486) · [geodesic.h:550](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L550)
+Источник: [geodesic.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-486) · [Адаптер LMX: geo.lm2:2344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2344) · [geodesic.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-550) · [Адаптер LMX: geo.lm2:2344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2344)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_genposition](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L550)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Исходник C: geodesic.h:550 (geodesic: geod_genposition)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-550) · [Адаптер LMX: geo.lm2:2344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2344)
 
 
 <a id="method-capi_6d51b443b7581cfe"></a>
@@ -396,7 +396,7 @@ void GEOD_DLL geod_gensetdistance ( struct geod_geodesicline * l , unsigned flag
 
 **Нативный результат:** `void GEOD_DLL`.
 
-**Форма вызова [`geod_gensetdistance`](../geo.lm2#L2519):**
+**Форма вызова [`geod_gensetdistance`](../geo.lm2#L2537):**
 
 ```lm2
 geo\geodesic\geod_gensetdistance(input_l input_flags input_s13_a13)
@@ -404,9 +404,9 @@ geo\geodesic\geod_gensetdistance(input_l input_flags input_s13_a13)
 
 **Реализация C:** [geodesic.c:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-655)
 
-Источник: [geodesic.h:569](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L569) · [geodesic.h:584](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L584)
+Источник: [geodesic.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-569) · [Адаптер LMX: geo.lm2:2523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2523) · [geodesic.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-584) · [Адаптер LMX: geo.lm2:2523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2523)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_gensetdistance](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L584)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Исходник C: geodesic.h:584 (geodesic: geod_gensetdistance)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-584) · [Адаптер LMX: geo.lm2:2523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2523)
 
 
 <a id="method-capi_aa25a8704ef3bb24"></a>
@@ -449,7 +449,7 @@ int main(void) {
 
 Передайте строки чисел через стандартный ввод. Форматы приведены в комментарии к программе. Лицензия примера — MIT.
 
-**Форма вызова [`geod_init`](../geo.lm2#L2378):**
+**Форма вызова [`geod_init`](../geo.lm2#L2396):**
 
 ```lm2
 geo\geodesic\geod_init(input_g input_a input_f)
@@ -457,9 +457,9 @@ geo\geodesic\geod_init(input_g input_a input_f)
 
 **Реализация C:** [geodesic.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-302)
 
-Источник: [geodesic.h:138](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L138) · [geodesic.h:145](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L145) · [direct.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/geodesic/tools/direct.c#L26)
+Источник: [geodesic.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-138) · [Адаптер LMX: geo.lm2:2386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2386) · [geodesic.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-145) · [Адаптер LMX: geo.lm2:2386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2386) · [direct.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgeodesic%2Ftools%2Fdirect.c&lang=ru#line-26)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_init](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L145)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Исходник C: geodesic.h:145 (geodesic: geod_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-145) · [Адаптер LMX: geo.lm2:2386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2386)
 
 
 <a id="method-capi_1ddf2392ac9cac68"></a>
@@ -471,7 +471,7 @@ geo\geodesic\geod_init(input_g input_a input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@const_struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `g` | `const: @struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
 | `lat1` | `double` | [in] Широта точки 1 (градусы). |
 | `lon1` | `double` | [in] Долгота точки 1 (градусы). |
 | `lat2` | `double` | [in] Широта точки 2 (градусы). |
@@ -515,7 +515,7 @@ void GEOD_DLL geod_inverse ( const struct geod_geodesic * g , double lat1 , doub
 
 Передайте строки чисел через стандартный ввод. Форматы приведены в комментарии к программе. Лицензия примера — MIT.
 
-**Форма вызова [`geod_inverse`](../geo.lm2#L2102):**
+**Форма вызова [`geod_inverse`](../geo.lm2#L2120):**
 
 ```lm2
 geo\geodesic\geod_inverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2)
@@ -538,9 +538,9 @@ g должен быть инициализирован вызовом geod_init(
 
 **Реализация C:** [geodesic.c:1085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1085)
 
-Источник: [geodesic.h:233](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L233) · [geodesic.h:271](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L271) · [inverse.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/geodesic/tools/inverse.c#L28)
+Источник: [geodesic.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-233) · [Адаптер LMX: geo.lm2:2100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2100) · [geodesic.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-271) · [Адаптер LMX: geo.lm2:2100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2100) · [inverse.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgeodesic%2Ftools%2Finverse.c&lang=ru#line-28)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_inverse](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L271)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Исходник C: geodesic.h:271 (geodesic: geod_inverse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-271) · [Адаптер LMX: geo.lm2:2100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2100)
 
 <a id="scenario-geodesic-equator-roundtrip"></a>
 **Расстояние по экватору и обратная задача**
@@ -587,7 +587,7 @@ GeodesicEquatorRoundtrip:
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `l` | `@struct_geod_geodesicline` | [out] — pointer на инициализируемый object. |
-| `g` | `@const_struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `g` | `const: @struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
 | `lat1` | `double` | [in] Широта точки 1 (градусы). |
 | `lon1` | `double` | [in] Долгота точки 1 (градусы). |
 | `lat2` | `double` | [in] Широта точки 2 (градусы). |
@@ -602,7 +602,7 @@ void GEOD_DLL geod_inverseline ( struct geod_geodesicline * l , const struct geo
 
 **Нативный результат:** `void GEOD_DLL`.
 
-**Форма вызова [`geod_inverseline`](../geo.lm2#L2446):**
+**Форма вызова [`geod_inverseline`](../geo.lm2#L2464):**
 
 ```lm2
 geo\geodesic\geod_inverseline(input_l input_g input_lat1 input_lon1 input_lat2 input_lon2 input_caps)
@@ -610,9 +610,9 @@ geo\geodesic\geod_inverseline(input_l input_g input_lat1 input_lon1 input_lat2 i
 
 **Реализация C:** [geodesic.c:1068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1068)
 
-Источник: [geodesic.h:412](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L412) · [geodesic.h:432](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L432)
+Источник: [geodesic.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-412) · [Адаптер LMX: geo.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2442) · [geodesic.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-432) · [Адаптер LMX: geo.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2442)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_inverseline](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L432)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Исходник C: geodesic.h:432 (geodesic: geod_inverseline)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-432) · [Адаптер LMX: geo.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2442)
 
 
 <a id="method-capi_7596259e58406e18"></a>
@@ -625,7 +625,7 @@ geo\geodesic\geod_inverseline(input_l input_g input_lat1 input_lon1 input_lat2 i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `l` | `@struct_geod_geodesicline` | [out] — pointer на инициализируемый object. |
-| `g` | `@const_struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `g` | `const: @struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
 | `lat1` | `double` | [in] Широта точки 1 (градусы). |
 | `lon1` | `double` | [in] Долгота точки 1 (градусы). |
 | `azi1` | `double` | [in] Азимут на точку 1 (градусы). |
@@ -639,7 +639,7 @@ void GEOD_DLL geod_lineinit ( struct geod_geodesicline * l , const struct geod_g
 
 **Нативный результат:** `void GEOD_DLL`.
 
-**Форма вызова [`geod_lineinit`](../geo.lm2#L2500):**
+**Форма вызова [`geod_lineinit`](../geo.lm2#L2518):**
 
 ```lm2
 geo\geodesic\geod_lineinit(input_l input_g input_lat1 input_lon1 input_azi1 input_caps)
@@ -671,9 +671,9 @@ g должен быть инициализирован вызовом geod_init(
 
 **Реализация C:** [geodesic.c:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-419)
 
-Источник: [geodesic.h:310](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L310) · [geodesic.h:349](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L349)
+Источник: [geodesic.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-310) · [Адаптер LMX: geo.lm2:2500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2500) · [geodesic.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-349) · [Адаптер LMX: geo.lm2:2500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2500)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_lineinit](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L349)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Исходник C: geodesic.h:349 (geodesic: geod_lineinit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-349) · [Адаптер LMX: geo.lm2:2500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2500)
 
 
 <a id="method-capi_27244952222eeab7"></a>
@@ -685,7 +685,7 @@ g должен быть инициализирован вызовом geod_init(
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@const_struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `g` | `const: @struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
 | `p` | `@struct_geod_polygon` | [in,out] — pointer на object geod_polygon, задающий многоугольник. |
 | `azi` | `double` | [in] Азимут в текущей точке (градусы). |
 | `s` | `double` | [in] Расстояние от текущей точки до следующей точки (метры). |
@@ -698,7 +698,7 @@ void GEOD_DLL geod_polygon_addedge ( const struct geod_geodesic * g , struct geo
 
 **Нативный результат:** `void GEOD_DLL`.
 
-**Форма вызова [`geod_polygon_addedge`](../geo.lm2#L2284):**
+**Форма вызова [`geod_polygon_addedge`](../geo.lm2#L2302):**
 
 ```lm2
 geo\geodesic\geod_polygon_addedge(input_g input_p input_azi input_s)
@@ -714,9 +714,9 @@ g и `p` должны быть инициализированы вызовами
 
 **Реализация C:** [geodesic.c:1847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1847)
 
-Источник: [geodesic.h:637](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L637) · [geodesic.h:653](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L653)
+Источник: [geodesic.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-637) · [Адаптер LMX: geo.lm2:2290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2290) · [geodesic.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-653) · [Адаптер LMX: geo.lm2:2290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2290)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_polygon_addedge](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L653)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Исходник C: geodesic.h:653 (geodesic: geod_polygon_addedge)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-653) · [Адаптер LMX: geo.lm2:2290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2290)
 
 
 <a id="method-capi_80429e3911b491b0"></a>
@@ -728,7 +728,7 @@ g и `p` должны быть инициализированы вызовами
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@const_struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `g` | `const: @struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
 | `p` | `@struct_geod_polygon` | [in,out] — pointer на object geod_polygon, задающий многоугольник. |
 | `lat` | `double` | [in] широта точки (градусы). |
 | `lon` | `double` | [in] долгота точки (градусы). |
@@ -758,7 +758,7 @@ void GEOD_DLL geod_polygon_addpoint ( const struct geod_geodesic * g , struct ge
 
 Передайте строки чисел через стандартный ввод. Форматы приведены в комментарии к программе. Лицензия примера — MIT.
 
-**Форма вызова [`geod_polygon_addpoint`](../geo.lm2#L2300):**
+**Форма вызова [`geod_polygon_addpoint`](../geo.lm2#L2318):**
 
 ```lm2
 geo\geodesic\geod_polygon_addpoint(input_g input_p input_lat input_lon)
@@ -776,9 +776,9 @@ g и `p` должны быть инициализированы вызовами
 
 **Реализация C:** [geodesic.c:1826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1826)
 
-Источник: [geodesic.h:615](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L615) · [geodesic.h:633](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L633) · [planimeter.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/geodesic/tools/planimeter.c#L33)
+Источник: [geodesic.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-615) · [Адаптер LMX: geo.lm2:2306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2306) · [geodesic.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-633) · [Адаптер LMX: geo.lm2:2306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2306) · [planimeter.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgeodesic%2Ftools%2Fplanimeter.c&lang=ru#line-33)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_polygon_addpoint](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L633)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Исходник C: geodesic.h:633 (geodesic: geod_polygon_addpoint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-633) · [Адаптер LMX: geo.lm2:2306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2306)
 
 
 <a id="method-capi_d7459d3e8916986e"></a>
@@ -800,7 +800,7 @@ void GEOD_DLL geod_polygon_clear ( struct geod_polygon * p )
 
 **Нативный результат:** `void GEOD_DLL`.
 
-**Форма вызова [`geod_polygon_clear`](../geo.lm2#L2551):**
+**Форма вызова [`geod_polygon_clear`](../geo.lm2#L2569):**
 
 ```lm2
 geo\geodesic\geod_polygon_clear(input_p)
@@ -808,9 +808,9 @@ geo\geodesic\geod_polygon_clear(input_p)
 
 **Реализация C:** [geodesic.c:1819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1819)
 
-Источник: [geodesic.h:608](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L608) · [geodesic.h:613](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L613)
+Источник: [geodesic.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-608) · [Адаптер LMX: geo.lm2:2562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2562) · [geodesic.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-613) · [Адаптер LMX: geo.lm2:2562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2562)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_polygon_clear](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L613)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Исходник C: geodesic.h:613 (geodesic: geod_polygon_clear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-613) · [Адаптер LMX: geo.lm2:2562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2562)
 
 
 <a id="method-capi_3b3aaeb3065dffda"></a>
@@ -822,8 +822,8 @@ geo\geodesic\geod_polygon_clear(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@const_struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
-| `p` | `@const_struct_geod_polygon` | [in] — pointer на object geod_polygon, задающий многоугольник. |
+| `g` | `const: @struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `p` | `const: @struct_geod_polygon` | [in] — pointer на object geod_polygon, задающий многоугольник. |
 | `reverse` | `int` | [in], если ненулевое значение, то обход по часовой стрелке (а не против часовой стрелки) считается положительной областью. |
 | `sign` | `int` | [in], если не ноль, возвращает результат со знаком для площади, если многоугольник пересекается в направлении "wrong", вместо возврата площади для остальной части Земли. |
 | `pA` | `@double` | [out] pointer на площадь многоугольника (meters<sup>2</sup>); устанавливается только в том случае, если `polyline` не равен нулю при вызове geod_polygon_init(). |
@@ -873,7 +873,7 @@ unsigned GEOD_DLL geod_polygon_compute ( const struct geod_geodesic * g , const 
 
 Передайте строки чисел через стандартный ввод. Форматы приведены в комментарии к программе. Лицензия примера — MIT.
 
-**Форма вызова [`geod_polygon_compute`](../geo.lm2#L2267):**
+**Форма вызова [`geod_polygon_compute`](../geo.lm2#L2285):**
 
 ```lm2
 geo\geodesic\geod_polygon_compute(input_g input_p input_reverse input_sign input_pA input_pP)
@@ -893,9 +893,9 @@ pA или `pP` на ноль, если вы не хотите, чтобы воз
 
 **Реализация C:** [geodesic.c:1868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1868)
 
-Источник: [geodesic.h:657](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L657) · [geodesic.h:702](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L702) · [planimeter.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/geodesic/tools/planimeter.c#L34)
+Источник: [geodesic.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-657) · [Адаптер LMX: geo.lm2:2261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2261) · [geodesic.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-702) · [Адаптер LMX: geo.lm2:2261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2261) · [planimeter.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgeodesic%2Ftools%2Fplanimeter.c&lang=ru#line-34)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_polygon_compute](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L702)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Исходник C: geodesic.h:702 (geodesic: geod_polygon_compute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-702) · [Адаптер LMX: geo.lm2:2261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2261)
 
 <a id="scenario-geodesic-spherical-triangle"></a>
 **Площадь треугольника на сфере**
@@ -974,7 +974,7 @@ void GEOD_DLL geod_polygon_init ( struct geod_polygon * p , int polylinep )
 
 Передайте строки чисел через стандартный ввод. Форматы приведены в комментарии к программе. Лицензия примера — MIT.
 
-**Форма вызова [`geod_polygon_init`](../geo.lm2#L2539):**
+**Форма вызова [`geod_polygon_init`](../geo.lm2#L2557):**
 
 ```lm2
 geo\geodesic\geod_polygon_init(input_p input_polylinep)
@@ -982,9 +982,9 @@ geo\geodesic\geod_polygon_init(input_p input_polylinep)
 
 **Реализация C:** [geodesic.c:1814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1814)
 
-Источник: [geodesic.h:587](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L587) · [geodesic.h:606](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L606) · [planimeter.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/geodesic/tools/planimeter.c#L30)
+Источник: [geodesic.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-587) · [Адаптер LMX: geo.lm2:2542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2542) · [geodesic.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-606) · [Адаптер LMX: geo.lm2:2542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2542) · [planimeter.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgeodesic%2Ftools%2Fplanimeter.c&lang=ru#line-30)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_polygon_init](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L606)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Исходник C: geodesic.h:606 (geodesic: geod_polygon_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-606) · [Адаптер LMX: geo.lm2:2542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2542)
 
 
 <a id="method-capi_9f42006a5ac78ac8"></a>
@@ -996,8 +996,8 @@ geo\geodesic\geod_polygon_init(input_p input_polylinep)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@const_struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
-| `p` | `@const_struct_geod_polygon` | [in] — pointer на object geod_polygon, задающий многоугольник. |
+| `g` | `const: @struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `p` | `const: @struct_geod_polygon` | [in] — pointer на object geod_polygon, задающий многоугольник. |
 | `azi` | `double` | [in] Азимут в текущей точке (градусы). |
 | `s` | `double` | [in] Расстояние от текущей точки до конечной контрольной точки (метры). |
 | `reverse` | `int` | [in], если ненулевое значение, то обход по часовой стрелке (а не против часовой стрелки) считается положительной областью. |
@@ -1014,7 +1014,7 @@ unsigned GEOD_DLL geod_polygon_testedge ( const struct geod_geodesic * g , const
 **Результат:** количество очков.
 ********************************************************************
 
-**Форма вызова [`geod_polygon_testedge`](../geo.lm2#L2207):**
+**Форма вызова [`geod_polygon_testedge`](../geo.lm2#L2225):**
 
 ```lm2
 geo\geodesic\geod_polygon_testedge(input_g input_p input_azi input_s input_reverse input_sign input_pA input_pP)
@@ -1022,9 +1022,9 @@ geo\geodesic\geod_polygon_testedge(input_g input_p input_azi input_s input_rever
 
 **Реализация C:** [geodesic.c:1932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1932)
 
-Источник: [geodesic.h:739](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L739) · [geodesic.h:764](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L764)
+Источник: [geodesic.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-739) · [Адаптер LMX: geo.lm2:2199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2199) · [geodesic.h:764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-764) · [Адаптер LMX: geo.lm2:2199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2199)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_polygon_testedge](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L764)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Исходник C: geodesic.h:764 (geodesic: geod_polygon_testedge)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-764) · [Адаптер LMX: geo.lm2:2199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2199)
 
 
 <a id="method-capi_b1ad9400e99ac427"></a>
@@ -1036,8 +1036,8 @@ geo\geodesic\geod_polygon_testedge(input_g input_p input_azi input_s input_rever
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@const_struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
-| `p` | `@const_struct_geod_polygon` | [in] — pointer на object geod_polygon, задающий многоугольник. |
+| `g` | `const: @struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `p` | `const: @struct_geod_polygon` | [in] — pointer на object geod_polygon, задающий многоугольник. |
 | `lat` | `double` | [in] широта контрольной точки (градусы). |
 | `lon` | `double` | [in] долгота контрольной точки (градусы). |
 | `reverse` | `int` | [in], если ненулевое значение, то обход по часовой стрелке (а не против часовой стрелки) считается положительной областью. |
@@ -1053,7 +1053,7 @@ unsigned GEOD_DLL geod_polygon_testpoint ( const struct geod_geodesic * g , cons
 
 **Результат:** количество очков.
 
-**Форма вызова [`geod_polygon_testpoint`](../geo.lm2#L2238):**
+**Форма вызова [`geod_polygon_testpoint`](../geo.lm2#L2256):**
 
 ```lm2
 geo\geodesic\geod_polygon_testpoint(input_g input_p input_lat input_lon input_reverse input_sign input_pA input_pP)
@@ -1069,9 +1069,9 @@ geo\geodesic\geod_polygon_testpoint(input_g input_p input_lat input_lon input_re
 
 **Реализация C:** [geodesic.c:1893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1893)
 
-Источник: [geodesic.h:707](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L707) · [geodesic.h:733](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L733)
+Источник: [geodesic.h:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-707) · [Адаптер LMX: geo.lm2:2229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2229) · [geodesic.h:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-733) · [Адаптер LMX: geo.lm2:2229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2229)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_polygon_testpoint](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L733)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Исходник C: geodesic.h:733 (geodesic: geod_polygon_testpoint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-733) · [Адаптер LMX: geo.lm2:2229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2229)
 
 
 <a id="method-capi_5d48fa951877e053"></a>
@@ -1083,9 +1083,9 @@ geo\geodesic\geod_polygon_testpoint(input_g input_p input_lat input_lon input_re
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `@const_struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
-| `lats` | `double_array_parameter` | [in] array широт vertex многоугольника (градусы). |
-| `lons` | `double_array_parameter` | [in] array долгот vertex многоугольника (градусы). |
+| `g` | `const: @struct_geod_geodesic` | [in] — pointer на object geod_geodesic, задающий эллипсоид. |
+| `lats` | `@[]double` | [in] array широт vertex многоугольника (градусы). |
+| `lons` | `@[]double` | [in] array долгот vertex многоугольника (градусы). |
 | `n` | `int` | [in] количество vertex. |
 | `pA` | `@double` | [out] pointer площади многоугольника (метры<sup>2</sup>). |
 | `pP` | `@double` | [out] pointer периметра многоугольника (метры). |
@@ -1113,7 +1113,7 @@ void GEOD_DLL geod_polygonarea ( const struct geod_geodesic * g , double lats [ 
    printf("%.0f %.2f\n", A, P);
 ```
 
-**Форма вызова [`geod_polygonarea`](../geo.lm2#L2053):**
+**Форма вызова [`geod_polygonarea`](../geo.lm2#L2071):**
 
 ```lm2
 geo\geodesic\geod_polygonarea(input_g input_lats input_lons input_n input_pA input_pP)
@@ -1133,9 +1133,9 @@ geo\geodesic\geod_polygonarea(input_g input_lats input_lons input_n input_pA inp
 
 **Реализация C:** [geodesic.c:1974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1974)
 
-Источник: [geodesic.h:770](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L770) · [geodesic.h:803](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L803)
+Источник: [geodesic.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-770) · [Адаптер LMX: geo.lm2:2055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2055) · [geodesic.h:803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-803) · [Адаптер LMX: geo.lm2:2055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2055)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_polygonarea](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L803)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Исходник C: geodesic.h:803 (geodesic: geod_polygonarea)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-803) · [Адаптер LMX: geo.lm2:2055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2055)
 
 
 <a id="method-capi_d166686d72f355ea"></a>
@@ -1147,7 +1147,7 @@ geo\geodesic\geod_polygonarea(input_g input_lats input_lons input_n input_pA inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@const_struct_geod_geodesicline` | [in] — pointer на object geod_geodesicline, задающий геодезическую линию. |
+| `l` | `const: @struct_geod_geodesicline` | [in] — pointer на object geod_geodesicline, задающий геодезическую линию. |
 | `s12` | `double` | [in] расстояние от точки 1 до точки 2 (метры); оно может быть отрицательным. |
 | `plat2` | `@double` | [out] pointer широты точки 2 (градусы). |
 | `plon2` | `@double` | [out] pointer долготы точки 2 (градусы); требует, чтобы `l` был инициализирован с помощью `caps` \|= ::GEOD_LONGITUDE. |
@@ -1190,7 +1190,7 @@ void GEOD_DLL geod_position ( const struct geod_geodesicline * l , double s12 , 
    }
 ```
 
-**Форма вызова [`geod_position`](../geo.lm2#L2321):**
+**Форма вызова [`geod_position`](../geo.lm2#L2339):**
 
 ```lm2
 geo\geodesic\geod_position(input_l input_s12 input_plat2 input_plon2 input_pazi2)
@@ -1210,9 +1210,9 @@ l должен быть инициализирован вызовом, напр�
 
 **Реализация C:** [geodesic.c:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-662)
 
-Источник: [geodesic.h:438](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L438) · [geodesic.h:483](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L483)
+Источник: [geodesic.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-438) · [Адаптер LMX: geo.lm2:2323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2323) · [geodesic.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-483) · [Адаптер LMX: geo.lm2:2323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2323)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_position](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L483)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Исходник C: geodesic.h:483 (geodesic: geod_position)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-483) · [Адаптер LMX: geo.lm2:2323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2323)
 
 
 <a id="method-capi_9ede2e257a1b2a28"></a>
@@ -1235,7 +1235,7 @@ void GEOD_DLL geod_setdistance ( struct geod_geodesicline * l , double s13 )
 
 **Нативный результат:** `void GEOD_DLL`.
 
-**Форма вызова [`geod_setdistance`](../geo.lm2#L2393):**
+**Форма вызова [`geod_setdistance`](../geo.lm2#L2411):**
 
 ```lm2
 geo\geodesic\geod_setdistance(input_l input_s13)
@@ -1243,6 +1243,6 @@ geo\geodesic\geod_setdistance(input_l input_s13)
 
 **Реализация C:** [geodesic.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-643)
 
-Источник: [geodesic.h:557](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L557) · [geodesic.h:567](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L567)
+Источник: [geodesic.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-557) · [Адаптер LMX: geo.lm2:2401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2401) · [geodesic.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-567) · [Адаптер LMX: geo.lm2:2401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2401)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_setdistance](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L567)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Исходник C: geodesic.h:567 (geodesic: geod_setdistance)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-567) · [Адаптер LMX: geo.lm2:2401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2401)

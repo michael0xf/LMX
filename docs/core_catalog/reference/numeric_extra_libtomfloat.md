@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/numeric_extra_libtomfloat.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [number\real](../bindings/number.lm2#L17863).
+Адаптеры: [number\real](../bindings/number.lm2#L18082).
 
 Версия: `0.02 / e7812b59bbe1`.
 Записей: **56**; кандидатов вызова: **55**; scalar prototypes: **0**.

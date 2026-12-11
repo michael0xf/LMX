@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/scientific_formats_pnetcdf.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\netcdf](../bindings/document.lm2#L79789).
+Адаптеры: [document\netcdf](../bindings/document.lm2#L79809).
 
 Версия: `1.15.1`.
 Записей: **925**; кандидатов вызова: **924**; scalar prototypes: **0**.

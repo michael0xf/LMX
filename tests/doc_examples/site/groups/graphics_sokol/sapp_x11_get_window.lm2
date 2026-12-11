@@ -1,2 +1,2 @@
-const_void_ptr: address image\gpu\sokol\sapp_x11_get_window()
+const: @: address image\gpu\sokol\sapp_x11_get_window()
 int: hasAddress address != 0

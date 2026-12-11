@@ -9,9 +9,9 @@
 
 ```lm2
 CountOccurrences:
-    @text\search\libdivsufsort\const_sauchar_t: original
-    @text\search\libdivsufsort\const_sauchar_t: pattern
-    @text\search\libdivsufsort\const_saidx_t: suffixes
+    const: @text\search\libdivsufsort\sauchar_t: original
+    const: @text\search\libdivsufsort\sauchar_t: pattern
+    const: @text\search\libdivsufsort\saidx_t: suffixes
     @text\search\libdivsufsort\saidx_t: firstMatch
     return: text\search\libdivsufsort\saidx_t
     run:
@@ -50,7 +50,7 @@ CountOccurrences:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `@const_sauchar_t` | [0..n-1] Входная string. |
+| `T` | `const: @sauchar_t` | [0..n-1] Входная string. |
 | `U` | `@sauchar_t` | [0..n-1] Выходная string. (может быть Т) |
 | `SA` | `@saidx_t` | [0..n-1] array суффиксов. (может быть NULL) |
 | `n` | `saidx_t` | Длина заданной string. |
@@ -64,7 +64,7 @@ DIVSUFSORT_API saint_t bw_transform ( const sauchar_t * T , sauchar_t * U , said
 
 **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова [`bw_transform`](../text.lm2#L9265):**
+**Форма вызова [`bw_transform`](../text.lm2#L9187):**
 
 ```lm2
 text\search\libdivsufsort\bw_transform(input_T input_U input_SA input_n input_idx)
@@ -79,7 +79,7 @@ text\search\libdivsufsort\bw_transform(input_T input_U input_SA input_n input_id
 
 **Реализация C:** [utils.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-53)
 
-Источник: [utils.c:51](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30fb4ac296f696b3c8b0eb71bd428/lib/utils.c#L51) · [divsufsort.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L101) · [divsufsort.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L112)
+Источник: [utils.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-51) · [divsufsort.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-101) · [Адаптер LMX: text.lm2:9172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9172) · [divsufsort.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-112) · [Адаптер LMX: text.lm2:9172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9172)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
@@ -93,7 +93,7 @@ text\search\libdivsufsort\bw_transform(input_T input_U input_SA input_n input_id
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `@const_sauchar_t` | [0..n-1] Входная string. |
+| `T` | `const: @sauchar_t` | [0..n-1] Входная string. |
 | `U` | `@sauchar_t` | [0..n-1] Выходная string. (может быть Т) |
 | `SA` | `@saidx64_t` | [0..n-1] array суффиксов. (может быть NULL) |
 | `n` | `saidx64_t` | Длина заданной string. |
@@ -107,7 +107,7 @@ DIVSUFSORT_API saint_t bw_transform64 ( const sauchar_t * T , sauchar_t * U , sa
 
 **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова [`bw_transform64`](../text.lm2#L9207):**
+**Форма вызова [`bw_transform64`](../text.lm2#L9129):**
 
 ```lm2
 text\search\libdivsufsort\bw_transform64(input_T input_U input_SA input_n input_idx)
@@ -115,7 +115,7 @@ text\search\libdivsufsort\bw_transform64(input_T input_U input_SA input_n input_
 
 **Реализация C:** [utils.c:53 (bw_transform)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-53)
 
-Источник: [divsufsort64.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L101) · [divsufsort64.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L112)
+Источник: [divsufsort64.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-101) · [Адаптер LMX: text.lm2:9114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9114) · [divsufsort64.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-112) · [Адаптер LMX: text.lm2:9114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9114)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
@@ -129,7 +129,7 @@ text\search\libdivsufsort\bw_transform64(input_T input_U input_SA input_n input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `@const_sauchar_t` | [0..n-1] Входная string. |
+| `T` | `const: @sauchar_t` | [0..n-1] Входная string. |
 | `U` | `@sauchar_t` | [0..n-1] Выходная string. (может быть Т) |
 | `A` | `@saidx_t` | [0..n-1] Временный array. (может быть NULL) |
 | `n` | `saidx_t` | Длина заданной string. |
@@ -142,7 +142,7 @@ DIVSUFSORT_API saidx_t divbwt ( const sauchar_t * T , sauchar_t * U , saidx_t * 
 
 **Результат:** Основной index, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова [`divbwt`](../text.lm2#L9245):**
+**Форма вызова [`divbwt`](../text.lm2#L9167):**
 
 ```lm2
 text\search\libdivsufsort\divbwt(input_T input_U input_A input_n)
@@ -150,7 +150,7 @@ text\search\libdivsufsort\divbwt(input_T input_U input_A input_n)
 
 **Реализация C:** [divsufsort.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-361)
 
-Источник: [divsufsort.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L80) · [divsufsort.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L90)
+Источник: [divsufsort.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-80) · [Адаптер LMX: text.lm2:9154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9154) · [divsufsort.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-90) · [Адаптер LMX: text.lm2:9154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9154)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
@@ -164,7 +164,7 @@ text\search\libdivsufsort\divbwt(input_T input_U input_A input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `@const_sauchar_t` | [0..n-1] Входная string. |
+| `T` | `const: @sauchar_t` | [0..n-1] Входная string. |
 | `U` | `@sauchar_t` | [0..n-1] Выходная string. (может быть Т) |
 | `A` | `@saidx64_t` | [0..n-1] Временный array. (может быть NULL) |
 | `n` | `saidx64_t` | Длина заданной string. |
@@ -177,7 +177,7 @@ DIVSUFSORT_API saidx64_t divbwt64 ( const sauchar_t * T , sauchar_t * U , saidx6
 
 **Результат:** Основной index, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова [`divbwt64`](../text.lm2#L9187):**
+**Форма вызова [`divbwt64`](../text.lm2#L9109):**
 
 ```lm2
 text\search\libdivsufsort\divbwt64(input_T input_U input_A input_n)
@@ -185,7 +185,7 @@ text\search\libdivsufsort\divbwt64(input_T input_U input_A input_n)
 
 **Реализация C:** [divsufsort.c:361 (divbwt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-361)
 
-Источник: [divsufsort64.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L80) · [divsufsort64.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L90)
+Источник: [divsufsort64.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-80) · [Адаптер LMX: text.lm2:9096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9096) · [divsufsort64.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-90) · [Адаптер LMX: text.lm2:9096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9096)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
@@ -199,7 +199,7 @@ text\search\libdivsufsort\divbwt64(input_T input_U input_A input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `@const_sauchar_t` | [0..n-1] Входная string. |
+| `T` | `const: @sauchar_t` | [0..n-1] Входная string. |
 | `SA` | `@saidx_t` | [0..n-1] Выходной array суффиксов. |
 | `n` | `saidx_t` | Длина заданной string. |
 
@@ -211,7 +211,7 @@ DIVSUFSORT_API saint_t divsufsort ( const sauchar_t * T , saidx_t * SA , saidx_t
 
 **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова [`divsufsort`](../text.lm2#L9169):**
+**Форма вызова [`divsufsort`](../text.lm2#L9091):**
 
 ```lm2
 text\search\libdivsufsort\divsufsort(input_T input_SA input_n)
@@ -226,7 +226,7 @@ text\search\libdivsufsort\divsufsort(input_T input_SA input_n)
 
 **Реализация C:** [divsufsort.c:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-332)
 
-Источник: [divsufsort.c:329](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30fb4ac296f696b3c8b0eb71bd428/lib/divsufsort.c#L329) · [divsufsort.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L69) · [divsufsort.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L78)
+Источник: [divsufsort.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-329) · [divsufsort.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-69) · [Адаптер LMX: text.lm2:9080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9080) · [divsufsort.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-78) · [Адаптер LMX: text.lm2:9080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9080)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
@@ -246,10 +246,10 @@ DivsufsortSearch:
         [6]int32_t: expected [5, 3, 1, 0, 4, 2]
         [6]int32_t: suffixes
         int32_t: first -1
-        Standard\assert(text\search\divsufsort((cast: (@text\search\libdivsufsort\const_sauchar_t) @sourceText[0]), @suffixes[0], 6) = 0)
-        Standard\assert(text\search\sufcheck((cast: (@text\search\libdivsufsort\const_sauchar_t) @sourceText[0]), @suffixes[0], 6, 0) = 0)
+        Standard\assert(text\search\divsufsort((cast: (const: @text\search\libdivsufsort\sauchar_t) @sourceText[0]), @suffixes[0], 6) = 0)
+        Standard\assert(text\search\sufcheck((cast: (const: @text\search\libdivsufsort\sauchar_t) @sourceText[0]), @suffixes[0], 6, 0) = 0)
         Standard\assert(Standard\memcmp(@suffixes[0], @expected[0], 6 * sizeof(expected[0])) = 0)
-        Standard\assert(text\search\sa_search((cast: (@text\search\libdivsufsort\const_sauchar_t) @sourceText[0]), 6, (cast: (@text\search\libdivsufsort\const_sauchar_t) "ana"), 3, @suffixes[0], 6, @first) = 2)
+        Standard\assert(text\search\sa_search((cast: (const: @text\search\libdivsufsort\sauchar_t) @sourceText[0]), 6, (cast: (const: @text\search\libdivsufsort\sauchar_t) "ana"), 3, @suffixes[0], 6, @first) = 2)
         Standard\assert(first = 1 && suffixes[first] = 3 && suffixes[first + 1] = 1)
         Standard\puts("banana: ana occurs at positions 1 and 3")
         return: 0
@@ -269,7 +269,7 @@ DivsufsortSearch:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `@const_sauchar_t` | [0..n-1] Входная string. |
+| `T` | `const: @sauchar_t` | [0..n-1] Входная string. |
 | `SA` | `@saidx64_t` | [0..n-1] Выходной array суффиксов. |
 | `n` | `saidx64_t` | Длина заданной string. |
 
@@ -281,7 +281,7 @@ DIVSUFSORT_API saint_t divsufsort64 ( const sauchar_t * T , saidx64_t * SA , sai
 
 **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова [`divsufsort64`](../text.lm2#L9153):**
+**Форма вызова [`divsufsort64`](../text.lm2#L9075):**
 
 ```lm2
 text\search\libdivsufsort\divsufsort64(input_T input_SA input_n)
@@ -289,7 +289,7 @@ text\search\libdivsufsort\divsufsort64(input_T input_SA input_n)
 
 **Реализация C:** [divsufsort.c:332 (divsufsort)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-332)
 
-Источник: [divsufsort64.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L69) · [divsufsort64.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L78)
+Источник: [divsufsort64.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-69) · [Адаптер LMX: text.lm2:9064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9064) · [divsufsort64.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-78) · [Адаптер LMX: text.lm2:9064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9064)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
@@ -303,7 +303,7 @@ text\search\libdivsufsort\divsufsort64(input_T input_SA input_n)
 
 Без аргументов.
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 DIVSUFSORT_API const char * divsufsort64_version ( void )
@@ -311,7 +311,7 @@ DIVSUFSORT_API const char * divsufsort64_version ( void )
 
 **Результат:** string номера версии.
 
-**Форма вызова [`divsufsort64_version`](../text.lm2#L9388):**
+**Форма вызова [`divsufsort64_version`](../text.lm2#L9314):**
 
 ```lm2
 text\search\libdivsufsort\divsufsort64_version()
@@ -319,7 +319,7 @@ text\search\libdivsufsort\divsufsort64_version()
 
 **Реализация C:** [divsufsort.c:396 (divsufsort_version)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-396)
 
-Источник: [divsufsort64.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L92) · [divsufsort64.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L98)
+Источник: [divsufsort64.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-92) · [Адаптер LMX: text.lm2:9307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9307) · [divsufsort64.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-98) · [Адаптер LMX: text.lm2:9307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9307)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
@@ -333,7 +333,7 @@ text\search\libdivsufsort\divsufsort64_version()
 
 Без аргументов.
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 DIVSUFSORT_API const char * divsufsort_version ( void )
@@ -341,7 +341,7 @@ DIVSUFSORT_API const char * divsufsort_version ( void )
 
 **Результат:** string номера версии.
 
-**Форма вызова [`divsufsort_version`](../text.lm2#L9395):**
+**Форма вызова [`divsufsort_version`](../text.lm2#L9321):**
 
 ```lm2
 text\search\libdivsufsort\divsufsort_version()
@@ -353,7 +353,7 @@ text\search\libdivsufsort\divsufsort_version()
 Сохраним адрес, возвращённый `divsufsort_version`, и проверим его перед обращением к данным.
 
 ```lm2
-const_char_ptr: address text\search\libdivsufsort\divsufsort_version()
+const: @char: address text\search\libdivsufsort\divsufsort_version()
 int: hasAddress address != 0
 ```
 
@@ -361,7 +361,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [divsufsort.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-396)
 
-Источник: [divsufsort.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L92) · [divsufsort.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L98)
+Источник: [divsufsort.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-92) · [Адаптер LMX: text.lm2:9307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9307) · [divsufsort.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-98) · [Адаптер LMX: text.lm2:9307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9307)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
@@ -375,7 +375,7 @@ Inverse BW — преобразует заданную string BWTed.
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `@const_sauchar_t` | [0..n-1] Входная string. |
+| `T` | `const: @sauchar_t` | [0..n-1] Входная string. |
 | `U` | `@sauchar_t` | [0..n-1] Выходная string. (может быть Т) |
 | `A` | `@saidx_t` | [0..n-1] Временный array. (может быть NULL) |
 | `n` | `saidx_t` | Длина заданной string. |
@@ -389,7 +389,7 @@ DIVSUFSORT_API saint_t inverse_bw_transform ( const sauchar_t * T , sauchar_t * 
 
 **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова [`inverse_bw_transform`](../text.lm2#L9285):**
+**Форма вызова [`inverse_bw_transform`](../text.lm2#L9207):**
 
 ```lm2
 text\search\libdivsufsort\inverse_bw_transform(input_T input_U input_A input_n input_idx)
@@ -404,7 +404,7 @@ text\search\libdivsufsort\inverse_bw_transform(input_T input_U input_A input_n i
 
 **Реализация C:** [utils.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-112)
 
-Источник: [utils.c:110](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30fb4ac296f696b3c8b0eb71bd428/lib/utils.c#L110) · [divsufsort.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L116) · [divsufsort.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L127)
+Источник: [utils.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-110) · [divsufsort.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-116) · [Адаптер LMX: text.lm2:9192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9192) · [divsufsort.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-127) · [Адаптер LMX: text.lm2:9192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9192)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
@@ -418,7 +418,7 @@ Inverse BW — преобразует заданную string BWTed.
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `@const_sauchar_t` | [0..n-1] Входная string. |
+| `T` | `const: @sauchar_t` | [0..n-1] Входная string. |
 | `U` | `@sauchar_t` | [0..n-1] Выходная string. (может быть Т) |
 | `A` | `@saidx64_t` | [0..n-1] Временный array. (может быть NULL) |
 | `n` | `saidx64_t` | Длина заданной string. |
@@ -432,7 +432,7 @@ DIVSUFSORT_API saint_t inverse_bw_transform64 ( const sauchar_t * T , sauchar_t 
 
 **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова [`inverse_bw_transform64`](../text.lm2#L9227):**
+**Форма вызова [`inverse_bw_transform64`](../text.lm2#L9149):**
 
 ```lm2
 text\search\libdivsufsort\inverse_bw_transform64(input_T input_U input_A input_n input_idx)
@@ -440,7 +440,7 @@ text\search\libdivsufsort\inverse_bw_transform64(input_T input_U input_A input_n
 
 **Реализация C:** [utils.c:112 (inverse_bw_transform)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-112)
 
-Источник: [divsufsort64.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L116) · [divsufsort64.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L127)
+Источник: [divsufsort64.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-116) · [Адаптер LMX: text.lm2:9134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9134) · [divsufsort64.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-127) · [Адаптер LMX: text.lm2:9134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9134)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
@@ -454,11 +454,11 @@ text\search\libdivsufsort\inverse_bw_transform64(input_T input_U input_A input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `@const_sauchar_t` | [0..Tsize-1] Входная string. |
+| `T` | `const: @sauchar_t` | [0..Tsize-1] Входная string. |
 | `Tsize` | `saidx_t` | Длина заданной string. |
-| `P` | `@const_sauchar_t` | [0..Psize-1] string входного шаблона. |
+| `P` | `const: @sauchar_t` | [0..Psize-1] string входного шаблона. |
 | `Psize` | `saidx_t` | Длина данной string шаблона. |
-| `SA` | `@const_saidx_t` | [0..SAsize-1] array входных суффиксов. |
+| `SA` | `const: @saidx_t` | [0..SAsize-1] array входных суффиксов. |
 | `SAsize` | `saidx_t` | Длина данного array суффиксов. |
 | `left` | `@saidx_t` | Необязательный выход для левой границы диапазона совпадений в суффиксном массиве либо позиции вставки при отсутствии совпадений. † |
 
@@ -470,7 +470,7 @@ DIVSUFSORT_API saidx_t sa_search ( const sauchar_t * T , saidx_t Tsize , const s
 
 **Результат:** Количество совпадений, если ошибок не произошло, в противном случае -1.
 
-**Форма вызова [`sa_search`](../text.lm2#L9377):**
+**Форма вызова [`sa_search`](../text.lm2#L9303):**
 
 ```lm2
 text\search\libdivsufsort\sa_search(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
@@ -478,7 +478,7 @@ text\search\libdivsufsort\sa_search(input_T input_Tsize input_P input_Psize inpu
 
 **Реализация C:** [utils.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-259)
 
-Источник: [utils.c:257](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30fb4ac296f696b3c8b0eb71bd428/lib/utils.c#L257) · [divsufsort.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L143) · [divsufsort.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L156)
+Источник: [utils.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-257) · [divsufsort.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-143) · [Адаптер LMX: text.lm2:9283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9283) · [divsufsort.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-156) · [Адаптер LMX: text.lm2:9283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9283)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
@@ -492,11 +492,11 @@ text\search\libdivsufsort\sa_search(input_T input_Tsize input_P input_Psize inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `@const_sauchar_t` | [0..Tsize-1] Входная string. |
+| `T` | `const: @sauchar_t` | [0..Tsize-1] Входная string. |
 | `Tsize` | `saidx64_t` | Длина заданной string. |
-| `P` | `@const_sauchar_t` | [0..Psize-1] string входного шаблона. |
+| `P` | `const: @sauchar_t` | [0..Psize-1] string входного шаблона. |
 | `Psize` | `saidx64_t` | Длина данной string шаблона. |
-| `SA` | `@const_saidx64_t` | [0..SAsize-1] array входных суффиксов. |
+| `SA` | `const: @saidx64_t` | [0..SAsize-1] array входных суффиксов. |
 | `SAsize` | `saidx64_t` | Длина данного array суффиксов. |
 | `left` | `@saidx64_t` | Необязательный выход для левой границы диапазона совпадений в суффиксном массиве либо позиции вставки при отсутствии совпадений. † |
 
@@ -508,7 +508,7 @@ DIVSUFSORT_API saidx64_t sa_search64 ( const sauchar_t * T , saidx64_t Tsize , c
 
 **Результат:** Количество совпадений, если ошибок не произошло, в противном случае -1.
 
-**Форма вызова [`sa_search64`](../text.lm2#L9331):**
+**Форма вызова [`sa_search64`](../text.lm2#L9255):**
 
 ```lm2
 text\search\libdivsufsort\sa_search64(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
@@ -516,7 +516,7 @@ text\search\libdivsufsort\sa_search64(input_T input_Tsize input_P input_Psize in
 
 **Реализация C:** [utils.c:259 (sa_search)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-259)
 
-Источник: [divsufsort64.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L143) · [divsufsort64.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L156)
+Источник: [divsufsort64.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-143) · [Адаптер LMX: text.lm2:9235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9235) · [divsufsort64.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-156) · [Адаптер LMX: text.lm2:9235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9235)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
@@ -530,9 +530,9 @@ text\search\libdivsufsort\sa_search64(input_T input_Tsize input_P input_Psize in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `@const_sauchar_t` | [0..Tsize-1] Входная string. |
+| `T` | `const: @sauchar_t` | [0..Tsize-1] Входная string. |
 | `Tsize` | `saidx_t` | Длина заданной string. |
-| `SA` | `@const_saidx_t` | [0..SAsize-1] array входных суффиксов. |
+| `SA` | `const: @saidx_t` | [0..SAsize-1] array входных суффиксов. |
 | `SAsize` | `saidx_t` | Длина данного array суффиксов. |
 | `c` | `saint_t` | Входной символ. |
 | `left` | `@saidx_t` | Необязательный выход для левой границы диапазона совпадений в суффиксном массиве либо позиции вставки при отсутствии совпадений. † |
@@ -545,7 +545,7 @@ DIVSUFSORT_API saidx_t sa_simplesearch ( const sauchar_t * T , saidx_t Tsize , c
 
 **Результат:** Количество совпадений, если ошибок не произошло, в противном случае -1.
 
-**Форма вызова [`sa_simplesearch`](../text.lm2#L9353):**
+**Форма вызова [`sa_simplesearch`](../text.lm2#L9278):**
 
 ```lm2
 text\search\libdivsufsort\sa_simplesearch(input_T input_Tsize input_SA input_SAsize input_c input_left)
@@ -553,7 +553,7 @@ text\search\libdivsufsort\sa_simplesearch(input_T input_Tsize input_SA input_SAs
 
 **Реализация C:** [utils.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-329)
 
-Источник: [utils.c:327](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30fb4ac296f696b3c8b0eb71bd428/lib/utils.c#L327) · [divsufsort.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L161) · [divsufsort.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L173)
+Источник: [utils.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-327) · [divsufsort.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-161) · [Адаптер LMX: text.lm2:9260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9260) · [divsufsort.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-173) · [Адаптер LMX: text.lm2:9260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9260)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
@@ -567,9 +567,9 @@ text\search\libdivsufsort\sa_simplesearch(input_T input_Tsize input_SA input_SAs
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `@const_sauchar_t` | [0..Tsize-1] Входная string. |
+| `T` | `const: @sauchar_t` | [0..Tsize-1] Входная string. |
 | `Tsize` | `saidx64_t` | Длина заданной string. |
-| `SA` | `@const_saidx64_t` | [0..SAsize-1] array входных суффиксов. |
+| `SA` | `const: @saidx64_t` | [0..SAsize-1] array входных суффиксов. |
 | `SAsize` | `saidx64_t` | Длина данного array суффиксов. |
 | `c` | `saint_t` | Входной символ. |
 | `left` | `@saidx64_t` | Необязательный выход для левой границы диапазона совпадений в суффиксном массиве либо позиции вставки при отсутствии совпадений. † |
@@ -582,7 +582,7 @@ DIVSUFSORT_API saidx64_t sa_simplesearch64 ( const sauchar_t * T , saidx64_t Tsi
 
 **Результат:** Количество совпадений, если ошибок не произошло, в противном случае -1.
 
-**Форма вызова [`sa_simplesearch64`](../text.lm2#L9307):**
+**Форма вызова [`sa_simplesearch64`](../text.lm2#L9230):**
 
 ```lm2
 text\search\libdivsufsort\sa_simplesearch64(input_T input_Tsize input_SA input_SAsize input_c input_left)
@@ -590,7 +590,7 @@ text\search\libdivsufsort\sa_simplesearch64(input_T input_Tsize input_SA input_S
 
 **Реализация C:** [utils.c:329 (sa_simplesearch)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-329)
 
-Источник: [divsufsort64.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L161) · [divsufsort64.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L173)
+Источник: [divsufsort64.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-161) · [Адаптер LMX: text.lm2:9212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9212) · [divsufsort64.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-173) · [Адаптер LMX: text.lm2:9212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9212)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
@@ -604,8 +604,8 @@ text\search\libdivsufsort\sa_simplesearch64(input_T input_Tsize input_SA input_S
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `@const_sauchar_t` | [0..n-1] Входная string. |
-| `SA` | `@const_saidx_t` | [0..n-1] array входных суффиксов. |
+| `T` | `const: @sauchar_t` | [0..n-1] Входная string. |
+| `SA` | `const: @saidx_t` | [0..n-1] array входных суффиксов. |
 | `n` | `saidx_t` | Длина заданной string. |
 | `verbose` | `saint_t` | Подробный режим. |
 
@@ -617,7 +617,7 @@ DIVSUFSORT_API saint_t sufcheck ( const sauchar_t * T , const saidx_t * SA , sai
 
 **Результат:** 0, если ошибок не произошло.
 
-**Форма вызова [`sufcheck`](../text.lm2#L9137):**
+**Форма вызова [`sufcheck`](../text.lm2#L9059):**
 
 ```lm2
 text\search\libdivsufsort\sufcheck(input_T input_SA input_n input_verbose)
@@ -632,7 +632,7 @@ text\search\libdivsufsort\sufcheck(input_T input_SA input_n input_verbose)
 
 **Реализация C:** [utils.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-161)
 
-Источник: [utils.c:159](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30fb4ac296f696b3c8b0eb71bd428/lib/utils.c#L159) · [divsufsort.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L131) · [divsufsort.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L141)
+Источник: [utils.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-159) · [divsufsort.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-131) · [Адаптер LMX: text.lm2:9046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9046) · [divsufsort.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=ru#line-141) · [Адаптер LMX: text.lm2:9046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9046)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
 
@@ -646,8 +646,8 @@ text\search\libdivsufsort\sufcheck(input_T input_SA input_n input_verbose)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `@const_sauchar_t` | [0..n-1] Входная string. |
-| `SA` | `@const_saidx64_t` | [0..n-1] array входных суффиксов. |
+| `T` | `const: @sauchar_t` | [0..n-1] Входная string. |
+| `SA` | `const: @saidx64_t` | [0..n-1] array входных суффиксов. |
 | `n` | `saidx64_t` | Длина заданной string. |
 | `verbose` | `saint_t` | Подробный режим. |
 
@@ -659,7 +659,7 @@ DIVSUFSORT_API saint_t sufcheck64 ( const sauchar_t * T , const saidx64_t * SA ,
 
 **Результат:** 0, если ошибок не произошло.
 
-**Форма вызова [`sufcheck64`](../text.lm2#L9119):**
+**Форма вызова [`sufcheck64`](../text.lm2#L9041):**
 
 ```lm2
 text\search\libdivsufsort\sufcheck64(input_T input_SA input_n input_verbose)
@@ -667,6 +667,6 @@ text\search\libdivsufsort\sufcheck64(input_T input_SA input_n input_verbose)
 
 **Реализация C:** [utils.c:161 (sufcheck)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-161)
 
-Источник: [divsufsort64.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L131) · [divsufsort64.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L141)
+Источник: [divsufsort64.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-131) · [Адаптер LMX: text.lm2:9028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9028) · [divsufsort64.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=ru#line-141) · [Адаптер LMX: text.lm2:9028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9028)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)

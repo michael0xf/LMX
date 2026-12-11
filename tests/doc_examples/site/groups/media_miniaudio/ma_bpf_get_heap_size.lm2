@@ -1,5 +1,5 @@
 VoiceBand:
-    @audio\miniaudio\const_ma_bpf_config: speech
+    const: @audio\miniaudio\ma_bpf_config: speech
     return: int
     run:
         size_t: bytes 0

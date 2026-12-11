@@ -9,7 +9,7 @@ A message contains 60 bytes. Ask the configured Quiet encoder how many payload b
 
 ```lm2
 FitsOneFrame:
-    @audio\modem\quiet\const_quiet_encoder: encoder
+    const: @audio\modem\quiet\quiet_encoder: encoder
     return: int
     run:
         size_t: capacity audio\modem\quiet\quiet_encoder_get_frame_len(encoder)
@@ -56,7 +56,7 @@ size_t constrained_write ( sample_t * src , size_t src_len , sample_t * dst , si
 
 **Native result:** `size_t`.
 
-**Call shape [`constrained_write`](../audio.lm2#L57691):**
+**Call shape [`constrained_write`](../audio.lm2#L57453):**
 
 ```lm2
 audio\modem\quiet\constrained_write(input_src input_src_len input_dst input_dest_len)
@@ -64,7 +64,7 @@ audio\modem\quiet\constrained_write(input_src input_src_len input_dst input_dest
 
 **C implementation:** [utility.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Futility.c&lang=en#line-29)
 
-Source: [common.h:39](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/common.h#L39)
+Source: [common.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fcommon.h&lang=en#line-39) · [LMX adapter: audio.lm2:57442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57442)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
@@ -86,7 +86,7 @@ static size_t decoder_max_len ( decoder * d )
 
 **Native result:** `size_t`.
 
-**Call shape [`decoder_max_len`](../audio.lm2#L57867):**
+**Call shape [`decoder_max_len`](../audio.lm2#L57665):**
 
 ```lm2
 audio\modem\quiet\decoder_max_len(input_d)
@@ -94,7 +94,7 @@ audio\modem\quiet\decoder_max_len(input_d)
 
 **C implementation:** [decoder.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-492)
 
-Source: [decoder.h:62](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/decoder.h#L62)
+Source: [decoder.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=en#line-62) · [LMX adapter: audio.lm2:57659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57659)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
@@ -106,7 +106,7 @@ Source: [decoder.h:62](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `@const_decoder_options` | Frame-decoding configuration selecting modulation, synchronization, and error-control settings. † |
+| `opt` | `const: @decoder_options` | Frame-decoding configuration selecting modulation, synchronization, and error-control settings. † |
 | `d` | `@decoder` | Audio-frame decoder containing synchronization/demodulation state, sample/symbol buffers, payload ring, and reception statistics. † |
 
 ```c
@@ -115,7 +115,7 @@ static void decoder_modem_create ( const decoder_options * opt , decoder * d )
 
 **Native result:** `void`.
 
-**Call shape [`decoder_modem_create`](../audio.lm2#L57220):**
+**Call shape [`decoder_modem_create`](../audio.lm2#L56956):**
 
 ```lm2
 audio\modem\quiet\decoder_modem_create(input_opt input_d)
@@ -123,7 +123,7 @@ audio\modem\quiet\decoder_modem_create(input_opt input_d)
 
 **C implementation:** [decoder.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-185)
 
-Source: [decoder.h:61](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/decoder.h#L61)
+Source: [decoder.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=en#line-61) · [LMX adapter: audio.lm2:56948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56948)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Signal modulation](https://en.wikipedia.org/wiki/Signal_modulation) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
@@ -135,7 +135,7 @@ Source: [decoder.h:61](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `@const_decoder_options` | Frame-decoding configuration selecting modulation, synchronization, and error-control settings. † |
+| `opt` | `const: @decoder_options` | Frame-decoding configuration selecting modulation, synchronization, and error-control settings. † |
 | `d` | `@decoder` | Audio-frame decoder containing synchronization/demodulation state, sample/symbol buffers, payload ring, and reception statistics. † |
 
 ```c
@@ -144,7 +144,7 @@ static void decoder_ofdm_create ( const decoder_options * opt , decoder * d )
 
 **Native result:** `void`.
 
-**Call shape [`decoder_ofdm_create`](../audio.lm2#L57226):**
+**Call shape [`decoder_ofdm_create`](../audio.lm2#L56964):**
 
 ```lm2
 audio\modem\quiet\decoder_ofdm_create(input_opt input_d)
@@ -152,7 +152,7 @@ audio\modem\quiet\decoder_ofdm_create(input_opt input_d)
 
 **C implementation:** [decoder.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-151)
 
-Source: [decoder.h:60](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/decoder.h#L60)
+Source: [decoder.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=en#line-60) · [LMX adapter: audio.lm2:56948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56948)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
@@ -180,7 +180,7 @@ static int decoder_on_decode ( unsigned char * header , int header_valid , unsig
 
 **Native result:** `int`.
 
-**Call shape [`decoder_on_decode`](../audio.lm2#L57713):**
+**Call shape [`decoder_on_decode`](../audio.lm2#L57477):**
 
 ```lm2
 audio\modem\quiet\decoder_on_decode(input_header input_header_valid input_payload input_payload_len input_payload_valid input_stats input_dvoid)
@@ -188,7 +188,7 @@ audio\modem\quiet\decoder_on_decode(input_header input_header_valid input_payloa
 
 **C implementation:** [decoder.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-111)
 
-Source: [decoder.h:57](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/decoder.h#L57)
+Source: [decoder.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdecoder.h&lang=en#line-57) · [LMX adapter: audio.lm2:57458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57458)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
@@ -200,7 +200,7 @@ Source: [decoder.h:57](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `@const_demodulator_options` | Carrier-frequency and decimation/filter configuration for recovering complex symbols from audio. † |
+| `opt` | `const: @demodulator_options` | Carrier-frequency and decimation/filter configuration for recovering complex symbols from audio. † |
 
 **LMX result type:** `@demodulator`.
 
@@ -210,7 +210,7 @@ demodulator * demodulator_create ( const demodulator_options * opt )
 
 **Native result:** `demodulator *`.
 
-**Call shape [`demodulator_create`](../audio.lm2#L57812):**
+**Call shape [`demodulator_create`](../audio.lm2#L57608):**
 
 ```lm2
 audio\modem\quiet\demodulator_create(input_opt)
@@ -218,7 +218,7 @@ audio\modem\quiet\demodulator_create(input_opt)
 
 **C implementation:** [demodulator.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=en#line-3)
 
-Source: [demodulator.h:5](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/demodulator.h#L5)
+Source: [demodulator.h:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=en#line-5) · [LMX adapter: audio.lm2:57602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57602)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
@@ -238,7 +238,7 @@ void demodulator_destroy ( demodulator * d )
 
 **Native result:** `void`.
 
-**Call shape [`demodulator_destroy`](../audio.lm2#L57876):**
+**Call shape [`demodulator_destroy`](../audio.lm2#L57674):**
 
 ```lm2
 audio\modem\quiet\demodulator_destroy(input_d)
@@ -246,7 +246,7 @@ audio\modem\quiet\demodulator_destroy(input_d)
 
 **C implementation:** [demodulator.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=en#line-83)
 
-Source: [demodulator.h:9](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/demodulator.h#L9)
+Source: [demodulator.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=en#line-9) · [LMX adapter: audio.lm2:57670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57670)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
@@ -269,7 +269,7 @@ size_t demodulator_flush ( demodulator * d , float complex * symbols )
 
 **Native result:** `size_t`.
 
-**Call shape [`demodulator_flush`](../audio.lm2#L57354):**
+**Call shape [`demodulator_flush`](../audio.lm2#L57100):**
 
 ```lm2
 audio\modem\quiet\demodulator_flush(input_d input_symbols)
@@ -277,7 +277,7 @@ audio\modem\quiet\demodulator_flush(input_d input_symbols)
 
 **C implementation:** [demodulator.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=en#line-69)
 
-Source: [demodulator.h:8](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/demodulator.h#L8)
+Source: [demodulator.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=en#line-8) · [LMX adapter: audio.lm2:57093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57093)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
@@ -289,7 +289,7 @@ Source: [demodulator.h:8](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@const_demodulator` | Audio-to-symbol state containing oscillator, decimation filter, and demodulation options. † |
+| `d` | `const: @demodulator` | Audio-to-symbol state containing oscillator, decimation filter, and demodulation options. † |
 
 **LMX result type:** `size_t`.
 
@@ -299,7 +299,7 @@ size_t demodulator_flush_symbol_len ( const demodulator * d )
 
 **Native result:** `size_t`.
 
-**Call shape [`demodulator_flush_symbol_len`](../audio.lm2#L57802):**
+**Call shape [`demodulator_flush_symbol_len`](../audio.lm2#L57597):**
 
 ```lm2
 audio\modem\quiet\demodulator_flush_symbol_len(input_d)
@@ -307,7 +307,7 @@ audio\modem\quiet\demodulator_flush_symbol_len(input_d)
 
 **C implementation:** [demodulator.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=en#line-61)
 
-Source: [demodulator.h:10](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/demodulator.h#L10)
+Source: [demodulator.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=en#line-10) · [LMX adapter: audio.lm2:57591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57591)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
@@ -320,7 +320,7 @@ Source: [demodulator.h:10](https://github.com/quiet/quiet/blob/b64a058ed40a49a8f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `d` | `@demodulator` | Audio-to-symbol state containing oscillator, decimation filter, and demodulation options. † |
-| `samples` | `@const_sample_t` | Input real audio samples to demodulate. † |
+| `samples` | `const: @sample_t` | Input real audio samples to demodulate. † |
 | `sample_len` | `size_t` | Number of real audio samples. † |
 | `symbols` | `@float_complex` | Destination for recovered complex baseband symbols. † |
 
@@ -332,7 +332,7 @@ size_t demodulator_recv ( demodulator * d , const sample_t * samples , size_t sa
 
 **Native result:** `size_t`.
 
-**Call shape [`demodulator_recv`](../audio.lm2#L57342):**
+**Call shape [`demodulator_recv`](../audio.lm2#L57088):**
 
 ```lm2
 audio\modem\quiet\demodulator_recv(input_d input_samples input_sample_len input_symbols)
@@ -340,7 +340,7 @@ audio\modem\quiet\demodulator_recv(input_d input_samples input_sample_len input_
 
 **C implementation:** [demodulator.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=en#line-28)
 
-Source: [demodulator.h:6](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/demodulator.h#L6)
+Source: [demodulator.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fdemodulator.h&lang=en#line-6) · [LMX adapter: audio.lm2:57077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57077)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
@@ -363,7 +363,7 @@ static size_t encoder_fillsymbols ( encoder * e , size_t requested_length )
 
 **Native result:** `size_t`.
 
-**Call shape [`encoder_fillsymbols`](../audio.lm2#L57366):**
+**Call shape [`encoder_fillsymbols`](../audio.lm2#L57114):**
 
 ```lm2
 audio\modem\quiet\encoder_fillsymbols(input_e input_requested_length)
@@ -371,7 +371,7 @@ audio\modem\quiet\encoder_fillsymbols(input_e input_requested_length)
 
 **C implementation:** [encoder.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-323)
 
-Source: [encoder.h:56](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/encoder.h#L56)
+Source: [encoder.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=en#line-56) · [LMX adapter: audio.lm2:57105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57105)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
@@ -393,7 +393,7 @@ static int encoder_is_assembled ( encoder * e )
 
 **Native result:** `int`.
 
-**Call shape [`encoder_is_assembled`](../audio.lm2#L57886):**
+**Call shape [`encoder_is_assembled`](../audio.lm2#L57685):**
 
 ```lm2
 audio\modem\quiet\encoder_is_assembled(input_e)
@@ -401,7 +401,7 @@ audio\modem\quiet\encoder_is_assembled(input_e)
 
 **C implementation:** [encoder.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-199)
 
-Source: [encoder.h:55](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/encoder.h#L55)
+Source: [encoder.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=en#line-55) · [LMX adapter: audio.lm2:57679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57679)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
@@ -413,7 +413,7 @@ Source: [encoder.h:55](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `@const_encoder_options` | Frame-encoding configuration selecting modulation, framing, and error-control settings. † |
+| `opt` | `const: @encoder_options` | Frame-encoding configuration selecting modulation, framing, and error-control settings. † |
 | `e` | `@encoder` | Audio-frame encoder containing frame-generation state, symbol/sample buffers, payload queue, and resampler. † |
 
 ```c
@@ -422,7 +422,7 @@ static void encoder_modem_create ( const encoder_options * opt , encoder * e )
 
 **Native result:** `void`.
 
-**Call shape [`encoder_modem_create`](../audio.lm2#L57237):**
+**Call shape [`encoder_modem_create`](../audio.lm2#L56977):**
 
 ```lm2
 audio\modem\quiet\encoder_modem_create(input_opt input_e)
@@ -430,7 +430,7 @@ audio\modem\quiet\encoder_modem_create(input_opt input_e)
 
 **C implementation:** [encoder.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-39)
 
-Source: [encoder.h:54](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/encoder.h#L54)
+Source: [encoder.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=en#line-54) · [LMX adapter: audio.lm2:56969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56969)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Signal modulation](https://en.wikipedia.org/wiki/Signal_modulation) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
@@ -442,7 +442,7 @@ Source: [encoder.h:54](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `@const_encoder_options` | Frame-encoding configuration selecting modulation, framing, and error-control settings. † |
+| `opt` | `const: @encoder_options` | Frame-encoding configuration selecting modulation, framing, and error-control settings. † |
 | `e` | `@encoder` | Audio-frame encoder containing frame-generation state, symbol/sample buffers, payload queue, and resampler. † |
 
 ```c
@@ -451,7 +451,7 @@ static void encoder_ofdm_create ( const encoder_options * opt , encoder * e )
 
 **Native result:** `void`.
 
-**Call shape [`encoder_ofdm_create`](../audio.lm2#L57243):**
+**Call shape [`encoder_ofdm_create`](../audio.lm2#L56985):**
 
 ```lm2
 audio\modem\quiet\encoder_ofdm_create(input_opt input_e)
@@ -459,7 +459,7 @@ audio\modem\quiet\encoder_ofdm_create(input_opt input_e)
 
 **C implementation:** [encoder.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-3)
 
-Source: [encoder.h:53](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/encoder.h#L53)
+Source: [encoder.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=en#line-53) · [LMX adapter: audio.lm2:56969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56969)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
@@ -471,7 +471,7 @@ Source: [encoder.h:53](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `@const_modulator_options` | Carrier-frequency and interpolation/filter configuration for generating audio samples from symbols. † |
+| `opt` | `const: @modulator_options` | Carrier-frequency and interpolation/filter configuration for generating audio samples from symbols. † |
 
 **LMX result type:** `@modulator`.
 
@@ -481,7 +481,7 @@ modulator * modulator_create ( const modulator_options * opt )
 
 **Native result:** `modulator *`.
 
-**Call shape [`modulator_create`](../audio.lm2#L57822):**
+**Call shape [`modulator_create`](../audio.lm2#L57619):**
 
 ```lm2
 audio\modem\quiet\modulator_create(input_opt)
@@ -489,9 +489,9 @@ audio\modem\quiet\modulator_create(input_opt)
 
 **C implementation:** [modulator.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-3)
 
-Source: [modulator.h:3](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L3)
+Source: [modulator.h:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-3) · [LMX adapter: audio.lm2:57613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57613)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: modulator_create](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L3)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: modulator.h:3 (quiet: modulator_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-3) · [LMX adapter: audio.lm2:57613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57613)
 
 
 <a id="method-capi_1ff71332100634c9"></a>
@@ -509,7 +509,7 @@ void modulator_destroy ( modulator * m )
 
 **Native result:** `void`.
 
-**Call shape [`modulator_destroy`](../audio.lm2#L57904):**
+**Call shape [`modulator_destroy`](../audio.lm2#L57705):**
 
 ```lm2
 audio\modem\quiet\modulator_destroy(input_m)
@@ -517,9 +517,9 @@ audio\modem\quiet\modulator_destroy(input_m)
 
 **C implementation:** [modulator.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-114)
 
-Source: [modulator.h:14](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L14)
+Source: [modulator.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-14) · [LMX adapter: audio.lm2:57700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57700)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: modulator_destroy](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L14)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: modulator.h:14 (quiet: modulator_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-14) · [LMX adapter: audio.lm2:57700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57700)
 
 
 <a id="method-capi_45da342ff200580f"></a>
@@ -532,7 +532,7 @@ modulator_emit assumes that samples is large enough to store symbol_len * sample
 | Name | LMX type | Meaning |
 |---|---|---|
 | `m` | `@modulator` | Symbol-to-audio state containing oscillator, interpolation filter, DC filter, and modulation options. † |
-| `symbols` | `@const_float_complex` | Complex baseband symbols to convert into real audio samples. † |
+| `symbols` | `const: @float_complex` | Complex baseband symbols to convert into real audio samples. † |
 | `symbol_len` | `size_t` | Number of complex input symbols. † |
 | `samples` | `@sample_t` | Destination for generated real audio samples. † |
 
@@ -544,7 +544,7 @@ size_t modulator_emit ( modulator * m , const float complex * symbols , size_t s
 
 **Native result:** `size_t`.
 
-**Call shape [`modulator_emit`](../audio.lm2#L57384):**
+**Call shape [`modulator_emit`](../audio.lm2#L57133):**
 
 ```lm2
 audio\modem\quiet\modulator_emit(input_m input_symbols input_symbol_len input_samples)
@@ -552,9 +552,9 @@ audio\modem\quiet\modulator_emit(input_m input_symbols input_symbol_len input_sa
 
 **C implementation:** [modulator.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-50)
 
-Source: [modulator.c:47](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/modulator.c#L47) · [modulator.h:6](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L6) · [modulator.h:9](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L9)
+Source: [modulator.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-47) · [modulator.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-6) · [LMX adapter: audio.lm2:57119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57119) · [modulator.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-9) · [LMX adapter: audio.lm2:57119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57119)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: modulator_emit](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L9)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: modulator.h:9 (quiet: modulator_emit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-9) · [LMX adapter: audio.lm2:57119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57119)
 
 
 <a id="method-capi_18ca618c9d3453c1"></a>
@@ -575,7 +575,7 @@ size_t modulator_flush ( modulator * m , sample_t * samples )
 
 **Native result:** `size_t`.
 
-**Call shape [`modulator_flush`](../audio.lm2#L57396):**
+**Call shape [`modulator_flush`](../audio.lm2#L57146):**
 
 ```lm2
 audio\modem\quiet\modulator_flush(input_m input_samples)
@@ -583,9 +583,9 @@ audio\modem\quiet\modulator_flush(input_m input_samples)
 
 **C implementation:** [modulator.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-87)
 
-Source: [modulator.h:12](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L12)
+Source: [modulator.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-12) · [LMX adapter: audio.lm2:57138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57138)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: modulator_flush](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L12)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: modulator.h:12 (quiet: modulator_flush)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-12) · [LMX adapter: audio.lm2:57138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57138)
 
 
 <a id="method-capi_9c69919fed5f4ddd"></a>
@@ -605,7 +605,7 @@ size_t modulator_flush_sample_len ( modulator * m )
 
 **Native result:** `size_t`.
 
-**Call shape [`modulator_flush_sample_len`](../audio.lm2#L57896):**
+**Call shape [`modulator_flush_sample_len`](../audio.lm2#L57696):**
 
 ```lm2
 audio\modem\quiet\modulator_flush_sample_len(input_m)
@@ -613,9 +613,9 @@ audio\modem\quiet\modulator_flush_sample_len(input_m)
 
 **C implementation:** [modulator.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-79)
 
-Source: [modulator.h:11](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L11)
+Source: [modulator.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-11) · [LMX adapter: audio.lm2:57690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57690)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: modulator_flush_sample_len](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L11)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: modulator.h:11 (quiet: modulator_flush_sample_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-11) · [LMX adapter: audio.lm2:57690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57690)
 
 
 <a id="method-capi_0785965b2c132645"></a>
@@ -633,7 +633,7 @@ void modulator_reset ( modulator * m )
 
 **Native result:** `void`.
 
-**Call shape [`modulator_reset`](../audio.lm2#L57909):**
+**Call shape [`modulator_reset`](../audio.lm2#L57711):**
 
 ```lm2
 audio\modem\quiet\modulator_reset(input_m)
@@ -641,9 +641,9 @@ audio\modem\quiet\modulator_reset(input_m)
 
 **C implementation:** [modulator.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-105)
 
-Source: [modulator.h:13](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L13)
+Source: [modulator.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-13) · [LMX adapter: audio.lm2:57700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57700)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: modulator_reset](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L13)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: modulator.h:13 (quiet: modulator_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-13) · [LMX adapter: audio.lm2:57700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57700)
 
 
 <a id="method-capi_c31771ff710cb99b"></a>
@@ -653,7 +653,7 @@ Source: [modulator.h:13](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff7
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@const_modulator` | Symbol-to-audio state containing oscillator, interpolation filter, DC filter, and modulation options. † |
+| `m` | `const: @modulator` | Symbol-to-audio state containing oscillator, interpolation filter, DC filter, and modulation options. † |
 | `symbol_len` | `size_t` | Number of complex input symbols. † |
 
 **LMX result type:** `size_t`.
@@ -664,7 +664,7 @@ size_t modulator_sample_len ( const modulator * m , size_t symbol_len )
 
 **Native result:** `size_t`.
 
-**Call shape [`modulator_sample_len`](../audio.lm2#L57266):**
+**Call shape [`modulator_sample_len`](../audio.lm2#L57010):**
 
 ```lm2
 audio\modem\quiet\modulator_sample_len(input_m input_symbol_len)
@@ -672,9 +672,9 @@ audio\modem\quiet\modulator_sample_len(input_m input_symbol_len)
 
 **C implementation:** [modulator.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-31)
 
-Source: [modulator.h:4](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L4)
+Source: [modulator.h:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-4) · [LMX adapter: audio.lm2:57002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57002)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: modulator_sample_len](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L4)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: modulator.h:4 (quiet: modulator_sample_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-4) · [LMX adapter: audio.lm2:57002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57002)
 
 
 <a id="method-capi_22afed423bac5b92"></a>
@@ -684,7 +684,7 @@ Source: [modulator.h:4](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff77
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@const_modulator` | Symbol-to-audio state containing oscillator, interpolation filter, DC filter, and modulation options. † |
+| `m` | `const: @modulator` | Symbol-to-audio state containing oscillator, interpolation filter, DC filter, and modulation options. † |
 | `sample_len` | `size_t` | Number of real audio samples. † |
 
 **LMX result type:** `size_t`.
@@ -695,7 +695,7 @@ size_t modulator_symbol_len ( const modulator * m , size_t sample_len )
 
 **Native result:** `size_t`.
 
-**Call shape [`modulator_symbol_len`](../audio.lm2#L57255):**
+**Call shape [`modulator_symbol_len`](../audio.lm2#L56998):**
 
 ```lm2
 audio\modem\quiet\modulator_symbol_len(input_m input_sample_len)
@@ -703,9 +703,9 @@ audio\modem\quiet\modulator_symbol_len(input_m input_sample_len)
 
 **C implementation:** [modulator.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-39)
 
-Source: [modulator.h:5](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L5)
+Source: [modulator.h:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-5) · [LMX adapter: audio.lm2:56990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56990)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: modulator_symbol_len](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/modulator.h#L5)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: modulator.h:5 (quiet: modulator_symbol_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-5) · [LMX adapter: audio.lm2:56990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56990)
 
 
 <a id="method-capi_f4085ccd11cfc023"></a>
@@ -715,7 +715,7 @@ Source: [modulator.h:5](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff77
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `@const_ofdm_options` | OFDM configuration defining the subcarrier layout and guard/pilot arrangement. † |
+| `opt` | `const: @ofdm_options` | OFDM configuration defining the subcarrier layout and guard/pilot arrangement. † |
 
 **LMX result type:** `@uchar`.
 
@@ -725,7 +725,7 @@ unsigned char * ofdm_subcarriers_create ( const ofdm_options * opt )
 
 **Native result:** `unsigned char *`.
 
-**Call shape [`ofdm_subcarriers_create`](../audio.lm2#L57832):**
+**Call shape [`ofdm_subcarriers_create`](../audio.lm2#L57629):**
 
 ```lm2
 audio\modem\quiet\ofdm_subcarriers_create(input_opt)
@@ -733,7 +733,7 @@ audio\modem\quiet\ofdm_subcarriers_create(input_opt)
 
 **C implementation:** [utility.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Futility.c&lang=en#line-3)
 
-Source: [common.h:38](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/common.h#L38)
+Source: [common.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fcommon.h&lang=en#line-38) · [LMX adapter: audio.lm2:57624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57624)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
@@ -747,7 +747,7 @@ Return number of failed frames
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `@const_quiet_decoder` | decoder object  quiet_decoder_checksum_fails returns the total number of frames decoded but which failed checksum across the lifetime of the decoder. |
+| `d` | `const: @quiet_decoder` | decoder object  quiet_decoder_checksum_fails returns the total number of frames decoded but which failed checksum across the lifetime of the decoder. |
 
 **LMX result type:** `uint`.
 
@@ -757,7 +757,7 @@ unsigned int quiet_decoder_checksum_fails ( const quiet_decoder * d )
 
 **Result:** Total number of frames received with failed checksums
 
-**Call shape [`quiet_decoder_checksum_fails`](../audio.lm2#L57845):**
+**Call shape [`quiet_decoder_checksum_fails`](../audio.lm2#L57642):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_checksum_fails(input_d)
@@ -765,9 +765,9 @@ audio\modem\quiet\quiet_decoder_checksum_fails(input_d)
 
 **C implementation:** [decoder.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-3)
 
-Source: [quiet.h:1074](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1074) · [quiet.h:1083](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1083)
+Source: [quiet.h:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1074) · [LMX adapter: audio.lm2:57634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57634) · [quiet.h:1083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1083) · [LMX adapter: audio.lm2:57634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57634)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_decoder_checksum_fails](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1083)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1083 (quiet: quiet_decoder_checksum_fails)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1083) · [LMX adapter: audio.lm2:57634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57634)
 
 
 <a id="method-capi_fe5577b0148ecc62"></a>
@@ -787,7 +787,7 @@ void quiet_decoder_close ( quiet_decoder * d )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_close`](../audio.lm2#L57948):**
+**Call shape [`quiet_decoder_close`](../audio.lm2#L57751):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_close(input_d)
@@ -795,9 +795,9 @@ audio\modem\quiet\quiet_decoder_close(input_d)
 
 **C implementation:** [decoder.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-686)
 
-Source: [quiet.h:1060](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1060) · [quiet.h:1072](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1072)
+Source: [quiet.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1060) · [LMX adapter: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57742) · [quiet.h:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1072) · [LMX adapter: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57742)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_decoder_close](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1072)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1072 (quiet: quiet_decoder_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1072) · [LMX adapter: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57742)
 
 
 <a id="method-capi_c6f5cf553f50c19e"></a>
@@ -810,7 +810,7 @@ Feed received sound samples to decoder
 | Name | LMX type | Meaning |
 |---|---|---|
 | `d` | `@quiet_decoder` | decoder object |
-| `samplebuf` | `@const_quiet_sample_t` | array of samples received from sound card |
+| `samplebuf` | `const: @quiet_sample_t` | array of samples received from sound card |
 | `sample_len` | `size_t` | number of samples in samplebuf  quiet_decoder_consume consumes sound samples and decodes them to frames. These can be samples obtained directly from a sound file, a soundcard's microphone, or any other source which can receive quiet_sample_t (float).  If you are using a soundcard, it is recommended to use the largest block size offered. Typically, this is 16384 samples. Larger block sizes will help hide uneven latencies in the decoding process and ensure smoother reception at the cost of longer latencies. |
 
 **LMX result type:** `native_ssize_t`.
@@ -821,7 +821,7 @@ ssize_t quiet_decoder_consume ( quiet_decoder * d , const quiet_sample_t * sampl
 
 **Result:** number of samples consumed, or 0 if the decoder is closed
 
-**Call shape [`quiet_decoder_consume`](../audio.lm2#L57416):**
+**Call shape [`quiet_decoder_consume`](../audio.lm2#L57166):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_consume(input_d input_samplebuf input_sample_len)
@@ -829,9 +829,9 @@ audio\modem\quiet\quiet_decoder_consume(input_d input_samplebuf input_sample_len
 
 **C implementation:** [decoder.c:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-500)
 
-Source: [quiet.h:1008](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1008) · [quiet.h:1025](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1025)
+Source: [quiet.h:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1008) · [LMX adapter: audio.lm2:57151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57151) · [quiet.h:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1025) · [LMX adapter: audio.lm2:57151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57151)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_decoder_consume](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1025)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1025 (quiet: quiet_decoder_consume)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1025) · [LMX adapter: audio.lm2:57151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57151)
 
 
 <a id="method-capi_db2a165a7edcd4a0"></a>
@@ -846,7 +846,7 @@ Fetch stats from last call to quiet_decoder_consume
 | `d` | `@quiet_decoder` | decoder object |
 | `num_frames` | `@size_t` | number of frames at returned pointer  quiet_decoder_consume_stats returns detailed info about the decoding process from the last call to quiet_decoder_consume_stats. It will save information on up to 8 frames. This includes frames which failed checksum. If quiet_decoder_consume found more than 8 frames, then information on only the first 8 frames will be saved.  In order to use this functionality, quiet_decoder_enable_stats must be called on the decoder object before calling quiet_decoder_consume.  This function must be called from the same thread that calls quiet_decoder_consume. |
 
-**LMX result type:** `@const_quiet_decoder_frame_stats`.
+**LMX result type:** `const: @quiet_decoder_frame_stats`.
 
 ```c
 const quiet_decoder_frame_stats * quiet_decoder_consume_stats ( quiet_decoder * d , size_t * num_frames )
@@ -855,7 +855,7 @@ const quiet_decoder_frame_stats * quiet_decoder_consume_stats ( quiet_decoder * 
 **Result:** quiet_decoder_frame_stats which is an array of structs containing
 stats info, num_frames long
 
-**Call shape [`quiet_decoder_consume_stats`](../audio.lm2#L57435):**
+**Call shape [`quiet_decoder_consume_stats`](../audio.lm2#L57185):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_consume_stats(input_d input_num_frames)
@@ -863,9 +863,9 @@ audio\modem\quiet\quiet_decoder_consume_stats(input_d input_num_frames)
 
 **C implementation:** [decoder.c:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-360)
 
-Source: [quiet.h:1085](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1085) · [quiet.h:1106](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1106)
+Source: [quiet.h:1085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1085) · [LMX adapter: audio.lm2:57171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57171) · [quiet.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1106) · [LMX adapter: audio.lm2:57171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57171)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_decoder_consume_stats](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1106)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1106 (quiet: quiet_decoder_consume_stats)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1106) · [LMX adapter: audio.lm2:57171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57171)
 
 
 <a id="method-capi_ba4d7f20467a9a84"></a>
@@ -877,7 +877,7 @@ Create decoder
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `@const_quiet_decoder_options` | quiet_decoder_options containing decoder configuration |
+| `opt` | `const: @quiet_decoder_options` | quiet_decoder_options containing decoder configuration |
 | `sample_rate` | `float` | Sample rate that decoder will consume at  quiet_decoder_create creates and initializes a new libquiet decoder for a given set of options and sample rate.  It is recommended to use the default sample rate of your device in order to avoid any possible implicit resampling, which can distort samples. |
 
 **LMX result type:** `@quiet_decoder`.
@@ -888,7 +888,7 @@ quiet_decoder * quiet_decoder_create ( const quiet_decoder_options * opt , float
 
 **Result:** pointer to new decoder object, or NULL if creation failed.
 
-**Call shape [`quiet_decoder_create`](../audio.lm2#L57282):**
+**Call shape [`quiet_decoder_create`](../audio.lm2#L57026):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_create(input_opt input_sample_rate)
@@ -896,9 +896,9 @@ audio\modem\quiet\quiet_decoder_create(input_opt input_sample_rate)
 
 **C implementation:** [decoder.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-229)
 
-Source: [quiet.h:924](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L924) · [quiet.h:937](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L937)
+Source: [quiet.h:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-924) · [LMX adapter: audio.lm2:57015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57015) · [quiet.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-937) · [LMX adapter: audio.lm2:57015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57015)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_decoder_create](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L937)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:937 (quiet: quiet_decoder_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-937) · [LMX adapter: audio.lm2:57015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57015)
 
 
 <a id="method-capi_f1c752e91ae89f36"></a>
@@ -918,7 +918,7 @@ void quiet_decoder_destroy ( quiet_decoder * d )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_destroy`](../audio.lm2#L57956):**
+**Call shape [`quiet_decoder_destroy`](../audio.lm2#L57759):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_destroy(input_d)
@@ -926,9 +926,9 @@ audio\modem\quiet\quiet_decoder_destroy(input_d)
 
 **C implementation:** [decoder.c:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-698)
 
-Source: [quiet.h:1137](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1137) · [quiet.h:1145](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1145)
+Source: [quiet.h:1137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1137) · [LMX adapter: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57742) · [quiet.h:1145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1145) · [LMX adapter: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57742)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_decoder_destroy](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1145)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1145 (quiet: quiet_decoder_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1145) · [LMX adapter: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57742)
 
 
 <a id="method-capi_c980e43f2e54ca8b"></a>
@@ -948,7 +948,7 @@ void quiet_decoder_disable_stats ( quiet_decoder * d )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_disable_stats`](../audio.lm2#L57963):**
+**Call shape [`quiet_decoder_disable_stats`](../audio.lm2#L57766):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_disable_stats(input_d)
@@ -956,9 +956,9 @@ audio\modem\quiet\quiet_decoder_disable_stats(input_d)
 
 **C implementation:** [decoder.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-327)
 
-Source: [quiet.h:1124](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1124) · [quiet.h:1131](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1131)
+Source: [quiet.h:1124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1124) · [LMX adapter: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57742) · [quiet.h:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1131) · [LMX adapter: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57742)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_decoder_disable_stats](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1131)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1131 (quiet: quiet_decoder_disable_stats)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1131) · [LMX adapter: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57742)
 
 
 <a id="method-capi_6fab40cb7b8d23ca"></a>
@@ -978,7 +978,7 @@ void quiet_decoder_enable_stats ( quiet_decoder * d )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_enable_stats`](../audio.lm2#L57972):**
+**Call shape [`quiet_decoder_enable_stats`](../audio.lm2#L57775):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_enable_stats(input_d)
@@ -986,9 +986,9 @@ audio\modem\quiet\quiet_decoder_enable_stats(input_d)
 
 **C implementation:** [decoder.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-310)
 
-Source: [quiet.h:1110](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1110) · [quiet.h:1122](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1122)
+Source: [quiet.h:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1110) · [LMX adapter: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57742) · [quiet.h:1122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1122) · [LMX adapter: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57742)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_decoder_enable_stats](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1122)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1122 (quiet: quiet_decoder_enable_stats)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1122) · [LMX adapter: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57742)
 
 
 <a id="method-capi_cc7c34e4bb9b11a3"></a>
@@ -1008,7 +1008,7 @@ void quiet_decoder_flush ( quiet_decoder * d )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_flush`](../audio.lm2#L57981):**
+**Call shape [`quiet_decoder_flush`](../audio.lm2#L57784):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_flush(input_d)
@@ -1016,9 +1016,9 @@ audio\modem\quiet\quiet_decoder_flush(input_d)
 
 **C implementation:** [decoder.c:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-615)
 
-Source: [quiet.h:1047](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1047) · [quiet.h:1058](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1058)
+Source: [quiet.h:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1047) · [LMX adapter: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57742) · [quiet.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1058) · [LMX adapter: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57742)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_decoder_flush](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1058)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1058 (quiet: quiet_decoder_flush)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1058) · [LMX adapter: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57742)
 
 
 <a id="method-capi_e38f27c7853fe360"></a>
@@ -1040,7 +1040,7 @@ bool quiet_decoder_frame_in_progress ( quiet_decoder * d )
 
 **Result:** true if a frame is likely being received
 
-**Call shape [`quiet_decoder_frame_in_progress`](../audio.lm2#L57926):**
+**Call shape [`quiet_decoder_frame_in_progress`](../audio.lm2#L57728):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_frame_in_progress(input_d)
@@ -1062,9 +1062,9 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [decoder.c:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-601)
 
-Source: [quiet.h:1027](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1027) · [quiet.h:1045](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1045)
+Source: [quiet.h:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1027) · [LMX adapter: audio.lm2:57716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57716) · [quiet.h:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1045) · [LMX adapter: audio.lm2:57716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57716)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_decoder_frame_in_progress](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1045)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1045 (quiet: quiet_decoder_frame_in_progress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1045) · [LMX adapter: audio.lm2:57716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57716)
 
 
 <a id="method-capi_116906d8215329f8"></a>
@@ -1077,7 +1077,7 @@ Get decoder profile from file
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@FILE` | file pointer which contains a valid JSON libquiet profile set |
-| `profilename` | `const_char_ptr` | the string key of the profile to fetch  libquiet's configuration options are fairly numerous, and testing can be frustrating when configuration requires recompilation. For this reason, libquiet provides a JSON file containing multiple sets of configuration -- profiles -- and functions to read and validate them.  Each profile provides access to every option contained in quiet_encoder_options/quiet_decoder_options. It is hoped that this will give good default options and provide a starting place for users to tune new profiles.  quiet_decoder_profile_file reads the profile given by profilename from the file pointer and returns the corresponding quiet_decoder_options. |
+| `profilename` | `const: @char` | the string key of the profile to fetch  libquiet's configuration options are fairly numerous, and testing can be frustrating when configuration requires recompilation. For this reason, libquiet provides a JSON file containing multiple sets of configuration -- profiles -- and functions to read and validate them.  Each profile provides access to every option contained in quiet_encoder_options/quiet_decoder_options. It is hoped that this will give good default options and provide a starting place for users to tune new profiles.  quiet_decoder_profile_file reads the profile given by profilename from the file pointer and returns the corresponding quiet_decoder_options. |
 
 **LMX result type:** `@quiet_decoder_options`.
 
@@ -1088,7 +1088,7 @@ quiet_decoder_options * quiet_decoder_profile_file ( FILE * f , const char * pro
 **Result:** a pointer to an initialized quiet_decoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape [`quiet_decoder_profile_file`](../audio.lm2#L57177):**
+**Call shape [`quiet_decoder_profile_file`](../audio.lm2#L56911):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_profile_file(input_f input_profilename)
@@ -1096,9 +1096,9 @@ audio\modem\quiet\quiet_decoder_profile_file(input_f input_profilename)
 
 **C implementation:** [profile.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-310)
 
-Source: [quiet.h:557](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L557) · [quiet.h:578](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L578)
+Source: [quiet.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-557) · [LMX adapter: audio.lm2:56895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56895) · [quiet.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-578) · [LMX adapter: audio.lm2:56895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56895)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_decoder_profile_file](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L578)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:578 (quiet: quiet_decoder_profile_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-578) · [LMX adapter: audio.lm2:56895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56895)
 
 
 <a id="method-capi_fce922f326d371fb"></a>
@@ -1110,8 +1110,8 @@ Get decoder profile from filename
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fname` | `const_char_ptr` | path to a file which will be opened and read, must contain a valid JSON liquiet profile set |
-| `profilename` | `const_char_ptr` | the string key of the profile to fetch  quiet_decoder_profile_filename reads the profile given by profilename from the file located at filename and returns the corresponding quiet_decoder_options. |
+| `fname` | `const: @char` | path to a file which will be opened and read, must contain a valid JSON liquiet profile set |
+| `profilename` | `const: @char` | the string key of the profile to fetch  quiet_decoder_profile_filename reads the profile given by profilename from the file located at filename and returns the corresponding quiet_decoder_options. |
 
 **LMX result type:** `@quiet_decoder_options`.
 
@@ -1122,7 +1122,7 @@ quiet_decoder_options * quiet_decoder_profile_filename ( const char * fname , co
 **Result:** a pointer to an initialized quiet_decoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape [`quiet_decoder_profile_filename`](../audio.lm2#L56876):**
+**Call shape [`quiet_decoder_profile_filename`](../audio.lm2#L56740):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_profile_filename(input_fname input_profilename)
@@ -1130,9 +1130,9 @@ audio\modem\quiet\quiet_decoder_profile_filename(input_fname input_profilename)
 
 **C implementation:** [profile.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-324)
 
-Source: [quiet.h:581](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L581) · [quiet.h:594](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L594)
+Source: [quiet.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-581) · [LMX adapter: audio.lm2:56727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56727) · [quiet.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-594) · [LMX adapter: audio.lm2:56727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56727)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_decoder_profile_filename](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L594)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:594 (quiet: quiet_decoder_profile_filename)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-594) · [LMX adapter: audio.lm2:56727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56727)
 
 
 <a id="method-capi_cb9d5f4e8999fd09"></a>
@@ -1144,8 +1144,8 @@ Get decoder profile from string
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_char_ptr` | a string containing a valid JSON libquiet profile set |
-| `profilename` | `const_char_ptr` | the string key of the profile to fetch  quiet_decoder_profile_str reads the profile given by profilename from the input and returns the corresponding quiet_decoder_options. |
+| `input` | `const: @char` | a string containing a valid JSON libquiet profile set |
+| `profilename` | `const: @char` | the string key of the profile to fetch  quiet_decoder_profile_str reads the profile given by profilename from the input and returns the corresponding quiet_decoder_options. |
 
 **LMX result type:** `@quiet_decoder_options`.
 
@@ -1156,7 +1156,7 @@ quiet_decoder_options * quiet_decoder_profile_str ( const char * input , const c
 **Result:** a pointer to an initialized quiet_decoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape [`quiet_decoder_profile_str`](../audio.lm2#L56908):**
+**Call shape [`quiet_decoder_profile_str`](../audio.lm2#L56772):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_profile_str(input_input input_profilename)
@@ -1164,9 +1164,9 @@ audio\modem\quiet\quiet_decoder_profile_str(input_input input_profilename)
 
 **C implementation:** [profile.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-339)
 
-Source: [quiet.h:597](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L597) · [quiet.h:608](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L608)
+Source: [quiet.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-597) · [LMX adapter: audio.lm2:56761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56761) · [quiet.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-608) · [LMX adapter: audio.lm2:56761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56761)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_decoder_profile_str](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L608)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:608 (quiet: quiet_decoder_profile_str)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-608) · [LMX adapter: audio.lm2:56761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56761)
 
 
 <a id="method-capi_25304eb5bd013e0e"></a>
@@ -1191,7 +1191,7 @@ ssize_t quiet_decoder_recv ( quiet_decoder * d , uint8_t * data , size_t len )
 **Result:** number of bytes written to buffer, 0 at EOF, or -1 if no frames
 available
 
-**Call shape [`quiet_decoder_recv`](../audio.lm2#L57461):**
+**Call shape [`quiet_decoder_recv`](../audio.lm2#L57211):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_recv(input_d input_data input_len)
@@ -1199,9 +1199,9 @@ audio\modem\quiet\quiet_decoder_recv(input_d input_data input_len)
 
 **C implementation:** [decoder.c:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-447)
 
-Source: [quiet.h:939](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L939) · [quiet.h:974](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L974)
+Source: [quiet.h:939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-939) · [LMX adapter: audio.lm2:57190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57190) · [quiet.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-974) · [LMX adapter: audio.lm2:57190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57190)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_decoder_recv](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L974)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:974 (quiet: quiet_decoder_recv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-974) · [LMX adapter: audio.lm2:57190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57190)
 
 
 <a id="method-capi_209876bbc360b3d2"></a>
@@ -1213,7 +1213,7 @@ Source: [quiet.h:939](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 |---|---|---|
 | `d` | `@quiet_decoder` | Audio-frame decoder containing synchronization/demodulation state, sample/symbol buffers, payload ring, and reception statistics. † |
 
-**LMX result type:** `@const_quiet_decoder_frame_stats`.
+**LMX result type:** `const: @quiet_decoder_frame_stats`.
 
 ```c
 const quiet_decoder_frame_stats * quiet_decoder_recv_stats ( quiet_decoder * d )
@@ -1221,7 +1221,7 @@ const quiet_decoder_frame_stats * quiet_decoder_recv_stats ( quiet_decoder * d )
 
 **Native result:** `const quiet_decoder_frame_stats *`.
 
-**Call shape [`quiet_decoder_recv_stats`](../audio.lm2#L57935):**
+**Call shape [`quiet_decoder_recv_stats`](../audio.lm2#L57738):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_recv_stats(input_d)
@@ -1229,9 +1229,9 @@ audio\modem\quiet\quiet_decoder_recv_stats(input_d)
 
 **C implementation:** [decoder.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-366)
 
-Source: [quiet.h:1108](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1108)
+Source: [quiet.h:1108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1108) · [LMX adapter: audio.lm2:57732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57732)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_decoder_recv_stats](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1108)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1108 (quiet: quiet_decoder_recv_stats)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1108) · [LMX adapter: audio.lm2:57732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57732)
 
 
 <a id="method-capi_a069770c8eb9942b"></a>
@@ -1253,7 +1253,7 @@ void quiet_decoder_set_blocking ( quiet_decoder * d , time_t sec , long nano )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_set_blocking`](../audio.lm2#L57479):**
+**Call shape [`quiet_decoder_set_blocking`](../audio.lm2#L57229):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_set_blocking(input_d input_sec input_nano)
@@ -1261,9 +1261,9 @@ audio\modem\quiet\quiet_decoder_set_blocking(input_d input_sec input_nano)
 
 **C implementation:** [decoder.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-282)
 
-Source: [quiet.h:976](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L976) · [quiet.h:994](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L994)
+Source: [quiet.h:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-976) · [LMX adapter: audio.lm2:57216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57216) · [quiet.h:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-994) · [LMX adapter: audio.lm2:57216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57216)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_decoder_set_blocking](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L994)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:994 (quiet: quiet_decoder_set_blocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-994) · [LMX adapter: audio.lm2:57216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57216)
 
 
 <a id="method-capi_cc0dd1c4e0d9d505"></a>
@@ -1283,7 +1283,7 @@ void quiet_decoder_set_nonblocking ( quiet_decoder * d )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_set_nonblocking`](../audio.lm2#L57989):**
+**Call shape [`quiet_decoder_set_nonblocking`](../audio.lm2#L57792):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_set_nonblocking(input_d)
@@ -1291,9 +1291,9 @@ audio\modem\quiet\quiet_decoder_set_nonblocking(input_d)
 
 **C implementation:** [decoder.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-288)
 
-Source: [quiet.h:996](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L996) · [quiet.h:1006](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1006)
+Source: [quiet.h:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-996) · [LMX adapter: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57742) · [quiet.h:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1006) · [LMX adapter: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57742)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_decoder_set_nonblocking](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1006)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1006 (quiet: quiet_decoder_set_nonblocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1006) · [LMX adapter: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57742)
 
 
 <a id="method-capi_0ba3cb5deca45c8a"></a>
@@ -1313,7 +1313,7 @@ void quiet_decoder_set_stats_blocking ( quiet_decoder * d , time_t sec , long na
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_set_stats_blocking`](../audio.lm2#L57486):**
+**Call shape [`quiet_decoder_set_stats_blocking`](../audio.lm2#L57238):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_set_stats_blocking(input_d input_sec input_nano)
@@ -1321,9 +1321,9 @@ audio\modem\quiet\quiet_decoder_set_stats_blocking(input_d input_sec input_nano)
 
 **C implementation:** [decoder.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-294)
 
-Source: [quiet.h:1133](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1133)
+Source: [quiet.h:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1133) · [LMX adapter: audio.lm2:57216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57216)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_decoder_set_stats_blocking](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1133)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1133 (quiet: quiet_decoder_set_stats_blocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1133) · [LMX adapter: audio.lm2:57216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57216)
 
 
 <a id="method-capi_c7b5de3b0577df43"></a>
@@ -1341,7 +1341,7 @@ void quiet_decoder_set_stats_nonblocking ( quiet_decoder * d )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_decoder_set_stats_nonblocking`](../audio.lm2#L57994):**
+**Call shape [`quiet_decoder_set_stats_nonblocking`](../audio.lm2#L57798):**
 
 ```lm2
 audio\modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
@@ -1349,9 +1349,9 @@ audio\modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
 
 **C implementation:** [decoder.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-302)
 
-Source: [quiet.h:1135](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1135)
+Source: [quiet.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1135) · [LMX adapter: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57742)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_decoder_set_stats_nonblocking](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L1135)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1135 (quiet: quiet_decoder_set_stats_nonblocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1135) · [LMX adapter: audio.lm2:57742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57742)
 
 
 <a id="method-capi_bf1513a5b19bd7f6"></a>
@@ -1374,7 +1374,7 @@ size_t quiet_encoder_clamp_frame_len ( quiet_encoder * e , size_t sample_len )
 
 **Result:** the new frame length
 
-**Call shape [`quiet_encoder_clamp_frame_len`](../audio.lm2#L57574):**
+**Call shape [`quiet_encoder_clamp_frame_len`](../audio.lm2#L57327):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_clamp_frame_len(input_e input_sample_len)
@@ -1382,9 +1382,9 @@ audio\modem\quiet\quiet_encoder_clamp_frame_len(input_e input_sample_len)
 
 **C implementation:** [encoder.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-143)
 
-Source: [quiet.h:822](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L822) · [quiet.h:842](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L842)
+Source: [quiet.h:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-822) · [LMX adapter: audio.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57311) · [quiet.h:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-842) · [LMX adapter: audio.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57311)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_encoder_clamp_frame_len](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L842)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:842 (quiet: quiet_encoder_clamp_frame_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-842) · [LMX adapter: audio.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57311)
 
 
 <a id="method-capi_04c6aa9866c0aebf"></a>
@@ -1404,7 +1404,7 @@ void quiet_encoder_close ( quiet_encoder * e )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_encoder_close`](../audio.lm2#L58006):**
+**Call shape [`quiet_encoder_close`](../audio.lm2#L57810):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_close(input_e)
@@ -1412,9 +1412,9 @@ audio\modem\quiet\quiet_encoder_close(input_e)
 
 **C implementation:** [encoder.c:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-243)
 
-Source: [quiet.h:895](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L895) · [quiet.h:905](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L905)
+Source: [quiet.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-895) · [LMX adapter: audio.lm2:57803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57803) · [quiet.h:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-905) · [LMX adapter: audio.lm2:57803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57803)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_encoder_close](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L905)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:905 (quiet: quiet_encoder_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-905) · [LMX adapter: audio.lm2:57803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57803)
 
 
 <a id="method-capi_0cf4aaedea334428"></a>
@@ -1426,7 +1426,7 @@ Create encoder
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `@const_quiet_encoder_options` | quiet_encoder_options containing encoder configuration |
+| `opt` | `const: @quiet_encoder_options` | quiet_encoder_options containing encoder configuration |
 | `sample_rate` | `float` | Sample rate that encoder will generate at  quiet_encoder_create creates and initializes a new libquiet encoder for a given set of options and sample rate. As libquiet makes use of its own resampler, it is suggested to use the default sample rate of your device, so as to not invoke any implicit resamplers. |
 
 **LMX result type:** `@quiet_encoder`.
@@ -1437,7 +1437,7 @@ quiet_encoder * quiet_encoder_create ( const quiet_encoder_options * opt , float
 
 **Result:** pointer to a new encoder object, or NULL if creation failed
 
-**Call shape [`quiet_encoder_create`](../audio.lm2#L57298):**
+**Call shape [`quiet_encoder_create`](../audio.lm2#L57042):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_create(input_opt input_sample_rate)
@@ -1445,9 +1445,9 @@ audio\modem\quiet\quiet_encoder_create(input_opt input_sample_rate)
 
 **C implementation:** [encoder.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-83)
 
-Source: [quiet.h:708](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L708) · [quiet.h:720](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L720)
+Source: [quiet.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-708) · [LMX adapter: audio.lm2:57031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57031) · [quiet.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-720) · [LMX adapter: audio.lm2:57031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57031)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_encoder_create](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L720)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:720 (quiet: quiet_encoder_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-720) · [LMX adapter: audio.lm2:57031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57031)
 
 
 <a id="method-capi_fd0caecb7e4273ca"></a>
@@ -1467,7 +1467,7 @@ void quiet_encoder_destroy ( quiet_encoder * e )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_encoder_destroy`](../audio.lm2#L58014):**
+**Call shape [`quiet_encoder_destroy`](../audio.lm2#L57818):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_destroy(input_e)
@@ -1475,9 +1475,9 @@ audio\modem\quiet\quiet_encoder_destroy(input_e)
 
 **C implementation:** [encoder.c:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-489)
 
-Source: [quiet.h:907](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L907) · [quiet.h:915](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L915)
+Source: [quiet.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-907) · [LMX adapter: audio.lm2:57803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57803) · [quiet.h:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-915) · [LMX adapter: audio.lm2:57803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57803)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_encoder_destroy](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L915)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:915 (quiet: quiet_encoder_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-915) · [LMX adapter: audio.lm2:57803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57803)
 
 
 <a id="method-capi_9cccdb2085f8c4f3"></a>
@@ -1511,7 +1511,7 @@ is empty and there are no frames ready to send, but the queue is still
 open. If and only if the queue is *closed* and has been completely read,
 quiet_encoder_emit will return 0 to signal EOF.
 
-**Call shape [`quiet_encoder_emit`](../audio.lm2#L57542):**
+**Call shape [`quiet_encoder_emit`](../audio.lm2#L57294):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_emit(input_e input_samplebuf input_samplebuf_len)
@@ -1519,9 +1519,9 @@ audio\modem\quiet\quiet_encoder_emit(input_e input_samplebuf input_samplebuf_len
 
 **C implementation:** [encoder.c:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-374)
 
-Source: [quiet.h:853](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L853) · [quiet.h:893](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L893)
+Source: [quiet.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-853) · [LMX adapter: audio.lm2:57268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57268) · [quiet.h:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-893) · [LMX adapter: audio.lm2:57268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57268)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_encoder_emit](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L893)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:893 (quiet: quiet_encoder_emit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-893) · [LMX adapter: audio.lm2:57268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57268)
 
 
 <a id="method-capi_c3ffab0581b752ae"></a>
@@ -1533,7 +1533,7 @@ Retrieve encoder frame length
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `@const_quiet_encoder` | encoder object |
+| `e` | `const: @quiet_encoder` | encoder object |
 
 **LMX result type:** `size_t`.
 
@@ -1544,7 +1544,7 @@ size_t quiet_encoder_get_frame_len ( const quiet_encoder * e )
 **Result:** encoder's maximum frame length, e.g. the largest length that can
 be passed to quiet_encoder_send
 
-**Call shape [`quiet_encoder_get_frame_len`](../audio.lm2#L57857):**
+**Call shape [`quiet_encoder_get_frame_len`](../audio.lm2#L57654):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_get_frame_len(input_e)
@@ -1552,9 +1552,9 @@ audio\modem\quiet\quiet_encoder_get_frame_len(input_e)
 
 **C implementation:** [encoder.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-139)
 
-Source: [quiet.h:844](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L844) · [quiet.h:851](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L851)
+Source: [quiet.h:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-844) · [LMX adapter: audio.lm2:57647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57647) · [quiet.h:851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-851) · [LMX adapter: audio.lm2:57647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57647)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_encoder_get_frame_len](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L851)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:851 (quiet: quiet_encoder_get_frame_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-851) · [LMX adapter: audio.lm2:57647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57647)
 
 
 <a id="method-capi_96c829dc57bc8c24"></a>
@@ -1567,7 +1567,7 @@ Get encoder profile from file
 | Name | LMX type | Meaning |
 |---|---|---|
 | `f` | `@FILE` | file pointer which contains a valid JSON libquiet profile set |
-| `profilename` | `const_char_ptr` | the string key of the profile to fetch  quiet_encoder_profile_file reads the profile given by profilename from the file pointer and returns the corresponding quiet_encoder_options. |
+| `profilename` | `const: @char` | the string key of the profile to fetch  quiet_encoder_profile_file reads the profile given by profilename from the file pointer and returns the corresponding quiet_encoder_options. |
 
 **LMX result type:** `@quiet_encoder_options`.
 
@@ -1578,7 +1578,7 @@ quiet_encoder_options * quiet_encoder_profile_file ( FILE * f , const char * pro
 **Result:** a pointer to an initialized quiet_encoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape [`quiet_encoder_profile_file`](../audio.lm2#L57192):**
+**Call shape [`quiet_encoder_profile_file`](../audio.lm2#L56926):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_profile_file(input_f input_profilename)
@@ -1586,9 +1586,9 @@ audio\modem\quiet\quiet_encoder_profile_file(input_f input_profilename)
 
 **C implementation:** [profile.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-150)
 
-Source: [quiet.h:611](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L611) · [quiet.h:622](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L622)
+Source: [quiet.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-611) · [LMX adapter: audio.lm2:56915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56915) · [quiet.h:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-622) · [LMX adapter: audio.lm2:56915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56915)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_encoder_profile_file](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L622)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:622 (quiet: quiet_encoder_profile_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-622) · [LMX adapter: audio.lm2:56915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56915)
 
 
 <a id="method-capi_7b5d017764978fc6"></a>
@@ -1600,8 +1600,8 @@ Get encoder profile from filename
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fname` | `const_char_ptr` | path to a file which will be opened and read, must contain a valid JSON liquiet profile set |
-| `profilename` | `const_char_ptr` | the string key of the profile to fetch  quiet_encoder_profile_filename reads the profile given by profilename from the file located at filename and returns the corresponding quiet_encoder_options. |
+| `fname` | `const: @char` | path to a file which will be opened and read, must contain a valid JSON liquiet profile set |
+| `profilename` | `const: @char` | the string key of the profile to fetch  quiet_encoder_profile_filename reads the profile given by profilename from the file located at filename and returns the corresponding quiet_encoder_options. |
 
 **LMX result type:** `@quiet_encoder_options`.
 
@@ -1612,7 +1612,7 @@ quiet_encoder_options * quiet_encoder_profile_filename ( const char * fname , co
 **Result:** a pointer to an initialized quiet_encoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape [`quiet_encoder_profile_filename`](../audio.lm2#L56893):**
+**Call shape [`quiet_encoder_profile_filename`](../audio.lm2#L56757):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_profile_filename(input_fname input_profilename)
@@ -1632,9 +1632,9 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [profile.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-164)
 
-Source: [quiet.h:625](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L625) · [quiet.h:638](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L638)
+Source: [quiet.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-625) · [LMX adapter: audio.lm2:56744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56744) · [quiet.h:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-638) · [LMX adapter: audio.lm2:56744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56744)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_encoder_profile_filename](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L638)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:638 (quiet: quiet_encoder_profile_filename)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-638) · [LMX adapter: audio.lm2:56744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56744)
 
 
 <a id="method-capi_024e421095b591bb"></a>
@@ -1646,8 +1646,8 @@ Get encoder profile from string
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_char_ptr` | a string containing a valid JSON libquiet profile set |
-| `profilename` | `const_char_ptr` | the string key of the profile to fetch  quiet_encoder_profile_str reads the profile given by profilename from the input and returns the corresponding quiet_encoder_options. |
+| `input` | `const: @char` | a string containing a valid JSON libquiet profile set |
+| `profilename` | `const: @char` | the string key of the profile to fetch  quiet_encoder_profile_str reads the profile given by profilename from the input and returns the corresponding quiet_encoder_options. |
 
 **LMX result type:** `@quiet_encoder_options`.
 
@@ -1658,7 +1658,7 @@ quiet_encoder_options * quiet_encoder_profile_str ( const char * input , const c
 **Result:** a pointer to an initialized quiet_encoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
 
-**Call shape [`quiet_encoder_profile_str`](../audio.lm2#L56923):**
+**Call shape [`quiet_encoder_profile_str`](../audio.lm2#L56787):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_profile_str(input_input input_profilename)
@@ -1666,9 +1666,9 @@ audio\modem\quiet\quiet_encoder_profile_str(input_input input_profilename)
 
 **C implementation:** [profile.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-179)
 
-Source: [quiet.h:641](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L641) · [quiet.h:652](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L652)
+Source: [quiet.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-641) · [LMX adapter: audio.lm2:56776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56776) · [quiet.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-652) · [LMX adapter: audio.lm2:56776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56776)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_encoder_profile_str](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L652)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:652 (quiet: quiet_encoder_profile_str)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-652) · [LMX adapter: audio.lm2:56776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56776)
 
 
 <a id="method-capi_0e21f3df7db26238"></a>
@@ -1689,7 +1689,7 @@ static size_t quiet_encoder_sample_len ( quiet_encoder * e , size_t data_len )
 
 **Native result:** `size_t`.
 
-**Call shape [`quiet_encoder_sample_len`](../audio.lm2#L57554):**
+**Call shape [`quiet_encoder_sample_len`](../audio.lm2#L57307):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
@@ -1697,7 +1697,7 @@ audio\modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
 
 **C implementation:** [encoder.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-293)
 
-Source: [encoder.h:57](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/encoder.h#L57)
+Source: [encoder.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fencoder.h&lang=en#line-57) · [LMX adapter: audio.lm2:57299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57299)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
@@ -1712,7 +1712,7 @@ Send a single frame
 | Name | LMX type | Meaning |
 |---|---|---|
 | `e` | `@quiet_encoder` | encoder object |
-| `buf` | `const_void_ptr` | user buffer containing the frame payload |
+| `buf` | `const: @` | user buffer containing the frame payload |
 | `len` | `size_t` | the number of bytes in buf  quiet_encoder_send copies the frame provided by the user to an internal transmit queue. By default, this is a nonblocking call and will fail if the queue is full. However, if quiet_encoder_set_blocking has been called first, then it will wait for as much as the timeout length specified there if the frame cannot be immediately written.  The frame provided must be no longer than the maximum frame length of the encoder. If the frame is longer, it will be rejected entirely, and no data will be transmitted.  If libquiet was built and linked with pthread, then this function may be called from any thread, and by multiple threads concurrently.  quiet_encoder_send will return 0 if the queue is closed to signal EOF.  quiet_encoder_send will return a negative value and set the last error to quiet_timedout if the send queue is full and no space was made before the timeout  quiet_encoder_send will return a negative value and set the last error to quiet_would_block if the send queue is full and the encoder is in nonblocking mode |
 
 **LMX result type:** `native_ssize_t`.
@@ -1724,7 +1724,7 @@ ssize_t quiet_encoder_send ( quiet_encoder * e , const void * buf , size_t len )
 **Result:** the number of bytes copied from the buffer, 0 if the queue
 is closed, or -1 if sending failed
 
-**Call shape [`quiet_encoder_send`](../audio.lm2#L57511):**
+**Call shape [`quiet_encoder_send`](../audio.lm2#L57263):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_send(input_e input_buf input_len)
@@ -1732,9 +1732,9 @@ audio\modem\quiet\quiet_encoder_send(input_e input_buf input_len)
 
 **C implementation:** [encoder.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-210)
 
-Source: [quiet.h:722](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L722) · [quiet.h:754](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L754)
+Source: [quiet.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-722) · [LMX adapter: audio.lm2:57243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57243) · [quiet.h:754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-754) · [LMX adapter: audio.lm2:57243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57243)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_encoder_send](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L754)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:754 (quiet: quiet_encoder_send)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-754) · [LMX adapter: audio.lm2:57243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57243)
 
 <a id="scenario-more_science_pcm_message_roundtrip"></a>
 **Sending a message through audio samples**
@@ -1749,7 +1749,7 @@ include: "fixtures/more_science_quiet_profile.lm3"
 PcmMessageRoundtrip:
     return: int
     run:
-        const_char_ptr: profile QuietProfiles\audible
+        const: @char: profile QuietProfiles\audible
         @audio\modem\quiet\quiet_encoder_options: eo audio\modem\quiet_encoder_profile_str(profile "audible")
         @audio\modem\quiet\quiet_decoder_options: decoder_options audio\modem\quiet_decoder_profile_str(profile "audible")
         Standard\assert(eo != 0 && decoder_options != 0)
@@ -1814,7 +1814,7 @@ void quiet_encoder_set_blocking ( quiet_encoder * e , time_t sec , long nano )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_encoder_set_blocking`](../audio.lm2#L57592):**
+**Call shape [`quiet_encoder_set_blocking`](../audio.lm2#L57345):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_set_blocking(input_e input_sec input_nano)
@@ -1822,9 +1822,9 @@ audio\modem\quiet\quiet_encoder_set_blocking(input_e input_sec input_nano)
 
 **C implementation:** [encoder.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-187)
 
-Source: [quiet.h:756](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L756) · [quiet.h:774](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L774)
+Source: [quiet.h:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-756) · [LMX adapter: audio.lm2:57332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57332) · [quiet.h:774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-774) · [LMX adapter: audio.lm2:57332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57332)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_encoder_set_blocking](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L774)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:774 (quiet: quiet_encoder_set_blocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-774) · [LMX adapter: audio.lm2:57332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57332)
 
 
 <a id="method-capi_92bd1a36c7925ba7"></a>
@@ -1848,9 +1848,9 @@ void quiet_encoder_set_emit_blocking ( quiet_encoder * e , time_t sec , long nan
 
 **Call form `quiet_encoder_set_emit_blocking`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
-Source: [quiet.h:788](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L788) · [quiet.h:809](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L809)
+Source: [quiet.h:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-788) · [LMX description: acoustic_quiet.lmx:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_quiet.lmx&lang=en#line-101) · [quiet.h:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-809) · [LMX description: acoustic_quiet.lmx:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_quiet.lmx&lang=en#line-101)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_encoder_set_emit_blocking](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L809)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:809 (quiet: quiet_encoder_set_emit_blocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-809) · [LMX description: acoustic_quiet.lmx:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_quiet.lmx&lang=en#line-101)
 
 
 <a id="method-capi_f012e4e3e11e5ee1"></a>
@@ -1872,9 +1872,9 @@ void quiet_encoder_set_emit_nonblocking ( quiet_encoder * e )
 
 **Call form `quiet_encoder_set_emit_nonblocking`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
-Source: [quiet.h:811](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L811) · [quiet.h:820](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L820)
+Source: [quiet.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-811) · [LMX description: acoustic_quiet.lmx:102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_quiet.lmx&lang=en#line-102) · [quiet.h:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-820) · [LMX description: acoustic_quiet.lmx:102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_quiet.lmx&lang=en#line-102)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_encoder_set_emit_nonblocking](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L820)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:820 (quiet: quiet_encoder_set_emit_nonblocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-820) · [LMX description: acoustic_quiet.lmx:102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_quiet.lmx&lang=en#line-102)
 
 
 <a id="method-capi_8810d6f56293753f"></a>
@@ -1894,7 +1894,7 @@ void quiet_encoder_set_nonblocking ( quiet_encoder * e )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_encoder_set_nonblocking`](../audio.lm2#L58022):**
+**Call shape [`quiet_encoder_set_nonblocking`](../audio.lm2#L57826):**
 
 ```lm2
 audio\modem\quiet\quiet_encoder_set_nonblocking(input_e)
@@ -1902,9 +1902,9 @@ audio\modem\quiet\quiet_encoder_set_nonblocking(input_e)
 
 **C implementation:** [encoder.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-193)
 
-Source: [quiet.h:776](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L776) · [quiet.h:786](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L786)
+Source: [quiet.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-776) · [LMX adapter: audio.lm2:57803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57803) · [quiet.h:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-786) · [LMX adapter: audio.lm2:57803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57803)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_encoder_set_nonblocking](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L786)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:786 (quiet: quiet_encoder_set_nonblocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-786) · [LMX adapter: audio.lm2:57803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57803)
 
 
 <a id="method-capi_f56657d99d0acccc"></a>
@@ -1937,9 +1937,9 @@ to the thread where this is called.
 
 **C implementation:** [error.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Ferror.c&lang=en#line-47)
 
-Source: [quiet.h:32](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L32) · [quiet.h:39](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L39)
+Source: [quiet.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-32) · [LMX description: acoustic_quiet.lmx:104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_quiet.lmx&lang=en#line-104) · [quiet.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-39) · [LMX description: acoustic_quiet.lmx:104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_quiet.lmx&lang=en#line-104)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_get_last_error](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L39)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:39 (quiet: quiet_get_last_error)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-39) · [LMX description: acoustic_quiet.lmx:104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_quiet.lmx&lang=en#line-104)
 
 
 <a id="method-capi_46a44a880fe38e18"></a>
@@ -1964,7 +1964,7 @@ char * * quiet_profile_keys_file ( FILE * f , size_t * numkeys )
 must be freed by caller (with free()). the length of this array will be
 written to numkeys.
 
-**Call shape [`quiet_profile_keys_file`](../audio.lm2#L57209):**
+**Call shape [`quiet_profile_keys_file`](../audio.lm2#L56943):**
 
 ```lm2
 audio\modem\quiet\quiet_profile_keys_file(input_f input_numkeys)
@@ -1972,9 +1972,9 @@ audio\modem\quiet\quiet_profile_keys_file(input_f input_numkeys)
 
 **C implementation:** [profile.c:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-374)
 
-Source: [quiet.h:655](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L655) · [quiet.h:668](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L668)
+Source: [quiet.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-655) · [LMX adapter: audio.lm2:56931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56931) · [quiet.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-668) · [LMX adapter: audio.lm2:56931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56931)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_profile_keys_file](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L668)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:668 (quiet: quiet_profile_keys_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-668) · [LMX adapter: audio.lm2:56931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56931)
 
 
 <a id="method-capi_8a4f9dcad6189c63"></a>
@@ -1986,7 +1986,7 @@ Get list of profile keys from filename
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fname` | `const_char_ptr` | path to a file which will be opened and read, must contain a valid JSON file |
+| `fname` | `const: @char` | path to a file which will be opened and read, must contain a valid JSON file |
 | `numkeys` | `@size_t` | return value for number of keys found  quiet_profile_keys_filename reads the JSON file found at fname and fetches the keys from the top-level dictionary. It does not perform validation on the profiles themselves, which could be invalid. |
 
 **LMX result type:** `@@char`.
@@ -1999,7 +1999,7 @@ char * * quiet_profile_keys_filename ( const char * fname , size_t * numkeys )
 must be freed by caller (with free()). the length of this array will be
 written to numkeys.
 
-**Call shape [`quiet_profile_keys_filename`](../audio.lm2#L57140):**
+**Call shape [`quiet_profile_keys_filename`](../audio.lm2#L56874):**
 
 ```lm2
 audio\modem\quiet\quiet_profile_keys_filename(input_fname input_numkeys)
@@ -2019,9 +2019,9 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [profile.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-388)
 
-Source: [quiet.h:670](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L670) · [quiet.h:684](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L684)
+Source: [quiet.h:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-670) · [LMX adapter: audio.lm2:56862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56862) · [quiet.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-684) · [LMX adapter: audio.lm2:56862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56862)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_profile_keys_filename](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L684)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:684 (quiet: quiet_profile_keys_filename)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-684) · [LMX adapter: audio.lm2:56862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56862)
 
 
 <a id="method-capi_69f4f83cb92fc607"></a>
@@ -2033,7 +2033,7 @@ Get list of profile keys from string
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_char_ptr` | a string containing a valid JSON file |
+| `input` | `const: @char` | a string containing a valid JSON file |
 | `numkeys` | `@size_t` | return value for number of keys found  quiet_profile_keys_str reads the JSON in input and fetches the keys from the top-level dictionary. It does not perform validation on the profiles themselves, which could be invalid. |
 
 **LMX result type:** `@@char`.
@@ -2046,7 +2046,7 @@ char * * quiet_profile_keys_str ( const char * input , size_t * numkeys )
 must be freed by caller (with free()). the length of this array will be
 written to numkeys.
 
-**Call shape [`quiet_profile_keys_str`](../audio.lm2#L57156):**
+**Call shape [`quiet_profile_keys_str`](../audio.lm2#L56890):**
 
 ```lm2
 audio\modem\quiet\quiet_profile_keys_str(input_input input_numkeys)
@@ -2054,9 +2054,9 @@ audio\modem\quiet\quiet_profile_keys_str(input_input input_numkeys)
 
 **C implementation:** [profile.c:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-402)
 
-Source: [quiet.h:686](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L686) · [quiet.h:699](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L699)
+Source: [quiet.h:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-686) · [LMX adapter: audio.lm2:56878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56878) · [quiet.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-699) · [LMX adapter: audio.lm2:56878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56878)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: quiet_profile_keys_str](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L699)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:699 (quiet: quiet_profile_keys_str)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-699) · [LMX adapter: audio.lm2:56878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56878)
 
 
 <a id="method-capi_d204261396b003a6"></a>
@@ -2074,7 +2074,7 @@ void quiet_set_last_error ( quiet_error err )
 
 **Native result:** `void`.
 
-**Call shape [`quiet_set_last_error`](../audio.lm2#L57782):**
+**Call shape [`quiet_set_last_error`](../audio.lm2#L57576):**
 
 ```lm2
 audio\modem\quiet\quiet_set_last_error(input_err)
@@ -2095,7 +2095,7 @@ The next pass skips the call. Set the flag again when the settings change.
 
 **C implementation:** [error.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Ferror.c&lang=en#line-55)
 
-Source: [error.h:7](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/error.h#L7)
+Source: [error.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Ferror.h&lang=en#line-7) · [LMX adapter: audio.lm2:57572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57572)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
 
@@ -2118,7 +2118,7 @@ void ring_advance_reader ( ring * r , size_t len )
 
 **Native result:** `void`.
 
-**Call shape [`ring_advance_reader`](../audio.lm2#L57653):**
+**Call shape [`ring_advance_reader`](../audio.lm2#L57411):**
 
 ```lm2
 audio\modem\quiet\ring_advance_reader(input_r input_len)
@@ -2126,9 +2126,9 @@ audio\modem\quiet\ring_advance_reader(input_r input_len)
 
 **C implementation — source variants:** [ring.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-111) · [ring_atomic.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-134) · [ring_blocking.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-354)
 
-Source: [ring_blocking.c:353](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/ring_blocking.c#L353) · [ring_blocking.h:51](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring_blocking.h#L51) · [ring.h:22](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L22)
+Source: [ring_blocking.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-353) · [ring_blocking.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-51) · [LMX adapter: audio.lm2:57403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57403) · [ring.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-22) · [LMX adapter: audio.lm2:57403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57403)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_advance_reader](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L22)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:22 (quiet: ring_advance_reader)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-22) · [LMX adapter: audio.lm2:57403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57403)
 
 
 <a id="method-capi_3fc302e92b57ec10"></a>
@@ -2138,7 +2138,7 @@ Source: [ring_blocking.c:353](https://github.com/quiet/quiet/blob/b64a058ed40a49
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@const_ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
+| `r` | `const: @ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
 | `p` | `@uint8_t` | Current byte position advanced with wraparound inside the ring. † |
 | `adv` | `size_t` | Number of bytes to advance around the circular buffer. † |
 
@@ -2150,7 +2150,7 @@ uint8_t * ring_calculate_advance ( const ring * r , uint8_t * p , size_t adv )
 
 **Native result:** `uint8_t *`.
 
-**Call shape [`ring_calculate_advance`](../audio.lm2#L57326):**
+**Call shape [`ring_calculate_advance`](../audio.lm2#L57072):**
 
 ```lm2
 audio\modem\quiet\ring_calculate_advance(input_r input_p input_adv)
@@ -2158,9 +2158,9 @@ audio\modem\quiet\ring_calculate_advance(input_r input_p input_adv)
 
 **C implementation — source variants:** [ring.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-32) · [ring_atomic.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-35) · [ring_blocking.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-101)
 
-Source: [ring.h:17](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L17)
+Source: [ring.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-17) · [LMX adapter: audio.lm2:57062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57062)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_calculate_advance](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L17)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:17 (quiet: ring_calculate_advance)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-17) · [LMX adapter: audio.lm2:57062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57062)
 
 
 <a id="method-capi_d19f3a99be573f06"></a>
@@ -2170,9 +2170,9 @@ Source: [ring.h:17](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@const_ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
-| `src` | `const_uint8_t_ptr` | Starting byte position for the forward circular distance. † |
-| `dst` | `const_uint8_t_ptr` | Ending byte position for the forward circular distance. † |
+| `r` | `const: @ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
+| `src` | `const: @uint8_t` | Starting byte position for the forward circular distance. † |
+| `dst` | `const: @uint8_t` | Ending byte position for the forward circular distance. † |
 
 **LMX result type:** `size_t`.
 
@@ -2182,7 +2182,7 @@ size_t ring_calculate_distance ( const ring * r , const uint8_t * src , const ui
 
 **Native result:** `size_t`.
 
-**Call shape [`ring_calculate_distance`](../audio.lm2#L57312):**
+**Call shape [`ring_calculate_distance`](../audio.lm2#L57057):**
 
 ```lm2
 audio\modem\quiet\ring_calculate_distance(input_r input_src input_dst)
@@ -2190,9 +2190,9 @@ audio\modem\quiet\ring_calculate_distance(input_r input_src input_dst)
 
 **C implementation — source variants:** [ring.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-27) · [ring_atomic.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-30) · [ring_blocking.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-96)
 
-Source: [ring.h:16](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L16)
+Source: [ring.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-16) · [LMX adapter: audio.lm2:57047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57047)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_calculate_distance](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L16)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:16 (quiet: ring_calculate_distance)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-16) · [LMX adapter: audio.lm2:57047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57047)
 
 
 <a id="method-capi_82672a658ef653fe"></a>
@@ -2212,7 +2212,7 @@ void ring_close ( ring * r )
 
 **Native result:** `void`.
 
-**Call shape [`ring_close`](../audio.lm2#L58051):**
+**Call shape [`ring_close`](../audio.lm2#L57858):**
 
 ```lm2
 audio\modem\quiet\ring_close(input_r)
@@ -2220,9 +2220,9 @@ audio\modem\quiet\ring_close(input_r)
 
 **C implementation — source variants:** [ring.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-103) · [ring.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-107) · [ring_atomic.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-126) · [ring_blocking.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-347)
 
-Source: [ring_blocking.c:346](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/ring_blocking.c#L346) · [ring_blocking.h:47](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring_blocking.h#L47) · [ring.h:20](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L20)
+Source: [ring_blocking.c:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-346) · [ring_blocking.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-47) · [LMX adapter: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57852) · [ring.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-20) · [LMX adapter: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57852)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_close](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L20)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:20 (quiet: ring_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-20) · [LMX adapter: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57852)
 
 
 <a id="method-capi_4b09f9d6e2f37df2"></a>
@@ -2242,7 +2242,7 @@ ring * ring_create ( size_t length )
 
 **Native result:** `ring *`.
 
-**Call shape [`ring_create`](../audio.lm2#L58123):**
+**Call shape [`ring_create`](../audio.lm2#L57937):**
 
 ```lm2
 audio\modem\quiet\ring_create(input_length)
@@ -2250,9 +2250,9 @@ audio\modem\quiet\ring_create(input_length)
 
 **C implementation — source variants:** [ring.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-3) · [ring_atomic.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-3) · [ring_blocking.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-68)
 
-Source: [ring.h:14](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L14)
+Source: [ring.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-14) · [LMX adapter: audio.lm2:57932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_create](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L14)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:14 (quiet: ring_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-14) · [LMX adapter: audio.lm2:57932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57932)
 
 
 <a id="method-capi_7b4316fe0baabaf9"></a>
@@ -2272,7 +2272,7 @@ void ring_destroy ( ring * r )
 
 **Native result:** `void`.
 
-**Call shape [`ring_destroy`](../audio.lm2#L58057):**
+**Call shape [`ring_destroy`](../audio.lm2#L57865):**
 
 ```lm2
 audio\modem\quiet\ring_destroy(input_r)
@@ -2280,9 +2280,9 @@ audio\modem\quiet\ring_destroy(input_r)
 
 **C implementation — source variants:** [ring.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-22) · [ring_atomic.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-23) · [ring_blocking.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-88)
 
-Source: [ring.c:19](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/ring.c#L19) · [ring.h:15](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L15)
+Source: [ring.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-19) · [ring.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-15) · [LMX adapter: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57852)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_destroy](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L15)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:15 (quiet: ring_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-15) · [LMX adapter: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57852)
 
 
 <a id="method-capi_3cd48b2be2d8226b"></a>
@@ -2304,7 +2304,7 @@ bool ring_is_closed ( ring * r )
 
 **Native result:** `bool`.
 
-**Call shape [`ring_is_closed`](../audio.lm2#L58033):**
+**Call shape [`ring_is_closed`](../audio.lm2#L57838):**
 
 ```lm2
 audio\modem\quiet\ring_is_closed(input_r)
@@ -2312,9 +2312,9 @@ audio\modem\quiet\ring_is_closed(input_r)
 
 **C implementation — source variants:** [ring_atomic.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-130) · [ring_blocking.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-359)
 
-Source: [ring_blocking.c:358](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/ring_blocking.c#L358) · [ring_blocking.h:49](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring_blocking.h#L49) · [ring.h:21](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L21)
+Source: [ring_blocking.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-358) · [ring_blocking.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-49) · [LMX adapter: audio.lm2:57831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57831) · [ring.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-21) · [LMX adapter: audio.lm2:57831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57831)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_is_closed](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L21)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:21 (quiet: ring_is_closed)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-21) · [LMX adapter: audio.lm2:57831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57831)
 
 
 <a id="method-capi_5ad96b39223401c1"></a>
@@ -2338,7 +2338,7 @@ ssize_t ring_read ( ring * r , void * dst , size_t len )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`ring_read`](../audio.lm2#L57629):**
+**Call shape [`ring_read`](../audio.lm2#L57385):**
 
 ```lm2
 audio\modem\quiet\ring_read(input_r input_dst input_len)
@@ -2346,9 +2346,9 @@ audio\modem\quiet\ring_read(input_r input_dst input_len)
 
 **C implementation — source variants:** [ring.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-78) · [ring_atomic.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-95) · [ring_blocking.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-293)
 
-Source: [ring_blocking.c:292](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/ring_blocking.c#L292) · [ring_blocking.h:45](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring_blocking.h#L45) · [ring.h:19](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L19)
+Source: [ring_blocking.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-292) · [ring_blocking.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-45) · [LMX adapter: audio.lm2:57374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57374) · [ring.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-19) · [LMX adapter: audio.lm2:57374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57374)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_read](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L19)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:19 (quiet: ring_read)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-19) · [LMX adapter: audio.lm2:57374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57374)
 
 
 <a id="method-capi_8ba6a8b3130faf4f"></a>
@@ -2368,7 +2368,7 @@ void ring_reader_lock ( ring * r )
 
 **Native result:** `void`.
 
-**Call shape [`ring_reader_lock`](../audio.lm2#L58063):**
+**Call shape [`ring_reader_lock`](../audio.lm2#L57872):**
 
 ```lm2
 audio\modem\quiet\ring_reader_lock(input_r)
@@ -2376,9 +2376,9 @@ audio\modem\quiet\ring_reader_lock(input_r)
 
 **C implementation — source variants:** [ring.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-208) · [ring_atomic.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-246) · [ring_blocking.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-363)
 
-Source: [ring_blocking.h:67](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring_blocking.h#L67) · [ring.h:37](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L37)
+Source: [ring_blocking.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-67) · [LMX adapter: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57852) · [ring.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-37) · [LMX adapter: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57852)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_reader_lock](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L37)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:37 (quiet: ring_reader_lock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-37) · [LMX adapter: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57852)
 
 
 <a id="method-capi_e2d472afd3dc9949"></a>
@@ -2396,7 +2396,7 @@ void ring_reader_unlock ( ring * r )
 
 **Native result:** `void`.
 
-**Call shape [`ring_reader_unlock`](../audio.lm2#L58068):**
+**Call shape [`ring_reader_unlock`](../audio.lm2#L57878):**
 
 ```lm2
 audio\modem\quiet\ring_reader_unlock(input_r)
@@ -2404,9 +2404,9 @@ audio\modem\quiet\ring_reader_unlock(input_r)
 
 **C implementation — source variants:** [ring.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-212) · [ring_atomic.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-250) · [ring_blocking.c:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-367)
 
-Source: [ring.h:38](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L38)
+Source: [ring.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-38) · [LMX adapter: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57852)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_reader_unlock](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L38)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:38 (quiet: ring_reader_unlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-38) · [LMX adapter: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57852)
 
 
 <a id="method-capi_c834c70651edaae6"></a>
@@ -2428,7 +2428,7 @@ void ring_set_reader_blocking ( ring * r , time_t sec , long nano )
 
 **Native result:** `void`.
 
-**Call shape [`ring_set_reader_blocking`](../audio.lm2#L57667):**
+**Call shape [`ring_set_reader_blocking`](../audio.lm2#L57427):**
 
 ```lm2
 audio\modem\quiet\ring_set_reader_blocking(input_r input_sec input_nano)
@@ -2436,9 +2436,9 @@ audio\modem\quiet\ring_set_reader_blocking(input_r input_sec input_nano)
 
 **C implementation:** [ring_blocking.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-107)
 
-Source: [ring_blocking.c:106](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/ring_blocking.c#L106) · [ring_blocking.h:58](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring_blocking.h#L58) · [ring.h:29](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L29)
+Source: [ring_blocking.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-106) · [ring_blocking.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-58) · [LMX adapter: audio.lm2:57416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57416) · [ring.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-29) · [LMX adapter: audio.lm2:57416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57416)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_set_reader_blocking](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L29)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:29 (quiet: ring_set_reader_blocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-29) · [LMX adapter: audio.lm2:57416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57416)
 
 
 <a id="method-capi_aed6be02968ea959"></a>
@@ -2458,7 +2458,7 @@ void ring_set_reader_nonblocking ( ring * r )
 
 **Native result:** `void`.
 
-**Call shape [`ring_set_reader_nonblocking`](../audio.lm2#L58074):**
+**Call shape [`ring_set_reader_nonblocking`](../audio.lm2#L57885):**
 
 ```lm2
 audio\modem\quiet\ring_set_reader_nonblocking(input_r)
@@ -2466,9 +2466,9 @@ audio\modem\quiet\ring_set_reader_nonblocking(input_r)
 
 **C implementation:** [ring_blocking.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-112)
 
-Source: [ring_blocking.c:111](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/ring_blocking.c#L111) · [ring_blocking.h:60](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring_blocking.h#L60) · [ring.h:30](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L30)
+Source: [ring_blocking.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-111) · [ring_blocking.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-60) · [LMX adapter: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57852) · [ring.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-30) · [LMX adapter: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57852)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_set_reader_nonblocking](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L30)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:30 (quiet: ring_set_reader_nonblocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-30) · [LMX adapter: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57852)
 
 
 <a id="method-capi_bbfd7803707643d4"></a>
@@ -2490,7 +2490,7 @@ void ring_set_writer_blocking ( ring * r , time_t sec , long nano )
 
 **Native result:** `void`.
 
-**Call shape [`ring_set_writer_blocking`](../audio.lm2#L57675):**
+**Call shape [`ring_set_writer_blocking`](../audio.lm2#L57437):**
 
 ```lm2
 audio\modem\quiet\ring_set_writer_blocking(input_r input_sec input_nano)
@@ -2498,9 +2498,9 @@ audio\modem\quiet\ring_set_writer_blocking(input_r input_sec input_nano)
 
 **C implementation:** [ring_blocking.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-117)
 
-Source: [ring_blocking.c:116](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/ring_blocking.c#L116) · [ring_blocking.h:62](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring_blocking.h#L62) · [ring.h:31](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L31)
+Source: [ring_blocking.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-116) · [ring_blocking.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-62) · [LMX adapter: audio.lm2:57416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57416) · [ring.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-31) · [LMX adapter: audio.lm2:57416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57416)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_set_writer_blocking](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L31)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:31 (quiet: ring_set_writer_blocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-31) · [LMX adapter: audio.lm2:57416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57416)
 
 
 <a id="method-capi_9723e856999ee46c"></a>
@@ -2520,7 +2520,7 @@ void ring_set_writer_nonblocking ( ring * r )
 
 **Native result:** `void`.
 
-**Call shape [`ring_set_writer_nonblocking`](../audio.lm2#L58080):**
+**Call shape [`ring_set_writer_nonblocking`](../audio.lm2#L57892):**
 
 ```lm2
 audio\modem\quiet\ring_set_writer_nonblocking(input_r)
@@ -2528,9 +2528,9 @@ audio\modem\quiet\ring_set_writer_nonblocking(input_r)
 
 **C implementation:** [ring_blocking.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-122)
 
-Source: [ring_blocking.c:121](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/ring_blocking.c#L121) · [ring_blocking.h:64](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring_blocking.h#L64) · [ring.h:32](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L32)
+Source: [ring_blocking.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-121) · [ring_blocking.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-64) · [LMX adapter: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57852) · [ring.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-32) · [LMX adapter: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57852)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_set_writer_nonblocking](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L32)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:32 (quiet: ring_set_writer_nonblocking)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-32) · [LMX adapter: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57852)
 
 
 <a id="method-capi_ce916305adad7817"></a>
@@ -2543,7 +2543,7 @@ must be called with lock held
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `@ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
-| `buf` | `const_void_ptr` | Source bytes copied into the circular buffer. † |
+| `buf` | `const: @` | Source bytes copied into the circular buffer. † |
 | `len` | `size_t` | Number of bytes to consume, read, write, or reserve for the partial write. † |
 
 **LMX result type:** `native_ssize_t`.
@@ -2554,7 +2554,7 @@ ssize_t ring_write ( ring * r , const void * buf , size_t len )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`ring_write`](../audio.lm2#L57607):**
+**Call shape [`ring_write`](../audio.lm2#L57361):**
 
 ```lm2
 audio\modem\quiet\ring_write(input_r input_buf input_len)
@@ -2562,9 +2562,9 @@ audio\modem\quiet\ring_write(input_r input_buf input_len)
 
 **C implementation — source variants:** [ring.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-37) · [ring_atomic.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-40) · [ring_blocking.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-127)
 
-Source: [ring_blocking.c:126](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/ring_blocking.c#L126) · [ring_blocking.h:43](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring_blocking.h#L43) · [ring.h:18](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L18)
+Source: [ring_blocking.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-126) · [ring_blocking.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_blocking.h&lang=en#line-43) · [LMX adapter: audio.lm2:57350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57350) · [ring.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-18) · [LMX adapter: audio.lm2:57350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57350)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_write](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L18)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:18 (quiet: ring_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-18) · [LMX adapter: audio.lm2:57350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57350)
 
 
 <a id="method-capi_4d3da08581ea7e5a"></a>
@@ -2575,7 +2575,7 @@ Source: [ring_blocking.c:126](https://github.com/quiet/quiet/blob/b64a058ed40a49
 | Name | LMX type | Meaning |
 |---|---|---|
 | `r` | `@ring` | Byte-ring state containing storage limits, reader/writer positions, close status, and partial-write state. † |
-| `buf` | `const_void_ptr` | Source bytes copied into the circular buffer. † |
+| `buf` | `const: @` | Source bytes copied into the circular buffer. † |
 | `len` | `size_t` | Number of bytes to consume, read, write, or reserve for the partial write. † |
 
 **LMX result type:** `native_ssize_t`.
@@ -2586,7 +2586,7 @@ ssize_t ring_write_partial ( ring * r , const void * buf , size_t len )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`ring_write_partial`](../audio.lm2#L57614):**
+**Call shape [`ring_write_partial`](../audio.lm2#L57369):**
 
 ```lm2
 audio\modem\quiet\ring_write_partial(input_r input_buf input_len)
@@ -2594,9 +2594,9 @@ audio\modem\quiet\ring_write_partial(input_r input_buf input_len)
 
 **C implementation — source variants:** [ring.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-148) · [ring_atomic.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-176) · [ring_blocking.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-247)
 
-Source: [ring.h:25](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L25)
+Source: [ring.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-25) · [LMX adapter: audio.lm2:57350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57350)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_write_partial](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L25)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:25 (quiet: ring_write_partial)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-25) · [LMX adapter: audio.lm2:57350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57350)
 
 
 <a id="method-capi_399beb87027a9a63"></a>
@@ -2616,7 +2616,7 @@ ssize_t ring_write_partial_commit ( ring * r )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`ring_write_partial_commit`](../audio.lm2#L58042):**
+**Call shape [`ring_write_partial_commit`](../audio.lm2#L57848):**
 
 ```lm2
 audio\modem\quiet\ring_write_partial_commit(input_r)
@@ -2624,9 +2624,9 @@ audio\modem\quiet\ring_write_partial_commit(input_r)
 
 **C implementation — source variants:** [ring.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-173) · [ring_atomic.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-201) · [ring_blocking.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-272)
 
-Source: [ring.h:26](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L26)
+Source: [ring.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-26) · [LMX adapter: audio.lm2:57842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57842)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_write_partial_commit](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L26)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:26 (quiet: ring_write_partial_commit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-26) · [LMX adapter: audio.lm2:57842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57842)
 
 
 <a id="method-capi_3389c9d9dc929d62"></a>
@@ -2649,7 +2649,7 @@ ssize_t ring_write_partial_init ( ring * r , size_t len )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`ring_write_partial_init`](../audio.lm2#L57642):**
+**Call shape [`ring_write_partial_init`](../audio.lm2#L57399):**
 
 ```lm2
 audio\modem\quiet\ring_write_partial_init(input_r input_len)
@@ -2657,9 +2657,9 @@ audio\modem\quiet\ring_write_partial_init(input_r input_len)
 
 **C implementation — source variants:** [ring.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-115) · [ring_atomic.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-140) · [ring_blocking.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-193)
 
-Source: [ring_blocking.c:192](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/src/ring_blocking.c#L192) · [ring.h:24](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L24)
+Source: [ring_blocking.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-192) · [ring.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-24) · [LMX adapter: audio.lm2:57390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57390)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_write_partial_init](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L24)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:24 (quiet: ring_write_partial_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-24) · [LMX adapter: audio.lm2:57390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57390)
 
 
 <a id="method-capi_ac1e1fa6bd4b09d2"></a>
@@ -2679,7 +2679,7 @@ void ring_writer_lock ( ring * r )
 
 **Native result:** `void`.
 
-**Call shape [`ring_writer_lock`](../audio.lm2#L58088):**
+**Call shape [`ring_writer_lock`](../audio.lm2#L57901):**
 
 ```lm2
 audio\modem\quiet\ring_writer_lock(input_r)
@@ -2687,9 +2687,9 @@ audio\modem\quiet\ring_writer_lock(input_r)
 
 **C implementation — source variants:** [ring.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-216) · [ring_atomic.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-238) · [ring_blocking.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-371)
 
-Source: [ring_atomic.h:46](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring_atomic.h#L46) · [ring.h:35](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L35)
+Source: [ring_atomic.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring_atomic.h&lang=en#line-46) · [LMX adapter: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57852) · [ring.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-35) · [LMX adapter: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57852)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_writer_lock](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L35)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:35 (quiet: ring_writer_lock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-35) · [LMX adapter: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57852)
 
 
 <a id="method-capi_24c942741dff2696"></a>
@@ -2707,7 +2707,7 @@ void ring_writer_unlock ( ring * r )
 
 **Native result:** `void`.
 
-**Call shape [`ring_writer_unlock`](../audio.lm2#L58093):**
+**Call shape [`ring_writer_unlock`](../audio.lm2#L57907):**
 
 ```lm2
 audio\modem\quiet\ring_writer_unlock(input_r)
@@ -2715,6 +2715,6 @@ audio\modem\quiet\ring_writer_unlock(input_r)
 
 **C implementation — source variants:** [ring.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-220) · [ring_atomic.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-242) · [ring_blocking.c:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-375)
 
-Source: [ring.h:36](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L36)
+Source: [ring.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-36) · [LMX adapter: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57852)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet: ring_writer_unlock](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet/ring.h#L36)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:36 (quiet: ring_writer_unlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-36) · [LMX adapter: audio.lm2:57852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57852)

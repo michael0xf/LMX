@@ -9,8 +9,8 @@
 
 ```lm2
 SameEntryName:
-    const_char_ptr: first
-    const_char_ptr: second
+    const: @char: first
+    const: @char: second
     return: int
     run:
         int: mode 2
@@ -47,8 +47,8 @@ SameEntryName:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pfilefunc` | `@const_zlib_filefunc64_32_def` | Таблица файловых функций ввода-вывода, объединяющая 32- и 64-битные open, seek, tell и их непрозрачный контекст. † |
-| `filename` | `const_void_ptr` | Имя файла, передаваемое выбранной функции открытия без изменений; представление определяется реализацией ввода-вывода. † |
+| `pfilefunc` | `const: @zlib_filefunc64_32_def` | Таблица файловых функций ввода-вывода, объединяющая 32- и 64-битные open, seek, tell и их непрозрачный контекст. † |
+| `filename` | `const: @` | Имя файла, передаваемое выбранной функции открытия без изменений; представление определяется реализацией ввода-вывода. † |
 | `mode` | `int` | Маска ZLIB_FILEFUNC_MODE, выбирающая чтение или запись и открытие существующего либо создание файла. † |
 
 **Тип результата LMX:** `voidpf`.
@@ -59,7 +59,7 @@ voidpf call_zopen64 ( const zlib_filefunc64_32_def * pfilefunc , const void * fi
 
 **Нативный результат:** `voidpf`.
 
-**Форма вызова [`call_zopen64`](../archive.lm2#L10940):**
+**Форма вызова [`call_zopen64`](../archive.lm2#L10921):**
 
 ```lm2
 archive\minizip\call_zopen64(input_pfilefunc input_filename input_mode)
@@ -74,7 +74,7 @@ archive\minizip\call_zopen64(input_pfilefunc input_filename input_mode)
 
 **Реализация C:** [ioapi.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=ru#line-31)
 
-Источник: [ioapi.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.c#L18) · [ioapi.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L165) · [ioapi.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L169)
+Источник: [ioapi.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=ru#line-18) · [ioapi.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=ru#line-165) · [Адаптер LMX: archive.lm2:10908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10908) · [ioapi.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=ru#line-169) · [Адаптер LMX: archive.lm2:10908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10908)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -86,7 +86,7 @@ archive\minizip\call_zopen64(input_pfilefunc input_filename input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pfilefunc` | `@const_zlib_filefunc64_32_def` | Таблица файловых функций ввода-вывода, объединяющая 32- и 64-битные open, seek, tell и их непрозрачный контекст. † |
+| `pfilefunc` | `const: @zlib_filefunc64_32_def` | Таблица файловых функций ввода-вывода, объединяющая 32- и 64-битные open, seek, tell и их непрозрачный контекст. † |
 | `filestream` | `voidpf` | Дескриптор потока, возвращённый настроенной функцией открытия. † |
 | `offset` | `ZPOS64_T` | Смещение в байтах, передаваемое функции позиционирования относительно origin. † |
 | `origin` | `int` | Начало отсчёта позиции: начало, текущая позиция или конец согласно константам ZLIB_FILEFUNC_SEEK. † |
@@ -99,7 +99,7 @@ long call_zseek64 ( const zlib_filefunc64_32_def * pfilefunc , voidpf filestream
 
 **Нативный результат:** `long`.
 
-**Форма вызова [`call_zseek64`](../archive.lm2#L10968):**
+**Форма вызова [`call_zseek64`](../archive.lm2#L10951):**
 
 ```lm2
 archive\minizip\call_zseek64(input_pfilefunc input_filestream input_offset input_origin)
@@ -107,7 +107,7 @@ archive\minizip\call_zseek64(input_pfilefunc input_filestream input_offset input
 
 **Реализация C:** [ioapi.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=ru#line-40)
 
-Источник: [ioapi.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L170)
+Источник: [ioapi.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=ru#line-170) · [Адаптер LMX: archive.lm2:10939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10939)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -119,7 +119,7 @@ archive\minizip\call_zseek64(input_pfilefunc input_filestream input_offset input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pfilefunc` | `@const_zlib_filefunc64_32_def` | Таблица файловых функций ввода-вывода, объединяющая 32- и 64-битные open, seek, tell и их непрозрачный контекст. † |
+| `pfilefunc` | `const: @zlib_filefunc64_32_def` | Таблица файловых функций ввода-вывода, объединяющая 32- и 64-битные open, seek, tell и их непрозрачный контекст. † |
 | `filestream` | `voidpf` | Дескриптор потока, возвращённый настроенной функцией открытия. † |
 
 **Тип результата LMX:** `ZPOS64_T`.
@@ -130,7 +130,7 @@ ZPOS64_T call_ztell64 ( const zlib_filefunc64_32_def * pfilefunc , voidpf filest
 
 **Нативный результат:** `ZPOS64_T`.
 
-**Форма вызова [`call_ztell64`](../archive.lm2#L10952):**
+**Форма вызова [`call_ztell64`](../archive.lm2#L10934):**
 
 ```lm2
 archive\minizip\call_ztell64(input_pfilefunc input_filestream)
@@ -138,7 +138,7 @@ archive\minizip\call_ztell64(input_pfilefunc input_filestream)
 
 **Реализация C:** [ioapi.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=ru#line-53)
 
-Источник: [ioapi.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L171)
+Источник: [ioapi.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=ru#line-171) · [Адаптер LMX: archive.lm2:10926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10926)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -158,7 +158,7 @@ void fill_fopen64_filefunc ( zlib_filefunc64_def * pzlib_filefunc_def )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`fill_fopen64_filefunc`](../archive.lm2#L11617):**
+**Форма вызова [`fill_fopen64_filefunc`](../archive.lm2#L11619):**
 
 ```lm2
 archive\minizip\fill_fopen64_filefunc(input_pzlib_filefunc_def)
@@ -166,7 +166,7 @@ archive\minizip\fill_fopen64_filefunc(input_pzlib_filefunc_def)
 
 **Реализация C:** [ioapi.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=ru#line-222)
 
-Источник: [ioapi.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L149)
+Источник: [ioapi.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=ru#line-149) · [Адаптер LMX: archive.lm2:11614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11614)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -186,7 +186,7 @@ void fill_fopen_filefunc ( zlib_filefunc_def * pzlib_filefunc_def )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`fill_fopen_filefunc`](../archive.lm2#L11626):**
+**Форма вызова [`fill_fopen_filefunc`](../archive.lm2#L11629):**
 
 ```lm2
 archive\minizip\fill_fopen_filefunc(input_pzlib_filefunc_def)
@@ -194,7 +194,7 @@ archive\minizip\fill_fopen_filefunc(input_pzlib_filefunc_def)
 
 **Реализация C:** [ioapi.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=ru#line-211)
 
-Источник: [ioapi.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L150)
+Источник: [ioapi.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=ru#line-150) · [Адаптер LMX: archive.lm2:11624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11624)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -207,7 +207,7 @@ archive\minizip\fill_fopen_filefunc(input_pzlib_filefunc_def)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p_filefunc64_32` | `@zlib_filefunc64_32_def` | Выходная таблица функций смешанной разрядности, инициализируемая 32-битным интерфейсом. † |
-| `p_filefunc32` | `@const_zlib_filefunc_def` | Входные 32-битные функции файлового ввода-вывода для адаптации. † |
+| `p_filefunc32` | `const: @zlib_filefunc_def` | Входные 32-битные функции файлового ввода-вывода для адаптации. † |
 
 ```c
 void fill_zlib_filefunc64_32_def_from_filefunc32 ( zlib_filefunc64_32_def * p_filefunc64_32 , const zlib_filefunc_def * p_filefunc32 )
@@ -215,7 +215,7 @@ void fill_zlib_filefunc64_32_def_from_filefunc32 ( zlib_filefunc64_32_def * p_fi
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`fill_zlib_filefunc64_32_def_from_filefunc32`](../archive.lm2#L10979):**
+**Форма вызова [`fill_zlib_filefunc64_32_def_from_filefunc32`](../archive.lm2#L10963):**
 
 ```lm2
 archive\minizip\fill_zlib_filefunc64_32_def_from_filefunc32(input_p_filefunc64_32 input_p_filefunc32)
@@ -223,7 +223,7 @@ archive\minizip\fill_zlib_filefunc64_32_def_from_filefunc32(input_p_filefunc64_3
 
 **Реализация C:** [ioapi.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=ru#line-66)
 
-Источник: [ioapi.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L173)
+Источник: [ioapi.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=ru#line-173) · [Адаптер LMX: archive.lm2:10956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10956)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -247,7 +247,7 @@ extern int ZEXPORT unzClose ( unzFile file )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzClose`](../archive.lm2#L11699):**
+**Форма вызова [`unzClose`](../archive.lm2#L11702):**
 
 ```lm2
 archive\minizip\unzClose(input_file)
@@ -276,7 +276,7 @@ int: matches observed = expected
 
 **Реализация C:** [unzip.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-668)
 
-Источник: [unzip.c:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L663) · [unzip.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L194) · [unzip.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L199)
+Источник: [unzip.c:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-663) · [unzip.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-194) · [Адаптер LMX: archive.lm2:11695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11695) · [unzip.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-199) · [Адаптер LMX: archive.lm2:11695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11695)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -300,7 +300,7 @@ extern int ZEXPORT unzCloseCurrentFile ( unzFile file )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzCloseCurrentFile`](../archive.lm2#L11707):**
+**Форма вызова [`unzCloseCurrentFile`](../archive.lm2#L11710):**
 
 ```lm2
 archive\minizip\unzCloseCurrentFile(input_file)
@@ -319,7 +319,7 @@ archive\minizip\unzCloseCurrentFile(input_file)
 
 **Реализация C:** [unzip.c:1867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1867)
 
-Источник: [unzip.c:1863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1863) · [unzip.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L369) · [unzip.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L379)
+Источник: [unzip.c:1863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1863) · [unzip.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-369) · [Адаптер LMX: archive.lm2:11695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11695) · [unzip.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-379) · [Адаптер LMX: archive.lm2:11695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11695)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -348,7 +348,7 @@ extern int ZEXPORT unzGetCurrentFileInfo ( unzFile file , unz_file_info * pfile_
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGetCurrentFileInfo`](../archive.lm2#L11154):**
+**Форма вызова [`unzGetCurrentFileInfo`](../archive.lm2#L11142):**
 
 ```lm2
 archive\minizip\unzGetCurrentFileInfo(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
@@ -356,7 +356,7 @@ archive\minizip\unzGetCurrentFileInfo(input_file input_pfile_info input_szFileNa
 
 **Реализация C:** [unzip.c:1019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1019)
 
-Источник: [unzip.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L298)
+Источник: [unzip.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-298) · [Адаптер LMX: archive.lm2:11122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11122)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -387,7 +387,7 @@ extern int ZEXPORT unzGetCurrentFileInfo64 ( unzFile file , unz_file_info64 * pf
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGetCurrentFileInfo64`](../archive.lm2#L11130):**
+**Форма вызова [`unzGetCurrentFileInfo64`](../archive.lm2#L11117):**
 
 ```lm2
 archive\minizip\unzGetCurrentFileInfo64(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
@@ -395,7 +395,7 @@ archive\minizip\unzGetCurrentFileInfo64(input_file input_pfile_info input_szFile
 
 **Реализация C:** [unzip.c:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1008)
 
-Источник: [unzip.c:1003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1003) · [unzip.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L289)
+Источник: [unzip.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1003) · [unzip.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-289) · [Адаптер LMX: archive.lm2:11095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11095)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -419,7 +419,7 @@ extern ZPOS64_T ZEXPORT unzGetCurrentFileZStreamPos64 ( unzFile file )
 
 **Нативный результат:** `ZPOS64_T`.
 
-**Форма вызова [`unzGetCurrentFileZStreamPos64`](../archive.lm2#L11677):**
+**Форма вызова [`unzGetCurrentFileZStreamPos64`](../archive.lm2#L11680):**
 
 ```lm2
 archive\minizip\unzGetCurrentFileZStreamPos64(input_file)
@@ -427,7 +427,7 @@ archive\minizip\unzGetCurrentFileZStreamPos64(input_file)
 
 **Реализация C:** [unzip.c:1524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1524)
 
-Источник: [unzip.c:1522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1522) · [unzip.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L325) · [unzip.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L327)
+Источник: [unzip.c:1522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1522) · [unzip.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-325) · [Адаптер LMX: archive.lm2:11674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11674) · [unzip.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-327) · [Адаптер LMX: archive.lm2:11674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11674)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -450,7 +450,7 @@ extern int ZEXPORT unzGetFilePos ( unzFile file , unz_file_pos * file_pos )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGetFilePos`](../archive.lm2#L11166):**
+**Форма вызова [`unzGetFilePos`](../archive.lm2#L11155):**
 
 ```lm2
 archive\minizip\unzGetFilePos(input_file input_file_pos)
@@ -458,7 +458,7 @@ archive\minizip\unzGetFilePos(input_file input_file_pos)
 
 **Реализация C:** [unzip.c:1201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1201)
 
-Источник: [unzip.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L265)
+Источник: [unzip.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-265) · [Адаптер LMX: archive.lm2:11147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11147)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -483,7 +483,7 @@ extern int ZEXPORT unzGetFilePos64 ( unzFile file , unz64_file_pos * file_pos )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGetFilePos64`](../archive.lm2#L11104):**
+**Форма вызова [`unzGetFilePos64`](../archive.lm2#L11090):**
 
 ```lm2
 archive\minizip\unzGetFilePos64(input_file input_file_pos)
@@ -491,7 +491,7 @@ archive\minizip\unzGetFilePos64(input_file input_file_pos)
 
 **Реализация C:** [unzip.c:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1186)
 
-Источник: [unzip.c:1178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1178) · [unzip.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L279)
+Источник: [unzip.c:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1178) · [unzip.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-279) · [Адаптер LMX: archive.lm2:11080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11080)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -517,7 +517,7 @@ extern int ZEXPORT unzGetGlobalComment ( unzFile file , char * szComment , uLong
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGetGlobalComment`](../archive.lm2#L11039):**
+**Форма вызова [`unzGetGlobalComment`](../archive.lm2#L11024):**
 
 ```lm2
 archive\minizip\unzGetGlobalComment(input_file input_szComment input_uSizeBuf)
@@ -534,7 +534,7 @@ uSizeBuf — размер buffer szComment.
 
 **Реализация C:** [unzip.c:1913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1913)
 
-Источник: [unzip.c:1908](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1908) · [unzip.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L211) · [unzip.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L217)
+Источник: [unzip.c:1908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1908) · [unzip.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-211) · [Адаптер LMX: archive.lm2:11013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11013) · [unzip.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-217) · [Адаптер LMX: archive.lm2:11013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11013)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -559,7 +559,7 @@ extern int ZEXPORT unzGetGlobalInfo ( unzFile file , unz_global_info * pglobal_i
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGetGlobalInfo`](../archive.lm2#L11187):**
+**Форма вызова [`unzGetGlobalInfo`](../archive.lm2#L11176):**
 
 ```lm2
 archive\minizip\unzGetGlobalInfo(input_file input_pglobal_info)
@@ -567,7 +567,7 @@ archive\minizip\unzGetGlobalInfo(input_file input_pglobal_info)
 
 **Реализация C:** [unzip.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-696)
 
-Источник: [unzip.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L200) · [unzip.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L206)
+Источник: [unzip.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-200) · [Адаптер LMX: archive.lm2:11166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11166) · [unzip.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-206) · [Адаптер LMX: archive.lm2:11166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11166)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -592,7 +592,7 @@ extern int ZEXPORT unzGetGlobalInfo64 ( unzFile file , unz_global_info64 * pglob
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGetGlobalInfo64`](../archive.lm2#L11201):**
+**Форма вызова [`unzGetGlobalInfo64`](../archive.lm2#L11190):**
 
 ```lm2
 archive\minizip\unzGetGlobalInfo64(input_file input_pglobal_info)
@@ -600,7 +600,7 @@ archive\minizip\unzGetGlobalInfo64(input_file input_pglobal_info)
 
 **Реализация C:** [unzip.c:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-687)
 
-Источник: [unzip.c:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L683) · [unzip.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L209)
+Источник: [unzip.c:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-683) · [unzip.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-209) · [Адаптер LMX: archive.lm2:11181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11181)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -626,7 +626,7 @@ extern int ZEXPORT unzGetLocalExtrafield ( unzFile file , voidp buf , unsigned l
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGetLocalExtrafield`](../archive.lm2#L11228):**
+**Форма вызова [`unzGetLocalExtrafield`](../archive.lm2#L11217):**
 
 ```lm2
 archive\minizip\unzGetLocalExtrafield(input_file input_buf input_len)
@@ -646,7 +646,7 @@ return value — это количество byte, скопированных в
 
 **Реализация C:** [unzip.c:1820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1820)
 
-Источник: [unzip.c:1808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1808) · [unzip.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L407) · [unzip.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L411)
+Источник: [unzip.c:1808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1808) · [unzip.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-407) · [Адаптер LMX: archive.lm2:11207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11207) · [unzip.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-411) · [Адаптер LMX: archive.lm2:11207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11207)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -668,7 +668,7 @@ extern uLong ZEXPORT unzGetOffset ( unzFile file )
 
 **Нативный результат:** `uLong`.
 
-**Форма вызова [`unzGetOffset`](../archive.lm2#L11741):**
+**Форма вызова [`unzGetOffset`](../archive.lm2#L11744):**
 
 ```lm2
 archive\minizip\unzGetOffset(input_file)
@@ -676,7 +676,7 @@ archive\minizip\unzGetOffset(input_file)
 
 **Реализация C:** [unzip.c:1954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1954)
 
-Источник: [unzip.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L431)
+Источник: [unzip.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-431) · [Адаптер LMX: archive.lm2:11739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11739)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -700,7 +700,7 @@ extern ZPOS64_T ZEXPORT unzGetOffset64 ( unzFile file )
 
 **Нативный результат:** `ZPOS64_T`.
 
-**Форма вызова [`unzGetOffset64`](../archive.lm2#L11683):**
+**Форма вызова [`unzGetOffset64`](../archive.lm2#L11686):**
 
 ```lm2
 archive\minizip\unzGetOffset64(input_file)
@@ -715,7 +715,7 @@ archive\minizip\unzGetOffset64(input_file)
 
 **Реализация C:** [unzip.c:1940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1940)
 
-Источник: [unzip.c:1939](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1939) · [unzip.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L429) · [unzip.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L430)
+Источник: [unzip.c:1939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1939) · [unzip.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-429) · [Адаптер LMX: archive.lm2:11674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11674) · [unzip.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-430) · [Адаптер LMX: archive.lm2:11674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11674)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -738,7 +738,7 @@ extern int ZEXPORT unzGoToFilePos ( unzFile file , unz_file_pos * file_pos )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGoToFilePos`](../archive.lm2#L11172):**
+**Форма вызова [`unzGoToFilePos`](../archive.lm2#L11161):**
 
 ```lm2
 archive\minizip\unzGoToFilePos(input_file input_file_pos)
@@ -746,7 +746,7 @@ archive\minizip\unzGoToFilePos(input_file input_file_pos)
 
 **Реализация C:** [unzip.c:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1233)
 
-Источник: [unzip.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L269)
+Источник: [unzip.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-269) · [Адаптер LMX: archive.lm2:11147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11147)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -759,7 +759,7 @@ archive\minizip\unzGoToFilePos(input_file input_file_pos)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `unzFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `file_pos` | `@const_unz64_file_pos` | Ранее сохранённые позиция центрального каталога и номер члена архива для восстановления. † |
+| `file_pos` | `const: @unz64_file_pos` | Ранее сохранённые позиция центрального каталога и номер члена архива для восстановления. † |
 
 **Тип результата LMX:** `int`.
 
@@ -769,7 +769,7 @@ extern int ZEXPORT unzGoToFilePos64 ( unzFile file , const unz64_file_pos * file
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGoToFilePos64`](../archive.lm2#L11051):**
+**Форма вызова [`unzGoToFilePos64`](../archive.lm2#L11036):**
 
 ```lm2
 archive\minizip\unzGoToFilePos64(input_file input_file_pos)
@@ -777,7 +777,7 @@ archive\minizip\unzGoToFilePos64(input_file input_file_pos)
 
 **Реализация C:** [unzip.c:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1212)
 
-Источник: [unzip.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L283)
+Источник: [unzip.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-283) · [Адаптер LMX: archive.lm2:11029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11029)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -801,7 +801,7 @@ extern int ZEXPORT unzGoToFirstFile ( unzFile file )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGoToFirstFile`](../archive.lm2#L11713):**
+**Форма вызова [`unzGoToFirstFile`](../archive.lm2#L11716):**
 
 ```lm2
 archive\minizip\unzGoToFirstFile(input_file)
@@ -817,7 +817,7 @@ archive\minizip\unzGoToFirstFile(input_file)
 
 **Реализация C:** [unzip.c:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1060)
 
-Источник: [unzip.c:1056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1056) · [unzip.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L228) · [unzip.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L230)
+Источник: [unzip.c:1056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1056) · [unzip.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-228) · [Адаптер LMX: archive.lm2:11695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11695) · [unzip.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-230) · [Адаптер LMX: archive.lm2:11695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11695)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -841,7 +841,7 @@ extern int ZEXPORT unzGoToNextFile ( unzFile file )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzGoToNextFile`](../archive.lm2#L11719):**
+**Форма вызова [`unzGoToNextFile`](../archive.lm2#L11722):**
 
 ```lm2
 archive\minizip\unzGoToNextFile(input_file)
@@ -857,7 +857,7 @@ archive\minizip\unzGoToNextFile(input_file)
 
 **Реализация C:** [unzip.c:1080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1080)
 
-Источник: [unzip.c:1075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1075) · [unzip.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L231) · [unzip.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L236)
+Источник: [unzip.c:1075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1075) · [unzip.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-231) · [Адаптер LMX: archive.lm2:11695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11695) · [unzip.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-236) · [Адаптер LMX: archive.lm2:11695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11695)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -872,7 +872,7 @@ archive\minizip\unzGoToNextFile(input_file)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `unzFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `szFileName` | `const_char_ptr` | Имя члена архива для поиска в центральном каталоге, а не путь файловой системы. † |
+| `szFileName` | `const: @char` | Имя члена архива для поиска в центральном каталоге, а не путь файловой системы. † |
 | `iCaseSensitivity` | `int` | Режим сравнения имён: 1 учитывает регистр, 2 игнорирует, 0 использует правило платформы. † |
 
 **Тип результата LMX:** `int`.
@@ -884,7 +884,7 @@ extern int ZEXPORT unzLocateFile ( unzFile file , const char * szFileName , int 
 **Результат:** UNZ_OK, если файл найден. Он становится текущим файлом.
 UNZ_END_OF_LIST_OF_FILE, если файл не найден
 
-**Форма вызова [`unzLocateFile`](../archive.lm2#L11023):**
+**Форма вызова [`unzLocateFile`](../archive.lm2#L11008):**
 
 ```lm2
 archive\minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity)
@@ -900,7 +900,7 @@ archive\minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity
 
 **Реализация C:** [unzip.c:1112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1112)
 
-Источник: [unzip.c:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1104) · [unzip.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L237) · [unzip.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L243)
+Источник: [unzip.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1104) · [unzip.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-237) · [Адаптер LMX: archive.lm2:10994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10994) · [unzip.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-243) · [Адаптер LMX: archive.lm2:10994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10994)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -914,7 +914,7 @@ archive\minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `path` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `unzFile`.
 
@@ -924,7 +924,7 @@ extern unzFile ZEXPORT unzOpen ( const char * path )
 
 **Нативный результат:** `unzFile`.
 
-**Форма вызова [`unzOpen`](../archive.lm2#L10720):**
+**Форма вызова [`unzOpen`](../archive.lm2#L10722):**
 
 ```lm2
 archive\minizip\unzOpen(input_path)
@@ -932,7 +932,7 @@ archive\minizip\unzOpen(input_path)
 
 **Реализация C:** [unzip.c:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-655)
 
-Источник: [unzip.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L157) · [unzip.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L167)
+Источник: [unzip.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-157) · [Адаптер LMX: archive.lm2:10714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10714) · [unzip.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-167) · [Адаптер LMX: archive.lm2:10714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10714)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -946,7 +946,7 @@ archive\minizip\unzOpen(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `path` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `pzlib_filefunc_def` | `@zlib_filefunc_def` | Необязательные функции файлового ввода-вывода и контекст для доступа к архиву. † |
 
 **Тип результата LMX:** `unzFile`.
@@ -957,7 +957,7 @@ extern unzFile ZEXPORT unzOpen2 ( const char * path , zlib_filefunc_def * pzlib_
 
 **Нативный результат:** `unzFile`.
 
-**Форма вызова [`unzOpen2`](../archive.lm2#L10852):**
+**Форма вызова [`unzOpen2`](../archive.lm2#L10819):**
 
 ```lm2
 archive\minizip\unzOpen2(input_path input_pzlib_filefunc_def)
@@ -972,7 +972,7 @@ archive\minizip\unzOpen2(input_path input_pzlib_filefunc_def)
 
 **Реализация C:** [unzip.c:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-628)
 
-Источник: [unzip.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L169) · [unzip.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L185)
+Источник: [unzip.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-169) · [Адаптер LMX: archive.lm2:10809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10809) · [unzip.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-185) · [Адаптер LMX: archive.lm2:10809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10809)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -986,7 +986,7 @@ archive\minizip\unzOpen2(input_path input_pzlib_filefunc_def)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const_void_ptr` | Имя архива для выбранной файловой реализации; форма void-указателя допускает специфическое представление пути. † |
+| `path` | `const: @` | Имя архива для выбранной файловой реализации; форма void-указателя допускает специфическое представление пути. † |
 | `pzlib_filefunc_def` | `@zlib_filefunc64_def` | Необязательные функции файлового ввода-вывода и контекст для доступа к архиву. † |
 
 **Тип результата LMX:** `unzFile`.
@@ -997,7 +997,7 @@ extern unzFile ZEXPORT unzOpen2_64 ( const void * path , zlib_filefunc64_def * p
 
 **Нативный результат:** `unzFile`.
 
-**Форма вызова [`unzOpen2_64`](../archive.lm2#L10909):**
+**Форма вызова [`unzOpen2_64`](../archive.lm2#L10888):**
 
 ```lm2
 archive\minizip\unzOpen2_64(input_path input_pzlib_filefunc_def)
@@ -1005,7 +1005,7 @@ archive\minizip\unzOpen2_64(input_path input_pzlib_filefunc_def)
 
 **Реализация C:** [unzip.c:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-640)
 
-Источник: [unzip.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L187) · [unzip.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L192)
+Источник: [unzip.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-187) · [Адаптер LMX: archive.lm2:10878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10878) · [unzip.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-192) · [Адаптер LMX: archive.lm2:10878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10878)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1017,7 +1017,7 @@ archive\minizip\unzOpen2_64(input_path input_pzlib_filefunc_def)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const_void_ptr` | Имя архива для выбранной файловой реализации; форма void-указателя допускает специфическое представление пути. † |
+| `path` | `const: @` | Имя архива для выбранной файловой реализации; форма void-указателя допускает специфическое представление пути. † |
 
 **Тип результата LMX:** `unzFile`.
 
@@ -1027,7 +1027,7 @@ extern unzFile ZEXPORT unzOpen64 ( const void * path )
 
 **Нативный результат:** `unzFile`.
 
-**Форма вызова [`unzOpen64`](../archive.lm2#L10740):**
+**Форма вызова [`unzOpen64`](../archive.lm2#L10733):**
 
 ```lm2
 archive\minizip\unzOpen64(input_path)
@@ -1035,7 +1035,7 @@ archive\minizip\unzOpen64(input_path)
 
 **Реализация C:** [unzip.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-659)
 
-Источник: [unzip.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L168)
+Источник: [unzip.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-168) · [Адаптер LMX: archive.lm2:10727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10727)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1059,7 +1059,7 @@ extern int ZEXPORT unzOpenCurrentFile ( unzFile file )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzOpenCurrentFile`](../archive.lm2#L11726):**
+**Форма вызова [`unzOpenCurrentFile`](../archive.lm2#L11729):**
 
 ```lm2
 archive\minizip\unzOpenCurrentFile(input_file)
@@ -1067,7 +1067,7 @@ archive\minizip\unzOpenCurrentFile(input_file)
 
 **Реализация C:** [unzip.c:1510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1510)
 
-Источник: [unzip.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L333) · [unzip.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L337)
+Источник: [unzip.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-333) · [Адаптер LMX: archive.lm2:11695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11695) · [unzip.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-337) · [Адаптер LMX: archive.lm2:11695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11695)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1094,7 +1094,7 @@ extern int ZEXPORT unzOpenCurrentFile2 ( unzFile file , int * method , int * lev
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzOpenCurrentFile2`](../archive.lm2#L11069):**
+**Форма вызова [`unzOpenCurrentFile2`](../archive.lm2#L11054):**
 
 ```lm2
 archive\minizip\unzOpenCurrentFile2(input_file input_method input_level input_raw)
@@ -1102,7 +1102,7 @@ archive\minizip\unzOpenCurrentFile2(input_file input_method input_level input_ra
 
 **Реализация C:** [unzip.c:1518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1518)
 
-Источник: [unzip.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L345) · [unzip.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L351)
+Источник: [unzip.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-345) · [Адаптер LMX: archive.lm2:11041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11041) · [unzip.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-351) · [Адаптер LMX: archive.lm2:11041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11041)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1120,7 +1120,7 @@ archive\minizip\unzOpenCurrentFile2(input_file input_method input_level input_ra
 | `method` | `@int` | Получает записанный метод сжатия текущего члена архива. † |
 | `level` | `@int` | Необязательный результат уровня сжатия, определяемого по флагам члена архива. † |
 | `raw` | `int` | Ненулевое значение включает чтение сжатых байтов члена архива без распаковки. † |
-| `password` | `const_char_ptr` | Пароль для аутентификации или выработки ключа. † |
+| `password` | `const: @char` | Пароль для аутентификации или выработки ключа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1130,7 +1130,7 @@ extern int ZEXPORT unzOpenCurrentFile3 ( unzFile file , int * method , int * lev
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzOpenCurrentFile3`](../archive.lm2#L11090):**
+**Форма вызова [`unzOpenCurrentFile3`](../archive.lm2#L11075):**
 
 ```lm2
 archive\minizip\unzOpenCurrentFile3(input_file input_method input_level input_raw input_password)
@@ -1150,7 +1150,7 @@ archive\minizip\unzOpenCurrentFile3(input_file input_method input_level input_ra
 
 **Реализация C:** [unzip.c:1340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1340)
 
-Источник: [unzip.c:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1336) · [unzip.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L355) · [unzip.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L364)
+Источник: [unzip.c:1336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1336) · [unzip.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-355) · [Адаптер LMX: archive.lm2:11059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11059) · [unzip.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-364) · [Адаптер LMX: archive.lm2:11059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11059)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1165,7 +1165,7 @@ archive\minizip\unzOpenCurrentFile3(input_file input_method input_level input_ra
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `unzFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `password` | `const_char_ptr` | Пароль для аутентификации или выработки ключа. † |
+| `password` | `const: @char` | Пароль для аутентификации или выработки ключа. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1175,7 +1175,7 @@ extern int ZEXPORT unzOpenCurrentFilePassword ( unzFile file , const char * pass
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzOpenCurrentFilePassword`](../archive.lm2#L11005):**
+**Форма вызова [`unzOpenCurrentFilePassword`](../archive.lm2#L10989):**
 
 ```lm2
 archive\minizip\unzOpenCurrentFilePassword(input_file input_password)
@@ -1183,7 +1183,7 @@ archive\minizip\unzOpenCurrentFilePassword(input_file input_password)
 
 **Реализация C:** [unzip.c:1514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1514)
 
-Источник: [unzip.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L338) · [unzip.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L343)
+Источник: [unzip.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-338) · [Адаптер LMX: archive.lm2:10981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10981) · [unzip.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-343) · [Адаптер LMX: archive.lm2:10981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10981)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1209,7 +1209,7 @@ extern int ZEXPORT unzReadCurrentFile ( unzFile file , voidp buf , unsigned len 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzReadCurrentFile`](../archive.lm2#L11237):**
+**Форма вызова [`unzReadCurrentFile`](../archive.lm2#L11226):**
 
 ```lm2
 archive\minizip\unzReadCurrentFile(input_file input_buf input_len)
@@ -1227,7 +1227,7 @@ buf содержит buffer, в который должны быть скопи�
 
 **Реализация C:** [unzip.c:1549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1549)
 
-Источник: [unzip.c:1539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1539) · [unzip.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L380) · [unzip.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L385)
+Источник: [unzip.c:1539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1539) · [unzip.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-380) · [Адаптер LMX: archive.lm2:11207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11207) · [unzip.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-385) · [Адаптер LMX: archive.lm2:11207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11207)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1241,9 +1241,9 @@ buf содержит buffer, в который должны быть скопи�
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `const_char_ptr` | файл для восстановления |
-| `fileOut` | `const_char_ptr` | выходной файл после восстановления |
-| `fileOutTmp` | `const_char_ptr` | имя временного файла, используемое для восстановления |
+| `file` | `const: @char` | файл для восстановления |
+| `fileOut` | `const: @char` | выходной файл после восстановления |
+| `fileOutTmp` | `const: @char` | имя временного файла, используемое для восстановления |
 | `nRecovered` | `@uLong` | Получает число восстановленных записей архива. † |
 | `bytesRecovered` | `@uLong` | Получает число восстановленных байтов сжатых данных членов архива. † |
 
@@ -1255,7 +1255,7 @@ extern int ZEXPORT unzRepair ( const char * file , const char * fileOut , const 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzRepair`](../archive.lm2#L10789):**
+**Форма вызова [`unzRepair`](../archive.lm2#L10752):**
 
 ```lm2
 archive\minizip\unzRepair(input_file input_fileOut input_fileOutTmp input_nRecovered input_bytesRecovered)
@@ -1263,7 +1263,7 @@ archive\minizip\unzRepair(input_file input_fileOut input_fileOutTmp input_nRecov
 
 **Реализация C:** [mztools.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fmztools.c&lang=ru#line-33)
 
-Источник: [mztools.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/mztools.h#L20) · [mztools.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/mztools.h#L25)
+Источник: [mztools.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fmztools.h&lang=ru#line-20) · [Адаптер LMX: archive.lm2:10738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10738) · [mztools.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fmztools.h&lang=ru#line-25) · [Адаптер LMX: archive.lm2:10738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10738)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1286,7 +1286,7 @@ extern int ZEXPORT unzSetOffset ( unzFile file , uLong pos )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzSetOffset`](../archive.lm2#L11213):**
+**Форма вызова [`unzSetOffset`](../archive.lm2#L11202):**
 
 ```lm2
 archive\minizip\unzSetOffset(input_file input_pos)
@@ -1294,7 +1294,7 @@ archive\minizip\unzSetOffset(input_file input_pos)
 
 **Реализация C:** [unzip.c:1980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1980)
 
-Источник: [unzip.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L435)
+Источник: [unzip.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-435) · [Адаптер LMX: archive.lm2:11195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11195)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1319,7 +1319,7 @@ extern int ZEXPORT unzSetOffset64 ( unzFile file , ZPOS64_T pos )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzSetOffset64`](../archive.lm2#L10992):**
+**Форма вызова [`unzSetOffset64`](../archive.lm2#L10976):**
 
 ```lm2
 archive\minizip\unzSetOffset64(input_file input_pos)
@@ -1327,7 +1327,7 @@ archive\minizip\unzSetOffset64(input_file input_pos)
 
 **Реализация C:** [unzip.c:1963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1963)
 
-Источник: [unzip.h:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L433) · [unzip.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L434)
+Источник: [unzip.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-433) · [Адаптер LMX: archive.lm2:10968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10968) · [unzip.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-434) · [Адаптер LMX: archive.lm2:10968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10968)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1341,8 +1341,8 @@ archive\minizip\unzSetOffset64(input_file input_pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fileName1` | `const_char_ptr` | Одно из двух сравниваемых имён членов архива. † |
-| `fileName2` | `const_char_ptr` | Одно из двух сравниваемых имён членов архива. † |
+| `fileName1` | `const: @char` | Одно из двух сравниваемых имён членов архива. † |
+| `fileName2` | `const: @char` | Одно из двух сравниваемых имён членов архива. † |
 | `iCaseSensitivity` | `int` | Режим сравнения имён: 1 учитывает регистр, 2 игнорирует, 0 использует правило платформы. † |
 
 **Тип результата LMX:** `int`.
@@ -1353,7 +1353,7 @@ extern int ZEXPORT unzStringFileNameCompare ( const char * fileName1 , const cha
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzStringFileNameCompare`](../archive.lm2#L10806):**
+**Форма вызова [`unzStringFileNameCompare`](../archive.lm2#L10770):**
 
 ```lm2
 archive\minizip\unzStringFileNameCompare(input_fileName1 input_fileName2 input_iCaseSensitivity)
@@ -1361,7 +1361,7 @@ archive\minizip\unzStringFileNameCompare(input_fileName1 input_fileName2 input_i
 
 **Реализация C:** [unzip.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-301)
 
-Источник: [unzip.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L292) · [unzip.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L154)
+Источник: [unzip.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-292) · [unzip.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-154) · [Адаптер LMX: archive.lm2:10757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10757)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1385,7 +1385,7 @@ extern int ZEXPORT unzeof ( unzFile file )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`unzeof`](../archive.lm2#L11732):**
+**Форма вызова [`unzeof`](../archive.lm2#L11735):**
 
 ```lm2
 archive\minizip\unzeof(input_file)
@@ -1400,7 +1400,7 @@ archive\minizip\unzeof(input_file)
 
 **Реализация C:** [unzip.c:1789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1789)
 
-Источник: [unzip.c:1786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1786) · [unzip.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L402) · [unzip.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L406)
+Источник: [unzip.c:1786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1786) · [unzip.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-402) · [Адаптер LMX: archive.lm2:11695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11695) · [unzip.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-406) · [Адаптер LMX: archive.lm2:11695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11695)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1424,7 +1424,7 @@ extern z_off_t ZEXPORT unztell ( unzFile file )
 
 **Нативный результат:** `z_off_t`.
 
-**Форма вызова [`unztell`](../archive.lm2#L11752):**
+**Форма вызова [`unztell`](../archive.lm2#L11755):**
 
 ```lm2
 archive\minizip\unztell(input_file)
@@ -1441,7 +1441,7 @@ archive\minizip\unztell(input_file)
 
 **Реализация C:** [unzip.c:1756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1756)
 
-Источник: [unzip.c:1753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1753) · [unzip.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L388) · [unzip.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L399)
+Источник: [unzip.c:1753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1753) · [unzip.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-388) · [Адаптер LMX: archive.lm2:11748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11748) · [unzip.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-399) · [Адаптер LMX: archive.lm2:11748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11748)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1463,7 +1463,7 @@ extern ZPOS64_T ZEXPORT unztell64 ( unzFile file )
 
 **Нативный результат:** `ZPOS64_T`.
 
-**Форма вызова [`unztell64`](../archive.lm2#L11688):**
+**Форма вызова [`unztell64`](../archive.lm2#L11691):**
 
 ```lm2
 archive\minizip\unztell64(input_file)
@@ -1471,7 +1471,7 @@ archive\minizip\unztell64(input_file)
 
 **Реализация C:** [unzip.c:1770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1770)
 
-Источник: [unzip.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L401)
+Источник: [unzip.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=ru#line-401) · [Адаптер LMX: archive.lm2:11674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11674)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1486,7 +1486,7 @@ archive\minizip\unztell64(input_file)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `name` | `const_char_ptr` | Имя члена архива для поиска в центральном каталоге, а не путь файловой системы. † |
+| `name` | `const: @char` | Имя члена архива для поиска в центральном каталоге, а не путь файловой системы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1496,7 +1496,7 @@ extern int ZEXPORT zipAlreadyThere ( zipFile file , char const * name )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipAlreadyThere`](../archive.lm2#L11278):**
+**Форма вызова [`zipAlreadyThere`](../archive.lm2#L11268):**
 
 ```lm2
 archive\minizip\zipAlreadyThere(input_file input_name)
@@ -1504,7 +1504,7 @@ archive\minizip\zipAlreadyThere(input_file input_name)
 
 **Реализация C:** [zip.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-470)
 
-Источник: [zip.c:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.c#L467) · [zip.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L335)
+Источник: [zip.c:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-467) · [zip.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-335) · [Адаптер LMX: archive.lm2:11259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11259)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1519,7 +1519,7 @@ archive\minizip\zipAlreadyThere(input_file input_name)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `global_comment` | `const_char_ptr` | Общий комментарий архива, записываемый при завершении ZIP. † |
+| `global_comment` | `const: @char` | Общий комментарий архива, записываемый при завершении ZIP. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1529,7 +1529,7 @@ extern int ZEXPORT zipClose ( zipFile file , const char * global_comment )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipClose`](../archive.lm2#L11265):**
+**Форма вызова [`zipClose`](../archive.lm2#L11255):**
 
 ```lm2
 archive\minizip\zipClose(input_file input_global_comment)
@@ -1537,7 +1537,7 @@ archive\minizip\zipClose(input_file input_global_comment)
 
 **Реализация C:** [zip.c:2107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-2107)
 
-Источник: [zip.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L341) · [zip.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L347)
+Источник: [zip.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-341) · [Адаптер LMX: archive.lm2:11246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11246) · [zip.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-347) · [Адаптер LMX: archive.lm2:11246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11246)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1561,7 +1561,7 @@ extern int ZEXPORT zipCloseFileInZip ( zipFile file )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipCloseFileInZip`](../archive.lm2#L11853):**
+**Форма вызова [`zipCloseFileInZip`](../archive.lm2#L11856):**
 
 ```lm2
 archive\minizip\zipCloseFileInZip(input_file)
@@ -1569,7 +1569,7 @@ archive\minizip\zipCloseFileInZip(input_file)
 
 **Реализация C:** [zip.c:1979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1979)
 
-Источник: [zip.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L318) · [zip.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L322)
+Источник: [zip.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-318) · [Адаптер LMX: archive.lm2:11850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11850) · [zip.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-322) · [Адаптер LMX: archive.lm2:11850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11850)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1595,7 +1595,7 @@ extern int ZEXPORT zipCloseFileInZipRaw ( zipFile file , uLong uncompressed_size
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipCloseFileInZipRaw`](../archive.lm2#L11608):**
+**Форма вызова [`zipCloseFileInZipRaw`](../archive.lm2#L11609):**
 
 ```lm2
 archive\minizip\zipCloseFileInZipRaw(input_file input_uncompressed_size input_crc32)
@@ -1603,7 +1603,7 @@ archive\minizip\zipCloseFileInZipRaw(input_file input_uncompressed_size input_cr
 
 **Реализация C:** [zip.c:1729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1729)
 
-Источник: [zip.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L323) · [zip.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L327)
+Источник: [zip.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-323) · [Адаптер LMX: archive.lm2:11599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11599) · [zip.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-327) · [Адаптер LMX: archive.lm2:11599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11599)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1627,7 +1627,7 @@ extern int ZEXPORT zipCloseFileInZipRaw64 ( zipFile file , ZPOS64_T uncompressed
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipCloseFileInZipRaw64`](../archive.lm2#L11251):**
+**Форма вызова [`zipCloseFileInZipRaw64`](../archive.lm2#L11241):**
 
 ```lm2
 archive\minizip\zipCloseFileInZipRaw64(input_file input_uncompressed_size input_crc32)
@@ -1635,7 +1635,7 @@ archive\minizip\zipCloseFileInZipRaw64(input_file input_uncompressed_size input_
 
 **Реализация C:** [zip.c:1733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1733)
 
-Источник: [zip.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L331)
+Источник: [zip.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-331) · [Адаптер LMX: archive.lm2:11231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11231)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1647,7 +1647,7 @@ archive\minizip\zipCloseFileInZipRaw64(input_file input_uncompressed_size input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pathname` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `pathname` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `append` | `int` | Режим открытия: 0 создаёт архив, 1 добавляет новый архив после существующих байтов, 2 добавляет членов в существующий ZIP. † |
 
 **Тип результата LMX:** `zipFile`.
@@ -1658,7 +1658,7 @@ extern zipFile ZEXPORT zipOpen ( const char * pathname , int append )
 
 **Нативный результат:** `zipFile`.
 
-**Форма вызова [`zipOpen`](../archive.lm2#L10818):**
+**Форма вызова [`zipOpen`](../archive.lm2#L10783):**
 
 ```lm2
 archive\minizip\zipOpen(input_pathname input_append)
@@ -1666,7 +1666,7 @@ archive\minizip\zipOpen(input_pathname input_append)
 
 **Реализация C:** [zip.c:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1131)
 
-Источник: [zip.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L117)
+Источник: [zip.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-117) · [Адаптер LMX: archive.lm2:10775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10775)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1680,7 +1680,7 @@ archive\minizip\zipOpen(input_pathname input_append)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pathname` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `pathname` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `append` | `int` | Режим открытия: 0 создаёт архив, 1 добавляет новый архив после существующих байтов, 2 добавляет членов в существующий ZIP. † |
 | `globalcomment` | `@zipcharpc` | Необязательный выходной указатель на имеющийся комментарий архива при открытии для добавления. † |
 | `pzlib_filefunc_def` | `@zlib_filefunc_def` | Необязательные функции файлового ввода-вывода и контекст для доступа к архиву. † |
@@ -1693,7 +1693,7 @@ extern zipFile ZEXPORT zipOpen2 ( const char * pathname , int append , zipcharpc
 
 **Нативный результат:** `zipFile`.
 
-**Форма вызова [`zipOpen2`](../archive.lm2#L10837):**
+**Форма вызова [`zipOpen2`](../archive.lm2#L10804):**
 
 ```lm2
 archive\minizip\zipOpen2(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
@@ -1701,7 +1701,7 @@ archive\minizip\zipOpen2(input_pathname input_append input_globalcomment input_p
 
 **Реализация C:** [zip.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1104)
 
-Источник: [zip.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L133) · [zip.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L138)
+Источник: [zip.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-133) · [Адаптер LMX: archive.lm2:10788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10788) · [zip.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-138) · [Адаптер LMX: archive.lm2:10788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10788)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1713,7 +1713,7 @@ archive\minizip\zipOpen2(input_pathname input_append input_globalcomment input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pathname` | `const_void_ptr` | Имя архива для выбранной файловой реализации; форма void-указателя допускает специфическое представление пути. † |
+| `pathname` | `const: @` | Имя архива для выбранной файловой реализации; форма void-указателя допускает специфическое представление пути. † |
 | `append` | `int` | Режим открытия: 0 создаёт архив, 1 добавляет новый архив после существующих байтов, 2 добавляет членов в существующий ZIP. † |
 | `globalcomment` | `@zipcharpc` | Необязательный выходной указатель на имеющийся комментарий архива при открытии для добавления. † |
 | `pzlib_filefunc_def` | `@zlib_filefunc64_def` | Необязательные функции файлового ввода-вывода и контекст для доступа к архиву. † |
@@ -1726,7 +1726,7 @@ extern zipFile ZEXPORT zipOpen2_64 ( const void * pathname , int append , zipcha
 
 **Нативный результат:** `zipFile`.
 
-**Форма вызова [`zipOpen2_64`](../archive.lm2#L10896):**
+**Форма вызова [`zipOpen2_64`](../archive.lm2#L10873):**
 
 ```lm2
 archive\minizip\zipOpen2_64(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
@@ -1734,7 +1734,7 @@ archive\minizip\zipOpen2_64(input_pathname input_append input_globalcomment inpu
 
 **Реализация C:** [zip.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1115)
 
-Источник: [zip.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L143)
+Источник: [zip.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-143) · [Адаптер LMX: archive.lm2:10858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10858)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1746,7 +1746,7 @@ archive\minizip\zipOpen2_64(input_pathname input_append input_globalcomment inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pathname` | `const_void_ptr` | Имя архива для выбранной файловой реализации; форма void-указателя допускает специфическое представление пути. † |
+| `pathname` | `const: @` | Имя архива для выбранной файловой реализации; форма void-указателя допускает специфическое представление пути. † |
 | `append` | `int` | Режим открытия: 0 создаёт архив, 1 добавляет новый архив после существующих байтов, 2 добавляет членов в существующий ZIP. † |
 | `globalcomment` | `@zipcharpc` | Необязательный выходной указатель на имеющийся комментарий архива при открытии для добавления. † |
 | `pzlib_filefunc64_32_def` | `@zlib_filefunc64_32_def` | Необязательные функции файлового ввода-вывода и контекст для доступа к архиву. † |
@@ -1759,7 +1759,7 @@ extern zipFile ZEXPORT zipOpen3 ( const void * pathname , int append , zipcharpc
 
 **Нативный результат:** `zipFile`.
 
-**Форма вызова [`zipOpen3`](../archive.lm2#L10880):**
+**Форма вызова [`zipOpen3`](../archive.lm2#L10853):**
 
 ```lm2
 archive\minizip\zipOpen3(input_pathname input_append input_globalcomment input_pzlib_filefunc64_32_def)
@@ -1767,7 +1767,7 @@ archive\minizip\zipOpen3(input_pathname input_append input_globalcomment input_p
 
 **Реализация C:** [zip.c:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1030)
 
-Источник: [zip.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L148)
+Источник: [zip.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-148) · [Адаптер LMX: archive.lm2:10838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10838)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1779,7 +1779,7 @@ archive\minizip\zipOpen3(input_pathname input_append input_globalcomment input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pathname` | `const_void_ptr` | Имя архива для выбранной файловой реализации; форма void-указателя допускает специфическое представление пути. † |
+| `pathname` | `const: @` | Имя архива для выбранной файловой реализации; форма void-указателя допускает специфическое представление пути. † |
 | `append` | `int` | Режим открытия: 0 создаёт архив, 1 добавляет новый архив после существующих байтов, 2 добавляет членов в существующий ZIP. † |
 
 **Тип результата LMX:** `zipFile`.
@@ -1790,7 +1790,7 @@ extern zipFile ZEXPORT zipOpen64 ( const void * pathname , int append )
 
 **Нативный результат:** `zipFile`.
 
-**Форма вызова [`zipOpen64`](../archive.lm2#L10864):**
+**Форма вызова [`zipOpen64`](../archive.lm2#L10833):**
 
 ```lm2
 archive\minizip\zipOpen64(input_pathname input_append)
@@ -1798,7 +1798,7 @@ archive\minizip\zipOpen64(input_pathname input_append)
 
 **Реализация C:** [zip.c:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1135)
 
-Источник: [zip.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L118)
+Источник: [zip.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-118) · [Адаптер LMX: archive.lm2:10824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10824)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1811,13 +1811,13 @@ archive\minizip\zipOpen64(input_pathname input_append)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `filename` | `const_char_ptr` | Имя элемента внутри ZIP-архива. † |
-| `zipfi` | `@const_zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
-| `extrafield_local` | `const_void_ptr` | Байты дополнительного поля локального заголовка члена архива. † |
+| `filename` | `const: @char` | Имя элемента внутри ZIP-архива. † |
+| `zipfi` | `const: @zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
+| `extrafield_local` | `const: @` | Байты дополнительного поля локального заголовка члена архива. † |
 | `size_extrafield_local` | `uInt` | Длина дополнительного поля локального заголовка в байтах. † |
-| `extrafield_global` | `const_void_ptr` | Байты дополнительного поля записи центрального каталога. † |
+| `extrafield_global` | `const: @` | Байты дополнительного поля записи центрального каталога. † |
 | `size_extrafield_global` | `uInt` | Длина дополнительного поля центрального каталога в байтах. † |
-| `comment` | `const_char_ptr` | Необязательный комментарий, сохраняемый для этого члена архива. † |
+| `comment` | `const: @char` | Необязательный комментарий, сохраняемый для этого члена архива. † |
 | `method` | `int` | Метод сжатия: 0 сохраняет байты без изменения, Z_DEFLATED использует DEFLATE. † |
 | `level` | `int` | Уровень сжатия, передаваемый компрессору члена архива, включая Z_DEFAULT_COMPRESSION. † |
 
@@ -1829,7 +1829,7 @@ extern int ZEXPORT zipOpenNewFileInZip ( zipFile file , const char * filename , 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip`](../archive.lm2#L11535):**
+**Форма вызова [`zipOpenNewFileInZip`](../archive.lm2#L11533):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level)
@@ -1837,7 +1837,7 @@ archive\minizip\zipOpenNewFileInZip(input_file input_filename input_zipfi input_
 
 **Реализация C:** [zip.c:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1578)
 
-Источник: [zip.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L153)
+Источник: [zip.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-153) · [Адаптер LMX: archive.lm2:11510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11510)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1887,13 +1887,13 @@ MinizipEntry:
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `filename` | `const_char_ptr` | имя файла в zip (если будет использоваться NULL, '-'  без кавычек) |
-| `zipfi` | `@const_zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
-| `extrafield_local` | `const_void_ptr` | Байты дополнительного поля локального заголовка члена архива. † |
+| `filename` | `const: @char` | имя файла в zip (если будет использоваться NULL, '-'  без кавычек) |
+| `zipfi` | `const: @zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
+| `extrafield_local` | `const: @` | Байты дополнительного поля локального заголовка члена архива. † |
 | `size_extrafield_local` | `uInt` | Длина дополнительного поля локального заголовка в байтах. † |
-| `extrafield_global` | `const_void_ptr` | Байты дополнительного поля записи центрального каталога. † |
+| `extrafield_global` | `const: @` | Байты дополнительного поля записи центрального каталога. † |
 | `size_extrafield_global` | `uInt` | Длина дополнительного поля центрального каталога в байтах. † |
-| `comment` | `const_char_ptr` | Необязательный комментарий, сохраняемый для этого члена архива. † |
+| `comment` | `const: @char` | Необязательный комментарий, сохраняемый для этого члена архива. † |
 | `method` | `int` | Метод сжатия: 0 сохраняет байты без изменения, Z_DEFLATED использует DEFLATE. † |
 | `level` | `int` | Уровень сжатия, передаваемый компрессору члена архива, включая Z_DEFAULT_COMPRESSION. † |
 | `raw` | `int` | Ненулевое значение означает передачу уже сжатых байтов; исходный размер и CRC задаются при закрытии члена архива. † |
@@ -1906,7 +1906,7 @@ extern int ZEXPORT zipOpenNewFileInZip2 ( zipFile file , const char * filename ,
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip2`](../archive.lm2#L11430):**
+**Форма вызова [`zipOpenNewFileInZip2`](../archive.lm2#L11424):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw)
@@ -1923,7 +1923,7 @@ archive\minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input
 
 **Реализация C:** [zip.c:1542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1542)
 
-Источник: [zip.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L176) · [zip.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L198)
+Источник: [zip.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-176) · [Адаптер LMX: archive.lm2:11395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11395) · [zip.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-198) · [Адаптер LMX: archive.lm2:11395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11395)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1936,13 +1936,13 @@ archive\minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `filename` | `const_char_ptr` | Имя элемента внутри ZIP-архива. † |
-| `zipfi` | `@const_zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
-| `extrafield_local` | `const_void_ptr` | Байты дополнительного поля локального заголовка члена архива. † |
+| `filename` | `const: @char` | Имя элемента внутри ZIP-архива. † |
+| `zipfi` | `const: @zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
+| `extrafield_local` | `const: @` | Байты дополнительного поля локального заголовка члена архива. † |
 | `size_extrafield_local` | `uInt` | Длина дополнительного поля локального заголовка в байтах. † |
-| `extrafield_global` | `const_void_ptr` | Байты дополнительного поля записи центрального каталога. † |
+| `extrafield_global` | `const: @` | Байты дополнительного поля записи центрального каталога. † |
 | `size_extrafield_global` | `uInt` | Длина дополнительного поля центрального каталога в байтах. † |
-| `comment` | `const_char_ptr` | Необязательный комментарий, сохраняемый для этого члена архива. † |
+| `comment` | `const: @char` | Необязательный комментарий, сохраняемый для этого члена архива. † |
 | `method` | `int` | Метод сжатия: 0 сохраняет байты без изменения, Z_DEFLATED использует DEFLATE. † |
 | `level` | `int` | Уровень сжатия, передаваемый компрессору члена архива, включая Z_DEFAULT_COMPRESSION. † |
 | `raw` | `int` | Ненулевое значение означает передачу уже сжатых байтов; исходный размер и CRC задаются при закрытии члена архива. † |
@@ -1956,7 +1956,7 @@ extern int ZEXPORT zipOpenNewFileInZip2_64 ( zipFile file , const char * filenam
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip2_64`](../archive.lm2#L11396):**
+**Форма вызова [`zipOpenNewFileInZip2_64`](../archive.lm2#L11390):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip2_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_zip64)
@@ -1964,7 +1964,7 @@ archive\minizip\zipOpenNewFileInZip2_64(input_file input_filename input_zipfi in
 
 **Реализация C:** [zip.c:1554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1554)
 
-Источник: [zip.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L211)
+Источник: [zip.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-211) · [Адаптер LMX: archive.lm2:11362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11362)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -1979,20 +1979,20 @@ archive\minizip\zipOpenNewFileInZip2_64(input_file input_filename input_zipfi in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `filename` | `const_char_ptr` | Имя элемента внутри ZIP-архива. † |
-| `zipfi` | `@const_zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
-| `extrafield_local` | `const_void_ptr` | Байты дополнительного поля локального заголовка члена архива. † |
+| `filename` | `const: @char` | Имя элемента внутри ZIP-архива. † |
+| `zipfi` | `const: @zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
+| `extrafield_local` | `const: @` | Байты дополнительного поля локального заголовка члена архива. † |
 | `size_extrafield_local` | `uInt` | Длина дополнительного поля локального заголовка в байтах. † |
-| `extrafield_global` | `const_void_ptr` | Байты дополнительного поля записи центрального каталога. † |
+| `extrafield_global` | `const: @` | Байты дополнительного поля записи центрального каталога. † |
 | `size_extrafield_global` | `uInt` | Длина дополнительного поля центрального каталога в байтах. † |
-| `comment` | `const_char_ptr` | Необязательный комментарий, сохраняемый для этого члена архива. † |
+| `comment` | `const: @char` | Необязательный комментарий, сохраняемый для этого члена архива. † |
 | `method` | `int` | Метод сжатия: 0 сохраняет байты без изменения, Z_DEFLATED использует DEFLATE. † |
 | `level` | `int` | Уровень сжатия, передаваемый компрессору члена архива, включая Z_DEFAULT_COMPRESSION. † |
 | `raw` | `int` | Ненулевое значение означает передачу уже сжатых байтов; исходный размер и CRC задаются при закрытии члена архива. † |
 | `windowBits` | `int` | Настройка окна истории DEFLATE для deflateInit2; поток члена ZIP не содержит обрамления zlib. † |
 | `memLevel` | `int` | Уровень памяти компрессора, передаваемый deflateInit2. † |
 | `strategy` | `int` | Стратегия сжатия DEFLATE для deflateInit2. † |
-| `password` | `const_char_ptr` | Пароль для аутентификации или выработки ключа. † |
+| `password` | `const: @char` | Пароль для аутентификации или выработки ключа. † |
 | `crcForCrypting` | `uLong` | CRC-32 несжатого члена архива для формирования заголовка традиционного шифрования ZIP. † |
 
 **Тип результата LMX:** `int`.
@@ -2003,7 +2003,7 @@ extern int ZEXPORT zipOpenNewFileInZip3 ( zipFile file , const char * filename ,
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip3`](../archive.lm2#L11319):**
+**Форма вызова [`zipOpenNewFileInZip3`](../archive.lm2#L11311):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip3(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting)
@@ -2011,7 +2011,7 @@ archive\minizip\zipOpenNewFileInZip3(input_file input_filename input_zipfi input
 
 **Реализация C:** [zip.c:1514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1514)
 
-Источник: [zip.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L223) · [zip.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L227)
+Источник: [zip.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-223) · [Адаптер LMX: archive.lm2:11273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11273) · [zip.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-227) · [Адаптер LMX: archive.lm2:11273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11273)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -2024,20 +2024,20 @@ archive\minizip\zipOpenNewFileInZip3(input_file input_filename input_zipfi input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `filename` | `const_char_ptr` | Имя элемента внутри ZIP-архива. † |
-| `zipfi` | `@const_zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
-| `extrafield_local` | `const_void_ptr` | Байты дополнительного поля локального заголовка члена архива. † |
+| `filename` | `const: @char` | Имя элемента внутри ZIP-архива. † |
+| `zipfi` | `const: @zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
+| `extrafield_local` | `const: @` | Байты дополнительного поля локального заголовка члена архива. † |
 | `size_extrafield_local` | `uInt` | Длина дополнительного поля локального заголовка в байтах. † |
-| `extrafield_global` | `const_void_ptr` | Байты дополнительного поля записи центрального каталога. † |
+| `extrafield_global` | `const: @` | Байты дополнительного поля записи центрального каталога. † |
 | `size_extrafield_global` | `uInt` | Длина дополнительного поля центрального каталога в байтах. † |
-| `comment` | `const_char_ptr` | Необязательный комментарий, сохраняемый для этого члена архива. † |
+| `comment` | `const: @char` | Необязательный комментарий, сохраняемый для этого члена архива. † |
 | `method` | `int` | Метод сжатия: 0 сохраняет байты без изменения, Z_DEFLATED использует DEFLATE. † |
 | `level` | `int` | Уровень сжатия, передаваемый компрессору члена архива, включая Z_DEFAULT_COMPRESSION. † |
 | `raw` | `int` | Ненулевое значение означает передачу уже сжатых байтов; исходный размер и CRC задаются при закрытии члена архива. † |
 | `windowBits` | `int` | Настройка окна истории DEFLATE для deflateInit2; поток члена ZIP не содержит обрамления zlib. † |
 | `memLevel` | `int` | Уровень памяти компрессора, передаваемый deflateInit2. † |
 | `strategy` | `int` | Стратегия сжатия DEFLATE для deflateInit2. † |
-| `password` | `const_char_ptr` | Пароль для аутентификации или выработки ключа. † |
+| `password` | `const: @char` | Пароль для аутентификации или выработки ключа. † |
 | `crcForCrypting` | `uLong` | CRC-32 несжатого члена архива для формирования заголовка традиционного шифрования ZIP. † |
 | `zip64` | `int` | Запрашивает расширенное поле ZIP64 локального заголовка; обязательно при несжатом размере от 0xffffffff байтов. † |
 
@@ -2049,7 +2049,7 @@ extern int ZEXPORT zipOpenNewFileInZip3_64 ( zipFile file , const char * filenam
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip3_64`](../archive.lm2#L11577):**
+**Форма вызова [`zipOpenNewFileInZip3_64`](../archive.lm2#L11578):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip3_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_zip64)
@@ -2057,7 +2057,7 @@ archive\minizip\zipOpenNewFileInZip3_64(input_file input_filename input_zipfi in
 
 **Реализация C:** [zip.c:1528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1528)
 
-Источник: [zip.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L244)
+Источник: [zip.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-244) · [Адаптер LMX: archive.lm2:11538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11538)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -2072,20 +2072,20 @@ archive\minizip\zipOpenNewFileInZip3_64(input_file input_filename input_zipfi in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `filename` | `const_char_ptr` | Имя элемента внутри ZIP-архива. † |
-| `zipfi` | `@const_zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
-| `extrafield_local` | `const_void_ptr` | Байты дополнительного поля локального заголовка члена архива. † |
+| `filename` | `const: @char` | Имя элемента внутри ZIP-архива. † |
+| `zipfi` | `const: @zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
+| `extrafield_local` | `const: @` | Байты дополнительного поля локального заголовка члена архива. † |
 | `size_extrafield_local` | `uInt` | Длина дополнительного поля локального заголовка в байтах. † |
-| `extrafield_global` | `const_void_ptr` | Байты дополнительного поля записи центрального каталога. † |
+| `extrafield_global` | `const: @` | Байты дополнительного поля записи центрального каталога. † |
 | `size_extrafield_global` | `uInt` | Длина дополнительного поля центрального каталога в байтах. † |
-| `comment` | `const_char_ptr` | Необязательный комментарий, сохраняемый для этого члена архива. † |
+| `comment` | `const: @char` | Необязательный комментарий, сохраняемый для этого члена архива. † |
 | `method` | `int` | Метод сжатия: 0 сохраняет байты без изменения, Z_DEFLATED использует DEFLATE. † |
 | `level` | `int` | Уровень сжатия, передаваемый компрессору члена архива, включая Z_DEFAULT_COMPRESSION. † |
 | `raw` | `int` | Ненулевое значение означает передачу уже сжатых байтов; исходный размер и CRC задаются при закрытии члена архива. † |
 | `windowBits` | `int` | Настройка окна истории DEFLATE для deflateInit2; поток члена ZIP не содержит обрамления zlib. † |
 | `memLevel` | `int` | Уровень памяти компрессора, передаваемый deflateInit2. † |
 | `strategy` | `int` | Стратегия сжатия DEFLATE для deflateInit2. † |
-| `password` | `const_char_ptr` | пароль шифрования (NULL для отсутствия шифрования) |
+| `password` | `const: @char` | пароль шифрования (NULL для отсутствия шифрования) |
 | `crcForCrypting` | `uLong` | crc файла для сжатия (необходим для шифрования) |
 | `versionMadeBy` | `uLong` | Значение поля Version made by в центральном каталоге ZIP. † |
 | `flagBase` | `uLong` | Базовые флаги общего назначения ZIP, объединяемые с флагами сжатия и шифрования. † |
@@ -2098,7 +2098,7 @@ extern int ZEXPORT zipOpenNewFileInZip4 ( zipFile file , const char * filename ,
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip4`](../archive.lm2#L11364):**
+**Форма вызова [`zipOpenNewFileInZip4`](../archive.lm2#L11357):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip4(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase)
@@ -2106,7 +2106,7 @@ archive\minizip\zipOpenNewFileInZip4(input_file input_filename input_zipfi input
 
 **Реализация C:** [zip.c:1499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1499)
 
-Источник: [zip.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L262) · [zip.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L269)
+Источник: [zip.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-262) · [Адаптер LMX: archive.lm2:11316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11316) · [zip.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-269) · [Адаптер LMX: archive.lm2:11316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11316)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -2121,20 +2121,20 @@ archive\minizip\zipOpenNewFileInZip4(input_file input_filename input_zipfi input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `filename` | `const_char_ptr` | Имя элемента внутри ZIP-архива. † |
-| `zipfi` | `@const_zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
-| `extrafield_local` | `const_void_ptr` | Байты дополнительного поля локального заголовка члена архива. † |
+| `filename` | `const: @char` | Имя элемента внутри ZIP-архива. † |
+| `zipfi` | `const: @zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
+| `extrafield_local` | `const: @` | Байты дополнительного поля локального заголовка члена архива. † |
 | `size_extrafield_local` | `uInt` | Длина дополнительного поля локального заголовка в байтах. † |
-| `extrafield_global` | `const_void_ptr` | Байты дополнительного поля записи центрального каталога. † |
+| `extrafield_global` | `const: @` | Байты дополнительного поля записи центрального каталога. † |
 | `size_extrafield_global` | `uInt` | Длина дополнительного поля центрального каталога в байтах. † |
-| `comment` | `const_char_ptr` | Необязательный комментарий, сохраняемый для этого члена архива. † |
+| `comment` | `const: @char` | Необязательный комментарий, сохраняемый для этого члена архива. † |
 | `method` | `int` | Метод сжатия: 0 сохраняет байты без изменения, Z_DEFLATED использует DEFLATE. † |
 | `level` | `int` | Уровень сжатия, передаваемый компрессору члена архива, включая Z_DEFAULT_COMPRESSION. † |
 | `raw` | `int` | Ненулевое значение означает передачу уже сжатых байтов; исходный размер и CRC задаются при закрытии члена архива. † |
 | `windowBits` | `int` | Настройка окна истории DEFLATE для deflateInit2; поток члена ZIP не содержит обрамления zlib. † |
 | `memLevel` | `int` | Уровень памяти компрессора, передаваемый deflateInit2. † |
 | `strategy` | `int` | Стратегия сжатия DEFLATE для deflateInit2. † |
-| `password` | `const_char_ptr` | Пароль для аутентификации или выработки ключа. † |
+| `password` | `const: @char` | Пароль для аутентификации или выработки ключа. † |
 | `crcForCrypting` | `uLong` | CRC-32 несжатого члена архива для формирования заголовка традиционного шифрования ZIP. † |
 | `versionMadeBy` | `uLong` | Значение поля Version made by в центральном каталоге ZIP. † |
 | `flagBase` | `uLong` | Базовые флаги общего назначения ZIP, объединяемые с флагами сжатия и шифрования. † |
@@ -2148,7 +2148,7 @@ extern int ZEXPORT zipOpenNewFileInZip4_64 ( zipFile file , const char * filenam
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip4_64`](../archive.lm2#L11507):**
+**Форма вызова [`zipOpenNewFileInZip4_64`](../archive.lm2#L11505):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase input_zip64)
@@ -2163,7 +2163,7 @@ archive\minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi in
 
 **Реализация C:** [zip.c:1275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1275)
 
-Источник: [zip.c:1267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.c#L1267) · [zip.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L289)
+Источник: [zip.c:1267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1267) · [zip.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-289) · [Адаптер LMX: archive.lm2:11459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11459)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -2176,13 +2176,13 @@ archive\minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `filename` | `const_char_ptr` | Имя элемента внутри ZIP-архива. † |
-| `zipfi` | `@const_zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
-| `extrafield_local` | `const_void_ptr` | Байты дополнительного поля локального заголовка члена архива. † |
+| `filename` | `const: @char` | Имя элемента внутри ZIP-архива. † |
+| `zipfi` | `const: @zip_fileinfo` | Необязательные время изменения и внутренние/внешние атрибуты члена архива. † |
+| `extrafield_local` | `const: @` | Байты дополнительного поля локального заголовка члена архива. † |
 | `size_extrafield_local` | `uInt` | Длина дополнительного поля локального заголовка в байтах. † |
-| `extrafield_global` | `const_void_ptr` | Байты дополнительного поля записи центрального каталога. † |
+| `extrafield_global` | `const: @` | Байты дополнительного поля записи центрального каталога. † |
 | `size_extrafield_global` | `uInt` | Длина дополнительного поля центрального каталога в байтах. † |
-| `comment` | `const_char_ptr` | Необязательный комментарий, сохраняемый для этого члена архива. † |
+| `comment` | `const: @char` | Необязательный комментарий, сохраняемый для этого члена архива. † |
 | `method` | `int` | Метод сжатия: 0 сохраняет байты без изменения, Z_DEFLATED использует DEFLATE. † |
 | `level` | `int` | Уровень сжатия, передаваемый компрессору члена архива, включая Z_DEFAULT_COMPRESSION. † |
 | `zip64` | `int` | Запрашивает расширенное поле ZIP64 локального заголовка; обязательно при несжатом размере от 0xffffffff байтов. † |
@@ -2195,7 +2195,7 @@ extern int ZEXPORT zipOpenNewFileInZip64 ( zipFile file , const char * filename 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipOpenNewFileInZip64`](../archive.lm2#L11459):**
+**Форма вызова [`zipOpenNewFileInZip64`](../archive.lm2#L11454):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_zip64)
@@ -2203,7 +2203,7 @@ archive\minizip\zipOpenNewFileInZip64(input_file input_filename input_zipfi inpu
 
 **Реализация C:** [zip.c:1566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1566)
 
-Источник: [zip.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L164)
+Источник: [zip.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-164) · [Адаптер LMX: archive.lm2:11428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11428)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -2229,7 +2229,7 @@ extern int ZEXPORT zipRemoveExtraInfoBlock ( char * pData , int * dataLen , shor
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipRemoveExtraInfoBlock`](../archive.lm2#L10924):**
+**Форма вызова [`zipRemoveExtraInfoBlock`](../archive.lm2#L10903):**
 
 ```lm2
 archive\minizip\zipRemoveExtraInfoBlock(input_pData input_dataLen input_sHeader)
@@ -2237,7 +2237,7 @@ archive\minizip\zipRemoveExtraInfoBlock(input_pData input_dataLen input_sHeader)
 
 **Реализация C:** [zip.c:2177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-2177)
 
-Источник: [zip.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L349) · [zip.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L354)
+Источник: [zip.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-349) · [Адаптер LMX: archive.lm2:10893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10893) · [zip.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-354) · [Адаптер LMX: archive.lm2:10893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10893)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)
 
@@ -2252,7 +2252,7 @@ archive\minizip\zipRemoveExtraInfoBlock(input_pData input_dataLen input_sHeader)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `file` | `zipFile` | Дескриптор обрабатываемого ZIP-архива. † |
-| `buf` | `const_void_ptr` | Входные данные члена архива для записи; в режиме raw они уже сжаты. † |
+| `buf` | `const: @` | Входные данные члена архива для записи; в режиме raw они уже сжаты. † |
 | `len` | `uint` | Число входных байтов для записи в текущий член архива. † |
 
 **Тип результата LMX:** `int`.
@@ -2263,7 +2263,7 @@ extern int ZEXPORT zipWriteInFileInZip ( zipFile file , const void * buf , unsig
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`zipWriteInFileInZip`](../archive.lm2#L11593):**
+**Форма вызова [`zipWriteInFileInZip`](../archive.lm2#L11594):**
 
 ```lm2
 archive\minizip\zipWriteInFileInZip(input_file input_buf input_len)
@@ -2271,6 +2271,6 @@ archive\minizip\zipWriteInFileInZip(input_file input_buf input_len)
 
 **Реализация C:** [zip.c:1628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1628)
 
-Источник: [zip.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L308) · [zip.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/zip.h#L315)
+Источник: [zip.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-308) · [Адаптер LMX: archive.lm2:11583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11583) · [zip.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=ru#line-315) · [Адаптер LMX: archive.lm2:11583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-11583)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: ZIP](https://ru.wikipedia.org/wiki/ZIP) · [Репозиторий: minizip](https://github.com/madler/zlib)

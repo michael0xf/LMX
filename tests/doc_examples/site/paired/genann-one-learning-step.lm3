@@ -13,7 +13,7 @@ GenannOneLearningStep:
         network\weight[1] := 0.0
         [1]double: input [2.0]
         [1]double: desired [4.0]
-        const_double_ptr: prediction ml\genann_run(network @input[0])
+        @double: prediction ml\genann_run(network @input[0])
         double: before prediction[0]
         ml\genann_train(network @input[0] @desired[0] 0.1)
         prediction := ml\genann_run(network @input[0])

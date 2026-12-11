@@ -9,7 +9,7 @@
 
 ```lm2
 ColumnCount:
-    geo\shapelib\const_DBFHandle: dbf
+    const: geo\shapelib\DBFHandle: dbf
     return: int
     run:
         return: geo\shapelib\DBFGetFieldCount(dbf)
@@ -43,7 +43,7 @@ ColumnCount:
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `pszFieldName` | `const_char_ptr` | Имя поля базы данных для создания либо поиска. † |
+| `pszFieldName` | `const: @char` | Имя поля базы данных для создания либо поиска. † |
 | `eType` | `DBFFieldType` | Логический тип поля DBF, выбирающий текстовое, числовое, календарное либо логическое хранение. † |
 | `nWidth` | `int` | Ширина поля в байтах каждой записи DBF фиксированного размера. † |
 | `nDecimals` | `int` | Объявленное число десятичных знаков дробной части числового поля. † |
@@ -76,7 +76,7 @@ if (i < argc - 2 && strcmp(argv[i], "-s") == 0)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFAddField`](../geo.lm2#L4741):**
+**Форма вызова [`DBFAddField`](../geo.lm2#L4683):**
 
 ```lm2
 geo\shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth input_nDecimals)
@@ -84,9 +84,9 @@ geo\shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth 
 
 **Реализация C:** [dbfopen.c:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-786)
 
-Источник: [shapefil.h:505](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L505) · [dbfcreate.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfcreate.c#L48)
+Источник: [shapefil.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-505) · [Адаптер LMX: geo.lm2:4670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4670) · [dbfcreate.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfcreate.c&lang=ru#line-48)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFAddField](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L505)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:505 (shapelib: DBFAddField)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-505) · [Адаптер LMX: geo.lm2:4670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4670)
 
 
 <a id="method-capi_6311a53e49a54560"></a>
@@ -97,7 +97,7 @@ geo\shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `pszFieldName` | `const_char_ptr` | Имя поля базы данных для создания либо поиска. † |
+| `pszFieldName` | `const: @char` | Имя поля базы данных для создания либо поиска. † |
 | `chType` | `char` | Собственный однобуквенный код типа поля DBF. † |
 | `nWidth` | `int` | Ширина поля в байтах каждой записи DBF фиксированного размера. † |
 | `nDecimals` | `int` | Объявленное число десятичных знаков дробной части числового поля. † |
@@ -110,7 +110,7 @@ int SHPAPI_CALL DBFAddNativeFieldType ( DBFHandle hDBF , const char * pszFieldNa
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`DBFAddNativeFieldType`](../geo.lm2#L4759):**
+**Форма вызова [`DBFAddNativeFieldType`](../geo.lm2#L4701):**
 
 ```lm2
 geo\shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType input_nWidth input_nDecimals)
@@ -118,9 +118,9 @@ geo\shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType in
 
 **Реализация C:** [dbfopen.c:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-831)
 
-Источник: [shapefil.h:508](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L508)
+Источник: [shapefil.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-508) · [Адаптер LMX: geo.lm2:4688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4688)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFAddNativeFieldType](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L508)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:508 (shapelib: DBFAddNativeFieldType)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-508) · [Адаптер LMX: geo.lm2:4688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4688)
 
 
 <a id="method-capi_f2143ce33fd2ba06"></a>
@@ -132,7 +132,7 @@ geo\shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType in
 |---|---|---|
 | `psDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
-| `pszFieldName` | `const_char_ptr` | Имя поля базы данных для создания либо поиска. † |
+| `pszFieldName` | `const: @char` | Имя поля базы данных для создания либо поиска. † |
 | `chType` | `char` | Собственный однобуквенный код типа поля DBF. † |
 | `nWidth` | `int` | Ширина поля в байтах каждой записи DBF фиксированного размера. † |
 | `nDecimals` | `int` | Объявленное число десятичных знаков дробной части числового поля. † |
@@ -145,7 +145,7 @@ int SHPAPI_CALL DBFAlterFieldDefn ( DBFHandle psDBF , int iField , const char * 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`DBFAlterFieldDefn`](../geo.lm2#L4813):**
+**Форма вызова [`DBFAlterFieldDefn`](../geo.lm2#L4755):**
 
 ```lm2
 geo\shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input_chType input_nWidth input_nDecimals)
@@ -153,9 +153,9 @@ geo\shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input
 
 **Реализация C:** [dbfopen.c:2191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-2191)
 
-Источник: [shapefil.h:516](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L516)
+Источник: [shapefil.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-516) · [Адаптер LMX: geo.lm2:4740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4740)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFAlterFieldDefn](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L516)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:516 (shapelib: DBFAlterFieldDefn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-516) · [Адаптер LMX: geo.lm2:4740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4740)
 
 
 <a id="method-capi_118b2ecd01496d0c"></a>
@@ -165,8 +165,8 @@ geo\shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `pszFilename` | `const_char_ptr` | Путь файла атрибутов DBF для открытия либо создания. † |
+| `psDBF` | `const: DBFHandle` | Открытая таблица атрибутов DBF. † |
+| `pszFilename` | `const: @char` | Путь файла атрибутов DBF для открытия либо создания. † |
 
 **Тип результата LMX:** `DBFHandle`.
 
@@ -176,7 +176,7 @@ DBFHandle SHPAPI_CALL DBFCloneEmpty ( const DBFHandle psDBF , const char * pszFi
 
 **Нативный результат:** `DBFHandle`.
 
-**Форма вызова [`DBFCloneEmpty`](../geo.lm2#L5046):**
+**Форма вызова [`DBFCloneEmpty`](../geo.lm2#L4988):**
 
 ```lm2
 geo\shapelib\DBFCloneEmpty(input_psDBF input_pszFilename)
@@ -184,9 +184,9 @@ geo\shapelib\DBFCloneEmpty(input_psDBF input_pszFilename)
 
 **Реализация C:** [dbfopen.c:1747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1747)
 
-Источник: [shapefil.h:566](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L566)
+Источник: [shapefil.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-566) · [Адаптер LMX: geo.lm2:4981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4981)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFCloneEmpty](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L566)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:566 (shapelib: DBFCloneEmpty)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-566) · [Адаптер LMX: geo.lm2:4981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4981)
 
 
 <a id="method-capi_69b74a21db160888"></a>
@@ -224,7 +224,7 @@ char boolean;
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFClose`](../geo.lm2#L4476):**
+**Форма вызова [`DBFClose`](../geo.lm2#L4498):**
 
 ```lm2
 geo\shapelib\DBFClose(input_hDBF)
@@ -232,9 +232,9 @@ geo\shapelib\DBFClose(input_hDBF)
 
 **Реализация C:** [dbfopen.c:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-594)
 
-Источник: [shapefil.h:569](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L569) · [dbfadd.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L41)
+Источник: [shapefil.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-569) · [Адаптер LMX: geo.lm2:4494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4494) · [dbfadd.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-41)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFClose](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L569)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:569 (shapelib: DBFClose)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-569) · [Адаптер LMX: geo.lm2:4494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4494)
 
 
 <a id="method-capi_43432f4ea6b843f3"></a>
@@ -244,7 +244,7 @@ geo\shapelib\DBFClose(input_hDBF)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszDBFFile` | `const_char_ptr` | Путь файла атрибутов DBF для открытия либо создания. † |
+| `pszDBFFile` | `const: @char` | Путь файла атрибутов DBF для открытия либо создания. † |
 
 **Тип результата LMX:** `DBFHandle`.
 
@@ -274,7 +274,7 @@ if (hDBF == NULL)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFCreate`](../geo.lm2#L4711):**
+**Форма вызова [`DBFCreate`](../geo.lm2#L4653):**
 
 ```lm2
 geo\shapelib\DBFCreate(input_pszDBFFile)
@@ -282,9 +282,9 @@ geo\shapelib\DBFCreate(input_pszDBFFile)
 
 **Реализация C:** [dbfopen.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-643)
 
-Источник: [shapefil.h:496](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L496) · [dbfcreate.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfcreate.c#L33)
+Источник: [shapefil.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-496) · [Адаптер LMX: geo.lm2:4648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4648) · [dbfcreate.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfcreate.c&lang=ru#line-33)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFCreate](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L496)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:496 (shapelib: DBFCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-496) · [Адаптер LMX: geo.lm2:4648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4648)
 
 
 <a id="method-capi_1f800c34a0e6a274"></a>
@@ -294,8 +294,8 @@ geo\shapelib\DBFCreate(input_pszDBFFile)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszDBFFile` | `const_char_ptr` | Путь файла атрибутов DBF для открытия либо создания. † |
-| `pszCodePage` | `const_char_ptr` | Идентификатор кодовой страницы, задающий кодирование текста полей DBF. † |
+| `pszDBFFile` | `const: @char` | Путь файла атрибутов DBF для открытия либо создания. † |
+| `pszCodePage` | `const: @char` | Идентификатор кодовой страницы, задающий кодирование текста полей DBF. † |
 
 **Тип результата LMX:** `DBFHandle`.
 
@@ -305,7 +305,7 @@ DBFHandle SHPAPI_CALL DBFCreateEx ( const char * pszDBFFile , const char * pszCo
 
 **Нативный результат:** `DBFHandle`.
 
-**Форма вызова [`DBFCreateEx`](../geo.lm2#L4702):**
+**Форма вызова [`DBFCreateEx`](../geo.lm2#L4644):**
 
 ```lm2
 geo\shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
@@ -313,9 +313,9 @@ geo\shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
 
 **Реализация C:** [dbfopen.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-654)
 
-Источник: [shapefil.h:497](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L497)
+Источник: [shapefil.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-497) · [Адаптер LMX: geo.lm2:4637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4637)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFCreateEx](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L497)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:497 (shapelib: DBFCreateEx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-497) · [Адаптер LMX: geo.lm2:4637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4637)
 
 
 <a id="method-capi_bbbc9d39eeb277e8"></a>
@@ -325,9 +325,9 @@ geo\shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszDBFFile` | `const_char_ptr` | Путь файла атрибутов DBF для открытия либо создания. † |
-| `pszCodePage` | `const_char_ptr` | Идентификатор кодовой страницы, задающий кодирование текста полей DBF. † |
-| `psHooks` | `@const_SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
+| `pszDBFFile` | `const: @char` | Путь файла атрибутов DBF для открытия либо создания. † |
+| `pszCodePage` | `const: @char` | Идентификатор кодовой страницы, задающий кодирование текста полей DBF. † |
+| `psHooks` | `const: @SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
 
 **Тип результата LMX:** `DBFHandle`.
 
@@ -337,7 +337,7 @@ DBFHandle SHPAPI_CALL DBFCreateLL ( const char * pszDBFFile , const char * pszCo
 
 **Нативный результат:** `DBFHandle`.
 
-**Форма вызова [`DBFCreateLL`](../geo.lm2#L5157):**
+**Форма вызова [`DBFCreateLL`](../geo.lm2#L5101):**
 
 ```lm2
 geo\shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
@@ -345,9 +345,9 @@ geo\shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
 
 **Реализация C:** [dbfopen.c:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-670)
 
-Источник: [shapefil.h:499](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L499)
+Источник: [shapefil.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-499) · [Адаптер LMX: geo.lm2:5091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5091)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFCreateLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L499)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:499 (shapelib: DBFCreateLL)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-499) · [Адаптер LMX: geo.lm2:5091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5091)
 
 
 <a id="method-capi_e112e7e5653669c7"></a>
@@ -368,7 +368,7 @@ int SHPAPI_CALL DBFDeleteField ( DBFHandle hDBF , int iField )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`DBFDeleteField`](../geo.lm2#L4783):**
+**Форма вызова [`DBFDeleteField`](../geo.lm2#L4725):**
 
 ```lm2
 geo\shapelib\DBFDeleteField(input_hDBF input_iField)
@@ -376,9 +376,9 @@ geo\shapelib\DBFDeleteField(input_hDBF input_iField)
 
 **Реализация C:** [dbfopen.c:1917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1917)
 
-Источник: [shapefil.h:512](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L512)
+Источник: [shapefil.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-512) · [Адаптер LMX: geo.lm2:4718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4718)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFDeleteField](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L512)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:512 (shapelib: DBFDeleteField)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-512) · [Адаптер LMX: geo.lm2:4718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4718)
 
 
 <a id="method-capi_9ad92e988e9cfd97"></a>
@@ -388,7 +388,7 @@ geo\shapelib\DBFDeleteField(input_hDBF input_iField)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
+| `psDBF` | `const: DBFHandle` | Открытая таблица атрибутов DBF. † |
 
 ```c
 const char SHPAPI_CALL1 ( * ) DBFGetCodePage ( const DBFHandle psDBF )
@@ -400,9 +400,9 @@ const char SHPAPI_CALL1 ( * ) DBFGetCodePage ( const DBFHandle psDBF )
 
 **Реализация C:** [dbfopen.c:1904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1904)
 
-Источник: [shapefil.h:573](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L573)
+Источник: [shapefil.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-573) · [Описание LMX: geospatial_shapelib.lmx:58](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-58)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFGetCodePage](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L573)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:573 (shapelib: DBFGetCodePage)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-573) · [Описание LMX: geospatial_shapelib.lmx:58](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-58)
 
 
 <a id="method-capi_cf7b23ed3f7790a9"></a>
@@ -412,7 +412,7 @@ const char SHPAPI_CALL1 ( * ) DBFGetCodePage ( const DBFHandle psDBF )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
+| `psDBF` | `const: DBFHandle` | Открытая таблица атрибутов DBF. † |
 
 **Тип результата LMX:** `int`.
 
@@ -442,7 +442,7 @@ if (DBFGetFieldCount(hDBF) != argc - 2)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFGetFieldCount`](../geo.lm2#L4603):**
+**Форма вызова [`DBFGetFieldCount`](../geo.lm2#L4615):**
 
 ```lm2
 geo\shapelib\DBFGetFieldCount(input_psDBF)
@@ -450,9 +450,9 @@ geo\shapelib\DBFGetFieldCount(input_psDBF)
 
 **Реализация C:** [dbfopen.c:1304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1304)
 
-Источник: [shapefil.h:503](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L503) · [dbfadd.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L37)
+Источник: [shapefil.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-503) · [Адаптер LMX: geo.lm2:4610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4610) · [dbfadd.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-37)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFGetFieldCount](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L503)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:503 (shapelib: DBFGetFieldCount)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-503) · [Адаптер LMX: geo.lm2:4610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4610)
 
 
 <a id="method-capi_d524bfcb5be7ea8c"></a>
@@ -462,8 +462,8 @@ geo\shapelib\DBFGetFieldCount(input_psDBF)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `pszFieldName` | `const_char_ptr` | Имя поля базы данных для создания либо поиска. † |
+| `psDBF` | `const: DBFHandle` | Открытая таблица атрибутов DBF. † |
+| `pszFieldName` | `const: @char` | Имя поля базы данных для создания либо поиска. † |
 
 **Тип результата LMX:** `int`.
 
@@ -473,7 +473,7 @@ int SHPAPI_CALL DBFGetFieldIndex ( const DBFHandle psDBF , const char * pszField
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`DBFGetFieldIndex`](../geo.lm2#L5035):**
+**Форма вызова [`DBFGetFieldIndex`](../geo.lm2#L4977):**
 
 ```lm2
 geo\shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
@@ -481,9 +481,9 @@ geo\shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
 
 **Реализация C:** [dbfopen.c:1824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1824)
 
-Источник: [shapefil.h:524](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L524)
+Источник: [shapefil.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-524) · [Адаптер LMX: geo.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4970)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFGetFieldIndex](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L524)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:524 (shapelib: DBFGetFieldIndex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-524) · [Адаптер LMX: geo.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4970)
 
 
 <a id="method-capi_dd4e9e59dd08320b"></a>
@@ -493,7 +493,7 @@ geo\shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
+| `psDBF` | `const: DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
 | `pszFieldName` | `@char` | Буфер для имени выбранного поля. † |
 | `pnWidth` | `@int` | Принимает фиксированную ширину выбранного поля в байтах. † |
@@ -527,7 +527,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFGetFieldInfo`](../geo.lm2#L5101):**
+**Форма вызова [`DBFGetFieldInfo`](../geo.lm2#L5043):**
 
 ```lm2
 geo\shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_pnWidth input_pnDecimals)
@@ -535,9 +535,9 @@ geo\shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_p
 
 **Реализация C:** [dbfopen.c:1328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1328)
 
-Источник: [shapefil.h:520](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L520) · [dbfadd.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L55)
+Источник: [shapefil.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-520) · [Адаптер LMX: geo.lm2:5030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5030) · [dbfadd.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-55)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFGetFieldInfo](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L520)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:520 (shapelib: DBFGetFieldInfo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-520) · [Адаптер LMX: geo.lm2:5030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5030)
 
 
 <a id="method-capi_7dd94e292b6d6e8d"></a>
@@ -547,7 +547,7 @@ geo\shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
+| `hDBF` | `const: DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
 
 **Тип результата LMX:** `char`.
@@ -578,7 +578,7 @@ if (bHeader)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFGetNativeFieldType`](../geo.lm2#L5058):**
+**Форма вызова [`DBFGetNativeFieldType`](../geo.lm2#L5000):**
 
 ```lm2
 geo\shapelib\DBFGetNativeFieldType(input_hDBF input_iField)
@@ -586,9 +586,9 @@ geo\shapelib\DBFGetNativeFieldType(input_hDBF input_iField)
 
 **Реализация C:** [dbfopen.c:1808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1808)
 
-Источник: [shapefil.h:571](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L571) · [dbfdump.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L87)
+Источник: [shapefil.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-571) · [Адаптер LMX: geo.lm2:4993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4993) · [dbfdump.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=ru#line-87)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFGetNativeFieldType](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L571)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:571 (shapelib: DBFGetNativeFieldType)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-571) · [Адаптер LMX: geo.lm2:4993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4993)
 
 
 <a id="method-capi_f8c7fffdff3fb2f1"></a>
@@ -598,7 +598,7 @@ geo\shapelib\DBFGetNativeFieldType(input_hDBF input_iField)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
+| `psDBF` | `const: DBFHandle` | Открытая таблица атрибутов DBF. † |
 
 **Тип результата LMX:** `int`.
 
@@ -628,7 +628,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFGetRecordCount`](../geo.lm2#L4608):**
+**Форма вызова [`DBFGetRecordCount`](../geo.lm2#L4620):**
 
 ```lm2
 geo\shapelib\DBFGetRecordCount(input_psDBF)
@@ -648,9 +648,9 @@ int: atLeast16 measured >= 16
 
 **Реализация C:** [dbfopen.c:1315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1315)
 
-Источник: [shapefil.h:504](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L504) · [dbfadd.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L45)
+Источник: [shapefil.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-504) · [Адаптер LMX: geo.lm2:4610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4610) · [dbfadd.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-45)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFGetRecordCount](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L504)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:504 (shapelib: DBFGetRecordCount)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-504) · [Адаптер LMX: geo.lm2:4610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4610)
 
 
 <a id="method-capi_1cd9ebcaca83029b"></a>
@@ -660,7 +660,7 @@ int: atLeast16 measured >= 16
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
+| `hDBF` | `const: DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iShape` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
 | `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
 
@@ -692,7 +692,7 @@ if (!bRaw)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFIsAttributeNULL`](../geo.lm2#L5083):**
+**Форма вызова [`DBFIsAttributeNULL`](../geo.lm2#L5025):**
 
 ```lm2
 geo\shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
@@ -700,9 +700,9 @@ geo\shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
 
 **Реализация C:** [dbfopen.c:1286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1286)
 
-Источник: [shapefil.h:537](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L537) · [dbfdump.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L160)
+Источник: [shapefil.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-537) · [Адаптер LMX: geo.lm2:5016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5016) · [dbfdump.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=ru#line-160)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFIsAttributeNULL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L537)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:537 (shapelib: DBFIsAttributeNULL)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-537) · [Адаптер LMX: geo.lm2:5016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5016)
 
 
 <a id="method-capi_19f0b0ac9cd76dc8"></a>
@@ -712,7 +712,7 @@ geo\shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `psDBF` | `const_DBFHandle` | Открытая таблица атрибутов DBF. † |
+| `psDBF` | `const: DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iShape` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
 
 **Тип результата LMX:** `int`.
@@ -743,7 +743,7 @@ free(panWidth);
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFIsRecordDeleted`](../geo.lm2#L5069):**
+**Форма вызова [`DBFIsRecordDeleted`](../geo.lm2#L5011):**
 
 ```lm2
 geo\shapelib\DBFIsRecordDeleted(input_psDBF input_iShape)
@@ -751,9 +751,9 @@ geo\shapelib\DBFIsRecordDeleted(input_psDBF input_iShape)
 
 **Реализация C:** [dbfopen.c:1845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1845)
 
-Источник: [shapefil.h:562](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L562) · [dbfdump.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L230)
+Источник: [shapefil.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-562) · [Адаптер LMX: geo.lm2:5004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5004) · [dbfdump.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=ru#line-230)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFIsRecordDeleted](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L562)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:562 (shapelib: DBFIsRecordDeleted)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-562) · [Адаптер LMX: geo.lm2:5004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5004)
 
 
 <a id="method-capi_2ed6d5cb1774045e"></a>
@@ -775,7 +775,7 @@ int SHPAPI_CALL DBFMarkRecordDeleted ( DBFHandle psDBF , int iShape , int bIsDel
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`DBFMarkRecordDeleted`](../geo.lm2#L4887):**
+**Форма вызова [`DBFMarkRecordDeleted`](../geo.lm2#L4829):**
 
 ```lm2
 geo\shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
@@ -783,9 +783,9 @@ geo\shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
 
 **Реализация C:** [dbfopen.c:1869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1869)
 
-Источник: [shapefil.h:563](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L563)
+Источник: [shapefil.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-563) · [Адаптер LMX: geo.lm2:4820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4820)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFMarkRecordDeleted](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L563)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:563 (shapelib: DBFMarkRecordDeleted)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-563) · [Адаптер LMX: geo.lm2:4820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4820)
 
 
 <a id="method-capi_5bac70c4629dca64"></a>
@@ -797,8 +797,8 @@ geo\shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszDBFFile` | `const_char_ptr` | Путь файла атрибутов DBF для открытия либо создания. † |
-| `pszAccess` | `const_char_ptr` | Режим файлового доступа для чтения либо изменения набора данных. † |
+| `pszDBFFile` | `const: @char` | Путь файла атрибутов DBF для открытия либо создания. † |
+| `pszAccess` | `const: @char` | Режим файлового доступа для чтения либо изменения набора данных. † |
 
 **Тип результата LMX:** `DBFHandle`.
 
@@ -828,7 +828,7 @@ if (hDBF == NULL)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFOpen`](../geo.lm2#L4691):**
+**Форма вызова [`DBFOpen`](../geo.lm2#L4633):**
 
 ```lm2
 geo\shapelib\DBFOpen(input_pszDBFFile input_pszAccess)
@@ -836,9 +836,9 @@ geo\shapelib\DBFOpen(input_pszDBFFile input_pszAccess)
 
 **Реализация C:** [dbfopen.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-304)
 
-Источник: [shapefil.h:488](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L488) · [shapefil.h:491](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L491) · [dbfadd.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L29)
+Источник: [shapefil.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-488) · [Адаптер LMX: geo.lm2:4625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4625) · [shapefil.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-491) · [Адаптер LMX: geo.lm2:4625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4625) · [dbfadd.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-29)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFOpen](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L491)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:491 (shapelib: DBFOpen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-491) · [Адаптер LMX: geo.lm2:4625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4625)
 
 
 <a id="method-capi_ed7a8a5e03b1f371"></a>
@@ -848,9 +848,9 @@ geo\shapelib\DBFOpen(input_pszDBFFile input_pszAccess)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszDBFFile` | `const_char_ptr` | Путь файла атрибутов DBF для открытия либо создания. † |
-| `pszAccess` | `const_char_ptr` | Режим файлового доступа для чтения либо изменения набора данных. † |
-| `psHooks` | `@const_SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
+| `pszDBFFile` | `const: @char` | Путь файла атрибутов DBF для открытия либо создания. † |
+| `pszAccess` | `const: @char` | Режим файлового доступа для чтения либо изменения набора данных. † |
+| `psHooks` | `const: @SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
 
 **Тип результата LMX:** `DBFHandle`.
 
@@ -860,7 +860,7 @@ DBFHandle SHPAPI_CALL DBFOpenLL ( const char * pszDBFFile , const char * pszAcce
 
 **Нативный результат:** `DBFHandle`.
 
-**Форма вызова [`DBFOpenLL`](../geo.lm2#L5144):**
+**Форма вызова [`DBFOpenLL`](../geo.lm2#L5087):**
 
 ```lm2
 geo\shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
@@ -868,9 +868,9 @@ geo\shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
 
 **Реализация C:** [dbfopen.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-337)
 
-Источник: [shapefil.h:493](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L493)
+Источник: [shapefil.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-493) · [Адаптер LMX: geo.lm2:5077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5077)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFOpenLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L493)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:493 (shapelib: DBFOpenLL)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-493) · [Адаптер LMX: geo.lm2:5077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5077)
 
 
 <a id="method-capi_bfa5338d8e437c00"></a>
@@ -892,7 +892,7 @@ SHPDate SHPAPI_CALL DBFReadDateAttribute ( DBFHandle hDBF , int iShape , int iFi
 
 **Нативный результат:** `SHPDate`.
 
-**Форма вызова [`DBFReadDateAttribute`](../geo.lm2#L4841):**
+**Форма вызова [`DBFReadDateAttribute`](../geo.lm2#L4783):**
 
 ```lm2
 geo\shapelib\DBFReadDateAttribute(input_hDBF input_iShape input_iField)
@@ -900,9 +900,9 @@ geo\shapelib\DBFReadDateAttribute(input_hDBF input_iShape input_iField)
 
 **Реализация C:** [dbfopen.c:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1195)
 
-Источник: [shapefil.h:535](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L535)
+Источник: [shapefil.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-535) · [Адаптер LMX: geo.lm2:4774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4774)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFReadDateAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L535)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:535 (shapelib: DBFReadDateAttribute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-535) · [Адаптер LMX: geo.lm2:4774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4774)
 
 
 <a id="method-capi_3510e59544563123"></a>
@@ -944,7 +944,7 @@ case FTLogical:
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFReadDoubleAttribute`](../geo.lm2#L4854):**
+**Форма вызова [`DBFReadDoubleAttribute`](../geo.lm2#L4796):**
 
 ```lm2
 geo\shapelib\DBFReadDoubleAttribute(input_hDBF input_iShape input_iField)
@@ -952,9 +952,9 @@ geo\shapelib\DBFReadDoubleAttribute(input_hDBF input_iShape input_iField)
 
 **Реализация C:** [dbfopen.c:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1151)
 
-Источник: [shapefil.h:529](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L529) · [dbfdump.c:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L189)
+Источник: [shapefil.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-529) · [Адаптер LMX: geo.lm2:4787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4787) · [dbfdump.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=ru#line-189)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFReadDoubleAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L529)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:529 (shapelib: DBFReadDoubleAttribute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-529) · [Адаптер LMX: geo.lm2:4787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4787)
 
 
 <a id="method-capi_716cc2a20e8c852a"></a>
@@ -996,7 +996,7 @@ case FTDouble:
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFReadIntegerAttribute`](../geo.lm2#L4867):**
+**Форма вызова [`DBFReadIntegerAttribute`](../geo.lm2#L4809):**
 
 ```lm2
 geo\shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
@@ -1004,9 +1004,9 @@ geo\shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
 
 **Реализация C:** [dbfopen.c:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1133)
 
-Источник: [shapefil.h:527](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L527) · [dbfdump.c:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L183)
+Источник: [shapefil.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-527) · [Адаптер LMX: geo.lm2:4800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4800) · [dbfdump.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=ru#line-183)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFReadIntegerAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L527)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:527 (shapelib: DBFReadIntegerAttribute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-527) · [Адаптер LMX: geo.lm2:4800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4800)
 
 
 <a id="method-capi_e6eb346035c2fa30"></a>
@@ -1050,9 +1050,9 @@ const char SHPAPI_CALL1 ( * ) DBFReadLogicalAttribute ( DBFHandle hDBF , int iSh
 
 **Реализация C:** [dbfopen.c:1183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1183)
 
-Источник: [shapefil.h:534](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L534) · [dbfdump.c:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L195)
+Источник: [shapefil.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-534) · [Описание LMX: geospatial_shapelib.lmx:72](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-72) · [dbfdump.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=ru#line-195)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFReadLogicalAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L534)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:534 (shapelib: DBFReadLogicalAttribute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-534) · [Описание LMX: geospatial_shapelib.lmx:72](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-72)
 
 
 <a id="method-capi_bbb4707e8936138d"></a>
@@ -1096,9 +1096,9 @@ const char SHPAPI_CALL1 ( * ) DBFReadStringAttribute ( DBFHandle hDBF , int iSha
 
 **Реализация C:** [dbfopen.c:1170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1170)
 
-Источник: [shapefil.h:532](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L532) · [dbfdump.c:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfdump.c#L177)
+Источник: [shapefil.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-532) · [Описание LMX: geospatial_shapelib.lmx:73](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-73) · [dbfdump.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfdump.c&lang=ru#line-177)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFReadStringAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L532)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:532 (shapelib: DBFReadStringAttribute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-532) · [Описание LMX: geospatial_shapelib.lmx:73](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-73)
 
 
 <a id="method-capi_a6f5a02774453f3e"></a>
@@ -1121,9 +1121,9 @@ const char SHPAPI_CALL1 ( * ) DBFReadTuple ( DBFHandle psDBF , int hEntity )
 
 **Реализация C:** [dbfopen.c:1729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1729)
 
-Источник: [shapefil.h:558](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L558)
+Источник: [shapefil.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-558) · [Описание LMX: geospatial_shapelib.lmx:74](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-74)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFReadTuple](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L558)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:558 (shapelib: DBFReadTuple)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-558) · [Описание LMX: geospatial_shapelib.lmx:74](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-74)
 
 
 <a id="method-capi_0abc0284029bac60"></a>
@@ -1134,7 +1134,7 @@ const char SHPAPI_CALL1 ( * ) DBFReadTuple ( DBFHandle psDBF , int hEntity )
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `psDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
-| `panMap` | `const_int_ptr` | Массив новых позиций с прежним индексом поля, помещаемого в каждую позицию. † |
+| `panMap` | `const: @int` | Массив новых позиций с прежним индексом поля, помещаемого в каждую позицию. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1144,7 +1144,7 @@ int SHPAPI_CALL DBFReorderFields ( DBFHandle psDBF , const int * panMap )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`DBFReorderFields`](../geo.lm2#L4771):**
+**Форма вызова [`DBFReorderFields`](../geo.lm2#L4713):**
 
 ```lm2
 geo\shapelib\DBFReorderFields(input_psDBF input_panMap)
@@ -1152,9 +1152,9 @@ geo\shapelib\DBFReorderFields(input_psDBF input_panMap)
 
 **Реализация C:** [dbfopen.c:2045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-2045)
 
-Источник: [shapefil.h:514](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L514)
+Источник: [shapefil.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-514) · [Адаптер LMX: geo.lm2:4706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4706)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFReorderFields](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L514)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:514 (shapelib: DBFReorderFields)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-514) · [Адаптер LMX: geo.lm2:4706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4706)
 
 
 <a id="method-capi_1f93d707183c4eb5"></a>
@@ -1175,7 +1175,7 @@ void SHPAPI_CALL DBFSetLastModifiedDate ( DBFHandle psDBF , int nYYSince1900 , i
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`DBFSetLastModifiedDate`](../geo.lm2#L4981):**
+**Форма вызова [`DBFSetLastModifiedDate`](../geo.lm2#L4923):**
 
 ```lm2
 geo\shapelib\DBFSetLastModifiedDate(input_psDBF input_nYYSince1900 input_nMM input_nDD)
@@ -1183,9 +1183,9 @@ geo\shapelib\DBFSetLastModifiedDate(input_psDBF input_nYYSince1900 input_nMM inp
 
 **Реализация C:** [dbfopen.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-290)
 
-Источник: [shapefil.h:575](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L575)
+Источник: [shapefil.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-575) · [Адаптер LMX: geo.lm2:4913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4913)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFSetLastModifiedDate](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L575)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:575 (shapelib: DBFSetLastModifiedDate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-575) · [Адаптер LMX: geo.lm2:4913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4913)
 
 
 <a id="method-capi_623f678b414e0653"></a>
@@ -1204,7 +1204,7 @@ void SHPAPI_CALL DBFSetWriteEndOfFileChar ( DBFHandle psDBF , int bWriteFlag )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`DBFSetWriteEndOfFileChar`](../geo.lm2#L4793):**
+**Форма вызова [`DBFSetWriteEndOfFileChar`](../geo.lm2#L4735):**
 
 ```lm2
 geo\shapelib\DBFSetWriteEndOfFileChar(input_psDBF input_bWriteFlag)
@@ -1212,9 +1212,9 @@ geo\shapelib\DBFSetWriteEndOfFileChar(input_psDBF input_bWriteFlag)
 
 **Реализация C:** [dbfopen.c:2464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-2464)
 
-Источник: [shapefil.h:578](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L578)
+Источник: [shapefil.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-578) · [Адаптер LMX: geo.lm2:4729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4729)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFSetWriteEndOfFileChar](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L578)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:578 (shapelib: DBFSetWriteEndOfFileChar)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-578) · [Адаптер LMX: geo.lm2:4729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4729)
 
 
 <a id="method-capi_3c5a2d8e9b7ed53a"></a>
@@ -1232,7 +1232,7 @@ void SHPAPI_CALL DBFUpdateHeader ( DBFHandle hDBF )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`DBFUpdateHeader`](../geo.lm2#L4481):**
+**Форма вызова [`DBFUpdateHeader`](../geo.lm2#L4503):**
 
 ```lm2
 geo\shapelib\DBFUpdateHeader(input_hDBF)
@@ -1240,9 +1240,9 @@ geo\shapelib\DBFUpdateHeader(input_hDBF)
 
 **Реализация C:** [dbfopen.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-256)
 
-Источник: [shapefil.h:570](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L570)
+Источник: [shapefil.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-570) · [Адаптер LMX: geo.lm2:4494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4494)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFUpdateHeader](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L570)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:570 (shapelib: DBFUpdateHeader)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-570) · [Адаптер LMX: geo.lm2:4494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4494)
 
 
 <a id="method-capi_5972e37d939055b3"></a>
@@ -1255,7 +1255,7 @@ geo\shapelib\DBFUpdateHeader(input_hDBF)
 | `psDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `hEntity` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
 | `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
-| `pValue` | `const_void_ptr` | Заранее форматированные байты поля для прямого копирования в запись фиксированного размера. † |
+| `pValue` | `const: @` | Заранее форматированные байты поля для прямого копирования в запись фиксированного размера. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1265,7 +1265,7 @@ int SHPAPI_CALL DBFWriteAttributeDirectly ( DBFHandle psDBF , int hEntity , int 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`DBFWriteAttributeDirectly`](../geo.lm2#L4935):**
+**Форма вызова [`DBFWriteAttributeDirectly`](../geo.lm2#L4877):**
 
 ```lm2
 geo\shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField input_pValue)
@@ -1273,9 +1273,9 @@ geo\shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField in
 
 **Реализация C:** [dbfopen.c:1516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1516)
 
-Источник: [shapefil.h:556](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L556)
+Источник: [shapefil.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-556) · [Адаптер LMX: geo.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4866)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFWriteAttributeDirectly](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L556)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:556 (shapelib: DBFWriteAttributeDirectly)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-556) · [Адаптер LMX: geo.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4866)
 
 
 <a id="method-capi_b580c8c6eb4a9194"></a>
@@ -1288,7 +1288,7 @@ geo\shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField in
 | `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iShape` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
 | `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
-| `dateFieldValue` | `@const_SHPDate` | Компоненты даты для кодирования в выбранное поле DBF. † |
+| `dateFieldValue` | `const: @SHPDate` | Компоненты даты для кодирования в выбранное поле DBF. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1318,7 +1318,7 @@ else if (DBFGetFieldInfo(hDBF, i, NULL, NULL, NULL) == FTLogical)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFWriteDateAttribute`](../geo.lm2#L4997):**
+**Форма вызова [`DBFWriteDateAttribute`](../geo.lm2#L4939):**
 
 ```lm2
 geo\shapelib\DBFWriteDateAttribute(input_hDBF input_iShape input_iField input_dateFieldValue)
@@ -1326,9 +1326,9 @@ geo\shapelib\DBFWriteDateAttribute(input_hDBF input_iShape input_iField input_da
 
 **Реализация C:** [dbfopen.c:1653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1653)
 
-Источник: [shapefil.h:553](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L553) · [dbfadd.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L62)
+Источник: [shapefil.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-553) · [Адаптер LMX: geo.lm2:4928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4928) · [dbfadd.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-62)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFWriteDateAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L553)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:553 (shapelib: DBFWriteDateAttribute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-553) · [Адаптер LMX: geo.lm2:4928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4928)
 
 
 <a id="method-capi_e5c0acacfee7701e"></a>
@@ -1370,7 +1370,7 @@ int SHPAPI_CALL DBFWriteDoubleAttribute ( DBFHandle hDBF , int iShape , int iFie
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFWriteDoubleAttribute`](../geo.lm2#L4951):**
+**Форма вызова [`DBFWriteDoubleAttribute`](../geo.lm2#L4893):**
 
 ```lm2
 geo\shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_dFieldValue)
@@ -1378,9 +1378,9 @@ geo\shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_
 
 **Реализация C:** [dbfopen.c:1586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1586)
 
-Источник: [shapefil.h:542](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L542) · [dbfadd.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L74)
+Источник: [shapefil.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-542) · [Адаптер LMX: geo.lm2:4882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4882) · [dbfadd.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-74)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFWriteDoubleAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L542)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:542 (shapelib: DBFWriteDoubleAttribute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-542) · [Адаптер LMX: geo.lm2:4882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4882)
 
 <a id="scenario-more_science_attribute_table_roundtrip"></a>
 **Запись таблицы атрибутов Shapefile**
@@ -1434,7 +1434,7 @@ int SHPAPI_CALL DBFWriteIntegerAttribute ( DBFHandle hDBF , int iShape , int iFi
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`DBFWriteIntegerAttribute`](../geo.lm2#L4967):**
+**Форма вызова [`DBFWriteIntegerAttribute`](../geo.lm2#L4909):**
 
 ```lm2
 geo\shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input_nFieldValue)
@@ -1442,9 +1442,9 @@ geo\shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input
 
 **Реализация C:** [dbfopen.c:1599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1599)
 
-Источник: [shapefil.h:540](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L540)
+Источник: [shapefil.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-540) · [Адаптер LMX: geo.lm2:4898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4898)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFWriteIntegerAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L540)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:540 (shapelib: DBFWriteIntegerAttribute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-540) · [Адаптер LMX: geo.lm2:4898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4898)
 
 
 <a id="method-capi_a1fb3a21a8baaaf0"></a>
@@ -1457,7 +1457,7 @@ geo\shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input
 | `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iShape` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
 | `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
-| `lFieldValue` | `const_char` | Символ логического значения DBF для записи в выбранное поле. † |
+| `lFieldValue` | `const: char` | Символ логического значения DBF для записи в выбранное поле. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1487,7 +1487,7 @@ int SHPAPI_CALL DBFWriteLogicalAttribute ( DBFHandle hDBF , int iShape , int iFi
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFWriteLogicalAttribute`](../geo.lm2#L4903):**
+**Форма вызова [`DBFWriteLogicalAttribute`](../geo.lm2#L4845):**
 
 ```lm2
 geo\shapelib\DBFWriteLogicalAttribute(input_hDBF input_iShape input_iField input_lFieldValue)
@@ -1495,9 +1495,9 @@ geo\shapelib\DBFWriteLogicalAttribute(input_hDBF input_iShape input_iField input
 
 **Реализация C:** [dbfopen.c:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1639)
 
-Источник: [shapefil.h:550](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L550) · [dbfadd.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L69)
+Источник: [shapefil.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-550) · [Адаптер LMX: geo.lm2:4834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4834) · [dbfadd.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-69)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFWriteLogicalAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L550)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:550 (shapelib: DBFWriteLogicalAttribute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-550) · [Адаптер LMX: geo.lm2:4834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4834)
 
 
 <a id="method-capi_e04316de78b858f3"></a>
@@ -1539,7 +1539,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFWriteNULLAttribute`](../geo.lm2#L4874):**
+**Форма вызова [`DBFWriteNULLAttribute`](../geo.lm2#L4816):**
 
 ```lm2
 geo\shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
@@ -1547,9 +1547,9 @@ geo\shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
 
 **Реализация C:** [dbfopen.c:1628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1628)
 
-Источник: [shapefil.h:547](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L547) · [dbfadd.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L54)
+Источник: [shapefil.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-547) · [Адаптер LMX: geo.lm2:4800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4800) · [dbfadd.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-54)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFWriteNULLAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L547)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:547 (shapelib: DBFWriteNULLAttribute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-547) · [Адаптер LMX: geo.lm2:4800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4800)
 
 
 <a id="method-capi_3a6e4069fc0c46fe"></a>
@@ -1562,7 +1562,7 @@ geo\shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
 | `hDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `iShape` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
 | `iField` | `int` | Индекс столбца базы данных, начиная с нуля. † |
-| `pszFieldValue` | `const_char_ptr` | Текстовое значение для записи в выбранное поле базы данных. † |
+| `pszFieldValue` | `const: @char` | Текстовое значение для записи в выбранное поле базы данных. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1592,7 +1592,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`DBFWriteStringAttribute`](../geo.lm2#L4919):**
+**Форма вызова [`DBFWriteStringAttribute`](../geo.lm2#L4861):**
 
 ```lm2
 geo\shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_pszFieldValue)
@@ -1600,9 +1600,9 @@ geo\shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_
 
 **Реализация C:** [dbfopen.c:1614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1614)
 
-Источник: [shapefil.h:544](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L544) · [dbfadd.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/dbfadd.c#L56)
+Источник: [shapefil.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-544) · [Адаптер LMX: geo.lm2:4850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4850) · [dbfadd.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fdbfadd.c&lang=ru#line-56)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFWriteStringAttribute](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L544)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:544 (shapelib: DBFWriteStringAttribute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-544) · [Адаптер LMX: geo.lm2:4850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4850)
 
 
 <a id="method-capi_5b96a251d6b58187"></a>
@@ -1614,7 +1614,7 @@ geo\shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_
 |---|---|---|
 | `psDBF` | `DBFHandle` | Открытая таблица атрибутов DBF. † |
 | `hEntity` | `int` | Индекс строки либо записи фигуры в таблице атрибутов, начиная с нуля. † |
-| `pRawTuple` | `const_void_ptr` | Полные исходные байты записи DBF фиксированного размера для записи. † |
+| `pRawTuple` | `const: @` | Полные исходные байты записи DBF фиксированного размера для записи. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1624,7 +1624,7 @@ int SHPAPI_CALL DBFWriteTuple ( DBFHandle psDBF , int hEntity , const void * pRa
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`DBFWriteTuple`](../geo.lm2#L4827):**
+**Форма вызова [`DBFWriteTuple`](../geo.lm2#L4769):**
 
 ```lm2
 geo\shapelib\DBFWriteTuple(input_psDBF input_hEntity input_pRawTuple)
@@ -1632,9 +1632,9 @@ geo\shapelib\DBFWriteTuple(input_psDBF input_hEntity input_pRawTuple)
 
 **Реализация C:** [dbfopen.c:1677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1677)
 
-Источник: [shapefil.h:559](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L559)
+Источник: [shapefil.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-559) · [Адаптер LMX: geo.lm2:4760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4760)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: DBFWriteTuple](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L559)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:559 (shapelib: DBFWriteTuple)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-559) · [Адаптер LMX: geo.lm2:4760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4760)
 
 
 <a id="method-capi_47bba231084448d8"></a>
@@ -1652,7 +1652,7 @@ void SHPAPI_CALL SASetupDefaultHooks ( SAHooks * psHooks )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`SASetupDefaultHooks`](../geo.lm2#L5313):**
+**Форма вызова [`SASetupDefaultHooks`](../geo.lm2#L5264):**
 
 ```lm2
 geo\shapelib\SASetupDefaultHooks(input_psHooks)
@@ -1660,9 +1660,9 @@ geo\shapelib\SASetupDefaultHooks(input_psHooks)
 
 **Реализация C:** [safileio.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsafileio.c&lang=ru#line-91)
 
-Источник: [shapefil.h:154](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L154)
+Источник: [shapefil.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-154) · [Адаптер LMX: geo.lm2:5260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5260)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SASetupDefaultHooks](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L154)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:154 (shapelib: SASetupDefaultHooks)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-154) · [Адаптер LMX: geo.lm2:5260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5260)
 
 
 <a id="method-capi_f8a996e87e68f258"></a>
@@ -1680,7 +1680,7 @@ void SHPAPI_CALL SASetupUtf8Hooks ( SAHooks * psHooks )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`SASetupUtf8Hooks`](../geo.lm2#L5318):**
+**Форма вызова [`SASetupUtf8Hooks`](../geo.lm2#L5269):**
 
 ```lm2
 geo\shapelib\SASetupUtf8Hooks(input_psHooks)
@@ -1688,9 +1688,9 @@ geo\shapelib\SASetupUtf8Hooks(input_psHooks)
 
 **Реализация C:** [safileio.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsafileio.c&lang=ru#line-172)
 
-Источник: [shapefil.h:156](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L156)
+Источник: [shapefil.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-156) · [Адаптер LMX: geo.lm2:5260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5260)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SASetupUtf8Hooks](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L156)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:156 (shapelib: SASetupUtf8Hooks)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-156) · [Адаптер LMX: geo.lm2:5260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5260)
 
 
 <a id="method-capi_4c3a95578d51f3cf"></a>
@@ -1708,7 +1708,7 @@ void SHPAPI_CALL SBNCloseDiskTree ( SBNSearchHandle hSBN )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`SBNCloseDiskTree`](../geo.lm2#L4510):**
+**Форма вызова [`SBNCloseDiskTree`](../geo.lm2#L4532):**
 
 ```lm2
 geo\shapelib\SBNCloseDiskTree(input_hSBN)
@@ -1716,9 +1716,9 @@ geo\shapelib\SBNCloseDiskTree(input_hSBN)
 
 **Реализация C:** [sbnsearch.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=ru#line-498)
 
-Источник: [shapefil.h:405](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L405)
+Источник: [shapefil.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-405) · [Адаптер LMX: geo.lm2:4528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4528)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SBNCloseDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L405)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:405 (shapelib: SBNCloseDiskTree)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-405) · [Адаптер LMX: geo.lm2:4528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4528)
 
 
 <a id="method-capi_04ea363aa761df7f"></a>
@@ -1728,8 +1728,8 @@ geo\shapelib\SBNCloseDiskTree(input_hSBN)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszSBNFilename` | `const_char_ptr` | Путь файла пространственного индекса SBN. † |
-| `psHooks` | `@const_SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
+| `pszSBNFilename` | `const: @char` | Путь файла пространственного индекса SBN. † |
+| `psHooks` | `const: @SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
 
 **Тип результата LMX:** `SBNSearchHandle`.
 
@@ -1739,7 +1739,7 @@ SBNSearchHandle SHPAPI_CALL SBNOpenDiskTree ( const char * pszSBNFilename , cons
 
 **Нативный результат:** `SBNSearchHandle`.
 
-**Форма вызова [`SBNOpenDiskTree`](../geo.lm2#L5248):**
+**Форма вызова [`SBNOpenDiskTree`](../geo.lm2#L5198):**
 
 ```lm2
 geo\shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
@@ -1747,9 +1747,9 @@ geo\shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
 
 **Реализация C:** [sbnsearch.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=ru#line-123)
 
-Источник: [shapefil.h:402](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L402)
+Источник: [shapefil.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-402) · [Адаптер LMX: geo.lm2:5190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5190)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SBNOpenDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L402)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:402 (shapelib: SBNOpenDiskTree)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-402) · [Адаптер LMX: geo.lm2:5190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5190)
 
 
 <a id="method-capi_f530265a350a0308"></a>
@@ -1759,9 +1759,9 @@ geo\shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSBN` | `const_SBNSearchHandle` | Дескриптор открытого дискового пространственного индекса SBN для поиска возможных фигур. † |
-| `padfBoundsMin` | `const_double_ptr` | Минимальные координаты поискового либо корневого ограничивающего прямоугольника, по одной на измерение. † |
-| `padfBoundsMax` | `const_double_ptr` | Максимальные координаты поискового либо корневого ограничивающего прямоугольника, по одной на измерение. † |
+| `hSBN` | `const: SBNSearchHandle` | Дескриптор открытого дискового пространственного индекса SBN для поиска возможных фигур. † |
+| `padfBoundsMin` | `const: @double` | Минимальные координаты поискового либо корневого ограничивающего прямоугольника, по одной на измерение. † |
+| `padfBoundsMax` | `const: @double` | Максимальные координаты поискового либо корневого ограничивающего прямоугольника, по одной на измерение. † |
 | `pnShapeCount` | `@int` | Принимает число идентификаторов возможных фигур, возвращённых пространственным запросом. † |
 
 ```c
@@ -1774,9 +1774,9 @@ int SHPAPI_CALL1 ( * ) SBNSearchDiskTree ( const SBNSearchHandle hSBN , const do
 
 **Реализация C:** [sbnsearch.c:858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=ru#line-858)
 
-Источник: [shapefil.h:408](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L408)
+Источник: [shapefil.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-408) · [Описание LMX: geospatial_shapelib.lmx:100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-100)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SBNSearchDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L408)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:408 (shapelib: SBNSearchDiskTree)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-408) · [Описание LMX: geospatial_shapelib.lmx:100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-100)
 
 
 <a id="method-capi_791a9652eb0b7669"></a>
@@ -1786,7 +1786,7 @@ int SHPAPI_CALL1 ( * ) SBNSearchDiskTree ( const SBNSearchHandle hSBN , const do
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSBN` | `const_SBNSearchHandle` | Дескриптор открытого дискового пространственного индекса SBN для поиска возможных фигур. † |
+| `hSBN` | `const: SBNSearchHandle` | Дескриптор открытого дискового пространственного индекса SBN для поиска возможных фигур. † |
 | `bMinX` | `int` | Квантованная минимальная горизонтальная координата поискового прямоугольника. † |
 | `bMinY` | `int` | Квантованная минимальная вертикальная координата поискового прямоугольника. † |
 | `bMaxX` | `int` | Квантованная максимальная горизонтальная координата поискового прямоугольника. † |
@@ -1803,9 +1803,9 @@ int SHPAPI_CALL1 ( * ) SBNSearchDiskTreeInteger ( const SBNSearchHandle hSBN , i
 
 **Реализация C:** [sbnsearch.c:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=ru#line-957)
 
-Источник: [shapefil.h:413](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L413)
+Источник: [shapefil.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-413) · [Описание LMX: geospatial_shapelib.lmx:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-101)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SBNSearchDiskTreeInteger](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L413)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:413 (shapelib: SBNSearchDiskTreeInteger)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-413) · [Описание LMX: geospatial_shapelib.lmx:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-101)
 
 
 <a id="method-capi_fbd910666f5636af"></a>
@@ -1823,7 +1823,7 @@ void SHPAPI_CALL SBNSearchFreeIds ( int * panShapeId )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`SBNSearchFreeIds`](../geo.lm2#L5355):**
+**Форма вызова [`SBNSearchFreeIds`](../geo.lm2#L5306):**
 
 ```lm2
 geo\shapelib\SBNSearchFreeIds(input_panShapeId)
@@ -1831,9 +1831,9 @@ geo\shapelib\SBNSearchFreeIds(input_panShapeId)
 
 **Реализация C:** [sbnsearch.c:1015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=ru#line-1015)
 
-Источник: [shapefil.h:417](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L417)
+Источник: [shapefil.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-417) · [Адаптер LMX: geo.lm2:5302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5302)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SBNSearchFreeIds](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L417)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:417 (shapelib: SBNSearchFreeIds)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-417) · [Адаптер LMX: geo.lm2:5302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5302)
 
 
 <a id="method-capi_37a064636768b6f6"></a>
@@ -1843,10 +1843,10 @@ geo\shapelib\SBNSearchFreeIds(input_panShapeId)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_double_ptr` | Вектор минимальных координат одного из двух сравниваемых ограничивающих прямоугольников. † |
-| `arg2` | `const_double_ptr` | Вектор максимальных координат одного из двух сравниваемых ограничивающих прямоугольников. † |
-| `arg3` | `const_double_ptr` | Вектор минимальных координат одного из двух сравниваемых ограничивающих прямоугольников. † |
-| `arg4` | `const_double_ptr` | Вектор максимальных координат одного из двух сравниваемых ограничивающих прямоугольников. † |
+| `arg1` | `const: @double` | Вектор минимальных координат одного из двух сравниваемых ограничивающих прямоугольников. † |
+| `arg2` | `const: @double` | Вектор максимальных координат одного из двух сравниваемых ограничивающих прямоугольников. † |
+| `arg3` | `const: @double` | Вектор минимальных координат одного из двух сравниваемых ограничивающих прямоугольников. † |
+| `arg4` | `const: @double` | Вектор максимальных координат одного из двух сравниваемых ограничивающих прямоугольников. † |
 | `arg5` | `int` | Число координатных измерений, используемых ограничивающими прямоугольниками. † |
 
 **Тип результата LMX:** `int`.
@@ -1857,7 +1857,7 @@ int SHPAPI_CALL SHPCheckBoundsOverlap ( const double * , const double * , const 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`SHPCheckBoundsOverlap`](../geo.lm2#L5266):**
+**Форма вызова [`SHPCheckBoundsOverlap`](../geo.lm2#L5216):**
 
 ```lm2
 geo\shapelib\SHPCheckBoundsOverlap(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1877,9 +1877,9 @@ int: matches observed = expected
 
 **Реализация C:** [shptree.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-240)
 
-Источник: [shapefil.h:374](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L374) · [shptree.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/shapelib/shptree.c#L240)
+Источник: [shapefil.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-374) · [Адаптер LMX: geo.lm2:5203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5203) · [shptree.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-240)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPCheckBoundsOverlap](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L374)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:374 (shapelib: SHPCheckBoundsOverlap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-374) · [Адаптер LMX: geo.lm2:5203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5203)
 
 
 <a id="method-capi_68ee366bec06b40a"></a>
@@ -1917,7 +1917,7 @@ if (hSHPOut == NULL)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`SHPClose`](../geo.lm2#L4539):**
+**Форма вызова [`SHPClose`](../geo.lm2#L4561):**
 
 ```lm2
 geo\shapelib\SHPClose(input_hSHP)
@@ -1925,9 +1925,9 @@ geo\shapelib\SHPClose(input_hSHP)
 
 **Реализация C:** [shpopen.c:896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-896)
 
-Источник: [shapefil.h:316](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L316) · [shprewind.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L56)
+Источник: [shapefil.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-316) · [Адаптер LMX: geo.lm2:4557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4557) · [shprewind.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=ru#line-56)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPClose](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L316)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:316 (shapelib: SHPClose)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-316) · [Адаптер LMX: geo.lm2:4557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4557)
 
 
 <a id="method-capi_8f4de9ef3c1ecd4a"></a>
@@ -1945,7 +1945,7 @@ void SHPAPI_CALL SHPCloseDiskTree ( SHPTreeDiskHandle hDiskTree )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`SHPCloseDiskTree`](../geo.lm2#L4583):**
+**Форма вызова [`SHPCloseDiskTree`](../geo.lm2#L4605):**
 
 ```lm2
 geo\shapelib\SHPCloseDiskTree(input_hDiskTree)
@@ -1953,9 +1953,9 @@ geo\shapelib\SHPCloseDiskTree(input_hDiskTree)
 
 **Реализация C:** [shptree.c:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-704)
 
-Источник: [shapefil.h:386](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L386)
+Источник: [shapefil.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-386) · [Адаптер LMX: geo.lm2:4601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4601)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPCloseDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L386)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:386 (shapelib: SHPCloseDiskTree)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-386) · [Адаптер LMX: geo.lm2:4601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4601)
 
 
 <a id="method-capi_b2ed158928c6df30"></a>
@@ -1973,7 +1973,7 @@ void SHPAPI_CALL SHPComputeExtents ( SHPObject * psObject )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`SHPComputeExtents`](../geo.lm2#L5327):**
+**Форма вызова [`SHPComputeExtents`](../geo.lm2#L5278):**
 
 ```lm2
 geo\shapelib\SHPComputeExtents(input_psObject)
@@ -1981,9 +1981,9 @@ geo\shapelib\SHPComputeExtents(input_psObject)
 
 **Реализация C:** [shpopen.c:1203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-1203)
 
-Источник: [shapefil.h:304](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L304)
+Источник: [shapefil.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-304) · [Адаптер LMX: geo.lm2:5274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5274)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPComputeExtents](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L304)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:304 (shapelib: SHPComputeExtents)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-304) · [Адаптер LMX: geo.lm2:5274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5274)
 
 
 <a id="method-capi_11a4e0339e3e6710"></a>
@@ -1993,7 +1993,7 @@ geo\shapelib\SHPComputeExtents(input_psObject)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `const_char_ptr` | Базовый путь файловой системы к геометрическому набору shapefile. † |
+| `pszShapeFile` | `const: @char` | Базовый путь файловой системы к геометрическому набору shapefile. † |
 | `nShapeType` | `int` | Код типа геометрии, например точка, ломаная, многоугольник либо составная поверхность. † |
 
 **Тип результата LMX:** `SHPHandle`.
@@ -2024,7 +2024,7 @@ if (hSHPOut == NULL)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`SHPCreate`](../geo.lm2#L5211):**
+**Форма вызова [`SHPCreate`](../geo.lm2#L5158):**
 
 ```lm2
 geo\shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
@@ -2032,9 +2032,9 @@ geo\shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
 
 **Реализация C:** [shpopen.c:992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-992)
 
-Источник: [shapefil.h:292](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L292) · [shprewind.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L52)
+Источник: [shapefil.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-292) · [Адаптер LMX: geo.lm2:5151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5151) · [shprewind.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=ru#line-52)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPCreate](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L292)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:292 (shapelib: SHPCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-292) · [Адаптер LMX: geo.lm2:5151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5151)
 
 
 <a id="method-capi_7eeca180b22e557a"></a>
@@ -2044,9 +2044,9 @@ geo\shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `const_char_ptr` | Базовый путь файловой системы к геометрическому набору shapefile. † |
+| `pszShapeFile` | `const: @char` | Базовый путь файловой системы к геометрическому набору shapefile. † |
 | `nShapeType` | `int` | Код типа геометрии, например точка, ломаная, многоугольник либо составная поверхность. † |
-| `psHooks` | `@const_SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
+| `psHooks` | `const: @SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
 
 **Тип результата LMX:** `SHPHandle`.
 
@@ -2056,7 +2056,7 @@ SHPHandle SHPAPI_CALL SHPCreateLL ( const char * pszShapeFile , int nShapeType ,
 
 **Нативный результат:** `SHPHandle`.
 
-**Форма вызова [`SHPCreateLL`](../geo.lm2#L5225):**
+**Форма вызова [`SHPCreateLL`](../geo.lm2#L5173):**
 
 ```lm2
 geo\shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
@@ -2064,9 +2064,9 @@ geo\shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
 
 **Реализация C:** [shpopen.c:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-1008)
 
-Источник: [shapefil.h:293](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L293)
+Источник: [shapefil.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-293) · [Адаптер LMX: geo.lm2:5163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5163)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPCreateLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L293)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:293 (shapelib: SHPCreateLL)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-293) · [Адаптер LMX: geo.lm2:5163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5163)
 
 
 <a id="method-capi_b3659026b8636f48"></a>
@@ -2079,13 +2079,13 @@ geo\shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
 | `nSHPType` | `int` | Код типа геометрии, например точка, ломаная, многоугольник либо составная поверхность. † |
 | `nShapeId` | `int` | Идентификатор записи фигуры, сохраняемый в создаваемом геометрическом объекте. † |
 | `nParts` | `int` | Число составных частей либо колец геометрии. † |
-| `panPartStart` | `const_int_ptr` | Начальный индекс каждой части геометрии в массиве вершин. † |
-| `panPartType` | `const_int_ptr` | Код типа каждой части геометрии, в особенности составных поверхностей. † |
+| `panPartStart` | `const: @int` | Начальный индекс каждой части геометрии в массиве вершин. † |
+| `panPartType` | `const: @int` | Код типа каждой части геометрии, в особенности составных поверхностей. † |
 | `nVertices` | `int` | Полное число вершин в переданных массивах координат. † |
-| `padfX` | `const_double_ptr` | Массив горизонтальных координат X, по одной на вершину. † |
-| `padfY` | `const_double_ptr` | Массив вертикальных координат Y, по одной на вершину. † |
-| `padfZ` | `const_double_ptr` | Необязательный массив высотных координат Z, по одной на вершину. † |
-| `padfM` | `const_double_ptr` | Необязательный массив измеряемых значений для каждой вершины. † |
+| `padfX` | `const: @double` | Массив горизонтальных координат X, по одной на вершину. † |
+| `padfY` | `const: @double` | Массив вертикальных координат Y, по одной на вершину. † |
+| `padfZ` | `const: @double` | Необязательный массив высотных координат Z, по одной на вершину. † |
+| `padfM` | `const: @double` | Необязательный массив измеряемых значений для каждой вершины. † |
 
 ```c
 SHPObject SHPAPI_CALL1 ( * ) SHPCreateObject ( int nSHPType , int nShapeId , int nParts , const int * panPartStart , const int * panPartType , int nVertices , const double * padfX , const double * padfY , const double * padfZ , const double * padfM )
@@ -2117,9 +2117,9 @@ free(panParts);
 
 **Реализация C:** [shpopen.c:1238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-1238)
 
-Источник: [shapefil.h:306](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L306) · [shpadd.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shpadd.c#L132)
+Источник: [shapefil.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-306) · [Описание LMX: geospatial_shapelib.lmx:112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-112) · [shpadd.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshpadd.c&lang=ru#line-132)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPCreateObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L306)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:306 (shapelib: SHPCreateObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-306) · [Описание LMX: geospatial_shapelib.lmx:112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-112)
 
 
 <a id="method-capi_0566945f89c56218"></a>
@@ -2131,9 +2131,9 @@ free(panParts);
 |---|---|---|
 | `nSHPType` | `int` | Код типа геометрии, например точка, ломаная, многоугольник либо составная поверхность. † |
 | `nVertices` | `int` | Полное число вершин в переданных массивах координат. † |
-| `padfX` | `const_double_ptr` | Массив горизонтальных координат X, по одной на вершину. † |
-| `padfY` | `const_double_ptr` | Массив вертикальных координат Y, по одной на вершину. † |
-| `padfZ` | `const_double_ptr` | Необязательный массив высотных координат Z, по одной на вершину. † |
+| `padfX` | `const: @double` | Массив горизонтальных координат X, по одной на вершину. † |
+| `padfY` | `const: @double` | Массив вертикальных координат Y, по одной на вершину. † |
+| `padfZ` | `const: @double` | Необязательный массив высотных координат Z, по одной на вершину. † |
 
 ```c
 SHPObject SHPAPI_CALL1 ( * ) SHPCreateSimpleObject ( int nSHPType , int nVertices , const double * padfX , const double * padfY , const double * padfZ )
@@ -2145,9 +2145,9 @@ SHPObject SHPAPI_CALL1 ( * ) SHPCreateSimpleObject ( int nSHPType , int nVertice
 
 **Реализация C:** [shpopen.c:1376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-1376)
 
-Источник: [shapefil.h:311](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L311)
+Источник: [shapefil.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-311) · [Описание LMX: geospatial_shapelib.lmx:113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-113)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPCreateSimpleObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L311)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:311 (shapelib: SHPCreateSimpleObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-311) · [Описание LMX: geospatial_shapelib.lmx:113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-113)
 
 
 <a id="method-capi_31ecc794d54302bf"></a>
@@ -2160,8 +2160,8 @@ SHPObject SHPAPI_CALL1 ( * ) SHPCreateSimpleObject ( int nSHPType , int nVertice
 | `hSHP` | `SHPHandle` | Открытый набор геометрических данных Shapefile. † |
 | `nDimension` | `int` | Число координатных измерений, используемых ограничивающими прямоугольниками. † |
 | `nMaxDepth` | `int` | Максимальная глубина разбиения дерева пространственного поиска. † |
-| `padfBoundsMin` | `const_double_ptr` | Минимальные координаты поискового либо корневого ограничивающего прямоугольника, по одной на измерение. † |
-| `padfBoundsMax` | `const_double_ptr` | Максимальные координаты поискового либо корневого ограничивающего прямоугольника, по одной на измерение. † |
+| `padfBoundsMin` | `const: @double` | Минимальные координаты поискового либо корневого ограничивающего прямоугольника, по одной на измерение. † |
+| `padfBoundsMax` | `const: @double` | Максимальные координаты поискового либо корневого ограничивающего прямоугольника, по одной на измерение. † |
 
 ```c
 SHPTree SHPAPI_CALL1 ( * ) SHPCreateTree ( SHPHandle hSHP , int nDimension , int nMaxDepth , const double * padfBoundsMin , const double * padfBoundsMax )
@@ -2173,9 +2173,9 @@ SHPTree SHPAPI_CALL1 ( * ) SHPCreateTree ( SHPHandle hSHP , int nDimension , int
 
 **Реализация C:** [shptree.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-80)
 
-Источник: [shapefil.h:361](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L361)
+Источник: [shapefil.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-361) · [Описание LMX: geospatial_shapelib.lmx:114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-114)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPCreateTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L361)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:361 (shapelib: SHPCreateTree)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-361) · [Описание LMX: geospatial_shapelib.lmx:114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-114)
 
 
 <a id="method-capi_7a08f69b99bbac8d"></a>
@@ -2213,7 +2213,7 @@ printf("%d objects rewound.\n", nInvalidCount);
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`SHPDestroyObject`](../geo.lm2#L5332):**
+**Форма вызова [`SHPDestroyObject`](../geo.lm2#L5283):**
 
 ```lm2
 geo\shapelib\SHPDestroyObject(input_psObject)
@@ -2221,9 +2221,9 @@ geo\shapelib\SHPDestroyObject(input_psObject)
 
 **Реализация C:** [shpopen.c:2859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-2859)
 
-Источник: [shapefil.h:303](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L303) · [shprewind.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L72)
+Источник: [shapefil.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-303) · [Адаптер LMX: geo.lm2:5274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5274) · [shprewind.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=ru#line-72)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPDestroyObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L303)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:303 (shapelib: SHPDestroyObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-303) · [Адаптер LMX: geo.lm2:5274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5274)
 
 
 <a id="method-capi_5b182e810949179a"></a>
@@ -2241,7 +2241,7 @@ void SHPAPI_CALL SHPDestroyTree ( SHPTree * hTree )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`SHPDestroyTree`](../geo.lm2#L5341):**
+**Форма вызова [`SHPDestroyTree`](../geo.lm2#L5292):**
 
 ```lm2
 geo\shapelib\SHPDestroyTree(input_hTree)
@@ -2249,9 +2249,9 @@ geo\shapelib\SHPDestroyTree(input_hTree)
 
 **Реализация C:** [shptree.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-227)
 
-Источник: [shapefil.h:363](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L363)
+Источник: [shapefil.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-363) · [Адаптер LMX: geo.lm2:5288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5288)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPDestroyTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L363)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:363 (shapelib: SHPDestroyTree)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-363) · [Адаптер LMX: geo.lm2:5288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5288)
 
 
 <a id="method-capi_9b7c26a8f172ed1b"></a>
@@ -2261,7 +2261,7 @@ geo\shapelib\SHPDestroyTree(input_hTree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `const_SHPHandle` | Открытый набор геометрических данных Shapefile. † |
+| `hSHP` | `const: SHPHandle` | Открытый набор геометрических данных Shapefile. † |
 | `pnEntities` | `@int` | Принимает число геометрических записей набора данных. † |
 | `pnShapeType` | `@int` | Принимает код типа геометрии набора данных. † |
 | `padfMinBound` | `@double` | Принимает минимальные границы набора данных по X, Y, Z и M. † |
@@ -2293,7 +2293,7 @@ if (hSHPOut == NULL)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`SHPGetInfo`](../geo.lm2#L5130):**
+**Форма вызова [`SHPGetInfo`](../geo.lm2#L5072):**
 
 ```lm2
 geo\shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padfMinBound input_padfMaxBound)
@@ -2301,9 +2301,9 @@ geo\shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padf
 
 **Реализация C:** [shpopen.c:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-963)
 
-Источник: [shapefil.h:295](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L295) · [shprewind.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L47)
+Источник: [shapefil.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-295) · [Адаптер LMX: geo.lm2:5060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5060) · [shprewind.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=ru#line-47)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPGetInfo](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L295)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:295 (shapelib: SHPGetInfo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-295) · [Адаптер LMX: geo.lm2:5060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5060)
 
 
 <a id="method-capi_b18d30bf83dba872"></a>
@@ -2315,8 +2315,8 @@ geo\shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padf
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `const_char_ptr` | Базовый путь файловой системы к геометрическому набору shapefile. † |
-| `pszAccess` | `const_char_ptr` | Режим файлового доступа для чтения либо изменения набора данных. † |
+| `pszShapeFile` | `const: @char` | Базовый путь файловой системы к геометрическому набору shapefile. † |
+| `pszAccess` | `const: @char` | Режим файлового доступа для чтения либо изменения набора данных. † |
 
 **Тип результата LMX:** `SHPHandle`.
 
@@ -2346,7 +2346,7 @@ if (hSHP == NULL)
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`SHPOpen`](../geo.lm2#L4723):**
+**Форма вызова [`SHPOpen`](../geo.lm2#L4665):**
 
 ```lm2
 geo\shapelib\SHPOpen(input_pszShapeFile input_pszAccess)
@@ -2359,8 +2359,8 @@ geo\shapelib\SHPOpen(input_pszShapeFile input_pszAccess)
 
 ```lm2
 ReadSHPOpen:
-    const_char_ptr: pszShapeFile
-    const_char_ptr: pszAccess
+    const: @char: pszShapeFile
+    const: @char: pszAccess
     return: geo\shapelib\SHPHandle
     run:
         return: geo\shapelib\SHPOpen(pszShapeFile pszAccess)
@@ -2370,9 +2370,9 @@ ReadSHPOpen:
 
 **Реализация C:** [shpopen.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-225)
 
-Источник: [shapefil.h:272](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L272) · [shapefil.h:273](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L273) · [shprewind.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L35)
+Источник: [shapefil.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-272) · [Адаптер LMX: geo.lm2:4657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4657) · [shapefil.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-273) · [Адаптер LMX: geo.lm2:4657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4657) · [shprewind.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=ru#line-35)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPOpen](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L273)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:273 (shapelib: SHPOpen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-273) · [Адаптер LMX: geo.lm2:4657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4657)
 
 
 <a id="method-capi_8a06921562df298b"></a>
@@ -2382,8 +2382,8 @@ ReadSHPOpen:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszQIXFilename` | `const_char_ptr` | Путь файла пространственного индекса QIX. † |
-| `psHooks` | `@const_SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
+| `pszQIXFilename` | `const: @char` | Путь файла пространственного индекса QIX. † |
+| `psHooks` | `const: @SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
 
 **Тип результата LMX:** `SHPTreeDiskHandle`.
 
@@ -2393,7 +2393,7 @@ SHPTreeDiskHandle SHPAPI_CALL SHPOpenDiskTree ( const char * pszQIXFilename , co
 
 **Нативный результат:** `SHPTreeDiskHandle`.
 
-**Форма вызова [`SHPOpenDiskTree`](../geo.lm2#L5237):**
+**Форма вызова [`SHPOpenDiskTree`](../geo.lm2#L5186):**
 
 ```lm2
 geo\shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
@@ -2401,9 +2401,9 @@ geo\shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
 
 **Реализация C:** [shptree.c:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-674)
 
-Источник: [shapefil.h:383](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L383)
+Источник: [shapefil.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-383) · [Адаптер LMX: geo.lm2:5178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5178)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPOpenDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L383)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:383 (shapelib: SHPOpenDiskTree)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-383) · [Адаптер LMX: geo.lm2:5178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5178)
 
 
 <a id="method-capi_8937de5c81c6209b"></a>
@@ -2413,9 +2413,9 @@ geo\shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `const_char_ptr` | Базовый путь файловой системы к геометрическому набору shapefile. † |
-| `pszAccess` | `const_char_ptr` | Режим файлового доступа для чтения либо изменения набора данных. † |
-| `psHooks` | `@const_SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
+| `pszShapeFile` | `const: @char` | Базовый путь файловой системы к геометрическому набору shapefile. † |
+| `pszAccess` | `const: @char` | Режим файлового доступа для чтения либо изменения набора данных. † |
+| `psHooks` | `const: @SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
 
 **Тип результата LMX:** `SHPHandle`.
 
@@ -2425,7 +2425,7 @@ SHPHandle SHPAPI_CALL SHPOpenLL ( const char * pszShapeFile , const char * pszAc
 
 **Нативный результат:** `SHPHandle`.
 
-**Форма вызова [`SHPOpenLL`](../geo.lm2#L5170):**
+**Форма вызова [`SHPOpenLL`](../geo.lm2#L5115):**
 
 ```lm2
 geo\shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
@@ -2433,9 +2433,9 @@ geo\shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
 
 **Реализация C:** [shpopen.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-259)
 
-Источник: [shapefil.h:275](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L275)
+Источник: [shapefil.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-275) · [Адаптер LMX: geo.lm2:5105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5105)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPOpenLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L275)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:275 (shapelib: SHPOpenLL)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-275) · [Адаптер LMX: geo.lm2:5105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5105)
 
 
 <a id="method-capi_8c58646909f7a763"></a>
@@ -2445,9 +2445,9 @@ geo\shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `const_char_ptr` | Базовый путь файловой системы к геометрическому набору shapefile. † |
-| `pszAccess` | `const_char_ptr` | Режим файлового доступа для чтения либо изменения набора данных. † |
-| `psHooks` | `@const_SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
+| `pszShapeFile` | `const: @char` | Базовый путь файловой системы к геометрическому набору shapefile. † |
+| `pszAccess` | `const: @char` | Режим файлового доступа для чтения либо изменения набора данных. † |
+| `psHooks` | `const: @SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
 | `bRestoreSHX` | `int` | Ненулевое значение разрешает восстановление отсутствующего либо повреждённого индекса SHX по геометрическим записям. † |
 
 **Тип результата LMX:** `SHPHandle`.
@@ -2458,7 +2458,7 @@ SHPHandle SHPAPI_CALL SHPOpenLLEx ( const char * pszShapeFile , const char * psz
 
 **Нативный результат:** `SHPHandle`.
 
-**Форма вызова [`SHPOpenLLEx`](../geo.lm2#L5199):**
+**Форма вызова [`SHPOpenLLEx`](../geo.lm2#L5146):**
 
 ```lm2
 geo\shapelib\SHPOpenLLEx(input_pszShapeFile input_pszAccess input_psHooks input_bRestoreSHX)
@@ -2466,9 +2466,9 @@ geo\shapelib\SHPOpenLLEx(input_pszShapeFile input_pszAccess input_psHooks input_
 
 **Реализация C:** [shpopen.c:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-630)
 
-Источник: [shapefil.h:278](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L278)
+Источник: [shapefil.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-278) · [Адаптер LMX: geo.lm2:5134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5134)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPOpenLLEx](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L278)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:278 (shapelib: SHPOpenLLEx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-278) · [Адаптер LMX: geo.lm2:5134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5134)
 
 
 <a id="method-capi_991d29616347106a"></a>
@@ -2510,9 +2510,9 @@ for (int j = 0, iPart = 1; j < psShape->nVertices; j++)
 
 **Реализация C:** [shpopen.c:2828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-2828)
 
-Источник: [shapefil.h:320](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L320) · [shpdump.c:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shpdump.c#L134)
+Источник: [shapefil.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-320) · [Описание LMX: geospatial_shapelib.lmx:122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-122) · [shpdump.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshpdump.c&lang=ru#line-134)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPPartTypeName](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L320)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:320 (shapelib: SHPPartTypeName)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-320) · [Описание LMX: geospatial_shapelib.lmx:122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-122)
 
 
 <a id="method-capi_2fe98898c5771bee"></a>
@@ -2522,7 +2522,7 @@ for (int j = 0, iPart = 1; j < psShape->nVertices; j++)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `const_SHPHandle` | Открытый набор геометрических данных Shapefile. † |
+| `hSHP` | `const: SHPHandle` | Открытый набор геометрических данных Shapefile. † |
 | `iShape` | `int` | Индекс читаемой геометрической записи, начиная с нуля. † |
 
 ```c
@@ -2555,9 +2555,9 @@ SHPClose(hSHP);
 
 **Реализация C:** [shpopen.c:1963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-1963)
 
-Источник: [shapefil.h:299](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L299) · [shprewind.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L68)
+Источник: [shapefil.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-299) · [Описание LMX: geospatial_shapelib.lmx:123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-123) · [shprewind.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=ru#line-68)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPReadObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L299)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:299 (shapelib: SHPReadObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-299) · [Описание LMX: geospatial_shapelib.lmx:123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-123)
 
 
 <a id="method-capi_55725f896c611139"></a>
@@ -2567,9 +2567,9 @@ SHPClose(hSHP);
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pszShapeFile` | `const_char_ptr` | Базовый путь файловой системы к геометрическому набору shapefile. † |
-| `pszAccess` | `const_char_ptr` | Режим файлового доступа для чтения либо изменения набора данных. † |
-| `psHooks` | `@const_SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
+| `pszShapeFile` | `const: @char` | Базовый путь файловой системы к геометрическому набору shapefile. † |
+| `pszAccess` | `const: @char` | Режим файлового доступа для чтения либо изменения набора данных. † |
+| `psHooks` | `const: @SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2579,7 +2579,7 @@ int SHPAPI_CALL SHPRestoreSHX ( const char * pszShapeFile , const char * pszAcce
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`SHPRestoreSHX`](../geo.lm2#L5183):**
+**Форма вызова [`SHPRestoreSHX`](../geo.lm2#L5129):**
 
 ```lm2
 geo\shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
@@ -2587,9 +2587,9 @@ geo\shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
 
 **Реализация C:** [shpopen.c:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-653)
 
-Источник: [shapefil.h:282](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L282)
+Источник: [shapefil.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-282) · [Адаптер LMX: geo.lm2:5119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5119)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPRestoreSHX](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L282)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:282 (shapelib: SHPRestoreSHX)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-282) · [Адаптер LMX: geo.lm2:5119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5119)
 
 
 <a id="method-capi_25914c3275f012fe"></a>
@@ -2599,7 +2599,7 @@ geo\shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hSHP` | `const_SHPHandle` | Открытый набор геометрических данных Shapefile. † |
+| `hSHP` | `const: SHPHandle` | Открытый набор геометрических данных Shapefile. † |
 | `psObject` | `@SHPObject` | Геометрический объект Shapefile с вершинами и границами частей. † |
 
 **Тип результата LMX:** `int`.
@@ -2630,7 +2630,7 @@ SHPClose(hSHPOut);
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`SHPRewindObject`](../geo.lm2#L5113):**
+**Форма вызова [`SHPRewindObject`](../geo.lm2#L5055):**
 
 ```lm2
 geo\shapelib\SHPRewindObject(input_hSHP input_psObject)
@@ -2638,9 +2638,9 @@ geo\shapelib\SHPRewindObject(input_hSHP input_psObject)
 
 **Реализация C:** [shpopen.c:2999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-2999)
 
-Источник: [shapefil.h:314](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L314) · [shprewind.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L69)
+Источник: [shapefil.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-314) · [Адаптер LMX: geo.lm2:5048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5048) · [shprewind.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=ru#line-69)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPRewindObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L314)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:314 (shapelib: SHPRewindObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-314) · [Адаптер LMX: geo.lm2:5048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5048)
 
 
 <a id="method-capi_f0a5bf44ffab8850"></a>
@@ -2665,9 +2665,9 @@ int SHPAPI_CALL1 ( * ) SHPSearchDiskTree ( FILE * fp , double * padfBoundsMin , 
 
 **Реализация C:** [shptree.c:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-889)
 
-Источник: [shapefil.h:378](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L378)
+Источник: [shapefil.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-378) · [Описание LMX: geospatial_shapelib.lmx:126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-126)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPSearchDiskTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L378)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:378 (shapelib: SHPSearchDiskTree)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-378) · [Описание LMX: geospatial_shapelib.lmx:126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-126)
 
 
 <a id="method-capi_1e152f7c09b5ebbe"></a>
@@ -2677,7 +2677,7 @@ int SHPAPI_CALL1 ( * ) SHPSearchDiskTree ( FILE * fp , double * padfBoundsMin , 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hDiskTree` | `const_SHPTreeDiskHandle` | Дескриптор открытого дискового пространственного индекса QIX. † |
+| `hDiskTree` | `const: SHPTreeDiskHandle` | Дескриптор открытого дискового пространственного индекса QIX. † |
 | `padfBoundsMin` | `@double` | Минимальные координаты поискового либо корневого ограничивающего прямоугольника, по одной на измерение. † |
 | `padfBoundsMax` | `@double` | Максимальные координаты поискового либо корневого ограничивающего прямоугольника, по одной на измерение. † |
 | `pnShapeCount` | `@int` | Принимает число идентификаторов возможных фигур, возвращённых пространственным запросом. † |
@@ -2692,9 +2692,9 @@ int SHPAPI_CALL1 ( * ) SHPSearchDiskTreeEx ( const SHPTreeDiskHandle hDiskTree ,
 
 **Реализация C:** [shptree.c:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-911)
 
-Источник: [shapefil.h:389](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L389)
+Источник: [shapefil.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-389) · [Описание LMX: geospatial_shapelib.lmx:127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-127)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPSearchDiskTreeEx](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L389)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:389 (shapelib: SHPSearchDiskTreeEx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-389) · [Описание LMX: geospatial_shapelib.lmx:127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-127)
 
 
 <a id="method-capi_a0282fee59cb9890"></a>
@@ -2715,7 +2715,7 @@ void SHPAPI_CALL SHPSetFastModeReadObject ( SHPHandle hSHP , int bFastMode )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`SHPSetFastModeReadObject`](../geo.lm2#L5009):**
+**Форма вызова [`SHPSetFastModeReadObject`](../geo.lm2#L4951):**
 
 ```lm2
 geo\shapelib\SHPSetFastModeReadObject(input_hSHP input_bFastMode)
@@ -2723,9 +2723,9 @@ geo\shapelib\SHPSetFastModeReadObject(input_hSHP input_bFastMode)
 
 **Реализация C:** [shpopen.c:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-942)
 
-Источник: [shpopen.c:941](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shpopen.c#L941) · [shapefil.h:289](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L289) · [shapefil.h:290](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L290)
+Источник: [shpopen.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-941) · [shapefil.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-289) · [Адаптер LMX: geo.lm2:4944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4944) · [shapefil.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-290) · [Адаптер LMX: geo.lm2:4944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4944)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPSetFastModeReadObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L290)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:290 (shapelib: SHPSetFastModeReadObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-290) · [Адаптер LMX: geo.lm2:4944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4944)
 
 
 <a id="method-capi_5f7510919ab37825"></a>
@@ -2746,7 +2746,7 @@ int SHPAPI_CALL SHPTreeAddShapeId ( SHPTree * hTree , SHPObject * psObject )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`SHPTreeAddShapeId`](../geo.lm2#L5304):**
+**Форма вызова [`SHPTreeAddShapeId`](../geo.lm2#L5255):**
 
 ```lm2
 geo\shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
@@ -2754,9 +2754,9 @@ geo\shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
 
 **Реализация C:** [shptree.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-488)
 
-Источник: [shapefil.h:367](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L367)
+Источник: [shapefil.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-367) · [Адаптер LMX: geo.lm2:5248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5248)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPTreeAddShapeId](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L367)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:367 (shapelib: SHPTreeAddShapeId)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-367) · [Адаптер LMX: geo.lm2:5248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5248)
 
 
 <a id="method-capi_d3c56df7173035f8"></a>
@@ -2766,7 +2766,7 @@ geo\shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hTree` | `@const_SHPTree` | Пространственное дерево в памяти с ограничивающими прямоугольниками и идентификаторами фигур. † |
+| `hTree` | `const: @SHPTree` | Пространственное дерево в памяти с ограничивающими прямоугольниками и идентификаторами фигур. † |
 | `padfBoundsMin` | `@double` | Минимальные координаты поискового либо корневого ограничивающего прямоугольника, по одной на измерение. † |
 | `padfBoundsMax` | `@double` | Максимальные координаты поискового либо корневого ограничивающего прямоугольника, по одной на измерение. † |
 | `arg4` | `@int` | Принимает число идентификаторов возможных фигур, возвращённых пространственным запросом. † |
@@ -2781,9 +2781,9 @@ int SHPAPI_CALL1 ( * ) SHPTreeFindLikelyShapes ( const SHPTree * hTree , double 
 
 **Реализация C:** [shptree.c:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-570)
 
-Источник: [shapefil.h:372](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L372) · [shptree.c:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/shapelib/shptree.c#L570)
+Источник: [shapefil.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-372) · [Описание LMX: geospatial_shapelib.lmx:130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-130) · [shptree.c:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-570)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPTreeFindLikelyShapes](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L372)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:372 (shapelib: SHPTreeFindLikelyShapes)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-372) · [Описание LMX: geospatial_shapelib.lmx:130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-130)
 
 
 <a id="method-capi_85395151d9e10ae6"></a>
@@ -2801,7 +2801,7 @@ void SHPAPI_CALL SHPTreeTrimExtraNodes ( SHPTree * hTree )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`SHPTreeTrimExtraNodes`](../geo.lm2#L5346):**
+**Форма вызова [`SHPTreeTrimExtraNodes`](../geo.lm2#L5297):**
 
 ```lm2
 geo\shapelib\SHPTreeTrimExtraNodes(input_hTree)
@@ -2809,9 +2809,9 @@ geo\shapelib\SHPTreeTrimExtraNodes(input_hTree)
 
 **Реализация C:** [shptree.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-659)
 
-Источник: [shapefil.h:369](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L369)
+Источник: [shapefil.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-369) · [Адаптер LMX: geo.lm2:5288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5288)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPTreeTrimExtraNodes](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L369)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:369 (shapelib: SHPTreeTrimExtraNodes)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-369) · [Адаптер LMX: geo.lm2:5288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5288)
 
 
 <a id="method-capi_613f2e10d654faa4"></a>
@@ -2853,9 +2853,9 @@ printf("File Bounds: (%.*g,%.*g,%.*g,%.*g)\n"
 
 **Реализация C:** [shpopen.c:2773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-2773)
 
-Источник: [shapefil.h:319](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L319) · [shpdump.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shpdump.c#L76)
+Источник: [shapefil.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-319) · [Описание LMX: geospatial_shapelib.lmx:132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-132) · [shpdump.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshpdump.c&lang=ru#line-76)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPTypeName](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L319)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:319 (shapelib: SHPTypeName)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-319) · [Описание LMX: geospatial_shapelib.lmx:132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-132)
 
 
 <a id="method-capi_6f7d8482a9651d68"></a>
@@ -2873,7 +2873,7 @@ void SHPAPI_CALL SHPWriteHeader ( SHPHandle hSHP )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`SHPWriteHeader`](../geo.lm2#L4544):**
+**Форма вызова [`SHPWriteHeader`](../geo.lm2#L4566):**
 
 ```lm2
 geo\shapelib\SHPWriteHeader(input_hSHP)
@@ -2881,9 +2881,9 @@ geo\shapelib\SHPWriteHeader(input_hSHP)
 
 **Реализация C:** [shpopen.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-62)
 
-Источник: [shapefil.h:317](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L317)
+Источник: [shapefil.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-317) · [Адаптер LMX: geo.lm2:4557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4557)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPWriteHeader](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L317)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:317 (shapelib: SHPWriteHeader)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-317) · [Адаптер LMX: geo.lm2:4557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4557)
 
 
 <a id="method-capi_230f57fb958e9660"></a>
@@ -2895,7 +2895,7 @@ geo\shapelib\SHPWriteHeader(input_hSHP)
 |---|---|---|
 | `hSHP` | `SHPHandle` | Открытый набор геометрических данных Shapefile. † |
 | `iShape` | `int` | Индекс заменяемой геометрической записи либо -1 для добавления новой. † |
-| `psObject` | `@const_SHPObject` | Геометрический объект Shapefile с вершинами и границами частей. † |
+| `psObject` | `const: @SHPObject` | Геометрический объект Shapefile с вершинами и границами частей. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2925,7 +2925,7 @@ printf("%d objects rewound.\n", nInvalidCount);
 
 Подготовьте файлы SHP и DBF. В аргументах укажите имена, поля и координаты. Лицензия примера — MIT.
 
-**Форма вызова [`SHPWriteObject`](../geo.lm2#L5023):**
+**Форма вызова [`SHPWriteObject`](../geo.lm2#L4965):**
 
 ```lm2
 geo\shapelib\SHPWriteObject(input_hSHP input_iShape input_psObject)
@@ -2933,9 +2933,9 @@ geo\shapelib\SHPWriteObject(input_hSHP input_iShape input_psObject)
 
 **Реализация C:** [shpopen.c:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-1390)
 
-Источник: [shapefil.h:300](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L300) · [shprewind.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/shapelib/shprewind.c#L71)
+Источник: [shapefil.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-300) · [Адаптер LMX: geo.lm2:4956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4956) · [shprewind.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fshapelib%2Fshprewind.c&lang=ru#line-71)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPWriteObject](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L300)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:300 (shapelib: SHPWriteObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-300) · [Адаптер LMX: geo.lm2:4956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4956)
 
 
 <a id="method-capi_4f9b22497cf685ed"></a>
@@ -2946,7 +2946,7 @@ geo\shapelib\SHPWriteObject(input_hSHP input_iShape input_psObject)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hTree` | `@SHPTree` | Пространственное дерево в памяти с ограничивающими прямоугольниками и идентификаторами фигур. † |
-| `pszFilename` | `const_char_ptr` | Целевой путь сериализованного пространственного дерева. † |
+| `pszFilename` | `const: @char` | Целевой путь сериализованного пространственного дерева. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2956,7 +2956,7 @@ int SHPAPI_CALL SHPWriteTree ( SHPTree * hTree , const char * pszFilename )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`SHPWriteTree`](../geo.lm2#L5278):**
+**Форма вызова [`SHPWriteTree`](../geo.lm2#L5228):**
 
 ```lm2
 geo\shapelib\SHPWriteTree(input_hTree input_pszFilename)
@@ -2964,9 +2964,9 @@ geo\shapelib\SHPWriteTree(input_hTree input_pszFilename)
 
 **Реализация C:** [shptree.c:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-1042)
 
-Источник: [shapefil.h:365](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L365)
+Источник: [shapefil.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-365) · [Адаптер LMX: geo.lm2:5221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5221)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPWriteTree](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L365)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:365 (shapelib: SHPWriteTree)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-365) · [Адаптер LMX: geo.lm2:5221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5221)
 
 
 <a id="method-capi_82676b43bf6f6f65"></a>
@@ -2977,8 +2977,8 @@ geo\shapelib\SHPWriteTree(input_hTree input_pszFilename)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `hTree` | `@SHPTree` | Пространственное дерево в памяти с ограничивающими прямоугольниками и идентификаторами фигур. † |
-| `pszFilename` | `const_char_ptr` | Целевой путь сериализованного пространственного дерева. † |
-| `psHooks` | `@const_SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
+| `pszFilename` | `const: @char` | Целевой путь сериализованного пространственного дерева. † |
+| `psHooks` | `const: @SAHooks` | Пользовательские обработчики файлового ввода-вывода, преобразования чисел и диагностики для доступа к набору данных. † |
 
 **Тип результата LMX:** `int`.
 
@@ -2988,7 +2988,7 @@ int SHPAPI_CALL SHPWriteTreeLL ( SHPTree * hTree , const char * pszFilename , co
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`SHPWriteTreeLL`](../geo.lm2#L5292):**
+**Форма вызова [`SHPWriteTreeLL`](../geo.lm2#L5243):**
 
 ```lm2
 geo\shapelib\SHPWriteTreeLL(input_hTree input_pszFilename input_psHooks)
@@ -2996,6 +2996,6 @@ geo\shapelib\SHPWriteTreeLL(input_hTree input_pszFilename input_psHooks)
 
 **Реализация C:** [shptree.c:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-1055)
 
-Источник: [shapefil.h:393](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L393)
+Источник: [shapefil.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-393) · [Адаптер LMX: geo.lm2:5233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5233)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Репозиторий: shapelib: SHPWriteTreeLL](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1bdf1b8a413fedd03a8a9ee0/shapefil.h#L393)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Shapefile](https://ru.wikipedia.org/wiki/Shapefile) · [Исходник C: shapefil.h:393 (shapelib: SHPWriteTreeLL)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-393) · [Адаптер LMX: geo.lm2:5233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5233)

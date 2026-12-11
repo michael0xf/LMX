@@ -1,2 +1,2 @@
-const_char_ptr: address number\decimal\decnumber\decSingleVersion()
+const: @char: address number\decimal\decnumber\decSingleVersion()
 int: hasAddress address != 0

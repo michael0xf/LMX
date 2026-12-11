@@ -9,7 +9,7 @@
 # Source must remain unchanged during search/suspension/result access under the source lifetime contract.
 
 RxOctet:
-    []char: source
+    @[]char: source
     int: index
     return: int
     read:
@@ -19,7 +19,7 @@ RxOctet:
         return: value
 
 RxTextBuild:
-    []char: source
+    @[]char: source
     int: profile
     return: @
     make:
@@ -86,9 +86,8 @@ RxTextBuild:
         offsets[used] := byteAt
         sys\resize(units used)
         sys\resize(offsets, used + 1)
-        @: out (@TextView: view 0; int: profile 0; []char: source ""; []int: units []; []int: byteOffsets [])
+        @: out (@TextView: view 0; int: profile 0; @[]char: source 0; []int: units []; []int: byteOffsets [])
         out\profile := profile
-        sys\resize(out\source, length(source))
         out\source := source
         sys\resize(out\units, length(units))
         out\units := units
@@ -99,13 +98,12 @@ RxTextBuild:
 # The public profile constructor validates now, but stores no stale index.
 # Repeated searches prepare their own current index. No change watcher is used.
 RxTextViewMake:
-    []char: source
+    @[]char: source
     int: profile
     return: @
     make:
         @: validated RxTextBuild\make(source := source, profile := profile)
-        @: out (@: prepare @RxTextPrepareSource\make; int: profile 0; []char: source "")
-        sys\resize(out\source, length(source))
+        @: out (@: prepare @RxTextPrepareSource\make; int: profile 0; @[]char: source 0)
         out\source := source
         out\profile := profile
         return: out
@@ -119,13 +117,13 @@ RxPrepare:
         return: prepared
 
 RxUtf8Text:
-    []char: source
+    @[]char: source
     return: @
     utf8Text:
         return: RxTextViewMake\make(source := source, profile := 0)
 
 RxByteText:
-    []char: source
+    @[]char: source
     return: @
     byteText:
         return: RxTextViewMake\make(source := source, profile := 1)

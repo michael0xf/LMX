@@ -1,5 +1,5 @@
 DetectMp3:
-    const_uint8_t_ptr: bytes
+    const: @uint8_t: bytes
     return: int
     run:
         size_t: length 16

@@ -1,5 +1,5 @@
 ReadXmlCheckFilename:
-    const_char_ptr: path
+    const: @char: path
     return: document\xml\libxml2\XML_DEPRECATED_int
     run:
         return: document\xml\libxml2\xmlCheckFilename(path)

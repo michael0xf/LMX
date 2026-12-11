@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L39436) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
+| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L39623) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
 
 ## Операции по назначению
 
@@ -43,7 +43,7 @@ Dataspace описывает размерности и выбранные эле
 | `start`, `op`, `stride`, `count`, `block` | Start, stride, count и block задают начало, шаг, число блоков и их размер по каждой оси. Op выбирает замену, объединение или пересечение с существующей выборкой. |
 | `spaceid`, `buf`, `space1_id`, `space2_id`, `src_id`, `dst_id`, `nalloc`, `offset` | Dataspace или два пространства для сравнения/копирования. Buf/nalloc используется для сериализации описания, elmt_size задаёт размер элемента итератора в байтах. |
 
-- [`document\hdf5\H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L42740)
+- [`document\hdf5\H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L42777)
 
   Подпрограмма 1.4.0 Fortran, представленная в этом выпуске.
 
@@ -51,7 +51,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L42740):**
+  **Форма вызова [`H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L42777):**
 
   ```lm2
   document\hdf5\hdf5\H5Sclose(input_space_id)
@@ -71,19 +71,19 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-474)
 
-  Источник: [H5S.c:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L464) · [H5Spublic.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L174)
+  Источник: [H5S.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-464) · [H5Spublic.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-174) · [Адаптер LMX: document.lm2:42769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42769)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_78d990f6eeb33c54).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46491)
+- [`document\hdf5\H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46529)
 
   H5Scombine_hyperslab() объединяет выбор гиперслоя, заданный `start`, `stride`, `count`  и `block`, с текущим выбором для dataspace `space_id`, создавая новое dataspace для возврата сгенерированного выбора. Если текущий выбор не является гиперплитой, он освобождается, и переданные parameter гиперплиты объединяются с гиперплитой #H5S_SEL_ALL (т. е. выделением, составляющим весь текущий экстент). Если `stride` или блок — NULL, то ему будет присвоено значение `1.`.
 
   **Результат:** \hid_t{dataspace}
 
-  **Форма вызова [`H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46491):**
+  **Форма вызова [`H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46529):**
 
   ```lm2
   document\hdf5\hdf5\H5Scombine_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
@@ -117,19 +117,19 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Shyper.c:10667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-10667)
 
-  Источник: [H5Shyper.c:10637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Shyper.c#L10637) · [H5Spublic.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L192)
+  Источник: [H5Shyper.c:10637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-10637) · [H5Spublic.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-192) · [Адаптер LMX: document.lm2:46509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46509)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f7b275027135e0a8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L46531)
+- [`document\hdf5\H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L46569)
 
   H5Scombine_select() объединяет два выбора гиперслоев space1_id и `space2_id` с операцией, возвращающей новое dataspace с результирующим выбором. Экстент dataspace из `space1_id` копируется в экстент dataspace вновь созданного dataspace.
 
   **Результат:** \hid_t{dataspace}
 
-  **Форма вызова [`H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L46531):**
+  **Форма вызова [`H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L46569):**
 
   ```lm2
   document\hdf5\hdf5\H5Scombine_select(input_space1_id input_op input_space2_id)
@@ -166,13 +166,13 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Shyper.c:10787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-10787)
 
-  Источник: [H5Shyper.c:10764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Shyper.c#L10764) · [H5Spublic.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L223)
+  Источник: [H5Shyper.c:10764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-10764) · [H5Spublic.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-223) · [Адаптер LMX: document.lm2:46556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46556)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1d21b348928b9e05).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L42716)
+- [`document\hdf5\H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L42753)
 
   Представлена подпрограмма 1.4.0 Fortran.
 
@@ -182,7 +182,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L42716):**
+  **Форма вызова [`H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L42753):**
 
   ```lm2
   document\hdf5\hdf5\H5Scopy(input_space_id)
@@ -202,19 +202,19 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-504)
 
-  Источник: [H5S.c:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L492) · [H5Spublic.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L247)
+  Источник: [H5S.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-492) · [H5Spublic.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-247) · [Адаптер LMX: document.lm2:42745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42745)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_80fd6c12dfd19803).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Screate`](../../docs/core_catalog/bindings/document.lm2#L40662)
+- [`document\hdf5\H5Screate`](../../docs/core_catalog/bindings/document.lm2#L40859)
 
   H5Screate() создает новое dataspace определенного type. В настоящее время поддерживаются type #H5S_SCALAR, #H5S_SIMPLE и #H5S_NULL.
 
   **Результат:** \hid_t{dataspace}
 
-  **Форма вызова [`H5Screate`](../../docs/core_catalog/bindings/document.lm2#L40662):**
+  **Форма вызова [`H5Screate`](../../docs/core_catalog/bindings/document.lm2#L40859):**
 
   ```lm2
   document\hdf5\hdf5\H5Screate(input_type)
@@ -247,19 +247,19 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-371)
 
-  Источник: [H5S.c:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L352) · [H5Spublic.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L266)
+  Источник: [H5S.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-352) · [H5Spublic.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-266) · [Адаптер LMX: document.lm2:40851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-40851)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9472f5262db4092c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L56701)
+- [`document\hdf5\H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L56739)
 
   H5Screate_simple() создает новое простое dataspace и открывает его для доступа, возвращая идентификатор dataspace.
 
   **Результат:** \hid_t{dataspace}
 
-  **Форма вызова [`H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L56701):**
+  **Форма вызова [`H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L56739):**
 
   ```lm2
   document\hdf5\hdf5\H5Screate_simple(input_rank input_dims input_maxdims)
@@ -293,13 +293,13 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:1335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1335)
 
-  Источник: [H5Spublic.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L298) · [H5Spublic.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L350)
+  Источник: [H5Spublic.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-298) · [Адаптер LMX: document.lm2:56728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56728) · [H5Spublic.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-350) · [Адаптер LMX: document.lm2:56728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56728)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c2d5abe6aea0eeb0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L41472)
+- [`document\hdf5\H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L41519)
 
   Учитывая объектное описание dataspace в двоичном виде в buffer, H5Sdecode() реконструирует object datatype HDF5 и возвращает для него новый handle object. Бинарное описание object кодируется function H5Sencode(). Пользователь несет ответственность за передачу правильного buffer. type dataspace, адресуемые в этой function, — это нулевое, скалярное и простое пространство. Для простого dataspace информация выбора (например, выбор гиперслоя) также кодируется и декодируется. В библиотеке не реализовано сложное dataspace.
 
@@ -311,7 +311,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L41472):**
+  **Форма вызова [`H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L41519):**
 
   ```lm2
   document\hdf5\hdf5\H5Sdecode(input_buf)
@@ -331,13 +331,13 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1532)
 
-  Источник: [H5S.c:1519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L1519) · [H5Spublic.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L351)
+  Источник: [H5S.c:1519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1519) · [H5Spublic.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-351) · [Адаптер LMX: document.lm2:41499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41499)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a855b06ceb90d6bf).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L53263)
+- [`document\hdf5\H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L53301)
 
   Учитывая идентификатор dataspace `obj_id`, H5Sencode1() преобразует описание dataspace в двоичную форму в buffer. Используя эту двоичную форму в buffer, object dataspace можно реконструировать с помощью H5Sdecode(), чтобы вернуть новый handle object (`hid_t`) для этого dataspace.
 
@@ -348,7 +348,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L53263):**
+  **Форма вызова [`H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L53301):**
 
   ```lm2
   document\hdf5\hdf5\H5Sencode1(input_obj_id input_buf input_nalloc)
@@ -378,13 +378,13 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sdeprec.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sdeprec.c&lang=ru#line-82)
 
-  Источник: [H5Sdeprec.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sdeprec.c#L70) · [H5Spublic.h:1401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1401)
+  Источник: [H5Sdeprec.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sdeprec.c&lang=ru#line-70) · [H5Spublic.h:1401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1401) · [Адаптер LMX: document.lm2:53286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53286)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_03ed1e4ceab4a1f7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L53313)
+- [`document\hdf5\H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L53351)
 
   Учитывая идентификатор dataspace `obj_id`, H5Sencode2() преобразует описание dataspace в двоичную форму в buffer. Используя эту двоичную форму в buffer, object dataspace можно реконструировать с помощью H5Sdecode(), чтобы вернуть новый handle object (#hid_t) для этого dataspace.
 
@@ -395,7 +395,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L53313):**
+  **Форма вызова [`H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L53351):**
 
   ```lm2
   document\hdf5\hdf5\H5Sencode2(input_obj_id input_buf input_nalloc input_fapl)
@@ -426,13 +426,13 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1424)
 
-  Источник: [H5S.c:1410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L1410) · [H5Spublic.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L375)
+  Источник: [H5S.c:1410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1410) · [H5Spublic.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-375) · [Адаптер LMX: document.lm2:53334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53334)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d559aba8e881d2ae).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L41846)
+- [`document\hdf5\H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L41883)
 
   Добавлена подпрограмма 1.4.0 Fortran.
 
@@ -440,7 +440,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L41846):**
+  **Форма вызова [`H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L41883):**
 
   ```lm2
   document\hdf5\hdf5\H5Sextent_copy(input_dst_id input_src_id)
@@ -460,13 +460,13 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-542)
 
-  Источник: [H5S.c:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L532) · [H5Spublic.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L427)
+  Источник: [H5S.c:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-532) · [H5Spublic.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-427) · [Адаптер LMX: document.lm2:41873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41873)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c4b2f5a0fc0e9ce9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L42694)
+- [`document\hdf5\H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L42731)
 
   ------------------------------------------------------------------------- function: H5Sextent_equal
 
@@ -476,7 +476,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L42694):**
+  **Форма вызова [`H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L42731):**
 
   ```lm2
   document\hdf5\hdf5\H5Sextent_equal(input_space1_id input_space2_id)
@@ -491,19 +491,19 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:1878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1878)
 
-  Источник: [H5S.c:1866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L1866) · [H5Spublic.h:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L445)
+  Источник: [H5S.c:1866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1866) · [H5Spublic.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-445) · [Адаптер LMX: document.lm2:42721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42721)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_23ebf0dee9cd3045).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L51859)
+- [`document\hdf5\H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L51897)
 
   H5Sget_regular_hyperslab() принимает идентификатор dataspace spaceid и извлекает значения `start`, `stride`, count и `block` для обычного выбора гиперслоя.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L51859):**
+  **Форма вызова [`H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L51897):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_regular_hyperslab(input_spaceid input_start input_stride input_count input_block)
@@ -524,19 +524,19 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Shyper.c:12473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-12473)
 
-  Источник: [H5Spublic.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L462) · [H5Spublic.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L496)
+  Источник: [H5Spublic.h:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-462) · [Адаптер LMX: document.lm2:51881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51881) · [H5Spublic.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-496) · [Адаптер LMX: document.lm2:51881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51881)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a4639dfa3bf2c104).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L51838)
+- [`document\hdf5\H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L51876)
 
   H5Sget_select_bounds() извлекает координаты ограничивающего прямоугольника, содержащего текущий выбор, и помещает их в buffer, предоставленные пользователем.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L51838):**
+  **Форма вызова [`H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L51876):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_select_bounds(input_spaceid input_start input_end)
@@ -562,17 +562,17 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-613)
 
-  Источник: [H5Spublic.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L498) · [H5Spublic.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L533)
+  Источник: [H5Spublic.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-498) · [Адаптер LMX: document.lm2:51863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51863) · [H5Spublic.h:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-533) · [Адаптер LMX: document.lm2:51863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51863)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8b682029da92001f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L42823)
+- [`document\hdf5\H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L42860)
 
   -------------------------------------------------------------------------- NAME H5Sget_select_elem_npoints  Цель Получить количество точек в текущем выборе элемента USAGE hssize_t H5Sget_select_elem_npoints(dsid) hid_t dsid; IN: dataspace ID выбора для запроса RETURNS Число точек элемента в выборе в случае успеха, отрицательное значение в случае неудачи. Описание Возвращает количество точек элемента в текущем выборе для dataspace. GLOBAL VARIABLES комментарии, ошибки, предположения примеры ревизии LOG --------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L42823):**
+  **Форма вызова [`H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L42860):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_select_elem_npoints(input_spaceid)
@@ -580,19 +580,19 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Spoint.c:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=ru#line-1001)
 
-  Источник: [H5Spoint.c:983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spoint.c#L983) · [H5Spublic.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L534)
+  Источник: [H5Spoint.c:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=ru#line-983) · [H5Spublic.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-534) · [Адаптер LMX: document.lm2:42851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42851)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_dfe8711702771f3c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L51955)
+- [`document\hdf5\H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L51993)
 
   H5Sget_select_elem_pointlist() возвращает список точек элементов в текущем выборе dataspace. `space_id.` Начиная с `startpoint` в списке точек, точки `numpoints` помещаются в пользовательский buffer. Если buffer пользователя заполнится до того, как будут вставлены точки `numpoints`, buffer будет содержать только столько точек, сколько поместится.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L51955):**
+  **Форма вызова [`H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L51993):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_select_elem_pointlist(input_spaceid input_startpoint input_numpoints input_buf)
@@ -611,19 +611,19 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Spoint.c:1649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=ru#line-1649)
 
-  Источник: [H5Spublic.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L561) · [H5Spublic.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L594)
+  Источник: [H5Spublic.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-561) · [Адаптер LMX: document.lm2:51977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51977) · [H5Spublic.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-594) · [Адаптер LMX: document.lm2:51977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51977)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_99f039b108968290).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L51935)
+- [`document\hdf5\H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L51973)
 
   H5Sget_select_hyper_blocklist() возвращает список выбранных в данный момент блоков гиперплиты. Начиная с `startblock`-го блока в списке блоков, блоки `numblocks` помещаются в пользовательский buffer. Если buffer пользователя заполнится до того, как будут вставлены блоки `numblocks`, buffer будет содержать ровно столько блоков, сколько поместится.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L51935):**
+  **Форма вызова [`H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L51973):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_select_hyper_blocklist(input_spaceid input_startblock input_numblocks input_buf)
@@ -640,17 +640,17 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Shyper.c:4864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-4864)
 
-  Источник: [H5Spublic.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L596) · [H5Spublic.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L627)
+  Источник: [H5Spublic.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-596) · [Адаптер LMX: document.lm2:51958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51958) · [H5Spublic.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-627) · [Адаптер LMX: document.lm2:51958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51958)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1b8a0befd3b4b76d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L42832)
+- [`document\hdf5\H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L42869)
 
   -------------------------------------------------------------------------- NAME H5Sget_select_hyper_nblocks  Цель Получить количество блоков гиперплиты в текущем выборе гиперплиты USAGE hssize_t H5Sget_select_hyper_nblocks(dsid) hid_t dsid; IN: dataspace ID выбора для запроса RETURNS Число блоков гиперслоев в выборе в случае успеха, отрицательное значение в случае неудачи.
 
-  **Форма вызова [`H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L42832):**
+  **Форма вызова [`H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L42869):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_select_hyper_nblocks(input_spaceid)
@@ -665,17 +665,17 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Shyper.c:3503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-3503)
 
-  Источник: [H5Shyper.c:3485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Shyper.c#L3485) · [H5Spublic.h:629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L629)
+  Источник: [H5Shyper.c:3485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-3485) · [H5Spublic.h:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-629) · [Адаптер LMX: document.lm2:42851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42851)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_81516fe56d2ba413).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L42838)
+- [`document\hdf5\H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L42875)
 
   Подпрограмма 1.4.0 Fortran, представленная в этом выпуске.
 
-  **Форма вызова [`H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L42838):**
+  **Форма вызова [`H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L42875):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_select_npoints(input_spaceid)
@@ -698,17 +698,17 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-374)
 
-  Источник: [H5Sselect.c:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L356) · [H5Spublic.h:646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L646)
+  Источник: [H5Sselect.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-356) · [H5Spublic.h:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-646) · [Адаптер LMX: document.lm2:42851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42851)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a2c02a068cda5ba1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L42794)
+- [`document\hdf5\H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L42831)
 
   ------------------------------------------------------------------------- NAME H5Sget_select_type  Цель Получить type выбора в dataspace USAGE H5S_sel_type H5Sget_select_type(space_id) hid_t space_id; IN:  object Dataspace для запроса RETURNS Неотрицательный в случае успеха/Отрицательный в случае неудачи. return value — из набора значений перечислимого type H5S_sel_type. описание Эта function извлекает type выбора, определенный в данный момент для dataspace. --------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L42794):**
+  **Форма вызова [`H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L42831):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_select_type(input_spaceid)
@@ -716,19 +716,19 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:1547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-1547)
 
-  Источник: [H5Sselect.c:1531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L1531) · [H5Spublic.h:666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L666)
+  Источник: [H5Sselect.c:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-1531) · [H5Spublic.h:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-666) · [Адаптер LMX: document.lm2:42822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42822)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6a673b778525bc06).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L51821)
+- [`document\hdf5\H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L51859)
 
   H5Sget_simple_extent_dims() возвращает размер и максимальные размеры каждого измерения dataspace `space_id` через parameter `dims` и `maxdims`.
 
   **Результат:** Возвращает количество измерений в dataspace в случае успеха; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L51821):**
+  **Форма вызова [`H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L51859):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_simple_extent_dims(input_space_id input_dims input_maxdims)
@@ -750,13 +750,13 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-918)
 
-  Источник: [H5Spublic.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L705) · [H5Spublic.h:731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L731)
+  Источник: [H5Spublic.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-705) · [Адаптер LMX: document.lm2:51847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51847) · [H5Spublic.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-731) · [Адаптер LMX: document.lm2:51847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51847)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_64382d68f400784b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L42781)
+- [`document\hdf5\H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L42818)
 
   Представлена подпрограмма 1.4.0 Fortran.
 
@@ -765,7 +765,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L42781):**
+  **Форма вызова [`H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L42818):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_simple_extent_ndims(input_space_id)
@@ -785,13 +785,13 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-844)
 
-  Источник: [H5S.c:833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L833) · [H5Spublic.h:732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L732)
+  Источник: [H5S.c:833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-833) · [H5Spublic.h:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-732) · [Адаптер LMX: document.lm2:42810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42810)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a56b9a8f246aec52).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L42759)
+- [`document\hdf5\H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L42796)
 
   Представлена подпрограмма 1.4.0 Fortran.
 
@@ -800,7 +800,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L42759):**
+  **Форма вызова [`H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L42796):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_simple_extent_npoints(input_space_id)
@@ -820,13 +820,13 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-755)
 
-  Источник: [H5S.c:744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L744) · [H5Spublic.h:750](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L750)
+  Источник: [H5S.c:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-744) · [H5Spublic.h:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-750) · [Адаптер LMX: document.lm2:42788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42788)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ca1d117fae20616d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L42728)
+- [`document\hdf5\H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L42765)
 
   Добавлена подпрограмма 1.4.0 Fortran.
 
@@ -836,7 +836,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L42728):**
+  **Форма вызова [`H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L42765):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_simple_extent_type(input_space_id)
@@ -871,17 +871,17 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:1699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1699)
 
-  Источник: [H5S.c:1687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L1687) · [H5Spublic.h:769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L769)
+  Источник: [H5S.c:1687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1687) · [H5Spublic.h:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-769) · [Адаптер LMX: document.lm2:42757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42757)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_27e0aa890a1b54c7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L42848)
+- [`document\hdf5\H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L42885)
 
   spaceid и запрашивает type выбора гиперплиты.
 
-  **Форма вызова [`H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L42848):**
+  **Форма вызова [`H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L42885):**
 
   ```lm2
   document\hdf5\hdf5\H5Sis_regular_hyperslab(input_spaceid)
@@ -909,17 +909,17 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Shyper.c:12427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-12427)
 
-  Источник: [H5Shyper.c:12406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Shyper.c#L12406) · [H5Spublic.h:787](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L787)
+  Источник: [H5Shyper.c:12406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-12406) · [H5Spublic.h:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-787) · [Адаптер LMX: document.lm2:42879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42879)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b39c64de88cc0829).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L42769)
+- [`document\hdf5\H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L42806)
 
   Добавлена подпрограмма 1.4.0 Fortran.
 
-  **Форма вызова [`H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L42769):**
+  **Форма вызова [`H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L42806):**
 
   ```lm2
   document\hdf5\hdf5\H5Sis_simple(input_space_id)
@@ -941,19 +941,19 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1164)
 
-  Источник: [H5S.c:1149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L1149) · [H5Spublic.h:809](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L809)
+  Источник: [H5S.c:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1149) · [H5Spublic.h:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-809) · [Адаптер LMX: document.lm2:42800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42800)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_383814e7929d7e5c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L46548)
+- [`document\hdf5\H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L46586)
 
   H5Smodify_select() уточняет существующий выбор гиперплиты space1_id с помощью операции `op`, используя вторую гиперплиту space2_id. Первый выбор изменен и теперь содержит результат `space1_id`, обработанный `space2_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L46548):**
+  **Форма вызова [`H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L46586):**
 
   ```lm2
   document\hdf5\hdf5\H5Smodify_select(input_space1_id input_op input_space2_id)
@@ -985,19 +985,19 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Shyper.c:10917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-10917)
 
-  Источник: [H5Shyper.c:10894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Shyper.c#L10894) · [H5Spublic.h:829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L829)
+  Источник: [H5Shyper.c:10894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-10894) · [H5Spublic.h:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-829) · [Адаптер LMX: document.lm2:46573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46573)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9331efddb8c28abc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L53795)
+- [`document\hdf5\H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L53833)
 
   H5Soffset_simple() устанавливает offset простого dataspace space_id. array offset должен содержать то же количество элементов, что и количество измерений dataspace. Если для array offset установлено значение NULL, offset для dataspace сбрасывается до 0 во всех измерениях.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L53795):**
+  **Форма вызова [`H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L53833):**
 
   ```lm2
   document\hdf5\hdf5\H5Soffset_simple(input_space_id input_offset)
@@ -1025,19 +1025,19 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-125)
 
-  Источник: [H5Sselect.c:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L108) · [H5Spublic.h:852](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L852)
+  Источник: [H5Sselect.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-108) · [H5Spublic.h:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-852) · [Адаптер LMX: document.lm2:53822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53822)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5726f29806f151c7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L42680)
+- [`document\hdf5\H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L42717)
 
   H5Ssel_iter_close() закрывает iterator выбора dataspace, указанный `sel_iter_id`, освобождая его состояние.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L42680):**
+  **Форма вызова [`H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L42717):**
 
   ```lm2
   document\hdf5\hdf5\H5Ssel_iter_close(input_sel_iter_id)
@@ -1062,19 +1062,19 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:3152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-3152)
 
-  Источник: [H5Sselect.c:3133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L3133) · [H5Spublic.h:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L881)
+  Источник: [H5Sselect.c:3133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-3133) · [H5Spublic.h:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-881) · [Адаптер LMX: document.lm2:42710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42710)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a3cc6e824f4c48df).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L55864)
+- [`document\hdf5\H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L55902)
 
   `H5S_SEL_ITER_GET_SEQ_LIST_SORTED` `H5S_SEL_ITER_SHARE_WITH_DATASPACE` H5Ssel_iter_create()  создает iterator выбора и инициализирует его, начиная с первого элемента, выбранного в dataspace.
 
   **Результат:** \hid_t{действительный iterator выбора dataspace}
 
-  **Форма вызова [`H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L55864):**
+  **Форма вызова [`H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L55902):**
 
   ```lm2
   document\hdf5\hdf5\H5Ssel_iter_create(input_spaceid input_elmt_size input_flags)
@@ -1100,19 +1100,19 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:2834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-2834)
 
-  Источник: [H5Sselect.c:2814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L2814) · [H5Spublic.h:897](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L897)
+  Источник: [H5Sselect.c:2814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-2814) · [H5Spublic.h:897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-897) · [Адаптер LMX: document.lm2:55890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55890)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7a701e47c73a9d0c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L55802)
+- [`document\hdf5\H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L55840)
 
   H5Ssel_iter_get_seq_list() извлекает список пар offset/длины (список "sequences"), соответствующих выбранным элементам для iterator `sel_iter_id`, в соответствии с порядком итерации для iterator. Возвращаемые длины указаны в byte, а не в элементах.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L55802):**
+  **Форма вызова [`H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L55840):**
 
   ```lm2
   document\hdf5\hdf5\H5Ssel_iter_get_seq_list(input_sel_iter_id input_maxseq input_maxelmts input_nseq input_nelmts input_off input_len)
@@ -1136,19 +1136,19 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:2916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-2916)
 
-  Источник: [H5Spublic.h:915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L915) · [H5Spublic.h:961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L961)
+  Источник: [H5Spublic.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-915) · [Адаптер LMX: document.lm2:55819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55819) · [H5Spublic.h:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-961) · [Адаптер LMX: document.lm2:55819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55819)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f185b22ff9e9a082).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L42669)
+- [`document\hdf5\H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L42706)
 
   H5Ssel_iter_reset() сбрасывает iterator выбора dataspace обратно в исходное состояние, чтобы iterator можно было снова использовать для итерации.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L42669):**
+  **Форма вызова [`H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L42706):**
 
   ```lm2
   document\hdf5\hdf5\H5Ssel_iter_reset(input_sel_iter_id input_space_id)
@@ -1173,19 +1173,19 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:3047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-3047)
 
-  Источник: [H5Sselect.c:3025](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L3025) · [H5Spublic.h:963](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L963)
+  Источник: [H5Sselect.c:3025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-3025) · [H5Spublic.h:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-963) · [Адаптер LMX: document.lm2:42696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42696)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_89753ec61e4e2262).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L53808)
+- [`document\hdf5\H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L53846)
 
   H5Sselect_adjust() сдвигает выбранное dataspace на указанное логическое offset в пределах экстента dataspace.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L53808):**
+  **Форма вызова [`H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L53846):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_adjust(input_spaceid input_offset)
@@ -1210,17 +1210,17 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-1000)
 
-  Источник: [H5Sselect.c:981](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L981) · [H5Spublic.h:983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L983)
+  Источник: [H5Sselect.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-981) · [H5Spublic.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-983) · [Адаптер LMX: document.lm2:53837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53837)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8a6ed12b759487fc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L42804)
+- [`document\hdf5\H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L42841)
 
   dspace_id.
 
-  **Форма вызова [`H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L42804):**
+  **Форма вызова [`H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L42841):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_all(input_spaceid)
@@ -1246,17 +1246,17 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sall.c:1159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sall.c&lang=ru#line-1159)
 
-  Источник: [H5Sall.c:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sall.c#L1141) · [H5Spublic.h:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1001)
+  Источник: [H5Sall.c:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sall.c&lang=ru#line-1141) · [H5Spublic.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1001) · [Адаптер LMX: document.lm2:42835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42835)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_470224b972a5ca75).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L41855)
+- [`document\hdf5\H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L41892)
 
   ---------------------------------------------------------- NAME H5Sselect_copy  Цель Копировать выделенный фрагмент из одного dataspace в другое USAGE herr_t H5Sselect_copy(dst, src) hid_t dst; OUT: ID  dataspace назначения hid_t src; IN: ID из исходного dataspace
 
-  **Форма вызова [`H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L41855):**
+  **Форма вызова [`H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L41892):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_copy(input_dst_id input_src_id)
@@ -1275,19 +1275,19 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-171)
 
-  Источник: [H5Sselect.c:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L149) · [H5Spublic.h:1021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1021)
+  Источник: [H5Sselect.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-149) · [H5Spublic.h:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1021) · [Адаптер LMX: document.lm2:41873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41873)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_cae7f2761d4761a9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L46569)
+- [`document\hdf5\H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L46607)
 
   H5Sselect_elements() выбирает элементы array, которые будут включены в выборку для dataspace `space_id`. Это называется выбором точки.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L46569):**
+  **Форма вызова [`H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L46607):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_elements(input_space_id input_op input_num_elem input_coord)
@@ -1367,19 +1367,19 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Spoint.c:2458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=ru#line-2458)
 
-  Источник: [H5Spoint.c:2427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spoint.c#L2427) · [H5Spublic.h:1039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1039)
+  Источник: [H5Spoint.c:2427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=ru#line-2427) · [H5Spublic.h:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1039) · [Адаптер LMX: document.lm2:46591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46591)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fe7457cb56a543ce).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46513)
+- [`document\hdf5\H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46551)
 
   H5Sselect_hyperslab() выбирает область гиперслоя для добавления к текущей выбранной области для dataspace, указанного space_id.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46513):**
+  **Форма вызова [`H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46551):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
@@ -1466,19 +1466,19 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Shyper.c:10344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-10344)
 
-  Источник: [H5Shyper.c:10317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Shyper.c#L10317) · [H5Spublic.h:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1138)
+  Источник: [H5Shyper.c:10317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=ru#line-10317) · [H5Spublic.h:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1138) · [Адаптер LMX: document.lm2:46533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46533)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_35fdb579fa434aac).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L53716)
+- [`document\hdf5\H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L53754)
 
   H5Sselect_intersect_block() проверяет, пересекается ли текущий выбор `space_id` в dataspace с блоком, указанным `start` и `end.`.
 
   **Результат:** \htri_t
 
-  **Форма вызова [`H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L53716):**
+  **Форма вызова [`H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L53754):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_intersect_block(input_space_id input_start input_end)
@@ -1507,17 +1507,17 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-2006)
 
-  Источник: [H5Sselect.c:1983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L1983) · [H5Spublic.h:1247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1247)
+  Источник: [H5Sselect.c:1983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-1983) · [H5Spublic.h:1247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1247) · [Адаптер LMX: document.lm2:53742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53742)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4c2d7946fb4256db).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L42810)
+- [`document\hdf5\H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L42847)
 
   space_id, чтобы не включать элементы.
 
-  **Форма вызова [`H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L42810):**
+  **Форма вызова [`H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L42847):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_none(input_spaceid)
@@ -1540,17 +1540,17 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Snone.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Snone.c&lang=ru#line-1060)
 
-  Источник: [H5Snone.c:1042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Snone.c#L1042) · [H5Spublic.h:1269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1269)
+  Источник: [H5Snone.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Snone.c&lang=ru#line-1042) · [H5Spublic.h:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1269) · [Адаптер LMX: document.lm2:42835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42835)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4b996cfc3a7b767f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L42885)
+- [`document\hdf5\H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L42922)
 
   src_intersect_space_id и `src_space_id` проецируются от src_space до `dst_space` в случае успеха, отрицательные в случае неудачи.
 
-  **Форма вызова [`H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L42885):**
+  **Форма вызова [`H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L42922):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_project_intersection(input_src_space_id input_dst_space_id input_src_intersect_space_id)
@@ -1587,17 +1587,17 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:2683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-2683)
 
-  Источник: [H5Sselect.c:2650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L2650) · [H5Spublic.h:1285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1285)
+  Источник: [H5Sselect.c:2650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-2650) · [H5Spublic.h:1285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1285) · [Адаптер LMX: document.lm2:42909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42909)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_80450fca1855570c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L42704)
+- [`document\hdf5\H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L42741)
 
   ------------------------------------------------------------------------- NAME H5Sselect_shape_same  Цель Проверить, имеют ли два выбора одинаковую форму USAGE htri_t H5Sselect_shape_same(space1_id, space2_id) hid_t space1_id; IN: ID of 1-й pointer dataspace для сравнения hid_t space2_id; IN: ID of 2-й pointer dataspace для сравнения RETURNS true/false/FAIL описание Проверяет, находится ли текущий выбор в dataspace имеют одинаковую размерность и форму.
 
-  **Форма вызова [`H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L42704):**
+  **Форма вызова [`H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L42741):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_shape_same(input_space1_id input_space2_id)
@@ -1612,17 +1612,17 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:1904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-1904)
 
-  Источник: [H5Sselect.c:1883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L1883) · [H5Spublic.h:1309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1309)
+  Источник: [H5Sselect.c:1883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-1883) · [H5Spublic.h:1309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1309) · [Адаптер LMX: document.lm2:42721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42721)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0ea4eb14e5a5063f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L42854)
+- [`document\hdf5\H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L42891)
 
   space_id находится в пределах dataspace, если используется текущее offset dataspace.
 
-  **Форма вызова [`H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L42854):**
+  **Форма вызова [`H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L42891):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_valid(input_spaceid)
@@ -1650,17 +1650,17 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5Sselect.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-443)
 
-  Источник: [H5Sselect.c:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L422) · [H5Spublic.h:1329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1329)
+  Источник: [H5Sselect.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=ru#line-422) · [H5Spublic.h:1329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1329) · [Адаптер LMX: document.lm2:42879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42879)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_30314a405f30a16a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L42747)
+- [`document\hdf5\H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L42784)
 
   1.10.7, 1.12.1 Поведение function изменилось. Предыдущее поведение заключалось в установке class #H5S_NO_CLASS. 1.4.0 Fortran. Была введена подпрограмма.
 
-  **Форма вызова [`H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L42747):**
+  **Форма вызова [`H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L42784):**
 
   ```lm2
   document\hdf5\hdf5\H5Sset_extent_none(input_space_id)
@@ -1683,19 +1683,19 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:1731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1731)
 
-  Источник: [H5S.c:1716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L1716) · [H5Spublic.h:1347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1347)
+  Источник: [H5S.c:1716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1716) · [H5Spublic.h:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1347) · [Адаптер LMX: document.lm2:42769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42769)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_432941369edf0c84).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L52031)
+- [`document\hdf5\H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L52069)
 
   H5Sset_extent_simple() устанавливает или сбрасывает размер существующего dataspace.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L52031):**
+  **Форма вызова [`H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L52069):**
 
   ```lm2
   document\hdf5\hdf5\H5Sset_extent_simple(input_space_id input_rank input_dims input_max)
@@ -1716,13 +1716,13 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5S.c:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-1208)
 
-  Источник: [H5Spublic.h:1366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1366) · [H5Spublic.h:1392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1392)
+  Источник: [H5Spublic.h:1366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1366) · [Адаптер LMX: document.lm2:52056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52056) · [H5Spublic.h:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=ru#line-1392) · [Адаптер LMX: document.lm2:52056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52056)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ec6983e79dbfb335).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L43332)
+- [`document\hdf5\H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L43349)
 
   H5set_free_list_limits() устанавливает ограничения на размер всех type свободных списков. Библиотека HDF5 использует свободные списки для управления memory. Используемые type списков свободных: Обычные списки свободных управляют memory для отдельных внутренних structure данных. Списки свободных array управляют memory для array внутренних structure данных. Списки свободных блоков управляют memory для блоков byte произвольного размера. Фабричные свободные списки управляют memory для блоков byte фиксированного размера.
 
@@ -1734,7 +1734,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L43332):**
+  **Форма вызова [`H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L43349):**
 
   ```lm2
   document\hdf5\hdf5\H5set_free_list_limits(input_reg_global_lim input_reg_list_lim input_arr_global_lim input_arr_list_lim input_blk_global_lim input_blk_list_lim)
@@ -1768,7 +1768,7 @@ Dataspace описывает размерности и выбранные эле
 
   **Реализация C:** [H5.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-603)
 
-  Источник: [H5.c:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5.c#L575) · [H5public.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5public.h#L627)
+  Источник: [H5.c:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-575) · [H5public.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-627) · [Адаптер LMX: document.lm2:43324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43324)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2890725324989596).
 
@@ -1810,7 +1810,7 @@ DataPoints:
 | `op_data`, `func`, `ctx` | Callback обхода/преобразования и передаваемое ему пользовательское состояние. Callback получает сведения о текущем объекте по своему контракту. |
 | `idx_type`, `order`, `n`, `buf`, `idx`, `ainfo`, `size` | Вид индекса, порядок обхода и позиция n выбирают объект. Структура info или буфер заданной ёмкости получает его метаданные/имя; fields выбирает состав сведений. |
 
-- [`document\hdf5\H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L41586)
+- [`document\hdf5\H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L41623)
 
   attr_id и освобождает идентификатор.
 
@@ -1818,7 +1818,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L41586):**
+  **Форма вызова [`H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L41623):**
 
   ```lm2
   document\hdf5\hdf5\H5Aclose(input_attr_id)
@@ -1842,13 +1842,13 @@ DataPoints:
 
   **Реализация C:** [H5A.c:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2242)
 
-  Источник: [H5A.c:2230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L2230) · [H5Apublic.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L76)
+  Источник: [H5A.c:2230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2230) · [H5Apublic.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-76) · [Адаптер LMX: document.lm2:41616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41616)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a0fd26888871d49e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L44791)
+- [`document\hdf5\H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L44810)
 
   ------------------------------------------------------------------------- function: H5Aclose_async
 
@@ -1856,7 +1856,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L44791):**
+  **Форма вызова [`H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L44810):**
 
   ```lm2
   document\hdf5\hdf5\H5Aclose_async(input_app_file input_app_func input_app_line input_attr_id input_es_id)
@@ -1871,13 +1871,13 @@ DataPoints:
 
   **Реализация C:** [H5A.c:2272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2272)
 
-  Источник: [H5A.c:2262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L2262) · [H5Apublic.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L97)
+  Источник: [H5A.c:2262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2262) · [H5Apublic.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-97) · [Адаптер LMX: document.lm2:44792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44792)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_71a0162bffe3ebb8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L49600)
+- [`document\hdf5\H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L49638)
 
   H5Acreate1() создает атрибут `name`, который прикрепляется к object, указанному идентификатором `loc_id.`.
 
@@ -1887,7 +1887,7 @@ DataPoints:
 
   \plist_unused{acpl}
 
-  **Форма вызова [`H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L49600):**
+  **Форма вызова [`H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L49638):**
 
   ```lm2
   document\hdf5\hdf5\H5Acreate1(input_loc_id input_name input_type_id input_space_id input_acpl_id)
@@ -1923,13 +1923,13 @@ DataPoints:
 
   **Реализация C:** [H5Adeprec.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=ru#line-103)
 
-  Источник: [H5Adeprec.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Adeprec.c#L75) · [H5Apublic.h:1115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L1115)
+  Источник: [H5Adeprec.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=ru#line-75) · [H5Apublic.h:1115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1115) · [Адаптер LMX: document.lm2:49623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49623)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fe298019fa21641b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L49650)
+- [`document\hdf5\H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L49688)
 
   H5Acreate2() создает атрибут `attr_name`, который прикрепляется к object, указанному идентификатором `loc_id.`.
 
@@ -1941,7 +1941,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L49650):**
+  **Форма вызова [`H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L49688):**
 
   ```lm2
   document\hdf5\hdf5\H5Acreate2(input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id)
@@ -1985,13 +1985,13 @@ DataPoints:
 
   **Реализация C:** [H5A.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-224)
 
-  Источник: [H5A.c:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L190) · [H5Apublic.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L108)
+  Источник: [H5A.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-190) · [H5Apublic.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-108) · [Адаптер LMX: document.lm2:49669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49669)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5f674b5a598ecd95).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L44314)
+- [`document\hdf5\H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L44333)
 
   ------------------------------------------------------------------------- function: H5Acreate_sync
 
@@ -2000,7 +2000,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L44314):**
+  **Форма вызова [`H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L44333):**
 
   ```lm2
   document\hdf5\hdf5\H5Acreate_async(input_app_file input_app_func input_app_line input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_es_id)
@@ -2015,19 +2015,19 @@ DataPoints:
 
   **Реализация C:** [H5A.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-250)
 
-  Источник: [H5A.c:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L239) · [H5Apublic.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L149)
+  Источник: [H5A.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-239) · [H5Apublic.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-149) · [Адаптер LMX: document.lm2:44302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44302)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_02345c5862070583).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48819)
+- [`document\hdf5\H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48857)
 
   H5Acreate_by_name() создает атрибут `attr_name`, который прикрепляется к object, указанному `loc_id` и `obj_name.`.
 
   **Результат:** \hid_ti{атрибут}
 
-  **Форма вызова [`H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48819):**
+  **Форма вызова [`H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48857):**
 
   ```lm2
   document\hdf5\hdf5\H5Acreate_by_name(input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id)
@@ -2069,13 +2069,13 @@ DataPoints:
 
   **Реализация C:** [H5A.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-372)
 
-  Источник: [H5A.c:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L341) · [H5Apublic.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L163)
+  Источник: [H5A.c:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-341) · [H5Apublic.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-163) · [Адаптер LMX: document.lm2:48835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48835)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0514ae6409386204).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44036)
+- [`document\hdf5\H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44053)
 
   ------------------------------------------------------------------------- function: H5Acreate_by_name_async
 
@@ -2084,7 +2084,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44036):**
+  **Форма вызова [`H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44053):**
 
   ```lm2
   document\hdf5\hdf5\H5Acreate_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id input_es_id)
@@ -2099,19 +2099,19 @@ DataPoints:
 
   **Реализация C:** [H5A.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-399)
 
-  Источник: [H5A.c:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L388) · [H5Apublic.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L203)
+  Источник: [H5A.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-388) · [H5Apublic.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-203) · [Адаптер LMX: document.lm2:44018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44018)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_efc2a4fcaf713b69).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L47289)
+- [`document\hdf5\H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L47327)
 
   H5Adelete() удаляет атрибут, указанный по его имени, attr_name, из файла, dataset, группы или именованного datatype.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L47289):**
+  **Форма вызова [`H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L47327):**
 
   ```lm2
   document\hdf5\hdf5\H5Adelete(input_loc_id input_attr_name)
@@ -2134,19 +2134,19 @@ DataPoints:
 
   **Реализация C:** [H5A.c:2047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2047)
 
-  Источник: [H5A.c:2032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L2032) · [H5Apublic.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L219)
+  Источник: [H5A.c:2032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2032) · [H5Apublic.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-219) · [Адаптер LMX: document.lm2:47317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b4f05fd1e24a02c6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47856)
+- [`document\hdf5\H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47894)
 
   H5Adelete_by_idx() удаляет из object атрибут, указанный его местоположением в index.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47856):**
+  **Форма вызова [`H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47894):**
 
   ```lm2
   document\hdf5\hdf5\H5Adelete_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_lapl_id)
@@ -2193,19 +2193,19 @@ DataPoints:
 
   **Реализация C:** [H5A.c:2179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2179)
 
-  Источник: [H5A.c:2154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L2154) · [H5Apublic.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L245)
+  Источник: [H5A.c:2154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2154) · [H5Apublic.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-245) · [Адаптер LMX: document.lm2:47877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47877)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_84035a3dda762a92).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L48751)
+- [`document\hdf5\H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L48789)
 
   H5Adelete_by_name() удаляет атрибут `attr_name` из object, указанного местоположением и именем, `loc_id` и obj_name соответственно.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L48751):**
+  **Форма вызова [`H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L48789):**
 
   ```lm2
   document\hdf5\hdf5\H5Adelete_by_name(input_loc_id input_obj_name input_attr_name input_lapl_id)
@@ -2239,13 +2239,13 @@ DataPoints:
 
   **Реализация C:** [H5A.c:2108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2108)
 
-  Источник: [H5A.c:2091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L2091) · [H5Apublic.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L285)
+  Источник: [H5A.c:2091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2091) · [H5Apublic.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-285) · [Адаптер LMX: document.lm2:48775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48775)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1646fdc13000b899).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L47420)
+- [`document\hdf5\H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L47458)
 
   H5Aexists() определяет, существует ли атрибут `attr_name` для object, указанного `obj_id.`.
 
@@ -2256,7 +2256,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L47420):**
+  **Форма вызова [`H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L47458):**
 
   ```lm2
   document\hdf5\hdf5\H5Aexists(input_obj_id input_attr_name)
@@ -2276,17 +2276,17 @@ DataPoints:
 
   **Реализация C:** [H5A.c:2415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2415)
 
-  Источник: [H5A.c:2403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L2403) · [H5Apublic.h:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L311)
+  Источник: [H5A.c:2403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2403) · [H5Apublic.h:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-311) · [Адаптер LMX: document.lm2:47447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47447)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0e84712e82e06700).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L44742)
+- [`document\hdf5\H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L44761)
 
   ------------------------------------------------------------------------- Имя H5Aexists_async Назначение Асинхронная версия H5Aexists Результат Неотрицательное значение в случае успеха/Отрицательное значение в случае неудачи --------------------------------------------------------------------------
 
-  **Форма вызова [`H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L44742):**
+  **Форма вызова [`H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L44761):**
 
   ```lm2
   document\hdf5\hdf5\H5Aexists_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_exists input_es_id)
@@ -2294,13 +2294,13 @@ DataPoints:
 
   **Реализация C:** [H5A.c:2443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2443)
 
-  Источник: [H5A.c:2434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L2434) · [H5Apublic.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L330)
+  Источник: [H5A.c:2434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2434) · [H5Apublic.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-330) · [Адаптер LMX: document.lm2:44741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44741)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fcf0d63c7ff3dd8d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48771)
+- [`document\hdf5\H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48809)
 
   H5Aexists_by_name() определяет, существует ли атрибут attr_name у object. Этот object определяется его местоположением и именем `loc_id` и `obj_name` соответственно.
 
@@ -2311,7 +2311,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48771):**
+  **Форма вызова [`H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48809):**
 
   ```lm2
   document\hdf5\hdf5\H5Aexists_by_name(input_obj_id input_obj_name input_attr_name input_lapl_id)
@@ -2336,17 +2336,17 @@ DataPoints:
 
   **Реализация C:** [H5A.c:2528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2528)
 
-  Источник: [H5A.c:2517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L2517) · [H5Apublic.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L342)
+  Источник: [H5A.c:2517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2517) · [H5Apublic.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-342) · [Адаптер LMX: document.lm2:48793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48793)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4c7f9d006f5c4bdc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44098)
+- [`document\hdf5\H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44115)
 
   ------------------------------------------------------------------------- NAME H5Aexists_by_name_async Назначение Асинхронная версия H5Aexists_by_name RETURNS Неотрицательный в случае успеха/Отрицательный в случае неудачи -------------------------------------------------------------------------------------------------------
 
-  **Форма вызова [`H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44098):**
+  **Форма вызова [`H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44115):**
 
   ```lm2
   document\hdf5\hdf5\H5Aexists_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_exists input_lapl_id input_es_id)
@@ -2354,17 +2354,17 @@ DataPoints:
 
   **Реализация C:** [H5A.c:2556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2556)
 
-  Источник: [H5A.c:2547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L2547) · [H5Apublic.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L373)
+  Источник: [H5A.c:2547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-2547) · [H5Apublic.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-373) · [Адаптер LMX: document.lm2:44091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44091)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a758938329d7163b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41559)
+- [`document\hdf5\H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41596)
 
   ------------------------------------------------------------------------- NAME H5Aget_create_plist function Получает копию списка свойств создания для атрибута USAGE hssize_t H5Aget_create_plist (attr_id, buf_size, buf) hid_t attr_id; IN: Attribute для получения имени RETURNS Эта function возвращает ID копии списка свойств создания атрибута, или H5I_INVALID_HID при сбое.
 
-  **Форма вызова [`H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41559):**
+  **Форма вызова [`H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41596):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_create_plist(input_attr_id)
@@ -2382,19 +2382,19 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1190)
 
-  Источник: [H5A.c:1170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L1170) · [H5Apublic.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L387)
+  Источник: [H5A.c:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1170) · [H5Apublic.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-387) · [Адаптер LMX: document.lm2:41588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41588)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6bad3d29eebdb24e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L52463)
+- [`document\hdf5\H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L52501)
 
   H5Aget_info() извлекает информацию об атрибуте, находя атрибут с идентификатором атрибута `attr_id.`. Информация об атрибуте возвращается в структуре `ainfo`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L52463):**
+  **Форма вызова [`H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L52501):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_info(input_attr_id input_ainfo)
@@ -2409,19 +2409,19 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1423)
 
-  Источник: [H5Apublic.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L408) · [H5Apublic.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L425)
+  Источник: [H5Apublic.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-408) · [Адаптер LMX: document.lm2:52491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52491) · [H5Apublic.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-425) · [Адаптер LMX: document.lm2:52491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52491)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fe0997a5589d0065).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47908)
+- [`document\hdf5\H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47946)
 
   H5Aget_info_by_idx() извлекает информацию для атрибута, прикрепленного к object, который определяется его местоположением и именем, `loc_id` и `obj_name` соответственно. Атрибут находится по его индексной позиции, а информация об атрибуте возвращается в структуре `ainfo`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47908):**
+  **Форма вызова [`H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47946):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_info_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_ainfo input_lapl_id)
@@ -2440,19 +2440,19 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1522)
 
-  Источник: [H5Apublic.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L427) · [H5Apublic.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L460)
+  Источник: [H5Apublic.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-427) · [Адаптер LMX: document.lm2:47924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47924) · [H5Apublic.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-460) · [Адаптер LMX: document.lm2:47924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47924)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4d4120c7e31283ee).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L48888)
+- [`document\hdf5\H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L48926)
 
   H5Aget_info_by_name() извлекает информацию для атрибута attr_name, который прикреплен к object, указанному его местоположением и именем, `loc_id` и `obj_name` соответственно. Информация об атрибуте возвращается в структуре `ainfo`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L48888):**
+  **Форма вызова [`H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L48926):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_info_by_name(input_loc_id input_obj_name input_attr_name input_ainfo input_lapl_id)
@@ -2469,19 +2469,19 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1463)
 
-  Источник: [H5Apublic.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L463) · [H5Apublic.h:489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L489)
+  Источник: [H5Apublic.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-463) · [Адаптер LMX: document.lm2:48908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48908) · [H5Apublic.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-489) · [Адаптер LMX: document.lm2:48908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48908)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6dac06d814b2b705).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L55612)
+- [`document\hdf5\H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L55650)
 
   H5Aget_name() извлекает имя атрибута, указанного идентификатором `attr_id.`.
 
   **Результат:** Возвращает длину имени атрибута, которая в случае успеха может быть длиннее `buf_size`. В противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L55612):**
+  **Форма вызова [`H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L55650):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_name(input_attr_id input_buf_size input_buf)
@@ -2498,19 +2498,19 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1243)
 
-  Источник: [H5Apublic.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L492) · [H5Apublic.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L513)
+  Источник: [H5Apublic.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-492) · [Адаптер LMX: document.lm2:55638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55638) · [H5Apublic.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-513) · [Адаптер LMX: document.lm2:55638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55638)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_20576538e4077374).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48173)
+- [`document\hdf5\H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48211)
 
   H5Aget_name_by_idx() извлекает имя атрибута, прикрепленного к object, которое определяется его местоположением и именем, `loc_id` и `obj_name` соответственно. Атрибут располагается по его индексной позиции, размер имени указывается в `size`, а имя атрибута возвращается в `name.`.
 
   **Результат:** Возвращает размер имени атрибута в byte в случае успеха; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48173):**
+  **Форма вызова [`H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48211):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_name_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_name input_size input_lapl_id)
@@ -2531,17 +2531,17 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1308)
 
-  Источник: [H5Apublic.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L515) · [H5Apublic.h:552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L552)
+  Источник: [H5Apublic.h:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-515) · [Адаптер LMX: document.lm2:48188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48188) · [H5Apublic.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-552) · [Адаптер LMX: document.lm2:48188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48188)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2d6885fa998466fa).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L42258)
+- [`document\hdf5\H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L42295)
 
   ------------------------------------------------------------------------- NAME H5Aget_num_attrs  Цель Определяет количество атрибутов, прикрепленных к object.
 
-  **Форма вызова [`H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L42258):**
+  **Форма вызова [`H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L42295):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_num_attrs(input_loc_id)
@@ -2556,17 +2556,17 @@ DataPoints:
 
   **Реализация C:** [H5Adeprec.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=ru#line-312)
 
-  Источник: [H5Adeprec.c:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Adeprec.c#L293) · [H5Apublic.h:1150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L1150)
+  Источник: [H5Adeprec.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=ru#line-293) · [H5Apublic.h:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1150) · [Адаптер LMX: document.lm2:42286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42286)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_975f49262a29152c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L41567)
+- [`document\hdf5\H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L41604)
 
   ------------------------------------------------------------------------- NAME H5Aget_space  Цель Получает копию dataspace для атрибута USAGE hid_t H5Aget_space (attr_id) hid_t attr_id; IN: Attribute для получения dataspace RETURNS dataspace ID в случае успеха, H5I_INVALID_HID в случае сбоя
 
-  **Форма вызова [`H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L41567):**
+  **Форма вызова [`H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L41604):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_space(input_attr_id)
@@ -2583,13 +2583,13 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1099)
 
-  Источник: [H5A.c:1082](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L1082) · [H5Apublic.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L556)
+  Источник: [H5A.c:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1082) · [H5Apublic.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-556) · [Адаптер LMX: document.lm2:41588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41588)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8bbcf81a661432e0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41598)
+- [`document\hdf5\H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41635)
 
   ------------------------------------------------------------------------- function: H5Aget_storage_size
 
@@ -2599,7 +2599,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41598):**
+  **Форма вызова [`H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41635):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_storage_size(input_attr_id)
@@ -2629,17 +2629,17 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1384)
 
-  Источник: [H5A.c:1369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L1369) · [H5Apublic.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L575)
+  Источник: [H5A.c:1369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1369) · [H5Apublic.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-575) · [Адаптер LMX: document.lm2:41627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41627)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5356d9e14626f9b1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L41575)
+- [`document\hdf5\H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L41612)
 
   ------------------------------------------------------------------------- NAME H5Aget_type  Цель Получает копию datatype для атрибута USAGE hid_t H5Aget_type (attr_id) hid_t attr_id; IN: Attribute для получения datatype RETURNS datatype ID в случае успеха, H5I_INVALID_HID в случае неудачи
 
-  **Форма вызова [`H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L41575):**
+  **Форма вызова [`H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L41612):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_type(input_attr_id)
@@ -2656,13 +2656,13 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1143)
 
-  Источник: [H5A.c:1126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L1126) · [H5Apublic.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L593)
+  Источник: [H5A.c:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1126) · [H5Apublic.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-593) · [Адаптер LMX: document.lm2:41588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41588)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b7cbf7e27b1750ae).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L55177)
+- [`document\hdf5\H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L55215)
 
   H5Aiterate1() перебирает атрибуты object, указанные его идентификатором `loc_id.`. object может быть группой, dataset или именованным datatype. Для каждого атрибута object операторной function `op.` передаются `op_data` и некоторая дополнительная информация, указанная ниже. Итерация начинается с атрибута, указанного его index `idx`; index следующего атрибута, который будет обработан operator op, возвращается в `idx.`. Если `idx` является null pointer, то обрабатываются все атрибуты.
 
@@ -2670,7 +2670,7 @@ DataPoints:
 
   \deprecation_note{H5Aiterate2()}
 
-  **Форма вызова [`H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L55177):**
+  **Форма вызова [`H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L55215):**
 
   ```lm2
   document\hdf5\hdf5\H5Aiterate1(input_loc_id input_idx input_op input_op_data)
@@ -2691,19 +2691,19 @@ DataPoints:
 
   **Реализация C:** [H5Adeprec.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=ru#line-387)
 
-  Источник: [H5Apublic.h:1170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L1170) · [H5Apublic.h:1205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L1205)
+  Источник: [H5Apublic.h:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1170) · [Адаптер LMX: document.lm2:55200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55200) · [H5Apublic.h:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1205) · [Адаптер LMX: document.lm2:55200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55200)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9d0781221bf87a8a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L47075)
+- [`document\hdf5\H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L47113)
 
   H5Aiterate2() выполняет итерацию по атрибутам, прикрепленным к dataset, именованному datatype или группе, как указано в `loc_id.`. Для каждого атрибута предоставленные пользователем данные `op_data` с дополнительной информацией, как определено ниже, передаются пользовательской function `op`, которая работает с этим атрибутом.
 
   **Результат:** \herr_t Далее обратите внимание, что эта function возвращает return value последнего operator, если оно было ненулевым, что может быть отрицательным значением, нулевым, если были обработаны все атрибуты, или положительным значением, указывающим на успех короткого замыкания.
 
-  **Форма вызова [`H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L47075):**
+  **Форма вызова [`H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L47113):**
 
   ```lm2
   document\hdf5\hdf5\H5Aiterate2(input_loc_id input_idx_type input_order input_idx input_op input_op_data)
@@ -2732,19 +2732,19 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1884)
 
-  Источник: [H5Apublic.h:615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L615) · [H5Apublic.h:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L671)
+  Источник: [H5Apublic.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-615) · [Адаптер LMX: document.lm2:47092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47092) · [H5Apublic.h:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-671) · [Адаптер LMX: document.lm2:47092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47092)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1ac777da486ea72a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48238)
+- [`document\hdf5\H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48276)
 
   H5Aiterate_by_name() выполняет итерацию по атрибутам, прикрепленным к dataset или группе, указанным с помощью `loc_id` и `obj_name.`. Для каждого атрибута предоставленные пользователем данные `op_data` с дополнительной информацией, как определено ниже, передаются пользовательской function `op`, которая работает с этим атрибутом.
 
   **Результат:** \herr_t Далее обратите внимание, что эта function возвращает return value последнего operator, если оно не равно нулю, что может быть отрицательным значением, нулем, если были обработаны все атрибуты, или положительным значением, указывающим на успех короткого замыкания.
 
-  **Форма вызова [`H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48238):**
+  **Форма вызова [`H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48276):**
 
   ```lm2
   document\hdf5\hdf5\H5Aiterate_by_name(input_loc_id input_obj_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
@@ -2771,19 +2771,19 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1976)
 
-  Источник: [H5Apublic.h:674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L674) · [H5Apublic.h:731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L731)
+  Источник: [H5Apublic.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-674) · [Адаптер LMX: document.lm2:48250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48250) · [H5Apublic.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-731) · [Адаптер LMX: document.lm2:48250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48250)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6d524909ba995f2a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L49406)
+- [`document\hdf5\H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L49444)
 
   H5Aopen() открывает существующий атрибут `attr_name`, прикрепленный к object, указанному идентификатором object `obj_id.`.
 
   **Результат:** \hid_ti{атрибут}
 
-  **Форма вызова [`H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L49406):**
+  **Форма вызова [`H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L49444):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen(input_obj_id input_attr_name input_aapl_id)
@@ -2818,17 +2818,17 @@ DataPoints:
 
   **Реализация C:** [H5A.c:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-540)
 
-  Источник: [H5A.c:520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L520) · [H5Apublic.h:735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L735)
+  Источник: [H5A.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-520) · [H5Apublic.h:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-735) · [Адаптер LMX: document.lm2:49432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49432)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f1808fe2c82132a8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L44600)
+- [`document\hdf5\H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L44619)
 
   -------------------------------------------------------------------------- NAME H5Aopen_async Назначение Асинхронная версия H5Aopen
 
-  **Форма вызова [`H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L44600):**
+  **Форма вызова [`H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L44619):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_aapl_id input_es_id)
@@ -2846,19 +2846,19 @@ DataPoints:
 
   **Реализация C:** [H5A.c:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-565)
 
-  Источник: [H5A.c:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L554) · [H5Apublic.h:768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L768)
+  Источник: [H5A.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-554) · [H5Apublic.h:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-768) · [Адаптер LMX: document.lm2:44595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44595)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_caecdb2af59f269f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47881)
+- [`document\hdf5\H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47919)
 
   H5Aopen_by_idx() открывает существующий атрибут, прикрепленный к object, указанному по местоположению и имени, `loc_id` и obj_name соответственно.
 
   **Результат:** \hid_ti{атрибут}
 
-  **Форма вызова [`H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47881):**
+  **Форма вызова [`H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47919):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id)
@@ -2896,17 +2896,17 @@ DataPoints:
 
   **Реализация C:** [H5A.c:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-807)
 
-  Источник: [H5A.c:782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L782) · [H5Apublic.h:779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L779)
+  Источник: [H5A.c:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-782) · [H5Apublic.h:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-779) · [Адаптер LMX: document.lm2:47899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47899)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_42e6dc3d3606a4c5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43996)
+- [`document\hdf5\H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L44013)
 
   -------------------------------------------------------------------------- NAME H5Aopen_by_idx_async Назначение Асинхронная версия H5Aopen_by_idx
 
-  **Форма вызова [`H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43996):**
+  **Форма вызова [`H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L44013):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id input_es_id)
@@ -2924,19 +2924,19 @@ DataPoints:
 
   **Реализация C:** [H5A.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-834)
 
-  Источник: [H5A.c:823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L823) · [H5Apublic.h:822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L822)
+  Источник: [H5A.c:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-823) · [H5Apublic.h:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-822) · [Адаптер LMX: document.lm2:43982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43982)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_59bbf1539650f46c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L48792)
+- [`document\hdf5\H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L48830)
 
   H5Aopen_by_name() открывает существующий атрибут `attr_name`, прикрепленный к object, указанному по местоположению и имени loc_id и `obj_name` соответственно.
 
   **Результат:** \hid_ti{атрибут}
 
-  **Форма вызова [`H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L48792):**
+  **Форма вызова [`H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L48830):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen_by_name(input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id)
@@ -2972,17 +2972,17 @@ DataPoints:
 
   **Реализация C:** [H5A.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-669)
 
-  Источник: [H5A.c:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L647) · [H5Apublic.h:836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L836)
+  Источник: [H5A.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-647) · [H5Apublic.h:836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-836) · [Адаптер LMX: document.lm2:48814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48814)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c8ba96003418b7bd).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44069)
+- [`document\hdf5\H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44086)
 
   -------------------------------------------------------------------------- NAME H5Aopen_by_name_async Назначение Асинхронная версия H5Aopen_by_name
 
-  **Форма вызова [`H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44069):**
+  **Форма вызова [`H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44086):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id input_es_id)
@@ -3000,13 +3000,13 @@ DataPoints:
 
   **Реализация C:** [H5A.c:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-695)
 
-  Источник: [H5A.c:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L684) · [H5Apublic.h:877](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L877)
+  Источник: [H5A.c:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-684) · [H5Apublic.h:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-877) · [Адаптер LMX: document.lm2:44058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44058)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d4f5e924bb13d793).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L55996)
+- [`document\hdf5\H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L56034)
 
   H5Aopen_idx() открывает атрибут, прикрепленный к object, указанному с помощью `loc_id.`. object местоположения может быть группой, dataset или именованным datatype, каждый из которых может иметь атрибут любого типа. Атрибут, указанный index, idx, указывает атрибут, к которому осуществляется доступ. Значение `idx` представляет собой неотрицательное integer на основе 0. Идентификатор атрибута, возвращаемый этой function, должен быть освобожден с помощью H5Aclose(), иначе произойдет утечка ресурсов.
 
@@ -3014,7 +3014,7 @@ DataPoints:
 
   \deprecation_note{H5Aopen_by_idx()}
 
-  **Форма вызова [`H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L55996):**
+  **Форма вызова [`H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L56034):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen_idx(input_loc_id input_idx)
@@ -3040,13 +3040,13 @@ DataPoints:
 
   **Реализация C:** [H5Adeprec.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=ru#line-246)
 
-  Источник: [H5Adeprec.c:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Adeprec.c#L223) · [H5Apublic.h:1207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L1207)
+  Источник: [H5Adeprec.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=ru#line-223) · [H5Apublic.h:1207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1207) · [Адаптер LMX: document.lm2:56023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56023)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c31f27082c7852cb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L47322)
+- [`document\hdf5\H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L47360)
 
   H5Aopen_name() открывает атрибут, указанный его именем, name, который прикреплен к object, указанному с помощью loc_id. object местоположения может быть группа, dataset или именованный datatype, который может иметь атрибут любого типа. Идентификатор атрибута, возвращаемый этой function, должен быть освобожден с помощью H5Aclose(), иначе произойдет утечка ресурсов.
 
@@ -3054,7 +3054,7 @@ DataPoints:
 
   \deprecation_note{H5Aopen_by_name()}
 
-  **Форма вызова [`H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L47322):**
+  **Форма вызова [`H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L47360):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen_name(input_loc_id input_name)
@@ -3081,19 +3081,19 @@ DataPoints:
 
   **Реализация C:** [H5Adeprec.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=ru#line-179)
 
-  Источник: [H5Adeprec.c:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Adeprec.c#L156) · [H5Apublic.h:1233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L1233)
+  Источник: [H5Adeprec.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=ru#line-156) · [H5Apublic.h:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1233) · [Адаптер LMX: document.lm2:47348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47348)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9624f2cc0d69aab3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aread`](../../docs/core_catalog/bindings/document.lm2#L51343)
+- [`document\hdf5\H5Aread`](../../docs/core_catalog/bindings/document.lm2#L51381)
 
   H5Aread() считывает атрибут, указанный с помощью `attr_id.`. datatype атрибута в memory указывается с помощью `type_id.`. Весь атрибут считывается в `buf` из файла.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Aread`](../../docs/core_catalog/bindings/document.lm2#L51343):**
+  **Форма вызова [`H5Aread`](../../docs/core_catalog/bindings/document.lm2#L51381):**
 
   ```lm2
   document\hdf5\hdf5\H5Aread(input_attr_id input_type_id input_buf)
@@ -3117,15 +3117,15 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1029)
 
-  Источник: [H5Apublic.h:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L891) · [H5Apublic.h:920](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L920)
+  Источник: [H5Apublic.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-891) · [Адаптер LMX: document.lm2:51369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51369) · [H5Apublic.h:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-920) · [Адаптер LMX: document.lm2:51369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51369)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8ea3087ced3ad214).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L45195)
+- [`document\hdf5\H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L45222)
 
-  **Форма вызова [`H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L45195):**
+  **Форма вызова [`H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L45222):**
 
   ```lm2
   document\hdf5\hdf5\H5Aread_async(input_app_file input_app_func input_app_line input_attr_id input_dtype_id input_buf input_es_id)
@@ -3133,13 +3133,13 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1052)
 
-  Источник: [H5Apublic.h:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L922) · [H5Apublic.h:927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L927)
+  Источник: [H5Apublic.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-922) · [Адаптер LMX: document.lm2:45204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45204) · [H5Apublic.h:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-927) · [Адаптер LMX: document.lm2:45204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45204)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4e36be3bb84e7785).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Arename`](../../docs/core_catalog/bindings/document.lm2#L48347)
+- [`document\hdf5\H5Arename`](../../docs/core_catalog/bindings/document.lm2#L48385)
 
   H5Arename() изменяет имя атрибута, расположенного по адресу loc_id.
 
@@ -3150,7 +3150,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Arename`](../../docs/core_catalog/bindings/document.lm2#L48347):**
+  **Форма вызова [`H5Arename`](../../docs/core_catalog/bindings/document.lm2#L48385):**
 
   ```lm2
   document\hdf5\hdf5\H5Arename(input_loc_id input_old_name input_new_name)
@@ -3172,17 +3172,17 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1673)
 
-  Источник: [H5A.c:1662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L1662) · [H5Apublic.h:933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L933)
+  Источник: [H5A.c:1662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1662) · [H5Apublic.h:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-933) · [Адаптер LMX: document.lm2:48372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48372)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3ae5b9ebcd438a09).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L44127)
+- [`document\hdf5\H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L44144)
 
   ------------------------------------------------------------------------- NAME H5Arename_async Назначение Асинхронная версия H5Arename RETURNS Неотрицательное значение в случае успеха/Отрицательное значение в случае неудачи --------------------------------------------------------------------------
 
-  **Форма вызова [`H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L44127):**
+  **Форма вызова [`H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L44144):**
 
   ```lm2
   document\hdf5\hdf5\H5Arename_async(input_app_file input_app_func input_app_line input_loc_id input_old_name input_new_name input_es_id)
@@ -3190,13 +3190,13 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1696)
 
-  Источник: [H5A.c:1687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L1687) · [H5Apublic.h:955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L955)
+  Источник: [H5A.c:1687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1687) · [H5Apublic.h:955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-955) · [Адаптер LMX: document.lm2:44120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44120)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a3429b86eabf419f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L48427)
+- [`document\hdf5\H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L48465)
 
   H5Arename_by_name() изменяет имя атрибута, прикрепленного к object, указанному `loc_id` и `obj_name.`. Атрибут с именем `old_attr_name` переименовывается в new_attr_name.
 
@@ -3205,7 +3205,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L48427):**
+  **Форма вызова [`H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L48465):**
 
   ```lm2
   document\hdf5\hdf5\H5Arename_by_name(input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id)
@@ -3227,17 +3227,17 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1785)
 
-  Источник: [H5A.c:1774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L1774) · [H5Apublic.h:1019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L1019)
+  Источник: [H5A.c:1774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1774) · [H5Apublic.h:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1019) · [Адаптер LMX: document.lm2:48447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48447)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ef1841a7c6db475d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44160)
+- [`document\hdf5\H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44177)
 
   ------------------------------------------------------------------------- NAME H5Arename_by_name_async Назначение Асинхронная версия H5Arename_by_name RETURNS Неотрицательный в случае успеха/Отрицательный в случае неудачи -------------------------------------------------------------------------------------------------------
 
-  **Форма вызова [`H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44160):**
+  **Форма вызова [`H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44177):**
 
   ```lm2
   document\hdf5\hdf5\H5Arename_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id input_es_id)
@@ -3245,19 +3245,19 @@ DataPoints:
 
   **Реализация C:** [H5A.c:1810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1810)
 
-  Источник: [H5A.c:1801](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L1801) · [H5Apublic.h:966](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L966)
+  Источник: [H5A.c:1801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-1801) · [H5Apublic.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-966) · [Адаптер LMX: document.lm2:44149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44149)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_03ce5f72ffe869e3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L51027)
+- [`document\hdf5\H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L51065)
 
   H5Awrite() записывает атрибут, указанный с помощью `attr_id.`. datatype атрибута в memory указывается с помощью `type_id.`. Весь атрибут записывается из `buf` в файл.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L51027):**
+  **Форма вызова [`H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L51065):**
 
   ```lm2
   document\hdf5\hdf5\H5Awrite(input_attr_id input_type_id input_buf)
@@ -3292,17 +3292,17 @@ DataPoints:
 
   **Реализация C:** [H5A.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-923)
 
-  Источник: [H5A.c:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L906) · [H5Apublic.h:979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L979)
+  Источник: [H5A.c:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-906) · [H5Apublic.h:979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-979) · [Адаптер LMX: document.lm2:51053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51053)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_003f811fdec38509).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L45108)
+- [`document\hdf5\H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L45128)
 
   ---------------------------------------------------------- NAME H5Awrite_async  Цель Асинхронная версия H5Awrite RETURNS Неотрицательный в случае успеха/Отрицательный в случае неудачи -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L45108):**
+  **Форма вызова [`H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L45128):**
 
   ```lm2
   document\hdf5\hdf5\H5Awrite_async(input_app_file input_app_func input_app_line input_attr_id input_type_id input_buf input_es_id)
@@ -3310,13 +3310,13 @@ DataPoints:
 
   **Реализация C:** [H5A.c:946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-946)
 
-  Источник: [H5A.c:937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L937) · [H5Apublic.h:1008](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L1008)
+  Источник: [H5A.c:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=ru#line-937) · [H5Apublic.h:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=ru#line-1008) · [Адаптер LMX: document.lm2:45104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45104)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e3cbc6ba4bcaba1c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L58651)
+- [`document\hdf5\H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L58748)
 
   H5allocate_memory() выделяет buffer memory размером в byte, который позже будет освобожден внутри библиотеки HDF5.
 
@@ -3328,7 +3328,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L58651):**
+  **Форма вызова [`H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L58748):**
 
   ```lm2
   document\hdf5\hdf5\H5allocate_memory(input_size input_clear)
@@ -3373,13 +3373,13 @@ DataPoints:
 
   **Реализация C:** [H5.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-1163)
 
-  Источник: [H5.c:1134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5.c#L1134) · [H5public.h:842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5public.h#L842)
+  Источник: [H5.c:1134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-1134) · [H5public.h:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-842) · [Адаптер LMX: document.lm2:58736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58736)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b0eeab347dac9d5e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5atclose`](../../docs/core_catalog/bindings/document.lm2#L43640)
+- [`document\hdf5\H5atclose`](../../docs/core_catalog/bindings/document.lm2#L43657)
 
   H5atclose() регистрирует callback, который будет вызывать библиотека HDF5 при закрытии. Все возможности библиотеки HDF5 доступны для callback, вызываемых через этот механизм, и серьезное завершение работы библиотеки начнется только тогда, когда все callback будут вызваны и вернутся.
 
@@ -3389,7 +3389,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5atclose`](../../docs/core_catalog/bindings/document.lm2#L43640):**
+  **Форма вызова [`H5atclose`](../../docs/core_catalog/bindings/document.lm2#L43657):**
 
   ```lm2
   document\hdf5\hdf5\H5atclose(input_func input_ctx)
@@ -3416,7 +3416,7 @@ DataPoints:
 
   **Реализация C:** [H5.c:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-1083)
 
-  Источник: [H5.c:1072](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5.c#L1072) · [H5public.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5public.h#L540)
+  Источник: [H5.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-1072) · [H5public.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-540) · [Адаптер LMX: document.lm2:43645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43645)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0345751c6eaaf31e).
 
@@ -3431,7 +3431,7 @@ DataPoints:
 | --- | --- |
 | `search_path`, `index`, `plugin_control_mask`, `path_buf`, `buf_size`, `num_paths`, `filter`, `filter_config_flags` | Путь и позиция в списке поиска плагинов; маска разрешает категории загрузки. Filter/cls задаёт фильтр или его описание, config_flags сообщает его возможности. |
 
-- [`document\hdf5\H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L41389)
+- [`document\hdf5\H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L41486)
 
   H5PLappend() вставляет путь к плагину в конец списка путей поиска плагинов.
 
@@ -3442,7 +3442,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L41389):**
+  **Форма вызова [`H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L41486):**
 
   ```lm2
   document\hdf5\hdf5\H5PLappend(input_search_path)
@@ -3462,13 +3462,13 @@ DataPoints:
 
   **Реализация C:** [H5PL.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-134)
 
-  Источник: [H5PL.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PL.c#L123) · [H5PLpublic.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLpublic.h#L116)
+  Источник: [H5PL.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-123) · [H5PLpublic.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-116) · [Адаптер LMX: document.lm2:41478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41478)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3fe54b2014835ec7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PLget`](../../docs/core_catalog/bindings/document.lm2#L58754)
+- [`document\hdf5\H5PLget`](../../docs/core_catalog/bindings/document.lm2#L58857)
 
   H5PLget() запрашивает путь к плагину по указанному index. Если `path_buf` не NULL, то он записывает до `buf_size` byte в этот buffer и всегда возвращает длину пути.
 
@@ -3479,7 +3479,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLget`](../../docs/core_catalog/bindings/document.lm2#L58754):**
+  **Форма вызова [`H5PLget`](../../docs/core_catalog/bindings/document.lm2#L58857):**
 
   ```lm2
   document\hdf5\hdf5\H5PLget(input_index input_path_buf input_buf_size)
@@ -3512,19 +3512,19 @@ DataPoints:
 
   **Реализация C:** [H5PL.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-326)
 
-  Источник: [H5PL.c:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PL.c#L301) · [H5PLpublic.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLpublic.h#L185)
+  Источник: [H5PL.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-301) · [H5PLpublic.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-185) · [Адаптер LMX: document.lm2:58843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58843)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1a2170cfb21850b8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L59161)
+- [`document\hdf5\H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L59265)
 
   H5PLget_loading_state() извлекает bitmask, которая контролирует, будет ли определенный type плагина (например, фильтры, драйверы VOL) загружаться библиотекой HDF5.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L59161):**
+  **Форма вызова [`H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L59265):**
 
   ```lm2
   document\hdf5\hdf5\H5PLget_loading_state(input_plugin_control_mask)
@@ -3542,43 +3542,43 @@ DataPoints:
 
   **Реализация C:** [H5PL.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-106)
 
-  Источник: [H5PLpublic.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLpublic.h#L91) · [H5PLpublic.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLpublic.h#L115)
+  Источник: [H5PLpublic.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-91) · [Адаптер LMX: document.lm2:59253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-59253) · [H5PLpublic.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-115) · [Адаптер LMX: document.lm2:59253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-59253)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3fa30a79612661ad).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L58857)
+- [`document\hdf5\H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L58960)
 
-  **Форма вызова [`H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L58857):**
+  **Форма вызова [`H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L58960):**
 
   ```lm2
   document\hdf5\hdf5\H5PLget_plugin_info()
   ```
 
-  Источник: [H5PLextern.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLextern.h#L37)
+  Источник: [H5PLextern.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLextern.h&lang=ru#line-37) · [Адаптер LMX: document.lm2:58955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58955)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2d32dcc3059748a5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L58779)
+- [`document\hdf5\H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L58882)
 
   Эти две function необходимы для загрузки этого плагина с помощью библиотеки HDF5.
 
-  **Форма вызова [`H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L58779):**
+  **Форма вызова [`H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L58882):**
 
   ```lm2
   document\hdf5\hdf5\H5PLget_plugin_type()
   ```
 
-  Источник: [null_vfd_plugin.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/test/null_vfd_plugin.c#L153) · [H5PLextern.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLextern.h#L36)
+  Источник: [null_vfd_plugin.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Ftest%2Fnull_vfd_plugin.c&lang=ru#line-153) · [H5PLextern.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLextern.h&lang=ru#line-36) · [Адаптер LMX: document.lm2:58876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58876)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f501a0af726d2b60).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L45612)
+- [`document\hdf5\H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L45650)
 
   H5PLinsert() вставляет путь к плагину по указанному index в списке путей поиска плагинов, перемещая другие пути после `index.`.
 
@@ -3589,7 +3589,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L45612):**
+  **Форма вызова [`H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L45650):**
 
   ```lm2
   document\hdf5\hdf5\H5PLinsert(input_search_path input_index)
@@ -3609,13 +3609,13 @@ DataPoints:
 
   **Реализация C:** [H5PL.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-237)
 
-  Источник: [H5PL.c:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PL.c#L225) · [H5PLpublic.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLpublic.h#L156)
+  Источник: [H5PL.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-225) · [H5PLpublic.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-156) · [Адаптер LMX: document.lm2:45639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45639)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_992188dfe7e11c17).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L41397)
+- [`document\hdf5\H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L41494)
 
   H5PLprepend() вставляет путь к плагину в конец списка путей поиска плагинов.
 
@@ -3626,7 +3626,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L41397):**
+  **Форма вызова [`H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L41494):**
 
   ```lm2
   document\hdf5\hdf5\H5PLprepend(input_search_path)
@@ -3646,13 +3646,13 @@ DataPoints:
 
   **Реализация C:** [H5PL.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-165)
 
-  Источник: [H5PL.c:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PL.c#L154) · [H5PLpublic.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLpublic.h#L129)
+  Источник: [H5PL.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-154) · [H5PLpublic.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-129) · [Адаптер LMX: document.lm2:41478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41478)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_63d6188d8137e927).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L59174)
+- [`document\hdf5\H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L59278)
 
   H5PLremove() удаляет путь к плагину по указанному адресу `index` и сжимает список путей поиска плагинов.
 
@@ -3665,7 +3665,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L59174):**
+  **Форма вызова [`H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L59278):**
 
   ```lm2
   document\hdf5\hdf5\H5PLremove(input_index)
@@ -3685,13 +3685,13 @@ DataPoints:
 
   **Реализация C:** [H5PL.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-278)
 
-  Источник: [H5PL.c:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PL.c#L264) · [H5PLpublic.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLpublic.h#L171)
+  Источник: [H5PL.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-264) · [H5PLpublic.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-171) · [Адаптер LMX: document.lm2:59270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-59270)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4821f61c02714a99).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L45621)
+- [`document\hdf5\H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L45659)
 
   H5PLreplace() заменяет путь к плагину по указанному index в списке путей поиска плагинов.
 
@@ -3701,7 +3701,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L45621):**
+  **Форма вызова [`H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L45659):**
 
   ```lm2
   document\hdf5\hdf5\H5PLreplace(input_search_path input_index)
@@ -3721,13 +3721,13 @@ DataPoints:
 
   **Реализация C:** [H5PL.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-196)
 
-  Источник: [H5PL.c:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PL.c#L185) · [H5PLpublic.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLpublic.h#L142)
+  Источник: [H5PL.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-185) · [H5PLpublic.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-142) · [Адаптер LMX: document.lm2:45639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45639)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0960f0a27f255079).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L59219)
+- [`document\hdf5\H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L59323)
 
   H5PLset_loading_state() использует один argument для включения или отключения отдельных type плагинов.
 
@@ -3738,7 +3738,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L59219):**
+  **Форма вызова [`H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L59323):**
 
   ```lm2
   document\hdf5\hdf5\H5PLset_loading_state(input_plugin_control_mask)
@@ -3779,13 +3779,13 @@ DataPoints:
 
   **Реализация C:** [H5PL.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-75)
 
-  Источник: [H5PL.c:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PL.c#L50) · [H5PLpublic.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLpublic.h#L53)
+  Источник: [H5PL.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-50) · [H5PLpublic.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-53) · [Адаптер LMX: document.lm2:59312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-59312)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4f1525747c5eea0f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L59145)
+- [`document\hdf5\H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L59249)
 
   H5PLsize() извлекает количество путей, хранящихся в списке путей поиска плагина.
 
@@ -3795,7 +3795,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L59145):**
+  **Форма вызова [`H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L59249):**
 
   ```lm2
   document\hdf5\hdf5\H5PLsize(input_num_paths)
@@ -3828,13 +3828,13 @@ DataPoints:
 
   **Реализация C:** [H5PL.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-377)
 
-  Источник: [H5PL.c:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PL.c#L366) · [H5PLpublic.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLpublic.h#L209)
+  Источник: [H5PL.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=ru#line-366) · [H5PLpublic.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=ru#line-209) · [Адаптер LMX: document.lm2:59242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-59242)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8fefa2e716363228).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L41125)
+- [`document\hdf5\H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L41342)
 
   H5Zfilter_avail() определяет, доступен ли приложению фильтр, указанный в `id`.
 
@@ -3843,7 +3843,7 @@ DataPoints:
   Неотрицательное (истина/ложь) в случае успеха/отрицательное в случае неудачи.
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L41125):**
+  **Форма вызова [`H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L41342):**
 
   ```lm2
   document\hdf5\hdf5\H5Zfilter_avail(input_id)
@@ -3863,13 +3863,13 @@ DataPoints:
 
   **Реализация C:** [H5Z.c:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=ru#line-772)
 
-  Источник: [H5Z.c:763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Z.c#L763) · [H5Zpublic.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Zpublic.h#L296)
+  Источник: [H5Z.c:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=ru#line-763) · [H5Zpublic.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zpublic.h&lang=ru#line-296) · [Адаптер LMX: document.lm2:41334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41334)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bea9600f83f85990).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сжатие данных](https://ru.wikipedia.org/wiki/%D0%A1%D0%B6%D0%B0%D1%82%D0%B8%D0%B5_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L43623)
+- [`document\hdf5\H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L43640)
 
   H5Zget_filter_info() получает информацию о фильтре. В настоящее время это означает, что function извлекает flag конфигурации фильтра, указывающие, настроен ли фильтр для декодирования данных, кодирования данных, ни для того, ни для другого, или для того и другого.
 
@@ -3881,7 +3881,7 @@ DataPoints:
            H5Z_FILTER_CONFIG_ENCODE_ENABLED & filter_config_flags
   ```
 
-  **Форма вызова [`H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L43623):**
+  **Форма вызова [`H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L43640):**
 
   ```lm2
   document\hdf5\hdf5\H5Zget_filter_info(input_filter input_filter_config_flags)
@@ -3915,13 +3915,13 @@ DataPoints:
 
   **Реализация C:** [H5Z.c:2077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=ru#line-2077)
 
-  Источник: [H5Zpublic.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Zpublic.h#L310) · [H5Zpublic.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Zpublic.h#L366)
+  Источник: [H5Zpublic.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zpublic.h&lang=ru#line-310) · [Адаптер LMX: document.lm2:43629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43629) · [H5Zpublic.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zpublic.h&lang=ru#line-366) · [Адаптер LMX: document.lm2:43629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43629)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_37f515222b4bfaa8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сжатие данных](https://ru.wikipedia.org/wiki/%D0%A1%D0%B6%D0%B0%D1%82%D0%B8%D0%B5_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L41494)
+- [`document\hdf5\H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L41541)
 
   H5Zregister() регистрирует новый фильтр в библиотеке HDF5.
 
@@ -3930,7 +3930,7 @@ DataPoints:
   Неотрицательный в случае успеха/Отрицательный в случае неудачи
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L41494):**
+  **Форма вызова [`H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L41541):**
 
   ```lm2
   document\hdf5\hdf5\H5Zregister(input_cls)
@@ -4048,13 +4048,13 @@ DataPoints:
 
   **Реализация C:** [H5Z.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=ru#line-223)
 
-  Источник: [H5Z.c:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Z.c#L214) · [H5Zdevelop.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Zdevelop.h#L242)
+  Источник: [H5Z.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=ru#line-214) · [H5Zdevelop.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zdevelop.h&lang=ru#line-242) · [Адаптер LMX: document.lm2:41533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41533)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_975690f96cb873e6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сжатие данных](https://ru.wikipedia.org/wiki/%D0%A1%D0%B6%D0%B0%D1%82%D0%B8%D0%B5_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L41113)
+- [`document\hdf5\H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L41330)
 
   H5Zunregister() отменяет регистрацию фильтра, указанного в `id.`.
 
@@ -4063,7 +4063,7 @@ DataPoints:
   Неотрицательный в случае успеха Отрицательный в случае неудачи
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L41113):**
+  **Форма вызова [`H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L41330):**
 
   ```lm2
   document\hdf5\hdf5\H5Zunregister(input_id)
@@ -4091,7 +4091,7 @@ DataPoints:
 
   **Реализация C:** [H5Z.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=ru#line-425)
 
-  Источник: [H5Z.c:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Z.c#L415) · [H5Zdevelop.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Zdevelop.h#L480)
+  Источник: [H5Z.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=ru#line-415) · [H5Zdevelop.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zdevelop.h&lang=ru#line-480) · [Адаптер LMX: document.lm2:41322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41322)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_252bdca5a807be84).
 
@@ -4111,7 +4111,7 @@ DataPoints:
 | `op_data`, `func` | Callback обхода/преобразования и передаваемое ему пользовательское состояние. Callback получает сведения о текущем объекте по своему контракту. |
 | `type`, `id`, `key`, `value`, `key_type_id`, `val_type_id`, `object`, `free_func` | Идентификатор и его категория либо ключ/значение HDF5 map. Регистрация связывает object с категорией и free_func; force управляет принудительной очисткой группы идентификаторов. |
 
-- [`document\hdf5\H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L43481)
+- [`document\hdf5\H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L43498)
 
   H5Iclear_type() удаляет все идентификаторы type, определенного argument `type.`.
 
@@ -4121,7 +4121,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L43481):**
+  **Форма вызова [`H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L43498):**
 
   ```lm2
   document\hdf5\hdf5\H5Iclear_type(input_type input_force)
@@ -4146,13 +4146,13 @@ DataPoints:
 
   **Реализация C:** [H5I.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-191)
 
-  Источник: [H5I.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L179) · [H5Ipublic.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L417)
+  Источник: [H5I.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-179) · [H5Ipublic.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-417) · [Адаптер LMX: document.lm2:43489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43489)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b24377d77669068f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L42162)
+- [`document\hdf5\H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L42199)
 
   ------------------------------------------------------------------------- function: H5Idec_ref
 
@@ -4161,7 +4161,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L42162):**
+  **Форма вызова [`H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L42199):**
 
   ```lm2
   document\hdf5\hdf5\H5Idec_ref(input_id)
@@ -4177,13 +4177,13 @@ DataPoints:
 
   **Реализация C:** [H5I.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-402)
 
-  Источник: [H5I.c:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L389) · [H5Ipublic.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L318)
+  Источник: [H5I.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-389) · [H5Ipublic.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-318) · [Адаптер LMX: document.lm2:42191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2dce7fb1d8caeb6e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L40264)
+- [`document\hdf5\H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L40451)
 
   H5Idec_type_ref() уменьшает reference count на type идентификатора. reference count используется библиотекой, чтобы указать, когда type идентификатора может быть уничтожен. Если reference count достигнет нуля, эта function уничтожит его.
 
@@ -4194,7 +4194,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L40264):**
+  **Форма вызова [`H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L40451):**
 
   ```lm2
   document\hdf5\hdf5\H5Idec_type_ref(input_type)
@@ -4220,13 +4220,13 @@ DataPoints:
 
   **Реализация C:** [H5I.c:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-534)
 
-  Источник: [H5I.c:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L509) · [H5Ipublic.h:489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L489)
+  Источник: [H5I.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-509) · [H5Ipublic.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-489) · [Адаптер LMX: document.lm2:40441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-40441)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_93eb5df9700009a9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L40239)
+- [`document\hdf5\H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L40426)
 
   H5Idestroy_type удаляет весь type идентификатора `type.`. Все идентификаторы этого type уничтожаются, и новые идентификаторы этого type не могут быть зарегистрированы.
 
@@ -4236,7 +4236,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L40239):**
+  **Форма вызова [`H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L40426):**
 
   ```lm2
   document\hdf5\hdf5\H5Idestroy_type(input_type)
@@ -4260,13 +4260,13 @@ DataPoints:
 
   **Реализация C:** [H5I.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-220)
 
-  Источник: [H5I.c:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L206) · [H5Ipublic.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L443)
+  Источник: [H5I.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-206) · [H5Ipublic.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-443) · [Адаптер LMX: document.lm2:40418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-40418)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1277b10b52ecd099).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L42113)
+- [`document\hdf5\H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L42150)
 
   ------------------------------------------------------------------------- function: H5Iget_file_id
 
@@ -4276,7 +4276,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L42113):**
+  **Форма вызова [`H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L42150):**
 
   ```lm2
   document\hdf5\hdf5\H5Iget_file_id(input_id)
@@ -4291,19 +4291,19 @@ DataPoints:
 
   **Реализация C:** [H5I.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-792)
 
-  Источник: [H5I.c:779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L779) · [H5Ipublic.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L211)
+  Источник: [H5I.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-779) · [H5Ipublic.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-211) · [Адаптер LMX: document.lm2:42142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42142)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a2f5057392f5ac69).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L53492)
+- [`document\hdf5\H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L53530)
 
   H5Iget_name() извлекает имя object, идентифицированного `id.`.
 
   **Результат:** ssize_t
 
-  **Форма вызова [`H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L53492):**
+  **Форма вызова [`H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L53530):**
 
   ```lm2
   document\hdf5\hdf5\H5Iget_name(input_id input_name input_size)
@@ -4328,13 +4328,13 @@ DataPoints:
 
   **Реализация C:** [H5I.c:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-852)
 
-  Источник: [H5Ipublic.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L235) · [H5Ipublic.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L272)
+  Источник: [H5Ipublic.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-235) · [Адаптер LMX: document.lm2:53518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53518) · [H5Ipublic.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-272) · [Адаптер LMX: document.lm2:53518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53518)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ea79d9946398cad8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L42170)
+- [`document\hdf5\H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L42207)
 
   ------------------------------------------------------------------------- function: H5Iget_ref
 
@@ -4343,7 +4343,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L42170):**
+  **Форма вызова [`H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L42207):**
 
   ```lm2
   document\hdf5\hdf5\H5Iget_ref(input_id)
@@ -4358,13 +4358,13 @@ DataPoints:
 
   **Реализация C:** [H5I.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-460)
 
-  Источник: [H5I.c:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L449) · [H5Ipublic.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L364)
+  Источник: [H5I.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-449) · [H5Ipublic.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-364) · [Адаптер LMX: document.lm2:42191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ead5133a5dec9ca6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L42138)
+- [`document\hdf5\H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L42175)
 
   идентификатор. Если допустимый type не может быть определен или отправленный идентификатор недействителен, function возвращает #H5I_BADID.
 
@@ -4373,7 +4373,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L42138):**
+  **Форма вызова [`H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L42175):**
 
   ```lm2
   document\hdf5\hdf5\H5Iget_type(input_id)
@@ -4397,13 +4397,13 @@ DataPoints:
 
   **Реализация C:** [H5I.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-343)
 
-  Источник: [H5I.c:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L327) · [H5Ipublic.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L185)
+  Источник: [H5I.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-327) · [H5Ipublic.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-185) · [Адаптер LMX: document.lm2:42167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42167)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_91f7b31b574d40b1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L40273)
+- [`document\hdf5\H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L40460)
 
   H5Iget_type_ref() извлекает reference count для type ID. reference count используется библиотекой, чтобы указать, когда type ID может быть уничтожен.
 
@@ -4414,7 +4414,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L40273):**
+  **Форма вызова [`H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L40460):**
 
   ```lm2
   document\hdf5\hdf5\H5Iget_type_ref(input_type)
@@ -4436,13 +4436,13 @@ DataPoints:
 
   **Реализация C:** [H5I.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-560)
 
-  Источник: [H5I.c:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L549) · [H5Ipublic.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L511)
+  Источник: [H5I.c:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-549) · [H5Ipublic.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-511) · [Адаптер LMX: document.lm2:40441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-40441)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ff6c5df7fc5a9fa4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L42178)
+- [`document\hdf5\H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L42215)
 
   ------------------------------------------------------------------------- function: H5Iinc_ref
 
@@ -4451,7 +4451,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L42178):**
+  **Форма вызова [`H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L42215):**
 
   ```lm2
   document\hdf5\hdf5\H5Iinc_ref(input_id)
@@ -4466,13 +4466,13 @@ DataPoints:
 
   **Реализация C:** [H5I.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-431)
 
-  Источник: [H5I.c:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L420) · [H5Ipublic.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L273)
+  Источник: [H5I.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-420) · [H5Ipublic.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-273) · [Адаптер LMX: document.lm2:42191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8122ef68ff2dce32).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L40282)
+- [`document\hdf5\H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L40469)
 
   H5Iinc_type_ref() увеличивает reference count для type ID. reference count используется библиотекой, чтобы указать, когда type ID может быть уничтожен.
 
@@ -4483,7 +4483,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L40282):**
+  **Форма вызова [`H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L40469):**
 
   ```lm2
   document\hdf5\hdf5\H5Iinc_type_ref(input_type)
@@ -4505,13 +4505,13 @@ DataPoints:
 
   **Реализация C:** [H5I.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-489)
 
-  Источник: [H5I.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L478) · [H5Ipublic.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L468)
+  Источник: [H5I.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-478) · [H5Ipublic.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-468) · [Адаптер LMX: document.lm2:40441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-40441)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_be6b686ed230a93e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L42150)
+- [`document\hdf5\H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L42187)
 
   Значения вне диапазона: например, отрицательные. Ранее действительные идентификаторы, которые были выпущены: например, идентификатор dataset, для которого dataset был закрыт.
 
@@ -4519,7 +4519,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L42150):**
+  **Форма вызова [`H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L42187):**
 
   ```lm2
   document\hdf5\hdf5\H5Iis_valid(input_id)
@@ -4541,13 +4541,13 @@ DataPoints:
 
   **Реализация C:** [H5I.c:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-591)
 
-  Источник: [H5I.c:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L580) · [H5Ipublic.h:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L647)
+  Источник: [H5I.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-580) · [H5Ipublic.h:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-647) · [Адаптер LMX: document.lm2:42179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42179)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4a886d02a6721315).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L43409)
+- [`document\hdf5\H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L43426)
 
   H5Iiterate() вызывает callback `op` для каждого member type идентификатора `type.`. type callback для `op`, H5I_iterate_func_t,  определен в H5Ipublic.h следующим образом: эта операция H5I_iterate_func_t_snip принимает в качестве parameter идентификатор и проход op_data и возвращает herr_t.
 
@@ -4557,7 +4557,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L43409):**
+  **Форма вызова [`H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L43426):**
 
   ```lm2
   document\hdf5\hdf5\H5Iiterate(input_type input_op input_op_data)
@@ -4585,13 +4585,13 @@ DataPoints:
 
   **Реализация C:** [H5I.c:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-758)
 
-  Источник: [H5I.c:737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L737) · [H5Ipublic.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L575)
+  Источник: [H5I.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-737) · [H5Ipublic.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-575) · [Адаптер LMX: document.lm2:43412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43412)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d835e3025ea3ce09).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L43495)
+- [`document\hdf5\H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L43512)
 
   H5Inmembers() возвращает количество идентификаторов type идентификатора, указанного в `type.`.
 
@@ -4601,7 +4601,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L43495):**
+  **Форма вызова [`H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L43512):**
 
   ```lm2
   document\hdf5\hdf5\H5Inmembers(input_type input_num_members)
@@ -4623,13 +4623,13 @@ DataPoints:
 
   **Реализация C:** [H5I.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-148)
 
-  Источник: [H5I.c:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L135) · [H5Ipublic.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L609)
+  Источник: [H5I.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-135) · [H5Ipublic.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-609) · [Адаптер LMX: document.lm2:43503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43503)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_63ba381b0f479ae0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L46261)
+- [`document\hdf5\H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L46299)
 
   H5Iobject_verify() возвращает pointer на memory, на которую ссылается идентификатор, после проверки того, что `id` имеет type `type.`. Эта function аналогична разыменованию pointer в C с проверкой type.
 
@@ -4640,7 +4640,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L46261):**
+  **Форма вызова [`H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L46299):**
 
   ```lm2
   document\hdf5\hdf5\H5Iobject_verify(input_id input_type)
@@ -4664,13 +4664,13 @@ DataPoints:
 
   **Реализация C:** [H5I.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-309)
 
-  Источник: [H5I.c:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L295) · [H5Ipublic.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L128)
+  Источник: [H5I.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-295) · [H5Ipublic.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-128) · [Адаптер LMX: document.lm2:46287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46287)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_63182b54477d7125).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L43445)
+- [`document\hdf5\H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L43462)
 
   H5Iregister() создает и возвращает новый ID для object.
 
@@ -4681,7 +4681,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L43445):**
+  **Форма вызова [`H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L43462):**
 
   ```lm2
   document\hdf5\hdf5\H5Iregister(input_type input_object)
@@ -4705,13 +4705,13 @@ DataPoints:
 
   **Реализация C:** [H5I.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-246)
 
-  Источник: [H5I.c:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L235) · [H5Ipublic.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L104)
+  Источник: [H5I.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-235) · [H5Ipublic.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-104) · [Адаптер LMX: document.lm2:43452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43452)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9456557d4f526d76).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L43467)
+- [`document\hdf5\H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L43484)
 
   H5Iregister_future() создает и возвращает новый ID для object "future". Будущие object представляют собой особый тип object и представляют собой заполнитель для object, который еще не был создан или открыт. `realize_cb` будет вызываться библиотекой HDF5 для 'realize' будущего object как фактического object. Вызов H5Iobject_verify() вызовет callback `realize_cb` и в случае успешного завершения вернет фактический object, а не будущий object.
 
@@ -4722,7 +4722,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L43467):**
+  **Форма вызова [`H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L43484):**
 
   ```lm2
   document\hdf5\hdf5\H5Iregister_future(input_type input_object input_realize_cb input_discard_cb)
@@ -4764,19 +4764,19 @@ DataPoints:
 
   **Реализация C:** [H5I.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-274)
 
-  Источник: [H5I.c:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L263) · [H5Idevelop.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Idevelop.h#L58)
+  Источник: [H5I.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-263) · [H5Idevelop.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Idevelop.h&lang=ru#line-58) · [Адаптер LMX: document.lm2:43467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43467)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_083cf3e83a0d9e09).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L58668)
+- [`document\hdf5\H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L58765)
 
   H5Iregister_type1() выделяет место для нового type ID и возвращает для него идентификатор.
 
   **Результат:** Возвращает идентификатор type в случае успеха и отрицательный в случае неудачи.
 
-  **Форма вызова [`H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L58668):**
+  **Форма вызова [`H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L58765):**
 
   ```lm2
   document\hdf5\hdf5\H5Iregister_type1(input_hash_size input_reserved input_free_func)
@@ -4799,13 +4799,13 @@ DataPoints:
 
   **Реализация C:** [H5Ideprec.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ideprec.c&lang=ru#line-85)
 
-  Источник: [H5Ipublic.h:682](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L682) · [H5Ipublic.h:717](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L717)
+  Источник: [H5Ipublic.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-682) · [Адаптер LMX: document.lm2:58753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58753) · [H5Ipublic.h:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-717) · [Адаптер LMX: document.lm2:58753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58753)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6b0394fd4bbfe67c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L58735)
+- [`document\hdf5\H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L58838)
 
   H5Iregister_type2() выделяет место для нового type ID и возвращает для него идентификатор.
 
@@ -4816,7 +4816,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L58735):**
+  **Форма вызова [`H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L58838):**
 
   ```lm2
   document\hdf5\hdf5\H5Iregister_type2(input_reserved input_free_func)
@@ -4842,13 +4842,13 @@ DataPoints:
 
   **Реализация C:** [H5I.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-92)
 
-  Источник: [H5I.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L75) · [H5Ipublic.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L388)
+  Источник: [H5I.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-75) · [H5Ipublic.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-388) · [Адаптер LMX: document.lm2:58828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58828)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3ec462f95d846561).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L46273)
+- [`document\hdf5\H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L46311)
 
   H5Iremove_verify() сначала проверяет, принадлежит ли `id` к `type.`. Если это так, он удаляет `id` из его type и возвращает pointer на memory, на которую он ссылается. Этот pointer — тот же pointer, который был помещен в storage функцией H5Iregister(). Если id не принадлежит type, то возвращается NULL.
 
@@ -4859,7 +4859,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L46273):**
+  **Форма вызова [`H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L46311):**
 
   ```lm2
   document\hdf5\hdf5\H5Iremove_verify(input_id input_type)
@@ -4886,13 +4886,13 @@ DataPoints:
 
   **Реализация C:** [H5I.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-373)
 
-  Источник: [H5I.c:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L358) · [H5Ipublic.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L153)
+  Источник: [H5I.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-358) · [H5Ipublic.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-153) · [Адаптер LMX: document.lm2:46287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46287)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ca7ab8b66dafe12c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L43430)
+- [`document\hdf5\H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L43447)
 
   H5Isearch() выполняет поиск по заданному type ID, чтобы найти object, удовлетворяющий критериям, определенным `func.`. Если такой object найден, возвращается pointer на memory, содержащую этот object. В противном случае возвращается NULL. Для этого `func` вызывается для каждого member type `type.`. Возвращается первый member, удовлетворяющий func.
 
@@ -4904,7 +4904,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L43430):**
+  **Форма вызова [`H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L43447):**
 
   ```lm2
   document\hdf5\hdf5\H5Isearch(input_type input_func input_key)
@@ -4936,13 +4936,13 @@ DataPoints:
 
   **Реализация C:** [H5I.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-668)
 
-  Источник: [H5I.c:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L647) · [H5Ipublic.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L532)
+  Источник: [H5I.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-647) · [H5Ipublic.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-532) · [Адаптер LMX: document.lm2:43431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43431)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8fb0d860a29b4870).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L40250)
+- [`document\hdf5\H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L40437)
 
   H5Itype_exists() определяет, зарегистрирован ли данный type идентификатора type в библиотеке.
 
@@ -4952,7 +4952,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L40250):**
+  **Форма вызова [`H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L40437):**
 
   ```lm2
   document\hdf5\hdf5\H5Itype_exists(input_type)
@@ -4972,13 +4972,13 @@ DataPoints:
 
   **Реализация C:** [H5I.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-116)
 
-  Источник: [H5I.c:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L105) · [H5Ipublic.h:631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L631)
+  Источник: [H5I.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=ru#line-105) · [H5Ipublic.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=ru#line-631) · [Адаптер LMX: document.lm2:40430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-40430)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1dde3716b7c51fa0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L42352)
+- [`document\hdf5\H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L42389)
 
   ------------------------------------------------------------------------- function: H5Mclose
 
@@ -4986,7 +4986,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L42352):**
+  **Форма вызова [`H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L42389):**
 
   ```lm2
   document\hdf5\hdf5\H5Mclose(input_map_id)
@@ -5002,13 +5002,13 @@ DataPoints:
 
   **Реализация C:** [H5M.c:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-638)
 
-  Источник: [H5M.c:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L626) · [H5Mpublic.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L320)
+  Источник: [H5M.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-626) · [H5Mpublic.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-320) · [Адаптер LMX: document.lm2:42382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42382)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_855d548ac0f15e7f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L44926)
+- [`document\hdf5\H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L44945)
 
   ------------------------------------------------------------------------- function: H5Mclose_async
 
@@ -5016,7 +5016,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L44926):**
+  **Форма вызова [`H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L44945):**
 
   ```lm2
   document\hdf5\hdf5\H5Mclose_async(input_app_file input_app_func input_app_line input_map_id input_es_id)
@@ -5031,13 +5031,13 @@ DataPoints:
 
   **Реализация C:** [H5M.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-668)
 
-  Источник: [H5M.c:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L658) · [H5Mpublic.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L344)
+  Источник: [H5M.c:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-658) · [H5Mpublic.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-344) · [Адаптер LMX: document.lm2:44927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44927)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fbcaf8205cfc8ce1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L49705)
+- [`document\hdf5\H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L49743)
 
   H5Mcreate() создает новый object карты для хранения пар ключ-значение. datatype в файле для ключей определяется `key_type_id`, а datatype в файле для значений определяется `val_type_id.`. \p loc_id указывает местоположение для создания object карты, а \p name указывает имя ссылки на object карты относительно loc_id.
 
@@ -5049,7 +5049,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L49705):**
+  **Форма вызова [`H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L49743):**
 
   ```lm2
   document\hdf5\hdf5\H5Mcreate(input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id)
@@ -5070,13 +5070,13 @@ DataPoints:
 
   **Реализация C:** [H5M.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-337)
 
-  Источник: [H5M.c:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L319) · [H5Mpublic.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L219)
+  Источник: [H5M.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-319) · [H5Mpublic.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-219) · [Адаптер LMX: document.lm2:49719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49719)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e85e8a13080b96c7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42245)
+- [`document\hdf5\H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42282)
 
   ------------------------------------------------------------------------- function: H5Mcreate_anon
 
@@ -5086,7 +5086,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42245):**
+  **Форма вызова [`H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42282):**
 
   ```lm2
   document\hdf5\hdf5\H5Mcreate_anon(input_loc_id input_key_type_id input_val_type_id input_mcpl_id input_mapl_id)
@@ -5109,13 +5109,13 @@ DataPoints:
 
   **Реализация C:** [H5M.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-424)
 
-  Источник: [H5M.c:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L400) · [H5Mpublic.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L259)
+  Источник: [H5M.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-400) · [H5Mpublic.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-259) · [Адаптер LMX: document.lm2:42264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42264)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_cae17ff9b5b7b2cf).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L44197)
+- [`document\hdf5\H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L44214)
 
   ------------------------------------------------------------------------- function: H5Mcreate_async
 
@@ -5125,7 +5125,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L44197):**
+  **Форма вызова [`H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L44214):**
 
   ```lm2
   document\hdf5\hdf5\H5Mcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id input_es_id)
@@ -5140,13 +5140,13 @@ DataPoints:
 
   **Реализация C:** [H5M.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-365)
 
-  Источник: [H5M.c:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L353) · [H5Mpublic.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L251)
+  Источник: [H5M.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-353) · [H5Mpublic.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-251) · [Адаптер LMX: document.lm2:44182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44182)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f47253dbcf873d06).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L51099)
+- [`document\hdf5\H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L51137)
 
   H5Mdelete() удаляет пару ключ-значение из object карты, указанного `map_id.` `key_mem_type_id` , указывает datatype для предоставленного ключа buffer ключей, и если он отличается от того, который использовался для создания object карты, ключ будет внутренне преобразован в datatype для object карты.
 
@@ -5156,7 +5156,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L51099):**
+  **Форма вызова [`H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L51137):**
 
   ```lm2
   document\hdf5\hdf5\H5Mdelete(input_map_id input_key_mem_type_id input_key input_dxpl_id)
@@ -5179,13 +5179,13 @@ DataPoints:
 
   **Реализация C:** [H5M.c:1449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1449)
 
-  Источник: [H5M.c:1433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L1433) · [H5Mpublic.h:642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L642)
+  Источник: [H5M.c:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1433) · [H5Mpublic.h:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-642) · [Адаптер LMX: document.lm2:51122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51122)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_34a5f6a08806834f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L51168)
+- [`document\hdf5\H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L51206)
 
   H5Mexists() проверяет, хранится ли предоставленный ключ в object карты, указанном `map_id.`. Если `key_mem_type_id` отличается от того, который использовался для создания object карты, ключ будет внутренне преобразован в datatype для object карты для запроса.
 
@@ -5195,7 +5195,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L51168):**
+  **Форма вызова [`H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L51206):**
 
   ```lm2
   document\hdf5\hdf5\H5Mexists(input_map_id input_key_mem_type_id input_key input_exists input_dxpl_id)
@@ -5217,13 +5217,13 @@ DataPoints:
 
   **Реализация C:** [H5M.c:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1222)
 
-  Источник: [H5M.c:1208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L1208) · [H5Mpublic.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L527)
+  Источник: [H5M.c:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1208) · [H5Mpublic.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-527) · [Адаптер LMX: document.lm2:51189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51189)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0cad4ab4d91134f8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mget`](../../docs/core_catalog/bindings/document.lm2#L51146)
+- [`document\hdf5\H5Mget`](../../docs/core_catalog/bindings/document.lm2#L51184)
 
   H5Mget() извлекает из object карты, указанного `map_id`, значение, связанное с предоставленным ключом `key.` `key_mem_type_id` , а `val_mem_type_id` указывает datatype для предоставленных buffer ключей и значений.
 
@@ -5233,7 +5233,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mget`](../../docs/core_catalog/bindings/document.lm2#L51146):**
+  **Форма вызова [`H5Mget`](../../docs/core_catalog/bindings/document.lm2#L51184):**
 
   ```lm2
   document\hdf5\hdf5\H5Mget(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
@@ -5257,13 +5257,13 @@ DataPoints:
 
   **Реализация C:** [H5M.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1150)
 
-  Источник: [H5M.c:1130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L1130) · [H5Mpublic.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L481)
+  Источник: [H5M.c:1130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1130) · [H5Mpublic.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-481) · [Адаптер LMX: document.lm2:51165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51165)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a0a80e63b26075ca).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L42317)
+- [`document\hdf5\H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L42354)
 
   ------------------------------------------------------------------------- function: H5Mget_access_plist
 
@@ -5273,7 +5273,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L42317):**
+  **Форма вызова [`H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L42354):**
 
   ```lm2
   document\hdf5\hdf5\H5Mget_access_plist(input_map_id)
@@ -5290,13 +5290,13 @@ DataPoints:
 
   **Реализация C:** [H5M.c:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-867)
 
-  Источник: [H5M.c:850](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L850) · [H5Mpublic.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L403)
+  Источник: [H5M.c:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-850) · [H5Mpublic.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-403) · [Адаптер LMX: document.lm2:42346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42346)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c41499fa764b41b0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L45047)
+- [`document\hdf5\H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L45066)
 
   ------------------------------------------------------------------------- function: H5Mget_async
 
@@ -5304,7 +5304,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L45047):**
+  **Форма вызова [`H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L45066):**
 
   ```lm2
   document\hdf5\hdf5\H5Mget_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
@@ -5319,19 +5319,19 @@ DataPoints:
 
   **Реализация C:** [H5M.c:1176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1176)
 
-  Источник: [H5M.c:1166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L1166) · [H5Mpublic.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L519)
+  Источник: [H5M.c:1166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1166) · [H5Mpublic.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-519) · [Адаптер LMX: document.lm2:45038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45038)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7a86bb8675709502).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L54058)
+- [`document\hdf5\H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L54096)
 
   H5Mget_count() извлекает количество пар ключ-значение, хранящихся в карте, указанной map_id.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L54058):**
+  **Форма вызова [`H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L54096):**
 
   ```lm2
   document\hdf5\hdf5\H5Mget_count(input_map_id input_count input_dxpl_id)
@@ -5358,13 +5358,13 @@ DataPoints:
 
   **Реализация C:** [H5M.c:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-910)
 
-  Источник: [H5Mpublic.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L419) · [H5Mpublic.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L435)
+  Источник: [H5Mpublic.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-419) · [Адаптер LMX: document.lm2:54085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54085) · [H5Mpublic.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-435) · [Адаптер LMX: document.lm2:54085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54085)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_53553a851c4a1597).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42325)
+- [`document\hdf5\H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42362)
 
   ------------------------------------------------------------------------- function: H5Mget_create_plist
 
@@ -5374,7 +5374,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42325):**
+  **Форма вызова [`H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42362):**
 
   ```lm2
   document\hdf5\hdf5\H5Mget_create_plist(input_map_id)
@@ -5389,13 +5389,13 @@ DataPoints:
 
   **Реализация C:** [H5M.c:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-820)
 
-  Источник: [H5M.c:806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L806) · [H5Mpublic.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L384)
+  Источник: [H5M.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-806) · [H5Mpublic.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-384) · [Адаптер LMX: document.lm2:42346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42346)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c4b7f684259ca313).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L42333)
+- [`document\hdf5\H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L42370)
 
   ------------------------------------------------------------------------- function: H5Mget_key_type
 
@@ -5405,7 +5405,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L42333):**
+  **Форма вызова [`H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L42370):**
 
   ```lm2
   document\hdf5\hdf5\H5Mget_key_type(input_map_id)
@@ -5420,13 +5420,13 @@ DataPoints:
 
   **Реализация C:** [H5M.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-732)
 
-  Источник: [H5M.c:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L718) · [H5Mpublic.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L350)
+  Источник: [H5M.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-718) · [H5Mpublic.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-350) · [Адаптер LMX: document.lm2:42346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42346)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b8ad36a230cabf7e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L42341)
+- [`document\hdf5\H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L42378)
 
   ------------------------------------------------------------------------- function: H5Mget_val_type
 
@@ -5436,7 +5436,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L42341):**
+  **Форма вызова [`H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L42378):**
 
   ```lm2
   document\hdf5\hdf5\H5Mget_val_type(input_map_id)
@@ -5451,13 +5451,13 @@ DataPoints:
 
   **Реализация C:** [H5M.c:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-776)
 
-  Источник: [H5M.c:762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L762) · [H5Mpublic.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L367)
+  Источник: [H5M.c:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-762) · [H5Mpublic.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-367) · [Адаптер LMX: document.lm2:42346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42346)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6c3733dc90c1fb4e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L54084)
+- [`document\hdf5\H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L54122)
 
   H5Miterate() перебирает все пары ключ-значение, хранящиеся в object карты, указанном `map_id`, выполняя callback, указанный \p op для каждой. parameter `idx` — это входной/выходной parameter, который можно использовать для перезапуска ранее прерванной итерации.
 
@@ -5467,7 +5467,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L54084):**
+  **Форма вызова [`H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L54122):**
 
   ```lm2
   document\hdf5\hdf5\H5Miterate(input_map_id input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id)
@@ -5505,13 +5505,13 @@ DataPoints:
 
   **Реализация C:** [H5M.c:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1296)
 
-  Источник: [H5M.c:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L1264) · [H5Mpublic.h:552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L552)
+  Источник: [H5M.c:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1264) · [H5Mpublic.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-552) · [Адаптер LMX: document.lm2:54101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_19e0caa2fdd17d7a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L50396)
+- [`document\hdf5\H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L50434)
 
   H5Miterate_by_name() перебирает все пары ключ-значение, хранящиеся в object карты, указанном `map_id`, выполняя callback, указанный op для каждой. parameter `idx` — это входной/выходной parameter, который можно использовать для перезапуска ранее прерванной итерации.
 
@@ -5521,7 +5521,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L50396):**
+  **Форма вызова [`H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L50434):**
 
   ```lm2
   document\hdf5\hdf5\H5Miterate_by_name(input_loc_id input_map_name input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id input_lapl_id)
@@ -5558,13 +5558,13 @@ DataPoints:
 
   **Реализация C:** [H5M.c:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1377)
 
-  Источник: [H5M.c:1345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L1345) · [H5Mpublic.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L596)
+  Источник: [H5M.c:1345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1345) · [H5Mpublic.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-596) · [Адаптер LMX: document.lm2:50409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50409)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8e6fbb7576d85d28).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L49355)
+- [`document\hdf5\H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L49393)
 
   H5Mopen() находит object карты, указанный `name`, в местоположении, указанном `loc_id.`. object карты должен быть закрыт с помощью H5Mclose(), когда приложение больше не заинтересовано в доступе к нему.
 
@@ -5576,7 +5576,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L49355):**
+  **Форма вызова [`H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L49393):**
 
   ```lm2
   document\hdf5\hdf5\H5Mopen(input_loc_id input_name input_mapl_id)
@@ -5598,13 +5598,13 @@ DataPoints:
 
   **Реализация C:** [H5M.c:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-567)
 
-  Источник: [H5M.c:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L551) · [H5Mpublic.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L289)
+  Источник: [H5M.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-551) · [H5Mpublic.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-289) · [Адаптер LMX: document.lm2:49379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49379)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_44cf859111e0dadb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L44548)
+- [`document\hdf5\H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L44567)
 
   ------------------------------------------------------------------------ function: H5Mopen_async
 
@@ -5614,7 +5614,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L44548):**
+  **Форма вызова [`H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L44567):**
 
   ```lm2
   document\hdf5\hdf5\H5Mopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_mapl_id input_es_id)
@@ -5629,13 +5629,13 @@ DataPoints:
 
   **Реализация C:** [H5M.c:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-593)
 
-  Источник: [H5M.c:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L581) · [H5Mpublic.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L314)
+  Источник: [H5M.c:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-581) · [H5Mpublic.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-314) · [Адаптер LMX: document.lm2:44543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-44543)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1d94b7d0994b8f85).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mput`](../../docs/core_catalog/bindings/document.lm2#L51122)
+- [`document\hdf5\H5Mput`](../../docs/core_catalog/bindings/document.lm2#L51160)
 
   H5Mput() добавляет пару ключ-значение к object карты, указанному \p map_id, или обновляет значение для указанного ключа, если оно было установлено ранее.
 
@@ -5645,7 +5645,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mput`](../../docs/core_catalog/bindings/document.lm2#L51122):**
+  **Форма вызова [`H5Mput`](../../docs/core_catalog/bindings/document.lm2#L51160):**
 
   ```lm2
   document\hdf5\hdf5\H5Mput(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
@@ -5669,13 +5669,13 @@ DataPoints:
 
   **Реализация C:** [H5M.c:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1018)
 
-  Источник: [H5M.c:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L1001) · [H5Mpublic.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L437)
+  Источник: [H5M.c:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1001) · [H5Mpublic.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-437) · [Адаптер LMX: document.lm2:51142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51142)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fec1989f7fababb0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L45080)
+- [`document\hdf5\H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L45099)
 
   ------------------------------------------------------------------------- function: H5Mput_async
 
@@ -5683,7 +5683,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L45080):**
+  **Форма вызова [`H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L45099):**
 
   ```lm2
   document\hdf5\hdf5\H5Mput_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
@@ -5698,19 +5698,19 @@ DataPoints:
 
   **Реализация C:** [H5M.c:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1044)
 
-  Источник: [H5M.c:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L1034) · [H5Mpublic.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L473)
+  Источник: [H5M.c:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=ru#line-1034) · [H5Mpublic.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=ru#line-473) · [Адаптер LMX: document.lm2:45071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45071)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ced5f8e9346d6f36).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5check_version`](../../docs/core_catalog/bindings/document.lm2#L59191)
+- [`document\hdf5\H5check_version`](../../docs/core_catalog/bindings/document.lm2#L59295)
 
   H5check_version() проверяет, что версия библиотеки HDF5, с которой было скомпилировано приложение, как указано в переданных parameter, соответствует версии библиотеки HDF5, с которой в данный момент связано приложение.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5check_version`](../../docs/core_catalog/bindings/document.lm2#L59191):**
+  **Форма вызова [`H5check_version`](../../docs/core_catalog/bindings/document.lm2#L59295):**
 
   ```lm2
   document\hdf5\hdf5\H5check_version(input_majnum input_minnum input_relnum)
@@ -5740,13 +5740,13 @@ DataPoints:
 
   **Реализация C:** [H5.c:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-1034)
 
-  Источник: [H5public.h:717](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5public.h#L717) · [H5public.h:766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5public.h#L766)
+  Источник: [H5public.h:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-717) · [Адаптер LMX: document.lm2:59282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-59282) · [H5public.h:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-766) · [Адаптер LMX: document.lm2:59282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-59282)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ba203ec55e9a0205).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5close`](../../docs/core_catalog/bindings/document.lm2#L58798)
+- [`document\hdf5\H5close`](../../docs/core_catalog/bindings/document.lm2#L58901)
 
   ------------------------------------------------------------------------- function: H5close
 
@@ -5754,7 +5754,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5close`](../../docs/core_catalog/bindings/document.lm2#L58798):**
+  **Форма вызова [`H5close`](../../docs/core_catalog/bindings/document.lm2#L58901):**
 
   ```lm2
   document\hdf5\hdf5\H5close()
@@ -5769,19 +5769,19 @@ DataPoints:
 
   **Реализация C:** [H5.c:1120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-1120)
 
-  Источник: [H5.c:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5.c#L1110) · [H5public.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5public.h#L567)
+  Источник: [H5.c:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-1110) · [H5public.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-567) · [Адаптер LMX: document.lm2:58885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58885)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1a0efdbe661f255a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L59036)
+- [`document\hdf5\H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L59140)
 
   H5is_library_terminating() запрашивает, находится ли библиотека HDF5 в процессе завершения работы. flag `is_terminating` будет установлен в значение true только после начала завершения работы, он будет иметь значение false до инициализации библиотеки, во время инициализации библиотеки и после ее закрытия. Значение `is_terminating` не определено в случае сбоя этой процедуры.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L59036):**
+  **Форма вызова [`H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L59140):**
 
   ```lm2
   document\hdf5\hdf5\H5is_library_terminating(input_is_terminating)
@@ -5796,19 +5796,19 @@ DataPoints:
 
   **Реализация C:** [H5.c:1291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-1291)
 
-  Источник: [H5public.h:767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5public.h#L767) · [H5public.h:782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5public.h#L782)
+  Источник: [H5public.h:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-767) · [Адаптер LMX: document.lm2:59130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-59130) · [H5public.h:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-782) · [Адаптер LMX: document.lm2:59130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-59130)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ef104d1a9c9e53c9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L59049)
+- [`document\hdf5\H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L59153)
 
   Библиотека HDF5, хотя и не является многопоточной внутри, может быть построена с включенной функцией потокобезопасности, которая защищает внутренние structure данных с помощью mutex. В определенных обстоятельствах может быть полезно во время выполнения определить, была ли собрана связанная библиотека HDF5 с включенной функцией потокобезопасности.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L59049):**
+  **Форма вызова [`H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L59153):**
 
   ```lm2
   document\hdf5\hdf5\H5is_library_threadsafe(input_is_ts)
@@ -5823,7 +5823,7 @@ DataPoints:
 
   **Реализация C:** [H5.c:1257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-1257)
 
-  Источник: [H5public.h:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5public.h#L783) · [H5public.h:801](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5public.h#L801)
+  Источник: [H5public.h:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-783) · [Адаптер LMX: document.lm2:59144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-59144) · [H5public.h:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=ru#line-801) · [Адаптер LMX: document.lm2:59144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-59144)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_084bde637358dcb6).
 
@@ -5841,13 +5841,13 @@ DataPoints:
 | `err_stack`, `stack_id`, `msg`, `estack_id`, `direction`, `size`, `maj`, `min` | Стек ошибок, направление его обхода и сообщение с major/minor-кодами. Stream задаёт вывод диагностики, file/line — место возникновения. |
 | `es_id`, `err_occurred`, `request`, `requests`, `timeout`, `num_in_progress`, `num_not_canceled` | Event set или запрос асинхронной операции; wait/cancel возвращают состояние и число ещё выполняемых/неотменённых операций. Timeout задаёт предел ожидания по API HDF5. |
 
-- [`document\hdf5\H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L54674)
+- [`document\hdf5\H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L54712)
 
   H5EScancel() пытается отменить операции в наборе событий, указанном `es_id.` H5ES_NONE . Это допустимое значение для `es_id`, но работает как неактивный.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L54674):**
+  **Форма вызова [`H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L54712):**
 
   ```lm2
   document\hdf5\hdf5\H5EScancel(input_es_id input_num_not_canceled input_err_occurred)
@@ -5862,13 +5862,13 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-327)
 
-  Источник: [H5ESpublic.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L200) · [H5ESpublic.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L216)
+  Источник: [H5ESpublic.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-200) · [Адаптер LMX: document.lm2:54700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54700) · [H5ESpublic.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-216) · [Адаптер LMX: document.lm2:54700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54700)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a3032c8bb3383add).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L41915)
+- [`document\hdf5\H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L41952)
 
   ------------------------------------------------------------------------- function: H5ESclose
 
@@ -5876,7 +5876,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L41915):**
+  **Форма вызова [`H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L41952):**
 
   ```lm2
   document\hdf5\hdf5\H5ESclose(input_es_id)
@@ -5895,13 +5895,13 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-609)
 
-  Источник: [H5ES.c:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ES.c#L595) · [H5ESpublic.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L372)
+  Источник: [H5ES.c:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-595) · [H5ESpublic.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-372) · [Адаптер LMX: document.lm2:41945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41945)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9d6e92d439a6495b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L58833)
+- [`document\hdf5\H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L58936)
 
   ------------------------------------------------------------------------- function: H5EScreate
 
@@ -5910,7 +5910,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L58833):**
+  **Форма вызова [`H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L58936):**
 
   ```lm2
   document\hdf5\hdf5\H5EScreate()
@@ -5925,13 +5925,13 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-80)
 
-  Источник: [H5ES.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ES.c#L69) · [H5ESpublic.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L152)
+  Источник: [H5ES.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-69) · [H5ESpublic.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-152) · [Адаптер LMX: document.lm2:58928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58928)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1e7658a2dadf8254).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L58579)
+- [`document\hdf5\H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L58676)
 
   ------------------------------------------------------------------------- function: H5ESfree_err_info
 
@@ -5941,7 +5941,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L58579):**
+  **Форма вызова [`H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L58676):**
 
   ```lm2
   document\hdf5\hdf5\H5ESfree_err_info(input_num_err_info input_err_info)
@@ -5958,19 +5958,19 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-486)
 
-  Источник: [H5ES.c:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ES.c#L476) · [H5ESpublic.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L318)
+  Источник: [H5ES.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-476) · [H5ESpublic.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-318) · [Адаптер LMX: document.lm2:58667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58667)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ff1e6d93ff6246ca).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L54579)
+- [`document\hdf5\H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L54617)
 
   H5ESget_count() извлекает количество событий в наборе событий, указанном `es_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L54579):**
+  **Форма вызова [`H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L54617):**
 
   ```lm2
   document\hdf5\hdf5\H5ESget_count(input_es_id input_count)
@@ -5985,19 +5985,19 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-148)
 
-  Источник: [H5ESpublic.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L218) · [H5ESpublic.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L233)
+  Источник: [H5ESpublic.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-218) · [Адаптер LMX: document.lm2:54608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54608) · [H5ESpublic.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-233) · [Адаптер LMX: document.lm2:54608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54608)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5b4596ea4272cecb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L54592)
+- [`document\hdf5\H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L54630)
 
   H5ESget_err_count() извлекает количество неудачных операций в наборе событий, указанном `es_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L54592):**
+  **Форма вызова [`H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L54630):**
 
   ```lm2
   document\hdf5\hdf5\H5ESget_err_count(input_es_id input_num_errs)
@@ -6014,19 +6014,19 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-404)
 
-  Источник: [H5ESpublic.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L274) · [H5ESpublic.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L292)
+  Источник: [H5ESpublic.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-274) · [Адаптер LMX: document.lm2:54621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54621) · [H5ESpublic.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-292) · [Адаптер LMX: document.lm2:54621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54621)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e51a68d38c2d3cc1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L55498)
+- [`document\hdf5\H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L55536)
 
   H5ESget_err_info() извлекает информацию о неудачных операциях в наборе событий, указанном `es_id.`. string, полученные для каждой информации об ошибке, должны быть освобождены путем вызова H5free_memory().
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L55498):**
+  **Форма вызова [`H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L55536):**
 
   ```lm2
   document\hdf5\hdf5\H5ESget_err_info(input_es_id input_num_err_info input_err_info input_err_cleared)
@@ -6044,19 +6044,19 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-446)
 
-  Источник: [H5ESpublic.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L294) · [H5ESpublic.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L316)
+  Источник: [H5ESpublic.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-294) · [Адаптер LMX: document.lm2:55522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55522) · [H5ESpublic.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-316) · [Адаптер LMX: document.lm2:55522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55522)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1fb746707012d8a4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L54206)
+- [`document\hdf5\H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L54244)
 
   H5ESget_err_status() проверяет, произошел ли сбой при выполнении набора событий, указанного es_id.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L54206):**
+  **Форма вызова [`H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L54244):**
 
   ```lm2
   document\hdf5\hdf5\H5ESget_err_status(input_es_id input_err_occurred)
@@ -6071,19 +6071,19 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-366)
 
-  Источник: [H5ESpublic.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L256) · [H5ESpublic.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L272)
+  Источник: [H5ESpublic.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-256) · [Адаптер LMX: document.lm2:54235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54235) · [H5ESpublic.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-272) · [Адаптер LMX: document.lm2:54235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54235)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_875fbddd740ad7aa).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L55128)
+- [`document\hdf5\H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L55166)
 
   H5ESget_op_counter() извлекает текущее совокупное количество операций с набором событий с момента создания набора событий `es_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L55128):**
+  **Форма вызова [`H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L55166):**
 
   ```lm2
   document\hdf5\hdf5\H5ESget_op_counter(input_es_id input_counter)
@@ -6100,15 +6100,15 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-188)
 
-  Источник: [H5ESpublic.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L235) · [H5ESpublic.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L254)
+  Источник: [H5ESpublic.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-235) · [Адаптер LMX: document.lm2:55156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55156) · [H5ESpublic.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-254) · [Адаптер LMX: document.lm2:55156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55156)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a99c63ee7780723d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L47153)
+- [`document\hdf5\H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L47191)
 
-  **Форма вызова [`H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L47153):**
+  **Форма вызова [`H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L47191):**
 
   ```lm2
   document\hdf5\hdf5\H5ESget_requests(input_es_id input_order input_connector_ids input_requests input_array_len input_count)
@@ -6116,13 +6116,13 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-235)
 
-  Источник: [H5ESdevelop.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESdevelop.h#L45)
+  Источник: [H5ESdevelop.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESdevelop.h&lang=ru#line-45) · [Адаптер LMX: document.lm2:47176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47176)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f8d6135dab601960).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L51358)
+- [`document\hdf5\H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L51396)
 
   ------------------------------------------------------------------------- function: H5ESinsert_request
 
@@ -6130,7 +6130,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L51358):**
+  **Форма вызова [`H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L51396):**
 
   ```lm2
   document\hdf5\hdf5\H5ESinsert_request(input_es_id input_connector_id input_request)
@@ -6147,13 +6147,13 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-112)
 
-  Источник: [H5ES.c:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ES.c#L99) · [H5ESdevelop.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESdevelop.h#L44)
+  Источник: [H5ES.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-99) · [H5ESdevelop.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESdevelop.h&lang=ru#line-44) · [Адаптер LMX: document.lm2:51385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51385)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8cc2793685d387c8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L45917)
+- [`document\hdf5\H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L45955)
 
   Для каждого набора событий можно зарегистрировать только один полный callback. Регистрация нового callback заменит существующий. H5ES_NONE является допустимым значением для 'es_id', но работает как неактивный
 
@@ -6163,7 +6163,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L45917):**
+  **Форма вызова [`H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L45955):**
 
   ```lm2
   document\hdf5\hdf5\H5ESregister_complete_func(input_es_id input_func input_ctx)
@@ -6188,13 +6188,13 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-570)
 
-  Источник: [H5ES.c:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ES.c#L554) · [H5ESpublic.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L352)
+  Источник: [H5ES.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-554) · [H5ESpublic.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-352) · [Адаптер LMX: document.lm2:45943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45943)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_09b5a8363d28c129).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L45934)
+- [`document\hdf5\H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L45972)
 
   Для каждого набора событий можно зарегистрировать только один callback вставки. Регистрация нового callback заменит существующий. H5ES_NONE является допустимым значением для 'es_id', но работает как неактивный
 
@@ -6204,7 +6204,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L45934):**
+  **Форма вызова [`H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L45972):**
 
   ```lm2
   document\hdf5\hdf5\H5ESregister_insert_func(input_es_id input_func input_ctx)
@@ -6229,19 +6229,19 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-529)
 
-  Источник: [H5ES.c:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ES.c#L513) · [H5ESpublic.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L332)
+  Источник: [H5ES.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-513) · [H5ESpublic.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-332) · [Адаптер LMX: document.lm2:45960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45960)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6e2fbe47efb49f4f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L56248)
+- [`document\hdf5\H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L56286)
 
   H5ESwait() ожидает операций в наборе событий `es_id` для ожидания с `timeout.`
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L56248):**
+  **Форма вызова [`H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L56286):**
 
   ```lm2
   document\hdf5\hdf5\H5ESwait(input_es_id input_timeout input_num_in_progress input_err_occurred)
@@ -6260,13 +6260,13 @@ DataPoints:
 
   **Реализация C:** [H5ES.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=ru#line-288)
 
-  Источник: [H5ESpublic.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L167) · [H5ESpublic.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L198)
+  Источник: [H5ESpublic.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-167) · [Адаптер LMX: document.lm2:56273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56273) · [H5ESpublic.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=ru#line-198) · [Адаптер LMX: document.lm2:56273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56273)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_96c7133f8f137bfc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L51326)
+- [`document\hdf5\H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L51364)
 
   ------------------------------------------------------------------------- H5Eappend_stack() добавляет сообщения из stack ошибок src_stack_id в stack ошибок `dst_stack_id.`. Если `close_source_stack` равен `true`, исходный stack ошибок будет закрыт.
 
@@ -6276,7 +6276,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L51326):**
+  **Форма вызова [`H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L51364):**
 
   ```lm2
   document\hdf5\hdf5\H5Eappend_stack(input_dst_stack_id input_src_stack_id input_close_source_stack)
@@ -6296,13 +6296,13 @@ DataPoints:
 
   **Реализация C:** [H5E.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-895)
 
-  Источник: [H5E.c:884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L884) · [H5Epublic.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L298)
+  Источник: [H5E.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-884) · [H5Epublic.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-298) · [Адаптер LMX: document.lm2:51350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51350)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_dc4ae73947c38550).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L54877)
+- [`document\hdf5\H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L54915)
 
   ------------------------------------------------------------------------- H5Eauto_is_v2() определяет, соответствует ли function автоматического сообщения об ошибках для stack ошибок #H5E_auto2_t `typedef`  или #H5E_auto1_t `typedef.`
 
@@ -6312,7 +6312,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L54877):**
+  **Форма вызова [`H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L54915):**
 
   ```lm2
   document\hdf5\hdf5\H5Eauto_is_v2(input_err_stack input_is_stack)
@@ -6335,13 +6335,13 @@ DataPoints:
 
   **Реализация C:** [H5E.c:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-852)
 
-  Источник: [H5E.c:839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L839) · [H5Epublic.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L665)
+  Источник: [H5E.c:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-839) · [H5Epublic.h:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-665) · [Адаптер LMX: document.lm2:54902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54902)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2d2e1f370f0af7f5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L58790)
+- [`document\hdf5\H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L58893)
 
   ------------------------------------------------------------------------- function: H5Eclear1
 
@@ -6349,7 +6349,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L58790):**
+  **Форма вызова [`H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L58893):**
 
   ```lm2
   document\hdf5\hdf5\H5Eclear1()
@@ -6365,13 +6365,13 @@ DataPoints:
 
   **Реализация C:** [H5Edeprec.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-252)
 
-  Источник: [H5Edeprec.c:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Edeprec.c#L241) · [H5Epublic.h:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L807)
+  Источник: [H5Edeprec.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-241) · [H5Epublic.h:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-807) · [Адаптер LMX: document.lm2:58885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58885)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c618efaa642ded3d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L41892)
+- [`document\hdf5\H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L41929)
 
   -------------------------------------------------------------------------- err_stack имеет значение #H5E_DEFAULT, stack ошибок для текущего thread.
 
@@ -6379,7 +6379,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L41892):**
+  **Форма вызова [`H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L41929):**
 
   ```lm2
   document\hdf5\hdf5\H5Eclear2(input_err_stack)
@@ -6403,13 +6403,13 @@ DataPoints:
 
   **Реализация C:** [H5E.c:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-625)
 
-  Источник: [H5E.c:615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L615) · [H5Epublic.h:642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L642)
+  Источник: [H5E.c:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-615) · [H5Epublic.h:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-642) · [Адаптер LMX: document.lm2:41920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41920)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9244d063926f5c72).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L41867)
+- [`document\hdf5\H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L41904)
 
   -------------------------------------------------------------------------- H5Eclose_msg() закрывает идентификатор сообщения об ошибке, который может быть как основным, так и второстепенным сообщением.
 
@@ -6419,7 +6419,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L41867):**
+  **Форма вызова [`H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L41904):**
 
   ```lm2
   document\hdf5\hdf5\H5Eclose_msg(input_err_id)
@@ -6439,13 +6439,13 @@ DataPoints:
 
   **Реализация C:** [H5E.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-200)
 
-  Источник: [H5E.c:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L190) · [H5Epublic.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L233)
+  Источник: [H5E.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-190) · [H5Epublic.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-233) · [Адаптер LMX: document.lm2:41896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41896)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ac3260f9a4058eb7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L42897)
+- [`document\hdf5\H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L42934)
 
   ------------------------------------------------------------------------- function: H5Eclose_stack
 
@@ -6453,7 +6453,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L42897):**
+  **Форма вызова [`H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L42934):**
 
   ```lm2
   document\hdf5\hdf5\H5Eclose_stack(input_stack_id)
@@ -6468,13 +6468,13 @@ DataPoints:
 
   **Реализация C:** [H5E.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-402)
 
-  Источник: [H5E.c:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L392) · [H5Epublic.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L398)
+  Источник: [H5E.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-392) · [H5Epublic.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-398) · [Адаптер LMX: document.lm2:42926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42926)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_27bc49926deab216).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L45993)
+- [`document\hdf5\H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L46031)
 
   -------------------------------------------------------------------------- H5Ecreate_msg() добавляет сообщение об ошибке в class ошибок, определенный клиентской библиотекой или прикладной программой. Сообщение об ошибке может быть как серьезным, так и второстепенным, как указано в parameter `msg_type.`.
 
@@ -6485,7 +6485,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L45993):**
+  **Форма вызова [`H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L46031):**
 
   ```lm2
   document\hdf5\hdf5\H5Ecreate_msg(input_cls input_msg_type input_msg)
@@ -6507,13 +6507,13 @@ DataPoints:
 
   **Реализация C:** [H5E.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-229)
 
-  Источник: [H5E.c:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L218) · [H5Epublic.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L248)
+  Источник: [H5E.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-218) · [H5Epublic.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-248) · [Адаптер LMX: document.lm2:46017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46017)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_edb7a5d3b687e64f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L58841)
+- [`document\hdf5\H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L58944)
 
   ------------------------------------------------------------------------- function: H5Ecreate_stack
 
@@ -6522,7 +6522,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L58841):**
+  **Форма вызова [`H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L58944):**
 
   ```lm2
   document\hdf5\hdf5\H5Ecreate_stack()
@@ -6537,19 +6537,19 @@ DataPoints:
 
   **Реализация C:** [H5E.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-300)
 
-  Источник: [H5E.c:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L289) · [H5Epublic.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L283)
+  Источник: [H5E.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-289) · [H5Epublic.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-283) · [Адаптер LMX: document.lm2:58928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58928)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1908d68f9f877362).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L56717)
+- [`document\hdf5\H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L56755)
 
   -------------------------------------------------------------------------- H5Eget_auto1() возвращает текущие настройки function автоматического обхода stack ошибок `func` и ее данные client_data. Один или оба argument могут быть `NULL`, и в этом случае значение не возвращается.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L56717):**
+  **Форма вызова [`H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L56755):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_auto1(input_func input_client_data)
@@ -6570,19 +6570,19 @@ DataPoints:
 
   **Реализация C:** [H5Edeprec.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-349)
 
-  Источник: [H5Epublic.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L808) · [H5Epublic.h:853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L853)
+  Источник: [H5Epublic.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-808) · [Адаптер LMX: document.lm2:56744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56744) · [H5Epublic.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-853) · [Адаптер LMX: document.lm2:56744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56744)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bd68fd34e273e400).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L52618)
+- [`document\hdf5\H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L52656)
 
   ------------------------------------------------------------------------- H5Eget_auto2() возвращает настройки function автоматического обхода stack ошибок `func` и ее данные `client_data`, которые связаны со stack ошибок, указанным `estack_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L52618):**
+  **Форма вызова [`H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L52656):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_auto2(input_estack_id input_func input_client_data)
@@ -6603,19 +6603,19 @@ DataPoints:
 
   **Реализация C:** [H5E.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-736)
 
-  Источник: [H5Epublic.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L563) · [H5Epublic.h:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L605)
+  Источник: [H5Epublic.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-563) · [Адаптер LMX: document.lm2:52643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52643) · [H5Epublic.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-605) · [Адаптер LMX: document.lm2:52643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52643)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2f76230a9ef96c97).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L53411)
+- [`document\hdf5\H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L53449)
 
   -------------------------------------------------------------------------- H5Eget_class_name() извлекает имя class ошибки, указанное идентификатором class. Если для имени \p передается pointer, отличный от NULL, и `size` больше нуля, возвращается имя class `size` long. Также возвращается длина имени class ошибки.
 
   **Результат:** Возвращает неотрицательное значение в случае успеха; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L53411):**
+  **Форма вызова [`H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L53449):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_class_name(input_class_id input_name input_size)
@@ -6634,13 +6634,13 @@ DataPoints:
 
   **Реализация C:** [H5E.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-171)
 
-  Источник: [H5Epublic.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L399) · [H5Epublic.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L423)
+  Источник: [H5Epublic.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-399) · [Адаптер LMX: document.lm2:53434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53434) · [H5Epublic.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-423) · [Адаптер LMX: document.lm2:53434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0f44f9a314fd5975).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L58849)
+- [`document\hdf5\H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L58952)
 
   ------------------------------------------------------------------------- function: H5Eget_current_stack
 
@@ -6649,7 +6649,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L58849):**
+  **Форма вызова [`H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L58952):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_current_stack()
@@ -6664,13 +6664,13 @@ DataPoints:
 
   **Реализация C:** [H5E.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-334)
 
-  Источник: [H5E.c:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L322) · [H5Epublic.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L297)
+  Источник: [H5E.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-322) · [H5Epublic.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-297) · [Адаптер LMX: document.lm2:58928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-58928)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6716eecc04e1b88c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L39728)
+- [`document\hdf5\H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L39915)
 
   -------------------------------------------------------------------------- H5Eget_major() возвращает постоянную string символов, описывающую ошибку, учитывая номер основной ошибки.
 
@@ -6681,7 +6681,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L39728):**
+  **Форма вызова [`H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L39915):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_major(input_maj)
@@ -6705,13 +6705,13 @@ DataPoints:
 
   **Реализация C:** [H5Edeprec.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-80)
 
-  Источник: [H5Edeprec.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Edeprec.c#L69) · [H5Epublic.h:978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L978)
+  Источник: [H5Edeprec.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-69) · [H5Epublic.h:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-978) · [Адаптер LMX: document.lm2:39906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-39906)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e5e11135b937aeff).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L39752)
+- [`document\hdf5\H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L39939)
 
   -------------------------------------------------------------------------- H5Eget_minor() возвращает постоянную string символов, описывающую ошибку, учитывая второстепенный номер ошибки.
 
@@ -6722,7 +6722,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L39752):**
+  **Форма вызова [`H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L39939):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_minor(input_min)
@@ -6746,19 +6746,19 @@ DataPoints:
 
   **Реализация C:** [H5Edeprec.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-128)
 
-  Источник: [H5Edeprec.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Edeprec.c#L117) · [H5Epublic.h:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L1001)
+  Источник: [H5Edeprec.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-117) · [H5Epublic.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-1001) · [Адаптер LMX: document.lm2:39930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-39930)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9a01afafcca0d95c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L52639)
+- [`document\hdf5\H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L52677)
 
   -------------------------------------------------------------------------- H5Eget_msg() извлекает сообщение об ошибке, включая его длину и type. Сообщение об ошибке определяется `msg_id.`. Пользователь несет ответственность за передачу достаточного буферного пространства для сообщения. Если `msg` не NULL и `size` больше нуля, возвращается сообщение об ошибке `size` long. Также возвращается длина сообщения. Если NULL передается как `msg`, возвращается только длина и type сообщения. Если return value равно нулю, это означает, что сообщения нет.
 
   **Результат:** Возвращает размер сообщения об ошибке в byte в случае успеха; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L52639):**
+  **Форма вызова [`H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L52677):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_msg(input_msg_id input_type input_msg input_size)
@@ -6773,13 +6773,13 @@ DataPoints:
 
   **Реализация C:** [H5E.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-270)
 
-  Источник: [H5Epublic.h:687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L687) · [H5Epublic.h:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L712)
+  Источник: [H5Epublic.h:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-687) · [Адаптер LMX: document.lm2:52661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52661) · [H5Epublic.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-712) · [Адаптер LMX: document.lm2:52661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52661)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a6f38fa86ab5bb80).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L41904)
+- [`document\hdf5\H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L41941)
 
   ------------------------------------------------------------------------- function: H5Eget_num
 
@@ -6788,7 +6788,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L41904):**
+  **Форма вызова [`H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L41941):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_num(input_error_stack_id)
@@ -6818,13 +6818,13 @@ DataPoints:
 
   **Реализация C:** [H5E.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-436)
 
-  Источник: [H5E.c:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L425) · [H5Epublic.h:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L729)
+  Источник: [H5E.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-425) · [H5Epublic.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-729) · [Адаптер LMX: document.lm2:41933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41933)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0c78f8eda4e94572).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L54385)
+- [`document\hdf5\H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L54423)
 
   ------------------------------------------------------------------------- H5Eis_paused() можно использовать в коннекторах HDF5 VOL  и других динамически загружаемых компонентах, чтобы проверить, не приостановила ли библиотека HDF5 или другой компонент отправку ошибки в stack ошибок по умолчанию или в stack приложения.
 
@@ -6834,7 +6834,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L54385):**
+  **Форма вызова [`H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L54423):**
 
   ```lm2
   document\hdf5\hdf5\H5Eis_paused(input_stack_id input_is_paused)
@@ -6858,13 +6858,13 @@ DataPoints:
 
   **Реализация C:** [H5E.c:934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-934)
 
-  Источник: [H5E.c:924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L924) · [H5Epublic.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L318)
+  Источник: [H5E.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-924) · [H5Epublic.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-318) · [Адаптер LMX: document.lm2:54411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54411)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_57092c7540f55d44).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L42905)
+- [`document\hdf5\H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L42942)
 
   ------------------------------------------------------------------------- function: H5Epause_stack
 
@@ -6872,7 +6872,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L42905):**
+  **Форма вызова [`H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L42942):**
 
   ```lm2
   document\hdf5\hdf5\H5Epause_stack(input_stack_id)
@@ -6887,13 +6887,13 @@ DataPoints:
 
   **Реализация C:** [H5E.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-977)
 
-  Источник: [H5E.c:967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L967) · [H5Epublic.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L364)
+  Источник: [H5E.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-967) · [H5Epublic.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-364) · [Адаптер LMX: document.lm2:42926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42926)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_dede052fca256741).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Epop`](../../docs/core_catalog/bindings/document.lm2#L55355)
+- [`document\hdf5\H5Epop`](../../docs/core_catalog/bindings/document.lm2#L55393)
 
   ------------------------------------------------------------------------- H5Epop() удаляет количество record об ошибках, указанное в `count`, из верхней части stack ошибок, указанного `err_stack` (включая основные, второстепенные сообщения и описание). Количество сообщений об ошибках, которые необходимо удалить, определяется `count.`.
 
@@ -6903,7 +6903,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Epop`](../../docs/core_catalog/bindings/document.lm2#L55355):**
+  **Форма вызова [`H5Epop`](../../docs/core_catalog/bindings/document.lm2#L55393):**
 
   ```lm2
   document\hdf5\hdf5\H5Epop(input_err_stack input_count)
@@ -6923,13 +6923,13 @@ DataPoints:
 
   **Реализация C:** [H5E.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-476)
 
-  Источник: [H5E.c:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L466) · [H5Epublic.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L477)
+  Источник: [H5E.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-466) · [H5Epublic.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-477) · [Адаптер LMX: document.lm2:55381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55381)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5ace43a7cd5f79a3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L58911)
+- [`document\hdf5\H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L59014)
 
   ------------------------------------------------------------------------- H5Eprint1() печатает stack ошибок для текущего потока в указанном потоке, `stream.` Даже если stack ошибок пуст, будет напечатано однострочное сообщение следующего вида: H5Eprint1() — это удобная function для H5Ewalk1() с function, которая печатает сообщения об ошибках. Пользователям рекомендуется писать свои собственные, более конкретные обработчики ошибок.
 
@@ -6945,7 +6945,7 @@ DataPoints:
            HDF5-DIAG: Error detected in thread 0.
   ```
 
-  **Форма вызова [`H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L58911):**
+  **Форма вызова [`H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L59014):**
 
   ```lm2
   document\hdf5\hdf5\H5Eprint1(input_stream)
@@ -6968,13 +6968,13 @@ DataPoints:
 
   **Реализация C:** [H5Edeprec.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-281)
 
-  Источник: [H5Edeprec.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Edeprec.c#L267) · [H5Epublic.h:884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L884)
+  Источник: [H5Edeprec.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-267) · [H5Epublic.h:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-884) · [Адаптер LMX: document.lm2:59003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-59003)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_85542c68bf735099).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L52380)
+- [`document\hdf5\H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L52418)
 
   ---------------------------------------------------------- H5Eprint2() печатает stack ошибок, указанный `err_stack`, в указанном stream, `stream.`. Даже если stack ошибок пуст, будет напечатано однострочное сообщение следующего вида:
 
@@ -6990,7 +6990,7 @@ DataPoints:
            HDF5-DIAG: Error detected in HDF5 library version: 1.5.62 thread 0.
   ```
 
-  **Форма вызова [`H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L52380):**
+  **Форма вызова [`H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L52418):**
 
   ```lm2
   document\hdf5\hdf5\H5Eprint2(input_err_stack input_stream)
@@ -7016,13 +7016,13 @@ DataPoints:
 
   **Реализация C:** [H5E.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-665)
 
-  Источник: [H5E.c:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L652) · [H5Epublic.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L496)
+  Источник: [H5E.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-652) · [H5Epublic.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-496) · [Адаптер LMX: document.lm2:52406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52406)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_991c456400fb431b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L43710)
+- [`document\hdf5\H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L43727)
 
   ------------------------------------------------------------------------- H5Epush1() помещает новую record об ошибке в stack ошибок для текущего thread.\n Ошибка имеет старшие и младшие номера `maj_num` и `min_num`, function `func`, в которой обнаружена ошибка, имя файла `file`, в котором обнаружена ошибка, строку `line` в этом файле и строка описания ошибки `str.`\n Имя function, имя файла и строки описания ошибки должны быть выделены статически.
 
@@ -7032,7 +7032,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L43710):**
+  **Форма вызова [`H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L43727):**
 
   ```lm2
   document\hdf5\hdf5\H5Epush1(input_file input_func input_line input_maj input_min input_str)
@@ -7058,7 +7058,7 @@ DataPoints:
 
   **Реализация C:** [H5Edeprec.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-183)
 
-  Источник: [H5Edeprec.c:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Edeprec.c#L165) · [H5Epublic.h:854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L854)
+  Источник: [H5Edeprec.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-165) · [H5Epublic.h:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-854) · [Адаптер LMX: document.lm2:43706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43706)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1a82c77303b218e4).
 
@@ -7085,13 +7085,13 @@ DataPoints:
 
   **Реализация C:** [H5E.c:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-530)
 
-  Источник: [H5Epublic.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L442) · [H5Epublic.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L475)
+  Источник: [H5Epublic.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-442) · [Описание LMX: scientific_formats_hdf5.lmx:624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_hdf5.lmx&lang=ru#line-624) · [H5Epublic.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-475) · [Описание LMX: scientific_formats_hdf5.lmx:624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_hdf5.lmx&lang=ru#line-624)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3b513c4d16c9b10b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L41326)
+- [`document\hdf5\H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L41423)
 
   ------------------------------------------------------------------------- H5Eregister_class() регистрирует клиентскую библиотеку или прикладную программу в ошибке HDF5 API, чтобы клиентская библиотека или прикладная программа могли сообщать об ошибках вместе с библиотекой HDF5. Он получает идентификатор этого class ошибок для дальнейших операций с ошибками. Имя библиотеки и номер версии будут распечатаны в сообщении об ошибке в качестве преамбулы.
 
@@ -7102,7 +7102,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L41326):**
+  **Форма вызова [`H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L41423):**
 
   ```lm2
   document\hdf5\hdf5\H5Eregister_class(input_cls_name input_lib_name input_version)
@@ -7122,13 +7122,13 @@ DataPoints:
 
   **Реализация C:** [H5E.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-106)
 
-  Источник: [H5E.c:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L95) · [H5Epublic.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L195)
+  Источник: [H5E.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-95) · [H5Epublic.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-195) · [Адаптер LMX: document.lm2:41407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41407)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2d892d0f2800e2a4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L42913)
+- [`document\hdf5\H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L42950)
 
   ------------------------------------------------------------------------- function: H5Eresume_stack
 
@@ -7136,7 +7136,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L42913):**
+  **Форма вызова [`H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L42950):**
 
   ```lm2
   document\hdf5\hdf5\H5Eresume_stack(input_stack_id)
@@ -7151,13 +7151,13 @@ DataPoints:
 
   **Реализация C:** [H5E.c:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-1011)
 
-  Источник: [H5E.c:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L1001) · [H5Epublic.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L382)
+  Источник: [H5E.c:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-1001) · [H5Epublic.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-382) · [Адаптер LMX: document.lm2:42926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42926)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3718dc40a2b422e5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L43372)
+- [`document\hdf5\H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L43389)
 
   -------------------------------------------------------------------------- H5Eset_auto1() включает или выключает автоматическую печать ошибок. При включении (ненулевой pointer `func`) любая function API, возвращающая индикацию ошибки, сначала вызывает `func`, передавая ей \p client_data в качестве argument.
 
@@ -7167,7 +7167,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L43372):**
+  **Форма вызова [`H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L43389):**
 
   ```lm2
   document\hdf5\hdf5\H5Eset_auto1(input_func input_client_data)
@@ -7201,13 +7201,13 @@ DataPoints:
 
   **Реализация C:** [H5Edeprec.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-397)
 
-  Источник: [H5Edeprec.c:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Edeprec.c#L376) · [H5Epublic.h:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L910)
+  Источник: [H5Edeprec.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-376) · [H5Epublic.h:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-910) · [Адаптер LMX: document.lm2:43377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43377)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9c59fd5e807ff63b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L45953)
+- [`document\hdf5\H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L45991)
 
   ------------------------------------------------------------------------- H5Eset_auto2() включает или выключает автоматическую печать ошибок для stack ошибок, указанного с помощью `estack_id.`. Значение `estack_id` #H5E_DEFAULT указывает текущий stack.
 
@@ -7217,7 +7217,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L45953):**
+  **Форма вызова [`H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L45991):**
 
   ```lm2
   document\hdf5\hdf5\H5Eset_auto2(input_estack_id input_func input_client_data)
@@ -7252,13 +7252,13 @@ DataPoints:
 
   **Реализация C:** [H5E.c:794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-794)
 
-  Источник: [H5E.c:774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L774) · [H5Epublic.h:606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L606)
+  Источник: [H5E.c:774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-774) · [H5Epublic.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-606) · [Адаптер LMX: document.lm2:45977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45977)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7b2c31d298062100).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L41879)
+- [`document\hdf5\H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L41916)
 
   ------------------------------------------------------------------------- function: H5Eset_current_stack
 
@@ -7266,7 +7266,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L41879):**
+  **Форма вызова [`H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L41916):**
 
   ```lm2
   document\hdf5\hdf5\H5Eset_current_stack(input_err_stack_id)
@@ -7281,13 +7281,13 @@ DataPoints:
 
   **Реализация C:** [H5E.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-365)
 
-  Источник: [H5E.c:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L354) · [H5Epublic.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L441)
+  Источник: [H5E.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-354) · [H5Epublic.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-441) · [Адаптер LMX: document.lm2:41908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41908)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bc9dfb6ff6024d5d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L41645)
+- [`document\hdf5\H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L41682)
 
   -------------------------------------------------------------------------- H5Eunregister_class() удаляет class ошибок, указанный \p class_id. Все крупные и мелкие ошибки в этом class также будут закрыты.
 
@@ -7297,7 +7297,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L41645):**
+  **Форма вызова [`H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L41682):**
 
   ```lm2
   document\hdf5\hdf5\H5Eunregister_class(input_class_id)
@@ -7317,13 +7317,13 @@ DataPoints:
 
   **Реализация C:** [H5E.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-139)
 
-  Источник: [H5E.c:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L129) · [H5Epublic.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L217)
+  Источник: [H5E.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-129) · [H5Epublic.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-217) · [Адаптер LMX: document.lm2:41673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41673)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_105033282fde96ed).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L43390)
+- [`document\hdf5\H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L43407)
 
   ---------------------------------------------------------- H5Ewalk1() просматривает stack ошибок текущего thread и вызывает function, указанную в `func`, для каждой ошибки на этом пути.
 
@@ -7333,7 +7333,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L43390):**
+  **Форма вызова [`H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L43407):**
 
   ```lm2
   document\hdf5\hdf5\H5Ewalk1(input_direction input_func input_client_data)
@@ -7362,13 +7362,13 @@ DataPoints:
 
   **Реализация C:** [H5Edeprec.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-313)
 
-  Источник: [H5Edeprec.c:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Edeprec.c#L301) · [H5Epublic.h:943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L943)
+  Источник: [H5Edeprec.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=ru#line-301) · [H5Epublic.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-943) · [Адаптер LMX: document.lm2:43394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-43394)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_667e1287bccab41c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L45974)
+- [`document\hdf5\H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L46012)
 
   ---------------------------------------------------------- H5Ewalk2() просматривает stack ошибок, указанный err_stack для текущего thread, и вызывает function, указанную в `func`, для каждой ошибки на этом пути.
 
@@ -7378,7 +7378,7 @@ DataPoints:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L45974):**
+  **Форма вызова [`H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L46012):**
 
   ```lm2
   document\hdf5\hdf5\H5Ewalk2(input_err_stack input_direction input_func input_client_data)
@@ -7406,7 +7406,7 @@ DataPoints:
 
   **Реализация C:** [H5E.c:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-691)
 
-  Источник: [H5E.c:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L680) · [H5Epublic.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L527)
+  Источник: [H5E.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=ru#line-680) · [H5Epublic.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=ru#line-527) · [Адаптер LMX: document.lm2:45996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45996)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1810cc695dbe8fce).
 

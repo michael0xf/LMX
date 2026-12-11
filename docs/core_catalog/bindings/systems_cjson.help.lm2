@@ -47,7 +47,7 @@ C99Help_systems_cjson:
     ---
     Examples:
         usage:
-            @document\json\cjson\const_cJSON: array
+            const: @document\json\cjson\cJSON: array
             return: int
             run:
                 return: document\json\GetArraySize(array)
@@ -60,10 +60,10 @@ C99Help_systems_cjson:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Parse [1,2,3] and count the three child items."
         behavior:
-            @document\json\cjson\const_cJSON: array
+            const: @document\json\cjson\cJSON: array
             return: int
             check:
-                @document\json\cjson\const_cJSON: input00_00 array
+                const: @document\json\cjson\cJSON: input00_00 array
                 int: actual00 C99Help_systems_cjson\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0

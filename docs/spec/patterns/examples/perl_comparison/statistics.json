@@ -19,9 +19,9 @@
     },
     "implementation": {
       "LMX": {
-        "characters": 27079,
-        "nonwhitespace": 17652,
-        "nonblank_lines": 823
+        "characters": 27034,
+        "nonwhitespace": 17617,
+        "nonblank_lines": 822
       },
       "Perl": {
         "characters": 13257,
@@ -31,19 +31,19 @@
     }
   },
   "style_totals": {
-    "procedural": 10998,
+    "procedural": 10999,
     "functional": 6394,
     "foreign": 3963
   },
   "shared_lmx": {
-    "characters": 49486,
-    "nonwhitespace": 32604,
-    "nonblank_lines": 1647
+    "characters": 49441,
+    "nonwhitespace": 32569,
+    "nonblank_lines": 1646
   },
   "unique_lmx_implementation": {
-    "characters": 76572,
-    "nonwhitespace": 50256,
-    "nonblank_lines": 2470
+    "characters": 76482,
+    "nonwhitespace": 50186,
+    "nonblank_lines": 2468
   },
   "rows": [
     {
@@ -159,9 +159,9 @@
       "id": "PI07",
       "title": "Построение шаблонов и операции над regex-движком",
       "language": "LMX",
-      "characters": 12246,
-      "nonwhitespace": 8517,
-      "nonblank_lines": 371
+      "characters": 12201,
+      "nonwhitespace": 8482,
+      "nonblank_lines": 370
     },
     {
       "scope": "implementation",
@@ -1297,11 +1297,11 @@
       "style": "procedural",
       "contract_id": "P19",
       "source_file": "source/lmx/procedural/P19.lm3",
-      "characters": 389,
-      "characters_with_whitespace": 753,
+      "characters": 390,
+      "characters_with_whitespace": 754,
       "nonblank_lines": 31,
-      "utf8_bytes": 753,
-      "sha256": "319bfcb9a76d92fea8990c7e288a06a02b8361e26ac9e3eeb8ef027ad26c023e"
+      "utf8_bytes": 754,
+      "sha256": "5214dc2c9ac20195272948def334a61994aab7c17ad9ac0d2945c2df26d8da07"
     },
     {
       "id": "P19",

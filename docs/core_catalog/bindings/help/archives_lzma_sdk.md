@@ -9,7 +9,7 @@ Call `CrcGenerateTable` once before the first CRC-32 calculation. The buffer `di
 
 ```lm2
 BlockChecksum:
-    const_void_ptr: digits
+    const: @: digits
     return: archive\lzma_sdk\UInt32_Z7_FASTCALL
     run:
         size_t: byteCount 9
@@ -57,13 +57,13 @@ void Z7_FASTCALL AesCbc_Decode ( UInt32 * ivAes , Byte * data , size_t numBlocks
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCbc_Decode`](../archive.lm2#L6337):**
+**Call shape [`AesCbc_Decode`](../archive.lm2#L6246):**
 
 ```lm2
 archive\lzma_sdk\AesCbc_Decode(input_ivAes input_data input_numBlocks)
 ```
 
-Source: [Aes.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L48)
+Source: [Aes.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-48) · [LMX adapter: archive.lm2:6236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6236)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -87,13 +87,13 @@ void Z7_FASTCALL AesCbc_Decode_HW ( UInt32 * ivAes , Byte * data , size_t numBlo
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCbc_Decode_HW`](../archive.lm2#L6344):**
+**Call shape [`AesCbc_Decode_HW`](../archive.lm2#L6254):**
 
 ```lm2
 archive\lzma_sdk\AesCbc_Decode_HW(input_ivAes input_data input_numBlocks)
 ```
 
-Source: [Aes.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L52)
+Source: [Aes.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-52) · [LMX adapter: archive.lm2:6236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6236)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -117,13 +117,13 @@ void Z7_FASTCALL AesCbc_Decode_HW_256 ( UInt32 * ivAes , Byte * data , size_t nu
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCbc_Decode_HW_256`](../archive.lm2#L6351):**
+**Call shape [`AesCbc_Decode_HW_256`](../archive.lm2#L6262):**
 
 ```lm2
 archive\lzma_sdk\AesCbc_Decode_HW_256(input_ivAes input_data input_numBlocks)
 ```
 
-Source: [Aes.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L55)
+Source: [Aes.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-55) · [LMX adapter: archive.lm2:6236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6236)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -147,13 +147,13 @@ void Z7_FASTCALL AesCbc_Encode ( UInt32 * ivAes , Byte * data , size_t numBlocks
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCbc_Encode`](../archive.lm2#L6358):**
+**Call shape [`AesCbc_Encode`](../archive.lm2#L6270):**
 
 ```lm2
 archive\lzma_sdk\AesCbc_Encode(input_ivAes input_data input_numBlocks)
 ```
 
-Source: [Aes.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L47)
+Source: [Aes.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-47) · [LMX adapter: archive.lm2:6236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6236)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -177,13 +177,13 @@ void Z7_FASTCALL AesCbc_Encode_HW ( UInt32 * ivAes , Byte * data , size_t numBlo
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCbc_Encode_HW`](../archive.lm2#L6365):**
+**Call shape [`AesCbc_Encode_HW`](../archive.lm2#L6278):**
 
 ```lm2
 archive\lzma_sdk\AesCbc_Encode_HW(input_ivAes input_data input_numBlocks)
 ```
 
-Source: [Aes.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L51)
+Source: [Aes.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-51) · [LMX adapter: archive.lm2:6236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6236)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -198,7 +198,7 @@ ivAes - 16-byte aligned pointer to iv+keyMode+roundKeys sequence: UInt32[AES_NUM
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ivAes` | `@UInt32` | 16-byte aligned pointer to iv+keyMode+roundKeys sequence: UInt32[AES_NUM_IVMRK_WORDS] |
-| `iv` | `@const_Byte` | Input 16-byte initialization vector copied into the AES working state. † |
+| `iv` | `const: @Byte` | Input 16-byte initialization vector copied into the AES working state. † |
 
 ```c
 void AesCbc_Init ( UInt32 * ivAes , const Byte * iv )
@@ -206,13 +206,13 @@ void AesCbc_Init ( UInt32 * ivAes , const Byte * iv )
 
 **Native result:** `void`.
 
-**Call shape [`AesCbc_Init`](../archive.lm2#L6398):**
+**Call shape [`AesCbc_Init`](../archive.lm2#L6314):**
 
 ```lm2
 archive\lzma_sdk\AesCbc_Init(input_ivAes input_iv)
 ```
 
-Source: [Aes.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L27) · [Aes.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L28)
+Source: [Aes.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-27) · [LMX adapter: archive.lm2:6307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6307) · [Aes.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-28) · [LMX adapter: archive.lm2:6307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6307)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -236,13 +236,13 @@ void Z7_FASTCALL AesCtr_Code ( UInt32 * ivAes , Byte * data , size_t numBlocks )
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCtr_Code`](../archive.lm2#L6372):**
+**Call shape [`AesCtr_Code`](../archive.lm2#L6286):**
 
 ```lm2
 archive\lzma_sdk\AesCtr_Code(input_ivAes input_data input_numBlocks)
 ```
 
-Source: [Aes.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L49)
+Source: [Aes.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-49) · [LMX adapter: archive.lm2:6236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6236)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -266,13 +266,13 @@ void Z7_FASTCALL AesCtr_Code_HW ( UInt32 * ivAes , Byte * data , size_t numBlock
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCtr_Code_HW`](../archive.lm2#L6379):**
+**Call shape [`AesCtr_Code_HW`](../archive.lm2#L6294):**
 
 ```lm2
 archive\lzma_sdk\AesCtr_Code_HW(input_ivAes input_data input_numBlocks)
 ```
 
-Source: [Aes.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L53)
+Source: [Aes.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-53) · [LMX adapter: archive.lm2:6236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6236)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -296,13 +296,13 @@ void Z7_FASTCALL AesCtr_Code_HW_256 ( UInt32 * ivAes , Byte * data , size_t numB
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`AesCtr_Code_HW_256`](../archive.lm2#L6386):**
+**Call shape [`AesCtr_Code_HW_256`](../archive.lm2#L6302):**
 
 ```lm2
 archive\lzma_sdk\AesCtr_Code_HW_256(input_ivAes input_data input_numBlocks)
 ```
 
-Source: [Aes.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L56)
+Source: [Aes.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-56) · [LMX adapter: archive.lm2:6236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6236)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -324,7 +324,7 @@ EXTERN_C_BEGIN void AesGenTables ( void )
 
 **Native result:** `EXTERN_C_BEGIN void`.
 
-**Call shape [`AesGenTables`](../archive.lm2#L6744):**
+**Call shape [`AesGenTables`](../archive.lm2#L6663):**
 
 ```lm2
 archive\lzma_sdk\AesGenTables()
@@ -343,7 +343,7 @@ if: hasItem
 
 Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-Source: [Aes.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L13) · [Aes.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L14)
+Source: [Aes.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-13) · [LMX adapter: archive.lm2:6657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6657) · [Aes.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-14) · [LMX adapter: archive.lm2:6657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6657)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -356,7 +356,7 @@ Source: [Aes.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 | Name | LMX type | Meaning |
 |---|---|---|
 | `aes` | `@UInt32` | 16-byte-aligned output storage for the key mode and expanded AES round keys. † |
-| `key` | `@const_Byte` | Input AES key bytes, with keySize selecting a 16-, 24- or 32-byte key. † |
+| `key` | `const: @Byte` | Input AES key bytes, with keySize selecting a 16-, 24- or 32-byte key. † |
 | `keySize` | `uint` | Length or extent of the data referenced by `key`. † |
 
 **LMX result type:** `void_Z7_FASTCALL`.
@@ -367,13 +367,13 @@ void Z7_FASTCALL Aes_SetKey_Dec ( UInt32 * aes , const Byte * key , unsigned key
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`Aes_SetKey_Dec`](../archive.lm2#L6412):**
+**Call shape [`Aes_SetKey_Dec`](../archive.lm2#L6328):**
 
 ```lm2
 archive\lzma_sdk\Aes_SetKey_Dec(input_aes input_key input_keySize)
 ```
 
-Source: [Aes.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L25)
+Source: [Aes.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-25) · [LMX adapter: archive.lm2:6319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6319)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -386,7 +386,7 @@ Source: [Aes.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 | Name | LMX type | Meaning |
 |---|---|---|
 | `aes` | `@UInt32` | 16-byte-aligned output storage for the key mode and expanded AES round keys. † |
-| `key` | `@const_Byte` | Input AES key bytes, with keySize selecting a 16-, 24- or 32-byte key. † |
+| `key` | `const: @Byte` | Input AES key bytes, with keySize selecting a 16-, 24- or 32-byte key. † |
 | `keySize` | `uint` | Length or extent of the data referenced by `key`. † |
 
 **LMX result type:** `void_Z7_FASTCALL`.
@@ -397,13 +397,13 @@ void Z7_FASTCALL Aes_SetKey_Enc ( UInt32 * aes , const Byte * key , unsigned key
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`Aes_SetKey_Enc`](../archive.lm2#L6419):**
+**Call shape [`Aes_SetKey_Enc`](../archive.lm2#L6335):**
 
 ```lm2
 archive\lzma_sdk\Aes_SetKey_Enc(input_aes input_key input_keySize)
 ```
 
-Source: [Aes.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Aes.h#L24)
+Source: [Aes.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=en#line-24) · [LMX adapter: archive.lm2:6319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6319)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -423,13 +423,13 @@ void AlignOffsetAlloc_CreateVTable ( CAlignOffsetAlloc * p )
 
 **Native result:** `void`.
 
-**Call shape [`AlignOffsetAlloc_CreateVTable`](../archive.lm2#L6853):**
+**Call shape [`AlignOffsetAlloc_CreateVTable`](../archive.lm2#L6774):**
 
 ```lm2
 archive\lzma_sdk\AlignOffsetAlloc_CreateVTable(input_p)
 ```
 
-Source: [Alloc.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L71) · [Alloc.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L69)
+Source: [Alloc.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-71) · [LMX adapter: archive.lm2:6769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6769) · [Alloc.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-69) · [LMX adapter: archive.lm2:6769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6769)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -452,13 +452,13 @@ WRes AutoResetEvent_Create ( CAutoResetEvent * p , int signaled )
 
 **Native result:** `WRes`.
 
-**Call shape [`AutoResetEvent_Create`](../archive.lm2#L5290):**
+**Call shape [`AutoResetEvent_Create`](../archive.lm2#L5172):**
 
 ```lm2
 archive\lzma_sdk\AutoResetEvent_Create(input_p input_signaled)
 ```
 
-Source: [Threads.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L173)
+Source: [Threads.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-173) · [LMX adapter: archive.lm2:5165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5165)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -480,13 +480,13 @@ WRes AutoResetEvent_CreateNotSignaled ( CAutoResetEvent * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`AutoResetEvent_CreateNotSignaled`](../archive.lm2#L6863):**
+**Call shape [`AutoResetEvent_CreateNotSignaled`](../archive.lm2#L6784):**
 
 ```lm2
 archive\lzma_sdk\AutoResetEvent_CreateNotSignaled(input_p)
 ```
 
-Source: [Threads.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L174)
+Source: [Threads.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-174) · [LMX adapter: archive.lm2:6779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6779)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -508,13 +508,13 @@ WRes AutoResetEvent_OptCreate_And_Reset ( CAutoResetEvent * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`AutoResetEvent_OptCreate_And_Reset`](../archive.lm2#L6868):**
+**Call shape [`AutoResetEvent_OptCreate_And_Reset`](../archive.lm2#L6789):**
 
 ```lm2
 archive\lzma_sdk\AutoResetEvent_OptCreate_And_Reset(input_p)
 ```
 
-Source: [Threads.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L256)
+Source: [Threads.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-256) · [LMX adapter: archive.lm2:6779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6779)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -537,7 +537,7 @@ SRes Bcj2Dec_Decode ( CBcj2Dec * p )
 **Result:** SZ_OK
 SZ_ERROR_DATA : if data in 5 starting bytes of BCJ2_STREAM_RC stream are not correct
 
-**Call shape [`Bcj2Dec_Decode`](../archive.lm2#L6879):**
+**Call shape [`Bcj2Dec_Decode`](../archive.lm2#L6801):**
 
 ```lm2
 archive\lzma_sdk\Bcj2Dec_Decode(input_p)
@@ -560,7 +560,7 @@ Calling `run` yields a `SRes` value that another method of the same input type c
 
 **C implementation:** [Bcj2.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.c&lang=en#line-28)
 
-Source: [Bcj2.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L117) · [Bcj2.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L122) · [Bcj2.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L107)
+Source: [Bcj2.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-117) · [LMX adapter: archive.lm2:6794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6794) · [Bcj2.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-122) · [LMX adapter: archive.lm2:6794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6794) · [Bcj2.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-107) · [LMX adapter: archive.lm2:6794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6794)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -582,7 +582,7 @@ void Bcj2Dec_Init ( CBcj2Dec * p )
 
 **Native result:** `void`.
 
-**Call shape [`Bcj2Dec_Init`](../archive.lm2#L6889):**
+**Call shape [`Bcj2Dec_Init`](../archive.lm2#L6812):**
 
 ```lm2
 archive\lzma_sdk\Bcj2Dec_Init(input_p)
@@ -597,7 +597,7 @@ UInt32 bcj2_stats[256 + 2][2];
 
 **C implementation:** [Bcj2.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.c&lang=en#line-16)
 
-Source: [Bcj2.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.c#L14) · [Bcj2.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L110) · [Bcj2.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L114) · [Bcj2.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L107)
+Source: [Bcj2.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.c&lang=en#line-14) · [Bcj2.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-110) · [LMX adapter: archive.lm2:6805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6805) · [Bcj2.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-114) · [LMX adapter: archive.lm2:6805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6805) · [Bcj2.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-107) · [LMX adapter: archive.lm2:6805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6805)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -619,13 +619,13 @@ void Bcj2Enc_Encode ( CBcj2Enc * p )
 
 **Native result:** `void`.
 
-**Call shape [`Bcj2Enc_Encode`](../archive.lm2#L6901):**
+**Call shape [`Bcj2Enc_Encode`](../archive.lm2#L6825):**
 
 ```lm2
 archive\lzma_sdk\Bcj2Enc_Encode(input_p)
 ```
 
-Source: [Bcj2.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L294) · [Bcj2.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L302) · [Bcj2.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L289)
+Source: [Bcj2.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-294) · [LMX adapter: archive.lm2:6817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6817) · [Bcj2.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-302) · [LMX adapter: archive.lm2:6817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6817) · [Bcj2.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-289) · [LMX adapter: archive.lm2:6817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6817)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -645,7 +645,7 @@ void Bcj2Enc_Init ( CBcj2Enc * p )
 
 **Native result:** `void`.
 
-**Call shape [`Bcj2Enc_Init`](../archive.lm2#L6906):**
+**Call shape [`Bcj2Enc_Init`](../archive.lm2#L6831):**
 
 ```lm2
 archive\lzma_sdk\Bcj2Enc_Init(input_p)
@@ -664,7 +664,7 @@ if: settingsChanged
 
 The next pass skips the call. Set the flag again when the settings change.
 
-Source: [Bcj2.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L291) · [Bcj2.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bcj2.h#L289)
+Source: [Bcj2.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-291) · [LMX adapter: archive.lm2:6817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6817) · [Bcj2.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=en#line-289) · [LMX adapter: archive.lm2:6817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6817)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -686,13 +686,13 @@ void * BigAlloc ( size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`BigAlloc`](../archive.lm2#L7603):**
+**Call shape [`BigAlloc`](../archive.lm2#L7552):**
 
 ```lm2
 archive\lzma_sdk\BigAlloc(input_size)
 ```
 
-Source: [Alloc.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L53)
+Source: [Alloc.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-53) · [LMX adapter: archive.lm2:7547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7547)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -712,13 +712,13 @@ void BigFree ( void * address )
 
 **Native result:** `void`.
 
-**Call shape [`BigFree`](../archive.lm2#L6809):**
+**Call shape [`BigFree`](../archive.lm2#L6728):**
 
 ```lm2
 archive\lzma_sdk\BigFree(input_address)
 ```
 
-Source: [Alloc.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L54)
+Source: [Alloc.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-54) · [LMX adapter: archive.lm2:6724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6724)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -741,13 +741,13 @@ UInt32 * Bt3Zip_MatchFinder_GetMatches ( CMatchFinder * p , UInt32 * distances )
 
 **Native result:** `UInt32 *`.
 
-**Call shape [`Bt3Zip_MatchFinder_GetMatches`](../archive.lm2#L5677):**
+**Call shape [`Bt3Zip_MatchFinder_GetMatches`](../archive.lm2#L5568):**
 
 ```lm2
 archive\lzma_sdk\Bt3Zip_MatchFinder_GetMatches(input_p input_distances)
 ```
 
-Source: [LzFind.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L150)
+Source: [LzFind.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-150) · [LMX adapter: archive.lm2:5560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5560)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -768,13 +768,13 @@ void Bt3Zip_MatchFinder_Skip ( CMatchFinder * p , UInt32 num )
 
 **Native result:** `void`.
 
-**Call shape [`Bt3Zip_MatchFinder_Skip`](../archive.lm2#L5628):**
+**Call shape [`Bt3Zip_MatchFinder_Skip`](../archive.lm2#L5516):**
 
 ```lm2
 archive\lzma_sdk\Bt3Zip_MatchFinder_Skip(input_p input_num)
 ```
 
-Source: [LzFind.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L153)
+Source: [LzFind.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-153) · [LMX adapter: archive.lm2:5510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5510)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -798,7 +798,7 @@ int Buf_Create ( CBuf * p , size_t size , ISzAllocPtr alloc )
 
 **Native result:** `int`.
 
-**Call shape [`Buf_Create`](../archive.lm2#L5315):**
+**Call shape [`Buf_Create`](../archive.lm2#L5197):**
 
 ```lm2
 archive\lzma_sdk\Buf_Create(input_p input_size input_alloc)
@@ -806,7 +806,7 @@ archive\lzma_sdk\Buf_Create(input_p input_size input_alloc)
 
 **C implementation:** [7zBuf.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.c&lang=en#line-14)
 
-Source: [7zBuf.h:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L18) · [7zBuf.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L15)
+Source: [7zBuf.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-18) · [LMX adapter: archive.lm2:5188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5188) · [7zBuf.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-15) · [LMX adapter: archive.lm2:5188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5188)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -827,7 +827,7 @@ void Buf_Free ( CBuf * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`Buf_Free`](../archive.lm2#L5301):**
+**Call shape [`Buf_Free`](../archive.lm2#L5183):**
 
 ```lm2
 archive\lzma_sdk\Buf_Free(input_p input_alloc)
@@ -835,7 +835,7 @@ archive\lzma_sdk\Buf_Free(input_p input_alloc)
 
 **C implementation:** [7zBuf.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.c&lang=en#line-31)
 
-Source: [7zBuf.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L19) · [7zBuf.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L15)
+Source: [7zBuf.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-19) · [LMX adapter: archive.lm2:5177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5177) · [7zBuf.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-15) · [LMX adapter: archive.lm2:5177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5177)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -857,7 +857,7 @@ void Buf_Init ( CBuf * p )
 
 **Native result:** `void`.
 
-**Call shape [`Buf_Init`](../archive.lm2#L6916):**
+**Call shape [`Buf_Init`](../archive.lm2#L6841):**
 
 ```lm2
 archive\lzma_sdk\Buf_Init(input_p)
@@ -865,7 +865,7 @@ archive\lzma_sdk\Buf_Init(input_p)
 
 **C implementation:** [7zBuf.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.c&lang=en#line-8)
 
-Source: [7zBuf.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.c#L1) · [7zBuf.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L17) · [7zBuf.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L15)
+Source: [7zBuf.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.c&lang=en#line-1) · [7zBuf.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-17) · [LMX adapter: archive.lm2:6836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6836) · [7zBuf.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-15) · [LMX adapter: archive.lm2:6836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6836)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -885,7 +885,7 @@ BoolInt CPU_IsSupported_AES ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_AES`](../archive.lm2#L6646):**
+**Call shape [`CPU_IsSupported_AES`](../archive.lm2#L6565):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_AES()
@@ -893,7 +893,7 @@ archive\lzma_sdk\CPU_IsSupported_AES()
 
 **C implementation — source variants:** [CpuArch.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-459) · [CpuArch.c:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-855)
 
-Source: [CpuArch.h:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L679)
+Source: [CpuArch.h:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-679) · [LMX adapter: archive.lm2:6560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6560)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -915,7 +915,7 @@ BoolInt CPU_IsSupported_AVX ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_AVX`](../archive.lm2#L6654):**
+**Call shape [`CPU_IsSupported_AVX`](../archive.lm2#L6573):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_AVX()
@@ -923,7 +923,7 @@ archive\lzma_sdk\CPU_IsSupported_AVX()
 
 **C implementation:** [CpuArch.c:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-646)
 
-Source: [CpuArch.c:638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.c#L638) · [CpuArch.h:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L680)
+Source: [CpuArch.c:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-638) · [CpuArch.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-680) · [LMX adapter: archive.lm2:6560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6560)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -943,7 +943,7 @@ BoolInt CPU_IsSupported_AVX2 ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_AVX2`](../archive.lm2#L6659):**
+**Call shape [`CPU_IsSupported_AVX2`](../archive.lm2#L6578):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_AVX2()
@@ -951,7 +951,7 @@ archive\lzma_sdk\CPU_IsSupported_AVX2()
 
 **C implementation:** [CpuArch.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-706)
 
-Source: [CpuArch.h:681](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L681)
+Source: [CpuArch.h:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-681) · [LMX adapter: archive.lm2:6560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6560)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -971,7 +971,7 @@ BoolInt CPU_IsSupported_AVX512F_AVX512VL ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_AVX512F_AVX512VL`](../archive.lm2#L6664):**
+**Call shape [`CPU_IsSupported_AVX512F_AVX512VL`](../archive.lm2#L6583):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_AVX512F_AVX512VL()
@@ -979,7 +979,7 @@ archive\lzma_sdk\CPU_IsSupported_AVX512F_AVX512VL()
 
 **C implementation:** [CpuArch.c:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-722)
 
-Source: [CpuArch.h:682](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L682)
+Source: [CpuArch.h:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-682) · [LMX adapter: archive.lm2:6560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6560)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -999,7 +999,7 @@ BoolInt CPU_IsSupported_CMOV ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_CMOV`](../archive.lm2#L6669):**
+**Call shape [`CPU_IsSupported_CMOV`](../archive.lm2#L6588):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_CMOV()
@@ -1007,7 +1007,7 @@ archive\lzma_sdk\CPU_IsSupported_CMOV()
 
 **C implementation:** [CpuArch.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-421)
 
-Source: [CpuArch.h:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L684)
+Source: [CpuArch.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-684) · [LMX adapter: archive.lm2:6560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6560)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1027,7 +1027,7 @@ BoolInt CPU_IsSupported_CRC32 ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_CRC32`](../archive.lm2#L6674):**
+**Call shape [`CPU_IsSupported_CRC32`](../archive.lm2#L6593):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_CRC32()
@@ -1035,7 +1035,7 @@ archive\lzma_sdk\CPU_IsSupported_CRC32()
 
 **C implementation — source variants:** [CpuArch.c:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-787) · [CpuArch.c:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-825)
 
-Source: [CpuArch.h:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L695)
+Source: [CpuArch.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-695) · [LMX adapter: archive.lm2:6560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6560)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1055,7 +1055,7 @@ BoolInt CPU_IsSupported_CRYPTO ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_CRYPTO`](../archive.lm2#L6679):**
+**Call shape [`CPU_IsSupported_CRYPTO`](../archive.lm2#L6598):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_CRYPTO()
@@ -1063,7 +1063,7 @@ archive\lzma_sdk\CPU_IsSupported_CRYPTO()
 
 **C implementation:** [CpuArch.c:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-788)
 
-Source: [CpuArch.h:699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L699)
+Source: [CpuArch.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-699) · [LMX adapter: archive.lm2:6560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6560)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1083,7 +1083,7 @@ BoolInt CPU_IsSupported_NEON ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_NEON`](../archive.lm2#L6684):**
+**Call shape [`CPU_IsSupported_NEON`](../archive.lm2#L6603):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_NEON()
@@ -1091,7 +1091,7 @@ archive\lzma_sdk\CPU_IsSupported_NEON()
 
 **C implementation — source variants:** [CpuArch.c:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-789) · [CpuArch.c:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-830) · [CpuArch.c:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-904) · [CpuArch.c:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-920)
 
-Source: [CpuArch.h:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L696)
+Source: [CpuArch.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-696) · [LMX adapter: archive.lm2:6560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6560)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1111,7 +1111,7 @@ BoolInt CPU_IsSupported_PageGB ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_PageGB`](../archive.lm2#L6689):**
+**Call shape [`CPU_IsSupported_PageGB`](../archive.lm2#L6608):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_PageGB()
@@ -1119,7 +1119,7 @@ archive\lzma_sdk\CPU_IsSupported_PageGB()
 
 **C implementation:** [CpuArch.c:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-767)
 
-Source: [CpuArch.h:691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L691)
+Source: [CpuArch.h:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-691) · [LMX adapter: archive.lm2:6560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6560)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1139,7 +1139,7 @@ BoolInt CPU_IsSupported_SHA ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SHA`](../archive.lm2#L6694):**
+**Call shape [`CPU_IsSupported_SHA`](../archive.lm2#L6613):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SHA()
@@ -1147,7 +1147,7 @@ archive\lzma_sdk\CPU_IsSupported_SHA()
 
 **C implementation:** [CpuArch.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-474)
 
-Source: [CpuArch.h:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L689)
+Source: [CpuArch.h:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-689) · [LMX adapter: archive.lm2:6560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6560)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1169,7 +1169,7 @@ BoolInt CPU_IsSupported_SHA1 ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SHA1`](../archive.lm2#L6700):**
+**Call shape [`CPU_IsSupported_SHA1`](../archive.lm2#L6619):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SHA1()
@@ -1177,7 +1177,7 @@ archive\lzma_sdk\CPU_IsSupported_SHA1()
 
 **C implementation:** [CpuArch.c:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-853)
 
-Source: [CpuArch.c:840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.c#L840) · [CpuArch.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L704)
+Source: [CpuArch.c:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-840) · [CpuArch.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-704) · [LMX adapter: archive.lm2:6560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6560)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1197,7 +1197,7 @@ BoolInt CPU_IsSupported_SHA2 ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SHA2`](../archive.lm2#L6705):**
+**Call shape [`CPU_IsSupported_SHA2`](../archive.lm2#L6624):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SHA2()
@@ -1205,7 +1205,7 @@ archive\lzma_sdk\CPU_IsSupported_SHA2()
 
 **C implementation:** [CpuArch.c:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-854)
 
-Source: [CpuArch.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L705)
+Source: [CpuArch.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-705) · [LMX adapter: archive.lm2:6560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6560)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1225,7 +1225,7 @@ BoolInt CPU_IsSupported_SHA512 ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SHA512`](../archive.lm2#L6710):**
+**Call shape [`CPU_IsSupported_SHA512`](../archive.lm2#L6629):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SHA512()
@@ -1233,7 +1233,7 @@ archive\lzma_sdk\CPU_IsSupported_SHA512()
 
 **C implementation — source variants:** [CpuArch.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-488) · [CpuArch.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-835)
 
-Source: [CpuArch.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L690)
+Source: [CpuArch.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-690) · [LMX adapter: archive.lm2:6560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6560)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1253,7 +1253,7 @@ BoolInt CPU_IsSupported_SSE ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SSE`](../archive.lm2#L6715):**
+**Call shape [`CPU_IsSupported_SSE`](../archive.lm2#L6634):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SSE()
@@ -1261,7 +1261,7 @@ archive\lzma_sdk\CPU_IsSupported_SSE()
 
 **C implementation:** [CpuArch.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-429)
 
-Source: [CpuArch.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L685)
+Source: [CpuArch.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-685) · [LMX adapter: archive.lm2:6560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6560)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1281,7 +1281,7 @@ BoolInt CPU_IsSupported_SSE2 ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SSE2`](../archive.lm2#L6720):**
+**Call shape [`CPU_IsSupported_SSE2`](../archive.lm2#L6639):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SSE2()
@@ -1289,7 +1289,7 @@ archive\lzma_sdk\CPU_IsSupported_SSE2()
 
 **C implementation:** [CpuArch.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-438)
 
-Source: [CpuArch.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L686)
+Source: [CpuArch.h:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-686) · [LMX adapter: archive.lm2:6560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6560)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1309,7 +1309,7 @@ BoolInt CPU_IsSupported_SSE41 ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SSE41`](../archive.lm2#L6725):**
+**Call shape [`CPU_IsSupported_SSE41`](../archive.lm2#L6644):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SSE41()
@@ -1317,7 +1317,7 @@ archive\lzma_sdk\CPU_IsSupported_SSE41()
 
 **C implementation:** [CpuArch.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-469)
 
-Source: [CpuArch.h:688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L688)
+Source: [CpuArch.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-688) · [LMX adapter: archive.lm2:6560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6560)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1337,7 +1337,7 @@ BoolInt CPU_IsSupported_SSSE3 ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_SSSE3`](../archive.lm2#L6730):**
+**Call shape [`CPU_IsSupported_SSSE3`](../archive.lm2#L6649):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SSSE3()
@@ -1345,7 +1345,7 @@ archive\lzma_sdk\CPU_IsSupported_SSSE3()
 
 **C implementation:** [CpuArch.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-464)
 
-Source: [CpuArch.h:687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L687)
+Source: [CpuArch.h:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-687) · [LMX adapter: archive.lm2:6560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6560)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1365,7 +1365,7 @@ BoolInt CPU_IsSupported_VAES_AVX2 ( void )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`CPU_IsSupported_VAES_AVX2`](../archive.lm2#L6735):**
+**Call shape [`CPU_IsSupported_VAES_AVX2`](../archive.lm2#L6654):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_VAES_AVX2()
@@ -1373,7 +1373,7 @@ archive\lzma_sdk\CPU_IsSupported_VAES_AVX2()
 
 **C implementation:** [CpuArch.c:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-750)
 
-Source: [CpuArch.h:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L683)
+Source: [CpuArch.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-683) · [LMX adapter: archive.lm2:6560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6560)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1395,13 +1395,13 @@ EXTERN_C_BEGIN void Z7_FASTCALL Crc64GenerateTable ( void )
 
 **Native result:** `EXTERN_C_BEGIN void Z7_FASTCALL`.
 
-**Call shape [`Crc64GenerateTable`](../archive.lm2#L6759):**
+**Call shape [`Crc64GenerateTable`](../archive.lm2#L6678):**
 
 ```lm2
 archive\lzma_sdk\Crc64GenerateTable()
 ```
 
-Source: [XzCrc64.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzCrc64.h#L13) · [XzCrc64.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzCrc64.h#L15)
+Source: [XzCrc64.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzCrc64.h&lang=en#line-13) · [LMX adapter: archive.lm2:6672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6672) · [XzCrc64.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzCrc64.h&lang=en#line-15) · [LMX adapter: archive.lm2:6672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6672)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1416,7 +1416,7 @@ Source: [XzCrc64.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `crc` | `UInt64` | Running CRC accumulator to update with the supplied bytes. † |
-| `data` | `const_void_ptr` | Input bytes included in the CRC calculation. † |
+| `data` | `const: @` | Input bytes included in the CRC calculation. † |
 | `size` | `size_t` | Number of input bytes included in the CRC. † |
 
 **LMX result type:** `UInt64_Z7_FASTCALL`.
@@ -1427,13 +1427,13 @@ UInt64 Z7_FASTCALL Crc64Update ( UInt64 crc , const void * data , size_t size )
 
 **Native result:** `UInt64 Z7_FASTCALL`.
 
-**Call shape [`Crc64Update`](../archive.lm2#L4941):**
+**Call shape [`Crc64Update`](../archive.lm2#L4804):**
 
 ```lm2
 archive\lzma_sdk\Crc64Update(input_crc input_data input_size)
 ```
 
-Source: [XzCrc64.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzCrc64.h#L19) · [XzCrc64.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzCrc64.h#L21)
+Source: [XzCrc64.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzCrc64.h&lang=en#line-19) · [LMX adapter: archive.lm2:4794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4794) · [XzCrc64.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzCrc64.h&lang=en#line-21) · [LMX adapter: archive.lm2:4794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4794)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1445,7 +1445,7 @@ Source: [XzCrc64.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_void_ptr` | Input bytes included in the CRC calculation. † |
+| `data` | `const: @` | Input bytes included in the CRC calculation. † |
 | `size` | `size_t` | Number of input bytes included in the CRC. † |
 
 **LMX result type:** `UInt32_Z7_FASTCALL`.
@@ -1456,7 +1456,7 @@ UInt32 Z7_FASTCALL CrcCalc ( const void * data , size_t size )
 
 **Native result:** `UInt32 Z7_FASTCALL`.
 
-**Call shape [`CrcCalc`](../archive.lm2#L4980):**
+**Call shape [`CrcCalc`](../archive.lm2#L4843):**
 
 ```lm2
 archive\lzma_sdk\CrcCalc(input_data input_size)
@@ -1464,7 +1464,7 @@ archive\lzma_sdk\CrcCalc(input_data input_size)
 
 **C implementation:** [7zCrc.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.c&lang=en#line-298)
 
-Source: [7zCrc.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zCrc.h#L21)
+Source: [7zCrc.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.h&lang=en#line-21) · [LMX adapter: archive.lm2:4836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4836)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1486,7 +1486,7 @@ void Z7_FASTCALL CrcGenerateTable ( void )
 
 **Native result:** `void Z7_FASTCALL`.
 
-**Call shape [`CrcGenerateTable`](../archive.lm2#L6800):**
+**Call shape [`CrcGenerateTable`](../archive.lm2#L6719):**
 
 ```lm2
 archive\lzma_sdk\CrcGenerateTable()
@@ -1507,7 +1507,7 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 **C implementation:** [7zCrc.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.c&lang=en#line-308)
 
-Source: [7zCrc.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zCrc.h#L13) · [7zCrc.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zCrc.h#L14)
+Source: [7zCrc.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.h&lang=en#line-13) · [LMX adapter: archive.lm2:6713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6713) · [7zCrc.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.h&lang=en#line-14) · [LMX adapter: archive.lm2:6713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6713)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1520,7 +1520,7 @@ Source: [7zCrc.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `crc` | `UInt32` | Running CRC accumulator to update with the supplied bytes. † |
-| `data` | `const_void_ptr` | Input bytes included in the CRC calculation. † |
+| `data` | `const: @` | Input bytes included in the CRC calculation. † |
 | `size` | `size_t` | Number of input bytes included in the CRC. † |
 
 **LMX result type:** `UInt32_Z7_FASTCALL`.
@@ -1531,13 +1531,13 @@ UInt32 Z7_FASTCALL CrcUpdate ( UInt32 crc , const void * data , size_t size )
 
 **Native result:** `UInt32 Z7_FASTCALL`.
 
-**Call shape [`CrcUpdate`](../archive.lm2#L4900):**
+**Call shape [`CrcUpdate`](../archive.lm2#L4762):**
 
 ```lm2
 archive\lzma_sdk\CrcUpdate(input_crc input_data input_size)
 ```
 
-Source: [7zCrc.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zCrc.h#L20)
+Source: [7zCrc.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.h&lang=en#line-20) · [LMX adapter: archive.lm2:4753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4753)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1557,13 +1557,13 @@ void CriticalSection_Delete ( CCriticalSection * cs )
 
 **Native result:** `void`.
 
-**Call shape [`CriticalSection_Delete`](../archive.lm2#L6925):**
+**Call shape [`CriticalSection_Delete`](../archive.lm2#L6850):**
 
 ```lm2
 archive\lzma_sdk\CriticalSection_Delete(input_cs)
 ```
 
-Source: [Threads.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L247)
+Source: [Threads.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-247) · [LMX adapter: archive.lm2:6846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6846)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1583,13 +1583,13 @@ void CriticalSection_Enter ( CCriticalSection * cs )
 
 **Native result:** `void`.
 
-**Call shape [`CriticalSection_Enter`](../archive.lm2#L6930):**
+**Call shape [`CriticalSection_Enter`](../archive.lm2#L6855):**
 
 ```lm2
 archive\lzma_sdk\CriticalSection_Enter(input_cs)
 ```
 
-Source: [Threads.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L248)
+Source: [Threads.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-248) · [LMX adapter: archive.lm2:6846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6846)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1611,13 +1611,13 @@ WRes CriticalSection_Init ( CCriticalSection * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`CriticalSection_Init`](../archive.lm2#L6944):**
+**Call shape [`CriticalSection_Init`](../archive.lm2#L6869):**
 
 ```lm2
 archive\lzma_sdk\CriticalSection_Init(input_p)
 ```
 
-Source: [Threads.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L187)
+Source: [Threads.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-187) · [LMX adapter: archive.lm2:6864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6864)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1637,13 +1637,13 @@ void CriticalSection_Leave ( CCriticalSection * cs )
 
 **Native result:** `void`.
 
-**Call shape [`CriticalSection_Leave`](../archive.lm2#L6935):**
+**Call shape [`CriticalSection_Leave`](../archive.lm2#L6860):**
 
 ```lm2
 archive\lzma_sdk\CriticalSection_Leave(input_cs)
 ```
 
-Source: [Threads.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L249)
+Source: [Threads.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-249) · [LMX adapter: archive.lm2:6846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6846)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1666,7 +1666,7 @@ void Delta_Decode ( Byte * state , unsigned delta , Byte * data , SizeT size )
 
 **Native result:** `void`.
 
-**Call shape [`Delta_Decode`](../archive.lm2#L5270):**
+**Call shape [`Delta_Decode`](../archive.lm2#L5151):**
 
 ```lm2
 archive\lzma_sdk\Delta_Decode(input_state input_delta input_data input_size)
@@ -1674,7 +1674,7 @@ archive\lzma_sdk\Delta_Decode(input_state input_delta input_data input_size)
 
 **C implementation:** [Delta.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.c&lang=en#line-89)
 
-Source: [Delta.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Delta.h#L15)
+Source: [Delta.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.h&lang=en#line-15) · [LMX adapter: archive.lm2:5140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5140)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1697,7 +1697,7 @@ void Delta_Encode ( Byte * state , unsigned delta , Byte * data , SizeT size )
 
 **Native result:** `void`.
 
-**Call shape [`Delta_Encode`](../archive.lm2#L5278):**
+**Call shape [`Delta_Encode`](../archive.lm2#L5160):**
 
 ```lm2
 archive\lzma_sdk\Delta_Encode(input_state input_delta input_data input_size)
@@ -1705,7 +1705,7 @@ archive\lzma_sdk\Delta_Encode(input_state input_delta input_data input_size)
 
 **C implementation:** [Delta.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.c&lang=en#line-16)
 
-Source: [Delta.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Delta.h#L14)
+Source: [Delta.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.h&lang=en#line-14) · [LMX adapter: archive.lm2:5140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5140)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1758,7 +1758,7 @@ EXTERN_C_BEGIN void Delta_Init ( Byte * state )
 
 **Native result:** `EXTERN_C_BEGIN void`.
 
-**Call shape [`Delta_Init`](../archive.lm2#L6844):**
+**Call shape [`Delta_Init`](../archive.lm2#L6764):**
 
 ```lm2
 archive\lzma_sdk\Delta_Init(input_state)
@@ -1774,7 +1774,7 @@ Delta.c -- Delta converter
 
 **C implementation:** [Delta.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.c&lang=en#line-8)
 
-Source: [Delta.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Delta.c#L1) · [Delta.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Delta.h#L1) · [Delta.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Delta.h#L13)
+Source: [Delta.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.c&lang=en#line-1) · [Delta.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.h&lang=en#line-1) · [LMX adapter: archive.lm2:6757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6757) · [Delta.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.h&lang=en#line-13) · [LMX adapter: archive.lm2:6757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6757)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1796,7 +1796,7 @@ void DynBuf_Construct ( CDynBuf * p )
 
 **Native result:** `void`.
 
-**Call shape [`DynBuf_Construct`](../archive.lm2#L6954):**
+**Call shape [`DynBuf_Construct`](../archive.lm2#L6879):**
 
 ```lm2
 archive\lzma_sdk\DynBuf_Construct(input_p)
@@ -1804,7 +1804,7 @@ archive\lzma_sdk\DynBuf_Construct(input_p)
 
 **C implementation:** [7zBuf2.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=en#line-10)
 
-Source: [7zBuf2.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf2.c#L1) · [7zBuf.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L28) · [7zBuf.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L26)
+Source: [7zBuf2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=en#line-1) · [7zBuf.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-28) · [LMX adapter: archive.lm2:6874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6874) · [7zBuf.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-26) · [LMX adapter: archive.lm2:6874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6874)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1825,7 +1825,7 @@ void DynBuf_Free ( CDynBuf * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`DynBuf_Free`](../archive.lm2#L5326):**
+**Call shape [`DynBuf_Free`](../archive.lm2#L5208):**
 
 ```lm2
 archive\lzma_sdk\DynBuf_Free(input_p input_alloc)
@@ -1833,7 +1833,7 @@ archive\lzma_sdk\DynBuf_Free(input_p input_alloc)
 
 **C implementation:** [7zBuf2.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=en#line-46)
 
-Source: [7zBuf.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L31) · [7zBuf.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L26)
+Source: [7zBuf.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-31) · [LMX adapter: archive.lm2:5202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5202) · [7zBuf.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-26) · [LMX adapter: archive.lm2:5202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5202)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1853,7 +1853,7 @@ void DynBuf_SeekToBeg ( CDynBuf * p )
 
 **Native result:** `void`.
 
-**Call shape [`DynBuf_SeekToBeg`](../archive.lm2#L6959):**
+**Call shape [`DynBuf_SeekToBeg`](../archive.lm2#L6884):**
 
 ```lm2
 archive\lzma_sdk\DynBuf_SeekToBeg(input_p)
@@ -1861,7 +1861,7 @@ archive\lzma_sdk\DynBuf_SeekToBeg(input_p)
 
 **C implementation:** [7zBuf2.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=en#line-17)
 
-Source: [7zBuf.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L29) · [7zBuf.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L26)
+Source: [7zBuf.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-29) · [LMX adapter: archive.lm2:6874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6874) · [7zBuf.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-26) · [LMX adapter: archive.lm2:6874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6874)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1874,7 +1874,7 @@ Source: [7zBuf.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CDynBuf` | Growable byte buffer containing data storage, capacity and current write position. † |
-| `buf` | `@const_Byte` | Source bytes appended at the dynamic buffer current position. † |
+| `buf` | `const: @Byte` | Source bytes appended at the dynamic buffer current position. † |
 | `size` | `size_t` | Number of source bytes copied into the dynamic buffer. † |
 | `alloc` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
 
@@ -1886,7 +1886,7 @@ int DynBuf_Write ( CDynBuf * p , const Byte * buf , size_t size , ISzAllocPtr al
 
 **Native result:** `int`.
 
-**Call shape [`DynBuf_Write`](../archive.lm2#L5342):**
+**Call shape [`DynBuf_Write`](../archive.lm2#L5224):**
 
 ```lm2
 archive\lzma_sdk\DynBuf_Write(input_p input_buf input_size input_alloc)
@@ -1894,7 +1894,7 @@ archive\lzma_sdk\DynBuf_Write(input_p input_buf input_size input_alloc)
 
 **C implementation:** [7zBuf2.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=en#line-22)
 
-Source: [7zBuf.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L30) · [7zBuf.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zBuf.h#L26)
+Source: [7zBuf.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-30) · [LMX adapter: archive.lm2:5213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5213) · [7zBuf.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.h&lang=en#line-26) · [LMX adapter: archive.lm2:5213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5213)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1916,13 +1916,13 @@ WRes Event_Close ( CEvent * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Event_Close`](../archive.lm2#L6969):**
+**Call shape [`Event_Close`](../archive.lm2#L6894):**
 
 ```lm2
 archive\lzma_sdk\Event_Close(input_p)
 ```
 
-Source: [Threads.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L218)
+Source: [Threads.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-218) · [LMX adapter: archive.lm2:6889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6889)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1944,13 +1944,13 @@ WRes Event_Reset ( CEvent * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Event_Reset`](../archive.lm2#L6974):**
+**Call shape [`Event_Reset`](../archive.lm2#L6899):**
 
 ```lm2
 archive\lzma_sdk\Event_Reset(input_p)
 ```
 
-Source: [Threads.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L170)
+Source: [Threads.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-170) · [LMX adapter: archive.lm2:6889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6889)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -1972,13 +1972,13 @@ WRes Event_Set ( CEvent * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Event_Set`](../archive.lm2#L6979):**
+**Call shape [`Event_Set`](../archive.lm2#L6904):**
 
 ```lm2
 archive\lzma_sdk\Event_Set(input_p)
 ```
 
-Source: [Threads.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L169)
+Source: [Threads.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-169) · [LMX adapter: archive.lm2:6889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6889)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2000,13 +2000,13 @@ WRes Event_Wait ( CEvent * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Event_Wait`](../archive.lm2#L6984):**
+**Call shape [`Event_Wait`](../archive.lm2#L6909):**
 
 ```lm2
 archive\lzma_sdk\Event_Wait(input_p)
 ```
 
-Source: [Threads.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L217)
+Source: [Threads.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-217) · [LMX adapter: archive.lm2:6889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6889)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2026,7 +2026,7 @@ void FileInStream_CreateVTable ( CFileInStream * p )
 
 **Native result:** `void`.
 
-**Call shape [`FileInStream_CreateVTable`](../archive.lm2#L6993):**
+**Call shape [`FileInStream_CreateVTable`](../archive.lm2#L6919):**
 
 ```lm2
 archive\lzma_sdk\FileInStream_CreateVTable(input_p)
@@ -2034,7 +2034,7 @@ archive\lzma_sdk\FileInStream_CreateVTable(input_p)
 
 **C implementation:** [7zFile.c:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-423)
 
-Source: [7zFile.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L77) · [7zFile.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L75)
+Source: [7zFile.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-77) · [LMX adapter: archive.lm2:6914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6914) · [7zFile.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-75) · [LMX adapter: archive.lm2:6914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6914)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2054,7 +2054,7 @@ void FileOutStream_CreateVTable ( CFileOutStream * p )
 
 **Native result:** `void`.
 
-**Call shape [`FileOutStream_CreateVTable`](../archive.lm2#L7002):**
+**Call shape [`FileOutStream_CreateVTable`](../archive.lm2#L6929):**
 
 ```lm2
 archive\lzma_sdk\FileOutStream_CreateVTable(input_p)
@@ -2062,7 +2062,7 @@ archive\lzma_sdk\FileOutStream_CreateVTable(input_p)
 
 **C implementation:** [7zFile.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-440)
 
-Source: [7zFile.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L87) · [7zFile.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L85)
+Source: [7zFile.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-87) · [LMX adapter: archive.lm2:6924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6924) · [7zFile.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-85) · [LMX adapter: archive.lm2:6924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6924)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2082,7 +2082,7 @@ void FileSeqInStream_CreateVTable ( CFileSeqInStream * p )
 
 **Native result:** `void`.
 
-**Call shape [`FileSeqInStream_CreateVTable`](../archive.lm2#L7011):**
+**Call shape [`FileSeqInStream_CreateVTable`](../archive.lm2#L6939):**
 
 ```lm2
 archive\lzma_sdk\FileSeqInStream_CreateVTable(input_p)
@@ -2090,7 +2090,7 @@ archive\lzma_sdk\FileSeqInStream_CreateVTable(input_p)
 
 **C implementation:** [7zFile.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-399)
 
-Source: [7zFile.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L67) · [7zFile.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L65)
+Source: [7zFile.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-67) · [LMX adapter: archive.lm2:6934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6934) · [7zFile.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-65) · [LMX adapter: archive.lm2:6934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6934)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2112,7 +2112,7 @@ WRes File_Close ( CSzFile * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`File_Close`](../archive.lm2#L7386):**
+**Call shape [`File_Close`](../archive.lm2#L7325):**
 
 ```lm2
 archive\lzma_sdk\File_Close(input_p)
@@ -2120,7 +2120,7 @@ archive\lzma_sdk\File_Close(input_p)
 
 **C implementation:** [7zFile.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-115)
 
-Source: [7zFile.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L46)
+Source: [7zFile.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-46) · [LMX adapter: archive.lm2:7320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7320)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2142,7 +2142,7 @@ void File_Construct ( CSzFile * p )
 
 **Native result:** `void`.
 
-**Call shape [`File_Construct`](../archive.lm2#L7398):**
+**Call shape [`File_Construct`](../archive.lm2#L7337):**
 
 ```lm2
 archive\lzma_sdk\File_Construct(input_p)
@@ -2150,7 +2150,7 @@ archive\lzma_sdk\File_Construct(input_p)
 
 **C implementation:** [7zFile.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-40)
 
-Source: [7zFile.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.c#L26) · [7zFile.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L37)
+Source: [7zFile.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-26) · [7zFile.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-37) · [LMX adapter: archive.lm2:7329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7329)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2173,7 +2173,7 @@ WRes File_GetLength ( CSzFile * p , UInt64 * length )
 
 **Native result:** `WRes`.
 
-**Call shape [`File_GetLength`](../archive.lm2#L5955):**
+**Call shape [`File_GetLength`](../archive.lm2#L5851):**
 
 ```lm2
 archive\lzma_sdk\File_GetLength(input_p input_length)
@@ -2197,7 +2197,7 @@ Calling `run` yields a `WRes` value that another method of the same input type c
 
 **C implementation:** [7zFile.c:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-344)
 
-Source: [7zFile.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L55)
+Source: [7zFile.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-55) · [LMX adapter: archive.lm2:5844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5844)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2223,7 +2223,7 @@ WRes File_Read ( CSzFile * p , void * data , size_t * size )
 
 **Native result:** `WRes`.
 
-**Call shape [`File_Read`](../archive.lm2#L5970):**
+**Call shape [`File_Read`](../archive.lm2#L5866):**
 
 ```lm2
 archive\lzma_sdk\File_Read(input_p input_data input_size)
@@ -2231,7 +2231,7 @@ archive\lzma_sdk\File_Read(input_p input_data input_size)
 
 **C implementation:** [7zFile.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-155)
 
-Source: [7zFile.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L48) · [7zFile.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L49)
+Source: [7zFile.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-48) · [LMX adapter: archive.lm2:5856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5856) · [7zFile.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-49) · [LMX adapter: archive.lm2:5856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5856)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2255,7 +2255,7 @@ WRes File_Seek ( CSzFile * p , Int64 * pos , ESzSeek origin )
 
 **Native result:** `WRes`.
 
-**Call shape [`File_Seek`](../archive.lm2#L5943):**
+**Call shape [`File_Seek`](../archive.lm2#L5839):**
 
 ```lm2
 archive\lzma_sdk\File_Seek(input_p input_pos input_origin)
@@ -2263,7 +2263,7 @@ archive\lzma_sdk\File_Seek(input_p input_pos input_origin)
 
 **C implementation:** [7zFile.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-283)
 
-Source: [7zFile.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L54)
+Source: [7zFile.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-54) · [LMX adapter: archive.lm2:5830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5830)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2278,7 +2278,7 @@ writes *size bytes
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CSzFile` | File handle used by the compression SDK. † |
-| `data` | `const_void_ptr` | Source bytes to write to the file. † |
+| `data` | `const: @` | Source bytes to write to the file. † |
 | `size` | `@size_t` | Requested byte count on entry; receives the number of bytes actually written. † |
 
 **LMX result type:** `WRes`.
@@ -2289,7 +2289,7 @@ WRes File_Write ( CSzFile * p , const void * data , size_t * size )
 
 **Native result:** `WRes`.
 
-**Call shape [`File_Write`](../archive.lm2#L5929):**
+**Call shape [`File_Write`](../archive.lm2#L5825):**
 
 ```lm2
 archive\lzma_sdk\File_Write(input_p input_data input_size)
@@ -2297,7 +2297,7 @@ archive\lzma_sdk\File_Write(input_p input_data input_size)
 
 **C implementation:** [7zFile.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-221)
 
-Source: [7zFile.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L51) · [7zFile.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L52)
+Source: [7zFile.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-51) · [LMX adapter: archive.lm2:5815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5815) · [7zFile.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-52) · [LMX adapter: archive.lm2:5815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5815)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2312,7 +2312,7 @@ Source: [7zFile.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `lenLimit` | `UInt32` | Maximum number of bytes to compare for a candidate match. † |
 | `curMatch` | `UInt32` | History position of the candidate from which the match-tree search starts. † |
 | `pos` | `UInt32` | Logical current input position used to compute backward distances. † |
-| `buffer` | `@const_Byte` | Pointer to the current input bytes compared with prior history positions. † |
+| `buffer` | `const: @Byte` | Pointer to the current input bytes compared with prior history positions. † |
 | `son` | `@CLzRef` | Mutable array of binary-tree child references for history positions. † |
 | `_cyclicBufferPos` | `size_t` | Current slot in the circular history-reference buffer. † |
 | `_cyclicBufferSize` | `UInt32` | Number of circular history slots, equal to historySize + 1. † |
@@ -2328,13 +2328,13 @@ UInt32 * GetMatchesSpec1 ( UInt32 lenLimit , UInt32 curMatch , UInt32 pos , cons
 
 **Native result:** `UInt32 *`.
 
-**Call shape [`GetMatchesSpec1`](../archive.lm2#L4874):**
+**Call shape [`GetMatchesSpec1`](../archive.lm2#L4736):**
 
 ```lm2
 archive\lzma_sdk\GetMatchesSpec1(input_lenLimit input_curMatch input_pos input_buffer input_son input__cyclicBufferPos input__cyclicBufferSize input__cutValue input_distances input_maxLen)
 ```
 
-Source: [LzFind.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L117)
+Source: [LzFind.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-117) · [LMX adapter: archive.lm2:4712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4712)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2358,13 +2358,13 @@ Z7_DIAGNOSTIC_IGNORE_BEGIN_RESERVED_MACRO_IDENTIFIER Z7_DIAGNOSTIC_IGNORE_END_RE
 
 **Native result:** `Z7_DIAGNOSTIC_IGNORE_BEGIN_RESERVED_MACRO_IDENTIFIER Z7_DIAGNOSTIC_IGNORE_END_RESERVED_MACRO_IDENTIFIER EXTERN_C_BEGIN WRes`.
 
-**Call shape [`HandlePtr_Close`](../archive.lm2#L7509):**
+**Call shape [`HandlePtr_Close`](../archive.lm2#L7453):**
 
 ```lm2
 archive\lzma_sdk\HandlePtr_Close(input_h)
 ```
 
-Source: [Threads.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L21) · [Threads.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L41)
+Source: [Threads.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-21) · [LMX adapter: archive.lm2:7447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7447) · [Threads.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-41) · [LMX adapter: archive.lm2:7447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7447)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2386,13 +2386,13 @@ WRes Handle_WaitObject ( HANDLE h )
 
 **Native result:** `WRes`.
 
-**Call shape [`Handle_WaitObject`](../archive.lm2#L3971):**
+**Call shape [`Handle_WaitObject`](../archive.lm2#L3959):**
 
 ```lm2
 archive\lzma_sdk\Handle_WaitObject(input_h)
 ```
 
-Source: [Threads.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L42)
+Source: [Threads.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-42) · [LMX adapter: archive.lm2:3954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-3954)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2415,13 +2415,13 @@ UInt32 * Hc3Zip_MatchFinder_GetMatches ( CMatchFinder * p , UInt32 * distances )
 
 **Native result:** `UInt32 *`.
 
-**Call shape [`Hc3Zip_MatchFinder_GetMatches`](../archive.lm2#L5683):**
+**Call shape [`Hc3Zip_MatchFinder_GetMatches`](../archive.lm2#L5575):**
 
 ```lm2
 archive\lzma_sdk\Hc3Zip_MatchFinder_GetMatches(input_p input_distances)
 ```
 
-Source: [LzFind.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L151)
+Source: [LzFind.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-151) · [LMX adapter: archive.lm2:5560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5560)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2442,13 +2442,13 @@ void Hc3Zip_MatchFinder_Skip ( CMatchFinder * p , UInt32 num )
 
 **Native result:** `void`.
 
-**Call shape [`Hc3Zip_MatchFinder_Skip`](../archive.lm2#L5634):**
+**Call shape [`Hc3Zip_MatchFinder_Skip`](../archive.lm2#L5522):**
 
 ```lm2
 archive\lzma_sdk\Hc3Zip_MatchFinder_Skip(input_p input_num)
 ```
 
-Source: [LzFind.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L154)
+Source: [LzFind.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-154) · [LMX adapter: archive.lm2:5510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5510)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2473,13 +2473,13 @@ EXTERN_C_BEGIN void Z7_FASTCALL HeapSort ( UInt32 * p , size_t size )
 
 **Native result:** `EXTERN_C_BEGIN void Z7_FASTCALL`.
 
-**Call shape [`HeapSort`](../archive.lm2#L6442):**
+**Call shape [`HeapSort`](../archive.lm2#L6358):**
 
 ```lm2
 archive\lzma_sdk\HeapSort(input_p input_size)
 ```
 
-Source: [Sort.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sort.h#L1) · [Sort.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sort.h#L11)
+Source: [Sort.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSort.h&lang=en#line-1) · [LMX adapter: archive.lm2:6350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6350) · [Sort.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSort.h&lang=en#line-11) · [LMX adapter: archive.lm2:6350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6350)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2492,7 +2492,7 @@ Source: [Sort.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CSzFile` | File handle used by the compression SDK. † |
-| `name` | `const_char_ptr` | Filesystem path opened for input or output; the W variant takes a wide-character path. † |
+| `name` | `const: @char` | Filesystem path opened for input or output; the W variant takes a wide-character path. † |
 
 **LMX result type:** `WRes`.
 
@@ -2502,7 +2502,7 @@ WRes InFile_Open ( CSzFile * p , const char * name )
 
 **Native result:** `WRes`.
 
-**Call shape [`InFile_Open`](../archive.lm2#L5908):**
+**Call shape [`InFile_Open`](../archive.lm2#L5804):**
 
 ```lm2
 archive\lzma_sdk\InFile_Open(input_p input_name)
@@ -2510,7 +2510,7 @@ archive\lzma_sdk\InFile_Open(input_p input_name)
 
 **C implementation:** [7zFile.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-86)
 
-Source: [7zFile.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L39)
+Source: [7zFile.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-39) · [LMX adapter: archive.lm2:5797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5797)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2523,7 +2523,7 @@ Source: [7zFile.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CSzFile` | File handle used by the compression SDK. † |
-| `name` | `@const_WCHAR` | Filesystem path opened for input or output; the W variant takes a wide-character path. † |
+| `name` | `const: @WCHAR` | Filesystem path opened for input or output; the W variant takes a wide-character path. † |
 
 **LMX result type:** `WRes`.
 
@@ -2533,7 +2533,7 @@ WRes InFile_OpenW ( CSzFile * p , const WCHAR * name )
 
 **Native result:** `WRes`.
 
-**Call shape [`InFile_OpenW`](../archive.lm2#L5982):**
+**Call shape [`InFile_OpenW`](../archive.lm2#L5878):**
 
 ```lm2
 archive\lzma_sdk\InFile_OpenW(input_p input_name)
@@ -2541,7 +2541,7 @@ archive\lzma_sdk\InFile_OpenW(input_p input_name)
 
 **C implementation:** [7zFile.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-111)
 
-Source: [7zFile.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L43)
+Source: [7zFile.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-43) · [LMX adapter: archive.lm2:5871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5871)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2563,13 +2563,13 @@ LONG InterlockedDecrement ( LONG volatile * addend )
 
 **Native result:** `LONG`.
 
-**Call shape [`InterlockedDecrement`](../archive.lm2#L7519):**
+**Call shape [`InterlockedDecrement`](../archive.lm2#L7463):**
 
 ```lm2
 archive\lzma_sdk\InterlockedDecrement(input_addend)
 ```
 
-Source: [Threads.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L252)
+Source: [Threads.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-252) · [LMX adapter: archive.lm2:7458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7458)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2591,13 +2591,13 @@ LONG InterlockedIncrement ( LONG volatile * addend )
 
 **Native result:** `LONG`.
 
-**Call shape [`InterlockedIncrement`](../archive.lm2#L7524):**
+**Call shape [`InterlockedIncrement`](../archive.lm2#L7468):**
 
 ```lm2
 archive\lzma_sdk\InterlockedIncrement(input_addend)
 ```
 
-Source: [Threads.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L251)
+Source: [Threads.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-251) · [LMX adapter: archive.lm2:7458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7458)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2615,13 +2615,13 @@ void LoadSecurityDlls ( void )
 
 **Native result:** `void`.
 
-**Call shape [`LoadSecurityDlls`](../archive.lm2#L6774):**
+**Call shape [`LoadSecurityDlls`](../archive.lm2#L6693):**
 
 ```lm2
 archive\lzma_sdk\LoadSecurityDlls()
 ```
 
-Source: [DllSecur.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/DllSecur.h#L14)
+Source: [DllSecur.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDllSecur.h&lang=en#line-14) · [LMX adapter: archive.lm2:6689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6689)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2645,7 +2645,7 @@ SRes LookInStream_LookRead ( ILookInStreamPtr stream , void * buf , size_t * siz
 
 **Native result:** `SRes`.
 
-**Call shape [`LookInStream_LookRead`](../archive.lm2#L4729):**
+**Call shape [`LookInStream_LookRead`](../archive.lm2#L4588):**
 
 ```lm2
 archive\lzma_sdk\LookInStream_LookRead(input_stream input_buf input_size)
@@ -2653,7 +2653,7 @@ archive\lzma_sdk\LookInStream_LookRead(input_stream input_buf input_size)
 
 **C implementation:** [7zStream.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-67)
 
-Source: [7zTypes.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L402)
+Source: [7zTypes.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-402) · [LMX adapter: archive.lm2:4578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4578)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2677,7 +2677,7 @@ SRes LookInStream_Read ( ILookInStreamPtr stream , void * buf , size_t size )
 
 **Native result:** `SRes`.
 
-**Call shape [`LookInStream_Read`](../archive.lm2#L4743):**
+**Call shape [`LookInStream_Read`](../archive.lm2#L4602):**
 
 ```lm2
 archive\lzma_sdk\LookInStream_Read(input_stream input_buf input_size)
@@ -2685,7 +2685,7 @@ archive\lzma_sdk\LookInStream_Read(input_stream input_buf input_size)
 
 **C implementation:** [7zStream.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-91)
 
-Source: [7zTypes.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L407)
+Source: [7zTypes.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-407) · [LMX adapter: archive.lm2:4593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4593)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2712,7 +2712,7 @@ SRes LookInStream_Read2 ( ILookInStreamPtr stream , void * buf , size_t size , S
 
 **Native result:** `SRes`.
 
-**Call shape [`LookInStream_Read2`](../archive.lm2#L4760):**
+**Call shape [`LookInStream_Read2`](../archive.lm2#L4619):**
 
 ```lm2
 archive\lzma_sdk\LookInStream_Read2(input_stream input_buf input_size input_errorType)
@@ -2720,7 +2720,7 @@ archive\lzma_sdk\LookInStream_Read2(input_stream input_buf input_size input_erro
 
 **C implementation:** [7zStream.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-77)
 
-Source: [7zTypes.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L405) · [7zTypes.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L406)
+Source: [7zTypes.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-405) · [LMX adapter: archive.lm2:4607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4607) · [7zTypes.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-406) · [LMX adapter: archive.lm2:4607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4607)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2743,7 +2743,7 @@ SRes LookInStream_SeekTo ( ILookInStreamPtr stream , UInt64 offset )
 
 **Native result:** `SRes`.
 
-**Call shape [`LookInStream_SeekTo`](../archive.lm2#L4715):**
+**Call shape [`LookInStream_SeekTo`](../archive.lm2#L4573):**
 
 ```lm2
 archive\lzma_sdk\LookInStream_SeekTo(input_stream input_offset)
@@ -2751,7 +2751,7 @@ archive\lzma_sdk\LookInStream_SeekTo(input_stream input_offset)
 
 **C implementation:** [7zStream.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-61)
 
-Source: [7zTypes.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L403)
+Source: [7zTypes.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-403) · [LMX adapter: archive.lm2:4566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4566)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2772,7 +2772,7 @@ void LookToRead2_CreateVTable ( CLookToRead2 * p , int lookahead )
 
 **Native result:** `void`.
 
-**Call shape [`LookToRead2_CreateVTable`](../archive.lm2#L5353):**
+**Call shape [`LookToRead2_CreateVTable`](../archive.lm2#L5236):**
 
 ```lm2
 archive\lzma_sdk\LookToRead2_CreateVTable(input_p input_lookahead)
@@ -2780,7 +2780,7 @@ archive\lzma_sdk\LookToRead2_CreateVTable(input_p input_lookahead)
 
 **C implementation:** [7zStream.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-167)
 
-Source: [7zTypes.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L423) · [7zTypes.h:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L421)
+Source: [7zTypes.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-423) · [LMX adapter: archive.lm2:5229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5229) · [7zTypes.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-421) · [LMX adapter: archive.lm2:5229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5229)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2798,13 +2798,13 @@ void LzFindPrepare ( void )
 
 **Native result:** `void`.
 
-**Call shape [`LzFindPrepare`](../archive.lm2#L6779):**
+**Call shape [`LzFindPrepare`](../archive.lm2#L6698):**
 
 ```lm2
 archive\lzma_sdk\LzFindPrepare()
 ```
 
-Source: [LzFind.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L156)
+Source: [LzFind.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-156) · [LMX adapter: archive.lm2:6689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6689)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2826,13 +2826,13 @@ void Lzma2DecMtProps_Init ( CLzma2DecMtProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`Lzma2DecMtProps_Init`](../archive.lm2#L7030):**
+**Call shape [`Lzma2DecMtProps_Init`](../archive.lm2#L6959):**
 
 ```lm2
 archive\lzma_sdk\Lzma2DecMtProps_Init(input_p)
 ```
 
-Source: [Lzma2DecMt.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L24) · [Lzma2DecMt.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L25) · [Lzma2DecMt.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L22)
+Source: [Lzma2DecMt.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-24) · [LMX adapter: archive.lm2:6953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6953) · [Lzma2DecMt.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-25) · [LMX adapter: archive.lm2:6953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6953) · [Lzma2DecMt.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-22) · [LMX adapter: archive.lm2:6953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6953)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2857,13 +2857,13 @@ CLzma2DecMtHandle Lzma2DecMt_Create ( ISzAllocPtr alloc , ISzAllocPtr allocMid )
 
 **Native result:** `CLzma2DecMtHandle`.
 
-**Call shape [`Lzma2DecMt_Create`](../archive.lm2#L4088):**
+**Call shape [`Lzma2DecMt_Create`](../archive.lm2#L4076):**
 
 ```lm2
 archive\lzma_sdk\Lzma2DecMt_Create(input_alloc input_allocMid)
 ```
 
-Source: [Lzma2DecMt.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L43) · [Lzma2DecMt.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L45)
+Source: [Lzma2DecMt.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-43) · [LMX adapter: archive.lm2:4068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4068) · [Lzma2DecMt.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-45) · [LMX adapter: archive.lm2:4068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4068)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2877,9 +2877,9 @@ Source: [Lzma2DecMt.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `p` | `CLzma2DecMtHandle` | Handle of the LZMA2 decoder that coordinates streaming input, block decoding and optional worker threads. † |
 | `prop` | `Byte` | Encoded LZMA2 dictionary-size property byte. † |
-| `props` | `@const_CLzma2DecMtProps` | LZMA2 decoder settings for single-thread buffer sizes and optional parallel thread/block limits. † |
+| `props` | `const: @CLzma2DecMtProps` | LZMA2 decoder settings for single-thread buffer sizes and optional parallel thread/block limits. † |
 | `outStream` | `ISeqOutStreamPtr` | Output-stream interface receiving encoded or decoded bytes. † |
-| `outDataSize` | `@const_UInt64` | NULL means undefined |
+| `outDataSize` | `const: @UInt64` | NULL means undefined |
 | `finishMode` | `int` | 0 - partial unpacking is allowed, 1 - if lzma2 stream must be finished |
 | `inStream` | `ISeqInStreamPtr` | Input-stream interface supplying compressed or uncompressed bytes. † |
 | `inProcessed` | `@UInt64` | Output count of compressed bytes processed from the input stream. † |
@@ -2894,13 +2894,13 @@ SRes Lzma2DecMt_Decode ( CLzma2DecMtHandle p , Byte prop , const CLzma2DecMtProp
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2DecMt_Decode`](../archive.lm2#L4457):**
+**Call shape [`Lzma2DecMt_Decode`](../archive.lm2#L4307):**
 
 ```lm2
 archive\lzma_sdk\Lzma2DecMt_Decode(input_p input_prop input_props input_outStream input_outDataSize input_finishMode input_inStream input_inProcessed input_isMT input_progress)
 ```
 
-Source: [Lzma2DecMt.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L48) · [Lzma2DecMt.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L53) · [Lzma2DecMt.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L60) · [Lzma2DecMt.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L52) · [Lzma2DecMt.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L22)
+Source: [Lzma2DecMt.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-48) · [LMX adapter: archive.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4282) · [Lzma2DecMt.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-53) · [LMX adapter: archive.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4282) · [Lzma2DecMt.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-60) · [LMX adapter: archive.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4282) · [Lzma2DecMt.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-52) · [LMX adapter: archive.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4282) · [Lzma2DecMt.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-22) · [LMX adapter: archive.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4282)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2920,13 +2920,13 @@ void Lzma2DecMt_Destroy ( CLzma2DecMtHandle p )
 
 **Native result:** `void`.
 
-**Call shape [`Lzma2DecMt_Destroy`](../archive.lm2#L3395):**
+**Call shape [`Lzma2DecMt_Destroy`](../archive.lm2#L3373):**
 
 ```lm2
 archive\lzma_sdk\Lzma2DecMt_Destroy(input_p)
 ```
 
-Source: [Lzma2DecMt.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L46)
+Source: [Lzma2DecMt.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-46) · [LMX adapter: archive.lm2:3368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-3368)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2940,8 +2940,8 @@ Source: [Lzma2DecMt.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `pp` | `CLzma2DecMtHandle` | Handle of the LZMA2 decoder that coordinates streaming input, block decoding and optional worker threads. † |
 | `prop` | `Byte` | Encoded LZMA2 dictionary-size property byte. † |
-| `props` | `@const_CLzma2DecMtProps` | LZMA2 decoder settings for single-thread buffer sizes and optional parallel thread/block limits. † |
-| `outDataSize` | `@const_UInt64` | Optional expected uncompressed size; NULL leaves the output size unspecified. † |
+| `props` | `const: @CLzma2DecMtProps` | LZMA2 decoder settings for single-thread buffer sizes and optional parallel thread/block limits. † |
+| `outDataSize` | `const: @UInt64` | Optional expected uncompressed size; NULL leaves the output size unspecified. † |
 | `finishMode` | `int` | Zero allows partial output; one requires the LZMA2 stream to finish. † |
 | `inStream` | `ISeqInStreamPtr` | Input-stream interface supplying compressed or uncompressed bytes. † |
 
@@ -2953,13 +2953,13 @@ SRes Lzma2DecMt_Init ( CLzma2DecMtHandle pp , Byte prop , const CLzma2DecMtProps
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2DecMt_Init`](../archive.lm2#L4477):**
+**Call shape [`Lzma2DecMt_Init`](../archive.lm2#L4329):**
 
 ```lm2
 archive\lzma_sdk\Lzma2DecMt_Init(input_pp input_prop input_props input_outDataSize input_finishMode input_inStream)
 ```
 
-Source: [Lzma2DecMt.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L68) · [Lzma2DecMt.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L22)
+Source: [Lzma2DecMt.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-68) · [LMX adapter: archive.lm2:4312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4312) · [Lzma2DecMt.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-22) · [LMX adapter: archive.lm2:4312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4312)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -2984,13 +2984,13 @@ SRes Lzma2DecMt_Read ( CLzma2DecMtHandle pp , Byte * data , size_t * outSize , U
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2DecMt_Read`](../archive.lm2#L4493):**
+**Call shape [`Lzma2DecMt_Read`](../archive.lm2#L4347):**
 
 ```lm2
 archive\lzma_sdk\Lzma2DecMt_Read(input_pp input_data input_outSize input_inStreamProcessed)
 ```
 
-Source: [Lzma2DecMt.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2DecMt.h#L74)
+Source: [Lzma2DecMt.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=en#line-74) · [LMX adapter: archive.lm2:4334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4334)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3014,7 +3014,7 @@ SRes Lzma2Dec_Allocate ( CLzma2Dec * p , Byte prop , ISzAllocPtr alloc )
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2Dec_Allocate`](../archive.lm2#L5367):**
+**Call shape [`Lzma2Dec_Allocate`](../archive.lm2#L5250):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Dec_Allocate(input_p input_prop input_alloc)
@@ -3022,7 +3022,7 @@ archive\lzma_sdk\Lzma2Dec_Allocate(input_p input_prop input_alloc)
 
 **C implementation:** [Lzma2Dec.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=en#line-78)
 
-Source: [Lzma2Dec.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L31)
+Source: [Lzma2Dec.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-31) · [LMX adapter: archive.lm2:5241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5241)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3046,7 +3046,7 @@ SRes Lzma2Dec_AllocateProbs ( CLzma2Dec * p , Byte prop , ISzAllocPtr alloc )
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2Dec_AllocateProbs`](../archive.lm2#L5374):**
+**Call shape [`Lzma2Dec_AllocateProbs`](../archive.lm2#L5257):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Dec_AllocateProbs(input_p input_prop input_alloc)
@@ -3054,7 +3054,7 @@ archive\lzma_sdk\Lzma2Dec_AllocateProbs(input_p input_prop input_alloc)
 
 **C implementation:** [Lzma2Dec.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=en#line-71)
 
-Source: [Lzma2Dec.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L30)
+Source: [Lzma2Dec.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-30) · [LMX adapter: archive.lm2:5241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5241)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3069,7 +3069,7 @@ Source: [Lzma2Dec.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `p` | `@CLzma2Dec` | LZMA decompression state. † |
 | `dest` | `@Byte` | Destination storage for the operation result. † |
 | `destLen` | `@SizeT` | Length or extent of the data referenced by `dest`. † |
-| `src` | `@const_Byte` | Source data used by the operation. † |
+| `src` | `const: @Byte` | Source data used by the operation. † |
 | `srcLen` | `@SizeT` | Length or extent of the data referenced by `src`. † |
 | `finishMode` | `ELzmaFinishMode` | Whether decoding may stop at the output limit or must also reach the stream end marker. † |
 | `status` | `@ELzmaStatus` | Output decoding status distinguishing end-marker completion, incomplete stream and need for more input. † |
@@ -3082,7 +3082,7 @@ SRes Lzma2Dec_DecodeToBuf ( CLzma2Dec * p , Byte * dest , SizeT * destLen , cons
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2Dec_DecodeToBuf`](../archive.lm2#L5440):**
+**Call shape [`Lzma2Dec_DecodeToBuf`](../archive.lm2#L5325):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Dec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
@@ -3090,7 +3090,7 @@ archive\lzma_sdk\Lzma2Dec_DecodeToBuf(input_p input_dest input_destLen input_src
 
 **C implementation:** [Lzma2Dec.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=en#line-430)
 
-Source: [Lzma2Dec.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L52)
+Source: [Lzma2Dec.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-52) · [LMX adapter: archive.lm2:5306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5306)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3106,7 +3106,7 @@ finishMode: It has meaning only if the decoding reaches output limit (*destLen o
 |---|---|---|
 | `p` | `@CLzma2Dec` | LZMA decompression state. † |
 | `dicLimit` | `SizeT` | Exclusive output limit within the decoder dictionary buffer. † |
-| `src` | `@const_Byte` | Source data used by the operation. † |
+| `src` | `const: @Byte` | Source data used by the operation. † |
 | `srcLen` | `@SizeT` | Length or extent of the data referenced by `src`. † |
 | `finishMode` | `ELzmaFinishMode` | It has meaning only if the decoding reaches output limit (*destLen or dicLimit). LZMA_FINISH_ANY - use smallest number of input bytes LZMA_FINISH_END - read EndOfStream marker after decoding |
 | `status` | `@ELzmaStatus` | LZMA_STATUS_FINISHED_WITH_MARK LZMA_STATUS_NOT_FINISHED LZMA_STATUS_NEEDS_MORE_INPUT |
@@ -3124,7 +3124,7 @@ LZMA_STATUS_NOT_FINISHED
 LZMA_STATUS_NEEDS_MORE_INPUT
 SZ_ERROR_DATA - Data error
 
-**Call shape [`Lzma2Dec_DecodeToDic`](../archive.lm2#L5399):**
+**Call shape [`Lzma2Dec_DecodeToDic`](../archive.lm2#L5282):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Dec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
@@ -3132,7 +3132,7 @@ archive\lzma_sdk\Lzma2Dec_DecodeToDic(input_p input_dicLimit input_src input_src
 
 **C implementation:** [Lzma2Dec.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=en#line-178)
 
-Source: [Lzma2Dec.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L34) · [Lzma2Dec.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L49) · [Lzma2Dec.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L35) · [Lzma2Dec.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L42)
+Source: [Lzma2Dec.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-34) · [LMX adapter: archive.lm2:5262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5262) · [Lzma2Dec.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-49) · [LMX adapter: archive.lm2:5262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5262) · [Lzma2Dec.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-35) · [LMX adapter: archive.lm2:5262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5262) · [Lzma2Dec.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-42) · [LMX adapter: archive.lm2:5262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5262)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3152,7 +3152,7 @@ void Lzma2Dec_Init ( CLzma2Dec * p )
 
 **Native result:** `void`.
 
-**Call shape [`Lzma2Dec_Init`](../archive.lm2#L7020):**
+**Call shape [`Lzma2Dec_Init`](../archive.lm2#L6948):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Dec_Init(input_p)
@@ -3160,7 +3160,7 @@ archive\lzma_sdk\Lzma2Dec_Init(input_p)
 
 **C implementation:** [Lzma2Dec.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=en#line-85)
 
-Source: [Lzma2Dec.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L32)
+Source: [Lzma2Dec.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-32) · [LMX adapter: archive.lm2:6944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6944)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3174,7 +3174,7 @@ Source: [Lzma2Dec.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 |---|---|---|
 | `p` | `@CLzma2Dec` | LZMA decompression state. † |
 | `outSize` | `SizeT` | output size |
-| `src` | `@const_Byte` | Input LZMA2 packet bytes inspected by the structural parser. † |
+| `src` | `const: @Byte` | Input LZMA2 packet bytes inspected by the structural parser. † |
 | `srcLen` | `@SizeT` | Length or extent of the data referenced by `src`. † |
 | `checkFinishBlock` | `int` | set (checkFinishBlock = 1), if it must read full input data, if decoder.dicPos reaches blockMax position. |
 
@@ -3186,7 +3186,7 @@ ELzma2ParseStatus Lzma2Dec_Parse ( CLzma2Dec * p , SizeT outSize , const Byte * 
 
 **Native result:** `ELzma2ParseStatus`.
 
-**Call shape [`Lzma2Dec_Parse`](../archive.lm2#L5418):**
+**Call shape [`Lzma2Dec_Parse`](../archive.lm2#L5301):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Dec_Parse(input_p input_outSize input_src input_srcLen input_checkFinishBlock)
@@ -3194,7 +3194,7 @@ archive\lzma_sdk\Lzma2Dec_Parse(input_p input_outSize input_src input_srcLen inp
 
 **C implementation:** [Lzma2Dec.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=en#line-309)
 
-Source: [Lzma2Dec.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L79) · [Lzma2Dec.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L82) · [Lzma2Dec.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L80)
+Source: [Lzma2Dec.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-79) · [LMX adapter: archive.lm2:5287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5287) · [Lzma2Dec.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-82) · [LMX adapter: archive.lm2:5287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5287) · [Lzma2Dec.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-80) · [LMX adapter: archive.lm2:5287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5287)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3210,7 +3210,7 @@ finishMode: It has meaning only if the decoding reaches output limit (*destLen).
 |---|---|---|
 | `dest` | `@Byte` | Destination storage for the operation result. † |
 | `destLen` | `@SizeT` | Length or extent of the data referenced by `dest`. † |
-| `src` | `@const_Byte` | Source data used by the operation. † |
+| `src` | `const: @Byte` | Source data used by the operation. † |
 | `srcLen` | `@SizeT` | Length or extent of the data referenced by `src`. † |
 | `prop` | `Byte` | Encoded LZMA2 dictionary-size property byte. † |
 | `finishMode` | `ELzmaFinishMode` | It has meaning only if the decoding reaches output limit (*destLen). LZMA_FINISH_ANY - use smallest number of input bytes LZMA_FINISH_END - read EndOfStream marker after decoding |
@@ -3232,7 +3232,7 @@ SZ_ERROR_MEM  - Memory allocation error
 SZ_ERROR_UNSUPPORTED - Unsupported properties
 SZ_ERROR_INPUT_EOF - It needs more bytes in input buffer (src).
 
-**Call shape [`Lzma2Decode`](../archive.lm2#L5200):**
+**Call shape [`Lzma2Decode`](../archive.lm2#L5080):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Decode(input_dest input_destLen input_src input_srcLen input_prop input_finishMode input_status input_alloc)
@@ -3240,7 +3240,7 @@ archive\lzma_sdk\Lzma2Decode(input_dest input_destLen input_src input_srcLen inp
 
 **C implementation:** [Lzma2Dec.c:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=en#line-471)
 
-Source: [Lzma2Dec.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L99) · [Lzma2Dec.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L116) · [Lzma2Dec.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L100) · [Lzma2Dec.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Dec.h#L107)
+Source: [Lzma2Dec.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-99) · [LMX adapter: archive.lm2:5055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5055) · [Lzma2Dec.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-116) · [LMX adapter: archive.lm2:5055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5055) · [Lzma2Dec.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-100) · [LMX adapter: archive.lm2:5055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5055) · [Lzma2Dec.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=en#line-107) · [LMX adapter: archive.lm2:5055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5055)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3260,13 +3260,13 @@ void Lzma2EncProps_Init ( CLzma2EncProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`Lzma2EncProps_Init`](../archive.lm2#L7039):**
+**Call shape [`Lzma2EncProps_Init`](../archive.lm2#L6969):**
 
 ```lm2
 archive\lzma_sdk\Lzma2EncProps_Init(input_p)
 ```
 
-Source: [Lzma2Enc.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L24) · [Lzma2Enc.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L22)
+Source: [Lzma2Enc.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-24) · [LMX adapter: archive.lm2:6964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6964) · [Lzma2Enc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-22) · [LMX adapter: archive.lm2:6964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6964)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3286,13 +3286,13 @@ void Lzma2EncProps_Normalize ( CLzma2EncProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`Lzma2EncProps_Normalize`](../archive.lm2#L7044):**
+**Call shape [`Lzma2EncProps_Normalize`](../archive.lm2#L6975):**
 
 ```lm2
 archive\lzma_sdk\Lzma2EncProps_Normalize(input_p)
 ```
 
-Source: [Lzma2Enc.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L25) · [Lzma2Enc.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L22)
+Source: [Lzma2Enc.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-25) · [LMX adapter: archive.lm2:6964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6964) · [Lzma2Enc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-22) · [LMX adapter: archive.lm2:6964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6964)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3317,13 +3317,13 @@ CLzma2EncHandle Lzma2Enc_Create ( ISzAllocPtr alloc , ISzAllocPtr allocBig )
 
 **Native result:** `CLzma2EncHandle`.
 
-**Call shape [`Lzma2Enc_Create`](../archive.lm2#L4064):**
+**Call shape [`Lzma2Enc_Create`](../archive.lm2#L4052):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Enc_Create(input_alloc input_allocBig)
 ```
 
-Source: [Lzma2Enc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L42) · [Lzma2Enc.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L44)
+Source: [Lzma2Enc.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-42) · [LMX adapter: archive.lm2:4044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4044) · [Lzma2Enc.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-44) · [LMX adapter: archive.lm2:4044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4044)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3343,13 +3343,13 @@ void Lzma2Enc_Destroy ( CLzma2EncHandle p )
 
 **Native result:** `void`.
 
-**Call shape [`Lzma2Enc_Destroy`](../archive.lm2#L3433):**
+**Call shape [`Lzma2Enc_Destroy`](../archive.lm2#L3411):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Enc_Destroy(input_p)
 ```
 
-Source: [Lzma2Enc.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L45)
+Source: [Lzma2Enc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-45) · [LMX adapter: archive.lm2:3407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-3407)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3366,7 +3366,7 @@ Source: [Lzma2Enc.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `outBuf` | `@Byte` | Destination memory for encoded LZMA2 bytes in the memory-output interface. † |
 | `outBufSize` | `@size_t` | Length or extent of the data referenced by `outBuf`. † |
 | `inStream` | `ISeqInStreamPtr` | Input-stream interface supplying compressed or uncompressed bytes. † |
-| `inData` | `@const_Byte` | Uncompressed source memory used by the memory-input interface. † |
+| `inData` | `const: @Byte` | Uncompressed source memory used by the memory-input interface. † |
 | `inDataSize` | `size_t` | Length or extent of the data referenced by `inData`. † |
 | `progress` | `ICompressProgressPtr` | Progress-reporting callback interface for the compression operation. † |
 
@@ -3378,13 +3378,13 @@ SRes Lzma2Enc_Encode2 ( CLzma2EncHandle p , ISeqOutStreamPtr outStream , Byte * 
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2Enc_Encode2`](../archive.lm2#L4517):**
+**Call shape [`Lzma2Enc_Encode2`](../archive.lm2#L4371):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Enc_Encode2(input_p input_outStream input_outBuf input_outBufSize input_inStream input_inData input_inDataSize input_progress)
 ```
 
-Source: [Lzma2Enc.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L49)
+Source: [Lzma2Enc.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-49) · [LMX adapter: archive.lm2:4352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4352)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3405,13 +3405,13 @@ void Lzma2Enc_SetDataSize ( CLzma2EncHandle p , UInt64 expectedDataSiize )
 
 **Native result:** `void`.
 
-**Call shape [`Lzma2Enc_SetDataSize`](../archive.lm2#L4528):**
+**Call shape [`Lzma2Enc_SetDataSize`](../archive.lm2#L4382):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Enc_SetDataSize(input_p input_expectedDataSiize)
 ```
 
-Source: [Lzma2Enc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L47)
+Source: [Lzma2Enc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-47) · [LMX adapter: archive.lm2:4376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4376)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3424,7 +3424,7 @@ Source: [Lzma2Enc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `CLzma2EncHandle` | LZMA compression encoder state. † |
-| `props` | `@const_CLzma2EncProps` | LZMA2 settings combining the LZMA model properties, block size and block/total thread counts. † |
+| `props` | `const: @CLzma2EncProps` | LZMA2 settings combining the LZMA model properties, block size and block/total thread counts. † |
 
 **LMX result type:** `SRes`.
 
@@ -3434,13 +3434,13 @@ SRes Lzma2Enc_SetProps ( CLzma2EncHandle p , const CLzma2EncProps * props )
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma2Enc_SetProps`](../archive.lm2#L4540):**
+**Call shape [`Lzma2Enc_SetProps`](../archive.lm2#L4395):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Enc_SetProps(input_p input_props)
 ```
 
-Source: [Lzma2Enc.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L46) · [Lzma2Enc.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L22)
+Source: [Lzma2Enc.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-46) · [LMX adapter: archive.lm2:4387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4387) · [Lzma2Enc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-22) · [LMX adapter: archive.lm2:4387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4387)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3462,13 +3462,13 @@ Byte Lzma2Enc_WriteProperties ( CLzma2EncHandle p )
 
 **Native result:** `Byte`.
 
-**Call shape [`Lzma2Enc_WriteProperties`](../archive.lm2#L3425):**
+**Call shape [`Lzma2Enc_WriteProperties`](../archive.lm2#L3403):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Enc_WriteProperties(input_p)
 ```
 
-Source: [Lzma2Enc.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma2Enc.h#L48)
+Source: [Lzma2Enc.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Enc.h&lang=en#line-48) · [LMX adapter: archive.lm2:3398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-3398)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3484,7 +3484,7 @@ Lzma86_Decode: In: dest - output data destLen - output data size src - input dat
 |---|---|---|
 | `dest` | `@Byte` | output data |
 | `destLen` | `@SizeT` | output data size |
-| `src` | `@const_Byte` | input data |
+| `src` | `const: @Byte` | input data |
 | `srcLen` | `@SizeT` | input data size |
 
 **LMX result type:** `SRes`.
@@ -3495,13 +3495,13 @@ SRes Lzma86_Decode ( Byte * dest , SizeT * destLen , const Byte * src , SizeT * 
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma86_Decode`](../archive.lm2#L5170):**
+**Call shape [`Lzma86_Decode`](../archive.lm2#L5050):**
 
 ```lm2
 archive\lzma_sdk\Lzma86_Decode(input_dest input_destLen input_src input_srcLen)
 ```
 
-Source: [Lzma86.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L89) · [Lzma86.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L107) · [Lzma86.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L92) · [Lzma86.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L93) · [Lzma86.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L94) · [Lzma86.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L95)
+Source: [Lzma86.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-89) · [LMX adapter: archive.lm2:5036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5036) · [Lzma86.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-107) · [LMX adapter: archive.lm2:5036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5036) · [Lzma86.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-92) · [LMX adapter: archive.lm2:5036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5036) · [Lzma86.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-93) · [LMX adapter: archive.lm2:5036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5036) · [Lzma86.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-94) · [LMX adapter: archive.lm2:5036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5036) · [Lzma86.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-95) · [LMX adapter: archive.lm2:5036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5036)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3515,7 +3515,7 @@ Source: [Lzma86.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 |---|---|---|
 | `dest` | `@Byte` | Destination storage for the operation result. † |
 | `destLen` | `@size_t` | Length or extent of the data referenced by `dest`. † |
-| `src` | `@const_Byte` | Source data used by the operation. † |
+| `src` | `const: @Byte` | Source data used by the operation. † |
 | `srcLen` | `size_t` | Length or extent of the data referenced by `src`. † |
 | `level` | `int` | LZMA compression level from 0 through 9. † |
 | `dictSize` | `UInt32` | LZMA history dictionary size in bytes. † |
@@ -3529,13 +3529,13 @@ SRes Lzma86_Encode ( Byte * dest , size_t * destLen , const Byte * src , size_t 
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma86_Encode`](../archive.lm2#L5255):**
+**Call shape [`Lzma86_Encode`](../archive.lm2#L5135):**
 
 ```lm2
 archive\lzma_sdk\Lzma86_Encode(input_dest input_destLen input_src input_srcLen input_level input_dictSize input_filterMode)
 ```
 
-Source: [Lzma86.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L71)
+Source: [Lzma86.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-71) · [LMX adapter: archive.lm2:5118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5118)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3549,7 +3549,7 @@ Lzma86_GetUnpackSize: In: src - input data srcLen - input data size Out: unpackS
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@const_Byte` | input data |
+| `src` | `const: @Byte` | input data |
 | `srcLen` | `SizeT` | input data size |
 | `unpackSize` | `@UInt64` | size of uncompressed stream |
 
@@ -3561,13 +3561,13 @@ SRes Lzma86_GetUnpackSize ( const Byte * src , SizeT srcLen , UInt64 * unpackSiz
 
 **Native result:** `SRes`.
 
-**Call shape [`Lzma86_GetUnpackSize`](../archive.lm2#L6470):**
+**Call shape [`Lzma86_GetUnpackSize`](../archive.lm2#L6386):**
 
 ```lm2
 archive\lzma_sdk\Lzma86_GetUnpackSize(input_src input_srcLen input_unpackSize)
 ```
 
-Source: [Lzma86.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L75) · [Lzma86.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L87) · [Lzma86.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L78) · [Lzma86.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L79) · [Lzma86.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Lzma86.h#L81)
+Source: [Lzma86.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-75) · [LMX adapter: archive.lm2:6375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6375) · [Lzma86.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-87) · [LMX adapter: archive.lm2:6375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6375) · [Lzma86.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-78) · [LMX adapter: archive.lm2:6375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6375) · [Lzma86.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-79) · [LMX adapter: archive.lm2:6375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6375) · [Lzma86.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=en#line-81) · [LMX adapter: archive.lm2:6375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6375)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3583,7 +3583,7 @@ LzmaCompress ------------
 |---|---|---|
 | `dest` | `@uchar` | output data buffer |
 | `destLen` | `@size_t` | output data buffer size |
-| `src` | `const_uchar_ptr` | input data |
+| `src` | `const: @uchar` | input data |
 | `srcLen` | `size_t` | input data size |
 | `outProps` | `@uchar` | Output buffer receiving the five-byte LZMA property representation. † |
 | `outPropsSize` | `@size_t` | outPropsSize must be = 5 |
@@ -3607,7 +3607,7 @@ SZ_ERROR_PARAM      - Incorrect paramater
 SZ_ERROR_OUTPUT_EOF - output buffer overflow
 SZ_ERROR_THREAD     - errors in multithreading functions (only for Mt version)
 
-**Call shape [`LzmaCompress`](../archive.lm2#L6637):**
+**Call shape [`LzmaCompress`](../archive.lm2#L6556):**
 
 ```lm2
 archive\lzma_sdk\LzmaCompress(input_dest input_destLen input_src input_srcLen input_outProps input_outPropsSize input_level input_dictSize input_lc input_lp input_pb input_fb input_numThreads)
@@ -3682,7 +3682,7 @@ destLen  - processed output size
 
 </details>
 
-Source: [LzmaLib.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L28) · [LzmaLib.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L103) · [LzmaLib.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L89) · [LzmaLib.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L90) · [LzmaLib.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L59) · [LzmaLib.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L80) · [LzmaLib.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L66) · [LzmaLib.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L40) · [LzmaLib.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L70) · [LzmaLib.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L85) · [LzmaLib.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L104) · [LzmaLib.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L76) · [LzmaLib.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L91) · [LzmaLib.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L92)
+Source: [LzmaLib.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-28) · [LMX adapter: archive.lm2:6513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6513) · [LzmaLib.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-103) · [LMX adapter: archive.lm2:6513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6513) · [LzmaLib.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-89) · [LMX adapter: archive.lm2:6513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6513) · [LzmaLib.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-90) · [LMX adapter: archive.lm2:6513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6513) · [LzmaLib.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-59) · [LMX adapter: archive.lm2:6513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6513) · [LzmaLib.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-80) · [LMX adapter: archive.lm2:6513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6513) · [LzmaLib.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-66) · [LMX adapter: archive.lm2:6513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6513) · [LzmaLib.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-40) · [LMX adapter: archive.lm2:6513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6513) · [LzmaLib.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-70) · [LMX adapter: archive.lm2:6513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6513) · [LzmaLib.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-85) · [LMX adapter: archive.lm2:6513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6513) · [LzmaLib.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-104) · [LMX adapter: archive.lm2:6513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6513) · [LzmaLib.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-76) · [LMX adapter: archive.lm2:6513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6513) · [LzmaLib.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-91) · [LMX adapter: archive.lm2:6513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6513) · [LzmaLib.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-92) · [LMX adapter: archive.lm2:6513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6513)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3695,7 +3695,7 @@ Source: [LzmaLib.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CLzmaDec` | LZMA decompression state. † |
-| `props` | `@const_Byte` | Five encoded LZMA property bytes specifying lc/lp/pb and dictionary size. † |
+| `props` | `const: @Byte` | Five encoded LZMA property bytes specifying lc/lp/pb and dictionary size. † |
 | `propsSize` | `uint` | Length or extent of the data referenced by `props`. † |
 | `alloc` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
 
@@ -3707,7 +3707,7 @@ SRes LzmaDec_Allocate ( CLzmaDec * p , const Byte * props , unsigned propsSize ,
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaDec_Allocate`](../archive.lm2#L5525):**
+**Call shape [`LzmaDec_Allocate`](../archive.lm2#L5411):**
 
 ```lm2
 archive\lzma_sdk\LzmaDec_Allocate(input_p input_props input_propsSize input_alloc)
@@ -3715,7 +3715,7 @@ archive\lzma_sdk\LzmaDec_Allocate(input_p input_props input_propsSize input_allo
 
 **C implementation:** [LzmaDec.c:1312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1312)
 
-Source: [LzmaDec.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L143)
+Source: [LzmaDec.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-143) · [LMX adapter: archive.lm2:5400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5400)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3730,7 +3730,7 @@ There are two variants to allocate state for Dictionary Interface: 1) LzmaDec_Al
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CLzmaDec` | LZMA decompression state. † |
-| `props` | `@const_Byte` | Five encoded LZMA property bytes specifying lc/lp/pb and dictionary size. † |
+| `props` | `const: @Byte` | Five encoded LZMA property bytes specifying lc/lp/pb and dictionary size. † |
 | `propsSize` | `uint` | Length or extent of the data referenced by `props`. † |
 | `alloc` | `ISzAllocPtr` | Allocation and release interface used by the compression library. † |
 
@@ -3742,7 +3742,7 @@ SRes LzmaDec_AllocateProbs ( CLzmaDec * p , const Byte * props , unsigned propsS
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaDec_AllocateProbs`](../archive.lm2#L5536):**
+**Call shape [`LzmaDec_AllocateProbs`](../archive.lm2#L5422):**
 
 ```lm2
 archive\lzma_sdk\LzmaDec_AllocateProbs(input_p input_props input_propsSize input_alloc)
@@ -3760,7 +3760,7 @@ SZ_ERROR_UNSUPPORTED - Unsupported properties
 
 **C implementation:** [LzmaDec.c:1303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1303)
 
-Source: [LzmaDec.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L128) · [LzmaDec.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L140)
+Source: [LzmaDec.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-128) · [LMX adapter: archive.lm2:5400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5400) · [LzmaDec.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-140) · [LMX adapter: archive.lm2:5400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5400)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3777,7 +3777,7 @@ It's zlib-like interface. See LzmaDec_DecodeToDic description for information ab
 | `p` | `@CLzmaDec` | LZMA decompression state. † |
 | `dest` | `@Byte` | Destination storage for the operation result. † |
 | `destLen` | `@SizeT` | Length or extent of the data referenced by `dest`. † |
-| `src` | `@const_Byte` | Source data used by the operation. † |
+| `src` | `const: @Byte` | Source data used by the operation. † |
 | `srcLen` | `@SizeT` | Length or extent of the data referenced by `src`. † |
 | `finishMode` | `ELzmaFinishMode` | It has meaning only if the decoding reaches output limit (*destLen). LZMA_FINISH_ANY - Decode just destLen bytes. LZMA_FINISH_END - Stream must be finished after (*destLen). |
 | `status` | `@ELzmaStatus` | Output decoding status distinguishing end-marker completion, incomplete stream and need for more input. † |
@@ -3790,7 +3790,7 @@ SRes LzmaDec_DecodeToBuf ( CLzmaDec * p , Byte * dest , SizeT * destLen , const 
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaDec_DecodeToBuf`](../archive.lm2#L5509):**
+**Call shape [`LzmaDec_DecodeToBuf`](../archive.lm2#L5395):**
 
 ```lm2
 archive\lzma_sdk\LzmaDec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
@@ -3808,7 +3808,7 @@ LZMA_FINISH_END - Stream must be finished after (*destLen).
 
 **C implementation:** [LzmaDec.c:1204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1204)
 
-Source: [LzmaDec.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L194) · [LzmaDec.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L205) · [LzmaDec.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L199)
+Source: [LzmaDec.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-194) · [LMX adapter: archive.lm2:5373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5373) · [LzmaDec.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-205) · [LMX adapter: archive.lm2:5373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5373) · [LzmaDec.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-199) · [LMX adapter: archive.lm2:5373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5373)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3824,7 +3824,7 @@ LzmaDec_DecodeToDic
 |---|---|---|
 | `p` | `@CLzmaDec` | LZMA decompression state. † |
 | `dicLimit` | `SizeT` | Exclusive output limit within the decoder dictionary buffer. † |
-| `src` | `@const_Byte` | Source data used by the operation. † |
+| `src` | `const: @Byte` | Source data used by the operation. † |
 | `srcLen` | `@SizeT` | Length or extent of the data referenced by `src`. † |
 | `finishMode` | `ELzmaFinishMode` | It has meaning only if the decoding reaches output limit (dicLimit). LZMA_FINISH_ANY - Decode just dicLimit bytes. LZMA_FINISH_END - Stream must be finished after dicLimit. |
 | `status` | `@ELzmaStatus` | LZMA_STATUS_FINISHED_WITH_MARK LZMA_STATUS_NOT_FINISHED LZMA_STATUS_NEEDS_MORE_INPUT LZMA_STATUS_MAYBE_FINISHED_WITHOUT_MARK |
@@ -3844,7 +3844,7 @@ LZMA_STATUS_MAYBE_FINISHED_WITHOUT_MARK
 SZ_ERROR_DATA - Data error
 SZ_ERROR_FAIL - Some unexpected error: internal error of code, memory corruption or hardware failure
 
-**Call shape [`LzmaDec_DecodeToDic`](../archive.lm2#L5483):**
+**Call shape [`LzmaDec_DecodeToDic`](../archive.lm2#L5368):**
 
 ```lm2
 archive\lzma_sdk\LzmaDec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
@@ -3865,7 +3865,7 @@ LZMA_FINISH_END - Stream must be finished after dicLimit.
 
 **C implementation:** [LzmaDec.c:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-956)
 
-Source: [LzmaDec.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L167) · [LzmaDec.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L188) · [LzmaDec.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L172) · [LzmaDec.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L179)
+Source: [LzmaDec.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-167) · [LMX adapter: archive.lm2:5347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5347) · [LzmaDec.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-188) · [LMX adapter: archive.lm2:5347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5347) · [LzmaDec.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-172) · [LMX adapter: archive.lm2:5347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5347) · [LzmaDec.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-179) · [LMX adapter: archive.lm2:5347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5347)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3886,7 +3886,7 @@ void LzmaDec_Free ( CLzmaDec * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`LzmaDec_Free`](../archive.lm2#L5451):**
+**Call shape [`LzmaDec_Free`](../archive.lm2#L5336):**
 
 ```lm2
 archive\lzma_sdk\LzmaDec_Free(input_p input_alloc)
@@ -3894,7 +3894,7 @@ archive\lzma_sdk\LzmaDec_Free(input_p input_alloc)
 
 **C implementation:** [LzmaDec.c:1256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1256)
 
-Source: [LzmaDec.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L144)
+Source: [LzmaDec.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-144) · [LMX adapter: archive.lm2:5330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5330)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3915,7 +3915,7 @@ void LzmaDec_FreeProbs ( CLzmaDec * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`LzmaDec_FreeProbs`](../archive.lm2#L5457):**
+**Call shape [`LzmaDec_FreeProbs`](../archive.lm2#L5342):**
 
 ```lm2
 archive\lzma_sdk\LzmaDec_FreeProbs(input_p input_alloc)
@@ -3923,7 +3923,7 @@ archive\lzma_sdk\LzmaDec_FreeProbs(input_p input_alloc)
 
 **C implementation:** [LzmaDec.c:1244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1244)
 
-Source: [LzmaDec.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L141)
+Source: [LzmaDec.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-141) · [LMX adapter: archive.lm2:5330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5330)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3943,7 +3943,7 @@ void LzmaDec_Init ( CLzmaDec * p )
 
 **Native result:** `void`.
 
-**Call shape [`LzmaDec_Init`](../archive.lm2#L7053):**
+**Call shape [`LzmaDec_Init`](../archive.lm2#L6984):**
 
 ```lm2
 archive\lzma_sdk\LzmaDec_Init(input_p)
@@ -3951,7 +3951,7 @@ archive\lzma_sdk\LzmaDec_Init(input_p)
 
 **C implementation:** [LzmaDec.c:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-926)
 
-Source: [LzmaDec.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L79)
+Source: [LzmaDec.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-79) · [LMX adapter: archive.lm2:6980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6980)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -3967,9 +3967,9 @@ LzmaDecode
 |---|---|---|
 | `dest` | `@Byte` | Destination storage for the operation result. † |
 | `destLen` | `@SizeT` | Length or extent of the data referenced by `dest`. † |
-| `src` | `@const_Byte` | Source data used by the operation. † |
+| `src` | `const: @Byte` | Source data used by the operation. † |
 | `srcLen` | `@SizeT` | Length or extent of the data referenced by `src`. † |
-| `propData` | `@const_Byte` | Encoded LZMA properties required to decode the source stream. † |
+| `propData` | `const: @Byte` | Encoded LZMA properties required to decode the source stream. † |
 | `propSize` | `uint` | Byte length of the encoded LZMA properties, normally five. † |
 | `finishMode` | `ELzmaFinishMode` | It has meaning only if the decoding reaches output limit (*destLen). LZMA_FINISH_ANY - Decode just destLen bytes. LZMA_FINISH_END - Stream must be finished after (*destLen). |
 | `status` | `@ELzmaStatus` | LZMA_STATUS_FINISHED_WITH_MARK LZMA_STATUS_NOT_FINISHED LZMA_STATUS_MAYBE_FINISHED_WITHOUT_MARK |
@@ -3992,7 +3992,7 @@ SZ_ERROR_UNSUPPORTED - Unsupported properties
 SZ_ERROR_INPUT_EOF - It needs more bytes in input buffer (src).
 SZ_ERROR_FAIL - Some unexpected error: internal error of code, memory corruption or hardware failure
 
-**Call shape [`LzmaDecode`](../archive.lm2#L5233):**
+**Call shape [`LzmaDecode`](../archive.lm2#L5113):**
 
 ```lm2
 archive\lzma_sdk\LzmaDecode(input_dest input_destLen input_src input_srcLen input_propData input_propSize input_finishMode input_status input_alloc)
@@ -4010,7 +4010,7 @@ LZMA_FINISH_END - Stream must be finished after (*destLen).
 
 **C implementation:** [LzmaDec.c:1344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1344)
 
-Source: [LzmaDec.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L211) · [LzmaDec.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L231) · [LzmaDec.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L213) · [LzmaDec.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L220)
+Source: [LzmaDec.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-211) · [LMX adapter: archive.lm2:5085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5085) · [LzmaDec.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-231) · [LMX adapter: archive.lm2:5085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5085) · [LzmaDec.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-213) · [LMX adapter: archive.lm2:5085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5085) · [LzmaDec.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-220) · [LMX adapter: archive.lm2:5085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5085)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4022,7 +4022,7 @@ Source: [LzmaDec.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `props2` | `@const_CLzmaEncProps` | LZMA encoder settings including dictionary size, literal/position context bits, match-finder effort, compression level and threading. † |
+| `props2` | `const: @CLzmaEncProps` | LZMA encoder settings including dictionary size, literal/position context bits, match-finder effort, compression level and threading. † |
 
 **LMX result type:** `UInt32`.
 
@@ -4032,13 +4032,13 @@ UInt32 LzmaEncProps_GetDictSize ( const CLzmaEncProps * props2 )
 
 **Native result:** `UInt32`.
 
-**Call shape [`LzmaEncProps_GetDictSize`](../archive.lm2#L7534):**
+**Call shape [`LzmaEncProps_GetDictSize`](../archive.lm2#L7479):**
 
 ```lm2
 archive\lzma_sdk\LzmaEncProps_GetDictSize(input_props2)
 ```
 
-Source: [LzmaEnc.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L43) · [LzmaEnc.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L39)
+Source: [LzmaEnc.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-43) · [LMX adapter: archive.lm2:7473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7473) · [LzmaEnc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:7473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7473)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4058,13 +4058,13 @@ void LzmaEncProps_Init ( CLzmaEncProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`LzmaEncProps_Init`](../archive.lm2#L7062):**
+**Call shape [`LzmaEncProps_Init`](../archive.lm2#L6994):**
 
 ```lm2
 archive\lzma_sdk\LzmaEncProps_Init(input_p)
 ```
 
-Source: [LzmaEnc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L41) · [LzmaEnc.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L39)
+Source: [LzmaEnc.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:6989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6989) · [LzmaEnc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:6989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6989)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4084,13 +4084,13 @@ void LzmaEncProps_Normalize ( CLzmaEncProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`LzmaEncProps_Normalize`](../archive.lm2#L7067):**
+**Call shape [`LzmaEncProps_Normalize`](../archive.lm2#L7000):**
 
 ```lm2
 archive\lzma_sdk\LzmaEncProps_Normalize(input_p)
 ```
 
-Source: [LzmaEnc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L42) · [LzmaEnc.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L39)
+Source: [LzmaEnc.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-42) · [LMX adapter: archive.lm2:6989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6989) · [LzmaEnc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:6989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6989)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4114,13 +4114,13 @@ CLzmaEncHandle LzmaEnc_Create ( ISzAllocPtr alloc )
 
 **Native result:** `CLzmaEncHandle`.
 
-**Call shape [`LzmaEnc_Create`](../archive.lm2#L4109):**
+**Call shape [`LzmaEnc_Create`](../archive.lm2#L4097):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_Create(input_alloc)
 ```
 
-Source: [LzmaEnc.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L61) · [LzmaEnc.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L63)
+Source: [LzmaEnc.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-61) · [LMX adapter: archive.lm2:4091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4091) · [LzmaEnc.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-63) · [LMX adapter: archive.lm2:4091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4091)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4142,13 +4142,13 @@ void LzmaEnc_Destroy ( CLzmaEncHandle p , ISzAllocPtr alloc , ISzAllocPtr allocB
 
 **Native result:** `void`.
 
-**Call shape [`LzmaEnc_Destroy`](../archive.lm2#L4573):**
+**Call shape [`LzmaEnc_Destroy`](../archive.lm2#L4428):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_Destroy(input_p input_alloc input_allocBig)
 ```
 
-Source: [LzmaEnc.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L64)
+Source: [LzmaEnc.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-64) · [LMX adapter: archive.lm2:4420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4420)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4175,13 +4175,13 @@ SRes LzmaEnc_Encode ( CLzmaEncHandle p , ISeqOutStreamPtr outStream , ISeqInStre
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaEnc_Encode`](../archive.lm2#L4560):**
+**Call shape [`LzmaEnc_Encode`](../archive.lm2#L4415):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_Encode(input_p input_outStream input_inStream input_progress input_alloc input_allocBig)
 ```
 
-Source: [LzmaEnc.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L71)
+Source: [LzmaEnc.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-71) · [LMX adapter: archive.lm2:4400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4400)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4203,13 +4203,13 @@ unsigned LzmaEnc_IsWriteEndMark ( CLzmaEncHandle p )
 
 **Native result:** `unsigned`.
 
-**Call shape [`LzmaEnc_IsWriteEndMark`](../archive.lm2#L3473):**
+**Call shape [`LzmaEnc_IsWriteEndMark`](../archive.lm2#L3451):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_IsWriteEndMark(input_p)
 ```
 
-Source: [LzmaEnc.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L69)
+Source: [LzmaEnc.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-69) · [LMX adapter: archive.lm2:3446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-3446)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4224,7 +4224,7 @@ Source: [LzmaEnc.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | `p` | `CLzmaEncHandle` | LZMA compression encoder state. † |
 | `dest` | `@Byte` | Destination storage for the operation result. † |
 | `destLen` | `@SizeT` | Length or extent of the data referenced by `dest`. † |
-| `src` | `@const_Byte` | Source data used by the operation. † |
+| `src` | `const: @Byte` | Source data used by the operation. † |
 | `srcLen` | `SizeT` | Length or extent of the data referenced by `src`. † |
 | `writeEndMark` | `int` | Requests an LZMA end-of-payload marker in the encoded stream. † |
 | `progress` | `ICompressProgressPtr` | Progress-reporting callback interface for the compression operation. † |
@@ -4239,13 +4239,13 @@ SRes LzmaEnc_MemEncode ( CLzmaEncHandle p , Byte * dest , SizeT * destLen , cons
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaEnc_MemEncode`](../archive.lm2#L4624):**
+**Call shape [`LzmaEnc_MemEncode`](../archive.lm2#L4479):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_MemEncode(input_p input_dest input_destLen input_src input_srcLen input_writeEndMark input_progress input_alloc input_allocBig)
 ```
 
-Source: [LzmaEnc.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L73)
+Source: [LzmaEnc.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-73) · [LMX adapter: archive.lm2:4458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4458)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4266,13 +4266,13 @@ void LzmaEnc_SetDataSize ( CLzmaEncHandle p , UInt64 expectedDataSiize )
 
 **Native result:** `void`.
 
-**Call shape [`LzmaEnc_SetDataSize`](../archive.lm2#L4584):**
+**Call shape [`LzmaEnc_SetDataSize`](../archive.lm2#L4439):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_SetDataSize(input_p input_expectedDataSiize)
 ```
 
-Source: [LzmaEnc.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L67)
+Source: [LzmaEnc.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-67) · [LMX adapter: archive.lm2:4433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4433)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4285,7 +4285,7 @@ Source: [LzmaEnc.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `CLzmaEncHandle` | LZMA compression encoder state. † |
-| `props` | `@const_CLzmaEncProps` | LZMA encoder settings including dictionary size, literal/position context bits, match-finder effort, compression level and threading. † |
+| `props` | `const: @CLzmaEncProps` | LZMA encoder settings including dictionary size, literal/position context bits, match-finder effort, compression level and threading. † |
 
 **LMX result type:** `SRes`.
 
@@ -4295,13 +4295,13 @@ SRes LzmaEnc_SetProps ( CLzmaEncHandle p , const CLzmaEncProps * props )
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaEnc_SetProps`](../archive.lm2#L4636):**
+**Call shape [`LzmaEnc_SetProps`](../archive.lm2#L4492):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_SetProps(input_p input_props)
 ```
 
-Source: [LzmaEnc.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L66) · [LzmaEnc.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L39)
+Source: [LzmaEnc.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-66) · [LMX adapter: archive.lm2:4484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4484) · [LzmaEnc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:4484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4484)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4325,13 +4325,13 @@ SRes LzmaEnc_WriteProperties ( CLzmaEncHandle p , Byte * properties , SizeT * si
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaEnc_WriteProperties`](../archive.lm2#L4598):**
+**Call shape [`LzmaEnc_WriteProperties`](../archive.lm2#L4453):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_WriteProperties(input_p input_properties input_size)
 ```
 
-Source: [LzmaEnc.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L68)
+Source: [LzmaEnc.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-68) · [LMX adapter: archive.lm2:4444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4444)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4345,9 +4345,9 @@ Source: [LzmaEnc.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `dest` | `@Byte` | Destination storage for the operation result. † |
 | `destLen` | `@SizeT` | Length or extent of the data referenced by `dest`. † |
-| `src` | `@const_Byte` | Source data used by the operation. † |
+| `src` | `const: @Byte` | Source data used by the operation. † |
 | `srcLen` | `SizeT` | Length or extent of the data referenced by `src`. † |
-| `props` | `@const_CLzmaEncProps` | LZMA encoder settings including dictionary size, literal/position context bits, match-finder effort, compression level and threading. † |
+| `props` | `const: @CLzmaEncProps` | LZMA encoder settings including dictionary size, literal/position context bits, match-finder effort, compression level and threading. † |
 | `propsEncoded` | `@Byte` | Output buffer receiving the five-byte LZMA property representation. † |
 | `propsSize` | `@SizeT` | Length or extent of the data referenced by `props`. † |
 | `writeEndMark` | `int` | Requests an LZMA end-of-payload marker in the encoded stream. † |
@@ -4363,13 +4363,13 @@ SRes LzmaEncode ( Byte * dest , SizeT * destLen , const Byte * src , SizeT srcLe
 
 **Native result:** `SRes`.
 
-**Call shape [`LzmaEncode`](../archive.lm2#L5151):**
+**Call shape [`LzmaEncode`](../archive.lm2#L5031):**
 
 ```lm2
 archive\lzma_sdk\LzmaEncode(input_dest input_destLen input_src input_srcLen input_props input_propsEncoded input_propsSize input_writeEndMark input_progress input_alloc input_allocBig)
 ```
 
-Source: [LzmaEnc.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L79) · [LzmaEnc.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaEnc.h#L39)
+Source: [LzmaEnc.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-79) · [LMX adapter: archive.lm2:5005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5005) · [LzmaEnc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaEnc.h&lang=en#line-39) · [LMX adapter: archive.lm2:5005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5005)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4384,7 +4384,7 @@ LzmaProps_Decode - decodes properties
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CLzmaProps` | Output LZMA properties record receiving lc/lp/pb context settings and dictionary size. † |
-| `data` | `@const_Byte` | Input encoded LZMA property bytes to parse. † |
+| `data` | `const: @Byte` | Input encoded LZMA property bytes to parse. † |
 | `size` | `uint` | Number of input bytes available for the five-byte LZMA properties. † |
 
 **LMX result type:** `SRes`.
@@ -4396,7 +4396,7 @@ SRes LzmaProps_Decode ( CLzmaProps * p , const Byte * data , unsigned size )
 **Result:** SZ_OK
 SZ_ERROR_UNSUPPORTED - Unsupported properties
 
-**Call shape [`LzmaProps_Decode`](../archive.lm2#L5552):**
+**Call shape [`LzmaProps_Decode`](../archive.lm2#L5438):**
 
 ```lm2
 archive\lzma_sdk\LzmaProps_Decode(input_p input_data input_size)
@@ -4404,7 +4404,7 @@ archive\lzma_sdk\LzmaProps_Decode(input_p input_data input_size)
 
 **C implementation:** [LzmaDec.c:1262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1262)
 
-Source: [LzmaDec.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L37) · [LzmaDec.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L43) · [LzmaDec.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaDec.h#L35)
+Source: [LzmaDec.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-37) · [LMX adapter: archive.lm2:5427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5427) · [LzmaDec.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-43) · [LMX adapter: archive.lm2:5427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5427) · [LzmaDec.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=en#line-35) · [LMX adapter: archive.lm2:5427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5427)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4420,9 +4420,9 @@ LzmaUncompress -------------- In: dest - output data buffer destLen - output dat
 |---|---|---|
 | `dest` | `@uchar` | output data buffer |
 | `destLen` | `@size_t` | output data buffer size |
-| `src` | `const_uchar_ptr` | input data |
+| `src` | `const: @uchar` | input data |
 | `srcLen` | `@SizeT` | input data size |
-| `props` | `const_uchar_ptr` | Five encoded LZMA property bytes specifying lc/lp/pb and dictionary size. † |
+| `props` | `const: @uchar` | Five encoded LZMA property bytes specifying lc/lp/pb and dictionary size. † |
 | `propsSize` | `size_t` | Length or extent of the data referenced by `props`. † |
 
 **LMX result type:** `Z7_STDAPI`.
@@ -4437,13 +4437,13 @@ SZ_ERROR_MEM         - Memory allocation arror
 SZ_ERROR_UNSUPPORTED - Unsupported properties
 SZ_ERROR_INPUT_EOF   - it needs more bytes in input buffer (src)
 
-**Call shape [`LzmaUncompress`](../archive.lm2#L6589):**
+**Call shape [`LzmaUncompress`](../archive.lm2#L6508):**
 
 ```lm2
 archive\lzma_sdk\LzmaUncompress(input_dest input_destLen input_src input_srcLen input_props input_propsSize)
 ```
 
-Source: [LzmaLib.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L114) · [LzmaLib.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L133) · [LzmaLib.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L118) · [LzmaLib.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L119) · [LzmaLib.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L120) · [LzmaLib.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L121)
+Source: [LzmaLib.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-114) · [LMX adapter: archive.lm2:6489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6489) · [LzmaLib.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-133) · [LMX adapter: archive.lm2:6489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6489) · [LzmaLib.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-118) · [LMX adapter: archive.lm2:6489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6489) · [LzmaLib.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-119) · [LMX adapter: archive.lm2:6489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6489) · [LzmaLib.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-120) · [LMX adapter: archive.lm2:6489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6489) · [LzmaLib.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=en#line-121) · [LMX adapter: archive.lm2:6489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6489)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4466,13 +4466,13 @@ WRes ManualResetEvent_Create ( CManualResetEvent * p , int signaled )
 
 **Native result:** `WRes`.
 
-**Call shape [`ManualResetEvent_Create`](../archive.lm2#L5564):**
+**Call shape [`ManualResetEvent_Create`](../archive.lm2#L5450):**
 
 ```lm2
 archive\lzma_sdk\ManualResetEvent_Create(input_p input_signaled)
 ```
 
-Source: [Threads.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L171)
+Source: [Threads.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-171) · [LMX adapter: archive.lm2:5443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5443)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4494,13 +4494,13 @@ WRes ManualResetEvent_CreateNotSignaled ( CManualResetEvent * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`ManualResetEvent_CreateNotSignaled`](../archive.lm2#L7077):**
+**Call shape [`ManualResetEvent_CreateNotSignaled`](../archive.lm2#L7010):**
 
 ```lm2
 archive\lzma_sdk\ManualResetEvent_CreateNotSignaled(input_p)
 ```
 
-Source: [Threads.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L172)
+Source: [Threads.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-172) · [LMX adapter: archive.lm2:7005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7005)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4522,13 +4522,13 @@ void MatchFinderMt_Construct ( CMatchFinderMt * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinderMt_Construct`](../archive.lm2#L7143):**
+**Call shape [`MatchFinderMt_Construct`](../archive.lm2#L7076):**
 
 ```lm2
 archive\lzma_sdk\MatchFinderMt_Construct(input_p)
 ```
 
-Source: [LzFindMt.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFindMt.h#L100) · [LzFindMt.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFindMt.h#L101)
+Source: [LzFindMt.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-100) · [LMX adapter: archive.lm2:7071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7071) · [LzFindMt.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-101) · [LMX adapter: archive.lm2:7071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7071)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4555,13 +4555,13 @@ SRes MatchFinderMt_Create ( CMatchFinderMt * p , UInt32 historySize , UInt32 kee
 
 **Native result:** `SRes`.
 
-**Call shape [`MatchFinderMt_Create`](../archive.lm2#L5595):**
+**Call shape [`MatchFinderMt_Create`](../archive.lm2#L5482):**
 
 ```lm2
 archive\lzma_sdk\MatchFinderMt_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
 ```
 
-Source: [LzFindMt.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFindMt.h#L104)
+Source: [LzFindMt.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-104) · [LMX adapter: archive.lm2:5466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5466)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4582,13 +4582,13 @@ void MatchFinderMt_CreateVTable ( CMatchFinderMt * p , IMatchFinder2 * vTable )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinderMt_CreateVTable`](../archive.lm2#L5606):**
+**Call shape [`MatchFinderMt_CreateVTable`](../archive.lm2#L5494):**
 
 ```lm2
 archive\lzma_sdk\MatchFinderMt_CreateVTable(input_p input_vTable)
 ```
 
-Source: [LzFindMt.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFindMt.h#L106)
+Source: [LzFindMt.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-106) · [LMX adapter: archive.lm2:5487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5487)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4609,13 +4609,13 @@ void MatchFinderMt_Destruct ( CMatchFinderMt * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinderMt_Destruct`](../archive.lm2#L5575):**
+**Call shape [`MatchFinderMt_Destruct`](../archive.lm2#L5461):**
 
 ```lm2
 archive\lzma_sdk\MatchFinderMt_Destruct(input_p input_alloc)
 ```
 
-Source: [LzFindMt.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFindMt.h#L102)
+Source: [LzFindMt.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-102) · [LMX adapter: archive.lm2:5455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5455)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4639,13 +4639,13 @@ SRes MatchFinderMt_InitMt ( CMatchFinderMt * p )
 
 **Native result:** `SRes`.
 
-**Call shape [`MatchFinderMt_InitMt`](../archive.lm2#L7134):**
+**Call shape [`MatchFinderMt_InitMt`](../archive.lm2#L7067):**
 
 ```lm2
 archive\lzma_sdk\MatchFinderMt_InitMt(input_p)
 ```
 
-Source: [LzFindMt.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFindMt.h#L108) · [LzFindMt.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFindMt.h#L109)
+Source: [LzFindMt.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-108) · [LMX adapter: archive.lm2:7061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7061) · [LzFindMt.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-109) · [LMX adapter: archive.lm2:7061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7061)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4665,13 +4665,13 @@ void MatchFinderMt_ReleaseStream ( CMatchFinderMt * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinderMt_ReleaseStream`](../archive.lm2#L7148):**
+**Call shape [`MatchFinderMt_ReleaseStream`](../archive.lm2#L7081):**
 
 ```lm2
 archive\lzma_sdk\MatchFinderMt_ReleaseStream(input_p)
 ```
 
-Source: [LzFindMt.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFindMt.h#L110)
+Source: [LzFindMt.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFindMt.h&lang=en#line-110) · [LMX adapter: archive.lm2:7071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7071)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4691,13 +4691,13 @@ void MatchFinder_Construct ( CMatchFinder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_Construct`](../archive.lm2#L7097):**
+**Call shape [`MatchFinder_Construct`](../archive.lm2#L7030):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Construct(input_p)
 ```
 
-Source: [LzFind.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L72)
+Source: [LzFind.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-72) · [LMX adapter: archive.lm2:7026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7026)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4724,13 +4724,13 @@ int MatchFinder_Create ( CMatchFinder * p , UInt32 historySize , UInt32 keepAddB
 
 **Native result:** `int`.
 
-**Call shape [`MatchFinder_Create`](../archive.lm2#L5654):**
+**Call shape [`MatchFinder_Create`](../archive.lm2#L5543):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
 ```
 
-Source: [LzFind.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L99)
+Source: [LzFind.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-99) · [LMX adapter: archive.lm2:5527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5527)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4751,13 +4751,13 @@ void MatchFinder_CreateVTable ( CMatchFinder * p , IMatchFinder2 * vTable )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_CreateVTable`](../archive.lm2#L5665):**
+**Call shape [`MatchFinder_CreateVTable`](../archive.lm2#L5555):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_CreateVTable(input_p input_vTable)
 ```
 
-Source: [LzFind.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L142)
+Source: [LzFind.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-142) · [LMX adapter: archive.lm2:5548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5548)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4778,13 +4778,13 @@ void MatchFinder_Free ( CMatchFinder * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_Free`](../archive.lm2#L5617):**
+**Call shape [`MatchFinder_Free`](../archive.lm2#L5505):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Free(input_p input_alloc)
 ```
 
-Source: [LzFind.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L102)
+Source: [LzFind.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-102) · [LMX adapter: archive.lm2:5499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5499)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4806,13 +4806,13 @@ void MatchFinder_Init ( void * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_Init`](../archive.lm2#L6828):**
+**Call shape [`MatchFinder_Init`](../archive.lm2#L6747):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Init(input_p)
 ```
 
-Source: [LzFind.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L147) · [LzFind.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L148)
+Source: [LzFind.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-147) · [LMX adapter: archive.lm2:6742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6742) · [LzFind.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-148) · [LMX adapter: archive.lm2:6742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6742)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4832,13 +4832,13 @@ void MatchFinder_Init_4 ( CMatchFinder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_Init_4`](../archive.lm2#L7102):**
+**Call shape [`MatchFinder_Init_4`](../archive.lm2#L7035):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Init_4(input_p)
 ```
 
-Source: [LzFind.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L146)
+Source: [LzFind.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-146) · [LMX adapter: archive.lm2:7026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7026)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4858,13 +4858,13 @@ void MatchFinder_Init_HighHash ( CMatchFinder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_Init_HighHash`](../archive.lm2#L7107):**
+**Call shape [`MatchFinder_Init_HighHash`](../archive.lm2#L7040):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Init_HighHash(input_p)
 ```
 
-Source: [LzFind.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L145)
+Source: [LzFind.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-145) · [LMX adapter: archive.lm2:7026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7026)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4884,13 +4884,13 @@ void MatchFinder_Init_LowHash ( CMatchFinder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_Init_LowHash`](../archive.lm2#L7112):**
+**Call shape [`MatchFinder_Init_LowHash`](../archive.lm2#L7045):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Init_LowHash(input_p)
 ```
 
-Source: [LzFind.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L144)
+Source: [LzFind.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-144) · [LMX adapter: archive.lm2:7026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7026)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4912,13 +4912,13 @@ void MatchFinder_MoveBlock ( CMatchFinder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_MoveBlock`](../archive.lm2#L7118):**
+**Call shape [`MatchFinder_MoveBlock`](../archive.lm2#L7051):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_MoveBlock(input_p)
 ```
 
-Source: [LzFind.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L68) · [LzFind.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L69)
+Source: [LzFind.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-68) · [LMX adapter: archive.lm2:7026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7026) · [LzFind.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-69) · [LMX adapter: archive.lm2:7026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7026)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4942,13 +4942,13 @@ int MatchFinder_NeedMove ( CMatchFinder * p )
 
 **Native result:** `int`.
 
-**Call shape [`MatchFinder_NeedMove`](../archive.lm2#L7089):**
+**Call shape [`MatchFinder_NeedMove`](../archive.lm2#L7022):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_NeedMove(input_p)
 ```
 
-Source: [LzFind.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L60) · [LzFind.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L67)
+Source: [LzFind.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-60) · [LMX adapter: archive.lm2:7015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7015) · [LzFind.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-67) · [LMX adapter: archive.lm2:7015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7015)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4970,13 +4970,13 @@ void MatchFinder_Normalize3 ( UInt32 subValue , CLzRef * items , size_t numItems
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_Normalize3`](../archive.lm2#L4913):**
+**Call shape [`MatchFinder_Normalize3`](../archive.lm2#L4775):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Normalize3(input_subValue input_items input_numItems)
 ```
 
-Source: [LzFind.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L103)
+Source: [LzFind.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-103) · [LMX adapter: archive.lm2:4767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4767)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -4996,13 +4996,13 @@ void MatchFinder_ReadIfRequired ( CMatchFinder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MatchFinder_ReadIfRequired`](../archive.lm2#L7123):**
+**Call shape [`MatchFinder_ReadIfRequired`](../archive.lm2#L7056):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_ReadIfRequired(input_p)
 ```
 
-Source: [LzFind.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzFind.h#L70)
+Source: [LzFind.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-70) · [LMX adapter: archive.lm2:7026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7026)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5024,13 +5024,13 @@ void * MidAlloc ( size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`MidAlloc`](../archive.lm2#L7608):**
+**Call shape [`MidAlloc`](../archive.lm2#L7557):**
 
 ```lm2
 archive\lzma_sdk\MidAlloc(input_size)
 ```
 
-Source: [Alloc.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L32)
+Source: [Alloc.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-32) · [LMX adapter: archive.lm2:7547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7547)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5050,13 +5050,13 @@ void MidFree ( void * address )
 
 **Native result:** `void`.
 
-**Call shape [`MidFree`](../archive.lm2#L6814):**
+**Call shape [`MidFree`](../archive.lm2#L6733):**
 
 ```lm2
 archive\lzma_sdk\MidFree(input_address)
 ```
 
-Source: [Alloc.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L33)
+Source: [Alloc.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-33) · [LMX adapter: archive.lm2:6724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6724)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5078,13 +5078,13 @@ SRes MtCoder_Code ( CMtCoder * p )
 
 **Native result:** `SRes`.
 
-**Call shape [`MtCoder_Code`](../archive.lm2#L7158):**
+**Call shape [`MtCoder_Code`](../archive.lm2#L7091):**
 
 ```lm2
 archive\lzma_sdk\MtCoder_Code(input_p)
 ```
 
-Source: [MtCoder.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtCoder.h#L136)
+Source: [MtCoder.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=en#line-136) · [LMX adapter: archive.lm2:7086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7086)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5104,13 +5104,13 @@ void MtCoder_Construct ( CMtCoder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MtCoder_Construct`](../archive.lm2#L7166):**
+**Call shape [`MtCoder_Construct`](../archive.lm2#L7099):**
 
 ```lm2
 archive\lzma_sdk\MtCoder_Construct(input_p)
 ```
 
-Source: [MtCoder.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtCoder.h#L134)
+Source: [MtCoder.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=en#line-134) · [LMX adapter: archive.lm2:7095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7095)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5130,13 +5130,13 @@ void MtCoder_Destruct ( CMtCoder * p )
 
 **Native result:** `void`.
 
-**Call shape [`MtCoder_Destruct`](../archive.lm2#L7171):**
+**Call shape [`MtCoder_Destruct`](../archive.lm2#L7104):**
 
 ```lm2
 archive\lzma_sdk\MtCoder_Destruct(input_p)
 ```
 
-Source: [MtCoder.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtCoder.h#L135)
+Source: [MtCoder.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=en#line-135) · [LMX adapter: archive.lm2:7095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7095)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5156,13 +5156,13 @@ void MtDecThread_FreeInBufs ( CMtDecThread * t )
 
 **Native result:** `void`.
 
-**Call shape [`MtDecThread_FreeInBufs`](../archive.lm2#L7223):**
+**Call shape [`MtDecThread_FreeInBufs`](../archive.lm2#L7157):**
 
 ```lm2
 archive\lzma_sdk\MtDecThread_FreeInBufs(input_t)
 ```
 
-Source: [MtDec.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L56) · [MtDec.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L54)
+Source: [MtDec.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-56) · [LMX adapter: archive.lm2:7152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7152) · [MtDec.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-54) · [LMX adapter: archive.lm2:7152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7152)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5186,13 +5186,13 @@ SRes MtDec_Code ( CMtDec * p )
 
 **Native result:** `SRes`.
 
-**Call shape [`MtDec_Code`](../archive.lm2#L7183):**
+**Call shape [`MtDec_Code`](../archive.lm2#L7116):**
 
 ```lm2
 archive\lzma_sdk\MtDec_Code(input_p)
 ```
 
-Source: [MtDec.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L186) · [MtDec.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L192)
+Source: [MtDec.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-186) · [LMX adapter: archive.lm2:7109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7109) · [MtDec.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-192) · [LMX adapter: archive.lm2:7109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7109)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5212,13 +5212,13 @@ void MtDec_Construct ( CMtDec * p )
 
 **Native result:** `void`.
 
-**Call shape [`MtDec_Construct`](../archive.lm2#L7209):**
+**Call shape [`MtDec_Construct`](../archive.lm2#L7142):**
 
 ```lm2
 archive\lzma_sdk\MtDec_Construct(input_p)
 ```
 
-Source: [MtDec.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L183)
+Source: [MtDec.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-183) · [LMX adapter: archive.lm2:7138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7138)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5238,13 +5238,13 @@ void MtDec_Destruct ( CMtDec * p )
 
 **Native result:** `void`.
 
-**Call shape [`MtDec_Destruct`](../archive.lm2#L7214):**
+**Call shape [`MtDec_Destruct`](../archive.lm2#L7147):**
 
 ```lm2
 archive\lzma_sdk\MtDec_Destruct(input_p)
 ```
 
-Source: [MtDec.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L184)
+Source: [MtDec.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-184) · [LMX adapter: archive.lm2:7138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7138)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5266,13 +5266,13 @@ Byte * MtDec_GetCrossBuff ( CMtDec * p )
 
 **Native result:** `Byte *`.
 
-**Call shape [`MtDec_GetCrossBuff`](../archive.lm2#L7201):**
+**Call shape [`MtDec_GetCrossBuff`](../archive.lm2#L7134):**
 
 ```lm2
 archive\lzma_sdk\MtDec_GetCrossBuff(input_p)
 ```
 
-Source: [MtDec.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L193)
+Source: [MtDec.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-193) · [LMX adapter: archive.lm2:7129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7129)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5294,13 +5294,13 @@ int MtDec_PrepareRead ( CMtDec * p )
 
 **Native result:** `int`.
 
-**Call shape [`MtDec_PrepareRead`](../archive.lm2#L7192):**
+**Call shape [`MtDec_PrepareRead`](../archive.lm2#L7125):**
 
 ```lm2
 archive\lzma_sdk\MtDec_PrepareRead(input_p)
 ```
 
-Source: [MtDec.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L195)
+Source: [MtDec.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-195) · [LMX adapter: archive.lm2:7120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7120)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5315,7 +5315,7 @@ Source: [MtDec.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | `p` | `@CMtDec` | Multithreaded compression/decompression worker state. † |
 | `inLim` | `@size_t` | Byte length associated with the input span returned by the multithread decoder reader. † |
 
-**LMX result type:** `@const_Byte`.
+**LMX result type:** `const: @Byte`.
 
 ```c
 const Byte * MtDec_Read ( CMtDec * p , size_t * inLim )
@@ -5323,13 +5323,13 @@ const Byte * MtDec_Read ( CMtDec * p , size_t * inLim )
 
 **Native result:** `const Byte *`.
 
-**Call shape [`MtDec_Read`](../archive.lm2#L5695):**
+**Call shape [`MtDec_Read`](../archive.lm2#L5587):**
 
 ```lm2
 archive\lzma_sdk\MtDec_Read(input_p input_inLim)
 ```
 
-Source: [MtDec.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L196)
+Source: [MtDec.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-196) · [LMX adapter: archive.lm2:5580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5580)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5349,13 +5349,13 @@ void MtProgressThunk_CreateVTable ( CMtProgressThunk * p )
 
 **Native result:** `void`.
 
-**Call shape [`MtProgressThunk_CreateVTable`](../archive.lm2#L7247):**
+**Call shape [`MtProgressThunk_CreateVTable`](../archive.lm2#L7184):**
 
 ```lm2
 archive\lzma_sdk\MtProgressThunk_CreateVTable(input_p)
 ```
 
-Source: [MtCoder.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtCoder.h#L38) · [MtCoder.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtCoder.h#L36)
+Source: [MtCoder.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=en#line-38) · [LMX adapter: archive.lm2:7179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7179) · [MtCoder.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtCoder.h&lang=en#line-36) · [LMX adapter: archive.lm2:7179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7179)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5377,7 +5377,7 @@ SRes MtProgress_GetError ( CMtProgress * p )
 
 **Native result:** `SRes`.
 
-**Call shape [`MtProgress_GetError`](../archive.lm2#L7233):**
+**Call shape [`MtProgress_GetError`](../archive.lm2#L7168):**
 
 ```lm2
 archive\lzma_sdk\MtProgress_GetError(input_p)
@@ -5398,7 +5398,7 @@ ReadMtProgressGetError:
 
 Calling `run` yields a `SRes` value that another method of the same input type can receive.
 
-Source: [MtDec.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L36) · [MtDec.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L31)
+Source: [MtDec.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-36) · [LMX adapter: archive.lm2:7162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7162) · [MtDec.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-31) · [LMX adapter: archive.lm2:7162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7162)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5419,13 +5419,13 @@ void MtProgress_Init ( CMtProgress * p , ICompressProgressPtr progress )
 
 **Native result:** `void`.
 
-**Call shape [`MtProgress_Init`](../archive.lm2#L5706):**
+**Call shape [`MtProgress_Init`](../archive.lm2#L5599):**
 
 ```lm2
 archive\lzma_sdk\MtProgress_Init(input_p input_progress)
 ```
 
-Source: [MtDec.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L33) · [MtDec.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L31)
+Source: [MtDec.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-33) · [LMX adapter: archive.lm2:5592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5592) · [MtDec.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-31) · [LMX adapter: archive.lm2:5592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5592)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5449,13 +5449,13 @@ SRes MtProgress_ProgressAdd ( CMtProgress * p , UInt64 inSize , UInt64 outSize )
 
 **Native result:** `SRes`.
 
-**Call shape [`MtProgress_ProgressAdd`](../archive.lm2#L5731):**
+**Call shape [`MtProgress_ProgressAdd`](../archive.lm2#L5626):**
 
 ```lm2
 archive\lzma_sdk\MtProgress_ProgressAdd(input_p input_inSize input_outSize)
 ```
 
-Source: [MtDec.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L35) · [MtDec.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L31)
+Source: [MtDec.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-35) · [LMX adapter: archive.lm2:5616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5616) · [MtDec.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-31) · [LMX adapter: archive.lm2:5616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5616)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5477,13 +5477,13 @@ SRes MtProgress_Progress_ST ( CMtProgress * p )
 
 **Native result:** `SRes`.
 
-**Call shape [`MtProgress_Progress_ST`](../archive.lm2#L7238):**
+**Call shape [`MtProgress_Progress_ST`](../archive.lm2#L7174):**
 
 ```lm2
 archive\lzma_sdk\MtProgress_Progress_ST(input_p)
 ```
 
-Source: [MtDec.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L34) · [MtDec.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L31)
+Source: [MtDec.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-34) · [LMX adapter: archive.lm2:7162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7162) · [MtDec.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-31) · [LMX adapter: archive.lm2:7162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7162)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5504,13 +5504,13 @@ void MtProgress_SetError ( CMtProgress * p , SRes res )
 
 **Native result:** `void`.
 
-**Call shape [`MtProgress_SetError`](../archive.lm2#L5717):**
+**Call shape [`MtProgress_SetError`](../archive.lm2#L5611):**
 
 ```lm2
 archive\lzma_sdk\MtProgress_SetError(input_p input_res)
 ```
 
-Source: [MtDec.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L37) · [MtDec.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/MtDec.h#L31)
+Source: [MtDec.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-37) · [LMX adapter: archive.lm2:5604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5604) · [MtDec.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=en#line-31) · [LMX adapter: archive.lm2:5604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5604)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5534,13 +5534,13 @@ EXTERN_C_BEGIN void * MyAlloc ( size_t size )
 
 **Native result:** `EXTERN_C_BEGIN void *`.
 
-**Call shape [`MyAlloc`](../archive.lm2#L7626):**
+**Call shape [`MyAlloc`](../archive.lm2#L7575):**
 
 ```lm2
 archive\lzma_sdk\MyAlloc(input_size)
 ```
 
-Source: [Alloc.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L11) · [Alloc.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L21)
+Source: [Alloc.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-11) · [LMX adapter: archive.lm2:7566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7566) · [Alloc.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-21) · [LMX adapter: archive.lm2:7566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7566)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5560,13 +5560,13 @@ void MyFree ( void * address )
 
 **Native result:** `void`.
 
-**Call shape [`MyFree`](../archive.lm2#L6819):**
+**Call shape [`MyFree`](../archive.lm2#L6738):**
 
 ```lm2
 archive\lzma_sdk\MyFree(input_address)
 ```
 
-Source: [Alloc.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L22)
+Source: [Alloc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-22) · [LMX adapter: archive.lm2:6724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6724)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5589,13 +5589,13 @@ void * MyRealloc ( void * address , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`MyRealloc`](../archive.lm2#L6454):**
+**Call shape [`MyRealloc`](../archive.lm2#L6370):**
 
 ```lm2
 archive\lzma_sdk\MyRealloc(input_address input_size)
 ```
 
-Source: [Alloc.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L23)
+Source: [Alloc.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-23) · [LMX adapter: archive.lm2:6363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6363)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5617,13 +5617,13 @@ EXTERN_C_BEGIN void My_SetDefaultDllDirectories ( void )
 
 **Native result:** `EXTERN_C_BEGIN void`.
 
-**Call shape [`My_SetDefaultDllDirectories`](../archive.lm2#L6750):**
+**Call shape [`My_SetDefaultDllDirectories`](../archive.lm2#L6669):**
 
 ```lm2
 archive\lzma_sdk\My_SetDefaultDllDirectories()
 ```
 
-Source: [DllSecur.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/DllSecur.h#L1) · [DllSecur.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/DllSecur.h#L13)
+Source: [DllSecur.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDllSecur.h&lang=en#line-1) · [LMX adapter: archive.lm2:6657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6657) · [DllSecur.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDllSecur.h&lang=en#line-13) · [LMX adapter: archive.lm2:6657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6657)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5636,7 +5636,7 @@ Source: [DllSecur.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CSzFile` | File handle used by the compression SDK. † |
-| `name` | `const_char_ptr` | Filesystem path opened for input or output; the W variant takes a wide-character path. † |
+| `name` | `const: @char` | Filesystem path opened for input or output; the W variant takes a wide-character path. † |
 
 **LMX result type:** `WRes`.
 
@@ -5646,7 +5646,7 @@ WRes OutFile_Open ( CSzFile * p , const char * name )
 
 **Native result:** `WRes`.
 
-**Call shape [`OutFile_Open`](../archive.lm2#L5914):**
+**Call shape [`OutFile_Open`](../archive.lm2#L5810):**
 
 ```lm2
 archive\lzma_sdk\OutFile_Open(input_p input_name)
@@ -5654,7 +5654,7 @@ archive\lzma_sdk\OutFile_Open(input_p input_name)
 
 **C implementation:** [7zFile.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-88)
 
-Source: [7zFile.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L40)
+Source: [7zFile.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-40) · [LMX adapter: archive.lm2:5797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5797)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5667,7 +5667,7 @@ Source: [7zFile.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CSzFile` | File handle used by the compression SDK. † |
-| `name` | `@const_WCHAR` | Filesystem path opened for input or output; the W variant takes a wide-character path. † |
+| `name` | `const: @WCHAR` | Filesystem path opened for input or output; the W variant takes a wide-character path. † |
 
 **LMX result type:** `WRes`.
 
@@ -5677,7 +5677,7 @@ WRes OutFile_OpenW ( CSzFile * p , const WCHAR * name )
 
 **Native result:** `WRes`.
 
-**Call shape [`OutFile_OpenW`](../archive.lm2#L5988):**
+**Call shape [`OutFile_OpenW`](../archive.lm2#L5884):**
 
 ```lm2
 archive\lzma_sdk\OutFile_OpenW(input_p input_name)
@@ -5685,7 +5685,7 @@ archive\lzma_sdk\OutFile_OpenW(input_p input_name)
 
 **C implementation:** [7zFile.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-112)
 
-Source: [7zFile.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zFile.h#L44)
+Source: [7zFile.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.h&lang=en#line-44) · [LMX adapter: archive.lm2:5871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5871)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5709,7 +5709,7 @@ BoolInt Ppmd7_Alloc ( CPpmd7 * p , UInt32 size , ISzAllocPtr alloc )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`Ppmd7_Alloc`](../archive.lm2#L5756):**
+**Call shape [`Ppmd7_Alloc`](../archive.lm2#L5651):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_Alloc(input_p input_size input_alloc)
@@ -5717,7 +5717,7 @@ archive\lzma_sdk\Ppmd7_Alloc(input_p input_size input_alloc)
 
 **C implementation:** [Ppmd7.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-92)
 
-Source: [Ppmd7.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L107)
+Source: [Ppmd7.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-107) · [LMX adapter: archive.lm2:5642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5642)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5737,7 +5737,7 @@ void Ppmd7_Construct ( CPpmd7 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7_Construct`](../archive.lm2#L7271):**
+**Call shape [`Ppmd7_Construct`](../archive.lm2#L7208):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_Construct(input_p)
@@ -5745,7 +5745,7 @@ archive\lzma_sdk\Ppmd7_Construct(input_p)
 
 **C implementation:** [Ppmd7.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-52)
 
-Source: [Ppmd7.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L106)
+Source: [Ppmd7.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-106) · [LMX adapter: archive.lm2:7204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7204)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5766,7 +5766,7 @@ void Ppmd7_Free ( CPpmd7 * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7_Free`](../archive.lm2#L5742):**
+**Call shape [`Ppmd7_Free`](../archive.lm2#L5637):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_Free(input_p input_alloc)
@@ -5774,7 +5774,7 @@ archive\lzma_sdk\Ppmd7_Free(input_p input_alloc)
 
 **C implementation:** [Ppmd7.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-84)
 
-Source: [Ppmd7.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L108)
+Source: [Ppmd7.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-108) · [LMX adapter: archive.lm2:5631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5631)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5795,7 +5795,7 @@ void Ppmd7_Init ( CPpmd7 * p , unsigned maxOrder )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7_Init`](../archive.lm2#L5781):**
+**Call shape [`Ppmd7_Init`](../archive.lm2#L5676):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_Init(input_p input_maxOrder)
@@ -5803,7 +5803,7 @@ archive\lzma_sdk\Ppmd7_Init(input_p input_maxOrder)
 
 **C implementation:** [Ppmd7.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-431)
 
-Source: [Ppmd7.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L109)
+Source: [Ppmd7.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-109) · [LMX adapter: archive.lm2:5670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5670)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5827,7 +5827,7 @@ CPpmd_See * Ppmd7_MakeEscFreq ( CPpmd7 * p , unsigned numMasked , UInt32 * scale
 
 **Native result:** `CPpmd_See *`.
 
-**Call shape [`Ppmd7_MakeEscFreq`](../archive.lm2#L5795):**
+**Call shape [`Ppmd7_MakeEscFreq`](../archive.lm2#L5691):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_MakeEscFreq(input_p input_numMasked input_scale)
@@ -5835,7 +5835,7 @@ archive\lzma_sdk\Ppmd7_MakeEscFreq(input_p input_numMasked input_scale)
 
 **C implementation:** [Ppmd7.c:930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-930)
 
-Source: [Ppmd7.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L135)
+Source: [Ppmd7.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-135) · [LMX adapter: archive.lm2:5681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5681)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5855,7 +5855,7 @@ void Ppmd7_Update1 ( CPpmd7 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7_Update1`](../archive.lm2#L7276):**
+**Call shape [`Ppmd7_Update1`](../archive.lm2#L7213):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_Update1(input_p)
@@ -5863,7 +5863,7 @@ archive\lzma_sdk\Ppmd7_Update1(input_p)
 
 **C implementation:** [Ppmd7.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-970)
 
-Source: [Ppmd7.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L119)
+Source: [Ppmd7.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-119) · [LMX adapter: archive.lm2:7204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7204)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5883,7 +5883,7 @@ void Ppmd7_Update1_0 ( CPpmd7 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7_Update1_0`](../archive.lm2#L7281):**
+**Call shape [`Ppmd7_Update1_0`](../archive.lm2#L7218):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_Update1_0(input_p)
@@ -5891,7 +5891,7 @@ archive\lzma_sdk\Ppmd7_Update1_0(input_p)
 
 **C implementation:** [Ppmd7.c:988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-988)
 
-Source: [Ppmd7.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L120)
+Source: [Ppmd7.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-120) · [LMX adapter: archive.lm2:7204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7204)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5913,7 +5913,7 @@ void Ppmd7_Update2 ( CPpmd7 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7_Update2`](../archive.lm2#L7288):**
+**Call shape [`Ppmd7_Update2`](../archive.lm2#L7225):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_Update2(input_p)
@@ -5921,7 +5921,7 @@ archive\lzma_sdk\Ppmd7_Update2(input_p)
 
 **C implementation:** [Ppmd7.c:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-1016)
 
-Source: [Ppmd7.c:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.c#L1005) · [Ppmd7.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L121)
+Source: [Ppmd7.c:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.c&lang=en#line-1005) · [Ppmd7.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-121) · [LMX adapter: archive.lm2:7204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7204)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5943,13 +5943,13 @@ int Ppmd7a_DecodeSymbol ( CPpmd7 * p )
 
 **Native result:** `int`.
 
-**Call shape [`Ppmd7a_DecodeSymbol`](../archive.lm2#L7257):**
+**Call shape [`Ppmd7a_DecodeSymbol`](../archive.lm2#L7194):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7a_DecodeSymbol(input_p)
 ```
 
-Source: [Ppmd7.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L163)
+Source: [Ppmd7.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-163) · [LMX adapter: archive.lm2:7189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7189)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -5973,13 +5973,13 @@ BoolInt Ppmd7a_RangeDec_Init ( CPpmd7_RangeDec * p )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`Ppmd7a_RangeDec_Init`](../archive.lm2#L7309):**
+**Call shape [`Ppmd7a_RangeDec_Init`](../archive.lm2#L7247):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7a_RangeDec_Init(input_p)
 ```
 
-Source: [Ppmd7.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L160) · [Ppmd7.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L161) · [Ppmd7.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L59)
+Source: [Ppmd7.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-160) · [LMX adapter: archive.lm2:7240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7240) · [Ppmd7.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-161) · [LMX adapter: archive.lm2:7240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7240) · [Ppmd7.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-59) · [LMX adapter: archive.lm2:7240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7240)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6003,7 +6003,7 @@ int Ppmd7z_DecodeSymbol ( CPpmd7 * p )
 
 **Native result:** `int`.
 
-**Call shape [`Ppmd7z_DecodeSymbol`](../archive.lm2#L7263):**
+**Call shape [`Ppmd7z_DecodeSymbol`](../archive.lm2#L7200):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7z_DecodeSymbol(input_p)
@@ -6011,7 +6011,7 @@ archive\lzma_sdk\Ppmd7z_DecodeSymbol(input_p)
 
 **C implementation:** [Ppmd7Dec.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=en#line-64)
 
-Source: [Ppmd7Dec.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7Dec.c#L62) · [Ppmd7.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L168)
+Source: [Ppmd7Dec.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=en#line-62) · [Ppmd7.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-168) · [LMX adapter: archive.lm2:7189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7189)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6026,8 +6026,8 @@ void Ppmd7z_EncodeSymbol(CPpmd7 *p, int symbol);
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CPpmd7` | PPMd model and coding state. † |
-| `buf` | `@const_Byte` | First input byte in the sequence of symbols to encode. † |
-| `lim` | `@const_Byte` | One-past-end pointer of the input symbol sequence. † |
+| `buf` | `const: @Byte` | First input byte in the sequence of symbols to encode. † |
+| `lim` | `const: @Byte` | One-past-end pointer of the input symbol sequence. † |
 
 ```c
 void Ppmd7z_EncodeSymbols ( CPpmd7 * p , const Byte * buf , const Byte * lim )
@@ -6035,13 +6035,13 @@ void Ppmd7z_EncodeSymbols ( CPpmd7 * p , const Byte * buf , const Byte * lim )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7z_EncodeSymbols`](../archive.lm2#L5770):**
+**Call shape [`Ppmd7z_EncodeSymbols`](../archive.lm2#L5665):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7z_EncodeSymbols(input_p input_buf input_lim)
 ```
 
-Source: [Ppmd7.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L176) · [Ppmd7.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L177)
+Source: [Ppmd7.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-176) · [LMX adapter: archive.lm2:5656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5656) · [Ppmd7.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-177) · [LMX adapter: archive.lm2:5656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5656)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6061,13 +6061,13 @@ void Ppmd7z_Flush_RangeEnc ( CPpmd7 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7z_Flush_RangeEnc`](../archive.lm2#L7293):**
+**Call shape [`Ppmd7z_Flush_RangeEnc`](../archive.lm2#L7230):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7z_Flush_RangeEnc(input_p)
 ```
 
-Source: [Ppmd7.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L175)
+Source: [Ppmd7.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-175) · [LMX adapter: archive.lm2:7204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7204)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6087,13 +6087,13 @@ void Ppmd7z_Init_RangeEnc ( CPpmd7 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Ppmd7z_Init_RangeEnc`](../archive.lm2#L7298):**
+**Call shape [`Ppmd7z_Init_RangeEnc`](../archive.lm2#L7235):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7z_Init_RangeEnc(input_p)
 ```
 
-Source: [Ppmd7.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L174)
+Source: [Ppmd7.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-174) · [LMX adapter: archive.lm2:7204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7204)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6117,7 +6117,7 @@ BoolInt Ppmd7z_RangeDec_Init ( CPpmd7_RangeDec * p )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`Ppmd7z_RangeDec_Init`](../archive.lm2#L7315):**
+**Call shape [`Ppmd7z_RangeDec_Init`](../archive.lm2#L7254):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7z_RangeDec_Init(input_p)
@@ -6135,7 +6135,7 @@ PPMd var.H (2001): Dmitry Shkarin : Public domain
 
 **C implementation:** [Ppmd7Dec.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=en#line-16)
 
-Source: [Ppmd7Dec.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7Dec.c#L1) · [Ppmd7.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L165) · [Ppmd7.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L166) · [Ppmd7.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Ppmd7.h#L59)
+Source: [Ppmd7Dec.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=en#line-1) · [Ppmd7.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-165) · [LMX adapter: archive.lm2:7240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7240) · [Ppmd7.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-166) · [LMX adapter: archive.lm2:7240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7240) · [Ppmd7.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-59) · [LMX adapter: archive.lm2:7240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7240)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6155,7 +6155,7 @@ void SecToLook_CreateVTable ( CSecToLook * p )
 
 **Native result:** `void`.
 
-**Call shape [`SecToLook_CreateVTable`](../archive.lm2#L7324):**
+**Call shape [`SecToLook_CreateVTable`](../archive.lm2#L7263):**
 
 ```lm2
 archive\lzma_sdk\SecToLook_CreateVTable(input_p)
@@ -6163,7 +6163,7 @@ archive\lzma_sdk\SecToLook_CreateVTable(input_p)
 
 **C implementation:** [7zStream.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-185)
 
-Source: [7zTypes.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L434) · [7zTypes.h:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L432)
+Source: [7zTypes.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-434) · [LMX adapter: archive.lm2:7259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7259) · [7zTypes.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-432) · [LMX adapter: archive.lm2:7259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7259)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6183,7 +6183,7 @@ void SecToRead_CreateVTable ( CSecToRead * p )
 
 **Native result:** `void`.
 
-**Call shape [`SecToRead_CreateVTable`](../archive.lm2#L7333):**
+**Call shape [`SecToRead_CreateVTable`](../archive.lm2#L7272):**
 
 ```lm2
 archive\lzma_sdk\SecToRead_CreateVTable(input_p)
@@ -6191,7 +6191,7 @@ archive\lzma_sdk\SecToRead_CreateVTable(input_p)
 
 **C implementation:** [7zStream.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-196)
 
-Source: [7zTypes.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L444) · [7zTypes.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L442)
+Source: [7zTypes.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-444) · [LMX adapter: archive.lm2:7268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7268) · [7zTypes.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-442) · [LMX adapter: archive.lm2:7268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7268)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6213,13 +6213,13 @@ WRes Semaphore_Close ( CSemaphore * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Semaphore_Close`](../archive.lm2#L7343):**
+**Call shape [`Semaphore_Close`](../archive.lm2#L7282):**
 
 ```lm2
 archive\lzma_sdk\Semaphore_Close(input_p)
 ```
 
-Source: [Threads.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L238)
+Source: [Threads.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-238) · [LMX adapter: archive.lm2:7277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7277)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6243,13 +6243,13 @@ WRes Semaphore_Create ( CSemaphore * p , UInt32 initCount , UInt32 maxCount )
 
 **Native result:** `WRes`.
 
-**Call shape [`Semaphore_Create`](../archive.lm2#L5821):**
+**Call shape [`Semaphore_Create`](../archive.lm2#L5717):**
 
 ```lm2
 archive\lzma_sdk\Semaphore_Create(input_p input_initCount input_maxCount)
 ```
 
-Source: [Threads.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L181)
+Source: [Threads.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-181) · [LMX adapter: archive.lm2:5708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5708)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6273,13 +6273,13 @@ WRes Semaphore_OptCreateInit ( CSemaphore * p , UInt32 initCount , UInt32 maxCou
 
 **Native result:** `WRes`.
 
-**Call shape [`Semaphore_OptCreateInit`](../archive.lm2#L5828):**
+**Call shape [`Semaphore_OptCreateInit`](../archive.lm2#L5724):**
 
 ```lm2
 archive\lzma_sdk\Semaphore_OptCreateInit(input_p input_initCount input_maxCount)
 ```
 
-Source: [Threads.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L182)
+Source: [Threads.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-182) · [LMX adapter: archive.lm2:5708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5708)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6301,13 +6301,13 @@ WRes Semaphore_Release1 ( CSemaphore * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Semaphore_Release1`](../archive.lm2#L7348):**
+**Call shape [`Semaphore_Release1`](../archive.lm2#L7287):**
 
 ```lm2
 archive\lzma_sdk\Semaphore_Release1(input_p)
 ```
 
-Source: [Threads.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L184)
+Source: [Threads.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-184) · [LMX adapter: archive.lm2:7277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7277)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6330,13 +6330,13 @@ WRes Semaphore_ReleaseN ( CSemaphore * p , UInt32 num )
 
 **Native result:** `WRes`.
 
-**Call shape [`Semaphore_ReleaseN`](../archive.lm2#L5807):**
+**Call shape [`Semaphore_ReleaseN`](../archive.lm2#L5703):**
 
 ```lm2
 archive\lzma_sdk\Semaphore_ReleaseN(input_p input_num)
 ```
 
-Source: [Threads.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L183)
+Source: [Threads.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-183) · [LMX adapter: archive.lm2:5696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5696)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6358,13 +6358,13 @@ WRes Semaphore_Wait ( CSemaphore * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Semaphore_Wait`](../archive.lm2#L7353):**
+**Call shape [`Semaphore_Wait`](../archive.lm2#L7292):**
 
 ```lm2
 archive\lzma_sdk\Semaphore_Wait(input_p)
 ```
 
-Source: [Threads.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L237)
+Source: [Threads.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-237) · [LMX adapter: archive.lm2:7277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7277)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6389,7 +6389,7 @@ SRes SeqInStream_ReadByte ( ISeqInStreamPtr stream , Byte * buf )
 
 **Native result:** `SRes`.
 
-**Call shape [`SeqInStream_ReadByte`](../archive.lm2#L4774):**
+**Call shape [`SeqInStream_ReadByte`](../archive.lm2#L4633):**
 
 ```lm2
 archive\lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
@@ -6421,7 +6421,7 @@ return SeqInStream_Read2(stream, buf, size, SZ_ERROR_INPUT_EOF);
 
 **C implementation:** [7zStream.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-52)
 
-Source: [7zStream.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zStream.c#L30) · [7zTypes.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L353) · [7zTypes.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L355)
+Source: [7zStream.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-30) · [7zTypes.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-353) · [LMX adapter: archive.lm2:4624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4624) · [7zTypes.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-355) · [LMX adapter: archive.lm2:4624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4624)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6447,7 +6447,7 @@ SRes SeqInStream_ReadMax ( ISeqInStreamPtr stream , void * buf , size_t * proces
 
 **Native result:** `SRes`.
 
-**Call shape [`SeqInStream_ReadMax`](../archive.lm2#L4789):**
+**Call shape [`SeqInStream_ReadMax`](../archive.lm2#L4649):**
 
 ```lm2
 archive\lzma_sdk\SeqInStream_ReadMax(input_stream input_buf input_processedSize)
@@ -6463,7 +6463,7 @@ archive\lzma_sdk\SeqInStream_ReadMax(input_stream input_buf input_processedSize)
 
 **C implementation:** [7zStream.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-11)
 
-Source: [7zStream.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zStream.c#L1) · [7zTypes.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L350) · [7zTypes.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L351)
+Source: [7zStream.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-1) · [7zTypes.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-350) · [LMX adapter: archive.lm2:4638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4638) · [7zTypes.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zTypes.h&lang=en#line-351) · [LMX adapter: archive.lm2:4638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4638)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6483,13 +6483,13 @@ void Sha256Prepare ( void )
 
 **Native result:** `void`.
 
-**Call shape [`Sha256Prepare`](../archive.lm2#L6786):**
+**Call shape [`Sha256Prepare`](../archive.lm2#L6705):**
 
 ```lm2
 archive\lzma_sdk\Sha256Prepare()
 ```
 
-Source: [Sha256.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sha256.h#L77) · [Sha256.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sha256.h#L82)
+Source: [Sha256.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-77) · [LMX adapter: archive.lm2:6689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6689) · [Sha256.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-82) · [LMX adapter: archive.lm2:6689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6689)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6510,13 +6510,13 @@ void Sha256_Final ( CSha256 * p , Byte * digest )
 
 **Native result:** `void`.
 
-**Call shape [`Sha256_Final`](../archive.lm2#L5839):**
+**Call shape [`Sha256_Final`](../archive.lm2#L5735):**
 
 ```lm2
 archive\lzma_sdk\Sha256_Final(input_p input_digest)
 ```
 
-Source: [Sha256.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sha256.h#L70)
+Source: [Sha256.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-70) · [LMX adapter: archive.lm2:5729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5729)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6536,13 +6536,13 @@ void Sha256_Init ( CSha256 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Sha256_Init`](../archive.lm2#L7362):**
+**Call shape [`Sha256_Init`](../archive.lm2#L7301):**
 
 ```lm2
 archive\lzma_sdk\Sha256_Init(input_p)
 ```
 
-Source: [Sha256.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sha256.h#L68)
+Source: [Sha256.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-68) · [LMX adapter: archive.lm2:7297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7297)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6562,13 +6562,13 @@ void Sha256_InitState ( CSha256 * p )
 
 **Native result:** `void`.
 
-**Call shape [`Sha256_InitState`](../archive.lm2#L7367):**
+**Call shape [`Sha256_InitState`](../archive.lm2#L7306):**
 
 ```lm2
 archive\lzma_sdk\Sha256_InitState(input_p)
 ```
 
-Source: [Sha256.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sha256.h#L67)
+Source: [Sha256.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-67) · [LMX adapter: archive.lm2:7297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7297)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6594,7 +6594,7 @@ BoolInt Sha256_SetFunction ( CSha256 * p , unsigned algo )
 **Result:** 0 - (algo) value is not supported, and func_UpdateBlocks was not changed
 1 - func_UpdateBlocks was set according (algo) value.
 
-**Call shape [`Sha256_SetFunction`](../archive.lm2#L5867):**
+**Call shape [`Sha256_SetFunction`](../archive.lm2#L5763):**
 
 ```lm2
 archive\lzma_sdk\Sha256_SetFunction(input_p input_algo)
@@ -6616,7 +6616,7 @@ ReadSha256SetFunction:
 
 Calling `run` yields a `BoolInt` value that another method of the same input type can receive.
 
-Source: [Sha256.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sha256.h#L58) · [Sha256.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sha256.h#L65)
+Source: [Sha256.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-58) · [LMX adapter: archive.lm2:5753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5753) · [Sha256.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-65) · [LMX adapter: archive.lm2:5753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5753)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6629,7 +6629,7 @@ Source: [Sha256.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CSha256` | Incremental SHA-256 hashing state. † |
-| `data` | `@const_Byte` | Input bytes added to the SHA-256 message digest. † |
+| `data` | `const: @Byte` | Input bytes added to the SHA-256 message digest. † |
 | `size` | `size_t` | Number of message bytes supplied in this update. † |
 
 ```c
@@ -6638,13 +6638,13 @@ void Sha256_Update ( CSha256 * p , const Byte * data , size_t size )
 
 **Native result:** `void`.
 
-**Call shape [`Sha256_Update`](../archive.lm2#L5852):**
+**Call shape [`Sha256_Update`](../archive.lm2#L5748):**
 
 ```lm2
 archive\lzma_sdk\Sha256_Update(input_p input_data input_size)
 ```
 
-Source: [Sha256.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Sha256.h#L69)
+Source: [Sha256.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSha256.h&lang=en#line-69) · [LMX adapter: archive.lm2:5740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5740)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6669,7 +6669,7 @@ EXTERN_C_BEGIN void * SzAlloc ( ISzAllocPtr p , size_t size )
 
 **Native result:** `EXTERN_C_BEGIN void *`.
 
-**Call shape [`SzAlloc`](../archive.lm2#L4846):**
+**Call shape [`SzAlloc`](../archive.lm2#L4707):**
 
 ```lm2
 archive\lzma_sdk\SzAlloc(input_p input_size)
@@ -6677,7 +6677,7 @@ archive\lzma_sdk\SzAlloc(input_p input_size)
 
 **C implementation:** [7zAlloc.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.c&lang=en#line-38)
 
-Source: [7zAlloc.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zAlloc.h#L1) · [7zAlloc.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zAlloc.h#L11)
+Source: [7zAlloc.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.h&lang=en#line-1) · [LMX adapter: archive.lm2:4699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4699) · [7zAlloc.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.h&lang=en#line-11) · [LMX adapter: archive.lm2:4699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4699)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6700,7 +6700,7 @@ void * SzAllocTemp ( ISzAllocPtr p , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`SzAllocTemp`](../archive.lm2#L4834):**
+**Call shape [`SzAllocTemp`](../archive.lm2#L4695):**
 
 ```lm2
 archive\lzma_sdk\SzAllocTemp(input_p input_size)
@@ -6708,7 +6708,7 @@ archive\lzma_sdk\SzAllocTemp(input_p input_size)
 
 **C implementation:** [7zAlloc.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.c&lang=en#line-59)
 
-Source: [7zAlloc.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zAlloc.h#L14)
+Source: [7zAlloc.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.h&lang=en#line-14) · [LMX adapter: archive.lm2:4688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4688)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6722,7 +6722,7 @@ SzArEx_Extract extracts file from archive
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `@const_CSzArEx` | 7-Zip archive directory and decoding metadata. † |
+| `db` | `const: @CSzArEx` | 7-Zip archive directory and decoding metadata. † |
 | `inStream` | `ILookInStreamPtr` | Input-stream interface supplying compressed or uncompressed bytes. † |
 | `fileIndex` | `UInt32` | index of file |
 | `blockIndex` | `@UInt32` | index of solid block |
@@ -6741,7 +6741,7 @@ SRes SzArEx_Extract ( const CSzArEx * db , ILookInStreamPtr inStream , UInt32 fi
 
 **Native result:** `SRes`.
 
-**Call shape [`SzArEx_Extract`](../archive.lm2#L6514):**
+**Call shape [`SzArEx_Extract`](../archive.lm2#L6430):**
 
 ```lm2
 archive\lzma_sdk\SzArEx_Extract(input_db input_inStream input_fileIndex input_blockIndex input_outBuffer input_outBufferSize input_offset input_outSizeProcessed input_allocMain input_allocTemp)
@@ -6770,7 +6770,7 @@ Free *outBuffer and set *outBuffer to 0, if you want to flush cache.
 
 **C implementation:** [7zArcIn.c:1603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=en#line-1603)
 
-Source: [7z.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L155) · [7z.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L175) · [7z.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L179) · [7z.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L178) · [7z.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L182) · [7z.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L180) · [7z.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L181) · [7z.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L183)
+Source: [7z.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-155) · [LMX adapter: archive.lm2:6406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6406) · [7z.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-175) · [LMX adapter: archive.lm2:6406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6406) · [7z.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-179) · [LMX adapter: archive.lm2:6406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6406) · [7z.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-178) · [LMX adapter: archive.lm2:6406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6406) · [7z.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-182) · [LMX adapter: archive.lm2:6406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6406) · [7z.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-180) · [LMX adapter: archive.lm2:6406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6406) · [7z.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-181) · [LMX adapter: archive.lm2:6406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6406) · [7z.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-183) · [LMX adapter: archive.lm2:6406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6406)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6791,13 +6791,13 @@ void SzArEx_Free ( CSzArEx * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`SzArEx_Free`](../archive.lm2#L5896):**
+**Call shape [`SzArEx_Free`](../archive.lm2#L5792):**
 
 ```lm2
 archive\lzma_sdk\SzArEx_Free(input_p input_alloc)
 ```
 
-Source: [7z.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L136)
+Source: [7z.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-136) · [LMX adapter: archive.lm2:5786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5786)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6811,7 +6811,7 @@ if dest == NULL, the return value specifies the required size of the buffer, in 
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_CSzArEx` | 7-Zip archive directory and decoding metadata. † |
+| `p` | `const: @CSzArEx` | 7-Zip archive directory and decoding metadata. † |
 | `fileIndex` | `size_t` | Index of the archive member whose UTF-16 name is requested. † |
 | `dest` | `@UInt16` | Output UTF-16 code-unit buffer including the terminating zero; NULL queries the required length in 16-bit units. † |
 
@@ -6823,7 +6823,7 @@ size_t SzArEx_GetFileNameUtf16 ( const CSzArEx * p , size_t fileIndex , UInt16 *
 
 **Native result:** `size_t`.
 
-**Call shape [`SzArEx_GetFileNameUtf16`](../archive.lm2#L6531):**
+**Call shape [`SzArEx_GetFileNameUtf16`](../archive.lm2#L6448):**
 
 ```lm2
 archive\lzma_sdk\SzArEx_GetFileNameUtf16(input_p input_fileIndex input_dest)
@@ -6831,7 +6831,7 @@ archive\lzma_sdk\SzArEx_GetFileNameUtf16(input_p input_fileIndex input_dest)
 
 **C implementation:** [7zArcIn.c:1680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=en#line-1680)
 
-Source: [7z.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L140) · [7z.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L146)
+Source: [7z.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-140) · [LMX adapter: archive.lm2:6435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6435) · [7z.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-146) · [LMX adapter: archive.lm2:6435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6435)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6843,7 +6843,7 @@ Source: [7z.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_CSzArEx` | 7-Zip archive directory and decoding metadata. † |
+| `p` | `const: @CSzArEx` | 7-Zip archive directory and decoding metadata. † |
 | `folderIndex` | `UInt32` | Index of the 7z coding folder, which may contain a solid group of multiple archive files. † |
 | `resSize` | `@UInt64` | Receives the total packed byte size of all streams belonging to the selected folder. † |
 
@@ -6857,7 +6857,7 @@ int SzArEx_GetFolderFullPackSize ( const CSzArEx * p , UInt32 folderIndex , UInt
 
 **Call form `SzArEx_GetFolderFullPackSize`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
-Source: [7z.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L138)
+Source: [7z.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-138) · [LMX description: archives_lzma_sdk.lmx:452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_lzma_sdk.lmx&lang=en#line-452)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6869,7 +6869,7 @@ Source: [7z.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_CSzArEx` | 7-Zip archive directory and decoding metadata. † |
+| `p` | `const: @CSzArEx` | 7-Zip archive directory and decoding metadata. † |
 | `folderIndex` | `UInt32` | Index of the 7z coding folder, which may contain a solid group of multiple archive files. † |
 | `indexInFolder` | `UInt32` | Packed-stream index within the selected coding folder. † |
 
@@ -6883,7 +6883,7 @@ UInt64 SzArEx_GetFolderStreamPos ( const CSzArEx * p , UInt32 folderIndex , UInt
 
 **Call form `SzArEx_GetFolderStreamPos`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
-Source: [7z.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L137)
+Source: [7z.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-137) · [LMX description: archives_lzma_sdk.lmx:453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_lzma_sdk.lmx&lang=en#line-453)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6903,13 +6903,13 @@ void SzArEx_Init ( CSzArEx * p )
 
 **Native result:** `void`.
 
-**Call shape [`SzArEx_Init`](../archive.lm2#L7376):**
+**Call shape [`SzArEx_Init`](../archive.lm2#L7315):**
 
 ```lm2
 archive\lzma_sdk\SzArEx_Init(input_p)
 ```
 
-Source: [7z.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L135)
+Source: [7z.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-135) · [LMX adapter: archive.lm2:7311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7311)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6936,7 +6936,7 @@ SRes SzArEx_Open ( CSzArEx * p , ILookInStreamPtr inStream , ISzAllocPtr allocMa
 
 **Native result:** `SRes`.
 
-**Call shape [`SzArEx_Open`](../archive.lm2#L5885):**
+**Call shape [`SzArEx_Open`](../archive.lm2#L5781):**
 
 ```lm2
 archive\lzma_sdk\SzArEx_Open(input_p input_inStream input_allocMain input_allocTemp)
@@ -6944,7 +6944,7 @@ archive\lzma_sdk\SzArEx_Open(input_p input_inStream input_allocMain input_allocT
 
 **C implementation:** [7zArcIn.c:1593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=en#line-1593)
 
-Source: [7z.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L188) · [7z.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L199)
+Source: [7z.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-188) · [LMX adapter: archive.lm2:5768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5768) · [7z.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-199) · [LMX adapter: archive.lm2:5768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5768)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6956,7 +6956,7 @@ Source: [7z.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_CSzAr` | 7-Zip archive directory and decoding metadata. † |
+| `p` | `const: @CSzAr` | 7-Zip archive directory and decoding metadata. † |
 | `folderIndex` | `UInt32` | Index of the 7z coding folder, which may contain a solid group of multiple archive files. † |
 | `stream` | `ILookInStreamPtr` | Input-stream interface supplying compressed or uncompressed bytes. † |
 | `startPos` | `UInt64` | Base input-stream byte offset added to the folder packed-stream positions. † |
@@ -6972,7 +6972,7 @@ SRes SzAr_DecodeFolder ( const CSzAr * p , UInt32 folderIndex , ILookInStreamPtr
 
 **Native result:** `SRes`.
 
-**Call shape [`SzAr_DecodeFolder`](../archive.lm2#L6565):**
+**Call shape [`SzAr_DecodeFolder`](../archive.lm2#L6484):**
 
 ```lm2
 archive\lzma_sdk\SzAr_DecodeFolder(input_p input_folderIndex input_stream input_startPos input_outBuffer input_outSize input_allocMain)
@@ -6980,7 +6980,7 @@ archive\lzma_sdk\SzAr_DecodeFolder(input_p input_folderIndex input_stream input_
 
 **C implementation:** [7zDec.c:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zDec.c&lang=en#line-630)
 
-Source: [7z.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L100)
+Source: [7z.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-100) · [LMX adapter: archive.lm2:6466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6466)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -6992,7 +6992,7 @@ Source: [7z.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_CSzAr` | 7-Zip archive directory and decoding metadata. † |
+| `p` | `const: @CSzAr` | 7-Zip archive directory and decoding metadata. † |
 | `folderIndex` | `UInt32` | Index of the 7z coding folder, which may contain a solid group of multiple archive files. † |
 
 **LMX result type:** `UInt64`.
@@ -7003,7 +7003,7 @@ UInt64 SzAr_GetFolderUnpackSize ( const CSzAr * p , UInt32 folderIndex )
 
 **Native result:** `UInt64`.
 
-**Call shape [`SzAr_GetFolderUnpackSize`](../archive.lm2#L6543):**
+**Call shape [`SzAr_GetFolderUnpackSize`](../archive.lm2#L6461):**
 
 ```lm2
 archive\lzma_sdk\SzAr_GetFolderUnpackSize(input_p input_folderIndex)
@@ -7011,7 +7011,7 @@ archive\lzma_sdk\SzAr_GetFolderUnpackSize(input_p input_folderIndex)
 
 **C implementation:** [7zArcIn.c:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=en#line-816)
 
-Source: [7z.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L98)
+Source: [7z.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-98) · [LMX adapter: archive.lm2:6453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6453)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7032,7 +7032,7 @@ void SzFree ( ISzAllocPtr p , void * address )
 
 **Native result:** `void`.
 
-**Call shape [`SzFree`](../archive.lm2#L4816):**
+**Call shape [`SzFree`](../archive.lm2#L4677):**
 
 ```lm2
 archive\lzma_sdk\SzFree(input_p input_address)
@@ -7040,7 +7040,7 @@ archive\lzma_sdk\SzFree(input_p input_address)
 
 **C implementation:** [7zAlloc.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.c&lang=en#line-49)
 
-Source: [7zAlloc.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zAlloc.h#L12)
+Source: [7zAlloc.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.h&lang=en#line-12) · [LMX adapter: archive.lm2:4671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4671)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7061,7 +7061,7 @@ void SzFreeTemp ( ISzAllocPtr p , void * address )
 
 **Native result:** `void`.
 
-**Call shape [`SzFreeTemp`](../archive.lm2#L4822):**
+**Call shape [`SzFreeTemp`](../archive.lm2#L4683):**
 
 ```lm2
 archive\lzma_sdk\SzFreeTemp(input_p input_address)
@@ -7069,7 +7069,7 @@ archive\lzma_sdk\SzFreeTemp(input_p input_address)
 
 **C implementation:** [7zAlloc.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.c&lang=en#line-75)
 
-Source: [7zAlloc.h:15](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zAlloc.h#L15)
+Source: [7zAlloc.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.h&lang=en#line-15) · [LMX adapter: archive.lm2:4671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4671)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7092,7 +7092,7 @@ SRes SzGetNextFolderItem ( CSzFolder * f , CSzData * sd )
 
 **Native result:** `SRes`.
 
-**Call shape [`SzGetNextFolderItem`](../archive.lm2#L6000):**
+**Call shape [`SzGetNextFolderItem`](../archive.lm2#L5896):**
 
 ```lm2
 archive\lzma_sdk\SzGetNextFolderItem(input_f input_sd)
@@ -7100,7 +7100,7 @@ archive\lzma_sdk\SzGetNextFolderItem(input_f input_sd)
 
 **C implementation:** [7zArcIn.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=en#line-424)
 
-Source: [7z.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L54) · [7z.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L51) · [7z.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L20)
+Source: [7z.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-54) · [LMX adapter: archive.lm2:5889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5889) · [7z.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-51) · [LMX adapter: archive.lm2:5889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5889) · [7z.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-20) · [LMX adapter: archive.lm2:5889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5889)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7122,13 +7122,13 @@ unsigned ThreadNextGroup_GetNext ( CThreadNextGroup * p )
 
 **Native result:** `unsigned`.
 
-**Call shape [`ThreadNextGroup_GetNext`](../archive.lm2#L7423):**
+**Call shape [`ThreadNextGroup_GetNext`](../archive.lm2#L7362):**
 
 ```lm2
 archive\lzma_sdk\ThreadNextGroup_GetNext(input_p)
 ```
 
-Source: [Threads.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L157) · [Threads.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L154)
+Source: [Threads.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-157) · [LMX adapter: archive.lm2:7357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7357) · [Threads.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-154) · [LMX adapter: archive.lm2:7357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7357)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7150,13 +7150,13 @@ void ThreadNextGroup_Init ( CThreadNextGroup * p , unsigned numGroups , unsigned
 
 **Native result:** `void`.
 
-**Call shape [`ThreadNextGroup_Init`](../archive.lm2#L6013):**
+**Call shape [`ThreadNextGroup_Init`](../archive.lm2#L5909):**
 
 ```lm2
 archive\lzma_sdk\ThreadNextGroup_Init(input_p input_numGroups input_startGroup)
 ```
 
-Source: [Threads.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L156) · [Threads.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L154)
+Source: [Threads.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-156) · [LMX adapter: archive.lm2:5901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5901) · [Threads.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-154) · [LMX adapter: archive.lm2:5901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5901)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7178,13 +7178,13 @@ WRes Thread_Close ( CThread * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Thread_Close`](../archive.lm2#L7408):**
+**Call shape [`Thread_Close`](../archive.lm2#L7347):**
 
 ```lm2
 archive\lzma_sdk\Thread_Close(input_p)
 ```
 
-Source: [Threads.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L83)
+Source: [Threads.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-83) · [LMX adapter: archive.lm2:7342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7342)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7208,13 +7208,13 @@ WRes Thread_Create ( CThread * p , THREAD_FUNC_TYPE func , LPVOID param )
 
 **Native result:** `WRes`.
 
-**Call shape [`Thread_Create`](../archive.lm2#L6027):**
+**Call shape [`Thread_Create`](../archive.lm2#L5923):**
 
 ```lm2
 archive\lzma_sdk\Thread_Create(input_p input_func input_param)
 ```
 
-Source: [Threads.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L138)
+Source: [Threads.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-138) · [LMX adapter: archive.lm2:5914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5914)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7239,13 +7239,13 @@ WRes Thread_Create_With_Affinity ( CThread * p , THREAD_FUNC_TYPE func , LPVOID 
 
 **Native result:** `WRes`.
 
-**Call shape [`Thread_Create_With_Affinity`](../archive.lm2#L6043):**
+**Call shape [`Thread_Create_With_Affinity`](../archive.lm2#L5939):**
 
 ```lm2
 archive\lzma_sdk\Thread_Create_With_Affinity(input_p input_func input_param input_affinity)
 ```
 
-Source: [Threads.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L139)
+Source: [Threads.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-139) · [LMX adapter: archive.lm2:5928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5928)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7260,7 +7260,7 @@ Source: [Threads.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | `p` | `@CThread` | Worker-thread object. † |
 | `func` | `THREAD_FUNC_TYPE` | Thread entry callback invoked with param. † |
 | `param` | `LPVOID` | Opaque argument passed to the new thread entry callback. † |
-| `cpuSet` | `@const_CCpuSet` | Processor set restricting the new thread CPU affinity. † |
+| `cpuSet` | `const: @CCpuSet` | Processor set restricting the new thread CPU affinity. † |
 
 **LMX result type:** `WRes`.
 
@@ -7270,13 +7270,13 @@ WRes Thread_Create_With_CpuSet ( CThread * p , THREAD_FUNC_TYPE func , LPVOID pa
 
 **Native result:** `WRes`.
 
-**Call shape [`Thread_Create_With_CpuSet`](../archive.lm2#L6059):**
+**Call shape [`Thread_Create_With_CpuSet`](../archive.lm2#L5955):**
 
 ```lm2
 archive\lzma_sdk\Thread_Create_With_CpuSet(input_p input_func input_param input_cpuSet)
 ```
 
-Source: [Threads.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L147)
+Source: [Threads.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-147) · [LMX adapter: archive.lm2:5944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5944)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7302,13 +7302,13 @@ WRes Thread_Create_With_Group ( CThread * p , THREAD_FUNC_TYPE func , LPVOID par
 
 **Native result:** `WRes`.
 
-**Call shape [`Thread_Create_With_Group`](../archive.lm2#L6077):**
+**Call shape [`Thread_Create_With_Group`](../archive.lm2#L5973):**
 
 ```lm2
 archive\lzma_sdk\Thread_Create_With_Group(input_p input_func input_param input_group input_affinityMask)
 ```
 
-Source: [Threads.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L143)
+Source: [Threads.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-143) · [LMX adapter: archive.lm2:5960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5960)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7330,13 +7330,13 @@ WRes Thread_Wait_Close ( CThread * p )
 
 **Native result:** `WRes`.
 
-**Call shape [`Thread_Wait_Close`](../archive.lm2#L7413):**
+**Call shape [`Thread_Wait_Close`](../archive.lm2#L7352):**
 
 ```lm2
 archive\lzma_sdk\Thread_Wait_Close(input_p)
 ```
 
-Source: [Threads.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Threads.h#L140)
+Source: [Threads.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FThreads.h&lang=en#line-140) · [LMX adapter: archive.lm2:7342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7342)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7349,7 +7349,7 @@ Source: [Threads.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CXzBlock` | Output XZ block description containing packed/unpacked sizes, block flags and filter identifiers/properties. † |
-| `header` | `@const_Byte` | Encoded XZ block-header bytes containing flags, sizes and filter properties. † |
+| `header` | `const: @Byte` | Encoded XZ block-header bytes containing flags, sizes and filter properties. † |
 
 **LMX result type:** `SRes`.
 
@@ -7359,13 +7359,13 @@ SRes XzBlock_Parse ( CXzBlock * p , const Byte * header )
 
 **Native result:** `SRes`.
 
-**Call shape [`XzBlock_Parse`](../archive.lm2#L6105):**
+**Call shape [`XzBlock_Parse`](../archive.lm2#L6003):**
 
 ```lm2
 archive\lzma_sdk\XzBlock_Parse(input_p input_header)
 ```
 
-Source: [Xz.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L58) · [Xz.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L51)
+Source: [Xz.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-58) · [LMX adapter: archive.lm2:5995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5995) · [Xz.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-51) · [LMX adapter: archive.lm2:5995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5995)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7390,13 +7390,13 @@ SRes XzBlock_ReadHeader ( CXzBlock * p , ISeqInStreamPtr inStream , BoolInt * is
 
 **Native result:** `SRes`.
 
-**Call shape [`XzBlock_ReadHeader`](../archive.lm2#L6093):**
+**Call shape [`XzBlock_ReadHeader`](../archive.lm2#L5990):**
 
 ```lm2
 archive\lzma_sdk\XzBlock_ReadHeader(input_p input_inStream input_isIndex input_headerSizeRes)
 ```
 
-Source: [Xz.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L59) · [Xz.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L51)
+Source: [Xz.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-59) · [LMX adapter: archive.lm2:5978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5978) · [Xz.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-51) · [LMX adapter: archive.lm2:5978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5978)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7419,13 +7419,13 @@ int XzCheck_Final ( CXzCheck * p , Byte * digest )
 
 **Native result:** `int`.
 
-**Call shape [`XzCheck_Final`](../archive.lm2#L6130):**
+**Call shape [`XzCheck_Final`](../archive.lm2#L6030):**
 
 ```lm2
 archive\lzma_sdk\XzCheck_Final(input_p input_digest)
 ```
 
-Source: [Xz.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L97) · [Xz.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L93)
+Source: [Xz.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-97) · [LMX adapter: archive.lm2:6022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6022) · [Xz.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-93) · [LMX adapter: archive.lm2:6022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6022)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7446,13 +7446,13 @@ void XzCheck_Init ( CXzCheck * p , unsigned mode )
 
 **Native result:** `void`.
 
-**Call shape [`XzCheck_Init`](../archive.lm2#L6141):**
+**Call shape [`XzCheck_Init`](../archive.lm2#L6042):**
 
 ```lm2
 archive\lzma_sdk\XzCheck_Init(input_p input_mode)
 ```
 
-Source: [Xz.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L95) · [Xz.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L93)
+Source: [Xz.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-95) · [LMX adapter: archive.lm2:6035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6035) · [Xz.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-93) · [LMX adapter: archive.lm2:6035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6035)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7465,7 +7465,7 @@ Source: [Xz.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CXzCheck` | XZ integrity-check state containing the chosen check identifier and CRC32, CRC64 or SHA-256 accumulator. † |
-| `data` | `const_void_ptr` | Input bytes included in the XZ integrity check. † |
+| `data` | `const: @` | Input bytes included in the XZ integrity check. † |
 | `size` | `size_t` | Number of input bytes added to the integrity check. † |
 
 ```c
@@ -7474,13 +7474,13 @@ void XzCheck_Update ( CXzCheck * p , const void * data , size_t size )
 
 **Native result:** `void`.
 
-**Call shape [`XzCheck_Update`](../archive.lm2#L6118):**
+**Call shape [`XzCheck_Update`](../archive.lm2#L6017):**
 
 ```lm2
 archive\lzma_sdk\XzCheck_Update(input_p input_data input_size)
 ```
 
-Source: [Xz.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L96) · [Xz.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L93)
+Source: [Xz.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-96) · [LMX adapter: archive.lm2:6008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6008) · [Xz.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-93) · [LMX adapter: archive.lm2:6008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6008)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7500,13 +7500,13 @@ void XzDecMtProps_Init ( CXzDecMtProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`XzDecMtProps_Init`](../archive.lm2#L7432):**
+**Call shape [`XzDecMtProps_Init`](../archive.lm2#L7372):**
 
 ```lm2
 archive\lzma_sdk\XzDecMtProps_Init(input_p)
 ```
 
-Source: [Xz.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L457) · [Xz.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L455)
+Source: [Xz.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-457) · [LMX adapter: archive.lm2:7367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7367) · [Xz.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-455) · [LMX adapter: archive.lm2:7367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7367)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7529,13 +7529,13 @@ CXzDecMtHandle XzDecMt_Create ( ISzAllocPtr alloc , ISzAllocPtr allocMid )
 
 **Native result:** `CXzDecMtHandle`.
 
-**Call shape [`XzDecMt_Create`](../archive.lm2#L4099):**
+**Call shape [`XzDecMt_Create`](../archive.lm2#L4087):**
 
 ```lm2
 archive\lzma_sdk\XzDecMt_Create(input_alloc input_allocMid)
 ```
 
-Source: [Xz.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L463) · [Xz.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L468)
+Source: [Xz.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-463) · [LMX adapter: archive.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4080) · [Xz.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-468) · [LMX adapter: archive.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4080)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7550,8 +7550,8 @@ XzDecMt_Decode() SRes: it's combined decoding result. It also is equal to stat->
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `CXzDecMtHandle` | XZ stream unpacker state. † |
-| `props` | `@const_CXzDecMtProps` | XZ decoder settings including buffer sizes, optional error recovery and multithread memory/thread limits. † |
-| `outDataSize` | `@const_UInt64` | NULL means undefined |
+| `props` | `const: @CXzDecMtProps` | XZ decoder settings including buffer sizes, optional error recovery and multithread memory/thread limits. † |
+| `outDataSize` | `const: @UInt64` | NULL means undefined |
 | `finishMode` | `int` | 0 - partial unpacking is allowed, 1 - xz stream(s) must be finished |
 | `outStream` | `ISeqOutStreamPtr` | Output-stream interface receiving encoded or decoded bytes. † |
 | `inStream` | `ISeqInStreamPtr` | Input-stream interface supplying compressed or uncompressed bytes. † |
@@ -7567,7 +7567,7 @@ SRes XzDecMt_Decode ( CXzDecMtHandle p , const CXzDecMtProps * props , const UIn
 
 **Native result:** `SRes`.
 
-**Call shape [`XzDecMt_Decode`](../archive.lm2#L4664):**
+**Call shape [`XzDecMt_Decode`](../archive.lm2#L4521):**
 
 ```lm2
 archive\lzma_sdk\XzDecMt_Decode(input_p input_props input_outDataSize input_finishMode input_outStream input_inStream input_stat input_isMT input_progress)
@@ -7595,7 +7595,7 @@ MY_SRes_HRESULT_FROM_WRes(WRes_error) - error in multi-threading function
 
 </details>
 
-Source: [Xz.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L504) · [Xz.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L527) · [Xz.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L530) · [Xz.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L536) · [Xz.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L529) · [Xz.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L455) · [Xz.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L535)
+Source: [Xz.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-504) · [LMX adapter: archive.lm2:4497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4497) · [Xz.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-527) · [LMX adapter: archive.lm2:4497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4497) · [Xz.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-530) · [LMX adapter: archive.lm2:4497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4497) · [Xz.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-536) · [LMX adapter: archive.lm2:4497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4497) · [Xz.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-529) · [LMX adapter: archive.lm2:4497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4497) · [Xz.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-455) · [LMX adapter: archive.lm2:4497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4497) · [Xz.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-535) · [LMX adapter: archive.lm2:4497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4497)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7615,13 +7615,13 @@ void XzDecMt_Destroy ( CXzDecMtHandle p )
 
 **Native result:** `void`.
 
-**Call shape [`XzDecMt_Destroy`](../archive.lm2#L3742):**
+**Call shape [`XzDecMt_Destroy`](../archive.lm2#L3730):**
 
 ```lm2
 archive\lzma_sdk\XzDecMt_Destroy(input_p)
 ```
 
-Source: [Xz.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L469)
+Source: [Xz.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-469) · [LMX adapter: archive.lm2:3726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-3726)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7646,13 +7646,13 @@ CXzEncHandle XzEnc_Create ( ISzAllocPtr alloc , ISzAllocPtr allocBig )
 
 **Native result:** `CXzEncHandle`.
 
-**Call shape [`XzEnc_Create`](../archive.lm2#L4076):**
+**Call shape [`XzEnc_Create`](../archive.lm2#L4064):**
 
 ```lm2
 archive\lzma_sdk\XzEnc_Create(input_alloc input_allocBig)
 ```
 
-Source: [XzEnc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L47) · [XzEnc.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L49)
+Source: [XzEnc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-47) · [LMX adapter: archive.lm2:4056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4056) · [XzEnc.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-49) · [LMX adapter: archive.lm2:4056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4056)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7672,13 +7672,13 @@ void XzEnc_Destroy ( CXzEncHandle p )
 
 **Native result:** `void`.
 
-**Call shape [`XzEnc_Destroy`](../archive.lm2#L3771):**
+**Call shape [`XzEnc_Destroy`](../archive.lm2#L3759):**
 
 ```lm2
 archive\lzma_sdk\XzEnc_Destroy(input_p)
 ```
 
-Source: [XzEnc.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L50)
+Source: [XzEnc.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-50) · [LMX adapter: archive.lm2:3755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-3755)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7703,13 +7703,13 @@ SRes XzEnc_Encode ( CXzEncHandle p , ISeqOutStreamPtr outStream , ISeqInStreamPt
 
 **Native result:** `SRes`.
 
-**Call shape [`XzEnc_Encode`](../archive.lm2#L4680):**
+**Call shape [`XzEnc_Encode`](../archive.lm2#L4537):**
 
 ```lm2
 archive\lzma_sdk\XzEnc_Encode(input_p input_outStream input_inStream input_progress)
 ```
 
-Source: [XzEnc.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L53)
+Source: [XzEnc.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-53) · [LMX adapter: archive.lm2:4526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4526)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7730,13 +7730,13 @@ void XzEnc_SetDataSize ( CXzEncHandle p , UInt64 expectedDataSiize )
 
 **Native result:** `void`.
 
-**Call shape [`XzEnc_SetDataSize`](../archive.lm2#L4691):**
+**Call shape [`XzEnc_SetDataSize`](../archive.lm2#L4548):**
 
 ```lm2
 archive\lzma_sdk\XzEnc_SetDataSize(input_p input_expectedDataSiize)
 ```
 
-Source: [XzEnc.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L52)
+Source: [XzEnc.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-52) · [LMX adapter: archive.lm2:4542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4542)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7749,7 +7749,7 @@ Source: [XzEnc.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `CXzEncHandle` | XZ stream encoder state. † |
-| `props` | `@const_CXzProps` | XZ encoding configuration combining LZMA2/filter properties, checksum type, block sizing and threading. † |
+| `props` | `const: @CXzProps` | XZ encoding configuration combining LZMA2/filter properties, checksum type, block sizing and threading. † |
 
 **LMX result type:** `SRes`.
 
@@ -7759,13 +7759,13 @@ SRes XzEnc_SetProps ( CXzEncHandle p , const CXzProps * props )
 
 **Native result:** `SRes`.
 
-**Call shape [`XzEnc_SetProps`](../archive.lm2#L4703):**
+**Call shape [`XzEnc_SetProps`](../archive.lm2#L4561):**
 
 ```lm2
 archive\lzma_sdk\XzEnc_SetProps(input_p input_props)
 ```
 
-Source: [XzEnc.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L51) · [XzEnc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L41)
+Source: [XzEnc.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-51) · [LMX adapter: archive.lm2:4553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4553) · [XzEnc.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:4553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4553)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7785,13 +7785,13 @@ void XzFilterProps_Init ( CXzFilterProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`XzFilterProps_Init`](../archive.lm2#L7441):**
+**Call shape [`XzFilterProps_Init`](../archive.lm2#L7382):**
 
 ```lm2
 archive\lzma_sdk\XzFilterProps_Init(input_p)
 ```
 
-Source: [XzEnc.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L26) · [XzEnc.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L24)
+Source: [XzEnc.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-26) · [LMX adapter: archive.lm2:7377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7377) · [XzEnc.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-24) · [LMX adapter: archive.lm2:7377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7377)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7813,13 +7813,13 @@ unsigned XzFlags_GetCheckSize ( CXzStreamFlags f )
 
 **Native result:** `unsigned`.
 
-**Call shape [`XzFlags_GetCheckSize`](../archive.lm2#L3831):**
+**Call shape [`XzFlags_GetCheckSize`](../archive.lm2#L3819):**
 
 ```lm2
 archive\lzma_sdk\XzFlags_GetCheckSize(input_f)
 ```
 
-Source: [Xz.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L104)
+Source: [Xz.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-104) · [LMX adapter: archive.lm2:3814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-3814)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7839,13 +7839,13 @@ void XzProps_Init ( CXzProps * p )
 
 **Native result:** `void`.
 
-**Call shape [`XzProps_Init`](../archive.lm2#L7450):**
+**Call shape [`XzProps_Init`](../archive.lm2#L7392):**
 
 ```lm2
 archive\lzma_sdk\XzProps_Init(input_p)
 ```
 
-Source: [XzEnc.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L43) · [XzEnc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L41)
+Source: [XzEnc.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-43) · [LMX adapter: archive.lm2:7387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7387) · [XzEnc.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:7387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7387)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7865,13 +7865,13 @@ void XzStatInfo_Clear ( CXzStatInfo * p )
 
 **Native result:** `void`.
 
-**Call shape [`XzStatInfo_Clear`](../archive.lm2#L7459):**
+**Call shape [`XzStatInfo_Clear`](../archive.lm2#L7402):**
 
 ```lm2
 archive\lzma_sdk\XzStatInfo_Clear(input_p)
 ```
 
-Source: [Xz.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L502) · [Xz.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L500)
+Source: [Xz.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-502) · [LMX adapter: archive.lm2:7397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7397) · [Xz.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-500) · [LMX adapter: archive.lm2:7397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7397)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7888,7 +7888,7 @@ finishMode: It has meaning only if the decoding reaches output limit (*destLen).
 | `p` | `@CXzUnpacker` | XZ stream unpacker state. † |
 | `dest` | `@Byte` | Destination storage for the operation result. † |
 | `destLen` | `@SizeT` | Length or extent of the data referenced by `dest`. † |
-| `src` | `@const_Byte` | Source data used by the operation. † |
+| `src` | `const: @Byte` | Source data used by the operation. † |
 | `srcLen` | `@SizeT` | Length or extent of the data referenced by `src`. † |
 | `srcFinished` | `int` | Indicates that no more source bytes follow the supplied input. † |
 | `finishMode` | `ECoderFinishMode` | It has meaning only if the decoding reaches output limit (*destLen). CODER_FINISH_ANY - use smallest number of input bytes CODER_FINISH_END - read EndOfStream marker after decoding |
@@ -7923,13 +7923,13 @@ It's possible to get that error, if xz stream was finished and the stream
 contains some another data. In that case you can call XzUnpacker_GetExtraSize()
 function to get real size of xz stream.
 
-**Call shape [`XzUnpacker_Code`](../archive.lm2#L6250):**
+**Call shape [`XzUnpacker_Code`](../archive.lm2#L6153):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_Code(input_p input_dest input_destLen input_src input_srcLen input_srcFinished input_finishMode input_status)
 ```
 
-Source: [Xz.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L333) · [Xz.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L365) · [Xz.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L334) · [Xz.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L341)
+Source: [Xz.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-333) · [LMX adapter: archive.lm2:6117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6117) · [Xz.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-365) · [LMX adapter: archive.lm2:6117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6117) · [Xz.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-334) · [LMX adapter: archive.lm2:6117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6117) · [Xz.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-341) · [LMX adapter: archive.lm2:6117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6117)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7944,7 +7944,7 @@ Source: [Xz.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 | `p` | `@CXzUnpacker` | XZ stream unpacker state. † |
 | `dest` | `@Byte` | Destination storage for the operation result. † |
 | `destLen` | `@SizeT` | Length or extent of the data referenced by `dest`. † |
-| `src` | `@const_Byte` | Source data used by the operation. † |
+| `src` | `const: @Byte` | Source data used by the operation. † |
 | `srcLen` | `@SizeT` | Length or extent of the data referenced by `src`. † |
 | `finishMode` | `ECoderFinishMode` | Whether decoding may stop at the output limit or must also reach the stream end marker. † |
 | `status` | `@ECoderStatus` | Output decoding status distinguishing end-marker completion, incomplete stream and need for more input. † |
@@ -7957,13 +7957,13 @@ SRes XzUnpacker_CodeFull ( CXzUnpacker * p , Byte * dest , SizeT * destLen , con
 
 **Native result:** `SRes`.
 
-**Call shape [`XzUnpacker_CodeFull`](../archive.lm2#L6209):**
+**Call shape [`XzUnpacker_CodeFull`](../archive.lm2#L6112):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_CodeFull(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
 ```
 
-Source: [Xz.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L369)
+Source: [Xz.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-369) · [LMX adapter: archive.lm2:6093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6093)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -7984,13 +7984,13 @@ void XzUnpacker_Construct ( CXzUnpacker * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`XzUnpacker_Construct`](../archive.lm2#L6187):**
+**Call shape [`XzUnpacker_Construct`](../archive.lm2#L6088):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_Construct(input_p input_alloc)
 ```
 
-Source: [Xz.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L281) · [Xz.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L282)
+Source: [Xz.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-281) · [LMX adapter: archive.lm2:6082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6082) · [Xz.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-282) · [LMX adapter: archive.lm2:6082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6082)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8010,13 +8010,13 @@ void XzUnpacker_Free ( CXzUnpacker * p )
 
 **Native result:** `void`.
 
-**Call shape [`XzUnpacker_Free`](../archive.lm2#L7477):**
+**Call shape [`XzUnpacker_Free`](../archive.lm2#L7420):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_Free(input_p)
 ```
 
-Source: [Xz.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L285)
+Source: [Xz.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-285) · [LMX adapter: archive.lm2:7416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7416)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8030,7 +8030,7 @@ XzUnpacker_GetExtraSize() returns then number of unconfirmed bytes, if it's in (
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_CXzUnpacker` | XZ stream unpacker state. † |
+| `p` | `const: @CXzUnpacker` | XZ stream unpacker state. † |
 
 **LMX result type:** `UInt64`.
 
@@ -8040,7 +8040,7 @@ UInt64 XzUnpacker_GetExtraSize ( const CXzUnpacker * p )
 
 **Native result:** `UInt64`.
 
-**Call shape [`XzUnpacker_GetExtraSize`](../archive.lm2#L7578):**
+**Call shape [`XzUnpacker_GetExtraSize`](../archive.lm2#L7525):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_GetExtraSize(input_p)
@@ -8056,7 +8056,7 @@ res == SZ_ERROR_NO_ARCHIVE
 
 </details>
 
-Source: [Xz.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L380) · [Xz.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L392)
+Source: [Xz.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-380) · [LMX adapter: archive.lm2:7517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7517) · [Xz.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-392) · [LMX adapter: archive.lm2:7517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7517)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8076,13 +8076,13 @@ void XzUnpacker_Init ( CXzUnpacker * p )
 
 **Native result:** `void`.
 
-**Call shape [`XzUnpacker_Init`](../archive.lm2#L7482):**
+**Call shape [`XzUnpacker_Init`](../archive.lm2#L7425):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_Init(input_p)
 ```
 
-Source: [Xz.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L283)
+Source: [Xz.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-283) · [LMX adapter: archive.lm2:7416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7416)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8094,7 +8094,7 @@ Source: [Xz.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_CXzUnpacker` | XZ stream unpacker state. † |
+| `p` | `const: @CXzUnpacker` | XZ stream unpacker state. † |
 
 **LMX result type:** `BoolInt`.
 
@@ -8104,13 +8104,13 @@ BoolInt XzUnpacker_IsBlockFinished ( const CXzUnpacker * p )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`XzUnpacker_IsBlockFinished`](../archive.lm2#L7559):**
+**Call shape [`XzUnpacker_IsBlockFinished`](../archive.lm2#L7506):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_IsBlockFinished(input_p)
 ```
 
-Source: [Xz.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L408)
+Source: [Xz.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-408) · [LMX adapter: archive.lm2:7501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7501)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8124,7 +8124,7 @@ If you decode full xz stream(s), then you can call XzUnpacker_IsStreamWasFinishe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_CXzUnpacker` | XZ stream unpacker state. † |
+| `p` | `const: @CXzUnpacker` | XZ stream unpacker state. † |
 
 **LMX result type:** `BoolInt`.
 
@@ -8134,13 +8134,13 @@ BoolInt XzUnpacker_IsStreamWasFinished ( const CXzUnpacker * p )
 
 **Native result:** `BoolInt`.
 
-**Call shape [`XzUnpacker_IsStreamWasFinished`](../archive.lm2#L7566):**
+**Call shape [`XzUnpacker_IsStreamWasFinished`](../archive.lm2#L7513):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_IsStreamWasFinished(input_p)
 ```
 
-Source: [Xz.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L373) · [Xz.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L378)
+Source: [Xz.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-373) · [LMX adapter: archive.lm2:7501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7501) · [Xz.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-378) · [LMX adapter: archive.lm2:7501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7501)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8162,13 +8162,13 @@ void XzUnpacker_PrepareToRandomBlockDecoding ( CXzUnpacker * p )
 
 **Native result:** `void`.
 
-**Call shape [`XzUnpacker_PrepareToRandomBlockDecoding`](../archive.lm2#L7489):**
+**Call shape [`XzUnpacker_PrepareToRandomBlockDecoding`](../archive.lm2#L7432):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_PrepareToRandomBlockDecoding(input_p)
 ```
 
-Source: [Xz.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L395) · [Xz.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L407)
+Source: [Xz.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-395) · [LMX adapter: archive.lm2:7416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7416) · [Xz.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-407) · [LMX adapter: archive.lm2:7416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7416)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8190,13 +8190,13 @@ void XzUnpacker_SetOutBuf ( CXzUnpacker * p , Byte * outBuf , size_t outBufSize 
 
 **Native result:** `void`.
 
-**Call shape [`XzUnpacker_SetOutBuf`](../archive.lm2#L6263):**
+**Call shape [`XzUnpacker_SetOutBuf`](../archive.lm2#L6167):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_SetOutBuf(input_p input_outBuf input_outBufSize)
 ```
 
-Source: [Xz.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L284)
+Source: [Xz.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-284) · [LMX adapter: archive.lm2:6158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6158)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8216,13 +8216,13 @@ void Xz_Construct ( CXzStream * p )
 
 **Native result:** `void`.
 
-**Call shape [`Xz_Construct`](../archive.lm2#L7468):**
+**Call shape [`Xz_Construct`](../archive.lm2#L7411):**
 
 ```lm2
 archive\lzma_sdk\Xz_Construct(input_p)
 ```
 
-Source: [Xz.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L125) · [Xz.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L122)
+Source: [Xz.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-125) · [LMX adapter: archive.lm2:7407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7407) · [Xz.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-122) · [LMX adapter: archive.lm2:7407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7407)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8236,7 +8236,7 @@ Source: [Xz.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 |---|---|---|
 | `outStream` | `ISeqOutStreamPtr` | Output-stream interface receiving encoded or decoded bytes. † |
 | `inStream` | `ISeqInStreamPtr` | Input-stream interface supplying compressed or uncompressed bytes. † |
-| `props` | `@const_CXzProps` | XZ encoding configuration combining LZMA2/filter properties, checksum type, block sizing and threading. † |
+| `props` | `const: @CXzProps` | XZ encoding configuration combining LZMA2/filter properties, checksum type, block sizing and threading. † |
 | `progress` | `ICompressProgressPtr` | Progress-reporting callback interface for the compression operation. † |
 
 **LMX result type:** `SRes`.
@@ -8247,13 +8247,13 @@ SRes Xz_Encode ( ISeqOutStreamPtr outStream , ISeqInStreamPtr inStream , const C
 
 **Native result:** `SRes`.
 
-**Call shape [`Xz_Encode`](../archive.lm2#L4805):**
+**Call shape [`Xz_Encode`](../archive.lm2#L4666):**
 
 ```lm2
 archive\lzma_sdk\Xz_Encode(input_outStream input_inStream input_props input_progress)
 ```
 
-Source: [XzEnc.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L55) · [XzEnc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L41)
+Source: [XzEnc.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-55) · [LMX adapter: archive.lm2:4654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4654) · [XzEnc.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-41) · [LMX adapter: archive.lm2:4654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4654)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8275,13 +8275,13 @@ SRes Xz_EncodeEmpty ( ISeqOutStreamPtr outStream )
 
 **Native result:** `SRes`.
 
-**Call shape [`Xz_EncodeEmpty`](../archive.lm2#L4031):**
+**Call shape [`Xz_EncodeEmpty`](../archive.lm2#L4019):**
 
 ```lm2
 archive\lzma_sdk\Xz_EncodeEmpty(input_outStream)
 ```
 
-Source: [XzEnc.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/XzEnc.h#L58)
+Source: [XzEnc.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXzEnc.h&lang=en#line-58) · [LMX adapter: archive.lm2:4014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4014)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8302,13 +8302,13 @@ void Xz_Free ( CXzStream * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`Xz_Free`](../archive.lm2#L6176):**
+**Call shape [`Xz_Free`](../archive.lm2#L6077):**
 
 ```lm2
 archive\lzma_sdk\Xz_Free(input_p input_alloc)
 ```
 
-Source: [Xz.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L126) · [Xz.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L122)
+Source: [Xz.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-126) · [LMX adapter: archive.lm2:6071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6071) · [Xz.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-122) · [LMX adapter: archive.lm2:6071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6071)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8320,7 +8320,7 @@ Source: [Xz.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_CXzStream` | XZ stream index with stream flags, block packed/unpacked sizes and archive starting offset. † |
+| `p` | `const: @CXzStream` | XZ stream index with stream flags, block packed/unpacked sizes and archive starting offset. † |
 
 **LMX result type:** `UInt64`.
 
@@ -8330,13 +8330,13 @@ UInt64 Xz_GetPackSize ( const CXzStream * p )
 
 **Native result:** `UInt64`.
 
-**Call shape [`Xz_GetPackSize`](../archive.lm2#L7544):**
+**Call shape [`Xz_GetPackSize`](../archive.lm2#L7490):**
 
 ```lm2
 archive\lzma_sdk\Xz_GetPackSize(input_p)
 ```
 
-Source: [Xz.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L131) · [Xz.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L122)
+Source: [Xz.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-131) · [LMX adapter: archive.lm2:7484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7484) · [Xz.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-122) · [LMX adapter: archive.lm2:7484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7484)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8348,7 +8348,7 @@ Source: [Xz.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_CXzStream` | XZ stream index with stream flags, block packed/unpacked sizes and archive starting offset. † |
+| `p` | `const: @CXzStream` | XZ stream index with stream flags, block packed/unpacked sizes and archive starting offset. † |
 
 **LMX result type:** `UInt64`.
 
@@ -8358,13 +8358,13 @@ UInt64 Xz_GetUnpackSize ( const CXzStream * p )
 
 **Native result:** `UInt64`.
 
-**Call shape [`Xz_GetUnpackSize`](../archive.lm2#L7549):**
+**Call shape [`Xz_GetUnpackSize`](../archive.lm2#L7496):**
 
 ```lm2
 archive\lzma_sdk\Xz_GetUnpackSize(input_p)
 ```
 
-Source: [Xz.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L130) · [Xz.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L122)
+Source: [Xz.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-130) · [LMX adapter: archive.lm2:7484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7484) · [Xz.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-122) · [LMX adapter: archive.lm2:7484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7484)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8377,7 +8377,7 @@ Source: [Xz.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@CXzStreamFlags` | Receives the validated XZ stream flags, including the integrity-check identifier. † |
-| `buf` | `@const_Byte` | Input XZ stream-header bytes containing signature, flags and header CRC. † |
+| `buf` | `const: @Byte` | Input XZ stream-header bytes containing signature, flags and header CRC. † |
 
 **LMX result type:** `SRes`.
 
@@ -8387,13 +8387,13 @@ SRes Xz_ParseHeader ( CXzStreamFlags * p , const Byte * buf )
 
 **Native result:** `SRes`.
 
-**Call shape [`Xz_ParseHeader`](../archive.lm2#L6165):**
+**Call shape [`Xz_ParseHeader`](../archive.lm2#L6066):**
 
 ```lm2
 archive\lzma_sdk\Xz_ParseHeader(input_p input_buf)
 ```
 
-Source: [Xz.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L106)
+Source: [Xz.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-106) · [LMX adapter: archive.lm2:6059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6059)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8416,13 +8416,13 @@ SRes Xz_ReadHeader ( CXzStreamFlags * p , ISeqInStreamPtr inStream )
 
 **Native result:** `SRes`.
 
-**Call shape [`Xz_ReadHeader`](../archive.lm2#L6153):**
+**Call shape [`Xz_ReadHeader`](../archive.lm2#L6054):**
 
 ```lm2
 archive\lzma_sdk\Xz_ReadHeader(input_p input_inStream)
 ```
 
-Source: [Xz.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L107)
+Source: [Xz.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-107) · [LMX adapter: archive.lm2:6047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6047)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8436,7 +8436,7 @@ Xz.h - Xz interface Igor Pavlov : Public domain
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_Byte` | Input bytes of an XZ variable-length unsigned integer. † |
+| `p` | `const: @Byte` | Input bytes of an XZ variable-length unsigned integer. † |
 | `maxSize` | `size_t` | Maximum input bytes available when decoding the variable-length integer. † |
 | `value` | `@UInt64` | Receives the decoded unsigned integer. † |
 
@@ -8448,13 +8448,13 @@ EXTERN_C_BEGIN unsigned Xz_ReadVarInt ( const Byte * p , size_t maxSize , UInt64
 
 **Native result:** `EXTERN_C_BEGIN unsigned`.
 
-**Call shape [`Xz_ReadVarInt`](../archive.lm2#L6485):**
+**Call shape [`Xz_ReadVarInt`](../archive.lm2#L6401):**
 
 ```lm2
 archive\lzma_sdk\Xz_ReadVarInt(input_p input_maxSize input_value)
 ```
 
-Source: [Xz.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L1) · [Xz.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L24)
+Source: [Xz.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-1) · [LMX adapter: archive.lm2:6391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6391) · [Xz.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-24) · [LMX adapter: archive.lm2:6391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6391)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8479,13 +8479,13 @@ SRes Xz_StateCoder_Bc_SetFromMethod_Func ( IStateCoder * p , UInt64 id , Xz_Func
 
 **Native result:** `SRes`.
 
-**Call shape [`Xz_StateCoder_Bc_SetFromMethod_Func`](../archive.lm2#L6310):**
+**Call shape [`Xz_StateCoder_Bc_SetFromMethod_Func`](../archive.lm2#L6218):**
 
 ```lm2
 archive\lzma_sdk\Xz_StateCoder_Bc_SetFromMethod_Func(input_p input_id input_func input_alloc)
 ```
 
-Source: [Xz.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L198)
+Source: [Xz.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-198) · [LMX adapter: archive.lm2:6206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6206)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8508,13 +8508,13 @@ unsigned Xz_WriteVarInt ( Byte * buf , UInt64 v )
 
 **Native result:** `unsigned`.
 
-**Call shape [`Xz_WriteVarInt`](../archive.lm2#L5121):**
+**Call shape [`Xz_WriteVarInt`](../archive.lm2#L5000):**
 
 ```lm2
 archive\lzma_sdk\Xz_WriteVarInt(input_buf input_v)
 ```
 
-Source: [Xz.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L25)
+Source: [Xz.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-25) · [LMX adapter: archive.lm2:4993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4993)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8534,13 +8534,13 @@ void Xzs_Construct ( CXzs * p )
 
 **Native result:** `void`.
 
-**Call shape [`Xzs_Construct`](../archive.lm2#L7498):**
+**Call shape [`Xzs_Construct`](../archive.lm2#L7442):**
 
 ```lm2
 archive\lzma_sdk\Xzs_Construct(input_p)
 ```
 
-Source: [Xz.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L141) · [Xz.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L138)
+Source: [Xz.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-141) · [LMX adapter: archive.lm2:7437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7437) · [Xz.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-138) · [LMX adapter: archive.lm2:7437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7437)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8561,13 +8561,13 @@ void Xzs_Free ( CXzs * p , ISzAllocPtr alloc )
 
 **Native result:** `void`.
 
-**Call shape [`Xzs_Free`](../archive.lm2#L6294):**
+**Call shape [`Xzs_Free`](../archive.lm2#L6201):**
 
 ```lm2
 archive\lzma_sdk\Xzs_Free(input_p input_alloc)
 ```
 
-Source: [Xz.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L142) · [Xz.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L138)
+Source: [Xz.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-142) · [LMX adapter: archive.lm2:6194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6194) · [Xz.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-138) · [LMX adapter: archive.lm2:6194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6194)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8579,7 +8579,7 @@ Source: [Xz.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_CXzs` | Collection of XZ stream indexes, with stream count, allocated capacity and per-stream block metadata. † |
+| `p` | `const: @CXzs` | Collection of XZ stream indexes, with stream count, allocated capacity and per-stream block metadata. † |
 
 **LMX result type:** `UInt64`.
 
@@ -8589,13 +8589,13 @@ UInt64 Xzs_GetNumBlocks ( const CXzs * p )
 
 **Native result:** `UInt64`.
 
-**Call shape [`Xzs_GetNumBlocks`](../archive.lm2#L7588):**
+**Call shape [`Xzs_GetNumBlocks`](../archive.lm2#L7536):**
 
 ```lm2
 archive\lzma_sdk\Xzs_GetNumBlocks(input_p)
 ```
 
-Source: [Xz.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L149) · [Xz.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L138)
+Source: [Xz.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-149) · [LMX adapter: archive.lm2:7530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7530) · [Xz.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-138) · [LMX adapter: archive.lm2:7530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7530)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8607,7 +8607,7 @@ Source: [Xz.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_CXzs` | Collection of XZ stream indexes, with stream count, allocated capacity and per-stream block metadata. † |
+| `p` | `const: @CXzs` | Collection of XZ stream indexes, with stream count, allocated capacity and per-stream block metadata. † |
 
 **LMX result type:** `UInt64`.
 
@@ -8617,13 +8617,13 @@ UInt64 Xzs_GetUnpackSize ( const CXzs * p )
 
 **Native result:** `UInt64`.
 
-**Call shape [`Xzs_GetUnpackSize`](../archive.lm2#L7593):**
+**Call shape [`Xzs_GetUnpackSize`](../archive.lm2#L7542):**
 
 ```lm2
 archive\lzma_sdk\Xzs_GetUnpackSize(input_p)
 ```
 
-Source: [Xz.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L150) · [Xz.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L138)
+Source: [Xz.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-150) · [LMX adapter: archive.lm2:7530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7530) · [Xz.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-138) · [LMX adapter: archive.lm2:7530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7530)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8651,13 +8651,13 @@ SRes Xzs_ReadBackward ( CXzs * p , ILookInStreamPtr inStream , Int64 * startOffs
 
 **Native result:** `SRes`.
 
-**Call shape [`Xzs_ReadBackward`](../archive.lm2#L6283):**
+**Call shape [`Xzs_ReadBackward`](../archive.lm2#L6189):**
 
 ```lm2
 archive\lzma_sdk\Xzs_ReadBackward(input_p input_inStream input_startOffset input_progress input_alloc)
 ```
 
-Source: [Xz.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L143) · [Xz.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L147) · [Xz.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L138)
+Source: [Xz.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-143) · [LMX adapter: archive.lm2:6172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6172) · [Xz.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-147) · [LMX adapter: archive.lm2:6172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6172) · [Xz.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=en#line-138) · [LMX adapter: archive.lm2:6172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6172)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8679,13 +8679,13 @@ void * z7_AlignedAlloc ( size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`z7_AlignedAlloc`](../archive.lm2#L7613):**
+**Call shape [`z7_AlignedAlloc`](../archive.lm2#L7562):**
 
 ```lm2
 archive\lzma_sdk\z7_AlignedAlloc(input_size)
 ```
 
-Source: [Alloc.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L25)
+Source: [Alloc.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-25) · [LMX adapter: archive.lm2:7547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7547)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8705,13 +8705,13 @@ void z7_AlignedFree ( void * p )
 
 **Native result:** `void`.
 
-**Call shape [`z7_AlignedFree`](../archive.lm2#L6833):**
+**Call shape [`z7_AlignedFree`](../archive.lm2#L6752):**
 
 ```lm2
 archive\lzma_sdk\z7_AlignedFree(input_p)
 ```
 
-Source: [Alloc.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L26)
+Source: [Alloc.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-26) · [LMX adapter: archive.lm2:6742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6742)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8736,13 +8736,13 @@ Byte * z7_BranchConvSt_X86_Dec ( Byte * data , SizeT size , UInt32 pc , UInt32 *
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConvSt_X86_Dec`](../archive.lm2#L5101):**
+**Call shape [`z7_BranchConvSt_X86_Dec`](../archive.lm2#L4979):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConvSt_X86_Dec(input_data input_size input_pc input_state)
 ```
 
-Source: [Bra.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L27)
+Source: [Bra.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-27) · [LMX adapter: archive.lm2:4967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4967)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8767,13 +8767,13 @@ Byte * z7_BranchConvSt_X86_Enc ( Byte * data , SizeT size , UInt32 pc , UInt32 *
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConvSt_X86_Enc`](../archive.lm2#L5109):**
+**Call shape [`z7_BranchConvSt_X86_Enc`](../archive.lm2#L4988):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConvSt_X86_Enc(input_data input_size input_pc input_state)
 ```
 
-Source: [Bra.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L28)
+Source: [Bra.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-28) · [LMX adapter: archive.lm2:4967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4967)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8797,13 +8797,13 @@ Byte * z7_BranchConv_ARM64_Dec ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_ARM64_Dec`](../archive.lm2#L4994):**
+**Call shape [`z7_BranchConv_ARM64_Dec`](../archive.lm2#L4858):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_ARM64_Dec(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L34)
+Source: [Bra.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-34) · [LMX adapter: archive.lm2:4848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4848)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8827,13 +8827,13 @@ Byte * z7_BranchConv_ARM64_Enc ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_ARM64_Enc`](../archive.lm2#L5001):**
+**Call shape [`z7_BranchConv_ARM64_Enc`](../archive.lm2#L4866):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_ARM64_Enc(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L34)
+Source: [Bra.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-34) · [LMX adapter: archive.lm2:4848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4848)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8857,13 +8857,13 @@ Byte * z7_BranchConv_ARMT_Dec ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_ARMT_Dec`](../archive.lm2#L5008):**
+**Call shape [`z7_BranchConv_ARMT_Dec`](../archive.lm2#L4874):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_ARMT_Dec(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L36)
+Source: [Bra.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-36) · [LMX adapter: archive.lm2:4848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4848)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8887,13 +8887,13 @@ Byte * z7_BranchConv_ARMT_Enc ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_ARMT_Enc`](../archive.lm2#L5015):**
+**Call shape [`z7_BranchConv_ARMT_Enc`](../archive.lm2#L4882):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_ARMT_Enc(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L36)
+Source: [Bra.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-36) · [LMX adapter: archive.lm2:4848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4848)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8917,13 +8917,13 @@ Byte * z7_BranchConv_ARM_Dec ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_ARM_Dec`](../archive.lm2#L5022):**
+**Call shape [`z7_BranchConv_ARM_Dec`](../archive.lm2#L4890):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_ARM_Dec(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L35)
+Source: [Bra.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-35) · [LMX adapter: archive.lm2:4848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4848)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8947,13 +8947,13 @@ Byte * z7_BranchConv_ARM_Enc ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_ARM_Enc`](../archive.lm2#L5029):**
+**Call shape [`z7_BranchConv_ARM_Enc`](../archive.lm2#L4898):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_ARM_Enc(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L35)
+Source: [Bra.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-35) · [LMX adapter: archive.lm2:4848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4848)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -8977,13 +8977,13 @@ Byte * z7_BranchConv_IA64_Dec ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_IA64_Dec`](../archive.lm2#L5036):**
+**Call shape [`z7_BranchConv_IA64_Dec`](../archive.lm2#L4906):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_IA64_Dec(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L39)
+Source: [Bra.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-39) · [LMX adapter: archive.lm2:4848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4848)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -9007,13 +9007,13 @@ Byte * z7_BranchConv_IA64_Enc ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_IA64_Enc`](../archive.lm2#L5043):**
+**Call shape [`z7_BranchConv_IA64_Enc`](../archive.lm2#L4914):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_IA64_Enc(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L39)
+Source: [Bra.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-39) · [LMX adapter: archive.lm2:4848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4848)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -9037,13 +9037,13 @@ Byte * z7_BranchConv_PPC_Dec ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_PPC_Dec`](../archive.lm2#L5050):**
+**Call shape [`z7_BranchConv_PPC_Dec`](../archive.lm2#L4922):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_PPC_Dec(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L37)
+Source: [Bra.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-37) · [LMX adapter: archive.lm2:4848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4848)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -9067,13 +9067,13 @@ Byte * z7_BranchConv_PPC_Enc ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_PPC_Enc`](../archive.lm2#L5057):**
+**Call shape [`z7_BranchConv_PPC_Enc`](../archive.lm2#L4930):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_PPC_Enc(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L37)
+Source: [Bra.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-37) · [LMX adapter: archive.lm2:4848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4848)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -9097,13 +9097,13 @@ Byte * z7_BranchConv_RISCV_Dec ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_RISCV_Dec`](../archive.lm2#L5064):**
+**Call shape [`z7_BranchConv_RISCV_Dec`](../archive.lm2#L4938):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_RISCV_Dec(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L40)
+Source: [Bra.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-40) · [LMX adapter: archive.lm2:4848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4848)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -9127,13 +9127,13 @@ Byte * z7_BranchConv_RISCV_Enc ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_RISCV_Enc`](../archive.lm2#L5071):**
+**Call shape [`z7_BranchConv_RISCV_Enc`](../archive.lm2#L4946):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_RISCV_Enc(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L40)
+Source: [Bra.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-40) · [LMX adapter: archive.lm2:4848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4848)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -9157,13 +9157,13 @@ Byte * z7_BranchConv_SPARC_Dec ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_SPARC_Dec`](../archive.lm2#L5078):**
+**Call shape [`z7_BranchConv_SPARC_Dec`](../archive.lm2#L4954):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_SPARC_Dec(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L38)
+Source: [Bra.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-38) · [LMX adapter: archive.lm2:4848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4848)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -9187,13 +9187,13 @@ Byte * z7_BranchConv_SPARC_Enc ( Byte * data , SizeT size , UInt32 pc )
 
 **Native result:** `Byte *`.
 
-**Call shape [`z7_BranchConv_SPARC_Enc`](../archive.lm2#L5085):**
+**Call shape [`z7_BranchConv_SPARC_Enc`](../archive.lm2#L4962):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_SPARC_Enc(input_data input_size input_pc)
 ```
 
-Source: [Bra.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Bra.h#L38)
+Source: [Bra.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBra.h&lang=en#line-38) · [LMX adapter: archive.lm2:4848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4848)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -9215,7 +9215,7 @@ Z7_CRC_UPDATE_FUNC z7_GetFunc_CrcUpdate ( unsigned algo )
 
 **Native result:** `Z7_CRC_UPDATE_FUNC`.
 
-**Call shape [`z7_GetFunc_CrcUpdate`](../archive.lm2#L7636):**
+**Call shape [`z7_GetFunc_CrcUpdate`](../archive.lm2#L7586):**
 
 ```lm2
 archive\lzma_sdk\z7_GetFunc_CrcUpdate(input_algo)
@@ -9223,7 +9223,7 @@ archive\lzma_sdk\z7_GetFunc_CrcUpdate(input_algo)
 
 **C implementation:** [7zCrc.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.c&lang=en#line-377)
 
-Source: [7zCrc.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zCrc.h#L24)
+Source: [7zCrc.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.h&lang=en#line-24) · [LMX adapter: archive.lm2:7580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7580)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -9245,13 +9245,13 @@ void z7_LargePage_Set ( UInt32 flags , size_t pageSize , size_t threshold )
 
 **Native result:** `void`.
 
-**Call shape [`z7_LargePage_Set`](../archive.lm2#L4926):**
+**Call shape [`z7_LargePage_Set`](../archive.lm2#L4789):**
 
 ```lm2
 archive\lzma_sdk\z7_LargePage_Set(input_flags input_pageSize input_threshold)
 ```
 
-Source: [Alloc.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Alloc.h#L51)
+Source: [Alloc.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAlloc.h&lang=en#line-51) · [LMX adapter: archive.lm2:4780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4780)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -9276,7 +9276,7 @@ EXTERN_C_BEGIN void z7_SwapBytes2 ( UInt16 * data , size_t numItems )
 
 **Native result:** `EXTERN_C_BEGIN void`.
 
-**Call shape [`z7_SwapBytes2`](../archive.lm2#L6323):**
+**Call shape [`z7_SwapBytes2`](../archive.lm2#L6231):**
 
 ```lm2
 archive\lzma_sdk\z7_SwapBytes2(input_data input_numItems)
@@ -9295,7 +9295,7 @@ if: hasItem
 
 Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
-Source: [SwapBytes.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/SwapBytes.h#L1) · [SwapBytes.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/SwapBytes.h#L11)
+Source: [SwapBytes.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSwapBytes.h&lang=en#line-1) · [LMX adapter: archive.lm2:6223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6223) · [SwapBytes.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSwapBytes.h&lang=en#line-11) · [LMX adapter: archive.lm2:6223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6223)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -9316,13 +9316,13 @@ void z7_SwapBytes4 ( UInt32 * data , size_t numItems )
 
 **Native result:** `void`.
 
-**Call shape [`z7_SwapBytes4`](../archive.lm2#L6430):**
+**Call shape [`z7_SwapBytes4`](../archive.lm2#L6346):**
 
 ```lm2
 archive\lzma_sdk\z7_SwapBytes4(input_data input_numItems)
 ```
 
-Source: [SwapBytes.h:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/SwapBytes.h#L12)
+Source: [SwapBytes.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSwapBytes.h&lang=en#line-12) · [LMX adapter: archive.lm2:6340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6340)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -9340,13 +9340,13 @@ void z7_SwapBytesPrepare ( void )
 
 **Native result:** `void`.
 
-**Call shape [`z7_SwapBytesPrepare`](../archive.lm2#L6791):**
+**Call shape [`z7_SwapBytesPrepare`](../archive.lm2#L6710):**
 
 ```lm2
 archive\lzma_sdk\z7_SwapBytesPrepare()
 ```
 
-Source: [SwapBytes.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/SwapBytes.h#L13)
+Source: [SwapBytes.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FSwapBytes.h&lang=en#line-13) · [LMX adapter: archive.lm2:6689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6689)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -9360,7 +9360,7 @@ MY_HWCAP_CHECK_FUNC (SHA3)
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | System-control property name queried through sysctlbyname. † |
+| `name` | `const: @char` | System-control property name queried through sysctlbyname. † |
 | `buf` | `@` | Output buffer receiving the queried system-control value. † |
 | `bufSize` | `@size_t` | Length or extent of the data referenced by `buf`. † |
 
@@ -9372,7 +9372,7 @@ int z7_sysctlbyname_Get ( const char * name , void * buf , size_t * bufSize )
 
 **Native result:** `int`.
 
-**Call shape [`z7_sysctlbyname_Get`](../archive.lm2#L4968):**
+**Call shape [`z7_sysctlbyname_Get`](../archive.lm2#L4831):**
 
 ```lm2
 archive\lzma_sdk\z7_sysctlbyname_Get(input_name input_buf input_bufSize)
@@ -9380,7 +9380,7 @@ archive\lzma_sdk\z7_sysctlbyname_Get(input_name input_buf input_bufSize)
 
 **C implementation:** [CpuArch.c:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-956)
 
-Source: [CpuArch.c:942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.c#L942) · [CpuArch.h:713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L713)
+Source: [CpuArch.c:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-942) · [CpuArch.h:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-713) · [LMX adapter: archive.lm2:4821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4821)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -9392,7 +9392,7 @@ Source: [CpuArch.c:942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | System-control property name queried through sysctlbyname. † |
+| `name` | `const: @char` | System-control property name queried through sysctlbyname. † |
 | `val` | `@UInt32` | Receives the queried system-control value as an unsigned 32-bit integer. † |
 
 **LMX result type:** `int`.
@@ -9403,7 +9403,7 @@ int z7_sysctlbyname_Get_UInt32 ( const char * name , UInt32 * val )
 
 **Native result:** `int`.
 
-**Call shape [`z7_sysctlbyname_Get_UInt32`](../archive.lm2#L4953):**
+**Call shape [`z7_sysctlbyname_Get_UInt32`](../archive.lm2#L4816):**
 
 ```lm2
 archive\lzma_sdk\z7_sysctlbyname_Get_UInt32(input_name input_val)
@@ -9411,7 +9411,7 @@ archive\lzma_sdk\z7_sysctlbyname_Get_UInt32(input_name input_val)
 
 **C implementation:** [CpuArch.c:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-961)
 
-Source: [CpuArch.h:714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L714)
+Source: [CpuArch.h:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-714) · [LMX adapter: archive.lm2:4809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4809)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -9423,7 +9423,7 @@ Source: [CpuArch.h:714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `UInt32_array_4` | Output CPUID register words in EAX, EBX, ECX, EDX order. † |
+| `a` | `@[]UInt32` | Output CPUID register words in EAX, EBX, ECX, EDX order. † |
 | `function` | `UInt32` | CPUID query leaf placed in EAX. † |
 
 **LMX result type:** `EXTERN_C_BEGIN_void_Z7_FASTCALL`.
@@ -9434,7 +9434,7 @@ EXTERN_C_BEGIN void Z7_FASTCALL z7_x86_cpuid ( UInt32 a [ 4 ] , UInt32 function 
 
 **Native result:** `EXTERN_C_BEGIN void Z7_FASTCALL`.
 
-**Call shape [`z7_x86_cpuid`](../archive.lm2#L4886):**
+**Call shape [`z7_x86_cpuid`](../archive.lm2#L4748):**
 
 ```lm2
 archive\lzma_sdk\z7_x86_cpuid(input_a input_function)
@@ -9442,7 +9442,7 @@ archive\lzma_sdk\z7_x86_cpuid(input_a input_function)
 
 **C implementation — source variants:** [CpuArch.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-84) · [CpuArch.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-147) · [CpuArch.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-195)
 
-Source: [CpuArch.h:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L671)
+Source: [CpuArch.h:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-671) · [LMX adapter: archive.lm2:4741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-4741)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
 
@@ -9462,7 +9462,7 @@ UInt32 Z7_FASTCALL z7_x86_cpuid_GetMaxFunc ( void )
 
 **Native result:** `UInt32 Z7_FASTCALL`.
 
-**Call shape [`z7_x86_cpuid_GetMaxFunc`](../archive.lm2#L6767):**
+**Call shape [`z7_x86_cpuid_GetMaxFunc`](../archive.lm2#L6686):**
 
 ```lm2
 archive\lzma_sdk\z7_x86_cpuid_GetMaxFunc()
@@ -9470,6 +9470,6 @@ archive\lzma_sdk\z7_x86_cpuid_GetMaxFunc()
 
 **C implementation — source variants:** [CpuArch.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-152) · [CpuArch.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.c&lang=en#line-161)
 
-Source: [CpuArch.h:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/CpuArch.h#L672)
+Source: [CpuArch.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FCpuArch.h&lang=en#line-672) · [LMX adapter: archive.lm2:6681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-6681)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)

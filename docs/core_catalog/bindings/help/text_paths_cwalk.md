@@ -9,7 +9,7 @@ Use Unix path rules. Provide C string `/a/./b/../c` and a separate eight-byte ou
 
 ```lm2
 SimplifyPath:
-    const_char_ptr: path
+    const: @char: path
     @char: buffer
     return: size_t
     run:
@@ -48,8 +48,8 @@ Changes the basename of a file path.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | The original path which will be used for the modified path. |
-| `new_basename` | `const_char_ptr` | The new basename which will replace the old one. |
+| `path` | `const: @char` | The original path which will be used for the modified path. |
+| `new_basename` | `const: @char` | The new basename which will replace the old one. |
 | `buffer` | `@char` | The buffer where the changed path will be written to. |
 | `buffer_size` | `size_t` | The size of the result buffer where the changed path is written to. |
 
@@ -62,7 +62,7 @@ CWK_PUBLIC size_t cwk_path_change_basename ( const char * path , const char * ne
 **Result:** Returns the size which the complete new path would have if it was
 not truncated.
 
-**Call shape [`cwk_path_change_basename`](../os.lm2#L6196):**
+**Call shape [`cwk_path_change_basename`](../os.lm2#L6160):**
 
 ```lm2
 os\path\cwalk\cwk_path_change_basename(input_path input_new_basename input_buffer input_buffer_size)
@@ -82,9 +82,9 @@ path may be the same memory address as the buffer.
 
 **C implementation:** [cwalk.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-972)
 
-Source: [cwalk.h:231](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L231) · [cwalk.h:249](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L249)
+Source: [cwalk.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-231) · [LMX adapter: os.lm2:6147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6147) · [cwalk.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-249) · [LMX adapter: os.lm2:6147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6147)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_change_basename](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L249)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:249 (cwalk: cwk_path_change_basename)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-249) · [LMX adapter: os.lm2:6147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6147)
 
 
 <a id="method-capi_a8bd7373d7c02b53"></a>
@@ -96,8 +96,8 @@ Changes the extension of a file path.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | The path which will be used to make the change. |
-| `new_extension` | `const_char_ptr` | The extension which will be placed within the new path. |
+| `path` | `const: @char` | The path which will be used to make the change. |
+| `new_extension` | `const: @char` | The extension which will be placed within the new path. |
 | `buffer` | `@char` | The output buffer where the result will be written to. |
 | `buffer_size` | `size_t` | The size of the output buffer where the result will be written to. |
 
@@ -110,7 +110,7 @@ CWK_PUBLIC size_t cwk_path_change_extension ( const char * path , const char * n
 **Result:** Returns the total size which the output would have if it was not
 truncated.
 
-**Call shape [`cwk_path_change_extension`](../os.lm2#L6213):**
+**Call shape [`cwk_path_change_extension`](../os.lm2#L6177):**
 
 ```lm2
 os\path\cwalk\cwk_path_change_extension(input_path input_new_extension input_buffer input_buffer_size)
@@ -132,9 +132,9 @@ path may be the same memory address as the buffer.
 
 **C implementation:** [cwalk.c:1075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1075)
 
-Source: [cwalk.h:294](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L294) · [cwalk.h:315](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L315)
+Source: [cwalk.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-294) · [LMX adapter: os.lm2:6164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6164) · [cwalk.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-315) · [LMX adapter: os.lm2:6164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6164)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_change_extension](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L315)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:315 (cwalk: cwk_path_change_extension)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-315) · [LMX adapter: os.lm2:6164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6164)
 
 <a id="scenario-data_path_extension"></a>
 **Change an output file extension**
@@ -152,7 +152,7 @@ PathExtension:
         []char: sourcePath "archive/report.csv\0"
         []char: newExtension ".json\0"
         @char: output Standard\malloc(128)
-        const_char_ptr: extension 0
+        @char: extension 0
         size_t: length 0
         Standard\assert(output != 0)
         os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
@@ -179,8 +179,8 @@ Changes the root of a path.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | The original path which will get a new root. |
-| `new_root` | `const_char_ptr` | The new root which will be placed in the path. |
+| `path` | `const: @char` | The original path which will get a new root. |
+| `new_root` | `const: @char` | The new root which will be placed in the path. |
 | `buffer` | `@char` | The output buffer where the result is written to. |
 | `buffer_size` | `size_t` | The size of the output buffer where the result is written to. |
 
@@ -192,7 +192,7 @@ CWK_PUBLIC size_t cwk_path_change_root ( const char * path , const char * new_ro
 
 **Result:** Returns the total amount of characters of the new path.
 
-**Call shape [`cwk_path_change_root`](../os.lm2#L6230):**
+**Call shape [`cwk_path_change_root`](../os.lm2#L6194):**
 
 ```lm2
 os\path\cwalk\cwk_path_change_root(input_path input_new_root input_buffer input_buffer_size)
@@ -212,9 +212,9 @@ characters which the resulting path would take if it was not truncated
 
 **C implementation:** [cwalk.c:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-895)
 
-Source: [cwalk.h:171](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L171) · [cwalk.h:188](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L188)
+Source: [cwalk.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-171) · [LMX adapter: os.lm2:6181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6181) · [cwalk.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-188) · [LMX adapter: os.lm2:6181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6181)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_change_root](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L188)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:188 (cwalk: cwk_path_change_root)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-188) · [LMX adapter: os.lm2:6181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6181)
 
 
 <a id="method-capi_8ee943a741172dff"></a>
@@ -227,7 +227,7 @@ Changes the content of a segment.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `segment` | `@struct_cwk_segment` | The segment which will be modifier. |
-| `value` | `const_char_ptr` | The new content of the segment. |
+| `value` | `const: @char` | The new content of the segment. |
 | `buffer` | `@char` | The buffer where the modified path will be written to. |
 | `buffer_size` | `size_t` | The size of the output buffer. |
 
@@ -240,7 +240,7 @@ CWK_PUBLIC size_t cwk_path_change_segment ( struct cwk_segment * segment , const
 **Result:** Returns the total size which would have been written if the output
 was not truncated.
 
-**Call shape [`cwk_path_change_segment`](../os.lm2#L6321):**
+**Call shape [`cwk_path_change_segment`](../os.lm2#L6285):**
 
 ```lm2
 os\path\cwalk\cwk_path_change_segment(input_segment input_value input_buffer input_buffer_size)
@@ -260,9 +260,9 @@ the segment and the submitted buffer may be the same.
 
 **C implementation:** [cwalk.c:1361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1361)
 
-Source: [cwalk.h:426](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L426) · [cwalk.h:443](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L443)
+Source: [cwalk.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-426) · [LMX adapter: os.lm2:6272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6272) · [cwalk.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-443) · [LMX adapter: os.lm2:6272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6272)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_change_segment](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L443)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:443 (cwalk: cwk_path_change_segment)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-443) · [LMX adapter: os.lm2:6272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6272)
 
 
 <a id="method-capi_216201e0298dc98c"></a>
@@ -274,8 +274,8 @@ Generates an absolute path based on a base.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `base` | `const_char_ptr` | The absolute base path on which the relative path will be applied. |
-| `path` | `const_char_ptr` | The relative path which will be applied on the base path. |
+| `base` | `const: @char` | The absolute base path on which the relative path will be applied. |
+| `path` | `const: @char` | The relative path which will be applied on the base path. |
 | `buffer` | `@char` | The buffer where the result will be written to. |
 | `buffer_size` | `size_t` | The size of the result buffer. |
 
@@ -287,7 +287,7 @@ CWK_PUBLIC size_t cwk_path_get_absolute ( const char * base , const char * path 
 
 **Result:** Returns the total amount of characters of the new absolute path.
 
-**Call shape [`cwk_path_get_absolute`](../os.lm2#L6162):**
+**Call shape [`cwk_path_get_absolute`](../os.lm2#L6126):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_absolute(input_base input_path input_buffer input_buffer_size)
@@ -309,9 +309,9 @@ null-terminating character).
 
 **C implementation:** [cwalk.c:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-681)
 
-Source: [cwalk.h:74](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L74) · [cwalk.h:93](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L93)
+Source: [cwalk.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-74) · [LMX adapter: os.lm2:6113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6113) · [cwalk.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-93) · [LMX adapter: os.lm2:6113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6113)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_absolute](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L93)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:93 (cwalk: cwk_path_get_absolute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-93) · [LMX adapter: os.lm2:6113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6113)
 
 
 <a id="method-capi_f6ccd4486c2de713"></a>
@@ -323,8 +323,8 @@ Gets the basename of a file path.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | The path which will be inspected. |
-| `basename` | `const_char_ptr_ptr` | The output of the basename pointer. |
+| `path` | `const: @char` | The path which will be inspected. |
+| `basename` | `const: @@char` | The output of the basename pointer. |
 | `length` | `@size_t` | The output of the length of the basename. This may be null if not required. |
 
 ```c
@@ -333,7 +333,7 @@ CWK_PUBLIC void cwk_path_get_basename ( const char * path , const char * * basen
 
 **Native result:** `void`.
 
-**Call shape [`cwk_path_get_basename`](../os.lm2#L6112):**
+**Call shape [`cwk_path_get_basename`](../os.lm2#L6076):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_basename(input_path input_basename input_length)
@@ -353,9 +353,9 @@ available.
 
 **C implementation:** [cwalk.c:947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-947)
 
-Source: [cwalk.h:213](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L213) · [cwalk.h:228](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L228)
+Source: [cwalk.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-213) · [LMX adapter: os.lm2:6067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6067) · [cwalk.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-228) · [LMX adapter: os.lm2:6067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6067)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_basename](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L228)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:228 (cwalk: cwk_path_get_basename)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-228) · [LMX adapter: os.lm2:6067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6067)
 
 
 <a id="method-capi_1c7dbb91c503421f"></a>
@@ -367,7 +367,7 @@ Gets the dirname of a file path.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | The path which will be inspected. |
+| `path` | `const: @char` | The path which will be inspected. |
 | `length` | `@size_t` | The length of the dirname. |
 
 ```c
@@ -376,7 +376,7 @@ CWK_PUBLIC void cwk_path_get_dirname ( const char * path , size_t * length )
 
 **Native result:** `void`.
 
-**Call shape [`cwk_path_get_dirname`](../os.lm2#L6274):**
+**Call shape [`cwk_path_get_dirname`](../os.lm2#L6238):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_dirname(input_path input_length)
@@ -394,9 +394,9 @@ always equal to the submitted path pointer.
 
 **C implementation:** [cwalk.c:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1021)
 
-Source: [cwalk.h:252](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L252) · [cwalk.h:263](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L263)
+Source: [cwalk.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-252) · [LMX adapter: os.lm2:6231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6231) · [cwalk.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-263) · [LMX adapter: os.lm2:6231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6231)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_dirname](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L263)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:263 (cwalk: cwk_path_get_dirname)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-263) · [LMX adapter: os.lm2:6231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6231)
 
 
 <a id="method-capi_490390dac14bebc0"></a>
@@ -408,8 +408,8 @@ Gets the extension of a file path.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | The path which will be inspected. |
-| `extension` | `const_char_ptr_ptr` | The output of the extension pointer. |
+| `path` | `const: @char` | The path which will be inspected. |
+| `extension` | `const: @@char` | The output of the extension pointer. |
 | `length` | `@size_t` | The output of the length of the extension. |
 
 **LMX result type:** `native_bool`.
@@ -420,7 +420,7 @@ CWK_PUBLIC bool cwk_path_get_extension ( const char * path , const char * * exte
 
 **Result:** Returns true if an extension is found or false otherwise.
 
-**Call shape [`cwk_path_get_extension`](../os.lm2#L6127):**
+**Call shape [`cwk_path_get_extension`](../os.lm2#L6091):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_extension(input_path input_extension input_length)
@@ -440,9 +440,9 @@ won't be touched and false will be returned.
 
 **C implementation:** [cwalk.c:1038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1038)
 
-Source: [cwalk.h:265](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L265) · [cwalk.h:280](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L280)
+Source: [cwalk.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-265) · [LMX adapter: os.lm2:6080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6080) · [cwalk.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-280) · [LMX adapter: os.lm2:6080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6080)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_extension](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L280)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:280 (cwalk: cwk_path_get_extension)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-280) · [LMX adapter: os.lm2:6080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6080)
 
 
 <a id="method-capi_a3ed9c04ac6e8da5"></a>
@@ -454,7 +454,7 @@ Gets the first segment of a path.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | The path which will be inspected. |
+| `path` | `const: @char` | The path which will be inspected. |
 | `segment` | `@struct_cwk_segment` | The segment which will be extracted. |
 
 **LMX result type:** `native_bool`.
@@ -465,7 +465,7 @@ CWK_PUBLIC bool cwk_path_get_first_segment ( const char * path , struct cwk_segm
 
 **Result:** Returns true if there is a segment or false if there is none.
 
-**Call shape [`cwk_path_get_first_segment`](../os.lm2#L6295):**
+**Call shape [`cwk_path_get_first_segment`](../os.lm2#L6259):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_first_segment(input_path input_segment)
@@ -482,9 +482,9 @@ counts all characters until the next separator (excluding the separator).
 
 **C implementation:** [cwalk.c:1227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1227)
 
-Source: [cwalk.h:357](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L357) · [cwalk.h:368](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L368)
+Source: [cwalk.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-357) · [LMX adapter: os.lm2:6250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6250) · [cwalk.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-368) · [LMX adapter: os.lm2:6250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6250)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_first_segment](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L368)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:368 (cwalk: cwk_path_get_first_segment)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-368) · [LMX adapter: os.lm2:6250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6250)
 
 
 <a id="method-capi_4a01ef7cfcfaeab9"></a>
@@ -496,8 +496,8 @@ Finds common portions in two paths.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path_base` | `const_char_ptr` | The base path which will be compared with the other path. |
-| `path_other` | `const_char_ptr` | The other path which will compared with the base path. |
+| `path_base` | `const: @char` | The base path which will be compared with the other path. |
+| `path_other` | `const: @char` | The other path which will compared with the base path. |
 
 **LMX result type:** `size_t`.
 
@@ -507,7 +507,7 @@ CWK_PUBLIC size_t cwk_path_get_intersection ( const char * path_base , const cha
 
 **Result:** Returns the number of characters which are common in the base path.
 
-**Call shape [`cwk_path_get_intersection`](../os.lm2#L6011):**
+**Call shape [`cwk_path_get_intersection`](../os.lm2#L5985):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_intersection(input_path_base input_path_other)
@@ -524,9 +524,9 @@ path.
 
 **C implementation:** [cwalk.c:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1158)
 
-Source: [cwalk.h:343](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L343) · [cwalk.h:354](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L354)
+Source: [cwalk.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-343) · [LMX adapter: os.lm2:5976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5976) · [cwalk.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-354) · [LMX adapter: os.lm2:5976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5976)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_intersection](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L354)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:354 (cwalk: cwk_path_get_intersection)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-354) · [LMX adapter: os.lm2:5976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5976)
 
 
 <a id="method-capi_d21933e8977a4e19"></a>
@@ -538,7 +538,7 @@ Gets the last segment of the path.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | The path which will be inspected. |
+| `path` | `const: @char` | The path which will be inspected. |
 | `segment` | `@struct_cwk_segment` | The segment which will be extracted. |
 
 **LMX result type:** `native_bool`.
@@ -549,7 +549,7 @@ CWK_PUBLIC bool cwk_path_get_last_segment ( const char * path , struct cwk_segme
 
 **Result:** Returns true if there is a segment or false if there is none.
 
-**Call shape [`cwk_path_get_last_segment`](../os.lm2#L6303):**
+**Call shape [`cwk_path_get_last_segment`](../os.lm2#L6267):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_last_segment(input_path input_segment)
@@ -568,9 +568,9 @@ characters until the end of the path (excluding the separator).
 
 **C implementation:** [cwalk.c:1242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1242)
 
-Source: [cwalk.h:371](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L371) · [cwalk.h:384](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L384)
+Source: [cwalk.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-371) · [LMX adapter: os.lm2:6250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6250) · [cwalk.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-384) · [LMX adapter: os.lm2:6250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6250)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_last_segment](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L384)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:384 (cwalk: cwk_path_get_last_segment)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-384) · [LMX adapter: os.lm2:6250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6250)
 
 
 <a id="method-capi_6cdac48814727d0f"></a>
@@ -592,7 +592,7 @@ CWK_PUBLIC bool cwk_path_get_next_segment ( struct cwk_segment * segment )
 
 **Result:** Returns true if another segment was found or false otherwise.
 
-**Call shape [`cwk_path_get_next_segment`](../os.lm2#L6356):**
+**Call shape [`cwk_path_get_next_segment`](../os.lm2#L6320):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_next_segment(input_segment)
@@ -609,9 +609,9 @@ unchanged and false is returned.
 
 **C implementation:** [cwalk.c:1261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1261)
 
-Source: [cwalk.h:387](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L387) · [cwalk.h:397](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L397)
+Source: [cwalk.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-387) · [LMX adapter: os.lm2:6313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6313) · [cwalk.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-397) · [LMX adapter: os.lm2:6313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6313)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_next_segment](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L397)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:397 (cwalk: cwk_path_get_next_segment)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-397) · [LMX adapter: os.lm2:6313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6313)
 
 
 <a id="method-capi_a367a53e0140b6f9"></a>
@@ -634,7 +634,7 @@ CWK_PUBLIC bool cwk_path_get_previous_segment ( struct cwk_segment * segment )
 **Result:** Returns true if there is a segment before this one or false
 otherwise.
 
-**Call shape [`cwk_path_get_previous_segment`](../os.lm2#L6363):**
+**Call shape [`cwk_path_get_previous_segment`](../os.lm2#L6327):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_previous_segment(input_segment)
@@ -651,9 +651,9 @@ unchanged and false is returned.
 
 **C implementation:** [cwalk.c:1299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1299)
 
-Source: [cwalk.h:399](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L399) · [cwalk.h:410](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L410)
+Source: [cwalk.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-399) · [LMX adapter: os.lm2:6313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6313) · [cwalk.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-410) · [LMX adapter: os.lm2:6313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6313)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_previous_segment](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L410)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:410 (cwalk: cwk_path_get_previous_segment)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-410) · [LMX adapter: os.lm2:6313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6313)
 
 
 <a id="method-capi_8bdafbb7f8f05bcb"></a>
@@ -665,8 +665,8 @@ Generates a relative path based on a base.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `base_directory` | `const_char_ptr` | The base path from which the relative path will start. |
-| `path` | `const_char_ptr` | The target path where the relative path will point to. |
+| `base_directory` | `const: @char` | The base path from which the relative path will start. |
+| `path` | `const: @char` | The target path where the relative path will point to. |
 | `buffer` | `@char` | The buffer where the result will be written to. |
 | `buffer_size` | `size_t` | The size of the result buffer. |
 
@@ -678,7 +678,7 @@ CWK_PUBLIC size_t cwk_path_get_relative ( const char * base_directory , const ch
 
 **Result:** Returns the total amount of characters of the full path.
 
-**Call shape [`cwk_path_get_relative`](../os.lm2#L6145):**
+**Call shape [`cwk_path_get_relative`](../os.lm2#L6109):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_relative(input_base_directory input_path input_buffer input_buffer_size)
@@ -699,9 +699,9 @@ truncated (excluding the null-terminating character).
 
 **C implementation:** [cwalk.c:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-753)
 
-Source: [cwalk.h:96](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L96) · [cwalk.h:114](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L114)
+Source: [cwalk.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-96) · [LMX adapter: os.lm2:6096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6096) · [cwalk.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-114) · [LMX adapter: os.lm2:6096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6096)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_relative](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L114)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:114 (cwalk: cwk_path_get_relative)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-114) · [LMX adapter: os.lm2:6096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6096)
 
 <a id="scenario-data_path_relative"></a>
 **Construct a relative link**
@@ -747,7 +747,7 @@ Determines the root of a path.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | The path which will be inspected. |
+| `path` | `const: @char` | The path which will be inspected. |
 | `length` | `@size_t` | The output of the root length. |
 
 ```c
@@ -756,7 +756,7 @@ CWK_PUBLIC void cwk_path_get_root ( const char * path , size_t * length )
 
 **Native result:** `void`.
 
-**Call shape [`cwk_path_get_root`](../os.lm2#L6281):**
+**Call shape [`cwk_path_get_root`](../os.lm2#L6245):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_root(input_path input_length)
@@ -773,9 +773,9 @@ length will be set to zero.
 
 **C implementation:** [cwalk.c:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-884)
 
-Source: [cwalk.h:159](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L159) · [cwalk.h:169](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L169)
+Source: [cwalk.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-159) · [LMX adapter: os.lm2:6231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6231) · [cwalk.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-169) · [LMX adapter: os.lm2:6231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6231)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_root](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L169)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:169 (cwalk: cwk_path_get_root)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-169) · [LMX adapter: os.lm2:6231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6231)
 
 
 <a id="method-capi_ba6c3f7205f18531"></a>
@@ -787,7 +787,7 @@ Gets the type of the submitted path segment.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `segment` | `@const_struct_cwk_segment` | The segment which will be inspected. |
+| `segment` | `const: @struct_cwk_segment` | The segment which will be inspected. |
 
 **LMX result type:** `enum_cwk_segment_type`.
 
@@ -797,7 +797,7 @@ CWK_PUBLIC enum cwk_segment_type cwk_path_get_segment_type ( const struct cwk_se
 
 **Result:** Returns the type of the segment.
 
-**Call shape [`cwk_path_get_segment_type`](../os.lm2#L6344):**
+**Call shape [`cwk_path_get_segment_type`](../os.lm2#L6308):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_segment_type(input_segment)
@@ -815,9 +815,9 @@ CWK_CURRENT is a "./" and a CWK_BACK a "../" segment.
 
 **C implementation:** [cwalk.c:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1330)
 
-Source: [cwalk.h:412](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L412) · [cwalk.h:423](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L423)
+Source: [cwalk.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-412) · [LMX adapter: os.lm2:6301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6301) · [cwalk.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-423) · [LMX adapter: os.lm2:6301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6301)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_segment_type](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L423)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:423 (cwalk: cwk_path_get_segment_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-423) · [LMX adapter: os.lm2:6301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6301)
 
 
 <a id="method-capi_825eaee5cbc088aa"></a>
@@ -837,7 +837,7 @@ CWK_PUBLIC enum cwk_path_style cwk_path_get_style ( void )
 
 **Result:** Returns the current path style configuration.
 
-**Call shape [`cwk_path_get_style`](../os.lm2#L6332):**
+**Call shape [`cwk_path_get_style`](../os.lm2#L6296):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_style()
@@ -853,9 +853,9 @@ paths. This configuration determines how paths are parsed and generated.
 
 **C implementation:** [cwalk.c:1475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1475)
 
-Source: [cwalk.h:484](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L484) · [cwalk.h:492](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L492)
+Source: [cwalk.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-484) · [LMX adapter: os.lm2:6289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6289) · [cwalk.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-492) · [LMX adapter: os.lm2:6289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6289)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_style](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L492)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:492 (cwalk: cwk_path_get_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-492) · [LMX adapter: os.lm2:6289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6289)
 
 
 <a id="method-capi_3c35b8300cc05418"></a>
@@ -867,7 +867,7 @@ Guesses the path style.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | The path which will be inspected. |
+| `path` | `const: @char` | The path which will be inspected. |
 
 **LMX result type:** `enum_cwk_path_style`.
 
@@ -877,7 +877,7 @@ CWK_PUBLIC enum cwk_path_style cwk_path_guess_style ( const char * path )
 
 **Result:** Returns the style which is most likely used for the path.
 
-**Call shape [`cwk_path_guess_style`](../os.lm2#L6022):**
+**Call shape [`cwk_path_guess_style`](../os.lm2#L5996):**
 
 ```lm2
 os\path\cwalk\cwk_path_guess_style(input_path)
@@ -894,9 +894,9 @@ path and return the style which is more likely used in the path.
 
 **C implementation:** [cwalk.c:1414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1414)
 
-Source: [cwalk.h:459](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L459) · [cwalk.h:469](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L469)
+Source: [cwalk.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-459) · [LMX adapter: os.lm2:5989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5989) · [cwalk.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-469) · [LMX adapter: os.lm2:5989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5989)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_guess_style](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L469)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:469 (cwalk: cwk_path_guess_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-469) · [LMX adapter: os.lm2:5989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5989)
 
 
 <a id="method-capi_3b21db6a7aba0a1a"></a>
@@ -908,7 +908,7 @@ Determines whether the file path has an extension.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | The path which will be inspected. |
+| `path` | `const: @char` | The path which will be inspected. |
 
 **LMX result type:** `native_bool`.
 
@@ -918,7 +918,7 @@ CWK_PUBLIC bool cwk_path_has_extension ( const char * path )
 
 **Result:** Returns true if the path has an extension or false otherwise.
 
-**Call shape [`cwk_path_has_extension`](../os.lm2#L6033):**
+**Call shape [`cwk_path_has_extension`](../os.lm2#L6007):**
 
 ```lm2
 os\path\cwalk\cwk_path_has_extension(input_path)
@@ -948,9 +948,9 @@ This will evaluate to true if the last segment of the path contains a dot.
 
 **C implementation:** [cwalk.c:1066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1066)
 
-Source: [cwalk.h:283](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L283) · [cwalk.h:292](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L292)
+Source: [cwalk.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-283) · [LMX adapter: os.lm2:6000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6000) · [cwalk.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-292) · [LMX adapter: os.lm2:6000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6000)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_has_extension](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L292)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:292 (cwalk: cwk_path_has_extension)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-292) · [LMX adapter: os.lm2:6000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6000)
 
 
 <a id="method-capi_57429dc8c975e83d"></a>
@@ -962,7 +962,7 @@ Determine whether the path is absolute or not.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | The path which will be checked. |
+| `path` | `const: @char` | The path which will be checked. |
 
 **LMX result type:** `native_bool`.
 
@@ -972,7 +972,7 @@ CWK_PUBLIC bool cwk_path_is_absolute ( const char * path )
 
 **Result:** Returns true if the path is absolute or false otherwise.
 
-**Call shape [`cwk_path_is_absolute`](../os.lm2#L6040):**
+**Call shape [`cwk_path_is_absolute`](../os.lm2#L6014):**
 
 ```lm2
 os\path\cwalk\cwk_path_is_absolute(input_path)
@@ -1002,9 +1002,9 @@ considered to be absolute if the root ends with a separator.
 
 **C implementation:** [cwalk.c:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-929)
 
-Source: [cwalk.h:191](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L191) · [cwalk.h:200](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L200)
+Source: [cwalk.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-191) · [LMX adapter: os.lm2:6000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6000) · [cwalk.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-200) · [LMX adapter: os.lm2:6000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6000)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_is_absolute](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L200)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:200 (cwalk: cwk_path_is_absolute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-200) · [LMX adapter: os.lm2:6000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6000)
 
 
 <a id="method-capi_373e6cb7184a409a"></a>
@@ -1016,7 +1016,7 @@ Determine whether the path is relative or not.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | The path which will be checked. |
+| `path` | `const: @char` | The path which will be checked. |
 
 **LMX result type:** `native_bool`.
 
@@ -1026,7 +1026,7 @@ CWK_PUBLIC bool cwk_path_is_relative ( const char * path )
 
 **Result:** Returns true if the path is relative or false otherwise.
 
-**Call shape [`cwk_path_is_relative`](../os.lm2#L6047):**
+**Call shape [`cwk_path_is_relative`](../os.lm2#L6021):**
 
 ```lm2
 os\path\cwalk\cwk_path_is_relative(input_path)
@@ -1042,9 +1042,9 @@ considered to be relative if the root does not end with a separator.
 
 **C implementation:** [cwalk.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-941)
 
-Source: [cwalk.h:202](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L202) · [cwalk.h:211](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L211)
+Source: [cwalk.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-202) · [LMX adapter: os.lm2:6000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6000) · [cwalk.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-211) · [LMX adapter: os.lm2:6000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6000)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_is_relative](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L211)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:211 (cwalk: cwk_path_is_relative)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-211) · [LMX adapter: os.lm2:6000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6000)
 
 
 <a id="method-capi_670ea66024d36ce0"></a>
@@ -1056,7 +1056,7 @@ Checks whether the submitted pointer points to a separator.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | Character data processed by this text operation. † |
+| `str` | `const: @char` | Character data processed by this text operation. † |
 
 **LMX result type:** `native_bool`.
 
@@ -1066,7 +1066,7 @@ CWK_PUBLIC bool cwk_path_is_separator ( const char * str )
 
 **Result:** Returns true if it is a separator, or false otherwise.
 
-**Call shape [`cwk_path_is_separator`](../os.lm2#L6058):**
+**Call shape [`cwk_path_is_separator`](../os.lm2#L6032):**
 
 ```lm2
 os\path\cwalk\cwk_path_is_separator(input_str)
@@ -1098,9 +1098,9 @@ otherwise.
 
 **C implementation:** [cwalk.c:1344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1344)
 
-Source: [cwalk.h:446](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L446) · [cwalk.h:457](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L457)
+Source: [cwalk.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-446) · [LMX adapter: os.lm2:6025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6025) · [cwalk.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-457) · [LMX adapter: os.lm2:6025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6025)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_is_separator](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L457)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:457 (cwalk: cwk_path_is_separator)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-457) · [LMX adapter: os.lm2:6025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6025)
 
 
 <a id="method-capi_56b69d2109e12f89"></a>
@@ -1112,8 +1112,8 @@ Joins two paths together.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path_a` | `const_char_ptr` | The first path which comes first. |
-| `path_b` | `const_char_ptr` | The second path which comes after the first. |
+| `path_a` | `const: @char` | The first path which comes first. |
+| `path_b` | `const: @char` | The second path which comes after the first. |
 | `buffer` | `@char` | The buffer where the result will be written to. |
 | `buffer_size` | `size_t` | The size of the result buffer. |
 
@@ -1125,7 +1125,7 @@ CWK_PUBLIC size_t cwk_path_join ( const char * path_a , const char * path_b , ch
 
 **Result:** Returns the total amount of characters of the full, combined path.
 
-**Call shape [`cwk_path_join`](../os.lm2#L6179):**
+**Call shape [`cwk_path_join`](../os.lm2#L6143):**
 
 ```lm2
 os\path\cwalk\cwk_path_join(input_path_a input_path_b input_buffer input_buffer_size)
@@ -1147,9 +1147,9 @@ null-terminating character).
 
 **C implementation:** [cwalk.c:860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-860)
 
-Source: [cwalk.h:117](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L117) · [cwalk.h:135](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L135)
+Source: [cwalk.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-117) · [LMX adapter: os.lm2:6130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6130) · [cwalk.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-135) · [LMX adapter: os.lm2:6130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6130)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_join](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L135)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:135 (cwalk: cwk_path_join)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-135) · [LMX adapter: os.lm2:6130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6130)
 
 
 <a id="method-capi_981e5c75a2c15d7d"></a>
@@ -1161,7 +1161,7 @@ Joins multiple paths together.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `paths` | `const_char_ptr_ptr` | An array of paths which will be joined. |
+| `paths` | `const: @@char` | An array of paths which will be joined. |
 | `buffer` | `@char` | The buffer where the result will be written to. |
 | `buffer_size` | `size_t` | The size of the result buffer. |
 
@@ -1173,7 +1173,7 @@ CWK_PUBLIC size_t cwk_path_join_multiple ( const char * * paths , char * buffer 
 
 **Result:** Returns the total amount of characters of the full, combined path.
 
-**Call shape [`cwk_path_join_multiple`](../os.lm2#L6246):**
+**Call shape [`cwk_path_join_multiple`](../os.lm2#L6210):**
 
 ```lm2
 os\path\cwalk\cwk_path_join_multiple(input_paths input_buffer input_buffer_size)
@@ -1196,9 +1196,9 @@ null-terminating character).
 
 **C implementation:** [cwalk.c:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-876)
 
-Source: [cwalk.h:138](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L138) · [cwalk.h:156](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L156)
+Source: [cwalk.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-138) · [LMX adapter: os.lm2:6199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6199) · [cwalk.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-156) · [LMX adapter: os.lm2:6199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6199)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_join_multiple](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L156)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:156 (cwalk: cwk_path_join_multiple)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-156) · [LMX adapter: os.lm2:6199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6199)
 
 
 <a id="method-capi_1470bbef0221734d"></a>
@@ -1210,7 +1210,7 @@ Creates a normalized version of the path.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | The path which will be normalized. |
+| `path` | `const: @char` | The path which will be normalized. |
 | `buffer` | `@char` | The buffer where the new path is written to. |
 | `buffer_size` | `size_t` | The size of the buffer. |
 
@@ -1223,7 +1223,7 @@ CWK_PUBLIC size_t cwk_path_normalize ( const char * path , char * buffer , size_
 **Result:** The size which the complete normalized path has if it was not
 truncated.
 
-**Call shape [`cwk_path_normalize`](../os.lm2#L6262):**
+**Call shape [`cwk_path_normalize`](../os.lm2#L6226):**
 
 ```lm2
 os\path\cwalk\cwk_path_normalize(input_path input_buffer input_buffer_size)
@@ -1249,9 +1249,9 @@ The following will be true for the normalized path:
 
 **C implementation:** [cwalk.c:1146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1146)
 
-Source: [cwalk.h:318](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L318) · [cwalk.h:340](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L340)
+Source: [cwalk.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-318) · [LMX adapter: os.lm2:6215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6215) · [cwalk.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-340) · [LMX adapter: os.lm2:6215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6215)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_normalize](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L340)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:340 (cwalk: cwk_path_normalize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-340) · [LMX adapter: os.lm2:6215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6215)
 
 <a id="scenario-data_path_normalize"></a>
 **Normalize a path**
@@ -1300,7 +1300,7 @@ CWK_PUBLIC void cwk_path_set_style ( enum cwk_path_style style )
 
 **Native result:** `void`.
 
-**Call shape [`cwk_path_set_style`](../os.lm2#L6088):**
+**Call shape [`cwk_path_set_style`](../os.lm2#L6052):**
 
 ```lm2
 os\path\cwalk\cwk_path_set_style(input_style)
@@ -1319,6 +1319,6 @@ CWK_STYLE_UNIX: Use slashes as a separator and a slash for the root.
 
 **C implementation:** [cwalk.c:1467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1467)
 
-Source: [cwalk.h:471](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L471) · [cwalk.h:482](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L482)
+Source: [cwalk.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-471) · [LMX adapter: os.lm2:6047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6047) · [cwalk.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-482) · [LMX adapter: os.lm2:6047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6047)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_set_style](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L482)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:482 (cwalk: cwk_path_set_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-482) · [LMX adapter: os.lm2:6047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6047)

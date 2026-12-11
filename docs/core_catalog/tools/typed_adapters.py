@@ -8,7 +8,8 @@ import json
 import re
 
 from call_syntax import format_actuals
-from native_type_table import read_table
+from native_bindings import native_call_arguments
+from native_type_table import read_table, split_public_type
 
 MANIFEST = "help/typed_adapters.json"
 
@@ -57,17 +58,17 @@ def load_adapters(root, snapshots=None):
             if raw.strip().startswith("#") or not raw.strip():
                 continue
             if raw.strip().startswith("return: "):
-                returns = raw.split()[1]
+                returns = raw.strip()[len("return: "):]
                 break
-            typ, field = raw.strip().split(": ")
+            typ, field = raw.strip().rsplit(": ", 1)
             data.append({"name": field, "type": typ})
         if not returns or [a["name"] for a in data] != list(entry["arguments"]):
             raise ValueError("Review typed adapter parameters: " + path)
         for typ in [returns, *(a["type"] for a in data)]:
-            short = typ.lstrip("@")
+            _, _, short = split_public_type(typ)
             if short and short not in base and namespace + "\\" + short not in loc:
                 raise ValueError("Unknown LMX type in " + path + ": " + typ)
-        args = [a["name"] for a in data]
+        args = native_call_arguments({"data": data})
         if "selector" in entry:
             args.insert(1, "c." + entry["selector"])
         call = "c." + entry["target"] + "(" + format_actuals(args) + ")"

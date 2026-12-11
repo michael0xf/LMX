@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/systems_enet.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net](../bindings/net.lm2#L8214).
+Адаптеры: [net](../bindings/net.lm2#L8240).
 
 Версия: `v1.3.18`.
 Записей: **111**; кандидатов вызова: **75**; scalar prototypes: **2**.

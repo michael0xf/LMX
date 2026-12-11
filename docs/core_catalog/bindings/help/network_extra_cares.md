@@ -10,7 +10,7 @@ Take the platform’s `AF_INET` value for IPv4. Supply C string `127.0.0.1` and 
 ```lm2
 ParseLoopback:
     int: family
-    const_char_ptr: address
+    const: @char: address
     @: bytes
     return: int
     run:
@@ -60,7 +60,7 @@ CARES_EXTERN void ares_cancel ( ares_channel_t * channel )
 
 **Native result:** `void`.
 
-**Call shape [`ares_cancel`](../net.lm2#L7172):**
+**Call shape [`ares_cancel`](../net.lm2#L7119):**
 
 ```lm2
 net\dns\cares\ares_cancel(input_channel)
@@ -68,7 +68,7 @@ net\dns\cares\ares_cancel(input_channel)
 
 **C implementation:** [ares_cancel.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_cancel.c&lang=en#line-34)
 
-Source: [ares_cancel.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_cancel.c#L29) · [ares.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L513)
+Source: [ares_cancel.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_cancel.c&lang=en#line-29) · [ares.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-513) · [LMX adapter: net.lm2:7113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7113)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -82,7 +82,7 @@ Encodes a DNS query for the given name and record type, returning the packet buf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | Domain name such as example.com. |
+| `name` | `const: @char` | Domain name such as example.com. |
 | `dnsclass` | `int` | Record class. Use 1 for Internet. |
 | `recordType` | `int` | Record type. Use 1 for IPv4 and 28 for IPv6. |
 | `id` | `ushort` | Query identifier for matching a reply. |
@@ -139,7 +139,7 @@ CARES_EXTERN void ares_destroy ( ares_channel_t * channel )
 
 **Native result:** `void`.
 
-**Call shape [`ares_destroy`](../net.lm2#L7177):**
+**Call shape [`ares_destroy`](../net.lm2#L7124):**
 
 ```lm2
 net\dns\cares\ares_destroy(input_channel)
@@ -160,7 +160,7 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 **C implementation:** [ares_destroy.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_destroy.c&lang=en#line-32)
 
-Source: [ares.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L511)
+Source: [ares.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-511) · [LMX adapter: net.lm2:7113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7113)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -180,7 +180,7 @@ CARES_EXTERN void ares_destroy_options ( struct ares_options * options )
 
 **Native result:** `void`.
 
-**Call shape [`ares_destroy_options`](../net.lm2#L7362):**
+**Call shape [`ares_destroy_options`](../net.lm2#L7310):**
 
 ```lm2
 net\dns\cares\ares_destroy_options(input_options)
@@ -188,7 +188,7 @@ net\dns\cares\ares_destroy_options(input_options)
 
 **C implementation:** [ares_options.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_options.c&lang=en#line-37)
 
-Source: [ares.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L505)
+Source: [ares.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-505) · [LMX adapter: net.lm2:7305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7305)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -202,7 +202,7 @@ Convert an ip address into the PTR format for in-addr.arpa or in6.arpa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `@const_struct_ares_addr` | [in] properly filled address structure |
+| `addr` | `const: @struct_ares_addr` | [in] properly filled address structure |
 
 **LMX result type:** `@char`.
 
@@ -212,7 +212,7 @@ CARES_EXTERN char * ares_dns_addr_to_ptr ( const struct ares_addr * addr )
 
 **Result:** String representing PTR, use ares_free_string() to free
 
-**Call shape [`ares_dns_addr_to_ptr`](../net.lm2#L7334):**
+**Call shape [`ares_dns_addr_to_ptr`](../net.lm2#L7281):**
 
 ```lm2
 net\dns\cares\ares_dns_addr_to_ptr(input_addr)
@@ -220,7 +220,7 @@ net\dns\cares\ares_dns_addr_to_ptr(input_addr)
 
 **C implementation:** [ares_dns_record.c:1496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1496)
 
-Source: [ares_dns_record.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L500) · [ares_dns_record.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L505)
+Source: [ares_dns_record.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-500) · [LMX adapter: net.lm2:7274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7274) · [ares_dns_record.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-505) · [LMX adapter: net.lm2:7274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7274)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -235,7 +235,7 @@ Convert DNS class name as string to ares_dns_class_t
 | Name | LMX type | Meaning |
 |---|---|---|
 | `qclass` | `@ares_dns_class_t` | [out] Pointer passed by reference to write class |
-| `str` | `const_char_ptr` | [in] String to convert |
+| `str` | `const: @char` | [in] String to convert |
 
 **LMX result type:** `ares_bool_t`.
 
@@ -245,7 +245,7 @@ CARES_EXTERN ares_bool_t ares_dns_class_fromstr ( ares_dns_class_t * qclass , co
 
 **Result:** ARES_TRUE on success
 
-**Call shape [`ares_dns_class_fromstr`](../net.lm2#L6444):**
+**Call shape [`ares_dns_class_fromstr`](../net.lm2#L6389):**
 
 ```lm2
 net\dns\cares\ares_dns_class_fromstr(input_qclass input_str)
@@ -253,7 +253,7 @@ net\dns\cares\ares_dns_class_fromstr(input_qclass input_str)
 
 **C implementation:** [ares_dns_mapping.c:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-678)
 
-Source: [ares_dns_record.h:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L461) · [ares_dns_record.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L467)
+Source: [ares_dns_record.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-461) · [LMX adapter: net.lm2:6380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6380) · [ares_dns_record.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-467) · [LMX adapter: net.lm2:6380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6380)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -269,7 +269,7 @@ String representation of DNS Class
 |---|---|---|
 | `qclass` | `ares_dns_class_t` | [in] DNS Class |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 CARES_EXTERN const char * ares_dns_class_tostr ( ares_dns_class_t qclass )
@@ -277,7 +277,7 @@ CARES_EXTERN const char * ares_dns_class_tostr ( ares_dns_class_t qclass )
 
 **Result:** string
 
-**Call shape [`ares_dns_class_tostr`](../net.lm2#L5445):**
+**Call shape [`ares_dns_class_tostr`](../net.lm2#L5520):**
 
 ```lm2
 net\dns\cares\ares_dns_class_tostr(input_qclass)
@@ -289,7 +289,7 @@ net\dns\cares\ares_dns_class_tostr(input_qclass)
 Save the address returned by `ares_dns_class_tostr` and check it before accessing the data.
 
 ```lm2
-const_char_ptr: address net\dns\cares\ares_dns_class_tostr(qclass)
+const: @char: address net\dns\cares\ares_dns_class_tostr(qclass)
 int: hasAddress address != 0
 ```
 
@@ -297,7 +297,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [ares_dns_mapping.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-251)
 
-Source: [ares_dns_record.h:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L433) · [ares_dns_record.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L438)
+Source: [ares_dns_record.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-433) · [LMX adapter: net.lm2:5513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5513) · [ares_dns_record.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-438) · [LMX adapter: net.lm2:5513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5513)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -313,7 +313,7 @@ String representation of DNS OpCode
 |---|---|---|
 | `opcode` | `ares_dns_opcode_t` | [in] DNS OpCode |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 CARES_EXTERN const char * ares_dns_opcode_tostr ( ares_dns_opcode_t opcode )
@@ -321,7 +321,7 @@ CARES_EXTERN const char * ares_dns_opcode_tostr ( ares_dns_opcode_t opcode )
 
 **Result:** string
 
-**Call shape [`ares_dns_opcode_tostr`](../net.lm2#L5477):**
+**Call shape [`ares_dns_opcode_tostr`](../net.lm2#L5552):**
 
 ```lm2
 net\dns\cares\ares_dns_opcode_tostr(input_opcode)
@@ -329,7 +329,7 @@ net\dns\cares\ares_dns_opcode_tostr(input_opcode)
 
 **C implementation:** [ares_dns_mapping.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-268)
 
-Source: [ares_dns_record.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L440) · [ares_dns_record.h:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L445)
+Source: [ares_dns_record.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-440) · [LMX adapter: net.lm2:5545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5545) · [ares_dns_record.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-445) · [LMX adapter: net.lm2:5545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5545)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -354,7 +354,7 @@ CARES_EXTERN ares_dns_opt_datatype_t ares_dns_opt_get_datatype ( ares_dns_rr_key
 
 **Result:** Datatype
 
-**Call shape [`ares_dns_opt_get_datatype`](../net.lm2#L5965):**
+**Call shape [`ares_dns_opt_get_datatype`](../net.lm2#L5900):**
 
 ```lm2
 net\dns\cares\ares_dns_opt_get_datatype(input_key input_opt)
@@ -362,7 +362,7 @@ net\dns\cares\ares_dns_opt_get_datatype(input_key input_opt)
 
 **C implementation:** [ares_dns_mapping.c:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-830)
 
-Source: [ares_dns_record.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L508) · [ares_dns_record.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L517)
+Source: [ares_dns_record.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-508) · [LMX adapter: net.lm2:5890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5890) · [ares_dns_record.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-517) · [LMX adapter: net.lm2:5890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5890)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -379,7 +379,7 @@ The options/parameters extensions to some RRs can be somewhat opaque, this is a 
 | `key` | `ares_dns_rr_key_t` | [in] Key associated with options/parameters |
 | `opt` | `ushort` | [in] Option Key/Parameter |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 CARES_EXTERN const char * ares_dns_opt_get_name ( ares_dns_rr_key_t key , unsigned short opt )
@@ -387,7 +387,7 @@ CARES_EXTERN const char * ares_dns_opt_get_name ( ares_dns_rr_key_t key , unsign
 
 **Result:** name, or NULL if not known.
 
-**Call shape [`ares_dns_opt_get_name`](../net.lm2#L5979):**
+**Call shape [`ares_dns_opt_get_name`](../net.lm2#L5914):**
 
 ```lm2
 net\dns\cares\ares_dns_opt_get_name(input_key input_opt)
@@ -395,7 +395,7 @@ net\dns\cares\ares_dns_opt_get_name(input_key input_opt)
 
 **C implementation:** [ares_dns_mapping.c:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-903)
 
-Source: [ares_dns_record.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L519) · [ares_dns_record.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L526)
+Source: [ares_dns_record.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-519) · [LMX adapter: net.lm2:5904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5904) · [ares_dns_record.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-526) · [LMX adapter: net.lm2:5904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5904)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -409,7 +409,7 @@ Parse a complete DNS message.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `const_uchar_ptr` | [in] pointer to bytes to be parsed |
+| `buf` | `const: @uchar` | [in] pointer to bytes to be parsed |
 | `buf_len` | `size_t` | [in] Length of buf provided |
 | `flags` | `uint` | [in] Flags dictating how the message should be parsed. |
 | `dnsrec` | `@@ares_dns_record_t` | [out] Pointer passed by reference for a new DNS record object that must be ares_dns_record_destroy()'d by caller. |
@@ -422,7 +422,7 @@ CARES_EXTERN ares_status_t ares_dns_parse ( const unsigned char * buf , size_t b
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape [`ares_dns_parse`](../net.lm2#L6051):**
+**Call shape [`ares_dns_parse`](../net.lm2#L5988):**
 
 ```lm2
 net\dns\cares\ares_dns_parse(input_buf input_buf_len input_flags input_dnsrec)
@@ -430,7 +430,7 @@ net\dns\cares\ares_dns_parse(input_buf input_buf_len input_flags input_dnsrec)
 
 **C implementation:** [ares_dns_parse.c:1338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_parse.c&lang=en#line-1338)
 
-Source: [ares_dns_record.h:1079](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1079) · [ares_dns_record.h:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1088)
+Source: [ares_dns_record.h:1079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1079) · [LMX adapter: net.lm2:5974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5974) · [ares_dns_record.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1088) · [LMX adapter: net.lm2:5974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5974)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -444,11 +444,11 @@ Convert any valid ip address (ipv4 or ipv6) into struct ares_addr and return the
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ipaddr` | `const_char_ptr` | [in] ASCII string form of the ip address |
+| `ipaddr` | `const: @char` | [in] ASCII string form of the ip address |
 | `addr` | `@struct_ares_addr` | [in,out] Must set "family" member to one of AF_UNSPEC, AF_INET, AF_INET6 on input. |
 | `out_len` | `@size_t` | [out] Length of binary form address |
 
-**LMX result type:** `const_void_ptr`.
+**LMX result type:** `const: @`.
 
 ```c
 CARES_EXTERN const void * ares_dns_pton ( const char * ipaddr , struct ares_addr * addr , size_t * out_len )
@@ -456,7 +456,7 @@ CARES_EXTERN const void * ares_dns_pton ( const char * ipaddr , struct ares_addr
 
 **Result:** Pointer to start of binary address or NULL on error.
 
-**Call shape [`ares_dns_pton`](../net.lm2#L5996):**
+**Call shape [`ares_dns_pton`](../net.lm2#L5931):**
 
 ```lm2
 net\dns\cares\ares_dns_pton(input_ipaddr input_addr input_out_len)
@@ -464,7 +464,7 @@ net\dns\cares\ares_dns_pton(input_ipaddr input_addr input_out_len)
 
 **C implementation:** [ares_hosts_file.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_hosts_file.c&lang=en#line-103)
 
-Source: [ares_dns_record.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L487) · [ares_dns_record.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L497)
+Source: [ares_dns_record.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-487) · [LMX adapter: net.lm2:5919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5919) · [ares_dns_record.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-497) · [LMX adapter: net.lm2:5919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5919)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -480,7 +480,7 @@ Convert DNS response code as string to from ares_dns_rcode_t
 |---|---|---|
 | `rcode` | `ares_dns_rcode_t` | [in] Response code to convert |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 CARES_EXTERN const char * ares_dns_rcode_tostr ( ares_dns_rcode_t rcode )
@@ -488,7 +488,7 @@ CARES_EXTERN const char * ares_dns_rcode_tostr ( ares_dns_rcode_t rcode )
 
 **Result:** ARES_TRUE on success
 
-**Call shape [`ares_dns_rcode_tostr`](../net.lm2#L5509):**
+**Call shape [`ares_dns_rcode_tostr`](../net.lm2#L5584):**
 
 ```lm2
 net\dns\cares\ares_dns_rcode_tostr(input_rcode)
@@ -496,7 +496,7 @@ net\dns\cares\ares_dns_rcode_tostr(input_rcode)
 
 **C implementation:** [ares_dns_mapping.c:917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-917)
 
-Source: [ares_dns_record.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L480) · [ares_dns_record.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L485)
+Source: [ares_dns_record.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-480) · [LMX adapter: net.lm2:5577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5577) · [ares_dns_record.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-485) · [LMX adapter: net.lm2:5577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5577)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -511,7 +511,7 @@ Convert DNS record type as string to ares_dns_rec_type_t
 | Name | LMX type | Meaning |
 |---|---|---|
 | `qtype` | `@ares_dns_rec_type_t` | [out] Pointer passed by reference to write record type |
-| `str` | `const_char_ptr` | [in] String to convert |
+| `str` | `const: @char` | [in] String to convert |
 
 **LMX result type:** `ares_bool_t`.
 
@@ -521,7 +521,7 @@ CARES_EXTERN ares_bool_t ares_dns_rec_type_fromstr ( ares_dns_rec_type_t * qtype
 
 **Result:** ARES_TRUE on success
 
-**Call shape [`ares_dns_rec_type_fromstr`](../net.lm2#L6458):**
+**Call shape [`ares_dns_rec_type_fromstr`](../net.lm2#L6403):**
 
 ```lm2
 net\dns\cares\ares_dns_rec_type_fromstr(input_qtype input_str)
@@ -529,7 +529,7 @@ net\dns\cares\ares_dns_rec_type_fromstr(input_qtype input_str)
 
 **C implementation:** [ares_dns_mapping.c:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-707)
 
-Source: [ares_dns_record.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L470) · [ares_dns_record.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L476)
+Source: [ares_dns_record.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-470) · [LMX adapter: net.lm2:6394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6394) · [ares_dns_record.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-476) · [LMX adapter: net.lm2:6394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6394)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -545,7 +545,7 @@ String representation of DNS Record Type
 |---|---|---|
 | `type` | `ares_dns_rec_type_t` | [in] DNS Record Type |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 CARES_EXTERN const char * ares_dns_rec_type_tostr ( ares_dns_rec_type_t type )
@@ -553,7 +553,7 @@ CARES_EXTERN const char * ares_dns_rec_type_tostr ( ares_dns_rec_type_t type )
 
 **Result:** string
 
-**Call shape [`ares_dns_rec_type_tostr`](../net.lm2#L5531):**
+**Call shape [`ares_dns_rec_type_tostr`](../net.lm2#L5606):**
 
 ```lm2
 net\dns\cares\ares_dns_rec_type_tostr(input_type)
@@ -561,7 +561,7 @@ net\dns\cares\ares_dns_rec_type_tostr(input_type)
 
 **C implementation:** [ares_dns_mapping.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-204)
 
-Source: [ares_dns_record.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L426) · [ares_dns_record.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L431)
+Source: [ares_dns_record.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-426) · [LMX adapter: net.lm2:5599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5599) · [ares_dns_record.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-431) · [LMX adapter: net.lm2:5599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5599)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -589,7 +589,7 @@ CARES_EXTERN ares_status_t ares_dns_record_create ( ares_dns_record_t * * dnsrec
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape [`ares_dns_record_create`](../net.lm2#L7066):**
+**Call shape [`ares_dns_record_create`](../net.lm2#L7013):**
 
 ```lm2
 net\dns\cares\ares_dns_record_create(input_dnsrec input_id input_flags input_opcode input_rcode)
@@ -609,7 +609,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 **C implementation:** [ares_dns_record.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-52)
 
-Source: [ares_dns_record.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L575) · [ares_dns_record.h:587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L587)
+Source: [ares_dns_record.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-575) · [LMX adapter: net.lm2:6996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6996) · [ares_dns_record.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-587) · [LMX adapter: net.lm2:6996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6996)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -631,7 +631,7 @@ CARES_EXTERN void ares_dns_record_destroy ( ares_dns_record_t * dnsrec )
 
 **Native result:** `void`.
 
-**Call shape [`ares_dns_record_destroy`](../net.lm2#L7192):**
+**Call shape [`ares_dns_record_destroy`](../net.lm2#L7139):**
 
 ```lm2
 net\dns\cares\ares_dns_record_destroy(input_dnsrec)
@@ -652,7 +652,7 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 **C implementation:** [ares_dns_record.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-223)
 
-Source: [ares_dns_record.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L593) · [ares_dns_record.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L597)
+Source: [ares_dns_record.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-593) · [LMX adapter: net.lm2:7134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7134) · [ares_dns_record.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-597) · [LMX adapter: net.lm2:7134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7134)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -666,7 +666,7 @@ Duplicate a complete DNS message. This does not copy internal members (such as t
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `@const_ares_dns_record_t` | [in] Pointer to initialized and filled DNS record object. |
+| `dnsrec` | `const: @ares_dns_record_t` | [in] Pointer to initialized and filled DNS record object. |
 
 **LMX result type:** `@ares_dns_record_t`.
 
@@ -676,7 +676,7 @@ CARES_EXTERN ares_dns_record_t * ares_dns_record_duplicate ( const ares_dns_reco
 
 **Result:** duplicated DNS record object, or NULL on out of memory.
 
-**Call shape [`ares_dns_record_duplicate`](../net.lm2#L7248):**
+**Call shape [`ares_dns_record_duplicate`](../net.lm2#L7195):**
 
 ```lm2
 net\dns\cares\ares_dns_record_duplicate(input_dnsrec)
@@ -684,7 +684,7 @@ net\dns\cares\ares_dns_record_duplicate(input_dnsrec)
 
 **C implementation:** [ares_dns_record.c:1695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1695)
 
-Source: [ares_dns_record.h:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1104) · [ares_dns_record.h:1111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1111)
+Source: [ares_dns_record.h:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1104) · [LMX adapter: net.lm2:7188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7188) · [ares_dns_record.h:1111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1111) · [LMX adapter: net.lm2:7188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7188)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -698,7 +698,7 @@ Get the DNS Record Flags
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `@const_ares_dns_record_t` | [in] Initialized record object |
+| `dnsrec` | `const: @ares_dns_record_t` | [in] Initialized record object |
 
 **LMX result type:** `ushort`.
 
@@ -708,7 +708,7 @@ CARES_EXTERN unsigned short ares_dns_record_get_flags ( const ares_dns_record_t 
 
 **Result:** One or more \ares_dns_flags_t
 
-**Call shape [`ares_dns_record_get_flags`](../net.lm2#L7270):**
+**Call shape [`ares_dns_record_get_flags`](../net.lm2#L7217):**
 
 ```lm2
 net\dns\cares\ares_dns_record_get_flags(input_dnsrec)
@@ -716,7 +716,7 @@ net\dns\cares\ares_dns_record_get_flags(input_dnsrec)
 
 **C implementation:** [ares_dns_record.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-109)
 
-Source: [ares_dns_record.h:616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L616) · [ares_dns_record.h:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L622)
+Source: [ares_dns_record.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-616) · [LMX adapter: net.lm2:7210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7210) · [ares_dns_record.h:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-622) · [LMX adapter: net.lm2:7210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7210)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -730,7 +730,7 @@ Get the DNS Query ID
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `@const_ares_dns_record_t` | [in] Initialized record object |
+| `dnsrec` | `const: @ares_dns_record_t` | [in] Initialized record object |
 
 **LMX result type:** `ushort`.
 
@@ -740,7 +740,7 @@ CARES_EXTERN unsigned short ares_dns_record_get_id ( const ares_dns_record_t * d
 
 **Result:** DNS query id
 
-**Call shape [`ares_dns_record_get_id`](../net.lm2#L7277):**
+**Call shape [`ares_dns_record_get_id`](../net.lm2#L7224):**
 
 ```lm2
 net\dns\cares\ares_dns_record_get_id(input_dnsrec)
@@ -748,7 +748,7 @@ net\dns\cares\ares_dns_record_get_id(input_dnsrec)
 
 **C implementation:** [ares_dns_record.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-92)
 
-Source: [ares_dns_record.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L599) · [ares_dns_record.h:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L605)
+Source: [ares_dns_record.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-599) · [LMX adapter: net.lm2:7210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7210) · [ares_dns_record.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-605) · [LMX adapter: net.lm2:7210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7210)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -762,7 +762,7 @@ Get the DNS Record OpCode
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `@const_ares_dns_record_t` | [in] Initialized record object |
+| `dnsrec` | `const: @ares_dns_record_t` | [in] Initialized record object |
 
 **LMX result type:** `ares_dns_opcode_t`.
 
@@ -772,7 +772,7 @@ CARES_EXTERN ares_dns_opcode_t ares_dns_record_get_opcode ( const ares_dns_recor
 
 **Result:** opcode
 
-**Call shape [`ares_dns_record_get_opcode`](../net.lm2#L7226):**
+**Call shape [`ares_dns_record_get_opcode`](../net.lm2#L7173):**
 
 ```lm2
 net\dns\cares\ares_dns_record_get_opcode(input_dnsrec)
@@ -780,7 +780,7 @@ net\dns\cares\ares_dns_record_get_opcode(input_dnsrec)
 
 **C implementation:** [ares_dns_record.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-117)
 
-Source: [ares_dns_record.h:624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L624) · [ares_dns_record.h:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L630)
+Source: [ares_dns_record.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-624) · [LMX adapter: net.lm2:7166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7166) · [ares_dns_record.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-630) · [LMX adapter: net.lm2:7166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7166)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -794,7 +794,7 @@ Get the DNS Record RCode
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `@const_ares_dns_record_t` | [in] Initialized record object |
+| `dnsrec` | `const: @ares_dns_record_t` | [in] Initialized record object |
 
 **LMX result type:** `ares_dns_rcode_t`.
 
@@ -804,7 +804,7 @@ CARES_EXTERN ares_dns_rcode_t ares_dns_record_get_rcode ( const ares_dns_record_
 
 **Result:** rcode
 
-**Call shape [`ares_dns_record_get_rcode`](../net.lm2#L7237):**
+**Call shape [`ares_dns_record_get_rcode`](../net.lm2#L7184):**
 
 ```lm2
 net\dns\cares\ares_dns_record_get_rcode(input_dnsrec)
@@ -812,7 +812,7 @@ net\dns\cares\ares_dns_record_get_rcode(input_dnsrec)
 
 **C implementation:** [ares_dns_record.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-125)
 
-Source: [ares_dns_record.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L632) · [ares_dns_record.h:638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L638)
+Source: [ares_dns_record.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-632) · [LMX adapter: net.lm2:7177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7177) · [ares_dns_record.h:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-638) · [LMX adapter: net.lm2:7177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7177)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -827,7 +827,7 @@ Add a query to the DNS Record. Typically a record will have only 1 query. Most D
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dnsrec` | `@ares_dns_record_t` | [in] Initialized record object |
-| `name` | `const_char_ptr` | [in] Name/Hostname of request |
+| `name` | `const: @char` | [in] Name/Hostname of request |
 | `qtype` | `ares_dns_rec_type_t` | [in] Type of query |
 | `qclass` | `ares_dns_class_t` | [in] Class of query (typically ARES_CLASS_IN) |
 
@@ -839,7 +839,7 @@ CARES_EXTERN ares_status_t ares_dns_record_query_add ( ares_dns_record_t * dnsre
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape [`ares_dns_record_query_add`](../net.lm2#L6508):**
+**Call shape [`ares_dns_record_query_add`](../net.lm2#L6453):**
 
 ```lm2
 net\dns\cares\ares_dns_record_query_add(input_dnsrec input_name input_qtype input_qclass)
@@ -847,7 +847,7 @@ net\dns\cares\ares_dns_record_query_add(input_dnsrec input_name input_qtype inpu
 
 **C implementation:** [ares_dns_record.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-252)
 
-Source: [ares_dns_record.h:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L640) · [ares_dns_record.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L649)
+Source: [ares_dns_record.h:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-640) · [LMX adapter: net.lm2:6439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6439) · [ares_dns_record.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-649) · [LMX adapter: net.lm2:6439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6439)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -861,7 +861,7 @@ Get the count of queries in the DNS Record
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `@const_ares_dns_record_t` | [in] Initialized record object |
+| `dnsrec` | `const: @ares_dns_record_t` | [in] Initialized record object |
 
 **LMX result type:** `size_t`.
 
@@ -871,7 +871,7 @@ CARES_EXTERN size_t ares_dns_record_query_cnt ( const ares_dns_record_t * dnsrec
 
 **Result:** count of queries
 
-**Call shape [`ares_dns_record_query_cnt`](../net.lm2#L7259):**
+**Call shape [`ares_dns_record_query_cnt`](../net.lm2#L7206):**
 
 ```lm2
 net\dns\cares\ares_dns_record_query_cnt(input_dnsrec)
@@ -891,7 +891,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [ares_dns_record.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-244)
 
-Source: [ares_dns_record.h:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L680) · [ares_dns_record.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L685)
+Source: [ares_dns_record.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-680) · [LMX adapter: net.lm2:7199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7199) · [ares_dns_record.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-685) · [LMX adapter: net.lm2:7199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7199)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -905,9 +905,9 @@ Get the data about the query at the provided index.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `@const_ares_dns_record_t` | [in] Initialized record object |
+| `dnsrec` | `const: @ares_dns_record_t` | [in] Initialized record object |
 | `idx` | `size_t` | [in] Index of query |
-| `name` | `const_char_ptr_ptr` | [out] Optional.  Returns name, may pass NULL if not desired. This pointer will be invalided by any call to ares_dns_record_query_set_name(). |
+| `name` | `const: @@char` | [out] Optional.  Returns name, may pass NULL if not desired. This pointer will be invalided by any call to ares_dns_record_query_set_name(). |
 | `qtype` | `@ares_dns_rec_type_t` | [out] Optional.  Returns record type, may pass NULL. |
 | `qclass` | `@ares_dns_class_t` | [out] Optional.  Returns class, may pass NULL. |
 
@@ -919,7 +919,7 @@ CARES_EXTERN ares_status_t ares_dns_record_query_get ( const ares_dns_record_t *
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape [`ares_dns_record_query_get`](../net.lm2#L6835):**
+**Call shape [`ares_dns_record_query_get`](../net.lm2#L6781):**
 
 ```lm2
 net\dns\cares\ares_dns_record_query_get(input_dnsrec input_idx input_name input_qtype input_qclass)
@@ -927,7 +927,7 @@ net\dns\cares\ares_dns_record_query_get(input_dnsrec input_idx input_name input_
 
 **C implementation:** [ares_dns_record.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-323)
 
-Source: [ares_dns_record.h:687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L687) · [ares_dns_record.h:698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L698)
+Source: [ares_dns_record.h:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-687) · [LMX adapter: net.lm2:6765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6765) · [ares_dns_record.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-698) · [LMX adapter: net.lm2:6765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6765)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -943,7 +943,7 @@ Replace the question name with a new name. This may be used when performing a se
 |---|---|---|
 | `dnsrec` | `@ares_dns_record_t` | [in] Initialized record object |
 | `idx` | `size_t` | [in] Index of question (typically 0) |
-| `name` | `const_char_ptr` | [in] Name to use as replacement. |
+| `name` | `const: @char` | [in] Name to use as replacement. |
 
 **LMX result type:** `ares_status_t`.
 
@@ -953,7 +953,7 @@ CARES_EXTERN ares_status_t ares_dns_record_query_set_name ( ares_dns_record_t * 
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape [`ares_dns_record_query_set_name`](../net.lm2#L6541):**
+**Call shape [`ares_dns_record_query_set_name`](../net.lm2#L6486):**
 
 ```lm2
 net\dns\cares\ares_dns_record_query_set_name(input_dnsrec input_idx input_name)
@@ -981,7 +981,7 @@ ares_dns_record_query_get().
 
 **C implementation:** [ares_dns_record.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-283)
 
-Source: [ares_dns_record.h:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L654) · [ares_dns_record.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L665)
+Source: [ares_dns_record.h:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-654) · [LMX adapter: net.lm2:6475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6475) · [ares_dns_record.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-665) · [LMX adapter: net.lm2:6475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6475)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1007,7 +1007,7 @@ CARES_EXTERN ares_status_t ares_dns_record_query_set_type ( ares_dns_record_t * 
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape [`ares_dns_record_query_set_type`](../net.lm2#L6525):**
+**Call shape [`ares_dns_record_query_set_type`](../net.lm2#L6470):**
 
 ```lm2
 net\dns\cares\ares_dns_record_query_set_type(input_dnsrec input_idx input_qtype)
@@ -1027,7 +1027,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 **C implementation:** [ares_dns_record.c:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-306)
 
-Source: [ares_dns_record.h:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L669) · [ares_dns_record.h:677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L677)
+Source: [ares_dns_record.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-669) · [LMX adapter: net.lm2:6458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6458) · [ares_dns_record.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-677) · [LMX adapter: net.lm2:6458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6458)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1044,7 +1044,7 @@ Add a Resource Record to the DNS Record.
 | `rr_out` | `@@ares_dns_rr_t` | [out] Pointer to created resource record.  This pointer is owned by the DNS record itself, this is just made available to facilitate adding RR-specific fields. |
 | `dnsrec` | `@ares_dns_record_t` | [in] Initialized record object |
 | `sect` | `ares_dns_section_t` | [in] Section to add resource record to |
-| `name` | `const_char_ptr` | [in] Resource Record name/hostname |
+| `name` | `const: @char` | [in] Resource Record name/hostname |
 | `type` | `ares_dns_rec_type_t` | [in] Record Type |
 | `rclass` | `ares_dns_class_t` | [in] Class |
 | `ttl` | `uint` | [in] TTL |
@@ -1057,7 +1057,7 @@ CARES_EXTERN ares_status_t ares_dns_record_rr_add ( ares_dns_rr_t * * rr_out , a
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape [`ares_dns_record_rr_add`](../net.lm2#L7091):**
+**Call shape [`ares_dns_record_rr_add`](../net.lm2#L7038):**
 
 ```lm2
 net\dns\cares\ares_dns_record_rr_add(input_rr_out input_dnsrec input_sect input_name input_type input_rclass input_ttl)
@@ -1065,7 +1065,7 @@ net\dns\cares\ares_dns_record_rr_add(input_rr_out input_dnsrec input_sect input_
 
 **C implementation:** [ares_dns_record.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-396)
 
-Source: [ares_dns_record.h:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L712) · [ares_dns_record.h:725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L725)
+Source: [ares_dns_record.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-712) · [LMX adapter: net.lm2:7018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7018) · [ares_dns_record.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-725) · [LMX adapter: net.lm2:7018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7018)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1079,7 +1079,7 @@ Get the count of Resource Records in the provided section
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `@const_ares_dns_record_t` | [in] Initialized record object |
+| `dnsrec` | `const: @ares_dns_record_t` | [in] Initialized record object |
 | `sect` | `ares_dns_section_t` | [in] Section.  ARES_SECTION_ANSWER is most used. |
 
 **LMX result type:** `size_t`.
@@ -1090,7 +1090,7 @@ CARES_EXTERN size_t ares_dns_record_rr_cnt ( const ares_dns_record_t * dnsrec , 
 
 **Result:** count of resource records.
 
-**Call shape [`ares_dns_record_rr_cnt`](../net.lm2#L6781):**
+**Call shape [`ares_dns_record_rr_cnt`](../net.lm2#L6727):**
 
 ```lm2
 net\dns\cares\ares_dns_record_rr_cnt(input_dnsrec input_sect)
@@ -1098,7 +1098,7 @@ net\dns\cares\ares_dns_record_rr_cnt(input_dnsrec input_sect)
 
 **C implementation:** [ares_dns_record.c:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-349)
 
-Source: [ares_dns_record.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L702) · [ares_dns_record.h:708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L708)
+Source: [ares_dns_record.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-702) · [LMX adapter: net.lm2:6718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6718) · [ares_dns_record.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-708) · [LMX adapter: net.lm2:6718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6718)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1124,7 +1124,7 @@ CARES_EXTERN ares_status_t ares_dns_record_rr_del ( ares_dns_record_t * dnsrec ,
 
 **Result:** ARES_SUCCESS on success, otherwise an error code.
 
-**Call shape [`ares_dns_record_rr_del`](../net.lm2#L6474):**
+**Call shape [`ares_dns_record_rr_del`](../net.lm2#L6419):**
 
 ```lm2
 net\dns\cares\ares_dns_record_rr_del(input_dnsrec input_sect input_idx)
@@ -1132,7 +1132,7 @@ net\dns\cares\ares_dns_record_rr_del(input_dnsrec input_sect input_idx)
 
 **C implementation:** [ares_dns_record.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-450)
 
-Source: [ares_dns_record.h:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L753) · [ares_dns_record.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L760)
+Source: [ares_dns_record.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-753) · [LMX adapter: net.lm2:6408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6408) · [ares_dns_record.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-760) · [LMX adapter: net.lm2:6408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6408)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1158,7 +1158,7 @@ CARES_EXTERN ares_dns_rr_t * ares_dns_record_rr_get ( ares_dns_record_t * dnsrec
 
 **Result:** NULL on misuse, otherwise a writable pointer to the resource record
 
-**Call shape [`ares_dns_record_rr_get`](../net.lm2#L6489):**
+**Call shape [`ares_dns_record_rr_get`](../net.lm2#L6434):**
 
 ```lm2
 net\dns\cares\ares_dns_record_rr_get(input_dnsrec input_sect input_idx)
@@ -1166,7 +1166,7 @@ net\dns\cares\ares_dns_record_rr_get(input_dnsrec input_sect input_idx)
 
 **C implementation:** [ares_dns_record.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-474)
 
-Source: [ares_dns_record.h:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L730) · [ares_dns_record.h:737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L737)
+Source: [ares_dns_record.h:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-730) · [LMX adapter: net.lm2:6423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6423) · [ares_dns_record.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-737) · [LMX adapter: net.lm2:6423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6423)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1180,11 +1180,11 @@ Fetch a non-writeable resource record based on the section and index.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `@const_ares_dns_record_t` | [in] Initialized record object |
+| `dnsrec` | `const: @ares_dns_record_t` | [in] Initialized record object |
 | `sect` | `ares_dns_section_t` | [in] Section for resource record |
 | `idx` | `size_t` | [in] Index of resource record in section |
 
-**LMX result type:** `@const_ares_dns_rr_t`.
+**LMX result type:** `const: @ares_dns_rr_t`.
 
 ```c
 CARES_EXTERN const ares_dns_rr_t * ares_dns_record_rr_get_const ( const ares_dns_record_t * dnsrec , ares_dns_section_t sect , size_t idx )
@@ -1192,7 +1192,7 @@ CARES_EXTERN const ares_dns_rr_t * ares_dns_record_rr_get_const ( const ares_dns
 
 **Result:** NULL on misuse, otherwise a const pointer to the resource record
 
-**Call shape [`ares_dns_record_rr_get_const`](../net.lm2#L6797):**
+**Call shape [`ares_dns_record_rr_get_const`](../net.lm2#L6743):**
 
 ```lm2
 net\dns\cares\ares_dns_record_rr_get_const(input_dnsrec input_sect input_idx)
@@ -1200,7 +1200,7 @@ net\dns\cares\ares_dns_record_rr_get_const(input_dnsrec input_sect input_idx)
 
 **C implementation:** [ares_dns_record.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-499)
 
-Source: [ares_dns_record.h:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L741) · [ares_dns_record.h:749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L749)
+Source: [ares_dns_record.h:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-741) · [LMX adapter: net.lm2:6732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6732) · [ares_dns_record.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-749) · [LMX adapter: net.lm2:6732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6732)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1225,7 +1225,7 @@ CARES_EXTERN ares_bool_t ares_dns_record_set_id ( ares_dns_record_t * dnsrec , u
 
 **Result:** ARES_TRUE on success, ARES_FALSE on usage error
 
-**Call shape [`ares_dns_record_set_id`](../net.lm2#L6555):**
+**Call shape [`ares_dns_record_set_id`](../net.lm2#L6500):**
 
 ```lm2
 net\dns\cares\ares_dns_record_set_id(input_dnsrec input_id)
@@ -1249,7 +1249,7 @@ Calling `run` yields a `ares_bool_t` value that another method of the same input
 
 **C implementation:** [ares_dns_record.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-100)
 
-Source: [ares_dns_record.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L607) · [ares_dns_record.h:613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L613)
+Source: [ares_dns_record.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-607) · [LMX adapter: net.lm2:6491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6491) · [ares_dns_record.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-613) · [LMX adapter: net.lm2:6491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6491)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1265,7 +1265,7 @@ Add binary array value (ABINP) data for specified resource record and key. Can o
 |---|---|---|
 | `dns_rr` | `@ares_dns_rr_t` | [in] Pointer to resource record |
 | `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
-| `val` | `const_uchar_ptr` | [in] Pointer to binary data. |
+| `val` | `const: @uchar` | [in] Pointer to binary data. |
 | `len` | `size_t` | [in] Length of binary data |
 
 **LMX result type:** `ares_status_t`.
@@ -1276,7 +1276,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_add_abin ( ares_dns_rr_t * dns_rr , ares_
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape [`ares_dns_rr_add_abin`](../net.lm2#L6591):**
+**Call shape [`ares_dns_rr_add_abin`](../net.lm2#L6536):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_add_abin(input_dns_rr input_key input_val input_len)
@@ -1284,7 +1284,7 @@ net\dns\cares\ares_dns_rr_add_abin(input_dns_rr input_key input_val input_len)
 
 **C implementation:** [ares_dns_record.c:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-925)
 
-Source: [ares_dns_record.h:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L879) · [ares_dns_record.h:889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L889)
+Source: [ares_dns_record.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-879) · [LMX adapter: net.lm2:6522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6522) · [ares_dns_record.h:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-889) · [LMX adapter: net.lm2:6522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6522)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1310,7 +1310,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_del_abin ( ares_dns_rr_t * dns_rr , ares_
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape [`ares_dns_rr_del_abin`](../net.lm2#L6653):**
+**Call shape [`ares_dns_rr_del_abin`](../net.lm2#L6598):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_del_abin(input_dns_rr input_key input_idx)
@@ -1318,7 +1318,7 @@ net\dns\cares\ares_dns_rr_del_abin(input_dns_rr input_key input_idx)
 
 **C implementation:** [ares_dns_record.c:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-908)
 
-Source: [ares_dns_record.h:894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L894) · [ares_dns_record.h:903](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L903)
+Source: [ares_dns_record.h:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-894) · [LMX adapter: net.lm2:6586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6586) · [ares_dns_record.h:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-903) · [LMX adapter: net.lm2:6586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6586)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1344,7 +1344,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_del_opt_byid ( ares_dns_rr_t * dns_rr , a
 
 **Result:** ARES_SUCCESS if removed, ARES_ENOTFOUND if not found
 
-**Call shape [`ares_dns_rr_del_opt_byid`](../net.lm2#L6703):**
+**Call shape [`ares_dns_rr_del_opt_byid`](../net.lm2#L6648):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_del_opt_byid(input_dns_rr input_key input_opt)
@@ -1352,7 +1352,7 @@ net\dns\cares\ares_dns_rr_del_opt_byid(input_dns_rr input_key input_opt)
 
 **C implementation:** [ares_dns_record.c:1459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1459)
 
-Source: [ares_dns_record.h:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L922) · [ares_dns_record.h:929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L929)
+Source: [ares_dns_record.h:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-922) · [LMX adapter: net.lm2:6637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6637) · [ares_dns_record.h:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-929) · [LMX adapter: net.lm2:6637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6637)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1366,12 +1366,12 @@ Retrieve a pointer to the binary array data from the specified index. Can only b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `@const_ares_dns_rr_t` | [in] Pointer to resource record |
+| `dns_rr` | `const: @ares_dns_rr_t` | [in] Pointer to resource record |
 | `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 | `idx` | `size_t` | [in] Index of value to retrieve |
 | `len` | `@size_t` | [out] Length of binary data returned |
 
-**LMX result type:** `const_uchar_ptr`.
+**LMX result type:** `const: @uchar`.
 
 ```c
 CARES_EXTERN const unsigned char * ares_dns_rr_get_abin ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , size_t idx , size_t * len )
@@ -1379,7 +1379,7 @@ CARES_EXTERN const unsigned char * ares_dns_rr_get_abin ( const ares_dns_rr_t * 
 
 **Result:** pointer binary data or NULL on error
 
-**Call shape [`ares_dns_rr_get_abin`](../net.lm2#L6996):**
+**Call shape [`ares_dns_rr_get_abin`](../net.lm2#L6942):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_get_abin(input_dns_rr input_key input_idx input_len)
@@ -1387,7 +1387,7 @@ net\dns\cares\ares_dns_rr_get_abin(input_dns_rr input_key input_idx input_len)
 
 **C implementation:** [ares_dns_record.c:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-890)
 
-Source: [ares_dns_record.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1017) · [ares_dns_record.h:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1030)
+Source: [ares_dns_record.h:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1017) · [LMX adapter: net.lm2:6927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6927) · [ares_dns_record.h:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1030) · [LMX adapter: net.lm2:6927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6927)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1401,7 +1401,7 @@ Retrieve the count of the array of stored binary values. Can only be used on key
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `@const_ares_dns_rr_t` | [in] Pointer to resource record |
+| `dns_rr` | `const: @ares_dns_rr_t` | [in] Pointer to resource record |
 | `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 
 **LMX result type:** `size_t`.
@@ -1412,7 +1412,7 @@ CARES_EXTERN size_t ares_dns_rr_get_abin_cnt ( const ares_dns_rr_t * dns_rr , ar
 
 **Result:** count of values
 
-**Call shape [`ares_dns_rr_get_abin_cnt`](../net.lm2#L6890):**
+**Call shape [`ares_dns_rr_get_abin_cnt`](../net.lm2#L6836):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_get_abin_cnt(input_dns_rr input_key)
@@ -1420,7 +1420,7 @@ net\dns\cares\ares_dns_rr_get_abin_cnt(input_dns_rr input_key)
 
 **C implementation:** [ares_dns_record.c:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-873)
 
-Source: [ares_dns_record.h:1007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1007) · [ares_dns_record.h:1014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1014)
+Source: [ares_dns_record.h:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1007) · [LMX adapter: net.lm2:6826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6826) · [ares_dns_record.h:1014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1014) · [LMX adapter: net.lm2:6826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6826)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1434,10 +1434,10 @@ Retrieve a pointer to the ipv4 address. Can only be used on keys with datatype A
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `@const_ares_dns_rr_t` | [in] Pointer to resource record |
+| `dns_rr` | `const: @ares_dns_rr_t` | [in] Pointer to resource record |
 | `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 
-**LMX result type:** `@const_struct_in_addr`.
+**LMX result type:** `const: @struct_in_addr`.
 
 ```c
 CARES_EXTERN const struct in_addr * ares_dns_rr_get_addr ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
@@ -1445,7 +1445,7 @@ CARES_EXTERN const struct in_addr * ares_dns_rr_get_addr ( const ares_dns_rr_t *
 
 **Result:** pointer to ipv4 address or NULL on error
 
-**Call shape [`ares_dns_rr_get_addr`](../net.lm2#L6876):**
+**Call shape [`ares_dns_rr_get_addr`](../net.lm2#L6822):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_get_addr(input_dns_rr input_key)
@@ -1453,7 +1453,7 @@ net\dns\cares\ares_dns_rr_get_addr(input_dns_rr input_key)
 
 **C implementation:** [ares_dns_record.c:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-748)
 
-Source: [ares_dns_record.h:933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L933) · [ares_dns_record.h:941](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L941)
+Source: [ares_dns_record.h:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-933) · [LMX adapter: net.lm2:6813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6813) · [ares_dns_record.h:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-941) · [LMX adapter: net.lm2:6813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6813)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1467,10 +1467,10 @@ Retrieve a pointer to the ipv6 address. Can only be used on keys with datatype A
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `@const_ares_dns_rr_t` | [in] Pointer to resource record |
+| `dns_rr` | `const: @ares_dns_rr_t` | [in] Pointer to resource record |
 | `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 
-**LMX result type:** `@const_struct_ares_in6_addr`.
+**LMX result type:** `const: @struct_ares_in6_addr`.
 
 ```c
 CARES_EXTERN const struct ares_in6_addr * ares_dns_rr_get_addr6 ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
@@ -1478,7 +1478,7 @@ CARES_EXTERN const struct ares_in6_addr * ares_dns_rr_get_addr6 ( const ares_dns
 
 **Result:** pointer to ipv6 address or NULL on error
 
-**Call shape [`ares_dns_rr_get_addr6`](../net.lm2#L6863):**
+**Call shape [`ares_dns_rr_get_addr6`](../net.lm2#L6809):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_get_addr6(input_dns_rr input_key)
@@ -1486,7 +1486,7 @@ net\dns\cares\ares_dns_rr_get_addr6(input_dns_rr input_key)
 
 **C implementation:** [ares_dns_record.c:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-765)
 
-Source: [ares_dns_record.h:943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L943) · [ares_dns_record.h:951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L951)
+Source: [ares_dns_record.h:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-943) · [LMX adapter: net.lm2:6800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6800) · [ares_dns_record.h:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-951) · [LMX adapter: net.lm2:6800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6800)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1500,11 +1500,11 @@ Retrieve a pointer to the binary data. Can only be used on keys with datatype AR
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `@const_ares_dns_rr_t` | [in] Pointer to resource record |
+| `dns_rr` | `const: @ares_dns_rr_t` | [in] Pointer to resource record |
 | `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 | `len` | `@size_t` | [out] Length of binary data returned |
 
-**LMX result type:** `const_uchar_ptr`.
+**LMX result type:** `const: @uchar`.
 
 ```c
 CARES_EXTERN const unsigned char * ares_dns_rr_get_bin ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , size_t * len )
@@ -1512,7 +1512,7 @@ CARES_EXTERN const unsigned char * ares_dns_rr_get_bin ( const ares_dns_rr_t * d
 
 **Result:** pointer binary data or NULL on error
 
-**Call shape [`ares_dns_rr_get_bin`](../net.lm2#L6955):**
+**Call shape [`ares_dns_rr_get_bin`](../net.lm2#L6901):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_get_bin(input_dns_rr input_key input_len)
@@ -1520,7 +1520,7 @@ net\dns\cares\ares_dns_rr_get_bin(input_dns_rr input_key input_len)
 
 **C implementation:** [ares_dns_record.c:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-833)
 
-Source: [ares_dns_record.h:993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L993) · [ares_dns_record.h:1004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1004)
+Source: [ares_dns_record.h:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-993) · [LMX adapter: net.lm2:6888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6888) · [ares_dns_record.h:1004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1004) · [LMX adapter: net.lm2:6888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6888)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1534,7 +1534,7 @@ Retrieve the resource record class
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rr` | `@const_ares_dns_rr_t` | [in] Pointer to resource record |
+| `rr` | `const: @ares_dns_rr_t` | [in] Pointer to resource record |
 
 **LMX result type:** `ares_dns_class_t`.
 
@@ -1544,7 +1544,7 @@ CARES_EXTERN ares_dns_class_t ares_dns_rr_get_class ( const ares_dns_rr_t * rr )
 
 **Result:** class
 
-**Call shape [`ares_dns_rr_get_class`](../net.lm2#L7289):**
+**Call shape [`ares_dns_rr_get_class`](../net.lm2#L7236):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_get_class(input_rr)
@@ -1552,7 +1552,7 @@ net\dns\cares\ares_dns_rr_get_class(input_rr)
 
 **C implementation:** [ares_dns_record.c:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-521)
 
-Source: [ares_dns_record.h:779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L779) · [ares_dns_record.h:784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L784)
+Source: [ares_dns_record.h:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-779) · [LMX adapter: net.lm2:7229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7229) · [ares_dns_record.h:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-784) · [LMX adapter: net.lm2:7229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7229)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1569,7 +1569,7 @@ Retrieve a list of Resource Record keys that can be set or retrieved for the Res
 | `type` | `ares_dns_rec_type_t` | [in] Record Type |
 | `cnt` | `@size_t` | [out] Number of keys returned |
 
-**LMX result type:** `@const_ares_dns_rr_key_t`.
+**LMX result type:** `const: @ares_dns_rr_key_t`.
 
 ```c
 CARES_EXTERN const ares_dns_rr_key_t * ares_dns_rr_get_keys ( ares_dns_rec_type_t type , size_t * cnt )
@@ -1577,7 +1577,7 @@ CARES_EXTERN const ares_dns_rr_key_t * ares_dns_rr_get_keys ( ares_dns_rec_type_
 
 **Result:** array of keys associated with Resource Record
 
-**Call shape [`ares_dns_rr_get_keys`](../net.lm2#L5950):**
+**Call shape [`ares_dns_rr_get_keys`](../net.lm2#L5885):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_get_keys(input_type input_cnt)
@@ -1585,7 +1585,7 @@ net\dns\cares\ares_dns_rr_get_keys(input_type input_cnt)
 
 **C implementation:** [ares_dns_mapping.c:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-603)
 
-Source: [ares_dns_record.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L530) · [ares_dns_record.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L538)
+Source: [ares_dns_record.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-530) · [LMX adapter: net.lm2:5876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5876) · [ares_dns_record.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-538) · [LMX adapter: net.lm2:5876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5876)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1599,9 +1599,9 @@ Retrieve the resource record Name/Hostname
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rr` | `@const_ares_dns_rr_t` | [in] Pointer to resource record |
+| `rr` | `const: @ares_dns_rr_t` | [in] Pointer to resource record |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 CARES_EXTERN const char * ares_dns_rr_get_name ( const ares_dns_rr_t * rr )
@@ -1609,7 +1609,7 @@ CARES_EXTERN const char * ares_dns_rr_get_name ( const ares_dns_rr_t * rr )
 
 **Result:** Name
 
-**Call shape [`ares_dns_rr_get_name`](../net.lm2#L7311):**
+**Call shape [`ares_dns_rr_get_name`](../net.lm2#L7258):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_get_name(input_rr)
@@ -1617,7 +1617,7 @@ net\dns\cares\ares_dns_rr_get_name(input_rr)
 
 **C implementation:** [ares_dns_record.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-505)
 
-Source: [ares_dns_record.h:765](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L765) · [ares_dns_record.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L770)
+Source: [ares_dns_record.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-765) · [LMX adapter: net.lm2:7251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7251) · [ares_dns_record.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-770) · [LMX adapter: net.lm2:7251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7251)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1631,10 +1631,10 @@ Retrieve the option for the RR by index.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `@const_ares_dns_rr_t` | [in] Pointer to resource record |
+| `dns_rr` | `const: @ares_dns_rr_t` | [in] Pointer to resource record |
 | `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 | `idx` | `size_t` | [in] Index of option record |
-| `val` | `const_uchar_ptr_ptr` | [out] Optional. Pointer passed by reference to hold value. Options may not have values.  Value if returned is guaranteed to be NULL terminated, however in most cases it is not printable. |
+| `val` | `const: @@uchar` | [out] Optional. Pointer passed by reference to hold value. Options may not have values.  Value if returned is guaranteed to be NULL terminated, however in most cases it is not printable. |
 | `val_len` | `@size_t` | [out] Optional. Pointer passed by reference to hold value length. |
 
 **LMX result type:** `ushort`.
@@ -1645,7 +1645,7 @@ CARES_EXTERN unsigned short ares_dns_rr_get_opt ( const ares_dns_rr_t * dns_rr ,
 
 **Result:** option key/id on success, 65535 on misuse.
 
-**Call shape [`ares_dns_rr_get_opt`](../net.lm2#L6976):**
+**Call shape [`ares_dns_rr_get_opt`](../net.lm2#L6922):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_get_opt(input_dns_rr input_key input_idx input_val input_val_len)
@@ -1653,7 +1653,7 @@ net\dns\cares\ares_dns_rr_get_opt(input_dns_rr input_key input_idx input_val inp
 
 **C implementation:** [ares_dns_record.c:1018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1018)
 
-Source: [ares_dns_record.h:1043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1043) · [ares_dns_record.h:1057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1057)
+Source: [ares_dns_record.h:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1043) · [LMX adapter: net.lm2:6906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6906) · [ares_dns_record.h:1057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1057) · [LMX adapter: net.lm2:6906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6906)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1667,10 +1667,10 @@ Retrieve the option for the RR by the option key/id.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `@const_ares_dns_rr_t` | [in] Pointer to resource record |
+| `dns_rr` | `const: @ares_dns_rr_t` | [in] Pointer to resource record |
 | `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 | `opt` | `ushort` | [in] Option record key id (this is not the index). |
-| `val` | `const_uchar_ptr_ptr` | [out] Optional. Pointer passed by reference to hold value. Options may not have values. Value if returned is guaranteed to be NULL terminated, however in most cases it is not printable. |
+| `val` | `const: @@uchar` | [out] Optional. Pointer passed by reference to hold value. Options may not have values. Value if returned is guaranteed to be NULL terminated, however in most cases it is not printable. |
 | `val_len` | `@size_t` | [out] Optional. Pointer passed by reference to hold value length. |
 
 **LMX result type:** `ares_bool_t`.
@@ -1681,7 +1681,7 @@ CARES_EXTERN ares_bool_t ares_dns_rr_get_opt_byid ( const ares_dns_rr_t * dns_rr
 
 **Result:** ARES_TRUE on success, ARES_FALSE on misuse.
 
-**Call shape [`ares_dns_rr_get_opt_byid`](../net.lm2#L7017):**
+**Call shape [`ares_dns_rr_get_opt_byid`](../net.lm2#L6963):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_get_opt_byid(input_dns_rr input_key input_opt input_val input_val_len)
@@ -1689,7 +1689,7 @@ net\dns\cares\ares_dns_rr_get_opt_byid(input_dns_rr input_key input_opt input_va
 
 **C implementation:** [ares_dns_record.c:1056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1056)
 
-Source: [ares_dns_record.h:1060](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1060) · [ares_dns_record.h:1073](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1073)
+Source: [ares_dns_record.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1060) · [LMX adapter: net.lm2:6947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6947) · [ares_dns_record.h:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1073) · [LMX adapter: net.lm2:6947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6947)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1703,7 +1703,7 @@ Retrieve the number of options stored for the RR.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `@const_ares_dns_rr_t` | [in] Pointer to resource record |
+| `dns_rr` | `const: @ares_dns_rr_t` | [in] Pointer to resource record |
 | `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 
 **LMX result type:** `size_t`.
@@ -1714,7 +1714,7 @@ CARES_EXTERN size_t ares_dns_rr_get_opt_cnt ( const ares_dns_rr_t * dns_rr , are
 
 **Result:** count, or 0 if none.
 
-**Call shape [`ares_dns_rr_get_opt_cnt`](../net.lm2#L6898):**
+**Call shape [`ares_dns_rr_get_opt_cnt`](../net.lm2#L6844):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_get_opt_cnt(input_dns_rr input_key)
@@ -1722,7 +1722,7 @@ net\dns\cares\ares_dns_rr_get_opt_cnt(input_dns_rr input_key)
 
 **C implementation:** [ares_dns_record.c:1001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1001)
 
-Source: [ares_dns_record.h:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1034) · [ares_dns_record.h:1040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1040)
+Source: [ares_dns_record.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1034) · [LMX adapter: net.lm2:6826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6826) · [ares_dns_record.h:1040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1040) · [LMX adapter: net.lm2:6826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6826)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1736,10 +1736,10 @@ Retrieve a pointer to the string. Can only be used on keys with datatype ARES_DA
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `@const_ares_dns_rr_t` | [in] Pointer to resource record |
+| `dns_rr` | `const: @ares_dns_rr_t` | [in] Pointer to resource record |
 | `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 CARES_EXTERN const char * ares_dns_rr_get_str ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
@@ -1747,7 +1747,7 @@ CARES_EXTERN const char * ares_dns_rr_get_str ( const ares_dns_rr_t * dns_rr , a
 
 **Result:** pointer string or NULL on error
 
-**Call shape [`ares_dns_rr_get_str`](../net.lm2#L6850):**
+**Call shape [`ares_dns_rr_get_str`](../net.lm2#L6796):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_get_str(input_dns_rr input_key)
@@ -1755,7 +1755,7 @@ net\dns\cares\ares_dns_rr_get_str(input_dns_rr input_key)
 
 **C implementation:** [ares_dns_record.c:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-983)
 
-Source: [ares_dns_record.h:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L953) · [ares_dns_record.h:960](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L960)
+Source: [ares_dns_record.h:953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-953) · [LMX adapter: net.lm2:6786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6786) · [ares_dns_record.h:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-960) · [LMX adapter: net.lm2:6786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6786)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1769,7 +1769,7 @@ Retrieve the resource record TTL
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rr` | `@const_ares_dns_rr_t` | [in] Pointer to resource record |
+| `rr` | `const: @ares_dns_rr_t` | [in] Pointer to resource record |
 
 **LMX result type:** `uint`.
 
@@ -1779,7 +1779,7 @@ CARES_EXTERN unsigned int ares_dns_rr_get_ttl ( const ares_dns_rr_t * rr )
 
 **Result:** TTL
 
-**Call shape [`ares_dns_rr_get_ttl`](../net.lm2#L7322):**
+**Call shape [`ares_dns_rr_get_ttl`](../net.lm2#L7269):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_get_ttl(input_rr)
@@ -1799,7 +1799,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [ares_dns_record.c:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-529)
 
-Source: [ares_dns_record.h:786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L786) · [ares_dns_record.h:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L791)
+Source: [ares_dns_record.h:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-786) · [LMX adapter: net.lm2:7262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7262) · [ares_dns_record.h:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-791) · [LMX adapter: net.lm2:7262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7262)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1813,7 +1813,7 @@ Retrieve the resource record type
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rr` | `@const_ares_dns_rr_t` | [in] Pointer to resource record |
+| `rr` | `const: @ares_dns_rr_t` | [in] Pointer to resource record |
 
 **LMX result type:** `ares_dns_rec_type_t`.
 
@@ -1823,7 +1823,7 @@ CARES_EXTERN ares_dns_rec_type_t ares_dns_rr_get_type ( const ares_dns_rr_t * rr
 
 **Result:** type
 
-**Call shape [`ares_dns_rr_get_type`](../net.lm2#L7300):**
+**Call shape [`ares_dns_rr_get_type`](../net.lm2#L7247):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_get_type(input_rr)
@@ -1831,7 +1831,7 @@ net\dns\cares\ares_dns_rr_get_type(input_rr)
 
 **C implementation:** [ares_dns_record.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-513)
 
-Source: [ares_dns_record.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L772) · [ares_dns_record.h:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L777)
+Source: [ares_dns_record.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-772) · [LMX adapter: net.lm2:7240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7240) · [ares_dns_record.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-777) · [LMX adapter: net.lm2:7240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7240)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1845,7 +1845,7 @@ Retrieve an 16bit unsigned integer. Can only be used on keys with datatype ARES_
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `@const_ares_dns_rr_t` | [in] Pointer to resource record |
+| `dns_rr` | `const: @ares_dns_rr_t` | [in] Pointer to resource record |
 | `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 
 **LMX result type:** `ushort`.
@@ -1856,7 +1856,7 @@ CARES_EXTERN unsigned short ares_dns_rr_get_u16 ( const ares_dns_rr_t * dns_rr ,
 
 **Result:** 16bit unsigned integer
 
-**Call shape [`ares_dns_rr_get_u16`](../net.lm2#L6937):**
+**Call shape [`ares_dns_rr_get_u16`](../net.lm2#L6883):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_get_u16(input_dns_rr input_key)
@@ -1864,7 +1864,7 @@ net\dns\cares\ares_dns_rr_get_u16(input_dns_rr input_key)
 
 **C implementation:** [ares_dns_record.c:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-799)
 
-Source: [ares_dns_record.h:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L973) · [ares_dns_record.h:980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L980)
+Source: [ares_dns_record.h:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-973) · [LMX adapter: net.lm2:6874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6874) · [ares_dns_record.h:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-980) · [LMX adapter: net.lm2:6874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6874)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1878,7 +1878,7 @@ Retrieve an 32bit unsigned integer. Can only be used on keys with datatype ARES_
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `@const_ares_dns_rr_t` | [in] Pointer to resource record |
+| `dns_rr` | `const: @ares_dns_rr_t` | [in] Pointer to resource record |
 | `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 
 **LMX result type:** `uint`.
@@ -1889,7 +1889,7 @@ CARES_EXTERN unsigned int ares_dns_rr_get_u32 ( const ares_dns_rr_t * dns_rr , a
 
 **Result:** 32bit unsigned integer
 
-**Call shape [`ares_dns_rr_get_u32`](../net.lm2#L6924):**
+**Call shape [`ares_dns_rr_get_u32`](../net.lm2#L6870):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_get_u32(input_dns_rr input_key)
@@ -1897,7 +1897,7 @@ net\dns\cares\ares_dns_rr_get_u32(input_dns_rr input_key)
 
 **C implementation:** [ares_dns_record.c:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-816)
 
-Source: [ares_dns_record.h:983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L983) · [ares_dns_record.h:990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L990)
+Source: [ares_dns_record.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-983) · [LMX adapter: net.lm2:6861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6861) · [ares_dns_record.h:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-990) · [LMX adapter: net.lm2:6861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6861)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1911,7 +1911,7 @@ Retrieve an 8bit unsigned integer. Can only be used on keys with datatype ARES_D
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dns_rr` | `@const_ares_dns_rr_t` | [in] Pointer to resource record |
+| `dns_rr` | `const: @ares_dns_rr_t` | [in] Pointer to resource record |
 | `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 
 **LMX result type:** `uchar`.
@@ -1922,7 +1922,7 @@ CARES_EXTERN unsigned char ares_dns_rr_get_u8 ( const ares_dns_rr_t * dns_rr , a
 
 **Result:** 8bit unsigned integer
 
-**Call shape [`ares_dns_rr_get_u8`](../net.lm2#L6911):**
+**Call shape [`ares_dns_rr_get_u8`](../net.lm2#L6857):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_get_u8(input_dns_rr input_key)
@@ -1930,7 +1930,7 @@ net\dns\cares\ares_dns_rr_get_u8(input_dns_rr input_key)
 
 **C implementation:** [ares_dns_record.c:782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-782)
 
-Source: [ares_dns_record.h:963](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L963) · [ares_dns_record.h:970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L970)
+Source: [ares_dns_record.h:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-963) · [LMX adapter: net.lm2:6848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6848) · [ares_dns_record.h:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-970) · [LMX adapter: net.lm2:6848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6848)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1954,7 +1954,7 @@ CARES_EXTERN ares_dns_datatype_t ares_dns_rr_key_datatype ( ares_dns_rr_key_t ke
 
 **Result:** datatype
 
-**Call shape [`ares_dns_rr_key_datatype`](../net.lm2#L5563):**
+**Call shape [`ares_dns_rr_key_datatype`](../net.lm2#L5638):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_key_datatype(input_key)
@@ -1962,7 +1962,7 @@ net\dns\cares\ares_dns_rr_key_datatype(input_key)
 
 **C implementation:** [ares_dns_mapping.c:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-466)
 
-Source: [ares_dns_record.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L540) · [ares_dns_record.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L546)
+Source: [ares_dns_record.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-540) · [LMX adapter: net.lm2:5631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5631) · [ares_dns_record.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-546) · [LMX adapter: net.lm2:5631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5631)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -1986,7 +1986,7 @@ CARES_EXTERN ares_dns_rec_type_t ares_dns_rr_key_to_rec_type ( ares_dns_rr_key_t
 
 **Result:** DNS Resource Record Type
 
-**Call shape [`ares_dns_rr_key_to_rec_type`](../net.lm2#L5574):**
+**Call shape [`ares_dns_rr_key_to_rec_type`](../net.lm2#L5649):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_key_to_rec_type(input_key)
@@ -1994,7 +1994,7 @@ net\dns\cares\ares_dns_rr_key_to_rec_type(input_key)
 
 **C implementation:** [ares_dns_mapping.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-191)
 
-Source: [ares_dns_record.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L548) · [ares_dns_record.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L554)
+Source: [ares_dns_record.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-548) · [LMX adapter: net.lm2:5642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5642) · [ares_dns_record.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-554) · [LMX adapter: net.lm2:5642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5642)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2010,7 +2010,7 @@ String representation of DNS Resource Record Parameter
 |---|---|---|
 | `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record parameter |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 CARES_EXTERN const char * ares_dns_rr_key_tostr ( ares_dns_rr_key_t key )
@@ -2018,7 +2018,7 @@ CARES_EXTERN const char * ares_dns_rr_key_tostr ( ares_dns_rr_key_t key )
 
 **Result:** string
 
-**Call shape [`ares_dns_rr_key_tostr`](../net.lm2#L5585):**
+**Call shape [`ares_dns_rr_key_tostr`](../net.lm2#L5660):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_key_tostr(input_key)
@@ -2026,7 +2026,7 @@ net\dns\cares\ares_dns_rr_key_tostr(input_key)
 
 **C implementation:** [ares_dns_mapping.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-285)
 
-Source: [ares_dns_record.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L447) · [ares_dns_record.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L452)
+Source: [ares_dns_record.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-447) · [LMX adapter: net.lm2:5653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5653) · [ares_dns_record.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-452) · [LMX adapter: net.lm2:5653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5653)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2042,7 +2042,7 @@ Set ipv4 address data type for specified resource record and key. Can only be us
 |---|---|---|
 | `dns_rr` | `@ares_dns_rr_t` | [in] Pointer to resource record |
 | `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
-| `addr` | `@const_struct_in_addr` | [in] Pointer to ipv4 address to use. |
+| `addr` | `const: @struct_in_addr` | [in] Pointer to ipv4 address to use. |
 
 **LMX result type:** `ares_status_t`.
 
@@ -2052,7 +2052,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_addr ( ares_dns_rr_t * dns_rr , ares_
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape [`ares_dns_rr_set_addr`](../net.lm2#L6636):**
+**Call shape [`ares_dns_rr_set_addr`](../net.lm2#L6581):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_set_addr(input_dns_rr input_key input_addr)
@@ -2060,7 +2060,7 @@ net\dns\cares\ares_dns_rr_set_addr(input_dns_rr input_key input_addr)
 
 **C implementation:** [ares_dns_record.c:1105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1105)
 
-Source: [ares_dns_record.h:793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L793) · [ares_dns_record.h:801](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L801)
+Source: [ares_dns_record.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-793) · [LMX adapter: net.lm2:6569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6569) · [ares_dns_record.h:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-801) · [LMX adapter: net.lm2:6569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6569)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2076,7 +2076,7 @@ Set ipv6 address data type for specified resource record and key. Can only be us
 |---|---|---|
 | `dns_rr` | `@ares_dns_rr_t` | [in] Pointer to resource record |
 | `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
-| `addr` | `@const_struct_ares_in6_addr` | [in] Pointer to ipv6 address to use. |
+| `addr` | `const: @struct_ares_in6_addr` | [in] Pointer to ipv6 address to use. |
 
 **LMX result type:** `ares_status_t`.
 
@@ -2086,7 +2086,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_addr6 ( ares_dns_rr_t * dns_rr , ares
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape [`ares_dns_rr_set_addr6`](../net.lm2#L6619):**
+**Call shape [`ares_dns_rr_set_addr6`](../net.lm2#L6564):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_set_addr6(input_dns_rr input_key input_addr)
@@ -2094,7 +2094,7 @@ net\dns\cares\ares_dns_rr_set_addr6(input_dns_rr input_key input_addr)
 
 **C implementation:** [ares_dns_record.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1123)
 
-Source: [ares_dns_record.h:805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L805) · [ares_dns_record.h:814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L814)
+Source: [ares_dns_record.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-805) · [LMX adapter: net.lm2:6552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6552) · [ares_dns_record.h:814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-814) · [LMX adapter: net.lm2:6552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6552)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2110,7 +2110,7 @@ Set binary (BIN or BINP) data for specified resource record and key. Can only be
 |---|---|---|
 | `dns_rr` | `@ares_dns_rr_t` | [in] Pointer to resource record |
 | `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
-| `val` | `const_uchar_ptr` | [in] Pointer to binary data. |
+| `val` | `const: @uchar` | [in] Pointer to binary data. |
 | `len` | `size_t` | [in] Length of binary data |
 
 **LMX result type:** `ares_status_t`.
@@ -2121,7 +2121,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_bin ( ares_dns_rr_t * dns_rr , ares_d
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape [`ares_dns_rr_set_bin`](../net.lm2#L6602):**
+**Call shape [`ares_dns_rr_set_bin`](../net.lm2#L6547):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_set_bin(input_dns_rr input_key input_val input_len)
@@ -2129,7 +2129,7 @@ net\dns\cares\ares_dns_rr_set_bin(input_dns_rr input_key input_val input_len)
 
 **C implementation:** [ares_dns_record.c:1242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1242)
 
-Source: [ares_dns_record.h:865](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L865) · [ares_dns_record.h:874](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L874)
+Source: [ares_dns_record.h:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-865) · [LMX adapter: net.lm2:6522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6522) · [ares_dns_record.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-874) · [LMX adapter: net.lm2:6522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6522)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2146,7 +2146,7 @@ Set the option for the RR
 | `dns_rr` | `@ares_dns_rr_t` | [in] Pointer to resource record |
 | `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
 | `opt` | `ushort` | [in] Option record key id. |
-| `val` | `const_uchar_ptr` | [out] Optional. Value to associate with option. |
+| `val` | `const: @uchar` | [out] Optional. Value to associate with option. |
 | `val_len` | `size_t` | [out] Length of value passed. |
 
 **LMX result type:** `ares_status_t`.
@@ -2157,7 +2157,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_opt ( ares_dns_rr_t * dns_rr , ares_d
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape [`ares_dns_rr_set_opt`](../net.lm2#L6739):**
+**Call shape [`ares_dns_rr_set_opt`](../net.lm2#L6684):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_set_opt(input_dns_rr input_key input_opt input_val input_val_len)
@@ -2165,7 +2165,7 @@ net\dns\cares\ares_dns_rr_set_opt(input_dns_rr input_key input_opt input_val inp
 
 **C implementation:** [ares_dns_record.c:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1424)
 
-Source: [ares_dns_record.h:907](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L907) · [ares_dns_record.h:916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L916)
+Source: [ares_dns_record.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-907) · [LMX adapter: net.lm2:6669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6669) · [ares_dns_record.h:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-916) · [LMX adapter: net.lm2:6669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6669)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2181,7 +2181,7 @@ Set string data for specified resource record and key. Can only be used on keys 
 |---|---|---|
 | `dns_rr` | `@ares_dns_rr_t` | [in] Pointer to resource record |
 | `key` | `ares_dns_rr_key_t` | [in] DNS Resource Record Key |
-| `val` | `const_char_ptr` | [in] Pointer to string to set. |
+| `val` | `const: @char` | [in] Pointer to string to set. |
 
 **LMX result type:** `ares_status_t`.
 
@@ -2191,7 +2191,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_str ( ares_dns_rr_t * dns_rr , ares_d
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape [`ares_dns_rr_set_str`](../net.lm2#L6572):**
+**Call shape [`ares_dns_rr_set_str`](../net.lm2#L6517):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_set_str(input_dns_rr input_key input_val)
@@ -2199,7 +2199,7 @@ net\dns\cares\ares_dns_rr_set_str(input_dns_rr input_key input_val)
 
 **C implementation:** [ares_dns_record.c:1314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1314)
 
-Source: [ares_dns_record.h:817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L817) · [ares_dns_record.h:825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L825)
+Source: [ares_dns_record.h:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-817) · [LMX adapter: net.lm2:6505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6505) · [ares_dns_record.h:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-825) · [LMX adapter: net.lm2:6505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6505)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2225,7 +2225,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_u16 ( ares_dns_rr_t * dns_rr , ares_d
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape [`ares_dns_rr_set_u16`](../net.lm2#L6719):**
+**Call shape [`ares_dns_rr_set_u16`](../net.lm2#L6664):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_set_u16(input_dns_rr input_key input_val)
@@ -2233,7 +2233,7 @@ net\dns\cares\ares_dns_rr_set_u16(input_dns_rr input_key input_val)
 
 **C implementation:** [ares_dns_record.c:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1160)
 
-Source: [ares_dns_record.h:841](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L841) · [ares_dns_record.h:849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L849)
+Source: [ares_dns_record.h:841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-841) · [LMX adapter: net.lm2:6652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6652) · [ares_dns_record.h:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-849) · [LMX adapter: net.lm2:6652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6652)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2259,7 +2259,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_u32 ( ares_dns_rr_t * dns_rr , ares_d
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape [`ares_dns_rr_set_u32`](../net.lm2#L6687):**
+**Call shape [`ares_dns_rr_set_u32`](../net.lm2#L6632):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_set_u32(input_dns_rr input_key input_val)
@@ -2267,7 +2267,7 @@ net\dns\cares\ares_dns_rr_set_u32(input_dns_rr input_key input_val)
 
 **C implementation:** [ares_dns_record.c:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1178)
 
-Source: [ares_dns_record.h:853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L853) · [ares_dns_record.h:861](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L861)
+Source: [ares_dns_record.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-853) · [LMX adapter: net.lm2:6620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6620) · [ares_dns_record.h:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-861) · [LMX adapter: net.lm2:6620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6620)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2293,7 +2293,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_u8 ( ares_dns_rr_t * dns_rr , ares_dn
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape [`ares_dns_rr_set_u8`](../net.lm2#L6670):**
+**Call shape [`ares_dns_rr_set_u8`](../net.lm2#L6615):**
 
 ```lm2
 net\dns\cares\ares_dns_rr_set_u8(input_dns_rr input_key input_val)
@@ -2301,7 +2301,7 @@ net\dns\cares\ares_dns_rr_set_u8(input_dns_rr input_key input_val)
 
 **C implementation:** [ares_dns_record.c:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1142)
 
-Source: [ares_dns_record.h:829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L829) · [ares_dns_record.h:837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L837)
+Source: [ares_dns_record.h:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-829) · [LMX adapter: net.lm2:6603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6603) · [ares_dns_record.h:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-837) · [LMX adapter: net.lm2:6603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6603)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2317,7 +2317,7 @@ String representation of DNS Resource Record section
 |---|---|---|
 | `section` | `ares_dns_section_t` | [in] Section |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 CARES_EXTERN const char * ares_dns_section_tostr ( ares_dns_section_t section )
@@ -2325,7 +2325,7 @@ CARES_EXTERN const char * ares_dns_section_tostr ( ares_dns_section_t section )
 
 **Result:** string
 
-**Call shape [`ares_dns_section_tostr`](../net.lm2#L5617):**
+**Call shape [`ares_dns_section_tostr`](../net.lm2#L5692):**
 
 ```lm2
 net\dns\cares\ares_dns_section_tostr(input_section)
@@ -2333,7 +2333,7 @@ net\dns\cares\ares_dns_section_tostr(input_section)
 
 **C implementation:** [ares_dns_mapping.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-752)
 
-Source: [ares_dns_record.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L454) · [ares_dns_record.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L459)
+Source: [ares_dns_record.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-454) · [LMX adapter: net.lm2:5685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5685) · [ares_dns_record.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-459) · [LMX adapter: net.lm2:5685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5685)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2347,7 +2347,7 @@ Write a complete DNS message
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dnsrec` | `@const_ares_dns_record_t` | [in] Pointer to initialized and filled DNS record object. |
+| `dnsrec` | `const: @ares_dns_record_t` | [in] Pointer to initialized and filled DNS record object. |
 | `buf` | `@@uchar` | [out] Pointer passed by reference to be filled in with with DNS message.  Must be ares_free_string()'d by caller. |
 | `buf_len` | `@size_t` | [out] Length of returned buffer containing DNS message. |
 
@@ -2359,7 +2359,7 @@ CARES_EXTERN ares_status_t ares_dns_write ( const ares_dns_record_t * dnsrec , u
 
 **Result:** ARES_SUCCESS on success
 
-**Call shape [`ares_dns_write`](../net.lm2#L6814):**
+**Call shape [`ares_dns_write`](../net.lm2#L6760):**
 
 ```lm2
 net\dns\cares\ares_dns_write(input_dnsrec input_buf input_buf_len)
@@ -2367,7 +2367,7 @@ net\dns\cares\ares_dns_write(input_dnsrec input_buf input_buf_len)
 
 **C implementation:** [ares_dns_write.c:1201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_write.c&lang=en#line-1201)
 
-Source: [ares_dns_record.h:1092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1092) · [ares_dns_record.h:1100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L1100)
+Source: [ares_dns_record.h:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1092) · [LMX adapter: net.lm2:6748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6748) · [ares_dns_record.h:1100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1100) · [LMX adapter: net.lm2:6748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6748)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2382,7 +2382,7 @@ ares_dup() duplicates a channel handle with all its options and returns a new ch
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dest` | `@@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `src` | `@const_ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
+| `src` | `const: @ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
 
 **LMX result type:** `int`.
 
@@ -2392,7 +2392,7 @@ CARES_EXTERN int ares_dup ( ares_channel_t * * dest , const ares_channel_t * src
 
 **Native result:** `int`.
 
-**Call shape [`ares_dup`](../net.lm2#L7030):**
+**Call shape [`ares_dup`](../net.lm2#L6976):**
 
 ```lm2
 net\dns\cares\ares_dup(input_dest input_src)
@@ -2400,7 +2400,7 @@ net\dns\cares\ares_dup(input_dest input_src)
 
 **C implementation:** [ares_init.c:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-473)
 
-Source: [ares_init.c:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_init.c#L471) · [ares.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L507)
+Source: [ares_init.c:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-471) · [ares.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-507) · [LMX adapter: net.lm2:6968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6968)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2412,8 +2412,8 @@ Source: [ares_init.c:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoded` | `const_uchar_ptr` | Start of the DNS-encoded name or string inside the source packet. † |
-| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `encoded` | `const: @uchar` | Start of the DNS-encoded name or string inside the source packet. † |
+| `abuf` | `const: @uchar` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
 | `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
 | `s` | `@@char` | Receives the allocated decoded DNS name or string. † |
 | `enclen` | `@long` | Receives the number of source-packet bytes consumed by the encoded name/string. † |
@@ -2426,7 +2426,7 @@ CARES_EXTERN int ares_expand_name ( const unsigned char * encoded , const unsign
 
 **Native result:** `int`.
 
-**Call shape [`ares_expand_name`](../net.lm2#L6014):**
+**Call shape [`ares_expand_name`](../net.lm2#L5950):**
 
 ```lm2
 net\dns\cares\ares_expand_name(input_encoded input_abuf input_alen input_s input_enclen)
@@ -2434,7 +2434,7 @@ net\dns\cares\ares_expand_name(input_encoded input_abuf input_alen input_s input
 
 **C implementation:** [ares_expand_name.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_expand_name.c&lang=en#line-84)
 
-Source: [ares.h:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L973)
+Source: [ares.h:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-973) · [LMX adapter: net.lm2:5936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5936)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2446,8 +2446,8 @@ Source: [ares.h:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoded` | `const_uchar_ptr` | Start of the DNS-encoded name or string inside the source packet. † |
-| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `encoded` | `const: @uchar` | Start of the DNS-encoded name or string inside the source packet. † |
+| `abuf` | `const: @uchar` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
 | `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
 | `s` | `@@uchar` | Receives the allocated decoded DNS name or string. † |
 | `enclen` | `@long` | Receives the number of source-packet bytes consumed by the encoded name/string. † |
@@ -2460,7 +2460,7 @@ CARES_EXTERN int ares_expand_string ( const unsigned char * encoded , const unsi
 
 **Native result:** `int`.
 
-**Call shape [`ares_expand_string`](../net.lm2#L6032):**
+**Call shape [`ares_expand_string`](../net.lm2#L5969):**
 
 ```lm2
 net\dns\cares\ares_expand_string(input_encoded input_abuf input_alen input_s input_enclen)
@@ -2468,7 +2468,7 @@ net\dns\cares\ares_expand_string(input_encoded input_abuf input_alen input_s inp
 
 **C implementation:** [ares_expand_string.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_expand_string.c&lang=en#line-93)
 
-Source: [ares.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L977)
+Source: [ares.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-977) · [LMX adapter: net.lm2:5955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5955)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2480,7 +2480,7 @@ Source: [ares.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@const_ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
+| `channel` | `const: @ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
 | `read_fds` | `@fd_set` | Receives the resolver sockets to monitor for the selected read/write readiness. † |
 | `write_fds` | `@fd_set` | Receives the resolver sockets to monitor for the selected read/write readiness. † |
 
@@ -2494,7 +2494,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE
 
 **C implementation:** [ares_fds.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_fds.c&lang=en#line-30)
 
-Source: [ares.h:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L906)
+Source: [ares.h:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-906) · [LMX description: network_extra_cares.lmx:188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-188)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2516,7 +2516,7 @@ CARES_EXTERN void ares_free_data ( void * dataptr )
 
 **Native result:** `void`.
 
-**Call shape [`ares_free_data`](../net.lm2#L7135):**
+**Call shape [`ares_free_data`](../net.lm2#L7082):**
 
 ```lm2
 net\dns\cares\ares_free_data(input_dataptr)
@@ -2524,7 +2524,7 @@ net\dns\cares\ares_free_data(input_dataptr)
 
 **C implementation:** [ares_data.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_data.c&lang=en#line-46)
 
-Source: [ares_data.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_data.c#L32) · [ares.h:1149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1149)
+Source: [ares_data.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_data.c&lang=en#line-32) · [ares.h:1149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1149) · [LMX adapter: net.lm2:7074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7074)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2544,7 +2544,7 @@ CARES_EXTERN void ares_free_hostent ( struct hostent * host )
 
 **Native result:** `void`.
 
-**Call shape [`ares_free_hostent`](../net.lm2#L7371):**
+**Call shape [`ares_free_hostent`](../net.lm2#L7319):**
 
 ```lm2
 net\dns\cares\ares_free_hostent(input_host)
@@ -2552,7 +2552,7 @@ net\dns\cares\ares_free_hostent(input_host)
 
 **C implementation:** [ares_free_hostent.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_free_hostent.c&lang=en#line-33)
 
-Source: [ares.h:1147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1147)
+Source: [ares.h:1147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1147) · [LMX adapter: net.lm2:7315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7315)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2572,7 +2572,7 @@ CARES_EXTERN void ares_free_string ( void * str )
 
 **Native result:** `void`.
 
-**Call shape [`ares_free_string`](../net.lm2#L7143):**
+**Call shape [`ares_free_string`](../net.lm2#L7090):**
 
 ```lm2
 net\dns\cares\ares_free_string(input_str)
@@ -2580,7 +2580,7 @@ net\dns\cares\ares_free_string(input_str)
 
 **C implementation:** [ares_free_string.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_free_string.c&lang=en#line-30)
 
-Source: [ares.h:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1145)
+Source: [ares.h:1145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1145) · [LMX adapter: net.lm2:7086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7086)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2600,7 +2600,7 @@ CARES_EXTERN void ares_freeaddrinfo ( struct ares_addrinfo * ai )
 
 **Native result:** `void`.
 
-**Call shape [`ares_freeaddrinfo`](../net.lm2#L7353):**
+**Call shape [`ares_freeaddrinfo`](../net.lm2#L7300):**
 
 ```lm2
 net\dns\cares\ares_freeaddrinfo(input_ai)
@@ -2608,7 +2608,7 @@ net\dns\cares\ares_freeaddrinfo(input_ai)
 
 **C implementation:** [ares_freeaddrinfo.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_freeaddrinfo.c&lang=en#line-57)
 
-Source: [ares.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L556)
+Source: [ares.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-556) · [LMX adapter: net.lm2:7296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7296)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2620,7 +2620,7 @@ Source: [ares.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@const_ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
+| `channel` | `const: @ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
 | `servers` | `@@struct_ares_addr_node` | Receives the configured DNS server-address list, including ports where requested. † |
 
 ```c
@@ -2633,7 +2633,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers 
 
 **C implementation:** [ares_update_servers.c:1153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=en#line-1153)
 
-Source: [ares.h:1191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1191)
+Source: [ares.h:1191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1191) · [LMX description: network_extra_cares.lmx:193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-193)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2645,7 +2645,7 @@ Source: [ares.h:1191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@const_ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
+| `channel` | `const: @ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
 
 **LMX result type:** `@char`.
 
@@ -2655,7 +2655,7 @@ CARES_EXTERN char * ares_get_servers_csv ( const ares_channel_t * channel )
 
 **Native result:** `char *`.
 
-**Call shape [`ares_get_servers_csv`](../net.lm2#L7202):**
+**Call shape [`ares_get_servers_csv`](../net.lm2#L7149):**
 
 ```lm2
 net\dns\cares\ares_get_servers_csv(input_channel)
@@ -2663,7 +2663,7 @@ net\dns\cares\ares_get_servers_csv(input_channel)
 
 **C implementation:** [ares_update_servers.c:1358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=en#line-1358)
 
-Source: [ares.h:1189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1189)
+Source: [ares.h:1189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1189) · [LMX adapter: net.lm2:7144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7144)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2675,7 +2675,7 @@ Source: [ares.h:1189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@const_ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
+| `channel` | `const: @ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
 | `servers` | `@@struct_ares_addr_port_node` | Receives the configured DNS server-address list, including ports where requested. † |
 
 ```c
@@ -2688,7 +2688,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers_
 
 **C implementation:** [ares_update_servers.c:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=en#line-1208)
 
-Source: [ares.h:1196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1196)
+Source: [ares.h:1196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1196) · [LMX description: network_extra_cares.lmx:195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-195)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2701,9 +2701,9 @@ Source: [ares.h:1196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `node` | `const_char_ptr` | Host name or address text to resolve. † |
-| `service` | `const_char_ptr` | Service name or numeric port text used with the resolved address. † |
-| `hints` | `@const_struct_ares_addrinfo_hints` | Constraints on address resolution, including address family, socket type and protocol. † |
+| `node` | `const: @char` | Host name or address text to resolve. † |
+| `service` | `const: @char` | Service name or numeric port text used with the resolved address. † |
+| `hints` | `const: @struct_ares_addrinfo_hints` | Constraints on address resolution, including address family, socket type and protocol. † |
 | `callback` | `ares_addrinfo_callback` | Resolver callback invoked when the requested asynchronous operation completes or changes state. † |
 | `arg` | `@` | Application context passed to the corresponding resolver callback. † |
 
@@ -2713,7 +2713,7 @@ CARES_EXTERN void ares_getaddrinfo ( ares_channel_t * channel , const char * nod
 
 **Native result:** `void`.
 
-**Call shape [`ares_getaddrinfo`](../net.lm2#L6254):**
+**Call shape [`ares_getaddrinfo`](../net.lm2#L6197):**
 
 ```lm2
 net\dns\cares\ares_getaddrinfo(input_channel input_node input_service input_hints input_callback input_arg)
@@ -2721,7 +2721,7 @@ net\dns\cares\ares_getaddrinfo(input_channel input_node input_service input_hint
 
 **C implementation:** [ares_getaddrinfo.c:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_getaddrinfo.c&lang=en#line-756)
 
-Source: [ares.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L551)
+Source: [ares.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-551) · [LMX adapter: net.lm2:6181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6181)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2734,7 +2734,7 @@ Source: [ares.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `addr` | `const_void_ptr` | Binary IP address whose reverse DNS/host information is requested. † |
+| `addr` | `const: @` | Binary IP address whose reverse DNS/host information is requested. † |
 | `addrlen` | `int` | Length or extent of the data referenced by `addr`. † |
 | `family` | `int` | Address family selecting IPv4 or IPv6 interpretation. † |
 | `callback` | `ares_host_callback` | Resolver callback invoked when the requested asynchronous operation completes or changes state. † |
@@ -2746,7 +2746,7 @@ CARES_EXTERN void ares_gethostbyaddr ( ares_channel_t * channel , const void * a
 
 **Native result:** `void`.
 
-**Call shape [`ares_gethostbyaddr`](../net.lm2#L6301):**
+**Call shape [`ares_gethostbyaddr`](../net.lm2#L6245):**
 
 ```lm2
 net\dns\cares\ares_gethostbyaddr(input_channel input_addr input_addrlen input_family input_callback input_arg)
@@ -2754,7 +2754,7 @@ net\dns\cares\ares_gethostbyaddr(input_channel input_addr input_addrlen input_fa
 
 **C implementation:** [ares_gethostbyaddr.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_gethostbyaddr.c&lang=en#line-108)
 
-Source: [ares.h:895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L895)
+Source: [ares.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-895) · [LMX adapter: net.lm2:6230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6230)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2767,7 +2767,7 @@ Source: [ares.h:895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `name` | `const_char_ptr` | DNS name whose records or host addresses are requested. † |
+| `name` | `const: @char` | DNS name whose records or host addresses are requested. † |
 | `family` | `int` | Address family selecting IPv4 or IPv6 interpretation. † |
 | `callback` | `ares_host_callback` | Resolver callback invoked when the requested asynchronous operation completes or changes state. † |
 | `arg` | `@` | Application context passed to the corresponding resolver callback. † |
@@ -2782,7 +2782,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_getaddrinfo ) void ares_gethostbyname (
 
 **C implementation:** [ares_gethostbyname.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_gethostbyname.c&lang=en#line-99)
 
-Source: [ares.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L887)
+Source: [ares.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-887) · [LMX description: network_extra_cares.lmx:198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-198)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2795,7 +2795,7 @@ Source: [ares.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `name` | `const_char_ptr` | DNS name whose records or host addresses are requested. † |
+| `name` | `const: @char` | DNS name whose records or host addresses are requested. † |
 | `family` | `int` | Address family selecting IPv4 or IPv6 interpretation. † |
 | `host` | `@@struct_hostent` | Receives host/address information resolved from the local hosts file. † |
 
@@ -2807,7 +2807,7 @@ CARES_EXTERN int ares_gethostbyname_file ( ares_channel_t * channel , const char
 
 **Native result:** `int`.
 
-**Call shape [`ares_gethostbyname_file`](../net.lm2#L6270):**
+**Call shape [`ares_gethostbyname_file`](../net.lm2#L6213):**
 
 ```lm2
 net\dns\cares\ares_gethostbyname_file(input_channel input_name input_family input_host)
@@ -2815,7 +2815,7 @@ net\dns\cares\ares_gethostbyname_file(input_channel input_name input_family inpu
 
 **C implementation:** [ares_gethostbyname.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_gethostbyname.c&lang=en#line-329)
 
-Source: [ares.h:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L891)
+Source: [ares.h:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-891) · [LMX adapter: net.lm2:6202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6202)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2828,7 +2828,7 @@ Source: [ares.h:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `sa` | `@const_struct_sockaddr` | Socket address whose host and service names are requested. † |
+| `sa` | `const: @struct_sockaddr` | Socket address whose host and service names are requested. † |
 | `salen` | `ares_socklen_t` | Length or extent of the data referenced by `sa`. † |
 | `flags` | `int` | Name-information lookup flags controlling numeric names and required host/service resolution. † |
 | `callback` | `ares_nameinfo_callback` | Resolver callback invoked when the requested asynchronous operation completes or changes state. † |
@@ -2840,7 +2840,7 @@ CARES_EXTERN void ares_getnameinfo ( ares_channel_t * channel , const struct soc
 
 **Native result:** `void`.
 
-**Call shape [`ares_getnameinfo`](../net.lm2#L6417):**
+**Call shape [`ares_getnameinfo`](../net.lm2#L6362):**
 
 ```lm2
 net\dns\cares\ares_getnameinfo(input_channel input_sa input_salen input_flags input_callback input_arg)
@@ -2848,7 +2848,7 @@ net\dns\cares\ares_getnameinfo(input_channel input_sa input_salen input_flags in
 
 **C implementation:** [ares_getnameinfo.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_getnameinfo.c&lang=en#line-188)
 
-Source: [ares.h:899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L899)
+Source: [ares.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-899) · [LMX adapter: net.lm2:6347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6347)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2860,7 +2860,7 @@ Source: [ares.h:899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@const_ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
+| `channel` | `const: @ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
 | `socks` | `@ares_socket_t` | Array receiving the resolver sockets currently involved in pending queries. † |
 | `numsocks` | `int` | Number of entries in `socks`. † |
 
@@ -2874,7 +2874,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE
 
 **C implementation:** [ares_getsock.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_getsock.c&lang=en#line-29)
 
-Source: [ares.h:911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L911)
+Source: [ares.h:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-911) · [LMX description: network_extra_cares.lmx:201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-201)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2889,11 +2889,11 @@ char * inet_ntop(af, src, dst, size) convert a network format address to present
 | Name | LMX type | Meaning |
 |---|---|---|
 | `af` | `int` | Address family selecting IPv4 or IPv6 interpretation. † |
-| `src` | `const_void_ptr` | Binary network address to format as text. † |
+| `src` | `const: @` | Binary network address to format as text. † |
 | `dst` | `@char` | Destination buffer for the textual network address. † |
 | `size` | `ares_socklen_t` | Capacity of the destination address-text buffer in bytes. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 CARES_EXTERN const char * ares_inet_ntop ( int af , const void * src , char * dst , ares_socklen_t size )
@@ -2903,7 +2903,7 @@ CARES_EXTERN const char * ares_inet_ntop ( int af , const void * src , char * ds
 author:
 Paul Vixie, 1996.
 
-**Call shape [`ares_inet_ntop`](../net.lm2#L6104):**
+**Call shape [`ares_inet_ntop`](../net.lm2#L6041):**
 
 ```lm2
 net\dns\cares\ares_inet_ntop(input_af input_src input_dst input_size)
@@ -2915,7 +2915,7 @@ net\dns\cares\ares_inet_ntop(input_af input_src input_dst input_size)
 Save the address returned by `ares_inet_ntop` and check it before accessing the data.
 
 ```lm2
-const_char_ptr: address net\dns\cares\ares_inet_ntop(af src dst size)
+const: @char: address net\dns\cares\ares_inet_ntop(af src dst size)
 int: hasAddress address != 0
 ```
 
@@ -2923,7 +2923,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [inet_ntop.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_ntop.c&lang=en#line-64)
 
-Source: [inet_ntop.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/inet_ntop.c#L56) · [ares.h:1199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1199)
+Source: [inet_ntop.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_ntop.c&lang=en#line-56) · [ares.h:1199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1199) · [LMX adapter: net.lm2:6028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6028)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2938,7 +2938,7 @@ int inet_pton(af, src, dst) convert an address (not a network) from presentation
 | Name | LMX type | Meaning |
 |---|---|---|
 | `af` | `int` | Address family selecting IPv4 or IPv6 interpretation. † |
-| `src` | `const_char_ptr` | Textual IPv4/IPv6 address to parse. † |
+| `src` | `const: @char` | Textual IPv4/IPv6 address to parse. † |
 | `dst` | `@` | Destination for the parsed binary IP address. † |
 
 **LMX result type:** `int`.
@@ -2951,7 +2951,7 @@ CARES_EXTERN int ares_inet_pton ( int af , const char * src , void * dst )
 inet_pton() does for any unparsable input), or -1 with errno set to
 EAFNOSUPPORT if af is not supported.
 
-**Call shape [`ares_inet_pton`](../net.lm2#L6086):**
+**Call shape [`ares_inet_pton`](../net.lm2#L6023):**
 
 ```lm2
 net\dns\cares\ares_inet_pton(input_af input_src input_dst)
@@ -2959,7 +2959,7 @@ net\dns\cares\ares_inet_pton(input_af input_src input_dst)
 
 **C implementation:** [inet_net_pton.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_net_pton.c&lang=en#line-443)
 
-Source: [inet_net_pton.c:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/inet_net_pton.c#L429) · [ares.h:1202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1202)
+Source: [inet_net_pton.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_net_pton.c&lang=en#line-429) · [ares.h:1202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1202) · [LMX adapter: net.lm2:6009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6009)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2985,7 +2985,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_init_options ) int ares_init ( ares_cha
 
 **C implementation:** [ares_init.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-67)
 
-Source: [ares_init.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_init.c#L51) · [ares.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L495)
+Source: [ares_init.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-51) · [ares.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-495) · [LMX description: network_extra_cares.lmx:205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-205)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -2998,7 +2998,7 @@ Source: [ares_init.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channelptr` | `@@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `options` | `@const_struct_ares_options` | Resolver options containing timeouts, retries, server/search-domain settings and callback configuration. † |
+| `options` | `const: @struct_ares_options` | Resolver options containing timeouts, retries, server/search-domain settings and callback configuration. † |
 | `optmask` | `int` | Mask identifying which fields of the supplied resolver options are valid. † |
 
 **LMX result type:** `int`.
@@ -3009,7 +3009,7 @@ CARES_EXTERN int ares_init_options ( ares_channel_t * * channelptr , const struc
 
 **Native result:** `int`.
 
-**Call shape [`ares_init_options`](../net.lm2#L7044):**
+**Call shape [`ares_init_options`](../net.lm2#L6991):**
 
 ```lm2
 net\dns\cares\ares_init_options(input_channelptr input_options input_optmask)
@@ -3017,7 +3017,7 @@ net\dns\cares\ares_init_options(input_channelptr input_options input_optmask)
 
 **C implementation:** [ares_init.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-256)
 
-Source: [ares.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L498)
+Source: [ares.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-498) · [LMX adapter: net.lm2:6981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6981)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3037,7 +3037,7 @@ CARES_EXTERN int ares_library_android_initialized ( void )
 
 **Native result:** `int`.
 
-**Call shape [`ares_library_android_initialized`](../net.lm2#L7110):**
+**Call shape [`ares_library_android_initialized`](../net.lm2#L7057):**
 
 ```lm2
 net\dns\cares\ares_library_android_initialized()
@@ -3045,7 +3045,7 @@ net\dns\cares\ares_library_android_initialized()
 
 **C implementation:** [ares_android.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_android.c&lang=en#line-234)
 
-Source: [ares.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L483)
+Source: [ares.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-483) · [LMX adapter: net.lm2:7052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7052)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3063,7 +3063,7 @@ CARES_EXTERN void ares_library_cleanup ( void )
 
 **Native result:** `void`.
 
-**Call shape [`ares_library_cleanup`](../net.lm2#L7122):**
+**Call shape [`ares_library_cleanup`](../net.lm2#L7069):**
 
 ```lm2
 net\dns\cares\ares_library_cleanup()
@@ -3071,7 +3071,7 @@ net\dns\cares\ares_library_cleanup()
 
 **C implementation:** [ares_library_init.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_library_init.c&lang=en#line-158)
 
-Source: [ares.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L491)
+Source: [ares.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-491) · [LMX adapter: net.lm2:7065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7065)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3093,7 +3093,7 @@ CARES_EXTERN int ares_library_init ( int flags )
 
 **Native result:** `int`.
 
-**Call shape [`ares_library_init`](../net.lm2#L5916):**
+**Call shape [`ares_library_init`](../net.lm2#L5851):**
 
 ```lm2
 net\dns\cares\ares_library_init(input_flags)
@@ -3113,7 +3113,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [ares_library_init.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_library_init.c&lang=en#line-128)
 
-Source: [ares.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L473)
+Source: [ares.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-473) · [LMX adapter: net.lm2:5846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5846)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3140,7 +3140,7 @@ MoreSystemsCaresDnsPacket:
         Standard\assert(net\dns\cares\ares_dns_write(query @wire @size) = CaresNative\ARES_SUCCESS() && size > 12)
         Standard\assert(net\dns\cares\ares_dns_parse(wire size 0 @parsed) = CaresNative\ARES_SUCCESS())
         Standard\assert(net\dns\cares\ares_dns_record_get_id(parsed) = 0x1234 && net\dns\cares\ares_dns_record_query_cnt(parsed) = 1)
-        const_char_ptr: name 0
+        @char: name 0
         net\dns\cares\ares_dns_rec_type_t: type
         net\dns\cares\ares_dns_class_t: category
         Standard\assert(net\dns\cares\ares_dns_record_query_get(parsed 0 @name @type @category) = CaresNative\ARES_SUCCESS())
@@ -3175,7 +3175,7 @@ CARES_EXTERN int ares_library_init_android ( jobject connectivity_manager )
 
 **Native result:** `int`.
 
-**Call shape [`ares_library_init_android`](../net.lm2#L5936):**
+**Call shape [`ares_library_init_android`](../net.lm2#L5871):**
 
 ```lm2
 net\dns\cares\ares_library_init_android(input_connectivity_manager)
@@ -3183,7 +3183,7 @@ net\dns\cares\ares_library_init_android(input_connectivity_manager)
 
 **C implementation:** [ares_android.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_android.c&lang=en#line-107)
 
-Source: [ares.h:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L482)
+Source: [ares.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-482) · [LMX adapter: net.lm2:5866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5866)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3203,7 +3203,7 @@ CARES_EXTERN void ares_library_init_jvm ( JavaVM * jvm )
 
 **Native result:** `void`.
 
-**Call shape [`ares_library_init_jvm`](../net.lm2#L7152):**
+**Call shape [`ares_library_init_jvm`](../net.lm2#L7099):**
 
 ```lm2
 net\dns\cares\ares_library_init_jvm(input_jvm)
@@ -3211,7 +3211,7 @@ net\dns\cares\ares_library_init_jvm(input_jvm)
 
 **C implementation:** [ares_android.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_android.c&lang=en#line-102)
 
-Source: [ares.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L481)
+Source: [ares.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-481) · [LMX adapter: net.lm2:7095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7095)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3236,7 +3236,7 @@ CARES_EXTERN int ares_library_init_mem ( int flags , void * ( * amalloc ) ( size
 
 **Native result:** `int`.
 
-**Call shape [`ares_library_init_mem`](../net.lm2#L6067):**
+**Call shape [`ares_library_init_mem`](../net.lm2#L6004):**
 
 ```lm2
 net\dns\cares\ares_library_init_mem(input_flags input_amalloc input_afree input_arealloc)
@@ -3244,7 +3244,7 @@ net\dns\cares\ares_library_init_mem(input_flags input_amalloc input_afree input_
 
 **C implementation:** [ares_library_init.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_library_init.c&lang=en#line-142)
 
-Source: [ares.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L475)
+Source: [ares.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-475) · [LMX adapter: net.lm2:5993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5993)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3264,7 +3264,7 @@ CARES_EXTERN int ares_library_initialized ( void )
 
 **Native result:** `int`.
 
-**Call shape [`ares_library_initialized`](../net.lm2#L7115):**
+**Call shape [`ares_library_initialized`](../net.lm2#L7062):**
 
 ```lm2
 net\dns\cares\ares_library_initialized()
@@ -3272,7 +3272,7 @@ net\dns\cares\ares_library_initialized()
 
 **C implementation:** [ares_library_init.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_library_init.c&lang=en#line-179)
 
-Source: [ares.h:489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L489)
+Source: [ares.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-489) · [LMX adapter: net.lm2:7052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7052)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3284,7 +3284,7 @@ Source: [ares.h:489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const_char_ptr` | DNS name whose records or host addresses are requested. † |
+| `name` | `const: @char` | DNS name whose records or host addresses are requested. † |
 | `dnsclass` | `int` | DNS question class, such as the Internet class IN. † |
 | `type` | `int` | DNS resource-record type requested by the question. † |
 | `id` | `ushort` | Transaction identifier written into the DNS query header. † |
@@ -3302,7 +3302,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_mkquery ( 
 
 **C implementation:** [ares_create_query.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_create_query.c&lang=en#line-74)
 
-Source: [ares.h:969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L969)
+Source: [ares.h:969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-969) · [LMX description: network_extra_cares.lmx:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-214)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3316,7 +3316,7 @@ Source: [ares.h:969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `abuf` | `const: @uchar` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
 | `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
 | `host` | `@@struct_hostent` | Receives the parsed DNS record list or host-address result of this reply type. † |
 | `addrttls` | `@struct_ares_addrttl` | Array receiving resolved IP addresses with their DNS time-to-live values. † |
@@ -3332,7 +3332,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_a_reply ( co
 
 **C implementation:** [ares_parse_a_reply.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_parse_a_reply.c&lang=en#line-48)
 
-Source: [ares.h:1098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1098) · [ares.h:1106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1106)
+Source: [ares.h:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1098) · [LMX description: network_extra_cares.lmx:216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-216) · [ares.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1106) · [LMX description: network_extra_cares.lmx:216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-216)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3344,7 +3344,7 @@ Source: [ares.h:1098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `abuf` | `const: @uchar` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
 | `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
 | `host` | `@@struct_hostent` | Receives the parsed DNS record list or host-address result of this reply type. † |
 | `addrttls` | `@struct_ares_addr6ttl` | Array receiving resolved IP addresses with their DNS time-to-live values. † |
@@ -3360,7 +3360,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_aaaa_reply (
 
 **C implementation:** [ares_parse_aaaa_reply.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_parse_aaaa_reply.c&lang=en#line-51)
 
-Source: [ares.h:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1110)
+Source: [ares.h:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1110) · [LMX description: network_extra_cares.lmx:217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-217)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3372,7 +3372,7 @@ Source: [ares.h:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `abuf` | `const: @uchar` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
 | `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
 | `caa_out` | `@@struct_ares_caa_reply` | Receives the parsed DNS record list or host-address result of this reply type. † |
 
@@ -3386,7 +3386,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_caa_reply ( 
 
 **C implementation:** [ares_parse_caa_reply.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_parse_caa_reply.c&lang=en#line-30)
 
-Source: [ares.h:1114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1114)
+Source: [ares.h:1114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1114) · [LMX description: network_extra_cares.lmx:218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-218)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3398,7 +3398,7 @@ Source: [ares.h:1114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `abuf` | `const: @uchar` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
 | `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
 | `mx_out` | `@@struct_ares_mx_reply` | Receives the parsed DNS record list or host-address result of this reply type. † |
 
@@ -3412,7 +3412,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_mx_reply ( c
 
 **C implementation:** [ares_parse_mx_reply.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_parse_mx_reply.c&lang=en#line-30)
 
-Source: [ares.h:1127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1127)
+Source: [ares.h:1127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1127) · [LMX description: network_extra_cares.lmx:219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-219)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3424,7 +3424,7 @@ Source: [ares.h:1127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `abuf` | `const: @uchar` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
 | `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
 | `naptr_out` | `@@struct_ares_naptr_reply` | Receives the parsed DNS record list or host-address result of this reply type. † |
 
@@ -3438,7 +3438,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_naptr_reply 
 
 **C implementation:** [ares_parse_naptr_reply.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_parse_naptr_reply.c&lang=en#line-29)
 
-Source: [ares.h:1136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1136)
+Source: [ares.h:1136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1136) · [LMX description: network_extra_cares.lmx:220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-220)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3450,7 +3450,7 @@ Source: [ares.h:1136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `abuf` | `const: @uchar` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
 | `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
 | `host` | `@@struct_hostent` | Receives the parsed DNS record list or host-address result of this reply type. † |
 
@@ -3464,7 +3464,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ns_reply ( c
 
 **C implementation:** [ares_parse_ns_reply.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_parse_ns_reply.c&lang=en#line-39)
 
-Source: [ares.h:1121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1121)
+Source: [ares.h:1121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1121) · [LMX description: network_extra_cares.lmx:221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-221)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3476,9 +3476,9 @@ Source: [ares.h:1121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `abuf` | `const: @uchar` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
 | `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
-| `addr` | `const_void_ptr` | Binary IP address whose reverse DNS/host information is requested. † |
+| `addr` | `const: @` | Binary IP address whose reverse DNS/host information is requested. † |
 | `addrlen` | `int` | Length or extent of the data referenced by `addr`. † |
 | `family` | `int` | Address family selecting IPv4 or IPv6 interpretation. † |
 | `host` | `@@struct_hostent` | Receives the parsed DNS record list or host-address result of this reply type. † |
@@ -3493,7 +3493,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ptr_reply ( 
 
 **C implementation:** [ares_parse_ptr_reply.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_parse_ptr_reply.c&lang=en#line-186)
 
-Source: [ares.h:1117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1117)
+Source: [ares.h:1117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1117) · [LMX description: network_extra_cares.lmx:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-222)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3505,7 +3505,7 @@ Source: [ares.h:1117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `abuf` | `const: @uchar` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
 | `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
 | `soa_out` | `@@struct_ares_soa_reply` | Receives the parsed DNS record list or host-address result of this reply type. † |
 
@@ -3519,7 +3519,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_soa_reply ( 
 
 **C implementation:** [ares_parse_soa_reply.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_parse_soa_reply.c&lang=en#line-30)
 
-Source: [ares.h:1139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1139)
+Source: [ares.h:1139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1139) · [LMX description: network_extra_cares.lmx:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-223)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3531,7 +3531,7 @@ Source: [ares.h:1139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `abuf` | `const: @uchar` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
 | `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
 | `srv_out` | `@@struct_ares_srv_reply` | Receives the parsed DNS record list or host-address result of this reply type. † |
 
@@ -3545,7 +3545,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_srv_reply ( 
 
 **C implementation:** [ares_parse_srv_reply.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_parse_srv_reply.c&lang=en#line-30)
 
-Source: [ares.h:1124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1124)
+Source: [ares.h:1124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1124) · [LMX description: network_extra_cares.lmx:224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-224)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3557,7 +3557,7 @@ Source: [ares.h:1124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `abuf` | `const: @uchar` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
 | `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
 | `txt_out` | `@@struct_ares_txt_reply` | Receives the parsed DNS record list or host-address result of this reply type. † |
 
@@ -3571,7 +3571,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply ( 
 
 **C implementation:** [ares_parse_txt_reply.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_parse_txt_reply.c&lang=en#line-126)
 
-Source: [ares.h:1130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1130)
+Source: [ares.h:1130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1130) · [LMX description: network_extra_cares.lmx:225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-225)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3583,7 +3583,7 @@ Source: [ares.h:1130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `abuf` | `const: @uchar` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
 | `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
 | `txt_out` | `@@struct_ares_txt_ext` | Receives the parsed DNS record list or host-address result of this reply type. † |
 
@@ -3597,7 +3597,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply_ex
 
 **C implementation:** [ares_parse_txt_reply.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_parse_txt_reply.c&lang=en#line-136)
 
-Source: [ares.h:1133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1133)
+Source: [ares.h:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1133) · [LMX description: network_extra_cares.lmx:226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-226)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3609,7 +3609,7 @@ Source: [ares.h:1133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abuf` | `const_uchar_ptr` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
+| `abuf` | `const: @uchar` | Complete encoded DNS reply packet used to resolve labels and compression references. † |
 | `alen` | `int` | Length of the encoded DNS reply packet in bytes. † |
 | `uri_out` | `@@struct_ares_uri_reply` | Receives the parsed DNS record list or host-address result of this reply type. † |
 
@@ -3623,7 +3623,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_uri_reply ( 
 
 **C implementation:** [ares_parse_uri_reply.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_parse_uri_reply.c&lang=en#line-30)
 
-Source: [ares.h:1142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1142)
+Source: [ares.h:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1142) · [LMX description: network_extra_cares.lmx:227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-227)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3651,7 +3651,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_process_fds ) void ares_process ( ares_
 
 **C implementation:** [ares_process.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_process.c&lang=en#line-409)
 
-Source: [ares_process.c:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_process.c#L406) · [ares.h:918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L918)
+Source: [ares_process.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_process.c&lang=en#line-406) · [ares.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-918) · [LMX description: network_extra_cares.lmx:229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-229)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3673,7 +3673,7 @@ CARES_EXTERN void ares_process_fd ( ares_channel_t * channel , ares_socket_t rea
 
 **Native result:** `void`.
 
-**Call shape [`ares_process_fd`](../net.lm2#L6169):**
+**Call shape [`ares_process_fd`](../net.lm2#L6110):**
 
 ```lm2
 net\dns\cares\ares_process_fd(input_channel input_read_fd input_write_fd)
@@ -3681,7 +3681,7 @@ net\dns\cares\ares_process_fd(input_channel input_read_fd input_write_fd)
 
 **C implementation:** [ares_process.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_process.c&lang=en#line-342)
 
-Source: [ares.h:961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L961)
+Source: [ares.h:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-961) · [LMX adapter: net.lm2:6102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6102)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3696,7 +3696,7 @@ Process events on multiple file descriptors based on the event mask associated w
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | [in] Initialized ares channel |
-| `events` | `@const_ares_fd_events_t` | [in] Array of file descriptors with events.  May be NULL if no events, but may have timeouts to process. |
+| `events` | `const: @ares_fd_events_t` | [in] Array of file descriptors with events.  May be NULL if no events, but may have timeouts to process. |
 | `nevents` | `size_t` | [in] Number of elements in the events array.  May be 0 if no events, but may have timeouts to process. |
 | `flags` | `uint` | [in] Flags to alter behavior of the process command. |
 
@@ -3709,7 +3709,7 @@ CARES_EXTERN ares_status_t ares_process_fds ( ares_channel_t * channel , const a
 **Result:** ARES_ENOMEM on out of memory, ARES_EFORMERR on misuse,
 otherwise ARES_SUCCESS
 
-**Call shape [`ares_process_fds`](../net.lm2#L6379):**
+**Call shape [`ares_process_fds`](../net.lm2#L6323):**
 
 ```lm2
 net\dns\cares\ares_process_fds(input_channel input_events input_nevents input_flags)
@@ -3717,7 +3717,7 @@ net\dns\cares\ares_process_fds(input_channel input_events input_nevents input_fl
 
 **C implementation:** [ares_process.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_process.c&lang=en#line-326)
 
-Source: [ares.h:943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L943) · [ares.h:957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L957)
+Source: [ares.h:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-943) · [LMX adapter: net.lm2:6306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6306) · [ares.h:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-957) · [LMX adapter: net.lm2:6306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6306)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3737,7 +3737,7 @@ CARES_EXTERN void ares_process_pending_write ( ares_channel_t * channel )
 
 **Native result:** `void`.
 
-**Call shape [`ares_process_pending_write`](../net.lm2#L7182):**
+**Call shape [`ares_process_pending_write`](../net.lm2#L7129):**
 
 ```lm2
 net\dns\cares\ares_process_pending_write(input_channel)
@@ -3745,7 +3745,7 @@ net\dns\cares\ares_process_pending_write(input_channel)
 
 **C implementation:** [ares_process.c:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_process.c&lang=en#line-483)
 
-Source: [ares.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L546)
+Source: [ares.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-546) · [LMX adapter: net.lm2:7113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7113)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3758,7 +3758,7 @@ Source: [ares.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `name` | `const_char_ptr` | DNS name whose records or host addresses are requested. † |
+| `name` | `const: @char` | DNS name whose records or host addresses are requested. † |
 | `dnsclass` | `int` | DNS question class, such as the Internet class IN. † |
 | `type` | `int` | DNS resource-record type requested by the question. † |
 | `callback` | `ares_callback` | Resolver callback invoked when the requested asynchronous operation completes or changes state. † |
@@ -3774,7 +3774,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_query_dnsrec ) void ares_query ( ares_c
 
 **C implementation:** [ares_query.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_query.c&lang=en#line-138)
 
-Source: [ares.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L844)
+Source: [ares.h:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-844) · [LMX description: network_extra_cares.lmx:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-233)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3789,7 +3789,7 @@ Perform a DNS query with a callback containing the parsed DNS record.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | [in] Pointer to channel on which queries will be sent. |
-| `name` | `const_char_ptr` | [in] Query name |
+| `name` | `const: @char` | [in] Query name |
 | `dnsclass` | `ares_dns_class_t` | [in] DNS Class |
 | `type` | `ares_dns_rec_type_t` | [in] DNS Record Type |
 | `callback` | `ares_callback_dnsrec` | [in] Callback function invoked on completion or failure of the query sequence. |
@@ -3804,7 +3804,7 @@ CARES_EXTERN ares_status_t ares_query_dnsrec ( ares_channel_t * channel , const 
 
 **Result:** One of the c-ares status codes.
 
-**Call shape [`ares_query_dnsrec`](../net.lm2#L6235):**
+**Call shape [`ares_query_dnsrec`](../net.lm2#L6176):**
 
 ```lm2
 net\dns\cares\ares_query_dnsrec(input_channel input_name input_dnsclass input_type input_callback input_arg input_qid)
@@ -3812,7 +3812,7 @@ net\dns\cares\ares_query_dnsrec(input_channel input_name input_dnsclass input_ty
 
 **C implementation:** [ares_query.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_query.c&lang=en#line-115)
 
-Source: [ares.h:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L848) · [ares.h:860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L860)
+Source: [ares.h:848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-848) · [LMX adapter: net.lm2:6156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6156) · [ares.h:860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-860) · [LMX adapter: net.lm2:6156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6156)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3826,7 +3826,7 @@ Retrieve the total number of active queries pending answers from servers. Some c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@const_ares_channel_t` | [in] Initialized ares channel |
+| `channel` | `const: @ares_channel_t` | [in] Initialized ares channel |
 
 **LMX result type:** `size_t`.
 
@@ -3836,7 +3836,7 @@ CARES_EXTERN size_t ares_queue_active_queries ( const ares_channel_t * channel )
 
 **Result:** Number of active queries to servers
 
-**Call shape [`ares_queue_active_queries`](../net.lm2#L7214):**
+**Call shape [`ares_queue_active_queries`](../net.lm2#L7161):**
 
 ```lm2
 net\dns\cares\ares_queue_active_queries(input_channel)
@@ -3844,7 +3844,7 @@ net\dns\cares\ares_queue_active_queries(input_channel)
 
 **C implementation:** [ares_send.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_send.c&lang=en#line-356)
 
-Source: [ares.h:1224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1224) · [ares.h:1231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1231)
+Source: [ares.h:1224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1224) · [LMX adapter: net.lm2:7153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7153) · [ares.h:1231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1231) · [LMX adapter: net.lm2:7153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7153)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3870,7 +3870,7 @@ CARES_EXTERN ares_status_t ares_queue_wait_empty ( ares_channel_t * channel , in
 **Result:** ARES_ENOTIMP if not built with threading support, ARES_ETIMEOUT
 if requested timeout expires, ARES_SUCCESS when queue is empty.
 
-**Call shape [`ares_queue_wait_empty`](../net.lm2#L6316):**
+**Call shape [`ares_queue_wait_empty`](../net.lm2#L6260):**
 
 ```lm2
 net\dns\cares\ares_queue_wait_empty(input_channel input_timeout_ms)
@@ -3885,7 +3885,7 @@ Must not be holding a channel lock already, public function only
 
 **C implementation:** [ares_threads.c:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Futil%2Fares_threads.c&lang=en#line-551)
 
-Source: [ares_threads.c:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/util/ares_threads.c#L550) · [ares.h:1211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1211) · [ares.h:1220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1220)
+Source: [ares_threads.c:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Futil%2Fares_threads.c&lang=en#line-550) · [ares.h:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1211) · [LMX adapter: net.lm2:6250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6250) · [ares.h:1220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1220) · [LMX adapter: net.lm2:6250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6250)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3907,7 +3907,7 @@ CARES_EXTERN ares_status_t ares_reinit ( ares_channel_t * channel )
 
 **Native result:** `ares_status_t`.
 
-**Call shape [`ares_reinit`](../net.lm2#L7162):**
+**Call shape [`ares_reinit`](../net.lm2#L7109):**
 
 ```lm2
 net\dns\cares\ares_reinit(input_channel)
@@ -3915,7 +3915,7 @@ net\dns\cares\ares_reinit(input_channel)
 
 **C implementation:** [ares_init.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-425)
 
-Source: [ares.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L509)
+Source: [ares.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-509) · [LMX adapter: net.lm2:7104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7104)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3927,7 +3927,7 @@ Source: [ares.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@const_ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
+| `channel` | `const: @ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
 | `options` | `@struct_ares_options` | Resolver options containing timeouts, retries, server/search-domain settings and callback configuration. † |
 | `optmask` | `@int` | Receives the mask of option fields populated by the resolver. † |
 
@@ -3939,7 +3939,7 @@ CARES_EXTERN int ares_save_options ( const ares_channel_t * channel , struct are
 
 **Native result:** `int`.
 
-**Call shape [`ares_save_options`](../net.lm2#L6753):**
+**Call shape [`ares_save_options`](../net.lm2#L6699):**
 
 ```lm2
 net\dns\cares\ares_save_options(input_channel input_options input_optmask)
@@ -3947,7 +3947,7 @@ net\dns\cares\ares_save_options(input_channel input_options input_optmask)
 
 **C implementation:** [ares_options.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_options.c&lang=en#line-249)
 
-Source: [ares.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L502)
+Source: [ares.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-502) · [LMX adapter: net.lm2:6689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6689)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3962,7 +3962,7 @@ Search for a DNS name with given class and type. Wrapper around ares_search_int(
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `name` | `const_char_ptr` | DNS name whose records or host addresses are requested. † |
+| `name` | `const: @char` | DNS name whose records or host addresses are requested. † |
 | `dnsclass` | `int` | DNS question class, such as the Internet class IN. † |
 | `type` | `int` | DNS resource-record type requested by the question. † |
 | `callback` | `ares_callback` | Resolver callback invoked when the requested asynchronous operation completes or changes state. † |
@@ -3978,7 +3978,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_search_dnsrec ) void ares_search ( ares
 
 **C implementation:** [ares_search.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_search.c&lang=en#line-431)
 
-Source: [ares_search.c:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_search.c#L428) · [ares.h:867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L867)
+Source: [ares_search.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_search.c&lang=en#line-428) · [ares.h:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-867) · [LMX description: network_extra_cares.lmx:239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-239)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -3993,7 +3993,7 @@ Search for a complete DNS message.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | [in] Pointer to channel on which queries will be sent. |
-| `dnsrec` | `@const_ares_dns_record_t` | [in] Pointer to initialized and filled DNS record object. |
+| `dnsrec` | `const: @ares_dns_record_t` | [in] Pointer to initialized and filled DNS record object. |
 | `callback` | `ares_callback_dnsrec` | [in] Callback function invoked on completion or failure of the query sequence. |
 | `arg` | `@` | [in] Additional argument passed to the callback function. |
 
@@ -4007,7 +4007,7 @@ CARES_EXTERN ares_status_t ares_search_dnsrec ( ares_channel_t * channel , const
 ARES_EFORMERR due to misuse, this error code will also be sent
 to the provided callback.
 
-**Call shape [`ares_search_dnsrec`](../net.lm2#L6357):**
+**Call shape [`ares_search_dnsrec`](../net.lm2#L6301):**
 
 ```lm2
 net\dns\cares\ares_search_dnsrec(input_channel input_dnsrec input_callback input_arg)
@@ -4022,7 +4022,7 @@ Search for a DNS record. Wrapper around ares_search_int().
 
 **C implementation:** [ares_search.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_search.c&lang=en#line-478)
 
-Source: [ares_search.c:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_search.c#L477) · [ares.h:871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L871) · [ares.h:882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L882)
+Source: [ares_search.c:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_search.c&lang=en#line-477) · [ares.h:871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-871) · [LMX adapter: net.lm2:6286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6286) · [ares.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-882) · [LMX adapter: net.lm2:6286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6286)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -4035,7 +4035,7 @@ Source: [ares_search.c:477](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `qbuf` | `const_uchar_ptr` | Encoded DNS query packet to transmit. † |
+| `qbuf` | `const: @uchar` | Encoded DNS query packet to transmit. † |
 | `qlen` | `int` | Length of the encoded DNS query packet in bytes. † |
 | `callback` | `ares_callback` | Resolver callback invoked when the requested asynchronous operation completes or changes state. † |
 | `arg` | `@` | Application context passed to the corresponding resolver callback. † |
@@ -4050,7 +4050,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_send_dnsrec ) void ares_send ( ares_cha
 
 **C implementation:** [ares_send.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_send.c&lang=en#line-318)
 
-Source: [ares.h:824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L824)
+Source: [ares.h:824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-824) · [LMX description: network_extra_cares.lmx:241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-241)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -4065,7 +4065,7 @@ Send a DNS query as an ares_dns_record_t with a callback containing the parsed D
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | [in] Pointer to channel on which queries will be sent. |
-| `dnsrec` | `@const_ares_dns_record_t` | [in] DNS Record to send |
+| `dnsrec` | `const: @ares_dns_record_t` | [in] DNS Record to send |
 | `callback` | `ares_callback_dnsrec` | [in] Callback function invoked on completion or failure of the query sequence. |
 | `arg` | `@` | [in] Additional argument passed to the callback function. |
 | `qid` | `@ushort` | [out] Query ID |
@@ -4078,7 +4078,7 @@ CARES_EXTERN ares_status_t ares_send_dnsrec ( ares_channel_t * channel , const a
 
 **Result:** One of the c-ares status codes.
 
-**Call shape [`ares_send_dnsrec`](../net.lm2#L6337):**
+**Call shape [`ares_send_dnsrec`](../net.lm2#L6281):**
 
 ```lm2
 net\dns\cares\ares_send_dnsrec(input_channel input_dnsrec input_callback input_arg input_qid)
@@ -4086,7 +4086,7 @@ net\dns\cares\ares_send_dnsrec(input_channel input_dnsrec input_callback input_a
 
 **C implementation:** [ares_send.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_send.c&lang=en#line-293)
 
-Source: [ares.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L828) · [ares.h:839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L839)
+Source: [ares.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-828) · [LMX adapter: net.lm2:6265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6265) · [ares.h:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-839) · [LMX adapter: net.lm2:6265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6265)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -4101,7 +4101,7 @@ local_dev_name should be null terminated.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `local_dev_name` | `const_char_ptr` | Local network-device name to bind outgoing DNS queries to. † |
+| `local_dev_name` | `const: @char` | Local network-device name to bind outgoing DNS queries to. † |
 
 ```c
 CARES_EXTERN void ares_set_local_dev ( ares_channel_t * channel , const char * local_dev_name )
@@ -4109,7 +4109,7 @@ CARES_EXTERN void ares_set_local_dev ( ares_channel_t * channel , const char * l
 
 **Native result:** `void`.
 
-**Call shape [`ares_set_local_dev`](../net.lm2#L6181):**
+**Call shape [`ares_set_local_dev`](../net.lm2#L6122):**
 
 ```lm2
 net\dns\cares\ares_set_local_dev(input_channel input_local_dev_name)
@@ -4117,7 +4117,7 @@ net\dns\cares\ares_set_local_dev(input_channel input_local_dev_name)
 
 **C implementation:** [ares_init.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-596)
 
-Source: [ares_init.c:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_init.c#L595) · [ares.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L526) · [ares.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L527)
+Source: [ares_init.c:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-595) · [ares.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-526) · [LMX adapter: net.lm2:6115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6115) · [ares.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-527) · [LMX adapter: net.lm2:6115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6115)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -4140,7 +4140,7 @@ CARES_EXTERN void ares_set_local_ip4 ( ares_channel_t * channel , unsigned int l
 
 **Native result:** `void`.
 
-**Call shape [`ares_set_local_ip4`](../net.lm2#L6430):**
+**Call shape [`ares_set_local_ip4`](../net.lm2#L6375):**
 
 ```lm2
 net\dns\cares\ares_set_local_ip4(input_channel input_local_ip)
@@ -4148,7 +4148,7 @@ net\dns\cares\ares_set_local_ip4(input_channel input_local_ip)
 
 **C implementation:** [ares_init.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-574)
 
-Source: [ares.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L515) · [ares.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L519)
+Source: [ares.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-515) · [LMX adapter: net.lm2:6367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6367) · [ares.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-519) · [LMX adapter: net.lm2:6367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6367)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -4163,7 +4163,7 @@ local_ip6 should be 16 bytes in length
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `local_ip6` | `const_uchar_ptr` | Local IPv6 address bytes used as the source of DNS queries. † |
+| `local_ip6` | `const: @uchar` | Local IPv6 address bytes used as the source of DNS queries. † |
 
 ```c
 CARES_EXTERN void ares_set_local_ip6 ( ares_channel_t * channel , const unsigned char * local_ip6 )
@@ -4171,7 +4171,7 @@ CARES_EXTERN void ares_set_local_ip6 ( ares_channel_t * channel , const unsigned
 
 **Native result:** `void`.
 
-**Call shape [`ares_set_local_ip6`](../net.lm2#L6282):**
+**Call shape [`ares_set_local_ip6`](../net.lm2#L6225):**
 
 ```lm2
 net\dns\cares\ares_set_local_ip6(input_channel input_local_ip6)
@@ -4179,7 +4179,7 @@ net\dns\cares\ares_set_local_ip6(input_channel input_local_ip6)
 
 **C implementation:** [ares_init.c:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-585)
 
-Source: [ares_init.c:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_init.c#L584) · [ares.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L522) · [ares.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L523)
+Source: [ares_init.c:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-584) · [ares.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-522) · [LMX adapter: net.lm2:6218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6218) · [ares.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-523) · [LMX adapter: net.lm2:6218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6218)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -4201,7 +4201,7 @@ CARES_EXTERN void ares_set_pending_write_cb ( ares_channel_t * channel , ares_pe
 
 **Native result:** `void`.
 
-**Call shape [`ares_set_pending_write_cb`](../net.lm2#L6117):**
+**Call shape [`ares_set_pending_write_cb`](../net.lm2#L6055):**
 
 ```lm2
 net\dns\cares\ares_set_pending_write_cb(input_channel input_callback input_user_data)
@@ -4209,7 +4209,7 @@ net\dns\cares\ares_set_pending_write_cb(input_channel input_callback input_user_
 
 **C implementation:** [ares_socket.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_socket.c&lang=en#line-445)
 
-Source: [ares.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L542)
+Source: [ares.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-542) · [LMX adapter: net.lm2:6046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6046)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -4231,7 +4231,7 @@ CARES_EXTERN void ares_set_server_state_callback ( ares_channel_t * channel , ar
 
 **Native result:** `void`.
 
-**Call shape [`ares_set_server_state_callback`](../net.lm2#L6130):**
+**Call shape [`ares_set_server_state_callback`](../net.lm2#L6069):**
 
 ```lm2
 net\dns\cares\ares_set_server_state_callback(input_channel input_callback input_user_data)
@@ -4239,7 +4239,7 @@ net\dns\cares\ares_set_server_state_callback(input_channel input_callback input_
 
 **C implementation:** [ares_update_servers.c:1398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=en#line-1398)
 
-Source: [ares.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L538)
+Source: [ares.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-538) · [LMX adapter: net.lm2:6060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6060)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -4252,7 +4252,7 @@ Source: [ares.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `servers` | `@const_struct_ares_addr_node` | DNS server addresses, and optional ports, to install in the resolver configuration. † |
+| `servers` | `const: @struct_ares_addr_node` | DNS server addresses, and optional ports, to install in the resolver configuration. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_csv ) int ares_set_servers ( ares_channel_t * channel , const struct ares_addr_node * servers )
@@ -4264,7 +4264,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_csv ) int ares_set_servers 
 
 **C implementation:** [ares_update_servers.c:1265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=en#line-1265)
 
-Source: [ares.h:1176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1176)
+Source: [ares.h:1176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1176) · [LMX description: network_extra_cares.lmx:249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-249)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -4279,7 +4279,7 @@ Incoming string format: host[:port][,host[:port]]...
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `servers` | `const_char_ptr` | DNS server addresses, and optional ports, to install in the resolver configuration. † |
+| `servers` | `const: @char` | DNS server addresses, and optional ports, to install in the resolver configuration. † |
 
 **LMX result type:** `int`.
 
@@ -4289,7 +4289,7 @@ CARES_EXTERN int ares_set_servers_csv ( ares_channel_t * channel , const char * 
 
 **Native result:** `int`.
 
-**Call shape [`ares_set_servers_csv`](../net.lm2#L6193):**
+**Call shape [`ares_set_servers_csv`](../net.lm2#L6134):**
 
 ```lm2
 net\dns\cares\ares_set_servers_csv(input_channel input_servers)
@@ -4316,7 +4316,7 @@ We'll go ahead and honor ports anyhow
 
 **C implementation:** [ares_update_servers.c:1348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=en#line-1348)
 
-Source: [ares_update_servers.c:1347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_update_servers.c#L1347) · [ares.h:1184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1184) · [ares.h:1185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1185)
+Source: [ares_update_servers.c:1347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=en#line-1347) · [ares.h:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1184) · [LMX adapter: net.lm2:6126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6126) · [ares.h:1185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1185) · [LMX adapter: net.lm2:6126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6126)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -4329,7 +4329,7 @@ Source: [ares_update_servers.c:1347](https://github.com/michael0xf/LMX/blob/4398
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `servers` | `@const_struct_ares_addr_port_node` | DNS server addresses, and optional ports, to install in the resolver configuration. † |
+| `servers` | `const: @struct_ares_addr_port_node` | DNS server addresses, and optional ports, to install in the resolver configuration. † |
 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_ports_csv ) int ares_set_servers_ports ( ares_channel_t * channel , const struct ares_addr_port_node * servers )
@@ -4341,7 +4341,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_ports_csv ) int ares_set_se
 
 **C implementation:** [ares_update_servers.c:1289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=en#line-1289)
 
-Source: [ares.h:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1181)
+Source: [ares.h:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1181) · [LMX description: network_extra_cares.lmx:251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-251)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -4354,7 +4354,7 @@ Source: [ares.h:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `servers` | `const_char_ptr` | DNS server addresses, and optional ports, to install in the resolver configuration. † |
+| `servers` | `const: @char` | DNS server addresses, and optional ports, to install in the resolver configuration. † |
 
 **LMX result type:** `int`.
 
@@ -4364,7 +4364,7 @@ CARES_EXTERN int ares_set_servers_ports_csv ( ares_channel_t * channel , const c
 
 **Native result:** `int`.
 
-**Call shape [`ares_set_servers_ports_csv`](../net.lm2#L6199):**
+**Call shape [`ares_set_servers_ports_csv`](../net.lm2#L6140):**
 
 ```lm2
 net\dns\cares\ares_set_servers_ports_csv(input_channel input_servers)
@@ -4372,7 +4372,7 @@ net\dns\cares\ares_set_servers_ports_csv(input_channel input_servers)
 
 **C implementation:** [ares_update_servers.c:1353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=en#line-1353)
 
-Source: [ares.h:1187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1187)
+Source: [ares.h:1187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1187) · [LMX adapter: net.lm2:6126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6126)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -4394,7 +4394,7 @@ CARES_EXTERN void ares_set_socket_callback ( ares_channel_t * channel , ares_soc
 
 **Native result:** `void`.
 
-**Call shape [`ares_set_socket_callback`](../net.lm2#L6156):**
+**Call shape [`ares_set_socket_callback`](../net.lm2#L6097):**
 
 ```lm2
 net\dns\cares\ares_set_socket_callback(input_channel input_callback input_user_data)
@@ -4402,7 +4402,7 @@ net\dns\cares\ares_set_socket_callback(input_channel input_callback input_user_d
 
 **C implementation:** [ares_socket.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_socket.c&lang=en#line-424)
 
-Source: [ares.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L530)
+Source: [ares.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-530) · [LMX adapter: net.lm2:6088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6088)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -4424,7 +4424,7 @@ CARES_EXTERN void ares_set_socket_configure_callback ( ares_channel_t * channel 
 
 **Native result:** `void`.
 
-**Call shape [`ares_set_socket_configure_callback`](../net.lm2#L6143):**
+**Call shape [`ares_set_socket_configure_callback`](../net.lm2#L6083):**
 
 ```lm2
 net\dns\cares\ares_set_socket_configure_callback(input_channel input_callback input_user_data)
@@ -4432,7 +4432,7 @@ net\dns\cares\ares_set_socket_configure_callback(input_channel input_callback in
 
 **C implementation:** [ares_socket.c:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_socket.c&lang=en#line-434)
 
-Source: [ares.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L534)
+Source: [ares.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-534) · [LMX adapter: net.lm2:6074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6074)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -4445,7 +4445,7 @@ Source: [ares.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `funcs` | `@const_struct_ares_socket_functions` | Custom socket-operation table used for DNS network I/O. † |
+| `funcs` | `const: @struct_ares_socket_functions` | Custom socket-operation table used for DNS network I/O. † |
 | `user_data` | `@` | Application-defined context associated with this operation or object. † |
 
 ```c
@@ -4458,7 +4458,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_socket_functions_ex ) void ares_set
 
 **C implementation:** [ares_set_socket_functions.c:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_set_socket_functions.c&lang=en#line-579)
 
-Source: [ares.h:579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L579)
+Source: [ares.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-579) · [LMX description: network_extra_cares.lmx:255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-255)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -4473,7 +4473,7 @@ Override the native socket functions for the OS with the provided set. An option
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | [in] An initialized c-ares channel. |
-| `funcs` | `@const_struct_ares_socket_functions_ex` | [in] Structure registering the implementations for the various functions.  See the structure definition. This will be duplicated and does not need to exist past the life of this call. |
+| `funcs` | `const: @struct_ares_socket_functions_ex` | [in] Structure registering the implementations for the various functions.  See the structure definition. This will be duplicated and does not need to exist past the life of this call. |
 | `user_data` | `@` | [in] User data thunk which will be passed to each call of the registered callbacks. |
 
 **LMX result type:** `ares_status_t`.
@@ -4485,7 +4485,7 @@ CARES_EXTERN ares_status_t ares_set_socket_functions_ex ( ares_channel_t * chann
 **Result:** ARES_SUCCESS on success, or another error code such as ARES_EFORMERR
 on misuse.
 
-**Call shape [`ares_set_socket_functions_ex`](../net.lm2#L6398):**
+**Call shape [`ares_set_socket_functions_ex`](../net.lm2#L6342):**
 
 ```lm2
 net\dns\cares\ares_set_socket_functions_ex(input_channel input_funcs input_user_data)
@@ -4493,7 +4493,7 @@ net\dns\cares\ares_set_socket_functions_ex(input_channel input_funcs input_user_
 
 **C implementation:** [ares_set_socket_functions.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_set_socket_functions.c&lang=en#line-89)
 
-Source: [ares.h:805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L805) · [ares.h:819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L819)
+Source: [ares.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-805) · [LMX adapter: net.lm2:6328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6328) · [ares.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-819) · [LMX adapter: net.lm2:6328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6328)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -4506,7 +4506,7 @@ Source: [ares.h:805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `channel` | `@ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
-| `sortstr` | `const_char_ptr` | Address sort-list specification controlling the ordering of returned addresses. † |
+| `sortstr` | `const: @char` | Address sort-list specification controlling the ordering of returned addresses. † |
 
 **LMX result type:** `int`.
 
@@ -4516,7 +4516,7 @@ CARES_EXTERN int ares_set_sortlist ( ares_channel_t * channel , const char * sor
 
 **Native result:** `int`.
 
-**Call shape [`ares_set_sortlist`](../net.lm2#L6210):**
+**Call shape [`ares_set_sortlist`](../net.lm2#L6151):**
 
 ```lm2
 net\dns\cares\ares_set_sortlist(input_channel input_sortstr)
@@ -4524,7 +4524,7 @@ net\dns\cares\ares_set_sortlist(input_channel input_sortstr)
 
 **C implementation:** [ares_init.c:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-609)
 
-Source: [ares.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L548)
+Source: [ares.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-548) · [LMX adapter: net.lm2:6144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6144)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -4538,7 +4538,7 @@ Source: [ares.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `code` | `int` | c-ares error/status code whose description is requested. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 CARES_EXTERN const char * ares_strerror ( int code )
@@ -4546,7 +4546,7 @@ CARES_EXTERN const char * ares_strerror ( int code )
 
 **Native result:** `const char *`.
 
-**Call shape [`ares_strerror`](../net.lm2#L5907):**
+**Call shape [`ares_strerror`](../net.lm2#L5842):**
 
 ```lm2
 net\dns\cares\ares_strerror(input_code)
@@ -4554,7 +4554,7 @@ net\dns\cares\ares_strerror(input_code)
 
 **C implementation:** [ares_strerror.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_strerror.c&lang=en#line-30)
 
-Source: [ares.h:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1151)
+Source: [ares.h:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1151) · [LMX adapter: net.lm2:5837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5837)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -4576,7 +4576,7 @@ CARES_EXTERN ares_bool_t ares_threadsafety ( void )
 
 **Result:** ARES_TRUE if built with threadsafety, ARES_FALSE if not
 
-**Call shape [`ares_threadsafety`](../net.lm2#L7102):**
+**Call shape [`ares_threadsafety`](../net.lm2#L7049):**
 
 ```lm2
 net\dns\cares\ares_threadsafety()
@@ -4598,7 +4598,7 @@ Calling `run` yields a `ares_bool_t` value that another method of the same input
 
 **C implementation — source variants:** [ares_threads.c:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Futil%2Fares_threads.c&lang=en#line-415) · [ares_threads.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Futil%2Fares_threads.c&lang=en#line-497)
 
-Source: [ares.h:1204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1204) · [ares.h:1208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1208)
+Source: [ares.h:1204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1204) · [LMX adapter: net.lm2:7042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7042) · [ares.h:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1208) · [LMX adapter: net.lm2:7042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7042)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -4610,7 +4610,7 @@ Source: [ares.h:1204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `channel` | `@const_ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
+| `channel` | `const: @ares_channel_t` | Asynchronous DNS resolver channel and its query state. † |
 | `maxtv` | `@struct_timeval` | Caller-imposed maximum wait interval used to cap the next resolver timeout. † |
 | `tv` | `@struct_timeval` | Destination timeval for the computed next resolver wait interval. † |
 
@@ -4622,7 +4622,7 @@ CARES_EXTERN struct timeval * ares_timeout ( const ares_channel_t * channel , st
 
 **Native result:** `struct timeval *`.
 
-**Call shape [`ares_timeout`](../net.lm2#L6767):**
+**Call shape [`ares_timeout`](../net.lm2#L6713):**
 
 ```lm2
 net\dns\cares\ares_timeout(input_channel input_maxtv input_tv)
@@ -4630,7 +4630,7 @@ net\dns\cares\ares_timeout(input_channel input_maxtv input_tv)
 
 **C implementation:** [ares_timeout.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_timeout.c&lang=en#line-146)
 
-Source: [ares.h:914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L914)
+Source: [ares.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-914) · [LMX adapter: net.lm2:6704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6704)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
 
@@ -4644,7 +4644,7 @@ Source: [ares.h:914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `version` | `@int` | Receives the numeric c-ares version identifier. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 CARES_EXTERN const char * ares_version ( int * version )
@@ -4652,7 +4652,7 @@ CARES_EXTERN const char * ares_version ( int * version )
 
 **Native result:** `const char *`.
 
-**Call shape [`ares_version`](../net.lm2#L7344):**
+**Call shape [`ares_version`](../net.lm2#L7291):**
 
 ```lm2
 net\dns\cares\ares_version(input_version)
@@ -4664,7 +4664,7 @@ net\dns\cares\ares_version(input_version)
 Save the address returned by `ares_version` and check it before accessing the data.
 
 ```lm2
-const_char_ptr: address net\dns\cares\ares_version(version)
+const: @char: address net\dns\cares\ares_version(version)
 int: hasAddress address != 0
 ```
 
@@ -4672,6 +4672,6 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [ares_version.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_version.c&lang=en#line-29)
 
-Source: [ares.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L493)
+Source: [ares.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-493) · [LMX adapter: net.lm2:7286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7286)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)

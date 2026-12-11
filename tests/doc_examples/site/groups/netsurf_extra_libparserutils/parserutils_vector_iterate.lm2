@@ -1,2 +1,2 @@
-const_void_ptr: address text\unicode\libparserutils\parserutils_vector_iterate(vector ctx)
+const: @: address text\unicode\libparserutils\parserutils_vector_iterate(vector ctx)
 int: hasAddress address != 0

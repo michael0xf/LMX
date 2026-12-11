@@ -50,7 +50,7 @@ C99Help_text_hash_extra_inih:
     ---
     Examples:
         usage:
-            const_char_ptr: string
+            const: @char: string
             document\config\inih\ini_handler: handler
             @: user
             return: int
@@ -65,12 +65,12 @@ C99Help_text_hash_extra_inih:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Parse [app] followed by an unterminated [broken section header and check that the error line is 2."
         behavior:
-            const_char_ptr: string
+            const: @char: string
             document\config\inih\ini_handler: handler
             @: user
             return: int
             check:
-                const_char_ptr: input00_00 string
+                const: @char: input00_00 string
                 document\config\inih\ini_handler: input00_01 handler
                 @: input00_02 user
                 int: actual00 C99Help_text_hash_extra_inih\Examples\usage\run(input00_00 input00_01 input00_02)

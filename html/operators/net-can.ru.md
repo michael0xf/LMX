@@ -12,7 +12,7 @@ CAN передаёт короткие кадры с идентификатора
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libcanard | [Справка](../../docs/core_catalog/bindings/control_extra_libcanard.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L1117) | Транспорт Cyphal/CAN и версионированные типы данных с явными подписками, временем жизни передач и аллокаторами. |
+| libcanard | [Справка](../../docs/core_catalog/bindings/control_extra_libcanard.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L1097) | Транспорт Cyphal/CAN и версионированные типы данных с явными подписками, временем жизни передач и аллокаторами. |
 
 ## Содержание
 
@@ -27,11 +27,11 @@ CAN передаёт короткие кадры с идентификатора
 
 `self` — Canard instance. `timestamp` — монотонное время приёма в микросекундах; `iface_index` выбирает интерфейс. `extended_can_id` содержит 29-битный CAN ID, `can_data` — payload кадра.
 
-- [`net\can\canard_ingest_frame`](../../docs/core_catalog/bindings/net.lm2#L1605)
+- [`net\can\canard_ingest_frame`](../../docs/core_catalog/bindings/net.lm2#L1631)
 
   True, если обработка прошла успешно, и false, если какой-либо из argument недействителен. О других сбоях сообщают счетчики. Эту function не следует вызывать из callback. callback подписки могут выполняться синхронно до возврата этой function. lifetime can_data может закончиться после возврата этой function. Доминирующими затратами в устойчивом состоянии являются поиск по подписке/сеансу во время регистрации; memory RX выделяется только тогда, когда требуется новое состояние, а владение payload нескольких frame передается через источник.
 
-  **Форма вызова [`canard_ingest_frame`](../../docs/core_catalog/bindings/net.lm2#L1605):**
+  **Форма вызова [`canard_ingest_frame`](../../docs/core_catalog/bindings/net.lm2#L1631):**
 
   ```lm2
   net\can\libcanard\canard_ingest_frame(input_self input_timestamp input_iface_index input_extended_can_id input_can_data)
@@ -53,11 +53,11 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:2071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-2071)
 
-  Источник: [canard.h:422](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L422) · [canard.h:429](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L429)
+  Источник: [canard.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-422) · [Адаптер LMX: net.lm2:1613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1613) · [canard.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-429) · [Адаптер LMX: net.lm2:1613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1613)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_458b5233f44f5823).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_ingest_frame](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L429)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:429 (libcanard: canard_ingest_frame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-429) · [Адаптер LMX: net.lm2:1613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1613)
 
 <a id="purpose-filters"></a>
 ## Фильтры и адресация
@@ -66,11 +66,11 @@ CAN передаёт короткие кадры с идентификатора
 
 `self` выбирает Canard instance; `node_id` задаёт локальный node ID по правилам используемой версии протокола.
 
-- [`net\can\canard_set_node_id`](../../docs/core_catalog/bindings/net.lm2#L1713)
+- [`net\can\canard_set_node_id`](../../docs/core_catalog/bindings/net.lm2#L1771)
 
   Его можно вызвать после инициализации, чтобы вручную назначить нужный узел — ID. Это не отключает мониторинг занятости/столкновений; назначенный ID будет изменен, если будет обнаружено столкновение. Начатые многокадровые продолжения TX отменяются, а реконфигурация фильтра запланирована на следующий canard_poll(). Анонимный узел ID не разрешен. Ноль подходит только в том случае, если не требуется совместимость с устаревшим протоколом. Возвращает false, если какой-либо из argument недействителен.
 
-  **Форма вызова [`canard_set_node_id`](../../docs/core_catalog/bindings/net.lm2#L1713):**
+  **Форма вызова [`canard_set_node_id`](../../docs/core_catalog/bindings/net.lm2#L1771):**
 
   ```lm2
   net\can\libcanard\canard_set_node_id(input_self input_node_id)
@@ -92,11 +92,11 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:2010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-2010)
 
-  Источник: [canard.h:404](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L404) · [canard.h:409](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L409)
+  Источник: [canard.h:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-404) · [Адаптер LMX: net.lm2:1759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1759) · [canard.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-409) · [Адаптер LMX: net.lm2:1759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1759)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_746362f4d7058aec).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_set_node_id](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L409)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:409 (libcanard: canard_set_node_id)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-409) · [Адаптер LMX: net.lm2:1759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1759)
 
 <a id="purpose-connection"></a>
 ## Каналы и параметры
@@ -109,11 +109,11 @@ CAN передаёт короткие кадры с идентификатора
 
 `self` — Canard instance, ресурсы которого освобождаются через установленный memory interface.
 
-- [`net\can\canard_destroy`](../../docs/core_catalog/bindings/net.lm2#L1157)
+- [`net\can\canard_destroy`](../../docs/core_catalog/bindings/net.lm2#L1188)
 
   Приложение должно уничтожить все подписки, прежде чем вызывать это (это утверждается). Приложение также должно освободить все сохраненные представления frame TX, прежде чем вызывать это. queue TX будет очищена автоматически, если она не пуста.
 
-  **Форма вызова [`canard_destroy`](../../docs/core_catalog/bindings/net.lm2#L1157):**
+  **Форма вызова [`canard_destroy`](../../docs/core_catalog/bindings/net.lm2#L1188):**
 
   ```lm2
   net\can\libcanard\canard_destroy(input_self)
@@ -134,11 +134,11 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:1994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1994)
 
-  Источник: [canard.h:399](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L399) · [canard.h:402](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L402)
+  Источник: [canard.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-399) · [Адаптер LMX: net.lm2:1180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1180) · [canard.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-402) · [Адаптер LMX: net.lm2:1180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1180)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_6517eaa0e95eb228).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_destroy](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L402)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:402 (libcanard: canard_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-402) · [Адаптер LMX: net.lm2:1180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1180)
 
 ### Операции над рабочим состоянием
 
@@ -153,11 +153,11 @@ CAN передаёт короткие кадры с идентификатора
 | `payload`, `extent` | Payload — цепочка отправляемых байтов. Extent ограничивает объём payload, сохраняемый при приёме, в байтах. |
 | `data_type_signature`, `data_type_id`, `crc_seed` | Для UAVCAN v0 data_type_id выбирает тип сообщения/службы; data_type_signature преобразуется в crc_seed для проверки передачи. |
 
-- [`net\can\canard_find_subscription`](../../docs/core_catalog/bindings/net.lm2#L1742)
+- [`net\can\canard_find_subscription`](../../docs/core_catalog/bindings/net.lm2#L1804)
 
   Возвращает установленную подписку, если она найдена, в противном случае NULL. Недопустимые значения типа также возвращают NULL. Сложность — это время регистрации в наборе подписок запрошенного типа.
 
-  **Форма вызова [`canard_find_subscription`](../../docs/core_catalog/bindings/net.lm2#L1742):**
+  **Форма вызова [`canard_find_subscription`](../../docs/core_catalog/bindings/net.lm2#L1804):**
 
   ```lm2
   net\can\libcanard\canard_find_subscription(input_self input_kind input_port_id)
@@ -165,17 +165,17 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:1843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1843)
 
-  Источник: [canard.h:540](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L540) · [canard.h:542](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L542)
+  Источник: [canard.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-540) · [Адаптер LMX: net.lm2:1791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1791) · [canard.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-542) · [Адаптер LMX: net.lm2:1791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1791)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_73fbbec55f05cc4f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_find_subscription](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L542)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:542 (libcanard: canard_find_subscription)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-542) · [Адаптер LMX: net.lm2:1791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1791)
 
-- [`net\can\canard_pending_ifaces`](../../docs/core_catalog/bindings/net.lm2#L1260)
+- [`net\can\canard_pending_ifaces`](../../docs/core_catalog/bindings/net.lm2#L1243)
 
   Возвращает растровое изображение интерфейсов, ожидающих передачи. Это полезно для мультиплексирования IO.
 
-  **Форма вызова [`canard_pending_ifaces`](../../docs/core_catalog/bindings/net.lm2#L1260):**
+  **Форма вызова [`canard_pending_ifaces`](../../docs/core_catalog/bindings/net.lm2#L1243):**
 
   ```lm2
   net\can\libcanard\canard_pending_ifaces(input_self)
@@ -183,17 +183,17 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-870)
 
-  Источник: [canard.h:419](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L419) · [canard.h:420](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L420)
+  Источник: [canard.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-419) · [Адаптер LMX: net.lm2:1236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1236) · [canard.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-420) · [Адаптер LMX: net.lm2:1236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1236)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_f2b5fba630c4bf1f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_pending_ifaces](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L420)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:420 (libcanard: canard_pending_ifaces)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-420) · [Адаптер LMX: net.lm2:1236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1236)
 
-- [`net\can\canard_poll`](../../docs/core_catalog/bindings/net.lm2#L1726)
+- [`net\can\canard_poll`](../../docs/core_catalog/bindings/net.lm2#L1786)
 
   Это необходимо периодически вызывать, чтобы обеспечить живость. function должна вызываться как можно скорее, как только любой из интерфейсов, для которых имеются ожидающие исходящие передачи, станет доступным для записи, и не реже, чем раз в несколько миллисекунд. Частота вызовов определяет разрешение обработки крайнего срока. Работа пропорциональна истекшей/ожидающей работе TX; грязные фильтры RX могут привести к увеличению единовременной платы в зависимости от подписки. Здесь также предпринимаются попытки отложенной реконфигурации аппаратного фильтра.
 
-  **Форма вызова [`canard_poll`](../../docs/core_catalog/bindings/net.lm2#L1726):**
+  **Форма вызова [`canard_poll`](../../docs/core_catalog/bindings/net.lm2#L1786):**
 
   ```lm2
   net\can\libcanard\canard_poll(input_self input_tx_ready_iface_bitmap)
@@ -201,15 +201,15 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:2023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-2023)
 
-  Источник: [canard.h:411](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L411) · [canard.h:417](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L417)
+  Источник: [canard.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-411) · [Адаптер LMX: net.lm2:1775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1775) · [canard.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-417) · [Адаптер LMX: net.lm2:1775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1775)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_0fa886432a59bebe).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_poll](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L417)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:417 (libcanard: canard_poll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-417) · [Адаптер LMX: net.lm2:1775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1775)
 
-- [`net\can\canard_publish_13b`](../../docs/core_catalog/bindings/net.lm2#L1629)
+- [`net\can\canard_publish_13b`](../../docs/core_catalog/bindings/net.lm2#L1663)
 
-  **Форма вызова [`canard_publish_13b`](../../docs/core_catalog/bindings/net.lm2#L1629):**
+  **Форма вызова [`canard_publish_13b`](../../docs/core_catalog/bindings/net.lm2#L1663):**
 
   ```lm2
   net\can\libcanard\canard_publish_13b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
@@ -217,17 +217,17 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-916)
 
-  Источник: [canard.h:465](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L465)
+  Источник: [canard.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-465) · [Адаптер LMX: net.lm2:1636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1636)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_8a00fee45bf17b3d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_publish_13b](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L465)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:465 (libcanard: canard_publish_13b)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-465) · [Адаптер LMX: net.lm2:1636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1636)
 
-- [`net\can\canard_publish_16b`](../../docs/core_catalog/bindings/net.lm2#L1645)
+- [`net\can\canard_publish_16b`](../../docs/core_catalog/bindings/net.lm2#L1687)
 
   Поставьте в очередь передачу сообщений на указанных интерфейсах. Используйте CANARD_IFACE_BITMAP_ALL для отправки на все интерфейсы. Bitmap объединяется побитовой операцией AND с доступными интерфейсами узла, установленными в init; передача, нацеленная на отсутствие доступного интерфейса, нигде не ставится в очередь, и возвращается false. Порядок сообщений, наблюдаемый на шине, гарантируется для каждого субъекта до тех пор, пока приоритет более поздних сообщений не выше (в численном отношении не ниже), чем у более ранних сообщений. context передается в function vtable tx().
 
-  **Форма вызова [`canard_publish_16b`](../../docs/core_catalog/bindings/net.lm2#L1645):**
+  **Форма вызова [`canard_publish_16b`](../../docs/core_catalog/bindings/net.lm2#L1687):**
 
   ```lm2
   net\can\libcanard\canard_publish_16b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
@@ -246,17 +246,17 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-881)
 
-  Источник: [canard.h:444](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L444) · [canard.h:457](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L457)
+  Источник: [canard.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-444) · [Адаптер LMX: net.lm2:1636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1636) · [canard.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-457) · [Адаптер LMX: net.lm2:1636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1636)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_e58831eb81f471a7).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_publish_16b](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L457)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:457 (libcanard: canard_publish_16b)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-457) · [Адаптер LMX: net.lm2:1636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1636)
 
-- [`net\can\canard_refcount_dec`](../../docs/core_catalog/bindings/net.lm2#L1477)
+- [`net\can\canard_refcount_dec`](../../docs/core_catalog/bindings/net.lm2#L1474)
 
   Выпустите frame TX, сохраненный ранее. self должен владеть базовым ресурсом tx_frame. Это не применимо к представлениям payload RX.
 
-  **Форма вызова [`canard_refcount_dec`](../../docs/core_catalog/bindings/net.lm2#L1477):**
+  **Форма вызова [`canard_refcount_dec`](../../docs/core_catalog/bindings/net.lm2#L1474):**
 
   ```lm2
   net\can\libcanard\canard_refcount_dec(input_self input_obj)
@@ -277,17 +277,17 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-388)
 
-  Источник: [canard.h:440](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L440) · [canard.h:442](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L442)
+  Источник: [canard.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-440) · [Адаптер LMX: net.lm2:1465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1465) · [canard.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-442) · [Адаптер LMX: net.lm2:1465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1465)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_e3ddba7cf40ddc84).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_refcount_dec](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L442)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:442 (libcanard: canard_refcount_dec)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-442) · [Адаптер LMX: net.lm2:1465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1465)
 
-- [`net\can\canard_refcount_inc`](../../docs/core_catalog/bindings/net.lm2#L1189)
+- [`net\can\canard_refcount_inc`](../../docs/core_catalog/bindings/net.lm2#L1220)
 
   Сохраните представление frame TX, полученное из tx(), чтобы оно могло пережить callback и запись в queue TX. Сохраненное представление должно быть освобождено до вызова canard_destroy() на instance-владельце. Это не применимо к представлениям payload RX.
 
-  **Форма вызова [`canard_refcount_inc`](../../docs/core_catalog/bindings/net.lm2#L1189):**
+  **Форма вызова [`canard_refcount_inc`](../../docs/core_catalog/bindings/net.lm2#L1220):**
 
   ```lm2
   net\can\libcanard\canard_refcount_inc(input_obj)
@@ -295,17 +295,17 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-379)
 
-  Источник: [canard.h:435](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L435) · [canard.h:438](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L438)
+  Источник: [canard.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-435) · [Адаптер LMX: net.lm2:1213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1213) · [canard.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-438) · [Адаптер LMX: net.lm2:1213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1213)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_e575c723ba17d47c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_refcount_inc](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L438)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:438 (libcanard: canard_refcount_inc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-438) · [Адаптер LMX: net.lm2:1213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1213)
 
-- [`net\can\canard_request`](../../docs/core_catalog/bindings/net.lm2#L1528)
+- [`net\can\canard_request`](../../docs/core_catalog/bindings/net.lm2#L1539)
 
   Поставить запрос на обслуживание на всех ifaces; другая семантика, режимы сбоя и модель memory соответствуют canard_publish().
 
-  **Форма вызова [`canard_request`](../../docs/core_catalog/bindings/net.lm2#L1528):**
+  **Форма вызова [`canard_request`](../../docs/core_catalog/bindings/net.lm2#L1539):**
 
   ```lm2
   net\can\libcanard\canard_request(input_self input_deadline input_priority input_service_id input_server_node_id input_transfer_id input_payload input_user_context)
@@ -313,17 +313,17 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-960)
 
-  Источник: [canard.h:474](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L474) · [canard.h:475](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L475)
+  Источник: [canard.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-474) · [Адаптер LMX: net.lm2:1511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1511) · [canard.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-475) · [Адаптер LMX: net.lm2:1511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1511)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_f80451e2c334d396).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_request](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L475)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:475 (libcanard: canard_request)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-475) · [Адаптер LMX: net.lm2:1511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1511)
 
-- [`net\can\canard_respond`](../../docs/core_catalog/bindings/net.lm2#L1503)
+- [`net\can\canard_respond`](../../docs/core_catalog/bindings/net.lm2#L1507)
 
   Поставить в очередь ответ службы на всех ifaces; другая семантика, режимы сбоя и модель memory соответствуют canard_publish().
 
-  **Форма вызова [`canard_respond`](../../docs/core_catalog/bindings/net.lm2#L1503):**
+  **Форма вызова [`canard_respond`](../../docs/core_catalog/bindings/net.lm2#L1507):**
 
   ```lm2
   net\can\libcanard\canard_respond(input_self input_deadline input_priority input_service_id input_client_node_id input_transfer_id input_payload input_user_context)
@@ -331,15 +331,15 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-973)
 
-  Источник: [canard.h:484](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L484) · [canard.h:485](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L485)
+  Источник: [canard.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-484) · [Адаптер LMX: net.lm2:1479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1479) · [canard.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-485) · [Адаптер LMX: net.lm2:1479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1479)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_ad6fb6be0c2e7b5c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_respond](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L485)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:485 (libcanard: canard_respond)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-485) · [Адаптер LMX: net.lm2:1479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1479)
 
-- [`net\can\canard_subscribe_13b`](../../docs/core_catalog/bindings/net.lm2#L1358)
+- [`net\can\canard_subscribe_13b`](../../docs/core_catalog/bindings/net.lm2#L1326)
 
-  **Форма вызова [`canard_subscribe_13b`](../../docs/core_catalog/bindings/net.lm2#L1358):**
+  **Форма вызова [`canard_subscribe_13b`](../../docs/core_catalog/bindings/net.lm2#L1326):**
 
   ```lm2
   net\can\libcanard\canard_subscribe_13b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
@@ -347,17 +347,17 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:1801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1801)
 
-  Источник: [canard.h:510](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L510)
+  Источник: [canard.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-510) · [Адаптер LMX: net.lm2:1305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1305)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_429562ab10d6ee24).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_subscribe_13b](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L510)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:510 (libcanard: canard_subscribe_13b)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-510) · [Адаптер LMX: net.lm2:1305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1305)
 
-- [`net\can\canard_subscribe_16b`](../../docs/core_catalog/bindings/net.lm2#L1371)
+- [`net\can\canard_subscribe_16b`](../../docs/core_catalog/bindings/net.lm2#L1345)
 
   Зарегистрируйте новую подписку на тему с 13-bit или 16-bit ID. На каждую тему может быть не более одной подписки — ID под каждый размер ID; Идентификаторы разных размеров не конфликтуют. instance подписки нельзя перемещать во время использования.
 
-  **Форма вызова [`canard_subscribe_16b`](../../docs/core_catalog/bindings/net.lm2#L1371):**
+  **Форма вызова [`canard_subscribe_16b`](../../docs/core_catalog/bindings/net.lm2#L1345):**
 
   ```lm2
   net\can\libcanard\canard_subscribe_16b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
@@ -375,17 +375,17 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:1790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1790)
 
-  Источник: [canard.h:494](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L494) · [canard.h:504](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L504)
+  Источник: [canard.h:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-494) · [Адаптер LMX: net.lm2:1305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1305) · [canard.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-504) · [Адаптер LMX: net.lm2:1305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1305)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_9818ddd012a577a6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_subscribe_16b](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L504)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:504 (libcanard: canard_subscribe_16b)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-504) · [Адаптер LMX: net.lm2:1305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1305)
 
-- [`net\can\canard_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1339)
+- [`net\can\canard_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1301)
 
   Одноадресные передачи в Cyphal/can v1.1 должны моделироваться как запросы к сервису-ID 511,  с array элементов 128 счетчиков передачи-ID, по одному на каждый удаленный компьютер. Для удовлетворения требований дедупликации требуется некоторый большой ненулевой timeout передачи-ID. Это выходит за рамки данной библиотеки, поэтому здесь не реализовано. Для каждой услуги может быть не более одной подписки по запросу — ID. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
 
-  **Форма вызова [`canard_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1339):**
+  **Форма вызова [`canard_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1301):**
 
   ```lm2
   net\can\libcanard\canard_subscribe_request(input_self input_subscription input_service_id input_extent input_transfer_id_timeout input_vtable)
@@ -393,17 +393,17 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:1819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1819)
 
-  Источник: [canard.h:517](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L517) · [canard.h:523](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L523)
+  Источник: [canard.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-517) · [Адаптер LMX: net.lm2:1276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1276) · [canard.h:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-523) · [Адаптер LMX: net.lm2:1276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1276)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_33b0b9606b7943bd).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_subscribe_request](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L523)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:523 (libcanard: canard_subscribe_request)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-523) · [Адаптер LMX: net.lm2:1276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1276)
 
-- [`net\can\canard_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1417)
+- [`net\can\canard_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1402)
 
   На каждую услугу может быть не более одной подписки на ответ — ID. Передачи ответов обязательно имеют нулевое timeout передачи — ID: https://github.com/OpenCyphal/libcanard/issues/247. Обновления подписки записываются во время журнала; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
 
-  **Форма вызова [`canard_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1417):**
+  **Форма вызова [`canard_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1402):**
 
   ```lm2
   net\can\libcanard\canard_subscribe_response(input_self input_subscription input_service_id input_extent input_vtable)
@@ -411,17 +411,17 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:1832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1832)
 
-  Источник: [canard.h:530](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L530) · [canard.h:534](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L534)
+  Источник: [canard.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-530) · [Адаптер LMX: net.lm2:1381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1381) · [canard.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-534) · [Адаптер LMX: net.lm2:1381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1381)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_9b821bbc59d88c26).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_subscribe_response](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L534)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:534 (libcanard: canard_subscribe_response)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-534) · [Адаптер LMX: net.lm2:1381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1381)
 
-- [`net\can\canard_unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L1315)
+- [`net\can\canard_unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L1271)
 
   Это можно использовать для отмены всех видов подписок, в т.ч. v0. Сложность зависит от времени регистрации в наборе подписок плюс линейно от количества принадлежащих ему удаленных сеансов.
 
-  **Форма вызова [`canard_unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L1315):**
+  **Форма вызова [`canard_unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L1271):**
 
   ```lm2
   net\can\libcanard\canard_unsubscribe(input_self input_subscription)
@@ -429,17 +429,17 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:1891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1891)
 
-  Источник: [canard.h:546](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L546) · [canard.h:548](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L548)
+  Источник: [canard.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-546) · [Адаптер LMX: net.lm2:1261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1261) · [canard.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-548) · [Адаптер LMX: net.lm2:1261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1261)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_273567bd55378b53).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_unsubscribe](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L548)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:548 (libcanard: canard_unsubscribe)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-548) · [Адаптер LMX: net.lm2:1261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1261)
 
-- [`net\can\canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/bindings/net.lm2#L1292)
+- [`net\can\canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/bindings/net.lm2#L1256)
 
   Вычисляет контрольную сумму CRC-16/CCITT-FALSE  signature datatype в byte order с прямым byte order. Это значение затем используется для заполнения передачи CRC для передач UAVCAN v0 и DroneCAN.
 
-  **Форма вызова [`canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/bindings/net.lm2#L1292):**
+  **Форма вызова [`canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/bindings/net.lm2#L1256):**
 
   ```lm2
   net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(input_data_type_signature)
@@ -447,17 +447,17 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:2097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-2097)
 
-  Источник: [canard.h:655](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L655) · [canard.h:657](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L657)
+  Источник: [canard.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-655) · [Адаптер LMX: net.lm2:1248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1248) · [canard.h:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-657) · [Адаптер LMX: net.lm2:1248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1248)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_15f79afcd27ddaef).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_v0_crc_seed_from_data_type_signature](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L657)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:657 (libcanard: canard_v0_crc_seed_from_data_type_signature)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-657) · [Адаптер LMX: net.lm2:1248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1248)
 
-- [`net\can\canard_v0_publish`](../../docs/core_catalog/bindings/net.lm2#L1673)
+- [`net\can\canard_v0_publish`](../../docs/core_catalog/bindings/net.lm2#L1723)
 
   --------------------------------- UAVCAN v0 и устаревшая совместимость DroneCAN API ---------------------------------
 
-  **Форма вызова [`canard_v0_publish`](../../docs/core_catalog/bindings/net.lm2#L1673):**
+  **Форма вызова [`canard_v0_publish`](../../docs/core_catalog/bindings/net.lm2#L1723):**
 
   ```lm2
   net\can\libcanard\canard_v0_publish(input_self input_deadline input_iface_bitmap input_priority input_data_type_id input_crc_seed input_transfer_id input_payload input_user_context)
@@ -495,17 +495,17 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-986)
 
-  Источник: [canard.h:550](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L550) · [canard.h:587](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L587)
+  Источник: [canard.h:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-550) · [Адаптер LMX: net.lm2:1692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1692) · [canard.h:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-587) · [Адаптер LMX: net.lm2:1692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1692)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_27e9f985243c6dff).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_v0_publish](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L587)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:587 (libcanard: canard_v0_publish)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-587) · [Адаптер LMX: net.lm2:1692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1692)
 
-- [`net\can\canard_v0_request`](../../docs/core_catalog/bindings/net.lm2#L1583)
+- [`net\can\canard_v0_request`](../../docs/core_catalog/bindings/net.lm2#L1608)
 
   Поставьте в очередь запрос на обслуживание устаревшей версии 0 на всех интерфейсах. Требуются ненулевой локальный узел ID и ненулевой целевой узел ID; другая семантика TX соответствует canard_v0_publish().
 
-  **Форма вызова [`canard_v0_request`](../../docs/core_catalog/bindings/net.lm2#L1583):**
+  **Форма вызова [`canard_v0_request`](../../docs/core_catalog/bindings/net.lm2#L1608):**
 
   ```lm2
   net\can\libcanard\canard_v0_request(input_self input_deadline input_priority input_data_type_id input_crc_seed input_server_node_id input_transfer_id input_payload input_user_context)
@@ -513,17 +513,17 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1031)
 
-  Источник: [canard.h:597](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L597) · [canard.h:599](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L599)
+  Источник: [canard.h:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-597) · [Адаптер LMX: net.lm2:1578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1578) · [canard.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-599) · [Адаптер LMX: net.lm2:1578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1578)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_83b69a62541fde90).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_v0_request](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L599)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:599 (libcanard: canard_v0_request)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-599) · [Адаптер LMX: net.lm2:1578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1578)
 
-- [`net\can\canard_v0_respond`](../../docs/core_catalog/bindings/net.lm2#L1556)
+- [`net\can\canard_v0_respond`](../../docs/core_catalog/bindings/net.lm2#L1574)
 
   Поставьте в очередь ответ службы устаревшей версии 0 на всех интерфейсах. Требуются ненулевой локальный узел ID и ненулевой целевой узел ID; другая семантика TX соответствует canard_v0_publish().
 
-  **Форма вызова [`canard_v0_respond`](../../docs/core_catalog/bindings/net.lm2#L1556):**
+  **Форма вызова [`canard_v0_respond`](../../docs/core_catalog/bindings/net.lm2#L1574):**
 
   ```lm2
   net\can\libcanard\canard_v0_respond(input_self input_deadline input_priority input_data_type_id input_crc_seed input_client_node_id input_transfer_id input_payload input_user_context)
@@ -531,17 +531,17 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1045)
 
-  Источник: [canard.h:609](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L609) · [canard.h:611](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L611)
+  Источник: [canard.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-609) · [Адаптер LMX: net.lm2:1544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1544) · [canard.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-611) · [Адаптер LMX: net.lm2:1544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1544)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_c407748969543ebf).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_v0_respond](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L611)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:611 (libcanard: canard_v0_respond)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-611) · [Адаптер LMX: net.lm2:1544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1544)
 
-- [`net\can\canard_v0_subscribe`](../../docs/core_catalog/bindings/net.lm2#L1396)
+- [`net\can\canard_v0_subscribe`](../../docs/core_catalog/bindings/net.lm2#L1376)
 
   Зарегистрируйте подписку на сообщения устаревшей версии 0. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b(). Анонимные сообщения v0 содержат только младшие bit datatype 2 ID, поэтому их может принимать только data_type_id в [0,3] .
 
-  **Форма вызова [`canard_v0_subscribe`](../../docs/core_catalog/bindings/net.lm2#L1396):**
+  **Форма вызова [`canard_v0_subscribe`](../../docs/core_catalog/bindings/net.lm2#L1376):**
 
   ```lm2
   net\can\libcanard\canard_v0_subscribe(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
@@ -549,17 +549,17 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:1850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1850)
 
-  Источник: [canard.h:621](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L621) · [canard.h:625](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L625)
+  Источник: [canard.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-621) · [Адаптер LMX: net.lm2:1350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1350) · [canard.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-625) · [Адаптер LMX: net.lm2:1350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1350)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_e5d59546f2ec7acf).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_v0_subscribe](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L625)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:625 (libcanard: canard_v0_subscribe)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-625) · [Адаптер LMX: net.lm2:1350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1350)
 
-- [`net\can\canard_v0_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1441)
+- [`net\can\canard_v0_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1432)
 
   Зарегистрируйте подписку на запрос устаревшей версии 0. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
 
-  **Форма вызова [`canard_v0_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1441):**
+  **Форма вызова [`canard_v0_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1432):**
 
   ```lm2
   net\can\libcanard\canard_v0_subscribe_request(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
@@ -567,17 +567,17 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:1862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1862)
 
-  Источник: [canard.h:633](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L633) · [canard.h:636](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L636)
+  Источник: [canard.h:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-633) · [Адаптер LMX: net.lm2:1407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1407) · [canard.h:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-636) · [Адаптер LMX: net.lm2:1407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1407)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_73faa8fb783953bc).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_v0_subscribe_request](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L636)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:636 (libcanard: canard_v0_subscribe_request)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-636) · [Адаптер LMX: net.lm2:1407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1407)
 
-- [`net\can\canard_v0_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1464)
+- [`net\can\canard_v0_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1460)
 
   Зарегистрируйте подписку на ответ устаревшей версии 0. Передачи ответов обязательно имеют нулевой timeout передачи — ID. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
 
-  **Форма вызова [`canard_v0_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1464):**
+  **Форма вызова [`canard_v0_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1460):**
 
   ```lm2
   net\can\libcanard\canard_v0_subscribe_response(input_self input_subscription input_data_type_id input_crc_seed input_extent input_vtable)
@@ -585,11 +585,11 @@ CAN передаёт короткие кадры с идентификатора
 
   **Реализация C:** [canard.c:1880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1880)
 
-  Источник: [canard.h:644](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L644) · [canard.h:648](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L648)
+  Источник: [canard.h:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-644) · [Адаптер LMX: net.lm2:1437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1437) · [canard.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-648) · [Адаптер LMX: net.lm2:1437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1437)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_842d7fafd0c42c74).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_v0_subscribe_response](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L648)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:648 (libcanard: canard_v0_subscribe_response)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-648) · [Адаптер LMX: net.lm2:1437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1437)
 
 <a id="example-capi_15f79afcd27ddaef"></a>
 #### Пример на LMX · `canard_v0_crc_seed_from_data_type_signature`
@@ -600,7 +600,7 @@ CAN передаёт короткие кадры с идентификатора
 InitialChecksum:
     return: uint16_t
     run:
-        const_uint64_t: signature 0
+        const: uint64_t: signature 0
         return: net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(signature)
 ```
 
@@ -618,9 +618,9 @@ InitialChecksum:
 
 `kind` — вид передачи Canard; результат сообщает соответствующую ему версию протокола.
 
-- [`net\can\canard_kind_version`](../../docs/core_catalog/bindings/net.lm2#L1209)
+- [`net\can\canard_kind_version`](../../docs/core_catalog/bindings/net.lm2#L1231)
 
-  **Форма вызова [`canard_kind_version`](../../docs/core_catalog/bindings/net.lm2#L1209):**
+  **Форма вызова [`canard_kind_version`](../../docs/core_catalog/bindings/net.lm2#L1231):**
 
   ```lm2
   net\can\libcanard\canard_kind_version(input_kind)
@@ -633,7 +633,7 @@ InitialChecksum:
 
   ```lm2
   ReadCanardKindVersion:
-      net\can\libcanard\const_canard_kind_t: kind
+      const: net\can\libcanard\canard_kind_t: kind
       return: uint_least8_t
       run:
           return: net\can\libcanard\canard_kind_version(kind)
@@ -641,13 +641,13 @@ InitialChecksum:
 
   При вызове `run` получим значение типа `uint_least8_t`. Его можно передать следующему методу с таким же типом входа.
 
-  **Реализация в заголовке:** [canard.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-107)
+  **Реализация в заголовке:** [canard.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-107) · [Адаптер LMX: net.lm2:1225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1225)
 
-  Источник: [canard.h:107](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L107)
+  Источник: [canard.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-107) · [Адаптер LMX: net.lm2:1225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1225)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_0429dec83766e5b5).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_kind_version](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L107)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:107 (libcanard: canard_kind_version)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-107) · [Адаптер LMX: net.lm2:1225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1225)
 
 ### Подготовка и сброс состояния
 
@@ -659,11 +659,11 @@ InitialChecksum:
 | `iface_bitmap`, `tx_queue_capacity`, `filter_count` | Iface_bitmap выбирает интерфейсы; tx_queue_capacity задаёт ёмкость очереди передачи, filter_count — число аппаратных фильтров, доступных для настройки. |
 | `prng_seed` | Начальное состояние внутреннего генератора псевдослучайных чисел. |
 
-- [`net\can\canard_new`](../../docs/core_catalog/bindings/net.lm2#L1697)
+- [`net\can\canard_new`](../../docs/core_catalog/bindings/net.lm2#L1754)
 
   queue TX совместно используется всеми резервными интерфейсами с дедупликацией (каждый frame ставится в queue только один раз). Таким образом, установленная здесь мощность представляет собой общую мощность всех интерфейсов.
 
-  **Форма вызова [`canard_new`](../../docs/core_catalog/bindings/net.lm2#L1697):**
+  **Форма вызова [`canard_new`](../../docs/core_catalog/bindings/net.lm2#L1754):**
 
   ```lm2
   net\can\libcanard\canard_new(input_self input_vtable input_memory input_iface_bitmap input_tx_queue_capacity input_prng_seed input_filter_count)
@@ -711,11 +711,11 @@ InitialChecksum:
 
   **Реализация C:** [canard.c:1964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1964)
 
-  Источник: [canard.h:363](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L363) · [canard.h:391](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L391)
+  Источник: [canard.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-363) · [Адаптер LMX: net.lm2:1728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1728) · [canard.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-391) · [Адаптер LMX: net.lm2:1728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1728)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_libcanard.ru.md#method-capi_076a70152a96d111).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Репозиторий: libcanard: canard_new](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L391)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Cyphal (англ.)](https://en.wikipedia.org/wiki/Cyphal) · [Википедия: Controller Area Network](https://ru.wikipedia.org/wiki/Controller_Area_Network) · [Исходник C: canard.h:391 (libcanard: canard_new)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=ru#line-391) · [Адаптер LMX: net.lm2:1728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1728)
 
   <a id="scenario-more_systems_canard_frame"></a>
   **Собрать короткое сообщение в кадр CAN**

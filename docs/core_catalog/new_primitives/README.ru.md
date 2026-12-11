@@ -33,7 +33,7 @@ backend, которым умеет пользоваться. Общими ост
 
 Для чтения примеров важно различать два способа указать тип. В коде C99 ниже перед значением хранится целочисленный код. В [модели TypeRef](../../spec/TYPE_REFERENCES.md#type-reference) там находится ссылка на описание типа. От этого зависят размер записи и восстановление ссылок.
 
-[primitive_runtime.h](primitive_runtime.h) и
+[primitive_runtime.h](../../../html/read.html?doc=docs%2Fcore_catalog%2Fnew_primitives%2Fprimitive_runtime.h&lang=ru&ref=main#line-28) и
 [primitive_runtime.c](primitive_runtime.c) показывают:
 
 - выдачу естественно выровненного payload с физическим `int`-кодом ровно в `p-4`;

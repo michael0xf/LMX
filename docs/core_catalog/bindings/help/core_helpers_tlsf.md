@@ -55,7 +55,7 @@ pool_t tlsf_add_pool ( tlsf_t tlsf , void * mem , size_t bytes )
 
 **Native result:** `pool_t`.
 
-**Call shape [`tlsf_add_pool`](../os.lm2#L5636):**
+**Call shape [`tlsf_add_pool`](../os.lm2#L5610):**
 
 ```lm2
 os\memory\tlsf\tlsf_add_pool(input_tlsf input_mem input_bytes)
@@ -63,7 +63,7 @@ os\memory\tlsf\tlsf_add_pool(input_tlsf input_mem input_bytes)
 
 **C implementation:** [tlsf.c:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-980)
 
-Source: [tlsf.h:58](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L58) · [tlsf.h:59](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L59)
+Source: [tlsf.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-58) · [LMX adapter: os.lm2:5600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5600) · [tlsf.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-59) · [LMX adapter: os.lm2:5600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5600)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
@@ -91,7 +91,7 @@ os\memory\tlsf\tlsf_align_size()
 
 Expected result — `8`.
 
-**Call shape [`tlsf_align_size`](../os.lm2#L5689):**
+**Call shape [`tlsf_align_size`](../os.lm2#L5663):**
 
 ```lm2
 os\memory\tlsf\tlsf_align_size()
@@ -99,7 +99,7 @@ os\memory\tlsf\tlsf_align_size()
 
 **C implementation:** [tlsf.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-950)
 
-Source: [tlsf.h:73](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L73)
+Source: [tlsf.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-73) · [LMX adapter: os.lm2:5658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5658)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
@@ -119,7 +119,7 @@ size_t tlsf_alloc_overhead ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`tlsf_alloc_overhead`](../os.lm2#L5694):**
+**Call shape [`tlsf_alloc_overhead`](../os.lm2#L5668):**
 
 ```lm2
 os\memory\tlsf\tlsf_alloc_overhead()
@@ -127,7 +127,7 @@ os\memory\tlsf\tlsf_alloc_overhead()
 
 **C implementation:** [tlsf.c:975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-975)
 
-Source: [tlsf.h:77](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L77)
+Source: [tlsf.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-77) · [LMX adapter: os.lm2:5658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5658)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
@@ -151,7 +151,7 @@ size_t tlsf_block_size ( void * ptr )
 
 **Native result:** `size_t`.
 
-**Call shape [`tlsf_block_size`](../os.lm2#L5758):**
+**Call shape [`tlsf_block_size`](../os.lm2#L5732):**
 
 ```lm2
 os\memory\tlsf\tlsf_block_size(input_ptr)
@@ -159,7 +159,7 @@ os\memory\tlsf\tlsf_block_size(input_ptr)
 
 **C implementation:** [tlsf.c:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-921)
 
-Source: [tlsf.h:68](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L68) · [tlsf.h:69](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L69)
+Source: [tlsf.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-68) · [LMX adapter: os.lm2:5726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5726) · [tlsf.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-69) · [LMX adapter: os.lm2:5726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5726)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
@@ -179,7 +179,7 @@ size_t tlsf_block_size_max ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`tlsf_block_size_max`](../os.lm2#L5699):**
+**Call shape [`tlsf_block_size_max`](../os.lm2#L5673):**
 
 ```lm2
 os\memory\tlsf\tlsf_block_size_max()
@@ -187,7 +187,7 @@ os\memory\tlsf\tlsf_block_size_max()
 
 **C implementation:** [tlsf.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-960)
 
-Source: [tlsf.h:75](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L75)
+Source: [tlsf.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-75) · [LMX adapter: os.lm2:5658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5658)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
@@ -207,7 +207,7 @@ size_t tlsf_block_size_min ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`tlsf_block_size_min`](../os.lm2#L5704):**
+**Call shape [`tlsf_block_size_min`](../os.lm2#L5678):**
 
 ```lm2
 os\memory\tlsf\tlsf_block_size_min()
@@ -215,7 +215,7 @@ os\memory\tlsf\tlsf_block_size_min()
 
 **C implementation:** [tlsf.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-955)
 
-Source: [tlsf.h:74](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L74)
+Source: [tlsf.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-74) · [LMX adapter: os.lm2:5658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5658)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
@@ -239,7 +239,7 @@ int tlsf_check ( tlsf_t tlsf )
 
 **Native result:** `int`.
 
-**Call shape [`tlsf_check`](../os.lm2#L5779):**
+**Call shape [`tlsf_check`](../os.lm2#L5753):**
 
 ```lm2
 os\memory\tlsf\tlsf_check(input_tlsf)
@@ -259,7 +259,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [tlsf.c:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-844)
 
-Source: [tlsf.h:82](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L82) · [tlsf.h:83](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L83)
+Source: [tlsf.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-82) · [LMX adapter: os.lm2:5747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5747) · [tlsf.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-83) · [LMX adapter: os.lm2:5747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5747)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
@@ -281,7 +281,7 @@ int tlsf_check_pool ( pool_t pool )
 
 **Native result:** `int`.
 
-**Call shape [`tlsf_check_pool`](../os.lm2#L5737):**
+**Call shape [`tlsf_check_pool`](../os.lm2#L5711):**
 
 ```lm2
 os\memory\tlsf\tlsf_check_pool(input_pool)
@@ -289,7 +289,7 @@ os\memory\tlsf\tlsf_check_pool(input_pool)
 
 **C implementation:** [tlsf.c:932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-932)
 
-Source: [tlsf.h:84](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L84)
+Source: [tlsf.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-84) · [LMX adapter: os.lm2:5706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5706)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
@@ -313,7 +313,7 @@ tlsf_t tlsf_create ( void * mem )
 
 **Native result:** `tlsf_t`.
 
-**Call shape [`tlsf_create`](../os.lm2#L5748):**
+**Call shape [`tlsf_create`](../os.lm2#L5722):**
 
 ```lm2
 os\memory\tlsf\tlsf_create(input_mem)
@@ -321,7 +321,7 @@ os\memory\tlsf\tlsf_create(input_mem)
 
 **C implementation:** [tlsf.c:1076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-1076)
 
-Source: [tlsf.h:52](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L52) · [tlsf.h:53](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L53)
+Source: [tlsf.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-52) · [LMX adapter: os.lm2:5716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5716) · [tlsf.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-53) · [LMX adapter: os.lm2:5716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5716)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
@@ -344,7 +344,7 @@ tlsf_t tlsf_create_with_pool ( void * mem , size_t bytes )
 
 **Native result:** `tlsf_t`.
 
-**Call shape [`tlsf_create_with_pool`](../os.lm2#L5599):**
+**Call shape [`tlsf_create_with_pool`](../os.lm2#L5573):**
 
 ```lm2
 os\memory\tlsf\tlsf_create_with_pool(input_mem input_bytes)
@@ -352,7 +352,7 @@ os\memory\tlsf\tlsf_create_with_pool(input_mem input_bytes)
 
 **C implementation:** [tlsf.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-1097)
 
-Source: [tlsf.h:54](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L54)
+Source: [tlsf.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-54) · [LMX adapter: os.lm2:5566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5566)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
@@ -406,7 +406,7 @@ void tlsf_destroy ( tlsf_t tlsf )
 
 **Native result:** `void`.
 
-**Call shape [`tlsf_destroy`](../os.lm2#L5796):**
+**Call shape [`tlsf_destroy`](../os.lm2#L5770):**
 
 ```lm2
 os\memory\tlsf\tlsf_destroy(input_tlsf)
@@ -414,7 +414,7 @@ os\memory\tlsf\tlsf_destroy(input_tlsf)
 
 **C implementation:** [tlsf.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-1104)
 
-Source: [tlsf.h:55](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L55)
+Source: [tlsf.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-55) · [LMX adapter: os.lm2:5766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5766)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
@@ -435,7 +435,7 @@ void tlsf_free ( tlsf_t tlsf , void * ptr )
 
 **Native result:** `void`.
 
-**Call shape [`tlsf_free`](../os.lm2#L5621):**
+**Call shape [`tlsf_free`](../os.lm2#L5595):**
 
 ```lm2
 os\memory\tlsf\tlsf_free(input_tlsf input_ptr)
@@ -443,7 +443,7 @@ os\memory\tlsf\tlsf_free(input_tlsf input_ptr)
 
 **C implementation:** [tlsf.c:1180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-1180)
 
-Source: [tlsf.h:66](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L66)
+Source: [tlsf.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-66) · [LMX adapter: os.lm2:5589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5589)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
@@ -465,7 +465,7 @@ pool_t tlsf_get_pool ( tlsf_t tlsf )
 
 **Native result:** `pool_t`.
 
-**Call shape [`tlsf_get_pool`](../os.lm2#L5788):**
+**Call shape [`tlsf_get_pool`](../os.lm2#L5762):**
 
 ```lm2
 os\memory\tlsf\tlsf_get_pool(input_tlsf)
@@ -473,7 +473,7 @@ os\memory\tlsf\tlsf_get_pool(input_tlsf)
 
 **C implementation:** [tlsf.c:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-1110)
 
-Source: [tlsf.h:56](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L56)
+Source: [tlsf.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-56) · [LMX adapter: os.lm2:5757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5757)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
@@ -498,7 +498,7 @@ void * tlsf_malloc ( tlsf_t tlsf , size_t bytes )
 
 **Native result:** `void *`.
 
-**Call shape [`tlsf_malloc`](../os.lm2#L5666):**
+**Call shape [`tlsf_malloc`](../os.lm2#L5640):**
 
 ```lm2
 os\memory\tlsf\tlsf_malloc(input_tlsf input_bytes)
@@ -506,7 +506,7 @@ os\memory\tlsf\tlsf_malloc(input_tlsf input_bytes)
 
 **C implementation:** [tlsf.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-1115)
 
-Source: [tlsf.h:62](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L62) · [tlsf.h:63](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L63)
+Source: [tlsf.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-62) · [LMX adapter: os.lm2:5632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5632) · [tlsf.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-63) · [LMX adapter: os.lm2:5632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5632)
 
 **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
@@ -530,7 +530,7 @@ void * tlsf_memalign ( tlsf_t tlsf , size_t align , size_t bytes )
 
 **Native result:** `void *`.
 
-**Call shape [`tlsf_memalign`](../os.lm2#L5680):**
+**Call shape [`tlsf_memalign`](../os.lm2#L5654):**
 
 ```lm2
 os\memory\tlsf\tlsf_memalign(input_tlsf input_align input_bytes)
@@ -538,7 +538,7 @@ os\memory\tlsf\tlsf_memalign(input_tlsf input_align input_bytes)
 
 **C implementation:** [tlsf.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-1123)
 
-Source: [tlsf.h:64](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L64)
+Source: [tlsf.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-64) · [LMX adapter: os.lm2:5645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5645)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
@@ -560,7 +560,7 @@ size_t tlsf_pool_overhead ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`tlsf_pool_overhead`](../os.lm2#L5711):**
+**Call shape [`tlsf_pool_overhead`](../os.lm2#L5685):**
 
 ```lm2
 os\memory\tlsf\tlsf_pool_overhead()
@@ -568,7 +568,7 @@ os\memory\tlsf\tlsf_pool_overhead()
 
 **C implementation:** [tlsf.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-970)
 
-Source: [tlsf.c:965](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.c#L965) · [tlsf.h:76](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L76)
+Source: [tlsf.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-965) · [tlsf.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-76) · [LMX adapter: os.lm2:5658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5658)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
@@ -594,7 +594,7 @@ void * tlsf_realloc ( tlsf_t tlsf , void * ptr , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`tlsf_realloc`](../os.lm2#L5653):**
+**Call shape [`tlsf_realloc`](../os.lm2#L5627):**
 
 ```lm2
 os\memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
@@ -602,7 +602,7 @@ os\memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
 
 **C implementation:** [tlsf.c:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-1208)
 
-Source: [tlsf.c:1195](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.c#L1195) · [tlsf.h:65](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L65)
+Source: [tlsf.c:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-1195) · [tlsf.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-65) · [LMX adapter: os.lm2:5614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5614)
 
 **Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
@@ -623,7 +623,7 @@ void tlsf_remove_pool ( tlsf_t tlsf , pool_t pool )
 
 **Native result:** `void`.
 
-**Call shape [`tlsf_remove_pool`](../os.lm2#L5610):**
+**Call shape [`tlsf_remove_pool`](../os.lm2#L5584):**
 
 ```lm2
 os\memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
@@ -631,7 +631,7 @@ os\memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
 
 **C implementation:** [tlsf.c:1029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-1029)
 
-Source: [tlsf.h:60](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L60)
+Source: [tlsf.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-60) · [LMX adapter: os.lm2:5578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5578)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
@@ -653,7 +653,7 @@ size_t tlsf_size ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`tlsf_size`](../os.lm2#L5717):**
+**Call shape [`tlsf_size`](../os.lm2#L5691):**
 
 ```lm2
 os\memory\tlsf\tlsf_size()
@@ -681,7 +681,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [tlsf.c:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-945)
 
-Source: [tlsf.c:941](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.c#L941) · [tlsf.h:71](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L71) · [tlsf.h:72](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L72)
+Source: [tlsf.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-941) · [tlsf.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-71) · [LMX adapter: os.lm2:5658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5658) · [tlsf.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-72) · [LMX adapter: os.lm2:5658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5658)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
 
@@ -703,7 +703,7 @@ void tlsf_walk_pool ( pool_t pool , tlsf_walker walker , void * user )
 
 **Native result:** `void`.
 
-**Call shape [`tlsf_walk_pool`](../os.lm2#L5587):**
+**Call shape [`tlsf_walk_pool`](../os.lm2#L5561):**
 
 ```lm2
 os\memory\tlsf\tlsf_walk_pool(input_pool input_walker input_user)
@@ -711,6 +711,6 @@ os\memory\tlsf\tlsf_walk_pool(input_pool input_walker input_user)
 
 **C implementation:** [tlsf.c:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-904)
 
-Source: [tlsf.h:81](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addbd3c8ada533678591905/tlsf.h#L81)
+Source: [tlsf.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-81) · [LMX adapter: os.lm2:5553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5553)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)

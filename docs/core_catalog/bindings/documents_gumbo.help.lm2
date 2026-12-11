@@ -44,8 +44,8 @@ C99Help_documents_gumbo:
     ---
     Examples:
         usage:
-            @document\markup\gumbo\const_GumboStringPiece: str1
-            @document\markup\gumbo\const_GumboStringPiece: str2
+            const: @document\markup\gumbo\GumboStringPiece: str1
+            const: @document\markup\gumbo\GumboStringPiece: str2
             return: native_bool
             run:
                 return: document\markup\gumbo_string_equals(str1 str2)
@@ -58,12 +58,12 @@ C99Help_documents_gumbo:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Compare two separately owned three-byte slices containing abc."
         behavior:
-            @document\markup\gumbo\const_GumboStringPiece: str1
-            @document\markup\gumbo\const_GumboStringPiece: str2
+            const: @document\markup\gumbo\GumboStringPiece: str1
+            const: @document\markup\gumbo\GumboStringPiece: str2
             return: int
             check:
-                @document\markup\gumbo\const_GumboStringPiece: input00_00 str1
-                @document\markup\gumbo\const_GumboStringPiece: input00_01 str2
+                const: @document\markup\gumbo\GumboStringPiece: input00_00 str1
+                const: @document\markup\gumbo\GumboStringPiece: input00_01 str2
                 native_bool: actual00 C99Help_documents_gumbo\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0

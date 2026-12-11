@@ -46,7 +46,7 @@ C99Help_knowledge_extra_libxls:
     ---
     Examples:
         usage:
-            document\sheet\libxls\const_WORD: color
+            const: document\sheet\libxls\WORD: color
             document\sheet\libxls\WORD: def
             return: document\sheet\libxls\DWORD
             run:
@@ -60,11 +60,11 @@ C99Help_knowledge_extra_libxls:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Map palette index 8 to black RGB value 0."
         behavior:
-            document\sheet\libxls\const_WORD: color
+            const: document\sheet\libxls\WORD: color
             document\sheet\libxls\WORD: def
             return: int
             check:
-                document\sheet\libxls\const_WORD: input00_00 color
+                const: document\sheet\libxls\WORD: input00_00 color
                 document\sheet\libxls\WORD: input00_01 def
                 document\sheet\libxls\DWORD: actual00 C99Help_knowledge_extra_libxls\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (0)

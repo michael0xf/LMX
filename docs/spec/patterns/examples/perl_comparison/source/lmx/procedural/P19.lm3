@@ -1,5 +1,5 @@
 Mask:
-    []char: target
+    @[]char: target
     int: begin
     int: end
     apply:

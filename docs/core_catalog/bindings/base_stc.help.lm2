@@ -42,7 +42,7 @@ C99Help_base_stc:
     ---
     Examples:
         usage:
-            @seq\stc\const_cregex: re
+            const: @seq\stc\cregex: re
             return: int
             run:
                 return: seq\cregex_captures(re)
@@ -55,10 +55,10 @@ C99Help_base_stc:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Count the explicit capturing groups in (a)(b)."
         behavior:
-            @seq\stc\const_cregex: re
+            const: @seq\stc\cregex: re
             return: int
             check:
-                @seq\stc\const_cregex: input00_00 re
+                const: @seq\stc\cregex: input00_00 re
                 int: actual00 C99Help_base_stc\Examples\usage\run(input00_00)
                 if: actual00 != (2)
                     return: 0

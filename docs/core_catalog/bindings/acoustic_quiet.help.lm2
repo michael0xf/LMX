@@ -42,7 +42,7 @@ C99Help_acoustic_quiet:
     ---
     Examples:
         usage:
-            @audio\modem\quiet\const_quiet_encoder: e
+            const: @audio\modem\quiet\quiet_encoder: e
             return: size_t
             run:
                 return: audio\modem\quiet_encoder_get_frame_len(e)
@@ -55,10 +55,10 @@ C99Help_acoustic_quiet:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Inspect the configured payload length of a prepared encoder."
         behavior:
-            @audio\modem\quiet\const_quiet_encoder: e
+            const: @audio\modem\quiet\quiet_encoder: e
             return: int
             check:
-                @audio\modem\quiet\const_quiet_encoder: input00_00 e
+                const: @audio\modem\quiet\quiet_encoder: input00_00 e
                 size_t: actual00 C99Help_acoustic_quiet\Examples\usage\run(input00_00)
                 if: actual00 != (64)
                     return: 0

@@ -47,12 +47,12 @@ UnpackLetters:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out_path_image` | `const_char_ptr` | Выходной путь PNG-изображения атласа. † |
-| `out_path_atlas_txt` | `const_char_ptr` | Выходной путь текстового файла с размещением изображений в атласе. † |
-| `atlas` | `@const_cp_image_t` | Готовое пиксельное изображение атласа для записи. † |
-| `imgs` | `@const_cp_atlas_image_t` | Записи размещения в атласе, описывающие каждое упакованное исходное изображение. † |
+| `out_path_image` | `const: @char` | Выходной путь PNG-изображения атласа. † |
+| `out_path_atlas_txt` | `const: @char` | Выходной путь текстового файла с размещением изображений в атласе. † |
+| `atlas` | `const: @cp_image_t` | Готовое пиксельное изображение атласа для записи. † |
+| `imgs` | `const: @cp_atlas_image_t` | Записи размещения в атласе, описывающие каждое упакованное исходное изображение. † |
 | `img_count` | `int` | Число записываемых записей размещения изображений. † |
-| `names` | `const_char_ptr_ptr` | Массив имён изображений, по индексам соответствующий записям размещения в атласе. † |
+| `names` | `const: @@char` | Массив имён изображений, по индексам соответствующий записям размещения в атласе. † |
 
 **Тип результата LMX:** `int`.
 
@@ -62,15 +62,15 @@ int cp_default_save_atlas ( const char * out_path_image , const char * out_path_
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`cp_default_save_atlas`](../image.lm2#L2453):**
+**Форма вызова [`cp_default_save_atlas`](../image.lm2#L2378):**
 
 ```lm2
 image\cute_png\cp_default_save_atlas(input_out_path_image input_out_path_atlas_txt input_atlas input_imgs input_img_count input_names)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1909)
+**Реализация в заголовке:** [cute_png.h:1909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1909) · [Адаптер LMX: image.lm2:2361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2361)
 
-Источник: [cute_png.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L163) · [cute_png.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L165)
+Источник: [cute_png.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-163) · [Адаптер LMX: image.lm2:2361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2361) · [cute_png.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-165) · [Адаптер LMX: image.lm2:2361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2361)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -94,15 +94,15 @@ cp_image_t cp_depallete_indexed_image ( cp_indexed_image_t * img )
 
 **Нативный результат:** `cp_image_t`.
 
-**Форма вызова [`cp_depallete_indexed_image`](../image.lm2#L2586):**
+**Форма вызова [`cp_depallete_indexed_image`](../image.lm2#L2512):**
 
 ```lm2
 image\cute_png\cp_depallete_indexed_image(input_img)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1551)
+**Реализация в заголовке:** [cute_png.h:1551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1551) · [Адаптер LMX: image.lm2:2506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2506)
 
-Источник: [cute_png.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L185) · [cute_png.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L187)
+Источник: [cute_png.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-185) · [Адаптер LMX: image.lm2:2506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2506) · [cute_png.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-187) · [Адаптер LMX: image.lm2:2506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2506)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -122,15 +122,15 @@ void cp_flip_image_horizontal ( cp_image_t * img )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cp_flip_image_horizontal`](../image.lm2#L2563):**
+**Форма вызова [`cp_flip_image_horizontal`](../image.lm2#L2489):**
 
 ```lm2
 image\cute_png\cp_flip_image_horizontal(input_img)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1359)
+**Реализация в заголовке:** [cute_png.h:1359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1359) · [Адаптер LMX: image.lm2:2485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2485)
 
-Источник: [cute_png.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L173)
+Источник: [cute_png.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-173) · [Адаптер LMX: image.lm2:2485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2485)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -150,15 +150,15 @@ void cp_free_indexed_png ( cp_indexed_image_t * img )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cp_free_indexed_png`](../image.lm2#L2594):**
+**Форма вызова [`cp_free_indexed_png`](../image.lm2#L2520):**
 
 ```lm2
 image\cute_png\cp_free_indexed_png(input_img)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1544)
+**Реализация в заголовке:** [cute_png.h:1544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1544) · [Адаптер LMX: image.lm2:2516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2516)
 
-Источник: [cute_png.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L183)
+Источник: [cute_png.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-183) · [Адаптер LMX: image.lm2:2516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2516)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -178,15 +178,15 @@ void cp_free_png ( cp_image_t * img )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cp_free_png`](../image.lm2#L2568):**
+**Форма вызова [`cp_free_png`](../image.lm2#L2494):**
 
 ```lm2
 image\cute_png\cp_free_png(input_img)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1352)
+**Реализация в заголовке:** [cute_png.h:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1352) · [Адаптер LMX: image.lm2:2485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2485)
 
-Источник: [cute_png.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L172)
+Источник: [cute_png.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-172) · [Адаптер LMX: image.lm2:2485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2485)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -213,15 +213,15 @@ int cp_inflate ( void * in , int in_bytes , void * out , int out_bytes )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`cp_inflate`](../image.lm2#L2543):**
+**Форма вызова [`cp_inflate`](../image.lm2#L2469):**
 
 ```lm2
 image\cute_png\cp_inflate(input_in input_in_bytes input_out input_out_bytes)
 ```
 
-**Реализация в заголовке:** [cute_png.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-661)
+**Реализация в заголовке:** [cute_png.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-661) · [Адаптер LMX: image.lm2:2457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2457)
 
-Источник: [cute_png.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L141) · [cute_png.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L142)
+Источник: [cute_png.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-141) · [Адаптер LMX: image.lm2:2457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2457) · [cute_png.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-142) · [Адаптер LMX: image.lm2:2457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2457)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -244,15 +244,15 @@ cp_image_t cp_load_blank ( int w , int h )
 
 **Нативный результат:** `cp_image_t`.
 
-**Форма вызова [`cp_load_blank`](../image.lm2#L2431):**
+**Форма вызова [`cp_load_blank`](../image.lm2#L2356):**
 
 ```lm2
 image\cute_png\cp_load_blank(input_w input_h)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1332)
+**Реализация в заголовке:** [cute_png.h:1332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1332) · [Адаптер LMX: image.lm2:2349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2349)
 
-Источник: [cute_png.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L171)
+Источник: [cute_png.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-171) · [Адаптер LMX: image.lm2:2349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2349)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -266,7 +266,7 @@ image\cute_png\cp_load_blank(input_w input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file_name` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `file_name` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `cp_indexed_image_t`.
 
@@ -276,15 +276,15 @@ cp_indexed_image_t cp_load_indexed_png ( const char * file_name )
 
 **Нативный результат:** `cp_indexed_image_t`.
 
-**Форма вызова [`cp_load_indexed_png`](../image.lm2#L2359):**
+**Форма вызова [`cp_load_indexed_png`](../image.lm2#L2304):**
 
 ```lm2
 image\cute_png\cp_load_indexed_png(input_file_name)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1407)
+**Реализация в заголовке:** [cute_png.h:1407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1407) · [Адаптер LMX: image.lm2:2296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2296)
 
-Источник: [cute_png.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L178) · [cute_png.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L181)
+Источник: [cute_png.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-178) · [Адаптер LMX: image.lm2:2296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2296) · [cute_png.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-181) · [Адаптер LMX: image.lm2:2296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2296)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -296,7 +296,7 @@ image\cute_png\cp_load_indexed_png(input_file_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `png_data` | `const_void_ptr` | Закодированные байты PNG для декодирования из памяти. † |
+| `png_data` | `const: @` | Закодированные байты PNG для декодирования из памяти. † |
 | `png_length` | `int` | Число доступных в памяти закодированных байтов PNG. † |
 
 **Тип результата LMX:** `cp_indexed_image_t`.
@@ -307,15 +307,15 @@ cp_indexed_image_t cp_load_indexed_png_mem ( const void * png_data , int png_len
 
 **Нативный результат:** `cp_indexed_image_t`.
 
-**Форма вызова [`cp_load_indexed_png_mem`](../image.lm2#L2488):**
+**Форма вызова [`cp_load_indexed_png_mem`](../image.lm2#L2413):**
 
 ```lm2
 image\cute_png\cp_load_indexed_png_mem(input_png_data input_png_length)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1445)
+**Реализация в заголовке:** [cute_png.h:1445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1445) · [Адаптер LMX: image.lm2:2406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2406)
 
-Источник: [cute_png.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L182)
+Источник: [cute_png.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-182) · [Адаптер LMX: image.lm2:2406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2406)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -329,7 +329,7 @@ image\cute_png\cp_load_indexed_png_mem(input_png_data input_png_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file_name` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `file_name` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `cp_image_t`.
 
@@ -339,15 +339,15 @@ cp_image_t cp_load_png ( const char * file_name )
 
 **Нативный результат:** `cp_image_t`.
 
-**Форма вызова [`cp_load_png`](../image.lm2#L2347):**
+**Форма вызова [`cp_load_png`](../image.lm2#L2292):**
 
 ```lm2
 image\cute_png\cp_load_png(input_file_name)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1341)
+**Реализация в заголовке:** [cute_png.h:1341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1341) · [Адаптер LMX: image.lm2:2285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2285)
 
-Источник: [cute_png.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L167) · [cute_png.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L169)
+Источник: [cute_png.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-167) · [Адаптер LMX: image.lm2:2285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2285) · [cute_png.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-169) · [Адаптер LMX: image.lm2:2285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2285)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -359,7 +359,7 @@ image\cute_png\cp_load_png(input_file_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `png_data` | `const_void_ptr` | Закодированные байты PNG для декодирования из памяти. † |
+| `png_data` | `const: @` | Закодированные байты PNG для декодирования из памяти. † |
 | `png_length` | `int` | Число доступных в памяти закодированных байтов PNG. † |
 
 **Тип результата LMX:** `cp_image_t`.
@@ -370,15 +370,15 @@ cp_image_t cp_load_png_mem ( const void * png_data , int png_length )
 
 **Нативный результат:** `cp_image_t`.
 
-**Форма вызова [`cp_load_png_mem`](../image.lm2#L2477):**
+**Форма вызова [`cp_load_png_mem`](../image.lm2#L2402):**
 
 ```lm2
 image\cute_png\cp_load_png_mem(input_png_data input_png_length)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1217)
+**Реализация в заголовке:** [cute_png.h:1217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1217) · [Адаптер LMX: image.lm2:2395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2395)
 
-Источник: [cute_png.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L170)
+Источник: [cute_png.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-170) · [Адаптер LMX: image.lm2:2395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2395)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -426,7 +426,7 @@ MoreSystemsCutePngAlpha:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `png_data` | `const_void_ptr` | Закодированные байты PNG для декодирования из памяти. † |
+| `png_data` | `const: @` | Закодированные байты PNG для декодирования из памяти. † |
 | `png_length` | `int` | Число доступных в памяти закодированных байтов PNG. † |
 | `w` | `@int` | Принимает ширину изображения PNG в пикселях. † |
 | `h` | `@int` | Принимает высоту изображения PNG в пикселях. † |
@@ -437,15 +437,15 @@ void cp_load_png_wh ( const void * png_data , int png_length , int * w , int * h
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cp_load_png_wh`](../image.lm2#L2504):**
+**Форма вызова [`cp_load_png_wh`](../image.lm2#L2429):**
 
 ```lm2
 image\cute_png\cp_load_png_wh(input_png_data input_png_length input_w input_h)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1380)
+**Реализация в заголовке:** [cute_png.h:1380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1380) · [Адаптер LMX: image.lm2:2418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2418)
 
-Источник: [cute_png.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L175) · [cute_png.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L176)
+Источник: [cute_png.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-175) · [Адаптер LMX: image.lm2:2418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2418) · [cute_png.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-176) · [Адаптер LMX: image.lm2:2418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2418)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -461,7 +461,7 @@ image\cute_png\cp_load_png_wh(input_png_data input_png_length input_w input_h)
 |---|---|---|
 | `atlasWidth` | `int` | Запрошенная ширина атласа в пикселях. † |
 | `atlasHeight` | `int` | Запрошенная высота атласа в пикселях. † |
-| `pngs` | `@const_cp_image_t` | Массив исходных пиксельных изображений для упаковки в атлас. † |
+| `pngs` | `const: @cp_image_t` | Массив исходных пиксельных изображений для упаковки в атлас. † |
 | `png_count` | `int` | Число исходных изображений для упаковки. † |
 | `imgs_out` | `@cp_atlas_image_t` | Целевой массив для положения и границ текстурных координат каждого изображения в атласе. † |
 
@@ -473,7 +473,7 @@ cp_image_t cp_make_atlas ( int atlasWidth , int atlasHeight , const cp_image_t *
 
 **Нативный результат:** `cp_image_t`.
 
-**Форма вызова [`cp_make_atlas`](../image.lm2#L2526):**
+**Форма вызова [`cp_make_atlas`](../image.lm2#L2452):**
 
 ```lm2
 image\cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input_png_count input_imgs_out)
@@ -488,7 +488,7 @@ image\cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input
 ReadCpMakeAtlas:
     int: atlasWidth
     int: atlasHeight
-    @image\cute_png\const_cp_image_t: pngs
+    const: @image\cute_png\cp_image_t: pngs
     int: png_count
     @image\cute_png\cp_atlas_image_t: imgs_out
     return: image\cute_png\cp_image_t
@@ -498,9 +498,9 @@ ReadCpMakeAtlas:
 
 При вызове `run` получим значение типа `cp_image_t`. Его можно передать следующему методу с таким же типом входа.
 
-**Реализация в заголовке:** [cute_png.h:1706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1706)
+**Реализация в заголовке:** [cute_png.h:1706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1706) · [Адаптер LMX: image.lm2:2434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2434)
 
-Источник: [cute_png.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L157) · [cute_png.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L161)
+Источник: [cute_png.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-157) · [Адаптер LMX: image.lm2:2434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2434) · [cute_png.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-161) · [Адаптер LMX: image.lm2:2434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2434)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -522,15 +522,15 @@ void cp_premultiply ( cp_image_t * img )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`cp_premultiply`](../image.lm2#L2575):**
+**Форма вызова [`cp_premultiply`](../image.lm2#L2501):**
 
 ```lm2
 image\cute_png\cp_premultiply(input_img)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1654)
+**Реализация в заголовке:** [cute_png.h:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1654) · [Адаптер LMX: image.lm2:2485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2485)
 
-Источник: [cute_png.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L189) · [cute_png.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L191)
+Источник: [cute_png.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-189) · [Адаптер LMX: image.lm2:2485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2485) · [cute_png.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-191) · [Адаптер LMX: image.lm2:2485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2485)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -542,8 +542,8 @@ image\cute_png\cp_premultiply(input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file_name` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `img` | `@const_cp_image_t` | Размеры изображения и память пикселей RGBA, используемые операцией. † |
+| `file_name` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `img` | `const: @cp_image_t` | Размеры изображения и память пикселей RGBA, используемые операцией. † |
 
 **Тип результата LMX:** `int`.
 
@@ -553,15 +553,15 @@ int cp_save_png ( const char * file_name , const cp_image_t * img )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`cp_save_png`](../image.lm2#L2465):**
+**Форма вызова [`cp_save_png`](../image.lm2#L2390):**
 
 ```lm2
 image\cute_png\cp_save_png(input_file_name input_img)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1058)
+**Реализация в заголовке:** [cute_png.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1058) · [Адаптер LMX: image.lm2:2383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2383)
 
-Источник: [cute_png.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L143)
+Источник: [cute_png.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-143) · [Адаптер LMX: image.lm2:2383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2383)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -575,7 +575,7 @@ image\cute_png\cp_save_png(input_file_name input_img)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `@const_cp_image_t` | Размеры изображения и память пикселей RGBA, используемые операцией. † |
+| `img` | `const: @cp_image_t` | Размеры изображения и память пикселей RGBA, используемые операцией. † |
 
 **Тип результата LMX:** `cp_saved_png_t`.
 
@@ -585,14 +585,14 @@ cp_saved_png_t cp_save_png_to_memory ( const cp_image_t * img )
 
 **Нативный результат:** `cp_saved_png_t`.
 
-**Форма вызова [`cp_save_png_to_memory`](../image.lm2#L2554):**
+**Форма вызова [`cp_save_png_to_memory`](../image.lm2#L2480):**
 
 ```lm2
 image\cute_png\cp_save_png_to_memory(input_img)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1020)
+**Реализация в заголовке:** [cute_png.h:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1020) · [Адаптер LMX: image.lm2:2474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2474)
 
-Источник: [cute_png.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L153) · [cute_png.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L155)
+Источник: [cute_png.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-153) · [Адаптер LMX: image.lm2:2474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2474) · [cute_png.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-155) · [Адаптер LMX: image.lm2:2474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2474)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: cute_png](https://github.com/RandyGaul/cute_headers)

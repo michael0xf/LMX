@@ -68,7 +68,7 @@
 <a id="liquid"></a>
 ### 3.1. liquid-dsp: наиболее широкое покрытие, но важны реальные тела
 
-[Каталог](../catalog/acoustic_liquid_dsp.lmx), [LMX-тела](../bindings/audio.lm2#L4616), target `LMX::liquid_dsp`, commit `10041f70cebbe3b97887e75bb41e48b73dda1b23`.
+[Каталог](../catalog/acoustic_liquid_dsp.lmx), [LMX-тела](../bindings/audio.lm2#L4768), target `LMX::liquid_dsp`, commit `10041f70cebbe3b97887e75bb41e48b73dda1b23`.
 
 Семейства `matrixf`, `matrix`, `matrixcf`, `matrixc` используют соответственно `float`, `double`, `float complex`, `double complex`. Матрицы — плоские row-major массивы; размеры передаются отдельно как `unsigned int`, arbitrary strides/offset API не принимает. Shape, products и byte lengths проверяются до narrowing. Исходные данные заимствуются только при доказанном layout/ABI; иначе используется управляемая упаковка.
 
@@ -102,18 +102,18 @@
 <a id="small-float"></a>
 ### 3.2. linmath и cglm: малые матрицы с layout-контрактом
 
-[linmath-каталог](../catalog/base_linmath.lmx), [тела](../bindings/math.lm2#L34179), target `LMX::linmath`; [pinned header](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h).
+[linmath-каталог](../catalog/base_linmath.lmx), [тела](../bindings/math.lm2#L33876), target `LMX::linmath`; [pinned header](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru&ref=main#line-165) ([Адаптер LMX: math.lm2:34089](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru&ref=main#line-34089)).
 
 `mat4x4` — `float`, четыре столбца `vec4`. `mat4x4_mul` использует временную матрицу, поэтому точное alias выхода со входом допустимо внутри native API. `mat4x4_transpose` прямо требует раздельных буферов. `mat4x4_mul_vec4` нельзя автоматически считать безопасным при перекрытии v/result. `mat4x4_invert` не возвращает singular status. `mat4x4_from_vec3_mul_outer` строит специальную 4×4 форму из vec3: это не общий `[*: ()]` с результатом `(m,n)`.
 
-[cglm-каталог](../catalog/extras_cglm.lmx), [тела](../bindings/math.lm2#L8980), target `LMX::cglm`; pinned [types.h](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/types.h) и [mat4.h](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4.h).
+[cglm-каталог](../catalog/extras_cglm.lmx), [тела](../bindings/math.lm2#L8999), target `LMX::cglm`; pinned [types.h](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Ftypes.h&lang=ru&ref=main#line-90) ([Адаптер LMX: math.lm2:12884](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru&ref=main#line-12884)) и [mat4.h](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru&ref=main#line-317) ([Адаптер LMX: math.lm2:12884](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru&ref=main#line-12884)).
 
 cglm предлагает float-векторы, mat2/mat3/mat4 и некоторые несquare формы. Индексация column-major; имя `mat4x3` означает четыре столбца и три строки. Inline `glm_*`, linked `glmc_*` и struct API — разные ABI-поверхности. Выравнивание выбирается actual сборкой (`mat4`: обычно 16, при AVX 32 bytes; возможен согласованный unaligned-profile). Строка `layout` не подтверждает адресное выравнивание. Для общего adapter безопасный default — отдельный выход; native in-place разрешается только по конкретной функции. Graphics `inv` без диагностического результата не закрывает общий `solve`.
 
 <a id="fixed"></a>
 ### 3.3. libfixmatrix: осмысленная fixed-point альтернатива
 
-[Каталог](../catalog/numeric_extra_libfixmatrix.lmx), [тела](../bindings/math.lm2#L33366), target `LMX::fixmatrix`; [header](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h) и [implementation](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.c).
+[Каталог](../catalog/numeric_extra_libfixmatrix.lmx), [тела](../bindings/math.lm2#L33097), target `LMX::fixmatrix`; [header](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.h&lang=ru&ref=main#line-72) ([Адаптер LMX: math.lm2:33309](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru&ref=main#line-33309)) и [implementation](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.c).
 
 Это Q16.16, положительные dimensions до build-specific `FIXMATRIX_MAX_SIZE` (**default 8**), внутри полный padded row-major блок. `rows`/`columns` — `uint8_t`; профиль должен согласовать макрос размера и ABI. Произвольный `Tensor` сначала проходит `fixedPoint` с явным rounding/range/saturation договором.
 
@@ -124,18 +124,18 @@ QR — modified Gram–Schmidt с явным `reorthogonalize`, economy при `
 <a id="dense-tensors"></a>
 ### 3.4. Mint и Utensil: dense float kernels без общего tensor-контракта LMX
 
-Mint: [каталог](../catalog/tensors_mint.lmx), [тела](../bindings/tensor.lm2#L5), `LMX::mint`, [pinned mint.h](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886b8b69b924a768e3a9705/mint.h).
+Mint: [каталог](../catalog/tensors_mint.lmx), [тела](../bindings/tensor.lm2#L5), `LMX::mint`, [pinned mint.h](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru&ref=main#line-256) ([Адаптер LMX: tensor.lm2:718](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru&ref=main#line-718)).
 
 `mt_tensor` содержит `data`, `ndim`, фиксированный shape-массив; native stride-поля нет. Для `mt_matmul` здесь принимается только rank2×rank2 с dense row-major storage и проверенными `int`-размерами/произведениями. Ветви rank1 в pinned коде не совпадают со всеми LMX vector-promotion случаями; они не используются для автоматического matvec. Default `mt_float=float`; изменение typedef/macro само по себе не доказывает корректность всех SGEMM/SIMD-путей. `mt__*` — внутренние helpers, не публичный контракт вместо `mt_matmul`. Результат владеет native data и освобождается `mt_tensor_free`; wrapper не должен освобождать таким способом заимствованный LMX buffer. Assertions и непроверенные allocation paths upstream требуют реального bridge-допуска; запись `NOT_RUN` не снимается одной конверсией типов.
 
-Utensil: [каталог](../catalog/tensors_utensil.lmx), [тела](../bindings/tensor.lm2#L1001), `LMX::utensil`, [pinned utensil.h](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143/utensil.h).
+Utensil: [каталог](../catalog/tensors_utensil.lmx), [тела](../bindings/tensor.lm2#L1005), `LMX::utensil`, [pinned utensil.h](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru&ref=main#line-1250) ([Адаптер LMX: tensor.lm2:2559](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru&ref=main#line-2559)).
 
 `float`, максимум четыре shape-оси, `int` dimensions/nelem. Публичный `ut_matmul` принимает rank2 и equal-batch rank3; результат новый, mismatch — `NULL`. Generic stride/broadcast не следует из наличия stride-массива: конкретный matmul индексирует плотные блоки. `ut_matmul_t` — `static` helper, а не обещание стабильного внешнего transpose API. Native `ut_retain`/`ut_free` и `owner` удерживают views; это отдельный lifetime от LMX ссылки. `ut_transpose` материализует результат. CPU/Metal выбор и синхронизация являются частью профиля; Текущий adapter прямо выбирает `LMX_UTENSIL_CPU_ONLY=1`; Metal этим target не предоставляется. Shared native refcount/device-state не объявляются thread-safe без проверки.
 
 <a id="cminpack"></a>
 ### 3.5. CMINPACK: альтернатива QR, а не универсальная LAPACK
 
-[Каталог](../catalog/numeric_extra_cminpack.lmx), [тела](../bindings/math.lm2#L2016), `LMX::cminpack`, commit `49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c`. Точная [C-поверхность](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/include/cminpack.h) в каталоге раскрыта как double-profile; другие macro-precision builds требуют отдельной проверки.
+[Каталог](../catalog/numeric_extra_cminpack.lmx), [тела](../bindings/math.lm2#L2006), `LMX::cminpack`, commit `49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c`. Точная [C-поверхность](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru&ref=main#line-363) ([Адаптер LMX: math.lm2:2690](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru&ref=main#line-2690)) в каталоге раскрыта как double-profile; другие macro-precision builds требуют отдельной проверки.
 
 [`qrfac`](https://github.com/devernay/cminpack/blob/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c/src/qrfac.c) поддерживает rectangular Householder QR и optional column pivoting. A хранится column-major с `lda≥m`, изменяется на компактный набор отражений и часть R; диагональ R возвращается отдельно. `ipvt` **1-based**, так что перенос в обычную нулевую `Permutation` явный и проверяемый. `m,n,lda,lipvt` — C `int`; никакого implicit `size_t*→int*`. Для явного Q вызывается `qform` с достаточной ёмкостью полного/выбранного результата; нельзя считать исходный compact A готовым Q.
 
@@ -146,7 +146,7 @@ Utensil: [каталог](../catalog/tensors_utensil.lmx), [тела](../binding
 <a id="klib"></a>
 ### 3.6. klib: узкая спектральная альтернатива
 
-[Каталог](../catalog/base_klib.lmx), [тела](../bindings/seq.lm2#L2522), `LMX::klib`; pinned [keigen.h](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/keigen.h) и [keigen.c](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/keigen.c).
+[Каталог](../catalog/base_klib.lmx), [тела](../bindings/seq.lm2#L2488), `LMX::klib`; pinned [keigen.h](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=ru&ref=main#line-22) ([Адаптер LMX: seq.lm2:3291](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru&ref=main#line-3291)) и [keigen.c](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/keigen.c).
 
 `ke_eigen_sd(n,a,v,cal_ev,eps,max_iter)` принимает dense real symmetric `double`, row-major scratch `a`, отдельный vector собственных значений `v`. При `cal_ev` eigenvectors размещаются в a по столбцам; исходная A теряется. Требуются `n>0`, checked native `int`/`n*n`, symmetry/finite policy и неперекрывающиеся outputs. `0` означает завершение, `KE_EXCESS_ITER=-1` — незавершение, которое не публикуется как полный eig. Upstream default eps/iteration нельзя молча выдавать за выбранную точность LMX. Требуемые ordering, нормировка, residual и привязка eigenvectors к values проверяются адаптером. General complex/generalized eigenproblem, Hermitian complex и Schur этим API не покрыты; пустой случай решается до C-вызова.
 

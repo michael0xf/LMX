@@ -50,8 +50,8 @@ C99Help_documents_fast_obj:
     ---
     Examples:
         usage:
-            const_char_ptr: path
-            @image\scene\fast_obj\const_fastObjCallbacks: callbacks
+            const: @char: path
+            const: @image\scene\fast_obj\fastObjCallbacks: callbacks
             @: user_data
             return: @image\scene\fast_obj\fastObjMesh
             run:
@@ -65,13 +65,13 @@ C99Help_documents_fast_obj:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Check the explicit rejection of an absent file-callback table before I/O."
         behavior:
-            const_char_ptr: path
-            @image\scene\fast_obj\const_fastObjCallbacks: callbacks
+            const: @char: path
+            const: @image\scene\fast_obj\fastObjCallbacks: callbacks
             @: user_data
             return: int
             check:
-                const_char_ptr: input00_00 path
-                @image\scene\fast_obj\const_fastObjCallbacks: input00_01 callbacks
+                const: @char: input00_00 path
+                const: @image\scene\fast_obj\fastObjCallbacks: input00_01 callbacks
                 @: input00_02 user_data
                 @image\scene\fast_obj\fastObjMesh: actual00 C99Help_documents_fast_obj\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != 0

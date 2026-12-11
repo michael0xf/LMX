@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/base_wavelib.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\transform](../bindings/math.lm2#L41295).
+Адаптеры: [math\transform](../bindings/math.lm2#L40925).
 
 Версия: `snapshot 2025-12-12`.
 Записей: **69**; кандидатов вызова: **69**; scalar prototypes: **1**.

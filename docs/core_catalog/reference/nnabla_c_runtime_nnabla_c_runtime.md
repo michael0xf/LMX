@@ -1,7 +1,7 @@
 # nnabla_c_runtime:nnabla_c_runtime — NNabla C Runtime
 
 [Исходная опись](../bindings/source/catalog/nnabla_c_runtime_nnabla_c_runtime.lmx) ·
-[LMX-тела](../bindings/ml.lm2#L2014) ·
+[LMX-тела](../bindings/ml.lm2#L2000) ·
 [Нативные объявления](../bindings/native/nnabla_c_runtime_nnabla_c_runtime.lmx) ·
 [Справка методов](../bindings/help/nnabla_c_runtime_nnabla_c_runtime.md) ·
 [Планы генерации](../bindings/source/plans/nnabla_c_runtime_nnabla_c_runtime.lmx)
@@ -125,7 +125,7 @@ LMX и сохранность прежних компонентных файло
 она не обещает изоляцию исполнения произвольной недоверенной модели.
 Операторные shapes и параметры остаются обязанностью производителя модели
 и конкретного адаптера. Договор находится в самом
-[lmx_nnabla_nnb.h](../../../third_party/lmx_c99_compact/extensions/nnabla_c_runtime/include/lmx_nnabla_nnb.h).
+[lmx_nnabla_nnb.h](../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Finclude%2Flmx_nnabla_nnb.h&lang=ru&ref=main#line-26) ([Адаптер LMX: ml.lm2:2093](../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru&ref=main#line-2093)).
 
 Прикладные обёртки могут использовать общие модели `Buffer`, `Tensor`,
 `Resource` и `Callback`. [NNablaData](../types/nnabla_models.lmx) содержит

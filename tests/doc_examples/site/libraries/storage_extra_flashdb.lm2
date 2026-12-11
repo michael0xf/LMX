@@ -1,5 +1,5 @@
 RecordChecksum:
-    const_void_ptr: bytes
+    const: @: bytes
     return: uint32_t
     run:
         uint32_t: initial 0

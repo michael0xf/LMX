@@ -12,7 +12,7 @@ Perl использует собственный regex engine для распо�
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 8517 | 12246 | 371 |
+| LMX | 8482 | 12201 | 370 |
 | Perl | <span style="color:#176233"><u>3999</u></span> | 5209 | 168 |
 
 ## LMX
@@ -21,13 +21,12 @@ Perl использует собственный regex engine для распо�
 
 ```lmx
 RxTextViewMake:
-    []char: source
+    @[]char: source
     int: profile
     return: @
     make:
         @: validated RxTextBuild\make(source := source, profile := profile)
-        @: out (@: prepare @RxTextPrepareSource\make; int: profile 0; []char: source "")
-        sys\resize(out\source, length(source))
+        @: out (@: prepare @RxTextPrepareSource\make; int: profile 0; @[]char: source 0)
         out\source := source
         out\profile := profile
         return: out
@@ -41,7 +40,7 @@ RxPrepare:
         return: prepared
 
 RxByteText:
-    []char: source
+    @[]char: source
     return: @
     byteText:
         return: RxTextViewMake\make(source := source, profile := 1)

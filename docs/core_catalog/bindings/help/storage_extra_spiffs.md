@@ -58,7 +58,7 @@ u32_t SPIFFS_buffer_bytes_for_cache ( spiffs * fs , u32_t num_pages )
 
 **Native result:** `u32_t`.
 
-**Call shape [`SPIFFS_buffer_bytes_for_cache`](../fs.lm2#L4299):**
+**Call shape [`SPIFFS_buffer_bytes_for_cache`](../fs.lm2#L4254):**
 
 ```lm2
 fs\spiffs\SPIFFS_buffer_bytes_for_cache(input_fs input_num_pages)
@@ -66,9 +66,9 @@ fs\spiffs\SPIFFS_buffer_bytes_for_cache(input_fs input_num_pages)
 
 **C implementation:** [spiffs_hydrogen.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-20)
 
-Source: [spiffs.h:811](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L811) · [spiffs.h:815](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L815) · [spiffs.h:811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h#L811)
+Source: [spiffs.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-811) · [LMX adapter: fs.lm2:4246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4246) · [spiffs.h:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-815) · [LMX adapter: fs.lm2:4246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4246) · [spiffs.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-811) · [LMX adapter: fs.lm2:4246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4246)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_buffer_bytes_for_cache](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L815)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:815 (spiffs: SPIFFS_buffer_bytes_for_cache)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-815) · [LMX adapter: fs.lm2:4246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4246)
 
 
 <a id="method-capi_cbd45b4bc8c53f12"></a>
@@ -91,7 +91,7 @@ u32_t SPIFFS_buffer_bytes_for_filedescs ( spiffs * fs , u32_t num_descs )
 
 **Native result:** `u32_t`.
 
-**Call shape [`SPIFFS_buffer_bytes_for_filedescs`](../fs.lm2#L4287):**
+**Call shape [`SPIFFS_buffer_bytes_for_filedescs`](../fs.lm2#L4242):**
 
 ```lm2
 fs\spiffs\SPIFFS_buffer_bytes_for_filedescs(input_fs input_num_descs)
@@ -99,9 +99,9 @@ fs\spiffs\SPIFFS_buffer_bytes_for_filedescs(input_fs input_num_descs)
 
 **C implementation:** [spiffs_hydrogen.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-16)
 
-Source: [spiffs.h:804](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L804) · [spiffs.h:808](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L808) · [spiffs.h:804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h#L804)
+Source: [spiffs.h:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-804) · [LMX adapter: fs.lm2:4234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4234) · [spiffs.h:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-808) · [LMX adapter: fs.lm2:4234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4234) · [spiffs.h:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-804) · [LMX adapter: fs.lm2:4234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4234)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_buffer_bytes_for_filedescs](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L808)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:808 (spiffs: SPIFFS_buffer_bytes_for_filedescs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-808) · [LMX adapter: fs.lm2:4234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4234)
 
 
 <a id="method-capi_faad740fc7c28d8f"></a>
@@ -125,7 +125,7 @@ s32_t SPIFFS_bytes_to_ix_map_entries ( spiffs * fs , u32_t bytes )
 **Result:** needed number of elements in a spiffs_page_ix array needed to
 map given amount of bytes in a file
 
-**Call shape [`SPIFFS_bytes_to_ix_map_entries`](../fs.lm2#L4260):**
+**Call shape [`SPIFFS_bytes_to_ix_map_entries`](../fs.lm2#L4215):**
 
 ```lm2
 fs\spiffs\SPIFFS_bytes_to_ix_map_entries(input_fs input_bytes)
@@ -146,9 +146,9 @@ The calculation accounts for page size and a possible offset within the first pa
 
 **C implementation:** [spiffs_hydrogen.c:1416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1416)
 
-Source: [spiffs.h:770](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L770) · [spiffs.h:779](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L779)
+Source: [spiffs.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-770) · [LMX adapter: fs.lm2:4205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4205) · [spiffs.h:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-779) · [LMX adapter: fs.lm2:4205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4205)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_bytes_to_ix_map_entries](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L779)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:779 (spiffs: SPIFFS_bytes_to_ix_map_entries)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-779) · [LMX adapter: fs.lm2:4205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4205)
 
 
 <a id="method-capi_031d6b881f475947"></a>
@@ -170,7 +170,7 @@ s32_t SPIFFS_check ( spiffs * fs )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_check`](../fs.lm2#L4325):**
+**Call shape [`SPIFFS_check`](../fs.lm2#L4280):**
 
 ```lm2
 fs\spiffs\SPIFFS_check(input_fs)
@@ -178,9 +178,9 @@ fs\spiffs\SPIFFS_check(input_fs)
 
 **C implementation:** [spiffs_hydrogen.c:1147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1147)
 
-Source: [spiffs.h:601](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L601) · [spiffs.h:605](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L605)
+Source: [spiffs.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-601) · [LMX adapter: fs.lm2:4274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4274) · [spiffs.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-605) · [LMX adapter: fs.lm2:4274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4274)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_check](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L605)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:605 (spiffs: SPIFFS_check)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-605) · [LMX adapter: fs.lm2:4274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4274)
 
 
 <a id="method-capi_cbb5602700c22c54"></a>
@@ -200,7 +200,7 @@ void SPIFFS_clearerr ( spiffs * fs )
 
 **Native result:** `void`.
 
-**Call shape [`SPIFFS_clearerr`](../fs.lm2#L4362):**
+**Call shape [`SPIFFS_clearerr`](../fs.lm2#L4317):**
 
 ```lm2
 fs\spiffs\SPIFFS_clearerr(input_fs)
@@ -208,9 +208,9 @@ fs\spiffs\SPIFFS_clearerr(input_fs)
 
 **C implementation:** [spiffs_hydrogen.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-179)
 
-Source: [spiffs.h:570](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L570) · [spiffs.h:574](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L574)
+Source: [spiffs.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-570) · [LMX adapter: fs.lm2:4312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4312) · [spiffs.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-574) · [LMX adapter: fs.lm2:4312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4312)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_clearerr](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L574)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:574 (spiffs: SPIFFS_clearerr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-574) · [LMX adapter: fs.lm2:4312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4312)
 
 
 <a id="method-capi_173f1b6ea97c8787"></a>
@@ -233,7 +233,7 @@ s32_t SPIFFS_close ( spiffs * fs , spiffs_file fh )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_close`](../fs.lm2#L4022):**
+**Call shape [`SPIFFS_close`](../fs.lm2#L3977):**
 
 ```lm2
 fs\spiffs\SPIFFS_close(input_fs input_fh)
@@ -241,9 +241,9 @@ fs\spiffs\SPIFFS_close(input_fs input_fh)
 
 **C implementation:** [spiffs_hydrogen.c:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-894)
 
-Source: [spiffs.h:531](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L531) · [spiffs.h:536](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L536)
+Source: [spiffs.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-531) · [LMX adapter: fs.lm2:3969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3969) · [spiffs.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-536) · [LMX adapter: fs.lm2:3969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3969)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_close](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L536)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:536 (spiffs: SPIFFS_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-536) · [LMX adapter: fs.lm2:3969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3969)
 
 
 <a id="method-capi_d1d0605692f34462"></a>
@@ -265,7 +265,7 @@ s32_t SPIFFS_closedir ( spiffs_DIR * d )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_closedir`](../fs.lm2#L4379):**
+**Call shape [`SPIFFS_closedir`](../fs.lm2#L4334):**
 
 ```lm2
 fs\spiffs\SPIFFS_closedir(input_d)
@@ -273,9 +273,9 @@ fs\spiffs\SPIFFS_closedir(input_d)
 
 **C implementation:** [spiffs_hydrogen.c:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1140)
 
-Source: [spiffs.h:587](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L587) · [spiffs.h:591](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L591)
+Source: [spiffs.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-587) · [LMX adapter: fs.lm2:4328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4328) · [spiffs.h:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-591) · [LMX adapter: fs.lm2:4328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4328)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_closedir](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L591)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:591 (spiffs: SPIFFS_closedir)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-591) · [LMX adapter: fs.lm2:4328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4328)
 
 
 <a id="method-capi_3b805087fd28709b"></a>
@@ -288,7 +288,7 @@ Creates a new file.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fs` | `@spiffs` | the file system struct |
-| `path` | `const_char_ptr` | the path of the new file |
+| `path` | `const: @char` | the path of the new file |
 | `mode` | `spiffs_mode` | ignored, for posix compliance |
 
 **LMX result type:** `s32_t`.
@@ -299,7 +299,7 @@ s32_t SPIFFS_creat ( spiffs * fs , const char * path , spiffs_mode mode )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_creat`](../fs.lm2#L3942):**
+**Call shape [`SPIFFS_creat`](../fs.lm2#L3897):**
 
 ```lm2
 fs\spiffs\SPIFFS_creat(input_fs input_path input_mode)
@@ -307,9 +307,9 @@ fs\spiffs\SPIFFS_creat(input_fs input_path input_mode)
 
 **C implementation:** [spiffs_hydrogen.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-184)
 
-Source: [spiffs.h:403](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L403) · [spiffs.h:409](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L409)
+Source: [spiffs.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-403) · [LMX adapter: fs.lm2:3887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3887) · [spiffs.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-409) · [LMX adapter: fs.lm2:3887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3887)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_creat](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L409)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:409 (spiffs: SPIFFS_creat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-409) · [LMX adapter: fs.lm2:3887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3887)
 
 
 <a id="method-capi_cb9acf17835425ae"></a>
@@ -332,7 +332,7 @@ s32_t SPIFFS_eof ( spiffs * fs , spiffs_file fh )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_eof`](../fs.lm2#L4029):**
+**Call shape [`SPIFFS_eof`](../fs.lm2#L3984):**
 
 ```lm2
 fs\spiffs\SPIFFS_eof(input_fs input_fh)
@@ -340,9 +340,9 @@ fs\spiffs\SPIFFS_eof(input_fs input_fh)
 
 **C implementation:** [spiffs_hydrogen.c:1238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1238)
 
-Source: [spiffs.h:686](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L686) · [spiffs.h:691](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L691)
+Source: [spiffs.h:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-686) · [LMX adapter: fs.lm2:3969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3969) · [spiffs.h:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-691) · [LMX adapter: fs.lm2:3969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3969)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_eof](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L691)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:691 (spiffs: SPIFFS_eof)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-691) · [LMX adapter: fs.lm2:3969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3969)
 
 
 <a id="method-capi_064dc8b54420982e"></a>
@@ -364,7 +364,7 @@ s32_t SPIFFS_errno ( spiffs * fs )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_errno`](../fs.lm2#L4331):**
+**Call shape [`SPIFFS_errno`](../fs.lm2#L4286):**
 
 ```lm2
 fs\spiffs\SPIFFS_errno(input_fs)
@@ -372,9 +372,9 @@ fs\spiffs\SPIFFS_errno(input_fs)
 
 **C implementation:** [spiffs_hydrogen.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-175)
 
-Source: [spiffs.h:564](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L564) · [spiffs.h:568](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L568)
+Source: [spiffs.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-564) · [LMX adapter: fs.lm2:4274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4274) · [spiffs.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-568) · [LMX adapter: fs.lm2:4274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4274)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_errno](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L568)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:568 (spiffs: SPIFFS_errno)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-568) · [LMX adapter: fs.lm2:4274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4274)
 
 
 <a id="method-capi_cbcbaa717885764c"></a>
@@ -397,7 +397,7 @@ s32_t SPIFFS_fflush ( spiffs * fs , spiffs_file fh )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_fflush`](../fs.lm2#L4036):**
+**Call shape [`SPIFFS_fflush`](../fs.lm2#L3991):**
 
 ```lm2
 fs\spiffs\SPIFFS_fflush(input_fs input_fh)
@@ -405,9 +405,9 @@ fs\spiffs\SPIFFS_fflush(input_fs input_fh)
 
 **C implementation:** [spiffs_hydrogen.c:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-877)
 
-Source: [spiffs.h:524](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L524) · [spiffs.h:529](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L529)
+Source: [spiffs.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-524) · [LMX adapter: fs.lm2:3969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3969) · [spiffs.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-529) · [LMX adapter: fs.lm2:3969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3969)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_fflush](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L529)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:529 (spiffs: SPIFFS_fflush)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-529) · [LMX adapter: fs.lm2:3969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3969)
 
 
 <a id="method-capi_dca7746b18558b3d"></a>
@@ -429,7 +429,7 @@ s32_t SPIFFS_format ( spiffs * fs )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_format`](../fs.lm2#L4337):**
+**Call shape [`SPIFFS_format`](../fs.lm2#L4292):**
 
 ```lm2
 fs\spiffs\SPIFFS_format(input_fs)
@@ -449,9 +449,9 @@ SPIFFS_unmount first.
 
 **C implementation:** [spiffs_hydrogen.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-30)
 
-Source: [spiffs.h:621](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L621) · [spiffs.h:634](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L634)
+Source: [spiffs.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-621) · [LMX adapter: fs.lm2:4274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4274) · [spiffs.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-634) · [LMX adapter: fs.lm2:4274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4274)
 
-**Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_format](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L634)
+**Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:634 (spiffs: SPIFFS_format)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-634) · [LMX adapter: fs.lm2:4274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4274)
 
 
 <a id="method-capi_b0f084af325fcfbc"></a>
@@ -474,7 +474,7 @@ s32_t SPIFFS_fremove ( spiffs * fs , spiffs_file fh )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_fremove`](../fs.lm2#L4043):**
+**Call shape [`SPIFFS_fremove`](../fs.lm2#L3998):**
 
 ```lm2
 fs\spiffs\SPIFFS_fremove(input_fs input_fh)
@@ -482,9 +482,9 @@ fs\spiffs\SPIFFS_fremove(input_fs input_fh)
 
 **C implementation:** [spiffs_hydrogen.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-694)
 
-Source: [spiffs.h:492](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L492) · [spiffs.h:497](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L497)
+Source: [spiffs.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-492) · [LMX adapter: fs.lm2:3969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3969) · [spiffs.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-497) · [LMX adapter: fs.lm2:3969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3969)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_fremove](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L497)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:497 (spiffs: SPIFFS_fremove)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-497) · [LMX adapter: fs.lm2:3969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3969)
 
 
 <a id="method-capi_5234e69ce0b9efd2"></a>
@@ -508,7 +508,7 @@ s32_t SPIFFS_fstat ( spiffs * fs , spiffs_file fh , spiffs_stat * s )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_fstat`](../fs.lm2#L4159):**
+**Call shape [`SPIFFS_fstat`](../fs.lm2#L4114):**
 
 ```lm2
 fs\spiffs\SPIFFS_fstat(input_fs input_fh input_s)
@@ -516,9 +516,9 @@ fs\spiffs\SPIFFS_fstat(input_fs input_fh input_s)
 
 **C implementation:** [spiffs_hydrogen.c:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-817)
 
-Source: [spiffs.h:516](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L516) · [spiffs.h:522](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L522)
+Source: [spiffs.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-516) · [LMX adapter: fs.lm2:4104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4104) · [spiffs.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-522) · [LMX adapter: fs.lm2:4104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4104)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_fstat](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L522)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:522 (spiffs: SPIFFS_fstat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-522) · [LMX adapter: fs.lm2:4104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4104)
 
 
 <a id="method-capi_00062190d14f2844"></a>
@@ -542,7 +542,7 @@ s32_t SPIFFS_ftruncate ( spiffs * fs , spiffs_file fh , u32_t new_size )
 
 **Result:** 0 on success, error code otherwise
 
-**Call shape [`SPIFFS_ftruncate`](../fs.lm2#L4195):**
+**Call shape [`SPIFFS_ftruncate`](../fs.lm2#L4150):**
 
 ```lm2
 fs\spiffs\SPIFFS_ftruncate(input_fs input_fh input_new_size)
@@ -550,9 +550,9 @@ fs\spiffs\SPIFFS_ftruncate(input_fs input_fh input_new_size)
 
 **C implementation:** [spiffs_hydrogen.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-729)
 
-Source: [spiffs.h:499](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L499) · [spiffs.h:506](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L506)
+Source: [spiffs.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-499) · [LMX adapter: fs.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4139) · [spiffs.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-506) · [LMX adapter: fs.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4139)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_ftruncate](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L506)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:506 (spiffs: SPIFFS_ftruncate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-506) · [LMX adapter: fs.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4139)
 
 
 <a id="method-capi_460b0907e5239997"></a>
@@ -566,7 +566,7 @@ Updates file's metadata
 |---|---|---|
 | `fs` | `@spiffs` | the file system struct |
 | `fh` | `spiffs_file` | file handle of the file |
-| `meta` | `const_void_ptr` | new metadata. must be SPIFFS_OBJ_META_LEN bytes long. |
+| `meta` | `const: @` | new metadata. must be SPIFFS_OBJ_META_LEN bytes long. |
 
 **LMX result type:** `s32_t`.
 
@@ -576,7 +576,7 @@ s32_t SPIFFS_fupdate_meta ( spiffs * fs , spiffs_file fh , const void * meta )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_fupdate_meta`](../fs.lm2#L4091):**
+**Call shape [`SPIFFS_fupdate_meta`](../fs.lm2#L4046):**
 
 ```lm2
 fs\spiffs\SPIFFS_fupdate_meta(input_fs input_fh input_meta)
@@ -584,9 +584,9 @@ fs\spiffs\SPIFFS_fupdate_meta(input_fs input_fh input_meta)
 
 **C implementation:** [spiffs_hydrogen.c:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1011)
 
-Source: [spiffs.h:555](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L555) · [spiffs.h:561](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L561)
+Source: [spiffs.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-555) · [LMX adapter: fs.lm2:4036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4036) · [spiffs.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-561) · [LMX adapter: fs.lm2:4036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4036)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_fupdate_meta](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L561)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:561 (spiffs: SPIFFS_fupdate_meta)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-561) · [LMX adapter: fs.lm2:4036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4036)
 
 
 <a id="method-capi_0174057ca7a93fa8"></a>
@@ -609,7 +609,7 @@ s32_t SPIFFS_gc ( spiffs * fs , u32_t size )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_gc`](../fs.lm2#L4314):**
+**Call shape [`SPIFFS_gc`](../fs.lm2#L4269):**
 
 ```lm2
 fs\spiffs\SPIFFS_gc(input_fs input_size)
@@ -628,9 +628,9 @@ Use with care.
 
 **C implementation:** [spiffs_hydrogen.c:1219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1219)
 
-Source: [spiffs.h:667](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L667) · [spiffs.h:684](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L684)
+Source: [spiffs.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-667) · [LMX adapter: fs.lm2:4258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4258) · [spiffs.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-684) · [LMX adapter: fs.lm2:4258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4258)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_gc](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L684)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:684 (spiffs: SPIFFS_gc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-684) · [LMX adapter: fs.lm2:4258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4258)
 
 
 <a id="method-capi_5c1f460d045df2e3"></a>
@@ -653,7 +653,7 @@ s32_t SPIFFS_gc_quick ( spiffs * fs , u16_t max_free_pages )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_gc_quick`](../fs.lm2#L4245):**
+**Call shape [`SPIFFS_gc_quick`](../fs.lm2#L4200):**
 
 ```lm2
 fs\spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
@@ -679,9 +679,9 @@ or other error.
 
 **C implementation:** [spiffs_hydrogen.c:1199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1199)
 
-Source: [spiffs.h:642](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L642) · [spiffs.h:665](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L665)
+Source: [spiffs.h:642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-642) · [LMX adapter: fs.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4190) · [spiffs.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-665) · [LMX adapter: fs.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4190)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_gc_quick](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L665)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:665 (spiffs: SPIFFS_gc_quick)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-665) · [LMX adapter: fs.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4190)
 
 
 <a id="method-capi_2736da3112d6b159"></a>
@@ -705,7 +705,7 @@ s32_t SPIFFS_info ( spiffs * fs , u32_t * total , u32_t * used )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_info`](../fs.lm2#L4009):**
+**Call shape [`SPIFFS_info`](../fs.lm2#L3964):**
 
 ```lm2
 fs\spiffs\SPIFFS_info(input_fs input_total input_used)
@@ -713,9 +713,9 @@ fs\spiffs\SPIFFS_info(input_fs input_total input_used)
 
 **C implementation:** [spiffs_hydrogen.c:1174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1174)
 
-Source: [spiffs.h:607](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L607) · [spiffs.h:619](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L619)
+Source: [spiffs.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-607) · [LMX adapter: fs.lm2:3951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3951) · [spiffs.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-619) · [LMX adapter: fs.lm2:3951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3951)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_info](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L619)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:619 (spiffs: SPIFFS_info)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-619) · [LMX adapter: fs.lm2:3951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3951)
 
 
 <a id="method-capi_e299f66c1cbf6e30"></a>
@@ -742,7 +742,7 @@ s32_t SPIFFS_ix_map ( spiffs * fs , spiffs_file fh , spiffs_ix_map * map , u32_t
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_ix_map`](../fs.lm2#L4144):**
+**Call shape [`SPIFFS_ix_map`](../fs.lm2#L4099):**
 
 ```lm2
 fs\spiffs\SPIFFS_ix_map(input_fs input_fh input_map input_offset input_len input_map_buf)
@@ -763,9 +763,9 @@ Modifying it from outside will corrupt any future readings using this file descr
 
 **C implementation:** [spiffs_hydrogen.c:1296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1296)
 
-Source: [spiffs.h:718](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L718) · [spiffs.h:745](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L745)
+Source: [spiffs.h:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-718) · [LMX adapter: fs.lm2:4079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4079) · [spiffs.h:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-745) · [LMX adapter: fs.lm2:4079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4079)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_ix_map](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L745)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:745 (spiffs: SPIFFS_ix_map)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-745) · [LMX adapter: fs.lm2:4079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4079)
 
 
 <a id="method-capi_fd36db41e0b707f7"></a>
@@ -789,7 +789,7 @@ s32_t SPIFFS_ix_map_entries_to_bytes ( spiffs * fs , u32_t map_page_ix_entries )
 **Result:** amount of file data in bytes that can be mapped given a map
 buffer having given amount of spiffs_page_ix entries
 
-**Call shape [`SPIFFS_ix_map_entries_to_bytes`](../fs.lm2#L4275):**
+**Call shape [`SPIFFS_ix_map_entries_to_bytes`](../fs.lm2#L4230):**
 
 ```lm2
 fs\spiffs\SPIFFS_ix_map_entries_to_bytes(input_fs input_map_page_ix_entries)
@@ -797,9 +797,9 @@ fs\spiffs\SPIFFS_ix_map_entries_to_bytes(input_fs input_map_page_ix_entries)
 
 **C implementation:** [spiffs_hydrogen.c:1422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1422)
 
-Source: [spiffs.h:781](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L781) · [spiffs.h:790](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L790)
+Source: [spiffs.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-781) · [LMX adapter: fs.lm2:4219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4219) · [spiffs.h:790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-790) · [LMX adapter: fs.lm2:4219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4219)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_ix_map_entries_to_bytes](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L790)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:790 (spiffs: SPIFFS_ix_map_entries_to_bytes)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-790) · [LMX adapter: fs.lm2:4219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4219)
 
 
 <a id="method-capi_9164d3b0c2a61b3a"></a>
@@ -823,7 +823,7 @@ s32_t SPIFFS_ix_remap ( spiffs * fs , spiffs_file fh , u32_t offs )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_ix_remap`](../fs.lm2#L4210):**
+**Call shape [`SPIFFS_ix_remap`](../fs.lm2#L4165):**
 
 ```lm2
 fs\spiffs\SPIFFS_ix_remap(input_fs input_fh input_offs)
@@ -831,9 +831,9 @@ fs\spiffs\SPIFFS_ix_remap(input_fs input_fh input_offs)
 
 **C implementation:** [spiffs_hydrogen.c:1353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1353)
 
-Source: [spiffs.h:761](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L761) · [spiffs.h:768](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L768) · [spiffs.h:761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h#L761)
+Source: [spiffs.h:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-761) · [LMX adapter: fs.lm2:4154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4154) · [spiffs.h:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-768) · [LMX adapter: fs.lm2:4154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4154) · [spiffs.h:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-761) · [LMX adapter: fs.lm2:4154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4154)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_ix_remap](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L768)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:768 (spiffs: SPIFFS_ix_remap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-768) · [LMX adapter: fs.lm2:4154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4154)
 
 
 <a id="method-capi_0a84ba82c555a96d"></a>
@@ -856,7 +856,7 @@ s32_t SPIFFS_ix_unmap ( spiffs * fs , spiffs_file fh )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_ix_unmap`](../fs.lm2#L4053):**
+**Call shape [`SPIFFS_ix_unmap`](../fs.lm2#L4008):**
 
 ```lm2
 fs\spiffs\SPIFFS_ix_unmap(input_fs input_fh)
@@ -864,9 +864,9 @@ fs\spiffs\SPIFFS_ix_unmap(input_fs input_fh)
 
 **C implementation:** [spiffs_hydrogen.c:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1330)
 
-Source: [spiffs.h:748](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L748) · [spiffs.h:759](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L759)
+Source: [spiffs.h:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-748) · [LMX adapter: fs.lm2:3969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3969) · [spiffs.h:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-759) · [LMX adapter: fs.lm2:3969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3969)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_ix_unmap](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L759)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:759 (spiffs: SPIFFS_ix_unmap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-759) · [LMX adapter: fs.lm2:3969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3969)
 
 
 <a id="method-capi_5cc8653fdc3557d3"></a>
@@ -891,7 +891,7 @@ s32_t SPIFFS_lseek ( spiffs * fs , spiffs_file fh , s32_t offs , int whence )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_lseek`](../fs.lm2#L4179):**
+**Call shape [`SPIFFS_lseek`](../fs.lm2#L4134):**
 
 ```lm2
 fs\spiffs\SPIFFS_lseek(input_fs input_fh input_offs input_whence)
@@ -899,9 +899,9 @@ fs\spiffs\SPIFFS_lseek(input_fs input_fh input_offs input_whence)
 
 **C implementation:** [spiffs_hydrogen.c:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-599)
 
-Source: [spiffs.h:473](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L473) · [spiffs.h:483](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L483)
+Source: [spiffs.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-473) · [LMX adapter: fs.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4119) · [spiffs.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-483) · [LMX adapter: fs.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4119)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_lseek](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L483)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:483 (spiffs: SPIFFS_lseek)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-483) · [LMX adapter: fs.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4119)
 
 
 <a id="method-capi_ba9e4ef8efb9bb83"></a>
@@ -930,7 +930,7 @@ s32_t SPIFFS_mount ( spiffs * fs , spiffs_config * config , u8_t * work , u8_t *
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_mount`](../fs.lm2#L3970):**
+**Call shape [`SPIFFS_mount`](../fs.lm2#L3925):**
 
 ```lm2
 fs\spiffs\SPIFFS_mount(input_fs input_config input_work input_fd_space input_fd_space_size input_cache input_cache_size input_check_cb_f)
@@ -938,9 +938,9 @@ fs\spiffs\SPIFFS_mount(input_fs input_config input_work input_fd_space input_fd_
 
 **C implementation:** [spiffs_hydrogen.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-71)
 
-Source: [spiffs.h:376](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L376) · [spiffs.h:391](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L391)
+Source: [spiffs.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-376) · [LMX adapter: fs.lm2:3902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3902) · [spiffs.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-391) · [LMX adapter: fs.lm2:3902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3902)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_mount](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L391)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:391 (spiffs: SPIFFS_mount)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-391) · [LMX adapter: fs.lm2:3902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3902)
 
 
 <a id="method-capi_9f858b4a3277e95d"></a>
@@ -962,7 +962,7 @@ u8_t SPIFFS_mounted ( spiffs * fs )
 
 **Native result:** `u8_t`.
 
-**Call shape [`SPIFFS_mounted`](../fs.lm2#L4353):**
+**Call shape [`SPIFFS_mounted`](../fs.lm2#L4308):**
 
 ```lm2
 fs\spiffs\SPIFFS_mounted(input_fs)
@@ -970,9 +970,9 @@ fs\spiffs\SPIFFS_mounted(input_fs)
 
 **C implementation:** [spiffs_hydrogen.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-26)
 
-Source: [spiffs.h:636](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L636) · [spiffs.h:640](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L640)
+Source: [spiffs.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-636) · [LMX adapter: fs.lm2:4302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4302) · [spiffs.h:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-640) · [LMX adapter: fs.lm2:4302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4302)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_mounted](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L640)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:640 (spiffs: SPIFFS_mounted)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-640) · [LMX adapter: fs.lm2:4302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4302)
 
 
 <a id="method-capi_7828c9983e54fee1"></a>
@@ -985,7 +985,7 @@ Opens/creates a file.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fs` | `@spiffs` | the file system struct |
-| `path` | `const_char_ptr` | the path of the new file |
+| `path` | `const: @char` | the path of the new file |
 | `flags` | `spiffs_flags` | the flags for the open command, can be combinations of SPIFFS_O_APPEND, SPIFFS_O_TRUNC, SPIFFS_O_CREAT, SPIFFS_O_RDONLY, SPIFFS_O_WRONLY, SPIFFS_O_RDWR, SPIFFS_O_DIRECT, SPIFFS_O_EXCL |
 | `mode` | `spiffs_mode` | ignored, for posix compliance |
 
@@ -997,7 +997,7 @@ spiffs_file SPIFFS_open ( spiffs * fs , const char * path , spiffs_flags flags ,
 
 **Native result:** `spiffs_file`.
 
-**Call shape [`SPIFFS_open`](../fs.lm2#L3927):**
+**Call shape [`SPIFFS_open`](../fs.lm2#L3882):**
 
 ```lm2
 fs\spiffs\SPIFFS_open(input_fs input_path input_flags input_mode)
@@ -1005,9 +1005,9 @@ fs\spiffs\SPIFFS_open(input_fs input_path input_flags input_mode)
 
 **C implementation:** [spiffs_hydrogen.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-209)
 
-Source: [spiffs.h:411](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L411) · [spiffs.h:420](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L420)
+Source: [spiffs.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-411) · [LMX adapter: fs.lm2:3869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3869) · [spiffs.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-420) · [LMX adapter: fs.lm2:3869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3869)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_open](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L420)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:420 (spiffs: SPIFFS_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-420) · [LMX adapter: fs.lm2:3869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3869)
 
 
 <a id="method-capi_e73c615f884b2035"></a>
@@ -1032,7 +1032,7 @@ spiffs_file SPIFFS_open_by_dirent ( spiffs * fs , struct spiffs_dirent * e , spi
 
 **Native result:** `spiffs_file`.
 
-**Call shape [`SPIFFS_open_by_dirent`](../fs.lm2#L3991):**
+**Call shape [`SPIFFS_open_by_dirent`](../fs.lm2#L3946):**
 
 ```lm2
 fs\spiffs\SPIFFS_open_by_dirent(input_fs input_e input_flags input_mode)
@@ -1040,9 +1040,9 @@ fs\spiffs\SPIFFS_open_by_dirent(input_fs input_e input_flags input_mode)
 
 **C implementation:** [spiffs_hydrogen.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-290)
 
-Source: [spiffs.h:422](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L422) · [spiffs.h:435](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L435)
+Source: [spiffs.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-422) · [LMX adapter: fs.lm2:3930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3930) · [spiffs.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-435) · [LMX adapter: fs.lm2:3930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3930)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_open_by_dirent](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L435)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:435 (spiffs: SPIFFS_open_by_dirent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-435) · [LMX adapter: fs.lm2:3930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3930)
 
 
 <a id="method-capi_6b5a3d4c7e487728"></a>
@@ -1067,7 +1067,7 @@ spiffs_file SPIFFS_open_by_page ( spiffs * fs , spiffs_page_ix page_ix , spiffs_
 
 **Native result:** `spiffs_file`.
 
-**Call shape [`SPIFFS_open_by_page`](../fs.lm2#L4230):**
+**Call shape [`SPIFFS_open_by_page`](../fs.lm2#L4185):**
 
 ```lm2
 fs\spiffs\SPIFFS_open_by_page(input_fs input_page_ix input_flags input_mode)
@@ -1075,9 +1075,9 @@ fs\spiffs\SPIFFS_open_by_page(input_fs input_page_ix input_flags input_mode)
 
 **C implementation:** [spiffs_hydrogen.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-323)
 
-Source: [spiffs.h:437](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L437) · [spiffs.h:451](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L451)
+Source: [spiffs.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-437) · [LMX adapter: fs.lm2:4170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4170) · [spiffs.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-451) · [LMX adapter: fs.lm2:4170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4170)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_open_by_page](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L451)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:451 (spiffs: SPIFFS_open_by_page)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-451) · [LMX adapter: fs.lm2:4170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4170)
 
 
 <a id="method-capi_9455808d5c3552c4"></a>
@@ -1090,7 +1090,7 @@ Opens a directory stream corresponding to the given name. The stream is position
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fs` | `@spiffs` | the file system struct |
-| `name` | `const_char_ptr` | the name of the directory |
+| `name` | `const: @char` | the name of the directory |
 | `d` | `@spiffs_DIR` | pointer the directory stream to be populated |
 
 **LMX result type:** `@spiffs_DIR`.
@@ -1101,7 +1101,7 @@ spiffs_DIR * SPIFFS_opendir ( spiffs * fs , const char * name , spiffs_DIR * d )
 
 **Native result:** `spiffs_DIR *`.
 
-**Call shape [`SPIFFS_opendir`](../fs.lm2#L3894):**
+**Call shape [`SPIFFS_opendir`](../fs.lm2#L3849):**
 
 ```lm2
 fs\spiffs\SPIFFS_opendir(input_fs input_name input_d)
@@ -1109,9 +1109,9 @@ fs\spiffs\SPIFFS_opendir(input_fs input_name input_d)
 
 **C implementation:** [spiffs_hydrogen.c:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1045)
 
-Source: [spiffs.h:576](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L576) · [spiffs.h:585](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L585)
+Source: [spiffs.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-576) · [LMX adapter: fs.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3837) · [spiffs.h:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-585) · [LMX adapter: fs.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3837)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_opendir](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L585)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:585 (spiffs: SPIFFS_opendir)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-585) · [LMX adapter: fs.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3837)
 
 
 <a id="method-capi_d2d4d784d9a22385"></a>
@@ -1133,7 +1133,7 @@ s32_t SPIFFS_probe_fs ( spiffs_config * config )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_probe_fs`](../fs.lm2#L4391):**
+**Call shape [`SPIFFS_probe_fs`](../fs.lm2#L4346):**
 
 ```lm2
 fs\spiffs\SPIFFS_probe_fs(input_config)
@@ -1168,9 +1168,9 @@ SPIFFS_errno.
 
 **C implementation:** [spiffs_hydrogen.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-63)
 
-Source: [spiffs.h:343](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L343) · [spiffs.h:373](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L373)
+Source: [spiffs.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-343) · [LMX adapter: fs.lm2:4339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4339) · [spiffs.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-373) · [LMX adapter: fs.lm2:4339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4339)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_probe_fs](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L373)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:373 (spiffs: SPIFFS_probe_fs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-373) · [LMX adapter: fs.lm2:4339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4339)
 
 
 <a id="method-capi_5066c634cb8c45e1"></a>
@@ -1195,7 +1195,7 @@ s32_t SPIFFS_read ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )
 
 **Result:** number of bytes read, or -1 if error
 
-**Call shape [`SPIFFS_read`](../fs.lm2#L4109):**
+**Call shape [`SPIFFS_read`](../fs.lm2#L4064):**
 
 ```lm2
 fs\spiffs\SPIFFS_read(input_fs input_fh input_buf input_len)
@@ -1203,9 +1203,9 @@ fs\spiffs\SPIFFS_read(input_fs input_fh input_buf input_len)
 
 **C implementation:** [spiffs_hydrogen.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-424)
 
-Source: [spiffs.h:453](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L453) · [spiffs.h:461](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L461)
+Source: [spiffs.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-453) · [LMX adapter: fs.lm2:4051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4051) · [spiffs.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-461) · [LMX adapter: fs.lm2:4051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4051)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_read](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L461)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:461 (spiffs: SPIFFS_read)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-461) · [LMX adapter: fs.lm2:4051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4051)
 
 
 <a id="method-capi_b4ad350957b1335f"></a>
@@ -1228,7 +1228,7 @@ struct spiffs_dirent * SPIFFS_readdir ( spiffs_DIR * d , struct spiffs_dirent * 
 
 **Result:** null if error or end of stream, else given dirent is returned
 
-**Call shape [`SPIFFS_readdir`](../fs.lm2#L3834):**
+**Call shape [`SPIFFS_readdir`](../fs.lm2#L3789):**
 
 ```lm2
 fs\spiffs\SPIFFS_readdir(input_d input_e)
@@ -1236,9 +1236,9 @@ fs\spiffs\SPIFFS_readdir(input_d input_e)
 
 **C implementation:** [spiffs_hydrogen.c:1103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1103)
 
-Source: [spiffs.h:593](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L593) · [spiffs.h:599](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L599)
+Source: [spiffs.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-593) · [LMX adapter: fs.lm2:3780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3780) · [spiffs.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-599) · [LMX adapter: fs.lm2:3780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3780)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_readdir](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L599)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:599 (spiffs: SPIFFS_readdir)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-599) · [LMX adapter: fs.lm2:3780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3780)
 
 
 <a id="method-capi_d73c4f68368b6d7d"></a>
@@ -1251,7 +1251,7 @@ Removes a file by path
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fs` | `@spiffs` | the file system struct |
-| `path` | `const_char_ptr` | the path of the file to remove |
+| `path` | `const: @char` | the path of the file to remove |
 
 **LMX result type:** `s32_t`.
 
@@ -1261,7 +1261,7 @@ s32_t SPIFFS_remove ( spiffs * fs , const char * path )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_remove`](../fs.lm2#L3847):**
+**Call shape [`SPIFFS_remove`](../fs.lm2#L3802):**
 
 ```lm2
 fs\spiffs\SPIFFS_remove(input_fs input_path)
@@ -1269,9 +1269,9 @@ fs\spiffs\SPIFFS_remove(input_fs input_path)
 
 **C implementation:** [spiffs_hydrogen.c:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-651)
 
-Source: [spiffs.h:485](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L485) · [spiffs.h:490](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L490)
+Source: [spiffs.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-485) · [LMX adapter: fs.lm2:3794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3794) · [spiffs.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-490) · [LMX adapter: fs.lm2:3794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3794)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_remove](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L490)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:490 (spiffs: SPIFFS_remove)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-490) · [LMX adapter: fs.lm2:3794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3794)
 
 
 <a id="method-capi_4fdf5f03beb3949b"></a>
@@ -1284,8 +1284,8 @@ Renames a file
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fs` | `@spiffs` | the file system struct |
-| `old` | `const_char_ptr` | path of file to rename |
-| `newPath` | `const_char_ptr` | new path of file |
+| `old` | `const: @char` | path of file to rename |
+| `newPath` | `const: @char` | new path of file |
 
 **LMX result type:** `s32_t`.
 
@@ -1295,7 +1295,7 @@ s32_t SPIFFS_rename ( spiffs * fs , const char * old , const char * newPath )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_rename`](../fs.lm2#L3862):**
+**Call shape [`SPIFFS_rename`](../fs.lm2#L3817):**
 
 ```lm2
 fs\spiffs\SPIFFS_rename(input_fs input_old input_newPath)
@@ -1303,9 +1303,9 @@ fs\spiffs\SPIFFS_rename(input_fs input_old input_newPath)
 
 **C implementation:** [spiffs_hydrogen.c:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-915)
 
-Source: [spiffs.h:538](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L538) · [spiffs.h:544](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L544)
+Source: [spiffs.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-538) · [LMX adapter: fs.lm2:3807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3807) · [spiffs.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-544) · [LMX adapter: fs.lm2:3807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3807)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_rename](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L544)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:544 (spiffs: SPIFFS_rename)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-544) · [LMX adapter: fs.lm2:3807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3807)
 
 
 <a id="method-capi_f1174040a3d05cbb"></a>
@@ -1328,7 +1328,7 @@ s32_t SPIFFS_set_file_callback_func ( spiffs * fs , spiffs_file_callback cb_func
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_set_file_callback_func`](../fs.lm2#L4076):**
+**Call shape [`SPIFFS_set_file_callback_func`](../fs.lm2#L4031):**
 
 ```lm2
 fs\spiffs\SPIFFS_set_file_callback_func(input_fs input_cb_func)
@@ -1336,9 +1336,9 @@ fs\spiffs\SPIFFS_set_file_callback_func(input_fs input_cb_func)
 
 **C implementation:** [spiffs_hydrogen.c:1286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1286)
 
-Source: [spiffs.h:700](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L700) · [spiffs.h:714](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L714)
+Source: [spiffs.h:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-700) · [LMX adapter: fs.lm2:4020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4020) · [spiffs.h:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-714) · [LMX adapter: fs.lm2:4020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4020)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_set_file_callback_func](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L714)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:714 (spiffs: SPIFFS_set_file_callback_func)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-714) · [LMX adapter: fs.lm2:4020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4020)
 
 
 <a id="method-capi_3e398e7ee15d5ca2"></a>
@@ -1351,7 +1351,7 @@ Gets file status by path
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fs` | `@spiffs` | the file system struct |
-| `path` | `const_char_ptr` | the path of the file to stat |
+| `path` | `const: @char` | the path of the file to stat |
 | `s` | `@spiffs_stat` | the stat struct to populate |
 
 **LMX result type:** `s32_t`.
@@ -1362,7 +1362,7 @@ s32_t SPIFFS_stat ( spiffs * fs , const char * path , spiffs_stat * s )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_stat`](../fs.lm2#L3909):**
+**Call shape [`SPIFFS_stat`](../fs.lm2#L3864):**
 
 ```lm2
 fs\spiffs\SPIFFS_stat(input_fs input_path input_s)
@@ -1370,9 +1370,9 @@ fs\spiffs\SPIFFS_stat(input_fs input_path input_s)
 
 **C implementation:** [spiffs_hydrogen.c:795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-795)
 
-Source: [spiffs.h:508](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L508) · [spiffs.h:514](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L514)
+Source: [spiffs.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-508) · [LMX adapter: fs.lm2:3854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3854) · [spiffs.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-514) · [LMX adapter: fs.lm2:3854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3854)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_stat](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L514)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:514 (spiffs: SPIFFS_stat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-514) · [LMX adapter: fs.lm2:3854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3854)
 
 
 <a id="method-capi_fd1061728c57b3a0"></a>
@@ -1395,7 +1395,7 @@ s32_t SPIFFS_tell ( spiffs * fs , spiffs_file fh )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_tell`](../fs.lm2#L4060):**
+**Call shape [`SPIFFS_tell`](../fs.lm2#L4015):**
 
 ```lm2
 fs\spiffs\SPIFFS_tell(input_fs input_fh)
@@ -1403,9 +1403,9 @@ fs\spiffs\SPIFFS_tell(input_fs input_fh)
 
 **C implementation:** [spiffs_hydrogen.c:1262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1262)
 
-Source: [spiffs.h:693](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L693) · [spiffs.h:698](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L698)
+Source: [spiffs.h:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-693) · [LMX adapter: fs.lm2:3969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3969) · [spiffs.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-698) · [LMX adapter: fs.lm2:3969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3969)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_tell](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L698)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:698 (spiffs: SPIFFS_tell)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-698) · [LMX adapter: fs.lm2:3969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3969)
 
 
 <a id="method-capi_bc3e2686f725ce0d"></a>
@@ -1425,7 +1425,7 @@ void SPIFFS_unmount ( spiffs * fs )
 
 **Native result:** `void`.
 
-**Call shape [`SPIFFS_unmount`](../fs.lm2#L4368):**
+**Call shape [`SPIFFS_unmount`](../fs.lm2#L4323):**
 
 ```lm2
 fs\spiffs\SPIFFS_unmount(input_fs)
@@ -1433,9 +1433,9 @@ fs\spiffs\SPIFFS_unmount(input_fs)
 
 **C implementation:** [spiffs_hydrogen.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-155)
 
-Source: [spiffs.h:396](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L396) · [spiffs.h:401](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L401)
+Source: [spiffs.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-396) · [LMX adapter: fs.lm2:4312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4312) · [spiffs.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-401) · [LMX adapter: fs.lm2:4312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4312)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_unmount](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L401)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:401 (spiffs: SPIFFS_unmount)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-401) · [LMX adapter: fs.lm2:4312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4312)
 
 
 <a id="method-capi_ecabda1cb65f9601"></a>
@@ -1448,8 +1448,8 @@ Updates file's metadata
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fs` | `@spiffs` | the file system struct |
-| `name` | `const_char_ptr` | SPIFFS file name identifying the object whose user metadata is changed. † |
-| `meta` | `const_void_ptr` | new metadata. must be SPIFFS_OBJ_META_LEN bytes long. |
+| `name` | `const: @char` | SPIFFS file name identifying the object whose user metadata is changed. † |
+| `meta` | `const: @` | new metadata. must be SPIFFS_OBJ_META_LEN bytes long. |
 
 **LMX result type:** `s32_t`.
 
@@ -1459,7 +1459,7 @@ s32_t SPIFFS_update_meta ( spiffs * fs , const char * name , const void * meta )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_update_meta`](../fs.lm2#L3877):**
+**Call shape [`SPIFFS_update_meta`](../fs.lm2#L3832):**
 
 ```lm2
 fs\spiffs\SPIFFS_update_meta(input_fs input_name input_meta)
@@ -1467,9 +1467,9 @@ fs\spiffs\SPIFFS_update_meta(input_fs input_name input_meta)
 
 **C implementation:** [spiffs_hydrogen.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-971)
 
-Source: [spiffs.h:547](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L547) · [spiffs.h:553](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L553) · [spiffs.h:547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/spiffs/src/spiffs.h#L547)
+Source: [spiffs.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-547) · [LMX adapter: fs.lm2:3822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3822) · [spiffs.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-553) · [LMX adapter: fs.lm2:3822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3822) · [spiffs.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-547) · [LMX adapter: fs.lm2:3822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3822)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_update_meta](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L553)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:553 (spiffs: SPIFFS_update_meta)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-553) · [LMX adapter: fs.lm2:3822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3822)
 
 
 <a id="method-capi_9c3719bb0e0fe071"></a>
@@ -1491,7 +1491,7 @@ s32_t SPIFFS_vis ( spiffs * fs )
 
 **Native result:** `s32_t`.
 
-**Call shape [`SPIFFS_vis`](../fs.lm2#L4343):**
+**Call shape [`SPIFFS_vis`](../fs.lm2#L4298):**
 
 ```lm2
 fs\spiffs\SPIFFS_vis(input_fs)
@@ -1499,9 +1499,9 @@ fs\spiffs\SPIFFS_vis(input_fs)
 
 **C implementation:** [spiffs_hydrogen.c:1430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1430)
 
-Source: [spiffs.h:796](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L796) · [spiffs.h:800](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L800)
+Source: [spiffs.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-796) · [LMX adapter: fs.lm2:4274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4274) · [spiffs.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-800) · [LMX adapter: fs.lm2:4274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4274)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_vis](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L800)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:800 (spiffs: SPIFFS_vis)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-800) · [LMX adapter: fs.lm2:4274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4274)
 
 
 <a id="method-capi_9d3ee9e9dc17d877"></a>
@@ -1526,7 +1526,7 @@ s32_t SPIFFS_write ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )
 
 **Result:** number of bytes written, or -1 if error
 
-**Call shape [`SPIFFS_write`](../fs.lm2#L4119):**
+**Call shape [`SPIFFS_write`](../fs.lm2#L4074):**
 
 ```lm2
 fs\spiffs\SPIFFS_write(input_fs input_fh input_buf input_len)
@@ -1534,9 +1534,9 @@ fs\spiffs\SPIFFS_write(input_fs input_fh input_buf input_len)
 
 **C implementation:** [spiffs_hydrogen.c:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-458)
 
-Source: [spiffs.h:463](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L463) · [spiffs.h:471](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L471)
+Source: [spiffs.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-463) · [LMX adapter: fs.lm2:4051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4051) · [spiffs.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-471) · [LMX adapter: fs.lm2:4051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4051)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [Repository: spiffs: SPIFFS_write](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L471)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:471 (spiffs: SPIFFS_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-471) · [LMX adapter: fs.lm2:4051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4051)
 
 <a id="scenario-more_data_spiffs_remount"></a>
 **Persist a SPIFFS file in a flash model**

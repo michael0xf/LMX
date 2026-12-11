@@ -1,5 +1,5 @@
 DecodeInvalidHeader:
-    const_void_ptr: data
+    const: @: data
     @image\qoi\qoi_desc: descriptor
     return: @
     run:

@@ -1,2 +1,2 @@
-const_char_ptr: address image\lodepng\lodepng_error_text(code)
+const: @char: address image\lodepng\lodepng_error_text(code)
 int: hasAddress address != 0

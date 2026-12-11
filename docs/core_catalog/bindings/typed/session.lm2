@@ -2,9 +2,9 @@ include: "session_id.h"
 
 crypto:
     mbedtls:
-        const_mbedtls_ssl_session:
-            []char: lmxType "const_mbedtls_ssl_session"
-            []char: cType "const mbedtls_ssl_session"
+        mbedtls_ssl_session:
+            []char: lmxType "mbedtls_ssl_session"
+            []char: cType "mbedtls_ssl_session"
             []char: cRole "any"
             []char: header "mbedtls/ssl.h"
             []char: binding "native_alias"
@@ -14,8 +14,8 @@ crypto:
             []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         ---
         session_id_request:
-            @const_mbedtls_ssl_session: session
-            return: const_uchar_ptr
+            const: @mbedtls_ssl_session: session
+            return: const: @uchar
             # Usage and sources: ../help/base_mbedtls.md#method-capi_217fa96c0d098830
             session_id_bytes:
                 return: c.lmx_session_id_bytes(session)

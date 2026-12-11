@@ -1,5 +1,5 @@
 MatchesModelVersion:
     return: int
     run:
-        const_int: version ml\nnabla\nnabla_c_runtime\rt_nnb_version()
+        const: int: version ml\nnabla\nnabla_c_runtime\rt_nnb_version()
         return: version = 3

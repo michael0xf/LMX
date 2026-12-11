@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/databases_hiredis.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [db\redis](../bindings/db.lm2#L17109).
+Адаптеры: [db\redis](../bindings/db.lm2#L16778).
 
 Версия: `v1.5.1`.
 Записей: **488**; кандидатов вызова: **283**; scalar prototypes: **2**.

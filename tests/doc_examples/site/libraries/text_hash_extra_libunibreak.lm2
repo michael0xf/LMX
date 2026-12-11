@@ -1,5 +1,5 @@
 BetweenLetters:
-    const_char_ptr: language
+    const: @char: language
     return: int
     run:
         text\unicode\libunibreak\utf32_t: left 97

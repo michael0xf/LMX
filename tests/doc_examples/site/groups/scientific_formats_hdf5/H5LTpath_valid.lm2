@@ -1,6 +1,6 @@
 ReadH5LTpathValid:
     document\hdf5\hdf5\hid_t: loc_id
-    const_char_ptr: path
+    const: @char: path
     native_bool: check_object_valid
     return: document\hdf5\hdf5\H5HL_DLL_htri_t
     run:

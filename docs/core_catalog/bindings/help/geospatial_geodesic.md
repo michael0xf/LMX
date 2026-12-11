@@ -9,7 +9,7 @@ On a WGS84 model both points have latitude and longitude 0°. Supply storage for
 
 ```lm2
 SamePlace:
-    @geo\geodesic\const_struct_geod_geodesic: earth
+    const: @geo\geodesic\struct_geod_geodesic: earth
     @double: distance
     @double: azimuthA
     @double: azimuthB
@@ -50,7 +50,7 @@ Solve the direct geodesic problem.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@const_struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `g` | `const: @struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
 | `lat1` | `double` | [in] latitude of point 1 (degrees). |
 | `lon1` | `double` | [in] longitude of point 1 (degrees). |
 | `azi1` | `double` | [in] azimuth at point 1 (degrees). |
@@ -94,7 +94,7 @@ void GEOD_DLL geod_direct ( const struct geod_geodesic * g , double lat1 , doubl
 
 Supply numeric strings on standard input. The source comment lists supported formats. Example license — MIT.
 
-**Call shape [`geod_direct`](../geo.lm2#L2078):**
+**Call shape [`geod_direct`](../geo.lm2#L2096):**
 
 ```lm2
 geo\geodesic\geod_direct(input_g input_lat1 input_lon1 input_azi1 input_s12 input_plat2 input_plon2 input_pazi2)
@@ -123,9 +123,9 @@ Example, determine the point 10000 km NE of JFK:
 
 **C implementation:** [geodesic.c:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-692)
 
-Source: [geodesic.h:147](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L147) · [geodesic.h:183](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L183) · [direct.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/geodesic/tools/direct.c#L28)
+Source: [geodesic.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-147) · [LMX adapter: geo.lm2:2076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2076) · [geodesic.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-183) · [LMX adapter: geo.lm2:2076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2076) · [direct.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgeodesic%2Ftools%2Fdirect.c&lang=en#line-28)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_direct](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L183)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:183 (geodesic: geod_direct)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-183) · [LMX adapter: geo.lm2:2076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2076)
 
 
 <a id="method-capi_56093e955659ac4e"></a>
@@ -138,7 +138,7 @@ Initialize a geod_geodesicline object in terms of the direct geodesic problem.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `l` | `@struct_geod_geodesicline` | [out] a pointer to the object to be initialized. |
-| `g` | `@const_struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `g` | `const: @struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
 | `lat1` | `double` | [in] latitude of point 1 (degrees). |
 | `lon1` | `double` | [in] longitude of point 1 (degrees). |
 | `azi1` | `double` | [in] azimuth at point 1 (degrees). |
@@ -153,7 +153,7 @@ void GEOD_DLL geod_directline ( struct geod_geodesicline * l , const struct geod
 
 **Native result:** `void GEOD_DLL`.
 
-**Call shape [`geod_directline`](../geo.lm2#L2420):**
+**Call shape [`geod_directline`](../geo.lm2#L2438):**
 
 ```lm2
 geo\geodesic\geod_directline(input_l input_g input_lat1 input_lon1 input_azi1 input_s12 input_caps)
@@ -161,9 +161,9 @@ geo\geodesic\geod_directline(input_l input_g input_lat1 input_lon1 input_azi1 in
 
 **C implementation:** [geodesic.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-438)
 
-Source: [geodesic.h:354](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L354) · [geodesic.h:375](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L375)
+Source: [geodesic.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-354) · [LMX adapter: geo.lm2:2416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2416) · [geodesic.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-375) · [LMX adapter: geo.lm2:2416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2416)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_directline](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L375)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:375 (geodesic: geod_directline)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-375) · [LMX adapter: geo.lm2:2416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2416)
 
 
 <a id="method-capi_ff5d23aa23cd4fa2"></a>
@@ -175,7 +175,7 @@ The general direct geodesic problem.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@const_struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `g` | `const: @struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
 | `lat1` | `double` | [in] latitude of point 1 (degrees). |
 | `lon1` | `double` | [in] longitude of point 1 (degrees). |
 | `azi1` | `double` | [in] azimuth at point 1 (degrees). |
@@ -198,7 +198,7 @@ double GEOD_DLL geod_gendirect ( const struct geod_geodesic * g , double lat1 , 
 
 **Result:** `a12` arc length from point 1 to point 2 (degrees).
 
-**Call shape [`geod_gendirect`](../geo.lm2#L2176):**
+**Call shape [`geod_gendirect`](../geo.lm2#L2194):**
 
 ```lm2
 geo\geodesic\geod_gendirect(input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
@@ -222,9 +222,9 @@ what sense the geodesic encircles the ellipsoid.
 
 **C implementation:** [geodesic.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-668)
 
-Source: [geodesic.h:187](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L187) · [geodesic.h:225](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L225)
+Source: [geodesic.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-187) · [LMX adapter: geo.lm2:2159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2159) · [geodesic.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-225) · [LMX adapter: geo.lm2:2159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2159)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_gendirect](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L225)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:225 (geodesic: geod_gendirect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-225) · [LMX adapter: geo.lm2:2159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2159)
 
 
 <a id="method-capi_a095513452939bb2"></a>
@@ -237,7 +237,7 @@ Initialize a geod_geodesicline object in terms of the direct geodesic problem sp
 | Name | LMX type | Meaning |
 |---|---|---|
 | `l` | `@struct_geod_geodesicline` | [out] a pointer to the object to be initialized. |
-| `g` | `@const_struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `g` | `const: @struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
 | `lat1` | `double` | [in] latitude of point 1 (degrees). |
 | `lon1` | `double` | [in] longitude of point 1 (degrees). |
 | `azi1` | `double` | [in] azimuth at point 1 (degrees). |
@@ -253,7 +253,7 @@ void GEOD_DLL geod_gendirectline ( struct geod_geodesicline * l , const struct g
 
 **Native result:** `void GEOD_DLL`.
 
-**Call shape [`geod_gendirectline`](../geo.lm2#L2477):**
+**Call shape [`geod_gendirectline`](../geo.lm2#L2495):**
 
 ```lm2
 geo\geodesic\geod_gendirectline(input_l input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_caps)
@@ -261,9 +261,9 @@ geo\geodesic\geod_gendirectline(input_l input_g input_lat1 input_lon1 input_azi1
 
 **C implementation:** [geodesic.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-429)
 
-Source: [geodesic.h:381](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L381) · [geodesic.h:406](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L406)
+Source: [geodesic.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-381) · [LMX adapter: geo.lm2:2469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2469) · [geodesic.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-406) · [LMX adapter: geo.lm2:2469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2469)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_gendirectline](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L406)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:406 (geodesic: geod_gendirectline)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-406) · [LMX adapter: geo.lm2:2469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2469)
 
 
 <a id="method-capi_526003efb9fc7595"></a>
@@ -275,7 +275,7 @@ The general inverse geodesic calculation.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@const_struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `g` | `const: @struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
 | `lat1` | `double` | [in] latitude of point 1 (degrees). |
 | `lon1` | `double` | [in] longitude of point 1 (degrees). |
 | `lat2` | `double` | [in] latitude of point 2 (degrees). |
@@ -296,7 +296,7 @@ double GEOD_DLL geod_geninverse ( const struct geod_geodesic * g , double lat1 ,
 
 **Result:** `a12` arc length from point 1 to point 2 (degrees).
 
-**Call shape [`geod_geninverse`](../geo.lm2#L2136):**
+**Call shape [`geod_geninverse`](../geo.lm2#L2154):**
 
 ```lm2
 geo\geodesic\geod_geninverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2 input_pm12 input_pM12 input_pM21 input_pS12)
@@ -315,9 +315,9 @@ some quantities computed.
 
 **C implementation:** [geodesic.c:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1054)
 
-Source: [geodesic.h:276](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L276) · [geodesic.h:303](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L303)
+Source: [geodesic.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-276) · [LMX adapter: geo.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2125) · [geodesic.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-303) · [LMX adapter: geo.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2125)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_geninverse](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L303)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:303 (geodesic: geod_geninverse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-303) · [LMX adapter: geo.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2125)
 
 
 <a id="method-capi_d523970b980f6516"></a>
@@ -329,7 +329,7 @@ The general position function.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@const_struct_geod_geodesicline` | [in] a pointer to the geod_geodesicline object specifying the geodesic line. |
+| `l` | `const: @struct_geod_geodesicline` | [in] a pointer to the geod_geodesicline object specifying the geodesic line. |
 | `flags` | `uint` | [in] bitor'ed combination of ::geod_flags; `flags` & ::GEOD_ARCMODE determines the meaning of `s12_a12` and `flags` & ::GEOD_LONG_UNROLL "unrolls" `lon2`; if `flags` & ::GEOD_ARCMODE is 0, then `l` must have been initialized with `caps` \|= ::GEOD_DISTANCE_IN. |
 | `s12_a12` | `double` | [in] if `flags` & ::GEOD_ARCMODE is 0, this is the distance from point 1 to point 2 (meters); otherwise it is the arc length from point 1 to point 2 (degrees); it can be negative. |
 | `plat2` | `@double` | [out] pointer to the latitude of point 2 (degrees). |
@@ -366,7 +366,7 @@ double GEOD_DLL geod_genposition ( const struct geod_geodesicline * l , unsigned
    }
 ```
 
-**Call shape [`geod_genposition`](../geo.lm2#L2363):**
+**Call shape [`geod_genposition`](../geo.lm2#L2381):**
 
 ```lm2
 geo\geodesic\geod_genposition(input_l input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
@@ -397,9 +397,9 @@ path on a map.
 
 **C implementation:** [geodesic.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-445)
 
-Source: [geodesic.h:486](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L486) · [geodesic.h:550](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L550)
+Source: [geodesic.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-486) · [LMX adapter: geo.lm2:2344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2344) · [geodesic.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-550) · [LMX adapter: geo.lm2:2344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2344)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_genposition](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L550)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:550 (geodesic: geod_genposition)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-550) · [LMX adapter: geo.lm2:2344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2344)
 
 
 <a id="method-capi_6d51b443b7581cfe"></a>
@@ -423,7 +423,7 @@ void GEOD_DLL geod_gensetdistance ( struct geod_geodesicline * l , unsigned flag
 
 **Native result:** `void GEOD_DLL`.
 
-**Call shape [`geod_gensetdistance`](../geo.lm2#L2519):**
+**Call shape [`geod_gensetdistance`](../geo.lm2#L2537):**
 
 ```lm2
 geo\geodesic\geod_gensetdistance(input_l input_flags input_s13_a13)
@@ -431,9 +431,9 @@ geo\geodesic\geod_gensetdistance(input_l input_flags input_s13_a13)
 
 **C implementation:** [geodesic.c:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-655)
 
-Source: [geodesic.h:569](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L569) · [geodesic.h:584](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L584)
+Source: [geodesic.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-569) · [LMX adapter: geo.lm2:2523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2523) · [geodesic.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-584) · [LMX adapter: geo.lm2:2523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2523)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_gensetdistance](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L584)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:584 (geodesic: geod_gensetdistance)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-584) · [LMX adapter: geo.lm2:2523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2523)
 
 
 <a id="method-capi_aa25a8704ef3bb24"></a>
@@ -476,7 +476,7 @@ int main(void) {
 
 Supply numeric strings on standard input. The source comment lists supported formats. Example license — MIT.
 
-**Call shape [`geod_init`](../geo.lm2#L2378):**
+**Call shape [`geod_init`](../geo.lm2#L2396):**
 
 ```lm2
 geo\geodesic\geod_init(input_g input_a input_f)
@@ -484,9 +484,9 @@ geo\geodesic\geod_init(input_g input_a input_f)
 
 **C implementation:** [geodesic.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-302)
 
-Source: [geodesic.h:138](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L138) · [geodesic.h:145](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L145) · [direct.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/geodesic/tools/direct.c#L26)
+Source: [geodesic.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-138) · [LMX adapter: geo.lm2:2386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2386) · [geodesic.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-145) · [LMX adapter: geo.lm2:2386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2386) · [direct.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgeodesic%2Ftools%2Fdirect.c&lang=en#line-26)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_init](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L145)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:145 (geodesic: geod_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-145) · [LMX adapter: geo.lm2:2386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2386)
 
 
 <a id="method-capi_1ddf2392ac9cac68"></a>
@@ -498,7 +498,7 @@ Solve the inverse geodesic problem.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@const_struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `g` | `const: @struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
 | `lat1` | `double` | [in] latitude of point 1 (degrees). |
 | `lon1` | `double` | [in] longitude of point 1 (degrees). |
 | `lat2` | `double` | [in] latitude of point 2 (degrees). |
@@ -542,7 +542,7 @@ void GEOD_DLL geod_inverse ( const struct geod_geodesic * g , double lat1 , doub
 
 Supply numeric strings on standard input. The source comment lists supported formats. Example license — MIT.
 
-**Call shape [`geod_inverse`](../geo.lm2#L2102):**
+**Call shape [`geod_inverse`](../geo.lm2#L2120):**
 
 ```lm2
 geo\geodesic\geod_inverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2)
@@ -573,9 +573,9 @@ Example, determine the distance between JFK and Singapore Changi Airport:
 
 **C implementation:** [geodesic.c:1085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1085)
 
-Source: [geodesic.h:233](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L233) · [geodesic.h:271](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L271) · [inverse.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/geodesic/tools/inverse.c#L28)
+Source: [geodesic.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-233) · [LMX adapter: geo.lm2:2100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2100) · [geodesic.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-271) · [LMX adapter: geo.lm2:2100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2100) · [inverse.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgeodesic%2Ftools%2Finverse.c&lang=en#line-28)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_inverse](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L271)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:271 (geodesic: geod_inverse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-271) · [LMX adapter: geo.lm2:2100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2100)
 
 <a id="scenario-geodesic-equator-roundtrip"></a>
 **An equatorial distance and its reverse calculation**
@@ -622,7 +622,7 @@ Initialize a geod_geodesicline object in terms of the inverse geodesic problem.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `l` | `@struct_geod_geodesicline` | [out] a pointer to the object to be initialized. |
-| `g` | `@const_struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `g` | `const: @struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
 | `lat1` | `double` | [in] latitude of point 1 (degrees). |
 | `lon1` | `double` | [in] longitude of point 1 (degrees). |
 | `lat2` | `double` | [in] latitude of point 2 (degrees). |
@@ -637,7 +637,7 @@ void GEOD_DLL geod_inverseline ( struct geod_geodesicline * l , const struct geo
 
 **Native result:** `void GEOD_DLL`.
 
-**Call shape [`geod_inverseline`](../geo.lm2#L2446):**
+**Call shape [`geod_inverseline`](../geo.lm2#L2464):**
 
 ```lm2
 geo\geodesic\geod_inverseline(input_l input_g input_lat1 input_lon1 input_lat2 input_lon2 input_caps)
@@ -645,9 +645,9 @@ geo\geodesic\geod_inverseline(input_l input_g input_lat1 input_lon1 input_lat2 i
 
 **C implementation:** [geodesic.c:1068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1068)
 
-Source: [geodesic.h:412](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L412) · [geodesic.h:432](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L432)
+Source: [geodesic.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-412) · [LMX adapter: geo.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2442) · [geodesic.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-432) · [LMX adapter: geo.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2442)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_inverseline](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L432)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:432 (geodesic: geod_inverseline)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-432) · [LMX adapter: geo.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2442)
 
 
 <a id="method-capi_7596259e58406e18"></a>
@@ -660,7 +660,7 @@ Initialize a geod_geodesicline object.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `l` | `@struct_geod_geodesicline` | [out] a pointer to the object to be initialized. |
-| `g` | `@const_struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `g` | `const: @struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
 | `lat1` | `double` | [in] latitude of point 1 (degrees). |
 | `lon1` | `double` | [in] longitude of point 1 (degrees). |
 | `azi1` | `double` | [in] azimuth at point 1 (degrees). |
@@ -674,7 +674,7 @@ void GEOD_DLL geod_lineinit ( struct geod_geodesicline * l , const struct geod_g
 
 **Native result:** `void GEOD_DLL`.
 
-**Call shape [`geod_lineinit`](../geo.lm2#L2500):**
+**Call shape [`geod_lineinit`](../geo.lm2#L2518):**
 
 ```lm2
 geo\geodesic\geod_lineinit(input_l input_g input_lat1 input_lon1 input_azi1 input_caps)
@@ -713,9 +713,9 @@ NaN).
 
 **C implementation:** [geodesic.c:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-419)
 
-Source: [geodesic.h:310](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L310) · [geodesic.h:349](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L349)
+Source: [geodesic.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-310) · [LMX adapter: geo.lm2:2500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2500) · [geodesic.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-349) · [LMX adapter: geo.lm2:2500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2500)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_lineinit](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L349)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:349 (geodesic: geod_lineinit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-349) · [LMX adapter: geo.lm2:2500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2500)
 
 
 <a id="method-capi_27244952222eeab7"></a>
@@ -727,7 +727,7 @@ Add an edge to the polygon or polyline.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@const_struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `g` | `const: @struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
 | `p` | `@struct_geod_polygon` | [in,out] a pointer to the geod_polygon object specifying the polygon. |
 | `azi` | `double` | [in] azimuth at current point (degrees). |
 | `s` | `double` | [in] distance from current point to next point (meters). |
@@ -740,7 +740,7 @@ void GEOD_DLL geod_polygon_addedge ( const struct geod_geodesic * g , struct geo
 
 **Native result:** `void GEOD_DLL`.
 
-**Call shape [`geod_polygon_addedge`](../geo.lm2#L2284):**
+**Call shape [`geod_polygon_addedge`](../geo.lm2#L2302):**
 
 ```lm2
 geo\geodesic\geod_polygon_addedge(input_g input_p input_azi input_s)
@@ -760,9 +760,9 @@ new vertex.
 
 **C implementation:** [geodesic.c:1847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1847)
 
-Source: [geodesic.h:637](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L637) · [geodesic.h:653](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L653)
+Source: [geodesic.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-637) · [LMX adapter: geo.lm2:2290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2290) · [geodesic.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-653) · [LMX adapter: geo.lm2:2290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2290)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_polygon_addedge](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L653)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:653 (geodesic: geod_polygon_addedge)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-653) · [LMX adapter: geo.lm2:2290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2290)
 
 
 <a id="method-capi_80429e3911b491b0"></a>
@@ -774,7 +774,7 @@ Add a point to the polygon or polyline.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@const_struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `g` | `const: @struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
 | `p` | `@struct_geod_polygon` | [in,out] a pointer to the geod_polygon object specifying the polygon. |
 | `lat` | `double` | [in] the latitude of the point (degrees). |
 | `lon` | `double` | [in] the longitude of the point (degrees). |
@@ -804,7 +804,7 @@ void GEOD_DLL geod_polygon_addpoint ( const struct geod_geodesic * g , struct ge
 
 Supply numeric strings on standard input. The source comment lists supported formats. Example license — MIT.
 
-**Call shape [`geod_polygon_addpoint`](../geo.lm2#L2300):**
+**Call shape [`geod_polygon_addpoint`](../geo.lm2#L2318):**
 
 ```lm2
 geo\geodesic\geod_polygon_addpoint(input_g input_p input_lat input_lon)
@@ -826,9 +826,9 @@ geod_polygon_compute().
 
 **C implementation:** [geodesic.c:1826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1826)
 
-Source: [geodesic.h:615](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L615) · [geodesic.h:633](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L633) · [planimeter.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/geodesic/tools/planimeter.c#L33)
+Source: [geodesic.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-615) · [LMX adapter: geo.lm2:2306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2306) · [geodesic.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-633) · [LMX adapter: geo.lm2:2306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2306) · [planimeter.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgeodesic%2Ftools%2Fplanimeter.c&lang=en#line-33)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_polygon_addpoint](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L633)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:633 (geodesic: geod_polygon_addpoint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-633) · [LMX adapter: geo.lm2:2306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2306)
 
 
 <a id="method-capi_d7459d3e8916986e"></a>
@@ -850,7 +850,7 @@ void GEOD_DLL geod_polygon_clear ( struct geod_polygon * p )
 
 **Native result:** `void GEOD_DLL`.
 
-**Call shape [`geod_polygon_clear`](../geo.lm2#L2551):**
+**Call shape [`geod_polygon_clear`](../geo.lm2#L2569):**
 
 ```lm2
 geo\geodesic\geod_polygon_clear(input_p)
@@ -858,9 +858,9 @@ geo\geodesic\geod_polygon_clear(input_p)
 
 **C implementation:** [geodesic.c:1819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1819)
 
-Source: [geodesic.h:608](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L608) · [geodesic.h:613](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L613)
+Source: [geodesic.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-608) · [LMX adapter: geo.lm2:2562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2562) · [geodesic.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-613) · [LMX adapter: geo.lm2:2562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2562)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_polygon_clear](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L613)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:613 (geodesic: geod_polygon_clear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-613) · [LMX adapter: geo.lm2:2562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2562)
 
 
 <a id="method-capi_3b3aaeb3065dffda"></a>
@@ -872,8 +872,8 @@ Return the results for a polygon.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@const_struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
-| `p` | `@const_struct_geod_polygon` | [in] a pointer to the geod_polygon object specifying the polygon. |
+| `g` | `const: @struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `p` | `const: @struct_geod_polygon` | [in] a pointer to the geod_polygon object specifying the polygon. |
 | `reverse` | `int` | [in] if non-zero then clockwise (instead of counter-clockwise) traversal counts as a positive area. |
 | `sign` | `int` | [in] if non-zero then return a signed result for the area if the polygon is traversed in the "wrong" direction instead of returning the area for the rest of the earth. |
 | `pA` | `@double` | [out] pointer to the area of the polygon (meters<sup>2</sup>); only set if `polyline` is non-zero in the call to geod_polygon_init(). |
@@ -927,7 +927,7 @@ There's no need to "close" the polygon by repeating the first vertex.  Set
 
 Supply numeric strings on standard input. The source comment lists supported formats. Example license — MIT.
 
-**Call shape [`geod_polygon_compute`](../geo.lm2#L2267):**
+**Call shape [`geod_polygon_compute`](../geo.lm2#L2285):**
 
 ```lm2
 geo\geodesic\geod_polygon_compute(input_g input_p input_reverse input_sign input_pA input_pP)
@@ -949,9 +949,9 @@ vertices (0°N,0°E), (0°N,90°E), (90°N,0°E).
 
 **C implementation:** [geodesic.c:1868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1868)
 
-Source: [geodesic.h:657](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L657) · [geodesic.h:702](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L702) · [planimeter.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/geodesic/tools/planimeter.c#L34)
+Source: [geodesic.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-657) · [LMX adapter: geo.lm2:2261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2261) · [geodesic.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-702) · [LMX adapter: geo.lm2:2261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2261) · [planimeter.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgeodesic%2Ftools%2Fplanimeter.c&lang=en#line-34)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_polygon_compute](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L702)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:702 (geodesic: geod_polygon_compute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-702) · [LMX adapter: geo.lm2:2261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2261)
 
 <a id="scenario-geodesic-spherical-triangle"></a>
 **The area of a spherical triangle**
@@ -1030,7 +1030,7 @@ void GEOD_DLL geod_polygon_init ( struct geod_polygon * p , int polylinep )
 
 Supply numeric strings on standard input. The source comment lists supported formats. Example license — MIT.
 
-**Call shape [`geod_polygon_init`](../geo.lm2#L2539):**
+**Call shape [`geod_polygon_init`](../geo.lm2#L2557):**
 
 ```lm2
 geo\geodesic\geod_polygon_init(input_p input_polylinep)
@@ -1038,9 +1038,9 @@ geo\geodesic\geod_polygon_init(input_p input_polylinep)
 
 **C implementation:** [geodesic.c:1814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1814)
 
-Source: [geodesic.h:587](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L587) · [geodesic.h:606](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L606) · [planimeter.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/geodesic/tools/planimeter.c#L30)
+Source: [geodesic.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-587) · [LMX adapter: geo.lm2:2542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2542) · [geodesic.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-606) · [LMX adapter: geo.lm2:2542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2542) · [planimeter.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgeodesic%2Ftools%2Fplanimeter.c&lang=en#line-30)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_polygon_init](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L606)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:606 (geodesic: geod_polygon_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-606) · [LMX adapter: geo.lm2:2542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2542)
 
 
 <a id="method-capi_9f42006a5ac78ac8"></a>
@@ -1052,8 +1052,8 @@ Return the results assuming a tentative final test point is added via an azimuth
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@const_struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
-| `p` | `@const_struct_geod_polygon` | [in] a pointer to the geod_polygon object specifying the polygon. |
+| `g` | `const: @struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `p` | `const: @struct_geod_polygon` | [in] a pointer to the geod_polygon object specifying the polygon. |
 | `azi` | `double` | [in] azimuth at current point (degrees). |
 | `s` | `double` | [in] distance from current point to final test point (meters). |
 | `reverse` | `int` | [in] if non-zero then clockwise (instead of counter-clockwise) traversal counts as a positive area. |
@@ -1070,7 +1070,7 @@ unsigned GEOD_DLL geod_polygon_testedge ( const struct geod_geodesic * g , const
 **Result:** the number of points.
 ********************************************************************
 
-**Call shape [`geod_polygon_testedge`](../geo.lm2#L2207):**
+**Call shape [`geod_polygon_testedge`](../geo.lm2#L2225):**
 
 ```lm2
 geo\geodesic\geod_polygon_testedge(input_g input_p input_azi input_s input_reverse input_sign input_pA input_pP)
@@ -1078,9 +1078,9 @@ geo\geodesic\geod_polygon_testedge(input_g input_p input_azi input_s input_rever
 
 **C implementation:** [geodesic.c:1932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1932)
 
-Source: [geodesic.h:739](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L739) · [geodesic.h:764](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L764)
+Source: [geodesic.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-739) · [LMX adapter: geo.lm2:2199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2199) · [geodesic.h:764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-764) · [LMX adapter: geo.lm2:2199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2199)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_polygon_testedge](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L764)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:764 (geodesic: geod_polygon_testedge)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-764) · [LMX adapter: geo.lm2:2199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2199)
 
 
 <a id="method-capi_b1ad9400e99ac427"></a>
@@ -1092,8 +1092,8 @@ Return the results assuming a tentative final test point is added; however, the 
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@const_struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
-| `p` | `@const_struct_geod_polygon` | [in] a pointer to the geod_polygon object specifying the polygon. |
+| `g` | `const: @struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `p` | `const: @struct_geod_polygon` | [in] a pointer to the geod_polygon object specifying the polygon. |
 | `lat` | `double` | [in] the latitude of the test point (degrees). |
 | `lon` | `double` | [in] the longitude of the test point (degrees). |
 | `reverse` | `int` | [in] if non-zero then clockwise (instead of counter-clockwise) traversal counts as a positive area. |
@@ -1109,7 +1109,7 @@ unsigned GEOD_DLL geod_polygon_testpoint ( const struct geod_geodesic * g , cons
 
 **Result:** the number of points.
 
-**Call shape [`geod_polygon_testpoint`](../geo.lm2#L2238):**
+**Call shape [`geod_polygon_testpoint`](../geo.lm2#L2256):**
 
 ```lm2
 geo\geodesic\geod_polygon_testpoint(input_g input_p input_lat input_lon input_reverse input_sign input_pA input_pP)
@@ -1125,9 +1125,9 @@ lat should be in the range [−90°, 90°].
 
 **C implementation:** [geodesic.c:1893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1893)
 
-Source: [geodesic.h:707](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L707) · [geodesic.h:733](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L733)
+Source: [geodesic.h:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-707) · [LMX adapter: geo.lm2:2229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2229) · [geodesic.h:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-733) · [LMX adapter: geo.lm2:2229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2229)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_polygon_testpoint](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L733)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:733 (geodesic: geod_polygon_testpoint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-733) · [LMX adapter: geo.lm2:2229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2229)
 
 
 <a id="method-capi_5d48fa951877e053"></a>
@@ -1139,9 +1139,9 @@ A simple interface for computing the area of a geodesic polygon.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@const_struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
-| `lats` | `double_array_parameter` | [in] an array of latitudes of the polygon vertices (degrees). |
-| `lons` | `double_array_parameter` | [in] an array of longitudes of the polygon vertices (degrees). |
+| `g` | `const: @struct_geod_geodesic` | [in] a pointer to the geod_geodesic object specifying the ellipsoid. |
+| `lats` | `@[]double` | [in] an array of latitudes of the polygon vertices (degrees). |
+| `lons` | `@[]double` | [in] an array of longitudes of the polygon vertices (degrees). |
 | `n` | `int` | [in] the number of vertices. |
 | `pA` | `@double` | [out] pointer to the area of the polygon (meters<sup>2</sup>). |
 | `pP` | `@double` | [out] pointer to the perimeter of the polygon (meters). |
@@ -1169,7 +1169,7 @@ void GEOD_DLL geod_polygonarea ( const struct geod_geodesic * g , double lats [ 
    printf("%.0f %.2f\n", A, P);
 ```
 
-**Call shape [`geod_polygonarea`](../geo.lm2#L2053):**
+**Call shape [`geod_polygonarea`](../geo.lm2#L2071):**
 
 ```lm2
 geo\geodesic\geod_polygonarea(input_g input_lats input_lons input_n input_pA input_pP)
@@ -1193,9 +1193,9 @@ Example, compute the area of Antarctica:
 
 **C implementation:** [geodesic.c:1974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1974)
 
-Source: [geodesic.h:770](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L770) · [geodesic.h:803](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L803)
+Source: [geodesic.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-770) · [LMX adapter: geo.lm2:2055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2055) · [geodesic.h:803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-803) · [LMX adapter: geo.lm2:2055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2055)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_polygonarea](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L803)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:803 (geodesic: geod_polygonarea)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-803) · [LMX adapter: geo.lm2:2055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2055)
 
 
 <a id="method-capi_d166686d72f355ea"></a>
@@ -1207,7 +1207,7 @@ Compute the position along a geod_geodesicline.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `l` | `@const_struct_geod_geodesicline` | [in] a pointer to the geod_geodesicline object specifying the geodesic line. |
+| `l` | `const: @struct_geod_geodesicline` | [in] a pointer to the geod_geodesicline object specifying the geodesic line. |
 | `s12` | `double` | [in] distance from point 1 to point 2 (meters); it can be negative. |
 | `plat2` | `@double` | [out] pointer to the latitude of point 2 (degrees). |
 | `plon2` | `@double` | [out] pointer to the longitude of point 2 (degrees); requires that `l` was initialized with `caps` \|= ::GEOD_LONGITUDE. |
@@ -1250,7 +1250,7 @@ void GEOD_DLL geod_position ( const struct geod_geodesicline * l , double s12 , 
    }
 ```
 
-**Call shape [`geod_position`](../geo.lm2#L2321):**
+**Call shape [`geod_position`](../geo.lm2#L2339):**
 
 ```lm2
 geo\geodesic\geod_position(input_l input_s12 input_plat2 input_plon2 input_pazi2)
@@ -1274,9 +1274,9 @@ A faster way using geod_position():
 
 **C implementation:** [geodesic.c:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-662)
 
-Source: [geodesic.h:438](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L438) · [geodesic.h:483](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L483)
+Source: [geodesic.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-438) · [LMX adapter: geo.lm2:2323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2323) · [geodesic.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-483) · [LMX adapter: geo.lm2:2323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2323)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_position](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L483)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:483 (geodesic: geod_position)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-483) · [LMX adapter: geo.lm2:2323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2323)
 
 
 <a id="method-capi_9ede2e257a1b2a28"></a>
@@ -1299,7 +1299,7 @@ void GEOD_DLL geod_setdistance ( struct geod_geodesicline * l , double s13 )
 
 **Native result:** `void GEOD_DLL`.
 
-**Call shape [`geod_setdistance`](../geo.lm2#L2393):**
+**Call shape [`geod_setdistance`](../geo.lm2#L2411):**
 
 ```lm2
 geo\geodesic\geod_setdistance(input_l input_s13)
@@ -1307,6 +1307,6 @@ geo\geodesic\geod_setdistance(input_l input_s13)
 
 **C implementation:** [geodesic.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-643)
 
-Source: [geodesic.h:557](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L557) · [geodesic.h:567](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L567)
+Source: [geodesic.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-557) · [LMX adapter: geo.lm2:2401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2401) · [geodesic.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-567) · [LMX adapter: geo.lm2:2401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2401)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_setdistance](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L567)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:567 (geodesic: geod_setdistance)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-567) · [LMX adapter: geo.lm2:2401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2401)

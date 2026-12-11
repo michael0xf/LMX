@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/base_sobol.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [random](../bindings/random.lm2#L3227).
+Адаптеры: [random](../bindings/random.lm2#L3209).
 
 Версия: `upstream-snapshot-2026-11-25`.
 Записей: **18**; кандидатов вызова: **18**; scalar prototypes: **5**.

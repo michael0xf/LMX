@@ -66,7 +66,7 @@ extern decContext * decContextClearStatus ( decContext * , uint32_t )
 
 **Нативный результат:** `decContext *`.
 
-**Форма вызова [`decContextClearStatus`](../number.lm2#L4308):**
+**Форма вызова [`decContextClearStatus`](../number.lm2#L4374):**
 
 ```lm2
 number\decimal\decnumber\decContextClearStatus(input_arg1 input_arg2)
@@ -74,7 +74,7 @@ number\decimal\decnumber\decContextClearStatus(input_arg1 input_arg2)
 
 **Реализация C:** [decContext.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-54)
 
-Источник: [decContext.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L236) · [decContext.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L237) · [decContext.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L54) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decContext.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-236) · [Адаптер LMX: number.lm2:4365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4365) · [decContext.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-237) · [Адаптер LMX: number.lm2:4365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4365) · [decContext.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-54) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4365)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -97,7 +97,7 @@ extern decContext * decContextDefault ( decContext * , int32_t )
 
 **Нативный результат:** `decContext *`.
 
-**Форма вызова [`decContextDefault`](../number.lm2#L4295):**
+**Форма вызова [`decContextDefault`](../number.lm2#L4360):**
 
 ```lm2
 number\decimal\decnumber\decContextDefault(input_arg1 input_arg2)
@@ -105,7 +105,7 @@ number\decimal\decnumber\decContextDefault(input_arg1 input_arg2)
 
 **Реализация C:** [decContext.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-72)
 
-Источник: [decContext.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L238) · [decContext.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L72) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decContext.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-238) · [Адаптер LMX: number.lm2:4352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4352) · [decContext.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-72) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4352)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -127,7 +127,7 @@ extern enum rounding decContextGetRounding ( decContext * )
 
 **Нативный результат:** `enum rounding`.
 
-**Форма вызова [`decContextGetRounding`](../number.lm2#L6357):**
+**Форма вызова [`decContextGetRounding`](../number.lm2#L6461):**
 
 ```lm2
 number\decimal\decnumber\decContextGetRounding(input_arg1)
@@ -135,7 +135,7 @@ number\decimal\decnumber\decContextGetRounding(input_arg1)
 
 **Реализация C:** [decContext.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-137)
 
-Источник: [decContext.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L239) · [decContext.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L132)
+Источник: [decContext.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-239) · [Адаптер LMX: number.lm2:6456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6456) · [decContext.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-132)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -157,7 +157,7 @@ extern uint32_t decContextGetStatus ( decContext * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decContextGetStatus`](../number.lm2#L6366):**
+**Форма вызова [`decContextGetStatus`](../number.lm2#L6470):**
 
 ```lm2
 number\decimal\decnumber\decContextGetStatus(input_arg1)
@@ -165,7 +165,7 @@ number\decimal\decnumber\decContextGetStatus(input_arg1)
 
 **Реализация C:** [decContext.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-149)
 
-Источник: [decContext.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L240) · [decContext.c:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L144)
+Источник: [decContext.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-240) · [Адаптер LMX: number.lm2:6465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6465) · [decContext.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-144)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -189,7 +189,7 @@ extern decContext * decContextRestoreStatus ( decContext * , uint32_t , uint32_t
 
 **Нативный результат:** `decContext *`.
 
-**Форма вызова [`decContextRestoreStatus`](../number.lm2#L4351):**
+**Форма вызова [`decContextRestoreStatus`](../number.lm2#L4424):**
 
 ```lm2
 number\decimal\decnumber\decContextRestoreStatus(input_arg1 input_arg2 input_arg3)
@@ -197,7 +197,7 @@ number\decimal\decnumber\decContextRestoreStatus(input_arg1 input_arg2 input_arg
 
 **Реализация C:** [decContext.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-165)
 
-Источник: [decContext.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L241) · [decContext.c:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L165) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decContext.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-241) · [Адаптер LMX: number.lm2:4414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4414) · [decContext.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-165) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4414)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -220,7 +220,7 @@ extern uint32_t decContextSaveStatus ( decContext * , uint32_t )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decContextSaveStatus`](../number.lm2#L4331):**
+**Форма вызова [`decContextSaveStatus`](../number.lm2#L4402):**
 
 ```lm2
 number\decimal\decnumber\decContextSaveStatus(input_arg1 input_arg2)
@@ -228,7 +228,7 @@ number\decimal\decnumber\decContextSaveStatus(input_arg1 input_arg2)
 
 **Реализация C:** [decContext.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-182)
 
-Источник: [decContext.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L242) · [decContext.c:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L182) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decContext.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-242) · [Адаптер LMX: number.lm2:4394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4394) · [decContext.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-182) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4394)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -251,7 +251,7 @@ extern decContext * decContextSetRounding ( decContext * , enum rounding )
 
 **Нативный результат:** `decContext *`.
 
-**Форма вызова [`decContextSetRounding`](../number.lm2#L4283):**
+**Форма вызова [`decContextSetRounding`](../number.lm2#L4347):**
 
 ```lm2
 number\decimal\decnumber\decContextSetRounding(input_arg1 input_arg2)
@@ -259,7 +259,7 @@ number\decimal\decnumber\decContextSetRounding(input_arg1 input_arg2)
 
 **Реализация C:** [decContext.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-195)
 
-Источник: [decContext.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L243) · [decContext.c:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L189) · [decContext.c:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L190)
+Источник: [decContext.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-243) · [Адаптер LMX: number.lm2:4340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4340) · [decContext.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-189) · [decContext.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-190)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -282,7 +282,7 @@ extern decContext * decContextSetStatus ( decContext * , uint32_t )
 
 **Нативный результат:** `decContext *`.
 
-**Форма вызова [`decContextSetStatus`](../number.lm2#L4314):**
+**Форма вызова [`decContextSetStatus`](../number.lm2#L4382):**
 
 ```lm2
 number\decimal\decnumber\decContextSetStatus(input_arg1 input_arg2)
@@ -290,7 +290,7 @@ number\decimal\decnumber\decContextSetStatus(input_arg1 input_arg2)
 
 **Реализация C:** [decContext.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-211)
 
-Источник: [decContext.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L244) · [decContext.c:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L211) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decContext.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-244) · [Адаптер LMX: number.lm2:4365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4365) · [decContext.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-211) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4365)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -303,7 +303,7 @@ number\decimal\decnumber\decContextSetStatus(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decContext` | Обновляемая структура context |
-| `arg2` | `const_char_ptr` | String, точно совпадающая с одной из strings, возвращаемых decContextStatusToString |
+| `arg2` | `const: @char` | String, точно совпадающая с одной из strings, возвращаемых decContextStatusToString |
 
 **Тип результата LMX:** `@decContext`.
 
@@ -313,7 +313,7 @@ extern decContext * decContextSetStatusFromString ( decContext * , const char * 
 
 **Нативный результат:** `decContext *`.
 
-**Форма вызова [`decContextSetStatusFromString`](../number.lm2#L4265):**
+**Форма вызова [`decContextSetStatusFromString`](../number.lm2#L4329):**
 
 ```lm2
 number\decimal\decnumber\decContextSetStatusFromString(input_arg1 input_arg2)
@@ -321,7 +321,7 @@ number\decimal\decnumber\decContextSetStatusFromString(input_arg1 input_arg2)
 
 **Реализация C:** [decContext.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-230)
 
-Источник: [decContext.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L245) · [decContext.c:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L219) · [decContext.c:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L220)
+Источник: [decContext.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-245) · [Адаптер LMX: number.lm2:4322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4322) · [decContext.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-219) · [decContext.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-220)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -334,7 +334,7 @@ number\decimal\decnumber\decContextSetStatusFromString(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decContext` | Обновляемая структура context |
-| `arg2` | `const_char_ptr` | String, точно совпадающая с одной из strings, возвращаемых decContextStatusToString |
+| `arg2` | `const: @char` | String, точно совпадающая с одной из strings, возвращаемых decContextStatusToString |
 
 **Тип результата LMX:** `@decContext`.
 
@@ -344,7 +344,7 @@ extern decContext * decContextSetStatusFromStringQuiet ( decContext * , const ch
 
 **Нативный результат:** `decContext *`.
 
-**Форма вызова [`decContextSetStatusFromStringQuiet`](../number.lm2#L4271):**
+**Форма вызова [`decContextSetStatusFromStringQuiet`](../number.lm2#L4335):**
 
 ```lm2
 number\decimal\decnumber\decContextSetStatusFromStringQuiet(input_arg1 input_arg2)
@@ -352,7 +352,7 @@ number\decimal\decnumber\decContextSetStatusFromStringQuiet(input_arg1 input_arg
 
 **Реализация C:** [decContext.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-281)
 
-Источник: [decContext.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L246) · [decContext.c:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L270) · [decContext.c:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L271)
+Источник: [decContext.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-246) · [Адаптер LMX: number.lm2:4322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4322) · [decContext.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-270) · [decContext.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-271)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -375,7 +375,7 @@ extern decContext * decContextSetStatusQuiet ( decContext * , uint32_t )
 
 **Нативный результат:** `decContext *`.
 
-**Форма вызова [`decContextSetStatusQuiet`](../number.lm2#L4320):**
+**Форма вызова [`decContextSetStatusQuiet`](../number.lm2#L4390):**
 
 ```lm2
 number\decimal\decnumber\decContextSetStatusQuiet(input_arg1 input_arg2)
@@ -383,7 +383,7 @@ number\decimal\decnumber\decContextSetStatusQuiet(input_arg1 input_arg2)
 
 **Реализация C:** [decContext.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-327)
 
-Источник: [decContext.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L247) · [decContext.c:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L327) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decContext.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-247) · [Адаптер LMX: number.lm2:4365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4365) · [decContext.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-327) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4365)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -395,9 +395,9 @@ number\decimal\decnumber\decContextSetStatusQuiet(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decContext` | Context с корректным полем status |
+| `arg1` | `const: @decContext` | Context с корректным полем status |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 extern const char * decContextStatusToString ( const decContext * )
@@ -405,7 +405,7 @@ extern const char * decContextStatusToString ( const decContext * )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`decContextStatusToString`](../number.lm2#L6037):**
+**Форма вызова [`decContextStatusToString`](../number.lm2#L6139):**
 
 ```lm2
 number\decimal\decnumber\decContextStatusToString(input_arg1)
@@ -413,7 +413,7 @@ number\decimal\decnumber\decContextStatusToString(input_arg1)
 
 **Реализация C:** [decContext.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-339)
 
-Источник: [decContext.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L248) · [decContext.c:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L334)
+Источник: [decContext.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-248) · [Адаптер LMX: number.lm2:6134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6134) · [decContext.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-334)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -435,7 +435,7 @@ extern int32_t decContextTestEndian ( uint8_t )
 
 **Нативный результат:** `int32_t`.
 
-**Форма вызова [`decContextTestEndian`](../number.lm2#L6434):**
+**Форма вызова [`decContextTestEndian`](../number.lm2#L6538):**
 
 ```lm2
 number\decimal\decnumber\decContextTestEndian(input_arg1)
@@ -455,7 +455,7 @@ int: matches observed = expected
 
 **Реализация C:** [decContext.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-377)
 
-Источник: [decContext.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L249) · [decContext.c:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L377) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decContext.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-249) · [Адаптер LMX: number.lm2:6533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6533) · [decContext.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-377) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6533)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -478,7 +478,7 @@ extern uint32_t decContextTestSavedStatus ( uint32_t , uint32_t )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decContextTestSavedStatus`](../number.lm2#L6424):**
+**Форма вызова [`decContextTestSavedStatus`](../number.lm2#L6528):**
 
 ```lm2
 number\decimal\decnumber\decContextTestSavedStatus(input_arg1 input_arg2)
@@ -486,7 +486,7 @@ number\decimal\decnumber\decContextTestSavedStatus(input_arg1 input_arg2)
 
 **Реализация C:** [decContext.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-407)
 
-Источник: [decContext.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L250) · [decContext.c:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L407) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decContext.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-250) · [Адаптер LMX: number.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6521) · [decContext.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-407) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6521)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -509,7 +509,7 @@ extern uint32_t decContextTestStatus ( decContext * , uint32_t )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decContextTestStatus`](../number.lm2#L4337):**
+**Форма вызова [`decContextTestStatus`](../number.lm2#L4409):**
 
 ```lm2
 number\decimal\decnumber\decContextTestStatus(input_arg1 input_arg2)
@@ -529,7 +529,7 @@ int: matches observed = expected
 
 **Реализация C:** [decContext.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-421)
 
-Источник: [decContext.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L251) · [decContext.c:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L421) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decContext.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-251) · [Адаптер LMX: number.lm2:4394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4394) · [decContext.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-421) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4394)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -551,7 +551,7 @@ extern decContext * decContextZeroStatus ( decContext * )
 
 **Нативный результат:** `decContext *`.
 
-**Форма вызова [`decContextZeroStatus`](../number.lm2#L6348):**
+**Форма вызова [`decContextZeroStatus`](../number.lm2#L6452):**
 
 ```lm2
 number\decimal\decnumber\decContextZeroStatus(input_arg1)
@@ -559,7 +559,7 @@ number\decimal\decnumber\decContextZeroStatus(input_arg1)
 
 **Реализация C:** [decContext.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-433)
 
-Источник: [decContext.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L252) · [decContext.c:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L428)
+Источник: [decContext.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=ru#line-252) · [Адаптер LMX: number.lm2:6447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6447) · [decContext.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-428)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -574,7 +574,7 @@ number\decimal\decnumber\decContextZeroStatus(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает canonicalized df со sign 0 |
-| `arg2` | `@const_decDouble` | decFloat для операции abs |
+| `arg2` | `const: @decDouble` | decFloat для операции abs |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -585,7 +585,7 @@ extern decDouble * decDoubleAbs ( decDouble * , const decDouble * , decContext *
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleAbs`](../number.lm2#L4710):**
+**Форма вызова [`decDoubleAbs`](../number.lm2#L4787):**
 
 ```lm2
 number\decimal\decnumber\decDoubleAbs(input_arg1 input_arg2 input_arg3)
@@ -593,7 +593,7 @@ number\decimal\decnumber\decDoubleAbs(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:1069 (decFloatAbs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1069)
 
-Источник: [decDouble.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L82) · [decDouble.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L83) · [decBasic.c:1058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1058) · [decDouble.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L69) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1059) · [decBasic.c:1060](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1060)
+Источник: [decDouble.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-82) · [Адаптер LMX: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4777) · [decDouble.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-83) · [Адаптер LMX: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4777) · [decBasic.c:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1058) · [decDouble.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-69) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4777) · [decBasic.c:1059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1059) · [decBasic.c:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1060)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -606,8 +606,8 @@ number\decimal\decnumber\decDoubleAbs(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Десятичный объект для записи округлённой суммы dfl и dfr. † |
-| `arg2` | `@const_decDouble` | Левое (dfl) или правое (dfr) десятичное слагаемое. † |
-| `arg3` | `@const_decDouble` | Левое (dfl) или правое (dfr) десятичное слагаемое. † |
+| `arg2` | `const: @decDouble` | Левое (dfl) или правое (dfr) десятичное слагаемое. † |
+| `arg3` | `const: @decDouble` | Левое (dfl) или правое (dfr) десятичное слагаемое. † |
 | `arg4` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 
 **Тип результата LMX:** `@decDouble`.
@@ -618,7 +618,7 @@ extern decDouble * decDoubleAdd ( decDouble * , const decDouble * , const decDou
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleAdd`](../number.lm2#L4534):**
+**Форма вызова [`decDoubleAdd`](../number.lm2#L4608):**
 
 ```lm2
 number\decimal\decnumber\decDoubleAdd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -626,7 +626,7 @@ number\decimal\decnumber\decDoubleAdd(input_arg1 input_arg2 input_arg3 input_arg
 
 **Реализация C:** [decBasic.c:1102 (decFloatAdd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1102)
 
-Источник: [decDouble.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L84) · [decBasic.c:1102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1102) · [decDouble.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L72) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-84) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:1102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1102) · [decDouble.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-72) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичная система счисления](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%81%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -671,8 +671,8 @@ DecimalInvoice:
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает результат AND для dfl и dfr |
-| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
-| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg2` | `const: @decDouble` | Первый decFloat (lhs) |
+| `arg3` | `const: @decDouble` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -683,7 +683,7 @@ extern decDouble * decDoubleAnd ( decDouble * , const decDouble * , const decDou
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleAnd`](../number.lm2#L4542):**
+**Форма вызова [`decDoubleAnd`](../number.lm2#L4616):**
 
 ```lm2
 number\decimal\decnumber\decDoubleAnd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -691,7 +691,7 @@ number\decimal\decnumber\decDoubleAnd(input_arg1 input_arg2 input_arg3 input_arg
 
 **Реализация C:** [decBasic.c:1582 (decFloatAnd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1582)
 
-Источник: [decDouble.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L85) · [decBasic.c:1573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1573) · [decDouble.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L73) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1574) · [decBasic.c:1575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1575) · [decBasic.c:1576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1576)
+Источник: [decDouble.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-85) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1573) · [decDouble.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-73) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:1574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1574) · [decBasic.c:1575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1575) · [decBasic.c:1576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1576)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -706,7 +706,7 @@ number\decimal\decnumber\decDoubleAnd(input_arg1 input_arg2 input_arg3 input_arg
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает canonicalized df |
-| `arg2` | `@const_decDouble` | decFloat для копирования и приведения к canonical form |
+| `arg2` | `const: @decDouble` | decFloat для копирования и приведения к canonical form |
 
 **Тип результата LMX:** `@decDouble`.
 
@@ -716,7 +716,7 @@ extern decDouble * decDoubleCanonical ( decDouble * , const decDouble * )
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleCanonical`](../number.lm2#L4454):**
+**Форма вызова [`decDoubleCanonical`](../number.lm2#L4527):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCanonical(input_arg1 input_arg2)
@@ -736,7 +736,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [decBasic.c:1611 (decFloatCanonical)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1611)
 
-Источник: [decDouble.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L120) · [decDouble.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L121) · [decBasic.c:1605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1605) · [decDouble.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L107) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1606)
+Источник: [decDouble.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-120) · [Адаптер LMX: number.lm2:4519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4519) · [decDouble.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-121) · [Адаптер LMX: number.lm2:4519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4519) · [decBasic.c:1605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1605) · [decDouble.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-107) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4519) · [decBasic.c:1606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1606)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -750,7 +750,7 @@ int: hasAddress address != 0
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Проверяемый decFloat |
+| `arg1` | `const: @decDouble` | Проверяемый decFloat |
 
 **Тип результата LMX:** `enum_decClass`.
 
@@ -760,7 +760,7 @@ extern enum decClass decDoubleClass ( const decDouble * )
 
 **Нативный результат:** `enum decClass`.
 
-**Форма вызова [`decDoubleClass`](../number.lm2#L6068):**
+**Форма вызова [`decDoubleClass`](../number.lm2#L6170):**
 
 ```lm2
 number\decimal\decnumber\decDoubleClass(input_arg1)
@@ -773,7 +773,7 @@ number\decimal\decnumber\decDoubleClass(input_arg1)
 
 ```lm2
 ReadDecDoubleClass:
-    @number\decimal\decnumber\const_decDouble: inputDecDouble1
+    const: @number\decimal\decnumber\decDouble: inputDecDouble1
     return: number\decimal\decnumber\enum_decClass
     run:
         return: number\decimal\decnumber\decDoubleClass(inputDecDouble1)
@@ -783,7 +783,7 @@ ReadDecDoubleClass:
 
 **Реализация C:** [decBasic.c:1621 (decFloatClass)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1621)
 
-Источник: [decDouble.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L127) · [decDouble.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L128) · [decBasic.c:1618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1618) · [decDouble.c:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L114) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-127) · [Адаптер LMX: number.lm2:6164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6164) · [decDouble.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-128) · [Адаптер LMX: number.lm2:6164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6164) · [decBasic.c:1618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1618) · [decDouble.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-114) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6164)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -795,9 +795,9 @@ ReadDecDoubleClass:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Проверяемый decFloat |
+| `arg1` | `const: @decDouble` | Проверяемый decFloat |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 extern const char * decDoubleClassString ( const decDouble * )
@@ -805,7 +805,7 @@ extern const char * decDoubleClassString ( const decDouble * )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`decDoubleClassString`](../number.lm2#L6058):**
+**Форма вызова [`decDoubleClassString`](../number.lm2#L6160):**
 
 ```lm2
 number\decimal\decnumber\decDoubleClassString(input_arg1)
@@ -813,7 +813,7 @@ number\decimal\decnumber\decDoubleClassString(input_arg1)
 
 **Реализация C:** [decBasic.c:1653 (decFloatClassString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1653)
 
-Источник: [decDouble.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L129) · [decBasic.c:1650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1650) · [decDouble.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L117) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-129) · [Адаптер LMX: number.lm2:6155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6155) · [decBasic.c:1650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1650) · [decDouble.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-117) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6155)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -828,8 +828,8 @@ number\decimal\decnumber\decDoubleClassString(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает результат сравнения dfl и dfr |
-| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
-| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg2` | `const: @decDouble` | Первый decFloat (lhs) |
+| `arg3` | `const: @decDouble` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -840,7 +840,7 @@ extern decDouble * decDoubleCompare ( decDouble * , const decDouble * , const de
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleCompare`](../number.lm2#L4551):**
+**Форма вызова [`decDoubleCompare`](../number.lm2#L4625):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCompare(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -848,7 +848,7 @@ number\decimal\decnumber\decDoubleCompare(input_arg1 input_arg2 input_arg3 input
 
 **Реализация C:** [decBasic.c:1677 (decFloatCompare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1677)
 
-Источник: [decDouble.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L114) · [decDouble.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L115) · [decBasic.c:1671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1671) · [decDouble.c:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L101) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1672) · [decBasic.c:1673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1673) · [decBasic.c:1674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1674)
+Источник: [decDouble.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-114) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decDouble.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-115) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:1671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1671) · [decDouble.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-101) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:1672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1672) · [decBasic.c:1673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1673) · [decBasic.c:1674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1674)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -861,8 +861,8 @@ number\decimal\decnumber\decDoubleCompare(input_arg1 input_arg2 input_arg3 input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает результат сравнения dfl и dfr |
-| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
-| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg2` | `const: @decDouble` | Первый decFloat (lhs) |
+| `arg3` | `const: @decDouble` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -873,7 +873,7 @@ extern decDouble * decDoubleCompareSignal ( decDouble * , const decDouble * , co
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleCompareSignal`](../number.lm2#L4559):**
+**Форма вызова [`decDoubleCompareSignal`](../number.lm2#L4633):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -881,7 +881,7 @@ number\decimal\decnumber\decDoubleCompareSignal(input_arg1 input_arg2 input_arg3
 
 **Реализация C:** [decBasic.c:1701 (decFloatCompareSignal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1701)
 
-Источник: [decDouble.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L116) · [decBasic.c:1695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1695) · [decDouble.c:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L104) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1696) · [decBasic.c:1697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1697) · [decBasic.c:1698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1698)
+Источник: [decDouble.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-116) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:1695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1695) · [decDouble.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-104) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:1696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1696) · [decBasic.c:1697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1697) · [decBasic.c:1698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1698)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -894,8 +894,8 @@ number\decimal\decnumber\decDoubleCompareSignal(input_arg1 input_arg2 input_arg3
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает результат сравнения dfl и dfr |
-| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
-| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg2` | `const: @decDouble` | Первый decFloat (lhs) |
+| `arg3` | `const: @decDouble` | Второй decFloat (rhs) |
 
 **Тип результата LMX:** `@decDouble`.
 
@@ -905,7 +905,7 @@ extern decDouble * decDoubleCompareTotal ( decDouble * , const decDouble * , con
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleCompareTotal`](../number.lm2#L4486):**
+**Форма вызова [`decDoubleCompareTotal`](../number.lm2#L4559):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCompareTotal(input_arg1 input_arg2 input_arg3)
@@ -913,7 +913,7 @@ number\decimal\decnumber\decDoubleCompareTotal(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:1727 (decFloatCompareTotal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1727)
 
-Источник: [decDouble.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L117) · [decBasic.c:1722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1722) · [decDouble.c:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L105) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1723) · [decBasic.c:1724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1724)
+Источник: [decDouble.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-117) · [Адаптер LMX: number.lm2:4550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4550) · [decBasic.c:1722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1722) · [decDouble.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-105) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4550) · [decBasic.c:1723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1723) · [decBasic.c:1724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1724)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -926,8 +926,8 @@ number\decimal\decnumber\decDoubleCompareTotal(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает результат сравнения abs(dfl) и abs(dfr) |
-| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
-| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg2` | `const: @decDouble` | Первый decFloat (lhs) |
+| `arg3` | `const: @decDouble` | Второй decFloat (rhs) |
 
 **Тип результата LMX:** `@decDouble`.
 
@@ -937,7 +937,7 @@ extern decDouble * decDoubleCompareTotalMag ( decDouble * , const decDouble * , 
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleCompareTotalMag`](../number.lm2#L4493):**
+**Форма вызова [`decDoubleCompareTotalMag`](../number.lm2#L4566):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCompareTotalMag(input_arg1 input_arg2 input_arg3)
@@ -945,7 +945,7 @@ number\decimal\decnumber\decDoubleCompareTotalMag(input_arg1 input_arg2 input_ar
 
 **Реализация C:** [decBasic.c:1793 (decFloatCompareTotalMag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1793)
 
-Источник: [decDouble.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L118) · [decBasic.c:1788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1788) · [decDouble.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L106) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1789) · [decBasic.c:1790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1790)
+Источник: [decDouble.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-118) · [Адаптер LMX: number.lm2:4550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4550) · [decBasic.c:1788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1788) · [decDouble.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-106) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4550) · [decBasic.c:1789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1789) · [decBasic.c:1790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1790)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -958,7 +958,7 @@ number\decimal\decnumber\decDoubleCompareTotalMag(input_arg1 input_arg2 input_ar
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает копию dfl |
-| `arg2` | `@const_decDouble` | Копируемый decFloat |
+| `arg2` | `const: @decDouble` | Копируемый decFloat |
 
 **Тип результата LMX:** `@decDouble`.
 
@@ -968,7 +968,7 @@ extern decDouble * decDoubleCopy ( decDouble * , const decDouble * )
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleCopy`](../number.lm2#L4460):**
+**Форма вызова [`decDoubleCopy`](../number.lm2#L4533):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCopy(input_arg1 input_arg2)
@@ -976,7 +976,7 @@ number\decimal\decnumber\decDoubleCopy(input_arg1 input_arg2)
 
 **Реализация C:** [decBasic.c:1817 (decFloatCopy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1817)
 
-Источник: [decDouble.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L122) · [decBasic.c:1811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1811) · [decDouble.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L110) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1812)
+Источник: [decDouble.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-122) · [Адаптер LMX: number.lm2:4519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4519) · [decBasic.c:1811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1811) · [decDouble.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-110) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4519) · [decBasic.c:1812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1812)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -989,7 +989,7 @@ number\decimal\decnumber\decDoubleCopy(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает копию dfl со sign bit 0 |
-| `arg2` | `@const_decDouble` | Копируемый decFloat |
+| `arg2` | `const: @decDouble` | Копируемый decFloat |
 
 **Тип результата LMX:** `@decDouble`.
 
@@ -999,7 +999,7 @@ extern decDouble * decDoubleCopyAbs ( decDouble * , const decDouble * )
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleCopyAbs`](../number.lm2#L4466):**
+**Форма вызова [`decDoubleCopyAbs`](../number.lm2#L4539):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCopyAbs(input_arg1 input_arg2)
@@ -1007,7 +1007,7 @@ number\decimal\decnumber\decDoubleCopyAbs(input_arg1 input_arg2)
 
 **Реализация C:** [decBasic.c:1831 (decFloatCopyAbs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1831)
 
-Источник: [decDouble.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L123) · [decBasic.c:1825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1825) · [decDouble.c:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L111) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1826)
+Источник: [decDouble.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-123) · [Адаптер LMX: number.lm2:4519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4519) · [decBasic.c:1825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1825) · [decDouble.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-111) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4519) · [decBasic.c:1826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1826)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1020,7 +1020,7 @@ number\decimal\decnumber\decDoubleCopyAbs(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает копию dfl с инвертированным sign bit |
-| `arg2` | `@const_decDouble` | Копируемый decFloat |
+| `arg2` | `const: @decDouble` | Копируемый decFloat |
 
 **Тип результата LMX:** `@decDouble`.
 
@@ -1030,7 +1030,7 @@ extern decDouble * decDoubleCopyNegate ( decDouble * , const decDouble * )
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleCopyNegate`](../number.lm2#L4472):**
+**Форма вызова [`decDoubleCopyNegate`](../number.lm2#L4545):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCopyNegate(input_arg1 input_arg2)
@@ -1038,7 +1038,7 @@ number\decimal\decnumber\decDoubleCopyNegate(input_arg1 input_arg2)
 
 **Реализация C:** [decBasic.c:1846 (decFloatCopyNegate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1846)
 
-Источник: [decDouble.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L124) · [decBasic.c:1840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1840) · [decDouble.c:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L112) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1841](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1841)
+Источник: [decDouble.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-124) · [Адаптер LMX: number.lm2:4519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4519) · [decBasic.c:1840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1840) · [decDouble.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-112) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4519) · [decBasic.c:1841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1841)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1051,8 +1051,8 @@ number\decimal\decnumber\decDoubleCopyNegate(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает результат копирования dfl со sign от dfr |
-| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
-| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg2` | `const: @decDouble` | Первый decFloat (lhs) |
+| `arg3` | `const: @decDouble` | Второй decFloat (rhs) |
 
 **Тип результата LMX:** `@decDouble`.
 
@@ -1062,7 +1062,7 @@ extern decDouble * decDoubleCopySign ( decDouble * , const decDouble * , const d
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleCopySign`](../number.lm2#L4500):**
+**Форма вызова [`decDoubleCopySign`](../number.lm2#L4573):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCopySign(input_arg1 input_arg2 input_arg3)
@@ -1070,7 +1070,7 @@ number\decimal\decnumber\decDoubleCopySign(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:1862 (decFloatCopySign)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1862)
 
-Источник: [decDouble.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L125) · [decBasic.c:1855](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1855) · [decDouble.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L113) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1856](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1856) · [decBasic.c:1857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1857)
+Источник: [decDouble.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-125) · [Адаптер LMX: number.lm2:4550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4550) · [decBasic.c:1855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1855) · [decDouble.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-113) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4550) · [decBasic.c:1856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1856) · [decBasic.c:1857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1857)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1082,7 +1082,7 @@ number\decimal\decnumber\decDoubleCopySign(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Десятичное число, количество цифр коэффициента которого возвращается. † |
+| `arg1` | `const: @decDouble` | Десятичное число, количество цифр коэффициента которого возвращается. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1092,7 +1092,7 @@ extern uint32_t decDoubleDigits ( const decDouble * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleDigits`](../number.lm2#L6086):**
+**Форма вызова [`decDoubleDigits`](../number.lm2#L6188):**
 
 ```lm2
 number\decimal\decnumber\decDoubleDigits(input_arg1)
@@ -1100,7 +1100,7 @@ number\decimal\decnumber\decDoubleDigits(input_arg1)
 
 **Реализация C:** [decBasic.c:1891 (decFloatDigits)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1891)
 
-Источник: [decDouble.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L130) · [decBasic.c:1891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1891)
+Источник: [decDouble.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-130) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183) · [decBasic.c:1891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1891)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1113,8 +1113,8 @@ number\decimal\decnumber\decDoubleDigits(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает результат деления dfl на dfr: |
-| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
-| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg2` | `const: @decDouble` | Первый decFloat (lhs) |
+| `arg3` | `const: @decDouble` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -1125,7 +1125,7 @@ extern decDouble * decDoubleDivide ( decDouble * , const decDouble * , const dec
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleDivide`](../number.lm2#L4567):**
+**Форма вызова [`decDoubleDivide`](../number.lm2#L4641):**
 
 ```lm2
 number\decimal\decnumber\decDoubleDivide(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1133,7 +1133,7 @@ number\decimal\decnumber\decDoubleDivide(input_arg1 input_arg2 input_arg3 input_
 
 **Реализация C:** [decBasic.c:1963 (decFloatDivide)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1963)
 
-Источник: [decDouble.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L86) · [decBasic.c:1955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1955) · [decDouble.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L74) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1956](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1956) · [decBasic.c:1957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1957) · [decBasic.c:1958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1958)
+Источник: [decDouble.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-86) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:1955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1955) · [decDouble.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-74) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:1956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1956) · [decBasic.c:1957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1957) · [decBasic.c:1958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1958)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичная система счисления](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%81%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1146,8 +1146,8 @@ number\decimal\decnumber\decDoubleDivide(input_arg1 input_arg2 input_arg3 input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает результат деления dfl на dfr: |
-| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
-| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg2` | `const: @decDouble` | Первый decFloat (lhs) |
+| `arg3` | `const: @decDouble` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -1158,7 +1158,7 @@ extern decDouble * decDoubleDivideInteger ( decDouble * , const decDouble * , co
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleDivideInteger`](../number.lm2#L4575):**
+**Форма вызова [`decDoubleDivideInteger`](../number.lm2#L4649):**
 
 ```lm2
 number\decimal\decnumber\decDoubleDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1166,7 +1166,7 @@ number\decimal\decnumber\decDoubleDivideInteger(input_arg1 input_arg2 input_arg3
 
 **Реализация C:** [decBasic.c:1979 (decFloatDivideInteger)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1979)
 
-Источник: [decDouble.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L87) · [decBasic.c:1972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1972) · [decDouble.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L75) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1973) · [decBasic.c:1974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1974) · [decBasic.c:1975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1975)
+Источник: [decDouble.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-87) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:1972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1972) · [decDouble.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-75) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:1973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1973) · [decBasic.c:1974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1974) · [decBasic.c:1975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1975)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1179,9 +1179,9 @@ number\decimal\decnumber\decDoubleDivideInteger(input_arg1 input_arg2 input_arg3
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает результат (dfl*dfr)+dff с единственным rounding |
-| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
-| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
-| `arg4` | `@const_decDouble` | Последний decFloat (fhs) |
+| `arg2` | `const: @decDouble` | Первый decFloat (lhs) |
+| `arg3` | `const: @decDouble` | Второй decFloat (rhs) |
+| `arg4` | `const: @decDouble` | Последний decFloat (fhs) |
 | `arg5` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -1192,7 +1192,7 @@ extern decDouble * decDoubleFMA ( decDouble * , const decDouble * , const decDou
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleFMA`](../number.lm2#L4518):**
+**Форма вызова [`decDoubleFMA`](../number.lm2#L4591):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1200,7 +1200,7 @@ number\decimal\decnumber\decDoubleFMA(input_arg1 input_arg2 input_arg3 input_arg
 
 **Реализация C:** [decBasic.c:1996 (decFloatFMA)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1996)
 
-Источник: [decDouble.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L88) · [decBasic.c:1988](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1988) · [decDouble.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L76) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1989) · [decBasic.c:1990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1990) · [decBasic.c:1991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1991) · [decBasic.c:1992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1992)
+Источник: [decDouble.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-88) · [Адаптер LMX: number.lm2:4578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4578) · [decBasic.c:1988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1988) · [decDouble.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-76) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4578) · [decBasic.c:1989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1989) · [decBasic.c:1990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1990) · [decBasic.c:1991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1991) · [decBasic.c:1992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1992)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичная система счисления](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%81%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1216,7 +1216,7 @@ number\decimal\decnumber\decDoubleFMA(input_arg1 input_arg2 input_arg3 input_arg
 |---|---|---|
 | `arg1` | `@decDouble` | Целевой decFloat |
 | `arg2` | `int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `const_uint8_t_ptr` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. Все bytes должны быть в диапазоне 0-9, иначе results не определены. |
+| `arg3` | `const: @uint8_t` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. Все bytes должны быть в диапазоне 0-9, иначе results не определены. |
 | `arg4` | `int32_t` | DECFLOAT_Sign для установки sign bit, иначе 0 |
 
 **Тип результата LMX:** `@decDouble`.
@@ -1227,7 +1227,7 @@ extern decDouble * decDoubleFromBCD ( decDouble * , int32_t , const uint8_t * , 
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleFromBCD`](../number.lm2#L4441):**
+**Форма вызова [`decDoubleFromBCD`](../number.lm2#L4514):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1235,7 +1235,7 @@ number\decimal\decnumber\decDoubleFromBCD(input_arg1 input_arg2 input_arg3 input
 
 **Реализация C:** [decCommon.c:577 (decFloatFromBCD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-577)
 
-Источник: [decDouble.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L58) · [decDouble.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L59) · [decCommon.c:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L565) · [decDouble.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L45) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L566) · [decCommon.c:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L568) · [decCommon.c:572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L572)
+Источник: [decDouble.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-58) · [Адаптер LMX: number.lm2:4499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4499) · [decDouble.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-59) · [Адаптер LMX: number.lm2:4499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4499) · [decCommon.c:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-565) · [decDouble.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-45) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4499) · [decCommon.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-566) · [decCommon.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-568) · [decCommon.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-572)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1258,7 +1258,7 @@ extern decDouble * decDoubleFromInt32 ( decDouble * , int32_t )
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleFromInt32`](../number.lm2#L4393):**
+**Форма вызова [`decDoubleFromInt32`](../number.lm2#L4466):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromInt32(input_arg1 input_arg2)
@@ -1266,7 +1266,7 @@ number\decimal\decnumber\decDoubleFromInt32(input_arg1 input_arg2)
 
 **Реализация C:** [decBasic.c:2274 (decFloatFromInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2274)
 
-Источник: [decDouble.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L60) · [decBasic.c:2274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2274) · [decDouble.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L48) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-60) · [Адаптер LMX: number.lm2:4459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4459) · [decBasic.c:2274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2274) · [decDouble.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-48) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4459)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1280,7 +1280,7 @@ number\decimal\decnumber\decDoubleFromInt32(input_arg1 input_arg2)
 |---|---|---|
 | `arg1` | `@decDouble` | Целевой decFloat |
 | `arg2` | `int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `const_uint8_t_ptr` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) игнорируется, если df является NaN; при бесконечном df игнорируется всё, кроме sign. Для DOUBLE и QUAD первый (pad) nibble также всегда игнорируется. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F; иначе results не определены. |
+| `arg3` | `const: @uint8_t` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) игнорируется, если df является NaN; при бесконечном df игнорируется всё, кроме sign. Для DOUBLE и QUAD первый (pad) nibble также всегда игнорируется. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F; иначе results не определены. |
 
 **Тип результата LMX:** `@decDouble`.
 
@@ -1290,7 +1290,7 @@ extern decDouble * decDoubleFromPacked ( decDouble * , int32_t , const uint8_t *
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleFromPacked`](../number.lm2#L4411):**
+**Форма вызова [`decDoubleFromPacked`](../number.lm2#L4484):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromPacked(input_arg1 input_arg2 input_arg3)
@@ -1298,7 +1298,7 @@ number\decimal\decnumber\decDoubleFromPacked(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decCommon.c:664 (decFloatFromPacked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-664)
 
-Источник: [decDouble.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L61) · [decCommon.c:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L651) · [decDouble.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L49) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L652) · [decCommon.c:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L654)
+Источник: [decDouble.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-61) · [Адаптер LMX: number.lm2:4471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4471) · [decCommon.c:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-651) · [decDouble.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-49) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4471) · [decCommon.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-652) · [decCommon.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-654)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1312,7 +1312,7 @@ number\decimal\decnumber\decDoubleFromPacked(input_arg1 input_arg2 input_arg3)
 |---|---|---|
 | `arg1` | `@decDouble` | Целевой decFloat |
 | `arg2` | `int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `const_uint8_t_ptr` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) должна быть 0, если df является NaN; при бесконечном df все digits должны быть 0. Для DOUBLE и QUAD первый (pad) nibble должен быть 0. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F. |
+| `arg3` | `const: @uint8_t` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) должна быть 0, если df является NaN; при бесконечном df все digits должны быть 0. Для DOUBLE и QUAD первый (pad) nibble должен быть 0. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F. |
 
 **Тип результата LMX:** `@decDouble`.
 
@@ -1322,7 +1322,7 @@ extern decDouble * decDoubleFromPackedChecked ( decDouble * , int32_t , const ui
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleFromPackedChecked`](../number.lm2#L4421):**
+**Форма вызова [`decDoubleFromPackedChecked`](../number.lm2#L4494):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromPackedChecked(input_arg1 input_arg2 input_arg3)
@@ -1330,7 +1330,7 @@ number\decimal\decnumber\decDoubleFromPackedChecked(input_arg1 input_arg2 input_
 
 **Реализация C:** [decCommon.c:708 (decFloatFromPackedChecked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-708)
 
-Источник: [decDouble.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L62) · [decCommon.c:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L693) · [decDouble.c:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L50) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L694) · [decCommon.c:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L696)
+Источник: [decDouble.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-62) · [Адаптер LMX: number.lm2:4471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4471) · [decCommon.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-693) · [decDouble.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-50) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4471) · [decCommon.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-694) · [decCommon.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-696)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1343,7 +1343,7 @@ number\decimal\decnumber\decDoubleFromPackedChecked(input_arg1 input_arg2 input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Число в format decFloat, получающее результат преобразования |
-| `arg2` | `const_char_ptr` | Character string с завершением \0, которая должна содержать корректное число (возможно special value). Если в coefficient слишком много значащих digits, применяется rounding. |
+| `arg2` | `const: @char` | Character string с завершением \0, которая должна содержать корректное число (возможно special value). Если в coefficient слишком много значащих digits, применяется rounding. |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -1354,7 +1354,7 @@ extern decDouble * decDoubleFromString ( decDouble * , const char * , decContext
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleFromString`](../number.lm2#L4366):**
+**Форма вызова [`decDoubleFromString`](../number.lm2#L4439):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromString(input_arg1 input_arg2 input_arg3)
@@ -1362,7 +1362,7 @@ number\decimal\decnumber\decDoubleFromString(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decCommon.c:776 (decFloatFromString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-776)
 
-Источник: [decDouble.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L63) · [decCommon.c:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L757) · [decDouble.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L51) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L759) · [decCommon.c:763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L763)
+Источник: [decDouble.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-63) · [Адаптер LMX: number.lm2:4429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4429) · [decCommon.c:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-757) · [decDouble.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-51) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4429) · [decCommon.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-759) · [decCommon.c:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-763)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1385,7 +1385,7 @@ extern decDouble * decDoubleFromUInt32 ( decDouble * , uint32_t )
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleFromUInt32`](../number.lm2#L4822):**
+**Форма вызова [`decDoubleFromUInt32`](../number.lm2#L4902):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromUInt32(input_arg1 input_arg2)
@@ -1393,7 +1393,7 @@ number\decimal\decnumber\decDoubleFromUInt32(input_arg1 input_arg2)
 
 **Реализация C:** [decBasic.c:2309 (decFloatFromUInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2309)
 
-Источник: [decDouble.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L64) · [decBasic.c:2309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2309) · [decDouble.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L52) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-64) · [Адаптер LMX: number.lm2:4895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4895) · [decBasic.c:2309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2309) · [decDouble.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-52) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4895)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1406,7 +1406,7 @@ number\decimal\decnumber\decDoubleFromUInt32(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Число в format decFloat, получающее результат преобразования |
-| `arg2` | `@const_decQuad` | Число в format decFloatWider, которое будет сужено |
+| `arg2` | `const: @decQuad` | Число в format decFloatWider, которое будет сужено |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -1417,7 +1417,7 @@ extern decDouble * decDoubleFromWider ( decDouble * , const decQuad * , decConte
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleFromWider`](../number.lm2#L4796):**
+**Форма вызова [`decDoubleFromWider`](../number.lm2#L4876):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromWider(input_arg1 input_arg2 input_arg3)
@@ -1425,7 +1425,7 @@ number\decimal\decnumber\decDoubleFromWider(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decCommon.c:1018 (decFloatFromWider)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1018)
 
-Источник: [decDouble.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L65) · [decCommon.c:1007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1007) · [decDouble.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L53) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1009) · [decCommon.c:1010](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1010)
+Источник: [decDouble.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-65) · [Адаптер LMX: number.lm2:4867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4867) · [decCommon.c:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1007) · [decDouble.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-53) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4867) · [decCommon.c:1009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1009) · [decCommon.c:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1010)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1437,7 +1437,7 @@ number\decimal\decnumber\decDoubleFromWider(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | decFloat, из которого извлекается coefficient |
+| `arg1` | `const: @decDouble` | decFloat, из которого извлекается coefficient |
 | `arg2` | `@uint8_t` | Место для записи DECPMAX bytes, по одной BCD digit в каждом byte (BCD8 encoding); если df является NaN, первый byte будет zero, а при бесконечном df все bytes будут zero |
 
 **Тип результата LMX:** `int32_t`.
@@ -1448,7 +1448,7 @@ extern int32_t decDoubleGetCoefficient ( const decDouble * , uint8_t * )
 
 **Нативный результат:** `int32_t`.
 
-**Форма вызова [`decDoubleGetCoefficient`](../number.lm2#L3896):**
+**Форма вызова [`decDoubleGetCoefficient`](../number.lm2#L3950):**
 
 ```lm2
 number\decimal\decnumber\decDoubleGetCoefficient(input_arg1 input_arg2)
@@ -1456,7 +1456,7 @@ number\decimal\decnumber\decDoubleGetCoefficient(input_arg1 input_arg2)
 
 **Реализация C:** [decCommon.c:1058 (decFloatGetCoefficient)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1058)
 
-Источник: [decDouble.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L66) · [decCommon.c:1047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1047) · [decDouble.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L54) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1048)
+Источник: [decDouble.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-66) · [Адаптер LMX: number.lm2:3942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3942) · [decCommon.c:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1047) · [decDouble.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-54) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:3942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3942) · [decCommon.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1048)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1468,7 +1468,7 @@ number\decimal\decnumber\decDoubleGetCoefficient(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | decFloat, из которого извлекается exponent |
+| `arg1` | `const: @decDouble` | decFloat, из которого извлекается exponent |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -1478,7 +1478,7 @@ extern int32_t decDoubleGetExponent ( const decDouble * )
 
 **Нативный результат:** `int32_t`.
 
-**Форма вызова [`decDoubleGetExponent`](../number.lm2#L6077):**
+**Форма вызова [`decDoubleGetExponent`](../number.lm2#L6179):**
 
 ```lm2
 number\decimal\decnumber\decDoubleGetExponent(input_arg1)
@@ -1486,7 +1486,7 @@ number\decimal\decnumber\decDoubleGetExponent(input_arg1)
 
 **Реализация C:** [decCommon.c:1078 (decFloatGetExponent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1078)
 
-Источник: [decDouble.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L67) · [decCommon.c:1070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1070) · [decDouble.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L55) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-67) · [Адаптер LMX: number.lm2:6174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6174) · [decCommon.c:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1070) · [decDouble.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-55) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6174)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1499,7 +1499,7 @@ number\decimal\decnumber\decDoubleGetExponent(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает результат INVERT для df |
-| `arg2` | `@const_decDouble` | decFloat для операции invert |
+| `arg2` | `const: @decDouble` | decFloat для операции invert |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -1510,7 +1510,7 @@ extern decDouble * decDoubleInvert ( decDouble * , const decDouble * , decContex
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleInvert`](../number.lm2#L4717):**
+**Форма вызова [`decDoubleInvert`](../number.lm2#L4794):**
 
 ```lm2
 number\decimal\decnumber\decDoubleInvert(input_arg1 input_arg2 input_arg3)
@@ -1518,7 +1518,7 @@ number\decimal\decnumber\decDoubleInvert(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:2339 (decFloatInvert)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2339)
 
-Источник: [decDouble.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L89) · [decBasic.c:2331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2331) · [decDouble.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L77) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2332) · [decBasic.c:2333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2333)
+Источник: [decDouble.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-89) · [Адаптер LMX: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4777) · [decBasic.c:2331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2331) · [decDouble.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-77) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4777) · [decBasic.c:2332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2332) · [decBasic.c:2333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2333)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1530,7 +1530,7 @@ number\decimal\decnumber\decDoubleInvert(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Десятичный операнд; проверяется каноничность кодировки. † |
+| `arg1` | `const: @decDouble` | Десятичный операнд; проверяется каноничность кодировки. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1540,7 +1540,7 @@ extern uint32_t decDoubleIsCanonical ( const decDouble * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsCanonical`](../number.lm2#L6091):**
+**Форма вызова [`decDoubleIsCanonical`](../number.lm2#L6193):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsCanonical(input_arg1)
@@ -1548,7 +1548,7 @@ number\decimal\decnumber\decDoubleIsCanonical(input_arg1)
 
 **Реализация C:** [decBasic.c:2367 (decFloatIsCanonical)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2367)
 
-Источник: [decDouble.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L131) · [decBasic.c:2367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2367) · [decDouble.c:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L119) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-131) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183) · [decBasic.c:2367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2367) · [decDouble.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-119) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1560,7 +1560,7 @@ number\decimal\decnumber\decDoubleIsCanonical(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Десятичный операнд; проверяется конечность. † |
+| `arg1` | `const: @decDouble` | Десятичный операнд; проверяется конечность. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1570,7 +1570,7 @@ extern uint32_t decDoubleIsFinite ( const decDouble * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsFinite`](../number.lm2#L6096):**
+**Форма вызова [`decDoubleIsFinite`](../number.lm2#L6198):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsFinite(input_arg1)
@@ -1578,7 +1578,7 @@ number\decimal\decnumber\decDoubleIsFinite(input_arg1)
 
 **Реализация C:** [decBasic.c:2409 (decFloatIsFinite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2409)
 
-Источник: [decDouble.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L132) · [decBasic.c:2409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2409) · [decDouble.c:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L120) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-132) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183) · [decBasic.c:2409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2409) · [decDouble.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-120) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1590,7 +1590,7 @@ number\decimal\decnumber\decDoubleIsFinite(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Десятичный операнд; проверяется бесконечность. † |
+| `arg1` | `const: @decDouble` | Десятичный операнд; проверяется бесконечность. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1600,7 +1600,7 @@ extern uint32_t decDoubleIsInfinite ( const decDouble * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsInfinite`](../number.lm2#L6101):**
+**Форма вызова [`decDoubleIsInfinite`](../number.lm2#L6203):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsInfinite(input_arg1)
@@ -1608,7 +1608,7 @@ number\decimal\decnumber\decDoubleIsInfinite(input_arg1)
 
 **Реализация C:** [decBasic.c:2412 (decFloatIsInfinite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2412)
 
-Источник: [decDouble.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L133) · [decBasic.c:2412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2412) · [decDouble.c:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L121) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-133) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183) · [decBasic.c:2412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2412) · [decDouble.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-121) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1620,7 +1620,7 @@ number\decimal\decnumber\decDoubleIsInfinite(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Десятичный операнд; проверяется целочисленность значения. † |
+| `arg1` | `const: @decDouble` | Десятичный операнд; проверяется целочисленность значения. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1630,7 +1630,7 @@ extern uint32_t decDoubleIsInteger ( const decDouble * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsInteger`](../number.lm2#L6106):**
+**Форма вызова [`decDoubleIsInteger`](../number.lm2#L6208):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsInteger(input_arg1)
@@ -1638,7 +1638,7 @@ number\decimal\decnumber\decDoubleIsInteger(input_arg1)
 
 **Реализация C:** [decBasic.c:2415 (decFloatIsInteger)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2415)
 
-Источник: [decDouble.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L134) · [decBasic.c:2415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2415) · [decDouble.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L122) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-134) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183) · [decBasic.c:2415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2415) · [decDouble.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-122) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1650,7 +1650,7 @@ number\decimal\decnumber\decDoubleIsInteger(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Десятичный операнд; проверяется неотрицательное значение с нулевым показателем и цифрами коэффициента только 0 и 1. † |
+| `arg1` | `const: @decDouble` | Десятичный операнд; проверяется неотрицательное значение с нулевым показателем и цифрами коэффициента только 0 и 1. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1660,7 +1660,7 @@ extern uint32_t decDoubleIsLogical ( const decDouble * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsLogical`](../number.lm2#L6111):**
+**Форма вызова [`decDoubleIsLogical`](../number.lm2#L6214):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsLogical(input_arg1)
@@ -1668,7 +1668,7 @@ number\decimal\decnumber\decDoubleIsLogical(input_arg1)
 
 **Реализация C:** [decBasic.c:2418 (decFloatIsLogical)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2418)
 
-Источник: [decDouble.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L135) · [decBasic.c:2418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2418) · [decDouble.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L123) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-135) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183) · [decBasic.c:2418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2418) · [decDouble.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-123) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1680,7 +1680,7 @@ number\decimal\decnumber\decDoubleIsLogical(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Десятичный операнд; проверяется принадлежность к NaN. † |
+| `arg1` | `const: @decDouble` | Десятичный операнд; проверяется принадлежность к NaN. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1690,7 +1690,7 @@ extern uint32_t decDoubleIsNaN ( const decDouble * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsNaN`](../number.lm2#L6116):**
+**Форма вызова [`decDoubleIsNaN`](../number.lm2#L6219):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsNaN(input_arg1)
@@ -1698,7 +1698,7 @@ number\decimal\decnumber\decDoubleIsNaN(input_arg1)
 
 **Реализация C:** [decBasic.c:2421 (decFloatIsNaN)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2421)
 
-Источник: [decDouble.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L136) · [decBasic.c:2421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2421) · [decDouble.c:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L124) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-136) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183) · [decBasic.c:2421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2421) · [decDouble.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-124) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1710,7 +1710,7 @@ number\decimal\decnumber\decDoubleIsNaN(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Десятичный операнд; проверяется отрицательность значения. † |
+| `arg1` | `const: @decDouble` | Десятичный операнд; проверяется отрицательность значения. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1720,7 +1720,7 @@ extern uint32_t decDoubleIsNegative ( const decDouble * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsNegative`](../number.lm2#L6121):**
+**Форма вызова [`decDoubleIsNegative`](../number.lm2#L6224):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsNegative(input_arg1)
@@ -1728,7 +1728,7 @@ number\decimal\decnumber\decDoubleIsNegative(input_arg1)
 
 **Реализация C:** [decBasic.c:2424 (decFloatIsNegative)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2424)
 
-Источник: [decDouble.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L137) · [decBasic.c:2424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2424) · [decDouble.c:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L125) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-137) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183) · [decBasic.c:2424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2424) · [decDouble.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-125) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1740,7 +1740,7 @@ number\decimal\decnumber\decDoubleIsNegative(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Десятичный операнд; проверяется нормальность конечного числа. † |
+| `arg1` | `const: @decDouble` | Десятичный операнд; проверяется нормальность конечного числа. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1750,7 +1750,7 @@ extern uint32_t decDoubleIsNormal ( const decDouble * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsNormal`](../number.lm2#L6126):**
+**Форма вызова [`decDoubleIsNormal`](../number.lm2#L6229):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsNormal(input_arg1)
@@ -1758,7 +1758,7 @@ number\decimal\decnumber\decDoubleIsNormal(input_arg1)
 
 **Реализация C:** [decBasic.c:2427 (decFloatIsNormal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2427)
 
-Источник: [decDouble.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L138) · [decBasic.c:2427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2427) · [decDouble.c:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L126) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-138) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183) · [decBasic.c:2427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2427) · [decDouble.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-126) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1770,7 +1770,7 @@ number\decimal\decnumber\decDoubleIsNormal(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Десятичный операнд; проверяется положительность значения. † |
+| `arg1` | `const: @decDouble` | Десятичный операнд; проверяется положительность значения. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1780,7 +1780,7 @@ extern uint32_t decDoubleIsPositive ( const decDouble * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsPositive`](../number.lm2#L6131):**
+**Форма вызова [`decDoubleIsPositive`](../number.lm2#L6234):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsPositive(input_arg1)
@@ -1788,7 +1788,7 @@ number\decimal\decnumber\decDoubleIsPositive(input_arg1)
 
 **Реализация C:** [decBasic.c:2436 (decFloatIsPositive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2436)
 
-Источник: [decDouble.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L139) · [decBasic.c:2436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2436) · [decDouble.c:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L127) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-139) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183) · [decBasic.c:2436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2436) · [decDouble.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-127) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1800,7 +1800,7 @@ number\decimal\decnumber\decDoubleIsPositive(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Десятичный операнд; проверяется принадлежность к сигнализирующим NaN. † |
+| `arg1` | `const: @decDouble` | Десятичный операнд; проверяется принадлежность к сигнализирующим NaN. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1810,7 +1810,7 @@ extern uint32_t decDoubleIsSignaling ( const decDouble * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsSignaling`](../number.lm2#L6136):**
+**Форма вызова [`decDoubleIsSignaling`](../number.lm2#L6239):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsSignaling(input_arg1)
@@ -1818,7 +1818,7 @@ number\decimal\decnumber\decDoubleIsSignaling(input_arg1)
 
 **Реализация C:** [decBasic.c:2439 (decFloatIsSignaling)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2439)
 
-Источник: [decDouble.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L140) · [decBasic.c:2439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2439) · [decDouble.c:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L128) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-140) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183) · [decBasic.c:2439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2439) · [decDouble.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-128) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1830,7 +1830,7 @@ number\decimal\decnumber\decDoubleIsSignaling(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Десятичный операнд; проверяется принадлежность к сигнализирующим NaN. † |
+| `arg1` | `const: @decDouble` | Десятичный операнд; проверяется принадлежность к сигнализирующим NaN. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1840,7 +1840,7 @@ extern uint32_t decDoubleIsSignalling ( const decDouble * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsSignalling`](../number.lm2#L6141):**
+**Форма вызова [`decDoubleIsSignalling`](../number.lm2#L6244):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsSignalling(input_arg1)
@@ -1848,7 +1848,7 @@ number\decimal\decnumber\decDoubleIsSignalling(input_arg1)
 
 **Реализация C:** [decBasic.c:2442 (decFloatIsSignalling)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2442)
 
-Источник: [decDouble.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L141) · [decBasic.c:2442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2442) · [decDouble.c:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L129) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-141) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183) · [decBasic.c:2442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2442) · [decDouble.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-129) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1860,7 +1860,7 @@ number\decimal\decnumber\decDoubleIsSignalling(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Десятичный операнд; проверяется установленный знаковый бит, в том числе у нуля и NaN. † |
+| `arg1` | `const: @decDouble` | Десятичный операнд; проверяется установленный знаковый бит, в том числе у нуля и NaN. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1870,7 +1870,7 @@ extern uint32_t decDoubleIsSigned ( const decDouble * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsSigned`](../number.lm2#L6146):**
+**Форма вызова [`decDoubleIsSigned`](../number.lm2#L6249):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsSigned(input_arg1)
@@ -1878,7 +1878,7 @@ number\decimal\decnumber\decDoubleIsSigned(input_arg1)
 
 **Реализация C:** [decBasic.c:2445 (decFloatIsSigned)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2445)
 
-Источник: [decDouble.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L142) · [decBasic.c:2445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2445) · [decDouble.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L130) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-142) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183) · [decBasic.c:2445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2445) · [decDouble.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-130) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1890,7 +1890,7 @@ number\decimal\decnumber\decDoubleIsSigned(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Десятичный операнд; проверяется субнормальность. † |
+| `arg1` | `const: @decDouble` | Десятичный операнд; проверяется субнормальность. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1900,7 +1900,7 @@ extern uint32_t decDoubleIsSubnormal ( const decDouble * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsSubnormal`](../number.lm2#L6151):**
+**Форма вызова [`decDoubleIsSubnormal`](../number.lm2#L6254):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsSubnormal(input_arg1)
@@ -1908,7 +1908,7 @@ number\decimal\decnumber\decDoubleIsSubnormal(input_arg1)
 
 **Реализация C:** [decBasic.c:2448 (decFloatIsSubnormal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2448)
 
-Источник: [decDouble.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L143) · [decBasic.c:2448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2448) · [decDouble.c:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L131) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-143) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183) · [decBasic.c:2448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2448) · [decDouble.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-131) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1920,7 +1920,7 @@ number\decimal\decnumber\decDoubleIsSubnormal(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Десятичный операнд; проверяется нулевое значение. † |
+| `arg1` | `const: @decDouble` | Десятичный операнд; проверяется нулевое значение. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -1930,7 +1930,7 @@ extern uint32_t decDoubleIsZero ( const decDouble * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsZero`](../number.lm2#L6156):**
+**Форма вызова [`decDoubleIsZero`](../number.lm2#L6259):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsZero(input_arg1)
@@ -1938,7 +1938,7 @@ number\decimal\decnumber\decDoubleIsZero(input_arg1)
 
 **Реализация C:** [decBasic.c:2456 (decFloatIsZero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2456)
 
-Источник: [decDouble.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L144) · [decBasic.c:2456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2456) · [decDouble.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L132) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-144) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183) · [decBasic.c:2456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2456) · [decDouble.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-132) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1951,7 +1951,7 @@ number\decimal\decnumber\decDoubleIsZero(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает adjusted exponent как integer либо NaN и т. п. |
-| `arg2` | `@const_decDouble` | Исследуемый decFloat |
+| `arg2` | `const: @decDouble` | Исследуемый decFloat |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -1962,7 +1962,7 @@ extern decDouble * decDoubleLogB ( decDouble * , const decDouble * , decContext 
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleLogB`](../number.lm2#L4724):**
+**Форма вызова [`decDoubleLogB`](../number.lm2#L4801):**
 
 ```lm2
 number\decimal\decnumber\decDoubleLogB(input_arg1 input_arg2 input_arg3)
@@ -1970,7 +1970,7 @@ number\decimal\decnumber\decDoubleLogB(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:2475 (decFloatLogB)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2475)
 
-Источник: [decDouble.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L90) · [decBasic.c:2463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2463) · [decDouble.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L78) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2464) · [decBasic.c:2465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2465)
+Источник: [decDouble.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-90) · [Адаптер LMX: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4777) · [decBasic.c:2463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2463) · [decDouble.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-78) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4777) · [decBasic.c:2464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2464) · [decBasic.c:2465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2465)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1983,8 +1983,8 @@ number\decimal\decnumber\decDoubleLogB(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает выбранный decFloat |
-| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
-| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg2` | `const: @decDouble` | Первый decFloat (lhs) |
+| `arg3` | `const: @decDouble` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -1995,7 +1995,7 @@ extern decDouble * decDoubleMax ( decDouble * , const decDouble * , const decDou
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleMax`](../number.lm2#L4583):**
+**Форма вызова [`decDoubleMax`](../number.lm2#L4657):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMax(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2003,7 +2003,7 @@ number\decimal\decnumber\decDoubleMax(input_arg1 input_arg2 input_arg3 input_arg
 
 **Реализация C:** [decBasic.c:2519 (decFloatMax)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2519)
 
-Источник: [decDouble.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L91) · [decBasic.c:2511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2511) · [decDouble.c:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L79) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2512) · [decBasic.c:2513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2513) · [decBasic.c:2514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2514)
+Источник: [decDouble.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-91) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:2511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2511) · [decDouble.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-79) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:2512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2512) · [decBasic.c:2513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2513) · [decBasic.c:2514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2514)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2016,8 +2016,8 @@ number\decimal\decnumber\decDoubleMax(input_arg1 input_arg2 input_arg3 input_arg
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает выбранный decFloat |
-| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
-| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg2` | `const: @decDouble` | Первый decFloat (lhs) |
+| `arg3` | `const: @decDouble` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -2028,7 +2028,7 @@ extern decDouble * decDoubleMaxMag ( decDouble * , const decDouble * , const dec
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleMaxMag`](../number.lm2#L4591):**
+**Форма вызова [`decDoubleMaxMag`](../number.lm2#L4665):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2036,7 +2036,7 @@ number\decimal\decnumber\decDoubleMaxMag(input_arg1 input_arg2 input_arg3 input_
 
 **Реализация C:** [decBasic.c:2552 (decFloatMaxMag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2552)
 
-Источник: [decDouble.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L92) · [decBasic.c:2543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2543) · [decDouble.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L80) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2544) · [decBasic.c:2545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2545) · [decBasic.c:2546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2546)
+Источник: [decDouble.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-92) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:2543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2543) · [decDouble.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-80) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:2544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2544) · [decBasic.c:2545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2545) · [decBasic.c:2546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2546)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2049,8 +2049,8 @@ number\decimal\decnumber\decDoubleMaxMag(input_arg1 input_arg2 input_arg3 input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает выбранный decFloat |
-| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
-| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg2` | `const: @decDouble` | Первый decFloat (lhs) |
+| `arg3` | `const: @decDouble` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -2061,7 +2061,7 @@ extern decDouble * decDoubleMin ( decDouble * , const decDouble * , const decDou
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleMin`](../number.lm2#L4599):**
+**Форма вызова [`decDoubleMin`](../number.lm2#L4673):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMin(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2069,7 +2069,7 @@ number\decimal\decnumber\decDoubleMin(input_arg1 input_arg2 input_arg3 input_arg
 
 **Реализация C:** [decBasic.c:2578 (decFloatMin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2578)
 
-Источник: [decDouble.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L93) · [decBasic.c:2570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2570) · [decDouble.c:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L81) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2571) · [decBasic.c:2572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2572) · [decBasic.c:2573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2573)
+Источник: [decDouble.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-93) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:2570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2570) · [decDouble.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-81) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:2571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2571) · [decBasic.c:2572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2572) · [decBasic.c:2573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2573)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2082,8 +2082,8 @@ number\decimal\decnumber\decDoubleMin(input_arg1 input_arg2 input_arg3 input_arg
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает выбранный decFloat |
-| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
-| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg2` | `const: @decDouble` | Первый decFloat (lhs) |
+| `arg3` | `const: @decDouble` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -2094,7 +2094,7 @@ extern decDouble * decDoubleMinMag ( decDouble * , const decDouble * , const dec
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleMinMag`](../number.lm2#L4607):**
+**Форма вызова [`decDoubleMinMag`](../number.lm2#L4681):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2102,7 +2102,7 @@ number\decimal\decnumber\decDoubleMinMag(input_arg1 input_arg2 input_arg3 input_
 
 **Реализация C:** [decBasic.c:2611 (decFloatMinMag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2611)
 
-Источник: [decDouble.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L94) · [decBasic.c:2602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2602) · [decDouble.c:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L82) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2603) · [decBasic.c:2604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2604) · [decBasic.c:2605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2605)
+Источник: [decDouble.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-94) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:2602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2602) · [decDouble.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-82) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:2603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2603) · [decBasic.c:2604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2604) · [decBasic.c:2605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2605)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2115,7 +2115,7 @@ number\decimal\decnumber\decDoubleMinMag(input_arg1 input_arg2 input_arg3 input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает canonicalized 0-df |
-| `arg2` | `@const_decDouble` | decFloat для операции minus |
+| `arg2` | `const: @decDouble` | decFloat для операции minus |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -2126,7 +2126,7 @@ extern decDouble * decDoubleMinus ( decDouble * , const decDouble * , decContext
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleMinus`](../number.lm2#L4731):**
+**Форма вызова [`decDoubleMinus`](../number.lm2#L4808):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMinus(input_arg1 input_arg2 input_arg3)
@@ -2134,7 +2134,7 @@ number\decimal\decnumber\decDoubleMinus(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:2640 (decFloatMinus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2640)
 
-Источник: [decDouble.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L95) · [decBasic.c:2629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2629) · [decDouble.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L83) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2630) · [decBasic.c:2631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2631)
+Источник: [decDouble.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-95) · [Адаптер LMX: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4777) · [decBasic.c:2629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2629) · [decDouble.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-83) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4777) · [decBasic.c:2630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2630) · [decBasic.c:2631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2631)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2147,8 +2147,8 @@ number\decimal\decnumber\decDoubleMinus(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает результат умножения dfl и dfr: |
-| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
-| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg2` | `const: @decDouble` | Первый decFloat (lhs) |
+| `arg3` | `const: @decDouble` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -2159,7 +2159,7 @@ extern decDouble * decDoubleMultiply ( decDouble * , const decDouble * , const d
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleMultiply`](../number.lm2#L4615):**
+**Форма вызова [`decDoubleMultiply`](../number.lm2#L4689):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2167,7 +2167,7 @@ number\decimal\decnumber\decDoubleMultiply(input_arg1 input_arg2 input_arg3 inpu
 
 **Реализация C:** [decBasic.c:2659 (decFloatMultiply)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2659)
 
-Источник: [decDouble.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L96) · [decBasic.c:2652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2652) · [decDouble.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L84) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2653) · [decBasic.c:2654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2654) · [decBasic.c:2655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2655)
+Источник: [decDouble.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-96) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:2652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2652) · [decDouble.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-84) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:2653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2653) · [decBasic.c:2654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2654) · [decBasic.c:2655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2655)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичная система счисления](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%81%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2180,7 +2180,7 @@ number\decimal\decnumber\decDoubleMultiply(input_arg1 input_arg2 input_arg3 inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает следующий меньший decFloat |
-| `arg2` | `@const_decDouble` | Начальный decFloat |
+| `arg2` | `const: @decDouble` | Начальный decFloat |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -2191,7 +2191,7 @@ extern decDouble * decDoubleNextMinus ( decDouble * , const decDouble * , decCon
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleNextMinus`](../number.lm2#L4738):**
+**Форма вызова [`decDoubleNextMinus`](../number.lm2#L4815):**
 
 ```lm2
 number\decimal\decnumber\decDoubleNextMinus(input_arg1 input_arg2 input_arg3)
@@ -2199,7 +2199,7 @@ number\decimal\decnumber\decDoubleNextMinus(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:2692 (decFloatNextMinus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2692)
 
-Источник: [decDouble.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L97) · [decBasic.c:2684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2684) · [decDouble.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L85) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2685) · [decBasic.c:2686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2686)
+Источник: [decDouble.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-97) · [Адаптер LMX: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4777) · [decBasic.c:2684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2684) · [decDouble.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-85) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4777) · [decBasic.c:2685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2685) · [decBasic.c:2686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2686)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2212,7 +2212,7 @@ number\decimal\decnumber\decDoubleNextMinus(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает следующий больший decFloat |
-| `arg2` | `@const_decDouble` | Начальный decFloat |
+| `arg2` | `const: @decDouble` | Начальный decFloat |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -2223,7 +2223,7 @@ extern decDouble * decDoubleNextPlus ( decDouble * , const decDouble * , decCont
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleNextPlus`](../number.lm2#L4745):**
+**Форма вызова [`decDoubleNextPlus`](../number.lm2#L4822):**
 
 ```lm2
 number\decimal\decnumber\decDoubleNextPlus(input_arg1 input_arg2 input_arg3)
@@ -2231,7 +2231,7 @@ number\decimal\decnumber\decDoubleNextPlus(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:2735 (decFloatNextPlus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2735)
 
-Источник: [decDouble.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L98) · [decBasic.c:2727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2727) · [decDouble.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L86) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2728) · [decBasic.c:2729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2729)
+Источник: [decDouble.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-98) · [Адаптер LMX: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4777) · [decBasic.c:2727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2727) · [decDouble.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-86) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4777) · [decBasic.c:2728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2728) · [decBasic.c:2729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2729)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2244,8 +2244,8 @@ number\decimal\decnumber\decDoubleNextPlus(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает следующий decFloat |
-| `arg2` | `@const_decDouble` | Начальный decFloat |
-| `arg3` | `@const_decDouble` | decFloat, в направлении которого выполняется переход |
+| `arg2` | `const: @decDouble` | Начальный decFloat |
+| `arg3` | `const: @decDouble` | decFloat, в направлении которого выполняется переход |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -2256,7 +2256,7 @@ extern decDouble * decDoubleNextToward ( decDouble * , const decDouble * , const
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleNextToward`](../number.lm2#L4623):**
+**Форма вызова [`decDoubleNextToward`](../number.lm2#L4697):**
 
 ```lm2
 number\decimal\decnumber\decDoubleNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2264,7 +2264,7 @@ number\decimal\decnumber\decDoubleNextToward(input_arg1 input_arg2 input_arg3 in
 
 **Реализация C:** [decBasic.c:2781 (decFloatNextToward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2781)
 
-Источник: [decDouble.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L99) · [decBasic.c:2771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2771) · [decDouble.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L87) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2772) · [decBasic.c:2773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2773) · [decBasic.c:2774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2774)
+Источник: [decDouble.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-99) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:2771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2771) · [decDouble.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-87) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:2772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2772) · [decBasic.c:2773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2773) · [decBasic.c:2774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2774)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2277,8 +2277,8 @@ number\decimal\decnumber\decDoubleNextToward(input_arg1 input_arg2 input_arg3 in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает результат OR для dfl и dfr |
-| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
-| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg2` | `const: @decDouble` | Первый decFloat (lhs) |
+| `arg3` | `const: @decDouble` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -2289,7 +2289,7 @@ extern decDouble * decDoubleOr ( decDouble * , const decDouble * , const decDoub
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleOr`](../number.lm2#L4631):**
+**Форма вызова [`decDoubleOr`](../number.lm2#L4705):**
 
 ```lm2
 number\decimal\decnumber\decDoubleOr(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2309,7 +2309,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [decBasic.c:2845 (decFloatOr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2845)
 
-Источник: [decDouble.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L100) · [decBasic.c:2836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2836) · [decDouble.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L88) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2837) · [decBasic.c:2838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2838) · [decBasic.c:2839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2839)
+Источник: [decDouble.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-100) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:2836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2836) · [decDouble.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-88) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:2837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2837) · [decBasic.c:2838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2838) · [decBasic.c:2839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2839)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2322,7 +2322,7 @@ int: hasAddress address != 0
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает canonicalized 0+df |
-| `arg2` | `@const_decDouble` | decFloat для операции plus |
+| `arg2` | `const: @decDouble` | decFloat для операции plus |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -2333,7 +2333,7 @@ extern decDouble * decDoublePlus ( decDouble * , const decDouble * , decContext 
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoublePlus`](../number.lm2#L4752):**
+**Форма вызова [`decDoublePlus`](../number.lm2#L4829):**
 
 ```lm2
 number\decimal\decnumber\decDoublePlus(input_arg1 input_arg2 input_arg3)
@@ -2341,7 +2341,7 @@ number\decimal\decnumber\decDoublePlus(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:2879 (decFloatPlus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2879)
 
-Источник: [decDouble.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L101) · [decBasic.c:2868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2868) · [decDouble.c:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L89) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2869) · [decBasic.c:2870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2870)
+Источник: [decDouble.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-101) · [Адаптер LMX: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4777) · [decBasic.c:2868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2868) · [decDouble.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-89) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4777) · [decBasic.c:2869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2869) · [decBasic.c:2870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2870)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2354,8 +2354,8 @@ number\decimal\decnumber\decDoublePlus(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает результат quantizing dfl в соответствии с dfr |
-| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
-| `arg3` | `@const_decDouble` | Второй decFloat (rhs), задающий exponent |
+| `arg2` | `const: @decDouble` | Первый decFloat (lhs) |
+| `arg3` | `const: @decDouble` | Второй decFloat (rhs), задающий exponent |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -2366,7 +2366,7 @@ extern decDouble * decDoubleQuantize ( decDouble * , const decDouble * , const d
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleQuantize`](../number.lm2#L4639):**
+**Форма вызова [`decDoubleQuantize`](../number.lm2#L4713):**
 
 ```lm2
 number\decimal\decnumber\decDoubleQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2374,7 +2374,7 @@ number\decimal\decnumber\decDoubleQuantize(input_arg1 input_arg2 input_arg3 inpu
 
 **Реализация C:** [decBasic.c:2899 (decFloatQuantize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2899)
 
-Источник: [decDouble.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L102) · [decBasic.c:2890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2890) · [decDouble.c:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L90) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2891) · [decBasic.c:2892](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2892) · [decBasic.c:2893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2893)
+Источник: [decDouble.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-102) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:2890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2890) · [decDouble.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-90) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:2891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2891) · [decBasic.c:2892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2892) · [decBasic.c:2893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2893)
 
 **По теме:** [DevDocs: Числовые преобразования в C: по теме](https://devdocs.io/c/language/conversion) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2386,7 +2386,7 @@ number\decimal\decnumber\decDoubleQuantize(input_arg1 input_arg2 input_arg3 inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Любой decFloat этого format |
+| `arg1` | `const: @decDouble` | Любой decFloat этого format |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -2396,7 +2396,7 @@ extern uint32_t decDoubleRadix ( const decDouble * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleRadix`](../number.lm2#L6161):**
+**Форма вызова [`decDoubleRadix`](../number.lm2#L6264):**
 
 ```lm2
 number\decimal\decnumber\decDoubleRadix(input_arg1)
@@ -2404,7 +2404,7 @@ number\decimal\decnumber\decDoubleRadix(input_arg1)
 
 **Реализация C:** [decCommon.c:1142 (decFloatRadix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1142)
 
-Источник: [decDouble.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L145) · [decCommon.c:1140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1140) · [decDouble.c:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L133) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-145) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183) · [decCommon.c:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1140) · [decDouble.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-133) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6183)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2417,7 +2417,7 @@ number\decimal\decnumber\decDoubleRadix(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает reduced decFloat |
-| `arg2` | `@const_decDouble` | Исходный decFloat |
+| `arg2` | `const: @decDouble` | Исходный decFloat |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -2428,7 +2428,7 @@ extern decDouble * decDoubleReduce ( decDouble * , const decDouble * , decContex
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleReduce`](../number.lm2#L4759):**
+**Форма вызова [`decDoubleReduce`](../number.lm2#L4836):**
 
 ```lm2
 number\decimal\decnumber\decDoubleReduce(input_arg1 input_arg2 input_arg3)
@@ -2436,7 +2436,7 @@ number\decimal\decnumber\decDoubleReduce(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:3189 (decFloatReduce)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3189)
 
-Источник: [decDouble.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L103) · [decBasic.c:3179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3179) · [decDouble.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L91) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3180) · [decBasic.c:3181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3181)
+Источник: [decDouble.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-103) · [Адаптер LMX: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4777) · [decBasic.c:3179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3179) · [decDouble.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-91) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4777) · [decBasic.c:3180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3180) · [decBasic.c:3181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3181)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2449,8 +2449,8 @@ number\decimal\decnumber\decDoubleReduce(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает remainder деления dfl на dfr: |
-| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
-| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg2` | `const: @decDouble` | Первый decFloat (lhs) |
+| `arg3` | `const: @decDouble` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -2461,7 +2461,7 @@ extern decDouble * decDoubleRemainder ( decDouble * , const decDouble * , const 
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleRemainder`](../number.lm2#L4647):**
+**Форма вызова [`decDoubleRemainder`](../number.lm2#L4721):**
 
 ```lm2
 number\decimal\decnumber\decDoubleRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2469,7 +2469,7 @@ number\decimal\decnumber\decDoubleRemainder(input_arg1 input_arg2 input_arg3 inp
 
 **Реализация C:** [decBasic.c:3226 (decFloatRemainder)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3226)
 
-Источник: [decDouble.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L104) · [decBasic.c:3219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3219) · [decDouble.c:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L92) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3220) · [decBasic.c:3221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3221) · [decBasic.c:3222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3222)
+Источник: [decDouble.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-104) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:3219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3219) · [decDouble.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-92) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:3220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3220) · [decBasic.c:3221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3221) · [decBasic.c:3222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3222)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичная система счисления](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%81%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2482,8 +2482,8 @@ number\decimal\decnumber\decDoubleRemainder(input_arg1 input_arg2 input_arg3 inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает remainder деления dfl на dfr: |
-| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
-| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg2` | `const: @decDouble` | Первый decFloat (lhs) |
+| `arg3` | `const: @decDouble` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -2494,7 +2494,7 @@ extern decDouble * decDoubleRemainderNear ( decDouble * , const decDouble * , co
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleRemainderNear`](../number.lm2#L4655):**
+**Форма вызова [`decDoubleRemainderNear`](../number.lm2#L4729):**
 
 ```lm2
 number\decimal\decnumber\decDoubleRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2502,7 +2502,7 @@ number\decimal\decnumber\decDoubleRemainderNear(input_arg1 input_arg2 input_arg3
 
 **Реализация C:** [decBasic.c:3243 (decFloatRemainderNear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3243)
 
-Источник: [decDouble.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L105) · [decBasic.c:3235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3235) · [decDouble.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L93) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3236) · [decBasic.c:3237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3237) · [decBasic.c:3238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3238)
+Источник: [decDouble.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-105) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:3235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3235) · [decDouble.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-93) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:3236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3236) · [decBasic.c:3237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3237) · [decBasic.c:3238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3238)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2515,8 +2515,8 @@ number\decimal\decnumber\decDoubleRemainderNear(input_arg1 input_arg2 input_arg3
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Место для записи десятичного числа после циклического сдвига коэффициента. † |
-| `arg2` | `@const_decDouble` | Десятичное число, цифры коэффициента которого циклически сдвигаются с сохранением знака и показателя. † |
-| `arg3` | `@const_decDouble` | Целое десятичное число цифр сдвига: положительное — влево, отрицательное — вправо. † |
+| `arg2` | `const: @decDouble` | Десятичное число, цифры коэффициента которого циклически сдвигаются с сохранением знака и показателя. † |
+| `arg3` | `const: @decDouble` | Целое десятичное число цифр сдвига: положительное — влево, отрицательное — вправо. † |
 | `arg4` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 
 **Тип результата LMX:** `@decDouble`.
@@ -2527,7 +2527,7 @@ extern decDouble * decDoubleRotate ( decDouble * , const decDouble * , const dec
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleRotate`](../number.lm2#L4663):**
+**Форма вызова [`decDoubleRotate`](../number.lm2#L4739):**
 
 ```lm2
 number\decimal\decnumber\decDoubleRotate(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2535,7 +2535,7 @@ number\decimal\decnumber\decDoubleRotate(input_arg1 input_arg2 input_arg3 input_
 
 **Реализация C:** [decBasic.c:3268 (decFloatRotate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3268)
 
-Источник: [decDouble.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L106) · [decBasic.c:3268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3268) · [decDouble.c:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L94) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-106) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:3268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3268) · [decDouble.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-94) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2547,8 +2547,8 @@ number\decimal\decnumber\decDoubleRotate(input_arg1 input_arg2 input_arg3 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Первый decFloat (lhs) |
-| `arg2` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg1` | `const: @decDouble` | Первый decFloat (lhs) |
+| `arg2` | `const: @decDouble` | Второй decFloat (rhs) |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -2558,7 +2558,7 @@ extern uint32_t decDoubleSameQuantum ( const decDouble * , const decDouble * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleSameQuantum`](../number.lm2#L6049):**
+**Форма вызова [`decDoubleSameQuantum`](../number.lm2#L6151):**
 
 ```lm2
 number\decimal\decnumber\decDoubleSameQuantum(input_arg1 input_arg2)
@@ -2566,7 +2566,7 @@ number\decimal\decnumber\decDoubleSameQuantum(input_arg1 input_arg2)
 
 **Реализация C:** [decBasic.c:3328 (decFloatSameQuantum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3328)
 
-Источник: [decDouble.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L146) · [decBasic.c:3322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3322) · [decDouble.c:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L134) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3323)
+Источник: [decDouble.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-146) · [Адаптер LMX: number.lm2:6144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6144) · [decBasic.c:3322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3322) · [decDouble.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-134) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6144) · [decBasic.c:3323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3323)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2579,8 +2579,8 @@ number\decimal\decnumber\decDoubleSameQuantum(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Десятичный объект для записи dfl, умноженного на десять в степени dfr. † |
-| `arg2` | `@const_decDouble` | Десятичное число, умножаемое на степень десяти. † |
-| `arg3` | `@const_decDouble` | Целый десятичный показатель степени десяти, на которую умножается dfl. † |
+| `arg2` | `const: @decDouble` | Десятичное число, умножаемое на степень десяти. † |
+| `arg3` | `const: @decDouble` | Целый десятичный показатель степени десяти, на которую умножается dfl. † |
 | `arg4` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 
 **Тип результата LMX:** `@decDouble`.
@@ -2591,7 +2591,7 @@ extern decDouble * decDoubleScaleB ( decDouble * , const decDouble * , const dec
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleScaleB`](../number.lm2#L4671):**
+**Форма вызова [`decDoubleScaleB`](../number.lm2#L4748):**
 
 ```lm2
 number\decimal\decnumber\decDoubleScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2599,7 +2599,7 @@ number\decimal\decnumber\decDoubleScaleB(input_arg1 input_arg2 input_arg3 input_
 
 **Реализация C:** [decBasic.c:3353 (decFloatScaleB)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3353)
 
-Источник: [decDouble.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L107) · [decBasic.c:3353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3353) · [decDouble.c:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L95) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-107) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:3353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3353) · [decDouble.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-95) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2612,7 +2612,7 @@ number\decimal\decnumber\decDoubleScaleB(input_arg1 input_arg2 input_arg3 input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Целевой decFloat, также источник exponent/special value |
-| `arg2` | `const_uint8_t_ptr` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. |
+| `arg2` | `const: @uint8_t` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. |
 | `arg3` | `int32_t` | DECFLOAT_Sign для установки sign bit, иначе 0 |
 
 **Тип результата LMX:** `@decDouble`.
@@ -2623,7 +2623,7 @@ extern decDouble * decDoubleSetCoefficient ( decDouble * , const uint8_t * , int
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleSetCoefficient`](../number.lm2#L4381):**
+**Форма вызова [`decDoubleSetCoefficient`](../number.lm2#L4454):**
 
 ```lm2
 number\decimal\decnumber\decDoubleSetCoefficient(input_arg1 input_arg2 input_arg3)
@@ -2631,7 +2631,7 @@ number\decimal\decnumber\decDoubleSetCoefficient(input_arg1 input_arg2 input_arg
 
 **Реализация C:** [decCommon.c:1095 (decFloatSetCoefficient)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1095)
 
-Источник: [decDouble.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L68) · [decCommon.c:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1086) · [decDouble.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L56) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1087) · [decCommon.c:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1090)
+Источник: [decDouble.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-68) · [Адаптер LMX: number.lm2:4444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4444) · [decCommon.c:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1086) · [decDouble.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-56) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4444) · [decCommon.c:1087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1087) · [decCommon.c:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1090)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2655,7 +2655,7 @@ extern decDouble * decDoubleSetExponent ( decDouble * , decContext * , int32_t )
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleSetExponent`](../number.lm2#L4810):**
+**Форма вызова [`decDoubleSetExponent`](../number.lm2#L4890):**
 
 ```lm2
 number\decimal\decnumber\decDoubleSetExponent(input_arg1 input_arg2 input_arg3)
@@ -2663,7 +2663,7 @@ number\decimal\decnumber\decDoubleSetExponent(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decCommon.c:1123 (decFloatSetExponent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1123)
 
-Источник: [decDouble.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L69) · [decCommon.c:1115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1115) · [decDouble.c:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L57) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1116) · [decCommon.c:1117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1117)
+Источник: [decDouble.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-69) · [Адаптер LMX: number.lm2:4881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4881) · [decCommon.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1115) · [decDouble.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-57) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4881) · [decCommon.c:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1116) · [decCommon.c:1117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1117)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2676,8 +2676,8 @@ number\decimal\decnumber\decDoubleSetExponent(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает результат shift для dfl |
-| `arg2` | `@const_decDouble` | Исходный decFloat для shift |
-| `arg3` | `@const_decDouble` | Число digits для shift: integer (с q=0) |
+| `arg2` | `const: @decDouble` | Исходный decFloat для shift |
+| `arg3` | `const: @decDouble` | Число digits для shift: integer (с q=0) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -2688,7 +2688,7 @@ extern decDouble * decDoubleShift ( decDouble * , const decDouble * , const decD
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleShift`](../number.lm2#L4679):**
+**Форма вызова [`decDoubleShift`](../number.lm2#L4756):**
 
 ```lm2
 number\decimal\decnumber\decDoubleShift(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2696,7 +2696,7 @@ number\decimal\decnumber\decDoubleShift(input_arg1 input_arg2 input_arg3 input_a
 
 **Реализация C:** [decBasic.c:3398 (decFloatShift)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3398)
 
-Источник: [decDouble.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L108) · [decBasic.c:3383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3383) · [decDouble.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L96) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3384) · [decBasic.c:3385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3385) · [decBasic.c:3386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3386)
+Источник: [decDouble.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-108) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:3383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3383) · [decDouble.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-96) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:3384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3384) · [decBasic.c:3385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3385) · [decBasic.c:3386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3386)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2708,8 +2708,8 @@ number\decimal\decnumber\decDoubleShift(input_arg1 input_arg2 input_arg3 input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Отображаемый decFloat |
-| `arg2` | `const_char_ptr` | Tag string, отображаемая вместе с числом |
+| `arg1` | `const: @decDouble` | Отображаемый decFloat |
+| `arg2` | `const: @char` | Tag string, отображаемая вместе с числом |
 
 ```c
 extern void decDoubleShow ( const decDouble * , const char * )
@@ -2717,7 +2717,7 @@ extern void decDoubleShow ( const decDouble * , const char * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`decDoubleShow`](../number.lm2#L3786):**
+**Форма вызова [`decDoubleShow`](../number.lm2#L3832):**
 
 ```lm2
 number\decimal\decnumber\decDoubleShow(input_arg1 input_arg2)
@@ -2725,7 +2725,7 @@ number\decimal\decnumber\decDoubleShow(input_arg1 input_arg2)
 
 **Реализация C:** [decCommon.c:1156 (decFloatShow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1156)
 
-Источник: [decDouble.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L70) · [decCommon.c:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1151) · [decDouble.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L58) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1152)
+Источник: [decDouble.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-70) · [Адаптер LMX: number.lm2:3826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3826) · [decCommon.c:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1151) · [decDouble.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-58) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:3826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3826) · [decCommon.c:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1152)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2738,8 +2738,8 @@ number\decimal\decnumber\decDoubleShow(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает результат вычитания dfr из dfl: |
-| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
-| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg2` | `const: @decDouble` | Первый decFloat (lhs) |
+| `arg3` | `const: @decDouble` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -2750,7 +2750,7 @@ extern decDouble * decDoubleSubtract ( decDouble * , const decDouble * , const d
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleSubtract`](../number.lm2#L4687):**
+**Форма вызова [`decDoubleSubtract`](../number.lm2#L4764):**
 
 ```lm2
 number\decimal\decnumber\decDoubleSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2758,7 +2758,7 @@ number\decimal\decnumber\decDoubleSubtract(input_arg1 input_arg2 input_arg3 inpu
 
 **Реализация C:** [decBasic.c:3457 (decFloatSubtract)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3457)
 
-Источник: [decDouble.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L109) · [decBasic.c:3450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3450) · [decDouble.c:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L97) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3451) · [decBasic.c:3452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3452) · [decBasic.c:3453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3453)
+Источник: [decDouble.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-109) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:3450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3450) · [decDouble.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-97) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:3451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3451) · [decBasic.c:3452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3452) · [decBasic.c:3453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3453)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичная система счисления](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%81%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2770,7 +2770,7 @@ number\decimal\decnumber\decDoubleSubtract(input_arg1 input_arg2 input_arg3 inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Исходный decFloat |
+| `arg1` | `const: @decDouble` | Исходный decFloat |
 | `arg2` | `@int32_t` | Получит unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
 | `arg3` | `@uint8_t` | Место для записи DECPMAX bytes, по одной BCD digit в каждом byte (BCD8 encoding); если df является NaN, первый byte будет zero, а при бесконечном df все bytes будут zero |
 
@@ -2782,7 +2782,7 @@ extern int32_t decDoubleToBCD ( const decDouble * , int32_t * , uint8_t * )
 
 **Нативный результат:** `int32_t`.
 
-**Форма вызова [`decDoubleToBCD`](../number.lm2#L3873):**
+**Форма вызова [`decDoubleToBCD`](../number.lm2#L3927):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToBCD(input_arg1 input_arg2 input_arg3)
@@ -2790,7 +2790,7 @@ number\decimal\decnumber\decDoubleToBCD(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decCommon.c:1191 (decFloatToBCD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1191)
 
-Источник: [decDouble.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L71) · [decCommon.c:1180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1180) · [decDouble.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L59) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1181) · [decCommon.c:1183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1183)
+Источник: [decDouble.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-71) · [Адаптер LMX: number.lm2:3916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3916) · [decCommon.c:1180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1180) · [decDouble.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-59) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:3916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3916) · [decCommon.c:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1181) · [decCommon.c:1183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1183)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2802,7 +2802,7 @@ number\decimal\decnumber\decDoubleToBCD(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Преобразуемое число в format decFloat |
+| `arg1` | `const: @decDouble` | Преобразуемое число в format decFloat |
 | `arg2` | `@char` | String, в которой будет размещён результат |
 
 **Тип результата LMX:** `@char`.
@@ -2813,7 +2813,7 @@ extern char * decDoubleToEngString ( const decDouble * , char * )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`decDoubleToEngString`](../number.lm2#L3798):**
+**Форма вызова [`decDoubleToEngString`](../number.lm2#L3844):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToEngString(input_arg1 input_arg2)
@@ -2821,7 +2821,7 @@ number\decimal\decnumber\decDoubleToEngString(input_arg1 input_arg2)
 
 **Реализация C:** [decCommon.c:1221 (decFloatToEngString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1221)
 
-Источник: [decDouble.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L72) · [decCommon.c:1212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1212) · [decDouble.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L60) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1213)
+Источник: [decDouble.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-72) · [Адаптер LMX: number.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3837) · [decCommon.c:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1212) · [decDouble.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-60) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3837) · [decCommon.c:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1213)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2833,7 +2833,7 @@ number\decimal\decnumber\decDoubleToEngString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Десятичный операнд для преобразования в возвращаемое 32-битное целое. † |
+| `arg1` | `const: @decDouble` | Десятичный операнд для преобразования в возвращаемое 32-битное целое. † |
 | `arg2` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 | `arg3` | `enum_rounding` | Явно заданный режим округления этого преобразования, используемый вместо режима из контекста. † |
 
@@ -2845,7 +2845,7 @@ extern int32_t decDoubleToInt32 ( const decDouble * , decContext * , enum roundi
 
 **Нативный результат:** `int32_t`.
 
-**Форма вызова [`decDoubleToInt32`](../number.lm2#L3818):**
+**Форма вызова [`decDoubleToInt32`](../number.lm2#L3866):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToInt32(input_arg1 input_arg2 input_arg3)
@@ -2853,7 +2853,7 @@ number\decimal\decnumber\decDoubleToInt32(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:3488 (decFloatToInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3488)
 
-Источник: [decDouble.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L73) · [decBasic.c:3488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3488) · [decDouble.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L61) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-73) · [Адаптер LMX: number.lm2:3855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3855) · [decBasic.c:3488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3488) · [decDouble.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-61) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:3855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3855)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2865,7 +2865,7 @@ number\decimal\decnumber\decDoubleToInt32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Десятичный операнд для преобразования в возвращаемое 32-битное целое. † |
+| `arg1` | `const: @decDouble` | Десятичный операнд для преобразования в возвращаемое 32-битное целое. † |
 | `arg2` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 | `arg3` | `enum_rounding` | Явно заданный режим округления этого преобразования, используемый вместо режима из контекста. † |
 
@@ -2877,7 +2877,7 @@ extern int32_t decDoubleToInt32Exact ( const decDouble * , decContext * , enum r
 
 **Нативный результат:** `int32_t`.
 
-**Форма вызова [`decDoubleToInt32Exact`](../number.lm2#L3825):**
+**Форма вызова [`decDoubleToInt32Exact`](../number.lm2#L3875):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToInt32Exact(input_arg1 input_arg2 input_arg3)
@@ -2885,7 +2885,7 @@ number\decimal\decnumber\decDoubleToInt32Exact(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:3492 (decFloatToInt32Exact)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3492)
 
-Источник: [decDouble.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L74) · [decBasic.c:3492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3492) · [decDouble.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L62) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-74) · [Адаптер LMX: number.lm2:3855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3855) · [decBasic.c:3492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3492) · [decDouble.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-62) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:3855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3855)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2898,7 +2898,7 @@ number\decimal\decnumber\decDoubleToInt32Exact(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Десятичный объект для записи округлённого целого значения. † |
-| `arg2` | `@const_decDouble` | Десятичное число, округляемое до целого десятичного значения. † |
+| `arg2` | `const: @decDouble` | Десятичное число, округляемое до целого десятичного значения. † |
 | `arg3` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 
 **Тип результата LMX:** `@decDouble`.
@@ -2909,7 +2909,7 @@ extern decDouble * decDoubleToIntegralExact ( decDouble * , const decDouble * , 
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleToIntegralExact`](../number.lm2#L4766):**
+**Форма вызова [`decDoubleToIntegralExact`](../number.lm2#L4844):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToIntegralExact(input_arg1 input_arg2 input_arg3)
@@ -2917,7 +2917,7 @@ number\decimal\decnumber\decDoubleToIntegralExact(input_arg1 input_arg2 input_ar
 
 **Реализация C:** [decBasic.c:3512 (decFloatToIntegralExact)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3512)
 
-Источник: [decDouble.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L111) · [decBasic.c:3512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3512) · [decDouble.c:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L99) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-111) · [Адаптер LMX: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4777) · [decBasic.c:3512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3512) · [decDouble.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-99) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4777)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2930,7 +2930,7 @@ number\decimal\decnumber\decDoubleToIntegralExact(input_arg1 input_arg2 input_ar
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Десятичный объект для записи округлённого целого значения. † |
-| `arg2` | `@const_decDouble` | Десятичное число, округляемое до целого десятичного значения. † |
+| `arg2` | `const: @decDouble` | Десятичное число, округляемое до целого десятичного значения. † |
 | `arg3` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 | `arg4` | `enum_rounding` | Явно заданный режим округления этого преобразования, используемый вместо режима из контекста. † |
 
@@ -2942,7 +2942,7 @@ extern decDouble * decDoubleToIntegralValue ( decDouble * , const decDouble * , 
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleToIntegralValue`](../number.lm2#L4782):**
+**Форма вызова [`decDoubleToIntegralValue`](../number.lm2#L4862):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2950,7 +2950,7 @@ number\decimal\decnumber\decDoubleToIntegralValue(input_arg1 input_arg2 input_ar
 
 **Реализация C:** [decBasic.c:3508 (decFloatToIntegralValue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3508)
 
-Источник: [decDouble.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L110) · [decBasic.c:3508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3508) · [decDouble.c:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L98) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-110) · [Адаптер LMX: number.lm2:4849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4849) · [decBasic.c:3508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3508) · [decDouble.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-98) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4849)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2962,7 +2962,7 @@ number\decimal\decnumber\decDoubleToIntegralValue(input_arg1 input_arg2 input_ar
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Исходный decFloat |
+| `arg1` | `const: @decDouble` | Исходный decFloat |
 | `arg2` | `@int32_t` | Получит unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
 | `arg3` | `@uint8_t` | Место для записи DECPMAX nibbles с sign в последнем nibble (0x0c для +, 0x0d для -); у NaN первый nibble равен zero, infinity представляется всеми zero. decDouble и decQuad имеют дополнительный начальный zero nibble, поэтому длины результата равны 4, 9 и 18 bytes. |
 
@@ -2974,7 +2974,7 @@ extern int32_t decDoubleToPacked ( const decDouble * , int32_t * , uint8_t * )
 
 **Нативный результат:** `int32_t`.
 
-**Форма вызова [`decDoubleToPacked`](../number.lm2#L3883):**
+**Форма вызова [`decDoubleToPacked`](../number.lm2#L3937):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToPacked(input_arg1 input_arg2 input_arg3)
@@ -2982,7 +2982,7 @@ number\decimal\decnumber\decDoubleToPacked(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decCommon.c:1456 (decFloatToPacked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1456)
 
-Источник: [decDouble.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L75) · [decCommon.c:1443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1443) · [decDouble.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L63) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1444) · [decCommon.c:1446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1446)
+Источник: [decDouble.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-75) · [Адаптер LMX: number.lm2:3916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3916) · [decCommon.c:1443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1443) · [decDouble.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-63) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:3916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3916) · [decCommon.c:1444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1444) · [decCommon.c:1446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1446)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2994,7 +2994,7 @@ number\decimal\decnumber\decDoubleToPacked(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Преобразуемое число в format decFloat |
+| `arg1` | `const: @decDouble` | Преобразуемое число в format decFloat |
 | `arg2` | `@char` | String, в которой будет размещён результат |
 
 **Тип результата LMX:** `@char`.
@@ -3005,7 +3005,7 @@ extern char * decDoubleToString ( const decDouble * , char * )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`decDoubleToString`](../number.lm2#L3804):**
+**Форма вызова [`decDoubleToString`](../number.lm2#L3850):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToString(input_arg1 input_arg2)
@@ -3013,7 +3013,7 @@ number\decimal\decnumber\decDoubleToString(input_arg1 input_arg2)
 
 **Реализация C:** [decCommon.c:1500 (decFloatToString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1500)
 
-Источник: [decDouble.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L76) · [decCommon.c:1491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1491) · [decDouble.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L64) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1492)
+Источник: [decDouble.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-76) · [Адаптер LMX: number.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3837) · [decCommon.c:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1491) · [decDouble.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-64) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3837) · [decCommon.c:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1492)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3025,7 +3025,7 @@ number\decimal\decnumber\decDoubleToString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Десятичный операнд для преобразования в возвращаемое 32-битное целое. † |
+| `arg1` | `const: @decDouble` | Десятичный операнд для преобразования в возвращаемое 32-битное целое. † |
 | `arg2` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 | `arg3` | `enum_rounding` | Явно заданный режим округления этого преобразования, используемый вместо режима из контекста. † |
 
@@ -3037,7 +3037,7 @@ extern uint32_t decDoubleToUInt32 ( const decDouble * , decContext * , enum roun
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleToUInt32`](../number.lm2#L3838):**
+**Форма вызова [`decDoubleToUInt32`](../number.lm2#L3890):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToUInt32(input_arg1 input_arg2 input_arg3)
@@ -3045,7 +3045,7 @@ number\decimal\decnumber\decDoubleToUInt32(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:3480 (decFloatToUInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3480)
 
-Источник: [decDouble.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L77) · [decBasic.c:3480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3480) · [decDouble.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L65) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-77) · [Адаптер LMX: number.lm2:3879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3879) · [decBasic.c:3480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3480) · [decDouble.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-65) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:3879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3879)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3057,7 +3057,7 @@ number\decimal\decnumber\decDoubleToUInt32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Десятичный операнд для преобразования в возвращаемое 32-битное целое. † |
+| `arg1` | `const: @decDouble` | Десятичный операнд для преобразования в возвращаемое 32-битное целое. † |
 | `arg2` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 | `arg3` | `enum_rounding` | Явно заданный режим округления этого преобразования, используемый вместо режима из контекста. † |
 
@@ -3069,7 +3069,7 @@ extern uint32_t decDoubleToUInt32Exact ( const decDouble * , decContext * , enum
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleToUInt32Exact`](../number.lm2#L3845):**
+**Форма вызова [`decDoubleToUInt32Exact`](../number.lm2#L3899):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToUInt32Exact(input_arg1 input_arg2 input_arg3)
@@ -3077,7 +3077,7 @@ number\decimal\decnumber\decDoubleToUInt32Exact(input_arg1 input_arg2 input_arg3
 
 **Реализация C:** [decBasic.c:3484 (decFloatToUInt32Exact)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3484)
 
-Источник: [decDouble.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L78) · [decBasic.c:3484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3484) · [decDouble.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L66) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-78) · [Адаптер LMX: number.lm2:3879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3879) · [decBasic.c:3484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3484) · [decDouble.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-66) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:3879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3879)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3089,7 +3089,7 @@ number\decimal\decnumber\decDoubleToUInt32Exact(input_arg1 input_arg2 input_arg3
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Число в format decFloat, получающее результат преобразования |
+| `arg1` | `const: @decDouble` | Число в format decFloat, получающее результат преобразования |
 | `arg2` | `@decQuad` | Число в format decFloatWider, которое будет сужено |
 
 **Тип результата LMX:** `@decQuad`.
@@ -3100,7 +3100,7 @@ extern decQuad * decDoubleToWider ( const decDouble * , decQuad * )
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decDoubleToWider`](../number.lm2#L3857):**
+**Форма вызова [`decDoubleToWider`](../number.lm2#L3911):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToWider(input_arg1 input_arg2)
@@ -3108,7 +3108,7 @@ number\decimal\decnumber\decDoubleToWider(input_arg1 input_arg2)
 
 **Реализация C:** [decCommon.c:1714 (decFloatToWider)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1714)
 
-Источник: [decDouble.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L79) · [decCommon.c:1703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1703) · [decDouble.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L67) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1705)
+Источник: [decDouble.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-79) · [Адаптер LMX: number.lm2:3904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3904) · [decCommon.c:1703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1703) · [decDouble.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-67) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:3904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3904) · [decCommon.c:1705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1705)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3120,7 +3120,7 @@ number\decimal\decnumber\decDoubleToWider(input_arg1 input_arg2)
 
 Без аргументов.
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 extern const char * decDoubleVersion ( void )
@@ -3128,7 +3128,7 @@ extern const char * decDoubleVersion ( void )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`decDoubleVersion`](../number.lm2#L6012):**
+**Форма вызова [`decDoubleVersion`](../number.lm2#L6114):**
 
 ```lm2
 number\decimal\decnumber\decDoubleVersion()
@@ -3140,7 +3140,7 @@ number\decimal\decnumber\decDoubleVersion()
 Сохраним адрес, возвращённый `decDoubleVersion`, и проверим его перед обращением к данным.
 
 ```lm2
-const_char_ptr: address number\decimal\decnumber\decDoubleVersion()
+const: @char: address number\decimal\decnumber\decDoubleVersion()
 int: hasAddress address != 0
 ```
 
@@ -3148,7 +3148,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [decCommon.c:1748 (decFloatVersion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1748)
 
-Источник: [decDouble.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L147)
+Источник: [decDouble.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-147) · [Адаптер LMX: number.lm2:6109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6109)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3161,8 +3161,8 @@ int: hasAddress address != 0
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decDouble` | Получает результат XOR для dfl и dfr |
-| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
-| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg2` | `const: @decDouble` | Первый decFloat (lhs) |
+| `arg3` | `const: @decDouble` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decDouble`.
@@ -3173,7 +3173,7 @@ extern decDouble * decDoubleXor ( decDouble * , const decDouble * , const decDou
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleXor`](../number.lm2#L4695):**
+**Форма вызова [`decDoubleXor`](../number.lm2#L4772):**
 
 ```lm2
 number\decimal\decnumber\decDoubleXor(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3181,7 +3181,7 @@ number\decimal\decnumber\decDoubleXor(input_arg1 input_arg2 input_arg3 input_arg
 
 **Реализация C:** [decBasic.c:3528 (decFloatXor)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3528)
 
-Источник: [decDouble.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L112) · [decBasic.c:3519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3519) · [decDouble.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L100) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3520) · [decBasic.c:3521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3521) · [decBasic.c:3522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3522)
+Источник: [decDouble.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-112) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:3519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3519) · [decDouble.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-100) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4596) · [decBasic.c:3520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3520) · [decBasic.c:3521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3521) · [decBasic.c:3522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3522)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3203,7 +3203,7 @@ extern decDouble * decDoubleZero ( decDouble * )
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleZero`](../number.lm2#L6376):**
+**Форма вызова [`decDoubleZero`](../number.lm2#L6480):**
 
 ```lm2
 number\decimal\decnumber\decDoubleZero(input_arg1)
@@ -3223,7 +3223,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [decCommon.c:1760 (decFloatZero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1760)
 
-Источник: [decDouble.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L80) · [decCommon.c:1755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1755) · [decDouble.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L68) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decDouble.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=ru#line-80) · [Адаптер LMX: number.lm2:6475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6475) · [decCommon.c:1755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1755) · [decDouble.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=ru#line-68) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6475)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3238,7 +3238,7 @@ operator и элементарные function
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A. Вычисляется C = abs(A). |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = abs(A). |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = abs(A). |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -3249,7 +3249,7 @@ decNumber * decNumberAbs ( decNumber * , const decNumber * , decContext * )
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberAbs`](../number.lm2#L5184):**
+**Форма вызова [`decNumberAbs`](../number.lm2#L5264):**
 
 ```lm2
 number\decimal\decnumber\decNumberAbs(input_arg1 input_arg2 input_arg3)
@@ -3257,7 +3257,7 @@ number\decimal\decnumber\decNumberAbs(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decNumber.c:727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-727)
 
-Источник: [decNumber.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L109) · [decNumber.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L110) · [decNumber.c:717](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L717) · [decNumber.c:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L718) · [decNumber.c:719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L719)
+Источник: [decNumber.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-109) · [Адаптер LMX: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5254) · [decNumber.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-110) · [Адаптер LMX: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5254) · [decNumber.c:717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-717) · [decNumber.c:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-718) · [decNumber.c:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-719)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3272,8 +3272,8 @@ number\decimal\decnumber\decNumberAbs(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X+X). Вычисляется C = A + B. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A + B. |
-| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A + B. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A + B. |
+| `arg3` | `const: @decNumber` | Операнд B. Вычисляется C = A + B. |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -3284,7 +3284,7 @@ decNumber * decNumberAdd ( decNumber * , const decNumber * , const decNumber * ,
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberAdd`](../number.lm2#L4946):**
+**Форма вызова [`decNumberAdd`](../number.lm2#L5026):**
 
 ```lm2
 number\decimal\decnumber\decNumberAdd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3292,7 +3292,7 @@ number\decimal\decnumber\decNumberAdd(input_arg1 input_arg2 input_arg3 input_arg
 
 **Реализация C:** [decNumber.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-759)
 
-Источник: [decNumber.c:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L758) · [decNumber.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L111) · [decNumber.c:751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L751) · [decNumber.c:752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L752) · [decNumber.c:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L753) · [decNumber.c:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L754)
+Источник: [decNumber.c:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-758) · [decNumber.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-111) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-751) · [decNumber.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-752) · [decNumber.c:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-753) · [decNumber.c:754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-754)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичная система счисления](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%81%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3305,8 +3305,8 @@ number\decimal\decnumber\decNumberAdd(input_arg1 input_arg2 input_arg3 input_arg
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X&X). Вычисляется C = A & B. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A & B. |
-| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A & B. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A & B. |
+| `arg3` | `const: @decNumber` | Операнд B. Вычисляется C = A & B. |
 | `arg4` | `@decContext` | Context для длины результата и error report |
 
 **Тип результата LMX:** `@decNumber`.
@@ -3317,7 +3317,7 @@ decNumber * decNumberAnd ( decNumber * , const decNumber * , const decNumber * ,
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberAnd`](../number.lm2#L4954):**
+**Форма вызова [`decNumberAnd`](../number.lm2#L5034):**
 
 ```lm2
 number\decimal\decnumber\decNumberAnd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3325,7 +3325,7 @@ number\decimal\decnumber\decNumberAnd(input_arg1 input_arg2 input_arg3 input_arg
 
 **Реализация C:** [decNumber.c:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-785)
 
-Источник: [decNumber.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L112) · [decNumber.c:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L775) · [decNumber.c:776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L776) · [decNumber.c:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L777) · [decNumber.c:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L778)
+Источник: [decNumber.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-112) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-775) · [decNumber.c:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-776) · [decNumber.c:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-777) · [decNumber.c:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-778)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3339,7 +3339,7 @@ number\decimal\decnumber\decNumberAnd(input_arg1 input_arg2 input_arg3 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decNumber` | Проверяемый decNumber |
+| `arg1` | `const: @decNumber` | Проверяемый decNumber |
 | `arg2` | `@decContext` | Context, используемый для Emin |
 
 **Тип результата LMX:** `enum_decClass`.
@@ -3350,7 +3350,7 @@ enum decClass decNumberClass ( const decNumber * , decContext * )
 
 **Нативный результат:** `enum decClass`.
 
-**Форма вызова [`decNumberClass`](../number.lm2#L3927):**
+**Форма вызова [`decNumberClass`](../number.lm2#L3981):**
 
 ```lm2
 number\decimal\decnumber\decNumberClass(input_arg1 input_arg2)
@@ -3363,7 +3363,7 @@ number\decimal\decnumber\decNumberClass(input_arg1 input_arg2)
 
 ```lm2
 ReadDecNumberClass:
-    @number\decimal\decnumber\const_decNumber: inputDecNumber1
+    const: @number\decimal\decnumber\decNumber: inputDecNumber1
     @number\decimal\decnumber\decContext: inputDecContext2
     return: number\decimal\decnumber\enum_decClass
     run:
@@ -3374,7 +3374,7 @@ ReadDecNumberClass:
 
 **Реализация C:** [decNumber.c:3297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3297)
 
-Источник: [decNumber.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L150) · [decNumber.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L151) · [decNumber.c:3293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3293) · [decNumber.c:3294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3294)
+Источник: [decNumber.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-150) · [Адаптер LMX: number.lm2:3973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3973) · [decNumber.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-151) · [Адаптер LMX: number.lm2:3973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3973) · [decNumber.c:3293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3293) · [decNumber.c:3294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3294)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3388,7 +3388,7 @@ ReadDecNumberClass:
 |---|---|---|
 | `arg1` | `enum_decClass` | Корректный decClass |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 const char * decNumberClassToString ( enum decClass )
@@ -3396,7 +3396,7 @@ const char * decNumberClassToString ( enum decClass )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`decNumberClassToString`](../number.lm2#L3737):**
+**Форма вызова [`decNumberClassToString`](../number.lm2#L3782):**
 
 ```lm2
 number\decimal\decnumber\decNumberClassToString(input_arg1)
@@ -3404,7 +3404,7 @@ number\decimal\decnumber\decNumberClassToString(input_arg1)
 
 **Реализация C:** [decNumber.c:3325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3325)
 
-Источник: [decNumber.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L152) · [decNumber.c:3322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3322)
+Источник: [decNumber.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-152) · [Адаптер LMX: number.lm2:3777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3777) · [decNumber.c:3322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3322)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3417,8 +3417,8 @@ number\decimal\decnumber\decNumberClassToString(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = A ? B. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A ? B. |
-| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A ? B. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A ? B. |
+| `arg3` | `const: @decNumber` | Операнд B. Вычисляется C = A ? B. |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -3429,7 +3429,7 @@ decNumber * decNumberCompare ( decNumber * , const decNumber * , const decNumber
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberCompare`](../number.lm2#L4962):**
+**Форма вызова [`decNumberCompare`](../number.lm2#L5042):**
 
 ```lm2
 number\decimal\decnumber\decNumberCompare(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3437,7 +3437,7 @@ number\decimal\decnumber\decNumberCompare(input_arg1 input_arg2 input_arg3 input
 
 **Реализация C:** [decNumber.c:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-853)
 
-Источник: [decNumber.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L113) · [decNumber.c:846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L846) · [decNumber.c:847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L847) · [decNumber.c:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L848) · [decNumber.c:849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L849)
+Источник: [decNumber.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-113) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-846) · [decNumber.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-847) · [decNumber.c:848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-848) · [decNumber.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-849)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3450,8 +3450,8 @@ number\decimal\decnumber\decNumberCompare(input_arg1 input_arg2 input_arg3 input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = A ? B. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A ? B. |
-| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A ? B. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A ? B. |
+| `arg3` | `const: @decNumber` | Операнд B. Вычисляется C = A ? B. |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -3462,7 +3462,7 @@ decNumber * decNumberCompareSignal ( decNumber * , const decNumber * , const dec
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberCompareSignal`](../number.lm2#L4970):**
+**Форма вызова [`decNumberCompareSignal`](../number.lm2#L5050):**
 
 ```lm2
 number\decimal\decnumber\decNumberCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3470,7 +3470,7 @@ number\decimal\decnumber\decNumberCompareSignal(input_arg1 input_arg2 input_arg3
 
 **Реализация C:** [decNumber.c:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-873)
 
-Источник: [decNumber.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L114) · [decNumber.c:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L866) · [decNumber.c:867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L867) · [decNumber.c:868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L868) · [decNumber.c:869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L869)
+Источник: [decNumber.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-114) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-866) · [decNumber.c:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-867) · [decNumber.c:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-868) · [decNumber.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-869)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3483,8 +3483,8 @@ number\decimal\decnumber\decNumberCompareSignal(input_arg1 input_arg2 input_arg3
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = A ? B, с total ordering. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A ? B, с total ordering. |
-| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A ? B, с total ordering. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A ? B, с total ordering. |
+| `arg3` | `const: @decNumber` | Операнд B. Вычисляется C = A ? B, с total ordering. |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -3495,7 +3495,7 @@ decNumber * decNumberCompareTotal ( decNumber * , const decNumber * , const decN
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberCompareTotal`](../number.lm2#L4979):**
+**Форма вызова [`decNumberCompareTotal`](../number.lm2#L5059):**
 
 ```lm2
 number\decimal\decnumber\decNumberCompareTotal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3503,7 +3503,7 @@ number\decimal\decnumber\decNumberCompareTotal(input_arg1 input_arg2 input_arg3 
 
 **Реализация C:** [decNumber.c:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-894)
 
-Источник: [decNumber.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L115) · [decNumber.c:886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L886) · [decNumber.c:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L887) · [decNumber.c:888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L888) · [decNumber.c:889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L889)
+Источник: [decNumber.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-115) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-886) · [decNumber.c:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-887) · [decNumber.c:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-888) · [decNumber.c:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-889)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3516,8 +3516,8 @@ number\decimal\decnumber\decNumberCompareTotal(input_arg1 input_arg2 input_arg3 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = \|A\| ? \|B\|, с total ordering. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = \|A\| ? \|B\|, с total ordering. |
-| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = \|A\| ? \|B\|, с total ordering. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = \|A\| ? \|B\|, с total ordering. |
+| `arg3` | `const: @decNumber` | Операнд B. Вычисляется C = \|A\| ? \|B\|, с total ordering. |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -3528,7 +3528,7 @@ decNumber * decNumberCompareTotalMag ( decNumber * , const decNumber * , const d
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberCompareTotalMag`](../number.lm2#L4988):**
+**Форма вызова [`decNumberCompareTotalMag`](../number.lm2#L5068):**
 
 ```lm2
 number\decimal\decnumber\decNumberCompareTotalMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3536,7 +3536,7 @@ number\decimal\decnumber\decNumberCompareTotalMag(input_arg1 input_arg2 input_ar
 
 **Реализация C:** [decNumber.c:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-915)
 
-Источник: [decNumber.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L116) · [decNumber.c:907](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L907) · [decNumber.c:908](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L908) · [decNumber.c:909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L909) · [decNumber.c:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L910)
+Источник: [decNumber.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-116) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-907) · [decNumber.c:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-908) · [decNumber.c:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-909) · [decNumber.c:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-910)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3549,7 +3549,7 @@ number\decimal\decnumber\decNumberCompareTotalMag(input_arg1 input_arg2 input_ar
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Целевой decNumber |
-| `arg2` | `@const_decNumber` | Исходный decNumber |
+| `arg2` | `const: @decNumber` | Исходный decNumber |
 
 **Тип результата LMX:** `@decNumber`.
 
@@ -3559,7 +3559,7 @@ decNumber * decNumberCopy ( decNumber * , const decNumber * )
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberCopy`](../number.lm2#L4877):**
+**Форма вызова [`decNumberCopy`](../number.lm2#L4957):**
 
 ```lm2
 number\decimal\decnumber\decNumberCopy(input_arg1 input_arg2)
@@ -3567,7 +3567,7 @@ number\decimal\decnumber\decNumberCopy(input_arg1 input_arg2)
 
 **Реализация C:** [decNumber.c:3350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3350)
 
-Источник: [decNumber.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L153) · [decNumber.c:3342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3342) · [decNumber.c:3343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3343)
+Источник: [decNumber.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-153) · [Адаптер LMX: number.lm2:4950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4950) · [decNumber.c:3342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3342) · [decNumber.c:3343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3343)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3580,7 +3580,7 @@ number\decimal\decnumber\decNumberCopy(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A |
-| `arg2` | `@const_decNumber` | Операнд A |
+| `arg2` | `const: @decNumber` | Операнд A |
 
 **Тип результата LMX:** `@decNumber`.
 
@@ -3590,7 +3590,7 @@ decNumber * decNumberCopyAbs ( decNumber * , const decNumber * )
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberCopyAbs`](../number.lm2#L4883):**
+**Форма вызова [`decNumberCopyAbs`](../number.lm2#L4963):**
 
 ```lm2
 number\decimal\decnumber\decNumberCopyAbs(input_arg1 input_arg2)
@@ -3598,7 +3598,7 @@ number\decimal\decnumber\decNumberCopyAbs(input_arg1 input_arg2)
 
 **Реализация C:** [decNumber.c:3390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3390)
 
-Источник: [decNumber.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L154) · [decNumber.c:3383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3383) · [decNumber.c:3384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3384)
+Источник: [decNumber.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-154) · [Адаптер LMX: number.lm2:4950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4950) · [decNumber.c:3383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3383) · [decNumber.c:3384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3384)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3611,7 +3611,7 @@ number\decimal\decnumber\decNumberCopyAbs(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A |
-| `arg2` | `@const_decNumber` | Операнд A |
+| `arg2` | `const: @decNumber` | Операнд A |
 
 **Тип результата LMX:** `@decNumber`.
 
@@ -3621,7 +3621,7 @@ decNumber * decNumberCopyNegate ( decNumber * , const decNumber * )
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberCopyNegate`](../number.lm2#L4889):**
+**Форма вызова [`decNumberCopyNegate`](../number.lm2#L4969):**
 
 ```lm2
 number\decimal\decnumber\decNumberCopyNegate(input_arg1 input_arg2)
@@ -3629,7 +3629,7 @@ number\decimal\decnumber\decNumberCopyNegate(input_arg1 input_arg2)
 
 **Реализация C:** [decNumber.c:3411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3411)
 
-Источник: [decNumber.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L155) · [decNumber.c:3404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3404) · [decNumber.c:3405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3405)
+Источник: [decNumber.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-155) · [Адаптер LMX: number.lm2:4950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4950) · [decNumber.c:3404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3404) · [decNumber.c:3405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3405)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3642,8 +3642,8 @@ number\decimal\decnumber\decNumberCopyNegate(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A |
-| `arg2` | `@const_decNumber` | Операнд A |
-| `arg3` | `@const_decNumber` | Операнд B |
+| `arg2` | `const: @decNumber` | Операнд A |
+| `arg3` | `const: @decNumber` | Операнд B |
 
 **Тип результата LMX:** `@decNumber`.
 
@@ -3653,7 +3653,7 @@ decNumber * decNumberCopySign ( decNumber * , const decNumber * , const decNumbe
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberCopySign`](../number.lm2#L4903):**
+**Форма вызова [`decNumberCopySign`](../number.lm2#L4983):**
 
 ```lm2
 number\decimal\decnumber\decNumberCopySign(input_arg1 input_arg2 input_arg3)
@@ -3661,7 +3661,7 @@ number\decimal\decnumber\decNumberCopySign(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decNumber.c:3432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3432)
 
-Источник: [decNumber.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L156) · [decNumber.c:3425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3425) · [decNumber.c:3426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3426) · [decNumber.c:3427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3427)
+Источник: [decNumber.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-156) · [Адаптер LMX: number.lm2:4974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4974) · [decNumber.c:3425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3425) · [decNumber.c:3426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3426) · [decNumber.c:3427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3427)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3674,8 +3674,8 @@ number\decimal\decnumber\decNumberCopySign(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X/X). Вычисляется C = A / B. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A / B. |
-| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A / B. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A / B. |
+| `arg3` | `const: @decNumber` | Операнд B. Вычисляется C = A / B. |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -3686,7 +3686,7 @@ decNumber * decNumberDivide ( decNumber * , const decNumber * , const decNumber 
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberDivide`](../number.lm2#L4996):**
+**Форма вызова [`decNumberDivide`](../number.lm2#L5076):**
 
 ```lm2
 number\decimal\decnumber\decNumberDivide(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3694,7 +3694,7 @@ number\decimal\decnumber\decNumberDivide(input_arg1 input_arg2 input_arg3 input_
 
 **Реализация C:** [decNumber.c:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-980)
 
-Источник: [decNumber.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L117) · [decNumber.c:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L973) · [decNumber.c:974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L974) · [decNumber.c:975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L975) · [decNumber.c:976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L976)
+Источник: [decNumber.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-117) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-973) · [decNumber.c:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-974) · [decNumber.c:975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-975) · [decNumber.c:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-976)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичная система счисления](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%81%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3707,8 +3707,8 @@ number\decimal\decnumber\decNumberDivide(input_arg1 input_arg2 input_arg3 input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X#X). Вычисляется C = A # B, где # — integer divide operator. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A # B, где # — integer divide operator. |
-| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A # B, где # — integer divide operator. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A # B, где # — integer divide operator. |
+| `arg3` | `const: @decNumber` | Операнд B. Вычисляется C = A # B, где # — integer divide operator. |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -3719,7 +3719,7 @@ decNumber * decNumberDivideInteger ( decNumber * , const decNumber * , const dec
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberDivideInteger`](../number.lm2#L5005):**
+**Форма вызова [`decNumberDivideInteger`](../number.lm2#L5085):**
 
 ```lm2
 number\decimal\decnumber\decNumberDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3727,7 +3727,7 @@ number\decimal\decnumber\decNumberDivideInteger(input_arg1 input_arg2 input_arg3
 
 **Реализация C:** [decNumber.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1003)
 
-Источник: [decNumber.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L118) · [decNumber.c:996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L996) · [decNumber.c:997](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L997) · [decNumber.c:998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L998) · [decNumber.c:999](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L999)
+Источник: [decNumber.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-118) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-996) · [decNumber.c:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-997) · [decNumber.c:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-998) · [decNumber.c:999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-999)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3740,7 +3740,7 @@ number\decimal\decnumber\decNumberDivideInteger(input_arg1 input_arg2 input_arg3
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A. Вычисляется C = exp(A). |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = exp(A). |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = exp(A). |
 | `arg3` | `@decContext` | Используемый context; rounding mode не влияет на результат |
 
 **Тип результата LMX:** `@decNumber`.
@@ -3751,7 +3751,7 @@ decNumber * decNumberExp ( decNumber * , const decNumber * , decContext * )
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberExp`](../number.lm2#L5191):**
+**Форма вызова [`decNumberExp`](../number.lm2#L5271):**
 
 ```lm2
 number\decimal\decnumber\decNumberExp(input_arg1 input_arg2 input_arg3)
@@ -3759,7 +3759,7 @@ number\decimal\decnumber\decNumberExp(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decNumber.c:1036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1036)
 
-Источник: [decNumber.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L119) · [decNumber.c:1016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1016) · [decNumber.c:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1017) · [decNumber.c:1018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1018)
+Источник: [decNumber.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-119) · [Адаптер LMX: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5254) · [decNumber.c:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1016) · [decNumber.c:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1017) · [decNumber.c:1018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1018)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3772,9 +3772,9 @@ number\decimal\decnumber\decNumberExp(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат D. D может совпадать с A, B или C (например, X=FMA(X,X,X)). Вычисляется D = (A * B) + C с единственным rounding. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется D = (A * B) + C с единственным rounding. |
-| `arg3` | `@const_decNumber` | Операнд B. Вычисляется D = (A * B) + C с единственным rounding. |
-| `arg4` | `@const_decNumber` | Операнд C [far hand side]. Вычисляется D = (A * B) + C с единственным rounding. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется D = (A * B) + C с единственным rounding. |
+| `arg3` | `const: @decNumber` | Операнд B. Вычисляется D = (A * B) + C с единственным rounding. |
+| `arg4` | `const: @decNumber` | Операнд C [far hand side]. Вычисляется D = (A * B) + C с единственным rounding. |
 | `arg5` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -3785,7 +3785,7 @@ decNumber * decNumberFMA ( decNumber * , const decNumber * , const decNumber * ,
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberFMA`](../number.lm2#L4929):**
+**Форма вызова [`decNumberFMA`](../number.lm2#L5009):**
 
 ```lm2
 number\decimal\decnumber\decNumberFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -3793,7 +3793,7 @@ number\decimal\decnumber\decNumberFMA(input_arg1 input_arg2 input_arg3 input_arg
 
 **Реализация C:** [decNumber.c:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1092)
 
-Источник: [decNumber.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L120) · [decNumber.c:1081](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1081) · [decNumber.c:1082](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1082) · [decNumber.c:1083](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1083) · [decNumber.c:1084](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1084) · [decNumber.c:1085](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1085)
+Источник: [decNumber.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-120) · [Адаптер LMX: number.lm2:4995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4995) · [decNumber.c:1081](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1081) · [decNumber.c:1082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1082) · [decNumber.c:1083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1083) · [decNumber.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1084) · [decNumber.c:1085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1085)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичная система счисления](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%81%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3818,7 +3818,7 @@ decNumber * decNumberFromInt32 ( decNumber * , int32_t )
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberFromInt32`](../number.lm2#L4865):**
+**Форма вызова [`decNumberFromInt32`](../number.lm2#L4945):**
 
 ```lm2
 number\decimal\decnumber\decNumberFromInt32(input_arg1 input_arg2)
@@ -3826,7 +3826,7 @@ number\decimal\decnumber\decNumberFromInt32(input_arg1 input_arg2)
 
 **Реализация C:** [decNumber.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-334)
 
-Источник: [decNumber.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L98) · [decNumber.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L99) · [decNumber.c:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L334) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decNumber.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-98) · [Адаптер LMX: number.lm2:4937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4937) · [decNumber.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-99) · [Адаптер LMX: number.lm2:4937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4937) · [decNumber.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-334) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4937)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3839,7 +3839,7 @@ number\decimal\decnumber\decNumberFromInt32(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Структура числа для заполнения |
-| `arg2` | `const_char_ptr` | Преобразуемая string с завершением '\0' |
+| `arg2` | `const: @char` | Преобразуемая string с завершением '\0' |
 | `arg3` | `@decContext` | Context для обработки ошибок, определения максимальной доступной precision (set.digits), максимального и минимального exponent (set.emax и set.emin), допустимости extended values и проверки rounding mode при overflow или необходимости rounding. |
 
 **Тип результата LMX:** `@decNumber`.
@@ -3850,7 +3850,7 @@ decNumber * decNumberFromString ( decNumber * , const char * , decContext * )
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberFromString`](../number.lm2#L4838):**
+**Форма вызова [`decNumberFromString`](../number.lm2#L4918):**
 
 ```lm2
 number\decimal\decnumber\decNumberFromString(input_arg1 input_arg2 input_arg3)
@@ -3858,7 +3858,7 @@ number\decimal\decnumber\decNumberFromString(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decNumber.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-478)
 
-Источник: [decNumber.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L101) · [decNumber.c:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L462) · [decNumber.c:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L463) · [decNumber.c:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L464)
+Источник: [decNumber.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-101) · [Адаптер LMX: number.lm2:4907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4907) · [decNumber.c:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-462) · [decNumber.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-463) · [decNumber.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-464)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3881,7 +3881,7 @@ decNumber * decNumberFromUInt32 ( decNumber * , uint32_t )
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberFromUInt32`](../number.lm2#L5297):**
+**Форма вызова [`decNumberFromUInt32`](../number.lm2#L5383):**
 
 ```lm2
 number\decimal\decnumber\decNumberFromUInt32(input_arg1 input_arg2)
@@ -3889,7 +3889,7 @@ number\decimal\decnumber\decNumberFromUInt32(input_arg1 input_arg2)
 
 **Реализация C:** [decNumber.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-347)
 
-Источник: [decNumber.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L100) · [decNumber.c:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L347) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decNumber.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-100) · [Адаптер LMX: number.lm2:5376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5376) · [decNumber.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-347) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5376)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3901,7 +3901,7 @@ number\decimal\decnumber\decNumberFromUInt32(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decNumber` | Десятичное число, коэффициент которого выводится по одной цифре на байт. † |
+| `arg1` | `const: @decNumber` | Десятичное число, коэффициент которого выводится по одной цифре на байт. † |
 | `arg2` | `@uint8_t` | Выходной массив для dn->digits десятичных цифр: от старшей к младшей, по одной на байт. † |
 
 **Тип результата LMX:** `@uint8_t`.
@@ -3912,7 +3912,7 @@ uint8_t * decNumberGetBCD ( const decNumber * , uint8_t * )
 
 **Нативный результат:** `uint8_t *`.
 
-**Форма вызова [`decNumberGetBCD`](../number.lm2#L3974):**
+**Форма вызова [`decNumberGetBCD`](../number.lm2#L4030):**
 
 ```lm2
 number\decimal\decnumber\decNumberGetBCD(input_arg1 input_arg2)
@@ -3920,7 +3920,7 @@ number\decimal\decnumber\decNumberGetBCD(input_arg1 input_arg2)
 
 **Реализация C:** [decNumber.c:3455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3455)
 
-Источник: [decNumber.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L106) · [decNumber.c:3455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3455) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decNumber.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-106) · [Адаптер LMX: number.lm2:4023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4023) · [decNumber.c:3455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3455) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4023)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3933,7 +3933,7 @@ number\decimal\decnumber\decNumberGetBCD(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A (например, X=~X). Вычисляется C = ~A. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = ~A. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = ~A. |
 | `arg3` | `@decContext` | Context для длины результата и error report |
 
 **Тип результата LMX:** `@decNumber`.
@@ -3944,7 +3944,7 @@ decNumber * decNumberInvert ( decNumber * , const decNumber * , decContext * )
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberInvert`](../number.lm2#L5198):**
+**Форма вызова [`decNumberInvert`](../number.lm2#L5278):**
 
 ```lm2
 number\decimal\decnumber\decNumberInvert(input_arg1 input_arg2 input_arg3)
@@ -3952,7 +3952,7 @@ number\decimal\decnumber\decNumberInvert(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decNumber.c:1183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1183)
 
-Источник: [decNumber.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L121) · [decNumber.c:1174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1174) · [decNumber.c:1175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1175) · [decNumber.c:1176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1176)
+Источник: [decNumber.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-121) · [Адаптер LMX: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5254) · [decNumber.c:1174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1174) · [decNumber.c:1175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1175) · [decNumber.c:1176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1176)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3966,7 +3966,7 @@ function для тестирования decNumbers (нормальность з
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decNumber` | Проверяемый decNumber |
+| `arg1` | `const: @decNumber` | Проверяемый decNumber |
 | `arg2` | `@decContext` | Context, используемый для Emin |
 
 **Тип результата LMX:** `int32_t`.
@@ -3977,7 +3977,7 @@ int32_t decNumberIsNormal ( const decNumber * , decContext * )
 
 **Нативный результат:** `int32_t`.
 
-**Форма вызова [`decNumberIsNormal`](../number.lm2#L3939):**
+**Форма вызова [`decNumberIsNormal`](../number.lm2#L3993):**
 
 ```lm2
 number\decimal\decnumber\decNumberIsNormal(input_arg1 input_arg2)
@@ -3985,7 +3985,7 @@ number\decimal\decnumber\decNumberIsNormal(input_arg1 input_arg2)
 
 **Реализация C:** [decNumber.c:3514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3514)
 
-Источник: [decNumber.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L164) · [decNumber.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L165) · [decNumber.c:3510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3510) · [decNumber.c:3511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3511)
+Источник: [decNumber.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-164) · [Адаптер LMX: number.lm2:3985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3985) · [decNumber.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-165) · [Адаптер LMX: number.lm2:3985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3985) · [decNumber.c:3510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3510) · [decNumber.c:3511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3511)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3997,7 +3997,7 @@ number\decimal\decnumber\decNumberIsNormal(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decNumber` | Проверяемый decNumber |
+| `arg1` | `const: @decNumber` | Проверяемый decNumber |
 | `arg2` | `@decContext` | Context, используемый для Emin |
 
 **Тип результата LMX:** `int32_t`.
@@ -4008,7 +4008,7 @@ int32_t decNumberIsSubnormal ( const decNumber * , decContext * )
 
 **Нативный результат:** `int32_t`.
 
-**Форма вызова [`decNumberIsSubnormal`](../number.lm2#L3945):**
+**Форма вызова [`decNumberIsSubnormal`](../number.lm2#L3999):**
 
 ```lm2
 number\decimal\decnumber\decNumberIsSubnormal(input_arg1 input_arg2)
@@ -4016,7 +4016,7 @@ number\decimal\decnumber\decNumberIsSubnormal(input_arg1 input_arg2)
 
 **Реализация C:** [decNumber.c:3534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3534)
 
-Источник: [decNumber.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L166) · [decNumber.c:3530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3530) · [decNumber.c:3531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3531)
+Источник: [decNumber.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-166) · [Адаптер LMX: number.lm2:3985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3985) · [decNumber.c:3530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3530) · [decNumber.c:3531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3531)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4029,7 +4029,7 @@ number\decimal\decnumber\decNumberIsSubnormal(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A. Вычисляется C = ln(A). |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = ln(A). |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = ln(A). |
 | `arg3` | `@decContext` | Используемый context; rounding mode не влияет на результат |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4040,7 +4040,7 @@ decNumber * decNumberLn ( decNumber * , const decNumber * , decContext * )
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberLn`](../number.lm2#L5205):**
+**Форма вызова [`decNumberLn`](../number.lm2#L5285):**
 
 ```lm2
 number\decimal\decnumber\decNumberLn(input_arg1 input_arg2 input_arg3)
@@ -4048,7 +4048,7 @@ number\decimal\decnumber\decNumberLn(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decNumber.c:1256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1256)
 
-Источник: [decNumber.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L122) · [decNumber.c:1233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1233) · [decNumber.c:1234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1234) · [decNumber.c:1235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1235)
+Источник: [decNumber.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-122) · [Адаптер LMX: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5254) · [decNumber.c:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1233) · [decNumber.c:1234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1234) · [decNumber.c:1235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1235)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4061,7 +4061,7 @@ number\decimal\decnumber\decNumberLn(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A. Вычисляется C = log10(A). |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = log10(A). |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = log10(A). |
 | `arg3` | `@decContext` | Используемый context; rounding mode не влияет на результат |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4072,7 +4072,7 @@ decNumber * decNumberLog10 ( decNumber * , const decNumber * , decContext * )
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberLog10`](../number.lm2#L5212):**
+**Форма вызова [`decNumberLog10`](../number.lm2#L5292):**
 
 ```lm2
 number\decimal\decnumber\decNumberLog10(input_arg1 input_arg2 input_arg3)
@@ -4080,7 +4080,7 @@ number\decimal\decnumber\decNumberLog10(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decNumber.c:1384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1384)
 
-Источник: [decNumber.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L124) · [decNumber.c:1358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1358) · [decNumber.c:1359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1359) · [decNumber.c:1360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1360)
+Источник: [decNumber.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-124) · [Адаптер LMX: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5254) · [decNumber.c:1358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1358) · [decNumber.c:1359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1359) · [decNumber.c:1360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1360)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4093,7 +4093,7 @@ number\decimal\decnumber\decNumberLog10(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Десятичный объект для записи скорректированного десятичного показателя rhs. † |
-| `arg2` | `@const_decNumber` | Исходное десятичное число для операции над показателем или нормализации. † |
+| `arg2` | `const: @decNumber` | Исходное десятичное число для операции над показателем или нормализации. † |
 | `arg3` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4104,7 +4104,7 @@ decNumber * decNumberLogB ( decNumber * , const decNumber * , decContext * )
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberLogB`](../number.lm2#L5219):**
+**Форма вызова [`decNumberLogB`](../number.lm2#L5300):**
 
 ```lm2
 number\decimal\decnumber\decNumberLogB(input_arg1 input_arg2 input_arg3)
@@ -4112,7 +4112,7 @@ number\decimal\decnumber\decNumberLogB(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decNumber.c:1322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1322)
 
-Источник: [decNumber.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L123) · [decNumber.c:1322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1322) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decNumber.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-123) · [Адаптер LMX: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5254) · [decNumber.c:1322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1322) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5254)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4125,8 +4125,8 @@ number\decimal\decnumber\decNumberLogB(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = A ? B, возвращая максимум по правилам 754. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A ? B, возвращая максимум по правилам 754. |
-| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A ? B, возвращая максимум по правилам 754. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A ? B, возвращая максимум по правилам 754. |
+| `arg3` | `const: @decNumber` | Операнд B. Вычисляется C = A ? B, возвращая максимум по правилам 754. |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4137,7 +4137,7 @@ decNumber * decNumberMax ( decNumber * , const decNumber * , const decNumber * ,
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberMax`](../number.lm2#L5014):**
+**Форма вызова [`decNumberMax`](../number.lm2#L5094):**
 
 ```lm2
 number\decimal\decnumber\decNumberMax(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4145,7 +4145,7 @@ number\decimal\decnumber\decNumberMax(input_arg1 input_arg2 input_arg3 input_arg
 
 **Реализация C:** [decNumber.c:1532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1532)
 
-Источник: [decNumber.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L125) · [decNumber.c:1525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1525) · [decNumber.c:1526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1526) · [decNumber.c:1527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1527) · [decNumber.c:1528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1528)
+Источник: [decNumber.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-125) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1525) · [decNumber.c:1526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1526) · [decNumber.c:1527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1527) · [decNumber.c:1528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1528)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4158,8 +4158,8 @@ number\decimal\decnumber\decNumberMax(input_arg1 input_arg2 input_arg3 input_arg
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = A ? B, возвращая максимум по правилам 754. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A ? B, возвращая максимум по правилам 754. |
-| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A ? B, возвращая максимум по правилам 754. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A ? B, возвращая максимум по правилам 754. |
+| `arg3` | `const: @decNumber` | Операнд B. Вычисляется C = A ? B, возвращая максимум по правилам 754. |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4170,7 +4170,7 @@ decNumber * decNumberMaxMag ( decNumber * , const decNumber * , const decNumber 
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberMaxMag`](../number.lm2#L5023):**
+**Форма вызова [`decNumberMaxMag`](../number.lm2#L5103):**
 
 ```lm2
 number\decimal\decnumber\decNumberMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4178,7 +4178,7 @@ number\decimal\decnumber\decNumberMaxMag(input_arg1 input_arg2 input_arg3 input_
 
 **Реализация C:** [decNumber.c:1555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1555)
 
-Источник: [decNumber.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L126) · [decNumber.c:1548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1548) · [decNumber.c:1549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1549) · [decNumber.c:1550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1550) · [decNumber.c:1551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1551)
+Источник: [decNumber.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-126) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:1548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1548) · [decNumber.c:1549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1549) · [decNumber.c:1550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1550) · [decNumber.c:1551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1551)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4191,8 +4191,8 @@ number\decimal\decnumber\decNumberMaxMag(input_arg1 input_arg2 input_arg3 input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = A ? B, возвращая минимум по правилам 754. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A ? B, возвращая минимум по правилам 754. |
-| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A ? B, возвращая минимум по правилам 754. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A ? B, возвращая минимум по правилам 754. |
+| `arg3` | `const: @decNumber` | Операнд B. Вычисляется C = A ? B, возвращая минимум по правилам 754. |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4203,7 +4203,7 @@ decNumber * decNumberMin ( decNumber * , const decNumber * , const decNumber * ,
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberMin`](../number.lm2#L5032):**
+**Форма вызова [`decNumberMin`](../number.lm2#L5112):**
 
 ```lm2
 number\decimal\decnumber\decNumberMin(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4211,7 +4211,7 @@ number\decimal\decnumber\decNumberMin(input_arg1 input_arg2 input_arg3 input_arg
 
 **Реализация C:** [decNumber.c:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1578)
 
-Источник: [decNumber.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L127) · [decNumber.c:1571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1571) · [decNumber.c:1572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1572) · [decNumber.c:1573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1573) · [decNumber.c:1574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1574)
+Источник: [decNumber.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-127) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:1571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1571) · [decNumber.c:1572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1572) · [decNumber.c:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1573) · [decNumber.c:1574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1574)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4224,8 +4224,8 @@ number\decimal\decnumber\decNumberMin(input_arg1 input_arg2 input_arg3 input_arg
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = A ? B, возвращая минимум по правилам 754. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A ? B, возвращая минимум по правилам 754. |
-| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A ? B, возвращая минимум по правилам 754. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A ? B, возвращая минимум по правилам 754. |
+| `arg3` | `const: @decNumber` | Операнд B. Вычисляется C = A ? B, возвращая минимум по правилам 754. |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4236,7 +4236,7 @@ decNumber * decNumberMinMag ( decNumber * , const decNumber * , const decNumber 
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberMinMag`](../number.lm2#L5041):**
+**Форма вызова [`decNumberMinMag`](../number.lm2#L5121):**
 
 ```lm2
 number\decimal\decnumber\decNumberMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4244,7 +4244,7 @@ number\decimal\decnumber\decNumberMinMag(input_arg1 input_arg2 input_arg3 input_
 
 **Реализация C:** [decNumber.c:1601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1601)
 
-Источник: [decNumber.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L128) · [decNumber.c:1594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1594) · [decNumber.c:1595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1595) · [decNumber.c:1596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1596) · [decNumber.c:1597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1597)
+Источник: [decNumber.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-128) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:1594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1594) · [decNumber.c:1595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1595) · [decNumber.c:1596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1596) · [decNumber.c:1597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1597)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4257,7 +4257,7 @@ number\decimal\decnumber\decNumberMinMag(input_arg1 input_arg2 input_arg3 input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A. Вычисляется C = 0 - A. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = 0 - A. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = 0 - A. |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4268,7 +4268,7 @@ decNumber * decNumberMinus ( decNumber * , const decNumber * , decContext * )
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberMinus`](../number.lm2#L5226):**
+**Форма вызова [`decNumberMinus`](../number.lm2#L5307):**
 
 ```lm2
 number\decimal\decnumber\decNumberMinus(input_arg1 input_arg2 input_arg3)
@@ -4276,7 +4276,7 @@ number\decimal\decnumber\decNumberMinus(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decNumber.c:1626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1626)
 
-Источник: [decNumber.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L129) · [decNumber.c:1617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1617) · [decNumber.c:1618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1618) · [decNumber.c:1619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1619)
+Источник: [decNumber.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-129) · [Адаптер LMX: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5254) · [decNumber.c:1617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1617) · [decNumber.c:1618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1618) · [decNumber.c:1619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1619)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4289,8 +4289,8 @@ number\decimal\decnumber\decNumberMinus(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X+X). Вычисляется C = A x B. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A x B. |
-| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A x B. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A x B. |
+| `arg3` | `const: @decNumber` | Операнд B. Вычисляется C = A x B. |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4301,7 +4301,7 @@ decNumber * decNumberMultiply ( decNumber * , const decNumber * , const decNumbe
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberMultiply`](../number.lm2#L5049):**
+**Форма вызова [`decNumberMultiply`](../number.lm2#L5129):**
 
 ```lm2
 number\decimal\decnumber\decNumberMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4309,7 +4309,7 @@ number\decimal\decnumber\decNumberMultiply(input_arg1 input_arg2 input_arg3 inpu
 
 **Реализация C:** [decNumber.c:1900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1900)
 
-Источник: [decNumber.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L130) · [decNumber.c:1893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1893) · [decNumber.c:1894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1894) · [decNumber.c:1895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1895) · [decNumber.c:1896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1896)
+Источник: [decNumber.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-130) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:1893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1893) · [decNumber.c:1894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1894) · [decNumber.c:1895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1895) · [decNumber.c:1896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1896)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичная система счисления](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%81%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4322,7 +4322,7 @@ number\decimal\decnumber\decNumberMultiply(input_arg1 input_arg2 input_arg3 inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A. Вычисляется C = A - infinitesimal, с rounding к -Infinity. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A - infinitesimal, с rounding к -Infinity. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A - infinitesimal, с rounding к -Infinity. |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4333,7 +4333,7 @@ decNumber * decNumberNextMinus ( decNumber * , const decNumber * , decContext * 
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberNextMinus`](../number.lm2#L5234):**
+**Форма вызова [`decNumberNextMinus`](../number.lm2#L5315):**
 
 ```lm2
 number\decimal\decnumber\decNumberNextMinus(input_arg1 input_arg2 input_arg3)
@@ -4341,7 +4341,7 @@ number\decimal\decnumber\decNumberNextMinus(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decNumber.c:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1656)
 
-Источник: [decNumber.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L157) · [decNumber.c:1650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1650) · [decNumber.c:1651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1651) · [decNumber.c:1652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1652)
+Источник: [decNumber.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-157) · [Адаптер LMX: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5254) · [decNumber.c:1650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1650) · [decNumber.c:1651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1651) · [decNumber.c:1652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1652)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4354,7 +4354,7 @@ number\decimal\decnumber\decNumberNextMinus(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A. Вычисляется C = A + infinitesimal, с rounding к +Infinity. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A + infinitesimal, с rounding к +Infinity. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A + infinitesimal, с rounding к +Infinity. |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4365,7 +4365,7 @@ decNumber * decNumberNextPlus ( decNumber * , const decNumber * , decContext * )
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberNextPlus`](../number.lm2#L5242):**
+**Форма вызова [`decNumberNextPlus`](../number.lm2#L5323):**
 
 ```lm2
 number\decimal\decnumber\decNumberNextPlus(input_arg1 input_arg2 input_arg3)
@@ -4373,7 +4373,7 @@ number\decimal\decnumber\decNumberNextPlus(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decNumber.c:1692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1692)
 
-Источник: [decNumber.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L158) · [decNumber.c:1686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1686) · [decNumber.c:1687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1687) · [decNumber.c:1688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1688)
+Источник: [decNumber.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-158) · [Адаптер LMX: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5254) · [decNumber.c:1686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1686) · [decNumber.c:1687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1687) · [decNumber.c:1688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1688)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4386,8 +4386,8 @@ number\decimal\decnumber\decNumberNextPlus(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A или B. Вычисляется C = A +/- infinitesimal с rounding к +/-Infinity в направлении B, согласно nextafter из 754-1985, изменённому при пересмотре, но исключённому из 754-2008. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A +/- infinitesimal с rounding к +/-Infinity в направлении B, согласно nextafter из 754-1985, изменённому при пересмотре, но исключённому из 754-2008. |
-| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A +/- infinitesimal с rounding к +/-Infinity в направлении B, согласно nextafter из 754-1985, изменённому при пересмотре, но исключённому из 754-2008. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A +/- infinitesimal с rounding к +/-Infinity в направлении B, согласно nextafter из 754-1985, изменённому при пересмотре, но исключённому из 754-2008. |
+| `arg3` | `const: @decNumber` | Операнд B. Вычисляется C = A +/- infinitesimal с rounding к +/-Infinity в направлении B, согласно nextafter из 754-1985, изменённому при пересмотре, но исключённому из 754-2008. |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4398,7 +4398,7 @@ decNumber * decNumberNextToward ( decNumber * , const decNumber * , const decNum
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberNextToward`](../number.lm2#L5061):**
+**Форма вызова [`decNumberNextToward`](../number.lm2#L5141):**
 
 ```lm2
 number\decimal\decnumber\decNumberNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4406,7 +4406,7 @@ number\decimal\decnumber\decNumberNextToward(input_arg1 input_arg2 input_arg3 in
 
 **Реализация C:** [decNumber.c:1732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1732)
 
-Источник: [decNumber.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L159) · [decNumber.c:1725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1725) · [decNumber.c:1726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1726) · [decNumber.c:1727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1727) · [decNumber.c:1728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1728)
+Источник: [decNumber.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-159) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:1725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1725) · [decNumber.c:1726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1726) · [decNumber.c:1727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1727) · [decNumber.c:1728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1728)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4421,7 +4421,7 @@ number\decimal\decnumber\decNumberNextToward(input_arg1 input_arg2 input_arg3 in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Десятичный объект для записи rhs после округления по контексту и удаления конечных нулей коэффициента. † |
-| `arg2` | `@const_decNumber` | Исходное десятичное число для операции над показателем или нормализации. † |
+| `arg2` | `const: @decNumber` | Исходное десятичное число для операции над показателем или нормализации. † |
 | `arg3` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4432,7 +4432,7 @@ decNumber * decNumberNormalize ( decNumber * , const decNumber * , decContext * 
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberNormalize`](../number.lm2#L5250):**
+**Форма вызова [`decNumberNormalize`](../number.lm2#L5333):**
 
 ```lm2
 number\decimal\decnumber\decNumberNormalize(input_arg1 input_arg2 input_arg3)
@@ -4440,7 +4440,7 @@ number\decimal\decnumber\decNumberNormalize(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decNumber.c:2302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2302)
 
-Источник: [decNumber.c:2301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2301) · [decNumber.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L131) · [decNumber.c:2302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2302) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decNumber.c:2301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2301) · [decNumber.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-131) · [Адаптер LMX: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5254) · [decNumber.c:2302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2302) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5254)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4453,8 +4453,8 @@ number\decimal\decnumber\decNumberNormalize(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X\|X). Вычисляется C = A \| B. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A \| B. |
-| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A \| B. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A \| B. |
+| `arg3` | `const: @decNumber` | Операнд B. Вычисляется C = A \| B. |
 | `arg4` | `@decContext` | Context для длины результата и error report |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4465,7 +4465,7 @@ decNumber * decNumberOr ( decNumber * , const decNumber * , const decNumber * , 
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberOr`](../number.lm2#L5069):**
+**Форма вызова [`decNumberOr`](../number.lm2#L5149):**
 
 ```lm2
 number\decimal\decnumber\decNumberOr(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4473,7 +4473,7 @@ number\decimal\decnumber\decNumberOr(input_arg1 input_arg2 input_arg3 input_arg4
 
 **Реализация C:** [decNumber.c:1800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1800)
 
-Источник: [decNumber.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L132) · [decNumber.c:1790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1790) · [decNumber.c:1791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1791) · [decNumber.c:1792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1792) · [decNumber.c:1793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1793)
+Источник: [decNumber.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-132) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:1790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1790) · [decNumber.c:1791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1791) · [decNumber.c:1792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1792) · [decNumber.c:1793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1793)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4486,7 +4486,7 @@ number\decimal\decnumber\decNumberOr(input_arg1 input_arg2 input_arg3 input_arg4
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A. Вычисляется C = 0 + A. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = 0 + A. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = 0 + A. |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4497,7 +4497,7 @@ decNumber * decNumberPlus ( decNumber * , const decNumber * , decContext * )
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberPlus`](../number.lm2#L5257):**
+**Форма вызова [`decNumberPlus`](../number.lm2#L5340):**
 
 ```lm2
 number\decimal\decnumber\decNumberPlus(input_arg1 input_arg2 input_arg3)
@@ -4505,7 +4505,7 @@ number\decimal\decnumber\decNumberPlus(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decNumber.c:1870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1870)
 
-Источник: [decNumber.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L133) · [decNumber.c:1859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1859) · [decNumber.c:1860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1860) · [decNumber.c:1861](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1861)
+Источник: [decNumber.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-133) · [Адаптер LMX: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5254) · [decNumber.c:1859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1859) · [decNumber.c:1860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1860) · [decNumber.c:1861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1861)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4518,8 +4518,8 @@ number\decimal\decnumber\decNumberPlus(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X**X). Вычисляется C = A ** B. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A ** B. |
-| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A ** B. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A ** B. |
+| `arg3` | `const: @decNumber` | Операнд B. Вычисляется C = A ** B. |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4530,7 +4530,7 @@ decNumber * decNumberPower ( decNumber * , const decNumber * , const decNumber *
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberPower`](../number.lm2#L5077):**
+**Форма вызова [`decNumberPower`](../number.lm2#L5157):**
 
 ```lm2
 number\decimal\decnumber\decNumberPower(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4538,7 +4538,7 @@ number\decimal\decnumber\decNumberPower(input_arg1 input_arg2 input_arg3 input_a
 
 **Реализация C:** [decNumber.c:1937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1937)
 
-Источник: [decNumber.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L134) · [decNumber.c:1916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1916) · [decNumber.c:1917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1917) · [decNumber.c:1918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1918) · [decNumber.c:1919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1919)
+Источник: [decNumber.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-134) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:1916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1916) · [decNumber.c:1917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1917) · [decNumber.c:1918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1918) · [decNumber.c:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-1919)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Возведение в степень](https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D1%81%D1%82%D0%B5%D0%BF%D0%B5%D0%BD%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4551,8 +4551,8 @@ number\decimal\decnumber\decNumberPower(input_arg1 input_arg2 input_arg3 input_a
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A или B. Вычисляется C = op(A, B), где op изменяет coefficient числа C через rounding или shift так, чтобы exponent (-scale) числа C совпал с exponent числа B. Численное значение C равно A с учётом возможного rounding. |
-| `arg2` | `@const_decNumber` | Операнд A, изменяемое число. Вычисляется C = op(A, B), где op изменяет coefficient числа C через rounding или shift так, чтобы exponent (-scale) числа C совпал с exponent числа B. Численное значение C равно A с учётом возможного rounding. |
-| `arg3` | `@const_decNumber` | Операнд B: число, с exponent которого требуется совпадение. Вычисляется C = op(A, B), где op изменяет coefficient числа C через rounding или shift так, чтобы exponent (-scale) числа C совпал с exponent числа B. Численное значение C равно A с учётом возможного rounding. |
+| `arg2` | `const: @decNumber` | Операнд A, изменяемое число. Вычисляется C = op(A, B), где op изменяет coefficient числа C через rounding или shift так, чтобы exponent (-scale) числа C совпал с exponent числа B. Численное значение C равно A с учётом возможного rounding. |
+| `arg3` | `const: @decNumber` | Операнд B: число, с exponent которого требуется совпадение. Вычисляется C = op(A, B), где op изменяет coefficient числа C через rounding или shift так, чтобы exponent (-scale) числа C совпал с exponent числа B. Численное значение C равно A с учётом возможного rounding. |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4563,7 +4563,7 @@ decNumber * decNumberQuantize ( decNumber * , const decNumber * , const decNumbe
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberQuantize`](../number.lm2#L5091):**
+**Форма вызова [`decNumberQuantize`](../number.lm2#L5171):**
 
 ```lm2
 number\decimal\decnumber\decNumberQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4571,7 +4571,7 @@ number\decimal\decnumber\decNumberQuantize(input_arg1 input_arg2 input_arg3 inpu
 
 **Реализация C:** [decNumber.c:2282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2282)
 
-Источник: [decNumber.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L135) · [decNumber.c:2272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2272) · [decNumber.c:2273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2273) · [decNumber.c:2274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2274) · [decNumber.c:2275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2275)
+Источник: [decNumber.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-135) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:2272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2272) · [decNumber.c:2273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2273) · [decNumber.c:2274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2274) · [decNumber.c:2275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2275)
 
 **По теме:** [DevDocs: Числовые преобразования в C: по теме](https://devdocs.io/c/language/conversion) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4584,7 +4584,7 @@ number\decimal\decnumber\decNumberQuantize(input_arg1 input_arg2 input_arg3 inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Десятичный объект для записи rhs после округления по контексту и удаления конечных нулей коэффициента. † |
-| `arg2` | `@const_decNumber` | Исходное десятичное число для операции над показателем или нормализации. † |
+| `arg2` | `const: @decNumber` | Исходное десятичное число для операции над показателем или нормализации. † |
 | `arg3` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4595,7 +4595,7 @@ decNumber * decNumberReduce ( decNumber * , const decNumber * , decContext * )
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberReduce`](../number.lm2#L5264):**
+**Форма вызова [`decNumberReduce`](../number.lm2#L5349):**
 
 ```lm2
 number\decimal\decnumber\decNumberReduce(input_arg1 input_arg2 input_arg3)
@@ -4615,7 +4615,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [decNumber.c:2307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2307)
 
-Источник: [decNumber.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L136) · [decNumber.c:2307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2307) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decNumber.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-136) · [Адаптер LMX: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5254) · [decNumber.c:2307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2307) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5254)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4628,8 +4628,8 @@ int: hasAddress address != 0
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X%X). Вычисляется C = A % B. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A % B. |
-| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A % B. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A % B. |
+| `arg3` | `const: @decNumber` | Операнд B. Вычисляется C = A % B. |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4640,7 +4640,7 @@ decNumber * decNumberRemainder ( decNumber * , const decNumber * , const decNumb
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberRemainder`](../number.lm2#L5099):**
+**Форма вызова [`decNumberRemainder`](../number.lm2#L5179):**
 
 ```lm2
 number\decimal\decnumber\decNumberRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4648,7 +4648,7 @@ number\decimal\decnumber\decNumberRemainder(input_arg1 input_arg2 input_arg3 inp
 
 **Реализация C:** [decNumber.c:2391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2391)
 
-Источник: [decNumber.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L137) · [decNumber.c:2384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2384) · [decNumber.c:2385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2385) · [decNumber.c:2386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2386) · [decNumber.c:2387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2387)
+Источник: [decNumber.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-137) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:2384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2384) · [decNumber.c:2385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2385) · [decNumber.c:2386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2386) · [decNumber.c:2387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2387)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичная система счисления](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%81%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4661,8 +4661,8 @@ number\decimal\decnumber\decNumberRemainder(input_arg1 input_arg2 input_arg3 inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X%X). Вычисляется C = A % B, где % — IEEE remainder operator. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A % B, где % — IEEE remainder operator. |
-| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A % B, где % — IEEE remainder operator. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A % B, где % — IEEE remainder operator. |
+| `arg3` | `const: @decNumber` | Операнд B. Вычисляется C = A % B, где % — IEEE remainder operator. |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4673,7 +4673,7 @@ decNumber * decNumberRemainderNear ( decNumber * , const decNumber * , const dec
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberRemainderNear`](../number.lm2#L5108):**
+**Форма вызова [`decNumberRemainderNear`](../number.lm2#L5188):**
 
 ```lm2
 number\decimal\decnumber\decNumberRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4681,7 +4681,7 @@ number\decimal\decnumber\decNumberRemainderNear(input_arg1 input_arg2 input_arg3
 
 **Реализация C:** [decNumber.c:2414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2414)
 
-Источник: [decNumber.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L138) · [decNumber.c:2407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2407) · [decNumber.c:2408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2408) · [decNumber.c:2409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2409) · [decNumber.c:2410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2410)
+Источник: [decNumber.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-138) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:2407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2407) · [decNumber.c:2408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2408) · [decNumber.c:2409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2409) · [decNumber.c:2410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2410)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4694,8 +4694,8 @@ number\decimal\decnumber\decNumberRemainderNear(input_arg1 input_arg2 input_arg3
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A или B. Вычисляется C = op(A, B), где op изменяет coefficient числа C через rounding или shift так, чтобы exponent (-scale) числа C получил значение B. Численное значение C равно A с учётом возможного rounding. |
-| `arg2` | `@const_decNumber` | Операнд A, изменяемое число. Вычисляется C = op(A, B), где op изменяет coefficient числа C через rounding или shift так, чтобы exponent (-scale) числа C получил значение B. Численное значение C равно A с учётом возможного rounding. |
-| `arg3` | `@const_decNumber` | Операнд B: требуемый exponent. Вычисляется C = op(A, B), где op изменяет coefficient числа C через rounding или shift так, чтобы exponent (-scale) числа C получил значение B. Численное значение C равно A с учётом возможного rounding. |
+| `arg2` | `const: @decNumber` | Операнд A, изменяемое число. Вычисляется C = op(A, B), где op изменяет coefficient числа C через rounding или shift так, чтобы exponent (-scale) числа C получил значение B. Численное значение C равно A с учётом возможного rounding. |
+| `arg3` | `const: @decNumber` | Операнд B: требуемый exponent. Вычисляется C = op(A, B), где op изменяет coefficient числа C через rounding или shift так, чтобы exponent (-scale) числа C получил значение B. Численное значение C равно A с учётом возможного rounding. |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4706,7 +4706,7 @@ decNumber * decNumberRescale ( decNumber * , const decNumber * , const decNumber
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberRescale`](../number.lm2#L5122):**
+**Форма вызова [`decNumberRescale`](../number.lm2#L5202):**
 
 ```lm2
 number\decimal\decnumber\decNumberRescale(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4714,7 +4714,7 @@ number\decimal\decnumber\decNumberRescale(input_arg1 input_arg2 input_arg3 input
 
 **Реализация C:** [decNumber.c:2371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2371)
 
-Источник: [decNumber.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L139) · [decNumber.c:2361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2361) · [decNumber.c:2362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2362) · [decNumber.c:2363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2363) · [decNumber.c:2364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2364)
+Источник: [decNumber.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-139) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:2361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2361) · [decNumber.c:2362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2362) · [decNumber.c:2363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2363) · [decNumber.c:2364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2364)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4727,8 +4727,8 @@ number\decimal\decnumber\decNumberRescale(input_arg1 input_arg2 input_arg3 input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=XrotX). Вычисляется C = A rot B по основанию ten с rotate set->digits digits. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A rot B по основанию ten с rotate set->digits digits. |
-| `arg3` | `@const_decNumber` | Операнд B: число digits для rotate (при -ve вправо). Вычисляется C = A rot B по основанию ten с rotate set->digits digits. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A rot B по основанию ten с rotate set->digits digits. |
+| `arg3` | `const: @decNumber` | Операнд B: число digits для rotate (при -ve вправо). Вычисляется C = A rot B по основанию ten с rotate set->digits digits. |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4739,7 +4739,7 @@ decNumber * decNumberRotate ( decNumber * , const decNumber * , const decNumber 
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberRotate`](../number.lm2#L5132):**
+**Форма вызова [`decNumberRotate`](../number.lm2#L5212):**
 
 ```lm2
 number\decimal\decnumber\decNumberRotate(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4747,7 +4747,7 @@ number\decimal\decnumber\decNumberRotate(input_arg1 input_arg2 input_arg3 input_
 
 **Реализация C:** [decNumber.c:2450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2450)
 
-Источник: [decNumber.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L140) · [decNumber.c:2431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2431) · [decNumber.c:2432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2432) · [decNumber.c:2433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2433) · [decNumber.c:2434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2434)
+Источник: [decNumber.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-140) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:2431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2431) · [decNumber.c:2432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2432) · [decNumber.c:2433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2433) · [decNumber.c:2434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2434)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4760,8 +4760,8 @@ number\decimal\decnumber\decNumberRotate(input_arg1 input_arg2 input_arg3 input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результирующее число, которое будет содержать 0 или 1 |
-| `arg2` | `@const_decNumber` | Проверяемое число |
-| `arg3` | `@const_decNumber` | Второй операнд (обычно pattern) |
+| `arg2` | `const: @decNumber` | Проверяемое число |
+| `arg3` | `const: @decNumber` | Второй операнд (обычно pattern) |
 
 **Тип результата LMX:** `@decNumber`.
 
@@ -4771,7 +4771,7 @@ decNumber * decNumberSameQuantum ( decNumber * , const decNumber * , const decNu
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberSameQuantum`](../number.lm2#L4910):**
+**Форма вызова [`decNumberSameQuantum`](../number.lm2#L4990):**
 
 ```lm2
 number\decimal\decnumber\decNumberSameQuantum(input_arg1 input_arg2 input_arg3)
@@ -4779,7 +4779,7 @@ number\decimal\decnumber\decNumberSameQuantum(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decNumber.c:2571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2571)
 
-Источник: [decNumber.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L141) · [decNumber.c:2565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2565) · [decNumber.c:2566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2566) · [decNumber.c:2567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2567)
+Источник: [decNumber.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-141) · [Адаптер LMX: number.lm2:4974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4974) · [decNumber.c:2565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2565) · [decNumber.c:2566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2566) · [decNumber.c:2567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2567)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4792,8 +4792,8 @@ number\decimal\decnumber\decNumberSameQuantum(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A или B. Вычисляется C = A x 10**B, где B — integer (q=0) с максимальным модулем 2*(emax+digits). |
-| `arg2` | `@const_decNumber` | Операнд A, изменяемое число. Вычисляется C = A x 10**B, где B — integer (q=0) с максимальным модулем 2*(emax+digits). |
-| `arg3` | `@const_decNumber` | Операнд B: требуемая степень ten. Вычисляется C = A x 10**B, где B — integer (q=0) с максимальным модулем 2*(emax+digits). |
+| `arg2` | `const: @decNumber` | Операнд A, изменяемое число. Вычисляется C = A x 10**B, где B — integer (q=0) с максимальным модулем 2*(emax+digits). |
+| `arg3` | `const: @decNumber` | Операнд B: требуемая степень ten. Вычисляется C = A x 10**B, где B — integer (q=0) с максимальным модулем 2*(emax+digits). |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4804,7 +4804,7 @@ decNumber * decNumberScaleB ( decNumber * , const decNumber * , const decNumber 
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberScaleB`](../number.lm2#L5143):**
+**Форма вызова [`decNumberScaleB`](../number.lm2#L5223):**
 
 ```lm2
 number\decimal\decnumber\decNumberScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4812,7 +4812,7 @@ number\decimal\decnumber\decNumberScaleB(input_arg1 input_arg2 input_arg3 input_
 
 **Реализация C:** [decNumber.c:2606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2606)
 
-Источник: [decNumber.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L142) · [decNumber.c:2597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2597) · [decNumber.c:2598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2598) · [decNumber.c:2599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2599) · [decNumber.c:2600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2600)
+Источник: [decNumber.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-142) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:2597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2597) · [decNumber.c:2598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2598) · [decNumber.c:2599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2599) · [decNumber.c:2600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2600)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4825,7 +4825,7 @@ number\decimal\decnumber\decNumberScaleB(input_arg1 input_arg2 input_arg3 input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Десятичный объект, коэффициент которого заменяется переданными неупакованными цифрами. † |
-| `arg2` | `const_uint8_t_ptr` | Входные десятичные цифры от старшей к младшей, по одной цифре на байт. † |
+| `arg2` | `const: @uint8_t` | Входные десятичные цифры от старшей к младшей, по одной цифре на байт. † |
 | `arg3` | `uint32_t` | Количество десятичных цифр во входном массиве bcd. † |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4836,7 +4836,7 @@ decNumber * decNumberSetBCD ( decNumber * , const uint8_t * , uint32_t )
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberSetBCD`](../number.lm2#L4852):**
+**Форма вызова [`decNumberSetBCD`](../number.lm2#L4932):**
 
 ```lm2
 number\decimal\decnumber\decNumberSetBCD(input_arg1 input_arg2 input_arg3)
@@ -4844,7 +4844,7 @@ number\decimal\decnumber\decNumberSetBCD(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decNumber.c:3489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3489)
 
-Источник: [decNumber.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L107) · [decNumber.c:3489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3489) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decNumber.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-107) · [Адаптер LMX: number.lm2:4923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4923) · [decNumber.c:3489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3489) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4923)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4857,8 +4857,8 @@ number\decimal\decnumber\decNumberSetBCD(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X<<X). Вычисляется C = A << B или C = A >> -B (по основанию ten). |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A << B или C = A >> -B (по основанию ten). |
-| `arg3` | `@const_decNumber` | Операнд B: число digits для shift (при -ve вправо). Вычисляется C = A << B или C = A >> -B (по основанию ten). |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A << B или C = A >> -B (по основанию ten). |
+| `arg3` | `const: @decNumber` | Операнд B: число digits для shift (при -ve вправо). Вычисляется C = A << B или C = A >> -B (по основанию ten). |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4869,7 +4869,7 @@ decNumber * decNumberShift ( decNumber * , const decNumber * , const decNumber *
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberShift`](../number.lm2#L5153):**
+**Форма вызова [`decNumberShift`](../number.lm2#L5233):**
 
 ```lm2
 number\decimal\decnumber\decNumberShift(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4877,7 +4877,7 @@ number\decimal\decnumber\decNumberShift(input_arg1 input_arg2 input_arg3 input_a
 
 **Реализация C:** [decNumber.c:2672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2672)
 
-Источник: [decNumber.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L143) · [decNumber.c:2656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2656) · [decNumber.c:2657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2657) · [decNumber.c:2658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2658) · [decNumber.c:2659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2659)
+Источник: [decNumber.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-143) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:2656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2656) · [decNumber.c:2657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2657) · [decNumber.c:2658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2658) · [decNumber.c:2659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2659)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4890,7 +4890,7 @@ number\decimal\decnumber\decNumberShift(input_arg1 input_arg2 input_arg3 input_a
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A. Вычисляется C = squareroot(A). |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = squareroot(A). |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = squareroot(A). |
 | `arg3` | `@decContext` | Используемый context; rounding mode не влияет на результат |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4901,7 +4901,7 @@ decNumber * decNumberSquareRoot ( decNumber * , const decNumber * , decContext *
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberSquareRoot`](../number.lm2#L5271):**
+**Форма вызова [`decNumberSquareRoot`](../number.lm2#L5356):**
 
 ```lm2
 number\decimal\decnumber\decNumberSquareRoot(input_arg1 input_arg2 input_arg3)
@@ -4909,7 +4909,7 @@ number\decimal\decnumber\decNumberSquareRoot(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decNumber.c:2801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2801)
 
-Источник: [decNumber.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L144) · [decNumber.c:2734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2734) · [decNumber.c:2735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2735) · [decNumber.c:2736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2736)
+Источник: [decNumber.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-144) · [Адаптер LMX: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5254) · [decNumber.c:2734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2734) · [decNumber.c:2735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2735) · [decNumber.c:2736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-2736)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4922,8 +4922,8 @@ number\decimal\decnumber\decNumberSquareRoot(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X-X). Вычисляется C = A - B. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A - B. |
-| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A - B. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A - B. |
+| `arg3` | `const: @decNumber` | Операнд B. Вычисляется C = A - B. |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -4934,7 +4934,7 @@ decNumber * decNumberSubtract ( decNumber * , const decNumber * , const decNumbe
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberSubtract`](../number.lm2#L5161):**
+**Форма вызова [`decNumberSubtract`](../number.lm2#L5241):**
 
 ```lm2
 number\decimal\decnumber\decNumberSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4942,7 +4942,7 @@ number\decimal\decnumber\decNumberSubtract(input_arg1 input_arg2 input_arg3 inpu
 
 **Реализация C:** [decNumber.c:3143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3143)
 
-Источник: [decNumber.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L145) · [decNumber.c:3136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3136) · [decNumber.c:3137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3137) · [decNumber.c:3138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3138) · [decNumber.c:3139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3139)
+Источник: [decNumber.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-145) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:3136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3136) · [decNumber.c:3137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3137) · [decNumber.c:3138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3138) · [decNumber.c:3139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3139)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичная система счисления](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%81%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4954,7 +4954,7 @@ number\decimal\decnumber\decNumberSubtract(input_arg1 input_arg2 input_arg3 inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decNumber` | Десятичное число для представления завершённой нулём десятичной строкой. † |
+| `arg1` | `const: @decNumber` | Десятичное число для представления завершённой нулём десятичной строкой. † |
 | `arg2` | `@char` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `@char`.
@@ -4965,7 +4965,7 @@ char * decNumberToEngString ( const decNumber * , char * )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`decNumberToEngString`](../number.lm2#L3908):**
+**Форма вызова [`decNumberToEngString`](../number.lm2#L3962):**
 
 ```lm2
 number\decimal\decnumber\decNumberToEngString(input_arg1 input_arg2)
@@ -4973,7 +4973,7 @@ number\decimal\decnumber\decNumberToEngString(input_arg1 input_arg2)
 
 **Реализация C:** [decNumber.c:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-453)
 
-Источник: [decNumber.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L103) · [decNumber.c:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L453) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decNumber.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-103) · [Адаптер LMX: number.lm2:3955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3955) · [decNumber.c:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-453) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:3955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3955)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4985,7 +4985,7 @@ number\decimal\decnumber\decNumberToEngString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decNumber` | Десятичный операнд для преобразования в возвращаемое 32-битное целое. † |
+| `arg1` | `const: @decNumber` | Десятичный операнд для преобразования в возвращаемое 32-битное целое. † |
 | `arg2` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 
 **Тип результата LMX:** `int32_t`.
@@ -4996,7 +4996,7 @@ int32_t decNumberToInt32 ( const decNumber * , decContext * )
 
 **Нативный результат:** `int32_t`.
 
-**Форма вызова [`decNumberToInt32`](../number.lm2#L3951):**
+**Форма вызова [`decNumberToInt32`](../number.lm2#L4006):**
 
 ```lm2
 number\decimal\decnumber\decNumberToInt32(input_arg1 input_arg2)
@@ -5004,7 +5004,7 @@ number\decimal\decnumber\decNumberToInt32(input_arg1 input_arg2)
 
 **Реализация C:** [decNumber.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-369)
 
-Источник: [decNumber.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L105) · [decNumber.c:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L369) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decNumber.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-105) · [Адаптер LMX: number.lm2:3985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3985) · [decNumber.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-369) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:3985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3985)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5017,7 +5017,7 @@ number\decimal\decnumber\decNumberToInt32(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат |
-| `arg2` | `@const_decNumber` | Входное число |
+| `arg2` | `const: @decNumber` | Входное число |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decNumber`.
@@ -5028,7 +5028,7 @@ decNumber * decNumberToIntegralExact ( decNumber * , const decNumber * , decCont
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberToIntegralExact`](../number.lm2#L5278):**
+**Форма вызова [`decNumberToIntegralExact`](../number.lm2#L5363):**
 
 ```lm2
 number\decimal\decnumber\decNumberToIntegralExact(input_arg1 input_arg2 input_arg3)
@@ -5036,7 +5036,7 @@ number\decimal\decnumber\decNumberToIntegralExact(input_arg1 input_arg2 input_ar
 
 **Реализация C:** [decNumber.c:3176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3176)
 
-Источник: [decNumber.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L146) · [decNumber.c:3159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3159) · [decNumber.c:3160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3160) · [decNumber.c:3161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3161)
+Источник: [decNumber.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-146) · [Адаптер LMX: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5254) · [decNumber.c:3159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3159) · [decNumber.c:3160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3160) · [decNumber.c:3161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3161)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5049,7 +5049,7 @@ number\decimal\decnumber\decNumberToIntegralExact(input_arg1 input_arg2 input_ar
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Десятичный объект для записи округлённого целого значения. † |
-| `arg2` | `@const_decNumber` | Десятичное число, округляемое до целого десятичного значения. † |
+| `arg2` | `const: @decNumber` | Десятичное число, округляемое до целого десятичного значения. † |
 | `arg3` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 
 **Тип результата LMX:** `@decNumber`.
@@ -5060,7 +5060,7 @@ decNumber * decNumberToIntegralValue ( decNumber * , const decNumber * , decCont
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberToIntegralValue`](../number.lm2#L5285):**
+**Форма вызова [`decNumberToIntegralValue`](../number.lm2#L5371):**
 
 ```lm2
 number\decimal\decnumber\decNumberToIntegralValue(input_arg1 input_arg2 input_arg3)
@@ -5068,7 +5068,7 @@ number\decimal\decnumber\decNumberToIntegralValue(input_arg1 input_arg2 input_ar
 
 **Реализация C:** [decNumber.c:3206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3206)
 
-Источник: [decNumber.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L147) · [decNumber.c:3206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3206) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decNumber.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-147) · [Адаптер LMX: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5254) · [decNumber.c:3206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3206) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5254)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5080,7 +5080,7 @@ number\decimal\decnumber\decNumberToIntegralValue(input_arg1 input_arg2 input_ar
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decNumber` | Десятичное число для представления завершённой нулём десятичной строкой. † |
+| `arg1` | `const: @decNumber` | Десятичное число для представления завершённой нулём десятичной строкой. † |
 | `arg2` | `@char` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `@char`.
@@ -5091,7 +5091,7 @@ char * decNumberToString ( const decNumber * , char * )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`decNumberToString`](../number.lm2#L3914):**
+**Форма вызова [`decNumberToString`](../number.lm2#L3968):**
 
 ```lm2
 number\decimal\decnumber\decNumberToString(input_arg1 input_arg2)
@@ -5099,7 +5099,7 @@ number\decimal\decnumber\decNumberToString(input_arg1 input_arg2)
 
 **Реализация C:** [decNumber.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-448)
 
-Источник: [decNumber.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L102) · [decNumber.c:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L448) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decNumber.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-102) · [Адаптер LMX: number.lm2:3955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3955) · [decNumber.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-448) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:3955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3955)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5111,7 +5111,7 @@ number\decimal\decnumber\decNumberToString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decNumber` | Десятичный операнд для преобразования в возвращаемое 32-битное целое. † |
+| `arg1` | `const: @decNumber` | Десятичный операнд для преобразования в возвращаемое 32-битное целое. † |
 | `arg2` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 
 **Тип результата LMX:** `uint32_t`.
@@ -5122,7 +5122,7 @@ uint32_t decNumberToUInt32 ( const decNumber * , decContext * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decNumberToUInt32`](../number.lm2#L3962):**
+**Форма вызова [`decNumberToUInt32`](../number.lm2#L4018):**
 
 ```lm2
 number\decimal\decnumber\decNumberToUInt32(input_arg1 input_arg2)
@@ -5130,7 +5130,7 @@ number\decimal\decnumber\decNumberToUInt32(input_arg1 input_arg2)
 
 **Реализация C:** [decNumber.c:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-405)
 
-Источник: [decNumber.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L104) · [decNumber.c:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L405) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decNumber.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-104) · [Адаптер LMX: number.lm2:4010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4010) · [decNumber.c:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-405) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4010)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5152,7 +5152,7 @@ decNumber * decNumberTrim ( decNumber * )
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberTrim`](../number.lm2#L6386):**
+**Форма вызова [`decNumberTrim`](../number.lm2#L6490):**
 
 ```lm2
 number\decimal\decnumber\decNumberTrim(input_arg1)
@@ -5172,7 +5172,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [decNumber.c:3558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3558)
 
-Источник: [decNumber.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L160) · [decNumber.c:3551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3551)
+Источник: [decNumber.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-160) · [Адаптер LMX: number.lm2:6485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6485) · [decNumber.c:3551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3551)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5184,7 +5184,7 @@ int: hasAddress address != 0
 
 Без аргументов.
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 const char * decNumberVersion ( void )
@@ -5192,7 +5192,7 @@ const char * decNumberVersion ( void )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`decNumberVersion`](../number.lm2#L6017):**
+**Форма вызова [`decNumberVersion`](../number.lm2#L6119):**
 
 ```lm2
 number\decimal\decnumber\decNumberVersion()
@@ -5200,7 +5200,7 @@ number\decimal\decnumber\decNumberVersion()
 
 **Реализация C:** [decNumber.c:3573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3573)
 
-Источник: [decNumber.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L161)
+Источник: [decNumber.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-161) · [Адаптер LMX: number.lm2:6109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6109)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5213,8 +5213,8 @@ number\decimal\decnumber\decNumberVersion()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X^X). Вычисляется C = A ^ B. |
-| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A ^ B. |
-| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A ^ B. |
+| `arg2` | `const: @decNumber` | Операнд A. Вычисляется C = A ^ B. |
+| `arg3` | `const: @decNumber` | Операнд B. Вычисляется C = A ^ B. |
 | `arg4` | `@decContext` | Context для длины результата и error report |
 
 **Тип результата LMX:** `@decNumber`.
@@ -5225,7 +5225,7 @@ decNumber * decNumberXor ( decNumber * , const decNumber * , const decNumber * ,
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberXor`](../number.lm2#L5169):**
+**Форма вызова [`decNumberXor`](../number.lm2#L5249):**
 
 ```lm2
 number\decimal\decnumber\decNumberXor(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5233,7 +5233,7 @@ number\decimal\decnumber\decNumberXor(input_arg1 input_arg2 input_arg3 input_arg
 
 **Реализация C:** [decNumber.c:3232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3232)
 
-Источник: [decNumber.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L148) · [decNumber.c:3222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3222) · [decNumber.c:3223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3223) · [decNumber.c:3224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3224) · [decNumber.c:3225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3225)
+Источник: [decNumber.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-148) · [Адаптер LMX: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5014) · [decNumber.c:3222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3222) · [decNumber.c:3223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3223) · [decNumber.c:3224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3224) · [decNumber.c:3225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3225)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5257,7 +5257,7 @@ decNumber * decNumberZero ( decNumber * )
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberZero`](../number.lm2#L6392):**
+**Форма вызова [`decNumberZero`](../number.lm2#L6496):**
 
 ```lm2
 number\decimal\decnumber\decNumberZero(input_arg1)
@@ -5277,7 +5277,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [decNumber.c:3586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3586)
 
-Источник: [decNumber.c:3585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3585) · [decNumber.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L162) · [decNumber.c:3580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3580)
+Источник: [decNumber.c:3585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3585) · [decNumber.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=ru#line-162) · [Адаптер LMX: number.lm2:6485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6485) · [decNumber.c:3580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3580)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5294,7 +5294,7 @@ int: hasAddress address != 0
 | `arg1` | `@uint8_t` | Выходной массив упакованного десятичного числа, выровненного вправо, с конечным полубайтом знака. † |
 | `arg2` | `int32_t` | Длина массива упакованного десятичного числа bcd в байтах. † |
 | `arg3` | `@int32_t` | Выходной масштаб, равный десятичному показателю dn с обратным знаком. † |
-| `arg4` | `@const_decNumber` | Исходное десятичное число для записи упакованными цифрами с полубайтом знака. † |
+| `arg4` | `const: @decNumber` | Исходное десятичное число для записи упакованными цифрами с полубайтом знака. † |
 
 **Тип результата LMX:** `@uint8_t`.
 
@@ -5304,7 +5304,7 @@ uint8_t * decPackedFromNumber ( uint8_t * , int32_t , int32_t * , const decNumbe
 
 **Нативный результат:** `uint8_t *`.
 
-**Форма вызова [`decPackedFromNumber`](../number.lm2#L6003):**
+**Форма вызова [`decPackedFromNumber`](../number.lm2#L6105):**
 
 ```lm2
 number\decimal\decnumber\decPackedFromNumber(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5312,7 +5312,7 @@ number\decimal\decnumber\decPackedFromNumber(input_arg1 input_arg2 input_arg3 in
 
 **Реализация C:** [decPacked.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecPacked.c&lang=ru#line-59)
 
-Источник: [decPacked.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decPacked.h#L46) · [decPacked.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decPacked.h#L47) · [decPacked.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decPacked.c#L59) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decPacked.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecPacked.h&lang=ru#line-46) · [Адаптер LMX: number.lm2:6093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6093) · [decPacked.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecPacked.h&lang=ru#line-47) · [Адаптер LMX: number.lm2:6093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6093) · [decPacked.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecPacked.c&lang=ru#line-59) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6093)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5324,9 +5324,9 @@ number\decimal\decnumber\decPackedFromNumber(input_arg1 input_arg2 input_arg3 in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_uint8_t_ptr` | Входные упакованные десятичные байты: по две цифры на байт, кроме конечного полубайта знака. † |
+| `arg1` | `const: @uint8_t` | Входные упакованные десятичные байты: по две цифры на байт, кроме конечного полубайта знака. † |
 | `arg2` | `int32_t` | Длина массива упакованного десятичного числа bcd в байтах. † |
-| `arg3` | `const_int32_t_ptr` | Входной масштаб; значение с обратным знаком становится десятичным показателем. † |
+| `arg3` | `const: @int32_t` | Входной масштаб; значение с обратным знаком становится десятичным показателем. † |
 | `arg4` | `@decNumber` | Десятичный объект для записи числа, декодированного из упакованных байтов и масштаба. † |
 
 **Тип результата LMX:** `@decNumber`.
@@ -5337,7 +5337,7 @@ decNumber * decPackedToNumber ( const uint8_t * , int32_t , const int32_t * , de
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decPackedToNumber`](../number.lm2#L3763):**
+**Форма вызова [`decPackedToNumber`](../number.lm2#L3809):**
 
 ```lm2
 number\decimal\decnumber\decPackedToNumber(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5345,7 +5345,7 @@ number\decimal\decnumber\decPackedToNumber(input_arg1 input_arg2 input_arg3 inpu
 
 **Реализация C:** [decPacked.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecPacked.c&lang=ru#line-147)
 
-Источник: [decPacked.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decPacked.h#L49) · [decPacked.c:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decPacked.c#L147) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decPacked.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecPacked.h&lang=ru#line-49) · [Адаптер LMX: number.lm2:3797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3797) · [decPacked.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecPacked.c&lang=ru#line-147) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:3797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3797)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5360,7 +5360,7 @@ number\decimal\decnumber\decPackedToNumber(input_arg1 input_arg2 input_arg3 inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает canonicalized df со sign 0 |
-| `arg2` | `@const_decQuad` | decFloat для операции abs |
+| `arg2` | `const: @decQuad` | decFloat для операции abs |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -5371,7 +5371,7 @@ extern decQuad * decQuadAbs ( decQuad * , const decQuad * , decContext * )
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadAbs`](../number.lm2#L5656):**
+**Форма вызова [`decQuadAbs`](../number.lm2#L5746):**
 
 ```lm2
 number\decimal\decnumber\decQuadAbs(input_arg1 input_arg2 input_arg3)
@@ -5379,7 +5379,7 @@ number\decimal\decnumber\decQuadAbs(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:1069 (decFloatAbs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1069)
 
-Источник: [decQuad.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L104) · [decQuad.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L105) · [decBasic.c:1058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1058) · [decQuad.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L61) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1059) · [decBasic.c:1060](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1060)
+Источник: [decQuad.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-104) · [Адаптер LMX: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5736) · [decQuad.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-105) · [Адаптер LMX: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5736) · [decBasic.c:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1058) · [decQuad.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-61) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5736) · [decBasic.c:1059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1059) · [decBasic.c:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1060)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5392,8 +5392,8 @@ number\decimal\decnumber\decQuadAbs(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Десятичный объект для записи округлённой суммы dfl и dfr. † |
-| `arg2` | `@const_decQuad` | Левое (dfl) или правое (dfr) десятичное слагаемое. † |
-| `arg3` | `@const_decQuad` | Левое (dfl) или правое (dfr) десятичное слагаемое. † |
+| `arg2` | `const: @decQuad` | Левое (dfl) или правое (dfr) десятичное слагаемое. † |
+| `arg3` | `const: @decQuad` | Левое (dfl) или правое (dfr) десятичное слагаемое. † |
 | `arg4` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 
 **Тип результата LMX:** `@decQuad`.
@@ -5404,7 +5404,7 @@ extern decQuad * decQuadAdd ( decQuad * , const decQuad * , const decQuad * , de
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadAdd`](../number.lm2#L5480):**
+**Форма вызова [`decQuadAdd`](../number.lm2#L5567):**
 
 ```lm2
 number\decimal\decnumber\decQuadAdd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5412,7 +5412,7 @@ number\decimal\decnumber\decQuadAdd(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **Реализация C:** [decBasic.c:1102 (decFloatAdd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1102)
 
-Источник: [decQuad.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L106) · [decBasic.c:1102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1102) · [decQuad.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L64) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-106) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:1102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1102) · [decQuad.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-64) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичная система счисления](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%81%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5425,8 +5425,8 @@ number\decimal\decnumber\decQuadAdd(input_arg1 input_arg2 input_arg3 input_arg4)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает результат AND для dfl и dfr |
-| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
-| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg2` | `const: @decQuad` | Первый decFloat (lhs) |
+| `arg3` | `const: @decQuad` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -5437,7 +5437,7 @@ extern decQuad * decQuadAnd ( decQuad * , const decQuad * , const decQuad * , de
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadAnd`](../number.lm2#L5488):**
+**Форма вызова [`decQuadAnd`](../number.lm2#L5575):**
 
 ```lm2
 number\decimal\decnumber\decQuadAnd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5445,7 +5445,7 @@ number\decimal\decnumber\decQuadAnd(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **Реализация C:** [decBasic.c:1582 (decFloatAnd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1582)
 
-Источник: [decQuad.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L107) · [decBasic.c:1573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1573) · [decQuad.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L65) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1574) · [decBasic.c:1575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1575) · [decBasic.c:1576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1576)
+Источник: [decQuad.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-107) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1573) · [decQuad.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-65) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:1574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1574) · [decBasic.c:1575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1575) · [decBasic.c:1576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1576)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5460,7 +5460,7 @@ number\decimal\decnumber\decQuadAnd(input_arg1 input_arg2 input_arg3 input_arg4)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает canonicalized df |
-| `arg2` | `@const_decQuad` | decFloat для копирования и приведения к canonical form |
+| `arg2` | `const: @decQuad` | decFloat для копирования и приведения к canonical form |
 
 **Тип результата LMX:** `@decQuad`.
 
@@ -5470,7 +5470,7 @@ extern decQuad * decQuadCanonical ( decQuad * , const decQuad * )
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadCanonical`](../number.lm2#L5400):**
+**Форма вызова [`decQuadCanonical`](../number.lm2#L5486):**
 
 ```lm2
 number\decimal\decnumber\decQuadCanonical(input_arg1 input_arg2)
@@ -5490,7 +5490,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [decBasic.c:1611 (decFloatCanonical)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1611)
 
-Источник: [decQuad.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L142) · [decQuad.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L143) · [decBasic.c:1605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1605) · [decQuad.c:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L99) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1606)
+Источник: [decQuad.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-142) · [Адаптер LMX: number.lm2:5478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5478) · [decQuad.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-143) · [Адаптер LMX: number.lm2:5478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5478) · [decBasic.c:1605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1605) · [decQuad.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-99) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5478) · [decBasic.c:1606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1606)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5504,7 +5504,7 @@ int: hasAddress address != 0
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Проверяемый decFloat |
+| `arg1` | `const: @decQuad` | Проверяемый decFloat |
 
 **Тип результата LMX:** `enum_decClass`.
 
@@ -5514,7 +5514,7 @@ extern enum decClass decQuadClass ( const decQuad * )
 
 **Нативный результат:** `enum decClass`.
 
-**Форма вызова [`decQuadClass`](../number.lm2#L6192):**
+**Форма вызова [`decQuadClass`](../number.lm2#L6295):**
 
 ```lm2
 number\decimal\decnumber\decQuadClass(input_arg1)
@@ -5527,7 +5527,7 @@ number\decimal\decnumber\decQuadClass(input_arg1)
 
 ```lm2
 ReadDecQuadClass:
-    @number\decimal\decnumber\const_decQuad: inputDecQuad1
+    const: @number\decimal\decnumber\decQuad: inputDecQuad1
     return: number\decimal\decnumber\enum_decClass
     run:
         return: number\decimal\decnumber\decQuadClass(inputDecQuad1)
@@ -5537,7 +5537,7 @@ ReadDecQuadClass:
 
 **Реализация C:** [decBasic.c:1621 (decFloatClass)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1621)
 
-Источник: [decQuad.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L149) · [decQuad.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L150) · [decBasic.c:1618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1618) · [decQuad.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L106) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-149) · [Адаптер LMX: number.lm2:6289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6289) · [decQuad.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-150) · [Адаптер LMX: number.lm2:6289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6289) · [decBasic.c:1618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1618) · [decQuad.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-106) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6289)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5549,9 +5549,9 @@ ReadDecQuadClass:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Проверяемый decFloat |
+| `arg1` | `const: @decQuad` | Проверяемый decFloat |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 extern const char * decQuadClassString ( const decQuad * )
@@ -5559,7 +5559,7 @@ extern const char * decQuadClassString ( const decQuad * )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`decQuadClassString`](../number.lm2#L6182):**
+**Форма вызова [`decQuadClassString`](../number.lm2#L6285):**
 
 ```lm2
 number\decimal\decnumber\decQuadClassString(input_arg1)
@@ -5567,7 +5567,7 @@ number\decimal\decnumber\decQuadClassString(input_arg1)
 
 **Реализация C:** [decBasic.c:1653 (decFloatClassString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1653)
 
-Источник: [decQuad.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L151) · [decBasic.c:1650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1650) · [decQuad.c:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L109) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-151) · [Адаптер LMX: number.lm2:6280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6280) · [decBasic.c:1650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1650) · [decQuad.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-109) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6280)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5582,8 +5582,8 @@ number\decimal\decnumber\decQuadClassString(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает результат сравнения dfl и dfr |
-| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
-| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg2` | `const: @decQuad` | Первый decFloat (lhs) |
+| `arg3` | `const: @decQuad` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -5594,7 +5594,7 @@ extern decQuad * decQuadCompare ( decQuad * , const decQuad * , const decQuad * 
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadCompare`](../number.lm2#L5497):**
+**Форма вызова [`decQuadCompare`](../number.lm2#L5584):**
 
 ```lm2
 number\decimal\decnumber\decQuadCompare(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5602,7 +5602,7 @@ number\decimal\decnumber\decQuadCompare(input_arg1 input_arg2 input_arg3 input_a
 
 **Реализация C:** [decBasic.c:1677 (decFloatCompare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1677)
 
-Источник: [decQuad.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L136) · [decQuad.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L137) · [decBasic.c:1671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1671) · [decQuad.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L93) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1672) · [decBasic.c:1673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1673) · [decBasic.c:1674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1674)
+Источник: [decQuad.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-136) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decQuad.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-137) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:1671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1671) · [decQuad.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-93) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:1672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1672) · [decBasic.c:1673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1673) · [decBasic.c:1674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1674)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5615,8 +5615,8 @@ number\decimal\decnumber\decQuadCompare(input_arg1 input_arg2 input_arg3 input_a
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает результат сравнения dfl и dfr |
-| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
-| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg2` | `const: @decQuad` | Первый decFloat (lhs) |
+| `arg3` | `const: @decQuad` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -5627,7 +5627,7 @@ extern decQuad * decQuadCompareSignal ( decQuad * , const decQuad * , const decQ
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadCompareSignal`](../number.lm2#L5505):**
+**Форма вызова [`decQuadCompareSignal`](../number.lm2#L5592):**
 
 ```lm2
 number\decimal\decnumber\decQuadCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5635,7 +5635,7 @@ number\decimal\decnumber\decQuadCompareSignal(input_arg1 input_arg2 input_arg3 i
 
 **Реализация C:** [decBasic.c:1701 (decFloatCompareSignal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1701)
 
-Источник: [decQuad.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L138) · [decBasic.c:1695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1695) · [decQuad.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L96) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1696) · [decBasic.c:1697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1697) · [decBasic.c:1698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1698)
+Источник: [decQuad.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-138) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:1695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1695) · [decQuad.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-96) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:1696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1696) · [decBasic.c:1697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1697) · [decBasic.c:1698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1698)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5648,8 +5648,8 @@ number\decimal\decnumber\decQuadCompareSignal(input_arg1 input_arg2 input_arg3 i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает результат сравнения dfl и dfr |
-| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
-| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg2` | `const: @decQuad` | Первый decFloat (lhs) |
+| `arg3` | `const: @decQuad` | Второй decFloat (rhs) |
 
 **Тип результата LMX:** `@decQuad`.
 
@@ -5659,7 +5659,7 @@ extern decQuad * decQuadCompareTotal ( decQuad * , const decQuad * , const decQu
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadCompareTotal`](../number.lm2#L5432):**
+**Форма вызова [`decQuadCompareTotal`](../number.lm2#L5518):**
 
 ```lm2
 number\decimal\decnumber\decQuadCompareTotal(input_arg1 input_arg2 input_arg3)
@@ -5667,7 +5667,7 @@ number\decimal\decnumber\decQuadCompareTotal(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:1727 (decFloatCompareTotal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1727)
 
-Источник: [decQuad.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L139) · [decBasic.c:1722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1722) · [decQuad.c:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L97) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1723) · [decBasic.c:1724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1724)
+Источник: [decQuad.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-139) · [Адаптер LMX: number.lm2:5509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5509) · [decBasic.c:1722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1722) · [decQuad.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-97) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5509) · [decBasic.c:1723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1723) · [decBasic.c:1724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1724)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5680,8 +5680,8 @@ number\decimal\decnumber\decQuadCompareTotal(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает результат сравнения abs(dfl) и abs(dfr) |
-| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
-| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg2` | `const: @decQuad` | Первый decFloat (lhs) |
+| `arg3` | `const: @decQuad` | Второй decFloat (rhs) |
 
 **Тип результата LMX:** `@decQuad`.
 
@@ -5691,7 +5691,7 @@ extern decQuad * decQuadCompareTotalMag ( decQuad * , const decQuad * , const de
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadCompareTotalMag`](../number.lm2#L5439):**
+**Форма вызова [`decQuadCompareTotalMag`](../number.lm2#L5525):**
 
 ```lm2
 number\decimal\decnumber\decQuadCompareTotalMag(input_arg1 input_arg2 input_arg3)
@@ -5699,7 +5699,7 @@ number\decimal\decnumber\decQuadCompareTotalMag(input_arg1 input_arg2 input_arg3
 
 **Реализация C:** [decBasic.c:1793 (decFloatCompareTotalMag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1793)
 
-Источник: [decQuad.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L140) · [decBasic.c:1788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1788) · [decQuad.c:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L98) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1789) · [decBasic.c:1790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1790)
+Источник: [decQuad.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-140) · [Адаптер LMX: number.lm2:5509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5509) · [decBasic.c:1788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1788) · [decQuad.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-98) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5509) · [decBasic.c:1789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1789) · [decBasic.c:1790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1790)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5712,7 +5712,7 @@ number\decimal\decnumber\decQuadCompareTotalMag(input_arg1 input_arg2 input_arg3
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает копию dfl |
-| `arg2` | `@const_decQuad` | Копируемый decFloat |
+| `arg2` | `const: @decQuad` | Копируемый decFloat |
 
 **Тип результата LMX:** `@decQuad`.
 
@@ -5722,7 +5722,7 @@ extern decQuad * decQuadCopy ( decQuad * , const decQuad * )
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadCopy`](../number.lm2#L5406):**
+**Форма вызова [`decQuadCopy`](../number.lm2#L5492):**
 
 ```lm2
 number\decimal\decnumber\decQuadCopy(input_arg1 input_arg2)
@@ -5730,7 +5730,7 @@ number\decimal\decnumber\decQuadCopy(input_arg1 input_arg2)
 
 **Реализация C:** [decBasic.c:1817 (decFloatCopy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1817)
 
-Источник: [decQuad.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L144) · [decBasic.c:1811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1811) · [decQuad.c:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L102) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1812)
+Источник: [decQuad.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-144) · [Адаптер LMX: number.lm2:5478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5478) · [decBasic.c:1811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1811) · [decQuad.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-102) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5478) · [decBasic.c:1812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1812)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5743,7 +5743,7 @@ number\decimal\decnumber\decQuadCopy(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает копию dfl со sign bit 0 |
-| `arg2` | `@const_decQuad` | Копируемый decFloat |
+| `arg2` | `const: @decQuad` | Копируемый decFloat |
 
 **Тип результата LMX:** `@decQuad`.
 
@@ -5753,7 +5753,7 @@ extern decQuad * decQuadCopyAbs ( decQuad * , const decQuad * )
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadCopyAbs`](../number.lm2#L5412):**
+**Форма вызова [`decQuadCopyAbs`](../number.lm2#L5498):**
 
 ```lm2
 number\decimal\decnumber\decQuadCopyAbs(input_arg1 input_arg2)
@@ -5761,7 +5761,7 @@ number\decimal\decnumber\decQuadCopyAbs(input_arg1 input_arg2)
 
 **Реализация C:** [decBasic.c:1831 (decFloatCopyAbs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1831)
 
-Источник: [decQuad.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L145) · [decBasic.c:1825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1825) · [decQuad.c:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L103) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1826)
+Источник: [decQuad.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-145) · [Адаптер LMX: number.lm2:5478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5478) · [decBasic.c:1825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1825) · [decQuad.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-103) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5478) · [decBasic.c:1826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1826)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5774,7 +5774,7 @@ number\decimal\decnumber\decQuadCopyAbs(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает копию dfl с инвертированным sign bit |
-| `arg2` | `@const_decQuad` | Копируемый decFloat |
+| `arg2` | `const: @decQuad` | Копируемый decFloat |
 
 **Тип результата LMX:** `@decQuad`.
 
@@ -5784,7 +5784,7 @@ extern decQuad * decQuadCopyNegate ( decQuad * , const decQuad * )
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadCopyNegate`](../number.lm2#L5418):**
+**Форма вызова [`decQuadCopyNegate`](../number.lm2#L5504):**
 
 ```lm2
 number\decimal\decnumber\decQuadCopyNegate(input_arg1 input_arg2)
@@ -5792,7 +5792,7 @@ number\decimal\decnumber\decQuadCopyNegate(input_arg1 input_arg2)
 
 **Реализация C:** [decBasic.c:1846 (decFloatCopyNegate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1846)
 
-Источник: [decQuad.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L146) · [decBasic.c:1840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1840) · [decQuad.c:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L104) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1841](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1841)
+Источник: [decQuad.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-146) · [Адаптер LMX: number.lm2:5478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5478) · [decBasic.c:1840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1840) · [decQuad.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-104) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5478) · [decBasic.c:1841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1841)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5805,8 +5805,8 @@ number\decimal\decnumber\decQuadCopyNegate(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает результат копирования dfl со sign от dfr |
-| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
-| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg2` | `const: @decQuad` | Первый decFloat (lhs) |
+| `arg3` | `const: @decQuad` | Второй decFloat (rhs) |
 
 **Тип результата LMX:** `@decQuad`.
 
@@ -5816,7 +5816,7 @@ extern decQuad * decQuadCopySign ( decQuad * , const decQuad * , const decQuad *
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadCopySign`](../number.lm2#L5446):**
+**Форма вызова [`decQuadCopySign`](../number.lm2#L5532):**
 
 ```lm2
 number\decimal\decnumber\decQuadCopySign(input_arg1 input_arg2 input_arg3)
@@ -5824,7 +5824,7 @@ number\decimal\decnumber\decQuadCopySign(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:1862 (decFloatCopySign)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1862)
 
-Источник: [decQuad.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L147) · [decBasic.c:1855](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1855) · [decQuad.c:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L105) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1856](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1856) · [decBasic.c:1857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1857)
+Источник: [decQuad.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-147) · [Адаптер LMX: number.lm2:5509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5509) · [decBasic.c:1855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1855) · [decQuad.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-105) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5509) · [decBasic.c:1856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1856) · [decBasic.c:1857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1857)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5836,7 +5836,7 @@ number\decimal\decnumber\decQuadCopySign(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Десятичное число, количество цифр коэффициента которого возвращается. † |
+| `arg1` | `const: @decQuad` | Десятичное число, количество цифр коэффициента которого возвращается. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -5846,7 +5846,7 @@ extern uint32_t decQuadDigits ( const decQuad * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadDigits`](../number.lm2#L6210):**
+**Форма вызова [`decQuadDigits`](../number.lm2#L6313):**
 
 ```lm2
 number\decimal\decnumber\decQuadDigits(input_arg1)
@@ -5854,7 +5854,7 @@ number\decimal\decnumber\decQuadDigits(input_arg1)
 
 **Реализация C:** [decBasic.c:1891 (decFloatDigits)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1891)
 
-Источник: [decQuad.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L152) · [decBasic.c:1891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1891)
+Источник: [decQuad.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-152) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308) · [decBasic.c:1891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1891)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5867,8 +5867,8 @@ number\decimal\decnumber\decQuadDigits(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает результат деления dfl на dfr: |
-| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
-| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg2` | `const: @decQuad` | Первый decFloat (lhs) |
+| `arg3` | `const: @decQuad` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -5879,7 +5879,7 @@ extern decQuad * decQuadDivide ( decQuad * , const decQuad * , const decQuad * ,
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadDivide`](../number.lm2#L5513):**
+**Форма вызова [`decQuadDivide`](../number.lm2#L5600):**
 
 ```lm2
 number\decimal\decnumber\decQuadDivide(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5887,7 +5887,7 @@ number\decimal\decnumber\decQuadDivide(input_arg1 input_arg2 input_arg3 input_ar
 
 **Реализация C:** [decBasic.c:1963 (decFloatDivide)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1963)
 
-Источник: [decQuad.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L108) · [decBasic.c:1955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1955) · [decQuad.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L66) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1956](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1956) · [decBasic.c:1957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1957) · [decBasic.c:1958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1958)
+Источник: [decQuad.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-108) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:1955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1955) · [decQuad.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-66) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:1956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1956) · [decBasic.c:1957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1957) · [decBasic.c:1958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1958)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичная система счисления](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%81%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5900,8 +5900,8 @@ number\decimal\decnumber\decQuadDivide(input_arg1 input_arg2 input_arg3 input_ar
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает результат деления dfl на dfr: |
-| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
-| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg2` | `const: @decQuad` | Первый decFloat (lhs) |
+| `arg3` | `const: @decQuad` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -5912,7 +5912,7 @@ extern decQuad * decQuadDivideInteger ( decQuad * , const decQuad * , const decQ
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadDivideInteger`](../number.lm2#L5521):**
+**Форма вызова [`decQuadDivideInteger`](../number.lm2#L5608):**
 
 ```lm2
 number\decimal\decnumber\decQuadDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5920,7 +5920,7 @@ number\decimal\decnumber\decQuadDivideInteger(input_arg1 input_arg2 input_arg3 i
 
 **Реализация C:** [decBasic.c:1979 (decFloatDivideInteger)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1979)
 
-Источник: [decQuad.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L109) · [decBasic.c:1972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1972) · [decQuad.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L67) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1973) · [decBasic.c:1974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1974) · [decBasic.c:1975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1975)
+Источник: [decQuad.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-109) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:1972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1972) · [decQuad.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-67) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:1973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1973) · [decBasic.c:1974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1974) · [decBasic.c:1975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1975)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5933,9 +5933,9 @@ number\decimal\decnumber\decQuadDivideInteger(input_arg1 input_arg2 input_arg3 i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает результат (dfl*dfr)+dff с единственным rounding |
-| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
-| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
-| `arg4` | `@const_decQuad` | Последний decFloat (fhs) |
+| `arg2` | `const: @decQuad` | Первый decFloat (lhs) |
+| `arg3` | `const: @decQuad` | Второй decFloat (rhs) |
+| `arg4` | `const: @decQuad` | Последний decFloat (fhs) |
 | `arg5` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -5946,7 +5946,7 @@ extern decQuad * decQuadFMA ( decQuad * , const decQuad * , const decQuad * , co
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadFMA`](../number.lm2#L5464):**
+**Форма вызова [`decQuadFMA`](../number.lm2#L5550):**
 
 ```lm2
 number\decimal\decnumber\decQuadFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -5954,7 +5954,7 @@ number\decimal\decnumber\decQuadFMA(input_arg1 input_arg2 input_arg3 input_arg4 
 
 **Реализация C:** [decBasic.c:1996 (decFloatFMA)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1996)
 
-Источник: [decQuad.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L110) · [decBasic.c:1988](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1988) · [decQuad.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L68) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1989) · [decBasic.c:1990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1990) · [decBasic.c:1991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1991) · [decBasic.c:1992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1992)
+Источник: [decQuad.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-110) · [Адаптер LMX: number.lm2:5537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5537) · [decBasic.c:1988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1988) · [decQuad.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-68) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5537) · [decBasic.c:1989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1989) · [decBasic.c:1990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1990) · [decBasic.c:1991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1991) · [decBasic.c:1992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1992)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичная система счисления](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%81%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5970,7 +5970,7 @@ number\decimal\decnumber\decQuadFMA(input_arg1 input_arg2 input_arg3 input_arg4 
 |---|---|---|
 | `arg1` | `@decQuad` | Целевой decFloat |
 | `arg2` | `int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `const_uint8_t_ptr` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. Все bytes должны быть в диапазоне 0-9, иначе results не определены. |
+| `arg3` | `const: @uint8_t` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. Все bytes должны быть в диапазоне 0-9, иначе results не определены. |
 | `arg4` | `int32_t` | DECFLOAT_Sign для установки sign bit, иначе 0 |
 
 **Тип результата LMX:** `@decQuad`.
@@ -5981,7 +5981,7 @@ extern decQuad * decQuadFromBCD ( decQuad * , int32_t , const uint8_t * , int32_
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadFromBCD`](../number.lm2#L5387):**
+**Форма вызова [`decQuadFromBCD`](../number.lm2#L5473):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5989,7 +5989,7 @@ number\decimal\decnumber\decQuadFromBCD(input_arg1 input_arg2 input_arg3 input_a
 
 **Реализация C:** [decCommon.c:577 (decFloatFromBCD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-577)
 
-Источник: [decQuad.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L82) · [decQuad.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L83) · [decCommon.c:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L565) · [decQuad.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L37) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L566) · [decCommon.c:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L568) · [decCommon.c:572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L572)
+Источник: [decQuad.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-82) · [Адаптер LMX: number.lm2:5458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5458) · [decQuad.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-83) · [Адаптер LMX: number.lm2:5458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5458) · [decCommon.c:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-565) · [decQuad.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-37) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5458) · [decCommon.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-566) · [decCommon.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-568) · [decCommon.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-572)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6012,7 +6012,7 @@ extern decQuad * decQuadFromInt32 ( decQuad * , int32_t )
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadFromInt32`](../number.lm2#L5339):**
+**Форма вызова [`decQuadFromInt32`](../number.lm2#L5425):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromInt32(input_arg1 input_arg2)
@@ -6020,7 +6020,7 @@ number\decimal\decnumber\decQuadFromInt32(input_arg1 input_arg2)
 
 **Реализация C:** [decBasic.c:2274 (decFloatFromInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2274)
 
-Источник: [decQuad.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L84) · [decBasic.c:2274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2274) · [decQuad.c:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L40) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-84) · [Адаптер LMX: number.lm2:5418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5418) · [decBasic.c:2274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2274) · [decQuad.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-40) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5418)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6034,7 +6034,7 @@ number\decimal\decnumber\decQuadFromInt32(input_arg1 input_arg2)
 |---|---|---|
 | `arg1` | `@decQuad` | Целевой decFloat |
 | `arg2` | `int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `const_uint8_t_ptr` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) игнорируется, если df является NaN; при бесконечном df игнорируется всё, кроме sign. Для DOUBLE и QUAD первый (pad) nibble также всегда игнорируется. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F; иначе results не определены. |
+| `arg3` | `const: @uint8_t` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) игнорируется, если df является NaN; при бесконечном df игнорируется всё, кроме sign. Для DOUBLE и QUAD первый (pad) nibble также всегда игнорируется. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F; иначе results не определены. |
 
 **Тип результата LMX:** `@decQuad`.
 
@@ -6044,7 +6044,7 @@ extern decQuad * decQuadFromPacked ( decQuad * , int32_t , const uint8_t * )
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadFromPacked`](../number.lm2#L5357):**
+**Форма вызова [`decQuadFromPacked`](../number.lm2#L5443):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromPacked(input_arg1 input_arg2 input_arg3)
@@ -6052,7 +6052,7 @@ number\decimal\decnumber\decQuadFromPacked(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decCommon.c:664 (decFloatFromPacked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-664)
 
-Источник: [decQuad.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L85) · [decCommon.c:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L651) · [decQuad.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L41) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L652) · [decCommon.c:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L654)
+Источник: [decQuad.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-85) · [Адаптер LMX: number.lm2:5430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5430) · [decCommon.c:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-651) · [decQuad.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-41) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5430) · [decCommon.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-652) · [decCommon.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-654)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6066,7 +6066,7 @@ number\decimal\decnumber\decQuadFromPacked(input_arg1 input_arg2 input_arg3)
 |---|---|---|
 | `arg1` | `@decQuad` | Целевой decFloat |
 | `arg2` | `int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `const_uint8_t_ptr` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) должна быть 0, если df является NaN; при бесконечном df все digits должны быть 0. Для DOUBLE и QUAD первый (pad) nibble должен быть 0. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F. |
+| `arg3` | `const: @uint8_t` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) должна быть 0, если df является NaN; при бесконечном df все digits должны быть 0. Для DOUBLE и QUAD первый (pad) nibble должен быть 0. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F. |
 
 **Тип результата LMX:** `@decQuad`.
 
@@ -6076,7 +6076,7 @@ extern decQuad * decQuadFromPackedChecked ( decQuad * , int32_t , const uint8_t 
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadFromPackedChecked`](../number.lm2#L5367):**
+**Форма вызова [`decQuadFromPackedChecked`](../number.lm2#L5453):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromPackedChecked(input_arg1 input_arg2 input_arg3)
@@ -6084,7 +6084,7 @@ number\decimal\decnumber\decQuadFromPackedChecked(input_arg1 input_arg2 input_ar
 
 **Реализация C:** [decCommon.c:708 (decFloatFromPackedChecked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-708)
 
-Источник: [decQuad.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L86) · [decCommon.c:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L693) · [decQuad.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L42) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L694) · [decCommon.c:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L696)
+Источник: [decQuad.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-86) · [Адаптер LMX: number.lm2:5430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5430) · [decCommon.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-693) · [decQuad.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-42) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5430) · [decCommon.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-694) · [decCommon.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-696)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6097,7 +6097,7 @@ number\decimal\decnumber\decQuadFromPackedChecked(input_arg1 input_arg2 input_ar
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Число в format decFloat, получающее результат преобразования |
-| `arg2` | `const_char_ptr` | Character string с завершением \0, которая должна содержать корректное число (возможно special value). Если в coefficient слишком много значащих digits, применяется rounding. |
+| `arg2` | `const: @char` | Character string с завершением \0, которая должна содержать корректное число (возможно special value). Если в coefficient слишком много значащих digits, применяется rounding. |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -6108,7 +6108,7 @@ extern decQuad * decQuadFromString ( decQuad * , const char * , decContext * )
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadFromString`](../number.lm2#L5312):**
+**Форма вызова [`decQuadFromString`](../number.lm2#L5398):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromString(input_arg1 input_arg2 input_arg3)
@@ -6116,7 +6116,7 @@ number\decimal\decnumber\decQuadFromString(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decCommon.c:776 (decFloatFromString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-776)
 
-Источник: [decQuad.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L87) · [decCommon.c:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L757) · [decQuad.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L43) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L759) · [decCommon.c:763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L763)
+Источник: [decQuad.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-87) · [Адаптер LMX: number.lm2:5388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5388) · [decCommon.c:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-757) · [decQuad.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-43) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5388) · [decCommon.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-759) · [decCommon.c:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-763)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6139,7 +6139,7 @@ extern decQuad * decQuadFromUInt32 ( decQuad * , uint32_t )
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadFromUInt32`](../number.lm2#L5754):**
+**Форма вызова [`decQuadFromUInt32`](../number.lm2#L5847):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromUInt32(input_arg1 input_arg2)
@@ -6147,7 +6147,7 @@ number\decimal\decnumber\decQuadFromUInt32(input_arg1 input_arg2)
 
 **Реализация C:** [decBasic.c:2309 (decFloatFromUInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2309)
 
-Источник: [decQuad.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L88) · [decBasic.c:2309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2309) · [decQuad.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L44) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-88) · [Адаптер LMX: number.lm2:5840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5840) · [decBasic.c:2309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2309) · [decQuad.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-44) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5840)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6159,7 +6159,7 @@ number\decimal\decnumber\decQuadFromUInt32(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | decFloat, из которого извлекается coefficient |
+| `arg1` | `const: @decQuad` | decFloat, из которого извлекается coefficient |
 | `arg2` | `@uint8_t` | Место для записи DECPMAX bytes, по одной BCD digit в каждом byte (BCD8 encoding); если df является NaN, первый byte будет zero, а при бесконечном df все bytes будут zero |
 
 **Тип результата LMX:** `int32_t`.
@@ -6170,7 +6170,7 @@ extern int32_t decQuadGetCoefficient ( const decQuad * , uint8_t * )
 
 **Нативный результат:** `int32_t`.
 
-**Форма вызова [`decQuadGetCoefficient`](../number.lm2#L4083):**
+**Форма вызова [`decQuadGetCoefficient`](../number.lm2#L4147):**
 
 ```lm2
 number\decimal\decnumber\decQuadGetCoefficient(input_arg1 input_arg2)
@@ -6178,7 +6178,7 @@ number\decimal\decnumber\decQuadGetCoefficient(input_arg1 input_arg2)
 
 **Реализация C:** [decCommon.c:1058 (decFloatGetCoefficient)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1058)
 
-Источник: [decQuad.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L89) · [decCommon.c:1047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1047) · [decQuad.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L46) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1048)
+Источник: [decQuad.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-89) · [Адаптер LMX: number.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4139) · [decCommon.c:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1047) · [decQuad.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-46) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4139) · [decCommon.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1048)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6190,7 +6190,7 @@ number\decimal\decnumber\decQuadGetCoefficient(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | decFloat, из которого извлекается exponent |
+| `arg1` | `const: @decQuad` | decFloat, из которого извлекается exponent |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -6200,7 +6200,7 @@ extern int32_t decQuadGetExponent ( const decQuad * )
 
 **Нативный результат:** `int32_t`.
 
-**Форма вызова [`decQuadGetExponent`](../number.lm2#L6201):**
+**Форма вызова [`decQuadGetExponent`](../number.lm2#L6304):**
 
 ```lm2
 number\decimal\decnumber\decQuadGetExponent(input_arg1)
@@ -6208,7 +6208,7 @@ number\decimal\decnumber\decQuadGetExponent(input_arg1)
 
 **Реализация C:** [decCommon.c:1078 (decFloatGetExponent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1078)
 
-Источник: [decQuad.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L90) · [decCommon.c:1070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1070) · [decQuad.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L47) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-90) · [Адаптер LMX: number.lm2:6299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6299) · [decCommon.c:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1070) · [decQuad.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-47) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6299)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6221,7 +6221,7 @@ number\decimal\decnumber\decQuadGetExponent(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает результат INVERT для df |
-| `arg2` | `@const_decQuad` | decFloat для операции invert |
+| `arg2` | `const: @decQuad` | decFloat для операции invert |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -6232,7 +6232,7 @@ extern decQuad * decQuadInvert ( decQuad * , const decQuad * , decContext * )
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadInvert`](../number.lm2#L5663):**
+**Форма вызова [`decQuadInvert`](../number.lm2#L5753):**
 
 ```lm2
 number\decimal\decnumber\decQuadInvert(input_arg1 input_arg2 input_arg3)
@@ -6240,7 +6240,7 @@ number\decimal\decnumber\decQuadInvert(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:2339 (decFloatInvert)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2339)
 
-Источник: [decQuad.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L111) · [decBasic.c:2331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2331) · [decQuad.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L69) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2332) · [decBasic.c:2333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2333)
+Источник: [decQuad.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-111) · [Адаптер LMX: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5736) · [decBasic.c:2331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2331) · [decQuad.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-69) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5736) · [decBasic.c:2332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2332) · [decBasic.c:2333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2333)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6252,7 +6252,7 @@ number\decimal\decnumber\decQuadInvert(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Десятичный операнд; проверяется каноничность кодировки. † |
+| `arg1` | `const: @decQuad` | Десятичный операнд; проверяется каноничность кодировки. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -6262,7 +6262,7 @@ extern uint32_t decQuadIsCanonical ( const decQuad * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsCanonical`](../number.lm2#L6215):**
+**Форма вызова [`decQuadIsCanonical`](../number.lm2#L6318):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsCanonical(input_arg1)
@@ -6270,7 +6270,7 @@ number\decimal\decnumber\decQuadIsCanonical(input_arg1)
 
 **Реализация C:** [decBasic.c:2367 (decFloatIsCanonical)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2367)
 
-Источник: [decQuad.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L153) · [decBasic.c:2367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2367) · [decQuad.c:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L111) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-153) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308) · [decBasic.c:2367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2367) · [decQuad.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-111) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6282,7 +6282,7 @@ number\decimal\decnumber\decQuadIsCanonical(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Десятичный операнд; проверяется конечность. † |
+| `arg1` | `const: @decQuad` | Десятичный операнд; проверяется конечность. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -6292,7 +6292,7 @@ extern uint32_t decQuadIsFinite ( const decQuad * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsFinite`](../number.lm2#L6220):**
+**Форма вызова [`decQuadIsFinite`](../number.lm2#L6323):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsFinite(input_arg1)
@@ -6300,7 +6300,7 @@ number\decimal\decnumber\decQuadIsFinite(input_arg1)
 
 **Реализация C:** [decBasic.c:2409 (decFloatIsFinite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2409)
 
-Источник: [decQuad.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L154) · [decBasic.c:2409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2409) · [decQuad.c:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L112) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-154) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308) · [decBasic.c:2409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2409) · [decQuad.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-112) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6312,7 +6312,7 @@ number\decimal\decnumber\decQuadIsFinite(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Десятичный операнд; проверяется бесконечность. † |
+| `arg1` | `const: @decQuad` | Десятичный операнд; проверяется бесконечность. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -6322,7 +6322,7 @@ extern uint32_t decQuadIsInfinite ( const decQuad * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsInfinite`](../number.lm2#L6225):**
+**Форма вызова [`decQuadIsInfinite`](../number.lm2#L6328):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsInfinite(input_arg1)
@@ -6330,7 +6330,7 @@ number\decimal\decnumber\decQuadIsInfinite(input_arg1)
 
 **Реализация C:** [decBasic.c:2412 (decFloatIsInfinite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2412)
 
-Источник: [decQuad.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L157) · [decBasic.c:2412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2412) · [decQuad.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L113) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-157) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308) · [decBasic.c:2412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2412) · [decQuad.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-113) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6342,7 +6342,7 @@ number\decimal\decnumber\decQuadIsInfinite(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Десятичный операнд; проверяется целочисленность значения. † |
+| `arg1` | `const: @decQuad` | Десятичный операнд; проверяется целочисленность значения. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -6352,7 +6352,7 @@ extern uint32_t decQuadIsInteger ( const decQuad * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsInteger`](../number.lm2#L6230):**
+**Форма вызова [`decQuadIsInteger`](../number.lm2#L6333):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsInteger(input_arg1)
@@ -6360,7 +6360,7 @@ number\decimal\decnumber\decQuadIsInteger(input_arg1)
 
 **Реализация C:** [decBasic.c:2415 (decFloatIsInteger)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2415)
 
-Источник: [decQuad.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L155) · [decBasic.c:2415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2415) · [decQuad.c:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L114) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-155) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308) · [decBasic.c:2415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2415) · [decQuad.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-114) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6372,7 +6372,7 @@ number\decimal\decnumber\decQuadIsInteger(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Десятичный операнд; проверяется неотрицательное значение с нулевым показателем и цифрами коэффициента только 0 и 1. † |
+| `arg1` | `const: @decQuad` | Десятичный операнд; проверяется неотрицательное значение с нулевым показателем и цифрами коэффициента только 0 и 1. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -6382,7 +6382,7 @@ extern uint32_t decQuadIsLogical ( const decQuad * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsLogical`](../number.lm2#L6235):**
+**Форма вызова [`decQuadIsLogical`](../number.lm2#L6339):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsLogical(input_arg1)
@@ -6390,7 +6390,7 @@ number\decimal\decnumber\decQuadIsLogical(input_arg1)
 
 **Реализация C:** [decBasic.c:2418 (decFloatIsLogical)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2418)
 
-Источник: [decQuad.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L156) · [decBasic.c:2418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2418) · [decQuad.c:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L115) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-156) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308) · [decBasic.c:2418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2418) · [decQuad.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-115) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6402,7 +6402,7 @@ number\decimal\decnumber\decQuadIsLogical(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Десятичный операнд; проверяется принадлежность к NaN. † |
+| `arg1` | `const: @decQuad` | Десятичный операнд; проверяется принадлежность к NaN. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -6412,7 +6412,7 @@ extern uint32_t decQuadIsNaN ( const decQuad * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsNaN`](../number.lm2#L6240):**
+**Форма вызова [`decQuadIsNaN`](../number.lm2#L6344):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsNaN(input_arg1)
@@ -6420,7 +6420,7 @@ number\decimal\decnumber\decQuadIsNaN(input_arg1)
 
 **Реализация C:** [decBasic.c:2421 (decFloatIsNaN)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2421)
 
-Источник: [decQuad.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L158) · [decBasic.c:2421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2421) · [decQuad.c:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L116) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-158) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308) · [decBasic.c:2421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2421) · [decQuad.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-116) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6432,7 +6432,7 @@ number\decimal\decnumber\decQuadIsNaN(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Десятичный операнд; проверяется отрицательность значения. † |
+| `arg1` | `const: @decQuad` | Десятичный операнд; проверяется отрицательность значения. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -6442,7 +6442,7 @@ extern uint32_t decQuadIsNegative ( const decQuad * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsNegative`](../number.lm2#L6245):**
+**Форма вызова [`decQuadIsNegative`](../number.lm2#L6349):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsNegative(input_arg1)
@@ -6450,7 +6450,7 @@ number\decimal\decnumber\decQuadIsNegative(input_arg1)
 
 **Реализация C:** [decBasic.c:2424 (decFloatIsNegative)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2424)
 
-Источник: [decQuad.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L159) · [decBasic.c:2424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2424) · [decQuad.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L117) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-159) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308) · [decBasic.c:2424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2424) · [decQuad.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-117) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6462,7 +6462,7 @@ number\decimal\decnumber\decQuadIsNegative(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Десятичный операнд; проверяется нормальность конечного числа. † |
+| `arg1` | `const: @decQuad` | Десятичный операнд; проверяется нормальность конечного числа. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -6472,7 +6472,7 @@ extern uint32_t decQuadIsNormal ( const decQuad * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsNormal`](../number.lm2#L6250):**
+**Форма вызова [`decQuadIsNormal`](../number.lm2#L6354):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsNormal(input_arg1)
@@ -6480,7 +6480,7 @@ number\decimal\decnumber\decQuadIsNormal(input_arg1)
 
 **Реализация C:** [decBasic.c:2427 (decFloatIsNormal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2427)
 
-Источник: [decQuad.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L160) · [decBasic.c:2427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2427) · [decQuad.c:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L118) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-160) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308) · [decBasic.c:2427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2427) · [decQuad.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-118) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6492,7 +6492,7 @@ number\decimal\decnumber\decQuadIsNormal(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Десятичный операнд; проверяется положительность значения. † |
+| `arg1` | `const: @decQuad` | Десятичный операнд; проверяется положительность значения. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -6502,7 +6502,7 @@ extern uint32_t decQuadIsPositive ( const decQuad * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsPositive`](../number.lm2#L6255):**
+**Форма вызова [`decQuadIsPositive`](../number.lm2#L6359):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsPositive(input_arg1)
@@ -6510,7 +6510,7 @@ number\decimal\decnumber\decQuadIsPositive(input_arg1)
 
 **Реализация C:** [decBasic.c:2436 (decFloatIsPositive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2436)
 
-Источник: [decQuad.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L161) · [decBasic.c:2436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2436) · [decQuad.c:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L119) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-161) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308) · [decBasic.c:2436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2436) · [decQuad.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-119) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6522,7 +6522,7 @@ number\decimal\decnumber\decQuadIsPositive(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Десятичный операнд; проверяется принадлежность к сигнализирующим NaN. † |
+| `arg1` | `const: @decQuad` | Десятичный операнд; проверяется принадлежность к сигнализирующим NaN. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -6532,7 +6532,7 @@ extern uint32_t decQuadIsSignaling ( const decQuad * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsSignaling`](../number.lm2#L6260):**
+**Форма вызова [`decQuadIsSignaling`](../number.lm2#L6364):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsSignaling(input_arg1)
@@ -6540,7 +6540,7 @@ number\decimal\decnumber\decQuadIsSignaling(input_arg1)
 
 **Реализация C:** [decBasic.c:2439 (decFloatIsSignaling)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2439)
 
-Источник: [decQuad.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L162) · [decBasic.c:2439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2439) · [decQuad.c:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L120) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-162) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308) · [decBasic.c:2439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2439) · [decQuad.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-120) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6552,7 +6552,7 @@ number\decimal\decnumber\decQuadIsSignaling(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Десятичный операнд; проверяется принадлежность к сигнализирующим NaN. † |
+| `arg1` | `const: @decQuad` | Десятичный операнд; проверяется принадлежность к сигнализирующим NaN. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -6562,7 +6562,7 @@ extern uint32_t decQuadIsSignalling ( const decQuad * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsSignalling`](../number.lm2#L6265):**
+**Форма вызова [`decQuadIsSignalling`](../number.lm2#L6369):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsSignalling(input_arg1)
@@ -6570,7 +6570,7 @@ number\decimal\decnumber\decQuadIsSignalling(input_arg1)
 
 **Реализация C:** [decBasic.c:2442 (decFloatIsSignalling)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2442)
 
-Источник: [decQuad.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L163) · [decBasic.c:2442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2442) · [decQuad.c:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L121) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-163) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308) · [decBasic.c:2442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2442) · [decQuad.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-121) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6582,7 +6582,7 @@ number\decimal\decnumber\decQuadIsSignalling(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Десятичный операнд; проверяется установленный знаковый бит, в том числе у нуля и NaN. † |
+| `arg1` | `const: @decQuad` | Десятичный операнд; проверяется установленный знаковый бит, в том числе у нуля и NaN. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -6592,7 +6592,7 @@ extern uint32_t decQuadIsSigned ( const decQuad * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsSigned`](../number.lm2#L6270):**
+**Форма вызова [`decQuadIsSigned`](../number.lm2#L6374):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsSigned(input_arg1)
@@ -6600,7 +6600,7 @@ number\decimal\decnumber\decQuadIsSigned(input_arg1)
 
 **Реализация C:** [decBasic.c:2445 (decFloatIsSigned)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2445)
 
-Источник: [decQuad.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L164) · [decBasic.c:2445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2445) · [decQuad.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L122) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-164) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308) · [decBasic.c:2445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2445) · [decQuad.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-122) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6612,7 +6612,7 @@ number\decimal\decnumber\decQuadIsSigned(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Десятичный операнд; проверяется субнормальность. † |
+| `arg1` | `const: @decQuad` | Десятичный операнд; проверяется субнормальность. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -6622,7 +6622,7 @@ extern uint32_t decQuadIsSubnormal ( const decQuad * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsSubnormal`](../number.lm2#L6275):**
+**Форма вызова [`decQuadIsSubnormal`](../number.lm2#L6379):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsSubnormal(input_arg1)
@@ -6630,7 +6630,7 @@ number\decimal\decnumber\decQuadIsSubnormal(input_arg1)
 
 **Реализация C:** [decBasic.c:2448 (decFloatIsSubnormal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2448)
 
-Источник: [decQuad.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L165) · [decBasic.c:2448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2448) · [decQuad.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L123) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-165) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308) · [decBasic.c:2448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2448) · [decQuad.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-123) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6642,7 +6642,7 @@ number\decimal\decnumber\decQuadIsSubnormal(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Десятичный операнд; проверяется нулевое значение. † |
+| `arg1` | `const: @decQuad` | Десятичный операнд; проверяется нулевое значение. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -6652,7 +6652,7 @@ extern uint32_t decQuadIsZero ( const decQuad * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsZero`](../number.lm2#L6280):**
+**Форма вызова [`decQuadIsZero`](../number.lm2#L6384):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsZero(input_arg1)
@@ -6660,7 +6660,7 @@ number\decimal\decnumber\decQuadIsZero(input_arg1)
 
 **Реализация C:** [decBasic.c:2456 (decFloatIsZero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2456)
 
-Источник: [decQuad.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L166) · [decBasic.c:2456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2456) · [decQuad.c:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L124) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-166) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308) · [decBasic.c:2456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2456) · [decQuad.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-124) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6673,7 +6673,7 @@ number\decimal\decnumber\decQuadIsZero(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает adjusted exponent как integer либо NaN и т. п. |
-| `arg2` | `@const_decQuad` | Исследуемый decFloat |
+| `arg2` | `const: @decQuad` | Исследуемый decFloat |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -6684,7 +6684,7 @@ extern decQuad * decQuadLogB ( decQuad * , const decQuad * , decContext * )
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadLogB`](../number.lm2#L5670):**
+**Форма вызова [`decQuadLogB`](../number.lm2#L5760):**
 
 ```lm2
 number\decimal\decnumber\decQuadLogB(input_arg1 input_arg2 input_arg3)
@@ -6692,7 +6692,7 @@ number\decimal\decnumber\decQuadLogB(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:2475 (decFloatLogB)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2475)
 
-Источник: [decQuad.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L112) · [decBasic.c:2463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2463) · [decQuad.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L70) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2464) · [decBasic.c:2465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2465)
+Источник: [decQuad.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-112) · [Адаптер LMX: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5736) · [decBasic.c:2463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2463) · [decQuad.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-70) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5736) · [decBasic.c:2464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2464) · [decBasic.c:2465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2465)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6705,8 +6705,8 @@ number\decimal\decnumber\decQuadLogB(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает выбранный decFloat |
-| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
-| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg2` | `const: @decQuad` | Первый decFloat (lhs) |
+| `arg3` | `const: @decQuad` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -6717,7 +6717,7 @@ extern decQuad * decQuadMax ( decQuad * , const decQuad * , const decQuad * , de
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadMax`](../number.lm2#L5529):**
+**Форма вызова [`decQuadMax`](../number.lm2#L5616):**
 
 ```lm2
 number\decimal\decnumber\decQuadMax(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6725,7 +6725,7 @@ number\decimal\decnumber\decQuadMax(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **Реализация C:** [decBasic.c:2519 (decFloatMax)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2519)
 
-Источник: [decQuad.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L113) · [decBasic.c:2511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2511) · [decQuad.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L71) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2512) · [decBasic.c:2513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2513) · [decBasic.c:2514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2514)
+Источник: [decQuad.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-113) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:2511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2511) · [decQuad.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-71) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:2512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2512) · [decBasic.c:2513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2513) · [decBasic.c:2514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2514)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6738,8 +6738,8 @@ number\decimal\decnumber\decQuadMax(input_arg1 input_arg2 input_arg3 input_arg4)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает выбранный decFloat |
-| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
-| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg2` | `const: @decQuad` | Первый decFloat (lhs) |
+| `arg3` | `const: @decQuad` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -6750,7 +6750,7 @@ extern decQuad * decQuadMaxMag ( decQuad * , const decQuad * , const decQuad * ,
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadMaxMag`](../number.lm2#L5537):**
+**Форма вызова [`decQuadMaxMag`](../number.lm2#L5624):**
 
 ```lm2
 number\decimal\decnumber\decQuadMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6758,7 +6758,7 @@ number\decimal\decnumber\decQuadMaxMag(input_arg1 input_arg2 input_arg3 input_ar
 
 **Реализация C:** [decBasic.c:2552 (decFloatMaxMag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2552)
 
-Источник: [decQuad.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L114) · [decBasic.c:2543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2543) · [decQuad.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L72) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2544) · [decBasic.c:2545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2545) · [decBasic.c:2546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2546)
+Источник: [decQuad.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-114) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:2543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2543) · [decQuad.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-72) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:2544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2544) · [decBasic.c:2545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2545) · [decBasic.c:2546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2546)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6771,8 +6771,8 @@ number\decimal\decnumber\decQuadMaxMag(input_arg1 input_arg2 input_arg3 input_ar
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает выбранный decFloat |
-| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
-| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg2` | `const: @decQuad` | Первый decFloat (lhs) |
+| `arg3` | `const: @decQuad` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -6783,7 +6783,7 @@ extern decQuad * decQuadMin ( decQuad * , const decQuad * , const decQuad * , de
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadMin`](../number.lm2#L5545):**
+**Форма вызова [`decQuadMin`](../number.lm2#L5632):**
 
 ```lm2
 number\decimal\decnumber\decQuadMin(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6791,7 +6791,7 @@ number\decimal\decnumber\decQuadMin(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **Реализация C:** [decBasic.c:2578 (decFloatMin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2578)
 
-Источник: [decQuad.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L115) · [decBasic.c:2570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2570) · [decQuad.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L73) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2571) · [decBasic.c:2572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2572) · [decBasic.c:2573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2573)
+Источник: [decQuad.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-115) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:2570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2570) · [decQuad.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-73) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:2571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2571) · [decBasic.c:2572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2572) · [decBasic.c:2573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2573)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6804,8 +6804,8 @@ number\decimal\decnumber\decQuadMin(input_arg1 input_arg2 input_arg3 input_arg4)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает выбранный decFloat |
-| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
-| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg2` | `const: @decQuad` | Первый decFloat (lhs) |
+| `arg3` | `const: @decQuad` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -6816,7 +6816,7 @@ extern decQuad * decQuadMinMag ( decQuad * , const decQuad * , const decQuad * ,
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadMinMag`](../number.lm2#L5553):**
+**Форма вызова [`decQuadMinMag`](../number.lm2#L5640):**
 
 ```lm2
 number\decimal\decnumber\decQuadMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6824,7 +6824,7 @@ number\decimal\decnumber\decQuadMinMag(input_arg1 input_arg2 input_arg3 input_ar
 
 **Реализация C:** [decBasic.c:2611 (decFloatMinMag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2611)
 
-Источник: [decQuad.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L116) · [decBasic.c:2602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2602) · [decQuad.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L74) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2603) · [decBasic.c:2604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2604) · [decBasic.c:2605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2605)
+Источник: [decQuad.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-116) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:2602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2602) · [decQuad.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-74) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:2603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2603) · [decBasic.c:2604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2604) · [decBasic.c:2605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2605)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6837,7 +6837,7 @@ number\decimal\decnumber\decQuadMinMag(input_arg1 input_arg2 input_arg3 input_ar
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает canonicalized 0-df |
-| `arg2` | `@const_decQuad` | decFloat для операции minus |
+| `arg2` | `const: @decQuad` | decFloat для операции minus |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -6848,7 +6848,7 @@ extern decQuad * decQuadMinus ( decQuad * , const decQuad * , decContext * )
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadMinus`](../number.lm2#L5677):**
+**Форма вызова [`decQuadMinus`](../number.lm2#L5767):**
 
 ```lm2
 number\decimal\decnumber\decQuadMinus(input_arg1 input_arg2 input_arg3)
@@ -6856,7 +6856,7 @@ number\decimal\decnumber\decQuadMinus(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:2640 (decFloatMinus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2640)
 
-Источник: [decQuad.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L117) · [decBasic.c:2629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2629) · [decQuad.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L75) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2630) · [decBasic.c:2631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2631)
+Источник: [decQuad.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-117) · [Адаптер LMX: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5736) · [decBasic.c:2629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2629) · [decQuad.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-75) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5736) · [decBasic.c:2630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2630) · [decBasic.c:2631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2631)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6869,8 +6869,8 @@ number\decimal\decnumber\decQuadMinus(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает результат умножения dfl и dfr: |
-| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
-| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg2` | `const: @decQuad` | Первый decFloat (lhs) |
+| `arg3` | `const: @decQuad` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -6881,7 +6881,7 @@ extern decQuad * decQuadMultiply ( decQuad * , const decQuad * , const decQuad *
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadMultiply`](../number.lm2#L5561):**
+**Форма вызова [`decQuadMultiply`](../number.lm2#L5648):**
 
 ```lm2
 number\decimal\decnumber\decQuadMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6889,7 +6889,7 @@ number\decimal\decnumber\decQuadMultiply(input_arg1 input_arg2 input_arg3 input_
 
 **Реализация C:** [decBasic.c:2659 (decFloatMultiply)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2659)
 
-Источник: [decQuad.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L118) · [decBasic.c:2652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2652) · [decQuad.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L76) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2653) · [decBasic.c:2654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2654) · [decBasic.c:2655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2655)
+Источник: [decQuad.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-118) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:2652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2652) · [decQuad.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-76) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:2653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2653) · [decBasic.c:2654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2654) · [decBasic.c:2655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2655)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичная система счисления](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%81%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6902,7 +6902,7 @@ number\decimal\decnumber\decQuadMultiply(input_arg1 input_arg2 input_arg3 input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает следующий меньший decFloat |
-| `arg2` | `@const_decQuad` | Начальный decFloat |
+| `arg2` | `const: @decQuad` | Начальный decFloat |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -6913,7 +6913,7 @@ extern decQuad * decQuadNextMinus ( decQuad * , const decQuad * , decContext * )
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadNextMinus`](../number.lm2#L5684):**
+**Форма вызова [`decQuadNextMinus`](../number.lm2#L5774):**
 
 ```lm2
 number\decimal\decnumber\decQuadNextMinus(input_arg1 input_arg2 input_arg3)
@@ -6921,7 +6921,7 @@ number\decimal\decnumber\decQuadNextMinus(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:2692 (decFloatNextMinus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2692)
 
-Источник: [decQuad.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L119) · [decBasic.c:2684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2684) · [decQuad.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L77) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2685) · [decBasic.c:2686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2686)
+Источник: [decQuad.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-119) · [Адаптер LMX: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5736) · [decBasic.c:2684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2684) · [decQuad.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-77) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5736) · [decBasic.c:2685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2685) · [decBasic.c:2686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2686)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6934,7 +6934,7 @@ number\decimal\decnumber\decQuadNextMinus(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает следующий больший decFloat |
-| `arg2` | `@const_decQuad` | Начальный decFloat |
+| `arg2` | `const: @decQuad` | Начальный decFloat |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -6945,7 +6945,7 @@ extern decQuad * decQuadNextPlus ( decQuad * , const decQuad * , decContext * )
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadNextPlus`](../number.lm2#L5691):**
+**Форма вызова [`decQuadNextPlus`](../number.lm2#L5781):**
 
 ```lm2
 number\decimal\decnumber\decQuadNextPlus(input_arg1 input_arg2 input_arg3)
@@ -6953,7 +6953,7 @@ number\decimal\decnumber\decQuadNextPlus(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:2735 (decFloatNextPlus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2735)
 
-Источник: [decQuad.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L120) · [decBasic.c:2727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2727) · [decQuad.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L78) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2728) · [decBasic.c:2729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2729)
+Источник: [decQuad.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-120) · [Адаптер LMX: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5736) · [decBasic.c:2727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2727) · [decQuad.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-78) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5736) · [decBasic.c:2728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2728) · [decBasic.c:2729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2729)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6966,8 +6966,8 @@ number\decimal\decnumber\decQuadNextPlus(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает следующий decFloat |
-| `arg2` | `@const_decQuad` | Начальный decFloat |
-| `arg3` | `@const_decQuad` | decFloat, в направлении которого выполняется переход |
+| `arg2` | `const: @decQuad` | Начальный decFloat |
+| `arg3` | `const: @decQuad` | decFloat, в направлении которого выполняется переход |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -6978,7 +6978,7 @@ extern decQuad * decQuadNextToward ( decQuad * , const decQuad * , const decQuad
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadNextToward`](../number.lm2#L5569):**
+**Форма вызова [`decQuadNextToward`](../number.lm2#L5656):**
 
 ```lm2
 number\decimal\decnumber\decQuadNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6986,7 +6986,7 @@ number\decimal\decnumber\decQuadNextToward(input_arg1 input_arg2 input_arg3 inpu
 
 **Реализация C:** [decBasic.c:2781 (decFloatNextToward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2781)
 
-Источник: [decQuad.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L121) · [decBasic.c:2771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2771) · [decQuad.c:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L79) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2772) · [decBasic.c:2773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2773) · [decBasic.c:2774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2774)
+Источник: [decQuad.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-121) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:2771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2771) · [decQuad.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-79) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:2772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2772) · [decBasic.c:2773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2773) · [decBasic.c:2774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2774)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6999,8 +6999,8 @@ number\decimal\decnumber\decQuadNextToward(input_arg1 input_arg2 input_arg3 inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает результат OR для dfl и dfr |
-| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
-| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg2` | `const: @decQuad` | Первый decFloat (lhs) |
+| `arg3` | `const: @decQuad` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -7011,7 +7011,7 @@ extern decQuad * decQuadOr ( decQuad * , const decQuad * , const decQuad * , dec
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadOr`](../number.lm2#L5577):**
+**Форма вызова [`decQuadOr`](../number.lm2#L5664):**
 
 ```lm2
 number\decimal\decnumber\decQuadOr(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7031,7 +7031,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [decBasic.c:2845 (decFloatOr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2845)
 
-Источник: [decQuad.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L122) · [decBasic.c:2836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2836) · [decQuad.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L80) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2837) · [decBasic.c:2838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2838) · [decBasic.c:2839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2839)
+Источник: [decQuad.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-122) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:2836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2836) · [decQuad.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-80) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:2837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2837) · [decBasic.c:2838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2838) · [decBasic.c:2839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2839)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7044,7 +7044,7 @@ int: hasAddress address != 0
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает canonicalized 0+df |
-| `arg2` | `@const_decQuad` | decFloat для операции plus |
+| `arg2` | `const: @decQuad` | decFloat для операции plus |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -7055,7 +7055,7 @@ extern decQuad * decQuadPlus ( decQuad * , const decQuad * , decContext * )
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadPlus`](../number.lm2#L5698):**
+**Форма вызова [`decQuadPlus`](../number.lm2#L5788):**
 
 ```lm2
 number\decimal\decnumber\decQuadPlus(input_arg1 input_arg2 input_arg3)
@@ -7063,7 +7063,7 @@ number\decimal\decnumber\decQuadPlus(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:2879 (decFloatPlus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2879)
 
-Источник: [decQuad.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L123) · [decBasic.c:2868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2868) · [decQuad.c:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L81) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2869) · [decBasic.c:2870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2870)
+Источник: [decQuad.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-123) · [Адаптер LMX: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5736) · [decBasic.c:2868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2868) · [decQuad.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-81) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5736) · [decBasic.c:2869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2869) · [decBasic.c:2870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2870)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7076,8 +7076,8 @@ number\decimal\decnumber\decQuadPlus(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает результат quantizing dfl в соответствии с dfr |
-| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
-| `arg3` | `@const_decQuad` | Второй decFloat (rhs), задающий exponent |
+| `arg2` | `const: @decQuad` | Первый decFloat (lhs) |
+| `arg3` | `const: @decQuad` | Второй decFloat (rhs), задающий exponent |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -7088,7 +7088,7 @@ extern decQuad * decQuadQuantize ( decQuad * , const decQuad * , const decQuad *
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadQuantize`](../number.lm2#L5585):**
+**Форма вызова [`decQuadQuantize`](../number.lm2#L5672):**
 
 ```lm2
 number\decimal\decnumber\decQuadQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7096,7 +7096,7 @@ number\decimal\decnumber\decQuadQuantize(input_arg1 input_arg2 input_arg3 input_
 
 **Реализация C:** [decBasic.c:2899 (decFloatQuantize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2899)
 
-Источник: [decQuad.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L124) · [decBasic.c:2890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2890) · [decQuad.c:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L82) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2891) · [decBasic.c:2892](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2892) · [decBasic.c:2893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2893)
+Источник: [decQuad.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-124) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:2890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2890) · [decQuad.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-82) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:2891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2891) · [decBasic.c:2892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2892) · [decBasic.c:2893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2893)
 
 **По теме:** [DevDocs: Числовые преобразования в C: по теме](https://devdocs.io/c/language/conversion) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7108,7 +7108,7 @@ number\decimal\decnumber\decQuadQuantize(input_arg1 input_arg2 input_arg3 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Любой decFloat этого format |
+| `arg1` | `const: @decQuad` | Любой decFloat этого format |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -7118,7 +7118,7 @@ extern uint32_t decQuadRadix ( const decQuad * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadRadix`](../number.lm2#L6285):**
+**Форма вызова [`decQuadRadix`](../number.lm2#L6389):**
 
 ```lm2
 number\decimal\decnumber\decQuadRadix(input_arg1)
@@ -7126,7 +7126,7 @@ number\decimal\decnumber\decQuadRadix(input_arg1)
 
 **Реализация C:** [decCommon.c:1142 (decFloatRadix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1142)
 
-Источник: [decQuad.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L167) · [decCommon.c:1140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1140) · [decQuad.c:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L125) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-167) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308) · [decCommon.c:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1140) · [decQuad.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-125) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6308)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7139,7 +7139,7 @@ number\decimal\decnumber\decQuadRadix(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает reduced decFloat |
-| `arg2` | `@const_decQuad` | Исходный decFloat |
+| `arg2` | `const: @decQuad` | Исходный decFloat |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -7150,7 +7150,7 @@ extern decQuad * decQuadReduce ( decQuad * , const decQuad * , decContext * )
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadReduce`](../number.lm2#L5705):**
+**Форма вызова [`decQuadReduce`](../number.lm2#L5795):**
 
 ```lm2
 number\decimal\decnumber\decQuadReduce(input_arg1 input_arg2 input_arg3)
@@ -7158,7 +7158,7 @@ number\decimal\decnumber\decQuadReduce(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:3189 (decFloatReduce)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3189)
 
-Источник: [decQuad.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L125) · [decBasic.c:3179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3179) · [decQuad.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L83) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3180) · [decBasic.c:3181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3181)
+Источник: [decQuad.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-125) · [Адаптер LMX: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5736) · [decBasic.c:3179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3179) · [decQuad.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-83) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5736) · [decBasic.c:3180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3180) · [decBasic.c:3181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3181)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7171,8 +7171,8 @@ number\decimal\decnumber\decQuadReduce(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает remainder деления dfl на dfr: |
-| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
-| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg2` | `const: @decQuad` | Первый decFloat (lhs) |
+| `arg3` | `const: @decQuad` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -7183,7 +7183,7 @@ extern decQuad * decQuadRemainder ( decQuad * , const decQuad * , const decQuad 
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadRemainder`](../number.lm2#L5593):**
+**Форма вызова [`decQuadRemainder`](../number.lm2#L5680):**
 
 ```lm2
 number\decimal\decnumber\decQuadRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7191,7 +7191,7 @@ number\decimal\decnumber\decQuadRemainder(input_arg1 input_arg2 input_arg3 input
 
 **Реализация C:** [decBasic.c:3226 (decFloatRemainder)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3226)
 
-Источник: [decQuad.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L126) · [decBasic.c:3219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3219) · [decQuad.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L84) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3220) · [decBasic.c:3221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3221) · [decBasic.c:3222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3222)
+Источник: [decQuad.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-126) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:3219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3219) · [decQuad.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-84) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:3220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3220) · [decBasic.c:3221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3221) · [decBasic.c:3222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3222)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичная система счисления](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%81%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7204,8 +7204,8 @@ number\decimal\decnumber\decQuadRemainder(input_arg1 input_arg2 input_arg3 input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает remainder деления dfl на dfr: |
-| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
-| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg2` | `const: @decQuad` | Первый decFloat (lhs) |
+| `arg3` | `const: @decQuad` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -7216,7 +7216,7 @@ extern decQuad * decQuadRemainderNear ( decQuad * , const decQuad * , const decQ
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadRemainderNear`](../number.lm2#L5601):**
+**Форма вызова [`decQuadRemainderNear`](../number.lm2#L5688):**
 
 ```lm2
 number\decimal\decnumber\decQuadRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7224,7 +7224,7 @@ number\decimal\decnumber\decQuadRemainderNear(input_arg1 input_arg2 input_arg3 i
 
 **Реализация C:** [decBasic.c:3243 (decFloatRemainderNear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3243)
 
-Источник: [decQuad.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L127) · [decBasic.c:3235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3235) · [decQuad.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L85) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3236) · [decBasic.c:3237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3237) · [decBasic.c:3238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3238)
+Источник: [decQuad.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-127) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:3235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3235) · [decQuad.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-85) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:3236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3236) · [decBasic.c:3237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3237) · [decBasic.c:3238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3238)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7237,8 +7237,8 @@ number\decimal\decnumber\decQuadRemainderNear(input_arg1 input_arg2 input_arg3 i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Место для записи десятичного числа после циклического сдвига коэффициента. † |
-| `arg2` | `@const_decQuad` | Десятичное число, цифры коэффициента которого циклически сдвигаются с сохранением знака и показателя. † |
-| `arg3` | `@const_decQuad` | Целое десятичное число цифр сдвига: положительное — влево, отрицательное — вправо. † |
+| `arg2` | `const: @decQuad` | Десятичное число, цифры коэффициента которого циклически сдвигаются с сохранением знака и показателя. † |
+| `arg3` | `const: @decQuad` | Целое десятичное число цифр сдвига: положительное — влево, отрицательное — вправо. † |
 | `arg4` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 
 **Тип результата LMX:** `@decQuad`.
@@ -7249,7 +7249,7 @@ extern decQuad * decQuadRotate ( decQuad * , const decQuad * , const decQuad * ,
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadRotate`](../number.lm2#L5609):**
+**Форма вызова [`decQuadRotate`](../number.lm2#L5698):**
 
 ```lm2
 number\decimal\decnumber\decQuadRotate(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7257,7 +7257,7 @@ number\decimal\decnumber\decQuadRotate(input_arg1 input_arg2 input_arg3 input_ar
 
 **Реализация C:** [decBasic.c:3268 (decFloatRotate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3268)
 
-Источник: [decQuad.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L128) · [decBasic.c:3268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3268) · [decQuad.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L86) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-128) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:3268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3268) · [decQuad.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-86) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7269,8 +7269,8 @@ number\decimal\decnumber\decQuadRotate(input_arg1 input_arg2 input_arg3 input_ar
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Первый decFloat (lhs) |
-| `arg2` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg1` | `const: @decQuad` | Первый decFloat (lhs) |
+| `arg2` | `const: @decQuad` | Второй decFloat (rhs) |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -7280,7 +7280,7 @@ extern uint32_t decQuadSameQuantum ( const decQuad * , const decQuad * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadSameQuantum`](../number.lm2#L6173):**
+**Форма вызова [`decQuadSameQuantum`](../number.lm2#L6276):**
 
 ```lm2
 number\decimal\decnumber\decQuadSameQuantum(input_arg1 input_arg2)
@@ -7288,7 +7288,7 @@ number\decimal\decnumber\decQuadSameQuantum(input_arg1 input_arg2)
 
 **Реализация C:** [decBasic.c:3328 (decFloatSameQuantum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3328)
 
-Источник: [decQuad.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L168) · [decBasic.c:3322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3322) · [decQuad.c:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L126) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3323)
+Источник: [decQuad.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-168) · [Адаптер LMX: number.lm2:6269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6269) · [decBasic.c:3322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3322) · [decQuad.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-126) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6269) · [decBasic.c:3323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3323)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7301,8 +7301,8 @@ number\decimal\decnumber\decQuadSameQuantum(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Десятичный объект для записи dfl, умноженного на десять в степени dfr. † |
-| `arg2` | `@const_decQuad` | Десятичное число, умножаемое на степень десяти. † |
-| `arg3` | `@const_decQuad` | Целый десятичный показатель степени десяти, на которую умножается dfl. † |
+| `arg2` | `const: @decQuad` | Десятичное число, умножаемое на степень десяти. † |
+| `arg3` | `const: @decQuad` | Целый десятичный показатель степени десяти, на которую умножается dfl. † |
 | `arg4` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 
 **Тип результата LMX:** `@decQuad`.
@@ -7313,7 +7313,7 @@ extern decQuad * decQuadScaleB ( decQuad * , const decQuad * , const decQuad * ,
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadScaleB`](../number.lm2#L5617):**
+**Форма вызова [`decQuadScaleB`](../number.lm2#L5707):**
 
 ```lm2
 number\decimal\decnumber\decQuadScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7321,7 +7321,7 @@ number\decimal\decnumber\decQuadScaleB(input_arg1 input_arg2 input_arg3 input_ar
 
 **Реализация C:** [decBasic.c:3353 (decFloatScaleB)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3353)
 
-Источник: [decQuad.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L129) · [decBasic.c:3353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3353) · [decQuad.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L87) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-129) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:3353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3353) · [decQuad.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-87) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7334,7 +7334,7 @@ number\decimal\decnumber\decQuadScaleB(input_arg1 input_arg2 input_arg3 input_ar
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Целевой decFloat, также источник exponent/special value |
-| `arg2` | `const_uint8_t_ptr` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. |
+| `arg2` | `const: @uint8_t` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. |
 | `arg3` | `int32_t` | DECFLOAT_Sign для установки sign bit, иначе 0 |
 
 **Тип результата LMX:** `@decQuad`.
@@ -7345,7 +7345,7 @@ extern decQuad * decQuadSetCoefficient ( decQuad * , const uint8_t * , int32_t )
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadSetCoefficient`](../number.lm2#L5327):**
+**Форма вызова [`decQuadSetCoefficient`](../number.lm2#L5413):**
 
 ```lm2
 number\decimal\decnumber\decQuadSetCoefficient(input_arg1 input_arg2 input_arg3)
@@ -7353,7 +7353,7 @@ number\decimal\decnumber\decQuadSetCoefficient(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decCommon.c:1095 (decFloatSetCoefficient)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1095)
 
-Источник: [decQuad.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L91) · [decCommon.c:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1086) · [decQuad.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L48) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1087) · [decCommon.c:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1090)
+Источник: [decQuad.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-91) · [Адаптер LMX: number.lm2:5403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5403) · [decCommon.c:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1086) · [decQuad.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-48) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5403) · [decCommon.c:1087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1087) · [decCommon.c:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1090)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7377,7 +7377,7 @@ extern decQuad * decQuadSetExponent ( decQuad * , decContext * , int32_t )
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadSetExponent`](../number.lm2#L5742):**
+**Форма вызова [`decQuadSetExponent`](../number.lm2#L5835):**
 
 ```lm2
 number\decimal\decnumber\decQuadSetExponent(input_arg1 input_arg2 input_arg3)
@@ -7385,7 +7385,7 @@ number\decimal\decnumber\decQuadSetExponent(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decCommon.c:1123 (decFloatSetExponent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1123)
 
-Источник: [decQuad.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L92) · [decCommon.c:1115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1115) · [decQuad.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L49) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1116) · [decCommon.c:1117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1117)
+Источник: [decQuad.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-92) · [Адаптер LMX: number.lm2:5826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5826) · [decCommon.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1115) · [decQuad.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-49) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5826) · [decCommon.c:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1116) · [decCommon.c:1117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1117)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7398,8 +7398,8 @@ number\decimal\decnumber\decQuadSetExponent(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает результат shift для dfl |
-| `arg2` | `@const_decQuad` | Исходный decFloat для shift |
-| `arg3` | `@const_decQuad` | Число digits для shift: integer (с q=0) |
+| `arg2` | `const: @decQuad` | Исходный decFloat для shift |
+| `arg3` | `const: @decQuad` | Число digits для shift: integer (с q=0) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -7410,7 +7410,7 @@ extern decQuad * decQuadShift ( decQuad * , const decQuad * , const decQuad * , 
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadShift`](../number.lm2#L5625):**
+**Форма вызова [`decQuadShift`](../number.lm2#L5715):**
 
 ```lm2
 number\decimal\decnumber\decQuadShift(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7418,7 +7418,7 @@ number\decimal\decnumber\decQuadShift(input_arg1 input_arg2 input_arg3 input_arg
 
 **Реализация C:** [decBasic.c:3398 (decFloatShift)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3398)
 
-Источник: [decQuad.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L130) · [decBasic.c:3383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3383) · [decQuad.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L88) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3384) · [decBasic.c:3385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3385) · [decBasic.c:3386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3386)
+Источник: [decQuad.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-130) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:3383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3383) · [decQuad.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-88) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:3384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3384) · [decBasic.c:3385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3385) · [decBasic.c:3386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3386)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7430,8 +7430,8 @@ number\decimal\decnumber\decQuadShift(input_arg1 input_arg2 input_arg3 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Отображаемый decFloat |
-| `arg2` | `const_char_ptr` | Tag string, отображаемая вместе с числом |
+| `arg1` | `const: @decQuad` | Отображаемый decFloat |
+| `arg2` | `const: @char` | Tag string, отображаемая вместе с числом |
 
 ```c
 extern void decQuadShow ( const decQuad * , const char * )
@@ -7439,7 +7439,7 @@ extern void decQuadShow ( const decQuad * , const char * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`decQuadShow`](../number.lm2#L3985):**
+**Форма вызова [`decQuadShow`](../number.lm2#L4041):**
 
 ```lm2
 number\decimal\decnumber\decQuadShow(input_arg1 input_arg2)
@@ -7447,7 +7447,7 @@ number\decimal\decnumber\decQuadShow(input_arg1 input_arg2)
 
 **Реализация C:** [decCommon.c:1156 (decFloatShow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1156)
 
-Источник: [decQuad.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L93) · [decCommon.c:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1151) · [decQuad.c:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L50) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1152)
+Источник: [decQuad.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-93) · [Адаптер LMX: number.lm2:4035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4035) · [decCommon.c:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1151) · [decQuad.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-50) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4035) · [decCommon.c:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1152)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7460,8 +7460,8 @@ number\decimal\decnumber\decQuadShow(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает результат вычитания dfr из dfl: |
-| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
-| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg2` | `const: @decQuad` | Первый decFloat (lhs) |
+| `arg3` | `const: @decQuad` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -7472,7 +7472,7 @@ extern decQuad * decQuadSubtract ( decQuad * , const decQuad * , const decQuad *
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadSubtract`](../number.lm2#L5633):**
+**Форма вызова [`decQuadSubtract`](../number.lm2#L5723):**
 
 ```lm2
 number\decimal\decnumber\decQuadSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7480,7 +7480,7 @@ number\decimal\decnumber\decQuadSubtract(input_arg1 input_arg2 input_arg3 input_
 
 **Реализация C:** [decBasic.c:3457 (decFloatSubtract)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3457)
 
-Источник: [decQuad.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L131) · [decBasic.c:3450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3450) · [decQuad.c:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L89) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3451) · [decBasic.c:3452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3452) · [decBasic.c:3453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3453)
+Источник: [decQuad.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-131) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:3450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3450) · [decQuad.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-89) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:3451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3451) · [decBasic.c:3452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3452) · [decBasic.c:3453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3453)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичная система счисления](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%81%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7492,7 +7492,7 @@ number\decimal\decnumber\decQuadSubtract(input_arg1 input_arg2 input_arg3 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Исходный decFloat |
+| `arg1` | `const: @decQuad` | Исходный decFloat |
 | `arg2` | `@int32_t` | Получит unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
 | `arg3` | `@uint8_t` | Место для записи DECPMAX bytes, по одной BCD digit в каждом byte (BCD8 encoding); если df является NaN, первый byte будет zero, а при бесконечном df все bytes будут zero |
 
@@ -7504,7 +7504,7 @@ extern int32_t decQuadToBCD ( const decQuad * , int32_t * , uint8_t * )
 
 **Нативный результат:** `int32_t`.
 
-**Форма вызова [`decQuadToBCD`](../number.lm2#L4060):**
+**Форма вызова [`decQuadToBCD`](../number.lm2#L4124):**
 
 ```lm2
 number\decimal\decnumber\decQuadToBCD(input_arg1 input_arg2 input_arg3)
@@ -7512,7 +7512,7 @@ number\decimal\decnumber\decQuadToBCD(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decCommon.c:1191 (decFloatToBCD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1191)
 
-Источник: [decQuad.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L94) · [decCommon.c:1180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1180) · [decQuad.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L51) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1181) · [decCommon.c:1183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1183)
+Источник: [decQuad.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-94) · [Адаптер LMX: number.lm2:4113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4113) · [decCommon.c:1180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1180) · [decQuad.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-51) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4113) · [decCommon.c:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1181) · [decCommon.c:1183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1183)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7524,7 +7524,7 @@ number\decimal\decnumber\decQuadToBCD(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Преобразуемое число в format decFloat |
+| `arg1` | `const: @decQuad` | Преобразуемое число в format decFloat |
 | `arg2` | `@char` | String, в которой будет размещён результат |
 
 **Тип результата LMX:** `@char`.
@@ -7535,7 +7535,7 @@ extern char * decQuadToEngString ( const decQuad * , char * )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`decQuadToEngString`](../number.lm2#L3997):**
+**Форма вызова [`decQuadToEngString`](../number.lm2#L4053):**
 
 ```lm2
 number\decimal\decnumber\decQuadToEngString(input_arg1 input_arg2)
@@ -7543,7 +7543,7 @@ number\decimal\decnumber\decQuadToEngString(input_arg1 input_arg2)
 
 **Реализация C:** [decCommon.c:1221 (decFloatToEngString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1221)
 
-Источник: [decQuad.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L95) · [decCommon.c:1212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1212) · [decQuad.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L52) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1213)
+Источник: [decQuad.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-95) · [Адаптер LMX: number.lm2:4046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4046) · [decCommon.c:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1212) · [decQuad.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-52) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4046) · [decCommon.c:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1213)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7555,7 +7555,7 @@ number\decimal\decnumber\decQuadToEngString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Десятичный операнд для преобразования в возвращаемое 32-битное целое. † |
+| `arg1` | `const: @decQuad` | Десятичный операнд для преобразования в возвращаемое 32-битное целое. † |
 | `arg2` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 | `arg3` | `enum_rounding` | Явно заданный режим округления этого преобразования, используемый вместо режима из контекста. † |
 
@@ -7567,7 +7567,7 @@ extern int32_t decQuadToInt32 ( const decQuad * , decContext * , enum rounding )
 
 **Нативный результат:** `int32_t`.
 
-**Форма вызова [`decQuadToInt32`](../number.lm2#L4017):**
+**Форма вызова [`decQuadToInt32`](../number.lm2#L4075):**
 
 ```lm2
 number\decimal\decnumber\decQuadToInt32(input_arg1 input_arg2 input_arg3)
@@ -7575,7 +7575,7 @@ number\decimal\decnumber\decQuadToInt32(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:3488 (decFloatToInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3488)
 
-Источник: [decQuad.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L96) · [decBasic.c:3488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3488) · [decQuad.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L53) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-96) · [Адаптер LMX: number.lm2:4064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4064) · [decBasic.c:3488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3488) · [decQuad.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-53) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4064)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7587,7 +7587,7 @@ number\decimal\decnumber\decQuadToInt32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Десятичный операнд для преобразования в возвращаемое 32-битное целое. † |
+| `arg1` | `const: @decQuad` | Десятичный операнд для преобразования в возвращаемое 32-битное целое. † |
 | `arg2` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 | `arg3` | `enum_rounding` | Явно заданный режим округления этого преобразования, используемый вместо режима из контекста. † |
 
@@ -7599,7 +7599,7 @@ extern int32_t decQuadToInt32Exact ( const decQuad * , decContext * , enum round
 
 **Нативный результат:** `int32_t`.
 
-**Форма вызова [`decQuadToInt32Exact`](../number.lm2#L4024):**
+**Форма вызова [`decQuadToInt32Exact`](../number.lm2#L4084):**
 
 ```lm2
 number\decimal\decnumber\decQuadToInt32Exact(input_arg1 input_arg2 input_arg3)
@@ -7607,7 +7607,7 @@ number\decimal\decnumber\decQuadToInt32Exact(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:3492 (decFloatToInt32Exact)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3492)
 
-Источник: [decQuad.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L97) · [decBasic.c:3492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3492) · [decQuad.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L54) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-97) · [Адаптер LMX: number.lm2:4064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4064) · [decBasic.c:3492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3492) · [decQuad.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-54) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4064)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7620,7 +7620,7 @@ number\decimal\decnumber\decQuadToInt32Exact(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Десятичный объект для записи округлённого целого значения. † |
-| `arg2` | `@const_decQuad` | Десятичное число, округляемое до целого десятичного значения. † |
+| `arg2` | `const: @decQuad` | Десятичное число, округляемое до целого десятичного значения. † |
 | `arg3` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 
 **Тип результата LMX:** `@decQuad`.
@@ -7631,7 +7631,7 @@ extern decQuad * decQuadToIntegralExact ( decQuad * , const decQuad * , decConte
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadToIntegralExact`](../number.lm2#L5712):**
+**Форма вызова [`decQuadToIntegralExact`](../number.lm2#L5803):**
 
 ```lm2
 number\decimal\decnumber\decQuadToIntegralExact(input_arg1 input_arg2 input_arg3)
@@ -7639,7 +7639,7 @@ number\decimal\decnumber\decQuadToIntegralExact(input_arg1 input_arg2 input_arg3
 
 **Реализация C:** [decBasic.c:3512 (decFloatToIntegralExact)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3512)
 
-Источник: [decQuad.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L133) · [decBasic.c:3512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3512) · [decQuad.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L91) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-133) · [Адаптер LMX: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5736) · [decBasic.c:3512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3512) · [decQuad.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-91) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5736)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7652,7 +7652,7 @@ number\decimal\decnumber\decQuadToIntegralExact(input_arg1 input_arg2 input_arg3
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Десятичный объект для записи округлённого целого значения. † |
-| `arg2` | `@const_decQuad` | Десятичное число, округляемое до целого десятичного значения. † |
+| `arg2` | `const: @decQuad` | Десятичное число, округляемое до целого десятичного значения. † |
 | `arg3` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 | `arg4` | `enum_rounding` | Явно заданный режим округления этого преобразования, используемый вместо режима из контекста. † |
 
@@ -7664,7 +7664,7 @@ extern decQuad * decQuadToIntegralValue ( decQuad * , const decQuad * , decConte
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadToIntegralValue`](../number.lm2#L5728):**
+**Форма вызова [`decQuadToIntegralValue`](../number.lm2#L5821):**
 
 ```lm2
 number\decimal\decnumber\decQuadToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7672,7 +7672,7 @@ number\decimal\decnumber\decQuadToIntegralValue(input_arg1 input_arg2 input_arg3
 
 **Реализация C:** [decBasic.c:3508 (decFloatToIntegralValue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3508)
 
-Источник: [decQuad.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L132) · [decBasic.c:3508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3508) · [decQuad.c:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L90) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-132) · [Адаптер LMX: number.lm2:5808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5808) · [decBasic.c:3508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3508) · [decQuad.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-90) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5808)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7684,7 +7684,7 @@ number\decimal\decnumber\decQuadToIntegralValue(input_arg1 input_arg2 input_arg3
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Исходный decFloat |
+| `arg1` | `const: @decQuad` | Исходный decFloat |
 | `arg2` | `@int32_t` | Получит unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
 | `arg3` | `@uint8_t` | Место для записи DECPMAX nibbles с sign в последнем nibble (0x0c для +, 0x0d для -); у NaN первый nibble равен zero, infinity представляется всеми zero. decDouble и decQuad имеют дополнительный начальный zero nibble, поэтому длины результата равны 4, 9 и 18 bytes. |
 
@@ -7696,7 +7696,7 @@ extern int32_t decQuadToPacked ( const decQuad * , int32_t * , uint8_t * )
 
 **Нативный результат:** `int32_t`.
 
-**Форма вызова [`decQuadToPacked`](../number.lm2#L4070):**
+**Форма вызова [`decQuadToPacked`](../number.lm2#L4134):**
 
 ```lm2
 number\decimal\decnumber\decQuadToPacked(input_arg1 input_arg2 input_arg3)
@@ -7704,7 +7704,7 @@ number\decimal\decnumber\decQuadToPacked(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decCommon.c:1456 (decFloatToPacked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1456)
 
-Источник: [decQuad.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L98) · [decCommon.c:1443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1443) · [decQuad.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L55) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1444) · [decCommon.c:1446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1446)
+Источник: [decQuad.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-98) · [Адаптер LMX: number.lm2:4113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4113) · [decCommon.c:1443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1443) · [decQuad.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-55) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4113) · [decCommon.c:1444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1444) · [decCommon.c:1446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1446)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7716,7 +7716,7 @@ number\decimal\decnumber\decQuadToPacked(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Преобразуемое число в format decFloat |
+| `arg1` | `const: @decQuad` | Преобразуемое число в format decFloat |
 | `arg2` | `@char` | String, в которой будет размещён результат |
 
 **Тип результата LMX:** `@char`.
@@ -7727,7 +7727,7 @@ extern char * decQuadToString ( const decQuad * , char * )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`decQuadToString`](../number.lm2#L4003):**
+**Форма вызова [`decQuadToString`](../number.lm2#L4059):**
 
 ```lm2
 number\decimal\decnumber\decQuadToString(input_arg1 input_arg2)
@@ -7735,7 +7735,7 @@ number\decimal\decnumber\decQuadToString(input_arg1 input_arg2)
 
 **Реализация C:** [decCommon.c:1500 (decFloatToString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1500)
 
-Источник: [decQuad.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L99) · [decCommon.c:1491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1491) · [decQuad.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L56) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1492)
+Источник: [decQuad.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-99) · [Адаптер LMX: number.lm2:4046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4046) · [decCommon.c:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1491) · [decQuad.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-56) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4046) · [decCommon.c:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1492)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7747,7 +7747,7 @@ number\decimal\decnumber\decQuadToString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Десятичный операнд для преобразования в возвращаемое 32-битное целое. † |
+| `arg1` | `const: @decQuad` | Десятичный операнд для преобразования в возвращаемое 32-битное целое. † |
 | `arg2` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 | `arg3` | `enum_rounding` | Явно заданный режим округления этого преобразования, используемый вместо режима из контекста. † |
 
@@ -7759,7 +7759,7 @@ extern uint32_t decQuadToUInt32 ( const decQuad * , decContext * , enum rounding
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadToUInt32`](../number.lm2#L4037):**
+**Форма вызова [`decQuadToUInt32`](../number.lm2#L4099):**
 
 ```lm2
 number\decimal\decnumber\decQuadToUInt32(input_arg1 input_arg2 input_arg3)
@@ -7767,7 +7767,7 @@ number\decimal\decnumber\decQuadToUInt32(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:3480 (decFloatToUInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3480)
 
-Источник: [decQuad.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L100) · [decBasic.c:3480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3480) · [decQuad.c:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L57) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-100) · [Адаптер LMX: number.lm2:4088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4088) · [decBasic.c:3480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3480) · [decQuad.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-57) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4088)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7779,7 +7779,7 @@ number\decimal\decnumber\decQuadToUInt32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Десятичный операнд для преобразования в возвращаемое 32-битное целое. † |
+| `arg1` | `const: @decQuad` | Десятичный операнд для преобразования в возвращаемое 32-битное целое. † |
 | `arg2` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 | `arg3` | `enum_rounding` | Явно заданный режим округления этого преобразования, используемый вместо режима из контекста. † |
 
@@ -7791,7 +7791,7 @@ extern uint32_t decQuadToUInt32Exact ( const decQuad * , decContext * , enum rou
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadToUInt32Exact`](../number.lm2#L4044):**
+**Форма вызова [`decQuadToUInt32Exact`](../number.lm2#L4108):**
 
 ```lm2
 number\decimal\decnumber\decQuadToUInt32Exact(input_arg1 input_arg2 input_arg3)
@@ -7799,7 +7799,7 @@ number\decimal\decnumber\decQuadToUInt32Exact(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decBasic.c:3484 (decFloatToUInt32Exact)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3484)
 
-Источник: [decQuad.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L101) · [decBasic.c:3484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3484) · [decQuad.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L58) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-101) · [Адаптер LMX: number.lm2:4088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4088) · [decBasic.c:3484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3484) · [decQuad.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-58) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4088)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7811,7 +7811,7 @@ number\decimal\decnumber\decQuadToUInt32Exact(input_arg1 input_arg2 input_arg3)
 
 Без аргументов.
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 extern const char * decQuadVersion ( void )
@@ -7819,7 +7819,7 @@ extern const char * decQuadVersion ( void )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`decQuadVersion`](../number.lm2#L6022):**
+**Форма вызова [`decQuadVersion`](../number.lm2#L6124):**
 
 ```lm2
 number\decimal\decnumber\decQuadVersion()
@@ -7831,7 +7831,7 @@ number\decimal\decnumber\decQuadVersion()
 Сохраним адрес, возвращённый `decQuadVersion`, и проверим его перед обращением к данным.
 
 ```lm2
-const_char_ptr: address number\decimal\decnumber\decQuadVersion()
+const: @char: address number\decimal\decnumber\decQuadVersion()
 int: hasAddress address != 0
 ```
 
@@ -7839,7 +7839,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [decCommon.c:1748 (decFloatVersion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1748)
 
-Источник: [decQuad.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L169)
+Источник: [decQuad.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-169) · [Адаптер LMX: number.lm2:6109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6109)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7852,8 +7852,8 @@ int: hasAddress address != 0
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decQuad` | Получает результат XOR для dfl и dfr |
-| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
-| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg2` | `const: @decQuad` | Первый decFloat (lhs) |
+| `arg3` | `const: @decQuad` | Второй decFloat (rhs) |
 | `arg4` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decQuad`.
@@ -7864,7 +7864,7 @@ extern decQuad * decQuadXor ( decQuad * , const decQuad * , const decQuad * , de
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadXor`](../number.lm2#L5641):**
+**Форма вызова [`decQuadXor`](../number.lm2#L5731):**
 
 ```lm2
 number\decimal\decnumber\decQuadXor(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7872,7 +7872,7 @@ number\decimal\decnumber\decQuadXor(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **Реализация C:** [decBasic.c:3528 (decFloatXor)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3528)
 
-Источник: [decQuad.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L134) · [decBasic.c:3519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3519) · [decQuad.c:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L92) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3520) · [decBasic.c:3521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3521) · [decBasic.c:3522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3522)
+Источник: [decQuad.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-134) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:3519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3519) · [decQuad.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-92) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5555) · [decBasic.c:3520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3520) · [decBasic.c:3521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3521) · [decBasic.c:3522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3522)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7894,7 +7894,7 @@ extern decQuad * decQuadZero ( decQuad * )
 
 **Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadZero`](../number.lm2#L6402):**
+**Форма вызова [`decQuadZero`](../number.lm2#L6506):**
 
 ```lm2
 number\decimal\decnumber\decQuadZero(input_arg1)
@@ -7914,7 +7914,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [decCommon.c:1760 (decFloatZero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1760)
 
-Источник: [decQuad.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L102) · [decCommon.c:1755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1755) · [decQuad.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L60) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decQuad.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=ru#line-102) · [Адаптер LMX: number.lm2:6501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6501) · [decCommon.c:1755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1755) · [decQuad.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=ru#line-60) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6501)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7928,8 +7928,8 @@ int: hasAddress address != 0
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_bcdnum` | Отображаемый bcdnum |
-| `arg2` | `const_char_ptr` | String для подписи вывода |
+| `arg1` | `const: @bcdnum` | Отображаемый bcdnum |
+| `arg2` | `const: @char` | String для подписи вывода |
 
 ```c
 extern void decShowNum ( const bcdnum * , const char * )
@@ -7937,7 +7937,7 @@ extern void decShowNum ( const bcdnum * , const char * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`decShowNum`](../number.lm2#L3775):**
+**Форма вызова [`decShowNum`](../number.lm2#L3821):**
 
 ```lm2
 number\decimal\decnumber\decShowNum(input_arg1 input_arg2)
@@ -7945,7 +7945,7 @@ number\decimal\decnumber\decShowNum(input_arg1 input_arg2)
 
 **Реализация C:** [decCommon.c:1784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1784)
 
-Источник: [decNumberLocal.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L352) · [decNumberLocal.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L354) · [decCommon.c:1781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1781) · [decCommon.c:1782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1782)
+Источник: [decNumberLocal.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-352) · [Адаптер LMX: number.lm2:3814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3814) · [decNumberLocal.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-354) · [Адаптер LMX: number.lm2:3814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3814) · [decCommon.c:1781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1781) · [decCommon.c:1782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1782)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7961,7 +7961,7 @@ number\decimal\decnumber\decShowNum(input_arg1 input_arg2)
 |---|---|---|
 | `arg1` | `@decSingle` | Целевой decFloat |
 | `arg2` | `int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `const_uint8_t_ptr` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. Все bytes должны быть в диапазоне 0-9, иначе results не определены. |
+| `arg3` | `const: @uint8_t` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. Все bytes должны быть в диапазоне 0-9, иначе results не определены. |
 | `arg4` | `int32_t` | DECFLOAT_Sign для установки sign bit, иначе 0 |
 
 **Тип результата LMX:** `@decSingle`.
@@ -7972,7 +7972,7 @@ extern decSingle * decSingleFromBCD ( decSingle * , int32_t , const uint8_t * , 
 
 **Нативный результат:** `decSingle *`.
 
-**Форма вызова [`decSingleFromBCD`](../number.lm2#L5832):**
+**Форма вызова [`decSingleFromBCD`](../number.lm2#L5925):**
 
 ```lm2
 number\decimal\decnumber\decSingleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7980,7 +7980,7 @@ number\decimal\decnumber\decSingleFromBCD(input_arg1 input_arg2 input_arg3 input
 
 **Реализация C:** [decCommon.c:577 (decFloatFromBCD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-577)
 
-Источник: [decSingle.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L56) · [decSingle.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L57) · [decCommon.c:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L565) · [decSingle.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L45) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L566) · [decCommon.c:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L568) · [decCommon.c:572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L572)
+Источник: [decSingle.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-56) · [Адаптер LMX: number.lm2:5910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5910) · [decSingle.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-57) · [Адаптер LMX: number.lm2:5910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5910) · [decCommon.c:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-565) · [decSingle.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=ru#line-45) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5910) · [decCommon.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-566) · [decCommon.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-568) · [decCommon.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-572)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7994,7 +7994,7 @@ number\decimal\decnumber\decSingleFromBCD(input_arg1 input_arg2 input_arg3 input
 |---|---|---|
 | `arg1` | `@decSingle` | Целевой decFloat |
 | `arg2` | `int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `const_uint8_t_ptr` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) игнорируется, если df является NaN; при бесконечном df игнорируется всё, кроме sign. Для DOUBLE и QUAD первый (pad) nibble также всегда игнорируется. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F; иначе results не определены. |
+| `arg3` | `const: @uint8_t` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) игнорируется, если df является NaN; при бесконечном df игнорируется всё, кроме sign. Для DOUBLE и QUAD первый (pad) nibble также всегда игнорируется. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F; иначе results не определены. |
 
 **Тип результата LMX:** `@decSingle`.
 
@@ -8004,7 +8004,7 @@ extern decSingle * decSingleFromPacked ( decSingle * , int32_t , const uint8_t *
 
 **Нативный результат:** `decSingle *`.
 
-**Форма вызова [`decSingleFromPacked`](../number.lm2#L5802):**
+**Форма вызова [`decSingleFromPacked`](../number.lm2#L5895):**
 
 ```lm2
 number\decimal\decnumber\decSingleFromPacked(input_arg1 input_arg2 input_arg3)
@@ -8012,7 +8012,7 @@ number\decimal\decnumber\decSingleFromPacked(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decCommon.c:664 (decFloatFromPacked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-664)
 
-Источник: [decSingle.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L58) · [decCommon.c:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L651) · [decSingle.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L48) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L652) · [decCommon.c:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L654)
+Источник: [decSingle.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-58) · [Адаптер LMX: number.lm2:5882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5882) · [decCommon.c:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-651) · [decSingle.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=ru#line-48) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5882) · [decCommon.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-652) · [decCommon.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-654)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8026,7 +8026,7 @@ number\decimal\decnumber\decSingleFromPacked(input_arg1 input_arg2 input_arg3)
 |---|---|---|
 | `arg1` | `@decSingle` | Целевой decFloat |
 | `arg2` | `int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `const_uint8_t_ptr` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) должна быть 0, если df является NaN; при бесконечном df все digits должны быть 0. Для DOUBLE и QUAD первый (pad) nibble должен быть 0. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F. |
+| `arg3` | `const: @uint8_t` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) должна быть 0, если df является NaN; при бесконечном df все digits должны быть 0. Для DOUBLE и QUAD первый (pad) nibble должен быть 0. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F. |
 
 **Тип результата LMX:** `@decSingle`.
 
@@ -8036,7 +8036,7 @@ extern decSingle * decSingleFromPackedChecked ( decSingle * , int32_t , const ui
 
 **Нативный результат:** `decSingle *`.
 
-**Форма вызова [`decSingleFromPackedChecked`](../number.lm2#L5812):**
+**Форма вызова [`decSingleFromPackedChecked`](../number.lm2#L5905):**
 
 ```lm2
 number\decimal\decnumber\decSingleFromPackedChecked(input_arg1 input_arg2 input_arg3)
@@ -8044,7 +8044,7 @@ number\decimal\decnumber\decSingleFromPackedChecked(input_arg1 input_arg2 input_
 
 **Реализация C:** [decCommon.c:708 (decFloatFromPackedChecked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-708)
 
-Источник: [decSingle.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L59) · [decCommon.c:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L693) · [decSingle.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L49) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L694) · [decCommon.c:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L696)
+Источник: [decSingle.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-59) · [Адаптер LMX: number.lm2:5882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5882) · [decCommon.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-693) · [decSingle.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=ru#line-49) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5882) · [decCommon.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-694) · [decCommon.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-696)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8057,7 +8057,7 @@ number\decimal\decnumber\decSingleFromPackedChecked(input_arg1 input_arg2 input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decSingle` | Число в format decFloat, получающее результат преобразования |
-| `arg2` | `const_char_ptr` | Character string с завершением \0, которая должна содержать корректное число (возможно special value). Если в coefficient слишком много значащих digits, применяется rounding. |
+| `arg2` | `const: @char` | Character string с завершением \0, которая должна содержать корректное число (возможно special value). Если в coefficient слишком много значащих digits, применяется rounding. |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decSingle`.
@@ -8068,7 +8068,7 @@ extern decSingle * decSingleFromString ( decSingle * , const char * , decContext
 
 **Нативный результат:** `decSingle *`.
 
-**Форма вызова [`decSingleFromString`](../number.lm2#L5769):**
+**Форма вызова [`decSingleFromString`](../number.lm2#L5862):**
 
 ```lm2
 number\decimal\decnumber\decSingleFromString(input_arg1 input_arg2 input_arg3)
@@ -8076,7 +8076,7 @@ number\decimal\decnumber\decSingleFromString(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decCommon.c:776 (decFloatFromString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-776)
 
-Источник: [decSingle.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L60) · [decCommon.c:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L757) · [decSingle.c:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L50) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L759) · [decCommon.c:763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L763)
+Источник: [decSingle.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-60) · [Адаптер LMX: number.lm2:5852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5852) · [decCommon.c:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-757) · [decSingle.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=ru#line-50) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5852) · [decCommon.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-759) · [decCommon.c:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-763)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8089,7 +8089,7 @@ number\decimal\decnumber\decSingleFromString(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decSingle` | Число в format decFloat, получающее результат преобразования |
-| `arg2` | `@const_decDouble` | Число в format decFloatWider, которое будет сужено |
+| `arg2` | `const: @decDouble` | Число в format decFloatWider, которое будет сужено |
 | `arg3` | `@decContext` | Используемый context |
 
 **Тип результата LMX:** `@decSingle`.
@@ -8100,7 +8100,7 @@ extern decSingle * decSingleFromWider ( decSingle * , const decDouble * , decCon
 
 **Нативный результат:** `decSingle *`.
 
-**Форма вызова [`decSingleFromWider`](../number.lm2#L5846):**
+**Форма вызова [`decSingleFromWider`](../number.lm2#L5939):**
 
 ```lm2
 number\decimal\decnumber\decSingleFromWider(input_arg1 input_arg2 input_arg3)
@@ -8108,7 +8108,7 @@ number\decimal\decnumber\decSingleFromWider(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decCommon.c:1018 (decFloatFromWider)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1018)
 
-Источник: [decSingle.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L61) · [decCommon.c:1007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1007) · [decSingle.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L51) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1009) · [decCommon.c:1010](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1010)
+Источник: [decSingle.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-61) · [Адаптер LMX: number.lm2:5930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5930) · [decCommon.c:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1007) · [decSingle.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=ru#line-51) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5930) · [decCommon.c:1009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1009) · [decCommon.c:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1010)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8120,7 +8120,7 @@ number\decimal\decnumber\decSingleFromWider(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decSingle` | decFloat, из которого извлекается coefficient |
+| `arg1` | `const: @decSingle` | decFloat, из которого извлекается coefficient |
 | `arg2` | `@uint8_t` | Место для записи DECPMAX bytes, по одной BCD digit в каждом byte (BCD8 encoding); если df является NaN, первый byte будет zero, а при бесконечном df все bytes будут zero |
 
 **Тип результата LMX:** `int32_t`.
@@ -8131,7 +8131,7 @@ extern int32_t decSingleGetCoefficient ( const decSingle * , uint8_t * )
 
 **Нативный результат:** `int32_t`.
 
-**Форма вызова [`decSingleGetCoefficient`](../number.lm2#L4163):**
+**Форма вызова [`decSingleGetCoefficient`](../number.lm2#L4227):**
 
 ```lm2
 number\decimal\decnumber\decSingleGetCoefficient(input_arg1 input_arg2)
@@ -8139,7 +8139,7 @@ number\decimal\decnumber\decSingleGetCoefficient(input_arg1 input_arg2)
 
 **Реализация C:** [decCommon.c:1058 (decFloatGetCoefficient)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1058)
 
-Источник: [decSingle.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L62) · [decCommon.c:1047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1047) · [decSingle.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L52) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1048)
+Источник: [decSingle.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-62) · [Адаптер LMX: number.lm2:4219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4219) · [decCommon.c:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1047) · [decSingle.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=ru#line-52) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4219) · [decCommon.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1048)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8151,7 +8151,7 @@ number\decimal\decnumber\decSingleGetCoefficient(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decSingle` | decFloat, из которого извлекается exponent |
+| `arg1` | `const: @decSingle` | decFloat, из которого извлекается exponent |
 
 **Тип результата LMX:** `int32_t`.
 
@@ -8161,7 +8161,7 @@ extern int32_t decSingleGetExponent ( const decSingle * )
 
 **Нативный результат:** `int32_t`.
 
-**Форма вызова [`decSingleGetExponent`](../number.lm2#L6295):**
+**Форма вызова [`decSingleGetExponent`](../number.lm2#L6399):**
 
 ```lm2
 number\decimal\decnumber\decSingleGetExponent(input_arg1)
@@ -8169,7 +8169,7 @@ number\decimal\decnumber\decSingleGetExponent(input_arg1)
 
 **Реализация C:** [decCommon.c:1078 (decFloatGetExponent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1078)
 
-Источник: [decSingle.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L63) · [decCommon.c:1070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1070) · [decSingle.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L53) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decSingle.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-63) · [Адаптер LMX: number.lm2:6394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6394) · [decCommon.c:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1070) · [decSingle.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=ru#line-53) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6394)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8183,7 +8183,7 @@ number\decimal\decnumber\decSingleGetExponent(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decSingle` | Любой decFloat этого format |
+| `arg1` | `const: @decSingle` | Любой decFloat этого format |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -8193,7 +8193,7 @@ extern uint32_t decSingleRadix ( const decSingle * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decSingleRadix`](../number.lm2#L6305):**
+**Форма вызова [`decSingleRadix`](../number.lm2#L6409):**
 
 ```lm2
 number\decimal\decnumber\decSingleRadix(input_arg1)
@@ -8201,7 +8201,7 @@ number\decimal\decnumber\decSingleRadix(input_arg1)
 
 **Реализация C:** [decCommon.c:1142 (decFloatRadix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1142)
 
-Источник: [decSingle.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L76) · [decSingle.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L77) · [decCommon.c:1140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1140) · [decSingle.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L63) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decSingle.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-76) · [Адаптер LMX: number.lm2:6403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6403) · [decSingle.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-77) · [Адаптер LMX: number.lm2:6403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6403) · [decCommon.c:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1140) · [decSingle.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=ru#line-63) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6403)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8214,7 +8214,7 @@ number\decimal\decnumber\decSingleRadix(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decSingle` | Целевой decFloat, также источник exponent/special value |
-| `arg2` | `const_uint8_t_ptr` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. |
+| `arg2` | `const: @uint8_t` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. |
 | `arg3` | `int32_t` | DECFLOAT_Sign для установки sign bit, иначе 0 |
 
 **Тип результата LMX:** `@decSingle`.
@@ -8225,7 +8225,7 @@ extern decSingle * decSingleSetCoefficient ( decSingle * , const uint8_t * , int
 
 **Нативный результат:** `decSingle *`.
 
-**Форма вызова [`decSingleSetCoefficient`](../number.lm2#L5784):**
+**Форма вызова [`decSingleSetCoefficient`](../number.lm2#L5877):**
 
 ```lm2
 number\decimal\decnumber\decSingleSetCoefficient(input_arg1 input_arg2 input_arg3)
@@ -8233,7 +8233,7 @@ number\decimal\decnumber\decSingleSetCoefficient(input_arg1 input_arg2 input_arg
 
 **Реализация C:** [decCommon.c:1095 (decFloatSetCoefficient)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1095)
 
-Источник: [decSingle.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L64) · [decCommon.c:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1086) · [decSingle.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L54) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1087) · [decCommon.c:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1090)
+Источник: [decSingle.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-64) · [Адаптер LMX: number.lm2:5867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5867) · [decCommon.c:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1086) · [decSingle.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=ru#line-54) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5867) · [decCommon.c:1087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1087) · [decCommon.c:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1090)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8257,7 +8257,7 @@ extern decSingle * decSingleSetExponent ( decSingle * , decContext * , int32_t )
 
 **Нативный результат:** `decSingle *`.
 
-**Форма вызова [`decSingleSetExponent`](../number.lm2#L5860):**
+**Форма вызова [`decSingleSetExponent`](../number.lm2#L5953):**
 
 ```lm2
 number\decimal\decnumber\decSingleSetExponent(input_arg1 input_arg2 input_arg3)
@@ -8265,7 +8265,7 @@ number\decimal\decnumber\decSingleSetExponent(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decCommon.c:1123 (decFloatSetExponent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1123)
 
-Источник: [decSingle.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L65) · [decCommon.c:1115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1115) · [decSingle.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L55) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1116) · [decCommon.c:1117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1117)
+Источник: [decSingle.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-65) · [Адаптер LMX: number.lm2:5944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5944) · [decCommon.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1115) · [decSingle.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=ru#line-55) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5944) · [decCommon.c:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1116) · [decCommon.c:1117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1117)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8277,8 +8277,8 @@ number\decimal\decnumber\decSingleSetExponent(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decSingle` | Отображаемый decFloat |
-| `arg2` | `const_char_ptr` | Tag string, отображаемая вместе с числом |
+| `arg1` | `const: @decSingle` | Отображаемый decFloat |
+| `arg2` | `const: @char` | Tag string, отображаемая вместе с числом |
 
 ```c
 extern void decSingleShow ( const decSingle * , const char * )
@@ -8286,7 +8286,7 @@ extern void decSingleShow ( const decSingle * , const char * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`decSingleShow`](../number.lm2#L4094):**
+**Форма вызова [`decSingleShow`](../number.lm2#L4158):**
 
 ```lm2
 number\decimal\decnumber\decSingleShow(input_arg1 input_arg2)
@@ -8294,7 +8294,7 @@ number\decimal\decnumber\decSingleShow(input_arg1 input_arg2)
 
 **Реализация C:** [decCommon.c:1156 (decFloatShow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1156)
 
-Источник: [decSingle.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L66) · [decCommon.c:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1151) · [decSingle.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L56) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1152)
+Источник: [decSingle.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-66) · [Адаптер LMX: number.lm2:4152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4152) · [decCommon.c:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1151) · [decSingle.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=ru#line-56) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4152) · [decCommon.c:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1152)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8306,7 +8306,7 @@ number\decimal\decnumber\decSingleShow(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decSingle` | Исходный decFloat |
+| `arg1` | `const: @decSingle` | Исходный decFloat |
 | `arg2` | `@int32_t` | Получит unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
 | `arg3` | `@uint8_t` | Место для записи DECPMAX bytes, по одной BCD digit в каждом byte (BCD8 encoding); если df является NaN, первый byte будет zero, а при бесконечном df все bytes будут zero |
 
@@ -8318,7 +8318,7 @@ extern int32_t decSingleToBCD ( const decSingle * , int32_t * , uint8_t * )
 
 **Нативный результат:** `int32_t`.
 
-**Форма вызова [`decSingleToBCD`](../number.lm2#L4140):**
+**Форма вызова [`decSingleToBCD`](../number.lm2#L4204):**
 
 ```lm2
 number\decimal\decnumber\decSingleToBCD(input_arg1 input_arg2 input_arg3)
@@ -8326,7 +8326,7 @@ number\decimal\decnumber\decSingleToBCD(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decCommon.c:1191 (decFloatToBCD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1191)
 
-Источник: [decSingle.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L67) · [decCommon.c:1180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1180) · [decSingle.c:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L57) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1181) · [decCommon.c:1183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1183)
+Источник: [decSingle.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-67) · [Адаптер LMX: number.lm2:4193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4193) · [decCommon.c:1180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1180) · [decSingle.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=ru#line-57) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4193) · [decCommon.c:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1181) · [decCommon.c:1183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1183)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8338,7 +8338,7 @@ number\decimal\decnumber\decSingleToBCD(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decSingle` | Преобразуемое число в format decFloat |
+| `arg1` | `const: @decSingle` | Преобразуемое число в format decFloat |
 | `arg2` | `@char` | String, в которой будет размещён результат |
 
 **Тип результата LMX:** `@char`.
@@ -8349,7 +8349,7 @@ extern char * decSingleToEngString ( const decSingle * , char * )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`decSingleToEngString`](../number.lm2#L4106):**
+**Форма вызова [`decSingleToEngString`](../number.lm2#L4170):**
 
 ```lm2
 number\decimal\decnumber\decSingleToEngString(input_arg1 input_arg2)
@@ -8357,7 +8357,7 @@ number\decimal\decnumber\decSingleToEngString(input_arg1 input_arg2)
 
 **Реализация C:** [decCommon.c:1221 (decFloatToEngString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1221)
 
-Источник: [decSingle.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L68) · [decCommon.c:1212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1212) · [decSingle.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L58) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1213)
+Источник: [decSingle.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-68) · [Адаптер LMX: number.lm2:4163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4163) · [decCommon.c:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1212) · [decSingle.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=ru#line-58) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4163) · [decCommon.c:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1213)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8369,7 +8369,7 @@ number\decimal\decnumber\decSingleToEngString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decSingle` | Исходный decFloat |
+| `arg1` | `const: @decSingle` | Исходный decFloat |
 | `arg2` | `@int32_t` | Получит unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
 | `arg3` | `@uint8_t` | Место для записи DECPMAX nibbles с sign в последнем nibble (0x0c для +, 0x0d для -); у NaN первый nibble равен zero, infinity представляется всеми zero. decDouble и decQuad имеют дополнительный начальный zero nibble, поэтому длины результата равны 4, 9 и 18 bytes. |
 
@@ -8381,7 +8381,7 @@ extern int32_t decSingleToPacked ( const decSingle * , int32_t * , uint8_t * )
 
 **Нативный результат:** `int32_t`.
 
-**Форма вызова [`decSingleToPacked`](../number.lm2#L4150):**
+**Форма вызова [`decSingleToPacked`](../number.lm2#L4214):**
 
 ```lm2
 number\decimal\decnumber\decSingleToPacked(input_arg1 input_arg2 input_arg3)
@@ -8389,7 +8389,7 @@ number\decimal\decnumber\decSingleToPacked(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decCommon.c:1456 (decFloatToPacked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1456)
 
-Источник: [decSingle.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L69) · [decCommon.c:1443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1443) · [decSingle.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L59) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1444) · [decCommon.c:1446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1446)
+Источник: [decSingle.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-69) · [Адаптер LMX: number.lm2:4193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4193) · [decCommon.c:1443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1443) · [decSingle.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=ru#line-59) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4193) · [decCommon.c:1444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1444) · [decCommon.c:1446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1446)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8401,7 +8401,7 @@ number\decimal\decnumber\decSingleToPacked(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decSingle` | Преобразуемое число в format decFloat |
+| `arg1` | `const: @decSingle` | Преобразуемое число в format decFloat |
 | `arg2` | `@char` | String, в которой будет размещён результат |
 
 **Тип результата LMX:** `@char`.
@@ -8412,7 +8412,7 @@ extern char * decSingleToString ( const decSingle * , char * )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`decSingleToString`](../number.lm2#L4112):**
+**Форма вызова [`decSingleToString`](../number.lm2#L4176):**
 
 ```lm2
 number\decimal\decnumber\decSingleToString(input_arg1 input_arg2)
@@ -8420,7 +8420,7 @@ number\decimal\decnumber\decSingleToString(input_arg1 input_arg2)
 
 **Реализация C:** [decCommon.c:1500 (decFloatToString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1500)
 
-Источник: [decSingle.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L70) · [decCommon.c:1491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1491) · [decSingle.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L60) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1492)
+Источник: [decSingle.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-70) · [Адаптер LMX: number.lm2:4163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4163) · [decCommon.c:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1491) · [decSingle.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=ru#line-60) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4163) · [decCommon.c:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1492)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8432,7 +8432,7 @@ number\decimal\decnumber\decSingleToString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decSingle` | Число в format decFloat, получающее результат преобразования |
+| `arg1` | `const: @decSingle` | Число в format decFloat, получающее результат преобразования |
 | `arg2` | `@decDouble` | Число в format decFloatWider, которое будет сужено |
 
 **Тип результата LMX:** `@decDouble`.
@@ -8443,7 +8443,7 @@ extern decDouble * decSingleToWider ( const decSingle * , decDouble * )
 
 **Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decSingleToWider`](../number.lm2#L4124):**
+**Форма вызова [`decSingleToWider`](../number.lm2#L4188):**
 
 ```lm2
 number\decimal\decnumber\decSingleToWider(input_arg1 input_arg2)
@@ -8451,7 +8451,7 @@ number\decimal\decnumber\decSingleToWider(input_arg1 input_arg2)
 
 **Реализация C:** [decCommon.c:1714 (decFloatToWider)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1714)
 
-Источник: [decSingle.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L71) · [decCommon.c:1703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1703) · [decSingle.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L61) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1705)
+Источник: [decSingle.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-71) · [Адаптер LMX: number.lm2:4181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4181) · [decCommon.c:1703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1703) · [decSingle.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=ru#line-61) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4181) · [decCommon.c:1705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1705)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8463,7 +8463,7 @@ number\decimal\decnumber\decSingleToWider(input_arg1 input_arg2)
 
 Без аргументов.
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 extern const char * decSingleVersion ( void )
@@ -8471,7 +8471,7 @@ extern const char * decSingleVersion ( void )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`decSingleVersion`](../number.lm2#L6027):**
+**Форма вызова [`decSingleVersion`](../number.lm2#L6129):**
 
 ```lm2
 number\decimal\decnumber\decSingleVersion()
@@ -8483,7 +8483,7 @@ number\decimal\decnumber\decSingleVersion()
 Сохраним адрес, возвращённый `decSingleVersion`, и проверим его перед обращением к данным.
 
 ```lm2
-const_char_ptr: address number\decimal\decnumber\decSingleVersion()
+const: @char: address number\decimal\decnumber\decSingleVersion()
 int: hasAddress address != 0
 ```
 
@@ -8491,7 +8491,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [decCommon.c:1748 (decFloatVersion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1748)
 
-Источник: [decSingle.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L78)
+Источник: [decSingle.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-78) · [Адаптер LMX: number.lm2:6109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6109)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8513,7 +8513,7 @@ extern decSingle * decSingleZero ( decSingle * )
 
 **Нативный результат:** `decSingle *`.
 
-**Форма вызова [`decSingleZero`](../number.lm2#L6412):**
+**Форма вызова [`decSingleZero`](../number.lm2#L6516):**
 
 ```lm2
 number\decimal\decnumber\decSingleZero(input_arg1)
@@ -8533,7 +8533,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [decCommon.c:1760 (decFloatZero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1760)
 
-Источник: [decSingle.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L72) · [decCommon.c:1755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1755) · [decSingle.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L62) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decSingle.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=ru#line-72) · [Адаптер LMX: number.lm2:6511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6511) · [decCommon.c:1755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1755) · [decSingle.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=ru#line-62) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6511)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8546,7 +8546,7 @@ int: hasAddress address != 0
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decimal128` | Цель преобразования (может быть тем же decimal128) |
-| `arg2` | `@const_decimal128` | Исходный decimal128 |
+| `arg2` | `const: @decimal128` | Исходный decimal128 |
 
 **Тип результата LMX:** `@decimal128`.
 
@@ -8556,7 +8556,7 @@ decimal128 * decimal128Canonical ( decimal128 * , const decimal128 * )
 
 **Нативный результат:** `decimal128 *`.
 
-**Форма вызова [`decimal128Canonical`](../number.lm2#L5902):**
+**Форма вызова [`decimal128Canonical`](../number.lm2#L5998):**
 
 ```lm2
 number\decimal\decnumber\decimal128Canonical(input_arg1 input_arg2)
@@ -8564,7 +8564,7 @@ number\decimal\decnumber\decimal128Canonical(input_arg1 input_arg2)
 
 **Реализация C:** [decimal128.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=ru#line-490)
 
-Источник: [decimal128.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L79) · [decimal128.c:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L486) · [decimal128.c:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L485)
+Источник: [decimal128.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.h&lang=ru#line-79) · [Адаптер LMX: number.lm2:5991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5991) · [decimal128.c:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=ru#line-486) · [decimal128.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=ru#line-485)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8579,7 +8579,7 @@ number\decimal\decnumber\decimal128Canonical(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decimal128` | Объект для записи представления преобразованного числа в формате обмена IEEE decimal. † |
-| `arg2` | `@const_decNumber` | Исходное число, считающееся корректным |
+| `arg2` | `const: @decNumber` | Исходное число, считающееся корректным |
 | `arg3` | `@decContext` | Context, используемый только для сообщения об ошибках |
 
 **Тип результата LMX:** `@decimal128`.
@@ -8590,7 +8590,7 @@ decimal128 * decimal128FromNumber ( decimal128 * , const decNumber * , decContex
 
 **Нативный результат:** `decimal128 *`.
 
-**Форма вызова [`decimal128FromNumber`](../number.lm2#L5890):**
+**Форма вызова [`decimal128FromNumber`](../number.lm2#L5986):**
 
 ```lm2
 number\decimal\decnumber\decimal128FromNumber(input_arg1 input_arg2 input_arg3)
@@ -8598,7 +8598,7 @@ number\decimal\decnumber\decimal128FromNumber(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decimal128.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=ru#line-74)
 
-Источник: [decimal128.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L72) · [decimal128.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L73) · [decimal128.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L74) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decimal128.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L61) · [decimal128.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L62)
+Источник: [decimal128.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.h&lang=ru#line-72) · [Адаптер LMX: number.lm2:5975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5975) · [decimal128.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.h&lang=ru#line-73) · [Адаптер LMX: number.lm2:5975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5975) · [decimal128.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=ru#line-74) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5975) · [decimal128.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=ru#line-61) · [decimal128.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=ru#line-62)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8613,7 +8613,7 @@ number\decimal\decnumber\decimal128FromNumber(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decimal128` | Объект для записи представления преобразованного числа в формате обмена IEEE decimal. † |
-| `arg2` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `arg2` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `arg3` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 
 **Тип результата LMX:** `@decimal128`.
@@ -8624,7 +8624,7 @@ decimal128 * decimal128FromString ( decimal128 * , const char * , decContext * )
 
 **Нативный результат:** `decimal128 *`.
 
-**Форма вызова [`decimal128FromString`](../number.lm2#L5875):**
+**Форма вызова [`decimal128FromString`](../number.lm2#L5970):**
 
 ```lm2
 number\decimal\decnumber\decimal128FromString(input_arg1 input_arg2 input_arg3)
@@ -8632,7 +8632,7 @@ number\decimal\decnumber\decimal128FromString(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decimal128.c:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=ru#line-451)
 
-Источник: [decimal128.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L67) · [decimal128.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L68) · [decimal128.c:451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L451) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decimal128.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.h&lang=ru#line-67) · [Адаптер LMX: number.lm2:5958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5958) · [decimal128.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.h&lang=ru#line-68) · [Адаптер LMX: number.lm2:5958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5958) · [decimal128.c:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=ru#line-451) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:5958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-5958)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8646,7 +8646,7 @@ number\decimal\decnumber\decimal128FromString(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decimal128` | Исходный decimal128 |
+| `arg1` | `const: @decimal128` | Исходный decimal128 |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -8656,7 +8656,7 @@ uint32_t decimal128IsCanonical ( const decimal128 * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decimal128IsCanonical`](../number.lm2#L6316):**
+**Форма вызова [`decimal128IsCanonical`](../number.lm2#L6420):**
 
 ```lm2
 number\decimal\decnumber\decimal128IsCanonical(input_arg1)
@@ -8664,7 +8664,7 @@ number\decimal\decnumber\decimal128IsCanonical(input_arg1)
 
 **Реализация C:** [decimal128.c:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=ru#line-473)
 
-Источник: [decimal128.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L77) · [decimal128.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L78) · [decimal128.c:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L469)
+Источник: [decimal128.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.h&lang=ru#line-77) · [Адаптер LMX: number.lm2:6414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6414) · [decimal128.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.h&lang=ru#line-78) · [Адаптер LMX: number.lm2:6414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6414) · [decimal128.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=ru#line-469)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8676,7 +8676,7 @@ number\decimal\decnumber\decimal128IsCanonical(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decimal128` | Десятичное число для представления завершённой нулём десятичной строкой. † |
+| `arg1` | `const: @decimal128` | Десятичное число для представления завершённой нулём десятичной строкой. † |
 | `arg2` | `@char` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `@char`.
@@ -8687,7 +8687,7 @@ char * decimal128ToEngString ( const decimal128 * , char * )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`decimal128ToEngString`](../number.lm2#L4175):**
+**Форма вызова [`decimal128ToEngString`](../number.lm2#L4239):**
 
 ```lm2
 number\decimal\decnumber\decimal128ToEngString(input_arg1 input_arg2)
@@ -8695,7 +8695,7 @@ number\decimal\decnumber\decimal128ToEngString(input_arg1 input_arg2)
 
 **Реализация C:** [decimal128.c:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=ru#line-269)
 
-Источник: [decimal128.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L70) · [decimal128.c:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L269) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decimal128.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.h&lang=ru#line-70) · [Адаптер LMX: number.lm2:4232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4232) · [decimal128.c:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=ru#line-269) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4232)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8707,7 +8707,7 @@ number\decimal\decnumber\decimal128ToEngString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decimal128` | Исходный decimal128 |
+| `arg1` | `const: @decimal128` | Исходный decimal128 |
 | `arg2` | `@decNumber` | Целевое число с достаточным местом. Ошибка невозможна. |
 
 **Тип результата LMX:** `@decNumber`.
@@ -8718,7 +8718,7 @@ decNumber * decimal128ToNumber ( const decimal128 * , decNumber * )
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decimal128ToNumber`](../number.lm2#L4193):**
+**Форма вызова [`decimal128ToNumber`](../number.lm2#L4257):**
 
 ```lm2
 number\decimal\decnumber\decimal128ToNumber(input_arg1 input_arg2)
@@ -8738,7 +8738,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [decimal128.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=ru#line-189)
 
-Источник: [decimal128.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L75) · [decimal128.c:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L185) · [decimal128.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L186)
+Источник: [decimal128.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.h&lang=ru#line-75) · [Адаптер LMX: number.lm2:4250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4250) · [decimal128.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=ru#line-185) · [decimal128.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=ru#line-186)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8750,7 +8750,7 @@ int: hasAddress address != 0
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decimal128` | Десятичное число для представления завершённой нулём десятичной строкой. † |
+| `arg1` | `const: @decimal128` | Десятичное число для представления завершённой нулём десятичной строкой. † |
 | `arg2` | `@char` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `@char`.
@@ -8761,7 +8761,7 @@ char * decimal128ToString ( const decimal128 * , char * )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`decimal128ToString`](../number.lm2#L4181):**
+**Форма вызова [`decimal128ToString`](../number.lm2#L4245):**
 
 ```lm2
 number\decimal\decnumber\decimal128ToString(input_arg1 input_arg2)
@@ -8769,7 +8769,7 @@ number\decimal\decnumber\decimal128ToString(input_arg1 input_arg2)
 
 **Реализация C:** [decimal128.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=ru#line-276)
 
-Источник: [decimal128.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L69) · [decimal128.c:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L276) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decimal128.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.h&lang=ru#line-69) · [Адаптер LMX: number.lm2:4232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4232) · [decimal128.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=ru#line-276) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4232)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8782,7 +8782,7 @@ number\decimal\decnumber\decimal128ToString(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decimal32` | Цель преобразования (может быть тем же decimal32) |
-| `arg2` | `@const_decimal32` | Исходный decimal32 |
+| `arg2` | `const: @decimal32` | Исходный decimal32 |
 
 **Тип результата LMX:** `@decimal32`.
 
@@ -8792,7 +8792,7 @@ decimal32 * decimal32Canonical ( decimal32 * , const decimal32 * )
 
 **Нативный результат:** `decimal32 *`.
 
-**Форма вызова [`decimal32Canonical`](../number.lm2#L5944):**
+**Форма вызова [`decimal32Canonical`](../number.lm2#L6043):**
 
 ```lm2
 number\decimal\decnumber\decimal32Canonical(input_arg1 input_arg2)
@@ -8812,7 +8812,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [decimal32.c:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=ru#line-417)
 
-Источник: [decimal32.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L79) · [decimal32.c:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L413) · [decimal32.c:412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L412)
+Источник: [decimal32.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.h&lang=ru#line-79) · [Адаптер LMX: number.lm2:6036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6036) · [decimal32.c:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=ru#line-413) · [decimal32.c:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=ru#line-412)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8827,7 +8827,7 @@ int: hasAddress address != 0
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decimal32` | Объект для записи представления преобразованного числа в формате обмена IEEE decimal. † |
-| `arg2` | `@const_decNumber` | Исходное число, считающееся корректным |
+| `arg2` | `const: @decNumber` | Исходное число, считающееся корректным |
 | `arg3` | `@decContext` | Context, используемый только для сообщения об ошибках |
 
 **Тип результата LMX:** `@decimal32`.
@@ -8838,7 +8838,7 @@ decimal32 * decimal32FromNumber ( decimal32 * , const decNumber * , decContext *
 
 **Нативный результат:** `decimal32 *`.
 
-**Форма вызова [`decimal32FromNumber`](../number.lm2#L5932):**
+**Форма вызова [`decimal32FromNumber`](../number.lm2#L6031):**
 
 ```lm2
 number\decimal\decnumber\decimal32FromNumber(input_arg1 input_arg2 input_arg3)
@@ -8846,7 +8846,7 @@ number\decimal\decnumber\decimal32FromNumber(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decimal32.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=ru#line-74)
 
-Источник: [decimal32.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L72) · [decimal32.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L73) · [decimal32.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L74) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decimal32.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L61) · [decimal32.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L62)
+Источник: [decimal32.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.h&lang=ru#line-72) · [Адаптер LMX: number.lm2:6020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6020) · [decimal32.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.h&lang=ru#line-73) · [Адаптер LMX: number.lm2:6020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6020) · [decimal32.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=ru#line-74) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6020) · [decimal32.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=ru#line-61) · [decimal32.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=ru#line-62)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8861,7 +8861,7 @@ number\decimal\decnumber\decimal32FromNumber(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decimal32` | Объект для записи представления преобразованного числа в формате обмена IEEE decimal. † |
-| `arg2` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `arg2` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `arg3` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 
 **Тип результата LMX:** `@decimal32`.
@@ -8872,7 +8872,7 @@ decimal32 * decimal32FromString ( decimal32 * , const char * , decContext * )
 
 **Нативный результат:** `decimal32 *`.
 
-**Форма вызова [`decimal32FromString`](../number.lm2#L5917):**
+**Форма вызова [`decimal32FromString`](../number.lm2#L6015):**
 
 ```lm2
 number\decimal\decnumber\decimal32FromString(input_arg1 input_arg2 input_arg3)
@@ -8880,7 +8880,7 @@ number\decimal\decnumber\decimal32FromString(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decimal32.c:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=ru#line-378)
 
-Источник: [decimal32.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L67) · [decimal32.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L68) · [decimal32.c:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L378) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decimal32.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.h&lang=ru#line-67) · [Адаптер LMX: number.lm2:6003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6003) · [decimal32.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.h&lang=ru#line-68) · [Адаптер LMX: number.lm2:6003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6003) · [decimal32.c:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=ru#line-378) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6003)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8894,7 +8894,7 @@ number\decimal\decnumber\decimal32FromString(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decimal32` | Исходный decimal32 |
+| `arg1` | `const: @decimal32` | Исходный decimal32 |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -8904,7 +8904,7 @@ uint32_t decimal32IsCanonical ( const decimal32 * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decimal32IsCanonical`](../number.lm2#L6327):**
+**Форма вызова [`decimal32IsCanonical`](../number.lm2#L6431):**
 
 ```lm2
 number\decimal\decnumber\decimal32IsCanonical(input_arg1)
@@ -8926,7 +8926,7 @@ if: flag
 
 **Реализация C:** [decimal32.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=ru#line-400)
 
-Источник: [decimal32.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L77) · [decimal32.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L78) · [decimal32.c:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L396)
+Источник: [decimal32.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.h&lang=ru#line-77) · [Адаптер LMX: number.lm2:6425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6425) · [decimal32.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.h&lang=ru#line-78) · [Адаптер LMX: number.lm2:6425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6425) · [decimal32.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=ru#line-396)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8938,7 +8938,7 @@ if: flag
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decimal32` | Десятичное число для представления завершённой нулём десятичной строкой. † |
+| `arg1` | `const: @decimal32` | Десятичное число для представления завершённой нулём десятичной строкой. † |
 | `arg2` | `@char` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `@char`.
@@ -8949,7 +8949,7 @@ char * decimal32ToEngString ( const decimal32 * , char * )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`decimal32ToEngString`](../number.lm2#L4205):**
+**Форма вызова [`decimal32ToEngString`](../number.lm2#L4269):**
 
 ```lm2
 number\decimal\decnumber\decimal32ToEngString(input_arg1 input_arg2)
@@ -8957,7 +8957,7 @@ number\decimal\decnumber\decimal32ToEngString(input_arg1 input_arg2)
 
 **Реализация C:** [decimal32.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=ru#line-240)
 
-Источник: [decimal32.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L70) · [decimal32.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L240) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decimal32.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.h&lang=ru#line-70) · [Адаптер LMX: number.lm2:4262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4262) · [decimal32.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=ru#line-240) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4262)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8969,7 +8969,7 @@ number\decimal\decnumber\decimal32ToEngString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decimal32` | Исходный decimal32 |
+| `arg1` | `const: @decimal32` | Исходный decimal32 |
 | `arg2` | `@decNumber` | Целевое число с достаточным местом. Ошибка невозможна. |
 
 **Тип результата LMX:** `@decNumber`.
@@ -8980,7 +8980,7 @@ decNumber * decimal32ToNumber ( const decimal32 * , decNumber * )
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decimal32ToNumber`](../number.lm2#L4223):**
+**Форма вызова [`decimal32ToNumber`](../number.lm2#L4287):**
 
 ```lm2
 number\decimal\decnumber\decimal32ToNumber(input_arg1 input_arg2)
@@ -9000,7 +9000,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [decimal32.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=ru#line-179)
 
-Источник: [decimal32.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L75) · [decimal32.c:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L175) · [decimal32.c:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L176)
+Источник: [decimal32.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.h&lang=ru#line-75) · [Адаптер LMX: number.lm2:4280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4280) · [decimal32.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=ru#line-175) · [decimal32.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=ru#line-176)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -9012,7 +9012,7 @@ int: hasAddress address != 0
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decimal32` | Десятичное число для представления завершённой нулём десятичной строкой. † |
+| `arg1` | `const: @decimal32` | Десятичное число для представления завершённой нулём десятичной строкой. † |
 | `arg2` | `@char` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `@char`.
@@ -9023,7 +9023,7 @@ char * decimal32ToString ( const decimal32 * , char * )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`decimal32ToString`](../number.lm2#L4211):**
+**Форма вызова [`decimal32ToString`](../number.lm2#L4275):**
 
 ```lm2
 number\decimal\decnumber\decimal32ToString(input_arg1 input_arg2)
@@ -9031,7 +9031,7 @@ number\decimal\decnumber\decimal32ToString(input_arg1 input_arg2)
 
 **Реализация C:** [decimal32.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=ru#line-247)
 
-Источник: [decimal32.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L69) · [decimal32.c:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L247) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decimal32.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.h&lang=ru#line-69) · [Адаптер LMX: number.lm2:4262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4262) · [decimal32.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=ru#line-247) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4262)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -9044,7 +9044,7 @@ number\decimal\decnumber\decimal32ToString(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decimal64` | Цель преобразования (может быть тем же decimal64) |
-| `arg2` | `@const_decimal64` | Исходный decimal64 |
+| `arg2` | `const: @decimal64` | Исходный decimal64 |
 
 **Тип результата LMX:** `@decimal64`.
 
@@ -9054,7 +9054,7 @@ decimal64 * decimal64Canonical ( decimal64 * , const decimal64 * )
 
 **Нативный результат:** `decimal64 *`.
 
-**Форма вызова [`decimal64Canonical`](../number.lm2#L5986):**
+**Форма вызова [`decimal64Canonical`](../number.lm2#L6088):**
 
 ```lm2
 number\decimal\decnumber\decimal64Canonical(input_arg1 input_arg2)
@@ -9062,7 +9062,7 @@ number\decimal\decnumber\decimal64Canonical(input_arg1 input_arg2)
 
 **Реализация C:** [decimal64.c:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=ru#line-479)
 
-Источник: [decimal64.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L81) · [decimal64.c:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L475) · [decimal64.c:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L474)
+Источник: [decimal64.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.h&lang=ru#line-81) · [Адаптер LMX: number.lm2:6081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6081) · [decimal64.c:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=ru#line-475) · [decimal64.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=ru#line-474)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -9077,7 +9077,7 @@ number\decimal\decnumber\decimal64Canonical(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decimal64` | Объект для записи представления преобразованного числа в формате обмена IEEE decimal. † |
-| `arg2` | `@const_decNumber` | Исходное число, считающееся корректным |
+| `arg2` | `const: @decNumber` | Исходное число, считающееся корректным |
 | `arg3` | `@decContext` | Context, используемый только для сообщения об ошибках |
 
 **Тип результата LMX:** `@decimal64`.
@@ -9088,7 +9088,7 @@ decimal64 * decimal64FromNumber ( decimal64 * , const decNumber * , decContext *
 
 **Нативный результат:** `decimal64 *`.
 
-**Форма вызова [`decimal64FromNumber`](../number.lm2#L5974):**
+**Форма вызова [`decimal64FromNumber`](../number.lm2#L6076):**
 
 ```lm2
 number\decimal\decnumber\decimal64FromNumber(input_arg1 input_arg2 input_arg3)
@@ -9096,7 +9096,7 @@ number\decimal\decnumber\decimal64FromNumber(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decimal64.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=ru#line-80)
 
-Источник: [decimal64.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L74) · [decimal64.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L75) · [decimal64.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L80) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decimal64.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L67) · [decimal64.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L68)
+Источник: [decimal64.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.h&lang=ru#line-74) · [Адаптер LMX: number.lm2:6065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6065) · [decimal64.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.h&lang=ru#line-75) · [Адаптер LMX: number.lm2:6065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6065) · [decimal64.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=ru#line-80) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6065) · [decimal64.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=ru#line-67) · [decimal64.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=ru#line-68)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -9111,7 +9111,7 @@ number\decimal\decnumber\decimal64FromNumber(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@decimal64` | Объект для записи представления преобразованного числа в формате обмена IEEE decimal. † |
-| `arg2` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `arg2` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `arg3` | `@decContext` | Арифметический контекст с округлением и ограничениями формата, получающий флаги состояний операции. † |
 
 **Тип результата LMX:** `@decimal64`.
@@ -9122,7 +9122,7 @@ decimal64 * decimal64FromString ( decimal64 * , const char * , decContext * )
 
 **Нативный результат:** `decimal64 *`.
 
-**Форма вызова [`decimal64FromString`](../number.lm2#L5959):**
+**Форма вызова [`decimal64FromString`](../number.lm2#L6060):**
 
 ```lm2
 number\decimal\decnumber\decimal64FromString(input_arg1 input_arg2 input_arg3)
@@ -9130,7 +9130,7 @@ number\decimal\decnumber\decimal64FromString(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [decimal64.c:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=ru#line-439)
 
-Источник: [decimal64.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L69) · [decimal64.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L70) · [decimal64.c:439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L439) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decimal64.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.h&lang=ru#line-69) · [Адаптер LMX: number.lm2:6048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6048) · [decimal64.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.h&lang=ru#line-70) · [Адаптер LMX: number.lm2:6048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6048) · [decimal64.c:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=ru#line-439) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:6048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6048)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -9144,7 +9144,7 @@ number\decimal\decnumber\decimal64FromString(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decimal64` | Исходный decimal64 |
+| `arg1` | `const: @decimal64` | Исходный decimal64 |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -9154,7 +9154,7 @@ uint32_t decimal64IsCanonical ( const decimal64 * )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decimal64IsCanonical`](../number.lm2#L6338):**
+**Форма вызова [`decimal64IsCanonical`](../number.lm2#L6442):**
 
 ```lm2
 number\decimal\decnumber\decimal64IsCanonical(input_arg1)
@@ -9162,7 +9162,7 @@ number\decimal\decnumber\decimal64IsCanonical(input_arg1)
 
 **Реализация C:** [decimal64.c:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=ru#line-462)
 
-Источник: [decimal64.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L79) · [decimal64.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L80) · [decimal64.c:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L458)
+Источник: [decimal64.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.h&lang=ru#line-79) · [Адаптер LMX: number.lm2:6436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6436) · [decimal64.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.h&lang=ru#line-80) · [Адаптер LMX: number.lm2:6436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-6436) · [decimal64.c:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=ru#line-458)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -9174,7 +9174,7 @@ number\decimal\decnumber\decimal64IsCanonical(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decimal64` | Десятичное число для представления завершённой нулём десятичной строкой. † |
+| `arg1` | `const: @decimal64` | Десятичное число для представления завершённой нулём десятичной строкой. † |
 | `arg2` | `@char` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `@char`.
@@ -9185,7 +9185,7 @@ char * decimal64ToEngString ( const decimal64 * , char * )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`decimal64ToEngString`](../number.lm2#L4235):**
+**Форма вызова [`decimal64ToEngString`](../number.lm2#L4299):**
 
 ```lm2
 number\decimal\decnumber\decimal64ToEngString(input_arg1 input_arg2)
@@ -9193,7 +9193,7 @@ number\decimal\decnumber\decimal64ToEngString(input_arg1 input_arg2)
 
 **Реализация C:** [decimal64.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=ru#line-285)
 
-Источник: [decimal64.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L72) · [decimal64.c:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L285) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decimal64.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.h&lang=ru#line-72) · [Адаптер LMX: number.lm2:4292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4292) · [decimal64.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=ru#line-285) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4292)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -9205,7 +9205,7 @@ number\decimal\decnumber\decimal64ToEngString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decimal64` | Исходный decimal64 |
+| `arg1` | `const: @decimal64` | Исходный decimal64 |
 | `arg2` | `@decNumber` | Целевое число с достаточным местом. Ошибка невозможна. |
 
 **Тип результата LMX:** `@decNumber`.
@@ -9216,7 +9216,7 @@ decNumber * decimal64ToNumber ( const decimal64 * , decNumber * )
 
 **Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decimal64ToNumber`](../number.lm2#L4253):**
+**Форма вызова [`decimal64ToNumber`](../number.lm2#L4317):**
 
 ```lm2
 number\decimal\decnumber\decimal64ToNumber(input_arg1 input_arg2)
@@ -9236,7 +9236,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [decimal64.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=ru#line-206)
 
-Источник: [decimal64.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L77) · [decimal64.c:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L202) · [decimal64.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L203)
+Источник: [decimal64.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.h&lang=ru#line-77) · [Адаптер LMX: number.lm2:4310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4310) · [decimal64.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=ru#line-202) · [decimal64.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=ru#line-203)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -9248,7 +9248,7 @@ int: hasAddress address != 0
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_decimal64` | Десятичное число для представления завершённой нулём десятичной строкой. † |
+| `arg1` | `const: @decimal64` | Десятичное число для представления завершённой нулём десятичной строкой. † |
 | `arg2` | `@char` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `@char`.
@@ -9259,7 +9259,7 @@ char * decimal64ToString ( const decimal64 * , char * )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`decimal64ToString`](../number.lm2#L4241):**
+**Форма вызова [`decimal64ToString`](../number.lm2#L4305):**
 
 ```lm2
 number\decimal\decnumber\decimal64ToString(input_arg1 input_arg2)
@@ -9267,6 +9267,6 @@ number\decimal\decnumber\decimal64ToString(input_arg1 input_arg2)
 
 **Реализация C:** [decimal64.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=ru#line-292)
 
-Источник: [decimal64.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L71) · [decimal64.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L292) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Источник: [decimal64.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.h&lang=ru#line-71) · [Адаптер LMX: number.lm2:4292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4292) · [decimal64.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=ru#line-292) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=ru#line-1) · [Адаптер LMX: number.lm2:4292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-4292)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Экспоненциальная запись](https://ru.wikipedia.org/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Википедия: Десятичное число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%94%D0%B5%D1%81%D1%8F%D1%82%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D1%87%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Исходники автора: decnumber](https://speleotrove.com/decimal/decnumber.html)

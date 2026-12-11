@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/media_pl_mpeg.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [video](../bindings/video.lm2#L3154).
+Адаптеры: [video](../bindings/video.lm2#L3135).
 
 Версия: `c871f2be022ece7ef4f64230b4fb8e1fb9eb6023`.
 Записей: **149**; кандидатов вызова: **88**; scalar prototypes: **0**.

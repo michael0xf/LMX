@@ -5,10 +5,10 @@ tensor:
     mint:
         const_char_ptr:
             filename_to_ref_mt_model:
-                const_char_ptr: filename
+                const: @char: filename
                 return: @mt_model
                 # Arguments:
-                #   filename (const char *)
+                #   filename (const char *): Filesystem path of the file or directory accessed by the operation.
                 # Usage and sources: help/tensors_mint.md#method-capi_a93e2069b73af6a2
                 mt_model_load:
                     return: c.mt_model_load(filename)
@@ -19,8 +19,8 @@ tensor:
                 int: ndim
                 return: @mt_tensor
                 # Arguments:
-                #   shape (int *)
-                #   ndim (int)
+                #   shape (int *): Array of tensor dimension lengths in storage order.
+                #   ndim (int): Number of tensor dimensions listed in shape.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -31,8 +31,8 @@ tensor:
                 mt_tensor_alloc:
                     return: c.mt_tensor_alloc(shape ndim)
                 # Arguments:
-                #   shape (int *)
-                #   ndim (int)
+                #   shape (int *): Array of tensor dimension lengths in storage order.
+                #   ndim (int): Number of tensor dimensions listed in shape.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -50,9 +50,9 @@ tensor:
                 float: value
                 return: @mt_tensor
                 # Arguments:
-                #   shape (int *)
-                #   ndim (int)
-                #   value (float)
+                #   shape (int *): Array of tensor dimension lengths in storage order.
+                #   ndim (int): Number of tensor dimensions listed in shape.
+                #   value (float): Scalar used to initialize every tensor element.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -70,9 +70,9 @@ tensor:
                 @float: values
                 return: @mt_tensor
                 # Arguments:
-                #   shape (int *)
-                #   ndim (int)
-                #   values (float *)
+                #   shape (int *): Array of tensor dimension lengths in storage order.
+                #   ndim (int): Number of tensor dimensions listed in shape.
+                #   values (float *): Input array whose values initialize the tensor storage.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -86,11 +86,11 @@ tensor:
         mixed_ref_mt_model_const_char_ptr:
             model_name_to_ref_mt_tensor:
                 @mt_model: model
-                const_char_ptr: name
+                const: @char: name
                 return: @mt_tensor
                 # Arguments:
-                #   model (mt_model *)
-                #   name (const char *)
+                #   model (mt_model *): Loaded model containing the layer graph, tensor storage, and named input/output mappings.
+                #   name (const char *): Model output name selecting the result tensor to retrieve.
                 # Usage and sources: help/tensors_mint.md#method-capi_8f68a748d7ba8213
                 mt_model_get_output:
                     return: c.mt_model_get_output(model name)
@@ -98,12 +98,12 @@ tensor:
         mixed_ref_mt_model_const_char_ptr_ref_mt_tensor:
             model_name_t_to_void:
                 @mt_model: model
-                const_char_ptr: name
+                const: @char: name
                 @mt_tensor: t
                 # Arguments:
-                #   model (mt_model *)
-                #   name (const char *)
-                #   t (mt_tensor *)
+                #   model (mt_model *): Loaded model containing the layer graph, tensor storage, and named input/output mappings.
+                #   name (const char *): Model input name selecting which input tensor is assigned.
+                #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
                 # Usage and sources: help/tensors_mint.md#method-capi_12add7468f0c2c38
                 mt_model_set_input:
                     c.mt_model_set_input(model name t)
@@ -114,9 +114,10 @@ tensor:
                 mt_model_run_callbak_callback: callbak
                 @: data
                 # Arguments:
-                #   model (mt_model *)
-                #   callbak (void ( * ) ( int layer_index , int layer_count , void * data ))
-                #   data (void *)
+                #   model (mt_model *): Loaded model containing the layer graph, tensor storage, and named input/output mappings.
+                #   callbak (void ( * ) ( int layer_index , int layer_count , void * data )): Progress callback receiving the
+                #   current layer index, total layer count, and application data.
+                #   data (void *): Application data forwarded to the layer-progress callback.
                 # Usage and sources: help/tensors_mint.md#method-capi_40288704a13c54d4
                 mt_model_run:
                     c.mt_model_run(model callbak data)
@@ -126,8 +127,8 @@ tensor:
                 @mt_tensor: t
                 float: alpha
                 # Arguments:
-                #   t (mt_tensor *)
-                #   alpha (float)
+                #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   alpha (float): Slope multiplying negative input values.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -146,10 +147,11 @@ tensor:
                 int: mode
                 return: @mt_tensor
                 # Arguments:
-                #   input (mt_tensor *)
-                #   x_scale (float)
-                #   y_scale (float)
-                #   mode (int)
+                #   input (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   x_scale (float): Scale factor for the image width.
+                #   y_scale (float): Scale factor for the image height.
+                #   mode (int): Interpolation selector: 1 selects bilinear interpolation; 0 is reserved for the currently
+                #   unimplemented nearest mode.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -166,8 +168,8 @@ tensor:
                 int: axis
                 return: @mt_tensor
                 # Arguments:
-                #   input (mt_tensor *)
-                #   axis (int)
+                #   input (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   axis (int): Tensor dimension along which the concatenation, reduction, normalization, or split operates.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -182,8 +184,8 @@ tensor:
                 @mt_tensor: t
                 int: axis
                 # Arguments:
-                #   t (mt_tensor *)
-                #   axis (int)
+                #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   axis (int): Position at which a new length-one dimension is inserted.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -203,11 +205,11 @@ tensor:
                 float: k
                 return: @mt_tensor
                 # Arguments:
-                #   t (mt_tensor *)
-                #   size (int)
-                #   alpha (float)
-                #   beta (float)
-                #   k (float)
+                #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   size (int): Number of neighboring channels included in local response normalization.
+                #   alpha (float): Multiplier of the neighboring squared-value sum in the normalization denominator.
+                #   beta (float): Exponent applied to the normalization denominator.
+                #   k (float): Constant offset added to the normalization denominator before exponentiation.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -225,9 +227,9 @@ tensor:
                 int: keep_dims
                 return: @mt_tensor
                 # Arguments:
-                #   input (mt_tensor *)
-                #   axis (int)
-                #   keep_dims (int)
+                #   input (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   axis (int): Tensor dimension along which the concatenation, reduction, normalization, or split operates.
+                #   keep_dims (int): Keep the reduced dimension with length one instead of removing it.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -238,9 +240,9 @@ tensor:
                 mt_max:
                     return: c.mt_max(input axis keep_dims)
                 # Arguments:
-                #   input (mt_tensor *)
-                #   axis (int)
-                #   keep_dims (int)
+                #   input (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   axis (int): Tensor dimension along which the concatenation, reduction, normalization, or split operates.
+                #   keep_dims (int): Keep the reduced dimension with length one instead of removing it.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -251,9 +253,9 @@ tensor:
                 mt_mean:
                     return: c.mt_mean(input axis keep_dims)
                 # Arguments:
-                #   input (mt_tensor *)
-                #   axis (int)
-                #   keep_dims (int)
+                #   input (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   axis (int): Tensor dimension along which the concatenation, reduction, normalization, or split operates.
+                #   keep_dims (int): Keep the reduced dimension with length one instead of removing it.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -264,9 +266,9 @@ tensor:
                 mt_min:
                     return: c.mt_min(input axis keep_dims)
                 # Arguments:
-                #   input (mt_tensor *)
-                #   axis (int)
-                #   keep_dims (int)
+                #   input (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   axis (int): Tensor dimension along which the concatenation, reduction, normalization, or split operates.
+                #   keep_dims (int): Keep the reduced dimension with length one instead of removing it.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -283,9 +285,9 @@ tensor:
                 int: target_width
                 return: @mt_tensor
                 # Arguments:
-                #   t (mt_tensor *)
-                #   target_height (int)
-                #   target_width (int)
+                #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   target_height (int): Requested image height in pixels.
+                #   target_width (int): Requested image width in pixels.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -302,9 +304,9 @@ tensor:
                 int: out_w
                 return: @mt_tensor
                 # Arguments:
-                #   x (mt_tensor *)
-                #   out_h (int)
-                #   out_w (int)
+                #   x (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   out_h (int): Desired output height in spatial elements.
+                #   out_w (int): Desired output width in spatial elements.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -324,10 +326,10 @@ tensor:
                 @int: pad
                 return: @mt_tensor
                 # Arguments:
-                #   x (mt_tensor *)
-                #   kernel_size (int)
-                #   stride (int)
-                #   pad (int *)
+                #   x (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   kernel_size (int): Side length of the square averaging window.
+                #   stride (int): Spatial step between neighboring pooling or convolution windows.
+                #   pad (int *): Spatial padding extents applied around the input before pooling or convolution.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -369,11 +371,12 @@ tensor:
                 int: keep_dims
                 return: @mt_tensor
                 # Arguments:
-                #   t (mt_tensor *)
-                #   axis (int)
-                #   reduce_op (mt_reduce_func)
-                #   init_val (float)
-                #   keep_dims (int)
+                #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   axis (int): Tensor dimension along which the concatenation, reduction, normalization, or split operates.
+                #   reduce_op (mt_reduce_func): Binary scalar function combining the running accumulator with the next tensor
+                #   value.
+                #   init_val (float): Initial scalar accumulator for each reduction.
+                #   keep_dims (int): Keep the reduced dimension with length one instead of removing it.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -392,11 +395,11 @@ tensor:
                 int: n_split
                 @@mt_tensor: out
                 # Arguments:
-                #   t (mt_tensor *)
-                #   axis (int)
-                #   splits (int *)
-                #   n_split (int)
-                #   out (mt_tensor * *)
+                #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   axis (int): Tensor dimension along which the concatenation, reduction, normalization, or split operates.
+                #   splits (int *): Length of each output part along the split axis.
+                #   n_split (int): Number of entries in `splits`.
+                #   out (mt_tensor * *): Tensor object describing stored values and their dimensions.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -413,9 +416,9 @@ tensor:
                 @float: mu
                 @float: std
                 # Arguments:
-                #   t (mt_tensor *)
-                #   mu (float *)
-                #   std (float *)
+                #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   mu (float *): Three per-channel RGB means subtracted from image values.
+                #   std (float *): Three per-channel RGB standard deviations used as divisors.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -432,8 +435,8 @@ tensor:
                 @int: dims
                 return: @mt_tensor
                 # Arguments:
-                #   t (mt_tensor *)
-                #   dims (int *)
+                #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   dims (int *): Array mapping each new dimension to its original dimension index.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -450,9 +453,9 @@ tensor:
                 @int: new_shape
                 int: new_ndim
                 # Arguments:
-                #   t (mt_tensor *)
-                #   new_shape (int *)
-                #   new_ndim (int)
+                #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   new_shape (int *): New dimension lengths describing the same tensor elements.
+                #   new_ndim (int): Number of dimensions in new_shape.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -493,12 +496,12 @@ tensor:
                 int: num_axes
                 return: @mt_tensor
                 # Arguments:
-                #   t (mt_tensor *)
-                #   starts (int *)
-                #   ends (int *)
-                #   axes (int *)
-                #   steps (int *)
-                #   num_axes (int)
+                #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   starts (int *): Starting indices of slices along the selected axes.
+                #   ends (int *): Exclusive ending indices of slices along the selected axes.
+                #   axes (int *): Tensor dimensions to slice.
+                #   steps (int *): Index increments for the corresponding slices.
+                #   num_axes (int): Number of entries in `axes`.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -517,10 +520,10 @@ tensor:
                 float: epsilon
                 return: @mt_tensor
                 # Arguments:
-                #   t (mt_tensor *)
-                #   scale (mt_tensor *)
-                #   b (mt_tensor *)
-                #   epsilon (float)
+                #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   scale (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   b (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   epsilon (float): Small value added to variance before the normalization square root.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -542,13 +545,13 @@ tensor:
                 int: group
                 return: @mt_tensor
                 # Arguments:
-                #   x (mt_tensor *)
-                #   w (mt_tensor *)
-                #   b (mt_tensor *)
-                #   stride (int)
-                #   pads (int *)
-                #   dilations (int *)
-                #   group (int)
+                #   x (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   w (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   b (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   stride (int): Spatial step between neighboring pooling or convolution windows.
+                #   pads (int *): Spatial padding extents applied around the input before pooling or convolution.
+                #   dilations (int *): Kernel sampling dilation factors along the two spatial dimensions.
+                #   group (int): Number of independent input/output channel groups in grouped convolution.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -566,9 +569,9 @@ tensor:
                 int: axis
                 return: @mt_tensor
                 # Arguments:
-                #   inputs (mt_tensor * *)
-                #   num_inputs (int)
-                #   axis (int)
+                #   inputs (mt_tensor * *): Tensor object describing stored values and their dimensions.
+                #   num_inputs (int): Number of entries in `inputs`.
+                #   axis (int): Tensor dimension along which the concatenation, reduction, normalization, or split operates.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -602,9 +605,9 @@ tensor:
         mt_layer_kind_arguments:
             kind_to_const_char_ptr:
                 mt_layer_kind: kind
-                return: const_char_ptr
+                return: const: @char
                 # Arguments:
-                #   kind (mt_layer_kind)
+                #   kind (mt_layer_kind): Layer-operation enum translated to its readable name.
                 # Usage and sources: help/tensors_mint.md#method-capi_6d1b16293d2ef2f6
                 mt_layer_kind_to_string:
                     return: c.mt_layer_kind_to_string(kind)
@@ -664,7 +667,7 @@ tensor:
                 @char: filename
                 return: @mt_tensor
                 # Arguments:
-                #   filename (char *)
+                #   filename (char *): Filesystem path of the file or directory accessed by the operation.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -680,7 +683,8 @@ tensor:
             l_to_void:
                 @mt_layer: l
                 # Arguments:
-                #   l (mt_layer *)
+                #   l (mt_layer *): Layer record whose operation kind, connectivity, tensor indices, and operation parameters are
+                #   inspected.
                 # Usage and sources: help/tensors_mint.md#method-capi_ec3cfd4dd518c4ef
                 mt_layer_debug_info:
                     c.mt_layer_debug_info(l)
@@ -689,7 +693,7 @@ tensor:
             model_to_void:
                 @mt_model: model
                 # Arguments:
-                #   model (mt_model *)
+                #   model (mt_model *): Loaded model containing the layer graph, tensor storage, and named input/output mappings.
                 # Usage and sources: help/tensors_mint.md#method-capi_84fa6a45c30c06f6
                 mt_model_free:
                     c.mt_model_free(model)
@@ -699,7 +703,7 @@ tensor:
                 @mt_tensor: a
                 return: @mt_tensor
                 # Arguments:
-                #   a (mt_tensor *)
+                #   a (mt_tensor *): Tensor object describing stored values and their dimensions.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -715,8 +719,8 @@ tensor:
                 @mt_tensor: b
                 return: @mt_tensor
                 # Arguments:
-                #   a (mt_tensor *)
-                #   b (mt_tensor *)
+                #   a (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   b (mt_tensor *): Tensor object describing stored values and their dimensions.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -727,8 +731,8 @@ tensor:
                 mt_add:
                     return: c.mt_add(a b)
                 # Arguments:
-                #   a (mt_tensor *)
-                #   b (mt_tensor *)
+                #   a (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   b (mt_tensor *): Tensor object describing stored values and their dimensions.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -739,8 +743,8 @@ tensor:
                 mt_div:
                     return: c.mt_div(a b)
                 # Arguments:
-                #   a (mt_tensor *)
-                #   b (mt_tensor *)
+                #   a (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   b (mt_tensor *): Tensor object describing stored values and their dimensions.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -751,8 +755,8 @@ tensor:
                 mt_matmul:
                     return: c.mt_matmul(a b)
                 # Arguments:
-                #   a (mt_tensor *)
-                #   b (mt_tensor *)
+                #   a (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   b (mt_tensor *): Tensor object describing stored values and their dimensions.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -763,8 +767,8 @@ tensor:
                 mt_mul:
                     return: c.mt_mul(a b)
                 # Arguments:
-                #   a (mt_tensor *)
-                #   b (mt_tensor *)
+                #   a (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   b (mt_tensor *): Tensor object describing stored values and their dimensions.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -779,7 +783,7 @@ tensor:
                 @mt_tensor: t
                 return: @mt_tensor
                 # Arguments:
-                #   t (mt_tensor *)
+                #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -794,7 +798,7 @@ tensor:
                 @mt_tensor: t
                 return: int
                 # Arguments:
-                #   t (mt_tensor *)
+                #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -808,7 +812,7 @@ tensor:
             t_to_void:
                 @mt_tensor: t
                 # Arguments:
-                #   t (mt_tensor *)
+                #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -819,7 +823,7 @@ tensor:
                 mt_relu_inplace:
                     c.mt_relu_inplace(t)
                 # Arguments:
-                #   t (mt_tensor *)
+                #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -830,7 +834,7 @@ tensor:
                 mt_sigmoid_inplace:
                     c.mt_sigmoid_inplace(t)
                 # Arguments:
-                #   t (mt_tensor *)
+                #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -841,7 +845,7 @@ tensor:
                 mt_tensor_debug_info:
                     c.mt_tensor_debug_info(t)
                 # Arguments:
-                #   t (mt_tensor *)
+                #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -852,7 +856,7 @@ tensor:
                 mt_tensor_free:
                     c.mt_tensor_free(t)
                 # Arguments:
-                #   t (mt_tensor *)
+                #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -863,7 +867,7 @@ tensor:
                 mt_tensor_print:
                     c.mt_tensor_print(t)
                 # Arguments:
-                #   t (mt_tensor *)
+                #   t (mt_tensor *): Tensor object describing stored values and their dimensions.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -878,7 +882,7 @@ tensor:
                 @mt_tensor: x
                 return: @mt_tensor
                 # Arguments:
-                #   x (mt_tensor *)
+                #   x (mt_tensor *): Tensor object describing stored values and their dimensions.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -895,9 +899,9 @@ tensor:
                 @mt_tensor: b
                 return: @mt_tensor
                 # Arguments:
-                #   x (mt_tensor *)
-                #   w (mt_tensor *)
-                #   b (mt_tensor *)
+                #   x (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   w (mt_tensor *): Tensor object describing stored values and their dimensions.
+                #   b (mt_tensor *): Tensor object describing stored values and their dimensions.
                 # Native build: Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the
                 # retained default mt_float=float profile.
                 # Native build: Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use
@@ -1021,8 +1025,8 @@ tensor:
             []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         mixed_const_float_ptr_const_float_ptr_ref_float_int_int_int_native_bool_native_bool:
             a_b_c_m_n_k_ta_tb_to_void:
-                const_float_ptr: a
-                const_float_ptr: b
+                const: @float: a
+                const: @float: b
                 @float: c
                 int: m
                 int: n
@@ -1030,14 +1034,14 @@ tensor:
                 native_bool: ta
                 native_bool: tb
                 # Arguments:
-                #   a (const float *)
-                #   b (const float *)
-                #   c (float *)
-                #   m (int)
-                #   n (int)
-                #   k (int)
-                #   ta (bool)
-                #   tb (bool)
+                #   a (const float *): Left matrix operand of C = op(A) × op(B).
+                #   b (const float *): Right matrix operand of C = op(A) × op(B).
+                #   c (float *): Destination matrix for the product.
+                #   m (int): Number of rows of the output matrix.
+                #   n (int): Number of columns of the output matrix.
+                #   k (int): Shared inner dimension of the matrix product.
+                #   ta (bool): Treat the left matrix operand as transposed.
+                #   tb (bool): Treat the right matrix operand as transposed.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1049,11 +1053,11 @@ tensor:
         mixed_int_const_int_ptr:
             ndim_dim_to_ut_shape:
                 int: ndim
-                const_int_ptr: dim
+                const: @int: dim
                 return: ut_shape
                 # Arguments:
-                #   ndim (int)
-                #   dim (const int *)
+                #   ndim (int): Number of entries in `dim`.
+                #   dim (const int *): Array of tensor dimension lengths.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1065,15 +1069,15 @@ tensor:
         mixed_int_const_int_ptr_const_float_ptr_ut_dev:
             ndim_dim_data_dev_to_ref_ut_tensor:
                 int: ndim
-                const_int_ptr: dim
-                const_float_ptr: data
+                const: @int: dim
+                const: @float: data
                 ut_dev: dev
                 return: @ut_tensor
                 # Arguments:
-                #   ndim (int)
-                #   dim (const int *)
-                #   data (const float *)
-                #   dev (ut_dev)
+                #   ndim (int): Number of entries in `dim`.
+                #   dim (const int *): Array of tensor dimension lengths.
+                #   data (const float *): Float values copied into the newly created tensor.
+                #   dev (ut_dev): Execution/storage device: CPU or Metal GPU.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1085,13 +1089,13 @@ tensor:
         mixed_int_const_int_ptr_ut_dev:
             ndim_dim_dev_to_ref_ut_tensor:
                 int: ndim
-                const_int_ptr: dim
+                const: @int: dim
                 ut_dev: dev
                 return: @ut_tensor
                 # Arguments:
-                #   ndim (int)
-                #   dim (const int *)
-                #   dev (ut_dev)
+                #   ndim (int): Number of entries in `dim`.
+                #   dim (const int *): Array of tensor dimension lengths.
+                #   dev (ut_dev): Execution/storage device: CPU or Metal GPU.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1112,14 +1116,14 @@ tensor:
                 ut_dev: dev
                 return: ut_conv2d
                 # Arguments:
-                #   in_c (int)
-                #   out_c (int)
-                #   kh (int)
-                #   kw (int)
-                #   stride (int)
-                #   pad (int)
-                #   bias (bool)
-                #   dev (ut_dev)
+                #   in_c (int): Number of channels accepted by the convolution.
+                #   out_c (int): Number of learned filters and output channels.
+                #   kh (int): Convolution or pooling kernel height in spatial elements.
+                #   kw (int): Convolution or pooling kernel width in spatial elements.
+                #   stride (int): Spatial step between adjacent windows.
+                #   pad (int): Symmetric zero-padding width on each spatial side.
+                #   bias (bool): Whether to allocate an additive bias parameter.
+                #   dev (ut_dev): Execution/storage device: CPU or Metal GPU.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1139,13 +1143,13 @@ tensor:
                 ut_dev: dev
                 return: ut_dwconv2d
                 # Arguments:
-                #   c (int)
-                #   kh (int)
-                #   kw (int)
-                #   stride (int)
-                #   pad (int)
-                #   bias (bool)
-                #   dev (ut_dev)
+                #   c (int): Number of channels processed independently by the layer.
+                #   kh (int): Convolution or pooling kernel height in spatial elements.
+                #   kw (int): Convolution or pooling kernel width in spatial elements.
+                #   stride (int): Spatial step between adjacent windows.
+                #   pad (int): Symmetric zero-padding width on each spatial side.
+                #   bias (bool): Whether to allocate an additive bias parameter.
+                #   dev (ut_dev): Execution/storage device: CPU or Metal GPU.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1164,13 +1168,13 @@ tensor:
                 ut_dev: dev
                 return: ut_conv1d
                 # Arguments:
-                #   in_c (int)
-                #   out_c (int)
-                #   kw (int)
-                #   stride (int)
-                #   pad (int)
-                #   bias (bool)
-                #   dev (ut_dev)
+                #   in_c (int): Number of channels accepted by the convolution.
+                #   out_c (int): Number of learned filters and output channels.
+                #   kw (int): Convolution or pooling kernel width in spatial elements.
+                #   stride (int): Spatial step between adjacent windows.
+                #   pad (int): Symmetric zero-padding width on each spatial side.
+                #   bias (bool): Whether to allocate an additive bias parameter.
+                #   dev (ut_dev): Execution/storage device: CPU or Metal GPU.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1187,10 +1191,10 @@ tensor:
                 ut_dev: dev
                 return: ut_linear
                 # Arguments:
-                #   in (int)
-                #   out (int)
-                #   bias (bool)
-                #   dev (ut_dev)
+                #   in (int): Number of input features per item or time step.
+                #   out (int): Number of output features of the affine layer.
+                #   bias (bool): Whether to allocate an additive bias parameter.
+                #   dev (ut_dev): Execution/storage device: CPU or Metal GPU.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1206,9 +1210,9 @@ tensor:
                 ut_dev: dev
                 return: ut_lstm
                 # Arguments:
-                #   in (int)
-                #   hidden (int)
-                #   dev (ut_dev)
+                #   in (int): Number of input features per item or time step.
+                #   hidden (int): Number of hidden and cell-state components in each LSTM step.
+                #   dev (ut_dev): Execution/storage device: CPU or Metal GPU.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1230,11 +1234,11 @@ tensor:
                 ut_dev: dev
                 return: @ut_tensor
                 # Arguments:
-                #   ndim (int)
-                #   dim (int *)
-                #   mean (float)
-                #   stddev (float)
-                #   dev (ut_dev)
+                #   ndim (int): Number of entries in `dim`.
+                #   dim (int *): Array of tensor dimension lengths.
+                #   mean (float): Mean of the normal distribution used to initialize tensor values.
+                #   stddev (float): Standard deviation of the normal initialization distribution.
+                #   dev (ut_dev): Execution/storage device: CPU or Metal GPU.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1249,8 +1253,8 @@ tensor:
                 ut_dev: dev
                 return: ut_batchnorm2d
                 # Arguments:
-                #   c (int)
-                #   dev (ut_dev)
+                #   c (int): Number of channels processed independently by the layer.
+                #   dev (ut_dev): Execution/storage device: CPU or Metal GPU.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1264,8 +1268,8 @@ tensor:
                 ut_dev: dev
                 return: ut_layernorm
                 # Arguments:
-                #   d (int)
-                #   dev (ut_dev)
+                #   d (int): Length of the last dimension normalized independently in each row.
+                #   dev (ut_dev): Execution/storage device: CPU or Metal GPU.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1277,14 +1281,14 @@ tensor:
         mixed_ref_float_const_float_ptr_const_float_ptr_int:
             out_a_b_n_to_void:
                 @float: out
-                const_float_ptr: a
-                const_float_ptr: b
+                const: @float: a
+                const: @float: b
                 int: n
                 # Arguments:
-                #   out (float *)
-                #   a (const float *)
-                #   b (const float *)
-                #   n (int)
+                #   out (float *): Storage for the result produced by the operation.
+                #   a (const float *): First or sole input float array for the elementwise operation.
+                #   b (const float *): Second input float array; subtraction and division use a minus b and a divided by b.
+                #   n (int): Number of float elements to process.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1293,10 +1297,10 @@ tensor:
                 ew_add:
                     c.ew_add(out a b n)
                 # Arguments:
-                #   out (float *)
-                #   a (const float *)
-                #   b (const float *)
-                #   n (int)
+                #   out (float *): Storage for the result produced by the operation.
+                #   a (const float *): First or sole input float array for the elementwise operation.
+                #   b (const float *): Second input float array; subtraction and division use a minus b and a divided by b.
+                #   n (int): Number of float elements to process.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1305,10 +1309,10 @@ tensor:
                 ew_div:
                     c.ew_div(out a b n)
                 # Arguments:
-                #   out (float *)
-                #   a (const float *)
-                #   b (const float *)
-                #   n (int)
+                #   out (float *): Storage for the result produced by the operation.
+                #   a (const float *): First or sole input float array for the elementwise operation.
+                #   b (const float *): Second input float array; subtraction and division use a minus b and a divided by b.
+                #   n (int): Number of float elements to process.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1317,10 +1321,10 @@ tensor:
                 ew_mul:
                     c.ew_mul(out a b n)
                 # Arguments:
-                #   out (float *)
-                #   a (const float *)
-                #   b (const float *)
-                #   n (int)
+                #   out (float *): Storage for the result produced by the operation.
+                #   a (const float *): First or sole input float array for the elementwise operation.
+                #   b (const float *): Second input float array; subtraction and division use a minus b and a divided by b.
+                #   n (int): Number of float elements to process.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1332,12 +1336,12 @@ tensor:
         mixed_ref_float_const_float_ptr_int:
             out_a_n_to_void:
                 @float: out
-                const_float_ptr: a
+                const: @float: a
                 int: n
                 # Arguments:
-                #   out (float *)
-                #   a (const float *)
-                #   n (int)
+                #   out (float *): Destination array receiving the elementwise transformed values.
+                #   a (const float *): First or sole input float array for the elementwise operation.
+                #   n (int): Number of float elements to process.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1346,9 +1350,9 @@ tensor:
                 ew_exp:
                     c.ew_exp(out a n)
                 # Arguments:
-                #   out (float *)
-                #   a (const float *)
-                #   n (int)
+                #   out (float *): Destination array receiving the elementwise transformed values.
+                #   a (const float *): First or sole input float array for the elementwise operation.
+                #   n (int): Number of float elements to process.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1357,9 +1361,9 @@ tensor:
                 ew_hardsigmoid:
                     c.ew_hardsigmoid(out a n)
                 # Arguments:
-                #   out (float *)
-                #   a (const float *)
-                #   n (int)
+                #   out (float *): Destination array receiving the elementwise transformed values.
+                #   a (const float *): First or sole input float array for the elementwise operation.
+                #   n (int): Number of float elements to process.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1368,9 +1372,9 @@ tensor:
                 ew_hardswish:
                     c.ew_hardswish(out a n)
                 # Arguments:
-                #   out (float *)
-                #   a (const float *)
-                #   n (int)
+                #   out (float *): Destination array receiving the elementwise transformed values.
+                #   a (const float *): First or sole input float array for the elementwise operation.
+                #   n (int): Number of float elements to process.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1379,9 +1383,9 @@ tensor:
                 ew_neg:
                     c.ew_neg(out a n)
                 # Arguments:
-                #   out (float *)
-                #   a (const float *)
-                #   n (int)
+                #   out (float *): Destination array receiving the elementwise transformed values.
+                #   a (const float *): First or sole input float array for the elementwise operation.
+                #   n (int): Number of float elements to process.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1390,9 +1394,9 @@ tensor:
                 ew_relu:
                     c.ew_relu(out a n)
                 # Arguments:
-                #   out (float *)
-                #   a (const float *)
-                #   n (int)
+                #   out (float *): Destination array receiving the elementwise transformed values.
+                #   a (const float *): First or sole input float array for the elementwise operation.
+                #   n (int): Number of float elements to process.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1401,9 +1405,9 @@ tensor:
                 ew_relu6:
                     c.ew_relu6(out a n)
                 # Arguments:
-                #   out (float *)
-                #   a (const float *)
-                #   n (int)
+                #   out (float *): Destination array receiving the elementwise transformed values.
+                #   a (const float *): First or sole input float array for the elementwise operation.
+                #   n (int): Number of float elements to process.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1412,9 +1416,9 @@ tensor:
                 ew_sigmoid:
                     c.ew_sigmoid(out a n)
                 # Arguments:
-                #   out (float *)
-                #   a (const float *)
-                #   n (int)
+                #   out (float *): Destination array receiving the elementwise transformed values.
+                #   a (const float *): First or sole input float array for the elementwise operation.
+                #   n (int): Number of float elements to process.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1431,10 +1435,10 @@ tensor:
                 float: mom
                 return: ut_sgd
                 # Arguments:
-                #   params (ut_tensor * *)
-                #   n (int)
-                #   lr (float)
-                #   mom (float)
+                #   params (ut_tensor * *): Tensor object describing an array of values and its dimensions.
+                #   n (int): Number of parameter tensors attached to the optimizer.
+                #   lr (float): Step size multiplying the optimizer's parameter updates.
+                #   mom (float): Momentum coefficient blending the previous update with the current gradient.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1454,13 +1458,13 @@ tensor:
                 float: wd
                 return: ut_adam
                 # Arguments:
-                #   params (ut_tensor * *)
-                #   n (int)
-                #   lr (float)
-                #   beta1 (float)
-                #   beta2 (float)
-                #   eps (float)
-                #   wd (float)
+                #   params (ut_tensor * *): Tensor object describing an array of values and its dimensions.
+                #   n (int): Number of parameter tensors attached to the optimizer.
+                #   lr (float): Step size multiplying the optimizer's parameter updates.
+                #   beta1 (float): Exponential averaging coefficient for the gradient first moment.
+                #   beta2 (float): Exponential averaging coefficient for the squared-gradient second moment.
+                #   eps (float): Stabilizing value added in the adaptive update denominator.
+                #   wd (float): Decoupled weight-decay coefficient used by the AdamW update.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1474,8 +1478,9 @@ tensor:
                 @ut_adam: o
                 float: clip
                 # Arguments:
-                #   o (ut_adam *)
-                #   clip (float)
+                #   o (ut_adam *): Adam optimizer with parameters, gradient accumulators, first/second moments, learning settings,
+                #   and step count.
+                #   clip (float): Absolute per-element gradient limit applied before the parameter update.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1493,11 +1498,13 @@ tensor:
                 @ut_tensor: db
                 return: @ut_tensor
                 # Arguments:
-                #   l (ut_batchnorm2d *)
-                #   cache (ut_batchnorm2d_cache *)
-                #   grad_out (ut_tensor *)
-                #   dW (ut_tensor *)
-                #   db (ut_tensor *)
+                #   l (ut_batchnorm2d *): Channel normalization parameters with gain, bias, running mean/variance, epsilon, and
+                #   momentum.
+                #   cache (ut_batchnorm2d_cache *): Normalized channel values and reciprocal standard deviations retained for
+                #   backpropagation.
+                #   grad_out (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   dW (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   db (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1514,10 +1521,13 @@ tensor:
                 @ut_batchnorm2d_cache: cache
                 return: @ut_tensor
                 # Arguments:
-                #   l (ut_batchnorm2d *)
+                #   l (ut_batchnorm2d *): Channel normalization parameters with gain, bias, running mean/variance, epsilon, and
+                #   momentum.
                 #   x (ut_tensor *): [N,C,H,W] — normalises each channel over N,H,W. training=true uses batch
-                #   training (bool)
-                #   cache (ut_batchnorm2d_cache *)
+                #   training (bool): Use current batch statistics and update running statistics when true; otherwise use stored
+                #   running statistics.
+                #   cache (ut_batchnorm2d_cache *): Normalized channel values and reciprocal standard deviations retained for
+                #   backpropagation.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1537,11 +1547,12 @@ tensor:
                 @ut_tensor: db
                 return: @ut_tensor
                 # Arguments:
-                #   l (ut_conv1d *)
-                #   cache (ut_conv1d_cache *)
-                #   grad_out (ut_tensor *)
-                #   dW (ut_tensor *)
-                #   db (ut_tensor *)
+                #   l (ut_conv1d *): One-dimensional convolution layer with kernel weights, bias, channel counts, stride, and
+                #   padding.
+                #   cache (ut_conv1d_cache *): Retained input and column-expanded input used by convolution backpropagation.
+                #   grad_out (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   dW (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   db (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1557,9 +1568,10 @@ tensor:
                 @ut_conv1d_cache: cache
                 return: @ut_tensor
                 # Arguments:
-                #   l (ut_conv1d *)
+                #   l (ut_conv1d *): One-dimensional convolution layer with kernel weights, bias, channel counts, stride, and
+                #   padding.
                 #   x (ut_tensor *): [N, C, L] — treat as [N, C, 1, L] for conv2d im2col
-                #   cache (ut_conv1d_cache *)
+                #   cache (ut_conv1d_cache *): Retained input and column-expanded input used by convolution backpropagation.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1577,11 +1589,12 @@ tensor:
                 @ut_tensor: db
                 return: @ut_tensor
                 # Arguments:
-                #   l (ut_conv2d *)
-                #   cache (ut_conv2d_cache *)
-                #   grad_out (ut_tensor *)
-                #   dW (ut_tensor *)
-                #   db (ut_tensor *)
+                #   l (ut_conv2d *): Two-dimensional convolution layer with kernel weights, bias, spatial sizes, stride, and
+                #   padding.
+                #   cache (ut_conv2d_cache *): Retained input and column-expanded input used by convolution backpropagation.
+                #   grad_out (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   dW (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   db (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1597,9 +1610,10 @@ tensor:
                 @ut_conv2d_cache: cache
                 return: @ut_tensor
                 # Arguments:
-                #   l (ut_conv2d *)
+                #   l (ut_conv2d *): Two-dimensional convolution layer with kernel weights, bias, spatial sizes, stride, and
+                #   padding.
                 #   x (ut_tensor *): [N, in_c, H, W]
-                #   cache (ut_conv2d_cache *)
+                #   cache (ut_conv2d_cache *): Retained input and column-expanded input used by convolution backpropagation.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1617,11 +1631,11 @@ tensor:
                 @ut_tensor: db
                 return: @ut_tensor
                 # Arguments:
-                #   l (ut_dwconv2d *)
-                #   cache (ut_dwconv2d_cache *)
-                #   grad_out (ut_tensor *)
-                #   dW (ut_tensor *)
-                #   db (ut_tensor *)
+                #   l (ut_dwconv2d *): Depthwise convolution layer with a separate spatial filter and bias per channel.
+                #   cache (ut_dwconv2d_cache *): Retained forward input used for depthwise-convolution gradients.
+                #   grad_out (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   dW (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   db (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1637,9 +1651,9 @@ tensor:
                 @ut_dwconv2d_cache: cache
                 return: @ut_tensor
                 # Arguments:
-                #   l (ut_dwconv2d *)
+                #   l (ut_dwconv2d *): Depthwise convolution layer with a separate spatial filter and bias per channel.
                 #   x (ut_tensor *): [N,C,H,W] -> [N,C,Ho,Wo], each channel convolved with its own kh x kw
-                #   cache (ut_dwconv2d_cache *)
+                #   cache (ut_dwconv2d_cache *): Retained forward input used for depthwise-convolution gradients.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1659,11 +1673,13 @@ tensor:
                 @ut_tensor: db
                 return: @ut_tensor
                 # Arguments:
-                #   l (ut_layernorm *)
-                #   cache (ut_layernorm_cache *)
-                #   grad_out (ut_tensor *)
-                #   dW (ut_tensor *)
-                #   db (ut_tensor *)
+                #   l (ut_layernorm *): Layer normalization parameters: gain, bias, normalized dimension length, and stabilizing
+                #   epsilon.
+                #   cache (ut_layernorm_cache *): Normalized values, means, and reciprocal standard deviations retained for
+                #   backpropagation.
+                #   grad_out (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   dW (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   db (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1679,9 +1695,11 @@ tensor:
                 @ut_layernorm_cache: cache
                 return: @ut_tensor
                 # Arguments:
-                #   l (ut_layernorm *)
+                #   l (ut_layernorm *): Layer normalization parameters: gain, bias, normalized dimension length, and stabilizing
+                #   epsilon.
                 #   x (ut_tensor *): [..., d] — normalises the last dimension
-                #   cache (ut_layernorm_cache *)
+                #   cache (ut_layernorm_cache *): Normalized values, means, and reciprocal standard deviations retained for
+                #   backpropagation.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1696,7 +1714,7 @@ tensor:
                 @ut_tensor: x
                 return: @ut_tensor
                 # Arguments:
-                #   l (ut_linear *)
+                #   l (ut_linear *): Affine layer containing input/output dimensions, weights, and optional bias.
                 #   x (ut_tensor *): [B,in], W:[in,out] → out:[B,out]
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
@@ -1716,11 +1734,11 @@ tensor:
                 @ut_tensor: db
                 return: @ut_tensor
                 # Arguments:
-                #   l (ut_linear *)
-                #   x (ut_tensor *)
-                #   grad_out (ut_tensor *)
-                #   dW (ut_tensor *)
-                #   db (ut_tensor *)
+                #   l (ut_linear *): Affine layer containing input/output dimensions, weights, and optional bias.
+                #   x (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   grad_out (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   dW (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   db (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1742,16 +1760,17 @@ tensor:
                 @@ut_tensor: dh_prev
                 @@ut_tensor: dc_prev
                 # Arguments:
-                #   l (ut_lstm *)
-                #   c (ut_lstm_cache *)
+                #   l (ut_lstm *): LSTM parameters containing input/recurrent gate weights, gate biases, and input/hidden
+                #   dimensions.
+                #   c (ut_lstm_cache *): Per-step saved input, prior hidden/cell states, gate activations, and new cell state.
                 #   dh (ut_tensor *): gradient w.r.t. this step's h (recurrent + any direct consumer).
                 #   dc (ut_tensor *): gradient w.r.t. this step's c flowing in from the next step (pass a
-                #   dW_ih (ut_tensor *)
-                #   dW_hh (ut_tensor *)
-                #   db (ut_tensor *)
-                #   dx (ut_tensor * *)
-                #   dh_prev (ut_tensor * *)
-                #   dc_prev (ut_tensor * *)
+                #   dW_ih (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   dW_hh (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   db (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   dx (ut_tensor * *): Tensor object describing an array of values and its dimensions.
+                #   dh_prev (ut_tensor * *): Tensor object describing an array of values and its dimensions.
+                #   dc_prev (ut_tensor * *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1772,12 +1791,13 @@ tensor:
                 @ut_tensor: db
                 return: @ut_tensor
                 # Arguments:
-                #   l (ut_lstm *)
-                #   cache (ut_lstm_seq_cache *)
+                #   l (ut_lstm *): LSTM parameters containing input/recurrent gate weights, gate biases, and input/hidden
+                #   dimensions.
+                #   cache (ut_lstm_seq_cache *): Array of per-step LSTM caches and its time-step count.
                 #   grad_h_seq (ut_tensor *): [T,B,hidden], the external gradient contribution to h at each
-                #   dW_ih (ut_tensor *)
-                #   dW_hh (ut_tensor *)
-                #   db (ut_tensor *)
+                #   dW_ih (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   dW_hh (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   db (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1798,12 +1818,13 @@ tensor:
                 @ut_lstm_cache: cache
                 return: @ut_tensor
                 # Arguments:
-                #   l (ut_lstm *)
+                #   l (ut_lstm *): LSTM parameters containing input/recurrent gate weights, gate biases, and input/hidden
+                #   dimensions.
                 #   x (ut_tensor *): [B,in], h_prev/c_prev:[B,hidden] -> returns h:[B,hidden], writes new cell
-                #   h_prev (ut_tensor *)
-                #   c_prev (ut_tensor *)
-                #   c_out (ut_tensor * *)
-                #   cache (ut_lstm_cache *)
+                #   h_prev (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   c_prev (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   c_out (ut_tensor * *): Tensor object describing an array of values and its dimensions.
+                #   cache (ut_lstm_cache *): Per-step saved input, prior hidden/cell states, gate activations, and new cell state.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1825,13 +1846,14 @@ tensor:
                 @@ut_tensor: c_n
                 return: @ut_tensor
                 # Arguments:
-                #   l (ut_lstm *)
+                #   l (ut_lstm *): LSTM parameters containing input/recurrent gate weights, gate biases, and input/hidden
+                #   dimensions.
                 #   x_seq (ut_tensor *): [T,B,in]. h0/c0: [B,hidden], or NULL for a zero initial state.
-                #   h0 (ut_tensor *)
-                #   c0 (ut_tensor *)
-                #   cache (ut_lstm_seq_cache *)
-                #   h_n (ut_tensor * *)
-                #   c_n (ut_tensor * *)
+                #   h0 (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   c0 (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   cache (ut_lstm_seq_cache *): Array of per-step LSTM caches and its time-step count.
+                #   h_n (ut_tensor * *): Tensor object describing an array of values and its dimensions.
+                #   c_n (ut_tensor * *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1849,8 +1871,9 @@ tensor:
                 @ut_tensor: grad_out
                 return: @ut_tensor
                 # Arguments:
-                #   cache (ut_maxpool2d_cache *)
-                #   grad_out (ut_tensor *)
+                #   cache (ut_maxpool2d_cache *): Selected maximum indices and original input dimensions used to route backward
+                #   gradients.
+                #   grad_out (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1864,8 +1887,9 @@ tensor:
                 @ut_sgd: o
                 float: clip
                 # Arguments:
-                #   o (ut_sgd *)
-                #   clip (float)
+                #   o (ut_sgd *): SGD optimizer with parameters, gradient accumulators, optional momentum buffers, and learning
+                #   rate.
+                #   clip (float): Absolute per-element gradient limit applied before the parameter update.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1877,13 +1901,14 @@ tensor:
         mixed_ref_ut_tensor_const_char_ptr_ew_unary_fn_callback:
             a_kern_fn:
                 @ut_tensor: a
-                const_char_ptr: kern
+                const: @char: kern
                 ew_unary_fn_callback: fn
                 return: @ut_tensor
                 # Arguments:
-                #   a (ut_tensor *)
-                #   kern (const char *)
-                #   fn (void ( * ) ( float * , const float * , int ))
+                #   a (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   kern (const char *): Metal compute-kernel name used for the GPU elementwise implementation.
+                #   fn (void ( * ) ( float * , const float * , int )): CPU fallback function receiving output, input array(s), and
+                #   element count.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1895,13 +1920,13 @@ tensor:
         mixed_ref_ut_tensor_const_int_ptr_ref_ut_tensor:
             logits_labels_grad_in_to_float:
                 @ut_tensor: logits
-                const_int_ptr: labels
+                const: @int: labels
                 @ut_tensor: grad_in
                 return: float
                 # Arguments:
-                #   logits (ut_tensor *)
-                #   labels (const int *)
-                #   grad_in (ut_tensor *)
+                #   logits (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   labels (const int *): Integer target-class index for each item in the batch.
+                #   grad_in (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1916,8 +1941,8 @@ tensor:
                 float: s
                 return: @ut_tensor
                 # Arguments:
-                #   a (ut_tensor *)
-                #   s (float)
+                #   a (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   s (float): Scalar multiplier applied to every tensor element.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1932,8 +1957,8 @@ tensor:
                 int: dim
                 return: @ut_tensor
                 # Arguments:
-                #   t (ut_tensor *)
-                #   dim (int)
+                #   t (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   dim (int): Tensor dimension over which values are normalized by softmax.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1946,12 +1971,12 @@ tensor:
             t_ndim_dim:
                 @ut_tensor: t
                 int: ndim
-                const_int_ptr: dim
+                const: @int: dim
                 return: @ut_tensor
                 # Arguments:
-                #   t (ut_tensor *)
-                #   ndim (int)
-                #   dim (const int *)
+                #   t (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   ndim (int): Number of entries in `dim`.
+                #   dim (const int *): Array of tensor dimension lengths.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1963,11 +1988,11 @@ tensor:
             t_ndim_dims_to_void:
                 @ut_tensor: t
                 int: ndim
-                const_int_ptr: dims
+                const: @int: dims
                 # Arguments:
-                #   t (ut_tensor *)
-                #   ndim (int)
-                #   dims (const int *)
+                #   t (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   ndim (int): Number of entries in `dims`.
+                #   dims (const int *): New dimension lengths preserving the number of tensor elements.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -1983,9 +2008,9 @@ tensor:
                 int: W
                 return: @ut_tensor
                 # Arguments:
-                #   grad_out (ut_tensor *)
-                #   H (int)
-                #   W (int)
+                #   grad_out (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   H (int): Input image height in spatial elements.
+                #   W (int): Input image width in spatial elements.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2000,9 +2025,9 @@ tensor:
                 int: dim1
                 return: @ut_tensor
                 # Arguments:
-                #   t (ut_tensor *)
-                #   dim0 (int)
-                #   dim1 (int)
+                #   t (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   dim0 (int): One of the two tensor dimensions exchanged by the transpose.
+                #   dim1 (int): One of the two tensor dimensions exchanged by the transpose.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2021,10 +2046,10 @@ tensor:
                 return: @ut_tensor
                 # Arguments:
                 #   x (ut_tensor *): [N,C,H,W] -> [N,C,Ho,Wo], mean over each kh x kw window per channel
-                #   kh (int)
-                #   kw (int)
-                #   stride (int)
-                #   pad (int)
+                #   kh (int): Convolution or pooling kernel height in spatial elements.
+                #   kw (int): Convolution or pooling kernel width in spatial elements.
+                #   stride (int): Spatial step between adjacent windows.
+                #   pad (int): Symmetric zero-padding width on each spatial side.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2034,11 +2059,11 @@ tensor:
                 ut_avgpool2d:
                     return: c.ut_avgpool2d(x kh kw stride pad)
                 # Arguments:
-                #   x (ut_tensor *)
-                #   kh (int)
-                #   kw (int)
-                #   stride (int)
-                #   pad (int)
+                #   x (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   kh (int): Convolution or pooling kernel height in spatial elements.
+                #   kw (int): Convolution or pooling kernel width in spatial elements.
+                #   stride (int): Spatial step between adjacent windows.
+                #   pad (int): Symmetric zero-padding width on each spatial side.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2060,15 +2085,15 @@ tensor:
                 int: pad
                 return: @ut_tensor
                 # Arguments:
-                #   col (ut_tensor *)
-                #   N (int)
-                #   C (int)
-                #   H (int)
-                #   W (int)
-                #   kh (int)
-                #   kw (int)
-                #   stride (int)
-                #   pad (int)
+                #   col (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   N (int): Batch item count.
+                #   C (int): Number of input channels.
+                #   H (int): Input image height in spatial elements.
+                #   W (int): Input image width in spatial elements.
+                #   kh (int): Convolution or pooling kernel height in spatial elements.
+                #   kw (int): Convolution or pooling kernel width in spatial elements.
+                #   stride (int): Spatial step between adjacent windows.
+                #   pad (int): Symmetric zero-padding width on each spatial side.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2089,15 +2114,15 @@ tensor:
                 int: pad
                 return: @ut_tensor
                 # Arguments:
-                #   grad_out (ut_tensor *)
-                #   N (int)
-                #   C (int)
-                #   H (int)
-                #   W (int)
-                #   kh (int)
-                #   kw (int)
-                #   stride (int)
-                #   pad (int)
+                #   grad_out (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   N (int): Batch item count.
+                #   C (int): Number of input channels.
+                #   H (int): Input image height in spatial elements.
+                #   W (int): Input image width in spatial elements.
+                #   kh (int): Convolution or pooling kernel height in spatial elements.
+                #   kw (int): Convolution or pooling kernel width in spatial elements.
+                #   stride (int): Spatial step between adjacent windows.
+                #   pad (int): Symmetric zero-padding width on each spatial side.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2117,11 +2142,12 @@ tensor:
                 return: @ut_tensor
                 # Arguments:
                 #   x (ut_tensor *): [N,C,H,W] -> [N,C,Ho,Wo], max over each kh x kw window per channel
-                #   kh (int)
-                #   kw (int)
-                #   stride (int)
-                #   pad (int)
-                #   cache (ut_maxpool2d_cache *)
+                #   kh (int): Convolution or pooling kernel height in spatial elements.
+                #   kw (int): Convolution or pooling kernel width in spatial elements.
+                #   stride (int): Spatial step between adjacent windows.
+                #   pad (int): Symmetric zero-padding width on each spatial side.
+                #   cache (ut_maxpool2d_cache *): Selected maximum indices and original input dimensions used to route backward
+                #   gradients.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2134,14 +2160,15 @@ tensor:
             a_b_kern_fn:
                 @ut_tensor: a
                 @ut_tensor: b
-                const_char_ptr: kern
+                const: @char: kern
                 ew_binary_fn_callback: fn
                 return: @ut_tensor
                 # Arguments:
-                #   a (ut_tensor *)
-                #   b (ut_tensor *)
-                #   kern (const char *)
-                #   fn (void ( * ) ( float * , const float * , const float * , int ))
+                #   a (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   b (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   kern (const char *): Metal compute-kernel name used for the GPU elementwise implementation.
+                #   fn (void ( * ) ( float * , const float * , const float * , int )): CPU fallback function receiving output,
+                #   input array(s), and element count.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2158,10 +2185,10 @@ tensor:
                 native_bool: tb
                 return: @ut_tensor
                 # Arguments:
-                #   a (ut_tensor *)
-                #   b (ut_tensor *)
-                #   ta (bool)
-                #   tb (bool)
+                #   a (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   b (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   ta (bool): Treat the left matrix operand as transposed.
+                #   tb (bool): Treat the right matrix operand as transposed.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2175,8 +2202,8 @@ tensor:
                 @ut_tensor: t
                 ut_dev: dev
                 # Arguments:
-                #   t (ut_tensor *)
-                #   dev (ut_dev)
+                #   t (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   dev (ut_dev): Execution/storage device: CPU or Metal GPU.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2188,11 +2215,11 @@ tensor:
         mixed_ut_shape_const_int_ptr:
             s_idx_to_int:
                 ut_shape: s
-                const_int_ptr: idx
+                const: @int: idx
                 return: int
                 # Arguments:
-                #   s (ut_shape)
-                #   idx (const int *)
+                #   s (ut_shape): Shape and strides used to convert multidimensional coordinates to a flat index.
+                #   idx (const int *): Coordinate index for each tensor dimension.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2214,7 +2241,8 @@ tensor:
             o_to_void:
                 @ut_adam: o
                 # Arguments:
-                #   o (ut_adam *)
+                #   o (ut_adam *): Adam optimizer with parameters, gradient accumulators, first/second moments, learning settings,
+                #   and step count.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2227,7 +2255,8 @@ tensor:
             l_to_void:
                 @ut_batchnorm2d: l
                 # Arguments:
-                #   l (ut_batchnorm2d *)
+                #   l (ut_batchnorm2d *): Channel normalization parameters with gain, bias, running mean/variance, epsilon, and
+                #   momentum.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2240,7 +2269,8 @@ tensor:
             c_to_void:
                 @ut_batchnorm2d_cache: c
                 # Arguments:
-                #   c (ut_batchnorm2d_cache *)
+                #   c (ut_batchnorm2d_cache *): Normalized channel values and reciprocal standard deviations retained for
+                #   backpropagation.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2253,7 +2283,8 @@ tensor:
             l_to_void:
                 @ut_conv1d: l
                 # Arguments:
-                #   l (ut_conv1d *)
+                #   l (ut_conv1d *): One-dimensional convolution layer with kernel weights, bias, channel counts, stride, and
+                #   padding.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2266,7 +2297,7 @@ tensor:
             c_to_void:
                 @ut_conv1d_cache: c
                 # Arguments:
-                #   c (ut_conv1d_cache *)
+                #   c (ut_conv1d_cache *): Retained input and column-expanded input used by convolution backpropagation.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2279,7 +2310,8 @@ tensor:
             l_to_void:
                 @ut_conv2d: l
                 # Arguments:
-                #   l (ut_conv2d *)
+                #   l (ut_conv2d *): Two-dimensional convolution layer with kernel weights, bias, spatial sizes, stride, and
+                #   padding.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2292,7 +2324,7 @@ tensor:
             c_to_void:
                 @ut_conv2d_cache: c
                 # Arguments:
-                #   c (ut_conv2d_cache *)
+                #   c (ut_conv2d_cache *): Retained input and column-expanded input used by convolution backpropagation.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2305,7 +2337,7 @@ tensor:
             l_to_void:
                 @ut_dwconv2d: l
                 # Arguments:
-                #   l (ut_dwconv2d *)
+                #   l (ut_dwconv2d *): Depthwise convolution layer with a separate spatial filter and bias per channel.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2318,7 +2350,7 @@ tensor:
             c_to_void:
                 @ut_dwconv2d_cache: c
                 # Arguments:
-                #   c (ut_dwconv2d_cache *)
+                #   c (ut_dwconv2d_cache *): Retained forward input used for depthwise-convolution gradients.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2331,7 +2363,8 @@ tensor:
             l_to_void:
                 @ut_layernorm: l
                 # Arguments:
-                #   l (ut_layernorm *)
+                #   l (ut_layernorm *): Layer normalization parameters: gain, bias, normalized dimension length, and stabilizing
+                #   epsilon.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2344,7 +2377,8 @@ tensor:
             c_to_void:
                 @ut_layernorm_cache: c
                 # Arguments:
-                #   c (ut_layernorm_cache *)
+                #   c (ut_layernorm_cache *): Normalized values, means, and reciprocal standard deviations retained for
+                #   backpropagation.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2357,7 +2391,7 @@ tensor:
             l_to_void:
                 @ut_linear: l
                 # Arguments:
-                #   l (ut_linear *)
+                #   l (ut_linear *): Affine layer containing input/output dimensions, weights, and optional bias.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2370,7 +2404,8 @@ tensor:
             l_to_void:
                 @ut_lstm: l
                 # Arguments:
-                #   l (ut_lstm *)
+                #   l (ut_lstm *): LSTM parameters containing input/recurrent gate weights, gate biases, and input/hidden
+                #   dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2383,7 +2418,7 @@ tensor:
             c_to_void:
                 @ut_lstm_cache: c
                 # Arguments:
-                #   c (ut_lstm_cache *)
+                #   c (ut_lstm_cache *): Per-step saved input, prior hidden/cell states, gate activations, and new cell state.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2396,7 +2431,7 @@ tensor:
             c_to_void:
                 @ut_lstm_seq_cache: c
                 # Arguments:
-                #   c (ut_lstm_seq_cache *)
+                #   c (ut_lstm_seq_cache *): Array of per-step LSTM caches and its time-step count.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2409,7 +2444,8 @@ tensor:
             c_to_void:
                 @ut_maxpool2d_cache: c
                 # Arguments:
-                #   c (ut_maxpool2d_cache *)
+                #   c (ut_maxpool2d_cache *): Selected maximum indices and original input dimensions used to route backward
+                #   gradients.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2422,7 +2458,8 @@ tensor:
             o_to_void:
                 @ut_sgd: o
                 # Arguments:
-                #   o (ut_sgd *)
+                #   o (ut_sgd *): SGD optimizer with parameters, gradient accumulators, optional momentum buffers, and learning
+                #   rate.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2431,7 +2468,8 @@ tensor:
                 ut_sgd_free:
                     c.ut_sgd_free(o)
                 # Arguments:
-                #   o (ut_sgd *)
+                #   o (ut_sgd *): SGD optimizer with parameters, gradient accumulators, optional momentum buffers, and learning
+                #   rate.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2445,7 +2483,7 @@ tensor:
                 @ut_tensor: a
                 return: @ut_tensor
                 # Arguments:
-                #   a (ut_tensor *)
+                #   a (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2454,7 +2492,7 @@ tensor:
                 ut_exp:
                     return: c.ut_exp(a)
                 # Arguments:
-                #   a (ut_tensor *)
+                #   a (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2463,7 +2501,7 @@ tensor:
                 ut_hardsigmoid:
                     return: c.ut_hardsigmoid(a)
                 # Arguments:
-                #   a (ut_tensor *)
+                #   a (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2472,7 +2510,7 @@ tensor:
                 ut_hardswish:
                     return: c.ut_hardswish(a)
                 # Arguments:
-                #   a (ut_tensor *)
+                #   a (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2481,7 +2519,7 @@ tensor:
                 ut_neg:
                     return: c.ut_neg(a)
                 # Arguments:
-                #   a (ut_tensor *)
+                #   a (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2490,7 +2528,7 @@ tensor:
                 ut_relu:
                     return: c.ut_relu(a)
                 # Arguments:
-                #   a (ut_tensor *)
+                #   a (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2499,7 +2537,7 @@ tensor:
                 ut_relu6:
                     return: c.ut_relu6(a)
                 # Arguments:
-                #   a (ut_tensor *)
+                #   a (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2508,7 +2546,7 @@ tensor:
                 ut_sigmoid:
                     return: c.ut_sigmoid(a)
                 # Arguments:
-                #   a (ut_tensor *)
+                #   a (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2522,8 +2560,8 @@ tensor:
                 @ut_tensor: b
                 return: @ut_tensor
                 # Arguments:
-                #   a (ut_tensor *)
-                #   b (ut_tensor *)
+                #   a (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   b (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2532,8 +2570,8 @@ tensor:
                 ut_add:
                     return: c.ut_add(a b)
                 # Arguments:
-                #   a (ut_tensor *)
-                #   b (ut_tensor *)
+                #   a (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   b (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2542,8 +2580,8 @@ tensor:
                 ut_div:
                     return: c.ut_div(a b)
                 # Arguments:
-                #   a (ut_tensor *)
-                #   b (ut_tensor *)
+                #   a (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   b (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2552,8 +2590,8 @@ tensor:
                 ut_matmul:
                     return: c.ut_matmul(a b)
                 # Arguments:
-                #   a (ut_tensor *)
-                #   b (ut_tensor *)
+                #   a (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   b (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2562,8 +2600,8 @@ tensor:
                 ut_mul:
                     return: c.ut_mul(a b)
                 # Arguments:
-                #   a (ut_tensor *)
-                #   b (ut_tensor *)
+                #   a (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   b (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2577,8 +2615,8 @@ tensor:
                 @ut_tensor: fwd_input
                 return: @ut_tensor
                 # Arguments:
-                #   grad_out (ut_tensor *)
-                #   fwd_input (ut_tensor *)
+                #   grad_out (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   fwd_input (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2587,8 +2625,8 @@ tensor:
                 ut_relu6_backward:
                     return: c.ut_relu6_backward(grad_out fwd_input)
                 # Arguments:
-                #   grad_out (ut_tensor *)
-                #   fwd_input (ut_tensor *)
+                #   grad_out (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   fwd_input (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2603,9 +2641,9 @@ tensor:
                 @ut_tensor: grad_in
                 return: float
                 # Arguments:
-                #   pred (ut_tensor *)
-                #   target (ut_tensor *)
-                #   grad_in (ut_tensor *)
+                #   pred (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   target (ut_tensor *): Tensor object describing an array of values and its dimensions.
+                #   grad_in (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2618,7 +2656,7 @@ tensor:
                 @ut_tensor: t
                 return: @ut_tensor
                 # Arguments:
-                #   t (ut_tensor *)
+                #   t (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2627,7 +2665,7 @@ tensor:
                 ut_clone:
                     return: c.ut_clone(t)
                 # Arguments:
-                #   t (ut_tensor *)
+                #   t (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2639,7 +2677,7 @@ tensor:
             t_to_void:
                 @ut_tensor: t
                 # Arguments:
-                #   t (ut_tensor *)
+                #   t (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2648,7 +2686,7 @@ tensor:
                 ut_free:
                     c.ut_free(t)
                 # Arguments:
-                #   t (ut_tensor *)
+                #   t (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a
@@ -2657,7 +2695,7 @@ tensor:
                 ut_sync_cpu:
                     c.ut_sync_cpu(t)
                 # Arguments:
-                #   t (ut_tensor *)
+                #   t (ut_tensor *): Tensor object describing an array of values and its dimensions.
                 # Native build: Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
                 # Native build: The header contains externally linked function definitions: include the implementation in exactly
                 # one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a

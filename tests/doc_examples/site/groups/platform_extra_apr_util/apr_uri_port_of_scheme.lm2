@@ -1,5 +1,5 @@
 ReadUriPortOfScheme:
-    const_char_ptr: scheme_str
+    const: @char: scheme_str
     return: net\apr_util\apr_port_t
     run:
         return: net\apr_util\uri_port_of_scheme(scheme_str)

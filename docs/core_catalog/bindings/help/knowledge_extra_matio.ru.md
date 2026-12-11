@@ -9,8 +9,8 @@
 
 ```lm2
 LastMatrixOffset:
-    const_int_ptr: dimensions
-    const_int_ptr: indices
+    const: @int: dimensions
+    const: @int: indices
     return: document\matrix\matio\EXTERN_int
     run:
         int: rank 2
@@ -47,8 +47,8 @@ LastMatrixOffset:
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rank` | `int` | Ранг переменной |
-| `dims` | `const_int_ptr` | Размеры переменной |
-| `subs` | `const_int_ptr` | array индексов измерений |
+| `dims` | `const: @int` | Размеры переменной |
+| `subs` | `const: @int` | array индексов измерений |
 
 **Тип результата LMX:** `EXTERN_int`.
 
@@ -58,7 +58,7 @@ EXTERN int Mat_CalcSingleSubscript ( int rank , const int * dims , const int * s
 
 **Результат:** Одиночный (линейный) индекс
 
-**Форма вызова [`Mat_CalcSingleSubscript`](../document.lm2#L69359):**
+**Форма вызова [`Mat_CalcSingleSubscript`](../document.lm2#L69390):**
 
 ```lm2
 document\matrix\matio\Mat_CalcSingleSubscript(input_rank input_dims input_subs)
@@ -76,7 +76,7 @@ document\matrix\matio\Mat_CalcSingleSubscript(input_rank input_dims input_subs)
 
 **Реализация C:** [mat.c:2180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2180)
 
-Источник: [mat.c:2163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2163) · [matio.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L342) · [matio.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L343)
+Источник: [mat.c:2163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2163) · [matio.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-342) · [Адаптер LMX: document.lm2:69379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69379) · [matio.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-343) · [Адаптер LMX: document.lm2:69379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69379)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -91,8 +91,8 @@ document\matrix\matio\Mat_CalcSingleSubscript(input_rank input_dims input_subs)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rank` | `int` | Ранг переменной |
-| `dims` | `const_size_t_ptr` | Размеры переменной |
-| `subs` | `const_size_t_ptr` | array индексов измерений |
+| `dims` | `const: @size_t` | Размеры переменной |
+| `subs` | `const: @size_t` | array индексов измерений |
 | `index` | `@size_t` | [out] Одиночный (линейный) индекс |
 
 **Тип результата LMX:** `EXTERN_int`.
@@ -103,7 +103,7 @@ EXTERN int Mat_CalcSingleSubscript2 ( int rank , const size_t * dims , const siz
 
 **Результат:** 0 об успехе
 
-**Форма вызова [`Mat_CalcSingleSubscript2`](../document.lm2#L69393):**
+**Форма вызова [`Mat_CalcSingleSubscript2`](../document.lm2#L69424):**
 
 ```lm2
 document\matrix\matio\Mat_CalcSingleSubscript2(input_rank input_dims input_subs input_index)
@@ -119,7 +119,7 @@ document\matrix\matio\Mat_CalcSingleSubscript2(input_rank input_dims input_subs 
 
 **Реализация C:** [mat.c:2229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2229)
 
-Источник: [mat.c:2211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2211) · [matio.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L344)
+Источник: [mat.c:2211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2211) · [matio.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-344) · [Адаптер LMX: document.lm2:69411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69411)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -134,7 +134,7 @@ document\matrix\matio\Mat_CalcSingleSubscript2(input_rank input_dims input_subs 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rank` | `int` | Ранг переменной |
-| `dims` | `const_int_ptr` | Размеры переменной |
+| `dims` | `const: @int` | Размеры переменной |
 | `index` | `int` | Линейный index |
 
 **Тип результата LMX:** `@EXTERN_int`.
@@ -145,7 +145,7 @@ EXTERN int * Mat_CalcSubscripts ( int rank , const int * dims , int index )
 
 **Результат:** array индексов измерений
 
-**Форма вызова [`Mat_CalcSubscripts`](../document.lm2#L69375):**
+**Форма вызова [`Mat_CalcSubscripts`](../document.lm2#L69406):**
 
 ```lm2
 document\matrix\matio\Mat_CalcSubscripts(input_rank input_dims input_index)
@@ -161,7 +161,7 @@ document\matrix\matio\Mat_CalcSubscripts(input_rank input_dims input_index)
 
 **Реализация C:** [mat.c:2272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2272)
 
-Источник: [mat.c:2253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2253) · [matio.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L346)
+Источник: [mat.c:2253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2253) · [matio.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-346) · [Адаптер LMX: document.lm2:69395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69395)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -176,7 +176,7 @@ document\matrix\matio\Mat_CalcSubscripts(input_rank input_dims input_index)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rank` | `int` | Ранг переменной |
-| `dims` | `const_size_t_ptr` | Размеры переменной |
+| `dims` | `const: @size_t` | Размеры переменной |
 | `index` | `size_t` | Линейный index |
 
 **Тип результата LMX:** `@EXTERN_size_t`.
@@ -187,7 +187,7 @@ EXTERN size_t * Mat_CalcSubscripts2 ( int rank , const size_t * dims , size_t in
 
 **Результат:** array индексов измерений
 
-**Форма вызова [`Mat_CalcSubscripts2`](../document.lm2#L69409):**
+**Форма вызова [`Mat_CalcSubscripts2`](../document.lm2#L69440):**
 
 ```lm2
 document\matrix\matio\Mat_CalcSubscripts2(input_rank input_dims input_index)
@@ -203,7 +203,7 @@ document\matrix\matio\Mat_CalcSubscripts2(input_rank input_dims input_index)
 
 **Реализация C:** [mat.c:2314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2314)
 
-Источник: [mat.c:2295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2295) · [matio.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L347)
+Источник: [mat.c:2295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2295) · [matio.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-347) · [Адаптер LMX: document.lm2:69429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69429)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -227,7 +227,7 @@ EXTERN int Mat_Close ( mat_t * mat )
 
 **Результат:** 0 об успехе
 
-**Форма вызова [`Mat_Close`](../document.lm2#L69980):**
+**Форма вызова [`Mat_Close`](../document.lm2#L70012):**
 
 ```lm2
 document\matrix\matio\Mat_Close(input_mat)
@@ -242,7 +242,7 @@ document\matrix\matio\Mat_Close(input_mat)
 
 **Реализация C:** [mat.c:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-927)
 
-Источник: [mat.c:919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L919) · [matio.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L276)
+Источник: [mat.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-919) · [matio.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-276) · [Адаптер LMX: document.lm2:70005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70005)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -256,8 +256,8 @@ document\matrix\matio\Mat_Close(input_mat)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matname` | `const_char_ptr` | Имя создаваемого файла MAT. |
-| `hdr_str` | `const_char_ptr` | Необязательная string заголовка NULL для использования по умолчанию. |
+| `matname` | `const: @char` | Имя создаваемого файла MAT. |
+| `hdr_str` | `const: @char` | Необязательная string заголовка NULL для использования по умолчанию. |
 | `mat_file_ver` | `enum_mat_ft` | Версия файла MAT для создания |
 
 **Тип результата LMX:** `@EXTERN_mat_t`.
@@ -268,7 +268,7 @@ EXTERN mat_t * Mat_CreateVer ( const char * matname , const char * hdr_str , enu
 
 **Результат:** pointer на файл MAT или NULL, если это не удалось.  Это не простой FILE* и его не следует использовать как таковой.
 
-**Форма вызова [`Mat_CreateVer`](../document.lm2#L69261):**
+**Форма вызова [`Mat_CreateVer`](../document.lm2#L69292):**
 
 ```lm2
 document\matrix\matio\Mat_CreateVer(input_matname input_hdr_str input_mat_file_ver)
@@ -286,7 +286,7 @@ document\matrix\matio\Mat_CreateVer(input_matname input_hdr_str input_mat_file_v
 
 **Реализация C:** [mat.c:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-683)
 
-Источник: [mat.c:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L667) · [matio.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L273) · [matio.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L275)
+Источник: [mat.c:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-667) · [matio.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-273) · [Адаптер LMX: document.lm2:69280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69280) · [matio.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-275) · [Адаптер LMX: document.lm2:69280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69280)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -298,7 +298,7 @@ document\matrix\matio\Mat_CreateVer(input_matname input_hdr_str input_mat_file_v
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `const_char_ptr` | Format string в формате printf. |
+| `format` | `const: @char` | Format string в формате printf. |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -315,7 +315,7 @@ EXTERN void Mat_Critical ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
 
 **Реализация C:** [io.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-381)
 
-Источник: [matio.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L257) · [io.c:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L377)
+Источник: [matio.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-257) · [Описание LMX: knowledge_extra_matio.lmx:52](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_matio.lmx&lang=ru#line-52) · [io.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-377)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -328,7 +328,7 @@ EXTERN void Mat_Critical ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `level` | `int` | Debug level. |
-| `format` | `const_char_ptr` | Формат message. |
+| `format` | `const: @char` | Формат message. |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -345,7 +345,7 @@ EXTERN int Mat_DebugMessage ( int level , const char * format , ... ) MATIO_FORM
 
 **Реализация C:** [io.c:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-332)
 
-Источник: [matio.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L266) · [io.c:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L329) · [io.c:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L328)
+Источник: [matio.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-266) · [Описание LMX: knowledge_extra_matio.lmx:53](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_matio.lmx&lang=ru#line-53) · [io.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-329) · [io.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-328)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -357,7 +357,7 @@ EXTERN int Mat_DebugMessage ( int level , const char * format , ... ) MATIO_FORM
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `const_char_ptr` | Format string в формате printf. |
+| `format` | `const: @char` | Format string в формате printf. |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -374,7 +374,7 @@ EXTERN MATIO_NORETURN void Mat_Error ( const char * format , ... ) MATIO_NORETUR
 
 **Реализация C:** [io.c:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-398)
 
-Источник: [matio.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L258) · [io.c:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L394)
+Источник: [matio.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-258) · [Описание LMX: knowledge_extra_matio.lmx:54](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_matio.lmx&lang=ru#line-54) · [io.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-394)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -399,7 +399,7 @@ EXTERN char * const * Mat_GetDir ( mat_t * mat , size_t * n )
 
 **Результат:** array имен переменных
 
-**Форма вызова [`Mat_GetDir`](../document.lm2#L69782):**
+**Форма вызова [`Mat_GetDir`](../document.lm2#L69814):**
 
 ```lm2
 document\matrix\matio\Mat_GetDir(input_mat input_n)
@@ -414,7 +414,7 @@ document\matrix\matio\Mat_GetDir(input_mat input_n)
 
 **Реализация C:** [mat.c:1046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1046)
 
-Источник: [mat.c:1037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1037) · [matio.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L282)
+Источник: [mat.c:1037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1037) · [matio.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-282) · [Адаптер LMX: document.lm2:69805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69805)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -428,7 +428,7 @@ document\matrix\matio\Mat_GetDir(input_mat input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `@const_mat_t` | pointer на файл MAT. |
+| `mat` | `const: @mat_t` | pointer на файл MAT. |
 
 **Тип результата LMX:** `EXTERN_enum_mat_acc`.
 
@@ -438,7 +438,7 @@ EXTERN enum mat_acc Mat_GetFileAccessMode ( const mat_t * mat )
 
 **Результат:** Режим доступа к файлу MAT
 
-**Форма вызова [`Mat_GetFileAccessMode`](../document.lm2#L69879):**
+**Форма вызова [`Mat_GetFileAccessMode`](../document.lm2#L69911):**
 
 ```lm2
 document\matrix\matio\Mat_GetFileAccessMode(input_mat)
@@ -453,7 +453,7 @@ document\matrix\matio\Mat_GetFileAccessMode(input_mat)
 
 **Реализация C:** [mat.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-981)
 
-Источник: [mat.c:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L973) · [matio.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L278)
+Источник: [mat.c:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-973) · [matio.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-278) · [Адаптер LMX: document.lm2:69904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69904)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -467,7 +467,7 @@ document\matrix\matio\Mat_GetFileAccessMode(input_mat)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `@const_mat_t` | pointer на файл MAT. |
+| `mat` | `const: @mat_t` | pointer на файл MAT. |
 
 **Тип результата LMX:** `@EXTERN_const_char`.
 
@@ -477,7 +477,7 @@ EXTERN const char * Mat_GetFilename ( const mat_t * mat )
 
 **Результат:** MAT имя файла
 
-**Форма вызова [`Mat_GetFilename`](../document.lm2#L69901):**
+**Форма вызова [`Mat_GetFilename`](../document.lm2#L69933):**
 
 ```lm2
 document\matrix\matio\Mat_GetFilename(input_mat)
@@ -492,7 +492,7 @@ document\matrix\matio\Mat_GetFilename(input_mat)
 
 **Реализация C:** [mat.c:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-997)
 
-Источник: [mat.c:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L989) · [matio.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L279)
+Источник: [mat.c:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-989) · [matio.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-279) · [Адаптер LMX: document.lm2:69926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69926)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -506,7 +506,7 @@ document\matrix\matio\Mat_GetFilename(input_mat)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `@const_mat_t` | pointer на файл MAT. |
+| `mat` | `const: @mat_t` | pointer на файл MAT. |
 
 **Тип результата LMX:** `@EXTERN_const_char`.
 
@@ -516,7 +516,7 @@ EXTERN const char * Mat_GetHeader ( const mat_t * mat )
 
 **Результат:** Заголовок MAT
 
-**Форма вызова [`Mat_GetHeader`](../document.lm2#L69908):**
+**Форма вызова [`Mat_GetHeader`](../document.lm2#L69940):**
 
 ```lm2
 document\matrix\matio\Mat_GetHeader(input_mat)
@@ -531,7 +531,7 @@ document\matrix\matio\Mat_GetHeader(input_mat)
 
 **Реализация C:** [mat.c:1013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1013)
 
-Источник: [mat.c:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1005) · [matio.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L280)
+Источник: [mat.c:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1005) · [matio.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-280) · [Адаптер LMX: document.lm2:69926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69926)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -557,7 +557,7 @@ EXTERN void Mat_GetLibraryVersion ( int * major , int * minor , int * release )
 
 **Нативный результат:** `EXTERN void`.
 
-**Форма вызова [`Mat_GetLibraryVersion`](../document.lm2#L69968):**
+**Форма вызова [`Mat_GetLibraryVersion`](../document.lm2#L70000):**
 
 ```lm2
 document\matrix\matio\Mat_GetLibraryVersion(input_major input_minor input_release)
@@ -574,7 +574,7 @@ document\matrix\matio\Mat_GetLibraryVersion(input_major input_minor input_releas
 
 **Реализация C:** [mat.c:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-657)
 
-Источник: [mat.c:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L649) · [matio.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L251) · [matio.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L252)
+Источник: [mat.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-649) · [matio.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-251) · [Адаптер LMX: document.lm2:69990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69990) · [matio.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-252) · [Адаптер LMX: document.lm2:69990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69990)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -588,7 +588,7 @@ document\matrix\matio\Mat_GetLibraryVersion(input_major input_minor input_releas
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `@const_mat_t` | pointer на файл MAT. |
+| `mat` | `const: @mat_t` | pointer на файл MAT. |
 
 **Тип результата LMX:** `EXTERN_enum_mat_ft`.
 
@@ -598,7 +598,7 @@ EXTERN enum mat_ft Mat_GetVersion ( const mat_t * mat )
 
 **Результат:** Версия файла MAT
 
-**Форма вызова [`Mat_GetVersion`](../document.lm2#L69890):**
+**Форма вызова [`Mat_GetVersion`](../document.lm2#L69922):**
 
 ```lm2
 document\matrix\matio\Mat_GetVersion(input_mat)
@@ -613,7 +613,7 @@ document\matrix\matio\Mat_GetVersion(input_mat)
 
 **Реализация C:** [mat.c:1029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1029)
 
-Источник: [mat.c:1021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1021) · [matio.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L281)
+Источник: [mat.c:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1021) · [matio.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-281) · [Адаптер LMX: document.lm2:69915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69915)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -627,7 +627,7 @@ document\matrix\matio\Mat_GetVersion(input_mat)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `helpstr` | `const_char_ptr_array_parameter` | array string с NULL в качестве последнего элемента |
+| `helpstr` | `const: @[]@char` | array string с NULL в качестве последнего элемента |
 
 **Тип результата LMX:** `EXTERN_MATIO_NORETURN_void`.
 
@@ -644,7 +644,7 @@ char *helpstr[] = {"My Help string line1","My help string line 2",NULL};
 Mat_Help(helpstr);
 ```
 
-**Форма вызова [`Mat_Help`](../document.lm2#L69094):**
+**Форма вызова [`Mat_Help`](../document.lm2#L69145):**
 
 ```lm2
 document\matrix\matio\Mat_Help(input_helpstr)
@@ -659,7 +659,7 @@ document\matrix\matio\Mat_Help(input_helpstr)
 
 **Реализация C:** [io.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-420)
 
-Источник: [io.c:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L408) · [matio.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L260)
+Источник: [io.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-408) · [matio.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-260) · [Адаптер LMX: document.lm2:69139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69139)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -681,7 +681,7 @@ EXTERN int Mat_LogClose ( void )
 
 **Нативный результат:** `EXTERN int`.
 
-**Форма вызова [`Mat_LogClose`](../document.lm2#L69858):**
+**Форма вызова [`Mat_LogClose`](../document.lm2#L69890):**
 
 ```lm2
 document\matrix\matio\Mat_LogClose()
@@ -689,7 +689,7 @@ document\matrix\matio\Mat_LogClose()
 
 **Реализация C:** [io.c:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-434)
 
-Источник: [io.c:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L428) · [matio.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L262)
+Источник: [io.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-428) · [matio.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-262) · [Адаптер LMX: document.lm2:69884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69884)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -703,7 +703,7 @@ document\matrix\matio\Mat_LogClose()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prog_name` | `const_char_ptr` | Имя программы, инициализирующей function журналирования |
+| `prog_name` | `const: @char` | Имя программы, инициализирующей function журналирования |
 
 **Тип результата LMX:** `EXTERN_int`.
 
@@ -713,7 +713,7 @@ EXTERN int Mat_LogInit ( const char * prog_name )
 
 **Результат:** 0 об успехе
 
-**Форма вызова [`Mat_LogInit`](../document.lm2#L69083):**
+**Форма вызова [`Mat_LogInit`](../document.lm2#L69134):**
 
 ```lm2
 document\matrix\matio\Mat_LogInit(input_prog_name)
@@ -721,7 +721,7 @@ document\matrix\matio\Mat_LogInit(input_prog_name)
 
 **Реализация C:** [io.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-450)
 
-Источник: [io.c:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L443) · [matio.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L261)
+Источник: [io.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-443) · [matio.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-261) · [Адаптер LMX: document.lm2:69127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69127)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -735,7 +735,7 @@ document\matrix\matio\Mat_LogInit(input_prog_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prog_name` | `const_char_ptr` | Имя программы, инициализирующей function журналирования |
+| `prog_name` | `const: @char` | Имя программы, инициализирующей function журналирования |
 | `log_func` | `Mat_LogInitFunc_log_func_callback` | pointer на function для ведения журнала |
 
 **Тип результата LMX:** `EXTERN_int`.
@@ -746,7 +746,7 @@ EXTERN int Mat_LogInitFunc ( const char * prog_name , void ( * log_func ) ( int 
 
 **Результат:** 0 об успехе
 
-**Форма вызова [`Mat_LogInitFunc`](../document.lm2#L69244):**
+**Форма вызова [`Mat_LogInitFunc`](../document.lm2#L69275):**
 
 ```lm2
 document\matrix\matio\Mat_LogInitFunc(input_prog_name input_log_func)
@@ -754,7 +754,7 @@ document\matrix\matio\Mat_LogInitFunc(input_prog_name input_log_func)
 
 **Реализация C:** [io.c:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-471)
 
-Источник: [io.c:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L463) · [matio.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L263)
+Источник: [io.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-463) · [matio.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-263) · [Адаптер LMX: document.lm2:69266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69266)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -766,7 +766,7 @@ document\matrix\matio\Mat_LogInitFunc(input_prog_name input_log_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `const_char_ptr` | Формат message. |
+| `format` | `const: @char` | Формат message. |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -783,7 +783,7 @@ EXTERN int Mat_Message ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
 
 **Реализация C:** [io.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-307)
 
-Источник: [matio.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L265) · [io.c:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L304)
+Источник: [matio.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-265) · [Описание LMX: knowledge_extra_matio.lmx:65](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_matio.lmx&lang=ru#line-65) · [io.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-304)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -797,7 +797,7 @@ EXTERN int Mat_Message ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matname` | `const_char_ptr` | Имя файла MAT, который нужно открыть. |
+| `matname` | `const: @char` | Имя файла MAT, который нужно открыть. |
 | `mode` | `int` | Режим доступа к файлам (MAT_ACC_RDONLY,MAT_ACC_RDWR,etc). |
 
 **Тип результата LMX:** `@EXTERN_mat_t`.
@@ -808,7 +808,7 @@ EXTERN mat_t * Mat_Open ( const char * matname , int mode )
 
 **Результат:** pointer на файл MAT или NULL, если это не удалось.  Это не простой FILE* и его не следует использовать как таковой.
 
-**Форма вызова [`Mat_Open`](../document.lm2#L69305):**
+**Форма вызова [`Mat_Open`](../document.lm2#L69336):**
 
 ```lm2
 document\matrix\matio\Mat_Open(input_matname input_mode)
@@ -823,7 +823,7 @@ document\matrix\matio\Mat_Open(input_matname input_mode)
 
 **Реализация C:** [mat.c:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-719)
 
-Источник: [mat.c:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L709) · [matio.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L277)
+Источник: [mat.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-709) · [matio.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-277) · [Адаптер LMX: document.lm2:69326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69326)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -847,7 +847,7 @@ EXTERN int Mat_Rewind ( mat_t * mat )
 
 **Результат:** 0 об успехе
 
-**Форма вызова [`Mat_Rewind`](../document.lm2#L69987):**
+**Форма вызова [`Mat_Rewind`](../document.lm2#L70019):**
 
 ```lm2
 document\matrix\matio\Mat_Rewind(input_mat)
@@ -862,7 +862,7 @@ document\matrix\matio\Mat_Rewind(input_mat)
 
 **Реализация C:** [mat.c:1128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1128)
 
-Источник: [mat.c:1120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1120) · [matio.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L283)
+Источник: [mat.c:1120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1120) · [matio.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-283) · [Адаптер LMX: document.lm2:70005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70005)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -886,7 +886,7 @@ EXTERN int Mat_SetDebug ( int d )
 
 **Нативный результат:** `EXTERN int`.
 
-**Форма вызова [`Mat_SetDebug`](../document.lm2#L69188):**
+**Форма вызова [`Mat_SetDebug`](../document.lm2#L69219):**
 
 ```lm2
 document\matrix\matio\Mat_SetDebug(input_d)
@@ -901,7 +901,7 @@ document\matrix\matio\Mat_SetDebug(input_d)
 
 **Реализация C:** [io.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-293)
 
-Источник: [io.c:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L285) · [matio.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L256)
+Источник: [io.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-285) · [matio.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-256) · [Адаптер LMX: document.lm2:69213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69213)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -926,7 +926,7 @@ EXTERN int Mat_SetVerbose ( int verb , int s )
 
 **Нативный результат:** `EXTERN int`.
 
-**Форма вызова [`Mat_SetVerbose`](../document.lm2#L69200):**
+**Форма вызова [`Mat_SetVerbose`](../document.lm2#L69231):**
 
 ```lm2
 document\matrix\matio\Mat_SetVerbose(input_verb input_s)
@@ -943,7 +943,7 @@ document\matrix\matio\Mat_SetVerbose(input_verb input_s)
 
 **Реализация C:** [io.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-277)
 
-Источник: [io.c:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L268) · [matio.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L254) · [matio.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L255)
+Источник: [io.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-268) · [matio.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-254) · [Адаптер LMX: document.lm2:69223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69223) · [matio.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-255) · [Адаптер LMX: document.lm2:69223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69223)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -967,7 +967,7 @@ EXTERN size_t Mat_SizeOf ( enum matio_types data_type )
 
 **Результат:** размер datatype в byte
 
-**Форма вызова [`Mat_SizeOf`](../document.lm2#L69166):**
+**Форма вызова [`Mat_SizeOf`](../document.lm2#L69197):**
 
 ```lm2
 document\matrix\matio\Mat_SizeOf(input_data_type)
@@ -990,7 +990,7 @@ ReadMatSizeOf:
 
 **Реализация C:** [io.c:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-507)
 
-Источник: [io.c:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L500) · [matio.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L269)
+Источник: [io.c:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-500) · [matio.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-269) · [Адаптер LMX: document.lm2:69190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69190)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1014,7 +1014,7 @@ EXTERN size_t Mat_SizeOfClass ( int class_type )
 
 **Результат:** Размер class
 
-**Форма вызова [`Mat_SizeOfClass`](../document.lm2#L69178):**
+**Форма вызова [`Mat_SizeOfClass`](../document.lm2#L69209):**
 
 ```lm2
 document\matrix\matio\Mat_SizeOfClass(input_class_type)
@@ -1029,7 +1029,7 @@ document\matrix\matio\Mat_SizeOfClass(input_class_type)
 
 **Реализация C:** [mat.c:1156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1156)
 
-Источник: [mat.c:1148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1148) · [matio.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L270)
+Источник: [mat.c:1148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1148) · [matio.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-270) · [Адаптер LMX: document.lm2:69202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69202)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1044,7 +1044,7 @@ document\matrix\matio\Mat_SizeOfClass(input_class_type)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `matvar` | `@matvar_t` | pointer на переменную Structure MAT |
-| `fieldname` | `const_char_ptr` | Имя добавляемого field |
+| `fieldname` | `const: @char` | Имя добавляемого field |
 
 **Тип результата LMX:** `EXTERN_int`.
 
@@ -1054,7 +1054,7 @@ EXTERN int Mat_VarAddStructField ( matvar_t * matvar , const char * fieldname )
 
 **Результат:** 0 об успехе
 
-**Форма вызова [`Mat_VarAddStructField`](../document.lm2#L69796):**
+**Форма вызова [`Mat_VarAddStructField`](../document.lm2#L69828):**
 
 ```lm2
 document\matrix\matio\Mat_VarAddStructField(input_matvar input_fieldname)
@@ -1071,7 +1071,7 @@ document\matrix\matio\Mat_VarAddStructField(input_matvar input_fieldname)
 
 **Реализация C:** [matvar_struct.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-131)
 
-Источник: [matvar_struct.c:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L119) · [matio.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L304)
+Источник: [matvar_struct.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-119) · [matio.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-304) · [Адаптер LMX: document.lm2:69819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69819)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1093,7 +1093,7 @@ EXTERN matvar_t * Mat_VarCalloc ( void )
 
 **Нативный результат:** `EXTERN matvar_t *`.
 
-**Форма вызова [`Mat_VarCalloc`](../document.lm2#L69867):**
+**Форма вызова [`Mat_VarCalloc`](../document.lm2#L69899):**
 
 ```lm2
 document\matrix\matio\Mat_VarCalloc()
@@ -1108,7 +1108,7 @@ document\matrix\matio\Mat_VarCalloc()
 
 **Реализация C:** [mat.c:1202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1202)
 
-Источник: [mat.c:1196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1196) · [matio.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L285) · [matio.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L286)
+Источник: [mat.c:1196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1196) · [matio.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-285) · [Адаптер LMX: document.lm2:69893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69893) · [matio.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-286) · [Адаптер LMX: document.lm2:69893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69893)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1122,12 +1122,12 @@ document\matrix\matio\Mat_VarCalloc()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const_char_ptr` | Имя создаваемой переменной |
+| `name` | `const: @char` | Имя создаваемой переменной |
 | `class_type` | `enum_matio_classes` | type class переменной в Matlab (один из class mx) |
 | `data_type` | `enum_matio_types` | datatype переменной (один из type MAT_T_) |
 | `rank` | `int` | Ранг переменной |
-| `dims` | `const_size_t_ptr` | array размерностей переменной ранга размера |
-| `data` | `const_void_ptr` | pointer на данные |
+| `dims` | `const: @size_t` | array размерностей переменной ранга размера |
+| `data` | `const: @` | pointer на данные |
 | `opt` | `int` | 0, или поразрядно, или из следующих вариантов: - MAT_F_DONT_COPY_DATA, чтобы просто использовать pointer на данные, а не копировать сами данные. Обратите внимание, что pointer не должен освобождаться, пока вы не закончите работу с переменной mat.  function Mat_VarFree не освобождает данные, созданные с помощью MAT_F_DONT_COPY_DATA, поэтому освободите их самостоятельно. - MAT_F_COMPLEX, чтобы указать, что данные являются сложными.  Переменная данных должна быть pointer на type mat_complex_split_t. - MAT_F_GLOBAL, чтобы назначить переменную как глобальную переменную. - MAT_F_LOGICAL, чтобы указать, что это логическая переменная. |
 
 **Тип результата LMX:** `@EXTERN_matvar_t`.
@@ -1163,7 +1163,7 @@ EXTERN matvar_t * Mat_VarCreate ( const char * name , enum matio_classes class_t
     vars[5] = Mat_VarCreate(...);
 ```
 
-**Форма вызова [`Mat_VarCreate`](../document.lm2#L69290):**
+**Форма вызова [`Mat_VarCreate`](../document.lm2#L69321):**
 
 ```lm2
 document\matrix\matio\Mat_VarCreate(input_name input_class_type input_data_type input_rank input_dims input_data input_opt)
@@ -1187,7 +1187,7 @@ matvar_t * .
 
 **Реализация C:** [mat.c:1308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1308)
 
-Источник: [mat.c:1251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1251) · [matio.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L287)
+Источник: [mat.c:1251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1251) · [matio.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-287) · [Адаптер LMX: document.lm2:69297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69297)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1201,9 +1201,9 @@ matvar_t * .
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const_char_ptr` | Имя создаваемой структурной переменной |
+| `name` | `const: @char` | Имя создаваемой структурной переменной |
 | `rank` | `int` | Ранг переменной |
-| `dims` | `const_size_t_ptr` | array размерностей переменной ранга размера |
+| `dims` | `const: @size_t` | array размерностей переменной ранга размера |
 | `fields` | `const_char_ptr_const_ptr` | array имен полей `nfields` |
 | `nfields` | `uint` | Количество field в structure |
 
@@ -1215,7 +1215,7 @@ EXTERN MATIO_DEPRECATED matvar_t * Mat_VarCreateStruct ( const char * name , int
 
 **Результат:** pointer на переменную новой structure MATLAB в случае успеха, NULL в случае ошибки.
 
-**Форма вызова [`Mat_VarCreateStruct`](../document.lm2#L69343):**
+**Форма вызова [`Mat_VarCreateStruct`](../document.lm2#L69374):**
 
 ```lm2
 document\matrix\matio\Mat_VarCreateStruct(input_name input_rank input_dims input_fields input_nfields)
@@ -1223,7 +1223,7 @@ document\matrix\matio\Mat_VarCreateStruct(input_name input_rank input_dims input
 
 **Реализация C:** [matvar_struct.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-91)
 
-Источник: [matvar_struct.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L80) · [matio.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L290)
+Источник: [matvar_struct.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-80) · [matio.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-290) · [Адаптер LMX: document.lm2:69359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69359)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1237,9 +1237,9 @@ document\matrix\matio\Mat_VarCreateStruct(input_name input_rank input_dims input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const_char_ptr` | Имя создаваемой структурной переменной |
+| `name` | `const: @char` | Имя создаваемой структурной переменной |
 | `rank` | `int` | Ранг переменной |
-| `dims` | `const_size_t_ptr` | array размерностей переменной ранга размера |
+| `dims` | `const: @size_t` | array размерностей переменной ранга размера |
 | `fields` | `const_char_ptr_const_ptr` | NULL-заканчивающийся array имен полей |
 
 **Тип результата LMX:** `@EXTERN_matvar_t`.
@@ -1250,7 +1250,7 @@ EXTERN matvar_t * Mat_VarCreateStruct2 ( const char * name , int rank , const si
 
 **Результат:** pointer на переменную новой structure MATLAB в случае успеха, NULL в случае ошибки.
 
-**Форма вызова [`Mat_VarCreateStruct2`](../document.lm2#L69323):**
+**Форма вызова [`Mat_VarCreateStruct2`](../document.lm2#L69354):**
 
 ```lm2
 document\matrix\matio\Mat_VarCreateStruct2(input_name input_rank input_dims input_fields)
@@ -1258,7 +1258,7 @@ document\matrix\matio\Mat_VarCreateStruct2(input_name input_rank input_dims inpu
 
 **Реализация C:** [matvar_struct.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-107)
 
-Источник: [matvar_struct.c:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L97) · [matio.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L293)
+Источник: [matvar_struct.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-97) · [matio.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-293) · [Адаптер LMX: document.lm2:69341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69341)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1273,7 +1273,7 @@ document\matrix\matio\Mat_VarCreateStruct2(input_name input_rank input_dims inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `mat` | `@mat_t` | pointer на файловую structure mat_t |
-| `name` | `const_char_ptr` | Имя переменной, которую нужно удалить |
+| `name` | `const: @char` | Имя переменной, которую нужно удалить |
 
 **Тип результата LMX:** `EXTERN_int`.
 
@@ -1283,7 +1283,7 @@ EXTERN int Mat_VarDelete ( mat_t * mat , const char * name )
 
 **Результат:** 0 об успехе
 
-**Форма вызова [`Mat_VarDelete`](../document.lm2#L69628):**
+**Форма вызова [`Mat_VarDelete`](../document.lm2#L69659):**
 
 ```lm2
 document\matrix\matio\Mat_VarDelete(input_mat input_name)
@@ -1291,7 +1291,7 @@ document\matrix\matio\Mat_VarDelete(input_mat input_name)
 
 **Реализация C:** [mat.c:1597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1597)
 
-Источник: [mat.c:1589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1589) · [matio.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L295)
+Источник: [mat.c:1589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1589) · [matio.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-295) · [Адаптер LMX: document.lm2:69650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69650)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1305,7 +1305,7 @@ document\matrix\matio\Mat_VarDelete(input_mat input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `@const_matvar_t` | pointer на structure matvar_t, которую нужно продублировать |
+| `in` | `const: @matvar_t` | pointer на structure matvar_t, которую нужно продублировать |
 | `opt` | `int` | 0 выполняет неглубокий дубликат и присваивает только pointer данных дублированному array.  1 выполнит глубокое дублирование и фактически дублирует содержимое данных.  Предупреждение. Если вы выполните поверхностное копирование и освободите обе structure, данные будут освобождены дважды, а memory будет повреждена.  Это может быть исправлено в более поздней версии. |
 
 **Тип результата LMX:** `@EXTERN_matvar_t`.
@@ -1316,7 +1316,7 @@ EXTERN matvar_t * Mat_VarDuplicate ( const matvar_t * in , int opt )
 
 **Результат:** pointer на дублированную structure matvar_t.
 
-**Форма вызова [`Mat_VarDuplicate`](../document.lm2#L69516):**
+**Форма вызова [`Mat_VarDuplicate`](../document.lm2#L69547):**
 
 ```lm2
 document\matrix\matio\Mat_VarDuplicate(input_in input_opt)
@@ -1331,7 +1331,7 @@ document\matrix\matio\Mat_VarDuplicate(input_in input_opt)
 
 **Реализация C:** [mat.c:1749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1749)
 
-Источник: [mat.c:1736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1736) · [matio.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L296)
+Источник: [mat.c:1736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1736) · [matio.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-296) · [Адаптер LMX: document.lm2:69535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69535)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1355,7 +1355,7 @@ EXTERN void Mat_VarFree ( matvar_t * matvar )
 
 **Нативный результат:** `EXTERN void`.
 
-**Форма вызова [`Mat_VarFree`](../document.lm2#L70016):**
+**Форма вызова [`Mat_VarFree`](../document.lm2#L70048):**
 
 ```lm2
 document\matrix\matio\Mat_VarFree(input_matvar)
@@ -1370,7 +1370,7 @@ document\matrix\matio\Mat_VarFree(input_matvar)
 
 **Реализация C:** [mat.c:1984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1984)
 
-Источник: [mat.c:1976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1976) · [matio.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L297)
+Источник: [mat.c:1976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1976) · [matio.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-297) · [Адаптер LMX: document.lm2:70042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70042)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1384,7 +1384,7 @@ document\matrix\matio\Mat_VarFree(input_matvar)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `@const_matvar_t` | pointer на переменную MAT Cell Array |
+| `matvar` | `const: @matvar_t` | pointer на переменную MAT Cell Array |
 | `index` | `int` | линейный index возвращаемой ячейки |
 
 **Тип результата LMX:** `@EXTERN_matvar_t`.
@@ -1395,7 +1395,7 @@ EXTERN matvar_t * Mat_VarGetCell ( const matvar_t * matvar , int index )
 
 **Результат:** pointer на field array ячеек в случае успеха, NULL в случае ошибки.
 
-**Форма вызова [`Mat_VarGetCell`](../document.lm2#L69529):**
+**Форма вызова [`Mat_VarGetCell`](../document.lm2#L69560):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetCell(input_matvar input_index)
@@ -1411,7 +1411,7 @@ document\matrix\matio\Mat_VarGetCell(input_matvar input_index)
 
 **Реализация C:** [matvar_cell.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=ru#line-23)
 
-Источник: [matvar_cell.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_cell.c#L13) · [matio.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L298)
+Источник: [matvar_cell.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=ru#line-13) · [matio.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-298) · [Адаптер LMX: document.lm2:69551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69551)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1425,10 +1425,10 @@ document\matrix\matio\Mat_VarGetCell(input_matvar input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `@const_matvar_t` | Переменная Matlab Cell Array |
-| `start` | `const_int_ptr` | вектор ранга длины с начальными координатами относительно 0 для каждого измерения. |
-| `stride` | `const_int_ptr` | вектор ранга длины с stride для каждого измерения. |
-| `edge` | `const_int_ptr` | вектор ранга длины с количеством элементов для чтения в каждом измерении. |
+| `matvar` | `const: @matvar_t` | Переменная Matlab Cell Array |
+| `start` | `const: @int` | вектор ранга длины с начальными координатами относительно 0 для каждого измерения. |
+| `stride` | `const: @int` | вектор ранга длины с stride для каждого измерения. |
+| `edge` | `const: @int` | вектор ранга длины с количеством элементов для чтения в каждом измерении. |
 
 **Тип результата LMX:** `@@EXTERN_matvar_t`.
 
@@ -1438,7 +1438,7 @@ EXTERN matvar_t * * Mat_VarGetCells ( const matvar_t * matvar , const int * star
 
 **Результат:** array pointer на ячейки
 
-**Форма вызова [`Mat_VarGetCells`](../document.lm2#L69479):**
+**Форма вызова [`Mat_VarGetCells`](../document.lm2#L69510):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetCells(input_matvar input_start input_stride input_edge)
@@ -1456,7 +1456,7 @@ document\matrix\matio\Mat_VarGetCells(input_matvar input_start input_stride inpu
 
 **Реализация C:** [matvar_cell.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=ru#line-62)
 
-Источник: [matvar_cell.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_cell.c#L42) · [matio.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L299)
+Источник: [matvar_cell.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=ru#line-42) · [matio.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-299) · [Адаптер LMX: document.lm2:69497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69497)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1470,7 +1470,7 @@ document\matrix\matio\Mat_VarGetCells(input_matvar input_start input_stride inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `@const_matvar_t` | Переменная Matlab Cell Array |
+| `matvar` | `const: @matvar_t` | Переменная Matlab Cell Array |
 | `start` | `int` | стартовый index |
 | `stride` | `int` | шагать |
 | `edge` | `int` | Количество ячеек, которое нужно получить |
@@ -1483,7 +1483,7 @@ EXTERN matvar_t * * Mat_VarGetCellsLinear ( const matvar_t * matvar , int start 
 
 **Результат:** array pointer на ячейки
 
-**Форма вызова [`Mat_VarGetCellsLinear`](../document.lm2#L69559):**
+**Форма вызова [`Mat_VarGetCellsLinear`](../document.lm2#L69590):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetCellsLinear(input_matvar input_start input_stride input_edge)
@@ -1500,7 +1500,7 @@ document\matrix\matio\Mat_VarGetCellsLinear(input_matvar input_start input_strid
 
 **Реализация C:** [matvar_cell.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=ru#line-147)
 
-Источник: [matvar_cell.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_cell.c#L132) · [matio.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L301)
+Источник: [matvar_cell.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=ru#line-132) · [matio.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-301) · [Адаптер LMX: document.lm2:69577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69577)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1514,7 +1514,7 @@ document\matrix\matio\Mat_VarGetCellsLinear(input_matvar input_start input_strid
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `@const_matvar_t` | pointer на structure matvar_t |
+| `matvar` | `const: @matvar_t` | pointer на structure matvar_t |
 
 **Тип результата LMX:** `@EXTERN_const_char`.
 
@@ -1524,7 +1524,7 @@ EXTERN const char * Mat_VarGetClassName ( const matvar_t * matvar )
 
 **Результат:** string имени class или NULL, если это не переменная MCOS.
 
-**Форма вызова [`Mat_VarGetClassName`](../document.lm2#L69953):**
+**Форма вызова [`Mat_VarGetClassName`](../document.lm2#L69985):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetClassName(input_matvar)
@@ -1532,7 +1532,7 @@ document\matrix\matio\Mat_VarGetClassName(input_matvar)
 
 **Реализация C:** [mat.c:2649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2649)
 
-Источник: [mat.c:2642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2642) · [matio.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L317)
+Источник: [mat.c:2642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2642) · [matio.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-317) · [Адаптер LMX: document.lm2:69978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69978)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1546,7 +1546,7 @@ document\matrix\matio\Mat_VarGetClassName(input_matvar)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `@const_matvar_t` | structure переменной Matlab |
+| `matvar` | `const: @matvar_t` | structure переменной Matlab |
 
 **Тип результата LMX:** `EXTERN_unsigned`.
 
@@ -1556,7 +1556,7 @@ EXTERN unsigned Mat_VarGetNumberOfFields ( const matvar_t * matvar )
 
 **Результат:** Количество field
 
-**Форма вызова [`Mat_VarGetNumberOfFields`](../document.lm2#L69931):**
+**Форма вызова [`Mat_VarGetNumberOfFields`](../document.lm2#L69963):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetNumberOfFields(input_matvar)
@@ -1571,7 +1571,7 @@ document\matrix\matio\Mat_VarGetNumberOfFields(input_matvar)
 
 **Реализация C:** [matvar_struct.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-192)
 
-Источник: [matvar_struct.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L184) · [matio.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L303)
+Источник: [matvar_struct.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-184) · [matio.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-303) · [Адаптер LMX: document.lm2:69956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69956)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1585,7 +1585,7 @@ document\matrix\matio\Mat_VarGetNumberOfFields(input_matvar)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `@const_matvar_t` | переменная Matlab |
+| `matvar` | `const: @matvar_t` | переменная Matlab |
 
 **Тип результата LMX:** `EXTERN_size_t`.
 
@@ -1595,7 +1595,7 @@ EXTERN size_t Mat_VarGetSize ( const matvar_t * matvar )
 
 **Результат:** размер переменной в byte или 0 в случае ошибки
 
-**Форма вызова [`Mat_VarGetSize`](../document.lm2#L69920):**
+**Форма вызова [`Mat_VarGetSize`](../document.lm2#L69952):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetSize(input_matvar)
@@ -1608,7 +1608,7 @@ document\matrix\matio\Mat_VarGetSize(input_matvar)
 
 ```lm2
 ReadMatVarGetSize:
-    @document\matrix\matio\const_matvar_t: matvar
+    const: @document\matrix\matio\matvar_t: matvar
     return: document\matrix\matio\EXTERN_size_t
     run:
         return: document\matrix\matio\Mat_VarGetSize(matvar)
@@ -1618,7 +1618,7 @@ ReadMatVarGetSize:
 
 **Реализация C:** [mat.c:2346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2346)
 
-Источник: [mat.c:2339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2339) · [matio.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L302)
+Источник: [mat.c:2339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2339) · [matio.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-302) · [Адаптер LMX: document.lm2:69945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69945)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1632,7 +1632,7 @@ ReadMatVarGetSize:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `@const_matvar_t` | pointer на переменную Structure MAT |
+| `matvar` | `const: @matvar_t` | pointer на переменную Structure MAT |
 | `name_or_index` | `@` | Имя field или index field, относительный к 1. Если index используется, он должен быть адресом integer переменной, значением которой является номер index. |
 | `opt` | `int` | MAT_BY_NAME, если name_or_index — это имя, или MAT_BY_INDEX, если index был передан. |
 | `index` | `int` | линейный index structure для нахождения field |
@@ -1645,7 +1645,7 @@ EXTERN matvar_t * Mat_VarGetStructField ( const matvar_t * matvar , void * name_
 
 **Результат:** pointer на field structure в случае успеха, NULL в случае ошибки.
 
-**Форма вызова [`Mat_VarGetStructField`](../document.lm2#L69598):**
+**Форма вызова [`Mat_VarGetStructField`](../document.lm2#L69629):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetStructField(input_matvar input_name_or_index input_opt input_index)
@@ -1660,7 +1660,7 @@ document\matrix\matio\Mat_VarGetStructField(input_matvar input_name_or_index inp
 
 **Реализация C:** [matvar_struct.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-325)
 
-Источник: [matvar_struct.c:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L311) · [matio.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L310)
+Источник: [matvar_struct.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-311) · [matio.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-310) · [Адаптер LMX: document.lm2:69615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69615)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1674,7 +1674,7 @@ document\matrix\matio\Mat_VarGetStructField(input_matvar input_name_or_index inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `@const_matvar_t` | pointer на переменную Structure MAT |
+| `matvar` | `const: @matvar_t` | pointer на переменную Structure MAT |
 | `field_index` | `size_t` | 0 — относительный index field. |
 | `index` | `size_t` | линейный index array structure |
 
@@ -1686,7 +1686,7 @@ EXTERN matvar_t * Mat_VarGetStructFieldByIndex ( const matvar_t * matvar , size_
 
 **Результат:** pointer на field structure в случае успеха, NULL в случае ошибки.
 
-**Форма вызова [`Mat_VarGetStructFieldByIndex`](../document.lm2#L69614):**
+**Форма вызова [`Mat_VarGetStructFieldByIndex`](../document.lm2#L69645):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetStructFieldByIndex(input_matvar input_field_index input_index)
@@ -1701,7 +1701,7 @@ document\matrix\matio\Mat_VarGetStructFieldByIndex(input_matvar input_field_inde
 
 **Реализация C:** [matvar_struct.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-235)
 
-Источник: [matvar_struct.c:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L225) · [matio.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L306)
+Источник: [matvar_struct.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-225) · [matio.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-306) · [Адаптер LMX: document.lm2:69634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69634)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1715,8 +1715,8 @@ document\matrix\matio\Mat_VarGetStructFieldByIndex(input_matvar input_field_inde
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `@const_matvar_t` | pointer на переменную Structure MAT |
-| `field_name` | `const_char_ptr` | Имя field structure |
+| `matvar` | `const: @matvar_t` | pointer на переменную Structure MAT |
+| `field_name` | `const: @char` | Имя field structure |
 | `index` | `size_t` | линейный index array structure |
 
 **Тип результата LMX:** `@EXTERN_matvar_t`.
@@ -1727,7 +1727,7 @@ EXTERN matvar_t * Mat_VarGetStructFieldByName ( const matvar_t * matvar , const 
 
 **Результат:** pointer на field structure в случае успеха, NULL в случае ошибки.
 
-**Форма вызова [`Mat_VarGetStructFieldByName`](../document.lm2#L69461):**
+**Форма вызова [`Mat_VarGetStructFieldByName`](../document.lm2#L69492):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetStructFieldByName(input_matvar input_field_name input_index)
@@ -1742,7 +1742,7 @@ document\matrix\matio\Mat_VarGetStructFieldByName(input_matvar input_field_name 
 
 **Реализация C:** [matvar_struct.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-275)
 
-Источник: [matvar_struct.c:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L265) · [matio.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L308)
+Источник: [matvar_struct.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-265) · [matio.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-308) · [Адаптер LMX: document.lm2:69481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69481)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1756,7 +1756,7 @@ document\matrix\matio\Mat_VarGetStructFieldByName(input_matvar input_field_name 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `@const_matvar_t` | structure переменной Matlab |
+| `matvar` | `const: @matvar_t` | structure переменной Matlab |
 
 **Тип результата LMX:** `@EXTERN_char_ptr_const`.
 
@@ -1766,7 +1766,7 @@ EXTERN char * const * Mat_VarGetStructFieldnames ( const matvar_t * matvar )
 
 **Результат:** array имен полей
 
-**Форма вызова [`Mat_VarGetStructFieldnames`](../document.lm2#L69942):**
+**Форма вызова [`Mat_VarGetStructFieldnames`](../document.lm2#L69974):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetStructFieldnames(input_matvar)
@@ -1781,7 +1781,7 @@ document\matrix\matio\Mat_VarGetStructFieldnames(input_matvar)
 
 **Реализация C:** [matvar_struct.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-214)
 
-Источник: [matvar_struct.c:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L205) · [matio.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L305)
+Источник: [matvar_struct.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-205) · [matio.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-305) · [Адаптер LMX: document.lm2:69967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69967)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1795,10 +1795,10 @@ document\matrix\matio\Mat_VarGetStructFieldnames(input_matvar)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `@const_matvar_t` | structure переменной Matlab |
-| `start` | `const_int_ptr` | вектор ранга длины с начальными координатами относительно 0 для каждого измерения. |
-| `stride` | `const_int_ptr` | вектор ранга длины с stride для каждого измерения. |
-| `edge` | `const_int_ptr` | вектор ранга длины с количеством элементов для чтения в каждом измерении. |
+| `matvar` | `const: @matvar_t` | structure переменной Matlab |
+| `start` | `const: @int` | вектор ранга длины с начальными координатами относительно 0 для каждого измерения. |
+| `stride` | `const: @int` | вектор ранга длины с stride для каждого измерения. |
+| `edge` | `const: @int` | вектор ранга длины с количеством элементов для чтения в каждом измерении. |
 | `copy_fields` | `int` | 1, чтобы скопировать field, 0, чтобы просто установить на них pointer. |
 
 **Тип результата LMX:** `@EXTERN_matvar_t`.
@@ -1809,7 +1809,7 @@ EXTERN matvar_t * Mat_VarGetStructs ( const matvar_t * matvar , const int * star
 
 **Результат:** Новый array structure с field, индексированными от `matvar.`.
 
-**Форма вызова [`Mat_VarGetStructs`](../document.lm2#L69499):**
+**Форма вызова [`Mat_VarGetStructs`](../document.lm2#L69530):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetStructs(input_matvar input_start input_stride input_edge input_copy_fields)
@@ -1826,7 +1826,7 @@ document\matrix\matio\Mat_VarGetStructs(input_matvar input_start input_stride in
 
 **Реализация C:** [matvar_struct.c:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-374)
 
-Источник: [matvar_struct.c:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L352) · [matio.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L312)
+Источник: [matvar_struct.c:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-352) · [matio.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-312) · [Адаптер LMX: document.lm2:69515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69515)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1840,7 +1840,7 @@ document\matrix\matio\Mat_VarGetStructs(input_matvar input_start input_stride in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `@const_matvar_t` | structure переменной Matlab |
+| `matvar` | `const: @matvar_t` | structure переменной Matlab |
 | `start` | `int` | стартовый index (0-относительно) |
 | `stride` | `int` | stride (1 считывает последовательные элементы) |
 | `edge` | `int` | Количество элементов для чтения |
@@ -1854,7 +1854,7 @@ EXTERN matvar_t * Mat_VarGetStructsLinear ( const matvar_t * matvar , int start 
 
 **Результат:** Новая structure с field, проиндексированными из matvar.
 
-**Форма вызова [`Mat_VarGetStructsLinear`](../document.lm2#L69579):**
+**Форма вызова [`Mat_VarGetStructsLinear`](../document.lm2#L69610):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetStructsLinear(input_matvar input_start input_stride input_edge input_copy_fields)
@@ -1870,7 +1870,7 @@ document\matrix\matio\Mat_VarGetStructsLinear(input_matvar input_start input_str
 
 **Реализация C:** [matvar_struct.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-499)
 
-Источник: [matvar_struct.c:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L482) · [matio.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L314)
+Источник: [matvar_struct.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-482) · [matio.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-314) · [Адаптер LMX: document.lm2:69595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69595)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1884,7 +1884,7 @@ document\matrix\matio\Mat_VarGetStructsLinear(input_matvar input_start input_str
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `@const_matvar_t` | pointer на structure matvar_t |
+| `matvar` | `const: @matvar_t` | pointer на structure matvar_t |
 | `printdata` | `int` | установите значение 1, если данные переменных должны быть напечатаны, иначе 0 |
 
 **Тип результата LMX:** `EXTERN_void`.
@@ -1895,7 +1895,7 @@ EXTERN void Mat_VarPrint ( const matvar_t * matvar , int printdata )
 
 **Нативный результат:** `EXTERN void`.
 
-**Форма вызова [`Mat_VarPrint`](../document.lm2#L69541):**
+**Форма вызова [`Mat_VarPrint`](../document.lm2#L69572):**
 
 ```lm2
 document\matrix\matio\Mat_VarPrint(input_matvar input_printdata)
@@ -1910,7 +1910,7 @@ document\matrix\matio\Mat_VarPrint(input_matvar input_printdata)
 
 **Реализация C:** [mat.c:2481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2481)
 
-Источник: [mat.c:2473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2473) · [matio.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L316)
+Источник: [mat.c:2473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2473) · [matio.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-316) · [Адаптер LMX: document.lm2:69564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69564)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1925,7 +1925,7 @@ document\matrix\matio\Mat_VarPrint(input_matvar input_printdata)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `mat` | `@mat_t` | pointer на файл MAT. |
-| `name` | `const_char_ptr` | Имя переменной для чтения |
+| `name` | `const: @char` | Имя переменной для чтения |
 
 **Тип результата LMX:** `@EXTERN_matvar_t`.
 
@@ -1935,7 +1935,7 @@ EXTERN matvar_t * Mat_VarRead ( mat_t * mat , const char * name )
 
 **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-**Форма вызова [`Mat_VarRead`](../document.lm2#L69641):**
+**Форма вызова [`Mat_VarRead`](../document.lm2#L69672):**
 
 ```lm2
 document\matrix\matio\Mat_VarRead(input_mat input_name)
@@ -1950,7 +1950,7 @@ document\matrix\matio\Mat_VarRead(input_mat input_name)
 
 **Реализация C:** [mat.c:2941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2941)
 
-Источник: [mat.c:2931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2931) · [matio.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L318)
+Источник: [mat.c:2931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2931) · [matio.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-318) · [Адаптер LMX: document.lm2:69663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69663)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -1967,9 +1967,9 @@ document\matrix\matio\Mat_VarRead(input_mat input_name)
 | `mat` | `@mat_t` | MAT файл для чтения данных. |
 | `matvar` | `@matvar_t` | MAT информация о переменной |
 | `data` | `@` | pointer для хранения данных (должен быть предварительно выделен) |
-| `start` | `const_int_ptr` | array стартовых index |
-| `stride` | `const_int_ptr` | stride данных |
-| `edge` | `const_int_ptr` | array, определяющий число для чтения в каждом направлении |
+| `start` | `const: @int` | array стартовых index |
+| `stride` | `const: @int` | stride данных |
+| `edge` | `const: @int` | array, определяющий число для чтения в каждом направлении |
 
 **Тип результата LMX:** `EXTERN_int`.
 
@@ -1979,7 +1979,7 @@ EXTERN int Mat_VarReadData ( mat_t * mat , matvar_t * matvar , void * data , con
 
 **Результат:** 0 об успехе
 
-**Форма вызова [`Mat_VarReadData`](../document.lm2#L69746):**
+**Форма вызова [`Mat_VarReadData`](../document.lm2#L69778):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadData(input_mat input_matvar input_data input_start input_stride input_edge)
@@ -1994,7 +1994,7 @@ document\matrix\matio\Mat_VarReadData(input_mat input_matvar input_data input_st
 
 **Реализация C:** [mat.c:2675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2675)
 
-Источник: [mat.c:2661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2661) · [matio.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L319)
+Источник: [mat.c:2661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2661) · [matio.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-319) · [Адаптер LMX: document.lm2:69761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69761)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -2019,7 +2019,7 @@ EXTERN int Mat_VarReadDataAll ( mat_t * mat , matvar_t * matvar )
 
 **Результат:** ненулевое значение в случае ошибки
 
-**Форма вызова [`Mat_VarReadDataAll`](../document.lm2#L69688):**
+**Форма вызова [`Mat_VarReadDataAll`](../document.lm2#L69720):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadDataAll(input_mat input_matvar)
@@ -2034,7 +2034,7 @@ document\matrix\matio\Mat_VarReadDataAll(input_mat input_matvar)
 
 **Реализация C:** [mat.c:2727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2727)
 
-Источник: [mat.c:2718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2718) · [matio.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L321)
+Источник: [mat.c:2718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2718) · [matio.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-321) · [Адаптер LMX: document.lm2:69711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69711)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -2063,7 +2063,7 @@ EXTERN int Mat_VarReadDataLinear ( mat_t * mat , matvar_t * matvar , void * data
 
 **Результат:** 0 об успехе
 
-**Форма вызова [`Mat_VarReadDataLinear`](../document.lm2#L69768):**
+**Форма вызова [`Mat_VarReadDataLinear`](../document.lm2#L69800):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadDataLinear(input_mat input_matvar input_data input_start input_stride input_edge)
@@ -2078,7 +2078,7 @@ document\matrix\matio\Mat_VarReadDataLinear(input_mat input_matvar input_data in
 
 **Реализация C:** [mat.c:2753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2753)
 
-Источник: [mat.c:2739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2739) · [matio.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L322)
+Источник: [mat.c:2739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2739) · [matio.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-322) · [Адаптер LMX: document.lm2:69783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69783)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -2093,7 +2093,7 @@ document\matrix\matio\Mat_VarReadDataLinear(input_mat input_matvar input_data in
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `mat` | `@mat_t` | pointer на файл MAT. |
-| `name` | `const_char_ptr` | Имя переменной для чтения |
+| `name` | `const: @char` | Имя переменной для чтения |
 
 **Тип результата LMX:** `@EXTERN_matvar_t`.
 
@@ -2103,7 +2103,7 @@ EXTERN matvar_t * Mat_VarReadInfo ( mat_t * mat , const char * name )
 
 **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-**Форма вызова [`Mat_VarReadInfo`](../document.lm2#L69649):**
+**Форма вызова [`Mat_VarReadInfo`](../document.lm2#L69680):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadInfo(input_mat input_name)
@@ -2118,7 +2118,7 @@ document\matrix\matio\Mat_VarReadInfo(input_mat input_name)
 
 **Реализация C:** [mat.c:2875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2875)
 
-Источник: [mat.c:2863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2863) · [matio.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L324)
+Источник: [mat.c:2863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2863) · [matio.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-324) · [Адаптер LMX: document.lm2:69663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69663)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -2142,7 +2142,7 @@ EXTERN matvar_t * Mat_VarReadNext ( mat_t * mat )
 
 **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-**Форма вызова [`Mat_VarReadNext`](../document.lm2#L69998):**
+**Форма вызова [`Mat_VarReadNext`](../document.lm2#L70030):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadNext(input_mat)
@@ -2157,7 +2157,7 @@ document\matrix\matio\Mat_VarReadNext(input_mat)
 
 **Реализация C:** [mat.c:2989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2989)
 
-Источник: [mat.c:2980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2980) · [matio.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L325)
+Источник: [mat.c:2980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2980) · [matio.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-325) · [Адаптер LMX: document.lm2:70023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70023)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -2181,7 +2181,7 @@ EXTERN matvar_t * Mat_VarReadNextInfo ( mat_t * mat )
 
 **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-**Форма вызова [`Mat_VarReadNextInfo`](../document.lm2#L70005):**
+**Форма вызова [`Mat_VarReadNextInfo`](../document.lm2#L70037):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadNextInfo(input_mat)
@@ -2196,7 +2196,7 @@ document\matrix\matio\Mat_VarReadNextInfo(input_mat)
 
 **Реализация C:** [mat.c:2806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2806)
 
-Источник: [mat.c:2795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2795) · [matio.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L327)
+Источник: [mat.c:2795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2795) · [matio.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-327) · [Адаптер LMX: document.lm2:70023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70023)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -2212,7 +2212,7 @@ document\matrix\matio\Mat_VarReadNextInfo(input_mat)
 |---|---|---|
 | `mat` | `@mat_t` | pointer на файл MAT. |
 | `pred` | `mat_iter_pred_t` | callback пользователя |
-| `user_data` | `const_void_ptr` | Пользовательские данные, которые будут переданы в callback |
+| `user_data` | `const: @` | Пользовательские данные, которые будут переданы в callback |
 
 **Тип результата LMX:** `@EXTERN_matvar_t`.
 
@@ -2222,7 +2222,7 @@ EXTERN matvar_t * Mat_VarReadNextInfoPredicate ( mat_t * mat , mat_iter_pred_t p
 
 **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-**Форма вызова [`Mat_VarReadNextInfoPredicate`](../document.lm2#L69665):**
+**Форма вызова [`Mat_VarReadNextInfoPredicate`](../document.lm2#L69696):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadNextInfoPredicate(input_mat input_pred input_user_data)
@@ -2239,7 +2239,7 @@ document\matrix\matio\Mat_VarReadNextInfoPredicate(input_mat input_pred input_us
 
 **Реализация C:** [mat.c:2826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2826)
 
-Источник: [mat.c:2811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2811) · [matio.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L328)
+Источник: [mat.c:2811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2811) · [matio.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-328) · [Адаптер LMX: document.lm2:69685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69685)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -2255,7 +2255,7 @@ document\matrix\matio\Mat_VarReadNextInfoPredicate(input_mat input_pred input_us
 |---|---|---|
 | `mat` | `@mat_t` | pointer на файл MAT. |
 | `pred` | `mat_iter_pred_t` | Необязательный обработчик отбора переменных по имени и пользовательскому контексту; нулевой результат пропускает переменную, а нулевой указатель принимает все. † |
-| `user_data` | `const_void_ptr` | Заданный приложением контекст, связанный с операцией или объектом. † |
+| `user_data` | `const: @` | Заданный приложением контекст, связанный с операцией или объектом. † |
 
 **Тип результата LMX:** `@EXTERN_matvar_t`.
 
@@ -2265,7 +2265,7 @@ EXTERN matvar_t * Mat_VarReadNextPredicate ( mat_t * mat , mat_iter_pred_t pred 
 
 **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-**Форма вызова [`Mat_VarReadNextPredicate`](../document.lm2#L69674):**
+**Форма вызова [`Mat_VarReadNextPredicate`](../document.lm2#L69706):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadNextPredicate(input_mat input_pred input_user_data)
@@ -2281,7 +2281,7 @@ document\matrix\matio\Mat_VarReadNextPredicate(input_mat input_pred input_user_d
 
 **Реализация C:** [mat.c:3006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-3006)
 
-Источник: [mat.c:2994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2994) · [matio.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L326)
+Источник: [mat.c:2994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2994) · [matio.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-326) · [Адаптер LMX: document.lm2:69685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69685)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -2307,7 +2307,7 @@ EXTERN matvar_t * Mat_VarSetCell ( matvar_t * matvar , int index , matvar_t * ce
 
 **Результат:** pointer на предыдущий элемент ячейки или NULL, если предыдущего элемента ячейки не было или произошла ошибка.
 
-**Форма вызова [`Mat_VarSetCell`](../document.lm2#L69830):**
+**Форма вызова [`Mat_VarSetCell`](../document.lm2#L69862):**
 
 ```lm2
 document\matrix\matio\Mat_VarSetCell(input_matvar input_index input_cell)
@@ -2322,7 +2322,7 @@ document\matrix\matio\Mat_VarSetCell(input_matvar input_index input_cell)
 
 **Реализация C:** [matvar_cell.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=ru#line-181)
 
-Источник: [matvar_cell.c:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_cell.c#L170) · [matio.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L330)
+Источник: [matvar_cell.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=ru#line-170) · [matio.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-330) · [Адаптер LMX: document.lm2:69851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69851)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -2349,7 +2349,7 @@ EXTERN matvar_t * Mat_VarSetStructFieldByIndex ( matvar_t * matvar , size_t fiel
 
 **Результат:** pointer на предыдущее field (NULL, если предыдущего field нет)
 
-**Форма вызова [`Mat_VarSetStructFieldByIndex`](../document.lm2#L69848):**
+**Форма вызова [`Mat_VarSetStructFieldByIndex`](../document.lm2#L69880):**
 
 ```lm2
 document\matrix\matio\Mat_VarSetStructFieldByIndex(input_matvar input_field_index input_index input_field)
@@ -2364,7 +2364,7 @@ document\matrix\matio\Mat_VarSetStructFieldByIndex(input_matvar input_field_inde
 
 **Реализация C:** [matvar_struct.c:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-569)
 
-Источник: [matvar_struct.c:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L556) · [matio.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L331)
+Источник: [matvar_struct.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-556) · [matio.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-331) · [Адаптер LMX: document.lm2:69867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69867)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -2379,7 +2379,7 @@ document\matrix\matio\Mat_VarSetStructFieldByIndex(input_matvar input_field_inde
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `matvar` | `@matvar_t` | pointer на переменную Structure MAT |
-| `field_name` | `const_char_ptr` | Имя field structure |
+| `field_name` | `const: @char` | Имя field structure |
 | `index` | `size_t` | линейный index array structure |
 | `field` | `@matvar_t` | Новая переменная field |
 
@@ -2391,7 +2391,7 @@ EXTERN matvar_t * Mat_VarSetStructFieldByName ( matvar_t * matvar , const char *
 
 **Результат:** pointer на предыдущее field (NULL, если предыдущего field нет)
 
-**Форма вызова [`Mat_VarSetStructFieldByName`](../document.lm2#L69814):**
+**Форма вызова [`Mat_VarSetStructFieldByName`](../document.lm2#L69846):**
 
 ```lm2
 document\matrix\matio\Mat_VarSetStructFieldByName(input_matvar input_field_name input_index input_field)
@@ -2406,7 +2406,7 @@ document\matrix\matio\Mat_VarSetStructFieldByName(input_matvar input_field_name 
 
 **Реализация C:** [matvar_struct.c:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-609)
 
-Источник: [matvar_struct.c:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L597) · [matio.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L333)
+Источник: [matvar_struct.c:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-597) · [matio.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-333) · [Адаптер LMX: document.lm2:69833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69833)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -2432,7 +2432,7 @@ EXTERN int Mat_VarWrite ( mat_t * mat , matvar_t * matvar , enum matio_compressi
 
 **Результат:** 0 об успехе
 
-**Форма вызова [`Mat_VarWrite`](../document.lm2#L69705):**
+**Форма вызова [`Mat_VarWrite`](../document.lm2#L69737):**
 
 ```lm2
 document\matrix\matio\Mat_VarWrite(input_mat input_matvar input_compress)
@@ -2448,7 +2448,7 @@ document\matrix\matio\Mat_VarWrite(input_mat input_matvar input_compress)
 
 **Реализация C:** [mat.c:3101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-3101)
 
-Источник: [mat.c:3088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L3088) · [matio.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L335)
+Источник: [mat.c:3088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-3088) · [matio.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-335) · [Адаптер LMX: document.lm2:69725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69725)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -2512,7 +2512,7 @@ EXTERN int Mat_VarWriteAppend ( mat_t * mat , matvar_t * matvar , enum matio_com
 
 **Результат:** 0 об успехе
 
-**Форма вызова [`Mat_VarWriteAppend`](../document.lm2#L69724):**
+**Форма вызова [`Mat_VarWriteAppend`](../document.lm2#L69756):**
 
 ```lm2
 document\matrix\matio\Mat_VarWriteAppend(input_mat input_matvar input_compress input_dim)
@@ -2527,7 +2527,7 @@ document\matrix\matio\Mat_VarWriteAppend(input_mat input_matvar input_compress i
 
 **Реализация C:** [mat.c:3198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-3198)
 
-Источник: [mat.c:3183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L3183) · [matio.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L336)
+Источник: [mat.c:3183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-3183) · [matio.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-336) · [Адаптер LMX: document.lm2:69742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69742)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -2541,12 +2541,12 @@ document\matrix\matio\Mat_VarWriteAppend(input_mat input_matvar input_compress i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `@const_mat_t` | MAT файл для записи. |
+| `mat` | `const: @mat_t` | MAT файл для записи. |
 | `matvar` | `@matvar_t` | MAT переменная информация для записи |
 | `data` | `@` | pointer на данные для записи |
-| `start` | `const_int_ptr` | array стартовых index |
-| `stride` | `const_int_ptr` | stride данных |
-| `edge` | `const_int_ptr` | array, определяющий число для чтения в каждом направлении |
+| `start` | `const: @int` | array стартовых index |
+| `stride` | `const: @int` | stride данных |
+| `edge` | `const: @int` | array, определяющий число для чтения в каждом направлении |
 
 **Тип результата LMX:** `EXTERN_int`.
 
@@ -2556,7 +2556,7 @@ EXTERN int Mat_VarWriteData ( const mat_t * mat , matvar_t * matvar , void * dat
 
 **Результат:** 1
 
-**Форма вызова [`Mat_VarWriteData`](../document.lm2#L69445):**
+**Форма вызова [`Mat_VarWriteData`](../document.lm2#L69476):**
 
 ```lm2
 document\matrix\matio\Mat_VarWriteData(input_mat input_matvar input_data input_start input_stride input_edge)
@@ -2574,7 +2574,7 @@ document\matrix\matio\Mat_VarWriteData(input_mat input_matvar input_data input_s
 
 **Реализация C:** [mat.c:3078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-3078)
 
-Источник: [mat.c:3062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L3062) · [matio.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L339)
+Источник: [mat.c:3062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-3062) · [matio.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-339) · [Адаптер LMX: document.lm2:69459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69459)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -2588,7 +2588,7 @@ document\matrix\matio\Mat_VarWriteData(input_mat input_matvar input_data input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `@const_mat_t` | MAT файл для записи. |
+| `mat` | `const: @mat_t` | MAT файл для записи. |
 | `matvar` | `@matvar_t` | MAT переменная информация для записи |
 
 **Тип результата LMX:** `EXTERN_int`.
@@ -2599,7 +2599,7 @@ EXTERN int Mat_VarWriteInfo ( const mat_t * mat , matvar_t * matvar )
 
 **Результат:** 1
 
-**Форма вызова [`Mat_VarWriteInfo`](../document.lm2#L69423):**
+**Форма вызова [`Mat_VarWriteInfo`](../document.lm2#L69454):**
 
 ```lm2
 document\matrix\matio\Mat_VarWriteInfo(input_mat input_matvar)
@@ -2618,7 +2618,7 @@ document\matrix\matio\Mat_VarWriteInfo(input_mat input_matvar)
 
 **Реализация C:** [mat.c:3053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-3053)
 
-Источник: [mat.c:3041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L3041) · [matio.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L338)
+Источник: [mat.c:3041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-3041) · [matio.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-338) · [Адаптер LMX: document.lm2:69445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69445)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -2631,7 +2631,7 @@ document\matrix\matio\Mat_VarWriteInfo(input_mat input_matvar)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `level` | `int` | Уровень подробности вывода. |
-| `format` | `const_char_ptr` | Формат message. |
+| `format` | `const: @char` | Формат message. |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -2648,7 +2648,7 @@ EXTERN int Mat_VerbMessage ( int level , const char * format , ... ) MATIO_FORMA
 
 **Реализация C:** [io.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-357)
 
-Источник: [matio.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L267) · [io.c:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L354) · [io.c:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L353)
+Источник: [matio.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-267) · [Описание LMX: knowledge_extra_matio.lmx:109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_matio.lmx&lang=ru#line-109) · [io.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-354) · [io.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-353)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
 
@@ -2660,7 +2660,7 @@ EXTERN int Mat_VerbMessage ( int level , const char * format , ... ) MATIO_FORMA
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `const_char_ptr` | Format string в формате printf. |
+| `format` | `const: @char` | Format string в формате printf. |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -2677,6 +2677,6 @@ EXTERN void Mat_Warning ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
 
 **Реализация C:** [io.c:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-491)
 
-Источник: [matio.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L268) · [io.c:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L487)
+Источник: [matio.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-268) · [Описание LMX: knowledge_extra_matio.lmx:110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_matio.lmx&lang=ru#line-110) · [io.c:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-487)
 
 **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)

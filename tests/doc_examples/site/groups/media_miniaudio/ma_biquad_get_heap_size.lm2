@@ -1,5 +1,5 @@
 BiquadBudget:
-    @audio\miniaudio\const_ma_biquad_config: stereo
+    const: @audio\miniaudio\ma_biquad_config: stereo
     return: int
     run:
         size_t: bytes 0

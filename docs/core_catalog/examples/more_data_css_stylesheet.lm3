@@ -20,7 +20,7 @@ CssStylesheet:
         options\resolve := CssNative\resolveUrlCallback()
         Standard\assert(document\css\css_stylesheet_create(@options, @sheet) = CssNative\CSS_OK())
         Standard\assert(document\css\css_stylesheet_size(sheet, @before) = CssNative\CSS_OK())
-        document\css\libcss\css_error: status document\css\css_stylesheet_append_data(sheet, (cast: (const_uint8_t_ptr) @text[0]), Standard\strlen(@text[0]))
+        document\css\libcss\css_error: status document\css\css_stylesheet_append_data(sheet, (cast: (const: @uint8_t) @text[0]), Standard\strlen(@text[0]))
         Standard\assert(status = CssNative\CSS_OK() || status = CssNative\CSS_NEEDDATA())
         Standard\assert(document\css\css_stylesheet_data_done(sheet) = CssNative\CSS_OK())
         Standard\assert(document\css\css_stylesheet_size(sheet, @after) = CssNative\CSS_OK() && after > before)

@@ -10,7 +10,7 @@ Open a fresh binary output file. For a 16 × 16 black frame supply 1024 zero byt
 ```lm2
 BlackVideoFrame:
     @FILE: file
-    const_uchar_ptr: pixels
+    const: @uchar: pixels
     run:
         int: width 16
         int: height 16
@@ -44,7 +44,7 @@ To get a header file for this, either cut and paste the header, or create jo_mpe
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fp` | `@FILE` | C file stream used by the operation. † |
-| `rgbx` | `const_uchar_ptr` | Input frame pixels stored as four bytes per pixel with red, green and blue followed by an unused byte. † |
+| `rgbx` | `const: @uchar` | Input frame pixels stored as four bytes per pixel with red, green and blue followed by an unused byte. † |
 | `width` | `int` | Input frame width in pixels. † |
 | `height` | `int` | Input frame height in pixels. † |
 | `fps` | `int` | Requested MPEG video frame rate in frames per second. † |
@@ -55,7 +55,7 @@ extern void jo_write_mpeg ( FILE * fp , const unsigned char * rgbx , int width ,
 
 **Native result:** `void`.
 
-**Call shape [`jo_write_mpeg`](../video.lm2#L2336):**
+**Call shape [`jo_write_mpeg`](../video.lm2#L2317):**
 
 ```lm2
 video\jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_fps)
@@ -68,7 +68,7 @@ Returns false on failure
 
 </details>
 
-Source: [jo_mpeg.cpp:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mpeg/jo_mpeg.cpp#L39) · [jo_mpeg.cpp:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mpeg/jo_mpeg.cpp#L44)
+Source: [jo_mpeg.cpp:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_mpeg%2Fjo_mpeg.cpp&lang=en#line-39) · [jo_mpeg.cpp:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_mpeg%2Fjo_mpeg.cpp&lang=en#line-44)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MPEG-1](https://en.wikipedia.org/wiki/MPEG-1) · [Author's source: jo_mpeg](https://www.jonolick.com/code.html)
 

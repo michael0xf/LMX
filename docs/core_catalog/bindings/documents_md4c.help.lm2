@@ -54,16 +54,16 @@ C99Help_documents_md4c:
             []char: meaning "A live callback collector recording block/span/text events."
     ---
     Contracts:
-        ObserveEventCount :: (@document\markup\md4c\const_MD_CHAR: input0; document\markup\md4c\MD_SIZE: input1; @document\markup\md4c\const_MD_PARSER: input2; @: input3; int: nativeResult; return: size_t)
-        ObserveHeadingLevel :: (@document\markup\md4c\const_MD_CHAR: input0; document\markup\md4c\MD_SIZE: input1; @document\markup\md4c\const_MD_PARSER: input2; @: input3; int: nativeResult; return: uint)
-        ObserveHeadingText :: (@document\markup\md4c\const_MD_CHAR: input0; document\markup\md4c\MD_SIZE: input1; @document\markup\md4c\const_MD_PARSER: input2; @: input3; int: nativeResult; return: []uint8_t)
-        ObserveBalancedHeadingEvents :: (@document\markup\md4c\const_MD_CHAR: input0; document\markup\md4c\MD_SIZE: input1; @document\markup\md4c\const_MD_PARSER: input2; @: input3; int: nativeResult; return: int)
+        ObserveEventCount :: (const: @document\markup\md4c\MD_CHAR: input0; document\markup\md4c\MD_SIZE: input1; const: @document\markup\md4c\MD_PARSER: input2; @: input3; int: nativeResult; return: size_t)
+        ObserveHeadingLevel :: (const: @document\markup\md4c\MD_CHAR: input0; document\markup\md4c\MD_SIZE: input1; const: @document\markup\md4c\MD_PARSER: input2; @: input3; int: nativeResult; return: uint)
+        ObserveHeadingText :: (const: @document\markup\md4c\MD_CHAR: input0; document\markup\md4c\MD_SIZE: input1; const: @document\markup\md4c\MD_PARSER: input2; @: input3; int: nativeResult; return: []uint8_t)
+        ObserveBalancedHeadingEvents :: (const: @document\markup\md4c\MD_CHAR: input0; document\markup\md4c\MD_SIZE: input1; const: @document\markup\md4c\MD_PARSER: input2; @: input3; int: nativeResult; return: int)
     ---
     Examples:
         usage:
-            @document\markup\md4c\const_MD_CHAR: text
+            const: @document\markup\md4c\MD_CHAR: text
             document\markup\md4c\MD_SIZE: size
-            @document\markup\md4c\const_MD_PARSER: parser
+            const: @document\markup\md4c\MD_PARSER: parser
             @: userdata
             return: int
             run:
@@ -97,9 +97,9 @@ C99Help_documents_md4c:
             []char: resultType "int"
             []char: expected "1"
         behavior:
-            @document\markup\md4c\const_MD_CHAR: text
+            const: @document\markup\md4c\MD_CHAR: text
             document\markup\md4c\MD_SIZE: size
-            @document\markup\md4c\const_MD_PARSER: parser
+            const: @document\markup\md4c\MD_PARSER: parser
             @: userdata
             @C99Help_documents_md4c\Contracts\ObserveEventCount: observeEventCount
             @C99Help_documents_md4c\Contracts\ObserveHeadingLevel: observeHeadingLevel
@@ -112,9 +112,9 @@ C99Help_documents_md4c:
                 @C99Help_documents_md4c\Contracts\ObserveHeadingLevel: savedHeadingLevel observeHeadingLevel
                 @C99Help_documents_md4c\Contracts\ObserveHeadingText: savedHeadingText observeHeadingText
                 @C99Help_documents_md4c\Contracts\ObserveBalancedHeadingEvents: savedBalancedHeadingEvents observeBalancedHeadingEvents
-                @document\markup\md4c\const_MD_CHAR: input00_00 text
+                const: @document\markup\md4c\MD_CHAR: input00_00 text
                 document\markup\md4c\MD_SIZE: input00_01 size
-                @document\markup\md4c\const_MD_PARSER: input00_02 parser
+                const: @document\markup\md4c\MD_PARSER: input00_02 parser
                 @: input00_03 userdata
                 int: actual00 C99Help_documents_md4c\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != (0)

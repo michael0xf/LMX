@@ -10,7 +10,7 @@ Group: `document\xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L107393) | XML parsing, creation and editing, XPath queries and document validation. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L107329) | XML parsing, creation and editing, XPath queries and document validation. |
 
 <a id="purpose-write"></a>
 ## Streaming output and serialization
@@ -24,11 +24,11 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 | `writer`, `doc`, `ctxt`, `node` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `format`, `name`, `content`, `varargs`, `argptr`, `prefix`, `namespaceURI`, `len` | Element/attribute name/namespace, text and length; format receives formatting values. Indent/quotechar/standalone controls XML serialization. |
 
-- [`document\xml\xmlFreeTextWriter`](../../docs/core_catalog/bindings/document.lm2#L120394)
+- [`document\xml\xmlFreeTextWriter`](../../docs/core_catalog/bindings/document.lm2#L120304)
 
   Deallocate all the resources associated to the writer
 
-  **Call shape [`xmlFreeTextWriter`](../../docs/core_catalog/bindings/document.lm2#L120394):**
+  **Call shape [`xmlFreeTextWriter`](../../docs/core_catalog/bindings/document.lm2#L120304):**
 
   ```lm2
   document\xml\libxml2\xmlFreeTextWriter(input_writer)
@@ -36,19 +36,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-447)
 
-  Source: [xmlwriter.c:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L441) · [xmlwriter.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L49)
+  Source: [xmlwriter.c:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-441) · [xmlwriter.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-49) · [LMX adapter: document.lm2:120299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-120299)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6f964c6f06adf350).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L119120)
+- [`document\xml\xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L119030)
 
   Constructors & Destructor
 
   **Result:** the new xmlTextWriter or NULL in case of error
 
-  **Call shape [`xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L119120):**
+  **Call shape [`xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L119030):**
 
   ```lm2
   document\xml\libxml2\xmlNewTextWriter(input_out)
@@ -65,19 +65,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-166)
 
-  Source: [xmlwriter.c:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L157) · [xmlwriter.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L33)
+  Source: [xmlwriter.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-157) · [xmlwriter.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-33) · [LMX adapter: document.lm2:119023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-119023)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a366f744942abbe8).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L110558)
+- [`document\xml\xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L110448)
 
   Create a new xmlTextWriter structure with `doc` as output
 
   **Result:** the new xmlTextWriter or NULL in case of error
 
-  **Call shape [`xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L110558):**
+  **Call shape [`xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L110448):**
 
   ```lm2
   document\xml\libxml2\xmlNewTextWriterDoc(input_doc input_compression)
@@ -85,19 +85,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-337)
 
-  Source: [xmlwriter.c:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L329) · [xmlwriter.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L45)
+  Source: [xmlwriter.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-329) · [xmlwriter.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-45) · [LMX adapter: document.lm2:110439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-110439)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_322d9762552e0acb).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L108628)
+- [`document\xml\xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L108502)
 
   Create a new xmlTextWriter structure with `uri` as output
 
   **Result:** the new xmlTextWriter or NULL in case of error
 
-  **Call shape [`xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L108628):**
+  **Call shape [`xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L108502):**
 
   ```lm2
   document\xml\libxml2\xmlNewTextWriterFilename(input_uri input_compression)
@@ -117,15 +117,15 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-225)
 
-  Source: [xmlwriter.c:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L217) · [xmlwriter.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L39)
+  Source: [xmlwriter.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-217) · [xmlwriter.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-39) · [LMX adapter: document.lm2:108493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108493)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f300d6ea54c56519).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L110940)
+- [`document\xml\xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L110830)
 
-  **Call shape [`xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L110940):**
+  **Call shape [`xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L110830):**
 
   ```lm2
   document\xml\libxml2\xmlNewTextWriterMemory(input_buf input_compression)
@@ -133,15 +133,15 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-259)
 
-  Source: [xmlwriter.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L41)
+  Source: [xmlwriter.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-41) · [LMX adapter: document.lm2:110823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-110823)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f440a3c1dcc377db).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L113769)
+- [`document\xml\xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L113665)
 
-  **Call shape [`xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L113769):**
+  **Call shape [`xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L113665):**
 
   ```lm2
   document\xml\libxml2\xmlNewTextWriterPushParser(input_ctxt input_compression)
@@ -149,19 +149,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-295)
 
-  Source: [xmlwriter.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L43)
+  Source: [xmlwriter.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-43) · [LMX adapter: document.lm2:113657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-113657)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9e86eef5c6dd226d).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L112173)
+- [`document\xml\xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L112067)
 
   Create a new xmlTextWriter structure with `doc` as output starting at `node`
 
   **Result:** the new xmlTextWriter or NULL in case of error
 
-  **Call shape [`xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L112173):**
+  **Call shape [`xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L112067):**
 
   ```lm2
   document\xml\libxml2\xmlNewTextWriterTree(input_doc input_node input_compression)
@@ -169,19 +169,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-396)
 
-  Source: [xmlwriter.c:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L386) · [xmlwriter.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L47)
+  Source: [xmlwriter.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-386) · [xmlwriter.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-47) · [LMX adapter: document.lm2:112056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112056)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_12b9cc3105653c08).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L120287)
+- [`document\xml\xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L120197)
 
   Flushes and closes the output buffer.
 
   **Result:** an xmlParserErrors code.
 
-  **Call shape [`xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L120287):**
+  **Call shape [`xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L120197):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterClose(input_writer)
@@ -196,19 +196,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:4098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-4098)
 
-  Source: [xmlwriter.c:4089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L4089) · [xmlwriter.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L481)
+  Source: [xmlwriter.c:4089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-4089) · [xmlwriter.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-481) · [LMX adapter: document.lm2:120190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-120190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bf1b107c2a55d00c).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L120294)
+- [`document\xml\xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L120204)
 
   End the current xml element.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L120294):**
+  **Call shape [`xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L120204):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndAttribute(input_writer)
@@ -216,19 +216,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:1854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1854)
 
-  Source: [xmlwriter.c:1847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1847) · [xmlwriter.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L200)
+  Source: [xmlwriter.c:1847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1847) · [xmlwriter.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-200) · [LMX adapter: document.lm2:120190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-120190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a7b219363f4f15c0).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L120301)
+- [`document\xml\xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L120211)
 
   End an xml CDATA section.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L120301):**
+  **Call shape [`xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L120211):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndCDATA(input_writer)
@@ -236,19 +236,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:2593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2593)
 
-  Source: [xmlwriter.c:2586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2586) · [xmlwriter.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L283)
+  Source: [xmlwriter.c:2586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2586) · [xmlwriter.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-283) · [LMX adapter: document.lm2:120190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-120190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_efff81943ea33e80).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L120308)
+- [`document\xml\xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L120218)
 
   End the current xml comment.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L120308):**
+  **Call shape [`xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L120218):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndComment(input_writer)
@@ -256,19 +256,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-775)
 
-  Source: [xmlwriter.c:768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L768) · [xmlwriter.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L72)
+  Source: [xmlwriter.c:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-768) · [xmlwriter.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-72) · [LMX adapter: document.lm2:120190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-120190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4d72d942b01a0c37).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L120343)
+- [`document\xml\xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L120253)
 
   End an xml document. All open elements are closed, and the content is flushed to the output.
 
   **Result:** the bytes written or -1 in case of error
 
-  **Call shape [`xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L120343):**
+  **Call shape [`xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L120253):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndDocument(input_writer)
@@ -276,19 +276,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-605)
 
-  Source: [xmlwriter.c:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L597) · [xmlwriter.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L64)
+  Source: [xmlwriter.c:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-597) · [xmlwriter.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-64) · [LMX adapter: document.lm2:120190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-120190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c2aa374913e5915f).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L120350)
+- [`document\xml\xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L120260)
 
   End the current xml element.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L120350):**
+  **Call shape [`xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L120260):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndElement(input_writer)
@@ -296,19 +296,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:1073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1073)
 
-  Source: [xmlwriter.c:1066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1066) · [xmlwriter.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L100)
+  Source: [xmlwriter.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1066) · [xmlwriter.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-100) · [LMX adapter: document.lm2:120190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-120190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dbcd6bd04f5d285b).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L120357)
+- [`document\xml\xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L120267)
 
   End the current xml PI.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L120357):**
+  **Call shape [`xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L120267):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndPI(input_writer)
@@ -316,19 +316,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:2379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2379)
 
-  Source: [xmlwriter.c:2372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2372) · [xmlwriter.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L254)
+  Source: [xmlwriter.c:2372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2372) · [xmlwriter.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-254) · [LMX adapter: document.lm2:120190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-120190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1c1cfc730847821d).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L120364)
+- [`document\xml\xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L120274)
 
   misc
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L120364):**
+  **Call shape [`xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L120274):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterFlush(input_writer)
@@ -343,19 +343,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:4074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-4074)
 
-  Source: [xmlwriter.c:4067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L4067) · [xmlwriter.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L477)
+  Source: [xmlwriter.c:4067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-4067) · [xmlwriter.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-477) · [LMX adapter: document.lm2:120190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-120190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4dd08a59b906a586).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L120371)
+- [`document\xml\xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L120281)
 
   End the current xml element. Writes an end tag even if the element is empty
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L120371):**
+  **Call shape [`xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L120281):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterFullEndElement(input_writer)
@@ -363,19 +363,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1163)
 
-  Source: [xmlwriter.c:1156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1156) · [xmlwriter.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L101)
+  Source: [xmlwriter.c:1156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1156) · [xmlwriter.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-101) · [LMX adapter: document.lm2:120190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-120190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cf5620fb7538f0fd).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L115701)
+- [`document\xml\xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L115603)
 
   Indentation
 
   **Result:** -1 on error or 0 otherwise.
 
-  **Call shape [`xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L115701):**
+  **Call shape [`xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L115603):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterSetIndent(input_writer input_indent)
@@ -390,19 +390,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:4425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-4425)
 
-  Source: [xmlwriter.c:4417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L4417) · [xmlwriter.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L464)
+  Source: [xmlwriter.c:4417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-4417) · [xmlwriter.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-464) · [LMX adapter: document.lm2:115594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115594)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dba8415bb8a9a184).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L115889)
+- [`document\xml\xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L115791)
 
   Set string indentation.
 
   **Result:** -1 on error or 0 otherwise.
 
-  **Call shape [`xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L115889):**
+  **Call shape [`xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L115791):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterSetIndentString(input_writer input_str)
@@ -410,19 +410,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:4444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-4444)
 
-  Source: [xmlwriter.c:4436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L4436) · [xmlwriter.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L470)
+  Source: [xmlwriter.c:4436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-4436) · [xmlwriter.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-470) · [LMX adapter: document.lm2:115782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115782)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e7400c859c4f0b15).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L116232)
+- [`document\xml\xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L116134)
 
   Set the character used for quoting attributes.
 
   **Result:** -1 on error or 0 otherwise.
 
-  **Call shape [`xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L116232):**
+  **Call shape [`xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L116134):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterSetQuoteChar(input_writer input_quotechar)
@@ -430,19 +430,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:4467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-4467)
 
-  Source: [xmlwriter.c:4459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L4459) · [xmlwriter.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L474)
+  Source: [xmlwriter.c:4459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-4459) · [xmlwriter.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-474) · [LMX adapter: document.lm2:116125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-116125)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c76b122887941fe7).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L115852)
+- [`document\xml\xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L115754)
 
   Attributes
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L115852):**
+  **Call shape [`xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L115754):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartAttribute(input_writer input_name)
@@ -457,19 +457,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:1694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1694)
 
-  Source: [xmlwriter.c:1686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1686) · [xmlwriter.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L186)
+  Source: [xmlwriter.c:1686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1686) · [xmlwriter.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-186) · [LMX adapter: document.lm2:115745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115745)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c4c1b9751481adc7).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116191)
+- [`document\xml\xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116093)
 
   Start an xml attribute with namespace support.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116191):**
+  **Call shape [`xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116093):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartAttributeNS(input_writer input_prefix input_name input_namespaceURI)
@@ -477,19 +477,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:1758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1758)
 
-  Source: [xmlwriter.c:1748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1748) · [xmlwriter.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L192)
+  Source: [xmlwriter.c:1748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1748) · [xmlwriter.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-192) · [LMX adapter: document.lm2:116080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-116080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_51d6c54f1f9dc74c).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L120378)
+- [`document\xml\xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L120288)
 
   CDATA
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L120378):**
+  **Call shape [`xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L120288):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartCDATA(input_writer)
@@ -504,19 +504,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:2516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2516)
 
-  Source: [xmlwriter.c:2509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2509) · [xmlwriter.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L279)
+  Source: [xmlwriter.c:2509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2509) · [xmlwriter.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-279) · [LMX adapter: document.lm2:120190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-120190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_445775d7c72902ae).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L120385)
+- [`document\xml\xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L120295)
 
   Comments
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L120385):**
+  **Call shape [`xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L120295):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartComment(input_writer)
@@ -531,19 +531,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-693)
 
-  Source: [xmlwriter.c:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L686) · [xmlwriter.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L67)
+  Source: [xmlwriter.c:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-686) · [xmlwriter.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-67) · [LMX adapter: document.lm2:120190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-120190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_42df5c5263484510).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L115614)
+- [`document\xml\xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L115516)
 
   Document
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L115614):**
+  **Call shape [`xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L115516):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartDocument(input_writer input_version input_encoding input_standalone)
@@ -558,19 +558,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-487)
 
-  Source: [xmlwriter.c:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L477) · [xmlwriter.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L56)
+  Source: [xmlwriter.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-477) · [xmlwriter.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-56) · [LMX adapter: document.lm2:115503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115503)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6f1ad92701837bd4).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L115876)
+- [`document\xml\xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L115778)
 
   Elements
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L115876):**
+  **Call shape [`xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L115778):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartElement(input_writer input_name)
@@ -585,19 +585,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-914)
 
-  Source: [xmlwriter.c:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L906) · [xmlwriter.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L87)
+  Source: [xmlwriter.c:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-906) · [xmlwriter.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-87) · [LMX adapter: document.lm2:115745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115745)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d70c0ea22e04b775).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L116201)
+- [`document\xml\xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L116103)
 
   Start an xml element with namespace support.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L116201):**
+  **Call shape [`xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L116103):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartElementNS(input_writer input_prefix input_name input_namespaceURI)
@@ -605,19 +605,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:1009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1009)
 
-  Source: [xmlwriter.c:999](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L999) · [xmlwriter.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L93)
+  Source: [xmlwriter.c:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-999) · [xmlwriter.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-93) · [LMX adapter: document.lm2:116080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-116080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8ec99a7302cd4bec).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L115902)
+- [`document\xml\xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L115804)
 
   PI's
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L115902):**
+  **Call shape [`xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L115804):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartPI(input_writer input_target)
@@ -632,19 +632,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:2285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2285)
 
-  Source: [xmlwriter.c:2277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2277) · [xmlwriter.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L248)
+  Source: [xmlwriter.c:2277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2277) · [xmlwriter.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-248) · [LMX adapter: document.lm2:115795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115795)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_70f43218b35103d1).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L115999)
+- [`document\xml\xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L115901)
 
   Write an xml attribute.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L115999):**
+  **Call shape [`xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L115901):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteAttribute(input_writer input_name input_content)
@@ -652,19 +652,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:1956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1956)
 
-  Source: [xmlwriter.c:1947](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1947) · [xmlwriter.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L217)
+  Source: [xmlwriter.c:1947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1947) · [xmlwriter.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-217) · [LMX adapter: document.lm2:115890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115890)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_12394be7de5ff0c8).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116135)
+- [`document\xml\xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116037)
 
   Write an xml attribute.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116135):**
+  **Call shape [`xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116037):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteAttributeNS(input_writer input_prefix input_name input_namespaceURI input_content)
@@ -672,13 +672,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:2055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2055)
 
-  Source: [xmlwriter.c:2044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2044) · [xmlwriter.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L237)
+  Source: [xmlwriter.c:2044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2044) · [xmlwriter.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-237) · [LMX adapter: document.lm2:116022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-116022)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bd79abee99e49b98).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L115634)
+- [`document\xml\xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L115536)
 
   Write an base64 encoded xml text.
 
@@ -689,7 +689,7 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   should know better the actual data and if it's reaching the end
   of the buffer or not.
 
-  **Call shape [`xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L115634):**
+  **Call shape [`xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L115536):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteBase64(input_writer input_data input_start input_len)
@@ -697,19 +697,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:1562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1562)
 
-  Source: [xmlwriter.c:1547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1547) · [xmlwriter.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L179)
+  Source: [xmlwriter.c:1547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1547) · [xmlwriter.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-179) · [LMX adapter: document.lm2:115521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115521)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0409ee84414de91d).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L115644)
+- [`document\xml\xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L115546)
 
   Write a BinHex encoded xml text.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L115644):**
+  **Call shape [`xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L115546):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteBinHex(input_writer input_data input_start input_len)
@@ -717,19 +717,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:1650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1650)
 
-  Source: [xmlwriter.c:1640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1640) · [xmlwriter.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L182)
+  Source: [xmlwriter.c:1640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1640) · [xmlwriter.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-182) · [LMX adapter: document.lm2:115521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115521)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_60469bf6ec859a17).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L115815)
+- [`document\xml\xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L115717)
 
   Write an xml CDATA.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L115815):**
+  **Call shape [`xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L115717):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteCDATA(input_writer input_content)
@@ -737,19 +737,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:2686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2686)
 
-  Source: [xmlwriter.c:2678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2678) · [xmlwriter.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L297)
+  Source: [xmlwriter.c:2678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2678) · [xmlwriter.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-297) · [LMX adapter: document.lm2:115708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115708)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_08e95ffd135b1431).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L115823)
+- [`document\xml\xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L115725)
 
   Write an xml comment.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L115823):**
+  **Call shape [`xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L115725):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteComment(input_writer input_content)
@@ -757,19 +757,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-884)
 
-  Source: [xmlwriter.c:876](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L876) · [xmlwriter.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L82)
+  Source: [xmlwriter.c:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-876) · [xmlwriter.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-82) · [LMX adapter: document.lm2:115708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115708)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f4f947d61970eda).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L116026)
+- [`document\xml\xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L115928)
 
   Write an xml element.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L116026):**
+  **Call shape [`xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L115928):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteElement(input_writer input_name input_content)
@@ -777,19 +777,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:2147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2147)
 
-  Source: [xmlwriter.c:2138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2138) · [xmlwriter.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L118)
+  Source: [xmlwriter.c:2138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2138) · [xmlwriter.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-118) · [LMX adapter: document.lm2:115890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115890)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2a47cbc874f0db43).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L116146)
+- [`document\xml\xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L116048)
 
   Write an xml element with namespace support.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L116146):**
+  **Call shape [`xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L116048):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteElementNS(input_writer input_prefix input_name input_namespaceURI input_content)
@@ -797,7 +797,7 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:2248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2248)
 
-  Source: [xmlwriter.c:2237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2237) · [xmlwriter.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L138)
+  Source: [xmlwriter.c:2237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2237) · [xmlwriter.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-138) · [LMX adapter: document.lm2:116022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-116022)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e5c0476d3b338007).
 
@@ -811,7 +811,7 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:1902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1902)
 
-  Source: [xmlwriter.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L203) · [xmlwriter.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L207)
+  Source: [xmlwriter.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-203) · [LMX description: scientific_formats_libxml2.lmx:1419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_libxml2.lmx&lang=en#line-1419) · [xmlwriter.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-207) · [LMX description: scientific_formats_libxml2.lmx:1419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_libxml2.lmx&lang=en#line-1419)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4209693626ab5d74).
 
@@ -823,7 +823,7 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:1991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1991)
 
-  Source: [xmlwriter.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L223) · [xmlwriter.c:1986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1986)
+  Source: [xmlwriter.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-223) · [LMX description: scientific_formats_libxml2.lmx:1420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_libxml2.lmx&lang=en#line-1420) · [xmlwriter.c:1986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1986)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f4bb53c15b801076).
 
@@ -837,7 +837,7 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:2636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2636)
 
-  Source: [xmlwriter.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L285) · [xmlwriter.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L289)
+  Source: [xmlwriter.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-285) · [LMX description: scientific_formats_libxml2.lmx:1421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_libxml2.lmx&lang=en#line-1421) · [xmlwriter.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-289) · [LMX description: scientific_formats_libxml2.lmx:1421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_libxml2.lmx&lang=en#line-1421)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f810a9ca559ef992).
 
@@ -849,7 +849,7 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-831)
 
-  Source: [xmlwriter.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L74) · [xmlwriter.c:826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L826)
+  Source: [xmlwriter.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-74) · [LMX description: scientific_formats_libxml2.lmx:1422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_libxml2.lmx&lang=en#line-1422) · [xmlwriter.c:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-826)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c2766b5505befa70).
 
@@ -863,7 +863,7 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:2093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2093)
 
-  Source: [xmlwriter.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L104) · [xmlwriter.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L108)
+  Source: [xmlwriter.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-104) · [LMX description: scientific_formats_libxml2.lmx:1427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_libxml2.lmx&lang=en#line-1427) · [xmlwriter.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-108) · [LMX description: scientific_formats_libxml2.lmx:1427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_libxml2.lmx&lang=en#line-1427)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d643f76b34902ffc).
 
@@ -875,7 +875,7 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:2184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2184)
 
-  Source: [xmlwriter.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L124) · [xmlwriter.c:2179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2179)
+  Source: [xmlwriter.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-124) · [LMX description: scientific_formats_libxml2.lmx:1428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_libxml2.lmx&lang=en#line-1428) · [xmlwriter.c:2179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2179)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b81ec6489c863e6f).
 
@@ -889,7 +889,7 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:2431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2431)
 
-  Source: [xmlwriter.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L256) · [xmlwriter.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L260)
+  Source: [xmlwriter.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-256) · [LMX description: scientific_formats_libxml2.lmx:1429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_libxml2.lmx&lang=en#line-1429) · [xmlwriter.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-260) · [LMX description: scientific_formats_libxml2.lmx:1429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_libxml2.lmx&lang=en#line-1429)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_081eaaf6ea14dce5).
 
@@ -903,7 +903,7 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:1246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1246)
 
-  Source: [xmlwriter.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L148) · [xmlwriter.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L152)
+  Source: [xmlwriter.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-148) · [LMX description: scientific_formats_libxml2.lmx:1430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_libxml2.lmx&lang=en#line-1430) · [xmlwriter.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-152) · [LMX description: scientific_formats_libxml2.lmx:1430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_libxml2.lmx&lang=en#line-1430)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f85729d097a805b).
 
@@ -915,19 +915,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1364)
 
-  Source: [xmlwriter.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L165) · [xmlwriter.c:1359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1359)
+  Source: [xmlwriter.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-165) · [LMX description: scientific_formats_libxml2.lmx:1431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_libxml2.lmx&lang=en#line-1431) · [xmlwriter.c:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1359)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d658fc9a698e6d2c).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L116041)
+- [`document\xml\xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L115943)
 
   Write an xml PI.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L116041):**
+  **Call shape [`xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L115943):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWritePI(input_writer input_target input_content)
@@ -935,19 +935,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:2484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2484)
 
-  Source: [xmlwriter.c:2475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2475) · [xmlwriter.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L270)
+  Source: [xmlwriter.c:2475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2475) · [xmlwriter.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-270) · [LMX adapter: document.lm2:115932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ed5c3f84f146df1e).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L115831)
+- [`document\xml\xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L115733)
 
   Write a raw xml text.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L115831):**
+  **Call shape [`xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L115733):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteRaw(input_writer input_content)
@@ -955,19 +955,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:1350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1350)
 
-  Source: [xmlwriter.c:1342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1342) · [xmlwriter.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L163)
+  Source: [xmlwriter.c:1342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1342) · [xmlwriter.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-163) · [LMX adapter: document.lm2:115708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115708)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_001db19dfc4ffded).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L115983)
+- [`document\xml\xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L115885)
 
   Write an xml text. TODO: what about entities and special chars??
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L115983):**
+  **Call shape [`xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L115885):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteRawLen(input_writer input_content input_len)
@@ -975,19 +975,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:1298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1298)
 
-  Source: [xmlwriter.c:1288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1288) · [xmlwriter.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L160)
+  Source: [xmlwriter.c:1288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1288) · [xmlwriter.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-160) · [LMX adapter: document.lm2:115874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115874)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_384f8b7fd1dd37dc).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L115839)
+- [`document\xml\xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L115741)
 
   Write an xml text.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L115839):**
+  **Call shape [`xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L115741):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteString(input_writer input_content)
@@ -995,19 +995,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:1417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1417)
 
-  Source: [xmlwriter.c:1409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1409) · [xmlwriter.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L176)
+  Source: [xmlwriter.c:1409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1409) · [xmlwriter.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-176) · [LMX adapter: document.lm2:115708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115708)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_eb5942106a8fce7c).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L115920)
+- [`document\xml\xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L115822)
 
   Write a formatted xml attribute.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L115920):**
+  **Call shape [`xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L115822):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatAttribute(input_writer input_name input_format input_argptr)
@@ -1015,19 +1015,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:1927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1927)
 
-  Source: [xmlwriter.c:1917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1917) · [xmlwriter.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L212)
+  Source: [xmlwriter.c:1917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1917) · [xmlwriter.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-212) · [LMX adapter: document.lm2:115809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115809)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c0612086db41bb0d).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116084)
+- [`document\xml\xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L115986)
 
   Write a formatted xml attribute.with namespace support
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116084):**
+  **Call shape [`xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L115986):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatAttributeNS(input_writer input_prefix input_name input_namespaceURI input_format input_argptr)
@@ -1035,19 +1035,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:2021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2021)
 
-  Source: [xmlwriter.c:2009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2009) · [xmlwriter.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L230)
+  Source: [xmlwriter.c:2009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2009) · [xmlwriter.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-230) · [LMX adapter: document.lm2:115969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115969)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_21c51a6288be8c15).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L115660)
+- [`document\xml\xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L115562)
 
   Write a formatted xml CDATA.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L115660):**
+  **Call shape [`xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L115562):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatCDATA(input_writer input_format input_argptr)
@@ -1055,19 +1055,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:2659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2659)
 
-  Source: [xmlwriter.c:2650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2650) · [xmlwriter.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L293)
+  Source: [xmlwriter.c:2650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2650) · [xmlwriter.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-293) · [LMX adapter: document.lm2:115551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115551)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_34ad78704ab11f1b).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L115669)
+- [`document\xml\xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L115571)
 
   Write an xml comment.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L115669):**
+  **Call shape [`xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L115571):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatComment(input_writer input_format input_argptr)
@@ -1075,19 +1075,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-854)
 
-  Source: [xmlwriter.c:845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L845) · [xmlwriter.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L78)
+  Source: [xmlwriter.c:845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-845) · [xmlwriter.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-78) · [LMX adapter: document.lm2:115551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115551)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_154ae328099b0bc9).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L115950)
+- [`document\xml\xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L115852)
 
   Write a formatted xml element.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L115950):**
+  **Call shape [`xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L115852):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatElement(input_writer input_name input_format input_argptr)
@@ -1095,19 +1095,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:2118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2118)
 
-  Source: [xmlwriter.c:2108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2108) · [xmlwriter.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L113)
+  Source: [xmlwriter.c:2108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2108) · [xmlwriter.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-113) · [LMX adapter: document.lm2:115809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115809)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f1716460a78ed5bd).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L116096)
+- [`document\xml\xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L115998)
 
   Write a formatted xml element with namespace support.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L116096):**
+  **Call shape [`xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L115998):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatElementNS(input_writer input_prefix input_name input_namespaceURI input_format input_argptr)
@@ -1115,19 +1115,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:2214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2214)
 
-  Source: [xmlwriter.c:2202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2202) · [xmlwriter.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L131)
+  Source: [xmlwriter.c:2202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2202) · [xmlwriter.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-131) · [LMX adapter: document.lm2:115969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115969)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_85f6b6be13e9579e).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L115967)
+- [`document\xml\xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L115869)
 
   Write a formatted xml PI.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L115967):**
+  **Call shape [`xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L115869):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatPI(input_writer input_target input_format input_argptr)
@@ -1135,19 +1135,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:2455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2455)
 
-  Source: [xmlwriter.c:2445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2445) · [xmlwriter.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L265)
+  Source: [xmlwriter.c:2445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2445) · [xmlwriter.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-265) · [LMX adapter: document.lm2:115856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115856)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a417bac402a16d81).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L115678)
+- [`document\xml\xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L115580)
 
   Write a formatted raw xml text.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L115678):**
+  **Call shape [`xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L115580):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatRaw(input_writer input_format input_argptr)
@@ -1155,19 +1155,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1269)
 
-  Source: [xmlwriter.c:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1260) · [xmlwriter.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L156)
+  Source: [xmlwriter.c:1260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1260) · [xmlwriter.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-156) · [LMX adapter: document.lm2:115551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115551)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4b35e4024f4f4262).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L115687)
+- [`document\xml\xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L115589)
 
   Write a formatted xml text.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L115687):**
+  **Call shape [`xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L115589):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatString(input_writer input_format input_argptr)
@@ -1175,7 +1175,7 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlwriter.c:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1390)
 
-  Source: [xmlwriter.c:1381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1381) · [xmlwriter.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L170)
+  Source: [xmlwriter.c:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1381) · [xmlwriter.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlwriter.h&lang=en#line-170) · [LMX adapter: document.lm2:115551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115551)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_99312b0b5c0d0b41).
 
@@ -1188,13 +1188,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 | `doc` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `mode`, `inclusive_ns_prefixes`, `with_comments`, `nodes`, `buf`, `is_visible_callback`, `user_data`, `doc_txt_ptr` | Canonicalization mode, included namespace prefixes and comment flag. Nodes/callback selects visible nodes; buf/doc_txt_ptr receives output. |
 
-- [`document\xml\xmlC14NDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L112131)
+- [`document\xml\xmlC14NDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L112025)
 
   Dumps the canonized image of given XML document into memory. For details see "Canonical XML" (http://www.w3.org/TR/xml-c14n) or "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n)
 
   **Result:** the number of bytes written on success or a negative value on fail
 
-  **Call shape [`xmlC14NDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L112131):**
+  **Call shape [`xmlC14NDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L112025):**
 
   ```lm2
   document\xml\libxml2\xmlC14NDocDumpMemory(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_doc_txt_ptr)
@@ -1202,19 +1202,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [c14n.c:1949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fc14n.c&lang=en#line-1949)
 
-  Source: [c14n.c:1929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/c14n.c#L1929) · [c14n.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/c14n.h#L69)
+  Source: [c14n.c:1929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fc14n.c&lang=en#line-1929) · [c14n.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fc14n.h&lang=en#line-69) · [LMX adapter: document.lm2:112004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112004)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b99d2abfcb89f538).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Canonical XML](https://en.wikipedia.org/wiki/Canonical_XML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L112105)
+- [`document\xml\xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L111999)
 
   Dumps the canonized image of given XML document into the file. For details see "Canonical XML" (http://www.w3.org/TR/xml-c14n) or "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n)
 
   **Result:** the number of bytes written success or a negative value on fail
 
-  **Call shape [`xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L112105):**
+  **Call shape [`xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L111999):**
 
   ```lm2
   document\xml\libxml2\xmlC14NDocSave(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_filename input_compression)
@@ -1222,19 +1222,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [c14n.c:2017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fc14n.c&lang=en#line-2017)
 
-  Source: [c14n.c:1995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/c14n.c#L1995) · [c14n.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/c14n.h#L77)
+  Source: [c14n.c:1995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fc14n.c&lang=en#line-1995) · [c14n.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fc14n.h&lang=en#line-77) · [LMX adapter: document.lm2:111976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111976)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ef50975a63be125a).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Canonical XML](https://en.wikipedia.org/wiki/Canonical_XML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L112157)
+- [`document\xml\xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L112051)
 
   Dumps the canonized image of given XML document into the provided buffer. For details see "Canonical XML" (http://www.w3.org/TR/xml-c14n) or "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n)
 
   **Result:** non-negative value on success or a negative value on fail
 
-  **Call shape [`xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L112157):**
+  **Call shape [`xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L112051):**
 
   ```lm2
   document\xml\libxml2\xmlC14NDocSaveTo(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_buf)
@@ -1254,19 +1254,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [c14n.c:1916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fc14n.c&lang=en#line-1916)
 
-  Source: [c14n.c:1896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/c14n.c#L1896) · [c14n.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/c14n.h#L61)
+  Source: [c14n.c:1896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fc14n.c&lang=en#line-1896) · [c14n.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fc14n.h&lang=en#line-61) · [LMX adapter: document.lm2:112030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112030)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dea37c9eaf9b2cb1).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Canonical XML](https://en.wikipedia.org/wiki/Canonical_XML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L112414)
+- [`document\xml\xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L112308)
 
   Dumps the canonized image of given XML document into the provided buffer. For details see "Canonical XML" (http://www.w3.org/TR/xml-c14n) or "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n)
 
   **Result:** non-negative value on success or a negative value on fail
 
-  **Call shape [`xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L112414):**
+  **Call shape [`xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L112308):**
 
   ```lm2
   document\xml\libxml2\xmlC14NExecute(input_doc input_is_visible_callback input_user_data input_mode input_inclusive_ns_prefixes input_with_comments input_buf)
@@ -1274,7 +1274,7 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [c14n.c:1817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fc14n.c&lang=en#line-1817)
 
-  Source: [c14n.c:1795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/c14n.c#L1795) · [c14n.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/c14n.h#L102)
+  Source: [c14n.c:1795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fc14n.c&lang=en#line-1795) · [c14n.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fc14n.h&lang=en#line-102) · [LMX adapter: document.lm2:112286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112286)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1298cc12afd044f4).
 
@@ -1287,14 +1287,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 | `cur`, `ctxt`, `doc`, `node` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `encoding`, `format`, `output`, `buf`, `filename`, `depth`, `options`, `f` | Serialization destination: a file, stream or returned buffer/length. Encoding/format/options controls representation; depth sets the node’s initial output level. |
 
-- [`document\xml\xmlBufNodeDump`](../../docs/core_catalog/bindings/document.lm2#L110873)
+- [`document\xml\xmlBufNodeDump`](../../docs/core_catalog/bindings/document.lm2#L110763)
 
   Serialize an XML node to an xmlBuf.
 
   **Result:** the number of bytes written to the buffer, in case of error 0
   is returned or `buf` stores the error
 
-  **Call shape [`xmlBufNodeDump`](../../docs/core_catalog/bindings/document.lm2#L110873):**
+  **Call shape [`xmlBufNodeDump`](../../docs/core_catalog/bindings/document.lm2#L110763):**
 
   ```lm2
   document\xml\libxml2\xmlBufNodeDump(input_buf input_doc input_cur input_level input_format)
@@ -1313,19 +1313,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:2237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2237)
 
-  Source: [xmlsave.c:2218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2218) · [tree.h:1366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1366)
+  Source: [xmlsave.c:2218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2218) · [tree.h:1366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=en#line-1366) · [LMX adapter: document.lm2:110748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-110748)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5a4ac688324c4399).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L109184)
+- [`document\xml\xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L109063)
 
   Dump a buffer to a `FILE`.
 
   **Result:** the number of bytes written
 
-  **Call shape [`xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L109184):**
+  **Call shape [`xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L109063):**
 
   ```lm2
   document\xml\libxml2\xmlBufferDump(input_file input_buf)
@@ -1333,17 +1333,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [buf.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-918)
 
-  Source: [buf.c:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/buf.c#L910) · [tree.h:1515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1515)
+  Source: [buf.c:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-910) · [tree.h:1515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=en#line-1515) · [LMX adapter: document.lm2:109054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109054)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_569cdf7d61562147).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L109162)
+- [`document\xml\xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L109041)
 
   Dumps debug information for the attribute
 
-  **Call shape [`xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L109162):**
+  **Call shape [`xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L109041):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpAttr(input_output input_attr input_depth)
@@ -1351,17 +1351,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [debugXML.c:1322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1322)
 
-  Source: [debugXML.c:1314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/debugXML.c#L1314) · [debugXML.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/debugXML.h#L35)
+  Source: [debugXML.c:1314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1314) · [debugXML.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FdebugXML.h&lang=en#line-35) · [LMX adapter: document.lm2:109032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109032)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_62fe382e38060088).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L109170)
+- [`document\xml\xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L109049)
 
   Dumps debug information for the attribute list
 
-  **Call shape [`xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L109170):**
+  **Call shape [`xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L109049):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpAttrList(input_output input_attr input_depth)
@@ -1369,17 +1369,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [debugXML.c:1360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1360)
 
-  Source: [debugXML.c:1352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/debugXML.c#L1352) · [debugXML.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/debugXML.h#L39)
+  Source: [debugXML.c:1352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1352) · [debugXML.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FdebugXML.h&lang=en#line-39) · [LMX adapter: document.lm2:109032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109032)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1281cf3974d1b511).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L109237)
+- [`document\xml\xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L109116)
 
   Dumps debug information for the document, it's recursive
 
-  **Call shape [`xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L109237):**
+  **Call shape [`xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L109116):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpDocument(input_output input_doc)
@@ -1387,17 +1387,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [debugXML.c:1461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1461)
 
-  Source: [debugXML.c:1454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/debugXML.c#L1454) · [debugXML.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/debugXML.h#L58)
+  Source: [debugXML.c:1454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1454) · [debugXML.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FdebugXML.h&lang=en#line-58) · [LMX adapter: document.lm2:109109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109109)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5804733e2d982c49).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L109244)
+- [`document\xml\xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L109123)
 
   Dumps debug information concerning the document, not recursive
 
-  **Call shape [`xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L109244):**
+  **Call shape [`xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L109123):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpDocumentHead(input_output input_doc)
@@ -1405,17 +1405,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [debugXML.c:1441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1441)
 
-  Source: [debugXML.c:1434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/debugXML.c#L1434) · [debugXML.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/debugXML.h#L55)
+  Source: [debugXML.c:1434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1434) · [debugXML.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FdebugXML.h&lang=en#line-55) · [LMX adapter: document.lm2:109109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109109)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8499191bfa6a5041).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L109307)
+- [`document\xml\xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L109186)
 
   Dumps debug information for the element node, it is recursive
 
-  **Call shape [`xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L109307):**
+  **Call shape [`xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L109186):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpNode(input_output input_node input_depth)
@@ -1423,17 +1423,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [debugXML.c:1400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1400)
 
-  Source: [debugXML.c:1392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/debugXML.c#L1392) · [debugXML.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/debugXML.h#L47)
+  Source: [debugXML.c:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1392) · [debugXML.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FdebugXML.h&lang=en#line-47) · [LMX adapter: document.lm2:109177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109177)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0ca8cca5ccff6143).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L109315)
+- [`document\xml\xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L109194)
 
   Dumps debug information for the list of element node, it is recursive
 
-  **Call shape [`xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L109315):**
+  **Call shape [`xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L109194):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpNodeList(input_output input_node input_depth)
@@ -1441,17 +1441,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [debugXML.c:1421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1421)
 
-  Source: [debugXML.c:1413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/debugXML.c#L1413) · [debugXML.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/debugXML.h#L51)
+  Source: [debugXML.c:1413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1413) · [debugXML.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FdebugXML.h&lang=en#line-51) · [LMX adapter: document.lm2:109177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109177)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_10fd7f3a7f3b55bb).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L109323)
+- [`document\xml\xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L109202)
 
   Dumps debug information for the element node, it is not recursive
 
-  **Call shape [`xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L109323):**
+  **Call shape [`xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L109202):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpOneNode(input_output input_node input_depth)
@@ -1459,17 +1459,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [debugXML.c:1380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1380)
 
-  Source: [debugXML.c:1372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/debugXML.c#L1372) · [debugXML.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/debugXML.h#L43)
+  Source: [debugXML.c:1372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1372) · [debugXML.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FdebugXML.h&lang=en#line-43) · [LMX adapter: document.lm2:109177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109177)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d326aa55083b7c46).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L109148)
+- [`document\xml\xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L109027)
 
   The standard Dump routines.
 
-  **Call shape [`xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L109148):**
+  **Call shape [`xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L109027):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpString(input_output input_str)
@@ -1484,19 +1484,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [debugXML.c:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1292)
 
-  Source: [debugXML.c:1285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/debugXML.c#L1285) · [debugXML.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/debugXML.h#L28)
+  Source: [debugXML.c:1285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1285) · [debugXML.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FdebugXML.h&lang=en#line-28) · [LMX adapter: document.lm2:109020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109020)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9278adc48fe1e69e).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L109212)
+- [`document\xml\xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L109091)
 
   Serialize an XML document to a `FILE`.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape [`xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L109212):**
+  **Call shape [`xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L109091):**
 
   ```lm2
   document\xml\libxml2\xmlDocDump(input_f input_cur)
@@ -1512,17 +1512,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:2545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2545)
 
-  Source: [xmlsave.c:2534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2534) · [tree.h:1352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1352)
+  Source: [xmlsave.c:2534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2534) · [tree.h:1352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=en#line-1352) · [LMX adapter: document.lm2:109082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109082)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_10457cc8f1ff0594).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L111970)
+- [`document\xml\xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L111864)
 
   Saving.
 
-  **Call shape [`xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L111970):**
+  **Call shape [`xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L111864):**
 
   ```lm2
   document\xml\libxml2\xmlDocDumpFormatMemory(input_cur input_mem input_size input_format)
@@ -1538,17 +1538,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:2484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2484)
 
-  Source: [xmlsave.c:2474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2474) · [tree.h:1324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1324)
+  Source: [xmlsave.c:2474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2474) · [tree.h:1324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=en#line-1324) · [LMX adapter: document.lm2:111853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111853)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_55568629a1123f38).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L111954)
+- [`document\xml\xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L111848)
 
   Serialize an XML document to memory.
 
-  **Call shape [`xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L111954):**
+  **Call shape [`xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L111848):**
 
   ```lm2
   document\xml\libxml2\xmlDocDumpFormatMemoryEnc(input_out_doc input_doc_txt_ptr input_doc_txt_len input_txt_encoding input_format)
@@ -1571,17 +1571,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:2427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2427)
 
-  Source: [xmlsave.c:2406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2406) · [tree.h:1342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1342)
+  Source: [xmlsave.c:2406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2406) · [tree.h:1342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=en#line-1342) · [LMX adapter: document.lm2:111835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111835)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b92e08624b4ddde3).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L111920)
+- [`document\xml\xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L111814)
 
   Same as #xmlDocDumpFormatMemoryEnc with `encoding` set to NULL and `format` set to 0.
 
-  **Call shape [`xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L111920):**
+  **Call shape [`xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L111814):**
 
   ```lm2
   document\xml\libxml2\xmlDocDumpMemory(input_cur input_mem input_size)
@@ -1589,17 +1589,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:2470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2470)
 
-  Source: [xmlsave.c:2461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2461) · [tree.h:1333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1333)
+  Source: [xmlsave.c:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2461) · [tree.h:1333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=en#line-1333) · [LMX adapter: document.lm2:111805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111805)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_222a2d00e72756f3).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L111936)
+- [`document\xml\xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L111830)
 
   Same as #xmlDocDumpFormatMemoryEnc with `format` set to 0.
 
-  **Call shape [`xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L111936):**
+  **Call shape [`xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L111830):**
 
   ```lm2
   document\xml\libxml2\xmlDocDumpMemoryEnc(input_out_doc input_doc_txt_ptr input_doc_txt_len input_txt_encoding)
@@ -1607,19 +1607,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:2498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2498)
 
-  Source: [xmlsave.c:2488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2488) · [tree.h:1337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1337)
+  Source: [xmlsave.c:2488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2488) · [tree.h:1337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=en#line-1337) · [LMX adapter: document.lm2:111819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111819)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b5c48b4fa67bf984).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L109267)
+- [`document\xml\xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L109146)
 
   Serialize an XML document to a `FILE`.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape [`xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L109267):**
+  **Call shape [`xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L109146):**
 
   ```lm2
   document\xml\libxml2\xmlDocFormatDump(input_f input_cur input_format)
@@ -1638,17 +1638,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:2519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2519)
 
-  Source: [xmlsave.c:2504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2504) · [tree.h:1348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1348)
+  Source: [xmlsave.c:2504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2504) · [tree.h:1348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=en#line-1348) · [LMX adapter: document.lm2:109135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109135)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_aa5faef366f0e075).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L109281)
+- [`document\xml\xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L109160)
 
   Serialize an XML node to a `FILE`.
 
-  **Call shape [`xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L109281):**
+  **Call shape [`xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L109160):**
 
   ```lm2
   document\xml\libxml2\xmlElemDump(input_f input_doc input_cur)
@@ -1664,15 +1664,15 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:2286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2286)
 
-  Source: [xmlsave.c:2275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2275) · [tree.h:1355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1355)
+  Source: [xmlsave.c:2275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2275) · [tree.h:1355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=en#line-1355) · [LMX adapter: document.lm2:109151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a9268995096e8c44).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L117035)
+- [`document\xml\xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L116937)
 
-  **Call shape [`xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L117035):**
+  **Call shape [`xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L116937):**
 
   ```lm2
   document\xml\libxml2\xmlMemoryDump()
@@ -1687,19 +1687,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlmemory.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-342)
 
-  Source: [xmlmemory.c:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlmemory.c#L338) · [xmlmemory.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L176)
+  Source: [xmlmemory.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-338) · [xmlmemory.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlmemory.h&lang=en#line-176) · [LMX adapter: document.lm2:116874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-116874)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d20656f54fc31940).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L111087)
+- [`document\xml\xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L110977)
 
   Serialize an XML node to an xmlBuffer.
 
   **Result:** the number of bytes written to the buffer or -1 in case of error
 
-  **Call shape [`xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L111087):**
+  **Call shape [`xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L110977):**
 
   ```lm2
   document\xml\libxml2\xmlNodeDump(input_buf input_doc input_cur input_level input_format)
@@ -1721,17 +1721,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:2195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2195)
 
-  Source: [xmlsave.c:2175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2175) · [tree.h:1372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1372)
+  Source: [xmlsave.c:2175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2175) · [tree.h:1372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=en#line-1372) · [LMX adapter: document.lm2:110962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-110962)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f1031107e374fdf2).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L113641)
+- [`document\xml\xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L113535)
 
   Serialize an XML node to an output buffer.
 
-  **Call shape [`xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L113641):**
+  **Call shape [`xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L113535):**
 
   ```lm2
   document\xml\libxml2\xmlNodeDumpOutput(input_buf input_doc input_cur input_level input_format input_encoding)
@@ -1751,19 +1751,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:2332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2332)
 
-  Source: [xmlsave.c:2314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2314) · [tree.h:1388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1388)
+  Source: [xmlsave.c:2314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2314) · [tree.h:1388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=en#line-1388) · [LMX adapter: document.lm2:113520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-113520)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e0753e9d235098bf).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L119825)
+- [`document\xml\xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L119735)
 
   Close a document saving context, i.e. make sure that all buffered input has been processed and free the context struct.
 
   **Result:** the number of bytes written or -1 in case of error.
 
-  **Call shape [`xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L119825):**
+  **Call shape [`xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L119735):**
 
   ```lm2
   document\xml\libxml2\xmlSaveClose(input_ctxt)
@@ -1771,19 +1771,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2053)
 
-  Source: [xmlsave.c:2045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2045) · [xmlsave.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L124)
+  Source: [xmlsave.c:2045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2045) · [xmlsave.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlsave.h&lang=en#line-124) · [LMX adapter: document.lm2:119727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-119727)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c841f1c4e5deccbd).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L115043)
+- [`document\xml\xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L114945)
 
   Serialize a document.
 
   **Result:** 0 on success or -1 in case of error.
 
-  **Call shape [`xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L115043):**
+  **Call shape [`xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L114945):**
 
   ```lm2
   document\xml\libxml2\xmlSaveDoc(input_ctxt input_doc)
@@ -1800,19 +1800,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:1958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-1958)
 
-  Source: [xmlsave.c:1946](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L1946) · [xmlsave.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L115)
+  Source: [xmlsave.c:1946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-1946) · [xmlsave.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlsave.h&lang=en#line-115) · [LMX adapter: document.lm2:114936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114936)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0860dfe99e9ce1f8).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L108811)
+- [`document\xml\xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L108690)
 
   Same as #xmlSaveFormatFileEnc with `encoding` set to NULL and `format` set to 0.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape [`xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L108811):**
+  **Call shape [`xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L108690):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFile(input_filename input_cur)
@@ -1820,19 +1820,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:2676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2676)
 
-  Source: [xmlsave.c:2667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2667) · [tree.h:1359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1359)
+  Source: [xmlsave.c:2667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2667) · [tree.h:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=en#line-1359) · [LMX adapter: document.lm2:108681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108681)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e417947c678b84e7).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L108827)
+- [`document\xml\xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L108706)
 
   Same as #xmlSaveFormatFileEnc with `format` set to 0.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape [`xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L108827):**
+  **Call shape [`xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L108706):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFileEnc(input_filename input_cur input_encoding)
@@ -1840,19 +1840,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:2650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2650)
 
-  Source: [xmlsave.c:2641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2641) · [tree.h:1402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1402)
+  Source: [xmlsave.c:2641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2641) · [tree.h:1402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=en#line-1402) · [LMX adapter: document.lm2:108695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108695)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1f7221852e4dbe1f).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L113603)
+- [`document\xml\xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L113497)
 
   Same as #xmlSaveFormatFileTo with `format` set to 0.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape [`xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L113603):**
+  **Call shape [`xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L113497):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFileTo(input_buf input_cur input_encoding)
@@ -1867,19 +1867,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:2560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2560)
 
-  Source: [xmlsave.c:2549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2549) · [tree.h:1379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1379)
+  Source: [xmlsave.c:2549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2549) · [tree.h:1379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=en#line-1379) · [LMX adapter: document.lm2:113486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-113486)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b8fcfc7bcf1b268e).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L119844)
+- [`document\xml\xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L119754)
 
   Close a document saving context, i.e. make sure that all buffered input has been processed and free the context struct.
 
   **Result:** an xmlParserErrors code.
 
-  **Call shape [`xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L119844):**
+  **Call shape [`xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L119754):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFinish(input_ctxt)
@@ -1894,19 +1894,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:2073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2073)
 
-  Source: [xmlsave.c:2063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2063) · [xmlsave.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L126)
+  Source: [xmlsave.c:2063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2063) · [xmlsave.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlsave.h&lang=en#line-126) · [LMX adapter: document.lm2:119746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-119746)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9cbd0f4e2ef75c21).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L119832)
+- [`document\xml\xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L119742)
 
   Flush a document saving context, i.e. make sure that all buffered input has been processed.
 
   **Result:** the number of bytes written or -1 in case of error.
 
-  **Call shape [`xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L119832):**
+  **Call shape [`xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L119742):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFlush(input_ctxt)
@@ -1914,19 +1914,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:2038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2038)
 
-  Source: [xmlsave.c:2030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2030) · [xmlsave.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L122)
+  Source: [xmlsave.c:2030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2030) · [xmlsave.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlsave.h&lang=en#line-122) · [LMX adapter: document.lm2:119727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-119727)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2b2ad0aba5e8f3dd).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L108862)
+- [`document\xml\xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L108741)
 
   Same as #xmlSaveFormatFileEnc with `encoding` set to NULL.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape [`xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L108862):**
+  **Call shape [`xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L108741):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFormatFile(input_filename input_cur input_format)
@@ -1934,19 +1934,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:2663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2663)
 
-  Source: [xmlsave.c:2654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2654) · [tree.h:1362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1362)
+  Source: [xmlsave.c:2654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2654) · [tree.h:1362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=en#line-1362) · [LMX adapter: document.lm2:108730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108730)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bed783019d5354bf).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L108846)
+- [`document\xml\xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L108725)
 
   Serialize an XML document to a file using the given encoding. If `filename` is `"-"`, stdout is used. This is potentially insecure and might be changed in a future version.
 
   **Result:** the number of bytes written or -1 in case of error.
 
-  **Call shape [`xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L108846):**
+  **Call shape [`xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L108725):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFormatFileEnc(input_filename input_cur input_encoding input_format)
@@ -1966,19 +1966,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:2619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2619)
 
-  Source: [xmlsave.c:2600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2600) · [tree.h:1396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1396)
+  Source: [xmlsave.c:2600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2600) · [tree.h:1396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=en#line-1396) · [LMX adapter: document.lm2:108711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108711)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a8d941351233f38e).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L113621)
+- [`document\xml\xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L113515)
 
   Serialize an XML document to an output buffer.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape [`xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L113621):**
+  **Call shape [`xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L113515):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFormatFileTo(input_buf input_cur input_encoding input_format)
@@ -2001,15 +2001,15 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:2584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2584)
 
-  Source: [xmlsave.c:2564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2564) · [tree.h:1383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1383)
+  Source: [xmlsave.c:2564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2564) · [tree.h:1383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Ftree.h&lang=en#line-1383) · [LMX adapter: document.lm2:113502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-113502)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f1e1acc8ab5f5dda).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L115069)
+- [`document\xml\xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L114971)
 
-  **Call shape [`xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L115069):**
+  **Call shape [`xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L114971):**
 
   ```lm2
   document\xml\libxml2\xmlSaveSetAttrEscape(input_ctxt input_escape)
@@ -2017,19 +2017,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:2119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2119)
 
-  Source: [xmlsave.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L136)
+  Source: [xmlsave.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlsave.h&lang=en#line-136) · [LMX adapter: document.lm2:114964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114964)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_415120cae7ab856c).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L115077)
+- [`document\xml\xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L114979)
 
   Set a custom escaping function to be used for text in element content.
 
   **Result:** 0 if successful or -1 in case of error.
 
-  **Call shape [`xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L115077):**
+  **Call shape [`xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L114979):**
 
   ```lm2
   document\xml\libxml2\xmlSaveSetEscape(input_ctxt input_escape)
@@ -2044,19 +2044,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:2102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2102)
 
-  Source: [xmlsave.c:2091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2091) · [xmlsave.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L132)
+  Source: [xmlsave.c:2091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2091) · [xmlsave.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlsave.h&lang=en#line-132) · [LMX adapter: document.lm2:114964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114964)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_93d699c67bc6b0e0).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L115029)
+- [`document\xml\xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L114931)
 
   Sets the indent string.
 
   **Result:** 0 on success, -1 if the string is NULL, empty or too long.
 
-  **Call shape [`xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L115029):**
+  **Call shape [`xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L114931):**
 
   ```lm2
   document\xml\libxml2\xmlSaveSetIndentString(input_ctxt input_indent)
@@ -2071,19 +2071,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-126)
 
-  Source: [xmlsave.c:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L116) · [xmlsave.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L128)
+  Source: [xmlsave.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-116) · [xmlsave.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlsave.h&lang=en#line-128) · [LMX adapter: document.lm2:114922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114922)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_180810aff79fbe27).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L110928)
+- [`document\xml\xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L110818)
 
   Create a document saving context serializing to a buffer with the encoding and the options given.
 
   **Result:** a new serialization context or NULL in case of error.
 
-  **Call shape [`xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L110928):**
+  **Call shape [`xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L110818):**
 
   ```lm2
   document\xml\libxml2\xmlSaveToBuffer(input_buffer input_encoding input_options)
@@ -2102,19 +2102,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:1896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-1896)
 
-  Source: [xmlsave.c:1879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L1879) · [xmlsave.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L103)
+  Source: [xmlsave.c:1879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-1879) · [xmlsave.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlsave.h&lang=en#line-103) · [LMX adapter: document.lm2:110807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-110807)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8b07baa831618539).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L109055)
+- [`document\xml\xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L108934)
 
   Create a document saving context serializing to a file descriptor with the encoding and the options given.
 
   **Result:** a new serialization context or NULL in case of error.
 
-  **Call shape [`xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L109055):**
+  **Call shape [`xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L108934):**
 
   ```lm2
   document\xml\libxml2\xmlSaveToFd(input_fd input_encoding input_options)
@@ -2133,19 +2133,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:1831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-1831)
 
-  Source: [xmlsave.c:1815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L1815) · [xmlsave.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L94)
+  Source: [xmlsave.c:1815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-1815) · [xmlsave.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlsave.h&lang=en#line-94) · [LMX adapter: document.lm2:108923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108923)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_52656886fb11136a).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L108401)
+- [`document\xml\xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L108271)
 
   Create a document saving context serializing to a filename with the encoding and the options given.
 
   **Result:** a new serialization context or NULL in case of error.
 
-  **Call shape [`xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L108401):**
+  **Call shape [`xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L108271):**
 
   ```lm2
   document\xml\libxml2\xmlSaveToFilename(input_filename input_encoding input_options)
@@ -2176,19 +2176,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:1862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-1862)
 
-  Source: [xmlsave.c:1846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L1846) · [xmlsave.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L98)
+  Source: [xmlsave.c:1846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-1846) · [xmlsave.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlsave.h&lang=en#line-98) · [LMX adapter: document.lm2:108260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108260)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a38d72ab1a75df72).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L116919)
+- [`document\xml\xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L116821)
 
   Create a document saving context serializing to a file descriptor with the encoding and the options given
 
   **Result:** a new serialization context or NULL in case of error.
 
-  **Call shape [`xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L116919):**
+  **Call shape [`xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L116821):**
 
   ```lm2
   document\xml\libxml2\xmlSaveToIO(input_iowrite input_ioclose input_ioctx input_encoding input_options)
@@ -2207,19 +2207,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:1929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-1929)
 
-  Source: [xmlsave.c:1911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L1911) · [xmlsave.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L108)
+  Source: [xmlsave.c:1911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-1911) · [xmlsave.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlsave.h&lang=en#line-108) · [LMX adapter: document.lm2:116806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-116806)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_37b5b089d6a2777c).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L115057)
+- [`document\xml\xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L114959)
 
   Serialize a subtree starting.
 
   **Result:** 0 on success or -1 in case of error.
 
-  **Call shape [`xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L115057):**
+  **Call shape [`xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L114959):**
 
   ```lm2
   document\xml\libxml2\xmlSaveTree(input_ctxt input_node)
@@ -2234,19 +2234,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlsave.c:1978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-1978)
 
-  Source: [xmlsave.c:1968](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L1968) · [xmlsave.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L118)
+  Source: [xmlsave.c:1968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-1968) · [xmlsave.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlsave.h&lang=en#line-118) · [LMX adapter: document.lm2:114950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114950)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_261239023c73e34b).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L120406)
+- [`document\xml\xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L120316)
 
   Save the URI as an escaped string
 
   **Result:** a new string (to be deallocated by caller)
 
-  **Call shape [`xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L120406):**
+  **Call shape [`xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L120316):**
 
   ```lm2
   document\xml\libxml2\xmlSaveUri(input_uri)
@@ -2254,7 +2254,7 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [uri.c:1095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1095)
 
-  Source: [uri.c:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/uri.c#L1088) · [uri.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/uri.h#L80)
+  Source: [uri.c:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1088) · [uri.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Furi.h&lang=en#line-80) · [LMX adapter: document.lm2:120309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-120309)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cb287e5237da073a).
 
@@ -2267,13 +2267,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 | `ioctx`, `URI`, `fd`, `file`, `buffer`, `len`, `matchFunc`, `openFunc` | An I/O resource and callbacks to open, read/write and close it. A buffer has a length; context/ioctx links calls for the same resource. |
 | `out`, `encoder`, `str`, `func`, `buf`, `compression`, `escaping` | An XML output buffer, encoding converter and text; escaping/func controls special-character handling, and compression selects file-output compression level. |
 
-- [`document\xml\xmlAllocOutputBuffer`](../../docs/core_catalog/bindings/document.lm2#L118403)
+- [`document\xml\xmlAllocOutputBuffer`](../../docs/core_catalog/bindings/document.lm2#L118313)
 
   Create a buffered parser output
 
   **Result:** the new parser output or NULL
 
-  **Call shape [`xmlAllocOutputBuffer`](../../docs/core_catalog/bindings/document.lm2#L118403):**
+  **Call shape [`xmlAllocOutputBuffer`](../../docs/core_catalog/bindings/document.lm2#L118313):**
 
   ```lm2
   document\xml\libxml2\xmlAllocOutputBuffer(input_encoder)
@@ -2288,17 +2288,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlIO.c:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1367)
 
-  Source: [xmlIO.c:1358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L1358) · [xmlIO.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L260)
+  Source: [xmlIO.c:1358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1358) · [xmlIO.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=en#line-260) · [LMX adapter: document.lm2:118306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-118306)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_73b04a39def6ae26).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117250)
+- [`document\xml\xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117152)
 
   Interfaces for output
 
-  **Call shape [`xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117250):**
+  **Call shape [`xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117152):**
 
   ```lm2
   document\xml\libxml2\xmlCleanupOutputCallbacks()
@@ -2314,20 +2314,20 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlIO.c:2916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2916)
 
-  Source: [xmlIO.c:2911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2911) · [xmlIO.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L250)
+  Source: [xmlIO.c:2911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2911) · [xmlIO.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=en#line-250) · [LMX adapter: document.lm2:117135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117135)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f4e97c1d4329d480).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L119091)
+- [`document\xml\xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L119001)
 
   flushes and close the output I/O channel and free up all the associated resources
 
   **Result:** the number of byte written or a negative xmlParserErrors
   code in case of error.
 
-  **Call shape [`xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L119091):**
+  **Call shape [`xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L119001):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferClose(input_out)
@@ -2335,19 +2335,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlIO.c:1442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1442)
 
-  Source: [xmlIO.c:1433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L1433) · [xmlIO.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L306)
+  Source: [xmlIO.c:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1433) · [xmlIO.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=en#line-306) · [LMX adapter: document.lm2:118994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-118994)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_db934eeb98f96844).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L111052)
+- [`document\xml\xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L110942)
 
   Create a buffered output for the progressive saving to a xmlBuffer
 
   **Result:** the new parser output or NULL
 
-  **Call shape [`xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L111052):**
+  **Call shape [`xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L110942):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferCreateBuffer(input_buffer input_encoder)
@@ -2362,19 +2362,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlIO.c:1805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1805)
 
-  Source: [xmlIO.c:1795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L1795) · [xmlIO.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L272)
+  Source: [xmlIO.c:1795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1795) · [xmlIO.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=en#line-272) · [LMX adapter: document.lm2:110933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-110933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7f75335fb3259095).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L109069)
+- [`document\xml\xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L108948)
 
   Create a buffered output for the progressive saving to a file descriptor
 
   **Result:** the new parser output or NULL
 
-  **Call shape [`xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L109069):**
+  **Call shape [`xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L108948):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferCreateFd(input_fd input_encoder)
@@ -2389,19 +2389,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlIO.c:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2072)
 
-  Source: [xmlIO.c:2061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2061) · [xmlIO.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L276)
+  Source: [xmlIO.c:2061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2061) · [xmlIO.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=en#line-276) · [LMX adapter: document.lm2:108939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108939)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fded63219b9b0f2c).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L109198)
+- [`document\xml\xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L109077)
 
   Create a buffered output for the progressive saving to a `FILE *` buffered C I/O.
 
   **Result:** the new parser output or NULL
 
-  **Call shape [`xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L109198):**
+  **Call shape [`xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L109077):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferCreateFile(input_file input_encoder)
@@ -2416,15 +2416,15 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlIO.c:1778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1778)
 
-  Source: [xmlIO.c:1767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L1767) · [xmlIO.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L268)
+  Source: [xmlIO.c:1767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1767) · [xmlIO.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=en#line-268) · [LMX adapter: document.lm2:109068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109068)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d854bcf78f18bcfe).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L108797)
+- [`document\xml\xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L108676)
 
-  **Call shape [`xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L108797):**
+  **Call shape [`xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L108676):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferCreateFilename(input_URI input_encoder input_compression)
@@ -2432,19 +2432,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlIO.c:1726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1726)
 
-  Source: [xmlIO.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L263)
+  Source: [xmlIO.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=en#line-263) · [LMX adapter: document.lm2:108667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108667)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_34743bbdecfaf56c).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L121373)
+- [`document\xml\xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L121293)
 
   Registers a callback for URI output file handling
 
   **Result:** the old value of the registration function
 
-  **Call shape [`xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L121373):**
+  **Call shape [`xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L121293):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferCreateFilenameDefault(input_func)
@@ -2452,19 +2452,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlIO.c:2196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2196)
 
-  Source: [xmlIO.c:2189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2189) · [xmlIO.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L386)
+  Source: [xmlIO.c:2189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2189) · [xmlIO.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=en#line-386) · [LMX adapter: document.lm2:121286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-121286)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4ea57ec8c5cc7171).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L116937)
+- [`document\xml\xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L116839)
 
   Create a buffered output for the progressive saving to an I/O handler
 
   **Result:** the new parser output or NULL
 
-  **Call shape [`xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L116937):**
+  **Call shape [`xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L116839):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferCreateIO(input_iowrite input_ioclose input_ioctx input_encoder)
@@ -2479,19 +2479,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlIO.c:2145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2145)
 
-  Source: [xmlIO.c:2132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2132) · [xmlIO.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L280)
+  Source: [xmlIO.c:2132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2132) · [xmlIO.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=en#line-280) · [LMX adapter: document.lm2:116826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-116826)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3ca4fc0a24c76870).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L119098)
+- [`document\xml\xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L119008)
 
   flushes the output I/O channel
 
   **Result:** the number of byte written or -1 in case of error.
 
-  **Call shape [`xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L119098):**
+  **Call shape [`xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L119008):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferFlush(input_out)
@@ -2499,19 +2499,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlIO.c:2647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2647)
 
-  Source: [xmlIO.c:2640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2640) · [xmlIO.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L304)
+  Source: [xmlIO.c:2640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2640) · [xmlIO.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=en#line-304) · [LMX adapter: document.lm2:118994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-118994)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_13b82fdb17174b15).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L119109)
+- [`document\xml\xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L119019)
 
   Couple of APIs to get the output without digging into the buffers
 
   **Result:** a pointer to the data or NULL in case of error
 
-  **Call shape [`xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L119109):**
+  **Call shape [`xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L119019):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferGetContent(input_out)
@@ -2526,19 +2526,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlIO.c:1826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1826)
 
-  Source: [xmlIO.c:1819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L1819) · [xmlIO.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L285)
+  Source: [xmlIO.c:1819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1819) · [xmlIO.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=en#line-285) · [LMX adapter: document.lm2:119012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-119012)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_36fa4478a7f839b4).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L119131)
+- [`document\xml\xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L119041)
 
   Gives the length of the data currently held in the output buffer
 
   **Result:** 0 in case or error or no data is held, the size otherwise
 
-  **Call shape [`xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L119131):**
+  **Call shape [`xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L119041):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferGetSize(input_out)
@@ -2558,20 +2558,20 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlIO.c:1843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1843)
 
-  Source: [xmlIO.c:1836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L1836) · [xmlIO.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L289)
+  Source: [xmlIO.c:1836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1836) · [xmlIO.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=en#line-289) · [LMX adapter: document.lm2:119034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-119034)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b0acfb2bbc0c99d1).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L113569)
+- [`document\xml\xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L113463)
 
   Write the content of the array in the output I/O buffer This routine handle the I18N transcoding from internal UTF-8 The buffer is lossless, i.e. will store in case of partial or delayed writes.
 
   **Result:** the number of chars immediately written, or -1
   in case of error.
 
-  **Call shape [`xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L113569):**
+  **Call shape [`xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L113463):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferWrite(input_out input_len input_buf)
@@ -2579,20 +2579,20 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlIO.c:2395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2395)
 
-  Source: [xmlIO.c:2382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2382) · [xmlIO.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L292)
+  Source: [xmlIO.c:2382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2382) · [xmlIO.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=en#line-292) · [LMX adapter: document.lm2:113451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-113451)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f6d0793594d4e3a).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L113587)
+- [`document\xml\xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L113481)
 
   Write the content of the string in the output I/O buffer This routine escapes the characters and then handle the I18N transcoding from internal UTF-8 The buffer is lossless, i.e. will store in case of partial or delayed writes.
 
   **Result:** the number of chars immediately written, or -1
   in case of error.
 
-  **Call shape [`xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L113587):**
+  **Call shape [`xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L113481):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferWriteEscape(input_out input_str input_escaping)
@@ -2600,20 +2600,20 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlIO.c:2500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2500)
 
-  Source: [xmlIO.c:2486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2486) · [xmlIO.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L299)
+  Source: [xmlIO.c:2486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2486) · [xmlIO.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=en#line-299) · [LMX adapter: document.lm2:113468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-113468)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d4fc24572133ff98).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L113552)
+- [`document\xml\xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L113446)
 
   Write the content of the string in the output I/O buffer This routine handle the I18N transcoding from internal UTF-8 The buffer is lossless, i.e. will store in case of partial or delayed writes.
 
   **Result:** the number of chars immediately written, or -1
   in case of error.
 
-  **Call shape [`xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L113552):**
+  **Call shape [`xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L113446):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferWriteString(input_out input_str)
@@ -2621,19 +2621,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlIO.c:2572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2572)
 
-  Source: [xmlIO.c:2560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2560) · [xmlIO.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L296)
+  Source: [xmlIO.c:2560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2560) · [xmlIO.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=en#line-296) · [LMX adapter: document.lm2:113436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-113436)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8817d99457424eef).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117109)
+- [`document\xml\xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117011)
 
   Remove the top output callbacks from the output stack. This includes the compiled-in I/O.
 
   **Result:** the number of output callback registered or -1 in case of error.
 
-  **Call shape [`xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117109):**
+  **Call shape [`xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117011):**
 
   ```lm2
   document\xml\libxml2\xmlPopOutputCallbacks()
@@ -2641,17 +2641,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlIO.c:2899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2899)
 
-  Source: [xmlIO.c:2892](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2892) · [xmlIO.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L256)
+  Source: [xmlIO.c:2892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2892) · [xmlIO.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=en#line-256) · [LMX adapter: document.lm2:116975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-116975)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_597b58c48751e0e5).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117286)
+- [`document\xml\xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117188)
 
   Registers the default compiled-in I/O handlers.
 
-  **Call shape [`xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117286):**
+  **Call shape [`xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117188):**
 
   ```lm2
   document\xml\libxml2\xmlRegisterDefaultOutputCallbacks()
@@ -2659,19 +2659,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlIO.c:2888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2888)
 
-  Source: [xmlIO.c:2884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2884) · [xmlIO.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L258)
+  Source: [xmlIO.c:2884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2884) · [xmlIO.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=en#line-258) · [LMX adapter: document.lm2:117135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117135)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5c6005aa2e9838ad).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L116899)
+- [`document\xml\xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L116801)
 
   Register a new set of I/O callback for handling output.
 
   **Result:** the registered handler number or -1 in case of error
 
-  **Call shape [`xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L116899):**
+  **Call shape [`xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L116801):**
 
   ```lm2
   document\xml\libxml2\xmlRegisterOutputCallbacks(input_matchFunc input_openFunc input_writeFunc input_closeFunc)
@@ -2679,19 +2679,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [xmlIO.c:2869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2869)
 
-  Source: [xmlIO.c:2859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2859) · [xmlIO.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L309)
+  Source: [xmlIO.c:2859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2859) · [xmlIO.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=en#line-309) · [LMX adapter: document.lm2:116788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-116788)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d4f6ddc2648ac69f).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L108234)
+- [`document\xml\xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L108091)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape [`xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L108234):**
+  **Call shape [`xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L108091):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefIndentTreeOutput(input_v)
@@ -2707,19 +2707,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [globals.c:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-936)
 
-  Source: [globals.c:927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L927) · [xmlsave.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L141)
+  Source: [globals.c:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-927) · [xmlsave.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlsave.h&lang=en#line-141) · [LMX adapter: document.lm2:108070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108070)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0364f717beb39877).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L121384)
+- [`document\xml\xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L121304)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape [`xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L121384):**
+  **Call shape [`xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L121304):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefOutputBufferCreateFilenameDefault(input_func)
@@ -2735,19 +2735,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [globals.c:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-1143)
 
-  Source: [globals.c:1133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L1133) · [xmlIO.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L390)
+  Source: [globals.c:1133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-1133) · [xmlIO.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=en#line-390) · [LMX adapter: document.lm2:121297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-121297)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c482a96539f60f02).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L108267)
+- [`document\xml\xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L108124)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape [`xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L108267):**
+  **Call shape [`xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L108124):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefSaveNoEmptyTags(input_v)
@@ -2762,19 +2762,19 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [globals.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-970)
 
-  Source: [globals.c:962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L962) · [xmlsave.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L147)
+  Source: [globals.c:962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-962) · [xmlsave.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlsave.h&lang=en#line-147) · [LMX adapter: document.lm2:108070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108070)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_618b0caaca492424).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L108059)
+- [`document\xml\xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L107996)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape [`xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L108059):**
+  **Call shape [`xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L107996):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefTreeIndentString(input_v)
@@ -2789,7 +2789,7 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   **C implementation:** [globals.c:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-953)
 
-  Source: [globals.c:945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L945) · [xmlsave.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L144)
+  Source: [globals.c:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-945) · [xmlsave.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxmlsave.h&lang=en#line-144) · [LMX adapter: document.lm2:107989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107989)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d5698732d6328ba6).
 

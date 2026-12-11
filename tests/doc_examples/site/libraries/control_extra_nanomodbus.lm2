@@ -1,5 +1,5 @@
 ModbusChecksum:
-    const_uint8_t_ptr: digits
+    const: @uint8_t: digits
     @: context
     return: uint16_t
     run:

@@ -60,15 +60,15 @@ C99Help_media_jo_mpeg:
             []char: valueNotation "30"
     ---
     Contracts:
-        ObserveSequenceStartCode :: (@FILE: input0; const_uchar_ptr: input1; int: input2; int: input3; int: input4; return: uint32_t)
-        ObserveHeaderWidth :: (@FILE: input0; const_uchar_ptr: input1; int: input2; int: input3; int: input4; return: int)
-        ObserveHeaderHeight :: (@FILE: input0; const_uchar_ptr: input1; int: input2; int: input3; int: input4; return: int)
-        ObserveFrameRateByte :: (@FILE: input0; const_uchar_ptr: input1; int: input2; int: input3; int: input4; return: uint8_t)
+        ObserveSequenceStartCode :: (@FILE: input0; const: @uchar: input1; int: input2; int: input3; int: input4; return: uint32_t)
+        ObserveHeaderWidth :: (@FILE: input0; const: @uchar: input1; int: input2; int: input3; int: input4; return: int)
+        ObserveHeaderHeight :: (@FILE: input0; const: @uchar: input1; int: input2; int: input3; int: input4; return: int)
+        ObserveFrameRateByte :: (@FILE: input0; const: @uchar: input1; int: input2; int: input3; int: input4; return: uint8_t)
     ---
     Examples:
         usage:
             @FILE: fp
-            const_uchar_ptr: rgbx
+            const: @uchar: rgbx
             int: width
             int: height
             int: fps
@@ -104,7 +104,7 @@ C99Help_media_jo_mpeg:
             []char: expected "21"
         behavior:
             @FILE: fp
-            const_uchar_ptr: rgbx
+            const: @uchar: rgbx
             int: width
             int: height
             int: fps
@@ -120,7 +120,7 @@ C99Help_media_jo_mpeg:
                 @C99Help_media_jo_mpeg\Contracts\ObserveHeaderHeight: savedHeaderHeight observeHeaderHeight
                 @C99Help_media_jo_mpeg\Contracts\ObserveFrameRateByte: savedFrameRateByte observeFrameRateByte
                 @FILE: input00_00 fp
-                const_uchar_ptr: input00_01 rgbx
+                const: @uchar: input00_01 rgbx
                 int: input00_02 width
                 int: input00_03 height
                 int: input00_04 fps

@@ -54,13 +54,13 @@ C99Help_micro_mlp_tinn:
             []char: valueNotation "0.0"
     ---
     Contracts:
-        ObservePrediction :: (ml\tinn\Tinn: input0; const_float_ptr: input1; const_float_ptr: input2; float: input3; float: nativeResult; return: float)
+        ObservePrediction :: (ml\tinn\Tinn: input0; const: @float: input1; const: @float: input2; float: input3; float: nativeResult; return: float)
     ---
     Examples:
         usage:
             ml\tinn\Tinn: arg1
-            const_float_ptr: in
-            const_float_ptr: tg
+            const: @float: in
+            const: @float: tg
             float: rate
             return: float
             run:
@@ -80,8 +80,8 @@ C99Help_micro_mlp_tinn:
             []char: expected "0.5"
         behavior:
             ml\tinn\Tinn: arg1
-            const_float_ptr: in
-            const_float_ptr: tg
+            const: @float: in
+            const: @float: tg
             float: rate
             @C99Help_micro_mlp_tinn\Contracts\ObservePrediction: observePrediction
             return: int
@@ -89,8 +89,8 @@ C99Help_micro_mlp_tinn:
                 throws: copy(@observePrediction\throws)
                 @C99Help_micro_mlp_tinn\Contracts\ObservePrediction: savedPrediction observePrediction
                 ml\tinn\Tinn: input00_00 arg1
-                const_float_ptr: input00_01 in
-                const_float_ptr: input00_02 tg
+                const: @float: input00_01 in
+                const: @float: input00_02 tg
                 float: input00_03 rate
                 float: actual00 C99Help_micro_mlp_tinn\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != (0.0)

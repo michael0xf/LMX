@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/media_libwebp.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L68633).
+Адаптеры: [image](../bindings/image.lm2#L68125).
 
 Версия: `1.6.0`.
 Записей: **153**; кандидатов вызова: **148**; scalar prototypes: **5**.

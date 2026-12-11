@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/archives_lzma_sdk.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [archive](../bindings/archive.lm2#L3208).
+Адаптеры: [archive](../bindings/archive.lm2#L3175).
 
 Версия: `26.06`.
 Записей: **521**; кандидатов вызова: **306**; scalar prototypes: **5**.

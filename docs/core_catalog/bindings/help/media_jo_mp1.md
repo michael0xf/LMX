@@ -9,7 +9,7 @@ The first bytes `FF F0` look like a possible audio frame. Follow them with six z
 
 ```lm2
 CheckAudioHeader:
-    const_void_ptr: data
+    const: @: data
     @@short: samples
     @int: sampleCount
     @int: rate
@@ -45,7 +45,7 @@ public domain Simple, Minimalistic MPEG Layer 1 decoder - http://jonolick.com
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const_void_ptr` | Input data consumed by the operation. † |
+| `input` | `const: @` | Input data consumed by the operation. † |
 | `inputSize` | `int` | Length or extent of the data referenced by `input`. † |
 | `output` | `@@short` | Storage for the result produced by the operation. † |
 | `outputSize` | `@int` | Length or extent of the data referenced by `output`. † |
@@ -60,7 +60,7 @@ extern bool jo_read_mp1 ( const void * input , int inputSize , short ** output ,
 
 **Native result:** `bool`.
 
-**Call shape [`jo_read_mp1`](../audio.lm2#L40072):**
+**Call shape [`jo_read_mp1`](../audio.lm2#L40265):**
 
 ```lm2
 audio\jo_mp1\jo_read_mp1(input_input input_inputSize input_output input_outputSize input_hz input_channels)
@@ -81,7 +81,7 @@ free(output);
 
 </details>
 
-Source: [jo_mp1.cpp:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mp1/jo_mp1.cpp#L1) · [jo_mp1.cpp:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mp1/jo_mp1.cpp#L18)
+Source: [jo_mp1.cpp:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_mp1%2Fjo_mp1.cpp&lang=en#line-1) · [jo_mp1.cpp:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_mp1%2Fjo_mp1.cpp&lang=en#line-18)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MPEG-1 Audio Layer I](https://en.wikipedia.org/wiki/MPEG-1_Audio_Layer_I) · [Author's source: jo_mp1](https://www.jonolick.com/code.html)
 

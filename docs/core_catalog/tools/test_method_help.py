@@ -12,6 +12,7 @@ from method_help import (HelpTranslations, MethodHelp, TRANSLATION_FORMAT,
                          comment_definition_index, declaration_comment,
                          declaration_surfaces, macro_declaration_comment, macro_definitions,
                          display_examples, enrich_binding_contracts, load_translations, parse_comment, record_translation_sources,
+                         reader_material, GROUP_EXAMPLES,
                          render_help_pages, render_markdown, render_external_references,
                          help_coverage, source_file, usage_occurrences)
 
@@ -200,7 +201,7 @@ class MethodHelpTranslationTests(unittest.TestCase):
             self.assertNotIn(source, rendered)
         for native in (self.record["signature"], self.record["examples"][0]["code"],
                        "method-capi_example", "`read_bytes`", "`@c.Input`", "`input`",
-                       "[api.h:7](https://example.test/api.h#L7)", "https://example.test/manual"):
+                       "[api.h:7](../../../../html/read.html?doc=api.h&lang=ru#line-7)", "https://example.test/manual"):
             self.assertIn(native, rendered)
         self.assertEqual(set(record_translation_sources(self.record)), set(self.text))
 
@@ -223,7 +224,7 @@ class MethodHelpTranslationTests(unittest.TestCase):
         self.record["sources"].insert(1, duplicate)
         for compact in (False, True):
             rendered = render_markdown(self.record, compact=compact)
-            self.assertEqual(rendered.count("https://example.test/api.h#L7"), 1)
+            self.assertEqual(rendered.count("?doc=api.h&lang=en#line-7"), 1)
             self.assertIn("https://example.test/manual", rendered)
         self.assertEqual(len(self.record["sources"]), 3)
         self.assertEqual(self.record["sources"][1]["role"], "inferred_parameter_support")
@@ -413,6 +414,62 @@ class MethodHelpTranslationTests(unittest.TestCase):
         rendered = render_markdown(projected)
         self.assertIn("| `varargs` | `[]lmx` |", rendered)
         self.assertIn("one `[]lmx` array argument", rendered)
+
+
+class AuthoredExampleTypeTests(unittest.TestCase):
+    def setUp(self):
+        self.record = {
+            "id": "capi_example", "component": "fixture:minmea", "symbol": "read",
+            "binding_path": "geo\\minmea\\read", "available": True,
+            "arguments": [{"name": "reading", "type": "const: @struct_minmea_float"},
+                          {"name": "rows", "type": "@[][3]float"},
+                          {"name": "callback", "type": "ReaderCallback"},
+                          {"name": "native", "type": "API_ptr_ATTRIBUTE"}],
+            "lmx_return_type": "float",
+        }
+
+    def material(self, declarations, body=()):
+        example = {
+            "method": self.record["id"],
+            "ru": ["Прочитаем значение.", "Получим число."],
+            "en": ["Read a value.", "Obtain a number."],
+            "code": ["Read:", *("    " + line for line in declarations), "    run:",
+                     *("        " + line for line in body),
+                     "        return: geo\\minmea\\read(reading rows callback native)"],
+        }
+        inputs = {GROUP_EXAMPLES: json.dumps({self.record["id"]: example})}
+        return reader_material(inputs, {self.record["id"]: self.record})[2][self.record["id"]]
+
+    def test_retired_shared_pointer_and_array_names_cannot_reappear(self):
+        for declaration in ("const_char_ptr: text", "@const_char_ptr: text",
+                            "uint8_t_array_3_parameter: rgb", "return: const_char_ptr"):
+            with self.subTest(declaration=declaration), self.assertRaisesRegex(ValueError, "Obsolete example TYPE"):
+                self.material([declaration])
+
+    def test_library_type_must_be_declared_by_the_current_public_contract(self):
+        for declaration in ("@geo\\minmea\\const_struct_minmea_float: reading",
+                            "geo\\minmea\\float_array_3: rows",
+                            "return: @geo\\minmea\\const_struct_minmea_float"):
+            with self.subTest(declaration=declaration), self.assertRaisesRegex(ValueError, "no current library declaration"):
+                self.material([declaration])
+
+    def test_standard_forms_callbacks_and_retained_native_contracts_are_preserved(self):
+        declarations = ["const: @geo\\minmea\\struct_minmea_float: reading",
+                        "const: @[][3]float: rows", "const: @: storage",
+                        "geo\\minmea\\ReaderCallback: callback",
+                        "geo\\minmea\\API_ptr_ATTRIBUTE: native", "return: float"]
+        before = deepcopy(self.record)
+        example = self.material(declarations)
+        for line in declarations:
+            self.assertIn("    " + line, example["code"])
+        self.assertEqual(self.record, before)
+
+    def test_values_strings_and_comments_are_not_type_declarations(self):
+        self.material(["return: float"], [
+            '# const_char_ptr: this is a comment',
+            '[]char: label "@geo\\minmea\\const_struct_minmea_float"',
+            "return: geo\\minmea\\readingValue",
+        ])
 
 
 if __name__ == "__main__":

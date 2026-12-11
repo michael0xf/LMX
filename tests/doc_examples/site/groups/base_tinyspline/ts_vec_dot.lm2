@@ -1,6 +1,6 @@
 ReadTsVecDot:
-    @math\spline\tinyspline\const_tsReal: x
-    @math\spline\tinyspline\const_tsReal: y
+    const: @math\spline\tinyspline\tsReal: x
+    const: @math\spline\tinyspline\tsReal: y
     size_t: dim
     return: math\spline\tinyspline\tsReal
     run:

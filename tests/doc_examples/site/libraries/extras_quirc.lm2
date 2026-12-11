@@ -1,5 +1,5 @@
 FoundQr:
-    @image\code\quirc\const_struct_quirc: decoder
+    const: @image\code\quirc\struct_quirc: decoder
     return: int
     run:
         int: count image\code\quirc\quirc_count(decoder)

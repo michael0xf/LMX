@@ -9,8 +9,8 @@ Pass the three bytes `# H` to MD4C. Configure the parser callbacks to collect ev
 
 ```lm2
 ReadHeading:
-    @document\markup\md4c\const_MD_CHAR: markdown
-    @document\markup\md4c\const_MD_PARSER: parser
+    const: @document\markup\md4c\MD_CHAR: markdown
+    const: @document\markup\md4c\MD_PARSER: parser
     @: events
     return: int
     run:
@@ -43,7 +43,7 @@ Render Markdown into HTML.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `@const_MD_CHAR` | Markdown source text to render as HTML. † |
+| `input` | `const: @MD_CHAR` | Markdown source text to render as HTML. † |
 | `input_size` | `MD_SIZE` | Length or extent of the data referenced by `input`. † |
 | `process_output` | `md_html_process_output_callback` | Callback consuming each generated HTML text fragment. † |
 | `userdata` | `@` | Application-defined context associated with this operation or object. † |
@@ -78,7 +78,7 @@ if(ret != 0) {
 
 Read Markdown from the named file or standard input. Example license — MIT.
 
-**Call shape [`md_html`](../document.lm2#L68719):**
+**Call shape [`md_html`](../document.lm2#L68766):**
 
 ```lm2
 document\markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
@@ -105,9 +105,9 @@ Returns 0 on success.
 
 **C implementation:** [md4c-html.c:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.c&lang=en#line-618)
 
-Source: [md4c-html.h:43](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L43) · [md4c-html.h:59](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L59) · [md2html.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/md4c/md2html/md2html.c#L178)
+Source: [md4c-html.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=en#line-43) · [LMX adapter: document.lm2:68749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68749) · [md4c-html.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=en#line-59) · [LMX adapter: document.lm2:68749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68749) · [md2html.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fmd4c%2Fmd2html%2Fmd2html.c&lang=en#line-178)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Markdown](https://en.wikipedia.org/wiki/Markdown) · [Repository: md4c: md_html](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L59)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Markdown](https://en.wikipedia.org/wiki/Markdown) · [C source: md4c-html.h:59 (md4c: md_html)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=en#line-59) · [LMX adapter: document.lm2:68749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68749)
 
 <a id="scenario-more_data_md4c_html"></a>
 **Convert Markdown to HTML**
@@ -145,9 +145,9 @@ Parse the Markdown document stored in the string 'text' of size 'size'. The pars
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `@const_MD_CHAR` | Markdown source text parsed into block and span events. † |
+| `text` | `const: @MD_CHAR` | Markdown source text parsed into block and span events. † |
 | `size` | `MD_SIZE` | Number of source character units supplied to the Markdown parser. † |
-| `parser` | `@const_MD_PARSER` | Parser configuration containing dialect flags and block, span, text and diagnostic callbacks. † |
+| `parser` | `const: @MD_PARSER` | Parser configuration containing dialect flags and block, span, text and diagnostic callbacks. † |
 | `userdata` | `@` | Application-defined context associated with this operation or object. † |
 
 **LMX result type:** `int`.
@@ -158,7 +158,7 @@ int md_parse ( const MD_CHAR * text , MD_SIZE size , const MD_PARSER * parser , 
 
 **Native result:** `int`.
 
-**Call shape [`md_parse`](../document.lm2#L68738):**
+**Call shape [`md_parse`](../document.lm2#L68786):**
 
 ```lm2
 document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)
@@ -179,6 +179,6 @@ returning non-zero, the return value of the callback is returned.
 
 **C implementation:** [md4c.c:7339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.c&lang=en#line-7339)
 
-Source: [md4c.c:7334](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c.c#L7334) · [md4c.h:479](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c.h#L479) · [md4c.h:488](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c.h#L488)
+Source: [md4c.c:7334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.c&lang=en#line-7334) · [md4c.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=en#line-479) · [LMX adapter: document.lm2:68771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68771) · [md4c.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=en#line-488) · [LMX adapter: document.lm2:68771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68771)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Markdown](https://en.wikipedia.org/wiki/Markdown) · [Repository: md4c: md_parse](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c.h#L488)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Markdown](https://en.wikipedia.org/wiki/Markdown) · [C source: md4c.h:488 (md4c: md_parse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=en#line-488) · [LMX adapter: document.lm2:68771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68771)

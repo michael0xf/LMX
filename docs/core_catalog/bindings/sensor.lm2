@@ -3,6 +3,16 @@ include: "lmx_native/platform_extra_sdl3.h"
 
 sensor:
     fusion:
+        FusionAhrs:
+            []char: lmxType "FusionAhrs"
+            []char: cType "FusionAhrs"
+            []char: cRole "any"
+            []char: header "FusionAhrs.h"
+            []char: binding "native_alias"
+            []char: component "control_extra:fusion"
+            []char: target "LMX::fusion"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         FusionAhrsFlags:
             []char: lmxType "FusionAhrsFlags"
             []char: cType "FusionAhrsFlags"
@@ -23,9 +33,9 @@ sensor:
             []char: target "LMX::fusion"
             []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
             []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-        FusionAhrs_ptr_const:
-            []char: lmxType "FusionAhrs_ptr_const"
-            []char: cType "FusionAhrs * const"
+        FusionAhrsSettings:
+            []char: lmxType "FusionAhrsSettings"
+            []char: cType "FusionAhrsSettings"
             []char: cRole "any"
             []char: header "FusionAhrs.h"
             []char: binding "native_alias"
@@ -35,7 +45,7 @@ sensor:
             []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         FusionAhrs_ptr_const_arguments:
             ahrs_to_void:
-                FusionAhrs_ptr_const: ahrs
+                const: @FusionAhrs: ahrs
                 # Arguments:
                 #   ahrs (FusionAhrs * const): AHRS structure.
                 # Initialises the AHRS structure.
@@ -56,9 +66,19 @@ sensor:
                 FusionAhrsSkipStartup:
                     c.FusionAhrsSkipStartup(ahrs)
         ---
-        FusionBias_ptr_const:
-            []char: lmxType "FusionBias_ptr_const"
-            []char: cType "FusionBias * const"
+        FusionBias:
+            []char: lmxType "FusionBias"
+            []char: cType "FusionBias"
+            []char: cRole "any"
+            []char: header "FusionBias.h"
+            []char: binding "native_alias"
+            []char: component "control_extra:fusion"
+            []char: target "LMX::fusion"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionBias.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        FusionBiasSettings:
+            []char: lmxType "FusionBiasSettings"
+            []char: cType "FusionBiasSettings"
             []char: cRole "any"
             []char: header "FusionBias.h"
             []char: binding "native_alias"
@@ -68,7 +88,7 @@ sensor:
             []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         FusionBias_ptr_const_arguments:
             bias_to_void:
-                FusionBias_ptr_const: bias
+                const: @FusionBias: bias
                 # Arguments:
                 #   bias (FusionBias * const): Bias structure.
                 # Initialises the bias structure.
@@ -76,6 +96,16 @@ sensor:
                 FusionBiasInitialise:
                     c.FusionBiasInitialise(bias)
         ---
+        FusionConvention:
+            []char: lmxType "FusionConvention"
+            []char: cType "FusionConvention"
+            []char: cRole "any"
+            []char: header "FusionCompass.h|FusionConvention.h"
+            []char: binding "native_alias"
+            []char: component "control_extra:fusion"
+            []char: target "LMX::fusion"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionCompass.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionConvention.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         FusionEuler:
             []char: lmxType "FusionEuler"
             []char: cType "FusionEuler"
@@ -90,11 +120,11 @@ sensor:
             []char: lmxType "FusionMatrix"
             []char: cType "FusionMatrix"
             []char: cRole "any"
-            []char: header "FusionMath.h"
+            []char: header "FusionMath.h|FusionModel.h"
             []char: binding "native_alias"
             []char: component "control_extra:fusion"
             []char: target "LMX::fusion"
-            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionModel.h"
             []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         FusionQuaternion:
             []char: lmxType "FusionQuaternion"
@@ -106,39 +136,29 @@ sensor:
             []char: target "LMX::fusion"
             []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
             []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        FusionRemapAlignment:
+            []char: lmxType "FusionRemapAlignment"
+            []char: cType "FusionRemapAlignment"
+            []char: cRole "any"
+            []char: header "FusionRemap.h"
+            []char: binding "native_alias"
+            []char: component "control_extra:fusion"
+            []char: target "LMX::fusion"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionRemap.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         FusionVector:
             []char: lmxType "FusionVector"
             []char: cType "FusionVector"
             []char: cRole "any"
-            []char: header "FusionAhrs.h|FusionBias.h|FusionMath.h|FusionModel.h|FusionRemap.h"
+            []char: header "FusionAhrs.h|FusionBias.h|FusionCompass.h|FusionMath.h|FusionModel.h|FusionRemap.h"
             []char: binding "native_alias"
             []char: component "control_extra:fusion"
             []char: target "LMX::fusion"
-            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionBias.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionModel.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionRemap.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-        const_FusionAhrsSettings_ptr_const:
-            []char: lmxType "const_FusionAhrsSettings_ptr_const"
-            []char: cType "const FusionAhrsSettings * const"
-            []char: cRole "any"
-            []char: header "FusionAhrs.h"
-            []char: binding "native_alias"
-            []char: component "control_extra:fusion"
-            []char: target "LMX::fusion"
-            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-        const_FusionAhrs_ptr_const:
-            []char: lmxType "const_FusionAhrs_ptr_const"
-            []char: cType "const FusionAhrs * const"
-            []char: cRole "any"
-            []char: header "FusionAhrs.h"
-            []char: binding "native_alias"
-            []char: component "control_extra:fusion"
-            []char: target "LMX::fusion"
-            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionBias.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionCompass.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionModel.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionRemap.h"
             []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         const_FusionAhrs_ptr_const_arguments:
             ahrs_to_FusionAhrsFlags:
-                const_FusionAhrs_ptr_const: ahrs
+                const: @FusionAhrs: ahrs
                 return: FusionAhrsFlags
                 # Arguments:
                 #   ahrs (const FusionAhrs * const): AHRS structure.
@@ -149,7 +169,7 @@ sensor:
                     return: c.FusionAhrsGetFlags(ahrs)
             ---
             ahrs_to_FusionAhrsInternalStates:
-                const_FusionAhrs_ptr_const: ahrs
+                const: @FusionAhrs: ahrs
                 return: FusionAhrsInternalStates
                 # Arguments:
                 #   ahrs (const FusionAhrs * const): AHRS structure.
@@ -160,7 +180,7 @@ sensor:
                     return: c.FusionAhrsGetInternalStates(ahrs)
             ---
             ahrs_to_FusionQuaternion:
-                const_FusionAhrs_ptr_const: ahrs
+                const: @FusionAhrs: ahrs
                 return: FusionQuaternion
                 # Arguments:
                 #   ahrs (const FusionAhrs * const): AHRS structure.
@@ -171,7 +191,7 @@ sensor:
                     return: c.FusionAhrsGetQuaternion(ahrs)
             ---
             ahrs_to_FusionVector:
-                const_FusionAhrs_ptr_const: ahrs
+                const: @FusionAhrs: ahrs
                 return: FusionVector
                 # Arguments:
                 #   ahrs (const FusionAhrs * const): AHRS structure.
@@ -195,29 +215,9 @@ sensor:
                 FusionAhrsGetLinearAcceleration:
                     return: c.FusionAhrsGetLinearAcceleration(ahrs)
         ---
-        const_FusionBiasSettings_ptr_const:
-            []char: lmxType "const_FusionBiasSettings_ptr_const"
-            []char: cType "const FusionBiasSettings * const"
-            []char: cRole "any"
-            []char: header "FusionBias.h"
-            []char: binding "native_alias"
-            []char: component "control_extra:fusion"
-            []char: target "LMX::fusion"
-            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionBias.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-        const_FusionBias_ptr_const:
-            []char: lmxType "const_FusionBias_ptr_const"
-            []char: cType "const FusionBias * const"
-            []char: cRole "any"
-            []char: header "FusionBias.h"
-            []char: binding "native_alias"
-            []char: component "control_extra:fusion"
-            []char: target "LMX::fusion"
-            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionBias.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         const_FusionBias_ptr_const_arguments:
             bias_to_FusionVector:
-                const_FusionBias_ptr_const: bias
+                const: @FusionBias: bias
                 return: FusionVector
                 # Arguments:
                 #   bias (const FusionBias * const): Bias structure.
@@ -227,20 +227,10 @@ sensor:
                 FusionBiasGetOffset:
                     return: c.FusionBiasGetOffset(bias)
         ---
-        const_FusionConvention:
-            []char: lmxType "const_FusionConvention"
-            []char: cType "const FusionConvention"
-            []char: cRole "any"
-            []char: header "FusionCompass.h|FusionConvention.h"
-            []char: binding "native_alias"
-            []char: component "control_extra:fusion"
-            []char: target "LMX::fusion"
-            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionCompass.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionConvention.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         const_FusionConvention_arguments:
             convention_to_const_char_ptr:
-                const_FusionConvention: convention
-                return: const_char_ptr
+                const: FusionConvention: convention
+                return: const: @char
                 # Arguments:
                 #   convention (const FusionConvention): Earth axes convention.
                 # Returns a string representation of the earth axes convention.
@@ -249,30 +239,10 @@ sensor:
                 FusionConventionToString:
                     return: c.FusionConventionToString(convention)
         ---
-        const_FusionMatrix:
-            []char: lmxType "const_FusionMatrix"
-            []char: cType "const FusionMatrix"
-            []char: cRole "any"
-            []char: header "FusionMath.h|FusionModel.h"
-            []char: binding "native_alias"
-            []char: component "control_extra:fusion"
-            []char: target "LMX::fusion"
-            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionModel.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-        const_FusionQuaternion:
-            []char: lmxType "const_FusionQuaternion"
-            []char: cType "const FusionQuaternion"
-            []char: cRole "any"
-            []char: header "FusionAhrs.h|FusionMath.h"
-            []char: binding "native_alias"
-            []char: component "control_extra:fusion"
-            []char: target "LMX::fusion"
-            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         const_FusionQuaternion_arguments:
             ab_to_FusionQuaternion:
-                const_FusionQuaternion: a
-                const_FusionQuaternion: b
+                const: FusionQuaternion: a
+                const: FusionQuaternion: b
                 return: FusionQuaternion
                 # Arguments:
                 #   a (const FusionQuaternion): Quaternion a.
@@ -300,7 +270,7 @@ sensor:
                     return: c.FusionQuaternionProduct(a b)
             ---
             q_to_FusionEuler:
-                const_FusionQuaternion: q
+                const: FusionQuaternion: q
                 return: FusionEuler
                 # Arguments:
                 #   q (const FusionQuaternion): Quaternion.
@@ -311,7 +281,7 @@ sensor:
                     return: c.FusionQuaternionToEuler(q)
             ---
             q_to_FusionMatrix:
-                const_FusionQuaternion: q
+                const: FusionQuaternion: q
                 return: FusionMatrix
                 # Arguments:
                 #   q (const FusionQuaternion): Quaternion.
@@ -322,7 +292,7 @@ sensor:
                     return: c.FusionQuaternionToMatrix(q)
             ---
             q_to_FusionQuaternion:
-                const_FusionQuaternion: q
+                const: FusionQuaternion: q
                 return: FusionQuaternion
                 # Arguments:
                 #   q (const FusionQuaternion): Quaternion.
@@ -333,7 +303,7 @@ sensor:
                     return: c.FusionQuaternionNormalise(q)
             ---
             q_to_float:
-                const_FusionQuaternion: q
+                const: FusionQuaternion: q
                 return: float
                 # Arguments:
                 #   q (const FusionQuaternion): Quaternion.
@@ -357,20 +327,10 @@ sensor:
                 FusionQuaternionSum:
                     return: c.FusionQuaternionSum(q)
         ---
-        const_FusionRemapAlignment:
-            []char: lmxType "const_FusionRemapAlignment"
-            []char: cType "const FusionRemapAlignment"
-            []char: cRole "any"
-            []char: header "FusionRemap.h"
-            []char: binding "native_alias"
-            []char: component "control_extra:fusion"
-            []char: target "LMX::fusion"
-            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionRemap.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         const_FusionRemapAlignment_arguments:
             alignment_to_const_char_ptr:
-                const_FusionRemapAlignment: alignment
-                return: const_char_ptr
+                const: FusionRemapAlignment: alignment
+                return: const: @char
                 # Arguments:
                 #   alignment (const FusionRemapAlignment): Alignment.
                 # Returns a string representation of the alignment.
@@ -379,20 +339,10 @@ sensor:
                 FusionRemapAlignmentToString:
                     return: c.FusionRemapAlignmentToString(alignment)
         ---
-        const_FusionVector:
-            []char: lmxType "const_FusionVector"
-            []char: cType "const FusionVector"
-            []char: cRole "any"
-            []char: header "FusionAhrs.h|FusionBias.h|FusionCompass.h|FusionMath.h|FusionModel.h|FusionRemap.h"
-            []char: binding "native_alias"
-            []char: component "control_extra:fusion"
-            []char: target "LMX::fusion"
-            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionBias.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionCompass.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionModel.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionRemap.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         const_FusionVector_arguments:
             ab_to_FusionVector:
-                const_FusionVector: a
-                const_FusionVector: b
+                const: FusionVector: a
+                const: FusionVector: b
                 return: FusionVector
                 # Arguments:
                 #   a (const FusionVector): Vector a.
@@ -428,8 +378,8 @@ sensor:
                     return: c.FusionVectorSubtract(a b)
             ---
             ab_to_float:
-                const_FusionVector: a
-                const_FusionVector: b
+                const: FusionVector: a
+                const: FusionVector: b
                 return: float
                 # Arguments:
                 #   a (const FusionVector): Vector a.
@@ -441,8 +391,8 @@ sensor:
                     return: c.FusionVectorDot(a b)
             ---
             ab_to_native_bool:
-                const_FusionVector: a
-                const_FusionVector: b
+                const: FusionVector: a
+                const: FusionVector: b
                 return: native_bool
                 # Arguments:
                 #   a (const FusionVector): Vector a.
@@ -454,7 +404,7 @@ sensor:
                     return: c.FusionVectorEqual(a b)
             ---
             v_to_FusionVector:
-                const_FusionVector: v
+                const: FusionVector: v
                 return: FusionVector
                 # Arguments:
                 #   v (const FusionVector): Vector.
@@ -465,7 +415,7 @@ sensor:
                     return: c.FusionVectorNormalise(v)
             ---
             v_to_float:
-                const_FusionVector: v
+                const: FusionVector: v
                 return: float
                 # Arguments:
                 #   v (const FusionVector): Vector.
@@ -490,7 +440,7 @@ sensor:
                     return: c.FusionVectorSum(v)
             ---
             v_to_native_bool:
-                const_FusionVector: v
+                const: FusionVector: v
                 return: native_bool
                 # Arguments:
                 #   v (const FusionVector): Vector.
@@ -502,7 +452,7 @@ sensor:
         ---
         const_float:
             degrees_to_float:
-                const_float: degrees
+                const: float: degrees
                 return: float
                 # Arguments:
                 #   degrees (const float): Degrees.
@@ -513,7 +463,7 @@ sensor:
                     return: c.FusionDegreesToRadians(degrees)
             ---
             radians_to_float:
-                const_float: radians
+                const: float: radians
                 return: float
                 # Arguments:
                 #   radians (const float): Radians.
@@ -524,7 +474,7 @@ sensor:
                     return: c.FusionRadiansToDegrees(radians)
             ---
             value_to_float:
-                const_float: value
+                const: float: value
                 return: float
                 # Arguments:
                 #   value (const float): Value.
@@ -535,7 +485,7 @@ sensor:
                     return: c.FusionArcSin(value)
             ---
             x_to_float:
-                const_float: x
+                const: float: x
                 return: float
                 # Arguments:
                 #   x (const float): Operand.
@@ -548,8 +498,8 @@ sensor:
         ---
         mixed_FusionAhrs_ptr_const_const_FusionAhrsSettings_ptr_const:
             ahrs_settings_to_void:
-                FusionAhrs_ptr_const: ahrs
-                const_FusionAhrsSettings_ptr_const: settings
+                const: @FusionAhrs: ahrs
+                const: @FusionAhrsSettings: settings
                 # Arguments:
                 #   ahrs (FusionAhrs * const): AHRS structure.
                 #   settings (const FusionAhrsSettings * const): Settings.
@@ -560,8 +510,8 @@ sensor:
         ---
         mixed_FusionAhrs_ptr_const_const_FusionQuaternion:
             ahrs_quaternion_to_void:
-                FusionAhrs_ptr_const: ahrs
-                const_FusionQuaternion: quaternion
+                const: @FusionAhrs: ahrs
+                const: FusionQuaternion: quaternion
                 # Arguments:
                 #   ahrs (FusionAhrs * const): AHRS structure.
                 #   quaternion (const FusionQuaternion): Quaternion.
@@ -572,9 +522,9 @@ sensor:
         ---
         mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector:
             ahrs_gyroscope_accelerometer_to_void:
-                FusionAhrs_ptr_const: ahrs
-                const_FusionVector: gyroscope
-                const_FusionVector: accelerometer
+                const: @FusionAhrs: ahrs
+                const: FusionVector: gyroscope
+                const: FusionVector: accelerometer
                 # Arguments:
                 #   ahrs (FusionAhrs * const): AHRS structure.
                 #   gyroscope (const FusionVector): Gyroscope in degrees per second.
@@ -586,10 +536,10 @@ sensor:
         ---
         mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector_const_FusionVector:
             ahrs_gyroscope_accelerometer_magnetometer_to_void:
-                FusionAhrs_ptr_const: ahrs
-                const_FusionVector: gyroscope
-                const_FusionVector: accelerometer
-                const_FusionVector: magnetometer
+                const: @FusionAhrs: ahrs
+                const: FusionVector: gyroscope
+                const: FusionVector: accelerometer
+                const: FusionVector: magnetometer
                 # Arguments:
                 #   ahrs (FusionAhrs * const): AHRS structure.
                 #   gyroscope (const FusionVector): Gyroscope in degrees per second.
@@ -602,10 +552,10 @@ sensor:
         ---
         mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector_const_float:
             ahrs_gyroscope_accelerometer_heading_to_void:
-                FusionAhrs_ptr_const: ahrs
-                const_FusionVector: gyroscope
-                const_FusionVector: accelerometer
-                const_float: heading
+                const: @FusionAhrs: ahrs
+                const: FusionVector: gyroscope
+                const: FusionVector: accelerometer
+                const: float: heading
                 # Arguments:
                 #   ahrs (FusionAhrs * const): AHRS structure.
                 #   gyroscope (const FusionVector): Gyroscope in degrees per second.
@@ -618,8 +568,8 @@ sensor:
         ---
         mixed_FusionAhrs_ptr_const_const_float:
             ahrs_heading_to_void:
-                FusionAhrs_ptr_const: ahrs
-                const_float: heading
+                const: @FusionAhrs: ahrs
+                const: float: heading
                 # Arguments:
                 #   ahrs (FusionAhrs * const): AHRS structure.
                 #   heading (const float): Heading in degrees.
@@ -629,8 +579,8 @@ sensor:
                     c.FusionAhrsSetHeading(ahrs heading)
             ---
             ahrs_samplePeriod_to_void:
-                FusionAhrs_ptr_const: ahrs
-                const_float: samplePeriod
+                const: @FusionAhrs: ahrs
+                const: float: samplePeriod
                 # Arguments:
                 #   ahrs (FusionAhrs * const): AHRS structure.
                 #   samplePeriod (const float): Sample period in seconds.
@@ -642,7 +592,7 @@ sensor:
         ---
         mixed_FusionBias_ptr_const_FusionVector:
             bias_gyroscope_to_FusionVector:
-                FusionBias_ptr_const: bias
+                const: @FusionBias: bias
                 FusionVector: gyroscope
                 return: FusionVector
                 # Arguments:
@@ -657,8 +607,8 @@ sensor:
         ---
         mixed_FusionBias_ptr_const_const_FusionBiasSettings_ptr_const:
             bias_settings_to_void:
-                FusionBias_ptr_const: bias
-                const_FusionBiasSettings_ptr_const: settings
+                const: @FusionBias: bias
+                const: @FusionBiasSettings: settings
                 # Arguments:
                 #   bias (FusionBias * const): Bias structure.
                 #   settings (const FusionBiasSettings * const): Settings.
@@ -669,8 +619,8 @@ sensor:
         ---
         mixed_FusionBias_ptr_const_const_FusionVector:
             bias_offset_to_void:
-                FusionBias_ptr_const: bias
-                const_FusionVector: offset
+                const: @FusionBias: bias
+                const: FusionVector: offset
                 # Arguments:
                 #   bias (FusionBias * const): Bias structure.
                 #   offset (const FusionVector): Gyroscope offset in degrees per second.
@@ -681,8 +631,8 @@ sensor:
         ---
         mixed_const_FusionMatrix_const_FusionVector:
             mv_to_FusionVector:
-                const_FusionMatrix: m
-                const_FusionVector: v
+                const: FusionMatrix: m
+                const: FusionVector: v
                 return: FusionVector
                 # Arguments:
                 #   m (const FusionMatrix): Matrix.
@@ -695,8 +645,8 @@ sensor:
         ---
         mixed_const_FusionMatrix_const_float:
             ms_to_FusionMatrix:
-                const_FusionMatrix: m
-                const_float: s
+                const: FusionMatrix: m
+                const: float: s
                 return: FusionMatrix
                 # Arguments:
                 #   m (const FusionMatrix): Matrix.
@@ -709,8 +659,8 @@ sensor:
         ---
         mixed_const_FusionQuaternion_const_FusionVector:
             qv_to_FusionQuaternion:
-                const_FusionQuaternion: q
-                const_FusionVector: v
+                const: FusionQuaternion: q
+                const: FusionVector: v
                 return: FusionQuaternion
                 # Arguments:
                 #   q (const FusionQuaternion): Quaternion.
@@ -723,8 +673,8 @@ sensor:
         ---
         mixed_const_FusionQuaternion_const_float:
             qs_to_FusionQuaternion:
-                const_FusionQuaternion: q
-                const_float: s
+                const: FusionQuaternion: q
+                const: float: s
                 return: FusionQuaternion
                 # Arguments:
                 #   q (const FusionQuaternion): Quaternion.
@@ -737,9 +687,9 @@ sensor:
         ---
         mixed_const_FusionVector_const_FusionMatrix_const_FusionVector:
             uncalibrated_softIronMatrix_hardIronOffset_to_FusionVector:
-                const_FusionVector: uncalibrated
-                const_FusionMatrix: softIronMatrix
-                const_FusionVector: hardIronOffset
+                const: FusionVector: uncalibrated
+                const: FusionMatrix: softIronMatrix
+                const: FusionVector: hardIronOffset
                 return: FusionVector
                 # Arguments:
                 #   uncalibrated (const FusionVector): Uncalibrated magnetometer.
@@ -753,10 +703,10 @@ sensor:
         ---
         mixed_const_FusionVector_const_FusionMatrix_const_FusionVector_const_FusionVector:
             uncalibrated_misalignment_sensitivity_offset_to_FusionVector:
-                const_FusionVector: uncalibrated
-                const_FusionMatrix: misalignment
-                const_FusionVector: sensitivity
-                const_FusionVector: offset
+                const: FusionVector: uncalibrated
+                const: FusionMatrix: misalignment
+                const: FusionVector: sensitivity
+                const: FusionVector: offset
                 return: FusionVector
                 # Arguments:
                 #   uncalibrated (const FusionVector): Uncalibrated gyroscope or accelerometer.
@@ -771,8 +721,8 @@ sensor:
         ---
         mixed_const_FusionVector_const_FusionRemapAlignment:
             sensor_alignment_to_FusionVector:
-                const_FusionVector: sensor
-                const_FusionRemapAlignment: alignment
+                const: FusionVector: sensor
+                const: FusionRemapAlignment: alignment
                 return: FusionVector
                 # Arguments:
                 #   sensor (const FusionVector): Sensor.
@@ -785,9 +735,9 @@ sensor:
         ---
         mixed_const_FusionVector_const_FusionVector_const_FusionConvention:
             accelerometer_magnetometer_convention_to_float:
-                const_FusionVector: accelerometer
-                const_FusionVector: magnetometer
-                const_FusionConvention: convention
+                const: FusionVector: accelerometer
+                const: FusionVector: magnetometer
+                const: FusionConvention: convention
                 return: float
                 # Arguments:
                 #   accelerometer (const FusionVector): Accelerometer in any calibrated units.
@@ -801,8 +751,8 @@ sensor:
         ---
         mixed_const_FusionVector_const_float:
             vs_to_FusionVector:
-                const_FusionVector: v
-                const_float: s
+                const: FusionVector: v
+                const: float: s
                 return: FusionVector
                 # Arguments:
                 #   v (const FusionVector): Vector.
@@ -957,7 +907,7 @@ sensor:
             ---
             instance_id_to_const_char_ptr:
                 SDL_SensorID: instance_id
-                return: const_char_ptr
+                return: const: @char
                 # Arguments:
                 #   instance_id (SDL_SensorID): the sensor instance ID.
                 # Get the implementation dependent name of a sensor.
@@ -1066,7 +1016,7 @@ sensor:
             ---
             sensor_to_const_char_ptr:
                 @SDL_Sensor: sensor
-                return: const_char_ptr
+                return: const: @char
                 # Arguments:
                 #   sensor (SDL_Sensor *): the SDL_Sensor object.
                 # Get the implementation dependent name of a sensor.

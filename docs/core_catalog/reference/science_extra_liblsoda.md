@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/science_extra_liblsoda.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\ode](../bindings/math.lm2#L37567).
+Адаптеры: [math\ode](../bindings/math.lm2#L37215).
 
 Версия: `master snapshot retrieved 2026-11-25`.
 Записей: **8**; кандидатов вызова: **7**; scalar prototypes: **0**.

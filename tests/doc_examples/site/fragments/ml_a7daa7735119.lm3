@@ -1,0 +1,26 @@
+  include: "../bindings/standard.lm2"
+  include: "../bindings/ml.lm2"
+  include: "../bindings/math.lm2"
+  include: "../bindings/extensions/genann.lm2"
+
+  GenannOneLearningStep:
+      return: int
+      run:
+          @ml\genann\genann: network ml\genann_init(1 0 0 1)
+          Standard\assert(network != 0)
+          GenannNative\useLinearOutput(network)
+          network\weight[0] := 0.0
+          network\weight[1] := 0.0
+          [1]double: input [2.0]
+          [1]double: desired [4.0]
+          @double: prediction ml\genann_run(network @input[0])
+          double: before prediction[0]
+          ml\genann_train(network @input[0] @desired[0] 0.1)
+          prediction := ml\genann_run(network @input[0])
+          double: after prediction[0]
+          Standard\assert(before = 0.0)
+          Standard\assert(math\fabs(after - 2.0) < 1e-12)
+          Standard\assert(math\fabs(desired[0] - after) < math\fabs(desired[0] - before))
+          ml\genann_free(network)
+          Standard\puts("prediction: 0 -> 2; absolute error: 4 -> 2")
+          return: 0

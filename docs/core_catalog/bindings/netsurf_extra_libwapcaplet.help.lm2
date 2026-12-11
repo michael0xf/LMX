@@ -51,12 +51,12 @@ C99Help_netsurf_extra_libwapcaplet:
             []char: meaning "Writable native lwc_string pointer slot initialized to null; retain the returned reference until checks finish."
     ---
     Contracts:
-        ObserveByteLength :: (const_char_ptr: input0; size_t: input1; @@text\libwapcaplet\lwc_string: input2; text\libwapcaplet\lwc_error: nativeResult; return: size_t)
-        ObserveBytesAreLmx :: (const_char_ptr: input0; size_t: input1; @@text\libwapcaplet\lwc_string: input2; text\libwapcaplet\lwc_error: nativeResult; return: []uint8_t)
+        ObserveByteLength :: (const: @char: input0; size_t: input1; @@text\libwapcaplet\lwc_string: input2; text\libwapcaplet\lwc_error: nativeResult; return: size_t)
+        ObserveBytesAreLmx :: (const: @char: input0; size_t: input1; @@text\libwapcaplet\lwc_string: input2; text\libwapcaplet\lwc_error: nativeResult; return: []uint8_t)
     ---
     Examples:
         usage:
-            const_char_ptr: s
+            const: @char: s
             size_t: slen
             @@text\libwapcaplet\lwc_string: ret
             return: text\libwapcaplet\lwc_error
@@ -81,7 +81,7 @@ C99Help_netsurf_extra_libwapcaplet:
             []char: resultType "[]uint8_t"
             []char: expected "[76, 77, 88]"
         behavior:
-            const_char_ptr: s
+            const: @char: s
             size_t: slen
             @@text\libwapcaplet\lwc_string: ret
             @C99Help_netsurf_extra_libwapcaplet\Contracts\ObserveByteLength: observeByteLength
@@ -91,7 +91,7 @@ C99Help_netsurf_extra_libwapcaplet:
                 throws: copy(@observeByteLength\throws) copy(@observeBytesAreLmx\throws)
                 @C99Help_netsurf_extra_libwapcaplet\Contracts\ObserveByteLength: savedByteLength observeByteLength
                 @C99Help_netsurf_extra_libwapcaplet\Contracts\ObserveBytesAreLmx: savedBytesAreLmx observeBytesAreLmx
-                const_char_ptr: input00_00 s
+                const: @char: input00_00 s
                 size_t: input00_01 slen
                 @@text\libwapcaplet\lwc_string: input00_02 ret
                 text\libwapcaplet\lwc_error: actual00 C99Help_netsurf_extra_libwapcaplet\Examples\usage\run(input00_00 input00_01 input00_02)

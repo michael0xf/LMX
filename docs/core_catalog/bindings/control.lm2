@@ -19,9 +19,10 @@ control:
                 float: measurement
                 return: float
                 # Arguments:
-                #   pid (PIDController *)
-                #   setpoint (float)
-                #   measurement (float)
+                #   pid (PIDController *): PID controller with proportional/integral/derivative gains, filter and sampling
+                #   settings, limits and previous-error/integrator state.
+                #   setpoint (float): Desired value of the controlled quantity used to form the control error.
+                #   measurement (float): Current measured value of the controlled quantity, subtracted from the setpoint.
                 # Usage and sources: help/control_extra_pid.md#method-capi_939f3e869425716a
                 PIDController_Update:
                     return: c.PIDController_Update(pid setpoint measurement)
@@ -30,7 +31,8 @@ control:
             pid_to_void:
                 @PIDController: pid
                 # Arguments:
-                #   pid (PIDController *)
+                #   pid (PIDController *): PID controller with proportional/integral/derivative gains, filter and sampling
+                #   settings, limits and previous-error/integrator state.
                 # Usage and sources: help/control_extra_pid.md#method-capi_3b81ddd5a532c191
                 PIDController_Init:
                     c.PIDController_Init(pid)

@@ -9,8 +9,8 @@
 
 ```lm2
 MeanVector:
-    @ml\embedding\static_embeddings\const_lmx_embedding_table: table
-    const_uint32_t_ptr: ids
+    const: @ml\embedding\static_embeddings\lmx_embedding_table: table
+    const: @uint32_t: ids
     @float: output
     return: ml\embedding\static_embeddings\lmx_embedding_status
     run:
@@ -49,7 +49,7 @@ MeanVector:
 |---|---|---|
 | `status` | `lmx_embedding_status` | Статус операции эмбеддингов для преобразования в диагностическую строку. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 const char * lmx_embedding_status_string ( lmx_embedding_status status )
@@ -57,7 +57,7 @@ const char * lmx_embedding_status_string ( lmx_embedding_status status )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`lmx_embedding_status_string`](../ml.lm2#L237):**
+**Форма вызова [`lmx_embedding_status_string`](../ml.lm2#L233):**
 
 ```lm2
 ml\embedding\static_embeddings\lmx_embedding_status_string(input_status)
@@ -69,7 +69,7 @@ ml\embedding\static_embeddings\lmx_embedding_status_string(input_status)
 Сохраним адрес, возвращённый `lmx_embedding_status_string`, и проверим его перед обращением к данным.
 
 ```lm2
-const_char_ptr: address ml\embedding\static_embeddings\lmx_embedding_status_string(status)
+const: @char: address ml\embedding\static_embeddings\lmx_embedding_status_string(status)
 int: hasAddress address != 0
 ```
 
@@ -77,7 +77,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [lmx_static_embeddings.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=ru#line-64)
 
-Источник: [lmx_static_embeddings.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h#L47)
+Источник: [lmx_static_embeddings.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=ru#line-47) · [Адаптер LMX: ml.lm2:228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-228)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Векторное представление слов](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D0%BB%D0%BE%D0%B2) · [Репозиторий: static_embeddings](https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings)
 
@@ -91,8 +91,8 @@ int: hasAddress address != 0
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `@const_lmx_embedding_table` | Неизменяемая построчная таблица эмбеддингов с размером словаря, размерностью вектора и числом доступных элементов. † |
-| `ids` | `const_uint32_t_ptr` | Уже токенизированные индексы строк, векторы которых усредняются; повторные индексы учитываются повторно. † |
+| `table` | `const: @lmx_embedding_table` | Неизменяемая построчная таблица эмбеддингов с размером словаря, размерностью вектора и числом доступных элементов. † |
+| `ids` | `const: @uint32_t` | Уже токенизированные индексы строк, векторы которых усредняются; повторные индексы учитываются повторно. † |
 | `token_count` | `size_t` | Число индексов строк для усреднения; ноль даёт нулевой вектор. † |
 | `normalize` | `int` | Ноль сохраняет среднее; единица применяет L2-нормализацию, сохраняя нулевое среднее нулевым. † |
 | `output` | `@float` | Место для результата операции. † |
@@ -106,7 +106,7 @@ lmx_embedding_status lmx_static_embeddings_encode_ids ( const lmx_embedding_tabl
 
 **Нативный результат:** `lmx_embedding_status`.
 
-**Форма вызова [`lmx_static_embeddings_encode_ids`](../ml.lm2#L258):**
+**Форма вызова [`lmx_static_embeddings_encode_ids`](../ml.lm2#L266):**
 
 ```lm2
 ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
@@ -127,7 +127,7 @@ output_count должен быть не меньше table->dimensions; лишн
 
 **Реализация C:** [lmx_static_embeddings.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=ru#line-7)
 
-Источник: [lmx_static_embeddings.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h#L27) · [lmx_static_embeddings.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h#L42)
+Источник: [lmx_static_embeddings.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=ru#line-27) · [Адаптер LMX: ml.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-248) · [lmx_static_embeddings.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=ru#line-42) · [Адаптер LMX: ml.lm2:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-248)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Векторное представление слов](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D0%BB%D0%BE%D0%B2) · [Репозиторий: static_embeddings](https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings)
 

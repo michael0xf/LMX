@@ -6,46 +6,6 @@ include: "lmx_native/media_pl_mpeg.h"
 
 video:
     h264bsd:
-        const_neighbour_t:
-            []char: lmxType "const_neighbour_t"
-            []char: cType "const neighbour_t"
-            []char: cRole "any"
-            []char: header "h264bsd_neighbour.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_neighbour.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-        const_picParamSet_t:
-            []char: lmxType "const_picParamSet_t"
-            []char: cType "const picParamSet_t"
-            []char: cRole "any"
-            []char: header "h264bsd_slice_header.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-        const_seqParamSet_t:
-            []char: lmxType "const_seqParamSet_t"
-            []char: cType "const seqParamSet_t"
-            []char: cRole "any"
-            []char: header "h264bsd_slice_header.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-        const_strmData_t:
-            []char: lmxType "const_strmData_t"
-            []char: cType "const strmData_t"
-            []char: cRole "any"
-            []char: header "h264bsd_slice_header.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         decRefPicMarking_t:
             []char: lmxType "decRefPicMarking_t"
             []char: cType "decRefPicMarking_t"
@@ -80,18 +40,18 @@ video:
             []char: lmxType "i32"
             []char: cType "i32"
             []char: cRole "any"
-            []char: header "h264bsd_cavlc.h|h264bsd_dpb.h|h264bsd_macroblock_layer.h|h264bsd_pic_order_cnt.h|h264bsd_reconstruct.h|h264bsd_slice_header.h|h264bsd_transform.h|h264bsd_util.h|h264bsd_vlc.h"
+            []char: header "h264bsd_cavlc.h|h264bsd_dpb.h|h264bsd_image.h|h264bsd_intra_prediction.h|h264bsd_macroblock_layer.h|h264bsd_pic_order_cnt.h|h264bsd_reconstruct.h|h264bsd_slice_header.h|h264bsd_transform.h|h264bsd_util.h|h264bsd_vlc.h"
             []char: binding "native_alias"
             []char: component "media:h264bsd"
             []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_cavlc.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_pic_order_cnt.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_transform.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_util.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_vlc.h"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_cavlc.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_dpb.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_image.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_intra_prediction.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_macroblock_layer.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_pic_order_cnt.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_reconstruct.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_slice_header.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_transform.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_util.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_vlc.h"
             []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         i32_arguments:
             a:
                 i32: a
                 return: i32
                 # Arguments:
-                #   a (i32)
+                #   a (i32): Signed integer whose absolute value is requested.
                 # Usage and sources: help/media_h264bsd.md#method-capi_964cfbb9c1c94a4c
                 abs:
                     return: c.abs(a)
@@ -102,23 +62,13 @@ video:
                 i32: z
                 return: i32
                 # Arguments:
-                #   x (i32)
-                #   y (i32)
-                #   z (i32)
+                #   x (i32): Lower bound of the permitted value interval.
+                #   y (i32): Upper bound of the permitted value interval.
+                #   z (i32): Value to clamp between the lower and upper bounds.
                 # Usage and sources: help/media_h264bsd.md#method-capi_cd69c1cba3d2e1c3
                 clip:
                     return: c.clip(x y z)
         ---
-        i32_array_array_16:
-            []char: lmxType "i32_array_array_16"
-            []char: cType "i32 [ ] [ 16 ]"
-            []char: cRole "parameter"
-            []char: header "h264bsd_image.h|h264bsd_intra_prediction.h"
-            []char: binding "native_alias"
-            []char: component "media:h264bsd"
-            []char: target "LMX::h264bsd"
-            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_image.h|third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_intra_prediction.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         image_t:
             []char: lmxType "image_t"
             []char: cType "image_t"
@@ -174,7 +124,7 @@ video:
                 mbType_e: mbType
                 return: mbPartPredMode_e
                 # Arguments:
-                #   mbType (mbType_e)
+                #   mbType (mbType_e): Coded macroblock type determining partitioning and prediction mode.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_a460881b55ccd7a0
                 h264bsdMbPartPredMode:
@@ -184,13 +134,13 @@ video:
                 mbType_e: mbType
                 return: u32
                 # Arguments:
-                #   mbType (mbType_e)
+                #   mbType (mbType_e): Coded macroblock type determining partitioning and prediction mode.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_8c122af9a1d95035
                 h264bsdNumMbPart:
                     return: c.h264bsdNumMbPart(mbType)
                 # Arguments:
-                #   mbType (mbType_e)
+                #   mbType (mbType_e): Coded macroblock type determining partitioning and prediction mode.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_dc0ed52d2cdfae7c
                 h264bsdPredModeIntra16x16:
@@ -208,14 +158,16 @@ video:
                 u32: numErrMbs
                 return: u32
                 # Arguments:
-                #   dpb (dpbStorage_t *)
-                #   mark (decRefPicMarking_t *)
-                #   image (image_t *)
-                #   frameNum (u32)
-                #   picOrderCnt (i32)
-                #   isIdr (u32)
-                #   picId (u32)
-                #   numErrMbs (u32)
+                #   dpb (dpbStorage_t *): Decoded-picture buffer holding reference and output pictures.
+                #   mark (decRefPicMarking_t *): Parsed reference-picture marking instructions controlling short- and long-term
+                #   reference retention.
+                #   image (image_t *): Decoded H.264 image planes and dimensions.
+                #   frameNum (u32): Coded frame number assigned to the reference picture.
+                #   picOrderCnt (i32): Picture-order count used to place the picture in display order.
+                #   isIdr (u32): Flag indicating an instantaneous-decoder-refresh picture that resets reference-picture
+                #   dependencies.
+                #   picId (u32): Application-assigned picture identifier retained for later output.
+                #   numErrMbs (u32): Number of erroneous macroblocks concealed in the picture.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK failure
                 # ------------------------------------------------------------------------------
@@ -231,10 +183,11 @@ video:
                 u32: numRefIdxActive
                 return: u32
                 # Arguments:
-                #   dpb (dpbStorage_t *)
-                #   order (refPicListReordering_t *)
-                #   currFrameNum (u32)
-                #   numRefIdxActive (u32)
+                #   dpb (dpbStorage_t *): Decoded-picture buffer holding reference and output pictures.
+                #   order (refPicListReordering_t *): Slice-header instructions specifying changes to the reference-picture list
+                #   order.
+                #   currFrameNum (u32): Current coded frame number used to interpret relative reference-picture numbers.
+                #   numRefIdxActive (u32): Number of active reference-picture indices available to the slice.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK if non-existing pictures referred to in the reordering commands
                 # ------------------------------------------------------------------------------
@@ -248,8 +201,8 @@ video:
                 u32: index
                 return: @u8
                 # Arguments:
-                #   dpb (dpbStorage_t *)
-                #   index (u32)
+                #   dpb (dpbStorage_t *): Decoded-picture buffer holding reference and output pictures.
+                #   index (u32): Index selecting a reference picture from the decoded-picture buffer.
                 # ------------------------------------------------------------------------------
                 # Result: pointer to desired reference picture data NULL if invalid index or non-existing picture referred
                 # ------------------------------------------------------------------------------
@@ -265,10 +218,10 @@ video:
                 u32: gapsAllowed
                 return: u32
                 # Arguments:
-                #   dpb (dpbStorage_t *)
-                #   frameNum (u32)
-                #   isRefPic (u32)
-                #   gapsAllowed (u32)
+                #   dpb (dpbStorage_t *): Decoded-picture buffer holding reference and output pictures.
+                #   frameNum (u32): Current frame number checked for a gap relative to prior reference pictures.
+                #   isRefPic (u32): Flag indicating whether the current picture is used as a reference.
+                #   gapsAllowed (u32): Sequence-parameter flag permitting missing frame numbers.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK error in sliding window reference picture marking or frameNum equal to
                 # previous reference frame used for a reference picture
@@ -287,12 +240,12 @@ video:
                 u32: noReordering
                 return: u32
                 # Arguments:
-                #   dpb (dpbStorage_t *)
-                #   picSizeInMbs (u32)
-                #   dpbSize (u32)
-                #   numRefFrames (u32)
-                #   maxFrameNum (u32)
-                #   noReordering (u32)
+                #   dpb (dpbStorage_t *): Decoded-picture buffer holding reference and output pictures.
+                #   picSizeInMbs (u32): Total number of macroblocks in one picture.
+                #   dpbSize (u32): Length or extent of the data referenced by `dpb`.
+                #   numRefFrames (u32): Maximum number of reference pictures retained by the decoded-picture buffer.
+                #   maxFrameNum (u32): Frame-number modulus defining the coded frame-number range and wraparound.
+                #   noReordering (u32): Nonzero disables display-order reordering of decoded pictures.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success MEMORY_ALLOCATION_ERROR if memory allocation failed
                 # ------------------------------------------------------------------------------
@@ -300,12 +253,12 @@ video:
                 h264bsdInitDpb:
                     return: c.h264bsdInitDpb(dpb picSizeInMbs dpbSize numRefFrames maxFrameNum noReordering)
                 # Arguments:
-                #   dpb (dpbStorage_t *)
-                #   picSizeInMbs (u32)
-                #   dpbSize (u32)
-                #   numRefFrames (u32)
-                #   maxFrameNum (u32)
-                #   noReordering (u32)
+                #   dpb (dpbStorage_t *): Decoded-picture buffer holding reference and output pictures.
+                #   picSizeInMbs (u32): Total number of macroblocks in one picture.
+                #   dpbSize (u32): Length or extent of the data referenced by `dpb`.
+                #   numRefFrames (u32): Maximum number of reference pictures retained by the decoded-picture buffer.
+                #   maxFrameNum (u32): Frame-number modulus defining the coded frame-number range and wraparound.
+                #   noReordering (u32): Nonzero disables display-order reordering of decoded pictures.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_c1d16e32da79d3d5
                 h264bsdResetDpb:
@@ -316,16 +269,16 @@ video:
                 @i32: data
                 u32: qp
                 # Arguments:
-                #   data (i32 *)
-                #   qp (u32)
+                #   data (i32 *): In/out transform coefficients replaced by inverse-scaled and transformed residual data.
+                #   qp (u32): Quantization parameter used for inverse scaling of the residual coefficients.
                 # ------------------------------------------------------------------------------
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_3d41c472e7d9f2f5
                 h264bsdProcessChromaDc:
                     c.h264bsdProcessChromaDc(data qp)
                 # Arguments:
-                #   data (i32 *)
-                #   qp (u32)
+                #   data (i32 *): In/out transform coefficients replaced by inverse-scaled and transformed residual data.
+                #   qp (u32): Quantization parameter used for inverse scaling of the residual coefficients.
                 # ------------------------------------------------------------------------------
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_c41a555846e8967f
@@ -340,10 +293,10 @@ video:
                 u32: coeffMap
                 return: u32
                 # Arguments:
-                #   data (i32 *)
-                #   qp (u32)
-                #   skip (u32)
-                #   coeffMap (u32)
+                #   data (i32 *): In/out transform coefficients replaced by inverse-scaled and transformed residual data.
+                #   qp (u32): Quantization parameter used for inverse scaling of the residual coefficients.
+                #   skip (u32): Nonzero skips coefficient zero when its DC component is processed separately.
+                #   coeffMap (u32): Low 16 bits mark nonzero coefficients, with bit i corresponding to coefficient i.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK processed data not in valid range [-512, 511]
                 # ------------------------------------------------------------------------------
@@ -356,8 +309,8 @@ video:
                 @image_t: image
                 @mbStorage_t: mb
                 # Arguments:
-                #   image (image_t *)
-                #   mb (mbStorage_t *)
+                #   image (image_t *): Decoded H.264 image planes and dimensions.
+                #   mb (mbStorage_t *): H.264 macroblock state.
                 # Usage and sources: help/media_h264bsd.md#method-capi_dc57902dcaabb57f
                 h264bsdFilterPicture:
                     c.h264bsdFilterPicture(image mb)
@@ -367,8 +320,8 @@ video:
                 @image_t: image
                 @u8: data
                 # Arguments:
-                #   image (image_t *)
-                #   data (u8 *)
+                #   image (image_t *): Decoded H.264 image planes and dimensions.
+                #   data (u8 *): Reconstructed macroblock sample array to copy into the output picture.
                 # ------------------------------------------------------------------------------
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_d31a2e527fceba26
@@ -382,10 +335,10 @@ video:
                 @u8: left
                 u32: mbNum
                 # Arguments:
-                #   image (image_t *)
-                #   above (u8 *)
-                #   left (u8 *)
-                #   mbNum (u32)
+                #   image (image_t *): Decoded H.264 image planes and dimensions.
+                #   above (u8 *): Destination for samples from macroblocks above the current macroblock.
+                #   left (u8 *): Destination for samples from macroblocks to the left of the current macroblock.
+                #   mbNum (u32): Index of the current macroblock in picture raster order.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_687c36def289e346
                 h264bsdGetNeighbourPels:
@@ -396,8 +349,8 @@ video:
                 @image_t: image
                 u32: mbNum
                 # Arguments:
-                #   image (image_t *)
-                #   mbNum (u32)
+                #   image (image_t *): Decoded H.264 image planes and dimensions.
+                #   mbNum (u32): Index of the current macroblock in picture raster order.
                 # ------------------------------------------------------------------------------
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_01bb584f85f220df
@@ -409,17 +362,17 @@ video:
                 @image_t: image
                 u32: mbNum
                 @u8: data
-                i32_array_array_16: residual
+                @[][16]i32: residual
                 # Arguments:
-                #   image (image_t *)
-                #   mbNum (u32)
-                #   data (u8 *)
-                #   residual (i32 [ ] [ 16 ])
+                #   image (image_t *): Decoded H.264 image planes and dimensions.
+                #   mbNum (u32): Index of the current macroblock in picture raster order.
+                #   data (u8 *): Reconstructed macroblock sample array to copy into the output picture.
+                #   residual (i32 [ ] [ 16 ]): Residual transform blocks added to the predicted sample values.
                 # ------------------------------------------------------------------------------
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_15865c2a605ca3ba
                 h264bsdWriteOutputBlocks:
-                    c.h264bsdWriteOutputBlocks(image mbNum data residual)
+                    c.h264bsdWriteOutputBlocks(image, mbNum, data, sys\storage(residual))
         ---
         mixed_ref_macroblockLayer_t_u32:
             pMbLayer_size_to_u32:
@@ -427,8 +380,8 @@ video:
                 u32: size
                 return: u32
                 # Arguments:
-                #   pMbLayer (macroblockLayer_t *)
-                #   size (u32)
+                #   pMbLayer (macroblockLayer_t *): Macroblock-layer records whose per-block decoding data is cleared.
+                #   size (u32): Number of bytes in the macroblock-layer memory region to clear.
                 # Usage and sources: help/media_h264bsd.md#method-capi_6088d056e53aaeea
                 h264bsdClearMbLayer:
                     return: c.h264bsdClearMbLayer(pMbLayer size)
@@ -439,8 +392,8 @@ video:
                 neighbourMb_e: neighbour
                 return: @mbStorage_t
                 # Arguments:
-                #   pMb (mbStorage_t *)
-                #   neighbour (neighbourMb_e)
+                #   pMb (mbStorage_t *): H.264 macroblock state.
+                #   neighbour (neighbourMb_e): Relative neighbour position selecting the macroblock to inspect.
                 # ------------------------------------------------------------------------------
                 # Result: pointer to neighbour macroblock NULL if not available
                 # ------------------------------------------------------------------------------
@@ -458,12 +411,13 @@ video:
                 @u8: data
                 return: u32
                 # Arguments:
-                #   pMb (mbStorage_t *)
-                #   pMbLayer (macroblockLayer_t *)
-                #   dpb (dpbStorage_t *)
-                #   mbNum (u32)
-                #   image (image_t *)
-                #   data (u8 *)
+                #   pMb (mbStorage_t *): H.264 macroblock state.
+                #   pMbLayer (macroblockLayer_t *): Parsed macroblock-layer data containing prediction modes, motion information
+                #   and residual coefficients.
+                #   dpb (dpbStorage_t *): Decoded-picture buffer holding reference and output pictures.
+                #   mbNum (u32): Index of the current macroblock in picture raster order.
+                #   image (image_t *): Decoded H.264 image planes and dimensions.
+                #   data (u8 *): Macroblock sample buffer receiving reconstructed or predicted luma and chroma values.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK error in motion vector prediction
                 # ------------------------------------------------------------------------------
@@ -483,14 +437,16 @@ video:
                 @u8: data
                 return: u32
                 # Arguments:
-                #   pMb (mbStorage_t *)
-                #   pMbLayer (macroblockLayer_t *)
-                #   currImage (image_t *)
-                #   dpb (dpbStorage_t *)
-                #   qpY (i32 *)
-                #   mbNum (u32)
-                #   constrainedIntraPredFlag (u32)
-                #   data (u8 *)
+                #   pMb (mbStorage_t *): H.264 macroblock state.
+                #   pMbLayer (macroblockLayer_t *): Parsed macroblock-layer data containing prediction modes, motion information
+                #   and residual coefficients.
+                #   currImage (image_t *): Decoded H.264 image planes and dimensions.
+                #   dpb (dpbStorage_t *): Decoded-picture buffer holding reference and output pictures.
+                #   qpY (i32 *): In/out luma quantization parameter carried from the slice and updated for the macroblock.
+                #   mbNum (u32): Index of the current macroblock in picture raster order.
+                #   constrainedIntraPredFlag (u32): Nonzero prevents using inter-predicted neighbouring macroblocks for intra
+                #   prediction.
+                #   data (u8 *): Macroblock sample buffer receiving reconstructed or predicted luma and chroma values.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK error in macroblock decoding
                 # ------------------------------------------------------------------------------
@@ -508,12 +464,14 @@ video:
                 @u8: data
                 return: u32
                 # Arguments:
-                #   pMb (mbStorage_t *)
-                #   mbLayer (macroblockLayer_t *)
-                #   image (image_t *)
-                #   mbNum (u32)
-                #   constrainedIntraPred (u32)
-                #   data (u8 *)
+                #   pMb (mbStorage_t *): H.264 macroblock state.
+                #   mbLayer (macroblockLayer_t *): Parsed macroblock-layer data containing prediction modes, motion information
+                #   and residual coefficients.
+                #   image (image_t *): Decoded H.264 image planes and dimensions.
+                #   mbNum (u32): Index of the current macroblock in picture raster order.
+                #   constrainedIntraPred (u32): Nonzero prevents using inter-predicted neighbouring macroblocks for intra
+                #   prediction.
+                #   data (u8 *): Macroblock sample buffer receiving reconstructed or predicted luma and chroma values.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK error in intra prediction
                 # ------------------------------------------------------------------------------
@@ -525,45 +483,47 @@ video:
             pMb_data_residual_above_left_constrainedIntraPred_to_u32:
                 @mbStorage_t: pMb
                 @u8: data
-                i32_array_array_16: residual
+                @[][16]i32: residual
                 @u8: above
                 @u8: left
                 u32: constrainedIntraPred
                 return: u32
                 # Arguments:
-                #   pMb (mbStorage_t *)
-                #   data (u8 *)
-                #   residual (i32 [ ] [ 16 ])
-                #   above (u8 *)
-                #   left (u8 *)
-                #   constrainedIntraPred (u32)
+                #   pMb (mbStorage_t *): H.264 macroblock state.
+                #   data (u8 *): Macroblock sample buffer receiving reconstructed or predicted luma and chroma values.
+                #   residual (i32 [ ] [ 16 ]): Residual transform blocks added to the predicted sample values.
+                #   above (u8 *): Already reconstructed upper-neighbour samples used for intra prediction.
+                #   left (u8 *): Already reconstructed left-neighbour samples used for intra prediction.
+                #   constrainedIntraPred (u32): Nonzero prevents using inter-predicted neighbouring macroblocks for intra
+                #   prediction.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_446275260a8f3a01
                 h264bsdIntra16x16Prediction:
-                    return: c.h264bsdIntra16x16Prediction(pMb data residual above left constrainedIntraPred)
+                    return: c.h264bsdIntra16x16Prediction(pMb, data, sys\storage(residual), above, left, constrainedIntraPred)
         ---
         mixed_ref_mbStorage_t_ref_u8_i32_array_array_16_ref_u8_ref_u8_u32_u32:
             pMb_data_residual_above_left_predMode_constrainedIntraPred_to_u32:
                 @mbStorage_t: pMb
                 @u8: data
-                i32_array_array_16: residual
+                @[][16]i32: residual
                 @u8: above
                 @u8: left
                 u32: predMode
                 u32: constrainedIntraPred
                 return: u32
                 # Arguments:
-                #   pMb (mbStorage_t *)
-                #   data (u8 *)
-                #   residual (i32 [ ] [ 16 ])
-                #   above (u8 *)
-                #   left (u8 *)
-                #   predMode (u32)
-                #   constrainedIntraPred (u32)
+                #   pMb (mbStorage_t *): H.264 macroblock state.
+                #   data (u8 *): Macroblock sample buffer receiving reconstructed or predicted luma and chroma values.
+                #   residual (i32 [ ] [ 16 ]): Residual transform blocks added to the predicted sample values.
+                #   above (u8 *): Already reconstructed upper-neighbour samples used for intra prediction.
+                #   left (u8 *): Already reconstructed left-neighbour samples used for intra prediction.
+                #   predMode (u32): Chroma intra-prediction mode selecting the directional or DC predictor.
+                #   constrainedIntraPred (u32): Nonzero prevents using inter-predicted neighbouring macroblocks for intra
+                #   prediction.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_4b894d0350c67b9c
                 h264bsdIntraChromaPrediction:
-                    return: c.h264bsdIntraChromaPrediction(pMb data residual above left predMode constrainedIntraPred)
+                    return: c.h264bsdIntraChromaPrediction(pMb, data, sys\storage(residual), above, left, predMode, constrainedIntraPred)
         ---
         mixed_ref_mbStorage_t_ref_u8_ref_macroblockLayer_t_ref_u8_ref_u8_u32:
             pMb_data_mbLayer_above_left_constrainedIntraPred_to_u32:
@@ -575,12 +535,14 @@ video:
                 u32: constrainedIntraPred
                 return: u32
                 # Arguments:
-                #   pMb (mbStorage_t *)
-                #   data (u8 *)
-                #   mbLayer (macroblockLayer_t *)
-                #   above (u8 *)
-                #   left (u8 *)
-                #   constrainedIntraPred (u32)
+                #   pMb (mbStorage_t *): H.264 macroblock state.
+                #   data (u8 *): Macroblock sample buffer receiving reconstructed or predicted luma and chroma values.
+                #   mbLayer (macroblockLayer_t *): Parsed macroblock-layer data containing prediction modes, motion information
+                #   and residual coefficients.
+                #   above (u8 *): Already reconstructed upper-neighbour samples used for intra prediction.
+                #   left (u8 *): Already reconstructed left-neighbour samples used for intra prediction.
+                #   constrainedIntraPred (u32): Nonzero prevents using inter-predicted neighbouring macroblocks for intra
+                #   prediction.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_3ba0fd1fdcdb8fbf
                 h264bsdIntra4x4Prediction:
@@ -592,9 +554,9 @@ video:
                 u32: picWidth
                 u32: picSizeInMbs
                 # Arguments:
-                #   pMbStorage (mbStorage_t *)
-                #   picWidth (u32)
-                #   picSizeInMbs (u32)
+                #   pMbStorage (mbStorage_t *): H.264 macroblock state.
+                #   picWidth (u32): Picture width measured in macroblocks.
+                #   picSizeInMbs (u32): Total number of macroblocks in one picture.
                 # ------------------------------------------------------------------------------
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_22238c7504f53c6d
@@ -609,10 +571,10 @@ video:
                 @nalUnit_t: pNalUnit
                 return: i32
                 # Arguments:
-                #   poc (pocStorage_t *)
-                #   sps (seqParamSet_t *)
-                #   sliceHeader (sliceHeader_t *)
-                #   pNalUnit (nalUnit_t *)
+                #   poc (pocStorage_t *): In/out state retaining prior picture-order calculations for the next picture.
+                #   sps (seqParamSet_t *): H.264 sequence parameter set.
+                #   sliceHeader (sliceHeader_t *): Current slice header containing frame number and picture-order-count fields.
+                #   pNalUnit (nalUnit_t *): Current NAL header specifying the unit type and whether the picture is a reference.
                 # ------------------------------------------------------------------------------
                 # Result: picture order count ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_f39c65f309ebcf44
@@ -626,9 +588,9 @@ video:
                 u32: sliceType
                 return: u32
                 # Arguments:
-                #   pStorage (storage_t *)
-                #   currImage (image_t *)
-                #   sliceType (u32)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
+                #   currImage (image_t *): Decoded H.264 image planes and dimensions.
+                #   sliceType (u32): Coded slice category selecting intra/inter decoding or concealment behaviour.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_01075c0dd3ed3069
@@ -641,8 +603,8 @@ video:
                 @picParamSet_t: pPicParamSet
                 return: u32
                 # Arguments:
-                #   pStorage (storage_t *)
-                #   pPicParamSet (picParamSet_t *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
+                #   pPicParamSet (picParamSet_t *): H.264 picture parameter set.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success MEMORY_ALLOCATION_ERROR failure in memory allocation
                 # ------------------------------------------------------------------------------
@@ -656,8 +618,8 @@ video:
                 @seqParamSet_t: pSeqParamSet
                 return: u32
                 # Arguments:
-                #   pStorage (storage_t *)
-                #   pSeqParamSet (seqParamSet_t *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
+                #   pSeqParamSet (seqParamSet_t *): H.264 sequence parameter set.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success MEMORY_ALLOCATION_ERROR failure in memory allocation
                 # ------------------------------------------------------------------------------
@@ -671,9 +633,9 @@ video:
                 @u32: sarWidth
                 @u32: sarHeight
                 # Arguments:
-                #   pStorage (storage_t *)
-                #   sarWidth (u32 *)
-                #   sarHeight (u32 *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
+                #   sarWidth (u32 *): Receives the horizontal component of the sample-aspect-ratio pair.
+                #   sarHeight (u32 *): Receives the vertical component of the sample-aspect-ratio pair.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_183b82f896aae20d
                 h264bsdSampleAspectRatio:
@@ -687,10 +649,10 @@ video:
                 @u32: numErrMbs
                 return: @u32
                 # Arguments:
-                #   pStorage (storage_t *)
-                #   picId (u32 *)
-                #   isIdrPic (u32 *)
-                #   numErrMbs (u32 *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
+                #   picId (u32 *): Receives the application-assigned identifier of the returned picture.
+                #   isIdrPic (u32 *): Receives whether the returned picture is an instantaneous-decoder-refresh picture.
+                #   numErrMbs (u32 *): Receives the number of concealed erroneous macroblocks in the returned picture.
                 # ------------------------------------------------------------------------------
                 # Result: pointer to the picture data NULL if no pictures available for display
                 # ------------------------------------------------------------------------------
@@ -698,10 +660,10 @@ video:
                 h264bsdNextOutputPictureBGRA:
                     return: c.h264bsdNextOutputPictureBGRA(pStorage picId isIdrPic numErrMbs)
                 # Arguments:
-                #   pStorage (storage_t *)
-                #   picId (u32 *)
-                #   isIdrPic (u32 *)
-                #   numErrMbs (u32 *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
+                #   picId (u32 *): Receives the application-assigned identifier of the returned picture.
+                #   isIdrPic (u32 *): Receives whether the returned picture is an instantaneous-decoder-refresh picture.
+                #   numErrMbs (u32 *): Receives the number of concealed erroneous macroblocks in the returned picture.
                 # ------------------------------------------------------------------------------
                 # Result: pointer to the picture data NULL if no pictures available for display
                 # ------------------------------------------------------------------------------
@@ -709,10 +671,10 @@ video:
                 h264bsdNextOutputPictureRGBA:
                     return: c.h264bsdNextOutputPictureRGBA(pStorage picId isIdrPic numErrMbs)
                 # Arguments:
-                #   pStorage (storage_t *)
-                #   picId (u32 *)
-                #   isIdrPic (u32 *)
-                #   numErrMbs (u32 *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
+                #   picId (u32 *): Receives the application-assigned identifier of the returned picture.
+                #   isIdrPic (u32 *): Receives whether the returned picture is an instantaneous-decoder-refresh picture.
+                #   numErrMbs (u32 *): Receives the number of concealed erroneous macroblocks in the returned picture.
                 # ------------------------------------------------------------------------------
                 # Result: pointer to the picture data NULL if no pictures available for display
                 # ------------------------------------------------------------------------------
@@ -727,10 +689,10 @@ video:
                 @u32: numErrMbs
                 return: @u8
                 # Arguments:
-                #   pStorage (storage_t *)
-                #   picId (u32 *)
-                #   isIdrPic (u32 *)
-                #   numErrMbs (u32 *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
+                #   picId (u32 *): Receives the application-assigned identifier of the returned picture.
+                #   isIdrPic (u32 *): Receives whether the returned picture is an instantaneous-decoder-refresh picture.
+                #   numErrMbs (u32 *): Receives the number of concealed erroneous macroblocks in the returned picture.
                 # ------------------------------------------------------------------------------
                 # Result: pointer to the picture data NULL if no pictures available for display
                 # ------------------------------------------------------------------------------
@@ -747,12 +709,12 @@ video:
                 @u32: top
                 @u32: height
                 # Arguments:
-                #   pStorage (storage_t *)
-                #   croppingFlag (u32 *)
-                #   left (u32 *)
-                #   width (u32 *)
-                #   top (u32 *)
-                #   height (u32 *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
+                #   croppingFlag (u32 *): Receives whether the active sequence parameters specify picture cropping.
+                #   left (u32 *): Receives the left cropping offset in pixels.
+                #   width (u32 *): Receives the cropped image width in pixels.
+                #   top (u32 *): Receives the top cropping offset in pixels.
+                #   height (u32 *): Receives the cropped image height in pixels.
                 # ------------------------------------------------------------------------------
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_439d7a02394763d4
@@ -768,11 +730,11 @@ video:
                 @u32: readBytes
                 return: u32
                 # Arguments:
-                #   pStorage (storage_t *)
-                #   byteStrm (u8 *)
-                #   len (u32)
-                #   picId (u32)
-                #   readBytes (u32 *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
+                #   byteStrm (u8 *): Encoded H.264 byte stream containing the NAL unit to read.
+                #   len (u32): Number of encoded bytes available in the supplied stream buffer.
+                #   picId (u32): Application-assigned picture identifier retained for later output.
+                #   readBytes (u32 *): Receives the number of input bytes consumed.
                 # ------------------------------------------------------------------------------
                 # Result: H264BSD_RDY decoding finished, nothing special H264BSD_PIC_RDY decoding of a picture finished
                 # H264BSD_HDRS_RDY param sets activated, information like picture dimensions etc can be read H264BSD_ERROR error
@@ -787,8 +749,8 @@ video:
                 @storage_t: pStorage
                 u32: firstMbInSlice
                 # Arguments:
-                #   pStorage (storage_t *)
-                #   firstMbInSlice (u32)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
+                #   firstMbInSlice (u32): Address of the first macroblock in the slice being marked corrupted.
                 # ------------------------------------------------------------------------------
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_4def623b1bb73491
@@ -800,8 +762,8 @@ video:
                 u32: noOutputReordering
                 return: u32
                 # Arguments:
-                #   pStorage (storage_t *)
-                #   noOutputReordering (u32)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
+                #   noOutputReordering (u32): Nonzero disables display-order reordering of decoded pictures.
                 # ------------------------------------------------------------------------------
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_e999410b22010c2b
@@ -812,8 +774,8 @@ video:
                 @storage_t: pStorage
                 u32: sliceGroupChangeCycle
                 # Arguments:
-                #   pStorage (storage_t *)
-                #   sliceGroupChangeCycle (u32)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
+                #   sliceGroupChangeCycle (u32): Slice-group change-cycle value controlling the current dynamic slice-group map.
                 # ------------------------------------------------------------------------------
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_c7d4a661db36e98d
@@ -827,9 +789,10 @@ video:
                 u32: isIdr
                 return: u32
                 # Arguments:
-                #   pStorage (storage_t *)
-                #   ppsId (u32)
-                #   isIdr (u32)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
+                #   ppsId (u32): Picture-parameter-set identifier selecting the PPS and its associated sequence parameters.
+                #   isIdr (u32): Flag indicating an instantaneous-decoder-refresh picture that resets reference-picture
+                #   dependencies.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK non-existing or invalid param set combination, trying to change SPS with
                 # non-IDR picture MEMORY_ALLOCATION_ERROR failure in memory allocation
@@ -844,8 +807,8 @@ video:
                 @i32: value
                 return: u32
                 # Arguments:
-                #   pStrmData (strmData_t *)
-                #   value (i32 *)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   value (i32 *): Receives the integer decoded from the selected Exp-Golomb representation.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK failure, no valid code word found
                 # ------------------------------------------------------------------------------
@@ -861,10 +824,10 @@ video:
                 u32: maxNumCoeff
                 return: u32
                 # Arguments:
-                #   pStrmData (strmData_t *)
-                #   coeffLevel (i32 *)
-                #   nc (i32)
-                #   maxNumCoeff (u32)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   coeffLevel (i32 *): Destination for the decoded nonzero transform-coefficient levels.
+                #   nc (i32): Neighbour-derived nonzero-coefficient context selecting the CAVLC coefficient-token table.
+                #   maxNumCoeff (u32): Maximum number of coefficients in the residual block being decoded.
                 # ------------------------------------------------------------------------------
                 # Result: numCoeffs on bits [4,11] if successful coeffMap on bits [16,31] if successful, this is bit map where
                 # each bit indicates if the corresponding coefficient was zero (0) or non-zero (1) HANTRO_NOK end of stream or
@@ -882,11 +845,12 @@ video:
                 u32: numRefIdxActive
                 return: u32
                 # Arguments:
-                #   pStrmData (strmData_t *)
-                #   pMbLayer (macroblockLayer_t *)
-                #   pMb (mbStorage_t *)
-                #   sliceType (u32)
-                #   numRefIdxActive (u32)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   pMbLayer (macroblockLayer_t *): Destination for decoded macroblock syntax, prediction data and residual
+                #   coefficients.
+                #   pMb (mbStorage_t *): H.264 macroblock state.
+                #   sliceType (u32): Coded slice category selecting intra/inter decoding or concealment behaviour.
+                #   numRefIdxActive (u32): Number of active reference-picture indices available to the slice.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK end of stream or error in stream
                 # ------------------------------------------------------------------------------
@@ -900,8 +864,8 @@ video:
                 @nalUnit_t: pNalUnit
                 return: u32
                 # Arguments:
-                #   pStrmData (strmData_t *)
-                #   pNalUnit (nalUnit_t *)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   pNalUnit (nalUnit_t *): Receives the parsed NAL header, including unit type and reference-picture priority.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK invalid NAL unit header information
                 # ------------------------------------------------------------------------------
@@ -917,10 +881,10 @@ video:
                 @u32: accessUnitBoundaryFlag
                 return: u32
                 # Arguments:
-                #   strm (strmData_t *)
-                #   nuNext (nalUnit_t *)
-                #   storage (storage_t *)
-                #   accessUnitBoundaryFlag (u32 *)
+                #   strm (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   nuNext (nalUnit_t *): Parsed NAL header of the next unit, used to determine whether a new access unit begins.
+                #   storage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
+                #   accessUnitBoundaryFlag (u32 *): Receives whether the next NAL unit begins a new access unit.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK failure, invalid stream data PARAM_SET_ERROR invalid param set usage
                 # ------------------------------------------------------------------------------
@@ -934,8 +898,8 @@ video:
                 @picParamSet_t: pPicParamSet
                 return: u32
                 # Arguments:
-                #   pStrmData (strmData_t *)
-                #   pPicParamSet (picParamSet_t *)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   pPicParamSet (picParamSet_t *): H.264 picture parameter set.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK failure, invalid information or end of stream MEMORY_ALLOCATION_ERROR for
                 # memory allocation failure ------------------------------------------------------------------------------
@@ -949,8 +913,8 @@ video:
                 @seqParamSet_t: pSeqParamSet
                 return: u32
                 # Arguments:
-                #   pStrmData (strmData_t *)
-                #   pSeqParamSet (seqParamSet_t *)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   pSeqParamSet (seqParamSet_t *): H.264 sequence parameter set.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK failure, invalid information or end of stream MEMORY_ALLOCATION_ERROR for
                 # memory allocation failure ------------------------------------------------------------------------------
@@ -966,10 +930,10 @@ video:
                 @i32: deltaPicOrderCntBottom
                 return: u32
                 # Arguments:
-                #   pStrmData (strmData_t *)
-                #   pSeqParamSet (seqParamSet_t *)
-                #   nalUnitType (nalUnitType_e)
-                #   deltaPicOrderCntBottom (i32 *)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   pSeqParamSet (seqParamSet_t *): H.264 sequence parameter set.
+                #   nalUnitType (nalUnitType_e): NAL-unit category controlling which slice-header fields are present.
+                #   deltaPicOrderCntBottom (i32 *): Receives the bottom-field picture-order-count delta from the slice header.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK invalid stream data
                 # ------------------------------------------------------------------------------
@@ -985,10 +949,10 @@ video:
                 @u32: picOrderCntLsb
                 return: u32
                 # Arguments:
-                #   pStrmData (strmData_t *)
-                #   pSeqParamSet (seqParamSet_t *)
-                #   nalUnitType (nalUnitType_e)
-                #   picOrderCntLsb (u32 *)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   pSeqParamSet (seqParamSet_t *): H.264 sequence parameter set.
+                #   nalUnitType (nalUnitType_e): NAL-unit category controlling which slice-header fields are present.
+                #   picOrderCntLsb (u32 *): Receives the coded least-significant part of the picture-order count.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK invalid stream data
                 # ------------------------------------------------------------------------------
@@ -1005,11 +969,12 @@ video:
                 @i32: deltaPicOrderCnt
                 return: u32
                 # Arguments:
-                #   pStrmData (strmData_t *)
-                #   pSeqParamSet (seqParamSet_t *)
-                #   nalUnitType (nalUnitType_e)
-                #   picOrderPresentFlag (u32)
-                #   deltaPicOrderCnt (i32 *)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   pSeqParamSet (seqParamSet_t *): H.264 sequence parameter set.
+                #   nalUnitType (nalUnitType_e): NAL-unit category controlling which slice-header fields are present.
+                #   picOrderPresentFlag (u32): Picture-parameter-set flag controlling the presence of the second picture-order-
+                #   count delta.
+                #   deltaPicOrderCnt (i32 *): Receives the picture-order-count delta values peeked from the slice header.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK invalid stream data
                 # ------------------------------------------------------------------------------
@@ -1026,11 +991,11 @@ video:
                 @u32: redundantPicCnt
                 return: u32
                 # Arguments:
-                #   pStrmData (strmData_t *)
-                #   pSeqParamSet (seqParamSet_t *)
-                #   pPicParamSet (picParamSet_t *)
-                #   nalUnitType (nalUnitType_e)
-                #   redundantPicCnt (u32 *)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   pSeqParamSet (seqParamSet_t *): H.264 sequence parameter set.
+                #   pPicParamSet (picParamSet_t *): H.264 picture parameter set.
+                #   nalUnitType (nalUnitType_e): NAL-unit category controlling which slice-header fields are present.
+                #   redundantPicCnt (u32 *): Receives the redundant-picture count from the slice header.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK invalid stream data
                 # ------------------------------------------------------------------------------
@@ -1046,10 +1011,11 @@ video:
                 u32: numSliceGroups
                 return: u32
                 # Arguments:
-                #   pStrmData (strmData_t *)
-                #   pSeqParamSet (seqParamSet_t *)
-                #   pSeiMessage (seiMessage_t *)
-                #   numSliceGroups (u32)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   pSeqParamSet (seqParamSet_t *): H.264 sequence parameter set.
+                #   pSeiMessage (seiMessage_t *): Destination structure for supplemental enhancement information decoded from the
+                #   NAL payload.
+                #   numSliceGroups (u32): Number of picture slice groups used to interpret supplemental slice-group information.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_797ef26fa893361f
                 h264bsdDecodeSeiMessage:
@@ -1064,11 +1030,11 @@ video:
                 @nalUnit_t: pNalUnit
                 return: u32
                 # Arguments:
-                #   pStrmData (strmData_t *)
-                #   pSliceHeader (sliceHeader_t *)
-                #   pSeqParamSet (seqParamSet_t *)
-                #   pPicParamSet (picParamSet_t *)
-                #   pNalUnit (nalUnit_t *)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   pSliceHeader (sliceHeader_t *): Destination for parsed slice-header fields and reference-picture instructions.
+                #   pSeqParamSet (seqParamSet_t *): H.264 sequence parameter set.
+                #   pPicParamSet (picParamSet_t *): H.264 picture parameter set.
+                #   pNalUnit (nalUnit_t *): Current NAL header specifying the unit type and whether the picture is a reference.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK invalid stream data or end of stream
                 # ------------------------------------------------------------------------------
@@ -1084,10 +1050,11 @@ video:
                 @sliceHeader_t: pSliceHeader
                 return: u32
                 # Arguments:
-                #   pStrmData (strmData_t *)
-                #   pStorage (storage_t *)
-                #   currImage (image_t *)
-                #   pSliceHeader (sliceHeader_t *)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
+                #   currImage (image_t *): Decoded H.264 image planes and dimensions.
+                #   pSliceHeader (sliceHeader_t *): Parsed current slice header determining slice type, macroblock range and
+                #   decoding parameters.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK invalid stream data
                 # ------------------------------------------------------------------------------
@@ -1101,8 +1068,8 @@ video:
                 @u32: ppsId
                 return: u32
                 # Arguments:
-                #   pStrmData (strmData_t *)
-                #   ppsId (u32 *)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   ppsId (u32 *): Receives the picture-parameter-set identifier referenced by the slice.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK invalid stream data
                 # ------------------------------------------------------------------------------
@@ -1115,8 +1082,8 @@ video:
                 @u32: value
                 return: u32
                 # Arguments:
-                #   pStrmData (strmData_t *)
-                #   value (u32 *)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   value (u32 *): Receives the integer decoded from the selected Exp-Golomb representation.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK failure, no valid code word found, note exception with BIG_CODE_NUM
                 # ------------------------------------------------------------------------------
@@ -1131,9 +1098,10 @@ video:
                 u32: greaterThanOne
                 return: u32
                 # Arguments:
-                #   pStrmData (strmData_t *)
-                #   value (u32 *)
-                #   greaterThanOne (u32)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   value (u32 *): Receives the integer decoded from the selected Exp-Golomb representation.
+                #   greaterThanOne (u32): Selects Exp-Golomb decoding when the range exceeds one, or the single-bit special case
+                #   otherwise.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK failure, no valid code word found
                 # ------------------------------------------------------------------------------
@@ -1147,9 +1115,9 @@ video:
                 u32: isIntra
                 return: u32
                 # Arguments:
-                #   pStrmData (strmData_t *)
-                #   value (u32 *)
-                #   isIntra (u32)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   value (u32 *): Receives the integer decoded from the selected Exp-Golomb representation.
+                #   isIntra (u32): Selects the intra-macroblock rather than inter-macroblock coded-block-pattern mapping.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK failure, no valid code word found
                 # ------------------------------------------------------------------------------
@@ -1163,8 +1131,9 @@ video:
                 @vuiParameters_t: pVuiParameters
                 return: u32
                 # Arguments:
-                #   pStrmData (strmData_t *)
-                #   pVuiParameters (vuiParameters_t *)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   pVuiParameters (vuiParameters_t *): Destination for video usability information, including aspect ratio,
+                #   colour, timing and buffering fields.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK invalid stream data or end of stream
                 # ------------------------------------------------------------------------------
@@ -1178,8 +1147,8 @@ video:
                 u32: numBits
                 return: u32
                 # Arguments:
-                #   pStrmData (strmData_t *)
-                #   numBits (u32)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   numBits (u32): Number of bits to consume from the encoded stream.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success END_OF_STREAM not enough bits left
                 # ------------------------------------------------------------------------------
@@ -1187,8 +1156,8 @@ video:
                 h264bsdFlushBits:
                     return: c.h264bsdFlushBits(pStrmData numBits)
                 # Arguments:
-                #   pStrmData (strmData_t *)
-                #   numBits (u32)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   numBits (u32): Number of bits to consume from the encoded stream.
                 # ------------------------------------------------------------------------------
                 # Result: bits read from stream END_OF_STREAM if not enough bits left
                 # ------------------------------------------------------------------------------
@@ -1204,10 +1173,10 @@ video:
                 @u32: idrPicId
                 return: u32
                 # Arguments:
-                #   pStrmData (strmData_t *)
-                #   maxFrameNum (u32)
-                #   nalUnitType (nalUnitType_e)
-                #   idrPicId (u32 *)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   maxFrameNum (u32): Frame-number modulus defining the coded frame-number range and wraparound.
+                #   nalUnitType (nalUnitType_e): NAL-unit category controlling which slice-header fields are present.
+                #   idrPicId (u32 *): Receives the instantaneous-decoder-refresh picture identifier from the slice header.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK invalid stream data
                 # ------------------------------------------------------------------------------
@@ -1222,9 +1191,9 @@ video:
                 @u32: frameNum
                 return: u32
                 # Arguments:
-                #   pStrmData (strmData_t *)
-                #   maxFrameNum (u32)
-                #   frameNum (u32 *)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   maxFrameNum (u32): Frame-number modulus defining the coded frame-number range and wraparound.
+                #   frameNum (u32 *): Receives the frame number peeked from the slice header.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK invalid stream data
                 # ------------------------------------------------------------------------------
@@ -1235,17 +1204,18 @@ video:
         mixed_ref_u32_ref_const_strmData_t_ref_const_seqParamSet_t_ref_const_0fb1774bb881:
             noOutputOfPriorPicsFlag_pStrmData_pSeqParamSet_pPicParamSet_nalUnitType_to_u32:
                 @u32: noOutputOfPriorPicsFlag
-                @const_strmData_t: pStrmData
-                @const_seqParamSet_t: pSeqParamSet
-                @const_picParamSet_t: pPicParamSet
+                const: @strmData_t: pStrmData
+                const: @seqParamSet_t: pSeqParamSet
+                const: @picParamSet_t: pPicParamSet
                 nalUnitType_e: nalUnitType
                 return: u32
                 # Arguments:
-                #   noOutputOfPriorPicsFlag (u32 *)
-                #   pStrmData (const strmData_t *)
-                #   pSeqParamSet (const seqParamSet_t *)
-                #   pPicParamSet (const picParamSet_t *)
-                #   nalUnitType (nalUnitType_e)
+                #   noOutputOfPriorPicsFlag (u32 *): Receives the flag suppressing output of pictures preceding the refresh
+                #   picture.
+                #   pStrmData (const strmData_t *): H.264 bitstream reader state and current bit position.
+                #   pSeqParamSet (const seqParamSet_t *): H.264 sequence parameter set.
+                #   pPicParamSet (const picParamSet_t *): H.264 picture parameter set.
+                #   nalUnitType (nalUnitType_e): NAL-unit category controlling which slice-header fields are present.
                 # lint -e715 disable lint info nalUnitType not referenced
                 # Usage and sources: help/media_h264bsd.md#method-capi_fefd7a42662d0e33
                 h264bsdCheckPriorPicsFlag:
@@ -1259,11 +1229,11 @@ video:
                 u32: picWidth
                 u32: picHeight
                 # Arguments:
-                #   map (u32 *)
-                #   pps (picParamSet_t *)
-                #   sliceGroupChangeCycle (u32)
-                #   picWidth (u32)
-                #   picHeight (u32)
+                #   map (u32 *): Destination array assigning each picture macroblock to a slice group.
+                #   pps (picParamSet_t *): H.264 picture parameter set.
+                #   sliceGroupChangeCycle (u32): Slice-group change-cycle value controlling the current dynamic slice-group map.
+                #   picWidth (u32): Picture width measured in macroblocks.
+                #   picHeight (u32): Picture height measured in macroblocks.
                 # ------------------------------------------------------------------------------
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_b543ee9a4291dc61
@@ -1277,9 +1247,9 @@ video:
                 u32: currMbAddr
                 return: u32
                 # Arguments:
-                #   pSliceGroupMap (u32 *)
-                #   picSizeInMbs (u32)
-                #   currMbAddr (u32)
+                #   pSliceGroupMap (u32 *): Map from macroblock addresses to slice-group identifiers.
+                #   picSizeInMbs (u32): Total number of macroblocks in one picture.
+                #   currMbAddr (u32): Current macroblock address after which the next member of the same slice group is sought.
                 # ------------------------------------------------------------------------------
                 # Result: address of the next macroblock 0 if none of the following macroblocks belong to same slice group as
                 # currMbAddr ------------------------------------------------------------------------------
@@ -1299,15 +1269,15 @@ video:
                 u32: partWidth
                 u32: partHeight
                 # Arguments:
-                #   data (u8 *)
-                #   mv (mv_t *)
-                #   refPic (image_t *)
-                #   xA (u32)
-                #   yA (u32)
-                #   partX (u32)
-                #   partY (u32)
-                #   partWidth (u32)
-                #   partHeight (u32)
+                #   data (u8 *): Macroblock sample buffer receiving reconstructed or predicted luma and chroma values.
+                #   mv (mv_t *): Motion vector selecting the reference-sample position for this partition.
+                #   refPic (image_t *): Decoded H.264 image planes and dimensions.
+                #   xA (u32): Horizontal pixel coordinate of the current macroblock.
+                #   yA (u32): Vertical pixel coordinate of the current macroblock.
+                #   partX (u32): Horizontal offset of the predicted partition inside the macroblock.
+                #   partY (u32): Vertical offset of the predicted partition inside the macroblock.
+                #   partWidth (u32): Width in samples of the predicted partition.
+                #   partHeight (u32): Height in samples of the predicted partition.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_e25035e4e205a74f
                 h264bsdPredictSamples:
@@ -1321,11 +1291,11 @@ video:
                 i32: center
                 i32: right
                 # Arguments:
-                #   ref (u8 *)
-                #   fill (u8 *)
-                #   left (i32)
-                #   center (i32)
-                #   right (i32)
+                #   ref (u8 *): Reference-picture samples from which prediction or edge-extended pixels are read.
+                #   fill (u8 *): Destination row receiving copied samples and replicated edge pixels.
+                #   left (i32): Number of pixels to fill by repeating the left edge sample.
+                #   center (i32): Number of central pixels to copy from the reference row.
+                #   right (i32): Number of pixels to fill by repeating the right edge sample.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_69a14b56f2011420
                 h264bsdFillRow7:
@@ -1342,40 +1312,40 @@ video:
                 u32: partWidth
                 u32: partHeight
                 # Arguments:
-                #   ref (u8 *)
-                #   mb (u8 *)
-                #   x0 (i32)
-                #   y0 (i32)
-                #   width (u32)
-                #   height (u32)
-                #   partWidth (u32)
-                #   partHeight (u32)
+                #   ref (u8 *): Reference-picture samples from which prediction or edge-extended pixels are read.
+                #   mb (u8 *): Destination macroblock buffer for interpolated luma prediction samples.
+                #   x0 (i32): Integer horizontal coordinate of the requested prediction or reference block.
+                #   y0 (i32): Integer vertical coordinate of the requested prediction or reference block.
+                #   width (u32): Width of the reference sample plane in pixels.
+                #   height (u32): Height of the reference sample plane in pixels.
+                #   partWidth (u32): Width in samples of the predicted partition.
+                #   partHeight (u32): Height in samples of the predicted partition.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_329ffed4f5c73b8b
                 h264bsdInterpolateHorHalf:
                     c.h264bsdInterpolateHorHalf(ref mb x0 y0 width height partWidth partHeight)
                 # Arguments:
-                #   ref (u8 *)
-                #   mb (u8 *)
-                #   x0 (i32)
-                #   y0 (i32)
-                #   width (u32)
-                #   height (u32)
-                #   partWidth (u32)
-                #   partHeight (u32)
+                #   ref (u8 *): Reference-picture samples from which prediction or edge-extended pixels are read.
+                #   mb (u8 *): Destination macroblock buffer for interpolated luma prediction samples.
+                #   x0 (i32): Integer horizontal coordinate of the requested prediction or reference block.
+                #   y0 (i32): Integer vertical coordinate of the requested prediction or reference block.
+                #   width (u32): Width of the reference sample plane in pixels.
+                #   height (u32): Height of the reference sample plane in pixels.
+                #   partWidth (u32): Width in samples of the predicted partition.
+                #   partHeight (u32): Height in samples of the predicted partition.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_20e234fad4438fd9
                 h264bsdInterpolateMidHalf:
                     c.h264bsdInterpolateMidHalf(ref mb x0 y0 width height partWidth partHeight)
                 # Arguments:
-                #   ref (u8 *)
-                #   mb (u8 *)
-                #   x0 (i32)
-                #   y0 (i32)
-                #   width (u32)
-                #   height (u32)
-                #   partWidth (u32)
-                #   partHeight (u32)
+                #   ref (u8 *): Reference-picture samples from which prediction or edge-extended pixels are read.
+                #   mb (u8 *): Destination macroblock buffer for interpolated luma prediction samples.
+                #   x0 (i32): Integer horizontal coordinate of the requested prediction or reference block.
+                #   y0 (i32): Integer vertical coordinate of the requested prediction or reference block.
+                #   width (u32): Width of the reference sample plane in pixels.
+                #   height (u32): Height of the reference sample plane in pixels.
+                #   partWidth (u32): Width in samples of the predicted partition.
+                #   partHeight (u32): Height in samples of the predicted partition.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_b712f13b26b16e2b
                 h264bsdInterpolateVerHalf:
@@ -1393,15 +1363,15 @@ video:
                 u32: chromaPartWidth
                 u32: chromaPartHeight
                 # Arguments:
-                #   pRef (u8 *)
-                #   predPartChroma (u8 *)
-                #   x0 (i32)
-                #   y0 (i32)
-                #   width (u32)
-                #   height (u32)
-                #   xFrac (u32)
-                #   chromaPartWidth (u32)
-                #   chromaPartHeight (u32)
+                #   pRef (u8 *): Reference-picture samples from which prediction or edge-extended pixels are read.
+                #   predPartChroma (u8 *): Destination for interpolated chroma samples of the predicted partition.
+                #   x0 (i32): Integer horizontal coordinate of the requested prediction or reference block.
+                #   y0 (i32): Integer vertical coordinate of the requested prediction or reference block.
+                #   width (u32): Width of the reference sample plane in pixels.
+                #   height (u32): Height of the reference sample plane in pixels.
+                #   xFrac (u32): Horizontal fractional motion offset in eighths of a chroma sample.
+                #   chromaPartWidth (u32): Width in samples of the predicted partition.
+                #   chromaPartHeight (u32): Height in samples of the predicted partition.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_292820b9aef5ab22
                 h264bsdInterpolateChromaHor:
@@ -1418,15 +1388,15 @@ video:
                 u32: chromaPartWidth
                 u32: chromaPartHeight
                 # Arguments:
-                #   pRef (u8 *)
-                #   predPartChroma (u8 *)
-                #   x0 (i32)
-                #   y0 (i32)
-                #   width (u32)
-                #   height (u32)
-                #   yFrac (u32)
-                #   chromaPartWidth (u32)
-                #   chromaPartHeight (u32)
+                #   pRef (u8 *): Reference-picture samples from which prediction or edge-extended pixels are read.
+                #   predPartChroma (u8 *): Destination for interpolated chroma samples of the predicted partition.
+                #   x0 (i32): Integer horizontal coordinate of the requested prediction or reference block.
+                #   y0 (i32): Integer vertical coordinate of the requested prediction or reference block.
+                #   width (u32): Width of the reference sample plane in pixels.
+                #   height (u32): Height of the reference sample plane in pixels.
+                #   yFrac (u32): Vertical fractional motion offset in eighths of a chroma sample.
+                #   chromaPartWidth (u32): Width in samples of the predicted partition.
+                #   chromaPartHeight (u32): Height in samples of the predicted partition.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_abc96977cdd27008
                 h264bsdInterpolateChromaVer:
@@ -1443,15 +1413,15 @@ video:
                 u32: blockHeight
                 u32: fillScanLength
                 # Arguments:
-                #   ref (u8 *)
-                #   fill (u8 *)
-                #   x0 (i32)
-                #   y0 (i32)
-                #   width (u32)
-                #   height (u32)
-                #   blockWidth (u32)
-                #   blockHeight (u32)
-                #   fillScanLength (u32)
+                #   ref (u8 *): Reference-picture samples from which prediction or edge-extended pixels are read.
+                #   fill (u8 *): Destination for the reference block, extended by edge pixels where necessary.
+                #   x0 (i32): Integer horizontal coordinate of the requested prediction or reference block.
+                #   y0 (i32): Integer vertical coordinate of the requested prediction or reference block.
+                #   width (u32): Width of the reference sample plane in pixels.
+                #   height (u32): Height of the reference sample plane in pixels.
+                #   blockWidth (u32): Width in pixels of the output reference block.
+                #   blockHeight (u32): Height in pixels of the output reference block.
+                #   fillScanLength (u32): Destination row length in pixels, including the distance to the next row.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_7a04e6c7054e3e58
                 h264bsdFillBlock:
@@ -1468,28 +1438,28 @@ video:
                 u32: partHeight
                 u32: horOffset
                 # Arguments:
-                #   ref (u8 *)
-                #   mb (u8 *)
-                #   x0 (i32)
-                #   y0 (i32)
-                #   width (u32)
-                #   height (u32)
-                #   partWidth (u32)
-                #   partHeight (u32)
-                #   horOffset (u32)
+                #   ref (u8 *): Reference-picture samples from which prediction or edge-extended pixels are read.
+                #   mb (u8 *): Destination macroblock buffer for interpolated luma prediction samples.
+                #   x0 (i32): Integer horizontal coordinate of the requested prediction or reference block.
+                #   y0 (i32): Integer vertical coordinate of the requested prediction or reference block.
+                #   width (u32): Width of the reference sample plane in pixels.
+                #   height (u32): Height of the reference sample plane in pixels.
+                #   partWidth (u32): Width in samples of the predicted partition.
+                #   partHeight (u32): Height in samples of the predicted partition.
+                #   horOffset (u32): Selects the horizontal quarter-sample position on either side of the half-sample estimate.
                 # Usage and sources: help/media_h264bsd.md#method-capi_df782ee064db3416
                 h264bsdInterpolateHorQuarter:
                     c.h264bsdInterpolateHorQuarter(ref mb x0 y0 width height partWidth partHeight horOffset)
                 # Arguments:
-                #   ref (u8 *)
-                #   mb (u8 *)
-                #   x0 (i32)
-                #   y0 (i32)
-                #   width (u32)
-                #   height (u32)
-                #   partWidth (u32)
-                #   partHeight (u32)
-                #   horOffset (u32)
+                #   ref (u8 *): Reference-picture samples from which prediction or edge-extended pixels are read.
+                #   mb (u8 *): Destination macroblock buffer for interpolated luma prediction samples.
+                #   x0 (i32): Integer horizontal coordinate of the requested prediction or reference block.
+                #   y0 (i32): Integer vertical coordinate of the requested prediction or reference block.
+                #   width (u32): Width of the reference sample plane in pixels.
+                #   height (u32): Height of the reference sample plane in pixels.
+                #   partWidth (u32): Width in samples of the predicted partition.
+                #   partHeight (u32): Height in samples of the predicted partition.
+                #   horOffset (u32): Selects the horizontal quarter-sample position on either side of the half-sample estimate.
                 # Usage and sources: help/media_h264bsd.md#method-capi_cfa505135aa089d3
                 h264bsdInterpolateMidHorQuarter:
                     c.h264bsdInterpolateMidHorQuarter(ref mb x0 y0 width height partWidth partHeight horOffset)
@@ -1505,15 +1475,15 @@ video:
                 u32: partHeight
                 u32: horVerOffset
                 # Arguments:
-                #   ref (u8 *)
-                #   mb (u8 *)
-                #   x0 (i32)
-                #   y0 (i32)
-                #   width (u32)
-                #   height (u32)
-                #   partWidth (u32)
-                #   partHeight (u32)
-                #   horVerOffset (u32)
+                #   ref (u8 *): Reference-picture samples from which prediction or edge-extended pixels are read.
+                #   mb (u8 *): Destination macroblock buffer for interpolated luma prediction samples.
+                #   x0 (i32): Integer horizontal coordinate of the requested prediction or reference block.
+                #   y0 (i32): Integer vertical coordinate of the requested prediction or reference block.
+                #   width (u32): Width of the reference sample plane in pixels.
+                #   height (u32): Height of the reference sample plane in pixels.
+                #   partWidth (u32): Width in samples of the predicted partition.
+                #   partHeight (u32): Height in samples of the predicted partition.
+                #   horVerOffset (u32): Two-bit selector for the horizontal and vertical quarter-sample position.
                 # Usage and sources: help/media_h264bsd.md#method-capi_c8d1cabd6db659b9
                 h264bsdInterpolateHorVerQuarter:
                     c.h264bsdInterpolateHorVerQuarter(ref mb x0 y0 width height partWidth partHeight horVerOffset)
@@ -1529,28 +1499,28 @@ video:
                 u32: partHeight
                 u32: verOffset
                 # Arguments:
-                #   ref (u8 *)
-                #   mb (u8 *)
-                #   x0 (i32)
-                #   y0 (i32)
-                #   width (u32)
-                #   height (u32)
-                #   partWidth (u32)
-                #   partHeight (u32)
-                #   verOffset (u32)
+                #   ref (u8 *): Reference-picture samples from which prediction or edge-extended pixels are read.
+                #   mb (u8 *): Destination macroblock buffer for interpolated luma prediction samples.
+                #   x0 (i32): Integer horizontal coordinate of the requested prediction or reference block.
+                #   y0 (i32): Integer vertical coordinate of the requested prediction or reference block.
+                #   width (u32): Width of the reference sample plane in pixels.
+                #   height (u32): Height of the reference sample plane in pixels.
+                #   partWidth (u32): Width in samples of the predicted partition.
+                #   partHeight (u32): Height in samples of the predicted partition.
+                #   verOffset (u32): Selects the vertical quarter-sample position on either side of the half-sample estimate.
                 # Usage and sources: help/media_h264bsd.md#method-capi_17d2cec8eb918880
                 h264bsdInterpolateMidVerQuarter:
                     c.h264bsdInterpolateMidVerQuarter(ref mb x0 y0 width height partWidth partHeight verOffset)
                 # Arguments:
-                #   ref (u8 *)
-                #   mb (u8 *)
-                #   x0 (i32)
-                #   y0 (i32)
-                #   width (u32)
-                #   height (u32)
-                #   partWidth (u32)
-                #   partHeight (u32)
-                #   verOffset (u32)
+                #   ref (u8 *): Reference-picture samples from which prediction or edge-extended pixels are read.
+                #   mb (u8 *): Destination macroblock buffer for interpolated luma prediction samples.
+                #   x0 (i32): Integer horizontal coordinate of the requested prediction or reference block.
+                #   y0 (i32): Integer vertical coordinate of the requested prediction or reference block.
+                #   width (u32): Width of the reference sample plane in pixels.
+                #   height (u32): Height of the reference sample plane in pixels.
+                #   partWidth (u32): Width in samples of the predicted partition.
+                #   partHeight (u32): Height in samples of the predicted partition.
+                #   verOffset (u32): Selects the vertical quarter-sample position on either side of the half-sample estimate.
                 # Usage and sources: help/media_h264bsd.md#method-capi_ef7fc9fd00a72f6b
                 h264bsdInterpolateVerQuarter:
                     c.h264bsdInterpolateVerQuarter(ref mb x0 y0 width height partWidth partHeight verOffset)
@@ -1568,16 +1538,16 @@ video:
                 u32: chromaPartWidth
                 u32: chromaPartHeight
                 # Arguments:
-                #   ref (u8 *)
-                #   predPartChroma (u8 *)
-                #   x0 (i32)
-                #   y0 (i32)
-                #   width (u32)
-                #   height (u32)
-                #   xFrac (u32)
-                #   yFrac (u32)
-                #   chromaPartWidth (u32)
-                #   chromaPartHeight (u32)
+                #   ref (u8 *): Reference-picture samples from which prediction or edge-extended pixels are read.
+                #   predPartChroma (u8 *): Destination for interpolated chroma samples of the predicted partition.
+                #   x0 (i32): Integer horizontal coordinate of the requested prediction or reference block.
+                #   y0 (i32): Integer vertical coordinate of the requested prediction or reference block.
+                #   width (u32): Width of the reference sample plane in pixels.
+                #   height (u32): Height of the reference sample plane in pixels.
+                #   xFrac (u32): Horizontal fractional motion offset in eighths of a chroma sample.
+                #   yFrac (u32): Vertical fractional motion offset in eighths of a chroma sample.
+                #   chromaPartWidth (u32): Width in samples of the predicted partition.
+                #   chromaPartHeight (u32): Height in samples of the predicted partition.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_8a07b90eb85010f2
                 h264bsdInterpolateChromaHorVer:
@@ -1591,10 +1561,10 @@ video:
                 @u32: readBytes
                 return: u32
                 # Arguments:
-                #   pByteStream (u8 *)
-                #   len (u32)
-                #   pStrmData (strmData_t *)
-                #   readBytes (u32 *)
+                #   pByteStream (u8 *): Encoded H.264 byte stream containing the NAL unit to read.
+                #   len (u32): Number of encoded bytes available in the supplied stream buffer.
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
+                #   readBytes (u32 *): Receives the number of input bytes consumed.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK success HANTRO_NOK error in byte stream
                 # ------------------------------------------------------------------------------
@@ -1609,30 +1579,30 @@ video:
                 @u8: data
                 @u32: pOutput
                 # Arguments:
-                #   width (u32)
-                #   height (u32)
-                #   data (u8 *)
-                #   pOutput (u32 *)
+                #   width (u32): Width in pixels of the source YCbCr image.
+                #   height (u32): Height in pixels of the source YCbCr image.
+                #   data (u8 *): Decoded planar YCbCr 4:2:0 samples to convert to the requested packed colour format.
+                #   pOutput (u32 *): Storage for the result produced by the operation.
                 # ------------------------------------------------------------------------------
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_98a5337727438e35
                 h264bsdConvertToBGRA:
                     c.h264bsdConvertToBGRA(width height data pOutput)
                 # Arguments:
-                #   width (u32)
-                #   height (u32)
-                #   data (u8 *)
-                #   pOutput (u32 *)
+                #   width (u32): Width in pixels of the source YCbCr image.
+                #   height (u32): Height in pixels of the source YCbCr image.
+                #   data (u8 *): Decoded planar YCbCr 4:2:0 samples to convert to the requested packed colour format.
+                #   pOutput (u32 *): Storage for the result produced by the operation.
                 # ------------------------------------------------------------------------------
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_264231cb63c00539
                 h264bsdConvertToRGBA:
                     c.h264bsdConvertToRGBA(width height data pOutput)
                 # Arguments:
-                #   width (u32)
-                #   height (u32)
-                #   data (u8 *)
-                #   pOutput (u32 *)
+                #   width (u32): Width in pixels of the source YCbCr image.
+                #   height (u32): Height in pixels of the source YCbCr image.
+                #   data (u8 *): Decoded planar YCbCr 4:2:0 samples to convert to the requested packed colour format.
+                #   pOutput (u32 *): Storage for the result produced by the operation.
                 # ------------------------------------------------------------------------------
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_29584b41e7b9e2a0
@@ -1679,6 +1649,16 @@ video:
             []char: target "LMX::h264bsd"
             []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_neighbour.h"
             []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        neighbour_t:
+            []char: lmxType "neighbour_t"
+            []char: cType "neighbour_t"
+            []char: cRole "any"
+            []char: header "h264bsd_neighbour.h"
+            []char: binding "native_alias"
+            []char: component "media:h264bsd"
+            []char: target "LMX::h264bsd"
+            []char: source "third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_neighbour.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         picParamSet_t:
             []char: lmxType "picParamSet_t"
             []char: cType "picParamSet_t"
@@ -1714,7 +1694,7 @@ video:
                 @dpbStorage_t: dpb
                 return: @dpbOutPicture_t
                 # Arguments:
-                #   dpb (dpbStorage_t *)
+                #   dpb (dpbStorage_t *): Decoded-picture buffer holding reference and output pictures.
                 # ------------------------------------------------------------------------------
                 # Result: pointer to output picture structure, NULL if no pictures to display
                 # ------------------------------------------------------------------------------
@@ -1726,7 +1706,7 @@ video:
                 @dpbStorage_t: dpb
                 return: @u8
                 # Arguments:
-                #   dpb (dpbStorage_t *)
+                #   dpb (dpbStorage_t *): Decoded-picture buffer holding reference and output pictures.
                 # ------------------------------------------------------------------------------
                 # Result: pointer to memory area for the image
                 # ------------------------------------------------------------------------------
@@ -1737,19 +1717,19 @@ video:
             dpb_to_void:
                 @dpbStorage_t: dpb
                 # Arguments:
-                #   dpb (dpbStorage_t *)
+                #   dpb (dpbStorage_t *): Decoded-picture buffer holding reference and output pictures.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_acc63da2101fb572
                 h264bsdFlushDpb:
                     c.h264bsdFlushDpb(dpb)
                 # Arguments:
-                #   dpb (dpbStorage_t *)
+                #   dpb (dpbStorage_t *): Decoded-picture buffer holding reference and output pictures.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_6c972a1f804afe88
                 h264bsdFreeDpb:
                     c.h264bsdFreeDpb(dpb)
                 # Arguments:
-                #   dpb (dpbStorage_t *)
+                #   dpb (dpbStorage_t *): Decoded-picture buffer holding reference and output pictures.
                 # ------------------------------------------------------------------------------
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_72a3187b4728ae36
@@ -1762,8 +1742,8 @@ video:
                 @mbStorage_t: pNeighbour
                 return: u32
                 # Arguments:
-                #   pMb (mbStorage_t *)
-                #   pNeighbour (mbStorage_t *)
+                #   pMb (mbStorage_t *): H.264 macroblock state.
+                #   pNeighbour (mbStorage_t *): H.264 macroblock state.
                 # ------------------------------------------------------------------------------
                 # Result: TRUE neighbour is available FALSE neighbour is not available
                 # ------------------------------------------------------------------------------
@@ -1777,8 +1757,8 @@ video:
                 @seqParamSet_t: pSps2
                 return: u32
                 # Arguments:
-                #   pSps1 (seqParamSet_t *)
-                #   pSps2 (seqParamSet_t *)
+                #   pSps1 (seqParamSet_t *): H.264 sequence parameter set.
+                #   pSps2 (seqParamSet_t *): H.264 sequence parameter set.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_6bc174804c2ab2a4
                 h264bsdCompareSeqParamSets:
@@ -1789,7 +1769,7 @@ video:
                 @storage_t: pStorage
                 return: u32
                 # Arguments:
-                #   pStorage (storage_t *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
                 # ------------------------------------------------------------------------------
                 # Result: 1 at least one valid SPS/PPS combination found 0 no valid param set combinations found
                 # ------------------------------------------------------------------------------
@@ -1797,7 +1777,7 @@ video:
                 h264bsdCheckValidParamSets:
                     return: c.h264bsdCheckValidParamSets(pStorage)
                 # Arguments:
-                #   pStorage (storage_t *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_TRUE end of picture HANTRO_FALSE noup
                 # ------------------------------------------------------------------------------
@@ -1805,7 +1785,7 @@ video:
                 h264bsdIsEndOfPicture:
                     return: c.h264bsdIsEndOfPicture(pStorage)
                 # Arguments:
-                #   pStorage (storage_t *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_TRUE new picture is starting HANTRO_FALSE not starting
                 # ------------------------------------------------------------------------------
@@ -1813,13 +1793,13 @@ video:
                 h264bsdIsStartOfPicture:
                     return: c.h264bsdIsStartOfPicture(pStorage)
                 # Arguments:
-                #   pStorage (storage_t *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_18db15f107ca08ac
                 h264bsdMatrixCoefficients:
                     return: c.h264bsdMatrixCoefficients(pStorage)
                 # Arguments:
-                #   pStorage (storage_t *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
                 # ------------------------------------------------------------------------------
                 # Result: picture width 0 if parameters sets not yet activated
                 # ------------------------------------------------------------------------------
@@ -1827,7 +1807,7 @@ video:
                 h264bsdPicHeight:
                     return: c.h264bsdPicHeight(pStorage)
                 # Arguments:
-                #   pStorage (storage_t *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
                 # ------------------------------------------------------------------------------
                 # Result: picture width 0 if parameters sets not yet activated
                 # ------------------------------------------------------------------------------
@@ -1835,19 +1815,19 @@ video:
                 h264bsdPicWidth:
                     return: c.h264bsdPicWidth(pStorage)
                 # Arguments:
-                #   pStorage (storage_t *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_615725e872c3fa2a
                 h264bsdProfile:
                     return: c.h264bsdProfile(pStorage)
                 # Arguments:
-                #   pStorage (storage_t *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_88a711d626c8030a
                 h264bsdValidParamSets:
                     return: c.h264bsdValidParamSets(pStorage)
                 # Arguments:
-                #   pStorage (storage_t *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
                 # ------------------------------------------------------------------------------
                 # Result: 1 video_full_range_flag received and value is 1 0 otherwise
                 # ------------------------------------------------------------------------------
@@ -1858,34 +1838,34 @@ video:
             pStorage_to_void:
                 @storage_t: pStorage
                 # Arguments:
-                #   pStorage (storage_t *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_3f1b68bc2b3b62eb
                 h264bsdFlushBuffer:
                     c.h264bsdFlushBuffer(pStorage)
                 # Arguments:
-                #   pStorage (storage_t *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
                 # ------------------------------------------------------------------------------
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_c7c21b60f0282daa
                 h264bsdFree:
                     c.h264bsdFree(pStorage)
                 # Arguments:
-                #   pStorage (storage_t *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
                 # ------------------------------------------------------------------------------
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_43ea02b036cd194e
                 h264bsdInitStorage:
                     c.h264bsdInitStorage(pStorage)
                 # Arguments:
-                #   pStorage (storage_t *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
                 # ------------------------------------------------------------------------------
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_6045a21513f85652
                 h264bsdResetStorage:
                     c.h264bsdResetStorage(pStorage)
                 # Arguments:
-                #   pStorage (storage_t *)
+                #   pStorage (storage_t *): H.264 decoder state shared by the current picture and bitstream processing.
                 # ------------------------------------------------------------------------------
                 # Result: none ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_f9ff8ff378b7025d
@@ -1897,7 +1877,7 @@ video:
                 @strmData_t: arg1
                 return: u32
                 # Arguments:
-                #   arg1 (strmData_t *)
+                #   arg1 (strmData_t *): H.264 bitstream reader state and current bit position.
                 # ------------------------------------------------------------------------------
                 # Result: TRUE stream is byte aligned FALSE stream is not byte aligned
                 # ------------------------------------------------------------------------------
@@ -1909,7 +1889,7 @@ video:
                 @strmData_t: pStrmData
                 return: u32
                 # Arguments:
-                #   pStrmData (strmData_t *)
+                #   pStrmData (strmData_t *): H.264 bitstream reader state and current bit position.
                 # ------------------------------------------------------------------------------
                 # Result: bits read from stream ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_8e743eec98933d86
@@ -1920,7 +1900,7 @@ video:
                 @strmData_t: strmData
                 return: u32
                 # Arguments:
-                #   strmData (strmData_t *)
+                #   strmData (strmData_t *): H.264 bitstream reader state and current bit position.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_TRUE there is more data HANTRO_FALSE no more data
                 # ------------------------------------------------------------------------------
@@ -1928,7 +1908,7 @@ video:
                 h264bsdMoreRbspData:
                     return: c.h264bsdMoreRbspData(strmData)
                 # Arguments:
-                #   strmData (strmData_t *)
+                #   strmData (strmData_t *): H.264 bitstream reader state and current bit position.
                 # ------------------------------------------------------------------------------
                 # Result: HANTRO_OK RBSP trailing bits found HANTRO_NOK otherwise
                 # ------------------------------------------------------------------------------
@@ -2011,7 +1991,7 @@ video:
                 subMbType_e: subMbType
                 return: subMbPartMode_e
                 # Arguments:
-                #   subMbType (subMbType_e)
+                #   subMbType (subMbType_e): Coded sub-macroblock type determining its partitions and prediction mode.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_e48290d94100ed56
                 h264bsdSubMbPartMode:
@@ -2021,7 +2001,7 @@ video:
                 subMbType_e: subMbType
                 return: u32
                 # Arguments:
-                #   subMbType (subMbType_e)
+                #   subMbType (subMbType_e): Coded sub-macroblock type determining its partitions and prediction mode.
                 # ------------------------------------------------------------------------------
                 # Usage and sources: help/media_h264bsd.md#method-capi_4d9d9dcc53e87aab
                 h264bsdNumSubMbPart:
@@ -2040,9 +2020,9 @@ video:
         u32_arguments:
             blockIndex_to_ref_const_neighbour_t:
                 u32: blockIndex
-                return: @const_neighbour_t
+                return: const: @neighbour_t
                 # Arguments:
-                #   blockIndex (u32)
+                #   blockIndex (u32): Index of the current 4×4 block for locating the requested neighbour.
                 # ------------------------------------------------------------------------------
                 # Result: pointer to neighbour structure
                 # ------------------------------------------------------------------------------
@@ -2050,7 +2030,7 @@ video:
                 h264bsdNeighbour4x4BlockA:
                     return: c.h264bsdNeighbour4x4BlockA(blockIndex)
                 # Arguments:
-                #   blockIndex (u32)
+                #   blockIndex (u32): Index of the current 4×4 block for locating the requested neighbour.
                 # ------------------------------------------------------------------------------
                 # Result: pointer to neighbour structure
                 # ------------------------------------------------------------------------------
@@ -2058,7 +2038,7 @@ video:
                 h264bsdNeighbour4x4BlockB:
                     return: c.h264bsdNeighbour4x4BlockB(blockIndex)
                 # Arguments:
-                #   blockIndex (u32)
+                #   blockIndex (u32): Index of the current 4×4 block for locating the requested neighbour.
                 # ------------------------------------------------------------------------------
                 # Result: pointer to neighbour structure
                 # ------------------------------------------------------------------------------
@@ -2066,7 +2046,7 @@ video:
                 h264bsdNeighbour4x4BlockC:
                     return: c.h264bsdNeighbour4x4BlockC(blockIndex)
                 # Arguments:
-                #   blockIndex (u32)
+                #   blockIndex (u32): Index of the current 4×4 block for locating the requested neighbour.
                 # ------------------------------------------------------------------------------
                 # Result: pointer to neighbour structure
                 # ------------------------------------------------------------------------------
@@ -2079,8 +2059,8 @@ video:
                 u32: length
                 return: u32
                 # Arguments:
-                #   value (u32)
-                #   length (u32)
+                #   value (u32): Bit pattern whose most significant zero run is counted within the selected width.
+                #   length (u32): Number of low-order bits forming the inspected bit field, at most 32.
                 # ------------------------------------------------------------------------------
                 # Result: number of leading zeros in the code word
                 # ------------------------------------------------------------------------------
@@ -2320,16 +2300,17 @@ video:
         mixed_ref_FILE_const_uchar_ptr_int_int_int:
             fp_rgbx_width_height_fps_to_void:
                 @FILE: fp
-                const_uchar_ptr: rgbx
+                const: @uchar: rgbx
                 int: width
                 int: height
                 int: fps
                 # Arguments:
-                #   fp (FILE *)
-                #   rgbx (const unsigned char *)
-                #   width (int)
-                #   height (int)
-                #   fps (int)
+                #   fp (FILE *): C file stream used by the operation.
+                #   rgbx (const unsigned char *): Input frame pixels stored as four bytes per pixel with red, green and blue
+                #   followed by an unused byte.
+                #   width (int): Input frame width in pixels.
+                #   height (int): Input frame height in pixels.
+                #   fps (int): Requested MPEG video frame rate in frames per second.
                 # To get a header file for this, either cut and paste the header, or create jo_mpeg.h, #define
                 # JO_MPEG_HEADER_FILE_ONLY, and then include jo_mpeg.c from it.
                 # Usage and sources: help/media_jo_mpeg.md#method-capi_4b1df25f0240a045
@@ -2339,6 +2320,16 @@ video:
         jo_mpeg_mixed_ref_FILE_const_uchar_ptr_int_int_int_fp_rgbx_width_height_fps_to_void :: video\jo_mpeg\mixed_ref_FILE_const_uchar_ptr_int_int_int\fp_rgbx_width_height_fps_to_void
         @jo_mpeg_mixed_ref_FILE_const_uchar_ptr_int_int_int_fp_rgbx_width_height_fps_to_void: jo_write_mpeg video\jo_mpeg\mixed_ref_FILE_const_uchar_ptr_int_int_int\fp_rgbx_width_height_fps_to_void\jo_write_mpeg
     minih264:
+        H264E_create_param_t:
+            []char: lmxType "H264E_create_param_t"
+            []char: cType "H264E_create_param_t"
+            []char: cRole "any"
+            []char: header "minih264e.h"
+            []char: binding "native_alias"
+            []char: component "media:minih264"
+            []char: target "LMX::minih264"
+            []char: source "third_party/lmx_c99_compact/vendor/minih264/minih264e.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         H264E_io_yuv_t:
             []char: lmxType "H264E_io_yuv_t"
             []char: cType "H264E_io_yuv_t"
@@ -2359,29 +2350,19 @@ video:
             []char: target "LMX::minih264"
             []char: source "third_party/lmx_c99_compact/vendor/minih264/minih264e.h"
             []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        H264E_run_param_t:
+            []char: lmxType "H264E_run_param_t"
+            []char: cType "H264E_run_param_t"
+            []char: cRole "any"
+            []char: header "minih264e.h"
+            []char: binding "native_alias"
+            []char: component "media:minih264"
+            []char: target "LMX::minih264"
+            []char: source "third_party/lmx_c99_compact/vendor/minih264/minih264e.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         H264E_scratch_t:
             []char: lmxType "H264E_scratch_t"
             []char: cType "H264E_scratch_t"
-            []char: cRole "any"
-            []char: header "minih264e.h"
-            []char: binding "native_alias"
-            []char: component "media:minih264"
-            []char: target "LMX::minih264"
-            []char: source "third_party/lmx_c99_compact/vendor/minih264/minih264e.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-        const_H264E_create_param_t:
-            []char: lmxType "const_H264E_create_param_t"
-            []char: cType "const H264E_create_param_t"
-            []char: cRole "any"
-            []char: header "minih264e.h"
-            []char: binding "native_alias"
-            []char: component "media:minih264"
-            []char: target "LMX::minih264"
-            []char: source "third_party/lmx_c99_compact/vendor/minih264/minih264e.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-        const_H264E_run_param_t:
-            []char: lmxType "const_H264E_run_param_t"
-            []char: cType "const H264E_run_param_t"
             []char: cRole "any"
             []char: header "minih264e.h"
             []char: binding "native_alias"
@@ -2409,7 +2390,7 @@ video:
             enc_scratch_run_param_frame_coded_data_sizeof_coded_data_to_int:
                 @H264E_persist_t: enc
                 @H264E_scratch_t: scratch
-                @const_H264E_run_param_t: run_param
+                const: @H264E_run_param_t: run_param
                 @H264E_io_yuv_t: frame
                 @@uchar: coded_data
                 @int: sizeof_coded_data
@@ -2430,7 +2411,7 @@ video:
         mixed_ref_H264E_persist_t_ref_const_H264E_create_param_t:
             enc_param_to_int:
                 @H264E_persist_t: enc
-                @const_H264E_create_param_t: param
+                const: @H264E_create_param_t: param
                 return: int
                 # Arguments:
                 #   enc (H264E_persist_t *): < Encoder object
@@ -2443,7 +2424,7 @@ video:
         ---
         mixed_ref_const_H264E_create_param_t_ref_int_ref_int:
             param_sizeof_persist_sizeof_scratch_to_int:
-                @const_H264E_create_param_t: param
+                const: @H264E_create_param_t: param
                 @int: sizeof_persist
                 @int: sizeof_scratch
                 return: int
@@ -2471,7 +2452,7 @@ video:
     nestegg:
         mixed_const_uchar_ptr_size_t:
             buffer_length_to_int:
-                const_uchar_ptr: buffer
+                const: @uchar: buffer
                 size_t: length
                 return: int
                 # Arguments:
@@ -2494,7 +2475,7 @@ video:
         mixed_ref_nestegg_packet_const_uchar_ptr_ptr_ref_size_t:
             packet_iv_length_to_int:
                 @nestegg_packet: packet
-                const_uchar_ptr_ptr: iv
+                const: @@uchar: iv
                 @size_t: length
                 return: int
                 # Arguments:
@@ -2511,7 +2492,7 @@ video:
         mixed_ref_nestegg_packet_const_uint32_t_ptr_ptr_ref_uint8_t:
             packet_partition_offsets_num_offsets_to_int:
                 @nestegg_packet: packet
-                const_uint32_t_ptr_ptr: partition_offsets
+                const: @@uint32_t: partition_offsets
                 @uint8_t: num_offsets
                 return: int
                 # Arguments:
@@ -2784,7 +2765,7 @@ video:
             context_track_content_enc_key_id_content_enc_key_id_length_to_int:
                 @nestegg: context
                 uint: track
-                const_uchar_ptr_ptr: content_enc_key_id
+                const: @@uchar: content_enc_key_id
                 @size_t: content_enc_key_id_length
                 return: int
                 # Arguments:
@@ -3154,20 +3135,20 @@ video:
     pl_mpeg:
         const_char_ptr:
             filename_to_ref_plm_buffer_t:
-                const_char_ptr: filename
+                const: @char: filename
                 return: @plm_buffer_t
                 # Arguments:
-                #   filename (const char *)
+                #   filename (const char *): Filesystem path of the file or directory accessed by the operation.
                 # Create a buffer instance with a filename. Returns NULL if the file could not be opened.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_ad3db3ce5a92323d
                 plm_buffer_create_with_filename:
                     return: c.plm_buffer_create_with_filename(filename)
             ---
             filename_to_ref_plm_t:
-                const_char_ptr: filename
+                const: @char: filename
                 return: @plm_t
                 # Arguments:
-                #   filename (const char *)
+                #   filename (const char *): Filesystem path of the file or directory accessed by the operation.
                 # Create a plmpeg instance with a filename. Returns NULL if the file could not be opened.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_182ac8f25fea5e32
                 plm_create_with_filename:
@@ -3182,11 +3163,14 @@ video:
                 @: user
                 return: @plm_buffer_t
                 # Arguments:
-                #   load_callback (plm_buffer_load_callback)
-                #   seek_callback (plm_buffer_seek_callback)
-                #   tell_callback (plm_buffer_tell_callback)
-                #   length (size_t)
-                #   user (void *)
+                #   load_callback (plm_buffer_load_callback): Callback that supplies more encoded bytes when the input buffer
+                #   needs them.
+                #   seek_callback (plm_buffer_seek_callback): Callback that moves the custom input source to a requested byte
+                #   position.
+                #   tell_callback (plm_buffer_tell_callback): Callback that reports the custom input source's current byte
+                #   position.
+                #   length (size_t): Total length in bytes of the custom input source.
+                #   user (void *): Application context passed unchanged to the installed callback.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_1976bae8d7aa807b
                 plm_buffer_create_with_callbacks:
                     return: c.plm_buffer_create_with_callbacks(load_callback seek_callback tell_callback length user)
@@ -3197,8 +3181,8 @@ video:
                 int: close_when_done
                 return: @plm_buffer_t
                 # Arguments:
-                #   fh (FILE *)
-                #   close_when_done (int)
+                #   fh (FILE *): C file stream used by the operation.
+                #   close_when_done (int): Nonzero requests closing the supplied file handle when the owning object is destroyed.
                 # Create a buffer instance with a file handle. Pass TRUE to close_when_done to let plmpeg call fclose() on the
                 # handle when plm_destroy() is called.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_b246fecd1b92d4d0
@@ -3210,8 +3194,8 @@ video:
                 int: close_when_done
                 return: @plm_t
                 # Arguments:
-                #   fh (FILE *)
-                #   close_when_done (int)
+                #   fh (FILE *): C file stream used by the operation.
+                #   close_when_done (int): Nonzero requests closing the supplied file handle when the owning object is destroyed.
                 # Create a plmpeg instance with a file handle. Pass TRUE to close_when_done to let plmpeg call fclose() on the
                 # handle when plm_destroy() is called.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_4040ce82df5de804
@@ -3223,8 +3207,8 @@ video:
                 @plm_audio_t: self
                 double: time
                 # Arguments:
-                #   self (plm_audio_t *)
-                #   time (double)
+                #   self (plm_audio_t *): MPEG audio decoder state.
+                #   time (double): New internal decoder timestamp in seconds.
                 # Set the current internal time in seconds. This is only useful when you manipulate the underlying video buffer
                 # and want to enforce a correct timestamps.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_0fa71fd8d5709c4d
@@ -3237,8 +3221,9 @@ video:
                 int: destroy_when_done
                 return: @plm_audio_t
                 # Arguments:
-                #   buffer (plm_buffer_t *)
-                #   destroy_when_done (int)
+                #   buffer (plm_buffer_t *): Input byte buffer for the MPEG decoder or demultiplexer.
+                #   destroy_when_done (int): Nonzero transfers responsibility for destroying the supplied input buffer to the
+                #   created decoder or demuxer.
                 # ----------------------------------------------------------------------------- plm_audio public API Decode MPEG-1
                 # Audio Layer II ("mp2") data into raw samples
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_069b75a031c88c74
@@ -3250,8 +3235,9 @@ video:
                 int: destroy_when_done
                 return: @plm_demux_t
                 # Arguments:
-                #   buffer (plm_buffer_t *)
-                #   destroy_when_done (int)
+                #   buffer (plm_buffer_t *): Input byte buffer for the MPEG decoder or demultiplexer.
+                #   destroy_when_done (int): Nonzero transfers responsibility for destroying the supplied input buffer to the
+                #   created decoder or demuxer.
                 # Create a demuxer with a plm_buffer as source. This will also attempt to read the pack and system headers from
                 # the buffer.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_f5a8a67966f42592
@@ -3263,8 +3249,9 @@ video:
                 int: destroy_when_done
                 return: @plm_t
                 # Arguments:
-                #   buffer (plm_buffer_t *)
-                #   destroy_when_done (int)
+                #   buffer (plm_buffer_t *): Input byte buffer for the MPEG decoder or demultiplexer.
+                #   destroy_when_done (int): Nonzero transfers responsibility for destroying the supplied input buffer to the
+                #   created decoder or demuxer.
                 # Create a plmpeg instance with a plm_buffer as source. Pass TRUE to destroy_when_done to let plmpeg call
                 # plm_buffer_destroy() on the buffer when plm_destroy() is called.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_2c17d8d8fba73a68
@@ -3276,8 +3263,9 @@ video:
                 int: destroy_when_done
                 return: @plm_video_t
                 # Arguments:
-                #   buffer (plm_buffer_t *)
-                #   destroy_when_done (int)
+                #   buffer (plm_buffer_t *): Input byte buffer for the MPEG decoder or demultiplexer.
+                #   destroy_when_done (int): Nonzero transfers responsibility for destroying the supplied input buffer to the
+                #   created decoder or demuxer.
                 # ----------------------------------------------------------------------------- plm_video public API Decode MPEG1
                 # Video ("mpeg1") data into raw YCrCb frames
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_f49d2556caf8a110
@@ -3290,9 +3278,9 @@ video:
                 plm_buffer_load_callback: fp
                 @: user
                 # Arguments:
-                #   self (plm_buffer_t *)
-                #   fp (plm_buffer_load_callback)
-                #   user (void *)
+                #   self (plm_buffer_t *): Input byte buffer for the MPEG decoder or demultiplexer.
+                #   fp (plm_buffer_load_callback): Callback invoked when more encoded input bytes are required.
+                #   user (void *): Application context passed unchanged to the installed callback.
                 # Set a callback that is called whenever the buffer needs more data
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_f09a8dfede7ffa01
                 plm_buffer_set_load_callback:
@@ -3305,9 +3293,9 @@ video:
                 size_t: length
                 return: size_t
                 # Arguments:
-                #   self (plm_buffer_t *)
-                #   bytes (uint8_t *)
-                #   length (size_t)
+                #   self (plm_buffer_t *): Input byte buffer for the MPEG decoder or demultiplexer.
+                #   bytes (uint8_t *): Encoded stream bytes to copy into the input buffer.
+                #   length (size_t): Number of encoded bytes to append to the input buffer.
                 # Copy data into the buffer. If the data to be written is larger than the available space, the buffer will
                 # realloc() with a larger capacity. Returns the number of bytes written. This will always be the same as the
                 # passed in length, except when the buffer was created _with_memory() for which _write() is forbidden.
@@ -3323,10 +3311,12 @@ video:
                 int: force_intra
                 return: @plm_packet_t
                 # Arguments:
-                #   self (plm_demux_t *)
-                #   time (double)
-                #   type (int)
-                #   force_intra (int)
+                #   self (plm_demux_t *): MPEG program-stream demuxer holding its input buffer, parsed headers and current packet
+                #   position.
+                #   time (double): Target playback time in seconds relative to the beginning of the stream.
+                #   type (int): MPEG packet stream identifier selecting the desired audio or video stream.
+                #   force_intra (int): Nonzero restricts the search to video packets containing an independently decodable intra
+                #   frame.
                 # Seek to a packet of the specified type with a PTS just before specified time. If force_intra is TRUE, only
                 # packets containing an intra frame will be considered - this only makes sense when the type is
                 # PLM_DEMUX_PACKET_VIDEO_1. Note that the specified time is considered 0-based, regardless of the first PTS in the
@@ -3341,16 +3331,18 @@ video:
                 int: type
                 return: double
                 # Arguments:
-                #   self (plm_demux_t *)
-                #   type (int)
+                #   self (plm_demux_t *): MPEG program-stream demuxer holding its input buffer, parsed headers and current packet
+                #   position.
+                #   type (int): MPEG packet stream identifier selecting the desired audio or video stream.
                 # Get the duration for the specified packet type - i.e. the span between the the first PTS and the last PTS in the
                 # data source. This only makes sense when the underlying data source is a file or fixed memory.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_31e779aa19ca91b9
                 plm_demux_get_duration:
                     return: c.plm_demux_get_duration(self type)
                 # Arguments:
-                #   self (plm_demux_t *)
-                #   type (int)
+                #   self (plm_demux_t *): MPEG program-stream demuxer holding its input buffer, parsed headers and current packet
+                #   position.
+                #   type (int): MPEG packet stream identifier selecting the desired audio or video stream.
                 # Get the PTS of the first packet of this type. Returns PLM_PACKET_INVALID_TS if not packet of this packet type
                 # can be found.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_0daf4d70df4f7909
@@ -3363,8 +3355,9 @@ video:
                 size_t: probesize
                 return: int
                 # Arguments:
-                #   self (plm_demux_t *)
-                #   probesize (size_t)
+                #   self (plm_demux_t *): MPEG program-stream demuxer holding its input buffer, parsed headers and current packet
+                #   position.
+                #   probesize (size_t): Maximum number of encoded bytes to inspect while discovering audio and video streams.
                 # Probe the file for the actual number of video/audio streams. See plm_probe() for the details.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_967b052762243906
                 plm_demux_probe:
@@ -3376,37 +3369,37 @@ video:
                 @uint8_t: dest
                 int: stride
                 # Arguments:
-                #   frame (plm_frame_t *)
-                #   dest (uint8_t *)
-                #   stride (int)
+                #   frame (plm_frame_t *): Decoded video frame containing dimensions and separate Y, Cr and Cb sample planes.
+                #   dest (uint8_t *): Destination for interleaved colour pixels in the channel order named by the conversion.
+                #   stride (int): Byte distance between the starts of consecutive destination image rows.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_b1002f651a6d421f
                 plm_frame_to_abgr:
                     c.plm_frame_to_abgr(frame dest stride)
                 # Arguments:
-                #   frame (plm_frame_t *)
-                #   dest (uint8_t *)
-                #   stride (int)
+                #   frame (plm_frame_t *): Decoded video frame containing dimensions and separate Y, Cr and Cb sample planes.
+                #   dest (uint8_t *): Destination for interleaved colour pixels in the channel order named by the conversion.
+                #   stride (int): Byte distance between the starts of consecutive destination image rows.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_2855ef61a6a164ea
                 plm_frame_to_argb:
                     c.plm_frame_to_argb(frame dest stride)
                 # Arguments:
-                #   frame (plm_frame_t *)
-                #   dest (uint8_t *)
-                #   stride (int)
+                #   frame (plm_frame_t *): Decoded video frame containing dimensions and separate Y, Cr and Cb sample planes.
+                #   dest (uint8_t *): Destination for interleaved colour pixels in the channel order named by the conversion.
+                #   stride (int): Byte distance between the starts of consecutive destination image rows.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_69a55a427504b5d9
                 plm_frame_to_bgr:
                     c.plm_frame_to_bgr(frame dest stride)
                 # Arguments:
-                #   frame (plm_frame_t *)
-                #   dest (uint8_t *)
-                #   stride (int)
+                #   frame (plm_frame_t *): Decoded video frame containing dimensions and separate Y, Cr and Cb sample planes.
+                #   dest (uint8_t *): Destination for interleaved colour pixels in the channel order named by the conversion.
+                #   stride (int): Byte distance between the starts of consecutive destination image rows.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_5008a17da6722f8b
                 plm_frame_to_bgra:
                     c.plm_frame_to_bgra(frame dest stride)
                 # Arguments:
-                #   frame (plm_frame_t *)
-                #   dest (uint8_t *)
-                #   stride (int)
+                #   frame (plm_frame_t *): Decoded video frame containing dimensions and separate Y, Cr and Cb sample planes.
+                #   dest (uint8_t *): Destination for interleaved colour pixels in the channel order named by the conversion.
+                #   stride (int): Byte distance between the starts of consecutive destination image rows.
                 # Convert the YCrCb data of a frame into interleaved R G B data. The stride specifies the width in bytes of the
                 # destination buffer. I.e. the number of bytes from one line to the next. The stride must be at least
                 # (frame->width * bytes_per_pixel). The buffer pointed to by *dest must have a size of at least (stride *
@@ -3415,9 +3408,9 @@ video:
                 plm_frame_to_rgb:
                     c.plm_frame_to_rgb(frame dest stride)
                 # Arguments:
-                #   frame (plm_frame_t *)
-                #   dest (uint8_t *)
-                #   stride (int)
+                #   frame (plm_frame_t *): Decoded video frame containing dimensions and separate Y, Cr and Cb sample planes.
+                #   dest (uint8_t *): Destination for interleaved colour pixels in the channel order named by the conversion.
+                #   stride (int): Byte distance between the starts of consecutive destination image rows.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_1da46370362eaf4c
                 plm_frame_to_rgba:
                     c.plm_frame_to_rgba(frame dest stride)
@@ -3427,8 +3420,8 @@ video:
                 @plm_t: self
                 double: lead_time
                 # Arguments:
-                #   self (plm_t *)
-                #   lead_time (double)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
+                #   lead_time (double): Number of seconds by which audio decoding leads the playback clock.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_e2adb93da36f5a9c
                 plm_set_audio_lead_time:
                     c.plm_set_audio_lead_time(self lead_time)
@@ -3437,8 +3430,8 @@ video:
                 @plm_t: self
                 double: seconds
                 # Arguments:
-                #   self (plm_t *)
-                #   seconds (double)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
+                #   seconds (double): Playback-time increment in seconds through which audio and video are decoded.
                 # Advance the internal timer by seconds and decode video/audio up to this time. This will call the
                 # video_decode_callback and audio_decode_callback any number of times. A frame-skip is not implemented, i.e.
                 # everything up to current time will be decoded.
@@ -3453,9 +3446,9 @@ video:
                 int: seek_exact
                 return: int
                 # Arguments:
-                #   self (plm_t *)
-                #   time (double)
-                #   seek_exact (int)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
+                #   time (double): Target playback time in seconds relative to the beginning of the stream.
+                #   seek_exact (int): Nonzero decodes up to the exact target time, while zero selects the preceding intra frame.
                 # Seek to the specified time, clamped between 0 -- duration. This can only be used when the underlying plm_buffer
                 # is seekable, i.e. for files, fixed memory buffers or _for_appending buffers. If seek_exact is TRUE this will
                 # seek to the exact time, otherwise it will seek to the last intra frame just before the desired time. Exact
@@ -3470,9 +3463,9 @@ video:
                 int: seek_exact
                 return: @plm_frame_t
                 # Arguments:
-                #   self (plm_t *)
-                #   time (double)
-                #   seek_exact (int)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
+                #   time (double): Target playback time in seconds relative to the beginning of the stream.
+                #   seek_exact (int): Nonzero decodes up to the exact target time, while zero selects the preceding intra frame.
                 # Similar to plm_seek(), but will not call the video_decode_callback, audio_decode_callback or make any attempts
                 # to sync audio. Returns the found frame or NULL if no frame could be found.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_14d9f1531c40c96c
@@ -3484,14 +3477,14 @@ video:
                 @plm_t: self
                 int: enabled
                 # Arguments:
-                #   self (plm_t *)
-                #   enabled (int)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
+                #   enabled (int): Nonzero enables audio decoding and zero disables it.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_1c202554890cedfe
                 plm_set_audio_enabled:
                     c.plm_set_audio_enabled(self enabled)
                 # Arguments:
-                #   self (plm_t *)
-                #   enabled (int)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
+                #   enabled (int): Nonzero enables video decoding and zero disables it.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_ae210cf1c115cc84
                 plm_set_video_enabled:
                     c.plm_set_video_enabled(self enabled)
@@ -3500,8 +3493,8 @@ video:
                 @plm_t: self
                 int: loop
                 # Arguments:
-                #   self (plm_t *)
-                #   loop (int)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
+                #   loop (int): Nonzero restarts playback when the end of the stream is reached.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_6244fb58bb4df129
                 plm_set_loop:
                     c.plm_set_loop(self loop)
@@ -3510,8 +3503,8 @@ video:
                 @plm_t: self
                 int: stream_index
                 # Arguments:
-                #   self (plm_t *)
-                #   stream_index (int)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
+                #   stream_index (int): Index from 0 to 3 selecting the audio stream to decode.
                 # Set the desired audio stream (0--3). Default 0.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_863a59573d2ce816
                 plm_set_audio_stream:
@@ -3523,9 +3516,9 @@ video:
                 plm_audio_decode_callback: fp
                 @: user
                 # Arguments:
-                #   self (plm_t *)
-                #   fp (plm_audio_decode_callback)
-                #   user (void *)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
+                #   fp (plm_audio_decode_callback): Callback receiving decoded PCM sample blocks as playback advances.
+                #   user (void *): Application context passed unchanged to the installed callback.
                 # Set the callback for decoded audio samples used with plm_decode(). If no callback is set, audio data will be
                 # ignored and not be decoded. The *user Parameter will be passed to your callback.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_977bdad319c83b6b
@@ -3538,9 +3531,9 @@ video:
                 plm_video_decode_callback: fp
                 @: user
                 # Arguments:
-                #   self (plm_t *)
-                #   fp (plm_video_decode_callback)
-                #   user (void *)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
+                #   fp (plm_video_decode_callback): Callback receiving decoded video frames as playback advances.
+                #   user (void *): Application context passed unchanged to the installed callback.
                 # Set the callback for decoded video frames used with plm_decode(). If no callback is set, video data will be
                 # ignored and not be decoded. The *user Parameter will be passed to your callback.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_f3f3fd7d4a3f17e4
@@ -3553,8 +3546,8 @@ video:
                 size_t: probesize
                 return: int
                 # Arguments:
-                #   self (plm_t *)
-                #   probesize (size_t)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
+                #   probesize (size_t): Maximum number of encoded bytes to inspect while discovering audio and video streams.
                 # Probe the MPEG-PS data to find the actual number of video and audio streams within the buffer. For certain files
                 # (e.g. VideoCD) this can be more accurate than just reading the number of streams from the headers. This should
                 # only be used when the underlying plm_buffer is seekable, i.e. for files, fixed memory buffers or
@@ -3568,8 +3561,8 @@ video:
                 @plm_video_t: self
                 double: time
                 # Arguments:
-                #   self (plm_video_t *)
-                #   time (double)
+                #   self (plm_video_t *): MPEG video decoder state.
+                #   time (double): New internal decoder timestamp in seconds.
                 # Set the current internal time in seconds. This is only useful when you manipulate the underlying video buffer
                 # and want to enforce a correct timestamps.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_564dbdba3f98aa0b
@@ -3581,8 +3574,8 @@ video:
                 @plm_video_t: self
                 int: no_delay
                 # Arguments:
-                #   self (plm_video_t *)
-                #   no_delay (int)
+                #   self (plm_video_t *): MPEG video decoder state.
+                #   no_delay (int): Nonzero enables low-delay decoding under the assumption that the video contains no B frames.
                 # Set "no delay" mode. When enabled, the decoder assumes that the video does *not* contain any B-Frames. This is
                 # useful for reducing lag when streaming. The default is FALSE.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_ef8a04937f5a9069
@@ -3596,9 +3589,10 @@ video:
                 int: free_when_done
                 return: @plm_buffer_t
                 # Arguments:
-                #   bytes (uint8_t *)
-                #   length (size_t)
-                #   free_when_done (int)
+                #   bytes (uint8_t *): Memory containing the encoded MPEG stream, retained without copying.
+                #   length (size_t): Length of the encoded input stream in bytes.
+                #   free_when_done (int): Nonzero requests freeing the supplied, uncopied memory when the owning object is
+                #   destroyed.
                 # Create a buffer instance with a pointer to memory as source. This assumes the whole file is in memory. The bytes
                 # are not copied. Pass 1 to free_when_done to let plmpeg call free() on the pointer when plm_destroy() is called.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_d6c4353762a6f289
@@ -3611,9 +3605,10 @@ video:
                 int: free_when_done
                 return: @plm_t
                 # Arguments:
-                #   bytes (uint8_t *)
-                #   length (size_t)
-                #   free_when_done (int)
+                #   bytes (uint8_t *): Memory containing the encoded MPEG stream, retained without copying.
+                #   length (size_t): Length of the encoded input stream in bytes.
+                #   free_when_done (int): Nonzero requests freeing the supplied, uncopied memory when the owning object is
+                #   destroyed.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_f42e08836ef9cf52
                 plm_create_with_memory:
                     return: c.plm_create_with_memory(bytes length free_when_done)
@@ -3753,7 +3748,7 @@ video:
                 @plm_audio_t: self
                 return: double
                 # Arguments:
-                #   self (plm_audio_t *)
+                #   self (plm_audio_t *): MPEG audio decoder state.
                 # Get the current internal time in seconds.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_cb99f7a37620782f
                 plm_audio_get_time:
@@ -3763,19 +3758,19 @@ video:
                 @plm_audio_t: self
                 return: int
                 # Arguments:
-                #   self (plm_audio_t *)
+                #   self (plm_audio_t *): MPEG audio decoder state.
                 # Get the samplerate in samples per second.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_11ef164780a01045
                 plm_audio_get_samplerate:
                     return: c.plm_audio_get_samplerate(self)
                 # Arguments:
-                #   self (plm_audio_t *)
+                #   self (plm_audio_t *): MPEG audio decoder state.
                 # Get whether the file has ended. This will be cleared on rewind.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_a3e0510b7b0e4cde
                 plm_audio_has_ended:
                     return: c.plm_audio_has_ended(self)
                 # Arguments:
-                #   self (plm_audio_t *)
+                #   self (plm_audio_t *): MPEG audio decoder state.
                 # Get whether a frame header was found and we can accurately report on samplerate.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_a3277ed03bad6044
                 plm_audio_has_header:
@@ -3785,7 +3780,7 @@ video:
                 @plm_audio_t: self
                 return: @plm_samples_t
                 # Arguments:
-                #   self (plm_audio_t *)
+                #   self (plm_audio_t *): MPEG audio decoder state.
                 # Decode and return one "frame" of audio and advance the internal time by (PLM_AUDIO_SAMPLES_PER_FRAME/samplerate)
                 # seconds. The returned samples_t is valid until the next call of plm_audio_decode() or until the audio decoder is
                 # destroyed.
@@ -3796,13 +3791,13 @@ video:
             self_to_void:
                 @plm_audio_t: self
                 # Arguments:
-                #   self (plm_audio_t *)
+                #   self (plm_audio_t *): MPEG audio decoder state.
                 # Destroy an audio decoder and free all data.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_053deaeba3faa106
                 plm_audio_destroy:
                     c.plm_audio_destroy(self)
                 # Arguments:
-                #   self (plm_audio_t *)
+                #   self (plm_audio_t *): MPEG audio decoder state.
                 # Rewind the internal buffer. See plm_buffer_rewind().
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_10533d82417182c9
                 plm_audio_rewind:
@@ -3813,7 +3808,7 @@ video:
                 @plm_buffer_t: self
                 return: int
                 # Arguments:
-                #   self (plm_buffer_t *)
+                #   self (plm_buffer_t *): Input byte buffer for the MPEG decoder or demultiplexer.
                 # Get whether the read position of the buffer is at the end and no more data is expected.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_bdce68cb95f8b864
                 plm_buffer_has_ended:
@@ -3823,13 +3818,13 @@ video:
                 @plm_buffer_t: self
                 return: size_t
                 # Arguments:
-                #   self (plm_buffer_t *)
+                #   self (plm_buffer_t *): Input byte buffer for the MPEG decoder or demultiplexer.
                 # Get the number of remaining (yet unread) bytes in the buffer. This can be useful to throttle writing.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_c159a44fbad96ea6
                 plm_buffer_get_remaining:
                     return: c.plm_buffer_get_remaining(self)
                 # Arguments:
-                #   self (plm_buffer_t *)
+                #   self (plm_buffer_t *): Input byte buffer for the MPEG decoder or demultiplexer.
                 # Get the total size. For files, this returns the file size. For all other types it returns the number of bytes
                 # currently in the buffer.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_01d9d42dce989a2a
@@ -3839,20 +3834,20 @@ video:
             self_to_void:
                 @plm_buffer_t: self
                 # Arguments:
-                #   self (plm_buffer_t *)
+                #   self (plm_buffer_t *): Input byte buffer for the MPEG decoder or demultiplexer.
                 # Destroy a buffer instance and free all data
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_50787de5dbd19a09
                 plm_buffer_destroy:
                     c.plm_buffer_destroy(self)
                 # Arguments:
-                #   self (plm_buffer_t *)
+                #   self (plm_buffer_t *): Input byte buffer for the MPEG decoder or demultiplexer.
                 # Rewind the buffer back to the beginning. When loading from a file handle, this also seeks to the beginning of
                 # the file.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_7979f7ce9b96548a
                 plm_buffer_rewind:
                     c.plm_buffer_rewind(self)
                 # Arguments:
-                #   self (plm_buffer_t *)
+                #   self (plm_buffer_t *): Input byte buffer for the MPEG decoder or demultiplexer.
                 # Mark the current byte length as the end of this buffer and signal that no more data is expected to be written to
                 # it. This function should be called just after the last plm_buffer_write(). For _with_capacity buffers, this is
                 # cleared on a plm_buffer_rewind().
@@ -3865,27 +3860,31 @@ video:
                 @plm_demux_t: self
                 return: int
                 # Arguments:
-                #   self (plm_demux_t *)
+                #   self (plm_demux_t *): MPEG program-stream demuxer holding its input buffer, parsed headers and current packet
+                #   position.
                 # Returns the number of audio streams found in the system header. This will attempt to read the system header if
                 # non is present yet.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_7c60ca4ad735e4e9
                 plm_demux_get_num_audio_streams:
                     return: c.plm_demux_get_num_audio_streams(self)
                 # Arguments:
-                #   self (plm_demux_t *)
+                #   self (plm_demux_t *): MPEG program-stream demuxer holding its input buffer, parsed headers and current packet
+                #   position.
                 # Returns the number of video streams found in the system header. This will attempt to read the system header if
                 # non is present yet.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_1a5a933363b88348
                 plm_demux_get_num_video_streams:
                     return: c.plm_demux_get_num_video_streams(self)
                 # Arguments:
-                #   self (plm_demux_t *)
+                #   self (plm_demux_t *): MPEG program-stream demuxer holding its input buffer, parsed headers and current packet
+                #   position.
                 # Get whether the file has ended. This will be cleared on seeking or rewind.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_9c16ce7d8175f533
                 plm_demux_has_ended:
                     return: c.plm_demux_has_ended(self)
                 # Arguments:
-                #   self (plm_demux_t *)
+                #   self (plm_demux_t *): MPEG program-stream demuxer holding its input buffer, parsed headers and current packet
+                #   position.
                 # Returns TRUE/FALSE whether pack and system headers have been found. This will attempt to read the headers if non
                 # are present yet.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_0532dca61ee4c304
@@ -3896,7 +3895,8 @@ video:
                 @plm_demux_t: self
                 return: @plm_packet_t
                 # Arguments:
-                #   self (plm_demux_t *)
+                #   self (plm_demux_t *): MPEG program-stream demuxer holding its input buffer, parsed headers and current packet
+                #   position.
                 # Decode and return the next packet. The returned packet_t is valid until the next call to plm_demux_decode() or
                 # until the demuxer is destroyed.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_220995e7c0276685
@@ -3906,13 +3906,15 @@ video:
             self_to_void:
                 @plm_demux_t: self
                 # Arguments:
-                #   self (plm_demux_t *)
+                #   self (plm_demux_t *): MPEG program-stream demuxer holding its input buffer, parsed headers and current packet
+                #   position.
                 # Destroy a demuxer and free all data.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_d008ad1c504102dc
                 plm_demux_destroy:
                     c.plm_demux_destroy(self)
                 # Arguments:
-                #   self (plm_demux_t *)
+                #   self (plm_demux_t *): MPEG program-stream demuxer holding its input buffer, parsed headers and current packet
+                #   position.
                 # Rewind the internal buffer. See plm_buffer_rewind().
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_0aa69290c982a0b9
                 plm_demux_rewind:
@@ -3923,7 +3925,7 @@ video:
                 @plm_t: self
                 return: double
                 # Arguments:
-                #   self (plm_t *)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
                 # Get or set the audio lead time in seconds - the time in which audio samples are decoded in advance (or behind)
                 # the video decode time. Typically this should be set to the duration of the buffer of the audio API that you use
                 # for output. E.g. for SDL2: (SDL_AudioSpec.samples / samplerate)
@@ -3931,24 +3933,24 @@ video:
                 plm_get_audio_lead_time:
                     return: c.plm_get_audio_lead_time(self)
                 # Arguments:
-                #   self (plm_t *)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
                 # Get the video duration of the underlying source in seconds.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_aee552ab05c45083
                 plm_get_duration:
                     return: c.plm_get_duration(self)
                 # Arguments:
-                #   self (plm_t *)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
                 # Get the framerate of the video stream in frames per second.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_e102b3d5fc5245b0
                 plm_get_framerate:
                     return: c.plm_get_framerate(self)
                 # Arguments:
-                #   self (plm_t *)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_90f78347d7f64958
                 plm_get_pixel_aspect_ratio:
                     return: c.plm_get_pixel_aspect_ratio(self)
                 # Arguments:
-                #   self (plm_t *)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
                 # Get the current internal time in seconds.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_872744fe18a24380
                 plm_get_time:
@@ -3958,60 +3960,60 @@ video:
                 @plm_t: self
                 return: int
                 # Arguments:
-                #   self (plm_t *)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
                 # Get or set whether audio decoding is enabled. Default TRUE.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_86e01681d18ff23f
                 plm_get_audio_enabled:
                     return: c.plm_get_audio_enabled(self)
                 # Arguments:
-                #   self (plm_t *)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_28bb0608cd62b4c5
                 plm_get_height:
                     return: c.plm_get_height(self)
                 # Arguments:
-                #   self (plm_t *)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
                 # Get or set looping. Default FALSE.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_86da7d4d60042602
                 plm_get_loop:
                     return: c.plm_get_loop(self)
                 # Arguments:
-                #   self (plm_t *)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
                 # Get the number of audio streams (0--4) reported in the system header.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_860b1a429f673c19
                 plm_get_num_audio_streams:
                     return: c.plm_get_num_audio_streams(self)
                 # Arguments:
-                #   self (plm_t *)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
                 # Get the number of video streams (0--1) reported in the system header.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_ffb63fc99d8ef8fa
                 plm_get_num_video_streams:
                     return: c.plm_get_num_video_streams(self)
                 # Arguments:
-                #   self (plm_t *)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
                 # Get the samplerate of the audio stream in samples per second.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_785bb36ad875df54
                 plm_get_samplerate:
                     return: c.plm_get_samplerate(self)
                 # Arguments:
-                #   self (plm_t *)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
                 # Get or set whether video decoding is enabled. Default TRUE.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_f52200e7db50ceb2
                 plm_get_video_enabled:
                     return: c.plm_get_video_enabled(self)
                 # Arguments:
-                #   self (plm_t *)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
                 # Get the display width/height of the video stream.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_8f743c3fad5bb492
                 plm_get_width:
                     return: c.plm_get_width(self)
                 # Arguments:
-                #   self (plm_t *)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
                 # Get whether the file has ended. If looping is enabled, this will always return FALSE.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_e77be6bab6615cb1
                 plm_has_ended:
                     return: c.plm_has_ended(self)
                 # Arguments:
-                #   self (plm_t *)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
                 # Get whether we have headers on all available streams and we can report the number of video/audio streams, video
                 # dimensions, framerate and audio samplerate. This returns FALSE if the file is not an MPEG-PS file or - when not
                 # using a file as source - when not enough data is available yet.
@@ -4023,7 +4025,7 @@ video:
                 @plm_t: self
                 return: @plm_frame_t
                 # Arguments:
-                #   self (plm_t *)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
                 # Decode and return one video frame. Returns NULL if no frame could be decoded (either because the source ended or
                 # data is corrupt). If you only want to decode video, you should disable audio via plm_set_audio_enabled(). The
                 # returned plm_frame_t is valid until the next call to plm_decode_video() or until plm_destroy() is called.
@@ -4035,7 +4037,7 @@ video:
                 @plm_t: self
                 return: @plm_samples_t
                 # Arguments:
-                #   self (plm_t *)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
                 # Decode and return one audio frame. Returns NULL if no frame could be decoded (either because the source ended or
                 # data is corrupt). If you only want to decode audio, you should disable video via plm_set_video_enabled(). The
                 # returned plm_samples_t is valid until the next call to plm_decode_audio() or until plm_destroy() is called.
@@ -4046,13 +4048,13 @@ video:
             self_to_void:
                 @plm_t: self
                 # Arguments:
-                #   self (plm_t *)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
                 # Destroy a plmpeg instance and free all data.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_6922b3d0e9e7665f
                 plm_destroy:
                     c.plm_destroy(self)
                 # Arguments:
-                #   self (plm_t *)
+                #   self (plm_t *): MPEG program-stream decoder combining video and audio decoding.
                 # Rewind all buffers back to the beginning.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_f1c5281c45eeb337
                 plm_rewind:
@@ -4063,18 +4065,18 @@ video:
                 @plm_video_t: self
                 return: double
                 # Arguments:
-                #   self (plm_video_t *)
+                #   self (plm_video_t *): MPEG video decoder state.
                 # Get the framerate in frames per second.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_750e93cb9e6d0a73
                 plm_video_get_framerate:
                     return: c.plm_video_get_framerate(self)
                 # Arguments:
-                #   self (plm_video_t *)
+                #   self (plm_video_t *): MPEG video decoder state.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_11c894d27c3636c3
                 plm_video_get_pixel_aspect_ratio:
                     return: c.plm_video_get_pixel_aspect_ratio(self)
                 # Arguments:
-                #   self (plm_video_t *)
+                #   self (plm_video_t *): MPEG video decoder state.
                 # Get the current internal time in seconds.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_c368a65c09b02a93
                 plm_video_get_time:
@@ -4084,24 +4086,24 @@ video:
                 @plm_video_t: self
                 return: int
                 # Arguments:
-                #   self (plm_video_t *)
+                #   self (plm_video_t *): MPEG video decoder state.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_5b181c63126b1116
                 plm_video_get_height:
                     return: c.plm_video_get_height(self)
                 # Arguments:
-                #   self (plm_video_t *)
+                #   self (plm_video_t *): MPEG video decoder state.
                 # Get the display width/height.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_5e7281fc5dd157e1
                 plm_video_get_width:
                     return: c.plm_video_get_width(self)
                 # Arguments:
-                #   self (plm_video_t *)
+                #   self (plm_video_t *): MPEG video decoder state.
                 # Get whether the file has ended. This will be cleared on rewind.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_dd869313f41fc605
                 plm_video_has_ended:
                     return: c.plm_video_has_ended(self)
                 # Arguments:
-                #   self (plm_video_t *)
+                #   self (plm_video_t *): MPEG video decoder state.
                 # Get whether a sequence header was found and we can accurately report on dimensions and framerate.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_2ce0c28e8a03479c
                 plm_video_has_header:
@@ -4111,7 +4113,7 @@ video:
                 @plm_video_t: self
                 return: @plm_frame_t
                 # Arguments:
-                #   self (plm_video_t *)
+                #   self (plm_video_t *): MPEG video decoder state.
                 # Decode and return one frame of video and advance the internal time by 1/framerate seconds. The returned frame_t
                 # is valid until the next call of plm_video_decode() or until the video decoder is destroyed.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_290974573333634c
@@ -4121,13 +4123,13 @@ video:
             self_to_void:
                 @plm_video_t: self
                 # Arguments:
-                #   self (plm_video_t *)
+                #   self (plm_video_t *): MPEG video decoder state.
                 # Destroy a video decoder and free all data.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_82a6cf1cf026f9fe
                 plm_video_destroy:
                     c.plm_video_destroy(self)
                 # Arguments:
-                #   self (plm_video_t *)
+                #   self (plm_video_t *): MPEG video decoder state.
                 # Rewind the internal buffer. See plm_buffer_rewind().
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_42fd88dd5c232240
                 plm_video_rewind:
@@ -4138,7 +4140,7 @@ video:
                 size_t: capacity
                 return: @plm_buffer_t
                 # Arguments:
-                #   capacity (size_t)
+                #   capacity (size_t): Initial buffer capacity in bytes before any automatic growth.
                 # Create an empty buffer with an initial capacity. The buffer will grow as needed. Data that has already been
                 # read, will be discarded.
                 # Usage and sources: help/media_pl_mpeg.md#method-capi_dd657ffc66c42088
@@ -4149,7 +4151,7 @@ video:
                 size_t: initial_capacity
                 return: @plm_buffer_t
                 # Arguments:
-                #   initial_capacity (size_t)
+                #   initial_capacity (size_t): Initial buffer capacity in bytes before any automatic growth.
                 # Create an empty buffer with an initial capacity. The buffer will grow as needed. Decoded data will *not* be
                 # discarded. This can be used when loading a file over the network, without needing to throttle the download. It
                 # also allows for seeking in the already loaded data.

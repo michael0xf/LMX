@@ -74,7 +74,7 @@ random:
         mixed_ref_apr_random_t_const_void_ptr_apr_size_t:
             g_entropy__bytes_to_void:
                 @apr_random_t: g
-                const_void_ptr: entropy_
+                const: @: entropy_
                 apr_size_t: bytes
                 # Arguments:
                 #   g (apr_random_t *): The PRNG state
@@ -225,20 +225,10 @@ random:
             []char: target "LMX::apr_util"
             []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_uuid.h"
             []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-        const_apr_uuid_t:
-            []char: lmxType "const_apr_uuid_t"
-            []char: cType "const apr_uuid_t"
-            []char: cRole "any"
-            []char: header "apr_uuid.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_uuid.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         mixed_ref_apr_uuid_t_const_char_ptr:
             uuid_uuid_str_to_apr_status_t:
                 @apr_uuid_t: uuid
-                const_char_ptr: uuid_str
+                const: @char: uuid_str
                 return: apr_status_t
                 # Arguments:
                 #   uuid (apr_uuid_t *): The resulting UUID
@@ -251,7 +241,7 @@ random:
         mixed_ref_char_ref_const_apr_uuid_t:
             buffer_uuid_to_void:
                 @char: buffer
-                @const_apr_uuid_t: uuid
+                const: @apr_uuid_t: uuid
                 # Arguments:
                 #   buffer (char *): The buffer to place the formatted UUID string into. It must be at least
                 #   APR_UUID_FORMATTED_LENGTH + 1 bytes long to hold the formatted UUID and a null terminator
@@ -292,7 +282,7 @@ random:
                 @uint: state
                 return: int
                 # Arguments:
-                #   state (unsigned int *)
+                #   state (unsigned int *): In/out pseudorandom-generator state advanced for the next result.
                 # Usage and sources: help/bundles_extra_ea_libc.md#method-capi_7f214dd7071225bf
                 lmx_ea_rand_r:
                     return: c.lmx_ea_rand_r(state)
@@ -301,7 +291,7 @@ random:
             seed_to_void:
                 uint: seed
                 # Arguments:
-                #   seed (unsigned int)
+                #   seed (unsigned int): Seed used to initialize the pseudorandom-number state.
                 # Usage and sources: help/bundles_extra_ea_libc.md#method-capi_477788641df03cf1
                 lmx_ea_srand:
                     c.lmx_ea_srand(seed)
@@ -360,9 +350,9 @@ random:
                 f64: higher_inc
                 return: f64
                 # Arguments:
-                #   r (gbRandom *)
-                #   lower_inc (f64)
-                #   higher_inc (f64)
+                #   r (gbRandom *): Pseudorandom-number generator state.
+                #   lower_inc (f64): Inclusive lower bound of the generated random range.
+                #   higher_inc (f64): Inclusive upper bound of the generated random range.
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_ccf0940d17054247
                 random_range_f64:
                     return: c.gb_random_range_f64(r lower_inc higher_inc)
@@ -374,9 +364,9 @@ random:
                 i64: higher_inc
                 return: i64
                 # Arguments:
-                #   r (gbRandom *)
-                #   lower_inc (i64)
-                #   higher_inc (i64)
+                #   r (gbRandom *): Pseudorandom-number generator state.
+                #   lower_inc (i64): Inclusive lower bound of the generated random range.
+                #   higher_inc (i64): Inclusive upper bound of the generated random range.
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_278c8e3b0a9f02d2
                 random_range_i64:
                     return: c.gb_random_range_i64(r lower_inc higher_inc)
@@ -388,9 +378,9 @@ random:
                 isize: higher_inc
                 return: isize
                 # Arguments:
-                #   r (gbRandom *)
-                #   lower_inc (isize)
-                #   higher_inc (isize)
+                #   r (gbRandom *): Pseudorandom-number generator state.
+                #   lower_inc (isize): Inclusive lower bound of the generated random range.
+                #   higher_inc (isize): Inclusive upper bound of the generated random range.
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_532176c5187f581a
                 random_range_isize:
                     return: c.gb_random_range_isize(r lower_inc higher_inc)
@@ -400,7 +390,7 @@ random:
                 @gbRandom: r
                 return: isize
                 # Arguments:
-                #   r (gbRandom *)
+                #   r (gbRandom *): Pseudorandom-number generator state.
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_bb1d9da401702747
                 random_gen_isize:
                     return: c.gb_random_gen_isize(r)
@@ -409,12 +399,12 @@ random:
                 @gbRandom: r
                 return: u32
                 # Arguments:
-                #   r (gbRandom *)
+                #   r (gbRandom *): Pseudorandom-number generator state.
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_1540cbcf7135fecc
                 random_gen_u32:
                     return: c.gb_random_gen_u32(r)
                 # Arguments:
-                #   r (gbRandom *)
+                #   r (gbRandom *): Pseudorandom-number generator state.
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_dabe801b69efbeef
                 random_gen_u32_unique:
                     return: c.gb_random_gen_u32_unique(r)
@@ -423,7 +413,7 @@ random:
                 @gbRandom: r
                 return: u64
                 # Arguments:
-                #   r (gbRandom *)
+                #   r (gbRandom *): Pseudorandom-number generator state.
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_078870cb0b0e5d2a
                 random_gen_u64:
                     return: c.gb_random_gen_u64(r)
@@ -431,7 +421,7 @@ random:
             r_to_void:
                 @gbRandom: r
                 # Arguments:
-                #   r (gbRandom *)
+                #   r (gbRandom *): Pseudorandom-number generator state.
                 # Generates from numerous sources to produce a decent pseudo-random seed
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_f6763c5bd52734f8
                 random_init:
@@ -473,43 +463,23 @@ random:
         @gb_mixed_ref_gbRandom_i64_i64_r_lower_inc_higher_inc_to_i64: random_range_i64 random\gb\mixed_ref_gbRandom_i64_i64\r_lower_inc_higher_inc_to_i64\random_range_i64
         @gb_mixed_ref_gbRandom_isize_isize_r_lower_inc_higher_inc_to_isize: random_range_isize random\gb\mixed_ref_gbRandom_isize_isize\r_lower_inc_higher_inc_to_isize\random_range_isize
     libsodium:
-        const_randombytes_implementation:
-            []char: lmxType "const_randombytes_implementation"
-            []char: cType "const randombytes_implementation"
-            []char: cRole "any"
-            []char: header "sodium/randombytes.h"
-            []char: binding "native_alias"
-            []char: component "base:libsodium"
-            []char: target "LMX::sodium"
-            []char: source "third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/randombytes.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         const_uint32_t:
             upper_bound_to_uint32_t:
-                const_uint32_t: upper_bound
+                const: uint32_t: upper_bound
                 return: uint32_t
                 # Arguments:
-                #   upper_bound (const uint32_t)
+                #   upper_bound (const uint32_t): Exclusive upper bound of the uniformly sampled nonnegative integer range.
                 # Usage and sources: help/base_libsodium.md#method-capi_3e4b0ab1000ae1ad
                 randombytes_uniform:
                     return: c.randombytes_uniform(upper_bound)
         ---
-        const_unsigned_char_array_randombytes_SEEDBYTES:
-            []char: lmxType "const_unsigned_char_array_randombytes_SEEDBYTES"
-            []char: cType "const unsigned char [ randombytes_SEEDBYTES ]"
-            []char: cRole "parameter"
-            []char: header "sodium/randombytes.h"
-            []char: binding "native_alias"
-            []char: component "base:libsodium"
-            []char: target "LMX::sodium"
-            []char: source "third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/randombytes.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         mixed_uchar_ptr_const_const_ulonglong:
             buf_buf_len_to_void:
-                uchar_ptr_const: buf
-                const_ulonglong: buf_len
+                const: @uchar: buf
+                const: ulonglong: buf_len
                 # Arguments:
-                #   buf (unsigned char * const)
-                #   buf_len (const unsigned long long)
+                #   buf (unsigned char * const): Destination to fill with generated random bytes.
+                #   buf_len (const unsigned long long): Length or extent of the data referenced by `buf`.
                 # -- NaCl compatibility interface --
                 # Usage and sources: help/base_libsodium.md#method-capi_7b510d3d3aada5a0
                 randombytes:
@@ -517,31 +487,32 @@ random:
         ---
         mixed_void_ptr_const_const_size_t:
             buf_size_to_void:
-                void_ptr_const: buf
-                const_size_t: size
+                const: @: buf
+                const: size_t: size
                 # Arguments:
-                #   buf (void * const)
-                #   size (const size_t)
+                #   buf (void * const): Destination to fill with generated random bytes.
+                #   size (const size_t): Number of random bytes to generate in the destination.
                 # Usage and sources: help/base_libsodium.md#method-capi_74b85365313baa3d
                 randombytes_buf:
                     c.randombytes_buf(buf size)
         ---
         mixed_void_ptr_const_const_size_t_const_unsigned_char_array_randombytes_SEEDBYTES:
             buf_size_seed_to_void:
-                void_ptr_const: buf
-                const_size_t: size
-                const_unsigned_char_array_randombytes_SEEDBYTES: seed
+                const: @: buf
+                const: size_t: size
+                const: @[]uchar: seed
                 # Arguments:
-                #   buf (void * const)
-                #   size (const size_t)
-                #   seed (const unsigned char [ randombytes_SEEDBYTES ])
+                #   buf (void * const): Destination to fill with generated random bytes.
+                #   size (const size_t): Number of random bytes to generate in the destination.
+                #   seed (const unsigned char [ randombytes_SEEDBYTES ]): Fixed-length seed determining the reproducible random-
+                #   byte sequence.
                 # Usage and sources: help/base_libsodium.md#method-capi_fc17fa4684b3cc68
                 randombytes_buf_deterministic:
-                    c.randombytes_buf_deterministic(buf size seed)
+                    c.randombytes_buf_deterministic(buf, size, sys\storage(seed))
         ---
         none:
             empty_to_const_char_ptr:
-                return: const_char_ptr
+                return: const: @char
                 # Arguments:
                 #   None.
                 # Usage and sources: help/base_libsodium.md#method-capi_cb11e2acdde2aa59
@@ -579,12 +550,23 @@ random:
                 randombytes_stir:
                     c.randombytes_stir()
         ---
+        randombytes_implementation:
+            []char: lmxType "randombytes_implementation"
+            []char: cType "randombytes_implementation"
+            []char: cRole "any"
+            []char: header "sodium/randombytes.h"
+            []char: binding "native_alias"
+            []char: component "base:libsodium"
+            []char: target "LMX::sodium"
+            []char: source "third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/randombytes.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         ref_const_randombytes_implementation:
             impl_to_int:
-                @const_randombytes_implementation: impl
+                const: @randombytes_implementation: impl
                 return: int
                 # Arguments:
-                #   impl (const randombytes_implementation *)
+                #   impl (const randombytes_implementation *): Random-generator implementation containing the callbacks used for
+                #   byte generation and lifecycle operations.
                 # Usage and sources: help/base_libsodium.md#method-capi_f6d31744785b325a
                 randombytes_set_implementation:
                     return: c.randombytes_set_implementation(impl)
@@ -615,14 +597,14 @@ random:
                 int: verbose
                 return: int
                 # Arguments:
-                #   verbose (int)
+                #   verbose (int): Nonzero requests progress and result messages from the self-test.
                 # Checkup routine
                 # Result: 0 if successful, or 1 if a test failed
                 # Usage and sources: help/base_mbedtls.md#method-capi_568c5855cf473421
                 mbedtls_entropy_self_test:
                     return: c.mbedtls_entropy_self_test(verbose)
                 # Arguments:
-                #   verbose (int)
+                #   verbose (int): Nonzero requests progress and result messages from the self-test.
                 # Checkup routine
                 # Result: 0 if successful, or 1 if a test failed
                 # Usage and sources: help/base_mbedtls.md#method-capi_579e218801dfb961
@@ -669,7 +651,7 @@ random:
         mixed_ref_mbedtls_entropy_context_const_char_ptr:
             ctx_path_to_int:
                 @mbedtls_entropy_context: ctx
-                const_char_ptr: path
+                const: @char: path
                 return: int
                 # Arguments:
                 #   ctx (mbedtls_entropy_context *): Entropy context
@@ -692,7 +674,7 @@ random:
         mixed_ref_mbedtls_entropy_context_const_uchar_ptr_size_t:
             ctx_data_len_to_int:
                 @mbedtls_entropy_context: ctx
-                const_uchar_ptr: data
+                const: @uchar: data
                 size_t: len
                 return: int
                 # Arguments:
@@ -786,8 +768,8 @@ random:
                 uint: rot
                 return: pcg128_t
                 # Arguments:
-                #   value (pcg128_t)
-                #   rot (unsigned int)
+                #   value (pcg128_t): Unsigned word whose bits are rotated to the right.
+                #   rot (unsigned int): Bit-rotation count used by the PCG output permutation.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_9c57dc7331564dea
                 pcg_rotr_128:
                     return: c.pcg_rotr_128(value rot)
@@ -798,26 +780,26 @@ random:
                 pcg128_t: bound
                 return: pcg128_t
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
-                #   bound (pcg128_t)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (pcg128_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_d1e139d4cafa5abb
                 pcg_oneseq_128_rxs_m_xs_128_boundedrand_r:
                     return: c.pcg_oneseq_128_rxs_m_xs_128_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
-                #   bound (pcg128_t)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (pcg128_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f3ca2055211e8cd1
                 pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r:
                     return: c.pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
-                #   bound (pcg128_t)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (pcg128_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_b1749c95b267bf05
                 pcg_unique_128_rxs_m_xs_128_boundedrand_r:
                     return: c.pcg_unique_128_rxs_m_xs_128_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
-                #   bound (pcg128_t)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (pcg128_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_4a766cefb7bebd84
                 pcg_unique_128_xsl_rr_rr_128_boundedrand_r:
                     return: c.pcg_unique_128_xsl_rr_rr_128_boundedrand_r(rng bound)
@@ -826,20 +808,20 @@ random:
                 @struct_pcg_state_128: rng
                 pcg128_t: delta
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
-                #   delta (pcg128_t)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
+                #   delta (pcg128_t): Number of generator steps by which to advance the PCG state.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_315539de2b3d6c0e
                 pcg_mcg_128_advance_r:
                     c.pcg_mcg_128_advance_r(rng delta)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
-                #   delta (pcg128_t)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
+                #   delta (pcg128_t): Number of generator steps by which to advance the PCG state.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_d897b771ec04af1f
                 pcg_oneseq_128_advance_r:
                     c.pcg_oneseq_128_advance_r(rng delta)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
-                #   delta (pcg128_t)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
+                #   delta (pcg128_t): Number of generator steps by which to advance the PCG state.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_69deb3aedcc47a74
                 pcg_unique_128_advance_r:
                     c.pcg_unique_128_advance_r(rng delta)
@@ -848,20 +830,20 @@ random:
                 @struct_pcg_state_128: rng
                 pcg128_t: initstate
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
-                #   initstate (pcg128_t)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
+                #   initstate (pcg128_t): Initial state seed for the PCG generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_485f42077a7dbeab
                 pcg_mcg_128_srandom_r:
                     c.pcg_mcg_128_srandom_r(rng initstate)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
-                #   initstate (pcg128_t)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
+                #   initstate (pcg128_t): Initial state seed for the PCG generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_ee8ebedc76a2be7b
                 pcg_oneseq_128_srandom_r:
                     c.pcg_oneseq_128_srandom_r(rng initstate)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
-                #   initstate (pcg128_t)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
+                #   initstate (pcg128_t): Initial state seed for the PCG generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_7f19bad2b739a529
                 pcg_unique_128_srandom_r:
                     c.pcg_unique_128_srandom_r(rng initstate)
@@ -872,74 +854,74 @@ random:
                 uint64_t: bound
                 return: uint64_t
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
-                #   bound (uint64_t)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_4e620ae50ec0a2a3
                 pcg_mcg_128_rxs_m_64_boundedrand_r:
                     return: c.pcg_mcg_128_rxs_m_64_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
-                #   bound (uint64_t)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_e011c8c5d78fca7c
                 pcg_mcg_128_xsh_rr_64_boundedrand_r:
                     return: c.pcg_mcg_128_xsh_rr_64_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
-                #   bound (uint64_t)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_481a05759909255e
                 pcg_mcg_128_xsh_rs_64_boundedrand_r:
                     return: c.pcg_mcg_128_xsh_rs_64_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
-                #   bound (uint64_t)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_a09850d8391e1f73
                 pcg_mcg_128_xsl_rr_64_boundedrand_r:
                     return: c.pcg_mcg_128_xsl_rr_64_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
-                #   bound (uint64_t)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_4b06a58d11c610b5
                 pcg_oneseq_128_rxs_m_64_boundedrand_r:
                     return: c.pcg_oneseq_128_rxs_m_64_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
-                #   bound (uint64_t)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_41828eb97a01a35d
                 pcg_oneseq_128_xsh_rr_64_boundedrand_r:
                     return: c.pcg_oneseq_128_xsh_rr_64_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
-                #   bound (uint64_t)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_9e4a0170375de54b
                 pcg_oneseq_128_xsh_rs_64_boundedrand_r:
                     return: c.pcg_oneseq_128_xsh_rs_64_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
-                #   bound (uint64_t)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_39f119b0afdb77f5
                 pcg_oneseq_128_xsl_rr_64_boundedrand_r:
                     return: c.pcg_oneseq_128_xsl_rr_64_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
-                #   bound (uint64_t)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_b3926941df6583a1
                 pcg_unique_128_rxs_m_64_boundedrand_r:
                     return: c.pcg_unique_128_rxs_m_64_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
-                #   bound (uint64_t)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_48953b1ad160dd24
                 pcg_unique_128_xsh_rr_64_boundedrand_r:
                     return: c.pcg_unique_128_xsh_rr_64_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
-                #   bound (uint64_t)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_07f0d0750f8328ef
                 pcg_unique_128_xsh_rs_64_boundedrand_r:
                     return: c.pcg_unique_128_xsh_rs_64_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
-                #   bound (uint64_t)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_e125e4e3b8c89c8c
                 pcg_unique_128_xsl_rr_64_boundedrand_r:
                     return: c.pcg_unique_128_xsl_rr_64_boundedrand_r(rng bound)
@@ -950,14 +932,14 @@ random:
                 uint16_t: bound
                 return: uint16_t
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
-                #   bound (uint16_t)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint16_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_98df24e0a4a0672a
                 pcg_oneseq_16_rxs_m_xs_16_boundedrand_r:
                     return: c.pcg_oneseq_16_rxs_m_xs_16_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
-                #   bound (uint16_t)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint16_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_5aa23bf7b163f1ea
                 pcg_unique_16_rxs_m_xs_16_boundedrand_r:
                     return: c.pcg_unique_16_rxs_m_xs_16_boundedrand_r(rng bound)
@@ -966,20 +948,20 @@ random:
                 @struct_pcg_state_16: rng
                 uint16_t: delta
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
-                #   delta (uint16_t)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
+                #   delta (uint16_t): Number of generator steps by which to advance the PCG state.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_8b99675462eb5062
                 pcg_mcg_16_advance_r:
                     c.pcg_mcg_16_advance_r(rng delta)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
-                #   delta (uint16_t)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
+                #   delta (uint16_t): Number of generator steps by which to advance the PCG state.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_e53e067c7ea173f5
                 pcg_oneseq_16_advance_r:
                     c.pcg_oneseq_16_advance_r(rng delta)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
-                #   delta (uint16_t)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
+                #   delta (uint16_t): Number of generator steps by which to advance the PCG state.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_c1e9a8ea276336ee
                 pcg_unique_16_advance_r:
                     c.pcg_unique_16_advance_r(rng delta)
@@ -988,20 +970,20 @@ random:
                 @struct_pcg_state_16: rng
                 uint16_t: initstate
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
-                #   initstate (uint16_t)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
+                #   initstate (uint16_t): Initial state seed for the PCG generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_fb07d877f4d21bae
                 pcg_mcg_16_srandom_r:
                     c.pcg_mcg_16_srandom_r(rng initstate)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
-                #   initstate (uint16_t)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
+                #   initstate (uint16_t): Initial state seed for the PCG generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_75e3764763cf19fa
                 pcg_oneseq_16_srandom_r:
                     c.pcg_oneseq_16_srandom_r(rng initstate)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
-                #   initstate (uint16_t)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
+                #   initstate (uint16_t): Initial state seed for the PCG generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_73398861602c3366
                 pcg_unique_16_srandom_r:
                     c.pcg_unique_16_srandom_r(rng initstate)
@@ -1012,56 +994,56 @@ random:
                 uint8_t: bound
                 return: uint8_t
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
-                #   bound (uint8_t)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint8_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_384b5e895951fe18
                 pcg_mcg_16_rxs_m_8_boundedrand_r:
                     return: c.pcg_mcg_16_rxs_m_8_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
-                #   bound (uint8_t)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint8_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_58a5d7e9a6f8b73b
                 pcg_mcg_16_xsh_rr_8_boundedrand_r:
                     return: c.pcg_mcg_16_xsh_rr_8_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
-                #   bound (uint8_t)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint8_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_1253f0c848c86fef
                 pcg_mcg_16_xsh_rs_8_boundedrand_r:
                     return: c.pcg_mcg_16_xsh_rs_8_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
-                #   bound (uint8_t)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint8_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_97bfb1fd1d0e92c1
                 pcg_oneseq_16_rxs_m_8_boundedrand_r:
                     return: c.pcg_oneseq_16_rxs_m_8_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
-                #   bound (uint8_t)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint8_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_4edc5709be983b83
                 pcg_oneseq_16_xsh_rr_8_boundedrand_r:
                     return: c.pcg_oneseq_16_xsh_rr_8_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
-                #   bound (uint8_t)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint8_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_34f7bac947f1ce0b
                 pcg_oneseq_16_xsh_rs_8_boundedrand_r:
                     return: c.pcg_oneseq_16_xsh_rs_8_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
-                #   bound (uint8_t)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint8_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_1e5d955c16e22d2a
                 pcg_unique_16_rxs_m_8_boundedrand_r:
                     return: c.pcg_unique_16_rxs_m_8_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
-                #   bound (uint8_t)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint8_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_606957d4d1bf22b4
                 pcg_unique_16_xsh_rr_8_boundedrand_r:
                     return: c.pcg_unique_16_xsh_rr_8_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
-                #   bound (uint8_t)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint8_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_4231db207c6da996
                 pcg_unique_16_xsh_rs_8_boundedrand_r:
                     return: c.pcg_unique_16_xsh_rs_8_boundedrand_r(rng bound)
@@ -1072,56 +1054,56 @@ random:
                 uint16_t: bound
                 return: uint16_t
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
-                #   bound (uint16_t)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint16_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_c2232d81c13ec2d6
                 pcg_mcg_32_rxs_m_16_boundedrand_r:
                     return: c.pcg_mcg_32_rxs_m_16_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
-                #   bound (uint16_t)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint16_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f2a5d2e6d270736a
                 pcg_mcg_32_xsh_rr_16_boundedrand_r:
                     return: c.pcg_mcg_32_xsh_rr_16_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
-                #   bound (uint16_t)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint16_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_87bc803d70e66f80
                 pcg_mcg_32_xsh_rs_16_boundedrand_r:
                     return: c.pcg_mcg_32_xsh_rs_16_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
-                #   bound (uint16_t)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint16_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_caf983b07d91275e
                 pcg_oneseq_32_rxs_m_16_boundedrand_r:
                     return: c.pcg_oneseq_32_rxs_m_16_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
-                #   bound (uint16_t)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint16_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_1ddc73ea577e45cc
                 pcg_oneseq_32_xsh_rr_16_boundedrand_r:
                     return: c.pcg_oneseq_32_xsh_rr_16_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
-                #   bound (uint16_t)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint16_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_3f367bcec7a5febd
                 pcg_oneseq_32_xsh_rs_16_boundedrand_r:
                     return: c.pcg_oneseq_32_xsh_rs_16_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
-                #   bound (uint16_t)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint16_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_d305b0cbd0455956
                 pcg_unique_32_rxs_m_16_boundedrand_r:
                     return: c.pcg_unique_32_rxs_m_16_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
-                #   bound (uint16_t)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint16_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_d41b02514baf51e7
                 pcg_unique_32_xsh_rr_16_boundedrand_r:
                     return: c.pcg_unique_32_xsh_rr_16_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
-                #   bound (uint16_t)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint16_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_81d93aa7abd3d269
                 pcg_unique_32_xsh_rs_16_boundedrand_r:
                     return: c.pcg_unique_32_xsh_rs_16_boundedrand_r(rng bound)
@@ -1132,14 +1114,14 @@ random:
                 uint32_t: bound
                 return: uint32_t
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
-                #   bound (uint32_t)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint32_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_06cb0d49ee1593be
                 pcg_oneseq_32_rxs_m_xs_32_boundedrand_r:
                     return: c.pcg_oneseq_32_rxs_m_xs_32_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
-                #   bound (uint32_t)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint32_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_668eda75048321f9
                 pcg_unique_32_rxs_m_xs_32_boundedrand_r:
                     return: c.pcg_unique_32_rxs_m_xs_32_boundedrand_r(rng bound)
@@ -1148,20 +1130,20 @@ random:
                 @struct_pcg_state_32: rng
                 uint32_t: delta
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
-                #   delta (uint32_t)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
+                #   delta (uint32_t): Number of generator steps by which to advance the PCG state.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_4ba60886e68d39f8
                 pcg_mcg_32_advance_r:
                     c.pcg_mcg_32_advance_r(rng delta)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
-                #   delta (uint32_t)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
+                #   delta (uint32_t): Number of generator steps by which to advance the PCG state.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_bb4ecf84019e8676
                 pcg_oneseq_32_advance_r:
                     c.pcg_oneseq_32_advance_r(rng delta)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
-                #   delta (uint32_t)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
+                #   delta (uint32_t): Number of generator steps by which to advance the PCG state.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f540f6cf940007db
                 pcg_unique_32_advance_r:
                     c.pcg_unique_32_advance_r(rng delta)
@@ -1170,20 +1152,20 @@ random:
                 @struct_pcg_state_32: rng
                 uint32_t: initstate
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
-                #   initstate (uint32_t)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
+                #   initstate (uint32_t): Initial state seed for the PCG generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_ddf27cf90bccb526
                 pcg_mcg_32_srandom_r:
                     c.pcg_mcg_32_srandom_r(rng initstate)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
-                #   initstate (uint32_t)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
+                #   initstate (uint32_t): Initial state seed for the PCG generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_6399f7e6ea7875bd
                 pcg_oneseq_32_srandom_r:
                     c.pcg_oneseq_32_srandom_r(rng initstate)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
-                #   initstate (uint32_t)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
+                #   initstate (uint32_t): Initial state seed for the PCG generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_2f9e73c4eb0ba821
                 pcg_unique_32_srandom_r:
                     c.pcg_unique_32_srandom_r(rng initstate)
@@ -1194,74 +1176,74 @@ random:
                 uint32_t: bound
                 return: uint32_t
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
-                #   bound (uint32_t)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint32_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_bb976145bbab438d
                 pcg_mcg_64_rxs_m_32_boundedrand_r:
                     return: c.pcg_mcg_64_rxs_m_32_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
-                #   bound (uint32_t)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint32_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_71d47cccf9a07b6f
                 pcg_mcg_64_xsh_rr_32_boundedrand_r:
                     return: c.pcg_mcg_64_xsh_rr_32_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
-                #   bound (uint32_t)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint32_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f11aa83b64a612f3
                 pcg_mcg_64_xsh_rs_32_boundedrand_r:
                     return: c.pcg_mcg_64_xsh_rs_32_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
-                #   bound (uint32_t)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint32_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_eff099859e59ff83
                 pcg_mcg_64_xsl_rr_32_boundedrand_r:
                     return: c.pcg_mcg_64_xsl_rr_32_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
-                #   bound (uint32_t)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint32_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_94c4431a0cbfb22a
                 pcg_oneseq_64_rxs_m_32_boundedrand_r:
                     return: c.pcg_oneseq_64_rxs_m_32_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
-                #   bound (uint32_t)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint32_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_a02c6db75b7a7d7d
                 pcg_oneseq_64_xsh_rr_32_boundedrand_r:
                     return: c.pcg_oneseq_64_xsh_rr_32_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
-                #   bound (uint32_t)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint32_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_cdb85f61eb9afb9b
                 pcg_oneseq_64_xsh_rs_32_boundedrand_r:
                     return: c.pcg_oneseq_64_xsh_rs_32_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
-                #   bound (uint32_t)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint32_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_8f02453f3820eabd
                 pcg_oneseq_64_xsl_rr_32_boundedrand_r:
                     return: c.pcg_oneseq_64_xsl_rr_32_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
-                #   bound (uint32_t)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint32_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_181149d1bb34a207
                 pcg_unique_64_rxs_m_32_boundedrand_r:
                     return: c.pcg_unique_64_rxs_m_32_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
-                #   bound (uint32_t)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint32_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_20bf3fc909614362
                 pcg_unique_64_xsh_rr_32_boundedrand_r:
                     return: c.pcg_unique_64_xsh_rr_32_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
-                #   bound (uint32_t)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint32_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_eab368e6577f7a93
                 pcg_unique_64_xsh_rs_32_boundedrand_r:
                     return: c.pcg_unique_64_xsh_rs_32_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
-                #   bound (uint32_t)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint32_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_daea004da0a17b21
                 pcg_unique_64_xsl_rr_32_boundedrand_r:
                     return: c.pcg_unique_64_xsl_rr_32_boundedrand_r(rng bound)
@@ -1272,26 +1254,26 @@ random:
                 uint64_t: bound
                 return: uint64_t
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
-                #   bound (uint64_t)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_976f47f7cd46e142
                 pcg_oneseq_64_rxs_m_xs_64_boundedrand_r:
                     return: c.pcg_oneseq_64_rxs_m_xs_64_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
-                #   bound (uint64_t)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_90e6cf3d9c7d4335
                 pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r:
                     return: c.pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
-                #   bound (uint64_t)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_bccbdb40d991011f
                 pcg_unique_64_rxs_m_xs_64_boundedrand_r:
                     return: c.pcg_unique_64_rxs_m_xs_64_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
-                #   bound (uint64_t)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_21511586ac55e9c2
                 pcg_unique_64_xsl_rr_rr_64_boundedrand_r:
                     return: c.pcg_unique_64_xsl_rr_rr_64_boundedrand_r(rng bound)
@@ -1300,20 +1282,20 @@ random:
                 @struct_pcg_state_64: rng
                 uint64_t: delta
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
-                #   delta (uint64_t)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
+                #   delta (uint64_t): Number of generator steps by which to advance the PCG state.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_20d8d9d15e88695b
                 pcg_mcg_64_advance_r:
                     c.pcg_mcg_64_advance_r(rng delta)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
-                #   delta (uint64_t)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
+                #   delta (uint64_t): Number of generator steps by which to advance the PCG state.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_96fbdbd062a37cb8
                 pcg_oneseq_64_advance_r:
                     c.pcg_oneseq_64_advance_r(rng delta)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
-                #   delta (uint64_t)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
+                #   delta (uint64_t): Number of generator steps by which to advance the PCG state.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_39209439ad62d786
                 pcg_unique_64_advance_r:
                     c.pcg_unique_64_advance_r(rng delta)
@@ -1322,20 +1304,20 @@ random:
                 @struct_pcg_state_64: rng
                 uint64_t: initstate
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
-                #   initstate (uint64_t)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
+                #   initstate (uint64_t): Initial state seed for the PCG generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_a5e7d24f6efa6373
                 pcg_mcg_64_srandom_r:
                     c.pcg_mcg_64_srandom_r(rng initstate)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
-                #   initstate (uint64_t)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
+                #   initstate (uint64_t): Initial state seed for the PCG generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_e769c4bdb43fd285
                 pcg_oneseq_64_srandom_r:
                     c.pcg_oneseq_64_srandom_r(rng initstate)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
-                #   initstate (uint64_t)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
+                #   initstate (uint64_t): Initial state seed for the PCG generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_2701047ef2719977
                 pcg_unique_64_srandom_r:
                     c.pcg_unique_64_srandom_r(rng initstate)
@@ -1346,8 +1328,8 @@ random:
                 uint8_t: bound
                 return: uint8_t
                 # Arguments:
-                #   rng (struct pcg_state_8 *)
-                #   bound (uint8_t)
+                #   rng (struct pcg_state_8 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint8_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_b9573cac2996157a
                 pcg_oneseq_8_rxs_m_xs_8_boundedrand_r:
                     return: c.pcg_oneseq_8_rxs_m_xs_8_boundedrand_r(rng bound)
@@ -1356,20 +1338,20 @@ random:
                 @struct_pcg_state_8: rng
                 uint8_t: delta
                 # Arguments:
-                #   rng (struct pcg_state_8 *)
-                #   delta (uint8_t)
+                #   rng (struct pcg_state_8 *): State of the selected PCG pseudorandom-number generator.
+                #   delta (uint8_t): Number of generator steps by which to advance the PCG state.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_deffe3a4bada7f8c
                 pcg_mcg_8_advance_r:
                     c.pcg_mcg_8_advance_r(rng delta)
                 # Arguments:
-                #   rng (struct pcg_state_8 *)
-                #   delta (uint8_t)
+                #   rng (struct pcg_state_8 *): State of the selected PCG pseudorandom-number generator.
+                #   delta (uint8_t): Number of generator steps by which to advance the PCG state.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_12f80f2164a8f7ef
                 pcg_oneseq_8_advance_r:
                     c.pcg_oneseq_8_advance_r(rng delta)
                 # Arguments:
-                #   rng (struct pcg_state_8 *)
-                #   delta (uint8_t)
+                #   rng (struct pcg_state_8 *): State of the selected PCG pseudorandom-number generator.
+                #   delta (uint8_t): Number of generator steps by which to advance the PCG state.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_e2a529dfc44bc698
                 pcg_unique_8_advance_r:
                     c.pcg_unique_8_advance_r(rng delta)
@@ -1378,22 +1360,22 @@ random:
                 @struct_pcg_state_8: rng
                 uint8_t: initstate
                 # Arguments:
-                #   rng (struct pcg_state_8 *)
-                #   initstate (uint8_t)
+                #   rng (struct pcg_state_8 *): State of the selected PCG pseudorandom-number generator.
+                #   initstate (uint8_t): Initial state seed for the PCG generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_a56651c32f65409a
                 pcg_mcg_8_srandom_r:
                     c.pcg_mcg_8_srandom_r(rng initstate)
                 # Arguments:
-                #   rng (struct pcg_state_8 *)
-                #   initstate (uint8_t)
+                #   rng (struct pcg_state_8 *): State of the selected PCG pseudorandom-number generator.
+                #   initstate (uint8_t): Initial state seed for the PCG generator.
                 # Functions to seed the RNG state, one version for each size and each style. Unlike the step functions, regular
                 # users can and should call these functions.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_93920cefc66320a8
                 pcg_oneseq_8_srandom_r:
                     c.pcg_oneseq_8_srandom_r(rng initstate)
                 # Arguments:
-                #   rng (struct pcg_state_8 *)
-                #   initstate (uint8_t)
+                #   rng (struct pcg_state_8 *): State of the selected PCG pseudorandom-number generator.
+                #   initstate (uint8_t): Initial state seed for the PCG generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_64d9de1ae5a3d874
                 pcg_unique_8_srandom_r:
                     c.pcg_unique_8_srandom_r(rng initstate)
@@ -1404,14 +1386,14 @@ random:
                 pcg128_t: bound
                 return: pcg128_t
                 # Arguments:
-                #   rng (struct pcg_state_setseq_128 *)
-                #   bound (pcg128_t)
+                #   rng (struct pcg_state_setseq_128 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (pcg128_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_36fe166bf0766b61
                 pcg_setseq_128_rxs_m_xs_128_boundedrand_r:
                     return: c.pcg_setseq_128_rxs_m_xs_128_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_128 *)
-                #   bound (pcg128_t)
+                #   rng (struct pcg_state_setseq_128 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (pcg128_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_a7f1ebc8b6bea40a
                 pcg_setseq_128_xsl_rr_rr_128_boundedrand_r:
                     return: c.pcg_setseq_128_xsl_rr_rr_128_boundedrand_r(rng bound)
@@ -1420,8 +1402,8 @@ random:
                 @struct_pcg_state_setseq_128: rng
                 pcg128_t: delta
                 # Arguments:
-                #   rng (struct pcg_state_setseq_128 *)
-                #   delta (pcg128_t)
+                #   rng (struct pcg_state_setseq_128 *): State of the selected PCG pseudorandom-number generator.
+                #   delta (pcg128_t): Number of generator steps by which to advance the PCG state.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_fb6f0fc357e43c28
                 pcg_setseq_128_advance_r:
                     c.pcg_setseq_128_advance_r(rng delta)
@@ -1432,9 +1414,9 @@ random:
                 pcg128_t: initstate
                 pcg128_t: initseq
                 # Arguments:
-                #   rng (struct pcg_state_setseq_128 *)
-                #   initstate (pcg128_t)
-                #   initseq (pcg128_t)
+                #   rng (struct pcg_state_setseq_128 *): State of the selected PCG pseudorandom-number generator.
+                #   initstate (pcg128_t): Initial state seed for the PCG generator.
+                #   initseq (pcg128_t): Initial sequence selector for the PCG generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_4345d1718715cb60
                 pcg_setseq_128_srandom_r:
                     c.pcg_setseq_128_srandom_r(rng initstate initseq)
@@ -1445,26 +1427,26 @@ random:
                 uint64_t: bound
                 return: uint64_t
                 # Arguments:
-                #   rng (struct pcg_state_setseq_128 *)
-                #   bound (uint64_t)
+                #   rng (struct pcg_state_setseq_128 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_1074f7f1a48f2ea6
                 pcg_setseq_128_rxs_m_64_boundedrand_r:
                     return: c.pcg_setseq_128_rxs_m_64_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_128 *)
-                #   bound (uint64_t)
+                #   rng (struct pcg_state_setseq_128 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_44af70dac4e90a67
                 pcg_setseq_128_xsh_rr_64_boundedrand_r:
                     return: c.pcg_setseq_128_xsh_rr_64_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_128 *)
-                #   bound (uint64_t)
+                #   rng (struct pcg_state_setseq_128 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_7310bb1a8058bac8
                 pcg_setseq_128_xsh_rs_64_boundedrand_r:
                     return: c.pcg_setseq_128_xsh_rs_64_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_128 *)
-                #   bound (uint64_t)
+                #   rng (struct pcg_state_setseq_128 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_c58a2a71bd63f583
                 pcg_setseq_128_xsl_rr_64_boundedrand_r:
                     return: c.pcg_setseq_128_xsl_rr_64_boundedrand_r(rng bound)
@@ -1475,8 +1457,8 @@ random:
                 uint16_t: bound
                 return: uint16_t
                 # Arguments:
-                #   rng (struct pcg_state_setseq_16 *)
-                #   bound (uint16_t)
+                #   rng (struct pcg_state_setseq_16 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint16_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_3cc90009c1248fae
                 pcg_setseq_16_rxs_m_xs_16_boundedrand_r:
                     return: c.pcg_setseq_16_rxs_m_xs_16_boundedrand_r(rng bound)
@@ -1485,8 +1467,8 @@ random:
                 @struct_pcg_state_setseq_16: rng
                 uint16_t: delta
                 # Arguments:
-                #   rng (struct pcg_state_setseq_16 *)
-                #   delta (uint16_t)
+                #   rng (struct pcg_state_setseq_16 *): State of the selected PCG pseudorandom-number generator.
+                #   delta (uint16_t): Number of generator steps by which to advance the PCG state.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f3b806ff95a1aed8
                 pcg_setseq_16_advance_r:
                     c.pcg_setseq_16_advance_r(rng delta)
@@ -1497,9 +1479,9 @@ random:
                 uint16_t: initstate
                 uint16_t: initseq
                 # Arguments:
-                #   rng (struct pcg_state_setseq_16 *)
-                #   initstate (uint16_t)
-                #   initseq (uint16_t)
+                #   rng (struct pcg_state_setseq_16 *): State of the selected PCG pseudorandom-number generator.
+                #   initstate (uint16_t): Initial state seed for the PCG generator.
+                #   initseq (uint16_t): Initial sequence selector for the PCG generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_9666adc5c84cba8f
                 pcg_setseq_16_srandom_r:
                     c.pcg_setseq_16_srandom_r(rng initstate initseq)
@@ -1510,20 +1492,20 @@ random:
                 uint8_t: bound
                 return: uint8_t
                 # Arguments:
-                #   rng (struct pcg_state_setseq_16 *)
-                #   bound (uint8_t)
+                #   rng (struct pcg_state_setseq_16 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint8_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_0f74905c382ddc8b
                 pcg_setseq_16_rxs_m_8_boundedrand_r:
                     return: c.pcg_setseq_16_rxs_m_8_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_16 *)
-                #   bound (uint8_t)
+                #   rng (struct pcg_state_setseq_16 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint8_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_d8c302c078c50d78
                 pcg_setseq_16_xsh_rr_8_boundedrand_r:
                     return: c.pcg_setseq_16_xsh_rr_8_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_16 *)
-                #   bound (uint8_t)
+                #   rng (struct pcg_state_setseq_16 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint8_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_1115b67dc4f4daf6
                 pcg_setseq_16_xsh_rs_8_boundedrand_r:
                     return: c.pcg_setseq_16_xsh_rs_8_boundedrand_r(rng bound)
@@ -1534,20 +1516,20 @@ random:
                 uint16_t: bound
                 return: uint16_t
                 # Arguments:
-                #   rng (struct pcg_state_setseq_32 *)
-                #   bound (uint16_t)
+                #   rng (struct pcg_state_setseq_32 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint16_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_0977ea334dbdc8bf
                 pcg_setseq_32_rxs_m_16_boundedrand_r:
                     return: c.pcg_setseq_32_rxs_m_16_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_32 *)
-                #   bound (uint16_t)
+                #   rng (struct pcg_state_setseq_32 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint16_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_c5525100d130cb68
                 pcg_setseq_32_xsh_rr_16_boundedrand_r:
                     return: c.pcg_setseq_32_xsh_rr_16_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_32 *)
-                #   bound (uint16_t)
+                #   rng (struct pcg_state_setseq_32 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint16_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_c515d2fbd2c59c89
                 pcg_setseq_32_xsh_rs_16_boundedrand_r:
                     return: c.pcg_setseq_32_xsh_rs_16_boundedrand_r(rng bound)
@@ -1558,8 +1540,8 @@ random:
                 uint32_t: bound
                 return: uint32_t
                 # Arguments:
-                #   rng (struct pcg_state_setseq_32 *)
-                #   bound (uint32_t)
+                #   rng (struct pcg_state_setseq_32 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint32_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_e60e5e0bff393dff
                 pcg_setseq_32_rxs_m_xs_32_boundedrand_r:
                     return: c.pcg_setseq_32_rxs_m_xs_32_boundedrand_r(rng bound)
@@ -1568,8 +1550,8 @@ random:
                 @struct_pcg_state_setseq_32: rng
                 uint32_t: delta
                 # Arguments:
-                #   rng (struct pcg_state_setseq_32 *)
-                #   delta (uint32_t)
+                #   rng (struct pcg_state_setseq_32 *): State of the selected PCG pseudorandom-number generator.
+                #   delta (uint32_t): Number of generator steps by which to advance the PCG state.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f6815fc60ccf204c
                 pcg_setseq_32_advance_r:
                     c.pcg_setseq_32_advance_r(rng delta)
@@ -1580,9 +1562,9 @@ random:
                 uint32_t: initstate
                 uint32_t: initseq
                 # Arguments:
-                #   rng (struct pcg_state_setseq_32 *)
-                #   initstate (uint32_t)
-                #   initseq (uint32_t)
+                #   rng (struct pcg_state_setseq_32 *): State of the selected PCG pseudorandom-number generator.
+                #   initstate (uint32_t): Initial state seed for the PCG generator.
+                #   initseq (uint32_t): Initial sequence selector for the PCG generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f18e28abf138b9db
                 pcg_setseq_32_srandom_r:
                     c.pcg_setseq_32_srandom_r(rng initstate initseq)
@@ -1593,26 +1575,26 @@ random:
                 uint32_t: bound
                 return: uint32_t
                 # Arguments:
-                #   rng (struct pcg_state_setseq_64 *)
-                #   bound (uint32_t)
+                #   rng (struct pcg_state_setseq_64 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint32_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_de7fbee6a5ef8cb0
                 pcg_setseq_64_rxs_m_32_boundedrand_r:
                     return: c.pcg_setseq_64_rxs_m_32_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_64 *)
-                #   bound (uint32_t)
+                #   rng (struct pcg_state_setseq_64 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint32_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f0d444d7d4a762b2
                 pcg_setseq_64_xsh_rr_32_boundedrand_r:
                     return: c.pcg_setseq_64_xsh_rr_32_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_64 *)
-                #   bound (uint32_t)
+                #   rng (struct pcg_state_setseq_64 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint32_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_9ecd49ff11f185a4
                 pcg_setseq_64_xsh_rs_32_boundedrand_r:
                     return: c.pcg_setseq_64_xsh_rs_32_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_64 *)
-                #   bound (uint32_t)
+                #   rng (struct pcg_state_setseq_64 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint32_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_1187d13081d675ec
                 pcg_setseq_64_xsl_rr_32_boundedrand_r:
                     return: c.pcg_setseq_64_xsl_rr_32_boundedrand_r(rng bound)
@@ -1623,14 +1605,14 @@ random:
                 uint64_t: bound
                 return: uint64_t
                 # Arguments:
-                #   rng (struct pcg_state_setseq_64 *)
-                #   bound (uint64_t)
+                #   rng (struct pcg_state_setseq_64 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_7f160badbf351733
                 pcg_setseq_64_rxs_m_xs_64_boundedrand_r:
                     return: c.pcg_setseq_64_rxs_m_xs_64_boundedrand_r(rng bound)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_64 *)
-                #   bound (uint64_t)
+                #   rng (struct pcg_state_setseq_64 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_6522081f0390abed
                 pcg_setseq_64_xsl_rr_rr_64_boundedrand_r:
                     return: c.pcg_setseq_64_xsl_rr_rr_64_boundedrand_r(rng bound)
@@ -1639,8 +1621,8 @@ random:
                 @struct_pcg_state_setseq_64: rng
                 uint64_t: delta
                 # Arguments:
-                #   rng (struct pcg_state_setseq_64 *)
-                #   delta (uint64_t)
+                #   rng (struct pcg_state_setseq_64 *): State of the selected PCG pseudorandom-number generator.
+                #   delta (uint64_t): Number of generator steps by which to advance the PCG state.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_567e0a12ff144f9b
                 pcg_setseq_64_advance_r:
                     c.pcg_setseq_64_advance_r(rng delta)
@@ -1651,9 +1633,9 @@ random:
                 uint64_t: initstate
                 uint64_t: initseq
                 # Arguments:
-                #   rng (struct pcg_state_setseq_64 *)
-                #   initstate (uint64_t)
-                #   initseq (uint64_t)
+                #   rng (struct pcg_state_setseq_64 *): State of the selected PCG pseudorandom-number generator.
+                #   initstate (uint64_t): Initial state seed for the PCG generator.
+                #   initseq (uint64_t): Initial sequence selector for the PCG generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_46c6b8f65765acb1
                 pcg_setseq_64_srandom_r:
                     c.pcg_setseq_64_srandom_r(rng initstate initseq)
@@ -1664,8 +1646,8 @@ random:
                 uint8_t: bound
                 return: uint8_t
                 # Arguments:
-                #   rng (struct pcg_state_setseq_8 *)
-                #   bound (uint8_t)
+                #   rng (struct pcg_state_setseq_8 *): State of the selected PCG pseudorandom-number generator.
+                #   bound (uint8_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_5afe2d7bd8862f41
                 pcg_setseq_8_rxs_m_xs_8_boundedrand_r:
                     return: c.pcg_setseq_8_rxs_m_xs_8_boundedrand_r(rng bound)
@@ -1674,8 +1656,8 @@ random:
                 @struct_pcg_state_setseq_8: rng
                 uint8_t: delta
                 # Arguments:
-                #   rng (struct pcg_state_setseq_8 *)
-                #   delta (uint8_t)
+                #   rng (struct pcg_state_setseq_8 *): State of the selected PCG pseudorandom-number generator.
+                #   delta (uint8_t): Number of generator steps by which to advance the PCG state.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_ba3a420e673fe4d9
                 pcg_setseq_8_advance_r:
                     c.pcg_setseq_8_advance_r(rng delta)
@@ -1686,9 +1668,9 @@ random:
                 uint8_t: initstate
                 uint8_t: initseq
                 # Arguments:
-                #   rng (struct pcg_state_setseq_8 *)
-                #   initstate (uint8_t)
-                #   initseq (uint8_t)
+                #   rng (struct pcg_state_setseq_8 *): State of the selected PCG pseudorandom-number generator.
+                #   initstate (uint8_t): Initial state seed for the PCG generator.
+                #   initseq (uint8_t): Initial sequence selector for the PCG generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_d93c106b0cf1558c
                 pcg_setseq_8_srandom_r:
                     c.pcg_setseq_8_srandom_r(rng initstate initseq)
@@ -1699,8 +1681,8 @@ random:
                 uint: rot
                 return: uint16_t
                 # Arguments:
-                #   value (uint16_t)
-                #   rot (unsigned int)
+                #   value (uint16_t): Unsigned word whose bits are rotated to the right.
+                #   rot (unsigned int): Bit-rotation count used by the PCG output permutation.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_62d6371796764174
                 pcg_rotr_16:
                     return: c.pcg_rotr_16(value rot)
@@ -1711,8 +1693,8 @@ random:
                 uint: rot
                 return: uint32_t
                 # Arguments:
-                #   value (uint32_t)
-                #   rot (unsigned int)
+                #   value (uint32_t): Unsigned word whose bits are rotated to the right.
+                #   rot (unsigned int): Bit-rotation count used by the PCG output permutation.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_4f29a9cd2f2ca546
                 pcg_rotr_32:
                     return: c.pcg_rotr_32(value rot)
@@ -1723,8 +1705,8 @@ random:
                 uint: rot
                 return: uint64_t
                 # Arguments:
-                #   value (uint64_t)
-                #   rot (unsigned int)
+                #   value (uint64_t): Unsigned word whose bits are rotated to the right.
+                #   rot (unsigned int): Bit-rotation count used by the PCG output permutation.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_7249e14e362ba561
                 pcg_rotr_64:
                     return: c.pcg_rotr_64(value rot)
@@ -1735,8 +1717,8 @@ random:
                 uint: rot
                 return: uint8_t
                 # Arguments:
-                #   value (uint8_t)
-                #   rot (unsigned int)
+                #   value (uint8_t): Unsigned word whose bits are rotated to the right.
+                #   rot (unsigned int): Bit-rotation count used by the PCG output permutation.
                 # Rotate helper functions.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_4f1b77aa4f1093d9
                 pcg_rotr_8:
@@ -1773,7 +1755,7 @@ random:
             delta_to_void:
                 pcg128_t: delta
                 # Arguments:
-                #   delta (pcg128_t)
+                #   delta (pcg128_t): Number of generator steps by which to advance the PCG state.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_74bbb2706c65b166
                 pcg64_advance:
                     c.pcg64_advance(delta)
@@ -1782,8 +1764,8 @@ random:
                 pcg128_t: seed
                 pcg128_t: seq
                 # Arguments:
-                #   seed (pcg128_t)
-                #   seq (pcg128_t)
+                #   seed (pcg128_t): Seed used to initialize the pseudorandom-number state.
+                #   seq (pcg128_t): Sequence selector that chooses the PCG random stream independently of the initial state seed.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f92079e77ad6691a
                 pcg64_srandom:
                     c.pcg64_srandom(seed seq)
@@ -1792,12 +1774,12 @@ random:
                 pcg128_t: state
                 return: pcg128_t
                 # Arguments:
-                #   state (pcg128_t)
+                #   state (pcg128_t): PCG state value being transformed by the output or stepping function.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_76431fc0c0fa7b9e
                 pcg_output_rxs_m_xs_128_128:
                     return: c.pcg_output_rxs_m_xs_128_128(state)
                 # Arguments:
-                #   state (pcg128_t)
+                #   state (pcg128_t): PCG state value being transformed by the output or stepping function.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_df650bdff5ac8312
                 pcg_output_xsl_rr_rr_128_128:
                     return: c.pcg_output_xsl_rr_rr_128_128(state)
@@ -1809,10 +1791,10 @@ random:
                 pcg128_t: cur_plus
                 return: pcg128_t
                 # Arguments:
-                #   state (pcg128_t)
-                #   delta (pcg128_t)
-                #   cur_mult (pcg128_t)
-                #   cur_plus (pcg128_t)
+                #   state (pcg128_t): PCG state value being transformed by the output or stepping function.
+                #   delta (pcg128_t): Number of generator steps by which to advance the PCG state.
+                #   cur_mult (pcg128_t): Current multiplier of the generator-state recurrence.
+                #   cur_plus (pcg128_t): Current additive term of the generator-state recurrence.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_6ccb3ebc25abf562
                 pcg_advance_lcg_128:
                     return: c.pcg_advance_lcg_128(state delta cur_mult cur_plus)
@@ -1821,22 +1803,22 @@ random:
                 pcg128_t: state
                 return: uint64_t
                 # Arguments:
-                #   state (pcg128_t)
+                #   state (pcg128_t): PCG state value being transformed by the output or stepping function.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_18c52caf12dae04a
                 pcg_output_rxs_m_128_64:
                     return: c.pcg_output_rxs_m_128_64(state)
                 # Arguments:
-                #   state (pcg128_t)
+                #   state (pcg128_t): PCG state value being transformed by the output or stepping function.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_626247e930ffe1e3
                 pcg_output_xsh_rr_128_64:
                     return: c.pcg_output_xsh_rr_128_64(state)
                 # Arguments:
-                #   state (pcg128_t)
+                #   state (pcg128_t): PCG state value being transformed by the output or stepping function.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_939e7300341cad1b
                 pcg_output_xsh_rs_128_64:
                     return: c.pcg_output_xsh_rs_128_64(state)
                 # Arguments:
-                #   state (pcg128_t)
+                #   state (pcg128_t): PCG state value being transformed by the output or stepping function.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_e2eb4f9fe839ea5a
                 pcg_output_xsl_rr_128_64:
                     return: c.pcg_output_xsl_rr_128_64(state)
@@ -1846,22 +1828,22 @@ random:
                 @struct_pcg_state_128: rng
                 return: pcg128_t
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_9e567e940e19edf3
                 pcg_oneseq_128_rxs_m_xs_128_random_r:
                     return: c.pcg_oneseq_128_rxs_m_xs_128_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_de869eca00a8218c
                 pcg_oneseq_128_xsl_rr_rr_128_random_r:
                     return: c.pcg_oneseq_128_xsl_rr_rr_128_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_687725c376c067dd
                 pcg_unique_128_rxs_m_xs_128_random_r:
                     return: c.pcg_unique_128_rxs_m_xs_128_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_41b45c27e0f3708b
                 pcg_unique_128_xsl_rr_rr_128_random_r:
                     return: c.pcg_unique_128_xsl_rr_rr_128_random_r(rng)
@@ -1870,62 +1852,62 @@ random:
                 @struct_pcg_state_128: rng
                 return: uint64_t
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_77d9402eeed530c2
                 pcg_mcg_128_rxs_m_64_random_r:
                     return: c.pcg_mcg_128_rxs_m_64_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_0aa19787a855ab51
                 pcg_mcg_128_xsh_rr_64_random_r:
                     return: c.pcg_mcg_128_xsh_rr_64_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_2d7001d0e0bceea0
                 pcg_mcg_128_xsh_rs_64_random_r:
                     return: c.pcg_mcg_128_xsh_rs_64_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_0898f8b101e7f21f
                 pcg_mcg_128_xsl_rr_64_random_r:
                     return: c.pcg_mcg_128_xsl_rr_64_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f2900f5154f6f48d
                 pcg_oneseq_128_rxs_m_64_random_r:
                     return: c.pcg_oneseq_128_rxs_m_64_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_b6bec9dc7cf062b1
                 pcg_oneseq_128_xsh_rr_64_random_r:
                     return: c.pcg_oneseq_128_xsh_rr_64_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_2fb1a8894ec065ae
                 pcg_oneseq_128_xsh_rs_64_random_r:
                     return: c.pcg_oneseq_128_xsh_rs_64_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_fde3e0f255b24e15
                 pcg_oneseq_128_xsl_rr_64_random_r:
                     return: c.pcg_oneseq_128_xsl_rr_64_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_ace26f722be6be78
                 pcg_unique_128_rxs_m_64_random_r:
                     return: c.pcg_unique_128_rxs_m_64_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_a2a3164ab737df18
                 pcg_unique_128_xsh_rr_64_random_r:
                     return: c.pcg_unique_128_xsh_rr_64_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_343d22021f071ed6
                 pcg_unique_128_xsh_rs_64_random_r:
                     return: c.pcg_unique_128_xsh_rs_64_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_21f5ebf28e82bc49
                 pcg_unique_128_xsl_rr_64_random_r:
                     return: c.pcg_unique_128_xsl_rr_64_random_r(rng)
@@ -1933,17 +1915,17 @@ random:
             rng_to_void:
                 @struct_pcg_state_128: rng
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_2ea24c83e6ecc7c5
                 pcg_mcg_128_step_r:
                     c.pcg_mcg_128_step_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_271d42e3b592bafb
                 pcg_oneseq_128_step_r:
                     c.pcg_oneseq_128_step_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_128 *)
+                #   rng (struct pcg_state_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_c2fffa71ec2e9b86
                 pcg_unique_128_step_r:
                     c.pcg_unique_128_step_r(rng)
@@ -1953,12 +1935,12 @@ random:
                 @struct_pcg_state_16: rng
                 return: uint16_t
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_69c1e0ffad3a33d4
                 pcg_oneseq_16_rxs_m_xs_16_random_r:
                     return: c.pcg_oneseq_16_rxs_m_xs_16_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_7fd1b4c759f962f3
                 pcg_unique_16_rxs_m_xs_16_random_r:
                     return: c.pcg_unique_16_rxs_m_xs_16_random_r(rng)
@@ -1967,50 +1949,50 @@ random:
                 @struct_pcg_state_16: rng
                 return: uint8_t
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_4a0d30f716c037cc
                 pcg_mcg_16_rxs_m_8_random_r:
                     return: c.pcg_mcg_16_rxs_m_8_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_abea6e4544cb03d8
                 pcg_mcg_16_xsh_rr_8_random_r:
                     return: c.pcg_mcg_16_xsh_rr_8_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_533d0776b7e6f1a2
                 pcg_mcg_16_xsh_rs_8_random_r:
                     return: c.pcg_mcg_16_xsh_rs_8_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
                 # Generation functions for RXS M
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_501cd816b56f49a3
                 pcg_oneseq_16_rxs_m_8_random_r:
                     return: c.pcg_oneseq_16_rxs_m_8_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
                 # Generation functions for XSH RR
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_2c3feb7e0607a66a
                 pcg_oneseq_16_xsh_rr_8_random_r:
                     return: c.pcg_oneseq_16_xsh_rr_8_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
                 # Generation functions for XSH RS
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_fd3bdc617da22ae2
                 pcg_oneseq_16_xsh_rs_8_random_r:
                     return: c.pcg_oneseq_16_xsh_rs_8_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_0fb0e028e13e6874
                 pcg_unique_16_rxs_m_8_random_r:
                     return: c.pcg_unique_16_rxs_m_8_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_41925012425037b2
                 pcg_unique_16_xsh_rr_8_random_r:
                     return: c.pcg_unique_16_xsh_rr_8_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_b253331a369dae01
                 pcg_unique_16_xsh_rs_8_random_r:
                     return: c.pcg_unique_16_xsh_rs_8_random_r(rng)
@@ -2018,17 +2000,17 @@ random:
             rng_to_void:
                 @struct_pcg_state_16: rng
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_cf7c92c6cc9c9138
                 pcg_mcg_16_step_r:
                     c.pcg_mcg_16_step_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_0560a6c6972facd6
                 pcg_oneseq_16_step_r:
                     c.pcg_oneseq_16_step_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_16 *)
+                #   rng (struct pcg_state_16 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_6a256a82f3f2c9d2
                 pcg_unique_16_step_r:
                     c.pcg_unique_16_step_r(rng)
@@ -2038,47 +2020,47 @@ random:
                 @struct_pcg_state_32: rng
                 return: uint16_t
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_0ca0c5a6a34aeb81
                 pcg_mcg_32_rxs_m_16_random_r:
                     return: c.pcg_mcg_32_rxs_m_16_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_277c72e356ecdca0
                 pcg_mcg_32_xsh_rr_16_random_r:
                     return: c.pcg_mcg_32_xsh_rr_16_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_8e0a5d2e735bb2ae
                 pcg_mcg_32_xsh_rs_16_random_r:
                     return: c.pcg_mcg_32_xsh_rs_16_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_bde30eabd2d27980
                 pcg_oneseq_32_rxs_m_16_random_r:
                     return: c.pcg_oneseq_32_rxs_m_16_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_ecbe551e0259cbd6
                 pcg_oneseq_32_xsh_rr_16_random_r:
                     return: c.pcg_oneseq_32_xsh_rr_16_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_764b87aac1d83311
                 pcg_oneseq_32_xsh_rs_16_random_r:
                     return: c.pcg_oneseq_32_xsh_rs_16_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_5ffe36aabe0f37a9
                 pcg_unique_32_rxs_m_16_random_r:
                     return: c.pcg_unique_32_rxs_m_16_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_c754f0c1421617b6
                 pcg_unique_32_xsh_rr_16_random_r:
                     return: c.pcg_unique_32_xsh_rr_16_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_0003c362653ff32c
                 pcg_unique_32_xsh_rs_16_random_r:
                     return: c.pcg_unique_32_xsh_rs_16_random_r(rng)
@@ -2087,12 +2069,12 @@ random:
                 @struct_pcg_state_32: rng
                 return: uint32_t
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_71be1db371407af7
                 pcg_oneseq_32_rxs_m_xs_32_random_r:
                     return: c.pcg_oneseq_32_rxs_m_xs_32_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_200e15fa28cc0978
                 pcg_unique_32_rxs_m_xs_32_random_r:
                     return: c.pcg_unique_32_rxs_m_xs_32_random_r(rng)
@@ -2100,17 +2082,17 @@ random:
             rng_to_void:
                 @struct_pcg_state_32: rng
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_d590edc412813fd1
                 pcg_mcg_32_step_r:
                     c.pcg_mcg_32_step_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_40441bda36c931a8
                 pcg_oneseq_32_step_r:
                     c.pcg_oneseq_32_step_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_32 *)
+                #   rng (struct pcg_state_32 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f3043c8df4332114
                 pcg_unique_32_step_r:
                     c.pcg_unique_32_step_r(rng)
@@ -2120,63 +2102,63 @@ random:
                 @struct_pcg_state_64: rng
                 return: uint32_t
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_4eabf1e7d5578f80
                 pcg_mcg_64_rxs_m_32_random_r:
                     return: c.pcg_mcg_64_rxs_m_32_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_0af115dece32ab23
                 pcg_mcg_64_xsh_rr_32_random_r:
                     return: c.pcg_mcg_64_xsh_rr_32_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_c16a08d7e41b3471
                 pcg_mcg_64_xsh_rs_32_random_r:
                     return: c.pcg_mcg_64_xsh_rs_32_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_2848bb94cae716e0
                 pcg_mcg_64_xsl_rr_32_random_r:
                     return: c.pcg_mcg_64_xsl_rr_32_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_9847527ac1a0e84e
                 pcg_oneseq_64_rxs_m_32_random_r:
                     return: c.pcg_oneseq_64_rxs_m_32_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_a77e639a6f13317a
                 pcg_oneseq_64_xsh_rr_32_random_r:
                     return: c.pcg_oneseq_64_xsh_rr_32_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_0da45422c6fc092c
                 pcg_oneseq_64_xsh_rs_32_random_r:
                     return: c.pcg_oneseq_64_xsh_rs_32_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
                 # Generation functions for XSL RR (only defined for "large" types)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_0f87796dc209ed7c
                 pcg_oneseq_64_xsl_rr_32_random_r:
                     return: c.pcg_oneseq_64_xsl_rr_32_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_a0e836d96266bb17
                 pcg_unique_64_rxs_m_32_random_r:
                     return: c.pcg_unique_64_rxs_m_32_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f6085746025dfd64
                 pcg_unique_64_xsh_rr_32_random_r:
                     return: c.pcg_unique_64_xsh_rr_32_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_dfb0c29775d6ec81
                 pcg_unique_64_xsh_rs_32_random_r:
                     return: c.pcg_unique_64_xsh_rs_32_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_492c61ae407faf76
                 pcg_unique_64_xsl_rr_32_random_r:
                     return: c.pcg_unique_64_xsl_rr_32_random_r(rng)
@@ -2185,23 +2167,23 @@ random:
                 @struct_pcg_state_64: rng
                 return: uint64_t
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_ea996d9a1817be5d
                 pcg_oneseq_64_rxs_m_xs_64_random_r:
                     return: c.pcg_oneseq_64_rxs_m_xs_64_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
                 # Generation functions for XSL RR RR (only defined for "large" types)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_77a2737c374e2d80
                 pcg_oneseq_64_xsl_rr_rr_64_random_r:
                     return: c.pcg_oneseq_64_xsl_rr_rr_64_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_2ed62443c2af5792
                 pcg_unique_64_rxs_m_xs_64_random_r:
                     return: c.pcg_unique_64_rxs_m_xs_64_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_3e9c4cccb29354b5
                 pcg_unique_64_xsl_rr_rr_64_random_r:
                     return: c.pcg_unique_64_xsl_rr_rr_64_random_r(rng)
@@ -2209,17 +2191,17 @@ random:
             rng_to_void:
                 @struct_pcg_state_64: rng
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_af098140c81eb9d2
                 pcg_mcg_64_step_r:
                     c.pcg_mcg_64_step_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_9aab5cfec310b5c3
                 pcg_oneseq_64_step_r:
                     c.pcg_oneseq_64_step_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_64 *)
+                #   rng (struct pcg_state_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_231b7725c74f1aaf
                 pcg_unique_64_step_r:
                     c.pcg_unique_64_step_r(rng)
@@ -2229,7 +2211,7 @@ random:
                 @struct_pcg_state_8: rng
                 return: uint8_t
                 # Arguments:
-                #   rng (struct pcg_state_8 *)
+                #   rng (struct pcg_state_8 *): State of the selected PCG pseudorandom-number generator.
                 # Generation functions for RXS M XS (no MCG versions because they don't make sense when you want to use the entire
                 # state)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_b2c1e9fde94e9d79
@@ -2239,19 +2221,19 @@ random:
             rng_to_void:
                 @struct_pcg_state_8: rng
                 # Arguments:
-                #   rng (struct pcg_state_8 *)
+                #   rng (struct pcg_state_8 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f45dd730f271d06a
                 pcg_mcg_8_step_r:
                     c.pcg_mcg_8_step_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_8 *)
+                #   rng (struct pcg_state_8 *): State of the selected PCG pseudorandom-number generator.
                 # Functions to advance the underlying LCG, one version for each size and each style. These functions are
                 # considered semi-private. There is rarely a good reason to call them directly.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_6f62801bec8a7cc0
                 pcg_oneseq_8_step_r:
                     c.pcg_oneseq_8_step_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_8 *)
+                #   rng (struct pcg_state_8 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_582a1125e29160ce
                 pcg_unique_8_step_r:
                     c.pcg_unique_8_step_r(rng)
@@ -2261,12 +2243,12 @@ random:
                 @struct_pcg_state_setseq_128: rng
                 return: pcg128_t
                 # Arguments:
-                #   rng (struct pcg_state_setseq_128 *)
+                #   rng (struct pcg_state_setseq_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_d6593826ea017c60
                 pcg_setseq_128_rxs_m_xs_128_random_r:
                     return: c.pcg_setseq_128_rxs_m_xs_128_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_128 *)
+                #   rng (struct pcg_state_setseq_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_1ce9daa6b8d090b5
                 pcg_setseq_128_xsl_rr_rr_128_random_r:
                     return: c.pcg_setseq_128_xsl_rr_rr_128_random_r(rng)
@@ -2275,22 +2257,22 @@ random:
                 @struct_pcg_state_setseq_128: rng
                 return: uint64_t
                 # Arguments:
-                #   rng (struct pcg_state_setseq_128 *)
+                #   rng (struct pcg_state_setseq_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_1e3ad047327b06f9
                 pcg_setseq_128_rxs_m_64_random_r:
                     return: c.pcg_setseq_128_rxs_m_64_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_128 *)
+                #   rng (struct pcg_state_setseq_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_d9da785e03a8d3d0
                 pcg_setseq_128_xsh_rr_64_random_r:
                     return: c.pcg_setseq_128_xsh_rr_64_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_128 *)
+                #   rng (struct pcg_state_setseq_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_7bb626169480575f
                 pcg_setseq_128_xsh_rs_64_random_r:
                     return: c.pcg_setseq_128_xsh_rs_64_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_128 *)
+                #   rng (struct pcg_state_setseq_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_c7a03c1ec5b081a6
                 pcg_setseq_128_xsl_rr_64_random_r:
                     return: c.pcg_setseq_128_xsl_rr_64_random_r(rng)
@@ -2298,7 +2280,7 @@ random:
             rng_to_void:
                 @struct_pcg_state_setseq_128: rng
                 # Arguments:
-                #   rng (struct pcg_state_setseq_128 *)
+                #   rng (struct pcg_state_setseq_128 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_386edb8b2808683a
                 pcg_setseq_128_step_r:
                     c.pcg_setseq_128_step_r(rng)
@@ -2308,7 +2290,7 @@ random:
                 @struct_pcg_state_setseq_16: rng
                 return: uint16_t
                 # Arguments:
-                #   rng (struct pcg_state_setseq_16 *)
+                #   rng (struct pcg_state_setseq_16 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_9917aa21848abd92
                 pcg_setseq_16_rxs_m_xs_16_random_r:
                     return: c.pcg_setseq_16_rxs_m_xs_16_random_r(rng)
@@ -2317,17 +2299,17 @@ random:
                 @struct_pcg_state_setseq_16: rng
                 return: uint8_t
                 # Arguments:
-                #   rng (struct pcg_state_setseq_16 *)
+                #   rng (struct pcg_state_setseq_16 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_db8d67e833c630e5
                 pcg_setseq_16_rxs_m_8_random_r:
                     return: c.pcg_setseq_16_rxs_m_8_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_16 *)
+                #   rng (struct pcg_state_setseq_16 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_36c6e3955e48cd84
                 pcg_setseq_16_xsh_rr_8_random_r:
                     return: c.pcg_setseq_16_xsh_rr_8_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_16 *)
+                #   rng (struct pcg_state_setseq_16 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_828aa695ecd56059
                 pcg_setseq_16_xsh_rs_8_random_r:
                     return: c.pcg_setseq_16_xsh_rs_8_random_r(rng)
@@ -2335,7 +2317,7 @@ random:
             rng_to_void:
                 @struct_pcg_state_setseq_16: rng
                 # Arguments:
-                #   rng (struct pcg_state_setseq_16 *)
+                #   rng (struct pcg_state_setseq_16 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_2dbdcb9375b0cf96
                 pcg_setseq_16_step_r:
                     c.pcg_setseq_16_step_r(rng)
@@ -2345,17 +2327,17 @@ random:
                 @struct_pcg_state_setseq_32: rng
                 return: uint16_t
                 # Arguments:
-                #   rng (struct pcg_state_setseq_32 *)
+                #   rng (struct pcg_state_setseq_32 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_1aae5abebec41f39
                 pcg_setseq_32_rxs_m_16_random_r:
                     return: c.pcg_setseq_32_rxs_m_16_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_32 *)
+                #   rng (struct pcg_state_setseq_32 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_be263e99412a18e7
                 pcg_setseq_32_xsh_rr_16_random_r:
                     return: c.pcg_setseq_32_xsh_rr_16_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_32 *)
+                #   rng (struct pcg_state_setseq_32 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_9758ef78d9119c61
                 pcg_setseq_32_xsh_rs_16_random_r:
                     return: c.pcg_setseq_32_xsh_rs_16_random_r(rng)
@@ -2364,7 +2346,7 @@ random:
                 @struct_pcg_state_setseq_32: rng
                 return: uint32_t
                 # Arguments:
-                #   rng (struct pcg_state_setseq_32 *)
+                #   rng (struct pcg_state_setseq_32 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f8b5b23420d6496a
                 pcg_setseq_32_rxs_m_xs_32_random_r:
                     return: c.pcg_setseq_32_rxs_m_xs_32_random_r(rng)
@@ -2372,7 +2354,7 @@ random:
             rng_to_void:
                 @struct_pcg_state_setseq_32: rng
                 # Arguments:
-                #   rng (struct pcg_state_setseq_32 *)
+                #   rng (struct pcg_state_setseq_32 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_3c8105777190659a
                 pcg_setseq_32_step_r:
                     c.pcg_setseq_32_step_r(rng)
@@ -2382,22 +2364,22 @@ random:
                 @struct_pcg_state_setseq_64: rng
                 return: uint32_t
                 # Arguments:
-                #   rng (struct pcg_state_setseq_64 *)
+                #   rng (struct pcg_state_setseq_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_1e892625cefd4c06
                 pcg_setseq_64_rxs_m_32_random_r:
                     return: c.pcg_setseq_64_rxs_m_32_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_64 *)
+                #   rng (struct pcg_state_setseq_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_7f3ece29f5af3379
                 pcg_setseq_64_xsh_rr_32_random_r:
                     return: c.pcg_setseq_64_xsh_rr_32_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_64 *)
+                #   rng (struct pcg_state_setseq_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_42ab6e6f1c355ff0
                 pcg_setseq_64_xsh_rs_32_random_r:
                     return: c.pcg_setseq_64_xsh_rs_32_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_64 *)
+                #   rng (struct pcg_state_setseq_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_29ca632a6853e939
                 pcg_setseq_64_xsl_rr_32_random_r:
                     return: c.pcg_setseq_64_xsl_rr_32_random_r(rng)
@@ -2406,12 +2388,12 @@ random:
                 @struct_pcg_state_setseq_64: rng
                 return: uint64_t
                 # Arguments:
-                #   rng (struct pcg_state_setseq_64 *)
+                #   rng (struct pcg_state_setseq_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_0f124a7d240347c6
                 pcg_setseq_64_rxs_m_xs_64_random_r:
                     return: c.pcg_setseq_64_rxs_m_xs_64_random_r(rng)
                 # Arguments:
-                #   rng (struct pcg_state_setseq_64 *)
+                #   rng (struct pcg_state_setseq_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_598626ceda32126a
                 pcg_setseq_64_xsl_rr_rr_64_random_r:
                     return: c.pcg_setseq_64_xsl_rr_rr_64_random_r(rng)
@@ -2419,7 +2401,7 @@ random:
             rng_to_void:
                 @struct_pcg_state_setseq_64: rng
                 # Arguments:
-                #   rng (struct pcg_state_setseq_64 *)
+                #   rng (struct pcg_state_setseq_64 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_e232ab3a1ce16dd6
                 pcg_setseq_64_step_r:
                     c.pcg_setseq_64_step_r(rng)
@@ -2429,7 +2411,7 @@ random:
                 @struct_pcg_state_setseq_8: rng
                 return: uint8_t
                 # Arguments:
-                #   rng (struct pcg_state_setseq_8 *)
+                #   rng (struct pcg_state_setseq_8 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_8e1987c97a9fcb15
                 pcg_setseq_8_rxs_m_xs_8_random_r:
                     return: c.pcg_setseq_8_rxs_m_xs_8_random_r(rng)
@@ -2437,7 +2419,7 @@ random:
             rng_to_void:
                 @struct_pcg_state_setseq_8: rng
                 # Arguments:
-                #   rng (struct pcg_state_setseq_8 *)
+                #   rng (struct pcg_state_setseq_8 *): State of the selected PCG pseudorandom-number generator.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_ef957a575cb0001c
                 pcg_setseq_8_step_r:
                     c.pcg_setseq_8_step_r(rng)
@@ -2547,7 +2529,7 @@ random:
                 uint16_t: state
                 return: uint16_t
                 # Arguments:
-                #   state (uint16_t)
+                #   state (uint16_t): PCG state value being transformed by the output or stepping function.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_9ededd30c47967fe
                 pcg_output_rxs_m_xs_16_16:
                     return: c.pcg_output_rxs_m_xs_16_16(state)
@@ -2559,10 +2541,10 @@ random:
                 uint16_t: cur_plus
                 return: uint16_t
                 # Arguments:
-                #   state (uint16_t)
-                #   delta (uint16_t)
-                #   cur_mult (uint16_t)
-                #   cur_plus (uint16_t)
+                #   state (uint16_t): PCG state value being transformed by the output or stepping function.
+                #   delta (uint16_t): Number of generator steps by which to advance the PCG state.
+                #   cur_mult (uint16_t): Current multiplier of the generator-state recurrence.
+                #   cur_plus (uint16_t): Current additive term of the generator-state recurrence.
                 # Multi-step advance functions (jump-ahead, jump-back)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_952fea5211ca5731
                 pcg_advance_lcg_16:
@@ -2572,19 +2554,19 @@ random:
                 uint16_t: state
                 return: uint8_t
                 # Arguments:
-                #   state (uint16_t)
+                #   state (uint16_t): PCG state value being transformed by the output or stepping function.
                 # RXS M
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_91cf6ca547688e22
                 pcg_output_rxs_m_16_8:
                     return: c.pcg_output_rxs_m_16_8(state)
                 # Arguments:
-                #   state (uint16_t)
+                #   state (uint16_t): PCG state value being transformed by the output or stepping function.
                 # XSH RR
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_8b03f2d50c489aff
                 pcg_output_xsh_rr_16_8:
                     return: c.pcg_output_xsh_rr_16_8(state)
                 # Arguments:
-                #   state (uint16_t)
+                #   state (uint16_t): PCG state value being transformed by the output or stepping function.
                 # XSH RS
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_da6e315c62fef63b
                 pcg_output_xsh_rs_16_8:
@@ -2595,7 +2577,7 @@ random:
                 uint32_t: bound
                 return: uint32_t
                 # Arguments:
-                #   bound (uint32_t)
+                #   bound (uint32_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_e504df620dea81e7
                 pcg32_boundedrand:
                     return: c.pcg32_boundedrand(bound)
@@ -2604,7 +2586,7 @@ random:
                 uint32_t: state
                 return: uint32_t
                 # Arguments:
-                #   state (uint32_t)
+                #   state (uint32_t): PCG state value being transformed by the output or stepping function.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_29228789d5154372
                 pcg_output_rxs_m_xs_32_32:
                     return: c.pcg_output_rxs_m_xs_32_32(state)
@@ -2616,10 +2598,10 @@ random:
                 uint32_t: cur_plus
                 return: uint32_t
                 # Arguments:
-                #   state (uint32_t)
-                #   delta (uint32_t)
-                #   cur_mult (uint32_t)
-                #   cur_plus (uint32_t)
+                #   state (uint32_t): PCG state value being transformed by the output or stepping function.
+                #   delta (uint32_t): Number of generator steps by which to advance the PCG state.
+                #   cur_mult (uint32_t): Current multiplier of the generator-state recurrence.
+                #   cur_plus (uint32_t): Current additive term of the generator-state recurrence.
                 # Multi-step advance functions (jump-ahead, jump-back)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_e000c6683127fa83
                 pcg_advance_lcg_32:
@@ -2629,17 +2611,17 @@ random:
                 uint32_t: state
                 return: uint16_t
                 # Arguments:
-                #   state (uint32_t)
+                #   state (uint32_t): PCG state value being transformed by the output or stepping function.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_7100709028e7f878
                 pcg_output_rxs_m_32_16:
                     return: c.pcg_output_rxs_m_32_16(state)
                 # Arguments:
-                #   state (uint32_t)
+                #   state (uint32_t): PCG state value being transformed by the output or stepping function.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_3db0da1708211245
                 pcg_output_xsh_rr_32_16:
                     return: c.pcg_output_xsh_rr_32_16(state)
                 # Arguments:
-                #   state (uint32_t)
+                #   state (uint32_t): PCG state value being transformed by the output or stepping function.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_defddfcd18dc2c4f
                 pcg_output_xsh_rs_32_16:
                     return: c.pcg_output_xsh_rs_32_16(state)
@@ -2649,7 +2631,7 @@ random:
                 uint64_t: bound
                 return: uint64_t
                 # Arguments:
-                #   bound (uint64_t)
+                #   bound (uint64_t): Upper bound for the bounded pseudorandom result.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_ee018d3b2a88ffb2
                 pcg64_boundedrand:
                     return: c.pcg64_boundedrand(bound)
@@ -2657,7 +2639,7 @@ random:
             delta_to_void:
                 uint64_t: delta
                 # Arguments:
-                #   delta (uint64_t)
+                #   delta (uint64_t): Number of generator steps by which to advance the PCG state.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_a81c2d614052124c
                 pcg32_advance:
                     c.pcg32_advance(delta)
@@ -2666,8 +2648,8 @@ random:
                 uint64_t: seed
                 uint64_t: seq
                 # Arguments:
-                #   seed (uint64_t)
-                #   seq (uint64_t)
+                #   seed (uint64_t): Seed used to initialize the pseudorandom-number state.
+                #   seq (uint64_t): Sequence selector that chooses the PCG random stream independently of the initial state seed.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_5971cc980d84298c
                 pcg32_srandom:
                     c.pcg32_srandom(seed seq)
@@ -2676,12 +2658,12 @@ random:
                 uint64_t: state
                 return: uint64_t
                 # Arguments:
-                #   state (uint64_t)
+                #   state (uint64_t): PCG state value being transformed by the output or stepping function.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_f3bd9cf6d602ee7f
                 pcg_output_rxs_m_xs_64_64:
                     return: c.pcg_output_rxs_m_xs_64_64(state)
                 # Arguments:
-                #   state (uint64_t)
+                #   state (uint64_t): PCG state value being transformed by the output or stepping function.
                 # XSL RR RR (only defined for >= 64 bits)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_26d668aa85cf7482
                 pcg_output_xsl_rr_rr_64_64:
@@ -2694,10 +2676,10 @@ random:
                 uint64_t: cur_plus
                 return: uint64_t
                 # Arguments:
-                #   state (uint64_t)
-                #   delta (uint64_t)
-                #   cur_mult (uint64_t)
-                #   cur_plus (uint64_t)
+                #   state (uint64_t): PCG state value being transformed by the output or stepping function.
+                #   delta (uint64_t): Number of generator steps by which to advance the PCG state.
+                #   cur_mult (uint64_t): Current multiplier of the generator-state recurrence.
+                #   cur_plus (uint64_t): Current additive term of the generator-state recurrence.
                 # Multi-step advance functions (jump-ahead, jump-back)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_ca9649cb98eec0d8
                 pcg_advance_lcg_64:
@@ -2707,22 +2689,22 @@ random:
                 uint64_t: state
                 return: uint32_t
                 # Arguments:
-                #   state (uint64_t)
+                #   state (uint64_t): PCG state value being transformed by the output or stepping function.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_c37a96102b2e7d45
                 pcg_output_rxs_m_64_32:
                     return: c.pcg_output_rxs_m_64_32(state)
                 # Arguments:
-                #   state (uint64_t)
+                #   state (uint64_t): PCG state value being transformed by the output or stepping function.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_08b3bd63c21be8b8
                 pcg_output_xsh_rr_64_32:
                     return: c.pcg_output_xsh_rr_64_32(state)
                 # Arguments:
-                #   state (uint64_t)
+                #   state (uint64_t): PCG state value being transformed by the output or stepping function.
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_db76e632941d62d6
                 pcg_output_xsh_rs_64_32:
                     return: c.pcg_output_xsh_rs_64_32(state)
                 # Arguments:
-                #   state (uint64_t)
+                #   state (uint64_t): PCG state value being transformed by the output or stepping function.
                 # XSL RR (only defined for >= 64 bits)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_465cc051c3a7faf9
                 pcg_output_xsl_rr_64_32:
@@ -2733,7 +2715,7 @@ random:
                 uint8_t: state
                 return: uint8_t
                 # Arguments:
-                #   state (uint8_t)
+                #   state (uint8_t): PCG state value being transformed by the output or stepping function.
                 # RXS M XS
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_cbf4b3b1f4a1a21c
                 pcg_output_rxs_m_xs_8_8:
@@ -2746,10 +2728,10 @@ random:
                 uint8_t: cur_plus
                 return: uint8_t
                 # Arguments:
-                #   state (uint8_t)
-                #   delta (uint8_t)
-                #   cur_mult (uint8_t)
-                #   cur_plus (uint8_t)
+                #   state (uint8_t): PCG state value being transformed by the output or stepping function.
+                #   delta (uint8_t): Number of generator steps by which to advance the PCG state.
+                #   cur_mult (uint8_t): Current multiplier of the generator-state recurrence.
+                #   cur_plus (uint8_t): Current additive term of the generator-state recurrence.
                 # Multi-step advance functions (jump-ahead, jump-back)
                 # Usage and sources: help/numeric_extra_pcg_c.md#method-capi_99c5fdabb60cd9ad
                 pcg_advance_lcg_8:
@@ -3261,9 +3243,9 @@ random:
                 int: skip
                 return: @double
                 # Arguments:
-                #   m (int)
-                #   n (int)
-                #   skip (int)
+                #   m (int): Number of coordinates per generated Sobol point.
+                #   n (int): Number of Sobol points to generate.
+                #   skip (int): Number of initial Sobol points to skip before generating the batch.
                 # Usage and sources: help/base_sobol.md#method-capi_a3d3f56dd0689856
                 lmx_sobol_i8_sobol_generate:
                     return: c.lmx_sobol_i8_sobol_generate(m n skip)
@@ -3274,9 +3256,9 @@ random:
                 int: skip
                 return: @float
                 # Arguments:
-                #   m (int)
-                #   n (int)
-                #   skip (int)
+                #   m (int): Number of coordinates per generated Sobol point.
+                #   n (int): Number of Sobol points to generate.
+                #   skip (int): Number of initial Sobol points to skip before generating the batch.
                 # Usage and sources: help/base_sobol.md#method-capi_eaecd999e5c8238f
                 lmx_sobol_i4_sobol_generate:
                     return: c.lmx_sobol_i4_sobol_generate(m n skip)
@@ -3302,14 +3284,14 @@ random:
                 longlong: i2
                 return: longlong
                 # Arguments:
-                #   i1 (long long int)
-                #   i2 (long long int)
+                #   i1 (long long int): One of the two integers compared to select the maximum or minimum.
+                #   i2 (long long int): One of the two integers compared to select the maximum or minimum.
                 # Usage and sources: help/base_sobol.md#method-capi_5d89d35b53330372
                 lmx_sobol_i8_max:
                     return: c.lmx_sobol_i8_max(i1 i2)
                 # Arguments:
-                #   i1 (long long int)
-                #   i2 (long long int)
+                #   i1 (long long int): One of the two integers compared to select the maximum or minimum.
+                #   i2 (long long int): One of the two integers compared to select the maximum or minimum.
                 # Usage and sources: help/base_sobol.md#method-capi_c7432dabe4d0b62b
                 lmx_sobol_i8_min:
                     return: c.lmx_sobol_i8_min(i1 i2)
@@ -3318,22 +3300,22 @@ random:
                 longlong: n
                 return: int
                 # Arguments:
-                #   n (long long int)
+                #   n (long long int): Integer whose highest set bit or lowest clear bit is located.
                 # Usage and sources: help/base_sobol.md#method-capi_4bf5803722066863
                 lmx_sobol_i8_bit_hi1:
                     return: c.lmx_sobol_i8_bit_hi1(n)
                 # Arguments:
-                #   n (long long int)
+                #   n (long long int): Integer whose highest set bit or lowest clear bit is located.
                 # Usage and sources: help/base_sobol.md#method-capi_6aec9f78144493d4
                 lmx_sobol_i8_bit_lo0:
                     return: c.lmx_sobol_i8_bit_lo0(n)
         ---
         mixed_const_char_ptr_int_int_double_array_parameter:
             output_filename_m_n_table_to_void:
-                const_char_ptr: output_filename
+                const: @char: output_filename
                 int: m
                 int: n
-                double_array_parameter: table
+                @[]double: table
                 # Arguments:
                 #   output_filename (const char *): [in] the output filename.
                 #   m (int): [in] the spatial dimension.
@@ -3341,7 +3323,7 @@ random:
                 #   table (double [ ]): [in] the table data.
                 # Usage and sources: help/base_sobol.md#method-capi_31fbb99a05d7ccf8
                 lmx_sobol_r8mat_write:
-                    c.lmx_sobol_r8mat_write(output_filename m n table)
+                    c.lmx_sobol_r8mat_write(output_filename, m, n, sys\storage(table))
         ---
         mixed_int_int_ref_int:
             b_c_seed:
@@ -3361,27 +3343,29 @@ random:
             dim_num_seed_quasi_to_void:
                 int: dim_num
                 @int: seed
-                float_array_parameter: quasi
+                @[]float: quasi
                 # Arguments:
-                #   dim_num (int)
-                #   seed (int *)
-                #   quasi (float [ ])
+                #   dim_num (int): Dimension of each point in the Sobol low-discrepancy sequence.
+                #   seed (int *): Sequence index of the requested Sobol point, updated for the next call; this is not a random-
+                #   generator seed.
+                #   quasi (float [ ]): Output coordinates of the Sobol point, with dim_num components.
                 # Usage and sources: help/base_sobol.md#method-capi_21a3a5887bf50a42
                 lmx_sobol_i4_sobol:
-                    c.lmx_sobol_i4_sobol(dim_num seed quasi)
+                    c.lmx_sobol_i4_sobol(dim_num, seed, sys\storage(quasi))
         ---
         mixed_int_ref_longlong_double_array_parameter:
             dim_num_seed_quasi_to_void:
                 int: dim_num
                 @longlong: seed
-                double_array_parameter: quasi
+                @[]double: quasi
                 # Arguments:
-                #   dim_num (int)
-                #   seed (long long int *)
-                #   quasi (double [ ])
+                #   dim_num (int): Dimension of each point in the Sobol low-discrepancy sequence.
+                #   seed (long long int *): Sequence index of the requested Sobol point, updated for the next call; this is not a
+                #   random-generator seed.
+                #   quasi (double [ ]): Output coordinates of the Sobol point, with dim_num components.
                 # Usage and sources: help/base_sobol.md#method-capi_ecc1af41f18c7ad4
                 lmx_sobol_i8_sobol:
-                    c.lmx_sobol_i8_sobol(dim_num seed quasi)
+                    c.lmx_sobol_i8_sobol(dim_num, seed, sys\storage(quasi))
         ---
         mixed_longlong_longlong_ref_int:
             b_c_seed:
@@ -3390,8 +3374,10 @@ random:
                 @int: seed
                 return: longlong
                 # Arguments:
-                #   b (long long int)
-                #   c (long long int)
+                #   b (long long int): One endpoint of the inclusive interval for the generated pseudorandom integer; the
+                #   implementation accepts either endpoint order.
+                #   c (long long int): One endpoint of the inclusive interval for the generated pseudorandom integer; the
+                #   implementation accepts either endpoint order.
                 #   seed (int *): [in,out] the "seed" value, which should NOT be 0. On output, SEED has been updated.
                 # Usage and sources: help/base_sobol.md#method-capi_1fb22e8da2737599
                 lmx_sobol_i8_uniform:
@@ -3465,21 +3451,24 @@ random:
         mixed_ref_lmx_rng_const_uint64_t_array_4_parameter:
             rng_jump_to_void:
                 @lmx_rng: rng
-                const_uint64_t_array_4_parameter: jump
+                const: @[]uint64_t: jump
                 # Arguments:
-                #   rng (lmx_rng *)
-                #   jump (const uint64_t [ 4 ])
+                #   rng (lmx_rng *): Generator state containing four 64-bit xoshiro words; seeding initializes it and sampling or
+                #   jumping advances it.
+                #   jump (const uint64_t [ 4 ]): Jump distance as a little-endian 256-bit integer in four 64-bit words, rather
+                #   than a jump polynomial.
                 # Usage and sources: help/base_xoshiro.md#method-capi_6c3cf423212f5210
                 lmx_rng_jump_n:
-                    c.lmx_rng_jump_n(rng jump)
+                    c.lmx_rng_jump_n(rng, sys\storage(jump))
         ---
         mixed_ref_lmx_rng_uint64_t:
             rng_seed_to_void:
                 @lmx_rng: rng
                 uint64_t: seed
                 # Arguments:
-                #   rng (lmx_rng *)
-                #   seed (uint64_t)
+                #   rng (lmx_rng *): Generator state containing four 64-bit xoshiro words; seeding initializes it and sampling or
+                #   jumping advances it.
+                #   seed (uint64_t): Seed used to initialize the pseudorandom-number state.
                 # Seed before first use; SplitMix64 expands any 64-bit seed to a valid state.
                 # Usage and sources: help/base_xoshiro.md#method-capi_57e95fda36331ea3
                 lmx_rng_seed:
@@ -3491,9 +3480,10 @@ random:
                 uint64_t: c
                 uint32_t: e
                 # Arguments:
-                #   rng (lmx_rng *)
-                #   c (uint64_t)
-                #   e (uint32_t)
+                #   rng (lmx_rng *): Generator state containing four 64-bit xoshiro words; seeding initializes it and sampling or
+                #   jumping advances it.
+                #   c (uint64_t): Multiplier of the jump distance: advance by c × 2^e generator steps.
+                #   e (uint32_t): Base-two exponent in the jump distance c × 2^e.
                 # Usage and sources: help/base_xoshiro.md#method-capi_00e5ef6fcc01711f
                 lmx_rng_jump_ce:
                     c.lmx_rng_jump_ce(rng c e)
@@ -3503,14 +3493,16 @@ random:
                 @lmx_rng: rng
                 return: double
                 # Arguments:
-                #   rng (lmx_rng *)
+                #   rng (lmx_rng *): Generator state containing four 64-bit xoshiro words; seeding initializes it and sampling or
+                #   jumping advances it.
                 # Enabled by default in the complete mathematical target. This uses the current permissive implementations
                 # selected instead of GPL Cubature.
                 # Usage and sources: help/base_xoshiro.md#method-capi_f2f92e1e72142ad3
                 c99_gsl_rng_uniform:
                     return: c.c99_gsl_rng_uniform(rng)
                 # Arguments:
-                #   rng (lmx_rng *)
+                #   rng (lmx_rng *): Generator state containing four 64-bit xoshiro words; seeding initializes it and sampling or
+                #   jumping advances it.
                 # Uniform dyadic double in [0, 1), using the high 53 bits.
                 # Usage and sources: help/base_xoshiro.md#method-capi_134ad63c085e06c4
                 lmx_rng_uniform:
@@ -3520,7 +3512,8 @@ random:
                 @lmx_rng: rng
                 return: uint64_t
                 # Arguments:
-                #   rng (lmx_rng *)
+                #   rng (lmx_rng *): Generator state containing four 64-bit xoshiro words; seeding initializes it and sampling or
+                #   jumping advances it.
                 # Usage and sources: help/base_xoshiro.md#method-capi_7976a554554eb93e
                 lmx_rng_next:
                     return: c.lmx_rng_next(rng)
@@ -3528,12 +3521,14 @@ random:
             rng_to_void:
                 @lmx_rng: rng
                 # Arguments:
-                #   rng (lmx_rng *)
+                #   rng (lmx_rng *): Generator state containing four 64-bit xoshiro words; seeding initializes it and sampling or
+                #   jumping advances it.
                 # Usage and sources: help/base_xoshiro.md#method-capi_f2777f54811d33f3
                 lmx_rng_jump:
                     c.lmx_rng_jump(rng)
                 # Arguments:
-                #   rng (lmx_rng *)
+                #   rng (lmx_rng *): Generator state containing four 64-bit xoshiro words; seeding initializes it and sampling or
+                #   jumping advances it.
                 # Usage and sources: help/base_xoshiro.md#method-capi_ad1bf3aec6be9f2e
                 lmx_rng_long_jump:
                     c.lmx_rng_long_jump(rng)

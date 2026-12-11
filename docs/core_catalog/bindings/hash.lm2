@@ -77,8 +77,8 @@ hash:
             []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         const_char_ptr:
             passwd_hash_to_apr_status_t:
-                const_char_ptr: passwd
-                const_char_ptr: hash
+                const: @char: passwd
+                const: @char: hash
                 return: apr_status_t
                 # Arguments:
                 #   passwd (const char *): The password to validate
@@ -91,20 +91,10 @@ hash:
                 password_validate:
                     return: c.apr_password_validate(passwd hash)
         ---
-        const_unsigned_char_array_APR_SIPHASH_KSIZE:
-            []char: lmxType "const_unsigned_char_array_APR_SIPHASH_KSIZE"
-            []char: cType "const unsigned char [ APR_SIPHASH_KSIZE ]"
-            []char: cRole "parameter"
-            []char: header "apr_siphash.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_siphash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         mixed_const_char_ptr_const_char_ptr_ref_char_apr_size_t:
             password_salt_result_nbytes_to_apr_status_t:
-                const_char_ptr: password
-                const_char_ptr: salt
+                const: @char: password
+                const: @char: salt
                 @char: result
                 apr_size_t: nbytes
                 return: apr_status_t
@@ -120,7 +110,7 @@ hash:
         ---
         mixed_const_char_ptr_int_ref_char:
             clear_len_out_to_void:
-                const_char_ptr: clear
+                const: @char: clear
                 int: len
                 @char: out
                 # Arguments:
@@ -135,15 +125,15 @@ hash:
         ---
         mixed_const_char_ptr_uint_const_uchar_ptr_apr_size_t_ref_char_apr_size_t:
             pw_count_salt_salt_len_out_out_len_to_apr_status_t:
-                const_char_ptr: pw
+                const: @char: pw
                 uint: count
-                const_uchar_ptr: salt
+                const: @uchar: salt
                 apr_size_t: salt_len
                 @char: out
                 apr_size_t: out_len
                 return: apr_status_t
                 # Arguments:
-                #   pw (const char *)
+                #   pw (const char *): Password text from which the bcrypt password hash is generated.
                 #   count (unsigned int): The cost of the encoding, possible values are 4 to 31
                 #   salt (const unsigned char *): Pointer to binary data to be used as salt for the encoding
                 #   salt_len (apr_size_t): The size of the salt data (must be >= 16)
@@ -156,9 +146,9 @@ hash:
         ---
         mixed_const_void_ptr_apr_size_t_const_unsigned_char_array_APR_SIPHASH_KSIZE:
             src_len_key_to_apr_uint64_t:
-                const_void_ptr: src
+                const: @: src
                 apr_size_t: len
-                const_unsigned_char_array_APR_SIPHASH_KSIZE: key
+                const: @[]uchar: key
                 return: apr_uint64_t
                 # Arguments:
                 #   src (const void *): The message to hash
@@ -169,7 +159,7 @@ hash:
                 # Result: The hash value as a 64bit unsigned integer
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_8188a964af2c756b
                 siphash24:
-                    return: c.apr_siphash24(src len key)
+                    return: c.apr_siphash24(src, len, sys\storage(key))
                 # Arguments:
                 #   src (const void *): The message
                 #   len (apr_size_t): The length of the message
@@ -179,13 +169,13 @@ hash:
                 # Result: The hash value as a 64bit unsigned integer
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_5a5eeb223edae854
                 siphash48:
-                    return: c.apr_siphash48(src len key)
+                    return: c.apr_siphash48(src, len, sys\storage(key))
         ---
         mixed_const_void_ptr_apr_size_t_const_unsigned_char_array_APR_SIPHASH_KSIZE_uint_uint:
             src_len_key_c_d_to_apr_uint64_t:
-                const_void_ptr: src
+                const: @: src
                 apr_size_t: len
-                const_unsigned_char_array_APR_SIPHASH_KSIZE: key
+                const: @[]uchar: key
                 uint: c
                 uint: d
                 return: apr_uint64_t
@@ -200,12 +190,12 @@ hash:
                 # Result: The hash value as a 64bit unsigned integer
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_f68c5b92d62ea62e
                 siphash:
-                    return: c.apr_siphash(src len key c d)
+                    return: c.apr_siphash(src, len, sys\storage(key), c, d)
         ---
         mixed_ref_apr_md4_ctx_t_const_uchar_ptr_apr_size_t:
             context_input_inputLen_to_apr_status_t:
                 @apr_md4_ctx_t: context
-                const_uchar_ptr: input
+                const: @uchar: input
                 apr_size_t: inputLen
                 return: apr_status_t
                 # Arguments:
@@ -235,7 +225,7 @@ hash:
         mixed_ref_apr_md5_ctx_t_const_void_ptr_apr_size_t:
             context_input_inputLen_to_apr_status_t:
                 @apr_md5_ctx_t: context
-                const_void_ptr: input
+                const: @: input
                 apr_size_t: inputLen
                 return: apr_status_t
                 # Arguments:
@@ -265,7 +255,7 @@ hash:
         mixed_ref_apr_sha1_ctx_t_const_char_ptr_uint:
             context_input_inputLen_to_void:
                 @apr_sha1_ctx_t: context
-                const_char_ptr: input
+                const: @char: input
                 uint: inputLen
                 # Arguments:
                 #   context (apr_sha1_ctx_t *): The SHA1 context to update
@@ -279,7 +269,7 @@ hash:
         mixed_ref_apr_sha1_ctx_t_const_uchar_ptr_uint:
             context_input_inputLen_to_void:
                 @apr_sha1_ctx_t: context
-                const_uchar_ptr: input
+                const: @uchar: input
                 uint: inputLen
                 # Arguments:
                 #   context (apr_sha1_ctx_t *): The SHA1 context to update
@@ -292,8 +282,8 @@ hash:
         ---
         mixed_unsigned_char_array_APR_MD4_DIGESTSIZE_const_uchar_ptr_apr_size_t:
             digest_input_inputLen_to_apr_status_t:
-                unsigned_char_array_APR_MD4_DIGESTSIZE: digest
-                const_uchar_ptr: input
+                @[]uchar: digest
+                const: @uchar: input
                 apr_size_t: inputLen
                 return: apr_status_t
                 # Arguments:
@@ -303,11 +293,11 @@ hash:
                 # MD4 digest computation
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_2e62a922beaef536
                 md4:
-                    return: c.apr_md4(digest input inputLen)
+                    return: c.apr_md4(sys\storage(digest), input, inputLen)
         ---
         mixed_unsigned_char_array_APR_MD4_DIGESTSIZE_ref_apr_md4_ctx_t:
             digest_context_to_apr_status_t:
-                unsigned_char_array_APR_MD4_DIGESTSIZE: digest
+                @[]uchar: digest
                 @apr_md4_ctx_t: context
                 return: apr_status_t
                 # Arguments:
@@ -316,12 +306,12 @@ hash:
                 # MD4 finalization. Ends an MD4 message-digest operation, writing the message digest and zeroing the context
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_14fdb0e8c57c6028
                 md4_final:
-                    return: c.apr_md4_final(digest context)
+                    return: c.apr_md4_final(sys\storage(digest), context)
         ---
         mixed_unsigned_char_array_APR_MD5_DIGESTSIZE_const_void_ptr_apr_size_t:
             digest_input_inputLen_to_apr_status_t:
-                unsigned_char_array_APR_MD5_DIGESTSIZE: digest
-                const_void_ptr: input
+                @[]uchar: digest
+                const: @: input
                 apr_size_t: inputLen
                 return: apr_status_t
                 # Arguments:
@@ -331,11 +321,11 @@ hash:
                 # MD5 in one step
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_1ab1e4ac11333a53
                 md5:
-                    return: c.apr_md5(digest input inputLen)
+                    return: c.apr_md5(sys\storage(digest), input, inputLen)
         ---
         mixed_unsigned_char_array_APR_MD5_DIGESTSIZE_ref_apr_md5_ctx_t:
             digest_context_to_apr_status_t:
-                unsigned_char_array_APR_MD5_DIGESTSIZE: digest
+                @[]uchar: digest
                 @apr_md5_ctx_t: context
                 return: apr_status_t
                 # Arguments:
@@ -344,11 +334,11 @@ hash:
                 # MD5 finalization. Ends an MD5 message-digest operation, writing the message digest and zeroing the context
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_a44d7ef737ab2cb6
                 md5_final:
-                    return: c.apr_md5_final(digest context)
+                    return: c.apr_md5_final(sys\storage(digest), context)
         ---
         mixed_unsigned_char_array_APR_SHA1_DIGESTSIZE_ref_apr_sha1_ctx_t:
             digest_context_to_void:
-                unsigned_char_array_APR_SHA1_DIGESTSIZE: digest
+                @[]uchar: digest
                 @apr_sha1_ctx_t: context
                 # Arguments:
                 #   digest (unsigned char [ APR_SHA1_DIGESTSIZE ]): the output buffer in which to store the digest
@@ -356,14 +346,14 @@ hash:
                 # Finish computing the SHA digest
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_b728ed9a844c0ca4
                 sha1_final:
-                    c.apr_sha1_final(digest context)
+                    c.apr_sha1_final(sys\storage(digest), context)
         ---
         mixed_unsigned_char_array_APR_SIPHASH_DSIZE_const_void_ptr_apr_size_84483fbd977b:
             out_src_len_key_to_void:
-                unsigned_char_array_APR_SIPHASH_DSIZE: out
-                const_void_ptr: src
+                @[]uchar: out
+                const: @: src
                 apr_size_t: len
-                const_unsigned_char_array_APR_SIPHASH_KSIZE: key
+                const: @[]uchar: key
                 # Arguments:
                 #   out (unsigned char [ APR_SIPHASH_DSIZE ]): The output buffer (or MAC)
                 #   src (const void *): The message
@@ -375,7 +365,7 @@ hash:
                 # Result: The hash value as a 64bit unsigned integer
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_f7bcfdebf05b8cca
                 siphash24_auth:
-                    c.apr_siphash24_auth(out src len key)
+                    c.apr_siphash24_auth(sys\storage(out), src, len, sys\storage(key))
                 # Arguments:
                 #   out (unsigned char [ APR_SIPHASH_DSIZE ]): The output buffer (or MAC)
                 #   src (const void *): The message
@@ -387,14 +377,14 @@ hash:
                 # Result: The hash value as a 64bit unsigned integer
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_806be4195b2a6f08
                 siphash48_auth:
-                    c.apr_siphash48_auth(out src len key)
+                    c.apr_siphash48_auth(sys\storage(out), src, len, sys\storage(key))
         ---
         mixed_unsigned_char_array_APR_SIPHASH_DSIZE_const_void_ptr_apr_size_ddfaad2fbc53:
             out_src_len_key_c_d_to_void:
-                unsigned_char_array_APR_SIPHASH_DSIZE: out
-                const_void_ptr: src
+                @[]uchar: out
+                const: @: src
                 apr_size_t: len
-                const_unsigned_char_array_APR_SIPHASH_KSIZE: key
+                const: @[]uchar: key
                 uint: c
                 uint: d
                 # Arguments:
@@ -410,7 +400,7 @@ hash:
                 # Result: The hash value as a 64bit unsigned integer
                 # Usage and sources: help/platform_extra_apr_util.md#method-capi_e9ac09439bcd11b0
                 siphash_auth:
-                    c.apr_siphash_auth(out src len key c d)
+                    c.apr_siphash_auth(sys\storage(out), src, len, sys\storage(key), c, d)
         ---
         ref_apr_md4_ctx_t:
             context_to_apr_status_t:
@@ -444,46 +434,6 @@ hash:
                 sha1_init:
                     c.apr_sha1_init(context)
         ---
-        unsigned_char_array_APR_MD4_DIGESTSIZE:
-            []char: lmxType "unsigned_char_array_APR_MD4_DIGESTSIZE"
-            []char: cType "unsigned char [ APR_MD4_DIGESTSIZE ]"
-            []char: cRole "parameter"
-            []char: header "apr_md4.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_md4.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-        unsigned_char_array_APR_MD5_DIGESTSIZE:
-            []char: lmxType "unsigned_char_array_APR_MD5_DIGESTSIZE"
-            []char: cType "unsigned char [ APR_MD5_DIGESTSIZE ]"
-            []char: cRole "parameter"
-            []char: header "apr_md5.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_md5.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-        unsigned_char_array_APR_SHA1_DIGESTSIZE:
-            []char: lmxType "unsigned_char_array_APR_SHA1_DIGESTSIZE"
-            []char: cType "unsigned char [ APR_SHA1_DIGESTSIZE ]"
-            []char: cRole "parameter"
-            []char: header "apr_sha1.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_sha1.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-        unsigned_char_array_APR_SIPHASH_DSIZE:
-            []char: lmxType "unsigned_char_array_APR_SIPHASH_DSIZE"
-            []char: cType "unsigned char [ APR_SIPHASH_DSIZE ]"
-            []char: cRole "parameter"
-            []char: header "apr_siphash.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:apr_util"
-            []char: target "LMX::apr_util"
-            []char: source "third_party/lmx_c99_compact/vendor/apr-util/include/apr_siphash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         apr_util_const_char_ptr_passwd_hash_to_apr_status_t :: hash\apr_util\const_char_ptr\passwd_hash_to_apr_status_t
         apr_util_mixed_const_char_ptr_const_char_ptr_ref_char_apr_size_t_pas_d600cbc778a9 :: hash\apr_util\mixed_const_char_ptr_const_char_ptr_ref_char_apr_size_t\password_salt_result_nbytes_to_apr_status_t
         apr_util_mixed_const_char_ptr_int_ref_char_clear_len_out_to_void :: hash\apr_util\mixed_const_char_ptr_int_ref_char\clear_len_out_to_void
@@ -543,95 +493,95 @@ hash:
             []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         mixed_const_void_ptr_isize:
             data_len_to_u32:
-                const_void_ptr: data
+                const: @: data
                 isize: len
                 return: u32
                 # Arguments:
-                #   data (void const *)
-                #   len (isize)
+                #   data (void const *): Input byte sequence used to calculate the checksum or hash.
+                #   len (isize): Number of input bytes included in the checksum or hash.
                 # /////////////////////////////////////////////////////////////
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_dc9af2074fe5918f
                 adler32:
                     return: c.gb_adler32(data len)
                 # Arguments:
-                #   data (void const *)
-                #   len (isize)
+                #   data (void const *): Input byte sequence used to calculate the checksum or hash.
+                #   len (isize): Number of input bytes included in the checksum or hash.
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_291ed1376352032b
                 crc32:
                     return: c.gb_crc32(data len)
                 # Arguments:
-                #   data (void const *)
-                #   len (isize)
+                #   data (void const *): Input byte sequence used to calculate the checksum or hash.
+                #   len (isize): Number of input bytes included in the checksum or hash.
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_cd6818a6f3f6d087
                 fnv32:
                     return: c.gb_fnv32(data len)
                 # Arguments:
-                #   data (void const *)
-                #   len (isize)
+                #   data (void const *): Input byte sequence used to calculate the checksum or hash.
+                #   len (isize): Number of input bytes included in the checksum or hash.
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_93e8ba0de736fdd8
                 fnv32a:
                     return: c.gb_fnv32a(data len)
                 # Arguments:
-                #   data (void const *)
-                #   len (isize)
+                #   data (void const *): Input byte sequence used to calculate the checksum or hash.
+                #   len (isize): Number of input bytes included in the checksum or hash.
                 # Default seed of 0x9747b28c NOTE(bill): I prefer using murmur64 for most hashes
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_ea445baed02fcc86
                 murmur32:
                     return: c.gb_murmur32(data len)
             ---
             data_len_to_u64:
-                const_void_ptr: data
+                const: @: data
                 isize: len
                 return: u64
                 # Arguments:
-                #   data (void const *)
-                #   len (isize)
+                #   data (void const *): Input byte sequence used to calculate the checksum or hash.
+                #   len (isize): Number of input bytes included in the checksum or hash.
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_b4cb6090b5de4c12
                 crc64:
                     return: c.gb_crc64(data len)
                 # Arguments:
-                #   data (void const *)
-                #   len (isize)
+                #   data (void const *): Input byte sequence used to calculate the checksum or hash.
+                #   len (isize): Number of input bytes included in the checksum or hash.
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_fe81db9404371a7f
                 fnv64:
                     return: c.gb_fnv64(data len)
                 # Arguments:
-                #   data (void const *)
-                #   len (isize)
+                #   data (void const *): Input byte sequence used to calculate the checksum or hash.
+                #   len (isize): Number of input bytes included in the checksum or hash.
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_d219db477de9dadc
                 fnv64a:
                     return: c.gb_fnv64a(data len)
                 # Arguments:
-                #   data (void const *)
-                #   len (isize)
+                #   data (void const *): Input byte sequence used to calculate the checksum or hash.
+                #   len (isize): Number of input bytes included in the checksum or hash.
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_64d25dae16efa046
                 murmur64:
                     return: c.gb_murmur64(data len)
         ---
         mixed_const_void_ptr_isize_u32:
             data_len_seed_to_u32:
-                const_void_ptr: data
+                const: @: data
                 isize: len
                 u32: seed
                 return: u32
                 # Arguments:
-                #   data (void const *)
-                #   len (isize)
-                #   seed (u32)
+                #   data (void const *): Input byte sequence used to calculate the checksum or hash.
+                #   len (isize): Number of input bytes included in the checksum or hash.
+                #   seed (u32): Seed mixed into the hash calculation.
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_ffec062d3029a113
                 murmur32_seed:
                     return: c.gb_murmur32_seed(data len seed)
         ---
         mixed_const_void_ptr_isize_u64:
             data_len_seed_to_u64:
-                const_void_ptr: data
+                const: @: data
                 isize: len
                 u64: seed
                 return: u64
                 # Arguments:
-                #   data (void const *)
-                #   len (isize)
-                #   seed (u64)
+                #   data (void const *): Input byte sequence used to calculate the checksum or hash.
+                #   len (isize): Number of input bytes included in the checksum or hash.
+                #   seed (u64): Seed mixed into the hash calculation.
                 # Usage and sources: help/bundles_extra_gb.md#method-capi_02a24b418363c8e0
                 murmur64_seed:
                     return: c.gb_murmur64_seed(data len seed)
@@ -695,7 +645,7 @@ hash:
         mixed_Uint16_const_void_ptr_size_t:
             crc_data_len:
                 Uint16: crc
-                const_void_ptr: data
+                const: @: data
                 size_t: len
                 return: Uint16
                 # Arguments:
@@ -711,7 +661,7 @@ hash:
         mixed_Uint32_const_void_ptr_size_t:
             crc_data_len:
                 Uint32: crc
-                const_void_ptr: data
+                const: @: data
                 size_t: len
                 return: Uint32
                 # Arguments:
@@ -726,7 +676,7 @@ hash:
         ---
         mixed_const_void_ptr_size_t_Uint32:
             data_len_seed_to_Uint32:
-                const_void_ptr: data
+                const: @: data
                 size_t: len
                 Uint32: seed
                 return: Uint32
@@ -1161,92 +1111,52 @@ hash:
             []char: target "LMX::xxhash_modern"
             []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
             []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-        const_XXH32_canonical_t:
-            []char: lmxType "const_XXH32_canonical_t"
-            []char: cType "const XXH32_canonical_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-        const_XXH32_state_t:
-            []char: lmxType "const_XXH32_state_t"
-            []char: cType "const XXH32_state_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-        const_XXH3_state_t:
-            []char: lmxType "const_XXH3_state_t"
-            []char: cType "const XXH3_state_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-        const_XXH64_state_t:
-            []char: lmxType "const_XXH64_state_t"
-            []char: cType "const XXH64_state_t"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         const_void_ptr:
             memPtr_to_xxh_u32:
-                const_void_ptr: memPtr
+                const: @: memPtr
                 return: xxh_u32
                 # Arguments:
-                #   memPtr (const void *)
+                #   memPtr (const void *): Input address of the fixed-width integer bytes to load in the specified byte order.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_07fa92b2f3cf2af4
                 XXH_readBE32:
                     return: c.LMXC99_XXH_XXH_readBE32(memPtr)
                 # Arguments:
-                #   memPtr (const void *)
+                #   memPtr (const void *): Input address of the fixed-width integer bytes to load in the specified byte order.
                 # XXH_FORCE_MEMORY_ACCESS==3 is an endian-independent byteshift load.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_5e1ac1ea1e2590ef
                 XXH_readLE32:
                     return: c.LMXC99_XXH_XXH_readLE32(memPtr)
             ---
             memPtr_to_xxh_u64:
-                const_void_ptr: memPtr
+                const: @: memPtr
                 return: xxh_u64
                 # Arguments:
-                #   memPtr (const void *)
+                #   memPtr (const void *): Input address of the fixed-width integer bytes to load in the specified byte order.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_2f5aee7c7a1cd1de
                 XXH_readBE64:
                     return: c.LMXC99_XXH_XXH_readBE64(memPtr)
                 # Arguments:
-                #   memPtr (const void *)
+                #   memPtr (const void *): Input address of the fixed-width integer bytes to load in the specified byte order.
                 # XXH_FORCE_MEMORY_ACCESS==3 is an endian-independent byteshift load.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_fe72815877933aa8
                 XXH_readLE64:
                     return: c.LMXC99_XXH_XXH_readLE64(memPtr)
             ---
             ptr_to_uint64x2_t:
-                const_void_ptr: ptr
+                const: @: ptr
                 return: uint64x2_t
                 # Arguments:
-                #   ptr (void const *)
+                #   ptr (void const *): Input memory address from which the vector elements are loaded.
                 # `vld1q_u64` but faster and alignment-safe.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_6dd2b3652beba0d0
                 XXH_vld1q_u64:
                     return: c.LMXC99_XXH_XXH_vld1q_u64(ptr)
             ---
             ptr_to_xxh_u64x2:
-                const_void_ptr: ptr
+                const: @: ptr
                 return: xxh_u64x2
                 # Arguments:
-                #   ptr (const void *)
+                #   ptr (const void *): Input memory address from which the vector elements are loaded.
                 # Performs an unaligned vector load and byte swaps it on big endian.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_15cbd2784a41bcd1
                 XXH_vec_loadu:
@@ -1262,39 +1172,9 @@ hash:
             []char: target "LMX::xxhash_modern"
             []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
             []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-        const_xxh_u32:
-            []char: lmxType "const_xxh_u32"
-            []char: cType "const xxh_u32"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-        const_xxh_u64:
-            []char: lmxType "const_xxh_u64"
-            []char: cType "const xxh_u64"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         const_xxh_u64_ptr_XXH_RESTRICT:
             []char: lmxType "const_xxh_u64_ptr_XXH_RESTRICT"
             []char: cType "const xxh_u64 * XXH_RESTRICT"
-            []char: cRole "any"
-            []char: header "lmx_xxhash_modern.h"
-            []char: binding "native_alias"
-            []char: component "text_hash_extra:xxhash_modern"
-            []char: target "LMX::xxhash_modern"
-            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-        const_xxh_u8:
-            []char: lmxType "const_xxh_u8"
-            []char: cType "const xxh_u8"
             []char: cRole "any"
             []char: header "lmx_xxhash_modern.h"
             []char: binding "native_alias"
@@ -1315,17 +1195,17 @@ hash:
         mixed_XXH128_hash_t_ref_const_xxh_u8_ref_const_xxh_u8_ref_const_xxh_u8_XXH64_hash_t:
             acc_input_1_input_2_secret_seed:
                 XXH128_hash_t: acc
-                @const_xxh_u8: input_1
-                @const_xxh_u8: input_2
-                @const_xxh_u8: secret
+                const: @xxh_u8: input_1
+                const: @xxh_u8: input_2
+                const: @xxh_u8: secret
                 XXH64_hash_t: seed
                 return: XXH128_hash_t
                 # Arguments:
-                #   acc (XXH128_hash_t)
-                #   input_1 (const xxh_u8 *)
-                #   input_2 (const xxh_u8 *)
-                #   secret (const xxh_u8 *)
-                #   seed (XXH64_hash_t)
+                #   acc (XXH128_hash_t): Current two-word 128-bit accumulator combined with the next 32 input bytes.
+                #   input_1 (const xxh_u8 *): One of the two 16-byte input regions combined into the accumulator.
+                #   input_2 (const xxh_u8 *): One of the two 16-byte input regions combined into the accumulator.
+                #   secret (const xxh_u8 *): Noncryptographic secret/scrambling bytes mixed with input to diversify the hash.
+                #   seed (XXH64_hash_t): Seed mixed into the hash calculation.
                 # A bit slower than XXH3_mix16B, but handles multiply by zero better.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_53d980204113a47b
                 XXH128_mix32B:
@@ -1340,11 +1220,12 @@ hash:
                 XXH3_f_scrambleAcc: f_scramble
                 return: XXH_errorcode
                 # Arguments:
-                #   state (XXH3_state_t * XXH_RESTRICT const)
-                #   input (const xxh_u8 * XXH_RESTRICT)
-                #   len (size_t)
-                #   f_acc (XXH3_f_accumulate)
-                #   f_scramble (XXH3_f_scrambleAcc)
+                #   state (XXH3_state_t * XXH_RESTRICT const): Streaming XXH3 state containing accumulators, buffered input, total
+                #   byte count and secret selection.
+                #   input (const xxh_u8 * XXH_RESTRICT): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   f_acc (XXH3_f_accumulate): Selected scalar or vectorized implementation for accumulating input stripes.
+                #   f_scramble (XXH3_f_scrambleAcc): Selected implementation for scrambling the accumulator lanes between blocks.
                 # This function accepts f_acc and f_scramble as function pointers, making it possible to implement multiple
                 # variants with different acc & scramble stages. This is notably useful to implement multiple vector variants with
                 # different intrinsics.
@@ -1362,12 +1243,12 @@ hash:
                 XXH3_f_initCustomSecret: f_initSec
                 return: XXH128_hash_t
                 # Arguments:
-                #   input (const void * XXH_RESTRICT)
-                #   len (size_t)
-                #   seed64 (XXH64_hash_t)
-                #   f_acc (XXH3_f_accumulate)
-                #   f_scramble (XXH3_f_scrambleAcc)
-                #   f_initSec (XXH3_f_initCustomSecret)
+                #   input (const void * XXH_RESTRICT): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   seed64 (XXH64_hash_t): 64-bit seed selecting this hash's initial mixing values.
+                #   f_acc (XXH3_f_accumulate): Selected scalar or vectorized implementation for accumulating input stripes.
+                #   f_scramble (XXH3_f_scrambleAcc): Selected implementation for scrambling the accumulator lanes between blocks.
+                #   f_initSec (XXH3_f_initCustomSecret): Selected implementation for deriving a custom secret from the seed.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_4ea75fb72662fd0d
                 XXH3_hashLong_128b_withSeed_internal:
                     return: c.LMXC99_XXH_XXH3_hashLong_128b_withSeed_internal(input len seed64 f_acc f_scramble f_initSec)
@@ -1381,11 +1262,12 @@ hash:
                 size_t: secretLen
                 return: XXH128_hash_t
                 # Arguments:
-                #   input (const void * XXH_RESTRICT)
-                #   len (size_t)
-                #   seed64 (XXH64_hash_t)
-                #   secret (const void * XXH_RESTRICT)
-                #   secretLen (size_t)
+                #   input (const void * XXH_RESTRICT): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   seed64 (XXH64_hash_t): Compatibility seed argument ignored by this custom-secret variant.
+                #   secret (const void * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify the
+                #   hash.
+                #   secretLen (size_t): Length or extent of the data referenced by `secret`.
                 # It's important for performance to pass `secretLen` (when it's static) to the compiler, so that it can properly
                 # optimize the vectorized loop.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_7f263453e6c959d1
@@ -1400,11 +1282,12 @@ hash:
                 size_t: secretLen
                 return: XXH_PUREF_XXH128_hash_t
                 # Arguments:
-                #   input (const void * XXH_RESTRICT)
-                #   len (size_t)
-                #   seed64 (XXH64_hash_t)
-                #   secret (const void * XXH_RESTRICT)
-                #   secretLen (size_t)
+                #   input (const void * XXH_RESTRICT): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   seed64 (XXH64_hash_t): Compatibility argument ignored by this variant, which uses the built-in default secret.
+                #   secret (const void * XXH_RESTRICT): Compatibility argument ignored by this variant, which uses the built-in
+                #   default secret.
+                #   secretLen (size_t): Length or extent of the data referenced by `secret`.
                 # It's important for performance that XXH3_hashLong() is not inlined.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_02d8281e49532d2b
                 XXH3_hashLong_128b_default:
@@ -1420,12 +1303,13 @@ hash:
                 XXH3_hashLong64_f: f_hashLong
                 return: XXH64_hash_t
                 # Arguments:
-                #   input (const void * XXH_RESTRICT)
-                #   len (size_t)
-                #   seed64 (XXH64_hash_t)
-                #   secret (const void * XXH_RESTRICT)
-                #   secretLen (size_t)
-                #   f_hashLong (XXH3_hashLong64_f)
+                #   input (const void * XXH_RESTRICT): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   seed64 (XXH64_hash_t): 64-bit seed selecting this hash's initial mixing values.
+                #   secret (const void * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify the
+                #   hash.
+                #   secretLen (size_t): Length or extent of the data referenced by `secret`.
+                #   f_hashLong (XXH3_hashLong64_f): Implementation callback used to hash long inputs into a 64-bit result.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_e9ee42fa35beceed
                 XXH3_64bits_internal:
                     return: c.LMXC99_XXH_XXH3_64bits_internal(input len seed64 secret secretLen f_hashLong)
@@ -1439,11 +1323,12 @@ hash:
                 size_t: secretLen
                 return: XXH64_hash_t
                 # Arguments:
-                #   input (const void * XXH_RESTRICT)
-                #   len (size_t)
-                #   seed64 (XXH64_hash_t)
-                #   secret (const xxh_u8 * XXH_RESTRICT)
-                #   secretLen (size_t)
+                #   input (const void * XXH_RESTRICT): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   seed64 (XXH64_hash_t): Compatibility seed argument ignored by this custom-secret variant.
+                #   secret (const xxh_u8 * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify
+                #   the hash.
+                #   secretLen (size_t): Length or extent of the data referenced by `secret`.
                 # It's important for performance to transmit secret's size (when it's static) so that the compiler can properly
                 # optimize the vectorized loop. This makes a big performance difference for "medium" keys (<1 KB) when using AVX
                 # instruction set. When the secret size is unknown, or on GCC 12 where the mix of NO_INLINE and FORCE_INLINE
@@ -1460,11 +1345,12 @@ hash:
                 size_t: secretLen
                 return: XXH_PUREF_XXH64_hash_t
                 # Arguments:
-                #   input (const void * XXH_RESTRICT)
-                #   len (size_t)
-                #   seed64 (XXH64_hash_t)
-                #   secret (const xxh_u8 * XXH_RESTRICT)
-                #   secretLen (size_t)
+                #   input (const void * XXH_RESTRICT): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   seed64 (XXH64_hash_t): Compatibility argument ignored by this variant, which uses the built-in default secret.
+                #   secret (const xxh_u8 * XXH_RESTRICT): Compatibility argument ignored by this variant, which uses the built-in
+                #   default secret.
+                #   secretLen (size_t): Length or extent of the data referenced by `secret`.
                 # It's preferable for performance that XXH3_hashLong is not inlined, as it results in a smaller function for small
                 # data, easier to the instruction cache. Note that inside this no_inline function, we do inline the internal loop,
                 # and provide a statically defined secret size to allow optimization of vector loop.
@@ -1480,11 +1366,12 @@ hash:
                 size_t: secretLen
                 return: XXH64_hash_t
                 # Arguments:
-                #   input (const void * XXH_RESTRICT)
-                #   len (size_t)
-                #   seed (XXH64_hash_t)
-                #   secret (const xxh_u8 * XXH_RESTRICT)
-                #   secretLen (size_t)
+                #   input (const void * XXH_RESTRICT): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   seed (XXH64_hash_t): Seed mixed into the hash calculation.
+                #   secret (const xxh_u8 * XXH_RESTRICT): Compatibility argument ignored because this variant derives a secret
+                #   from its seed.
+                #   secretLen (size_t): Length or extent of the data referenced by `secret`.
                 # It's important for performance that XXH3_hashLong is not inlined.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_4dde472568b38433
                 XXH3_hashLong_64b_withSeed:
@@ -1500,12 +1387,13 @@ hash:
                 XXH3_f_scrambleAcc: f_scramble
                 return: XXH64_hash_t
                 # Arguments:
-                #   input (const void * XXH_RESTRICT)
-                #   len (size_t)
-                #   secret (const void * XXH_RESTRICT)
-                #   secretSize (size_t)
-                #   f_acc (XXH3_f_accumulate)
-                #   f_scramble (XXH3_f_scrambleAcc)
+                #   input (const void * XXH_RESTRICT): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   secret (const void * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify the
+                #   hash.
+                #   secretSize (size_t): Length or extent of the data referenced by `secret`.
+                #   f_acc (XXH3_f_accumulate): Selected scalar or vectorized implementation for accumulating input stripes.
+                #   f_scramble (XXH3_f_scrambleAcc): Selected implementation for scrambling the accumulator lanes between blocks.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_19518f19c39acde7
                 XXH3_hashLong_64b_internal:
                     return: c.LMXC99_XXH_XXH3_hashLong_64b_internal(input len secret secretSize f_acc f_scramble)
@@ -1520,42 +1408,45 @@ hash:
                 XXH3_f_scrambleAcc: f_scramble
                 return: XXH128_hash_t
                 # Arguments:
-                #   input (const void * XXH_RESTRICT)
-                #   len (size_t)
-                #   secret (const xxh_u8 * XXH_RESTRICT)
-                #   secretSize (size_t)
-                #   f_acc (XXH3_f_accumulate)
-                #   f_scramble (XXH3_f_scrambleAcc)
+                #   input (const void * XXH_RESTRICT): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   secret (const xxh_u8 * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify
+                #   the hash.
+                #   secretSize (size_t): Length or extent of the data referenced by `secret`.
+                #   f_acc (XXH3_f_accumulate): Selected scalar or vectorized implementation for accumulating input stripes.
+                #   f_scramble (XXH3_f_scrambleAcc): Selected implementation for scrambling the accumulator lanes between blocks.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_fcd11e7c70ed856a
                 XXH3_hashLong_128b_internal:
                     return: c.LMXC99_XXH_XXH3_hashLong_128b_internal(input len secret secretSize f_acc f_scramble)
         ---
         mixed_const_void_ptr_XXH_alignment:
             ptr_align_to_xxh_u32:
-                const_void_ptr: ptr
+                const: @: ptr
                 XXH_alignment: align
                 return: xxh_u32
                 # Arguments:
-                #   ptr (const void *)
-                #   align (XXH_alignment)
+                #   ptr (const void *): Input address of the fixed-width integer bytes to load in the specified byte order.
+                #   align (XXH_alignment): Selector indicating whether the input address satisfies the native-load alignment
+                #   requirement.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_804afe076de25b07
                 XXH_readLE32_align:
                     return: c.LMXC99_XXH_XXH_readLE32_align(ptr align)
             ---
             ptr_align_to_xxh_u64:
-                const_void_ptr: ptr
+                const: @: ptr
                 XXH_alignment: align
                 return: xxh_u64
                 # Arguments:
-                #   ptr (const void *)
-                #   align (XXH_alignment)
+                #   ptr (const void *): Input address of the fixed-width integer bytes to load in the specified byte order.
+                #   align (XXH_alignment): Selector indicating whether the input address satisfies the native-load alignment
+                #   requirement.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_2f93d7b29162ead5
                 XXH_readLE64_align:
                     return: c.LMXC99_XXH_XXH_readLE64_align(ptr align)
         ---
         mixed_const_void_ptr_size_t_XXH32_hash_t:
             input_length_seed_to_XXH_PUREF_XXH32_hash_t:
-                const_void_ptr: input
+                const: @: input
                 size_t: length
                 XXH32_hash_t: seed
                 return: XXH_PUREF_XXH32_hash_t
@@ -1571,7 +1462,7 @@ hash:
         ---
         mixed_const_void_ptr_size_t_XXH64_hash_t_XXH3_f_accumulate_XXH3_f_sc_7bac6201f852:
             input_len_seed_f_acc_f_scramble_f_initSec_to_XXH64_hash_t:
-                const_void_ptr: input
+                const: @: input
                 size_t: len
                 XXH64_hash_t: seed
                 XXH3_f_accumulate: f_acc
@@ -1579,12 +1470,12 @@ hash:
                 XXH3_f_initCustomSecret: f_initSec
                 return: XXH64_hash_t
                 # Arguments:
-                #   input (const void *)
-                #   len (size_t)
-                #   seed (XXH64_hash_t)
-                #   f_acc (XXH3_f_accumulate)
-                #   f_scramble (XXH3_f_scrambleAcc)
-                #   f_initSec (XXH3_f_initCustomSecret)
+                #   input (const void *): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   seed (XXH64_hash_t): Seed mixed into the hash calculation.
+                #   f_acc (XXH3_f_accumulate): Selected scalar or vectorized implementation for accumulating input stripes.
+                #   f_scramble (XXH3_f_scrambleAcc): Selected implementation for scrambling the accumulator lanes between blocks.
+                #   f_initSec (XXH3_f_initCustomSecret): Selected implementation for deriving a custom secret from the seed.
                 # Generate a custom key based on alteration of default XXH3_kSecret with the seed, and then use this key for long
                 # mode hashing.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_7f1d4dd4cfe24ed5
@@ -1593,7 +1484,7 @@ hash:
         ---
         mixed_const_void_ptr_size_t_XXH64_hash_t_const_void_ptr_XXH_RESTRICT_b7b1ea0d56f5:
             input_len_seed64_secret_secretLen_f_hl128_to_XXH128_hash_t:
-                const_void_ptr: input
+                const: @: input
                 size_t: len
                 XXH64_hash_t: seed64
                 const_void_ptr_XXH_RESTRICT: secret
@@ -1601,30 +1492,32 @@ hash:
                 XXH3_hashLong128_f: f_hl128
                 return: XXH128_hash_t
                 # Arguments:
-                #   input (const void *)
-                #   len (size_t)
-                #   seed64 (XXH64_hash_t)
-                #   secret (const void * XXH_RESTRICT)
-                #   secretLen (size_t)
-                #   f_hl128 (XXH3_hashLong128_f)
+                #   input (const void *): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   seed64 (XXH64_hash_t): 64-bit seed selecting this hash's initial mixing values.
+                #   secret (const void * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify the
+                #   hash.
+                #   secretLen (size_t): Length or extent of the data referenced by `secret`.
+                #   f_hl128 (XXH3_hashLong128_f): Implementation callback used to hash long inputs into a 128-bit result.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_20769341237e24ab
                 XXH3_128bits_internal:
                     return: c.LMXC99_XXH_XXH3_128bits_internal(input len seed64 secret secretLen f_hl128)
         ---
         mixed_const_void_ptr_size_t_XXH64_hash_t_const_void_ptr_XXH_RESTRICT_size_t:
             input_len_seed64_secret_secretLen_to_XXH128_hash_t:
-                const_void_ptr: input
+                const: @: input
                 size_t: len
                 XXH64_hash_t: seed64
                 const_void_ptr_XXH_RESTRICT: secret
                 size_t: secretLen
                 return: XXH128_hash_t
                 # Arguments:
-                #   input (const void *)
-                #   len (size_t)
-                #   seed64 (XXH64_hash_t)
-                #   secret (const void * XXH_RESTRICT)
-                #   secretLen (size_t)
+                #   input (const void *): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   seed64 (XXH64_hash_t): 64-bit seed selecting this hash's initial mixing values.
+                #   secret (const void * XXH_RESTRICT): Compatibility argument ignored because this variant derives a secret from
+                #   its seed.
+                #   secretLen (size_t): Length or extent of the data referenced by `secret`.
                 # It's important for performance that XXH3_hashLong is not inlined.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_3fb5303517e81f0f
                 XXH3_hashLong_128b_withSeed:
@@ -1636,8 +1529,9 @@ hash:
                 const_xxh_u8_ptr_XXH_RESTRICT: secret
                 return: xxh_u64
                 # Arguments:
-                #   acc (const xxh_u64 * XXH_RESTRICT)
-                #   secret (const xxh_u8 * XXH_RESTRICT)
+                #   acc (const xxh_u64 * XXH_RESTRICT): Pair of accumulator lanes combined with secret bytes.
+                #   secret (const xxh_u8 * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify
+                #   the hash.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_c77c83efa63e8677
                 XXH3_mix2Accs:
                     return: c.LMXC99_XXH_XXH3_mix2Accs(acc secret)
@@ -1649,9 +1543,10 @@ hash:
                 xxh_u64: seed64
                 return: xxh_u64
                 # Arguments:
-                #   input (const xxh_u8 * XXH_RESTRICT)
-                #   secret (const xxh_u8 * XXH_RESTRICT)
-                #   seed64 (xxh_u64)
+                #   input (const xxh_u8 * XXH_RESTRICT): Input data consumed by the operation.
+                #   secret (const xxh_u8 * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify
+                #   the hash.
+                #   seed64 (xxh_u64): 64-bit seed selecting this hash's initial mixing values.
                 # DISCLAIMER: the mid-size code path built on XXH3_mix16B() (lengths 17 to 240) has known collision weaknesses.
                 # XXH3 is a non-cryptographic hash: collision resistance is not one of its guarantees, and the seed (or custom
                 # secret) only makes intentional collisions *harder*, it is not a security boundary. These weaknesses are
@@ -1669,20 +1564,22 @@ hash:
                 XXH64_hash_t: seed
                 return: XXH_PUREF_XXH128_hash_t
                 # Arguments:
-                #   input (const xxh_u8 * XXH_RESTRICT)
-                #   len (size_t)
-                #   secret (const xxh_u8 * XXH_RESTRICT)
-                #   secretSize (size_t)
-                #   seed (XXH64_hash_t)
+                #   input (const xxh_u8 * XXH_RESTRICT): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   secret (const xxh_u8 * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify
+                #   the hash.
+                #   secretSize (size_t): Length or extent of the data referenced by `secret`.
+                #   seed (XXH64_hash_t): Seed mixed into the hash calculation.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_ee8fec7c4c35458e
                 XXH3_len_129to240_128b:
                     return: c.LMXC99_XXH_XXH3_len_129to240_128b(input len secret secretSize seed)
                 # Arguments:
-                #   input (const xxh_u8 * XXH_RESTRICT)
-                #   len (size_t)
-                #   secret (const xxh_u8 * XXH_RESTRICT)
-                #   secretSize (size_t)
-                #   seed (XXH64_hash_t)
+                #   input (const xxh_u8 * XXH_RESTRICT): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   secret (const xxh_u8 * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify
+                #   the hash.
+                #   secretSize (size_t): Length or extent of the data referenced by `secret`.
+                #   seed (XXH64_hash_t): Seed mixed into the hash calculation.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_14073a38494508fb
                 XXH3_len_17to128_128b:
                     return: c.LMXC99_XXH_XXH3_len_17to128_128b(input len secret secretSize seed)
@@ -1695,20 +1592,22 @@ hash:
                 XXH64_hash_t: seed
                 return: XXH_PUREF_XXH64_hash_t
                 # Arguments:
-                #   input (const xxh_u8 * XXH_RESTRICT)
-                #   len (size_t)
-                #   secret (const xxh_u8 * XXH_RESTRICT)
-                #   secretSize (size_t)
-                #   seed (XXH64_hash_t)
+                #   input (const xxh_u8 * XXH_RESTRICT): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   secret (const xxh_u8 * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify
+                #   the hash.
+                #   secretSize (size_t): Length or extent of the data referenced by `secret`.
+                #   seed (XXH64_hash_t): Seed mixed into the hash calculation.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_83f58f6ceabf9915
                 XXH3_len_129to240_64b:
                     return: c.LMXC99_XXH_XXH3_len_129to240_64b(input len secret secretSize seed)
                 # Arguments:
-                #   input (const xxh_u8 * XXH_RESTRICT)
-                #   len (size_t)
-                #   secret (const xxh_u8 * XXH_RESTRICT)
-                #   secretSize (size_t)
-                #   seed (XXH64_hash_t)
+                #   input (const xxh_u8 * XXH_RESTRICT): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   secret (const xxh_u8 * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify
+                #   the hash.
+                #   secretSize (size_t): Length or extent of the data referenced by `secret`.
+                #   seed (XXH64_hash_t): Seed mixed into the hash calculation.
                 # For mid range keys, XXH3 uses a Mum-hash variant.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_678646b6106d5e10
                 XXH3_len_17to128_64b:
@@ -1743,7 +1642,7 @@ hash:
         mixed_ref_XXH32_state_t_const_void_ptr_size_t:
             statePtr_input_length_to_XXH_errorcode:
                 @XXH32_state_t: statePtr
-                const_void_ptr: input
+                const: @: input
                 size_t: length
                 return: XXH_errorcode
                 # Arguments:
@@ -1759,7 +1658,7 @@ hash:
         mixed_ref_XXH32_state_t_ref_const_XXH32_state_t:
             dst_state_src_state_to_void:
                 @XXH32_state_t: dst_state
-                @const_XXH32_state_t: src_state
+                const: @XXH32_state_t: src_state
                 # Arguments:
                 #   dst_state (XXH32_state_t *): The state to copy to.
                 #   src_state (const XXH32_state_t *): The state to copy from.
@@ -1771,12 +1670,14 @@ hash:
         mixed_ref_XXH64_hash_t_ref_const_XXH3_state_t_const_uchar_ptr:
             acc_state_secret_to_void:
                 @XXH64_hash_t: acc
-                @const_XXH3_state_t: state
-                const_uchar_ptr: secret
+                const: @XXH3_state_t: state
+                const: @uchar: secret
                 # Arguments:
-                #   acc (XXH64_hash_t *)
-                #   state (const XXH3_state_t *)
-                #   secret (const unsigned char *)
+                #   acc (XXH64_hash_t *): In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final reduction.
+                #   state (const XXH3_state_t *): Streaming XXH3 state containing accumulators, buffered input, total byte count
+                #   and secret selection.
+                #   secret (const unsigned char *): Noncryptographic secret/scrambling bytes mixed with input to diversify the
+                #   hash.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_3a591be4f0b84629
                 XXH3_digest_long:
                     c.LMXC99_XXH_XXH3_digest_long(acc state secret)
@@ -1886,9 +1787,10 @@ hash:
                 size_t: len
                 return: XXH_errorcode
                 # Arguments:
-                #   state (XXH_NOESCAPE XXH3_state_t *)
-                #   input (XXH_NOESCAPE const void *)
-                #   len (size_t)
+                #   state (XXH_NOESCAPE XXH3_state_t *): Streaming XXH3 state containing accumulators, buffered input, total byte
+                #   count and secret selection.
+                #   input (XXH_NOESCAPE const void *): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
                 # Both XXH3_64bits_update and XXH3_128bits_update use this routine.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_91f925b5ad5e4c93
                 XXH3_update_regular:
@@ -1967,7 +1869,7 @@ hash:
         mixed_ref_XXH_NOESCAPE_XXH64_state_t_ref_const_XXH64_state_t:
             dst_state_src_state_to_void:
                 @XXH_NOESCAPE_XXH64_state_t: dst_state
-                @const_XXH64_state_t: src_state
+                const: @XXH64_state_t: src_state
                 # Arguments:
                 #   dst_state (XXH_NOESCAPE XXH64_state_t *): The state to copy to.
                 #   src_state (const XXH64_state_t *): The state to copy from.
@@ -2191,8 +2093,8 @@ hash:
                 @: dst
                 XXH128_hash_t: h128
                 # Arguments:
-                #   dst (void *)
-                #   h128 (XXH128_hash_t)
+                #   dst (void *): In/out 16-byte secret region combined with the supplied 128-bit hash.
+                #   h128 (XXH128_hash_t): Two-word 128-bit hash mixed into the destination secret region.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_27070425e19cfa8f
                 XXH3_combine16:
                     c.LMXC99_XXH_XXH3_combine16(dst h128)
@@ -2202,33 +2104,33 @@ hash:
                 @: dst
                 xxh_u64: v64
                 # Arguments:
-                #   dst (void *)
-                #   v64 (xxh_u64)
+                #   dst (void *): Destination storage for the operation result.
+                #   v64 (xxh_u64): 64-bit value written to memory in little-endian byte order.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_ae623d17919ef79c
                 XXH_writeLE64:
                     c.LMXC99_XXH_XXH_writeLE64(dst v64)
         ---
         mixed_ref_const_xxh_u8_size_t_ref_const_xxh_u8_XXH64_hash_t:
             input_len_secret_seed_to_XXH_PUREF_XXH128_hash_t:
-                @const_xxh_u8: input
+                const: @xxh_u8: input
                 size_t: len
-                @const_xxh_u8: secret
+                const: @xxh_u8: secret
                 XXH64_hash_t: seed
                 return: XXH_PUREF_XXH128_hash_t
                 # Arguments:
-                #   input (const xxh_u8 *)
-                #   len (size_t)
-                #   secret (const xxh_u8 *)
-                #   seed (XXH64_hash_t)
+                #   input (const xxh_u8 *): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   secret (const xxh_u8 *): Noncryptographic secret/scrambling bytes mixed with input to diversify the hash.
+                #   seed (XXH64_hash_t): Seed mixed into the hash calculation.
                 # Assumption: `secret` size is >= XXH3_SECRET_SIZE_MIN
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_7dd0123d5a75a41e
                 XXH3_len_0to16_128b:
                     return: c.LMXC99_XXH_XXH3_len_0to16_128b(input len secret seed)
                 # Arguments:
-                #   input (const xxh_u8 *)
-                #   len (size_t)
-                #   secret (const xxh_u8 *)
-                #   seed (XXH64_hash_t)
+                #   input (const xxh_u8 *): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   secret (const xxh_u8 *): Noncryptographic secret/scrambling bytes mixed with input to diversify the hash.
+                #   seed (XXH64_hash_t): Seed mixed into the hash calculation.
                 # ========================================== XXH3 128 bits (a.k.a XXH128)
                 # ========================================== XXH3's 128-bit variant has better mixing and strength than the 64-bit
                 # variant, even without counting the significantly larger output size.
@@ -2236,81 +2138,82 @@ hash:
                 XXH3_len_1to3_128b:
                     return: c.LMXC99_XXH_XXH3_len_1to3_128b(input len secret seed)
                 # Arguments:
-                #   input (const xxh_u8 *)
-                #   len (size_t)
-                #   secret (const xxh_u8 *)
-                #   seed (XXH64_hash_t)
+                #   input (const xxh_u8 *): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   secret (const xxh_u8 *): Noncryptographic secret/scrambling bytes mixed with input to diversify the hash.
+                #   seed (XXH64_hash_t): Seed mixed into the hash calculation.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_437281d0da59dca0
                 XXH3_len_4to8_128b:
                     return: c.LMXC99_XXH_XXH3_len_4to8_128b(input len secret seed)
                 # Arguments:
-                #   input (const xxh_u8 *)
-                #   len (size_t)
-                #   secret (const xxh_u8 *)
-                #   seed (XXH64_hash_t)
+                #   input (const xxh_u8 *): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   secret (const xxh_u8 *): Noncryptographic secret/scrambling bytes mixed with input to diversify the hash.
+                #   seed (XXH64_hash_t): Seed mixed into the hash calculation.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_70ecacebdba8189f
                 XXH3_len_9to16_128b:
                     return: c.LMXC99_XXH_XXH3_len_9to16_128b(input len secret seed)
             ---
             input_len_secret_seed_to_XXH_PUREF_XXH64_hash_t:
-                @const_xxh_u8: input
+                const: @xxh_u8: input
                 size_t: len
-                @const_xxh_u8: secret
+                const: @xxh_u8: secret
                 XXH64_hash_t: seed
                 return: XXH_PUREF_XXH64_hash_t
                 # Arguments:
-                #   input (const xxh_u8 *)
-                #   len (size_t)
-                #   secret (const xxh_u8 *)
-                #   seed (XXH64_hash_t)
+                #   input (const xxh_u8 *): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   secret (const xxh_u8 *): Noncryptographic secret/scrambling bytes mixed with input to diversify the hash.
+                #   seed (XXH64_hash_t): Seed mixed into the hash calculation.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_1bb641face33291c
                 XXH3_len_0to16_64b:
                     return: c.LMXC99_XXH_XXH3_len_0to16_64b(input len secret seed)
                 # Arguments:
-                #   input (const xxh_u8 *)
-                #   len (size_t)
-                #   secret (const xxh_u8 *)
-                #   seed (XXH64_hash_t)
+                #   input (const xxh_u8 *): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   secret (const xxh_u8 *): Noncryptographic secret/scrambling bytes mixed with input to diversify the hash.
+                #   seed (XXH64_hash_t): Seed mixed into the hash calculation.
                 # At very short lengths, there isn't enough input to fully hide secrets, or use the entire secret.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_cde1f4dee991ba72
                 XXH3_len_1to3_64b:
                     return: c.LMXC99_XXH_XXH3_len_1to3_64b(input len secret seed)
                 # Arguments:
-                #   input (const xxh_u8 *)
-                #   len (size_t)
-                #   secret (const xxh_u8 *)
-                #   seed (XXH64_hash_t)
+                #   input (const xxh_u8 *): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   secret (const xxh_u8 *): Noncryptographic secret/scrambling bytes mixed with input to diversify the hash.
+                #   seed (XXH64_hash_t): Seed mixed into the hash calculation.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_561892d5a185d67b
                 XXH3_len_4to8_64b:
                     return: c.LMXC99_XXH_XXH3_len_4to8_64b(input len secret seed)
                 # Arguments:
-                #   input (const xxh_u8 *)
-                #   len (size_t)
-                #   secret (const xxh_u8 *)
-                #   seed (XXH64_hash_t)
+                #   input (const xxh_u8 *): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   secret (const xxh_u8 *): Noncryptographic secret/scrambling bytes mixed with input to diversify the hash.
+                #   seed (XXH64_hash_t): Seed mixed into the hash calculation.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_5c48a76a328d1805
                 XXH3_len_9to16_64b:
                     return: c.LMXC99_XXH_XXH3_len_9to16_64b(input len secret seed)
         ---
         mixed_ref_const_xxh_u8_size_t_xxh_u32_XXH_alignment:
             input_len_seed_align_to_XXH_PUREF_xxh_u32:
-                @const_xxh_u8: input
+                const: @xxh_u8: input
                 size_t: len
                 xxh_u32: seed
                 XXH_alignment: align
                 return: XXH_PUREF_xxh_u32
                 # Arguments:
-                #   input (const xxh_u8 *)
-                #   len (size_t)
-                #   seed (xxh_u32)
-                #   align (XXH_alignment)
+                #   input (const xxh_u8 *): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   seed (xxh_u32): Seed mixed into the hash calculation.
+                #   align (XXH_alignment): Selector indicating whether the input address satisfies the native-load alignment
+                #   requirement.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_4857118e968f6b43
                 XXH32_endian_align:
                     return: c.LMXC99_XXH_XXH32_endian_align(input len seed align)
         ---
         mixed_ref_const_xxh_u8_size_t_xxh_u64_XXH_alignment:
             input_len_seed_align_to_XXH_PUREF_xxh_u64:
-                @const_xxh_u8: input
+                const: @xxh_u8: input
                 size_t: len
                 xxh_u64: seed
                 XXH_alignment: align
@@ -2331,8 +2234,8 @@ hash:
                 @xxh_u32: acc
                 xxh_u32: seed
                 # Arguments:
-                #   acc (xxh_u32 *)
-                #   seed (xxh_u32)
+                #   acc (xxh_u32 *): Destination array for the initialized hash-accumulator lanes.
+                #   seed (xxh_u32): Seed mixed into the hash calculation.
                 # Sets up the initial accumulator state for XXH32().
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_2ee85297ab4566e6
                 XXH32_initAccs:
@@ -2343,8 +2246,8 @@ hash:
                 @xxh_u64: acc
                 xxh_u64: seed
                 # Arguments:
-                #   acc (xxh_u64 *)
-                #   seed (xxh_u64)
+                #   acc (xxh_u64 *): Destination array for the initialized hash-accumulator lanes.
+                #   seed (xxh_u64): Seed mixed into the hash calculation.
                 # Sets up the initial accumulator state for XXH64().
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_7ed2d2c8ea97a947
                 XXH64_initAccs:
@@ -2357,17 +2260,17 @@ hash:
                 uint32x4_t: rhs
                 return: uint64x2_t
                 # Arguments:
-                #   acc (uint64x2_t)
-                #   lhs (uint32x4_t)
-                #   rhs (uint32x4_t)
+                #   acc (uint64x2_t): 64-bit vector accumulator to which selected 32-bit lane products are added.
+                #   lhs (uint32x4_t): Input vector supplying the high or low lanes used as multiplication factors.
+                #   rhs (uint32x4_t): Input vector supplying the high or low lanes used as multiplication factors.
                 # XXH_vmlal_low_u32 Assume the compiler converts this to vmlal_high_u32 on aarch64
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_0c78c5dff01fe1c6
                 XXH_vmlal_high_u32:
                     return: c.LMXC99_XXH_XXH_vmlal_high_u32(acc lhs rhs)
                 # Arguments:
-                #   acc (uint64x2_t)
-                #   lhs (uint32x4_t)
-                #   rhs (uint32x4_t)
+                #   acc (uint64x2_t): 64-bit vector accumulator to which selected 32-bit lane products are added.
+                #   lhs (uint32x4_t): Input vector supplying the high or low lanes used as multiplication factors.
+                #   rhs (uint32x4_t): Input vector supplying the high or low lanes used as multiplication factors.
                 # `vmlal_u32` on low and high halves of a vector.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_d326d9fed76989a1
                 XXH_vmlal_low_u32:
@@ -2378,8 +2281,10 @@ hash:
                 void_ptr_XXH_RESTRICT: acc
                 const_void_ptr_XXH_RESTRICT: secret
                 # Arguments:
-                #   acc (void * XXH_RESTRICT)
-                #   secret (const void * XXH_RESTRICT)
+                #   acc (void * XXH_RESTRICT): In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final
+                #   reduction.
+                #   secret (const void * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify the
+                #   hash.
                 # Scrambles the accumulators after a large chunk has been read
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_31f0167e709bb7ef
                 XXH3_scrambleAcc_scalar:
@@ -2392,9 +2297,11 @@ hash:
                 const_void_ptr_XXH_RESTRICT: secret
                 return: XXH_TARGET_AVX2_void
                 # Arguments:
-                #   acc (void * XXH_RESTRICT)
-                #   input (const void * XXH_RESTRICT)
-                #   secret (const void * XXH_RESTRICT)
+                #   acc (void * XXH_RESTRICT): In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final
+                #   reduction.
+                #   input (const void * XXH_RESTRICT): Input data consumed by the operation.
+                #   secret (const void * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify the
+                #   hash.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_009908897a03fa16
                 XXH3_accumulate_512_avx2:
                     return: c.LMXC99_XXH_XXH3_accumulate_512_avx2(acc input secret)
@@ -2405,9 +2312,11 @@ hash:
                 const_void_ptr_XXH_RESTRICT: secret
                 return: XXH_TARGET_AVX512_void
                 # Arguments:
-                #   acc (void * XXH_RESTRICT)
-                #   input (const void * XXH_RESTRICT)
-                #   secret (const void * XXH_RESTRICT)
+                #   acc (void * XXH_RESTRICT): In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final
+                #   reduction.
+                #   input (const void * XXH_RESTRICT): Input data consumed by the operation.
+                #   secret (const void * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify the
+                #   hash.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_ff23e62f65cba257
                 XXH3_accumulate_512_avx512:
                     return: c.LMXC99_XXH_XXH3_accumulate_512_avx512(acc input secret)
@@ -2418,9 +2327,11 @@ hash:
                 const_void_ptr_XXH_RESTRICT: secret
                 return: XXH_TARGET_SSE2_void
                 # Arguments:
-                #   acc (void * XXH_RESTRICT)
-                #   input (const void * XXH_RESTRICT)
-                #   secret (const void * XXH_RESTRICT)
+                #   acc (void * XXH_RESTRICT): In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final
+                #   reduction.
+                #   input (const void * XXH_RESTRICT): Input data consumed by the operation.
+                #   secret (const void * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify the
+                #   hash.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_ee446b46233021e8
                 XXH3_accumulate_512_sse2:
                     return: c.LMXC99_XXH_XXH3_accumulate_512_sse2(acc input secret)
@@ -2430,53 +2341,67 @@ hash:
                 const_void_ptr_XXH_RESTRICT: input
                 const_void_ptr_XXH_RESTRICT: secret
                 # Arguments:
-                #   acc (void * XXH_RESTRICT)
-                #   input (const void * XXH_RESTRICT)
-                #   secret (const void * XXH_RESTRICT)
+                #   acc (void * XXH_RESTRICT): In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final
+                #   reduction.
+                #   input (const void * XXH_RESTRICT): Input data consumed by the operation.
+                #   secret (const void * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify the
+                #   hash.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_84074c1a3f10fcbd
                 XXH3_accumulate_512_lasx:
                     c.LMXC99_XXH_XXH3_accumulate_512_lasx(acc input secret)
                 # Arguments:
-                #   acc (void * XXH_RESTRICT)
-                #   input (const void * XXH_RESTRICT)
-                #   secret (const void * XXH_RESTRICT)
+                #   acc (void * XXH_RESTRICT): In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final
+                #   reduction.
+                #   input (const void * XXH_RESTRICT): Input data consumed by the operation.
+                #   secret (const void * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify the
+                #   hash.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_b3990102f9dfc80d
                 XXH3_accumulate_512_lsx:
                     c.LMXC99_XXH_XXH3_accumulate_512_lsx(acc input secret)
                 # Arguments:
-                #   acc (void * XXH_RESTRICT)
-                #   input (const void * XXH_RESTRICT)
-                #   secret (const void * XXH_RESTRICT)
+                #   acc (void * XXH_RESTRICT): In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final
+                #   reduction.
+                #   input (const void * XXH_RESTRICT): Input data consumed by the operation.
+                #   secret (const void * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify the
+                #   hash.
                 # The bulk processing loop for NEON and WASM SIMD128.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_b90b02e689959003
                 XXH3_accumulate_512_neon:
                     c.LMXC99_XXH_XXH3_accumulate_512_neon(acc input secret)
                 # Arguments:
-                #   acc (void * XXH_RESTRICT)
-                #   input (const void * XXH_RESTRICT)
-                #   secret (const void * XXH_RESTRICT)
+                #   acc (void * XXH_RESTRICT): In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final
+                #   reduction.
+                #   input (const void * XXH_RESTRICT): Input data consumed by the operation.
+                #   secret (const void * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify the
+                #   hash.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_16f86657219c14ca
                 XXH3_accumulate_512_rvv:
                     c.LMXC99_XXH_XXH3_accumulate_512_rvv(acc input secret)
                 # Arguments:
-                #   acc (void * XXH_RESTRICT)
-                #   input (const void * XXH_RESTRICT)
-                #   secret (const void * XXH_RESTRICT)
+                #   acc (void * XXH_RESTRICT): In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final
+                #   reduction.
+                #   input (const void * XXH_RESTRICT): Input data consumed by the operation.
+                #   secret (const void * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify the
+                #   hash.
                 # Processes a 64 byte block of data using the scalar path.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_69c5d7cbfa131357
                 XXH3_accumulate_512_scalar:
                     c.LMXC99_XXH_XXH3_accumulate_512_scalar(acc input secret)
                 # Arguments:
-                #   acc (void * XXH_RESTRICT)
-                #   input (const void * XXH_RESTRICT)
-                #   secret (const void * XXH_RESTRICT)
+                #   acc (void * XXH_RESTRICT): In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final
+                #   reduction.
+                #   input (const void * XXH_RESTRICT): Input data consumed by the operation.
+                #   secret (const void * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify the
+                #   hash.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_486603fd17bff0c3
                 XXH3_accumulate_512_sve:
                     c.LMXC99_XXH_XXH3_accumulate_512_sve(acc input secret)
                 # Arguments:
-                #   acc (void * XXH_RESTRICT)
-                #   input (const void * XXH_RESTRICT)
-                #   secret (const void * XXH_RESTRICT)
+                #   acc (void * XXH_RESTRICT): In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final
+                #   reduction.
+                #   input (const void * XXH_RESTRICT): Input data consumed by the operation.
+                #   secret (const void * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify the
+                #   hash.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_3316b566f7ea1fc2
                 XXH3_accumulate_512_vsx:
                     c.LMXC99_XXH_XXH3_accumulate_512_vsx(acc input secret)
@@ -2487,9 +2412,11 @@ hash:
                 void_const_ptr_XXH_RESTRICT: secret
                 size_t: lane
                 # Arguments:
-                #   acc (void * XXH_RESTRICT)
-                #   secret (void const * XXH_RESTRICT)
-                #   lane (size_t)
+                #   acc (void * XXH_RESTRICT): In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final
+                #   reduction.
+                #   secret (void const * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify the
+                #   hash.
+                #   lane (size_t): Zero-based accumulator-lane index processed by this scalar round.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_98ac6c434c155476
                 XXH3_scalarScrambleRound:
                     c.LMXC99_XXH_XXH3_scalarScrambleRound(acc secret lane)
@@ -2501,10 +2428,12 @@ hash:
                 void_const_ptr_XXH_RESTRICT: secret
                 size_t: lane
                 # Arguments:
-                #   acc (void * XXH_RESTRICT)
-                #   input (void const * XXH_RESTRICT)
-                #   secret (void const * XXH_RESTRICT)
-                #   lane (size_t)
+                #   acc (void * XXH_RESTRICT): In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final
+                #   reduction.
+                #   input (void const * XXH_RESTRICT): Input data consumed by the operation.
+                #   secret (void const * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify the
+                #   hash.
+                #   lane (size_t): Zero-based accumulator-lane index processed by this scalar round.
                 # Scalar round for `XXH3_accumulate_512_scalar`().
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_6448734258aaab42
                 XXH3_scalarRound:
@@ -2516,8 +2445,8 @@ hash:
                 xxh_u64: seed64
                 return: XXH_TARGET_AVX2_void
                 # Arguments:
-                #   customSecret (void * XXH_RESTRICT)
-                #   seed64 (xxh_u64)
+                #   customSecret (void * XXH_RESTRICT): Destination for the seed-derived secret bytes used by XXH3.
+                #   seed64 (xxh_u64): 64-bit seed selecting this hash's initial mixing values.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_2c812dbc84f99651
                 XXH3_initCustomSecret_avx2:
                     return: c.LMXC99_XXH_XXH3_initCustomSecret_avx2(customSecret seed64)
@@ -2527,8 +2456,8 @@ hash:
                 xxh_u64: seed64
                 return: XXH_TARGET_AVX512_void
                 # Arguments:
-                #   customSecret (void * XXH_RESTRICT)
-                #   seed64 (xxh_u64)
+                #   customSecret (void * XXH_RESTRICT): Destination for the seed-derived secret bytes used by XXH3.
+                #   seed64 (xxh_u64): 64-bit seed selecting this hash's initial mixing values.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_1033cd4bc5d1d922
                 XXH3_initCustomSecret_avx512:
                     return: c.LMXC99_XXH_XXH3_initCustomSecret_avx512(customSecret seed64)
@@ -2538,8 +2467,8 @@ hash:
                 xxh_u64: seed64
                 return: XXH_TARGET_SSE2_void
                 # Arguments:
-                #   customSecret (void * XXH_RESTRICT)
-                #   seed64 (xxh_u64)
+                #   customSecret (void * XXH_RESTRICT): Destination for the seed-derived secret bytes used by XXH3.
+                #   seed64 (xxh_u64): 64-bit seed selecting this hash's initial mixing values.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_ff8234e5a59128ac
                 XXH3_initCustomSecret_sse2:
                     return: c.LMXC99_XXH_XXH3_initCustomSecret_sse2(customSecret seed64)
@@ -2548,14 +2477,14 @@ hash:
                 void_ptr_XXH_RESTRICT: customSecret
                 xxh_u64: seed64
                 # Arguments:
-                #   customSecret (void * XXH_RESTRICT)
-                #   seed64 (xxh_u64)
+                #   customSecret (void * XXH_RESTRICT): Destination for the seed-derived secret bytes used by XXH3.
+                #   seed64 (xxh_u64): 64-bit seed selecting this hash's initial mixing values.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_77b97ff98d564099
                 XXH3_initCustomSecret_rvv:
                     c.LMXC99_XXH_XXH3_initCustomSecret_rvv(customSecret seed64)
                 # Arguments:
-                #   customSecret (void * XXH_RESTRICT)
-                #   seed64 (xxh_u64)
+                #   customSecret (void * XXH_RESTRICT): Destination for the seed-derived secret bytes used by XXH3.
+                #   seed64 (xxh_u64): 64-bit seed selecting this hash's initial mixing values.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_44822593dd8f2a21
                 XXH3_initCustomSecret_scalar:
                     c.LMXC99_XXH_XXH3_initCustomSecret_scalar(customSecret seed64)
@@ -2566,12 +2495,13 @@ hash:
                 xxh_u8_const_ptr_XXH_RESTRICT: input
                 size_t: len
                 XXH_alignment: align
-                return: @const_xxh_u8
+                return: const: @xxh_u8
                 # Arguments:
-                #   acc (xxh_u32 * XXH_RESTRICT)
-                #   input (xxh_u8 const * XXH_RESTRICT)
-                #   len (size_t)
-                #   align (XXH_alignment)
+                #   acc (xxh_u32 * XXH_RESTRICT): In/out accumulator lanes updated while consuming long input blocks.
+                #   input (xxh_u8 const * XXH_RESTRICT): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   align (XXH_alignment): Selector indicating whether the input address satisfies the native-load alignment
+                #   requirement.
                 # Consumes a block of data for XXH32().
                 # Result: the end input pointer.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_5218d1d4ff9231ce
@@ -2584,8 +2514,8 @@ hash:
                 int: shift
                 return: XXH_CONSTF_xxh_u64
                 # Arguments:
-                #   v64 (xxh_u64)
-                #   shift (int)
+                #   v64 (xxh_u64): Input word combined by XOR with its shifted copy.
+                #   shift (int): Number of bits by which the input word is shifted before XOR.
                 # Seems to produce slightly better code on GCC for some reason.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_158afc6641faedb2
                 XXH_xorshift64:
@@ -2598,10 +2528,12 @@ hash:
                 const_xxh_u8_ptr_XXH_RESTRICT: secret
                 size_t: nbStripes
                 # Arguments:
-                #   acc (xxh_u64 * XXH_RESTRICT)
-                #   input (const xxh_u8 * XXH_RESTRICT)
-                #   secret (const xxh_u8 * XXH_RESTRICT)
-                #   nbStripes (size_t)
+                #   acc (xxh_u64 * XXH_RESTRICT): In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final
+                #   reduction.
+                #   input (const xxh_u8 * XXH_RESTRICT): Input data consumed by the operation.
+                #   secret (const xxh_u8 * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify
+                #   the hash.
+                #   nbStripes (size_t): Number of 64-byte input stripes to accumulate.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_fdb288837f209c2b
                 XXH3_accumulate_sve:
                     c.LMXC99_XXH_XXH3_accumulate_sve(acc input secret nbStripes)
@@ -2616,13 +2548,15 @@ hash:
                 XXH3_f_accumulate: f_acc
                 XXH3_f_scrambleAcc: f_scramble
                 # Arguments:
-                #   acc (xxh_u64 * XXH_RESTRICT)
-                #   input (const xxh_u8 * XXH_RESTRICT)
-                #   len (size_t)
-                #   secret (const xxh_u8 * XXH_RESTRICT)
-                #   secretSize (size_t)
-                #   f_acc (XXH3_f_accumulate)
-                #   f_scramble (XXH3_f_scrambleAcc)
+                #   acc (xxh_u64 * XXH_RESTRICT): In/out array of 64-bit hash-accumulator lanes used for stripe mixing or final
+                #   reduction.
+                #   input (const xxh_u8 * XXH_RESTRICT): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   secret (const xxh_u8 * XXH_RESTRICT): Noncryptographic secret/scrambling bytes mixed with input to diversify
+                #   the hash.
+                #   secretSize (size_t): Length or extent of the data referenced by `secret`.
+                #   f_acc (XXH3_f_accumulate): Selected scalar or vectorized implementation for accumulating input stripes.
+                #   f_scramble (XXH3_f_scrambleAcc): Selected implementation for scrambling the accumulator lanes between blocks.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_524586ba69016a24
                 XXH3_hashLong_internal_loop:
                     c.LMXC99_XXH_XXH3_hashLong_internal_loop(acc input len secret secretSize f_acc f_scramble)
@@ -2638,7 +2572,7 @@ hash:
                 size_t: secretLimit
                 XXH3_f_accumulate: f_acc
                 XXH3_f_scrambleAcc: f_scramble
-                return: @const_xxh_u8
+                return: const: @xxh_u8
                 # Arguments:
                 #   acc (xxh_u64 * XXH_RESTRICT): Pointer to the 8 accumulator lanes
                 #   nbStripesSoFarPtr (size_t * XXH_RESTRICT): In/out pointer to the number of leftover stripes in the block*
@@ -2661,12 +2595,13 @@ hash:
                 xxh_u8_const_ptr_XXH_RESTRICT: input
                 size_t: len
                 XXH_alignment: align
-                return: @const_xxh_u8
+                return: const: @xxh_u8
                 # Arguments:
-                #   acc (xxh_u64 * XXH_RESTRICT)
-                #   input (xxh_u8 const * XXH_RESTRICT)
-                #   len (size_t)
-                #   align (XXH_alignment)
+                #   acc (xxh_u64 * XXH_RESTRICT): In/out accumulator lanes updated while consuming long input blocks.
+                #   input (xxh_u8 const * XXH_RESTRICT): Input data consumed by the operation.
+                #   len (size_t): Length of the input region in bytes.
+                #   align (XXH_alignment): Selector indicating whether the input address satisfies the native-load alignment
+                #   requirement.
                 # Consumes a block of data for XXH64().
                 # Result: the end input pointer.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_6eb37a2d22285302
@@ -2676,7 +2611,7 @@ hash:
         mixed_xxh_u64_ref_const_xxh_u8_size_t_XXH_alignment:
             hash_ptr_len_align_to_XXH_STATIC_XXH_PUREF_xxh_u64:
                 xxh_u64: hash
-                @const_xxh_u8: ptr
+                const: @xxh_u8: ptr
                 size_t: len
                 XXH_alignment: align
                 return: XXH_STATIC_XXH_PUREF_xxh_u64
@@ -2858,7 +2793,7 @@ hash:
         ---
         ref_const_XXH32_canonical_t:
             src_to_XXH_PUREF_XXH32_hash_t:
-                @const_XXH32_canonical_t: src
+                const: @XXH32_canonical_t: src
                 return: XXH_PUREF_XXH32_hash_t
                 # Arguments:
                 #   src (const XXH32_canonical_t *): The `XXH32_canonical_t` to convert.
@@ -2870,7 +2805,7 @@ hash:
         ---
         ref_const_XXH32_state_t:
             statePtr_to_XXH_PUREF_XXH32_hash_t:
-                @const_XXH32_state_t: statePtr
+                const: @XXH32_state_t: statePtr
                 return: XXH_PUREF_XXH32_hash_t
                 # Arguments:
                 #   statePtr (const XXH32_state_t *): The state struct to calculate the hash from.
@@ -2882,10 +2817,10 @@ hash:
         ---
         ref_const_xxh_u32:
             acc_to_XXH_PUREF_xxh_u32:
-                @const_xxh_u32: acc
+                const: @xxh_u32: acc
                 return: XXH_PUREF_xxh_u32
                 # Arguments:
-                #   acc (const xxh_u32 *)
+                #   acc (const xxh_u32 *): Input accumulator lanes folded into the final combined hash state.
                 # Merges the accumulator lanes together for XXH32()
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_e6443bdf92ae6edc
                 XXH32_mergeAccs:
@@ -2893,10 +2828,10 @@ hash:
         ---
         ref_const_xxh_u64:
             acc_to_XXH_PUREF_xxh_u64:
-                @const_xxh_u64: acc
+                const: @xxh_u64: acc
                 return: XXH_PUREF_xxh_u64
                 # Arguments:
-                #   acc (const xxh_u64 *)
+                #   acc (const xxh_u64 *): Input accumulator lanes folded into the final combined hash state.
                 # Merges the accumulator lanes together for XXH64()
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_b2d79ba51ae27877
                 XXH64_mergeAccs:
@@ -2988,14 +2923,14 @@ hash:
                 xxh_u32x4: b
                 return: xxh_u64x2
                 # Arguments:
-                #   a (xxh_u32x4)
-                #   b (xxh_u32x4)
+                #   a (xxh_u32x4): Input vector supplying the even or odd 32-bit lanes selected by this multiplication.
+                #   b (xxh_u32x4): Input vector supplying the even or odd 32-bit lanes selected by this multiplication.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_cc39d506f9a17030
                 XXH_vec_mule:
                     return: c.LMXC99_XXH_XXH_vec_mule(a b)
                 # Arguments:
-                #   a (xxh_u32x4)
-                #   b (xxh_u32x4)
+                #   a (xxh_u32x4): Input vector supplying the even or odd 32-bit lanes selected by this multiplication.
+                #   b (xxh_u32x4): Input vector supplying the even or odd 32-bit lanes selected by this multiplication.
                 # Adapted from https://github.com/google/highwayhash/blob/master/highwayhash/hh_vsx.h.
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_dd9e7909556c6d06
                 XXH_vec_mulo:
@@ -3018,9 +2953,9 @@ hash:
                 xxh_u64: acc
                 return: xxh_u64
                 # Arguments:
-                #   lhs (xxh_u64)
-                #   rhs (xxh_u64)
-                #   acc (xxh_u64)
+                #   lhs (xxh_u64): Integer operand whose low 32 bits participate in the product.
+                #   rhs (xxh_u64): Integer operand whose low 32 bits participate in the product.
+                #   acc (xxh_u64): 64-bit addend combined with the 32-by-32-bit product.
                 # In XXH3_scalarRound(), GCC and Clang have a similar codegen issue, where they emit an excess mask and a full
                 # 64-bit multiply-add (MADD X-form).
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_afa73e02fa14ab14
@@ -3065,12 +3000,22 @@ hash:
                 xxh_u64x2: val
                 return: xxh_u64x2
                 # Arguments:
-                #   val (xxh_u64x2)
+                #   val (xxh_u64x2): Vector whose element byte order is reversed.
                 # A polyfill for POWER9's vec_revb().
                 # Usage and sources: help/text_hash_extra_xxhash_modern.md#method-capi_707a0b2461c70f17
                 XXH_vec_revb:
                     return: c.LMXC99_XXH_XXH_vec_revb(val)
         ---
+        xxh_u8:
+            []char: lmxType "xxh_u8"
+            []char: cType "xxh_u8"
+            []char: cRole "any"
+            []char: header "lmx_xxhash_modern.h"
+            []char: binding "native_alias"
+            []char: component "text_hash_extra:xxhash_modern"
+            []char: target "LMX::xxhash_modern"
+            []char: source "third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         xxh_u8_const_ptr_XXH_RESTRICT:
             []char: lmxType "xxh_u8_const_ptr_XXH_RESTRICT"
             []char: cType "xxh_u8 const * XXH_RESTRICT"

@@ -54,7 +54,7 @@ HasSqlite354:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zPassPhrase` | `const_char_ptr` | Фраза активации |
+| `zPassPhrase` | `const: @char` | Фраза активации |
 
 ```c
 SQLITE_API void sqlite3_activate_cerod ( const char * zPassPhrase )
@@ -62,13 +62,13 @@ SQLITE_API void sqlite3_activate_cerod ( const char * zPassPhrase )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_activate_cerod`](../db.lm2#L24776):**
+**Форма вызова [`sqlite3_activate_cerod`](../db.lm2#L24433):**
 
 ```lm2
 db\sql\sqlite3\activate_cerod(input_zPassPhrase)
 ```
 
-Источник: [sqlite3.h:6831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6831) · [sqlite3.h:6835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6835) · [sqlite3.c:7157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7157)
+Источник: [sqlite3.h:6831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6831) · [Адаптер LMX: db.lm2:24428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24428) · [sqlite3.h:6835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6835) · [Адаптер LMX: db.lm2:24428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24428) · [sqlite3.c:7157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-7157)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -93,7 +93,7 @@ SQLITE_API void * sqlite3_aggregate_context ( sqlite3_context * , int nBytes )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`sqlite3_aggregate_context`](../db.lm2#L26694):**
+**Форма вызова [`sqlite3_aggregate_context`](../db.lm2#L26375):**
 
 ```lm2
 db\sql\sqlite3\aggregate_context(input_arg1 input_nBytes)
@@ -128,7 +128,7 @@ Allocate or return the aggregate context for a user function.  A new
 
 **Реализация C:** [sqlite3.c:94459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94459)
 
-Источник: [sqlite3.c:94454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94454) · [sqlite3.h:6260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6260) · [sqlite3.h:6303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6303) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Источник: [sqlite3.c:94454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94454) · [sqlite3.h:6260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6260) · [Адаптер LMX: db.lm2:26363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26363) · [sqlite3.h:6303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6303) · [Адаптер LMX: db.lm2:26363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26363) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:26363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26363)
 
 **По теме:** [DevDocs: sqlite3_aggregate_context](https://devdocs.io/sqlite/c3ref/aggregate_context) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_aggregate_context](https://www.sqlite.org/c3ref/aggregate_context.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -152,7 +152,7 @@ SQLITE_API SQLITE_DEPRECATED int sqlite3_aggregate_count ( sqlite3_context * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_aggregate_count`](../db.lm2#L29101):**
+**Форма вызова [`sqlite3_aggregate_count`](../db.lm2#L28837):**
 
 ```lm2
 db\sql\sqlite3\aggregate_count(input_arg1)
@@ -177,7 +177,7 @@ Return the number of times the Step function of an aggregate has been
 
 **Реализация C:** [sqlite3.c:94568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94568)
 
-Источник: [sqlite3.c:94559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94559) · [sqlite3.h:6041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6041) · [sqlite3.h:6052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6052) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Источник: [sqlite3.c:94559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94559) · [sqlite3.h:6041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6041) · [Адаптер LMX: db.lm2:28827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28827) · [sqlite3.h:6052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6052) · [Адаптер LMX: db.lm2:28827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28827) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:28827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28827)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -201,7 +201,7 @@ SQLITE_API int sqlite3_auto_extension ( void ( * xEntryPoint ) ( void ) )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_auto_extension`](../db.lm2#L29748):**
+**Форма вызова [`sqlite3_auto_extension`](../db.lm2#L29487):**
 
 ```lm2
 db\sql\sqlite3\auto_extension(input_xEntryPoint)
@@ -231,7 +231,7 @@ Register a statically linked extension that is automatically
 
 **Реализация C:** [sqlite3.c:144512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144512)
 
-Источник: [sqlite3.c:144508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L144508) · [sqlite3.h:7657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7657) · [sqlite3.h:7693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7693)
+Источник: [sqlite3.c:144508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144508) · [sqlite3.h:7657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7657) · [Адаптер LMX: db.lm2:29477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29477) · [sqlite3.h:7693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7693) · [Адаптер LMX: db.lm2:29477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29477)
 
 **По теме:** [DevDocs: sqlite3_auto_extension](https://devdocs.io/sqlite/c3ref/auto_extension) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_auto_extension](https://www.sqlite.org/c3ref/auto_extension.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -258,7 +258,7 @@ SQLITE_API int sqlite3_autovacuum_pages ( sqlite3 * db , unsigned int ( * ) ( vo
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_autovacuum_pages`](../db.lm2#L27457):**
+**Форма вызова [`sqlite3_autovacuum_pages`](../db.lm2#L27163):**
 
 ```lm2
 db\sql\sqlite3\autovacuum_pages(input_db input_arg2 input_arg3 input_arg4)
@@ -287,7 +287,7 @@ unsigned int demonstration_autovac_pages_callback( void *pClientData, const char
 
 **Реализация C:** [sqlite3.c:190825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190825)
 
-Источник: [sqlite3.h:7214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7214) · [sqlite3.h:7272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7272) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.h:7214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7214) · [Адаптер LMX: db.lm2:27145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27145) · [sqlite3.h:7272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7272) · [Адаптер LMX: db.lm2:27145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27145) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:27145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27145)
 
 **По теме:** [DevDocs: sqlite3_autovacuum_pages](https://devdocs.io/sqlite/c3ref/autovacuum_pages) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_autovacuum_pages](https://www.sqlite.org/c3ref/autovacuum_pages.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -311,7 +311,7 @@ SQLITE_API int sqlite3_backup_finish ( sqlite3_backup * p )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_backup_finish`](../db.lm2#L29019):**
+**Форма вызова [`sqlite3_backup_finish`](../db.lm2#L28755):**
 
 ```lm2
 db\sql\sqlite3\backup_finish(input_p)
@@ -319,7 +319,7 @@ db\sql\sqlite3\backup_finish(input_p)
 
 **Реализация C:** [sqlite3.c:84986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-84986)
 
-Источник: [sqlite3.c:84983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L84983) · [sqlite3.h:9843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9843)
+Источник: [sqlite3.c:84983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-84983) · [sqlite3.h:9843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9843) · [Адаптер LMX: db.lm2:28749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28749)
 
 **По теме:** [DevDocs: sqlite3_backup_finish](https://devdocs.io/sqlite/c3ref/backup_finish) · [Википедия: Резервное копирование](https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B7%D0%B5%D1%80%D0%B2%D0%BD%D0%BE%D0%B5_%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_backup_finish](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backupfinish) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -334,9 +334,9 @@ db\sql\sqlite3\backup_finish(input_p)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pDest` | `@sqlite3` | Handle целевой database |
-| `zDestName` | `const_char_ptr` | Имя целевой database |
+| `zDestName` | `const: @char` | Имя целевой database |
 | `pSource` | `@sqlite3` | Handle исходной database |
-| `zSourceName` | `const_char_ptr` | Имя исходной database |
+| `zSourceName` | `const: @char` | Имя исходной database |
 
 **Тип результата LMX:** `@sqlite3_backup`.
 
@@ -346,7 +346,7 @@ SQLITE_API sqlite3_backup * sqlite3_backup_init ( sqlite3 * pDest , const char *
 
 **Нативный результат:** `sqlite3_backup *`.
 
-**Форма вызова [`sqlite3_backup_init`](../db.lm2#L26270):**
+**Форма вызова [`sqlite3_backup_init`](../db.lm2#L25927):**
 
 ```lm2
 db\sql\sqlite3\backup_init(input_pDest input_zDestName input_pSource input_zSourceName)
@@ -434,7 +434,7 @@ Other techniques for safely creating a consistent backup of an SQLite database i
 
 **Реализация C:** [sqlite3.c:84529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-84529)
 
-Источник: [sqlite3.h:9640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9640) · [sqlite3.h:9836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9836) · [sqlite3.c:10158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10158) · [sqlite3.c:10160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10160) · [sqlite3.c:10159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10159) · [sqlite3.c:10161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10161)
+Источник: [sqlite3.h:9640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9640) · [Адаптер LMX: db.lm2:25912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25912) · [sqlite3.h:9836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9836) · [Адаптер LMX: db.lm2:25912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25912) · [sqlite3.c:10158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-10158) · [sqlite3.c:10160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-10160) · [sqlite3.c:10159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-10159) · [sqlite3.c:10161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-10161)
 
 **По теме:** [DevDocs: sqlite3_backup_init](https://devdocs.io/sqlite/c3ref/backup_finish) · [Википедия: Резервное копирование](https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B7%D0%B5%D1%80%D0%B2%D0%BD%D0%BE%D0%B5_%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_backup_init](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backupinit) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -458,7 +458,7 @@ SQLITE_API int sqlite3_backup_pagecount ( sqlite3_backup * p )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_backup_pagecount`](../db.lm2#L29025):**
+**Форма вызова [`sqlite3_backup_pagecount`](../db.lm2#L28761):**
 
 ```lm2
 db\sql\sqlite3\backup_pagecount(input_p)
@@ -478,7 +478,7 @@ int: atLeast16 measured >= 16
 
 **Реализация C:** [sqlite3.c:85056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-85056)
 
-Источник: [sqlite3.c:85052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L85052) · [sqlite3.h:9845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9845)
+Источник: [sqlite3.c:85052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-85052) · [sqlite3.h:9845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9845) · [Адаптер LMX: db.lm2:28749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28749)
 
 **По теме:** [DevDocs: sqlite3_backup_pagecount](https://devdocs.io/sqlite/c3ref/backup_finish) · [Википедия: Резервное копирование](https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B7%D0%B5%D1%80%D0%B2%D0%BD%D0%BE%D0%B5_%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_backup_pagecount](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backuppagecount) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -502,7 +502,7 @@ SQLITE_API int sqlite3_backup_remaining ( sqlite3_backup * p )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_backup_remaining`](../db.lm2#L29031):**
+**Форма вызова [`sqlite3_backup_remaining`](../db.lm2#L28767):**
 
 ```lm2
 db\sql\sqlite3\backup_remaining(input_p)
@@ -510,7 +510,7 @@ db\sql\sqlite3\backup_remaining(input_p)
 
 **Реализация C:** [sqlite3.c:85042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-85042)
 
-Источник: [sqlite3.c:85038](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L85038) · [sqlite3.h:9844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9844)
+Источник: [sqlite3.c:85038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-85038) · [sqlite3.h:9844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9844) · [Адаптер LMX: db.lm2:28749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28749)
 
 **По теме:** [DevDocs: sqlite3_backup_remaining](https://devdocs.io/sqlite/c3ref/backup_finish) · [Википедия: Резервное копирование](https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B7%D0%B5%D1%80%D0%B2%D0%BD%D0%BE%D0%B5_%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_backup_remaining](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backupremaining) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -535,7 +535,7 @@ SQLITE_API int sqlite3_backup_step ( sqlite3_backup * p , int nPage )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_backup_step`](../db.lm2#L25291):**
+**Форма вызова [`sqlite3_backup_step`](../db.lm2#L24931):**
 
 ```lm2
 db\sql\sqlite3\backup_step(input_p input_nPage)
@@ -543,7 +543,7 @@ db\sql\sqlite3\backup_step(input_p input_nPage)
 
 **Реализация C:** [sqlite3.c:84713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-84713)
 
-Источник: [sqlite3.c:84710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L84710) · [sqlite3.h:9842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9842)
+Источник: [sqlite3.c:84710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-84710) · [sqlite3.h:9842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9842) · [Адаптер LMX: db.lm2:24922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24922)
 
 **По теме:** [DevDocs: sqlite3_backup_step](https://devdocs.io/sqlite/c3ref/backup_finish) · [Википедия: Резервное копирование](https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B7%D0%B5%D1%80%D0%B2%D0%BD%D0%BE%D0%B5_%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_backup_step](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backupstep) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -604,7 +604,7 @@ binding значений к подготовленным операторам
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 | `arg2` | `int` | Индекс SQL-параметра подготовленного оператора, начиная с единицы. † |
-| `arg3` | `const_void_ptr` | Текстовое или двоичное значение для связывания с выбранным SQL-параметром. † |
+| `arg3` | `const: @` | Текстовое или двоичное значение для связывания с выбранным SQL-параметром. † |
 | `n` | `int` | Длина связываемого значения или заполненного нулями blob в байтах; текстовые API также задают соглашение об отрицательной длине для строки с завершающим нулём там, где оно поддержано. † |
 | `arg5` | `sqlite3_bind_blob_arg5_callback` | Обработчик освобождения связанных данных приложения. † |
 
@@ -616,7 +616,7 @@ SQLITE_API int sqlite3_bind_blob ( sqlite3_stmt * , int , const void * , int n ,
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_bind_blob`](../db.lm2#L28052):**
+**Форма вызова [`sqlite3_bind_blob`](../db.lm2#L27772):**
 
 ```lm2
 db\sql\sqlite3\bind_blob(input_arg1 input_arg2 input_arg3 input_n input_arg5)
@@ -679,7 +679,7 @@ Bind a blob value to an SQL statement variable.
 
 **Реализация C:** [sqlite3.c:95071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95071)
 
-Источник: [sqlite3.c:95068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95068) · [sqlite3.h:4911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4911) · [sqlite3.h:5058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5058) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95071)
+Источник: [sqlite3.c:95068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95068) · [sqlite3.h:4911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4911) · [Адаптер LMX: db.lm2:27754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27754) · [sqlite3.h:5058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5058) · [Адаптер LMX: db.lm2:27754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27754) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27754) · [sqlite3.c:95071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95071)
 
 **По теме:** [DevDocs: sqlite3_bind_blob](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_blob](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -693,7 +693,7 @@ Bind a blob value to an SQL statement variable.
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 | `arg2` | `int` | Индекс SQL-параметра подготовленного оператора, начиная с единицы. † |
-| `arg3` | `const_void_ptr` | Текстовое или двоичное значение для связывания с выбранным SQL-параметром. † |
+| `arg3` | `const: @` | Текстовое или двоичное значение для связывания с выбранным SQL-параметром. † |
 | `arg4` | `sqlite3_uint64` | Длина связываемого значения или заполненного нулями blob в байтах; текстовые API также задают соглашение об отрицательной длине для строки с завершающим нулём там, где оно поддержано. † |
 | `arg5` | `sqlite3_bind_blob64_arg5_callback` | Обработчик освобождения связанных данных приложения. † |
 
@@ -705,7 +705,7 @@ SQLITE_API int sqlite3_bind_blob64 ( sqlite3_stmt * , int , const void * , sqlit
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_bind_blob64`](../db.lm2#L28090):**
+**Форма вызова [`sqlite3_bind_blob64`](../db.lm2#L27812):**
 
 ```lm2
 db\sql\sqlite3\bind_blob64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -713,7 +713,7 @@ db\sql\sqlite3\bind_blob64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg
 
 **Реализация C:** [sqlite3.c:95083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95083)
 
-Источник: [sqlite3.h:5059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5059) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95083](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95083)
+Источник: [sqlite3.h:5059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5059) · [Адаптер LMX: db.lm2:27797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27797) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27797) · [sqlite3.c:95083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95083)
 
 **По теме:** [DevDocs: sqlite3_bind_blob64](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_blob64](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -737,7 +737,7 @@ SQLITE_API int sqlite3_bind_double ( sqlite3_stmt * , int , double )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_bind_double`](../db.lm2#L28105):**
+**Форма вызова [`sqlite3_bind_double`](../db.lm2#L27827):**
 
 ```lm2
 db\sql\sqlite3\bind_double(input_arg1 input_arg2 input_arg3)
@@ -745,7 +745,7 @@ db\sql\sqlite3\bind_double(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [sqlite3.c:95093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95093)
 
-Источник: [sqlite3.h:5061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5061) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95093)
+Источник: [sqlite3.h:5061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5061) · [Адаптер LMX: db.lm2:27817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27817) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27817) · [sqlite3.c:95093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95093)
 
 **По теме:** [DevDocs: sqlite3_bind_double](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_double](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -769,7 +769,7 @@ SQLITE_API int sqlite3_bind_int ( sqlite3_stmt * , int , int )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_bind_int`](../db.lm2#L28120):**
+**Форма вызова [`sqlite3_bind_int`](../db.lm2#L27842):**
 
 ```lm2
 db\sql\sqlite3\bind_int(input_arg1 input_arg2 input_arg3)
@@ -777,7 +777,7 @@ db\sql\sqlite3\bind_int(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [sqlite3.c:95104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95104)
 
-Источник: [sqlite3.h:5062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5062) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95104)
+Источник: [sqlite3.h:5062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5062) · [Адаптер LMX: db.lm2:27832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27832) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27832) · [sqlite3.c:95104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95104)
 
 **По теме:** [DevDocs: sqlite3_bind_int](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_int](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -848,7 +848,7 @@ SQLITE_API int sqlite3_bind_int64 ( sqlite3_stmt * , int , sqlite3_int64 )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_bind_int64`](../db.lm2#L28288):**
+**Форма вызова [`sqlite3_bind_int64`](../db.lm2#L28012):**
 
 ```lm2
 db\sql\sqlite3\bind_int64(input_arg1 input_arg2 input_arg3)
@@ -856,7 +856,7 @@ db\sql\sqlite3\bind_int64(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [sqlite3.c:95107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95107)
 
-Источник: [sqlite3.h:5063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5063) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.h:5063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5063) · [Адаптер LMX: db.lm2:28002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28002) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:28002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28002)
 
 **По теме:** [DevDocs: sqlite3_bind_int64](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_int64](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -879,7 +879,7 @@ SQLITE_API int sqlite3_bind_null ( sqlite3_stmt * , int )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_bind_null`](../db.lm2#L27871):**
+**Форма вызова [`sqlite3_bind_null`](../db.lm2#L27588):**
 
 ```lm2
 db\sql\sqlite3\bind_null(input_arg1 input_arg2)
@@ -887,7 +887,7 @@ db\sql\sqlite3\bind_null(input_arg1 input_arg2)
 
 **Реализация C:** [sqlite3.c:95149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95149)
 
-Источник: [sqlite3.h:5064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5064) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95149)
+Источник: [sqlite3.h:5064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5064) · [Адаптер LMX: db.lm2:27580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27580) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27580) · [sqlite3.c:95149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95149)
 
 **По теме:** [DevDocs: sqlite3_bind_null](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_null](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -911,7 +911,7 @@ SQLITE_API int sqlite3_bind_parameter_count ( sqlite3_stmt * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_bind_parameter_count`](../db.lm2#L29338):**
+**Форма вызова [`sqlite3_bind_parameter_count`](../db.lm2#L29076):**
 
 ```lm2
 db\sql\sqlite3\bind_parameter_count(input_arg1)
@@ -947,7 +947,7 @@ Return the number of wildcards that can be potentially bound to.
 
 **Реализация C:** [sqlite3.c:95284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95284)
 
-Источник: [sqlite3.c:95280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95280) · [sqlite3.h:5074](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5074) · [sqlite3.h:5093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5093) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:95280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95280) · [sqlite3.h:5074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5074) · [Адаптер LMX: db.lm2:29066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29066) · [sqlite3.h:5093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5093) · [Адаптер LMX: db.lm2:29066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29066) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:29066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29066)
 
 **По теме:** [DevDocs: sqlite3_bind_parameter_count](https://devdocs.io/sqlite/c3ref/bind_parameter_count) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_parameter_count](https://www.sqlite.org/c3ref/bind_parameter_count.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -962,7 +962,7 @@ index parameter с заданным именем
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
-| `zName` | `const_char_ptr` | Именованный SQL-параметр с префиксом имени, индекс связывания которого запрашивается. † |
+| `zName` | `const: @char` | Именованный SQL-параметр с префиксом имени, индекс связывания которого запрашивается. † |
 
 **Тип результата LMX:** `int`.
 
@@ -972,7 +972,7 @@ SQLITE_API int sqlite3_bind_parameter_index ( sqlite3_stmt * , const char * zNam
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_bind_parameter_index`](../db.lm2#L27742):**
+**Форма вызова [`sqlite3_bind_parameter_index`](../db.lm2#L27459):**
 
 ```lm2
 db\sql\sqlite3\bind_parameter_index(input_arg1 input_zName)
@@ -991,7 +991,7 @@ See also: sqlite3_bind() (`sqlite3_bind_blob`), `sqlite3_bind_parameter_count()`
 
 **Реализация C:** [sqlite3.c:95310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95310)
 
-Источник: [sqlite3.h:5123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5123) · [sqlite3.h:5139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5139) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.h:5123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5123) · [Адаптер LMX: db.lm2:27447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27447) · [sqlite3.h:5139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5139) · [Адаптер LMX: db.lm2:27447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27447) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27447)
 
 **По теме:** [DevDocs: sqlite3_bind_parameter_index](https://devdocs.io/sqlite/c3ref/bind_parameter_index) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_parameter_index](https://www.sqlite.org/c3ref/bind_parameter_index.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1008,7 +1008,7 @@ See also: sqlite3_bind() (`sqlite3_bind_blob`), `sqlite3_bind_parameter_count()`
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 | `arg2` | `int` | Индекс SQL-параметра подготовленного оператора, начиная с единицы. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 SQLITE_API const char * sqlite3_bind_parameter_name ( sqlite3_stmt * , int )
@@ -1016,7 +1016,7 @@ SQLITE_API const char * sqlite3_bind_parameter_name ( sqlite3_stmt * , int )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`sqlite3_bind_parameter_name`](../db.lm2#L27786):**
+**Форма вызова [`sqlite3_bind_parameter_name`](../db.lm2#L27503):**
 
 ```lm2
 db\sql\sqlite3\bind_parameter_name(input_arg1 input_arg2)
@@ -1044,7 +1044,7 @@ Return the name of a wildcard parameter.  Return NULL if the index
 
 **Реализация C:** [sqlite3.c:95295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95295)
 
-Источник: [sqlite3.c:95289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95289) · [sqlite3.h:5095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5095) · [sqlite3.h:5121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5121) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95295)
+Источник: [sqlite3.c:95289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95289) · [sqlite3.h:5095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5095) · [Адаптер LMX: db.lm2:27492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27492) · [sqlite3.h:5121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5121) · [Адаптер LMX: db.lm2:27492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27492) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27492) · [sqlite3.c:95295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95295)
 
 **По теме:** [DevDocs: sqlite3_bind_parameter_name](https://devdocs.io/sqlite/c3ref/bind_parameter_name) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_parameter_name](https://www.sqlite.org/c3ref/bind_parameter_name.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1059,7 +1059,7 @@ Return the name of a wildcard parameter.  Return NULL if the index
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 | `arg2` | `int` | Индекс SQL-параметра подготовленного оператора, начиная с единицы. † |
 | `arg3` | `@` | Указатель приложения, сохраняемый как типизированное значение SQL pointer. † |
-| `arg4` | `const_char_ptr` | Строковое имя типа для маркировки или проверки значения указателя приложения. † |
+| `arg4` | `const: @char` | Строковое имя типа для маркировки или проверки значения указателя приложения. † |
 | `arg5` | `sqlite3_bind_pointer_arg5_callback` | Деструктор, вызываемый, когда SQLite больше не нужен связанный указатель приложения. † |
 
 **Тип результата LMX:** `int`.
@@ -1070,7 +1070,7 @@ SQLITE_API int sqlite3_bind_pointer ( sqlite3_stmt * , int , void * , const char
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_bind_pointer`](../db.lm2#L28209):**
+**Форма вызова [`sqlite3_bind_pointer`](../db.lm2#L27933):**
 
 ```lm2
 db\sql\sqlite3\bind_pointer(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1078,7 +1078,7 @@ db\sql\sqlite3\bind_pointer(input_arg1 input_arg2 input_arg3 input_arg4 input_ar
 
 **Реализация C:** [sqlite3.c:95159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95159)
 
-Источник: [sqlite3.h:5070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5070) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95159)
+Источник: [sqlite3.h:5070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5070) · [Адаптер LMX: db.lm2:27918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27918) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27918) · [sqlite3.c:95159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95159)
 
 **По теме:** [DevDocs: sqlite3_bind_pointer](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_pointer](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1092,7 +1092,7 @@ db\sql\sqlite3\bind_pointer(input_arg1 input_arg2 input_arg3 input_arg4 input_ar
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 | `arg2` | `int` | Индекс SQL-параметра подготовленного оператора, начиная с единицы. † |
-| `arg3` | `const_char_ptr` | Текстовое или двоичное значение для связывания с выбранным SQL-параметром. † |
+| `arg3` | `const: @char` | Текстовое или двоичное значение для связывания с выбранным SQL-параметром. † |
 | `arg4` | `int` | Длина связываемого значения или заполненного нулями blob в байтах; текстовые API также задают соглашение об отрицательной длине для строки с завершающим нулём там, где оно поддержано. † |
 | `arg5` | `sqlite3_bind_text_arg5_callback` | Обработчик освобождения связанных данных приложения. † |
 
@@ -1104,7 +1104,7 @@ SQLITE_API int sqlite3_bind_text ( sqlite3_stmt * , int , const char * , int , v
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_bind_text`](../db.lm2#L28009):**
+**Форма вызова [`sqlite3_bind_text`](../db.lm2#L27727):**
 
 ```lm2
 db\sql\sqlite3\bind_text(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1112,7 +1112,7 @@ db\sql\sqlite3\bind_text(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 
 **Реализация C:** [sqlite3.c:95178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95178)
 
-Источник: [sqlite3.h:5065](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5065) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95178)
+Источник: [sqlite3.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5065) · [Адаптер LMX: db.lm2:27712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27712) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27712) · [sqlite3.c:95178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95178)
 
 **По теме:** [DevDocs: sqlite3_bind_text](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_text](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1126,7 +1126,7 @@ db\sql\sqlite3\bind_text(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 | `arg2` | `int` | Индекс SQL-параметра подготовленного оператора, начиная с единицы. † |
-| `arg3` | `const_void_ptr` | Текстовое или двоичное значение для связывания с выбранным SQL-параметром. † |
+| `arg3` | `const: @` | Текстовое или двоичное значение для связывания с выбранным SQL-параметром. † |
 | `arg4` | `int` | Длина связываемого значения или заполненного нулями blob в байтах; текстовые API также задают соглашение об отрицательной длине для строки с завершающим нулём там, где оно поддержано. † |
 | `arg5` | `sqlite3_bind_text16_arg5_callback` | Обработчик освобождения связанных данных приложения. † |
 
@@ -1138,7 +1138,7 @@ SQLITE_API int sqlite3_bind_text16 ( sqlite3_stmt * , int , const void * , int ,
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_bind_text16`](../db.lm2#L28071):**
+**Форма вызова [`sqlite3_bind_text16`](../db.lm2#L27792):**
 
 ```lm2
 db\sql\sqlite3\bind_text16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1146,7 +1146,7 @@ db\sql\sqlite3\bind_text16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg
 
 **Реализация C:** [sqlite3.c:95203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95203)
 
-Источник: [sqlite3.h:5066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5066) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95203)
+Источник: [sqlite3.h:5066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5066) · [Адаптер LMX: db.lm2:27777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27777) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27777) · [sqlite3.c:95203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95203)
 
 **По теме:** [DevDocs: sqlite3_bind_text16](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_text16](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1160,7 +1160,7 @@ db\sql\sqlite3\bind_text16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 | `arg2` | `int` | Индекс SQL-параметра подготовленного оператора, начиная с единицы. † |
-| `arg3` | `const_char_ptr` | Текстовое или двоичное значение для связывания с выбранным SQL-параметром. † |
+| `arg3` | `const: @char` | Текстовое или двоичное значение для связывания с выбранным SQL-параметром. † |
 | `arg4` | `sqlite3_uint64` | Длина связываемого значения или заполненного нулями blob в байтах; текстовые API также задают соглашение об отрицательной длине для строки с завершающим нулём там, где оно поддержано. † |
 | `arg5` | `sqlite3_bind_text64_arg5_callback` | Обработчик освобождения связанных данных приложения. † |
 | `encoding` | `uchar` | Код текстовой кодировки SQLite: UTF-8 или выбранный порядок байтов UTF-16. † |
@@ -1173,7 +1173,7 @@ SQLITE_API int sqlite3_bind_text64 ( sqlite3_stmt * , int , const char * , sqlit
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_bind_text64`](../db.lm2#L28030):**
+**Форма вызова [`sqlite3_bind_text64`](../db.lm2#L27749):**
 
 ```lm2
 db\sql\sqlite3\bind_text64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_encoding)
@@ -1181,7 +1181,7 @@ db\sql\sqlite3\bind_text64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg
 
 **Реализация C:** [sqlite3.c:95187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95187)
 
-Источник: [sqlite3.h:5067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5067) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95187)
+Источник: [sqlite3.h:5067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5067) · [Адаптер LMX: db.lm2:27732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27732) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27732) · [sqlite3.c:95187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95187)
 
 **По теме:** [DevDocs: sqlite3_bind_text64](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_text64](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1195,7 +1195,7 @@ db\sql\sqlite3\bind_text64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg
 |---|---|---|
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 | `arg2` | `int` | Индекс SQL-параметра подготовленного оператора, начиная с единицы. † |
-| `arg3` | `@const_sqlite3_value` | Значение SQLite с динамическим типом: целое, число с плавающей точкой, текст, BLOB либо SQL NULL. |
+| `arg3` | `const: @sqlite3_value` | Значение SQLite с динамическим типом: целое, число с плавающей точкой, текст, BLOB либо SQL NULL. |
 
 **Тип результата LMX:** `int`.
 
@@ -1205,7 +1205,7 @@ SQLITE_API int sqlite3_bind_value ( sqlite3_stmt * , int , const sqlite3_value *
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_bind_value`](../db.lm2#L28273):**
+**Форма вызова [`sqlite3_bind_value`](../db.lm2#L27997):**
 
 ```lm2
 db\sql\sqlite3\bind_value(input_arg1 input_arg2 input_arg3)
@@ -1213,7 +1213,7 @@ db\sql\sqlite3\bind_value(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [sqlite3.c:95213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95213)
 
-Источник: [sqlite3.h:5069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5069) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95213) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.h:5069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5069) · [Адаптер LMX: db.lm2:27986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27986) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27986) · [sqlite3.c:95213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95213) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:27986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27986)
 
 **По теме:** [DevDocs: sqlite3_bind_value](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_value](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1237,7 +1237,7 @@ SQLITE_API int sqlite3_bind_zeroblob ( sqlite3_stmt * , int , int n )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_bind_zeroblob`](../db.lm2#L28134):**
+**Форма вызова [`sqlite3_bind_zeroblob`](../db.lm2#L27857):**
 
 ```lm2
 db\sql\sqlite3\bind_zeroblob(input_arg1 input_arg2 input_n)
@@ -1245,7 +1245,7 @@ db\sql\sqlite3\bind_zeroblob(input_arg1 input_arg2 input_n)
 
 **Реализация C:** [sqlite3.c:95247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95247)
 
-Источник: [sqlite3.h:5071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5071) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95247)
+Источник: [sqlite3.h:5071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5071) · [Адаптер LMX: db.lm2:27846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27846) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27846) · [sqlite3.c:95247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95247)
 
 **По теме:** [DevDocs: sqlite3_bind_zeroblob](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_zeroblob](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1269,7 +1269,7 @@ SQLITE_API int sqlite3_bind_zeroblob64 ( sqlite3_stmt * , int , sqlite3_uint64 )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_bind_zeroblob64`](../db.lm2#L28303):**
+**Форма вызова [`sqlite3_bind_zeroblob64`](../db.lm2#L28028):**
 
 ```lm2
 db\sql\sqlite3\bind_zeroblob64(input_arg1 input_arg2 input_arg3)
@@ -1277,7 +1277,7 @@ db\sql\sqlite3\bind_zeroblob64(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [sqlite3.c:95262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95262)
 
-Источник: [sqlite3.h:5072](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5072) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95262)
+Источник: [sqlite3.h:5072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5072) · [Адаптер LMX: db.lm2:28017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28017) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:28017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28017) · [sqlite3.c:95262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95262)
 
 **По теме:** [DevDocs: sqlite3_bind_zeroblob64](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_zeroblob64](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1301,7 +1301,7 @@ SQLITE_API int sqlite3_blob_bytes ( sqlite3_blob * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_blob_bytes`](../db.lm2#L29045):**
+**Форма вызова [`sqlite3_blob_bytes`](../db.lm2#L28781):**
 
 ```lm2
 db\sql\sqlite3\blob_bytes(input_arg1)
@@ -1325,7 +1325,7 @@ Query a blob handle for the size of the data.
 
 **Реализация C:** [sqlite3.c:106341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-106341)
 
-Источник: [sqlite3.c:106335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L106335) · [sqlite3.h:8278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8278) · [sqlite3.h:8292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8292) · [sqlite3.c:106341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L106341)
+Источник: [sqlite3.c:106335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-106335) · [sqlite3.h:8278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8278) · [Адаптер LMX: db.lm2:28772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28772) · [sqlite3.h:8292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8292) · [Адаптер LMX: db.lm2:28772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28772) · [sqlite3.c:106341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-106341)
 
 **По теме:** [DevDocs: sqlite3_blob_bytes](https://devdocs.io/sqlite/c3ref/blob_bytes) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_blob_bytes](https://www.sqlite.org/c3ref/blob_bytes.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1349,7 +1349,7 @@ SQLITE_API int sqlite3_blob_close ( sqlite3_blob * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_blob_close`](../db.lm2#L29053):**
+**Форма вызова [`sqlite3_blob_close`](../db.lm2#L28789):**
 
 ```lm2
 db\sql\sqlite3\blob_close(input_arg1)
@@ -1373,7 +1373,7 @@ Close a blob handle that was previously created using
 
 **Реализация C:** [sqlite3.c:106213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-106213)
 
-Источник: [sqlite3.c:106209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L106209) · [sqlite3.h:8255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8255) · [sqlite3.h:8276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8276) · [sqlite3.c:106213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L106213)
+Источник: [sqlite3.c:106209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-106209) · [sqlite3.h:8255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8255) · [Адаптер LMX: db.lm2:28772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28772) · [sqlite3.h:8276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8276) · [Адаптер LMX: db.lm2:28772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28772) · [sqlite3.c:106213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-106213)
 
 **По теме:** [DevDocs: sqlite3_blob_close](https://devdocs.io/sqlite/c3ref/blob_close) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_blob_close](https://www.sqlite.org/c3ref/blob_close.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1388,9 +1388,9 @@ Close a blob handle that was previously created using
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zDb` | `const_char_ptr` | Имя подключённой базы SQLite. † |
-| `zTable` | `const_char_ptr` | Имя SQL-таблицы с целевыми данными. † |
-| `zColumn` | `const_char_ptr` | Имя SQL-столбца с целевым blob. † |
+| `zDb` | `const: @char` | Имя подключённой базы SQLite. † |
+| `zTable` | `const: @char` | Имя SQL-таблицы с целевыми данными. † |
+| `zColumn` | `const: @char` | Имя SQL-столбца с целевым blob. † |
 | `iRow` | `sqlite3_int64` | Rowid, идентифицирующий целевую строку базы. † |
 | `flags` | `int` | Признак открытия дескриптора инкрементального blob для записи вместо доступа только на чтение. † |
 | `ppBlob` | `@@sqlite3_blob` | Дескриптор поэтапного доступа к значению BLOB в SQLite. † |
@@ -1403,7 +1403,7 @@ SQLITE_API int sqlite3_blob_open ( sqlite3 * , const char * zDb , const char * z
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_blob_open`](../db.lm2#L25858):**
+**Форма вызова [`sqlite3_blob_open`](../db.lm2#L25500):**
 
 ```lm2
 db\sql\sqlite3\blob_open(input_arg1 input_zDb input_zTable input_zColumn input_iRow input_flags input_ppBlob)
@@ -1453,7 +1453,7 @@ See also: `sqlite3_blob_close()`, `sqlite3_blob_reopen()`, `sqlite3_blob_read()`
 
 **Реализация C:** [sqlite3.c:105974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-105974)
 
-Источник: [sqlite3.h:8137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8137) · [sqlite3.h:8220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8220) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.h:8137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8137) · [Адаптер LMX: db.lm2:25478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25478) · [sqlite3.h:8220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8220) · [Адаптер LMX: db.lm2:25478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25478) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:25478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25478)
 
 **По теме:** [DevDocs: sqlite3_blob_open](https://devdocs.io/sqlite/c3ref/blob_open) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_blob_open](https://www.sqlite.org/c3ref/blob_open.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1480,7 +1480,7 @@ SQLITE_API int sqlite3_blob_read ( sqlite3_blob * , void * Z , int N , int iOffs
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_blob_read`](../db.lm2#L25330):**
+**Форма вызова [`sqlite3_blob_read`](../db.lm2#L24970):**
 
 ```lm2
 db\sql\sqlite3\blob_read(input_arg1 input_Z input_N input_iOffset)
@@ -1509,7 +1509,7 @@ Read data from a blob handle.
 
 **Реализация C:** [sqlite3.c:106324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-106324)
 
-Источник: [sqlite3.c:106321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L106321) · [sqlite3.h:8294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8294) · [sqlite3.h:8321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8321) · [sqlite3.c:106324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L106324)
+Источник: [sqlite3.c:106321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-106321) · [sqlite3.h:8294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8294) · [Адаптер LMX: db.lm2:24955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24955) · [sqlite3.h:8321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8321) · [Адаптер LMX: db.lm2:24955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24955) · [sqlite3.c:106324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-106324)
 
 **По теме:** [DevDocs: sqlite3_blob_read](https://devdocs.io/sqlite/c3ref/blob_read) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_blob_read](https://www.sqlite.org/c3ref/blob_read.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1534,7 +1534,7 @@ SQLITE_API int sqlite3_blob_reopen ( sqlite3_blob * , sqlite3_int64 )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_blob_reopen`](../db.lm2#L25346):**
+**Форма вызова [`sqlite3_blob_reopen`](../db.lm2#L24986):**
 
 ```lm2
 db\sql\sqlite3\blob_reopen(input_arg1 input_arg2)
@@ -1564,7 +1564,7 @@ Move an existing blob handle to point to a different row of the same
 
 **Реализация C:** [sqlite3.c:106356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-106356)
 
-Источник: [sqlite3.c:106346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L106346) · [sqlite3.h:8230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8230) · [sqlite3.h:8253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8253) · [sqlite3.c:106356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L106356)
+Источник: [sqlite3.c:106346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-106346) · [sqlite3.h:8230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8230) · [Адаптер LMX: db.lm2:24975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24975) · [sqlite3.h:8253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8253) · [Адаптер LMX: db.lm2:24975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24975) · [sqlite3.c:106356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-106356)
 
 **По теме:** [DevDocs: sqlite3_blob_reopen](https://devdocs.io/sqlite/c3ref/blob_reopen) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_blob_reopen](https://www.sqlite.org/c3ref/blob_reopen.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1579,7 +1579,7 @@ Move an existing blob handle to point to a different row of the same
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_blob` | Дескриптор поэтапного доступа к значению BLOB в SQLite. † |
-| `z` | `const_void_ptr` | Исходные байты для записи в открытый blob. † |
+| `z` | `const: @` | Исходные байты для записи в открытый blob. † |
 | `n` | `int` | Число байтов для записи в blob. † |
 | `iOffset` | `int` | Смещение в BLOB для поэтапной операции ввода-вывода. † |
 
@@ -1591,7 +1591,7 @@ SQLITE_API int sqlite3_blob_write ( sqlite3_blob * , const void * z , int n , in
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_blob_write`](../db.lm2#L25310):**
+**Форма вызова [`sqlite3_blob_write`](../db.lm2#L24950):**
 
 ```lm2
 db\sql\sqlite3\blob_write(input_arg1 input_z input_n input_iOffset)
@@ -1622,7 +1622,7 @@ Write data to a blob handle.
 
 **Реализация C:** [sqlite3.c:106331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-106331)
 
-Источник: [sqlite3.c:106328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L106328) · [sqlite3.h:8323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8323) · [sqlite3.h:8363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8363) · [sqlite3.c:106331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L106331)
+Источник: [sqlite3.c:106328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-106328) · [sqlite3.h:8323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8323) · [Адаптер LMX: db.lm2:24936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24936) · [sqlite3.h:8363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8363) · [Адаптер LMX: db.lm2:24936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24936) · [sqlite3.c:106331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-106331)
 
 **По теме:** [DevDocs: sqlite3_blob_write](https://devdocs.io/sqlite/c3ref/blob_write) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_blob_write](https://www.sqlite.org/c3ref/blob_write.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1648,7 +1648,7 @@ SQLITE_API int sqlite3_busy_handler ( sqlite3 * , int ( * ) ( void * , int ) , v
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_busy_handler`](../db.lm2#L27475):**
+**Форма вызова [`sqlite3_busy_handler`](../db.lm2#L27181):**
 
 ```lm2
 db\sql\sqlite3\busy_handler(input_arg1 input_arg2 input_arg3)
@@ -1684,7 +1684,7 @@ This routine sets the busy callback for an Sqlite database to the
 
 **Реализация C:** [sqlite3.c:190170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190170)
 
-Источник: [sqlite3.c:190166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190166) · [sqlite3.h:3009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3009) · [sqlite3.h:3068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3068) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:190170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190170)
+Источник: [sqlite3.c:190166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190166) · [sqlite3.h:3009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3009) · [Адаптер LMX: db.lm2:27168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27168) · [sqlite3.h:3068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3068) · [Адаптер LMX: db.lm2:27168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27168) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:27168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27168) · [sqlite3.c:190170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190170)
 
 **По теме:** [DevDocs: sqlite3_busy_handler](https://devdocs.io/sqlite/c3ref/busy_handler) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_busy_handler](https://www.sqlite.org/c3ref/busy_handler.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1709,7 +1709,7 @@ SQLITE_API int sqlite3_busy_timeout ( sqlite3 * , int ms )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_busy_timeout`](../db.lm2#L26879):**
+**Форма вызова [`sqlite3_busy_timeout`](../db.lm2#L26565):**
 
 ```lm2
 db\sql\sqlite3\busy_timeout(input_arg1 input_ms)
@@ -1735,7 +1735,7 @@ This routine installs a default busy handler that waits for the
 
 **Реализация C:** [sqlite3.c:190227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190227)
 
-Источник: [sqlite3.c:190223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190223) · [sqlite3.h:3070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3070) · [sqlite3.h:3091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3091) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:190223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190223) · [sqlite3.h:3070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3070) · [Адаптер LMX: db.lm2:26553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26553) · [sqlite3.h:3091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3091) · [Адаптер LMX: db.lm2:26553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26553) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:26553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26553)
 
 **По теме:** [DevDocs: sqlite3_busy_timeout](https://devdocs.io/sqlite/c3ref/busy_timeout) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_busy_timeout](https://www.sqlite.org/c3ref/busy_timeout.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1759,7 +1759,7 @@ SQLITE_API int sqlite3_cancel_auto_extension ( void ( * xEntryPoint ) ( void ) )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_cancel_auto_extension`](../db.lm2#L29882):**
+**Форма вызова [`sqlite3_cancel_auto_extension`](../db.lm2#L29622):**
 
 ```lm2
 db\sql\sqlite3\cancel_auto_extension(input_xEntryPoint)
@@ -1784,7 +1784,7 @@ Cancel a prior call to sqlite3_auto_extension.  Remove xInit from the
 
 **Реализация C:** [sqlite3.c:144562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144562)
 
-Источник: [sqlite3.c:144553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L144553) · [sqlite3.h:7695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7695) · [sqlite3.h:7705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7705)
+Источник: [sqlite3.c:144553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144553) · [sqlite3.h:7695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7695) · [Адаптер LMX: db.lm2:29612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29612) · [sqlite3.h:7705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7705) · [Адаптер LMX: db.lm2:29612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29612)
 
 **По теме:** [DevDocs: sqlite3_cancel_auto_extension](https://devdocs.io/sqlite/c3ref/cancel_auto_extension) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_cancel_auto_extension](https://www.sqlite.org/c3ref/cancel_auto_extension.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1813,7 +1813,7 @@ SQLITE_API int sqlite3_carray_bind ( sqlite3_stmt * pStmt , int i , void * aData
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_carray_bind`](../db.lm2#L28257):**
+**Форма вызова [`sqlite3_carray_bind`](../db.lm2#L27981):**
 
 ```lm2
 db\sql\sqlite3\carray_bind(input_pStmt input_i input_aData input_nData input_mFlags input_xDel)
@@ -1821,7 +1821,7 @@ db\sql\sqlite3\carray_bind(input_pStmt input_i input_aData input_nData input_mFl
 
 **Реализация C:** [sqlite3.c:235033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-235033)
 
-Источник: [sqlite3.c:235028](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L235028) · [sqlite3.h:11413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11413) · [sqlite3.c:11737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11737) · [sqlite3.c:11736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11736) · [sqlite3.c:11739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11739) · [sqlite3.c:11738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11738) · [sqlite3.c:11735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11735) · [sqlite3.c:11740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11740)
+Источник: [sqlite3.c:235028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-235028) · [sqlite3.h:11413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11413) · [Адаптер LMX: db.lm2:27964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27964) · [sqlite3.c:11737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11737) · [sqlite3.c:11736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11736) · [sqlite3.c:11739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11739) · [sqlite3.c:11738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11738) · [sqlite3.c:11735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11735) · [sqlite3.c:11740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11740)
 
 **По теме:** [DevDocs: sqlite3_carray_bind](https://devdocs.io/sqlite/c3ref/carray_bind) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_carray_bind](https://www.sqlite.org/c3ref/carray_bind.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1851,7 +1851,7 @@ SQLITE_API int sqlite3_carray_bind_v2 ( sqlite3_stmt * pStmt , int i , void * aD
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_carray_bind_v2`](../db.lm2#L28235):**
+**Форма вызова [`sqlite3_carray_bind_v2`](../db.lm2#L27959):**
 
 ```lm2
 db\sql\sqlite3\carray_bind_v2(input_pStmt input_i input_aData input_nData input_mFlags input_xDel input_pDel)
@@ -1886,7 +1886,7 @@ Invoke this interface in order to bind to the single-argument
 
 **Реализация C:** [sqlite3.c:234928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-234928)
 
-Источник: [sqlite3.c:234913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L234913) · [sqlite3.h:11374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11374) · [sqlite3.h:11404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11404) · [sqlite3.c:11728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11728) · [sqlite3.c:11727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11727) · [sqlite3.c:11730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11730) · [sqlite3.c:11729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11729) · [sqlite3.c:11732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11732) · [sqlite3.c:11726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11726) · [sqlite3.c:11731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11731)
+Источник: [sqlite3.c:234913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-234913) · [sqlite3.h:11374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11374) · [Адаптер LMX: db.lm2:27938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27938) · [sqlite3.h:11404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11404) · [Адаптер LMX: db.lm2:27938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27938) · [sqlite3.c:11728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11728) · [sqlite3.c:11727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11727) · [sqlite3.c:11730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11730) · [sqlite3.c:11729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11729) · [sqlite3.c:11732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11732) · [sqlite3.c:11726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11726) · [sqlite3.c:11731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11731)
 
 **По теме:** [DevDocs: sqlite3_carray_bind_v2](https://devdocs.io/sqlite/c3ref/carray_bind) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_carray_bind_v2](https://www.sqlite.org/c3ref/carray_bind.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1910,7 +1910,7 @@ SQLITE_API int sqlite3_changes ( sqlite3 * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_changes`](../db.lm2#L28808):**
+**Форма вызова [`sqlite3_changes`](../db.lm2#L28544):**
 
 ```lm2
 db\sql\sqlite3\changes(input_arg1)
@@ -1950,7 +1950,7 @@ See also:
 
 **Реализация C:** [sqlite3.c:189530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189530)
 
-Источник: [sqlite3.h:2807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2807) · [sqlite3.h:2870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2870) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.h:2807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-2807) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534) · [sqlite3.h:2870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-2870) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534)
 
 **По теме:** [DevDocs: sqlite3_changes](https://devdocs.io/sqlite/c3ref/changes) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_changes](https://www.sqlite.org/c3ref/changes.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -1974,7 +1974,7 @@ SQLITE_API sqlite3_int64 sqlite3_changes64 ( sqlite3 * )
 
 **Нативный результат:** `sqlite3_int64`.
 
-**Форма вызова [`sqlite3_changes64`](../db.lm2#L28952):**
+**Форма вызова [`sqlite3_changes64`](../db.lm2#L28688):**
 
 ```lm2
 db\sql\sqlite3\changes64(input_arg1)
@@ -1982,7 +1982,7 @@ db\sql\sqlite3\changes64(input_arg1)
 
 **Реализация C:** [sqlite3.c:189517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189517)
 
-Источник: [sqlite3.c:189513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189513) · [sqlite3.h:2871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2871) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:189513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189513) · [sqlite3.h:2871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-2871) · [Адаптер LMX: db.lm2:28681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28681) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28681)
 
 **По теме:** [DevDocs: sqlite3_changes64](https://devdocs.io/sqlite/c3ref/changes) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_changes64](https://www.sqlite.org/c3ref/changes.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2006,7 +2006,7 @@ SQLITE_API int sqlite3_clear_bindings ( sqlite3_stmt * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_clear_bindings`](../db.lm2#L29347):**
+**Форма вызова [`sqlite3_clear_bindings`](../db.lm2#L29085):**
 
 ```lm2
 db\sql\sqlite3\clear_bindings(input_arg1)
@@ -2025,7 +2025,7 @@ Set all the parameters in the compiled SQL statement to NULL.
 
 **Реализация C:** [sqlite3.c:93399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93399)
 
-Источник: [sqlite3.c:93396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93396) · [sqlite3.h:5141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5141) · [sqlite3.h:5149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5149) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:93396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93396) · [sqlite3.h:5141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5141) · [Адаптер LMX: db.lm2:29066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29066) · [sqlite3.h:5149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5149) · [Адаптер LMX: db.lm2:29066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29066) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:29066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29066)
 
 **По теме:** [DevDocs: sqlite3_clear_bindings](https://devdocs.io/sqlite/c3ref/clear_bindings) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_clear_bindings](https://www.sqlite.org/c3ref/clear_bindings.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2049,7 +2049,7 @@ SQLITE_API int sqlite3_close ( sqlite3 * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_close`](../db.lm2#L28818):**
+**Форма вызова [`sqlite3_close`](../db.lm2#L28554):**
 
 ```lm2
 db\sql\sqlite3\close(input_arg1)
@@ -2084,7 +2084,7 @@ Two variations on the public interface for closing a database
 
 **Реализация C:** [sqlite3.c:189735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189735)
 
-Источник: [sqlite3.c:189726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189726) · [sqlite3.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L318) · [sqlite3.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L356) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:189726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189726) · [sqlite3.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-318) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534) · [sqlite3.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-356) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534)
 
 **По теме:** [DevDocs: sqlite3_close](https://devdocs.io/sqlite/c3ref/close) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_close](https://www.sqlite.org/c3ref/close.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2106,7 +2106,7 @@ SQLITE_API int sqlite3_close_v2 ( sqlite3 * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_close_v2`](../db.lm2#L28824):**
+**Форма вызова [`sqlite3_close_v2`](../db.lm2#L28560):**
 
 ```lm2
 db\sql\sqlite3\close_v2(input_arg1)
@@ -2114,7 +2114,7 @@ db\sql\sqlite3\close_v2(input_arg1)
 
 **Реализация C:** [sqlite3.c:189736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189736)
 
-Источник: [sqlite3.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L357) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-357) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534)
 
 **По теме:** [DevDocs: sqlite3_close_v2](https://devdocs.io/sqlite/c3ref/close) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_close_v2](https://www.sqlite.org/c3ref/close.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2140,7 +2140,7 @@ SQLITE_API int sqlite3_collation_needed ( sqlite3 * , void * , void ( * ) ( void
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_collation_needed`](../db.lm2#L27254):**
+**Форма вызова [`sqlite3_collation_needed`](../db.lm2#L26955):**
 
 ```lm2
 db\sql\sqlite3\collation_needed(input_arg1 input_arg2 input_arg3)
@@ -2166,7 +2166,7 @@ Register a collation sequence factory callback with the database handle
 
 **Реализация C:** [sqlite3.c:192231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192231)
 
-Источник: [sqlite3.c:192227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192227) · [sqlite3.h:6792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6792) · [sqlite3.h:6819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6819) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:192231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192231)
+Источник: [sqlite3.c:192227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192227) · [sqlite3.h:6792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6792) · [Адаптер LMX: db.lm2:26940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26940) · [sqlite3.h:6819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6819) · [Адаптер LMX: db.lm2:26940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26940) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:26940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26940) · [sqlite3.c:192231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192231)
 
 **По теме:** [DevDocs: sqlite3_collation_needed](https://devdocs.io/sqlite/c3ref/collation_needed) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_collation_needed](https://www.sqlite.org/c3ref/collation_needed.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2192,7 +2192,7 @@ SQLITE_API int sqlite3_collation_needed16 ( sqlite3 * , void * , void ( * ) ( vo
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_collation_needed16`](../db.lm2#L27235):**
+**Форма вызова [`sqlite3_collation_needed16`](../db.lm2#L26935):**
 
 ```lm2
 db\sql\sqlite3\collation_needed16(input_arg1 input_arg2 input_arg3)
@@ -2200,7 +2200,7 @@ db\sql\sqlite3\collation_needed16(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [sqlite3.c:192252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192252)
 
-Источник: [sqlite3.c:192248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192248) · [sqlite3.h:6824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6824) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:192252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192252)
+Источник: [sqlite3.c:192248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192248) · [sqlite3.h:6824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6824) · [Адаптер LMX: db.lm2:26922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26922) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:26922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26922) · [sqlite3.c:192252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192252)
 
 **По теме:** [DevDocs: sqlite3_collation_needed16](https://devdocs.io/sqlite/c3ref/collation_needed) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_collation_needed16](https://www.sqlite.org/c3ref/collation_needed.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2217,7 +2217,7 @@ db\sql\sqlite3\collation_needed16(input_arg1 input_arg2 input_arg3)
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 | `iCol` | `int` | Индекс столбца в текущей строке результата SQL. † |
 
-**Тип результата LMX:** `const_void_ptr`.
+**Тип результата LMX:** `const: @`.
 
 ```c
 SQLITE_API const void * sqlite3_column_blob ( sqlite3_stmt * , int iCol )
@@ -2225,7 +2225,7 @@ SQLITE_API const void * sqlite3_column_blob ( sqlite3_stmt * , int iCol )
 
 **Нативный результат:** `const void *`.
 
-**Форма вызова [`sqlite3_column_blob`](../db.lm2#L27898):**
+**Форма вызова [`sqlite3_column_blob`](../db.lm2#L27615):**
 
 ```lm2
 db\sql\sqlite3\column_blob(input_arg1 input_iCol)
@@ -2310,7 +2310,7 @@ If an out-of-memory error occurs, then the return value from these routines is t
 
 **Реализация C:** [sqlite3.c:94692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94692)
 
-Источник: [sqlite3.c:94688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94688) · [sqlite3.h:5416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5416) · [sqlite3.h:5629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5629) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:94688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94688) · [sqlite3.h:5416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5416) · [Адаптер LMX: db.lm2:27604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27604) · [sqlite3.h:5629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5629) · [Адаптер LMX: db.lm2:27604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27604) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27604)
 
 **По теме:** [DevDocs: sqlite3_column_blob](https://devdocs.io/sqlite/c3ref/column_blob) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_blob](https://www.sqlite.org/c3ref/column_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2333,7 +2333,7 @@ SQLITE_API int sqlite3_column_bytes ( sqlite3_stmt * , int iCol )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_column_bytes`](../db.lm2#L27929):**
+**Форма вызова [`sqlite3_column_bytes`](../db.lm2#L27646):**
 
 ```lm2
 db\sql\sqlite3\column_bytes(input_arg1 input_iCol)
@@ -2341,7 +2341,7 @@ db\sql\sqlite3\column_bytes(input_arg1 input_iCol)
 
 **Реализация C:** [sqlite3.c:94702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94702)
 
-Источник: [sqlite3.h:5636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5636) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.h:5636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5636) · [Адаптер LMX: db.lm2:27638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27638) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27638)
 
 **По теме:** [DevDocs: sqlite3_column_bytes](https://devdocs.io/sqlite/c3ref/column_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_bytes](https://www.sqlite.org/c3ref/column_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2364,7 +2364,7 @@ SQLITE_API int sqlite3_column_bytes16 ( sqlite3_stmt * , int iCol )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_column_bytes16`](../db.lm2#L27936):**
+**Форма вызова [`sqlite3_column_bytes16`](../db.lm2#L27653):**
 
 ```lm2
 db\sql\sqlite3\column_bytes16(input_arg1 input_iCol)
@@ -2372,7 +2372,7 @@ db\sql\sqlite3\column_bytes16(input_arg1 input_iCol)
 
 **Реализация C:** [sqlite3.c:94707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94707)
 
-Источник: [sqlite3.h:5637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5637) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.h:5637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5637) · [Адаптер LMX: db.lm2:27638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27638) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27638)
 
 **По теме:** [DevDocs: sqlite3_column_bytes16](https://devdocs.io/sqlite/c3ref/column_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_bytes16](https://www.sqlite.org/c3ref/column_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2396,7 +2396,7 @@ SQLITE_API int sqlite3_column_count ( sqlite3_stmt * pStmt )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_column_count`](../db.lm2#L29438):**
+**Форма вызова [`sqlite3_column_count`](../db.lm2#L29176):**
 
 ```lm2
 db\sql\sqlite3\column_count(input_pStmt)
@@ -2429,7 +2429,7 @@ Return the number of columns in the result set for the statement pStmt.
 
 **Реализация C:** [sqlite3.c:94577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94577)
 
-Источник: [sqlite3.c:94574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94574) · [sqlite3.h:5151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5151) · [sqlite3.h:5165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5165) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:94574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94574) · [sqlite3.h:5151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5151) · [Адаптер LMX: db.lm2:29166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29166) · [sqlite3.h:5165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5165) · [Адаптер LMX: db.lm2:29166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29166) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:29166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29166)
 
 **По теме:** [DevDocs: sqlite3_column_count](https://devdocs.io/sqlite/c3ref/column_count) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_count](https://www.sqlite.org/c3ref/column_count.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2446,7 +2446,7 @@ Return the number of columns in the result set for the statement pStmt.
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 | `arg2` | `int` | Индекс столбца в текущей строке результата SQL. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 SQLITE_API const char * sqlite3_column_database_name ( sqlite3_stmt * , int )
@@ -2454,7 +2454,7 @@ SQLITE_API const char * sqlite3_column_database_name ( sqlite3_stmt * , int )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`sqlite3_column_database_name`](../db.lm2#L27797):**
+**Форма вызова [`sqlite3_column_database_name`](../db.lm2#L27514):**
 
 ```lm2
 db\sql\sqlite3\column_database_name(input_arg1 input_arg2)
@@ -2487,7 +2487,7 @@ Return the name of the database from which a result column derives.
 
 **Реализация C:** [sqlite3.c:94900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94900)
 
-Источник: [sqlite3.c:94895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94895) · [sqlite3.h:5197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5197) · [sqlite3.h:5239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5239) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:94900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94900)
+Источник: [sqlite3.c:94895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94895) · [sqlite3.h:5197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5197) · [Адаптер LMX: db.lm2:27492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27492) · [sqlite3.h:5239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5239) · [Адаптер LMX: db.lm2:27492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27492) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27492) · [sqlite3.c:94900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94900)
 
 **По теме:** [DevDocs: sqlite3_column_database_name](https://devdocs.io/sqlite/c3ref/column_database_name) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_database_name](https://www.sqlite.org/c3ref/column_database_name.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2502,7 +2502,7 @@ Return the name of the database from which a result column derives.
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 | `arg2` | `int` | Индекс столбца в текущей строке результата SQL. † |
 
-**Тип результата LMX:** `const_void_ptr`.
+**Тип результата LMX:** `const: @`.
 
 ```c
 SQLITE_API const void * sqlite3_column_database_name16 ( sqlite3_stmt * , int )
@@ -2510,7 +2510,7 @@ SQLITE_API const void * sqlite3_column_database_name16 ( sqlite3_stmt * , int )
 
 **Нативный результат:** `const void *`.
 
-**Форма вызова [`sqlite3_column_database_name16`](../db.lm2#L27838):**
+**Форма вызова [`sqlite3_column_database_name16`](../db.lm2#L27555):**
 
 ```lm2
 db\sql\sqlite3\column_database_name16(input_arg1 input_arg2)
@@ -2518,7 +2518,7 @@ db\sql\sqlite3\column_database_name16(input_arg1 input_arg2)
 
 **Реализация C:** [sqlite3.c:94904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94904)
 
-Источник: [sqlite3.h:5240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5240) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:94904](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94904)
+Источник: [sqlite3.h:5240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5240) · [Адаптер LMX: db.lm2:27547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27547) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27547) · [sqlite3.c:94904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94904)
 
 **По теме:** [DevDocs: sqlite3_column_database_name16](https://devdocs.io/sqlite/c3ref/column_database_name) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_database_name16](https://www.sqlite.org/c3ref/column_database_name.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2535,7 +2535,7 @@ db\sql\sqlite3\column_database_name16(input_arg1 input_arg2)
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 | `arg2` | `int` | Индекс столбца в текущей строке результата SQL. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 SQLITE_API const char * sqlite3_column_decltype ( sqlite3_stmt * , int )
@@ -2543,7 +2543,7 @@ SQLITE_API const char * sqlite3_column_decltype ( sqlite3_stmt * , int )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`sqlite3_column_decltype`](../db.lm2#L27807):**
+**Форма вызова [`sqlite3_column_decltype`](../db.lm2#L27524):**
 
 ```lm2
 db\sql\sqlite3\column_decltype(input_arg1 input_arg2)
@@ -2575,7 +2575,7 @@ Return the column declaration type (if applicable) of the 'i'th column
 
 **Реализация C:** [sqlite3.c:94884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94884)
 
-Источник: [sqlite3.c:94880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94880) · [sqlite3.h:5246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5246) · [sqlite3.h:5276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5276) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:94884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94884)
+Источник: [sqlite3.c:94880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94880) · [sqlite3.h:5246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5246) · [Адаптер LMX: db.lm2:27492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27492) · [sqlite3.h:5276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5276) · [Адаптер LMX: db.lm2:27492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27492) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27492) · [sqlite3.c:94884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94884)
 
 **По теме:** [DevDocs: sqlite3_column_decltype](https://devdocs.io/sqlite/c3ref/column_decltype) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_decltype](https://www.sqlite.org/c3ref/column_decltype.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2590,7 +2590,7 @@ Return the column declaration type (if applicable) of the 'i'th column
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 | `arg2` | `int` | Индекс столбца в текущей строке результата SQL. † |
 
-**Тип результата LMX:** `const_void_ptr`.
+**Тип результата LMX:** `const: @`.
 
 ```c
 SQLITE_API const void * sqlite3_column_decltype16 ( sqlite3_stmt * , int )
@@ -2598,7 +2598,7 @@ SQLITE_API const void * sqlite3_column_decltype16 ( sqlite3_stmt * , int )
 
 **Нативный результат:** `const void *`.
 
-**Форма вызова [`sqlite3_column_decltype16`](../db.lm2#L27845):**
+**Форма вызова [`sqlite3_column_decltype16`](../db.lm2#L27562):**
 
 ```lm2
 db\sql\sqlite3\column_decltype16(input_arg1 input_arg2)
@@ -2606,7 +2606,7 @@ db\sql\sqlite3\column_decltype16(input_arg1 input_arg2)
 
 **Реализация C:** [sqlite3.c:94888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94888)
 
-Источник: [sqlite3.h:5277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5277) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:94888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94888)
+Источник: [sqlite3.h:5277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5277) · [Адаптер LMX: db.lm2:27547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27547) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27547) · [sqlite3.c:94888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94888)
 
 **По теме:** [DevDocs: sqlite3_column_decltype16](https://devdocs.io/sqlite/c3ref/column_decltype) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_decltype16](https://www.sqlite.org/c3ref/column_decltype.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2629,7 +2629,7 @@ SQLITE_API double sqlite3_column_double ( sqlite3_stmt * , int iCol )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`sqlite3_column_double`](../db.lm2#L27917):**
+**Форма вызова [`sqlite3_column_double`](../db.lm2#L27634):**
 
 ```lm2
 db\sql\sqlite3\column_double(input_arg1 input_iCol)
@@ -2637,7 +2637,7 @@ db\sql\sqlite3\column_double(input_arg1 input_iCol)
 
 **Реализация C:** [sqlite3.c:94712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94712)
 
-Источник: [sqlite3.h:5630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5630) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.h:5630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5630) · [Адаптер LMX: db.lm2:27626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27626) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27626)
 
 **По теме:** [DevDocs: sqlite3_column_double](https://devdocs.io/sqlite/c3ref/column_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_double](https://www.sqlite.org/c3ref/column_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2660,7 +2660,7 @@ SQLITE_API int sqlite3_column_int ( sqlite3_stmt * , int iCol )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_column_int`](../db.lm2#L27943):**
+**Форма вызова [`sqlite3_column_int`](../db.lm2#L27660):**
 
 ```lm2
 db\sql\sqlite3\column_int(input_arg1 input_iCol)
@@ -2668,7 +2668,7 @@ db\sql\sqlite3\column_int(input_arg1 input_iCol)
 
 **Реализация C:** [sqlite3.c:94717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94717)
 
-Источник: [sqlite3.h:5631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5631) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.h:5631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5631) · [Адаптер LMX: db.lm2:27638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27638) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27638)
 
 **По теме:** [DevDocs: sqlite3_column_int](https://devdocs.io/sqlite/c3ref/column_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_int](https://www.sqlite.org/c3ref/column_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2691,7 +2691,7 @@ SQLITE_API sqlite3_int64 sqlite3_column_int64 ( sqlite3_stmt * , int iCol )
 
 **Нативный результат:** `sqlite3_int64`.
 
-**Форма вызова [`sqlite3_column_int64`](../db.lm2#L27974):**
+**Форма вызова [`sqlite3_column_int64`](../db.lm2#L27691):**
 
 ```lm2
 db\sql\sqlite3\column_int64(input_arg1 input_iCol)
@@ -2699,7 +2699,7 @@ db\sql\sqlite3\column_int64(input_arg1 input_iCol)
 
 **Реализация C:** [sqlite3.c:94722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94722)
 
-Источник: [sqlite3.h:5632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5632) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.h:5632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5632) · [Адаптер LMX: db.lm2:27683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27683) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27683)
 
 **По теме:** [DevDocs: sqlite3_column_int64](https://devdocs.io/sqlite/c3ref/column_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_int64](https://www.sqlite.org/c3ref/column_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2716,7 +2716,7 @@ db\sql\sqlite3\column_int64(input_arg1 input_iCol)
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 | `N` | `int` | Индекс столбца в текущей строке результата SQL. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 SQLITE_API const char * sqlite3_column_name ( sqlite3_stmt * , int N )
@@ -2724,7 +2724,7 @@ SQLITE_API const char * sqlite3_column_name ( sqlite3_stmt * , int N )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`sqlite3_column_name`](../db.lm2#L27759):**
+**Форма вызова [`sqlite3_column_name`](../db.lm2#L27476):**
 
 ```lm2
 db\sql\sqlite3\column_name(input_arg1 input_N)
@@ -2750,7 +2750,7 @@ Return the name of the Nth column of the result set returned by SQL
 
 **Реализация C:** [sqlite3.c:94861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94861)
 
-Источник: [sqlite3.c:94857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94857) · [sqlite3.h:5167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5167) · [sqlite3.h:5194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5194) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:94857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94857) · [sqlite3.h:5167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5167) · [Адаптер LMX: db.lm2:27464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27464) · [sqlite3.h:5194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5194) · [Адаптер LMX: db.lm2:27464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27464) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27464)
 
 **По теме:** [DevDocs: sqlite3_column_name](https://devdocs.io/sqlite/c3ref/column_name) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_name](https://www.sqlite.org/c3ref/column_name.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2765,7 +2765,7 @@ Return the name of the Nth column of the result set returned by SQL
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 | `N` | `int` | Индекс столбца в текущей строке результата SQL. † |
 
-**Тип результата LMX:** `const_void_ptr`.
+**Тип результата LMX:** `const: @`.
 
 ```c
 SQLITE_API const void * sqlite3_column_name16 ( sqlite3_stmt * , int N )
@@ -2773,7 +2773,7 @@ SQLITE_API const void * sqlite3_column_name16 ( sqlite3_stmt * , int N )
 
 **Нативный результат:** `const void *`.
 
-**Форма вызова [`sqlite3_column_name16`](../db.lm2#L27771):**
+**Форма вызова [`sqlite3_column_name16`](../db.lm2#L27488):**
 
 ```lm2
 db\sql\sqlite3\column_name16(input_arg1 input_N)
@@ -2781,7 +2781,7 @@ db\sql\sqlite3\column_name16(input_arg1 input_N)
 
 **Реализация C:** [sqlite3.c:94865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94865)
 
-Источник: [sqlite3.h:5195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5195) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.h:5195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5195) · [Адаптер LMX: db.lm2:27480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27480) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27480)
 
 **По теме:** [DevDocs: sqlite3_column_name16](https://devdocs.io/sqlite/c3ref/column_name) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_name16](https://www.sqlite.org/c3ref/column_name.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2798,7 +2798,7 @@ db\sql\sqlite3\column_name16(input_arg1 input_N)
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 | `arg2` | `int` | Индекс столбца в текущей строке результата SQL. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 SQLITE_API const char * sqlite3_column_origin_name ( sqlite3_stmt * , int )
@@ -2806,7 +2806,7 @@ SQLITE_API const char * sqlite3_column_origin_name ( sqlite3_stmt * , int )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`sqlite3_column_origin_name`](../db.lm2#L27817):**
+**Форма вызова [`sqlite3_column_origin_name`](../db.lm2#L27534):**
 
 ```lm2
 db\sql\sqlite3\column_origin_name(input_arg1 input_arg2)
@@ -2814,7 +2814,7 @@ db\sql\sqlite3\column_origin_name(input_arg1 input_arg2)
 
 **Реализация C:** [sqlite3.c:94928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94928)
 
-Источник: [sqlite3.c:94923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94923) · [sqlite3.h:5243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5243) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:94928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94928)
+Источник: [sqlite3.c:94923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94923) · [sqlite3.h:5243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5243) · [Адаптер LMX: db.lm2:27492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27492) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27492) · [sqlite3.c:94928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94928)
 
 **По теме:** [DevDocs: sqlite3_column_origin_name](https://devdocs.io/sqlite/c3ref/column_database_name) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_origin_name](https://www.sqlite.org/c3ref/column_database_name.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2829,7 +2829,7 @@ db\sql\sqlite3\column_origin_name(input_arg1 input_arg2)
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 | `arg2` | `int` | Индекс столбца в текущей строке результата SQL. † |
 
-**Тип результата LMX:** `const_void_ptr`.
+**Тип результата LMX:** `const: @`.
 
 ```c
 SQLITE_API const void * sqlite3_column_origin_name16 ( sqlite3_stmt * , int )
@@ -2837,7 +2837,7 @@ SQLITE_API const void * sqlite3_column_origin_name16 ( sqlite3_stmt * , int )
 
 **Нативный результат:** `const void *`.
 
-**Форма вызова [`sqlite3_column_origin_name16`](../db.lm2#L27852):**
+**Форма вызова [`sqlite3_column_origin_name16`](../db.lm2#L27569):**
 
 ```lm2
 db\sql\sqlite3\column_origin_name16(input_arg1 input_arg2)
@@ -2845,7 +2845,7 @@ db\sql\sqlite3\column_origin_name16(input_arg1 input_arg2)
 
 **Реализация C:** [sqlite3.c:94932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94932)
 
-Источник: [sqlite3.h:5244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5244) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:94932](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94932)
+Источник: [sqlite3.h:5244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5244) · [Адаптер LMX: db.lm2:27547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27547) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27547) · [sqlite3.c:94932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94932)
 
 **По теме:** [DevDocs: sqlite3_column_origin_name16](https://devdocs.io/sqlite/c3ref/column_database_name) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_origin_name16](https://www.sqlite.org/c3ref/column_database_name.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2862,7 +2862,7 @@ db\sql\sqlite3\column_origin_name16(input_arg1 input_arg2)
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 | `arg2` | `int` | Индекс столбца в текущей строке результата SQL. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 SQLITE_API const char * sqlite3_column_table_name ( sqlite3_stmt * , int )
@@ -2870,7 +2870,7 @@ SQLITE_API const char * sqlite3_column_table_name ( sqlite3_stmt * , int )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`sqlite3_column_table_name`](../db.lm2#L27826):**
+**Форма вызова [`sqlite3_column_table_name`](../db.lm2#L27543):**
 
 ```lm2
 db\sql\sqlite3\column_table_name(input_arg1 input_arg2)
@@ -2878,7 +2878,7 @@ db\sql\sqlite3\column_table_name(input_arg1 input_arg2)
 
 **Реализация C:** [sqlite3.c:94914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94914)
 
-Источник: [sqlite3.c:94909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94909) · [sqlite3.h:5241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5241) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:94914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94914)
+Источник: [sqlite3.c:94909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94909) · [sqlite3.h:5241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5241) · [Адаптер LMX: db.lm2:27492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27492) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27492) · [sqlite3.c:94914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94914)
 
 **По теме:** [DevDocs: sqlite3_column_table_name](https://devdocs.io/sqlite/c3ref/column_database_name) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_table_name](https://www.sqlite.org/c3ref/column_database_name.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2893,7 +2893,7 @@ db\sql\sqlite3\column_table_name(input_arg1 input_arg2)
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 | `arg2` | `int` | Индекс столбца в текущей строке результата SQL. † |
 
-**Тип результата LMX:** `const_void_ptr`.
+**Тип результата LMX:** `const: @`.
 
 ```c
 SQLITE_API const void * sqlite3_column_table_name16 ( sqlite3_stmt * , int )
@@ -2901,7 +2901,7 @@ SQLITE_API const void * sqlite3_column_table_name16 ( sqlite3_stmt * , int )
 
 **Нативный результат:** `const void *`.
 
-**Форма вызова [`sqlite3_column_table_name16`](../db.lm2#L27859):**
+**Форма вызова [`sqlite3_column_table_name16`](../db.lm2#L27576):**
 
 ```lm2
 db\sql\sqlite3\column_table_name16(input_arg1 input_arg2)
@@ -2909,7 +2909,7 @@ db\sql\sqlite3\column_table_name16(input_arg1 input_arg2)
 
 **Реализация C:** [sqlite3.c:94918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94918)
 
-Источник: [sqlite3.h:5242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5242) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:94918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94918)
+Источник: [sqlite3.h:5242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5242) · [Адаптер LMX: db.lm2:27547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27547) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27547) · [sqlite3.c:94918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94918)
 
 **По теме:** [DevDocs: sqlite3_column_table_name16](https://devdocs.io/sqlite/c3ref/column_database_name) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_table_name16](https://www.sqlite.org/c3ref/column_database_name.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2924,7 +2924,7 @@ db\sql\sqlite3\column_table_name16(input_arg1 input_arg2)
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 | `iCol` | `int` | Индекс столбца в текущей строке результата SQL. † |
 
-**Тип результата LMX:** `const_uchar_ptr`.
+**Тип результата LMX:** `const: @uchar`.
 
 ```c
 SQLITE_API const unsigned char * sqlite3_column_text ( sqlite3_stmt * , int iCol )
@@ -2932,7 +2932,7 @@ SQLITE_API const unsigned char * sqlite3_column_text ( sqlite3_stmt * , int iCol
 
 **Нативный результат:** `const unsigned char *`.
 
-**Форма вызова [`sqlite3_column_text`](../db.lm2#L27883):**
+**Форма вызова [`sqlite3_column_text`](../db.lm2#L27600):**
 
 ```lm2
 db\sql\sqlite3\column_text(input_arg1 input_iCol)
@@ -2940,7 +2940,7 @@ db\sql\sqlite3\column_text(input_arg1 input_iCol)
 
 **Реализация C:** [sqlite3.c:94727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94727)
 
-Источник: [sqlite3.h:5633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5633) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.h:5633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5633) · [Адаптер LMX: db.lm2:27592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27592) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27592)
 
 **По теме:** [DevDocs: sqlite3_column_text](https://devdocs.io/sqlite/c3ref/column_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_text](https://www.sqlite.org/c3ref/column_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2955,7 +2955,7 @@ db\sql\sqlite3\column_text(input_arg1 input_iCol)
 | `arg1` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 | `iCol` | `int` | Индекс столбца в текущей строке результата SQL. † |
 
-**Тип результата LMX:** `const_void_ptr`.
+**Тип результата LMX:** `const: @`.
 
 ```c
 SQLITE_API const void * sqlite3_column_text16 ( sqlite3_stmt * , int iCol )
@@ -2963,7 +2963,7 @@ SQLITE_API const void * sqlite3_column_text16 ( sqlite3_stmt * , int iCol )
 
 **Нативный результат:** `const void *`.
 
-**Форма вызова [`sqlite3_column_text16`](../db.lm2#L27905):**
+**Форма вызова [`sqlite3_column_text16`](../db.lm2#L27622):**
 
 ```lm2
 db\sql\sqlite3\column_text16(input_arg1 input_iCol)
@@ -2971,7 +2971,7 @@ db\sql\sqlite3\column_text16(input_arg1 input_iCol)
 
 **Реализация C:** [sqlite3.c:94742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94742)
 
-Источник: [sqlite3.h:5634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5634) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.h:5634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5634) · [Адаптер LMX: db.lm2:27604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27604) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27604)
 
 **По теме:** [DevDocs: sqlite3_column_text16](https://devdocs.io/sqlite/c3ref/column_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_text16](https://www.sqlite.org/c3ref/column_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -2994,7 +2994,7 @@ SQLITE_API int sqlite3_column_type ( sqlite3_stmt * , int iCol )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_column_type`](../db.lm2#L27950):**
+**Форма вызова [`sqlite3_column_type`](../db.lm2#L27667):**
 
 ```lm2
 db\sql\sqlite3\column_type(input_arg1 input_iCol)
@@ -3002,7 +3002,7 @@ db\sql\sqlite3\column_type(input_arg1 input_iCol)
 
 **Реализация C:** [sqlite3.c:94748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94748)
 
-Источник: [sqlite3.h:5638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5638) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.h:5638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5638) · [Адаптер LMX: db.lm2:27638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27638) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27638)
 
 **По теме:** [DevDocs: sqlite3_column_type](https://devdocs.io/sqlite/c3ref/column_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_type](https://www.sqlite.org/c3ref/column_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3025,7 +3025,7 @@ SQLITE_API sqlite3_value * sqlite3_column_value ( sqlite3_stmt * , int iCol )
 
 **Нативный результат:** `sqlite3_value *`.
 
-**Форма вызова [`sqlite3_column_value`](../db.lm2#L27962):**
+**Форма вызова [`sqlite3_column_value`](../db.lm2#L27679):**
 
 ```lm2
 db\sql\sqlite3\column_value(input_arg1 input_iCol)
@@ -3033,7 +3033,7 @@ db\sql\sqlite3\column_value(input_arg1 input_iCol)
 
 **Реализация C:** [sqlite3.c:94732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94732)
 
-Источник: [sqlite3.h:5635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5635) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.h:5635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5635) · [Адаптер LMX: db.lm2:27671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27671) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27671)
 
 **По теме:** [DevDocs: sqlite3_column_value](https://devdocs.io/sqlite/c3ref/column_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_column_value](https://www.sqlite.org/c3ref/column_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3059,7 +3059,7 @@ SQLITE_API void * sqlite3_commit_hook ( sqlite3 * , int ( * ) ( void * ) , void 
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`sqlite3_commit_hook`](../db.lm2#L27493):**
+**Форма вызова [`sqlite3_commit_hook`](../db.lm2#L27199):**
 
 ```lm2
 db\sql\sqlite3\commit_hook(input_arg1 input_arg2 input_arg3)
@@ -3088,7 +3088,7 @@ See also the `sqlite3_update_hook()` interface.
 
 **Реализация C:** [sqlite3.c:190723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190723)
 
-Источник: [sqlite3.h:7164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7164) · [sqlite3.h:7211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7211) · [sqlite3.c:190724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190724) · [sqlite3.c:190725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190725) · [sqlite3.c:190726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190726)
+Источник: [sqlite3.h:7164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7164) · [Адаптер LMX: db.lm2:27186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27186) · [sqlite3.h:7211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7211) · [Адаптер LMX: db.lm2:27186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27186) · [sqlite3.c:190724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190724) · [sqlite3.c:190725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190725) · [sqlite3.c:190726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190726)
 
 **По теме:** [DevDocs: sqlite3_commit_hook](https://devdocs.io/sqlite/c3ref/commit_hook) · [Википедия: Транзакция (информатика)](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B0%D0%BD%D0%B7%D0%B0%D0%BA%D1%86%D0%B8%D1%8F_%28%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_commit_hook](https://www.sqlite.org/c3ref/commit_hook.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3104,7 +3104,7 @@ See also the `sqlite3_update_hook()` interface.
 |---|---|---|
 | `N` | `int` | Индекс параметра сборки SQLite для получения, начиная с нуля. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 SQLITE_API const char * sqlite3_compileoption_get ( int N )
@@ -3112,7 +3112,7 @@ SQLITE_API const char * sqlite3_compileoption_get ( int N )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`sqlite3_compileoption_get`](../db.lm2#L24832):**
+**Форма вызова [`sqlite3_compileoption_get`](../db.lm2#L24469):**
 
 ```lm2
 db\sql\sqlite3\compileoption_get(input_N)
@@ -3124,7 +3124,7 @@ db\sql\sqlite3\compileoption_get(input_N)
 Сохраним адрес, возвращённый `compileoption_get`, и проверим его перед обращением к данным.
 
 ```lm2
-const_char_ptr: address db\sql\sqlite3\compileoption_get(N)
+const: @char: address db\sql\sqlite3\compileoption_get(N)
 int: hasAddress address != 0
 ```
 
@@ -3132,7 +3132,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [sqlite3.c:193615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193615)
 
-Источник: [sqlite3.c:193611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193611) · [sqlite3.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L217)
+Источник: [sqlite3.c:193611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193611) · [sqlite3.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-217) · [Адаптер LMX: db.lm2:24463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24463)
 
 **По теме:** [DevDocs: sqlite3_compileoption_get](https://devdocs.io/sqlite/c3ref/compileoption_get) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_compileoption_get](https://www.sqlite.org/c3ref/compileoption_get.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3146,7 +3146,7 @@ int: hasAddress address != 0
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zOptName` | `const_char_ptr` | Имя параметра сборки, наличие которого проверяется. † |
+| `zOptName` | `const: @char` | Имя параметра сборки, наличие которого проверяется. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3156,7 +3156,7 @@ SQLITE_API int sqlite3_compileoption_used ( const char * zOptName )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_compileoption_used`](../db.lm2#L24767):**
+**Форма вызова [`sqlite3_compileoption_used`](../db.lm2#L24424):**
 
 ```lm2
 db\sql\sqlite3\compileoption_used(input_zOptName)
@@ -3185,7 +3185,7 @@ Given the name of a compile-time option, return true if that option
 
 **Реализация C:** [sqlite3.c:193582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193582)
 
-Источник: [sqlite3.c:193575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193575) · [sqlite3.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L193) · [sqlite3.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L216)
+Источник: [sqlite3.c:193575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193575) · [sqlite3.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-193) · [Адаптер LMX: db.lm2:24415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24415) · [sqlite3.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-216) · [Адаптер LMX: db.lm2:24415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24415)
 
 **По теме:** [DevDocs: sqlite3_compileoption_used](https://devdocs.io/sqlite/c3ref/compileoption_get) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_compileoption_used](https://www.sqlite.org/c3ref/compileoption_get.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3199,7 +3199,7 @@ Given the name of a compile-time option, return true if that option
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sql` | `const_char_ptr` | Исходный SQL-текст для проверки либо объявления схемы виртуальной таблицы. † |
+| `sql` | `const: @char` | Исходный SQL-текст для проверки либо объявления схемы виртуальной таблицы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3209,7 +3209,7 @@ SQLITE_API int sqlite3_complete ( const char * sql )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_complete`](../db.lm2#L24729):**
+**Форма вызова [`sqlite3_complete`](../db.lm2#L24386):**
 
 ```lm2
 db\sql\sqlite3\complete(input_sql)
@@ -3240,7 +3240,7 @@ The input to `sqlite3_complete16()` must be a zero-terminated UTF-16 string in n
 
 **Реализация C:** [sqlite3.c:188223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188223)
 
-Источник: [sqlite3.h:2957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2957) · [sqlite3.h:3005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3005)
+Источник: [sqlite3.h:2957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-2957) · [Адаптер LMX: db.lm2:24377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24377) · [sqlite3.h:3005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3005) · [Адаптер LMX: db.lm2:24377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24377)
 
 **По теме:** [DevDocs: sqlite3_complete](https://devdocs.io/sqlite/c3ref/complete) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_complete](https://www.sqlite.org/c3ref/complete.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3254,7 +3254,7 @@ The input to `sqlite3_complete16()` must be a zero-terminated UTF-16 string in n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sql` | `const_void_ptr` | Исходный SQL-текст для проверки либо объявления схемы виртуальной таблицы. † |
+| `sql` | `const: @` | Исходный SQL-текст для проверки либо объявления схемы виртуальной таблицы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -3264,7 +3264,7 @@ SQLITE_API int sqlite3_complete16 ( const void * sql )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_complete16`](../db.lm2#L24821):**
+**Форма вызова [`sqlite3_complete16`](../db.lm2#L24458):**
 
 ```lm2
 db\sql\sqlite3\complete16(input_sql)
@@ -3272,7 +3272,7 @@ db\sql\sqlite3\complete16(input_sql)
 
 **Реализация C:** [sqlite3.c:188233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188233)
 
-Источник: [sqlite3.c:188228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L188228) · [sqlite3.h:3006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3006)
+Источник: [sqlite3.c:188228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188228) · [sqlite3.h:3006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3006) · [Адаптер LMX: db.lm2:24451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24451)
 
 **По теме:** [DevDocs: sqlite3_complete16](https://devdocs.io/sqlite/c3ref/complete) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_complete16](https://www.sqlite.org/c3ref/complete.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3320,7 +3320,7 @@ When a configuration option is set, sqlite3_config() returns `SQLITE_OK`. If the
 
 **Реализация C:** [sqlite3.c:188794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188794)
 
-Источник: [sqlite3.h:1694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1694) · [sqlite3.h:1729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1729)
+Источник: [sqlite3.h:1694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-1694) · [Описание LMX: base_sqlite3.lmx:147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=ru#line-147) · [sqlite3.h:1729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-1729) · [Описание LMX: base_sqlite3.lmx:147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=ru#line-147)
 
 **По теме:** [DevDocs: sqlite3_config](https://devdocs.io/sqlite/c3ref/config) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_config](https://www.sqlite.org/c3ref/config.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3344,7 +3344,7 @@ SQLITE_API sqlite3 * sqlite3_context_db_handle ( sqlite3_context * )
 
 **Нативный результат:** `sqlite3 *`.
 
-**Форма вызова [`sqlite3_context_db_handle`](../db.lm2#L29138):**
+**Форма вызова [`sqlite3_context_db_handle`](../db.lm2#L28874):**
 
 ```lm2
 db\sql\sqlite3\context_db_handle(input_arg1)
@@ -3370,7 +3370,7 @@ Extract the user data from a sqlite3_context structure and return a
 
 **Реализация C:** [sqlite3.c:94296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94296)
 
-Источник: [sqlite3.c:94286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94286) · [sqlite3.h:6320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6320) · [sqlite3.h:6330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6330) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Источник: [sqlite3.c:94286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94286) · [sqlite3.h:6320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6320) · [Адаптер LMX: db.lm2:28864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28864) · [sqlite3.h:6330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6330) · [Адаптер LMX: db.lm2:28864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28864) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:28864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28864)
 
 **По теме:** [DevDocs: sqlite3_context_db_handle](https://devdocs.io/sqlite/c3ref/context_db_handle) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_context_db_handle](https://www.sqlite.org/c3ref/context_db_handle.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3385,7 +3385,7 @@ Extract the user data from a sqlite3_context structure and return a
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zName` | `const_char_ptr` | Имя, под которым порядок сравнения текста регистрируется в SQLite. † |
+| `zName` | `const: @char` | Имя, под которым порядок сравнения текста регистрируется в SQLite. † |
 | `eTextRep` | `int` | Кодировка текста и флаги свойств регистрируемой SQL-функции или сравнения. † |
 | `pArg` | `@` | Контекст приложения для обработчика сравнения текста. † |
 | `xCompare` | `sqlite3_create_collation_xCompare_callback` | Обработчик сравнения двух закодированных текстовых значений для зарегистрированного порядка сопоставления. † |
@@ -3398,7 +3398,7 @@ SQLITE_API int sqlite3_create_collation ( sqlite3 * , const char * zName , int e
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_create_collation`](../db.lm2#L26048):**
+**Форма вызова [`sqlite3_create_collation`](../db.lm2#L25705):**
 
 ```lm2
 db\sql\sqlite3\create_collation(input_arg1 input_zName input_eTextRep input_pArg input_xCompare)
@@ -3450,7 +3450,7 @@ Register a new collation sequence with the database handle db.
 
 **Реализация C:** [sqlite3.c:192163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192163)
 
-Источник: [sqlite3.c:192160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192160) · [sqlite3.h:6688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6688) · [sqlite3.h:6769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6769) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:192160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192160) · [sqlite3.h:6688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6688) · [Адаптер LMX: db.lm2:25686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25686) · [sqlite3.h:6769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6769) · [Адаптер LMX: db.lm2:25686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25686) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:25686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25686)
 
 **По теме:** [DevDocs: sqlite3_create_collation](https://devdocs.io/sqlite/c3ref/create_collation) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_create_collation](https://www.sqlite.org/c3ref/create_collation.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3465,7 +3465,7 @@ Register a new collation sequence with the database handle db.
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zName` | `const_void_ptr` | Имя, под которым порядок сравнения текста регистрируется в SQLite. † |
+| `zName` | `const: @` | Имя, под которым порядок сравнения текста регистрируется в SQLite. † |
 | `eTextRep` | `int` | Кодировка текста и флаги свойств регистрируемой SQL-функции или сравнения. † |
 | `pArg` | `@` | Контекст приложения для обработчика сравнения текста. † |
 | `xCompare` | `sqlite3_create_collation16_xCompare_callback` | Обработчик сравнения двух закодированных текстовых значений для зарегистрированного порядка сопоставления. † |
@@ -3478,7 +3478,7 @@ SQLITE_API int sqlite3_create_collation16 ( sqlite3 * , const void * zName , int
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_create_collation16`](../db.lm2#L26438):**
+**Форма вызова [`sqlite3_create_collation16`](../db.lm2#L26101):**
 
 ```lm2
 db\sql\sqlite3\create_collation16(input_arg1 input_zName input_eTextRep input_pArg input_xCompare)
@@ -3486,7 +3486,7 @@ db\sql\sqlite3\create_collation16(input_arg1 input_zName input_eTextRep input_pA
 
 **Реализация C:** [sqlite3.c:192201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192201)
 
-Источник: [sqlite3.c:192198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192198) · [sqlite3.h:6784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6784) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:192198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192198) · [sqlite3.h:6784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6784) · [Адаптер LMX: db.lm2:26085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26085) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:26085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26085)
 
 **По теме:** [DevDocs: sqlite3_create_collation16](https://devdocs.io/sqlite/c3ref/create_collation) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_create_collation16](https://www.sqlite.org/c3ref/create_collation.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3501,7 +3501,7 @@ db\sql\sqlite3\create_collation16(input_arg1 input_zName input_eTextRep input_pA
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zName` | `const_char_ptr` | Имя, под которым порядок сравнения текста регистрируется в SQLite. † |
+| `zName` | `const: @char` | Имя, под которым порядок сравнения текста регистрируется в SQLite. † |
 | `eTextRep` | `int` | Кодировка текста и флаги свойств регистрируемой SQL-функции или сравнения. † |
 | `pArg` | `@` | Контекст приложения для обработчика сравнения текста. † |
 | `xCompare` | `sqlite3_create_collation_v2_xCompare_callback` | Обработчик сравнения двух закодированных текстовых значений для зарегистрированного порядка сопоставления. † |
@@ -3515,7 +3515,7 @@ SQLITE_API int sqlite3_create_collation_v2 ( sqlite3 * , const char * zName , in
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_create_collation_v2`](../db.lm2#L26025):**
+**Форма вызова [`sqlite3_create_collation_v2`](../db.lm2#L25681):**
 
 ```lm2
 db\sql\sqlite3\create_collation_v2(input_arg1 input_zName input_eTextRep input_pArg input_xCompare input_xDestroy)
@@ -3523,7 +3523,7 @@ db\sql\sqlite3\create_collation_v2(input_arg1 input_zName input_eTextRep input_p
 
 **Реализация C:** [sqlite3.c:192176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192176)
 
-Источник: [sqlite3.c:192173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192173) · [sqlite3.h:6776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6776) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:192173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192173) · [sqlite3.h:6776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6776) · [Адаптер LMX: db.lm2:25663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25663) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:25663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25663)
 
 **По теме:** [DevDocs: sqlite3_create_collation_v2](https://devdocs.io/sqlite/c3ref/create_collation) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_create_collation_v2](https://www.sqlite.org/c3ref/create_collation.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3537,11 +3537,11 @@ db\sql\sqlite3\create_collation_v2(input_arg1 input_zName input_eTextRep input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zDatabase` | `const_char_ptr` | Имя файла базы для включения в объект имени файла VFS. † |
-| `zJournal` | `const_char_ptr` | Имя файла журнала отката, связанного с именем файла базы. † |
-| `zWal` | `const_char_ptr` | Имя файла журнала WAL, связанного с именем файла базы. † |
+| `zDatabase` | `const: @char` | Имя файла базы для включения в объект имени файла VFS. † |
+| `zJournal` | `const: @char` | Имя файла журнала отката, связанного с именем файла базы. † |
+| `zWal` | `const: @char` | Имя файла журнала WAL, связанного с именем файла базы. † |
 | `nParam` | `int` | Число пар ключа и значения запроса URI, сохраняемых с именем файла. † |
-| `azParam` | `const_char_ptr_ptr` | Массив из 2*nParam строк с чередующимися ключами и значениями запроса URI. † |
+| `azParam` | `const: @@char` | Массив из 2*nParam строк с чередующимися ключами и значениями запроса URI. † |
 
 **Тип результата LMX:** `sqlite3_filename`.
 
@@ -3551,7 +3551,7 @@ SQLITE_API sqlite3_filename sqlite3_create_filename ( const char * zDatabase , c
 
 **Нативный результат:** `sqlite3_filename`.
 
-**Форма вызова [`sqlite3_create_filename`](../db.lm2#L24944):**
+**Форма вызова [`sqlite3_create_filename`](../db.lm2#L24581):**
 
 ```lm2
 db\sql\sqlite3\create_filename(input_zDatabase input_zJournal input_zWal input_nParam input_azParam)
@@ -3594,7 +3594,7 @@ Allocate memory to hold names for a database, journal file, WAL file,
 
 **Реализация C:** [sqlite3.c:193243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193243)
 
-Источник: [sqlite3.c:193234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193234) · [sqlite3.h:4163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4163) · [sqlite3.h:4208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4208)
+Источник: [sqlite3.c:193234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193234) · [sqlite3.h:4163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4163) · [Адаптер LMX: db.lm2:24564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24564) · [sqlite3.h:4208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4208) · [Адаптер LMX: db.lm2:24564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24564)
 
 **По теме:** [DevDocs: sqlite3_create_filename](https://devdocs.io/sqlite/c3ref/create_filename) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_create_filename](https://www.sqlite.org/c3ref/create_filename.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3609,7 +3609,7 @@ Allocate memory to hold names for a database, journal file, WAL file,
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zFunctionName` | `const_char_ptr` | Имя SQL-функции, регистрируемой вызовом. † |
+| `zFunctionName` | `const: @char` | Имя SQL-функции, регистрируемой вызовом. † |
 | `nArg` | `int` | Количество аргументов SQL-функции приложения. † |
 | `eTextRep` | `int` | Кодировка текста и флаги свойств регистрируемой SQL-функции или сравнения. † |
 | `pApp` | `@` | Контекст приложения, связанный с зарегистрированной SQL-функцией и доступный её обработчикам. † |
@@ -3625,7 +3625,7 @@ SQLITE_API int sqlite3_create_function ( sqlite3 * db , const char * zFunctionNa
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_create_function`](../db.lm2#L25953):**
+**Форма вызова [`sqlite3_create_function`](../db.lm2#L25603):**
 
 ```lm2
 db\sql\sqlite3\create_function(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xFunc input_xStep input_xFinal)
@@ -3676,7 +3676,7 @@ Create new user functions.
 
 **Реализация C:** [sqlite3.c:190503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190503)
 
-Источник: [sqlite3.c:190500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190500) · [sqlite3.h:5708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5708) · [sqlite3.h:5831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5831) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:190500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190500) · [sqlite3.h:5708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5708) · [Адаптер LMX: db.lm2:25575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25575) · [sqlite3.h:5831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5831) · [Адаптер LMX: db.lm2:25575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25575) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:25575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25575)
 
 **По теме:** [DevDocs: sqlite3_create_function](https://devdocs.io/sqlite/c3ref/create_function) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_create_function](https://www.sqlite.org/c3ref/create_function.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3689,7 +3689,7 @@ Create new user functions.
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zFunctionName` | `const_void_ptr` | Имя SQL-функции, регистрируемой вызовом. † |
+| `zFunctionName` | `const: @` | Имя SQL-функции, регистрируемой вызовом. † |
 | `nArg` | `int` | Количество аргументов SQL-функции приложения. † |
 | `eTextRep` | `int` | Кодировка текста и флаги свойств регистрируемой SQL-функции или сравнения. † |
 | `pApp` | `@` | Контекст приложения, связанный с зарегистрированной SQL-функцией и доступный её обработчикам. † |
@@ -3705,7 +3705,7 @@ SQLITE_API int sqlite3_create_function16 ( sqlite3 * db , const void * zFunction
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_create_function16`](../db.lm2#L26418):**
+**Форма вызова [`sqlite3_create_function16`](../db.lm2#L26080):**
 
 ```lm2
 db\sql\sqlite3\create_function16(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xFunc input_xStep input_xFinal)
@@ -3713,7 +3713,7 @@ db\sql\sqlite3\create_function16(input_db input_zFunctionName input_nArg input_e
 
 **Реализация C:** [sqlite3.c:190547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190547)
 
-Источник: [sqlite3.h:5841](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5841) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.h:5841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5841) · [Адаптер LMX: db.lm2:26056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26056) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:26056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26056)
 
 **По теме:** [DevDocs: sqlite3_create_function16](https://devdocs.io/sqlite/c3ref/create_function) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_create_function16](https://www.sqlite.org/c3ref/create_function.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3726,7 +3726,7 @@ db\sql\sqlite3\create_function16(input_db input_zFunctionName input_nArg input_e
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zFunctionName` | `const_char_ptr` | Имя SQL-функции, регистрируемой вызовом. † |
+| `zFunctionName` | `const: @char` | Имя SQL-функции, регистрируемой вызовом. † |
 | `nArg` | `int` | Количество аргументов SQL-функции приложения. † |
 | `eTextRep` | `int` | Кодировка текста и флаги свойств регистрируемой SQL-функции или сравнения. † |
 | `pApp` | `@` | Контекст приложения, связанный с зарегистрированной SQL-функцией и доступный её обработчикам. † |
@@ -3743,7 +3743,7 @@ SQLITE_API int sqlite3_create_function_v2 ( sqlite3 * db , const char * zFunctio
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_create_function_v2`](../db.lm2#L25924):**
+**Форма вызова [`sqlite3_create_function_v2`](../db.lm2#L25570):**
 
 ```lm2
 db\sql\sqlite3\create_function_v2(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xFunc input_xStep input_xFinal input_xDestroy)
@@ -3751,7 +3751,7 @@ db\sql\sqlite3\create_function_v2(input_db input_zFunctionName input_nArg input_
 
 **Реализация C:** [sqlite3.c:190516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190516)
 
-Источник: [sqlite3.h:5851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5851) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.h:5851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5851) · [Адаптер LMX: db.lm2:25544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25544) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:25544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25544)
 
 **По теме:** [DevDocs: sqlite3_create_function_v2](https://devdocs.io/sqlite/c3ref/create_function) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_create_function_v2](https://www.sqlite.org/c3ref/create_function.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3766,8 +3766,8 @@ db\sql\sqlite3\create_function_v2(input_db input_zFunctionName input_nArg input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | SQLite connection для регистрации module |
-| `zName` | `const_char_ptr` | Имя module |
-| `p` | `@const_sqlite3_module` | Методы module |
+| `zName` | `const: @char` | Имя module |
+| `p` | `const: @sqlite3_module` | Методы module |
 | `pClientData` | `@` | Client data для xCreate/xConnect |
 
 **Тип результата LMX:** `int`.
@@ -3778,7 +3778,7 @@ SQLITE_API int sqlite3_create_module ( sqlite3 * db , const char * zName , const
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_create_module`](../db.lm2#L26172):**
+**Форма вызова [`sqlite3_create_module`](../db.lm2#L25829):**
 
 ```lm2
 db\sql\sqlite3\create_module(input_db input_zName input_p input_pClientData)
@@ -3803,7 +3803,7 @@ See also: `sqlite3_drop_modules()`
 
 **Реализация C:** [sqlite3.c:162712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-162712)
 
-Источник: [sqlite3.h:7984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7984) · [sqlite3.h:8016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8016) · [sqlite3.c:8338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8338) · [sqlite3.c:8340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8340) · [sqlite3.c:8341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8341) · [sqlite3.c:8339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8339)
+Источник: [sqlite3.h:7984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7984) · [Адаптер LMX: db.lm2:25815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25815) · [sqlite3.h:8016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8016) · [Адаптер LMX: db.lm2:25815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25815) · [sqlite3.c:8338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-8338) · [sqlite3.c:8340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-8340) · [sqlite3.c:8341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-8341) · [sqlite3.c:8339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-8339)
 
 **По теме:** [DevDocs: sqlite3_create_module](https://devdocs.io/sqlite/c3ref/create_module) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_create_module](https://www.sqlite.org/c3ref/create_module.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3816,8 +3816,8 @@ See also: `sqlite3_drop_modules()`
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | SQLite connection для регистрации module |
-| `zName` | `const_char_ptr` | Имя module |
-| `p` | `@const_sqlite3_module` | Методы module |
+| `zName` | `const: @char` | Имя module |
+| `p` | `const: @sqlite3_module` | Методы module |
 | `pClientData` | `@` | Client data для xCreate/xConnect |
 | `xDestroy` | `sqlite3_create_module_v2_xDestroy_callback` | Функция destructor для module |
 
@@ -3829,7 +3829,7 @@ SQLITE_API int sqlite3_create_module_v2 ( sqlite3 * db , const char * zName , co
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_create_module_v2`](../db.lm2#L26190):**
+**Форма вызова [`sqlite3_create_module_v2`](../db.lm2#L25847):**
 
 ```lm2
 db\sql\sqlite3\create_module_v2(input_db input_zName input_p input_pClientData input_xDestroy)
@@ -3837,7 +3837,7 @@ db\sql\sqlite3\create_module_v2(input_db input_zName input_p input_pClientData i
 
 **Реализация C:** [sqlite3.c:162727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-162727)
 
-Источник: [sqlite3.h:8022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8022) · [sqlite3.c:8344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8344) · [sqlite3.c:8346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8346) · [sqlite3.c:8347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8347) · [sqlite3.c:8348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8348) · [sqlite3.c:8345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8345)
+Источник: [sqlite3.h:8022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8022) · [Адаптер LMX: db.lm2:25834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25834) · [sqlite3.c:8344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-8344) · [sqlite3.c:8346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-8346) · [sqlite3.c:8347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-8347) · [sqlite3.c:8348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-8348) · [sqlite3.c:8345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-8345)
 
 **По теме:** [DevDocs: sqlite3_create_module_v2](https://devdocs.io/sqlite/c3ref/create_module) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_create_module_v2](https://www.sqlite.org/c3ref/create_module.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3850,7 +3850,7 @@ db\sql\sqlite3\create_module_v2(input_db input_zName input_p input_pClientData i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zFunctionName` | `const_char_ptr` | Имя SQL-функции, регистрируемой вызовом. † |
+| `zFunctionName` | `const: @char` | Имя SQL-функции, регистрируемой вызовом. † |
 | `nArg` | `int` | Количество аргументов SQL-функции приложения. † |
 | `eTextRep` | `int` | Кодировка текста и флаги свойств регистрируемой SQL-функции или сравнения. † |
 | `pApp` | `@` | Контекст приложения, связанный с зарегистрированной SQL-функцией и доступный её обработчикам. † |
@@ -3868,7 +3868,7 @@ SQLITE_API int sqlite3_create_window_function ( sqlite3 * db , const char * zFun
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_create_window_function`](../db.lm2#L25982):**
+**Форма вызова [`sqlite3_create_window_function`](../db.lm2#L25637):**
 
 ```lm2
 db\sql\sqlite3\create_window_function(input_db input_zFunctionName input_nArg input_eTextRep input_pApp input_xStep input_xFinal input_xValue input_xInverse input_xDestroy)
@@ -3876,7 +3876,7 @@ db\sql\sqlite3\create_window_function(input_db input_zFunctionName input_nArg in
 
 **Реализация C:** [sqlite3.c:190530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190530)
 
-Источник: [sqlite3.h:5862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5862) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.h:5862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5862) · [Адаптер LMX: db.lm2:25608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25608) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:25608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25608)
 
 **По теме:** [DevDocs: sqlite3_create_window_function](https://devdocs.io/sqlite/c3ref/create_function) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_create_window_function](https://www.sqlite.org/c3ref/create_function.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3900,7 +3900,7 @@ SQLITE_API int sqlite3_data_count ( sqlite3_stmt * pStmt )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_data_count`](../db.lm2#L29447):**
+**Форма вызова [`sqlite3_data_count`](../db.lm2#L29185):**
 
 ```lm2
 db\sql\sqlite3\data_count(input_pStmt)
@@ -3924,7 +3924,7 @@ Return the number of values available from the current row of the
 
 **Реализация C:** [sqlite3.c:94587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94587)
 
-Источник: [sqlite3.c:94583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94583) · [sqlite3.h:5363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5363) · [sqlite3.h:5382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5382) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:94583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94583) · [sqlite3.h:5363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5363) · [Адаптер LMX: db.lm2:29166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29166) · [sqlite3.h:5382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5382) · [Адаптер LMX: db.lm2:29166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29166) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:29166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29166)
 
 **По теме:** [DevDocs: sqlite3_data_count](https://devdocs.io/sqlite/c3ref/data_count) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_data_count](https://www.sqlite.org/c3ref/data_count.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -3938,7 +3938,7 @@ Return the number of values available from the current row of the
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_char_ptr` | Имя файла, полученное по договору имён VFS SQLite и определяющее его нижележащий файловый объект базы. † |
+| `arg1` | `const: @char` | Имя файла, полученное по договору имён VFS SQLite и определяющее его нижележащий файловый объект базы. † |
 
 **Тип результата LMX:** `@sqlite3_file`.
 
@@ -3948,7 +3948,7 @@ SQLITE_API sqlite3_file * sqlite3_database_file_object ( const char * )
 
 **Нативный результат:** `sqlite3_file *`.
 
-**Форма вызова [`sqlite3_database_file_object`](../db.lm2#L24716):**
+**Форма вызова [`sqlite3_database_file_object`](../db.lm2#L24373):**
 
 ```lm2
 db\sql\sqlite3\database_file_object(input_arg1)
@@ -3983,7 +3983,7 @@ Return the sqlite3_file for the main database given the name
 
 **Реализация C:** [sqlite3.c:64111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-64111)
 
-Источник: [sqlite3.c:64106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L64106) · [sqlite3.h:4144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4144) · [sqlite3.h:4161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4161) · [sqlite3.c:64111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L64111)
+Источник: [sqlite3.c:64106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-64106) · [sqlite3.h:4144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4144) · [Адаптер LMX: db.lm2:24363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24363) · [sqlite3.h:4161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4161) · [Адаптер LMX: db.lm2:24363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24363) · [sqlite3.c:64111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-64111)
 
 **По теме:** [DevDocs: sqlite3_database_file_object](https://devdocs.io/sqlite/c3ref/database_file_object) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_database_file_object](https://www.sqlite.org/c3ref/database_file_object.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4007,7 +4007,7 @@ SQLITE_API int sqlite3_db_cacheflush ( sqlite3 * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_db_cacheflush`](../db.lm2#L28834):**
+**Форма вызова [`sqlite3_db_cacheflush`](../db.lm2#L28570):**
 
 ```lm2
 db\sql\sqlite3\db_cacheflush(input_arg1)
@@ -4035,7 +4035,7 @@ Flush any dirty pages in the pager-cache for any attached database
 
 **Реализация C:** [sqlite3.c:189289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189289)
 
-Источник: [sqlite3.c:189285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189285) · [sqlite3.h:10857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10857) · [sqlite3.h:10888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10888) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:189285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189285) · [sqlite3.h:10857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10857) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534) · [sqlite3.h:10888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10888) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534)
 
 **По теме:** [DevDocs: sqlite3_db_cacheflush](https://devdocs.io/sqlite/c3ref/db_cacheflush) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_cacheflush](https://www.sqlite.org/c3ref/db_cacheflush.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4080,7 +4080,7 @@ Calls to sqlite3_db_config() return SQLITE_OK if and only if the call is conside
 
 **Реализация C:** [sqlite3.c:189318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189318)
 
-Источник: [sqlite3.h:1731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1731) · [sqlite3.h:1748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1748) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.h:1731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-1731) · [Описание LMX: base_sqlite3.lmx:162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=ru#line-162) · [sqlite3.h:1748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-1748) · [Описание LMX: base_sqlite3.lmx:162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=ru#line-162) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Описание LMX: base_sqlite3.lmx:162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=ru#line-162)
 
 **По теме:** [DevDocs: sqlite3_db_config](https://devdocs.io/sqlite/c3ref/db_config) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_config](https://www.sqlite.org/c3ref/db_config.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4095,7 +4095,7 @@ Calls to sqlite3_db_config() return SQLITE_OK if and only if the call is conside
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zDbName` | `const_char_ptr` | Имя подключённой базы или схемы, например main или temp. † |
+| `zDbName` | `const: @char` | Имя подключённой базы или схемы, например main или temp. † |
 
 **Тип результата LMX:** `sqlite3_filename`.
 
@@ -4105,7 +4105,7 @@ SQLITE_API sqlite3_filename sqlite3_db_filename ( sqlite3 * db , const char * zD
 
 **Нативный результат:** `sqlite3_filename`.
 
-**Форма вызова [`sqlite3_db_filename`](../db.lm2#L25774):**
+**Форма вызова [`sqlite3_db_filename`](../db.lm2#L25416):**
 
 ```lm2
 db\sql\sqlite3\db_filename(input_db input_zDbName)
@@ -4138,7 +4138,7 @@ Return the filename of the database associated with a database
 
 **Реализация C:** [sqlite3.c:193409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193409)
 
-Источник: [sqlite3.c:193405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193405) · [sqlite3.h:7055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7055) · [sqlite3.h:7085](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7085) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:193405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193405) · [sqlite3.h:7055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7055) · [Адаптер LMX: db.lm2:25404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25404) · [sqlite3.h:7085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7085) · [Адаптер LMX: db.lm2:25404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25404) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:25404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25404)
 
 **По теме:** [DevDocs: sqlite3_db_filename](https://devdocs.io/sqlite/c3ref/db_filename) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_filename](https://www.sqlite.org/c3ref/db_filename.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4162,7 +4162,7 @@ SQLITE_API sqlite3 * sqlite3_db_handle ( sqlite3_stmt * )
 
 **Нативный результат:** `sqlite3 *`.
 
-**Форма вызова [`sqlite3_db_handle`](../db.lm2#L29391):**
+**Форма вызова [`sqlite3_db_handle`](../db.lm2#L29129):**
 
 ```lm2
 db\sql\sqlite3\db_handle(input_arg1)
@@ -4184,7 +4184,7 @@ Return the sqlite3* database handle to which the prepared statement given
 
 **Реализация C:** [sqlite3.c:95368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95368)
 
-Источник: [sqlite3.c:95362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95362) · [sqlite3.h:7020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7020) · [sqlite3.h:7031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7031) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:95362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95362) · [sqlite3.h:7020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7020) · [Адаптер LMX: db.lm2:29119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29119) · [sqlite3.h:7031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7031) · [Адаптер LMX: db.lm2:29119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29119) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:29119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29119)
 
 **По теме:** [DevDocs: sqlite3_db_handle](https://devdocs.io/sqlite/c3ref/db_handle) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_handle](https://www.sqlite.org/c3ref/db_handle.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4208,7 +4208,7 @@ SQLITE_API sqlite3_mutex * sqlite3_db_mutex ( sqlite3 * )
 
 **Нативный результат:** `sqlite3_mutex *`.
 
-**Форма вызова [`sqlite3_db_mutex`](../db.lm2#L28927):**
+**Форма вызова [`sqlite3_db_mutex`](../db.lm2#L28663):**
 
 ```lm2
 db\sql\sqlite3\db_mutex(input_arg1)
@@ -4227,7 +4227,7 @@ Return the mutex associated with a database connection.
 
 **Реализация C:** [sqlite3.c:189251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189251)
 
-Источник: [sqlite3.c:189248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189248) · [sqlite3.h:8656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8656) · [sqlite3.h:8666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8666) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:189248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189248) · [sqlite3.h:8656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8656) · [Адаптер LMX: db.lm2:28654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28654) · [sqlite3.h:8666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8666) · [Адаптер LMX: db.lm2:28654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28654) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28654)
 
 **По теме:** [DevDocs: sqlite3_db_mutex](https://devdocs.io/sqlite/c3ref/db_mutex) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_mutex](https://www.sqlite.org/c3ref/db_mutex.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4244,7 +4244,7 @@ Return the mutex associated with a database connection.
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
 | `N` | `int` | Индекс подключённой базы в соединении, начиная с нуля. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 SQLITE_API const char * sqlite3_db_name ( sqlite3 * db , int N )
@@ -4252,7 +4252,7 @@ SQLITE_API const char * sqlite3_db_name ( sqlite3 * db , int N )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`sqlite3_db_name`](../db.lm2#L26910):**
+**Форма вызова [`sqlite3_db_name`](../db.lm2#L26597):**
 
 ```lm2
 db\sql\sqlite3\db_name(input_db input_N)
@@ -4274,7 +4274,7 @@ Return the name of the N-th database schema.  Return NULL if N is out
 
 **Реализация C:** [sqlite3.c:193389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193389)
 
-Источник: [sqlite3.c:193385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193385) · [sqlite3.h:7033](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7033) · [sqlite3.h:7053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7053) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:193385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193385) · [sqlite3.h:7033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7033) · [Адаптер LMX: db.lm2:26585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26585) · [sqlite3.h:7053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7053) · [Адаптер LMX: db.lm2:26585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26585) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:26585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26585)
 
 **По теме:** [DevDocs: sqlite3_db_name](https://devdocs.io/sqlite/c3ref/db_name) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_name](https://www.sqlite.org/c3ref/db_name.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4289,7 +4289,7 @@ Return the name of the N-th database schema.  Return NULL if N is out
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zDbName` | `const_char_ptr` | Имя подключённой базы или схемы, например main или temp. † |
+| `zDbName` | `const: @char` | Имя подключённой базы или схемы, например main или temp. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4299,7 +4299,7 @@ SQLITE_API int sqlite3_db_readonly ( sqlite3 * db , const char * zDbName )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_db_readonly`](../db.lm2#L25758):**
+**Форма вызова [`sqlite3_db_readonly`](../db.lm2#L25400):**
 
 ```lm2
 db\sql\sqlite3\db_readonly(input_db input_zDbName)
@@ -4319,7 +4319,7 @@ Return 1 if database is read-only or 0 if read/write.  Return -1 if
 
 **Реализация C:** [sqlite3.c:193425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193425)
 
-Источник: [sqlite3.c:193421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193421) · [sqlite3.h:7087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7087) · [sqlite3.h:7095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7095) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:193421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193421) · [sqlite3.h:7087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7087) · [Адаптер LMX: db.lm2:25389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25389) · [sqlite3.h:7095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7095) · [Адаптер LMX: db.lm2:25389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25389) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:25389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25389)
 
 **По теме:** [DevDocs: sqlite3_db_readonly](https://devdocs.io/sqlite/c3ref/db_readonly) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_readonly](https://www.sqlite.org/c3ref/db_readonly.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4343,7 +4343,7 @@ SQLITE_API int sqlite3_db_release_memory ( sqlite3 * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_db_release_memory`](../db.lm2#L28844):**
+**Форма вызова [`sqlite3_db_release_memory`](../db.lm2#L28580):**
 
 ```lm2
 db\sql\sqlite3\db_release_memory(input_arg1)
@@ -4365,7 +4365,7 @@ Free up as much memory as we can from the given database
 
 **Реализация C:** [sqlite3.c:189265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189265)
 
-Источник: [sqlite3.c:189261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189261) · [sqlite3.h:7405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7405) · [sqlite3.h:7417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7417) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:189261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189261) · [sqlite3.h:7405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7405) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534) · [sqlite3.h:7417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7417) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534)
 
 **По теме:** [DevDocs: sqlite3_db_release_memory](https://devdocs.io/sqlite/c3ref/db_release_memory) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_release_memory](https://www.sqlite.org/c3ref/db_release_memory.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4393,7 +4393,7 @@ SQLITE_API int sqlite3_db_status ( sqlite3 * , int op , int * pCur , int * pHiwt
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_db_status`](../db.lm2#L27093):**
+**Форма вызова [`sqlite3_db_status`](../db.lm2#L26787):**
 
 ```lm2
 db\sql\sqlite3\db_status(input_arg1 input_op input_pCur input_pHiwtr input_resetFlg)
@@ -4418,7 +4418,7 @@ See also: `sqlite3_status()` and `sqlite3_stmt_status()`.
 
 **Реализация C:** [sqlite3.c:25734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-25734)
 
-Источник: [sqlite3.h:9120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9120) · [sqlite3.h:9151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9151) · [sqlite3.c:25735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25735) · [sqlite3.c:25736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25736) · [sqlite3.c:25737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25737) · [sqlite3.c:25738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25738) · [sqlite3.c:25739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25739)
+Источник: [sqlite3.h:9120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9120) · [Адаптер LMX: db.lm2:26771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26771) · [sqlite3.h:9151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9151) · [Адаптер LMX: db.lm2:26771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26771) · [sqlite3.c:25735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-25735) · [sqlite3.c:25736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-25736) · [sqlite3.c:25737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-25737) · [sqlite3.c:25738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-25738) · [sqlite3.c:25739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-25739)
 
 **По теме:** [DevDocs: sqlite3_db_status](https://devdocs.io/sqlite/c3ref/db_status) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_status](https://www.sqlite.org/c3ref/db_status.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4444,7 +4444,7 @@ SQLITE_API int sqlite3_db_status64 ( sqlite3 * , int , sqlite3_int64 * , sqlite3
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_db_status64`](../db.lm2#L27140):**
+**Форма вызова [`sqlite3_db_status64`](../db.lm2#L26834):**
 
 ```lm2
 db\sql\sqlite3\db_status64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -4452,7 +4452,7 @@ db\sql\sqlite3\db_status64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg
 
 **Реализация C:** [sqlite3.c:25511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-25511)
 
-Источник: [sqlite3.h:9152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9152) · [sqlite3.c:25512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25512) · [sqlite3.c:25513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25513) · [sqlite3.c:25514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25514) · [sqlite3.c:25515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25515) · [sqlite3.c:25516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25516)
+Источник: [sqlite3.h:9152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9152) · [Адаптер LMX: db.lm2:26821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26821) · [sqlite3.c:25512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-25512) · [sqlite3.c:25513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-25513) · [sqlite3.c:25514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-25514) · [sqlite3.c:25515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-25515) · [sqlite3.c:25516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-25516)
 
 **По теме:** [DevDocs: sqlite3_db_status64](https://devdocs.io/sqlite/c3ref/db_status) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_status64](https://www.sqlite.org/c3ref/db_status.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4467,7 +4467,7 @@ db\sql\sqlite3\db_status64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zSQL` | `const_char_ptr` | Исходный SQL-текст для проверки либо объявления схемы виртуальной таблицы. † |
+| `zSQL` | `const: @char` | Исходный SQL-текст для проверки либо объявления схемы виртуальной таблицы. † |
 
 **Тип результата LMX:** `int`.
 
@@ -4477,7 +4477,7 @@ SQLITE_API int sqlite3_declare_vtab ( sqlite3 * , const char * zSQL )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_declare_vtab`](../db.lm2#L25727):**
+**Форма вызова [`sqlite3_declare_vtab`](../db.lm2#L25369):**
 
 ```lm2
 db\sql\sqlite3\declare_vtab(input_arg1 input_zSQL)
@@ -4498,7 +4498,7 @@ This function is used to set the schema of a virtual table.  It is only
 
 **Реализация C:** [sqlite3.c:163419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-163419)
 
-Источник: [sqlite3.c:163414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L163414) · [sqlite3.h:8094](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8094) · [sqlite3.h:8102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8102) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:163414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-163414) · [sqlite3.h:8094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8094) · [Адаптер LMX: db.lm2:25358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25358) · [sqlite3.h:8102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8102) · [Адаптер LMX: db.lm2:25358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25358) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:25358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25358)
 
 **По теме:** [DevDocs: sqlite3_declare_vtab](https://devdocs.io/sqlite/c3ref/declare_vtab) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_declare_vtab](https://www.sqlite.org/c3ref/declare_vtab.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4513,7 +4513,7 @@ This function is used to set the schema of a virtual table.  It is only
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Database connection |
-| `zSchema` | `const_char_ptr` | Какую DB открыть заново с результатом deserialization |
+| `zSchema` | `const: @char` | Какую DB открыть заново с результатом deserialization |
 | `pData` | `@uchar` | Сериализованное содержимое database |
 | `szDb` | `sqlite3_int64` | Число bytes в deserialization |
 | `szBuf` | `sqlite3_int64` | Общий размер buffer pData[] |
@@ -4527,7 +4527,7 @@ SQLITE_API int sqlite3_deserialize ( sqlite3 * db , const char * zSchema , unsig
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_deserialize`](../db.lm2#L26332):**
+**Форма вызова [`sqlite3_deserialize`](../db.lm2#L25989):**
 
 ```lm2
 db\sql\sqlite3\deserialize(input_db input_zSchema input_pData input_szDb input_szBuf input_mFlags)
@@ -4562,7 +4562,7 @@ This interface is omitted if SQLite is compiled with the `SQLITE_OMIT_DESERIALIZ
 
 **Реализация C:** [sqlite3.c:55460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-55460)
 
-Источник: [sqlite3.h:11285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11285) · [sqlite3.h:11340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11340) · [sqlite3.c:11662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11662) · [sqlite3.c:11667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11667) · [sqlite3.c:11664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11664) · [sqlite3.c:11666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11666) · [sqlite3.c:11665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11665) · [sqlite3.c:11663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11663)
+Источник: [sqlite3.h:11285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11285) · [Адаптер LMX: db.lm2:25970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25970) · [sqlite3.h:11340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11340) · [Адаптер LMX: db.lm2:25970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25970) · [sqlite3.c:11662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11662) · [sqlite3.c:11667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11667) · [sqlite3.c:11664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11664) · [sqlite3.c:11666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11666) · [sqlite3.c:11665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11665) · [sqlite3.c:11663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11663)
 
 **По теме:** [DevDocs: sqlite3_deserialize](https://devdocs.io/sqlite/c3ref/deserialize) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_deserialize](https://www.sqlite.org/c3ref/deserialize.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4577,7 +4577,7 @@ This interface is omitted if SQLite is compiled with the `SQLITE_OMIT_DESERIALIZ
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Удалить modules из этого connection |
-| `azKeep` | `const_char_ptr_ptr` | За исключением перечисленных здесь: они не удаляются |
+| `azKeep` | `const: @@char` | За исключением перечисленных здесь: они не удаляются |
 
 **Тип результата LMX:** `int`.
 
@@ -4587,7 +4587,7 @@ SQLITE_API int sqlite3_drop_modules ( sqlite3 * db , const char * * azKeep )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_drop_modules`](../db.lm2#L26137):**
+**Форма вызова [`sqlite3_drop_modules`](../db.lm2#L25794):**
 
 ```lm2
 db\sql\sqlite3\drop_modules(input_db input_azKeep)
@@ -4609,7 +4609,7 @@ External API to drop all virtual-table modules, except those named
 
 **Реализация C:** [sqlite3.c:162744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-162744)
 
-Источник: [sqlite3.c:162740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L162740) · [sqlite3.h:8030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8030) · [sqlite3.h:8042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8042) · [sqlite3.c:8365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8365) · [sqlite3.c:8364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L8364)
+Источник: [sqlite3.c:162740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-162740) · [sqlite3.h:8030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8030) · [Адаптер LMX: db.lm2:25783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25783) · [sqlite3.h:8042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8042) · [Адаптер LMX: db.lm2:25783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25783) · [sqlite3.c:8365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-8365) · [sqlite3.c:8364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-8364)
 
 **По теме:** [DevDocs: sqlite3_drop_modules](https://devdocs.io/sqlite/c3ref/drop_modules) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_drop_modules](https://www.sqlite.org/c3ref/drop_modules.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4634,7 +4634,7 @@ SQLITE_API int sqlite3_enable_load_extension ( sqlite3 * db , int onoff )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_enable_load_extension`](../db.lm2#L26941):**
+**Форма вызова [`sqlite3_enable_load_extension`](../db.lm2#L26629):**
 
 ```lm2
 db\sql\sqlite3\enable_load_extension(input_db input_onoff)
@@ -4660,7 +4660,7 @@ Enable or disable extension loading.  Extension loading is disabled by
 
 **Реализация C:** [sqlite3.c:144463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144463)
 
-Источник: [sqlite3.c:144459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L144459) · [sqlite3.h:7630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7630) · [sqlite3.h:7655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7655) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:144459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144459) · [sqlite3.h:7630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7630) · [Адаптер LMX: db.lm2:26617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26617) · [sqlite3.h:7655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7655) · [Адаптер LMX: db.lm2:26617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26617) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:26617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26617)
 
 **По теме:** [DevDocs: sqlite3_enable_load_extension](https://devdocs.io/sqlite/c3ref/enable_load_extension) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_enable_load_extension](https://www.sqlite.org/c3ref/enable_load_extension.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4684,7 +4684,7 @@ SQLITE_API int sqlite3_enable_shared_cache ( int )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_enable_shared_cache`](../db.lm2#L24856):**
+**Форма вызова [`sqlite3_enable_shared_cache`](../db.lm2#L24493):**
 
 ```lm2
 db\sql\sqlite3\enable_shared_cache(input_arg1)
@@ -4723,7 +4723,7 @@ Enable or disable the shared pager and schema features.
 
 **Реализация C:** [sqlite3.c:72826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-72826)
 
-Источник: [sqlite3.c:72819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L72819) · [sqlite3.h:7343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7343) · [sqlite3.h:7387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7387) · [sqlite3.c:72826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L72826)
+Источник: [sqlite3.c:72819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-72819) · [sqlite3.h:7343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7343) · [Адаптер LMX: db.lm2:24484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24484) · [sqlite3.h:7387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7387) · [Адаптер LMX: db.lm2:24484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24484) · [sqlite3.c:72826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-72826)
 
 **По теме:** [DevDocs: sqlite3_enable_shared_cache](https://devdocs.io/sqlite/c3ref/enable_shared_cache) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_enable_shared_cache](https://www.sqlite.org/c3ref/enable_shared_cache.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4747,7 +4747,7 @@ SQLITE_API int sqlite3_errcode ( sqlite3 * db )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_errcode`](../db.lm2#L28995):**
+**Форма вызова [`sqlite3_errcode`](../db.lm2#L28731):**
 
 ```lm2
 db\sql\sqlite3\errcode(input_db)
@@ -4786,7 +4786,7 @@ Return the most recent error code generated by an SQLite routine. If NULL is
 
 **Реализация C:** [sqlite3.c:191205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191205)
 
-Источник: [sqlite3.c:191201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L191201) · [sqlite3.h:4217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4217) · [sqlite3.h:4281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4281) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:191201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191201) · [sqlite3.h:4217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4217) · [Адаптер LMX: db.lm2:28721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28721) · [sqlite3.h:4281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4281) · [Адаптер LMX: db.lm2:28721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28721) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28721)
 
 **По теме:** [DevDocs: sqlite3_errcode](https://devdocs.io/sqlite/c3ref/errcode) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_errcode](https://www.sqlite.org/c3ref/errcode.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4802,7 +4802,7 @@ Return the most recent error code generated by an SQLite routine. If NULL is
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 SQLITE_API const char * sqlite3_errmsg ( sqlite3 * )
@@ -4810,7 +4810,7 @@ SQLITE_API const char * sqlite3_errmsg ( sqlite3 * )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`sqlite3_errmsg`](../db.lm2#L28783):**
+**Форма вызова [`sqlite3_errmsg`](../db.lm2#L28519):**
 
 ```lm2
 db\sql\sqlite3\errmsg(input_arg1)
@@ -4818,7 +4818,7 @@ db\sql\sqlite3\errmsg(input_arg1)
 
 **Реализация C:** [sqlite3.c:191097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191097)
 
-Источник: [sqlite3.c:191093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L191093) · [sqlite3.h:4283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4283) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:191093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191093) · [sqlite3.h:4283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4283) · [Адаптер LMX: db.lm2:28512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28512) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28512)
 
 **По теме:** [DevDocs: sqlite3_errmsg](https://devdocs.io/sqlite/c3ref/errcode) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_errmsg](https://www.sqlite.org/c3ref/errcode.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4834,7 +4834,7 @@ db\sql\sqlite3\errmsg(input_arg1)
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
 
-**Тип результата LMX:** `const_void_ptr`.
+**Тип результата LMX:** `const: @`.
 
 ```c
 SQLITE_API const void * sqlite3_errmsg16 ( sqlite3 * )
@@ -4842,7 +4842,7 @@ SQLITE_API const void * sqlite3_errmsg16 ( sqlite3 * )
 
 **Нативный результат:** `const void *`.
 
-**Форма вызова [`sqlite3_errmsg16`](../db.lm2#L28794):**
+**Форма вызова [`sqlite3_errmsg16`](../db.lm2#L28530):**
 
 ```lm2
 db\sql\sqlite3\errmsg16(input_arg1)
@@ -4850,7 +4850,7 @@ db\sql\sqlite3\errmsg16(input_arg1)
 
 **Реализация C:** [sqlite3.c:191163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191163)
 
-Источник: [sqlite3.c:191159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L191159) · [sqlite3.h:4284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4284) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:191159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191159) · [sqlite3.h:4284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4284) · [Адаптер LMX: db.lm2:28523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28523) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28523)
 
 **По теме:** [DevDocs: sqlite3_errmsg16](https://devdocs.io/sqlite/c3ref/errcode) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_errmsg16](https://www.sqlite.org/c3ref/errcode.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4874,7 +4874,7 @@ SQLITE_API int sqlite3_error_offset ( sqlite3 * db )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_error_offset`](../db.lm2#L29002):**
+**Форма вызова [`sqlite3_error_offset`](../db.lm2#L28738):**
 
 ```lm2
 db\sql\sqlite3\error_offset(input_db)
@@ -4882,7 +4882,7 @@ db\sql\sqlite3\error_offset(input_db)
 
 **Реализация C:** [sqlite3.c:191146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191146)
 
-Источник: [sqlite3.c:191143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L191143) · [sqlite3.h:4286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4286) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:191143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191143) · [sqlite3.h:4286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4286) · [Адаптер LMX: db.lm2:28721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28721) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28721)
 
 **По теме:** [DevDocs: sqlite3_error_offset](https://devdocs.io/sqlite/c3ref/errcode) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_error_offset](https://www.sqlite.org/c3ref/errcode.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4898,7 +4898,7 @@ db\sql\sqlite3\error_offset(input_db)
 |---|---|---|
 | `arg1` | `int` | Код результата или ошибки SQLite для описания или сообщения. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 SQLITE_API const char * sqlite3_errstr ( int )
@@ -4906,7 +4906,7 @@ SQLITE_API const char * sqlite3_errstr ( int )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`sqlite3_errstr`](../db.lm2#L24885):**
+**Форма вызова [`sqlite3_errstr`](../db.lm2#L24522):**
 
 ```lm2
 db\sql\sqlite3\errstr(input_arg1)
@@ -4918,7 +4918,7 @@ db\sql\sqlite3\errstr(input_arg1)
 Сохраним адрес, возвращённый `errstr`, и проверим его перед обращением к данным.
 
 ```lm2
-const_char_ptr: address db\sql\sqlite3\errstr(inputInt1)
+const: @char: address db\sql\sqlite3\errstr(inputInt1)
 int: hasAddress address != 0
 ```
 
@@ -4926,7 +4926,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [sqlite3.c:191250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191250)
 
-Источник: [sqlite3.c:191245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L191245) · [sqlite3.h:4285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4285) · [sqlite3.c:191250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L191250)
+Источник: [sqlite3.c:191245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191245) · [sqlite3.h:4285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4285) · [Адаптер LMX: db.lm2:24515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24515) · [sqlite3.c:191250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191250)
 
 **По теме:** [DevDocs: sqlite3_errstr](https://devdocs.io/sqlite/c3ref/errcode) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_errstr](https://www.sqlite.org/c3ref/errcode.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -4941,7 +4941,7 @@ int: hasAddress address != 0
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Открытая database |
-| `sql` | `const_char_ptr` | SQL для выполнения |
+| `sql` | `const: @char` | SQL для выполнения |
 | `callback` | `sqlite3_exec_callback_callback` | Callback function |
 | `arg4` | `@` | 1-й аргумент callback |
 | `errmsg` | `@@char` | Здесь записывается error msg |
@@ -4954,7 +4954,7 @@ SQLITE_API int sqlite3_exec ( sqlite3 * , const char * sql , int ( * callback ) 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_exec`](../db.lm2#L26354):**
+**Форма вызова [`sqlite3_exec`](../db.lm2#L26011):**
 
 ```lm2
 db\sql\sqlite3\exec(input_arg1 input_sql input_callback input_arg4 input_errmsg)
@@ -4988,7 +4988,7 @@ Restrictions:
 
 **Реализация C:** [sqlite3.c:142838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-142838)
 
-Источник: [sqlite3.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L366) · [sqlite3.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L430) · [sqlite3.c:752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L752) · [sqlite3.c:755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L755) · [sqlite3.c:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L754) · [sqlite3.c:756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L756) · [sqlite3.c:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L753)
+Источник: [sqlite3.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-366) · [Адаптер LMX: db.lm2:25994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25994) · [sqlite3.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-430) · [Адаптер LMX: db.lm2:25994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25994) · [sqlite3.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-752) · [sqlite3.c:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-755) · [sqlite3.c:754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-754) · [sqlite3.c:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-756) · [sqlite3.c:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-753)
 
 **По теме:** [DevDocs: sqlite3_exec](https://devdocs.io/sqlite/c3ref/exec) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_exec](https://www.sqlite.org/c3ref/exec.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5012,7 +5012,7 @@ SQLITE_API char * sqlite3_expanded_sql ( sqlite3_stmt * pStmt )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`sqlite3_expanded_sql`](../db.lm2#L29501):**
+**Форма вызова [`sqlite3_expanded_sql`](../db.lm2#L29239):**
 
 ```lm2
 db\sql\sqlite3\expanded_sql(input_pStmt)
@@ -5020,7 +5020,7 @@ db\sql\sqlite3\expanded_sql(input_pStmt)
 
 **Реализация C:** [sqlite3.c:95505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95505)
 
-Источник: [sqlite3.c:95496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95496) · [sqlite3.h:4731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4731) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:95496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95496) · [sqlite3.h:4731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4731) · [Адаптер LMX: db.lm2:29229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29229) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:29229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29229)
 
 **По теме:** [DevDocs: sqlite3_expanded_sql](https://devdocs.io/sqlite/c3ref/expanded_sql) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_expanded_sql](https://www.sqlite.org/c3ref/expanded_sql.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5044,7 +5044,7 @@ SQLITE_API SQLITE_DEPRECATED int sqlite3_expired ( sqlite3_stmt * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_expired`](../db.lm2#L29357):**
+**Форма вызова [`sqlite3_expired`](../db.lm2#L29095):**
 
 ```lm2
 db\sql\sqlite3\expired(input_arg1)
@@ -5052,7 +5052,7 @@ db\sql\sqlite3\expired(input_arg1)
 
 **Реализация C:** [sqlite3.c:93273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93273)
 
-Источник: [sqlite3.c:93265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93265) · [sqlite3.h:6053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6053) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:93265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93265) · [sqlite3.h:6053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6053) · [Адаптер LMX: db.lm2:29066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29066) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:29066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29066)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5074,7 +5074,7 @@ SQLITE_API int sqlite3_extended_errcode ( sqlite3 * db )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_extended_errcode`](../db.lm2#L29008):**
+**Форма вызова [`sqlite3_extended_errcode`](../db.lm2#L28744):**
 
 ```lm2
 db\sql\sqlite3\extended_errcode(input_db)
@@ -5082,7 +5082,7 @@ db\sql\sqlite3\extended_errcode(input_db)
 
 **Реализация C:** [sqlite3.c:191220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191220)
 
-Источник: [sqlite3.h:4282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4282) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.h:4282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4282) · [Адаптер LMX: db.lm2:28721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28721) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28721)
 
 **По теме:** [DevDocs: sqlite3_extended_errcode](https://devdocs.io/sqlite/c3ref/errcode) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_extended_errcode](https://www.sqlite.org/c3ref/errcode.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5107,7 +5107,7 @@ SQLITE_API int sqlite3_extended_result_codes ( sqlite3 * , int onoff )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_extended_result_codes`](../db.lm2#L26894):**
+**Форма вызова [`sqlite3_extended_result_codes`](../db.lm2#L26581):**
 
 ```lm2
 db\sql\sqlite3\extended_result_codes(input_arg1 input_onoff)
@@ -5126,7 +5126,7 @@ Enable or disable the extended result codes.
 
 **Реализация C:** [sqlite3.c:192562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192562)
 
-Источник: [sqlite3.c:192559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192559) · [sqlite3.h:2725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2725) · [sqlite3.h:2733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2733) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:192559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192559) · [sqlite3.h:2725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-2725) · [Адаптер LMX: db.lm2:26569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26569) · [sqlite3.h:2733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-2733) · [Адаптер LMX: db.lm2:26569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26569) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:26569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26569)
 
 **По теме:** [DevDocs: sqlite3_extended_result_codes](https://devdocs.io/sqlite/c3ref/extended_result_codes) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_extended_result_codes](https://www.sqlite.org/c3ref/extended_result_codes.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5141,7 +5141,7 @@ Enable or disable the extended result codes.
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zDbName` | `const_char_ptr` | Имя подключённой базы или схемы, например main или temp. † |
+| `zDbName` | `const: @char` | Имя подключённой базы или схемы, например main или temp. † |
 | `op` | `int` | Код управляющей операции VFS, выбирающий запрошенную операцию файла. † |
 | `arg4` | `@` | Память параметра или значения конкретной операции, трактуемая согласно коду управления. † |
 
@@ -5153,7 +5153,7 @@ SQLITE_API int sqlite3_file_control ( sqlite3 * , const char * zDbName , int op 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_file_control`](../db.lm2#L26003):**
+**Форма вызова [`sqlite3_file_control`](../db.lm2#L25658):**
 
 ```lm2
 db\sql\sqlite3\file_control(input_arg1 input_zDbName input_op input_arg4)
@@ -5178,7 +5178,7 @@ Invoke the xFileControl method on a particular database.
 
 **Реализация C:** [sqlite3.c:192575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192575)
 
-Источник: [sqlite3.c:192572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192572) · [sqlite3.h:8668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8668) · [sqlite3.h:8709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8709) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:192575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192575)
+Источник: [sqlite3.c:192572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192572) · [sqlite3.h:8668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8668) · [Адаптер LMX: db.lm2:25642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25642) · [sqlite3.h:8709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8709) · [Адаптер LMX: db.lm2:25642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25642) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:25642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25642) · [sqlite3.c:192575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192575)
 
 **По теме:** [DevDocs: sqlite3_file_control](https://devdocs.io/sqlite/c3ref/file_control) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_file_control](https://www.sqlite.org/c3ref/file_control.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5194,7 +5194,7 @@ Invoke the xFileControl method on a particular database.
 |---|---|---|
 | `arg1` | `sqlite3_filename` | Управляемый SQLite объект имени файла с именами базы, журналов и параметрами запроса URI. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 SQLITE_API const char * sqlite3_filename_database ( sqlite3_filename )
@@ -5202,7 +5202,7 @@ SQLITE_API const char * sqlite3_filename_database ( sqlite3_filename )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`sqlite3_filename_database`](../db.lm2#L30205):**
+**Форма вызова [`sqlite3_filename_database`](../db.lm2#L29946):**
 
 ```lm2
 db\sql\sqlite3\filename_database(input_arg1)
@@ -5227,7 +5227,7 @@ In all of the above, if F is not the name of a database, journal or WAL filename
 
 **Реализация C:** [sqlite3.c:193352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193352)
 
-Источник: [sqlite3.h:4113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4113) · [sqlite3.h:4140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4140)
+Источник: [sqlite3.h:4113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4113) · [Адаптер LMX: db.lm2:29937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29937) · [sqlite3.h:4140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4140) · [Адаптер LMX: db.lm2:29937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29937)
 
 **По теме:** [DevDocs: sqlite3_filename_database](https://devdocs.io/sqlite/c3ref/filename_database) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_filename_database](https://www.sqlite.org/c3ref/filename_database.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5241,7 +5241,7 @@ In all of the above, if F is not the name of a database, journal or WAL filename
 |---|---|---|
 | `arg1` | `sqlite3_filename` | Управляемый SQLite объект имени файла с именами базы, журналов и параметрами запроса URI. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 SQLITE_API const char * sqlite3_filename_journal ( sqlite3_filename )
@@ -5249,7 +5249,7 @@ SQLITE_API const char * sqlite3_filename_journal ( sqlite3_filename )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`sqlite3_filename_journal`](../db.lm2#L30210):**
+**Форма вызова [`sqlite3_filename_journal`](../db.lm2#L29952):**
 
 ```lm2
 db\sql\sqlite3\filename_journal(input_arg1)
@@ -5257,7 +5257,7 @@ db\sql\sqlite3\filename_journal(input_arg1)
 
 **Реализация C:** [sqlite3.c:193356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193356)
 
-Источник: [sqlite3.h:4141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4141)
+Источник: [sqlite3.h:4141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4141) · [Адаптер LMX: db.lm2:29937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29937)
 
 **По теме:** [DevDocs: sqlite3_filename_journal](https://devdocs.io/sqlite/c3ref/filename_database) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_filename_journal](https://www.sqlite.org/c3ref/filename_database.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5271,7 +5271,7 @@ db\sql\sqlite3\filename_journal(input_arg1)
 |---|---|---|
 | `arg1` | `sqlite3_filename` | Управляемый SQLite объект имени файла с именами базы, журналов и параметрами запроса URI. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 SQLITE_API const char * sqlite3_filename_wal ( sqlite3_filename )
@@ -5279,7 +5279,7 @@ SQLITE_API const char * sqlite3_filename_wal ( sqlite3_filename )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`sqlite3_filename_wal`](../db.lm2#L30215):**
+**Форма вызова [`sqlite3_filename_wal`](../db.lm2#L29958):**
 
 ```lm2
 db\sql\sqlite3\filename_wal(input_arg1)
@@ -5291,7 +5291,7 @@ db\sql\sqlite3\filename_wal(input_arg1)
 Сохраним адрес, возвращённый `filename_wal`, и проверим его перед обращением к данным.
 
 ```lm2
-const_char_ptr: address db\sql\sqlite3\filename_wal(inputSqlite3Filename1)
+const: @char: address db\sql\sqlite3\filename_wal(inputSqlite3Filename1)
 int: hasAddress address != 0
 ```
 
@@ -5299,7 +5299,7 @@ int: hasAddress address != 0
 
 **Реализация C:** [sqlite3.c:193366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193366)
 
-Источник: [sqlite3.h:4142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4142)
+Источник: [sqlite3.h:4142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4142) · [Адаптер LMX: db.lm2:29937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29937)
 
 **По теме:** [DevDocs: sqlite3_filename_wal](https://devdocs.io/sqlite/c3ref/filename_database) · [Википедия: Упреждающая журнализация](https://ru.wikipedia.org/wiki/%D0%A3%D0%BF%D1%80%D0%B5%D0%B6%D0%B4%D0%B0%D1%8E%D1%89%D0%B0%D1%8F_%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_filename_wal](https://www.sqlite.org/c3ref/filename_database.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5323,7 +5323,7 @@ SQLITE_API int sqlite3_finalize ( sqlite3_stmt * pStmt )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_finalize`](../db.lm2#L29457):**
+**Форма вызова [`sqlite3_finalize`](../db.lm2#L29195):**
 
 ```lm2
 db\sql\sqlite3\finalize(input_pStmt)
@@ -5354,7 +5354,7 @@ The following routine destroys a virtual machine that is created by
 
 **Реализация C:** [sqlite3.c:93349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93349)
 
-Источник: [sqlite3.c:93340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93340) · [sqlite3.h:5640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5640) · [sqlite3.h:5666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5666) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:93340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93340) · [sqlite3.h:5640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5640) · [Адаптер LMX: db.lm2:29166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29166) · [sqlite3.h:5666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5666) · [Адаптер LMX: db.lm2:29166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29166) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:29166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29166)
 
 **По теме:** [DevDocs: sqlite3_finalize](https://devdocs.io/sqlite/c3ref/finalize) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_finalize](https://www.sqlite.org/c3ref/finalize.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5376,7 +5376,7 @@ SQLITE_API void sqlite3_free ( void * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_free`](../db.lm2#L28720):**
+**Форма вызова [`sqlite3_free`](../db.lm2#L28456):**
 
 ```lm2
 db\sql\sqlite3\free(input_arg1)
@@ -5384,7 +5384,7 @@ db\sql\sqlite3\free(input_arg1)
 
 **Реализация C:** [sqlite3.c:32217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32217)
 
-Источник: [sqlite3.c:32214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32214) · [sqlite3.h:3338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3338) · [sqlite3.c:32217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32217)
+Источник: [sqlite3.c:32214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32214) · [sqlite3.h:3338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3338) · [Адаптер LMX: db.lm2:28451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28451) · [sqlite3.c:32217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32217)
 
 **По теме:** [DevDocs: sqlite3_free](https://devdocs.io/sqlite/c3ref/free) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_free](https://www.sqlite.org/c3ref/free.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5404,7 +5404,7 @@ SQLITE_API void sqlite3_free_filename ( sqlite3_filename )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_free_filename`](../db.lm2#L30223):**
+**Форма вызова [`sqlite3_free_filename`](../db.lm2#L29967):**
 
 ```lm2
 db\sql\sqlite3\free_filename(input_arg1)
@@ -5412,7 +5412,7 @@ db\sql\sqlite3\free_filename(input_arg1)
 
 **Реализация C:** [sqlite3.c:193279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193279)
 
-Источник: [sqlite3.h:4215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4215)
+Источник: [sqlite3.h:4215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4215) · [Адаптер LMX: db.lm2:29962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29962)
 
 **По теме:** [DevDocs: sqlite3_free_filename](https://devdocs.io/sqlite/c3ref/create_filename) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_free_filename](https://www.sqlite.org/c3ref/create_filename.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5432,7 +5432,7 @@ SQLITE_API void sqlite3_free_table ( char * * result )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_free_table`](../db.lm2#L28744):**
+**Форма вызова [`sqlite3_free_table`](../db.lm2#L28480):**
 
 ```lm2
 db\sql\sqlite3\free_table(input_result)
@@ -5440,7 +5440,7 @@ db\sql\sqlite3\free_table(input_result)
 
 **Реализация C:** [sqlite3.c:158862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-158862)
 
-Источник: [sqlite3.h:3212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3212) · [sqlite3.c:158863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L158863)
+Источник: [sqlite3.h:3212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3212) · [Адаптер LMX: db.lm2:28476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28476) · [sqlite3.c:158863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-158863)
 
 **По теме:** [DevDocs: sqlite3_free_table](https://devdocs.io/sqlite/c3ref/free_table) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_free_table](https://www.sqlite.org/c3ref/free_table.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5464,7 +5464,7 @@ SQLITE_API int sqlite3_get_autocommit ( sqlite3 * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_get_autocommit`](../db.lm2#L28854):**
+**Форма вызова [`sqlite3_get_autocommit`](../db.lm2#L28590):**
 
 ```lm2
 db\sql\sqlite3\get_autocommit(input_arg1)
@@ -5490,7 +5490,7 @@ Test to see whether or not the database connection is in autocommit
 
 **Реализация C:** [sqlite3.c:192354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192354)
 
-Источник: [sqlite3.c:192348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192348) · [sqlite3.h:6996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6996) · [sqlite3.h:7018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7018) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:192348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192348) · [sqlite3.h:6996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6996) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534) · [sqlite3.h:7018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7018) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534)
 
 **По теме:** [DevDocs: sqlite3_get_autocommit](https://devdocs.io/sqlite/c3ref/get_autocommit) · [Википедия: Транзакция (информатика)](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B0%D0%BD%D0%B7%D0%B0%D0%BA%D1%86%D0%B8%D1%8F_%28%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_get_autocommit](https://www.sqlite.org/c3ref/get_autocommit.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5557,7 +5557,7 @@ SQLITE_API void * sqlite3_get_auxdata ( sqlite3_context * , int N )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`sqlite3_get_auxdata`](../db.lm2#L26660):**
+**Форма вызова [`sqlite3_get_auxdata`](../db.lm2#L26341):**
 
 ```lm2
 db\sql\sqlite3\get_auxdata(input_arg1 input_N)
@@ -5603,7 +5603,7 @@ Return the auxiliary data pointer, if any, for the iArg'th argument to
 
 **Реализация C:** [sqlite3.c:94480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94480)
 
-Источник: [sqlite3.c:94470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94470) · [sqlite3.h:6332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6332) · [sqlite3.h:6399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6399) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Источник: [sqlite3.c:94470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94470) · [sqlite3.h:6332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6332) · [Адаптер LMX: db.lm2:26329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26329) · [sqlite3.h:6399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6399) · [Адаптер LMX: db.lm2:26329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26329) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:26329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26329)
 
 **По теме:** [DevDocs: sqlite3_get_auxdata](https://devdocs.io/sqlite/c3ref/get_auxdata) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_get_auxdata](https://www.sqlite.org/c3ref/get_auxdata.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5618,7 +5618,7 @@ Return the auxiliary data pointer, if any, for the iArg'th argument to
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `arg2` | `const_char_ptr` | Имя связи прикладных данных для получения из соединения. † |
+| `arg2` | `const: @char` | Имя связи прикладных данных для получения из соединения. † |
 
 **Тип результата LMX:** `@`.
 
@@ -5628,7 +5628,7 @@ SQLITE_API void * sqlite3_get_clientdata ( sqlite3 * , const char * )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`sqlite3_get_clientdata`](../db.lm2#L25712):**
+**Форма вызова [`sqlite3_get_clientdata`](../db.lm2#L25354):**
 
 ```lm2
 db\sql\sqlite3\get_clientdata(input_arg1 input_arg2)
@@ -5667,7 +5667,7 @@ Find existing client data.
 
 **Реализация C:** [sqlite3.c:192272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192272)
 
-Источник: [sqlite3.c:192269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192269) · [sqlite3.h:6402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6402) · [sqlite3.h:6460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6460) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:192272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192272)
+Источник: [sqlite3.c:192269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192269) · [sqlite3.h:6402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6402) · [Адаптер LMX: db.lm2:25342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25342) · [sqlite3.h:6460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6460) · [Адаптер LMX: db.lm2:25342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25342) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:25342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25342) · [sqlite3.c:192272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192272)
 
 **По теме:** [DevDocs: sqlite3_get_clientdata](https://devdocs.io/sqlite/c3ref/get_clientdata) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_get_clientdata](https://www.sqlite.org/c3ref/get_clientdata.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5682,7 +5682,7 @@ Find existing client data.
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Открытая database |
-| `zSql` | `const_char_ptr` | SQL для выполнения |
+| `zSql` | `const: @char` | SQL для выполнения |
 | `pazResult` | `@@@char` | Результаты query |
 | `pnRow` | `@int` | Здесь записывается число result rows |
 | `pnColumn` | `@int` | Здесь записывается число result columns |
@@ -5696,7 +5696,7 @@ SQLITE_API int sqlite3_get_table ( sqlite3 * db , const char * zSql , char * * *
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_get_table`](../db.lm2#L26214):**
+**Форма вызова [`sqlite3_get_table`](../db.lm2#L25871):**
 
 ```lm2
 db\sql\sqlite3\get_table(input_db input_zSql input_pazResult input_pnRow input_pnColumn input_pzErrmsg)
@@ -5735,7 +5735,7 @@ The sqlite3_get_table() interface is implemented as a wrapper around `sqlite3_ex
 
 **Реализация C:** [sqlite3.c:158793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-158793)
 
-Источник: [sqlite3.h:3131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3131) · [sqlite3.h:3204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3204) · [sqlite3.c:3526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L3526) · [sqlite3.c:3528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L3528) · [sqlite3.c:3530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L3530) · [sqlite3.c:3529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L3529) · [sqlite3.c:3531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L3531) · [sqlite3.c:3527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L3527)
+Источник: [sqlite3.h:3131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3131) · [Адаптер LMX: db.lm2:25852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25852) · [sqlite3.h:3204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3204) · [Адаптер LMX: db.lm2:25852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25852) · [sqlite3.c:3526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-3526) · [sqlite3.c:3528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-3528) · [sqlite3.c:3530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-3530) · [sqlite3.c:3529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-3529) · [sqlite3.c:3531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-3531) · [sqlite3.c:3527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-3527)
 
 **По теме:** [DevDocs: sqlite3_get_table](https://devdocs.io/sqlite/c3ref/free_table) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_get_table](https://www.sqlite.org/c3ref/free_table.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5757,7 +5757,7 @@ SQLITE_API SQLITE_DEPRECATED int sqlite3_global_recover ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_global_recover`](../db.lm2#L28618):**
+**Форма вызова [`sqlite3_global_recover`](../db.lm2#L28354):**
 
 ```lm2
 db\sql\sqlite3\global_recover()
@@ -5765,7 +5765,7 @@ db\sql\sqlite3\global_recover()
 
 **Реализация C:** [sqlite3.c:192343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192343)
 
-Источник: [sqlite3.c:192339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192339) · [sqlite3.h:6055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6055)
+Источник: [sqlite3.c:192339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192339) · [sqlite3.h:6055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6055) · [Адаптер LMX: db.lm2:28347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28347)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5789,7 +5789,7 @@ SQLITE_API sqlite3_int64 sqlite3_hard_heap_limit64 ( sqlite3_int64 N )
 
 **Нативный результат:** `sqlite3_int64`.
 
-**Форма вызова [`sqlite3_hard_heap_limit64`](../db.lm2#L30257):**
+**Форма вызова [`sqlite3_hard_heap_limit64`](../db.lm2#L30001):**
 
 ```lm2
 db\sql\sqlite3\hard_heap_limit64(input_N)
@@ -5797,7 +5797,7 @@ db\sql\sqlite3\hard_heap_limit64(input_N)
 
 **Реализация C:** [sqlite3.c:31963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-31963)
 
-Источник: [sqlite3.c:31951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L31951) · [sqlite3.h:7484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7484)
+Источник: [sqlite3.c:31951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-31951) · [sqlite3.h:7484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7484) · [Адаптер LMX: db.lm2:29992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29992)
 
 **По теме:** [DevDocs: sqlite3_hard_heap_limit64](https://devdocs.io/sqlite/c3ref/hard_heap_limit64) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_hard_heap_limit64](https://www.sqlite.org/c3ref/hard_heap_limit64.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5811,7 +5811,7 @@ db\sql\sqlite3\hard_heap_limit64(input_N)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sql` | `const_char_ptr` | Исходный SQL-текст для проверки либо объявления схемы виртуальной таблицы. † |
+| `sql` | `const: @char` | Исходный SQL-текст для проверки либо объявления схемы виртуальной таблицы. † |
 
 **Тип результата LMX:** `sqlite3_int64`.
 
@@ -5821,7 +5821,7 @@ SQLITE_API sqlite3_int64 sqlite3_incomplete ( const char * sql )
 
 **Нативный результат:** `sqlite3_int64`.
 
-**Форма вызова [`sqlite3_incomplete`](../db.lm2#L24742):**
+**Форма вызова [`sqlite3_incomplete`](../db.lm2#L24399):**
 
 ```lm2
 db\sql\sqlite3\incomplete(input_sql)
@@ -5836,7 +5836,7 @@ db\sql\sqlite3\incomplete(input_sql)
 
 **Реализация C:** [sqlite3.c:188025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188025)
 
-Источник: [sqlite3.c:187932](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L187932) · [sqlite3.h:3007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3007)
+Источник: [sqlite3.c:187932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-187932) · [sqlite3.h:3007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3007) · [Адаптер LMX: db.lm2:24390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24390)
 
 **По теме:** [DevDocs: sqlite3_incomplete](https://devdocs.io/sqlite/c3ref/complete) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_incomplete](https://www.sqlite.org/c3ref/complete.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5858,7 +5858,7 @@ SQLITE_API int sqlite3_initialize ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_initialize`](../db.lm2#L28627):**
+**Форма вызова [`sqlite3_initialize`](../db.lm2#L28363):**
 
 ```lm2
 db\sql\sqlite3\initialize()
@@ -5897,7 +5897,7 @@ Appropriate implementations for sqlite3_os_init() and sqlite3_os_end() are built
 
 **Реализация C:** [sqlite3.c:188711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188711)
 
-Источник: [sqlite3.h:1614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1614) · [sqlite3.h:1689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1689)
+Источник: [sqlite3.h:1614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-1614) · [Адаптер LMX: db.lm2:28347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28347) · [sqlite3.h:1689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-1689) · [Адаптер LMX: db.lm2:28347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28347)
 
 **По теме:** [DevDocs: sqlite3_initialize](https://devdocs.io/sqlite/c3ref/initialize) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_initialize](https://www.sqlite.org/c3ref/initialize.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5919,7 +5919,7 @@ SQLITE_API void sqlite3_interrupt ( sqlite3 * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_interrupt`](../db.lm2#L28981):**
+**Форма вызова [`sqlite3_interrupt`](../db.lm2#L28717):**
 
 ```lm2
 db\sql\sqlite3\interrupt(input_arg1)
@@ -5948,7 +5948,7 @@ Cause any pending operation to stop at its earliest opportunity.
 
 **Реализация C:** [sqlite3.c:190283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190283)
 
-Источник: [sqlite3.c:190280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190280) · [sqlite3.h:2915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2915) · [sqlite3.h:2954](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2954) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:190280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190280) · [sqlite3.h:2915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-2915) · [Адаптер LMX: db.lm2:28709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28709) · [sqlite3.h:2954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-2954) · [Адаптер LMX: db.lm2:28709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28709) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28709)
 
 **По теме:** [DevDocs: sqlite3_interrupt](https://devdocs.io/sqlite/c3ref/interrupt) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_interrupt](https://www.sqlite.org/c3ref/interrupt.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -5972,7 +5972,7 @@ SQLITE_API int sqlite3_is_interrupted ( sqlite3 * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_is_interrupted`](../db.lm2#L28861):**
+**Форма вызова [`sqlite3_is_interrupted`](../db.lm2#L28597):**
 
 ```lm2
 db\sql\sqlite3\is_interrupted(input_arg1)
@@ -5992,7 +5992,7 @@ int: matches observed = expected
 
 **Реализация C:** [sqlite3.c:190299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190299)
 
-Источник: [sqlite3.c:190295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190295) · [sqlite3.h:2955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2955) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:190295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190295) · [sqlite3.h:2955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-2955) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534)
 
 **По теме:** [DevDocs: sqlite3_is_interrupted](https://devdocs.io/sqlite/c3ref/interrupt) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_is_interrupted](https://www.sqlite.org/c3ref/interrupt.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6004,7 +6004,7 @@ int: matches observed = expected
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_char_ptr` | Текст токена для проверки в наборе ключевых слов SQLite. † |
+| `arg1` | `const: @char` | Текст токена для проверки в наборе ключевых слов SQLite. † |
 | `arg2` | `int` | Длина текста токена в байтах. † |
 
 **Тип результата LMX:** `int`.
@@ -6015,7 +6015,7 @@ SQLITE_API int sqlite3_keyword_check ( const char * , int )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_keyword_check`](../db.lm2#L24985):**
+**Форма вызова [`sqlite3_keyword_check`](../db.lm2#L24622):**
 
 ```lm2
 db\sql\sqlite3\keyword_check(input_arg1 input_arg2)
@@ -6023,7 +6023,7 @@ db\sql\sqlite3\keyword_check(input_arg1 input_arg2)
 
 **Реализация C:** [sqlite3.c:187122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-187122)
 
-Источник: [sqlite3.h:8829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8829) · [sqlite3.c:187122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L187122)
+Источник: [sqlite3.h:8829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8829) · [Адаптер LMX: db.lm2:24615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24615) · [sqlite3.c:187122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-187122)
 
 **По теме:** [DevDocs: sqlite3_keyword_check](https://devdocs.io/sqlite/c3ref/keyword_check) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_keyword_check](https://www.sqlite.org/c3ref/keyword_check.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6045,7 +6045,7 @@ SQLITE_API int sqlite3_keyword_count ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_keyword_count`](../db.lm2#L28635):**
+**Форма вызова [`sqlite3_keyword_count`](../db.lm2#L28371):**
 
 ```lm2
 db\sql\sqlite3\keyword_count()
@@ -6077,7 +6077,7 @@ Note that the number of keywords understood by SQLite can depend on compile-time
 
 **Реализация C:** [sqlite3.c:187121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-187121)
 
-Источник: [sqlite3.h:8780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8780) · [sqlite3.h:8827](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8827)
+Источник: [sqlite3.h:8780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8780) · [Адаптер LMX: db.lm2:28347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28347) · [sqlite3.h:8827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8827) · [Адаптер LMX: db.lm2:28347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28347)
 
 **По теме:** [DevDocs: sqlite3_keyword_count](https://devdocs.io/sqlite/c3ref/keyword_check) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_keyword_count](https://www.sqlite.org/c3ref/keyword_check.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6090,7 +6090,7 @@ Note that the number of keywords understood by SQLite can depend on compile-time
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `int` | Индекс с нуля ключевого слова SQLite для получения. † |
-| `arg2` | `const_char_ptr_ptr` | Принимает указатель текста выбранного ключевого слова. † |
+| `arg2` | `const: @@char` | Принимает указатель текста выбранного ключевого слова. † |
 | `arg3` | `@int` | Принимает длину выбранного ключевого слова в байтах. † |
 
 **Тип результата LMX:** `int`.
@@ -6101,7 +6101,7 @@ SQLITE_API int sqlite3_keyword_name ( int , const char * * , int * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_keyword_name`](../db.lm2#L25058):**
+**Форма вызова [`sqlite3_keyword_name`](../db.lm2#L24695):**
 
 ```lm2
 db\sql\sqlite3\keyword_name(input_arg1 input_arg2 input_arg3)
@@ -6109,7 +6109,7 @@ db\sql\sqlite3\keyword_name(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [sqlite3.c:187114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-187114)
 
-Источник: [sqlite3.h:8828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8828) · [sqlite3.c:187114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L187114)
+Источник: [sqlite3.h:8828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8828) · [Адаптер LMX: db.lm2:24686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24686) · [sqlite3.c:187114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-187114)
 
 **По теме:** [DevDocs: sqlite3_keyword_name](https://devdocs.io/sqlite/c3ref/keyword_check) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_keyword_name](https://www.sqlite.org/c3ref/keyword_check.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6133,7 +6133,7 @@ SQLITE_API sqlite3_int64 sqlite3_last_insert_rowid ( sqlite3 * )
 
 **Нативный результат:** `sqlite3_int64`.
 
-**Форма вызова [`sqlite3_last_insert_rowid`](../db.lm2#L28962):**
+**Форма вызова [`sqlite3_last_insert_rowid`](../db.lm2#L28698):**
 
 ```lm2
 db\sql\sqlite3\last_insert_rowid(input_arg1)
@@ -6168,7 +6168,7 @@ Return the ROWID of the most recent insert
 
 **Реализация C:** [sqlite3.c:189484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189484)
 
-Источник: [sqlite3.c:189481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189481) · [sqlite3.h:2735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2735) · [sqlite3.h:2795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2795) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:189481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189481) · [sqlite3.h:2735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-2735) · [Адаптер LMX: db.lm2:28681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28681) · [sqlite3.h:2795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-2795) · [Адаптер LMX: db.lm2:28681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28681) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28681)
 
 **По теме:** [DevDocs: sqlite3_last_insert_rowid](https://devdocs.io/sqlite/c3ref/last_insert_rowid) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_last_insert_rowid](https://www.sqlite.org/c3ref/last_insert_rowid.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6182,7 +6182,7 @@ Return the ROWID of the most recent insert
 
 Без аргументов.
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 SQLITE_API const char * sqlite3_libversion ( void )
@@ -6190,7 +6190,7 @@ SQLITE_API const char * sqlite3_libversion ( void )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`sqlite3_libversion`](../db.lm2#L28602):**
+**Форма вызова [`sqlite3_libversion`](../db.lm2#L28338):**
 
 ```lm2
 db\sql\sqlite3\libversion()
@@ -6198,7 +6198,7 @@ db\sql\sqlite3\libversion()
 
 **Реализация C:** [sqlite3.c:188449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188449)
 
-Источник: [sqlite3.c:188446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L188446) · [sqlite3.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L189)
+Источник: [sqlite3.c:188446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188446) · [sqlite3.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-189) · [Адаптер LMX: db.lm2:28331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28331)
 
 **По теме:** [DevDocs: sqlite3_libversion](https://devdocs.io/sqlite/c3ref/libversion) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_libversion](https://www.sqlite.org/c3ref/libversion.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6228,7 +6228,7 @@ db\sql\sqlite3\libversion_number()
 
 Ожидаемый результат — `3054001`.
 
-**Форма вызова [`sqlite3_libversion_number`](../db.lm2#L28642):**
+**Форма вызова [`sqlite3_libversion_number`](../db.lm2#L28378):**
 
 ```lm2
 db\sql\sqlite3\libversion_number()
@@ -6236,7 +6236,7 @@ db\sql\sqlite3\libversion_number()
 
 **Реализация C:** [sqlite3.c:188462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188462)
 
-Источник: [sqlite3.c:188459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L188459) · [sqlite3.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L191)
+Источник: [sqlite3.c:188459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188459) · [sqlite3.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-191) · [Адаптер LMX: db.lm2:28347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28347)
 
 **По теме:** [DevDocs: sqlite3_libversion_number](https://devdocs.io/sqlite/c3ref/libversion) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_libversion_number](https://www.sqlite.org/c3ref/libversion.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6262,7 +6262,7 @@ SQLITE_API int sqlite3_limit ( sqlite3 * , int id , int newVal )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_limit`](../db.lm2#L26978):**
+**Форма вызова [`sqlite3_limit`](../db.lm2#L26666):**
 
 ```lm2
 db\sql\sqlite3\limit(input_arg1 input_id input_newVal)
@@ -6298,7 +6298,7 @@ Change the value of a limit.  Report the old value.
 
 **Реализация C:** [sqlite3.c:191407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191407)
 
-Источник: [sqlite3.c:191397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L191397) · [sqlite3.h:4342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4342) · [sqlite3.h:4382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4382) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:191397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191397) · [sqlite3.h:4342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4342) · [Адаптер LMX: db.lm2:26653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26653) · [sqlite3.h:4382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4382) · [Адаптер LMX: db.lm2:26653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26653) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:26653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26653)
 
 **По теме:** [DevDocs: sqlite3_limit](https://devdocs.io/sqlite/c3ref/limit) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_limit](https://www.sqlite.org/c3ref/limit.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6313,8 +6313,8 @@ Change the value of a limit.  Report the old value.
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Загрузить extension в это database connection |
-| `zFile` | `const_char_ptr` | Имя shared library с extension |
-| `zProc` | `const_char_ptr` | Entry point. Если 0, выводится из zFile |
+| `zFile` | `const: @char` | Имя shared library с extension |
+| `zProc` | `const: @char` | Entry point. Если 0, выводится из zFile |
 | `pzErrMsg` | `@@char` | Если не 0, сюда записывается error message. |
 
 **Тип результата LMX:** `int`.
@@ -6325,7 +6325,7 @@ SQLITE_API int sqlite3_load_extension ( sqlite3 * db , const char * zFile , cons
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_load_extension`](../db.lm2#L25878):**
+**Форма вызова [`sqlite3_load_extension`](../db.lm2#L25520):**
 
 ```lm2
 db\sql\sqlite3\load_extension(input_db input_zFile input_zProc input_pzErrMsg)
@@ -6354,7 +6354,7 @@ See also the load_extension() SQL function.
 
 **Реализация C:** [sqlite3.c:144432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144432)
 
-Источник: [sqlite3.h:7579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7579) · [sqlite3.h:7623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7623) · [sqlite3.c:7945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7945) · [sqlite3.c:7948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7948) · [sqlite3.c:7946](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7946) · [sqlite3.c:7947](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7947)
+Источник: [sqlite3.h:7579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7579) · [Адаптер LMX: db.lm2:25505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25505) · [sqlite3.h:7623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7623) · [Адаптер LMX: db.lm2:25505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25505) · [sqlite3.c:7945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-7945) · [sqlite3.c:7948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-7948) · [sqlite3.c:7946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-7946) · [sqlite3.c:7947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-7947)
 
 **По теме:** [DevDocs: sqlite3_load_extension](https://devdocs.io/sqlite/c3ref/load_extension) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_load_extension](https://www.sqlite.org/c3ref/load_extension.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6369,7 +6369,7 @@ See also the load_extension() SQL function.
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `iErrCode` | `int` | Код результата или ошибки SQLite для описания или сообщения. † |
-| `zFormat` | `const_char_ptr` | Строка формата для формирования результата SQL или текста. † |
+| `zFormat` | `const: @char` | Строка формата для формирования результата SQL или текста. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -6399,7 +6399,7 @@ To avoid deadlocks and other threading problems, the sqlite3_log() routine will 
 
 **Реализация C:** [sqlite3.c:34349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34349)
 
-Источник: [sqlite3.h:10020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10020) · [sqlite3.h:10041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10041)
+Источник: [sqlite3.h:10020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10020) · [Описание LMX: base_sqlite3.lmx:213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=ru#line-213) · [sqlite3.h:10041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10041) · [Описание LMX: base_sqlite3.lmx:213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=ru#line-213)
 
 **По теме:** [DevDocs: sqlite3_log](https://devdocs.io/sqlite/c3ref/log) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_log](https://www.sqlite.org/c3ref/log.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6423,7 +6423,7 @@ SQLITE_API void * sqlite3_malloc ( int )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`sqlite3_malloc`](../db.lm2#L24898):**
+**Форма вызова [`sqlite3_malloc`](../db.lm2#L24535):**
 
 ```lm2
 db\sql\sqlite3\malloc(input_arg1)
@@ -6464,7 +6464,7 @@ This version of the memory allocation is for use by the application.
 
 **Реализация C:** [sqlite3.c:32142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32142)
 
-Источник: [sqlite3.c:32137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32137) · [sqlite3.h:3259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3259) · [sqlite3.h:3334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3334) · [sqlite3.c:32142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32142)
+Источник: [sqlite3.c:32137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32137) · [sqlite3.h:3259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3259) · [Адаптер LMX: db.lm2:24526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24526) · [sqlite3.h:3334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3334) · [Адаптер LMX: db.lm2:24526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24526) · [sqlite3.c:32142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32142)
 
 **По теме:** [DevDocs: sqlite3_malloc](https://devdocs.io/sqlite/c3ref/free) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_malloc](https://www.sqlite.org/c3ref/free.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6486,7 +6486,7 @@ SQLITE_API void * sqlite3_malloc64 ( sqlite3_uint64 )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`sqlite3_malloc64`](../db.lm2#L30556):**
+**Форма вызова [`sqlite3_malloc64`](../db.lm2#L30310):**
 
 ```lm2
 db\sql\sqlite3\malloc64(input_arg1)
@@ -6494,7 +6494,7 @@ db\sql\sqlite3\malloc64(input_arg1)
 
 **Реализация C:** [sqlite3.c:32148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32148)
 
-Источник: [sqlite3.h:3335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3335) · [sqlite3.c:32148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32148)
+Источник: [sqlite3.h:3335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3335) · [Адаптер LMX: db.lm2:30305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-30305) · [sqlite3.c:32148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32148)
 
 **По теме:** [DevDocs: sqlite3_malloc64](https://devdocs.io/sqlite/c3ref/free) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_malloc64](https://www.sqlite.org/c3ref/free.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6518,7 +6518,7 @@ SQLITE_API SQLITE_DEPRECATED int sqlite3_memory_alarm ( void ( * ) ( void * , sq
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_memory_alarm`](../db.lm2#L28513):**
+**Форма вызова [`sqlite3_memory_alarm`](../db.lm2#L28244):**
 
 ```lm2
 db\sql\sqlite3\memory_alarm(input_arg1 input_arg2 input_arg3)
@@ -6526,7 +6526,7 @@ db\sql\sqlite3\memory_alarm(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [sqlite3.c:31898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-31898)
 
-Источник: [sqlite3.h:6057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6057)
+Источник: [sqlite3.h:6057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6057) · [Адаптер LMX: db.lm2:28234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28234)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6550,7 +6550,7 @@ SQLITE_API sqlite3_int64 sqlite3_memory_highwater ( int resetFlag )
 
 **Нативный результат:** `sqlite3_int64`.
 
-**Форма вызова [`sqlite3_memory_highwater`](../db.lm2#L24922):**
+**Форма вызова [`sqlite3_memory_highwater`](../db.lm2#L24559):**
 
 ```lm2
 db\sql\sqlite3\memory_highwater(input_resetFlag)
@@ -6573,7 +6573,7 @@ ReadMemoryHighwater:
 
 **Реализация C:** [sqlite3.c:32034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32034)
 
-Источник: [sqlite3.c:32029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32029) · [sqlite3.h:3365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3365)
+Источник: [sqlite3.c:32029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32029) · [sqlite3.h:3365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3365) · [Адаптер LMX: db.lm2:24552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24552)
 
 **По теме:** [DevDocs: sqlite3_memory_highwater](https://devdocs.io/sqlite/c3ref/memory_highwater) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_memory_highwater](https://www.sqlite.org/c3ref/memory_highwater.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6595,7 +6595,7 @@ SQLITE_API sqlite3_int64 sqlite3_memory_used ( void )
 
 **Нативный результат:** `sqlite3_int64`.
 
-**Форма вызова [`sqlite3_memory_used`](../db.lm2#L28684):**
+**Форма вызова [`sqlite3_memory_used`](../db.lm2#L28420):**
 
 ```lm2
 db\sql\sqlite3\memory_used()
@@ -6618,7 +6618,7 @@ Return the amount of memory currently checked out.
 
 **Реализация C:** [sqlite3.c:32023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32023)
 
-Источник: [sqlite3.c:32020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32020) · [sqlite3.h:3341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3341) · [sqlite3.h:3364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3364)
+Источник: [sqlite3.c:32020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32020) · [sqlite3.h:3341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3341) · [Адаптер LMX: db.lm2:28411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28411) · [sqlite3.h:3364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3364) · [Адаптер LMX: db.lm2:28411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28411)
 
 **По теме:** [DevDocs: sqlite3_memory_used](https://devdocs.io/sqlite/c3ref/memory_highwater) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_memory_used](https://www.sqlite.org/c3ref/memory_highwater.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6632,7 +6632,7 @@ function печати форматированных string
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_char_ptr` | Шаблон формата printf SQLite для формируемой строки. † |
+| `arg1` | `const: @char` | Шаблон формата printf SQLite для формируемой строки. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -6668,7 +6668,7 @@ See also: built-in printf(), printf() SQL function
 
 **Реализация C:** [sqlite3.c:34254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34254)
 
-Источник: [sqlite3.h:3214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3214) · [sqlite3.h:3254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3254)
+Источник: [sqlite3.h:3214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3214) · [Описание LMX: base_sqlite3.lmx:219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=ru#line-219) · [sqlite3.h:3254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3254) · [Описание LMX: base_sqlite3.lmx:219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=ru#line-219)
 
 **По теме:** [DevDocs: sqlite3_mprintf](https://devdocs.io/sqlite/c3ref/mprintf) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_mprintf](https://www.sqlite.org/c3ref/mprintf.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6690,7 +6690,7 @@ SQLITE_API sqlite3_uint64 sqlite3_msize ( void * )
 
 **Нативный результат:** `sqlite3_uint64`.
 
-**Форма вызова [`sqlite3_msize`](../db.lm2#L28711):**
+**Форма вызова [`sqlite3_msize`](../db.lm2#L28447):**
 
 ```lm2
 db\sql\sqlite3\msize(input_arg1)
@@ -6713,7 +6713,7 @@ ReadMsize:
 
 **Реализация C:** [sqlite3.c:32208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32208)
 
-Источник: [sqlite3.h:3339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3339) · [sqlite3.c:32208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32208)
+Источник: [sqlite3.h:3339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3339) · [Адаптер LMX: db.lm2:28442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28442) · [sqlite3.c:32208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32208)
 
 **По теме:** [DevDocs: sqlite3_msize](https://devdocs.io/sqlite/c3ref/free) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_msize](https://www.sqlite.org/c3ref/free.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6737,7 +6737,7 @@ SQLITE_API sqlite3_mutex * sqlite3_mutex_alloc ( int )
 
 **Нативный результат:** `sqlite3_mutex *`.
 
-**Форма вызова [`sqlite3_mutex_alloc`](../db.lm2#L24911):**
+**Форма вызова [`sqlite3_mutex_alloc`](../db.lm2#L24548):**
 
 ```lm2
 db\sql\sqlite3\mutex_alloc(input_arg1)
@@ -6799,7 +6799,7 @@ Retrieve a pointer to a static mutex or allocate a new dynamic one.
 
 **Реализация C:** [sqlite3.c:30660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30660)
 
-Источник: [sqlite3.c:30657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L30657) · [sqlite3.h:8398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8398) · [sqlite3.h:8507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8507) · [sqlite3.c:30660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L30660)
+Источник: [sqlite3.c:30657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30657) · [sqlite3.h:8398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8398) · [Адаптер LMX: db.lm2:24539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24539) · [sqlite3.h:8507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8507) · [Адаптер LMX: db.lm2:24539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24539) · [sqlite3.c:30660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30660)
 
 **По теме:** [DevDocs: sqlite3_mutex_alloc](https://devdocs.io/sqlite/c3ref/mutex_alloc) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_mutex_alloc](https://www.sqlite.org/c3ref/mutex_alloc.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6821,7 +6821,7 @@ SQLITE_API void sqlite3_mutex_enter ( sqlite3_mutex * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_mutex_enter`](../db.lm2#L29208):**
+**Форма вызова [`sqlite3_mutex_enter`](../db.lm2#L28945):**
 
 ```lm2
 db\sql\sqlite3\mutex_enter(input_arg1)
@@ -6829,7 +6829,7 @@ db\sql\sqlite3\mutex_enter(input_arg1)
 
 **Реализация C:** [sqlite3.c:30692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30692)
 
-Источник: [sqlite3.c:30688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L30688) · [sqlite3.h:8509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8509) · [sqlite3.c:30692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L30692)
+Источник: [sqlite3.c:30688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30688) · [sqlite3.h:8509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8509) · [Адаптер LMX: db.lm2:28940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28940) · [sqlite3.c:30692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30692)
 
 **По теме:** [DevDocs: sqlite3_mutex_enter](https://devdocs.io/sqlite/c3ref/mutex_alloc) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_mutex_enter](https://www.sqlite.org/c3ref/mutex_alloc.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6851,7 +6851,7 @@ SQLITE_API void sqlite3_mutex_free ( sqlite3_mutex * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_mutex_free`](../db.lm2#L29214):**
+**Форма вызова [`sqlite3_mutex_free`](../db.lm2#L28951):**
 
 ```lm2
 db\sql\sqlite3\mutex_free(input_arg1)
@@ -6859,7 +6859,7 @@ db\sql\sqlite3\mutex_free(input_arg1)
 
 **Реализация C:** [sqlite3.c:30681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30681)
 
-Источник: [sqlite3.c:30678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L30678) · [sqlite3.h:8508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8508) · [sqlite3.c:30681](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L30681)
+Источник: [sqlite3.c:30678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30678) · [sqlite3.h:8508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8508) · [Адаптер LMX: db.lm2:28940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28940) · [sqlite3.c:30681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30681)
 
 **По теме:** [DevDocs: sqlite3_mutex_free](https://devdocs.io/sqlite/c3ref/mutex_alloc) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_mutex_free](https://www.sqlite.org/c3ref/mutex_alloc.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6883,7 +6883,7 @@ SQLITE_API int sqlite3_mutex_held ( sqlite3_mutex * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_mutex_held`](../db.lm2#L29187):**
+**Форма вызова [`sqlite3_mutex_held`](../db.lm2#L28924):**
 
 ```lm2
 db\sql\sqlite3\mutex_held(input_arg1)
@@ -6912,7 +6912,7 @@ The sqlite3_mutex_held() and sqlite3_mutex_notheld() routine are
 
 **Реализация C:** [sqlite3.c:30733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30733)
 
-Источник: [sqlite3.c:30726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L30726) · [sqlite3.h:8591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8591) · [sqlite3.h:8621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8621) · [sqlite3.c:30733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L30733)
+Источник: [sqlite3.c:30726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30726) · [sqlite3.h:8591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8591) · [Адаптер LMX: db.lm2:28916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28916) · [sqlite3.h:8621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8621) · [Адаптер LMX: db.lm2:28916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28916) · [sqlite3.c:30733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30733)
 
 **По теме:** [DevDocs: sqlite3_mutex_held](https://devdocs.io/sqlite/c3ref/mutex_held) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_mutex_held](https://www.sqlite.org/c3ref/mutex_held.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6934,7 +6934,7 @@ SQLITE_API void sqlite3_mutex_leave ( sqlite3_mutex * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_mutex_leave`](../db.lm2#L29222):**
+**Форма вызова [`sqlite3_mutex_leave`](../db.lm2#L28959):**
 
 ```lm2
 db\sql\sqlite3\mutex_leave(input_arg1)
@@ -6942,7 +6942,7 @@ db\sql\sqlite3\mutex_leave(input_arg1)
 
 **Реализация C:** [sqlite3.c:30718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30718)
 
-Источник: [sqlite3.c:30712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L30712) · [sqlite3.h:8511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8511) · [sqlite3.c:30718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L30718)
+Источник: [sqlite3.c:30712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30712) · [sqlite3.h:8511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8511) · [Адаптер LMX: db.lm2:28940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28940) · [sqlite3.c:30718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30718)
 
 **По теме:** [DevDocs: sqlite3_mutex_leave](https://devdocs.io/sqlite/c3ref/mutex_alloc) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_mutex_leave](https://www.sqlite.org/c3ref/mutex_alloc.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6964,7 +6964,7 @@ SQLITE_API int sqlite3_mutex_notheld ( sqlite3_mutex * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_mutex_notheld`](../db.lm2#L29192):**
+**Форма вызова [`sqlite3_mutex_notheld`](../db.lm2#L28929):**
 
 ```lm2
 db\sql\sqlite3\mutex_notheld(input_arg1)
@@ -6972,7 +6972,7 @@ db\sql\sqlite3\mutex_notheld(input_arg1)
 
 **Реализация C:** [sqlite3.c:30742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30742)
 
-Источник: [sqlite3.h:8622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8622) · [sqlite3.c:30742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L30742)
+Источник: [sqlite3.h:8622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8622) · [Адаптер LMX: db.lm2:28916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28916) · [sqlite3.c:30742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30742)
 
 **По теме:** [DevDocs: sqlite3_mutex_notheld](https://devdocs.io/sqlite/c3ref/mutex_held) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_mutex_notheld](https://www.sqlite.org/c3ref/mutex_held.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -6996,7 +6996,7 @@ SQLITE_API int sqlite3_mutex_try ( sqlite3_mutex * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_mutex_try`](../db.lm2#L29199):**
+**Форма вызова [`sqlite3_mutex_try`](../db.lm2#L28936):**
 
 ```lm2
 db\sql\sqlite3\mutex_try(input_arg1)
@@ -7016,7 +7016,7 @@ int: matches observed = expected
 
 **Реализация C:** [sqlite3.c:30703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30703)
 
-Источник: [sqlite3.c:30699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L30699) · [sqlite3.h:8510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8510) · [sqlite3.c:30703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L30703)
+Источник: [sqlite3.c:30699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30699) · [sqlite3.h:8510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8510) · [Адаптер LMX: db.lm2:28916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28916) · [sqlite3.c:30703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30703)
 
 **По теме:** [DevDocs: sqlite3_mutex_try](https://devdocs.io/sqlite/c3ref/mutex_alloc) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_mutex_try](https://www.sqlite.org/c3ref/mutex_alloc.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7041,7 +7041,7 @@ SQLITE_API sqlite3_stmt * sqlite3_next_stmt ( sqlite3 * pDb , sqlite3_stmt * pSt
 
 **Нативный результат:** `sqlite3_stmt *`.
 
-**Форма вызова [`sqlite3_next_stmt`](../db.lm2#L27272):**
+**Форма вызова [`sqlite3_next_stmt`](../db.lm2#L26973):**
 
 ```lm2
 db\sql\sqlite3\next_stmt(input_pDb input_pStmt)
@@ -7065,7 +7065,7 @@ Return a pointer to the next prepared statement after pStmt associated
 
 **Реализация C:** [sqlite3.c:95438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95438)
 
-Источник: [sqlite3.c:95432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95432) · [sqlite3.h:7148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7148) · [sqlite3.h:7162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7162) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:95432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95432) · [sqlite3.h:7148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7148) · [Адаптер LMX: db.lm2:26960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26960) · [sqlite3.h:7162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7162) · [Адаптер LMX: db.lm2:26960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26960) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:26960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26960) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:26960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26960)
 
 **По теме:** [DevDocs: sqlite3_next_stmt](https://devdocs.io/sqlite/c3ref/next_stmt) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_next_stmt](https://www.sqlite.org/c3ref/next_stmt.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7081,7 +7081,7 @@ Return a pointer to the next prepared statement after pStmt associated
 |---|---|---|
 | `pStmt` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 SQLITE_API const char * sqlite3_normalized_sql ( sqlite3_stmt * pStmt )
@@ -7089,7 +7089,7 @@ SQLITE_API const char * sqlite3_normalized_sql ( sqlite3_stmt * pStmt )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`sqlite3_normalized_sql`](../db.lm2#L29414):**
+**Форма вызова [`sqlite3_normalized_sql`](../db.lm2#L29152):**
 
 ```lm2
 db\sql\sqlite3\normalized_sql(input_pStmt)
@@ -7097,7 +7097,7 @@ db\sql\sqlite3\normalized_sql(input_pStmt)
 
 **Реализация C:** [sqlite3.c:95525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95525)
 
-Источник: [sqlite3.c:95522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95522) · [sqlite3.h:4733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4733) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:95522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95522) · [sqlite3.h:4733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4733) · [Адаптер LMX: db.lm2:29145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29145) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:29145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29145)
 
 **По теме:** [DevDocs: sqlite3_normalized_sql](https://devdocs.io/sqlite/c3ref/expanded_sql) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_normalized_sql](https://www.sqlite.org/c3ref/expanded_sql.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7111,7 +7111,7 @@ db\sql\sqlite3\normalized_sql(input_pStmt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `filename` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `ppDb` | `@@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
 
 **Тип результата LMX:** `int`.
@@ -7122,7 +7122,7 @@ SQLITE_API int sqlite3_open ( const char * filename , sqlite3 * * ppDb )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_open`](../db.lm2#L25002):**
+**Форма вызова [`sqlite3_open`](../db.lm2#L24639):**
 
 ```lm2
 db\sql\sqlite3\open(input_filename input_ppDb)
@@ -7245,7 +7245,7 @@ Open a new database handle.
 
 **Реализация C:** [sqlite3.c:192104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192104)
 
-Источник: [sqlite3.c:192101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192101) · [sqlite3.h:3750](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3750) · [sqlite3.h:4028](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4028) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:192101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192101) · [sqlite3.h:3750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3750) · [Адаптер LMX: db.lm2:24627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24627) · [sqlite3.h:4028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4028) · [Адаптер LMX: db.lm2:24627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24627) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:24627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24627)
 
 **По теме:** [DevDocs: sqlite3_open](https://devdocs.io/sqlite/c3ref/open) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_open](https://www.sqlite.org/c3ref/open.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7259,7 +7259,7 @@ Open a new database handle.
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const_void_ptr` | Имя файла database (UTF-16) |
+| `filename` | `const: @` | Имя файла database (UTF-16) |
 | `ppDb` | `@@sqlite3` | [out] SQLite db handle |
 
 **Тип результата LMX:** `int`.
@@ -7270,7 +7270,7 @@ SQLITE_API int sqlite3_open16 ( const void * filename , sqlite3 * * ppDb )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_open16`](../db.lm2#L25044):**
+**Форма вызова [`sqlite3_open16`](../db.lm2#L24681):**
 
 ```lm2
 db\sql\sqlite3\open16(input_filename input_ppDb)
@@ -7278,7 +7278,7 @@ db\sql\sqlite3\open16(input_filename input_ppDb)
 
 **Реализация C:** [sqlite3.c:192124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192124)
 
-Источник: [sqlite3.c:192121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192121) · [sqlite3.h:4032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4032) · [sqlite3.c:4354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4354) · [sqlite3.c:4355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4355)
+Источник: [sqlite3.c:192121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192121) · [sqlite3.h:4032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4032) · [Адаптер LMX: db.lm2:24673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24673) · [sqlite3.c:4354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4354) · [sqlite3.c:4355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4355)
 
 **По теме:** [DevDocs: sqlite3_open16](https://devdocs.io/sqlite/c3ref/open) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_open16](https://www.sqlite.org/c3ref/open.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7290,10 +7290,10 @@ db\sql\sqlite3\open16(input_filename input_ppDb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const_char_ptr` | Имя файла database (UTF-8) |
+| `filename` | `const: @char` | Имя файла database (UTF-8) |
 | `ppDb` | `@@sqlite3` | [out] SQLite db handle |
 | `flags` | `int` | Flags |
-| `zVfs` | `const_char_ptr` | Имя используемого VFS module |
+| `zVfs` | `const: @char` | Имя используемого VFS module |
 
 **Тип результата LMX:** `int`.
 
@@ -7303,7 +7303,7 @@ SQLITE_API int sqlite3_open_v2 ( const char * filename , sqlite3 * * ppDb , int 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_open_v2`](../db.lm2#L25018):**
+**Форма вызова [`sqlite3_open_v2`](../db.lm2#L24655):**
 
 ```lm2
 db\sql\sqlite3\open_v2(input_filename input_ppDb input_flags input_zVfs)
@@ -7311,7 +7311,7 @@ db\sql\sqlite3\open_v2(input_filename input_ppDb input_flags input_zVfs)
 
 **Реализация C:** [sqlite3.c:192111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192111)
 
-Источник: [sqlite3.h:4036](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4036) · [sqlite3.c:4358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4358) · [sqlite3.c:4360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4360) · [sqlite3.c:4359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4359) · [sqlite3.c:4361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4361)
+Источник: [sqlite3.h:4036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4036) · [Адаптер LMX: db.lm2:24644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24644) · [sqlite3.c:4358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4358) · [sqlite3.c:4360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4360) · [sqlite3.c:4359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4359) · [sqlite3.c:4361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4361)
 
 **По теме:** [DevDocs: sqlite3_open_v2](https://devdocs.io/sqlite/c3ref/open) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_open_v2](https://www.sqlite.org/c3ref/open.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7333,7 +7333,7 @@ SQLITE_API int sqlite3_os_end ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_os_end`](../db.lm2#L28649):**
+**Форма вызова [`sqlite3_os_end`](../db.lm2#L28385):**
 
 ```lm2
 db\sql\sqlite3\os_end()
@@ -7341,7 +7341,7 @@ db\sql\sqlite3\os_end()
 
 **Реализация C — варианты исходников:** [sqlite3.c:40642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-40642) · [sqlite3.c:49235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-49235) · [sqlite3.c:54609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-54609)
 
-Источник: [sqlite3.c:49228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L49228) · [sqlite3.h:1692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1692)
+Источник: [sqlite3.c:49228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-49228) · [sqlite3.h:1692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-1692) · [Адаптер LMX: db.lm2:28347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28347)
 
 **По теме:** [DevDocs: sqlite3_os_end](https://devdocs.io/sqlite/c3ref/initialize) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_os_end](https://www.sqlite.org/c3ref/initialize.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7361,7 +7361,7 @@ SQLITE_API int sqlite3_os_init ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_os_init`](../db.lm2#L28654):**
+**Форма вызова [`sqlite3_os_init`](../db.lm2#L28390):**
 
 ```lm2
 db\sql\sqlite3\os_init()
@@ -7369,7 +7369,7 @@ db\sql\sqlite3\os_init()
 
 **Реализация C — варианты исходников:** [sqlite3.c:40639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-40639) · [sqlite3.c:49105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-49105) · [sqlite3.c:54482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-54482)
 
-Источник: [sqlite3.h:1691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1691)
+Источник: [sqlite3.h:1691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-1691) · [Адаптер LMX: db.lm2:28347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28347)
 
 **По теме:** [DevDocs: sqlite3_os_init](https://devdocs.io/sqlite/c3ref/initialize) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_os_init](https://www.sqlite.org/c3ref/initialize.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7384,7 +7384,7 @@ db\sql\sqlite3\os_init()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zFuncName` | `const_char_ptr` | Имя функции SQL, реализация которой может предоставляться виртуальной таблицей. † |
+| `zFuncName` | `const: @char` | Имя функции SQL, реализация которой может предоставляться виртуальной таблицей. † |
 | `nArg` | `int` | Число аргументов SQL перегружаемой сигнатуры функции. † |
 
 **Тип результата LMX:** `int`.
@@ -7395,7 +7395,7 @@ SQLITE_API int sqlite3_overload_function ( sqlite3 * , const char * zFuncName , 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_overload_function`](../db.lm2#L25897):**
+**Форма вызова [`sqlite3_overload_function`](../db.lm2#L25539):**
 
 ```lm2
 db\sql\sqlite3\overload_function(input_arg1 input_zFuncName input_nArg)
@@ -7425,7 +7425,7 @@ Declare that a function has been overloaded by a virtual table.
 
 **Реализация C:** [sqlite3.c:190609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190609)
 
-Источник: [sqlite3.c:190597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190597) · [sqlite3.h:8104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8104) · [sqlite3.h:8121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8121) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:190597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190597) · [sqlite3.h:8104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8104) · [Адаптер LMX: db.lm2:25525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25525) · [sqlite3.h:8121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8121) · [Адаптер LMX: db.lm2:25525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25525) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:25525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25525)
 
 **По теме:** [DevDocs: sqlite3_overload_function](https://devdocs.io/sqlite/c3ref/overload_function) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_overload_function](https://www.sqlite.org/c3ref/overload_function.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7440,10 +7440,10 @@ Declare that a function has been overloaded by a virtual table.
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Handle database. |
-| `zSql` | `const_char_ptr` | SQL statement в UTF-8. |
+| `zSql` | `const: @char` | SQL statement в UTF-8. |
 | `nByte` | `int` | Длина zSql в bytes. |
 | `ppStmt` | `@@sqlite3_stmt` | [out] Pointer на prepared statement |
-| `pzTail` | `const_char_ptr_ptr` | [out] Конец разобранной string |
+| `pzTail` | `const: @@char` | [out] Конец разобранной string |
 
 **Тип результата LMX:** `int`.
 
@@ -7453,7 +7453,7 @@ SQLITE_API int sqlite3_prepare ( sqlite3 * db , const char * zSql , int nByte , 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_prepare`](../db.lm2#L26092):**
+**Форма вызова [`sqlite3_prepare`](../db.lm2#L25749):**
 
 ```lm2
 db\sql\sqlite3\prepare(input_db input_zSql input_nByte input_ppStmt input_pzTail)
@@ -7500,7 +7500,7 @@ sqlite3_prepare_v3() differs from sqlite3_prepare_v2() only in having the extra 
 
 **Реализация C:** [sqlite3.c:149376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149376)
 
-Источник: [sqlite3.h:4537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4537) · [sqlite3.h:4644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4644) · [sqlite3.c:149377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L149377) · [sqlite3.c:149379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L149379) · [sqlite3.c:149380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L149380) · [sqlite3.c:149381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L149381) · [sqlite3.c:149378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L149378)
+Источник: [sqlite3.h:4537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4537) · [Адаптер LMX: db.lm2:25732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25732) · [sqlite3.h:4644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4644) · [Адаптер LMX: db.lm2:25732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25732) · [sqlite3.c:149377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149377) · [sqlite3.c:149379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149379) · [sqlite3.c:149380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149380) · [sqlite3.c:149381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149381) · [sqlite3.c:149378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149378)
 
 **По теме:** [DevDocs: sqlite3_prepare](https://devdocs.io/sqlite/c3ref/prepare) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_prepare](https://www.sqlite.org/c3ref/prepare.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7513,10 +7513,10 @@ sqlite3_prepare_v3() differs from sqlite3_prepare_v2() only in having the extra 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Handle database |
-| `zSql` | `const_void_ptr` | SQL statement в UTF-16 |
+| `zSql` | `const: @` | SQL statement в UTF-16 |
 | `nByte` | `int` | Максимальная длина zSql в bytes. |
 | `ppStmt` | `@@sqlite3_stmt` | [out] Handle statement |
-| `pzTail` | `const_void_ptr_ptr` | [out] Pointer на неиспользованную часть zSql |
+| `pzTail` | `const: @@` | [out] Pointer на неиспользованную часть zSql |
 
 **Тип результата LMX:** `int`.
 
@@ -7526,7 +7526,7 @@ SQLITE_API int sqlite3_prepare16 ( sqlite3 * db , const void * zSql , int nByte 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_prepare16`](../db.lm2#L26456):**
+**Форма вызова [`sqlite3_prepare16`](../db.lm2#L26119):**
 
 ```lm2
 db\sql\sqlite3\prepare16(input_db input_zSql input_nByte input_ppStmt input_pzTail)
@@ -7534,7 +7534,7 @@ db\sql\sqlite3\prepare16(input_db input_zSql input_nByte input_ppStmt input_pzTa
 
 **Реализация C:** [sqlite3.c:149504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149504)
 
-Источник: [sqlite3.h:4666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4666) · [sqlite3.c:4988](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4988) · [sqlite3.c:4990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4990) · [sqlite3.c:4991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4991) · [sqlite3.c:4992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4992) · [sqlite3.c:4989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4989)
+Источник: [sqlite3.h:4666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4666) · [Адаптер LMX: db.lm2:26106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26106) · [sqlite3.c:4988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4988) · [sqlite3.c:4990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4990) · [sqlite3.c:4991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4991) · [sqlite3.c:4992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4992) · [sqlite3.c:4989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4989)
 
 **По теме:** [DevDocs: sqlite3_prepare16](https://devdocs.io/sqlite/c3ref/prepare) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_prepare16](https://www.sqlite.org/c3ref/prepare.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7547,10 +7547,10 @@ db\sql\sqlite3\prepare16(input_db input_zSql input_nByte input_ppStmt input_pzTa
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Handle database |
-| `zSql` | `const_void_ptr` | SQL statement в UTF-16 |
+| `zSql` | `const: @` | SQL statement в UTF-16 |
 | `nByte` | `int` | Максимальная длина zSql в bytes. |
 | `ppStmt` | `@@sqlite3_stmt` | [out] Handle statement |
-| `pzTail` | `const_void_ptr_ptr` | [out] Pointer на неиспользованную часть zSql |
+| `pzTail` | `const: @@` | [out] Pointer на неиспользованную часть zSql |
 
 **Тип результата LMX:** `int`.
 
@@ -7560,7 +7560,7 @@ SQLITE_API int sqlite3_prepare16_v2 ( sqlite3 * db , const void * zSql , int nBy
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_prepare16_v2`](../db.lm2#L26465):**
+**Форма вызова [`sqlite3_prepare16_v2`](../db.lm2#L26128):**
 
 ```lm2
 db\sql\sqlite3\prepare16_v2(input_db input_zSql input_nByte input_ppStmt input_pzTail)
@@ -7568,7 +7568,7 @@ db\sql\sqlite3\prepare16_v2(input_db input_zSql input_nByte input_ppStmt input_p
 
 **Реализация C:** [sqlite3.c:149516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149516)
 
-Источник: [sqlite3.h:4673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4673) · [sqlite3.c:4995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4995) · [sqlite3.c:4997](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4997) · [sqlite3.c:4998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4998) · [sqlite3.c:4999](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4999) · [sqlite3.c:4996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4996)
+Источник: [sqlite3.h:4673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4673) · [Адаптер LMX: db.lm2:26106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26106) · [sqlite3.c:4995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4995) · [sqlite3.c:4997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4997) · [sqlite3.c:4998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4998) · [sqlite3.c:4999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4999) · [sqlite3.c:4996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4996)
 
 **По теме:** [DevDocs: sqlite3_prepare16_v2](https://devdocs.io/sqlite/c3ref/prepare) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_prepare16_v2](https://www.sqlite.org/c3ref/prepare.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7581,11 +7581,11 @@ db\sql\sqlite3\prepare16_v2(input_db input_zSql input_nByte input_ppStmt input_p
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Handle database |
-| `zSql` | `const_void_ptr` | SQL statement в UTF-16 |
+| `zSql` | `const: @` | SQL statement в UTF-16 |
 | `nByte` | `int` | Максимальная длина zSql в bytes. |
 | `prepFlags` | `uint` | Zero или больше flags SQLITE_PREPARE_ |
 | `ppStmt` | `@@sqlite3_stmt` | [out] Handle statement |
-| `pzTail` | `const_void_ptr_ptr` | [out] Pointer на неиспользованную часть zSql |
+| `pzTail` | `const: @@` | [out] Pointer на неиспользованную часть zSql |
 
 **Тип результата LMX:** `int`.
 
@@ -7595,7 +7595,7 @@ SQLITE_API int sqlite3_prepare16_v3 ( sqlite3 * db , const void * zSql , int nBy
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_prepare16_v3`](../db.lm2#L26485):**
+**Форма вызова [`sqlite3_prepare16_v3`](../db.lm2#L26148):**
 
 ```lm2
 db\sql\sqlite3\prepare16_v3(input_db input_zSql input_nByte input_prepFlags input_ppStmt input_pzTail)
@@ -7603,7 +7603,7 @@ db\sql\sqlite3\prepare16_v3(input_db input_zSql input_nByte input_prepFlags inpu
 
 **Реализация C:** [sqlite3.c:149528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149528)
 
-Источник: [sqlite3.h:4680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4680) · [sqlite3.c:5002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L5002) · [sqlite3.c:5004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L5004) · [sqlite3.c:5006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L5006) · [sqlite3.c:5005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L5005) · [sqlite3.c:5007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L5007) · [sqlite3.c:5003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L5003)
+Источник: [sqlite3.h:4680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4680) · [Адаптер LMX: db.lm2:26133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26133) · [sqlite3.c:5002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-5002) · [sqlite3.c:5004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-5004) · [sqlite3.c:5006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-5006) · [sqlite3.c:5005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-5005) · [sqlite3.c:5007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-5007) · [sqlite3.c:5003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-5003)
 
 **По теме:** [DevDocs: sqlite3_prepare16_v3](https://devdocs.io/sqlite/c3ref/prepare) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_prepare16_v3](https://www.sqlite.org/c3ref/prepare.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7616,10 +7616,10 @@ db\sql\sqlite3\prepare16_v3(input_db input_zSql input_nByte input_prepFlags inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Handle database |
-| `zSql` | `const_char_ptr` | SQL statement в UTF-8 |
+| `zSql` | `const: @char` | SQL statement в UTF-8 |
 | `nByte` | `int` | Максимальная длина zSql в bytes. |
 | `ppStmt` | `@@sqlite3_stmt` | [out] Handle statement |
-| `pzTail` | `const_char_ptr_ptr` | [out] Pointer на неиспользованную часть zSql |
+| `pzTail` | `const: @@char` | [out] Pointer на неиспользованную часть zSql |
 
 **Тип результата LMX:** `int`.
 
@@ -7629,7 +7629,7 @@ SQLITE_API int sqlite3_prepare_v2 ( sqlite3 * db , const char * zSql , int nByte
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_prepare_v2`](../db.lm2#L26101):**
+**Форма вызова [`sqlite3_prepare_v2`](../db.lm2#L25758):**
 
 ```lm2
 db\sql\sqlite3\prepare_v2(input_db input_zSql input_nByte input_ppStmt input_pzTail)
@@ -7637,7 +7637,7 @@ db\sql\sqlite3\prepare_v2(input_db input_zSql input_nByte input_ppStmt input_pzT
 
 **Реализация C:** [sqlite3.c:149388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149388)
 
-Источник: [sqlite3.h:4651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4651) · [sqlite3.c:4973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4973) · [sqlite3.c:4975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4975) · [sqlite3.c:4976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4976) · [sqlite3.c:4977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4977) · [sqlite3.c:4974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4974)
+Источник: [sqlite3.h:4651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4651) · [Адаптер LMX: db.lm2:25732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25732) · [sqlite3.c:4973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4973) · [sqlite3.c:4975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4975) · [sqlite3.c:4976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4976) · [sqlite3.c:4977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4977) · [sqlite3.c:4974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4974)
 
 **По теме:** [DevDocs: sqlite3_prepare_v2](https://devdocs.io/sqlite/c3ref/prepare) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_prepare_v2](https://www.sqlite.org/c3ref/prepare.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7650,11 +7650,11 @@ db\sql\sqlite3\prepare_v2(input_db input_zSql input_nByte input_ppStmt input_pzT
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Handle database |
-| `zSql` | `const_char_ptr` | SQL statement в UTF-8 |
+| `zSql` | `const: @char` | SQL statement в UTF-8 |
 | `nByte` | `int` | Максимальная длина zSql в bytes. |
 | `prepFlags` | `uint` | Zero или больше flags SQLITE_PREPARE_ |
 | `ppStmt` | `@@sqlite3_stmt` | [out] Handle statement |
-| `pzTail` | `const_char_ptr_ptr` | [out] Pointer на неиспользованную часть zSql |
+| `pzTail` | `const: @@char` | [out] Pointer на неиспользованную часть zSql |
 
 **Тип результата LMX:** `int`.
 
@@ -7664,7 +7664,7 @@ SQLITE_API int sqlite3_prepare_v3 ( sqlite3 * db , const char * zSql , int nByte
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_prepare_v3`](../db.lm2#L26121):**
+**Форма вызова [`sqlite3_prepare_v3`](../db.lm2#L25778):**
 
 ```lm2
 db\sql\sqlite3\prepare_v3(input_db input_zSql input_nByte input_prepFlags input_ppStmt input_pzTail)
@@ -7672,7 +7672,7 @@ db\sql\sqlite3\prepare_v3(input_db input_zSql input_nByte input_prepFlags input_
 
 **Реализация C:** [sqlite3.c:149406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-149406)
 
-Источник: [sqlite3.h:4658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4658) · [sqlite3.c:4980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4980) · [sqlite3.c:4982](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4982) · [sqlite3.c:4984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4984) · [sqlite3.c:4983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4983) · [sqlite3.c:4985](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4985) · [sqlite3.c:4981](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L4981)
+Источник: [sqlite3.h:4658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4658) · [Адаптер LMX: db.lm2:25763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25763) · [sqlite3.c:4980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4980) · [sqlite3.c:4982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4982) · [sqlite3.c:4984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4984) · [sqlite3.c:4983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4983) · [sqlite3.c:4985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4985) · [sqlite3.c:4981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-4981)
 
 **По теме:** [DevDocs: sqlite3_prepare_v3](https://devdocs.io/sqlite/c3ref/prepare) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_prepare_v3](https://www.sqlite.org/c3ref/prepare.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7696,7 +7696,7 @@ SQLITE_API int sqlite3_preupdate_blobwrite ( sqlite3 * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_preupdate_blobwrite`](../db.lm2#L28868):**
+**Форма вызова [`sqlite3_preupdate_blobwrite`](../db.lm2#L28604):**
 
 ```lm2
 db\sql\sqlite3\preupdate_blobwrite(input_arg1)
@@ -7704,7 +7704,7 @@ db\sql\sqlite3\preupdate_blobwrite(input_arg1)
 
 **Реализация C:** [sqlite3.c:95706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95706)
 
-Источник: [sqlite3.c:95702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95702) · [sqlite3.h:11004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11004) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:95702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95702) · [sqlite3.h:11004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11004) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534)
 
 **По теме:** [DevDocs: sqlite3_preupdate_blobwrite](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_preupdate_blobwrite](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7728,7 +7728,7 @@ SQLITE_API int sqlite3_preupdate_count ( sqlite3 * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_preupdate_count`](../db.lm2#L28876):**
+**Форма вызова [`sqlite3_preupdate_count`](../db.lm2#L28612):**
 
 ```lm2
 db\sql\sqlite3\preupdate_count(input_arg1)
@@ -7736,7 +7736,7 @@ db\sql\sqlite3\preupdate_count(input_arg1)
 
 **Реализация C:** [sqlite3.c:95667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95667)
 
-Источник: [sqlite3.c:95663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95663) · [sqlite3.h:11001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11001) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:95663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95663) · [sqlite3.h:11001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11001) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534)
 
 **По теме:** [DevDocs: sqlite3_preupdate_count](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_preupdate_count](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7760,7 +7760,7 @@ SQLITE_API int sqlite3_preupdate_depth ( sqlite3 * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_preupdate_depth`](../db.lm2#L28886):**
+**Форма вызова [`sqlite3_preupdate_depth`](../db.lm2#L28622):**
 
 ```lm2
 db\sql\sqlite3\preupdate_depth(input_arg1)
@@ -7768,7 +7768,7 @@ db\sql\sqlite3\preupdate_depth(input_arg1)
 
 **Реализация C:** [sqlite3.c:95690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95690)
 
-Источник: [sqlite3.c:95679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95679) · [sqlite3.h:11002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11002) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:95679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95679) · [sqlite3.h:11002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11002) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534)
 
 **По теме:** [DevDocs: sqlite3_preupdate_depth](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_preupdate_depth](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7794,7 +7794,7 @@ SQLITE_API void * sqlite3_preupdate_hook ( sqlite3 * db , void ( * xPreUpdate ) 
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`sqlite3_preupdate_hook`](../db.lm2#L27528):**
+**Форма вызова [`sqlite3_preupdate_hook`](../db.lm2#L27235):**
 
 ```lm2
 db\sql\sqlite3\preupdate_hook(input_db input_xPreUpdate input_arg3)
@@ -7835,7 +7835,7 @@ See also: `sqlite3_update_hook()`
 
 **Реализация C:** [sqlite3.c:190799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190799)
 
-Источник: [sqlite3.h:10890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10890) · [sqlite3.h:10987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10987) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.h:10890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10890) · [Адаптер LMX: db.lm2:27219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27219) · [sqlite3.h:10987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10987) · [Адаптер LMX: db.lm2:27219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27219) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:27219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27219)
 
 **По теме:** [DevDocs: sqlite3_preupdate_hook](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_preupdate_hook](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7861,7 +7861,7 @@ SQLITE_API int sqlite3_preupdate_new ( sqlite3 * , int , sqlite3_value * * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_preupdate_new`](../db.lm2#L27111):**
+**Форма вызова [`sqlite3_preupdate_new`](../db.lm2#L26805):**
 
 ```lm2
 db\sql\sqlite3\preupdate_new(input_arg1 input_arg2 input_arg3)
@@ -7869,7 +7869,7 @@ db\sql\sqlite3\preupdate_new(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [sqlite3.c:95722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95722)
 
-Источник: [sqlite3.c:95718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95718) · [sqlite3.h:11003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11003) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:95722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95722) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.c:95718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95718) · [sqlite3.h:11003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11003) · [Адаптер LMX: db.lm2:26792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26792) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:26792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26792) · [sqlite3.c:95722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95722) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:26792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26792)
 
 **По теме:** [DevDocs: sqlite3_preupdate_new](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_preupdate_new](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7895,7 +7895,7 @@ SQLITE_API int sqlite3_preupdate_old ( sqlite3 * , int , sqlite3_value * * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_preupdate_old`](../db.lm2#L27122):**
+**Форма вызова [`sqlite3_preupdate_old`](../db.lm2#L26816):**
 
 ```lm2
 db\sql\sqlite3\preupdate_old(input_arg1 input_arg2 input_arg3)
@@ -7903,7 +7903,7 @@ db\sql\sqlite3\preupdate_old(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [sqlite3.c:95562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95562)
 
-Источник: [sqlite3.c:95558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95558) · [sqlite3.h:11000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11000) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:95562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95562) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.c:95558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95558) · [sqlite3.h:11000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11000) · [Адаптер LMX: db.lm2:26792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26792) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:26792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26792) · [sqlite3.c:95562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95562) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:26792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26792)
 
 **По теме:** [DevDocs: sqlite3_preupdate_old](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_preupdate_old](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7927,7 +7927,7 @@ SQLITE_API SQLITE_DEPRECATED void * sqlite3_profile ( sqlite3 * , void ( * xProf
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`sqlite3_profile`](../db.lm2#L27543):**
+**Форма вызова [`sqlite3_profile`](../db.lm2#L27251):**
 
 ```lm2
 db\sql\sqlite3\profile(input_arg1 input_xProfile input_arg3)
@@ -7935,7 +7935,7 @@ db\sql\sqlite3\profile(input_arg1 input_xProfile input_arg3)
 
 **Реализация C:** [sqlite3.c:190693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190693)
 
-Источник: [sqlite3.h:3611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3611) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.h:3611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3611) · [Адаптер LMX: db.lm2:27240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27240) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:27240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27240)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -7960,7 +7960,7 @@ SQLITE_API void sqlite3_progress_handler ( sqlite3 * , int , int ( * ) ( void * 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_progress_handler`](../db.lm2#L27160):**
+**Форма вызова [`sqlite3_progress_handler`](../db.lm2#L26854):**
 
 ```lm2
 db\sql\sqlite3\progress_handler(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7991,7 +7991,7 @@ This routine sets the progress callback for an Sqlite database to the
 
 **Реализация C:** [sqlite3.c:190196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190196)
 
-Источник: [sqlite3.c:190191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190191) · [sqlite3.h:3709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3709) · [sqlite3.h:3748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3748) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:190196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190196)
+Источник: [sqlite3.c:190191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190191) · [sqlite3.h:3709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3709) · [Адаптер LMX: db.lm2:26839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26839) · [sqlite3.h:3748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3748) · [Адаптер LMX: db.lm2:26839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26839) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:26839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26839) · [sqlite3.c:190196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190196)
 
 **По теме:** [DevDocs: sqlite3_progress_handler](https://devdocs.io/sqlite/c3ref/progress_handler) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_progress_handler](https://www.sqlite.org/c3ref/progress_handler.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8014,7 +8014,7 @@ SQLITE_API void sqlite3_randomness ( int N , void * P )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_randomness`](../db.lm2#L25093):**
+**Форма вызова [`sqlite3_randomness`](../db.lm2#L24730):**
 
 ```lm2
 db\sql\sqlite3\randomness(input_N input_P)
@@ -8037,7 +8037,7 @@ Return N random bytes.
 
 **Реализация C:** [sqlite3.c:35861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-35861)
 
-Источник: [sqlite3.c:35858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L35858) · [sqlite3.h:3367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3367) · [sqlite3.h:3388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3388)
+Источник: [sqlite3.c:35858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-35858) · [sqlite3.h:3367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3367) · [Адаптер LMX: db.lm2:24720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24720) · [sqlite3.h:3388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3388) · [Адаптер LMX: db.lm2:24720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24720)
 
 **По теме:** [DevDocs: sqlite3_randomness](https://devdocs.io/sqlite/c3ref/randomness) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_randomness](https://www.sqlite.org/c3ref/randomness.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8062,7 +8062,7 @@ SQLITE_API void * sqlite3_realloc ( void * , int )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`sqlite3_realloc`](../db.lm2#L25202):**
+**Форма вызова [`sqlite3_realloc`](../db.lm2#L24839):**
 
 ```lm2
 db\sql\sqlite3\realloc(input_arg1 input_arg2)
@@ -8070,7 +8070,7 @@ db\sql\sqlite3\realloc(input_arg1 input_arg2)
 
 **Реализация C:** [sqlite3.c:32388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32388)
 
-Источник: [sqlite3.c:32384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32384) · [sqlite3.h:3336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3336) · [sqlite3.c:32388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32388)
+Источник: [sqlite3.c:32384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32384) · [sqlite3.h:3336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3336) · [Адаптер LMX: db.lm2:24830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24830) · [sqlite3.c:32388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32388)
 
 **По теме:** [DevDocs: sqlite3_realloc](https://devdocs.io/sqlite/c3ref/free) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_realloc](https://www.sqlite.org/c3ref/free.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8093,7 +8093,7 @@ SQLITE_API void * sqlite3_realloc64 ( void * , sqlite3_uint64 )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`sqlite3_realloc64`](../db.lm2#L25214):**
+**Форма вызова [`sqlite3_realloc64`](../db.lm2#L24851):**
 
 ```lm2
 db\sql\sqlite3\realloc64(input_arg1 input_arg2)
@@ -8101,7 +8101,7 @@ db\sql\sqlite3\realloc64(input_arg1 input_arg2)
 
 **Реализация C:** [sqlite3.c:32395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32395)
 
-Источник: [sqlite3.h:3337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3337) · [sqlite3.c:32395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32395)
+Источник: [sqlite3.h:3337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3337) · [Адаптер LMX: db.lm2:24844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24844) · [sqlite3.c:32395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32395)
 
 **По теме:** [DevDocs: sqlite3_realloc64](https://devdocs.io/sqlite/c3ref/free) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_realloc64](https://www.sqlite.org/c3ref/free.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8125,7 +8125,7 @@ SQLITE_API int sqlite3_release_memory ( int )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_release_memory`](../db.lm2#L24865):**
+**Форма вызова [`sqlite3_release_memory`](../db.lm2#L24502):**
 
 ```lm2
 db\sql\sqlite3\release_memory(input_arg1)
@@ -8148,7 +8148,7 @@ Attempt to release up to n bytes of non-essential memory currently
 
 **Реализация C:** [sqlite3.c:31849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-31849)
 
-Источник: [sqlite3.c:31844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L31844) · [sqlite3.h:7389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7389) · [sqlite3.h:7403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7403) · [sqlite3.c:31849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L31849)
+Источник: [sqlite3.c:31844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-31844) · [sqlite3.h:7389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7389) · [Адаптер LMX: db.lm2:24484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24484) · [sqlite3.h:7403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7403) · [Адаптер LMX: db.lm2:24484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24484) · [sqlite3.c:31849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-31849)
 
 **По теме:** [DevDocs: sqlite3_release_memory](https://devdocs.io/sqlite/c3ref/release_memory) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_release_memory](https://www.sqlite.org/c3ref/release_memory.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8172,7 +8172,7 @@ SQLITE_API int sqlite3_reset ( sqlite3_stmt * pStmt )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_reset`](../db.lm2#L29467):**
+**Форма вызова [`sqlite3_reset`](../db.lm2#L29205):**
 
 ```lm2
 db\sql\sqlite3\reset(input_pStmt)
@@ -8206,7 +8206,7 @@ Terminate the current execution of an SQL statement and reset it
 
 **Реализация C:** [sqlite3.c:93378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93378)
 
-Источник: [sqlite3.c:93370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93370) · [sqlite3.h:5668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5668) · [sqlite3.h:5705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5705) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:93370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93370) · [sqlite3.h:5668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5668) · [Адаптер LMX: db.lm2:29166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29166) · [sqlite3.h:5705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5705) · [Адаптер LMX: db.lm2:29166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29166) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:29166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29166)
 
 **По теме:** [DevDocs: sqlite3_reset](https://devdocs.io/sqlite/c3ref/reset) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_reset](https://www.sqlite.org/c3ref/reset.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8226,7 +8226,7 @@ SQLITE_API void sqlite3_reset_auto_extension ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_reset_auto_extension`](../db.lm2#L28693):**
+**Форма вызова [`sqlite3_reset_auto_extension`](../db.lm2#L28429):**
 
 ```lm2
 db\sql\sqlite3\reset_auto_extension()
@@ -8245,7 +8245,7 @@ Reset the automatic extension loading mechanism.
 
 **Реализация C:** [sqlite3.c:144590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144590)
 
-Источник: [sqlite3.c:144587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L144587) · [sqlite3.h:7707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7707) · [sqlite3.h:7713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7713)
+Источник: [sqlite3.c:144587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-144587) · [sqlite3.h:7707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7707) · [Адаптер LMX: db.lm2:28423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28423) · [sqlite3.h:7713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7713) · [Адаптер LMX: db.lm2:28423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28423)
 
 **По теме:** [DevDocs: sqlite3_reset_auto_extension](https://devdocs.io/sqlite/c3ref/reset_auto_extension) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_reset_auto_extension](https://www.sqlite.org/c3ref/reset_auto_extension.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8260,7 +8260,7 @@ Reset the automatic extension loading mechanism.
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `arg2` | `const_void_ptr` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
+| `arg2` | `const: @` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
 | `arg3` | `int` | Длина переданного результата или заполненного нулями blob в байтах; строковые варианты также поддерживают документированное соглашение об отрицательной длине. † |
 | `arg4` | `sqlite3_result_blob_arg4_callback` | Обработчик освобождения связанных данных приложения. † |
 
@@ -8270,7 +8270,7 @@ SQLITE_API void sqlite3_result_blob ( sqlite3_context * , const void * , int , v
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_result_blob`](../db.lm2#L26567):**
+**Форма вызова [`sqlite3_result_blob`](../db.lm2#L26240):**
 
 ```lm2
 db\sql\sqlite3\result_blob(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -8333,7 +8333,7 @@ If these routines are called from within a different thread than the one contain
 
 **Реализация C:** [sqlite3.c:93704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93704)
 
-Источник: [sqlite3.h:6481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6481) · [sqlite3.h:6636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6636) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93704)
+Источник: [sqlite3.h:6481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6481) · [Адаптер LMX: db.lm2:26223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26223) · [sqlite3.h:6636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6636) · [Адаптер LMX: db.lm2:26223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26223) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:26223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26223) · [sqlite3.c:93704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93704)
 
 **По теме:** [DevDocs: sqlite3_result_blob](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_blob](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8346,7 +8346,7 @@ If these routines are called from within a different thread than the one contain
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `arg2` | `const_void_ptr` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
+| `arg2` | `const: @` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
 | `arg3` | `sqlite3_uint64` | Длина переданного результата или заполненного нулями blob в байтах; строковые варианты также поддерживают документированное соглашение об отрицательной длине. † |
 | `arg4` | `sqlite3_result_blob64_arg4_callback` | Обработчик освобождения связанных данных приложения. † |
 
@@ -8356,7 +8356,7 @@ SQLITE_API void sqlite3_result_blob64 ( sqlite3_context * , const void * , sqlit
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_result_blob64`](../db.lm2#L26631):**
+**Форма вызова [`sqlite3_result_blob64`](../db.lm2#L26312):**
 
 ```lm2
 db\sql\sqlite3\result_blob64(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -8364,7 +8364,7 @@ db\sql\sqlite3\result_blob64(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **Реализация C:** [sqlite3.c:93720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93720)
 
-Источник: [sqlite3.h:6637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6637) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93720)
+Источник: [sqlite3.h:6637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6637) · [Адаптер LMX: db.lm2:26299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26299) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:26299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26299) · [sqlite3.c:93720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93720)
 
 **По теме:** [DevDocs: sqlite3_result_blob64](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_blob64](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8385,7 +8385,7 @@ SQLITE_API void sqlite3_result_double ( sqlite3_context * , double )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_result_double`](../db.lm2#L26643):**
+**Форма вызова [`sqlite3_result_double`](../db.lm2#L26324):**
 
 ```lm2
 db\sql\sqlite3\result_double(input_arg1 input_arg2)
@@ -8393,7 +8393,7 @@ db\sql\sqlite3\result_double(input_arg1 input_arg2)
 
 **Реализация C:** [sqlite3.c:93740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93740)
 
-Источник: [sqlite3.h:6639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6639) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93740)
+Источник: [sqlite3.h:6639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6639) · [Адаптер LMX: db.lm2:26317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26317) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:26317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26317) · [sqlite3.c:93740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93740)
 
 **По теме:** [DevDocs: sqlite3_result_double](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_double](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8406,7 +8406,7 @@ db\sql\sqlite3\result_double(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `arg2` | `const_char_ptr` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
+| `arg2` | `const: @char` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
 | `arg3` | `int` | Длина переданного результата или заполненного нулями blob в байтах; строковые варианты также поддерживают документированное соглашение об отрицательной длине. † |
 
 ```c
@@ -8415,7 +8415,7 @@ SQLITE_API void sqlite3_result_error ( sqlite3_context * , const char * , int )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_result_error`](../db.lm2#L26499):**
+**Форма вызова [`sqlite3_result_error`](../db.lm2#L26164):**
 
 ```lm2
 db\sql\sqlite3\result_error(input_arg1 input_arg2 input_arg3)
@@ -8423,7 +8423,7 @@ db\sql\sqlite3\result_error(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [sqlite3.c:93747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93747)
 
-Источник: [sqlite3.h:6640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6640) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93747](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93747)
+Источник: [sqlite3.h:6640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6640) · [Адаптер LMX: db.lm2:26153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26153) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:26153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26153) · [sqlite3.c:93747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93747)
 
 **По теме:** [DevDocs: sqlite3_result_error](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_error](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8436,7 +8436,7 @@ db\sql\sqlite3\result_error(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `arg2` | `const_void_ptr` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
+| `arg2` | `const: @` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
 | `arg3` | `int` | Длина переданного результата или заполненного нулями blob в байтах; строковые варианты также поддерживают документированное соглашение об отрицательной длине. † |
 
 ```c
@@ -8445,7 +8445,7 @@ SQLITE_API void sqlite3_result_error16 ( sqlite3_context * , const void * , int 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_result_error16`](../db.lm2#L26547):**
+**Форма вызова [`sqlite3_result_error16`](../db.lm2#L26218):**
 
 ```lm2
 db\sql\sqlite3\result_error16(input_arg1 input_arg2 input_arg3)
@@ -8453,7 +8453,7 @@ db\sql\sqlite3\result_error16(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [sqlite3.c:93756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93756)
 
-Источник: [sqlite3.h:6641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6641) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93756)
+Источник: [sqlite3.h:6641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6641) · [Адаптер LMX: db.lm2:26207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26207) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:26207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26207) · [sqlite3.c:93756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93756)
 
 **По теме:** [DevDocs: sqlite3_result_error16](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_error16](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8474,7 +8474,7 @@ SQLITE_API void sqlite3_result_error_code ( sqlite3_context * , int )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_result_error_code`](../db.lm2#L26671):**
+**Форма вызова [`sqlite3_result_error_code`](../db.lm2#L26352):**
 
 ```lm2
 db\sql\sqlite3\result_error_code(input_arg1 input_arg2)
@@ -8482,7 +8482,7 @@ db\sql\sqlite3\result_error_code(input_arg1 input_arg2)
 
 **Реализация C:** [sqlite3.c:93937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93937)
 
-Источник: [sqlite3.h:6644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6644) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93937)
+Источник: [sqlite3.h:6644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6644) · [Адаптер LMX: db.lm2:26345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26345) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:26345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26345) · [sqlite3.c:93937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93937)
 
 **По теме:** [DevDocs: sqlite3_result_error_code](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_error_code](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8504,7 +8504,7 @@ SQLITE_API void sqlite3_result_error_nomem ( sqlite3_context * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_result_error_nomem`](../db.lm2#L29148):**
+**Форма вызова [`sqlite3_result_error_nomem`](../db.lm2#L28884):**
 
 ```lm2
 db\sql\sqlite3\result_error_nomem(input_arg1)
@@ -8525,7 +8525,7 @@ if: hasItem
 
 **Реализация C:** [sqlite3.c:93963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93963)
 
-Источник: [sqlite3.c:93962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93962) · [sqlite3.h:6643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6643) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Источник: [sqlite3.c:93962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93962) · [sqlite3.h:6643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6643) · [Адаптер LMX: db.lm2:28878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28878) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:28878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28878)
 
 **По теме:** [DevDocs: sqlite3_result_error_nomem](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_error_nomem](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8547,7 +8547,7 @@ SQLITE_API void sqlite3_result_error_toobig ( sqlite3_context * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_result_error_toobig`](../db.lm2#L29155):**
+**Форма вызова [`sqlite3_result_error_toobig`](../db.lm2#L28891):**
 
 ```lm2
 db\sql\sqlite3\result_error_toobig(input_arg1)
@@ -8555,7 +8555,7 @@ db\sql\sqlite3\result_error_toobig(input_arg1)
 
 **Реализация C:** [sqlite3.c:93952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93952)
 
-Источник: [sqlite3.c:93951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93951) · [sqlite3.h:6642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6642) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Источник: [sqlite3.c:93951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93951) · [sqlite3.h:6642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6642) · [Адаптер LMX: db.lm2:28878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28878) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:28878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28878)
 
 **По теме:** [DevDocs: sqlite3_result_error_toobig](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_error_toobig](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8576,7 +8576,7 @@ SQLITE_API void sqlite3_result_int ( sqlite3_context * , int )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_result_int`](../db.lm2#L26678):**
+**Форма вызова [`sqlite3_result_int`](../db.lm2#L26359):**
 
 ```lm2
 db\sql\sqlite3\result_int(input_arg1 input_arg2)
@@ -8584,7 +8584,7 @@ db\sql\sqlite3\result_int(input_arg1 input_arg2)
 
 **Реализация C:** [sqlite3.c:93765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93765)
 
-Источник: [sqlite3.h:6645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6645) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93765](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93765)
+Источник: [sqlite3.h:6645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6645) · [Адаптер LMX: db.lm2:26345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26345) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:26345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26345) · [sqlite3.c:93765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93765)
 
 **По теме:** [DevDocs: sqlite3_result_int](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_int](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8605,7 +8605,7 @@ SQLITE_API void sqlite3_result_int64 ( sqlite3_context * , sqlite3_int64 )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_result_int64`](../db.lm2#L26783):**
+**Форма вызова [`sqlite3_result_int64`](../db.lm2#L26466):**
 
 ```lm2
 db\sql\sqlite3\result_int64(input_arg1 input_arg2)
@@ -8613,7 +8613,7 @@ db\sql\sqlite3\result_int64(input_arg1 input_arg2)
 
 **Реализация C:** [sqlite3.c:93772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93772)
 
-Источник: [sqlite3.h:6646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6646) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Источник: [sqlite3.h:6646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6646) · [Адаптер LMX: db.lm2:26459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26459) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:26459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26459)
 
 **По теме:** [DevDocs: sqlite3_result_int64](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_int64](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8633,7 +8633,7 @@ SQLITE_API void sqlite3_result_null ( sqlite3_context * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_result_null`](../db.lm2#L29161):**
+**Форма вызова [`sqlite3_result_null`](../db.lm2#L28897):**
 
 ```lm2
 db\sql\sqlite3\result_null(input_arg1)
@@ -8641,7 +8641,7 @@ db\sql\sqlite3\result_null(input_arg1)
 
 **Реализация C:** [sqlite3.c:93779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93779)
 
-Источник: [sqlite3.h:6647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6647) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Источник: [sqlite3.h:6647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6647) · [Адаптер LMX: db.lm2:28878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28878) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:28878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28878)
 
 **По теме:** [DevDocs: sqlite3_result_null](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_null](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8655,7 +8655,7 @@ db\sql\sqlite3\result_null(input_arg1)
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
 | `arg2` | `@` | Указатель приложения, сохраняемый как типизированное значение SQL pointer. † |
-| `arg3` | `const_char_ptr` | Строковое имя типа для маркировки или проверки значения указателя приложения. † |
+| `arg3` | `const: @char` | Строковое имя типа для маркировки или проверки значения указателя приложения. † |
 | `arg4` | `sqlite3_result_pointer_arg4_callback` | Деструктор, вызываемый, когда SQLite больше не нужен связанный указатель приложения. † |
 
 ```c
@@ -8664,7 +8664,7 @@ SQLITE_API void sqlite3_result_pointer ( sqlite3_context * , void * , const char
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_result_pointer`](../db.lm2#L26741):**
+**Форма вызова [`sqlite3_result_pointer`](../db.lm2#L26424):**
 
 ```lm2
 db\sql\sqlite3\result_pointer(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -8672,7 +8672,7 @@ db\sql\sqlite3\result_pointer(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **Реализация C:** [sqlite3.c:93786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93786)
 
-Источник: [sqlite3.h:6655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6655) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93786)
+Источник: [sqlite3.h:6655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6655) · [Адаптер LMX: db.lm2:26412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26412) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:26412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26412) · [sqlite3.c:93786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93786)
 
 **По теме:** [DevDocs: sqlite3_result_pointer](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_pointer](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8696,7 +8696,7 @@ SQLITE_API void sqlite3_result_str ( sqlite3_context * , sqlite3_str * , int )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_result_str`](../db.lm2#L26758):**
+**Форма вызова [`sqlite3_result_str`](../db.lm2#L26441):**
 
 ```lm2
 db\sql\sqlite3\result_str(input_arg1 input_arg2 input_arg3)
@@ -8737,7 +8737,7 @@ Make the return value of the SQL function or virtual table pCtx
 
 **Реализация C:** [sqlite3.c:93993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93993)
 
-Источник: [sqlite3.c:93973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93973) · [sqlite3.h:8896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8896) · [sqlite3.h:8918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8918) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93993)
+Источник: [sqlite3.c:93973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93973) · [sqlite3.h:8896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8896) · [Адаптер LMX: db.lm2:26429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26429) · [sqlite3.h:8918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8918) · [Адаптер LMX: db.lm2:26429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26429) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:26429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26429) · [sqlite3.c:93993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93993)
 
 **По теме:** [DevDocs: sqlite3_result_str](https://devdocs.io/sqlite/c3ref/result_str) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_str](https://www.sqlite.org/c3ref/result_str.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8760,7 +8760,7 @@ SQLITE_API void sqlite3_result_subtype ( sqlite3_context * , unsigned int )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_result_subtype`](../db.lm2#L26811):**
+**Форма вызова [`sqlite3_result_subtype`](../db.lm2#L26495):**
 
 ```lm2
 db\sql\sqlite3\result_subtype(input_arg1 input_arg2)
@@ -8781,7 +8781,7 @@ If SQLite is compiled with -DSQLITE_STRICT_SUBTYPE=1, then any SQL function that
 
 **Реализация C:** [sqlite3.c:93805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93805)
 
-Источник: [sqlite3.h:6660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6660) · [sqlite3.h:6686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6686) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93805)
+Источник: [sqlite3.h:6660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6660) · [Адаптер LMX: db.lm2:26485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26485) · [sqlite3.h:6686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6686) · [Адаптер LMX: db.lm2:26485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26485) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:26485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26485) · [sqlite3.c:93805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93805)
 
 **По теме:** [DevDocs: sqlite3_result_subtype](https://devdocs.io/sqlite/c3ref/result_subtype) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_subtype](https://www.sqlite.org/c3ref/result_subtype.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8794,7 +8794,7 @@ If SQLite is compiled with -DSQLITE_STRICT_SUBTYPE=1, then any SQL function that
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `arg2` | `const_char_ptr` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
+| `arg2` | `const: @char` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
 | `arg3` | `int` | Длина переданного результата или заполненного нулями blob в байтах; строковые варианты также поддерживают документированное соглашение об отрицательной длине. † |
 | `arg4` | `sqlite3_result_text_arg4_callback` | Обработчик освобождения связанных данных приложения. † |
 
@@ -8804,7 +8804,7 @@ SQLITE_API void sqlite3_result_text ( sqlite3_context * , const char * , int , v
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_result_text`](../db.lm2#L26515):**
+**Форма вызова [`sqlite3_result_text`](../db.lm2#L26182):**
 
 ```lm2
 db\sql\sqlite3\result_text(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -8812,7 +8812,7 @@ db\sql\sqlite3\result_text(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **Реализация C:** [sqlite3.c:93827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93827)
 
-Источник: [sqlite3.h:6648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6648) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93827](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93827)
+Источник: [sqlite3.h:6648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6648) · [Адаптер LMX: db.lm2:26169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26169) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:26169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26169) · [sqlite3.c:93827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93827)
 
 **По теме:** [DevDocs: sqlite3_result_text](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_text](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8825,7 +8825,7 @@ db\sql\sqlite3\result_text(input_arg1 input_arg2 input_arg3 input_arg4)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `arg2` | `const_void_ptr` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
+| `arg2` | `const: @` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
 | `arg3` | `int` | Длина переданного результата или заполненного нулями blob в байтах; строковые варианты также поддерживают документированное соглашение об отрицательной длине. † |
 | `arg4` | `sqlite3_result_text16_arg4_callback` | Обработчик освобождения связанных данных приложения. † |
 
@@ -8835,7 +8835,7 @@ SQLITE_API void sqlite3_result_text16 ( sqlite3_context * , const void * , int ,
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_result_text16`](../db.lm2#L26583):**
+**Форма вызова [`sqlite3_result_text16`](../db.lm2#L26258):**
 
 ```lm2
 db\sql\sqlite3\result_text16(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -8843,7 +8843,7 @@ db\sql\sqlite3\result_text16(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **Реализация C:** [sqlite3.c:93869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93869)
 
-Источник: [sqlite3.h:6651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6651) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93869)
+Источник: [sqlite3.h:6651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6651) · [Адаптер LMX: db.lm2:26245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26245) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:26245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26245) · [sqlite3.c:93869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93869)
 
 **По теме:** [DevDocs: sqlite3_result_text16](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_text16](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8856,7 +8856,7 @@ db\sql\sqlite3\result_text16(input_arg1 input_arg2 input_arg3 input_arg4)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `arg2` | `const_void_ptr` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
+| `arg2` | `const: @` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
 | `arg3` | `int` | Длина переданного результата или заполненного нулями blob в байтах; строковые варианты также поддерживают документированное соглашение об отрицательной длине. † |
 | `arg4` | `sqlite3_result_text16be_arg4_callback` | Обработчик освобождения связанных данных приложения. † |
 
@@ -8866,7 +8866,7 @@ SQLITE_API void sqlite3_result_text16be ( sqlite3_context * , const void * , int
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_result_text16be`](../db.lm2#L26599):**
+**Форма вызова [`sqlite3_result_text16be`](../db.lm2#L26276):**
 
 ```lm2
 db\sql\sqlite3\result_text16be(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -8874,7 +8874,7 @@ db\sql\sqlite3\result_text16be(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **Реализация C:** [sqlite3.c:93878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93878)
 
-Источник: [sqlite3.h:6653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6653) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93878](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93878)
+Источник: [sqlite3.h:6653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6653) · [Адаптер LMX: db.lm2:26263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26263) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:26263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26263) · [sqlite3.c:93878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93878)
 
 **По теме:** [DevDocs: sqlite3_result_text16be](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_text16be](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8887,7 +8887,7 @@ db\sql\sqlite3\result_text16be(input_arg1 input_arg2 input_arg3 input_arg4)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `arg2` | `const_void_ptr` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
+| `arg2` | `const: @` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
 | `arg3` | `int` | Длина переданного результата или заполненного нулями blob в байтах; строковые варианты также поддерживают документированное соглашение об отрицательной длине. † |
 | `arg4` | `sqlite3_result_text16le_arg4_callback` | Обработчик освобождения связанных данных приложения. † |
 
@@ -8897,7 +8897,7 @@ SQLITE_API void sqlite3_result_text16le ( sqlite3_context * , const void * , int
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_result_text16le`](../db.lm2#L26615):**
+**Форма вызова [`sqlite3_result_text16le`](../db.lm2#L26294):**
 
 ```lm2
 db\sql\sqlite3\result_text16le(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -8905,7 +8905,7 @@ db\sql\sqlite3\result_text16le(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **Реализация C:** [sqlite3.c:93887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93887)
 
-Источник: [sqlite3.h:6652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6652) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93887)
+Источник: [sqlite3.h:6652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6652) · [Адаптер LMX: db.lm2:26281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26281) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:26281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26281) · [sqlite3.c:93887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93887)
 
 **По теме:** [DevDocs: sqlite3_result_text16le](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_text16le](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8918,7 +8918,7 @@ db\sql\sqlite3\result_text16le(input_arg1 input_arg2 input_arg3 input_arg4)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_context` | Контекст выполнения SQL-функции приложения, используемый для её результата, состояния агрегирования и связанных пользовательских данных. |
-| `z` | `const_char_ptr` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
+| `z` | `const: @char` | Текст, двоичные данные или текст ошибки для результата SQL-функции, заданного этой операцией. † |
 | `n` | `sqlite3_uint64` | Длина переданного результата или заполненного нулями blob в байтах; строковые варианты также поддерживают документированное соглашение об отрицательной длине. † |
 | `arg4` | `sqlite3_result_text64_arg4_callback` | Обработчик освобождения связанных данных приложения. † |
 | `encoding` | `uchar` | Код текстовой кодировки SQLite: UTF-8 или выбранный порядок байтов UTF-16. † |
@@ -8929,7 +8929,7 @@ SQLITE_API void sqlite3_result_text64 ( sqlite3_context * , const char * z , sql
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_result_text64`](../db.lm2#L26533):**
+**Форма вызова [`sqlite3_result_text64`](../db.lm2#L26202):**
 
 ```lm2
 db\sql\sqlite3\result_text64(input_arg1 input_z input_n input_arg4 input_encoding)
@@ -8937,7 +8937,7 @@ db\sql\sqlite3\result_text64(input_arg1 input_z input_n input_arg4 input_encodin
 
 **Реализация C:** [sqlite3.c:93842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93842)
 
-Источник: [sqlite3.h:6649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6649) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:93842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93842)
+Источник: [sqlite3.h:6649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6649) · [Адаптер LMX: db.lm2:26187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26187) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:26187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26187) · [sqlite3.c:93842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93842)
 
 **По теме:** [DevDocs: sqlite3_result_text64](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_text64](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8958,7 +8958,7 @@ SQLITE_API void sqlite3_result_value ( sqlite3_context * , sqlite3_value * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_result_value`](../db.lm2#L26771):**
+**Форма вызова [`sqlite3_result_value`](../db.lm2#L26454):**
 
 ```lm2
 db\sql\sqlite3\result_value(input_arg1 input_arg2)
@@ -8966,7 +8966,7 @@ db\sql\sqlite3\result_value(input_arg1 input_arg2)
 
 **Реализация C:** [sqlite3.c:93897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93897)
 
-Источник: [sqlite3.h:6654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6654) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.h:6654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6654) · [Адаптер LMX: db.lm2:26446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26446) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:26446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26446) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:26446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26446)
 
 **По теме:** [DevDocs: sqlite3_result_value](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_value](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -8987,7 +8987,7 @@ SQLITE_API void sqlite3_result_zeroblob ( sqlite3_context * , int n )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_result_zeroblob`](../db.lm2#L26705):**
+**Форма вызова [`sqlite3_result_zeroblob`](../db.lm2#L26387):**
 
 ```lm2
 db\sql\sqlite3\result_zeroblob(input_arg1 input_n)
@@ -8995,7 +8995,7 @@ db\sql\sqlite3\result_zeroblob(input_arg1 input_n)
 
 **Реализация C:** [sqlite3.c:93915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93915)
 
-Источник: [sqlite3.h:6656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6656) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Источник: [sqlite3.h:6656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6656) · [Адаптер LMX: db.lm2:26379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26379) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:26379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26379)
 
 **По теме:** [DevDocs: sqlite3_result_zeroblob](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_zeroblob](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9018,7 +9018,7 @@ SQLITE_API int sqlite3_result_zeroblob64 ( sqlite3_context * , sqlite3_uint64 n 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_result_zeroblob64`](../db.lm2#L26796):**
+**Форма вызова [`sqlite3_result_zeroblob64`](../db.lm2#L26480):**
 
 ```lm2
 db\sql\sqlite3\result_zeroblob64(input_arg1 input_n)
@@ -9026,7 +9026,7 @@ db\sql\sqlite3\result_zeroblob64(input_arg1 input_n)
 
 **Реализация C:** [sqlite3.c:93918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93918)
 
-Источник: [sqlite3.h:6657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6657) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Источник: [sqlite3.h:6657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6657) · [Адаптер LMX: db.lm2:26471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26471) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:26471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26471)
 
 **По теме:** [DevDocs: sqlite3_result_zeroblob64](https://devdocs.io/sqlite/c3ref/result_blob) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_result_zeroblob64](https://www.sqlite.org/c3ref/result_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9050,7 +9050,7 @@ SQLITE_API void * sqlite3_rollback_hook ( sqlite3 * , void ( * ) ( void * ) , vo
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`sqlite3_rollback_hook`](../db.lm2#L27557):**
+**Форма вызова [`sqlite3_rollback_hook`](../db.lm2#L27265):**
 
 ```lm2
 db\sql\sqlite3\rollback_hook(input_arg1 input_arg2 input_arg3)
@@ -9058,7 +9058,7 @@ db\sql\sqlite3\rollback_hook(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [sqlite3.c:190773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190773)
 
-Источник: [sqlite3.h:7212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7212) · [sqlite3.c:190774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190774) · [sqlite3.c:190775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190775) · [sqlite3.c:190776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190776)
+Источник: [sqlite3.h:7212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7212) · [Адаптер LMX: db.lm2:27256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27256) · [sqlite3.c:190774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190774) · [sqlite3.c:190775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190775) · [sqlite3.c:190776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190776)
 
 **По теме:** [DevDocs: sqlite3_rollback_hook](https://devdocs.io/sqlite/c3ref/commit_hook) · [Википедия: Транзакция (информатика)](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B0%D0%BD%D0%B7%D0%B0%D0%BA%D1%86%D0%B8%D1%8F_%28%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_rollback_hook](https://www.sqlite.org/c3ref/commit_hook.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9073,7 +9073,7 @@ db\sql\sqlite3\rollback_hook(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zGeom` | `const_char_ptr` | Имя SQL для регистрации геометрической проверки R-tree. † |
+| `zGeom` | `const: @char` | Имя SQL для регистрации геометрической проверки R-tree. † |
 | `xGeom` | `sqlite3_rtree_geometry_callback_xGeom_callback` | Обработчик геометрической проверки оператора MATCH дерева R-tree. † |
 | `pContext` | `@` | Контекст приложения, связанный с обработчиком геометрии R-tree. † |
 
@@ -9085,7 +9085,7 @@ SQLITE_API int sqlite3_rtree_geometry_callback ( sqlite3 * db , const char * zGe
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_rtree_geometry_callback`](../db.lm2#L26373):**
+**Форма вызова [`sqlite3_rtree_geometry_callback`](../db.lm2#L26031):**
 
 ```lm2
 db\sql\sqlite3\rtree_geometry_callback(input_db input_zGeom input_xGeom input_pContext)
@@ -9093,7 +9093,7 @@ db\sql\sqlite3\rtree_geometry_callback(input_db input_zGeom input_xGeom input_pC
 
 **Реализация C:** [sqlite3.c:226027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-226027)
 
-Источник: [sqlite3.h:11503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11503) · [sqlite3.h:11509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11509) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.h:11503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11503) · [Адаптер LMX: db.lm2:26016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26016) · [sqlite3.h:11509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11509) · [Адаптер LMX: db.lm2:26016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26016) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:26016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26016)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9108,7 +9108,7 @@ db\sql\sqlite3\rtree_geometry_callback(input_db input_zGeom input_xGeom input_pC
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Зарегистрировать SQL function на этом connection |
-| `zQueryFunc` | `const_char_ptr` | Имя новой SQL function |
+| `zQueryFunc` | `const: @char` | Имя новой SQL function |
 | `xQueryFunc` | `sqlite3_rtree_query_callback_xQueryFunc_callback` | Callback |
 | `pContext` | `@` | Дополнительные данные, передаваемые callback |
 | `xDestructor` | `sqlite3_rtree_query_callback_xDestructor_callback` | Destructor для дополнительных данных |
@@ -9121,7 +9121,7 @@ SQLITE_API int sqlite3_rtree_query_callback ( sqlite3 * db , const char * zQuery
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_rtree_query_callback`](../db.lm2#L26393):**
+**Форма вызова [`sqlite3_rtree_query_callback`](../db.lm2#L26051):**
 
 ```lm2
 db\sql\sqlite3\rtree_query_callback(input_db input_zQueryFunc input_xQueryFunc input_pContext input_xDestructor)
@@ -9129,7 +9129,7 @@ db\sql\sqlite3\rtree_query_callback(input_db input_zQueryFunc input_xQueryFunc i
 
 **Реализация C:** [sqlite3.c:226051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-226051)
 
-Источник: [sqlite3.h:11529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11529) · [sqlite3.h:11535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11535) · [sqlite3.c:226052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L226052) · [sqlite3.c:226055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L226055) · [sqlite3.c:226056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L226056) · [sqlite3.c:226054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L226054) · [sqlite3.c:226053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L226053)
+Источник: [sqlite3.h:11529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11529) · [Адаптер LMX: db.lm2:26036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26036) · [sqlite3.h:11535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11535) · [Адаптер LMX: db.lm2:26036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26036) · [sqlite3.c:226052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-226052) · [sqlite3.c:226055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-226055) · [sqlite3.c:226056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-226056) · [sqlite3.c:226054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-226054) · [sqlite3.c:226053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-226053)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9144,7 +9144,7 @@ db\sql\sqlite3\rtree_query_callback(input_db input_zQueryFunc input_xQueryFunc i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Database connection |
-| `zSchema` | `const_char_ptr` | Какую DB сериализовать, например "main", "temp", ... |
+| `zSchema` | `const: @char` | Какую DB сериализовать, например "main", "temp", ... |
 | `piSize` | `@sqlite3_int64` | Здесь записывается размер DB, если не NULL |
 | `mFlags` | `uint` | Zero или больше flags SQLITE_SERIALIZE_* |
 
@@ -9156,7 +9156,7 @@ SQLITE_API unsigned char * sqlite3_serialize ( sqlite3 * db , const char * zSche
 
 **Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`sqlite3_serialize`](../db.lm2#L26289):**
+**Форма вызова [`sqlite3_serialize`](../db.lm2#L25946):**
 
 ```lm2
 db\sql\sqlite3\serialize(input_db input_zSchema input_piSize input_mFlags)
@@ -9185,7 +9185,7 @@ This interface is omitted if SQLite is compiled with the `SQLITE_OMIT_DESERIALIZ
 
 **Реализация C:** [sqlite3.c:55369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-55369)
 
-Источник: [sqlite3.h:11218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11218) · [sqlite3.h:11262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11262) · [sqlite3.c:11584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11584) · [sqlite3.c:11587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11587) · [sqlite3.c:11586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11586) · [sqlite3.c:11585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11585)
+Источник: [sqlite3.h:11218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11218) · [Адаптер LMX: db.lm2:25932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25932) · [sqlite3.h:11262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11262) · [Адаптер LMX: db.lm2:25932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25932) · [sqlite3.c:11584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11584) · [sqlite3.c:11587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11587) · [sqlite3.c:11586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11586) · [sqlite3.c:11585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11585)
 
 **По теме:** [DevDocs: sqlite3_serialize](https://devdocs.io/sqlite/c3ref/serialize) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_serialize](https://www.sqlite.org/c3ref/serialize.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9211,7 +9211,7 @@ SQLITE_API int sqlite3_set_authorizer ( sqlite3 * , int ( * xAuth ) ( void * , i
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_set_authorizer`](../db.lm2#L27576):**
+**Форма вызова [`sqlite3_set_authorizer`](../db.lm2#L27285):**
 
 ```lm2
 db\sql\sqlite3\set_authorizer(input_arg1 input_xAuth input_pUserData)
@@ -9298,7 +9298,7 @@ Set or clear the access authorization function.
 
 **Реализация C:** [sqlite3.c:126569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-126569)
 
-Источник: [sqlite3.c:126524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L126524) · [sqlite3.h:3390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3390) · [sqlite3.h:3491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3491) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:126524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-126524) · [sqlite3.h:3390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3390) · [Адаптер LMX: db.lm2:27270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27270) · [sqlite3.h:3491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3491) · [Адаптер LMX: db.lm2:27270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27270) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:27270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27270)
 
 **По теме:** [DevDocs: sqlite3_set_authorizer](https://devdocs.io/sqlite/c3ref/set_authorizer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_set_authorizer](https://www.sqlite.org/c3ref/set_authorizer.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9323,7 +9323,7 @@ SQLITE_API void sqlite3_set_auxdata ( sqlite3_context * , int N , void * , void 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_set_auxdata`](../db.lm2#L26725):**
+**Форма вызова [`sqlite3_set_auxdata`](../db.lm2#L26407):**
 
 ```lm2
 db\sql\sqlite3\set_auxdata(input_arg1 input_N input_arg3 input_arg4)
@@ -9331,7 +9331,7 @@ db\sql\sqlite3\set_auxdata(input_arg1 input_N input_arg3 input_arg4)
 
 **Реализация C:** [sqlite3.c:94511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94511)
 
-Источник: [sqlite3.c:94500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94500) · [sqlite3.h:6400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6400) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898) · [sqlite3.c:94511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94511)
+Источник: [sqlite3.c:94500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94500) · [sqlite3.h:6400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6400) · [Адаптер LMX: db.lm2:26392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26392) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:26392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26392) · [sqlite3.c:94511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94511)
 
 **По теме:** [DevDocs: sqlite3_set_auxdata](https://devdocs.io/sqlite/c3ref/get_auxdata) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_set_auxdata](https://www.sqlite.org/c3ref/get_auxdata.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9344,7 +9344,7 @@ db\sql\sqlite3\set_auxdata(input_arg1 input_N input_arg3 input_arg4)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Присоединить client data к этому connection |
-| `arg2` | `const_char_ptr` | Имя client data |
+| `arg2` | `const: @char` | Имя client data |
 | `arg3` | `@` | Сами client data |
 | `arg4` | `sqlite3_set_clientdata_arg4_callback` | Destructor |
 
@@ -9356,7 +9356,7 @@ SQLITE_API int sqlite3_set_clientdata ( sqlite3 * , const char * , void * , void
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_set_clientdata`](../db.lm2#L26153):**
+**Форма вызова [`sqlite3_set_clientdata`](../db.lm2#L25810):**
 
 ```lm2
 db\sql\sqlite3\set_clientdata(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -9364,7 +9364,7 @@ db\sql\sqlite3\set_clientdata(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **Реализация C:** [sqlite3.c:192295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192295)
 
-Источник: [sqlite3.h:6461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6461) · [sqlite3.c:192296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192296) · [sqlite3.c:192297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192297) · [sqlite3.c:192298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192298) · [sqlite3.c:192299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192299)
+Источник: [sqlite3.h:6461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6461) · [Адаптер LMX: db.lm2:25799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25799) · [sqlite3.c:192296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192296) · [sqlite3.c:192297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192297) · [sqlite3.c:192298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192298) · [sqlite3.c:192299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192299)
 
 **По теме:** [DevDocs: sqlite3_set_clientdata](https://devdocs.io/sqlite/c3ref/get_clientdata) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_set_clientdata](https://www.sqlite.org/c3ref/get_clientdata.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9380,7 +9380,7 @@ db\sql\sqlite3\set_clientdata(input_arg1 input_arg2 input_arg3 input_arg4)
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
 | `errcode` | `int` | Код результата или ошибки SQLite для описания или сообщения. † |
-| `zErrMsg` | `const_char_ptr` | Диагностическое сообщение об ошибке для связывания с соединением. † |
+| `zErrMsg` | `const: @char` | Диагностическое сообщение об ошибке для связывания с соединением. † |
 
 **Тип результата LMX:** `int`.
 
@@ -9390,7 +9390,7 @@ SQLITE_API int sqlite3_set_errmsg ( sqlite3 * db , int errcode , const char * zE
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_set_errmsg`](../db.lm2#L26960):**
+**Форма вызова [`sqlite3_set_errmsg`](../db.lm2#L26648):**
 
 ```lm2
 db\sql\sqlite3\set_errmsg(input_db input_errcode input_zErrMsg)
@@ -9419,7 +9419,7 @@ Set the error code and error message associated with the database handle.
 
 **Реализация C:** [sqlite3.c:191127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191127)
 
-Источник: [sqlite3.c:191120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L191120) · [sqlite3.h:4288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4288) · [sqlite3.h:4314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4314) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:191120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191120) · [sqlite3.h:4288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4288) · [Адаптер LMX: db.lm2:26634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26634) · [sqlite3.h:4314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4314) · [Адаптер LMX: db.lm2:26634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26634) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:26634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26634)
 
 **По теме:** [DevDocs: sqlite3_set_errmsg](https://devdocs.io/sqlite/c3ref/set_errmsg) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_set_errmsg](https://www.sqlite.org/c3ref/set_errmsg.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9442,7 +9442,7 @@ SQLITE_API void sqlite3_set_last_insert_rowid ( sqlite3 * , sqlite3_int64 )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_set_last_insert_rowid`](../db.lm2#L27508):**
+**Форма вызова [`sqlite3_set_last_insert_rowid`](../db.lm2#L27214):**
 
 ```lm2
 db\sql\sqlite3\set_last_insert_rowid(input_arg1 input_arg2)
@@ -9461,7 +9461,7 @@ Set the value returned by the sqlite3_last_insert_rowid() API function.
 
 **Реализация C:** [sqlite3.c:189501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189501)
 
-Источник: [sqlite3.c:189498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189498) · [sqlite3.h:2797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2797) · [sqlite3.h:2805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2805) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:189501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189501)
+Источник: [sqlite3.c:189498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189498) · [sqlite3.h:2797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-2797) · [Адаптер LMX: db.lm2:27204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27204) · [sqlite3.h:2805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-2805) · [Адаптер LMX: db.lm2:27204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27204) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:27204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27204) · [sqlite3.c:189501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189501)
 
 **По теме:** [DevDocs: sqlite3_set_last_insert_rowid](https://devdocs.io/sqlite/c3ref/set_last_insert_rowid) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_set_last_insert_rowid](https://www.sqlite.org/c3ref/set_last_insert_rowid.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9487,7 +9487,7 @@ SQLITE_API int sqlite3_setlk_timeout ( sqlite3 * , int ms , int flags )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_setlk_timeout`](../db.lm2#L26996):**
+**Форма вызова [`sqlite3_setlk_timeout`](../db.lm2#L26684):**
 
 ```lm2
 db\sql\sqlite3\setlk_timeout(input_arg1 input_ms input_flags)
@@ -9512,7 +9512,7 @@ Set the setlk timeout value.
 
 **Реализация C:** [sqlite3.c:190249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190249)
 
-Источник: [sqlite3.c:190246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190246) · [sqlite3.h:3093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3093) · [sqlite3.h:3124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3124) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:190246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190246) · [sqlite3.h:3093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3093) · [Адаптер LMX: db.lm2:26670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26670) · [sqlite3.h:3124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3124) · [Адаптер LMX: db.lm2:26670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26670) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:26670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26670)
 
 **По теме:** [DevDocs: sqlite3_setlk_timeout](https://devdocs.io/sqlite/c3ref/setlk_timeout) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_setlk_timeout](https://www.sqlite.org/c3ref/setlk_timeout.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9534,7 +9534,7 @@ SQLITE_API int sqlite3_shutdown ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_shutdown`](../db.lm2#L28663):**
+**Форма вызова [`sqlite3_shutdown`](../db.lm2#L28399):**
 
 ```lm2
 db\sql\sqlite3\shutdown()
@@ -9542,7 +9542,7 @@ db\sql\sqlite3\shutdown()
 
 **Реализация C:** [sqlite3.c:188740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188740)
 
-Источник: [sqlite3.c:188732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L188732) · [sqlite3.h:1690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L1690)
+Источник: [sqlite3.c:188732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188732) · [sqlite3.h:1690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-1690) · [Адаптер LMX: db.lm2:28347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28347)
 
 **По теме:** [DevDocs: sqlite3_shutdown](https://devdocs.io/sqlite/c3ref/initialize) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_shutdown](https://www.sqlite.org/c3ref/initialize.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9566,7 +9566,7 @@ SQLITE_API int sqlite3_sleep ( int )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_sleep`](../db.lm2#L24874):**
+**Форма вызова [`sqlite3_sleep`](../db.lm2#L24511):**
 
 ```lm2
 db\sql\sqlite3\sleep(input_arg1)
@@ -9591,7 +9591,7 @@ Sleep for a little while.  Return the amount of time slept.
 
 **Реализация C:** [sqlite3.c:192546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192546)
 
-Источник: [sqlite3.c:192543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192543) · [sqlite3.h:6840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6840) · [sqlite3.h:6864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6864) · [sqlite3.c:192546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192546)
+Источник: [sqlite3.c:192543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192543) · [sqlite3.h:6840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6840) · [Адаптер LMX: db.lm2:24484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24484) · [sqlite3.h:6864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6864) · [Адаптер LMX: db.lm2:24484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24484) · [sqlite3.c:192546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192546)
 
 **По теме:** [DevDocs: sqlite3_sleep](https://devdocs.io/sqlite/c3ref/sleep) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_sleep](https://www.sqlite.org/c3ref/sleep.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9616,7 +9616,7 @@ SQLITE_API int sqlite3_snapshot_cmp ( sqlite3_snapshot * p1 , sqlite3_snapshot *
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_snapshot_cmp`](../db.lm2#L29306):**
+**Форма вызова [`sqlite3_snapshot_cmp`](../db.lm2#L29044):**
 
 ```lm2
 db\sql\sqlite3\snapshot_cmp(input_p1 input_p2)
@@ -9644,7 +9644,7 @@ Return a +ve value if snapshot p1 is newer than p2. A -ve value if
 
 **Реализация C:** [sqlite3.c:71531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-71531)
 
-Источник: [sqlite3.c:71527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L71527) · [sqlite3.h:11163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11163) · [sqlite3.h:11188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11188)
+Источник: [sqlite3.c:71527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-71527) · [sqlite3.h:11163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11163) · [Адаптер LMX: db.lm2:29033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29033) · [sqlite3.h:11188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11188) · [Адаптер LMX: db.lm2:29033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29033)
 
 **По теме:** [DevDocs: sqlite3_snapshot_cmp](https://devdocs.io/sqlite/c3ref/snapshot_cmp) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_snapshot_cmp](https://www.sqlite.org/c3ref/snapshot_cmp.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9666,7 +9666,7 @@ SQLITE_API void sqlite3_snapshot_free ( sqlite3_snapshot * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_snapshot_free`](../db.lm2#L29291):**
+**Форма вызова [`sqlite3_snapshot_free`](../db.lm2#L29029):**
 
 ```lm2
 db\sql\sqlite3\snapshot_free(input_arg1)
@@ -9700,7 +9700,7 @@ Free a snapshot handle obtained from sqlite3_snapshot_get().
 
 **Реализация C:** [sqlite3.c:193569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193569)
 
-Источник: [sqlite3.c:193566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193566) · [sqlite3.h:11150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11150) · [sqlite3.h:11161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11161) · [sqlite3.c:193569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193569)
+Источник: [sqlite3.c:193566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193566) · [sqlite3.h:11150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11150) · [Адаптер LMX: db.lm2:29022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29022) · [sqlite3.h:11161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11161) · [Адаптер LMX: db.lm2:29022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29022) · [sqlite3.c:193569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193569)
 
 **По теме:** [DevDocs: sqlite3_snapshot_free](https://devdocs.io/sqlite/c3ref/snapshot_free) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_snapshot_free](https://www.sqlite.org/c3ref/snapshot_free.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9715,7 +9715,7 @@ Free a snapshot handle obtained from sqlite3_snapshot_get().
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zSchema` | `const_char_ptr` | Имя подключённой базы или схемы, например main или temp. † |
+| `zSchema` | `const: @char` | Имя подключённой базы или схемы, например main или temp. † |
 | `ppSnapshot` | `@@sqlite3_snapshot` | Принимает снимок WAL текущего состояния чтения базы. † |
 
 **Тип результата LMX:** `int`.
@@ -9726,7 +9726,7 @@ SQLITE_API int sqlite3_snapshot_get ( sqlite3 * db , const char * zSchema , sqli
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_snapshot_get`](../db.lm2#L26250):**
+**Форма вызова [`sqlite3_snapshot_get`](../db.lm2#L25907):**
 
 ```lm2
 db\sql\sqlite3\snapshot_get(input_db input_zSchema input_ppSnapshot)
@@ -9764,7 +9764,7 @@ Obtain a snapshot handle for the snapshot of database zDb currently
 
 **Реализация C:** [sqlite3.c:193442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193442)
 
-Источник: [sqlite3.c:193438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193438) · [sqlite3.h:11044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11044) · [sqlite3.h:11095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11095) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:193438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193438) · [sqlite3.h:11044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11044) · [Адаптер LMX: db.lm2:25893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25893) · [sqlite3.h:11095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11095) · [Адаптер LMX: db.lm2:25893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25893) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:25893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25893)
 
 **По теме:** [DevDocs: sqlite3_snapshot_get](https://devdocs.io/sqlite/c3ref/snapshot_get) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_snapshot_get](https://www.sqlite.org/c3ref/snapshot_get.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9779,7 +9779,7 @@ Obtain a snapshot handle for the snapshot of database zDb currently
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zSchema` | `const_char_ptr` | Имя подключённой базы или схемы, например main или temp. † |
+| `zSchema` | `const: @char` | Имя подключённой базы или схемы, например main или temp. † |
 | `pSnapshot` | `@sqlite3_snapshot` | Снимок WAL, фиксирующий состояние чтения базы для открытия либо освобождения. † |
 
 **Тип результата LMX:** `int`.
@@ -9790,7 +9790,7 @@ SQLITE_API int sqlite3_snapshot_open ( sqlite3 * db , const char * zSchema , sql
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_snapshot_open`](../db.lm2#L26308):**
+**Форма вызова [`sqlite3_snapshot_open`](../db.lm2#L25965):**
 
 ```lm2
 db\sql\sqlite3\snapshot_open(input_db input_zSchema input_pSnapshot)
@@ -9819,7 +9819,7 @@ Open a read-transaction on the snapshot identified by pSnapshot.
 
 **Реализация C:** [sqlite3.c:193482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193482)
 
-Источник: [sqlite3.c:193479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193479) · [sqlite3.h:11101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11101) · [sqlite3.h:11144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11144) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:193479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193479) · [sqlite3.h:11101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11101) · [Адаптер LMX: db.lm2:25951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25951) · [sqlite3.h:11144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11144) · [Адаптер LMX: db.lm2:25951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25951) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:25951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25951)
 
 **По теме:** [DevDocs: sqlite3_snapshot_open](https://devdocs.io/sqlite/c3ref/snapshot_open) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_snapshot_open](https://www.sqlite.org/c3ref/snapshot_open.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9834,7 +9834,7 @@ Open a read-transaction on the snapshot identified by pSnapshot.
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zDb` | `const_char_ptr` | Имя подключённой базы SQLite. † |
+| `zDb` | `const: @char` | Имя подключённой базы SQLite. † |
 
 **Тип результата LMX:** `int`.
 
@@ -9844,7 +9844,7 @@ SQLITE_API int sqlite3_snapshot_recover ( sqlite3 * db , const char * zDb )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_snapshot_recover`](../db.lm2#L25790):**
+**Форма вызова [`sqlite3_snapshot_recover`](../db.lm2#L25432):**
 
 ```lm2
 db\sql\sqlite3\snapshot_recover(input_db input_zDb)
@@ -9870,7 +9870,7 @@ Recover as many snapshots as possible from the wal file associated with
 
 **Реализация C:** [sqlite3.c:193538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193538)
 
-Источник: [sqlite3.c:193534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L193534) · [sqlite3.h:11193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11193) · [sqlite3.h:11216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11216) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:193534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193534) · [sqlite3.h:11193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11193) · [Адаптер LMX: db.lm2:25420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25420) · [sqlite3.h:11216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11216) · [Адаптер LMX: db.lm2:25420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25420) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:25420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25420)
 
 **По теме:** [DevDocs: sqlite3_snapshot_recover](https://devdocs.io/sqlite/c3ref/snapshot_recover) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_snapshot_recover](https://www.sqlite.org/c3ref/snapshot_recover.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9884,7 +9884,7 @@ Recover as many snapshots as possible from the wal file associated with
 |---|---|---|
 | `arg1` | `int` | Вместимость выходного буфера в байтах, включая место завершающего NUL. † |
 | `arg2` | `@char` | Место записи форматированного вывода с завершающим NUL. † |
-| `arg3` | `const_char_ptr` | Шаблон формата printf SQLite для вывода. † |
+| `arg3` | `const: @char` | Шаблон формата printf SQLite для вывода. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -9901,7 +9901,7 @@ SQLITE_API char * sqlite3_snprintf ( int , char * , const char * , ... )
 
 **Реализация C:** [sqlite3.c:34294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34294)
 
-Источник: [sqlite3.h:3256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3256)
+Источник: [sqlite3.h:3256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3256) · [Описание LMX: base_sqlite3.lmx:295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=ru#line-295)
 
 **По теме:** [DevDocs: sqlite3_snprintf](https://devdocs.io/sqlite/c3ref/mprintf) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_snprintf](https://www.sqlite.org/c3ref/mprintf.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9923,7 +9923,7 @@ SQLITE_API SQLITE_DEPRECATED void sqlite3_soft_heap_limit ( int N )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_soft_heap_limit`](../db.lm2#L24843):**
+**Форма вызова [`sqlite3_soft_heap_limit`](../db.lm2#L24480):**
 
 ```lm2
 db\sql\sqlite3\soft_heap_limit(input_N)
@@ -9940,7 +9940,7 @@ This is a deprecated version of the `sqlite3_soft_heap_limit64()` interface. Thi
 
 **Реализация C:** [sqlite3.c:31946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-31946)
 
-Источник: [sqlite3.h:7486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7486) · [sqlite3.h:7495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7495)
+Источник: [sqlite3.h:7486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7486) · [Адаптер LMX: db.lm2:24473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24473) · [sqlite3.h:7495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7495) · [Адаптер LMX: db.lm2:24473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24473)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -9964,7 +9964,7 @@ SQLITE_API sqlite3_int64 sqlite3_soft_heap_limit64 ( sqlite3_int64 N )
 
 **Нативный результат:** `sqlite3_int64`.
 
-**Форма вызова [`sqlite3_soft_heap_limit64`](../db.lm2#L30266):**
+**Форма вызова [`sqlite3_soft_heap_limit64`](../db.lm2#L30010):**
 
 ```lm2
 db\sql\sqlite3\soft_heap_limit64(input_N)
@@ -10012,7 +10012,7 @@ Set the soft heap-size limit for the library.  An argument of
 
 **Реализация C:** [sqlite3.c:31921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-31921)
 
-Источник: [sqlite3.c:31910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L31910) · [sqlite3.h:7419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7419) · [sqlite3.h:7483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7483)
+Источник: [sqlite3.c:31910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-31910) · [sqlite3.h:7419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7419) · [Адаптер LMX: db.lm2:29992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29992) · [sqlite3.h:7483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7483) · [Адаптер LMX: db.lm2:29992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29992)
 
 **По теме:** [DevDocs: sqlite3_soft_heap_limit64](https://devdocs.io/sqlite/c3ref/hard_heap_limit64) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_soft_heap_limit64](https://www.sqlite.org/c3ref/hard_heap_limit64.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10026,7 +10026,7 @@ Set the soft heap-size limit for the library.  An argument of
 
 Без аргументов.
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 SQLITE_API const char * sqlite3_sourceid ( void )
@@ -10034,7 +10034,7 @@ SQLITE_API const char * sqlite3_sourceid ( void )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`sqlite3_sourceid`](../db.lm2#L28608):**
+**Форма вызова [`sqlite3_sourceid`](../db.lm2#L28344):**
 
 ```lm2
 db\sql\sqlite3\sourceid()
@@ -10042,7 +10042,7 @@ db\sql\sqlite3\sourceid()
 
 **Реализация C:** [sqlite3.c:271129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-271129)
 
-Источник: [sqlite3.c:271128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L271128) · [sqlite3.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L190)
+Источник: [sqlite3.c:271128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-271128) · [sqlite3.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-190) · [Адаптер LMX: db.lm2:28331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28331)
 
 **По теме:** [DevDocs: sqlite3_sourceid](https://devdocs.io/sqlite/c3ref/libversion) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_sourceid](https://www.sqlite.org/c3ref/libversion.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10058,7 +10058,7 @@ db\sql\sqlite3\sourceid()
 |---|---|---|
 | `pStmt` | `@sqlite3_stmt` | Объект подготовленного SQL-оператора: скомпилированный оператор, которому привязывают значения, который выполняют, сбрасывают и завершают. |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 SQLITE_API const char * sqlite3_sql ( sqlite3_stmt * pStmt )
@@ -10066,7 +10066,7 @@ SQLITE_API const char * sqlite3_sql ( sqlite3_stmt * pStmt )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`sqlite3_sql`](../db.lm2#L29424):**
+**Форма вызова [`sqlite3_sql`](../db.lm2#L29162):**
 
 ```lm2
 db\sql\sqlite3\sql(input_pStmt)
@@ -10095,7 +10095,7 @@ Return the SQL associated with a prepared statement
 
 **Реализация C:** [sqlite3.c:95491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95491)
 
-Источник: [sqlite3.c:95488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95488) · [sqlite3.h:4689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4689) · [sqlite3.h:4730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4730) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:95488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95488) · [sqlite3.h:4689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4689) · [Адаптер LMX: db.lm2:29145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29145) · [sqlite3.h:4730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4730) · [Адаптер LMX: db.lm2:29145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29145) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:29145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29145)
 
 **По теме:** [DevDocs: sqlite3_sql](https://devdocs.io/sqlite/c3ref/expanded_sql) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_sql](https://www.sqlite.org/c3ref/expanded_sql.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10122,7 +10122,7 @@ SQLITE_API int sqlite3_status ( int op , int * pCurrent , int * pHighwater , int
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_status`](../db.lm2#L25171):**
+**Форма вызова [`sqlite3_status`](../db.lm2#L24808):**
 
 ```lm2
 db\sql\sqlite3\status(input_op input_pCurrent input_pHighwater input_resetFlag)
@@ -10147,7 +10147,7 @@ See also: `sqlite3_db_status()`
 
 **Реализация C:** [sqlite3.c:25467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-25467)
 
-Источник: [sqlite3.h:9007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9007) · [sqlite3.h:9033](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9033)
+Источник: [sqlite3.h:9007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9007) · [Адаптер LMX: db.lm2:24793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24793) · [sqlite3.h:9033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9033) · [Адаптер LMX: db.lm2:24793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24793)
 
 **По теме:** [DevDocs: sqlite3_status](https://devdocs.io/sqlite/c3ref/status) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_status](https://www.sqlite.org/c3ref/status.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10174,7 +10174,7 @@ SQLITE_API int sqlite3_status64 ( int op , sqlite3_int64 * pCurrent , sqlite3_in
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_status64`](../db.lm2#L25188):**
+**Форма вызова [`sqlite3_status64`](../db.lm2#L24825):**
 
 ```lm2
 db\sql\sqlite3\status64(input_op input_pCurrent input_pHighwater input_resetFlag)
@@ -10182,7 +10182,7 @@ db\sql\sqlite3\status64(input_op input_pCurrent input_pHighwater input_resetFlag
 
 **Реализация C:** [sqlite3.c:25442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-25442)
 
-Источник: [sqlite3.c:25439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L25439) · [sqlite3.h:9034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9034)
+Источник: [sqlite3.c:25439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-25439) · [sqlite3.h:9034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9034) · [Адаптер LMX: db.lm2:24813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24813)
 
 **По теме:** [DevDocs: sqlite3_status64](https://devdocs.io/sqlite/c3ref/status) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_status64](https://www.sqlite.org/c3ref/status.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10206,7 +10206,7 @@ SQLITE_API int sqlite3_step ( sqlite3_stmt * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_step`](../db.lm2#L29367):**
+**Форма вызова [`sqlite3_step`](../db.lm2#L29105):**
 
 ```lm2
 db\sql\sqlite3\step(input_arg1)
@@ -10249,7 +10249,7 @@ This is the top-level implementation of sqlite3_step().  Call
 
 **Реализация C:** [sqlite3.c:94224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94224)
 
-Источник: [sqlite3.c:94219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94219) · [sqlite3.h:5279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5279) · [sqlite3.h:5361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5361) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:94219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94219) · [sqlite3.h:5279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5279) · [Адаптер LMX: db.lm2:29066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29066) · [sqlite3.h:5361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-5361) · [Адаптер LMX: db.lm2:29066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29066) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:29066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29066)
 
 **По теме:** [DevDocs: sqlite3_step](https://devdocs.io/sqlite/c3ref/step) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_step](https://www.sqlite.org/c3ref/step.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10273,7 +10273,7 @@ SQLITE_API int sqlite3_stmt_busy ( sqlite3_stmt * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_stmt_busy`](../db.lm2#L29377):**
+**Форма вызова [`sqlite3_stmt_busy`](../db.lm2#L29115):**
 
 ```lm2
 db\sql\sqlite3\stmt_busy(input_arg1)
@@ -10294,7 +10294,7 @@ Return true if the prepared statement is in need of being reset.
 
 **Реализация C:** [sqlite3.c:95427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95427)
 
-Источник: [sqlite3.c:95424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95424) · [sqlite3.h:4832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4832) · [sqlite3.h:4851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4851) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:95424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95424) · [sqlite3.h:4832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4832) · [Адаптер LMX: db.lm2:29066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29066) · [sqlite3.h:4851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4851) · [Адаптер LMX: db.lm2:29066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29066) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:29066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29066)
 
 **По теме:** [DevDocs: sqlite3_stmt_busy](https://devdocs.io/sqlite/c3ref/stmt_busy) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_stmt_busy](https://www.sqlite.org/c3ref/stmt_busy.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10319,7 +10319,7 @@ SQLITE_API int sqlite3_stmt_explain ( sqlite3_stmt * pStmt , int eMode )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_stmt_explain`](../db.lm2#L27990):**
+**Форма вызова [`sqlite3_stmt_explain`](../db.lm2#L27707):**
 
 ```lm2
 db\sql\sqlite3\stmt_explain(input_pStmt input_eMode)
@@ -10346,7 +10346,7 @@ Set the explain mode for a statement.
 
 **Реализация C:** [sqlite3.c:95391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95391)
 
-Источник: [sqlite3.c:95388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95388) · [sqlite3.h:4797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4797) · [sqlite3.h:4830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4830) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:95388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95388) · [sqlite3.h:4797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4797) · [Адаптер LMX: db.lm2:27695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27695) · [sqlite3.h:4830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4830) · [Адаптер LMX: db.lm2:27695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27695) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27695)
 
 **По теме:** [DevDocs: sqlite3_stmt_explain](https://devdocs.io/sqlite/c3ref/stmt_explain) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_stmt_explain](https://www.sqlite.org/c3ref/stmt_explain.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10370,7 +10370,7 @@ SQLITE_API int sqlite3_stmt_isexplain ( sqlite3_stmt * pStmt )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_stmt_isexplain`](../db.lm2#L29477):**
+**Форма вызова [`sqlite3_stmt_isexplain`](../db.lm2#L29215):**
 
 ```lm2
 db\sql\sqlite3\stmt_isexplain(input_pStmt)
@@ -10390,7 +10390,7 @@ Return 1 if the statement is an EXPLAIN and return 2 if the
 
 **Реализация C:** [sqlite3.c:95384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95384)
 
-Источник: [sqlite3.c:95380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95380) · [sqlite3.h:4785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4785) · [sqlite3.h:4795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4795) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:95380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95380) · [sqlite3.h:4785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4785) · [Адаптер LMX: db.lm2:29166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29166) · [sqlite3.h:4795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4795) · [Адаптер LMX: db.lm2:29166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29166) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:29166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29166)
 
 **По теме:** [DevDocs: sqlite3_stmt_isexplain](https://devdocs.io/sqlite/c3ref/stmt_isexplain) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_stmt_isexplain](https://www.sqlite.org/c3ref/stmt_isexplain.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10414,7 +10414,7 @@ SQLITE_API int sqlite3_stmt_readonly ( sqlite3_stmt * pStmt )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_stmt_readonly`](../db.lm2#L29487):**
+**Форма вызова [`sqlite3_stmt_readonly`](../db.lm2#L29225):**
 
 ```lm2
 db\sql\sqlite3\stmt_readonly(input_pStmt)
@@ -10448,7 +10448,7 @@ Return true if the prepared statement is guaranteed to not modify the
 
 **Реализация C:** [sqlite3.c:95376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95376)
 
-Источник: [sqlite3.c:95372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95372) · [sqlite3.h:4736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4736) · [sqlite3.h:4783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4783) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:95372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95372) · [sqlite3.h:4736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4736) · [Адаптер LMX: db.lm2:29166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29166) · [sqlite3.h:4783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4783) · [Адаптер LMX: db.lm2:29166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29166) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:29166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29166)
 
 **По теме:** [DevDocs: sqlite3_stmt_readonly](https://devdocs.io/sqlite/c3ref/stmt_readonly) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_stmt_readonly](https://www.sqlite.org/c3ref/stmt_readonly.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10475,7 +10475,7 @@ SQLITE_API int sqlite3_stmt_scanstatus ( sqlite3_stmt * pStmt , int idx , int iS
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_stmt_scanstatus`](../db.lm2#L28190):**
+**Форма вызова [`sqlite3_stmt_scanstatus`](../db.lm2#L27913):**
 
 ```lm2
 db\sql\sqlite3\stmt_scanstatus(input_pStmt input_idx input_iScanStatusOp input_pOut)
@@ -10502,7 +10502,7 @@ See also: `sqlite3_stmt_scanstatus_reset()` and the nexec and ncycle columns of 
 
 **Реализация C:** [sqlite3.c:95969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95969)
 
-Источник: [sqlite3.h:10788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10788) · [sqlite3.h:10826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10826) · [sqlite3.c:11150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11150) · [sqlite3.c:11149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11149) · [sqlite3.c:11151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11151) · [sqlite3.c:11148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11148)
+Источник: [sqlite3.h:10788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10788) · [Адаптер LMX: db.lm2:27898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27898) · [sqlite3.h:10826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10826) · [Адаптер LMX: db.lm2:27898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27898) · [sqlite3.c:11150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11150) · [sqlite3.c:11149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11149) · [sqlite3.c:11151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11151) · [sqlite3.c:11148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11148)
 
 **По теме:** [DevDocs: sqlite3_stmt_scanstatus](https://devdocs.io/sqlite/c3ref/stmt_scanstatus) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_stmt_scanstatus](https://www.sqlite.org/c3ref/stmt_scanstatus.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10524,7 +10524,7 @@ SQLITE_API void sqlite3_stmt_scanstatus_reset ( sqlite3_stmt * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_stmt_scanstatus_reset`](../db.lm2#L29403):**
+**Форма вызова [`sqlite3_stmt_scanstatus_reset`](../db.lm2#L29141):**
 
 ```lm2
 db\sql\sqlite3\stmt_scanstatus_reset(input_arg1)
@@ -10545,7 +10545,7 @@ Zero all counters associated with the sqlite3_stmt_scanstatus() data.
 
 **Реализация C:** [sqlite3.c:95981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95981)
 
-Источник: [sqlite3.c:95978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95978) · [sqlite3.h:10846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10846) · [sqlite3.h:10855](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10855) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:95978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95978) · [sqlite3.h:10846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10846) · [Адаптер LMX: db.lm2:29133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29133) · [sqlite3.h:10855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10855) · [Адаптер LMX: db.lm2:29133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29133) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:29133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29133)
 
 **По теме:** [DevDocs: sqlite3_stmt_scanstatus_reset](https://devdocs.io/sqlite/c3ref/stmt_scanstatus_reset) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_stmt_scanstatus_reset](https://www.sqlite.org/c3ref/stmt_scanstatus_reset.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10571,7 +10571,7 @@ SQLITE_API int sqlite3_stmt_scanstatus_v2 ( sqlite3_stmt * pStmt , int idx , int
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_stmt_scanstatus_v2`](../db.lm2#L28170):**
+**Форма вызова [`sqlite3_stmt_scanstatus_v2`](../db.lm2#L27893):**
 
 ```lm2
 db\sql\sqlite3\stmt_scanstatus_v2(input_pStmt input_idx input_iScanStatusOp input_flags input_pOut)
@@ -10579,7 +10579,7 @@ db\sql\sqlite3\stmt_scanstatus_v2(input_pStmt input_idx input_iScanStatusOp inpu
 
 **Реализация C:** [sqlite3.c:95815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95815)
 
-Источник: [sqlite3.h:10832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10832) · [sqlite3.c:11157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11157) · [sqlite3.c:11156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11156) · [sqlite3.c:11155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11155) · [sqlite3.c:11158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11158) · [sqlite3.c:11154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11154)
+Источник: [sqlite3.h:10832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10832) · [Адаптер LMX: db.lm2:27880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27880) · [sqlite3.c:11157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11157) · [sqlite3.c:11156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11156) · [sqlite3.c:11155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11155) · [sqlite3.c:11158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11158) · [sqlite3.c:11154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11154)
 
 **По теме:** [DevDocs: sqlite3_stmt_scanstatus_v2](https://devdocs.io/sqlite/c3ref/stmt_scanstatus) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_stmt_scanstatus_v2](https://www.sqlite.org/c3ref/stmt_scanstatus.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10605,7 +10605,7 @@ SQLITE_API int sqlite3_stmt_status ( sqlite3_stmt * , int op , int resetFlg )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_stmt_status`](../db.lm2#L28152):**
+**Форма вызова [`sqlite3_stmt_status`](../db.lm2#L27875):**
 
 ```lm2
 db\sql\sqlite3\stmt_status(input_arg1 input_op input_resetFlg)
@@ -10628,7 +10628,7 @@ Return the value of a status counter for a prepared statement
 
 **Реализация C:** [sqlite3.c:95459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95459)
 
-Источник: [sqlite3.c:95456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95456) · [sqlite3.h:9300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9300) · [sqlite3.h:9324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9324) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:95456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95456) · [sqlite3.h:9300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9300) · [Адаптер LMX: db.lm2:27861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27861) · [sqlite3.h:9324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9324) · [Адаптер LMX: db.lm2:27861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27861) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:27861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27861)
 
 **По теме:** [DevDocs: sqlite3_stmt_status](https://devdocs.io/sqlite/c3ref/stmt_status) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_stmt_status](https://www.sqlite.org/c3ref/stmt_status.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10643,7 +10643,7 @@ Return the value of a status counter for a prepared statement
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_str` | Динамически формируемая строка SQLite и состояние её дополнения. † |
-| `zIn` | `const_char_ptr` | Текст для добавления к накапливаемой строке SQLite. † |
+| `zIn` | `const: @char` | Текст для добавления к накапливаемой строке SQLite. † |
 | `N` | `int` | Число добавляемых байтов входного текста. † |
 
 ```c
@@ -10652,7 +10652,7 @@ SQLITE_API void sqlite3_str_append ( sqlite3_str * , const char * zIn , int N )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_str_append`](../db.lm2#L28330):**
+**Форма вызова [`sqlite3_str_append`](../db.lm2#L28055):**
 
 ```lm2
 db\sql\sqlite3\str_append(input_arg1 input_zIn input_N)
@@ -10660,7 +10660,7 @@ db\sql\sqlite3\str_append(input_arg1 input_zIn input_N)
 
 **Реализация C:** [sqlite3.c:34029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34029)
 
-Источник: [sqlite3.c:34025](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34025) · [sqlite3.h:8968](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8968) · [sqlite3.c:34029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34029)
+Источник: [sqlite3.c:34025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34025) · [sqlite3.h:8968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8968) · [Адаптер LMX: db.lm2:28045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28045) · [sqlite3.c:34029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34029)
 
 **По теме:** [DevDocs: sqlite3_str_append](https://devdocs.io/sqlite/c3ref/str_append) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_str_append](https://www.sqlite.org/c3ref/str_append.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10675,7 +10675,7 @@ db\sql\sqlite3\str_append(input_arg1 input_zIn input_N)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_str` | Динамически формируемая строка SQLite и состояние её дополнения. † |
-| `zIn` | `const_char_ptr` | Текст для добавления к накапливаемой строке SQLite. † |
+| `zIn` | `const: @char` | Текст для добавления к накапливаемой строке SQLite. † |
 
 ```c
 SQLITE_API void sqlite3_str_appendall ( sqlite3_str * , const char * zIn )
@@ -10683,7 +10683,7 @@ SQLITE_API void sqlite3_str_appendall ( sqlite3_str * , const char * zIn )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_str_appendall`](../db.lm2#L28315):**
+**Форма вызова [`sqlite3_str_appendall`](../db.lm2#L28040):**
 
 ```lm2
 db\sql\sqlite3\str_appendall(input_arg1 input_zIn)
@@ -10691,7 +10691,7 @@ db\sql\sqlite3\str_appendall(input_arg1 input_zIn)
 
 **Реализация C:** [sqlite3.c:34060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34060)
 
-Источник: [sqlite3.c:34057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34057) · [sqlite3.h:8969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8969) · [sqlite3.c:34060](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34060)
+Источник: [sqlite3.c:34057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34057) · [sqlite3.h:8969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8969) · [Адаптер LMX: db.lm2:28033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28033) · [sqlite3.c:34060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34060)
 
 **По теме:** [DevDocs: sqlite3_str_appendall](https://devdocs.io/sqlite/c3ref/str_append) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_str_appendall](https://www.sqlite.org/c3ref/str_append.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10715,7 +10715,7 @@ SQLITE_API void sqlite3_str_appendchar ( sqlite3_str * , int N , char C )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_str_appendchar`](../db.lm2#L28369):**
+**Форма вызова [`sqlite3_str_appendchar`](../db.lm2#L28094):**
 
 ```lm2
 db\sql\sqlite3\str_appendchar(input_arg1 input_N input_C)
@@ -10723,7 +10723,7 @@ db\sql\sqlite3\str_appendchar(input_arg1 input_N input_C)
 
 **Реализация C:** [sqlite3.c:33993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-33993)
 
-Источник: [sqlite3.c:33990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L33990) · [sqlite3.h:8970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8970) · [sqlite3.c:33993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L33993)
+Источник: [sqlite3.c:33990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-33990) · [sqlite3.h:8970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8970) · [Адаптер LMX: db.lm2:28085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28085) · [sqlite3.c:33993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-33993)
 
 **По теме:** [DevDocs: sqlite3_str_appendchar](https://devdocs.io/sqlite/c3ref/str_append) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_str_appendchar](https://www.sqlite.org/c3ref/str_append.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10738,7 +10738,7 @@ db\sql\sqlite3\str_appendchar(input_arg1 input_N input_C)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_str` | Динамически формируемая строка SQLite и состояние её дополнения. † |
-| `zFormat` | `const_char_ptr` | Строка формата для формирования результата SQL или текста. † |
+| `zFormat` | `const: @char` | Строка формата для формирования результата SQL или текста. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -10776,7 +10776,7 @@ These methods do not return a result code. If an error occurs, that fact is reco
 
 **Реализация C:** [sqlite3.c:34390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34390)
 
-Источник: [sqlite3.h:8930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8930) · [sqlite3.h:8966](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8966)
+Источник: [sqlite3.h:8930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8930) · [Описание LMX: base_sqlite3.lmx:314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=ru#line-314) · [sqlite3.h:8966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8966) · [Описание LMX: base_sqlite3.lmx:314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=ru#line-314)
 
 **По теме:** [DevDocs: sqlite3_str_appendf](https://devdocs.io/sqlite/c3ref/str_append) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_str_appendf](https://www.sqlite.org/c3ref/str_append.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10800,7 +10800,7 @@ SQLITE_API int sqlite3_str_errcode ( sqlite3_str * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_str_errcode`](../db.lm2#L29514):**
+**Форма вызова [`sqlite3_str_errcode`](../db.lm2#L29252):**
 
 ```lm2
 db\sql\sqlite3\str_errcode(input_arg1)
@@ -10825,7 +10825,7 @@ Return any error code associated with p
 
 **Реализация C:** [sqlite3.c:34107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34107)
 
-Источник: [sqlite3.c:34106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34106) · [sqlite3.h:8974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8974) · [sqlite3.h:9003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9003) · [sqlite3.c:34107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34107)
+Источник: [sqlite3.c:34106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34106) · [sqlite3.h:8974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8974) · [Адаптер LMX: db.lm2:29244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29244) · [sqlite3.h:9003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9003) · [Адаптер LMX: db.lm2:29244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29244) · [sqlite3.c:34107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34107)
 
 **По теме:** [DevDocs: sqlite3_str_errcode](https://devdocs.io/sqlite/c3ref/str_errcode) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_str_errcode](https://www.sqlite.org/c3ref/str_errcode.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10849,7 +10849,7 @@ SQLITE_API char * sqlite3_str_finish ( sqlite3_str * )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`sqlite3_str_finish`](../db.lm2#L29533):**
+**Форма вызова [`sqlite3_str_finish`](../db.lm2#L29271):**
 
 ```lm2
 db\sql\sqlite3\str_finish(input_arg1)
@@ -10870,7 +10870,7 @@ Finalize a string created using sqlite3_str_new().
 
 **Реализация C:** [sqlite3.c:34095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34095)
 
-Источник: [sqlite3.c:34093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34093) · [sqlite3.h:8876](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8876) · [sqlite3.h:8893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8893) · [sqlite3.c:34095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34095)
+Источник: [sqlite3.c:34093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34093) · [sqlite3.h:8876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8876) · [Адаптер LMX: db.lm2:29262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29262) · [sqlite3.h:8893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8893) · [Адаптер LMX: db.lm2:29262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29262) · [sqlite3.c:34095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34095)
 
 **По теме:** [DevDocs: sqlite3_str_finish](https://devdocs.io/sqlite/c3ref/str_finish) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_str_finish](https://www.sqlite.org/c3ref/str_finish.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10892,7 +10892,7 @@ SQLITE_API void sqlite3_str_free ( sqlite3_str * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_str_free`](../db.lm2#L29548):**
+**Форма вызова [`sqlite3_str_free`](../db.lm2#L29286):**
 
 ```lm2
 db\sql\sqlite3\str_free(input_arg1)
@@ -10900,7 +10900,7 @@ db\sql\sqlite3\str_free(input_arg1)
 
 **Реализация C:** [sqlite3.c:34150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34150)
 
-Источник: [sqlite3.c:34146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34146) · [sqlite3.h:8894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8894) · [sqlite3.c:34150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34150)
+Источник: [sqlite3.c:34146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34146) · [sqlite3.h:8894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8894) · [Адаптер LMX: db.lm2:29281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29281) · [sqlite3.c:34150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34150)
 
 **По теме:** [DevDocs: sqlite3_str_free](https://devdocs.io/sqlite/c3ref/str_finish) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_str_free](https://www.sqlite.org/c3ref/str_finish.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10924,7 +10924,7 @@ SQLITE_API int sqlite3_str_length ( sqlite3_str * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_str_length`](../db.lm2#L29520):**
+**Форма вызова [`sqlite3_str_length`](../db.lm2#L29258):**
 
 ```lm2
 db\sql\sqlite3\str_length(input_arg1)
@@ -10944,7 +10944,7 @@ int: atLeast16 measured >= 16
 
 **Реализация C:** [sqlite3.c:34112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34112)
 
-Источник: [sqlite3.c:34111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34111) · [sqlite3.h:9004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9004) · [sqlite3.c:34112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34112)
+Источник: [sqlite3.c:34111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34111) · [sqlite3.h:9004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9004) · [Адаптер LMX: db.lm2:29244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29244) · [sqlite3.c:34112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34112)
 
 **По теме:** [DevDocs: sqlite3_str_length](https://devdocs.io/sqlite/c3ref/str_errcode) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_str_length](https://www.sqlite.org/c3ref/str_errcode.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -10968,7 +10968,7 @@ SQLITE_API sqlite3_str * sqlite3_str_new ( sqlite3 * )
 
 **Нативный результат:** `sqlite3_str *`.
 
-**Форма вызова [`sqlite3_str_new`](../db.lm2#L28941):**
+**Форма вызова [`sqlite3_str_new`](../db.lm2#L28677):**
 
 ```lm2
 db\sql\sqlite3\str_new(input_arg1)
@@ -10991,7 +10991,7 @@ Allocate and initialize a new dynamic string object
 
 **Реализация C:** [sqlite3.c:34182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34182)
 
-Источник: [sqlite3.c:34181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34181) · [sqlite3.h:8849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8849) · [sqlite3.h:8874](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8874) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:34181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34181) · [sqlite3.h:8849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8849) · [Адаптер LMX: db.lm2:28667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28667) · [sqlite3.h:8874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8874) · [Адаптер LMX: db.lm2:28667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28667) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28667)
 
 **По теме:** [DevDocs: sqlite3_str_new](https://devdocs.io/sqlite/c3ref/str_new) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_str_new](https://www.sqlite.org/c3ref/str_new.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11011,7 +11011,7 @@ SQLITE_API void sqlite3_str_reset ( sqlite3_str * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_str_reset`](../db.lm2#L29553):**
+**Форма вызова [`sqlite3_str_reset`](../db.lm2#L29291):**
 
 ```lm2
 db\sql\sqlite3\str_reset(input_arg1)
@@ -11019,7 +11019,7 @@ db\sql\sqlite3\str_reset(input_arg1)
 
 **Реализация C:** [sqlite3.c:34134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34134)
 
-Источник: [sqlite3.h:8971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8971)
+Источник: [sqlite3.h:8971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8971) · [Адаптер LMX: db.lm2:29281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29281)
 
 **По теме:** [DevDocs: sqlite3_str_reset](https://devdocs.io/sqlite/c3ref/str_append) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_str_reset](https://www.sqlite.org/c3ref/str_append.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11042,7 +11042,7 @@ SQLITE_API void sqlite3_str_truncate ( sqlite3_str * , int N )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_str_truncate`](../db.lm2#L28355):**
+**Форма вызова [`sqlite3_str_truncate`](../db.lm2#L28080):**
 
 ```lm2
 db\sql\sqlite3\str_truncate(input_arg1 input_N)
@@ -11050,7 +11050,7 @@ db\sql\sqlite3\str_truncate(input_arg1 input_N)
 
 **Реализация C:** [sqlite3.c:34117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34117)
 
-Источник: [sqlite3.c:34116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34116) · [sqlite3.h:8972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8972) · [sqlite3.c:34117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34117)
+Источник: [sqlite3.c:34116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34116) · [sqlite3.h:8972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8972) · [Адаптер LMX: db.lm2:28073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28073) · [sqlite3.c:34117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34117)
 
 **По теме:** [DevDocs: sqlite3_str_truncate](https://devdocs.io/sqlite/c3ref/str_append) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_str_truncate](https://www.sqlite.org/c3ref/str_append.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11074,7 +11074,7 @@ SQLITE_API char * sqlite3_str_value ( sqlite3_str * )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`sqlite3_str_value`](../db.lm2#L29539):**
+**Форма вызова [`sqlite3_str_value`](../db.lm2#L29277):**
 
 ```lm2
 db\sql\sqlite3\str_value(input_arg1)
@@ -11082,7 +11082,7 @@ db\sql\sqlite3\str_value(input_arg1)
 
 **Реализация C:** [sqlite3.c:34125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34125)
 
-Источник: [sqlite3.c:34124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34124) · [sqlite3.h:9005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9005) · [sqlite3.c:34125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34125)
+Источник: [sqlite3.c:34124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34124) · [sqlite3.h:9005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9005) · [Адаптер LMX: db.lm2:29262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29262) · [sqlite3.c:34125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34125)
 
 **По теме:** [DevDocs: sqlite3_str_value](https://devdocs.io/sqlite/c3ref/str_errcode) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_str_value](https://www.sqlite.org/c3ref/str_errcode.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11095,7 +11095,7 @@ db\sql\sqlite3\str_value(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_str` | Здесь накапливаются результаты |
-| `zFormat` | `const_char_ptr` | Format string |
+| `zFormat` | `const: @char` | Format string |
 | `arg3` | `va_list` | Аргументы |
 
 ```c
@@ -11104,7 +11104,7 @@ SQLITE_API void sqlite3_str_vappendf ( sqlite3_str * , const char * zFormat , va
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_str_vappendf`](../db.lm2#L28343):**
+**Форма вызова [`sqlite3_str_vappendf`](../db.lm2#L28068):**
 
 ```lm2
 db\sql\sqlite3\str_vappendf(input_arg1 input_zFormat input_arg3)
@@ -11112,7 +11112,7 @@ db\sql\sqlite3\str_vappendf(input_arg1 input_zFormat input_arg3)
 
 **Реализация C:** [sqlite3.c:32937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32937)
 
-Источник: [sqlite3.h:8967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8967) · [sqlite3.c:32938](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32938) · [sqlite3.c:32940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32940) · [sqlite3.c:32939](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L32939)
+Источник: [sqlite3.h:8967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8967) · [Адаптер LMX: db.lm2:28060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28060) · [sqlite3.c:32938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32938) · [sqlite3.c:32940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32940) · [sqlite3.c:32939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32939)
 
 **По теме:** [DevDocs: sqlite3_str_vappendf](https://devdocs.io/sqlite/c3ref/str_append) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_str_vappendf](https://www.sqlite.org/c3ref/str_append.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11126,8 +11126,8 @@ db\sql\sqlite3\str_vappendf(input_arg1 input_zFormat input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zGlob` | `const_char_ptr` | Шаблон GLOB или LIKE, синтаксис подстановок которого управляет сопоставлением. † |
-| `zStr` | `const_char_ptr` | Текст для проверки по шаблону GLOB либо LIKE. † |
+| `zGlob` | `const: @char` | Шаблон GLOB или LIKE, синтаксис подстановок которого управляет сопоставлением. † |
+| `zStr` | `const: @char` | Текст для проверки по шаблону GLOB либо LIKE. † |
 
 **Тип результата LMX:** `int`.
 
@@ -11137,7 +11137,7 @@ SQLITE_API int sqlite3_strglob ( const char * zGlob , const char * zStr )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_strglob`](../db.lm2#L24754):**
+**Форма вызова [`sqlite3_strglob`](../db.lm2#L24411):**
 
 ```lm2
 db\sql\sqlite3\strglob(input_zGlob input_zStr)
@@ -11169,7 +11169,7 @@ See also: [sqlite3_strlike()].
 
 **Реализация C:** [sqlite3.c:135138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-135138)
 
-Источник: [sqlite3.c:135134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L135134) · [sqlite3.h:9980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9980) · [sqlite3.h:9995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9995)
+Источник: [sqlite3.c:135134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-135134) · [sqlite3.h:9980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9980) · [Адаптер LMX: db.lm2:24403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24403) · [sqlite3.h:9995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9995) · [Адаптер LMX: db.lm2:24403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24403)
 
 **По теме:** [DevDocs: sqlite3_strglob](https://devdocs.io/sqlite/c3ref/strglob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_strglob](https://www.sqlite.org/c3ref/strglob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11183,8 +11183,8 @@ See also: [sqlite3_strlike()].
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_char_ptr` | Одна из двух строк UTF-8, сравниваемых с правилами регистра SQLite. † |
-| `arg2` | `const_char_ptr` | Одна из двух строк UTF-8, сравниваемых с правилами регистра SQLite. † |
+| `arg1` | `const: @char` | Одна из двух строк UTF-8, сравниваемых с правилами регистра SQLite. † |
+| `arg2` | `const: @char` | Одна из двух строк UTF-8, сравниваемых с правилами регистра SQLite. † |
 
 **Тип результата LMX:** `int`.
 
@@ -11194,7 +11194,7 @@ SQLITE_API int sqlite3_stricmp ( const char * , const char * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_stricmp`](../db.lm2#L24703):**
+**Форма вызова [`sqlite3_stricmp`](../db.lm2#L24359):**
 
 ```lm2
 db\sql\sqlite3\stricmp(input_arg1 input_arg2)
@@ -11220,7 +11220,7 @@ Some systems have stricmp().  Others have strcasecmp().  Because
 
 **Реализация C:** [sqlite3.c:37250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-37250)
 
-Источник: [sqlite3.c:37240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L37240) · [sqlite3.h:9969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9969) · [sqlite3.h:9977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9977) · [sqlite3.c:37250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L37250)
+Источник: [sqlite3.c:37240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-37240) · [sqlite3.h:9969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9969) · [Адаптер LMX: db.lm2:24349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24349) · [sqlite3.h:9977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9977) · [Адаптер LMX: db.lm2:24349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24349) · [sqlite3.c:37250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-37250)
 
 **По теме:** [DevDocs: sqlite3_stricmp](https://devdocs.io/sqlite/c3ref/stricmp) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_stricmp](https://www.sqlite.org/c3ref/stricmp.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11234,8 +11234,8 @@ Some systems have stricmp().  Others have strcasecmp().  Because
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zGlob` | `const_char_ptr` | Шаблон GLOB или LIKE, синтаксис подстановок которого управляет сопоставлением. † |
-| `zStr` | `const_char_ptr` | Текст для проверки по шаблону GLOB либо LIKE. † |
+| `zGlob` | `const: @char` | Шаблон GLOB или LIKE, синтаксис подстановок которого управляет сопоставлением. † |
+| `zStr` | `const: @char` | Текст для проверки по шаблону GLOB либо LIKE. † |
 | `cEsc` | `uint` | Экранирующий символ для буквальной трактовки подстановочных символов LIKE. † |
 
 **Тип результата LMX:** `int`.
@@ -11246,7 +11246,7 @@ SQLITE_API int sqlite3_strlike ( const char * zGlob , const char * zStr , unsign
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_strlike`](../db.lm2#L24973):**
+**Форма вызова [`sqlite3_strlike`](../db.lm2#L24610):**
 
 ```lm2
 db\sql\sqlite3\strlike(input_zGlob input_zStr input_cEsc)
@@ -11284,7 +11284,7 @@ See also: [sqlite3_strglob()].
 
 **Реализация C:** [sqlite3.c:135152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-135152)
 
-Источник: [sqlite3.c:135148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L135148) · [sqlite3.h:9997](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9997) · [sqlite3.h:10018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10018)
+Источник: [sqlite3.c:135148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-135148) · [sqlite3.h:9997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9997) · [Адаптер LMX: db.lm2:24600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24600) · [sqlite3.h:10018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10018) · [Адаптер LMX: db.lm2:24600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24600)
 
 **По теме:** [DevDocs: sqlite3_strlike](https://devdocs.io/sqlite/c3ref/strlike) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_strlike](https://www.sqlite.org/c3ref/strlike.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11296,8 +11296,8 @@ See also: [sqlite3_strglob()].
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_char_ptr` | Одна из двух строк UTF-8, сравниваемых с правилами регистра SQLite. † |
-| `arg2` | `const_char_ptr` | Одна из двух строк UTF-8, сравниваемых с правилами регистра SQLite. † |
+| `arg1` | `const: @char` | Одна из двух строк UTF-8, сравниваемых с правилами регистра SQLite. † |
+| `arg2` | `const: @char` | Одна из двух строк UTF-8, сравниваемых с правилами регистра SQLite. † |
 | `arg3` | `int` | Максимальное число сравниваемых байтов каждой строки. † |
 
 **Тип результата LMX:** `int`.
@@ -11308,7 +11308,7 @@ SQLITE_API int sqlite3_strnicmp ( const char * , const char * , int )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_strnicmp`](../db.lm2#L24958):**
+**Форма вызова [`sqlite3_strnicmp`](../db.lm2#L24595):**
 
 ```lm2
 db\sql\sqlite3\strnicmp(input_arg1 input_arg2 input_arg3)
@@ -11316,7 +11316,7 @@ db\sql\sqlite3\strnicmp(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [sqlite3.c:37277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-37277)
 
-Источник: [sqlite3.h:9978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9978) · [sqlite3.c:37277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L37277)
+Источник: [sqlite3.h:9978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9978) · [Адаптер LMX: db.lm2:24586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24586) · [sqlite3.c:37277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-37277)
 
 **По теме:** [DevDocs: sqlite3_strnicmp](https://devdocs.io/sqlite/c3ref/stricmp) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_strnicmp](https://www.sqlite.org/c3ref/stricmp.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11340,7 +11340,7 @@ SQLITE_API int sqlite3_system_errno ( sqlite3 * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_system_errno`](../db.lm2#L28895):**
+**Форма вызова [`sqlite3_system_errno`](../db.lm2#L28631):**
 
 ```lm2
 db\sql\sqlite3\system_errno(input_arg1)
@@ -11357,7 +11357,7 @@ Attempt to return the underlying operating system error code or error number tha
 
 **Реализация C:** [sqlite3.c:191235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191235)
 
-Источник: [sqlite3.h:11007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11007) · [sqlite3.h:11018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11018) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.h:11007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11007) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534) · [sqlite3.h:11018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11018) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534)
 
 **По теме:** [DevDocs: sqlite3_system_errno](https://devdocs.io/sqlite/c3ref/system_errno) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_system_errno](https://www.sqlite.org/c3ref/system_errno.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11372,11 +11372,11 @@ Attempt to return the underlying operating system error code or error number tha
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Handle connection |
-| `zDbName` | `const_char_ptr` | Имя database или NULL |
-| `zTableName` | `const_char_ptr` | Имя table |
-| `zColumnName` | `const_char_ptr` | Имя column |
-| `pzDataType` | `const_char_ptr_ptr` | OUTPUT: объявленный data type |
-| `pzCollSeq` | `const_char_ptr_ptr` | OUTPUT: имя collation sequence |
+| `zDbName` | `const: @char` | Имя database или NULL |
+| `zTableName` | `const: @char` | Имя table |
+| `zColumnName` | `const: @char` | Имя column |
+| `pzDataType` | `const: @@char` | OUTPUT: объявленный data type |
+| `pzCollSeq` | `const: @@char` | OUTPUT: имя collation sequence |
 | `pNotNull` | `@int` | OUTPUT: True, если существует constraint NOT NULL |
 | `pPrimaryKey` | `@int` | OUTPUT: True, если column входит в PK |
 | `pAutoinc` | `@int` | OUTPUT: True, если column является auto-increment |
@@ -11389,7 +11389,7 @@ SQLITE_API int sqlite3_table_column_metadata ( sqlite3 * db , const char * zDbNa
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_table_column_metadata`](../db.lm2#L25831):**
+**Форма вызова [`sqlite3_table_column_metadata`](../db.lm2#L25473):**
 
 ```lm2
 db\sql\sqlite3\table_column_metadata(input_db input_zDbName input_zTableName input_zColumnName input_pzDataType input_pzCollSeq input_pNotNull input_pPrimaryKey input_pAutoinc)
@@ -11428,7 +11428,7 @@ This function causes all database schemas to be read from disk and parsed, if th
 
 **Реализация C:** [sqlite3.c:192431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192431)
 
-Источник: [sqlite3.h:7498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7498) · [sqlite3.h:7567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7567) · [sqlite3.c:7889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7889) · [sqlite3.c:7897](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7897) · [sqlite3.c:7895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7895) · [sqlite3.c:7896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7896) · [sqlite3.c:7894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7894) · [sqlite3.c:7893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7893) · [sqlite3.c:7892](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7892) · [sqlite3.c:7890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7890) · [sqlite3.c:7891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7891)
+Источник: [sqlite3.h:7498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7498) · [Адаптер LMX: db.lm2:25448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25448) · [sqlite3.h:7567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7567) · [Адаптер LMX: db.lm2:25448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25448) · [sqlite3.c:7889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-7889) · [sqlite3.c:7897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-7897) · [sqlite3.c:7895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-7895) · [sqlite3.c:7896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-7896) · [sqlite3.c:7894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-7894) · [sqlite3.c:7893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-7893) · [sqlite3.c:7892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-7892) · [sqlite3.c:7890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-7890) · [sqlite3.c:7891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-7891)
 
 **По теме:** [DevDocs: sqlite3_table_column_metadata](https://devdocs.io/sqlite/c3ref/table_column_metadata) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_table_column_metadata](https://www.sqlite.org/c3ref/table_column_metadata.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11472,7 +11472,7 @@ The details of the operation codes, their meanings, the parameters they take, an
 
 **Реализация C:** [sqlite3.c:192628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192628)
 
-Источник: [sqlite3.h:8711](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8711) · [sqlite3.h:8728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8728)
+Источник: [sqlite3.h:8711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8711) · [Описание LMX: base_sqlite3.lmx:331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=ru#line-331) · [sqlite3.h:8728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8728) · [Описание LMX: base_sqlite3.lmx:331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=ru#line-331)
 
 **По теме:** [DevDocs: sqlite3_test_control](https://devdocs.io/sqlite/c3ref/test_control) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_test_control](https://www.sqlite.org/c3ref/test_control.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11492,7 +11492,7 @@ SQLITE_API SQLITE_DEPRECATED void sqlite3_thread_cleanup ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_thread_cleanup`](../db.lm2#L28701):**
+**Форма вызова [`sqlite3_thread_cleanup`](../db.lm2#L28437):**
 
 ```lm2
 db\sql\sqlite3\thread_cleanup()
@@ -11500,7 +11500,7 @@ db\sql\sqlite3\thread_cleanup()
 
 **Реализация C:** [sqlite3.c:192423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192423)
 
-Источник: [sqlite3.c:192416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192416) · [sqlite3.h:6056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6056)
+Источник: [sqlite3.c:192416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192416) · [sqlite3.h:6056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6056) · [Адаптер LMX: db.lm2:28423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28423)
 
 **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11522,7 +11522,7 @@ SQLITE_API int sqlite3_threadsafe ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_threadsafe`](../db.lm2#L28672):**
+**Форма вызова [`sqlite3_threadsafe`](../db.lm2#L28408):**
 
 ```lm2
 db\sql\sqlite3\threadsafe()
@@ -11553,7 +11553,7 @@ IMPLEMENTATION-OF: R-20790-14025 The sqlite3_threadsafe() function returns
 
 **Реализация C:** [sqlite3.c:188468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188468)
 
-Источник: [sqlite3.c:188464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L188464) · [sqlite3.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L223) · [sqlite3.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L259)
+Источник: [sqlite3.c:188464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188464) · [sqlite3.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-223) · [Адаптер LMX: db.lm2:28347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28347) · [sqlite3.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-259) · [Адаптер LMX: db.lm2:28347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28347)
 
 **По теме:** [DevDocs: sqlite3_threadsafe](https://devdocs.io/sqlite/c3ref/threadsafe) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_threadsafe](https://www.sqlite.org/c3ref/threadsafe.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11577,7 +11577,7 @@ SQLITE_API int sqlite3_total_changes ( sqlite3 * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_total_changes`](../db.lm2#L28905):**
+**Форма вызова [`sqlite3_total_changes`](../db.lm2#L28641):**
 
 ```lm2
 db\sql\sqlite3\total_changes(input_arg1)
@@ -11608,7 +11608,7 @@ See also:
 
 **Реализация C:** [sqlite3.c:189550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189550)
 
-Источник: [sqlite3.h:2873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2873) · [sqlite3.h:2912](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2912) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.h:2873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-2873) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534) · [sqlite3.h:2912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-2912) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534)
 
 **По теме:** [DevDocs: sqlite3_total_changes](https://devdocs.io/sqlite/c3ref/total_changes) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_total_changes](https://www.sqlite.org/c3ref/total_changes.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11632,7 +11632,7 @@ SQLITE_API sqlite3_int64 sqlite3_total_changes64 ( sqlite3 * )
 
 **Нативный результат:** `sqlite3_int64`.
 
-**Форма вызова [`sqlite3_total_changes64`](../db.lm2#L28969):**
+**Форма вызова [`sqlite3_total_changes64`](../db.lm2#L28705):**
 
 ```lm2
 db\sql\sqlite3\total_changes64(input_arg1)
@@ -11640,7 +11640,7 @@ db\sql\sqlite3\total_changes64(input_arg1)
 
 **Реализация C:** [sqlite3.c:189537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189537)
 
-Источник: [sqlite3.c:189534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189534) · [sqlite3.h:2913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L2913) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:189534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189534) · [sqlite3.h:2913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-2913) · [Адаптер LMX: db.lm2:28681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28681) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28681)
 
 **По теме:** [DevDocs: sqlite3_total_changes64](https://devdocs.io/sqlite/c3ref/total_changes) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_total_changes64](https://www.sqlite.org/c3ref/total_changes.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11666,7 +11666,7 @@ SQLITE_API SQLITE_DEPRECATED void * sqlite3_trace ( sqlite3 * , void ( * xTrace 
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`sqlite3_trace`](../db.lm2#L27595):**
+**Форма вызова [`sqlite3_trace`](../db.lm2#L27304):**
 
 ```lm2
 db\sql\sqlite3\trace(input_arg1 input_xTrace input_arg3)
@@ -11698,7 +11698,7 @@ Register a trace function.  The pArg from the previously registered trace
 
 **Реализация C:** [sqlite3.c:190642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190642)
 
-Источник: [sqlite3.c:190633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190633) · [sqlite3.h:3577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3577) · [sqlite3.h:3609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3609) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262) · [sqlite3.c:190642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190642)
+Источник: [sqlite3.c:190633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190633) · [sqlite3.h:3577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3577) · [Адаптер LMX: db.lm2:27290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27290) · [sqlite3.h:3609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3609) · [Адаптер LMX: db.lm2:27290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27290) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:27290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27290) · [sqlite3.c:190642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190642)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11725,7 +11725,7 @@ SQLITE_API int sqlite3_trace_v2 ( sqlite3 * , unsigned uMask , int ( * xCallback
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_trace_v2`](../db.lm2#L28389):**
+**Форма вызова [`sqlite3_trace_v2`](../db.lm2#L28114):**
 
 ```lm2
 db\sql\sqlite3\trace_v2(input_arg1 input_uMask input_xCallback input_pCtx)
@@ -11750,7 +11750,7 @@ The sqlite3_trace_v2() interface is intended to replace the legacy interfaces `s
 
 **Реализация C:** [sqlite3.c:190663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190663)
 
-Источник: [sqlite3.h:3671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3671) · [sqlite3.h:3702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3702) · [sqlite3.c:190664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190664) · [sqlite3.c:190667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190667) · [sqlite3.c:190665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190665) · [sqlite3.c:190666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190666)
+Источник: [sqlite3.h:3671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3671) · [Адаптер LMX: db.lm2:28099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28099) · [sqlite3.h:3702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3702) · [Адаптер LMX: db.lm2:28099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28099) · [sqlite3.c:190664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190664) · [sqlite3.c:190667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190667) · [sqlite3.c:190665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190665) · [sqlite3.c:190666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190666)
 
 **По теме:** [DevDocs: sqlite3_trace_v2](https://devdocs.io/sqlite/c3ref/trace_v2) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_trace_v2](https://www.sqlite.org/c3ref/trace_v2.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11775,7 +11775,7 @@ SQLITE_API SQLITE_DEPRECATED int sqlite3_transfer_bindings ( sqlite3_stmt * , sq
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_transfer_bindings`](../db.lm2#L29324):**
+**Форма вызова [`sqlite3_transfer_bindings`](../db.lm2#L29062):**
 
 ```lm2
 db\sql\sqlite3\transfer_bindings(input_arg1 input_arg2)
@@ -11783,7 +11783,7 @@ db\sql\sqlite3\transfer_bindings(input_arg1 input_arg2)
 
 **Реализация C:** [sqlite3.c:95344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95344)
 
-Источник: [sqlite3.c:95332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95332) · [sqlite3.h:6054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6054) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317)
+Источник: [sqlite3.c:95332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95332) · [sqlite3.h:6054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6054) · [Адаптер LMX: db.lm2:29049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29049) · [sqlite3.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4317) · [Адаптер LMX: db.lm2:29049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29049)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11798,7 +11798,7 @@ db\sql\sqlite3\transfer_bindings(input_arg1 input_arg2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zSchema` | `const_char_ptr` | Имя подключённой базы или схемы, например main или temp. † |
+| `zSchema` | `const: @char` | Имя подключённой базы или схемы, например main или temp. † |
 
 **Тип результата LMX:** `int`.
 
@@ -11808,7 +11808,7 @@ SQLITE_API int sqlite3_txn_state ( sqlite3 * , const char * zSchema )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_txn_state`](../db.lm2#L25743):**
+**Форма вызова [`sqlite3_txn_state`](../db.lm2#L25385):**
 
 ```lm2
 db\sql\sqlite3\txn_state(input_arg1 input_zSchema)
@@ -11834,7 +11834,7 @@ Return the transaction state for a single databse, or the maximum
 
 **Реализация C:** [sqlite3.c:189700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189700)
 
-Источник: [sqlite3.c:189696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L189696) · [sqlite3.h:7097](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7097) · [sqlite3.h:7113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7113) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:189696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189696) · [sqlite3.h:7097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7097) · [Адаптер LMX: db.lm2:25373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25373) · [sqlite3.h:7113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7113) · [Адаптер LMX: db.lm2:25373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25373) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:25373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25373)
 
 **По теме:** [DevDocs: sqlite3_txn_state](https://devdocs.io/sqlite/c3ref/txn_state) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_txn_state](https://www.sqlite.org/c3ref/txn_state.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11860,7 +11860,7 @@ SQLITE_API int sqlite3_unlock_notify ( sqlite3 * pBlocked , void ( * xNotify ) (
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_unlock_notify`](../db.lm2#L27613):**
+**Форма вызова [`sqlite3_unlock_notify`](../db.lm2#L27322):**
 
 ```lm2
 db\sql\sqlite3\unlock_notify(input_pBlocked input_xNotify input_pNotifyArg)
@@ -11913,7 +11913,7 @@ One way around this problem is to check the extended error code returned by an s
 
 **Реализация C:** [sqlite3.c:193775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193775)
 
-Источник: [sqlite3.h:9847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9847) · [sqlite3.h:9962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L9962) · [sqlite3.c:10284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10284) · [sqlite3.c:10286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10286) · [sqlite3.c:10285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10285)
+Источник: [sqlite3.h:9847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9847) · [Адаптер LMX: db.lm2:27309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27309) · [sqlite3.h:9962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-9962) · [Адаптер LMX: db.lm2:27309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27309) · [sqlite3.c:10284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-10284) · [sqlite3.c:10286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-10286) · [sqlite3.c:10285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-10285)
 
 **По теме:** [DevDocs: sqlite3_unlock_notify](https://devdocs.io/sqlite/c3ref/unlock_notify) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_unlock_notify](https://www.sqlite.org/c3ref/unlock_notify.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11939,7 +11939,7 @@ SQLITE_API void * sqlite3_update_hook ( sqlite3 * , void ( * ) ( void * , int , 
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`sqlite3_update_hook`](../db.lm2#L27632):**
+**Форма вызова [`sqlite3_update_hook`](../db.lm2#L27342):**
 
 ```lm2
 db\sql\sqlite3\update_hook(input_arg1 input_arg2 input_arg3)
@@ -11974,7 +11974,7 @@ See also the `sqlite3_commit_hook()`, `sqlite3_rollback_hook()`, and `sqlite3_pr
 
 **Реализация C:** [sqlite3.c:190748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190748)
 
-Источник: [sqlite3.h:7280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7280) · [sqlite3.h:7337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7337) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.h:7280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7280) · [Адаптер LMX: db.lm2:27327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27327) · [sqlite3.h:7337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-7337) · [Адаптер LMX: db.lm2:27327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27327) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:27327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27327)
 
 **По теме:** [DevDocs: sqlite3_update_hook](https://devdocs.io/sqlite/c3ref/update_hook) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_update_hook](https://www.sqlite.org/c3ref/update_hook.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -11987,7 +11987,7 @@ See also the `sqlite3_commit_hook()`, `sqlite3_rollback_hook()`, and `sqlite3_pr
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `z` | `sqlite3_filename` | Управляемый SQLite объект имени файла с именами базы, журналов и параметрами запроса URI. † |
-| `zParam` | `const_char_ptr` | Имя параметра запроса URI для поиска в объекте имени файла. † |
+| `zParam` | `const: @char` | Имя параметра запроса URI для поиска в объекте имени файла. † |
 | `bDefault` | `int` | Резервное значение при отсутствии параметра URI либо невозможности требуемой интерпретации. † |
 
 **Тип результата LMX:** `int`.
@@ -11998,7 +11998,7 @@ SQLITE_API int sqlite3_uri_boolean ( sqlite3_filename z , const char * zParam , 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_uri_boolean`](../db.lm2#L28473):**
+**Форма вызова [`sqlite3_uri_boolean`](../db.lm2#L28200):**
 
 ```lm2
 db\sql\sqlite3\uri_boolean(input_z input_zParam input_bDefault)
@@ -12006,7 +12006,7 @@ db\sql\sqlite3\uri_boolean(input_z input_zParam input_bDefault)
 
 **Реализация C:** [sqlite3.c:193320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193320)
 
-Источник: [sqlite3.h:4109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4109)
+Источник: [sqlite3.h:4109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4109) · [Адаптер LMX: db.lm2:28190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28190)
 
 **По теме:** [DevDocs: sqlite3_uri_boolean](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_uri_boolean](https://www.sqlite.org/c3ref/uri_boolean.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12019,7 +12019,7 @@ db\sql\sqlite3\uri_boolean(input_z input_zParam input_bDefault)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `sqlite3_filename` | Управляемый SQLite объект имени файла с именами базы, журналов и параметрами запроса URI. † |
-| `arg2` | `const_char_ptr` | Имя параметра запроса URI для поиска в объекте имени файла. † |
+| `arg2` | `const: @char` | Имя параметра запроса URI для поиска в объекте имени файла. † |
 | `arg3` | `sqlite3_int64` | Резервное значение при отсутствии параметра URI либо невозможности требуемой интерпретации. † |
 
 **Тип результата LMX:** `sqlite3_int64`.
@@ -12030,7 +12030,7 @@ SQLITE_API sqlite3_int64 sqlite3_uri_int64 ( sqlite3_filename , const char * , s
 
 **Нативный результат:** `sqlite3_int64`.
 
-**Форма вызова [`sqlite3_uri_int64`](../db.lm2#L28487):**
+**Форма вызова [`sqlite3_uri_int64`](../db.lm2#L28216):**
 
 ```lm2
 db\sql\sqlite3\uri_int64(input_arg1 input_arg2 input_arg3)
@@ -12038,7 +12038,7 @@ db\sql\sqlite3\uri_int64(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [sqlite3.c:193329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193329)
 
-Источник: [sqlite3.h:4110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4110)
+Источник: [sqlite3.h:4110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4110) · [Адаптер LMX: db.lm2:28205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28205)
 
 **По теме:** [DevDocs: sqlite3_uri_int64](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_uri_int64](https://www.sqlite.org/c3ref/uri_boolean.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12053,7 +12053,7 @@ db\sql\sqlite3\uri_int64(input_arg1 input_arg2 input_arg3)
 | `z` | `sqlite3_filename` | Управляемый SQLite объект имени файла с именами базы, журналов и параметрами запроса URI. † |
 | `N` | `int` | Порядковый номер с нуля ключа запроса URI для получения. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 SQLITE_API const char * sqlite3_uri_key ( sqlite3_filename z , int N )
@@ -12061,7 +12061,7 @@ SQLITE_API const char * sqlite3_uri_key ( sqlite3_filename z , int N )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`sqlite3_uri_key`](../db.lm2#L28499):**
+**Форма вызова [`sqlite3_uri_key`](../db.lm2#L28229):**
 
 ```lm2
 db\sql\sqlite3\uri_key(input_z input_N)
@@ -12069,7 +12069,7 @@ db\sql\sqlite3\uri_key(input_z input_N)
 
 **Реализация C:** [sqlite3.c:193306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193306)
 
-Источник: [sqlite3.h:4111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4111)
+Источник: [sqlite3.h:4111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4111) · [Адаптер LMX: db.lm2:28221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28221)
 
 **По теме:** [DevDocs: sqlite3_uri_key](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_uri_key](https://www.sqlite.org/c3ref/uri_boolean.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12084,9 +12084,9 @@ db\sql\sqlite3\uri_key(input_z input_N)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `z` | `sqlite3_filename` | Управляемый SQLite объект имени файла с именами базы, журналов и параметрами запроса URI. † |
-| `zParam` | `const_char_ptr` | Имя параметра запроса URI для поиска в объекте имени файла. † |
+| `zParam` | `const: @char` | Имя параметра запроса URI для поиска в объекте имени файла. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 SQLITE_API const char * sqlite3_uri_parameter ( sqlite3_filename z , const char * zParam )
@@ -12094,7 +12094,7 @@ SQLITE_API const char * sqlite3_uri_parameter ( sqlite3_filename z , const char 
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`sqlite3_uri_parameter`](../db.lm2#L28459):**
+**Форма вызова [`sqlite3_uri_parameter`](../db.lm2#L28185):**
 
 ```lm2
 db\sql\sqlite3\uri_parameter(input_z input_zParam)
@@ -12133,7 +12133,7 @@ See the URI filename documentation for additional information.
 
 **Реализация C:** [sqlite3.c:193297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193297)
 
-Источник: [sqlite3.h:4043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4043) · [sqlite3.h:4108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4108)
+Источник: [sqlite3.h:4043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4043) · [Адаптер LMX: db.lm2:28173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28173) · [sqlite3.h:4108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4108) · [Адаптер LMX: db.lm2:28173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28173)
 
 **По теме:** [DevDocs: sqlite3_uri_parameter](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_uri_parameter](https://www.sqlite.org/c3ref/uri_boolean.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12157,7 +12157,7 @@ SQLITE_API void * sqlite3_user_data ( sqlite3_context * )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`sqlite3_user_data`](../db.lm2#L29124):**
+**Форма вызова [`sqlite3_user_data`](../db.lm2#L28860):**
 
 ```lm2
 db\sql\sqlite3\user_data(input_arg1)
@@ -12179,7 +12179,7 @@ Extract the user data from a sqlite3_context structure and return a
 
 **Реализация C:** [sqlite3.c:94278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94278)
 
-Источник: [sqlite3.c:94274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94274) · [sqlite3.h:6305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6305) · [sqlite3.h:6318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6318) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Источник: [sqlite3.c:94274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94274) · [sqlite3.h:6305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6305) · [Адаптер LMX: db.lm2:28850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28850) · [sqlite3.h:6318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6318) · [Адаптер LMX: db.lm2:28850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28850) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:28850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28850)
 
 **По теме:** [DevDocs: sqlite3_user_data](https://devdocs.io/sqlite/c3ref/user_data) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_user_data](https://www.sqlite.org/c3ref/user_data.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12195,7 +12195,7 @@ Extract the user data from a sqlite3_context structure and return a
 |---|---|---|
 | `arg1` | `@sqlite3_value` | Значение SQLite с динамическим типом: целое, число с плавающей точкой, текст, BLOB либо SQL NULL. |
 
-**Тип результата LMX:** `const_void_ptr`.
+**Тип результата LMX:** `const: @`.
 
 ```c
 SQLITE_API const void * sqlite3_value_blob ( sqlite3_value * )
@@ -12203,7 +12203,7 @@ SQLITE_API const void * sqlite3_value_blob ( sqlite3_value * )
 
 **Нативный результат:** `const void *`.
 
-**Форма вызова [`sqlite3_value_blob`](../db.lm2#L29578):**
+**Форма вызова [`sqlite3_value_blob`](../db.lm2#L29316):**
 
 ```lm2
 db\sql\sqlite3\value_blob(input_arg1)
@@ -12256,7 +12256,7 @@ In that case, the only way to distinguish an out-of-memory condition from a true
 
 **Реализация C:** [sqlite3.c:93432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93432)
 
-Источник: [sqlite3.c:93428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93428) · [sqlite3.h:6061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6061) · [sqlite3.h:6185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6185) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.c:93428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93428) · [sqlite3.h:6061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6061) · [Адаптер LMX: db.lm2:29306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29306) · [sqlite3.h:6185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6185) · [Адаптер LMX: db.lm2:29306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29306) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:29306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29306)
 
 **По теме:** [DevDocs: sqlite3_value_blob](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_blob](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12278,7 +12278,7 @@ SQLITE_API int sqlite3_value_bytes ( sqlite3_value * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_value_bytes`](../db.lm2#L29616):**
+**Форма вызова [`sqlite3_value_bytes`](../db.lm2#L29354):**
 
 ```lm2
 db\sql\sqlite3\value_bytes(input_arg1)
@@ -12298,7 +12298,7 @@ int: atLeast16 measured >= 16
 
 **Реализация C:** [sqlite3.c:93445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93445)
 
-Источник: [sqlite3.h:6194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6194) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.h:6194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6194) · [Адаптер LMX: db.lm2:29348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29348) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:29348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29348)
 
 **По теме:** [DevDocs: sqlite3_value_bytes](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_bytes](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12320,7 +12320,7 @@ SQLITE_API int sqlite3_value_bytes16 ( sqlite3_value * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_value_bytes16`](../db.lm2#L29622):**
+**Форма вызова [`sqlite3_value_bytes16`](../db.lm2#L29360):**
 
 ```lm2
 db\sql\sqlite3\value_bytes16(input_arg1)
@@ -12328,7 +12328,7 @@ db\sql\sqlite3\value_bytes16(input_arg1)
 
 **Реализация C:** [sqlite3.c:93448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93448)
 
-Источник: [sqlite3.h:6195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6195) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.h:6195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6195) · [Адаптер LMX: db.lm2:29348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29348) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:29348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29348)
 
 **По теме:** [DevDocs: sqlite3_value_bytes16](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_bytes16](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12350,7 +12350,7 @@ SQLITE_API double sqlite3_value_double ( sqlite3_value * )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`sqlite3_value_double`](../db.lm2#L29606):**
+**Форма вызова [`sqlite3_value_double`](../db.lm2#L29344):**
 
 ```lm2
 db\sql\sqlite3\value_double(input_arg1)
@@ -12358,7 +12358,7 @@ db\sql\sqlite3\value_double(input_arg1)
 
 **Реализация C:** [sqlite3.c:93451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93451)
 
-Источник: [sqlite3.h:6186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6186) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.h:6186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6186) · [Адаптер LMX: db.lm2:29338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29338) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:29338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29338)
 
 **По теме:** [DevDocs: sqlite3_value_double](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_double](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12372,7 +12372,7 @@ db\sql\sqlite3\value_double(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@const_sqlite3_value` | Значение SQLite с динамическим типом: целое, число с плавающей точкой, текст, BLOB либо SQL NULL. |
+| `arg1` | `const: @sqlite3_value` | Значение SQLite с динамическим типом: целое, число с плавающей точкой, текст, BLOB либо SQL NULL. |
 
 **Тип результата LMX:** `@sqlite3_value`.
 
@@ -12382,7 +12382,7 @@ SQLITE_API sqlite3_value * sqlite3_value_dup ( const sqlite3_value * )
 
 **Нативный результат:** `sqlite3_value *`.
 
-**Форма вызова [`sqlite3_value_dup`](../db.lm2#L28735):**
+**Форма вызова [`sqlite3_value_dup`](../db.lm2#L28471):**
 
 ```lm2
 db\sql\sqlite3\value_dup(input_arg1)
@@ -12403,7 +12403,7 @@ Make a copy of an sqlite3_value object
 
 **Реализация C:** [sqlite3.c:93595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93595)
 
-Источник: [sqlite3.c:93593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93593) · [sqlite3.h:6242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6242) · [sqlite3.h:6257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6257) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.c:93593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93593) · [sqlite3.h:6242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6242) · [Адаптер LMX: db.lm2:28461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28461) · [sqlite3.h:6257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6257) · [Адаптер LMX: db.lm2:28461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28461) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:28461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28461)
 
 **По теме:** [DevDocs: sqlite3_value_dup](https://devdocs.io/sqlite/c3ref/value_dup) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_dup](https://www.sqlite.org/c3ref/value_dup.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12427,7 +12427,7 @@ SQLITE_API int sqlite3_value_encoding ( sqlite3_value * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_value_encoding`](../db.lm2#L29632):**
+**Форма вызова [`sqlite3_value_encoding`](../db.lm2#L29370):**
 
 ```lm2
 db\sql\sqlite3\value_encoding(input_arg1)
@@ -12446,7 +12446,7 @@ This routine is intended for used by applications that test and validate the SQL
 
 **Реализация C:** [sqlite3.c:93579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93579)
 
-Источник: [sqlite3.h:6201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6201) · [sqlite3.h:6222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6222) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.h:6201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6201) · [Адаптер LMX: db.lm2:29348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29348) · [sqlite3.h:6222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6222) · [Адаптер LMX: db.lm2:29348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29348) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:29348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29348)
 
 **По теме:** [DevDocs: sqlite3_value_encoding](https://devdocs.io/sqlite/c3ref/value_encoding) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_encoding](https://www.sqlite.org/c3ref/value_encoding.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12468,7 +12468,7 @@ SQLITE_API void sqlite3_value_free ( sqlite3_value * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3_value_free`](../db.lm2#L29703):**
+**Форма вызова [`sqlite3_value_free`](../db.lm2#L29441):**
 
 ```lm2
 db\sql\sqlite3\value_free(input_arg1)
@@ -12476,7 +12476,7 @@ db\sql\sqlite3\value_free(input_arg1)
 
 **Реализация C:** [sqlite3.c:93621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93621)
 
-Источник: [sqlite3.c:93618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93618) · [sqlite3.h:6258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6258) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.c:93618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93618) · [sqlite3.h:6258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6258) · [Адаптер LMX: db.lm2:29435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29435) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:29435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29435)
 
 **По теме:** [DevDocs: sqlite3_value_free](https://devdocs.io/sqlite/c3ref/value_dup) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_free](https://www.sqlite.org/c3ref/value_dup.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12500,7 +12500,7 @@ SQLITE_API int sqlite3_value_frombind ( sqlite3_value * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_value_frombind`](../db.lm2#L29639):**
+**Форма вызова [`sqlite3_value_frombind`](../db.lm2#L29377):**
 
 ```lm2
 db\sql\sqlite3\value_frombind(input_arg1)
@@ -12508,7 +12508,7 @@ db\sql\sqlite3\value_frombind(input_arg1)
 
 **Реализация C:** [sqlite3.c:93589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93589)
 
-Источник: [sqlite3.c:93588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93588) · [sqlite3.h:6199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6199) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.c:93588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93588) · [sqlite3.h:6199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6199) · [Адаптер LMX: db.lm2:29348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29348) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:29348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29348)
 
 **По теме:** [DevDocs: sqlite3_value_frombind](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_frombind](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12530,7 +12530,7 @@ SQLITE_API int sqlite3_value_int ( sqlite3_value * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_value_int`](../db.lm2#L29645):**
+**Форма вызова [`sqlite3_value_int`](../db.lm2#L29383):**
 
 ```lm2
 db\sql\sqlite3\value_int(input_arg1)
@@ -12538,7 +12538,7 @@ db\sql\sqlite3\value_int(input_arg1)
 
 **Реализация C:** [sqlite3.c:93454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93454)
 
-Источник: [sqlite3.h:6187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6187) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.h:6187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6187) · [Адаптер LMX: db.lm2:29348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29348) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:29348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29348)
 
 **По теме:** [DevDocs: sqlite3_value_int](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_int](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12560,7 +12560,7 @@ SQLITE_API sqlite3_int64 sqlite3_value_int64 ( sqlite3_value * )
 
 **Нативный результат:** `sqlite3_int64`.
 
-**Форма вызова [`sqlite3_value_int64`](../db.lm2#L29679):**
+**Форма вызова [`sqlite3_value_int64`](../db.lm2#L29417):**
 
 ```lm2
 db\sql\sqlite3\value_int64(input_arg1)
@@ -12568,7 +12568,7 @@ db\sql\sqlite3\value_int64(input_arg1)
 
 **Реализация C:** [sqlite3.c:93457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93457)
 
-Источник: [sqlite3.h:6188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6188) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.h:6188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6188) · [Адаптер LMX: db.lm2:29411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29411) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:29411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29411)
 
 **По теме:** [DevDocs: sqlite3_value_int64](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_int64](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12592,7 +12592,7 @@ SQLITE_API int sqlite3_value_nochange ( sqlite3_value * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_value_nochange`](../db.lm2#L29652):**
+**Форма вызова [`sqlite3_value_nochange`](../db.lm2#L29390):**
 
 ```lm2
 db\sql\sqlite3\value_nochange(input_arg1)
@@ -12600,7 +12600,7 @@ db\sql\sqlite3\value_nochange(input_arg1)
 
 **Реализация C:** [sqlite3.c:93584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93584)
 
-Источник: [sqlite3.c:93583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93583) · [sqlite3.h:6198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6198) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.c:93583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93583) · [sqlite3.h:6198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6198) · [Адаптер LMX: db.lm2:29348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29348) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:29348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29348)
 
 **По теме:** [DevDocs: sqlite3_value_nochange](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_nochange](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12624,7 +12624,7 @@ SQLITE_API int sqlite3_value_numeric_type ( sqlite3_value * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_value_numeric_type`](../db.lm2#L29661):**
+**Форма вызова [`sqlite3_value_numeric_type`](../db.lm2#L29399):**
 
 ```lm2
 db\sql\sqlite3\value_numeric_type(input_arg1)
@@ -12632,7 +12632,7 @@ db\sql\sqlite3\value_numeric_type(input_arg1)
 
 **Реализация C:** [sqlite3.c:96712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-96712)
 
-Источник: [sqlite3.c:96706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L96706) · [sqlite3.h:6197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6197) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.c:96706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-96706) · [sqlite3.h:6197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6197) · [Адаптер LMX: db.lm2:29348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29348) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:29348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29348)
 
 **По теме:** [DevDocs: sqlite3_value_numeric_type](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_numeric_type](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12645,7 +12645,7 @@ db\sql\sqlite3\value_numeric_type(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `@sqlite3_value` | Значение SQLite с динамическим типом: целое, число с плавающей точкой, текст, BLOB либо SQL NULL. |
-| `arg2` | `const_char_ptr` | Строковое имя типа для маркировки или проверки значения указателя приложения. † |
+| `arg2` | `const: @char` | Строковое имя типа для маркировки или проверки значения указателя приложения. † |
 
 **Тип результата LMX:** `@`.
 
@@ -12655,7 +12655,7 @@ SQLITE_API void * sqlite3_value_pointer ( sqlite3_value * , const char * )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`sqlite3_value_pointer`](../db.lm2#L28402):**
+**Форма вызова [`sqlite3_value_pointer`](../db.lm2#L28127):**
 
 ```lm2
 db\sql\sqlite3\value_pointer(input_arg1 input_arg2)
@@ -12663,7 +12663,7 @@ db\sql\sqlite3\value_pointer(input_arg1 input_arg2)
 
 **Реализация C:** [sqlite3.c:93464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93464)
 
-Источник: [sqlite3.h:6189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6189) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854) · [sqlite3.c:93464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93464)
+Источник: [sqlite3.h:6189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6189) · [Адаптер LMX: db.lm2:28119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28119) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:28119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28119) · [sqlite3.c:93464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93464)
 
 **По теме:** [DevDocs: sqlite3_value_pointer](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_pointer](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12687,7 +12687,7 @@ SQLITE_API unsigned int sqlite3_value_subtype ( sqlite3_value * )
 
 **Нативный результат:** `unsigned int`.
 
-**Форма вызова [`sqlite3_value_subtype`](../db.lm2#L29693):**
+**Форма вызова [`sqlite3_value_subtype`](../db.lm2#L29431):**
 
 ```lm2
 db\sql\sqlite3\value_subtype(input_arg1)
@@ -12706,7 +12706,7 @@ Every application-defined SQL function that invokes this interface should includ
 
 **Реализация C:** [sqlite3.c:93460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93460)
 
-Источник: [sqlite3.h:6224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6224) · [sqlite3.h:6240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6240) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.h:6224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6224) · [Адаптер LMX: db.lm2:29421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29421) · [sqlite3.h:6240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6240) · [Адаптер LMX: db.lm2:29421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29421) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:29421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29421)
 
 **По теме:** [DevDocs: sqlite3_value_subtype](https://devdocs.io/sqlite/c3ref/value_subtype) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_subtype](https://www.sqlite.org/c3ref/value_subtype.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12720,7 +12720,7 @@ Every application-defined SQL function that invokes this interface should includ
 |---|---|---|
 | `arg1` | `@sqlite3_value` | Значение SQLite с динамическим типом: целое, число с плавающей точкой, текст, BLOB либо SQL NULL. |
 
-**Тип результата LMX:** `const_uchar_ptr`.
+**Тип результата LMX:** `const: @uchar`.
 
 ```c
 SQLITE_API const unsigned char * sqlite3_value_text ( sqlite3_value * )
@@ -12728,7 +12728,7 @@ SQLITE_API const unsigned char * sqlite3_value_text ( sqlite3_value * )
 
 **Нативный результат:** `const unsigned char *`.
 
-**Форма вызова [`sqlite3_value_text`](../db.lm2#L29564):**
+**Форма вызова [`sqlite3_value_text`](../db.lm2#L29302):**
 
 ```lm2
 db\sql\sqlite3\value_text(input_arg1)
@@ -12736,7 +12736,7 @@ db\sql\sqlite3\value_text(input_arg1)
 
 **Реализация C:** [sqlite3.c:93477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93477)
 
-Источник: [sqlite3.h:6190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6190) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.h:6190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6190) · [Адаптер LMX: db.lm2:29296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29296) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:29296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29296)
 
 **По теме:** [DevDocs: sqlite3_value_text](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_text](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12750,7 +12750,7 @@ db\sql\sqlite3\value_text(input_arg1)
 |---|---|---|
 | `arg1` | `@sqlite3_value` | Значение SQLite с динамическим типом: целое, число с плавающей точкой, текст, BLOB либо SQL NULL. |
 
-**Тип результата LMX:** `const_void_ptr`.
+**Тип результата LMX:** `const: @`.
 
 ```c
 SQLITE_API const void * sqlite3_value_text16 ( sqlite3_value * )
@@ -12758,7 +12758,7 @@ SQLITE_API const void * sqlite3_value_text16 ( sqlite3_value * )
 
 **Нативный результат:** `const void *`.
 
-**Форма вызова [`sqlite3_value_text16`](../db.lm2#L29584):**
+**Форма вызова [`sqlite3_value_text16`](../db.lm2#L29322):**
 
 ```lm2
 db\sql\sqlite3\value_text16(input_arg1)
@@ -12766,7 +12766,7 @@ db\sql\sqlite3\value_text16(input_arg1)
 
 **Реализация C:** [sqlite3.c:93481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93481)
 
-Источник: [sqlite3.h:6191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6191) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.h:6191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6191) · [Адаптер LMX: db.lm2:29306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29306) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:29306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29306)
 
 **По теме:** [DevDocs: sqlite3_value_text16](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_text16](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12780,7 +12780,7 @@ db\sql\sqlite3\value_text16(input_arg1)
 |---|---|---|
 | `arg1` | `@sqlite3_value` | Значение SQLite с динамическим типом: целое, число с плавающей точкой, текст, BLOB либо SQL NULL. |
 
-**Тип результата LMX:** `const_void_ptr`.
+**Тип результата LMX:** `const: @`.
 
 ```c
 SQLITE_API const void * sqlite3_value_text16be ( sqlite3_value * )
@@ -12788,7 +12788,7 @@ SQLITE_API const void * sqlite3_value_text16be ( sqlite3_value * )
 
 **Нативный результат:** `const void *`.
 
-**Форма вызова [`sqlite3_value_text16be`](../db.lm2#L29590):**
+**Форма вызова [`sqlite3_value_text16be`](../db.lm2#L29328):**
 
 ```lm2
 db\sql\sqlite3\value_text16be(input_arg1)
@@ -12796,7 +12796,7 @@ db\sql\sqlite3\value_text16be(input_arg1)
 
 **Реализация C:** [sqlite3.c:93484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93484)
 
-Источник: [sqlite3.h:6193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6193) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.h:6193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6193) · [Адаптер LMX: db.lm2:29306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29306) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:29306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29306)
 
 **По теме:** [DevDocs: sqlite3_value_text16be](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_text16be](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12810,7 +12810,7 @@ db\sql\sqlite3\value_text16be(input_arg1)
 |---|---|---|
 | `arg1` | `@sqlite3_value` | Значение SQLite с динамическим типом: целое, число с плавающей точкой, текст, BLOB либо SQL NULL. |
 
-**Тип результата LMX:** `const_void_ptr`.
+**Тип результата LMX:** `const: @`.
 
 ```c
 SQLITE_API const void * sqlite3_value_text16le ( sqlite3_value * )
@@ -12818,7 +12818,7 @@ SQLITE_API const void * sqlite3_value_text16le ( sqlite3_value * )
 
 **Нативный результат:** `const void *`.
 
-**Форма вызова [`sqlite3_value_text16le`](../db.lm2#L29596):**
+**Форма вызова [`sqlite3_value_text16le`](../db.lm2#L29334):**
 
 ```lm2
 db\sql\sqlite3\value_text16le(input_arg1)
@@ -12826,7 +12826,7 @@ db\sql\sqlite3\value_text16le(input_arg1)
 
 **Реализация C:** [sqlite3.c:93487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93487)
 
-Источник: [sqlite3.h:6192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6192) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.h:6192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6192) · [Адаптер LMX: db.lm2:29306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29306) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:29306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29306)
 
 **По теме:** [DevDocs: sqlite3_value_text16le](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_text16le](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12850,7 +12850,7 @@ SQLITE_API int sqlite3_value_type ( sqlite3_value * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_value_type`](../db.lm2#L29669):**
+**Форма вызова [`sqlite3_value_type`](../db.lm2#L29407):**
 
 ```lm2
 db\sql\sqlite3\value_type(input_arg1)
@@ -12858,7 +12858,7 @@ db\sql\sqlite3\value_type(input_arg1)
 
 **Реализация C:** [sqlite3.c:93495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93495)
 
-Источник: [sqlite3.c:93491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L93491) · [sqlite3.h:6196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6196) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.c:93491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93491) · [sqlite3.h:6196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6196) · [Адаптер LMX: db.lm2:29348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29348) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:29348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29348)
 
 **По теме:** [DevDocs: sqlite3_value_type](https://devdocs.io/sqlite/c3ref/value_blob) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_value_type](https://www.sqlite.org/c3ref/value_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12872,7 +12872,7 @@ object виртуальной файловой системы
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zVfsName` | `const_char_ptr` | Имя реализации виртуальной файловой системы SQLite для поиска. † |
+| `zVfsName` | `const: @char` | Имя реализации виртуальной файловой системы SQLite для поиска. † |
 
 **Тип результата LMX:** `@sqlite3_vfs`.
 
@@ -12882,7 +12882,7 @@ SQLITE_API sqlite3_vfs * sqlite3_vfs_find ( const char * zVfsName )
 
 **Нативный результат:** `sqlite3_vfs *`.
 
-**Форма вызова [`sqlite3_vfs_find`](../db.lm2#L24789):**
+**Форма вызова [`sqlite3_vfs_find`](../db.lm2#L24446):**
 
 ```lm2
 db\sql\sqlite3\vfs_find(input_zVfsName)
@@ -12908,7 +12908,7 @@ Locate a VFS by name.  If no name is given, simply return the
 
 **Реализация C:** [sqlite3.c:28027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28027)
 
-Источник: [sqlite3.c:28023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L28023) · [sqlite3.h:8365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8365) · [sqlite3.h:8394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8394)
+Источник: [sqlite3.c:28023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28023) · [sqlite3.h:8365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8365) · [Адаптер LMX: db.lm2:24437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24437) · [sqlite3.h:8394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8394) · [Адаптер LMX: db.lm2:24437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24437)
 
 **По теме:** [DevDocs: sqlite3_vfs_find](https://devdocs.io/sqlite/c3ref/vfs_find) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vfs_find](https://www.sqlite.org/c3ref/vfs_find.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12933,7 +12933,7 @@ SQLITE_API int sqlite3_vfs_register ( sqlite3_vfs * , int makeDflt )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vfs_register`](../db.lm2#L28443):**
+**Форма вызова [`sqlite3_vfs_register`](../db.lm2#L28168):**
 
 ```lm2
 db\sql\sqlite3\vfs_register(input_arg1 input_makeDflt)
@@ -12941,7 +12941,7 @@ db\sql\sqlite3\vfs_register(input_arg1 input_makeDflt)
 
 **Реализация C:** [sqlite3.c:28073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28073)
 
-Источник: [sqlite3.c:28068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L28068) · [sqlite3.h:8395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8395) · [sqlite3.c:28073](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L28073)
+Источник: [sqlite3.c:28068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28068) · [sqlite3.h:8395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8395) · [Адаптер LMX: db.lm2:28159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28159) · [sqlite3.c:28073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28073)
 
 **По теме:** [DevDocs: sqlite3_vfs_register](https://devdocs.io/sqlite/c3ref/vfs_find) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vfs_register](https://www.sqlite.org/c3ref/vfs_find.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12965,7 +12965,7 @@ SQLITE_API int sqlite3_vfs_unregister ( sqlite3_vfs * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vfs_unregister`](../db.lm2#L29714):**
+**Форма вызова [`sqlite3_vfs_unregister`](../db.lm2#L29452):**
 
 ```lm2
 db\sql\sqlite3\vfs_unregister(input_arg1)
@@ -12985,7 +12985,7 @@ int: matches observed = expected
 
 **Реализация C:** [sqlite3.c:28101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28101)
 
-Источник: [sqlite3.c:28098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L28098) · [sqlite3.h:8396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L8396) · [sqlite3.c:28101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L28101)
+Источник: [sqlite3.c:28098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28098) · [sqlite3.h:8396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-8396) · [Адаптер LMX: db.lm2:29446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29446) · [sqlite3.c:28101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-28101)
 
 **По теме:** [DevDocs: sqlite3_vfs_unregister](https://devdocs.io/sqlite/c3ref/vfs_find) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vfs_unregister](https://www.sqlite.org/c3ref/vfs_find.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -12999,7 +12999,7 @@ int: matches observed = expected
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const_char_ptr` | Строка формата для формирования результата SQL или текста. † |
+| `arg1` | `const: @char` | Строка формата для формирования результата SQL или текста. † |
 | `arg2` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
 **Тип результата LMX:** `@char`.
@@ -13010,7 +13010,7 @@ SQLITE_API char * sqlite3_vmprintf ( const char * , va_list )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`sqlite3_vmprintf`](../db.lm2#L25031):**
+**Форма вызова [`sqlite3_vmprintf`](../db.lm2#L24668):**
 
 ```lm2
 db\sql\sqlite3\vmprintf(input_arg1 input_arg2)
@@ -13018,7 +13018,7 @@ db\sql\sqlite3\vmprintf(input_arg1 input_arg2)
 
 **Реализация C:** [sqlite3.c:34230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34230)
 
-Источник: [sqlite3.c:34226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34226) · [sqlite3.h:3255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3255) · [sqlite3.c:34230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34230)
+Источник: [sqlite3.c:34226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34226) · [sqlite3.h:3255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3255) · [Адаптер LMX: db.lm2:24660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24660) · [sqlite3.c:34230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34230)
 
 **По теме:** [DevDocs: sqlite3_vmprintf](https://devdocs.io/sqlite/c3ref/mprintf) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vmprintf](https://www.sqlite.org/c3ref/mprintf.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -13034,7 +13034,7 @@ sqlite3_snprintf() работает как snprintf(), но игнорирует
 |---|---|---|
 | `arg1` | `int` | Вместимость выходного буфера в байтах, включая место завершающего NUL. † |
 | `arg2` | `@char` | Место записи форматированного вывода с завершающим NUL. † |
-| `arg3` | `const_char_ptr` | Строка формата для формирования результата SQL или текста. † |
+| `arg3` | `const: @char` | Строка формата для формирования результата SQL или текста. † |
 | `arg4` | `va_list` | Нативный список аргументов переменной длины, используемый операцией. † |
 
 **Тип результата LMX:** `@char`.
@@ -13045,7 +13045,7 @@ SQLITE_API char * sqlite3_vsnprintf ( int , char * , const char * , va_list )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`sqlite3_vsnprintf`](../db.lm2#L25151):**
+**Форма вызова [`sqlite3_vsnprintf`](../db.lm2#L24788):**
 
 ```lm2
 db\sql\sqlite3\vsnprintf(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -13064,7 +13064,7 @@ sqlite3_vsnprintf() — вариант с переменным числом argu
 
 **Реализация C:** [sqlite3.c:34279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34279)
 
-Источник: [sqlite3.c:34266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34266) · [sqlite3.h:3257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L3257) · [sqlite3.c:34279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L34279)
+Источник: [sqlite3.c:34266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34266) · [sqlite3.h:3257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-3257) · [Адаптер LMX: db.lm2:24773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24773) · [sqlite3.c:34279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34279)
 
 **По теме:** [DevDocs: sqlite3_vsnprintf](https://devdocs.io/sqlite/c3ref/mprintf) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vsnprintf](https://www.sqlite.org/c3ref/mprintf.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -13081,7 +13081,7 @@ sqlite3_vsnprintf() — вариант с переменным числом argu
 | `arg1` | `@sqlite3_index_info` | Сведения планирования запроса виртуальной таблицы: ограничения, порядок и запрошенное использование индекса. † |
 | `arg2` | `int` | Индекс ограничения в массиве планирования запроса виртуальной таблицы. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 SQLITE_API const char * sqlite3_vtab_collation ( sqlite3_index_info * , int )
@@ -13089,7 +13089,7 @@ SQLITE_API const char * sqlite3_vtab_collation ( sqlite3_index_info * , int )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`sqlite3_vtab_collation`](../db.lm2#L26827):**
+**Форма вызова [`sqlite3_vtab_collation`](../db.lm2#L26512):**
 
 ```lm2
 db\sql\sqlite3\vtab_collation(input_arg1 input_arg2)
@@ -13130,7 +13130,7 @@ Return the collating sequence for a constraint passed into xBestIndex.
 
 **Реализация C:** [sqlite3.c:174263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174263)
 
-Источник: [sqlite3.c:174248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174248) · [sqlite3.h:10405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10405) · [sqlite3.h:10438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10438) · [sqlite3.c:174263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174263)
+Источник: [sqlite3.c:174248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174248) · [sqlite3.h:10405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10405) · [Адаптер LMX: db.lm2:26500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26500) · [sqlite3.h:10438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10438) · [Адаптер LMX: db.lm2:26500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26500) · [sqlite3.c:174263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174263)
 
 **По теме:** [DevDocs: sqlite3_vtab_collation](https://devdocs.io/sqlite/c3ref/vtab_collation) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vtab_collation](https://www.sqlite.org/c3ref/vtab_collation.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -13175,7 +13175,7 @@ In the call sqlite3_vtab_config(D,C,...) the D parameter is the database connect
 
 **Реализация C:** [sqlite3.c:163954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-163954)
 
-Источник: [sqlite3.h:10271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10271) · [sqlite3.h:10289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10289) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.h:10271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10271) · [Описание LMX: base_sqlite3.lmx:372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=ru#line-372) · [sqlite3.h:10289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10289) · [Описание LMX: base_sqlite3.lmx:372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=ru#line-372) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Описание LMX: base_sqlite3.lmx:372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_sqlite3.lmx&lang=ru#line-372)
 
 **По теме:** [DevDocs: sqlite3_vtab_config](https://devdocs.io/sqlite/c3ref/vtab_config) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vtab_config](https://www.sqlite.org/c3ref/vtab_config.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -13199,7 +13199,7 @@ SQLITE_API int sqlite3_vtab_distinct ( sqlite3_index_info * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vtab_distinct`](../db.lm2#L29174):**
+**Форма вызова [`sqlite3_vtab_distinct`](../db.lm2#L28911):**
 
 ```lm2
 db\sql\sqlite3\vtab_distinct(input_arg1)
@@ -13237,7 +13237,7 @@ Return true if ORDER BY clause may be handled as DISTINCT.
 
 **Реализация C:** [sqlite3.c:174338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174338)
 
-Источник: [sqlite3.c:174335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174335) · [sqlite3.h:10440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10440) · [sqlite3.h:10533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10533) · [sqlite3.c:174338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174338)
+Источник: [sqlite3.c:174335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174335) · [sqlite3.h:10440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10440) · [Адаптер LMX: db.lm2:28902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28902) · [sqlite3.h:10533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10533) · [Адаптер LMX: db.lm2:28902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28902) · [sqlite3.c:174338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174338)
 
 **По теме:** [DevDocs: sqlite3_vtab_distinct](https://devdocs.io/sqlite/c3ref/vtab_distinct) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vtab_distinct](https://www.sqlite.org/c3ref/vtab_distinct.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -13263,7 +13263,7 @@ SQLITE_API int sqlite3_vtab_in ( sqlite3_index_info * , int iCons , int bHandle 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vtab_in`](../db.lm2#L26845):**
+**Форма вызова [`sqlite3_vtab_in`](../db.lm2#L26531):**
 
 ```lm2
 db\sql\sqlite3\vtab_in(input_arg1 input_iCons input_bHandle)
@@ -13302,7 +13302,7 @@ Return true if constraint iCons is really an IN(...) constraint, or
 
 **Реализация C:** [sqlite3.c:174283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174283)
 
-Источник: [sqlite3.c:174278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174278) · [sqlite3.h:10535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10535) · [sqlite3.h:10606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10606) · [sqlite3.c:174283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174283)
+Источник: [sqlite3.c:174278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174278) · [sqlite3.h:10535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10535) · [Адаптер LMX: db.lm2:26517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26517) · [sqlite3.h:10606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10606) · [Адаптер LMX: db.lm2:26517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26517) · [sqlite3.c:174283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174283)
 
 **По теме:** [DevDocs: sqlite3_vtab_in](https://devdocs.io/sqlite/c3ref/vtab_in) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vtab_in](https://www.sqlite.org/c3ref/vtab_in.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -13327,7 +13327,7 @@ SQLITE_API int sqlite3_vtab_in_first ( sqlite3_value * pVal , sqlite3_value * * 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vtab_in_first`](../db.lm2#L28419):**
+**Форма вызова [`sqlite3_vtab_in_first`](../db.lm2#L28144):**
 
 ```lm2
 db\sql\sqlite3\vtab_in_first(input_pVal input_ppOut)
@@ -13357,7 +13357,7 @@ Set the iterator value pVal to point to the first value in the set.
 
 **Реализация C:** [sqlite3.c:94398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94398)
 
-Источник: [sqlite3.c:94394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94394) · [sqlite3.h:10608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10608) · [sqlite3.h:10653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10653) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.c:94394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94394) · [sqlite3.h:10608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10608) · [Адаптер LMX: db.lm2:28132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28132) · [sqlite3.h:10653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10653) · [Адаптер LMX: db.lm2:28132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28132) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:28132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28132)
 
 **По теме:** [DevDocs: sqlite3_vtab_in_first](https://devdocs.io/sqlite/c3ref/vtab_in_first) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vtab_in_first](https://www.sqlite.org/c3ref/vtab_in_first.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -13382,7 +13382,7 @@ SQLITE_API int sqlite3_vtab_in_next ( sqlite3_value * pVal , sqlite3_value * * p
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vtab_in_next`](../db.lm2#L28429):**
+**Форма вызова [`sqlite3_vtab_in_next`](../db.lm2#L28154):**
 
 ```lm2
 db\sql\sqlite3\vtab_in_next(input_pVal input_ppOut)
@@ -13390,7 +13390,7 @@ db\sql\sqlite3\vtab_in_next(input_pVal input_ppOut)
 
 **Реализация C:** [sqlite3.c:94406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94406)
 
-Источник: [sqlite3.c:94402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94402) · [sqlite3.h:10654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10654) · [sqlite3.h:4854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4854)
+Источник: [sqlite3.c:94402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94402) · [sqlite3.h:10654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10654) · [Адаптер LMX: db.lm2:28132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28132) · [sqlite3.h:4854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4854) · [Адаптер LMX: db.lm2:28132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28132)
 
 **По теме:** [DevDocs: sqlite3_vtab_in_next](https://devdocs.io/sqlite/c3ref/vtab_in_first) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vtab_in_next](https://www.sqlite.org/c3ref/vtab_in_first.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -13414,7 +13414,7 @@ SQLITE_API int sqlite3_vtab_nochange ( sqlite3_context * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vtab_nochange`](../db.lm2#L29110):**
+**Форма вызова [`sqlite3_vtab_nochange`](../db.lm2#L28846):**
 
 ```lm2
 db\sql\sqlite3\vtab_nochange(input_arg1)
@@ -13448,7 +13448,7 @@ If this routine is invoked from within an xColumn method of a virtual
 
 **Реализация C:** [sqlite3.c:94319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94319)
 
-Источник: [sqlite3.c:94305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94305) · [sqlite3.h:10379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10379) · [sqlite3.h:10403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10403) · [sqlite3.h:4898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4898)
+Источник: [sqlite3.c:94305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94305) · [sqlite3.h:10379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10379) · [Адаптер LMX: db.lm2:28827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28827) · [sqlite3.h:10403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10403) · [Адаптер LMX: db.lm2:28827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28827) · [sqlite3.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-4898) · [Адаптер LMX: db.lm2:28827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28827)
 
 **По теме:** [DevDocs: sqlite3_vtab_nochange](https://devdocs.io/sqlite/c3ref/vtab_nochange) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vtab_nochange](https://www.sqlite.org/c3ref/vtab_nochange.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -13472,7 +13472,7 @@ SQLITE_API int sqlite3_vtab_on_conflict ( sqlite3 * )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vtab_on_conflict`](../db.lm2#L28914):**
+**Форма вызова [`sqlite3_vtab_on_conflict`](../db.lm2#L28650):**
 
 ```lm2
 db\sql\sqlite3\vtab_on_conflict(input_arg1)
@@ -13495,7 +13495,7 @@ Return the ON CONFLICT resolution mode in effect for the virtual
 
 **Реализация C:** [sqlite3.c:163936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-163936)
 
-Источник: [sqlite3.c:163929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L163929) · [sqlite3.h:10367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10367) · [sqlite3.h:10377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10377) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:163929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-163929) · [sqlite3.h:10367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10367) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534) · [sqlite3.h:10377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10377) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:28534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28534)
 
 **По теме:** [DevDocs: sqlite3_vtab_on_conflict](https://devdocs.io/sqlite/c3ref/vtab_on_conflict) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vtab_on_conflict](https://www.sqlite.org/c3ref/vtab_on_conflict.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -13521,7 +13521,7 @@ SQLITE_API int sqlite3_vtab_rhs_value ( sqlite3_index_info * , int , sqlite3_val
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vtab_rhs_value`](../db.lm2#L26862):**
+**Форма вызова [`sqlite3_vtab_rhs_value`](../db.lm2#L26548):**
 
 ```lm2
 db\sql\sqlite3\vtab_rhs_value(input_arg1 input_arg2 input_ppVal)
@@ -13550,7 +13550,7 @@ The "_rhs_" in the name of this routine is an abbreviation for "Right-Hand Side"
 
 **Реализация C:** [sqlite3.c:174303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174303)
 
-Источник: [sqlite3.h:10656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10656) · [sqlite3.h:10696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10696) · [sqlite3.c:174304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174304) · [sqlite3.c:174305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174305) · [sqlite3.c:174306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L174306)
+Источник: [sqlite3.h:10656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10656) · [Адаптер LMX: db.lm2:26536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26536) · [sqlite3.h:10696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10696) · [Адаптер LMX: db.lm2:26536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26536) · [sqlite3.c:174304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174304) · [sqlite3.c:174305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174305) · [sqlite3.c:174306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174306)
 
 **По теме:** [DevDocs: sqlite3_vtab_rhs_value](https://devdocs.io/sqlite/c3ref/vtab_rhs_value) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_vtab_rhs_value](https://www.sqlite.org/c3ref/vtab_rhs_value.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -13575,7 +13575,7 @@ SQLITE_API int sqlite3_wal_autocheckpoint ( sqlite3 * db , int N )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_wal_autocheckpoint`](../db.lm2#L26926):**
+**Форма вызова [`sqlite3_wal_autocheckpoint`](../db.lm2#L26613):**
 
 ```lm2
 db\sql\sqlite3\wal_autocheckpoint(input_db input_N)
@@ -13612,7 +13612,7 @@ Configure an sqlite3_wal_hook() callback to automatically checkpoint
 
 **Реализация C:** [sqlite3.c:190882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190882)
 
-Источник: [sqlite3.c:190871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190871) · [sqlite3.h:10097](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10097) · [sqlite3.h:10127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10127) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:190871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190871) · [sqlite3.h:10097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10097) · [Адаптер LMX: db.lm2:26601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26601) · [sqlite3.h:10127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10127) · [Адаптер LMX: db.lm2:26601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26601) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:26601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26601)
 
 **По теме:** [DevDocs: sqlite3_wal_autocheckpoint](https://devdocs.io/sqlite/c3ref/wal_autocheckpoint) · [Википедия: Упреждающая журнализация](https://ru.wikipedia.org/wiki/%D0%A3%D0%BF%D1%80%D0%B5%D0%B6%D0%B4%D0%B0%D1%8E%D1%89%D0%B0%D1%8F_%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_wal_autocheckpoint](https://www.sqlite.org/c3ref/wal_autocheckpoint.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -13627,7 +13627,7 @@ Configure an sqlite3_wal_hook() callback to automatically checkpoint
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zDb` | `const_char_ptr` | Имя подключённой базы SQLite. † |
+| `zDb` | `const: @char` | Имя подключённой базы SQLite. † |
 
 **Тип результата LMX:** `int`.
 
@@ -13637,7 +13637,7 @@ SQLITE_API int sqlite3_wal_checkpoint ( sqlite3 * db , const char * zDb )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_wal_checkpoint`](../db.lm2#L25801):**
+**Форма вызова [`sqlite3_wal_checkpoint`](../db.lm2#L25443):**
 
 ```lm2
 db\sql\sqlite3\wal_checkpoint(input_db input_zDb)
@@ -13662,7 +13662,7 @@ Checkpoint database zDb. If zDb is NULL, or if the buffer zDb points
 
 **Реализация C:** [sqlite3.c:191003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191003)
 
-Источник: [sqlite3.c:190998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190998) · [sqlite3.h:10129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10129) · [sqlite3.h:10149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10149) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:190998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190998) · [sqlite3.h:10129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10129) · [Адаптер LMX: db.lm2:25420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25420) · [sqlite3.h:10149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10149) · [Адаптер LMX: db.lm2:25420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25420) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:25420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25420)
 
 **По теме:** [DevDocs: sqlite3_wal_checkpoint](https://devdocs.io/sqlite/c3ref/wal_checkpoint) · [Википедия: Упреждающая журнализация](https://ru.wikipedia.org/wiki/%D0%A3%D0%BF%D1%80%D0%B5%D0%B6%D0%B4%D0%B0%D1%8E%D1%89%D0%B0%D1%8F_%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_wal_checkpoint](https://www.sqlite.org/c3ref/wal_checkpoint.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -13677,7 +13677,7 @@ Checkpoint database zDb. If zDb is NULL, or if the buffer zDb points
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Handle database |
-| `zDb` | `const_char_ptr` | Имя подключённой database либо NULL. |
+| `zDb` | `const: @char` | Имя подключённой database либо NULL. |
 | `eMode` | `int` | Значение SQLITE_CHECKPOINT_* |
 | `pnLog` | `@int` | [out] Размер WAL log в frames. |
 | `pnCkpt` | `@int` | [out] Общее число frames, обработанных checkpoint. |
@@ -13690,7 +13690,7 @@ SQLITE_API int sqlite3_wal_checkpoint_v2 ( sqlite3 * db , const char * zDb , int
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_wal_checkpoint_v2`](../db.lm2#L26070):**
+**Форма вызова [`sqlite3_wal_checkpoint_v2`](../db.lm2#L25727):**
 
 ```lm2
 db\sql\sqlite3\wal_checkpoint_v2(input_db input_zDb input_eMode input_pnLog input_pnCkpt)
@@ -13745,7 +13745,7 @@ The PRAGMA wal_checkpoint command can be used to invoke this interface from SQL.
 
 **Реализация C:** [sqlite3.c:190933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190933)
 
-Источник: [sqlite3.h:10151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10151) · [sqlite3.h:10248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10248) · [sqlite3.c:10570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10570) · [sqlite3.c:10572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10572) · [sqlite3.c:10574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10574) · [sqlite3.c:10573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10573) · [sqlite3.c:10571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L10571)
+Источник: [sqlite3.h:10151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10151) · [Адаптер LMX: db.lm2:25710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25710) · [sqlite3.h:10248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10248) · [Адаптер LMX: db.lm2:25710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25710) · [sqlite3.c:10570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-10570) · [sqlite3.c:10572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-10572) · [sqlite3.c:10574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-10574) · [sqlite3.c:10573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-10573) · [sqlite3.c:10571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-10571)
 
 **По теме:** [DevDocs: sqlite3_wal_checkpoint_v2](https://devdocs.io/sqlite/c3ref/wal_checkpoint_v2) · [Википедия: Упреждающая журнализация](https://ru.wikipedia.org/wiki/%D0%A3%D0%BF%D1%80%D0%B5%D0%B6%D0%B4%D0%B0%D1%8E%D1%89%D0%B0%D1%8F_%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_wal_checkpoint_v2](https://www.sqlite.org/c3ref/wal_checkpoint_v2.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -13771,7 +13771,7 @@ SQLITE_API void * sqlite3_wal_hook ( sqlite3 * , int ( * ) ( void * , sqlite3 * 
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`sqlite3_wal_hook`](../db.lm2#L27650):**
+**Форма вызова [`sqlite3_wal_hook`](../db.lm2#L27361):**
 
 ```lm2
 db\sql\sqlite3\wal_hook(input_arg1 input_arg2 input_arg3)
@@ -13804,7 +13804,7 @@ Passing a NULL pointer for the callback disables automatic checkpointing entirel
 
 **Реализация C:** [sqlite3.c:190903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190903)
 
-Источник: [sqlite3.h:10043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10043) · [sqlite3.h:10091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L10091) · [sqlite3.c:190904](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190904) · [sqlite3.c:190903](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190903) · [sqlite3.c:190906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L190906)
+Источник: [sqlite3.h:10043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10043) · [Адаптер LMX: db.lm2:27347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27347) · [sqlite3.h:10091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-10091) · [Адаптер LMX: db.lm2:27347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27347) · [sqlite3.c:190904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190904) · [sqlite3.c:190903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190903) · [sqlite3.c:190906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190906)
 
 **По теме:** [DevDocs: sqlite3_wal_hook](https://devdocs.io/sqlite/c3ref/wal_hook) · [Википедия: Упреждающая журнализация](https://ru.wikipedia.org/wiki/%D0%A3%D0%BF%D1%80%D0%B5%D0%B6%D0%B4%D0%B0%D1%8E%D1%89%D0%B0%D1%8F_%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_wal_hook](https://www.sqlite.org/c3ref/wal_hook.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -13829,7 +13829,7 @@ SQLITE_API int sqlite3_win32_set_directory ( unsigned long type , void * zValue 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_win32_set_directory`](../db.lm2#L28591):**
+**Форма вызова [`sqlite3_win32_set_directory`](../db.lm2#L28327):**
 
 ```lm2
 db\sql\sqlite3\win32_set_directory(input_type input_zValue)
@@ -13850,7 +13850,7 @@ The `sqlite3_win32_set_directory8` and `sqlite3_win32_set_directory16` interface
 
 **Реализация C:** [sqlite3.c:50669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-50669)
 
-Источник: [sqlite3.h:6961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6961) · [sqlite3.h:6980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6980) · [sqlite3.c:7302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7302) · [sqlite3.c:7303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L7303)
+Источник: [sqlite3.h:6961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6961) · [Адаптер LMX: db.lm2:28316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28316) · [sqlite3.h:6980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6980) · [Адаптер LMX: db.lm2:28316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28316) · [sqlite3.c:7302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-7302) · [sqlite3.c:7303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-7303)
 
 **По теме:** [DevDocs: sqlite3_win32_set_directory](https://devdocs.io/sqlite/c3ref/win32_set_directory) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_win32_set_directory](https://www.sqlite.org/c3ref/win32_set_directory.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -13863,7 +13863,7 @@ The `sqlite3_win32_set_directory8` and `sqlite3_win32_set_directory16` interface
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `type` | `ulong` | Identifier directory, которая устанавливается или сбрасывается |
-| `zValue` | `const_void_ptr` | Новое значение устанавливаемой или сбрасываемой directory |
+| `zValue` | `const: @` | Новое значение устанавливаемой или сбрасываемой directory |
 
 **Тип результата LMX:** `int`.
 
@@ -13873,7 +13873,7 @@ SQLITE_API int sqlite3_win32_set_directory16 ( unsigned long type , const void *
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_win32_set_directory16`](../db.lm2#L28575):**
+**Форма вызова [`sqlite3_win32_set_directory16`](../db.lm2#L28311):**
 
 ```lm2
 db\sql\sqlite3\win32_set_directory16(input_type input_zValue)
@@ -13881,7 +13881,7 @@ db\sql\sqlite3\win32_set_directory16(input_type input_zValue)
 
 **Реализация C:** [sqlite3.c:50647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-50647)
 
-Источник: [sqlite3.h:6985](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6985) · [sqlite3.c:50648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L50648) · [sqlite3.c:50649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L50649)
+Источник: [sqlite3.h:6985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6985) · [Адаптер LMX: db.lm2:28304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28304) · [sqlite3.c:50648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-50648) · [sqlite3.c:50649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-50649)
 
 **По теме:** [DevDocs: sqlite3_win32_set_directory16](https://devdocs.io/sqlite/c3ref/win32_set_directory) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_win32_set_directory16](https://www.sqlite.org/c3ref/win32_set_directory.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -13894,7 +13894,7 @@ db\sql\sqlite3\win32_set_directory16(input_type input_zValue)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `type` | `ulong` | Identifier directory, которая устанавливается или сбрасывается |
-| `zValue` | `const_char_ptr` | Новое значение устанавливаемой или сбрасываемой directory |
+| `zValue` | `const: @char` | Новое значение устанавливаемой или сбрасываемой directory |
 
 **Тип результата LMX:** `int`.
 
@@ -13904,7 +13904,7 @@ SQLITE_API int sqlite3_win32_set_directory8 ( unsigned long type , const char * 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_win32_set_directory8`](../db.lm2#L28563):**
+**Форма вызова [`sqlite3_win32_set_directory8`](../db.lm2#L28299):**
 
 ```lm2
 db\sql\sqlite3\win32_set_directory8(input_type input_zValue)
@@ -13912,7 +13912,7 @@ db\sql\sqlite3\win32_set_directory8(input_type input_zValue)
 
 **Реализация C:** [sqlite3.c:50603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-50603)
 
-Источник: [sqlite3.h:6984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6984) · [sqlite3.c:50604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L50604) · [sqlite3.c:50605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L50605)
+Источник: [sqlite3.h:6984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-6984) · [Адаптер LMX: db.lm2:28292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28292) · [sqlite3.c:50604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-50604) · [sqlite3.c:50605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-50605)
 
 **По теме:** [DevDocs: sqlite3_win32_set_directory8](https://devdocs.io/sqlite/c3ref/win32_set_directory) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_win32_set_directory8](https://www.sqlite.org/c3ref/win32_set_directory.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -13938,7 +13938,7 @@ SQLITE_API int sqlite3changegroup_add ( sqlite3_changegroup * , int nData , void
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changegroup_add`](../db.lm2#L25499):**
+**Форма вызова [`sqlite3changegroup_add`](../db.lm2#L25139):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changegroup_add(input_arg1 input_nData input_pData)
@@ -13972,7 +13972,7 @@ Add the changeset currently stored in buffer pData, size nData bytes,
 
 **Реализация C:** [sqlite3.c:241868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241868)
 
-Источник: [sqlite3.c:241864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241864) · [sqlite3.h:12553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12553) · [sqlite3.h:12634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12634) · [sqlite3.c:241868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241868)
+Источник: [sqlite3.c:241864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241864) · [sqlite3.h:12553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12553) · [Адаптер LMX: db.lm2:25126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25126) · [sqlite3.h:12634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12634) · [Адаптер LMX: db.lm2:25126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25126) · [sqlite3.c:241868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241868)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -13997,7 +13997,7 @@ SQLITE_API int sqlite3changegroup_add_change ( sqlite3_changegroup * , sqlite3_c
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changegroup_add_change`](../db.lm2#L25551):**
+**Форма вызова [`sqlite3changegroup_add_change`](../db.lm2#L25191):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changegroup_add_change(input_arg1 input_arg2)
@@ -14020,7 +14020,7 @@ Add a single change to a changeset-group.
 
 **Реализация C:** [sqlite3.c:241883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241883)
 
-Источник: [sqlite3.c:241880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241880) · [sqlite3.h:12636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12636) · [sqlite3.h:12653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12653) · [sqlite3.c:241883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241883)
+Источник: [sqlite3.c:241880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241880) · [sqlite3.h:12636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12636) · [Адаптер LMX: db.lm2:25180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25180) · [sqlite3.h:12653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12653) · [Адаптер LMX: db.lm2:25180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25180) · [sqlite3.c:241883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241883)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -14046,7 +14046,7 @@ SQLITE_API int sqlite3changegroup_add_strm ( sqlite3_changegroup * , int ( * xIn
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changegroup_add_strm`](../db.lm2#L25585):**
+**Форма вызова [`sqlite3changegroup_add_strm`](../db.lm2#L25226):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changegroup_add_strm(input_arg1 input_xInput input_pIn)
@@ -14054,7 +14054,7 @@ db\sql\sqlite3\sqlite3changegroup_add_strm(input_arg1 input_xInput input_pIn)
 
 **Реализация C:** [sqlite3.c:241917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241917)
 
-Источник: [sqlite3.c:241914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241914) · [sqlite3.h:13399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13399) · [sqlite3.c:241917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241917)
+Источник: [sqlite3.c:241914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241914) · [sqlite3.h:13399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13399) · [Адаптер LMX: db.lm2:25215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25215) · [sqlite3.c:241917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241917)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -14070,7 +14070,7 @@ db\sql\sqlite3\sqlite3changegroup_add_strm(input_arg1 input_xInput input_pIn)
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Объект объединения наборов изменений SQLite. † |
 | `eOp` | `int` | Код операции изменения SQLite: вставка, обновление или удаление. † |
-| `zTab` | `const_char_ptr` | Имя таблицы, к которой относится запись изменения. † |
+| `zTab` | `const: @char` | Имя таблицы, к которой относится запись изменения. † |
 | `bIndirect` | `int` | Признак маркировки этого изменения как косвенного. † |
 | `pzErr` | `@@char` | Принимает строку диагностики ошибки операции построения изменения. † |
 
@@ -14082,7 +14082,7 @@ SQLITE_API int sqlite3changegroup_change_begin ( sqlite3_changegroup * , int eOp
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changegroup_change_begin`](../db.lm2#L25368):**
+**Форма вызова [`sqlite3changegroup_change_begin`](../db.lm2#L25008):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changegroup_change_begin(input_arg1 input_eOp input_zTab input_bIndirect input_pzErr)
@@ -14115,7 +14115,7 @@ Begin adding a change to a changegroup object.
 
 **Реализация C:** [sqlite3.c:242392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242392)
 
-Источник: [sqlite3.c:242389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242389) · [sqlite3.h:13492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13492) · [sqlite3.h:13536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13536) · [sqlite3.c:242392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242392)
+Источник: [sqlite3.c:242389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242389) · [sqlite3.h:13492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13492) · [Адаптер LMX: db.lm2:24991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24991) · [sqlite3.h:13536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13536) · [Адаптер LMX: db.lm2:24991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24991) · [sqlite3.c:242392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242392)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -14132,7 +14132,7 @@ Begin adding a change to a changegroup object.
 | `arg1` | `@sqlite3_changegroup` | Объект объединения наборов изменений SQLite. † |
 | `arg2` | `int` | Признак принадлежности значения столбца новому образу строки, а не прежнему. † |
 | `arg3` | `int` | Индекс столбца записи изменения, начиная с нуля. † |
-| `pVal` | `const_void_ptr` | Значение столбца для сохранения в выбранном старом или новом образе строки. † |
+| `pVal` | `const: @` | Значение столбца для сохранения в выбранном старом или новом образе строки. † |
 | `nVal` | `int` | Длина переданного текстового или двоичного значения столбца в байтах. † |
 
 **Тип результата LMX:** `int`.
@@ -14143,7 +14143,7 @@ SQLITE_API int sqlite3changegroup_change_blob ( sqlite3_changegroup * , int , in
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changegroup_change_blob`](../db.lm2#L25427):**
+**Форма вызова [`sqlite3changegroup_change_blob`](../db.lm2#L25067):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changegroup_change_blob(input_arg1 input_arg2 input_arg3 input_pVal input_nVal)
@@ -14162,7 +14162,7 @@ Configure the change currently under construction with a blob value.
 
 **Реализация C:** [sqlite3.c:242572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242572)
 
-Источник: [sqlite3.c:242569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242569) · [sqlite3.h:13614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13614) · [sqlite3.h:13622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13622) · [sqlite3.c:242572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242572)
+Источник: [sqlite3.c:242569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242569) · [sqlite3.h:13614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13614) · [Адаптер LMX: db.lm2:25051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25051) · [sqlite3.h:13622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13622) · [Адаптер LMX: db.lm2:25051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25051) · [sqlite3.c:242572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242572)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -14189,7 +14189,7 @@ SQLITE_API int sqlite3changegroup_change_double ( sqlite3_changegroup * , int , 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changegroup_change_double`](../db.lm2#L25446):**
+**Форма вызова [`sqlite3changegroup_change_double`](../db.lm2#L25086):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changegroup_change_double(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -14208,7 +14208,7 @@ Configure the change currently under construction with a real value.
 
 **Реализация C:** [sqlite3.c:242524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242524)
 
-Источник: [sqlite3.c:242521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242521) · [sqlite3.h:13591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13591) · [sqlite3.h:13598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13598) · [sqlite3.c:242524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242524)
+Источник: [sqlite3.c:242521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242521) · [sqlite3.h:13591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13591) · [Адаптер LMX: db.lm2:25072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25072) · [sqlite3.h:13598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13598) · [Адаптер LMX: db.lm2:25072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25072) · [sqlite3.c:242524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242524)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -14234,7 +14234,7 @@ SQLITE_API int sqlite3changegroup_change_finish ( sqlite3_changegroup * , int bD
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changegroup_change_finish`](../db.lm2#L25517):**
+**Форма вызова [`sqlite3changegroup_change_finish`](../db.lm2#L25157):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changegroup_change_finish(input_arg1 input_bDiscard input_pzErr)
@@ -14273,7 +14273,7 @@ Finish any change currently being constructed by the changegroup object.
 
 **Реализация C:** [sqlite3.c:242598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242598)
 
-Источник: [sqlite3.c:242595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242595) · [sqlite3.h:13626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13626) · [sqlite3.h:13675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13675) · [sqlite3.c:242598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242598)
+Источник: [sqlite3.c:242595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242595) · [sqlite3.h:13626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13626) · [Адаптер LMX: db.lm2:25144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25144) · [sqlite3.h:13675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13675) · [Адаптер LMX: db.lm2:25144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25144) · [sqlite3.c:242598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242598)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -14300,7 +14300,7 @@ SQLITE_API int sqlite3changegroup_change_int64 ( sqlite3_changegroup * , int bNe
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changegroup_change_int64`](../db.lm2#L25466):**
+**Форма вызова [`sqlite3changegroup_change_int64`](../db.lm2#L25106):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changegroup_change_int64(input_arg1 input_bNew input_iCol input_iVal)
@@ -14327,7 +14327,7 @@ Configure the change currently under construction with an integer value.
 
 **Реализация C:** [sqlite3.c:242484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242484)
 
-Источник: [sqlite3.c:242481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242481) · [sqlite3.h:13544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13544) · [sqlite3.h:13575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13575) · [sqlite3.c:242484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242484)
+Источник: [sqlite3.c:242481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242481) · [sqlite3.h:13544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13544) · [Адаптер LMX: db.lm2:25091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25091) · [sqlite3.h:13575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13575) · [Адаптер LMX: db.lm2:25091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25091) · [sqlite3.c:242484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242484)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -14353,7 +14353,7 @@ SQLITE_API int sqlite3changegroup_change_null ( sqlite3_changegroup * , int , in
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changegroup_change_null`](../db.lm2#L25385):**
+**Форма вызова [`sqlite3changegroup_change_null`](../db.lm2#L25025):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changegroup_change_null(input_arg1 input_arg2 input_arg3)
@@ -14372,7 +14372,7 @@ Configure the change currently under construction with a null value.
 
 **Реализация C:** [sqlite3.c:242505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242505)
 
-Источник: [sqlite3.c:242502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242502) · [sqlite3.h:13582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13582) · [sqlite3.h:13589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13589) · [sqlite3.c:242505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242505)
+Источник: [sqlite3.c:242502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242502) · [sqlite3.h:13582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13582) · [Адаптер LMX: db.lm2:25013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25013) · [sqlite3.h:13589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13589) · [Адаптер LMX: db.lm2:25013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25013) · [sqlite3.c:242505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242505)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -14389,7 +14389,7 @@ Configure the change currently under construction with a null value.
 | `arg1` | `@sqlite3_changegroup` | Объект объединения наборов изменений SQLite. † |
 | `arg2` | `int` | Признак принадлежности значения столбца новому образу строки, а не прежнему. † |
 | `arg3` | `int` | Индекс столбца записи изменения, начиная с нуля. † |
-| `pVal` | `const_char_ptr` | Значение столбца для сохранения в выбранном старом или новом образе строки. † |
+| `pVal` | `const: @char` | Значение столбца для сохранения в выбранном старом или новом образе строки. † |
 | `nVal` | `int` | Длина переданного текстового или двоичного значения столбца в байтах. † |
 
 **Тип результата LMX:** `int`.
@@ -14400,7 +14400,7 @@ SQLITE_API int sqlite3changegroup_change_text ( sqlite3_changegroup * , int , in
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changegroup_change_text`](../db.lm2#L25406):**
+**Форма вызова [`sqlite3changegroup_change_text`](../db.lm2#L25046):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changegroup_change_text(input_arg1 input_arg2 input_arg3 input_pVal input_nVal)
@@ -14419,7 +14419,7 @@ Configure the change currently under construction with a text value.
 
 **Реализация C:** [sqlite3.c:242545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242545)
 
-Источник: [sqlite3.c:242542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242542) · [sqlite3.h:13600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13600) · [sqlite3.h:13610](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13610) · [sqlite3.c:242545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242545)
+Источник: [sqlite3.c:242542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242542) · [sqlite3.h:13600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13600) · [Адаптер LMX: db.lm2:25030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25030) · [sqlite3.h:13610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13610) · [Адаптер LMX: db.lm2:25030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25030) · [sqlite3.c:242545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242545)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -14445,7 +14445,7 @@ SQLITE_API int sqlite3changegroup_config ( sqlite3_changegroup * , int , void * 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changegroup_config`](../db.lm2#L25482):**
+**Форма вызова [`sqlite3changegroup_config`](../db.lm2#L25122):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changegroup_config(input_arg1 input_arg2 input_pArg)
@@ -14464,7 +14464,7 @@ Configure a changegroup object.
 
 **Реализация C:** [sqlite3.c:241815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241815)
 
-Источник: [sqlite3.c:241812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241812) · [sqlite3.h:13455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13455) · [sqlite3.h:13462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13462) · [sqlite3.c:241815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241815)
+Источник: [sqlite3.c:241812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241812) · [sqlite3.h:13455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13455) · [Адаптер LMX: db.lm2:25111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25111) · [sqlite3.h:13462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13462) · [Адаптер LMX: db.lm2:25111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25111) · [sqlite3.c:241815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241815)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -14486,7 +14486,7 @@ SQLITE_API void sqlite3changegroup_delete ( sqlite3_changegroup * )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3changegroup_delete`](../db.lm2#L29063):**
+**Форма вызова [`sqlite3changegroup_delete`](../db.lm2#L28799):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changegroup_delete(input_arg1)
@@ -14516,7 +14516,7 @@ Delete a changegroup object.
 
 **Реализация C:** [sqlite3.c:241947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241947)
 
-Источник: [sqlite3.c:241944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241944) · [sqlite3.h:12691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12691) · [sqlite3.h:12695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12695) · [sqlite3.c:241947](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241947)
+Источник: [sqlite3.c:241944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241944) · [sqlite3.h:12691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12691) · [Адаптер LMX: db.lm2:28794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28794) · [sqlite3.h:12695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12695) · [Адаптер LMX: db.lm2:28794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28794) · [sqlite3.c:241947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241947)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -14540,7 +14540,7 @@ SQLITE_API int sqlite3changegroup_new ( sqlite3_changegroup * * pp )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changegroup_new`](../db.lm2#L28758):**
+**Форма вызова [`sqlite3changegroup_new`](../db.lm2#L28494):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changegroup_new(input_pp)
@@ -14575,7 +14575,7 @@ Allocate a new, empty, sqlite3_changegroup.
 
 **Реализация C:** [sqlite3.c:241799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241799)
 
-Источник: [sqlite3.c:241796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241796) · [sqlite3.h:12483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12483) · [sqlite3.h:12519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12519)
+Источник: [sqlite3.c:241796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241796) · [sqlite3.h:12483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12483) · [Адаптер LMX: db.lm2:28485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28485) · [sqlite3.h:12519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12519) · [Адаптер LMX: db.lm2:28485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28485)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -14601,7 +14601,7 @@ SQLITE_API int sqlite3changegroup_output ( sqlite3_changegroup * , int * pnData 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changegroup_output`](../db.lm2#L25535):**
+**Форма вызова [`sqlite3changegroup_output`](../db.lm2#L25175):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changegroup_output(input_arg1 input_pnData input_ppData)
@@ -14625,7 +14625,7 @@ Obtain a buffer containing a changeset representing the concatenation
 
 **Реализация C:** [sqlite3.c:241906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241906)
 
-Источник: [sqlite3.c:241902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241902) · [sqlite3.h:12660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12660) · [sqlite3.h:12685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12685) · [sqlite3.c:241906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241906) · [sqlite3.c:13008](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13008) · [sqlite3.c:13009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13009)
+Источник: [sqlite3.c:241902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241902) · [sqlite3.h:12660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12660) · [Адаптер LMX: db.lm2:25162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25162) · [sqlite3.h:12685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12685) · [Адаптер LMX: db.lm2:25162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25162) · [sqlite3.c:241906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241906) · [sqlite3.c:13008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13008) · [sqlite3.c:13009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13009)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -14651,7 +14651,7 @@ SQLITE_API int sqlite3changegroup_output_strm ( sqlite3_changegroup * , int ( * 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changegroup_output_strm`](../db.lm2#L25600):**
+**Форма вызова [`sqlite3changegroup_output_strm`](../db.lm2#L25242):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changegroup_output_strm(input_arg1 input_xOutput input_pOut)
@@ -14659,7 +14659,7 @@ db\sql\sqlite3\sqlite3changegroup_output_strm(input_arg1 input_xOutput input_pOu
 
 **Реализация C:** [sqlite3.c:241936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241936)
 
-Источник: [sqlite3.c:241933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241933) · [sqlite3.h:13403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13403) · [sqlite3.c:241936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241936)
+Источник: [sqlite3.c:241933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241933) · [sqlite3.h:13403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13403) · [Адаптер LMX: db.lm2:25231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25231) · [sqlite3.c:241936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241936)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -14675,7 +14675,7 @@ db\sql\sqlite3\sqlite3changegroup_output_strm(input_arg1 input_xOutput input_pOu
 |---|---|---|
 | `arg1` | `@sqlite3_changegroup` | Объект объединения наборов изменений SQLite. † |
 | `arg2` | `@sqlite3` | Объект соединения SQLite для доступа к открытой базе данных, настройкам соединения и операциям с ним. |
-| `zDb` | `const_char_ptr` | Имя схемы базы, определения таблиц которой используются группой изменений. † |
+| `zDb` | `const: @char` | Имя схемы базы, определения таблиц которой используются группой изменений. † |
 
 **Тип результата LMX:** `int`.
 
@@ -14685,7 +14685,7 @@ SQLITE_API int sqlite3changegroup_schema ( sqlite3_changegroup * , sqlite3 * , c
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changegroup_schema`](../db.lm2#L25570):**
+**Форма вызова [`sqlite3changegroup_schema`](../db.lm2#L25210):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changegroup_schema(input_arg1 input_arg2 input_zDb)
@@ -14712,7 +14712,7 @@ Provide a database schema to the changegroup object.
 
 **Реализация C:** [sqlite3.c:241842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241842)
 
-Источник: [sqlite3.c:241839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241839) · [sqlite3.h:12521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12521) · [sqlite3.h:12551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12551) · [sqlite3.c:241842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241842) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
+Источник: [sqlite3.c:241839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241839) · [sqlite3.h:12521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12521) · [Адаптер LMX: db.lm2:25196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25196) · [sqlite3.h:12551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12551) · [Адаптер LMX: db.lm2:25196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25196) · [sqlite3.c:241842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241842) · [sqlite3.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:25196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25196)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -14741,7 +14741,7 @@ SQLITE_API int sqlite3changeset_apply ( sqlite3 * db , int nChangeset , void * p
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changeset_apply`](../db.lm2#L27072):**
+**Форма вызова [`sqlite3changeset_apply`](../db.lm2#L26766):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changeset_apply(input_db input_nChangeset input_pChangeset input_xFilter input_xConflict input_pCtx)
@@ -14818,7 +14818,7 @@ Note that the sqlite3changeset_apply_v2() API is still experimental and therefor
 
 **Реализация C:** [sqlite3.c:241091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241091)
 
-Источник: [sqlite3.h:12697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12697) · [sqlite3.h:12867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12867) · [sqlite3.c:13189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13189) · [sqlite3.c:13190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13190) · [sqlite3.c:13191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13191) · [sqlite3.c:13201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13201)
+Источник: [sqlite3.h:12697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12697) · [Адаптер LMX: db.lm2:26745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26745) · [sqlite3.h:12867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12867) · [Адаптер LMX: db.lm2:26745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26745) · [sqlite3.c:13189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13189) · [sqlite3.c:13190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13190) · [sqlite3.c:13191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13191) · [sqlite3.c:13201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13201)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -14847,7 +14847,7 @@ SQLITE_API int sqlite3changeset_apply_strm ( sqlite3 * db , int ( * xInput ) ( v
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changeset_apply_strm`](../db.lm2#L27673):**
+**Форма вызова [`sqlite3changeset_apply_strm`](../db.lm2#L27386):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changeset_apply_strm(input_db input_xInput input_pIn input_xFilter input_xConflict input_pCtx)
@@ -14894,7 +14894,7 @@ The sessions module never invokes an xOutput callback with the third parameter s
 
 **Реализация C:** [sqlite3.c:241164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241164)
 
-Источник: [sqlite3.h:13225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13225) · [sqlite3.h:13315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13315) · [sqlite3.c:13637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13637) · [sqlite3.c:13649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13649) · [sqlite3.c:13639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13639) · [sqlite3.c:13638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13638)
+Источник: [sqlite3.h:13225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13225) · [Адаптер LMX: db.lm2:27366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27366) · [sqlite3.h:13315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13315) · [Адаптер LMX: db.lm2:27366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27366) · [sqlite3.c:13637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13637) · [sqlite3.c:13649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13649) · [sqlite3.c:13639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13639) · [sqlite3.c:13638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13638)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -14924,7 +14924,7 @@ SQLITE_API int sqlite3changeset_apply_v2 ( sqlite3 * db , int nChangeset , void 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changeset_apply_v2`](../db.lm2#L27022):**
+**Форма вызова [`sqlite3changeset_apply_v2`](../db.lm2#L26712):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changeset_apply_v2(input_db input_nChangeset input_pChangeset input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
@@ -14932,7 +14932,7 @@ db\sql\sqlite3\sqlite3changeset_apply_v2(input_db input_nChangeset input_pChange
 
 **Реализация C:** [sqlite3.c:241034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241034)
 
-Источник: [sqlite3.h:12882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12882) · [sqlite3.c:13204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13204) · [sqlite3.c:13218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13218) · [sqlite3.c:13205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13205) · [sqlite3.c:13206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13206) · [sqlite3.c:13216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13216) · [sqlite3.c:13217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13217)
+Источник: [sqlite3.h:12882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12882) · [Адаптер LMX: db.lm2:26689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26689) · [sqlite3.c:13204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13204) · [sqlite3.c:13218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13218) · [sqlite3.c:13205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13205) · [sqlite3.c:13206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13206) · [sqlite3.c:13216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13216) · [sqlite3.c:13217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13217)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -14962,7 +14962,7 @@ SQLITE_API int sqlite3changeset_apply_v2_strm ( sqlite3 * db , int ( * xInput ) 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changeset_apply_v2_strm`](../db.lm2#L27699):**
+**Форма вызова [`sqlite3changeset_apply_v2_strm`](../db.lm2#L27414):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changeset_apply_v2_strm(input_db input_xInput input_pIn input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
@@ -14970,7 +14970,7 @@ db\sql\sqlite3\sqlite3changeset_apply_v2_strm(input_db input_xInput input_pIn in
 
 **Реализация C:** [sqlite3.c:241141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241141)
 
-Источник: [sqlite3.h:13330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13330) · [sqlite3.c:13652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13652) · [sqlite3.c:13664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13664) · [sqlite3.c:13654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13654) · [sqlite3.c:13653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13653)
+Источник: [sqlite3.h:13330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13330) · [Адаптер LMX: db.lm2:27391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27391) · [sqlite3.c:13652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13652) · [sqlite3.c:13664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13664) · [sqlite3.c:13654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13654) · [sqlite3.c:13653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13653)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15000,7 +15000,7 @@ SQLITE_API int sqlite3changeset_apply_v3 ( sqlite3 * db , int nChangeset , void 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changeset_apply_v3`](../db.lm2#L27048):**
+**Форма вызова [`sqlite3changeset_apply_v3`](../db.lm2#L26740):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changeset_apply_v3(input_db input_nChangeset input_pChangeset input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
@@ -15008,7 +15008,7 @@ db\sql\sqlite3\sqlite3changeset_apply_v3(input_db input_nChangeset input_pChange
 
 **Реализация C:** [sqlite3.c:241062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241062)
 
-Источник: [sqlite3.h:12899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12899) · [sqlite3.c:13221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13221) · [sqlite3.c:13235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13235) · [sqlite3.c:13222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13222) · [sqlite3.c:13223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13223) · [sqlite3.c:13233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13233) · [sqlite3.c:13234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13234)
+Источник: [sqlite3.h:12899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12899) · [Адаптер LMX: db.lm2:26717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26717) · [sqlite3.c:13221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13221) · [sqlite3.c:13235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13235) · [sqlite3.c:13222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13222) · [sqlite3.c:13223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13223) · [sqlite3.c:13233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13233) · [sqlite3.c:13234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13234)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15038,7 +15038,7 @@ SQLITE_API int sqlite3changeset_apply_v3_strm ( sqlite3 * db , int ( * xInput ) 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changeset_apply_v3_strm`](../db.lm2#L27725):**
+**Форма вызова [`sqlite3changeset_apply_v3_strm`](../db.lm2#L27442):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changeset_apply_v3_strm(input_db input_xInput input_pIn input_xFilter input_xConflict input_pCtx input_ppRebase input_pnRebase input_flags)
@@ -15046,7 +15046,7 @@ db\sql\sqlite3\sqlite3changeset_apply_v3_strm(input_db input_xInput input_pIn in
 
 **Реализация C:** [sqlite3.c:241118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241118)
 
-Источник: [sqlite3.h:13347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13347) · [sqlite3.c:13669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13669) · [sqlite3.c:13681](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13681) · [sqlite3.c:13671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13671) · [sqlite3.c:13670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L13670)
+Источник: [sqlite3.h:13347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13347) · [Адаптер LMX: db.lm2:27419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27419) · [sqlite3.c:13669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13669) · [sqlite3.c:13681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13681) · [sqlite3.c:13671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13671) · [sqlite3.c:13670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-13670)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15075,7 +15075,7 @@ SQLITE_API int sqlite3changeset_concat ( int nA , void * pA , int nB , void * pB
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changeset_concat`](../db.lm2#L25131):**
+**Форма вызова [`sqlite3changeset_concat`](../db.lm2#L24768):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changeset_concat(input_nA input_pA input_nB input_pB input_pnOut input_ppOut)
@@ -15102,7 +15102,7 @@ Refer to the sqlite3_changegroup documentation below for details.
 
 **Реализация C:** [sqlite3.c:241965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241965)
 
-Источник: [sqlite3.h:12440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12440) · [sqlite3.h:12466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12466) · [sqlite3.c:12788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12788) · [sqlite3.c:12790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12790) · [sqlite3.c:12789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12789) · [sqlite3.c:12791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12791) · [sqlite3.c:12792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12792) · [sqlite3.c:12793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12793)
+Источник: [sqlite3.h:12440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12440) · [Адаптер LMX: db.lm2:24750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24750) · [sqlite3.h:12466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12466) · [Адаптер LMX: db.lm2:24750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24750) · [sqlite3.c:12788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12788) · [sqlite3.c:12790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12790) · [sqlite3.c:12789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12789) · [sqlite3.c:12791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12791) · [sqlite3.c:12792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12792) · [sqlite3.c:12793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12793)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15131,7 +15131,7 @@ SQLITE_API int sqlite3changeset_concat_strm ( int ( * xInputA ) ( void * pIn , v
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changeset_concat_strm`](../db.lm2#L28534):**
+**Форма вызова [`sqlite3changeset_concat_strm`](../db.lm2#L28268):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changeset_concat_strm(input_xInputA input_pInA input_xInputB input_pInB input_xOutput input_pOut)
@@ -15139,7 +15139,7 @@ db\sql\sqlite3\sqlite3changeset_concat_strm(input_xInputA input_pInA input_xInpu
 
 **Реализация C:** [sqlite3.c:241994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241994)
 
-Источник: [sqlite3.c:241991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L241991) · [sqlite3.h:13364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13364)
+Источник: [sqlite3.c:241991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241991) · [sqlite3.h:13364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13364) · [Адаптер LMX: db.lm2:28249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28249)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15165,7 +15165,7 @@ SQLITE_API int sqlite3changeset_conflict ( sqlite3_changeset_iter * pIter , int 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changeset_conflict`](../db.lm2#L25640):**
+**Форма вызова [`sqlite3changeset_conflict`](../db.lm2#L25282):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changeset_conflict(input_pIter input_iVal input_ppValue)
@@ -15188,7 +15188,7 @@ If some other error occurs (e.g. an OOM condition), an SQLite error code is retu
 
 **Реализация C:** [sqlite3.c:239168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239168)
 
-Источник: [sqlite3.h:12330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12330) · [sqlite3.h:12352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12352) · [sqlite3.c:12675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12675) · [sqlite3.c:12674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12674) · [sqlite3.c:12676](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12676)
+Источник: [sqlite3.h:12330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12330) · [Адаптер LMX: db.lm2:25269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25269) · [sqlite3.h:12352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12352) · [Адаптер LMX: db.lm2:25269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25269) · [sqlite3.c:12675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12675) · [sqlite3.c:12674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12674) · [sqlite3.c:12676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12676)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15212,7 +15212,7 @@ SQLITE_API int sqlite3changeset_finalize ( sqlite3_changeset_iter * pIter )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changeset_finalize`](../db.lm2#L29077):**
+**Форма вызова [`sqlite3changeset_finalize`](../db.lm2#L28813):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changeset_finalize(input_pIter)
@@ -15240,7 +15240,7 @@ Finalize an iterator allocated with sqlite3changeset_start().
 
 **Реализация C:** [sqlite3.c:239209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239209)
 
-Источник: [sqlite3.c:239203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L239203) · [sqlite3.h:12375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12375) · [sqlite3.h:12405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12405)
+Источник: [sqlite3.c:239203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239203) · [sqlite3.h:12375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12375) · [Адаптер LMX: db.lm2:28804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28804) · [sqlite3.h:12405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12405) · [Адаптер LMX: db.lm2:28804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28804)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15265,7 +15265,7 @@ SQLITE_API int sqlite3changeset_fk_conflicts ( sqlite3_changeset_iter * pIter , 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changeset_fk_conflicts`](../db.lm2#L25678):**
+**Форма вызова [`sqlite3changeset_fk_conflicts`](../db.lm2#L25320):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changeset_fk_conflicts(input_pIter input_pnOut)
@@ -15284,7 +15284,7 @@ In all other cases this function returns SQLITE_MISUSE.
 
 **Реализация C:** [sqlite3.c:239191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239191)
 
-Источник: [sqlite3.h:12358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12358) · [sqlite3.h:12369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12369) · [sqlite3.c:12691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12691) · [sqlite3.c:12692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12692)
+Источник: [sqlite3.h:12358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12358) · [Адаптер LMX: db.lm2:25309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25309) · [sqlite3.h:12369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12369) · [Адаптер LMX: db.lm2:25309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25309) · [sqlite3.c:12691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12691) · [sqlite3.c:12692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12692)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15299,7 +15299,7 @@ In all other cases this function returns SQLITE_MISUSE.
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `nIn` | `int` | Число входных bytes |
-| `pIn` | `const_void_ptr` | Входной changeset |
+| `pIn` | `const: @` | Входной changeset |
 | `pnOut` | `@int` | [out] Число bytes в выходном changeset |
 | `ppOut` | `@@` | [out] Инверсия input. |
 
@@ -15311,7 +15311,7 @@ SQLITE_API int sqlite3changeset_invert ( int nIn , const void * pIn , int * pnOu
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changeset_invert`](../db.lm2#L25078):**
+**Форма вызова [`sqlite3changeset_invert`](../db.lm2#L24715):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changeset_invert(input_nIn input_pIn input_pnOut input_ppOut)
@@ -15340,7 +15340,7 @@ WARNING/TODO: This function currently assumes that the input is a valid changese
 
 **Реализация C:** [sqlite3.c:239389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239389)
 
-Источник: [sqlite3.h:12407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12407) · [sqlite3.h:12435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12435) · [sqlite3.c:239390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L239390) · [sqlite3.c:12757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12757) · [sqlite3.c:239392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L239392) · [sqlite3.c:12758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12758)
+Источник: [sqlite3.h:12407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12407) · [Адаптер LMX: db.lm2:24700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24700) · [sqlite3.h:12435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12435) · [Адаптер LMX: db.lm2:24700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24700) · [sqlite3.c:239390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239390) · [sqlite3.c:12757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12757) · [sqlite3.c:239392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239392) · [sqlite3.c:12758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12758)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15367,7 +15367,7 @@ SQLITE_API int sqlite3changeset_invert_strm ( int ( * xInput ) ( void * pIn , vo
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changeset_invert_strm`](../db.lm2#L28551):**
+**Форма вызова [`sqlite3changeset_invert_strm`](../db.lm2#L28287):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changeset_invert_strm(input_xInput input_pIn input_xOutput input_pOut)
@@ -15375,7 +15375,7 @@ db\sql\sqlite3\sqlite3changeset_invert_strm(input_xInput input_pIn input_xOutput
 
 **Реализация C:** [sqlite3.c:239408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239408)
 
-Источник: [sqlite3.c:239405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L239405) · [sqlite3.h:13372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13372)
+Источник: [sqlite3.c:239405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239405) · [sqlite3.h:13372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13372) · [Адаптер LMX: db.lm2:28273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28273)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15401,7 +15401,7 @@ SQLITE_API int sqlite3changeset_new ( sqlite3_changeset_iter * pIter , int iVal 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changeset_new`](../db.lm2#L25651):**
+**Форма вызова [`sqlite3changeset_new`](../db.lm2#L25293):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changeset_new(input_pIter input_iVal input_ppValue)
@@ -15424,7 +15424,7 @@ If some other error occurs (e.g. an OOM condition), an SQLite error code is retu
 
 **Реализация C:** [sqlite3.c:239134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239134)
 
-Источник: [sqlite3.h:12296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12296) · [sqlite3.h:12324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12324) · [sqlite3.c:12647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12647) · [sqlite3.c:12646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12646) · [sqlite3.c:12648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12648)
+Источник: [sqlite3.h:12296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12296) · [Адаптер LMX: db.lm2:25269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25269) · [sqlite3.h:12324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12324) · [Адаптер LMX: db.lm2:25269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25269) · [sqlite3.c:12647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12647) · [sqlite3.c:12646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12646) · [sqlite3.c:12648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12648)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15448,7 +15448,7 @@ SQLITE_API int sqlite3changeset_next ( sqlite3_changeset_iter * pIter )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changeset_next`](../db.lm2#L29086):**
+**Форма вызова [`sqlite3changeset_next`](../db.lm2#L28822):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changeset_next(input_pIter)
@@ -15476,7 +15476,7 @@ Advance an iterator created by sqlite3changeset_start() to the next
 
 **Реализация C:** [sqlite3.c:239054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239054)
 
-Источник: [sqlite3.c:239046](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L239046) · [sqlite3.h:12168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12168) · [sqlite3.h:12191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12191)
+Источник: [sqlite3.c:239046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239046) · [sqlite3.h:12168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12168) · [Адаптер LMX: db.lm2:28804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28804) · [sqlite3.h:12191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12191) · [Адаптер LMX: db.lm2:28804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28804)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15502,7 +15502,7 @@ SQLITE_API int sqlite3changeset_old ( sqlite3_changeset_iter * pIter , int iVal 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changeset_old`](../db.lm2#L25662):**
+**Форма вызова [`sqlite3changeset_old`](../db.lm2#L25304):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changeset_old(input_pIter input_iVal input_ppValue)
@@ -15525,7 +15525,7 @@ If some other error occurs (e.g. an OOM condition), an SQLite error code is retu
 
 **Реализация C:** [sqlite3.c:239106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239106)
 
-Источник: [sqlite3.h:12265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12265) · [sqlite3.h:12290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12290) · [sqlite3.c:12613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12613) · [sqlite3.c:12612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12612) · [sqlite3.c:12614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12614)
+Источник: [sqlite3.h:12265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12265) · [Адаптер LMX: db.lm2:25269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25269) · [sqlite3.h:12290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12290) · [Адаптер LMX: db.lm2:25269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25269) · [sqlite3.c:12613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12613) · [sqlite3.c:12612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12612) · [sqlite3.c:12614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12614)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15540,7 +15540,7 @@ If some other error occurs (e.g. an OOM condition), an SQLite error code is retu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pIter` | `@sqlite3_changeset_iter` | Объект iterator |
-| `pzTab` | `const_char_ptr_ptr` | [out] Pointer на имя table. |
+| `pzTab` | `const: @@char` | [out] Pointer на имя table. |
 | `pnCol` | `@int` | [out] Число columns в table. |
 | `pOp` | `@int` | [out] SQLITE_INSERT, DELETE или UPDATE. |
 | `pbIndirect` | `@int` | [out] True для изменения 'indirect'. |
@@ -15553,7 +15553,7 @@ SQLITE_API int sqlite3changeset_op ( sqlite3_changeset_iter * pIter , const char
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changeset_op`](../db.lm2#L25622):**
+**Форма вызова [`sqlite3changeset_op`](../db.lm2#L25264):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changeset_op(input_pIter input_pzTab input_pnCol input_pOp input_pbIndirect)
@@ -15582,7 +15582,7 @@ If no error occurs, SQLITE_OK is returned. If an error does occur, an SQLite err
 
 **Реализация C:** [sqlite3.c:239063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239063)
 
-Источник: [sqlite3.h:12193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12193) · [sqlite3.h:12225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12225) · [sqlite3.c:12547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12547) · [sqlite3.c:12550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12550) · [sqlite3.c:12551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12551) · [sqlite3.c:12549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12549) · [sqlite3.c:12548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12548)
+Источник: [sqlite3.h:12193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12193) · [Адаптер LMX: db.lm2:25247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25247) · [sqlite3.h:12225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12225) · [Адаптер LMX: db.lm2:25247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25247) · [sqlite3.c:12547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12547) · [sqlite3.c:12550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12550) · [sqlite3.c:12551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12551) · [sqlite3.c:12549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12549) · [sqlite3.c:12548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12548)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15608,7 +15608,7 @@ SQLITE_API int sqlite3changeset_pk ( sqlite3_changeset_iter * pIter , unsigned c
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changeset_pk`](../db.lm2#L25695):**
+**Форма вызова [`sqlite3changeset_pk`](../db.lm2#L25337):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changeset_pk(input_pIter input_pabPK input_pnCol)
@@ -15634,7 +15634,7 @@ If this function is called when the iterator does not point to a valid entry, SQ
 
 **Реализация C:** [sqlite3.c:239083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239083)
 
-Источник: [sqlite3.h:12233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12233) · [sqlite3.h:12259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12259) · [sqlite3.c:12581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12581) · [sqlite3.c:12582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12582) · [sqlite3.c:12583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12583)
+Источник: [sqlite3.h:12233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12233) · [Адаптер LMX: db.lm2:25325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25325) · [sqlite3.h:12259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12259) · [Адаптер LMX: db.lm2:25325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25325) · [sqlite3.c:12581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12581) · [sqlite3.c:12582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12582) · [sqlite3.c:12583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12583)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15660,7 +15660,7 @@ SQLITE_API int sqlite3changeset_start ( sqlite3_changeset_iter * * pp , int nCha
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changeset_start`](../db.lm2#L25232):**
+**Форма вызова [`sqlite3changeset_start`](../db.lm2#L24869):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changeset_start(input_pp input_nChangeset input_pChangeset)
@@ -15692,7 +15692,7 @@ Note that the sqlite3changeset_start_v2() API is still experimental and therefor
 
 **Реализация C:** [sqlite3.c:238488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238488)
 
-Источник: [sqlite3.h:12101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12101) · [sqlite3.h:12142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12142) · [sqlite3.c:12465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12465) · [sqlite3.c:12466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12466) · [sqlite3.c:12464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12464)
+Источник: [sqlite3.h:12101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12101) · [Адаптер LMX: db.lm2:24856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24856) · [sqlite3.h:12142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12142) · [Адаптер LMX: db.lm2:24856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24856) · [sqlite3.c:12465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12465) · [sqlite3.c:12466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12466) · [sqlite3.c:12464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12464)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15716,7 +15716,7 @@ SQLITE_API int sqlite3changeset_start_strm ( sqlite3_changeset_iter * * pp , int
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changeset_start_strm`](../db.lm2#L25262):**
+**Форма вызова [`sqlite3changeset_start_strm`](../db.lm2#L24900):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changeset_start_strm(input_pp input_xInput input_pIn)
@@ -15724,7 +15724,7 @@ db\sql\sqlite3\sqlite3changeset_start_strm(input_pp input_xInput input_pIn)
 
 **Реализация C:** [sqlite3.c:238508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238508)
 
-Источник: [sqlite3.h:13378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13378) · [sqlite3.c:238509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238509)
+Источник: [sqlite3.h:13378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13378) · [Адаптер LMX: db.lm2:24890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24890) · [sqlite3.c:238509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238509)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15749,7 +15749,7 @@ SQLITE_API int sqlite3changeset_start_v2 ( sqlite3_changeset_iter * * pp , int n
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changeset_start_v2`](../db.lm2#L25248):**
+**Форма вызова [`sqlite3changeset_start_v2`](../db.lm2#L24885):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changeset_start_v2(input_pp input_nChangeset input_pChangeset input_flags)
@@ -15757,7 +15757,7 @@ db\sql\sqlite3\sqlite3changeset_start_v2(input_pp input_nChangeset input_pChange
 
 **Реализация C:** [sqlite3.c:238495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238495)
 
-Источник: [sqlite3.h:12147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12147) · [sqlite3.c:12472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12472) · [sqlite3.c:12470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12470) · [sqlite3.c:12471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12471) · [sqlite3.c:12469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12469)
+Источник: [sqlite3.h:12147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12147) · [Адаптер LMX: db.lm2:24874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24874) · [sqlite3.c:12472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12472) · [sqlite3.c:12470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12470) · [sqlite3.c:12471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12471) · [sqlite3.c:12469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12469)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15782,7 +15782,7 @@ SQLITE_API int sqlite3changeset_start_v2_strm ( sqlite3_changeset_iter * * pp , 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3changeset_start_v2_strm`](../db.lm2#L25278):**
+**Форма вызова [`sqlite3changeset_start_v2_strm`](../db.lm2#L24917):**
 
 ```lm2
 db\sql\sqlite3\sqlite3changeset_start_v2_strm(input_pp input_xInput input_pIn input_flags)
@@ -15790,7 +15790,7 @@ db\sql\sqlite3\sqlite3changeset_start_v2_strm(input_pp input_xInput input_pIn in
 
 **Реализация C:** [sqlite3.c:238515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238515)
 
-Источник: [sqlite3.h:13383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13383) · [sqlite3.c:238516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238516)
+Источник: [sqlite3.h:13383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13383) · [Адаптер LMX: db.lm2:24905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24905) · [sqlite3.c:238516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238516)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15806,7 +15806,7 @@ db\sql\sqlite3\sqlite3changeset_start_v2_strm(input_pp input_xInput input_pIn in
 |---|---|---|
 | `arg1` | `@sqlite3_rebaser` | Объект перебазирования changeset со сведениями разрешения конфликтов для преобразования последующих изменений. † |
 | `nRebase` | `int` | Длина переданных данных перебазирования в байтах. † |
-| `pRebase` | `const_void_ptr` | Данные перебазирования, ранее созданные при применении changeset. † |
+| `pRebase` | `const: @` | Данные перебазирования, ранее созданные при применении changeset. † |
 
 **Тип результата LMX:** `int`.
 
@@ -15816,7 +15816,7 @@ SQLITE_API int sqlite3rebaser_configure ( sqlite3_rebaser * , int nRebase , cons
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3rebaser_configure`](../db.lm2#L27177):**
+**Форма вызова [`sqlite3rebaser_configure`](../db.lm2#L26872):**
 
 ```lm2
 db\sql\sqlite3\sqlite3rebaser_configure(input_arg1 input_nRebase input_pRebase)
@@ -15835,7 +15835,7 @@ Call this one or more times to configure a rebaser.
 
 **Реализация C:** [sqlite3.c:242303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242303)
 
-Источник: [sqlite3.c:242300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242300) · [sqlite3.h:13181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13181) · [sqlite3.h:13190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13190) · [sqlite3.c:242303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242303)
+Источник: [sqlite3.c:242300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242300) · [sqlite3.h:13181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13181) · [Адаптер LMX: db.lm2:26859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26859) · [sqlite3.h:13190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13190) · [Адаптер LMX: db.lm2:26859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26859) · [sqlite3.c:242303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242303)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15859,7 +15859,7 @@ SQLITE_API int sqlite3rebaser_create ( sqlite3_rebaser * * ppNew )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3rebaser_create`](../db.lm2#L28771):**
+**Форма вызова [`sqlite3rebaser_create`](../db.lm2#L28507):**
 
 ```lm2
 db\sql\sqlite3\sqlite3rebaser_create(input_ppNew)
@@ -15878,7 +15878,7 @@ Create a new rebaser object.
 
 **Реализация C:** [sqlite3.c:242286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242286)
 
-Источник: [sqlite3.c:242283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242283) · [sqlite3.h:13170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13170) · [sqlite3.h:13179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13179)
+Источник: [sqlite3.c:242283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242283) · [sqlite3.h:13170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13170) · [Адаптер LMX: db.lm2:28499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28499) · [sqlite3.h:13179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13179) · [Адаптер LMX: db.lm2:28499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28499)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15900,7 +15900,7 @@ SQLITE_API void sqlite3rebaser_delete ( sqlite3_rebaser * p )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3rebaser_delete`](../db.lm2#L29234):**
+**Форма вызова [`sqlite3rebaser_delete`](../db.lm2#L28972):**
 
 ```lm2
 db\sql\sqlite3\sqlite3rebaser_delete(input_p)
@@ -15919,7 +15919,7 @@ Destroy a rebaser object
 
 **Реализация C:** [sqlite3.c:242360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242360)
 
-Источник: [sqlite3.c:242357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242357) · [sqlite3.h:13215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13215) · [sqlite3.h:13223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13223)
+Источник: [sqlite3.c:242357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242357) · [sqlite3.h:13215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13215) · [Адаптер LMX: db.lm2:28964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28964) · [sqlite3.h:13223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13223) · [Адаптер LMX: db.lm2:28964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28964)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15935,7 +15935,7 @@ Destroy a rebaser object
 |---|---|---|
 | `arg1` | `@sqlite3_rebaser` | Объект перебазирования changeset со сведениями разрешения конфликтов для преобразования последующих изменений. † |
 | `nIn` | `int` | Длина входного changeset в байтах. † |
-| `pIn` | `const_void_ptr` | Закодированный входной changeset для перебазирования. † |
+| `pIn` | `const: @` | Закодированный входной changeset для перебазирования. † |
 | `pnOut` | `@int` | Принимает длину преобразованного changeset в байтах. † |
 | `ppOut` | `@@` | Принимает буфер преобразованного changeset. † |
 
@@ -15947,7 +15947,7 @@ SQLITE_API int sqlite3rebaser_rebase ( sqlite3_rebaser * , int nIn , const void 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3rebaser_rebase`](../db.lm2#L27199):**
+**Форма вызова [`sqlite3rebaser_rebase`](../db.lm2#L26895):**
 
 ```lm2
 db\sql\sqlite3\sqlite3rebaser_rebase(input_arg1 input_nIn input_pIn input_pnOut input_ppOut)
@@ -15966,7 +15966,7 @@ Rebase a changeset according to current rebaser configuration
 
 **Реализация C:** [sqlite3.c:242320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242320)
 
-Источник: [sqlite3.c:242317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242317) · [sqlite3.h:13195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13195) · [sqlite3.h:13209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13209) · [sqlite3.c:242320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242320)
+Источник: [sqlite3.c:242317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242317) · [sqlite3.h:13195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13195) · [Адаптер LMX: db.lm2:26877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26877) · [sqlite3.h:13209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13209) · [Адаптер LMX: db.lm2:26877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26877) · [sqlite3.c:242320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242320)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -15994,7 +15994,7 @@ SQLITE_API int sqlite3rebaser_rebase_strm ( sqlite3_rebaser * pRebaser , int ( *
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3rebaser_rebase_strm`](../db.lm2#L27218):**
+**Форма вызова [`sqlite3rebaser_rebase_strm`](../db.lm2#L26917):**
 
 ```lm2
 db\sql\sqlite3\sqlite3rebaser_rebase_strm(input_pRebaser input_xInput input_pIn input_xOutput input_pOut)
@@ -16002,7 +16002,7 @@ db\sql\sqlite3\sqlite3rebaser_rebase_strm(input_pRebaser input_xInput input_pIn 
 
 **Реализация C:** [sqlite3.c:242339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242339)
 
-Источник: [sqlite3.c:242336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242336) · [sqlite3.h:13407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13407)
+Источник: [sqlite3.c:242336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242336) · [sqlite3.h:13407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13407) · [Адаптер LMX: db.lm2:26900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26900)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -16017,7 +16017,7 @@ db\sql\sqlite3\sqlite3rebaser_rebase_strm(input_pRebaser input_xInput input_pIn 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pSession` | `@sqlite3_session` | Объект session |
-| `zTab` | `const_char_ptr` | Имя table |
+| `zTab` | `const: @char` | Имя table |
 
 **Тип результата LMX:** `int`.
 
@@ -16027,7 +16027,7 @@ SQLITE_API int sqlite3session_attach ( sqlite3_session * pSession , const char *
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3session_attach`](../db.lm2#L27287):**
+**Форма вызова [`sqlite3session_attach`](../db.lm2#L26988):**
 
 ```lm2
 db\sql\sqlite3\sqlite3session_attach(input_pSession input_zTab)
@@ -16066,7 +16066,7 @@ Legacy (older than 3.22.0) versions of the sessions module cannot capture change
 
 **Реализация C:** [sqlite3.c:237527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-237527)
 
-Источник: [sqlite3.h:11765](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11765) · [sqlite3.h:11823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11823) · [sqlite3.c:12145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12145) · [sqlite3.c:12146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12146)
+Источник: [sqlite3.h:11765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11765) · [Адаптер LMX: db.lm2:26978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26978) · [sqlite3.h:11823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11823) · [Адаптер LMX: db.lm2:26978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26978) · [sqlite3.c:12145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12145) · [sqlite3.c:12146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12146)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -16092,7 +16092,7 @@ SQLITE_API int sqlite3session_changeset ( sqlite3_session * pSession , int * pnC
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3session_changeset`](../db.lm2#L27372):**
+**Форма вызова [`sqlite3session_changeset`](../db.lm2#L27073):**
 
 ```lm2
 db\sql\sqlite3\sqlite3session_changeset(input_pSession input_pnChangeset input_ppChangeset)
@@ -16139,7 +16139,7 @@ Or, if one field of a row is updated while a session is enabled, and then anothe
 
 **Реализация C:** [sqlite3.c:238294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238294)
 
-Источник: [sqlite3.h:11847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11847) · [sqlite3.h:11953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11953) · [sqlite3.c:12275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12275) · [sqlite3.c:12276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12276) · [sqlite3.c:12277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12277)
+Источник: [sqlite3.h:11847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11847) · [Адаптер LMX: db.lm2:27060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27060) · [sqlite3.h:11953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11953) · [Адаптер LMX: db.lm2:27060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27060) · [sqlite3.c:12275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12275) · [sqlite3.c:12276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12276) · [sqlite3.c:12277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12277)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -16163,7 +16163,7 @@ SQLITE_API sqlite3_int64 sqlite3session_changeset_size ( sqlite3_session * pSess
 
 **Нативный результат:** `sqlite3_int64`.
 
-**Форма вызова [`sqlite3session_changeset_size`](../db.lm2#L29260):**
+**Форма вызова [`sqlite3session_changeset_size`](../db.lm2#L28998):**
 
 ```lm2
 db\sql\sqlite3\sqlite3session_changeset_size(input_pSession)
@@ -16199,7 +16199,7 @@ Return the maximum size of sqlite3session_changeset() output.
 
 **Реализация C:** [sqlite3.c:238443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238443)
 
-Источник: [sqlite3.c:238440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238440) · [sqlite3.h:11959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11959) · [sqlite3.h:11973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11973)
+Источник: [sqlite3.c:238440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238440) · [sqlite3.h:11959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11959) · [Адаптер LMX: db.lm2:28989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28989) · [sqlite3.h:11973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11973) · [Адаптер LMX: db.lm2:28989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28989)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -16225,7 +16225,7 @@ SQLITE_API int sqlite3session_changeset_strm ( sqlite3_session * pSession , int 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3session_changeset_strm`](../db.lm2#L27404):**
+**Форма вызова [`sqlite3session_changeset_strm`](../db.lm2#L27106):**
 
 ```lm2
 db\sql\sqlite3\sqlite3session_changeset_strm(input_pSession input_xOutput input_pOut)
@@ -16233,7 +16233,7 @@ db\sql\sqlite3\sqlite3session_changeset_strm(input_pSession input_xOutput input_
 
 **Реализация C:** [sqlite3.c:238312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238312)
 
-Источник: [sqlite3.c:238309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238309) · [sqlite3.h:13389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13389)
+Источник: [sqlite3.c:238309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238309) · [sqlite3.h:13389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13389) · [Адаптер LMX: db.lm2:27095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27095)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -16258,7 +16258,7 @@ SQLITE_API int sqlite3session_config ( int op , void * pArg )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3session_config`](../db.lm2#L25108):**
+**Форма вызова [`sqlite3session_config`](../db.lm2#L24745):**
 
 ```lm2
 db\sql\sqlite3\sqlite3session_config(input_op input_pArg)
@@ -16287,7 +16287,7 @@ Global configuration
 
 **Реализация C:** [sqlite3.c:242371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242371)
 
-Источник: [sqlite3.c:242368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L242368) · [sqlite3.h:13415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13415) · [sqlite3.h:13448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13448)
+Источник: [sqlite3.c:242368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242368) · [sqlite3.h:13415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13415) · [Адаптер LMX: db.lm2:24734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24734) · [sqlite3.h:13448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13448) · [Адаптер LMX: db.lm2:24734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-24734)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -16302,7 +16302,7 @@ Global configuration
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `db` | `@sqlite3` | Handle database |
-| `zDb` | `const_char_ptr` | Имя database, например "main". |
+| `zDb` | `const: @char` | Имя database, например "main". |
 | `ppSession` | `@@sqlite3_session` | [out] Новый session object. |
 
 **Тип результата LMX:** `int`.
@@ -16313,7 +16313,7 @@ SQLITE_API int sqlite3session_create ( sqlite3 * db , const char * zDb , sqlite3
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3session_create`](../db.lm2#L26231):**
+**Форма вызова [`sqlite3session_create`](../db.lm2#L25888):**
 
 ```lm2
 db\sql\sqlite3\sqlite3session_create(input_db input_zDb input_ppSession)
@@ -16338,7 +16338,7 @@ The session object will be used to create changesets for tables in database zDb,
 
 **Реализация C:** [sqlite3.c:237416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-237416)
 
-Источник: [sqlite3.h:11617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11617) · [sqlite3.h:11648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11648) · [sqlite3.c:11970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11970) · [sqlite3.c:11972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11972) · [sqlite3.c:11971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L11971)
+Источник: [sqlite3.h:11617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11617) · [Адаптер LMX: db.lm2:25876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25876) · [sqlite3.h:11648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11648) · [Адаптер LMX: db.lm2:25876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-25876) · [sqlite3.c:11970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11970) · [sqlite3.c:11972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11972) · [sqlite3.c:11971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-11971)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -16360,7 +16360,7 @@ SQLITE_API void sqlite3session_delete ( sqlite3_session * pSession )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3session_delete`](../db.lm2#L29279):**
+**Форма вызова [`sqlite3session_delete`](../db.lm2#L29017):**
 
 ```lm2
 db\sql\sqlite3\sqlite3session_delete(input_pSession)
@@ -16381,7 +16381,7 @@ Delete a session object previously allocated using sqlite3session_create().
 
 **Реализация C:** [sqlite3.c:237479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-237479)
 
-Источник: [sqlite3.c:237476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L237476) · [sqlite3.h:11654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11654) · [sqlite3.h:11667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11667)
+Источник: [sqlite3.c:237476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-237476) · [sqlite3.h:11654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11654) · [Адаптер LMX: db.lm2:29009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29009) · [sqlite3.h:11667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11667) · [Адаптер LMX: db.lm2:29009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-29009)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -16396,8 +16396,8 @@ Delete a session object previously allocated using sqlite3session_create().
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pSession` | `@sqlite3_session` | Сессия SQLite, записывающая изменения выбранных таблиц базы данных. † |
-| `zFromDb` | `const_char_ptr` | Схема подключённой исходной базы для сравнения с базой сеанса. † |
-| `zTbl` | `const_char_ptr` | Имя таблицы, различия которой записываются. † |
+| `zFromDb` | `const: @char` | Схема подключённой исходной базы для сравнения с базой сеанса. † |
+| `zTbl` | `const: @char` | Имя таблицы, различия которой записываются. † |
 | `pzErrMsg` | `@@char` | Принимает диагностическое сообщение об ошибке сравнения схемы или таблицы. † |
 
 **Тип результата LMX:** `int`.
@@ -16408,7 +16408,7 @@ SQLITE_API int sqlite3session_diff ( sqlite3_session * pSession , const char * z
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3session_diff`](../db.lm2#L27307):**
+**Форма вызова [`sqlite3session_diff`](../db.lm2#L27008):**
 
 ```lm2
 db\sql\sqlite3\sqlite3session_diff(input_pSession input_zFromDb input_zTbl input_pzErrMsg)
@@ -16447,7 +16447,7 @@ If the operation is successful, SQLITE_OK is returned. Otherwise, an SQLite erro
 
 **Реализация C:** [sqlite3.c:237289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-237289)
 
-Источник: [sqlite3.h:11975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11975) · [sqlite3.h:12033](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12033)
+Источник: [sqlite3.h:11975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11975) · [Адаптер LMX: db.lm2:26993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26993) · [sqlite3.h:12033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12033) · [Адаптер LMX: db.lm2:26993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-26993)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -16472,7 +16472,7 @@ SQLITE_API int sqlite3session_enable ( sqlite3_session * pSession , int bEnable 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3session_enable`](../db.lm2#L27322):**
+**Форма вызова [`sqlite3session_enable`](../db.lm2#L27023):**
 
 ```lm2
 db\sql\sqlite3\sqlite3session_enable(input_pSession input_bEnable)
@@ -16495,7 +16495,7 @@ Enable or disable the session object passed as the first argument.
 
 **Реализация C:** [sqlite3.c:238352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238352)
 
-Источник: [sqlite3.c:238349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238349) · [sqlite3.h:11715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11715) · [sqlite3.h:11733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11733)
+Источник: [sqlite3.c:238349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238349) · [sqlite3.h:11715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11715) · [Адаптер LMX: db.lm2:27013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27013) · [sqlite3.h:11733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11733) · [Адаптер LMX: db.lm2:27013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27013)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -16520,7 +16520,7 @@ SQLITE_API int sqlite3session_indirect ( sqlite3_session * pSession , int bIndir
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3session_indirect`](../db.lm2#L27337):**
+**Форма вызова [`sqlite3session_indirect`](../db.lm2#L27038):**
 
 ```lm2
 db\sql\sqlite3\sqlite3session_indirect(input_pSession input_bIndirect)
@@ -16548,7 +16548,7 @@ Enable or disable the session object passed as the first argument.
 
 **Реализация C:** [sqlite3.c:238366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238366)
 
-Источник: [sqlite3.c:238363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238363) · [sqlite3.h:11735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11735) · [sqlite3.h:11763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11763)
+Источник: [sqlite3.c:238363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238363) · [sqlite3.h:11735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11735) · [Адаптер LMX: db.lm2:27027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27027) · [sqlite3.h:11763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11763) · [Адаптер LMX: db.lm2:27027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27027)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -16572,7 +16572,7 @@ SQLITE_API int sqlite3session_isempty ( sqlite3_session * pSession )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3session_isempty`](../db.lm2#L29247):**
+**Форма вызова [`sqlite3session_isempty`](../db.lm2#L28985):**
 
 ```lm2
 db\sql\sqlite3\sqlite3session_isempty(input_pSession)
@@ -16594,7 +16594,7 @@ Return true if there have been no changes to monitored tables recorded
 
 **Реализация C:** [sqlite3.c:238381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238381)
 
-Источник: [sqlite3.c:238377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238377) · [sqlite3.h:12076](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12076) · [sqlite3.h:12091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12091)
+Источник: [sqlite3.c:238377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238377) · [sqlite3.h:12076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12076) · [Адаптер LMX: db.lm2:28977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28977) · [sqlite3.h:12091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12091) · [Адаптер LMX: db.lm2:28977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28977)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -16618,7 +16618,7 @@ SQLITE_API sqlite3_int64 sqlite3session_memory_used ( sqlite3_session * pSession
 
 **Нативный результат:** `sqlite3_int64`.
 
-**Форма вызова [`sqlite3session_memory_used`](../db.lm2#L29267):**
+**Форма вызова [`sqlite3session_memory_used`](../db.lm2#L29005):**
 
 ```lm2
 db\sql\sqlite3\sqlite3session_memory_used(input_pSession)
@@ -16637,7 +16637,7 @@ Return the amount of heap memory in use.
 
 **Реализация C:** [sqlite3.c:238397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238397)
 
-Источник: [sqlite3.c:238394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238394) · [sqlite3.h:12093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12093) · [sqlite3.h:12099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12099)
+Источник: [sqlite3.c:238394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238394) · [sqlite3.h:12093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12093) · [Адаптер LMX: db.lm2:28989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28989) · [sqlite3.h:12099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12099) · [Адаптер LMX: db.lm2:28989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-28989)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -16663,7 +16663,7 @@ SQLITE_API int sqlite3session_object_config ( sqlite3_session * , int op , void 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3session_object_config`](../db.lm2#L27354):**
+**Форма вызова [`sqlite3session_object_config`](../db.lm2#L27055):**
 
 ```lm2
 db\sql\sqlite3\sqlite3session_object_config(input_arg1 input_op input_pArg)
@@ -16682,7 +16682,7 @@ Configure the session object passed as the first argument.
 
 **Реализация C:** [sqlite3.c:238404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238404)
 
-Источник: [sqlite3.c:238401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238401) · [sqlite3.h:11669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11669) · [sqlite3.h:11678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11678) · [sqlite3.c:238404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238404)
+Источник: [sqlite3.c:238401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238401) · [sqlite3.h:11669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11669) · [Адаптер LMX: db.lm2:27043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27043) · [sqlite3.h:11678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11678) · [Адаптер LMX: db.lm2:27043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27043) · [sqlite3.c:238404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238404)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -16708,7 +16708,7 @@ SQLITE_API int sqlite3session_patchset ( sqlite3_session * pSession , int * pnPa
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3session_patchset`](../db.lm2#L27389):**
+**Форма вызова [`sqlite3session_patchset`](../db.lm2#L27090):**
 
 ```lm2
 db\sql\sqlite3\sqlite3session_patchset(input_pSession input_pnPatchset input_ppPatchset)
@@ -16734,7 +16734,7 @@ Changes within a patchset are ordered in the same way as for changesets generate
 
 **Реализация C:** [sqlite3.c:238340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238340)
 
-Источник: [sqlite3.h:12041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12041) · [sqlite3.h:12070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L12070) · [sqlite3.c:12392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12392) · [sqlite3.c:12393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12393) · [sqlite3.c:12394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12394)
+Источник: [sqlite3.h:12041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12041) · [Адаптер LMX: db.lm2:27077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27077) · [sqlite3.h:12070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-12070) · [Адаптер LMX: db.lm2:27077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27077) · [sqlite3.c:12392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12392) · [sqlite3.c:12393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12393) · [sqlite3.c:12394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12394)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -16760,7 +16760,7 @@ SQLITE_API int sqlite3session_patchset_strm ( sqlite3_session * pSession , int (
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3session_patchset_strm`](../db.lm2#L27419):**
+**Форма вызова [`sqlite3session_patchset_strm`](../db.lm2#L27122):**
 
 ```lm2
 db\sql\sqlite3\sqlite3session_patchset_strm(input_pSession input_xOutput input_pOut)
@@ -16768,7 +16768,7 @@ db\sql\sqlite3\sqlite3session_patchset_strm(input_pSession input_xOutput input_p
 
 **Реализация C:** [sqlite3.c:238324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238324)
 
-Источник: [sqlite3.c:238321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L238321) · [sqlite3.h:13394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L13394)
+Источник: [sqlite3.c:238321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238321) · [sqlite3.h:13394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-13394) · [Адаптер LMX: db.lm2:27111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27111)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
@@ -16792,7 +16792,7 @@ SQLITE_API void sqlite3session_table_filter ( sqlite3_session * pSession , int (
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`sqlite3session_table_filter`](../db.lm2#L27436):**
+**Форма вызова [`sqlite3session_table_filter`](../db.lm2#L27140):**
 
 ```lm2
 db\sql\sqlite3\sqlite3session_table_filter(input_pSession input_xFilter input_pCtx)
@@ -16809,6 +16809,6 @@ The second argument (xFilter) is the "filter callback". For changes to rows in t
 
 **Реализация C:** [sqlite3.c:237509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-237509)
 
-Источник: [sqlite3.h:11828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11828) · [sqlite3.h:11838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L11838) · [sqlite3.c:12165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12165) · [sqlite3.c:12160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L12160)
+Источник: [sqlite3.h:11828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11828) · [Адаптер LMX: db.lm2:27127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27127) · [sqlite3.h:11838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=ru#line-11838) · [Адаптер LMX: db.lm2:27127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-27127) · [sqlite3.c:12165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12165) · [sqlite3.c:12160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-12160)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)

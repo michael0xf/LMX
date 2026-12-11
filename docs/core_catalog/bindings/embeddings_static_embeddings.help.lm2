@@ -61,13 +61,13 @@ C99Help_embeddings_static_embeddings:
             []char: valueNotation "2"
     ---
     Contracts:
-        ObserveFirstMean :: (@ml\embedding\static_embeddings\const_lmx_embedding_table: input0; const_uint32_t_ptr: input1; size_t: input2; int: input3; @float: input4; size_t: input5; ml\embedding\static_embeddings\lmx_embedding_status: nativeResult; return: float)
-        ObserveSecondMean :: (@ml\embedding\static_embeddings\const_lmx_embedding_table: input0; const_uint32_t_ptr: input1; size_t: input2; int: input3; @float: input4; size_t: input5; ml\embedding\static_embeddings\lmx_embedding_status: nativeResult; return: float)
+        ObserveFirstMean :: (const: @ml\embedding\static_embeddings\lmx_embedding_table: input0; const: @uint32_t: input1; size_t: input2; int: input3; @float: input4; size_t: input5; ml\embedding\static_embeddings\lmx_embedding_status: nativeResult; return: float)
+        ObserveSecondMean :: (const: @ml\embedding\static_embeddings\lmx_embedding_table: input0; const: @uint32_t: input1; size_t: input2; int: input3; @float: input4; size_t: input5; ml\embedding\static_embeddings\lmx_embedding_status: nativeResult; return: float)
     ---
     Examples:
         usage:
-            @ml\embedding\static_embeddings\const_lmx_embedding_table: table
-            const_uint32_t_ptr: ids
+            const: @ml\embedding\static_embeddings\lmx_embedding_table: table
+            const: @uint32_t: ids
             size_t: token_count
             int: normalize
             @float: output
@@ -94,8 +94,8 @@ C99Help_embeddings_static_embeddings:
             []char: resultType "float"
             []char: expected "0.5"
         behavior:
-            @ml\embedding\static_embeddings\const_lmx_embedding_table: table
-            const_uint32_t_ptr: ids
+            const: @ml\embedding\static_embeddings\lmx_embedding_table: table
+            const: @uint32_t: ids
             size_t: token_count
             int: normalize
             @float: output
@@ -107,8 +107,8 @@ C99Help_embeddings_static_embeddings:
                 throws: copy(@observeFirstMean\throws) copy(@observeSecondMean\throws)
                 @C99Help_embeddings_static_embeddings\Contracts\ObserveFirstMean: savedFirstMean observeFirstMean
                 @C99Help_embeddings_static_embeddings\Contracts\ObserveSecondMean: savedSecondMean observeSecondMean
-                @ml\embedding\static_embeddings\const_lmx_embedding_table: input00_00 table
-                const_uint32_t_ptr: input00_01 ids
+                const: @ml\embedding\static_embeddings\lmx_embedding_table: input00_00 table
+                const: @uint32_t: input00_01 ids
                 size_t: input00_02 token_count
                 int: input00_03 normalize
                 @float: input00_04 output

@@ -37,7 +37,7 @@ C99Help_control_extra_fusion:
     ---
     Examples:
         usage:
-            const_float: degrees 180.0
+            const: float: degrees 180.0
             return: float
             run:
                 return: sensor\FusionDegreesToRadians(degrees)
@@ -52,7 +52,7 @@ C99Help_control_extra_fusion:
         behavior:
             return: int
             check:
-                const_float: input00_00 180.0
+                const: float: input00_00 180.0
                 float: actual00 C99Help_control_extra_fusion\Examples\usage\run(input00_00)
                 if: actual00 < (3.141592653589793) - (0.000001)
                     return: 0
@@ -69,10 +69,10 @@ C99Help_control_extra_fusion:
             []char: sha256 "c7f8a14111418ccc2e8c81ab7718baa7c2b3a6f87756954a2922579405d056a0"
         local001:
             []char: file "sensor.lm2"
-            int: line 512
+            int: line 462
             []char: role "Source of this example and its expected behavior; not the LMX test entry."
             []char: note "Authoritative grouped scalar adapter DATA and method body, including the scalar return type."
-            []char: sha256 "a0c60f0f2ff67199f7e60850c2d6772ce007cc5705e84612ef7d14af0f4b935d"
+            []char: sha256 "7d7de325cc0ad3cfbe8521d2947c1a8383125e990e750d07c1f1799ba2e03034"
         upstream000:
             []char: url "https://github.com/xioTechnologies/Fusion"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

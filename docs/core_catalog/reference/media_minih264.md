@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/media_minih264.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [video](../bindings/video.lm2#L2341).
+Адаптеры: [video](../bindings/video.lm2#L2322).
 
 Версия: `207dee34b6996cc51570ca3b92f2f98c76176749`.
 Записей: **288**; кандидатов вызова: **4**; scalar prototypes: **0**.

@@ -1,4 +1,4 @@
 VersionLabel:
-    return: const_char_ptr
+    return: const: @char
     run:
         return: audio\miniaudio\ma_version_string()

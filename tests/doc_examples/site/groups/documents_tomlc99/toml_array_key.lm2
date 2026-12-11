@@ -1,2 +1,2 @@
-const_char_ptr: address document\config\tomlc99\toml_array_key(arr)
+const: @char: address document\config\tomlc99\toml_array_key(arr)
 int: hasAddress address != 0

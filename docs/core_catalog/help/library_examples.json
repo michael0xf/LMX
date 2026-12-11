@@ -50,7 +50,7 @@
     ],
     "code": [
       "FitsOneFrame:",
-      "    @audio\\modem\\quiet\\const_quiet_encoder: encoder",
+      "    const: @audio\\modem\\quiet\\quiet_encoder: encoder",
       "    return: int",
       "    run:",
       "        size_t: capacity audio\\modem\\quiet\\quiet_encoder_get_frame_len(encoder)",
@@ -105,7 +105,7 @@
     ],
     "code": [
       "BlockChecksum:",
-      "    const_void_ptr: digits",
+      "    const: @: digits",
       "    return: archive\\lzma_sdk\\UInt32_Z7_FASTCALL",
       "    run:",
       "        size_t: byteCount 9",
@@ -248,8 +248,8 @@
     ],
     "code": [
       "SameProtocol:",
-      "    const_char_ptr: supplied",
-      "    const_char_ptr: expected",
+      "    const: @char: supplied",
+      "    const: @char: expected",
       "    return: int",
       "    run:",
       "        return: net\\curl\\curl_strequal(supplied expected)"
@@ -360,7 +360,7 @@
     ],
     "code": [
       "RoundTrip:",
-      "    math\\linear\\linmath\\vec2_const: displacement",
+      "    const: math\\linear\\linmath\\vec2: displacement",
       "    return: float",
       "    run:",
       "        float: distance math\\linear\\linmath\\vec2_len(displacement)",
@@ -509,7 +509,7 @@
     ],
     "code": [
       "MatchSlots:",
-      "    @seq\\stc\\const_cregex: expression",
+      "    const: @seq\\stc\\cregex: expression",
       "    return: int",
       "    run:",
       "        int: captures seq\\stc\\cregex_captures(expression)",
@@ -546,7 +546,7 @@
     ],
     "code": [
       "SplineOrder:",
-      "    @math\\spline\\tinyspline\\const_tsBSpline: spline",
+      "    const: @math\\spline\\tinyspline\\tsBSpline: spline",
       "    return: size_t",
       "    run:",
       "        size_t: degree math\\spline\\tinyspline\\ts_bspline_degree(spline)",
@@ -621,7 +621,7 @@
     ],
     "code": [
       "OpenMissingSprite:",
-      "    const_char_ptr: filename",
+      "    const: @char: filename",
       "    @: allocator",
       "    return: @image\\sprite\\cute_aseprite\\ase_t",
       "    run:",
@@ -699,7 +699,7 @@
     ],
     "code": [
       "MonoSource:",
-      "    @audio\\cute_sound\\const_cs_audio_source_t: recording",
+      "    const: @audio\\cute_sound\\cs_audio_source_t: recording",
       "    return: int",
       "    run:",
       "        int: channels audio\\cute_sound\\cs_get_channel_count(recording)",
@@ -865,7 +865,7 @@
       "QuarterTurn:",
       "    return: float",
       "    run:",
-      "        const_float: degrees 180.0",
+      "        const: float: degrees 180.0",
       "        float: halfTurn sensor\\fusion\\FusionDegreesToRadians(degrees)",
       "        return: halfTurn / 2.0"
     ]
@@ -884,7 +884,7 @@
       "InitialChecksum:",
       "    return: uint16_t",
       "    run:",
-      "        const_uint64_t: signature 0",
+      "        const: uint64_t: signature 0",
       "        return: net\\can\\libcanard\\canard_v0_crc_seed_from_data_type_signature(signature)"
     ]
   },
@@ -918,7 +918,7 @@
     ],
     "code": [
       "ModbusChecksum:",
-      "    const_uint8_t_ptr: digits",
+      "    const: @uint8_t: digits",
       "    @: context",
       "    return: uint16_t",
       "    run:",
@@ -995,8 +995,8 @@
     "code": [
       "PingLength:",
       "    @db\\redis\\hiredis\\sds: command",
-      "    const_char_ptr_ptr: words",
-      "    const_size_t_ptr: lengths",
+      "    const: @@char: words",
+      "    const: @size_t: lengths",
       "    return: longlong",
       "    run:",
       "        int: count 1",
@@ -1053,8 +1053,8 @@
     "code": [
       "OptionalIdentifier:",
       "    document\\markup\\ezxml\\ezxml_t: root",
-      "    const_char_ptr: attribute",
-      "    return: const_char_ptr",
+      "    const: @char: attribute",
+      "    return: const: @char",
       "    run:",
       "        return: document\\markup\\ezxml\\ezxml_attr(root attribute)"
     ]
@@ -1071,8 +1071,8 @@
     ],
     "code": [
       "MissingFileHandlers:",
-      "    const_char_ptr: filename",
-      "    @image\\scene\\fast_obj\\const_fastObjCallbacks: handlers",
+      "    const: @char: filename",
+      "    const: @image\\scene\\fast_obj\\fastObjCallbacks: handlers",
       "    @: context",
       "    return: @image\\scene\\fast_obj\\fastObjMesh",
       "    run:",
@@ -1091,8 +1091,8 @@
     ],
     "code": [
       "SameText:",
-      "    @document\\markup\\gumbo\\const_GumboStringPiece: first",
-      "    @document\\markup\\gumbo\\const_GumboStringPiece: second",
+      "    const: @document\\markup\\gumbo\\GumboStringPiece: first",
+      "    const: @document\\markup\\gumbo\\GumboStringPiece: second",
       "    return: native_bool",
       "    run:",
       "        return: document\\markup\\gumbo\\gumbo_string_equals(first second)"
@@ -1128,8 +1128,8 @@
     ],
     "code": [
       "ReadHeading:",
-      "    @document\\markup\\md4c\\const_MD_CHAR: markdown",
-      "    @document\\markup\\md4c\\const_MD_PARSER: parser",
+      "    const: @document\\markup\\md4c\\MD_CHAR: markdown",
+      "    const: @document\\markup\\md4c\\MD_PARSER: parser",
       "    @: events",
       "    return: int",
       "    run:",
@@ -1149,7 +1149,7 @@
     ],
     "code": [
       "TextWidth:",
-      "    @document\\pdf\\pdfgen\\const_struct_pdf_doc: page",
+      "    const: @document\\pdf\\pdfgen\\struct_pdf_doc: page",
       "    return: float",
       "    run:",
       "        float: width document\\pdf\\pdfgen\\pdf_width(page)",
@@ -1168,7 +1168,7 @@
     ],
     "code": [
       "ValuesCount:",
-      "    @document\\config\\tomlc99\\const_toml_array_t: values",
+      "    const: @document\\config\\tomlc99\\toml_array_t: values",
       "    return: int",
       "    run:",
       "        return: document\\config\\tomlc99\\toml_array_nelem(values)"
@@ -1187,7 +1187,7 @@
     "code": [
       "RootNameLength:",
       "    @document\\markup\\yxml\\yxml_t: parser",
-      "    const_char_ptr: elementName",
+      "    const: @char: elementName",
       "    return: size_t",
       "    run:",
       "        return: document\\markup\\yxml\\yxml_symlen(parser elementName)"
@@ -1205,8 +1205,8 @@
     ],
     "code": [
       "MeanVector:",
-      "    @ml\\embedding\\static_embeddings\\const_lmx_embedding_table: table",
-      "    const_uint32_t_ptr: ids",
+      "    const: @ml\\embedding\\static_embeddings\\lmx_embedding_table: table",
+      "    const: @uint32_t: ids",
       "    @float: output",
       "    return: ml\\embedding\\static_embeddings\\lmx_embedding_status",
       "    run:",
@@ -1247,7 +1247,7 @@
     ],
     "code": [
       "NumericQr:",
-      "    const_char_ptr: text",
+      "    const: @char: text",
       "    return: native_bool",
       "    run:",
       "        return: image\\code\\qrcodegen\\qrcodegen_isNumeric(text)"
@@ -1265,7 +1265,7 @@
     ],
     "code": [
       "FoundQr:",
-      "    @image\\code\\quirc\\const_struct_quirc: decoder",
+      "    const: @image\\code\\quirc\\struct_quirc: decoder",
       "    return: int",
       "    run:",
       "        int: count image\\code\\quirc\\quirc_count(decoder)",
@@ -1284,8 +1284,8 @@
     ],
     "code": [
       "FindRun:",
-      "    const_char_ptr: pattern",
-      "    const_char_ptr: subject",
+      "    const: @char: pattern",
+      "    const: @char: subject",
       "    @int: matchLength",
       "    return: int",
       "    run:",
@@ -1304,7 +1304,7 @@
     ],
     "code": [
       "UnknownOption:",
-      "    const_char_ptr: name",
+      "    const: @char: name",
       "    return: int",
       "    run:",
       "        int: option ui\\tinyfiledialogs\\tinyfd_getGlobalInt(name)",
@@ -1346,7 +1346,7 @@
     ],
     "code": [
       "LinearOutput:",
-      "    @ml\\genann\\const_genann: network",
+      "    const: @ml\\genann\\genann: network",
       "    return: double",
       "    run:",
       "        double: signal 3.25",
@@ -1365,7 +1365,7 @@
     ],
     "code": [
       "SamePlace:",
-      "    @geo\\geodesic\\const_struct_geod_geodesic: earth",
+      "    const: @geo\\geodesic\\struct_geod_geodesic: earth",
       "    @double: distance",
       "    @double: azimuthA",
       "    @double: azimuthB",
@@ -1412,7 +1412,7 @@
     ],
     "code": [
       "ReadDecimal:",
-      "    @geo\\minmea\\const_struct_minmea_float: reading",
+      "    const: @geo\\minmea\\struct_minmea_float: reading",
       "    return: float",
       "    run:",
       "        return: geo\\minmea\\minmea_tofloat(reading)"
@@ -1430,7 +1430,7 @@
     ],
     "code": [
       "IndexedObjects:",
-      "    @geo\\rtree\\const_struct_rtree: tree",
+      "    const: @geo\\rtree\\struct_rtree: tree",
       "    return: size_t",
       "    run:",
       "        return: geo\\rtree\\rtree_count(tree)"
@@ -1448,7 +1448,7 @@
     ],
     "code": [
       "ColumnCount:",
-      "    geo\\shapelib\\const_DBFHandle: dbf",
+      "    const: geo\\shapelib\\DBFHandle: dbf",
       "    return: int",
       "    run:",
       "        return: geo\\shapelib\\DBFGetFieldCount(dbf)"
@@ -1467,7 +1467,7 @@
     "code": [
       "IsBackground:",
       "    @image\\gifdec\\gd_GIF: gif",
-      "    uint8_t_array_3_parameter: rgb",
+      "    @[]uint8_t: rgb",
       "    return: int",
       "    run:",
       "        return: image\\gifdec\\gd_is_bgcolor(gif rgb)"
@@ -1505,7 +1505,7 @@
     ],
     "code": [
       "PixelBits:",
-      "    @image\\lodepng\\const_LodePNGColorMode: colorMode",
+      "    const: @image\\lodepng\\LodePNGColorMode: colorMode",
       "    return: uint",
       "    run:",
       "        return: image\\lodepng\\lodepng_get_bpp(colorMode)"
@@ -1581,7 +1581,7 @@
     ],
     "code": [
       "CaptionStorage:",
-      "    const_char_ptr: text",
+      "    const: @char: text",
       "    return: int",
       "    run:",
       "        int: length ui\\nuklear\\nk_strlen(text)",
@@ -1620,7 +1620,7 @@
     ],
     "code": [
       "DecodeInvalidHeader:",
-      "    const_void_ptr: data",
+      "    const: @: data",
       "    @image\\qoi\\qoi_desc: descriptor",
       "    return: @",
       "    run:",
@@ -1680,7 +1680,7 @@
     ],
     "code": [
       "TryPng:",
-      "    const_uint8_t_ptr: signature",
+      "    const: @uint8_t: signature",
       "    @uint32_t: width",
       "    @uint32_t: height",
       "    return: @uint8_t",
@@ -1719,7 +1719,7 @@
     ],
     "code": [
       "NodeElements:",
-      "    @ml\\kann\\const_kad_node_t: node",
+      "    const: @ml\\kann\\kad_node_t: node",
       "    return: int",
       "    run:",
       "        return: ml\\kann\\kad_len(node)"
@@ -1737,7 +1737,7 @@
     ],
     "code": [
       "EdgeLength:",
-      "    @image\\barcode\\libdmtx\\const_DmtxVector2: edge",
+      "    const: @image\\barcode\\libdmtx\\DmtxVector2: edge",
       "    return: double",
       "    run:",
       "        return: image\\barcode\\libdmtx\\dmtxVector2Mag(edge)"
@@ -1799,7 +1799,7 @@
       "PaletteColour:",
       "    return: document\\sheet\\libxls\\DWORD",
       "    run:",
-      "        document\\sheet\\libxls\\const_WORD: index 8",
+      "        const: document\\sheet\\libxls\\WORD: index 8",
       "        document\\sheet\\libxls\\WORD: fallback 0",
       "        return: document\\sheet\\libxls\\xls_getColor(index fallback)"
     ]
@@ -1816,8 +1816,8 @@
     ],
     "code": [
       "LastMatrixOffset:",
-      "    const_int_ptr: dimensions",
-      "    const_int_ptr: indices",
+      "    const: @int: dimensions",
+      "    const: @int: indices",
       "    return: document\\matrix\\matio\\EXTERN_int",
       "    run:",
       "        int: rank 2",
@@ -1855,7 +1855,7 @@
     ],
     "code": [
       "ReadMidiHeader:",
-      "    const_void_ptr: data",
+      "    const: @: data",
       "    return: @audio\\TinySoundFont\\TMLDEF_tml_message",
       "    run:",
       "        int: length 14",
@@ -1894,7 +1894,7 @@
     "code": [
       "ReadMp3Frame:",
       "    @audio\\dr_mp3\\drmp3dec: decoder",
-      "    @audio\\dr_mp3\\const_drmp3_uint8: data",
+      "    const: @audio\\dr_mp3\\drmp3_uint8: data",
       "    @: samples",
       "    @audio\\dr_mp3\\drmp3dec_frame_info: information",
       "    return: int",
@@ -1915,7 +1915,7 @@
     ],
     "code": [
       "WaveSample:",
-      "    @audio\\dr_wav\\const_drwav_uint8: bytes",
+      "    const: @audio\\dr_wav\\drwav_uint8: bytes",
       "    return: audio\\dr_wav\\drwav_int16",
       "    run:",
       "        return: audio\\dr_wav\\drwav_bytes_to_s16(bytes)"
@@ -1952,7 +1952,7 @@
     ],
     "code": [
       "CreateSmallGif:",
-      "    const_char_ptr: filename",
+      "    const: @char: filename",
       "    return: image\\jo_gif\\jo_gif_t",
       "    run:",
       "        short: width 16",
@@ -1974,7 +1974,7 @@
     ],
     "code": [
       "CheckAudioHeader:",
-      "    const_void_ptr: data",
+      "    const: @: data",
       "    @@short: samples",
       "    @int: sampleCount",
       "    @int: rate",
@@ -1998,7 +1998,7 @@
     "code": [
       "BlackVideoFrame:",
       "    @FILE: file",
-      "    const_uchar_ptr: pixels",
+      "    const: @uchar: pixels",
       "    run:",
       "        int: width 16",
       "        int: height 16",
@@ -2055,7 +2055,7 @@
     ],
     "code": [
       "OddFrameWidth:",
-      "    @video\\minih264\\const_H264E_create_param_t: options",
+      "    const: @video\\minih264\\H264E_create_param_t: options",
       "    @int: stateSize",
       "    @int: scratchSize",
       "    return: int",
@@ -2075,7 +2075,7 @@
     ],
     "code": [
       "DetectMp3:",
-      "    const_uint8_t_ptr: bytes",
+      "    const: @uint8_t: bytes",
       "    return: int",
       "    run:",
       "        size_t: length 16",
@@ -2094,7 +2094,7 @@
     ],
     "code": [
       "DetectWebm:",
-      "    const_uchar_ptr: header",
+      "    const: @uchar: header",
       "    return: int",
       "    run:",
       "        size_t: length 4",
@@ -2152,8 +2152,8 @@
     "code": [
       "FixedPrediction:",
       "    ml\\tinn\\Tinn: network",
-      "    const_float_ptr: inputValues",
-      "    const_float_ptr: target",
+      "    const: @float: inputValues",
+      "    const: @float: target",
       "    return: float",
       "    run:",
       "        float: rate 0.0",
@@ -2174,7 +2174,7 @@
       "FixedCssValue:",
       "    return: document\\css\\libcss\\css_fixed",
       "    run:",
-      "        const_int: whole 2",
+      "        const: int: whole 2",
       "        return: document\\css\\libcss\\css_int_to_fixed(whole)"
     ]
   },
@@ -2190,7 +2190,7 @@
     ],
     "code": [
       "DomTextBytes:",
-      "    @document\\dom\\libdom\\const_dom_string: text",
+      "    const: @document\\dom\\libdom\\dom_string: text",
       "    return: size_t",
       "    run:",
       "        return: document\\dom\\libdom\\dom_string_byte_length(text)"
@@ -2246,8 +2246,8 @@
     ],
     "code": [
       "HasLocalPalette:",
-      "    @image\\libnsgif\\const_nsgif_t: gif",
-      "    image\\libnsgif\\uint32_t_array_NSGIF_MAX_COLOURS: palette",
+      "    const: @image\\libnsgif\\nsgif_t: gif",
+      "    @[]uint32_t: palette",
       "    @size_t: entries",
       "    return: native_bool",
       "    run:",
@@ -2267,7 +2267,7 @@
     ],
     "code": [
       "CharsetNumber:",
-      "    const_char_ptr: alias",
+      "    const: @char: alias",
       "    return: uint16_t",
       "    run:",
       "        size_t: length 5",
@@ -2287,8 +2287,8 @@
     "code": [
       "ReadRectangle:",
       "    @image\\svg\\libsvgtiny\\struct_svgtiny_diagram: diagram",
-      "    const_char_ptr: svg",
-      "    const_char_ptr: url",
+      "    const: @char: svg",
+      "    const: @char: url",
       "    return: image\\svg\\libsvgtiny\\svgtiny_code",
       "    run:",
       "        size_t: length 108",
@@ -2309,7 +2309,7 @@
     ],
     "code": [
       "SharedName:",
-      "    const_char_ptr: letters",
+      "    const: @char: letters",
       "    @@text\\libwapcaplet\\lwc_string: result",
       "    return: text\\libwapcaplet\\lwc_error",
       "    run:",
@@ -2330,7 +2330,7 @@
     "code": [
       "ParseLoopback:",
       "    int: family",
-      "    const_char_ptr: address",
+      "    const: @char: address",
       "    @: bytes",
       "    return: int",
       "    run:",
@@ -2349,7 +2349,7 @@
     ],
     "code": [
       "BytesQueued:",
-      "    @net\\event\\libevent\\const_struct_evbuffer: queue",
+      "    const: @net\\event\\libevent\\struct_evbuffer: queue",
       "    return: size_t",
       "    run:",
       "        return: net\\event\\libevent\\evbuffer_get_length(queue)"
@@ -2367,7 +2367,7 @@
     ],
     "code": [
       "DnsNumber:",
-      "    const_void_ptr: bytes",
+      "    const: @: bytes",
       "    return: uint16_t",
       "    run:",
       "        return: net\\discovery\\mdns\\mdns_ntohs(bytes)"
@@ -2387,7 +2387,7 @@
       "MatchesModelVersion:",
       "    return: int",
       "    run:",
-      "        const_int: version ml\\nnabla\\nnabla_c_runtime\\rt_nnb_version()",
+      "        const: int: version ml\\nnabla\\nnabla_c_runtime\\rt_nnb_version()",
       "        return: version = 3"
     ]
   },
@@ -2421,7 +2421,7 @@
     ],
     "code": [
       "ResidualLength:",
-      "    const_double_ptr: residuals",
+      "    const: @double: residuals",
       "    return: double",
       "    run:",
       "        int: count 2",
@@ -2477,8 +2477,8 @@
     ],
     "code": [
       "AscendingPair:",
-      "    @number\\real\\libbf\\const_bf_t: first",
-      "    @number\\real\\libbf\\const_bf_t: second",
+      "    const: @number\\real\\libbf\\bf_t: first",
+      "    const: @number\\real\\libbf\\bf_t: second",
       "    return: int",
       "    run:",
       "        int: order number\\real\\libbf\\cmp(first second)",
@@ -2515,8 +2515,8 @@
     ],
     "code": [
       "DotProduct:",
-      "    @math\\linear\\libfixmatrix\\const_v2d: first",
-      "    @math\\linear\\libfixmatrix\\const_v2d: second",
+      "    const: @math\\linear\\libfixmatrix\\v2d: first",
+      "    const: @math\\linear\\libfixmatrix\\v2d: second",
       "    return: math\\linear\\libfixmatrix\\fix16_t",
       "    run:",
       "        return: math\\linear\\libfixmatrix\\v2d_dot(first second)"
@@ -2700,7 +2700,7 @@
     ],
     "code": [
       "FirstCharacter:",
-      "    const_char_ptr: text",
+      "    const: @char: text",
       "    return: int",
       "    run:",
       "        int: encoding 6",
@@ -2776,7 +2776,7 @@
     ],
     "code": [
       "Utf8ByteCount:",
-      "    @document\\xml\\libxml2\\const_xmlChar: text",
+      "    const: @document\\xml\\libxml2\\xmlChar: text",
       "    return: int",
       "    run:",
       "        return: document\\xml\\libxml2\\xmlStrlen(text)"
@@ -2795,7 +2795,7 @@
     "code": [
       "MissingVariable:",
       "    int: dataset",
-      "    const_char_ptr: name",
+      "    const: @char: name",
       "    @int: variableId",
       "    return: int",
       "    run:",
@@ -2815,7 +2815,7 @@
     "code": [
       "ParallelLookup:",
       "    int: dataset",
-      "    const_char_ptr: name",
+      "    const: @char: name",
       "    @int: variableId",
       "    return: int",
       "    run:",
@@ -2836,7 +2836,7 @@
       "EnableVectors:",
       "    @db\\sql\\vector\\sqlite_vec\\sqlite3: database",
       "    @@char: errorMessage",
-      "    @db\\sql\\vector\\sqlite_vec\\const_sqlite3_api_routines: api",
+      "    const: @db\\sql\\vector\\sqlite_vec\\sqlite3_api_routines: api",
       "    return: int",
       "    run:",
       "        return: db\\sql\\vector\\sqlite_vec\\sqlite3_vec_init(database errorMessage api)"
@@ -2875,7 +2875,7 @@
     ],
     "code": [
       "RecordChecksum:",
-      "    const_void_ptr: bytes",
+      "    const: @: bytes",
       "    return: uint32_t",
       "    run:",
       "        uint32_t: initial 0",
@@ -2913,7 +2913,7 @@
     ],
     "code": [
       "CrcState:",
-      "    const_void_ptr: bytes",
+      "    const: @: bytes",
       "    return: uint32_t",
       "    run:",
       "        uint32_t: initial 0xFFFFFFFF",
@@ -2934,7 +2934,7 @@
     "code": [
       "FirstTag:",
       "    @document\\binary\\qcbor\\QCBORDecodeContext: context",
-      "    @document\\binary\\qcbor\\const_QCBORItem: item",
+      "    const: @document\\binary\\qcbor\\QCBORItem: item",
       "    return: uint64_t",
       "    run:",
       "        uint32_t: index 0",
@@ -2974,8 +2974,8 @@
     ],
     "code": [
       "EncodedBytes:",
-      "    @document\\binary\\tinycbor\\const_CborEncoder: encoder",
-      "    const_uint8_t_ptr: buffer",
+      "    const: @document\\binary\\tinycbor\\CborEncoder: encoder",
+      "    const: @uint8_t: buffer",
       "    return: size_t",
       "    run:",
       "        return: document\\binary\\tinycbor\\cbor_encoder_get_buffer_size(encoder buffer)"
@@ -2993,7 +2993,7 @@
     ],
     "code": [
       "LastItemIndex:",
-      "    @document\\json\\cjson\\const_cJSON: items",
+      "    const: @document\\json\\cjson\\cJSON: items",
       "    return: int",
       "    run:",
       "        int: length document\\json\\cjson\\GetArraySize(items)",
@@ -3049,12 +3049,12 @@
     "code": [
       "ReadJsonObject:",
       "    @document\\json\\jsmn\\jsmn_parser: parser",
-      "    const_char_ptr: json",
+      "    const: @char: json",
       "    @document\\json\\jsmn\\jsmntok_t: tokens",
       "    return: int",
       "    run:",
-      "        const_size_t: length 7",
-      "        const_uint: capacity 3",
+      "        const: size_t: length 7",
+      "        const: uint: capacity 3",
       "        return: document\\json\\jsmn\\jsmn_parse(parser json length tokens capacity)"
     ]
   },
@@ -3090,7 +3090,7 @@
     "code": [
       "WriteCaption:",
       "    @ui\\terminal\\libvterm\\VTerm: terminal",
-      "    const_char_ptr: bytes",
+      "    const: @char: bytes",
       "    return: size_t",
       "    run:",
       "        size_t: length 3",
@@ -3149,7 +3149,7 @@
     ],
     "code": [
       "ZipChecksum:",
-      "    const_uchar_ptr: bytes",
+      "    const: @uchar: bytes",
       "    return: archive\\miniz\\mz_ulong",
       "    run:",
       "        archive\\miniz\\mz_ulong: initial 0",
@@ -3169,8 +3169,8 @@
     ],
     "code": [
       "SameBlock:",
-      "    const_uint8_t_array_16_parameter: first",
-      "    const_uint8_t_array_16_parameter: second",
+      "    const: @[]uint8_t: first",
+      "    const: @[]uint8_t: second",
       "    return: int",
       "    run:",
       "        int: status crypto\\monocypher\\crypto_verify16(first second)",
@@ -3209,7 +3209,7 @@
     "code": [
       "EmptyDirectoryName:",
       "    @os\\path\\tinydir\\tinydir_dir: directory",
-      "    const_char_ptr: path",
+      "    const: @char: path",
       "    return: int",
       "    run:",
       "        return: os\\path\\tinydir\\tinydir_open(directory path)"
@@ -3265,7 +3265,7 @@
     ],
     "code": [
       "ErrorLine:",
-      "    const_char_ptr: text",
+      "    const: @char: text",
       "    document\\config\\inih\\ini_handler: handler",
       "    @: context",
       "    return: int",
@@ -3285,7 +3285,7 @@
     ],
     "code": [
       "IsDigit:",
-      "    const_char_ptr: text",
+      "    const: @char: text",
       "    return: native_bool",
       "    run:",
       "        long: length 1",
@@ -3304,9 +3304,9 @@
     ],
     "code": [
       "IntersectingCubes:",
-      "    const_void_ptr: first",
-      "    const_void_ptr: second",
-      "    @geo\\collision\\libccd\\const_ccd_t: geometry",
+      "    const: @: first",
+      "    const: @: second",
+      "    const: @geo\\collision\\libccd\\ccd_t: geometry",
       "    return: int",
       "    run:",
       "        return: geo\\collision\\libccd\\ccdGJKIntersect(first second geometry)"
@@ -3324,9 +3324,9 @@
     ],
     "code": [
       "CountOccurrences:",
-      "    @text\\search\\libdivsufsort\\const_sauchar_t: original",
-      "    @text\\search\\libdivsufsort\\const_sauchar_t: pattern",
-      "    @text\\search\\libdivsufsort\\const_saidx_t: suffixes",
+      "    const: @text\\search\\libdivsufsort\\sauchar_t: original",
+      "    const: @text\\search\\libdivsufsort\\sauchar_t: pattern",
+      "    const: @text\\search\\libdivsufsort\\saidx_t: suffixes",
       "    @text\\search\\libdivsufsort\\saidx_t: firstMatch",
       "    return: text\\search\\libdivsufsort\\saidx_t",
       "    run:",
@@ -3366,7 +3366,7 @@
     ],
     "code": [
       "BetweenLetters:",
-      "    const_char_ptr: language",
+      "    const: @char: language",
       "    return: int",
       "    run:",
       "        text\\unicode\\libunibreak\\utf32_t: left 97",
@@ -3386,7 +3386,7 @@
     ],
     "code": [
       "TextHash:",
-      "    const_void_ptr: bytes",
+      "    const: @: bytes",
       "    return: hash\\xxhash_modern\\XXH_PUREF_XXH32_hash_t",
       "    run:",
       "        size_t: length 3",
@@ -3406,7 +3406,7 @@
     ],
     "code": [
       "SimplifyPath:",
-      "    const_char_ptr: path",
+      "    const: @char: path",
       "    @char: buffer",
       "    return: size_t",
       "    run:",
@@ -3463,8 +3463,8 @@
     ],
     "code": [
       "SameEntryName:",
-      "    const_char_ptr: first",
-      "    const_char_ptr: second",
+      "    const: @char: first",
+      "    const: @char: second",
       "    return: int",
       "    run:",
       "        int: mode 2",

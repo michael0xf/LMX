@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/kann_kann.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [ml](../bindings/ml.lm2#L469).
+Адаптеры: [ml](../bindings/ml.lm2#L457).
 
 Версия: `r557 (Kautodiff r556); pinned snapshot 2025-06-06`.
 Записей: **138**; кандидатов вызова: **120**; scalar prototypes: **1**.

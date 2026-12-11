@@ -49,12 +49,12 @@ C99Help_extras_tiny_regex_c:
             []char: meaning "Writable native int initialized to a sentinel before the call."
     ---
     Contracts:
-        ObserveMatchLength :: (const_char_ptr: input0; const_char_ptr: input1; @int: input2; int: nativeResult; return: int)
+        ObserveMatchLength :: (const: @char: input0; const: @char: input1; @int: input2; int: nativeResult; return: int)
     ---
     Examples:
         usage:
-            const_char_ptr: pattern
-            const_char_ptr: text
+            const: @char: pattern
+            const: @char: text
             @int: matchlength
             return: int
             run:
@@ -73,16 +73,16 @@ C99Help_extras_tiny_regex_c:
             []char: resultType "int"
             []char: expected "3"
         behavior:
-            const_char_ptr: pattern
-            const_char_ptr: text
+            const: @char: pattern
+            const: @char: text
             @int: matchlength
             @C99Help_extras_tiny_regex_c\Contracts\ObserveMatchLength: observeMatchLength
             return: int
             check:
                 throws: copy(@observeMatchLength\throws)
                 @C99Help_extras_tiny_regex_c\Contracts\ObserveMatchLength: savedMatchLength observeMatchLength
-                const_char_ptr: input00_00 pattern
-                const_char_ptr: input00_01 text
+                const: @char: input00_00 pattern
+                const: @char: input00_01 text
                 @int: input00_02 matchlength
                 int: actual00 C99Help_extras_tiny_regex_c\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (1)

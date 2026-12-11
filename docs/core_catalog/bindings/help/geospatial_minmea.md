@@ -9,7 +9,7 @@ After parsing a receiver message, the field `reading` holds integer 25 and scale
 
 ```lm2
 ReadDecimal:
-    @geo\minmea\const_struct_minmea_float: reading
+    const: @geo\minmea\struct_minmea_float: reading
     return: float
     run:
         return: geo\minmea\minmea_tofloat(reading)
@@ -44,7 +44,7 @@ Check sentence validity and checksum. Returns true for valid sentences.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
+| `sentence` | `const: @char` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 | `strict` | `native_bool` | True requires a checksum; false permits a sentence without one while still checking any checksum present. † |
 
 **LMX result type:** `native_bool`.
@@ -55,7 +55,7 @@ bool minmea_check ( const char * sentence , bool strict )
 
 **Native result:** `bool`.
 
-**Call shape [`minmea_check`](../geo.lm2#L3859):**
+**Call shape [`minmea_check`](../geo.lm2#L3831):**
 
 ```lm2
 geo\minmea\minmea_check(input_sentence input_strict)
@@ -77,9 +77,9 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [minmea.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-44)
 
-Source: [minmea.h:204](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L204) · [minmea.h:207](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L207)
+Source: [minmea.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-204) · [LMX adapter: geo.lm2:3821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3821) · [minmea.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-207) · [LMX adapter: geo.lm2:3821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3821)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_check](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L207)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:207 (minmea: minmea_check)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-207) · [LMX adapter: geo.lm2:3821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3821)
 
 
 <a id="method-capi_72612dea011e4473"></a>
@@ -91,7 +91,7 @@ Calculate raw sentence checksum. Does not check sentence integrity.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
+| `sentence` | `const: @char` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -101,7 +101,7 @@ uint8_t minmea_checksum ( const char * sentence )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`minmea_checksum`](../geo.lm2#L3770):**
+**Call shape [`minmea_checksum`](../geo.lm2#L3767):**
 
 ```lm2
 geo\minmea\minmea_checksum(input_sentence)
@@ -109,9 +109,9 @@ geo\minmea\minmea_checksum(input_sentence)
 
 **C implementation:** [minmea.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-29)
 
-Source: [minmea.h:199](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L199) · [minmea.h:202](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L202)
+Source: [minmea.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-199) · [LMX adapter: geo.lm2:3760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3760) · [minmea.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-202) · [LMX adapter: geo.lm2:3760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3760)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_checksum](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L202)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:202 (minmea: minmea_checksum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-202) · [LMX adapter: geo.lm2:3760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3760)
 
 
 <a id="method-capi_c1d1e5a55f0feeb5"></a>
@@ -124,8 +124,8 @@ Convert GPS UTC date/time representation to a UNIX calendar time.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `tm` | `@tm` | Receives the UTC calendar date and time as a C calendar-time structure. † |
-| `date` | `@const_struct_minmea_date` | GPS UTC calendar date supplying day, month and two-digit year. † |
-| `time_` | `@const_struct_minmea_time` | GPS UTC time supplying hours, minutes, seconds and fractional seconds. † |
+| `date` | `const: @struct_minmea_date` | GPS UTC calendar date supplying day, month and two-digit year. † |
+| `time_` | `const: @struct_minmea_time` | GPS UTC time supplying hours, minutes, seconds and fractional seconds. † |
 
 **LMX result type:** `int`.
 
@@ -135,7 +135,7 @@ int minmea_getdatetime ( struct tm * tm , const struct minmea_date * date , cons
 
 **Native result:** `int`.
 
-**Call shape [`minmea_getdatetime`](../geo.lm2#L4011):**
+**Call shape [`minmea_getdatetime`](../geo.lm2#L4002):**
 
 ```lm2
 geo\minmea\minmea_getdatetime(input_tm input_date input_time_)
@@ -143,9 +143,9 @@ geo\minmea\minmea_getdatetime(input_tm input_date input_time_)
 
 **C implementation:** [minmea.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-643)
 
-Source: [minmea.h:253](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L253) · [minmea.h:256](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L256)
+Source: [minmea.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-253) · [LMX adapter: geo.lm2:3992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3992) · [minmea.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-256) · [LMX adapter: geo.lm2:3992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3992)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_getdatetime](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L256)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:256 (minmea: minmea_getdatetime)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-256) · [LMX adapter: geo.lm2:3992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3992)
 
 
 <a id="method-capi_d2bd8ac8ffe0feae"></a>
@@ -158,8 +158,8 @@ Convert GPS UTC date/time representation to a UNIX timestamp.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ts` | `@timespec` | Receives the Unix time in seconds and nanoseconds derived from the GPS date and time. † |
-| `date` | `@const_struct_minmea_date` | GPS UTC calendar date supplying day, month and two-digit year. † |
-| `time_` | `@const_struct_minmea_time` | GPS UTC time supplying hours, minutes, seconds and fractional seconds. † |
+| `date` | `const: @struct_minmea_date` | GPS UTC calendar date supplying day, month and two-digit year. † |
+| `time_` | `const: @struct_minmea_time` | GPS UTC time supplying hours, minutes, seconds and fractional seconds. † |
 
 **LMX result type:** `int`.
 
@@ -169,7 +169,7 @@ int minmea_gettime ( struct timespec * ts , const struct minmea_date * date , co
 
 **Native result:** `int`.
 
-**Call shape [`minmea_gettime`](../geo.lm2#L3996):**
+**Call shape [`minmea_gettime`](../geo.lm2#L3987):**
 
 ```lm2
 geo\minmea\minmea_gettime(input_ts input_date input_time_)
@@ -177,9 +177,9 @@ geo\minmea\minmea_gettime(input_ts input_date input_time_)
 
 **C implementation:** [minmea.c:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-665)
 
-Source: [minmea.h:258](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L258) · [minmea.h:261](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L261)
+Source: [minmea.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-258) · [LMX adapter: geo.lm2:3977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3977) · [minmea.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-261) · [LMX adapter: geo.lm2:3977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3977)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_gettime](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L261)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:261 (minmea: minmea_gettime)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-261) · [LMX adapter: geo.lm2:3977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3977)
 
 
 <a id="method-capi_a204273c8c74d68f"></a>
@@ -201,17 +201,17 @@ static inline bool minmea_isfield ( char c )
 
 **Native result:** `bool`.
 
-**Call shape [`minmea_isfield`](../geo.lm2#L3759):**
+**Call shape [`minmea_isfield`](../geo.lm2#L3755):**
 
 ```lm2
 geo\minmea\minmea_isfield(input_c)
 ```
 
-**Implementation in header:** [minmea.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-310)
+**Implementation in header:** [minmea.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-310) · [LMX adapter: geo.lm2:3749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3749)
 
-Source: [minmea.h:306](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L306) · [minmea.h:310](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L310)
+Source: [minmea.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-306) · [LMX adapter: geo.lm2:3749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3749) · [minmea.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-310) · [LMX adapter: geo.lm2:3749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3749)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_isfield](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L310)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:310 (minmea: minmea_isfield)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-310) · [LMX adapter: geo.lm2:3749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3749)
 
 
 <a id="method-capi_b16e16f90adabc8f"></a>
@@ -224,7 +224,7 @@ Parse a specific type of sentence. Return true on success.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `frame` | `@struct_minmea_sentence_gbs` | Destination record receiving GPS fault-detection estimates for latitude, longitude and altitude, plus satellite error information. † |
-| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
+| `sentence` | `const: @char` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 
 **LMX result type:** `native_bool`.
 
@@ -234,7 +234,7 @@ bool minmea_parse_gbs ( struct minmea_sentence_gbs * frame , const char * senten
 
 **Native result:** `bool`.
 
-**Call shape [`minmea_parse_gbs`](../geo.lm2#L3885):**
+**Call shape [`minmea_parse_gbs`](../geo.lm2#L3860):**
 
 ```lm2
 geo\minmea\minmea_parse_gbs(input_frame input_sentence)
@@ -242,9 +242,9 @@ geo\minmea\minmea_parse_gbs(input_frame input_sentence)
 
 **C implementation:** [minmea.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-395)
 
-Source: [minmea.h:240](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L240) · [minmea.h:243](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L243)
+Source: [minmea.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-240) · [LMX adapter: geo.lm2:3850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3850) · [minmea.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-243) · [LMX adapter: geo.lm2:3850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3850)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_gbs](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L243)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:243 (minmea: minmea_parse_gbs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-243) · [LMX adapter: geo.lm2:3850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3850)
 
 
 <a id="method-capi_c3d5f3b2f957ecaa"></a>
@@ -255,7 +255,7 @@ Source: [minmea.h:240](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `frame` | `@struct_minmea_sentence_gga` | Destination record receiving UTC time, position, fix quality, satellite count, dilution of precision and altitude. † |
-| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
+| `sentence` | `const: @char` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 
 **LMX result type:** `native_bool`.
 
@@ -285,7 +285,7 @@ case MINMEA_SENTENCE_GGA: {
 
 Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
-**Call shape [`minmea_parse_gga`](../geo.lm2#L3897):**
+**Call shape [`minmea_parse_gga`](../geo.lm2#L3874):**
 
 ```lm2
 geo\minmea\minmea_parse_gga(input_frame input_sentence)
@@ -293,9 +293,9 @@ geo\minmea\minmea_parse_gga(input_frame input_sentence)
 
 **C implementation:** [minmea.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-445)
 
-Source: [minmea.h:245](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L245) · [example.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L45)
+Source: [minmea.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-245) · [LMX adapter: geo.lm2:3865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3865) · [example.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-45)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_gga](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L245)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:245 (minmea: minmea_parse_gga)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-245) · [LMX adapter: geo.lm2:3865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3865)
 
 
 <a id="method-capi_c0a964df13f1aeac"></a>
@@ -306,7 +306,7 @@ Source: [minmea.h:245](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `frame` | `@struct_minmea_sentence_gll` | Destination record receiving latitude, longitude, UTC time and validity/mode indicators. † |
-| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
+| `sentence` | `const: @char` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 
 **LMX result type:** `native_bool`.
 
@@ -316,7 +316,7 @@ bool minmea_parse_gll ( struct minmea_sentence_gll * frame , const char * senten
 
 **Native result:** `bool`.
 
-**Call shape [`minmea_parse_gll`](../geo.lm2#L3909):**
+**Call shape [`minmea_parse_gll`](../geo.lm2#L3888):**
 
 ```lm2
 geo\minmea\minmea_parse_gll(input_frame input_sentence)
@@ -324,9 +324,9 @@ geo\minmea\minmea_parse_gll(input_frame input_sentence)
 
 **C implementation:** [minmea.c:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-502)
 
-Source: [minmea.h:247](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L247)
+Source: [minmea.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-247) · [LMX adapter: geo.lm2:3879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3879)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_gll](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L247)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:247 (minmea: minmea_parse_gll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-247) · [LMX adapter: geo.lm2:3879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3879)
 
 
 <a id="method-capi_7bfd3430e1f19f99"></a>
@@ -337,7 +337,7 @@ Source: [minmea.h:247](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `frame` | `@struct_minmea_sentence_gsa` | Destination record receiving fix mode, active satellite identifiers and geometric dilution-of-precision values. † |
-| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
+| `sentence` | `const: @char` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 
 **LMX result type:** `native_bool`.
 
@@ -347,7 +347,7 @@ bool minmea_parse_gsa ( struct minmea_sentence_gsa * frame , const char * senten
 
 **Native result:** `bool`.
 
-**Call shape [`minmea_parse_gsa`](../geo.lm2#L3921):**
+**Call shape [`minmea_parse_gsa`](../geo.lm2#L3902):**
 
 ```lm2
 geo\minmea\minmea_parse_gsa(input_frame input_sentence)
@@ -355,9 +355,9 @@ geo\minmea\minmea_parse_gsa(input_frame input_sentence)
 
 **C implementation:** [minmea.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-472)
 
-Source: [minmea.h:246](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L246)
+Source: [minmea.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-246) · [LMX adapter: geo.lm2:3893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3893)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_gsa](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L246)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:246 (minmea: minmea_parse_gsa)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-246) · [LMX adapter: geo.lm2:3893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3893)
 
 
 <a id="method-capi_7adef0d696e6d37a"></a>
@@ -368,7 +368,7 @@ Source: [minmea.h:246](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `frame` | `@struct_minmea_sentence_gst` | Destination record receiving pseudorange noise and position-error ellipse statistics. † |
-| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
+| `sentence` | `const: @char` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 
 **LMX result type:** `native_bool`.
 
@@ -398,7 +398,7 @@ case MINMEA_SENTENCE_GST: {
 
 Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
-**Call shape [`minmea_parse_gst`](../geo.lm2#L3933):**
+**Call shape [`minmea_parse_gst`](../geo.lm2#L3916):**
 
 ```lm2
 geo\minmea\minmea_parse_gst(input_frame input_sentence)
@@ -406,9 +406,9 @@ geo\minmea\minmea_parse_gst(input_frame input_sentence)
 
 **C implementation:** [minmea.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-525)
 
-Source: [minmea.h:248](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L248) · [example.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L55)
+Source: [minmea.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-248) · [LMX adapter: geo.lm2:3907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3907) · [example.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-55)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_gst](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L248)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:248 (minmea: minmea_parse_gst)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-248) · [LMX adapter: geo.lm2:3907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3907)
 
 
 <a id="method-capi_57b96ee0349422e6"></a>
@@ -419,7 +419,7 @@ Source: [minmea.h:248](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `frame` | `@struct_minmea_sentence_gsv` | Destination record receiving visible satellite identifiers, elevation, azimuth and signal-to-noise values. † |
-| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
+| `sentence` | `const: @char` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 
 **LMX result type:** `native_bool`.
 
@@ -449,7 +449,7 @@ case MINMEA_SENTENCE_GSV: {
 
 Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
-**Call shape [`minmea_parse_gsv`](../geo.lm2#L3945):**
+**Call shape [`minmea_parse_gsv`](../geo.lm2#L3930):**
 
 ```lm2
 geo\minmea\minmea_parse_gsv(input_frame input_sentence)
@@ -457,9 +457,9 @@ geo\minmea\minmea_parse_gsv(input_frame input_sentence)
 
 **C implementation:** [minmea.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-545)
 
-Source: [minmea.h:249](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L249) · [example.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L77)
+Source: [minmea.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-249) · [LMX adapter: geo.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3921) · [example.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-77)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_gsv](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L249)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:249 (minmea: minmea_parse_gsv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-249) · [LMX adapter: geo.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3921)
 
 
 <a id="method-capi_22ea8328bbc6c294"></a>
@@ -470,7 +470,7 @@ Source: [minmea.h:249](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `frame` | `@struct_minmea_sentence_rmc` | Destination record receiving UTC date/time, validity, position, ground speed, course and magnetic variation. † |
-| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
+| `sentence` | `const: @char` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 
 **LMX result type:** `native_bool`.
 
@@ -500,7 +500,7 @@ while (fgets(line, sizeof(line), stdin) != NULL) {
 
 Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
-**Call shape [`minmea_parse_rmc`](../geo.lm2#L3957):**
+**Call shape [`minmea_parse_rmc`](../geo.lm2#L3944):**
 
 ```lm2
 geo\minmea\minmea_parse_rmc(input_frame input_sentence)
@@ -508,9 +508,9 @@ geo\minmea\minmea_parse_rmc(input_frame input_sentence)
 
 **C implementation:** [minmea.c:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-416)
 
-Source: [minmea.h:244](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L244) · [example.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L24)
+Source: [minmea.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-244) · [LMX adapter: geo.lm2:3935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3935) · [example.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-24)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_rmc](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L244)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:244 (minmea: minmea_parse_rmc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-244) · [LMX adapter: geo.lm2:3935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3935)
 
 <a id="scenario-more_science_gps_position"></a>
 **Coordinates from a GPS message**
@@ -525,7 +525,7 @@ include: "../bindings/math.lm2"
 GpsPosition:
     return: int
     run:
-        const_char_ptr: sentence "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A"
+        const: @char: sentence "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A"
         geo\minmea\struct_minmea_sentence_rmc: fix
         Standard\assert(geo\minmea_check(sentence 1))
         Standard\assert(geo\minmea_parse_rmc(@fix sentence) && fix\valid)
@@ -549,7 +549,7 @@ The result is latitude 48.1173° and longitude 11.5166667° within 0.00001°. It
 | Name | LMX type | Meaning |
 |---|---|---|
 | `frame` | `@struct_minmea_sentence_vtg` | Destination record receiving true/magnetic ground course, ground speeds and positioning mode. † |
-| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
+| `sentence` | `const: @char` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 
 **LMX result type:** `native_bool`.
 
@@ -579,7 +579,7 @@ case MINMEA_SENTENCE_VTG: {
 
 Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
-**Call shape [`minmea_parse_vtg`](../geo.lm2#L3969):**
+**Call shape [`minmea_parse_vtg`](../geo.lm2#L3958):**
 
 ```lm2
 geo\minmea\minmea_parse_vtg(input_frame input_sentence)
@@ -587,9 +587,9 @@ geo\minmea\minmea_parse_vtg(input_frame input_sentence)
 
 **C implementation:** [minmea.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-583)
 
-Source: [minmea.h:250](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L250) · [example.c:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L94)
+Source: [minmea.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-250) · [LMX adapter: geo.lm2:3949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3949) · [example.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-94)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_vtg](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L250)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:250 (minmea: minmea_parse_vtg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-250) · [LMX adapter: geo.lm2:3949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3949)
 
 
 <a id="method-capi_18931d033ad88495"></a>
@@ -600,7 +600,7 @@ Source: [minmea.h:250](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `frame` | `@struct_minmea_sentence_zda` | Destination record receiving UTC time, calendar date and local time-zone offsets. † |
-| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
+| `sentence` | `const: @char` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 
 **LMX result type:** `native_bool`.
 
@@ -630,7 +630,7 @@ case MINMEA_SENTENCE_ZDA: {
 
 Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
-**Call shape [`minmea_parse_zda`](../geo.lm2#L3981):**
+**Call shape [`minmea_parse_zda`](../geo.lm2#L3972):**
 
 ```lm2
 geo\minmea\minmea_parse_zda(input_frame input_sentence)
@@ -638,9 +638,9 @@ geo\minmea\minmea_parse_zda(input_frame input_sentence)
 
 **C implementation:** [minmea.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-619)
 
-Source: [minmea.h:251](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L251) · [example.c:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L111)
+Source: [minmea.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-251) · [LMX adapter: geo.lm2:3963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3963) · [example.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-111)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_parse_zda](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L251)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:251 (minmea: minmea_parse_zda)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-251) · [LMX adapter: geo.lm2:3963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3963)
 
 
 <a id="method-capi_2c74ad8341cd0418"></a>
@@ -652,7 +652,7 @@ Rescale a fixed-point value to a different scale. Rounds towards zero.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@const_struct_minmea_float` | Fixed-point value represented by an integer numerator and its scale divisor. † |
+| `f` | `const: @struct_minmea_float` | Fixed-point value represented by an integer numerator and its scale divisor. † |
 | `new_scale` | `int_least32_t` | New divisor used to express the same fixed-point value, with truncation toward zero. † |
 
 **LMX result type:** `int_least32_t`.
@@ -683,17 +683,17 @@ static inline int_least32_t minmea_rescale ( const struct minmea_float * f , int
 
 Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
-**Call shape [`minmea_rescale`](../geo.lm2#L3872):**
+**Call shape [`minmea_rescale`](../geo.lm2#L3845):**
 
 ```lm2
 geo\minmea\minmea_rescale(input_f input_new_scale)
 ```
 
-**Implementation in header:** [minmea.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-266)
+**Implementation in header:** [minmea.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-266) · [LMX adapter: geo.lm2:3836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3836)
 
-Source: [minmea.h:263](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L263) · [minmea.h:266](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L266) · [example.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L30)
+Source: [minmea.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-263) · [LMX adapter: geo.lm2:3836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3836) · [minmea.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-266) · [LMX adapter: geo.lm2:3836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3836) · [example.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-30)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_rescale](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L266)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:266 (minmea: minmea_rescale)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-266) · [LMX adapter: geo.lm2:3836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3836)
 
 
 <a id="method-capi_22cb006ea8444816"></a>
@@ -705,8 +705,8 @@ Scanf-like processor for NMEA sentences. Supports the following formats: c - sin
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
-| `format` | `const_char_ptr` | Field-decoding pattern selecting characters, numbers, strings, date/time fields and optional fields. † |
+| `sentence` | `const: @char` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
+| `format` | `const: @char` | Field-decoding pattern selecting characters, numbers, strings, date/time fields and optional fields. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -723,9 +723,9 @@ bool minmea_scan ( const char * sentence , const char * format , ... )
 
 **C implementation:** [minmea.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-88)
 
-Source: [minmea.h:224](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L224) · [minmea.h:238](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L238)
+Source: [minmea.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-224) · [LMX description: geospatial_minmea.lmx:56](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_minmea.lmx&lang=en#line-56) · [minmea.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-238) · [LMX description: geospatial_minmea.lmx:56](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_minmea.lmx&lang=en#line-56)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_scan](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L238)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:238 (minmea: minmea_scan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-238) · [LMX description: geospatial_minmea.lmx:56](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_minmea.lmx&lang=en#line-56)
 
 
 <a id="method-capi_268fe564b358c56c"></a>
@@ -739,7 +739,7 @@ Get sentence id as string.
 |---|---|---|
 | `id` | `enum_minmea_sentence_id` | NMEA sentence-kind enumeration whose textual identifier is requested. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 const char * minmea_sentence ( enum minmea_sentence_id id )
@@ -747,7 +747,7 @@ const char * minmea_sentence ( enum minmea_sentence_id id )
 
 **Native result:** `const char *`.
 
-**Call shape [`minmea_sentence`](../geo.lm2#L3821):**
+**Call shape [`minmea_sentence`](../geo.lm2#L3788):**
 
 ```lm2
 geo\minmea\minmea_sentence(input_id)
@@ -755,9 +755,9 @@ geo\minmea\minmea_sentence(input_id)
 
 **C implementation:** [minmea.c:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-370)
 
-Source: [minmea.h:214](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L214) · [minmea.h:217](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L217)
+Source: [minmea.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-214) · [LMX adapter: geo.lm2:3782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3782) · [minmea.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-217) · [LMX adapter: geo.lm2:3782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3782)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_sentence](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L217)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:217 (minmea: minmea_sentence)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-217) · [LMX adapter: geo.lm2:3782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3782)
 
 
 <a id="method-capi_a933f08abb88d77f"></a>
@@ -769,7 +769,7 @@ Determine sentence identifier.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
+| `sentence` | `const: @char` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 | `strict` | `native_bool` | True requires a checksum; false permits a sentence without one while still checking any checksum present. † |
 
 **LMX result type:** `enum_minmea_sentence_id`.
@@ -800,7 +800,7 @@ int main(void)
 
 Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
-**Call shape [`minmea_sentence_id`](../geo.lm2#L3847):**
+**Call shape [`minmea_sentence_id`](../geo.lm2#L3817):**
 
 ```lm2
 geo\minmea\minmea_sentence_id(input_sentence input_strict)
@@ -808,9 +808,9 @@ geo\minmea\minmea_sentence_id(input_sentence input_strict)
 
 **C implementation:** [minmea.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-377)
 
-Source: [minmea.h:219](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L219) · [minmea.h:222](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L222) · [example.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L21)
+Source: [minmea.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-219) · [LMX adapter: geo.lm2:3807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3807) · [minmea.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-222) · [LMX adapter: geo.lm2:3807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3807) · [example.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-21)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_sentence_id](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L222)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:222 (minmea: minmea_sentence_id)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-222) · [LMX adapter: geo.lm2:3807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3807)
 
 
 <a id="method-capi_567659d9bef60a12"></a>
@@ -822,8 +822,8 @@ Determine talker identifier.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `talker` | `char_array_3_parameter` | Three-byte destination for the two-character talker identifier and terminating zero. † |
-| `sentence` | `const_char_ptr` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
+| `talker` | `@[]char` | Three-byte destination for the two-character talker identifier and terminating zero. † |
+| `sentence` | `const: @char` | NMEA sentence text containing the talker, sentence type, comma-delimited fields and optional checksum. † |
 
 **LMX result type:** `native_bool`.
 
@@ -833,7 +833,7 @@ bool minmea_talker_id ( char talker [ 3 ] , const char * sentence )
 
 **Native result:** `bool`.
 
-**Call shape [`minmea_talker_id`](../geo.lm2#L3834):**
+**Call shape [`minmea_talker_id`](../geo.lm2#L3802):**
 
 ```lm2
 geo\minmea\minmea_talker_id(input_talker input_sentence)
@@ -841,9 +841,9 @@ geo\minmea\minmea_talker_id(input_talker input_sentence)
 
 **C implementation:** [minmea.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-339)
 
-Source: [minmea.h:209](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L209) · [minmea.h:212](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L212)
+Source: [minmea.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-209) · [LMX adapter: geo.lm2:3793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3793) · [minmea.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-212) · [LMX adapter: geo.lm2:3793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3793)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_talker_id](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L212)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:212 (minmea: minmea_talker_id)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-212) · [LMX adapter: geo.lm2:3793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3793)
 
 
 <a id="method-capi_d7ad54cddeb8a504"></a>
@@ -855,7 +855,7 @@ Convert a raw coordinate to a floating point DD.DDD... value. Returns NaN for "u
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@const_struct_minmea_float` | NMEA latitude or longitude in degrees-and-minutes fixed-point form, to convert to decimal degrees. † |
+| `f` | `const: @struct_minmea_float` | NMEA latitude or longitude in degrees-and-minutes fixed-point form, to convert to decimal degrees. † |
 
 **LMX result type:** `float`.
 
@@ -885,17 +885,17 @@ static inline float minmea_tocoord ( const struct minmea_float * f )
 
 Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
-**Call shape [`minmea_tocoord`](../geo.lm2#L4022):**
+**Call shape [`minmea_tocoord`](../geo.lm2#L4014):**
 
 ```lm2
 geo\minmea\minmea_tocoord(input_f)
 ```
 
-**Implementation in header:** [minmea.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-293)
+**Implementation in header:** [minmea.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-293) · [LMX adapter: geo.lm2:4007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4007)
 
-Source: [minmea.h:289](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L289) · [minmea.h:293](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L293) · [example.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L34)
+Source: [minmea.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-289) · [LMX adapter: geo.lm2:4007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4007) · [minmea.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-293) · [LMX adapter: geo.lm2:4007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4007) · [example.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-34)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_tocoord](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L293)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:293 (minmea: minmea_tocoord)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-293) · [LMX adapter: geo.lm2:4007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4007)
 
 
 <a id="method-capi_5c12e8e371fabc52"></a>
@@ -907,7 +907,7 @@ Convert a fixed-point value to a floating-point value. Returns NaN for "unknown"
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@const_struct_minmea_float` | Fixed-point value represented by an integer numerator and its scale divisor. † |
+| `f` | `const: @struct_minmea_float` | Fixed-point value represented by an integer numerator and its scale divisor. † |
 
 **LMX result type:** `float`.
 
@@ -937,14 +937,14 @@ case MINMEA_SENTENCE_GGA: {
 
 Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
-**Call shape [`minmea_tofloat`](../geo.lm2#L4028):**
+**Call shape [`minmea_tofloat`](../geo.lm2#L4020):**
 
 ```lm2
 geo\minmea\minmea_tofloat(input_f)
 ```
 
-**Implementation in header:** [minmea.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-282)
+**Implementation in header:** [minmea.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-282) · [LMX adapter: geo.lm2:4007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4007)
 
-Source: [minmea.h:278](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L278) · [minmea.h:282](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L282) · [example.c:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L36)
+Source: [minmea.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-278) · [LMX adapter: geo.lm2:4007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4007) · [minmea.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-282) · [LMX adapter: geo.lm2:4007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4007) · [example.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-36)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [Repository: minmea: minmea_tofloat](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L282)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:282 (minmea: minmea_tofloat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-282) · [LMX adapter: geo.lm2:4007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4007)

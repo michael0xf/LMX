@@ -66,7 +66,7 @@ extern decContext * decContextClearStatus ( decContext * , uint32_t )
 
 **Native result:** `decContext *`.
 
-**Call shape [`decContextClearStatus`](../number.lm2#L4308):**
+**Call shape [`decContextClearStatus`](../number.lm2#L4374):**
 
 ```lm2
 number\decimal\decnumber\decContextClearStatus(input_arg1 input_arg2)
@@ -74,7 +74,7 @@ number\decimal\decnumber\decContextClearStatus(input_arg1 input_arg2)
 
 **C implementation:** [decContext.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-54)
 
-Source: [decContext.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L236) · [decContext.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L237) · [decContext.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L54) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decContext.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-236) · [LMX adapter: number.lm2:4365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4365) · [decContext.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-237) · [LMX adapter: number.lm2:4365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4365) · [decContext.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-54) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4365)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -97,7 +97,7 @@ extern decContext * decContextDefault ( decContext * , int32_t )
 
 **Native result:** `decContext *`.
 
-**Call shape [`decContextDefault`](../number.lm2#L4295):**
+**Call shape [`decContextDefault`](../number.lm2#L4360):**
 
 ```lm2
 number\decimal\decnumber\decContextDefault(input_arg1 input_arg2)
@@ -105,7 +105,7 @@ number\decimal\decnumber\decContextDefault(input_arg1 input_arg2)
 
 **C implementation:** [decContext.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-72)
 
-Source: [decContext.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L238) · [decContext.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L72) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decContext.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-238) · [LMX adapter: number.lm2:4352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4352) · [decContext.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-72) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4352)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -127,7 +127,7 @@ extern enum rounding decContextGetRounding ( decContext * )
 
 **Native result:** `enum rounding`.
 
-**Call shape [`decContextGetRounding`](../number.lm2#L6357):**
+**Call shape [`decContextGetRounding`](../number.lm2#L6461):**
 
 ```lm2
 number\decimal\decnumber\decContextGetRounding(input_arg1)
@@ -135,7 +135,7 @@ number\decimal\decnumber\decContextGetRounding(input_arg1)
 
 **C implementation:** [decContext.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-137)
 
-Source: [decContext.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L239) · [decContext.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L132)
+Source: [decContext.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-239) · [LMX adapter: number.lm2:6456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6456) · [decContext.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-132)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -157,7 +157,7 @@ extern uint32_t decContextGetStatus ( decContext * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decContextGetStatus`](../number.lm2#L6366):**
+**Call shape [`decContextGetStatus`](../number.lm2#L6470):**
 
 ```lm2
 number\decimal\decnumber\decContextGetStatus(input_arg1)
@@ -165,7 +165,7 @@ number\decimal\decnumber\decContextGetStatus(input_arg1)
 
 **C implementation:** [decContext.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-149)
 
-Source: [decContext.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L240) · [decContext.c:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L144)
+Source: [decContext.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-240) · [LMX adapter: number.lm2:6465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6465) · [decContext.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-144)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -189,7 +189,7 @@ extern decContext * decContextRestoreStatus ( decContext * , uint32_t , uint32_t
 
 **Native result:** `decContext *`.
 
-**Call shape [`decContextRestoreStatus`](../number.lm2#L4351):**
+**Call shape [`decContextRestoreStatus`](../number.lm2#L4424):**
 
 ```lm2
 number\decimal\decnumber\decContextRestoreStatus(input_arg1 input_arg2 input_arg3)
@@ -197,7 +197,7 @@ number\decimal\decnumber\decContextRestoreStatus(input_arg1 input_arg2 input_arg
 
 **C implementation:** [decContext.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-165)
 
-Source: [decContext.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L241) · [decContext.c:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L165) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decContext.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-241) · [LMX adapter: number.lm2:4414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4414) · [decContext.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-165) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4414)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -220,7 +220,7 @@ extern uint32_t decContextSaveStatus ( decContext * , uint32_t )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decContextSaveStatus`](../number.lm2#L4331):**
+**Call shape [`decContextSaveStatus`](../number.lm2#L4402):**
 
 ```lm2
 number\decimal\decnumber\decContextSaveStatus(input_arg1 input_arg2)
@@ -228,7 +228,7 @@ number\decimal\decnumber\decContextSaveStatus(input_arg1 input_arg2)
 
 **C implementation:** [decContext.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-182)
 
-Source: [decContext.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L242) · [decContext.c:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L182) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decContext.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-242) · [LMX adapter: number.lm2:4394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4394) · [decContext.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-182) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4394)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -251,7 +251,7 @@ extern decContext * decContextSetRounding ( decContext * , enum rounding )
 
 **Native result:** `decContext *`.
 
-**Call shape [`decContextSetRounding`](../number.lm2#L4283):**
+**Call shape [`decContextSetRounding`](../number.lm2#L4347):**
 
 ```lm2
 number\decimal\decnumber\decContextSetRounding(input_arg1 input_arg2)
@@ -259,7 +259,7 @@ number\decimal\decnumber\decContextSetRounding(input_arg1 input_arg2)
 
 **C implementation:** [decContext.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-195)
 
-Source: [decContext.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L243) · [decContext.c:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L189) · [decContext.c:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L190)
+Source: [decContext.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-243) · [LMX adapter: number.lm2:4340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4340) · [decContext.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-189) · [decContext.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-190)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -282,7 +282,7 @@ extern decContext * decContextSetStatus ( decContext * , uint32_t )
 
 **Native result:** `decContext *`.
 
-**Call shape [`decContextSetStatus`](../number.lm2#L4314):**
+**Call shape [`decContextSetStatus`](../number.lm2#L4382):**
 
 ```lm2
 number\decimal\decnumber\decContextSetStatus(input_arg1 input_arg2)
@@ -290,7 +290,7 @@ number\decimal\decnumber\decContextSetStatus(input_arg1 input_arg2)
 
 **C implementation:** [decContext.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-211)
 
-Source: [decContext.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L244) · [decContext.c:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L211) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decContext.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-244) · [LMX adapter: number.lm2:4365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4365) · [decContext.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-211) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4365)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -303,7 +303,7 @@ Source: [decContext.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decContext` | is the context structure to be updated |
-| `arg2` | `const_char_ptr` | is a string exactly equal to one that might be returned by decContextStatusToString |
+| `arg2` | `const: @char` | is a string exactly equal to one that might be returned by decContextStatusToString |
 
 **LMX result type:** `@decContext`.
 
@@ -313,7 +313,7 @@ extern decContext * decContextSetStatusFromString ( decContext * , const char * 
 
 **Native result:** `decContext *`.
 
-**Call shape [`decContextSetStatusFromString`](../number.lm2#L4265):**
+**Call shape [`decContextSetStatusFromString`](../number.lm2#L4329):**
 
 ```lm2
 number\decimal\decnumber\decContextSetStatusFromString(input_arg1 input_arg2)
@@ -321,7 +321,7 @@ number\decimal\decnumber\decContextSetStatusFromString(input_arg1 input_arg2)
 
 **C implementation:** [decContext.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-230)
 
-Source: [decContext.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L245) · [decContext.c:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L219) · [decContext.c:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L220)
+Source: [decContext.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-245) · [LMX adapter: number.lm2:4322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4322) · [decContext.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-219) · [decContext.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-220)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -334,7 +334,7 @@ Source: [decContext.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decContext` | is the context structure to be updated |
-| `arg2` | `const_char_ptr` | is a string exactly equal to one that might be returned by decContextStatusToString |
+| `arg2` | `const: @char` | is a string exactly equal to one that might be returned by decContextStatusToString |
 
 **LMX result type:** `@decContext`.
 
@@ -344,7 +344,7 @@ extern decContext * decContextSetStatusFromStringQuiet ( decContext * , const ch
 
 **Native result:** `decContext *`.
 
-**Call shape [`decContextSetStatusFromStringQuiet`](../number.lm2#L4271):**
+**Call shape [`decContextSetStatusFromStringQuiet`](../number.lm2#L4335):**
 
 ```lm2
 number\decimal\decnumber\decContextSetStatusFromStringQuiet(input_arg1 input_arg2)
@@ -352,7 +352,7 @@ number\decimal\decnumber\decContextSetStatusFromStringQuiet(input_arg1 input_arg
 
 **C implementation:** [decContext.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-281)
 
-Source: [decContext.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L246) · [decContext.c:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L270) · [decContext.c:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L271)
+Source: [decContext.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-246) · [LMX adapter: number.lm2:4322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4322) · [decContext.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-270) · [decContext.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-271)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -375,7 +375,7 @@ extern decContext * decContextSetStatusQuiet ( decContext * , uint32_t )
 
 **Native result:** `decContext *`.
 
-**Call shape [`decContextSetStatusQuiet`](../number.lm2#L4320):**
+**Call shape [`decContextSetStatusQuiet`](../number.lm2#L4390):**
 
 ```lm2
 number\decimal\decnumber\decContextSetStatusQuiet(input_arg1 input_arg2)
@@ -383,7 +383,7 @@ number\decimal\decnumber\decContextSetStatusQuiet(input_arg1 input_arg2)
 
 **C implementation:** [decContext.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-327)
 
-Source: [decContext.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L247) · [decContext.c:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L327) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decContext.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-247) · [LMX adapter: number.lm2:4365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4365) · [decContext.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-327) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4365)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -395,9 +395,9 @@ Source: [decContext.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decContext` | is a context with valid status field |
+| `arg1` | `const: @decContext` | is a context with valid status field |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 extern const char * decContextStatusToString ( const decContext * )
@@ -405,7 +405,7 @@ extern const char * decContextStatusToString ( const decContext * )
 
 **Native result:** `const char *`.
 
-**Call shape [`decContextStatusToString`](../number.lm2#L6037):**
+**Call shape [`decContextStatusToString`](../number.lm2#L6139):**
 
 ```lm2
 number\decimal\decnumber\decContextStatusToString(input_arg1)
@@ -413,7 +413,7 @@ number\decimal\decnumber\decContextStatusToString(input_arg1)
 
 **C implementation:** [decContext.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-339)
 
-Source: [decContext.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L248) · [decContext.c:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L334)
+Source: [decContext.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-248) · [LMX adapter: number.lm2:6134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6134) · [decContext.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-334)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -435,7 +435,7 @@ extern int32_t decContextTestEndian ( uint8_t )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decContextTestEndian`](../number.lm2#L6434):**
+**Call shape [`decContextTestEndian`](../number.lm2#L6538):**
 
 ```lm2
 number\decimal\decnumber\decContextTestEndian(input_arg1)
@@ -455,7 +455,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [decContext.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-377)
 
-Source: [decContext.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L249) · [decContext.c:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L377) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decContext.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-249) · [LMX adapter: number.lm2:6533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6533) · [decContext.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-377) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6533)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -478,7 +478,7 @@ extern uint32_t decContextTestSavedStatus ( uint32_t , uint32_t )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decContextTestSavedStatus`](../number.lm2#L6424):**
+**Call shape [`decContextTestSavedStatus`](../number.lm2#L6528):**
 
 ```lm2
 number\decimal\decnumber\decContextTestSavedStatus(input_arg1 input_arg2)
@@ -486,7 +486,7 @@ number\decimal\decnumber\decContextTestSavedStatus(input_arg1 input_arg2)
 
 **C implementation:** [decContext.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-407)
 
-Source: [decContext.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L250) · [decContext.c:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L407) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decContext.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-250) · [LMX adapter: number.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6521) · [decContext.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-407) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6521)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -509,7 +509,7 @@ extern uint32_t decContextTestStatus ( decContext * , uint32_t )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decContextTestStatus`](../number.lm2#L4337):**
+**Call shape [`decContextTestStatus`](../number.lm2#L4409):**
 
 ```lm2
 number\decimal\decnumber\decContextTestStatus(input_arg1 input_arg2)
@@ -529,7 +529,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [decContext.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-421)
 
-Source: [decContext.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L251) · [decContext.c:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L421) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decContext.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-251) · [LMX adapter: number.lm2:4394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4394) · [decContext.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-421) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4394)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -551,7 +551,7 @@ extern decContext * decContextZeroStatus ( decContext * )
 
 **Native result:** `decContext *`.
 
-**Call shape [`decContextZeroStatus`](../number.lm2#L6348):**
+**Call shape [`decContextZeroStatus`](../number.lm2#L6452):**
 
 ```lm2
 number\decimal\decnumber\decContextZeroStatus(input_arg1)
@@ -559,7 +559,7 @@ number\decimal\decnumber\decContextZeroStatus(input_arg1)
 
 **C implementation:** [decContext.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-433)
 
-Source: [decContext.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L252) · [decContext.c:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L428)
+Source: [decContext.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.h&lang=en#line-252) · [LMX adapter: number.lm2:6447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6447) · [decContext.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-428)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -574,7 +574,7 @@ Computational (result is a decDouble)
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the canonicalized df with sign 0 |
-| `arg2` | `@const_decDouble` | is the decFloat to abs |
+| `arg2` | `const: @decDouble` | is the decFloat to abs |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -585,7 +585,7 @@ extern decDouble * decDoubleAbs ( decDouble * , const decDouble * , decContext *
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleAbs`](../number.lm2#L4710):**
+**Call shape [`decDoubleAbs`](../number.lm2#L4787):**
 
 ```lm2
 number\decimal\decnumber\decDoubleAbs(input_arg1 input_arg2 input_arg3)
@@ -593,7 +593,7 @@ number\decimal\decnumber\decDoubleAbs(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:1069 (decFloatAbs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1069)
 
-Source: [decDouble.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L82) · [decDouble.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L83) · [decBasic.c:1058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1058) · [decDouble.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L69) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1059) · [decBasic.c:1060](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1060)
+Source: [decDouble.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-82) · [LMX adapter: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4777) · [decDouble.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-83) · [LMX adapter: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4777) · [decBasic.c:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1058) · [decDouble.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-69) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4777) · [decBasic.c:1059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1059) · [decBasic.c:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1060)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -606,8 +606,8 @@ Source: [decDouble.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | Destination decimal object receiving the rounded sum of dfl and dfr. † |
-| `arg2` | `@const_decDouble` | Left (dfl) or right (dfr) decimal addend. † |
-| `arg3` | `@const_decDouble` | Left (dfl) or right (dfr) decimal addend. † |
+| `arg2` | `const: @decDouble` | Left (dfl) or right (dfr) decimal addend. † |
+| `arg3` | `const: @decDouble` | Left (dfl) or right (dfr) decimal addend. † |
 | `arg4` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 
 **LMX result type:** `@decDouble`.
@@ -618,7 +618,7 @@ extern decDouble * decDoubleAdd ( decDouble * , const decDouble * , const decDou
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleAdd`](../number.lm2#L4534):**
+**Call shape [`decDoubleAdd`](../number.lm2#L4608):**
 
 ```lm2
 number\decimal\decnumber\decDoubleAdd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -626,7 +626,7 @@ number\decimal\decnumber\decDoubleAdd(input_arg1 input_arg2 input_arg3 input_arg
 
 **C implementation:** [decBasic.c:1102 (decFloatAdd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1102)
 
-Source: [decDouble.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L84) · [decBasic.c:1102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1102) · [decDouble.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L72) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-84) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:1102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1102) · [decDouble.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-72) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal](https://en.wikipedia.org/wiki/Decimal) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -671,8 +671,8 @@ The result is the string 0.30, without binary representation error for tenths; t
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the result of ANDing dfl and dfr |
-| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
-| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg2` | `const: @decDouble` | is the first decFloat (lhs) |
+| `arg3` | `const: @decDouble` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -683,7 +683,7 @@ extern decDouble * decDoubleAnd ( decDouble * , const decDouble * , const decDou
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleAnd`](../number.lm2#L4542):**
+**Call shape [`decDoubleAnd`](../number.lm2#L4616):**
 
 ```lm2
 number\decimal\decnumber\decDoubleAnd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -691,7 +691,7 @@ number\decimal\decnumber\decDoubleAnd(input_arg1 input_arg2 input_arg3 input_arg
 
 **C implementation:** [decBasic.c:1582 (decFloatAnd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1582)
 
-Source: [decDouble.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L85) · [decBasic.c:1573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1573) · [decDouble.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L73) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1574) · [decBasic.c:1575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1575) · [decBasic.c:1576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1576)
+Source: [decDouble.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-85) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1573) · [decDouble.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-73) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:1574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1574) · [decBasic.c:1575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1575) · [decBasic.c:1576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1576)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -706,7 +706,7 @@ Copies
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the canonicalized df |
-| `arg2` | `@const_decDouble` | is the decFloat to copy and make canonical |
+| `arg2` | `const: @decDouble` | is the decFloat to copy and make canonical |
 
 **LMX result type:** `@decDouble`.
 
@@ -716,7 +716,7 @@ extern decDouble * decDoubleCanonical ( decDouble * , const decDouble * )
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleCanonical`](../number.lm2#L4454):**
+**Call shape [`decDoubleCanonical`](../number.lm2#L4527):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCanonical(input_arg1 input_arg2)
@@ -736,7 +736,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [decBasic.c:1611 (decFloatCanonical)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1611)
 
-Source: [decDouble.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L120) · [decDouble.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L121) · [decBasic.c:1605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1605) · [decDouble.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L107) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1606)
+Source: [decDouble.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-120) · [LMX adapter: number.lm2:4519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4519) · [decDouble.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-121) · [LMX adapter: number.lm2:4519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4519) · [decBasic.c:1605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1605) · [decDouble.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-107) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4519) · [decBasic.c:1606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1606)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -750,7 +750,7 @@ Non-computational
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | is the decFloat to test |
+| `arg1` | `const: @decDouble` | is the decFloat to test |
 
 **LMX result type:** `enum_decClass`.
 
@@ -760,7 +760,7 @@ extern enum decClass decDoubleClass ( const decDouble * )
 
 **Native result:** `enum decClass`.
 
-**Call shape [`decDoubleClass`](../number.lm2#L6068):**
+**Call shape [`decDoubleClass`](../number.lm2#L6170):**
 
 ```lm2
 number\decimal\decnumber\decDoubleClass(input_arg1)
@@ -773,7 +773,7 @@ Collect the inputs of `decDoubleClass` in one method description.
 
 ```lm2
 ReadDecDoubleClass:
-    @number\decimal\decnumber\const_decDouble: inputDecDouble1
+    const: @number\decimal\decnumber\decDouble: inputDecDouble1
     return: number\decimal\decnumber\enum_decClass
     run:
         return: number\decimal\decnumber\decDoubleClass(inputDecDouble1)
@@ -783,7 +783,7 @@ Calling `run` yields a `enum_decClass` value that another method of the same inp
 
 **C implementation:** [decBasic.c:1621 (decFloatClass)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1621)
 
-Source: [decDouble.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L127) · [decDouble.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L128) · [decBasic.c:1618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1618) · [decDouble.c:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L114) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-127) · [LMX adapter: number.lm2:6164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6164) · [decDouble.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-128) · [LMX adapter: number.lm2:6164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6164) · [decBasic.c:1618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1618) · [decDouble.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-114) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6164)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -795,9 +795,9 @@ Source: [decDouble.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | is the decFloat to test |
+| `arg1` | `const: @decDouble` | is the decFloat to test |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 extern const char * decDoubleClassString ( const decDouble * )
@@ -805,7 +805,7 @@ extern const char * decDoubleClassString ( const decDouble * )
 
 **Native result:** `const char *`.
 
-**Call shape [`decDoubleClassString`](../number.lm2#L6058):**
+**Call shape [`decDoubleClassString`](../number.lm2#L6160):**
 
 ```lm2
 number\decimal\decnumber\decDoubleClassString(input_arg1)
@@ -813,7 +813,7 @@ number\decimal\decnumber\decDoubleClassString(input_arg1)
 
 **C implementation:** [decBasic.c:1653 (decFloatClassString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1653)
 
-Source: [decDouble.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L129) · [decBasic.c:1650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1650) · [decDouble.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L117) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-129) · [LMX adapter: number.lm2:6155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6155) · [decBasic.c:1650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1650) · [decDouble.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-117) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6155)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -828,8 +828,8 @@ Comparisons
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the result of comparing dfl and dfr |
-| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
-| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg2` | `const: @decDouble` | is the first decFloat (lhs) |
+| `arg3` | `const: @decDouble` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -840,7 +840,7 @@ extern decDouble * decDoubleCompare ( decDouble * , const decDouble * , const de
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleCompare`](../number.lm2#L4551):**
+**Call shape [`decDoubleCompare`](../number.lm2#L4625):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCompare(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -848,7 +848,7 @@ number\decimal\decnumber\decDoubleCompare(input_arg1 input_arg2 input_arg3 input
 
 **C implementation:** [decBasic.c:1677 (decFloatCompare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1677)
 
-Source: [decDouble.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L114) · [decDouble.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L115) · [decBasic.c:1671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1671) · [decDouble.c:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L101) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1672) · [decBasic.c:1673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1673) · [decBasic.c:1674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1674)
+Source: [decDouble.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-114) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decDouble.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-115) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:1671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1671) · [decDouble.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-101) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:1672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1672) · [decBasic.c:1673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1673) · [decBasic.c:1674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1674)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -861,8 +861,8 @@ Source: [decDouble.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the result of comparing dfl and dfr |
-| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
-| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg2` | `const: @decDouble` | is the first decFloat (lhs) |
+| `arg3` | `const: @decDouble` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -873,7 +873,7 @@ extern decDouble * decDoubleCompareSignal ( decDouble * , const decDouble * , co
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleCompareSignal`](../number.lm2#L4559):**
+**Call shape [`decDoubleCompareSignal`](../number.lm2#L4633):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -881,7 +881,7 @@ number\decimal\decnumber\decDoubleCompareSignal(input_arg1 input_arg2 input_arg3
 
 **C implementation:** [decBasic.c:1701 (decFloatCompareSignal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1701)
 
-Source: [decDouble.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L116) · [decBasic.c:1695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1695) · [decDouble.c:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L104) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1696) · [decBasic.c:1697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1697) · [decBasic.c:1698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1698)
+Source: [decDouble.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-116) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:1695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1695) · [decDouble.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-104) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:1696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1696) · [decBasic.c:1697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1697) · [decBasic.c:1698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1698)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -894,8 +894,8 @@ Source: [decDouble.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the result of comparing dfl and dfr |
-| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
-| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg2` | `const: @decDouble` | is the first decFloat (lhs) |
+| `arg3` | `const: @decDouble` | is the second decFloat (rhs) |
 
 **LMX result type:** `@decDouble`.
 
@@ -905,7 +905,7 @@ extern decDouble * decDoubleCompareTotal ( decDouble * , const decDouble * , con
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleCompareTotal`](../number.lm2#L4486):**
+**Call shape [`decDoubleCompareTotal`](../number.lm2#L4559):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCompareTotal(input_arg1 input_arg2 input_arg3)
@@ -913,7 +913,7 @@ number\decimal\decnumber\decDoubleCompareTotal(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:1727 (decFloatCompareTotal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1727)
 
-Source: [decDouble.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L117) · [decBasic.c:1722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1722) · [decDouble.c:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L105) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1723) · [decBasic.c:1724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1724)
+Source: [decDouble.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-117) · [LMX adapter: number.lm2:4550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4550) · [decBasic.c:1722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1722) · [decDouble.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-105) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4550) · [decBasic.c:1723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1723) · [decBasic.c:1724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1724)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -926,8 +926,8 @@ Source: [decDouble.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the result of comparing abs(dfl) and abs(dfr) |
-| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
-| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg2` | `const: @decDouble` | is the first decFloat (lhs) |
+| `arg3` | `const: @decDouble` | is the second decFloat (rhs) |
 
 **LMX result type:** `@decDouble`.
 
@@ -937,7 +937,7 @@ extern decDouble * decDoubleCompareTotalMag ( decDouble * , const decDouble * , 
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleCompareTotalMag`](../number.lm2#L4493):**
+**Call shape [`decDoubleCompareTotalMag`](../number.lm2#L4566):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCompareTotalMag(input_arg1 input_arg2 input_arg3)
@@ -945,7 +945,7 @@ number\decimal\decnumber\decDoubleCompareTotalMag(input_arg1 input_arg2 input_ar
 
 **C implementation:** [decBasic.c:1793 (decFloatCompareTotalMag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1793)
 
-Source: [decDouble.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L118) · [decBasic.c:1788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1788) · [decDouble.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L106) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1789) · [decBasic.c:1790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1790)
+Source: [decDouble.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-118) · [LMX adapter: number.lm2:4550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4550) · [decBasic.c:1788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1788) · [decDouble.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-106) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4550) · [decBasic.c:1789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1789) · [decBasic.c:1790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1790)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -958,7 +958,7 @@ Source: [decDouble.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the copy of dfl |
-| `arg2` | `@const_decDouble` | is the decFloat to copy |
+| `arg2` | `const: @decDouble` | is the decFloat to copy |
 
 **LMX result type:** `@decDouble`.
 
@@ -968,7 +968,7 @@ extern decDouble * decDoubleCopy ( decDouble * , const decDouble * )
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleCopy`](../number.lm2#L4460):**
+**Call shape [`decDoubleCopy`](../number.lm2#L4533):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCopy(input_arg1 input_arg2)
@@ -976,7 +976,7 @@ number\decimal\decnumber\decDoubleCopy(input_arg1 input_arg2)
 
 **C implementation:** [decBasic.c:1817 (decFloatCopy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1817)
 
-Source: [decDouble.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L122) · [decBasic.c:1811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1811) · [decDouble.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L110) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1812)
+Source: [decDouble.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-122) · [LMX adapter: number.lm2:4519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4519) · [decBasic.c:1811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1811) · [decDouble.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-110) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4519) · [decBasic.c:1812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1812)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -989,7 +989,7 @@ Source: [decDouble.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the copy of dfl with sign bit 0 |
-| `arg2` | `@const_decDouble` | is the decFloat to copy |
+| `arg2` | `const: @decDouble` | is the decFloat to copy |
 
 **LMX result type:** `@decDouble`.
 
@@ -999,7 +999,7 @@ extern decDouble * decDoubleCopyAbs ( decDouble * , const decDouble * )
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleCopyAbs`](../number.lm2#L4466):**
+**Call shape [`decDoubleCopyAbs`](../number.lm2#L4539):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCopyAbs(input_arg1 input_arg2)
@@ -1007,7 +1007,7 @@ number\decimal\decnumber\decDoubleCopyAbs(input_arg1 input_arg2)
 
 **C implementation:** [decBasic.c:1831 (decFloatCopyAbs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1831)
 
-Source: [decDouble.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L123) · [decBasic.c:1825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1825) · [decDouble.c:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L111) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1826)
+Source: [decDouble.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-123) · [LMX adapter: number.lm2:4519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4519) · [decBasic.c:1825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1825) · [decDouble.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-111) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4519) · [decBasic.c:1826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1826)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1020,7 +1020,7 @@ Source: [decDouble.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the copy of dfl with sign bit inverted |
-| `arg2` | `@const_decDouble` | is the decFloat to copy |
+| `arg2` | `const: @decDouble` | is the decFloat to copy |
 
 **LMX result type:** `@decDouble`.
 
@@ -1030,7 +1030,7 @@ extern decDouble * decDoubleCopyNegate ( decDouble * , const decDouble * )
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleCopyNegate`](../number.lm2#L4472):**
+**Call shape [`decDoubleCopyNegate`](../number.lm2#L4545):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCopyNegate(input_arg1 input_arg2)
@@ -1038,7 +1038,7 @@ number\decimal\decnumber\decDoubleCopyNegate(input_arg1 input_arg2)
 
 **C implementation:** [decBasic.c:1846 (decFloatCopyNegate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1846)
 
-Source: [decDouble.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L124) · [decBasic.c:1840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1840) · [decDouble.c:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L112) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1841](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1841)
+Source: [decDouble.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-124) · [LMX adapter: number.lm2:4519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4519) · [decBasic.c:1840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1840) · [decDouble.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-112) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4519) · [decBasic.c:1841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1841)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1051,8 +1051,8 @@ Source: [decDouble.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the result of copying dfl with the sign of dfr |
-| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
-| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg2` | `const: @decDouble` | is the first decFloat (lhs) |
+| `arg3` | `const: @decDouble` | is the second decFloat (rhs) |
 
 **LMX result type:** `@decDouble`.
 
@@ -1062,7 +1062,7 @@ extern decDouble * decDoubleCopySign ( decDouble * , const decDouble * , const d
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleCopySign`](../number.lm2#L4500):**
+**Call shape [`decDoubleCopySign`](../number.lm2#L4573):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCopySign(input_arg1 input_arg2 input_arg3)
@@ -1070,7 +1070,7 @@ number\decimal\decnumber\decDoubleCopySign(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:1862 (decFloatCopySign)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1862)
 
-Source: [decDouble.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L125) · [decBasic.c:1855](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1855) · [decDouble.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L113) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1856](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1856) · [decBasic.c:1857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1857)
+Source: [decDouble.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-125) · [LMX adapter: number.lm2:4550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4550) · [decBasic.c:1855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1855) · [decDouble.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-113) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4550) · [decBasic.c:1856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1856) · [decBasic.c:1857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1857)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1082,7 +1082,7 @@ Source: [decDouble.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Decimal value whose coefficient digit count is returned. † |
+| `arg1` | `const: @decDouble` | Decimal value whose coefficient digit count is returned. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1092,7 +1092,7 @@ extern uint32_t decDoubleDigits ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleDigits`](../number.lm2#L6086):**
+**Call shape [`decDoubleDigits`](../number.lm2#L6188):**
 
 ```lm2
 number\decimal\decnumber\decDoubleDigits(input_arg1)
@@ -1100,7 +1100,7 @@ number\decimal\decnumber\decDoubleDigits(input_arg1)
 
 **C implementation:** [decBasic.c:1891 (decFloatDigits)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1891)
 
-Source: [decDouble.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L130) · [decBasic.c:1891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1891)
+Source: [decDouble.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-130) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183) · [decBasic.c:1891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1891)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1113,8 +1113,8 @@ Source: [decDouble.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the result of dividing dfl by dfr: |
-| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
-| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg2` | `const: @decDouble` | is the first decFloat (lhs) |
+| `arg3` | `const: @decDouble` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -1125,7 +1125,7 @@ extern decDouble * decDoubleDivide ( decDouble * , const decDouble * , const dec
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleDivide`](../number.lm2#L4567):**
+**Call shape [`decDoubleDivide`](../number.lm2#L4641):**
 
 ```lm2
 number\decimal\decnumber\decDoubleDivide(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1133,7 +1133,7 @@ number\decimal\decnumber\decDoubleDivide(input_arg1 input_arg2 input_arg3 input_
 
 **C implementation:** [decBasic.c:1963 (decFloatDivide)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1963)
 
-Source: [decDouble.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L86) · [decBasic.c:1955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1955) · [decDouble.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L74) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1956](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1956) · [decBasic.c:1957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1957) · [decBasic.c:1958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1958)
+Source: [decDouble.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-86) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:1955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1955) · [decDouble.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-74) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:1956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1956) · [decBasic.c:1957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1957) · [decBasic.c:1958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1958)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal](https://en.wikipedia.org/wiki/Decimal) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1146,8 +1146,8 @@ Source: [decDouble.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the result of dividing dfl by dfr: |
-| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
-| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg2` | `const: @decDouble` | is the first decFloat (lhs) |
+| `arg3` | `const: @decDouble` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -1158,7 +1158,7 @@ extern decDouble * decDoubleDivideInteger ( decDouble * , const decDouble * , co
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleDivideInteger`](../number.lm2#L4575):**
+**Call shape [`decDoubleDivideInteger`](../number.lm2#L4649):**
 
 ```lm2
 number\decimal\decnumber\decDoubleDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1166,7 +1166,7 @@ number\decimal\decnumber\decDoubleDivideInteger(input_arg1 input_arg2 input_arg3
 
 **C implementation:** [decBasic.c:1979 (decFloatDivideInteger)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1979)
 
-Source: [decDouble.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L87) · [decBasic.c:1972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1972) · [decDouble.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L75) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1973) · [decBasic.c:1974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1974) · [decBasic.c:1975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1975)
+Source: [decDouble.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-87) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:1972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1972) · [decDouble.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-75) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:1973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1973) · [decBasic.c:1974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1974) · [decBasic.c:1975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1975)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1179,9 +1179,9 @@ Source: [decDouble.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the result of (dfl*dfr)+dff with a single rounding |
-| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
-| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
-| `arg4` | `@const_decDouble` | is the final decFloat (fhs) |
+| `arg2` | `const: @decDouble` | is the first decFloat (lhs) |
+| `arg3` | `const: @decDouble` | is the second decFloat (rhs) |
+| `arg4` | `const: @decDouble` | is the final decFloat (fhs) |
 | `arg5` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -1192,7 +1192,7 @@ extern decDouble * decDoubleFMA ( decDouble * , const decDouble * , const decDou
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleFMA`](../number.lm2#L4518):**
+**Call shape [`decDoubleFMA`](../number.lm2#L4591):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1200,7 +1200,7 @@ number\decimal\decnumber\decDoubleFMA(input_arg1 input_arg2 input_arg3 input_arg
 
 **C implementation:** [decBasic.c:1996 (decFloatFMA)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1996)
 
-Source: [decDouble.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L88) · [decBasic.c:1988](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1988) · [decDouble.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L76) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1989) · [decBasic.c:1990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1990) · [decBasic.c:1991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1991) · [decBasic.c:1992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1992)
+Source: [decDouble.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-88) · [LMX adapter: number.lm2:4578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4578) · [decBasic.c:1988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1988) · [decDouble.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-76) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4578) · [decBasic.c:1989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1989) · [decBasic.c:1990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1990) · [decBasic.c:1991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1991) · [decBasic.c:1992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1992)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal](https://en.wikipedia.org/wiki/Decimal) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1216,7 +1216,7 @@ Utilities and conversions, extractors, etc.)
 |---|---|---|
 | `arg1` | `@decDouble` | is the target decFloat |
 | `arg2` | `int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
-| `arg3` | `const_uint8_t_ptr` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. All bytes must be in 0-9; results are undefined otherwise. |
+| `arg3` | `const: @uint8_t` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. All bytes must be in 0-9; results are undefined otherwise. |
 | `arg4` | `int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
 
 **LMX result type:** `@decDouble`.
@@ -1227,7 +1227,7 @@ extern decDouble * decDoubleFromBCD ( decDouble * , int32_t , const uint8_t * , 
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleFromBCD`](../number.lm2#L4441):**
+**Call shape [`decDoubleFromBCD`](../number.lm2#L4514):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1235,7 +1235,7 @@ number\decimal\decnumber\decDoubleFromBCD(input_arg1 input_arg2 input_arg3 input
 
 **C implementation:** [decCommon.c:577 (decFloatFromBCD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-577)
 
-Source: [decDouble.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L58) · [decDouble.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L59) · [decCommon.c:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L565) · [decDouble.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L45) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L566) · [decCommon.c:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L568) · [decCommon.c:572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L572)
+Source: [decDouble.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-58) · [LMX adapter: number.lm2:4499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4499) · [decDouble.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-59) · [LMX adapter: number.lm2:4499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4499) · [decCommon.c:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-565) · [decDouble.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-45) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4499) · [decCommon.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-566) · [decCommon.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-568) · [decCommon.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-572)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1258,7 +1258,7 @@ extern decDouble * decDoubleFromInt32 ( decDouble * , int32_t )
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleFromInt32`](../number.lm2#L4393):**
+**Call shape [`decDoubleFromInt32`](../number.lm2#L4466):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromInt32(input_arg1 input_arg2)
@@ -1266,7 +1266,7 @@ number\decimal\decnumber\decDoubleFromInt32(input_arg1 input_arg2)
 
 **C implementation:** [decBasic.c:2274 (decFloatFromInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2274)
 
-Source: [decDouble.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L60) · [decBasic.c:2274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2274) · [decDouble.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L48) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-60) · [LMX adapter: number.lm2:4459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4459) · [decBasic.c:2274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2274) · [decDouble.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-48) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4459)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1280,7 +1280,7 @@ Source: [decDouble.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `arg1` | `@decDouble` | is the target decFloat |
 | `arg2` | `int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
-| `arg3` | `const_uint8_t_ptr` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) is ignored if df is a NaN and all except sign are ignored if df is infinite. For DOUBLE and QUAD the first (pad) nibble is also ignored in all cases. All coefficient nibbles must be in 0-9 and sign in A-F; results are undefined otherwise. |
+| `arg3` | `const: @uint8_t` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) is ignored if df is a NaN and all except sign are ignored if df is infinite. For DOUBLE and QUAD the first (pad) nibble is also ignored in all cases. All coefficient nibbles must be in 0-9 and sign in A-F; results are undefined otherwise. |
 
 **LMX result type:** `@decDouble`.
 
@@ -1290,7 +1290,7 @@ extern decDouble * decDoubleFromPacked ( decDouble * , int32_t , const uint8_t *
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleFromPacked`](../number.lm2#L4411):**
+**Call shape [`decDoubleFromPacked`](../number.lm2#L4484):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromPacked(input_arg1 input_arg2 input_arg3)
@@ -1298,7 +1298,7 @@ number\decimal\decnumber\decDoubleFromPacked(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decCommon.c:664 (decFloatFromPacked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-664)
 
-Source: [decDouble.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L61) · [decCommon.c:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L651) · [decDouble.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L49) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L652) · [decCommon.c:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L654)
+Source: [decDouble.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-61) · [LMX adapter: number.lm2:4471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4471) · [decCommon.c:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-651) · [decDouble.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-49) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4471) · [decCommon.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-652) · [decCommon.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-654)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1312,7 +1312,7 @@ Source: [decDouble.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `arg1` | `@decDouble` | is the target decFloat |
 | `arg2` | `int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
-| `arg3` | `const_uint8_t_ptr` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) must be 0 if df is a NaN and all digits must be 0 if df is infinite. For DOUBLE and QUAD the first (pad) nibble must be 0. All coefficient nibbles must be in 0-9 and sign in A-F. |
+| `arg3` | `const: @uint8_t` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) must be 0 if df is a NaN and all digits must be 0 if df is infinite. For DOUBLE and QUAD the first (pad) nibble must be 0. All coefficient nibbles must be in 0-9 and sign in A-F. |
 
 **LMX result type:** `@decDouble`.
 
@@ -1322,7 +1322,7 @@ extern decDouble * decDoubleFromPackedChecked ( decDouble * , int32_t , const ui
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleFromPackedChecked`](../number.lm2#L4421):**
+**Call shape [`decDoubleFromPackedChecked`](../number.lm2#L4494):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromPackedChecked(input_arg1 input_arg2 input_arg3)
@@ -1330,7 +1330,7 @@ number\decimal\decnumber\decDoubleFromPackedChecked(input_arg1 input_arg2 input_
 
 **C implementation:** [decCommon.c:708 (decFloatFromPackedChecked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-708)
 
-Source: [decDouble.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L62) · [decCommon.c:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L693) · [decDouble.c:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L50) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L694) · [decCommon.c:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L696)
+Source: [decDouble.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-62) · [LMX adapter: number.lm2:4471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4471) · [decCommon.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-693) · [decDouble.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-50) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4471) · [decCommon.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-694) · [decCommon.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-696)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1343,7 +1343,7 @@ Source: [decDouble.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | is the decFloat format number which gets the result of the conversion |
-| `arg2` | `const_char_ptr` | is the character string which should contain a valid number (which may be a special value), \0-terminated If there are too many significant digits in the coefficient it will be rounded. |
+| `arg2` | `const: @char` | is the character string which should contain a valid number (which may be a special value), \0-terminated If there are too many significant digits in the coefficient it will be rounded. |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -1354,7 +1354,7 @@ extern decDouble * decDoubleFromString ( decDouble * , const char * , decContext
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleFromString`](../number.lm2#L4366):**
+**Call shape [`decDoubleFromString`](../number.lm2#L4439):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromString(input_arg1 input_arg2 input_arg3)
@@ -1362,7 +1362,7 @@ number\decimal\decnumber\decDoubleFromString(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decCommon.c:776 (decFloatFromString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-776)
 
-Source: [decDouble.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L63) · [decCommon.c:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L757) · [decDouble.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L51) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L759) · [decCommon.c:763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L763)
+Source: [decDouble.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-63) · [LMX adapter: number.lm2:4429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4429) · [decCommon.c:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-757) · [decDouble.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-51) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4429) · [decCommon.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-759) · [decCommon.c:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-763)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1385,7 +1385,7 @@ extern decDouble * decDoubleFromUInt32 ( decDouble * , uint32_t )
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleFromUInt32`](../number.lm2#L4822):**
+**Call shape [`decDoubleFromUInt32`](../number.lm2#L4902):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromUInt32(input_arg1 input_arg2)
@@ -1393,7 +1393,7 @@ number\decimal\decnumber\decDoubleFromUInt32(input_arg1 input_arg2)
 
 **C implementation:** [decBasic.c:2309 (decFloatFromUInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2309)
 
-Source: [decDouble.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L64) · [decBasic.c:2309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2309) · [decDouble.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L52) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-64) · [LMX adapter: number.lm2:4895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4895) · [decBasic.c:2309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2309) · [decDouble.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-52) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4895)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1406,7 +1406,7 @@ Source: [decDouble.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | is the decFloat format number which gets the result of the conversion |
-| `arg2` | `@const_decQuad` | is the decFloatWider format number which will be narrowed |
+| `arg2` | `const: @decQuad` | is the decFloatWider format number which will be narrowed |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -1417,7 +1417,7 @@ extern decDouble * decDoubleFromWider ( decDouble * , const decQuad * , decConte
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleFromWider`](../number.lm2#L4796):**
+**Call shape [`decDoubleFromWider`](../number.lm2#L4876):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromWider(input_arg1 input_arg2 input_arg3)
@@ -1425,7 +1425,7 @@ number\decimal\decnumber\decDoubleFromWider(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decCommon.c:1018 (decFloatFromWider)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1018)
 
-Source: [decDouble.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L65) · [decCommon.c:1007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1007) · [decDouble.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L53) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1009) · [decCommon.c:1010](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1010)
+Source: [decDouble.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-65) · [LMX adapter: number.lm2:4867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4867) · [decCommon.c:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1007) · [decDouble.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-53) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4867) · [decCommon.c:1009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1009) · [decCommon.c:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1010)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1437,7 +1437,7 @@ Source: [decDouble.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | is the decFloat from which to extract the coefficient |
+| `arg1` | `const: @decDouble` | is the decFloat from which to extract the coefficient |
 | `arg2` | `@uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
 
 **LMX result type:** `int32_t`.
@@ -1448,7 +1448,7 @@ extern int32_t decDoubleGetCoefficient ( const decDouble * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decDoubleGetCoefficient`](../number.lm2#L3896):**
+**Call shape [`decDoubleGetCoefficient`](../number.lm2#L3950):**
 
 ```lm2
 number\decimal\decnumber\decDoubleGetCoefficient(input_arg1 input_arg2)
@@ -1456,7 +1456,7 @@ number\decimal\decnumber\decDoubleGetCoefficient(input_arg1 input_arg2)
 
 **C implementation:** [decCommon.c:1058 (decFloatGetCoefficient)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1058)
 
-Source: [decDouble.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L66) · [decCommon.c:1047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1047) · [decDouble.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L54) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1048)
+Source: [decDouble.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-66) · [LMX adapter: number.lm2:3942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3942) · [decCommon.c:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1047) · [decDouble.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-54) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:3942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3942) · [decCommon.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1048)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1468,7 +1468,7 @@ Source: [decDouble.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | is the decFloat from which to extract the exponent |
+| `arg1` | `const: @decDouble` | is the decFloat from which to extract the exponent |
 
 **LMX result type:** `int32_t`.
 
@@ -1478,7 +1478,7 @@ extern int32_t decDoubleGetExponent ( const decDouble * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decDoubleGetExponent`](../number.lm2#L6077):**
+**Call shape [`decDoubleGetExponent`](../number.lm2#L6179):**
 
 ```lm2
 number\decimal\decnumber\decDoubleGetExponent(input_arg1)
@@ -1486,7 +1486,7 @@ number\decimal\decnumber\decDoubleGetExponent(input_arg1)
 
 **C implementation:** [decCommon.c:1078 (decFloatGetExponent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1078)
 
-Source: [decDouble.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L67) · [decCommon.c:1070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1070) · [decDouble.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L55) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-67) · [LMX adapter: number.lm2:6174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6174) · [decCommon.c:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1070) · [decDouble.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-55) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6174)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1499,7 +1499,7 @@ Source: [decDouble.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the result of INVERTing df |
-| `arg2` | `@const_decDouble` | is the decFloat to invert |
+| `arg2` | `const: @decDouble` | is the decFloat to invert |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -1510,7 +1510,7 @@ extern decDouble * decDoubleInvert ( decDouble * , const decDouble * , decContex
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleInvert`](../number.lm2#L4717):**
+**Call shape [`decDoubleInvert`](../number.lm2#L4794):**
 
 ```lm2
 number\decimal\decnumber\decDoubleInvert(input_arg1 input_arg2 input_arg3)
@@ -1518,7 +1518,7 @@ number\decimal\decnumber\decDoubleInvert(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:2339 (decFloatInvert)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2339)
 
-Source: [decDouble.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L89) · [decBasic.c:2331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2331) · [decDouble.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L77) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2332) · [decBasic.c:2333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2333)
+Source: [decDouble.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-89) · [LMX adapter: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4777) · [decBasic.c:2331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2331) · [decDouble.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-77) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4777) · [decBasic.c:2332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2332) · [decBasic.c:2333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2333)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1530,7 +1530,7 @@ Source: [decDouble.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Decimal operand tested for canonical encoding. † |
+| `arg1` | `const: @decDouble` | Decimal operand tested for canonical encoding. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1540,7 +1540,7 @@ extern uint32_t decDoubleIsCanonical ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsCanonical`](../number.lm2#L6091):**
+**Call shape [`decDoubleIsCanonical`](../number.lm2#L6193):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsCanonical(input_arg1)
@@ -1548,7 +1548,7 @@ number\decimal\decnumber\decDoubleIsCanonical(input_arg1)
 
 **C implementation:** [decBasic.c:2367 (decFloatIsCanonical)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2367)
 
-Source: [decDouble.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L131) · [decBasic.c:2367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2367) · [decDouble.c:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L119) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-131) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183) · [decBasic.c:2367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2367) · [decDouble.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-119) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1560,7 +1560,7 @@ Source: [decDouble.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Decimal operand tested for finiteness. † |
+| `arg1` | `const: @decDouble` | Decimal operand tested for finiteness. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1570,7 +1570,7 @@ extern uint32_t decDoubleIsFinite ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsFinite`](../number.lm2#L6096):**
+**Call shape [`decDoubleIsFinite`](../number.lm2#L6198):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsFinite(input_arg1)
@@ -1578,7 +1578,7 @@ number\decimal\decnumber\decDoubleIsFinite(input_arg1)
 
 **C implementation:** [decBasic.c:2409 (decFloatIsFinite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2409)
 
-Source: [decDouble.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L132) · [decBasic.c:2409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2409) · [decDouble.c:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L120) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-132) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183) · [decBasic.c:2409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2409) · [decDouble.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-120) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1590,7 +1590,7 @@ Source: [decDouble.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Decimal operand tested for infinity. † |
+| `arg1` | `const: @decDouble` | Decimal operand tested for infinity. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1600,7 +1600,7 @@ extern uint32_t decDoubleIsInfinite ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsInfinite`](../number.lm2#L6101):**
+**Call shape [`decDoubleIsInfinite`](../number.lm2#L6203):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsInfinite(input_arg1)
@@ -1608,7 +1608,7 @@ number\decimal\decnumber\decDoubleIsInfinite(input_arg1)
 
 **C implementation:** [decBasic.c:2412 (decFloatIsInfinite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2412)
 
-Source: [decDouble.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L133) · [decBasic.c:2412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2412) · [decDouble.c:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L121) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-133) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183) · [decBasic.c:2412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2412) · [decDouble.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-121) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1620,7 +1620,7 @@ Source: [decDouble.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Decimal operand tested for integral numerical value. † |
+| `arg1` | `const: @decDouble` | Decimal operand tested for integral numerical value. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1630,7 +1630,7 @@ extern uint32_t decDoubleIsInteger ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsInteger`](../number.lm2#L6106):**
+**Call shape [`decDoubleIsInteger`](../number.lm2#L6208):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsInteger(input_arg1)
@@ -1638,7 +1638,7 @@ number\decimal\decnumber\decDoubleIsInteger(input_arg1)
 
 **C implementation:** [decBasic.c:2415 (decFloatIsInteger)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2415)
 
-Source: [decDouble.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L134) · [decBasic.c:2415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2415) · [decDouble.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L122) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-134) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183) · [decBasic.c:2415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2415) · [decDouble.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-122) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1650,7 +1650,7 @@ Source: [decDouble.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Decimal operand tested for nonnegative exponent-zero value containing only coefficient digits 0 and 1. † |
+| `arg1` | `const: @decDouble` | Decimal operand tested for nonnegative exponent-zero value containing only coefficient digits 0 and 1. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1660,7 +1660,7 @@ extern uint32_t decDoubleIsLogical ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsLogical`](../number.lm2#L6111):**
+**Call shape [`decDoubleIsLogical`](../number.lm2#L6214):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsLogical(input_arg1)
@@ -1668,7 +1668,7 @@ number\decimal\decnumber\decDoubleIsLogical(input_arg1)
 
 **C implementation:** [decBasic.c:2418 (decFloatIsLogical)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2418)
 
-Source: [decDouble.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L135) · [decBasic.c:2418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2418) · [decDouble.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L123) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-135) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183) · [decBasic.c:2418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2418) · [decDouble.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-123) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1680,7 +1680,7 @@ Source: [decDouble.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Decimal operand tested for NaN classification. † |
+| `arg1` | `const: @decDouble` | Decimal operand tested for NaN classification. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1690,7 +1690,7 @@ extern uint32_t decDoubleIsNaN ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsNaN`](../number.lm2#L6116):**
+**Call shape [`decDoubleIsNaN`](../number.lm2#L6219):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsNaN(input_arg1)
@@ -1698,7 +1698,7 @@ number\decimal\decnumber\decDoubleIsNaN(input_arg1)
 
 **C implementation:** [decBasic.c:2421 (decFloatIsNaN)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2421)
 
-Source: [decDouble.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L136) · [decBasic.c:2421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2421) · [decDouble.c:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L124) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-136) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183) · [decBasic.c:2421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2421) · [decDouble.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-124) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1710,7 +1710,7 @@ Source: [decDouble.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Decimal operand tested for negative numerical sign. † |
+| `arg1` | `const: @decDouble` | Decimal operand tested for negative numerical sign. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1720,7 +1720,7 @@ extern uint32_t decDoubleIsNegative ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsNegative`](../number.lm2#L6121):**
+**Call shape [`decDoubleIsNegative`](../number.lm2#L6224):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsNegative(input_arg1)
@@ -1728,7 +1728,7 @@ number\decimal\decnumber\decDoubleIsNegative(input_arg1)
 
 **C implementation:** [decBasic.c:2424 (decFloatIsNegative)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2424)
 
-Source: [decDouble.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L137) · [decBasic.c:2424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2424) · [decDouble.c:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L125) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-137) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183) · [decBasic.c:2424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2424) · [decDouble.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-125) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1740,7 +1740,7 @@ Source: [decDouble.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Decimal operand tested for normal finite classification. † |
+| `arg1` | `const: @decDouble` | Decimal operand tested for normal finite classification. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1750,7 +1750,7 @@ extern uint32_t decDoubleIsNormal ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsNormal`](../number.lm2#L6126):**
+**Call shape [`decDoubleIsNormal`](../number.lm2#L6229):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsNormal(input_arg1)
@@ -1758,7 +1758,7 @@ number\decimal\decnumber\decDoubleIsNormal(input_arg1)
 
 **C implementation:** [decBasic.c:2427 (decFloatIsNormal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2427)
 
-Source: [decDouble.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L138) · [decBasic.c:2427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2427) · [decDouble.c:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L126) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-138) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183) · [decBasic.c:2427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2427) · [decDouble.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-126) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1770,7 +1770,7 @@ Source: [decDouble.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Decimal operand tested for positive numerical sign. † |
+| `arg1` | `const: @decDouble` | Decimal operand tested for positive numerical sign. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1780,7 +1780,7 @@ extern uint32_t decDoubleIsPositive ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsPositive`](../number.lm2#L6131):**
+**Call shape [`decDoubleIsPositive`](../number.lm2#L6234):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsPositive(input_arg1)
@@ -1788,7 +1788,7 @@ number\decimal\decnumber\decDoubleIsPositive(input_arg1)
 
 **C implementation:** [decBasic.c:2436 (decFloatIsPositive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2436)
 
-Source: [decDouble.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L139) · [decBasic.c:2436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2436) · [decDouble.c:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L127) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-139) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183) · [decBasic.c:2436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2436) · [decDouble.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-127) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1800,7 +1800,7 @@ Source: [decDouble.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Decimal operand tested for signaling NaN classification. † |
+| `arg1` | `const: @decDouble` | Decimal operand tested for signaling NaN classification. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1810,7 +1810,7 @@ extern uint32_t decDoubleIsSignaling ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsSignaling`](../number.lm2#L6136):**
+**Call shape [`decDoubleIsSignaling`](../number.lm2#L6239):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsSignaling(input_arg1)
@@ -1818,7 +1818,7 @@ number\decimal\decnumber\decDoubleIsSignaling(input_arg1)
 
 **C implementation:** [decBasic.c:2439 (decFloatIsSignaling)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2439)
 
-Source: [decDouble.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L140) · [decBasic.c:2439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2439) · [decDouble.c:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L128) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-140) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183) · [decBasic.c:2439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2439) · [decDouble.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-128) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1830,7 +1830,7 @@ Source: [decDouble.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Decimal operand tested for signaling NaN classification. † |
+| `arg1` | `const: @decDouble` | Decimal operand tested for signaling NaN classification. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1840,7 +1840,7 @@ extern uint32_t decDoubleIsSignalling ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsSignalling`](../number.lm2#L6141):**
+**Call shape [`decDoubleIsSignalling`](../number.lm2#L6244):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsSignalling(input_arg1)
@@ -1848,7 +1848,7 @@ number\decimal\decnumber\decDoubleIsSignalling(input_arg1)
 
 **C implementation:** [decBasic.c:2442 (decFloatIsSignalling)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2442)
 
-Source: [decDouble.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L141) · [decBasic.c:2442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2442) · [decDouble.c:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L129) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-141) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183) · [decBasic.c:2442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2442) · [decDouble.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-129) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1860,7 +1860,7 @@ Source: [decDouble.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Decimal operand tested for set sign bit, including signed zero or NaN. † |
+| `arg1` | `const: @decDouble` | Decimal operand tested for set sign bit, including signed zero or NaN. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1870,7 +1870,7 @@ extern uint32_t decDoubleIsSigned ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsSigned`](../number.lm2#L6146):**
+**Call shape [`decDoubleIsSigned`](../number.lm2#L6249):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsSigned(input_arg1)
@@ -1878,7 +1878,7 @@ number\decimal\decnumber\decDoubleIsSigned(input_arg1)
 
 **C implementation:** [decBasic.c:2445 (decFloatIsSigned)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2445)
 
-Source: [decDouble.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L142) · [decBasic.c:2445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2445) · [decDouble.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L130) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-142) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183) · [decBasic.c:2445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2445) · [decDouble.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-130) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1890,7 +1890,7 @@ Source: [decDouble.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Decimal operand tested for subnormal classification. † |
+| `arg1` | `const: @decDouble` | Decimal operand tested for subnormal classification. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1900,7 +1900,7 @@ extern uint32_t decDoubleIsSubnormal ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsSubnormal`](../number.lm2#L6151):**
+**Call shape [`decDoubleIsSubnormal`](../number.lm2#L6254):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsSubnormal(input_arg1)
@@ -1908,7 +1908,7 @@ number\decimal\decnumber\decDoubleIsSubnormal(input_arg1)
 
 **C implementation:** [decBasic.c:2448 (decFloatIsSubnormal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2448)
 
-Source: [decDouble.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L143) · [decBasic.c:2448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2448) · [decDouble.c:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L131) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-143) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183) · [decBasic.c:2448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2448) · [decDouble.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-131) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1920,7 +1920,7 @@ Source: [decDouble.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Decimal operand tested for zero numerical value. † |
+| `arg1` | `const: @decDouble` | Decimal operand tested for zero numerical value. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -1930,7 +1930,7 @@ extern uint32_t decDoubleIsZero ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleIsZero`](../number.lm2#L6156):**
+**Call shape [`decDoubleIsZero`](../number.lm2#L6259):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsZero(input_arg1)
@@ -1938,7 +1938,7 @@ number\decimal\decnumber\decDoubleIsZero(input_arg1)
 
 **C implementation:** [decBasic.c:2456 (decFloatIsZero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2456)
 
-Source: [decDouble.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L144) · [decBasic.c:2456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2456) · [decDouble.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L132) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-144) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183) · [decBasic.c:2456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2456) · [decDouble.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-132) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1951,7 +1951,7 @@ Source: [decDouble.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the adjusted exponent as an integer, or a NaN etc. |
-| `arg2` | `@const_decDouble` | is the decFloat to be examined |
+| `arg2` | `const: @decDouble` | is the decFloat to be examined |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -1962,7 +1962,7 @@ extern decDouble * decDoubleLogB ( decDouble * , const decDouble * , decContext 
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleLogB`](../number.lm2#L4724):**
+**Call shape [`decDoubleLogB`](../number.lm2#L4801):**
 
 ```lm2
 number\decimal\decnumber\decDoubleLogB(input_arg1 input_arg2 input_arg3)
@@ -1970,7 +1970,7 @@ number\decimal\decnumber\decDoubleLogB(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:2475 (decFloatLogB)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2475)
 
-Source: [decDouble.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L90) · [decBasic.c:2463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2463) · [decDouble.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L78) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2464) · [decBasic.c:2465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2465)
+Source: [decDouble.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-90) · [LMX adapter: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4777) · [decBasic.c:2463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2463) · [decDouble.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-78) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4777) · [decBasic.c:2464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2464) · [decBasic.c:2465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2465)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -1983,8 +1983,8 @@ Source: [decDouble.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the chosen decFloat |
-| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
-| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg2` | `const: @decDouble` | is the first decFloat (lhs) |
+| `arg3` | `const: @decDouble` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -1995,7 +1995,7 @@ extern decDouble * decDoubleMax ( decDouble * , const decDouble * , const decDou
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleMax`](../number.lm2#L4583):**
+**Call shape [`decDoubleMax`](../number.lm2#L4657):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMax(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2003,7 +2003,7 @@ number\decimal\decnumber\decDoubleMax(input_arg1 input_arg2 input_arg3 input_arg
 
 **C implementation:** [decBasic.c:2519 (decFloatMax)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2519)
 
-Source: [decDouble.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L91) · [decBasic.c:2511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2511) · [decDouble.c:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L79) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2512) · [decBasic.c:2513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2513) · [decBasic.c:2514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2514)
+Source: [decDouble.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-91) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:2511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2511) · [decDouble.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-79) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:2512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2512) · [decBasic.c:2513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2513) · [decBasic.c:2514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2514)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2016,8 +2016,8 @@ Source: [decDouble.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the chosen decFloat |
-| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
-| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg2` | `const: @decDouble` | is the first decFloat (lhs) |
+| `arg3` | `const: @decDouble` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -2028,7 +2028,7 @@ extern decDouble * decDoubleMaxMag ( decDouble * , const decDouble * , const dec
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleMaxMag`](../number.lm2#L4591):**
+**Call shape [`decDoubleMaxMag`](../number.lm2#L4665):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2036,7 +2036,7 @@ number\decimal\decnumber\decDoubleMaxMag(input_arg1 input_arg2 input_arg3 input_
 
 **C implementation:** [decBasic.c:2552 (decFloatMaxMag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2552)
 
-Source: [decDouble.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L92) · [decBasic.c:2543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2543) · [decDouble.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L80) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2544) · [decBasic.c:2545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2545) · [decBasic.c:2546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2546)
+Source: [decDouble.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-92) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:2543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2543) · [decDouble.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-80) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:2544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2544) · [decBasic.c:2545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2545) · [decBasic.c:2546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2546)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2049,8 +2049,8 @@ Source: [decDouble.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the chosen decFloat |
-| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
-| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg2` | `const: @decDouble` | is the first decFloat (lhs) |
+| `arg3` | `const: @decDouble` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -2061,7 +2061,7 @@ extern decDouble * decDoubleMin ( decDouble * , const decDouble * , const decDou
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleMin`](../number.lm2#L4599):**
+**Call shape [`decDoubleMin`](../number.lm2#L4673):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMin(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2069,7 +2069,7 @@ number\decimal\decnumber\decDoubleMin(input_arg1 input_arg2 input_arg3 input_arg
 
 **C implementation:** [decBasic.c:2578 (decFloatMin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2578)
 
-Source: [decDouble.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L93) · [decBasic.c:2570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2570) · [decDouble.c:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L81) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2571) · [decBasic.c:2572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2572) · [decBasic.c:2573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2573)
+Source: [decDouble.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-93) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:2570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2570) · [decDouble.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-81) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:2571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2571) · [decBasic.c:2572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2572) · [decBasic.c:2573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2573)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2082,8 +2082,8 @@ Source: [decDouble.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the chosen decFloat |
-| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
-| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg2` | `const: @decDouble` | is the first decFloat (lhs) |
+| `arg3` | `const: @decDouble` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -2094,7 +2094,7 @@ extern decDouble * decDoubleMinMag ( decDouble * , const decDouble * , const dec
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleMinMag`](../number.lm2#L4607):**
+**Call shape [`decDoubleMinMag`](../number.lm2#L4681):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2102,7 +2102,7 @@ number\decimal\decnumber\decDoubleMinMag(input_arg1 input_arg2 input_arg3 input_
 
 **C implementation:** [decBasic.c:2611 (decFloatMinMag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2611)
 
-Source: [decDouble.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L94) · [decBasic.c:2602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2602) · [decDouble.c:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L82) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2603) · [decBasic.c:2604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2604) · [decBasic.c:2605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2605)
+Source: [decDouble.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-94) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:2602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2602) · [decDouble.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-82) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:2603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2603) · [decBasic.c:2604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2604) · [decBasic.c:2605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2605)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2115,7 +2115,7 @@ Source: [decDouble.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the canonicalized 0-df |
-| `arg2` | `@const_decDouble` | is the decFloat to minus |
+| `arg2` | `const: @decDouble` | is the decFloat to minus |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -2126,7 +2126,7 @@ extern decDouble * decDoubleMinus ( decDouble * , const decDouble * , decContext
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleMinus`](../number.lm2#L4731):**
+**Call shape [`decDoubleMinus`](../number.lm2#L4808):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMinus(input_arg1 input_arg2 input_arg3)
@@ -2134,7 +2134,7 @@ number\decimal\decnumber\decDoubleMinus(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:2640 (decFloatMinus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2640)
 
-Source: [decDouble.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L95) · [decBasic.c:2629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2629) · [decDouble.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L83) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2630) · [decBasic.c:2631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2631)
+Source: [decDouble.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-95) · [LMX adapter: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4777) · [decBasic.c:2629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2629) · [decDouble.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-83) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4777) · [decBasic.c:2630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2630) · [decBasic.c:2631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2631)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2147,8 +2147,8 @@ Source: [decDouble.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the result of multiplying dfl and dfr: |
-| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
-| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg2` | `const: @decDouble` | is the first decFloat (lhs) |
+| `arg3` | `const: @decDouble` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -2159,7 +2159,7 @@ extern decDouble * decDoubleMultiply ( decDouble * , const decDouble * , const d
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleMultiply`](../number.lm2#L4615):**
+**Call shape [`decDoubleMultiply`](../number.lm2#L4689):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2167,7 +2167,7 @@ number\decimal\decnumber\decDoubleMultiply(input_arg1 input_arg2 input_arg3 inpu
 
 **C implementation:** [decBasic.c:2659 (decFloatMultiply)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2659)
 
-Source: [decDouble.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L96) · [decBasic.c:2652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2652) · [decDouble.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L84) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2653) · [decBasic.c:2654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2654) · [decBasic.c:2655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2655)
+Source: [decDouble.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-96) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:2652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2652) · [decDouble.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-84) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:2653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2653) · [decBasic.c:2654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2654) · [decBasic.c:2655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2655)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal](https://en.wikipedia.org/wiki/Decimal) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2180,7 +2180,7 @@ Source: [decDouble.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the next lesser decFloat |
-| `arg2` | `@const_decDouble` | is the decFloat to start with |
+| `arg2` | `const: @decDouble` | is the decFloat to start with |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -2191,7 +2191,7 @@ extern decDouble * decDoubleNextMinus ( decDouble * , const decDouble * , decCon
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleNextMinus`](../number.lm2#L4738):**
+**Call shape [`decDoubleNextMinus`](../number.lm2#L4815):**
 
 ```lm2
 number\decimal\decnumber\decDoubleNextMinus(input_arg1 input_arg2 input_arg3)
@@ -2199,7 +2199,7 @@ number\decimal\decnumber\decDoubleNextMinus(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:2692 (decFloatNextMinus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2692)
 
-Source: [decDouble.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L97) · [decBasic.c:2684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2684) · [decDouble.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L85) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2685) · [decBasic.c:2686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2686)
+Source: [decDouble.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-97) · [LMX adapter: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4777) · [decBasic.c:2684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2684) · [decDouble.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-85) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4777) · [decBasic.c:2685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2685) · [decBasic.c:2686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2686)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2212,7 +2212,7 @@ Source: [decDouble.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the next larger decFloat |
-| `arg2` | `@const_decDouble` | is the decFloat to start with |
+| `arg2` | `const: @decDouble` | is the decFloat to start with |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -2223,7 +2223,7 @@ extern decDouble * decDoubleNextPlus ( decDouble * , const decDouble * , decCont
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleNextPlus`](../number.lm2#L4745):**
+**Call shape [`decDoubleNextPlus`](../number.lm2#L4822):**
 
 ```lm2
 number\decimal\decnumber\decDoubleNextPlus(input_arg1 input_arg2 input_arg3)
@@ -2231,7 +2231,7 @@ number\decimal\decnumber\decDoubleNextPlus(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:2735 (decFloatNextPlus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2735)
 
-Source: [decDouble.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L98) · [decBasic.c:2727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2727) · [decDouble.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L86) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2728) · [decBasic.c:2729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2729)
+Source: [decDouble.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-98) · [LMX adapter: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4777) · [decBasic.c:2727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2727) · [decDouble.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-86) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4777) · [decBasic.c:2728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2728) · [decBasic.c:2729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2729)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2244,8 +2244,8 @@ Source: [decDouble.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the next decFloat |
-| `arg2` | `@const_decDouble` | is the decFloat to start with |
-| `arg3` | `@const_decDouble` | is the decFloat to move toward |
+| `arg2` | `const: @decDouble` | is the decFloat to start with |
+| `arg3` | `const: @decDouble` | is the decFloat to move toward |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -2256,7 +2256,7 @@ extern decDouble * decDoubleNextToward ( decDouble * , const decDouble * , const
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleNextToward`](../number.lm2#L4623):**
+**Call shape [`decDoubleNextToward`](../number.lm2#L4697):**
 
 ```lm2
 number\decimal\decnumber\decDoubleNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2264,7 +2264,7 @@ number\decimal\decnumber\decDoubleNextToward(input_arg1 input_arg2 input_arg3 in
 
 **C implementation:** [decBasic.c:2781 (decFloatNextToward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2781)
 
-Source: [decDouble.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L99) · [decBasic.c:2771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2771) · [decDouble.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L87) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2772) · [decBasic.c:2773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2773) · [decBasic.c:2774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2774)
+Source: [decDouble.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-99) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:2771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2771) · [decDouble.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-87) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:2772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2772) · [decBasic.c:2773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2773) · [decBasic.c:2774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2774)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2277,8 +2277,8 @@ Source: [decDouble.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the result of ORing dfl and dfr |
-| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
-| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg2` | `const: @decDouble` | is the first decFloat (lhs) |
+| `arg3` | `const: @decDouble` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -2289,7 +2289,7 @@ extern decDouble * decDoubleOr ( decDouble * , const decDouble * , const decDoub
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleOr`](../number.lm2#L4631):**
+**Call shape [`decDoubleOr`](../number.lm2#L4705):**
 
 ```lm2
 number\decimal\decnumber\decDoubleOr(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2309,7 +2309,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [decBasic.c:2845 (decFloatOr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2845)
 
-Source: [decDouble.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L100) · [decBasic.c:2836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2836) · [decDouble.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L88) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2837) · [decBasic.c:2838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2838) · [decBasic.c:2839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2839)
+Source: [decDouble.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-100) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:2836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2836) · [decDouble.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-88) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:2837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2837) · [decBasic.c:2838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2838) · [decBasic.c:2839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2839)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2322,7 +2322,7 @@ Source: [decDouble.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the canonicalized 0+df |
-| `arg2` | `@const_decDouble` | is the decFloat to plus |
+| `arg2` | `const: @decDouble` | is the decFloat to plus |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -2333,7 +2333,7 @@ extern decDouble * decDoublePlus ( decDouble * , const decDouble * , decContext 
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoublePlus`](../number.lm2#L4752):**
+**Call shape [`decDoublePlus`](../number.lm2#L4829):**
 
 ```lm2
 number\decimal\decnumber\decDoublePlus(input_arg1 input_arg2 input_arg3)
@@ -2341,7 +2341,7 @@ number\decimal\decnumber\decDoublePlus(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:2879 (decFloatPlus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2879)
 
-Source: [decDouble.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L101) · [decBasic.c:2868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2868) · [decDouble.c:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L89) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2869) · [decBasic.c:2870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2870)
+Source: [decDouble.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-101) · [LMX adapter: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4777) · [decBasic.c:2868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2868) · [decDouble.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-89) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4777) · [decBasic.c:2869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2869) · [decBasic.c:2870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2870)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2354,8 +2354,8 @@ Source: [decDouble.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the result of quantizing dfl to match dfr |
-| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
-| `arg3` | `@const_decDouble` | is the second decFloat (rhs), which sets the exponent |
+| `arg2` | `const: @decDouble` | is the first decFloat (lhs) |
+| `arg3` | `const: @decDouble` | is the second decFloat (rhs), which sets the exponent |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -2366,7 +2366,7 @@ extern decDouble * decDoubleQuantize ( decDouble * , const decDouble * , const d
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleQuantize`](../number.lm2#L4639):**
+**Call shape [`decDoubleQuantize`](../number.lm2#L4713):**
 
 ```lm2
 number\decimal\decnumber\decDoubleQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2374,7 +2374,7 @@ number\decimal\decnumber\decDoubleQuantize(input_arg1 input_arg2 input_arg3 inpu
 
 **C implementation:** [decBasic.c:2899 (decFloatQuantize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2899)
 
-Source: [decDouble.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L102) · [decBasic.c:2890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2890) · [decDouble.c:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L90) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2891) · [decBasic.c:2892](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2892) · [decBasic.c:2893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2893)
+Source: [decDouble.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-102) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:2890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2890) · [decDouble.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-90) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:2891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2891) · [decBasic.c:2892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2892) · [decBasic.c:2893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2893)
 
 **Further reading:** [DevDocs: Numeric conversions (related C reference)](https://devdocs.io/c/language/conversion) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2386,7 +2386,7 @@ Source: [decDouble.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | is any decFloat of this format |
+| `arg1` | `const: @decDouble` | is any decFloat of this format |
 
 **LMX result type:** `uint32_t`.
 
@@ -2396,7 +2396,7 @@ extern uint32_t decDoubleRadix ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleRadix`](../number.lm2#L6161):**
+**Call shape [`decDoubleRadix`](../number.lm2#L6264):**
 
 ```lm2
 number\decimal\decnumber\decDoubleRadix(input_arg1)
@@ -2404,7 +2404,7 @@ number\decimal\decnumber\decDoubleRadix(input_arg1)
 
 **C implementation:** [decCommon.c:1142 (decFloatRadix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1142)
 
-Source: [decDouble.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L145) · [decCommon.c:1140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1140) · [decDouble.c:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L133) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-145) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183) · [decCommon.c:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1140) · [decDouble.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-133) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6183)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2417,7 +2417,7 @@ Source: [decDouble.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the reduced decFloat |
-| `arg2` | `@const_decDouble` | is the source decFloat |
+| `arg2` | `const: @decDouble` | is the source decFloat |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -2428,7 +2428,7 @@ extern decDouble * decDoubleReduce ( decDouble * , const decDouble * , decContex
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleReduce`](../number.lm2#L4759):**
+**Call shape [`decDoubleReduce`](../number.lm2#L4836):**
 
 ```lm2
 number\decimal\decnumber\decDoubleReduce(input_arg1 input_arg2 input_arg3)
@@ -2436,7 +2436,7 @@ number\decimal\decnumber\decDoubleReduce(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:3189 (decFloatReduce)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3189)
 
-Source: [decDouble.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L103) · [decBasic.c:3179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3179) · [decDouble.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L91) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3180) · [decBasic.c:3181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3181)
+Source: [decDouble.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-103) · [LMX adapter: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4777) · [decBasic.c:3179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3179) · [decDouble.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-91) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4777) · [decBasic.c:3180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3180) · [decBasic.c:3181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3181)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2449,8 +2449,8 @@ Source: [decDouble.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the remainder of dividing dfl by dfr: |
-| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
-| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg2` | `const: @decDouble` | is the first decFloat (lhs) |
+| `arg3` | `const: @decDouble` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -2461,7 +2461,7 @@ extern decDouble * decDoubleRemainder ( decDouble * , const decDouble * , const 
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleRemainder`](../number.lm2#L4647):**
+**Call shape [`decDoubleRemainder`](../number.lm2#L4721):**
 
 ```lm2
 number\decimal\decnumber\decDoubleRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2469,7 +2469,7 @@ number\decimal\decnumber\decDoubleRemainder(input_arg1 input_arg2 input_arg3 inp
 
 **C implementation:** [decBasic.c:3226 (decFloatRemainder)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3226)
 
-Source: [decDouble.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L104) · [decBasic.c:3219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3219) · [decDouble.c:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L92) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3220) · [decBasic.c:3221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3221) · [decBasic.c:3222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3222)
+Source: [decDouble.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-104) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:3219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3219) · [decDouble.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-92) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:3220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3220) · [decBasic.c:3221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3221) · [decBasic.c:3222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3222)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal](https://en.wikipedia.org/wiki/Decimal) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2482,8 +2482,8 @@ Source: [decDouble.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the remainder of dividing dfl by dfr: |
-| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
-| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg2` | `const: @decDouble` | is the first decFloat (lhs) |
+| `arg3` | `const: @decDouble` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -2494,7 +2494,7 @@ extern decDouble * decDoubleRemainderNear ( decDouble * , const decDouble * , co
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleRemainderNear`](../number.lm2#L4655):**
+**Call shape [`decDoubleRemainderNear`](../number.lm2#L4729):**
 
 ```lm2
 number\decimal\decnumber\decDoubleRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2502,7 +2502,7 @@ number\decimal\decnumber\decDoubleRemainderNear(input_arg1 input_arg2 input_arg3
 
 **C implementation:** [decBasic.c:3243 (decFloatRemainderNear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3243)
 
-Source: [decDouble.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L105) · [decBasic.c:3235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3235) · [decDouble.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L93) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3236) · [decBasic.c:3237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3237) · [decBasic.c:3238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3238)
+Source: [decDouble.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-105) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:3235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3235) · [decDouble.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-93) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:3236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3236) · [decBasic.c:3237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3237) · [decBasic.c:3238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3238)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2515,8 +2515,8 @@ Source: [decDouble.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | Destination receiving the decimal value with its coefficient rotated. † |
-| `arg2` | `@const_decDouble` | Decimal value whose coefficient digits are rotated; its sign and exponent are preserved. † |
-| `arg3` | `@const_decDouble` | Integer decimal digit count: positive rotates left and negative rotates right. † |
+| `arg2` | `const: @decDouble` | Decimal value whose coefficient digits are rotated; its sign and exponent are preserved. † |
+| `arg3` | `const: @decDouble` | Integer decimal digit count: positive rotates left and negative rotates right. † |
 | `arg4` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 
 **LMX result type:** `@decDouble`.
@@ -2527,7 +2527,7 @@ extern decDouble * decDoubleRotate ( decDouble * , const decDouble * , const dec
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleRotate`](../number.lm2#L4663):**
+**Call shape [`decDoubleRotate`](../number.lm2#L4739):**
 
 ```lm2
 number\decimal\decnumber\decDoubleRotate(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2535,7 +2535,7 @@ number\decimal\decnumber\decDoubleRotate(input_arg1 input_arg2 input_arg3 input_
 
 **C implementation:** [decBasic.c:3268 (decFloatRotate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3268)
 
-Source: [decDouble.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L106) · [decBasic.c:3268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3268) · [decDouble.c:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L94) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-106) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:3268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3268) · [decDouble.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-94) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2547,8 +2547,8 @@ Source: [decDouble.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | is the first decFloat (lhs) |
-| `arg2` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg1` | `const: @decDouble` | is the first decFloat (lhs) |
+| `arg2` | `const: @decDouble` | is the second decFloat (rhs) |
 
 **LMX result type:** `uint32_t`.
 
@@ -2558,7 +2558,7 @@ extern uint32_t decDoubleSameQuantum ( const decDouble * , const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleSameQuantum`](../number.lm2#L6049):**
+**Call shape [`decDoubleSameQuantum`](../number.lm2#L6151):**
 
 ```lm2
 number\decimal\decnumber\decDoubleSameQuantum(input_arg1 input_arg2)
@@ -2566,7 +2566,7 @@ number\decimal\decnumber\decDoubleSameQuantum(input_arg1 input_arg2)
 
 **C implementation:** [decBasic.c:3328 (decFloatSameQuantum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3328)
 
-Source: [decDouble.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L146) · [decBasic.c:3322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3322) · [decDouble.c:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L134) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3323)
+Source: [decDouble.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-146) · [LMX adapter: number.lm2:6144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6144) · [decBasic.c:3322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3322) · [decDouble.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-134) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6144) · [decBasic.c:3323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3323)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2579,8 +2579,8 @@ Source: [decDouble.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | Destination decimal object receiving dfl times ten to the power dfr. † |
-| `arg2` | `@const_decDouble` | Decimal value multiplied by a power of ten. † |
-| `arg3` | `@const_decDouble` | Integer decimal exponent of the power of ten multiplying dfl. † |
+| `arg2` | `const: @decDouble` | Decimal value multiplied by a power of ten. † |
+| `arg3` | `const: @decDouble` | Integer decimal exponent of the power of ten multiplying dfl. † |
 | `arg4` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 
 **LMX result type:** `@decDouble`.
@@ -2591,7 +2591,7 @@ extern decDouble * decDoubleScaleB ( decDouble * , const decDouble * , const dec
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleScaleB`](../number.lm2#L4671):**
+**Call shape [`decDoubleScaleB`](../number.lm2#L4748):**
 
 ```lm2
 number\decimal\decnumber\decDoubleScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2599,7 +2599,7 @@ number\decimal\decnumber\decDoubleScaleB(input_arg1 input_arg2 input_arg3 input_
 
 **C implementation:** [decBasic.c:3353 (decFloatScaleB)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3353)
 
-Source: [decDouble.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L107) · [decBasic.c:3353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3353) · [decDouble.c:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L95) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-107) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:3353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3353) · [decDouble.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-95) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2612,7 +2612,7 @@ Source: [decDouble.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | is the target decFloat (and source of exponent/special value) |
-| `arg2` | `const_uint8_t_ptr` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. |
+| `arg2` | `const: @uint8_t` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. |
 | `arg3` | `int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
 
 **LMX result type:** `@decDouble`.
@@ -2623,7 +2623,7 @@ extern decDouble * decDoubleSetCoefficient ( decDouble * , const uint8_t * , int
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleSetCoefficient`](../number.lm2#L4381):**
+**Call shape [`decDoubleSetCoefficient`](../number.lm2#L4454):**
 
 ```lm2
 number\decimal\decnumber\decDoubleSetCoefficient(input_arg1 input_arg2 input_arg3)
@@ -2631,7 +2631,7 @@ number\decimal\decnumber\decDoubleSetCoefficient(input_arg1 input_arg2 input_arg
 
 **C implementation:** [decCommon.c:1095 (decFloatSetCoefficient)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1095)
 
-Source: [decDouble.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L68) · [decCommon.c:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1086) · [decDouble.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L56) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1087) · [decCommon.c:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1090)
+Source: [decDouble.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-68) · [LMX adapter: number.lm2:4444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4444) · [decCommon.c:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1086) · [decDouble.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-56) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4444) · [decCommon.c:1087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1087) · [decCommon.c:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1090)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2655,7 +2655,7 @@ extern decDouble * decDoubleSetExponent ( decDouble * , decContext * , int32_t )
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleSetExponent`](../number.lm2#L4810):**
+**Call shape [`decDoubleSetExponent`](../number.lm2#L4890):**
 
 ```lm2
 number\decimal\decnumber\decDoubleSetExponent(input_arg1 input_arg2 input_arg3)
@@ -2663,7 +2663,7 @@ number\decimal\decnumber\decDoubleSetExponent(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decCommon.c:1123 (decFloatSetExponent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1123)
 
-Source: [decDouble.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L69) · [decCommon.c:1115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1115) · [decDouble.c:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L57) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1116) · [decCommon.c:1117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1117)
+Source: [decDouble.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-69) · [LMX adapter: number.lm2:4881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4881) · [decCommon.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1115) · [decDouble.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-57) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4881) · [decCommon.c:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1116) · [decCommon.c:1117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1117)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2676,8 +2676,8 @@ Source: [decDouble.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the result of shifting dfl |
-| `arg2` | `@const_decDouble` | is the source decFloat to shift |
-| `arg3` | `@const_decDouble` | is the count of digits to shift, an integer (with q=0) |
+| `arg2` | `const: @decDouble` | is the source decFloat to shift |
+| `arg3` | `const: @decDouble` | is the count of digits to shift, an integer (with q=0) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -2688,7 +2688,7 @@ extern decDouble * decDoubleShift ( decDouble * , const decDouble * , const decD
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleShift`](../number.lm2#L4679):**
+**Call shape [`decDoubleShift`](../number.lm2#L4756):**
 
 ```lm2
 number\decimal\decnumber\decDoubleShift(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2696,7 +2696,7 @@ number\decimal\decnumber\decDoubleShift(input_arg1 input_arg2 input_arg3 input_a
 
 **C implementation:** [decBasic.c:3398 (decFloatShift)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3398)
 
-Source: [decDouble.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L108) · [decBasic.c:3383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3383) · [decDouble.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L96) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3384) · [decBasic.c:3385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3385) · [decBasic.c:3386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3386)
+Source: [decDouble.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-108) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:3383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3383) · [decDouble.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-96) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:3384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3384) · [decBasic.c:3385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3385) · [decBasic.c:3386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3386)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2708,8 +2708,8 @@ Source: [decDouble.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | is the decFloat to show |
-| `arg2` | `const_char_ptr` | is a tag string displayed with the number |
+| `arg1` | `const: @decDouble` | is the decFloat to show |
+| `arg2` | `const: @char` | is a tag string displayed with the number |
 
 ```c
 extern void decDoubleShow ( const decDouble * , const char * )
@@ -2717,7 +2717,7 @@ extern void decDoubleShow ( const decDouble * , const char * )
 
 **Native result:** `void`.
 
-**Call shape [`decDoubleShow`](../number.lm2#L3786):**
+**Call shape [`decDoubleShow`](../number.lm2#L3832):**
 
 ```lm2
 number\decimal\decnumber\decDoubleShow(input_arg1 input_arg2)
@@ -2725,7 +2725,7 @@ number\decimal\decnumber\decDoubleShow(input_arg1 input_arg2)
 
 **C implementation:** [decCommon.c:1156 (decFloatShow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1156)
 
-Source: [decDouble.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L70) · [decCommon.c:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1151) · [decDouble.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L58) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1152)
+Source: [decDouble.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-70) · [LMX adapter: number.lm2:3826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3826) · [decCommon.c:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1151) · [decDouble.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-58) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:3826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3826) · [decCommon.c:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1152)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2738,8 +2738,8 @@ Source: [decDouble.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the result of subtracting dfr from dfl: |
-| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
-| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg2` | `const: @decDouble` | is the first decFloat (lhs) |
+| `arg3` | `const: @decDouble` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -2750,7 +2750,7 @@ extern decDouble * decDoubleSubtract ( decDouble * , const decDouble * , const d
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleSubtract`](../number.lm2#L4687):**
+**Call shape [`decDoubleSubtract`](../number.lm2#L4764):**
 
 ```lm2
 number\decimal\decnumber\decDoubleSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2758,7 +2758,7 @@ number\decimal\decnumber\decDoubleSubtract(input_arg1 input_arg2 input_arg3 inpu
 
 **C implementation:** [decBasic.c:3457 (decFloatSubtract)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3457)
 
-Source: [decDouble.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L109) · [decBasic.c:3450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3450) · [decDouble.c:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L97) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3451) · [decBasic.c:3452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3452) · [decBasic.c:3453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3453)
+Source: [decDouble.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-109) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:3450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3450) · [decDouble.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-97) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:3451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3451) · [decBasic.c:3452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3452) · [decBasic.c:3453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3453)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal](https://en.wikipedia.org/wiki/Decimal) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2770,7 +2770,7 @@ Source: [decDouble.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | is the source decFloat |
+| `arg1` | `const: @decDouble` | is the source decFloat |
 | `arg2` | `@int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
 | `arg3` | `@uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
 
@@ -2782,7 +2782,7 @@ extern int32_t decDoubleToBCD ( const decDouble * , int32_t * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decDoubleToBCD`](../number.lm2#L3873):**
+**Call shape [`decDoubleToBCD`](../number.lm2#L3927):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToBCD(input_arg1 input_arg2 input_arg3)
@@ -2790,7 +2790,7 @@ number\decimal\decnumber\decDoubleToBCD(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decCommon.c:1191 (decFloatToBCD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1191)
 
-Source: [decDouble.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L71) · [decCommon.c:1180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1180) · [decDouble.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L59) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1181) · [decCommon.c:1183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1183)
+Source: [decDouble.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-71) · [LMX adapter: number.lm2:3916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3916) · [decCommon.c:1180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1180) · [decDouble.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-59) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:3916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3916) · [decCommon.c:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1181) · [decCommon.c:1183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1183)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2802,7 +2802,7 @@ Source: [decDouble.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | is the decFloat format number to convert |
+| `arg1` | `const: @decDouble` | is the decFloat format number to convert |
 | `arg2` | `@char` | is the string where the result will be laid out |
 
 **LMX result type:** `@char`.
@@ -2813,7 +2813,7 @@ extern char * decDoubleToEngString ( const decDouble * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decDoubleToEngString`](../number.lm2#L3798):**
+**Call shape [`decDoubleToEngString`](../number.lm2#L3844):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToEngString(input_arg1 input_arg2)
@@ -2821,7 +2821,7 @@ number\decimal\decnumber\decDoubleToEngString(input_arg1 input_arg2)
 
 **C implementation:** [decCommon.c:1221 (decFloatToEngString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1221)
 
-Source: [decDouble.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L72) · [decCommon.c:1212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1212) · [decDouble.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L60) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1213)
+Source: [decDouble.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-72) · [LMX adapter: number.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3837) · [decCommon.c:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1212) · [decDouble.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-60) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3837) · [decCommon.c:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1213)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2833,7 +2833,7 @@ Source: [decDouble.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Decimal operand converted to the returned 32-bit integer. † |
+| `arg1` | `const: @decDouble` | Decimal operand converted to the returned 32-bit integer. † |
 | `arg2` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 | `arg3` | `enum_rounding` | Rounding mode used for this conversion, supplied explicitly rather than taken from the context. † |
 
@@ -2845,7 +2845,7 @@ extern int32_t decDoubleToInt32 ( const decDouble * , decContext * , enum roundi
 
 **Native result:** `int32_t`.
 
-**Call shape [`decDoubleToInt32`](../number.lm2#L3818):**
+**Call shape [`decDoubleToInt32`](../number.lm2#L3866):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToInt32(input_arg1 input_arg2 input_arg3)
@@ -2853,7 +2853,7 @@ number\decimal\decnumber\decDoubleToInt32(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:3488 (decFloatToInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3488)
 
-Source: [decDouble.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L73) · [decBasic.c:3488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3488) · [decDouble.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L61) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-73) · [LMX adapter: number.lm2:3855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3855) · [decBasic.c:3488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3488) · [decDouble.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-61) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:3855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3855)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2865,7 +2865,7 @@ Source: [decDouble.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Decimal operand converted to the returned 32-bit integer. † |
+| `arg1` | `const: @decDouble` | Decimal operand converted to the returned 32-bit integer. † |
 | `arg2` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 | `arg3` | `enum_rounding` | Rounding mode used for this conversion, supplied explicitly rather than taken from the context. † |
 
@@ -2877,7 +2877,7 @@ extern int32_t decDoubleToInt32Exact ( const decDouble * , decContext * , enum r
 
 **Native result:** `int32_t`.
 
-**Call shape [`decDoubleToInt32Exact`](../number.lm2#L3825):**
+**Call shape [`decDoubleToInt32Exact`](../number.lm2#L3875):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToInt32Exact(input_arg1 input_arg2 input_arg3)
@@ -2885,7 +2885,7 @@ number\decimal\decnumber\decDoubleToInt32Exact(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:3492 (decFloatToInt32Exact)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3492)
 
-Source: [decDouble.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L74) · [decBasic.c:3492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3492) · [decDouble.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L62) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-74) · [LMX adapter: number.lm2:3855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3855) · [decBasic.c:3492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3492) · [decDouble.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-62) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:3855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3855)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2898,7 +2898,7 @@ Source: [decDouble.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | Destination decimal object for the integral rounded value. † |
-| `arg2` | `@const_decDouble` | Decimal value to round to an integral decimal value. † |
+| `arg2` | `const: @decDouble` | Decimal value to round to an integral decimal value. † |
 | `arg3` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 
 **LMX result type:** `@decDouble`.
@@ -2909,7 +2909,7 @@ extern decDouble * decDoubleToIntegralExact ( decDouble * , const decDouble * , 
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleToIntegralExact`](../number.lm2#L4766):**
+**Call shape [`decDoubleToIntegralExact`](../number.lm2#L4844):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToIntegralExact(input_arg1 input_arg2 input_arg3)
@@ -2917,7 +2917,7 @@ number\decimal\decnumber\decDoubleToIntegralExact(input_arg1 input_arg2 input_ar
 
 **C implementation:** [decBasic.c:3512 (decFloatToIntegralExact)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3512)
 
-Source: [decDouble.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L111) · [decBasic.c:3512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3512) · [decDouble.c:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L99) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-111) · [LMX adapter: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4777) · [decBasic.c:3512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3512) · [decDouble.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-99) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4777)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2930,7 +2930,7 @@ Source: [decDouble.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | Destination decimal object for the integral rounded value. † |
-| `arg2` | `@const_decDouble` | Decimal value to round to an integral decimal value. † |
+| `arg2` | `const: @decDouble` | Decimal value to round to an integral decimal value. † |
 | `arg3` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 | `arg4` | `enum_rounding` | Rounding mode used for this conversion, supplied explicitly rather than taken from the context. † |
 
@@ -2942,7 +2942,7 @@ extern decDouble * decDoubleToIntegralValue ( decDouble * , const decDouble * , 
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleToIntegralValue`](../number.lm2#L4782):**
+**Call shape [`decDoubleToIntegralValue`](../number.lm2#L4862):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2950,7 +2950,7 @@ number\decimal\decnumber\decDoubleToIntegralValue(input_arg1 input_arg2 input_ar
 
 **C implementation:** [decBasic.c:3508 (decFloatToIntegralValue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3508)
 
-Source: [decDouble.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L110) · [decBasic.c:3508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3508) · [decDouble.c:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L98) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-110) · [LMX adapter: number.lm2:4849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4849) · [decBasic.c:3508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3508) · [decDouble.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-98) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4849)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2962,7 +2962,7 @@ Source: [decDouble.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | is the source decFloat |
+| `arg1` | `const: @decDouble` | is the source decFloat |
 | `arg2` | `@int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
 | `arg3` | `@uint8_t` | is where DECPMAX nibbles will be written with the sign as final nibble (0x0c for +, 0x0d for -); a NaN has a first nibble of zero, and an infinity is all zeros. decDouble and decQuad have a additional leading zero nibble, leading to result lengths of 4, 9, and 18 bytes. |
 
@@ -2974,7 +2974,7 @@ extern int32_t decDoubleToPacked ( const decDouble * , int32_t * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decDoubleToPacked`](../number.lm2#L3883):**
+**Call shape [`decDoubleToPacked`](../number.lm2#L3937):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToPacked(input_arg1 input_arg2 input_arg3)
@@ -2982,7 +2982,7 @@ number\decimal\decnumber\decDoubleToPacked(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decCommon.c:1456 (decFloatToPacked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1456)
 
-Source: [decDouble.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L75) · [decCommon.c:1443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1443) · [decDouble.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L63) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1444) · [decCommon.c:1446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1446)
+Source: [decDouble.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-75) · [LMX adapter: number.lm2:3916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3916) · [decCommon.c:1443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1443) · [decDouble.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-63) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:3916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3916) · [decCommon.c:1444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1444) · [decCommon.c:1446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1446)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -2994,7 +2994,7 @@ Source: [decDouble.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | is the decFloat format number to convert |
+| `arg1` | `const: @decDouble` | is the decFloat format number to convert |
 | `arg2` | `@char` | is the string where the result will be laid out |
 
 **LMX result type:** `@char`.
@@ -3005,7 +3005,7 @@ extern char * decDoubleToString ( const decDouble * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decDoubleToString`](../number.lm2#L3804):**
+**Call shape [`decDoubleToString`](../number.lm2#L3850):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToString(input_arg1 input_arg2)
@@ -3013,7 +3013,7 @@ number\decimal\decnumber\decDoubleToString(input_arg1 input_arg2)
 
 **C implementation:** [decCommon.c:1500 (decFloatToString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1500)
 
-Source: [decDouble.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L76) · [decCommon.c:1491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1491) · [decDouble.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L64) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1492)
+Source: [decDouble.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-76) · [LMX adapter: number.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3837) · [decCommon.c:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1491) · [decDouble.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-64) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3837) · [decCommon.c:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1492)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3025,7 +3025,7 @@ Source: [decDouble.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Decimal operand converted to the returned 32-bit integer. † |
+| `arg1` | `const: @decDouble` | Decimal operand converted to the returned 32-bit integer. † |
 | `arg2` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 | `arg3` | `enum_rounding` | Rounding mode used for this conversion, supplied explicitly rather than taken from the context. † |
 
@@ -3037,7 +3037,7 @@ extern uint32_t decDoubleToUInt32 ( const decDouble * , decContext * , enum roun
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleToUInt32`](../number.lm2#L3838):**
+**Call shape [`decDoubleToUInt32`](../number.lm2#L3890):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToUInt32(input_arg1 input_arg2 input_arg3)
@@ -3045,7 +3045,7 @@ number\decimal\decnumber\decDoubleToUInt32(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:3480 (decFloatToUInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3480)
 
-Source: [decDouble.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L77) · [decBasic.c:3480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3480) · [decDouble.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L65) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-77) · [LMX adapter: number.lm2:3879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3879) · [decBasic.c:3480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3480) · [decDouble.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-65) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:3879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3879)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3057,7 +3057,7 @@ Source: [decDouble.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | Decimal operand converted to the returned 32-bit integer. † |
+| `arg1` | `const: @decDouble` | Decimal operand converted to the returned 32-bit integer. † |
 | `arg2` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 | `arg3` | `enum_rounding` | Rounding mode used for this conversion, supplied explicitly rather than taken from the context. † |
 
@@ -3069,7 +3069,7 @@ extern uint32_t decDoubleToUInt32Exact ( const decDouble * , decContext * , enum
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decDoubleToUInt32Exact`](../number.lm2#L3845):**
+**Call shape [`decDoubleToUInt32Exact`](../number.lm2#L3899):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToUInt32Exact(input_arg1 input_arg2 input_arg3)
@@ -3077,7 +3077,7 @@ number\decimal\decnumber\decDoubleToUInt32Exact(input_arg1 input_arg2 input_arg3
 
 **C implementation:** [decBasic.c:3484 (decFloatToUInt32Exact)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3484)
 
-Source: [decDouble.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L78) · [decBasic.c:3484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3484) · [decDouble.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L66) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-78) · [LMX adapter: number.lm2:3879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3879) · [decBasic.c:3484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3484) · [decDouble.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-66) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:3879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3879)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3089,7 +3089,7 @@ Source: [decDouble.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decDouble` | is the decFloat format number which gets the result of the conversion |
+| `arg1` | `const: @decDouble` | is the decFloat format number which gets the result of the conversion |
 | `arg2` | `@decQuad` | is the decFloatWider format number which will be narrowed |
 
 **LMX result type:** `@decQuad`.
@@ -3100,7 +3100,7 @@ extern decQuad * decDoubleToWider ( const decDouble * , decQuad * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decDoubleToWider`](../number.lm2#L3857):**
+**Call shape [`decDoubleToWider`](../number.lm2#L3911):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToWider(input_arg1 input_arg2)
@@ -3108,7 +3108,7 @@ number\decimal\decnumber\decDoubleToWider(input_arg1 input_arg2)
 
 **C implementation:** [decCommon.c:1714 (decFloatToWider)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1714)
 
-Source: [decDouble.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L79) · [decCommon.c:1703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1703) · [decDouble.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L67) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1705)
+Source: [decDouble.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-79) · [LMX adapter: number.lm2:3904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3904) · [decCommon.c:1703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1703) · [decDouble.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-67) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:3904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3904) · [decCommon.c:1705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1705)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3120,7 +3120,7 @@ Source: [decDouble.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 No arguments.
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 extern const char * decDoubleVersion ( void )
@@ -3128,7 +3128,7 @@ extern const char * decDoubleVersion ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`decDoubleVersion`](../number.lm2#L6012):**
+**Call shape [`decDoubleVersion`](../number.lm2#L6114):**
 
 ```lm2
 number\decimal\decnumber\decDoubleVersion()
@@ -3140,7 +3140,7 @@ number\decimal\decnumber\decDoubleVersion()
 Save the address returned by `decDoubleVersion` and check it before accessing the data.
 
 ```lm2
-const_char_ptr: address number\decimal\decnumber\decDoubleVersion()
+const: @char: address number\decimal\decnumber\decDoubleVersion()
 int: hasAddress address != 0
 ```
 
@@ -3148,7 +3148,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [decCommon.c:1748 (decFloatVersion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1748)
 
-Source: [decDouble.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L147)
+Source: [decDouble.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-147) · [LMX adapter: number.lm2:6109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6109)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3161,8 +3161,8 @@ Source: [decDouble.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decDouble` | gets the result of XORing dfl and dfr |
-| `arg2` | `@const_decDouble` | is the first decFloat (lhs) |
-| `arg3` | `@const_decDouble` | is the second decFloat (rhs) |
+| `arg2` | `const: @decDouble` | is the first decFloat (lhs) |
+| `arg3` | `const: @decDouble` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decDouble`.
@@ -3173,7 +3173,7 @@ extern decDouble * decDoubleXor ( decDouble * , const decDouble * , const decDou
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleXor`](../number.lm2#L4695):**
+**Call shape [`decDoubleXor`](../number.lm2#L4772):**
 
 ```lm2
 number\decimal\decnumber\decDoubleXor(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3181,7 +3181,7 @@ number\decimal\decnumber\decDoubleXor(input_arg1 input_arg2 input_arg3 input_arg
 
 **C implementation:** [decBasic.c:3528 (decFloatXor)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3528)
 
-Source: [decDouble.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L112) · [decBasic.c:3519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3519) · [decDouble.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L100) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3520) · [decBasic.c:3521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3521) · [decBasic.c:3522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3522)
+Source: [decDouble.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-112) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:3519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3519) · [decDouble.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-100) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4596) · [decBasic.c:3520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3520) · [decBasic.c:3521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3521) · [decBasic.c:3522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3522)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3203,7 +3203,7 @@ extern decDouble * decDoubleZero ( decDouble * )
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decDoubleZero`](../number.lm2#L6376):**
+**Call shape [`decDoubleZero`](../number.lm2#L6480):**
 
 ```lm2
 number\decimal\decnumber\decDoubleZero(input_arg1)
@@ -3223,7 +3223,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [decCommon.c:1760 (decFloatZero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1760)
 
-Source: [decDouble.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L80) · [decCommon.c:1755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1755) · [decDouble.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L68) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decDouble.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.h&lang=en#line-80) · [LMX adapter: number.lm2:6475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6475) · [decCommon.c:1755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1755) · [decDouble.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecDouble.c&lang=en#line-68) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6475)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3238,7 +3238,7 @@ Operators and elementary functions
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A. This computes C = abs(A). |
-| `arg2` | `@const_decNumber` | is A. This computes C = abs(A). |
+| `arg2` | `const: @decNumber` | is A. This computes C = abs(A). |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -3249,7 +3249,7 @@ decNumber * decNumberAbs ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberAbs`](../number.lm2#L5184):**
+**Call shape [`decNumberAbs`](../number.lm2#L5264):**
 
 ```lm2
 number\decimal\decnumber\decNumberAbs(input_arg1 input_arg2 input_arg3)
@@ -3257,7 +3257,7 @@ number\decimal\decnumber\decNumberAbs(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decNumber.c:727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-727)
 
-Source: [decNumber.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L109) · [decNumber.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L110) · [decNumber.c:717](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L717) · [decNumber.c:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L718) · [decNumber.c:719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L719)
+Source: [decNumber.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-109) · [LMX adapter: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5254) · [decNumber.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-110) · [LMX adapter: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5254) · [decNumber.c:717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-717) · [decNumber.c:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-718) · [decNumber.c:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-719)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3272,8 +3272,8 @@ This just calls the routine shared with Subtract
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X+X). This computes C = A + B. |
-| `arg2` | `@const_decNumber` | is A. This computes C = A + B. |
-| `arg3` | `@const_decNumber` | is B. This computes C = A + B. |
+| `arg2` | `const: @decNumber` | is A. This computes C = A + B. |
+| `arg3` | `const: @decNumber` | is B. This computes C = A + B. |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -3284,7 +3284,7 @@ decNumber * decNumberAdd ( decNumber * , const decNumber * , const decNumber * ,
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberAdd`](../number.lm2#L4946):**
+**Call shape [`decNumberAdd`](../number.lm2#L5026):**
 
 ```lm2
 number\decimal\decnumber\decNumberAdd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3292,7 +3292,7 @@ number\decimal\decnumber\decNumberAdd(input_arg1 input_arg2 input_arg3 input_arg
 
 **C implementation:** [decNumber.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-759)
 
-Source: [decNumber.c:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L758) · [decNumber.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L111) · [decNumber.c:751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L751) · [decNumber.c:752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L752) · [decNumber.c:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L753) · [decNumber.c:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L754)
+Source: [decNumber.c:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-758) · [decNumber.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-111) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-751) · [decNumber.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-752) · [decNumber.c:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-753) · [decNumber.c:754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-754)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal](https://en.wikipedia.org/wiki/Decimal) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3305,8 +3305,8 @@ Source: [decNumber.c:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X&X). This computes C = A & B. |
-| `arg2` | `@const_decNumber` | is A. This computes C = A & B. |
-| `arg3` | `@const_decNumber` | is B. This computes C = A & B. |
+| `arg2` | `const: @decNumber` | is A. This computes C = A & B. |
+| `arg3` | `const: @decNumber` | is B. This computes C = A & B. |
 | `arg4` | `@decContext` | is the context (used for result length and error report) |
 
 **LMX result type:** `@decNumber`.
@@ -3317,7 +3317,7 @@ decNumber * decNumberAnd ( decNumber * , const decNumber * , const decNumber * ,
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberAnd`](../number.lm2#L4954):**
+**Call shape [`decNumberAnd`](../number.lm2#L5034):**
 
 ```lm2
 number\decimal\decnumber\decNumberAnd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3325,7 +3325,7 @@ number\decimal\decnumber\decNumberAnd(input_arg1 input_arg2 input_arg3 input_arg
 
 **C implementation:** [decNumber.c:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-785)
 
-Source: [decNumber.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L112) · [decNumber.c:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L775) · [decNumber.c:776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L776) · [decNumber.c:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L777) · [decNumber.c:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L778)
+Source: [decNumber.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-112) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-775) · [decNumber.c:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-776) · [decNumber.c:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-777) · [decNumber.c:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-778)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3339,7 +3339,7 @@ Utilities
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decNumber` | the decNumber to test |
+| `arg1` | `const: @decNumber` | the decNumber to test |
 | `arg2` | `@decContext` | the context to use for Emin |
 
 **LMX result type:** `enum_decClass`.
@@ -3350,7 +3350,7 @@ enum decClass decNumberClass ( const decNumber * , decContext * )
 
 **Native result:** `enum decClass`.
 
-**Call shape [`decNumberClass`](../number.lm2#L3927):**
+**Call shape [`decNumberClass`](../number.lm2#L3981):**
 
 ```lm2
 number\decimal\decnumber\decNumberClass(input_arg1 input_arg2)
@@ -3363,7 +3363,7 @@ Collect the inputs of `decNumberClass` in one method description.
 
 ```lm2
 ReadDecNumberClass:
-    @number\decimal\decnumber\const_decNumber: inputDecNumber1
+    const: @number\decimal\decnumber\decNumber: inputDecNumber1
     @number\decimal\decnumber\decContext: inputDecContext2
     return: number\decimal\decnumber\enum_decClass
     run:
@@ -3374,7 +3374,7 @@ Calling `run` yields a `enum_decClass` value that another method of the same inp
 
 **C implementation:** [decNumber.c:3297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3297)
 
-Source: [decNumber.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L150) · [decNumber.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L151) · [decNumber.c:3293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3293) · [decNumber.c:3294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3294)
+Source: [decNumber.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-150) · [LMX adapter: number.lm2:3973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3973) · [decNumber.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-151) · [LMX adapter: number.lm2:3973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3973) · [decNumber.c:3293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3293) · [decNumber.c:3294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3294)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3388,7 +3388,7 @@ Source: [decNumber.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `arg1` | `enum_decClass` | is a valid decClass |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 const char * decNumberClassToString ( enum decClass )
@@ -3396,7 +3396,7 @@ const char * decNumberClassToString ( enum decClass )
 
 **Native result:** `const char *`.
 
-**Call shape [`decNumberClassToString`](../number.lm2#L3737):**
+**Call shape [`decNumberClassToString`](../number.lm2#L3782):**
 
 ```lm2
 number\decimal\decnumber\decNumberClassToString(input_arg1)
@@ -3404,7 +3404,7 @@ number\decimal\decnumber\decNumberClassToString(input_arg1)
 
 **C implementation:** [decNumber.c:3325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3325)
 
-Source: [decNumber.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L152) · [decNumber.c:3322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3322)
+Source: [decNumber.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-152) · [LMX adapter: number.lm2:3777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3777) · [decNumber.c:3322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3322)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3417,8 +3417,8 @@ Source: [decNumber.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B. |
-| `arg2` | `@const_decNumber` | is A. This computes C = A ? B. |
-| `arg3` | `@const_decNumber` | is B. This computes C = A ? B. |
+| `arg2` | `const: @decNumber` | is A. This computes C = A ? B. |
+| `arg3` | `const: @decNumber` | is B. This computes C = A ? B. |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -3429,7 +3429,7 @@ decNumber * decNumberCompare ( decNumber * , const decNumber * , const decNumber
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberCompare`](../number.lm2#L4962):**
+**Call shape [`decNumberCompare`](../number.lm2#L5042):**
 
 ```lm2
 number\decimal\decnumber\decNumberCompare(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3437,7 +3437,7 @@ number\decimal\decnumber\decNumberCompare(input_arg1 input_arg2 input_arg3 input
 
 **C implementation:** [decNumber.c:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-853)
 
-Source: [decNumber.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L113) · [decNumber.c:846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L846) · [decNumber.c:847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L847) · [decNumber.c:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L848) · [decNumber.c:849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L849)
+Source: [decNumber.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-113) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-846) · [decNumber.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-847) · [decNumber.c:848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-848) · [decNumber.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-849)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3450,8 +3450,8 @@ Source: [decNumber.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B. |
-| `arg2` | `@const_decNumber` | is A. This computes C = A ? B. |
-| `arg3` | `@const_decNumber` | is B. This computes C = A ? B. |
+| `arg2` | `const: @decNumber` | is A. This computes C = A ? B. |
+| `arg3` | `const: @decNumber` | is B. This computes C = A ? B. |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -3462,7 +3462,7 @@ decNumber * decNumberCompareSignal ( decNumber * , const decNumber * , const dec
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberCompareSignal`](../number.lm2#L4970):**
+**Call shape [`decNumberCompareSignal`](../number.lm2#L5050):**
 
 ```lm2
 number\decimal\decnumber\decNumberCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3470,7 +3470,7 @@ number\decimal\decnumber\decNumberCompareSignal(input_arg1 input_arg2 input_arg3
 
 **C implementation:** [decNumber.c:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-873)
 
-Source: [decNumber.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L114) · [decNumber.c:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L866) · [decNumber.c:867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L867) · [decNumber.c:868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L868) · [decNumber.c:869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L869)
+Source: [decNumber.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-114) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-866) · [decNumber.c:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-867) · [decNumber.c:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-868) · [decNumber.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-869)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3483,8 +3483,8 @@ Source: [decNumber.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B, under total ordering. |
-| `arg2` | `@const_decNumber` | is A. This computes C = A ? B, under total ordering. |
-| `arg3` | `@const_decNumber` | is B. This computes C = A ? B, under total ordering. |
+| `arg2` | `const: @decNumber` | is A. This computes C = A ? B, under total ordering. |
+| `arg3` | `const: @decNumber` | is B. This computes C = A ? B, under total ordering. |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -3495,7 +3495,7 @@ decNumber * decNumberCompareTotal ( decNumber * , const decNumber * , const decN
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberCompareTotal`](../number.lm2#L4979):**
+**Call shape [`decNumberCompareTotal`](../number.lm2#L5059):**
 
 ```lm2
 number\decimal\decnumber\decNumberCompareTotal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3503,7 +3503,7 @@ number\decimal\decnumber\decNumberCompareTotal(input_arg1 input_arg2 input_arg3 
 
 **C implementation:** [decNumber.c:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-894)
 
-Source: [decNumber.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L115) · [decNumber.c:886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L886) · [decNumber.c:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L887) · [decNumber.c:888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L888) · [decNumber.c:889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L889)
+Source: [decNumber.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-115) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-886) · [decNumber.c:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-887) · [decNumber.c:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-888) · [decNumber.c:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-889)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3516,8 +3516,8 @@ Source: [decNumber.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = \|A\| ? \|B\|, under total ordering. |
-| `arg2` | `@const_decNumber` | is A. This computes C = \|A\| ? \|B\|, under total ordering. |
-| `arg3` | `@const_decNumber` | is B. This computes C = \|A\| ? \|B\|, under total ordering. |
+| `arg2` | `const: @decNumber` | is A. This computes C = \|A\| ? \|B\|, under total ordering. |
+| `arg3` | `const: @decNumber` | is B. This computes C = \|A\| ? \|B\|, under total ordering. |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -3528,7 +3528,7 @@ decNumber * decNumberCompareTotalMag ( decNumber * , const decNumber * , const d
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberCompareTotalMag`](../number.lm2#L4988):**
+**Call shape [`decNumberCompareTotalMag`](../number.lm2#L5068):**
 
 ```lm2
 number\decimal\decnumber\decNumberCompareTotalMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3536,7 +3536,7 @@ number\decimal\decnumber\decNumberCompareTotalMag(input_arg1 input_arg2 input_ar
 
 **C implementation:** [decNumber.c:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-915)
 
-Source: [decNumber.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L116) · [decNumber.c:907](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L907) · [decNumber.c:908](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L908) · [decNumber.c:909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L909) · [decNumber.c:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L910)
+Source: [decNumber.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-116) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-907) · [decNumber.c:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-908) · [decNumber.c:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-909) · [decNumber.c:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-910)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3549,7 +3549,7 @@ Source: [decNumber.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is the target decNumber |
-| `arg2` | `@const_decNumber` | is the source decNumber |
+| `arg2` | `const: @decNumber` | is the source decNumber |
 
 **LMX result type:** `@decNumber`.
 
@@ -3559,7 +3559,7 @@ decNumber * decNumberCopy ( decNumber * , const decNumber * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberCopy`](../number.lm2#L4877):**
+**Call shape [`decNumberCopy`](../number.lm2#L4957):**
 
 ```lm2
 number\decimal\decnumber\decNumberCopy(input_arg1 input_arg2)
@@ -3567,7 +3567,7 @@ number\decimal\decnumber\decNumberCopy(input_arg1 input_arg2)
 
 **C implementation:** [decNumber.c:3350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3350)
 
-Source: [decNumber.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L153) · [decNumber.c:3342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3342) · [decNumber.c:3343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3343)
+Source: [decNumber.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-153) · [LMX adapter: number.lm2:4950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4950) · [decNumber.c:3342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3342) · [decNumber.c:3343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3343)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3580,7 +3580,7 @@ Source: [decNumber.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A |
-| `arg2` | `@const_decNumber` | is A |
+| `arg2` | `const: @decNumber` | is A |
 
 **LMX result type:** `@decNumber`.
 
@@ -3590,7 +3590,7 @@ decNumber * decNumberCopyAbs ( decNumber * , const decNumber * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberCopyAbs`](../number.lm2#L4883):**
+**Call shape [`decNumberCopyAbs`](../number.lm2#L4963):**
 
 ```lm2
 number\decimal\decnumber\decNumberCopyAbs(input_arg1 input_arg2)
@@ -3598,7 +3598,7 @@ number\decimal\decnumber\decNumberCopyAbs(input_arg1 input_arg2)
 
 **C implementation:** [decNumber.c:3390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3390)
 
-Source: [decNumber.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L154) · [decNumber.c:3383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3383) · [decNumber.c:3384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3384)
+Source: [decNumber.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-154) · [LMX adapter: number.lm2:4950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4950) · [decNumber.c:3383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3383) · [decNumber.c:3384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3384)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3611,7 +3611,7 @@ Source: [decNumber.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A |
-| `arg2` | `@const_decNumber` | is A |
+| `arg2` | `const: @decNumber` | is A |
 
 **LMX result type:** `@decNumber`.
 
@@ -3621,7 +3621,7 @@ decNumber * decNumberCopyNegate ( decNumber * , const decNumber * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberCopyNegate`](../number.lm2#L4889):**
+**Call shape [`decNumberCopyNegate`](../number.lm2#L4969):**
 
 ```lm2
 number\decimal\decnumber\decNumberCopyNegate(input_arg1 input_arg2)
@@ -3629,7 +3629,7 @@ number\decimal\decnumber\decNumberCopyNegate(input_arg1 input_arg2)
 
 **C implementation:** [decNumber.c:3411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3411)
 
-Source: [decNumber.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L155) · [decNumber.c:3404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3404) · [decNumber.c:3405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3405)
+Source: [decNumber.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-155) · [LMX adapter: number.lm2:4950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4950) · [decNumber.c:3404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3404) · [decNumber.c:3405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3405)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3642,8 +3642,8 @@ Source: [decNumber.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A |
-| `arg2` | `@const_decNumber` | is A |
-| `arg3` | `@const_decNumber` | is B |
+| `arg2` | `const: @decNumber` | is A |
+| `arg3` | `const: @decNumber` | is B |
 
 **LMX result type:** `@decNumber`.
 
@@ -3653,7 +3653,7 @@ decNumber * decNumberCopySign ( decNumber * , const decNumber * , const decNumbe
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberCopySign`](../number.lm2#L4903):**
+**Call shape [`decNumberCopySign`](../number.lm2#L4983):**
 
 ```lm2
 number\decimal\decnumber\decNumberCopySign(input_arg1 input_arg2 input_arg3)
@@ -3661,7 +3661,7 @@ number\decimal\decnumber\decNumberCopySign(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decNumber.c:3432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3432)
 
-Source: [decNumber.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L156) · [decNumber.c:3425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3425) · [decNumber.c:3426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3426) · [decNumber.c:3427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3427)
+Source: [decNumber.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-156) · [LMX adapter: number.lm2:4974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4974) · [decNumber.c:3425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3425) · [decNumber.c:3426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3426) · [decNumber.c:3427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3427)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3674,8 +3674,8 @@ Source: [decNumber.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X/X). This computes C = A / B. |
-| `arg2` | `@const_decNumber` | is A. This computes C = A / B. |
-| `arg3` | `@const_decNumber` | is B. This computes C = A / B. |
+| `arg2` | `const: @decNumber` | is A. This computes C = A / B. |
+| `arg3` | `const: @decNumber` | is B. This computes C = A / B. |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -3686,7 +3686,7 @@ decNumber * decNumberDivide ( decNumber * , const decNumber * , const decNumber 
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberDivide`](../number.lm2#L4996):**
+**Call shape [`decNumberDivide`](../number.lm2#L5076):**
 
 ```lm2
 number\decimal\decnumber\decNumberDivide(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3694,7 +3694,7 @@ number\decimal\decnumber\decNumberDivide(input_arg1 input_arg2 input_arg3 input_
 
 **C implementation:** [decNumber.c:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-980)
 
-Source: [decNumber.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L117) · [decNumber.c:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L973) · [decNumber.c:974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L974) · [decNumber.c:975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L975) · [decNumber.c:976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L976)
+Source: [decNumber.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-117) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-973) · [decNumber.c:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-974) · [decNumber.c:975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-975) · [decNumber.c:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-976)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal](https://en.wikipedia.org/wiki/Decimal) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3707,8 +3707,8 @@ Source: [decNumber.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X#X). This computes C = A # B, where # is the integer divide operator. |
-| `arg2` | `@const_decNumber` | is A. This computes C = A # B, where # is the integer divide operator. |
-| `arg3` | `@const_decNumber` | is B. This computes C = A # B, where # is the integer divide operator. |
+| `arg2` | `const: @decNumber` | is A. This computes C = A # B, where # is the integer divide operator. |
+| `arg3` | `const: @decNumber` | is B. This computes C = A # B, where # is the integer divide operator. |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -3719,7 +3719,7 @@ decNumber * decNumberDivideInteger ( decNumber * , const decNumber * , const dec
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberDivideInteger`](../number.lm2#L5005):**
+**Call shape [`decNumberDivideInteger`](../number.lm2#L5085):**
 
 ```lm2
 number\decimal\decnumber\decNumberDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3727,7 +3727,7 @@ number\decimal\decnumber\decNumberDivideInteger(input_arg1 input_arg2 input_arg3
 
 **C implementation:** [decNumber.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1003)
 
-Source: [decNumber.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L118) · [decNumber.c:996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L996) · [decNumber.c:997](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L997) · [decNumber.c:998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L998) · [decNumber.c:999](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L999)
+Source: [decNumber.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-118) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-996) · [decNumber.c:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-997) · [decNumber.c:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-998) · [decNumber.c:999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-999)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3740,7 +3740,7 @@ Source: [decNumber.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A. This computes C = exp(A). |
-| `arg2` | `@const_decNumber` | is A. This computes C = exp(A). |
+| `arg2` | `const: @decNumber` | is A. This computes C = exp(A). |
 | `arg3` | `@decContext` | is the context; note that rounding mode has no effect |
 
 **LMX result type:** `@decNumber`.
@@ -3751,7 +3751,7 @@ decNumber * decNumberExp ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberExp`](../number.lm2#L5191):**
+**Call shape [`decNumberExp`](../number.lm2#L5271):**
 
 ```lm2
 number\decimal\decnumber\decNumberExp(input_arg1 input_arg2 input_arg3)
@@ -3759,7 +3759,7 @@ number\decimal\decnumber\decNumberExp(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decNumber.c:1036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1036)
 
-Source: [decNumber.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L119) · [decNumber.c:1016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1016) · [decNumber.c:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1017) · [decNumber.c:1018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1018)
+Source: [decNumber.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-119) · [LMX adapter: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5254) · [decNumber.c:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1016) · [decNumber.c:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1017) · [decNumber.c:1018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1018)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3772,9 +3772,9 @@ Source: [decNumber.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is D, the result. D may be A or B or C (e.g., X=FMA(X,X,X)). This computes D = (A * B) + C with only one rounding. |
-| `arg2` | `@const_decNumber` | is A. This computes D = (A * B) + C with only one rounding. |
-| `arg3` | `@const_decNumber` | is B. This computes D = (A * B) + C with only one rounding. |
-| `arg4` | `@const_decNumber` | is C [far hand side]. This computes D = (A * B) + C with only one rounding. |
+| `arg2` | `const: @decNumber` | is A. This computes D = (A * B) + C with only one rounding. |
+| `arg3` | `const: @decNumber` | is B. This computes D = (A * B) + C with only one rounding. |
+| `arg4` | `const: @decNumber` | is C [far hand side]. This computes D = (A * B) + C with only one rounding. |
 | `arg5` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -3785,7 +3785,7 @@ decNumber * decNumberFMA ( decNumber * , const decNumber * , const decNumber * ,
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberFMA`](../number.lm2#L4929):**
+**Call shape [`decNumberFMA`](../number.lm2#L5009):**
 
 ```lm2
 number\decimal\decnumber\decNumberFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -3793,7 +3793,7 @@ number\decimal\decnumber\decNumberFMA(input_arg1 input_arg2 input_arg3 input_arg
 
 **C implementation:** [decNumber.c:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1092)
 
-Source: [decNumber.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L120) · [decNumber.c:1081](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1081) · [decNumber.c:1082](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1082) · [decNumber.c:1083](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1083) · [decNumber.c:1084](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1084) · [decNumber.c:1085](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1085)
+Source: [decNumber.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-120) · [LMX adapter: number.lm2:4995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4995) · [decNumber.c:1081](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1081) · [decNumber.c:1082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1082) · [decNumber.c:1083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1083) · [decNumber.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1084) · [decNumber.c:1085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1085)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal](https://en.wikipedia.org/wiki/Decimal) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3818,7 +3818,7 @@ decNumber * decNumberFromInt32 ( decNumber * , int32_t )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberFromInt32`](../number.lm2#L4865):**
+**Call shape [`decNumberFromInt32`](../number.lm2#L4945):**
 
 ```lm2
 number\decimal\decnumber\decNumberFromInt32(input_arg1 input_arg2)
@@ -3826,7 +3826,7 @@ number\decimal\decnumber\decNumberFromInt32(input_arg1 input_arg2)
 
 **C implementation:** [decNumber.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-334)
 
-Source: [decNumber.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L98) · [decNumber.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L99) · [decNumber.c:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L334) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decNumber.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-98) · [LMX adapter: number.lm2:4937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4937) · [decNumber.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-99) · [LMX adapter: number.lm2:4937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4937) · [decNumber.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-334) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4937)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3839,7 +3839,7 @@ Source: [decNumber.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | the number structure to fill |
-| `arg2` | `const_char_ptr` | the string to convert ('\0' terminated) |
+| `arg2` | `const: @char` | the string to convert ('\0' terminated) |
 | `arg3` | `@decContext` | the context used for processing any error, determining the maximum precision available (set.digits), determining the maximum and minimum exponent (set.emax and set.emin), determining if extended values are allowed, and checking the rounding mode if overflow occurs or rounding is needed. |
 
 **LMX result type:** `@decNumber`.
@@ -3850,7 +3850,7 @@ decNumber * decNumberFromString ( decNumber * , const char * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberFromString`](../number.lm2#L4838):**
+**Call shape [`decNumberFromString`](../number.lm2#L4918):**
 
 ```lm2
 number\decimal\decnumber\decNumberFromString(input_arg1 input_arg2 input_arg3)
@@ -3858,7 +3858,7 @@ number\decimal\decnumber\decNumberFromString(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decNumber.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-478)
 
-Source: [decNumber.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L101) · [decNumber.c:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L462) · [decNumber.c:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L463) · [decNumber.c:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L464)
+Source: [decNumber.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-101) · [LMX adapter: number.lm2:4907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4907) · [decNumber.c:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-462) · [decNumber.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-463) · [decNumber.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-464)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3881,7 +3881,7 @@ decNumber * decNumberFromUInt32 ( decNumber * , uint32_t )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberFromUInt32`](../number.lm2#L5297):**
+**Call shape [`decNumberFromUInt32`](../number.lm2#L5383):**
 
 ```lm2
 number\decimal\decnumber\decNumberFromUInt32(input_arg1 input_arg2)
@@ -3889,7 +3889,7 @@ number\decimal\decnumber\decNumberFromUInt32(input_arg1 input_arg2)
 
 **C implementation:** [decNumber.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-347)
 
-Source: [decNumber.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L100) · [decNumber.c:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L347) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decNumber.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-100) · [LMX adapter: number.lm2:5376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5376) · [decNumber.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-347) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5376)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3901,7 +3901,7 @@ Source: [decNumber.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decNumber` | Decimal value whose coefficient is exported as one digit per byte. † |
+| `arg1` | `const: @decNumber` | Decimal value whose coefficient is exported as one digit per byte. † |
 | `arg2` | `@uint8_t` | Output array for dn->digits decimal digits, most significant first, one digit per byte. † |
 
 **LMX result type:** `@uint8_t`.
@@ -3912,7 +3912,7 @@ uint8_t * decNumberGetBCD ( const decNumber * , uint8_t * )
 
 **Native result:** `uint8_t *`.
 
-**Call shape [`decNumberGetBCD`](../number.lm2#L3974):**
+**Call shape [`decNumberGetBCD`](../number.lm2#L4030):**
 
 ```lm2
 number\decimal\decnumber\decNumberGetBCD(input_arg1 input_arg2)
@@ -3920,7 +3920,7 @@ number\decimal\decnumber\decNumberGetBCD(input_arg1 input_arg2)
 
 **C implementation:** [decNumber.c:3455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3455)
 
-Source: [decNumber.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L106) · [decNumber.c:3455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3455) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decNumber.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-106) · [LMX adapter: number.lm2:4023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4023) · [decNumber.c:3455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3455) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4023)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3933,7 +3933,7 @@ Source: [decNumber.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A (e.g., X=~X). This computes C = ~A. |
-| `arg2` | `@const_decNumber` | is A. This computes C = ~A. |
+| `arg2` | `const: @decNumber` | is A. This computes C = ~A. |
 | `arg3` | `@decContext` | is the context (used for result length and error report) |
 
 **LMX result type:** `@decNumber`.
@@ -3944,7 +3944,7 @@ decNumber * decNumberInvert ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberInvert`](../number.lm2#L5198):**
+**Call shape [`decNumberInvert`](../number.lm2#L5278):**
 
 ```lm2
 number\decimal\decnumber\decNumberInvert(input_arg1 input_arg2 input_arg3)
@@ -3952,7 +3952,7 @@ number\decimal\decnumber\decNumberInvert(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decNumber.c:1183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1183)
 
-Source: [decNumber.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L121) · [decNumber.c:1174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1174) · [decNumber.c:1175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1175) · [decNumber.c:1176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1176)
+Source: [decNumber.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-121) · [LMX adapter: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5254) · [decNumber.c:1174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1174) · [decNumber.c:1175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1175) · [decNumber.c:1176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1176)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3966,7 +3966,7 @@ Functions for testing decNumbers (normality depends on context)
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decNumber` | is the decNumber to test |
+| `arg1` | `const: @decNumber` | is the decNumber to test |
 | `arg2` | `@decContext` | is the context to use for Emin |
 
 **LMX result type:** `int32_t`.
@@ -3977,7 +3977,7 @@ int32_t decNumberIsNormal ( const decNumber * , decContext * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decNumberIsNormal`](../number.lm2#L3939):**
+**Call shape [`decNumberIsNormal`](../number.lm2#L3993):**
 
 ```lm2
 number\decimal\decnumber\decNumberIsNormal(input_arg1 input_arg2)
@@ -3985,7 +3985,7 @@ number\decimal\decnumber\decNumberIsNormal(input_arg1 input_arg2)
 
 **C implementation:** [decNumber.c:3514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3514)
 
-Source: [decNumber.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L164) · [decNumber.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L165) · [decNumber.c:3510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3510) · [decNumber.c:3511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3511)
+Source: [decNumber.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-164) · [LMX adapter: number.lm2:3985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3985) · [decNumber.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-165) · [LMX adapter: number.lm2:3985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3985) · [decNumber.c:3510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3510) · [decNumber.c:3511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3511)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -3997,7 +3997,7 @@ Source: [decNumber.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decNumber` | is the decNumber to test |
+| `arg1` | `const: @decNumber` | is the decNumber to test |
 | `arg2` | `@decContext` | is the context to use for Emin |
 
 **LMX result type:** `int32_t`.
@@ -4008,7 +4008,7 @@ int32_t decNumberIsSubnormal ( const decNumber * , decContext * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decNumberIsSubnormal`](../number.lm2#L3945):**
+**Call shape [`decNumberIsSubnormal`](../number.lm2#L3999):**
 
 ```lm2
 number\decimal\decnumber\decNumberIsSubnormal(input_arg1 input_arg2)
@@ -4016,7 +4016,7 @@ number\decimal\decnumber\decNumberIsSubnormal(input_arg1 input_arg2)
 
 **C implementation:** [decNumber.c:3534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3534)
 
-Source: [decNumber.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L166) · [decNumber.c:3530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3530) · [decNumber.c:3531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3531)
+Source: [decNumber.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-166) · [LMX adapter: number.lm2:3985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3985) · [decNumber.c:3530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3530) · [decNumber.c:3531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3531)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4029,7 +4029,7 @@ Source: [decNumber.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A. This computes C = ln(A). |
-| `arg2` | `@const_decNumber` | is A. This computes C = ln(A). |
+| `arg2` | `const: @decNumber` | is A. This computes C = ln(A). |
 | `arg3` | `@decContext` | is the context; note that rounding mode has no effect |
 
 **LMX result type:** `@decNumber`.
@@ -4040,7 +4040,7 @@ decNumber * decNumberLn ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberLn`](../number.lm2#L5205):**
+**Call shape [`decNumberLn`](../number.lm2#L5285):**
 
 ```lm2
 number\decimal\decnumber\decNumberLn(input_arg1 input_arg2 input_arg3)
@@ -4048,7 +4048,7 @@ number\decimal\decnumber\decNumberLn(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decNumber.c:1256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1256)
 
-Source: [decNumber.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L122) · [decNumber.c:1233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1233) · [decNumber.c:1234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1234) · [decNumber.c:1235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1235)
+Source: [decNumber.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-122) · [LMX adapter: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5254) · [decNumber.c:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1233) · [decNumber.c:1234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1234) · [decNumber.c:1235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1235)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4061,7 +4061,7 @@ Source: [decNumber.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A. This computes C = log10(A). |
-| `arg2` | `@const_decNumber` | is A. This computes C = log10(A). |
+| `arg2` | `const: @decNumber` | is A. This computes C = log10(A). |
 | `arg3` | `@decContext` | is the context; note that rounding mode has no effect |
 
 **LMX result type:** `@decNumber`.
@@ -4072,7 +4072,7 @@ decNumber * decNumberLog10 ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberLog10`](../number.lm2#L5212):**
+**Call shape [`decNumberLog10`](../number.lm2#L5292):**
 
 ```lm2
 number\decimal\decnumber\decNumberLog10(input_arg1 input_arg2 input_arg3)
@@ -4080,7 +4080,7 @@ number\decimal\decnumber\decNumberLog10(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decNumber.c:1384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1384)
 
-Source: [decNumber.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L124) · [decNumber.c:1358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1358) · [decNumber.c:1359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1359) · [decNumber.c:1360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1360)
+Source: [decNumber.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-124) · [LMX adapter: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5254) · [decNumber.c:1358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1358) · [decNumber.c:1359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1359) · [decNumber.c:1360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1360)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4093,7 +4093,7 @@ Source: [decNumber.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | Destination decimal object receiving the adjusted base-ten exponent of rhs. † |
-| `arg2` | `@const_decNumber` | Source decimal value for this exponent/normalization operation. † |
+| `arg2` | `const: @decNumber` | Source decimal value for this exponent/normalization operation. † |
 | `arg3` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 
 **LMX result type:** `@decNumber`.
@@ -4104,7 +4104,7 @@ decNumber * decNumberLogB ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberLogB`](../number.lm2#L5219):**
+**Call shape [`decNumberLogB`](../number.lm2#L5300):**
 
 ```lm2
 number\decimal\decnumber\decNumberLogB(input_arg1 input_arg2 input_arg3)
@@ -4112,7 +4112,7 @@ number\decimal\decnumber\decNumberLogB(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decNumber.c:1322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1322)
 
-Source: [decNumber.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L123) · [decNumber.c:1322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1322) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decNumber.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-123) · [LMX adapter: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5254) · [decNumber.c:1322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1322) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5254)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4125,8 +4125,8 @@ Source: [decNumber.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B, returning the maximum by 754 rules. |
-| `arg2` | `@const_decNumber` | is A. This computes C = A ? B, returning the maximum by 754 rules. |
-| `arg3` | `@const_decNumber` | is B. This computes C = A ? B, returning the maximum by 754 rules. |
+| `arg2` | `const: @decNumber` | is A. This computes C = A ? B, returning the maximum by 754 rules. |
+| `arg3` | `const: @decNumber` | is B. This computes C = A ? B, returning the maximum by 754 rules. |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -4137,7 +4137,7 @@ decNumber * decNumberMax ( decNumber * , const decNumber * , const decNumber * ,
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberMax`](../number.lm2#L5014):**
+**Call shape [`decNumberMax`](../number.lm2#L5094):**
 
 ```lm2
 number\decimal\decnumber\decNumberMax(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4145,7 +4145,7 @@ number\decimal\decnumber\decNumberMax(input_arg1 input_arg2 input_arg3 input_arg
 
 **C implementation:** [decNumber.c:1532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1532)
 
-Source: [decNumber.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L125) · [decNumber.c:1525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1525) · [decNumber.c:1526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1526) · [decNumber.c:1527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1527) · [decNumber.c:1528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1528)
+Source: [decNumber.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-125) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1525) · [decNumber.c:1526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1526) · [decNumber.c:1527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1527) · [decNumber.c:1528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1528)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4158,8 +4158,8 @@ Source: [decNumber.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B, returning the maximum by 754 rules. |
-| `arg2` | `@const_decNumber` | is A. This computes C = A ? B, returning the maximum by 754 rules. |
-| `arg3` | `@const_decNumber` | is B. This computes C = A ? B, returning the maximum by 754 rules. |
+| `arg2` | `const: @decNumber` | is A. This computes C = A ? B, returning the maximum by 754 rules. |
+| `arg3` | `const: @decNumber` | is B. This computes C = A ? B, returning the maximum by 754 rules. |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -4170,7 +4170,7 @@ decNumber * decNumberMaxMag ( decNumber * , const decNumber * , const decNumber 
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberMaxMag`](../number.lm2#L5023):**
+**Call shape [`decNumberMaxMag`](../number.lm2#L5103):**
 
 ```lm2
 number\decimal\decnumber\decNumberMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4178,7 +4178,7 @@ number\decimal\decnumber\decNumberMaxMag(input_arg1 input_arg2 input_arg3 input_
 
 **C implementation:** [decNumber.c:1555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1555)
 
-Source: [decNumber.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L126) · [decNumber.c:1548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1548) · [decNumber.c:1549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1549) · [decNumber.c:1550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1550) · [decNumber.c:1551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1551)
+Source: [decNumber.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-126) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:1548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1548) · [decNumber.c:1549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1549) · [decNumber.c:1550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1550) · [decNumber.c:1551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1551)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4191,8 +4191,8 @@ Source: [decNumber.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B, returning the minimum by 754 rules. |
-| `arg2` | `@const_decNumber` | is A. This computes C = A ? B, returning the minimum by 754 rules. |
-| `arg3` | `@const_decNumber` | is B. This computes C = A ? B, returning the minimum by 754 rules. |
+| `arg2` | `const: @decNumber` | is A. This computes C = A ? B, returning the minimum by 754 rules. |
+| `arg3` | `const: @decNumber` | is B. This computes C = A ? B, returning the minimum by 754 rules. |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -4203,7 +4203,7 @@ decNumber * decNumberMin ( decNumber * , const decNumber * , const decNumber * ,
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberMin`](../number.lm2#L5032):**
+**Call shape [`decNumberMin`](../number.lm2#L5112):**
 
 ```lm2
 number\decimal\decnumber\decNumberMin(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4211,7 +4211,7 @@ number\decimal\decnumber\decNumberMin(input_arg1 input_arg2 input_arg3 input_arg
 
 **C implementation:** [decNumber.c:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1578)
 
-Source: [decNumber.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L127) · [decNumber.c:1571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1571) · [decNumber.c:1572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1572) · [decNumber.c:1573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1573) · [decNumber.c:1574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1574)
+Source: [decNumber.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-127) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:1571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1571) · [decNumber.c:1572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1572) · [decNumber.c:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1573) · [decNumber.c:1574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1574)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4224,8 +4224,8 @@ Source: [decNumber.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B, returning the minimum by 754 rules. |
-| `arg2` | `@const_decNumber` | is A. This computes C = A ? B, returning the minimum by 754 rules. |
-| `arg3` | `@const_decNumber` | is B. This computes C = A ? B, returning the minimum by 754 rules. |
+| `arg2` | `const: @decNumber` | is A. This computes C = A ? B, returning the minimum by 754 rules. |
+| `arg3` | `const: @decNumber` | is B. This computes C = A ? B, returning the minimum by 754 rules. |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -4236,7 +4236,7 @@ decNumber * decNumberMinMag ( decNumber * , const decNumber * , const decNumber 
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberMinMag`](../number.lm2#L5041):**
+**Call shape [`decNumberMinMag`](../number.lm2#L5121):**
 
 ```lm2
 number\decimal\decnumber\decNumberMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4244,7 +4244,7 @@ number\decimal\decnumber\decNumberMinMag(input_arg1 input_arg2 input_arg3 input_
 
 **C implementation:** [decNumber.c:1601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1601)
 
-Source: [decNumber.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L128) · [decNumber.c:1594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1594) · [decNumber.c:1595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1595) · [decNumber.c:1596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1596) · [decNumber.c:1597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1597)
+Source: [decNumber.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-128) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:1594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1594) · [decNumber.c:1595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1595) · [decNumber.c:1596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1596) · [decNumber.c:1597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1597)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4257,7 +4257,7 @@ Source: [decNumber.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A. This computes C = 0 - A. |
-| `arg2` | `@const_decNumber` | is A. This computes C = 0 - A. |
+| `arg2` | `const: @decNumber` | is A. This computes C = 0 - A. |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -4268,7 +4268,7 @@ decNumber * decNumberMinus ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberMinus`](../number.lm2#L5226):**
+**Call shape [`decNumberMinus`](../number.lm2#L5307):**
 
 ```lm2
 number\decimal\decnumber\decNumberMinus(input_arg1 input_arg2 input_arg3)
@@ -4276,7 +4276,7 @@ number\decimal\decnumber\decNumberMinus(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decNumber.c:1626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1626)
 
-Source: [decNumber.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L129) · [decNumber.c:1617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1617) · [decNumber.c:1618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1618) · [decNumber.c:1619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1619)
+Source: [decNumber.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-129) · [LMX adapter: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5254) · [decNumber.c:1617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1617) · [decNumber.c:1618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1618) · [decNumber.c:1619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1619)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4289,8 +4289,8 @@ Source: [decNumber.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X+X). This computes C = A x B. |
-| `arg2` | `@const_decNumber` | is A. This computes C = A x B. |
-| `arg3` | `@const_decNumber` | is B. This computes C = A x B. |
+| `arg2` | `const: @decNumber` | is A. This computes C = A x B. |
+| `arg3` | `const: @decNumber` | is B. This computes C = A x B. |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -4301,7 +4301,7 @@ decNumber * decNumberMultiply ( decNumber * , const decNumber * , const decNumbe
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberMultiply`](../number.lm2#L5049):**
+**Call shape [`decNumberMultiply`](../number.lm2#L5129):**
 
 ```lm2
 number\decimal\decnumber\decNumberMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4309,7 +4309,7 @@ number\decimal\decnumber\decNumberMultiply(input_arg1 input_arg2 input_arg3 inpu
 
 **C implementation:** [decNumber.c:1900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1900)
 
-Source: [decNumber.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L130) · [decNumber.c:1893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1893) · [decNumber.c:1894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1894) · [decNumber.c:1895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1895) · [decNumber.c:1896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1896)
+Source: [decNumber.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-130) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:1893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1893) · [decNumber.c:1894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1894) · [decNumber.c:1895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1895) · [decNumber.c:1896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1896)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal](https://en.wikipedia.org/wiki/Decimal) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4322,7 +4322,7 @@ Source: [decNumber.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A. This computes C = A - infinitesimal, rounded towards -Infinity. |
-| `arg2` | `@const_decNumber` | is A. This computes C = A - infinitesimal, rounded towards -Infinity. |
+| `arg2` | `const: @decNumber` | is A. This computes C = A - infinitesimal, rounded towards -Infinity. |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -4333,7 +4333,7 @@ decNumber * decNumberNextMinus ( decNumber * , const decNumber * , decContext * 
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberNextMinus`](../number.lm2#L5234):**
+**Call shape [`decNumberNextMinus`](../number.lm2#L5315):**
 
 ```lm2
 number\decimal\decnumber\decNumberNextMinus(input_arg1 input_arg2 input_arg3)
@@ -4341,7 +4341,7 @@ number\decimal\decnumber\decNumberNextMinus(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decNumber.c:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1656)
 
-Source: [decNumber.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L157) · [decNumber.c:1650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1650) · [decNumber.c:1651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1651) · [decNumber.c:1652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1652)
+Source: [decNumber.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-157) · [LMX adapter: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5254) · [decNumber.c:1650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1650) · [decNumber.c:1651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1651) · [decNumber.c:1652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1652)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4354,7 +4354,7 @@ Source: [decNumber.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A. This computes C = A + infinitesimal, rounded towards +Infinity. |
-| `arg2` | `@const_decNumber` | is A. This computes C = A + infinitesimal, rounded towards +Infinity. |
+| `arg2` | `const: @decNumber` | is A. This computes C = A + infinitesimal, rounded towards +Infinity. |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -4365,7 +4365,7 @@ decNumber * decNumberNextPlus ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberNextPlus`](../number.lm2#L5242):**
+**Call shape [`decNumberNextPlus`](../number.lm2#L5323):**
 
 ```lm2
 number\decimal\decnumber\decNumberNextPlus(input_arg1 input_arg2 input_arg3)
@@ -4373,7 +4373,7 @@ number\decimal\decnumber\decNumberNextPlus(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decNumber.c:1692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1692)
 
-Source: [decNumber.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L158) · [decNumber.c:1686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1686) · [decNumber.c:1687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1687) · [decNumber.c:1688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1688)
+Source: [decNumber.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-158) · [LMX adapter: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5254) · [decNumber.c:1686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1686) · [decNumber.c:1687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1687) · [decNumber.c:1688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1688)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4386,8 +4386,8 @@ Source: [decNumber.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A or B.. This computes C = A +/- infinitesimal, rounded towards +/-Infinity in the direction of B, as per 754-1985 nextafter modified during revision but dropped from 754-2008. |
-| `arg2` | `@const_decNumber` | is A. This computes C = A +/- infinitesimal, rounded towards +/-Infinity in the direction of B, as per 754-1985 nextafter modified during revision but dropped from 754-2008. |
-| `arg3` | `@const_decNumber` | is B. This computes C = A +/- infinitesimal, rounded towards +/-Infinity in the direction of B, as per 754-1985 nextafter modified during revision but dropped from 754-2008. |
+| `arg2` | `const: @decNumber` | is A. This computes C = A +/- infinitesimal, rounded towards +/-Infinity in the direction of B, as per 754-1985 nextafter modified during revision but dropped from 754-2008. |
+| `arg3` | `const: @decNumber` | is B. This computes C = A +/- infinitesimal, rounded towards +/-Infinity in the direction of B, as per 754-1985 nextafter modified during revision but dropped from 754-2008. |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -4398,7 +4398,7 @@ decNumber * decNumberNextToward ( decNumber * , const decNumber * , const decNum
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberNextToward`](../number.lm2#L5061):**
+**Call shape [`decNumberNextToward`](../number.lm2#L5141):**
 
 ```lm2
 number\decimal\decnumber\decNumberNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4406,7 +4406,7 @@ number\decimal\decnumber\decNumberNextToward(input_arg1 input_arg2 input_arg3 in
 
 **C implementation:** [decNumber.c:1732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1732)
 
-Source: [decNumber.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L159) · [decNumber.c:1725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1725) · [decNumber.c:1726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1726) · [decNumber.c:1727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1727) · [decNumber.c:1728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1728)
+Source: [decNumber.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-159) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:1725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1725) · [decNumber.c:1726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1726) · [decNumber.c:1727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1727) · [decNumber.c:1728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1728)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4421,7 +4421,7 @@ Previously known as Normalize
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | Destination decimal object receiving the rhs rounded to context and stripped of trailing coefficient zeros. † |
-| `arg2` | `@const_decNumber` | Source decimal value for this exponent/normalization operation. † |
+| `arg2` | `const: @decNumber` | Source decimal value for this exponent/normalization operation. † |
 | `arg3` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 
 **LMX result type:** `@decNumber`.
@@ -4432,7 +4432,7 @@ decNumber * decNumberNormalize ( decNumber * , const decNumber * , decContext * 
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberNormalize`](../number.lm2#L5250):**
+**Call shape [`decNumberNormalize`](../number.lm2#L5333):**
 
 ```lm2
 number\decimal\decnumber\decNumberNormalize(input_arg1 input_arg2 input_arg3)
@@ -4440,7 +4440,7 @@ number\decimal\decnumber\decNumberNormalize(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decNumber.c:2302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2302)
 
-Source: [decNumber.c:2301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2301) · [decNumber.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L131) · [decNumber.c:2302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2302) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decNumber.c:2301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2301) · [decNumber.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-131) · [LMX adapter: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5254) · [decNumber.c:2302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2302) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5254)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4453,8 +4453,8 @@ Source: [decNumber.c:2301](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X\|X). This computes C = A \| B. |
-| `arg2` | `@const_decNumber` | is A. This computes C = A \| B. |
-| `arg3` | `@const_decNumber` | is B. This computes C = A \| B. |
+| `arg2` | `const: @decNumber` | is A. This computes C = A \| B. |
+| `arg3` | `const: @decNumber` | is B. This computes C = A \| B. |
 | `arg4` | `@decContext` | is the context (used for result length and error report) |
 
 **LMX result type:** `@decNumber`.
@@ -4465,7 +4465,7 @@ decNumber * decNumberOr ( decNumber * , const decNumber * , const decNumber * , 
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberOr`](../number.lm2#L5069):**
+**Call shape [`decNumberOr`](../number.lm2#L5149):**
 
 ```lm2
 number\decimal\decnumber\decNumberOr(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4473,7 +4473,7 @@ number\decimal\decnumber\decNumberOr(input_arg1 input_arg2 input_arg3 input_arg4
 
 **C implementation:** [decNumber.c:1800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1800)
 
-Source: [decNumber.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L132) · [decNumber.c:1790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1790) · [decNumber.c:1791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1791) · [decNumber.c:1792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1792) · [decNumber.c:1793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1793)
+Source: [decNumber.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-132) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:1790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1790) · [decNumber.c:1791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1791) · [decNumber.c:1792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1792) · [decNumber.c:1793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1793)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4486,7 +4486,7 @@ Source: [decNumber.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A. This computes C = 0 + A. |
-| `arg2` | `@const_decNumber` | is A. This computes C = 0 + A. |
+| `arg2` | `const: @decNumber` | is A. This computes C = 0 + A. |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -4497,7 +4497,7 @@ decNumber * decNumberPlus ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberPlus`](../number.lm2#L5257):**
+**Call shape [`decNumberPlus`](../number.lm2#L5340):**
 
 ```lm2
 number\decimal\decnumber\decNumberPlus(input_arg1 input_arg2 input_arg3)
@@ -4505,7 +4505,7 @@ number\decimal\decnumber\decNumberPlus(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decNumber.c:1870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1870)
 
-Source: [decNumber.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L133) · [decNumber.c:1859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1859) · [decNumber.c:1860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1860) · [decNumber.c:1861](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1861)
+Source: [decNumber.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-133) · [LMX adapter: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5254) · [decNumber.c:1859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1859) · [decNumber.c:1860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1860) · [decNumber.c:1861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1861)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4518,8 +4518,8 @@ Source: [decNumber.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X**X). This computes C = A ** B. |
-| `arg2` | `@const_decNumber` | is A. This computes C = A ** B. |
-| `arg3` | `@const_decNumber` | is B. This computes C = A ** B. |
+| `arg2` | `const: @decNumber` | is A. This computes C = A ** B. |
+| `arg3` | `const: @decNumber` | is B. This computes C = A ** B. |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -4530,7 +4530,7 @@ decNumber * decNumberPower ( decNumber * , const decNumber * , const decNumber *
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberPower`](../number.lm2#L5077):**
+**Call shape [`decNumberPower`](../number.lm2#L5157):**
 
 ```lm2
 number\decimal\decnumber\decNumberPower(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4538,7 +4538,7 @@ number\decimal\decnumber\decNumberPower(input_arg1 input_arg2 input_arg3 input_a
 
 **C implementation:** [decNumber.c:1937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1937)
 
-Source: [decNumber.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L134) · [decNumber.c:1916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1916) · [decNumber.c:1917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1917) · [decNumber.c:1918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1918) · [decNumber.c:1919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1919)
+Source: [decNumber.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-134) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:1916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1916) · [decNumber.c:1917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1917) · [decNumber.c:1918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1918) · [decNumber.c:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1919)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4551,8 +4551,8 @@ Source: [decNumber.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A or B. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has exponent of B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
-| `arg2` | `@const_decNumber` | is A, the number to adjust. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has exponent of B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
-| `arg3` | `@const_decNumber` | is B, the number with exponent to match. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has exponent of B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
+| `arg2` | `const: @decNumber` | is A, the number to adjust. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has exponent of B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
+| `arg3` | `const: @decNumber` | is B, the number with exponent to match. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has exponent of B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -4563,7 +4563,7 @@ decNumber * decNumberQuantize ( decNumber * , const decNumber * , const decNumbe
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberQuantize`](../number.lm2#L5091):**
+**Call shape [`decNumberQuantize`](../number.lm2#L5171):**
 
 ```lm2
 number\decimal\decnumber\decNumberQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4571,7 +4571,7 @@ number\decimal\decnumber\decNumberQuantize(input_arg1 input_arg2 input_arg3 inpu
 
 **C implementation:** [decNumber.c:2282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2282)
 
-Source: [decNumber.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L135) · [decNumber.c:2272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2272) · [decNumber.c:2273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2273) · [decNumber.c:2274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2274) · [decNumber.c:2275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2275)
+Source: [decNumber.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-135) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:2272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2272) · [decNumber.c:2273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2273) · [decNumber.c:2274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2274) · [decNumber.c:2275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2275)
 
 **Further reading:** [DevDocs: Numeric conversions (related C reference)](https://devdocs.io/c/language/conversion) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4584,7 +4584,7 @@ Source: [decNumber.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | Destination decimal object receiving the rhs rounded to context and stripped of trailing coefficient zeros. † |
-| `arg2` | `@const_decNumber` | Source decimal value for this exponent/normalization operation. † |
+| `arg2` | `const: @decNumber` | Source decimal value for this exponent/normalization operation. † |
 | `arg3` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 
 **LMX result type:** `@decNumber`.
@@ -4595,7 +4595,7 @@ decNumber * decNumberReduce ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberReduce`](../number.lm2#L5264):**
+**Call shape [`decNumberReduce`](../number.lm2#L5349):**
 
 ```lm2
 number\decimal\decnumber\decNumberReduce(input_arg1 input_arg2 input_arg3)
@@ -4615,7 +4615,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [decNumber.c:2307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2307)
 
-Source: [decNumber.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L136) · [decNumber.c:2307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2307) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decNumber.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-136) · [LMX adapter: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5254) · [decNumber.c:2307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2307) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5254)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4628,8 +4628,8 @@ Source: [decNumber.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X%X). This computes C = A % B. |
-| `arg2` | `@const_decNumber` | is A. This computes C = A % B. |
-| `arg3` | `@const_decNumber` | is B. This computes C = A % B. |
+| `arg2` | `const: @decNumber` | is A. This computes C = A % B. |
+| `arg3` | `const: @decNumber` | is B. This computes C = A % B. |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -4640,7 +4640,7 @@ decNumber * decNumberRemainder ( decNumber * , const decNumber * , const decNumb
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberRemainder`](../number.lm2#L5099):**
+**Call shape [`decNumberRemainder`](../number.lm2#L5179):**
 
 ```lm2
 number\decimal\decnumber\decNumberRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4648,7 +4648,7 @@ number\decimal\decnumber\decNumberRemainder(input_arg1 input_arg2 input_arg3 inp
 
 **C implementation:** [decNumber.c:2391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2391)
 
-Source: [decNumber.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L137) · [decNumber.c:2384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2384) · [decNumber.c:2385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2385) · [decNumber.c:2386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2386) · [decNumber.c:2387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2387)
+Source: [decNumber.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-137) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:2384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2384) · [decNumber.c:2385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2385) · [decNumber.c:2386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2386) · [decNumber.c:2387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2387)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal](https://en.wikipedia.org/wiki/Decimal) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4661,8 +4661,8 @@ Source: [decNumber.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X%X). This computes C = A % B, where % is the IEEE remainder operator. |
-| `arg2` | `@const_decNumber` | is A. This computes C = A % B, where % is the IEEE remainder operator. |
-| `arg3` | `@const_decNumber` | is B. This computes C = A % B, where % is the IEEE remainder operator. |
+| `arg2` | `const: @decNumber` | is A. This computes C = A % B, where % is the IEEE remainder operator. |
+| `arg3` | `const: @decNumber` | is B. This computes C = A % B, where % is the IEEE remainder operator. |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -4673,7 +4673,7 @@ decNumber * decNumberRemainderNear ( decNumber * , const decNumber * , const dec
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberRemainderNear`](../number.lm2#L5108):**
+**Call shape [`decNumberRemainderNear`](../number.lm2#L5188):**
 
 ```lm2
 number\decimal\decnumber\decNumberRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4681,7 +4681,7 @@ number\decimal\decnumber\decNumberRemainderNear(input_arg1 input_arg2 input_arg3
 
 **C implementation:** [decNumber.c:2414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2414)
 
-Source: [decNumber.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L138) · [decNumber.c:2407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2407) · [decNumber.c:2408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2408) · [decNumber.c:2409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2409) · [decNumber.c:2410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2410)
+Source: [decNumber.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-138) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:2407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2407) · [decNumber.c:2408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2408) · [decNumber.c:2409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2409) · [decNumber.c:2410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2410)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4694,8 +4694,8 @@ Source: [decNumber.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A or B. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has the value B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
-| `arg2` | `@const_decNumber` | is A, the number to adjust. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has the value B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
-| `arg3` | `@const_decNumber` | is B, the requested exponent. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has the value B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
+| `arg2` | `const: @decNumber` | is A, the number to adjust. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has the value B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
+| `arg3` | `const: @decNumber` | is B, the requested exponent. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has the value B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -4706,7 +4706,7 @@ decNumber * decNumberRescale ( decNumber * , const decNumber * , const decNumber
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberRescale`](../number.lm2#L5122):**
+**Call shape [`decNumberRescale`](../number.lm2#L5202):**
 
 ```lm2
 number\decimal\decnumber\decNumberRescale(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4714,7 +4714,7 @@ number\decimal\decnumber\decNumberRescale(input_arg1 input_arg2 input_arg3 input
 
 **C implementation:** [decNumber.c:2371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2371)
 
-Source: [decNumber.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L139) · [decNumber.c:2361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2361) · [decNumber.c:2362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2362) · [decNumber.c:2363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2363) · [decNumber.c:2364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2364)
+Source: [decNumber.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-139) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:2361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2361) · [decNumber.c:2362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2362) · [decNumber.c:2363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2363) · [decNumber.c:2364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2364)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4727,8 +4727,8 @@ Source: [decNumber.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=XrotX). This computes C = A rot B (in base ten and rotating set->digits digits). |
-| `arg2` | `@const_decNumber` | is A. This computes C = A rot B (in base ten and rotating set->digits digits). |
-| `arg3` | `@const_decNumber` | is B, the number of digits to rotate (-ve to right). This computes C = A rot B (in base ten and rotating set->digits digits). |
+| `arg2` | `const: @decNumber` | is A. This computes C = A rot B (in base ten and rotating set->digits digits). |
+| `arg3` | `const: @decNumber` | is B, the number of digits to rotate (-ve to right). This computes C = A rot B (in base ten and rotating set->digits digits). |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -4739,7 +4739,7 @@ decNumber * decNumberRotate ( decNumber * , const decNumber * , const decNumber 
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberRotate`](../number.lm2#L5132):**
+**Call shape [`decNumberRotate`](../number.lm2#L5212):**
 
 ```lm2
 number\decimal\decnumber\decNumberRotate(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4747,7 +4747,7 @@ number\decimal\decnumber\decNumberRotate(input_arg1 input_arg2 input_arg3 input_
 
 **C implementation:** [decNumber.c:2450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2450)
 
-Source: [decNumber.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L140) · [decNumber.c:2431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2431) · [decNumber.c:2432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2432) · [decNumber.c:2433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2433) · [decNumber.c:2434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2434)
+Source: [decNumber.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-140) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:2431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2431) · [decNumber.c:2432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2432) · [decNumber.c:2433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2433) · [decNumber.c:2434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2434)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4760,8 +4760,8 @@ Source: [decNumber.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is the result number, which will contain either 0 or 1 |
-| `arg2` | `@const_decNumber` | is a number to test |
-| `arg3` | `@const_decNumber` | is the second (usually a pattern) |
+| `arg2` | `const: @decNumber` | is a number to test |
+| `arg3` | `const: @decNumber` | is the second (usually a pattern) |
 
 **LMX result type:** `@decNumber`.
 
@@ -4771,7 +4771,7 @@ decNumber * decNumberSameQuantum ( decNumber * , const decNumber * , const decNu
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberSameQuantum`](../number.lm2#L4910):**
+**Call shape [`decNumberSameQuantum`](../number.lm2#L4990):**
 
 ```lm2
 number\decimal\decnumber\decNumberSameQuantum(input_arg1 input_arg2 input_arg3)
@@ -4779,7 +4779,7 @@ number\decimal\decnumber\decNumberSameQuantum(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decNumber.c:2571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2571)
 
-Source: [decNumber.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L141) · [decNumber.c:2565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2565) · [decNumber.c:2566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2566) · [decNumber.c:2567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2567)
+Source: [decNumber.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-141) · [LMX adapter: number.lm2:4974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4974) · [decNumber.c:2565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2565) · [decNumber.c:2566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2566) · [decNumber.c:2567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2567)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4792,8 +4792,8 @@ Source: [decNumber.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A or B. This computes C = A x 10**B where B is an integer (q=0) with maximum magnitude 2*(emax+digits). |
-| `arg2` | `@const_decNumber` | is A, the number to adjust. This computes C = A x 10**B where B is an integer (q=0) with maximum magnitude 2*(emax+digits). |
-| `arg3` | `@const_decNumber` | is B, the requested power of ten to use. This computes C = A x 10**B where B is an integer (q=0) with maximum magnitude 2*(emax+digits). |
+| `arg2` | `const: @decNumber` | is A, the number to adjust. This computes C = A x 10**B where B is an integer (q=0) with maximum magnitude 2*(emax+digits). |
+| `arg3` | `const: @decNumber` | is B, the requested power of ten to use. This computes C = A x 10**B where B is an integer (q=0) with maximum magnitude 2*(emax+digits). |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -4804,7 +4804,7 @@ decNumber * decNumberScaleB ( decNumber * , const decNumber * , const decNumber 
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberScaleB`](../number.lm2#L5143):**
+**Call shape [`decNumberScaleB`](../number.lm2#L5223):**
 
 ```lm2
 number\decimal\decnumber\decNumberScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4812,7 +4812,7 @@ number\decimal\decnumber\decNumberScaleB(input_arg1 input_arg2 input_arg3 input_
 
 **C implementation:** [decNumber.c:2606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2606)
 
-Source: [decNumber.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L142) · [decNumber.c:2597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2597) · [decNumber.c:2598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2598) · [decNumber.c:2599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2599) · [decNumber.c:2600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2600)
+Source: [decNumber.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-142) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:2597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2597) · [decNumber.c:2598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2598) · [decNumber.c:2599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2599) · [decNumber.c:2600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2600)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4825,7 +4825,7 @@ Source: [decNumber.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | Decimal object whose coefficient is replaced from the supplied unpacked decimal digits. † |
-| `arg2` | `const_uint8_t_ptr` | Input decimal digits, most significant first, one digit per byte. † |
+| `arg2` | `const: @uint8_t` | Input decimal digits, most significant first, one digit per byte. † |
 | `arg3` | `uint32_t` | Number of decimal digits in the bcd input array. † |
 
 **LMX result type:** `@decNumber`.
@@ -4836,7 +4836,7 @@ decNumber * decNumberSetBCD ( decNumber * , const uint8_t * , uint32_t )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberSetBCD`](../number.lm2#L4852):**
+**Call shape [`decNumberSetBCD`](../number.lm2#L4932):**
 
 ```lm2
 number\decimal\decnumber\decNumberSetBCD(input_arg1 input_arg2 input_arg3)
@@ -4844,7 +4844,7 @@ number\decimal\decnumber\decNumberSetBCD(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decNumber.c:3489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3489)
 
-Source: [decNumber.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L107) · [decNumber.c:3489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3489) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decNumber.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-107) · [LMX adapter: number.lm2:4923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4923) · [decNumber.c:3489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3489) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4923)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4857,8 +4857,8 @@ Source: [decNumber.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X<<X). This computes C = A << B or C = A >> -B (in base ten). |
-| `arg2` | `@const_decNumber` | is A. This computes C = A << B or C = A >> -B (in base ten). |
-| `arg3` | `@const_decNumber` | is B, the number of digits to shift (-ve to right). This computes C = A << B or C = A >> -B (in base ten). |
+| `arg2` | `const: @decNumber` | is A. This computes C = A << B or C = A >> -B (in base ten). |
+| `arg3` | `const: @decNumber` | is B, the number of digits to shift (-ve to right). This computes C = A << B or C = A >> -B (in base ten). |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -4869,7 +4869,7 @@ decNumber * decNumberShift ( decNumber * , const decNumber * , const decNumber *
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberShift`](../number.lm2#L5153):**
+**Call shape [`decNumberShift`](../number.lm2#L5233):**
 
 ```lm2
 number\decimal\decnumber\decNumberShift(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4877,7 +4877,7 @@ number\decimal\decnumber\decNumberShift(input_arg1 input_arg2 input_arg3 input_a
 
 **C implementation:** [decNumber.c:2672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2672)
 
-Source: [decNumber.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L143) · [decNumber.c:2656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2656) · [decNumber.c:2657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2657) · [decNumber.c:2658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2658) · [decNumber.c:2659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2659)
+Source: [decNumber.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-143) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:2656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2656) · [decNumber.c:2657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2657) · [decNumber.c:2658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2658) · [decNumber.c:2659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2659)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4890,7 +4890,7 @@ Source: [decNumber.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A. This computes C = squareroot(A). |
-| `arg2` | `@const_decNumber` | is A. This computes C = squareroot(A). |
+| `arg2` | `const: @decNumber` | is A. This computes C = squareroot(A). |
 | `arg3` | `@decContext` | is the context; note that rounding mode has no effect |
 
 **LMX result type:** `@decNumber`.
@@ -4901,7 +4901,7 @@ decNumber * decNumberSquareRoot ( decNumber * , const decNumber * , decContext *
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberSquareRoot`](../number.lm2#L5271):**
+**Call shape [`decNumberSquareRoot`](../number.lm2#L5356):**
 
 ```lm2
 number\decimal\decnumber\decNumberSquareRoot(input_arg1 input_arg2 input_arg3)
@@ -4909,7 +4909,7 @@ number\decimal\decnumber\decNumberSquareRoot(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decNumber.c:2801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2801)
 
-Source: [decNumber.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L144) · [decNumber.c:2734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2734) · [decNumber.c:2735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2735) · [decNumber.c:2736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2736)
+Source: [decNumber.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-144) · [LMX adapter: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5254) · [decNumber.c:2734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2734) · [decNumber.c:2735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2735) · [decNumber.c:2736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2736)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4922,8 +4922,8 @@ Source: [decNumber.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X-X). This computes C = A - B. |
-| `arg2` | `@const_decNumber` | is A. This computes C = A - B. |
-| `arg3` | `@const_decNumber` | is B. This computes C = A - B. |
+| `arg2` | `const: @decNumber` | is A. This computes C = A - B. |
+| `arg3` | `const: @decNumber` | is B. This computes C = A - B. |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -4934,7 +4934,7 @@ decNumber * decNumberSubtract ( decNumber * , const decNumber * , const decNumbe
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberSubtract`](../number.lm2#L5161):**
+**Call shape [`decNumberSubtract`](../number.lm2#L5241):**
 
 ```lm2
 number\decimal\decnumber\decNumberSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4942,7 +4942,7 @@ number\decimal\decnumber\decNumberSubtract(input_arg1 input_arg2 input_arg3 inpu
 
 **C implementation:** [decNumber.c:3143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3143)
 
-Source: [decNumber.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L145) · [decNumber.c:3136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3136) · [decNumber.c:3137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3137) · [decNumber.c:3138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3138) · [decNumber.c:3139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3139)
+Source: [decNumber.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-145) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:3136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3136) · [decNumber.c:3137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3137) · [decNumber.c:3138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3138) · [decNumber.c:3139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3139)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal](https://en.wikipedia.org/wiki/Decimal) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4954,7 +4954,7 @@ Source: [decNumber.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decNumber` | Decimal value to format as a zero-terminated decimal string. † |
+| `arg1` | `const: @decNumber` | Decimal value to format as a zero-terminated decimal string. † |
 | `arg2` | `@char` | Character data processed by this text operation. † |
 
 **LMX result type:** `@char`.
@@ -4965,7 +4965,7 @@ char * decNumberToEngString ( const decNumber * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decNumberToEngString`](../number.lm2#L3908):**
+**Call shape [`decNumberToEngString`](../number.lm2#L3962):**
 
 ```lm2
 number\decimal\decnumber\decNumberToEngString(input_arg1 input_arg2)
@@ -4973,7 +4973,7 @@ number\decimal\decnumber\decNumberToEngString(input_arg1 input_arg2)
 
 **C implementation:** [decNumber.c:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-453)
 
-Source: [decNumber.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L103) · [decNumber.c:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L453) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decNumber.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-103) · [LMX adapter: number.lm2:3955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3955) · [decNumber.c:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-453) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:3955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3955)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -4985,7 +4985,7 @@ Source: [decNumber.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decNumber` | Decimal operand converted to the returned 32-bit integer. † |
+| `arg1` | `const: @decNumber` | Decimal operand converted to the returned 32-bit integer. † |
 | `arg2` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 
 **LMX result type:** `int32_t`.
@@ -4996,7 +4996,7 @@ int32_t decNumberToInt32 ( const decNumber * , decContext * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decNumberToInt32`](../number.lm2#L3951):**
+**Call shape [`decNumberToInt32`](../number.lm2#L4006):**
 
 ```lm2
 number\decimal\decnumber\decNumberToInt32(input_arg1 input_arg2)
@@ -5004,7 +5004,7 @@ number\decimal\decnumber\decNumberToInt32(input_arg1 input_arg2)
 
 **C implementation:** [decNumber.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-369)
 
-Source: [decNumber.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L105) · [decNumber.c:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L369) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decNumber.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-105) · [LMX adapter: number.lm2:3985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3985) · [decNumber.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-369) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:3985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3985)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5017,7 +5017,7 @@ Source: [decNumber.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is the result |
-| `arg2` | `@const_decNumber` | is input number |
+| `arg2` | `const: @decNumber` | is input number |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decNumber`.
@@ -5028,7 +5028,7 @@ decNumber * decNumberToIntegralExact ( decNumber * , const decNumber * , decCont
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberToIntegralExact`](../number.lm2#L5278):**
+**Call shape [`decNumberToIntegralExact`](../number.lm2#L5363):**
 
 ```lm2
 number\decimal\decnumber\decNumberToIntegralExact(input_arg1 input_arg2 input_arg3)
@@ -5036,7 +5036,7 @@ number\decimal\decnumber\decNumberToIntegralExact(input_arg1 input_arg2 input_ar
 
 **C implementation:** [decNumber.c:3176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3176)
 
-Source: [decNumber.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L146) · [decNumber.c:3159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3159) · [decNumber.c:3160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3160) · [decNumber.c:3161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3161)
+Source: [decNumber.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-146) · [LMX adapter: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5254) · [decNumber.c:3159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3159) · [decNumber.c:3160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3160) · [decNumber.c:3161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3161)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5049,7 +5049,7 @@ Source: [decNumber.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | Destination decimal object for the integral rounded value. † |
-| `arg2` | `@const_decNumber` | Decimal value to round to an integral decimal value. † |
+| `arg2` | `const: @decNumber` | Decimal value to round to an integral decimal value. † |
 | `arg3` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 
 **LMX result type:** `@decNumber`.
@@ -5060,7 +5060,7 @@ decNumber * decNumberToIntegralValue ( decNumber * , const decNumber * , decCont
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberToIntegralValue`](../number.lm2#L5285):**
+**Call shape [`decNumberToIntegralValue`](../number.lm2#L5371):**
 
 ```lm2
 number\decimal\decnumber\decNumberToIntegralValue(input_arg1 input_arg2 input_arg3)
@@ -5068,7 +5068,7 @@ number\decimal\decnumber\decNumberToIntegralValue(input_arg1 input_arg2 input_ar
 
 **C implementation:** [decNumber.c:3206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3206)
 
-Source: [decNumber.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L147) · [decNumber.c:3206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3206) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decNumber.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-147) · [LMX adapter: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5254) · [decNumber.c:3206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3206) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5254)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5080,7 +5080,7 @@ Source: [decNumber.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decNumber` | Decimal value to format as a zero-terminated decimal string. † |
+| `arg1` | `const: @decNumber` | Decimal value to format as a zero-terminated decimal string. † |
 | `arg2` | `@char` | Character data processed by this text operation. † |
 
 **LMX result type:** `@char`.
@@ -5091,7 +5091,7 @@ char * decNumberToString ( const decNumber * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decNumberToString`](../number.lm2#L3914):**
+**Call shape [`decNumberToString`](../number.lm2#L3968):**
 
 ```lm2
 number\decimal\decnumber\decNumberToString(input_arg1 input_arg2)
@@ -5099,7 +5099,7 @@ number\decimal\decnumber\decNumberToString(input_arg1 input_arg2)
 
 **C implementation:** [decNumber.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-448)
 
-Source: [decNumber.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L102) · [decNumber.c:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L448) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decNumber.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-102) · [LMX adapter: number.lm2:3955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3955) · [decNumber.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-448) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:3955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3955)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5111,7 +5111,7 @@ Source: [decNumber.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decNumber` | Decimal operand converted to the returned 32-bit integer. † |
+| `arg1` | `const: @decNumber` | Decimal operand converted to the returned 32-bit integer. † |
 | `arg2` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 
 **LMX result type:** `uint32_t`.
@@ -5122,7 +5122,7 @@ uint32_t decNumberToUInt32 ( const decNumber * , decContext * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decNumberToUInt32`](../number.lm2#L3962):**
+**Call shape [`decNumberToUInt32`](../number.lm2#L4018):**
 
 ```lm2
 number\decimal\decnumber\decNumberToUInt32(input_arg1 input_arg2)
@@ -5130,7 +5130,7 @@ number\decimal\decnumber\decNumberToUInt32(input_arg1 input_arg2)
 
 **C implementation:** [decNumber.c:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-405)
 
-Source: [decNumber.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L104) · [decNumber.c:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L405) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decNumber.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-104) · [LMX adapter: number.lm2:4010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4010) · [decNumber.c:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-405) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4010)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5152,7 +5152,7 @@ decNumber * decNumberTrim ( decNumber * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberTrim`](../number.lm2#L6386):**
+**Call shape [`decNumberTrim`](../number.lm2#L6490):**
 
 ```lm2
 number\decimal\decnumber\decNumberTrim(input_arg1)
@@ -5172,7 +5172,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [decNumber.c:3558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3558)
 
-Source: [decNumber.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L160) · [decNumber.c:3551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3551)
+Source: [decNumber.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-160) · [LMX adapter: number.lm2:6485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6485) · [decNumber.c:3551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3551)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5184,7 +5184,7 @@ Source: [decNumber.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 No arguments.
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 const char * decNumberVersion ( void )
@@ -5192,7 +5192,7 @@ const char * decNumberVersion ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`decNumberVersion`](../number.lm2#L6017):**
+**Call shape [`decNumberVersion`](../number.lm2#L6119):**
 
 ```lm2
 number\decimal\decnumber\decNumberVersion()
@@ -5200,7 +5200,7 @@ number\decimal\decnumber\decNumberVersion()
 
 **C implementation:** [decNumber.c:3573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3573)
 
-Source: [decNumber.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L161)
+Source: [decNumber.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-161) · [LMX adapter: number.lm2:6109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6109)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5213,8 +5213,8 @@ Source: [decNumber.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decNumber` | is C, the result. C may be A and/or B (e.g., X=X^X). This computes C = A ^ B. |
-| `arg2` | `@const_decNumber` | is A. This computes C = A ^ B. |
-| `arg3` | `@const_decNumber` | is B. This computes C = A ^ B. |
+| `arg2` | `const: @decNumber` | is A. This computes C = A ^ B. |
+| `arg3` | `const: @decNumber` | is B. This computes C = A ^ B. |
 | `arg4` | `@decContext` | is the context (used for result length and error report) |
 
 **LMX result type:** `@decNumber`.
@@ -5225,7 +5225,7 @@ decNumber * decNumberXor ( decNumber * , const decNumber * , const decNumber * ,
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberXor`](../number.lm2#L5169):**
+**Call shape [`decNumberXor`](../number.lm2#L5249):**
 
 ```lm2
 number\decimal\decnumber\decNumberXor(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5233,7 +5233,7 @@ number\decimal\decnumber\decNumberXor(input_arg1 input_arg2 input_arg3 input_arg
 
 **C implementation:** [decNumber.c:3232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3232)
 
-Source: [decNumber.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L148) · [decNumber.c:3222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3222) · [decNumber.c:3223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3223) · [decNumber.c:3224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3224) · [decNumber.c:3225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3225)
+Source: [decNumber.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-148) · [LMX adapter: number.lm2:5014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5014) · [decNumber.c:3222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3222) · [decNumber.c:3223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3223) · [decNumber.c:3224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3224) · [decNumber.c:3225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3225)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5257,7 +5257,7 @@ decNumber * decNumberZero ( decNumber * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decNumberZero`](../number.lm2#L6392):**
+**Call shape [`decNumberZero`](../number.lm2#L6496):**
 
 ```lm2
 number\decimal\decnumber\decNumberZero(input_arg1)
@@ -5277,7 +5277,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [decNumber.c:3586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3586)
 
-Source: [decNumber.c:3585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3585) · [decNumber.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L162) · [decNumber.c:3580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3580)
+Source: [decNumber.c:3585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3585) · [decNumber.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.h&lang=en#line-162) · [LMX adapter: number.lm2:6485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6485) · [decNumber.c:3580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3580)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5294,7 +5294,7 @@ Conversions
 | `arg1` | `@uint8_t` | Destination packed-decimal byte array, right aligned, with a trailing sign nibble. † |
 | `arg2` | `int32_t` | Length of the packed-decimal bcd array in bytes. † |
 | `arg3` | `@int32_t` | Output scale, equal to the negated decimal exponent of dn. † |
-| `arg4` | `@const_decNumber` | Source decimal value encoded as packed decimal digits and a sign nibble. † |
+| `arg4` | `const: @decNumber` | Source decimal value encoded as packed decimal digits and a sign nibble. † |
 
 **LMX result type:** `@uint8_t`.
 
@@ -5304,7 +5304,7 @@ uint8_t * decPackedFromNumber ( uint8_t * , int32_t , int32_t * , const decNumbe
 
 **Native result:** `uint8_t *`.
 
-**Call shape [`decPackedFromNumber`](../number.lm2#L6003):**
+**Call shape [`decPackedFromNumber`](../number.lm2#L6105):**
 
 ```lm2
 number\decimal\decnumber\decPackedFromNumber(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5312,7 +5312,7 @@ number\decimal\decnumber\decPackedFromNumber(input_arg1 input_arg2 input_arg3 in
 
 **C implementation:** [decPacked.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecPacked.c&lang=en#line-59)
 
-Source: [decPacked.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decPacked.h#L46) · [decPacked.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decPacked.h#L47) · [decPacked.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decPacked.c#L59) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decPacked.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecPacked.h&lang=en#line-46) · [LMX adapter: number.lm2:6093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6093) · [decPacked.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecPacked.h&lang=en#line-47) · [LMX adapter: number.lm2:6093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6093) · [decPacked.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecPacked.c&lang=en#line-59) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6093)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5324,9 +5324,9 @@ Source: [decPacked.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const_uint8_t_ptr` | Input packed-decimal bytes containing two digits per byte except for the final sign nibble. † |
+| `arg1` | `const: @uint8_t` | Input packed-decimal bytes containing two digits per byte except for the final sign nibble. † |
 | `arg2` | `int32_t` | Length of the packed-decimal bcd array in bytes. † |
-| `arg3` | `const_int32_t_ptr` | Input scale; its negation becomes the decimal exponent. † |
+| `arg3` | `const: @int32_t` | Input scale; its negation becomes the decimal exponent. † |
 | `arg4` | `@decNumber` | Destination decimal object decoded from the packed bytes and scale. † |
 
 **LMX result type:** `@decNumber`.
@@ -5337,7 +5337,7 @@ decNumber * decPackedToNumber ( const uint8_t * , int32_t , const int32_t * , de
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decPackedToNumber`](../number.lm2#L3763):**
+**Call shape [`decPackedToNumber`](../number.lm2#L3809):**
 
 ```lm2
 number\decimal\decnumber\decPackedToNumber(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5345,7 +5345,7 @@ number\decimal\decnumber\decPackedToNumber(input_arg1 input_arg2 input_arg3 inpu
 
 **C implementation:** [decPacked.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecPacked.c&lang=en#line-147)
 
-Source: [decPacked.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decPacked.h#L49) · [decPacked.c:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decPacked.c#L147) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decPacked.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecPacked.h&lang=en#line-49) · [LMX adapter: number.lm2:3797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3797) · [decPacked.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecPacked.c&lang=en#line-147) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:3797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3797)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5360,7 +5360,7 @@ Computational (result is a decQuad)
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the canonicalized df with sign 0 |
-| `arg2` | `@const_decQuad` | is the decFloat to abs |
+| `arg2` | `const: @decQuad` | is the decFloat to abs |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -5371,7 +5371,7 @@ extern decQuad * decQuadAbs ( decQuad * , const decQuad * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadAbs`](../number.lm2#L5656):**
+**Call shape [`decQuadAbs`](../number.lm2#L5746):**
 
 ```lm2
 number\decimal\decnumber\decQuadAbs(input_arg1 input_arg2 input_arg3)
@@ -5379,7 +5379,7 @@ number\decimal\decnumber\decQuadAbs(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:1069 (decFloatAbs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1069)
 
-Source: [decQuad.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L104) · [decQuad.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L105) · [decBasic.c:1058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1058) · [decQuad.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L61) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1059) · [decBasic.c:1060](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1060)
+Source: [decQuad.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-104) · [LMX adapter: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5736) · [decQuad.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-105) · [LMX adapter: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5736) · [decBasic.c:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1058) · [decQuad.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-61) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5736) · [decBasic.c:1059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1059) · [decBasic.c:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1060)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5392,8 +5392,8 @@ Source: [decQuad.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | Destination decimal object receiving the rounded sum of dfl and dfr. † |
-| `arg2` | `@const_decQuad` | Left (dfl) or right (dfr) decimal addend. † |
-| `arg3` | `@const_decQuad` | Left (dfl) or right (dfr) decimal addend. † |
+| `arg2` | `const: @decQuad` | Left (dfl) or right (dfr) decimal addend. † |
+| `arg3` | `const: @decQuad` | Left (dfl) or right (dfr) decimal addend. † |
 | `arg4` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 
 **LMX result type:** `@decQuad`.
@@ -5404,7 +5404,7 @@ extern decQuad * decQuadAdd ( decQuad * , const decQuad * , const decQuad * , de
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadAdd`](../number.lm2#L5480):**
+**Call shape [`decQuadAdd`](../number.lm2#L5567):**
 
 ```lm2
 number\decimal\decnumber\decQuadAdd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5412,7 +5412,7 @@ number\decimal\decnumber\decQuadAdd(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **C implementation:** [decBasic.c:1102 (decFloatAdd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1102)
 
-Source: [decQuad.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L106) · [decBasic.c:1102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1102) · [decQuad.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L64) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-106) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:1102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1102) · [decQuad.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-64) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal](https://en.wikipedia.org/wiki/Decimal) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5425,8 +5425,8 @@ Source: [decQuad.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the result of ANDing dfl and dfr |
-| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
-| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg2` | `const: @decQuad` | is the first decFloat (lhs) |
+| `arg3` | `const: @decQuad` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -5437,7 +5437,7 @@ extern decQuad * decQuadAnd ( decQuad * , const decQuad * , const decQuad * , de
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadAnd`](../number.lm2#L5488):**
+**Call shape [`decQuadAnd`](../number.lm2#L5575):**
 
 ```lm2
 number\decimal\decnumber\decQuadAnd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5445,7 +5445,7 @@ number\decimal\decnumber\decQuadAnd(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **C implementation:** [decBasic.c:1582 (decFloatAnd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1582)
 
-Source: [decQuad.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L107) · [decBasic.c:1573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1573) · [decQuad.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L65) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1574) · [decBasic.c:1575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1575) · [decBasic.c:1576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1576)
+Source: [decQuad.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-107) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1573) · [decQuad.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-65) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:1574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1574) · [decBasic.c:1575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1575) · [decBasic.c:1576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1576)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5460,7 +5460,7 @@ Copies
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the canonicalized df |
-| `arg2` | `@const_decQuad` | is the decFloat to copy and make canonical |
+| `arg2` | `const: @decQuad` | is the decFloat to copy and make canonical |
 
 **LMX result type:** `@decQuad`.
 
@@ -5470,7 +5470,7 @@ extern decQuad * decQuadCanonical ( decQuad * , const decQuad * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadCanonical`](../number.lm2#L5400):**
+**Call shape [`decQuadCanonical`](../number.lm2#L5486):**
 
 ```lm2
 number\decimal\decnumber\decQuadCanonical(input_arg1 input_arg2)
@@ -5490,7 +5490,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [decBasic.c:1611 (decFloatCanonical)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1611)
 
-Source: [decQuad.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L142) · [decQuad.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L143) · [decBasic.c:1605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1605) · [decQuad.c:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L99) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1606)
+Source: [decQuad.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-142) · [LMX adapter: number.lm2:5478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5478) · [decQuad.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-143) · [LMX adapter: number.lm2:5478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5478) · [decBasic.c:1605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1605) · [decQuad.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-99) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5478) · [decBasic.c:1606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1606)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5504,7 +5504,7 @@ Non-computational
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | is the decFloat to test |
+| `arg1` | `const: @decQuad` | is the decFloat to test |
 
 **LMX result type:** `enum_decClass`.
 
@@ -5514,7 +5514,7 @@ extern enum decClass decQuadClass ( const decQuad * )
 
 **Native result:** `enum decClass`.
 
-**Call shape [`decQuadClass`](../number.lm2#L6192):**
+**Call shape [`decQuadClass`](../number.lm2#L6295):**
 
 ```lm2
 number\decimal\decnumber\decQuadClass(input_arg1)
@@ -5527,7 +5527,7 @@ Collect the inputs of `decQuadClass` in one method description.
 
 ```lm2
 ReadDecQuadClass:
-    @number\decimal\decnumber\const_decQuad: inputDecQuad1
+    const: @number\decimal\decnumber\decQuad: inputDecQuad1
     return: number\decimal\decnumber\enum_decClass
     run:
         return: number\decimal\decnumber\decQuadClass(inputDecQuad1)
@@ -5537,7 +5537,7 @@ Calling `run` yields a `enum_decClass` value that another method of the same inp
 
 **C implementation:** [decBasic.c:1621 (decFloatClass)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1621)
 
-Source: [decQuad.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L149) · [decQuad.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L150) · [decBasic.c:1618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1618) · [decQuad.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L106) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-149) · [LMX adapter: number.lm2:6289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6289) · [decQuad.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-150) · [LMX adapter: number.lm2:6289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6289) · [decBasic.c:1618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1618) · [decQuad.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-106) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6289)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5549,9 +5549,9 @@ Source: [decQuad.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | is the decFloat to test |
+| `arg1` | `const: @decQuad` | is the decFloat to test |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 extern const char * decQuadClassString ( const decQuad * )
@@ -5559,7 +5559,7 @@ extern const char * decQuadClassString ( const decQuad * )
 
 **Native result:** `const char *`.
 
-**Call shape [`decQuadClassString`](../number.lm2#L6182):**
+**Call shape [`decQuadClassString`](../number.lm2#L6285):**
 
 ```lm2
 number\decimal\decnumber\decQuadClassString(input_arg1)
@@ -5567,7 +5567,7 @@ number\decimal\decnumber\decQuadClassString(input_arg1)
 
 **C implementation:** [decBasic.c:1653 (decFloatClassString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1653)
 
-Source: [decQuad.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L151) · [decBasic.c:1650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1650) · [decQuad.c:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L109) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-151) · [LMX adapter: number.lm2:6280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6280) · [decBasic.c:1650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1650) · [decQuad.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-109) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6280)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5582,8 +5582,8 @@ Comparisons
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the result of comparing dfl and dfr |
-| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
-| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg2` | `const: @decQuad` | is the first decFloat (lhs) |
+| `arg3` | `const: @decQuad` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -5594,7 +5594,7 @@ extern decQuad * decQuadCompare ( decQuad * , const decQuad * , const decQuad * 
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadCompare`](../number.lm2#L5497):**
+**Call shape [`decQuadCompare`](../number.lm2#L5584):**
 
 ```lm2
 number\decimal\decnumber\decQuadCompare(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5602,7 +5602,7 @@ number\decimal\decnumber\decQuadCompare(input_arg1 input_arg2 input_arg3 input_a
 
 **C implementation:** [decBasic.c:1677 (decFloatCompare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1677)
 
-Source: [decQuad.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L136) · [decQuad.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L137) · [decBasic.c:1671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1671) · [decQuad.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L93) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1672) · [decBasic.c:1673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1673) · [decBasic.c:1674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1674)
+Source: [decQuad.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-136) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decQuad.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-137) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:1671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1671) · [decQuad.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-93) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:1672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1672) · [decBasic.c:1673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1673) · [decBasic.c:1674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1674)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5615,8 +5615,8 @@ Source: [decQuad.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the result of comparing dfl and dfr |
-| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
-| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg2` | `const: @decQuad` | is the first decFloat (lhs) |
+| `arg3` | `const: @decQuad` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -5627,7 +5627,7 @@ extern decQuad * decQuadCompareSignal ( decQuad * , const decQuad * , const decQ
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadCompareSignal`](../number.lm2#L5505):**
+**Call shape [`decQuadCompareSignal`](../number.lm2#L5592):**
 
 ```lm2
 number\decimal\decnumber\decQuadCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5635,7 +5635,7 @@ number\decimal\decnumber\decQuadCompareSignal(input_arg1 input_arg2 input_arg3 i
 
 **C implementation:** [decBasic.c:1701 (decFloatCompareSignal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1701)
 
-Source: [decQuad.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L138) · [decBasic.c:1695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1695) · [decQuad.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L96) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1696) · [decBasic.c:1697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1697) · [decBasic.c:1698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1698)
+Source: [decQuad.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-138) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:1695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1695) · [decQuad.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-96) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:1696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1696) · [decBasic.c:1697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1697) · [decBasic.c:1698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1698)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5648,8 +5648,8 @@ Source: [decQuad.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the result of comparing dfl and dfr |
-| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
-| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg2` | `const: @decQuad` | is the first decFloat (lhs) |
+| `arg3` | `const: @decQuad` | is the second decFloat (rhs) |
 
 **LMX result type:** `@decQuad`.
 
@@ -5659,7 +5659,7 @@ extern decQuad * decQuadCompareTotal ( decQuad * , const decQuad * , const decQu
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadCompareTotal`](../number.lm2#L5432):**
+**Call shape [`decQuadCompareTotal`](../number.lm2#L5518):**
 
 ```lm2
 number\decimal\decnumber\decQuadCompareTotal(input_arg1 input_arg2 input_arg3)
@@ -5667,7 +5667,7 @@ number\decimal\decnumber\decQuadCompareTotal(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:1727 (decFloatCompareTotal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1727)
 
-Source: [decQuad.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L139) · [decBasic.c:1722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1722) · [decQuad.c:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L97) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1723) · [decBasic.c:1724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1724)
+Source: [decQuad.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-139) · [LMX adapter: number.lm2:5509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5509) · [decBasic.c:1722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1722) · [decQuad.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-97) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5509) · [decBasic.c:1723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1723) · [decBasic.c:1724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1724)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5680,8 +5680,8 @@ Source: [decQuad.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the result of comparing abs(dfl) and abs(dfr) |
-| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
-| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg2` | `const: @decQuad` | is the first decFloat (lhs) |
+| `arg3` | `const: @decQuad` | is the second decFloat (rhs) |
 
 **LMX result type:** `@decQuad`.
 
@@ -5691,7 +5691,7 @@ extern decQuad * decQuadCompareTotalMag ( decQuad * , const decQuad * , const de
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadCompareTotalMag`](../number.lm2#L5439):**
+**Call shape [`decQuadCompareTotalMag`](../number.lm2#L5525):**
 
 ```lm2
 number\decimal\decnumber\decQuadCompareTotalMag(input_arg1 input_arg2 input_arg3)
@@ -5699,7 +5699,7 @@ number\decimal\decnumber\decQuadCompareTotalMag(input_arg1 input_arg2 input_arg3
 
 **C implementation:** [decBasic.c:1793 (decFloatCompareTotalMag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1793)
 
-Source: [decQuad.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L140) · [decBasic.c:1788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1788) · [decQuad.c:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L98) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1789) · [decBasic.c:1790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1790)
+Source: [decQuad.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-140) · [LMX adapter: number.lm2:5509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5509) · [decBasic.c:1788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1788) · [decQuad.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-98) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5509) · [decBasic.c:1789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1789) · [decBasic.c:1790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1790)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5712,7 +5712,7 @@ Source: [decQuad.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the copy of dfl |
-| `arg2` | `@const_decQuad` | is the decFloat to copy |
+| `arg2` | `const: @decQuad` | is the decFloat to copy |
 
 **LMX result type:** `@decQuad`.
 
@@ -5722,7 +5722,7 @@ extern decQuad * decQuadCopy ( decQuad * , const decQuad * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadCopy`](../number.lm2#L5406):**
+**Call shape [`decQuadCopy`](../number.lm2#L5492):**
 
 ```lm2
 number\decimal\decnumber\decQuadCopy(input_arg1 input_arg2)
@@ -5730,7 +5730,7 @@ number\decimal\decnumber\decQuadCopy(input_arg1 input_arg2)
 
 **C implementation:** [decBasic.c:1817 (decFloatCopy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1817)
 
-Source: [decQuad.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L144) · [decBasic.c:1811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1811) · [decQuad.c:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L102) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1812)
+Source: [decQuad.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-144) · [LMX adapter: number.lm2:5478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5478) · [decBasic.c:1811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1811) · [decQuad.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-102) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5478) · [decBasic.c:1812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1812)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5743,7 +5743,7 @@ Source: [decQuad.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the copy of dfl with sign bit 0 |
-| `arg2` | `@const_decQuad` | is the decFloat to copy |
+| `arg2` | `const: @decQuad` | is the decFloat to copy |
 
 **LMX result type:** `@decQuad`.
 
@@ -5753,7 +5753,7 @@ extern decQuad * decQuadCopyAbs ( decQuad * , const decQuad * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadCopyAbs`](../number.lm2#L5412):**
+**Call shape [`decQuadCopyAbs`](../number.lm2#L5498):**
 
 ```lm2
 number\decimal\decnumber\decQuadCopyAbs(input_arg1 input_arg2)
@@ -5761,7 +5761,7 @@ number\decimal\decnumber\decQuadCopyAbs(input_arg1 input_arg2)
 
 **C implementation:** [decBasic.c:1831 (decFloatCopyAbs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1831)
 
-Source: [decQuad.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L145) · [decBasic.c:1825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1825) · [decQuad.c:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L103) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1826)
+Source: [decQuad.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-145) · [LMX adapter: number.lm2:5478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5478) · [decBasic.c:1825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1825) · [decQuad.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-103) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5478) · [decBasic.c:1826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1826)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5774,7 +5774,7 @@ Source: [decQuad.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the copy of dfl with sign bit inverted |
-| `arg2` | `@const_decQuad` | is the decFloat to copy |
+| `arg2` | `const: @decQuad` | is the decFloat to copy |
 
 **LMX result type:** `@decQuad`.
 
@@ -5784,7 +5784,7 @@ extern decQuad * decQuadCopyNegate ( decQuad * , const decQuad * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadCopyNegate`](../number.lm2#L5418):**
+**Call shape [`decQuadCopyNegate`](../number.lm2#L5504):**
 
 ```lm2
 number\decimal\decnumber\decQuadCopyNegate(input_arg1 input_arg2)
@@ -5792,7 +5792,7 @@ number\decimal\decnumber\decQuadCopyNegate(input_arg1 input_arg2)
 
 **C implementation:** [decBasic.c:1846 (decFloatCopyNegate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1846)
 
-Source: [decQuad.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L146) · [decBasic.c:1840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1840) · [decQuad.c:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L104) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1841](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1841)
+Source: [decQuad.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-146) · [LMX adapter: number.lm2:5478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5478) · [decBasic.c:1840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1840) · [decQuad.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-104) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5478) · [decBasic.c:1841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1841)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5805,8 +5805,8 @@ Source: [decQuad.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the result of copying dfl with the sign of dfr |
-| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
-| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg2` | `const: @decQuad` | is the first decFloat (lhs) |
+| `arg3` | `const: @decQuad` | is the second decFloat (rhs) |
 
 **LMX result type:** `@decQuad`.
 
@@ -5816,7 +5816,7 @@ extern decQuad * decQuadCopySign ( decQuad * , const decQuad * , const decQuad *
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadCopySign`](../number.lm2#L5446):**
+**Call shape [`decQuadCopySign`](../number.lm2#L5532):**
 
 ```lm2
 number\decimal\decnumber\decQuadCopySign(input_arg1 input_arg2 input_arg3)
@@ -5824,7 +5824,7 @@ number\decimal\decnumber\decQuadCopySign(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:1862 (decFloatCopySign)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1862)
 
-Source: [decQuad.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L147) · [decBasic.c:1855](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1855) · [decQuad.c:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L105) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1856](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1856) · [decBasic.c:1857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1857)
+Source: [decQuad.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-147) · [LMX adapter: number.lm2:5509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5509) · [decBasic.c:1855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1855) · [decQuad.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-105) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5509) · [decBasic.c:1856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1856) · [decBasic.c:1857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1857)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5836,7 +5836,7 @@ Source: [decQuad.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Decimal value whose coefficient digit count is returned. † |
+| `arg1` | `const: @decQuad` | Decimal value whose coefficient digit count is returned. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -5846,7 +5846,7 @@ extern uint32_t decQuadDigits ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadDigits`](../number.lm2#L6210):**
+**Call shape [`decQuadDigits`](../number.lm2#L6313):**
 
 ```lm2
 number\decimal\decnumber\decQuadDigits(input_arg1)
@@ -5854,7 +5854,7 @@ number\decimal\decnumber\decQuadDigits(input_arg1)
 
 **C implementation:** [decBasic.c:1891 (decFloatDigits)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1891)
 
-Source: [decQuad.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L152) · [decBasic.c:1891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1891)
+Source: [decQuad.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-152) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308) · [decBasic.c:1891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1891)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5867,8 +5867,8 @@ Source: [decQuad.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the result of dividing dfl by dfr: |
-| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
-| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg2` | `const: @decQuad` | is the first decFloat (lhs) |
+| `arg3` | `const: @decQuad` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -5879,7 +5879,7 @@ extern decQuad * decQuadDivide ( decQuad * , const decQuad * , const decQuad * ,
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadDivide`](../number.lm2#L5513):**
+**Call shape [`decQuadDivide`](../number.lm2#L5600):**
 
 ```lm2
 number\decimal\decnumber\decQuadDivide(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5887,7 +5887,7 @@ number\decimal\decnumber\decQuadDivide(input_arg1 input_arg2 input_arg3 input_ar
 
 **C implementation:** [decBasic.c:1963 (decFloatDivide)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1963)
 
-Source: [decQuad.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L108) · [decBasic.c:1955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1955) · [decQuad.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L66) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1956](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1956) · [decBasic.c:1957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1957) · [decBasic.c:1958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1958)
+Source: [decQuad.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-108) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:1955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1955) · [decQuad.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-66) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:1956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1956) · [decBasic.c:1957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1957) · [decBasic.c:1958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1958)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal](https://en.wikipedia.org/wiki/Decimal) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5900,8 +5900,8 @@ Source: [decQuad.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the result of dividing dfl by dfr: |
-| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
-| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg2` | `const: @decQuad` | is the first decFloat (lhs) |
+| `arg3` | `const: @decQuad` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -5912,7 +5912,7 @@ extern decQuad * decQuadDivideInteger ( decQuad * , const decQuad * , const decQ
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadDivideInteger`](../number.lm2#L5521):**
+**Call shape [`decQuadDivideInteger`](../number.lm2#L5608):**
 
 ```lm2
 number\decimal\decnumber\decQuadDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5920,7 +5920,7 @@ number\decimal\decnumber\decQuadDivideInteger(input_arg1 input_arg2 input_arg3 i
 
 **C implementation:** [decBasic.c:1979 (decFloatDivideInteger)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1979)
 
-Source: [decQuad.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L109) · [decBasic.c:1972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1972) · [decQuad.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L67) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1973) · [decBasic.c:1974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1974) · [decBasic.c:1975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1975)
+Source: [decQuad.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-109) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:1972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1972) · [decQuad.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-67) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:1973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1973) · [decBasic.c:1974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1974) · [decBasic.c:1975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1975)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5933,9 +5933,9 @@ Source: [decQuad.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the result of (dfl*dfr)+dff with a single rounding |
-| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
-| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
-| `arg4` | `@const_decQuad` | is the final decFloat (fhs) |
+| `arg2` | `const: @decQuad` | is the first decFloat (lhs) |
+| `arg3` | `const: @decQuad` | is the second decFloat (rhs) |
+| `arg4` | `const: @decQuad` | is the final decFloat (fhs) |
 | `arg5` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -5946,7 +5946,7 @@ extern decQuad * decQuadFMA ( decQuad * , const decQuad * , const decQuad * , co
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadFMA`](../number.lm2#L5464):**
+**Call shape [`decQuadFMA`](../number.lm2#L5550):**
 
 ```lm2
 number\decimal\decnumber\decQuadFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -5954,7 +5954,7 @@ number\decimal\decnumber\decQuadFMA(input_arg1 input_arg2 input_arg3 input_arg4 
 
 **C implementation:** [decBasic.c:1996 (decFloatFMA)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1996)
 
-Source: [decQuad.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L110) · [decBasic.c:1988](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1988) · [decQuad.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L68) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1989) · [decBasic.c:1990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1990) · [decBasic.c:1991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1991) · [decBasic.c:1992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1992)
+Source: [decQuad.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-110) · [LMX adapter: number.lm2:5537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5537) · [decBasic.c:1988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1988) · [decQuad.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-68) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5537) · [decBasic.c:1989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1989) · [decBasic.c:1990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1990) · [decBasic.c:1991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1991) · [decBasic.c:1992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1992)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal](https://en.wikipedia.org/wiki/Decimal) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -5970,7 +5970,7 @@ Utilities and conversions, extractors, etc.)
 |---|---|---|
 | `arg1` | `@decQuad` | is the target decFloat |
 | `arg2` | `int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
-| `arg3` | `const_uint8_t_ptr` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. All bytes must be in 0-9; results are undefined otherwise. |
+| `arg3` | `const: @uint8_t` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. All bytes must be in 0-9; results are undefined otherwise. |
 | `arg4` | `int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
 
 **LMX result type:** `@decQuad`.
@@ -5981,7 +5981,7 @@ extern decQuad * decQuadFromBCD ( decQuad * , int32_t , const uint8_t * , int32_
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadFromBCD`](../number.lm2#L5387):**
+**Call shape [`decQuadFromBCD`](../number.lm2#L5473):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5989,7 +5989,7 @@ number\decimal\decnumber\decQuadFromBCD(input_arg1 input_arg2 input_arg3 input_a
 
 **C implementation:** [decCommon.c:577 (decFloatFromBCD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-577)
 
-Source: [decQuad.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L82) · [decQuad.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L83) · [decCommon.c:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L565) · [decQuad.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L37) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L566) · [decCommon.c:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L568) · [decCommon.c:572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L572)
+Source: [decQuad.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-82) · [LMX adapter: number.lm2:5458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5458) · [decQuad.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-83) · [LMX adapter: number.lm2:5458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5458) · [decCommon.c:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-565) · [decQuad.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-37) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5458) · [decCommon.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-566) · [decCommon.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-568) · [decCommon.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-572)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6012,7 +6012,7 @@ extern decQuad * decQuadFromInt32 ( decQuad * , int32_t )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadFromInt32`](../number.lm2#L5339):**
+**Call shape [`decQuadFromInt32`](../number.lm2#L5425):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromInt32(input_arg1 input_arg2)
@@ -6020,7 +6020,7 @@ number\decimal\decnumber\decQuadFromInt32(input_arg1 input_arg2)
 
 **C implementation:** [decBasic.c:2274 (decFloatFromInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2274)
 
-Source: [decQuad.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L84) · [decBasic.c:2274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2274) · [decQuad.c:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L40) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-84) · [LMX adapter: number.lm2:5418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5418) · [decBasic.c:2274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2274) · [decQuad.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-40) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5418)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6034,7 +6034,7 @@ Source: [decQuad.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `arg1` | `@decQuad` | is the target decFloat |
 | `arg2` | `int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
-| `arg3` | `const_uint8_t_ptr` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) is ignored if df is a NaN and all except sign are ignored if df is infinite. For DOUBLE and QUAD the first (pad) nibble is also ignored in all cases. All coefficient nibbles must be in 0-9 and sign in A-F; results are undefined otherwise. |
+| `arg3` | `const: @uint8_t` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) is ignored if df is a NaN and all except sign are ignored if df is infinite. For DOUBLE and QUAD the first (pad) nibble is also ignored in all cases. All coefficient nibbles must be in 0-9 and sign in A-F; results are undefined otherwise. |
 
 **LMX result type:** `@decQuad`.
 
@@ -6044,7 +6044,7 @@ extern decQuad * decQuadFromPacked ( decQuad * , int32_t , const uint8_t * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadFromPacked`](../number.lm2#L5357):**
+**Call shape [`decQuadFromPacked`](../number.lm2#L5443):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromPacked(input_arg1 input_arg2 input_arg3)
@@ -6052,7 +6052,7 @@ number\decimal\decnumber\decQuadFromPacked(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decCommon.c:664 (decFloatFromPacked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-664)
 
-Source: [decQuad.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L85) · [decCommon.c:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L651) · [decQuad.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L41) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L652) · [decCommon.c:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L654)
+Source: [decQuad.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-85) · [LMX adapter: number.lm2:5430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5430) · [decCommon.c:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-651) · [decQuad.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-41) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5430) · [decCommon.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-652) · [decCommon.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-654)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6066,7 +6066,7 @@ Source: [decQuad.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 |---|---|---|
 | `arg1` | `@decQuad` | is the target decFloat |
 | `arg2` | `int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
-| `arg3` | `const_uint8_t_ptr` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) must be 0 if df is a NaN and all digits must be 0 if df is infinite. For DOUBLE and QUAD the first (pad) nibble must be 0. All coefficient nibbles must be in 0-9 and sign in A-F. |
+| `arg3` | `const: @uint8_t` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) must be 0 if df is a NaN and all digits must be 0 if df is infinite. For DOUBLE and QUAD the first (pad) nibble must be 0. All coefficient nibbles must be in 0-9 and sign in A-F. |
 
 **LMX result type:** `@decQuad`.
 
@@ -6076,7 +6076,7 @@ extern decQuad * decQuadFromPackedChecked ( decQuad * , int32_t , const uint8_t 
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadFromPackedChecked`](../number.lm2#L5367):**
+**Call shape [`decQuadFromPackedChecked`](../number.lm2#L5453):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromPackedChecked(input_arg1 input_arg2 input_arg3)
@@ -6084,7 +6084,7 @@ number\decimal\decnumber\decQuadFromPackedChecked(input_arg1 input_arg2 input_ar
 
 **C implementation:** [decCommon.c:708 (decFloatFromPackedChecked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-708)
 
-Source: [decQuad.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L86) · [decCommon.c:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L693) · [decQuad.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L42) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L694) · [decCommon.c:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L696)
+Source: [decQuad.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-86) · [LMX adapter: number.lm2:5430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5430) · [decCommon.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-693) · [decQuad.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-42) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5430) · [decCommon.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-694) · [decCommon.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-696)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6097,7 +6097,7 @@ Source: [decQuad.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | is the decFloat format number which gets the result of the conversion |
-| `arg2` | `const_char_ptr` | is the character string which should contain a valid number (which may be a special value), \0-terminated If there are too many significant digits in the coefficient it will be rounded. |
+| `arg2` | `const: @char` | is the character string which should contain a valid number (which may be a special value), \0-terminated If there are too many significant digits in the coefficient it will be rounded. |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -6108,7 +6108,7 @@ extern decQuad * decQuadFromString ( decQuad * , const char * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadFromString`](../number.lm2#L5312):**
+**Call shape [`decQuadFromString`](../number.lm2#L5398):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromString(input_arg1 input_arg2 input_arg3)
@@ -6116,7 +6116,7 @@ number\decimal\decnumber\decQuadFromString(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decCommon.c:776 (decFloatFromString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-776)
 
-Source: [decQuad.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L87) · [decCommon.c:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L757) · [decQuad.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L43) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L759) · [decCommon.c:763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L763)
+Source: [decQuad.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-87) · [LMX adapter: number.lm2:5388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5388) · [decCommon.c:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-757) · [decQuad.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-43) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5388) · [decCommon.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-759) · [decCommon.c:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-763)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6139,7 +6139,7 @@ extern decQuad * decQuadFromUInt32 ( decQuad * , uint32_t )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadFromUInt32`](../number.lm2#L5754):**
+**Call shape [`decQuadFromUInt32`](../number.lm2#L5847):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromUInt32(input_arg1 input_arg2)
@@ -6147,7 +6147,7 @@ number\decimal\decnumber\decQuadFromUInt32(input_arg1 input_arg2)
 
 **C implementation:** [decBasic.c:2309 (decFloatFromUInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2309)
 
-Source: [decQuad.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L88) · [decBasic.c:2309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2309) · [decQuad.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L44) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-88) · [LMX adapter: number.lm2:5840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5840) · [decBasic.c:2309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2309) · [decQuad.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-44) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5840)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6159,7 +6159,7 @@ Source: [decQuad.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | is the decFloat from which to extract the coefficient |
+| `arg1` | `const: @decQuad` | is the decFloat from which to extract the coefficient |
 | `arg2` | `@uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
 
 **LMX result type:** `int32_t`.
@@ -6170,7 +6170,7 @@ extern int32_t decQuadGetCoefficient ( const decQuad * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decQuadGetCoefficient`](../number.lm2#L4083):**
+**Call shape [`decQuadGetCoefficient`](../number.lm2#L4147):**
 
 ```lm2
 number\decimal\decnumber\decQuadGetCoefficient(input_arg1 input_arg2)
@@ -6178,7 +6178,7 @@ number\decimal\decnumber\decQuadGetCoefficient(input_arg1 input_arg2)
 
 **C implementation:** [decCommon.c:1058 (decFloatGetCoefficient)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1058)
 
-Source: [decQuad.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L89) · [decCommon.c:1047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1047) · [decQuad.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L46) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1048)
+Source: [decQuad.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-89) · [LMX adapter: number.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4139) · [decCommon.c:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1047) · [decQuad.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-46) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4139) · [decCommon.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1048)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6190,7 +6190,7 @@ Source: [decQuad.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | is the decFloat from which to extract the exponent |
+| `arg1` | `const: @decQuad` | is the decFloat from which to extract the exponent |
 
 **LMX result type:** `int32_t`.
 
@@ -6200,7 +6200,7 @@ extern int32_t decQuadGetExponent ( const decQuad * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decQuadGetExponent`](../number.lm2#L6201):**
+**Call shape [`decQuadGetExponent`](../number.lm2#L6304):**
 
 ```lm2
 number\decimal\decnumber\decQuadGetExponent(input_arg1)
@@ -6208,7 +6208,7 @@ number\decimal\decnumber\decQuadGetExponent(input_arg1)
 
 **C implementation:** [decCommon.c:1078 (decFloatGetExponent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1078)
 
-Source: [decQuad.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L90) · [decCommon.c:1070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1070) · [decQuad.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L47) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-90) · [LMX adapter: number.lm2:6299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6299) · [decCommon.c:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1070) · [decQuad.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-47) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6299)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6221,7 +6221,7 @@ Source: [decQuad.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the result of INVERTing df |
-| `arg2` | `@const_decQuad` | is the decFloat to invert |
+| `arg2` | `const: @decQuad` | is the decFloat to invert |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -6232,7 +6232,7 @@ extern decQuad * decQuadInvert ( decQuad * , const decQuad * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadInvert`](../number.lm2#L5663):**
+**Call shape [`decQuadInvert`](../number.lm2#L5753):**
 
 ```lm2
 number\decimal\decnumber\decQuadInvert(input_arg1 input_arg2 input_arg3)
@@ -6240,7 +6240,7 @@ number\decimal\decnumber\decQuadInvert(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:2339 (decFloatInvert)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2339)
 
-Source: [decQuad.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L111) · [decBasic.c:2331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2331) · [decQuad.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L69) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2332) · [decBasic.c:2333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2333)
+Source: [decQuad.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-111) · [LMX adapter: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5736) · [decBasic.c:2331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2331) · [decQuad.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-69) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5736) · [decBasic.c:2332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2332) · [decBasic.c:2333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2333)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6252,7 +6252,7 @@ Source: [decQuad.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Decimal operand tested for canonical encoding. † |
+| `arg1` | `const: @decQuad` | Decimal operand tested for canonical encoding. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -6262,7 +6262,7 @@ extern uint32_t decQuadIsCanonical ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsCanonical`](../number.lm2#L6215):**
+**Call shape [`decQuadIsCanonical`](../number.lm2#L6318):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsCanonical(input_arg1)
@@ -6270,7 +6270,7 @@ number\decimal\decnumber\decQuadIsCanonical(input_arg1)
 
 **C implementation:** [decBasic.c:2367 (decFloatIsCanonical)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2367)
 
-Source: [decQuad.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L153) · [decBasic.c:2367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2367) · [decQuad.c:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L111) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-153) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308) · [decBasic.c:2367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2367) · [decQuad.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-111) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6282,7 +6282,7 @@ Source: [decQuad.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Decimal operand tested for finiteness. † |
+| `arg1` | `const: @decQuad` | Decimal operand tested for finiteness. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -6292,7 +6292,7 @@ extern uint32_t decQuadIsFinite ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsFinite`](../number.lm2#L6220):**
+**Call shape [`decQuadIsFinite`](../number.lm2#L6323):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsFinite(input_arg1)
@@ -6300,7 +6300,7 @@ number\decimal\decnumber\decQuadIsFinite(input_arg1)
 
 **C implementation:** [decBasic.c:2409 (decFloatIsFinite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2409)
 
-Source: [decQuad.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L154) · [decBasic.c:2409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2409) · [decQuad.c:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L112) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-154) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308) · [decBasic.c:2409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2409) · [decQuad.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-112) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6312,7 +6312,7 @@ Source: [decQuad.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Decimal operand tested for infinity. † |
+| `arg1` | `const: @decQuad` | Decimal operand tested for infinity. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -6322,7 +6322,7 @@ extern uint32_t decQuadIsInfinite ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsInfinite`](../number.lm2#L6225):**
+**Call shape [`decQuadIsInfinite`](../number.lm2#L6328):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsInfinite(input_arg1)
@@ -6330,7 +6330,7 @@ number\decimal\decnumber\decQuadIsInfinite(input_arg1)
 
 **C implementation:** [decBasic.c:2412 (decFloatIsInfinite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2412)
 
-Source: [decQuad.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L157) · [decBasic.c:2412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2412) · [decQuad.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L113) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-157) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308) · [decBasic.c:2412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2412) · [decQuad.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-113) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6342,7 +6342,7 @@ Source: [decQuad.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Decimal operand tested for integral numerical value. † |
+| `arg1` | `const: @decQuad` | Decimal operand tested for integral numerical value. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -6352,7 +6352,7 @@ extern uint32_t decQuadIsInteger ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsInteger`](../number.lm2#L6230):**
+**Call shape [`decQuadIsInteger`](../number.lm2#L6333):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsInteger(input_arg1)
@@ -6360,7 +6360,7 @@ number\decimal\decnumber\decQuadIsInteger(input_arg1)
 
 **C implementation:** [decBasic.c:2415 (decFloatIsInteger)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2415)
 
-Source: [decQuad.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L155) · [decBasic.c:2415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2415) · [decQuad.c:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L114) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-155) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308) · [decBasic.c:2415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2415) · [decQuad.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-114) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6372,7 +6372,7 @@ Source: [decQuad.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Decimal operand tested for nonnegative exponent-zero value containing only coefficient digits 0 and 1. † |
+| `arg1` | `const: @decQuad` | Decimal operand tested for nonnegative exponent-zero value containing only coefficient digits 0 and 1. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -6382,7 +6382,7 @@ extern uint32_t decQuadIsLogical ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsLogical`](../number.lm2#L6235):**
+**Call shape [`decQuadIsLogical`](../number.lm2#L6339):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsLogical(input_arg1)
@@ -6390,7 +6390,7 @@ number\decimal\decnumber\decQuadIsLogical(input_arg1)
 
 **C implementation:** [decBasic.c:2418 (decFloatIsLogical)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2418)
 
-Source: [decQuad.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L156) · [decBasic.c:2418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2418) · [decQuad.c:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L115) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-156) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308) · [decBasic.c:2418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2418) · [decQuad.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-115) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6402,7 +6402,7 @@ Source: [decQuad.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Decimal operand tested for NaN classification. † |
+| `arg1` | `const: @decQuad` | Decimal operand tested for NaN classification. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -6412,7 +6412,7 @@ extern uint32_t decQuadIsNaN ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsNaN`](../number.lm2#L6240):**
+**Call shape [`decQuadIsNaN`](../number.lm2#L6344):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsNaN(input_arg1)
@@ -6420,7 +6420,7 @@ number\decimal\decnumber\decQuadIsNaN(input_arg1)
 
 **C implementation:** [decBasic.c:2421 (decFloatIsNaN)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2421)
 
-Source: [decQuad.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L158) · [decBasic.c:2421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2421) · [decQuad.c:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L116) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-158) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308) · [decBasic.c:2421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2421) · [decQuad.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-116) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6432,7 +6432,7 @@ Source: [decQuad.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Decimal operand tested for negative numerical sign. † |
+| `arg1` | `const: @decQuad` | Decimal operand tested for negative numerical sign. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -6442,7 +6442,7 @@ extern uint32_t decQuadIsNegative ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsNegative`](../number.lm2#L6245):**
+**Call shape [`decQuadIsNegative`](../number.lm2#L6349):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsNegative(input_arg1)
@@ -6450,7 +6450,7 @@ number\decimal\decnumber\decQuadIsNegative(input_arg1)
 
 **C implementation:** [decBasic.c:2424 (decFloatIsNegative)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2424)
 
-Source: [decQuad.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L159) · [decBasic.c:2424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2424) · [decQuad.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L117) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-159) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308) · [decBasic.c:2424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2424) · [decQuad.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-117) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6462,7 +6462,7 @@ Source: [decQuad.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Decimal operand tested for normal finite classification. † |
+| `arg1` | `const: @decQuad` | Decimal operand tested for normal finite classification. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -6472,7 +6472,7 @@ extern uint32_t decQuadIsNormal ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsNormal`](../number.lm2#L6250):**
+**Call shape [`decQuadIsNormal`](../number.lm2#L6354):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsNormal(input_arg1)
@@ -6480,7 +6480,7 @@ number\decimal\decnumber\decQuadIsNormal(input_arg1)
 
 **C implementation:** [decBasic.c:2427 (decFloatIsNormal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2427)
 
-Source: [decQuad.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L160) · [decBasic.c:2427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2427) · [decQuad.c:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L118) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-160) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308) · [decBasic.c:2427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2427) · [decQuad.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-118) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6492,7 +6492,7 @@ Source: [decQuad.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Decimal operand tested for positive numerical sign. † |
+| `arg1` | `const: @decQuad` | Decimal operand tested for positive numerical sign. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -6502,7 +6502,7 @@ extern uint32_t decQuadIsPositive ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsPositive`](../number.lm2#L6255):**
+**Call shape [`decQuadIsPositive`](../number.lm2#L6359):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsPositive(input_arg1)
@@ -6510,7 +6510,7 @@ number\decimal\decnumber\decQuadIsPositive(input_arg1)
 
 **C implementation:** [decBasic.c:2436 (decFloatIsPositive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2436)
 
-Source: [decQuad.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L161) · [decBasic.c:2436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2436) · [decQuad.c:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L119) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-161) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308) · [decBasic.c:2436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2436) · [decQuad.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-119) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6522,7 +6522,7 @@ Source: [decQuad.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Decimal operand tested for signaling NaN classification. † |
+| `arg1` | `const: @decQuad` | Decimal operand tested for signaling NaN classification. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -6532,7 +6532,7 @@ extern uint32_t decQuadIsSignaling ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsSignaling`](../number.lm2#L6260):**
+**Call shape [`decQuadIsSignaling`](../number.lm2#L6364):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsSignaling(input_arg1)
@@ -6540,7 +6540,7 @@ number\decimal\decnumber\decQuadIsSignaling(input_arg1)
 
 **C implementation:** [decBasic.c:2439 (decFloatIsSignaling)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2439)
 
-Source: [decQuad.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L162) · [decBasic.c:2439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2439) · [decQuad.c:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L120) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-162) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308) · [decBasic.c:2439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2439) · [decQuad.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-120) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6552,7 +6552,7 @@ Source: [decQuad.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Decimal operand tested for signaling NaN classification. † |
+| `arg1` | `const: @decQuad` | Decimal operand tested for signaling NaN classification. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -6562,7 +6562,7 @@ extern uint32_t decQuadIsSignalling ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsSignalling`](../number.lm2#L6265):**
+**Call shape [`decQuadIsSignalling`](../number.lm2#L6369):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsSignalling(input_arg1)
@@ -6570,7 +6570,7 @@ number\decimal\decnumber\decQuadIsSignalling(input_arg1)
 
 **C implementation:** [decBasic.c:2442 (decFloatIsSignalling)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2442)
 
-Source: [decQuad.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L163) · [decBasic.c:2442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2442) · [decQuad.c:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L121) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-163) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308) · [decBasic.c:2442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2442) · [decQuad.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-121) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6582,7 +6582,7 @@ Source: [decQuad.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Decimal operand tested for set sign bit, including signed zero or NaN. † |
+| `arg1` | `const: @decQuad` | Decimal operand tested for set sign bit, including signed zero or NaN. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -6592,7 +6592,7 @@ extern uint32_t decQuadIsSigned ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsSigned`](../number.lm2#L6270):**
+**Call shape [`decQuadIsSigned`](../number.lm2#L6374):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsSigned(input_arg1)
@@ -6600,7 +6600,7 @@ number\decimal\decnumber\decQuadIsSigned(input_arg1)
 
 **C implementation:** [decBasic.c:2445 (decFloatIsSigned)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2445)
 
-Source: [decQuad.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L164) · [decBasic.c:2445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2445) · [decQuad.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L122) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-164) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308) · [decBasic.c:2445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2445) · [decQuad.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-122) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6612,7 +6612,7 @@ Source: [decQuad.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Decimal operand tested for subnormal classification. † |
+| `arg1` | `const: @decQuad` | Decimal operand tested for subnormal classification. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -6622,7 +6622,7 @@ extern uint32_t decQuadIsSubnormal ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsSubnormal`](../number.lm2#L6275):**
+**Call shape [`decQuadIsSubnormal`](../number.lm2#L6379):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsSubnormal(input_arg1)
@@ -6630,7 +6630,7 @@ number\decimal\decnumber\decQuadIsSubnormal(input_arg1)
 
 **C implementation:** [decBasic.c:2448 (decFloatIsSubnormal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2448)
 
-Source: [decQuad.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L165) · [decBasic.c:2448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2448) · [decQuad.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L123) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-165) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308) · [decBasic.c:2448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2448) · [decQuad.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-123) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6642,7 +6642,7 @@ Source: [decQuad.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Decimal operand tested for zero numerical value. † |
+| `arg1` | `const: @decQuad` | Decimal operand tested for zero numerical value. † |
 
 **LMX result type:** `uint32_t`.
 
@@ -6652,7 +6652,7 @@ extern uint32_t decQuadIsZero ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadIsZero`](../number.lm2#L6280):**
+**Call shape [`decQuadIsZero`](../number.lm2#L6384):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsZero(input_arg1)
@@ -6660,7 +6660,7 @@ number\decimal\decnumber\decQuadIsZero(input_arg1)
 
 **C implementation:** [decBasic.c:2456 (decFloatIsZero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2456)
 
-Source: [decQuad.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L166) · [decBasic.c:2456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2456) · [decQuad.c:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L124) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-166) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308) · [decBasic.c:2456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2456) · [decQuad.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-124) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6673,7 +6673,7 @@ Source: [decQuad.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the adjusted exponent as an integer, or a NaN etc. |
-| `arg2` | `@const_decQuad` | is the decFloat to be examined |
+| `arg2` | `const: @decQuad` | is the decFloat to be examined |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -6684,7 +6684,7 @@ extern decQuad * decQuadLogB ( decQuad * , const decQuad * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadLogB`](../number.lm2#L5670):**
+**Call shape [`decQuadLogB`](../number.lm2#L5760):**
 
 ```lm2
 number\decimal\decnumber\decQuadLogB(input_arg1 input_arg2 input_arg3)
@@ -6692,7 +6692,7 @@ number\decimal\decnumber\decQuadLogB(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:2475 (decFloatLogB)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2475)
 
-Source: [decQuad.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L112) · [decBasic.c:2463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2463) · [decQuad.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L70) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2464) · [decBasic.c:2465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2465)
+Source: [decQuad.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-112) · [LMX adapter: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5736) · [decBasic.c:2463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2463) · [decQuad.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-70) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5736) · [decBasic.c:2464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2464) · [decBasic.c:2465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2465)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6705,8 +6705,8 @@ Source: [decQuad.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the chosen decFloat |
-| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
-| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg2` | `const: @decQuad` | is the first decFloat (lhs) |
+| `arg3` | `const: @decQuad` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -6717,7 +6717,7 @@ extern decQuad * decQuadMax ( decQuad * , const decQuad * , const decQuad * , de
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadMax`](../number.lm2#L5529):**
+**Call shape [`decQuadMax`](../number.lm2#L5616):**
 
 ```lm2
 number\decimal\decnumber\decQuadMax(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6725,7 +6725,7 @@ number\decimal\decnumber\decQuadMax(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **C implementation:** [decBasic.c:2519 (decFloatMax)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2519)
 
-Source: [decQuad.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L113) · [decBasic.c:2511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2511) · [decQuad.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L71) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2512) · [decBasic.c:2513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2513) · [decBasic.c:2514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2514)
+Source: [decQuad.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-113) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:2511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2511) · [decQuad.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-71) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:2512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2512) · [decBasic.c:2513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2513) · [decBasic.c:2514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2514)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6738,8 +6738,8 @@ Source: [decQuad.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the chosen decFloat |
-| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
-| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg2` | `const: @decQuad` | is the first decFloat (lhs) |
+| `arg3` | `const: @decQuad` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -6750,7 +6750,7 @@ extern decQuad * decQuadMaxMag ( decQuad * , const decQuad * , const decQuad * ,
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadMaxMag`](../number.lm2#L5537):**
+**Call shape [`decQuadMaxMag`](../number.lm2#L5624):**
 
 ```lm2
 number\decimal\decnumber\decQuadMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6758,7 +6758,7 @@ number\decimal\decnumber\decQuadMaxMag(input_arg1 input_arg2 input_arg3 input_ar
 
 **C implementation:** [decBasic.c:2552 (decFloatMaxMag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2552)
 
-Source: [decQuad.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L114) · [decBasic.c:2543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2543) · [decQuad.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L72) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2544) · [decBasic.c:2545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2545) · [decBasic.c:2546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2546)
+Source: [decQuad.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-114) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:2543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2543) · [decQuad.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-72) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:2544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2544) · [decBasic.c:2545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2545) · [decBasic.c:2546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2546)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6771,8 +6771,8 @@ Source: [decQuad.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the chosen decFloat |
-| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
-| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg2` | `const: @decQuad` | is the first decFloat (lhs) |
+| `arg3` | `const: @decQuad` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -6783,7 +6783,7 @@ extern decQuad * decQuadMin ( decQuad * , const decQuad * , const decQuad * , de
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadMin`](../number.lm2#L5545):**
+**Call shape [`decQuadMin`](../number.lm2#L5632):**
 
 ```lm2
 number\decimal\decnumber\decQuadMin(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6791,7 +6791,7 @@ number\decimal\decnumber\decQuadMin(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **C implementation:** [decBasic.c:2578 (decFloatMin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2578)
 
-Source: [decQuad.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L115) · [decBasic.c:2570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2570) · [decQuad.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L73) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2571) · [decBasic.c:2572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2572) · [decBasic.c:2573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2573)
+Source: [decQuad.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-115) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:2570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2570) · [decQuad.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-73) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:2571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2571) · [decBasic.c:2572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2572) · [decBasic.c:2573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2573)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6804,8 +6804,8 @@ Source: [decQuad.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the chosen decFloat |
-| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
-| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg2` | `const: @decQuad` | is the first decFloat (lhs) |
+| `arg3` | `const: @decQuad` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -6816,7 +6816,7 @@ extern decQuad * decQuadMinMag ( decQuad * , const decQuad * , const decQuad * ,
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadMinMag`](../number.lm2#L5553):**
+**Call shape [`decQuadMinMag`](../number.lm2#L5640):**
 
 ```lm2
 number\decimal\decnumber\decQuadMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6824,7 +6824,7 @@ number\decimal\decnumber\decQuadMinMag(input_arg1 input_arg2 input_arg3 input_ar
 
 **C implementation:** [decBasic.c:2611 (decFloatMinMag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2611)
 
-Source: [decQuad.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L116) · [decBasic.c:2602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2602) · [decQuad.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L74) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2603) · [decBasic.c:2604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2604) · [decBasic.c:2605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2605)
+Source: [decQuad.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-116) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:2602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2602) · [decQuad.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-74) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:2603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2603) · [decBasic.c:2604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2604) · [decBasic.c:2605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2605)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6837,7 +6837,7 @@ Source: [decQuad.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the canonicalized 0-df |
-| `arg2` | `@const_decQuad` | is the decFloat to minus |
+| `arg2` | `const: @decQuad` | is the decFloat to minus |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -6848,7 +6848,7 @@ extern decQuad * decQuadMinus ( decQuad * , const decQuad * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadMinus`](../number.lm2#L5677):**
+**Call shape [`decQuadMinus`](../number.lm2#L5767):**
 
 ```lm2
 number\decimal\decnumber\decQuadMinus(input_arg1 input_arg2 input_arg3)
@@ -6856,7 +6856,7 @@ number\decimal\decnumber\decQuadMinus(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:2640 (decFloatMinus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2640)
 
-Source: [decQuad.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L117) · [decBasic.c:2629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2629) · [decQuad.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L75) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2630) · [decBasic.c:2631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2631)
+Source: [decQuad.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-117) · [LMX adapter: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5736) · [decBasic.c:2629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2629) · [decQuad.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-75) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5736) · [decBasic.c:2630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2630) · [decBasic.c:2631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2631)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6869,8 +6869,8 @@ Source: [decQuad.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the result of multiplying dfl and dfr: |
-| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
-| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg2` | `const: @decQuad` | is the first decFloat (lhs) |
+| `arg3` | `const: @decQuad` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -6881,7 +6881,7 @@ extern decQuad * decQuadMultiply ( decQuad * , const decQuad * , const decQuad *
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadMultiply`](../number.lm2#L5561):**
+**Call shape [`decQuadMultiply`](../number.lm2#L5648):**
 
 ```lm2
 number\decimal\decnumber\decQuadMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6889,7 +6889,7 @@ number\decimal\decnumber\decQuadMultiply(input_arg1 input_arg2 input_arg3 input_
 
 **C implementation:** [decBasic.c:2659 (decFloatMultiply)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2659)
 
-Source: [decQuad.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L118) · [decBasic.c:2652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2652) · [decQuad.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L76) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2653) · [decBasic.c:2654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2654) · [decBasic.c:2655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2655)
+Source: [decQuad.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-118) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:2652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2652) · [decQuad.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-76) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:2653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2653) · [decBasic.c:2654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2654) · [decBasic.c:2655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2655)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal](https://en.wikipedia.org/wiki/Decimal) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6902,7 +6902,7 @@ Source: [decQuad.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the next lesser decFloat |
-| `arg2` | `@const_decQuad` | is the decFloat to start with |
+| `arg2` | `const: @decQuad` | is the decFloat to start with |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -6913,7 +6913,7 @@ extern decQuad * decQuadNextMinus ( decQuad * , const decQuad * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadNextMinus`](../number.lm2#L5684):**
+**Call shape [`decQuadNextMinus`](../number.lm2#L5774):**
 
 ```lm2
 number\decimal\decnumber\decQuadNextMinus(input_arg1 input_arg2 input_arg3)
@@ -6921,7 +6921,7 @@ number\decimal\decnumber\decQuadNextMinus(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:2692 (decFloatNextMinus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2692)
 
-Source: [decQuad.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L119) · [decBasic.c:2684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2684) · [decQuad.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L77) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2685) · [decBasic.c:2686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2686)
+Source: [decQuad.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-119) · [LMX adapter: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5736) · [decBasic.c:2684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2684) · [decQuad.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-77) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5736) · [decBasic.c:2685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2685) · [decBasic.c:2686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2686)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6934,7 +6934,7 @@ Source: [decQuad.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the next larger decFloat |
-| `arg2` | `@const_decQuad` | is the decFloat to start with |
+| `arg2` | `const: @decQuad` | is the decFloat to start with |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -6945,7 +6945,7 @@ extern decQuad * decQuadNextPlus ( decQuad * , const decQuad * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadNextPlus`](../number.lm2#L5691):**
+**Call shape [`decQuadNextPlus`](../number.lm2#L5781):**
 
 ```lm2
 number\decimal\decnumber\decQuadNextPlus(input_arg1 input_arg2 input_arg3)
@@ -6953,7 +6953,7 @@ number\decimal\decnumber\decQuadNextPlus(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:2735 (decFloatNextPlus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2735)
 
-Source: [decQuad.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L120) · [decBasic.c:2727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2727) · [decQuad.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L78) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2728) · [decBasic.c:2729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2729)
+Source: [decQuad.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-120) · [LMX adapter: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5736) · [decBasic.c:2727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2727) · [decQuad.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-78) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5736) · [decBasic.c:2728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2728) · [decBasic.c:2729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2729)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6966,8 +6966,8 @@ Source: [decQuad.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the next decFloat |
-| `arg2` | `@const_decQuad` | is the decFloat to start with |
-| `arg3` | `@const_decQuad` | is the decFloat to move toward |
+| `arg2` | `const: @decQuad` | is the decFloat to start with |
+| `arg3` | `const: @decQuad` | is the decFloat to move toward |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -6978,7 +6978,7 @@ extern decQuad * decQuadNextToward ( decQuad * , const decQuad * , const decQuad
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadNextToward`](../number.lm2#L5569):**
+**Call shape [`decQuadNextToward`](../number.lm2#L5656):**
 
 ```lm2
 number\decimal\decnumber\decQuadNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6986,7 +6986,7 @@ number\decimal\decnumber\decQuadNextToward(input_arg1 input_arg2 input_arg3 inpu
 
 **C implementation:** [decBasic.c:2781 (decFloatNextToward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2781)
 
-Source: [decQuad.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L121) · [decBasic.c:2771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2771) · [decQuad.c:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L79) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2772) · [decBasic.c:2773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2773) · [decBasic.c:2774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2774)
+Source: [decQuad.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-121) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:2771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2771) · [decQuad.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-79) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:2772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2772) · [decBasic.c:2773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2773) · [decBasic.c:2774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2774)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -6999,8 +6999,8 @@ Source: [decQuad.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the result of ORing dfl and dfr |
-| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
-| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg2` | `const: @decQuad` | is the first decFloat (lhs) |
+| `arg3` | `const: @decQuad` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -7011,7 +7011,7 @@ extern decQuad * decQuadOr ( decQuad * , const decQuad * , const decQuad * , dec
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadOr`](../number.lm2#L5577):**
+**Call shape [`decQuadOr`](../number.lm2#L5664):**
 
 ```lm2
 number\decimal\decnumber\decQuadOr(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7031,7 +7031,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [decBasic.c:2845 (decFloatOr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2845)
 
-Source: [decQuad.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L122) · [decBasic.c:2836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2836) · [decQuad.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L80) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2837) · [decBasic.c:2838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2838) · [decBasic.c:2839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2839)
+Source: [decQuad.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-122) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:2836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2836) · [decQuad.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-80) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:2837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2837) · [decBasic.c:2838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2838) · [decBasic.c:2839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2839)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7044,7 +7044,7 @@ Source: [decQuad.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the canonicalized 0+df |
-| `arg2` | `@const_decQuad` | is the decFloat to plus |
+| `arg2` | `const: @decQuad` | is the decFloat to plus |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -7055,7 +7055,7 @@ extern decQuad * decQuadPlus ( decQuad * , const decQuad * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadPlus`](../number.lm2#L5698):**
+**Call shape [`decQuadPlus`](../number.lm2#L5788):**
 
 ```lm2
 number\decimal\decnumber\decQuadPlus(input_arg1 input_arg2 input_arg3)
@@ -7063,7 +7063,7 @@ number\decimal\decnumber\decQuadPlus(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:2879 (decFloatPlus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2879)
 
-Source: [decQuad.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L123) · [decBasic.c:2868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2868) · [decQuad.c:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L81) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2869) · [decBasic.c:2870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2870)
+Source: [decQuad.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-123) · [LMX adapter: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5736) · [decBasic.c:2868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2868) · [decQuad.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-81) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5736) · [decBasic.c:2869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2869) · [decBasic.c:2870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2870)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7076,8 +7076,8 @@ Source: [decQuad.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the result of quantizing dfl to match dfr |
-| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
-| `arg3` | `@const_decQuad` | is the second decFloat (rhs), which sets the exponent |
+| `arg2` | `const: @decQuad` | is the first decFloat (lhs) |
+| `arg3` | `const: @decQuad` | is the second decFloat (rhs), which sets the exponent |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -7088,7 +7088,7 @@ extern decQuad * decQuadQuantize ( decQuad * , const decQuad * , const decQuad *
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadQuantize`](../number.lm2#L5585):**
+**Call shape [`decQuadQuantize`](../number.lm2#L5672):**
 
 ```lm2
 number\decimal\decnumber\decQuadQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7096,7 +7096,7 @@ number\decimal\decnumber\decQuadQuantize(input_arg1 input_arg2 input_arg3 input_
 
 **C implementation:** [decBasic.c:2899 (decFloatQuantize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2899)
 
-Source: [decQuad.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L124) · [decBasic.c:2890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2890) · [decQuad.c:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L82) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2891) · [decBasic.c:2892](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2892) · [decBasic.c:2893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2893)
+Source: [decQuad.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-124) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:2890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2890) · [decQuad.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-82) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:2891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2891) · [decBasic.c:2892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2892) · [decBasic.c:2893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2893)
 
 **Further reading:** [DevDocs: Numeric conversions (related C reference)](https://devdocs.io/c/language/conversion) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7108,7 +7108,7 @@ Source: [decQuad.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | is any decFloat of this format |
+| `arg1` | `const: @decQuad` | is any decFloat of this format |
 
 **LMX result type:** `uint32_t`.
 
@@ -7118,7 +7118,7 @@ extern uint32_t decQuadRadix ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadRadix`](../number.lm2#L6285):**
+**Call shape [`decQuadRadix`](../number.lm2#L6389):**
 
 ```lm2
 number\decimal\decnumber\decQuadRadix(input_arg1)
@@ -7126,7 +7126,7 @@ number\decimal\decnumber\decQuadRadix(input_arg1)
 
 **C implementation:** [decCommon.c:1142 (decFloatRadix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1142)
 
-Source: [decQuad.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L167) · [decCommon.c:1140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1140) · [decQuad.c:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L125) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-167) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308) · [decCommon.c:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1140) · [decQuad.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-125) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6308)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7139,7 +7139,7 @@ Source: [decQuad.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the reduced decFloat |
-| `arg2` | `@const_decQuad` | is the source decFloat |
+| `arg2` | `const: @decQuad` | is the source decFloat |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -7150,7 +7150,7 @@ extern decQuad * decQuadReduce ( decQuad * , const decQuad * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadReduce`](../number.lm2#L5705):**
+**Call shape [`decQuadReduce`](../number.lm2#L5795):**
 
 ```lm2
 number\decimal\decnumber\decQuadReduce(input_arg1 input_arg2 input_arg3)
@@ -7158,7 +7158,7 @@ number\decimal\decnumber\decQuadReduce(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:3189 (decFloatReduce)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3189)
 
-Source: [decQuad.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L125) · [decBasic.c:3179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3179) · [decQuad.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L83) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3180) · [decBasic.c:3181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3181)
+Source: [decQuad.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-125) · [LMX adapter: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5736) · [decBasic.c:3179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3179) · [decQuad.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-83) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5736) · [decBasic.c:3180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3180) · [decBasic.c:3181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3181)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7171,8 +7171,8 @@ Source: [decQuad.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the remainder of dividing dfl by dfr: |
-| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
-| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg2` | `const: @decQuad` | is the first decFloat (lhs) |
+| `arg3` | `const: @decQuad` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -7183,7 +7183,7 @@ extern decQuad * decQuadRemainder ( decQuad * , const decQuad * , const decQuad 
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadRemainder`](../number.lm2#L5593):**
+**Call shape [`decQuadRemainder`](../number.lm2#L5680):**
 
 ```lm2
 number\decimal\decnumber\decQuadRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7191,7 +7191,7 @@ number\decimal\decnumber\decQuadRemainder(input_arg1 input_arg2 input_arg3 input
 
 **C implementation:** [decBasic.c:3226 (decFloatRemainder)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3226)
 
-Source: [decQuad.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L126) · [decBasic.c:3219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3219) · [decQuad.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L84) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3220) · [decBasic.c:3221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3221) · [decBasic.c:3222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3222)
+Source: [decQuad.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-126) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:3219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3219) · [decQuad.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-84) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:3220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3220) · [decBasic.c:3221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3221) · [decBasic.c:3222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3222)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal](https://en.wikipedia.org/wiki/Decimal) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7204,8 +7204,8 @@ Source: [decQuad.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the remainder of dividing dfl by dfr: |
-| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
-| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg2` | `const: @decQuad` | is the first decFloat (lhs) |
+| `arg3` | `const: @decQuad` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -7216,7 +7216,7 @@ extern decQuad * decQuadRemainderNear ( decQuad * , const decQuad * , const decQ
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadRemainderNear`](../number.lm2#L5601):**
+**Call shape [`decQuadRemainderNear`](../number.lm2#L5688):**
 
 ```lm2
 number\decimal\decnumber\decQuadRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7224,7 +7224,7 @@ number\decimal\decnumber\decQuadRemainderNear(input_arg1 input_arg2 input_arg3 i
 
 **C implementation:** [decBasic.c:3243 (decFloatRemainderNear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3243)
 
-Source: [decQuad.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L127) · [decBasic.c:3235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3235) · [decQuad.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L85) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3236) · [decBasic.c:3237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3237) · [decBasic.c:3238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3238)
+Source: [decQuad.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-127) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:3235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3235) · [decQuad.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-85) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:3236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3236) · [decBasic.c:3237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3237) · [decBasic.c:3238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3238)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7237,8 +7237,8 @@ Source: [decQuad.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | Destination receiving the decimal value with its coefficient rotated. † |
-| `arg2` | `@const_decQuad` | Decimal value whose coefficient digits are rotated; its sign and exponent are preserved. † |
-| `arg3` | `@const_decQuad` | Integer decimal digit count: positive rotates left and negative rotates right. † |
+| `arg2` | `const: @decQuad` | Decimal value whose coefficient digits are rotated; its sign and exponent are preserved. † |
+| `arg3` | `const: @decQuad` | Integer decimal digit count: positive rotates left and negative rotates right. † |
 | `arg4` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 
 **LMX result type:** `@decQuad`.
@@ -7249,7 +7249,7 @@ extern decQuad * decQuadRotate ( decQuad * , const decQuad * , const decQuad * ,
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadRotate`](../number.lm2#L5609):**
+**Call shape [`decQuadRotate`](../number.lm2#L5698):**
 
 ```lm2
 number\decimal\decnumber\decQuadRotate(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7257,7 +7257,7 @@ number\decimal\decnumber\decQuadRotate(input_arg1 input_arg2 input_arg3 input_ar
 
 **C implementation:** [decBasic.c:3268 (decFloatRotate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3268)
 
-Source: [decQuad.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L128) · [decBasic.c:3268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3268) · [decQuad.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L86) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-128) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:3268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3268) · [decQuad.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-86) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7269,8 +7269,8 @@ Source: [decQuad.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | is the first decFloat (lhs) |
-| `arg2` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg1` | `const: @decQuad` | is the first decFloat (lhs) |
+| `arg2` | `const: @decQuad` | is the second decFloat (rhs) |
 
 **LMX result type:** `uint32_t`.
 
@@ -7280,7 +7280,7 @@ extern uint32_t decQuadSameQuantum ( const decQuad * , const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadSameQuantum`](../number.lm2#L6173):**
+**Call shape [`decQuadSameQuantum`](../number.lm2#L6276):**
 
 ```lm2
 number\decimal\decnumber\decQuadSameQuantum(input_arg1 input_arg2)
@@ -7288,7 +7288,7 @@ number\decimal\decnumber\decQuadSameQuantum(input_arg1 input_arg2)
 
 **C implementation:** [decBasic.c:3328 (decFloatSameQuantum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3328)
 
-Source: [decQuad.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L168) · [decBasic.c:3322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3322) · [decQuad.c:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L126) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3323)
+Source: [decQuad.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-168) · [LMX adapter: number.lm2:6269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6269) · [decBasic.c:3322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3322) · [decQuad.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-126) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6269) · [decBasic.c:3323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3323)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7301,8 +7301,8 @@ Source: [decQuad.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | Destination decimal object receiving dfl times ten to the power dfr. † |
-| `arg2` | `@const_decQuad` | Decimal value multiplied by a power of ten. † |
-| `arg3` | `@const_decQuad` | Integer decimal exponent of the power of ten multiplying dfl. † |
+| `arg2` | `const: @decQuad` | Decimal value multiplied by a power of ten. † |
+| `arg3` | `const: @decQuad` | Integer decimal exponent of the power of ten multiplying dfl. † |
 | `arg4` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 
 **LMX result type:** `@decQuad`.
@@ -7313,7 +7313,7 @@ extern decQuad * decQuadScaleB ( decQuad * , const decQuad * , const decQuad * ,
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadScaleB`](../number.lm2#L5617):**
+**Call shape [`decQuadScaleB`](../number.lm2#L5707):**
 
 ```lm2
 number\decimal\decnumber\decQuadScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7321,7 +7321,7 @@ number\decimal\decnumber\decQuadScaleB(input_arg1 input_arg2 input_arg3 input_ar
 
 **C implementation:** [decBasic.c:3353 (decFloatScaleB)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3353)
 
-Source: [decQuad.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L129) · [decBasic.c:3353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3353) · [decQuad.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L87) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-129) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:3353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3353) · [decQuad.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-87) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7334,7 +7334,7 @@ Source: [decQuad.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | is the target decFloat (and source of exponent/special value) |
-| `arg2` | `const_uint8_t_ptr` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. |
+| `arg2` | `const: @uint8_t` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. |
 | `arg3` | `int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
 
 **LMX result type:** `@decQuad`.
@@ -7345,7 +7345,7 @@ extern decQuad * decQuadSetCoefficient ( decQuad * , const uint8_t * , int32_t )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadSetCoefficient`](../number.lm2#L5327):**
+**Call shape [`decQuadSetCoefficient`](../number.lm2#L5413):**
 
 ```lm2
 number\decimal\decnumber\decQuadSetCoefficient(input_arg1 input_arg2 input_arg3)
@@ -7353,7 +7353,7 @@ number\decimal\decnumber\decQuadSetCoefficient(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decCommon.c:1095 (decFloatSetCoefficient)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1095)
 
-Source: [decQuad.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L91) · [decCommon.c:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1086) · [decQuad.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L48) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1087) · [decCommon.c:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1090)
+Source: [decQuad.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-91) · [LMX adapter: number.lm2:5403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5403) · [decCommon.c:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1086) · [decQuad.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-48) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5403) · [decCommon.c:1087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1087) · [decCommon.c:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1090)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7377,7 +7377,7 @@ extern decQuad * decQuadSetExponent ( decQuad * , decContext * , int32_t )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadSetExponent`](../number.lm2#L5742):**
+**Call shape [`decQuadSetExponent`](../number.lm2#L5835):**
 
 ```lm2
 number\decimal\decnumber\decQuadSetExponent(input_arg1 input_arg2 input_arg3)
@@ -7385,7 +7385,7 @@ number\decimal\decnumber\decQuadSetExponent(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decCommon.c:1123 (decFloatSetExponent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1123)
 
-Source: [decQuad.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L92) · [decCommon.c:1115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1115) · [decQuad.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L49) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1116) · [decCommon.c:1117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1117)
+Source: [decQuad.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-92) · [LMX adapter: number.lm2:5826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5826) · [decCommon.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1115) · [decQuad.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-49) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5826) · [decCommon.c:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1116) · [decCommon.c:1117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1117)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7398,8 +7398,8 @@ Source: [decQuad.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the result of shifting dfl |
-| `arg2` | `@const_decQuad` | is the source decFloat to shift |
-| `arg3` | `@const_decQuad` | is the count of digits to shift, an integer (with q=0) |
+| `arg2` | `const: @decQuad` | is the source decFloat to shift |
+| `arg3` | `const: @decQuad` | is the count of digits to shift, an integer (with q=0) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -7410,7 +7410,7 @@ extern decQuad * decQuadShift ( decQuad * , const decQuad * , const decQuad * , 
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadShift`](../number.lm2#L5625):**
+**Call shape [`decQuadShift`](../number.lm2#L5715):**
 
 ```lm2
 number\decimal\decnumber\decQuadShift(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7418,7 +7418,7 @@ number\decimal\decnumber\decQuadShift(input_arg1 input_arg2 input_arg3 input_arg
 
 **C implementation:** [decBasic.c:3398 (decFloatShift)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3398)
 
-Source: [decQuad.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L130) · [decBasic.c:3383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3383) · [decQuad.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L88) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3384) · [decBasic.c:3385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3385) · [decBasic.c:3386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3386)
+Source: [decQuad.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-130) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:3383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3383) · [decQuad.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-88) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:3384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3384) · [decBasic.c:3385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3385) · [decBasic.c:3386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3386)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7430,8 +7430,8 @@ Source: [decQuad.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | is the decFloat to show |
-| `arg2` | `const_char_ptr` | is a tag string displayed with the number |
+| `arg1` | `const: @decQuad` | is the decFloat to show |
+| `arg2` | `const: @char` | is a tag string displayed with the number |
 
 ```c
 extern void decQuadShow ( const decQuad * , const char * )
@@ -7439,7 +7439,7 @@ extern void decQuadShow ( const decQuad * , const char * )
 
 **Native result:** `void`.
 
-**Call shape [`decQuadShow`](../number.lm2#L3985):**
+**Call shape [`decQuadShow`](../number.lm2#L4041):**
 
 ```lm2
 number\decimal\decnumber\decQuadShow(input_arg1 input_arg2)
@@ -7447,7 +7447,7 @@ number\decimal\decnumber\decQuadShow(input_arg1 input_arg2)
 
 **C implementation:** [decCommon.c:1156 (decFloatShow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1156)
 
-Source: [decQuad.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L93) · [decCommon.c:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1151) · [decQuad.c:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L50) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1152)
+Source: [decQuad.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-93) · [LMX adapter: number.lm2:4035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4035) · [decCommon.c:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1151) · [decQuad.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-50) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4035) · [decCommon.c:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1152)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7460,8 +7460,8 @@ Source: [decQuad.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the result of subtracting dfr from dfl: |
-| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
-| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg2` | `const: @decQuad` | is the first decFloat (lhs) |
+| `arg3` | `const: @decQuad` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -7472,7 +7472,7 @@ extern decQuad * decQuadSubtract ( decQuad * , const decQuad * , const decQuad *
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadSubtract`](../number.lm2#L5633):**
+**Call shape [`decQuadSubtract`](../number.lm2#L5723):**
 
 ```lm2
 number\decimal\decnumber\decQuadSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7480,7 +7480,7 @@ number\decimal\decnumber\decQuadSubtract(input_arg1 input_arg2 input_arg3 input_
 
 **C implementation:** [decBasic.c:3457 (decFloatSubtract)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3457)
 
-Source: [decQuad.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L131) · [decBasic.c:3450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3450) · [decQuad.c:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L89) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3451) · [decBasic.c:3452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3452) · [decBasic.c:3453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3453)
+Source: [decQuad.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-131) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:3450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3450) · [decQuad.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-89) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:3451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3451) · [decBasic.c:3452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3452) · [decBasic.c:3453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3453)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal](https://en.wikipedia.org/wiki/Decimal) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7492,7 +7492,7 @@ Source: [decQuad.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | is the source decFloat |
+| `arg1` | `const: @decQuad` | is the source decFloat |
 | `arg2` | `@int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
 | `arg3` | `@uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
 
@@ -7504,7 +7504,7 @@ extern int32_t decQuadToBCD ( const decQuad * , int32_t * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decQuadToBCD`](../number.lm2#L4060):**
+**Call shape [`decQuadToBCD`](../number.lm2#L4124):**
 
 ```lm2
 number\decimal\decnumber\decQuadToBCD(input_arg1 input_arg2 input_arg3)
@@ -7512,7 +7512,7 @@ number\decimal\decnumber\decQuadToBCD(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decCommon.c:1191 (decFloatToBCD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1191)
 
-Source: [decQuad.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L94) · [decCommon.c:1180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1180) · [decQuad.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L51) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1181) · [decCommon.c:1183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1183)
+Source: [decQuad.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-94) · [LMX adapter: number.lm2:4113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4113) · [decCommon.c:1180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1180) · [decQuad.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-51) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4113) · [decCommon.c:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1181) · [decCommon.c:1183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1183)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7524,7 +7524,7 @@ Source: [decQuad.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | is the decFloat format number to convert |
+| `arg1` | `const: @decQuad` | is the decFloat format number to convert |
 | `arg2` | `@char` | is the string where the result will be laid out |
 
 **LMX result type:** `@char`.
@@ -7535,7 +7535,7 @@ extern char * decQuadToEngString ( const decQuad * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decQuadToEngString`](../number.lm2#L3997):**
+**Call shape [`decQuadToEngString`](../number.lm2#L4053):**
 
 ```lm2
 number\decimal\decnumber\decQuadToEngString(input_arg1 input_arg2)
@@ -7543,7 +7543,7 @@ number\decimal\decnumber\decQuadToEngString(input_arg1 input_arg2)
 
 **C implementation:** [decCommon.c:1221 (decFloatToEngString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1221)
 
-Source: [decQuad.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L95) · [decCommon.c:1212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1212) · [decQuad.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L52) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1213)
+Source: [decQuad.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-95) · [LMX adapter: number.lm2:4046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4046) · [decCommon.c:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1212) · [decQuad.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-52) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4046) · [decCommon.c:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1213)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7555,7 +7555,7 @@ Source: [decQuad.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Decimal operand converted to the returned 32-bit integer. † |
+| `arg1` | `const: @decQuad` | Decimal operand converted to the returned 32-bit integer. † |
 | `arg2` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 | `arg3` | `enum_rounding` | Rounding mode used for this conversion, supplied explicitly rather than taken from the context. † |
 
@@ -7567,7 +7567,7 @@ extern int32_t decQuadToInt32 ( const decQuad * , decContext * , enum rounding )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decQuadToInt32`](../number.lm2#L4017):**
+**Call shape [`decQuadToInt32`](../number.lm2#L4075):**
 
 ```lm2
 number\decimal\decnumber\decQuadToInt32(input_arg1 input_arg2 input_arg3)
@@ -7575,7 +7575,7 @@ number\decimal\decnumber\decQuadToInt32(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:3488 (decFloatToInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3488)
 
-Source: [decQuad.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L96) · [decBasic.c:3488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3488) · [decQuad.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L53) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-96) · [LMX adapter: number.lm2:4064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4064) · [decBasic.c:3488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3488) · [decQuad.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-53) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4064)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7587,7 +7587,7 @@ Source: [decQuad.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Decimal operand converted to the returned 32-bit integer. † |
+| `arg1` | `const: @decQuad` | Decimal operand converted to the returned 32-bit integer. † |
 | `arg2` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 | `arg3` | `enum_rounding` | Rounding mode used for this conversion, supplied explicitly rather than taken from the context. † |
 
@@ -7599,7 +7599,7 @@ extern int32_t decQuadToInt32Exact ( const decQuad * , decContext * , enum round
 
 **Native result:** `int32_t`.
 
-**Call shape [`decQuadToInt32Exact`](../number.lm2#L4024):**
+**Call shape [`decQuadToInt32Exact`](../number.lm2#L4084):**
 
 ```lm2
 number\decimal\decnumber\decQuadToInt32Exact(input_arg1 input_arg2 input_arg3)
@@ -7607,7 +7607,7 @@ number\decimal\decnumber\decQuadToInt32Exact(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:3492 (decFloatToInt32Exact)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3492)
 
-Source: [decQuad.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L97) · [decBasic.c:3492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3492) · [decQuad.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L54) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-97) · [LMX adapter: number.lm2:4064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4064) · [decBasic.c:3492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3492) · [decQuad.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-54) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4064)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7620,7 +7620,7 @@ Source: [decQuad.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | Destination decimal object for the integral rounded value. † |
-| `arg2` | `@const_decQuad` | Decimal value to round to an integral decimal value. † |
+| `arg2` | `const: @decQuad` | Decimal value to round to an integral decimal value. † |
 | `arg3` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 
 **LMX result type:** `@decQuad`.
@@ -7631,7 +7631,7 @@ extern decQuad * decQuadToIntegralExact ( decQuad * , const decQuad * , decConte
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadToIntegralExact`](../number.lm2#L5712):**
+**Call shape [`decQuadToIntegralExact`](../number.lm2#L5803):**
 
 ```lm2
 number\decimal\decnumber\decQuadToIntegralExact(input_arg1 input_arg2 input_arg3)
@@ -7639,7 +7639,7 @@ number\decimal\decnumber\decQuadToIntegralExact(input_arg1 input_arg2 input_arg3
 
 **C implementation:** [decBasic.c:3512 (decFloatToIntegralExact)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3512)
 
-Source: [decQuad.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L133) · [decBasic.c:3512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3512) · [decQuad.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L91) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-133) · [LMX adapter: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5736) · [decBasic.c:3512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3512) · [decQuad.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-91) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5736)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7652,7 +7652,7 @@ Source: [decQuad.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | Destination decimal object for the integral rounded value. † |
-| `arg2` | `@const_decQuad` | Decimal value to round to an integral decimal value. † |
+| `arg2` | `const: @decQuad` | Decimal value to round to an integral decimal value. † |
 | `arg3` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 | `arg4` | `enum_rounding` | Rounding mode used for this conversion, supplied explicitly rather than taken from the context. † |
 
@@ -7664,7 +7664,7 @@ extern decQuad * decQuadToIntegralValue ( decQuad * , const decQuad * , decConte
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadToIntegralValue`](../number.lm2#L5728):**
+**Call shape [`decQuadToIntegralValue`](../number.lm2#L5821):**
 
 ```lm2
 number\decimal\decnumber\decQuadToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7672,7 +7672,7 @@ number\decimal\decnumber\decQuadToIntegralValue(input_arg1 input_arg2 input_arg3
 
 **C implementation:** [decBasic.c:3508 (decFloatToIntegralValue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3508)
 
-Source: [decQuad.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L132) · [decBasic.c:3508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3508) · [decQuad.c:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L90) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-132) · [LMX adapter: number.lm2:5808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5808) · [decBasic.c:3508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3508) · [decQuad.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-90) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5808)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7684,7 +7684,7 @@ Source: [decQuad.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | is the source decFloat |
+| `arg1` | `const: @decQuad` | is the source decFloat |
 | `arg2` | `@int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
 | `arg3` | `@uint8_t` | is where DECPMAX nibbles will be written with the sign as final nibble (0x0c for +, 0x0d for -); a NaN has a first nibble of zero, and an infinity is all zeros. decDouble and decQuad have a additional leading zero nibble, leading to result lengths of 4, 9, and 18 bytes. |
 
@@ -7696,7 +7696,7 @@ extern int32_t decQuadToPacked ( const decQuad * , int32_t * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decQuadToPacked`](../number.lm2#L4070):**
+**Call shape [`decQuadToPacked`](../number.lm2#L4134):**
 
 ```lm2
 number\decimal\decnumber\decQuadToPacked(input_arg1 input_arg2 input_arg3)
@@ -7704,7 +7704,7 @@ number\decimal\decnumber\decQuadToPacked(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decCommon.c:1456 (decFloatToPacked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1456)
 
-Source: [decQuad.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L98) · [decCommon.c:1443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1443) · [decQuad.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L55) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1444) · [decCommon.c:1446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1446)
+Source: [decQuad.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-98) · [LMX adapter: number.lm2:4113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4113) · [decCommon.c:1443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1443) · [decQuad.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-55) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4113) · [decCommon.c:1444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1444) · [decCommon.c:1446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1446)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7716,7 +7716,7 @@ Source: [decQuad.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | is the decFloat format number to convert |
+| `arg1` | `const: @decQuad` | is the decFloat format number to convert |
 | `arg2` | `@char` | is the string where the result will be laid out |
 
 **LMX result type:** `@char`.
@@ -7727,7 +7727,7 @@ extern char * decQuadToString ( const decQuad * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decQuadToString`](../number.lm2#L4003):**
+**Call shape [`decQuadToString`](../number.lm2#L4059):**
 
 ```lm2
 number\decimal\decnumber\decQuadToString(input_arg1 input_arg2)
@@ -7735,7 +7735,7 @@ number\decimal\decnumber\decQuadToString(input_arg1 input_arg2)
 
 **C implementation:** [decCommon.c:1500 (decFloatToString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1500)
 
-Source: [decQuad.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L99) · [decCommon.c:1491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1491) · [decQuad.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L56) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1492)
+Source: [decQuad.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-99) · [LMX adapter: number.lm2:4046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4046) · [decCommon.c:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1491) · [decQuad.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-56) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4046) · [decCommon.c:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1492)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7747,7 +7747,7 @@ Source: [decQuad.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Decimal operand converted to the returned 32-bit integer. † |
+| `arg1` | `const: @decQuad` | Decimal operand converted to the returned 32-bit integer. † |
 | `arg2` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 | `arg3` | `enum_rounding` | Rounding mode used for this conversion, supplied explicitly rather than taken from the context. † |
 
@@ -7759,7 +7759,7 @@ extern uint32_t decQuadToUInt32 ( const decQuad * , decContext * , enum rounding
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadToUInt32`](../number.lm2#L4037):**
+**Call shape [`decQuadToUInt32`](../number.lm2#L4099):**
 
 ```lm2
 number\decimal\decnumber\decQuadToUInt32(input_arg1 input_arg2 input_arg3)
@@ -7767,7 +7767,7 @@ number\decimal\decnumber\decQuadToUInt32(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:3480 (decFloatToUInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3480)
 
-Source: [decQuad.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L100) · [decBasic.c:3480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3480) · [decQuad.c:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L57) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-100) · [LMX adapter: number.lm2:4088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4088) · [decBasic.c:3480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3480) · [decQuad.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-57) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4088)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7779,7 +7779,7 @@ Source: [decQuad.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decQuad` | Decimal operand converted to the returned 32-bit integer. † |
+| `arg1` | `const: @decQuad` | Decimal operand converted to the returned 32-bit integer. † |
 | `arg2` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 | `arg3` | `enum_rounding` | Rounding mode used for this conversion, supplied explicitly rather than taken from the context. † |
 
@@ -7791,7 +7791,7 @@ extern uint32_t decQuadToUInt32Exact ( const decQuad * , decContext * , enum rou
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decQuadToUInt32Exact`](../number.lm2#L4044):**
+**Call shape [`decQuadToUInt32Exact`](../number.lm2#L4108):**
 
 ```lm2
 number\decimal\decnumber\decQuadToUInt32Exact(input_arg1 input_arg2 input_arg3)
@@ -7799,7 +7799,7 @@ number\decimal\decnumber\decQuadToUInt32Exact(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decBasic.c:3484 (decFloatToUInt32Exact)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3484)
 
-Source: [decQuad.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L101) · [decBasic.c:3484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3484) · [decQuad.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L58) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-101) · [LMX adapter: number.lm2:4088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4088) · [decBasic.c:3484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3484) · [decQuad.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-58) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4088)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7811,7 +7811,7 @@ Source: [decQuad.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 No arguments.
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 extern const char * decQuadVersion ( void )
@@ -7819,7 +7819,7 @@ extern const char * decQuadVersion ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`decQuadVersion`](../number.lm2#L6022):**
+**Call shape [`decQuadVersion`](../number.lm2#L6124):**
 
 ```lm2
 number\decimal\decnumber\decQuadVersion()
@@ -7831,7 +7831,7 @@ number\decimal\decnumber\decQuadVersion()
 Save the address returned by `decQuadVersion` and check it before accessing the data.
 
 ```lm2
-const_char_ptr: address number\decimal\decnumber\decQuadVersion()
+const: @char: address number\decimal\decnumber\decQuadVersion()
 int: hasAddress address != 0
 ```
 
@@ -7839,7 +7839,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [decCommon.c:1748 (decFloatVersion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1748)
 
-Source: [decQuad.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L169)
+Source: [decQuad.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-169) · [LMX adapter: number.lm2:6109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6109)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7852,8 +7852,8 @@ Source: [decQuad.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decQuad` | gets the result of XORing dfl and dfr |
-| `arg2` | `@const_decQuad` | is the first decFloat (lhs) |
-| `arg3` | `@const_decQuad` | is the second decFloat (rhs) |
+| `arg2` | `const: @decQuad` | is the first decFloat (lhs) |
+| `arg3` | `const: @decQuad` | is the second decFloat (rhs) |
 | `arg4` | `@decContext` | is the context |
 
 **LMX result type:** `@decQuad`.
@@ -7864,7 +7864,7 @@ extern decQuad * decQuadXor ( decQuad * , const decQuad * , const decQuad * , de
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadXor`](../number.lm2#L5641):**
+**Call shape [`decQuadXor`](../number.lm2#L5731):**
 
 ```lm2
 number\decimal\decnumber\decQuadXor(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7872,7 +7872,7 @@ number\decimal\decnumber\decQuadXor(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **C implementation:** [decBasic.c:3528 (decFloatXor)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3528)
 
-Source: [decQuad.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L134) · [decBasic.c:3519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3519) · [decQuad.c:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L92) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3520) · [decBasic.c:3521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3521) · [decBasic.c:3522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3522)
+Source: [decQuad.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-134) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:3519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3519) · [decQuad.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-92) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5555) · [decBasic.c:3520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3520) · [decBasic.c:3521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3521) · [decBasic.c:3522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3522)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7894,7 +7894,7 @@ extern decQuad * decQuadZero ( decQuad * )
 
 **Native result:** `decQuad *`.
 
-**Call shape [`decQuadZero`](../number.lm2#L6402):**
+**Call shape [`decQuadZero`](../number.lm2#L6506):**
 
 ```lm2
 number\decimal\decnumber\decQuadZero(input_arg1)
@@ -7914,7 +7914,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [decCommon.c:1760 (decFloatZero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1760)
 
-Source: [decQuad.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L102) · [decCommon.c:1755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1755) · [decQuad.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L60) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decQuad.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.h&lang=en#line-102) · [LMX adapter: number.lm2:6501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6501) · [decCommon.c:1755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1755) · [decQuad.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecQuad.c&lang=en#line-60) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6501)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7928,8 +7928,8 @@ Private generic (utility) routine
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_bcdnum` | is the bcdnum to display |
-| `arg2` | `const_char_ptr` | is a string to label the display |
+| `arg1` | `const: @bcdnum` | is the bcdnum to display |
+| `arg2` | `const: @char` | is a string to label the display |
 
 ```c
 extern void decShowNum ( const bcdnum * , const char * )
@@ -7937,7 +7937,7 @@ extern void decShowNum ( const bcdnum * , const char * )
 
 **Native result:** `void`.
 
-**Call shape [`decShowNum`](../number.lm2#L3775):**
+**Call shape [`decShowNum`](../number.lm2#L3821):**
 
 ```lm2
 number\decimal\decnumber\decShowNum(input_arg1 input_arg2)
@@ -7945,7 +7945,7 @@ number\decimal\decnumber\decShowNum(input_arg1 input_arg2)
 
 **C implementation:** [decCommon.c:1784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1784)
 
-Source: [decNumberLocal.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L352) · [decNumberLocal.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L354) · [decCommon.c:1781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1781) · [decCommon.c:1782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1782)
+Source: [decNumberLocal.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-352) · [LMX adapter: number.lm2:3814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3814) · [decNumberLocal.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-354) · [LMX adapter: number.lm2:3814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3814) · [decCommon.c:1781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1781) · [decCommon.c:1782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1782)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7961,7 +7961,7 @@ Utilities (binary argument(s) or result, extractors, etc.)
 |---|---|---|
 | `arg1` | `@decSingle` | is the target decFloat |
 | `arg2` | `int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
-| `arg3` | `const_uint8_t_ptr` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. All bytes must be in 0-9; results are undefined otherwise. |
+| `arg3` | `const: @uint8_t` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. All bytes must be in 0-9; results are undefined otherwise. |
 | `arg4` | `int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
 
 **LMX result type:** `@decSingle`.
@@ -7972,7 +7972,7 @@ extern decSingle * decSingleFromBCD ( decSingle * , int32_t , const uint8_t * , 
 
 **Native result:** `decSingle *`.
 
-**Call shape [`decSingleFromBCD`](../number.lm2#L5832):**
+**Call shape [`decSingleFromBCD`](../number.lm2#L5925):**
 
 ```lm2
 number\decimal\decnumber\decSingleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -7980,7 +7980,7 @@ number\decimal\decnumber\decSingleFromBCD(input_arg1 input_arg2 input_arg3 input
 
 **C implementation:** [decCommon.c:577 (decFloatFromBCD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-577)
 
-Source: [decSingle.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L56) · [decSingle.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L57) · [decCommon.c:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L565) · [decSingle.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L45) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L566) · [decCommon.c:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L568) · [decCommon.c:572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L572)
+Source: [decSingle.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-56) · [LMX adapter: number.lm2:5910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5910) · [decSingle.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-57) · [LMX adapter: number.lm2:5910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5910) · [decCommon.c:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-565) · [decSingle.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=en#line-45) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5910) · [decCommon.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-566) · [decCommon.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-568) · [decCommon.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-572)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -7994,7 +7994,7 @@ Source: [decSingle.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `arg1` | `@decSingle` | is the target decFloat |
 | `arg2` | `int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
-| `arg3` | `const_uint8_t_ptr` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) is ignored if df is a NaN and all except sign are ignored if df is infinite. For DOUBLE and QUAD the first (pad) nibble is also ignored in all cases. All coefficient nibbles must be in 0-9 and sign in A-F; results are undefined otherwise. |
+| `arg3` | `const: @uint8_t` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) is ignored if df is a NaN and all except sign are ignored if df is infinite. For DOUBLE and QUAD the first (pad) nibble is also ignored in all cases. All coefficient nibbles must be in 0-9 and sign in A-F; results are undefined otherwise. |
 
 **LMX result type:** `@decSingle`.
 
@@ -8004,7 +8004,7 @@ extern decSingle * decSingleFromPacked ( decSingle * , int32_t , const uint8_t *
 
 **Native result:** `decSingle *`.
 
-**Call shape [`decSingleFromPacked`](../number.lm2#L5802):**
+**Call shape [`decSingleFromPacked`](../number.lm2#L5895):**
 
 ```lm2
 number\decimal\decnumber\decSingleFromPacked(input_arg1 input_arg2 input_arg3)
@@ -8012,7 +8012,7 @@ number\decimal\decnumber\decSingleFromPacked(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decCommon.c:664 (decFloatFromPacked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-664)
 
-Source: [decSingle.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L58) · [decCommon.c:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L651) · [decSingle.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L48) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L652) · [decCommon.c:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L654)
+Source: [decSingle.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-58) · [LMX adapter: number.lm2:5882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5882) · [decCommon.c:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-651) · [decSingle.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=en#line-48) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5882) · [decCommon.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-652) · [decCommon.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-654)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8026,7 +8026,7 @@ Source: [decSingle.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `arg1` | `@decSingle` | is the target decFloat |
 | `arg2` | `int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
-| `arg3` | `const_uint8_t_ptr` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) must be 0 if df is a NaN and all digits must be 0 if df is infinite. For DOUBLE and QUAD the first (pad) nibble must be 0. All coefficient nibbles must be in 0-9 and sign in A-F. |
+| `arg3` | `const: @uint8_t` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) must be 0 if df is a NaN and all digits must be 0 if df is infinite. For DOUBLE and QUAD the first (pad) nibble must be 0. All coefficient nibbles must be in 0-9 and sign in A-F. |
 
 **LMX result type:** `@decSingle`.
 
@@ -8036,7 +8036,7 @@ extern decSingle * decSingleFromPackedChecked ( decSingle * , int32_t , const ui
 
 **Native result:** `decSingle *`.
 
-**Call shape [`decSingleFromPackedChecked`](../number.lm2#L5812):**
+**Call shape [`decSingleFromPackedChecked`](../number.lm2#L5905):**
 
 ```lm2
 number\decimal\decnumber\decSingleFromPackedChecked(input_arg1 input_arg2 input_arg3)
@@ -8044,7 +8044,7 @@ number\decimal\decnumber\decSingleFromPackedChecked(input_arg1 input_arg2 input_
 
 **C implementation:** [decCommon.c:708 (decFloatFromPackedChecked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-708)
 
-Source: [decSingle.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L59) · [decCommon.c:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L693) · [decSingle.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L49) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L694) · [decCommon.c:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L696)
+Source: [decSingle.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-59) · [LMX adapter: number.lm2:5882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5882) · [decCommon.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-693) · [decSingle.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=en#line-49) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5882) · [decCommon.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-694) · [decCommon.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-696)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8057,7 +8057,7 @@ Source: [decSingle.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decSingle` | is the decFloat format number which gets the result of the conversion |
-| `arg2` | `const_char_ptr` | is the character string which should contain a valid number (which may be a special value), \0-terminated If there are too many significant digits in the coefficient it will be rounded. |
+| `arg2` | `const: @char` | is the character string which should contain a valid number (which may be a special value), \0-terminated If there are too many significant digits in the coefficient it will be rounded. |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decSingle`.
@@ -8068,7 +8068,7 @@ extern decSingle * decSingleFromString ( decSingle * , const char * , decContext
 
 **Native result:** `decSingle *`.
 
-**Call shape [`decSingleFromString`](../number.lm2#L5769):**
+**Call shape [`decSingleFromString`](../number.lm2#L5862):**
 
 ```lm2
 number\decimal\decnumber\decSingleFromString(input_arg1 input_arg2 input_arg3)
@@ -8076,7 +8076,7 @@ number\decimal\decnumber\decSingleFromString(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decCommon.c:776 (decFloatFromString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-776)
 
-Source: [decSingle.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L60) · [decCommon.c:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L757) · [decSingle.c:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L50) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L759) · [decCommon.c:763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L763)
+Source: [decSingle.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-60) · [LMX adapter: number.lm2:5852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5852) · [decCommon.c:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-757) · [decSingle.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=en#line-50) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5852) · [decCommon.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-759) · [decCommon.c:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-763)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8089,7 +8089,7 @@ Source: [decSingle.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decSingle` | is the decFloat format number which gets the result of the conversion |
-| `arg2` | `@const_decDouble` | is the decFloatWider format number which will be narrowed |
+| `arg2` | `const: @decDouble` | is the decFloatWider format number which will be narrowed |
 | `arg3` | `@decContext` | is the context |
 
 **LMX result type:** `@decSingle`.
@@ -8100,7 +8100,7 @@ extern decSingle * decSingleFromWider ( decSingle * , const decDouble * , decCon
 
 **Native result:** `decSingle *`.
 
-**Call shape [`decSingleFromWider`](../number.lm2#L5846):**
+**Call shape [`decSingleFromWider`](../number.lm2#L5939):**
 
 ```lm2
 number\decimal\decnumber\decSingleFromWider(input_arg1 input_arg2 input_arg3)
@@ -8108,7 +8108,7 @@ number\decimal\decnumber\decSingleFromWider(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decCommon.c:1018 (decFloatFromWider)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1018)
 
-Source: [decSingle.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L61) · [decCommon.c:1007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1007) · [decSingle.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L51) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1009) · [decCommon.c:1010](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1010)
+Source: [decSingle.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-61) · [LMX adapter: number.lm2:5930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5930) · [decCommon.c:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1007) · [decSingle.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=en#line-51) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5930) · [decCommon.c:1009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1009) · [decCommon.c:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1010)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8120,7 +8120,7 @@ Source: [decSingle.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decSingle` | is the decFloat from which to extract the coefficient |
+| `arg1` | `const: @decSingle` | is the decFloat from which to extract the coefficient |
 | `arg2` | `@uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
 
 **LMX result type:** `int32_t`.
@@ -8131,7 +8131,7 @@ extern int32_t decSingleGetCoefficient ( const decSingle * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decSingleGetCoefficient`](../number.lm2#L4163):**
+**Call shape [`decSingleGetCoefficient`](../number.lm2#L4227):**
 
 ```lm2
 number\decimal\decnumber\decSingleGetCoefficient(input_arg1 input_arg2)
@@ -8139,7 +8139,7 @@ number\decimal\decnumber\decSingleGetCoefficient(input_arg1 input_arg2)
 
 **C implementation:** [decCommon.c:1058 (decFloatGetCoefficient)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1058)
 
-Source: [decSingle.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L62) · [decCommon.c:1047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1047) · [decSingle.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L52) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1048)
+Source: [decSingle.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-62) · [LMX adapter: number.lm2:4219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4219) · [decCommon.c:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1047) · [decSingle.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=en#line-52) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4219) · [decCommon.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1048)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8151,7 +8151,7 @@ Source: [decSingle.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decSingle` | is the decFloat from which to extract the exponent |
+| `arg1` | `const: @decSingle` | is the decFloat from which to extract the exponent |
 
 **LMX result type:** `int32_t`.
 
@@ -8161,7 +8161,7 @@ extern int32_t decSingleGetExponent ( const decSingle * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decSingleGetExponent`](../number.lm2#L6295):**
+**Call shape [`decSingleGetExponent`](../number.lm2#L6399):**
 
 ```lm2
 number\decimal\decnumber\decSingleGetExponent(input_arg1)
@@ -8169,7 +8169,7 @@ number\decimal\decnumber\decSingleGetExponent(input_arg1)
 
 **C implementation:** [decCommon.c:1078 (decFloatGetExponent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1078)
 
-Source: [decSingle.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L63) · [decCommon.c:1070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1070) · [decSingle.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L53) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decSingle.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-63) · [LMX adapter: number.lm2:6394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6394) · [decCommon.c:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1070) · [decSingle.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=en#line-53) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6394)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8183,7 +8183,7 @@ Non-computational
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decSingle` | is any decFloat of this format |
+| `arg1` | `const: @decSingle` | is any decFloat of this format |
 
 **LMX result type:** `uint32_t`.
 
@@ -8193,7 +8193,7 @@ extern uint32_t decSingleRadix ( const decSingle * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decSingleRadix`](../number.lm2#L6305):**
+**Call shape [`decSingleRadix`](../number.lm2#L6409):**
 
 ```lm2
 number\decimal\decnumber\decSingleRadix(input_arg1)
@@ -8201,7 +8201,7 @@ number\decimal\decnumber\decSingleRadix(input_arg1)
 
 **C implementation:** [decCommon.c:1142 (decFloatRadix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1142)
 
-Source: [decSingle.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L76) · [decSingle.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L77) · [decCommon.c:1140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1140) · [decSingle.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L63) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decSingle.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-76) · [LMX adapter: number.lm2:6403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6403) · [decSingle.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-77) · [LMX adapter: number.lm2:6403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6403) · [decCommon.c:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1140) · [decSingle.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=en#line-63) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6403)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8214,7 +8214,7 @@ Source: [decSingle.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decSingle` | is the target decFloat (and source of exponent/special value) |
-| `arg2` | `const_uint8_t_ptr` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. |
+| `arg2` | `const: @uint8_t` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. |
 | `arg3` | `int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
 
 **LMX result type:** `@decSingle`.
@@ -8225,7 +8225,7 @@ extern decSingle * decSingleSetCoefficient ( decSingle * , const uint8_t * , int
 
 **Native result:** `decSingle *`.
 
-**Call shape [`decSingleSetCoefficient`](../number.lm2#L5784):**
+**Call shape [`decSingleSetCoefficient`](../number.lm2#L5877):**
 
 ```lm2
 number\decimal\decnumber\decSingleSetCoefficient(input_arg1 input_arg2 input_arg3)
@@ -8233,7 +8233,7 @@ number\decimal\decnumber\decSingleSetCoefficient(input_arg1 input_arg2 input_arg
 
 **C implementation:** [decCommon.c:1095 (decFloatSetCoefficient)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1095)
 
-Source: [decSingle.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L64) · [decCommon.c:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1086) · [decSingle.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L54) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1087) · [decCommon.c:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1090)
+Source: [decSingle.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-64) · [LMX adapter: number.lm2:5867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5867) · [decCommon.c:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1086) · [decSingle.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=en#line-54) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5867) · [decCommon.c:1087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1087) · [decCommon.c:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1090)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8257,7 +8257,7 @@ extern decSingle * decSingleSetExponent ( decSingle * , decContext * , int32_t )
 
 **Native result:** `decSingle *`.
 
-**Call shape [`decSingleSetExponent`](../number.lm2#L5860):**
+**Call shape [`decSingleSetExponent`](../number.lm2#L5953):**
 
 ```lm2
 number\decimal\decnumber\decSingleSetExponent(input_arg1 input_arg2 input_arg3)
@@ -8265,7 +8265,7 @@ number\decimal\decnumber\decSingleSetExponent(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decCommon.c:1123 (decFloatSetExponent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1123)
 
-Source: [decSingle.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L65) · [decCommon.c:1115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1115) · [decSingle.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L55) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1116) · [decCommon.c:1117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1117)
+Source: [decSingle.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-65) · [LMX adapter: number.lm2:5944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5944) · [decCommon.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1115) · [decSingle.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=en#line-55) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5944) · [decCommon.c:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1116) · [decCommon.c:1117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1117)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8277,8 +8277,8 @@ Source: [decSingle.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decSingle` | is the decFloat to show |
-| `arg2` | `const_char_ptr` | is a tag string displayed with the number |
+| `arg1` | `const: @decSingle` | is the decFloat to show |
+| `arg2` | `const: @char` | is a tag string displayed with the number |
 
 ```c
 extern void decSingleShow ( const decSingle * , const char * )
@@ -8286,7 +8286,7 @@ extern void decSingleShow ( const decSingle * , const char * )
 
 **Native result:** `void`.
 
-**Call shape [`decSingleShow`](../number.lm2#L4094):**
+**Call shape [`decSingleShow`](../number.lm2#L4158):**
 
 ```lm2
 number\decimal\decnumber\decSingleShow(input_arg1 input_arg2)
@@ -8294,7 +8294,7 @@ number\decimal\decnumber\decSingleShow(input_arg1 input_arg2)
 
 **C implementation:** [decCommon.c:1156 (decFloatShow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1156)
 
-Source: [decSingle.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L66) · [decCommon.c:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1151) · [decSingle.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L56) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1152)
+Source: [decSingle.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-66) · [LMX adapter: number.lm2:4152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4152) · [decCommon.c:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1151) · [decSingle.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=en#line-56) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4152) · [decCommon.c:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1152)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8306,7 +8306,7 @@ Source: [decSingle.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decSingle` | is the source decFloat |
+| `arg1` | `const: @decSingle` | is the source decFloat |
 | `arg2` | `@int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
 | `arg3` | `@uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
 
@@ -8318,7 +8318,7 @@ extern int32_t decSingleToBCD ( const decSingle * , int32_t * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decSingleToBCD`](../number.lm2#L4140):**
+**Call shape [`decSingleToBCD`](../number.lm2#L4204):**
 
 ```lm2
 number\decimal\decnumber\decSingleToBCD(input_arg1 input_arg2 input_arg3)
@@ -8326,7 +8326,7 @@ number\decimal\decnumber\decSingleToBCD(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decCommon.c:1191 (decFloatToBCD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1191)
 
-Source: [decSingle.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L67) · [decCommon.c:1180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1180) · [decSingle.c:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L57) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1181) · [decCommon.c:1183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1183)
+Source: [decSingle.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-67) · [LMX adapter: number.lm2:4193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4193) · [decCommon.c:1180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1180) · [decSingle.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=en#line-57) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4193) · [decCommon.c:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1181) · [decCommon.c:1183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1183)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8338,7 +8338,7 @@ Source: [decSingle.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decSingle` | is the decFloat format number to convert |
+| `arg1` | `const: @decSingle` | is the decFloat format number to convert |
 | `arg2` | `@char` | is the string where the result will be laid out |
 
 **LMX result type:** `@char`.
@@ -8349,7 +8349,7 @@ extern char * decSingleToEngString ( const decSingle * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decSingleToEngString`](../number.lm2#L4106):**
+**Call shape [`decSingleToEngString`](../number.lm2#L4170):**
 
 ```lm2
 number\decimal\decnumber\decSingleToEngString(input_arg1 input_arg2)
@@ -8357,7 +8357,7 @@ number\decimal\decnumber\decSingleToEngString(input_arg1 input_arg2)
 
 **C implementation:** [decCommon.c:1221 (decFloatToEngString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1221)
 
-Source: [decSingle.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L68) · [decCommon.c:1212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1212) · [decSingle.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L58) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1213)
+Source: [decSingle.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-68) · [LMX adapter: number.lm2:4163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4163) · [decCommon.c:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1212) · [decSingle.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=en#line-58) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4163) · [decCommon.c:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1213)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8369,7 +8369,7 @@ Source: [decSingle.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decSingle` | is the source decFloat |
+| `arg1` | `const: @decSingle` | is the source decFloat |
 | `arg2` | `@int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
 | `arg3` | `@uint8_t` | is where DECPMAX nibbles will be written with the sign as final nibble (0x0c for +, 0x0d for -); a NaN has a first nibble of zero, and an infinity is all zeros. decDouble and decQuad have a additional leading zero nibble, leading to result lengths of 4, 9, and 18 bytes. |
 
@@ -8381,7 +8381,7 @@ extern int32_t decSingleToPacked ( const decSingle * , int32_t * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape [`decSingleToPacked`](../number.lm2#L4150):**
+**Call shape [`decSingleToPacked`](../number.lm2#L4214):**
 
 ```lm2
 number\decimal\decnumber\decSingleToPacked(input_arg1 input_arg2 input_arg3)
@@ -8389,7 +8389,7 @@ number\decimal\decnumber\decSingleToPacked(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decCommon.c:1456 (decFloatToPacked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1456)
 
-Source: [decSingle.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L69) · [decCommon.c:1443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1443) · [decSingle.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L59) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1444) · [decCommon.c:1446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1446)
+Source: [decSingle.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-69) · [LMX adapter: number.lm2:4193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4193) · [decCommon.c:1443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1443) · [decSingle.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=en#line-59) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4193) · [decCommon.c:1444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1444) · [decCommon.c:1446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1446)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8401,7 +8401,7 @@ Source: [decSingle.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decSingle` | is the decFloat format number to convert |
+| `arg1` | `const: @decSingle` | is the decFloat format number to convert |
 | `arg2` | `@char` | is the string where the result will be laid out |
 
 **LMX result type:** `@char`.
@@ -8412,7 +8412,7 @@ extern char * decSingleToString ( const decSingle * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decSingleToString`](../number.lm2#L4112):**
+**Call shape [`decSingleToString`](../number.lm2#L4176):**
 
 ```lm2
 number\decimal\decnumber\decSingleToString(input_arg1 input_arg2)
@@ -8420,7 +8420,7 @@ number\decimal\decnumber\decSingleToString(input_arg1 input_arg2)
 
 **C implementation:** [decCommon.c:1500 (decFloatToString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1500)
 
-Source: [decSingle.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L70) · [decCommon.c:1491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1491) · [decSingle.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L60) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1492)
+Source: [decSingle.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-70) · [LMX adapter: number.lm2:4163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4163) · [decCommon.c:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1491) · [decSingle.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=en#line-60) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4163) · [decCommon.c:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1492)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8432,7 +8432,7 @@ Source: [decSingle.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decSingle` | is the decFloat format number which gets the result of the conversion |
+| `arg1` | `const: @decSingle` | is the decFloat format number which gets the result of the conversion |
 | `arg2` | `@decDouble` | is the decFloatWider format number which will be narrowed |
 
 **LMX result type:** `@decDouble`.
@@ -8443,7 +8443,7 @@ extern decDouble * decSingleToWider ( const decSingle * , decDouble * )
 
 **Native result:** `decDouble *`.
 
-**Call shape [`decSingleToWider`](../number.lm2#L4124):**
+**Call shape [`decSingleToWider`](../number.lm2#L4188):**
 
 ```lm2
 number\decimal\decnumber\decSingleToWider(input_arg1 input_arg2)
@@ -8451,7 +8451,7 @@ number\decimal\decnumber\decSingleToWider(input_arg1 input_arg2)
 
 **C implementation:** [decCommon.c:1714 (decFloatToWider)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1714)
 
-Source: [decSingle.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L71) · [decCommon.c:1703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1703) · [decSingle.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L61) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1705)
+Source: [decSingle.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-71) · [LMX adapter: number.lm2:4181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4181) · [decCommon.c:1703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1703) · [decSingle.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=en#line-61) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4181) · [decCommon.c:1705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1705)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8463,7 +8463,7 @@ Source: [decSingle.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 No arguments.
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 extern const char * decSingleVersion ( void )
@@ -8471,7 +8471,7 @@ extern const char * decSingleVersion ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`decSingleVersion`](../number.lm2#L6027):**
+**Call shape [`decSingleVersion`](../number.lm2#L6129):**
 
 ```lm2
 number\decimal\decnumber\decSingleVersion()
@@ -8483,7 +8483,7 @@ number\decimal\decnumber\decSingleVersion()
 Save the address returned by `decSingleVersion` and check it before accessing the data.
 
 ```lm2
-const_char_ptr: address number\decimal\decnumber\decSingleVersion()
+const: @char: address number\decimal\decnumber\decSingleVersion()
 int: hasAddress address != 0
 ```
 
@@ -8491,7 +8491,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [decCommon.c:1748 (decFloatVersion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1748)
 
-Source: [decSingle.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L78)
+Source: [decSingle.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-78) · [LMX adapter: number.lm2:6109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6109)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8513,7 +8513,7 @@ extern decSingle * decSingleZero ( decSingle * )
 
 **Native result:** `decSingle *`.
 
-**Call shape [`decSingleZero`](../number.lm2#L6412):**
+**Call shape [`decSingleZero`](../number.lm2#L6516):**
 
 ```lm2
 number\decimal\decnumber\decSingleZero(input_arg1)
@@ -8533,7 +8533,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [decCommon.c:1760 (decFloatZero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1760)
 
-Source: [decSingle.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L72) · [decCommon.c:1755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1755) · [decSingle.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L62) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decSingle.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.h&lang=en#line-72) · [LMX adapter: number.lm2:6511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6511) · [decCommon.c:1755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1755) · [decSingle.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecSingle.c&lang=en#line-62) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6511)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8546,7 +8546,7 @@ Source: [decSingle.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decimal128` | is the target (may be the same decimal128) |
-| `arg2` | `@const_decimal128` | is the source decimal128 |
+| `arg2` | `const: @decimal128` | is the source decimal128 |
 
 **LMX result type:** `@decimal128`.
 
@@ -8556,7 +8556,7 @@ decimal128 * decimal128Canonical ( decimal128 * , const decimal128 * )
 
 **Native result:** `decimal128 *`.
 
-**Call shape [`decimal128Canonical`](../number.lm2#L5902):**
+**Call shape [`decimal128Canonical`](../number.lm2#L5998):**
 
 ```lm2
 number\decimal\decnumber\decimal128Canonical(input_arg1 input_arg2)
@@ -8564,7 +8564,7 @@ number\decimal\decnumber\decimal128Canonical(input_arg1 input_arg2)
 
 **C implementation:** [decimal128.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-490)
 
-Source: [decimal128.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L79) · [decimal128.c:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L486) · [decimal128.c:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L485)
+Source: [decimal128.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.h&lang=en#line-79) · [LMX adapter: number.lm2:5991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5991) · [decimal128.c:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-486) · [decimal128.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-485)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8579,7 +8579,7 @@ decNumber conversions
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decimal128` | Destination object receiving the IEEE decimal interchange encoding of the converted number. † |
-| `arg2` | `@const_decNumber` | is the source number (assumed valid) |
+| `arg2` | `const: @decNumber` | is the source number (assumed valid) |
 | `arg3` | `@decContext` | is the context, used only for reporting errors |
 
 **LMX result type:** `@decimal128`.
@@ -8590,7 +8590,7 @@ decimal128 * decimal128FromNumber ( decimal128 * , const decNumber * , decContex
 
 **Native result:** `decimal128 *`.
 
-**Call shape [`decimal128FromNumber`](../number.lm2#L5890):**
+**Call shape [`decimal128FromNumber`](../number.lm2#L5986):**
 
 ```lm2
 number\decimal\decnumber\decimal128FromNumber(input_arg1 input_arg2 input_arg3)
@@ -8598,7 +8598,7 @@ number\decimal\decnumber\decimal128FromNumber(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decimal128.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-74)
 
-Source: [decimal128.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L72) · [decimal128.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L73) · [decimal128.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L74) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decimal128.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L61) · [decimal128.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L62)
+Source: [decimal128.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.h&lang=en#line-72) · [LMX adapter: number.lm2:5975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5975) · [decimal128.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.h&lang=en#line-73) · [LMX adapter: number.lm2:5975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5975) · [decimal128.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-74) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5975) · [decimal128.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-61) · [decimal128.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-62)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8613,7 +8613,7 @@ String conversions
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decimal128` | Destination object receiving the IEEE decimal interchange encoding of the converted number. † |
-| `arg2` | `const_char_ptr` | Character data processed by this text operation. † |
+| `arg2` | `const: @char` | Character data processed by this text operation. † |
 | `arg3` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 
 **LMX result type:** `@decimal128`.
@@ -8624,7 +8624,7 @@ decimal128 * decimal128FromString ( decimal128 * , const char * , decContext * )
 
 **Native result:** `decimal128 *`.
 
-**Call shape [`decimal128FromString`](../number.lm2#L5875):**
+**Call shape [`decimal128FromString`](../number.lm2#L5970):**
 
 ```lm2
 number\decimal\decnumber\decimal128FromString(input_arg1 input_arg2 input_arg3)
@@ -8632,7 +8632,7 @@ number\decimal\decnumber\decimal128FromString(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decimal128.c:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-451)
 
-Source: [decimal128.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L67) · [decimal128.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L68) · [decimal128.c:451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L451) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decimal128.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.h&lang=en#line-67) · [LMX adapter: number.lm2:5958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5958) · [decimal128.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.h&lang=en#line-68) · [LMX adapter: number.lm2:5958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5958) · [decimal128.c:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-451) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:5958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-5958)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8646,7 +8646,7 @@ Format-dependent utilities
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decimal128` | is the source decimal128 |
+| `arg1` | `const: @decimal128` | is the source decimal128 |
 
 **LMX result type:** `uint32_t`.
 
@@ -8656,7 +8656,7 @@ uint32_t decimal128IsCanonical ( const decimal128 * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decimal128IsCanonical`](../number.lm2#L6316):**
+**Call shape [`decimal128IsCanonical`](../number.lm2#L6420):**
 
 ```lm2
 number\decimal\decnumber\decimal128IsCanonical(input_arg1)
@@ -8664,7 +8664,7 @@ number\decimal\decnumber\decimal128IsCanonical(input_arg1)
 
 **C implementation:** [decimal128.c:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-473)
 
-Source: [decimal128.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L77) · [decimal128.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L78) · [decimal128.c:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L469)
+Source: [decimal128.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.h&lang=en#line-77) · [LMX adapter: number.lm2:6414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6414) · [decimal128.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.h&lang=en#line-78) · [LMX adapter: number.lm2:6414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6414) · [decimal128.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-469)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8676,7 +8676,7 @@ Source: [decimal128.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decimal128` | Decimal value to format as a zero-terminated decimal string. † |
+| `arg1` | `const: @decimal128` | Decimal value to format as a zero-terminated decimal string. † |
 | `arg2` | `@char` | Character data processed by this text operation. † |
 
 **LMX result type:** `@char`.
@@ -8687,7 +8687,7 @@ char * decimal128ToEngString ( const decimal128 * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decimal128ToEngString`](../number.lm2#L4175):**
+**Call shape [`decimal128ToEngString`](../number.lm2#L4239):**
 
 ```lm2
 number\decimal\decnumber\decimal128ToEngString(input_arg1 input_arg2)
@@ -8695,7 +8695,7 @@ number\decimal\decnumber\decimal128ToEngString(input_arg1 input_arg2)
 
 **C implementation:** [decimal128.c:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-269)
 
-Source: [decimal128.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L70) · [decimal128.c:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L269) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decimal128.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.h&lang=en#line-70) · [LMX adapter: number.lm2:4232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4232) · [decimal128.c:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-269) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4232)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8707,7 +8707,7 @@ Source: [decimal128.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decimal128` | is the source decimal128 |
+| `arg1` | `const: @decimal128` | is the source decimal128 |
 | `arg2` | `@decNumber` | is the target number, with appropriate space No error is possible. |
 
 **LMX result type:** `@decNumber`.
@@ -8718,7 +8718,7 @@ decNumber * decimal128ToNumber ( const decimal128 * , decNumber * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decimal128ToNumber`](../number.lm2#L4193):**
+**Call shape [`decimal128ToNumber`](../number.lm2#L4257):**
 
 ```lm2
 number\decimal\decnumber\decimal128ToNumber(input_arg1 input_arg2)
@@ -8738,7 +8738,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [decimal128.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-189)
 
-Source: [decimal128.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L75) · [decimal128.c:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L185) · [decimal128.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L186)
+Source: [decimal128.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.h&lang=en#line-75) · [LMX adapter: number.lm2:4250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4250) · [decimal128.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-185) · [decimal128.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-186)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8750,7 +8750,7 @@ Source: [decimal128.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decimal128` | Decimal value to format as a zero-terminated decimal string. † |
+| `arg1` | `const: @decimal128` | Decimal value to format as a zero-terminated decimal string. † |
 | `arg2` | `@char` | Character data processed by this text operation. † |
 
 **LMX result type:** `@char`.
@@ -8761,7 +8761,7 @@ char * decimal128ToString ( const decimal128 * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decimal128ToString`](../number.lm2#L4181):**
+**Call shape [`decimal128ToString`](../number.lm2#L4245):**
 
 ```lm2
 number\decimal\decnumber\decimal128ToString(input_arg1 input_arg2)
@@ -8769,7 +8769,7 @@ number\decimal\decnumber\decimal128ToString(input_arg1 input_arg2)
 
 **C implementation:** [decimal128.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-276)
 
-Source: [decimal128.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L69) · [decimal128.c:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L276) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decimal128.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.h&lang=en#line-69) · [LMX adapter: number.lm2:4232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4232) · [decimal128.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-276) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4232)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8782,7 +8782,7 @@ Source: [decimal128.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decimal32` | is the target (may be the same decimal32) |
-| `arg2` | `@const_decimal32` | is the source decimal32 |
+| `arg2` | `const: @decimal32` | is the source decimal32 |
 
 **LMX result type:** `@decimal32`.
 
@@ -8792,7 +8792,7 @@ decimal32 * decimal32Canonical ( decimal32 * , const decimal32 * )
 
 **Native result:** `decimal32 *`.
 
-**Call shape [`decimal32Canonical`](../number.lm2#L5944):**
+**Call shape [`decimal32Canonical`](../number.lm2#L6043):**
 
 ```lm2
 number\decimal\decnumber\decimal32Canonical(input_arg1 input_arg2)
@@ -8812,7 +8812,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [decimal32.c:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-417)
 
-Source: [decimal32.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L79) · [decimal32.c:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L413) · [decimal32.c:412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L412)
+Source: [decimal32.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.h&lang=en#line-79) · [LMX adapter: number.lm2:6036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6036) · [decimal32.c:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-413) · [decimal32.c:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-412)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8827,7 +8827,7 @@ decNumber conversions
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decimal32` | Destination object receiving the IEEE decimal interchange encoding of the converted number. † |
-| `arg2` | `@const_decNumber` | is the source number (assumed valid) |
+| `arg2` | `const: @decNumber` | is the source number (assumed valid) |
 | `arg3` | `@decContext` | is the context, used only for reporting errors |
 
 **LMX result type:** `@decimal32`.
@@ -8838,7 +8838,7 @@ decimal32 * decimal32FromNumber ( decimal32 * , const decNumber * , decContext *
 
 **Native result:** `decimal32 *`.
 
-**Call shape [`decimal32FromNumber`](../number.lm2#L5932):**
+**Call shape [`decimal32FromNumber`](../number.lm2#L6031):**
 
 ```lm2
 number\decimal\decnumber\decimal32FromNumber(input_arg1 input_arg2 input_arg3)
@@ -8846,7 +8846,7 @@ number\decimal\decnumber\decimal32FromNumber(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decimal32.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-74)
 
-Source: [decimal32.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L72) · [decimal32.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L73) · [decimal32.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L74) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decimal32.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L61) · [decimal32.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L62)
+Source: [decimal32.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.h&lang=en#line-72) · [LMX adapter: number.lm2:6020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6020) · [decimal32.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.h&lang=en#line-73) · [LMX adapter: number.lm2:6020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6020) · [decimal32.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-74) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6020) · [decimal32.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-61) · [decimal32.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-62)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8861,7 +8861,7 @@ String conversions
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decimal32` | Destination object receiving the IEEE decimal interchange encoding of the converted number. † |
-| `arg2` | `const_char_ptr` | Character data processed by this text operation. † |
+| `arg2` | `const: @char` | Character data processed by this text operation. † |
 | `arg3` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 
 **LMX result type:** `@decimal32`.
@@ -8872,7 +8872,7 @@ decimal32 * decimal32FromString ( decimal32 * , const char * , decContext * )
 
 **Native result:** `decimal32 *`.
 
-**Call shape [`decimal32FromString`](../number.lm2#L5917):**
+**Call shape [`decimal32FromString`](../number.lm2#L6015):**
 
 ```lm2
 number\decimal\decnumber\decimal32FromString(input_arg1 input_arg2 input_arg3)
@@ -8880,7 +8880,7 @@ number\decimal\decnumber\decimal32FromString(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decimal32.c:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-378)
 
-Source: [decimal32.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L67) · [decimal32.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L68) · [decimal32.c:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L378) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decimal32.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.h&lang=en#line-67) · [LMX adapter: number.lm2:6003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6003) · [decimal32.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.h&lang=en#line-68) · [LMX adapter: number.lm2:6003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6003) · [decimal32.c:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-378) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6003)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8894,7 +8894,7 @@ Format-dependent utilities
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decimal32` | is the source decimal32 |
+| `arg1` | `const: @decimal32` | is the source decimal32 |
 
 **LMX result type:** `uint32_t`.
 
@@ -8904,7 +8904,7 @@ uint32_t decimal32IsCanonical ( const decimal32 * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decimal32IsCanonical`](../number.lm2#L6327):**
+**Call shape [`decimal32IsCanonical`](../number.lm2#L6431):**
 
 ```lm2
 number\decimal\decnumber\decimal32IsCanonical(input_arg1)
@@ -8926,7 +8926,7 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [decimal32.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-400)
 
-Source: [decimal32.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L77) · [decimal32.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L78) · [decimal32.c:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L396)
+Source: [decimal32.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.h&lang=en#line-77) · [LMX adapter: number.lm2:6425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6425) · [decimal32.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.h&lang=en#line-78) · [LMX adapter: number.lm2:6425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6425) · [decimal32.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-396)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8938,7 +8938,7 @@ Source: [decimal32.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decimal32` | Decimal value to format as a zero-terminated decimal string. † |
+| `arg1` | `const: @decimal32` | Decimal value to format as a zero-terminated decimal string. † |
 | `arg2` | `@char` | Character data processed by this text operation. † |
 
 **LMX result type:** `@char`.
@@ -8949,7 +8949,7 @@ char * decimal32ToEngString ( const decimal32 * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decimal32ToEngString`](../number.lm2#L4205):**
+**Call shape [`decimal32ToEngString`](../number.lm2#L4269):**
 
 ```lm2
 number\decimal\decnumber\decimal32ToEngString(input_arg1 input_arg2)
@@ -8957,7 +8957,7 @@ number\decimal\decnumber\decimal32ToEngString(input_arg1 input_arg2)
 
 **C implementation:** [decimal32.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-240)
 
-Source: [decimal32.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L70) · [decimal32.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L240) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decimal32.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.h&lang=en#line-70) · [LMX adapter: number.lm2:4262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4262) · [decimal32.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-240) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4262)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -8969,7 +8969,7 @@ Source: [decimal32.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decimal32` | is the source decimal32 |
+| `arg1` | `const: @decimal32` | is the source decimal32 |
 | `arg2` | `@decNumber` | is the target number, with appropriate space No error is possible. |
 
 **LMX result type:** `@decNumber`.
@@ -8980,7 +8980,7 @@ decNumber * decimal32ToNumber ( const decimal32 * , decNumber * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decimal32ToNumber`](../number.lm2#L4223):**
+**Call shape [`decimal32ToNumber`](../number.lm2#L4287):**
 
 ```lm2
 number\decimal\decnumber\decimal32ToNumber(input_arg1 input_arg2)
@@ -9000,7 +9000,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [decimal32.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-179)
 
-Source: [decimal32.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L75) · [decimal32.c:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L175) · [decimal32.c:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L176)
+Source: [decimal32.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.h&lang=en#line-75) · [LMX adapter: number.lm2:4280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4280) · [decimal32.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-175) · [decimal32.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-176)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -9012,7 +9012,7 @@ Source: [decimal32.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decimal32` | Decimal value to format as a zero-terminated decimal string. † |
+| `arg1` | `const: @decimal32` | Decimal value to format as a zero-terminated decimal string. † |
 | `arg2` | `@char` | Character data processed by this text operation. † |
 
 **LMX result type:** `@char`.
@@ -9023,7 +9023,7 @@ char * decimal32ToString ( const decimal32 * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decimal32ToString`](../number.lm2#L4211):**
+**Call shape [`decimal32ToString`](../number.lm2#L4275):**
 
 ```lm2
 number\decimal\decnumber\decimal32ToString(input_arg1 input_arg2)
@@ -9031,7 +9031,7 @@ number\decimal\decnumber\decimal32ToString(input_arg1 input_arg2)
 
 **C implementation:** [decimal32.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-247)
 
-Source: [decimal32.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L69) · [decimal32.c:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L247) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decimal32.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.h&lang=en#line-69) · [LMX adapter: number.lm2:4262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4262) · [decimal32.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-247) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4262)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -9044,7 +9044,7 @@ Source: [decimal32.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decimal64` | is the target (may be the same decimal64) |
-| `arg2` | `@const_decimal64` | is the source decimal64 |
+| `arg2` | `const: @decimal64` | is the source decimal64 |
 
 **LMX result type:** `@decimal64`.
 
@@ -9054,7 +9054,7 @@ decimal64 * decimal64Canonical ( decimal64 * , const decimal64 * )
 
 **Native result:** `decimal64 *`.
 
-**Call shape [`decimal64Canonical`](../number.lm2#L5986):**
+**Call shape [`decimal64Canonical`](../number.lm2#L6088):**
 
 ```lm2
 number\decimal\decnumber\decimal64Canonical(input_arg1 input_arg2)
@@ -9062,7 +9062,7 @@ number\decimal\decnumber\decimal64Canonical(input_arg1 input_arg2)
 
 **C implementation:** [decimal64.c:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-479)
 
-Source: [decimal64.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L81) · [decimal64.c:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L475) · [decimal64.c:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L474)
+Source: [decimal64.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.h&lang=en#line-81) · [LMX adapter: number.lm2:6081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6081) · [decimal64.c:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-475) · [decimal64.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-474)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -9077,7 +9077,7 @@ decNumber conversions
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decimal64` | Destination object receiving the IEEE decimal interchange encoding of the converted number. † |
-| `arg2` | `@const_decNumber` | is the source number (assumed valid) |
+| `arg2` | `const: @decNumber` | is the source number (assumed valid) |
 | `arg3` | `@decContext` | is the context, used only for reporting errors |
 
 **LMX result type:** `@decimal64`.
@@ -9088,7 +9088,7 @@ decimal64 * decimal64FromNumber ( decimal64 * , const decNumber * , decContext *
 
 **Native result:** `decimal64 *`.
 
-**Call shape [`decimal64FromNumber`](../number.lm2#L5974):**
+**Call shape [`decimal64FromNumber`](../number.lm2#L6076):**
 
 ```lm2
 number\decimal\decnumber\decimal64FromNumber(input_arg1 input_arg2 input_arg3)
@@ -9096,7 +9096,7 @@ number\decimal\decnumber\decimal64FromNumber(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decimal64.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-80)
 
-Source: [decimal64.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L74) · [decimal64.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L75) · [decimal64.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L80) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decimal64.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L67) · [decimal64.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L68)
+Source: [decimal64.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.h&lang=en#line-74) · [LMX adapter: number.lm2:6065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6065) · [decimal64.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.h&lang=en#line-75) · [LMX adapter: number.lm2:6065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6065) · [decimal64.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-80) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6065) · [decimal64.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-67) · [decimal64.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-68)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -9111,7 +9111,7 @@ String conversions
 | Name | LMX type | Meaning |
 |---|---|---|
 | `arg1` | `@decimal64` | Destination object receiving the IEEE decimal interchange encoding of the converted number. † |
-| `arg2` | `const_char_ptr` | Character data processed by this text operation. † |
+| `arg2` | `const: @char` | Character data processed by this text operation. † |
 | `arg3` | `@decContext` | Arithmetic context supplying rounding/format limits and receiving decimal condition flags from this operation. † |
 
 **LMX result type:** `@decimal64`.
@@ -9122,7 +9122,7 @@ decimal64 * decimal64FromString ( decimal64 * , const char * , decContext * )
 
 **Native result:** `decimal64 *`.
 
-**Call shape [`decimal64FromString`](../number.lm2#L5959):**
+**Call shape [`decimal64FromString`](../number.lm2#L6060):**
 
 ```lm2
 number\decimal\decnumber\decimal64FromString(input_arg1 input_arg2 input_arg3)
@@ -9130,7 +9130,7 @@ number\decimal\decnumber\decimal64FromString(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [decimal64.c:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-439)
 
-Source: [decimal64.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L69) · [decimal64.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L70) · [decimal64.c:439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L439) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decimal64.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.h&lang=en#line-69) · [LMX adapter: number.lm2:6048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6048) · [decimal64.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.h&lang=en#line-70) · [LMX adapter: number.lm2:6048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6048) · [decimal64.c:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-439) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:6048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6048)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -9144,7 +9144,7 @@ Format-dependent utilities
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decimal64` | is the source decimal64 |
+| `arg1` | `const: @decimal64` | is the source decimal64 |
 
 **LMX result type:** `uint32_t`.
 
@@ -9154,7 +9154,7 @@ uint32_t decimal64IsCanonical ( const decimal64 * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`decimal64IsCanonical`](../number.lm2#L6338):**
+**Call shape [`decimal64IsCanonical`](../number.lm2#L6442):**
 
 ```lm2
 number\decimal\decnumber\decimal64IsCanonical(input_arg1)
@@ -9162,7 +9162,7 @@ number\decimal\decnumber\decimal64IsCanonical(input_arg1)
 
 **C implementation:** [decimal64.c:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-462)
 
-Source: [decimal64.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L79) · [decimal64.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L80) · [decimal64.c:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L458)
+Source: [decimal64.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.h&lang=en#line-79) · [LMX adapter: number.lm2:6436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6436) · [decimal64.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.h&lang=en#line-80) · [LMX adapter: number.lm2:6436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-6436) · [decimal64.c:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-458)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -9174,7 +9174,7 @@ Source: [decimal64.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decimal64` | Decimal value to format as a zero-terminated decimal string. † |
+| `arg1` | `const: @decimal64` | Decimal value to format as a zero-terminated decimal string. † |
 | `arg2` | `@char` | Character data processed by this text operation. † |
 
 **LMX result type:** `@char`.
@@ -9185,7 +9185,7 @@ char * decimal64ToEngString ( const decimal64 * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decimal64ToEngString`](../number.lm2#L4235):**
+**Call shape [`decimal64ToEngString`](../number.lm2#L4299):**
 
 ```lm2
 number\decimal\decnumber\decimal64ToEngString(input_arg1 input_arg2)
@@ -9193,7 +9193,7 @@ number\decimal\decnumber\decimal64ToEngString(input_arg1 input_arg2)
 
 **C implementation:** [decimal64.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-285)
 
-Source: [decimal64.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L72) · [decimal64.c:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L285) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decimal64.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.h&lang=en#line-72) · [LMX adapter: number.lm2:4292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4292) · [decimal64.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-285) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4292)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -9205,7 +9205,7 @@ Source: [decimal64.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decimal64` | is the source decimal64 |
+| `arg1` | `const: @decimal64` | is the source decimal64 |
 | `arg2` | `@decNumber` | is the target number, with appropriate space No error is possible. |
 
 **LMX result type:** `@decNumber`.
@@ -9216,7 +9216,7 @@ decNumber * decimal64ToNumber ( const decimal64 * , decNumber * )
 
 **Native result:** `decNumber *`.
 
-**Call shape [`decimal64ToNumber`](../number.lm2#L4253):**
+**Call shape [`decimal64ToNumber`](../number.lm2#L4317):**
 
 ```lm2
 number\decimal\decnumber\decimal64ToNumber(input_arg1 input_arg2)
@@ -9236,7 +9236,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [decimal64.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-206)
 
-Source: [decimal64.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L77) · [decimal64.c:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L202) · [decimal64.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L203)
+Source: [decimal64.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.h&lang=en#line-77) · [LMX adapter: number.lm2:4310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4310) · [decimal64.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-202) · [decimal64.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-203)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
 
@@ -9248,7 +9248,7 @@ Source: [decimal64.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `@const_decimal64` | Decimal value to format as a zero-terminated decimal string. † |
+| `arg1` | `const: @decimal64` | Decimal value to format as a zero-terminated decimal string. † |
 | `arg2` | `@char` | Character data processed by this text operation. † |
 
 **LMX result type:** `@char`.
@@ -9259,7 +9259,7 @@ char * decimal64ToString ( const decimal64 * , char * )
 
 **Native result:** `char *`.
 
-**Call shape [`decimal64ToString`](../number.lm2#L4241):**
+**Call shape [`decimal64ToString`](../number.lm2#L4305):**
 
 ```lm2
 number\decimal\decnumber\decimal64ToString(input_arg1 input_arg2)
@@ -9267,6 +9267,6 @@ number\decimal\decnumber\decimal64ToString(input_arg1 input_arg2)
 
 **C implementation:** [decimal64.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-292)
 
-Source: [decimal64.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L71) · [decimal64.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L292) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
+Source: [decimal64.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.h&lang=en#line-71) · [LMX adapter: number.lm2:4292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4292) · [decimal64.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-292) · [decNumberLocal.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumberLocal.h&lang=en#line-1) · [LMX adapter: number.lm2:4292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4292)
 
 **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)

@@ -1,5 +1,5 @@
 MixStereo:
-    @audio\miniaudio\const_ma_channel_converter_config: stereoToMono
+    const: @audio\miniaudio\ma_channel_converter_config: stereoToMono
     return: int
     run:
         size_t: bytes 0

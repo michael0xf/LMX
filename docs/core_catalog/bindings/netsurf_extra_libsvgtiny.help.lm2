@@ -61,16 +61,16 @@ C99Help_netsurf_extra_libsvgtiny:
             []char: valueNotation "8"
     ---
     Contracts:
-        ObserveShapeCount :: (@image\svg\libsvgtiny\struct_svgtiny_diagram: input0; const_char_ptr: input1; size_t: input2; const_char_ptr: input3; int: input4; int: input5; image\svg\libsvgtiny\svgtiny_code: nativeResult; return: uint)
-        ObserveDiagramWidth :: (@image\svg\libsvgtiny\struct_svgtiny_diagram: input0; const_char_ptr: input1; size_t: input2; const_char_ptr: input3; int: input4; int: input5; image\svg\libsvgtiny\svgtiny_code: nativeResult; return: int)
-        ObserveDiagramHeight :: (@image\svg\libsvgtiny\struct_svgtiny_diagram: input0; const_char_ptr: input1; size_t: input2; const_char_ptr: input3; int: input4; int: input5; image\svg\libsvgtiny\svgtiny_code: nativeResult; return: int)
+        ObserveShapeCount :: (@image\svg\libsvgtiny\struct_svgtiny_diagram: input0; const: @char: input1; size_t: input2; const: @char: input3; int: input4; int: input5; image\svg\libsvgtiny\svgtiny_code: nativeResult; return: uint)
+        ObserveDiagramWidth :: (@image\svg\libsvgtiny\struct_svgtiny_diagram: input0; const: @char: input1; size_t: input2; const: @char: input3; int: input4; int: input5; image\svg\libsvgtiny\svgtiny_code: nativeResult; return: int)
+        ObserveDiagramHeight :: (@image\svg\libsvgtiny\struct_svgtiny_diagram: input0; const: @char: input1; size_t: input2; const: @char: input3; int: input4; int: input5; image\svg\libsvgtiny\svgtiny_code: nativeResult; return: int)
     ---
     Examples:
         usage:
             @image\svg\libsvgtiny\struct_svgtiny_diagram: diagram
-            const_char_ptr: buffer
+            const: @char: buffer
             size_t: size
-            const_char_ptr: url
+            const: @char: url
             int: width
             int: height
             return: image\svg\libsvgtiny\svgtiny_code
@@ -101,9 +101,9 @@ C99Help_netsurf_extra_libsvgtiny:
             []char: expected "8"
         behavior:
             @image\svg\libsvgtiny\struct_svgtiny_diagram: diagram
-            const_char_ptr: buffer
+            const: @char: buffer
             size_t: size
-            const_char_ptr: url
+            const: @char: url
             int: width
             int: height
             @C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveShapeCount: observeShapeCount
@@ -116,9 +116,9 @@ C99Help_netsurf_extra_libsvgtiny:
                 @C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveDiagramWidth: savedDiagramWidth observeDiagramWidth
                 @C99Help_netsurf_extra_libsvgtiny\Contracts\ObserveDiagramHeight: savedDiagramHeight observeDiagramHeight
                 @image\svg\libsvgtiny\struct_svgtiny_diagram: input00_00 diagram
-                const_char_ptr: input00_01 buffer
+                const: @char: input00_01 buffer
                 size_t: input00_02 size
-                const_char_ptr: input00_03 url
+                const: @char: input00_03 url
                 int: input00_04 width
                 int: input00_05 height
                 image\svg\libsvgtiny\svgtiny_code: actual00 C99Help_netsurf_extra_libsvgtiny\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05)

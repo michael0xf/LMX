@@ -283,7 +283,7 @@ class MethodHelpBuildTests(unittest.TestCase):
         self.assertIn("Destination for input bytes.", english)
         self.assertIn("Buffer для входных bytes.", russian)
         self.assertNotIn("no individual prose comment", english)
-        self.assertIn("https://example.org/api.h#L7", english)
+        self.assertIn("?doc=api.h&lang=en#line-7", english)
         self.assertEqual(report["coverage"]["arguments_with_local_russian_meaning"], 1)
         coverage = json.loads((self.root / "bindings/help/coverage.json").read_text())
         self.assertEqual(coverage["counts"]["arguments_with_source_prose"], 1)
@@ -404,7 +404,11 @@ class MethodHelpBuildTests(unittest.TestCase):
         self.binding["legacy_ids"] = {"capi_old": "capi_test"}
         self.write("bindings/help/index.json.gz", gzip.compress(build.json_bytes(self.help_index), mtime=0))
         self.write(build.INDEX, gzip.compress(build.json_bytes(self.binding), mtime=0))
-        build.run(self.root, generate=True)
+        # This synthetic identity fixture has no retained C catalogue. Exact
+        # catalogue provenance is exercised by test_method_source_links.
+        with patch.object(build.method_source_links, "enrich_source_catalogue",
+                          side_effect=lambda records, *_: records):
+            build.run(self.root, generate=True)
         for language in ("", ".ru"):
             text = (self.root / ("bindings/help/test_lib" + language + ".md")).read_text()
             self.assertEqual(text.count('<a id="method-capi_old"></a>'), 1)

@@ -89,9 +89,9 @@
       "lmx_only": 0,
       "lmx_variants": {
         "procedural": {
-          "all_characters": 10998,
-          "paired_characters": 10998,
-          "paired_ratio": 0.36033824331696673
+          "all_characters": 10999,
+          "paired_characters": 10999,
+          "paired_ratio": 0.3603054823165742
         },
         "functional": {
           "all_characters": 6394,
@@ -102,9 +102,9 @@
       "paired_foreign_characters": 3963,
       "implementation_comparisons": 7,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
-      "all_lmx_procedural_characters": 10998,
-      "paired_lmx_procedural_characters": 10998,
-      "paired_procedural_ratio": 0.36033824331696673,
+      "all_lmx_procedural_characters": 10999,
+      "paired_lmx_procedural_characters": 10999,
+      "paired_procedural_ratio": 0.3603054823165742,
       "all_lmx_functional_characters": 6394,
       "paired_lmx_functional_characters": 6394,
       "paired_functional_ratio": 0.6197998123240538,
@@ -4670,11 +4670,11 @@
       "comparison_status": "complete_pair",
       "lmx_variants": {
         "procedural": {
-          "characters": 389,
-          "characters_with_whitespace": 753,
+          "characters": 390,
+          "characters_with_whitespace": 754,
           "nonblank_lines": 31,
-          "utf8_bytes": 753,
-          "sha256": "319bfcb9a76d92fea8990c7e288a06a02b8361e26ac9e3eeb8ef027ad26c023e"
+          "utf8_bytes": 754,
+          "sha256": "5214dc2c9ac20195272948def334a61994aab7c17ad9ac0d2945c2df26d8da07"
         },
         "functional": {
           "characters": 310,
@@ -4689,7 +4689,7 @@
         "functional": "perl_comparison/source/lmx/P19.lm3"
       },
       "ratios": {
-        "procedural": 0.2262210796915167,
+        "procedural": 0.22564102564102564,
         "functional": 0.2838709677419355
       },
       "style_relation": "distinct",
@@ -7485,11 +7485,11 @@
         "replace"
       ],
       "lmx": {
-        "characters": 8517,
-        "characters_with_whitespace": 12246,
-        "nonblank_lines": 371,
-        "utf8_bytes": 12246,
-        "sha256": "eaac97a92bcd16091672f370709dfa620da8d3e78c02d7a9b5aaff3041dcab29"
+        "characters": 8482,
+        "characters_with_whitespace": 12201,
+        "nonblank_lines": 370,
+        "utf8_bytes": 12201,
+        "sha256": "189cdbba1d05d20892a1e33f4ae32e7c3fd0fcd2fdc36966df1188a59f79a79a"
       },
       "foreign": {
         "characters": 3999,

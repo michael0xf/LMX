@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import re
 
-from native_type_table import FORMAT, TypeTableError, load_table
+from native_type_table import FORMAT, TypeTableError, load_table, split_public_type
 
 
 # Exact earlier draft scalar spellings from types/c_abi_types.py BASE_TYPES.
@@ -29,8 +29,7 @@ def companion_type(binding, typ, *, table=None):
     registration = binding.get("native_types", {})
     if registration.get("format") != FORMAT:
         raise TypeTableError("Library help requires a readable native registration")
-    depth = len(typ) - len(typ.lstrip("@"))
-    base = typ[depth:]
+    qualifier, pointers, base = split_public_type(typ)
     if not base:
         return typ
     declarations = {row["name"]: row for row in registration.get("declarations", ())}
@@ -38,7 +37,7 @@ def companion_type(binding, typ, *, table=None):
         library = binding.get("library_path", "")
         if not re.fullmatch(r"[A-Za-z_]\w*(?:\\[A-Za-z_]\w*)*", library):
             raise TypeTableError("Local companion TYPE has no library scope: " + typ)
-        return "@" * depth + library + "\\" + base
+        return qualifier + pointers + library + "\\" + base
     if base not in table.by_name:
         raise TypeTableError("Companion TYPE has no shared or local declaration: " + typ)
     return typ

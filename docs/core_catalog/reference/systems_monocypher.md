@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/systems_monocypher.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [crypto](../bindings/crypto.lm2#L27024).
+Адаптеры: [crypto](../bindings/crypto.lm2#L25774).
 
 Версия: `4.0.3`.
 Записей: **61**; кандидатов вызова: **59**; scalar prototypes: **0**.

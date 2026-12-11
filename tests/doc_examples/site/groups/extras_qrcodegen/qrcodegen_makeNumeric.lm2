@@ -1,6 +1,6 @@
 ReadQrcodegenMakeNumeric:
-    const_char_ptr: digits
-    uint8_t_array_parameter: buf
+    const: @char: digits
+    @[]uint8_t: buf
     return: image\code\qrcodegen\struct_qrcodegen_Segment
     run:
         return: image\code\qrcodegen\qrcodegen_makeNumeric(digits buf)

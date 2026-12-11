@@ -1,6 +1,6 @@
 ReadH5LDgetDsetTypeSize:
     document\hdf5\hdf5\hid_t: did
-    const_char_ptr: fields
+    const: @char: fields
     return: document\hdf5\hdf5\H5HL_DLL_size_t
     run:
         return: document\hdf5\hdf5\H5LDget_dset_type_size(did fields)

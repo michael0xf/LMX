@@ -9,7 +9,7 @@ Open a missing file named `absent.aseprite`. Pass a C string for the path and a 
 
 ```lm2
 OpenMissingSprite:
-    const_char_ptr: filename
+    const: @char: filename
     @: allocator
     return: @image\sprite\cute_aseprite\ase_t
     run:
@@ -47,15 +47,15 @@ void cute_aseprite_free ( ase_t * aseprite )
 
 **Native result:** `void`.
 
-**Call shape [`cute_aseprite_free`](../image.lm2#L76743):**
+**Call shape [`cute_aseprite_free`](../image.lm2#L76068):**
 
 ```lm2
 image\sprite\cute_aseprite\cute_aseprite_free(input_aseprite)
 ```
 
-**Implementation in header:** [cute_aseprite.h:1294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=en#line-1294)
+**Implementation in header:** [cute_aseprite.h:1294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=en#line-1294) · [LMX adapter: image.lm2:76064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76064)
 
-Source: [cute_aseprite.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_aseprite.h#L109)
+Source: [cute_aseprite.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=en#line-109) · [LMX adapter: image.lm2:76064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76064)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_aseprite](https://github.com/RandyGaul/cute_headers)
 
@@ -67,7 +67,7 @@ Source: [cute_aseprite.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `path` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 | `mem_ctx` | `@` | Application context forwarded to the Aseprite loader's allocation callbacks. † |
 
 **LMX result type:** `@ase_t`.
@@ -78,15 +78,15 @@ ase_t * cute_aseprite_load_from_file ( const char * path , void * mem_ctx )
 
 **Native result:** `ase_t *`.
 
-**Call shape [`cute_aseprite_load_from_file`](../image.lm2#L76720):**
+**Call shape [`cute_aseprite_load_from_file`](../image.lm2#L76045):**
 
 ```lm2
 image\sprite\cute_aseprite\cute_aseprite_load_from_file(input_path input_mem_ctx)
 ```
 
-**Implementation in header:** [cute_aseprite.h:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=en#line-866)
+**Implementation in header:** [cute_aseprite.h:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=en#line-866) · [LMX adapter: image.lm2:76038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76038)
 
-Source: [cute_aseprite.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_aseprite.h#L107)
+Source: [cute_aseprite.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=en#line-107) · [LMX adapter: image.lm2:76038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76038)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_aseprite](https://github.com/RandyGaul/cute_headers)
 
@@ -98,7 +98,7 @@ Source: [cute_aseprite.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `memory` | `const_void_ptr` | Encoded Aseprite file bytes to parse from memory. † |
+| `memory` | `const: @` | Encoded Aseprite file bytes to parse from memory. † |
 | `size` | `int` | Number of encoded Aseprite input bytes. † |
 | `mem_ctx` | `@` | Application context forwarded to the Aseprite loader's allocation callbacks. † |
 
@@ -110,15 +110,15 @@ ase_t * cute_aseprite_load_from_memory ( const void * memory , int size , void *
 
 **Native result:** `ase_t *`.
 
-**Call shape [`cute_aseprite_load_from_memory`](../image.lm2#L76734):**
+**Call shape [`cute_aseprite_load_from_memory`](../image.lm2#L76059):**
 
 ```lm2
 image\sprite\cute_aseprite\cute_aseprite_load_from_memory(input_memory input_size input_mem_ctx)
 ```
 
-**Implementation in header:** [cute_aseprite.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=en#line-938)
+**Implementation in header:** [cute_aseprite.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=en#line-938) · [LMX adapter: image.lm2:76050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76050)
 
-Source: [cute_aseprite.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_aseprite.h#L108)
+Source: [cute_aseprite.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=en#line-108) · [LMX adapter: image.lm2:76050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76050)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_aseprite](https://github.com/RandyGaul/cute_headers)
 

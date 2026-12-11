@@ -49,8 +49,8 @@ C99Help_knowledge_extra_matio:
     Examples:
         usage:
             int: rank
-            const_int_ptr: dims
-            const_int_ptr: subs
+            const: @int: dims
+            const: @int: subs
             return: document\matrix\matio\EXTERN_int
             run:
                 return: document\matrix\Mat_CalcSingleSubscript(rank dims subs)
@@ -64,13 +64,13 @@ C99Help_knowledge_extra_matio:
         []char: oracle "Convert one-based subscripts [2,3] in dimensions [2,3] to zero-based linear offset 5."
         behavior:
             int: rank
-            const_int_ptr: dims
-            const_int_ptr: subs
+            const: @int: dims
+            const: @int: subs
             return: int
             check:
                 int: input00_00 rank
-                const_int_ptr: input00_01 dims
-                const_int_ptr: input00_02 subs
+                const: @int: input00_01 dims
+                const: @int: input00_02 subs
                 document\matrix\matio\EXTERN_int: actual00 C99Help_knowledge_extra_matio\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (5)
                     return: 0

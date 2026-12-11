@@ -46,8 +46,8 @@ C99Help_numeric_extra_libbf:
     ---
     Examples:
         usage:
-            @number\real\libbf\const_bf_t: a
-            @number\real\libbf\const_bf_t: b
+            const: @number\real\libbf\bf_t: a
+            const: @number\real\libbf\bf_t: b
             return: int
             run:
                 return: number\real\cmp(a b)
@@ -60,12 +60,12 @@ C99Help_numeric_extra_libbf:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Compare finite LibBF values 2 and 3."
         behavior:
-            @number\real\libbf\const_bf_t: a
-            @number\real\libbf\const_bf_t: b
+            const: @number\real\libbf\bf_t: a
+            const: @number\real\libbf\bf_t: b
             return: int
             check:
-                @number\real\libbf\const_bf_t: input00_00 a
-                @number\real\libbf\const_bf_t: input00_01 b
+                const: @number\real\libbf\bf_t: input00_00 a
+                const: @number\real\libbf\bf_t: input00_01 b
                 int: actual00 C99Help_numeric_extra_libbf\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (-1)
                     return: 0

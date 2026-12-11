@@ -1,2 +1,2 @@
-@db\document\mongo_c_driver\const_mongoc_uri_t: address db\document\mongo_c_driver\mongoc_client_get_uri(client)
+const: @db\document\mongo_c_driver\mongoc_uri_t: address db\document\mongo_c_driver\mongoc_client_get_uri(client)
 int: hasAddress address != 0

@@ -1,5 +1,5 @@
 RemoveRumble:
-    @audio\miniaudio\const_ma_hpf_config: highPass
+    const: @audio\miniaudio\ma_hpf_config: highPass
     return: int
     run:
         size_t: bytes 0

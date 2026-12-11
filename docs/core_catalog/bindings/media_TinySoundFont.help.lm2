@@ -46,7 +46,7 @@ C99Help_media_TinySoundFont:
     ---
     Examples:
         usage:
-            const_void_ptr: buffer
+            const: @: buffer
             int: size
             return: @audio\TinySoundFont\TMLDEF_tml_message
             run:
@@ -60,11 +60,11 @@ C99Help_media_TinySoundFont:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Reject fourteen zero bytes as an invalid MThd header."
         behavior:
-            const_void_ptr: buffer
+            const: @: buffer
             int: size
             return: int
             check:
-                const_void_ptr: input00_00 buffer
+                const: @: input00_00 buffer
                 int: input00_01 size
                 @audio\TinySoundFont\TMLDEF_tml_message: actual00 C99Help_media_TinySoundFont\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != 0

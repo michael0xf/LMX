@@ -44,8 +44,8 @@ njDecode: декодировать изображение JPEG. Декодиру
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jpeg` | `const_void_ptr` | Закодированные входные данные JPEG. † |
-| `size` | `const_int` | Длина закодированных данных JPEG в байтах. † |
+| `jpeg` | `const: @` | Закодированные входные данные JPEG. † |
+| `size` | `const: int` | Длина закодированных данных JPEG в байтах. † |
 
 **Тип результата LMX:** `nj_result_t`.
 
@@ -55,7 +55,7 @@ nj_result_t njDecode ( const void * jpeg , const int size )
 
 **Результат:** error code в случае неудачи или NJ_OK (ноль) в случае успеха.
 
-**Форма вызова [`njDecode`](../image.lm2#L73196):**
+**Форма вызова [`njDecode`](../image.lm2#L72516):**
 
 ```lm2
 image\nanojpeg\njDecode(input_jpeg input_size)
@@ -63,7 +63,7 @@ image\nanojpeg\njDecode(input_jpeg input_size)
 
 **Реализация C:** [nanojpeg.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-881)
 
-Источник: [nanojpeg.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L132) · [nanojpeg.c:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L138)
+Источник: [nanojpeg.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-132) · [nanojpeg.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-138)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: JPEG](https://ru.wikipedia.org/wiki/JPEG) · [Репозиторий: nanojpeg](https://svn.emphy.de/nanojpeg/!svn/bc/21/trunk/nanojpeg/)
 
@@ -83,7 +83,7 @@ void njDone ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`njDone`](../image.lm2#L73259):**
+**Форма вызова [`njDone`](../image.lm2#L72579):**
 
 ```lm2
 image\nanojpeg\njDone()
@@ -91,7 +91,7 @@ image\nanojpeg\njDone()
 
 **Реализация C:** [nanojpeg.c:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-873)
 
-Источник: [nanojpeg.c:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L167) · [nanojpeg.c:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L171)
+Источник: [nanojpeg.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-167) · [nanojpeg.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-171)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: JPEG](https://ru.wikipedia.org/wiki/JPEG) · [Репозиторий: nanojpeg](https://svn.emphy.de/nanojpeg/!svn/bc/21/trunk/nanojpeg/)
 
@@ -113,7 +113,7 @@ int njGetHeight ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`njGetHeight`](../image.lm2#L73217):**
+**Форма вызова [`njGetHeight`](../image.lm2#L72537):**
 
 ```lm2
 image\nanojpeg\njGetHeight()
@@ -133,7 +133,7 @@ int: atLeast16 measured >= 16
 
 **Реализация C:** [nanojpeg.c:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-912)
 
-Источник: [nanojpeg.c:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L144) · [nanojpeg.c:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L146)
+Источник: [nanojpeg.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-144) · [nanojpeg.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-146)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: JPEG](https://ru.wikipedia.org/wiki/JPEG) · [Репозиторий: nanojpeg](https://svn.emphy.de/nanojpeg/!svn/bc/21/trunk/nanojpeg/)
 
@@ -155,7 +155,7 @@ unsigned char * njGetImage ( void )
 
 **Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`njGetImage`](../image.lm2#L73250):**
+**Форма вызова [`njGetImage`](../image.lm2#L72570):**
 
 ```lm2
 image\nanojpeg\njGetImage()
@@ -163,7 +163,7 @@ image\nanojpeg\njGetImage()
 
 **Реализация C:** [nanojpeg.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-914)
 
-Источник: [nanojpeg.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L153) · [nanojpeg.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L160)
+Источник: [nanojpeg.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-153) · [nanojpeg.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-160)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: JPEG](https://ru.wikipedia.org/wiki/JPEG) · [Репозиторий: nanojpeg](https://svn.emphy.de/nanojpeg/!svn/bc/21/trunk/nanojpeg/)
 
@@ -185,7 +185,7 @@ int njGetImageSize ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`njGetImageSize`](../image.lm2#L73224):**
+**Форма вызова [`njGetImageSize`](../image.lm2#L72544):**
 
 ```lm2
 image\nanojpeg\njGetImageSize()
@@ -193,7 +193,7 @@ image\nanojpeg\njGetImageSize()
 
 **Реализация C:** [nanojpeg.c:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-915)
 
-Источник: [nanojpeg.c:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L162) · [nanojpeg.c:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L165)
+Источник: [nanojpeg.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-162) · [nanojpeg.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-165)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: JPEG](https://ru.wikipedia.org/wiki/JPEG) · [Репозиторий: nanojpeg](https://svn.emphy.de/nanojpeg/!svn/bc/21/trunk/nanojpeg/)
 
@@ -215,7 +215,7 @@ int njGetWidth ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`njGetWidth`](../image.lm2#L73231):**
+**Форма вызова [`njGetWidth`](../image.lm2#L72551):**
 
 ```lm2
 image\nanojpeg\njGetWidth()
@@ -223,7 +223,7 @@ image\nanojpeg\njGetWidth()
 
 **Реализация C:** [nanojpeg.c:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-911)
 
-Источник: [nanojpeg.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L140) · [nanojpeg.c:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L142)
+Источник: [nanojpeg.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-140) · [nanojpeg.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-142)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: JPEG](https://ru.wikipedia.org/wiki/JPEG) · [Репозиторий: nanojpeg](https://svn.emphy.de/nanojpeg/!svn/bc/21/trunk/nanojpeg/)
 
@@ -243,7 +243,7 @@ void njInit ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`njInit`](../image.lm2#L73266):**
+**Форма вызова [`njInit`](../image.lm2#L72586):**
 
 ```lm2
 image\nanojpeg\njInit()
@@ -251,7 +251,7 @@ image\nanojpeg\njInit()
 
 **Реализация C:** [nanojpeg.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-869)
 
-Источник: [nanojpeg.c:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L127) · [nanojpeg.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L130)
+Источник: [nanojpeg.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-127) · [nanojpeg.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-130)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: JPEG](https://ru.wikipedia.org/wiki/JPEG) · [Репозиторий: nanojpeg](https://svn.emphy.de/nanojpeg/!svn/bc/21/trunk/nanojpeg/)
 
@@ -306,7 +306,7 @@ int njIsColor ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`njIsColor`](../image.lm2#L73238):**
+**Форма вызова [`njIsColor`](../image.lm2#L72558):**
 
 ```lm2
 image\nanojpeg\njIsColor()
@@ -314,6 +314,6 @@ image\nanojpeg\njIsColor()
 
 **Реализация C:** [nanojpeg.c:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-913)
 
-Источник: [nanojpeg.c:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L148) · [nanojpeg.c:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c#L151)
+Источник: [nanojpeg.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-148) · [nanojpeg.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-151)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: JPEG](https://ru.wikipedia.org/wiki/JPEG) · [Репозиторий: nanojpeg](https://svn.emphy.de/nanojpeg/!svn/bc/21/trunk/nanojpeg/)

@@ -1,5 +1,5 @@
 DirectSignal:
-    @audio\miniaudio\const_ma_delay: delay
+    const: @audio\miniaudio\ma_delay: delay
     return: float
     run:
         float: dry audio\miniaudio\ma_delay_get_dry(delay)

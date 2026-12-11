@@ -53,7 +53,7 @@ DRFLAC_API void drflac_close ( drflac * pFlac )
 
 **Native result:** `void`.
 
-**Call shape [`drflac_close`](../audio.lm2#L2156):**
+**Call shape [`drflac_close`](../audio.lm2#L2186):**
 
 ```lm2
 audio\dr_flac\drflac_close(input_pFlac)
@@ -84,11 +84,11 @@ drflac_open_memory_with_metadata()
 
 </details>
 
-**Implementation in header:** [dr_flac.h:9587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9587)
+**Implementation in header:** [dr_flac.h:9587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9587) · [LMX adapter: audio.lm2:2181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2181)
 
-Source: [dr_flac.h:877](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L877) · [dr_flac.h:903](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L903) · [dr_flac.h:883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L883)
+Source: [dr_flac.h:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-877) · [LMX adapter: audio.lm2:2181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2181) · [dr_flac.h:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-903) · [LMX adapter: audio.lm2:2181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2181) · [dr_flac.h:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-883) · [LMX adapter: audio.lm2:2181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2181)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_close](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L903)
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:903 (dr_flac: drflac_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-903) · [LMX adapter: audio.lm2:2181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2181)
 
 
 <a id="method-capi_b8ac4e94f7c1f22e"></a>
@@ -101,7 +101,7 @@ Frees memory that was allocated internally by dr_flac.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@` | Memory allocated by this decoder library to release. † |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
+| `pAllocationCallbacks` | `const: @drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 ```c
 DRFLAC_API void drflac_free ( void * p , const drflac_allocation_callbacks * pAllocationCallbacks )
@@ -109,7 +109,7 @@ DRFLAC_API void drflac_free ( void * p , const drflac_allocation_callbacks * pAl
 
 **Native result:** `void`.
 
-**Call shape [`drflac_free`](../audio.lm2#L2021):**
+**Call shape [`drflac_free`](../audio.lm2#L2045):**
 
 ```lm2
 audio\dr_flac\drflac_free(input_p input_pAllocationCallbacks)
@@ -122,11 +122,11 @@ Set pAllocationCallbacks to the same object that was passed to drflac_open_*_and
 
 </details>
 
-**Implementation in header:** [dr_flac.h:12946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12946)
+**Implementation in header:** [dr_flac.h:12946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12946) · [LMX adapter: audio.lm2:2037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2037)
 
-Source: [dr_flac.h:1201](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1201) · [dr_flac.h:1206](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1206)
+Source: [dr_flac.h:1201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1201) · [LMX adapter: audio.lm2:2037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2037) · [dr_flac.h:1206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1206) · [LMX adapter: audio.lm2:2037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2037)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_free](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1206)
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1206 (dr_flac: drflac_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1206) · [LMX adapter: audio.lm2:2037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2037)
 
 
 <a id="method-capi_9a30ab5a82f773fb"></a>
@@ -140,7 +140,7 @@ Initializes a cuesheet track iterator. This can be used for iterating over the c
 |---|---|---|
 | `pIter` | `@drflac_cuesheet_track_iterator` | CUESHEET iterator retaining the current track position and tracks still available. † |
 | `trackCount` | `drflac_uint32` | Number of CUESHEET track records available in the metadata block. † |
-| `pTrackData` | `const_void_ptr` | Encoded CUESHEET track data from the FLAC metadata block. † |
+| `pTrackData` | `const: @` | Encoded CUESHEET track data from the FLAC metadata block. † |
 
 ```c
 DRFLAC_API void drflac_init_cuesheet_track_iterator ( drflac_cuesheet_track_iterator * pIter , drflac_uint32 trackCount , const void * pTrackData )
@@ -148,17 +148,17 @@ DRFLAC_API void drflac_init_cuesheet_track_iterator ( drflac_cuesheet_track_iter
 
 **Native result:** `void`.
 
-**Call shape [`drflac_init_cuesheet_track_iterator`](../audio.lm2#L2036):**
+**Call shape [`drflac_init_cuesheet_track_iterator`](../audio.lm2#L2061):**
 
 ```lm2
 audio\dr_flac\drflac_init_cuesheet_track_iterator(input_pIter input_trackCount input_pTrackData)
 ```
 
-**Implementation in header:** [dr_flac.h:12999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12999)
+**Implementation in header:** [dr_flac.h:12999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12999) · [LMX adapter: audio.lm2:2050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2050)
 
-Source: [dr_flac.h:1255](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1255) · [dr_flac.h:1259](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1259)
+Source: [dr_flac.h:1255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1255) · [LMX adapter: audio.lm2:2050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2050) · [dr_flac.h:1259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1259) · [LMX adapter: audio.lm2:2050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2050)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_init_cuesheet_track_iterator](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1259)
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1259 (dr_flac: drflac_init_cuesheet_track_iterator)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1259) · [LMX adapter: audio.lm2:2050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2050)
 
 
 <a id="method-capi_af1c823c0d985232"></a>
@@ -172,7 +172,7 @@ Initializes a vorbis comment iterator. This can be used for iterating over the v
 |---|---|---|
 | `pIter` | `@drflac_vorbis_comment_iterator` | Vorbis-comment iterator retaining the next comment position and remaining comment count. † |
 | `commentCount` | `drflac_uint32` | Number of Vorbis-comment records in the supplied metadata. † |
-| `pComments` | `const_void_ptr` | Encoded length-prefixed Vorbis-comment records from the FLAC metadata block. † |
+| `pComments` | `const: @` | Encoded length-prefixed Vorbis-comment records from the FLAC metadata block. † |
 
 ```c
 DRFLAC_API void drflac_init_vorbis_comment_iterator ( drflac_vorbis_comment_iterator * pIter , drflac_uint32 commentCount , const void * pComments )
@@ -180,17 +180,17 @@ DRFLAC_API void drflac_init_vorbis_comment_iterator ( drflac_vorbis_comment_iter
 
 **Native result:** `void`.
 
-**Call shape [`drflac_init_vorbis_comment_iterator`](../audio.lm2#L2123):**
+**Call shape [`drflac_init_vorbis_comment_iterator`](../audio.lm2#L2151):**
 
 ```lm2
 audio\dr_flac\drflac_init_vorbis_comment_iterator(input_pIter input_commentCount input_pComments)
 ```
 
-**Implementation in header:** [dr_flac.h:12958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12958)
+**Implementation in header:** [dr_flac.h:12958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12958) · [LMX adapter: audio.lm2:2140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2140)
 
-Source: [dr_flac.h:1216](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1216) · [dr_flac.h:1220](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1220)
+Source: [dr_flac.h:1216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1216) · [LMX adapter: audio.lm2:2140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2140) · [dr_flac.h:1220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1220) · [LMX adapter: audio.lm2:2140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2140)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_init_vorbis_comment_iterator](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1220)
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1220 (dr_flac: drflac_init_vorbis_comment_iterator)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1220) · [LMX adapter: audio.lm2:2140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2140)
 
 
 <a id="method-capi_a992fafae4402adf"></a>
@@ -213,17 +213,17 @@ DRFLAC_API drflac_bool32 drflac_next_cuesheet_track ( drflac_cuesheet_track_iter
 
 **Native result:** `drflac_bool32`.
 
-**Call shape [`drflac_next_cuesheet_track`](../audio.lm2#L2050):**
+**Call shape [`drflac_next_cuesheet_track`](../audio.lm2#L2077):**
 
 ```lm2
 audio\dr_flac\drflac_next_cuesheet_track(input_pIter input_pCuesheetTrack)
 ```
 
-**Implementation in header:** [dr_flac.h:13009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-13009)
+**Implementation in header:** [dr_flac.h:13009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-13009) · [LMX adapter: audio.lm2:2066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2066)
 
-Source: [dr_flac.h:1261](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1261) · [dr_flac.h:1262](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1262)
+Source: [dr_flac.h:1261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1261) · [LMX adapter: audio.lm2:2066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2066) · [dr_flac.h:1262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1262) · [LMX adapter: audio.lm2:2066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2066)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_next_cuesheet_track](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1262)
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1262 (dr_flac: drflac_next_cuesheet_track)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1262) · [LMX adapter: audio.lm2:2066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2066)
 
 
 <a id="method-capi_f8b08c531ffee621"></a>
@@ -238,7 +238,7 @@ Goes to the next vorbis comment in the given iterator. If null is returned it me
 | `pIter` | `@drflac_vorbis_comment_iterator` | Vorbis-comment iterator retaining the next comment position and remaining comment count. † |
 | `pCommentLengthOut` | `@drflac_uint32` | Receives the byte length of the returned comment, which has no terminating zero byte. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 DRFLAC_API const char * drflac_next_vorbis_comment ( drflac_vorbis_comment_iterator * pIter , drflac_uint32 * pCommentLengthOut )
@@ -246,17 +246,17 @@ DRFLAC_API const char * drflac_next_vorbis_comment ( drflac_vorbis_comment_itera
 
 **Native result:** `const char *`.
 
-**Call shape [`drflac_next_vorbis_comment`](../audio.lm2#L2137):**
+**Call shape [`drflac_next_vorbis_comment`](../audio.lm2#L2167):**
 
 ```lm2
 audio\dr_flac\drflac_next_vorbis_comment(input_pIter input_pCommentLengthOut)
 ```
 
-**Implementation in header:** [dr_flac.h:12968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12968)
+**Implementation in header:** [dr_flac.h:12968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12968) · [LMX adapter: audio.lm2:2156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2156)
 
-Source: [dr_flac.h:1222](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1222) · [dr_flac.h:1226](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1226)
+Source: [dr_flac.h:1222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1222) · [LMX adapter: audio.lm2:2156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2156) · [dr_flac.h:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1226) · [LMX adapter: audio.lm2:2156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2156)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_next_vorbis_comment](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1226)
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1226 (dr_flac: drflac_next_vorbis_comment)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1226) · [LMX adapter: audio.lm2:2156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2156)
 
 
 <a id="method-capi_e55c01161d8af916"></a>
@@ -272,7 +272,7 @@ Opens a FLAC decoder.
 | `onSeek` | `drflac_seek_proc` | [in] The function to call when the read position of the client data needs to move. |
 | `onTell` | `drflac_tell_proc` | [in] The function to call when the read position of the client needs to be queried. |
 | `pUserData` | `@` | [in] A pointer to application defined data that will be passed to onRead and onSeek. |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | [in] A pointer to application defined callbacks for managing memory allocations. |
+| `pAllocationCallbacks` | `const: @drflac_allocation_callbacks` | [in] A pointer to application defined callbacks for managing memory allocations. |
 
 **LMX result type:** `@drflac`.
 
@@ -282,7 +282,7 @@ DRFLAC_API drflac * drflac_open ( drflac_read_proc onRead , drflac_seek_proc onS
 
 **Native result:** `drflac *`.
 
-**Call shape [`drflac_open`](../audio.lm2#L1935):**
+**Call shape [`drflac_open`](../audio.lm2#L1955):**
 
 ```lm2
 audio\dr_flac\drflac_open(input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
@@ -337,11 +337,11 @@ drflac_close()
 
 </details>
 
-**Implementation in header:** [dr_flac.h:9569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9569)
+**Implementation in header:** [dr_flac.h:9569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9569) · [LMX adapter: audio.lm2:1940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1940)
 
-Source: [dr_flac.h:710](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L710) · [dr_flac.h:761](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L761) · [dr_flac.h:716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L716) · [dr_flac.h:719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L719) · [dr_flac.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L722) · [dr_flac.h:728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L728) · [dr_flac.h:725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L725)
+Source: [dr_flac.h:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-710) · [LMX adapter: audio.lm2:1940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1940) · [dr_flac.h:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-761) · [LMX adapter: audio.lm2:1940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1940) · [dr_flac.h:716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-716) · [LMX adapter: audio.lm2:1940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1940) · [dr_flac.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-719) · [LMX adapter: audio.lm2:1940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1940) · [dr_flac.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-722) · [LMX adapter: audio.lm2:1940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1940) · [dr_flac.h:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-728) · [LMX adapter: audio.lm2:1940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1940) · [dr_flac.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-725) · [LMX adapter: audio.lm2:1940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1940)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L761)
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:761 (dr_flac: drflac_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-761) · [LMX adapter: audio.lm2:1940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1940)
 
 
 <a id="method-capi_89b4dc8f781f88b4"></a>
@@ -360,7 +360,7 @@ Same as drflac_open_and_read_pcm_frames_s32(), except returns 32-bit floating-po
 | `channels` | `@uint` | Receives the channel count of the decoded FLAC audio. † |
 | `sampleRate` | `@uint` | Receives the decoded audio sample rate, in hertz. † |
 | `totalPCMFrameCount` | `@drflac_uint64` | Receives the number of PCM frames in the decoded output. † |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
+| `pAllocationCallbacks` | `const: @drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@float`.
 
@@ -370,17 +370,17 @@ DRFLAC_API float * drflac_open_and_read_pcm_frames_f32 ( drflac_read_proc onRead
 
 **Native result:** `float *`.
 
-**Call shape [`drflac_open_and_read_pcm_frames_f32`](../audio.lm2#L2009):**
+**Call shape [`drflac_open_and_read_pcm_frames_f32`](../audio.lm2#L2032):**
 
 ```lm2
 audio\dr_flac\drflac_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
-**Implementation in header:** [dr_flac.h:12789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12789)
+**Implementation in header:** [dr_flac.h:12789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12789) · [LMX adapter: audio.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2011)
 
-Source: [dr_flac.h:1178](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1178) · [dr_flac.h:1179](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1179)
+Source: [dr_flac.h:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1178) · [LMX adapter: audio.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2011) · [dr_flac.h:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1179) · [LMX adapter: audio.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2011)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1179)
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1179 (dr_flac: drflac_open_and_read_pcm_frames_f32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1179) · [LMX adapter: audio.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2011)
 
 
 <a id="method-capi_1100b14cd28755b1"></a>
@@ -399,7 +399,7 @@ Same as drflac_open_and_read_pcm_frames_s32(), except returns signed 16-bit inte
 | `channels` | `@uint` | Receives the channel count of the decoded FLAC audio. † |
 | `sampleRate` | `@uint` | Receives the decoded audio sample rate, in hertz. † |
 | `totalPCMFrameCount` | `@drflac_uint64` | Receives the number of PCM frames in the decoded output. † |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
+| `pAllocationCallbacks` | `const: @drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@drflac_int16`.
 
@@ -409,17 +409,17 @@ DRFLAC_API drflac_int16 * drflac_open_and_read_pcm_frames_s16 ( drflac_read_proc
 
 **Native result:** `drflac_int16 *`.
 
-**Call shape [`drflac_open_and_read_pcm_frames_s16`](../audio.lm2#L1960):**
+**Call shape [`drflac_open_and_read_pcm_frames_s16`](../audio.lm2#L1981):**
 
 ```lm2
 audio\dr_flac\drflac_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
-**Implementation in header:** [dr_flac.h:12767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12767)
+**Implementation in header:** [dr_flac.h:12767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12767) · [LMX adapter: audio.lm2:1960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1960)
 
-Source: [dr_flac.h:1175](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1175) · [dr_flac.h:1176](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1176)
+Source: [dr_flac.h:1175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1175) · [LMX adapter: audio.lm2:1960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1960) · [dr_flac.h:1176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1176) · [LMX adapter: audio.lm2:1960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1960)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1176)
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1176 (dr_flac: drflac_open_and_read_pcm_frames_s16)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1176) · [LMX adapter: audio.lm2:1960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1960)
 
 
 <a id="method-capi_d0eded0a34f584ee"></a>
@@ -438,7 +438,7 @@ Opens a FLAC stream from the given callbacks and fully decodes it in a single op
 | `channels` | `@uint` | Receives the channel count of the decoded FLAC audio. † |
 | `sampleRate` | `@uint` | Receives the decoded audio sample rate, in hertz. † |
 | `totalPCMFrameCount` | `@drflac_uint64` | Receives the number of PCM frames in the decoded output. † |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
+| `pAllocationCallbacks` | `const: @drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@drflac_int32`.
 
@@ -448,7 +448,7 @@ DRFLAC_API drflac_int32 * drflac_open_and_read_pcm_frames_s32 ( drflac_read_proc
 
 **Native result:** `drflac_int32 *`.
 
-**Call shape [`drflac_open_and_read_pcm_frames_s32`](../audio.lm2#L1985):**
+**Call shape [`drflac_open_and_read_pcm_frames_s32`](../audio.lm2#L2007):**
 
 ```lm2
 audio\dr_flac\drflac_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -467,11 +467,11 @@ Do not call this function on a broadcast type of stream (like internet radio str
 
 </details>
 
-**Implementation in header:** [dr_flac.h:12745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12745)
+**Implementation in header:** [dr_flac.h:12745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12745) · [LMX adapter: audio.lm2:1985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1985)
 
-Source: [dr_flac.h:1161](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1161) · [dr_flac.h:1173](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1173)
+Source: [dr_flac.h:1161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1161) · [LMX adapter: audio.lm2:1985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1985) · [dr_flac.h:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1173) · [LMX adapter: audio.lm2:1985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1985)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_and_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1173)
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1173 (dr_flac: drflac_open_and_read_pcm_frames_s32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1173) · [LMX adapter: audio.lm2:1985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1985)
 
 
 <a id="method-capi_541b7bb70ab5f213"></a>
@@ -483,8 +483,8 @@ Opens a FLAC decoder from the file at the given path.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pFileName` | `const_char_ptr` | [in] The path of the file to open, either absolute or relative to the current directory. |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | [in] A pointer to application defined callbacks for managing memory allocations. |
+| `pFileName` | `const: @char` | [in] The path of the file to open, either absolute or relative to the current directory. |
+| `pAllocationCallbacks` | `const: @drflac_allocation_callbacks` | [in] A pointer to application defined callbacks for managing memory allocations. |
 
 **LMX result type:** `@drflac`.
 
@@ -494,7 +494,7 @@ DRFLAC_API drflac * drflac_open_file ( const char * pFileName , const drflac_all
 
 **Native result:** `drflac *`.
 
-**Call shape [`drflac_open_file`](../audio.lm2#L1664):**
+**Call shape [`drflac_open_file`](../audio.lm2#L1674):**
 
 ```lm2
 audio\dr_flac\drflac_open_file(input_pFileName input_pAllocationCallbacks)
@@ -532,11 +532,11 @@ drflac_close()
 
 </details>
 
-**Implementation in header:** [dr_flac.h:9364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9364)
+**Implementation in header:** [dr_flac.h:9364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9364) · [LMX adapter: audio.lm2:1664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1664)
 
-Source: [dr_flac.h:1014](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1014) · [dr_flac.h:1049](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1049) · [dr_flac.h:1023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1023) · [dr_flac.h:1020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1020)
+Source: [dr_flac.h:1014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1014) · [LMX adapter: audio.lm2:1664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1664) · [dr_flac.h:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1049) · [LMX adapter: audio.lm2:1664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1664) · [dr_flac.h:1023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1023) · [LMX adapter: audio.lm2:1664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1664) · [dr_flac.h:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1020) · [LMX adapter: audio.lm2:1664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1664)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_file](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1049)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1049 (dr_flac: drflac_open_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1049) · [LMX adapter: audio.lm2:1664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1664)
 
 
 <a id="method-capi_7aaf991770aa51a3"></a>
@@ -548,11 +548,11 @@ Same as drflac_open_file_and_read_pcm_frames_s32(), except returns 32-bit floati
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `filename` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 | `channels` | `@uint` | Receives the channel count of the decoded FLAC audio. † |
 | `sampleRate` | `@uint` | Receives the decoded audio sample rate, in hertz. † |
 | `totalPCMFrameCount` | `@drflac_uint64` | Receives the number of PCM frames in the decoded output. † |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
+| `pAllocationCallbacks` | `const: @drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@float`.
 
@@ -562,17 +562,17 @@ DRFLAC_API float * drflac_open_file_and_read_pcm_frames_f32 ( const char * filen
 
 **Native result:** `float *`.
 
-**Call shape [`drflac_open_file_and_read_pcm_frames_f32`](../audio.lm2#L1719):**
+**Call shape [`drflac_open_file_and_read_pcm_frames_f32`](../audio.lm2#L1732):**
 
 ```lm2
 audio\dr_flac\drflac_open_file_and_read_pcm_frames_f32(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
-**Implementation in header:** [dr_flac.h:12856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12856)
+**Implementation in header:** [dr_flac.h:12856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12856) · [LMX adapter: audio.lm2:1717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1717)
 
-Source: [dr_flac.h:1188](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1188) · [dr_flac.h:1189](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1189)
+Source: [dr_flac.h:1188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1188) · [LMX adapter: audio.lm2:1717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1717) · [dr_flac.h:1189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1189) · [LMX adapter: audio.lm2:1717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1717)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_file_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1189)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1189 (dr_flac: drflac_open_file_and_read_pcm_frames_f32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1189) · [LMX adapter: audio.lm2:1717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1717)
 
 
 <a id="method-capi_154eaa19d93be1fa"></a>
@@ -584,11 +584,11 @@ Same as drflac_open_file_and_read_pcm_frames_s32(), except returns signed 16-bit
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `filename` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 | `channels` | `@uint` | Receives the channel count of the decoded FLAC audio. † |
 | `sampleRate` | `@uint` | Receives the decoded audio sample rate, in hertz. † |
 | `totalPCMFrameCount` | `@drflac_uint64` | Receives the number of PCM frames in the decoded output. † |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
+| `pAllocationCallbacks` | `const: @drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@drflac_int16`.
 
@@ -598,17 +598,17 @@ DRFLAC_API drflac_int16 * drflac_open_file_and_read_pcm_frames_s16 ( const char 
 
 **Native result:** `drflac_int16 *`.
 
-**Call shape [`drflac_open_file_and_read_pcm_frames_s16`](../audio.lm2#L1683):**
+**Call shape [`drflac_open_file_and_read_pcm_frames_s16`](../audio.lm2#L1694):**
 
 ```lm2
 audio\dr_flac\drflac_open_file_and_read_pcm_frames_s16(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
-**Implementation in header:** [dr_flac.h:12834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12834)
+**Implementation in header:** [dr_flac.h:12834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12834) · [LMX adapter: audio.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1679)
 
-Source: [dr_flac.h:1185](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1185) · [dr_flac.h:1186](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1186)
+Source: [dr_flac.h:1185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1185) · [LMX adapter: audio.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1679) · [dr_flac.h:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1186) · [LMX adapter: audio.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1679)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_file_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1186)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1186 (dr_flac: drflac_open_file_and_read_pcm_frames_s16)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1186) · [LMX adapter: audio.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1679)
 
 
 <a id="method-capi_494f31faa603ddb6"></a>
@@ -620,11 +620,11 @@ Same as drflac_open_and_read_pcm_frames_s32() except opens the decoder from a fi
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `filename` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 | `channels` | `@uint` | Receives the channel count of the decoded FLAC audio. † |
 | `sampleRate` | `@uint` | Receives the decoded audio sample rate, in hertz. † |
 | `totalPCMFrameCount` | `@drflac_uint64` | Receives the number of PCM frames in the decoded output. † |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
+| `pAllocationCallbacks` | `const: @drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@drflac_int32`.
 
@@ -634,17 +634,17 @@ DRFLAC_API drflac_int32 * drflac_open_file_and_read_pcm_frames_s32 ( const char 
 
 **Native result:** `drflac_int32 *`.
 
-**Call shape [`drflac_open_file_and_read_pcm_frames_s32`](../audio.lm2#L1701):**
+**Call shape [`drflac_open_file_and_read_pcm_frames_s32`](../audio.lm2#L1713):**
 
 ```lm2
 audio\dr_flac\drflac_open_file_and_read_pcm_frames_s32(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
-**Implementation in header:** [dr_flac.h:12812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12812)
+**Implementation in header:** [dr_flac.h:12812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12812) · [LMX adapter: audio.lm2:1698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1698)
 
-Source: [dr_flac.h:1182](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1182) · [dr_flac.h:1183](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1183)
+Source: [dr_flac.h:1182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1182) · [LMX adapter: audio.lm2:1698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1698) · [dr_flac.h:1183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1183) · [LMX adapter: audio.lm2:1698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1698)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_file_and_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1183)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1183 (dr_flac: drflac_open_file_and_read_pcm_frames_s32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1183) · [LMX adapter: audio.lm2:1698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1698)
 
 
 <a id="method-capi_346e0280b5c335c6"></a>
@@ -654,8 +654,8 @@ Source: [dr_flac.h:1182](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pFileName` | `const_wchar_t_ptr` | Filesystem path of the encoded audio file as a wide-character string. † |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
+| `pFileName` | `const: @wchar_t` | Filesystem path of the encoded audio file as a wide-character string. † |
+| `pAllocationCallbacks` | `const: @drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@drflac`.
 
@@ -665,17 +665,17 @@ DRFLAC_API drflac * drflac_open_file_w ( const wchar_t * pFileName , const drfla
 
 **Native result:** `drflac *`.
 
-**Call shape [`drflac_open_file_w`](../audio.lm2#L1845):**
+**Call shape [`drflac_open_file_w`](../audio.lm2#L1863):**
 
 ```lm2
 audio\dr_flac\drflac_open_file_w(input_pFileName input_pAllocationCallbacks)
 ```
 
-**Implementation in header:** [dr_flac.h:9383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9383)
+**Implementation in header:** [dr_flac.h:9383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9383) · [LMX adapter: audio.lm2:1855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1855)
 
-Source: [dr_flac.h:1050](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1050)
+Source: [dr_flac.h:1050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1050) · [LMX adapter: audio.lm2:1855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1855)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_file_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1050)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1050 (dr_flac: drflac_open_file_w)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1050) · [LMX adapter: audio.lm2:1855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1855)
 
 
 <a id="method-capi_c8ef8cb4e9b58217"></a>
@@ -687,10 +687,10 @@ Opens a FLAC decoder from the file at the given path and notifies the caller of 
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pFileName` | `const_char_ptr` | [in] The path of the file to open, either absolute or relative to the current directory. |
+| `pFileName` | `const: @char` | [in] The path of the file to open, either absolute or relative to the current directory. |
 | `onMeta` | `drflac_meta_proc` | [in] The callback to fire for each metadata block. |
 | `pUserData` | `@` | [in] A pointer to the user data to pass to the metadata callback. |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | [in] A pointer to application defined callbacks for managing memory allocations. |
+| `pAllocationCallbacks` | `const: @drflac_allocation_callbacks` | [in] A pointer to application defined callbacks for managing memory allocations. |
 
 **LMX result type:** `@drflac`.
 
@@ -700,7 +700,7 @@ DRFLAC_API drflac * drflac_open_file_with_metadata ( const char * pFileName , dr
 
 **Native result:** `drflac *`.
 
-**Call shape [`drflac_open_file_with_metadata`](../audio.lm2#L1649):**
+**Call shape [`drflac_open_file_with_metadata`](../audio.lm2#L1659):**
 
 ```lm2
 audio\dr_flac\drflac_open_file_with_metadata(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
@@ -738,11 +738,11 @@ drflac_close()
 
 </details>
 
-**Implementation in header:** [dr_flac.h:9402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9402)
+**Implementation in header:** [dr_flac.h:9402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9402) · [LMX adapter: audio.lm2:1644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1644)
 
-Source: [dr_flac.h:1052](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1052) · [dr_flac.h:1085](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1085) · [dr_flac.h:1064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1064) · [dr_flac.h:1061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1061) · [dr_flac.h:1058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1058) · [dr_flac.h:1067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1067)
+Source: [dr_flac.h:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1052) · [LMX adapter: audio.lm2:1644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1644) · [dr_flac.h:1085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1085) · [LMX adapter: audio.lm2:1644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1644) · [dr_flac.h:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1064) · [LMX adapter: audio.lm2:1644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1644) · [dr_flac.h:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1061) · [LMX adapter: audio.lm2:1644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1644) · [dr_flac.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1058) · [LMX adapter: audio.lm2:1644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1644) · [dr_flac.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1067) · [LMX adapter: audio.lm2:1644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1644)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_file_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1085)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1085 (dr_flac: drflac_open_file_with_metadata)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1085) · [LMX adapter: audio.lm2:1644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1644)
 
 
 <a id="method-capi_a1f14027539b1d43"></a>
@@ -752,10 +752,10 @@ Source: [dr_flac.h:1052](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pFileName` | `const_wchar_t_ptr` | Filesystem path of the encoded audio file as a wide-character string. † |
+| `pFileName` | `const: @wchar_t` | Filesystem path of the encoded audio file as a wide-character string. † |
 | `onMeta` | `drflac_meta_proc` | Callback receiving the metadata records found while opening the stream. † |
 | `pUserData` | `@` | Application-defined context associated with this operation or object. † |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
+| `pAllocationCallbacks` | `const: @drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@drflac`.
 
@@ -765,17 +765,17 @@ DRFLAC_API drflac * drflac_open_file_with_metadata_w ( const wchar_t * pFileName
 
 **Native result:** `drflac *`.
 
-**Call shape [`drflac_open_file_with_metadata_w`](../audio.lm2#L1833):**
+**Call shape [`drflac_open_file_with_metadata_w`](../audio.lm2#L1850):**
 
 ```lm2
 audio\dr_flac\drflac_open_file_with_metadata_w(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
 ```
 
-**Implementation in header:** [dr_flac.h:9421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9421)
+**Implementation in header:** [dr_flac.h:9421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9421) · [LMX adapter: audio.lm2:1838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1838)
 
-Source: [dr_flac.h:1086](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1086)
+Source: [dr_flac.h:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1086) · [LMX adapter: audio.lm2:1838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1838)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_file_with_metadata_w](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1086)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1086 (dr_flac: drflac_open_file_with_metadata_w)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1086) · [LMX adapter: audio.lm2:1838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1838)
 
 
 <a id="method-capi_69054cdaa7adc713"></a>
@@ -787,9 +787,9 @@ Opens a FLAC decoder from a pre-allocated block of memory
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pData` | `const_void_ptr` | [in] A pointer to the raw encoded FLAC data. |
+| `pData` | `const: @` | [in] A pointer to the raw encoded FLAC data. |
 | `dataSize` | `size_t` | [in] The size in bytes of `data`. |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | [in] A pointer to application defined callbacks for managing memory allocations. |
+| `pAllocationCallbacks` | `const: @drflac_allocation_callbacks` | [in] A pointer to application defined callbacks for managing memory allocations. |
 
 **LMX result type:** `@drflac`.
 
@@ -799,7 +799,7 @@ DRFLAC_API drflac * drflac_open_memory ( const void * pData , size_t dataSize , 
 
 **Native result:** `drflac *`.
 
-**Call shape [`drflac_open_memory`](../audio.lm2#L1756):**
+**Call shape [`drflac_open_memory`](../audio.lm2#L1769):**
 
 ```lm2
 audio\dr_flac\drflac_open_memory(input_pData input_dataSize input_pAllocationCallbacks)
@@ -834,11 +834,11 @@ drflac_close()
 
 </details>
 
-**Implementation in header:** [dr_flac.h:9505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9505)
+**Implementation in header:** [dr_flac.h:9505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9505) · [LMX adapter: audio.lm2:1758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1758)
 
-Source: [dr_flac.h:1089](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1089) · [dr_flac.h:1120](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1120) · [dr_flac.h:1098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1098) · [dr_flac.h:1101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1101) · [dr_flac.h:1095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1095)
+Source: [dr_flac.h:1089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1089) · [LMX adapter: audio.lm2:1758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1758) · [dr_flac.h:1120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1120) · [LMX adapter: audio.lm2:1758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1758) · [dr_flac.h:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1098) · [LMX adapter: audio.lm2:1758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1758) · [dr_flac.h:1101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1101) · [LMX adapter: audio.lm2:1758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1758) · [dr_flac.h:1095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1095) · [LMX adapter: audio.lm2:1758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1758)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_memory](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1120)
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1120 (dr_flac: drflac_open_memory)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1120) · [LMX adapter: audio.lm2:1758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1758)
 
 <a id="scenario-more_systems_flac_samples"></a>
 **Restore four FLAC samples**
@@ -878,12 +878,12 @@ Same as drflac_open_memory_and_read_pcm_frames_s32(), except returns 32-bit floa
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_void_ptr` | Memory buffer containing the complete encoded audio stream to decode. † |
+| `data` | `const: @` | Memory buffer containing the complete encoded audio stream to decode. † |
 | `dataSize` | `size_t` | Length or extent of the data referenced by `data`. † |
 | `channels` | `@uint` | Receives the channel count of the decoded FLAC audio. † |
 | `sampleRate` | `@uint` | Receives the decoded audio sample rate, in hertz. † |
 | `totalPCMFrameCount` | `@drflac_uint64` | Receives the number of PCM frames in the decoded output. † |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
+| `pAllocationCallbacks` | `const: @drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@float`.
 
@@ -893,17 +893,17 @@ DRFLAC_API float * drflac_open_memory_and_read_pcm_frames_f32 ( const void * dat
 
 **Native result:** `float *`.
 
-**Call shape [`drflac_open_memory_and_read_pcm_frames_f32`](../audio.lm2#L1817):**
+**Call shape [`drflac_open_memory_and_read_pcm_frames_f32`](../audio.lm2#L1833):**
 
 ```lm2
 audio\dr_flac\drflac_open_memory_and_read_pcm_frames_f32(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
-**Implementation in header:** [dr_flac.h:12923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12923)
+**Implementation in header:** [dr_flac.h:12923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12923) · [LMX adapter: audio.lm2:1816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1816)
 
-Source: [dr_flac.h:1198](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1198) · [dr_flac.h:1199](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1199)
+Source: [dr_flac.h:1198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1198) · [LMX adapter: audio.lm2:1816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1816) · [dr_flac.h:1199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1199) · [LMX adapter: audio.lm2:1816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1816)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_memory_and_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1199)
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1199 (dr_flac: drflac_open_memory_and_read_pcm_frames_f32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1199) · [LMX adapter: audio.lm2:1816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1816)
 
 
 <a id="method-capi_379b9e7fbd87a999"></a>
@@ -915,12 +915,12 @@ Same as drflac_open_memory_and_read_pcm_frames_s32(), except returns signed 16-b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_void_ptr` | Memory buffer containing the complete encoded audio stream to decode. † |
+| `data` | `const: @` | Memory buffer containing the complete encoded audio stream to decode. † |
 | `dataSize` | `size_t` | Length or extent of the data referenced by `data`. † |
 | `channels` | `@uint` | Receives the channel count of the decoded FLAC audio. † |
 | `sampleRate` | `@uint` | Receives the decoded audio sample rate, in hertz. † |
 | `totalPCMFrameCount` | `@drflac_uint64` | Receives the number of PCM frames in the decoded output. † |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
+| `pAllocationCallbacks` | `const: @drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@drflac_int16`.
 
@@ -930,17 +930,17 @@ DRFLAC_API drflac_int16 * drflac_open_memory_and_read_pcm_frames_s16 ( const voi
 
 **Native result:** `drflac_int16 *`.
 
-**Call shape [`drflac_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L1777):**
+**Call shape [`drflac_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L1791):**
 
 ```lm2
 audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
-**Implementation in header:** [dr_flac.h:12901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12901)
+**Implementation in header:** [dr_flac.h:12901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12901) · [LMX adapter: audio.lm2:1774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1774)
 
-Source: [dr_flac.h:1195](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1195) · [dr_flac.h:1196](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1196)
+Source: [dr_flac.h:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1195) · [LMX adapter: audio.lm2:1774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1774) · [dr_flac.h:1196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1196) · [LMX adapter: audio.lm2:1774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1774)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_memory_and_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1196)
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1196 (dr_flac: drflac_open_memory_and_read_pcm_frames_s16)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1196) · [LMX adapter: audio.lm2:1774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1774)
 
 
 <a id="method-capi_4675971f7bda25b4"></a>
@@ -952,12 +952,12 @@ Same as drflac_open_and_read_pcm_frames_s32() except opens the decoder from a bl
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const_void_ptr` | Memory buffer containing the complete encoded audio stream to decode. † |
+| `data` | `const: @` | Memory buffer containing the complete encoded audio stream to decode. † |
 | `dataSize` | `size_t` | Length or extent of the data referenced by `data`. † |
 | `channels` | `@uint` | Receives the channel count of the decoded FLAC audio. † |
 | `sampleRate` | `@uint` | Receives the decoded audio sample rate, in hertz. † |
 | `totalPCMFrameCount` | `@drflac_uint64` | Receives the number of PCM frames in the decoded output. † |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
+| `pAllocationCallbacks` | `const: @drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@drflac_int32`.
 
@@ -967,17 +967,17 @@ DRFLAC_API drflac_int32 * drflac_open_memory_and_read_pcm_frames_s32 ( const voi
 
 **Native result:** `drflac_int32 *`.
 
-**Call shape [`drflac_open_memory_and_read_pcm_frames_s32`](../audio.lm2#L1797):**
+**Call shape [`drflac_open_memory_and_read_pcm_frames_s32`](../audio.lm2#L1812):**
 
 ```lm2
 audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s32(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
-**Implementation in header:** [dr_flac.h:12879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12879)
+**Implementation in header:** [dr_flac.h:12879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12879) · [LMX adapter: audio.lm2:1795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1795)
 
-Source: [dr_flac.h:1192](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1192) · [dr_flac.h:1193](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1193)
+Source: [dr_flac.h:1192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1192) · [LMX adapter: audio.lm2:1795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1795) · [dr_flac.h:1193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1193) · [LMX adapter: audio.lm2:1795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1795)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_memory_and_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1193)
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1193 (dr_flac: drflac_open_memory_and_read_pcm_frames_s32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1193) · [LMX adapter: audio.lm2:1795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1795)
 
 
 <a id="method-capi_5d7ff0d83c29226a"></a>
@@ -989,11 +989,11 @@ Opens a FLAC decoder from a pre-allocated block of memory and notifies the calle
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pData` | `const_void_ptr` | [in] A pointer to the raw encoded FLAC data. |
+| `pData` | `const: @` | [in] A pointer to the raw encoded FLAC data. |
 | `dataSize` | `size_t` | [in] The size in bytes of `data`. |
 | `onMeta` | `drflac_meta_proc` | [in] The callback to fire for each metadata block. |
 | `pUserData` | `@` | [in] A pointer to the user data to pass to the metadata callback. |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | [in] A pointer to application defined callbacks for managing memory allocations. |
+| `pAllocationCallbacks` | `const: @drflac_allocation_callbacks` | [in] A pointer to application defined callbacks for managing memory allocations. |
 
 **LMX result type:** `@drflac`.
 
@@ -1003,7 +1003,7 @@ DRFLAC_API drflac * drflac_open_memory_with_metadata ( const void * pData , size
 
 **Native result:** `drflac *`.
 
-**Call shape [`drflac_open_memory_with_metadata`](../audio.lm2#L1740):**
+**Call shape [`drflac_open_memory_with_metadata`](../audio.lm2#L1753):**
 
 ```lm2
 audio\dr_flac\drflac_open_memory_with_metadata(input_pData input_dataSize input_onMeta input_pUserData input_pAllocationCallbacks)
@@ -1041,11 +1041,11 @@ drflac_close()
 
 </details>
 
-**Implementation in header:** [dr_flac.h:9536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9536)
+**Implementation in header:** [dr_flac.h:9536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9536) · [LMX adapter: audio.lm2:1737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1737)
 
-Source: [dr_flac.h:1122](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1122) · [dr_flac.h:1155](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1155) · [dr_flac.h:1131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1131) · [dr_flac.h:1134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1134) · [dr_flac.h:1140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1140) · [dr_flac.h:1128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1128) · [dr_flac.h:1137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1137)
+Source: [dr_flac.h:1122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1122) · [LMX adapter: audio.lm2:1737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1737) · [dr_flac.h:1155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1155) · [LMX adapter: audio.lm2:1737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1737) · [dr_flac.h:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1131) · [LMX adapter: audio.lm2:1737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1737) · [dr_flac.h:1134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1134) · [LMX adapter: audio.lm2:1737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1737) · [dr_flac.h:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1140) · [LMX adapter: audio.lm2:1737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1737) · [dr_flac.h:1128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1128) · [LMX adapter: audio.lm2:1737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1737) · [dr_flac.h:1137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1137) · [LMX adapter: audio.lm2:1737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1737)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_memory_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1155)
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1155 (dr_flac: drflac_open_memory_with_metadata)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1155) · [LMX adapter: audio.lm2:1737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1737)
 
 
 <a id="method-capi_c6d3b855e5f36436"></a>
@@ -1062,7 +1062,7 @@ Opens a FLAC stream with relaxed validation of the header block.
 | `onTell` | `drflac_tell_proc` | [in] The function to call when the read position of the client needs to be queried. |
 | `container` | `drflac_container` | [in] Whether or not the FLAC stream is encapsulated using standard FLAC encapsulation or Ogg encapsulation. |
 | `pUserData` | `@` | [in] A pointer to application defined data that will be passed to onRead and onSeek. |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | [in] A pointer to application defined callbacks for managing memory allocations. |
+| `pAllocationCallbacks` | `const: @drflac_allocation_callbacks` | [in] A pointer to application defined callbacks for managing memory allocations. |
 
 **LMX result type:** `@drflac`.
 
@@ -1072,7 +1072,7 @@ DRFLAC_API drflac * drflac_open_relaxed ( drflac_read_proc onRead , drflac_seek_
 
 **Native result:** `drflac *`.
 
-**Call shape [`drflac_open_relaxed`](../audio.lm2#L1868):**
+**Call shape [`drflac_open_relaxed`](../audio.lm2#L1886):**
 
 ```lm2
 audio\dr_flac\drflac_open_relaxed(input_onRead input_onSeek input_onTell input_container input_pUserData input_pAllocationCallbacks)
@@ -1119,11 +1119,11 @@ Use `drflac_open_with_metadata_relaxed()` if you need access to metadata.
 
 </details>
 
-**Implementation in header:** [dr_flac.h:9573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9573)
+**Implementation in header:** [dr_flac.h:9573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9573) · [LMX adapter: audio.lm2:1868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1868)
 
-Source: [dr_flac.h:763](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L763) · [dr_flac.h:805](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L805) · [dr_flac.h:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L778) · [dr_flac.h:769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L769) · [dr_flac.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L772) · [dr_flac.h:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L775) · [dr_flac.h:784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L784) · [dr_flac.h:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L781)
+Source: [dr_flac.h:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-763) · [LMX adapter: audio.lm2:1868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1868) · [dr_flac.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-805) · [LMX adapter: audio.lm2:1868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1868) · [dr_flac.h:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-778) · [LMX adapter: audio.lm2:1868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1868) · [dr_flac.h:769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-769) · [LMX adapter: audio.lm2:1868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1868) · [dr_flac.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-772) · [LMX adapter: audio.lm2:1868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1868) · [dr_flac.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-775) · [LMX adapter: audio.lm2:1868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1868) · [dr_flac.h:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-784) · [LMX adapter: audio.lm2:1868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1868) · [dr_flac.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-781) · [LMX adapter: audio.lm2:1868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1868)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_relaxed](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L805)
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:805 (dr_flac: drflac_open_relaxed)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-805) · [LMX adapter: audio.lm2:1868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1868)
 
 
 <a id="method-capi_9705b14678078375"></a>
@@ -1140,7 +1140,7 @@ Opens a FLAC decoder and notifies the caller of the metadata chunks (album art, 
 | `onTell` | `drflac_tell_proc` | [in] The function to call when the read position of the client needs to be queried. |
 | `onMeta` | `drflac_meta_proc` | [in] The function to call for every metadata block. |
 | `pUserData` | `@` | [in] A pointer to application defined data that will be passed to onRead, onSeek and onMeta. |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | [in] A pointer to application defined callbacks for managing memory allocations. |
+| `pAllocationCallbacks` | `const: @drflac_allocation_callbacks` | [in] A pointer to application defined callbacks for managing memory allocations. |
 
 **LMX result type:** `@drflac`.
 
@@ -1150,7 +1150,7 @@ DRFLAC_API drflac * drflac_open_with_metadata ( drflac_read_proc onRead , drflac
 
 **Native result:** `drflac *`.
 
-**Call shape [`drflac_open_with_metadata`](../audio.lm2#L1891):**
+**Call shape [`drflac_open_with_metadata`](../audio.lm2#L1909):**
 
 ```lm2
 audio\dr_flac\drflac_open_with_metadata(input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
@@ -1212,11 +1212,11 @@ drflac_close()
 
 </details>
 
-**Implementation in header:** [dr_flac.h:9578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9578)
+**Implementation in header:** [dr_flac.h:9578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9578) · [LMX adapter: audio.lm2:1891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1891)
 
-Source: [dr_flac.h:807](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L807) · [dr_flac.h:865](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L865) · [dr_flac.h:822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L822) · [dr_flac.h:813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L813) · [dr_flac.h:816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L816) · [dr_flac.h:819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L819) · [dr_flac.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L828) · [dr_flac.h:825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L825)
+Source: [dr_flac.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-807) · [LMX adapter: audio.lm2:1891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1891) · [dr_flac.h:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-865) · [LMX adapter: audio.lm2:1891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1891) · [dr_flac.h:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-822) · [LMX adapter: audio.lm2:1891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1891) · [dr_flac.h:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-813) · [LMX adapter: audio.lm2:1891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1891) · [dr_flac.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-816) · [LMX adapter: audio.lm2:1891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1891) · [dr_flac.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-819) · [LMX adapter: audio.lm2:1891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1891) · [dr_flac.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-828) · [LMX adapter: audio.lm2:1891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1891) · [dr_flac.h:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-825) · [LMX adapter: audio.lm2:1891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1891)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_with_metadata](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L865)
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:865 (dr_flac: drflac_open_with_metadata)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-865) · [LMX adapter: audio.lm2:1891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1891)
 
 
 <a id="method-capi_5c14b0e462217f26"></a>
@@ -1234,7 +1234,7 @@ The same as drflac_open_with_metadata(), except attempts to open the stream even
 | `onMeta` | `drflac_meta_proc` | Callback receiving the metadata records found while opening the stream. † |
 | `container` | `drflac_container` | Container format expected for headerless/recoverable FLAC input, such as native FLAC or Ogg encapsulation. † |
 | `pUserData` | `@` | Application-defined context associated with this operation or object. † |
-| `pAllocationCallbacks` | `@const_drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
+| `pAllocationCallbacks` | `const: @drflac_allocation_callbacks` | Allocation, reallocation and release callbacks together with their application context. † |
 
 **LMX result type:** `@drflac`.
 
@@ -1244,7 +1244,7 @@ DRFLAC_API drflac * drflac_open_with_metadata_relaxed ( drflac_read_proc onRead 
 
 **Native result:** `drflac *`.
 
-**Call shape [`drflac_open_with_metadata_relaxed`](../audio.lm2#L1915):**
+**Call shape [`drflac_open_with_metadata_relaxed`](../audio.lm2#L1935):**
 
 ```lm2
 audio\dr_flac\drflac_open_with_metadata_relaxed(input_onRead input_onSeek input_onTell input_onMeta input_container input_pUserData input_pAllocationCallbacks)
@@ -1260,11 +1260,11 @@ drflac_open_relaxed()
 
 </details>
 
-**Implementation in header:** [dr_flac.h:9582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9582)
+**Implementation in header:** [dr_flac.h:9582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9582) · [LMX adapter: audio.lm2:1914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1914)
 
-Source: [dr_flac.h:867](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L867) · [dr_flac.h:875](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L875)
+Source: [dr_flac.h:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-867) · [LMX adapter: audio.lm2:1914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1914) · [dr_flac.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-875) · [LMX adapter: audio.lm2:1914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1914)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_open_with_metadata_relaxed](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L875)
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:875 (dr_flac: drflac_open_with_metadata_relaxed)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-875) · [LMX adapter: audio.lm2:1914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1914)
 
 
 <a id="method-capi_3be7058dbe806c2e"></a>
@@ -1288,7 +1288,7 @@ DRFLAC_API drflac_uint64 drflac_read_pcm_frames_f32 ( drflac * pFlac , drflac_ui
 
 **Native result:** `drflac_uint64`.
 
-**Call shape [`drflac_read_pcm_frames_f32`](../audio.lm2#L2108):**
+**Call shape [`drflac_read_pcm_frames_f32`](../audio.lm2#L2135):**
 
 ```lm2
 audio\dr_flac\drflac_read_pcm_frames_f32(input_pFlac input_framesToRead input_pBufferOut)
@@ -1320,11 +1320,11 @@ Note that this should be considered lossy due to the nature of floating point nu
 
 </details>
 
-**Implementation in header:** [dr_flac.h:12530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12530)
+**Implementation in header:** [dr_flac.h:12530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12530) · [LMX adapter: audio.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2125)
 
-Source: [dr_flac.h:963](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L963) · [dr_flac.h:990](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L990) · [dr_flac.h:972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L972) · [dr_flac.h:975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L975) · [dr_flac.h:969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L969)
+Source: [dr_flac.h:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-963) · [LMX adapter: audio.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2125) · [dr_flac.h:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-990) · [LMX adapter: audio.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2125) · [dr_flac.h:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-972) · [LMX adapter: audio.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2125) · [dr_flac.h:975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-975) · [LMX adapter: audio.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2125) · [dr_flac.h:969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-969) · [LMX adapter: audio.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2125)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_read_pcm_frames_f32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L990)
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:990 (dr_flac: drflac_read_pcm_frames_f32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-990) · [LMX adapter: audio.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2125)
 
 
 <a id="method-capi_155ab251e562252f"></a>
@@ -1348,7 +1348,7 @@ DRFLAC_API drflac_uint64 drflac_read_pcm_frames_s16 ( drflac * pFlac , drflac_ui
 
 **Native result:** `drflac_uint64`.
 
-**Call shape [`drflac_read_pcm_frames_s16`](../audio.lm2#L2078):**
+**Call shape [`drflac_read_pcm_frames_s16`](../audio.lm2#L2105):**
 
 ```lm2
 audio\dr_flac\drflac_read_pcm_frames_s16(input_pFlac input_framesToRead input_pBufferOut)
@@ -1380,11 +1380,11 @@ Note that this is lossy for streams where the bits per sample is larger than 16.
 
 </details>
 
-**Implementation in header:** [dr_flac.h:11584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-11584)
+**Implementation in header:** [dr_flac.h:11584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-11584) · [LMX adapter: audio.lm2:2095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2095)
 
-Source: [dr_flac.h:934](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L934) · [dr_flac.h:961](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L961) · [dr_flac.h:943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L943) · [dr_flac.h:946](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L946) · [dr_flac.h:940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L940)
+Source: [dr_flac.h:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-934) · [LMX adapter: audio.lm2:2095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2095) · [dr_flac.h:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-961) · [LMX adapter: audio.lm2:2095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2095) · [dr_flac.h:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-943) · [LMX adapter: audio.lm2:2095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2095) · [dr_flac.h:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-946) · [LMX adapter: audio.lm2:2095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2095) · [dr_flac.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-940) · [LMX adapter: audio.lm2:2095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2095)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_read_pcm_frames_s16](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L961)
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:961 (dr_flac: drflac_read_pcm_frames_s16)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-961) · [LMX adapter: audio.lm2:2095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2095)
 
 
 <a id="method-capi_693467a90ba19824"></a>
@@ -1408,7 +1408,7 @@ DRFLAC_API drflac_uint64 drflac_read_pcm_frames_s32 ( drflac * pFlac , drflac_ui
 
 **Native result:** `drflac_uint64`.
 
-**Call shape [`drflac_read_pcm_frames_s32`](../audio.lm2#L2093):**
+**Call shape [`drflac_read_pcm_frames_s32`](../audio.lm2#L2120):**
 
 ```lm2
 audio\dr_flac\drflac_read_pcm_frames_s32(input_pFlac input_framesToRead input_pBufferOut)
@@ -1438,11 +1438,11 @@ pBufferOut can be null, in which case the call will act as a seek, and the retur
 
 </details>
 
-**Implementation in header:** [dr_flac.h:10610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-10610)
+**Implementation in header:** [dr_flac.h:10610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-10610) · [LMX adapter: audio.lm2:2110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2110)
 
-Source: [dr_flac.h:906](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L906) · [dr_flac.h:931](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L931) · [dr_flac.h:915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L915) · [dr_flac.h:918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L918) · [dr_flac.h:912](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L912)
+Source: [dr_flac.h:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-906) · [LMX adapter: audio.lm2:2110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2110) · [dr_flac.h:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-931) · [LMX adapter: audio.lm2:2110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2110) · [dr_flac.h:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-915) · [LMX adapter: audio.lm2:2110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2110) · [dr_flac.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-918) · [LMX adapter: audio.lm2:2110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2110) · [dr_flac.h:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-912) · [LMX adapter: audio.lm2:2110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2110)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_read_pcm_frames_s32](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L931)
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:931 (dr_flac: drflac_read_pcm_frames_s32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-931) · [LMX adapter: audio.lm2:2110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2110)
 
 
 <a id="method-capi_f08afdc52770e901"></a>
@@ -1465,7 +1465,7 @@ DRFLAC_API drflac_bool32 drflac_seek_to_pcm_frame ( drflac * pFlac , drflac_uint
 
 **Native result:** `drflac_bool32`.
 
-**Call shape [`drflac_seek_to_pcm_frame`](../audio.lm2#L2063):**
+**Call shape [`drflac_seek_to_pcm_frame`](../audio.lm2#L2090):**
 
 ```lm2
 audio\dr_flac\drflac_seek_to_pcm_frame(input_pFlac input_pcmFrameIndex)
@@ -1488,11 +1488,11 @@ Return Value
 
 </details>
 
-**Implementation in header:** [dr_flac.h:12578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12578)
+**Implementation in header:** [dr_flac.h:12578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12578) · [LMX adapter: audio.lm2:2082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2082)
 
-Source: [dr_flac.h:992](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L992) · [dr_flac.h:1009](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1009) · [dr_flac.h:998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L998) · [dr_flac.h:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h#L1001)
+Source: [dr_flac.h:992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-992) · [LMX adapter: audio.lm2:2082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2082) · [dr_flac.h:1009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1009) · [LMX adapter: audio.lm2:2082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2082) · [dr_flac.h:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-998) · [LMX adapter: audio.lm2:2082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2082) · [dr_flac.h:1001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1001) · [LMX adapter: audio.lm2:2082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2082)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_seek_to_pcm_frame](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1009)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1009 (dr_flac: drflac_seek_to_pcm_frame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1009) · [LMX adapter: audio.lm2:2082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2082)
 
 
 <a id="method-capi_6c7fa1baa53efea3"></a>
@@ -1512,17 +1512,17 @@ DRFLAC_API void drflac_version ( drflac_uint32 * pMajor , drflac_uint32 * pMinor
 
 **Native result:** `void`.
 
-**Call shape [`drflac_version`](../audio.lm2#L2169):**
+**Call shape [`drflac_version`](../audio.lm2#L2199):**
 
 ```lm2
 audio\dr_flac\drflac_version(input_pMajor input_pMinor input_pRevision)
 ```
 
-**Implementation in header:** [dr_flac.h:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1656)
+**Implementation in header:** [dr_flac.h:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1656) · [LMX adapter: audio.lm2:2191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2191)
 
-Source: [dr_flac.h:215](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L215)
+Source: [dr_flac.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-215) · [LMX adapter: audio.lm2:2191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2191)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_version](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L215)
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:215 (dr_flac: drflac_version)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-215) · [LMX adapter: audio.lm2:2191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2191)
 
 
 <a id="method-capi_c0e6c38a3e9ff2aa"></a>
@@ -1532,7 +1532,7 @@ Source: [dr_flac.h:215](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 No arguments.
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 DRFLAC_API const char * drflac_version_string ( void )
@@ -1540,7 +1540,7 @@ DRFLAC_API const char * drflac_version_string ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`drflac_version_string`](../audio.lm2#L2146):**
+**Call shape [`drflac_version_string`](../audio.lm2#L2176):**
 
 ```lm2
 audio\dr_flac\drflac_version_string()
@@ -1552,14 +1552,14 @@ audio\dr_flac\drflac_version_string()
 Save the address returned by `drflac_version_string` and check it before accessing the data.
 
 ```lm2
-const_char_ptr: address audio\dr_flac\drflac_version_string()
+const: @char: address audio\dr_flac\drflac_version_string()
 int: hasAddress address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
-**Implementation in header:** [dr_flac.h:1671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1671)
+**Implementation in header:** [dr_flac.h:1671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1671) · [LMX adapter: audio.lm2:2171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2171)
 
-Source: [dr_flac.h:216](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L216)
+Source: [dr_flac.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-216) · [LMX adapter: audio.lm2:2171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2171)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [Repository: dr_flac: drflac_version_string](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L216)
+**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:216 (dr_flac: drflac_version_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-216) · [LMX adapter: audio.lm2:2171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2171)

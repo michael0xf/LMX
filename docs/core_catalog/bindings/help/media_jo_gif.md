@@ -9,7 +9,7 @@ Supply a new GIF filename as a C string. Start a 16 × 16 image with 32 colours.
 
 ```lm2
 CreateSmallGif:
-    const_char_ptr: filename
+    const: @char: filename
     return: image\jo_gif\jo_gif_t
     run:
         short: width 16
@@ -52,13 +52,13 @@ extern void jo_gif_end ( jo_gif_t * gif )
 
 **Native result:** `void`.
 
-**Call shape [`jo_gif_end`](../image.lm2#L67072):**
+**Call shape [`jo_gif_end`](../image.lm2#L66580):**
 
 ```lm2
 image\jo_gif\jo_gif_end(input_gif)
 ```
 
-Source: [jo_gif.cpp:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L46) · [jo_gif.cpp:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L47)
+Source: [jo_gif.cpp:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=en#line-46) · [jo_gif.cpp:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=en#line-47)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Author's source: jo_gif](https://www.jonolick.com/code.html)
 
@@ -83,13 +83,13 @@ extern void jo_gif_frame ( jo_gif_t * gif , unsigned char * rgba , short delayCs
 
 **Native result:** `void`.
 
-**Call shape [`jo_gif_frame`](../image.lm2#L67062):**
+**Call shape [`jo_gif_frame`](../image.lm2#L66570):**
 
 ```lm2
 image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalette)
 ```
 
-Source: [jo_gif.cpp:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L40) · [jo_gif.cpp:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L44)
+Source: [jo_gif.cpp:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=en#line-40) · [jo_gif.cpp:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=en#line-44)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Author's source: jo_gif](https://www.jonolick.com/code.html)
 
@@ -103,7 +103,7 @@ width/height | the same for every frame repeat | 0 = loop forever, 1 = loop once
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `filename` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 | `width` | `short` | Width in pixels shared by all animation frames. † |
 | `height` | `short` | Height in pixels shared by all animation frames. † |
 | `repeat` | `short` | Animation repeat count; zero requests indefinite looping. † |
@@ -117,13 +117,13 @@ extern jo_gif_t jo_gif_start ( const char * filename , short width , short heigh
 
 **Native result:** `jo_gif_t`.
 
-**Call shape [`jo_gif_start`](../image.lm2#L67044):**
+**Call shape [`jo_gif_start`](../image.lm2#L66551):**
 
 ```lm2
 image\jo_gif\jo_gif_start(input_filename input_width input_height input_repeat input_palSize)
 ```
 
-Source: [jo_gif.cpp:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L35) · [jo_gif.cpp:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_gif/jo_gif.cpp#L38)
+Source: [jo_gif.cpp:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=en#line-35) · [jo_gif.cpp:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=en#line-38)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Author's source: jo_gif](https://www.jonolick.com/code.html)
 

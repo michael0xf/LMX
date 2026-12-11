@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/genann_genann.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [ml](../bindings/ml.lm2#L267).
+Адаптеры: [ml](../bindings/ml.lm2#L275).
 
 Версия: `1.1.1`.
 Записей: **17**; кандидатов вызова: **15**; scalar prototypes: **0**.

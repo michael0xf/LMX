@@ -1,5 +1,5 @@
 LoadChime:
-    const_char_ptr: filename
+    const: @char: filename
     @audio\sdl\SDL_AudioSpec: format
     @@audio\sdl\Uint8: data
     @audio\sdl\Uint32: bytes

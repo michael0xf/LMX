@@ -47,12 +47,12 @@ A decent "default" function, ready to use out-of-the-box. Saves out an easy to p
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out_path_image` | `const_char_ptr` | Output path for the PNG atlas image. † |
-| `out_path_atlas_txt` | `const_char_ptr` | Output path for the text file describing atlas image placements. † |
-| `atlas` | `@const_cp_image_t` | Completed atlas pixel image to write. † |
-| `imgs` | `@const_cp_atlas_image_t` | Atlas placement records describing each packed source image. † |
+| `out_path_image` | `const: @char` | Output path for the PNG atlas image. † |
+| `out_path_atlas_txt` | `const: @char` | Output path for the text file describing atlas image placements. † |
+| `atlas` | `const: @cp_image_t` | Completed atlas pixel image to write. † |
+| `imgs` | `const: @cp_atlas_image_t` | Atlas placement records describing each packed source image. † |
 | `img_count` | `int` | Number of image placement records to write. † |
-| `names` | `const_char_ptr_ptr` | Image-name array corresponding by index to the atlas placement records. † |
+| `names` | `const: @@char` | Image-name array corresponding by index to the atlas placement records. † |
 
 **LMX result type:** `int`.
 
@@ -62,15 +62,15 @@ int cp_default_save_atlas ( const char * out_path_image , const char * out_path_
 
 **Native result:** `int`.
 
-**Call shape [`cp_default_save_atlas`](../image.lm2#L2453):**
+**Call shape [`cp_default_save_atlas`](../image.lm2#L2378):**
 
 ```lm2
 image\cute_png\cp_default_save_atlas(input_out_path_image input_out_path_atlas_txt input_atlas input_imgs input_img_count input_names)
 ```
 
-**Implementation in header:** [cute_png.h:1909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1909)
+**Implementation in header:** [cute_png.h:1909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1909) · [LMX adapter: image.lm2:2361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2361)
 
-Source: [cute_png.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L163) · [cute_png.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L165)
+Source: [cute_png.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-163) · [LMX adapter: image.lm2:2361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2361) · [cute_png.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-165) · [LMX adapter: image.lm2:2361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2361)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -94,15 +94,15 @@ cp_image_t cp_depallete_indexed_image ( cp_indexed_image_t * img )
 
 **Native result:** `cp_image_t`.
 
-**Call shape [`cp_depallete_indexed_image`](../image.lm2#L2586):**
+**Call shape [`cp_depallete_indexed_image`](../image.lm2#L2512):**
 
 ```lm2
 image\cute_png\cp_depallete_indexed_image(input_img)
 ```
 
-**Implementation in header:** [cute_png.h:1551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1551)
+**Implementation in header:** [cute_png.h:1551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1551) · [LMX adapter: image.lm2:2506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2506)
 
-Source: [cute_png.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L185) · [cute_png.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L187)
+Source: [cute_png.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-185) · [LMX adapter: image.lm2:2506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2506) · [cute_png.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-187) · [LMX adapter: image.lm2:2506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2506)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -122,15 +122,15 @@ void cp_flip_image_horizontal ( cp_image_t * img )
 
 **Native result:** `void`.
 
-**Call shape [`cp_flip_image_horizontal`](../image.lm2#L2563):**
+**Call shape [`cp_flip_image_horizontal`](../image.lm2#L2489):**
 
 ```lm2
 image\cute_png\cp_flip_image_horizontal(input_img)
 ```
 
-**Implementation in header:** [cute_png.h:1359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1359)
+**Implementation in header:** [cute_png.h:1359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1359) · [LMX adapter: image.lm2:2485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2485)
 
-Source: [cute_png.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L173)
+Source: [cute_png.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-173) · [LMX adapter: image.lm2:2485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2485)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -150,15 +150,15 @@ void cp_free_indexed_png ( cp_indexed_image_t * img )
 
 **Native result:** `void`.
 
-**Call shape [`cp_free_indexed_png`](../image.lm2#L2594):**
+**Call shape [`cp_free_indexed_png`](../image.lm2#L2520):**
 
 ```lm2
 image\cute_png\cp_free_indexed_png(input_img)
 ```
 
-**Implementation in header:** [cute_png.h:1544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1544)
+**Implementation in header:** [cute_png.h:1544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1544) · [LMX adapter: image.lm2:2516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2516)
 
-Source: [cute_png.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L183)
+Source: [cute_png.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-183) · [LMX adapter: image.lm2:2516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2516)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -178,15 +178,15 @@ void cp_free_png ( cp_image_t * img )
 
 **Native result:** `void`.
 
-**Call shape [`cp_free_png`](../image.lm2#L2568):**
+**Call shape [`cp_free_png`](../image.lm2#L2494):**
 
 ```lm2
 image\cute_png\cp_free_png(input_img)
 ```
 
-**Implementation in header:** [cute_png.h:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1352)
+**Implementation in header:** [cute_png.h:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1352) · [LMX adapter: image.lm2:2485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2485)
 
-Source: [cute_png.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L172)
+Source: [cute_png.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-172) · [LMX adapter: image.lm2:2485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2485)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -213,15 +213,15 @@ int cp_inflate ( void * in , int in_bytes , void * out , int out_bytes )
 
 **Native result:** `int`.
 
-**Call shape [`cp_inflate`](../image.lm2#L2543):**
+**Call shape [`cp_inflate`](../image.lm2#L2469):**
 
 ```lm2
 image\cute_png\cp_inflate(input_in input_in_bytes input_out input_out_bytes)
 ```
 
-**Implementation in header:** [cute_png.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-661)
+**Implementation in header:** [cute_png.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-661) · [LMX adapter: image.lm2:2457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2457)
 
-Source: [cute_png.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L141) · [cute_png.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L142)
+Source: [cute_png.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-141) · [LMX adapter: image.lm2:2457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2457) · [cute_png.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-142) · [LMX adapter: image.lm2:2457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2457)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -244,15 +244,15 @@ cp_image_t cp_load_blank ( int w , int h )
 
 **Native result:** `cp_image_t`.
 
-**Call shape [`cp_load_blank`](../image.lm2#L2431):**
+**Call shape [`cp_load_blank`](../image.lm2#L2356):**
 
 ```lm2
 image\cute_png\cp_load_blank(input_w input_h)
 ```
 
-**Implementation in header:** [cute_png.h:1332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1332)
+**Implementation in header:** [cute_png.h:1332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1332) · [LMX adapter: image.lm2:2349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2349)
 
-Source: [cute_png.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L171)
+Source: [cute_png.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-171) · [LMX adapter: image.lm2:2349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2349)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -266,7 +266,7 @@ loads indexed (paletted) pngs, but does not depalette the image into RGBA pixels
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file_name` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `file_name` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `cp_indexed_image_t`.
 
@@ -276,15 +276,15 @@ cp_indexed_image_t cp_load_indexed_png ( const char * file_name )
 
 **Native result:** `cp_indexed_image_t`.
 
-**Call shape [`cp_load_indexed_png`](../image.lm2#L2359):**
+**Call shape [`cp_load_indexed_png`](../image.lm2#L2304):**
 
 ```lm2
 image\cute_png\cp_load_indexed_png(input_file_name)
 ```
 
-**Implementation in header:** [cute_png.h:1407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1407)
+**Implementation in header:** [cute_png.h:1407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1407) · [LMX adapter: image.lm2:2296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2296)
 
-Source: [cute_png.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L178) · [cute_png.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L181)
+Source: [cute_png.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-178) · [LMX adapter: image.lm2:2296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2296) · [cute_png.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-181) · [LMX adapter: image.lm2:2296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2296)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -296,7 +296,7 @@ Source: [cute_png.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `png_data` | `const_void_ptr` | Encoded PNG bytes to decode from memory. † |
+| `png_data` | `const: @` | Encoded PNG bytes to decode from memory. † |
 | `png_length` | `int` | Number of encoded PNG bytes available in memory. † |
 
 **LMX result type:** `cp_indexed_image_t`.
@@ -307,15 +307,15 @@ cp_indexed_image_t cp_load_indexed_png_mem ( const void * png_data , int png_len
 
 **Native result:** `cp_indexed_image_t`.
 
-**Call shape [`cp_load_indexed_png_mem`](../image.lm2#L2488):**
+**Call shape [`cp_load_indexed_png_mem`](../image.lm2#L2413):**
 
 ```lm2
 image\cute_png\cp_load_indexed_png_mem(input_png_data input_png_length)
 ```
 
-**Implementation in header:** [cute_png.h:1445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1445)
+**Implementation in header:** [cute_png.h:1445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1445) · [LMX adapter: image.lm2:2406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2406)
 
-Source: [cute_png.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L182)
+Source: [cute_png.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-182) · [LMX adapter: image.lm2:2406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2406)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -329,7 +329,7 @@ these two functions return cp_image_t::pix as 0 in event of errors call free on 
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file_name` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `file_name` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 
 **LMX result type:** `cp_image_t`.
 
@@ -339,15 +339,15 @@ cp_image_t cp_load_png ( const char * file_name )
 
 **Native result:** `cp_image_t`.
 
-**Call shape [`cp_load_png`](../image.lm2#L2347):**
+**Call shape [`cp_load_png`](../image.lm2#L2292):**
 
 ```lm2
 image\cute_png\cp_load_png(input_file_name)
 ```
 
-**Implementation in header:** [cute_png.h:1341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1341)
+**Implementation in header:** [cute_png.h:1341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1341) · [LMX adapter: image.lm2:2285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2285)
 
-Source: [cute_png.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L167) · [cute_png.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L169)
+Source: [cute_png.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-167) · [LMX adapter: image.lm2:2285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2285) · [cute_png.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-169) · [LMX adapter: image.lm2:2285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2285)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -359,7 +359,7 @@ Source: [cute_png.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `png_data` | `const_void_ptr` | Encoded PNG bytes to decode from memory. † |
+| `png_data` | `const: @` | Encoded PNG bytes to decode from memory. † |
 | `png_length` | `int` | Number of encoded PNG bytes available in memory. † |
 
 **LMX result type:** `cp_image_t`.
@@ -370,15 +370,15 @@ cp_image_t cp_load_png_mem ( const void * png_data , int png_length )
 
 **Native result:** `cp_image_t`.
 
-**Call shape [`cp_load_png_mem`](../image.lm2#L2477):**
+**Call shape [`cp_load_png_mem`](../image.lm2#L2402):**
 
 ```lm2
 image\cute_png\cp_load_png_mem(input_png_data input_png_length)
 ```
 
-**Implementation in header:** [cute_png.h:1217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1217)
+**Implementation in header:** [cute_png.h:1217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1217) · [LMX adapter: image.lm2:2395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2395)
 
-Source: [cute_png.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L170)
+Source: [cute_png.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-170) · [LMX adapter: image.lm2:2395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2395)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -426,7 +426,7 @@ Reads the w/h of the png without doing any other decompression or parsing.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `png_data` | `const_void_ptr` | Encoded PNG bytes to decode from memory. † |
+| `png_data` | `const: @` | Encoded PNG bytes to decode from memory. † |
 | `png_length` | `int` | Number of encoded PNG bytes available in memory. † |
 | `w` | `@int` | Receives the PNG image width in pixels. † |
 | `h` | `@int` | Receives the PNG image height in pixels. † |
@@ -437,15 +437,15 @@ void cp_load_png_wh ( const void * png_data , int png_length , int * w , int * h
 
 **Native result:** `void`.
 
-**Call shape [`cp_load_png_wh`](../image.lm2#L2504):**
+**Call shape [`cp_load_png_wh`](../image.lm2#L2429):**
 
 ```lm2
 image\cute_png\cp_load_png_wh(input_png_data input_png_length input_w input_h)
 ```
 
-**Implementation in header:** [cute_png.h:1380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1380)
+**Implementation in header:** [cute_png.h:1380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1380) · [LMX adapter: image.lm2:2418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2418)
 
-Source: [cute_png.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L175) · [cute_png.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L176)
+Source: [cute_png.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-175) · [LMX adapter: image.lm2:2418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2418) · [cute_png.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-176) · [LMX adapter: image.lm2:2418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2418)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -461,7 +461,7 @@ Constructs an atlas image in-memory. The atlas pixels are stored in the returned
 |---|---|---|
 | `atlasWidth` | `int` | Requested atlas width in pixels. † |
 | `atlasHeight` | `int` | Requested atlas height in pixels. † |
-| `pngs` | `@const_cp_image_t` | Array of source pixel images to pack into the atlas. † |
+| `pngs` | `const: @cp_image_t` | Array of source pixel images to pack into the atlas. † |
 | `png_count` | `int` | Number of source images to pack. † |
 | `imgs_out` | `@cp_atlas_image_t` | Destination array receiving each image's placement and texture-coordinate bounds in the atlas. † |
 
@@ -473,7 +473,7 @@ cp_image_t cp_make_atlas ( int atlasWidth , int atlasHeight , const cp_image_t *
 
 **Native result:** `cp_image_t`.
 
-**Call shape [`cp_make_atlas`](../image.lm2#L2526):**
+**Call shape [`cp_make_atlas`](../image.lm2#L2452):**
 
 ```lm2
 image\cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input_png_count input_imgs_out)
@@ -488,7 +488,7 @@ Collect the inputs of `cp_make_atlas` in one method description.
 ReadCpMakeAtlas:
     int: atlasWidth
     int: atlasHeight
-    @image\cute_png\const_cp_image_t: pngs
+    const: @image\cute_png\cp_image_t: pngs
     int: png_count
     @image\cute_png\cp_atlas_image_t: imgs_out
     return: image\cute_png\cp_image_t
@@ -498,9 +498,9 @@ ReadCpMakeAtlas:
 
 Calling `run` yields a `cp_image_t` value that another method of the same input type can receive.
 
-**Implementation in header:** [cute_png.h:1706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1706)
+**Implementation in header:** [cute_png.h:1706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1706) · [LMX adapter: image.lm2:2434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2434)
 
-Source: [cute_png.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L157) · [cute_png.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L161)
+Source: [cute_png.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-157) · [LMX adapter: image.lm2:2434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2434) · [cute_png.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-161) · [LMX adapter: image.lm2:2434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2434)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -522,15 +522,15 @@ void cp_premultiply ( cp_image_t * img )
 
 **Native result:** `void`.
 
-**Call shape [`cp_premultiply`](../image.lm2#L2575):**
+**Call shape [`cp_premultiply`](../image.lm2#L2501):**
 
 ```lm2
 image\cute_png\cp_premultiply(input_img)
 ```
 
-**Implementation in header:** [cute_png.h:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1654)
+**Implementation in header:** [cute_png.h:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1654) · [LMX adapter: image.lm2:2485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2485)
 
-Source: [cute_png.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L189) · [cute_png.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L191)
+Source: [cute_png.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-189) · [LMX adapter: image.lm2:2485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2485) · [cute_png.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-191) · [LMX adapter: image.lm2:2485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2485)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -542,8 +542,8 @@ Source: [cute_png.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file_name` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `img` | `@const_cp_image_t` | Image dimensions and RGBA pixel storage used by the operation. † |
+| `file_name` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
+| `img` | `const: @cp_image_t` | Image dimensions and RGBA pixel storage used by the operation. † |
 
 **LMX result type:** `int`.
 
@@ -553,15 +553,15 @@ int cp_save_png ( const char * file_name , const cp_image_t * img )
 
 **Native result:** `int`.
 
-**Call shape [`cp_save_png`](../image.lm2#L2465):**
+**Call shape [`cp_save_png`](../image.lm2#L2390):**
 
 ```lm2
 image\cute_png\cp_save_png(input_file_name input_img)
 ```
 
-**Implementation in header:** [cute_png.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1058)
+**Implementation in header:** [cute_png.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1058) · [LMX adapter: image.lm2:2383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2383)
 
-Source: [cute_png.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L143)
+Source: [cute_png.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-143) · [LMX adapter: image.lm2:2383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2383)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
 
@@ -575,7 +575,7 @@ Saves a png file to memory. Call CUTE_PNG_FREE on .data when done.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `@const_cp_image_t` | Image dimensions and RGBA pixel storage used by the operation. † |
+| `img` | `const: @cp_image_t` | Image dimensions and RGBA pixel storage used by the operation. † |
 
 **LMX result type:** `cp_saved_png_t`.
 
@@ -585,14 +585,14 @@ cp_saved_png_t cp_save_png_to_memory ( const cp_image_t * img )
 
 **Native result:** `cp_saved_png_t`.
 
-**Call shape [`cp_save_png_to_memory`](../image.lm2#L2554):**
+**Call shape [`cp_save_png_to_memory`](../image.lm2#L2480):**
 
 ```lm2
 image\cute_png\cp_save_png_to_memory(input_img)
 ```
 
-**Implementation in header:** [cute_png.h:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1020)
+**Implementation in header:** [cute_png.h:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1020) · [LMX adapter: image.lm2:2474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2474)
 
-Source: [cute_png.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L153) · [cute_png.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_png.h#L155)
+Source: [cute_png.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-153) · [LMX adapter: image.lm2:2474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2474) · [cute_png.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-155) · [LMX adapter: image.lm2:2474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2474)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)

@@ -1,5 +1,5 @@
 ReadSglMakePipeline:
-    @image\gpu\sokol\const_sg_pipeline_desc: desc
+    const: @image\gpu\sokol\sg_pipeline_desc: desc
     return: image\gpu\sokol\sgl_pipeline
     run:
         return: image\gpu\sokol\sgl_make_pipeline(desc)

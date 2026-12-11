@@ -1,2 +1,2 @@
-const_char_ptr: address ui\nuklear\nk_style_get_color_by_name(inputEnumNkStyleColors1)
+const: @char: address ui\nuklear\nk_style_get_color_by_name(inputEnumNkStyleColors1)
 int: hasAddress address != 0

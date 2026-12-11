@@ -1,5 +1,5 @@
 ReadDecQuadClass:
-    @number\decimal\decnumber\const_decQuad: inputDecQuad1
+    const: @number\decimal\decnumber\decQuad: inputDecQuad1
     return: number\decimal\decnumber\enum_decClass
     run:
         return: number\decimal\decnumber\decQuadClass(inputDecQuad1)

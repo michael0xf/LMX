@@ -9,7 +9,7 @@
 
 ```lm2
 PixelBits:
-    @image\lodepng\const_LodePNGColorMode: colorMode
+    const: @image\lodepng\LodePNGColorMode: colorMode
     return: uint
     run:
         return: image\lodepng\lodepng_get_bpp(colorMode)
@@ -48,10 +48,10 @@ PixelBits:
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `info` | `@LodePNGInfo` | Структура метаданных PNG, дополнительные сведения которой считываются или изменяются. † |
-| `key` | `const_char_ptr` | Ключевое слово текстовой записи метаданных. † |
-| `langtag` | `const_char_ptr` | Языковая метка международной текстовой записи. † |
-| `transkey` | `const_char_ptr` | Переведённое ключевое слово международной текстовой записи. † |
-| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `key` | `const: @char` | Ключевое слово текстовой записи метаданных. † |
+| `langtag` | `const: @char` | Языковая метка международной текстовой записи. † |
+| `transkey` | `const: @char` | Переведённое ключевое слово международной текстовой записи. † |
+| `str` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -61,7 +61,7 @@ unsigned lodepng_add_itext ( LodePNGInfo * info , const char * key , const char 
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_add_itext`](../image.lm2#L72197):**
+**Форма вызова [`lodepng_add_itext`](../image.lm2#L71515):**
 
 ```lm2
 image\lodepng\lodepng_add_itext(input_info input_key input_langtag input_transkey input_str)
@@ -69,9 +69,9 @@ image\lodepng\lodepng_add_itext(input_info input_key input_langtag input_transke
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3293)
 
-Источник: [lodepng.h:783](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L783) · [lodepng.h:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L783)
+Источник: [lodepng.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-783) · [Адаптер LMX: image.lm2:71501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71501) · [lodepng.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-783) · [Адаптер LMX: image.lm2:71501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71501)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_add_itext](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L783)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:783 (lodepng: lodepng_add_itext)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-783) · [Адаптер LMX: image.lm2:71501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71501)
 
 
 <a id="method-capi_8bb31ea405765036"></a>
@@ -84,8 +84,8 @@ image\lodepng\lodepng_add_itext(input_info input_key input_langtag input_transke
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `info` | `@LodePNGInfo` | Структура метаданных PNG, дополнительные сведения которой считываются или изменяются. † |
-| `key` | `const_char_ptr` | Ключевое слово текстовой записи метаданных. † |
-| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `key` | `const: @char` | Ключевое слово текстовой записи метаданных. † |
+| `str` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -95,7 +95,7 @@ unsigned lodepng_add_text ( LodePNGInfo * info , const char * key , const char *
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_add_text`](../image.lm2#L72178):**
+**Форма вызова [`lodepng_add_text`](../image.lm2#L71496):**
 
 ```lm2
 image\lodepng\lodepng_add_text(input_info input_key input_str)
@@ -103,9 +103,9 @@ image\lodepng\lodepng_add_text(input_info input_key input_str)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3215)
 
-Источник: [lodepng.h:780](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L780) · [lodepng.h:780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L780)
+Источник: [lodepng.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-780) · [Адаптер LMX: image.lm2:71486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71486) · [lodepng.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-780) · [Адаптер LMX: image.lm2:71486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71486)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_add_text](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L780)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:780 (lodepng: lodepng_add_text)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-780) · [Адаптер LMX: image.lm2:71486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71486)
 
 
 <a id="method-capi_c16e3d5f567de123"></a>
@@ -117,7 +117,7 @@ image\lodepng\lodepng_add_text(input_info input_key input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@const_LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
+| `info` | `const: @LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -127,7 +127,7 @@ unsigned lodepng_can_have_alpha ( const LodePNGColorMode * info )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_can_have_alpha`](../image.lm2#L72819):**
+**Форма вызова [`lodepng_can_have_alpha`](../image.lm2#L72139):**
 
 ```lm2
 image\lodepng\lodepng_can_have_alpha(input_info)
@@ -135,9 +135,9 @@ image\lodepng\lodepng_can_have_alpha(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3079)
 
-Источник: [lodepng.h:453](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L453) · [lodepng.h:460](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L460) · [lodepng.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L460)
+Источник: [lodepng.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-453) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130) · [lodepng.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-460) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130) · [lodepng.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-460) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_can_have_alpha](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L460)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:460 (lodepng: lodepng_can_have_alpha)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-460) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130)
 
 
 <a id="method-capi_20d0bd0545563b5b"></a>
@@ -149,7 +149,7 @@ image\lodepng\lodepng_can_have_alpha(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | Блок PNG, начинающийся с поля длины. † |
+| `chunk` | `const: @uchar` | Блок PNG, начинающийся с поля длины. † |
 
 **Тип результата LMX:** `uchar`.
 
@@ -159,7 +159,7 @@ unsigned char lodepng_chunk_ancillary ( const unsigned char * chunk )
 
 **Нативный результат:** `unsigned char`.
 
-**Форма вызова [`lodepng_chunk_ancillary`](../image.lm2#L71952):**
+**Форма вызова [`lodepng_chunk_ancillary`](../image.lm2#L71270):**
 
 ```lm2
 image\lodepng\lodepng_chunk_ancillary(input_chunk)
@@ -167,9 +167,9 @@ image\lodepng\lodepng_chunk_ancillary(input_chunk)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2755)
 
-Источник: [lodepng.h:1057](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1057) · [lodepng.h:1058](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1058) · [lodepng.h:1058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1058)
+Источник: [lodepng.h:1057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1057) · [Адаптер LMX: image.lm2:71264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71264) · [lodepng.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1058) · [Адаптер LMX: image.lm2:71264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71264) · [lodepng.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1058) · [Адаптер LMX: image.lm2:71264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71264)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_ancillary](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1058)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1058 (lodepng: lodepng_chunk_ancillary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1058) · [Адаптер LMX: image.lm2:71264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71264)
 
 
 <a id="method-capi_95c30cd6def3ade7"></a>
@@ -183,7 +183,7 @@ image\lodepng\lodepng_chunk_ancillary(input_chunk)
 |---|---|---|
 | `out` | `@@uchar` | Выходной буфер PNG, дополняемый новым блоком. † |
 | `outsize` | `@size_t` | Длина или размер данных, на которые ссылается `out`. † |
-| `chunk` | `const_uchar_ptr` | Блок PNG, начинающийся с поля длины. † |
+| `chunk` | `const: @uchar` | Блок PNG, начинающийся с поля длины. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -193,7 +193,7 @@ unsigned lodepng_chunk_append ( unsigned char * * out , size_t * outsize , const
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_chunk_append`](../image.lm2#L72307):**
+**Форма вызова [`lodepng_chunk_append`](../image.lm2#L71625):**
 
 ```lm2
 image\lodepng\lodepng_chunk_append(input_out input_outsize input_chunk)
@@ -201,9 +201,9 @@ image\lodepng\lodepng_chunk_append(input_out input_outsize input_chunk)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2842)
 
-Источник: [lodepng.h:1094](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1094) · [lodepng.h:1099](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1099) · [lodepng.h:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1099)
+Источник: [lodepng.h:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1094) · [Адаптер LMX: image.lm2:71614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71614) · [lodepng.h:1099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1099) · [Адаптер LMX: image.lm2:71614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71614) · [lodepng.h:1099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1099) · [Адаптер LMX: image.lm2:71614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71614)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_append](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1099)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1099 (lodepng: lodepng_chunk_append)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1099) · [Адаптер LMX: image.lm2:71614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71614)
 
 
 <a id="method-capi_857fc7f65c859625"></a>
@@ -215,7 +215,7 @@ image\lodepng\lodepng_chunk_append(input_out input_outsize input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | Блок PNG, начинающийся с поля длины. † |
+| `chunk` | `const: @uchar` | Блок PNG, начинающийся с поля длины. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -225,7 +225,7 @@ unsigned lodepng_chunk_check_crc ( const unsigned char * chunk )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_chunk_check_crc`](../image.lm2#L71974):**
+**Форма вызова [`lodepng_chunk_check_crc`](../image.lm2#L71292):**
 
 ```lm2
 image\lodepng\lodepng_chunk_check_crc(input_chunk)
@@ -233,9 +233,9 @@ image\lodepng\lodepng_chunk_check_crc(input_chunk)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2781)
 
-Источник: [lodepng.h:1070](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1070) · [lodepng.h:1071](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1071) · [lodepng.h:1071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1071)
+Источник: [lodepng.h:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1070) · [Адаптер LMX: image.lm2:71286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71286) · [lodepng.h:1071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1071) · [Адаптер LMX: image.lm2:71286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71286) · [lodepng.h:1071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1071) · [Адаптер LMX: image.lm2:71286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71286)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_check_crc](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1071)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1071 (lodepng: lodepng_chunk_check_crc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1071) · [Адаптер LMX: image.lm2:71286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71286)
 
 
 <a id="method-capi_4e58c8b740030ae3"></a>
@@ -250,8 +250,8 @@ image\lodepng\lodepng_chunk_check_crc(input_chunk)
 | `out` | `@@uchar` | Выходной буфер PNG, дополняемый новым блоком. † |
 | `outsize` | `@size_t` | Длина или размер данных, на которые ссылается `out`. † |
 | `length` | `size_t` | Количество байтов данных блока. † |
-| `type` | `const_char_ptr` | Четырёхсимвольный идентификатор типа блока PNG. † |
-| `data` | `const_uchar_ptr` | Байты данных создаваемого блока. † |
+| `type` | `const: @char` | Четырёхсимвольный идентификатор типа блока PNG. † |
+| `data` | `const: @uchar` | Байты данных создаваемого блока. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -261,7 +261,7 @@ unsigned lodepng_chunk_create ( unsigned char * * out , size_t * outsize , size_
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_chunk_create`](../image.lm2#L72466):**
+**Форма вызова [`lodepng_chunk_create`](../image.lm2#L71786):**
 
 ```lm2
 image\lodepng\lodepng_chunk_create(input_out input_outsize input_length input_type input_data)
@@ -269,9 +269,9 @@ image\lodepng\lodepng_chunk_create(input_out input_outsize input_length input_ty
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2905)
 
-Источник: [lodepng.h:1101](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1101) · [lodepng.h:1107](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1107) · [lodepng.h:1107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1107)
+Источник: [lodepng.h:1101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1101) · [Адаптер LMX: image.lm2:71770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71770) · [lodepng.h:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1107) · [Адаптер LMX: image.lm2:71770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71770) · [lodepng.h:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1107) · [Адаптер LMX: image.lm2:71770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71770)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_create](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1107)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1107 (lodepng: lodepng_chunk_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1107) · [Адаптер LMX: image.lm2:71770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71770)
 
 
 <a id="method-capi_19309b1e0b661c57"></a>
@@ -293,7 +293,7 @@ unsigned char * lodepng_chunk_data ( unsigned char * chunk )
 
 **Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`lodepng_chunk_data`](../image.lm2#L72868):**
+**Форма вызова [`lodepng_chunk_data`](../image.lm2#L72188):**
 
 ```lm2
 image\lodepng\lodepng_chunk_data(input_chunk)
@@ -301,9 +301,9 @@ image\lodepng\lodepng_chunk_data(input_chunk)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2773)
 
-Источник: [lodepng.h:1066](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1066) · [lodepng.h:1067](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1067) · [lodepng.h:1067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1067)
+Источник: [lodepng.h:1066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1066) · [Адаптер LMX: image.lm2:72182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72182) · [lodepng.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1067) · [Адаптер LMX: image.lm2:72182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72182) · [lodepng.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1067) · [Адаптер LMX: image.lm2:72182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72182)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_data](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1067)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1067 (lodepng: lodepng_chunk_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1067) · [Адаптер LMX: image.lm2:72182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72182)
 
 
 <a id="method-capi_3a4f49f323c571e5"></a>
@@ -313,9 +313,9 @@ image\lodepng\lodepng_chunk_data(input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | Блок PNG, начинающийся с поля длины. † |
+| `chunk` | `const: @uchar` | Блок PNG, начинающийся с поля длины. † |
 
-**Тип результата LMX:** `const_uchar_ptr`.
+**Тип результата LMX:** `const: @uchar`.
 
 ```c
 const unsigned char * lodepng_chunk_data_const ( const unsigned char * chunk )
@@ -323,7 +323,7 @@ const unsigned char * lodepng_chunk_data_const ( const unsigned char * chunk )
 
 **Нативный результат:** `const unsigned char *`.
 
-**Форма вызова [`lodepng_chunk_data_const`](../image.lm2#L71931):**
+**Форма вызова [`lodepng_chunk_data_const`](../image.lm2#L71249):**
 
 ```lm2
 image\lodepng\lodepng_chunk_data_const(input_chunk)
@@ -331,9 +331,9 @@ image\lodepng\lodepng_chunk_data_const(input_chunk)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2777)
 
-Источник: [lodepng.h:1068](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1068) · [lodepng.h:1068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1068)
+Источник: [lodepng.h:1068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1068) · [Адаптер LMX: image.lm2:71244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71244) · [lodepng.h:1068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1068) · [Адаптер LMX: image.lm2:71244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71244)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_data_const](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1068)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1068 (lodepng: lodepng_chunk_data_const)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1068) · [Адаптер LMX: image.lm2:71244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71244)
 
 
 <a id="method-capi_856195355132512f"></a>
@@ -347,7 +347,7 @@ image\lodepng\lodepng_chunk_data_const(input_chunk)
 |---|---|---|
 | `chunk` | `@uchar` | Блок PNG, начинающийся с поля длины. † |
 | `end` | `@uchar` | Конец буфера PNG, ограничивающий просмотр блоков. † |
-| `type` | `const_char_array_5_parameter` | Четырёхсимвольный идентификатор типа блока PNG. † |
+| `type` | `const: @[]char` | Четырёхсимвольный идентификатор типа блока PNG. † |
 
 **Тип результата LMX:** `@uchar`.
 
@@ -357,7 +357,7 @@ unsigned char * lodepng_chunk_find ( unsigned char * chunk , unsigned char * end
 
 **Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`lodepng_chunk_find`](../image.lm2#L72631):**
+**Форма вызова [`lodepng_chunk_find`](../image.lm2#L71951):**
 
 ```lm2
 image\lodepng\lodepng_chunk_find(input_chunk input_end input_type)
@@ -365,9 +365,9 @@ image\lodepng\lodepng_chunk_find(input_chunk input_end input_type)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2826)
 
-Источник: [lodepng.h:1090](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1090) · [lodepng.h:1091](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1091) · [lodepng.h:1091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1091)
+Источник: [lodepng.h:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1090) · [Адаптер LMX: image.lm2:71941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71941) · [lodepng.h:1091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1091) · [Адаптер LMX: image.lm2:71941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71941) · [lodepng.h:1091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1091) · [Адаптер LMX: image.lm2:71941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71941)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_find](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1091)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1091 (lodepng: lodepng_chunk_find)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1091) · [Адаптер LMX: image.lm2:71941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71941)
 
 
 <a id="method-capi_837546cb5e998ca2"></a>
@@ -377,11 +377,11 @@ image\lodepng\lodepng_chunk_find(input_chunk input_end input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | Блок PNG, начинающийся с поля длины. † |
-| `end` | `const_uchar_ptr` | Конец буфера PNG, ограничивающий просмотр блоков. † |
-| `type` | `const_char_array_5_parameter` | Четырёхсимвольный идентификатор типа блока PNG. † |
+| `chunk` | `const: @uchar` | Блок PNG, начинающийся с поля длины. † |
+| `end` | `const: @uchar` | Конец буфера PNG, ограничивающий просмотр блоков. † |
+| `type` | `const: @[]char` | Четырёхсимвольный идентификатор типа блока PNG. † |
 
-**Тип результата LMX:** `const_uchar_ptr`.
+**Тип результата LMX:** `const: @uchar`.
 
 ```c
 const unsigned char * lodepng_chunk_find_const ( const unsigned char * chunk , const unsigned char * end , const char type [ 5 ] )
@@ -389,7 +389,7 @@ const unsigned char * lodepng_chunk_find_const ( const unsigned char * chunk , c
 
 **Нативный результат:** `const unsigned char *`.
 
-**Форма вызова [`lodepng_chunk_find_const`](../image.lm2#L72081):**
+**Форма вызова [`lodepng_chunk_find_const`](../image.lm2#L71399):**
 
 ```lm2
 image\lodepng\lodepng_chunk_find_const(input_chunk input_end input_type)
@@ -397,9 +397,9 @@ image\lodepng\lodepng_chunk_find_const(input_chunk input_end input_type)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2834)
 
-Источник: [lodepng.h:1092](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1092) · [lodepng.h:1092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1092)
+Источник: [lodepng.h:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1092) · [Адаптер LMX: image.lm2:71390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71390) · [lodepng.h:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1092) · [Адаптер LMX: image.lm2:71390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71390)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_find_const](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1092)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1092 (lodepng: lodepng_chunk_find_const)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1092) · [Адаптер LMX: image.lm2:71390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71390)
 
 
 <a id="method-capi_b62d3d83e03e107f"></a>
@@ -419,7 +419,7 @@ void lodepng_chunk_generate_crc ( unsigned char * chunk )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_chunk_generate_crc`](../image.lm2#L72892):**
+**Форма вызова [`lodepng_chunk_generate_crc`](../image.lm2#L72212):**
 
 ```lm2
 image\lodepng\lodepng_chunk_generate_crc(input_chunk)
@@ -427,9 +427,9 @@ image\lodepng\lodepng_chunk_generate_crc(input_chunk)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2790)
 
-Источник: [lodepng.h:1073](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1073) · [lodepng.h:1074](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1074) · [lodepng.h:1074](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1074)
+Источник: [lodepng.h:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1073) · [Адаптер LMX: image.lm2:72207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72207) · [lodepng.h:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1074) · [Адаптер LMX: image.lm2:72207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72207) · [lodepng.h:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1074) · [Адаптер LMX: image.lm2:72207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72207)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_generate_crc](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1074)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1074 (lodepng: lodepng_chunk_generate_crc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1074) · [Адаптер LMX: image.lm2:72207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72207)
 
 
 <a id="method-capi_e2c04f972e478c6c"></a>
@@ -441,7 +441,7 @@ image\lodepng\lodepng_chunk_generate_crc(input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | Блок PNG, начинающийся с поля длины. † |
+| `chunk` | `const: @uchar` | Блок PNG, начинающийся с поля длины. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -451,7 +451,7 @@ unsigned lodepng_chunk_length ( const unsigned char * chunk )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_chunk_length`](../image.lm2#L71981):**
+**Форма вызова [`lodepng_chunk_length`](../image.lm2#L71299):**
 
 ```lm2
 image\lodepng\lodepng_chunk_length(input_chunk)
@@ -471,9 +471,9 @@ int: atLeast16 measured >= 16
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2728)
 
-Источник: [lodepng.h:1044](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1044) · [lodepng.h:1049](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1049) · [lodepng.h:1049](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1049)
+Источник: [lodepng.h:1044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1044) · [Адаптер LMX: image.lm2:71286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71286) · [lodepng.h:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1049) · [Адаптер LMX: image.lm2:71286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71286) · [lodepng.h:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1049) · [Адаптер LMX: image.lm2:71286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71286)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_length](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1049)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1049 (lodepng: lodepng_chunk_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1049) · [Адаптер LMX: image.lm2:71286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71286)
 
 
 <a id="method-capi_96866e22aa5c2733"></a>
@@ -496,7 +496,7 @@ unsigned char * lodepng_chunk_next ( unsigned char * chunk , unsigned char * end
 
 **Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`lodepng_chunk_next`](../image.lm2#L72883):**
+**Форма вызова [`lodepng_chunk_next`](../image.lm2#L72203):**
 
 ```lm2
 image\lodepng\lodepng_chunk_next(input_chunk input_end)
@@ -511,9 +511,9 @@ image\lodepng\lodepng_chunk_next(input_chunk input_end)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2796)
 
-Источник: [lodepng.h:1076](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1076) · [lodepng.h:1087](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1087) · [lodepng.h:1087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1087)
+Источник: [lodepng.h:1076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1076) · [Адаптер LMX: image.lm2:72192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72192) · [lodepng.h:1087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1087) · [Адаптер LMX: image.lm2:72192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72192) · [lodepng.h:1087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1087) · [Адаптер LMX: image.lm2:72192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72192)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_next](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1087)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1087 (lodepng: lodepng_chunk_next)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1087) · [Адаптер LMX: image.lm2:72192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72192)
 
 
 <a id="method-capi_e0aa9647e31e651e"></a>
@@ -523,10 +523,10 @@ image\lodepng\lodepng_chunk_next(input_chunk input_end)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | Блок PNG, начинающийся с поля длины. † |
-| `end` | `const_uchar_ptr` | Конец буфера PNG, ограничивающий просмотр блоков. † |
+| `chunk` | `const: @uchar` | Блок PNG, начинающийся с поля длины. † |
+| `end` | `const: @uchar` | Конец буфера PNG, ограничивающий просмотр блоков. † |
 
-**Тип результата LMX:** `const_uchar_ptr`.
+**Тип результата LMX:** `const: @uchar`.
 
 ```c
 const unsigned char * lodepng_chunk_next_const ( const unsigned char * chunk , const unsigned char * end )
@@ -534,7 +534,7 @@ const unsigned char * lodepng_chunk_next_const ( const unsigned char * chunk , c
 
 **Нативный результат:** `const unsigned char *`.
 
-**Форма вызова [`lodepng_chunk_next_const`](../image.lm2#L71942):**
+**Форма вызова [`lodepng_chunk_next_const`](../image.lm2#L71260):**
 
 ```lm2
 image\lodepng\lodepng_chunk_next_const(input_chunk input_end)
@@ -542,9 +542,9 @@ image\lodepng\lodepng_chunk_next_const(input_chunk input_end)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2811)
 
-Источник: [lodepng.h:1088](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1088) · [lodepng.h:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1088)
+Источник: [lodepng.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1088) · [Адаптер LMX: image.lm2:71253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71253) · [lodepng.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1088) · [Адаптер LMX: image.lm2:71253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71253)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_next_const](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1088)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1088 (lodepng: lodepng_chunk_next_const)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1088) · [Адаптер LMX: image.lm2:71253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71253)
 
 
 <a id="method-capi_76cbdbdd9beda4de"></a>
@@ -556,7 +556,7 @@ image\lodepng\lodepng_chunk_next_const(input_chunk input_end)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | Блок PNG, начинающийся с поля длины. † |
+| `chunk` | `const: @uchar` | Блок PNG, начинающийся с поля длины. † |
 
 **Тип результата LMX:** `uchar`.
 
@@ -566,7 +566,7 @@ unsigned char lodepng_chunk_private ( const unsigned char * chunk )
 
 **Нативный результат:** `unsigned char`.
 
-**Форма вызова [`lodepng_chunk_private`](../image.lm2#L71958):**
+**Форма вызова [`lodepng_chunk_private`](../image.lm2#L71276):**
 
 ```lm2
 image\lodepng\lodepng_chunk_private(input_chunk)
@@ -574,9 +574,9 @@ image\lodepng\lodepng_chunk_private(input_chunk)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2759)
 
-Источник: [lodepng.h:1060](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1060) · [lodepng.h:1061](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1061) · [lodepng.h:1061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1061)
+Источник: [lodepng.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1060) · [Адаптер LMX: image.lm2:71264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71264) · [lodepng.h:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1061) · [Адаптер LMX: image.lm2:71264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71264) · [lodepng.h:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1061) · [Адаптер LMX: image.lm2:71264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71264)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_private](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1061)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1061 (lodepng: lodepng_chunk_private)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1061) · [Адаптер LMX: image.lm2:71264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71264)
 
 
 <a id="method-capi_2ea9e4e2560964af"></a>
@@ -588,7 +588,7 @@ image\lodepng\lodepng_chunk_private(input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | Блок PNG, начинающийся с поля длины. † |
+| `chunk` | `const: @uchar` | Блок PNG, начинающийся с поля длины. † |
 
 **Тип результата LMX:** `uchar`.
 
@@ -598,7 +598,7 @@ unsigned char lodepng_chunk_safetocopy ( const unsigned char * chunk )
 
 **Нативный результат:** `unsigned char`.
 
-**Форма вызова [`lodepng_chunk_safetocopy`](../image.lm2#L71964):**
+**Форма вызова [`lodepng_chunk_safetocopy`](../image.lm2#L71282):**
 
 ```lm2
 image\lodepng\lodepng_chunk_safetocopy(input_chunk)
@@ -606,9 +606,9 @@ image\lodepng\lodepng_chunk_safetocopy(input_chunk)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2769)
 
-Источник: [lodepng.h:1063](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1063) · [lodepng.h:1064](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1064) · [lodepng.h:1064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1064)
+Источник: [lodepng.h:1063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1063) · [Адаптер LMX: image.lm2:71264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71264) · [lodepng.h:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1064) · [Адаптер LMX: image.lm2:71264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71264) · [lodepng.h:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1064) · [Адаптер LMX: image.lm2:71264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71264)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_safetocopy](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1064)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1064 (lodepng: lodepng_chunk_safetocopy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1064) · [Адаптер LMX: image.lm2:71264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71264)
 
 
 <a id="method-capi_c2c4ffb24c61c247"></a>
@@ -620,8 +620,8 @@ image\lodepng\lodepng_chunk_safetocopy(input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `char_array_5_parameter` | Память результата для четырёхсимвольного типа блока PNG и завершающего нуля. † |
-| `chunk` | `const_uchar_ptr` | Блок PNG, начинающийся с поля длины. † |
+| `type` | `@[]char` | Память результата для четырёхсимвольного типа блока PNG и завершающего нуля. † |
+| `chunk` | `const: @uchar` | Блок PNG, начинающийся с поля длины. † |
 
 ```c
 void lodepng_chunk_type ( char type [ 5 ] , const unsigned char * chunk )
@@ -629,7 +629,7 @@ void lodepng_chunk_type ( char type [ 5 ] , const unsigned char * chunk )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_chunk_type`](../image.lm2#L72006):**
+**Форма вызова [`lodepng_chunk_type`](../image.lm2#L71324):**
 
 ```lm2
 image\lodepng\lodepng_chunk_type(input_type input_chunk)
@@ -637,9 +637,9 @@ image\lodepng\lodepng_chunk_type(input_type input_chunk)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2732)
 
-Источник: [lodepng.h:1051](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1051) · [lodepng.h:1052](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1052) · [lodepng.h:1052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1052)
+Источник: [lodepng.h:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1051) · [Адаптер LMX: image.lm2:71317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71317) · [lodepng.h:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1052) · [Адаптер LMX: image.lm2:71317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71317) · [lodepng.h:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1052) · [Адаптер LMX: image.lm2:71317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71317)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_type](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1052)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1052 (lodepng: lodepng_chunk_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1052) · [Адаптер LMX: image.lm2:71317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71317)
 
 
 <a id="method-capi_ebfc725fa75d230c"></a>
@@ -651,8 +651,8 @@ image\lodepng\lodepng_chunk_type(input_type input_chunk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const_uchar_ptr` | Блок PNG, начинающийся с поля длины. † |
-| `type` | `const_char_ptr` | Четырёхсимвольный идентификатор типа блока PNG. † |
+| `chunk` | `const: @uchar` | Блок PNG, начинающийся с поля длины. † |
+| `type` | `const: @char` | Четырёхсимвольный идентификатор типа блока PNG. † |
 
 **Тип результата LMX:** `uchar`.
 
@@ -662,7 +662,7 @@ unsigned char lodepng_chunk_type_equals ( const unsigned char * chunk , const ch
 
 **Нативный результат:** `unsigned char`.
 
-**Форма вызова [`lodepng_chunk_type_equals`](../image.lm2#L72067):**
+**Форма вызова [`lodepng_chunk_type_equals`](../image.lm2#L71385):**
 
 ```lm2
 image\lodepng\lodepng_chunk_type_equals(input_chunk input_type)
@@ -670,9 +670,9 @@ image\lodepng\lodepng_chunk_type_equals(input_chunk input_type)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2738)
 
-Источник: [lodepng.h:1054](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1054) · [lodepng.h:1055](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1055) · [lodepng.h:1055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1055)
+Источник: [lodepng.h:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1054) · [Адаптер LMX: image.lm2:71377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71377) · [lodepng.h:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1055) · [Адаптер LMX: image.lm2:71377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71377) · [lodepng.h:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1055) · [Адаптер LMX: image.lm2:71377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71377)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_chunk_type_equals](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1055)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1055 (lodepng: lodepng_chunk_type_equals)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1055) · [Адаптер LMX: image.lm2:71377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71377)
 
 
 <a id="method-capi_8e2df04a927711c7"></a>
@@ -692,7 +692,7 @@ void lodepng_clear_exif ( LodePNGInfo * info )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_clear_exif`](../image.lm2#L72759):**
+**Форма вызова [`lodepng_clear_exif`](../image.lm2#L72079):**
 
 ```lm2
 image\lodepng\lodepng_clear_exif(input_info)
@@ -713,9 +713,9 @@ if: settingsChanged
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3351)
 
-Источник: [lodepng.h:793](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L793) · [lodepng.h:793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L793)
+Источник: [lodepng.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-793) · [Адаптер LMX: image.lm2:72074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72074) · [lodepng.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-793) · [Адаптер LMX: image.lm2:72074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72074)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_clear_exif](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L793)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:793 (lodepng: lodepng_clear_exif)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-793) · [Адаптер LMX: image.lm2:72074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72074)
 
 
 <a id="method-capi_d39ce62e93cd2cf2"></a>
@@ -735,7 +735,7 @@ void lodepng_clear_icc ( LodePNGInfo * info )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_clear_icc`](../image.lm2#L72765):**
+**Форма вызова [`lodepng_clear_icc`](../image.lm2#L72085):**
 
 ```lm2
 image\lodepng\lodepng_clear_icc(input_info)
@@ -743,9 +743,9 @@ image\lodepng\lodepng_clear_icc(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3326)
 
-Источник: [lodepng.h:789](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L789) · [lodepng.h:789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L789)
+Источник: [lodepng.h:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-789) · [Адаптер LMX: image.lm2:72074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72074) · [lodepng.h:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-789) · [Адаптер LMX: image.lm2:72074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72074)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_clear_icc](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L789)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:789 (lodepng: lodepng_clear_icc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-789) · [Адаптер LMX: image.lm2:72074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72074)
 
 
 <a id="method-capi_750251b9d3ca687d"></a>
@@ -765,7 +765,7 @@ void lodepng_clear_itext ( LodePNGInfo * info )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_clear_itext`](../image.lm2#L72771):**
+**Форма вызова [`lodepng_clear_itext`](../image.lm2#L72091):**
 
 ```lm2
 image\lodepng\lodepng_clear_itext(input_info)
@@ -773,9 +773,9 @@ image\lodepng\lodepng_clear_itext(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3263)
 
-Источник: [lodepng.h:785](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L785) · [lodepng.h:785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L785)
+Источник: [lodepng.h:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-785) · [Адаптер LMX: image.lm2:72074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72074) · [lodepng.h:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-785) · [Адаптер LMX: image.lm2:72074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72074)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_clear_itext](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L785)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:785 (lodepng: lodepng_clear_itext)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-785) · [Адаптер LMX: image.lm2:72074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72074)
 
 
 <a id="method-capi_a4bb3a5e32ae5d04"></a>
@@ -795,7 +795,7 @@ void lodepng_clear_text ( LodePNGInfo * info )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_clear_text`](../image.lm2#L72777):**
+**Форма вызова [`lodepng_clear_text`](../image.lm2#L72097):**
 
 ```lm2
 image\lodepng\lodepng_clear_text(input_info)
@@ -803,9 +803,9 @@ image\lodepng\lodepng_clear_text(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3219)
 
-Источник: [lodepng.h:781](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L781) · [lodepng.h:781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L781)
+Источник: [lodepng.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-781) · [Адаптер LMX: image.lm2:72074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72074) · [lodepng.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-781) · [Адаптер LMX: image.lm2:72074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72074)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_clear_text](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L781)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:781 (lodepng: lodepng_clear_text)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-781) · [Адаптер LMX: image.lm2:72074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72074)
 
 
 <a id="method-capi_fc57ef08b0f98dba"></a>
@@ -823,7 +823,7 @@ void lodepng_color_mode_cleanup ( LodePNGColorMode * info )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_color_mode_cleanup`](../image.lm2#L72693):**
+**Форма вызова [`lodepng_color_mode_cleanup`](../image.lm2#L72013):**
 
 ```lm2
 image\lodepng\lodepng_color_mode_cleanup(input_info)
@@ -831,9 +831,9 @@ image\lodepng\lodepng_color_mode_cleanup(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2979)
 
-Источник: [lodepng.h:428](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L428) · [lodepng.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L428)
+Источник: [lodepng.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-428) · [Адаптер LMX: image.lm2:72009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72009) · [lodepng.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-428) · [Адаптер LMX: image.lm2:72009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72009)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_color_mode_cleanup](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L428)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:428 (lodepng: lodepng_color_mode_cleanup)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-428) · [Адаптер LMX: image.lm2:72009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72009)
 
 
 <a id="method-capi_18d4416629671d8e"></a>
@@ -846,7 +846,7 @@ return value — это error code (0 означает отсутствие ош
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dest` | `@LodePNGColorMode` | Целевое хранилище результата операции. † |
-| `source` | `@const_LodePNGColorMode` | Исходные данные операции. † |
+| `source` | `const: @LodePNGColorMode` | Исходные данные операции. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -856,7 +856,7 @@ unsigned lodepng_color_mode_copy ( LodePNGColorMode * dest , const LodePNGColorM
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_color_mode_copy`](../image.lm2#L72124):**
+**Форма вызова [`lodepng_color_mode_copy`](../image.lm2#L71442):**
 
 ```lm2
 image\lodepng\lodepng_color_mode_copy(input_dest input_source)
@@ -864,9 +864,9 @@ image\lodepng\lodepng_color_mode_copy(input_dest input_source)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2983)
 
-Источник: [lodepng.h:429](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L429) · [lodepng.h:430](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L430)
+Источник: [lodepng.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-429) · [Адаптер LMX: image.lm2:71434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71434) · [lodepng.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-430) · [Адаптер LMX: image.lm2:71434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_color_mode_copy](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L430)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:430 (lodepng: lodepng_color_mode_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-430) · [Адаптер LMX: image.lm2:71434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71434)
 
 
 <a id="method-capi_55414170957336cc"></a>
@@ -886,7 +886,7 @@ void lodepng_color_mode_init ( LodePNGColorMode * info )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_color_mode_init`](../image.lm2#L72699):**
+**Форма вызова [`lodepng_color_mode_init`](../image.lm2#L72019):**
 
 ```lm2
 image\lodepng\lodepng_color_mode_init(input_info)
@@ -894,9 +894,9 @@ image\lodepng\lodepng_color_mode_init(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2952)
 
-Источник: [lodepng.h:426](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L426) · [lodepng.h:427](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L427) · [lodepng.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L427)
+Источник: [lodepng.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-426) · [Адаптер LMX: image.lm2:72009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72009) · [lodepng.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-427) · [Адаптер LMX: image.lm2:72009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72009) · [lodepng.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-427) · [Адаптер LMX: image.lm2:72009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72009)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_color_mode_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L427)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:427 (lodepng: lodepng_color_mode_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-427) · [Адаптер LMX: image.lm2:72009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72009)
 
 
 <a id="method-capi_e327dbdff60bc235"></a>
@@ -919,7 +919,7 @@ LodePNGColorMode lodepng_color_mode_make ( LodePNGColorType colortype , unsigned
 
 **Нативный результат:** `LodePNGColorMode`.
 
-**Форма вызова [`lodepng_color_mode_make`](../image.lm2#L71994):**
+**Форма вызова [`lodepng_color_mode_make`](../image.lm2#L71312):**
 
 ```lm2
 image\lodepng\lodepng_color_mode_make(input_colortype input_bitdepth)
@@ -927,9 +927,9 @@ image\lodepng\lodepng_color_mode_make(input_colortype input_bitdepth)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2994)
 
-Источник: [lodepng.h:431](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L431) · [lodepng.h:432](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L432) · [lodepng.h:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L432)
+Источник: [lodepng.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-431) · [Адаптер LMX: image.lm2:71304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71304) · [lodepng.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-432) · [Адаптер LMX: image.lm2:71304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71304) · [lodepng.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-432) · [Адаптер LMX: image.lm2:71304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71304)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_color_mode_make](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L432)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:432 (lodepng: lodepng_color_mode_make)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-432) · [Адаптер LMX: image.lm2:71304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71304)
 
 
 <a id="method-capi_9d4781193cb53721"></a>
@@ -947,7 +947,7 @@ void lodepng_color_stats_init ( LodePNGColorStats * stats )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_color_stats_init`](../image.lm2#L72713):**
+**Форма вызова [`lodepng_color_stats_init`](../image.lm2#L72033):**
 
 ```lm2
 image\lodepng\lodepng_color_stats_init(input_stats)
@@ -955,9 +955,9 @@ image\lodepng\lodepng_color_stats_init(input_stats)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:4015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-4015)
 
-Источник: [lodepng.h:897](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L897) · [lodepng.h:897](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L897)
+Источник: [lodepng.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-897) · [Адаптер LMX: image.lm2:72029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72029) · [lodepng.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-897) · [Адаптер LMX: image.lm2:72029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72029)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_color_stats_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L897)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:897 (lodepng: lodepng_color_stats_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-897) · [Адаптер LMX: image.lm2:72029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72029)
 
 
 <a id="method-capi_58558a2265a70e46"></a>
@@ -975,7 +975,7 @@ void lodepng_compress_settings_init ( LodePNGCompressSettings * settings )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_compress_settings_init`](../image.lm2#L72722):**
+**Форма вызова [`lodepng_compress_settings_init`](../image.lm2#L72042):**
 
 ```lm2
 image\lodepng\lodepng_compress_settings_init(input_settings)
@@ -983,9 +983,9 @@ image\lodepng\lodepng_compress_settings_init(input_settings)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2319)
 
-Источник: [lodepng.h:375](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L375) · [lodepng.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L375)
+Источник: [lodepng.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-375) · [Адаптер LMX: image.lm2:72038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72038) · [lodepng.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-375) · [Адаптер LMX: image.lm2:72038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72038)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_compress_settings_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L375)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:375 (lodepng: lodepng_compress_settings_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-375) · [Адаптер LMX: image.lm2:72038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72038)
 
 
 <a id="method-capi_e1ee1c6a5ff07ba3"></a>
@@ -998,10 +998,10 @@ image\lodepng\lodepng_compress_settings_init(input_settings)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `stats` | `@LodePNGColorStats` | Статистика цветов изображения, инициализируемая или накапливаемая этой операцией. † |
-| `image` | `const_uchar_ptr` | Исходные пиксели, описываемые размерами изображения и цветовым режимом. † |
+| `image` | `const: @uchar` | Исходные пиксели, описываемые размерами изображения и цветовым режимом. † |
 | `w` | `uint` | Ширина исходного изображения. † |
 | `h` | `uint` | Высота исходного изображения. † |
-| `mode_in` | `@const_LodePNGColorMode` | Цветовой режим исходных пикселей. † |
+| `mode_in` | `const: @LodePNGColorMode` | Цветовой режим исходных пикселей. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -1011,7 +1011,7 @@ unsigned lodepng_compute_color_stats ( LodePNGColorStats * stats , const unsigne
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_compute_color_stats`](../image.lm2#L72163):**
+**Форма вызова [`lodepng_compute_color_stats`](../image.lm2#L71481):**
 
 ```lm2
 image\lodepng\lodepng_compute_color_stats(input_stats input_image input_w input_h input_mode_in)
@@ -1019,9 +1019,9 @@ image\lodepng\lodepng_compute_color_stats(input_stats input_image input_w input_
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:4050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-4050)
 
-Источник: [lodepng.h:899](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L899) · [lodepng.h:901](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L901) · [lodepng.h:901](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L901)
+Источник: [lodepng.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-899) · [Адаптер LMX: image.lm2:71466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71466) · [lodepng.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-901) · [Адаптер LMX: image.lm2:71466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71466) · [lodepng.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-901) · [Адаптер LMX: image.lm2:71466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71466)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_compute_color_stats](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L901)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:901 (lodepng: lodepng_compute_color_stats)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-901) · [Адаптер LMX: image.lm2:71466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71466)
 
 
 <a id="method-capi_332d60c1ae3fab47"></a>
@@ -1034,9 +1034,9 @@ image\lodepng\lodepng_compute_color_stats(input_stats input_image input_w input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@uchar` | Место для результата операции. † |
-| `in` | `const_uchar_ptr` | Исходные пиксели в режиме mode_in для преобразования в mode_out. † |
-| `mode_out` | `@const_LodePNGColorMode` | Требуемый цветовой режим преобразованных пикселей. † |
-| `mode_in` | `@const_LodePNGColorMode` | Цветовой режим исходных пикселей. † |
+| `in` | `const: @uchar` | Исходные пиксели в режиме mode_in для преобразования в mode_out. † |
+| `mode_out` | `const: @LodePNGColorMode` | Требуемый цветовой режим преобразованных пикселей. † |
+| `mode_in` | `const: @LodePNGColorMode` | Цветовой режим исходных пикселей. † |
 | `w` | `uint` | Ширина исходного изображения. † |
 | `h` | `uint` | Высота исходного изображения. † |
 
@@ -1048,7 +1048,7 @@ unsigned lodepng_convert ( unsigned char * out , const unsigned char * in , cons
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_convert`](../image.lm2#L72616):**
+**Форма вызова [`lodepng_convert`](../image.lm2#L71936):**
 
 ```lm2
 image\lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in input_w input_h)
@@ -1065,9 +1065,9 @@ image\lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in in
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3882)
 
-Источник: [lodepng.h:796](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L796) · [lodepng.h:807](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L807) · [lodepng.h:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L807)
+Источник: [lodepng.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-796) · [Адаптер LMX: image.lm2:71917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71917) · [lodepng.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-807) · [Адаптер LMX: image.lm2:71917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71917) · [lodepng.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-807) · [Адаптер LMX: image.lm2:71917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71917)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_convert](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L807)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:807 (lodepng: lodepng_convert)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-807) · [Адаптер LMX: image.lm2:71917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71917)
 
 
 <a id="method-capi_4cc25f757019495a"></a>
@@ -1079,7 +1079,7 @@ image\lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `const_uchar_ptr` | Исходные байты для вычисления CRC-32. † |
+| `buf` | `const: @uchar` | Исходные байты для вычисления CRC-32. † |
 | `len` | `size_t` | Количество исходных байтов для вычисления CRC-32. † |
 
 **Тип результата LMX:** `uint`.
@@ -1090,7 +1090,7 @@ unsigned lodepng_crc32 ( const unsigned char * buf , size_t len )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_crc32`](../image.lm2#L72094):**
+**Форма вызова [`lodepng_crc32`](../image.lm2#L71412):**
 
 ```lm2
 image\lodepng\lodepng_crc32(input_buf input_len)
@@ -1098,9 +1098,9 @@ image\lodepng\lodepng_crc32(input_buf input_len)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2650)
 
-Источник: [lodepng.h:1111](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1111) · [lodepng.h:1112](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1112) · [lodepng.h:1112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1112)
+Источник: [lodepng.h:1111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1111) · [Адаптер LMX: image.lm2:71404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71404) · [lodepng.h:1112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1112) · [Адаптер LMX: image.lm2:71404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71404) · [lodepng.h:1112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1112) · [Адаптер LMX: image.lm2:71404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71404)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_crc32](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1112)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1112 (lodepng: lodepng_crc32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1112) · [Адаптер LMX: image.lm2:71404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71404)
 
 
 <a id="method-capi_35d8146afdd8698b"></a>
@@ -1116,7 +1116,7 @@ image\lodepng\lodepng_crc32(input_buf input_len)
 | `w` | `@uint` | Ширина декодированного изображения. † |
 | `h` | `@uint` | Высота декодированного изображения. † |
 | `state` | `@LodePNGState` | Состояние кодека PNG с настройками и метаданными изображения. † |
-| `in` | `const_uchar_ptr` | Закодированные байты PNG, zlib или DEFLATE, обрабатываемые этой операцией декодирования. † |
+| `in` | `const: @uchar` | Закодированные байты PNG, zlib или DEFLATE, обрабатываемые этой операцией декодирования. † |
 | `insize` | `size_t` | Длина или размер данных, на которые ссылается `in`. † |
 
 **Тип результата LMX:** `uint`.
@@ -1147,7 +1147,7 @@ free(png);
 
 Передайте имена входного и выходного файлов в аргументах команды. Лицензия примера — zlib.
 
-**Форма вызова [`lodepng_decode`](../image.lm2#L72592):**
+**Форма вызова [`lodepng_decode`](../image.lm2#L71912):**
 
 ```lm2
 image\lodepng\lodepng_decode(input_out input_w input_h input_state input_in input_insize)
@@ -1155,9 +1155,9 @@ image\lodepng\lodepng_decode(input_out input_w input_h input_state input_in inpu
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5532)
 
-Источник: [lodepng.h:980](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L980) · [lodepng.h:984](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L984) · [example_decode.c:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L90) · [lodepng.h:984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L984)
+Источник: [lodepng.h:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-980) · [Адаптер LMX: image.lm2:71895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71895) · [lodepng.h:984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-984) · [Адаптер LMX: image.lm2:71895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71895) · [example_decode.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_decode.c&lang=ru#line-90) · [lodepng.h:984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-984) · [Адаптер LMX: image.lm2:71895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71895)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_decode](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L984)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:984 (lodepng: lodepng_decode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-984) · [Адаптер LMX: image.lm2:71895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71895)
 
 
 <a id="method-capi_a3f6bf3e99e19775"></a>
@@ -1172,7 +1172,7 @@ image\lodepng\lodepng_decode(input_out input_w input_h input_state input_in inpu
 | `out` | `@@uchar` | Место для результата операции. † |
 | `w` | `@uint` | Ширина декодированного изображения. † |
 | `h` | `@uint` | Высота декодированного изображения. † |
-| `in` | `const_uchar_ptr` | Закодированные байты PNG, zlib или DEFLATE, обрабатываемые этой операцией декодирования. † |
+| `in` | `const: @uchar` | Закодированные байты PNG, zlib или DEFLATE, обрабатываемые этой операцией декодирования. † |
 | `insize` | `size_t` | Длина или размер данных, на которые ссылается `in`. † |
 
 **Тип результата LMX:** `uint`.
@@ -1183,7 +1183,7 @@ unsigned lodepng_decode24 ( unsigned char * * out , unsigned * w , unsigned * h 
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_decode24`](../image.lm2#L72533):**
+**Форма вызова [`lodepng_decode24`](../image.lm2#L71853):**
 
 ```lm2
 image\lodepng\lodepng_decode24(input_out input_w input_h input_in input_insize)
@@ -1191,9 +1191,9 @@ image\lodepng\lodepng_decode24(input_out input_w input_h input_in input_insize)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5598)
 
-Источник: [lodepng.h:159](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L159) · [lodepng.h:160](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L160) · [lodepng.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L160)
+Источник: [lodepng.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-159) · [Адаптер LMX: image.lm2:71839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71839) · [lodepng.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-160) · [Адаптер LMX: image.lm2:71839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71839) · [lodepng.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-160) · [Адаптер LMX: image.lm2:71839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71839)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_decode24](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L160)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:160 (lodepng: lodepng_decode24)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-160) · [Адаптер LMX: image.lm2:71839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71839)
 
 
 <a id="method-capi_4ef60fb082640e25"></a>
@@ -1208,7 +1208,7 @@ image\lodepng\lodepng_decode24(input_out input_w input_h input_in input_insize)
 | `out` | `@@uchar` | Место для результата операции. † |
 | `w` | `@uint` | Ширина декодированного изображения. † |
 | `h` | `@uint` | Высота декодированного изображения. † |
-| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `filename` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -1218,7 +1218,7 @@ unsigned lodepng_decode24_file ( unsigned char * * out , unsigned * w , unsigned
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_decode24_file`](../image.lm2#L72483):**
+**Форма вызова [`lodepng_decode24_file`](../image.lm2#L71803):**
 
 ```lm2
 image\lodepng\lodepng_decode24_file(input_out input_w input_h input_filename)
@@ -1233,9 +1233,9 @@ image\lodepng\lodepng_decode24_file(input_out input_w input_h input_filename)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5621)
 
-Источник: [lodepng.h:181](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L181) · [lodepng.h:185](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L185) · [lodepng.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L185)
+Источник: [lodepng.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-181) · [Адаптер LMX: image.lm2:71791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71791) · [lodepng.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-185) · [Адаптер LMX: image.lm2:71791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71791) · [lodepng.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-185) · [Адаптер LMX: image.lm2:71791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71791)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_decode24_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L185)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:185 (lodepng: lodepng_decode24_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-185) · [Адаптер LMX: image.lm2:71791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71791)
 
 
 <a id="method-capi_caf3978dd36bb36a"></a>
@@ -1250,7 +1250,7 @@ image\lodepng\lodepng_decode24_file(input_out input_w input_h input_filename)
 | `out` | `@@uchar` | Место для результата операции. † |
 | `w` | `@uint` | Ширина декодированного изображения. † |
 | `h` | `@uint` | Высота декодированного изображения. † |
-| `in` | `const_uchar_ptr` | Закодированные байты PNG, zlib или DEFLATE, обрабатываемые этой операцией декодирования. † |
+| `in` | `const: @uchar` | Закодированные байты PNG, zlib или DEFLATE, обрабатываемые этой операцией декодирования. † |
 | `insize` | `size_t` | Длина или размер данных, на которые ссылается `in`. † |
 
 **Тип результата LMX:** `uint`.
@@ -1281,7 +1281,7 @@ free(image);
 
 Передайте имена входного и выходного файлов в аргументах команды. Лицензия примера — zlib.
 
-**Форма вызова [`lodepng_decode32`](../image.lm2#L72543):**
+**Форма вызова [`lodepng_decode32`](../image.lm2#L71863):**
 
 ```lm2
 image\lodepng\lodepng_decode32(input_out input_w input_h input_in input_insize)
@@ -1289,9 +1289,9 @@ image\lodepng\lodepng_decode32(input_out input_w input_h input_in input_insize)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5594)
 
-Источник: [lodepng.h:155](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L155) · [lodepng.h:156](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L156) · [example_decode.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L64) · [lodepng.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L156)
+Источник: [lodepng.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-155) · [Адаптер LMX: image.lm2:71839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71839) · [lodepng.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-156) · [Адаптер LMX: image.lm2:71839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71839) · [example_decode.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_decode.c&lang=ru#line-64) · [lodepng.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-156) · [Адаптер LMX: image.lm2:71839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71839)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_decode32](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L156)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:156 (lodepng: lodepng_decode32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-156) · [Адаптер LMX: image.lm2:71839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71839)
 
 
 <a id="method-capi_a957778a973168d6"></a>
@@ -1306,7 +1306,7 @@ image\lodepng\lodepng_decode32(input_out input_w input_h input_in input_insize)
 | `out` | `@@uchar` | Место для результата операции. † |
 | `w` | `@uint` | Ширина декодированного изображения. † |
 | `h` | `@uint` | Высота декодированного изображения. † |
-| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `filename` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -1336,7 +1336,7 @@ void decodeOneStep(const char* filename) {
 
 Передайте имена входного и выходного файлов в аргументах команды. Лицензия примера — zlib.
 
-**Форма вызова [`lodepng_decode32_file`](../image.lm2#L72492):**
+**Форма вызова [`lodepng_decode32_file`](../image.lm2#L71812):**
 
 ```lm2
 image\lodepng\lodepng_decode32_file(input_out input_w input_h input_filename)
@@ -1351,9 +1351,9 @@ image\lodepng\lodepng_decode32_file(input_out input_w input_h input_filename)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5617)
 
-Источник: [lodepng.h:174](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L174) · [lodepng.h:178](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L178) · [example_decode.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L44) · [lodepng.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L178)
+Источник: [lodepng.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-174) · [Адаптер LMX: image.lm2:71791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71791) · [lodepng.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-178) · [Адаптер LMX: image.lm2:71791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71791) · [example_decode.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_decode.c&lang=ru#line-44) · [lodepng.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-178) · [Адаптер LMX: image.lm2:71791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71791)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_decode32_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L178)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:178 (lodepng: lodepng_decode32_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-178) · [Адаптер LMX: image.lm2:71791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71791)
 
 
 <a id="method-capi_0727a498dc88b698"></a>
@@ -1368,7 +1368,7 @@ image\lodepng\lodepng_decode32_file(input_out input_w input_h input_filename)
 | `out` | `@@uchar` | Место для результата операции. † |
 | `w` | `@uint` | Ширина декодированного изображения. † |
 | `h` | `@uint` | Высота декодированного изображения. † |
-| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `filename` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
 | `colortype` | `LodePNGColorType` | Цветовая модель PNG: например, оттенки серого, RGB, палитра или RGBA. † |
 | `bitdepth` | `uint` | Число битов на цветовой отсчёт выбранной цветовой модели. † |
 
@@ -1380,7 +1380,7 @@ unsigned lodepng_decode_file ( unsigned char * * out , unsigned * w , unsigned *
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_decode_file`](../image.lm2#L72514):**
+**Форма вызова [`lodepng_decode_file`](../image.lm2#L71834):**
 
 ```lm2
 image\lodepng\lodepng_decode_file(input_out input_w input_h input_filename input_colortype input_bitdepth)
@@ -1395,9 +1395,9 @@ image\lodepng\lodepng_decode_file(input_out input_w input_h input_filename input
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5603)
 
-Источник: [lodepng.h:164](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L164) · [lodepng.h:170](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L170) · [lodepng.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L170)
+Источник: [lodepng.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-164) · [Адаптер LMX: image.lm2:71817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71817) · [lodepng.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-170) · [Адаптер LMX: image.lm2:71817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71817) · [lodepng.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-170) · [Адаптер LMX: image.lm2:71817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71817)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_decode_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L170)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:170 (lodepng: lodepng_decode_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-170) · [Адаптер LMX: image.lm2:71817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71817)
 
 
 <a id="method-capi_61b08626f94e1fb0"></a>
@@ -1412,7 +1412,7 @@ image\lodepng\lodepng_decode_file(input_out input_w input_h input_filename input
 | `out` | `@@uchar` | Выходной parameter. pointer на buffer, который будет содержать необработанные данные пикселей. |
 | `w` | `@uint` | Выходной parameter. pointer ширины пиксельных данных. |
 | `h` | `@uint` | Выходной parameter. pointer высоты пиксельных данных. |
-| `in` | `const_uchar_ptr` | buffer memory с файлом PNG. |
+| `in` | `const: @uchar` | buffer memory с файлом PNG. |
 | `insize` | `size_t` | размер входного buffer. |
 | `colortype` | `LodePNGColorType` | желаемый type цвета для выходного необработанного изображения. См. объяснение цветовых type PNG. |
 | `bitdepth` | `uint` | желаемую разрядность выходного необработанного изображения. См. объяснение цветовых type PNG. |
@@ -1425,7 +1425,7 @@ unsigned lodepng_decode_memory ( unsigned char * * out , unsigned * w , unsigned
 
 **Результат:** error code LodePNG (0 означает отсутствие ошибки).
 
-**Форма вызова [`lodepng_decode_memory`](../image.lm2#L72570):**
+**Форма вызова [`lodepng_decode_memory`](../image.lm2#L71890):**
 
 ```lm2
 image\lodepng\lodepng_decode_memory(input_out input_w input_h input_in input_insize input_colortype input_bitdepth)
@@ -1433,9 +1433,9 @@ image\lodepng\lodepng_decode_memory(input_out input_w input_h input_in input_ins
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5577)
 
-Источник: [lodepng.h:136](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L136) · [lodepng.h:151](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L151)
+Источник: [lodepng.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-136) · [Адаптер LMX: image.lm2:71868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71868) · [lodepng.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-151) · [Адаптер LMX: image.lm2:71868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71868)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_decode_memory](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L151)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:151 (lodepng: lodepng_decode_memory)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-151) · [Адаптер LMX: image.lm2:71868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71868)
 
 
 <a id="method-capi_55d09ab62f1b7a04"></a>
@@ -1453,7 +1453,7 @@ void lodepng_decoder_settings_init ( LodePNGDecoderSettings * settings )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_decoder_settings_init`](../image.lm2#L72731):**
+**Форма вызова [`lodepng_decoder_settings_init`](../image.lm2#L72051):**
 
 ```lm2
 image\lodepng\lodepng_decoder_settings_init(input_settings)
@@ -1461,9 +1461,9 @@ image\lodepng\lodepng_decoder_settings_init(input_settings)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5626)
 
-Источник: [lodepng.h:848](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L848) · [lodepng.h:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L848)
+Источник: [lodepng.h:848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-848) · [Адаптер LMX: image.lm2:72047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72047) · [lodepng.h:848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-848) · [Адаптер LMX: image.lm2:72047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72047)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_decoder_settings_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L848)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:848 (lodepng: lodepng_decoder_settings_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-848) · [Адаптер LMX: image.lm2:72047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72047)
 
 
 <a id="method-capi_a68ef3d835bd314a"></a>
@@ -1481,7 +1481,7 @@ void lodepng_decompress_settings_init ( LodePNGDecompressSettings * settings )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_decompress_settings_init`](../image.lm2#L72740):**
+**Форма вызова [`lodepng_decompress_settings_init`](../image.lm2#L72060):**
 
 ```lm2
 image\lodepng\lodepng_decompress_settings_init(input_settings)
@@ -1489,9 +1489,9 @@ image\lodepng\lodepng_decompress_settings_init(input_settings)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2340)
 
-Источник: [lodepng.h:342](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L342) · [lodepng.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L342)
+Источник: [lodepng.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-342) · [Адаптер LMX: image.lm2:72056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72056) · [lodepng.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-342) · [Адаптер LMX: image.lm2:72056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72056)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_decompress_settings_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L342)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:342 (lodepng: lodepng_decompress_settings_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-342) · [Адаптер LMX: image.lm2:72056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72056)
 
 
 <a id="method-capi_b7e11434f67873aa"></a>
@@ -1505,9 +1505,9 @@ image\lodepng\lodepng_decompress_settings_init(input_settings)
 |---|---|---|
 | `out` | `@@uchar` | Место для результата операции. † |
 | `outsize` | `@size_t` | Длина или размер данных, на которые ссылается `out`. † |
-| `in` | `const_uchar_ptr` | Исходные байты для сжатия. † |
+| `in` | `const: @uchar` | Исходные байты для сжатия. † |
 | `insize` | `size_t` | Длина или размер данных, на которые ссылается `in`. † |
-| `settings` | `@const_LodePNGCompressSettings` | Параметры сжатия и необязательные пользовательские функции компрессии. † |
+| `settings` | `const: @LodePNGCompressSettings` | Параметры сжатия и необязательные пользовательские функции компрессии. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -1517,7 +1517,7 @@ unsigned lodepng_deflate ( unsigned char * * out , size_t * outsize , const unsi
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_deflate`](../image.lm2#L72326):**
+**Форма вызова [`lodepng_deflate`](../image.lm2#L71644):**
 
 ```lm2
 image\lodepng\lodepng_deflate(input_out input_outsize input_in input_insize input_settings)
@@ -1525,9 +1525,9 @@ image\lodepng\lodepng_deflate(input_out input_outsize input_in input_insize inpu
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2101)
 
-Источник: [lodepng.h:1159](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1159) · [lodepng.h:1160](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1160) · [lodepng.h:1160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1160)
+Источник: [lodepng.h:1159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1159) · [Адаптер LMX: image.lm2:71630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71630) · [lodepng.h:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1160) · [Адаптер LMX: image.lm2:71630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71630) · [lodepng.h:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1160) · [Адаптер LMX: image.lm2:71630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71630)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_deflate](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1160)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1160 (lodepng: lodepng_deflate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1160) · [Адаптер LMX: image.lm2:71630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71630)
 
 
 <a id="method-capi_ed4873d25120d1e5"></a>
@@ -1541,7 +1541,7 @@ image\lodepng\lodepng_deflate(input_out input_outsize input_in input_insize inpu
 |---|---|---|
 | `out` | `@@uchar` | Место для результата операции. † |
 | `outsize` | `@size_t` | Длина или размер данных, на которые ссылается `out`. † |
-| `image` | `const_uchar_ptr` | Исходные пиксели, описываемые размерами изображения и цветовым режимом. † |
+| `image` | `const: @uchar` | Исходные пиксели, описываемые размерами изображения и цветовым режимом. † |
 | `w` | `uint` | Ширина исходного изображения. † |
 | `h` | `uint` | Высота исходного изображения. † |
 | `state` | `@LodePNGState` | Состояние кодека PNG с настройками и метаданными изображения. † |
@@ -1574,7 +1574,7 @@ free(png);
 
 Передайте имена входного и выходного файлов в аргументах команды. Лицензия примера — zlib.
 
-**Форма вызова [`lodepng_encode`](../image.lm2#L72445):**
+**Форма вызова [`lodepng_encode`](../image.lm2#L71765):**
 
 ```lm2
 image\lodepng\lodepng_encode(input_out input_outsize input_image input_w input_h input_state)
@@ -1582,9 +1582,9 @@ image\lodepng\lodepng_encode(input_out input_outsize input_image input_w input_h
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6510)
 
-Источник: [lodepng.h:1014](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1014) · [lodepng.h:1015](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1015) · [example_encode.c:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_encode.c#L81) · [lodepng.h:1015](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1015)
+Источник: [lodepng.h:1014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1014) · [Адаптер LMX: image.lm2:71749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71749) · [lodepng.h:1015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1015) · [Адаптер LMX: image.lm2:71749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71749) · [example_encode.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_encode.c&lang=ru#line-81) · [lodepng.h:1015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1015) · [Адаптер LMX: image.lm2:71749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71749)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_encode](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1015)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1015 (lodepng: lodepng_encode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1015) · [Адаптер LMX: image.lm2:71749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71749)
 
 
 <a id="method-capi_0c064af48e4e2820"></a>
@@ -1598,7 +1598,7 @@ image\lodepng\lodepng_encode(input_out input_outsize input_image input_w input_h
 |---|---|---|
 | `out` | `@@uchar` | Место для результата операции. † |
 | `outsize` | `@size_t` | Длина или размер данных, на которые ссылается `out`. † |
-| `image` | `const_uchar_ptr` | Исходные пиксели, описываемые размерами изображения и цветовым режимом. † |
+| `image` | `const: @uchar` | Исходные пиксели, описываемые размерами изображения и цветовым режимом. † |
 | `w` | `uint` | Ширина исходного изображения. † |
 | `h` | `uint` | Высота исходного изображения. † |
 
@@ -1610,7 +1610,7 @@ unsigned lodepng_encode24 ( unsigned char * * out , size_t * outsize , const uns
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_encode24`](../image.lm2#L72388):**
+**Форма вызова [`lodepng_encode24`](../image.lm2#L71708):**
 
 ```lm2
 image\lodepng\lodepng_encode24(input_out input_outsize input_image input_w input_h)
@@ -1618,9 +1618,9 @@ image\lodepng\lodepng_encode24(input_out input_outsize input_image input_w input
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6881)
 
-Источник: [lodepng.h:216](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L216) · [lodepng.h:217](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L217) · [lodepng.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L217)
+Источник: [lodepng.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-216) · [Адаптер LMX: image.lm2:71694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71694) · [lodepng.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-217) · [Адаптер LMX: image.lm2:71694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71694) · [lodepng.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-217) · [Адаптер LMX: image.lm2:71694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71694)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_encode24](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L217)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:217 (lodepng: lodepng_encode24)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-217) · [Адаптер LMX: image.lm2:71694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71694)
 
 
 <a id="method-capi_408cd4b16bc67690"></a>
@@ -1632,8 +1632,8 @@ image\lodepng\lodepng_encode24(input_out input_outsize input_image input_w input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `image` | `const_uchar_ptr` | Исходные пиксели, описываемые размерами изображения и цветовым режимом. † |
+| `filename` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `image` | `const: @uchar` | Исходные пиксели, описываемые размерами изображения и цветовым режимом. † |
 | `w` | `uint` | Ширина исходного изображения. † |
 | `h` | `uint` | Высота исходного изображения. † |
 
@@ -1645,7 +1645,7 @@ unsigned lodepng_encode24_file ( const char * filename , const unsigned char * i
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_encode24_file`](../image.lm2#L72023):**
+**Форма вызова [`lodepng_encode24_file`](../image.lm2#L71341):**
 
 ```lm2
 image\lodepng\lodepng_encode24_file(input_filename input_image input_w input_h)
@@ -1660,9 +1660,9 @@ image\lodepng\lodepng_encode24_file(input_filename input_image input_w input_h)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6900)
 
-Источник: [lodepng.h:240](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L240) · [lodepng.h:244](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L244) · [lodepng.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L244)
+Источник: [lodepng.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-240) · [Адаптер LMX: image.lm2:71329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71329) · [lodepng.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-244) · [Адаптер LMX: image.lm2:71329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71329) · [lodepng.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-244) · [Адаптер LMX: image.lm2:71329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71329)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_encode24_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L244)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:244 (lodepng: lodepng_encode24_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-244) · [Адаптер LMX: image.lm2:71329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71329)
 
 
 <a id="method-capi_15df76dd4fba9072"></a>
@@ -1676,7 +1676,7 @@ image\lodepng\lodepng_encode24_file(input_filename input_image input_w input_h)
 |---|---|---|
 | `out` | `@@uchar` | Место для результата операции. † |
 | `outsize` | `@size_t` | Длина или размер данных, на которые ссылается `out`. † |
-| `image` | `const_uchar_ptr` | Исходные пиксели, описываемые размерами изображения и цветовым режимом. † |
+| `image` | `const: @uchar` | Исходные пиксели, описываемые размерами изображения и цветовым режимом. † |
 | `w` | `uint` | Ширина исходного изображения. † |
 | `h` | `uint` | Высота исходного изображения. † |
 
@@ -1708,7 +1708,7 @@ void encodeTwoSteps(const char* filename, const unsigned char* image, unsigned w
 
 Передайте имена входного и выходного файлов в аргументах команды. Лицензия примера — zlib.
 
-**Форма вызова [`lodepng_encode32`](../image.lm2#L72398):**
+**Форма вызова [`lodepng_encode32`](../image.lm2#L71718):**
 
 ```lm2
 image\lodepng\lodepng_encode32(input_out input_outsize input_image input_w input_h)
@@ -1716,9 +1716,9 @@ image\lodepng\lodepng_encode32(input_out input_outsize input_image input_w input
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6877)
 
-Источник: [lodepng.h:212](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L212) · [lodepng.h:213](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L213) · [example_encode.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_encode.c#L58) · [lodepng.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L213)
+Источник: [lodepng.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-212) · [Адаптер LMX: image.lm2:71694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71694) · [lodepng.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-213) · [Адаптер LMX: image.lm2:71694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71694) · [example_encode.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_encode.c&lang=ru#line-58) · [lodepng.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-213) · [Адаптер LMX: image.lm2:71694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71694)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_encode32](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L213)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:213 (lodepng: lodepng_encode32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-213) · [Адаптер LMX: image.lm2:71694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71694)
 
 <a id="scenario-png-rgba-roundtrip"></a>
 **Сохранить цвет и прозрачность в PNG**
@@ -1769,8 +1769,8 @@ PngRgbaRoundtrip:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `image` | `const_uchar_ptr` | Исходные пиксели, описываемые размерами изображения и цветовым режимом. † |
+| `filename` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `image` | `const: @uchar` | Исходные пиксели, описываемые размерами изображения и цветовым режимом. † |
 | `w` | `uint` | Ширина исходного изображения. † |
 | `h` | `uint` | Высота исходного изображения. † |
 
@@ -1802,7 +1802,7 @@ Example 2
 
 Передайте имена входного и выходного файлов в аргументах команды. Лицензия примера — zlib.
 
-**Форма вызова [`lodepng_encode32_file`](../image.lm2#L72032):**
+**Форма вызова [`lodepng_encode32_file`](../image.lm2#L71350):**
 
 ```lm2
 image\lodepng\lodepng_encode32_file(input_filename input_image input_w input_h)
@@ -1817,9 +1817,9 @@ image\lodepng\lodepng_encode32_file(input_filename input_image input_w input_h)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6896)
 
-Источник: [lodepng.h:233](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L233) · [lodepng.h:237](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L237) · [example_encode.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_encode.c#L43) · [lodepng.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L237)
+Источник: [lodepng.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-233) · [Адаптер LMX: image.lm2:71329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71329) · [lodepng.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-237) · [Адаптер LMX: image.lm2:71329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71329) · [example_encode.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_encode.c&lang=ru#line-43) · [lodepng.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-237) · [Адаптер LMX: image.lm2:71329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71329)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_encode32_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L237)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:237 (lodepng: lodepng_encode32_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-237) · [Адаптер LMX: image.lm2:71329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71329)
 
 
 <a id="method-capi_da57b44af1e26f1d"></a>
@@ -1831,8 +1831,8 @@ image\lodepng\lodepng_encode32_file(input_filename input_image input_w input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const_char_ptr` | Путь к файлу или каталогу, обрабатываемому операцией. † |
-| `image` | `const_uchar_ptr` | Исходные пиксели, описываемые размерами изображения и цветовым режимом. † |
+| `filename` | `const: @char` | Путь к файлу или каталогу, обрабатываемому операцией. † |
+| `image` | `const: @uchar` | Исходные пиксели, описываемые размерами изображения и цветовым режимом. † |
 | `w` | `uint` | Ширина исходного изображения. † |
 | `h` | `uint` | Высота исходного изображения. † |
 | `colortype` | `LodePNGColorType` | Цветовая модель PNG: например, оттенки серого, RGB, палитра или RGBA. † |
@@ -1846,7 +1846,7 @@ unsigned lodepng_encode_file ( const char * filename , const unsigned char * ima
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_encode_file`](../image.lm2#L72054):**
+**Форма вызова [`lodepng_encode_file`](../image.lm2#L71372):**
 
 ```lm2
 image\lodepng\lodepng_encode_file(input_filename input_image input_w input_h input_colortype input_bitdepth)
@@ -1863,9 +1863,9 @@ image\lodepng\lodepng_encode_file(input_filename input_image input_w input_h inp
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6886)
 
-Источник: [lodepng.h:221](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L221) · [lodepng.h:229](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L229) · [lodepng.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L229)
+Источник: [lodepng.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-221) · [Адаптер LMX: image.lm2:71355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71355) · [lodepng.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-229) · [Адаптер LMX: image.lm2:71355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71355) · [lodepng.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-229) · [Адаптер LMX: image.lm2:71355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71355)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_encode_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L229)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:229 (lodepng: lodepng_encode_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-229) · [Адаптер LMX: image.lm2:71355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71355)
 
 
 <a id="method-capi_91bd9cc5e98c4bfb"></a>
@@ -1879,7 +1879,7 @@ image\lodepng\lodepng_encode_file(input_filename input_image input_w input_h inp
 |---|---|---|
 | `out` | `@@uchar` | Выходной parameter. pointer на buffer, который будет содержать данные изображения PNG. |
 | `outsize` | `@size_t` | Выходной parameter. pointer на размер выходного buffer в byte. |
-| `image` | `const_uchar_ptr` | Необработанные данные пикселей для кодирования. Размер этого buffer должен быть |
+| `image` | `const: @uchar` | Необработанные данные пикселей для кодирования. Размер этого buffer должен быть |
 | `w` | `uint` | ширина необработанных пиксельных данных в пикселях. |
 | `h` | `uint` | высота необработанных данных пикселей в пикселях. |
 | `colortype` | `LodePNGColorType` | type цвета исходного входного изображения. См. объяснение цветовых type PNG. |
@@ -1893,7 +1893,7 @@ unsigned lodepng_encode_memory ( unsigned char * * out , size_t * outsize , cons
 
 **Результат:** error code LodePNG (0 означает отсутствие ошибки).
 
-**Форма вызова [`lodepng_encode_memory`](../image.lm2#L72424):**
+**Форма вызова [`lodepng_encode_memory`](../image.lm2#L71744):**
 
 ```lm2
 image\lodepng\lodepng_encode_memory(input_out input_outsize input_image input_w input_h input_colortype input_bitdepth)
@@ -1901,9 +1901,9 @@ image\lodepng\lodepng_encode_memory(input_out input_outsize input_image input_w 
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6863)
 
-Источник: [lodepng.h:192](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L192) · [lodepng.h:208](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L208)
+Источник: [lodepng.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-192) · [Адаптер LMX: image.lm2:71723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71723) · [lodepng.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-208) · [Адаптер LMX: image.lm2:71723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71723)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_encode_memory](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L208)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:208 (lodepng: lodepng_encode_memory)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-208) · [Адаптер LMX: image.lm2:71723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71723)
 
 <a id="scenario-png-gray-to-rgba"></a>
 **Прочитать серый PNG как RGBA**
@@ -1973,7 +1973,7 @@ void lodepng_encoder_settings_init ( LodePNGEncoderSettings * settings )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_encoder_settings_init`](../image.lm2#L72749):**
+**Форма вызова [`lodepng_encoder_settings_init`](../image.lm2#L72069):**
 
 ```lm2
 image\lodepng\lodepng_encoder_settings_init(input_settings)
@@ -1981,9 +1981,9 @@ image\lodepng\lodepng_encoder_settings_init(input_settings)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6905)
 
-Источник: [lodepng.h:943](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L943) · [lodepng.h:943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L943)
+Источник: [lodepng.h:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-943) · [Адаптер LMX: image.lm2:72065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72065) · [lodepng.h:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-943) · [Адаптер LMX: image.lm2:72065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72065)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_encoder_settings_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L943)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:943 (lodepng: lodepng_encoder_settings_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-943) · [Адаптер LMX: image.lm2:72065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72065)
 
 
 <a id="method-capi_239ae9440e2ecd14"></a>
@@ -1997,7 +1997,7 @@ image\lodepng\lodepng_encoder_settings_init(input_settings)
 |---|---|---|
 | `code` | `uint` | Код ошибки LodePNG, для которого нужно описание. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 const char * lodepng_error_text ( unsigned code )
@@ -2025,7 +2025,7 @@ const char * lodepng_error_text ( unsigned code )
 
 Передайте имена входного и выходного файлов в аргументах команды. Лицензия примера — zlib.
 
-**Форма вызова [`lodepng_error_text`](../image.lm2#L72903):**
+**Форма вызова [`lodepng_error_text`](../image.lm2#L72223):**
 
 ```lm2
 image\lodepng\lodepng_error_text(input_code)
@@ -2037,7 +2037,7 @@ image\lodepng\lodepng_error_text(input_code)
 Сохраним адрес, возвращённый `lodepng_error_text`, и проверим его перед обращением к данным.
 
 ```lm2
-const_char_ptr: address image\lodepng\lodepng_error_text(code)
+const: @char: address image\lodepng\lodepng_error_text(code)
 int: hasAddress address != 0
 ```
 
@@ -2045,9 +2045,9 @@ int: hasAddress address != 0
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:6926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6926)
 
-Источник: [lodepng.h:307](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L307) · [lodepng.h:308](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L308) · [example_decode.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L45) · [lodepng.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L308)
+Источник: [lodepng.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-307) · [Адаптер LMX: image.lm2:72217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72217) · [lodepng.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-308) · [Адаптер LMX: image.lm2:72217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72217) · [example_decode.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_decode.c&lang=ru#line-45) · [lodepng.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-308) · [Адаптер LMX: image.lm2:72217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72217)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_error_text](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L308)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:308 (lodepng: lodepng_error_text)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-308) · [Адаптер LMX: image.lm2:72217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72217)
 
 
 <a id="method-capi_40c443e47b01356f"></a>
@@ -2059,7 +2059,7 @@ int: hasAddress address != 0
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@const_LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
+| `info` | `const: @LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -2069,7 +2069,7 @@ unsigned lodepng_get_bpp ( const LodePNGColorMode * info )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_get_bpp`](../image.lm2#L72825):**
+**Форма вызова [`lodepng_get_bpp`](../image.lm2#L72145):**
 
 ```lm2
 image\lodepng\lodepng_get_bpp(input_info)
@@ -2077,9 +2077,9 @@ image\lodepng\lodepng_get_bpp(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3051)
 
-Источник: [lodepng.h:439](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L439) · [lodepng.h:440](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L440) · [lodepng.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L440)
+Источник: [lodepng.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-439) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130) · [lodepng.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-440) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130) · [lodepng.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-440) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_get_bpp](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L440)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:440 (lodepng: lodepng_get_bpp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-440) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130)
 
 
 <a id="method-capi_37cb345e892fbf98"></a>
@@ -2091,7 +2091,7 @@ image\lodepng\lodepng_get_bpp(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@const_LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
+| `info` | `const: @LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -2101,7 +2101,7 @@ unsigned lodepng_get_channels ( const LodePNGColorMode * info )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_get_channels`](../image.lm2#L72832):**
+**Форма вызова [`lodepng_get_channels`](../image.lm2#L72152):**
 
 ```lm2
 image\lodepng\lodepng_get_channels(input_info)
@@ -2109,9 +2109,9 @@ image\lodepng\lodepng_get_channels(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3055)
 
-Источник: [lodepng.h:441](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L441) · [lodepng.h:443](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L443) · [lodepng.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L443)
+Источник: [lodepng.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-441) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130) · [lodepng.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-443) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130) · [lodepng.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-443) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_get_channels](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L443)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:443 (lodepng: lodepng_get_channels)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-443) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130)
 
 
 <a id="method-capi_0038fb10a1c85897"></a>
@@ -2125,7 +2125,7 @@ image\lodepng\lodepng_get_channels(input_info)
 |---|---|---|
 | `w` | `uint` | Ширина исходного изображения. † |
 | `h` | `uint` | Высота исходного изображения. † |
-| `color` | `@const_LodePNGColorMode` | Цветовой режим для расчёта размера памяти исходных пикселей. † |
+| `color` | `const: @LodePNGColorMode` | Цветовой режим для расчёта размера памяти исходных пикселей. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -2135,7 +2135,7 @@ size_t lodepng_get_raw_size ( unsigned w , unsigned h , const LodePNGColorMode *
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`lodepng_get_raw_size`](../image.lm2#L72684):**
+**Форма вызова [`lodepng_get_raw_size`](../image.lm2#L72004):**
 
 ```lm2
 image\lodepng\lodepng_get_raw_size(input_w input_h input_color)
@@ -2143,9 +2143,9 @@ image\lodepng\lodepng_get_raw_size(input_w input_h input_color)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3091)
 
-Источник: [lodepng.h:461](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L461) · [lodepng.h:462](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L462) · [lodepng.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L462)
+Источник: [lodepng.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-461) · [Адаптер LMX: image.lm2:71994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71994) · [lodepng.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-462) · [Адаптер LMX: image.lm2:71994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71994) · [lodepng.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-462) · [Адаптер LMX: image.lm2:71994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71994)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_get_raw_size](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L462)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:462 (lodepng: lodepng_get_raw_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-462) · [Адаптер LMX: image.lm2:71994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71994)
 
 
 <a id="method-capi_6e0d2b2b7b32df77"></a>
@@ -2157,7 +2157,7 @@ image\lodepng\lodepng_get_raw_size(input_w input_h input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@const_LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
+| `info` | `const: @LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -2167,7 +2167,7 @@ unsigned lodepng_has_palette_alpha ( const LodePNGColorMode * info )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_has_palette_alpha`](../image.lm2#L72839):**
+**Форма вызова [`lodepng_has_palette_alpha`](../image.lm2#L72159):**
 
 ```lm2
 image\lodepng\lodepng_has_palette_alpha(input_info)
@@ -2175,9 +2175,9 @@ image\lodepng\lodepng_has_palette_alpha(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3071)
 
-Источник: [lodepng.h:450](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L450) · [lodepng.h:452](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L452) · [lodepng.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L452)
+Источник: [lodepng.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-450) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130) · [lodepng.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-452) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130) · [lodepng.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-452) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_has_palette_alpha](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L452)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:452 (lodepng: lodepng_has_palette_alpha)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-452) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130)
 
 
 <a id="method-capi_2b3eeeea8f4cc6d0"></a>
@@ -2190,7 +2190,7 @@ image\lodepng\lodepng_has_palette_alpha(input_info)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `lengths` | `@uint` | Выходной массив длин кодов Хаффмана для каждого символа. † |
-| `frequencies` | `const_uint_ptr` | Частоты появления входных символов. † |
+| `frequencies` | `const: @uint` | Частоты появления входных символов. † |
 | `numcodes` | `size_t` | Количество символов и элементов массивов частот и длин. † |
 | `maxbitlen` | `uint` | Максимально допустимая длина кода Хаффмана в битах. † |
 
@@ -2202,7 +2202,7 @@ unsigned lodepng_huffman_code_lengths ( unsigned * lengths , const unsigned * fr
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_huffman_code_lengths`](../image.lm2#L72649):**
+**Форма вызова [`lodepng_huffman_code_lengths`](../image.lm2#L71969):**
 
 ```lm2
 image\lodepng\lodepng_huffman_code_lengths(input_lengths input_frequencies input_numcodes input_maxbitlen)
@@ -2224,9 +2224,9 @@ int: ready status = 0
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-934)
 
-Источник: [lodepng.h:1152](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1152) · [lodepng.h:1156](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1156) · [lodepng.h:1156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1156)
+Источник: [lodepng.h:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1152) · [Адаптер LMX: image.lm2:71956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71956) · [lodepng.h:1156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1156) · [Адаптер LMX: image.lm2:71956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71956) · [lodepng.h:1156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1156) · [Адаптер LMX: image.lm2:71956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71956)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_huffman_code_lengths](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1156)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1156 (lodepng: lodepng_huffman_code_lengths)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1156) · [Адаптер LMX: image.lm2:71956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71956)
 
 
 <a id="method-capi_68eb03b9f9913253"></a>
@@ -2240,9 +2240,9 @@ int: ready status = 0
 |---|---|---|
 | `out` | `@@uchar` | Место для результата операции. † |
 | `outsize` | `@size_t` | Длина или размер данных, на которые ссылается `out`. † |
-| `in` | `const_uchar_ptr` | Закодированные байты PNG, zlib или DEFLATE, обрабатываемые этой операцией декодирования. † |
+| `in` | `const: @uchar` | Закодированные байты PNG, zlib или DEFLATE, обрабатываемые этой операцией декодирования. † |
 | `insize` | `size_t` | Длина или размер данных, на которые ссылается `in`. † |
-| `settings` | `@const_LodePNGDecompressSettings` | Параметры распаковки и необязательные пользовательские функции декомпрессии. † |
+| `settings` | `const: @LodePNGDecompressSettings` | Параметры распаковки и необязательные пользовательские функции декомпрессии. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -2252,7 +2252,7 @@ unsigned lodepng_inflate ( unsigned char * * out , size_t * outsize , const unsi
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_inflate`](../image.lm2#L72357):**
+**Форма вызова [`lodepng_inflate`](../image.lm2#L71676):**
 
 ```lm2
 image\lodepng\lodepng_inflate(input_out input_outsize input_in input_insize input_settings)
@@ -2260,9 +2260,9 @@ image\lodepng\lodepng_inflate(input_out input_outsize input_in input_insize inpu
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:1399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-1399)
 
-Источник: [lodepng.h:1124](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1124) · [lodepng.h:1125](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1125) · [lodepng.h:1125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1125)
+Источник: [lodepng.h:1124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1124) · [Адаптер LMX: image.lm2:71661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71661) · [lodepng.h:1125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1125) · [Адаптер LMX: image.lm2:71661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71661) · [lodepng.h:1125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1125) · [Адаптер LMX: image.lm2:71661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71661)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_inflate](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1125)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1125 (lodepng: lodepng_inflate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1125) · [Адаптер LMX: image.lm2:71661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71661)
 
 
 <a id="method-capi_ca76d96009c1d12e"></a>
@@ -2282,7 +2282,7 @@ void lodepng_info_cleanup ( LodePNGInfo * info )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_info_cleanup`](../image.lm2#L72783):**
+**Форма вызова [`lodepng_info_cleanup`](../image.lm2#L72103):**
 
 ```lm2
 image\lodepng\lodepng_info_cleanup(input_info)
@@ -2290,9 +2290,9 @@ image\lodepng\lodepng_info_cleanup(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3404)
 
-Источник: [lodepng.h:774](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L774) · [lodepng.h:775](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L775) · [lodepng.h:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L775)
+Источник: [lodepng.h:774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-774) · [Адаптер LMX: image.lm2:72074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72074) · [lodepng.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-775) · [Адаптер LMX: image.lm2:72074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72074) · [lodepng.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-775) · [Адаптер LMX: image.lm2:72074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72074)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_info_cleanup](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L775)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:775 (lodepng: lodepng_info_cleanup)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-775) · [Адаптер LMX: image.lm2:72074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72074)
 
 
 <a id="method-capi_bac932605d2c4710"></a>
@@ -2305,7 +2305,7 @@ return value — это error code (0 означает отсутствие ош
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dest` | `@LodePNGInfo` | Целевое хранилище результата операции. † |
-| `source` | `@const_LodePNGInfo` | Исходные данные операции. † |
+| `source` | `const: @LodePNGInfo` | Исходные данные операции. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -2315,7 +2315,7 @@ unsigned lodepng_info_copy ( LodePNGInfo * dest , const LodePNGInfo * source )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_info_copy`](../image.lm2#L72242):**
+**Форма вызова [`lodepng_info_copy`](../image.lm2#L71560):**
 
 ```lm2
 image\lodepng\lodepng_info_copy(input_dest input_source)
@@ -2323,9 +2323,9 @@ image\lodepng\lodepng_info_copy(input_dest input_source)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3417)
 
-Источник: [lodepng.h:776](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L776) · [lodepng.h:777](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L777)
+Источник: [lodepng.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-776) · [Адаптер LMX: image.lm2:71552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71552) · [lodepng.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-777) · [Адаптер LMX: image.lm2:71552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71552)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_info_copy](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L777)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:777 (lodepng: lodepng_info_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-777) · [Адаптер LMX: image.lm2:71552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71552)
 
 
 <a id="method-capi_ba40e23a73f71ee1"></a>
@@ -2345,7 +2345,7 @@ void lodepng_info_init ( LodePNGInfo * info )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_info_init`](../image.lm2#L72789):**
+**Форма вызова [`lodepng_info_init`](../image.lm2#L72109):**
 
 ```lm2
 image\lodepng\lodepng_info_init(input_info)
@@ -2353,9 +2353,9 @@ image\lodepng\lodepng_info_init(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3357)
 
-Источник: [lodepng.h:772](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L772) · [lodepng.h:773](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L773) · [lodepng.h:773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L773)
+Источник: [lodepng.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-772) · [Адаптер LMX: image.lm2:72074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72074) · [lodepng.h:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-773) · [Адаптер LMX: image.lm2:72074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72074) · [lodepng.h:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-773) · [Адаптер LMX: image.lm2:72074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72074)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_info_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L773)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:773 (lodepng: lodepng_info_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-773) · [Адаптер LMX: image.lm2:72074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72074)
 
 
 <a id="method-capi_3b6e607ec23b22e4"></a>
@@ -2370,7 +2370,7 @@ image\lodepng\lodepng_info_init(input_info)
 | `w` | `@uint` | Ширина декодированного изображения. † |
 | `h` | `@uint` | Высота декодированного изображения. † |
 | `state` | `@LodePNGState` | Состояние кодека PNG с настройками и метаданными изображения. † |
-| `in` | `const_uchar_ptr` | Закодированные байты PNG, zlib или DEFLATE, обрабатываемые этой операцией декодирования. † |
+| `in` | `const: @uchar` | Закодированные байты PNG, zlib или DEFLATE, обрабатываемые этой операцией декодирования. † |
 | `insize` | `size_t` | Длина или размер данных, на которые ссылается `in`. † |
 
 **Тип результата LMX:** `uint`.
@@ -2381,7 +2381,7 @@ unsigned lodepng_inspect ( unsigned * w , unsigned * h , LodePNGState * state , 
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_inspect`](../image.lm2#L72669):**
+**Форма вызова [`lodepng_inspect`](../image.lm2#L71989):**
 
 ```lm2
 image\lodepng\lodepng_inspect(input_w input_h input_state input_in input_insize)
@@ -2389,9 +2389,9 @@ image\lodepng\lodepng_inspect(input_w input_h input_state input_in input_insize)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:4403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-4403)
 
-Источник: [lodepng.h:988](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L988) · [lodepng.h:993](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L993) · [lodepng.h:993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L993)
+Источник: [lodepng.h:988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-988) · [Адаптер LMX: image.lm2:71974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71974) · [lodepng.h:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-993) · [Адаптер LMX: image.lm2:71974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71974) · [lodepng.h:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-993) · [Адаптер LMX: image.lm2:71974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71974)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_inspect](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L993)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:993 (lodepng: lodepng_inspect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-993) · [Адаптер LMX: image.lm2:71974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71974)
 
 
 <a id="method-capi_948828f91e37bfec"></a>
@@ -2405,7 +2405,7 @@ image\lodepng\lodepng_inspect(input_w input_h input_state input_in input_insize)
 |---|---|---|
 | `state` | `@LodePNGState` | Состояние кодека PNG с настройками и метаданными изображения. † |
 | `pos` | `size_t` | Смещение в байтах до проверяемого блока во входных данных PNG. † |
-| `in` | `const_uchar_ptr` | Закодированные байты PNG, zlib или DEFLATE, обрабатываемые этой операцией декодирования. † |
+| `in` | `const: @uchar` | Закодированные байты PNG, zlib или DEFLATE, обрабатываемые этой операцией декодирования. † |
 | `insize` | `size_t` | Длина или размер данных, на которые ссылается `in`. † |
 
 **Тип результата LMX:** `uint`.
@@ -2416,7 +2416,7 @@ unsigned lodepng_inspect_chunk ( LodePNGState * state , size_t pos , const unsig
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_inspect_chunk`](../image.lm2#L72274):**
+**Форма вызова [`lodepng_inspect_chunk`](../image.lm2#L71592):**
 
 ```lm2
 image\lodepng\lodepng_inspect_chunk(input_state input_pos input_in input_insize)
@@ -2433,9 +2433,9 @@ image\lodepng\lodepng_inspect_chunk(input_state input_pos input_in input_insize)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5252)
 
-Источник: [lodepng.h:998](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L998) · [lodepng.h:1010](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1010) · [lodepng.h:1010](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1010)
+Источник: [lodepng.h:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-998) · [Адаптер LMX: image.lm2:71578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71578) · [lodepng.h:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1010) · [Адаптер LMX: image.lm2:71578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71578) · [lodepng.h:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1010) · [Адаптер LMX: image.lm2:71578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71578)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_inspect_chunk](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1010)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1010 (lodepng: lodepng_inspect_chunk)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1010) · [Адаптер LMX: image.lm2:71578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71578)
 
 
 <a id="method-capi_30f6ba5737c95875"></a>
@@ -2447,7 +2447,7 @@ image\lodepng\lodepng_inspect_chunk(input_state input_pos input_in input_insize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@const_LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
+| `info` | `const: @LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -2457,7 +2457,7 @@ unsigned lodepng_is_alpha_type ( const LodePNGColorMode * info )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_is_alpha_type`](../image.lm2#L72845):**
+**Форма вызова [`lodepng_is_alpha_type`](../image.lm2#L72165):**
 
 ```lm2
 image\lodepng\lodepng_is_alpha_type(input_info)
@@ -2465,9 +2465,9 @@ image\lodepng\lodepng_is_alpha_type(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3063)
 
-Источник: [lodepng.h:446](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L446) · [lodepng.h:447](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L447) · [lodepng.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L447)
+Источник: [lodepng.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-446) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130) · [lodepng.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-447) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130) · [lodepng.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-447) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_is_alpha_type](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L447)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:447 (lodepng: lodepng_is_alpha_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-447) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130)
 
 
 <a id="method-capi_d1be6f62220fd214"></a>
@@ -2479,7 +2479,7 @@ image\lodepng\lodepng_is_alpha_type(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@const_LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
+| `info` | `const: @LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -2489,7 +2489,7 @@ unsigned lodepng_is_greyscale_type ( const LodePNGColorMode * info )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_is_greyscale_type`](../image.lm2#L72851):**
+**Форма вызова [`lodepng_is_greyscale_type`](../image.lm2#L72171):**
 
 ```lm2
 image\lodepng\lodepng_is_greyscale_type(input_info)
@@ -2511,9 +2511,9 @@ if: flag
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3059)
 
-Источник: [lodepng.h:444](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L444) · [lodepng.h:445](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L445) · [lodepng.h:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L445)
+Источник: [lodepng.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-444) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130) · [lodepng.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-445) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130) · [lodepng.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-445) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_is_greyscale_type](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L445)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:445 (lodepng: lodepng_is_greyscale_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-445) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130)
 
 
 <a id="method-capi_e83b982bac299758"></a>
@@ -2525,7 +2525,7 @@ if: flag
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `@const_LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
+| `info` | `const: @LodePNGColorMode` | Описание цветового режима, включая разрядность отсчётов и необязательную палитру. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -2535,7 +2535,7 @@ unsigned lodepng_is_palette_type ( const LodePNGColorMode * info )
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_is_palette_type`](../image.lm2#L72857):**
+**Форма вызова [`lodepng_is_palette_type`](../image.lm2#L72177):**
 
 ```lm2
 image\lodepng\lodepng_is_palette_type(input_info)
@@ -2543,9 +2543,9 @@ image\lodepng\lodepng_is_palette_type(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3067)
 
-Источник: [lodepng.h:448](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L448) · [lodepng.h:449](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L449) · [lodepng.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L449)
+Источник: [lodepng.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-448) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130) · [lodepng.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-449) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130) · [lodepng.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-449) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_is_palette_type](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L449)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:449 (lodepng: lodepng_is_palette_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-449) · [Адаптер LMX: image.lm2:72130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72130)
 
 
 <a id="method-capi_849b11263f6983ce"></a>
@@ -2559,7 +2559,7 @@ image\lodepng\lodepng_is_palette_type(input_info)
 |---|---|---|
 | `out` | `@@uchar` | выходной parameter, содержит pointer на загруженный buffer. |
 | `outsize` | `@size_t` | выходной parameter, размер выделенного выходного buffer |
-| `filename` | `const_char_ptr` | путь к файлу для загрузки |
+| `filename` | `const: @char` | путь к файлу для загрузки |
 
 **Тип результата LMX:** `uint`.
 
@@ -2591,7 +2591,7 @@ free(png);
 
 Передайте имена входного и выходного файлов в аргументах команды. Лицензия примера — zlib.
 
-**Форма вызова [`lodepng_load_file`](../image.lm2#L72291):**
+**Форма вызова [`lodepng_load_file`](../image.lm2#L71609):**
 
 ```lm2
 image\lodepng\lodepng_load_file(input_out input_outsize input_filename)
@@ -2599,9 +2599,9 @@ image\lodepng\lodepng_load_file(input_out input_outsize input_filename)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-377)
 
-Источник: [lodepng.h:1168](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1168) · [lodepng.h:1179](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1179) · [example_decode.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L63)
+Источник: [lodepng.h:1168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1168) · [Адаптер LMX: image.lm2:71597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71597) · [lodepng.h:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1179) · [Адаптер LMX: image.lm2:71597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71597) · [example_decode.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_decode.c&lang=ru#line-63)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_load_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1179)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1179 (lodepng: lodepng_load_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1179) · [Адаптер LMX: image.lm2:71597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71597)
 
 
 <a id="method-capi_88412c455afefd04"></a>
@@ -2627,7 +2627,7 @@ unsigned lodepng_palette_add ( LodePNGColorMode * info , unsigned char r , unsig
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_palette_add`](../image.lm2#L72143):**
+**Форма вызова [`lodepng_palette_add`](../image.lm2#L71461):**
 
 ```lm2
 image\lodepng\lodepng_palette_add(input_info input_r input_g input_b input_a)
@@ -2635,9 +2635,9 @@ image\lodepng\lodepng_palette_add(input_info input_r input_g input_b input_a)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3033)
 
-Источник: [lodepng.h:435](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L435) · [lodepng.h:436](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L436) · [lodepng.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L436)
+Источник: [lodepng.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-435) · [Адаптер LMX: image.lm2:71447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71447) · [lodepng.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-436) · [Адаптер LMX: image.lm2:71447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71447) · [lodepng.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-436) · [Адаптер LMX: image.lm2:71447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71447)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_palette_add](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L436)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:436 (lodepng: lodepng_palette_add)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-436) · [Адаптер LMX: image.lm2:71447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71447)
 
 
 <a id="method-capi_ac0d0dc6a5142870"></a>
@@ -2655,7 +2655,7 @@ void lodepng_palette_clear ( LodePNGColorMode * info )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`lodepng_palette_clear`](../image.lm2#L72704):**
+**Форма вызова [`lodepng_palette_clear`](../image.lm2#L72024):**
 
 ```lm2
 image\lodepng\lodepng_palette_clear(input_info)
@@ -2663,9 +2663,9 @@ image\lodepng\lodepng_palette_clear(input_info)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3027)
 
-Источник: [lodepng.h:434](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L434) · [lodepng.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L434)
+Источник: [lodepng.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-434) · [Адаптер LMX: image.lm2:72009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72009) · [lodepng.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-434) · [Адаптер LMX: image.lm2:72009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72009)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_palette_clear](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L434)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:434 (lodepng: lodepng_palette_clear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-434) · [Адаптер LMX: image.lm2:72009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72009)
 
 
 <a id="method-capi_cb9fea4228524dbd"></a>
@@ -2677,9 +2677,9 @@ image\lodepng\lodepng_palette_clear(input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_uchar_ptr` | buffer для записи |
+| `buffer` | `const: @uchar` | buffer для записи |
 | `buffersize` | `size_t` | размер buffer для записи |
-| `filename` | `const_char_ptr` | путь к файлу для сохранения |
+| `filename` | `const: @char` | путь к файлу для сохранения |
 
 **Тип результата LMX:** `uint`.
 
@@ -2711,7 +2711,7 @@ void encodeTwoSteps(const char* filename, const unsigned char* image, unsigned w
 
 Передайте имена входного и выходного файлов в аргументах команды. Лицензия примера — zlib.
 
-**Форма вызова [`lodepng_save_file`](../image.lm2#L72111):**
+**Форма вызова [`lodepng_save_file`](../image.lm2#L71429):**
 
 ```lm2
 image\lodepng\lodepng_save_file(input_buffer input_buffersize input_filename)
@@ -2719,9 +2719,9 @@ image\lodepng\lodepng_save_file(input_buffer input_buffersize input_filename)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-387)
 
-Источник: [lodepng.h:1181](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1181) · [lodepng.h:1192](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1192) · [example_encode.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_encode.c#L59)
+Источник: [lodepng.h:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1181) · [Адаптер LMX: image.lm2:71417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71417) · [lodepng.h:1192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1192) · [Адаптер LMX: image.lm2:71417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71417) · [example_encode.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_encode.c&lang=ru#line-59)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_save_file](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1192)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1192 (lodepng: lodepng_save_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1192) · [Адаптер LMX: image.lm2:71417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71417)
 
 
 <a id="method-capi_a0534406bb2d535b"></a>
@@ -2734,7 +2734,7 @@ image\lodepng\lodepng_save_file(input_buffer input_buffersize input_filename)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `info` | `@LodePNGInfo` | Структура метаданных PNG, дополнительные сведения которой считываются или изменяются. † |
-| `exif` | `const_uchar_ptr` | Байты метаданных Exif для сохранения в информационной структуре PNG. † |
+| `exif` | `const: @uchar` | Байты метаданных Exif для сохранения в информационной структуре PNG. † |
 | `exif_size` | `uint` | Длина или размер данных, на которые ссылается `exif`. † |
 
 **Тип результата LMX:** `uint`.
@@ -2745,7 +2745,7 @@ unsigned lodepng_set_exif ( LodePNGInfo * info , const unsigned char * exif , un
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_set_exif`](../image.lm2#L72229):**
+**Форма вызова [`lodepng_set_exif`](../image.lm2#L71547):**
 
 ```lm2
 image\lodepng\lodepng_set_exif(input_info input_exif input_exif_size)
@@ -2753,9 +2753,9 @@ image\lodepng\lodepng_set_exif(input_info input_exif input_exif_size)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3332)
 
-Источник: [lodepng.h:791](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L791) · [lodepng.h:792](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L792) · [lodepng.h:792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L792)
+Источник: [lodepng.h:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-791) · [Адаптер LMX: image.lm2:71537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71537) · [lodepng.h:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-792) · [Адаптер LMX: image.lm2:71537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71537) · [lodepng.h:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-792) · [Адаптер LMX: image.lm2:71537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71537)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_set_exif](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L792)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:792 (lodepng: lodepng_set_exif)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-792) · [Адаптер LMX: image.lm2:71537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71537)
 
 
 <a id="method-capi_a2bd5d6cc416f4a3"></a>
@@ -2768,8 +2768,8 @@ image\lodepng\lodepng_set_exif(input_info input_exif input_exif_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `info` | `@LodePNGInfo` | Структура метаданных PNG, дополнительные сведения которой считываются или изменяются. † |
-| `name` | `const_char_ptr` | Имя встроенного цветового профиля ICC. † |
-| `profile` | `const_uchar_ptr` | Байты сохраняемого цветового профиля ICC. † |
+| `name` | `const: @char` | Имя встроенного цветового профиля ICC. † |
+| `profile` | `const: @uchar` | Байты сохраняемого цветового профиля ICC. † |
 | `profile_size` | `uint` | Длина или размер данных, на которые ссылается `profile`. † |
 
 **Тип результата LMX:** `uint`.
@@ -2780,7 +2780,7 @@ unsigned lodepng_set_icc ( LodePNGInfo * info , const char * name , const unsign
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_set_icc`](../image.lm2#L72214):**
+**Форма вызова [`lodepng_set_icc`](../image.lm2#L71532):**
 
 ```lm2
 image\lodepng\lodepng_set_icc(input_info input_name input_profile input_profile_size)
@@ -2788,9 +2788,9 @@ image\lodepng\lodepng_set_icc(input_info input_name input_profile input_profile_
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:3298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3298)
 
-Источник: [lodepng.h:787](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L787) · [lodepng.h:788](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L788) · [lodepng.h:788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L788)
+Источник: [lodepng.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-787) · [Адаптер LMX: image.lm2:71520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71520) · [lodepng.h:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-788) · [Адаптер LMX: image.lm2:71520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71520) · [lodepng.h:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-788) · [Адаптер LMX: image.lm2:71520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71520)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_set_icc](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L788)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:788 (lodepng: lodepng_set_icc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-788) · [Адаптер LMX: image.lm2:71520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71520)
 
 
 <a id="method-capi_6d79e94d0697cc07"></a>
@@ -2830,7 +2830,7 @@ int main(int argc, char *argv[]) {
 
 Передайте имена входного и выходного файлов в аргументах команды. Лицензия примера — zlib.
 
-**Форма вызова [`lodepng_state_cleanup`](../image.lm2#L72799):**
+**Форма вызова [`lodepng_state_cleanup`](../image.lm2#L72119):**
 
 ```lm2
 image\lodepng\lodepng_state_cleanup(input_state)
@@ -2838,9 +2838,9 @@ image\lodepng\lodepng_state_cleanup(input_state)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5656)
 
-Источник: [lodepng.h:973](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L973) · [lodepng.h:974](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L974) · [example_decode.c:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L98)
+Источник: [lodepng.h:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-973) · [Адаптер LMX: image.lm2:72114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72114) · [lodepng.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-974) · [Адаптер LMX: image.lm2:72114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72114) · [example_decode.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_decode.c&lang=ru#line-98)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_state_cleanup](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L974)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:974 (lodepng: lodepng_state_cleanup)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-974) · [Адаптер LMX: image.lm2:72114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72114)
 
 
 <a id="method-capi_75c730d77e3b3d6b"></a>
@@ -2853,7 +2853,7 @@ return value — это error code (0 означает отсутствие ош
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dest` | `@LodePNGState` | Состояние кодека PNG с настройками и метаданными изображения. † |
-| `source` | `@const_LodePNGState` | Состояние кодека PNG с настройками и метаданными изображения. † |
+| `source` | `const: @LodePNGState` | Состояние кодека PNG с настройками и метаданными изображения. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -2863,7 +2863,7 @@ unsigned lodepng_state_copy ( LodePNGState * dest , const LodePNGState * source 
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_state_copy`](../image.lm2#L72255):**
+**Форма вызова [`lodepng_state_copy`](../image.lm2#L71573):**
 
 ```lm2
 image\lodepng\lodepng_state_copy(input_dest input_source)
@@ -2871,9 +2871,9 @@ image\lodepng\lodepng_state_copy(input_dest input_source)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5661)
 
-Источник: [lodepng.h:975](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L975) · [lodepng.h:976](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L976)
+Источник: [lodepng.h:975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-975) · [Адаптер LMX: image.lm2:71565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71565) · [lodepng.h:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-976) · [Адаптер LMX: image.lm2:71565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71565)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_state_copy](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L976)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:976 (lodepng: lodepng_state_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-976) · [Адаптер LMX: image.lm2:71565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71565)
 
 
 <a id="method-capi_30e20f4112017807"></a>
@@ -2913,7 +2913,7 @@ free(png);
 
 Передайте имена входного и выходного файлов в аргументах команды. Лицензия примера — zlib.
 
-**Форма вызова [`lodepng_state_init`](../image.lm2#L72805):**
+**Форма вызова [`lodepng_state_init`](../image.lm2#L72125):**
 
 ```lm2
 image\lodepng\lodepng_state_init(input_state)
@@ -2921,9 +2921,9 @@ image\lodepng\lodepng_state_init(input_state)
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:5644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5644)
 
-Источник: [lodepng.h:971](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L971) · [lodepng.h:972](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L972) · [example_decode.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L86)
+Источник: [lodepng.h:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-971) · [Адаптер LMX: image.lm2:72114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72114) · [lodepng.h:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-972) · [Адаптер LMX: image.lm2:72114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72114) · [example_decode.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flodepng%2Fexamples%2Fexample_decode.c&lang=ru#line-86)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_state_init](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L972)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:972 (lodepng: lodepng_state_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-972) · [Адаптер LMX: image.lm2:72114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-72114)
 
 
 <a id="method-capi_1deed667362136f4"></a>
@@ -2937,9 +2937,9 @@ image\lodepng\lodepng_state_init(input_state)
 |---|---|---|
 | `out` | `@@uchar` | Место для результата операции. † |
 | `outsize` | `@size_t` | Длина или размер данных, на которые ссылается `out`. † |
-| `in` | `const_uchar_ptr` | Исходные байты для сжатия. † |
+| `in` | `const: @uchar` | Исходные байты для сжатия. † |
 | `insize` | `size_t` | Длина или размер данных, на которые ссылается `in`. † |
-| `settings` | `@const_LodePNGCompressSettings` | Параметры сжатия и необязательные пользовательские функции компрессии. † |
+| `settings` | `const: @LodePNGCompressSettings` | Параметры сжатия и необязательные пользовательские функции компрессии. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -2949,7 +2949,7 @@ unsigned lodepng_zlib_compress ( unsigned char * * out , size_t * outsize , cons
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_zlib_compress`](../image.lm2#L72338):**
+**Форма вызова [`lodepng_zlib_compress`](../image.lm2#L71656):**
 
 ```lm2
 image\lodepng\lodepng_zlib_compress(input_out input_outsize input_in input_insize input_settings)
@@ -2957,9 +2957,9 @@ image\lodepng\lodepng_zlib_compress(input_out input_outsize input_in input_insiz
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2241)
 
-Источник: [lodepng.h:1141](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1141) · [lodepng.h:1148](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1148) · [lodepng.h:1148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1148)
+Источник: [lodepng.h:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1141) · [Адаптер LMX: image.lm2:71630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71630) · [lodepng.h:1148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1148) · [Адаптер LMX: image.lm2:71630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71630) · [lodepng.h:1148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1148) · [Адаптер LMX: image.lm2:71630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71630)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_zlib_compress](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1148)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1148 (lodepng: lodepng_zlib_compress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1148) · [Адаптер LMX: image.lm2:71630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71630)
 
 
 <a id="method-capi_f23d619238289cc6"></a>
@@ -2973,9 +2973,9 @@ image\lodepng\lodepng_zlib_compress(input_out input_outsize input_in input_insiz
 |---|---|---|
 | `out` | `@@uchar` | Место для результата операции. † |
 | `outsize` | `@size_t` | Длина или размер данных, на которые ссылается `out`. † |
-| `in` | `const_uchar_ptr` | Закодированные байты PNG, zlib или DEFLATE, обрабатываемые этой операцией декодирования. † |
+| `in` | `const: @uchar` | Закодированные байты PNG, zlib или DEFLATE, обрабатываемые этой операцией декодирования. † |
 | `insize` | `size_t` | Длина или размер данных, на которые ссылается `in`. † |
-| `settings` | `@const_LodePNGDecompressSettings` | Параметры распаковки и необязательные пользовательские функции декомпрессии. † |
+| `settings` | `const: @LodePNGDecompressSettings` | Параметры распаковки и необязательные пользовательские функции декомпрессии. † |
 
 **Тип результата LMX:** `uint`.
 
@@ -2985,7 +2985,7 @@ unsigned lodepng_zlib_decompress ( unsigned char * * out , size_t * outsize , co
 
 **Нативный результат:** `unsigned`.
 
-**Форма вызова [`lodepng_zlib_decompress`](../image.lm2#L72369):**
+**Форма вызова [`lodepng_zlib_decompress`](../image.lm2#L71689):**
 
 ```lm2
 image\lodepng\lodepng_zlib_decompress(input_out input_outsize input_in input_insize input_settings)
@@ -2993,6 +2993,6 @@ image\lodepng\lodepng_zlib_decompress(input_out input_outsize input_in input_ins
 
 **Реализация C в исходном .cpp:** [lodepng.cpp:2202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-2202)
 
-Источник: [lodepng.h:1129](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1129) · [lodepng.h:1135](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1135) · [lodepng.h:1135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L1135)
+Источник: [lodepng.h:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1129) · [Адаптер LMX: image.lm2:71661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71661) · [lodepng.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1135) · [Адаптер LMX: image.lm2:71661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71661) · [lodepng.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1135) · [Адаптер LMX: image.lm2:71661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71661)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_zlib_decompress](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L1135)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: lodepng.h:1135 (lodepng: lodepng_zlib_decompress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=ru#line-1135) · [Адаптер LMX: image.lm2:71661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71661)

@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/systems_libssh2.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net\ssh](../bindings/net.lm2#L29804).
+Адаптеры: [net\ssh](../bindings/net.lm2#L29557).
 
 Версия: `libssh2-1.11.1`.
 Записей: **219**; кандидатов вызова: **138**; scalar prototypes: **2**.

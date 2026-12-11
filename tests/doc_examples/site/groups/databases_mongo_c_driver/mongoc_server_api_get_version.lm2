@@ -1,5 +1,5 @@
 ReadMongocServerApiGetVersion:
-    @db\document\mongo_c_driver\const_mongoc_server_api_t: api
+    const: @db\document\mongo_c_driver\mongoc_server_api_t: api
     return: db\document\mongo_c_driver\mongoc_server_api_version_t
     run:
         return: db\document\mongo_c_driver\mongoc_server_api_get_version(api)

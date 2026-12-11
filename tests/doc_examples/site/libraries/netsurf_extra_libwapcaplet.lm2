@@ -1,5 +1,5 @@
 SharedName:
-    const_char_ptr: letters
+    const: @char: letters
     @@text\libwapcaplet\lwc_string: result
     return: text\libwapcaplet\lwc_error
     run:

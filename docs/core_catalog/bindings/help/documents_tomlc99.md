@@ -9,7 +9,7 @@ Read the TOML entry `values = [1, 2, 3]`. Obtain the array with `toml_array_in` 
 
 ```lm2
 ValuesCount:
-    @document\config\tomlc99\const_toml_array_t: values
+    const: @document\config\tomlc99\toml_array_t: values
     return: int
     run:
         return: document\config\tomlc99\toml_array_nelem(values)
@@ -46,7 +46,7 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `arr` | `const: @toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
 | `idx` | `int` | Zero-based index of the requested array element. † |
 
 **LMX result type:** `@toml_array_t`.
@@ -77,7 +77,7 @@ for (int i = 0; i < n; i++) {
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_array_at`](../document.lm2#L23744):**
+**Call shape [`toml_array_at`](../document.lm2#L23878):**
 
 ```lm2
 document\config\tomlc99\toml_array_at(input_arr input_idx)
@@ -85,9 +85,9 @@ document\config\tomlc99\toml_array_at(input_arr input_idx)
 
 **C implementation:** [toml.c:1956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1956)
 
-Source: [toml.h:102](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L102) · [toml.h:103](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L103) · [toml_json.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L168)
+Source: [toml.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-102) · [LMX adapter: document.lm2:23870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23870) · [toml.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-103) · [LMX adapter: document.lm2:23870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23870) · [toml_json.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_json.c&lang=en#line-168)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_array_at](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L103)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:103 (tomlc99: toml_array_at)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-103) · [LMX adapter: document.lm2:23870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23870)
 
 
 <a id="method-capi_77e21fd890345d6b"></a>
@@ -99,8 +99,8 @@ Source: [toml.h:102](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
-| `key` | `const_char_ptr` | Table-member key identifying the value to look up. † |
+| `tab` | `const: @toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
+| `key` | `const: @char` | Table-member key identifying the value to look up. † |
 
 **LMX result type:** `@toml_array_t`.
 
@@ -130,7 +130,7 @@ TOML_EXTERN toml_array_t * toml_array_in ( const toml_table_t * tab , const char
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_array_in`](../document.lm2#L23863):**
+**Call shape [`toml_array_in`](../document.lm2#L23997):**
 
 ```lm2
 document\config\tomlc99\toml_array_in(input_tab input_key)
@@ -138,9 +138,9 @@ document\config\tomlc99\toml_array_in(input_tab input_key)
 
 **C implementation:** [toml.c:1906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1906)
 
-Source: [toml.h:120](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L120) · [toml.h:121](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L121) · [toml_json.c:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L129)
+Source: [toml.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-120) · [LMX adapter: document.lm2:23989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23989) · [toml.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-121) · [LMX adapter: document.lm2:23989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23989) · [toml_json.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_json.c&lang=en#line-129)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_array_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L121)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:121 (tomlc99: toml_array_in)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-121) · [LMX adapter: document.lm2:23989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23989)
 
 
 <a id="method-capi_9f74ed88731bde31"></a>
@@ -152,9 +152,9 @@ Return the key of an array
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `arr` | `const: @toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 TOML_EXTERN const char * toml_array_key ( const toml_array_t * arr )
@@ -162,7 +162,7 @@ TOML_EXTERN const char * toml_array_key ( const toml_array_t * arr )
 
 **Native result:** `const char *`.
 
-**Call shape [`toml_array_key`](../document.lm2#L24004):**
+**Call shape [`toml_array_key`](../document.lm2#L24138):**
 
 ```lm2
 document\config\tomlc99\toml_array_key(input_arr)
@@ -174,7 +174,7 @@ document\config\tomlc99\toml_array_key(input_arr)
 Save the address returned by `toml_array_key` and check it before accessing the data.
 
 ```lm2
-const_char_ptr: address document\config\tomlc99\toml_array_key(arr)
+const: @char: address document\config\tomlc99\toml_array_key(arr)
 int: hasAddress address != 0
 ```
 
@@ -182,9 +182,9 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [toml.c:1942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1942)
 
-Source: [toml.h:138](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L138) · [toml.h:139](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L139)
+Source: [toml.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-138) · [LMX adapter: document.lm2:24132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24132) · [toml.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-139) · [LMX adapter: document.lm2:24132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24132)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_array_key](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L139)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:139 (tomlc99: toml_array_key)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-139) · [LMX adapter: document.lm2:24132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24132)
 
 
 <a id="method-capi_6bac848a8e56de2f"></a>
@@ -196,7 +196,7 @@ Return the array kind: 't'able, 'a'rray, 'v'alue, 'm'ixed
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `arr` | `const: @toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
 
 **LMX result type:** `char`.
 
@@ -226,7 +226,7 @@ static void print_array(toml_array_t *curarr) {
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_array_kind`](../document.lm2#L23987):**
+**Call shape [`toml_array_kind`](../document.lm2#L24121):**
 
 ```lm2
 document\config\tomlc99\toml_array_kind(input_arr)
@@ -234,9 +234,9 @@ document\config\tomlc99\toml_array_kind(input_arr)
 
 **C implementation:** [toml.c:1928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1928)
 
-Source: [toml.h:129](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L129) · [toml.h:130](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L130) · [toml_json.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L153)
+Source: [toml.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-129) · [LMX adapter: document.lm2:24115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24115) · [toml.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-130) · [LMX adapter: document.lm2:24115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24115) · [toml_json.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_json.c&lang=en#line-153)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_array_kind](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L130)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:130 (tomlc99: toml_array_kind)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-130) · [LMX adapter: document.lm2:24115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24115)
 
 
 <a id="method-capi_f17a05b71ce615c8"></a>
@@ -248,7 +248,7 @@ Source: [toml.h:129](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `arr` | `const: @toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
 
 **LMX result type:** `int`.
 
@@ -278,7 +278,7 @@ for (int i = 0; i < n; i++) {
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_array_nelem`](../document.lm2#L24014):**
+**Call shape [`toml_array_nelem`](../document.lm2#L24148):**
 
 ```lm2
 document\config\tomlc99\toml_array_nelem(input_arr)
@@ -286,9 +286,9 @@ document\config\tomlc99\toml_array_nelem(input_arr)
 
 **C implementation:** [toml.c:1940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1940)
 
-Source: [toml.h:94](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L94) · [toml.h:95](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L95) · [toml_json.c:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L164)
+Source: [toml.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-94) · [LMX adapter: document.lm2:24142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24142) · [toml.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-95) · [LMX adapter: document.lm2:24142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24142) · [toml_json.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_json.c&lang=en#line-164)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_array_nelem](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L95)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:95 (tomlc99: toml_array_nelem)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-95) · [LMX adapter: document.lm2:24142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24142)
 
 
 <a id="method-capi_637e536d5d965baf"></a>
@@ -300,7 +300,7 @@ For array kind 'v'alue, return the type of values i:int, d:double, b:bool, s:str
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `arr` | `const: @toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
 
 **LMX result type:** `char`.
 
@@ -310,7 +310,7 @@ TOML_EXTERN char toml_array_type ( const toml_array_t * arr )
 
 **Native result:** `char`.
 
-**Call shape [`toml_array_type`](../document.lm2#L23994):**
+**Call shape [`toml_array_type`](../document.lm2#L24128):**
 
 ```lm2
 document\config\tomlc99\toml_array_type(input_arr)
@@ -318,9 +318,9 @@ document\config\tomlc99\toml_array_type(input_arr)
 
 **C implementation:** [toml.c:1930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1930)
 
-Source: [toml.h:132](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L132) · [toml.h:136](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L136)
+Source: [toml.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-132) · [LMX adapter: document.lm2:24115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24115) · [toml.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-136) · [LMX adapter: document.lm2:24115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24115)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_array_type](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L136)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:136 (tomlc99: toml_array_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-136) · [LMX adapter: document.lm2:24115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24115)
 
 
 <a id="method-capi_b4e770b49faa2f07"></a>
@@ -330,7 +330,7 @@ Source: [toml.h:132](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `arr` | `const: @toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
 | `idx` | `int` | Zero-based index of the requested array element. † |
 
 **LMX result type:** `toml_datum_t`.
@@ -361,7 +361,7 @@ d = toml_int_at(curarr, i);
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_bool_at`](../document.lm2#L23766):**
+**Call shape [`toml_bool_at`](../document.lm2#L23900):**
 
 ```lm2
 document\config\tomlc99\toml_bool_at(input_arr input_idx)
@@ -369,9 +369,9 @@ document\config\tomlc99\toml_bool_at(input_arr input_idx)
 
 **C implementation:** [toml.c:2272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2272)
 
-Source: [toml.h:98](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L98) · [toml_cat.c:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L246)
+Source: [toml.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-98) · [LMX adapter: document.lm2:23893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23893) · [toml_cat.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_cat.c&lang=en#line-246)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_bool_at](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L98)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:98 (tomlc99: toml_bool_at)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-98) · [LMX adapter: document.lm2:23893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23893)
 
 
 <a id="method-capi_ea0cd8ac819a0185"></a>
@@ -381,8 +381,8 @@ Source: [toml.h:98](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_table_t` | Parsed TOML array retaining its elements and element-kind information. † |
-| `key` | `const_char_ptr` | Table-member key identifying the value to look up. † |
+| `arr` | `const: @toml_table_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `key` | `const: @char` | Table-member key identifying the value to look up. † |
 
 **LMX result type:** `toml_datum_t`.
 
@@ -412,7 +412,7 @@ d = toml_int_in(curtab, key);
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_bool_in`](../document.lm2#L23814):**
+**Call shape [`toml_bool_in`](../document.lm2#L23948):**
 
 ```lm2
 document\config\tomlc99\toml_bool_in(input_arr input_key)
@@ -420,9 +420,9 @@ document\config\tomlc99\toml_bool_in(input_arr input_key)
 
 **C implementation:** [toml.c:2333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2333)
 
-Source: [toml.h:114](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L114) · [toml_cat.c:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L170)
+Source: [toml.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-114) · [LMX adapter: document.lm2:23941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23941) · [toml_cat.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_cat.c&lang=en#line-170)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_bool_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L114)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:114 (tomlc99: toml_bool_in)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-114) · [LMX adapter: document.lm2:23941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23941)
 
 
 <a id="method-capi_f21c5d51df147b8d"></a>
@@ -432,7 +432,7 @@ Source: [toml.h:114](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `arr` | `const: @toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
 | `idx` | `int` | Zero-based index of the requested array element. † |
 
 **LMX result type:** `toml_datum_t`.
@@ -463,7 +463,7 @@ d = toml_timestamp_at(curarr, i);
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_double_at`](../document.lm2#L23772):**
+**Call shape [`toml_double_at`](../document.lm2#L23906):**
 
 ```lm2
 document\config\tomlc99\toml_double_at(input_arr input_idx)
@@ -471,9 +471,9 @@ document\config\tomlc99\toml_double_at(input_arr input_idx)
 
 **C implementation:** [toml.c:2286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2286)
 
-Source: [toml.h:100](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L100) · [toml_cat.c:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L260)
+Source: [toml.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-100) · [LMX adapter: document.lm2:23893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23893) · [toml_cat.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_cat.c&lang=en#line-260)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_double_at](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L100)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:100 (tomlc99: toml_double_at)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-100) · [LMX adapter: document.lm2:23893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23893)
 
 
 <a id="method-capi_730875c89f027077"></a>
@@ -483,8 +483,8 @@ Source: [toml.h:100](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_table_t` | Parsed TOML array retaining its elements and element-kind information. † |
-| `key` | `const_char_ptr` | Table-member key identifying the value to look up. † |
+| `arr` | `const: @toml_table_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `key` | `const: @char` | Table-member key identifying the value to look up. † |
 
 **LMX result type:** `toml_datum_t`.
 
@@ -514,7 +514,7 @@ d = toml_timestamp_in(curtab, key);
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_double_in`](../document.lm2#L23820):**
+**Call shape [`toml_double_in`](../document.lm2#L23954):**
 
 ```lm2
 document\config\tomlc99\toml_double_in(input_arr input_key)
@@ -522,9 +522,9 @@ document\config\tomlc99\toml_double_in(input_arr input_key)
 
 **C implementation:** [toml.c:2347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2347)
 
-Source: [toml.h:116](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L116) · [toml_cat.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L184)
+Source: [toml.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-116) · [LMX adapter: document.lm2:23941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23941) · [toml_cat.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_cat.c&lang=en#line-184)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_double_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L116)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:116 (tomlc99: toml_double_in)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-116) · [LMX adapter: document.lm2:23941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23941)
 
 
 <a id="method-capi_7a6fd6cc0cb8d1f7"></a>
@@ -564,7 +564,7 @@ int main(int argc, const char *argv[]) {
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_free`](../document.lm2#L24058):**
+**Call shape [`toml_free`](../document.lm2#L24192):**
 
 ```lm2
 document\config\tomlc99\toml_free(input_tab)
@@ -572,9 +572,9 @@ document\config\tomlc99\toml_free(input_tab)
 
 **C implementation:** [toml.c:1583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1583)
 
-Source: [toml.h:58](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L58) · [toml.h:62](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L62) · [toml_json.c:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L204)
+Source: [toml.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-58) · [LMX adapter: document.lm2:24186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24186) · [toml.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-62) · [LMX adapter: document.lm2:24186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24186) · [toml_json.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_json.c&lang=en#line-204)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_free](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L62)
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:62 (tomlc99: toml_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-62) · [LMX adapter: document.lm2:24186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24186)
 
 
 <a id="method-capi_4374b2a1f03ccada"></a>
@@ -584,7 +584,7 @@ Source: [toml.h:58](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `arr` | `const: @toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
 | `idx` | `int` | Zero-based index of the requested array element. † |
 
 **LMX result type:** `toml_datum_t`.
@@ -615,7 +615,7 @@ d = toml_double_at(curarr, i);
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_int_at`](../document.lm2#L23778):**
+**Call shape [`toml_int_at`](../document.lm2#L23912):**
 
 ```lm2
 document\config\tomlc99\toml_int_at(input_arr input_idx)
@@ -623,9 +623,9 @@ document\config\tomlc99\toml_int_at(input_arr input_idx)
 
 **C implementation:** [toml.c:2279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2279)
 
-Source: [toml.h:99](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L99) · [toml_cat.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L253)
+Source: [toml.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-99) · [LMX adapter: document.lm2:23893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23893) · [toml_cat.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_cat.c&lang=en#line-253)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_int_at](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L99)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:99 (tomlc99: toml_int_at)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-99) · [LMX adapter: document.lm2:23893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23893)
 
 
 <a id="method-capi_bb64740d2b42fc09"></a>
@@ -635,8 +635,8 @@ Source: [toml.h:99](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_table_t` | Parsed TOML array retaining its elements and element-kind information. † |
-| `key` | `const_char_ptr` | Table-member key identifying the value to look up. † |
+| `arr` | `const: @toml_table_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `key` | `const: @char` | Table-member key identifying the value to look up. † |
 
 **LMX result type:** `toml_datum_t`.
 
@@ -666,7 +666,7 @@ d = toml_double_in(curtab, key);
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_int_in`](../document.lm2#L23826):**
+**Call shape [`toml_int_in`](../document.lm2#L23960):**
 
 ```lm2
 document\config\tomlc99\toml_int_in(input_arr input_key)
@@ -674,9 +674,9 @@ document\config\tomlc99\toml_int_in(input_arr input_key)
 
 **C implementation:** [toml.c:2340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2340)
 
-Source: [toml.h:115](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L115) · [toml_cat.c:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L177)
+Source: [toml.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-115) · [LMX adapter: document.lm2:23941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23941) · [toml_cat.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_cat.c&lang=en#line-177)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_int_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L115)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:115 (tomlc99: toml_int_in)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-115) · [LMX adapter: document.lm2:23941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23941)
 
 
 <a id="method-capi_59e49fa8ca06d773"></a>
@@ -688,8 +688,8 @@ Source: [toml.h:115](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
-| `key` | `const_char_ptr` | Table-member key identifying the value to look up. † |
+| `tab` | `const: @toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
+| `key` | `const: @char` | Table-member key identifying the value to look up. † |
 
 **LMX result type:** `int`.
 
@@ -699,7 +699,7 @@ TOML_EXTERN int toml_key_exists ( const toml_table_t * tab , const char * key )
 
 **Native result:** `int`.
 
-**Call shape [`toml_key_exists`](../document.lm2#L23851):**
+**Call shape [`toml_key_exists`](../document.lm2#L23985):**
 
 ```lm2
 document\config\tomlc99\toml_key_exists(input_tab input_key)
@@ -707,9 +707,9 @@ document\config\tomlc99\toml_key_exists(input_tab input_key)
 
 **C implementation:** [toml.c:1880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1880)
 
-Source: [toml.h:109](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L109) · [toml.h:110](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L110)
+Source: [toml.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-109) · [LMX adapter: document.lm2:23977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23977) · [toml.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-110) · [LMX adapter: document.lm2:23977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23977)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_key_exists](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L110)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:110 (tomlc99: toml_key_exists)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-110) · [LMX adapter: document.lm2:23977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23977)
 
 
 <a id="method-capi_013ef6d12a9986db"></a>
@@ -721,10 +721,10 @@ Source: [toml.h:109](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
+| `tab` | `const: @toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
 | `keyidx` | `int` | Zero-based position of the table key to enumerate. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 TOML_EXTERN const char * toml_key_in ( const toml_table_t * tab , int keyidx )
@@ -752,7 +752,7 @@ for (i = 0; 0 != (key = toml_key_in(curtab, i)); i++) {
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_key_in`](../document.lm2#L23898):**
+**Call shape [`toml_key_in`](../document.lm2#L24032):**
 
 ```lm2
 document\config\tomlc99\toml_key_in(input_tab input_keyidx)
@@ -760,9 +760,9 @@ document\config\tomlc99\toml_key_in(input_tab input_keyidx)
 
 **C implementation:** [toml.c:1865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1865)
 
-Source: [toml.h:107](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L107) · [toml.h:108](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L108) · [toml_json.c:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L121)
+Source: [toml.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-107) · [LMX adapter: document.lm2:24024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24024) · [toml.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-108) · [LMX adapter: document.lm2:24024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24024) · [toml_json.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_json.c&lang=en#line-121)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_key_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L108)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:108 (tomlc99: toml_key_in)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-108) · [LMX adapter: document.lm2:24024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24024)
 
 
 <a id="method-capi_e9da4580c34079bf"></a>
@@ -786,7 +786,7 @@ TOML_EXTERN toml_table_t * toml_parse ( char * conf , char * errbuf , int errbuf
 
 **Native result:** `toml_table_t *`.
 
-**Call shape [`toml_parse`](../document.lm2#L23731):**
+**Call shape [`toml_parse`](../document.lm2#L23865):**
 
 ```lm2
 document\config\tomlc99\toml_parse(input_conf input_errbuf input_errbufsz)
@@ -794,9 +794,9 @@ document\config\tomlc99\toml_parse(input_conf input_errbuf input_errbufsz)
 
 **C implementation:** [toml.c:1402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1402)
 
-Source: [toml.h:51](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L51) · [toml.h:55](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L55) · [toml.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tomlc99/toml.h#L55)
+Source: [toml.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-51) · [LMX adapter: document.lm2:23854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23854) · [toml.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-55) · [LMX adapter: document.lm2:23854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23854) · [toml.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-55) · [LMX adapter: document.lm2:23854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23854)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_parse](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L55)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:55 (tomlc99: toml_parse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-55) · [LMX adapter: document.lm2:23854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23854)
 
 
 <a id="method-capi_a7e2c8a4373ace87"></a>
@@ -840,7 +840,7 @@ static void cat(FILE *fp) {
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_parse_file`](../document.lm2#L23715):**
+**Call shape [`toml_parse_file`](../document.lm2#L23849):**
 
 ```lm2
 document\config\tomlc99\toml_parse_file(input_fp input_errbuf input_errbufsz)
@@ -848,9 +848,9 @@ document\config\tomlc99\toml_parse_file(input_fp input_errbuf input_errbufsz)
 
 **C implementation:** [toml.c:1480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1480)
 
-Source: [toml.h:46](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L46) · [toml.h:49](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L49) · [toml_json.c:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L195)
+Source: [toml.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-46) · [LMX adapter: document.lm2:23839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23839) · [toml.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-49) · [LMX adapter: document.lm2:23839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23839) · [toml_json.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_json.c&lang=en#line-195)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_parse_file](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L49)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:49 (tomlc99: toml_parse_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-49) · [LMX adapter: document.lm2:23839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23839)
 
 
 <a id="method-capi_ac66702396f1ee0a"></a>
@@ -860,7 +860,7 @@ Source: [toml.h:46](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `arr` | `const: @toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
 | `idx` | `int` | Zero-based index of the requested array element. † |
 
 **LMX result type:** `toml_raw_t`.
@@ -891,7 +891,7 @@ fprintf(stderr, "ERROR: unable to decode value in array\n");
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_raw_at`](../document.lm2#L23802):**
+**Call shape [`toml_raw_at`](../document.lm2#L23936):**
 
 ```lm2
 document\config\tomlc99\toml_raw_at(input_arr input_idx)
@@ -899,9 +899,9 @@ document\config\tomlc99\toml_raw_at(input_arr input_idx)
 
 **C implementation:** [toml.c:1924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1924)
 
-Source: [toml.h:167](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L167) · [toml_json.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L178)
+Source: [toml.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-167) · [LMX adapter: document.lm2:23929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23929) · [toml_json.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_json.c&lang=en#line-178)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_raw_at](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L167)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:167 (tomlc99: toml_raw_at)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-167) · [LMX adapter: document.lm2:23929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23929)
 
 <a id="scenario-data_toml_array"></a>
 **Sum an array from TOML**
@@ -917,7 +917,7 @@ TomlArray:
     run:
         []char: weightsKey "weights\0"
         []char: sourceBytes "weights = [3, 5, 8]\n\0"
-        const_char_ptr: source @sourceBytes[0]
+        const: @char: source @sourceBytes[0]
         @char: configuration Standard\malloc(Standard\strlen(source) + 1)
         @char: error Standard\malloc(200)
         Standard\assert(configuration != 0 && error != 0)
@@ -955,8 +955,8 @@ The three weights 3, 5 and 8 sum to 16. The array belongs to the TOML tree and i
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
-| `key` | `const_char_ptr` | Table-member key identifying the value to look up. † |
+| `tab` | `const: @toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
+| `key` | `const: @char` | Table-member key identifying the value to look up. † |
 
 **LMX result type:** `toml_raw_t`.
 
@@ -986,7 +986,7 @@ if (0 != (raw = toml_raw_in(curtab, key))) {
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_raw_in`](../document.lm2#L23885):**
+**Call shape [`toml_raw_in`](../document.lm2#L24019):**
 
 ```lm2
 document\config\tomlc99\toml_raw_in(input_tab input_key)
@@ -994,9 +994,9 @@ document\config\tomlc99\toml_raw_in(input_tab input_key)
 
 **C implementation:** [toml.c:1897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1897)
 
-Source: [toml.h:166](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L166) · [toml_json.c:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L127)
+Source: [toml.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-166) · [LMX adapter: document.lm2:24012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24012) · [toml_json.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_json.c&lang=en#line-127)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_raw_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L166)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:166 (tomlc99: toml_raw_in)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-166) · [LMX adapter: document.lm2:24012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24012)
 
 
 <a id="method-capi_e50847cc2583c521"></a>
@@ -1039,7 +1039,7 @@ TOML_EXTERN int toml_rtob ( toml_raw_t s , int * ret )
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_rtob`](../document.lm2#L23939):**
+**Call shape [`toml_rtob`](../document.lm2#L24073):**
 
 ```lm2
 document\config\tomlc99\toml_rtob(input_s input_ret)
@@ -1047,9 +1047,9 @@ document\config\tomlc99\toml_rtob(input_s input_ret)
 
 **C implementation:** [toml.c:2055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2055)
 
-Source: [toml.c:2054](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.c#L2054) · [toml.h:169](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L169) · [toml_json.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L83)
+Source: [toml.c:2054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2054) · [toml.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-169) · [LMX adapter: document.lm2:24065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24065) · [toml_json.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_json.c&lang=en#line-83)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_rtob](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L169)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:169 (tomlc99: toml_rtob)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-169) · [LMX adapter: document.lm2:24065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24065)
 
 
 <a id="method-capi_3b2dc3718998dc4e"></a>
@@ -1070,7 +1070,7 @@ TOML_EXTERN int toml_rtod ( toml_raw_t s , double * ret )
 
 **Native result:** `int`.
 
-**Call shape [`toml_rtod`](../document.lm2#L23910):**
+**Call shape [`toml_rtod`](../document.lm2#L24044):**
 
 ```lm2
 document\config\tomlc99\toml_rtod(input_s input_ret)
@@ -1078,9 +1078,9 @@ document\config\tomlc99\toml_rtod(input_s input_ret)
 
 **C implementation:** [toml.c:2205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2205)
 
-Source: [toml.h:171](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L171)
+Source: [toml.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-171) · [LMX adapter: document.lm2:24037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24037)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_rtod](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L171)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:171 (tomlc99: toml_rtod)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-171) · [LMX adapter: document.lm2:24037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24037)
 
 
 <a id="method-capi_8568099e3eb2b62c"></a>
@@ -1123,7 +1123,7 @@ TOML_EXTERN int toml_rtod_ex ( toml_raw_t s , double * ret , char * buf , int bu
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_rtod_ex`](../document.lm2#L23926):**
+**Call shape [`toml_rtod_ex`](../document.lm2#L24060):**
 
 ```lm2
 document\config\tomlc99\toml_rtod_ex(input_s input_ret input_buf input_buflen)
@@ -1131,9 +1131,9 @@ document\config\tomlc99\toml_rtod_ex(input_s input_ret input_buf input_buflen)
 
 **C implementation:** [toml.c:2146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2146)
 
-Source: [toml.h:172](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L172) · [toml_json.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L85)
+Source: [toml.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-172) · [LMX adapter: document.lm2:24049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24049) · [toml_json.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_json.c&lang=en#line-85)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_rtod_ex](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L172)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:172 (tomlc99: toml_rtod_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-172) · [LMX adapter: document.lm2:24049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24049)
 
 
 <a id="method-capi_aa4ef7b1d4a1edb2"></a>
@@ -1176,7 +1176,7 @@ if (0 == toml_rtos(s, &sval)) {
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_rtoi`](../document.lm2#L23952):**
+**Call shape [`toml_rtoi`](../document.lm2#L24086):**
 
 ```lm2
 document\config\tomlc99\toml_rtoi(input_s input_ret)
@@ -1184,9 +1184,9 @@ document\config\tomlc99\toml_rtoi(input_s input_ret)
 
 **C implementation:** [toml.c:2073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2073)
 
-Source: [toml.c:2072](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.c#L2072) · [toml.h:170](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L170) · [toml_json.c:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L81)
+Source: [toml.c:2072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2072) · [toml.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-170) · [LMX adapter: document.lm2:24078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24078) · [toml_json.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_json.c&lang=en#line-81)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_rtoi](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L170)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:170 (tomlc99: toml_rtoi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-170) · [LMX adapter: document.lm2:24078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24078)
 
 
 <a id="method-capi_67f34b1f9c2c77e8"></a>
@@ -1227,7 +1227,7 @@ if (0 == toml_rtos(s, &sval)) {
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_rtos`](../document.lm2#L23964):**
+**Call shape [`toml_rtos`](../document.lm2#L24098):**
 
 ```lm2
 document\config\tomlc99\toml_rtos(input_s input_ret)
@@ -1235,9 +1235,9 @@ document\config\tomlc99\toml_rtos(input_s input_ret)
 
 **C implementation:** [toml.c:2210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2210)
 
-Source: [toml.h:168](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L168) · [toml_json.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L76)
+Source: [toml.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-168) · [LMX adapter: document.lm2:24091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24091) · [toml_json.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_json.c&lang=en#line-76)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_rtos](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L168)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:168 (tomlc99: toml_rtos)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-168) · [LMX adapter: document.lm2:24091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24091)
 
 <a id="scenario-data_toml_owned_string"></a>
 **Extract an owned string from TOML**
@@ -1253,7 +1253,7 @@ TomlOwnedString:
     run:
         []char: titleKey "title\0"
         []char: sourceBytes "title = \"Line\\nTwo\"\n\0"
-        const_char_ptr: source @sourceBytes[0]
+        const: @char: source @sourceBytes[0]
         @char: configuration Standard\malloc(Standard\strlen(source) + 1)
         @char: error Standard\malloc(200)
         @char: title 0
@@ -1316,7 +1316,7 @@ TOML_EXTERN int toml_rtots ( toml_raw_t s , toml_timestamp_t * ret )
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_rtots`](../document.lm2#L23976):**
+**Call shape [`toml_rtots`](../document.lm2#L24110):**
 
 ```lm2
 document\config\tomlc99\toml_rtots(input_s input_ret)
@@ -1324,9 +1324,9 @@ document\config\tomlc99\toml_rtots(input_s input_ret)
 
 **C implementation:** [toml.c:1966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1966)
 
-Source: [toml.h:173](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L173) · [toml_json.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L87)
+Source: [toml.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-173) · [LMX adapter: document.lm2:24103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24103) · [toml_json.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_json.c&lang=en#line-87)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_rtots](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L173)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:173 (tomlc99: toml_rtots)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-173) · [LMX adapter: document.lm2:24103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24103)
 
 
 <a id="method-capi_6addb3a4df304d5a"></a>
@@ -1345,7 +1345,7 @@ TOML_EXTERN void toml_set_memutil ( void * ( * xxmalloc ) ( size_t ) , void ( * 
 
 **Native result:** `void`.
 
-**Call shape [`toml_set_memutil`](../document.lm2#L23671):**
+**Call shape [`toml_set_memutil`](../document.lm2#L23805):**
 
 ```lm2
 document\config\tomlc99\toml_set_memutil(input_xxmalloc input_xxfree)
@@ -1353,9 +1353,9 @@ document\config\tomlc99\toml_set_memutil(input_xxmalloc input_xxfree)
 
 **C implementation:** [toml.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-41)
 
-Source: [toml.h:158](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L158)
+Source: [toml.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-158) · [LMX adapter: document.lm2:23799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23799)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_set_memutil](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L158)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:158 (tomlc99: toml_set_memutil)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-158) · [LMX adapter: document.lm2:23799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23799)
 
 
 <a id="method-capi_01b0211771c2d7b3"></a>
@@ -1367,7 +1367,7 @@ Source: [toml.h:158](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `arr` | `const: @toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
 | `idx` | `int` | Zero-based index of the requested array element. † |
 
 **LMX result type:** `toml_datum_t`.
@@ -1398,7 +1398,7 @@ if (d.ok) {
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_string_at`](../document.lm2#L23785):**
+**Call shape [`toml_string_at`](../document.lm2#L23919):**
 
 ```lm2
 document\config\tomlc99\toml_string_at(input_arr input_idx)
@@ -1406,9 +1406,9 @@ document\config\tomlc99\toml_string_at(input_arr input_idx)
 
 **C implementation:** [toml.c:2265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2265)
 
-Source: [toml.h:96](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L96) · [toml.h:97](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L97) · [toml_cat.c:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L237)
+Source: [toml.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-96) · [LMX adapter: document.lm2:23893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23893) · [toml.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-97) · [LMX adapter: document.lm2:23893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23893) · [toml_cat.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_cat.c&lang=en#line-237)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_string_at](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L97)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:97 (tomlc99: toml_string_at)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-97) · [LMX adapter: document.lm2:23893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23893)
 
 
 <a id="method-capi_0094f31730766ec6"></a>
@@ -1420,8 +1420,8 @@ Source: [toml.h:96](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_table_t` | Parsed TOML array retaining its elements and element-kind information. † |
-| `key` | `const_char_ptr` | Table-member key identifying the value to look up. † |
+| `arr` | `const: @toml_table_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `key` | `const: @char` | Table-member key identifying the value to look up. † |
 
 **LMX result type:** `toml_datum_t`.
 
@@ -1451,7 +1451,7 @@ if (d.ok) {
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_string_in`](../document.lm2#L23833):**
+**Call shape [`toml_string_in`](../document.lm2#L23967):**
 
 ```lm2
 document\config\tomlc99\toml_string_in(input_arr input_key)
@@ -1459,9 +1459,9 @@ document\config\tomlc99\toml_string_in(input_arr input_key)
 
 **C implementation:** [toml.c:2323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2323)
 
-Source: [toml.h:111](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L111) · [toml.h:112](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L112) · [toml_cat.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L160)
+Source: [toml.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-111) · [LMX adapter: document.lm2:23941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23941) · [toml.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-112) · [LMX adapter: document.lm2:23941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23941) · [toml_cat.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_cat.c&lang=en#line-160)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_string_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L112)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:112 (tomlc99: toml_string_in)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-112) · [LMX adapter: document.lm2:23941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23941)
 
 
 <a id="method-capi_84c3a3ce64cc9632"></a>
@@ -1471,7 +1471,7 @@ Source: [toml.h:111](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `arr` | `const: @toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
 | `idx` | `int` | Zero-based index of the requested array element. † |
 
 **LMX result type:** `@toml_table_t`.
@@ -1502,7 +1502,7 @@ static void print_array(toml_array_t *curarr) {
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_table_at`](../document.lm2#L23755):**
+**Call shape [`toml_table_at`](../document.lm2#L23889):**
 
 ```lm2
 document\config\tomlc99\toml_table_at(input_arr input_idx)
@@ -1510,9 +1510,9 @@ document\config\tomlc99\toml_table_at(input_arr input_idx)
 
 **C implementation:** [toml.c:1960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1960)
 
-Source: [toml.h:104](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L104) · [toml_json.c:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L145)
+Source: [toml.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-104) · [LMX adapter: document.lm2:23882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23882) · [toml_json.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_json.c&lang=en#line-145)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_table_at](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L104)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:104 (tomlc99: toml_table_at)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-104) · [LMX adapter: document.lm2:23882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23882)
 
 
 <a id="method-capi_75f98c4e30a945af"></a>
@@ -1522,8 +1522,8 @@ Source: [toml.h:104](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
-| `key` | `const_char_ptr` | Table-member key identifying the value to look up. † |
+| `tab` | `const: @toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
+| `key` | `const: @char` | Table-member key identifying the value to look up. † |
 
 **LMX result type:** `@toml_table_t`.
 
@@ -1553,7 +1553,7 @@ TOML_EXTERN toml_table_t * toml_table_in ( const toml_table_t * tab , const char
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_table_in`](../document.lm2#L23874):**
+**Call shape [`toml_table_in`](../document.lm2#L24008):**
 
 ```lm2
 document\config\tomlc99\toml_table_in(input_tab input_key)
@@ -1561,9 +1561,9 @@ document\config\tomlc99\toml_table_in(input_tab input_key)
 
 **C implementation:** [toml.c:1915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1915)
 
-Source: [toml.h:123](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L123) · [toml_json.c:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L131)
+Source: [toml.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-123) · [LMX adapter: document.lm2:24001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24001) · [toml_json.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_json.c&lang=en#line-131)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_table_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L123)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:123 (tomlc99: toml_table_in)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-123) · [LMX adapter: document.lm2:24001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24001)
 
 <a id="scenario-data_toml_server"></a>
 **Read a nested TOML configuration table**
@@ -1581,7 +1581,7 @@ TomlServer:
         []char: portKey "port\0"
         []char: enabledKey "enabled\0"
         []char: sourceBytes "[server]\nport = 8080\nenabled = true\n\0"
-        const_char_ptr: source @sourceBytes[0]
+        const: @char: source @sourceBytes[0]
         @char: configuration Standard\malloc(Standard\strlen(source) + 1)
         @char: error Standard\malloc(200)
         Standard\assert(configuration != 0 && error != 0)
@@ -1617,9 +1617,9 @@ Return the key of a table
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
+| `tab` | `const: @toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 TOML_EXTERN const char * toml_table_key ( const toml_table_t * tab )
@@ -1627,7 +1627,7 @@ TOML_EXTERN const char * toml_table_key ( const toml_table_t * tab )
 
 **Native result:** `const char *`.
 
-**Call shape [`toml_table_key`](../document.lm2#L24025):**
+**Call shape [`toml_table_key`](../document.lm2#L24159):**
 
 ```lm2
 document\config\tomlc99\toml_table_key(input_tab)
@@ -1635,9 +1635,9 @@ document\config\tomlc99\toml_table_key(input_tab)
 
 **C implementation:** [toml.c:1952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1952)
 
-Source: [toml.h:150](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L150) · [toml.h:151](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L151)
+Source: [toml.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-150) · [LMX adapter: document.lm2:24153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24153) · [toml.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-151) · [LMX adapter: document.lm2:24153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24153)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_table_key](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L151)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:151 (tomlc99: toml_table_key)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-151) · [LMX adapter: document.lm2:24153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24153)
 
 
 <a id="method-capi_68b9cbed05e47c9a"></a>
@@ -1649,7 +1649,7 @@ Return the number of arrays in a table
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
+| `tab` | `const: @toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
 
 **LMX result type:** `int`.
 
@@ -1659,7 +1659,7 @@ TOML_EXTERN int toml_table_narr ( const toml_table_t * tab )
 
 **Native result:** `int`.
 
-**Call shape [`toml_table_narr`](../document.lm2#L24035):**
+**Call shape [`toml_table_narr`](../document.lm2#L24169):**
 
 ```lm2
 document\config\tomlc99\toml_table_narr(input_tab)
@@ -1667,9 +1667,9 @@ document\config\tomlc99\toml_table_narr(input_tab)
 
 **C implementation:** [toml.c:1948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1948)
 
-Source: [toml.h:144](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L144) · [toml.h:145](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L145)
+Source: [toml.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-144) · [LMX adapter: document.lm2:24163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24163) · [toml.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-145) · [LMX adapter: document.lm2:24163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24163)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_table_narr](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L145)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:145 (tomlc99: toml_table_narr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-145) · [LMX adapter: document.lm2:24163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24163)
 
 
 <a id="method-capi_378a55c6d3ed52a8"></a>
@@ -1681,7 +1681,7 @@ Return the number of key-values in a table
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
+| `tab` | `const: @toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
 
 **LMX result type:** `int`.
 
@@ -1691,7 +1691,7 @@ TOML_EXTERN int toml_table_nkval ( const toml_table_t * tab )
 
 **Native result:** `int`.
 
-**Call shape [`toml_table_nkval`](../document.lm2#L24041):**
+**Call shape [`toml_table_nkval`](../document.lm2#L24175):**
 
 ```lm2
 document\config\tomlc99\toml_table_nkval(input_tab)
@@ -1699,9 +1699,9 @@ document\config\tomlc99\toml_table_nkval(input_tab)
 
 **C implementation:** [toml.c:1946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1946)
 
-Source: [toml.h:141](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L141) · [toml.h:142](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L142)
+Source: [toml.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-141) · [LMX adapter: document.lm2:24163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24163) · [toml.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-142) · [LMX adapter: document.lm2:24163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24163)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_table_nkval](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L142)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:142 (tomlc99: toml_table_nkval)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-142) · [LMX adapter: document.lm2:24163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24163)
 
 
 <a id="method-capi_0eade40fe32480b6"></a>
@@ -1713,7 +1713,7 @@ Return the number of sub-tables in a table
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tab` | `@const_toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
+| `tab` | `const: @toml_table_t` | Parsed TOML table containing key/value entries, arrays and nested tables. † |
 
 **LMX result type:** `int`.
 
@@ -1723,7 +1723,7 @@ TOML_EXTERN int toml_table_ntab ( const toml_table_t * tab )
 
 **Native result:** `int`.
 
-**Call shape [`toml_table_ntab`](../document.lm2#L24047):**
+**Call shape [`toml_table_ntab`](../document.lm2#L24181):**
 
 ```lm2
 document\config\tomlc99\toml_table_ntab(input_tab)
@@ -1731,9 +1731,9 @@ document\config\tomlc99\toml_table_ntab(input_tab)
 
 **C implementation:** [toml.c:1950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1950)
 
-Source: [toml.h:147](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L147) · [toml.h:148](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L148)
+Source: [toml.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-147) · [LMX adapter: document.lm2:24163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24163) · [toml.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-148) · [LMX adapter: document.lm2:24163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24163)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_table_ntab](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L148)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:148 (tomlc99: toml_table_ntab)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-148) · [LMX adapter: document.lm2:24163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24163)
 
 
 <a id="method-capi_c38484a05faf165c"></a>
@@ -1743,7 +1743,7 @@ Source: [toml.h:147](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `arr` | `const: @toml_array_t` | Parsed TOML array retaining its elements and element-kind information. † |
 | `idx` | `int` | Zero-based index of the requested array element. † |
 
 **LMX result type:** `toml_datum_t`.
@@ -1774,7 +1774,7 @@ if (d.ok) {
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_timestamp_at`](../document.lm2#L23791):**
+**Call shape [`toml_timestamp_at`](../document.lm2#L23925):**
 
 ```lm2
 document\config\tomlc99\toml_timestamp_at(input_arr input_idx)
@@ -1782,9 +1782,9 @@ document\config\tomlc99\toml_timestamp_at(input_arr input_idx)
 
 **C implementation:** [toml.c:2293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2293)
 
-Source: [toml.h:101](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L101) · [toml_cat.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L267)
+Source: [toml.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-101) · [LMX adapter: document.lm2:23893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23893) · [toml_cat.c:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_cat.c&lang=en#line-267)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_timestamp_at](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L101)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:101 (tomlc99: toml_timestamp_at)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-101) · [LMX adapter: document.lm2:23893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23893)
 
 
 <a id="method-capi_17a10be1d9259004"></a>
@@ -1794,8 +1794,8 @@ Source: [toml.h:101](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@const_toml_table_t` | Parsed TOML array retaining its elements and element-kind information. † |
-| `key` | `const_char_ptr` | Table-member key identifying the value to look up. † |
+| `arr` | `const: @toml_table_t` | Parsed TOML array retaining its elements and element-kind information. † |
+| `key` | `const: @char` | Table-member key identifying the value to look up. † |
 
 **LMX result type:** `toml_datum_t`.
 
@@ -1825,7 +1825,7 @@ if (d.ok) {
 
 Supply TOML on standard input or name an input file. Example license — MIT.
 
-**Call shape [`toml_timestamp_in`](../document.lm2#L23839):**
+**Call shape [`toml_timestamp_in`](../document.lm2#L23973):**
 
 ```lm2
 document\config\tomlc99\toml_timestamp_in(input_arr input_key)
@@ -1833,9 +1833,9 @@ document\config\tomlc99\toml_timestamp_in(input_arr input_key)
 
 **C implementation:** [toml.c:2354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2354)
 
-Source: [toml.h:118](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L118) · [toml_cat.c:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_cat.c#L191)
+Source: [toml.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-118) · [LMX adapter: document.lm2:23941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23941) · [toml_cat.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_cat.c&lang=en#line-191)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_timestamp_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L118)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:118 (tomlc99: toml_timestamp_in)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-118) · [LMX adapter: document.lm2:23941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23941)
 
 
 <a id="method-capi_47901208b90c119c"></a>
@@ -1848,7 +1848,7 @@ Convert a UCS char to utf8 code, and return it in buf. Return #bytes used in buf
 | Name | LMX type | Meaning |
 |---|---|---|
 | `code` | `int64_t` | Unicode code point to encode into UTF-8 bytes. † |
-| `buf` | `char_array_6_parameter` | Destination for the UTF-8 byte sequence of one code point. † |
+| `buf` | `@[]char` | Destination for the UTF-8 byte sequence of one code point. † |
 
 **LMX result type:** `int`.
 
@@ -1858,7 +1858,7 @@ TOML_EXTERN int toml_ucs_to_utf8 ( int64_t code , char buf [ 6 ] )
 
 **Native result:** `int`.
 
-**Call shape [`toml_ucs_to_utf8`](../document.lm2#L23700):**
+**Call shape [`toml_ucs_to_utf8`](../document.lm2#L23834):**
 
 ```lm2
 document\config\tomlc99\toml_ucs_to_utf8(input_code input_buf)
@@ -1866,9 +1866,9 @@ document\config\tomlc99\toml_ucs_to_utf8(input_code input_buf)
 
 **C implementation:** [toml.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-198)
 
-Source: [toml.c:193](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.c#L193) · [toml.h:157](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L157)
+Source: [toml.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-193) · [toml.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-157) · [LMX adapter: document.lm2:23825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23825)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_ucs_to_utf8](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L157)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:157 (tomlc99: toml_ucs_to_utf8)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-157) · [LMX adapter: document.lm2:23825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23825)
 
 
 <a id="method-capi_d2ce916e8e035c7e"></a>
@@ -1880,7 +1880,7 @@ Convert a char in utf8 into UCS, and store it in *ret. Return #bytes consumed or
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `orig` | `const_char_ptr` | Input UTF-8 sequence from which one code point is decoded. † |
+| `orig` | `const: @char` | Input UTF-8 sequence from which one code point is decoded. † |
 | `len` | `int` | Number of available input bytes. † |
 | `ret` | `@int64_t` | Receives the decoded Unicode code point. † |
 
@@ -1892,7 +1892,7 @@ TOML_EXTERN int toml_utf8_to_ucs ( const char * orig , int len , int64_t * ret )
 
 **Native result:** `int`.
 
-**Call shape [`toml_utf8_to_ucs`](../document.lm2#L23686):**
+**Call shape [`toml_utf8_to_ucs`](../document.lm2#L23820):**
 
 ```lm2
 document\config\tomlc99\toml_utf8_to_ucs(input_orig input_len input_ret)
@@ -1900,6 +1900,6 @@ document\config\tomlc99\toml_utf8_to_ucs(input_orig input_len input_ret)
 
 **C implementation:** [toml.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-97)
 
-Source: [toml.c:93](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.c#L93) · [toml.h:156](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L156)
+Source: [toml.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-93) · [toml.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-156) · [LMX adapter: document.lm2:23810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23810)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_utf8_to_ucs](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L156)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:156 (tomlc99: toml_utf8_to_ucs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-156) · [LMX adapter: document.lm2:23810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23810)

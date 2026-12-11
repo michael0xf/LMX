@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/text_hash_extra_isocline.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [ui\terminal](../bindings/ui.lm2#L11334).
+Адаптеры: [ui\terminal](../bindings/ui.lm2#L11177).
 
 Версия: `1.1.0`.
 Записей: **92**; кандидатов вызова: **85**; scalar prototypes: **8**.

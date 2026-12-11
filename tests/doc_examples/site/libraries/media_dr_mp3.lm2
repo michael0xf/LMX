@@ -1,6 +1,6 @@
 ReadMp3Frame:
     @audio\dr_mp3\drmp3dec: decoder
-    @audio\dr_mp3\const_drmp3_uint8: data
+    const: @audio\dr_mp3\drmp3_uint8: data
     @: samples
     @audio\dr_mp3\drmp3dec_frame_info: information
     return: int

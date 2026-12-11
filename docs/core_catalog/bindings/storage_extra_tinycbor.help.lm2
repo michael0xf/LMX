@@ -47,12 +47,12 @@ C99Help_storage_extra_tinycbor:
             []char: meaning "The same original buffer pointer passed to cbor_encoder_init."
     ---
     Contracts:
-        ObserveBuffer02 :: (@document\binary\tinycbor\const_CborEncoder: input0; const_uint8_t_ptr: input1; size_t: nativeResult; return: []uint8_t)
+        ObserveBuffer02 :: (const: @document\binary\tinycbor\CborEncoder: input0; const: @uint8_t: input1; size_t: nativeResult; return: []uint8_t)
     ---
     Examples:
         usage:
-            @document\binary\tinycbor\const_CborEncoder: encoder
-            const_uint8_t_ptr: buffer
+            const: @document\binary\tinycbor\CborEncoder: encoder
+            const: @uint8_t: buffer
             return: size_t
             run:
                 return: document\binary\cbor_encoder_get_buffer_size(encoder buffer)
@@ -70,15 +70,15 @@ C99Help_storage_extra_tinycbor:
             []char: resultType "[]uint8_t"
             []char: expected "[24, 24]"
         behavior:
-            @document\binary\tinycbor\const_CborEncoder: encoder
-            const_uint8_t_ptr: buffer
+            const: @document\binary\tinycbor\CborEncoder: encoder
+            const: @uint8_t: buffer
             @C99Help_storage_extra_tinycbor\Contracts\ObserveBuffer02: observeBuffer02
             return: int
             check:
                 throws: copy(@observeBuffer02\throws)
                 @C99Help_storage_extra_tinycbor\Contracts\ObserveBuffer02: savedBuffer02 observeBuffer02
-                @document\binary\tinycbor\const_CborEncoder: input00_00 encoder
-                const_uint8_t_ptr: input00_01 buffer
+                const: @document\binary\tinycbor\CborEncoder: input00_00 encoder
+                const: @uint8_t: input00_01 buffer
                 size_t: actual00 C99Help_storage_extra_tinycbor\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (2)
                     return: 0

@@ -1,6 +1,6 @@
 ParallelLookup:
     int: dataset
-    const_char_ptr: name
+    const: @char: name
     @int: variableId
     return: int
     run:

@@ -11,7 +11,7 @@
 EnableVectors:
     @db\sql\vector\sqlite_vec\sqlite3: database
     @@char: errorMessage
-    @db\sql\vector\sqlite_vec\const_sqlite3_api_routines: api
+    const: @db\sql\vector\sqlite_vec\sqlite3_api_routines: api
     return: int
     run:
         return: db\sql\vector\sqlite_vec\sqlite3_vec_init(database errorMessage api)
@@ -46,7 +46,7 @@ EnableVectors:
 |---|---|---|
 | `db` | `@sqlite3` | Соединение SQLite, на котором векторное расширение регистрирует функции и модули. † |
 | `pzErrMsg` | `@@char` | Принимает текст ошибки инициализации расширения при неудаче. † |
-| `pApi` | `@const_sqlite3_api_routines` | Таблица функций API расширений SQLite, предоставленная библиотекой SQLite хоста. † |
+| `pApi` | `const: @sqlite3_api_routines` | Таблица функций API расширений SQLite, предоставленная библиотекой SQLite хоста. † |
 
 **Тип результата LMX:** `int`.
 
@@ -56,7 +56,7 @@ SQLITE_VEC_API int sqlite3_vec_init ( sqlite3 * db , char * * pzErrMsg , const s
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vec_init`](../db.lm2#L31556):**
+**Форма вызова [`sqlite3_vec_init`](../db.lm2#L31300):**
 
 ```lm2
 db\sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
@@ -64,7 +64,7 @@ db\sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
 
 **Реализация C:** [sqlite-vec.c:10064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=ru#line-10064)
 
-Источник: [sqlite-vec.h:34](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.h#L34)
+Источник: [sqlite-vec.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.h&lang=ru#line-34) · [Адаптер LMX: db.lm2:31291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-31291)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Vector database (англ.)](https://en.wikipedia.org/wiki/Vector_database) · [Википедия: База данных](https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%B7%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Репозиторий: sqlite_vec](https://github.com/asg017/sqlite-vec)
 
@@ -107,7 +107,7 @@ SqliteVecDistance:
 |---|---|---|
 | `db` | `@sqlite3` | Соединение SQLite, на котором векторное расширение регистрирует функции и модули. † |
 | `pzErrMsg` | `@@char` | Принимает текст ошибки инициализации расширения при неудаче. † |
-| `pApi` | `@const_sqlite3_api_routines` | Таблица функций API расширений SQLite, предоставленная библиотекой SQLite хоста. † |
+| `pApi` | `const: @sqlite3_api_routines` | Таблица функций API расширений SQLite, предоставленная библиотекой SQLite хоста. † |
 
 **Тип результата LMX:** `int`.
 
@@ -117,7 +117,7 @@ SQLITE_VEC_API int sqlite3_vec_numpy_init ( sqlite3 * db , char * * pzErrMsg , c
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vec_numpy_init`](../db.lm2#L31563):**
+**Форма вызова [`sqlite3_vec_numpy_init`](../db.lm2#L31307):**
 
 ```lm2
 db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(input_db input_pzErrMsg input_pApi)
@@ -137,9 +137,9 @@ int: ready status = 0
 
 **Реализация C:** [sqlite-vec.c:10149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=ru#line-10149)
 
-Источник: [sqlite-vec.c:10149](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.c#L10149)
+Источник: [sqlite-vec.c:10149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=ru#line-10149)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Vector database (англ.)](https://en.wikipedia.org/wiki/Vector_database) · [Википедия: База данных](https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%B7%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Репозиторий: sqlite_vec: sqlite3_vec_numpy_init](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.c#L10149)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Vector database (англ.)](https://en.wikipedia.org/wiki/Vector_database) · [Википедия: База данных](https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%B7%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Исходник C: sqlite-vec.c:10149 (sqlite_vec: sqlite3_vec_numpy_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=ru#line-10149)
 
 
 <a id="method-capi_76a7ef813c7b5a8c"></a>
@@ -151,7 +151,7 @@ int: ready status = 0
 |---|---|---|
 | `db` | `@sqlite3` | Соединение SQLite, на котором векторное расширение регистрирует функции и модули. † |
 | `pzErrMsg` | `@@char` | Принимает текст ошибки инициализации расширения при неудаче. † |
-| `pApi` | `@const_sqlite3_api_routines` | Таблица функций API расширений SQLite, предоставленная библиотекой SQLite хоста. † |
+| `pApi` | `const: @sqlite3_api_routines` | Таблица функций API расширений SQLite, предоставленная библиотекой SQLite хоста. † |
 
 **Тип результата LMX:** `int`.
 
@@ -161,7 +161,7 @@ SQLITE_VEC_API int sqlite3_vec_static_blobs_init ( sqlite3 * db , char * * pzErr
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vec_static_blobs_init`](../db.lm2#L31570):**
+**Форма вызова [`sqlite3_vec_static_blobs_init`](../db.lm2#L31314):**
 
 ```lm2
 db\sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(input_db input_pzErrMsg input_pApi)
@@ -169,6 +169,6 @@ db\sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(input_db input_pzErrMsg i
 
 **Реализация C:** [sqlite-vec.c:10167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=ru#line-10167)
 
-Источник: [sqlite-vec.c:10167](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.c#L10167)
+Источник: [sqlite-vec.c:10167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=ru#line-10167)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Vector database (англ.)](https://en.wikipedia.org/wiki/Vector_database) · [Википедия: База данных](https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%B7%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Репозиторий: sqlite_vec: sqlite3_vec_static_blobs_init](https://github.com/asg017/sqlite-vec/blob/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.c#L10167)
+**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Объектная система хранения](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BD%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0_%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Vector database (англ.)](https://en.wikipedia.org/wiki/Vector_database) · [Википедия: База данных](https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%B7%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Исходник C: sqlite-vec.c:10167 (sqlite_vec: sqlite3_vec_static_blobs_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=ru#line-10167)

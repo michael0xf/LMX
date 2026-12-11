@@ -10,7 +10,7 @@ Pause XML parsing at the opening event for `<root>`. Pass the parser’s current
 ```lm2
 RootNameLength:
     @document\markup\yxml\yxml_t: parser
-    const_char_ptr: elementName
+    const: @char: elementName
     return: size_t
     run:
         return: document\markup\yxml\yxml_symlen(parser elementName)
@@ -51,7 +51,7 @@ yxml_ret_t yxml_eof ( yxml_t * )
 
 **Native result:** `yxml_ret_t`.
 
-**Call shape [`yxml_eof`](../document.lm2#L68797):**
+**Call shape [`yxml_eof`](../document.lm2#L68848):**
 
 ```lm2
 document\markup\yxml\yxml_eof(input_arg1)
@@ -59,7 +59,7 @@ document\markup\yxml\yxml_eof(input_arg1)
 
 **C implementation:** [yxml.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=en#line-1053)
 
-Source: [yxml.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L137) · [yxml.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L143) · [yxml.c:1053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.c#L1053)
+Source: [yxml.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=en#line-137) · [LMX adapter: document.lm2:68838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68838) · [yxml.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=en#line-143) · [LMX adapter: document.lm2:68838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68838) · [yxml.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=en#line-1053)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: yxml](https://g.blicky.net/yxml.git/)
 
@@ -81,7 +81,7 @@ void yxml_init ( yxml_t * , void * , size_t )
 
 **Native result:** `void`.
 
-**Call shape [`yxml_init`](../document.lm2#L68783):**
+**Call shape [`yxml_init`](../document.lm2#L68833):**
 
 ```lm2
 document\markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
@@ -89,7 +89,7 @@ document\markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [yxml.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=en#line-324)
 
-Source: [yxml.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L131) · [yxml.c:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.c#L324)
+Source: [yxml.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=en#line-131) · [LMX adapter: document.lm2:68824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68824) · [yxml.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=en#line-324)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: yxml](https://g.blicky.net/yxml.git/)
 
@@ -112,7 +112,7 @@ yxml_ret_t yxml_parse ( yxml_t * , int )
 
 **Native result:** `yxml_ret_t`.
 
-**Call shape [`yxml_parse`](../document.lm2#L68770):**
+**Call shape [`yxml_parse`](../document.lm2#L68819):**
 
 ```lm2
 document\markup\yxml\yxml_parse(input_arg1 input_arg2)
@@ -120,7 +120,7 @@ document\markup\yxml\yxml_parse(input_arg1 input_arg2)
 
 **C implementation:** [yxml.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=en#line-335)
 
-Source: [yxml.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L134) · [yxml.c:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.c#L335)
+Source: [yxml.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=en#line-134) · [LMX adapter: document.lm2:68811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68811) · [yxml.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=en#line-335)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: yxml](https://g.blicky.net/yxml.git/)
 
@@ -138,9 +138,9 @@ YxmlStream:
     return: int
     run:
         []char: inputBytes "<shelf><book/><book/></shelf>\0"
-        const_char_ptr: input @inputBytes[0]
+        const: @char: input @inputBytes[0]
         []char: invalidBytes "<a></b>\0"
-        const_char_ptr: invalid @invalidBytes[0]
+        const: @char: invalid @invalidBytes[0]
         @char: stack Standard\malloc(512)
         document\markup\yxml\yxml_t: parser
         document\markup\yxml\yxml_ret_t: event
@@ -189,7 +189,7 @@ Returns the length of the element name (x->elem), attribute name (x->attr), or P
 | Name | LMX type | Meaning |
 |---|---|---|
 | `x` | `@yxml_t` | Streaming XML parser state containing current element, attribute, text and nesting information. † |
-| `s` | `const_char_ptr` | Name string stored in the parser's stack whose length is requested. † |
+| `s` | `const: @char` | Name string stored in the parser's stack whose length is requested. † |
 
 **LMX result type:** `size_t`.
 
@@ -199,14 +199,14 @@ static inline size_t yxml_symlen ( yxml_t * x , const char * s )
 
 **Native result:** `size_t`.
 
-**Call shape [`yxml_symlen`](../document.lm2#L68758):**
+**Call shape [`yxml_symlen`](../document.lm2#L68806):**
 
 ```lm2
 document\markup\yxml\yxml_symlen(input_x input_s)
 ```
 
-**Implementation in header:** [yxml.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=en#line-156)
+**Implementation in header:** [yxml.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=en#line-156) · [LMX adapter: document.lm2:68796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68796)
 
-Source: [yxml.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L150) · [yxml.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L156)
+Source: [yxml.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=en#line-150) · [LMX adapter: document.lm2:68796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68796) · [yxml.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=en#line-156) · [LMX adapter: document.lm2:68796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68796)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: yxml](https://g.blicky.net/yxml.git/)

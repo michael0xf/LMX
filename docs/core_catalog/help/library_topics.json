@@ -71,8 +71,8 @@
         "binding_path": "document\\json\\jansson\\int\\major_minor_micro\\jansson_version_cmp",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 64811,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 64853,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -198,8 +198,8 @@
         "binding_path": "audio\\dsp\\liquid_dsp\\none\\empty_to_int\\liquid_libversion_number",
         "binding_source": {
           "path": "docs/core_catalog/bindings/audio.lm2",
-          "line": 29157,
-          "sha256": "d0eeaad26d509456b52eca62c2afb6c9195fe4e94d860af29e0c87c437735bd9"
+          "line": 29341,
+          "sha256": "25617f6fec11e642d7120262afa5e27e8b2133b43728c285a9b8b05140cbbacd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -292,15 +292,15 @@
         "binding_path": "audio\\modem\\quiet\\ref_const_quiet_encoder\\e_to_size_t\\quiet_encoder_get_frame_len",
         "binding_source": {
           "path": "docs/core_catalog/bindings/audio.lm2",
-          "line": 57857,
-          "sha256": "d0eeaad26d509456b52eca62c2afb6c9195fe4e94d860af29e0c87c437735bd9"
+          "line": 57654,
+          "sha256": "25617f6fec11e642d7120262afa5e27e8b2133b43728c285a9b8b05140cbbacd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "e",
-              "type": "@const_quiet_encoder"
+              "type": "const: @quiet_encoder"
             }
           ],
           "required": [],
@@ -309,7 +309,7 @@
         "arguments": [
           {
             "name": "e",
-            "lmx_type": "@const_quiet_encoder",
+            "lmx_type": "const: @quiet_encoder",
             "c_name": "e",
             "c_type": "const quiet_encoder *"
           }
@@ -397,8 +397,8 @@
         "binding_path": "document\\binary\\cmp\\none\\empty_to_uint32_t\\cmp_mp_version",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 2157,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 2338,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -491,8 +491,8 @@
         "binding_path": "archive\\kuba_zip\\ref_struct_zip_t\\zip_to_ulonglong\\zip_entry_size",
         "binding_source": {
           "path": "docs/core_catalog/bindings/archive.lm2",
-          "line": 814,
-          "sha256": "a42ab5782fc2e14a0cb17ea9a052ad65d934968b9deb45a359cc02bcd6e90579"
+          "line": 824,
+          "sha256": "6c460ff8727e50c650e3a53e39bc090091b8a45b6aa3432dd957546819a0c474"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -610,15 +610,15 @@
         "binding_path": "archive\\lzma_sdk\\mixed_const_void_ptr_size_t\\data_size_to_UInt32_Z7_FASTCALL\\CrcCalc",
         "binding_source": {
           "path": "docs/core_catalog/bindings/archive.lm2",
-          "line": 4980,
-          "sha256": "a42ab5782fc2e14a0cb17ea9a052ad65d934968b9deb45a359cc02bcd6e90579"
+          "line": 4843,
+          "sha256": "6c460ff8727e50c650e3a53e39bc090091b8a45b6aa3432dd957546819a0c474"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "data",
-              "type": "const_void_ptr"
+              "type": "const: @"
             },
             {
               "name": "size",
@@ -631,7 +631,7 @@
         "arguments": [
           {
             "name": "data",
-            "lmx_type": "const_void_ptr",
+            "lmx_type": "const: @",
             "c_name": "data",
             "c_type": "const void *"
           },
@@ -726,8 +726,8 @@
         "binding_path": "document\\binary\\mpack\\ref_mpack_tag_t\\tag_to_uint32_t\\mpack_tag_array_count",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 6576,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 6784,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -843,8 +843,8 @@
         "binding_path": "document\\binary\\nanopb\\mixed_ref_pb_ostream_t_uint64_t\\stream_value_to_native_bool\\pb_encode_varint",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 8109,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 8310,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -997,8 +997,8 @@
         "binding_path": "archive\\zstd\\none\\empty_to_uint\\versionNumber",
         "binding_source": {
           "path": "docs/core_catalog/bindings/archive.lm2",
-          "line": 15975,
-          "sha256": "a42ab5782fc2e14a0cb17ea9a052ad65d934968b9deb45a359cc02bcd6e90579"
+          "line": 15932,
+          "sha256": "6c460ff8727e50c650e3a53e39bc090091b8a45b6aa3432dd957546819a0c474"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -1099,8 +1099,8 @@
         "binding_path": "math\\cephes\\double\\x\\erf",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 313,
-          "sha256": "bbb3b861463f5d36fa21fb60576219dc8957afd7792f4603c4385ba0019716de"
+          "line": 318,
+          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -1263,8 +1263,8 @@
         "binding_path": "math\\fit\\cmpfit\\mixed_mp_func_int_int_ref_double_ref_mp_par_ref_mp_config_ref__ref_mp_result\\funct_m_npar_xall_pars_config_private_data_result_to_int\\mpfit",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 2902,
-          "sha256": "bbb3b861463f5d36fa21fb60576219dc8957afd7792f4603c4385ba0019716de"
+          "line": 2910,
+          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -1444,8 +1444,8 @@
         "binding_path": "math\\integrate\\cquadpack\\mixed_double_double_double_double_double_int\\x_c_p2_p3_p4_kp\\lmx_quadpack_dqwgtc",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 3163,
-          "sha256": "bbb3b861463f5d36fa21fb60576219dc8957afd7792f4603c4385ba0019716de"
+          "line": 3171,
+          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -1629,19 +1629,19 @@
         "binding_path": "net\\curl\\const_char_ptr\\s1_s2_to_int\\curl_strequal",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 2119,
-          "sha256": "f7b10fc9fc6406c7d98c0f9417fbc4b72be0c05f75660babf0d2c9a5d1d2851d"
+          "line": 2171,
+          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "s1",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             },
             {
               "name": "s2",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             }
           ],
           "required": [],
@@ -1650,13 +1650,13 @@
         "arguments": [
           {
             "name": "s1",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "s1",
             "c_type": "const char *"
           },
           {
             "name": "s2",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "s2",
             "c_type": "const char *"
           }
@@ -1753,8 +1753,8 @@
         "binding_path": "number\\decimal\\decnumber\\uint32_t\\arg1_arg2\\decContextTestSavedStatus",
         "binding_source": {
           "path": "docs/core_catalog/bindings/number.lm2",
-          "line": 6424,
-          "sha256": "4a52998ce0070712e075cfcdf491f384ff7c5a594d839ad329f2a9d39c3cfacd"
+          "line": 6528,
+          "sha256": "a0d367e12b6e71e14fc1b52ecac8b230c28f997a494bec3eb78d8e0530ceb689"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -1875,8 +1875,8 @@
         "binding_path": "math\\transform\\kissfft\\int\\n\\kiss_fft_next_fast_size",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 40280,
-          "sha256": "bbb3b861463f5d36fa21fb60576219dc8957afd7792f4603c4385ba0019716de"
+          "line": 39886,
+          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -1981,8 +1981,8 @@
         "binding_path": "seq\\klib\\double\\x\\kf_erfc",
         "binding_source": {
           "path": "docs/core_catalog/bindings/seq.lm2",
-          "line": 2737,
-          "sha256": "488669dbdb920eba7c78ff8dd69611779950d478824431faca581453d2414638"
+          "line": 2624,
+          "sha256": "529a59d65cbd3cddb37cc394a4ff46894a74f116dea8687deb9881c81de82915"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -2092,8 +2092,8 @@
         "binding_path": "crypto\\libsodium\\none\\empty_to_size_t\\crypto_aead_aegis128l_abytes",
         "binding_source": {
           "path": "docs/core_catalog/bindings/crypto.lm2",
-          "line": 7130,
-          "sha256": "44c766f64b4198dab336a25e6a9c849e8db8592e1006cb986fb468c371f29745"
+          "line": 6759,
+          "sha256": "a67945684b13262b429228615d7abc63cbb9e716fd173f2d7a3cfab2dbf74332"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -2210,8 +2210,8 @@
         "binding_path": "number\\bigint\\libtommath\\int\\size\\prime_rabin_miller_trials",
         "binding_source": {
           "path": "docs/core_catalog/bindings/number.lm2",
-          "line": 1667,
-          "sha256": "4a52998ce0070712e075cfcdf491f384ff7c5a594d839ad329f2a9d39c3cfacd"
+          "line": 1786,
+          "sha256": "a0d367e12b6e71e14fc1b52ecac8b230c28f997a494bec3eb78d8e0530ceb689"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -2322,15 +2322,15 @@
         "binding_path": "math\\linear\\linmath\\vec2_const_arguments\\v_to_float\\vec2_len",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 34898,
-          "sha256": "bbb3b861463f5d36fa21fb60576219dc8957afd7792f4603c4385ba0019716de"
+          "line": 34566,
+          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "v",
-              "type": "vec2_const"
+              "type": "const: vec2"
             }
           ],
           "required": [],
@@ -2339,7 +2339,7 @@
         "arguments": [
           {
             "name": "v",
-            "lmx_type": "vec2_const",
+            "lmx_type": "const: vec2",
             "c_name": "v",
             "c_type": "vec2 const"
           }
@@ -2437,8 +2437,8 @@
         "binding_path": "crypto\\mbedtls\\none\\empty_to_uint\\mbedtls_version_get_number",
         "binding_source": {
           "path": "docs/core_catalog/bindings/crypto.lm2",
-          "line": 23363,
-          "sha256": "44c766f64b4198dab336a25e6a9c849e8db8592e1006cb986fb468c371f29745"
+          "line": 22089,
+          "sha256": "a67945684b13262b429228615d7abc63cbb9e716fd173f2d7a3cfab2dbf74332"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -2549,8 +2549,8 @@
         "binding_path": "number\\decimal\\mpdecimal\\none\\empty_to_long\\radix",
         "binding_source": {
           "path": "docs/core_catalog/bindings/number.lm2",
-          "line": 10589,
-          "sha256": "4a52998ce0070712e075cfcdf491f384ff7c5a594d839ad329f2a9d39c3cfacd"
+          "line": 10790,
+          "sha256": "a0d367e12b6e71e14fc1b52ecac8b230c28f997a494bec3eb78d8e0530ceb689"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -2662,8 +2662,8 @@
         "binding_path": "code\\jit\\sljit\\ref_struct_sljit_compiler\\compiler_to_sljit_s32\\sljit_get_compiler_error",
         "binding_source": {
           "path": "docs/core_catalog/bindings/code.lm2",
-          "line": 2033,
-          "sha256": "4896cd738f1f6b5f64657bba17c31af4f286142be13a0d061135ba18eac1a0fe"
+          "line": 2080,
+          "sha256": "a048fbcdbaf96bb04017eff8e0ecadaae0822de511136b5792d3bbcb766f3065"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -2770,8 +2770,8 @@
         "binding_path": "random\\sobol\\int\\n\\lmx_sobol_i4_bit_hi1",
         "binding_source": {
           "path": "docs/core_catalog/bindings/random.lm2",
-          "line": 3291,
-          "sha256": "1d817edcff0b3334ff57c74979a6df7707fcc0f80bbb79068b31e2f1e9662692"
+          "line": 3273,
+          "sha256": "09c041c8935a3ad97124b3a65478da36afb3966f08b0534ca5a155e9a53f42fc"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -2890,8 +2890,8 @@
         "binding_path": "math\\integrate\\sparse_grid_hw\\int\\l\\lmx_sparse_cce_order",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 3992,
-          "sha256": "bbb3b861463f5d36fa21fb60576219dc8957afd7792f4603c4385ba0019716de"
+          "line": 4003,
+          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -3019,8 +3019,8 @@
         "binding_path": "db\\sql\\sqlite3\\none\\empty_to_int\\libversion_number",
         "binding_source": {
           "path": "docs/core_catalog/bindings/db.lm2",
-          "line": 28642,
-          "sha256": "74bde4079b4622285f7620790955cdf3126101863455acd7541052ca3fd3b817"
+          "line": 28378,
+          "sha256": "0a311f3bbac95cb58f93608b6423caaad5d936a8dc308c261dfc7cdb9fccf780"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -3129,8 +3129,8 @@
         "binding_path": "image\\stb\\int\\value_to_be_divided_value_to_divide_by\\stb_div_eucl",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 77340,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 76667,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -3253,15 +3253,15 @@
         "binding_path": "seq\\stc\\ref_const_cregex\\re_to_int\\cregex_captures",
         "binding_source": {
           "path": "docs/core_catalog/bindings/seq.lm2",
-          "line": 7148,
-          "sha256": "488669dbdb920eba7c78ff8dd69611779950d478824431faca581453d2414638"
+          "line": 7020,
+          "sha256": "529a59d65cbd3cddb37cc394a4ff46894a74f116dea8687deb9881c81de82915"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "re",
-              "type": "@const_cregex"
+              "type": "const: @cregex"
             }
           ],
           "required": [],
@@ -3270,7 +3270,7 @@
         "arguments": [
           {
             "name": "re",
-            "lmx_type": "@const_cregex",
+            "lmx_type": "const: @cregex",
             "c_name": "re",
             "c_type": "const cregex *"
           }
@@ -3357,8 +3357,8 @@
         "binding_path": "math\\integrate\\stroud_rule\\none\\empty_to_double\\lmx_stroud_ball_unit_volume_3d",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 8137,
-          "sha256": "bbb3b861463f5d36fa21fb60576219dc8957afd7792f4603c4385ba0019716de"
+          "line": 8156,
+          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -3461,15 +3461,15 @@
         "binding_path": "math\\spline\\tinyspline\\ref_const_tsBSpline\\spline_to_size_t\\ts_bspline_degree",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 39554,
-          "sha256": "bbb3b861463f5d36fa21fb60576219dc8957afd7792f4603c4385ba0019716de"
+          "line": 39180,
+          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "spline",
-              "type": "@const_tsBSpline"
+              "type": "const: @tsBSpline"
             }
           ],
           "required": [],
@@ -3478,7 +3478,7 @@
         "arguments": [
           {
             "name": "spline",
-            "lmx_type": "@const_tsBSpline",
+            "lmx_type": "const: @tsBSpline",
             "c_name": "spline",
             "c_type": "const tsBSpline *"
           }
@@ -3567,8 +3567,8 @@
         "binding_path": "math\\transform\\wavelib\\int\\N\\getCWTScaleLength",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 41380,
-          "sha256": "bbb3b861463f5d36fa21fb60576219dc8957afd7792f4603c4385ba0019716de"
+          "line": 41012,
+          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -3673,8 +3673,8 @@
         "binding_path": "random\\xoshiro\\ref_lmx_rng\\rng_to_uint64_t\\lmx_rng_next",
         "binding_source": {
           "path": "docs/core_catalog/bindings/random.lm2",
-          "line": 3525,
-          "sha256": "1d817edcff0b3334ff57c74979a6df7707fcc0f80bbb79068b31e2f1e9662692"
+          "line": 3518,
+          "sha256": "09c041c8935a3ad97124b3a65478da36afb3966f08b0534ca5a155e9a53f42fc"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -3790,8 +3790,8 @@
         "binding_path": "archive\\zlib\\uLong_arguments\\sourceLen\\compressBound",
         "binding_source": {
           "path": "docs/core_catalog/bindings/archive.lm2",
-          "line": 13183,
-          "sha256": "a42ab5782fc2e14a0cb17ea9a052ad65d934968b9deb45a359cc02bcd6e90579"
+          "line": 13206,
+          "sha256": "6c460ff8727e50c650e3a53e39bc090091b8a45b6aa3432dd957546819a0c474"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -3906,15 +3906,15 @@
         "binding_path": "image\\sprite\\cute_aseprite\\mixed_const_char_ptr_ref_\\path_mem_ctx_to_ref_ase_t\\cute_aseprite_load_from_file",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 76720,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 76045,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "path",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             },
             {
               "name": "mem_ctx",
@@ -3927,7 +3927,7 @@
         "arguments": [
           {
             "name": "path",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "path",
             "c_type": "const char *"
           },
@@ -4024,8 +4024,8 @@
         "binding_path": "geo\\collision\\cute_c2\\c2Circle_arguments\\AB_to_int\\c2CircletoCircle",
         "binding_source": {
           "path": "docs/core_catalog/bindings/geo.lm2",
-          "line": 87,
-          "sha256": "b4b8da8f64ab10d8cfba68b383d5b9142f0e8565c0a43c73feb1f9ab9dd80daa"
+          "line": 90,
+          "sha256": "1c46f739bc7c22c969806be41642421328edfca609f4387e2cbe7988b312d30d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -4142,8 +4142,8 @@
         "binding_path": "net\\cute_net\\cn_endpoint_t_arguments\\ab_to_int\\cn_endpoint_equals",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 3684,
-          "sha256": "f7b10fc9fc6406c7d98c0f9417fbc4b72be0c05f75660babf0d2c9a5d1d2851d"
+          "line": 3742,
+          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -4278,8 +4278,8 @@
         "binding_path": "image\\cute_png\\mixed_ref__int_ref__int\\in_in_bytes_out_out_bytes_to_int\\cp_inflate",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 2543,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 2469,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -4426,15 +4426,15 @@
         "binding_path": "audio\\cute_sound\\ref_const_cs_audio_source_t\\audio_to_int\\cs_get_channel_count",
         "binding_source": {
           "path": "docs/core_catalog/bindings/audio.lm2",
-          "line": 1379,
-          "sha256": "d0eeaad26d509456b52eca62c2afb6c9195fe4e94d860af29e0c87c437735bd9"
+          "line": 1387,
+          "sha256": "25617f6fec11e642d7120262afa5e27e8b2133b43728c285a9b8b05140cbbacd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "audio",
-              "type": "@const_cs_audio_source_t"
+              "type": "const: @cs_audio_source_t"
             }
           ],
           "required": [],
@@ -4443,7 +4443,7 @@
         "arguments": [
           {
             "name": "audio",
-            "lmx_type": "@const_cs_audio_source_t",
+            "lmx_type": "const: @cs_audio_source_t",
             "c_name": "audio",
             "c_type": "const cs_audio_source_t *"
           }
@@ -4538,8 +4538,8 @@
         "binding_path": "image\\sprite\\cute_spritebatch\\ref_spritebatch_t\\sb_to_int\\spritebatch_flush",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 76942,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 76284,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -4663,8 +4663,8 @@
         "binding_path": "os\\thread\\cute_sync\\ref_cute_atomic_int_t\\atomic_to_int\\cute_atomic_get",
         "binding_source": {
           "path": "docs/core_catalog/bindings/os.lm2",
-          "line": 10905,
-          "sha256": "7379e9677347c00bb981bc7bb7a7c4ffb28054e19a571612bb611941107d6fb0"
+          "line": 10867,
+          "sha256": "b47fb95b2443590a958475a04e3f17e1b2cd4748589a04e14d2e9a4c1ab347bd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -4775,9 +4775,9 @@
         },
         {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 66642,
+          "line": 66694,
           "note": "Authoritative grouped scalar adapter DATA and method body, including the scalar return type.",
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         }
       ],
       "selected_candidate": {
@@ -4787,8 +4787,8 @@
         "binding_path": "document\\map\\cute_tiled\\int\\tile_data_gid\\cute_tiled_unset_flags",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 66642,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 66694,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -4894,8 +4894,8 @@
         "binding_path": "math\\ea_libc\\int\\value\\lmx_ea_abs",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 1327,
-          "sha256": "bbb3b861463f5d36fa21fb60576219dc8957afd7792f4603c4385ba0019716de"
+          "line": 1343,
+          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -5001,8 +5001,8 @@
         "binding_path": "os\\gb\\char\\c\\char_to_lower",
         "binding_source": {
           "path": "docs/core_catalog/bindings/os.lm2",
-          "line": 2033,
-          "sha256": "7379e9677347c00bb981bc7bb7a7c4ffb28054e19a571612bb611941107d6fb0"
+          "line": 2024,
+          "sha256": "b47fb95b2443590a958475a04e3f17e1b2cd4748589a04e14d2e9a4c1ab347bd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -5113,8 +5113,8 @@
         "binding_path": "code\\channel\\libcorrect\\uint\\x_to_int\\parity",
         "binding_source": {
           "path": "docs/core_catalog/bindings/code.lm2",
-          "line": 553,
-          "sha256": "4896cd738f1f6b5f64657bba17c31af4f286142be13a0d061135ba18eac1a0fe"
+          "line": 588,
+          "sha256": "a048fbcdbaf96bb04017eff8e0ecadaae0822de511136b5792d3bbcb766f3065"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -5220,8 +5220,8 @@
         "binding_path": "net\\mqtt\\coremqtt\\ref_MQTTContext_t\\pContext_to_uint16_t\\MQTT_GetPacketId",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 29409,
-          "sha256": "f7b10fc9fc6406c7d98c0f9417fbc4b72be0c05f75660babf0d2c9a5d1d2851d"
+          "line": 29162,
+          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -5343,8 +5343,8 @@
         "binding_path": "math\\filter\\fixkalman\\ref_kalman16_t\\kf_to_ref_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16\\kalman_get_state_vector",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 1871,
-          "sha256": "bbb3b861463f5d36fa21fb60576219dc8957afd7792f4603c4385ba0019716de"
+          "line": 1861,
+          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -5486,9 +5486,9 @@
         },
         {
           "path": "docs/core_catalog/bindings/sensor.lm2",
-          "line": 512,
+          "line": 462,
           "note": "Authoritative grouped scalar adapter DATA and method body, including the scalar return type.",
-          "sha256": "a0c60f0f2ff67199f7e60850c2d6772ce007cc5705e84612ef7d14af0f4b935d"
+          "sha256": "7d7de325cc0ad3cfbe8521d2947c1a8383125e990e750d07c1f1799ba2e03034"
         }
       ],
       "selected_candidate": {
@@ -5498,15 +5498,15 @@
         "binding_path": "sensor\\fusion\\const_float\\degrees_to_float\\FusionDegreesToRadians",
         "binding_source": {
           "path": "docs/core_catalog/bindings/sensor.lm2",
-          "line": 512,
-          "sha256": "a0c60f0f2ff67199f7e60850c2d6772ce007cc5705e84612ef7d14af0f4b935d"
+          "line": 462,
+          "sha256": "7d7de325cc0ad3cfbe8521d2947c1a8383125e990e750d07c1f1799ba2e03034"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
           "formals": [
             {
               "name": "degrees",
-              "type": "const_float"
+              "type": "const: float"
             }
           ],
           "required": [],
@@ -5515,7 +5515,7 @@
         "arguments": [
           {
             "name": "degrees",
-            "lmx_type": "const_float",
+            "lmx_type": "const: float",
             "c_name": "degrees",
             "c_type": "const float"
           }
@@ -5621,15 +5621,15 @@
         "binding_path": "net\\can\\libcanard\\const_uint64_t\\data_type_signature_to_uint16_t\\canard_v0_crc_seed_from_data_type_signature",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 1292,
-          "sha256": "f7b10fc9fc6406c7d98c0f9417fbc4b72be0c05f75660babf0d2c9a5d1d2851d"
+          "line": 1256,
+          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "data_type_signature",
-              "type": "const_uint64_t"
+              "type": "const: uint64_t"
             }
           ],
           "required": [],
@@ -5638,7 +5638,7 @@
         "arguments": [
           {
             "name": "data_type_signature",
-            "lmx_type": "const_uint64_t",
+            "lmx_type": "const: uint64_t",
             "c_name": "data_type_signature",
             "c_type": "const uint64_t"
           }
@@ -5730,8 +5730,8 @@
         "binding_path": "net\\lwip\\u32_t_arguments\\netmask_to_u8_t\\ip4_addr_netmask_valid",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 25560,
-          "sha256": "f7b10fc9fc6406c7d98c0f9417fbc4b72be0c05f75660babf0d2c9a5d1d2851d"
+          "line": 25403,
+          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -5850,15 +5850,15 @@
         "binding_path": "net\\modbus\\nanomodbus\\mixed_const_uint8_t_ptr_uint32_t_ref_\\data_length_arg_to_uint16_t\\nmbs_crc_calc",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 26819,
-          "sha256": "f7b10fc9fc6406c7d98c0f9417fbc4b72be0c05f75660babf0d2c9a5d1d2851d"
+          "line": 26632,
+          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "data",
-              "type": "const_uint8_t_ptr"
+              "type": "const: @uint8_t"
             },
             {
               "name": "length",
@@ -5875,7 +5875,7 @@
         "arguments": [
           {
             "name": "data",
-            "lmx_type": "const_uint8_t_ptr",
+            "lmx_type": "const: @uint8_t",
             "c_name": "data",
             "c_type": "const uint8_t *"
           },
@@ -5990,8 +5990,8 @@
         "binding_path": "control\\pid\\mixed_ref_PIDController_float_float\\pid_setpoint_measurement_to_float\\PIDController_Update",
         "binding_source": {
           "path": "docs/core_catalog/bindings/control.lm2",
-          "line": 26,
-          "sha256": "2c3f4c4ef5b0c7fd2a19713ff86e400b9bb8ff0f5d87cc3f1b2b8ed6403e017d"
+          "line": 27,
+          "sha256": "569ba352b94de60d637e4b82a1b82870638969ef2c8f1bb386c73fb1dac62222"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -6124,8 +6124,8 @@
         "binding_path": "text\\ryu\\mixed_double_ref_char\\f_result_to_int\\d2s_buffered_n",
         "binding_source": {
           "path": "docs/core_catalog/bindings/text.lm2",
-          "line": 8156,
-          "sha256": "2ae449731414f12f356a4f9ed7997a7ccc0851ecee1793334c7235e43a0b4cf4"
+          "line": 8105,
+          "sha256": "d2c948d9d64e96cc2009df0ea63047cb96fc4df7fff9c5fbb04a7610558bdb7c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -6258,8 +6258,8 @@
         "binding_path": "os\\memory\\tlsf\\none\\empty_to_size_t\\tlsf_align_size",
         "binding_source": {
           "path": "docs/core_catalog/bindings/os.lm2",
-          "line": 5689,
-          "sha256": "7379e9677347c00bb981bc7bb7a7c4ffb28054e19a571612bb611941107d6fb0"
+          "line": 5663,
+          "sha256": "b47fb95b2443590a958475a04e3f17e1b2cd4748589a04e14d2e9a4c1ab347bd"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -6375,8 +6375,8 @@
         "binding_path": "db\\redis\\hiredis\\mixed_ref_sds_int_const_char_ptr_ptr_const_size_t_ptr\\target_argc_argv_argvlen_to_longlong\\redisFormatSdsCommandArgv",
         "binding_source": {
           "path": "docs/core_catalog/bindings/db.lm2",
-          "line": 18991,
-          "sha256": "74bde4079b4622285f7620790955cdf3126101863455acd7541052ca3fd3b817"
+          "line": 18634,
+          "sha256": "0a311f3bbac95cb58f93608b6423caaad5d936a8dc308c261dfc7cdb9fccf780"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -6391,11 +6391,11 @@
             },
             {
               "name": "argv",
-              "type": "const_char_ptr_ptr"
+              "type": "const: @@char"
             },
             {
               "name": "argvlen",
-              "type": "const_size_t_ptr"
+              "type": "const: @size_t"
             }
           ],
           "required": [],
@@ -6416,13 +6416,13 @@
           },
           {
             "name": "argv",
-            "lmx_type": "const_char_ptr_ptr",
+            "lmx_type": "const: @@char",
             "c_name": "argv",
             "c_type": "const char * *"
           },
           {
             "name": "argvlen",
-            "lmx_type": "const_size_t_ptr",
+            "lmx_type": "const: @size_t",
             "c_name": "argvlen",
             "c_type": "const size_t *"
           }
@@ -6533,8 +6533,8 @@
         "binding_path": "document\\bson\\mongo_c_driver\\none\\empty_to_int\\bson_get_major_version",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 20925,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 21084,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -6626,8 +6626,8 @@
         "binding_path": "image\\scene\\cgltf\\cgltf_type_arguments\\type_to_cgltf_size\\cgltf_num_components",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 74028,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 73529,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -6708,7 +6708,7 @@
         }
       },
       "call_id": "capi_d40db43917262b03",
-      "result_type": "const_char_ptr",
+      "result_type": "const: @char",
       "test_kind": "pointer_null",
       "expected_lmx": "0",
       "direct_cases": [],
@@ -6739,8 +6739,8 @@
         "binding_path": "document\\markup\\ezxml\\mixed_ezxml_t_const_char_ptr\\xml_attr_to_const_char_ptr\\ezxml_attr",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 68232,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 68295,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -6751,11 +6751,11 @@
             },
             {
               "name": "attr",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             }
           ],
           "required": [],
-          "return_type": "const_char_ptr"
+          "return_type": "const: @char"
         },
         "arguments": [
           {
@@ -6766,14 +6766,14 @@
           },
           {
             "name": "attr",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "attr",
             "c_type": "const char *"
           }
         ],
         "native_return_c": "const char *",
-        "native_return_lmx": "const_char_ptr",
-        "exposed_return_lmx": "const_char_ptr",
+        "native_return_lmx": "const: @char",
+        "exposed_return_lmx": "const: @char",
         "return_requirements": [],
         "signature": "const char * ezxml_attr ( ezxml_t xml , const char * attr )",
         "source": {
@@ -6860,19 +6860,19 @@
         "binding_path": "image\\scene\\fast_obj\\mixed_const_char_ptr_ref_const_fastObjCallbacks_ref_\\path_callbacks_user_data_to_ref_fastObjMesh\\fast_obj_read_with_callbacks",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 74823,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 74178,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "path",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             },
             {
               "name": "callbacks",
-              "type": "@const_fastObjCallbacks"
+              "type": "const: @fastObjCallbacks"
             },
             {
               "name": "user_data",
@@ -6885,13 +6885,13 @@
         "arguments": [
           {
             "name": "path",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "path",
             "c_type": "const char *"
           },
           {
             "name": "callbacks",
-            "lmx_type": "@const_fastObjCallbacks",
+            "lmx_type": "const: @fastObjCallbacks",
             "c_name": "callbacks",
             "c_type": "const fastObjCallbacks *"
           },
@@ -6992,19 +6992,19 @@
         "binding_path": "document\\markup\\gumbo\\ref_const_GumboStringPiece\\str1_str2_to_native_bool\\gumbo_string_equals",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 68614,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 68659,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "str1",
-              "type": "@const_GumboStringPiece"
+              "type": "const: @GumboStringPiece"
             },
             {
               "name": "str2",
-              "type": "@const_GumboStringPiece"
+              "type": "const: @GumboStringPiece"
             }
           ],
           "required": [],
@@ -7013,13 +7013,13 @@
         "arguments": [
           {
             "name": "str1",
-            "lmx_type": "@const_GumboStringPiece",
+            "lmx_type": "const: @GumboStringPiece",
             "c_name": "str1",
             "c_type": "const GumboStringPiece *"
           },
           {
             "name": "str2",
-            "lmx_type": "@const_GumboStringPiece",
+            "lmx_type": "const: @GumboStringPiece",
             "c_name": "str2",
             "c_type": "const GumboStringPiece *"
           }
@@ -7114,8 +7114,8 @@
         "binding_path": "document\\config\\libyaml\\none\\empty_to_int\\yaml_get_max_nest_level",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 23275,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 23419,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -7232,15 +7232,15 @@
         "binding_path": "document\\markup\\md4c\\mixed_ref_const_MD_CHAR_MD_SIZE_ref_const_MD_PARSER_ref_\\text_size_parser_userdata_to_int\\md_parse",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 68738,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 68786,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "text",
-              "type": "@const_MD_CHAR"
+              "type": "const: @MD_CHAR"
             },
             {
               "name": "size",
@@ -7248,7 +7248,7 @@
             },
             {
               "name": "parser",
-              "type": "@const_MD_PARSER"
+              "type": "const: @MD_PARSER"
             },
             {
               "name": "userdata",
@@ -7261,7 +7261,7 @@
         "arguments": [
           {
             "name": "text",
-            "lmx_type": "@const_MD_CHAR",
+            "lmx_type": "const: @MD_CHAR",
             "c_name": "text",
             "c_type": "const MD_CHAR *"
           },
@@ -7273,7 +7273,7 @@
           },
           {
             "name": "parser",
-            "lmx_type": "@const_MD_PARSER",
+            "lmx_type": "const: @MD_PARSER",
             "c_name": "parser",
             "c_type": "const MD_PARSER *"
           },
@@ -7401,15 +7401,15 @@
         "binding_path": "document\\pdf\\pdfgen\\ref_const_struct_pdf_doc\\pdf_to_float\\pdf_width",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 99971,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 99941,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "pdf",
-              "type": "@const_struct_pdf_doc"
+              "type": "const: @struct_pdf_doc"
             }
           ],
           "required": [],
@@ -7418,7 +7418,7 @@
         "arguments": [
           {
             "name": "pdf",
-            "lmx_type": "@const_struct_pdf_doc",
+            "lmx_type": "const: @struct_pdf_doc",
             "c_name": "pdf",
             "c_type": "const struct pdf_doc *"
           }
@@ -7511,15 +7511,15 @@
         "binding_path": "document\\config\\tomlc99\\ref_const_toml_array_t\\arr_to_int\\toml_array_nelem",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 24014,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 24148,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "arr",
-              "type": "@const_toml_array_t"
+              "type": "const: @toml_array_t"
             }
           ],
           "required": [],
@@ -7528,7 +7528,7 @@
         "arguments": [
           {
             "name": "arr",
-            "lmx_type": "@const_toml_array_t",
+            "lmx_type": "const: @toml_array_t",
             "c_name": "arr",
             "c_type": "const toml_array_t *"
           }
@@ -7621,8 +7621,8 @@
         "binding_path": "document\\markup\\yxml\\mixed_ref_yxml_t_const_char_ptr\\xs_to_size_t\\yxml_symlen",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 68758,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 68806,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -7633,7 +7633,7 @@
             },
             {
               "name": "s",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             }
           ],
           "required": [],
@@ -7648,7 +7648,7 @@
           },
           {
             "name": "s",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "s",
             "c_type": "const char *"
           }
@@ -7780,19 +7780,19 @@
         "binding_path": "ml\\embedding\\static_embeddings\\mixed_ref_const_lmx_embedding_table_const_uint32_t_ptr_size_t_int_ref_float_size_t\\table_ids_token_count_normalize_output_output_count_to_lmx_embedding_status\\lmx_static_embeddings_encode_ids",
         "binding_source": {
           "path": "docs/core_catalog/bindings/ml.lm2",
-          "line": 258,
-          "sha256": "44baa986337b6c6ce492605c5a775fab1f959d53de92ba14d747181b30d803c1"
+          "line": 266,
+          "sha256": "bad0dba76f7f7617a6261d4196f1064d7c3d5f688d52fc626790c1bda1496bc7"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "table",
-              "type": "@const_lmx_embedding_table"
+              "type": "const: @lmx_embedding_table"
             },
             {
               "name": "ids",
-              "type": "const_uint32_t_ptr"
+              "type": "const: @uint32_t"
             },
             {
               "name": "token_count",
@@ -7817,13 +7817,13 @@
         "arguments": [
           {
             "name": "table",
-            "lmx_type": "@const_lmx_embedding_table",
+            "lmx_type": "const: @lmx_embedding_table",
             "c_name": "table",
             "c_type": "const lmx_embedding_table *"
           },
           {
             "name": "ids",
-            "lmx_type": "const_uint32_t_ptr",
+            "lmx_type": "const: @uint32_t",
             "c_name": "ids",
             "c_type": "const uint32_t *"
           },
@@ -7950,8 +7950,8 @@
         "binding_path": "math\\linear\\cglm\\float\\t\\glmc_ease_quad_in",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 10081,
-          "sha256": "bbb3b861463f5d36fa21fb60576219dc8957afd7792f4603c4385ba0019716de"
+          "line": 10099,
+          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -8057,15 +8057,15 @@
         "binding_path": "image\\code\\qrcodegen\\const_char_ptr\\text_to_native_bool\\qrcodegen_isNumeric",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 1826,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 1800,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "text",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             }
           ],
           "required": [],
@@ -8074,7 +8074,7 @@
         "arguments": [
           {
             "name": "text",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "text",
             "c_type": "const char *"
           }
@@ -8167,15 +8167,15 @@
         "binding_path": "image\\code\\quirc\\ref_const_struct_quirc\\q_to_int\\quirc_count",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 2234,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 2179,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "q",
-              "type": "@const_struct_quirc"
+              "type": "const: @struct_quirc"
             }
           ],
           "required": [],
@@ -8184,7 +8184,7 @@
         "arguments": [
           {
             "name": "q",
-            "lmx_type": "@const_struct_quirc",
+            "lmx_type": "const: @struct_quirc",
             "c_name": "q",
             "c_type": "const struct quirc *"
           }
@@ -8295,19 +8295,19 @@
         "binding_path": "text\\tiny_regex_c\\mixed_const_char_ptr_const_char_ptr_ref_int\\pattern_text_matchlength_to_int\\re_match",
         "binding_source": {
           "path": "docs/core_catalog/bindings/text.lm2",
-          "line": 9589,
-          "sha256": "2ae449731414f12f356a4f9ed7997a7ccc0851ecee1793334c7235e43a0b4cf4"
+          "line": 9515,
+          "sha256": "d2c948d9d64e96cc2009df0ea63047cb96fc4df7fff9c5fbb04a7610558bdb7c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "pattern",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             },
             {
               "name": "text",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             },
             {
               "name": "matchlength",
@@ -8320,13 +8320,13 @@
         "arguments": [
           {
             "name": "pattern",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "pattern",
             "c_type": "const char *"
           },
           {
             "name": "text",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "text",
             "c_type": "const char *"
           },
@@ -8418,15 +8418,15 @@
         "binding_path": "ui\\tinyfiledialogs\\const_char_ptr\\aIntVariableName_to_int\\tinyfd_getGlobalInt",
         "binding_source": {
           "path": "docs/core_catalog/bindings/ui.lm2",
-          "line": 13862,
-          "sha256": "d202ed63b7a99666655efffd905a968a90e0ca4d28cab3e7d1e340f98c1c077d"
+          "line": 13677,
+          "sha256": "b4dfc8519c1fdc4316603a97026f696f4632cb8875e6f26d244e9110124c06d6"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "aIntVariableName",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             }
           ],
           "required": [],
@@ -8435,7 +8435,7 @@
         "arguments": [
           {
             "name": "aIntVariableName",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "aIntVariableName",
             "c_type": "char const *"
           }
@@ -8540,8 +8540,8 @@
         "binding_path": "os\\path\\whereami\\mixed_ref_char_int_ref_int\\out_capacity_dirname_length_to_int\\wai_getExecutablePath",
         "binding_source": {
           "path": "docs/core_catalog/bindings/os.lm2",
-          "line": 6644,
-          "sha256": "7379e9677347c00bb981bc7bb7a7c4ffb28054e19a571612bb611941107d6fb0"
+          "line": 6603,
+          "sha256": "b47fb95b2443590a958475a04e3f17e1b2cd4748589a04e14d2e9a4c1ab347bd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -8679,15 +8679,15 @@
         "binding_path": "ml\\genann\\mixed_ref_const_genann_double\\ann_a_to_double\\genann_act_linear",
         "binding_source": {
           "path": "docs/core_catalog/bindings/ml.lm2",
-          "line": 324,
-          "sha256": "44baa986337b6c6ce492605c5a775fab1f959d53de92ba14d747181b30d803c1"
+          "line": 312,
+          "sha256": "bad0dba76f7f7617a6261d4196f1064d7c3d5f688d52fc626790c1bda1496bc7"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "ann",
-              "type": "@const_genann"
+              "type": "const: @genann"
             },
             {
               "name": "a",
@@ -8700,7 +8700,7 @@
         "arguments": [
           {
             "name": "ann",
-            "lmx_type": "@const_genann",
+            "lmx_type": "const: @genann",
             "c_name": "ann",
             "c_type": "const genann *"
           },
@@ -8863,15 +8863,15 @@
         "binding_path": "geo\\geodesic\\mixed_ref_const_struct_geod_geodesic_double_double_double_double_ref_567f1db4c18e\\g_lat1_lon1_lat2_lon2_ps12_pazi1_pazi2_pm12_pM12_pM21_pS12_to_double_GEOD_DLL\\geod_geninverse",
         "binding_source": {
           "path": "docs/core_catalog/bindings/geo.lm2",
-          "line": 2136,
-          "sha256": "b4b8da8f64ab10d8cfba68b383d5b9142f0e8565c0a43c73feb1f9ab9dd80daa"
+          "line": 2154,
+          "sha256": "1c46f739bc7c22c969806be41642421328edfca609f4387e2cbe7988b312d30d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "g",
-              "type": "@const_struct_geod_geodesic"
+              "type": "const: @struct_geod_geodesic"
             },
             {
               "name": "lat1",
@@ -8924,7 +8924,7 @@
         "arguments": [
           {
             "name": "g",
-            "lmx_type": "@const_struct_geod_geodesic",
+            "lmx_type": "const: @struct_geod_geodesic",
             "c_name": "g",
             "c_type": "const struct geod_geodesic *"
           },
@@ -9077,8 +9077,8 @@
         "binding_path": "geo\\h3\\double\\degrees\\degsToRads",
         "binding_source": {
           "path": "docs/core_catalog/bindings/geo.lm2",
-          "line": 2817,
-          "sha256": "b4b8da8f64ab10d8cfba68b383d5b9142f0e8565c0a43c73feb1f9ab9dd80daa"
+          "line": 2805,
+          "sha256": "1c46f739bc7c22c969806be41642421328edfca609f4387e2cbe7988b312d30d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -9181,15 +9181,15 @@
         "binding_path": "geo\\minmea\\ref_const_struct_minmea_float\\f_to_float\\minmea_tofloat",
         "binding_source": {
           "path": "docs/core_catalog/bindings/geo.lm2",
-          "line": 4028,
-          "sha256": "b4b8da8f64ab10d8cfba68b383d5b9142f0e8565c0a43c73feb1f9ab9dd80daa"
+          "line": 4020,
+          "sha256": "1c46f739bc7c22c969806be41642421328edfca609f4387e2cbe7988b312d30d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "f",
-              "type": "@const_struct_minmea_float"
+              "type": "const: @struct_minmea_float"
             }
           ],
           "required": [],
@@ -9198,7 +9198,7 @@
         "arguments": [
           {
             "name": "f",
-            "lmx_type": "@const_struct_minmea_float",
+            "lmx_type": "const: @struct_minmea_float",
             "c_name": "f",
             "c_type": "const struct minmea_float *"
           }
@@ -9300,15 +9300,15 @@
         "binding_path": "geo\\rtree\\ref_const_struct_rtree\\tr_to_size_t\\rtree_count",
         "binding_source": {
           "path": "docs/core_catalog/bindings/geo.lm2",
-          "line": 4324,
-          "sha256": "b4b8da8f64ab10d8cfba68b383d5b9142f0e8565c0a43c73feb1f9ab9dd80daa"
+          "line": 4346,
+          "sha256": "1c46f739bc7c22c969806be41642421328edfca609f4387e2cbe7988b312d30d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "tr",
-              "type": "@const_struct_rtree"
+              "type": "const: @struct_rtree"
             }
           ],
           "required": [],
@@ -9317,7 +9317,7 @@
         "arguments": [
           {
             "name": "tr",
-            "lmx_type": "@const_struct_rtree",
+            "lmx_type": "const: @struct_rtree",
             "c_name": "tr",
             "c_type": "const struct rtree *"
           }
@@ -9406,15 +9406,15 @@
         "binding_path": "geo\\shapelib\\const_DBFHandle_arguments\\psDBF_to_int\\DBFGetFieldCount",
         "binding_source": {
           "path": "docs/core_catalog/bindings/geo.lm2",
-          "line": 4603,
-          "sha256": "b4b8da8f64ab10d8cfba68b383d5b9142f0e8565c0a43c73feb1f9ab9dd80daa"
+          "line": 4615,
+          "sha256": "1c46f739bc7c22c969806be41642421328edfca609f4387e2cbe7988b312d30d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "psDBF",
-              "type": "const_DBFHandle"
+              "type": "const: DBFHandle"
             }
           ],
           "required": [],
@@ -9423,7 +9423,7 @@
         "arguments": [
           {
             "name": "psDBF",
-            "lmx_type": "const_DBFHandle",
+            "lmx_type": "const: DBFHandle",
             "c_name": "psDBF",
             "c_type": "const DBFHandle"
           }
@@ -9516,8 +9516,8 @@
         "binding_path": "image\\gifdec\\mixed_ref_gd_GIF_uint8_t_array_3_parameter\\gif_color_to_int\\gd_is_bgcolor",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 2668,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 2594,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -9528,7 +9528,7 @@
             },
             {
               "name": "color",
-              "type": "uint8_t_array_3_parameter"
+              "type": "@[]uint8_t"
             }
           ],
           "required": [],
@@ -9543,7 +9543,7 @@
           },
           {
             "name": "color",
-            "lmx_type": "uint8_t_array_3_parameter",
+            "lmx_type": "@[]uint8_t",
             "c_name": "color",
             "c_type": "uint8_t [ 3 ]"
           }
@@ -9661,8 +9661,8 @@
         "binding_path": "image\\libspng\\mixed_ref_spng_ctx_int_ref_size_t\\ctx_fmt_len_to_int\\spng_decoded_image_size",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 67743,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 67232,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -9790,15 +9790,15 @@
         "binding_path": "image\\lodepng\\ref_const_LodePNGColorMode\\info_to_uint\\lodepng_get_bpp",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 72825,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 72145,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "info",
-              "type": "@const_LodePNGColorMode"
+              "type": "const: @LodePNGColorMode"
             }
           ],
           "required": [],
@@ -9807,7 +9807,7 @@
         "arguments": [
           {
             "name": "info",
-            "lmx_type": "@const_LodePNGColorMode",
+            "lmx_type": "const: @LodePNGColorMode",
             "c_name": "info",
             "c_type": "const LodePNGColorMode *"
           }
@@ -9906,7 +9906,7 @@
         "binding_source": {
           "path": "docs/core_catalog/bindings/ui.lm2",
           "line": 427,
-          "sha256": "d202ed63b7a99666655efffd905a968a90e0ca4d28cab3e7d1e340f98c1c077d"
+          "sha256": "b4dfc8519c1fdc4316603a97026f696f4632cb8875e6f26d244e9110124c06d6"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -10066,8 +10066,8 @@
         "binding_path": "image\\msf_gif\\mixed_ref_MsfGifState_int_int\\handle_width_height_to_int\\msf_gif_begin",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 73087,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 72407,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -10197,8 +10197,8 @@
         "binding_path": "image\\nanojpeg\\none\\empty_to_int\\njGetWidth",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 73231,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 72551,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -10290,14 +10290,14 @@
         "binding_source": {
           "path": "docs/core_catalog/bindings/ui.lm2",
           "line": 959,
-          "sha256": "d202ed63b7a99666655efffd905a968a90e0ca4d28cab3e7d1e340f98c1c077d"
+          "sha256": "b4dfc8519c1fdc4316603a97026f696f4632cb8875e6f26d244e9110124c06d6"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "str",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             }
           ],
           "required": [],
@@ -10306,7 +10306,7 @@
         "arguments": [
           {
             "name": "str",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "str",
             "c_type": "const char *"
           }
@@ -10407,8 +10407,8 @@
         "binding_path": "image\\olive\\mixed_Olivec_Canvas_int_int\\oc_x_y_to_native_bool\\olivec_in_bounds",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 73344,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 72664,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -10551,15 +10551,15 @@
         "binding_path": "image\\qoi\\mixed_const_void_ptr_int_ref_qoi_desc_int\\data_size_desc_channels_to_ref_\\qoi_decode",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 73883,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 73193,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "data",
-              "type": "const_void_ptr"
+              "type": "const: @"
             },
             {
               "name": "size",
@@ -10580,7 +10580,7 @@
         "arguments": [
           {
             "name": "data",
-            "lmx_type": "const_void_ptr",
+            "lmx_type": "const: @",
             "c_name": "data",
             "c_type": "const void *"
           },
@@ -10695,8 +10695,8 @@
         "binding_path": "image\\gpu\\sokol\\none\\empty_to_int\\sargs_num_args",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 58969,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 58175,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -10818,8 +10818,8 @@
         "binding_path": "image\\tjpgdec\\mixed_ref_JDEC_jd_prepare_infunc_callback_ref__size_t_ref_\\jd_infunc_pool_sz_pool_dev_to_JRESULT\\jd_prepare",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 83284,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 82596,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -10985,15 +10985,15 @@
         "binding_path": "image\\tpng\\mixed_const_uint8_t_ptr_uint32_t_ref_uint32_t_ref_uint32_t\\rawData_rawSize_w_h_to_ref_uint8_t\\tpng_get_rgba",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 83306,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 82618,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "rawData",
-              "type": "const_uint8_t_ptr"
+              "type": "const: @uint8_t"
             },
             {
               "name": "rawSize",
@@ -11014,7 +11014,7 @@
         "arguments": [
           {
             "name": "rawData",
-            "lmx_type": "const_uint8_t_ptr",
+            "lmx_type": "const: @uint8_t",
             "c_name": "rawData",
             "c_type": "const uint8_t *"
           },
@@ -11124,8 +11124,8 @@
         "binding_path": "net\\http\\llhttp\\ref_llhttp_t\\parser_to_uint8_t\\llhttp_get_http_major",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 18647,
-          "sha256": "f7b10fc9fc6406c7d98c0f9417fbc4b72be0c05f75660babf0d2c9a5d1d2851d"
+          "line": 18539,
+          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -11251,15 +11251,15 @@
         "binding_path": "ml\\kann\\ref_const_kad_node_t\\p_to_int\\kad_len",
         "binding_source": {
           "path": "docs/core_catalog/bindings/ml.lm2",
-          "line": 1604,
-          "sha256": "44baa986337b6c6ce492605c5a775fab1f959d53de92ba14d747181b30d803c1"
+          "line": 1590,
+          "sha256": "bad0dba76f7f7617a6261d4196f1064d7c3d5f688d52fc626790c1bda1496bc7"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "p",
-              "type": "@const_kad_node_t"
+              "type": "const: @kad_node_t"
             }
           ],
           "required": [],
@@ -11268,7 +11268,7 @@
         "arguments": [
           {
             "name": "p",
-            "lmx_type": "@const_kad_node_t",
+            "lmx_type": "const: @kad_node_t",
             "c_name": "p",
             "c_type": "const kad_node_t *"
           }
@@ -11359,15 +11359,15 @@
         "binding_path": "image\\barcode\\libdmtx\\ref_const_DmtxVector2\\v_to_double\\dmtxVector2Mag",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 1191,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 1175,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "v",
-              "type": "@const_DmtxVector2"
+              "type": "const: @DmtxVector2"
             }
           ],
           "required": [],
@@ -11376,7 +11376,7 @@
         "arguments": [
           {
             "name": "v",
-            "lmx_type": "@const_DmtxVector2",
+            "lmx_type": "const: @DmtxVector2",
             "c_name": "v",
             "c_type": "const DmtxVector2 *"
           }
@@ -11512,8 +11512,8 @@
         "binding_path": "math\\optimize\\liblbfgs\\mixed_int_ref_lbfgsfloatval_t_ref_lbfgsfloatval_t_lbfgs_evaluate_t_l_c0b979e984c4\\n_x_ptr_fx_proc_evaluate_proc_progress_instance_param\\lbfgs",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 37755,
-          "sha256": "bbb3b861463f5d36fa21fb60576219dc8957afd7792f4603c4385ba0019716de"
+          "line": 37410,
+          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -11681,8 +11681,8 @@
         "binding_path": "image\\tiff\\libtiff\\int\\arg1_to_double\\LogL10toY",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 80743,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 80054,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -11794,15 +11794,15 @@
         "binding_path": "document\\sheet\\libxls\\mixed_const_WORD_WORD\\color_def_to_DWORD\\xls_getColor",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 105201,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 105156,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "color",
-              "type": "const_WORD"
+              "type": "const: WORD"
             },
             {
               "name": "def",
@@ -11815,7 +11815,7 @@
         "arguments": [
           {
             "name": "color",
-            "lmx_type": "const_WORD",
+            "lmx_type": "const: WORD",
             "c_name": "color",
             "c_type": "const WORD"
           },
@@ -11919,8 +11919,8 @@
         "binding_path": "document\\matrix\\matio\\mixed_int_const_int_ptr_const_int_ptr\\rank_dims_subs_to_EXTERN_int\\Mat_CalcSingleSubscript",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 69359,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 69390,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -11931,11 +11931,11 @@
             },
             {
               "name": "dims",
-              "type": "const_int_ptr"
+              "type": "const: @int"
             },
             {
               "name": "subs",
-              "type": "const_int_ptr"
+              "type": "const: @int"
             }
           ],
           "required": [],
@@ -11950,13 +11950,13 @@
           },
           {
             "name": "dims",
-            "lmx_type": "const_int_ptr",
+            "lmx_type": "const: @int",
             "c_name": "dims",
             "c_type": "const int *"
           },
           {
             "name": "subs",
-            "lmx_type": "const_int_ptr",
+            "lmx_type": "const: @int",
             "c_name": "subs",
             "c_type": "const int *"
           }
@@ -12047,8 +12047,8 @@
         "binding_path": "text\\regex\\pcre2\\ref_pcre2_match_data_8\\arg1_to_uint32_t\\pcre2_get_ovector_count_8",
         "binding_source": {
           "path": "docs/core_catalog/bindings/text.lm2",
-          "line": 7348,
-          "sha256": "2ae449731414f12f356a4f9ed7997a7ccc0851ecee1793334c7235e43a0b4cf4"
+          "line": 7296,
+          "sha256": "d2c948d9d64e96cc2009df0ea63047cb96fc4df7fff9c5fbb04a7610558bdb7c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -12161,15 +12161,15 @@
         "binding_path": "audio\\TinySoundFont\\mixed_const_void_ptr_int\\buffer_size_to_ref_TMLDEF_tml_message\\tml_load_memory",
         "binding_source": {
           "path": "docs/core_catalog/bindings/audio.lm2",
-          "line": 176,
-          "sha256": "d0eeaad26d509456b52eca62c2afb6c9195fe4e94d860af29e0c87c437735bd9"
+          "line": 166,
+          "sha256": "25617f6fec11e642d7120262afa5e27e8b2133b43728c285a9b8b05140cbbacd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "buffer",
-              "type": "const_void_ptr"
+              "type": "const: @"
             },
             {
               "name": "size",
@@ -12182,7 +12182,7 @@
         "arguments": [
           {
             "name": "buffer",
-            "lmx_type": "const_void_ptr",
+            "lmx_type": "const: @",
             "c_name": "buffer",
             "c_type": "const void *"
           },
@@ -12292,8 +12292,8 @@
         "binding_path": "audio\\dr_flac\\mixed_ref_drflac_drflac_uint64\\pFlac_pcmFrameIndex_to_drflac_bool32\\drflac_seek_to_pcm_frame",
         "binding_source": {
           "path": "docs/core_catalog/bindings/audio.lm2",
-          "line": 2063,
-          "sha256": "d0eeaad26d509456b52eca62c2afb6c9195fe4e94d860af29e0c87c437735bd9"
+          "line": 2090,
+          "sha256": "25617f6fec11e642d7120262afa5e27e8b2133b43728c285a9b8b05140cbbacd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -12430,8 +12430,8 @@
         "binding_path": "audio\\dr_mp3\\mixed_ref_drmp3dec_ref_const_drmp3_uint8_int_ref__ref_drmp3dec_frame_info\\dec_mp3_mp3_bytes_pcm_info_to_int\\drmp3dec_decode_frame",
         "binding_source": {
           "path": "docs/core_catalog/bindings/audio.lm2",
-          "line": 2751,
-          "sha256": "d0eeaad26d509456b52eca62c2afb6c9195fe4e94d860af29e0c87c437735bd9"
+          "line": 2802,
+          "sha256": "25617f6fec11e642d7120262afa5e27e8b2133b43728c285a9b8b05140cbbacd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -12442,7 +12442,7 @@
             },
             {
               "name": "mp3",
-              "type": "@const_drmp3_uint8"
+              "type": "const: @drmp3_uint8"
             },
             {
               "name": "mp3_bytes",
@@ -12469,7 +12469,7 @@
           },
           {
             "name": "mp3",
-            "lmx_type": "@const_drmp3_uint8",
+            "lmx_type": "const: @drmp3_uint8",
             "c_name": "mp3",
             "c_type": "const drmp3_uint8 *"
           },
@@ -12573,15 +12573,15 @@
         "binding_path": "audio\\dr_wav\\ref_const_drwav_uint8\\data_to_drwav_int16\\drwav_bytes_to_s16",
         "binding_source": {
           "path": "docs/core_catalog/bindings/audio.lm2",
-          "line": 4352,
-          "sha256": "d0eeaad26d509456b52eca62c2afb6c9195fe4e94d860af29e0c87c437735bd9"
+          "line": 4504,
+          "sha256": "25617f6fec11e642d7120262afa5e27e8b2133b43728c285a9b8b05140cbbacd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "data",
-              "type": "@const_drwav_uint8"
+              "type": "const: @drwav_uint8"
             }
           ],
           "required": [],
@@ -12590,7 +12590,7 @@
         "arguments": [
           {
             "name": "data",
-            "lmx_type": "@const_drwav_uint8",
+            "lmx_type": "const: @drwav_uint8",
             "c_name": "data",
             "c_type": "const drwav_uint8 *"
           }
@@ -12685,8 +12685,8 @@
         "binding_path": "video\\h264bsd\\u32_arguments\\value_length\\h264bsdCountLeadingZeros",
         "binding_source": {
           "path": "docs/core_catalog/bindings/video.lm2",
-          "line": 2088,
-          "sha256": "70672bf0533b52811a052720d533386d6c813b8af47708f7897906ca49b3e6b3"
+          "line": 2068,
+          "sha256": "81cab5eaddd3eb8e475a6a50a753eeefd8f08544920850d281e9f1e28e190c8c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -12872,15 +12872,15 @@
         "binding_path": "image\\jo_gif\\mixed_const_char_ptr_short_short_short_int\\filename_width_height_repeat_palSize_to_jo_gif_t\\jo_gif_start",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 67044,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 66551,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "filename",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             },
             {
               "name": "width",
@@ -12905,7 +12905,7 @@
         "arguments": [
           {
             "name": "filename",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "filename",
             "c_type": "const char *"
           },
@@ -13050,15 +13050,15 @@
         "binding_path": "audio\\jo_mp1\\mixed_const_void_ptr_int_ref_ref_short_ref_int_ref_int_ref_int\\input_inputSize_output_outputSize_hz_channels_to_native_bool\\jo_read_mp1",
         "binding_source": {
           "path": "docs/core_catalog/bindings/audio.lm2",
-          "line": 40072,
-          "sha256": "d0eeaad26d509456b52eca62c2afb6c9195fe4e94d860af29e0c87c437735bd9"
+          "line": 40265,
+          "sha256": "25617f6fec11e642d7120262afa5e27e8b2133b43728c285a9b8b05140cbbacd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "input",
-              "type": "const_void_ptr"
+              "type": "const: @"
             },
             {
               "name": "inputSize",
@@ -13087,7 +13087,7 @@
         "arguments": [
           {
             "name": "input",
-            "lmx_type": "const_void_ptr",
+            "lmx_type": "const: @",
             "c_name": "input",
             "c_type": "const void *"
           },
@@ -13259,8 +13259,8 @@
         "binding_path": "video\\jo_mpeg\\mixed_ref_FILE_const_uchar_ptr_int_int_int\\fp_rgbx_width_height_fps_to_void\\jo_write_mpeg",
         "binding_source": {
           "path": "docs/core_catalog/bindings/video.lm2",
-          "line": 2336,
-          "sha256": "70672bf0533b52811a052720d533386d6c813b8af47708f7897906ca49b3e6b3"
+          "line": 2317,
+          "sha256": "81cab5eaddd3eb8e475a6a50a753eeefd8f08544920850d281e9f1e28e190c8c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -13271,7 +13271,7 @@
             },
             {
               "name": "rgbx",
-              "type": "const_uchar_ptr"
+              "type": "const: @uchar"
             },
             {
               "name": "width",
@@ -13298,7 +13298,7 @@
           },
           {
             "name": "rgbx",
-            "lmx_type": "const_uchar_ptr",
+            "lmx_type": "const: @uchar",
             "c_name": "rgbx",
             "c_type": "const unsigned char *"
           },
@@ -13410,8 +13410,8 @@
         "binding_path": "image\\libwebp\\none\\empty_to_int\\WebPGetDecoderVersion",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 71063,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 70417,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -13515,8 +13515,8 @@
         "binding_path": "audio\\miniaudio\\float\\gain\\ma_volume_db_to_linear",
         "binding_source": {
           "path": "docs/core_catalog/bindings/audio.lm2",
-          "line": 41176,
-          "sha256": "d0eeaad26d509456b52eca62c2afb6c9195fe4e94d860af29e0c87c437735bd9"
+          "line": 40289,
+          "sha256": "25617f6fec11e642d7120262afa5e27e8b2133b43728c285a9b8b05140cbbacd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -13665,15 +13665,15 @@
         "binding_path": "video\\minih264\\mixed_ref_const_H264E_create_param_t_ref_int_ref_int\\param_sizeof_persist_sizeof_scratch_to_int\\H264E_sizeof",
         "binding_source": {
           "path": "docs/core_catalog/bindings/video.lm2",
-          "line": 2460,
-          "sha256": "70672bf0533b52811a052720d533386d6c813b8af47708f7897906ca49b3e6b3"
+          "line": 2441,
+          "sha256": "81cab5eaddd3eb8e475a6a50a753eeefd8f08544920850d281e9f1e28e190c8c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "param",
-              "type": "@const_H264E_create_param_t"
+              "type": "const: @H264E_create_param_t"
             },
             {
               "name": "sizeof_persist",
@@ -13690,7 +13690,7 @@
         "arguments": [
           {
             "name": "param",
-            "lmx_type": "@const_H264E_create_param_t",
+            "lmx_type": "const: @H264E_create_param_t",
             "c_name": "param",
             "c_type": "const H264E_create_param_t *"
           },
@@ -13805,15 +13805,15 @@
         "binding_path": "audio\\minimp3\\mixed_const_uint8_t_ptr_size_t\\buf_buf_size_to_int\\mp3dec_detect_buf",
         "binding_source": {
           "path": "docs/core_catalog/bindings/audio.lm2",
-          "line": 56468,
-          "sha256": "d0eeaad26d509456b52eca62c2afb6c9195fe4e94d860af29e0c87c437735bd9"
+          "line": 56304,
+          "sha256": "25617f6fec11e642d7120262afa5e27e8b2133b43728c285a9b8b05140cbbacd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "buf",
-              "type": "const_uint8_t_ptr"
+              "type": "const: @uint8_t"
             },
             {
               "name": "buf_size",
@@ -13826,7 +13826,7 @@
         "arguments": [
           {
             "name": "buf",
-            "lmx_type": "const_uint8_t_ptr",
+            "lmx_type": "const: @uint8_t",
             "c_name": "buf",
             "c_type": "const uint8_t *"
           },
@@ -13930,15 +13930,15 @@
         "binding_path": "video\\nestegg\\mixed_const_uchar_ptr_size_t\\buffer_length_to_int\\nestegg_sniff_webm",
         "binding_source": {
           "path": "docs/core_catalog/bindings/video.lm2",
-          "line": 2491,
-          "sha256": "70672bf0533b52811a052720d533386d6c813b8af47708f7897906ca49b3e6b3"
+          "line": 2472,
+          "sha256": "81cab5eaddd3eb8e475a6a50a753eeefd8f08544920850d281e9f1e28e190c8c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "buffer",
-              "type": "const_uchar_ptr"
+              "type": "const: @uchar"
             },
             {
               "name": "length",
@@ -13951,7 +13951,7 @@
         "arguments": [
           {
             "name": "buffer",
-            "lmx_type": "const_uchar_ptr",
+            "lmx_type": "const: @uchar",
             "c_name": "buffer",
             "c_type": "unsigned char const *"
           },
@@ -14052,8 +14052,8 @@
         "binding_path": "video\\pl_mpeg\\ref_plm_buffer_t\\self_to_size_t\\plm_buffer_get_remaining",
         "binding_source": {
           "path": "docs/core_catalog/bindings/video.lm2",
-          "line": 3829,
-          "sha256": "70672bf0533b52811a052720d533386d6c813b8af47708f7897906ca49b3e6b3"
+          "line": 3824,
+          "sha256": "81cab5eaddd3eb8e475a6a50a753eeefd8f08544920850d281e9f1e28e190c8c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -14178,7 +14178,7 @@
         "binding_source": {
           "path": "docs/core_catalog/bindings/ml.lm2",
           "line": 60,
-          "sha256": "44baa986337b6c6ce492605c5a775fab1f959d53de92ba14d747181b30d803c1"
+          "sha256": "bad0dba76f7f7617a6261d4196f1064d7c3d5f688d52fc626790c1bda1496bc7"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -14333,8 +14333,8 @@
         "binding_path": "ml\\tinn\\mixed_Tinn_const_float_ptr_const_float_ptr_float\\arg1_in_tg_rate_to_float\\xttrain",
         "binding_source": {
           "path": "docs/core_catalog/bindings/ml.lm2",
-          "line": 7759,
-          "sha256": "44baa986337b6c6ce492605c5a775fab1f959d53de92ba14d747181b30d803c1"
+          "line": 7760,
+          "sha256": "bad0dba76f7f7617a6261d4196f1064d7c3d5f688d52fc626790c1bda1496bc7"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -14345,11 +14345,11 @@
             },
             {
               "name": "in",
-              "type": "const_float_ptr"
+              "type": "const: @float"
             },
             {
               "name": "tg",
-              "type": "const_float_ptr"
+              "type": "const: @float"
             },
             {
               "name": "rate",
@@ -14368,13 +14368,13 @@
           },
           {
             "name": "in",
-            "lmx_type": "const_float_ptr",
+            "lmx_type": "const: @float",
             "c_name": "in",
             "c_type": "const float *"
           },
           {
             "name": "tg",
-            "lmx_type": "const_float_ptr",
+            "lmx_type": "const: @float",
             "c_name": "tg",
             "c_type": "const float *"
           },
@@ -14471,15 +14471,15 @@
         "binding_path": "document\\css\\libcss\\const_int\\a_to_css_fixed\\css_int_to_fixed",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 24479,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 24493,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "a",
-              "type": "const_int"
+              "type": "const: int"
             }
           ],
           "required": [],
@@ -14488,7 +14488,7 @@
         "arguments": [
           {
             "name": "a",
-            "lmx_type": "const_int",
+            "lmx_type": "const: int",
             "c_name": "a",
             "c_type": "const int"
           }
@@ -14573,15 +14573,15 @@
         "binding_path": "document\\dom\\libdom\\ref_const_dom_string\\str_to_size_t\\dom_string_byte_length",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 36434,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 36621,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "str",
-              "type": "@const_dom_string"
+              "type": "const: @dom_string"
             }
           ],
           "required": [],
@@ -14590,7 +14590,7 @@
         "arguments": [
           {
             "name": "str",
-            "lmx_type": "@const_dom_string",
+            "lmx_type": "const: @dom_string",
             "c_name": "str",
             "c_type": "const dom_string *"
           }
@@ -14707,8 +14707,8 @@
         "binding_path": "document\\html\\libhubbub\\ref_hubbub_parser\\parser_to_hubbub_error\\hubbub_parser_completed",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 62282,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 62386,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -14837,8 +14837,8 @@
         "binding_path": "image\\libnsbmp\\mixed_ref_ico_collection_uint16_t_uint16_t\\ico_width_height_to_ref_bmp_image\\ico_find",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 67208,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 66717,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -14979,15 +14979,15 @@
         "binding_path": "image\\libnsgif\\mixed_ref_const_nsgif_t_uint32_t_uint32_t_array_NSGIF_MAX_COLOURS_ref_size_t\\gif_frame_table_entries_to_native_bool\\nsgif_local_palette",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 67382,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 66851,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "gif",
-              "type": "@const_nsgif_t"
+              "type": "const: @nsgif_t"
             },
             {
               "name": "frame",
@@ -14995,7 +14995,7 @@
             },
             {
               "name": "table",
-              "type": "uint32_t_array_NSGIF_MAX_COLOURS"
+              "type": "@[]uint32_t"
             },
             {
               "name": "entries",
@@ -15008,7 +15008,7 @@
         "arguments": [
           {
             "name": "gif",
-            "lmx_type": "@const_nsgif_t",
+            "lmx_type": "const: @nsgif_t",
             "c_name": "gif",
             "c_type": "const nsgif_t *"
           },
@@ -15020,7 +15020,7 @@
           },
           {
             "name": "table",
-            "lmx_type": "uint32_t_array_NSGIF_MAX_COLOURS",
+            "lmx_type": "@[]uint32_t",
             "c_name": "table",
             "c_type": "uint32_t [ NSGIF_MAX_COLOURS ]"
           },
@@ -15119,15 +15119,15 @@
         "binding_path": "text\\unicode\\libparserutils\\mixed_const_char_ptr_size_t\\alias_len_to_uint16_t\\parserutils_charset_mibenum_from_name",
         "binding_source": {
           "path": "docs/core_catalog/bindings/text.lm2",
-          "line": 10116,
-          "sha256": "2ae449731414f12f356a4f9ed7997a7ccc0851ecee1793334c7235e43a0b4cf4"
+          "line": 10027,
+          "sha256": "d2c948d9d64e96cc2009df0ea63047cb96fc4df7fff9c5fbb04a7610558bdb7c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "alias",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             },
             {
               "name": "len",
@@ -15140,7 +15140,7 @@
         "arguments": [
           {
             "name": "alias",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "alias",
             "c_type": "const char *"
           },
@@ -15292,8 +15292,8 @@
         "binding_path": "image\\svg\\libsvgtiny\\mixed_ref_struct_svgtiny_diagram_const_char_ptr_size_t_const_char_ptr_int_int\\diagram_buffer_size_url_width_height_to_svgtiny_code\\svgtiny_parse",
         "binding_source": {
           "path": "docs/core_catalog/bindings/image.lm2",
-          "line": 80369,
-          "sha256": "107014329726a44a3141a9bba0c1aa29248bab99e1b2af03171e8356c2ff42c0"
+          "line": 79689,
+          "sha256": "f129119fc21d58c7ac5f1e5a6b647df8b71f2e4b4f4a776be4059a086b28dd2d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -15304,7 +15304,7 @@
             },
             {
               "name": "buffer",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             },
             {
               "name": "size",
@@ -15312,7 +15312,7 @@
             },
             {
               "name": "url",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             },
             {
               "name": "width",
@@ -15335,7 +15335,7 @@
           },
           {
             "name": "buffer",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "buffer",
             "c_type": "const char *"
           },
@@ -15347,7 +15347,7 @@
           },
           {
             "name": "url",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "url",
             "c_type": "const char *"
           },
@@ -15484,15 +15484,15 @@
         "binding_path": "text\\libwapcaplet\\mixed_const_char_ptr_size_t_ref_ref_lwc_string\\s_slen_ret_to_lwc_error\\lwc_intern_string",
         "binding_source": {
           "path": "docs/core_catalog/bindings/text.lm2",
-          "line": 3945,
-          "sha256": "2ae449731414f12f356a4f9ed7997a7ccc0851ecee1793334c7235e43a0b4cf4"
+          "line": 3900,
+          "sha256": "d2c948d9d64e96cc2009df0ea63047cb96fc4df7fff9c5fbb04a7610558bdb7c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "s",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             },
             {
               "name": "slen",
@@ -15509,7 +15509,7 @@
         "arguments": [
           {
             "name": "s",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "s",
             "c_type": "const char *"
           },
@@ -15645,8 +15645,8 @@
         "binding_path": "net\\dns\\cares\\mixed_int_const_char_ptr_ref_\\af_src_dst\\ares_inet_pton",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 6086,
-          "sha256": "f7b10fc9fc6406c7d98c0f9417fbc4b72be0c05f75660babf0d2c9a5d1d2851d"
+          "line": 6023,
+          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -15657,7 +15657,7 @@
             },
             {
               "name": "src",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             },
             {
               "name": "dst",
@@ -15676,7 +15676,7 @@
           },
           {
             "name": "src",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "src",
             "c_type": "const char *"
           },
@@ -15776,15 +15776,15 @@
         "binding_path": "net\\event\\libevent\\ref_const_struct_evbuffer\\buf_to_size_t\\evbuffer_get_length",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 15397,
-          "sha256": "f7b10fc9fc6406c7d98c0f9417fbc4b72be0c05f75660babf0d2c9a5d1d2851d"
+          "line": 15246,
+          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "buf",
-              "type": "@const_struct_evbuffer"
+              "type": "const: @struct_evbuffer"
             }
           ],
           "required": [],
@@ -15793,7 +15793,7 @@
         "arguments": [
           {
             "name": "buf",
-            "lmx_type": "@const_struct_evbuffer",
+            "lmx_type": "const: @struct_evbuffer",
             "c_name": "buf",
             "c_type": "const struct evbuffer *"
           }
@@ -15887,15 +15887,15 @@
         "binding_path": "net\\discovery\\mdns\\const_void_ptr\\data_to_uint16_t\\mdns_ntohs",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 4358,
-          "sha256": "f7b10fc9fc6406c7d98c0f9417fbc4b72be0c05f75660babf0d2c9a5d1d2851d"
+          "line": 4359,
+          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "data",
-              "type": "const_void_ptr"
+              "type": "const: @"
             }
           ],
           "required": [],
@@ -15904,7 +15904,7 @@
         "arguments": [
           {
             "name": "data",
-            "lmx_type": "const_void_ptr",
+            "lmx_type": "const: @",
             "c_name": "data",
             "c_type": "const void *"
           }
@@ -15968,7 +15968,7 @@
         }
       },
       "call_id": "capi_ba13fbc7a4db6d45",
-      "result_type": "const_int",
+      "result_type": "const: int",
       "test_kind": "equal",
       "expected_lmx": "3",
       "fixture_arguments": [],
@@ -16026,19 +16026,19 @@
         "binding_path": "ml\\nnabla\\nnabla_c_runtime\\none\\empty_to_const_int\\rt_nnb_version",
         "binding_source": {
           "path": "docs/core_catalog/bindings/ml.lm2",
-          "line": 2327,
-          "sha256": "44baa986337b6c6ce492605c5a775fab1f959d53de92ba14d747181b30d803c1"
+          "line": 2315,
+          "sha256": "bad0dba76f7f7617a6261d4196f1064d7c3d5f688d52fc626790c1bda1496bc7"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
           "formals": [],
           "required": [],
-          "return_type": "const_int"
+          "return_type": "const: int"
         },
         "arguments": [],
         "native_return_c": "const int",
-        "native_return_lmx": "const_int",
-        "exposed_return_lmx": "const_int",
+        "native_return_lmx": "const: int",
+        "exposed_return_lmx": "const: int",
         "return_requirements": [],
         "signature": "const int rt_nnb_version ( void )",
         "source": {
@@ -16139,8 +16139,8 @@
         "binding_path": "ml\\nnom\\ref_nnom_3d_shape_t\\s_to_size_t\\shape_size",
         "binding_source": {
           "path": "docs/core_catalog/bindings/ml.lm2",
-          "line": 6743,
-          "sha256": "44baa986337b6c6ce492605c5a775fab1f959d53de92ba14d747181b30d803c1"
+          "line": 6737,
+          "sha256": "bad0dba76f7f7617a6261d4196f1064d7c3d5f688d52fc626790c1bda1496bc7"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -16262,8 +16262,8 @@
         "binding_path": "math\\fit\\cminpack\\mixed_int_const_double_ptr\\nx_to_double\\enorm",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 2566,
-          "sha256": "bbb3b861463f5d36fa21fb60576219dc8957afd7792f4603c4385ba0019716de"
+          "line": 2565,
+          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -16274,7 +16274,7 @@
             },
             {
               "name": "x",
-              "type": "const_double_ptr"
+              "type": "const: @double"
             }
           ],
           "required": [],
@@ -16289,7 +16289,7 @@
           },
           {
             "name": "x",
-            "lmx_type": "const_double_ptr",
+            "lmx_type": "const: @double",
             "c_name": "x",
             "c_type": "const double *"
           }
@@ -16384,8 +16384,8 @@
         "binding_path": "number\\float\\fp16\\uint16_t\\encoded_to_float\\lmx_fp16_ieee_to_float",
         "binding_source": {
           "path": "docs/core_catalog/bindings/number.lm2",
-          "line": 12817,
-          "sha256": "4a52998ce0070712e075cfcdf491f384ff7c5a594d839ad329f2a9d39c3cfacd"
+          "line": 13076,
+          "sha256": "a0d367e12b6e71e14fc1b52ecac8b230c28f997a494bec3eb78d8e0530ceb689"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -16491,8 +16491,8 @@
         "binding_path": "number\\bigint\\imath\\mp_int_arguments\\z_to_int\\mp_int_compare_zero",
         "binding_source": {
           "path": "docs/core_catalog/bindings/number.lm2",
-          "line": 1049,
-          "sha256": "4a52998ce0070712e075cfcdf491f384ff7c5a594d839ad329f2a9d39c3cfacd"
+          "line": 1168,
+          "sha256": "a0d367e12b6e71e14fc1b52ecac8b230c28f997a494bec3eb78d8e0530ceb689"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -16609,19 +16609,19 @@
         "binding_path": "number\\real\\libbf\\ref_const_bf_t\\ab_to_int\\cmp",
         "binding_source": {
           "path": "docs/core_catalog/bindings/number.lm2",
-          "line": 17451,
-          "sha256": "4a52998ce0070712e075cfcdf491f384ff7c5a594d839ad329f2a9d39c3cfacd"
+          "line": 17670,
+          "sha256": "a0d367e12b6e71e14fc1b52ecac8b230c28f997a494bec3eb78d8e0530ceb689"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "a",
-              "type": "@const_bf_t"
+              "type": "const: @bf_t"
             },
             {
               "name": "b",
-              "type": "@const_bf_t"
+              "type": "const: @bf_t"
             }
           ],
           "required": [],
@@ -16630,13 +16630,13 @@
         "arguments": [
           {
             "name": "a",
-            "lmx_type": "@const_bf_t",
+            "lmx_type": "const: @bf_t",
             "c_name": "a",
             "c_type": "const bf_t *"
           },
           {
             "name": "b",
-            "lmx_type": "@const_bf_t",
+            "lmx_type": "const: @bf_t",
             "c_name": "b",
             "c_type": "const bf_t *"
           }
@@ -16734,8 +16734,8 @@
         "binding_path": "number\\fixed\\libfixmath\\fix16_t_arguments\\a_to_float\\fix16_to_float",
         "binding_source": {
           "path": "docs/core_catalog/bindings/number.lm2",
-          "line": 12233,
-          "sha256": "4a52998ce0070712e075cfcdf491f384ff7c5a594d839ad329f2a9d39c3cfacd"
+          "line": 12486,
+          "sha256": "a0d367e12b6e71e14fc1b52ecac8b230c28f997a494bec3eb78d8e0530ceb689"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -16851,19 +16851,19 @@
         "binding_path": "math\\linear\\libfixmatrix\\ref_const_v2d\\ab_to_fix16_t\\v2d_dot",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 34041,
-          "sha256": "bbb3b861463f5d36fa21fb60576219dc8957afd7792f4603c4385ba0019716de"
+          "line": 33738,
+          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "a",
-              "type": "@const_v2d"
+              "type": "const: @v2d"
             },
             {
               "name": "b",
-              "type": "@const_v2d"
+              "type": "const: @v2d"
             }
           ],
           "required": [],
@@ -16872,13 +16872,13 @@
         "arguments": [
           {
             "name": "a",
-            "lmx_type": "@const_v2d",
+            "lmx_type": "const: @v2d",
             "c_name": "a",
             "c_type": "const v2d *"
           },
           {
             "name": "b",
-            "lmx_type": "@const_v2d",
+            "lmx_type": "const: @v2d",
             "c_name": "b",
             "c_type": "const v2d *"
           }
@@ -16979,8 +16979,8 @@
         "binding_path": "number\\real\\libtomfloat\\ref_mp_float\\ab_to_int\\mpf_cmp",
         "binding_source": {
           "path": "docs/core_catalog/bindings/number.lm2",
-          "line": 18130,
-          "sha256": "4a52998ce0070712e075cfcdf491f384ff7c5a594d839ad329f2a9d39c3cfacd"
+          "line": 18349,
+          "sha256": "a0d367e12b6e71e14fc1b52ecac8b230c28f997a494bec3eb78d8e0530ceb689"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -17095,8 +17095,8 @@
         "binding_path": "random\\pcg_c\\uint32_t\\state\\pcg_output_rxs_m_xs_32_32",
         "binding_source": {
           "path": "docs/core_catalog/bindings/random.lm2",
-          "line": 2609,
-          "sha256": "1d817edcff0b3334ff57c74979a6df7707fcc0f80bbb79068b31e2f1e9662692"
+          "line": 2591,
+          "sha256": "09c041c8935a3ad97124b3a65478da36afb3966f08b0534ca5a155e9a53f42fc"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -17209,8 +17209,8 @@
         "binding_path": "math\\transform\\pffft\\int\\N\\pffft_next_power_of_two",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 40644,
-          "sha256": "bbb3b861463f5d36fa21fb60576219dc8957afd7792f4603c4385ba0019716de"
+          "line": 40241,
+          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -17320,8 +17320,8 @@
         "binding_path": "number\\float\\softfloat\\float32_t_arguments\\arg1_arg2_to_native_bool\\f32_eq",
         "binding_source": {
           "path": "docs/core_catalog/bindings/number.lm2",
-          "line": 13417,
-          "sha256": "4a52998ce0070712e075cfcdf491f384ff7c5a594d839ad329f2a9d39c3cfacd"
+          "line": 13656,
+          "sha256": "a0d367e12b6e71e14fc1b52ecac8b230c28f997a494bec3eb78d8e0530ceb689"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -17442,7 +17442,7 @@
         "binding_source": {
           "path": "docs/core_catalog/bindings/orbit.lm2",
           "line": 33,
-          "sha256": "5577c106a68f40798ee15da0d05e93d424cdcecb8830bc8de420cc3a295dc89b"
+          "sha256": "49bbb2dc1fcea0360f40bcd12e5d4f228599f111182c00aa8f0922e3e0f4ee94"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -17553,8 +17553,8 @@
         "binding_path": "document\\pdf\\pdfio\\ref_pdfio_array_t\\a_to_size_t\\pdfioArrayGetSize",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 102114,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 102094,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -17679,8 +17679,8 @@
         "binding_path": "seq\\apr\\ref_apr_hash_t\\ht_to_uint\\hash_count",
         "binding_source": {
           "path": "docs/core_catalog/bindings/seq.lm2",
-          "line": 688,
-          "sha256": "488669dbdb920eba7c78ff8dd69611779950d478824431faca581453d2414638"
+          "line": 659,
+          "sha256": "529a59d65cbd3cddb37cc394a4ff46894a74f116dea8687deb9881c81de82915"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -17792,7 +17792,7 @@
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
           "line": 569,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -17909,8 +17909,8 @@
         "binding_path": "math\\sdl\\double\\x\\sqrt",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 37920,
-          "sha256": "bbb3b861463f5d36fa21fb60576219dc8957afd7792f4603c4385ba0019716de"
+          "line": 37575,
+          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -18041,15 +18041,15 @@
         "binding_path": "db\\sql\\postgresql_libpq\\mixed_const_char_ptr_int\\s_encoding_to_int\\PQmblen",
         "binding_source": {
           "path": "docs/core_catalog/bindings/db.lm2",
-          "line": 22438,
-          "sha256": "74bde4079b4622285f7620790955cdf3126101863455acd7541052ca3fd3b817"
+          "line": 22075,
+          "sha256": "0a311f3bbac95cb58f93608b6423caaad5d936a8dc308c261dfc7cdb9fccf780"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "s",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             },
             {
               "name": "encoding",
@@ -18062,7 +18062,7 @@
         "arguments": [
           {
             "name": "s",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "s",
             "c_type": "const char *"
           },
@@ -18166,7 +18166,7 @@
         "binding_source": {
           "path": "docs/core_catalog/bindings/astro.lm2",
           "line": 12,
-          "sha256": "87662fdd837900977c2547ad126ad99296dc47e691794ff455b2927580d17b3f"
+          "sha256": "e4869ce0d032264568ac8c4d2a14adef092a3d265bce4bf46d4dbb040aa9bd5a"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -18297,8 +18297,8 @@
         "binding_path": "math\\ode\\liblsoda\\mixed_ref_struct_lsoda_context_t_ref_double_ref_double_double\\ctx_y_t_tout_to_int\\lsoda",
         "binding_source": {
           "path": "docs/core_catalog/bindings/math.lm2",
-          "line": 37582,
-          "sha256": "bbb3b861463f5d36fa21fb60576219dc8957afd7792f4603c4385ba0019716de"
+          "line": 37232,
+          "sha256": "c887739f8f438844a18acef647e910de74502a427e0392c9c0994d4f010cf8fd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -18453,8 +18453,8 @@
         "binding_path": "document\\hdf5\\hdf5\\hid_t_arguments\\space_id_to_hssize_t\\H5Sget_simple_extent_npoints",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 42759,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 42796,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -18566,15 +18566,15 @@
         "binding_path": "document\\xml\\libxml2\\ref_const_xmlChar\\str_to_int\\xmlStrlen",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 117890,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 117800,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "str",
-              "type": "@const_xmlChar"
+              "type": "const: @xmlChar"
             }
           ],
           "required": [],
@@ -18583,7 +18583,7 @@
         "arguments": [
           {
             "name": "str",
-            "lmx_type": "@const_xmlChar",
+            "lmx_type": "const: @xmlChar",
             "c_name": "str",
             "c_type": "const xmlChar *"
           }
@@ -18696,8 +18696,8 @@
         "binding_path": "document\\netcdf\\netcdf\\mixed_int_const_char_ptr_ref_int\\ncid_name_varidp\\nc_inq_varid",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 71584,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 71596,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -18708,7 +18708,7 @@
             },
             {
               "name": "name",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             },
             {
               "name": "varidp",
@@ -18727,7 +18727,7 @@
           },
           {
             "name": "name",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "name",
             "c_type": "const char *"
           },
@@ -18851,8 +18851,8 @@
         "binding_path": "document\\netcdf\\pnetcdf\\mixed_int_const_char_ptr_ref_int\\ncid_name_varidp\\ncmpi_inq_varid",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 80131,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 80121,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -18863,7 +18863,7 @@
             },
             {
               "name": "name",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             },
             {
               "name": "varidp",
@@ -18882,7 +18882,7 @@
           },
           {
             "name": "name",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "name",
             "c_type": "const char *"
           },
@@ -18998,8 +18998,8 @@
         "binding_path": "db\\sql\\vector\\sqlite_vec\\mixed_ref_sqlite3_ref_ref_char_ref_const_sqlite3_api_routines\\db_pzErrMsg_pApi_to_int\\sqlite3_vec_init",
         "binding_source": {
           "path": "docs/core_catalog/bindings/db.lm2",
-          "line": 31556,
-          "sha256": "74bde4079b4622285f7620790955cdf3126101863455acd7541052ca3fd3b817"
+          "line": 31300,
+          "sha256": "0a311f3bbac95cb58f93608b6423caaad5d936a8dc308c261dfc7cdb9fccf780"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -19014,7 +19014,7 @@
             },
             {
               "name": "pApi",
-              "type": "@const_sqlite3_api_routines"
+              "type": "const: @sqlite3_api_routines"
             }
           ],
           "required": [],
@@ -19035,7 +19035,7 @@
           },
           {
             "name": "pApi",
-            "lmx_type": "@const_sqlite3_api_routines",
+            "lmx_type": "const: @sqlite3_api_routines",
             "c_name": "pApi",
             "c_type": "const sqlite3_api_routines *"
           }
@@ -19161,8 +19161,8 @@
         "binding_path": "fs\\fatfs\\mixed_ref_FIL_ref__UINT_ref_UINT\\fp_buff_btr_br_to_FRESULT\\f_read",
         "binding_source": {
           "path": "docs/core_catalog/bindings/fs.lm2",
-          "line": 1714,
-          "sha256": "746ca74c2fdff87aefefcdbb45655e6b95f93d00ad52618acd37404a1d86dfc2"
+          "line": 1675,
+          "sha256": "1320cfe4190f4f560d361f28b14aeb517991fcc7e5a0aa152b963862b5725ee9"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -19346,8 +19346,8 @@
         "binding_path": "db\\flash\\flashdb\\mixed_uint32_t_const_void_ptr_size_t\\crc_buf_size\\fdb_calc_crc32",
         "binding_source": {
           "path": "docs/core_catalog/bindings/db.lm2",
-          "line": 16502,
-          "sha256": "74bde4079b4622285f7620790955cdf3126101863455acd7541052ca3fd3b817"
+          "line": 16188,
+          "sha256": "0a311f3bbac95cb58f93608b6423caaad5d936a8dc308c261dfc7cdb9fccf780"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -19358,7 +19358,7 @@
             },
             {
               "name": "buf",
-              "type": "const_void_ptr"
+              "type": "const: @"
             },
             {
               "name": "size",
@@ -19377,7 +19377,7 @@
           },
           {
             "name": "buf",
-            "lmx_type": "const_void_ptr",
+            "lmx_type": "const: @",
             "c_name": "buf",
             "c_type": "const void *"
           },
@@ -19489,8 +19489,8 @@
         "binding_path": "archive\\heatshrink\\ref_heatshrink_decoder\\hsd_to_HSD_finish_res\\heatshrink_decoder_finish",
         "binding_source": {
           "path": "docs/core_catalog/bindings/archive.lm2",
-          "line": 189,
-          "sha256": "a42ab5782fc2e14a0cb17ea9a052ad65d934968b9deb45a359cc02bcd6e90579"
+          "line": 194,
+          "sha256": "6c460ff8727e50c650e3a53e39bc090091b8a45b6aa3432dd957546819a0c474"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -19631,8 +19631,8 @@
         "binding_path": "fs\\littlefs\\mixed_uint32_t_const_void_ptr_size_t\\crc_buffer_size\\lfs_crc",
         "binding_source": {
           "path": "docs/core_catalog/bindings/fs.lm2",
-          "line": 3052,
-          "sha256": "746ca74c2fdff87aefefcdbb45655e6b95f93d00ad52618acd37404a1d86dfc2"
+          "line": 2987,
+          "sha256": "1320cfe4190f4f560d361f28b14aeb517991fcc7e5a0aa152b963862b5725ee9"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -19643,7 +19643,7 @@
             },
             {
               "name": "buffer",
-              "type": "const_void_ptr"
+              "type": "const: @"
             },
             {
               "name": "size",
@@ -19662,7 +19662,7 @@
           },
           {
             "name": "buffer",
-            "lmx_type": "const_void_ptr",
+            "lmx_type": "const: @",
             "c_name": "buffer",
             "c_type": "const void *"
           },
@@ -19785,8 +19785,8 @@
         "binding_path": "document\\binary\\qcbor\\mixed_ref_QCBORDecodeContext_ref_const_QCBORItem_uint32_t\\pCtx_pItem_uIndex_to_uint64_t\\QCBORDecode_GetNthTag",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 10333,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 10547,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -19797,7 +19797,7 @@
             },
             {
               "name": "pItem",
-              "type": "@const_QCBORItem"
+              "type": "const: @QCBORItem"
             },
             {
               "name": "uIndex",
@@ -19816,7 +19816,7 @@
           },
           {
             "name": "pItem",
-            "lmx_type": "@const_QCBORItem",
+            "lmx_type": "const: @QCBORItem",
             "c_name": "pItem",
             "c_type": "const QCBORItem *"
           },
@@ -19947,8 +19947,8 @@
         "binding_path": "fs\\spiffs\\mixed_ref_spiffs_spiffs_file_ref__s32_t\\fs_fh_buf_len_to_s32_t\\SPIFFS_read",
         "binding_source": {
           "path": "docs/core_catalog/bindings/fs.lm2",
-          "line": 4109,
-          "sha256": "746ca74c2fdff87aefefcdbb45655e6b95f93d00ad52618acd37404a1d86dfc2"
+          "line": 4064,
+          "sha256": "1320cfe4190f4f560d361f28b14aeb517991fcc7e5a0aa152b963862b5725ee9"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -20109,19 +20109,19 @@
         "binding_path": "document\\binary\\tinycbor\\mixed_ref_const_CborEncoder_const_uint8_t_ptr\\encoder_buffer_to_size_t\\cbor_encoder_get_buffer_size",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 15623,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 15815,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "encoder",
-              "type": "@const_CborEncoder"
+              "type": "const: @CborEncoder"
             },
             {
               "name": "buffer",
-              "type": "const_uint8_t_ptr"
+              "type": "const: @uint8_t"
             }
           ],
           "required": [],
@@ -20130,13 +20130,13 @@
         "arguments": [
           {
             "name": "encoder",
-            "lmx_type": "@const_CborEncoder",
+            "lmx_type": "const: @CborEncoder",
             "c_name": "encoder",
             "c_type": "const CborEncoder *"
           },
           {
             "name": "buffer",
-            "lmx_type": "const_uint8_t_ptr",
+            "lmx_type": "const: @uint8_t",
             "c_name": "buffer",
             "c_type": "const uint8_t *"
           }
@@ -20263,15 +20263,15 @@
         "binding_path": "document\\json\\cjson\\ref_const_cJSON\\array_to_int\\GetArraySize",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 64541,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 64603,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "array",
-              "type": "@const_cJSON"
+              "type": "const: @cJSON"
             }
           ],
           "required": [],
@@ -20280,7 +20280,7 @@
         "arguments": [
           {
             "name": "array",
-            "lmx_type": "@const_cJSON",
+            "lmx_type": "const: @cJSON",
             "c_name": "array",
             "c_type": "const cJSON *"
           }
@@ -20385,8 +20385,8 @@
         "binding_path": "net\\dyad\\ref_dyad_Stream\\stream_to_int\\dyad_getBytesSent",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 8140,
-          "sha256": "f7b10fc9fc6406c7d98c0f9417fbc4b72be0c05f75660babf0d2c9a5d1d2851d"
+          "line": 8162,
+          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -20499,8 +20499,8 @@
         "binding_path": "net\\enet\\ref_ENetList\\arg1_to_size_t\\enet_list_size",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 9290,
-          "sha256": "f7b10fc9fc6406c7d98c0f9417fbc4b72be0c05f75660babf0d2c9a5d1d2851d"
+          "line": 9302,
+          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -20636,8 +20636,8 @@
         "binding_path": "document\\json\\jsmn\\mixed_ref_jsmn_parser_const_char_ptr_const_size_t_ref_jsmntok_t_const_uint\\parser_js_len_tokens_num_tokens_to_int\\jsmn_parse",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 66003,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 66055,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -20648,11 +20648,11 @@
             },
             {
               "name": "js",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             },
             {
               "name": "len",
-              "type": "const_size_t"
+              "type": "const: size_t"
             },
             {
               "name": "tokens",
@@ -20660,7 +20660,7 @@
             },
             {
               "name": "num_tokens",
-              "type": "const_uint"
+              "type": "const: uint"
             }
           ],
           "required": [],
@@ -20675,13 +20675,13 @@
           },
           {
             "name": "js",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "js",
             "c_type": "const char *"
           },
           {
             "name": "len",
-            "lmx_type": "const_size_t",
+            "lmx_type": "const: size_t",
             "c_name": "len",
             "c_type": "const size_t"
           },
@@ -20693,7 +20693,7 @@
           },
           {
             "name": "num_tokens",
-            "lmx_type": "const_uint",
+            "lmx_type": "const: uint",
             "c_name": "num_tokens",
             "c_type": "const unsigned int"
           }
@@ -20845,8 +20845,8 @@
         "binding_path": "net\\ssh\\libssh2\\ref_LIBSSH2_SESSION\\session_to_int\\session_get_blocking",
         "binding_source": {
           "path": "docs/core_catalog/bindings/net.lm2",
-          "line": 31705,
-          "sha256": "f7b10fc9fc6406c7d98c0f9417fbc4b72be0c05f75660babf0d2c9a5d1d2851d"
+          "line": 31483,
+          "sha256": "f151cb2b21f8a077bb56f3a4fb383c2eff8656dc56fa9751215764773d92ca7e"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -20969,8 +20969,8 @@
         "binding_path": "ui\\terminal\\libvterm\\mixed_ref_VTerm_const_char_ptr_size_t\\vt_bytes_len_to_size_t\\vterm_input_write",
         "binding_source": {
           "path": "docs/core_catalog/bindings/ui.lm2",
-          "line": 13071,
-          "sha256": "d202ed63b7a99666655efffd905a968a90e0ca4d28cab3e7d1e340f98c1c077d"
+          "line": 12869,
+          "sha256": "b4dfc8519c1fdc4316603a97026f696f4632cb8875e6f26d244e9110124c06d6"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -20981,7 +20981,7 @@
             },
             {
               "name": "bytes",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             },
             {
               "name": "len",
@@ -21000,7 +21000,7 @@
           },
           {
             "name": "bytes",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "bytes",
             "c_type": "const char *"
           },
@@ -21140,8 +21140,8 @@
         "binding_path": "archive\\lz4\\int\\inputSize\\compressBound",
         "binding_source": {
           "path": "docs/core_catalog/bindings/archive.lm2",
-          "line": 1344,
-          "sha256": "a42ab5782fc2e14a0cb17ea9a052ad65d934968b9deb45a359cc02bcd6e90579"
+          "line": 1244,
+          "sha256": "6c460ff8727e50c650e3a53e39bc090091b8a45b6aa3432dd957546819a0c474"
         },
         "adapter_mode": "direct_scalar",
         "actual_data_header": {
@@ -21269,8 +21269,8 @@
         "binding_path": "archive\\microtar\\mixed_ref_mtar_t_ref_mtar_header_t\\tar_h_to_int\\mtar_read_header",
         "binding_source": {
           "path": "docs/core_catalog/bindings/archive.lm2",
-          "line": 8287,
-          "sha256": "a42ab5782fc2e14a0cb17ea9a052ad65d934968b9deb45a359cc02bcd6e90579"
+          "line": 8227,
+          "sha256": "6c460ff8727e50c650e3a53e39bc090091b8a45b6aa3432dd957546819a0c474"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -21402,8 +21402,8 @@
         "binding_path": "archive\\miniz\\mixed_mz_ulong_const_uchar_ptr_size_t\\crc_ptr_buf_len\\mz_crc32",
         "binding_source": {
           "path": "docs/core_catalog/bindings/archive.lm2",
-          "line": 8862,
-          "sha256": "a42ab5782fc2e14a0cb17ea9a052ad65d934968b9deb45a359cc02bcd6e90579"
+          "line": 8800,
+          "sha256": "6c460ff8727e50c650e3a53e39bc090091b8a45b6aa3432dd957546819a0c474"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -21414,7 +21414,7 @@
             },
             {
               "name": "ptr",
-              "type": "const_uchar_ptr"
+              "type": "const: @uchar"
             },
             {
               "name": "buf_len",
@@ -21433,7 +21433,7 @@
           },
           {
             "name": "ptr",
-            "lmx_type": "const_uchar_ptr",
+            "lmx_type": "const: @uchar",
             "c_name": "ptr",
             "c_type": "const unsigned char *"
           },
@@ -21538,19 +21538,19 @@
         "binding_path": "crypto\\monocypher\\const_uint8_t_array_16_parameter\\ab_to_int\\crypto_verify16",
         "binding_source": {
           "path": "docs/core_catalog/bindings/crypto.lm2",
-          "line": 27034,
-          "sha256": "44c766f64b4198dab336a25e6a9c849e8db8592e1006cb986fb468c371f29745"
+          "line": 25784,
+          "sha256": "a67945684b13262b429228615d7abc63cbb9e716fd173f2d7a3cfab2dbf74332"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "a",
-              "type": "const_uint8_t_array_16_parameter"
+              "type": "const: @[]uint8_t"
             },
             {
               "name": "b",
-              "type": "const_uint8_t_array_16_parameter"
+              "type": "const: @[]uint8_t"
             }
           ],
           "required": [],
@@ -21559,13 +21559,13 @@
         "arguments": [
           {
             "name": "a",
-            "lmx_type": "const_uint8_t_array_16_parameter",
+            "lmx_type": "const: @[]uint8_t",
             "c_name": "a",
             "c_type": "const uint8_t [ 16 ]"
           },
           {
             "name": "b",
-            "lmx_type": "const_uint8_t_array_16_parameter",
+            "lmx_type": "const: @[]uint8_t",
             "c_name": "b",
             "c_type": "const uint8_t [ 16 ]"
           }
@@ -21661,8 +21661,8 @@
         "binding_path": "os\\thread\\tinycthread\\thrd_t_arguments\\thr0_thr1_to_int\\thrd_equal",
         "binding_source": {
           "path": "docs/core_catalog/bindings/os.lm2",
-          "line": 13311,
-          "sha256": "7379e9677347c00bb981bc7bb7a7c4ffb28054e19a571612bb611941107d6fb0"
+          "line": 13259,
+          "sha256": "b47fb95b2443590a958475a04e3f17e1b2cd4748589a04e14d2e9a4c1ab347bd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -21783,8 +21783,8 @@
         "binding_path": "os\\path\\tinydir\\mixed_ref_tinydir_dir_const_char_ptr\\dir_path_to_int\\tinydir_open",
         "binding_source": {
           "path": "docs/core_catalog/bindings/os.lm2",
-          "line": 6546,
-          "sha256": "7379e9677347c00bb981bc7bb7a7c4ffb28054e19a571612bb611941107d6fb0"
+          "line": 6504,
+          "sha256": "b47fb95b2443590a958475a04e3f17e1b2cd4748589a04e14d2e9a4c1ab347bd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -21795,7 +21795,7 @@
             },
             {
               "name": "path",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             }
           ],
           "required": [],
@@ -21810,7 +21810,7 @@
           },
           {
             "name": "path",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "path",
             "c_type": "const char *"
           }
@@ -21902,8 +21902,8 @@
         "binding_path": "tensor\\mint\\ref_mt_tensor\\t_to_int\\mt_tensor_count_element",
         "binding_source": {
           "path": "docs/core_catalog/bindings/tensor.lm2",
-          "line": 805,
-          "sha256": "6b84dda67e7c502cadf4c5efe7e9f433b4cd6926b3908ebaa757dd34ee465828"
+          "line": 809,
+          "sha256": "a7924e2b6f04eab1a4d4607107c97cee35e4702ff23585a1617e6408b9e83b28"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -22027,8 +22027,8 @@
         "binding_path": "tensor\\utensil\\ref_ut_tensor\\pred_target_grad_in_to_float\\ut_mse",
         "binding_source": {
           "path": "docs/core_catalog/bindings/tensor.lm2",
-          "line": 2614,
-          "sha256": "6b84dda67e7c502cadf4c5efe7e9f433b4cd6926b3908ebaa757dd34ee465828"
+          "line": 2652,
+          "sha256": "a7924e2b6f04eab1a4d4607107c97cee35e4702ff23585a1617e6408b9e83b28"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -22178,15 +22178,15 @@
         "binding_path": "document\\config\\inih\\mixed_const_char_ptr_ini_handler_ref_\\string_handler_user_to_int\\ini_parse_string",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 22744,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 22895,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "string",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             },
             {
               "name": "handler",
@@ -22203,7 +22203,7 @@
         "arguments": [
           {
             "name": "string",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "string",
             "c_type": "const char *"
           },
@@ -22315,15 +22315,15 @@
         "binding_path": "ui\\terminal\\isocline\\mixed_const_char_ptr_long\\s_len_to_native_bool\\ic_char_is_digit",
         "binding_source": {
           "path": "docs/core_catalog/bindings/ui.lm2",
-          "line": 11604,
-          "sha256": "d202ed63b7a99666655efffd905a968a90e0ca4d28cab3e7d1e340f98c1c077d"
+          "line": 11438,
+          "sha256": "b4dfc8519c1fdc4316603a97026f696f4632cb8875e6f26d244e9110124c06d6"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "s",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             },
             {
               "name": "len",
@@ -22336,7 +22336,7 @@
         "arguments": [
           {
             "name": "s",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "s",
             "c_type": "const char *"
           },
@@ -22452,23 +22452,23 @@
         "binding_path": "geo\\collision\\libccd\\mixed_const_void_ptr_const_void_ptr_ref_const_ccd_t\\obj1_obj2_ccd_to_int\\ccdGJKIntersect",
         "binding_source": {
           "path": "docs/core_catalog/bindings/geo.lm2",
-          "line": 1414,
-          "sha256": "b4b8da8f64ab10d8cfba68b383d5b9142f0e8565c0a43c73feb1f9ab9dd80daa"
+          "line": 1443,
+          "sha256": "1c46f739bc7c22c969806be41642421328edfca609f4387e2cbe7988b312d30d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "obj1",
-              "type": "const_void_ptr"
+              "type": "const: @"
             },
             {
               "name": "obj2",
-              "type": "const_void_ptr"
+              "type": "const: @"
             },
             {
               "name": "ccd",
-              "type": "@const_ccd_t"
+              "type": "const: @ccd_t"
             }
           ],
           "required": [],
@@ -22477,19 +22477,19 @@
         "arguments": [
           {
             "name": "obj1",
-            "lmx_type": "const_void_ptr",
+            "lmx_type": "const: @",
             "c_name": "obj1",
             "c_type": "const void *"
           },
           {
             "name": "obj2",
-            "lmx_type": "const_void_ptr",
+            "lmx_type": "const: @",
             "c_name": "obj2",
             "c_type": "const void *"
           },
           {
             "name": "ccd",
-            "lmx_type": "@const_ccd_t",
+            "lmx_type": "const: @ccd_t",
             "c_name": "ccd",
             "c_type": "const ccd_t *"
           }
@@ -22617,15 +22617,15 @@
         "binding_path": "text\\search\\libdivsufsort\\mixed_ref_const_sauchar_t_saidx_t_ref_const_sauchar_t_saidx_t_ref_co_d69bb185cc82\\T_Tsize_P_Psize_SA_SAsize_left_to_saidx_t\\sa_search",
         "binding_source": {
           "path": "docs/core_catalog/bindings/text.lm2",
-          "line": 9377,
-          "sha256": "2ae449731414f12f356a4f9ed7997a7ccc0851ecee1793334c7235e43a0b4cf4"
+          "line": 9303,
+          "sha256": "d2c948d9d64e96cc2009df0ea63047cb96fc4df7fff9c5fbb04a7610558bdb7c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "T",
-              "type": "@const_sauchar_t"
+              "type": "const: @sauchar_t"
             },
             {
               "name": "Tsize",
@@ -22633,7 +22633,7 @@
             },
             {
               "name": "P",
-              "type": "@const_sauchar_t"
+              "type": "const: @sauchar_t"
             },
             {
               "name": "Psize",
@@ -22641,7 +22641,7 @@
             },
             {
               "name": "SA",
-              "type": "@const_saidx_t"
+              "type": "const: @saidx_t"
             },
             {
               "name": "SAsize",
@@ -22658,7 +22658,7 @@
         "arguments": [
           {
             "name": "T",
-            "lmx_type": "@const_sauchar_t",
+            "lmx_type": "const: @sauchar_t",
             "c_name": "T",
             "c_type": "const sauchar_t *"
           },
@@ -22670,7 +22670,7 @@
           },
           {
             "name": "P",
-            "lmx_type": "@const_sauchar_t",
+            "lmx_type": "const: @sauchar_t",
             "c_name": "P",
             "c_type": "const sauchar_t *"
           },
@@ -22682,7 +22682,7 @@
           },
           {
             "name": "SA",
-            "lmx_type": "@const_saidx_t",
+            "lmx_type": "const: @saidx_t",
             "c_name": "SA",
             "c_type": "const saidx_t *"
           },
@@ -22803,8 +22803,8 @@
         "binding_path": "geo\\tessellation\\libtess2\\ref_TESStesselator\\tess_to_int\\tessGetElementCount",
         "binding_source": {
           "path": "docs/core_catalog/bindings/geo.lm2",
-          "line": 5618,
-          "sha256": "b4b8da8f64ab10d8cfba68b383d5b9142f0e8565c0a43c73feb1f9ab9dd80daa"
+          "line": 5572,
+          "sha256": "1c46f739bc7c22c969806be41642421328edfca609f4387e2cbe7988b312d30d"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -22930,8 +22930,8 @@
         "binding_path": "text\\unicode\\libunibreak\\mixed_utf32_t_utf32_t_const_char_ptr\\char1_char2_lang_to_int\\is_line_breakable",
         "binding_source": {
           "path": "docs/core_catalog/bindings/text.lm2",
-          "line": 11236,
-          "sha256": "2ae449731414f12f356a4f9ed7997a7ccc0851ecee1793334c7235e43a0b4cf4"
+          "line": 11118,
+          "sha256": "d2c948d9d64e96cc2009df0ea63047cb96fc4df7fff9c5fbb04a7610558bdb7c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -22946,7 +22946,7 @@
             },
             {
               "name": "lang",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             }
           ],
           "required": [],
@@ -22967,7 +22967,7 @@
           },
           {
             "name": "lang",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "lang",
             "c_type": "const char *"
           }
@@ -23077,15 +23077,15 @@
         "binding_path": "hash\\xxhash_modern\\mixed_const_void_ptr_size_t_XXH32_hash_t\\input_length_seed_to_XXH_PUREF_XXH32_hash_t\\XXH32",
         "binding_source": {
           "path": "docs/core_catalog/bindings/hash.lm2",
-          "line": 1569,
-          "sha256": "e5568dc79bd5b46e1153d3d2d43142f8c5b5bf4be8358d1b969f128f8290e590"
+          "line": 1460,
+          "sha256": "186a2a16b7c46dc4d1899cb94716b41b280800a547fe3117645774884c657c2c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "input",
-              "type": "const_void_ptr"
+              "type": "const: @"
             },
             {
               "name": "length",
@@ -23102,7 +23102,7 @@
         "arguments": [
           {
             "name": "input",
-            "lmx_type": "const_void_ptr",
+            "lmx_type": "const: @",
             "c_name": "input",
             "c_type": "const void *"
           },
@@ -23237,7 +23237,7 @@
           "path": "docs/core_catalog/ADAPTER_DRAFTS_2026-11-29.ru.md",
           "line": 1,
           "note": "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above.",
-          "sha256": "66ff7e992e51d56fe69c30af36541dfc5d021fcfdf95a25465c59ea84528bfb6"
+          "sha256": "fa7a32ece48b06e7d67931572cb30c3dfcf3e4da20f064fa19d0eace3287eba7"
         }
       ],
       "selected_candidate": {
@@ -23247,15 +23247,15 @@
         "binding_path": "os\\path\\cwalk\\mixed_const_char_ptr_ref_char_size_t\\path_buffer_buffer_size_to_size_t\\cwk_path_normalize",
         "binding_source": {
           "path": "docs/core_catalog/bindings/os.lm2",
-          "line": 6262,
-          "sha256": "7379e9677347c00bb981bc7bb7a7c4ffb28054e19a571612bb611941107d6fb0"
+          "line": 6226,
+          "sha256": "b47fb95b2443590a958475a04e3f17e1b2cd4748589a04e14d2e9a4c1ab347bd"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "path",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             },
             {
               "name": "buffer",
@@ -23272,7 +23272,7 @@
         "arguments": [
           {
             "name": "path",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "path",
             "c_type": "const char *"
           },
@@ -23405,8 +23405,8 @@
         "binding_path": "text\\utf8\\utf8_int32_t_arguments\\chr_to_size_t\\utf8codepointsize",
         "binding_source": {
           "path": "docs/core_catalog/bindings/text.lm2",
-          "line": 12186,
-          "sha256": "2ae449731414f12f356a4f9ed7997a7ccc0851ecee1793334c7235e43a0b4cf4"
+          "line": 12076,
+          "sha256": "d2c948d9d64e96cc2009df0ea63047cb96fc4df7fff9c5fbb04a7610558bdb7c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -23527,8 +23527,8 @@
         "binding_path": "document\\markup\\expat\\XML_Parser_arguments\\parser_to_uint64_t\\XML_GetCurrentLineNumber64",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 67019,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 67104,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
@@ -23651,19 +23651,19 @@
         "binding_path": "archive\\minizip\\mixed_const_char_ptr_const_char_ptr_int\\fileName1_fileName2_iCaseSensitivity_to_int\\unzStringFileNameCompare",
         "binding_source": {
           "path": "docs/core_catalog/bindings/archive.lm2",
-          "line": 10806,
-          "sha256": "a42ab5782fc2e14a0cb17ea9a052ad65d934968b9deb45a359cc02bcd6e90579"
+          "line": 10770,
+          "sha256": "6c460ff8727e50c650e3a53e39bc090091b8a45b6aa3432dd957546819a0c474"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {
           "formals": [
             {
               "name": "fileName1",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             },
             {
               "name": "fileName2",
-              "type": "const_char_ptr"
+              "type": "const: @char"
             },
             {
               "name": "iCaseSensitivity",
@@ -23676,13 +23676,13 @@
         "arguments": [
           {
             "name": "fileName1",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "fileName1",
             "c_type": "const char *"
           },
           {
             "name": "fileName2",
-            "lmx_type": "const_char_ptr",
+            "lmx_type": "const: @char",
             "c_name": "fileName2",
             "c_type": "const char *"
           },
@@ -23794,8 +23794,8 @@
         "binding_path": "document\\sheet\\xlsxio\\xlsxioreadersheet_arguments\\sheethandle_to_DLL_EXPORT_XLSXIO_size_t\\xlsxioread_sheet_last_column_index",
         "binding_source": {
           "path": "docs/core_catalog/bindings/document.lm2",
-          "line": 106210,
-          "sha256": "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
+          "line": 106166,
+          "sha256": "1565904d07295b0b50470fc6d9a72334e97d6ba763b9e22e92cec046ae871d9c"
         },
         "adapter_mode": "direct_native",
         "actual_data_header": {

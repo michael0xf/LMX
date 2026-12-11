@@ -43,7 +43,7 @@ C99Help_geospatial_rtree:
     ---
     Examples:
         usage:
-            @geo\rtree\const_struct_rtree: tr
+            const: @geo\rtree\struct_rtree: tr
             return: size_t
             run:
                 return: geo\rtree_count(tr)
@@ -56,10 +56,10 @@ C99Help_geospatial_rtree:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Count two successfully inserted disjoint rectangles."
         behavior:
-            @geo\rtree\const_struct_rtree: tr
+            const: @geo\rtree\struct_rtree: tr
             return: int
             check:
-                @geo\rtree\const_struct_rtree: input00_00 tr
+                const: @geo\rtree\struct_rtree: input00_00 tr
                 size_t: actual00 C99Help_geospatial_rtree\Examples\usage\run(input00_00)
                 if: actual00 != (2)
                     return: 0

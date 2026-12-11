@@ -12,10 +12,10 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L14016) | Память, строки, контейнеры, файлы и системные службы. |
-| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L13731) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L13964) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L14038) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L13964) | Память, строки, контейнеры, файлы и системные службы. |
+| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L13679) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L13912) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L13986) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Содержание
 
@@ -38,13 +38,13 @@
 
 Методы чтения часов вызываются без аргументов. SDL_GetTicks/SDL_GetTicksNS возвращают миллисекунды/наносекунды с инициализации SDL. Разность SDL_GetPerformanceCounter делят на SDL_GetPerformanceFrequency, чтобы получить секунды. apr_time_now возвращает микросекунды от начала эпохи Unix; gb_time_now — показание высокоточных часов в секундах, пригодное для вычисления интервала по разности.
 
-- [`os\time\AddTimer`](../../docs/core_catalog/bindings/os.lm2#L14273)
+- [`os\time\AddTimer`](../../docs/core_catalog/bindings/os.lm2#L14211)
 
   Вызовите callback в будущем.
 
   **Результат:** таймер ID или 0 при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_AddTimer`](../../docs/core_catalog/bindings/os.lm2#L14273):**
+  **Форма вызова [`SDL_AddTimer`](../../docs/core_catalog/bindings/os.lm2#L14211):**
 
   ```lm2
   os\time\sdl\AddTimer(input_interval input_callback input_userdata)
@@ -72,19 +72,19 @@
 
   **Реализация C — варианты исходников:** [SDL_timer.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=ru#line-361) · [SDL_timer.c:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=ru#line-495)
 
-  Источник: [SDL_timer.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L334) · [SDL_timer.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L368)
+  Источник: [SDL_timer.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=ru#line-334) · [Адаптер LMX: os.lm2:14200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14200) · [SDL_timer.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=ru#line-368) · [Адаптер LMX: os.lm2:14200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14200)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d3bf12b1989356ab).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_AddTimer](https://wiki.libsdl.org/SDL3/SDL_AddTimer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\time\AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L14289)
+- [`os\time\AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L14227)
 
   Вызовите callback в будущем.
 
   **Результат:** таймер ID или 0 при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L14289):**
+  **Форма вызова [`SDL_AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L14227):**
 
   ```lm2
   os\time\sdl\AddTimerNS(input_interval input_callback input_userdata)
@@ -112,17 +112,17 @@
 
   **Реализация C — варианты исходников:** [SDL_timer.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=ru#line-366) · [SDL_timer.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=ru#line-500)
 
-  Источник: [SDL_timer.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L396) · [SDL_timer.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L430)
+  Источник: [SDL_timer.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=ru#line-396) · [Адаптер LMX: os.lm2:14216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14216) · [SDL_timer.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=ru#line-430) · [Адаптер LMX: os.lm2:14216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14216)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6f4d504457f74755).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_AddTimerNS](https://wiki.libsdl.org/SDL3/SDL_AddTimerNS) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\time\Delay`](../../docs/core_catalog/bindings/os.lm2#L14151)
+- [`os\time\Delay`](../../docs/core_catalog/bindings/os.lm2#L14099)
 
   Подождите указанное количество миллисекунд, прежде чем вернуться.
 
-  **Форма вызова [`SDL_Delay`](../../docs/core_catalog/bindings/os.lm2#L14151):**
+  **Форма вызова [`SDL_Delay`](../../docs/core_catalog/bindings/os.lm2#L14099):**
 
   ```lm2
   os\time\sdl\Delay(input_ms)
@@ -144,17 +144,17 @@
 
   **Реализация C:** [SDL_timer.c:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=ru#line-676)
 
-  Источник: [SDL_timer.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L247) · [SDL_timer.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L263)
+  Источник: [SDL_timer.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=ru#line-247) · [Адаптер LMX: os.lm2:14094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14094) · [SDL_timer.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=ru#line-263) · [Адаптер LMX: os.lm2:14094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14094)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c2b23fe8bba21011).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_Delay](https://wiki.libsdl.org/SDL3/SDL_Delay) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\time\DelayNS`](../../docs/core_catalog/bindings/os.lm2#L14171)
+- [`os\time\DelayNS`](../../docs/core_catalog/bindings/os.lm2#L14119)
 
   Подождите указанное количество наносекунд, прежде чем вернуться.
 
-  **Форма вызова [`SDL_DelayNS`](../../docs/core_catalog/bindings/os.lm2#L14171):**
+  **Форма вызова [`SDL_DelayNS`](../../docs/core_catalog/bindings/os.lm2#L14119):**
 
   ```lm2
   os\time\sdl\DelayNS(input_ns)
@@ -176,17 +176,17 @@
 
   **Реализация C:** [SDL_timer.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=ru#line-681)
 
-  Источник: [SDL_timer.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L265) · [SDL_timer.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L281)
+  Источник: [SDL_timer.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=ru#line-265) · [Адаптер LMX: os.lm2:14114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14114) · [SDL_timer.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=ru#line-281) · [Адаптер LMX: os.lm2:14114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1c6747d77230be93).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_DelayNS](https://wiki.libsdl.org/SDL3/SDL_DelayNS) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\time\DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L14177)
+- [`os\time\DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L14125)
 
   Подождите указанное количество наносекунд, прежде чем вернуться.
 
-  **Форма вызова [`SDL_DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L14177):**
+  **Форма вызова [`SDL_DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L14125):**
 
   ```lm2
   os\time\sdl\DelayPrecise(input_ns)
@@ -208,19 +208,19 @@
 
   **Реализация C:** [SDL_timer.c:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=ru#line-686)
 
-  Источник: [SDL_timer.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L283) · [SDL_timer.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L299)
+  Источник: [SDL_timer.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=ru#line-283) · [Адаптер LMX: os.lm2:14114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14114) · [SDL_timer.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=ru#line-299) · [Адаптер LMX: os.lm2:14114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_973e356b3d09498b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_DelayPrecise](https://wiki.libsdl.org/SDL3/SDL_DelayPrecise) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\time\GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L14328)
+- [`os\time\GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L14266)
 
   Получите текущее значение счетчика высокого разрешения.
 
   **Результат:** текущее значение счетчика.
 
-  **Форма вызова [`SDL_GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L14328):**
+  **Форма вызова [`SDL_GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L14266):**
 
   ```lm2
   os\time\sdl\GetPerformanceCounter()
@@ -268,19 +268,19 @@
 
   </details>
 
-  Источник: [SDL_timer.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L215) · [SDL_timer.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L232)
+  Источник: [SDL_timer.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=ru#line-215) · [Адаптер LMX: os.lm2:14259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14259) · [SDL_timer.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=ru#line-232) · [Адаптер LMX: os.lm2:14259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14259)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6bb413ce873e9c02).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetPerformanceCounter](https://wiki.libsdl.org/SDL3/SDL_GetPerformanceCounter) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\time\GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L14335)
+- [`os\time\GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L14273)
 
   Получите счетчик в секунду счетчика высокого разрешения.
 
   **Результат:** счетчик в секунду зависит от платформы.
 
-  **Форма вызова [`SDL_GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L14335):**
+  **Форма вызова [`SDL_GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L14273):**
 
   ```lm2
   os\time\sdl\GetPerformanceFrequency()
@@ -310,19 +310,19 @@
 
   </details>
 
-  Источник: [SDL_timer.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L234) · [SDL_timer.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L245)
+  Источник: [SDL_timer.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=ru#line-234) · [Адаптер LMX: os.lm2:14259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14259) · [SDL_timer.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=ru#line-245) · [Адаптер LMX: os.lm2:14259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14259)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2819ceea3baf7ee2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetPerformanceFrequency](https://wiki.libsdl.org/SDL3/SDL_GetPerformanceFrequency) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\time\GetTicks`](../../docs/core_catalog/bindings/os.lm2#L14343)
+- [`os\time\GetTicks`](../../docs/core_catalog/bindings/os.lm2#L14281)
 
   Получите количество миллисекунд, прошедших с момента инициализации библиотеки SDL.
 
   **Результат:** unsigned integer 64, представляющее количество миллисекунд, прошедших с момента инициализации библиотеки SDL (обычно посредством вызова SDL_Init).
 
-  **Форма вызова [`SDL_GetTicks`](../../docs/core_catalog/bindings/os.lm2#L14343):**
+  **Форма вызова [`SDL_GetTicks`](../../docs/core_catalog/bindings/os.lm2#L14281):**
 
   ```lm2
   os\time\sdl\GetTicks()
@@ -341,19 +341,19 @@
 
   **Реализация C:** [SDL_timer.c:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=ru#line-658)
 
-  Источник: [SDL_timer.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L187) · [SDL_timer.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L201)
+  Источник: [SDL_timer.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=ru#line-187) · [Адаптер LMX: os.lm2:14259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14259) · [SDL_timer.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=ru#line-201) · [Адаптер LMX: os.lm2:14259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14259)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0b2f3e40e04eb624).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetTicks](https://wiki.libsdl.org/SDL3/SDL_GetTicks) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\time\GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L14350)
+- [`os\time\GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L14288)
 
   Получите количество наносекунд с момента инициализации библиотеки SDL.
 
   **Результат:** unsigned битовое значение 64, представляющее количество наносекунд с момента инициализации библиотеки SDL.
 
-  **Форма вызова [`SDL_GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L14350):**
+  **Форма вызова [`SDL_GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L14288):**
 
   ```lm2
   os\time\sdl\GetTicksNS()
@@ -370,19 +370,19 @@
 
   **Реализация C:** [SDL_timer.c:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=ru#line-640)
 
-  Источник: [SDL_timer.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L203) · [SDL_timer.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L213)
+  Источник: [SDL_timer.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=ru#line-203) · [Адаптер LMX: os.lm2:14259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14259) · [SDL_timer.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=ru#line-213) · [Адаптер LMX: os.lm2:14259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14259)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c3fde2fa3172db35).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetTicksNS](https://wiki.libsdl.org/SDL3/SDL_GetTicksNS) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\time\RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L14118)
+- [`os\time\RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L14066)
 
   Удалите таймер, созданный с помощью SDL_AddTimer().
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L14118):**
+  **Форма вызова [`SDL_RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L14066):**
 
   ```lm2
   os\time\sdl\RemoveTimer(input_id)
@@ -401,17 +401,17 @@
 
   **Реализация C — варианты исходников:** [SDL_timer.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=ru#line-371) · [SDL_timer.c:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=ru#line-505)
 
-  Источник: [SDL_timer.h:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L432) · [SDL_timer.h:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L445)
+  Источник: [SDL_timer.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=ru#line-432) · [Адаптер LMX: os.lm2:14059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14059) · [SDL_timer.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_timer.h&lang=ru#line-445) · [Адаптер LMX: os.lm2:14059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14059)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6d29de24a6119a60).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RemoveTimer](https://wiki.libsdl.org/SDL3/SDL_RemoveTimer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\time\time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L13940)
+- [`os\time\time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L13888)
 
   Улучшите разрешение часов на время существования данного пула. Обычно это желательно только для бенчмаркинга и других очень чувствительных ко времени приложений и не оказывает никакого влияния на большинство платформ.
 
-  **Форма вызова [`apr_time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L13940):**
+  **Форма вызова [`apr_time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L13888):**
 
   ```lm2
   os\time\apr\time_clock_hires(input_p)
@@ -419,17 +419,17 @@
 
   **Реализация C — варианты исходников:** [unix/time.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-347) · [win32/time.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-322) · [win32/time.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-334)
 
-  Источник: [apr_time.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L223) · [apr_time.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L229)
+  Источник: [apr_time.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-223) · [Адаптер LMX: os.lm2:13882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13882) · [apr_time.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-229) · [Адаптер LMX: os.lm2:13882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13882)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ed2162fe7a0e0f9e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\time\time_now`](../../docs/core_catalog/bindings/os.lm2#L13929)
+- [`os\time\time_now`](../../docs/core_catalog/bindings/os.lm2#L13877)
 
   **Результат:** текущее время
 
-  **Форма вызова [`apr_time_now`](../../docs/core_catalog/bindings/os.lm2#L13929):**
+  **Форма вызова [`apr_time_now`](../../docs/core_catalog/bindings/os.lm2#L13877):**
 
   ```lm2
   os\time\apr\time_now()
@@ -437,27 +437,27 @@
 
   **Реализация C — варианты исходников:** [unix/time.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-74) · [win32/time.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-90)
 
-  Источник: [apr_time.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L84) · [apr_time.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L87)
+  Источник: [apr_time.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-84) · [Адаптер LMX: os.lm2:13871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13871) · [apr_time.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-87) · [Адаптер LMX: os.lm2:13871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13871)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ec5bf39100b0e76b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\time\gb\time_now`](../../docs/core_catalog/bindings/os.lm2#L14033)
+- [`os\time\gb\time_now`](../../docs/core_catalog/bindings/os.lm2#L13981)
 
-  **Форма вызова [`gb_time_now`](../../docs/core_catalog/bindings/os.lm2#L14033):**
+  **Форма вызова [`gb_time_now`](../../docs/core_catalog/bindings/os.lm2#L13981):**
 
   ```lm2
   os\time\gb\time_now()
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:8719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8719) · [gb.h:8752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8752)
+  **Реализация в заголовке — варианты исходников:** [gb.h:8719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8719) · [Адаптер LMX: os.lm2:13976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13976) · [gb.h:8752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8752) · [Адаптер LMX: os.lm2:13976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13976)
 
-  Источник: [gb.h:2119](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2119)
+  Источник: [gb.h:2119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2119) · [Адаптер LMX: os.lm2:13976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13976)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_fe7bf01dad07fbb7).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: gb: gb_time_now](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2119)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2119 (gb: gb_time_now)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2119) · [Адаптер LMX: os.lm2:13976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13976)
 
 <a id="purpose-calendar"></a>
 ## Календарь и преобразования
@@ -475,13 +475,13 @@
 | `date` | Входная строка для apr_date_parse_http или apr_date_parse_rfc. Результат — время APR в микросекундах; 0 означает недопустимую дату или выход за диапазон. |
 | `data`, `mask` | Проверяемая строка и маска apr_date_checkmask: @ — заглавная буква, $ — строчная, & — шестнадцатеричная цифра, # — цифра, ~ — цифра или пробел, * — остаток строки. Остальные символы сравниваются буквально; результат равен 1 при совпадении и 0 иначе. |
 
-- [`os\time\DateTimeToTime`](../../docs/core_catalog/bindings/os.lm2#L14317)
+- [`os\time\DateTimeToTime`](../../docs/core_catalog/bindings/os.lm2#L14255)
 
   Преобразует календарное время в SDL_Time в наносекундах с начала эпохи.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_DateTimeToTime`](../../docs/core_catalog/bindings/os.lm2#L14317):**
+  **Форма вызова [`SDL_DateTimeToTime`](../../docs/core_catalog/bindings/os.lm2#L14255):**
 
   ```lm2
   os\time\sdl\DateTimeToTime(input_dt input_ticks)
@@ -500,19 +500,19 @@
 
   **Реализация C:** [SDL_time.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2FSDL_time.c&lang=ru#line-164)
 
-  Источник: [SDL_time.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L147) · [SDL_time.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L162)
+  Источник: [SDL_time.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=ru#line-147) · [Адаптер LMX: os.lm2:14246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14246) · [SDL_time.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=ru#line-162) · [Адаптер LMX: os.lm2:14246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14246)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f331d2e63dcccbe8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_DateTimeToTime](https://wiki.libsdl.org/SDL3/SDL_DateTimeToTime) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\time\GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L14303)
+- [`os\time\GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L14241)
 
   Получает текущий предпочтительный format даты и времени для языкового стандарта системы.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L14303):**
+  **Форма вызова [`SDL_GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L14241):**
 
   ```lm2
   os\time\sdl\GetDateTimeLocalePreferences(input_dateFormat input_timeFormat)
@@ -545,19 +545,19 @@
 
   **Реализация C:** [SDL_time.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2FSDL_time.c&lang=ru#line-59)
 
-  Источник: [SDL_time.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L94) · [SDL_time.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L113)
+  Источник: [SDL_time.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=ru#line-94) · [Адаптер LMX: os.lm2:14232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14232) · [SDL_time.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=ru#line-113) · [Адаптер LMX: os.lm2:14232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14232)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_babd77ff8381c511).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetDateTimeLocalePreferences](https://wiki.libsdl.org/SDL3/SDL_GetDateTimeLocalePreferences) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\time\TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L14243)
+- [`os\time\TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L14181)
 
   Преобразует SDL_Time в наносекундах с начала эпохи в календарное время в format SDL_DateTime.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L14243):**
+  **Форма вызова [`SDL_TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L14181):**
 
   ```lm2
   os\time\sdl\TimeToDateTime(input_ticks input_dt input_localTime)
@@ -584,17 +584,17 @@
 
   </details>
 
-  Источник: [SDL_time.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L129) · [SDL_time.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L145)
+  Источник: [SDL_time.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=ru#line-129) · [Адаптер LMX: os.lm2:14169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14169) · [SDL_time.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=ru#line-145) · [Адаптер LMX: os.lm2:14169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14169)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c549fd1ba9cd3131).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_TimeToDateTime](https://wiki.libsdl.org/SDL3/SDL_TimeToDateTime) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\time\ctime`](../../docs/core_catalog/bindings/os.lm2#L13892)
+- [`os\time\ctime`](../../docs/core_catalog/bindings/os.lm2#L13840)
 
   apr_ctime эффективно форматирует даты в format ctime(). Это format фиксированной длины, для которого требуется APR_CTIME_LEN byte памяти, включая завершающий терминатор NUL. В отличие от ANSI/ISO C ctime(), apr_ctime() не включает \\n в конце string.
 
-  **Форма вызова [`apr_ctime`](../../docs/core_catalog/bindings/os.lm2#L13892):**
+  **Форма вызова [`apr_ctime`](../../docs/core_catalog/bindings/os.lm2#L13840):**
 
   ```lm2
   os\time\apr\ctime(input_date_str input_t)
@@ -602,19 +602,19 @@
 
   **Реализация C — варианты исходников:** [unix/timestr.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftimestr.c&lang=ru#line-90) · [win32/timestr.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftimestr.c&lang=ru#line-82)
 
-  Источник: [apr_time.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L199) · [apr_time.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L209)
+  Источник: [apr_time.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-199) · [Адаптер LMX: os.lm2:13830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13830) · [apr_time.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-209) · [Адаптер LMX: os.lm2:13830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13830)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_cb65e57320ae16da).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\time\date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L13987)
+- [`os\time\date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L13935)
 
   Сравнение string с mask. mask проверяет точное совпадение любого другого символа.
 
   **Результат:** 1, если string совпадает, 0 в противном случае.
 
-  **Форма вызова [`apr_date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L13987):**
+  **Форма вызова [`apr_date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L13935):**
 
   ```lm2
   os\time\apr_util\date_checkmask(input_data input_mask)
@@ -622,19 +622,19 @@
 
   **Реализация C:** [apr_date.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_date.c&lang=ru#line-55)
 
-  Источник: [apr_date.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_date.h#L45) · [apr_date.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_date.h#L60)
+  Источник: [apr_date.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-45) · [Адаптер LMX: os.lm2:13925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13925) · [apr_date.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-60) · [Адаптер LMX: os.lm2:13925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13925)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_c811f3898dfb9c57).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\time\date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L13999)
+- [`os\time\date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L13947)
 
   Анализирует дату HTTP в одной из трех стандартных форм:
 
   **Результат:** количество микросекунд apr_time_t с момента 1 января 1970 GMT,  или 0, если оно выходит за пределы диапазона или если дата недействительна.
 
-  **Форма вызова [`apr_date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L13999):**
+  **Форма вызова [`apr_date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L13947):**
 
   ```lm2
   os\time\apr_util\date_parse_http(input_date)
@@ -651,19 +651,19 @@
 
   **Реализация C:** [apr_date.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_date.c&lang=ru#line-145)
 
-  Источник: [apr_date.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_date.h#L62) · [apr_date.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_date.h#L73)
+  Источник: [apr_date.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-62) · [Адаптер LMX: os.lm2:13939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13939) · [apr_date.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-73) · [Адаптер LMX: os.lm2:13939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13939)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_6b368021b454eb48).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\time\date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L14008)
+- [`os\time\date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L13956)
 
   Анализирует string, похожую на RFC 822 date. Это сделано для облегчения анализа дат. Следовательно, это будет анализировать более широкий диапазон дат, чем apr_date_parse_http.
 
   **Результат:** количество микросекунд apr_time_t с момента 1 января 1970 GMT,  или 0, если оно выходит за пределы диапазона или если дата недействительна.
 
-  **Форма вызова [`apr_date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L14008):**
+  **Форма вызова [`apr_date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L13956):**
 
   ```lm2
   os\time\apr_util\date_parse_rfc(input_date)
@@ -685,17 +685,17 @@
 
   **Реализация C:** [apr_date.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_date.c&lang=ru#line-319)
 
-  Источник: [apr_date.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_date.h#L75) · [apr_date.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_date.h#L99)
+  Источник: [apr_date.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-75) · [Адаптер LMX: os.lm2:13939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13939) · [apr_date.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-99) · [Адаптер LMX: os.lm2:13939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13939)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_6bc8f1e28e0ba5d1).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\time\rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L13900)
+- [`os\time\rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L13848)
 
   apr_rfc822_date эффективно форматирует даты в format RFC822. Это format фиксированной длины, для которого требуется APR_RFC822_DATA_LEN byte памяти, включая завершающий терминатор NUL.
 
-  **Форма вызова [`apr_rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L13900):**
+  **Форма вызова [`apr_rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L13848):**
 
   ```lm2
   os\time\apr\rfc822_date(input_date_str input_t)
@@ -703,17 +703,17 @@
 
   **Реализация C — варианты исходников:** [unix/timestr.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftimestr.c&lang=ru#line-42) · [win32/timestr.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftimestr.c&lang=ru#line-34)
 
-  Источник: [apr_time.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L187) · [apr_time.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L195)
+  Источник: [apr_time.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-187) · [Адаптер LMX: os.lm2:13830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13830) · [apr_time.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-195) · [Адаптер LMX: os.lm2:13830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13830)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3376efedcb637eec).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\time\strftime`](../../docs/core_catalog/bindings/os.lm2#L13919)
+- [`os\time\strftime`](../../docs/core_catalog/bindings/os.lm2#L13867)
 
   Форматирует развернутое время в соответствии с указанным format.
 
-  **Форма вызова [`apr_strftime`](../../docs/core_catalog/bindings/os.lm2#L13919):**
+  **Форма вызова [`apr_strftime`](../../docs/core_catalog/bindings/os.lm2#L13867):**
 
   ```lm2
   os\time\apr\strftime(input_s input_retsize input_max input_format input_tm)
@@ -721,17 +721,17 @@
 
   **Реализация C — варианты исходников:** [unix/timestr.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftimestr.c&lang=ru#line-132) · [win32/timestr.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftimestr.c&lang=ru#line-199)
 
-  Источник: [apr_time.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L211) · [apr_time.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L219)
+  Источник: [apr_time.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-211) · [Адаптер LMX: os.lm2:13853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13853) · [apr_time.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-219) · [Адаптер LMX: os.lm2:13853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13853)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_6e56d70812d582f8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\time\time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L13822)
+- [`os\time\time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L13770)
 
   Преобразуйте время в его удобочитаемые компоненты (GMT).
 
-  **Форма вызова [`apr_time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L13822):**
+  **Форма вызова [`apr_time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L13770):**
 
   ```lm2
   os\time\apr\time_exp_gmt(input_result input_input)
@@ -739,17 +739,17 @@
 
   **Реализация C — варианты исходников:** [unix/time.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-120) · [win32/time.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-105)
 
-  Источник: [apr_time.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L144) · [apr_time.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L149)
+  Источник: [apr_time.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-144) · [Адаптер LMX: os.lm2:13762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13762) · [apr_time.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-149) · [Адаптер LMX: os.lm2:13762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13762)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_adc89d8f25415d8c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\time\time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L13864)
+- [`os\time\time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L13812)
 
   Преобразуйте значение времени из удобочитаемого format в числовое значение apr_time_t, которое всегда представляет GMT.
 
-  **Форма вызова [`apr_time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L13864):**
+  **Форма вызова [`apr_time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L13812):**
 
   ```lm2
   os\time\apr\time_exp_gmt_get(input_result input_input)
@@ -757,7 +757,7 @@
 
   **Реализация C — варианты исходников:** [unix/time.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-167) · [win32/time.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-257)
 
-  Источник: [apr_time.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L169) · [apr_time.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L175)
+  Источник: [apr_time.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-169) · [Адаптер LMX: os.lm2:13797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13797) · [apr_time.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-175) · [Адаптер LMX: os.lm2:13797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13797)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0f84c73a934ea3e9).
 
@@ -777,13 +777,13 @@
 | `input`, `result` | apr_time_ansi_put читает time_t и записывает время APR. apr_time_exp_get читает календарную структуру и записывает числовое время; apr_time_exp_lt и apr_time_exp_tz читают числовое время и заполняют календарную структуру. result всегда обозначает выходное место; числовое время APR измеряется в микросекундах от эпохи Unix. |
 | `offs` | Смещение от GMT в секундах для apr_time_exp_tz; положительное значение задаёт часовой пояс восточнее UTC. apr_time_exp_lt выбирает местный часовой пояс без этого аргумента. |
 
-- [`os\time\GetCurrentTime`](../../docs/core_catalog/bindings/os.lm2#L14363)
+- [`os\time\GetCurrentTime`](../../docs/core_catalog/bindings/os.lm2#L14301)
 
   Получает текущее значение системных часов реального времени в наносекундах с января 1, 1970  по всемирному координированному времени (UTC).
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetCurrentTime`](../../docs/core_catalog/bindings/os.lm2#L14363):**
+  **Форма вызова [`SDL_GetCurrentTime`](../../docs/core_catalog/bindings/os.lm2#L14301):**
 
   ```lm2
   os\time\sdl\GetCurrentTime(input_ticks)
@@ -824,19 +824,19 @@
 
   </details>
 
-  Источник: [SDL_time.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L115) · [SDL_time.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L127)
+  Источник: [SDL_time.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=ru#line-115) · [Адаптер LMX: os.lm2:14293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14293) · [SDL_time.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=ru#line-127) · [Адаптер LMX: os.lm2:14293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14293)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_58c79cf81c6945f7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetCurrentTime](https://wiki.libsdl.org/SDL3/SDL_GetCurrentTime) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\time\GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L14217)
+- [`os\time\GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L14155)
 
   Получите день недели для календарной даты.
 
   **Результат:** значение между 0 и 6 (0  означает воскресенье), если дата действительна, или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L14217):**
+  **Форма вызова [`SDL_GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L14155):**
 
   ```lm2
   os\time\sdl\GetDayOfWeek(input_year input_month input_day)
@@ -853,19 +853,19 @@
 
   **Реализация C:** [SDL_time.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2FSDL_time.c&lang=ru#line-115)
 
-  Источник: [SDL_time.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L228) · [SDL_time.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L241)
+  Источник: [SDL_time.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=ru#line-228) · [Адаптер LMX: os.lm2:14143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14143) · [SDL_time.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=ru#line-241) · [Адаптер LMX: os.lm2:14143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14143)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_23a8169279f48bde).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetDayOfWeek](https://wiki.libsdl.org/SDL3/SDL_GetDayOfWeek) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\time\GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L14226)
+- [`os\time\GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L14164)
 
   Получите день года для календарной даты.
 
   **Результат:** день года [0-365] , если дата действительна, или -1 в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L14226):**
+  **Форма вызова [`SDL_GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L14164):**
 
   ```lm2
   os\time\sdl\GetDayOfYear(input_year input_month input_day)
@@ -882,19 +882,19 @@
 
   **Реализация C:** [SDL_time.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2FSDL_time.c&lang=ru#line-98)
 
-  Источник: [SDL_time.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L213) · [SDL_time.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L226)
+  Источник: [SDL_time.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=ru#line-213) · [Адаптер LMX: os.lm2:14143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14143) · [SDL_time.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=ru#line-226) · [Адаптер LMX: os.lm2:14143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14143)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_12f235b24ecd6e20).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetDayOfYear](https://wiki.libsdl.org/SDL3/SDL_GetDayOfYear) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\time\GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L14201)
+- [`os\time\GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L14139)
 
   Получить количество дней в месяце для данного года.
 
   **Результат:** количество дней в запрошенном месяце или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L14201):**
+  **Форма вызова [`SDL_GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L14139):**
 
   ```lm2
   os\time\sdl\GetDaysInMonth(input_year input_month)
@@ -911,19 +911,19 @@
 
   **Реализация C:** [SDL_time.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2FSDL_time.c&lang=ru#line-74)
 
-  Источник: [SDL_time.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L199) · [SDL_time.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L211)
+  Источник: [SDL_time.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=ru#line-199) · [Адаптер LMX: os.lm2:14130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14130) · [SDL_time.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=ru#line-211) · [Адаптер LMX: os.lm2:14130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14130)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6b6b34a096f4c7c7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetDaysInMonth](https://wiki.libsdl.org/SDL3/SDL_GetDaysInMonth) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\time\TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L14142)
+- [`os\time\TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L14090)
 
   Преобразует наносекундные интервалы Windows FILETIME (100- с января 1, 1601)  во время SDL.
 
   **Результат:** преобразованное время SDL.
 
-  **Форма вызова [`SDL_TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L14142):**
+  **Форма вызова [`SDL_TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L14090):**
 
   ```lm2
   os\time\sdl\TimeFromWindows(input_dwLowDateTime input_dwHighDateTime)
@@ -942,17 +942,17 @@
 
   **Реализация C:** [SDL_time.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2FSDL_time.c&lang=ru#line-210)
 
-  Источник: [SDL_time.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L182) · [SDL_time.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L197)
+  Источник: [SDL_time.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=ru#line-182) · [Адаптер LMX: os.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14081) · [SDL_time.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=ru#line-197) · [Адаптер LMX: os.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14081)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ce8458c3fc93a838).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Окно (интерфейс пользователя)](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D0%BD%D0%BE_%28%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81_%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F%29) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_TimeFromWindows](https://wiki.libsdl.org/SDL3/SDL_TimeFromWindows) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\time\TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L14257)
+- [`os\time\TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L14195)
 
   Преобразует время SDL в интервалы времени Windows FILETIME (100-наносекунды с января 1, 1601)..
 
-  **Форма вызова [`SDL_TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L14257):**
+  **Форма вызова [`SDL_TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L14195):**
 
   ```lm2
   os\time\sdl\TimeToWindows(input_ticks input_dwLowDateTime input_dwHighDateTime)
@@ -971,17 +971,17 @@
 
   **Реализация C:** [SDL_time.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2FSDL_time.c&lang=ru#line-194)
 
-  Источник: [SDL_time.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L164) · [SDL_time.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L180)
+  Источник: [SDL_time.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=ru#line-164) · [Адаптер LMX: os.lm2:14186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14186) · [SDL_time.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_time.h&lang=ru#line-180) · [Адаптер LMX: os.lm2:14186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-14186)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a60710deae84b656).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Окно (интерфейс пользователя)](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D0%BD%D0%BE_%28%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81_%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F%29) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_TimeToWindows](https://wiki.libsdl.org/SDL3/SDL_TimeToWindows) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\time\sleep`](../../docs/core_catalog/bindings/os.lm2#L13759)
+- [`os\time\sleep`](../../docs/core_catalog/bindings/os.lm2#L13707)
 
   Сон на указанное количество микросекунд.
 
-  **Форма вызова [`apr_sleep`](../../docs/core_catalog/bindings/os.lm2#L13759):**
+  **Форма вызова [`apr_sleep`](../../docs/core_catalog/bindings/os.lm2#L13707):**
 
   ```lm2
   os\time\apr\sleep(input_t)
@@ -996,17 +996,17 @@
 
   **Реализация C — варианты исходников:** [unix/time.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-237) · [win32/time.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-312)
 
-  Источник: [apr_time.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L178) · [apr_time.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L183)
+  Источник: [apr_time.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-178) · [Адаптер LMX: os.lm2:13702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13702) · [apr_time.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-183) · [Адаптер LMX: os.lm2:13702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13702)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_157454e1a40ae3f8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\time\time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L13877)
+- [`os\time\time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L13825)
 
   Преобразование ansi time_t в apr_time_t.
 
-  **Форма вызова [`apr_time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L13877):**
+  **Форма вызова [`apr_time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L13825):**
 
   ```lm2
   os\time\apr\time_ansi_put(input_result input_input)
@@ -1014,17 +1014,17 @@
 
   **Реализация C — варианты исходников:** [unix/time.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-66) · [win32/time.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-82)
 
-  Источник: [apr_time.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L125) · [apr_time.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L130)
+  Источник: [apr_time.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-125) · [Адаптер LMX: os.lm2:13817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13817) · [apr_time.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-130) · [Адаптер LMX: os.lm2:13817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13817)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4e36f93219853dcb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\time\time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L13857)
+- [`os\time\time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L13805)
 
   Преобразование значения времени из удобочитаемого format в числовое значение apr_time_t (микросекунды, прошедшие с эпохи).
 
-  **Форма вызова [`apr_time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L13857):**
+  **Форма вызова [`apr_time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L13805):**
 
   ```lm2
   os\time\apr\time_exp_get(input_result input_input)
@@ -1032,17 +1032,17 @@
 
   **Реализация C — варианты исходников:** [unix/time.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-138) · [win32/time.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-226)
 
-  Источник: [apr_time.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L160) · [apr_time.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L166)
+  Источник: [apr_time.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-160) · [Адаптер LMX: os.lm2:13797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13797) · [apr_time.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-166) · [Адаптер LMX: os.lm2:13797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13797)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fc31fd26b23c19cf).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\time\time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L13829)
+- [`os\time\time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L13777)
 
   Преобразуйте время в его удобочитаемые компоненты в местном часовом поясе.
 
-  **Форма вызова [`apr_time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L13829):**
+  **Форма вызова [`apr_time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L13777):**
 
   ```lm2
   os\time\apr\time_exp_lt(input_result input_input)
@@ -1050,17 +1050,17 @@
 
   **Реализация C — варианты исходников:** [unix/time.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-126) · [win32/time.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-139)
 
-  Источник: [apr_time.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L152) · [apr_time.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L157)
+  Источник: [apr_time.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-152) · [Адаптер LMX: os.lm2:13762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13762) · [apr_time.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-157) · [Адаптер LMX: os.lm2:13762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13762)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f0d846bd4809ec2f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\time\time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L13844)
+- [`os\time\time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L13792)
 
   Преобразуйте время в его удобочитаемые компоненты, используя offset от GMT.
 
-  **Форма вызова [`apr_time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L13844):**
+  **Форма вызова [`apr_time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L13792):**
 
   ```lm2
   os\time\apr\time_exp_tz(input_result input_input input_offs)
@@ -1068,7 +1068,7 @@
 
   **Реализация C — варианты исходников:** [unix/time.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-112) · [win32/time.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-121)
 
-  Источник: [apr_time.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L133) · [apr_time.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L140)
+  Источник: [apr_time.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-133) · [Адаптер LMX: os.lm2:13782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13782) · [apr_time.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=ru#line-140) · [Адаптер LMX: os.lm2:13782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13782)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_84a38d165422abb1).
 

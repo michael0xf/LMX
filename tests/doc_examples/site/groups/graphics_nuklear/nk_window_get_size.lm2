@@ -1,5 +1,5 @@
 ReadNkWindowGetSize:
-    @ui\nuklear\const_struct_nk_context: ctx
+    const: @ui\nuklear\struct_nk_context: ctx
     return: ui\nuklear\struct_nk_vec2
     run:
         return: ui\nuklear\nk_window_get_size(ctx)

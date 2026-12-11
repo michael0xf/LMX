@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/base_klib.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [seq](../bindings/seq.lm2#L2522).
+Адаптеры: [seq](../bindings/seq.lm2#L2488).
 
 Версия: `snapshot 97a0fcb790b4`.
 Записей: **440**; кандидатов вызова: **149**; scalar prototypes: **7**.

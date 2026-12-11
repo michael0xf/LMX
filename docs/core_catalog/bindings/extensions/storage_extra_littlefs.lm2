@@ -10,7 +10,7 @@ LittlefsNative:
     ResetMemoryDeviceCallSignature :: ResetMemoryDeviceCall
     @ResetMemoryDeviceCallSignature: resetMemoryDevice ResetMemoryDeviceCall\run
     MemoryDeviceConfigCall:
-        return: @fs\littlefs\const_struct_lfs_config
+        return: const: @fs\littlefs\struct_lfs_config
         run:
             return: @c.more_data_lfs_config
     ---

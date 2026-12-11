@@ -1,5 +1,5 @@
 CreateSmallGif:
-    const_char_ptr: filename
+    const: @char: filename
     return: image\jo_gif\jo_gif_t
     run:
         short: width 16

@@ -57,23 +57,23 @@ C99Help_systems_jsmn:
             []char: valueNotation "3"
     ---
     Contracts:
-        ObserveTokens0Type :: (@document\json\jsmn\jsmn_parser: input0; const_char_ptr: input1; const_size_t: input2; @document\json\jsmn\jsmntok_t: input3; const_uint: input4; int: nativeResult; return: int)
-        ObserveTokens0Start :: (@document\json\jsmn\jsmn_parser: input0; const_char_ptr: input1; const_size_t: input2; @document\json\jsmn\jsmntok_t: input3; const_uint: input4; int: nativeResult; return: int)
-        ObserveTokens0End :: (@document\json\jsmn\jsmn_parser: input0; const_char_ptr: input1; const_size_t: input2; @document\json\jsmn\jsmntok_t: input3; const_uint: input4; int: nativeResult; return: int)
-        ObserveTokens1Type :: (@document\json\jsmn\jsmn_parser: input0; const_char_ptr: input1; const_size_t: input2; @document\json\jsmn\jsmntok_t: input3; const_uint: input4; int: nativeResult; return: int)
-        ObserveTokens1Start :: (@document\json\jsmn\jsmn_parser: input0; const_char_ptr: input1; const_size_t: input2; @document\json\jsmn\jsmntok_t: input3; const_uint: input4; int: nativeResult; return: int)
-        ObserveTokens1End :: (@document\json\jsmn\jsmn_parser: input0; const_char_ptr: input1; const_size_t: input2; @document\json\jsmn\jsmntok_t: input3; const_uint: input4; int: nativeResult; return: int)
-        ObserveTokens2Type :: (@document\json\jsmn\jsmn_parser: input0; const_char_ptr: input1; const_size_t: input2; @document\json\jsmn\jsmntok_t: input3; const_uint: input4; int: nativeResult; return: int)
-        ObserveTokens2Start :: (@document\json\jsmn\jsmn_parser: input0; const_char_ptr: input1; const_size_t: input2; @document\json\jsmn\jsmntok_t: input3; const_uint: input4; int: nativeResult; return: int)
-        ObserveTokens2End :: (@document\json\jsmn\jsmn_parser: input0; const_char_ptr: input1; const_size_t: input2; @document\json\jsmn\jsmntok_t: input3; const_uint: input4; int: nativeResult; return: int)
+        ObserveTokens0Type :: (@document\json\jsmn\jsmn_parser: input0; const: @char: input1; const: size_t: input2; @document\json\jsmn\jsmntok_t: input3; const: uint: input4; int: nativeResult; return: int)
+        ObserveTokens0Start :: (@document\json\jsmn\jsmn_parser: input0; const: @char: input1; const: size_t: input2; @document\json\jsmn\jsmntok_t: input3; const: uint: input4; int: nativeResult; return: int)
+        ObserveTokens0End :: (@document\json\jsmn\jsmn_parser: input0; const: @char: input1; const: size_t: input2; @document\json\jsmn\jsmntok_t: input3; const: uint: input4; int: nativeResult; return: int)
+        ObserveTokens1Type :: (@document\json\jsmn\jsmn_parser: input0; const: @char: input1; const: size_t: input2; @document\json\jsmn\jsmntok_t: input3; const: uint: input4; int: nativeResult; return: int)
+        ObserveTokens1Start :: (@document\json\jsmn\jsmn_parser: input0; const: @char: input1; const: size_t: input2; @document\json\jsmn\jsmntok_t: input3; const: uint: input4; int: nativeResult; return: int)
+        ObserveTokens1End :: (@document\json\jsmn\jsmn_parser: input0; const: @char: input1; const: size_t: input2; @document\json\jsmn\jsmntok_t: input3; const: uint: input4; int: nativeResult; return: int)
+        ObserveTokens2Type :: (@document\json\jsmn\jsmn_parser: input0; const: @char: input1; const: size_t: input2; @document\json\jsmn\jsmntok_t: input3; const: uint: input4; int: nativeResult; return: int)
+        ObserveTokens2Start :: (@document\json\jsmn\jsmn_parser: input0; const: @char: input1; const: size_t: input2; @document\json\jsmn\jsmntok_t: input3; const: uint: input4; int: nativeResult; return: int)
+        ObserveTokens2End :: (@document\json\jsmn\jsmn_parser: input0; const: @char: input1; const: size_t: input2; @document\json\jsmn\jsmntok_t: input3; const: uint: input4; int: nativeResult; return: int)
     ---
     Examples:
         usage:
             @document\json\jsmn\jsmn_parser: parser
-            const_char_ptr: js
-            const_size_t: len
+            const: @char: js
+            const: size_t: len
             @document\json\jsmn\jsmntok_t: tokens
-            const_uint: num_tokens
+            const: uint: num_tokens
             return: int
             run:
                 return: document\json\jsmn_parse(parser js len tokens num_tokens)
@@ -132,10 +132,10 @@ C99Help_systems_jsmn:
             []char: expected "6"
         behavior:
             @document\json\jsmn\jsmn_parser: parser
-            const_char_ptr: js
-            const_size_t: len
+            const: @char: js
+            const: size_t: len
             @document\json\jsmn\jsmntok_t: tokens
-            const_uint: num_tokens
+            const: uint: num_tokens
             @C99Help_systems_jsmn\Contracts\ObserveTokens0Type: observeTokens0Type
             @C99Help_systems_jsmn\Contracts\ObserveTokens0Start: observeTokens0Start
             @C99Help_systems_jsmn\Contracts\ObserveTokens0End: observeTokens0End
@@ -158,10 +158,10 @@ C99Help_systems_jsmn:
                 @C99Help_systems_jsmn\Contracts\ObserveTokens2Start: savedTokens2Start observeTokens2Start
                 @C99Help_systems_jsmn\Contracts\ObserveTokens2End: savedTokens2End observeTokens2End
                 @document\json\jsmn\jsmn_parser: input00_00 parser
-                const_char_ptr: input00_01 js
-                const_size_t: input00_02 len
+                const: @char: input00_01 js
+                const: size_t: input00_02 len
                 @document\json\jsmn\jsmntok_t: input00_03 tokens
-                const_uint: input00_04 num_tokens
+                const: uint: input00_04 num_tokens
                 int: actual00 C99Help_systems_jsmn\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04)
                 if: actual00 != (3)
                     return: 0

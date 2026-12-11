@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L66697) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
+| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L66214) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
 
 ## Содержание
 
@@ -30,7 +30,7 @@ HDF5 хранит изображение как dataset с соглашения�
 | `buffer` | Пиксели: вход для создания изображения, выход для чтения. |
 | `width`, `height`, `planes`, `interlace`, `npals` | Размеры, число цветовых плоскостей, порядок размещения компонентов и количество связанных палитр. При запросе сведений эти параметры заполняются методом. |
 
-- [`image\hdf5\H5IMget_image_info`](../../docs/core_catalog/bindings/image.lm2#L66943)
+- [`image\hdf5\H5IMget_image_info`](../../docs/core_catalog/bindings/image.lm2#L66450)
 
   --------------------------------------------------------- H5IMget_image_info() получает информацию об изображении с именем `dset_name`, прикрепленном к файлу или группе, указанной идентификатором `loc_id.`.
 
@@ -43,7 +43,7 @@ HDF5 хранит изображение как dataset с соглашения�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMget_image_info`](../../docs/core_catalog/bindings/image.lm2#L66943):**
+  **Форма вызова [`H5IMget_image_info`](../../docs/core_catalog/bindings/image.lm2#L66450):**
 
   ```lm2
   image\hdf5\hdf5\H5IMget_image_info(input_loc_id input_dset_name input_width input_height input_planes input_interlace input_npals)
@@ -61,13 +61,13 @@ HDF5 хранит изображение как dataset с соглашения�
 
   **Реализация C:** [H5IM.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-200)
 
-  Источник: [H5IM.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L186) · [H5IMpublic.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L164)
+  Источник: [H5IM.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-186) · [H5IMpublic.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-164) · [Адаптер LMX: image.lm2:66429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66429)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c6f8c147afed5cdb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`image\hdf5\H5IMis_image`](../../docs/core_catalog/bindings/image.lm2#L66762)
+- [`image\hdf5\H5IMis_image`](../../docs/core_catalog/bindings/image.lm2#L66269)
 
   ------------------------------------------------------------------------- H5IMis_image() запрашивает, является ли dataset с именем `dset_name`, прикрепленный к файлу или группе, указанной идентификатором loc_id, изображением, основанным на спецификации изображения и палитры HDF5.
 
@@ -80,7 +80,7 @@ HDF5 хранит изображение как dataset с соглашения�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMis_image`](../../docs/core_catalog/bindings/image.lm2#L66762):**
+  **Форма вызова [`H5IMis_image`](../../docs/core_catalog/bindings/image.lm2#L66269):**
 
   ```lm2
   image\hdf5\hdf5\H5IMis_image(input_loc_id input_dset_name)
@@ -110,13 +110,13 @@ HDF5 хранит изображение как dataset с соглашения�
 
   **Реализация C:** [H5IM.c:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-1078)
 
-  Источник: [H5IM.c:1064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L1064) · [H5IMpublic.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L331)
+  Источник: [H5IM.c:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-1064) · [H5IMpublic.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-331) · [Адаптер LMX: image.lm2:66257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_93f9ecfbec992cf9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`image\hdf5\H5IMmake_image_24bit`](../../docs/core_catalog/bindings/image.lm2#L66832)
+- [`image\hdf5\H5IMmake_image_24bit`](../../docs/core_catalog/bindings/image.lm2#L66339)
 
   ------------------------------------------------------------------------- H5IMmake_image_24bit() создает и записывает dataset с именем dset_name, прикрепленный к файлу или группе, указанной идентификатором `loc_id.`. Эта function определяет изображение истинного цвета, соответствующее спецификации изображения и палитры HDF5. function предполагает, что данные изображения имеют type #H5T_NATIVE_UCHAR.
 
@@ -131,7 +131,7 @@ HDF5 хранит изображение как dataset с соглашения�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMmake_image_24bit`](../../docs/core_catalog/bindings/image.lm2#L66832):**
+  **Форма вызова [`H5IMmake_image_24bit`](../../docs/core_catalog/bindings/image.lm2#L66339):**
 
   ```lm2
   image\hdf5\hdf5\H5IMmake_image_24bit(input_loc_id input_dset_name input_width input_height input_interlace input_buffer)
@@ -155,13 +155,13 @@ HDF5 хранит изображение как dataset с соглашения�
 
   **Реализация C:** [H5IM.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-80)
 
-  Источник: [H5IM.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L62) · [H5IMpublic.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L124)
+  Источник: [H5IM.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-62) · [H5IMpublic.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-124) · [Адаптер LMX: image.lm2:66317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0ade78b2fc615dd0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`image\hdf5\H5IMmake_image_8bit`](../../docs/core_catalog/bindings/image.lm2#L66855)
+- [`image\hdf5\H5IMmake_image_8bit`](../../docs/core_catalog/bindings/image.lm2#L66362)
 
   ------------------------------------------------------------------------- H5IMmake_image_8bit() создает и записывает dataset с именем dset_name, прикрепленный к файлу или группе, указанным идентификатором `loc_id.`. Атрибуты, соответствующие спецификации изображения и палитры HDF5 для индексированного изображения, прикрепляются к dataset, таким образом идентифицируя его как изображение. Данные изображения имеют type #H5T_NATIVE_UCHAR. Индексированное изображение — это изображение, в котором каждое storage информации о пикселях является index табличной палитры.
 
@@ -174,7 +174,7 @@ HDF5 хранит изображение как dataset с соглашения�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMmake_image_8bit`](../../docs/core_catalog/bindings/image.lm2#L66855):**
+  **Форма вызова [`H5IMmake_image_8bit`](../../docs/core_catalog/bindings/image.lm2#L66362):**
 
   ```lm2
   image\hdf5\hdf5\H5IMmake_image_8bit(input_loc_id input_dset_name input_width input_height input_buffer)
@@ -192,13 +192,13 @@ HDF5 хранит изображение как dataset с соглашения�
 
   **Реализация C:** [H5IM.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-30)
 
-  Источник: [H5IM.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L16) · [H5IMpublic.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L97)
+  Источник: [H5IM.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-16) · [H5IMpublic.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-97) · [Адаптер LMX: image.lm2:66344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66344)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e7e8d2ae6af030b7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`image\hdf5\H5IMread_image`](../../docs/core_catalog/bindings/image.lm2#L66979)
+- [`image\hdf5\H5IMread_image`](../../docs/core_catalog/bindings/image.lm2#L66486)
 
   ------------------------------------------------------------------------- H5IMread_image() считывает dataset с именем `dset_name`, прикрепленный к файлу или группе, указанной идентификатором `loc_id.`.
 
@@ -211,7 +211,7 @@ HDF5 хранит изображение как dataset с соглашения�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMread_image`](../../docs/core_catalog/bindings/image.lm2#L66979):**
+  **Форма вызова [`H5IMread_image`](../../docs/core_catalog/bindings/image.lm2#L66486):**
 
   ```lm2
   image\hdf5\hdf5\H5IMread_image(input_loc_id input_dset_name input_buffer)
@@ -229,7 +229,7 @@ HDF5 хранит изображение как dataset с соглашения�
 
   **Реализация C:** [H5IM.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-362)
 
-  Источник: [H5IM.c:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L348) · [H5IMpublic.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L189)
+  Источник: [H5IM.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-348) · [H5IMpublic.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-189) · [Адаптер LMX: image.lm2:66473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66473)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_441d85ed98a0c408).
 
@@ -256,7 +256,7 @@ IndexedImage:
 | `pal_data`, `pal_dims` | Массив цветов и размерности палитры: число записей и компонентов цвета. |
 | `pal_number`, `npals` | Индекс связанной палитры и выходное количество палитр. |
 
-- [`image\hdf5\H5IMget_npalettes`](../../docs/core_catalog/bindings/image.lm2#L66961)
+- [`image\hdf5\H5IMget_npalettes`](../../docs/core_catalog/bindings/image.lm2#L66468)
 
   -------------------------------------------------------------------------- H5IMget_npalettes() получает количество палитр, связанных с изображением, указанным `image_name.`.
 
@@ -268,7 +268,7 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMget_npalettes`](../../docs/core_catalog/bindings/image.lm2#L66961):**
+  **Форма вызова [`H5IMget_npalettes`](../../docs/core_catalog/bindings/image.lm2#L66468):**
 
   ```lm2
   image\hdf5\hdf5\H5IMget_npalettes(input_loc_id input_image_name input_npals)
@@ -286,13 +286,13 @@ IndexedImage:
 
   **Реализация C:** [H5IM.c:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-704)
 
-  Источник: [H5IM.c:691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L691) · [H5IMpublic.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L270)
+  Источник: [H5IM.c:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-691) · [H5IMpublic.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-270) · [Адаптер LMX: image.lm2:66455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66455)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_82be4e1d59d7de7a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`image\hdf5\H5IMget_palette`](../../docs/core_catalog/bindings/image.lm2#L66896)
+- [`image\hdf5\H5IMget_palette`](../../docs/core_catalog/bindings/image.lm2#L66403)
 
   -------------------------------------------------------------------------- H5IMget_palette() получает dataset палитры, идентифицированный `pal_number` (index, начинающийся с нуля), связанный с изображением, указанным `image_name.`
 
@@ -305,7 +305,7 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMget_palette`](../../docs/core_catalog/bindings/image.lm2#L66896):**
+  **Форма вызова [`H5IMget_palette`](../../docs/core_catalog/bindings/image.lm2#L66403):**
 
   ```lm2
   image\hdf5\hdf5\H5IMget_palette(input_loc_id input_image_name input_pal_number input_pal_data)
@@ -323,13 +323,13 @@ IndexedImage:
 
   **Реализация C:** [H5IM.c:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-887)
 
-  Источник: [H5IM.c:873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L873) · [H5IMpublic.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L309)
+  Источник: [H5IM.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-873) · [H5IMpublic.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-309) · [Адаптер LMX: image.lm2:66388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66388)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_33ab86ca06620dbb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`image\hdf5\H5IMget_palette_info`](../../docs/core_catalog/bindings/image.lm2#L66876)
+- [`image\hdf5\H5IMget_palette_info`](../../docs/core_catalog/bindings/image.lm2#L66383)
 
   -------------------------------------------------------------------------- H5IMget_palette_info() получает размеры dataset палитры, идентифицированного `pal_number` (index, начинающийся с нуля), связанного с изображением, указанным `image_name.`
 
@@ -342,7 +342,7 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMget_palette_info`](../../docs/core_catalog/bindings/image.lm2#L66876):**
+  **Форма вызова [`H5IMget_palette_info`](../../docs/core_catalog/bindings/image.lm2#L66383):**
 
   ```lm2
   image\hdf5\hdf5\H5IMget_palette_info(input_loc_id input_image_name input_pal_number input_pal_dims)
@@ -360,13 +360,13 @@ IndexedImage:
 
   **Реализация C:** [H5IM.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-784)
 
-  Источник: [H5IM.c:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L770) · [H5IMpublic.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L288)
+  Источник: [H5IM.c:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-770) · [H5IMpublic.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-288) · [Адаптер LMX: image.lm2:66367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66367)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_60999b6b8980e7b8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`image\hdf5\H5IMis_palette`](../../docs/core_catalog/bindings/image.lm2#L66773)
+- [`image\hdf5\H5IMis_palette`](../../docs/core_catalog/bindings/image.lm2#L66280)
 
   ------------------------------------------------------------------------- H5IMis_palette() запрашивает, является ли dataset с именем `dset_name`, прикрепленный к файлу или группе, указанным идентификатором `loc_id`, палитрой, основанной на спецификации изображения и палитры HDF5.
 
@@ -379,7 +379,7 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMis_palette`](../../docs/core_catalog/bindings/image.lm2#L66773):**
+  **Форма вызова [`H5IMis_palette`](../../docs/core_catalog/bindings/image.lm2#L66280):**
 
   ```lm2
   image\hdf5\hdf5\H5IMis_palette(input_loc_id input_dset_name)
@@ -397,13 +397,13 @@ IndexedImage:
 
   **Реализация C:** [H5IM.c:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-1097)
 
-  Источник: [H5IM.c:1083](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L1083) · [H5IMpublic.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L350)
+  Источник: [H5IM.c:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-1083) · [H5IMpublic.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-350) · [Адаптер LMX: image.lm2:66257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8a10d797a735c6e4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`image\hdf5\H5IMlink_palette`](../../docs/core_catalog/bindings/image.lm2#L66794)
+- [`image\hdf5\H5IMlink_palette`](../../docs/core_catalog/bindings/image.lm2#L66301)
 
   ---------------------------------------------------------- H5IMlink_palette() присоединяет палитру с именем `pal_name` к изображению, указанному `image_name.`. dataset изображения может уже иметь или не иметь прикрепленную палитру. Если да, то array ссылок на палитру расширяется и содержит ссылку на новую палитру.
 
@@ -418,7 +418,7 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMlink_palette`](../../docs/core_catalog/bindings/image.lm2#L66794):**
+  **Форма вызова [`H5IMlink_palette`](../../docs/core_catalog/bindings/image.lm2#L66301):**
 
   ```lm2
   image\hdf5\hdf5\H5IMlink_palette(input_loc_id input_image_name input_pal_name)
@@ -436,13 +436,13 @@ IndexedImage:
 
   **Реализация C:** [H5IM.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-453)
 
-  Источник: [H5IM.c:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L435) · [H5IMpublic.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L231)
+  Источник: [H5IM.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-435) · [H5IMpublic.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-231) · [Адаптер LMX: image.lm2:66285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66285)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2e0dcca600760f4b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`image\hdf5\H5IMmake_palette`](../../docs/core_catalog/bindings/image.lm2#L66917)
+- [`image\hdf5\H5IMmake_palette`](../../docs/core_catalog/bindings/image.lm2#L66424)
 
   ------------------------------------------------------------------------- H5IMmake_palette() создает и записывает dataset с именем `pal_name.` Атрибуты, соответствующие спецификации изображения и палитры HDF5, прикрепляются к dataset, таким образом идентифицируя его как палитру. Данные палитры имеют type #H5T_NATIVE_UCHAR.
 
@@ -455,7 +455,7 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMmake_palette`](../../docs/core_catalog/bindings/image.lm2#L66917):**
+  **Форма вызова [`H5IMmake_palette`](../../docs/core_catalog/bindings/image.lm2#L66424):**
 
   ```lm2
   image\hdf5\hdf5\H5IMmake_palette(input_loc_id input_pal_name input_pal_dims input_pal_data)
@@ -473,13 +473,13 @@ IndexedImage:
 
   **Реализация C:** [H5IM.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-403)
 
-  Источник: [H5IM.c:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L389) · [H5IMpublic.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L208)
+  Источник: [H5IM.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-389) · [H5IMpublic.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-208) · [Адаптер LMX: image.lm2:66408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66408)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9e808d7952fd6799).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Hierarchical Data Format](https://ru.wikipedia.org/wiki/Hierarchical_Data_Format) · [Репозиторий: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`image\hdf5\H5IMunlink_palette`](../../docs/core_catalog/bindings/image.lm2#L66805)
+- [`image\hdf5\H5IMunlink_palette`](../../docs/core_catalog/bindings/image.lm2#L66312)
 
   -------------------------------------------------------------------------- H5IMunlink_palette() отделяет палитру от изображения, указанного `image_name.`
 
@@ -492,7 +492,7 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMunlink_palette`](../../docs/core_catalog/bindings/image.lm2#L66805):**
+  **Форма вызова [`H5IMunlink_palette`](../../docs/core_catalog/bindings/image.lm2#L66312):**
 
   ```lm2
   image\hdf5\hdf5\H5IMunlink_palette(input_loc_id input_image_name input_pal_name)
@@ -522,7 +522,7 @@ IndexedImage:
 
   **Реализация C:** [H5IM.c:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-614)
 
-  Источник: [H5IM.c:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L600) · [H5IMpublic.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L252)
+  Источник: [H5IM.c:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-600) · [H5IMpublic.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-252) · [Адаптер LMX: image.lm2:66285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66285)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0a3a5a9b334a19e2).
 

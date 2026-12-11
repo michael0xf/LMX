@@ -1,5 +1,5 @@
 ReadLlhttpGetErrno:
-    @net\http\llhttp\const_llhttp_t: parser
+    const: @net\http\llhttp\llhttp_t: parser
     return: net\http\llhttp\llhttp_errno_t
     run:
         return: net\http\llhttp\llhttp_get_errno(parser)

@@ -1,5 +1,5 @@
 SamePlace:
-    @geo\geodesic\const_struct_geod_geodesic: earth
+    const: @geo\geodesic\struct_geod_geodesic: earth
     @double: distance
     @double: azimuthA
     @double: azimuthB

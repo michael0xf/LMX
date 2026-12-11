@@ -9,7 +9,7 @@
 
 ```lm2
 TryPng:
-    const_uint8_t_ptr: signature
+    const: @uint8_t: signature
     @uint32_t: width
     @uint32_t: height
     return: @uint8_t
@@ -43,7 +43,7 @@ TryPng:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rawData` | `const_uint8_t_ptr` | Закодированные данные PNG для декодирования в пиксели RGBA. † |
+| `rawData` | `const: @uint8_t` | Закодированные данные PNG для декодирования в пиксели RGBA. † |
 | `rawSize` | `uint32_t` | Длина закодированных данных PNG в байтах. † |
 | `w` | `@uint32_t` | Место возврата ширины декодированного изображения. † |
 | `h` | `@uint32_t` | Место возврата высоты декодированного изображения. † |
@@ -56,7 +56,7 @@ uint8_t * tpng_get_rgba ( const uint8_t * rawData , uint32_t rawSize , uint32_t 
 
 **Нативный результат:** `uint8_t *`.
 
-**Форма вызова [`tpng_get_rgba`](../image.lm2#L83306):**
+**Форма вызова [`tpng_get_rgba`](../image.lm2#L82618):**
 
 ```lm2
 image\tpng\tpng_get_rgba(input_rawData input_rawSize input_w input_h)
@@ -64,9 +64,9 @@ image\tpng\tpng_get_rgba(input_rawData input_rawSize input_w input_h)
 
 **Реализация C:** [tpng.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.c&lang=ru#line-262)
 
-Источник: [tpng.h:43](https://github.com/jcorks/tPNG/blob/6fed937e35b17fb888f9b14461a55641dac972be/tpng.h#L43) · [tpng.h:45](https://github.com/jcorks/tPNG/blob/6fed937e35b17fb888f9b14461a55641dac972be/tpng.h#L45) · [tpng.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tpng/tpng.h#L45)
+Источник: [tpng.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.h&lang=ru#line-43) · [Адаптер LMX: image.lm2:82606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-82606) · [tpng.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.h&lang=ru#line-45) · [Адаптер LMX: image.lm2:82606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-82606) · [tpng.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.h&lang=ru#line-45) · [Адаптер LMX: image.lm2:82606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-82606)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: tpng: tpng_get_rgba](https://github.com/jcorks/tPNG/blob/6fed937e35b17fb888f9b14461a55641dac972be/tpng.h#L45)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Исходник C: tpng.h:45 (tpng: tpng_get_rgba)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.h&lang=ru#line-45) · [Адаптер LMX: image.lm2:82606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-82606)
 
 <a id="scenario-more_systems_tpng_rgba"></a>
 **Прочитать прозрачность из PNG**

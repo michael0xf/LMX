@@ -47,7 +47,7 @@ C99Help_postgresql_postgresql_libpq:
     ---
     Examples:
         usage:
-            const_char_ptr: s
+            const: @char: s
             int: encoding
             return: int
             run:
@@ -61,11 +61,11 @@ C99Help_postgresql_postgresql_libpq:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Measure the UTF-8 byte length of the euro sign at the start of an admitted string."
         behavior:
-            const_char_ptr: s
+            const: @char: s
             int: encoding
             return: int
             check:
-                const_char_ptr: input00_00 s
+                const: @char: input00_00 s
                 int: input00_01 encoding
                 int: actual00 C99Help_postgresql_postgresql_libpq\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (3)

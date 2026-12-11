@@ -8,7 +8,7 @@ PathExtension:
         []char: sourcePath "archive/report.csv\0"
         []char: newExtension ".json\0"
         @char: output Standard\malloc(128)
-        const_char_ptr: extension 0
+        @char: extension 0
         size_t: length 0
         Standard\assert(output != 0)
         os\path\cwk_path_set_style(CwalkNative\CWK_STYLE_UNIX())
